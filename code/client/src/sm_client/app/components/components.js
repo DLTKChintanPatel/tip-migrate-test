@@ -53,7 +53,7 @@ import './masterData/masterData';
 //import './processToCommonRelation/processToCommonRelation';
 import serialAssign from './serialAssign/serialAssign';
 import './codeMaintenance/dataSegment/dataSegment';
-import './codeMaintenance/approvalGroup/approvalGroup';
+import './codeMaintenance/approvalGroup1/approvalGroup';
 import './workInstruction/workInstruction';
 import './accessControl/accessControl';
 // import './accessControl/acAdministration/acGeneral/massDocReassignment/massDocReassignment';
@@ -67,7 +67,7 @@ import './riAdministration/riCommonCriteria/riCommonCriteria';
 import './riAdministration/riSpecificCritreria/riSpecificCriteria';
 
 import './riMaintenance/riMaintenance';
-import './codeMaintenance/approvalGroup/approvalGroup';
+// import './codeMaintenance/approvalGroup1/approvalGroup';
 import './codeMaintenance/dmType/dmType';
 import './trainingManagement/trainingManagement';
 import './trainingManagement/tmProcess/tmClassScheduling/tmClassScheduling';
@@ -219,7 +219,7 @@ export default angular.module('app.components', [
     // 'app.ipcommoditytocommonrelation',
     //'app.processtocommonrelation',
     'app.datasegment',
-    'app.approvalgroup',
+    // 'app.approvalgroup',
     'app.workinstruction',
     'app.itemmaster',
     // error.name,
@@ -244,7 +244,7 @@ export default angular.module('app.components', [
     // riPriorityByPoLineNumber.name,
     //riPriorityByProject.name,
     // 'app.dmescalation',
-    'app.approvalgroup',
+    // 'app.approvalgroup',
     // 'app.ipglobalparams',
     // 'app.iptypeparams',
     // 'app.ipdefaultcriteria',
@@ -252,7 +252,7 @@ export default angular.module('app.components', [
     'app.ipmain',
     'app.statisticalprocesscontrol',
     'app.trainingmanagement',
-    'app.approvalgroup',
+    // 'app.approvalgroup',
     'app.dmtype',
     'app.specificcalibration',
     'app.commoncalibration',

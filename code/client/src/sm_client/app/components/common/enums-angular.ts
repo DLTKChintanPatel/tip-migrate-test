@@ -933,6 +933,17 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   LOGIN_ID_PROGRAM_CODE_ALL_BUSINESS_UNITS_GRID_CONTAINER = "loginIdProgramCodeAllBusinessUnitsGridContainer",
   LOGIN_ID_PROGRAM_CODE_ALL_BUSINESS_UNITS_GENERIC_NAME = "loginIdProgramCodeAllBusinessUnitsGenericName",
 
+   //Approval Group Maintenance
+   APPROVAL_GROUP_LIST_GRID_CONTAINER = "approvalGroupListGridContainer",
+   APPROVAL_GROUP_LIST_GENERIC_NAME = "approvalGroupList",
+
+  //Approval Group Supplier Access
+  APPROVAL_GROUP_SUPPLIER_ACCESS_GRID_CONTAINER = "approvalGroupSupplierAccessGridContainer",
+  APPROVAL_GROUP_SUPPLIER_ACCESS_GENERIC_NAME = "approvalGroupSupplierAccessGenericName",
+  APPROVAL_GROUP_SUPPLIER_HISTORY_GRID_CONTAINER = "approvalGroupSupplierHistoryGridContainer",
+  APPROVAL_GROUP_SUPPLIER_HISTORY_GENERIC_NAME = "approvalGroupSupplierHistoryGenericName",
+
+
 }
 
 export enum MESSAGE_DIALOG_BOX {

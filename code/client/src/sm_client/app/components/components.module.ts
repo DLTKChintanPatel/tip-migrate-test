@@ -99,6 +99,7 @@ import { IPpartGroupToCommonRelationModule } from "./partGroupToCommonRelation/p
 import { DataSegmentExportModule } from "./dataSegmentExportAngular/dataSegmentExport.module";
 import { AssetInventoryModule } from "./codeMaintenance/assetInventory/assetInventory.module";
 import { LoginIdModule } from "./accessControl/loginId/loginId.module";
+import { ApprovalGroupModule } from "./codeMaintenance/approvalGroup/approvalGroup.module";
 
 
 
@@ -204,7 +205,8 @@ import { LoginIdModule } from "./accessControl/loginId/loginId.module";
     IPpartGroupToCommonRelationModule,
     DataSegmentExportModule,
     TmSkillLevelModule,
-    AssetInventoryModule
+    AssetInventoryModule,
+    ApprovalGroupModule
   ],
   entryComponents: []
 })
