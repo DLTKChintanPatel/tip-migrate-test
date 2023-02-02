@@ -30,3 +30,5 @@ FROM
     	ON MO_HDR.MO_ID = MO.MO_ID
 WHERE
     (MO_HDR.S_MO_STATUS_CD IN ('R', 'S'));
+
+/

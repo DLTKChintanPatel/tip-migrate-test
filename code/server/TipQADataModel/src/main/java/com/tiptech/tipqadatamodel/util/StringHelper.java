@@ -1,4 +1,4 @@
-// LINT_TAG 8943E1316B7BA64D79C7395B6A1F1D6F5C3658FAF38A7EF3387B712F69CCE2EA
+// LINT_TAG F4360DBBF11AFBD115B77FC2FEB5E5330251ACB13B6F95F8B123D2D03C303D6E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -402,9 +402,10 @@ public final class StringHelper {
                 .replace("</div>","")
                 .replace("<p>","<br>")
                 .replace("</p>","")
-                .replaceAll("<p .*?>","<br>");
+                .replaceAll("<p .*?>","<br>")
+                .replaceAll(" &quot;Segoe UI&quot;,","");
     }
-    
+
     public static String filterMemoTextForPdf(String memoHtml) {
         if(memoHtml == null) {
             return null;

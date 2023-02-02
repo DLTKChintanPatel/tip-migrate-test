@@ -478,6 +478,7 @@ begin
 end;
 /
 commit;
+/
 
 
 -- This table is used to store records that were deleted from the Costpoint table, SERIAL_LOT.
@@ -587,3 +588,4 @@ CREATE OR REPLACE TRIGGER TIPQA_RI_SERIAL_LOT_DELETE_TR
 /
 
 DROP PROCEDURE TIPQA_CREATE_TBL_IF_NOT_EXIST;
+/
