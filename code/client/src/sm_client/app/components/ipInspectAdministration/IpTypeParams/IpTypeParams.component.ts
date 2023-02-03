@@ -42,6 +42,7 @@ export class IpTypeParams extends IpTypeParamsCommonController implements OnInit
         this.domain.allAttachmentBarSettings = [];
         this.domain.selectedListRow = {};
         this.domain.accessType = this.userData.menuAccessMap?.IPfrmIpType478?.accessType;
+        this.domain.onBusinessUnitUpdated(this.userData);
 
         if ( !this.vari ) {
             this.initLanguage();
@@ -90,40 +91,6 @@ export class IpTypeParams extends IpTypeParamsCommonController implements OnInit
     ngOnDestroy(): void {
         super.onDestroy();
     }
-
-    // activate() {
-    //     super.activate();
-    //     if (!this.uiRouter.globals.current.name.includes('app.nctypesetup.nctypesetupuiconfig')) {
-    //         this.domain.localizationService = this.createLocalizationService(this.dataService);
-    //         this.domain.localizationService.initialize(true);
-    //     }
-    // }
-
-    // createLocalizationService(dataService) {
-    //     let options: LocalizationServiceType = {
-    //         "labelEditEnabled":     this.isUiLabelEditEnabled(),
-    //         "exceptionOccurred":    (message) => this.showWarningMessage(message),
-    //         "selectingNewLanguage": () => {
-    //             return this.isSelectingNewLanguageAllowed();
-    //         },
-    //         "onNewLangSelected": () => {
-    //             this.domain.dispatchEvent('UI_CONFIG_LANGUAGE_CHANGED');
-    //         }
-    //     }
-    //     return new LocalizationService(this.tipSharedService, options);
-    // }
-
-    // isSelectingNewLanguageAllowed() {
-    //     if (!this.domain.saveDataDisable || this.isLanguageEdited()) {
-    //         this.showWarningMessage("SAVE_DATA_WARNING");
-    //         return false;
-    //     }
-    //     return true;
-    // }
-
-    // isUiLabelEditEnabled() {
-    //     return this.userData.isWebAdmin;
-    // }
 
     // Navigation
     prevRecord () {
@@ -218,7 +185,7 @@ export class IpTypeParams extends IpTypeParamsCommonController implements OnInit
     saveAllChanges() {
         let languageUpdatePromise = Promise.resolve(!this.domain.saveDataDisable);
         if (this.isLanguageEdited()) {
-            languageUpdatePromise = this.domain.localizationService.saveChanges();
+            languageUpdatePromise = this.domain.localizationService?.saveChanges();
         }
         if (!this.domain.saveDataDisable) {
             languageUpdatePromise.then(moveForward => moveForward && this.saveRecord());
@@ -229,7 +196,8 @@ export class IpTypeParams extends IpTypeParamsCommonController implements OnInit
         if (this.domain.selectedListRow.typeCode == null || this.domain.selectedListRow.typeCode.trim() == "") {
             this.messageDialogBoxService.show(this.getVariMessage('PLEASE_ENTER_IP_TYPE'), this.enums.MESSAGE_DIALOG_BOX.OK)
                 .then(() => {
-                    $("#typeCodeFld").focus();
+                    // $("#typeCodeFld").focus();
+                    this.doFocus("typeCodeFld");
                 });
         } else {
             this.domain.useHistory = null;
@@ -238,7 +206,7 @@ export class IpTypeParams extends IpTypeParamsCommonController implements OnInit
         }
     }
 
-    saveDataToDb (isDeleting) {
+    saveDataToDb (isDeleting: boolean) {
         TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBars).then(() => {
             this.domain.selectedListRow.commentsText = this.domain.selectedListRow.commentsText ? this.domain.removeHeadAndBodyTagsFromHTML( this.domain.selectedListRow.commentsText ) : null;
             this.domain.selectedListRow.reportHeaderCommentsText = this.domain.removeHeadAndBodyTagsFromHTML( this.domain.selectedListRow.reportHeaderCommentsText );
@@ -470,9 +438,10 @@ export class IpTypeParams extends IpTypeParamsCommonController implements OnInit
 
     getIpTypeList() {
         this.domain.showIpTypeHistory = false;
-        this.domain.selectedListRow = null;
+        this.domain.selectedListRow = {};
         this.domain.originalRecord = null;
         this.domain.ipTypeParamsGridData = [];
+        this.domain.currentGridResults = [];
         this.uiRouter.stateService.go('app.iptypeparams.iptypeparamslist', {},  { "reload": 'app.iptypeparams.iptypeparamslist' });
     }
 
@@ -493,7 +462,7 @@ export class IpTypeParams extends IpTypeParamsCommonController implements OnInit
         }
     }
 
-    showWarningMessage(msg) {
+    showWarningMessage(msg: string) {
         return this.messageDialogBoxService.show(this.getVariMessage(msg), this.enums.MESSAGE_DIALOG_BOX.OK);
     }
 

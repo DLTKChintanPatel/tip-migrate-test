@@ -4,6 +4,7 @@ import { BaseInterface } from "./baseInterface.model";
 export class GtTransUseInfoObj implements BaseInterface {
     toolNum?: string;
     gtype?: string;
+    toolFamily?: string;
     stockRoom?: string;
     toolNumStatus?: string;
     outEmployee?: string;

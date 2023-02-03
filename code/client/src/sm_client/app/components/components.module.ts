@@ -101,6 +101,10 @@ import { AssetInventoryModule } from "./codeMaintenance/assetInventory/assetInve
 import { LoginIdModule } from "./accessControl/loginId/loginId.module";
 import { IssuedToUpdateModule } from "./gageAndTool/process/transactions/issuedToUpdate/issuedToUpdate.module"
 import { DmTypeModule } from "./codeMaintenance/dmType/dmType.module";
+import { GageRRModule } from "./gageAndTool/process/gageRR/gageRR.module";
+import { OperationCodeModule } from "./codeMaintenance/operationCode/operationCode.module";
+import { RecordToolUsageModule } from "./gageAndTool/process/transactions/recordToolUsage/recordToolUsage.module"
+import { SpecificCriteriaModule } from "./codeMaintenance/specificCriteria/specificCriteria.module";
 import { DmProcessModule } from "./documentManagement/dmProcess/dmProcess.module";
 
 
@@ -210,6 +214,11 @@ import { DmProcessModule } from "./documentManagement/dmProcess/dmProcess.module
     AssetInventoryModule,
     IssuedToUpdateModule,
     DmTypeModule,
+    GageRRModule,
+     OperationCodeModule,
+    IssuedToUpdateModule,
+    RecordToolUsageModule,
+    SpecificCriteriaModule,
     DmProcessModule
   ],
   entryComponents: []

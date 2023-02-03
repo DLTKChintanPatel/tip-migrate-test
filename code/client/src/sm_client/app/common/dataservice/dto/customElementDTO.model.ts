@@ -1,6 +1,17 @@
 import { BaseDTO } from "./baseDTO.model";
 
 export interface CustomElementDTO extends BaseDTO {
+    isDataModified?: boolean;
+    customGrid?: any;
+    recordAssetGroupsGrid?: any;
+    operationCodeCollectionPk?: any;
+    operationCodeEvaluated?: any;
+    subStepOrder?: any;
+    stepOrder?: any;
+    maxDuration?: any;
+    minDuration?: any;
+    warnPriorToFailure?: any;
+    warnMinutes?: any;
     elementId?: number;
     guiElementsPk?: number;
     label?: string;
