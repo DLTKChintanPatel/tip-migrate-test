@@ -58,7 +58,7 @@ export interface Correct extends BaseInterface {
     caProgramcode?: string;
     typeRev?: number;
     whoModified?: string
-    dateModified?: string
+    dateModified?:  string|Date;
     flwWhoModified?: string
     flwDateModified?: string
     processDateDis?: string
@@ -68,7 +68,7 @@ export interface Correct extends BaseInterface {
     processDateCls?: string
     modLinkFrom?: string
     modLinkSn?: number;
-    nextEscDate?: string;
+    nextEscDate?:  string|Date;
     lastEscLoginid?: string;
     planner?: string;
     attachGrpFlw?: number
@@ -114,18 +114,18 @@ export interface Correct extends BaseInterface {
     productGroup?: string;
     productSubgroup?: string;
     escsn?: number;
-    firstPassYield?: number;
-    firstPassApprovalDate?: number;
-    workSupervisor?: number;
-    caDocumentPriority?: number;
-    salesOrderNumber?: number;
-    salesOrderLineNumber?: number;
-    partDescription?: number;
-    mslLevel?: number;
+    firstPassYield?: string;
+    firstPassApprovalDate?: Date;
+    workSupervisor?: string;
+    caDocumentPriority?: string;
+    salesOrderNumber?: string;
+    salesOrderLineNumber?: string;
+    partDescription?: string;
+    mslLevel?: string;
     partStdCost?: number;
     workOrderCost?: number;
     workCenterDesc?: string;
-    owner?: number;
+    owner?: string;
     dateEffectivenessDue?: Date;
     caProjectDesc?: string;
 }

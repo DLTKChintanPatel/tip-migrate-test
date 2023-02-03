@@ -1,0 +1,19 @@
+
+export interface DmCustomData {
+    DmCustomDataPk?: number;
+    textValue?: string;
+    numberValue?: number;
+    dateValue?: string;
+    textMtsn?: number;
+    attachmentGrp?: number;
+    startTime?: string;
+    endTime?: string;
+    elapsedTime?: number;
+    whoModified?: string;
+    dateModified?: string;
+    revision?: number;
+    dmsn?: number;
+    guiElementsFk?: number;
+    elementId?: number;
+    businessUnit?: string;
+}

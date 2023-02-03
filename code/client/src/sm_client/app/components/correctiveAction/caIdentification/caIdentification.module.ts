@@ -28,6 +28,11 @@ import { DataSegmentFindFormModule } from "../../common/findFormAngular/dataSegm
 import { TipZoomMemoFormModule } from "../../common/tipZoomMemoForm/tipZoomMemoForm.module";
 import { LoginIdFindFormModule } from "../../common/findFormAngular/loginIdFindForm/loginIdFindForm.module";
 import { CommodityFindFormModule } from "../../common/findFormAngular/commodityFindForm/commodityFindForm.module";
+import { CorrectiveActionFindFormModule } from "../../common/findFormAngular/correctiveActionFindForm/correctiveActionFindForm.module";
+import { NonconformanceFindFormModule } from "../../common/findFormAngular/nonconformanceFindForm/nonconformanceFindForm.module";
+import { ComplaintFindFormModule } from "../../common/findFormAngular/complaintFindForm/complaintFindForm.module";
+import { AuditFindFormModule } from "../../common/findFormAngular/auditFindForm/auditFindForm.module";
+import { ChangeManagementFindFormModule } from "../../common/findFormAngular/changeManagementFindForm/changeManagementFindForm.module";
 
 @NgModule({
   imports: [
@@ -57,6 +62,11 @@ import { CommodityFindFormModule } from "../../common/findFormAngular/commodityF
     TipZoomMemoFormModule,
     LoginIdFindFormModule,
     CommodityFindFormModule,
+    CorrectiveActionFindFormModule,
+    NonconformanceFindFormModule,
+    ComplaintFindFormModule,
+    AuditFindFormModule,
+    ChangeManagementFindFormModule,
     UIRouterModule.forChild({
       states: [
         caIdentificationState

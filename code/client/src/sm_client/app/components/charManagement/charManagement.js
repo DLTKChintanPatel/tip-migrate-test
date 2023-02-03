@@ -1,4 +1,4 @@
-// LINT_TAG CFEEED82A6EBB0E69743F9318F945B85333A5A3126AEB0C00013FD6667ADAF77
+// LINT_TAG 6A73E226A5C420B83B930F097FFAD28F533A6BB4A567BB5EEF61AAEA9F520E2B
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -13,7 +13,7 @@ import charManagementFormView from './charManagementFormView/charManagementFormV
 import tipAdminUIDrawer from '../common/adminUiDrawer/adminUiDrawer';
 import PartNumberFindForm from '../common/partNumberFindForm/partNumberFindForm';
 import riSpecificCriteriaDetails from '../riAdministration/riSpecificCritreria/riSpecificCriteriaDetails/riSpecificCriteriaDetails';
-import specificCriteriaDetail from '../codeMaintenance/specificCriteria/specificCriteriaDetail/specificCriteriaDetail';
+// import { SpecificCriteriaFormViewModule } from '../codeMaintenance/specificCriteria/specificCriteriaFormView/specificCriteriaFormView.module';
 
 import 'angular-ui-sortable';
 
@@ -26,7 +26,7 @@ let charManagement = angular.module('app.charmanagement', [
     tipAdminUIDrawer.name,
     PartNumberFindForm.name,
     riSpecificCriteriaDetails.name,
-    specificCriteriaDetail.name
+    // SpecificCriteriaFormViewModule.name, // Need to import SpecificCriteriaFormViewModule after migration
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

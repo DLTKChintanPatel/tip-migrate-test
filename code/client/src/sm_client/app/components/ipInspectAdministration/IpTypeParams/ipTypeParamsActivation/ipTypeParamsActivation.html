@@ -186,14 +186,14 @@
                                             <fieldset class="scheduler-border">
                                                 <div class="row">
                                                     <div class="col-md-6 col-sm-6 col-xs-12 ">
-                                                        <input type="radio" value="S" [(ngModel)]="domain.selectedListRow.faiProcessType" (ngModelChange)="dataChanged()"
-                                                        [disabled]="domain.selectedListRow.firstReceipt == 'F' || !domain.setScreenAccess()"
+                                                        <input type="radio" value="S" name="faiType" [(ngModel)]="domain.selectedListRow.faiProcessType" (ngModelChange)="dataChanged()"
+                                                        [disabled]="domain.selectedListRow.faiProcessType == 'F' || !domain.setScreenAccess()"
                                                         (focus)="helpModalListener(vari[0].STANDARD, 'Activate_First_Article_Insp', 'bce3cc140c2ee897ca77e4fb1b4d7bba65fa6736f50d449e2b50b5285fa3c315:15')" >
                                                         <label>{{vari[0].STANDARD}}</label>
                                                     </div>
                                                     <div class="col-md-6 col-sm-6 col-xs-12 ">
-                                                        <input type="radio" value="A" [(ngModel)]="domain.selectedListRow.faiProcessType" (ngModelChange)="dataChanged()"
-                                                        [disabled]="domain.selectedListRow.firstReceipt == 'F' || !domain.setScreenAccess()"
+                                                        <input type="radio" value="A" name="faiType" [(ngModel)]="domain.selectedListRow.faiProcessType" (ngModelChange)="dataChanged()"
+                                                        [disabled]="domain.selectedListRow.faiProcessType == 'F' || !domain.setScreenAccess()"
                                                         (focus)="helpModalListener(vari[0].AS9102, 'Activate_First_Article_Insp', 'bce3cc140c2ee897ca77e4fb1b4d7bba65fa6736f50d449e2b50b5285fa3c315:16')" >
                                                         <label>{{vari[0].AS9102}}</label>
                                                     </div>
@@ -207,13 +207,13 @@
                                                 <legend class="scheduler-border" attr.title="{{vari[0].FIRST_ARTICLE_INSPECTION}}">{{vari[0].FIRST_ARTICLE_INSPECTION}}</legend>
                                                 <div class="row">
                                                     <div class="col-md-12 col-sm-12 col-xs-12 ">
-                                                        <input type="radio" value="O" [(ngModel)]="domain.selectedListRow.firstArticleKeyRel" (ngModelChange)="dataChanged()"
+                                                        <input type="radio" value="O" name="firstArticleKeyRel" [(ngModel)]="domain.selectedListRow.firstArticleKeyRel" (ngModelChange)="dataChanged()"
                                                         [disabled]="domain.selectedListRow.firstReceipt == 'F' || !domain.setScreenAccess()"
                                                         (focus)="helpModalListener(vari[0].PART_NUMBER_TO_OPERATION, 'First_Article_Relation', 'bce3cc140c2ee897ca77e4fb1b4d7bba65fa6736f50d449e2b50b5285fa3c315:17')" >
                                                         <label>{{vari[0].PART_NUMBER_TO_OPERATION}}</label>
                                                     </div>
                                                     <div class="col-md-12 col-sm-12 col-xs-12 ">
-                                                        <input type="radio" value="P" [(ngModel)]="domain.selectedListRow.firstArticleKeyRel" (ngModelChange)="dataChanged()"
+                                                        <input type="radio" value="P" name="firstArticleKeyRel" [(ngModel)]="domain.selectedListRow.firstArticleKeyRel" (ngModelChange)="dataChanged()"
                                                         [disabled]="domain.selectedListRow.firstReceipt == 'F' || !domain.setScreenAccess()"
                                                         (focus)="helpModalListener(vari[0].PART_NUMBER, 'First_Article_Relation', 'bce3cc140c2ee897ca77e4fb1b4d7bba65fa6736f50d449e2b50b5285fa3c315:18')" >
                                                         <label>{{vari[0].PART_NUMBER}}</label>
@@ -237,12 +237,12 @@
                                     <legend class="scheduler-border" attr.title="{{vari[0].LABELS}}">{{vari[0].LABELS}}</legend>
                                     <div class="row">
                                         <div class="col-md-12 col-sm-12 col-xs-12 ">
-                                            <input type="radio" value="0" [(ngModel)]="domain.selectedListRow.labelSn" (ngModelChange)="dataChanged()" [disabled]="!domain.setScreenAccess()"
+                                            <input type="radio" [value]="0" name="labelSn" [(ngModel)]="domain.selectedListRow.labelSn" (ngModelChange)="dataChanged()" [disabled]="!domain.setScreenAccess()"
                                             (focus)="helpModalListener(vari[0].NO_LABEL_PRINTING, 'Labels_GB', 'bce3cc140c2ee897ca77e4fb1b4d7bba65fa6736f50d449e2b50b5285fa3c315:19')">
                                             <label>{{vari[0].NO_LABEL_PRINTING}}</label>
                                         </div>
                                         <div class="col-md-12 col-sm-12 col-xs-12 ">
-                                            <input type="radio" value="1" [(ngModel)]="domain.selectedListRow.labelSn" (ngModelChange)="dataChanged()" [disabled]="!domain.setScreenAccess()"
+                                            <input type="radio" [value]="1" name="labelSn" [(ngModel)]="domain.selectedListRow.labelSn" (ngModelChange)="dataChanged()" [disabled]="!domain.setScreenAccess()"
                                             (focus)="helpModalListener(vari[0].ACTIVATE_LABEL_PRINTING, 'Labels_GB', 'bce3cc140c2ee897ca77e4fb1b4d7bba65fa6736f50d449e2b50b5285fa3c315:20')">
                                             <label>{{vari[0].ACTIVATE_LABEL_PRINTING}}</label>
                                         </div>

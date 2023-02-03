@@ -11,8 +11,8 @@ import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
 import * as dx from 'devextreme/dist/js/dx.all';
 import grid from '../../../../grid/grid';
-import operationCodeListComponent from '../../../../codeMaintenance/operationCode/operationCodeList/operationCodeList.component';
-import operationCodeListService from '../../../../codeMaintenance/operationCode/operationCodeList/operationCodeList.svc';
+import operationCodeListComponent from '../../../../codeMaintenance/operationCodeOld/operationCodeList/operationCodeList.component';
+import operationCodeListService from '../../../../codeMaintenance/operationCodeOld/operationCodeList/operationCodeList.svc';
 
 let mdManufacturingPlanOperationCodeList = angular.module('mdManufacturingPlanOperationCodeList', [
     'ui.router',
