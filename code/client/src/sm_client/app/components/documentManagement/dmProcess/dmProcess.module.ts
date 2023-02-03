@@ -16,6 +16,7 @@ import { LoginIdFindFormModule } from "../../common/findFormAngular/loginIdFindF
 import { DxHtmlEditorModule } from "devextreme-angular";
 import { DmSubscriptionModule } from "./dm-subscription/dm-subscription.module";
 import { DmListModule } from "./dmList/dmList.module";
+import { DmEvaluationModule } from "./dmEvaluation/dmEvaluation.module";
 
 @NgModule({
   imports: [
@@ -32,6 +33,7 @@ import { DmListModule } from "./dmList/dmList.module";
     LocationFindFormModule,
     DxHtmlEditorModule,
     DmSubscriptionModule,
+    DmEvaluationModule,
     UIRouterModule.forChild({
       states: [
         dmProcessState

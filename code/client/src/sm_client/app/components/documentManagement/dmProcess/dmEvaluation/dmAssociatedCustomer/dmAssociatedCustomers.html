@@ -1,0 +1,62 @@
+<!-- --ignore-html-conversion -->
+<div role="tabpanel" class="tab-pane active white-bk" id="repor">
+    <div class="row ">
+        <div class="col-md-8 col-xs-12">
+            <label>{{vari[0].ASSOCIATE_CUSTOMER_CAN_ONLY_BE_ADDED_AT_A_STATUS_OF_WE_WAITING_EVALUATION}}</label>
+        </div>
+        <div class="col-md-4">
+            <div class="pull-right">
+                <button class="btn" attr.title="{{vari[0].NEW}}"
+                    [disabled]="domain.relationDataEdited || relationIsScreenReadOnly" (click)="addRelation()">
+                    <i class="glyphicon glyphicon-plus noMargin"></i>
+                </button>
+                <button class="btn" attr.title="{{vari[0].DELETE}}"
+                    [disabled]="domain.relationDataEdited  || relationIsScreenReadOnly || disableDeleteButton || gridData.length == 0"
+                    (click)="openDeleteRelationConfirmation()">
+                    <i class="glyphicon glyphicon-minus noMargin"></i>
+                </button>
+                <button class="btn" attr.title="{{vari[0].SAVE}}"
+                    [disabled]="!domain.relationDataEdited || relationIsScreenReadOnly"
+                    (click)="saveRelationChanges()">
+                    <i class="glyphicon glyphicon-ok noMargin"></i>
+                </button>
+                <button class="btn" attr.title="{{vari[0].CANCEL}}"
+                    [disabled]="!domain.relationDataEdited || relationIsScreenReadOnly"
+                    (click)="cancelRelationChanges()">
+                    <i class="glyphicon glyphicon-remove noMargin"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-xs-12">
+            <tip-grid-angular #dmAssociatedCustomerGrid 
+                [gridContainer]="gridContainer" 
+                [gridConfig]="gridConfig"
+                [results]="gridData" 
+                [lang]="vari[0]" 
+                [templates]="[]">
+            </tip-grid-angular>
+        </div>
+    </div>
+</div>
+
+<ng-template #customerViewTemplate let-options="options">
+    <div class="cell-findform-editbox">
+        {{options.value}}
+        <i *ngIf="showFindFormEllipsis(options.data)" class="fa fa-ellipsis-v absolute-icon-middle-right"
+            (click)="openCustomerFindForm()"></i>
+    </div>
+</ng-template>
+
+<ng-template #customerEditTemplate let-options="options" class="cell-findform-editbox">
+    <div class="cell-findform-editbox">
+        <dx-text-box [value]="selectedRelation.approvalGroup" [maxLength]="8"
+            [inputAttr]="{'style': 'text-transform: uppercase'}" (onValueChanged)="customerChanged($event)">
+        </dx-text-box>
+        <i *ngIf="showFindFormEllipsis(options.data)" class="fa fa-ellipsis-v absolute-icon-middle-right"
+            (click)="openCustomerFindForm()"></i>
+    </div>
+</ng-template>
+
+<tip-customer-find-form *ngIf="customerFindForm.componentLoaded" (onOkClicked)="customerFindFormGridClickOK($event)"></tip-customer-find-form>

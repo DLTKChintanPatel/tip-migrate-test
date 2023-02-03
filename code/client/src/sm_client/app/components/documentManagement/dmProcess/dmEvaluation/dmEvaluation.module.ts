@@ -4,12 +4,14 @@ import { dmEvaluationState } from "./dmEvaluation.state";
 import { DmEvaluationComponent } from "./dmEvaluation.component";
 import { DmParentDocumentModule } from "./dmParentDocument/dmParentDocument.module";
 import { DmAssociatedSuppliersModule } from "./dmAssociatedSuppliers/dmAssociatedSuppliers.module";
+import { DmAssociatedCustomersModule } from "./dmAssociatedCustomer/dmAssociatedCustomers.module";
 
 
 @NgModule({
   imports: [
     DmParentDocumentModule,
     DmAssociatedSuppliersModule,
+    DmAssociatedCustomersModule,
     UIRouterModule.forChild({
         states: [
             dmEvaluationState

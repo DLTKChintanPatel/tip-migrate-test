@@ -184,6 +184,7 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
     treeListOptions: TipTreeListConfig<DocumentFamilyTreeView>;
     goingToStateWithoutSaving: string;
     zoomElement: TipQaUiElement;
+    chartWidth: string = "col-md-12";
     displayCheckOutModalResolve: (value: {success: boolean, comment: string}) => void;
     displayCheckInModalResolve:(value: {success: boolean, comment: string}) => void;
     displayUndoCheckOutModalResolve:(value: boolean) => void;
@@ -196,7 +197,7 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
 
 	ngOnInit(): void {
 		super.onInit();
-		this.stateName = tipSharedService.stateInfoService.getCurrentState();
+		this.stateName = this.tipSharedService.stateInfoService.getCurrentState();
         this.domain.loginIdFindFormOkMethod = this.loginIdFindFormGridClickOK.bind(this);
         this.initAttachmentBars();
         this.domain.updateDmType = this.updateDMType.bind(this);
@@ -2494,7 +2495,7 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
             },
             {
                 "id":                      "owner",
-                "elementType":             "searchableinput",
+                "elementType":             "mixedcasesearchableinput",
                 "displayLabelID":          "OWNER",
                 "isVisible":               true,
                 "isReadOnly":              false,

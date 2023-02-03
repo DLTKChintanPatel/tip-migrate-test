@@ -74,6 +74,6 @@ export class DmParentDocumentService {
     }
     
     validateAssignToData(request: NcBaseDTO, hideLoadPanel: boolean) {
-        return this.angularDataService.validateAssignToData(request, hideLoadPanel).pipe(map(result => result.body));
+        return this.angularDataService.validateAssignToData(request, hideLoadPanel);
     }
 }

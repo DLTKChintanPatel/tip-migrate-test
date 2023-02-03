@@ -18,6 +18,6 @@ export interface FindFormCustomerResponseDTO extends BaseDTO {
     phoneNumber?: string;
     faxNumber?: string;
     emailAddress?: string;
-    institution?: boolean;
+    institution?: string;
     siteId?: number;
 }

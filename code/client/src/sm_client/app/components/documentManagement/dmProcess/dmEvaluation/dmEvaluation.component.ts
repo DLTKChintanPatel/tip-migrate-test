@@ -15,10 +15,11 @@ import { generateRecordLockInfoMessage } from "src/sm_client/app/utils/recordLoc
 export class DmEvaluationComponent extends DmProcessCommonController implements OnInit, OnDestroy {
 
 	constructor(domain: DmProcessDomain, tipSharedService: TipSharedService, 
-        public dmProcessService: DmProcessService, private notificationService: NotificationService) {
+        public dmProcessService: DmProcessService, notificationService: NotificationService) {
         super("dmEvaluation", domain, tipSharedService, dmProcessService);
         this.domain = domain;
         this.dmProcessService = dmProcessService;
+        this.notificationService = notificationService;
     }
 
     ngOnInit(): void {

@@ -91,11 +91,6 @@ export class DmList extends  DmProcessCommonController implements OnInit, OnDest
             });
         }
 
-        this.subscribeToEventQueueService(this.domain, 'SEND_QB_PREP', () => {
-                $log.info("Broadcast for prep_querybuilder");
-                this.domain.dispatchEvent("PREP_QUERYBUILDER", this.queryArg);
-        });
-
         this.subscribeToEventQueueService(this.domain, 'SELECTED_ROW_CHANGED',  () => {
             this.changeSelectedRow();
         });

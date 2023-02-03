@@ -201,8 +201,7 @@ export class DmAssociatedSuppliers extends DmProcessCommonController implements 
             if (params.dmsn > 0) {
                 this.relationService.updateSaveRelationRecord(params).subscribe(data => {
                     if ((data.message != "RECORD_UPDATE") && (data.message != "RECORD_SAVE")) {
-                        let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                        this.showWarningMessage(data.message);
                     } else {
                         this.isCreatingNewRelation = false;
                         this.domain.relationDataEdited = false;
@@ -214,13 +213,10 @@ export class DmAssociatedSuppliers extends DmProcessCommonController implements 
                     }
                 });
             } else {
-                //alert("Invalid Document Number");
-                let warningMessage = this.vari[0].ENTER_VALID_DOCUMENT_NUMBER;
-                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.showWarningMessage("ENTER_VALID_DOCUMENT_NUMBER");
             }
         } else {
-            let warningMessage = this.vari[0].ENTER_VALID_DOCUMENT_NUMBER;
-            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            this.showWarningMessage("ENTER_VALID_DOCUMENT_NUMBER");
         }
     }
 
