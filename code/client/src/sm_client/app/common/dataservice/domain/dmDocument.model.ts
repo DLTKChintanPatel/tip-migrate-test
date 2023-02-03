@@ -26,7 +26,7 @@ export interface DmDocument extends BaseInterface {
      revSupersedesPreRev?: string;
      dateVerified?: Date;
      verifiedBy?: string;
-     docReviewDate?: Date;
+     docReviewDate?: string;
      isVerified?: string;
      businessUnit?: string;
      filename?: string;

@@ -1,6 +1,7 @@
 // LINT_TAG 4D2A125474AAE63BDCCBE8088D488E641BAD8F23F864CA88F8C2167D028B74B
 'use strict';
 import lodash from 'lodash';
+import $log from 'hlog';
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { DmAssociatedPartNumbersService } from './dmAssociatedPartNumbers.service';
@@ -20,6 +21,7 @@ import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
 import { isNullOrEmptyString } from 'src/sm_client/app/utils/objectUtils';
 import { GDmItemMasterRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gDmItemMasterRequestDTO.model';
 import { GDmItemMasterRel } from 'src/sm_client/app/common/dataservice/domain/gDmItemMasterRel.model';
+import { CleanUpEvents, StateTransitionInfo } from 'src/sm_client/app/components/baseComponent.controller';
 
 @Component({
     selector: 'dm-associated-part-numbers',
@@ -32,7 +34,6 @@ export class DmAssociatedPartNumbers extends DmProcessCommonController implement
     relationService: DmAssociatedPartNumbersService;
     selectedRelationIndex: number;
     selectedRelation: DmItemDTO;
-    selectedRelationOriginalData: DmItemDTO;
     relationIsScreenReadOnly: boolean;
     isCreatingNewRelation: boolean;
     disableDeleteButton: boolean;
@@ -43,6 +44,7 @@ export class DmAssociatedPartNumbers extends DmProcessCommonController implement
     gridContainer: string = "dmAssociatedPartNumbers";
     gridContainerGenericName: string;
     modifiedList: DmItemDTO[];
+    selectedRelationOriginalData: DmItemDTO;
     todayDate: Date;
     @ViewChild("dmAssociatedPartNumbersGrid") dataGrid: GridComponent;
     partNumberFindForm = new LazyLoadedChildHelper<PartNumberFindFormComponent>();
@@ -118,7 +120,6 @@ export class DmAssociatedPartNumbers extends DmProcessCommonController implement
                     this.selectedRelationIndex = this.gridData.indexOf(e.data);
                     e.component.selectRowsByIndexes([this.selectedRelationIndex]);
                 }
-                this.selectedRelationOriginalData = lodash.cloneDeep(this.selectedRelation);
             }
         };
         return gridConfig;
@@ -324,5 +325,45 @@ export class DmAssociatedPartNumbers extends DmProcessCommonController implement
         } else {
             this.modifiedList.push(this.selectedRelation);
         }
+    }
+
+    cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
+        $log.info("cleanup eventType =" + eventType);
+        switch (eventType) {
+            case "stateChange":
+                if (transitionInfo) {
+                    //Need to show warning when user wants to navigate to different screen without creating a DM
+                    if (!this.domain.isFromUIConfiguration && !this.domain.saveDataDisable && this.domain.dmData.dmRecord && this.domain.dmData.dmRecord.dmsn) {
+                        this.goingToStateWithoutSaving =  transitionInfo.goingToState;
+                        //added because state reload is used on cancel changes
+                        let warningMessage = this.vari[0].WARN_ON_NAVIGATION;
+                        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+                            .then(response => {
+                                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                                    if (this.goingToStateWithoutSaving) {
+                                        this.domain.saveDataDisable = true;
+                                        this.domain.resetDmData();
+                                        this.uiRouter.stateService.go(this.goingToStateWithoutSaving, {});
+                                    }
+                                }
+                            });
+                        return false;
+                    }
+                }
+                super.cleanup();
+                $log.info("goingtostate=", transitionInfo.goingToState);
+                if (!transitionInfo.goingToState.includes("dmprocess") || transitionInfo.goingToState.includes("dmprocess.dmlist")) {
+                    this.unlockDocument();
+                }
+                break;
+            case "unloadHandler": {
+                super.cleanup("unloadHandler");
+                break;
+            }
+            case "tip:logout":
+                super.cleanup();
+                this.unlockDocument(true);
+        }
+        return true;
     }
 }

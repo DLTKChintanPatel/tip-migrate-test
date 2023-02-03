@@ -1970,12 +1970,6 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
     //     showModal("#warningMessYesNoDm").modal("show");
     // }
 
-    saveData() {
-        TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
-            this.domain.dispatchEvent("DM_SAVE_CHANGES");
-        });
-    }
-
     cancelChanges() {
         TipAttachmentBarComponent.cancelAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
             this.domain.dispatchEvent("DM_CANCEL_CHANGES");

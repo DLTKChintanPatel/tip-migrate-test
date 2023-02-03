@@ -184,7 +184,6 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
     parentDmNumber: number;
     dmNodeView: DocumentFamilyNodeView;
     treeListOptions: TipTreeListConfig<DocumentFamilyTreeView>;
-    goingToStateWithoutSaving: string;
     zoomElement: TipQaUiElement;
     chartWidth: string = "col-md-12";
     displayCheckOutModalResolve: (value: {success: boolean, comment: string}) => void;
@@ -846,8 +845,6 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
                                 }
                             }
                         });
-                    } else {
-                        //TODO: show warn
                     }
                 });
             }
@@ -938,20 +935,6 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
         } else {
             this.domain.saveDataDisable = true;
             this.listGridSelect(this.domain.selectedListRow, false);
-        }
-    }
-
-    warningClickOk(): void {
-        this.doFocus();
-    }
-
-    doFocus(): void {
-        if (this.focusId) { //set focus for validation.
-            let self = this;
-            setTimeout(() => {
-                $('#' + this.focusId).focus();
-                this.focusId = "";
-            }, 300);
         }
     }
 
@@ -3238,117 +3221,5 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
     allowObsVdDocPrint(): boolean {
         return !(this.domain.dmData.dmRecord.dmStatus === "OBS" || this.domain.dmData.dmRecord.dmStatus === "VD")
             || this.domain.getPwadmin().alwObsoleteDocPrint == "T";
-    }
-
-    handleValidationErrors(message: string): void {
-        if (message.indexOf("exception") >= 0 || !this.IsJsonString(message)) {
-            this.messageDialogBoxService.show(this.getVariMessage(message), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-                if (message === "PLEASE_ENTER_VALID_PROGRAM_CODE_BEFORE_CONTINUING") {
-                    this.focusId = "programCode";
-                    if (this.warningClickOk != null) {
-                        this.warningClickOk();
-                    }
-                }
-            });
-        } else {
-            let savedDataWarningMsgs = [];
-            this.userAcceptedAllWarnings = false;
-
-            let errors = JSON.parse(message);
-            let validData = true;
-            let str = "";
-            let errorMsg = "";
-            for (let i = 0; i < errors.length; i++) {
-                if (errors[i].validationType == 'V' || errors[i].validationType == 'N') {
-                    validData = false;
-                    let label = '';
-                    if (this.lookUpUIElementById) {
-                        label = this.getElementByBindValueForValidationOnly(errors[i].fieldName).displayLabelID;
-                    } else {
-                        label = this.getDisplayLabel(errors[i].fieldName);
-                    }
-
-                    str = this.vari[0].ENTER_VALID_VARIABLE;
-                    errorMsg += str.replace("%1%", this.vari[0][label]) + '\n';
-                    this.focusId = errors[i].fieldName;
-                    // if (this.focusId == "") {
-                    //     this.focusId = errors[i].fieldName;
-                    // }
-                } else {
-                    savedDataWarningMsgs.push(errors[i].fieldName);
-                }
-            }
-
-            if (!validData) {
-                // If there are Errors, user cannot continue.
-                savedDataWarningMsgs = [];
-
-                this.messageDialogBoxService.show(this.getVariMessage(errorMsg), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-                    if (this.warningClickOk != null) {
-                        this.warningClickOk();
-                    }
-                });
-            } else {
-                // If there are Warnings, user must accept them to continue
-                if (savedDataWarningMsgs && savedDataWarningMsgs.length) {
-                    this.showNextWarningMessage(savedDataWarningMsgs);
-                }
-            }
-        }
-    }
-
-    showNextWarningMessage(savedDataWarningMsgs: string[]): void {
-        if (savedDataWarningMsgs.length) {
-            let fieldName = savedDataWarningMsgs.pop();
-            let errorMsg = this.vari[0].YES_NO_VARIABLE;
-            let label = '';
-            if (this.lookUpUIElementById) {
-                label = this.getElementByBindValueForValidationOnly(fieldName).displayLabelID;
-            } else {
-                label = this.getDisplayLabel(fieldName);
-            }
-            errorMsg = errorMsg.replace("%1%", this.vari[0][label]);
-            this.messageDialogBoxService.show(this.getVariMessage(errorMsg), this.enums.MESSAGE_DIALOG_BOX.YESNO)
-                .then(response => {
-                    if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                        this.showNextWarningMessage(savedDataWarningMsgs);
-                    } else {
-                        this.focusId = fieldName;
-                        if (this.warningClickOk != null) {
-                            this.warningClickOk();
-                        }
-                    }
-                });
-        } else {
-            this.userAcceptedAllWarnings = true;
-            this.saveData();
-        }
-    }
-
-    getElementByBindValueForValidationOnly(bindValue: string): TipQaUiElement {
-        return this.lookUpUIElementById.get(bindValue);
-    }
-
-    getDisplayLabel(fieldName: string): string {
-        let label = '';
-        if (fieldName == "factoryCode") {
-            label = 'FACTORY_CODE';
-        }
-        if (fieldName == "project") {
-            label = 'PROJECT';
-        }
-        if (fieldName == "contract") {
-            label = 'CONTRACT';
-        }
-        if (fieldName == "priorityRating") {
-            label = 'PRIORITY_RATING';
-        }
-        if (fieldName == "dmCategory") {
-            label = 'DM_CATEGORY_CODE';
-        }
-        if (fieldName == "programCode") {
-            label = 'PROGRAM_CODE';
-        }
-        return label;
     }
 }

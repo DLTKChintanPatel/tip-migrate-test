@@ -19,7 +19,7 @@ import { DataSegmentFindFormComponent, DataSegmentFindFormEvent } from "../../co
 import { TipQaUiElement, TipQaUiElementId } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
 import lodash from "lodash";
 import { CustomElementGetRequestDTO } from "src/sm_client/app/common/dataservice/dto/customElementGetRequestDTO.model";
-import { TipAttachmentSettings } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
+import { TipAttachmentBarComponent, TipAttachmentSettings } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import { DmCustomDataGetRequestDTO } from "src/sm_client/app/common/dataservice/dto/dmCustomDataGetRequestDTO.model";
 import { DmCustomData } from "src/sm_client/app/common/dataservice/domain/dmCustomData.model";
 import { frmtDateDetailedToDate, frmtDateToDate } from "src/sm_client/app/utils/dateUtils";
@@ -34,6 +34,7 @@ import { LoginIdFindFormEvent } from "../../common/findFormAngular/loginIdFindFo
 import { DmCreateAttachmentWithoutContentDTO } from "src/sm_client/app/common/dataservice/dto/dmCreateAttachmentWithoutContentDTO.model";
 import { DmDocument } from "src/sm_client/app/common/dataservice/domain/dmDocument.model";
 import { TipUiSortableOptions } from '../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component';
+import { NotificationService } from 'src/sm_client/app/common/notification/notification.svc';
 
 export type AttachmentUploadDTO = {
     "file"?: File,
@@ -68,7 +69,10 @@ export class DmProcessCommonController extends BaseComponentController {
     isFromUIConfiguration: boolean;
     goToApprovals: boolean;
     receiving: boolean;
-    notificationService: any;
+    notificationService: NotificationService;
+    goingToStateWithoutSaving: string;
+    userAcceptedAllWarnings: boolean;
+    focusId: string;
 
 
     constructor(public name: string, public domain: DmProcessDomain, public tipSharedService: TipSharedService, 
@@ -771,5 +775,136 @@ export class DmProcessCommonController extends BaseComponentController {
             }
             this.notificationService.subscribe("DM" + record.dmsn + this.userData.businessUnit, this);
         }
+    }
+
+    handleValidationErrors(message: string): void {
+        if (message.indexOf("exception") >= 0 || !this.IsJsonString(message)) {
+            this.messageDialogBoxService.show(this.getVariMessage(message), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                if (message === "PLEASE_ENTER_VALID_PROGRAM_CODE_BEFORE_CONTINUING") {
+                    this.focusId = "programCode";
+                    if (this.warningClickOk != null) {
+                        this.warningClickOk();
+                    }
+                }
+            });
+        } else {
+            let savedDataWarningMsgs = [];
+            this.userAcceptedAllWarnings = false;
+
+            let errors = JSON.parse(message);
+            let validData = true;
+            let str = "";
+            let errorMsg = "";
+            for (let i = 0; i < errors.length; i++) {
+                if (errors[i].validationType == 'V' || errors[i].validationType == 'N') {
+                    validData = false;
+                    let label = '';
+                    if (this.lookUpUIElementById) {
+                        label = this.getElementByBindValueForValidationOnly(errors[i].fieldName).displayLabelID;
+                    } else {
+                        label = this.getDisplayLabel(errors[i].fieldName);
+                    }
+
+                    str = this.vari[0].ENTER_VALID_VARIABLE;
+                    errorMsg += str.replace("%1%", this.vari[0][label]) + '\n';
+                    this.focusId = errors[i].fieldName;
+                    // if (this.focusId == "") {
+                    //     this.focusId = errors[i].fieldName;
+                    // }
+                } else {
+                    savedDataWarningMsgs.push(errors[i].fieldName);
+                }
+            }
+
+            if (!validData) {
+                // If there are Errors, user cannot continue.
+                savedDataWarningMsgs = [];
+
+                this.messageDialogBoxService.show(this.getVariMessage(errorMsg), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                    if (this.warningClickOk != null) {
+                        this.warningClickOk();
+                    }
+                });
+            } else {
+                // If there are Warnings, user must accept them to continue
+                if (savedDataWarningMsgs && savedDataWarningMsgs.length) {
+                    this.showNextWarningMessage(savedDataWarningMsgs);
+                }
+            }
+        }
+    }
+
+    showNextWarningMessage(savedDataWarningMsgs: string[]): void {
+        if (savedDataWarningMsgs.length) {
+            let fieldName = savedDataWarningMsgs.pop();
+            let errorMsg = this.vari[0].YES_NO_VARIABLE;
+            let label = '';
+            if (this.lookUpUIElementById) {
+                label = this.getElementByBindValueForValidationOnly(fieldName).displayLabelID;
+            } else {
+                label = this.getDisplayLabel(fieldName);
+            }
+            errorMsg = errorMsg.replace("%1%", this.vari[0][label]);
+            this.messageDialogBoxService.show(this.getVariMessage(errorMsg), this.enums.MESSAGE_DIALOG_BOX.YESNO)
+                .then(response => {
+                    if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                        this.showNextWarningMessage(savedDataWarningMsgs);
+                    } else {
+                        this.focusId = fieldName;
+                        if (this.warningClickOk != null) {
+                            this.warningClickOk();
+                        }
+                    }
+                });
+        } else {
+            this.userAcceptedAllWarnings = true;
+            this.saveData();
+        }
+    }
+
+    getElementByBindValueForValidationOnly(bindValue: string): TipQaUiElement {
+        return this.lookUpUIElementById.get(bindValue);
+    }
+
+    getDisplayLabel(fieldName: string): string {
+        let label = '';
+        if (fieldName == "factoryCode") {
+            label = 'FACTORY_CODE';
+        }
+        if (fieldName == "project") {
+            label = 'PROJECT';
+        }
+        if (fieldName == "contract") {
+            label = 'CONTRACT';
+        }
+        if (fieldName == "priorityRating") {
+            label = 'PRIORITY_RATING';
+        }
+        if (fieldName == "dmCategory") {
+            label = 'DM_CATEGORY_CODE';
+        }
+        if (fieldName == "programCode") {
+            label = 'PROGRAM_CODE';
+        }
+        return label;
+    }
+
+    warningClickOk(): void {
+        this.doFocus();
+    }
+
+    doFocus(): void {
+        if (this.focusId) { //set focus for validation.
+            setTimeout(() => {
+                $('#' + this.focusId).focus();
+                this.focusId = "";
+            }, 300);
+        }
+    }
+
+    saveData() {
+        TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
+            this.domain.dispatchEvent("DM_SAVE_CHANGES");
+        });
     }
 }

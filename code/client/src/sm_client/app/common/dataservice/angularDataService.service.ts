@@ -6663,11 +6663,11 @@ getExportLicenseAuditTrailData(params: ExportLicenseGetRequestDTO) {
     }
 
     saveOrUpdateDmChildDocument(params: DmChildDocsRequestDTO) {
-        return this.doPut<DmChildListResponseDTO>("dm/saveOrUpdateDmChildDocument", params);
+        return this.doPut<DmChildListResponseDTO>("dm/saveOrUpdateDmChildDocument", params).pipe(map(response => response.body));
     }
 
     deleteDmChildDocument(params: DmChildDocs) {
-        return this.doPut<ResultDTO>("dm/deleteDmChildDocument", params);
+        return this.doPut<ResultDTO>("dm/deleteDmChildDocument", params).pipe(map(response => response.body));
     }
 
     getDmChildDocumentList(params: DmChildDocs) {

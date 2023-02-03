@@ -48,7 +48,6 @@ export class DmAssociatedCustomers extends DmProcessCommonController implements 
     gridConfig: TipGridConfig<DmCustomersDTO>;
     gridContainer: string;
     gridContainerGenericName: string;
-    goingToStateWithoutSaving: string;
     stateName: string;
     todayDate: Date;
     @ViewChild("dmAssociatedCustomerGrid") dataGrid: GridComponent;

@@ -43,7 +43,6 @@ export class DmAssociatedSuppliers extends DmProcessCommonController implements 
     gridConfig: TipGridConfig<DmSupplierDTO>;
     gridContainer: string;
     gridContainerGenericName: string;
-    goingToStateWithoutSaving: string;
     stateName: string;
     @ViewChild("dmAssociatedSuppliersGrid") dataGrid: GridComponent;
     supplierFindForm = new LazyLoadedChildHelper<SupplierFindFormComponent>();
