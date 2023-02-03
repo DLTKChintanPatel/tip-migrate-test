@@ -90,8 +90,7 @@ export class CmProcessingService {
                     "dataSource":  self.cmRecord.changeClassificationList,
                     "valueExpr":   "id",
                     "displayExpr": "name"
-                },
-                "cellTemplate": "changeClassificationTemplate",
+                }
             },
             {
                 "alignment":    'center',
@@ -102,8 +101,7 @@ export class CmProcessingService {
                     "dataSource":  self.cmRecord.categoryList,
                     "valueExpr":   "id",
                     "displayExpr": "name"
-                },
-                "cellTemplate": "categoryTemplate",
+                }
             },
             {
                 "alignment":    'center',
@@ -114,16 +112,14 @@ export class CmProcessingService {
                     "dataSource":  self.cmRecord.changeDispositionList,
                     "valueExpr":   "id",
                     "displayExpr": "name"
-                },
-                "cellTemplate": "changeDispositionTemplate",
+                }
             },
             {
                 "alignment":    'center',
                 "minWidth":     120,
                 "dataType":     'string',
                 "dataField":    'changeEffectivity',
-                "caption":      lang['CHANGE_EFFECTIVITY'],
-                "cellTemplate": "changeEffectivityTemplate",
+                "caption":      lang['CHANGE_EFFECTIVITY']
             },
             {
                 "alignment":    'center',

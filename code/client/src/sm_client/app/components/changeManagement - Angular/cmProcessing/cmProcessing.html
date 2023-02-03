@@ -84,10 +84,6 @@
                         [templates]="[
                             {templateName: 'partNumberTemplate', template: partNumberTemplate},
                             {templateName: 'dmNumberTemplate', template: dmNumberTemplate},
-                            {templateName: 'changeClassificationTemplate', template: changeClassificationTemplate},
-                            {templateName: 'categoryTemplate', template: categoryTemplate},
-                            {templateName: 'changeDispositionTemplate', template: changeDispositionTemplate},
-                            {templateName: 'changeEffectivityTemplate', template: changeEffectivityTemplate},
                             {templateName: 'ncNumberTemplate', template: ncNumberTemplate},
                             {templateName: 'caNumberTemplate', template: caNumberTemplate},
                             {templateName: 'chNumberTemplate', template: chNumberTemplate},
@@ -110,34 +106,10 @@
 </ng-template>
 
 <ng-template #dmNumberTemplate let-options="options">
-    <div [ngClass]="{'tip-red-background': isNullOrEmpty(options.data.dmNum) && cmType && cmType.reqDmNumber == 'T'}">
+    <div>
         {{options.data.dmNum}}
         <i class="fa fa-eraser pull-right cell-findform" (click)="clearProcessingGridFieldsValues(options.rowIndex, 'dmNum')"></i>
         <i class="fa fa-ellipsis-v pull-right cell-findform" (click)="openDmNumberFindForm($event, null, options.rowIndex)"></i>
-    </div>
-</ng-template>
-
-<ng-template #changeClassificationTemplate let-options="options">
-    <div [ngClass]="{'tip-red-background': isNullOrEmpty(options.data.changeClassification) && cmType && cmType.reqChangeClassification == 'T'}">
-        {{options.data.changeClassification}}
-    </div>
-</ng-template>
-
-<ng-template #categoryTemplate let-options="options">
-    <div [ngClass]="{'tip-red-background': isNullOrEmpty(options.data.category) && cmType && cmType.reqCategoryCode == 'T'}">
-        {{options.data.category}}
-    </div>
-</ng-template>
-
-<ng-template #changeDispositionTemplate let-options="options">
-    <div [ngClass]="{'tip-red-background': isNullOrEmpty(options.data.changeDisposition) && cmType && cmType.forceChangeDisposition == 'T'}">
-        {{options.data.changeDisposition}}
-    </div>
-</ng-template>
-
-<ng-template #changeEffectivityTemplate let-options="options">
-    <div [ngClass]="{'tip-red-background': isNullOrEmpty(options.data.changeEffectivity) && cmType && cmType.reqChangeEffectivity == 'T'}">
-        {{options.data.changeEffectivity}}
     </div>
 </ng-template>
 

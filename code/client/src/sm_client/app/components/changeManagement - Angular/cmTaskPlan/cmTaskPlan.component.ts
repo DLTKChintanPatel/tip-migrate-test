@@ -44,6 +44,7 @@ import { ValueChangedEvent } from 'devextreme/ui/text_box';
 import { ValueChangedEvent as NumberBoxValueChangedEvent } from "devextreme/ui/number_box";
 import { InfoDrilldownRequestDTO } from 'src/sm_client/app/common/dataservice/dto/infoDrilldownRequestDTO.model';
 import { Properties } from 'devextreme/ui/html_editor';
+import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 
 @Component({
     selector: 'cm-task-plan',
@@ -450,9 +451,9 @@ export class CmTaskPlanComponent extends ChangemanagementCommonController implem
         let failedRowData = null;
         this.cmTaskPlanGridData.forEach(row => {
             if (this.domain.cmData.cmType.reqTaskActionDueDate == 'T' &&
-                !this.isNullOrEmpty(row.assignTo) &&
-                this.isNullOrEmpty(row.dateActionDue) &&
-                this.isNullOrEmpty(row.daysRequired)) {
+                !isNullOrEmpty(row.assignTo) &&
+                isNullOrEmpty(row.dateActionDue) &&
+                isNullOrEmpty(row.daysRequired)) {
                 errorMsg += ", " + row.taskCode;
                 if (!failedRowData) {
                     failedRowData = row;
@@ -769,7 +770,7 @@ export class CmTaskPlanComponent extends ChangemanagementCommonController implem
                 "taskSequence":          ++lastSequence,
                 "taskPlanMtsn":          selectedRows[i].taskPlanMtsn,
                 "attachGrpTaskPlan":     selectedRows[i].attachGrpTaskPlan,
-                "isTaskPlanTextRevised": this.isNullOrEmpty(selectedRows[i].taskPlanMtsn) ? "F" : "T",
+                "isTaskPlanTextRevised": isNullOrEmpty(selectedRows[i].taskPlanMtsn) ? "F" : "T",
                 "taskPlanText":          null,
                 "resultMtsn":            0,
                 "attachGrpResult":       0,
@@ -1101,7 +1102,7 @@ export class CmTaskPlanComponent extends ChangemanagementCommonController implem
     }
 
     validateTaskSequence(e: NumberBoxValueChangedEvent, options: ColumnEditCellTemplateData): boolean {
-        if (this.isNullOrEmpty(e.value)) {
+        if (isNullOrEmpty(e.value)) {
             let cellElement: HTMLElement = GridComponent.getCellElement(options);
             let rowIndex: number = options.rowIndex;
             this.showMessageBox("INVALID_TASK_SEQUENCE", MESSAGE_DIALOG_BOX.OK).then(() => {

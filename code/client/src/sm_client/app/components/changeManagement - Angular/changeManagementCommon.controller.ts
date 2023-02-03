@@ -1038,7 +1038,7 @@ export class ChangemanagementCommonController extends BaseComponentController {
         switch (cmRecord.cmStatus) {
             case "NEW":
                 //Target status WP
-                if (!this.isNullOrEmpty(cmType.loginApprWpAssignee)) {
+                if (!isNullOrEmpty(cmType.loginApprWpAssignee)) {
                     reassignInfo = {
                         ...reassignInfo,
                         "reassignCmRecord":    true,
@@ -1053,7 +1053,7 @@ export class ChangemanagementCommonController extends BaseComponentController {
                 }
                 break;
             case "WA":
-                if (!this.isNullOrEmpty(cmType.loginApprWclAssignee)) {
+                if (!isNullOrEmpty(cmType.loginApprWclAssignee)) {
                     reassignInfo = {
                         ...reassignInfo,
                         "reassignCmRecord":    true,
@@ -1418,7 +1418,7 @@ export class ChangemanagementCommonController extends BaseComponentController {
         if ( cmRecord && cmRecord.cmSupplier ) {
             let params = {
                 "supplier":     cmRecord.cmSupplier,
-                "siteCode":     this.isNullOrEmpty( cmRecord.siteCode ) ? this.userData.businessUnitObj.defaultSiteCode : cmRecord.siteCode,
+                "siteCode":     isNullOrEmpty( cmRecord.siteCode ) ? this.userData.businessUnitObj.defaultSiteCode : cmRecord.siteCode,
                 "businessUnit": cmRecord.businessUnit
             };
             this.dataService.getSupplierDefaultContacts(params).then(data => {
@@ -1467,9 +1467,5 @@ export class ChangemanagementCommonController extends BaseComponentController {
                     businessUnit: this.userData.businessUnit
                 });
             })
-    }
-
-    isNullOrEmpty(field: any): boolean {
-        return isNullOrEmpty(field);
     }
 }

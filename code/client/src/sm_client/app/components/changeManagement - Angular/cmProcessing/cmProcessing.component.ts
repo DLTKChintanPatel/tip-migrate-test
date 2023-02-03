@@ -56,7 +56,7 @@ import { Nonconform } from "src/sm_client/app/common/dataservice/domain/nonconfo
 import { FindFormDmNumberRecordDTO } from "src/sm_client/app/common/dataservice/dto/findFormDmNumberRecordDTO.model";
 import { GridComponent } from "../../tipBasicComponents/grid/grid.component";
 import { GridHelper } from "../../tipBasicComponents/grid/gridHelper.util";
-import DxDataGrid, { Column } from 'devextreme/ui/data_grid';
+import DxDataGrid, { CellPreparedEvent, Column } from 'devextreme/ui/data_grid';
 import { TempEmptyModel } from "src/sm_client/app/common/dataservice/domain/tempEmptyModel.model";
 import { CmTypeHist } from "src/sm_client/app/common/dataservice/domain/cmTypeHist.model";
 
@@ -1469,17 +1469,7 @@ export class CmProcessingComponent extends ChangemanagementCommonController impl
         };
 
         gridConfig.onEditorPreparing = (e) => {
-            // if (upperCaseColumns.includes(e.dataField)) {
-            //     e.editorElement.classList.add("uppercase");
-            // }
             e.editorOptions.onValueChanged = (args) => {
-                // if (this.domain.processingGridDataEdited == false) {
-                //     if (e.row.data) {
-                //         this.currentProcessingGridRecordIndex = this.cmProcessingGridData.indexOf(e.row.data);
-                //         e.component.selectRows([this.currentProcessingGridRecord], false);
-                //     }
-                //     this.currentProcessingGridOriginalRecord = lodash.cloneDeep(this.currentProcessingGridRecord);
-                // }
                 if (upperCaseColumns.includes(e.dataField)) {
                     args.value = args.value.toUpperCase();
                 }
@@ -1495,6 +1485,43 @@ export class CmProcessingComponent extends ChangemanagementCommonController impl
                 e.cancel = true;
             }
         };
+        
+        gridConfig.onCellPrepared = (e: CellPreparedEvent) =>{
+            if (e.rowType == "data") {
+                if (e.column.dataField === 'dmNum') {
+                    if (isNullOrEmpty(e.value) && this.domain.getCmType() && this.domain.getCmType().reqDmNumber == 'T') {
+                        $(e.cellElement).addClass('tip-red-background');
+                    } else {
+                        $(e.cellElement).removeClass('tip-red-background');
+                    }
+                } else if (e.column.dataField === 'changeClassification') {
+                    if (isNullOrEmpty(e.value) && this.domain.getCmType() && this.domain.getCmType().reqChangeClassification == 'T') {
+                        $(e.cellElement).addClass('tip-red-background');
+                    } else {
+                        $(e.cellElement).removeClass('tip-red-background');
+                    }
+                } else if (e.column.dataField === 'category') {
+                    if (isNullOrEmpty(e.value) && this.domain.getCmType() && this.domain.getCmType().reqCategoryCode == 'T') {
+                        $(e.cellElement).addClass('tip-red-background');
+                    } else {
+                        $(e.cellElement).removeClass('tip-red-background');
+                    }
+                } else if (e.column.dataField === 'changeDisposition') {
+                    if (isNullOrEmpty(e.value) && this.domain.getCmType() && this.domain.getCmType().forceChangeDisposition == 'T') {
+                        $(e.cellElement).addClass('tip-red-background');
+                    } else {
+                        $(e.cellElement).removeClass('tip-red-background');
+                    }
+                } else if (e.column.dataField === 'changeEffectivity') {
+                    if (isNullOrEmpty(e.value) && this.domain.getCmType() && this.domain.getCmType().reqChangeEffectivity == 'T') {
+                        $(e.cellElement).addClass('tip-red-background');
+                    } else {
+                        $(e.cellElement).removeClass('tip-red-background');
+                    }
+                }
+            }
+        };
+
         gridConfig.stateStoring = this.cmProcessingGridHelper.initGridStateStoring(this.gridSettings);
         gridConfig.toolbar = this.cmProcessingGridHelper.getToolBarConfig(gridConfig.columns);
 
