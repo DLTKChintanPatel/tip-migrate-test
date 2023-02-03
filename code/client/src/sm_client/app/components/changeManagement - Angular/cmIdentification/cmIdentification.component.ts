@@ -446,7 +446,7 @@ export class CmIdentificationComponent extends ChangemanagementCommonController 
             },
             "update": () => {
                 if (this.receiving) {
-                    this[viewName].map(function (i) {
+                    this[viewName].map((i) => {
                         if (i.validationType == 'D') {
                             i.validationType = 'O';
                         }

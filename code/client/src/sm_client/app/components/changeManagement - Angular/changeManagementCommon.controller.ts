@@ -1166,7 +1166,7 @@ export class ChangemanagementCommonController extends BaseComponentController {
         return errorAndWarningMessageObj;
     }
 
-    prepareErrorMessage(invalidFields: string[]) {
+    prepareErrorMessage(invalidFields: string[]): string {
         let errorMessage = '';
         this.focusId = invalidFields[0];
         invalidFields.forEach(key => {

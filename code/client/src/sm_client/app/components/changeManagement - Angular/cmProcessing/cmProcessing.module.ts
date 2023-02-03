@@ -2,7 +2,13 @@ import { CommonModule } from "@angular/common";
 import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
 import { UIRouterModule } from "@uirouter/angular";
+import { ChangeManagementFindFormModule } from "../../common/findFormAngular/changeManagementFindForm/changeManagementFindForm.module";
+import { ComplaintFindFormModule } from "../../common/findFormAngular/complaintFindForm/complaintFindForm.module";
+import { CorrectiveActionFindFormModule } from "../../common/findFormAngular/correctiveActionFindForm/correctiveActionFindForm.module";
 import { DataSegmentFindFormModule } from "../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.module";
+import { DmNumberFindFormModule } from "../../common/findFormAngular/dmNumberFindForm/dmNumberFindForm.module";
+import { NonconformanceFindFormModule } from "../../common/findFormAngular/nonconformanceFindForm/nonconformanceFindForm.module";
+import { PartNumberFindFormModule } from "../../common/findFormAngular/partNumberFindForm/partNumberFindForm.module";
 import { ReassigneeFindFormModule } from "../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.module";
 import { TipInfoDrilldownModule } from "../../common/tipInfoDrilldown/tipInfoDrilldown.module";
 import { TipZoomMemoFormModule } from "../../common/tipZoomMemoForm/tipZoomMemoForm.module";
@@ -20,15 +26,21 @@ import { cmProcessingState } from "./cmProcessing.state";
         CommonModule,
         GridModule,
         FormsModule,
-        TipZoomMemoFormModule,
-        TipInfoDrilldownModule,
-        DataSegmentFindFormModule,
+        TipAttachmentBarModule,
+        TipAdminUiDrawerModule,
         TipUiSortableModule,
         TipQaUiModule,
+        DataSegmentFindFormModule,
         TipValidationTypeInfoModule,
-        TipAdminUiDrawerModule,
+        TipZoomMemoFormModule,
+        TipInfoDrilldownModule,
         ReassigneeFindFormModule,
-        TipAttachmentBarModule,
+        PartNumberFindFormModule,
+        DmNumberFindFormModule,
+        NonconformanceFindFormModule,
+        CorrectiveActionFindFormModule,
+        ComplaintFindFormModule,
+        ChangeManagementFindFormModule,
         UIRouterModule.forChild({
           states: [
             cmProcessingState

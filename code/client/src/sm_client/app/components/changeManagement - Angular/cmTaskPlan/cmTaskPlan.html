@@ -104,40 +104,63 @@
     <div class="cell-findform-editbox">
         {{options.value}}
         <i *ngIf="!isScreenReadOnly()" 
-            class="fa fa-ellipsis-v absolute-icon-middle-right" (click)="openDmTaskCodeFindForm(options.rowIndex)"></i>
+            class="fa fa-ellipsis-v pull-right cell-findform" 
+            (click)="openDmTaskCodeFindForm(options.rowIndex)">
+        </i>
     </div>
 </ng-template>
 
-<ng-template #taskCodeEditTemplate let-options="options" class="cell-findform-editbox">
+<ng-template #taskCodeEditTemplate let-options="options">
     <div class="cell-findform-editbox">
-        <dx-text-box [value]="options.value" [maxLength]="10"  [inputAttr]="{'style': 'text-transform: uppercase'}" (onValueChanged)="validateAndSetTaskCode($event, options)">
+        <dx-text-box 
+            [value]="options.value" 
+            [maxLength]="10"  
+            [inputAttr]="{'style': 'text-transform: uppercase'}" 
+            (onValueChanged)="validateAndSetTaskCode($event, options)">
         </dx-text-box>
         <i *ngIf="!isScreenReadOnly()"
-            class="fa fa-ellipsis-v absolute-icon-middle-right" (click)="openDmTaskCodeFindForm(options.rowIndex)"></i>
+            class="fa fa-ellipsis-v pull-right form-control-feedback" 
+            style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px"
+            (click)="openDmTaskCodeFindForm(options.rowIndex)">
+        </i>
     </div>
 </ng-template>
-<ng-template #taskSequenceEditTemplate let-options="options" class="cell-findform-editbox">
+
+<ng-template #taskSequenceEditTemplate let-options="options">
     <div class="cell-findform-editbox">
-        <dx-number-box [value]="options.value" min="-999999999" max="9999999999" (onValueChanged)="validateTaskSequence($event, options)">
-        </dx-number-box>
+        <dx-text-box 
+            [value]="options.value"
+            (onValueChanged)="validateTaskSequence($event, options)">
+        </dx-text-box>
     </div>
 </ng-template>
 
 <ng-template #assignToViewTemplate let-options="options">
     <div class="cell-findform-editbox">
         {{options.value}}
-        <i *ngIf="options.value" class="glyphicon glyphicon-info-sign show-pointer" (click)="drilldownAssignedTo(options.value)"></i>
+        <i *ngIf="options.value" 
+            class="glyphicon glyphicon-info-sign show-pointer" 
+            (click)="drillDownInfoForAssignTo(options.value)">
+        </i>
         <i *ngIf="!isScreenReadOnly()" 
-            class="fa fa-ellipsis-v absolute-icon-middle-right" (click)="openPersonApprovalGroupModal(options.rowIndex)"></i>
+            class="fa fa-ellipsis-v pull-right cell-findform" 
+            (click)="openPersonApprovalGroupModal(options.rowIndex)">
+        </i>
     </div>
 </ng-template>
 
 <ng-template #assignToEditTemplate let-options="options" class="cell-findform-editbox">
     <div class="cell-findform-editbox">
-        <dx-text-box [value]="options.value" [maxLength]="8" (onValueChanged)="options.setValue($event.value)">
+        <dx-text-box 
+            [value]="options.value" 
+            [maxLength]="8" 
+            (onValueChanged)="options.setValue($event.value)">
         </dx-text-box>
         <i *ngIf="!isScreenReadOnly()"
-            class="fa fa-ellipsis-v absolute-icon-middle-right" (click)="openPersonApprovalGroupModal(options.rowIndex)"></i>
+            class="fa fa-ellipsis-v pull-right form-control-feedback" 
+            style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px"
+            (click)="openPersonApprovalGroupModal(options.rowIndex)">
+        </i>
     </div>
 </ng-template>
 
@@ -216,7 +239,7 @@
                         <div class="col-sm-12">
                             <div class="form-control input-md"
                                 style="overflow:auto;height:100px" id="cmTaskTemplateText" readonly
-                                [innerHtml]="cmTaskTemplateText" rows="4" cols="55"></div>v
+                                [innerHtml]="cmTaskTemplateText" rows="4" cols="55"></div>
                             <tip-attachment-bar
                                 [vari]="vari"
                                 [(settings)]="cmTaskTemplateAttachSettings"

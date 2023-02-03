@@ -2,7 +2,7 @@ import { CommonModule } from "@angular/common";
 import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
 import { UIRouterModule } from "@uirouter/angular";
-import { DxHtmlEditorModule, DxNumberBoxModule, DxTextBoxModule } from "devextreme-angular";
+import { DxHtmlEditorModule, DxTextBoxModule } from "devextreme-angular";
 import { DmTaskCodeFindFormModule } from "../../common/findFormAngular/dmTaskCodeFindForm/dmTaskCodeFindForm.module";
 import { ReassigneeFindFormModule } from "../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.module";
 import { TipInfoDrilldownModule } from "../../common/tipInfoDrilldown/tipInfoDrilldown.module";
@@ -23,7 +23,6 @@ import { cmTaskPlanState } from "./cmTaskPlan.state";
         DmTaskCodeFindFormModule,
         DxHtmlEditorModule,
         DxTextBoxModule,
-        DxNumberBoxModule,
         TipAttachmentBarModule,
         UIRouterModule.forChild({
           states: [

@@ -10,13 +10,13 @@ import { NotificationService } from "src/sm_client/app/common/notification/notif
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { uiLayoutUtils } from "src/sm_client/app/utils/uiLayoutUtils";
 import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from "../../common/enums-angular";
-import { TipQaDropDownSelectOptions, TipQaUiElement, TipQaUiEvent } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
+import { TipQaDropDownSelectOptions, TipQaUiElement } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
 import { ChangeManagementDomain, ExtendedCmRecord } from "../changeManagement.domain";
 import { ChangeManagementService } from "../changeManagement.svc";
 import { ChangemanagementCommonController } from "../changeManagementCommon.controller";
 import { CmProcessingService } from "./cmProcessing.svc";
-import { copyProperties, isNullOrEmpty, isNullOrEmptyString, isNullOrEmptyZeroAsNotNull, isNullOrUndefined } from "src/sm_client/app/utils/objectUtils";
-import { dateToFrmtDateDetailedWithoutAmPm, frmtDateDetailedToDate } from "src/sm_client/app/utils/dateUtils";
+import { isNullOrEmpty, isNullOrEmptyString, isNullOrEmptyZeroAsNotNull, isNullOrUndefined } from "src/sm_client/app/utils/objectUtils";
+import { dateToFrmtDateDetailedWithoutAmPm } from "src/sm_client/app/utils/dateUtils";
 import { TipAttachmentBarComponent, TipAttachmentBarSaveAttachmentGrpEvent, TipAttachmentSettings } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import { LoadLayoutRequestDTO } from "../../../common/dataservice/dto/loadLayoutRequestDTO.model";
 import { SaveLayoutRequestDTO } from "../../../common/dataservice/dto/saveLayoutRequestDTO.model";
@@ -54,20 +54,20 @@ import { ChComplaintFindFormDTO } from "src/sm_client/app/common/dataservice/dto
 import { Correct } from "src/sm_client/app/common/dataservice/domain/correct.model";
 import { Nonconform } from "src/sm_client/app/common/dataservice/domain/nonconform.model";
 import { FindFormDmNumberRecordDTO } from "src/sm_client/app/common/dataservice/dto/findFormDmNumberRecordDTO.model";
-import { getGridInstance, GridComponent } from "../../tipBasicComponents/grid/grid.component";
+import { GridComponent } from "../../tipBasicComponents/grid/grid.component";
 import { GridHelper } from "../../tipBasicComponents/grid/gridHelper.util";
 import DxDataGrid, { Column } from 'devextreme/ui/data_grid';
 import { TempEmptyModel } from "src/sm_client/app/common/dataservice/domain/tempEmptyModel.model";
-import { CmTaskPlanListResponseDTO } from "src/sm_client/app/common/dataservice/dto/cmTaskPlanListResponseDTO.model";
+import { CmTypeHist } from "src/sm_client/app/common/dataservice/domain/cmTypeHist.model";
 
 interface CmProcessingRecord extends ExtendedCmRecord {
     categoryList?: TipQaDropDownSelectOptions[],
     changeDispositionList?: TipQaDropDownSelectOptions[],
     changeClassificationList?: TipQaDropDownSelectOptions[],
     changePriorityList?: TipQaDropDownSelectOptions[],
-    processingComment?: any,
-    changeDescComment?: any,
-    reasonForChangeComment?: any,
+    processingComment?: string,
+    changeDescComment?: string,
+    reasonForChangeComment?: string,
     dmStatus?: string,
     ncStatus?: string,
     caStatus?: string,
@@ -81,31 +81,32 @@ interface CmProcessingRecord extends ExtendedCmRecord {
 })
 export class CmProcessingComponent extends ChangemanagementCommonController implements OnInit, OnDestroy, AfterViewInit {
     cmRecord: CmProcessingRecord;
-    cmProcessingGridData: CmEngChngReqRelDTO[];
-    cmProcessingGridContainer: string;
-    cmProcessingGridGenericName: string;
-    currentProcessingGridRecord: CmEngChngReqRelDTO;
-    currentProcessingGridOriginalRecord: CmEngChngReqRelDTO;
-    currentProcessingGridRecordIndex: any;
-    isCreatingNewGridRecord: boolean;
-    engineeringSectionView: TipQaUiElement[];
     standardView: TipQaUiElement[];
+    engineeringSectionView: TipQaUiElement[];
+    sortableOptionsAdminDrawer: TipUiSortableOptions;
+    sortableOptionsStandardView: TipUiSortableOptions;
+    sortableOptionsEngineeringSectionView: TipUiSortableOptions;
     changeDescCommentAttachSettings: TipAttachmentSettings;
     processingCommentAttachSettings: TipAttachmentSettings;
     reasonForChangeCommentAttachSettings: TipAttachmentSettings;
     receiving: boolean;
     updating: boolean;
-    sortableOptionsAdminDrawer: TipUiSortableOptions;
-    sortableOptionsStandardView: TipUiSortableOptions;
-    sortableOptionsEngineeringSectionView: TipUiSortableOptions;
-    gridCanEdit: boolean;
-    validationWarningMessage: string;
+    cmProcessingGridHelper: GridHelper;
     cmProcessingGridConfig: TipGridConfig<CmEngChngReqRelDTO>;
-    thisContext: CmProcessingComponent = this;
-    dmNumberFindFormParams: {};
+    cmProcessingGridData: CmEngChngReqRelDTO[];
+    cmProcessingGridContainer: string;
+    cmProcessingGridGenericName: string;
+    currentProcessingGridRecord: CmEngChngReqRelDTO;
+    currentProcessingGridOriginalRecord: CmEngChngReqRelDTO;
+    currentProcessingGridRecordIndex: number;
+    isCreatingNewGridRecord: boolean;
     filter: any;
     sortOptions: any;
-    cmProcessingGridHelper: GridHelper;
+    gridSettings: any;
+    gridCanEdit: boolean;
+    validationWarningMessage: string;
+    thisContext: CmProcessingComponent = this;
+    dmNumberFindFormParams: {};
     cmTypeDomain: TempEmptyModel; // ToDO
     reassignFindForm = new LazyLoadedChildHelper<ReassigneeFindFormComponent>();
     partNumberFindForm = new LazyLoadedChildHelper<PartNumberFindFormComponent>();
@@ -114,7 +115,6 @@ export class CmProcessingComponent extends ChangemanagementCommonController impl
     correctiveActionFindForm = new LazyLoadedChildHelper<CorrectiveActionFindFormComponent>();
     complaintFindForm = new LazyLoadedChildHelper<ComplaintFindFormComponent>();
     changeManagementFindForm = new LazyLoadedChildHelper<ChangeManagementFindFormComponent>();
-    gridSettings: any;
     @ViewChild(ReassigneeFindFormComponent) set reassignFindFormInit(element: ReassigneeFindFormComponent) {
         this.reassignFindForm.componentSetter(element);
     }
@@ -139,6 +139,9 @@ export class CmProcessingComponent extends ChangemanagementCommonController impl
     @ViewChild(TipInfoDrilldownComponent) set infoDrillDownInit(element: TipInfoDrilldownComponent) {
         this.infoDrillDown.componentSetter(element);
     }
+    @ViewChild(DataSegmentFindFormComponent) set dataSegmentFindFormInit(element: DataSegmentFindFormComponent) {
+        this.dataSegmentFindForm.componentSetter(element)
+    }
     @ViewChild(TipAdminUiDrawerComponent) set adminUiDrawerInit(element: TipAdminUiDrawerComponent) {
         if(element) {
             element.handleAdminUIPaneOpenClose('CmProcessingParentId', false);
@@ -146,9 +149,6 @@ export class CmProcessingComponent extends ChangemanagementCommonController impl
     }
     @ViewChild(GridComponent) cmProcessingGrid: GridComponent;
     @ViewChild(TipZoomMemoFormComponent) zoomMemoForm: TipZoomMemoFormComponent;
-    @ViewChild(DataSegmentFindFormComponent) set dataSegmentFindFormInit(element: DataSegmentFindFormComponent) {
-        this.dataSegmentFindForm.componentSetter(element)
-    }
     @ViewChildren(TipQaUiComponent) elementComponentList: QueryList<TipQaUiComponent>;
     
     // constructor(public cmProcessingService: CmProcessingService, public cmTypeDomain: CmTypeDomain, domain: ChangeManagementDomain, 
@@ -161,14 +161,9 @@ export class CmProcessingComponent extends ChangemanagementCommonController impl
         super.onInit();
         this.isFromUIConfig = false;
         this.domain.currentTab = this.name;
-        this.cmProcessingGridData = [];
         this.cmProcessingGridContainer = GRID_CONTAINERS_GENERIC_NAMES.CM_PROCESSING_GRID_CONTAINER;
         this.cmProcessingGridGenericName = GRID_CONTAINERS_GENERIC_NAMES.CM_PROCESSING_GRID_GENERIC_NAME;
-        this.currentProcessingGridRecord = null;
-        this.currentProcessingGridOriginalRecord = null;
-        this.currentProcessingGridRecordIndex = null;
-        this.domain.processingGridDataEdited = false;
-        this.isCreatingNewGridRecord = false;
+        this.clearGridData();
 
         if (this.uiRouter.globals.current.name?.includes('cmtypeuiconfig')) {
             this.isFromUIConfig = true;
@@ -188,6 +183,7 @@ export class CmProcessingComponent extends ChangemanagementCommonController impl
         });
 
         this.subscribeToEventQueueService(this.domain, "CM_RECORD_CHANGED", () => {
+            this.clearGridData();
             this.subscribeForRecordLockNotification();
             this.initializeCmProcessingFields();
         });
@@ -227,9 +223,9 @@ export class CmProcessingComponent extends ChangemanagementCommonController impl
     }
 
     initializeUILayout(): void {
+        this.initAttachmentBars();
         this.loadUILayout().then(()=> {
             this.getCmTaskPlanList().then(()=>{
-                this.initAttachmentBars();
                 this.initUISortingOptions();
                 uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(this.adminDrawerView);
                 uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(this.engineeringSectionView);
@@ -271,7 +267,7 @@ export class CmProcessingComponent extends ChangemanagementCommonController impl
     }
 
     isCmStatusNewOrWp(): boolean {
-        return ([ 'NEW', 'WP' ].includes(lodash.get(this, "domain.getCmRecord().cmStatus", "")));
+        return this.isCmStatusNew() || this.isCmStatusWp();
     }
 
     isCmStatusWp(): boolean {
@@ -415,7 +411,7 @@ export class CmProcessingComponent extends ChangemanagementCommonController impl
     processUILayoutString(uiLayoutObj: any): void {
         let allSavedElements: Map<string|number, TipQaUiElement> = uiLayoutUtils.createAndLoadLookUpMap([ uiLayoutObj.adminDrawerView, uiLayoutObj.standardView, uiLayoutObj.engineeringSectionView ]);
         let allDefaultElements: Map<string|number, TipQaUiElement> = uiLayoutUtils.createAndLoadLookUpMap([ this.adminDrawerView, this.standardView, this.engineeringSectionView ]);
-        let viewList = [ 'adminDrawerView', 'standardView', 'engineeringSectionView' ];
+        let viewList: string[] = [ 'adminDrawerView', 'standardView', 'engineeringSectionView' ];
         viewList.forEach(item => {
             this.mergeUiLayout(item, uiLayoutObj, allSavedElements, allDefaultElements);
         });
@@ -447,7 +443,7 @@ export class CmProcessingComponent extends ChangemanagementCommonController impl
         $log.info("UI Layout save obj:", params);
         super.saveUILayout(params).then(result => {
             if (result.message) {
-                let warningMessage = this.vari[0].ERROR_SAVING_UI_LAYOUT + result.message;
+                let warningMessage = this.getVariMessage("ERROR_SAVING_UI_LAYOUT") + result.message;
                 this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
             }
         });
@@ -534,12 +530,12 @@ export class CmProcessingComponent extends ChangemanagementCommonController impl
     }
 
     populateDefaultFields(): void {
-        let cmType = this.domain.getCmType();
+        let cmType: CmTypeHist = this.domain.getCmType();
 
         if (!this.cmRecord.dueDate && this.isCmStatusNew() && lodash.get(cmType, "defaultDateDue", 0) > 0) {
-            this.dataService.getCurrentDBTime().then(result => {
-                if (!result.data.message) {
-                    let currentDate = new Date(result.data.currentDate);
+            this.tipSharedService.angularDataService.getCurrentDBTime().subscribe(data => {
+                if (!data.message) {
+                    let currentDate: Date = new Date(data.currentDate);
                     this.cmRecord.dueDate = moment(currentDate).add(cmType.defaultDateDue, "days").toDate();
                     this.dataModified();
                 }
@@ -650,26 +646,8 @@ export class CmProcessingComponent extends ChangemanagementCommonController impl
     }
 
     validateRequiredCustomFields(): boolean {
-        let viewList = [ 'standardView', 'engineeringSectionView' ];
+        let viewList: string[] = [ 'standardView', 'engineeringSectionView' ];
         return super.validateRequiredCustomFields(viewList);
-    }
-
-    validateCommentFields(): boolean {
-        let cmType = this.domain.getCmType();
-        let errorMsg: string = "";
-
-
-        if (cmType && cmType.reqChangeDesc == 'T' && isNullOrEmptyString(this.cmRecord.changeDescComment)) {
-            errorMsg = 'ENTER_VALID_CHANGE_DESC_COMMENT';
-        } else if (this.isCmStatusWp() && cmType && cmType.reqReasonForChange == 'T' && isNullOrEmptyString(this.cmRecord.reasonForChangeComment)) {
-            errorMsg = 'ENTER_VALID_REASON_FOR_CHANGE_COMMENT';
-        }
-
-        if (errorMsg) {
-            this.messageDialogBoxService.show(this.getVariMessage(errorMsg), MESSAGE_DIALOG_BOX.OK);
-            return false;
-        }
-        return true;
     }
 
     handleValidationErrors(message: string): any {
@@ -717,10 +695,16 @@ export class CmProcessingComponent extends ChangemanagementCommonController impl
         this.dataModified();
     }
 
+    openAddDataSegment(fromEngr?: boolean): void {
+        this.dataSegmentFindForm.loadComponent().then(element => {
+            super.addDataSegment(element, fromEngr);
+        });
+    }
+
     removeFieldsFromAdminDrawerView(): void {
         let removeableFields = this.getRemoveableFieldsFromAdminDrawer();
-        let removeElement = this.adminDrawerView.find(item => Object.keys(removeableFields).includes(item.id as string));
-        let index = this.adminDrawerView.indexOf(removeElement);
+        let removeElement: TipQaUiElement = this.adminDrawerView.find(item => Object.keys(removeableFields).includes(item.id as string));
+        let index: number = this.adminDrawerView.indexOf(removeElement);
         if (!isNullOrEmpty(removeElement) && index > -1) {
             this.adminDrawerView.splice(index, 1);
             this[removeableFields[removeElement.id]].push(removeElement);
@@ -734,7 +718,7 @@ export class CmProcessingComponent extends ChangemanagementCommonController impl
         };
     }
 
-    getCmTaskPlanList() {
+    getCmTaskPlanList(): Promise<void> {
         let params: CmTaskPlanListRequestDTO = {
             "cmsn":         this.cmRecord.cmsn,
             "businessUnit": this.cmRecord.businessUnit
@@ -1109,7 +1093,7 @@ export class CmProcessingComponent extends ChangemanagementCommonController impl
             ]
                 .forEach(element => {
                     if (element) {
-                        element.localizationService = "cmTypeDomain.localizationService";
+                        element.localizationService = this.cmTypeDomain.localizationService;
                         element.labelEditEnabled = this.userData.isWebAdmin;
                     }
                 });
@@ -1137,7 +1121,9 @@ export class CmProcessingComponent extends ChangemanagementCommonController impl
         }
     }
 
-    openDmNumberFindForm(processingGridRowIndex): void {
+    // TipQaUIElement's ngClickEvent has only first two params (event and element)
+    // cmProcessingGrid's click event has all three params
+    openDmNumberFindForm(event: Event, element: TipQaUiElement, processingGridRowIndex?: number): void {
         if (this.isFindFormValidlyOpenedFromInputField(processingGridRowIndex)) {
             this.dmNumberFindFormParams = {};
             this.dmNumberFindForm.loadComponent().then(element => {
@@ -1164,7 +1150,9 @@ export class CmProcessingComponent extends ChangemanagementCommonController impl
         }
     }
 
-    openNcNumberFindForm(processingGridRowIndex: number): void {
+    // TipQaUIElement's ngClickEvent has only first two params (event and element)
+    // cmProcessingGrid's click event has all three params
+    openNcNumberFindForm(event: Event, element: TipQaUiElement, processingGridRowIndex?: number): void {
         if (this.isFindFormValidlyOpenedFromInputField(processingGridRowIndex) || this.isFindFormValidlyOpenedFromGridCell(processingGridRowIndex)) {
             this.currentProcessingGridRecordIndex = processingGridRowIndex;
             this.nonconformanceFindForm.loadComponent().then(element => {
@@ -1185,7 +1173,9 @@ export class CmProcessingComponent extends ChangemanagementCommonController impl
         }
     }
 
-    openCaNumberFindForm(processingGridRowIndex: number): void {
+    // TipQaUIElement's ngClickEvent has only first two params (event and element)
+    // cmProcessingGrid's click event has all three params
+    openCaNumberFindForm(event: Event, element: TipQaUiElement, processingGridRowIndex?: number): void {
         if (this.isFindFormValidlyOpenedFromInputField(processingGridRowIndex) || this.isFindFormValidlyOpenedFromGridCell(processingGridRowIndex)) {
             this.currentProcessingGridRecordIndex = processingGridRowIndex;
             this.correctiveActionFindForm.loadComponent().then(element => {
@@ -1206,7 +1196,9 @@ export class CmProcessingComponent extends ChangemanagementCommonController impl
         }
     }
 
-    openChNumberFindForm(processingGridRowIndex: number): void {
+    // TipQaUIElement's ngClickEvent has only first two params (event and element)
+    // cmProcessingGrid's click event has all three params
+    openChNumberFindForm(event: Event, element: TipQaUiElement, processingGridRowIndex?: number): void {
         if (this.isFindFormValidlyOpenedFromInputField(processingGridRowIndex) || this.isFindFormValidlyOpenedFromGridCell(processingGridRowIndex)) {
             this.currentProcessingGridRecordIndex = processingGridRowIndex;
             this.complaintFindForm.loadComponent().then(element => {
@@ -1227,7 +1219,9 @@ export class CmProcessingComponent extends ChangemanagementCommonController impl
         }
     }
 
-    openChangeManagementFindForm(processingGridRowIndex: number): void {
+    // TipQaUIElement's ngClickEvent has only first two params (event and element)
+    // cmProcessingGrid's click event has all three params
+    openChangeManagementFindForm(event: Event, element: TipQaUiElement, processingGridRowIndex?: number): void {
         if (this.isFindFormValidlyOpenedFromInputField(processingGridRowIndex) || this.isFindFormValidlyOpenedFromGridCell(processingGridRowIndex)) {
             this.currentProcessingGridRecordIndex = processingGridRowIndex;
             this.changeManagementFindForm.loadComponent().then(element => {
@@ -1248,11 +1242,13 @@ export class CmProcessingComponent extends ChangemanagementCommonController impl
         }
     }
 
-    openPartNumberFindForm(processingGridRowIndex: number): void {
+    // TipQaUIElement's ngClickEvent has only first two params (event and element)
+    // cmProcessingGrid's click event has all three params
+    openPartNumberFindForm(event: Event, element: TipQaUiElement, processingGridRowIndex?: number): void {
         if (this.isFindFormValidlyOpenedFromGridCell(processingGridRowIndex)) {
             this.currentProcessingGridRecordIndex = processingGridRowIndex;
             this.partNumberFindForm.loadComponent().then(element => {
-                element.showFindForm(true);
+                element.showFindForm();
             });
         }
     }
@@ -1364,7 +1360,7 @@ export class CmProcessingComponent extends ChangemanagementCommonController impl
 
     navigateToCorrectiveAction(): void {
         if (this.getUserCanViewPage(this, this.userData.menuAccessMap.CAfrmCaProcess1)) {
-            let casn = getSnFromNumber(this.cmRecord.caNum);
+            let casn: number = getSnFromNumber(this.cmRecord.caNum);
             this.tipSharedService.uiRouter.stateService.go('app.correctiveaction.caidentification', { "casn": casn, "caReturnState": this.tipSharedService.uiRouter.globals.current.name });
         } else {
             this.messageDialogBoxService.show("NOT_AUTHORIZED_CA_NEW", MESSAGE_DIALOG_BOX.OK);
@@ -1375,8 +1371,8 @@ export class CmProcessingComponent extends ChangemanagementCommonController impl
         this.currentProcessingGridRecordIndex = this.cmProcessingGridData.findIndex(row => row.cmEngChngReqRelPk == this.currentProcessingGridRecord.cmEngChngReqRelPk);
         if (recordCopyFrom && copyFromFields && copyFromFields.length > 0) {
             for (let i = 0; i < copyFromFields.length; ++i) {
-                let copyFrom = copyFromFields[i];
-                let copyTo = copyToFields[i];
+                let copyFrom: string = copyFromFields[i];
+                let copyTo: string = copyToFields[i];
                 this.cmProcessingGridData[this.currentProcessingGridRecordIndex][copyTo] = recordCopyFrom[copyFrom];
             }
 
@@ -1412,7 +1408,7 @@ export class CmProcessingComponent extends ChangemanagementCommonController impl
     }
 
     getCmProcessingGridConfig(): TipGridConfig<CmEngChngReqRelDTO> {
-        let upperCaseColumns = [ "oldRev", "newRev" ];
+        let upperCaseColumns: string[] = [ "oldRev", "newRev" ];
         let gridConfig = GridComponent.getGridDefaultConfig(this.cmProcessingGridContainer);
         gridConfig.columns = this.cmProcessingService.getCmProcessingGridColumns(this, this.vari[0]);
 
@@ -1427,19 +1423,19 @@ export class CmProcessingComponent extends ChangemanagementCommonController impl
             $log.info('onContentReady', e);
             uiLayoutUtilsOnContentReady(e);
             if (this.cmProcessingGridData.length > 0) {
-                let selectedKeys = e.component.getSelectedRowKeys();
+                let selectedKeys: CmEngChngReqRelDTO[] = e.component.getSelectedRowKeys();
                 if (selectedKeys.length == 0 && this.currentProcessingGridRecordIndex < 0) {
                     e.component.selectRowsByIndexes([0]);
                     this.currentProcessingGridRecordIndex = 0;
                     this.currentProcessingGridRecord = this.cmProcessingGridData[this.currentProcessingGridRecordIndex];
                 } else {
-                    e.component.selectRowsByIndexes(this.currentProcessingGridRecordIndex);
+                    e.component.selectRowsByIndexes([this.currentProcessingGridRecordIndex]);
                 }
 
                 let newFilter = e.component.getCombinedFilter();
                 let newSortOptions = e.component.getDataSource() ? e.component.getDataSource().sort() : null;
 
-                let isFilterOrSortChanged = this.isNewFilterOrSortApplied(this.filter, newFilter, this.sortOptions, newSortOptions);
+                let isFilterOrSortChanged: boolean = this.isNewFilterOrSortApplied(this.filter, newFilter, this.sortOptions, newSortOptions);
 
                 if (isFilterOrSortChanged) {
                     this.filter = newFilter;
@@ -1494,7 +1490,7 @@ export class CmProcessingComponent extends ChangemanagementCommonController impl
 
         gridConfig.onEditingStart = (e) => {
             $log.info('onEditingStart', e);
-            let index = this.cmProcessingGridData.indexOf(e.data);
+            let index: number = this.cmProcessingGridData.indexOf(e.data);
             if (this.domain.processingGridDataEdited == true && index != this.currentProcessingGridRecordIndex) {
                 e.cancel = true;
             }
@@ -1507,15 +1503,15 @@ export class CmProcessingComponent extends ChangemanagementCommonController impl
 
     clearGridSelection(): void {
         this.currentProcessingGridRecord = null;
-        this.currentProcessingGridRecordIndex = null;
+        this.currentProcessingGridRecordIndex = -1;
         let dataGrid = this.cmProcessingGrid.getGridInstance();
         if (dataGrid) {
-            let selectedKeys = dataGrid.getSelectedRowKeys();
+            let selectedKeys: CmEngChngReqRelDTO[] = dataGrid.getSelectedRowKeys();
             dataGrid.deselectRows(selectedKeys);
         }
     }
 
-    getElementIdList() {
+    getElementIdList(): number[] {
         let elementIdList: number[] = [];
         if (this.lookUpUIElementById) {
             for (let key in this.lookUpUIElementById) {
@@ -1528,7 +1524,7 @@ export class CmProcessingComponent extends ChangemanagementCommonController impl
     }
 
     loadCmProcessingGridList(): void {
-        let elementIdList = this.getElementIdList();
+        let elementIdList: number[] = this.getElementIdList();
 
         if (this.cmRecord && this.cmRecord.cmsn) {
             let params: CmEngChngReqRelListRequestDTO = {
@@ -1551,7 +1547,7 @@ export class CmProcessingComponent extends ChangemanagementCommonController impl
     }
 
     saveCmProcessingRelationChanges(): void {
-        let record = lodash.cloneDeep(this.currentProcessingGridRecord);
+        let record: CmEngChngReqRelDTO = lodash.cloneDeep(this.currentProcessingGridRecord);
         if (this.validateGridRecordBeforeSave(record)) {
             let params: CmEngChngReqRelSaveDeleteRequestDTO = {
                 "cmEngChngReqRel": this.prepareProcessingRecordCustomElementDataBeforeSave(record),
@@ -1562,7 +1558,7 @@ export class CmProcessingComponent extends ChangemanagementCommonController impl
                 if (data.message) {
                     this.showWarningMessage(data.message);
                 } else if (data.cmEngChngReqRel) {
-                    let index = this.cmProcessingGridData.indexOf(this.currentProcessingGridRecord);
+                    let index: number = this.cmProcessingGridData.indexOf(this.currentProcessingGridRecord);
                     if (index != -1) {
                         this.cmProcessingGridData[index] = data.cmEngChngReqRel;
                     }
@@ -1574,7 +1570,7 @@ export class CmProcessingComponent extends ChangemanagementCommonController impl
     }
 
     openDeleteRelationConfirmation(): void {
-        this.messageDialogBoxService.show(this.vari[0].DELETE_RECORD_CONFIRM, MESSAGE_DIALOG_BOX.YESNO).then(response => {
+        this.messageDialogBoxService.show(this.getVariMessage("DELETE_RECORD_CONFIRM"), MESSAGE_DIALOG_BOX.YESNO).then(response => {
             if (response == MESSAGE_DIALOG_BOX.YES) {
                 this.deleteCmProcessingRelationRecord();
             }
@@ -1582,7 +1578,7 @@ export class CmProcessingComponent extends ChangemanagementCommonController impl
     }
 
     deleteCmProcessingRelationRecord(): void {
-        let record = lodash.cloneDeep(this.currentProcessingGridRecord);
+        let record: CmEngChngReqRelDTO = lodash.cloneDeep(this.currentProcessingGridRecord);
         let params: CmEngChngReqRelSaveDeleteRequestDTO = {
             "cmEngChngReqRel": this.prepareProcessingRecordCustomElementDataBeforeSave(record),
             "businessUnit":    this.userData.businessUnit,
@@ -1603,25 +1599,25 @@ export class CmProcessingComponent extends ChangemanagementCommonController impl
         return selectedRow;
     }
 
-    getSelectedRowIndex(dataGrid: DxDataGrid) {
+    getSelectedRowIndex(dataGrid: DxDataGrid): number {
         let selectedKey = this.getSelectedRow(dataGrid);
         return  dataGrid.getRowIndexByKey(selectedKey);
     }
 
     removeFromRelationGrid(): void {
         if (this.cmProcessingGridData && this.cmProcessingGridData.length > 0) {
-            let index = this.cmProcessingGridData.indexOf(this.currentProcessingGridRecord);
+            let index: number = this.cmProcessingGridData.indexOf(this.currentProcessingGridRecord);
             if (index != -1) {
                 this.cmProcessingGridData.splice(index, 1);
                 if (this.cmProcessingGridData.length > 0) {
                     let dataGrid = this.cmProcessingGrid.getGridInstance();
-                    let selectedIndex = this.getSelectedRowIndex(dataGrid);
+                    let selectedIndex: number = this.getSelectedRowIndex(dataGrid);
                     if (selectedIndex > 0) {
                         selectedIndex--;
                     }
                     dataGrid.selectRowsByIndexes([selectedIndex]);
                 } else {
-                    this.currentProcessingGridRecordIndex = null;
+                    this.currentProcessingGridRecordIndex = -1;
                     this.currentProcessingGridRecord = null;
                 }
             }
@@ -1632,7 +1628,7 @@ export class CmProcessingComponent extends ChangemanagementCommonController impl
         this.isCreatingNewGridRecord = true;
         this.processingGridDataModified();
 
-        let nullFields = [
+        let nullFields: string[] = [
             "partNumber", "newRevision", "oldRevision", "dmNum", "dmStatus", "docRev", "ncNum", "caNum", "chNum", "cmNum",
             "whoModified", "dateModified"
         ];
@@ -1645,7 +1641,7 @@ export class CmProcessingComponent extends ChangemanagementCommonController impl
 
         nullFields.forEach(field => newRecord[field] = null);
 
-        let elementIdList = this.getElementIdList();
+        let elementIdList: number[] = this.getElementIdList();
         elementIdList.forEach(elementId => {
             newRecord[elementId] = null;
         });
@@ -1663,9 +1659,9 @@ export class CmProcessingComponent extends ChangemanagementCommonController impl
             if (this.cmProcessingGridData.length > 0) {
                 this.currentProcessingGridRecordIndex = 0;
                 let dataGrid = this.cmProcessingGrid.getGridInstance();
-                dataGrid.selectRowsByIndexes(this.currentProcessingGridRecordIndex);
+                dataGrid.selectRowsByIndexes([this.currentProcessingGridRecordIndex]);
             } else {
-                this.currentProcessingGridRecordIndex = null;
+                this.currentProcessingGridRecordIndex = -1;
                 this.currentProcessingGridRecord = null;
             }
         } else {
@@ -1683,7 +1679,7 @@ export class CmProcessingComponent extends ChangemanagementCommonController impl
     }
 
     addCustomElementDataToCmProcessingGridRecords(): void {
-        let elementIds = this.getElementIdList();
+        let elementIds: number[] = this.getElementIdList();
         for (let i = 0; i < this.cmProcessingGridData.length; i++) {
             elementIds.forEach(key => {
                 switch (this.lookUpUIElementById[key].elementType) {
@@ -1710,7 +1706,7 @@ export class CmProcessingComponent extends ChangemanagementCommonController impl
         let columns: TipGridColumn[] = this.cmProcessingService.getCmProcessingGridColumns(this, this.vari[0]);
 
 
-        let elementIdList = this.getElementIdList();
+        let elementIdList: number[] = this.getElementIdList();
         elementIdList.forEach(key => {
             let columnObj: TipGridColumn = {};
             switch (this.lookUpUIElementById[key].elementType) {
@@ -1769,7 +1765,7 @@ export class CmProcessingComponent extends ChangemanagementCommonController impl
                         "allowEditing":       this.canEditCmProcessingGrid(),
                         "visible":            true,
                         "calculateCellValue": (data) => {
-                            let cellvalue = (data[key] == 'T' || data[key] == true) ? true : false;
+                            let cellvalue: boolean = (data[key] == 'T' || data[key] == true) ? true : false;
                             return cellvalue;
                         }
                     };
@@ -1804,11 +1800,11 @@ export class CmProcessingComponent extends ChangemanagementCommonController impl
         dataGrid.refresh();
     }
 
-    prepareProcessingRecordCustomElementDataBeforeSave(record): CmEngChngReqRelDTO {
+    prepareProcessingRecordCustomElementDataBeforeSave(record: CmEngChngReqRelDTO): CmEngChngReqRelDTO {
         if (!record.customElementDataMap) {
-            record.customElementDataMap = {};
+            record.customElementDataMap = new Map();
         }
-        let elementIds = this.getElementIdList();
+        let elementIds: number[] = this.getElementIdList();
         elementIds.forEach(key => {
             if (!record.customElementDataMap[key]) {
                 record.customElementDataMap[key] = {};
@@ -1838,7 +1834,7 @@ export class CmProcessingComponent extends ChangemanagementCommonController impl
         return record;
     }
 
-    setRequiredCustomElementFieldLabelForWarning(key, value): void {
+    setRequiredCustomElementFieldLabelForWarning(key: number, value: any): void {
         if (this.lookUpUIElementById[key] && this.lookUpUIElementById[key].isRequired && isNullOrEmptyZeroAsNotNull(value)) {
             let message = this.getVariMessage("ENTER_VALUE_FOR_REQUIRED_CUSTOM_DATA_FIELD").replace("%1%", this.lookUpUIElementById[key].label);
             if (!this.validationWarningMessage.includes(message)) {
@@ -1848,7 +1844,7 @@ export class CmProcessingComponent extends ChangemanagementCommonController impl
     }
 
     validateGridRequiredCustomFields(record: CmEngChngReqRelDTO): void {
-        let elementIds = this.getElementIdList();
+        let elementIds: number[] = this.getElementIdList();
         elementIds.forEach(id => {
             if (this.lookUpUIElementById[id].elementType != 'checkbox') {
                 this.setRequiredCustomElementFieldLabelForWarning(id, record[id]);
@@ -1865,7 +1861,7 @@ export class CmProcessingComponent extends ChangemanagementCommonController impl
             { 'field': 'changeEffectivity', 'typeParam': 'reqChangeEffectivity', 'lang': 'CHANGE_EFFECTIVITY' }
         ];
 
-        let cmType = this.domain.getCmType();
+        let cmType: CmTypeHist = this.domain.getCmType();
 
         fieldsToValidate.forEach(element => {
             if (isNullOrEmptyString(record[element.field]) && cmType && cmType[element.typeParam] == 'T') {
@@ -1938,7 +1934,7 @@ export class CmProcessingComponent extends ChangemanagementCommonController impl
         }
     }
 
-    clearSearchableInputWithStatusField(element): void {
+    clearSearchableInputWithStatusField(event: Event, element: TipQaUiElement): void {
         if ((element.dataSource[element.bindValue] || element.dataSource[element.bindValue2])
                 && this.isFindFormValidlyOpenedFromInputField()) {
             element.dataSource[element.bindValue] = "";
@@ -1947,9 +1943,12 @@ export class CmProcessingComponent extends ChangemanagementCommonController impl
         }
     }
 
-    openAddDataSegment(fromEngr?: boolean) {
-        this.dataSegmentFindForm.loadComponent().then(element => {
-            super.addDataSegment(element, fromEngr);
-        });
+    clearGridData() {
+        this.cmProcessingGridData = [];
+        this.currentProcessingGridRecord = null;
+        this.currentProcessingGridOriginalRecord = null;
+        this.currentProcessingGridRecordIndex = -1;
+        this.domain.processingGridDataEdited = false;
+        this.isCreatingNewGridRecord = false;
     }
 }

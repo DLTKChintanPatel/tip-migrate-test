@@ -6307,11 +6307,11 @@ getExportLicenseAuditTrailData(params: ExportLicenseGetRequestDTO) {
     }
 
     saveCmTaskPlans(params: CmTaskPlanSaveRequestDTO) {
-        return this.doPut<CmTaskPlanListResponseDTO>("cm/saveDeleteCmEngChngReqRel", params);
+        return this.doPut<CmTaskPlanListResponseDTO>("cm/saveCmTaskPlans", params);
     }
 
     getCmTypeTaskPlanTempRelList(params: CmTypeRequestDTO) {
-        return this.doPut<CmTypeTaskPlanTempRelListResponseDTO>("cm/saveDeleteCmEngChngReqRel", params);
+        return this.doPut<CmTypeTaskPlanTempRelListResponseDTO>("cm/getCmTypeTaskPlanTempRelList", params);
     }
 
 }

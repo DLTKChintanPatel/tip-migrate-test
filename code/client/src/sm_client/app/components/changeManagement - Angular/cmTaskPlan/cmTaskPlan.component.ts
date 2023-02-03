@@ -43,6 +43,7 @@ import { AssigneeRecordDataDTO } from 'src/sm_client/app/common/dataservice/dto/
 import { ValueChangedEvent } from 'devextreme/ui/text_box';
 import { ValueChangedEvent as NumberBoxValueChangedEvent } from "devextreme/ui/number_box";
 import { InfoDrilldownRequestDTO } from 'src/sm_client/app/common/dataservice/dto/infoDrilldownRequestDTO.model';
+import { Properties } from 'devextreme/ui/html_editor';
 
 @Component({
     selector: 'cm-task-plan',
@@ -148,7 +149,6 @@ export class CmTaskPlanComponent extends ChangemanagementCommonController implem
         this.setEditorConfigTaskDescription();
         this.setEditorConfigForTaskResults();
         this.initializeScreen(false);
-        // this.cmTaskPlanGridConfig = this.getCmTaskPlanGridConfig();
     }
 
     initializeScreen(loadGridData: boolean): void {
@@ -224,7 +224,7 @@ export class CmTaskPlanComponent extends ChangemanagementCommonController implem
         gridConfig.onContentReady = (e) => {
             $log.info( 'onContentReady' );
             superOnContentReady(e);
-            let keys = e.component.getSelectedRowKeys();
+            let keys: CmTaskPlanDTO[] = e.component.getSelectedRowKeys();
             if ( keys.length == 0) {
                 this.selectedCmTaskPlanRowIndex = this.selectedCmTaskPlanRowIndex ? this.selectedCmTaskPlanRowIndex : 0;
                 console.log("selecting from contentReady", this.selectedCmTaskPlanRowIndex);
@@ -235,7 +235,7 @@ export class CmTaskPlanComponent extends ChangemanagementCommonController implem
                     e.component.selectRowsByIndexes([0]);
                 }
             } else if (this.cmTaskPlanGridData) {
-                let index = this.cmTaskPlanGridData.findIndex(element => element.cmTaskPlanPk === keys[0].cmTaskPlanPk);
+                let index: number = this.cmTaskPlanGridData.findIndex(element => element.cmTaskPlanPk === keys[0].cmTaskPlanPk);
                 if (index == -1 && this.selectedCmTaskPlanRowIndex >= this.cmTaskPlanGridData.length) {
                     index = this.cmTaskPlanGridData.length - 1;
                 }
@@ -255,7 +255,7 @@ export class CmTaskPlanComponent extends ChangemanagementCommonController implem
 
         gridConfig.onEditingStart = ( e ) => {
             $log.info( 'onEditingStart', e );
-            let currentRow = e.component.getRowIndexByKey(e.key);
+            let currentRow: number = e.component.getRowIndexByKey(e.key);
             console.log("onEditingStart: ", currentRow, this.selectedCmTaskPlanRowIndex);
             if ( this.selectedCmTaskPlanRowIndex !== currentRow ) {
                 if (this.isModified && this.isTaskPlanGridCellUpdating) {
@@ -283,7 +283,7 @@ export class CmTaskPlanComponent extends ChangemanagementCommonController implem
             $log.info( 'onSelectionChanged', e );
             //On grid data update this event is getting fired with null selected data
             if ( e.selectedRowsData.length > 0 ) {
-                let currentRow = e.component.getRowIndexByKey(e.selectedRowsData[0]);
+                let currentRow: number = e.component.getRowIndexByKey(e.selectedRowsData[0]);
                 console.log("Selection Changed: ", currentRow, this.selectedCmTaskPlanRowIndex);
                 if ( ( this.selectedCmTaskPlanRowIndex !== currentRow ) && ( currentRow != -1 ) ) {
                     this.selectedCmTaskPlanRowIndex = currentRow;
@@ -366,7 +366,7 @@ export class CmTaskPlanComponent extends ChangemanagementCommonController implem
                             e.component.cancelEditData();
                             let warnMessage = data.message.includes("INVALID_MIXED") ? data.message : "ENTER_VALID_LOGINID_OR_APPROVAL_GROUP";
                             this.showMessageBox(warnMessage, MESSAGE_DIALOG_BOX.OK).then(()=>{
-                                let index = e.component.getRowIndexByKey(e.key);
+                                let index: number = e.component.getRowIndexByKey(e.key);
                                 e.component.focus(e.component.getCellElement(index, 'assignTo'));
                                 e.component.editCell(index, "assignTo");
                             });
@@ -391,7 +391,7 @@ export class CmTaskPlanComponent extends ChangemanagementCommonController implem
     }
 
     // CM Task Plan Grid Section
-    checkIfTaskPlansAreSame(taskPlanA, taskPlanB): boolean {
+    checkIfTaskPlansAreSame(taskPlanA: CmTaskPlanDTO, taskPlanB: CmTaskPlanDTO): boolean {
         return taskPlanA.taskCode == taskPlanB.taskCode && taskPlanA.taskSequence == taskPlanB.taskSequence;
     }
 
@@ -407,7 +407,7 @@ export class CmTaskPlanComponent extends ChangemanagementCommonController implem
         let dataGrid = this.cmTaskPlanGrid.getGridInstance();
         let selectedRows = dataGrid.getSelectedRowsData();
         selectedRows.forEach(row => {
-            let selectedRowIndex = this.cmTaskPlanGridData.indexOf(row);
+            let selectedRowIndex: number = this.cmTaskPlanGridData.indexOf(row);
             this.cmTaskPlanGridData.splice(selectedRowIndex, 1);
         });
         this.saveTaskPlans();
@@ -422,8 +422,8 @@ export class CmTaskPlanComponent extends ChangemanagementCommonController implem
     }
 
     resequence(): void {
-        let unSortedList = lodash.cloneDeep(this.cmTaskPlanGridData);
-        let sortedList = lodash.sortBy(unSortedList, 'taskSequence');
+        let unSortedList: CmTaskPlanDTO[] = lodash.cloneDeep(this.cmTaskPlanGridData);
+        let sortedList: CmTaskPlanDTO[] = lodash.sortBy(unSortedList, 'taskSequence');
         for (let i = 0; i < sortedList.length; i++) {
             sortedList[i].taskSequence = i + 1;
         }
@@ -434,7 +434,7 @@ export class CmTaskPlanComponent extends ChangemanagementCommonController implem
     clickComplete(): void {
         let row: CmTaskPlanDTO = this.getSelectedRow();
         if (row) {
-            let msg = row.taskComplete == 'F' ? 'COMPLETE_TASK_CONFIRM' : 'REOPEN_TASK_CONFIRM';
+            let msg: string = row.taskComplete == 'F' ? 'COMPLETE_TASK_CONFIRM' : 'REOPEN_TASK_CONFIRM';
             this.showMessageBox(msg, MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == MESSAGE_DIALOG_BOX.YES) {
                     row.taskReopening = row.taskComplete;
@@ -446,7 +446,7 @@ export class CmTaskPlanComponent extends ChangemanagementCommonController implem
     }
 
     saveTaskPlans(): Promise<boolean> {
-        let errorMsg = "";
+        let errorMsg: string = "";
         let failedRowData = null;
         this.cmTaskPlanGridData.forEach(row => {
             if (this.domain.cmData.cmType.reqTaskActionDueDate == 'T' &&
@@ -461,17 +461,17 @@ export class CmTaskPlanComponent extends ChangemanagementCommonController implem
         });
 
         if (errorMsg.length > 0) {
-            let warningMsg = this.getVariMessage("INVALID_ACTION_DUE_DATE");
+            let warningMsg: string = this.getVariMessage("INVALID_ACTION_DUE_DATE");
             return this.messageDialogBoxService.show(warningMsg, MESSAGE_DIALOG_BOX.OK).then(() => {
                 this.isModified = false;
                 let dataGrid = this.cmTaskPlanGrid.getGridInstance();
-                let index = dataGrid.getRowIndexByKey(failedRowData);
+                let index: number = dataGrid.getRowIndexByKey(failedRowData);
                 this.selectedCmTaskPlanRowIndex = index;
                 dataGrid.selectRowsByIndexes([this.selectedCmTaskPlanRowIndex]);
                 dataGrid.focus(dataGrid.getCellElement(index, 'dateActionDue'));
                 dataGrid.editCell(index, "dateActionDue");
+                this.updateViews();
                 return false;
-                // this.updateViews();
             });
         } else {
             return TipAttachmentBarComponent.saveAttachmentBars(this.getAllEditableAttachmentComponents()).then(() => {
@@ -492,7 +492,7 @@ export class CmTaskPlanComponent extends ChangemanagementCommonController implem
                         this.isModified = false;
                         this.cmTaskPlanGridData = data.cmTaskPlanList ? data.cmTaskPlanList : [];
                         this.prepareCmTaskPlanGridData();
-                        return false;
+                        return true;
                     }
                 });
             });
@@ -501,7 +501,7 @@ export class CmTaskPlanComponent extends ChangemanagementCommonController implem
 
     formatTaskPlanDatesToString(taskPlanList: CmTaskPlanDTO[]): void {
         if (taskPlanList) {
-            let allDateFields = this.getTaskPlanDateFields();
+            let allDateFields: string[] = this.getTaskPlanDateFields();
             taskPlanList.forEach(taskPlan => {
                 allDateFields.forEach(dateField => {
                     taskPlan[dateField] = taskPlan[dateField] ? dateToFrmtDateDetailedWithoutAmPm(taskPlan[dateField]) : null;
@@ -516,7 +516,7 @@ export class CmTaskPlanComponent extends ChangemanagementCommonController implem
 
     // Task Description Memo Section
     setEditorConfigTaskDescription(): void {
-        let editorConfig = getDefaultHtmlEditorConfig();
+        let editorConfig: Properties = getDefaultHtmlEditorConfig();
         editorConfig.height = 250;
         editorConfig.onContentReady = (e) => {
             let instance = e.component;
@@ -532,20 +532,17 @@ export class CmTaskPlanComponent extends ChangemanagementCommonController implem
     }
 
     updateTaskDescriptionText(): void {
-        let row = this.getSelectedRow();
+        let row: CmTaskPlanDTO = this.getSelectedRow();
         if (row != null) {
             this.isModified = true;
             row.isTaskPlanTextRevised = 'T';
             row.taskPlanText = this.taskDescText;
-            // if (this.bindValue && this.bindValue == "taskDescText") {
-            //     row.taskPlanText = lodash.cloneDeep(this.textValue);
-            // }
         }
     }
 
     // Task Results Memo Section
     setEditorConfigForTaskResults(): void {
-        let editorConfig = getDefaultHtmlEditorConfig();
+        let editorConfig: Properties = getDefaultHtmlEditorConfig();
         editorConfig.height = 250;
         editorConfig.onContentReady = (e) => {
             let instance = e.component;
@@ -561,14 +558,11 @@ export class CmTaskPlanComponent extends ChangemanagementCommonController implem
     }
 
     updateTaskResultsText(): void {
-        let row = this.getSelectedRow();
+        let row: CmTaskPlanDTO = this.getSelectedRow();
         if (row != null) {
             this.isModified = true;
             row.isResultTextRevised = 'T';
             row.taskResultText = this.taskResultsText;
-            // if (this.bindValue && this.bindValue == "taskResultsText") {
-            //     row.taskResultText = lodash.cloneDeep(this.textValue);
-            // }
         }
     }
 
@@ -629,7 +623,7 @@ export class CmTaskPlanComponent extends ChangemanagementCommonController implem
     }
 
     saveTaskDescriptionAttachments(attachmentGrp: number): void {
-        let row = this.getSelectedRow();
+        let row: CmTaskPlanDTO = this.getSelectedRow();
         if (row != null) {
             this.isModified = true;
             row.attachGrpTaskPlan = attachmentGrp;
@@ -637,7 +631,7 @@ export class CmTaskPlanComponent extends ChangemanagementCommonController implem
     }
 
     saveTaskResultsAttachments(attachmentGrp: number): void {
-        let row = this.getSelectedRow();
+        let row: CmTaskPlanDTO = this.getSelectedRow();
         if (row != null) {
             this.isModified = true;
             row.attachGrpResult = attachmentGrp;
@@ -678,16 +672,16 @@ export class CmTaskPlanComponent extends ChangemanagementCommonController implem
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
             superOnContentReady(e);
-            let keys = e.component.getSelectedRowKeys();
+            let keys: GTaskCode = e.component.getSelectedRowKeys();
             if (keys.length == 0) {
                 e.component.selectRowsByIndexes([0]);
-                let cmTaskCodeRowData = e.component.getSelectedRowsData()[0];
+                let cmTaskCodeRowData: GTaskCode = e.component.getSelectedRowsData()[0];
                 this.cmTaskCodeAttachSettings.attachmentGrp = cmTaskCodeRowData.attachGrpTaskPlan;
             }
         };
         gridConfig.onRowClick = (e) => {
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
-                let cmTaskCodeRowData = e.data;
+                let cmTaskCodeRowData: GTaskCode = e.data;
                 this.cmTaskCodeAttachSettings.attachmentGrp = cmTaskCodeRowData.attachGrpTaskPlan;
             }
         };
@@ -699,7 +693,7 @@ export class CmTaskPlanComponent extends ChangemanagementCommonController implem
     }
 
     setEditorConfigTaskCodeText(): void {
-        let editorConfig = getDefaultHtmlEditorConfig();
+        let editorConfig: Properties = getDefaultHtmlEditorConfig();
         editorConfig.height = 250;
         editorConfig.readOnly = true;
         setHtmlConfigToComponent(this.cmTaskCodeTextComponent, editorConfig);
@@ -744,14 +738,14 @@ export class CmTaskPlanComponent extends ChangemanagementCommonController implem
     insertTaskByCmTaskCode(): void {
         let selectedRows: GTaskCode[] = this.cmTaskCodeGrid.getGridInstance().getSelectedRowsData();
         hideModal('#CmTaskCodeModal');
-        let lastSequence = this.findLastSequenceNumber();
-        let row = this.getSelectedRow();
+        let lastSequence: number = this.findLastSequenceNumber();
+        let row: CmTaskPlanDTO = this.getSelectedRow();
         if (row) {
             lastSequence = row.taskSequence;
-            let offset = selectedRows.length;
+            let offset: number = selectedRows.length;
             this.adjustRowSequenceBeforeInsert(lastSequence, offset);
         }
-        let selectedRowsCopy = lodash.cloneDeep(selectedRows);
+        let selectedRowsCopy: GTaskPlanTemplateLowerDetailsDTO[] = lodash.cloneDeep(selectedRows);
         this.cloneAttachments(selectedRowsCopy, lastSequence);
     }
 
@@ -760,13 +754,13 @@ export class CmTaskPlanComponent extends ChangemanagementCommonController implem
             return;
         }
 
-        let nullFields = [
+        let nullFields: string[] = [
             "parentTpsn", "dateCompleted", "completedBy", "dateInspected", "inspectedBy", "dateModified",
             "assignTo", "dateActionDue", "dateExtended", "extendedBy", "nextEscDate", "lastEscLoginid",  "organization"
         ];
 
         for (let i = 0; i < selectedRows.length; i++) {
-            let taskObject = {
+            let taskObject: CmTaskPlanDTO = {
                 "cmsn":                  this.cmRecord.cmsn,
                 "businessUnit":          this.userData.businessUnit,
                 "taskCode":              selectedRows[i].taskCode,
@@ -812,7 +806,7 @@ export class CmTaskPlanComponent extends ChangemanagementCommonController implem
     }
 
     getSelectedRow(): CmTaskPlanDTO {
-        let row = this.cmTaskPlanGrid.getGridInstance().getSelectedRowsData()[0];
+        let row: CmTaskPlanDTO = this.cmTaskPlanGrid.getGridInstance().getSelectedRowsData()[0];
         return row;
     }
 
@@ -866,11 +860,11 @@ export class CmTaskPlanComponent extends ChangemanagementCommonController implem
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
             superOnContentReady(e);
-            let keys = e.component.getSelectedRowKeys();
-            let found = this.taskPlanTemplateLower.find(element => element.taskCode === keys[0].taskCode);
+            let keys: GTaskPlanTemplateLowerDetailsDTO[] = e.component.getSelectedRowKeys();
+            let found: GTaskPlanTemplateLowerDetailsDTO = this.taskPlanTemplateLower.find(element => element.taskCode === keys[0].taskCode);
             if (keys.length == 0 || !found) {
                 e.component.selectRowsByIndexes([0]);
-                let cmTaskCodeRowData = e.component.getSelectedRowsData()[0];
+                let cmTaskCodeRowData: GTaskPlanTemplateLowerDetailsDTO = e.component.getSelectedRowsData()[0];
                 if (cmTaskCodeRowData) {
                     this.cmTaskTemplateAttachSettings.attachmentGrp = cmTaskCodeRowData.attachGrpTaskPlan;
                 }
@@ -878,7 +872,7 @@ export class CmTaskPlanComponent extends ChangemanagementCommonController implem
         };
         gridConfig.onRowClick = (e) => {
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
-                let cmTaskCodeRowData = e.data;
+                let cmTaskCodeRowData: GTaskPlanTemplateLowerDetailsDTO = e.data;
                 this.cmTaskTemplateAttachSettings.attachmentGrp = cmTaskCodeRowData.attachGrpTaskPlan;
             }
         };
@@ -909,15 +903,15 @@ export class CmTaskPlanComponent extends ChangemanagementCommonController implem
 
     insertTaskUsingTemplate(): void {
         hideModal('#CmTaskPlanTemplateModal');
-        let lastSequence = this.findLastSequenceNumber();
-        let selectedRowsCopy = lodash.cloneDeep(this.taskPlanTemplateLower);
+        let lastSequence: number = this.findLastSequenceNumber();
+        let selectedRowsCopy: GTaskPlanTemplateLowerDetailsDTO[] = lodash.cloneDeep(this.taskPlanTemplateLower);
         selectedRowsCopy.sort((a, b)=>{
             return a.taskSequence - b.taskSequence;
         });
-        let row = this.getSelectedRow();
+        let row: CmTaskPlanDTO = this.getSelectedRow();
         if (row) {
             lastSequence = row.taskSequence;
-            let offset = selectedRowsCopy.length;
+            let offset: number = selectedRowsCopy.length;
             this.adjustRowSequenceBeforeInsert(lastSequence, offset);
         }
         this.cloneAttachments(selectedRowsCopy, lastSequence);
@@ -959,14 +953,14 @@ export class CmTaskPlanComponent extends ChangemanagementCommonController implem
     
     onReorderTask(e: RowDraggingReorderEvent): void {
         const visibleRows = e.component.getVisibleRows();
-        const targetIndex = this.cmTaskPlanGridData.indexOf(visibleRows[e.toIndex].data);
-        const draggingIndex = this.cmTaskPlanGridData.indexOf(e.itemData);
-        const draggingRowKey = this.cmTaskPlanGridData[draggingIndex];
-        const targetRowKey = this.cmTaskPlanGridData[targetIndex];
-        let draggingSequence = draggingRowKey.taskSequence;
-        let targetSequence = targetRowKey.taskSequence;
-        let draggingDirection = ( targetSequence < draggingSequence ) ? 1 : -1;
-        let moveTo = lodash.cloneDeep( targetRowKey );
+        const targetIndex: number = this.cmTaskPlanGridData.indexOf(visibleRows[e.toIndex].data);
+        const draggingIndex: number = this.cmTaskPlanGridData.indexOf(e.itemData);
+        const draggingRowKey: CmTaskPlanDTO = this.cmTaskPlanGridData[draggingIndex];
+        const targetRowKey: CmTaskPlanDTO = this.cmTaskPlanGridData[targetIndex];
+        let draggingSequence: number = draggingRowKey.taskSequence;
+        let targetSequence: number = targetRowKey.taskSequence;
+        let draggingDirection: number = ( targetSequence < draggingSequence ) ? 1 : -1;
+        let moveTo: CmTaskPlanDTO = lodash.cloneDeep( targetRowKey );
         this.cmTaskPlanGridData.forEach(row => {
             if (row.taskSequence > Math.min(targetSequence, draggingSequence) && row.taskSequence < Math.max(targetSequence, draggingSequence)) {
                 row.taskSequence += draggingDirection;
@@ -980,7 +974,7 @@ export class CmTaskPlanComponent extends ChangemanagementCommonController implem
     }
 
     loadCmTaskPlanGrid(): void {
-        let params:CmTaskPlanListRequestDTO = {
+        let params: CmTaskPlanListRequestDTO = {
             "businessUnit": this.userData.businessUnit,
             "cmsn":         this.cmRecord.cmsn
         };
@@ -1055,7 +1049,7 @@ export class CmTaskPlanComponent extends ChangemanagementCommonController implem
             "mtsn":         mtsn,
             "businessUnit": this.userData.businessUnit
         };
-        if ( resultTextReqDto.mtsn != null && resultTextReqDto.mtsn != 0 ) {
+        if (resultTextReqDto.mtsn != null && resultTextReqDto.mtsn != 0) {
             this.cmTaskPlanService.getMemoText(resultTextReqDto).subscribe(data => {
                 if (isResult) {
                     this.taskResultsText = data.text;
@@ -1080,10 +1074,10 @@ export class CmTaskPlanComponent extends ChangemanagementCommonController implem
     }
 
     validateAndSetTaskCode(e: ValueChangedEvent, options: ColumnEditCellTemplateData): void {
-        let taskCode = lodash.toUpper(e.value);
-        let cellElement = GridComponent.getCellElement(options);
-        let rowIndex = options.rowIndex;
-        let index = this.cmTaskCodeList.findIndex(row => row.taskCode === taskCode);
+        let taskCode: string = lodash.toUpper(e.value);
+        let cellElement: HTMLElement = GridComponent.getCellElement(options);
+        let rowIndex: number = options.rowIndex;
+        let index: number = this.cmTaskCodeList.findIndex(row => row.taskCode === taskCode);
         if (index > -1) {
             this.setTaskCodeData(this.cmTaskCodeList[index], rowIndex);
         } else {
@@ -1097,8 +1091,8 @@ export class CmTaskPlanComponent extends ChangemanagementCommonController implem
 
     setTaskCodeData(taskCodeData: GTaskCode, rowIndex: number): void {
         let dataGrid = this.cmTaskPlanGrid.getGridInstance();
-        let key = dataGrid.getKeyByRowIndex(rowIndex);
-        let index = this.cmTaskPlanGridData.findIndex(row => row.cmTaskPlanPk === key.cmTaskPlanPk);
+        let key: CmTaskPlanDTO = dataGrid.getKeyByRowIndex(rowIndex);
+        let index: number = this.cmTaskPlanGridData.findIndex(row => row.cmTaskPlanPk === key.cmTaskPlanPk);
         if (index > -1) {
             this.cmTaskPlanGridData[index].taskCode = taskCodeData.taskCode;
             this.cmTaskPlanGridData[index].taskDesc = taskCodeData.taskDesc;
@@ -1108,8 +1102,8 @@ export class CmTaskPlanComponent extends ChangemanagementCommonController implem
 
     validateTaskSequence(e: NumberBoxValueChangedEvent, options: ColumnEditCellTemplateData): boolean {
         if (this.isNullOrEmpty(e.value)) {
-            let cellElement = GridComponent.getCellElement(options);
-            let rowIndex = options.rowIndex;
+            let cellElement: HTMLElement = GridComponent.getCellElement(options);
+            let rowIndex: number = options.rowIndex;
             this.showMessageBox("INVALID_TASK_SEQUENCE", MESSAGE_DIALOG_BOX.OK).then(() => {
                 let dataGrid = this.cmTaskPlanGrid.getGridInstance();
                 dataGrid.focus(cellElement);

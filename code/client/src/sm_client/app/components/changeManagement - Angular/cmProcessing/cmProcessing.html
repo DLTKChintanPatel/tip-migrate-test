@@ -60,7 +60,7 @@
                 <button class="btn" attr.title="{{vari[0].NEW}}" [disabled]="domain.processingGridDataEdited == true || !canEditCmProcessingGrid()" (click)="addNewRecordIntoProcessingGrid()">
                     <i class="glyphicon glyphicon-plus noMargin"></i>
                 </button>
-                <button class="btn" attr.title="{{vari[0].DELETE}}" [disabled]="domain.processingGridDataEdited == true  || !canEditCmProcessingGrid() || gridData.length == 0 || !currentProcessingGridRecord" (click)="openDeleteRelationConfirmation()">
+                <button class="btn" attr.title="{{vari[0].DELETE}}" [disabled]="domain.processingGridDataEdited == true  || !canEditCmProcessingGrid() || cmProcessingGridData.length == 0 || !currentProcessingGridRecord" (click)="openDeleteRelationConfirmation()">
                     <i class="glyphicon glyphicon-minus noMargin"></i>
                 </button>
                 <button class="btn" attr.title="{{vari[0].SAVE}}" [disabled]="domain.processingGridDataEdited == false" (click)="saveCmProcessingRelationChanges()">
@@ -105,7 +105,7 @@
 <ng-template #partNumberTemplate let-options="options">
     <div>
         {{options.data.partNumber}}
-        <i class="fa fa-ellipsis-v pull-right cell-findform" (click)="openPartNumberFindForm(options.rowIndex)"></i>
+        <i class="fa fa-ellipsis-v pull-right cell-findform" (click)="openPartNumberFindForm($event, null, options.rowIndex)"></i>
     </div>
 </ng-template>
 
@@ -113,7 +113,7 @@
     <div [ngClass]="{'tip-red-background': isNullOrEmpty(options.data.dmNum) && cmType && cmType.reqDmNumber == 'T'}">
         {{options.data.dmNum}}
         <i class="fa fa-eraser pull-right cell-findform" (click)="clearProcessingGridFieldsValues(options.rowIndex, 'dmNum')"></i>
-        <i class="fa fa-ellipsis-v pull-right cell-findform" (click)="openDmNumberFindForm(options.rowIndex)"></i>
+        <i class="fa fa-ellipsis-v pull-right cell-findform" (click)="openDmNumberFindForm($event, null, options.rowIndex)"></i>
     </div>
 </ng-template>
 
@@ -145,7 +145,7 @@
     <div>
         {{options.data.ncNum}}
         <i class="fa fa-eraser pull-right cell-findform" (click)="clearProcessingGridFieldsValues(options.rowIndex, 'ncNum')"></i>
-        <i class="fa fa-ellipsis-v pull-right cell-findform" (click)="openNcNumberFindForm(options.rowIndex)"></i>
+        <i class="fa fa-ellipsis-v pull-right cell-findform" (click)="openNcNumberFindForm($event, null, options.rowIndex)"></i>
     </div>
 </ng-template>
 
@@ -153,7 +153,7 @@
     <div>
         {{options.data.caNum}}
         <i class="fa fa-eraser pull-right cell-findform" (click)="clearProcessingGridFieldsValues(options.rowIndex, 'caNum')"></i>
-        <i class="fa fa-ellipsis-v pull-right cell-findform" (click)="openCaNumberFindForm(options.rowIndex)"></i>
+        <i class="fa fa-ellipsis-v pull-right cell-findform" (click)="openCaNumberFindForm($event, null, options.rowIndex)"></i>
     </div>
 </ng-template>
 
@@ -161,7 +161,7 @@
     <div>
         {{options.data.chNum}}
         <i class="fa fa-eraser pull-right cell-findform" (click)="clearProcessingGridFieldsValues(options.rowIndex, 'chNum')"></i>
-        <i class="fa fa-ellipsis-v pull-right cell-findform" (click)="openChNumberFindForm(options.rowIndex)"></i>
+        <i class="fa fa-ellipsis-v pull-right cell-findform" (click)="openChNumberFindForm($event, null, options.rowIndex)"></i>
     </div>
 </ng-template>
 
@@ -169,7 +169,7 @@
     <div>
         {{options.data.cmNum}}
         <i class="fa fa-eraser pull-right cell-findform" (click)="clearProcessingGridFieldsValues(options.rowIndex, 'cmNum')"></i>
-        <i class="fa fa-ellipsis-v pull-right cell-findform" (click)="openChangeManagementFindForm(options.rowIndex)"></i>
+        <i class="fa fa-ellipsis-v pull-right cell-findform" (click)="openChangeManagementFindForm($event, null, options.rowIndex)"></i>
     </div>
 </ng-template>
 
@@ -182,7 +182,7 @@
 <tip-dm-number-find-form  [lang]="vari[0]" *ngIf="dmNumberFindForm.componentLoaded" [customQueryParams]="dmNumberFindFormParams" (onOkClicked)="dmNumberFindFormGridClickOK($event)" ></tip-dm-number-find-form>
 <tip-nonconformance-find-form [lang]="vari[0]" *ngIf="nonconformanceFindForm.componentLoaded" (onOkClicked)="nonconformanceFindFormGridClickOK($event)"></tip-nonconformance-find-form>
 <tip-corrective-action-find-form [lang]="vari[0]" *ngIf="correctiveActionFindForm.componentLoaded" (onOkClicked)="correctiveActionFindFormGridClickOK($event)"></tip-corrective-action-find-form>
-<tip-complaint-find-form [lang]="vari[0]" *ngIf="complaintFindForm.componentLoaded" (onOkClicked)="complaintFindFormClickOk($event)"></tip-complaint-find-form>
+<tip-complaint-find-form [lang]="vari[0]" *ngIf="complaintFindForm.componentLoaded" (onOkClicked)="complaintFindFormGridClickOK($event)"></tip-complaint-find-form>
 <tip-change-management-find-form [lang]="vari[0]" *ngIf="changeManagementFindForm.componentLoaded" (onOkClicked)="changeManagementFindFormGridClickOK($event)"></tip-change-management-find-form>
 
 
