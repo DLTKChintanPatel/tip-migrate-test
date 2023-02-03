@@ -39,6 +39,8 @@ export class DmAssociatedCustomerService implements RelationTabServiceInterface 
                 "dataField": 'customerNumber',
                 "dataType":  'string',
                 "caption":   lang["CUSTOMER"],
+                "cellTemplate": "customerViewTemplate",
+                "editCellTemplate": "customerEditTemplate"
             },
             {
                 "alignment":    'center',

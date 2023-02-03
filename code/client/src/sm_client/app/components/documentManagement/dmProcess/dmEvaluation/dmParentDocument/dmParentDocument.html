@@ -103,7 +103,11 @@
                         [gridContainer]="keywordDmGridContainer"
                         [gridConfig]="keywordDmGridConfig"
                         [lang]="vari[0]"
-                        [results]="dmDocumentToKeywordList">
+                        [results]="dmDocumentToKeywordList"
+                        [templates]="[
+                            {templateName: 'keyWordViewTemplate', template: keyWordViewTemplate},
+                            {templateName: 'keyWordEditTemplate', template: keyWordEditTemplate},
+                        ]">
                     </tip-grid-angular>                    
                 </fieldset>
             </div>
@@ -363,20 +367,38 @@
     </div>
 </div>
 
+<ng-template #keyWordViewTemplate let-options="options">
+    <div class="cell-findform-editbox">
+        {{options.value}}
+        <i *ngIf="!screenIsViewOnly" class="fa fa-ellipsis-v absolute-icon-middle-right"
+            (click)="openKeyword()"></i>
+    </div>
+</ng-template>
+
+<ng-template #keyWordEditTemplate let-options="options" class="cell-findform-editbox">
+    <div class="cell-findform-editbox">
+        <dx-text-box [value]="selectedRelation.keyword"
+            [inputAttr]="{'style': 'text-transform: uppercase'}" (onValueChanged)="keywordChanged($event)">
+        </dx-text-box>
+        <i *ngIf="!screenIsViewOnly" class="fa fa-ellipsis-v absolute-icon-middle-right"
+            (click)="openKeyword()"></i>
+    </div>
+</ng-template>
+
 <!--Find Forms -->
 <tip-zoom-memo-form [lang]="vari[0]"></tip-zoom-memo-form>
-<tip-project-find-form *ngIf="projectFindForm.componentLoaded" (onOkClicked)="projectFindFormGridClickOK($event)"></tip-project-find-form>
-<tip-contract-find-form *ngIf="contractFindForm.componentLoaded" (onOkClicked)="contractFindFormGridClickOK($event)"></tip-contract-find-form>
-<tip-program-find-form *ngIf="programFindForm.componentLoaded" (onOkClicked)="programFindFormGridClickOK($event)"></tip-program-find-form>
-<tip-department-find-form *ngIf="departmentFindForm.componentLoaded" (onOkClicked)="departmentFindFormGridClickOK($event)"></tip-department-find-form>
-<tip-dm-category-find-form *ngIf="dmCategoryFindForm.componentLoaded" [type]="domain.dmData.dmType.dmTypeCode" (onOkClicked)="dmCategoryFindFormGridClickOK($event)"></tip-dm-category-find-form>
-<tip-product-group-find-form *ngIf="productGroupFindForm.componentLoaded" (onOkClicked)="productGroupFindFormGridClickOK($event)"></tip-product-group-find-form>
-<tip-product-sub-group-find-form *ngIf="productSubGroupFindForm.componentLoaded" (onOkClicked)="productSubGroupFindFormGridClickOK($event)"></tip-product-sub-group-find-form>
-<tip-keyword-find-form *ngIf="keywordFindForm.componentLoaded" (onOkClicked)="keywordFindFormGridClickOK($event)"></tip-keyword-find-form>
-<tip-factory-find-form *ngIf="factoryFindForm.componentLoaded" (onOkClicked)="factoryFindFormGridClickOK($event)"></tip-factory-find-form>
-<tip-fracas-identifier-find-form *ngIf="fracasIdentifierFindForm.componentLoaded" (onOkClicked)="fracasIdentifierFindFormGridClickOK($event)"></tip-fracas-identifier-find-form>
-<tip-data-segment-find-form *ngIf="dataSegmentFindForm.componentLoaded" (onOkClicked)="($event)"></tip-data-segment-find-form>
-<tip-linked-ca-creation-prompt *ngIf="linkedCaCreationPrompt.componentLoaded"></tip-linked-ca-creation-prompt>
+<tip-project-find-form [lang]="vari[0]" *ngIf="projectFindForm.componentLoaded" (onOkClicked)="projectFindFormGridClickOK($event)"></tip-project-find-form>
+<tip-contract-find-form [lang]="vari[0]" *ngIf="contractFindForm.componentLoaded" (onOkClicked)="contractFindFormGridClickOK($event)"></tip-contract-find-form>
+<tip-program-find-form [lang]="vari[0]" *ngIf="programFindForm.componentLoaded" (onOkClicked)="programFindFormGridClickOK($event)"></tip-program-find-form>
+<tip-department-find-form [lang]="vari[0]" *ngIf="departmentFindForm.componentLoaded" (onOkClicked)="departmentFindFormGridClickOK($event)"></tip-department-find-form>
+<tip-dm-category-find-form [lang]="vari[0]" *ngIf="dmCategoryFindForm.componentLoaded" [type]="domain.dmData.dmType.dmTypeCode" (onOkClicked)="dmCategoryFindFormGridClickOK($event)"></tip-dm-category-find-form>
+<tip-product-group-find-form [lang]="vari[0]" *ngIf="productGroupFindForm.componentLoaded" (onOkClicked)="productGroupFindFormGridClickOK($event)"></tip-product-group-find-form>
+<tip-product-sub-group-find-form [lang]="vari[0]" *ngIf="productSubGroupFindForm.componentLoaded" (onOkClicked)="productSubGroupFindFormGridClickOK($event)"></tip-product-sub-group-find-form>
+<tip-keyword-find-form [lang]="vari[0]" *ngIf="keywordFindForm.componentLoaded" (onOkClicked)="keywordFindFormGridClickOK($event)"></tip-keyword-find-form>
+<tip-factory-find-form [lang]="vari[0]" *ngIf="factoryFindForm.componentLoaded" (onOkClicked)="factoryFindFormGridClickOK($event)"></tip-factory-find-form>
+<tip-fracas-identifier-find-form [lang]="vari[0]" *ngIf="fracasIdentifierFindForm.componentLoaded" (onOkClicked)="fracasIdentifierFindFormGridClickOK($event)"></tip-fracas-identifier-find-form>
+<tip-data-segment-find-form [lang]="vari[0]" *ngIf="dataSegmentFindForm.componentLoaded" (onOkClicked)="($event)"></tip-data-segment-find-form>
+<tip-linked-ca-creation-prompt [vari]="vari" *ngIf="linkedCaCreationPrompt.componentLoaded"></tip-linked-ca-creation-prompt>
 <tip-download-file [vari]="vari"></tip-download-file>
 <!-- TODO: Migration -->
 <!-- <tipfileform lang="vari[0]" pagescope="vm" *ngIf="domain.findFormLoaded.tipfileform"></tipfileform> -->

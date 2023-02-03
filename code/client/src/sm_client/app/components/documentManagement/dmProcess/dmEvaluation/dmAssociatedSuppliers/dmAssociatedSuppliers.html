@@ -54,7 +54,7 @@
 
 <ng-template #supplierEditTemplate let-options="options" class="cell-findform-editbox">
     <div class="cell-findform-editbox">
-        <dx-text-box [value]="selectedRelation.approvalGroup" [maxLength]="8"
+        <dx-text-box [value]="selectedRelation.supplier"
             [inputAttr]="{'style': 'text-transform: uppercase'}" (onValueChanged)="supplierChanged($event)">
         </dx-text-box>
         <i *ngIf="showFindFormEllipsis(options.data)" class="fa fa-ellipsis-v absolute-icon-middle-right"
@@ -62,4 +62,4 @@
     </div>
 </ng-template>
 
-<tip-supplier-find-form *ngIf="supplierFindForm.componentLoaded" (onOkClicked)="supplierFindFormGridClickOK($event)"></tip-supplier-find-form>
+<tip-supplier-find-form [lang]="vari[0]" *ngIf="supplierFindForm.componentLoaded" (onOkClicked)="supplierFindFormGridClickOK($event)"></tip-supplier-find-form>

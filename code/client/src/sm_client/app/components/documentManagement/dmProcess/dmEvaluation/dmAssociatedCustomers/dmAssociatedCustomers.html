@@ -35,7 +35,10 @@
                 [gridConfig]="gridConfig"
                 [results]="gridData" 
                 [lang]="vari[0]" 
-                [templates]="[]">
+                [templates]="[
+                    {templateName: 'customerViewTemplate', template: customerViewTemplate},
+                    {templateName: 'customerEditTemplate', template: customerEditTemplate},
+                ]">
             </tip-grid-angular>
         </div>
     </div>
@@ -51,7 +54,7 @@
 
 <ng-template #customerEditTemplate let-options="options" class="cell-findform-editbox">
     <div class="cell-findform-editbox">
-        <dx-text-box [value]="selectedRelation.approvalGroup" [maxLength]="8"
+        <dx-text-box [value]="selectedRelation.customerNumber"
             [inputAttr]="{'style': 'text-transform: uppercase'}" (onValueChanged)="customerChanged($event)">
         </dx-text-box>
         <i *ngIf="showFindFormEllipsis(options.data)" class="fa fa-ellipsis-v absolute-icon-middle-right"
@@ -59,4 +62,4 @@
     </div>
 </ng-template>
 
-<tip-customer-find-form *ngIf="customerFindForm.componentLoaded" (onOkClicked)="customerFindFormGridClickOK($event)"></tip-customer-find-form>
+<tip-customer-find-form  [lang]="vari[0]" *ngIf="customerFindForm.componentLoaded" (onOkClicked)="customerFindFormGridClickOK($event)"></tip-customer-find-form>

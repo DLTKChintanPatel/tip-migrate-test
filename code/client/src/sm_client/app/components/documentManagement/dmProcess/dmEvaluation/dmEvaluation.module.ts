@@ -4,7 +4,8 @@ import { dmEvaluationState } from "./dmEvaluation.state";
 import { DmEvaluationComponent } from "./dmEvaluation.component";
 import { DmParentDocumentModule } from "./dmParentDocument/dmParentDocument.module";
 import { DmAssociatedSuppliersModule } from "./dmAssociatedSuppliers/dmAssociatedSuppliers.module";
-import { DmAssociatedCustomersModule } from "./dmAssociatedCustomer/dmAssociatedCustomers.module";
+import { DmAssociatedCustomersModule } from "./dmAssociatedCustomers/dmAssociatedCustomers.module";
+import { DmAssociatedPartNumbersModule } from "./dmAssociatedPartNumbers/dmAssociatedPartNumbers.module";
 
 
 @NgModule({
@@ -12,6 +13,7 @@ import { DmAssociatedCustomersModule } from "./dmAssociatedCustomer/dmAssociated
     DmParentDocumentModule,
     DmAssociatedSuppliersModule,
     DmAssociatedCustomersModule,
+    DmAssociatedPartNumbersModule,
     UIRouterModule.forChild({
         states: [
             dmEvaluationState

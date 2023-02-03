@@ -577,7 +577,7 @@
 </div>
 
 <tip-dm-subscription [vari]="vari" *ngIf="dmSubscriptionComponent.componentLoaded"></tip-dm-subscription>
-<tip-info-drill-down *ngIf="domain.infoDrillDown.componentLoaded" [lang]="vari[0]"></tip-info-drill-down>
+<tip-info-drill-down [lang]="vari[0]" *ngIf="domain.infoDrillDown.componentLoaded" [lang]="vari[0]"></tip-info-drill-down>
 <tip-reassignee-find-form *ngIf="domain.reassignFindForm.componentLoaded" [lang]="vari[0]"
     [fromModuleScreen]="domain.reassignFindFormSettings.fromModule"
     [approvalOnly]="domain.reassignFindFormSettings.approvalOnly"
@@ -586,8 +586,8 @@
     [showCCLoginFld]="domain.reassignFindFormSettings.showCCLoginFld"
     (onReassign)="reassignDm($event)"
     [parentScope]="domain.reassignFindFormSettings.context"></tip-reassignee-find-form>
-<tip-login-id-find-form *ngIf="domain.loginIdFindForm.componentLoaded" (onOkClicked)="loginIdFindFormClickOK($event)"></tip-login-id-find-form>
-<tip-audit-find-form *ngIf="domain.auditFindForm.componentLoaded" (onOkClicked)="domain.auditFindFormOkMethod($event)"></tip-audit-find-form>
-<tip-receiver-find-form *ngIf="domain.receiverFindForm.componentLoaded" (onOkClicked)="domain.receiverFindFormOkMethod($event)"></tip-receiver-find-form>
-<tip-location-find-form *ngIf="domain.locationFindForm.componentLoaded" (onOkClicked)="locationFindFormGridClickOK($event)"></tip-location-find-form>
-<tip-po-number-find-form *ngIf="domain.poNumberFindForm.componentLoaded" (onOkClicked)="domain.poNumberFindFormOkMethod($event)"></tip-po-number-find-form>
+<tip-login-id-find-form [lang]="vari[0]" *ngIf="domain.loginIdFindForm.componentLoaded" (onOkClicked)="loginIdFindFormClickOK($event)"></tip-login-id-find-form>
+<tip-audit-find-form [lang]="vari[0]" *ngIf="domain.auditFindForm.componentLoaded" (onOkClicked)="domain.auditFindFormOkMethod($event)"></tip-audit-find-form>
+<tip-receiver-find-form [lang]="vari[0]" *ngIf="domain.receiverFindForm.componentLoaded" (onOkClicked)="domain.receiverFindFormOkMethod($event)"></tip-receiver-find-form>
+<tip-location-find-form [lang]="vari[0]" *ngIf="domain.locationFindForm.componentLoaded" (onOkClicked)="locationFindFormGridClickOK($event)"></tip-location-find-form>
+<tip-po-number-find-form [lang]="vari[0]" *ngIf="domain.poNumberFindForm.componentLoaded" (onOkClicked)="domain.poNumberFindFormOkMethod($event)"></tip-po-number-find-form>

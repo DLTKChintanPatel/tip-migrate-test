@@ -210,6 +210,7 @@ export class DmAssociatedSuppliers extends DmProcessCommonController implements 
                         this.selectedRelation.dateModified = data.dmVendorRel.dateModified;
                         this.selectedRelation.siteCode = data.dmVendorRel.siteCode;
                         this.domain.dmData.suppliers = lodash.cloneDeep(this.gridData);
+                        this.domain.makeDmCopy();
                     }
                 });
             } else {
@@ -262,6 +263,8 @@ export class DmAssociatedSuppliers extends DmProcessCommonController implements 
                 }
             }
         }
+        this.domain.dmData.suppliers = lodash.cloneDeep(this.gridData);
+        this.domain.makeDmCopy();
     }
 
     cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
@@ -305,7 +308,7 @@ export class DmAssociatedSuppliers extends DmProcessCommonController implements 
     }
 
     supplierChanged(e: ValueChangedEvent): void {
-        let supplierCode = e.value;
+        let supplierCode = e.value.toUpperCase();
         let params: FindSupplierRequestDTO = {
             "supplier":     supplierCode,
             "businessUnit": this.userData.businessUnit

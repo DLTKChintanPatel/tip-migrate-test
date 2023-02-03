@@ -277,8 +277,8 @@ export class DmAssociatedCustomers extends DmProcessCommonController implements 
                             this.gridData[this.selectedRelationIndex].dateModified = dateToFrmtDate(this.todayDate),
                             this.isCreatingNewRelation = false;
                             this.domain.relationDataEdited = false;
-                            this.domain.makeDmCopy();
                             this.domain.dmData.customers = lodash.cloneDeep(this.gridData);
+                            this.domain.makeDmCopy();
                         }
                     });
                 } else {
@@ -334,6 +334,8 @@ export class DmAssociatedCustomers extends DmProcessCommonController implements 
                 }
             }
         }
+        this.domain.dmData.customers = lodash.cloneDeep(this.gridData);
+        this.domain.makeDmCopy();
     }
 
     cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
@@ -377,6 +379,7 @@ export class DmAssociatedCustomers extends DmProcessCommonController implements 
     }
 
     customerChanged(e: ValueChangedEvent): void {
+        this.selectedRelation.customerNumber = e.value.toUpperCase();
         this.domain.relationDataEdited = true;
     }
 

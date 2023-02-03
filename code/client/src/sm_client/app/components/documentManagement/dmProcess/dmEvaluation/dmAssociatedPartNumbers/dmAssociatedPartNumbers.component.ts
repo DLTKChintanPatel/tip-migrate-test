@@ -1,0 +1,328 @@
+// LINT_TAG 4D2A125474AAE63BDCCBE8088D488E641BAD8F23F864CA88F8C2167D028B74B
+'use strict';
+import lodash from 'lodash';
+import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { DmAssociatedPartNumbersService } from './dmAssociatedPartNumbers.service';
+import { DmProcessService } from '../../dmProcess.service';
+import { DmProcessDomain } from '../../dmProcess.domain';
+import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
+import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
+import { ValueChangedEvent } from 'devextreme/ui/text_box';
+import { DmItemDTO } from 'src/sm_client/app/common/dataservice/dto/DmItemDTO.model';
+import { RelationTabInterface } from 'src/sm_client/app/interfaces/relationTabInterfaces/relationTab.interface';
+import { GenericRelationTabUtils } from 'src/sm_client/app/components/common/genericRelationTabUtils/genericRelationTab.utils';
+import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
+import { PartNumberFindFormComponent, PartNumberFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
+import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
+import { DmProcessCommonController } from '../../dmProcessCommon.controller';
+import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
+import { isNullOrEmptyString } from 'src/sm_client/app/utils/objectUtils';
+import { GDmItemMasterRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gDmItemMasterRequestDTO.model';
+import { GDmItemMasterRel } from 'src/sm_client/app/common/dataservice/domain/gDmItemMasterRel.model';
+
+@Component({
+    selector: 'dm-associated-part-numbers',
+    templateUrl: './dmAssociatedPartNumbers.html'
+})
+export class DmAssociatedPartNumbers extends DmProcessCommonController implements OnInit, OnDestroy, AfterViewInit,
+    RelationTabInterface<DmItemDTO, DmProcessDomain, DmAssociatedPartNumbersService> {
+
+    domain: DmProcessDomain;
+    relationService: DmAssociatedPartNumbersService;
+    selectedRelationIndex: number;
+    selectedRelation: DmItemDTO;
+    selectedRelationOriginalData: DmItemDTO;
+    relationIsScreenReadOnly: boolean;
+    isCreatingNewRelation: boolean;
+    disableDeleteButton: boolean;
+    selectMultipleRelation: boolean;
+    gridData: DmItemDTO[];
+    gridHelper: GridHelper;
+    gridConfig: TipGridConfig<DmItemDTO>;
+    gridContainer: string = "dmAssociatedPartNumbers";
+    gridContainerGenericName: string;
+    modifiedList: DmItemDTO[];
+    todayDate: Date;
+    @ViewChild("dmAssociatedPartNumbersGrid") dataGrid: GridComponent;
+    partNumberFindForm = new LazyLoadedChildHelper<PartNumberFindFormComponent>();
+    @ViewChild(PartNumberFindFormComponent) set supplierFindFormInit(element: PartNumberFindFormComponent) {
+        this.partNumberFindForm.componentSetter(element);
+    }
+
+    constructor(relationService: DmAssociatedPartNumbersService, dmProcessDomain: DmProcessDomain,
+        dmProcessService: DmProcessService, tipSharedService: TipSharedService) {
+        super("dmAssociatedPartNumbers", dmProcessDomain, tipSharedService, dmProcessService);
+        this.relationService = relationService;
+        this.domain = dmProcessDomain;
+        this.todayDate = new Date();
+    }
+
+    ngOnInit(): void {
+        super.onInit();
+        this.gridData = [];
+        this.selectedRelation = {};
+        this.selectedRelationIndex = 0;
+        this.isCreatingNewRelation = false;
+        this.domain.relationDataEdited = false;
+        this.setEditingAccess();
+
+        this.subscribeToEventQueueService(this.domain, "LANGUAGE_READY", () => {
+            this.vari = this.tipSharedService.dataService.returnLanguage();
+            this.gridConfig = this.getGridConfig();
+        });
+        
+        this.subscribeToEventQueueService(this.domain, "SELECTED_ROW_CHANGED", () => {
+            this.loadGridData();
+            this.setEditingAccess();
+        });
+    }
+
+    ngAfterViewInit() {
+        this.gridHelper = new GridHelper(this.dataService, this.gridContainer, this.gridContainerGenericName, this.dataGrid.getGridInstance());
+        this.gridConfig = this.getGridConfig();
+        this.loadGridData();
+    }
+
+    ngOnDestroy(): void {
+        super.onDestroy();
+    }
+
+    setEditingAccess(): void {
+        if (this.userData.menuAccessMap.DMtsEvaluation659 && this.userData.menuAccessMap.DMtsEvaluation659.accessType == 'E' && this.domain.dmData &&
+            this.domain.dmData.dmRecord && this.domain.dmData.dmRecord.dmStatus === "WE" && this.domain.screenViewOnly == false &&  this.hasTypeEditAccess()) {
+            this.relationIsScreenReadOnly = false;
+        } else {
+            this.relationIsScreenReadOnly = true;
+        }
+    }
+
+    loadGridData(): void {
+        this.gridConfig = this.getGridConfig();
+        this.gridData = lodash.cloneDeep(this.relationService.getRelationRecordList());
+    }
+
+    getGridConfig(): TipGridConfig<DmItemDTO> {
+        let gridColumns = this.relationService.getGridColumns(this.vari[0]);
+        let gridConfig = GenericRelationTabUtils.getDefaultRelationTabGridConfig<DmItemDTO,
+            DmProcessDomain, DmAssociatedPartNumbersService>(this, gridColumns, this.domain);
+
+        gridConfig.onCellClick = (e) => {
+            if (this.relationIsScreenReadOnly || (e.data && e.data.businessUnit != this.userData.businessUnit)) {
+                this.disableDeleteButton = true;
+            } else {
+                this.disableDeleteButton = false;
+            }
+            if (this.domain.relationDataEdited == false) {
+                if (e.data) {
+                    this.selectedRelationIndex = this.gridData.indexOf(e.data);
+                    e.component.selectRowsByIndexes([this.selectedRelationIndex]);
+                }
+                this.selectedRelationOriginalData = lodash.cloneDeep(this.selectedRelation);
+            }
+        };
+        return gridConfig;
+    }
+
+    showFindFormEllipsis(data: DmItemDTO): boolean {
+        return !(this.relationIsScreenReadOnly || data.businessUnit !== this.userData.businessUnit);
+    }
+
+    insertMultipleRelation(): void {
+        this.selectMultipleRelation = true;
+        this.partNumberFindForm.loadComponent().then(element => element.showFindForm(true));
+    }
+    
+    partNumberFindFormClickCancel(): void {
+        this.selectMultipleRelation = false;
+    }
+    
+    openPartNumberFindForm(): void {
+        this.partNumberFindForm.loadComponent().then(element => element.showFindForm());
+        this.selectMultipleRelation = false;
+    }
+
+    partNumberFindFormGridClickOK(res: PartNumberFindFormEvent) {
+        this.domain.relationDataEdited = true;
+        if (!this.selectMultipleRelation) {
+            this.gridData[this.selectedRelationIndex].partNumber = res[0].partNumber;
+            this.gridData[this.selectedRelationIndex].partDesc = res[0].partDesc;
+            this.gridData[this.selectedRelationIndex].designAuthority = res[0].designAuthority;
+            this.gridData[this.selectedRelationIndex].partGroup = res[0].partGroup;
+            this.gridData[this.selectedRelationIndex].commRefNum = res[0].commRefNum;
+            this.gridData[this.selectedRelationIndex].partCriticalityCode = res[0].partCriticalityCode;
+            this.gridData[this.selectedRelationIndex].partBuyer = res[0].partBuyer;
+            this.gridData[this.selectedRelationIndex].partPlanner = res[0].partPlanner;
+            this.gridData[this.selectedRelationIndex].dmsn = this.domain.dmData.dmRecord.dmsn;
+            this.gridData[this.selectedRelationIndex].businessUnit = this.userData.businessUnit;
+            this.gridData[this.selectedRelationIndex].whoModified = this.userData.loginId;
+            this.gridData[this.selectedRelationIndex].dateModified = dateToFrmtDate(this.todayDate);
+            this.modifiedList.push(this.gridData[this.selectedRelationIndex]);
+        } else {
+            for (var i = 0;i < res.length;i++) {
+                let rec: DmItemDTO = {
+                    "partNumber":          res[i].partNumber,
+                    "partDesc":            res[i].partDesc,
+                    "commRefNum":          res[i].commRefNum,
+                    "designAuthority":     res[i].designAuthority,
+                    "partGroup":           res[i].partGroup,
+                    "partCriticalityCode": res[i].partCriticalityCode,
+                    "partBuyer":           res[i].partBuyer,
+                    "partPlanner":         res[i].partPlanner,
+                    "dmsn":                this.domain.dmData.dmRecord.dmsn,
+                    "businessUnit":        this.userData.businessUnit,
+                    "whoModified":         this.userData.loginId,
+                    "dateModified":        dateToFrmtDate(this.todayDate),
+                };
+                this.gridData.push(rec);
+                this.modifiedList.push(rec);
+            }
+
+            this.selectedRelationIndex = this.gridData.length - 1;
+            this.selectedRelation = this.gridData[this.selectedRelationIndex];
+            let dataGrid = this.dataGrid.getGridInstance();
+            dataGrid.selectRowsByIndexes([this.selectedRelationIndex]);
+            this.selectMultipleRelation = false;
+        }
+    }
+
+    addRelation(): void {
+        this.isCreatingNewRelation = true;
+        this.domain.relationDataEdited = true;
+        let newRelation: DmItemDTO = {
+            "dmsn":                this.domain.dmData.dmRecord.dmsn,
+            "whoModified":         null,
+            "dateModified":        null,
+            "partNumber":          null,
+            "partDesc":            null,
+            "designAuthority":     null,
+            "partCriticalityCode": null,
+            "partGroup":           null,
+            "partBuyer":           null,
+            "partPlanner":         null,
+            "commRefNum":          null,
+            "businessUnit":        this.userData.businessUnit
+        };
+        this.gridData.push(newRelation);
+        this.modifiedList.push(newRelation);
+        this.selectedRelation = newRelation;
+        this.selectedRelationIndex = this.gridData.length - 1;
+        let dataGrid = this.dataGrid.getGridInstance();
+        dataGrid.selectRowsByIndexes([this.selectedRelationIndex]);
+    }
+
+    cancelRelationChanges(): void {
+        this.selectedRelationIndex = 0;
+        this.selectedRelation = {};
+        this.gridData = lodash.cloneDeep(this.relationService.getRelationRecordList());
+        this.gridConfig = this.getGridConfig();
+        this.domain.relationDataEdited = false;
+        this.modifiedList = [];
+    }
+
+    saveRelationChanges(warningsAccepted: boolean = false): void {
+        let dataGrid = this.dataGrid.getGridInstance();
+        dataGrid.saveEditData().then(() => {
+            let records = [];
+            let nullOrEmptyPNFound = false;
+            for (var i = 0; i < this.modifiedList.length;i++) {
+                let rec: GDmItemMasterRel = {
+                    "GDmItemMasterRelPk": this.modifiedList[i].GDmItemMasterRelPk ? this.modifiedList[i].GDmItemMasterRelPk : 0,
+                    "dmsn":               this.modifiedList[i].dmsn,
+                    "partNumber":         this.modifiedList[i].partNumber,
+                    "businessUnit":       this.modifiedList[i].businessUnit,
+                };
+                if (isNullOrEmptyString(this.modifiedList[i].partNumber)) {
+                    nullOrEmptyPNFound = true;
+                    break;
+                }
+                records.push(rec);
+            }
+            if (nullOrEmptyPNFound) {
+                this.showWarningMessage("PART_CERTIFICATION_BLANK_WARN");
+                return;
+            }
+            let params: GDmItemMasterRequestDTO = {
+                "dmsn":                this.domain.dmData.dmRecord.dmsn,
+                "businessUnit":        this.userData.businessUnit,
+                "dmItemMasterRelList": records,
+                "warningsAccepted":    warningsAccepted
+            };
+            this.relationService.updateSaveRelationRecord(params).subscribe(data => {
+                if (data.message) {
+                    if (data.message === "INVALID_PART_NUM" && this.domain.dmData && this.domain.dmData.dmType && this.domain.dmData.dmType.pnValidate === 'L') {
+                        this.messageDialogBoxService.show(this.getVariMessage("YES_NO_TC_PN"), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+                            if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                                this.saveRelationChanges(true);
+                            }
+                        });
+                    } else {
+                        this.showWarningMessage(data.message);
+                    }
+                } else {
+                    this.domain.relationDataEdited = false;
+                    this.modifiedList = [];
+                    this.domain.dmData.items = lodash.cloneDeep(this.gridData);
+                    this.domain.makeDmCopy();
+                }
+            });
+        });
+    }
+
+    openDeleteRelationConfirmation() {
+        this.messageDialogBoxService.show(this.vari[0].DELETE_RECORD_CONFIRM, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+            if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                this.deleteRelation();
+            }
+        });
+    }
+
+    deleteRelation() {
+        // Use appropriate params
+        let params: GDmItemMasterRel = {
+            "partNumber":   this.gridData[this.selectedRelationIndex].partNumber,
+            "dmsn":         this.domain.dmData.dmRecord.dmsn,
+            "businessUnit": this.userData.businessUnit
+        };
+        this.relationService.deleteRelationRecord(params).subscribe(data => {
+            if (data.message) {
+                this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                this.removeFromRelationGrid();
+            }
+        });
+    }
+
+    removeFromRelationGrid() {
+        if (this.gridData && this.gridData.length > 0) {
+            let index = this.gridData.indexOf(this.selectedRelation);
+            if (index != -1) {
+                this.gridData.splice(index, 1);
+                if (this.gridData.length > 0) {
+                    if (this.gridData.length == index) {
+                        this.selectedRelationIndex--;
+                    }
+                    let dataGrid = this.dataGrid.getGridInstance();
+                    dataGrid.selectRowsByIndexes([this.selectedRelationIndex]);
+                    this.selectedRelation = this.gridData[this.selectedRelationIndex];
+                } else {
+                    this.selectedRelationIndex = 0;
+                    this.selectedRelation = {};
+                }
+                this.domain.dmData.items = lodash.cloneDeep(this.gridData);
+                this.domain.makeDmCopy();
+            }
+        }
+    }
+
+    valueChanged(e: ValueChangedEvent) {
+        this.selectedRelation.partNumber = e.value.toUpperCase();
+        this.domain.relationDataEdited = true;
+        let index =  this.modifiedList.findIndex(row => this.selectedRelation.GDmItemMasterRelPk == row.GDmItemMasterRelPk);
+        if (index > -1) {
+            this.modifiedList[index].partNumber = this.selectedRelation.partNumber;
+        } else {
+            this.modifiedList.push(this.selectedRelation);
+        }
+    }
+}

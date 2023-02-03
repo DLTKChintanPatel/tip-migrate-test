@@ -243,6 +243,9 @@ export class DmProcessDomain extends EventQueueService<DmDomainEvents,any> imple
 
     setDmData(data: ExtendedDmData): void {
         this.dmData = data;
+        if (!this.dmData.dmType) {
+            this.dmData.dmType = {}; 
+        }
         this.copyDmData = lodash.cloneDeep(data);
     }
 

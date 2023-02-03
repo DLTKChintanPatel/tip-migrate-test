@@ -69,6 +69,8 @@ import { TipZoomMemoFormComponent } from "src/sm_client/app/components/common/ti
 import { AuditFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/auditFindForm/auditFindForm.component";
 import { ReceiverFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/receiverFindForm/receiverFindForm.component";
 import { PoNumberFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/poNumberFindForm/poNumberFindForm.component";
+import { NotificationService } from "src/sm_client/app/common/notification/notification.svc";
+import { ValueChangedEvent } from "devextreme/ui/text_box";
 
 @Component({
     selector: 'dmParentDocument',
@@ -190,9 +192,10 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
     displayUndoCheckOutModalResolve:(value: boolean) => void;
 
 	constructor(domain: DmProcessDomain, tipSharedService: TipSharedService, private dmTypeDomain: DmTypeDomain,
-        public dmProcessService: DmProcessService, private dmParentDocumentService: DmParentDocumentService) {
+        public dmProcessService: DmProcessService, private dmParentDocumentService: DmParentDocumentService, notificationService: NotificationService) {
         super("dmParentDocument", domain, tipSharedService, dmProcessService);
         this.domain = domain;
+        this.notificationService = notificationService;
     }
 
 	ngOnInit(): void {
@@ -567,6 +570,11 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
                 }
             }
         }
+    }
+
+    keywordChanged(e: ValueChangedEvent) {
+        this.dmDocumentToKeywordList[this.selectedRelationIndex].keyword = e.value.toUpperCase();
+        this.recordEdited();
     }
 
     openKeyword(): void {
@@ -1661,6 +1669,8 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
                 "caption":      lang["KEYWORD"],
                 "dataType":     'string',
                 "allowEditing": true,
+                "cellTemplate": "keyWordViewTemplate",
+                "editCellTemplate": "keyWordEditTemplate"
             },
             {
                 "alignment":    'center',
