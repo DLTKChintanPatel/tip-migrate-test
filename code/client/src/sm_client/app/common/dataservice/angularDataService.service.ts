@@ -6465,6 +6465,54 @@ getExportLicenseAuditTrailData(params: ExportLicenseGetRequestDTO) {
         return this.doPut<AssetInventoryResponseDTO>("gt/saveOrUpdateInventory", params);
     }
 
+    saveOrUpdateLoginId(params: SaveLoginIdRequestDTO) {
+         return this.doPut<SaveLoginIdResponseDTO>('saveorupdateloginid', params);
+     }
+ 
+     getLoginIdQueryResult(params: LoginIdQueryRequestDTO) {
+         return this.doPut<LoginIdQueryResponseDTO>('getloginidqueryresult', params);
+     }
+ 
+     getAcPwAdmin(params: pwAdminRequestDTO) {
+         return this.doPut<AcPwadminResponseDTO>('ac/pwAdmin', params);
+     }
+ 
+     getLoginIdData(params: LoginIdRequestDTO) {
+         return this.doPut<LoginIdResponseDTO>('getloginiddata', params);
+     }
+ 
+     getSecurityGroupListDataForLoginId(params: LoginIdSecurityGroupListRequestDTO) {
+         return this.doPut<LoginIdSecurityGroupListResponseDTO>('getLoginIdSecurityGroupListData', params);
+     }
+ 
+     getAdhocAttachment(params: AttachmentRequestDTO) {
+         return this.doPut<AttachmentResponseDTO>('getAttachment', params, true);
+     }
+     
+     validatePersonnelId(params: PersonnelIdFindFormRequestDTO) {
+         return this.doPut<PersonnelIdRecordResponseDTO>('validate/personnelId', params);
+     }
+ 
+     massUpdateAcIdBum(params: LoginIdMassUpdateRequestDTO) {
+         return this.doPut<BaseDTO>("massUpdateAcIdBum", params);
+     }
+ 
+     clearFailedLoginCount(params: LoginIdRequestDTO) {
+         return this.doPut<SuccessDTO>("clearfailedlogincount", params);
+     }
+ 
+     getLoginIdCountryCodeAuditTrail(params: LoginIdRequestDTO) {
+         return this.doPut<AcIdCountryCodeRelAuditResponseDTO>("getloginidcountrycodeaudittrail", params);
+     }
+ 
+     getLoginIdAuditTrail(params: LoginIdRequestDTO) {
+         return this.doPut<AcIdsAuditResponseDTO>("getloginidaudittrail", params);
+     }
+ 
+     getLoginIdAssociationAuditTrail(params: LoginIdRequestDTO) {
+         return this.doPut<AcIdAssociationAuditResponseDTO>('getloginidassociationaudittrail', params);
+     }
+
     getAllBusinessUnits(params: LoginIdRequestDTO) {
         return this.doPut<AllBusinessUnitResponseDTO>("getAllBusinessUnits", params);
     }
