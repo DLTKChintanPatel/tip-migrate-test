@@ -477,7 +477,7 @@ begin
   end;
 end;
 /
-commit;
+commit
 /
 
 
@@ -494,7 +494,8 @@ call TIPQA_CREATE_TBL_IF_NOT_EXIST('TIPQA_SERIAL_UNASSIGN',
     OPDATETIME DATE,
     HOST_ORGANIZATION VARCHAR2(10)
    )'
-);
+)
+/
 --grant insert on TIPQAVIEWPROFILE.TIPQA_SERIAL_UNASSIGN to TIPQATABLEPROFILE;
 
 
@@ -517,7 +518,7 @@ BEGIN
                  sysdate,
                  :old.COMPANY_ID
                 );
-END;
+END
 /
 
 
@@ -539,7 +540,8 @@ call TIPQA_CREATE_TBL_IF_NOT_EXIST('TIPQA_RI_SERIAL_LOT_DELETE',
     DELETE_DATE DATE,
     SUBLNKEY NUMBER(10,0)
    )'
-);
+)
+/
 --grant insert on TIPQAVIEWPROFILE.TIPQA_RI_SERIAL_LOT_DELETE to TIPQATABLEPROFILE;
 
 
@@ -584,8 +586,8 @@ CREATE OR REPLACE TRIGGER TIPQA_RI_SERIAL_LOT_DELETE_TR
                      (to_date(sysdate, 'yyyy/mm/dd hh24:mi:ss')),
                      :old.SUB_LN_KEY
                     );
-         END;
+         END
 /
 
-DROP PROCEDURE TIPQA_CREATE_TBL_IF_NOT_EXIST;
+DROP PROCEDURE TIPQA_CREATE_TBL_IF_NOT_EXIST
 /
