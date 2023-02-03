@@ -1,4 +1,4 @@
-// LINT_TAG 5FA7A61ED2D5D1C3B9C635266D814EF57B3C57C20B7A6A726204F14A2DB12DD
+// LINT_TAG 339A6B133A8DC80548B9FAEA48772711185ED307F9BB2DF3148BABBD226909FE
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -8525,6 +8525,7 @@ class ShopFloorExecutionController extends ComponentController {
             this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
             angular.element('#sfeWarningMess').modal('show');
         } else {
+            this.domain.customElementsUpdated = false;
             if (this.pieceLevelDataToDelete && this.pieceLevelDataToDelete.length > 0) {
                 this.deactivatePieceLevelData(this.pieceLevelDataToDelete);
             }
@@ -8604,6 +8605,7 @@ class ShopFloorExecutionController extends ComponentController {
                 this.domain.isBatchRecordEdited = false;
                 this.editCustomDataRow = {};
                 this.pieceLevelDataToDelete = [];
+                this.domain.customElementsUpdated = false;
                 let promise1 = this.loadCustomElements(groupManagementInfo, customDTO);
                 let promise2 = this.getBatchInfo(groupManagementInfo);
                 Promise.all([ promise1, promise2 ]).then(data => {

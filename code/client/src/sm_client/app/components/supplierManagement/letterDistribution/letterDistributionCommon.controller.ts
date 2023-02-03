@@ -8,9 +8,6 @@ import { SrVendorType } from 'src/sm_client/app/common/dataservice/domain/srVend
 import { SrCategoryDTO } from 'src/sm_client/app/common/dataservice/dto/srCategoryDTO.model';
 
 export class LetterDistributionCommonController extends BaseComponentController {
-    getGoingToState(): any {
-        throw new Error('Method not implemented.');
-    }
     domain: LetterDistributionDomain;
     letterDistributionService: LetterDistributionService;
     messageDialogBoxService: MessageDialogBoxService;

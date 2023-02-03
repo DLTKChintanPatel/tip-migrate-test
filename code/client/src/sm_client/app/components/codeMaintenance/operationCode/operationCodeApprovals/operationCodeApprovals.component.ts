@@ -1,0 +1,92 @@
+// LINT_TAG BF88693152831D303FA436A2F84EB33986CF42416220E4C03A7C00B94F351596
+'use strict';
+import $log from 'hlog';
+import lodash from 'lodash';
+import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import {UIRouter} from '@uirouter/angular';
+import { OperationCodeApprovalsService } from './operationCodeApprovals.service';
+import { OperationCodeDomain } from '../operationCode.domain';
+import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
+import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../common/enums-angular';
+import { hideModal, showModal } from '../../../../utils/htmlComponentUtils';
+import { getGridInstance, GridComponent } from '../../../tipBasicComponents/grid/grid.component';
+import { OperationCodeCommonController } from '../operationCodeCommon.controller';
+import { TipGridColumn, TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
+import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { map } from 'rxjs/operators';
+import BaseComponentController from '../../../baseComponent.controller';
+import DataService from '../../../../common/dataservice/dataService';
+
+@Component({
+	selector: 'operation-code-approvals',
+    templateUrl: './operationCodeApprovals.html'
+  })
+export class OperationCodeApprovalsComponent extends OperationCodeCommonController implements OnInit, OnDestroy {
+    operationCodeApprovalsService : OperationCodeApprovalsService;
+    domain: OperationCodeDomain;
+    angularDataService: AngularDataService;
+    screenIsViewOnly: boolean;
+
+    constructor(operationCodeApprovalsService : OperationCodeApprovalsService, dataService : DataService, operationcodedomain : OperationCodeDomain, messageDialogBoxService : MessageDialogBoxService, uiRouter: UIRouter, tipSharedService : TipSharedService ) {
+        super("operationCodeApprovals", dataService, uiRouter, operationcodedomain, tipSharedService);  
+        super.activate();
+        //this.parentScope = $scope.$parent.$parent.vm;
+        this.operationCodeApprovalsService = operationCodeApprovalsService;
+        this.domain = operationcodedomain;
+        this.vari = this.angularDataService.returnLanguage();
+       // this.$scope = $scope;
+        this.subscribeToEventQueueService(this.domain, 'OPERATION_RECORD_CHANGED', () => {
+            this.domain.dispatchEvent("APPROVAL_PARENT_RECORD_CHANGED");
+            this.viewOnlyCheck();
+        });
+
+        this.viewOnlyCheck();
+    }
+
+    ngOnInit(): void {
+        super.onInit();
+    }
+
+    ngOnDestroy(): void {
+        super.onDestroy();
+    }
+
+    viewOnlyCheck() {
+        this.screenIsViewOnly = !this.domain.isRecordEditableBasedOnOpMethod();
+        if (this.domain.currentSelectedOperationRecord.rstatus == "I" || this.domain.currentSelectedOperationRecord.businessUnit != this.userData.businessUnit || this.domain.accessType == "V" || !this.domain.accessType || (!this.uiRouter.globals.current.name.includes("app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode") && this.domain.currentSelectedOperationRecord.planNumber)
+        || this.viewOnlyCheckForMfgPlan()) {
+            this.screenIsViewOnly = true;
+            this.domain.deleteDisable = true;
+            if (!this.domain.accessType) {
+                this.warningMessage = this.vari[0].NOT_AUTHORIZED_G_OPERATION;
+                this.uiRouter.stateService.go('error', {
+                    "data": this.warningMessage
+                });
+            } else if (this.domain.accessType == "V") {
+                this.domain.createNewDisable = true;
+            }
+        }
+    }
+
+    refreshParentData() {
+        let params = {
+            "operationCode": this.domain.currentSelectedOperationRecord.operationCode,
+            "planNumber":    this.domain.currentSelectedOperationRecord.planNumber,
+            "planRevision":  this.domain.currentSelectedOperationRecord.planRevision,
+            "businessUnit":  this.domain.currentSelectedOperationRecord.businessUnit,
+        };
+        this.angularDataService.getOperationCodeByPlanAndOperation(params).pipe(map(response => response.body )).subscribe(data => {
+            if (data.message) {
+                console.log(data.message);
+            } else {
+                let gOperation = data.gOperation;
+                lodash.merge(this.domain.currentSelectedOperationRecord, gOperation);
+                this.domain.dispatchEvent("APPROVAL_PARENT_RECORD_CHANGED");
+            }
+        });
+    }
+}
+
+
