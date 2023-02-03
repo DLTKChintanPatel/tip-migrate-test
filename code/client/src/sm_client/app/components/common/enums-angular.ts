@@ -998,6 +998,26 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   PREV_SPEC_CRIT_WIZ_LIST_GRID_CONTAINER = "prevSpecCriteriaWizListGridContainer",
   PREV_SPEC_CRIT_WIZ_LIST_GENERIC_NAME = "prevSpecCriteriaWizListGridGenericName",
 
+  // CM Type
+  CM_TYPE_LIST_GRID_CONTAINER = 'cmTypeListGridContainer',
+  CM_TYPE_LIST_GRID_GENERIC_NAME = 'cmTypeListGridGenericName',
+
+  // CM Type relation approval group
+  CM_TYPE_REL_APPROVAL_GROUP_LIST_GRID_CONTAINER = "cmTypeRelApprovalGroupListGridContainer",
+  CM_TYPE_REL_APPROVAL_GROUP_LIST_GRID_GENERIC_NAME = "cmTypeRelApprovalGroupListGridName",
+
+  // CM Type relation Task Plan Template
+  CM_TYPE_REL_TASK_PLAN_TEMPLATE_GRID_CONTAINER = "cmTypeRelTaskPlanTemplateGridContainer",
+  CM_TYPE_REL_TASK_PLAN_TEMPLATE_GENERIC_NAME = "cmTypeRelTaskPlanTemplateGridName",
+
+  // CM Type Process Report Type grid
+  CM_TYPE_REL_PROCESS_REPORT_LIST_GRID_CONTAINER = "cmTypeRelProcessReportListGridContainer",
+  CM_TYPE_REL_PROCESS_REPORT_LIST_GENERIC_NAME = "cmTypeRelProcessReportListGenericName",
+  
+  // Cm Type CA Type Relation grid
+  CM_TYPE_REL_CA_TYPE_GRID_CONTAINER = "cmTypeRelCaTypeGridContainer",
+  CM_TYPE_REL_CA_TYPE_GRID_GENERIC_NAME = "cmTypeRelCaTypeGridGenericName",
+
   // CM Processsing List Grid
   CM_PROCESSING_GRID_CONTAINER = 'cmProcessingGridContainer',
   CM_PROCESSING_GRID_GENERIC_NAME = 'cmProcessingGridGenericName',
@@ -1008,6 +1028,7 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   CM_TASK_CODE_GRID_CONTAINER = "cmTaskCodeGridContainer",
   CM_TASK_PLAN_TEMPLATE_UPPER_GRID_CONTAINER = "cmTaskPlanTemplateUpperGridContainer",
   CM_TASK_PLAN_TEMPLATE_LOWER_GRID_CONTAINER = "cmTaskPlanTemplateLowerGridContainer",
+
 }
 
 export enum FIND_FORM_USE_CASES {

@@ -104,6 +104,7 @@ import { GageRRModule } from "./gageAndTool/process/gageRR/gageRR.module";
 import { OperationCodeModule } from "./codeMaintenance/operationCode/operationCode.module";
 import { RecordToolUsageModule } from "./gageAndTool/process/transactions/recordToolUsage/recordToolUsage.module"
 import { SpecificCriteriaModule } from "./codeMaintenance/specificCriteria/specificCriteria.module";
+import { CmTypeModule } from "./changeManagement/cmAdministration/cmModuleSetup/cmType/cmType.module";
 import { ChangeManagementModule } from "./changeManagement - Angular/changeManagement.module";
 
 
@@ -217,6 +218,7 @@ import { ChangeManagementModule } from "./changeManagement - Angular/changeManag
     IssuedToUpdateModule,
     RecordToolUsageModule,
     SpecificCriteriaModule,
+    CmTypeModule,
   ],
   entryComponents: []
 })
