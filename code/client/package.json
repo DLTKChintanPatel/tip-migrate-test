@@ -22,7 +22,7 @@
   },
   "browser": {
     "net": false,
-	"fs": false
+    "fs": false
   },
   "dependencies": {
     "@angular-builders/custom-webpack": "^13.1.0",
@@ -59,7 +59,6 @@
     "babel-plugin-transform-typescript-metadata": "^0.3.2",
     "base64-js": "^1.5.1",
     "body-parser": "^1.14.2",
-    "devextreme": "22.1.5",
     "bootstrap": "^3.3.7",
     "concurrently": "^7.2.0",
     "copy-webpack-plugin": "^10.2.4",
@@ -67,6 +66,7 @@
     "crypto-js": "^4.1.1",
     "css-loader": "^6.7.1",
     "devexpress-gantt": "^4.0.21",
+    "devextreme": "22.1.5",
     "devextreme-angular": "22.1.5",
     "exceljs": "^4.3.0",
     "express": "^4.13.3",
@@ -84,6 +84,7 @@
     "ng-multiselect-dropdown": "^0.3.8",
     "ngstorage": "^0.3.11",
     "ngx-bootstrap": "^8.0.0",
+    "ngx-dropzone": "^3.1.0",
     "ngx-summernote": "^0.8.8",
     "normalize.css": "^8.0.1",
     "orgchart": "^2.1.1",
