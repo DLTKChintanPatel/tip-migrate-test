@@ -15,6 +15,7 @@ import { LazyLoadedChildHelper } from '../../sharedTools/LazyLoadedChildHelper';
 import { TipInfoDrilldownComponent } from '../common/tipInfoDrilldown/tipInfoDrilldown.component';
 import { TipZoomMemoFormComponent } from '../common/tipZoomMemoForm/tipZoomMemoForm.component';
 import { ElementSpecificDataDTO } from '../../common/dataservice/dto/elementSpecificDataDTO.model';
+import { DataSegmentFindFormComponent, DataSegmentFindFormEvent } from '../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component';
 
 export class AuditProcessCommonController extends BaseComponentController {
     isAmSchedulingDisabled: boolean;
@@ -34,6 +35,7 @@ export class AuditProcessCommonController extends BaseComponentController {
     notificationService: any;
     lookUpUIElementById: Map<TipQaUiElementId, TipQaUiElement>;
     infoDrillDown = new LazyLoadedChildHelper<TipInfoDrilldownComponent>();
+    dataSegmentFindForm = new LazyLoadedChildHelper<DataSegmentFindFormComponent>();
     amTypeDomain: any;
     zoomMemoForm: TipZoomMemoFormComponent;
     zoomElement: TipQaUiElement;
@@ -227,19 +229,30 @@ export class AuditProcessCommonController extends BaseComponentController {
 
 
     /**Called when user click on Add Data segment from AM Type setup */
-    addDataSegment() {
-        // TODO:
-        // this.findFormLoaded.dataSegment = true;
-        // setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
-        //     let findFormParams = {
-        //         "appliesTo": "AM"
-        //     };
-        //     openDataSegmentFindForm(this, false, findFormParams, this.timeout);
-        // }, 0);
+    // TODO:
+    // addDataSegment() {
+    //     this.findFormLoaded.dataSegment = true;
+    //     setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+    //         let findFormParams = {
+    //             "appliesTo": "AM"
+    //         };
+    //         openDataSegmentFindForm(this, false, findFormParams, this.timeout);
+    //     }, 0);
+    // }
+
+    // ASIF added this function
+    addDataSegment(): void {
+        this.dataSegmentFindForm.loadComponent()
+            .then(element => {
+                let findFormParams = {
+                    "appliesTo": "AM"
+                };
+                element.showFindForm(findFormParams, false, false, false, true);
+            });
     }
 
     /**Called when user click on Ok button in data segment find form*/
-    dataSegmentFindFormGridClickOK(selectedRow) {
+    dataSegmentFindFormGridClickOK(selectedRow: DataSegmentFindFormEvent): void {
         let selectedElements = selectedRow.length > 0 ? selectedRow : null;
         if (selectedElements) {
             for (let i = 0; i < selectedElements.length; i++) {
@@ -247,9 +260,11 @@ export class AuditProcessCommonController extends BaseComponentController {
                 if (duplicateElement) {
                     this.tipSharedService.messageDialogBoxService.show(this.getVariMessage("DUPLICATE_DATA_SEGMENT_IN_TAB"), this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    let newElementToAdd = lodash.cloneDeep(selectedElements[i]);
+                    // ASIF changed the variable name from 'newElementToAdd' to 'newElement'
+                    let newElement = lodash.cloneDeep(selectedElements[i]);
                     // newElementToAdd.isRequired = 'T';
-                    this.prepareElementToDisplay(newElementToAdd);
+                    // ASIF changed this line
+                    let newElementToAdd = this.prepareElementToDisplay(newElement);
                     this.adminDrawerView.push(newElementToAdd);
                     this.lookUpUIElementById.set(newElementToAdd.id, newElementToAdd);
                     this.hasCustomElement = true;
@@ -361,6 +376,9 @@ export class AuditProcessCommonController extends BaseComponentController {
                 this[elementToView.ngChangeEventName]();
             };
         }
+
+        // ASIF added this line
+        return elementToView;
     }
     
     getAttachmentSettings() {

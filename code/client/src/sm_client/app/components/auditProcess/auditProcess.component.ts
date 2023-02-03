@@ -711,20 +711,21 @@ export class AuditProcessComponent extends AuditProcessCommonController implemen
         // return params;
     }
 
-    updateCustomElementValidations(self) {
-        if (self.lookUpUIElementById) {
-            for (let key in self.lookUpUIElementById) {
-                if (self.lookUpUIElementById.get(key).isCustomElement) {
-                    if ( self.name == "auditIdentification") {
-                        if (self.lookUpUIElementById.get(key).orignalCanFlowOver != self.lookUpUIElementById.get(key).canFlowOver) {
-                            self.lookUpUIElementById.get(key).orignalCanFlowOver = self.lookUpUIElementById.get(key).canFlowOver;
-                            self.isCustomElementUpdated = true;
-                        }
-                    }
-                }
-            }
-        }
-    }
+    // //// ASIF moved it to auditIdentification.component.ts
+    // updateCustomElementValidations(self) {
+    //     if (self.lookUpUIElementById) {
+    //         for (let key in self.lookUpUIElementById) {
+    //             if (self.lookUpUIElementById.get(key).isCustomElement) {
+    //                 if ( self.name == "auditIdentification") {
+    //                     if (self.lookUpUIElementById.get(key).orignalCanFlowOver != self.lookUpUIElementById.get(key).canFlowOver) {
+    //                         self.lookUpUIElementById.get(key).orignalCanFlowOver = self.lookUpUIElementById.get(key).canFlowOver;
+    //                         self.isCustomElementUpdated = true;
+    //                     }
+    //                 }
+    //             }
+    //         }
+    //     }
+    // }
 
     updateSaveAmType() {
         const params = {

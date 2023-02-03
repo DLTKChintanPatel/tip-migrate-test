@@ -1689,7 +1689,10 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
     /**Set screen in view only mode */
     setScreenViewOnly() {
         this.domain.isAuditReadOnly = true;
-        this.standardAuditObjectiveAttachSettings.isViewOnly = true;
+        // ASIF added !undefined checking here
+        if (this.standardAuditObjectiveAttachSettings) {
+            this.standardAuditObjectiveAttachSettings.isViewOnly = true;
+        }
         $("#2").attr('contenteditable', `${false}`);
         let combinedArrayOfAllSection = [];
         if ( this.criticalView ) {
@@ -2839,6 +2842,22 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
         this.setScreenViewOnly();
         this.activateTypeCodeSetup();
         this.assignTypeCodeChangeEvent();
+    }
+
+    // took it from auditProcess.component.ts
+    updateCustomElementValidations(self) {
+        if (self.lookUpUIElementById) {
+            for (let key in self.lookUpUIElementById) {
+                if (self.lookUpUIElementById.get(key).isCustomElement) {
+                    if ( self.name == "auditIdentification") {
+                        if (self.lookUpUIElementById.get(key).orignalCanFlowOver != self.lookUpUIElementById.get(key).canFlowOver) {
+                            self.lookUpUIElementById.get(key).orignalCanFlowOver = self.lookUpUIElementById.get(key).canFlowOver;
+                            self.isCustomElementUpdated = true;
+                        }
+                    }
+                }
+            }
+        }
     }
 
     /**When user click on validation icons for NcType setup, it doesn't update the actual value in NcType object. So we have to manualy update the NcType in domain object */

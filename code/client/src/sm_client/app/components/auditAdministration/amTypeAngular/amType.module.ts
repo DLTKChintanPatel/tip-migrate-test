@@ -12,6 +12,7 @@ import { AmTypeEscalationModule } from "./amTypeEscalation/amTypeEscalation.modu
 import { AmTypeValidationModule } from "./amTypeValidation/amTypeValidation.module";
 import { AmTypeCommentsModule } from "./amTypeComments/amTypeComments.module";
 import { AmTypeCATypeRelationModule } from "./amTypeCATypeRelation/amTypeCATypeRelation.module";
+import { AmTypeUiConfigModule } from "./amTypeUiConfig/amTypeUiConfig.module";
 
 @NgModule({
     imports: [ 
@@ -29,7 +30,8 @@ import { AmTypeCATypeRelationModule } from "./amTypeCATypeRelation/amTypeCATypeR
         AmTypeEscalationModule,
         AmTypeValidationModule,
         AmTypeCommentsModule,
-        AmTypeCATypeRelationModule
+        AmTypeCATypeRelationModule,
+        AmTypeUiConfigModule
     ],
     declarations: [AmTypeComponent]
 })
