@@ -3086,6 +3086,7 @@ class ShopFloorExecutionController extends ComponentController {
         }, 1);
         this.showActiveCustomElementValue = true;
         this.setFocusToBarcodeInput("barCodeInputShopDataModal");
+        this.getOperationNotesData();
         this.loadPartNumberRecord(groupManagementInfo);
         this.customCalcNeedToBeSaved = false;
         this.domain.currentSelectedBatchIndex = 0;
