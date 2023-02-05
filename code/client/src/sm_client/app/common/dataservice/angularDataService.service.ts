@@ -1678,6 +1678,13 @@ import { CmCreateOrUpdateRequestDTO } from './dto/cmCreateOrUpdateRequestDTO.mod
 import { CmTaskPlanSaveRequestDTO } from './dto/cmTaskPlanSaveRequestDTO.model';
 import { CmProcessStatusRequestDTO } from './dto/cmProcessStatusRequestDTO.model';
 import { CmTypeToRptTypeRelListResponseDTO } from './dto/cmTypeToRptTypeRelListResponseDTO.model';
+import { CmApprovalCommentsAttachRequestDTO } from './dto/cmApprovalCommentsAttachRequestDTO.model';
+import { CmApprovalCommentsAttachResponseDTO } from './dto/cmApprovalCommentsAttachResponseDTO.model';
+import { CmApprovalsCreateOrUpdateRequestDTO } from './dto/cmApprovalsCreateOrUpdateRequestDTO.model';
+import { CmApprovalsCreateOrUpdateResponseDTO } from './dto/cmApprovalsCreateOrUpdateResponseDTO.model';
+import { CmApprovalsListRequestDTO } from './dto/cmApprovalsListRequestDTO.model';
+import { CmApprovalsListResponseDTO } from './dto/cmApprovalsListResponseDTO.model';
+import { CmApprovalsListSaveRequestDTO } from './dto/cmApprovalsListSaveRequestDTO.model';
 
 const HTTP = new WeakMap();
 const Q = new WeakMap();
@@ -7088,6 +7095,22 @@ getExportLicenseAuditTrailData(params: ExportLicenseGetRequestDTO) {
 
     saveCmTaskPlans(params: CmTaskPlanSaveRequestDTO) {
         return this.doPut<CmTaskPlanListResponseDTO>("cm/saveCmTaskPlans", params);
+    }
+
+    getCmApprovalsList(params: CmApprovalsListRequestDTO) {
+        return this.doPut<CmApprovalsListResponseDTO>("cm/getCmApprovalsList", params);
+    }
+
+    createOrUpdateCmApproval(params: CmApprovalsCreateOrUpdateRequestDTO) {
+        return this.doPut<CmApprovalsCreateOrUpdateResponseDTO>("cm/createOrUpdateCmApproval", params);
+    }
+
+    saveCmApprovalList(params: CmApprovalsListSaveRequestDTO) {
+        return this.doPut<CmApprovalsListResponseDTO>("cm/saveCmApprovalList", params);
+    }
+
+    updateCmApprovalCommentsAndAttach(params: CmApprovalCommentsAttachRequestDTO) {
+        return this.doPut<CmApprovalCommentsAttachResponseDTO>("cm/updateCmApprovalCommentsAndAttach", params);
     }
 }
 

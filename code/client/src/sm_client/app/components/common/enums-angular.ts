@@ -1029,6 +1029,10 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   CM_TASK_PLAN_TEMPLATE_UPPER_GRID_CONTAINER = "cmTaskPlanTemplateUpperGridContainer",
   CM_TASK_PLAN_TEMPLATE_LOWER_GRID_CONTAINER = "cmTaskPlanTemplateLowerGridContainer",
 
+  // CM Approvals
+  CM_APPROVALS_GRID_CONTAINER = "cmApprovalsGridContainer",
+  CM_APPROVALS_GRID_GENERIC_NAME = "cmApprovalsGridGenericName",
+
 }
 
 export enum FIND_FORM_USE_CASES {

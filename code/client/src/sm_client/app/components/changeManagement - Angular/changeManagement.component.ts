@@ -112,6 +112,11 @@ export class ChangeManagementComponent extends ChangemanagementCommonController 
         }
         this.cmTypeListGridContainer = GRID_CONTAINERS_GENERIC_NAMES.CHANGE_MANAGEMENT_TYPE_LIST_GRID_CONTAINER;
         this.cmTypeListConfigGenericName = GRID_CONTAINERS_GENERIC_NAMES.CHANGE_MANAGEMENT_TYPE_LIST_GRID_GENERIC_NAME;
+
+        
+        this.subscribeToEventQueueService(this.domain, "PROCESS_TO_NEXT_STATUS", () => {
+            this.processToNextStatus();
+        });
     }
 
     ngOnDestroy(): void {
@@ -407,7 +412,7 @@ export class ChangeManagementComponent extends ChangemanagementCommonController 
         }
     }
 
-    processToNextStatus(approvalOrLoginId: string): void {
+    processToNextStatus(approvalOrLoginId?: string): void {
         TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
             this.requireGroupForProcess = false;
             let cmsn = this.domain.getCmRecord().cmsn;

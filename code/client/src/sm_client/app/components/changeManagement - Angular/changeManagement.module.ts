@@ -16,6 +16,7 @@ import { TipAuditTrailModule } from "../tipProcessComponents/tip-audit-trail/tip
 import { TipLinkedCaCreationPromptModule } from "../tipProcessComponents/tip-linked-ca-creation-prompt/tip-linked-ca-creation-prompt.module";
 import { ChangeManagementComponent } from "./changeManagement.component";
 import { changeManagementState } from "./changeManagement.state";
+import { CmApprovalsModule } from "./cmApprovals/cmApprovals.module";
 import { CmClosureModule } from "./cmClosure/cmClosure.module";
 import { CmIdentificationModule } from "./cmIdentification/cmIdentification.module";
 import { CmListModule } from "./cmList/cmList.module";
@@ -55,6 +56,7 @@ import { CmTaskPlanModule } from "./cmTaskPlan/cmTaskPlan.module";
     CmReportsModule,
     CmProcessingModule,
     CmTaskPlanModule,
+    CmApprovalsModule,
   ],
   declarations: [ ChangeManagementComponent ],
   entryComponents: []
