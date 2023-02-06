@@ -27,6 +27,7 @@ import { pwAdminRequestDTO } from "../../common/dataservice/dto/pwAdminRequestDT
 import { ReassignChRequestDTO } from "../../common/dataservice/dto/reassignChRequestDTO.model";
 import { RecordLockingRequestDTO } from "../../common/dataservice/dto/recordLockingRequestDTO.model";
 import { SubscriptionIdentifierListRequestDTO } from "../../common/dataservice/dto/subscriptionIdentifierListRequestDTO.model";
+import { SupplierDefaultContactRequestDTO } from "../../common/dataservice/dto/supplierDefaultContactRequestDTO.model";
 import { dateToFrmtDate } from "../../utils/dateUtils";
 import { TipGridColumn } from "../tipBasicComponents/grid/grid.types";
 
@@ -151,6 +152,10 @@ export class ComplaintHandlingService {
 
     getMemoText(request: MemoRequestDTO) {
         return this.angularDataService.getMemoText(request).pipe(map(result => result.body));
+    }
+
+    getSupplierDefaultContacts(params: SupplierDefaultContactRequestDTO) {
+        return this.angularDataService.getSupplierDefaultContacts(params).pipe(map(response => response.body));
     }
 
     getChTypeListGridColumns ( lang: Map<string, string> ): TipGridColumn[] {

@@ -48,6 +48,7 @@ import { GCustomer } from "src/sm_client/app/common/dataservice/domain/gCustomer
 import { GCustomerSites } from "src/sm_client/app/common/dataservice/domain/gCustomerSites.model";
 import { TipAdminUiDrawerComponent } from "../../tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.component";
 import { ChTypeDomain } from "../chAdministration/chModuleSetup/chType/chType.domain";
+import { TipInfoDrilldownComponent } from "../../common/tipInfoDrilldown/tipInfoDrilldown.component";
 
 interface TraceSerialGridRecod extends ChSerialMaster {
     serialNumber?: string
@@ -135,6 +136,10 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
     customerFindFormComponent = new LazyLoadedChildHelper<CustomerFindFormComponent>();
     @ViewChild(CustomerFindFormComponent) set customerFindFormInit(element: CustomerFindFormComponent) {
         this.customerFindFormComponent.componentSetter(element);
+    }
+
+    @ViewChild(TipInfoDrilldownComponent) set infoDrillDownFormInit(element: TipInfoDrilldownComponent) {
+        this.domain.infoDrillDownComponent.componentSetter(element);
     }
 
     constructor(public chIdentificationService: ChIdentificationService, public domain: ComplaintHandlingDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService, 
@@ -270,7 +275,7 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
         //     $('#' + self.focusId).focus();
         // });
 
-        this.subscribeToEventQueueService(this.chTypeDomain, "UI_CONFIG_LANGUAGE_CHANGED", () => {
+        this.subscribeToEventQueueService(this.chTypeDomain, "UI_CONFIG_LANGUAGE_CHANGED_BROADCAST", () => {
             this.setLanguageFromUiConfiguration();
         });
     }
@@ -721,7 +726,7 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
                 "businessUnit": this.chRecord.businessUnit
             };
 
-            this.chIdentificationService.getSupplierDefaultContacts(params).subscribe(data => {
+            this.complainthandlingservice.getSupplierDefaultContacts(params).subscribe(data => {
                 if (data.message) {
                     this.messageDialogBoxService.show(this.getVariMessage("VIEW_PERSON_APPR_GRP"), MESSAGE_DIALOG_BOX.OK);
                 } else {

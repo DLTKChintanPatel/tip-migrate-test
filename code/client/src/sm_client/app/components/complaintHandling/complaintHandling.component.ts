@@ -35,7 +35,7 @@ import { TipAttachmentBarComponent } from "../tipBasicComponents/tip-attachment-
 import { ChReverseRequestDTO } from "../../common/dataservice/dto/chReverseRequestDTO.model";
 import { ChRecordGetRequestDTO } from "../../common/dataservice/dto/chRecordGetRequestDTO.model";
 import { LazyLoadedChildHelper } from "../../sharedTools/LazyLoadedChildHelper";
-import { ReassigneeFindFormComponent } from "../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component";
+import { ReassigneeFindFormComponent, ReassignFindFormReassignEvent } from "../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component";
 import { ReassignChRequestDTO } from "../../common/dataservice/dto/reassignChRequestDTO.model";
 import { firstValueFrom } from "../../utils/observableUtils";
 import { ChSubscriptionDeleteRequestDTO } from "../../common/dataservice/dto/chSubscriptionDeleteRequestDTO.model";
@@ -43,7 +43,7 @@ import { ChSubscriptionSaveRequestDTO } from "../../common/dataservice/dto/chSub
 import { ChSubscriptionUpdateRequestDTO } from "../../common/dataservice/dto/chSubscriptionUpdateRequestDTO.model";
 import { ChSubscriptionListRequestDTO } from "../../common/dataservice/dto/chSubscriptionListRequestDTO.model";
 import { TipInfoDrilldownComponent } from "../common/tipInfoDrilldown/tipInfoDrilldown.component";
-import { LoginIdFindFormComponent } from "../common/findFormAngular/loginIdFindForm/loginIdFindForm.component";
+import { LoginIdFindFormComponent, LoginIdFindFormEvent } from "../common/findFormAngular/loginIdFindForm/loginIdFindForm.component";
 import { FindFormLoginIdDTO } from "../../common/dataservice/dto/findFormLoginIdDTO.model";
 import { ChProductComplaintListDTO } from "../../common/dataservice/dto/chProductComplaintListDTO.model";
 import { ChEvaluationDTO } from "../../common/dataservice/dto/chEvaluationDTO.model";
@@ -103,14 +103,6 @@ export class ComplaintHandlingComponent extends ComplaintHandlingCommonControlle
     documentReversalChStatus: string;
     documentReversalCommentModel: string;
     documentReversalAskComments: boolean;
-    reassignFindFormSettings: {
-        fromModule?: string,
-        approvalOnly?:boolean,
-        selectionModeMultiple?: boolean,
-        supplierRestObj?: SupplierRestrictionObj,
-        showCCLoginFld?: boolean,
-        parentType?: any;
-    } = {}
 
     caIdentificationStateRedirectionParams: { 
         casn?: number; 
@@ -128,8 +120,7 @@ export class ComplaintHandlingComponent extends ComplaintHandlingCommonControlle
     loginIdRowIndex: number;
 
     subscriptionIdentifiers: GSubscriptionIdent[];
-    processParams: ChProcessReportRequestDTO;3
-    serialToCreateNc: ChSerialEvaluation[];
+    processParams: ChProcessReportRequestDTO;
 
     @ViewChild('chTypeGrid') chTypeDataGrid: GridComponent;
     @ViewChild('chSubscriptionGrid') chSubscriptionDataGrid: GridComponent;
@@ -138,23 +129,22 @@ export class ComplaintHandlingComponent extends ComplaintHandlingCommonControlle
     @ViewChild('documentReversalCommentsContainer') documentRevarsalCommentsEditor: DxHtmlEditorComponent;
     @ViewChild(TipDownloadFileComponent) tipDownloadFileComponent: TipDownloadFileComponent;
 
-    reassignFindFormComponent = new LazyLoadedChildHelper<ReassigneeFindFormComponent>();
+    
     @ViewChild(ReassigneeFindFormComponent) set reassigneeFindFormInit(element : ReassigneeFindFormComponent) {
-        this.reassignFindFormComponent.componentSetter(element);
+        this.domain.reassignFindFormComponent.componentSetter(element);
     };
 
     @ViewChild(TipInfoDrilldownComponent) set infoDrillDownFormInit(element: TipInfoDrilldownComponent) {
         this.domain.infoDrillDownComponent.componentSetter(element);
     }
 
-    loginIdFindFormComponet = new LazyLoadedChildHelper<LoginIdFindFormComponent>();
+
     @ViewChild(LoginIdFindFormComponent) set loginIdFindFormInit(element: LoginIdFindFormComponent) {
-        this.loginIdFindFormComponet.componentSetter(element);
+        this.domain.loginIdFindFormComponet.componentSetter(element);
     }
 
-    linkedCaCreationPrompt = new LazyLoadedChildHelper<TipLinkedCaCreationPromptComponent>();
     @ViewChild(TipLinkedCaCreationPromptComponent) set linkedCaCreationInit(element: TipLinkedCaCreationPromptComponent) {
-        this.linkedCaCreationPrompt.componentSetter(element);
+        this.domain.linkedCaCreationPrompt.componentSetter(element);
     }
 
     @ViewChild("documentReversalCommentsContainer") documentReversalCommentEditor: DxHtmlEditorComponent;
@@ -205,6 +195,16 @@ export class ComplaintHandlingComponent extends ComplaintHandlingCommonControlle
             this.createCa(this.domain.currentNumber);
         });
 
+
+        this.subscribeToEventQueueService(this.domain, "REASSIGN_FIND_FORM_RETURNED", (payload) => {
+            let reassigneeFindFormEvent: ReassignFindFormReassignEvent = payload.payload.event;
+            this.reassignCh(reassigneeFindFormEvent);
+        })
+
+        this.subscribeToEventQueueService(this.domain, "LOGIN_ID_FIND_FORM_RETURNED", (payload) => {
+            let loginIdFindFormEvent: LoginIdFindFormEvent = payload.payload.event;
+            this.loginIdFindFormGridClickOK(loginIdFindFormEvent);
+        })
         
     }
 
@@ -922,6 +922,7 @@ export class ComplaintHandlingComponent extends ComplaintHandlingCommonControlle
         };
         gridConfig.onRowClick = (e) => {
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                //TODO: Chinmoy
                 if (gridDoubleClick(e)) {
                     self.chTypeSelectOkClick();
                 }
@@ -1029,12 +1030,12 @@ export class ComplaintHandlingComponent extends ComplaintHandlingCommonControlle
                             supplierRestObj = this.getRestrictSupplierParamInfoObj(this.chRecord.chSupplier, null, this.domain.supplierRestrictionObj.supplierRestricted, true, true);
                         }
                     }
-                    this.reassignFindFormSettings = {
+                    this.domain.reassignFindFormSettings = {
                         fromModule: "CH",
                         parentType: this.chTypeObject,
                         showCCLoginFld: this.domain.getPwadmin().allowReassignEmailCc == 'T'
                     }
-                    this.reassignFindFormComponent.loadComponent().then(reassignFindForm => {
+                    this.domain.reassignFindFormComponent.loadComponent().then(reassignFindForm => {
                         reassignFindForm.openReassignModal(false);
                     });
                 } else if (this.objectIsEmpty(data) || (data.isLocked && data.lockedBy != this.userData.loginId)) {
@@ -1048,19 +1049,19 @@ export class ComplaintHandlingComponent extends ComplaintHandlingCommonControlle
         this.unlockCh(this.chRecord.chsn, false);
     }
 
-    reassignCh(newWhoResp: string, reassignComntText: string, ccLoginId: string): void {
+    reassignCh(event: ReassignFindFormReassignEvent): void {
         let chWhoResp: string = lodash.get(this, "chRecord.chWhoResp", null);
         let chsn: number = lodash.get(this, "chRecord.chsn", null);
-        if (!lodash.isEmpty(chWhoResp) && chWhoResp == newWhoResp) {
+        if (!lodash.isEmpty(chWhoResp) && chWhoResp == event.newWhoResp) {
             this.messageDialogBoxService.show(this.getVariMessage("SAME_WHO_RESP_REASSIGN_WARN"), MESSAGE_DIALOG_BOX.OK);
             this.unlockCh(this.chRecord.chsn, false);
         } else if (!lodash.isEmpty(chsn)) {
             let params: ReassignChRequestDTO = {
                 "businessUnit":      this.userData.businessUnit,
                 "chsn":              this.chRecord.chsn,
-                "reassignComntText": reassignComntText ? reassignComntText : null,
-                "newChWhoResp":      newWhoResp,
-                "ccLoginId":         ccLoginId
+                "reassignComntText": event.reassignComntText ? event.reassignComntText : null,
+                "newChWhoResp":      event.newWhoResp,
+                "ccLoginId":         event.ccLoginId
             };
             this.complainthandlingservice.reassignCh(params).subscribe(data => {
                 if (data.message) {
@@ -1905,13 +1906,13 @@ export class ComplaintHandlingComponent extends ComplaintHandlingCommonControlle
     openLoginIdFindForm(rowIndex: number): void {
         if (!this.chSubscriptionModified || this.getFilteredChSubscriptionData()[rowIndex].chSubscriptionRelationPk == this.chSubscriptionModifiedRow.chSubscriptionRelationPk) {
             this.loginIdRowIndex = rowIndex;
-            this.loginIdFindFormComponet.loadComponent().then(loginIdFindForm => {
+            this.domain.loginIdFindFormComponet.loadComponent().then(loginIdFindForm => {
                 loginIdFindForm.showFindForm();
             });
         }
     }
 
-    loginIdFindFormGridClickOK(rows: FindFormLoginIdDTO[]): void {
+    loginIdFindFormGridClickOK(rows: LoginIdFindFormEvent): void {
         if (rows.length > 0) {
             let dataGrid = this.chSubscriptionDataGrid.getGridInstance();
             dataGrid.byKey(dataGrid.getKeyByRowIndex(this.loginIdRowIndex)).then(data => {
@@ -1979,55 +1980,6 @@ export class ComplaintHandlingComponent extends ComplaintHandlingCommonControlle
         }
     }
 
-    createCa(currentNumber: number): void {
-        let currentChEvaluation: ChEvaluationDTO = this.getChEvaluation(currentNumber);
-        let chEvaluations: ChEvaluationDTO[] = [];
-        chEvaluations.push(currentChEvaluation);
-        let chProductComplaint: ChProductComplaintDTO = this.getChProductComplaint(currentNumber);
-        let chRecord: ExtendedChRecordType = Object.assign({}, chProductComplaint.product, chProductComplaint.complaint, this.chRecord);
-
-        let propertyMapObj: any = {
-            "caPn":                 "partNumber",
-            "workOrder":            "workOrder",
-            "caContract":           "contract",
-            "caModelNumber":        "productModelNum",
-            "caProject":            "project",
-            "caLocation":           "locationCode",
-            "caProgramCode":        "programCode",
-            "caSupPn":              "supplierPartNumber",
-            "mfgPartNumber":        "mfgPartNumber",
-            "lotNumber":            "lotNumber",
-            "modLinkSn":            "chsn",
-            "productGroup":         "productGroup",
-            "productSubgroup":      "productSubgroup",
-            "customerNumber":       "customerNumber",
-            "salesOrderNumber":     "orgSalesOrderNumber",
-            "salesOrderLineNumber": "orgSalesOrderLineNumber",
-            "workSupervisor":       "workSupervisor",
-            "caLotQty":             "chQtyCh",
-            "caSummary":            "chSummary"
-        };
-        let params: LinkedCaCreationParams = {
-            "parentRecord":      chRecord,     //Object from where you want to copy data to CA identification
-            "parentLines":       chEvaluations,       //Object(s) from where you want to copy data to CA Discrepancy
-            "propertyMap":       new Map<string, string>(Object.entries(propertyMapObj)),      //Map which map properties of two module
-            "currentModule":     'CH',           //Module in which you are currently in
-            "letterFieldName":   'chLetter',    //Filled name of letter eg: ncLetter, chLetter
-            "allowLetterSelect": false,     //If you want to create CA using multiple letter then true, else false
-            "defaultLine":       currentChEvaluation,     //allowLetterSelect is false than set the current line as default line
-            "caDataField":       'casn',       //casn or canumber in defaultLine/parentLines
-            "moduleFk":          this.domain.chData.chTypeObject.chTypeKey,
-            "moduleRev":         this.domain.chData.chTypeObject.typeRev,
-            "moduleName":        "CH",
-            "moduleSn":          this.domain.chData.chRecord.chsn,
-            "screenName":        "chIdentification"
-        };
-
-        this.linkedCaCreationPrompt.loadComponent().then(prompt => {
-            prompt.openLinkedCaCreationPrompt(params);
-        });
-    }
-
 
     //TODO: Need to put specific type after linked nc creation prompt migratino
     createLinkedNcCallback(ncRecord: Nonconform, selectedLetters: any[]): Promise<void> {
@@ -2091,23 +2043,6 @@ export class ComplaintHandlingComponent extends ComplaintHandlingCommonControlle
     }
 
     
-    getSerialsForNc(chLetter: string): Promise<void> {
-        let params: ChSerialProductDTO = {
-            "chsn":         this.chRecord.chsn,
-            "businessUnit": this.userData.businessUnit,
-            "chLetter":     chLetter
-        };
-        return firstValueFrom(this.complainthandlingservice.getAllocatedBasedOnLetterForEvaluation(params))
-            .then(data => {
-                if (data.message) {
-                    this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
-                } else {
-                    if (data.chSerialEvaluationList) {
-                        this.serialToCreateNc = data.chSerialEvaluationList;
-                    }
-                }
-            });
-    }
 
     ncCreateClick(): void {
         if (this.chRecord && this.chRecord.chsn) {
@@ -2121,70 +2056,6 @@ export class ComplaintHandlingComponent extends ComplaintHandlingCommonControlle
 
     cancelCreationUnlock(self: any): void {
         self.unlockCh(self.domain.lockedChsn, false);
-    }
-
-    createNc(currentNumber: number): void {
-        let self = this;
-        let promiseList = [];
-        let currentChEvaluation: ChEvaluationDTO = this.getChEvaluation(currentNumber);
-        if (this.chRecord.chSerials == "T") {
-            let promise = this.getSerialsForNc(currentChEvaluation.chLetter);
-            promiseList.push(promise);
-        }
-        let chEvaluations: ChEvaluationDTO[] = [];
-        chEvaluations.push(currentChEvaluation);
-        let chProductComplaint: ChProductComplaintDTO = this.getChProductComplaint(currentNumber);
-        let chRecord: ExtendedChRecordType = Object.assign({}, chProductComplaint.product, chProductComplaint.complaint, this.chRecord);
-
-        let propertyMapObject: any = {
-            "ncPn":                 "partNumber",
-            "workOrder":            "workOrder",
-            "ncContract":           "contract",
-            "ncModelNumber":        "productModelNum",
-            "ncProject":            "project",
-            "ncLocation":           "locationCode",
-            "ncProgramCode":        "programCode",
-            "ncSupPn":              "supplierPartNumber",
-            "mfgPartNumber":        "mfgPartNumber",
-            "lotNumber":            "lotNumber",
-            "modLinkSn":            "chsn",
-            "productGroup":         "productGroup",
-            "productSubgroup":      "productSubgroup",
-            "customerNumber":       "customerNumber",
-            "salesOrderNumber":     "orgSalesOrderNumber",
-            "salesOrderLineNumber": "orgSalesOrderLineNumber",
-            "workSupervisor":       "workSupervisor",
-            "ncLotQty":             "chQtyCh",
-            "ncQtyNc":              "chQtyCh"
-        };
-        // CH Sequence, Work Order Number, Part Number, Contract, Project, and Program Code
-        Promise.all(promiseList).then(function () {
-            let params = {
-                "parentRecord":            chRecord,     //Object from where you want to copy data to NC identification
-                "parentLines":             chEvaluations,       //Object(s) from where you want to copy data to NC Discrepancy
-                "propertyMap":             new Map<string, string>(Object.entries(propertyMapObject)),      //Map which map properties of two module
-                "currentModule":           'CH',           //Module in which you are currently in
-                "letterFieldName":         'chLetter',    //Filled name of letter eg: ncLetter, chLetter
-                "allowLetterSelect":       self.chRecord.chSerials == "T",     //If you want to create CA using multiple letter then true, else false
-                "defaultLine":             currentChEvaluation,     //allowLetterSelect is false than set the current line as default line
-                "serialList":              self.serialToCreateNc,
-                "ncDataField":             'ncsn',       //ncsn or ncnumber in defaultLine/serialList
-                "isSerialized":            self.chRecord.chSerials == "T",
-                "moduleFk":                self.domain.chData.chTypeObject.chTypeKey,
-                "moduleRev":               self.domain.chData.chTypeObject.typeRev,
-                "moduleName":              "CH",
-                "moduleSn":                self.domain.chData.chRecord.chsn,
-                "screenNameforCustomData": "chIdentification"
-            };
-
-
-            //TODO: This needs to be changes to lazy load after linked nc creation prompt gets migrated to angular
-            self.domain.findFormLoaded.tiplinkednccreationprompt = true;
-
-            setTimeout(() => {
-                openLinkedNcCreationPrompt(self, params);
-            }, 500);
-        });
     }
 
     canClickDone(): boolean {

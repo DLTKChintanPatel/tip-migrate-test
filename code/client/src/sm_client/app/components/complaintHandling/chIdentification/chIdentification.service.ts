@@ -99,10 +99,6 @@ export class ChIdentificationService {
         return this.angularDataService.getChSerialProduct(params).pipe(map(response => response.body));
     }
 
-    getSupplierDefaultContacts(params: SupplierDefaultContactRequestDTO) {
-        return this.angularDataService.getSupplierDefaultContacts(params).pipe(map(response => response.body));
-    }
-
     validateSerialNumbers(request: ValidateSerialNumbersRequestDTO) {
         return this.angularDataService.validateSerialNumbers(request).pipe(map(result => result.body));
     }

@@ -977,7 +977,21 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
     CH_LIST_PIVOT_GRID_CONTAINER = "chListPivot",
     CH_LIST_PIVOT_GRID_GENERIC_NAME = 'chListPivotGeneric',
     CH_IDENT_TRACE_BY_SERIAL_GRID_CONTAINER = 'traceBySerialGridContainer',
-    CH_IDENT_TRACE_BY_SERIAL_GRID_GENRIC_NAME = 'traceBySerialGridGenericName'
+    CH_IDENT_TRACE_BY_SERIAL_GRID_GENRIC_NAME = 'traceBySerialGridGenericName',
+    CH_PROD_COMP_STANDARD_DISP_GRID_CONTAINER = 'standardDispoGridContainer',
+    CH_PROD_COMP_STANDARD_DISP_GRID_GENERIC_NAME = 'standardDispoGridGenericName',
+    CH_PROD_COMP_SERIAL_ASSIGN_GRID_CONTAINER = 'chProductComplaintSerialAssignGridContainer',
+    CH_PROD_COMP_SERIAL_ASSIGN_GRID_GENERIC_NAME = 'chProductComplaintSerialAssignGridGenericName',
+    CH_PROD_COMP_TRACE_GRID_CONTAINER = 'chProductComplaintTraceGridContainer',
+    CH_PROD_COMP_TRACE_GRID_GENERIC_NAME = 'chProductComplaintTraceGridGenericName',
+    CH_PROD_COMP_LETTER_LIST_GRID_CONTAINER = 'chProductComplaintLetterListGridContainer',
+    CH_PROD_COMP_LETTER_LIST_GRID_GENERIC_NAME = 'chProductComplaintLetterListGridGenericName',
+    CH_PROD_COMP_ASSIGN_GRID_CONTAINER = 'chProductComplaintAssignGridContainer',
+    CH_PROD_COMP_ASSIGN_GRID_GENERIC_NAME = 'chProductComplaintAssignGridGenericName',
+    CH_PROD_COMP_LOGIN_GRID_CONTAINER = 'chProductComplaintLoginIdGridContainer',
+    CH_PROD_COMP_LOGIN_GRID_GENERIC_NAME = 'chProductComplaintLoginIdGridGenericName',
+    CH_CA_CO_LOGIN_GRID_CONTAINER = 'chCauseCorrectiveLoginIdGridContainer',
+    CH_CA_CO_LOGIN_GRID_GENERIC_NAME = 'chCauseCorrectiveLoginIdGridGenericName',
 }
 
 export enum MESSAGE_DIALOG_BOX {
@@ -1063,4 +1077,17 @@ export enum MESSAGE_TYPE {
   INFO,
   ERROR,
   WARNING
+}
+
+export enum MODULE_NAME {
+  AM = 'AM',
+  NC = 'NC',
+  CA = 'CA',
+  CH = 'CH',
+  DM = 'DM',
+  SFE = 'SFE',
+  APQ = 'APQ',
+  FME = 'FME',
+  RSK = 'RSK',
+  CM = 'CM',
 }

@@ -45,6 +45,8 @@ import { NcCustomElementDataDTO } from "../../common/dataservice/dto/ncCustomEle
 import { ElementSpecificDataDTO } from "../../common/dataservice/dto/elementSpecificDataDTO.model";
 import { EnableCustomDataCaptureRequestDTO } from "../../common/dataservice/dto/enableCustomDataCaptureRequestDTO.model";
 import { ChTypeDomain } from "./chAdministration/chModuleSetup/chType/chType.domain";
+import { ChSerialEvaluation } from "../../common/dataservice/domain/chSerialEvaluation.model";
+import { ChSerialProductDTO } from "../../common/dataservice/dto/chSerialProductDTO.model";
 
 export type ExtendedChRecordType = ChIdentification & ChProductDTO & ChComplaintDTO;
 
@@ -75,6 +77,8 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
     zoomMemoFormComponent = new LazyLoadedChildHelper<TipZoomMemoFormComponent>();
     zoomElement: ZoomElementDataType;
     goingToStateWithoutSaving: string;
+    serialToCreateNc: ChSerialEvaluation[];
+    chDomainData: ComplaintHandlingDTO;
 
 
 
@@ -860,9 +864,9 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
     loadCustomElementsData(chLetter?: string): Promise<void> {
         let elementIdList = [];
         if (this.lookUpUIElementById) {
-            for (var key in this.lookUpUIElementById) {
-                if (this.lookUpUIElementById.get(key) && this.lookUpUIElementById.get(key).isCustomElement) {
-                    elementIdList.push(this.lookUpUIElementById.get(key).elementId);
+            for (var value of this.lookUpUIElementById.values()) {
+                if (value && value.isCustomElement) {
+                    elementIdList.push(value.elementId as number);
                 }
             }
         }
@@ -995,8 +999,8 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
                 if (!key.includes('ev2') && !key.includes('ev3')) {
                     let data: NcCustomElementDataDTO = {};
                     data.elementId = parseInt(key);
-                    data.guiElementsFk = this.lookUpUIElementById.get(key).guiElementsPk;
-                    switch (this.lookUpUIElementById.get(key).elementType) {
+                    data.guiElementsFk = this.lookUpUIElementById.get(data.elementId).guiElementsPk;
+                    switch (this.lookUpUIElementById.get(data.elementId).elementType) {
                         case 'input':
                         case 'dropdown':
                         case 'radiogroup':
@@ -1008,11 +1012,11 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
                         case 'textarea':
                         case 'attachmentbarWithTextarea':
                             data.memoText = this.customElementData[key];
-                            if (data.memoText != this.lookUpUIElementById.get(key).memoTextOriginal) {
+                            if (data.memoText != this.lookUpUIElementById.get(data.elementId).memoTextOriginal) {
                                 data.isMemoTextChanged = true;
                             }
-                            if (this.lookUpUIElementById.get(key).attachmentSettings && this.lookUpUIElementById.get(key).attachmentSettings.attachmentGrp) {
-                                data.attachmentGrp = this.lookUpUIElementById.get(key).attachmentSettings.attachmentGrp;
+                            if (this.lookUpUIElementById.get(data.elementId).attachmentSettings && this.lookUpUIElementById.get(data.elementId).attachmentSettings.attachmentGrp) {
+                                data.attachmentGrp = this.lookUpUIElementById.get(data.elementId).attachmentSettings.attachmentGrp;
                             }
                             break;
                         case 'number':
@@ -1102,5 +1106,138 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
                 this.domain.dispatchEvent("CUSTOM_DATE_TIME_MODIFIED");
             }
         }
+    }
+
+    
+
+    createCa(currentNumber: number): void {
+        let currentChEvaluation: ChEvaluationDTO = this.getChEvaluation(currentNumber);
+        let chEvaluations: ChEvaluationDTO[] = [];
+        chEvaluations.push(currentChEvaluation);
+        let chProductComplaint: ChProductComplaintDTO = this.getChProductComplaint(currentNumber);
+        let chRecord: ExtendedChRecordType = Object.assign({}, chProductComplaint.product, chProductComplaint.complaint, this.chRecord);
+
+        let propertyMapObj: any = {
+            "caPn":                 "partNumber",
+            "workOrder":            "workOrder",
+            "caContract":           "contract",
+            "caModelNumber":        "productModelNum",
+            "caProject":            "project",
+            "caLocation":           "locationCode",
+            "caProgramCode":        "programCode",
+            "caSupPn":              "supplierPartNumber",
+            "mfgPartNumber":        "mfgPartNumber",
+            "lotNumber":            "lotNumber",
+            "modLinkSn":            "chsn",
+            "productGroup":         "productGroup",
+            "productSubgroup":      "productSubgroup",
+            "customerNumber":       "customerNumber",
+            "salesOrderNumber":     "orgSalesOrderNumber",
+            "salesOrderLineNumber": "orgSalesOrderLineNumber",
+            "workSupervisor":       "workSupervisor",
+            "caLotQty":             "chQtyCh",
+            "caSummary":            "chSummary"
+        };
+        let params: LinkedCaCreationParams = {
+            "parentRecord":      chRecord,     //Object from where you want to copy data to CA identification
+            "parentLines":       chEvaluations,       //Object(s) from where you want to copy data to CA Discrepancy
+            "propertyMap":       new Map<string, string>(Object.entries(propertyMapObj)),      //Map which map properties of two module
+            "currentModule":     'CH',           //Module in which you are currently in
+            "letterFieldName":   'chLetter',    //Filled name of letter eg: ncLetter, chLetter
+            "allowLetterSelect": false,     //If you want to create CA using multiple letter then true, else false
+            "defaultLine":       currentChEvaluation,     //allowLetterSelect is false than set the current line as default line
+            "caDataField":       'casn',       //casn or canumber in defaultLine/parentLines
+            "moduleFk":          this.domain.chData.chTypeObject.chTypeKey,
+            "moduleRev":         this.domain.chData.chTypeObject.typeRev,
+            "moduleName":        "CH",
+            "moduleSn":          this.domain.chData.chRecord.chsn,
+            "screenName":        "chIdentification"
+        };
+
+        this.domain.linkedCaCreationPrompt.loadComponent().then(prompt => {
+            prompt.openLinkedCaCreationPrompt(params);
+        });
+    }
+
+    createNc(currentNumber: number): void {
+        let self = this;
+        let promiseList = [];
+        let currentChEvaluation: ChEvaluationDTO = this.getChEvaluation(currentNumber);
+        if (this.chRecord.chSerials == "T") {
+            let promise = this.getSerialsForNc(currentChEvaluation.chLetter);
+            promiseList.push(promise);
+        }
+        let chEvaluations: ChEvaluationDTO[] = [];
+        chEvaluations.push(currentChEvaluation);
+        let chProductComplaint: ChProductComplaintDTO = this.getChProductComplaint(currentNumber);
+        let chRecord: ExtendedChRecordType = Object.assign({}, chProductComplaint.product, chProductComplaint.complaint, this.chRecord);
+
+        let propertyMapObject: any = {
+            "ncPn":                 "partNumber",
+            "workOrder":            "workOrder",
+            "ncContract":           "contract",
+            "ncModelNumber":        "productModelNum",
+            "ncProject":            "project",
+            "ncLocation":           "locationCode",
+            "ncProgramCode":        "programCode",
+            "ncSupPn":              "supplierPartNumber",
+            "mfgPartNumber":        "mfgPartNumber",
+            "lotNumber":            "lotNumber",
+            "modLinkSn":            "chsn",
+            "productGroup":         "productGroup",
+            "productSubgroup":      "productSubgroup",
+            "customerNumber":       "customerNumber",
+            "salesOrderNumber":     "orgSalesOrderNumber",
+            "salesOrderLineNumber": "orgSalesOrderLineNumber",
+            "workSupervisor":       "workSupervisor",
+            "ncLotQty":             "chQtyCh",
+            "ncQtyNc":              "chQtyCh"
+        };
+        // CH Sequence, Work Order Number, Part Number, Contract, Project, and Program Code
+        Promise.all(promiseList).then(function () {
+            let params = {
+                "parentRecord":            chRecord,     //Object from where you want to copy data to NC identification
+                "parentLines":             chEvaluations,       //Object(s) from where you want to copy data to NC Discrepancy
+                "propertyMap":             new Map<string, string>(Object.entries(propertyMapObject)),      //Map which map properties of two module
+                "currentModule":           'CH',           //Module in which you are currently in
+                "letterFieldName":         'chLetter',    //Filled name of letter eg: ncLetter, chLetter
+                "allowLetterSelect":       self.chRecord.chSerials == "T",     //If you want to create CA using multiple letter then true, else false
+                "defaultLine":             currentChEvaluation,     //allowLetterSelect is false than set the current line as default line
+                "serialList":              self.serialToCreateNc,
+                "ncDataField":             'ncsn',       //ncsn or ncnumber in defaultLine/serialList
+                "isSerialized":            self.chRecord.chSerials == "T",
+                "moduleFk":                self.domain.chData.chTypeObject.chTypeKey,
+                "moduleRev":               self.domain.chData.chTypeObject.typeRev,
+                "moduleName":              "CH",
+                "moduleSn":                self.domain.chData.chRecord.chsn,
+                "screenNameforCustomData": "chIdentification"
+            };
+
+
+            //TODO: This needs to be changes to lazy load after linked nc creation prompt gets migrated to angular
+            self.domain.findFormLoaded.tiplinkednccreationprompt = true;
+
+            setTimeout(() => {
+                // openLinkedNcCreationPrompt(self, params);
+            }, 500);
+        });
+    }
+
+    getSerialsForNc(chLetter: string): Promise<void> {
+        let params: ChSerialProductDTO = {
+            "chsn":         this.chRecord.chsn,
+            "businessUnit": this.userData.businessUnit,
+            "chLetter":     chLetter
+        };
+        return firstValueFrom(this.complainthandlingservice.getAllocatedBasedOnLetterForEvaluation(params))
+            .then(data => {
+                if (data.message) {
+                    this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    if (data.chSerialEvaluationList) {
+                        this.serialToCreateNc = data.chSerialEvaluationList;
+                    }
+                }
+            });
     }
 }

@@ -5,7 +5,9 @@ import { UIRouterModule } from "@uirouter/angular";
 import { LanguageOptionsModule } from "src/sm_client/app/components/common/languageOptionsAngular/languageOptions.module";
 import { ChTypeUiConfigComponent } from "./chTypeUiConfig.component";
 import { chTypeUiConfigState } from "./chTypeUiConfig.state";
+import { ChTypeUiConfigCauseCorrectiveActiontModule } from "./chTypeUiConfigCauseCorrectiveAction/chTypeUiConfigCauseCorrectiveAction.module";
 import { ChTypeUiConfigIdentificationModule } from "./chTypeUiConfigIdentification/chTypeUiConfigIdentification.module";
+import { ChTypeUiConfigProductComplaintModule } from "./chTypeUiConfigProductComplaint/chTypeUiConfigProductComplaint.module";
 
 
 @NgModule({
@@ -19,6 +21,8 @@ import { ChTypeUiConfigIdentificationModule } from "./chTypeUiConfigIdentificati
       ]
     }),
     ChTypeUiConfigIdentificationModule,
+    ChTypeUiConfigProductComplaintModule,
+    ChTypeUiConfigCauseCorrectiveActiontModule
   ],
   declarations: [ ChTypeUiConfigComponent ],
   entryComponents: []

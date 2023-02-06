@@ -1629,6 +1629,13 @@ import { CustomerRequestDTO } from './dto/customerRequestDTO.model';
 import { CustomerResponseDTO } from './dto/customerResponseDTO.model';
 import { ChCustomDataSaveRequestDTO } from './dto/chCustomDataSaveRequestDTO.model';
 import { ChSerialProductListResponseDTO } from './dto/chSerialProductListResponseDTO.model';
+import { ChLetterListRequestDTO } from './dto/chLetterListRequestDTO.model';
+import { ChLetterListResp } from './dto/chLetterListResp.model';
+import { ChProcessToNextStatusRequestDTO } from './dto/chProcessToNextStatusRequestDTO.model';
+import { ChSerialProductListDTO } from './dto/chSerialProductListDTO.model';
+import { ChBaseDTO } from './dto/chBaseDTO.model';
+import { ChProcessToNextStatusResponseDTO } from './dto/chProcessToNextStatusResponseDTO.model';
+import { ChCcaListDTO } from './dto/chCcaListDTO.model';
 
 
 const HTTP = new WeakMap();
@@ -1642,6 +1649,8 @@ export class AngularDataService {
     gridLayoutConfigCache: any = {};
     xhr: number;
     startMs: number;
+    chData: ComplaintHandlingDTO = {};
+
     constructor(private http: HttpClient, dataService: DataService) {
         this.dataService = dataService;
         this.http = http;
@@ -6886,5 +6895,44 @@ getExportLicenseAuditTrailData(params: ExportLicenseGetRequestDTO) {
         return this.doPut<CustomerTypeListResponseDTO>('find/getActiveDeactiveCustomerType', params);
     }
 
+    getChLetterList(params: ChLetterListRequestDTO) {
+        return this.doPut<ChLetterListResp>('ch/letterList', params);
+    }
+
+    getNextStatusAssignToCh(params: ChProcessToNextStatusRequestDTO) {
+        return this.doPut<ApprovalGroupResponseDTO>('ch/getNextStatusAssignTo', params);
+    }
+
+    getAllocatedBasedOnLetterForProduct(params: ChSerialProductDTO) {
+        return this.doPut<ChSerialMasterListResponseDTO>('ch/getChSerialMasterFromChSerialProduct', params);
+    }
+
+    saveChSerialProductPerLetterPerTracebility(params: ChSerialProductListDTO) {
+        return this.doPut<BaseDTO>('ch/saveChSerialProduct', params);
+    }
+
+    deleteChSerialProduct(params: ChSerialProductListDTO) {
+        return this.doPut<BaseDTO>('ch/deleteChSerialProduct', params);
+    }
+
+    validateSerialAllotmentForCh(params: ChBaseDTO) {
+        return this.doPut<ValidateSerialAllotmentResponseDTO>('ch/validateSerialAllotment', params);
+    }
+
+    processToNextChStatus(params: ChProcessToNextStatusRequestDTO) {
+        return this.doPut<ChProcessToNextStatusResponseDTO>('ch/processToNextState', params);
+    }
+
+    getChData():ComplaintHandlingDTO {
+        return this.chData;
+    }
+
+    setChData(chData: ComplaintHandlingDTO): void {
+        this.chData = chData;
+    }
+
+    saveCaCoForCh(params: ChCcaListDTO) {
+        return this.doPut<ChCcaListDTO>('ch/saveChCca', params);
+    }
 
 }

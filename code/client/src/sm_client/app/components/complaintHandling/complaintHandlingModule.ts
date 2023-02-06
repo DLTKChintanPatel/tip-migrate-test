@@ -12,9 +12,11 @@ import { TipInfoDrilldownModule } from "../common/tipInfoDrilldown/tipInfoDrilld
 import { GridModule } from "../tipBasicComponents/grid/grid.module";
 import { TipDownloadFileModule } from "../tipBasicComponents/tip-download-file/tip-download-file.module";
 import { TipLinkedCaCreationPromptModule } from "../tipProcessComponents/tip-linked-ca-creation-prompt/tip-linked-ca-creation-prompt.module";
+import { ChCauseCorrectiveActionModule } from "./chCauseCorrectiveAction/chCauseCorrectiveAction.module";
 import { ChIdentificationModule } from "./chIdentification/chIdentification.module";
 import { ChListModule } from "./chList/chList.module";
 import { ChPersonOrApprovalGroupModule } from "./chPersonOrApprovalGroup/chPersonOrApprovalGroup.module";
+import { ChProductComplaintModule } from "./chProductComplaint/chProductComplaint.module";
 import { ComplaintHandlingComponent } from "./complaintHandling.component";
 import { complaintHandlingState } from "./complaintHandling.state";
 
@@ -39,6 +41,8 @@ import { complaintHandlingState } from "./complaintHandling.state";
     LoginIdFindFormModule,
     TipLinkedCaCreationPromptModule,
     ChIdentificationModule,
+    ChProductComplaintModule,
+    ChCauseCorrectiveActionModule,
     UIRouterModule.forChild({
       states: [
         complaintHandlingState

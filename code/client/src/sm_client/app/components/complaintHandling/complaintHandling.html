@@ -1,3 +1,4 @@
+<!-- --ignore-html-conversion -->
 <div id="chPageContainer">
     <div class="page-bar">
         <ul class="page-breadcrumb">
@@ -488,22 +489,21 @@
     </div>
 </ng-template>
 
-<tip-reassignee-find-form *ngIf="reassignFindFormComponent.componentLoaded" [lang]="vari[0]"
-    [fromModuleScreen]="reassignFindFormSettings.fromModule"
-    [approvalOnly]="reassignFindFormSettings.approvalOnly"
-    [supplierRestObj]="reassignFindFormSettings.supplierRestObj"
-    [parentType]="reassignFindFormSettings.parentType"
-    [showCCLoginFld]="reassignFindFormSettings.showCCLoginFld"
-    (onReassign)="reassignCh($event)"
+<tip-reassignee-find-form *ngIf="domain.reassignFindFormComponent.componentLoaded" [lang]="vari[0]"
+    [fromModuleScreen]="domain.reassignFindFormSettings.fromModule"
+    [approvalOnly]="domain.reassignFindFormSettings.approvalOnly"
+    [supplierRestObj]="domain.reassignFindFormSettings.supplierRestObj"
+    [parentType]="domain.reassignFindFormSettings.parentType"
+    [showCCLoginFld]="domain.reassignFindFormSettings.showCCLoginFld"
+    (onReassign)="domain.reassignPromptOkClicked($event)"
     [parentScope]="thisContext"></tip-reassignee-find-form>
-<tip-login-id-find-form [lang]="vari[0]" *ngIf="loginIdFindFormComponet.componentLoaded" (onOkClicked)="loginIdFindFormGridClickOK($event)"></tip-login-id-find-form>
+<tip-login-id-find-form [lang]="vari[0]" *ngIf="domain.loginIdFindFormComponet.componentLoaded" (onOkClicked)="domain.loginIdFindFormGridClickOK($event)"></tip-login-id-find-form>
 <tip-info-drill-down *ngIf="domain.infoDrillDownComponent.componentLoaded" [lang]="vari[0]"></tip-info-drill-down>
-<tip-linked-ca-creation-prompt #linkedCaCreationPrompt *ngIf="linkedCaCreationPrompt.componentLoaded" [vari]="vari" 
+<tip-linked-ca-creation-prompt #linkedCaCreationPrompt *ngIf="domain.linkedCaCreationPrompt.componentLoaded" [vari]="vari" 
     (cancelCreationUnlock)="cancelCreationUnlock()">
 </tip-linked-ca-creation-prompt>
 <!-- TODO: Need to change the linked nc creation prompt component after it gets migrated to angular -->
 <!-- <tiplinkednccreationprompt #linkedNcCreationPrompt lang='vari[0]' pagescope='vm' *ngIf='domain.findFormLoaded.tiplinkednccreationprompt'></tiplinkednccreationprompt> -->
-<!-- TODO: Chinmoy: standard text find form ok method implementation -->
-<!-- <tip-standard-text-find-form lang="vari[0]" businessUnit="userData.businessUnit" module="domain.standartTextAppliesToModule"
-    *ngIf="domain.standardTextFindFormComponent.componentLoaded" (onOkClicked)="standardTextFindFormClickOk($event)">
-</tip-standard-text-find-form> -->
+<tip-standard-text-find-form lang="vari[0]" businessUnit="userData.businessUnit" module="domain.standartTextAppliesToModule"
+    *ngIf="domain.standardTextFindFormComponent.componentLoaded" (onOkClicked)="domain.standardTextFindFormClickOk($event)">
+</tip-standard-text-find-form>

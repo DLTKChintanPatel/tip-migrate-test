@@ -11,13 +11,16 @@ import { TipAttachmentBarComponent, TipAttachmentSettings } from "../tipBasicCom
 import $log from 'hlog';
 import { LazyLoadedChildHelper } from "../../sharedTools/LazyLoadedChildHelper";
 import { TipInfoDrilldownComponent } from "../common/tipInfoDrilldown/tipInfoDrilldown.component";
-import { StandardTextFindFormComponent } from "../common/findFormAngular/standardTextFindForm/standardTextFindForm.component";
+import { StandardTextFindFormComponent, StandardTextFindFormOkClickEvent } from "../common/findFormAngular/standardTextFindForm/standardTextFindForm.component";
 import { SupplierRestrictionObj } from "../../types/tipBasicTypes";
 import { CaPwadmin } from "../../common/dataservice/domain/caPwadmin.model";
 import { NcPwadmin } from "../../common/dataservice/domain/ncPwadmin.model";
 import { ChCca } from "../../common/dataservice/domain/chCca.model";
 import { SfeClock } from "../../common/dataservice/domain/sfeClock.model";
 import { QueryBuilderQueryType } from "../tipBasicComponents/query-builder/query-builder.types";
+import { ReassigneeFindFormComponent, ReassignFindFormReassignEvent } from "../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component";
+import { TipLinkedCaCreationPromptComponent } from "../tipProcessComponents/tip-linked-ca-creation-prompt/tip-linked-ca-creation-prompt.component";
+import { LoginIdFindFormComponent, LoginIdFindFormEvent } from "../common/findFormAngular/loginIdFindForm/loginIdFindForm.component";
 
 export type ChDomaintEvents = "CH_RECORD_CHANGED" 
     | "CH_RECORD_SAVE" 
@@ -26,7 +29,17 @@ export type ChDomaintEvents = "CH_RECORD_CHANGED"
     | "CREATE_LINKED_NC"
     | "CUSTOM_DATE_TIME_MODIFIED"
     | "UPDATE_STEP_CH_STATUS"
-    | "DATA_SEGMENT_ELEMENT_MODIFIED";
+    | "DATA_SEGMENT_ELEMENT_MODIFIED"
+    | "REASSIGN_FIND_FORM_RETURNED"
+    | "CH_MODIFY_KEY_DATA_UPDATED"
+    | "SET_WARNING_MESS"
+    | "STANDARD_TEXT_FIND_FORM_RETURNED"
+    | "LOGIN_ID_FIND_FORM_RETURNED";
+
+
+export type FindFormEventPayload = {
+    "event": ReassignFindFormReassignEvent | StandardTextFindFormOkClickEvent | LoginIdFindFormEvent;
+}
 
 @Injectable({
     providedIn: "root"
@@ -58,10 +71,13 @@ export class ComplaintHandlingDomain extends EventQueueService<ChDomaintEvents, 
     shouldAutoAllocateSerial: boolean;
     isStateFromChUIConfig: boolean;
     keyMap: Map<string, string[]>;
-    memoMap: Map<string, string>;
+    memoMap: Map<string | number, string>;
     userData: any;
     infoDrillDownComponent = new LazyLoadedChildHelper<TipInfoDrilldownComponent>();
     standardTextFindFormComponent = new LazyLoadedChildHelper<StandardTextFindFormComponent>();
+    reassignFindFormComponent = new LazyLoadedChildHelper<ReassigneeFindFormComponent>();
+    linkedCaCreationPrompt = new LazyLoadedChildHelper<TipLinkedCaCreationPromptComponent>();
+    loginIdFindFormComponet = new LazyLoadedChildHelper<LoginIdFindFormComponent>();
     standartTextAppliesToModule: string;
     startMs: number;
     supplierRestrictionObj: SupplierRestrictionObj;
@@ -104,6 +120,14 @@ export class ComplaintHandlingDomain extends EventQueueService<ChDomaintEvents, 
     findFormLoaded: {
         tiplinkednccreationprompt?: boolean
     }
+    reassignFindFormSettings: {
+        fromModule?: string,
+        approvalOnly?:boolean,
+        selectionModeMultiple?: boolean,
+        supplierRestObj?: SupplierRestrictionObj,
+        showCCLoginFld?: boolean,
+        parentType?: any;
+    } = {}
     recordLockStatusMessage: string;
     externalDomain: any;
     serialsAddedToCh: boolean;
@@ -158,6 +182,7 @@ export class ComplaintHandlingDomain extends EventQueueService<ChDomaintEvents, 
         this.shouldAutoAllocateSerial = false;
         this.isStateFromChUIConfig = false;
         this.standartTextAppliesToModule = "";
+        this.reassignFindFormSettings = {};
         this.clearRecordSpecificDomainData();
         this.clearFindFormObject();
     }
@@ -299,7 +324,7 @@ export class ComplaintHandlingDomain extends EventQueueService<ChDomaintEvents, 
         return this.highestLetter;
     }
 
-    getMemoText(keyString: string): string {
+    getMemoText(keyString: string | number): string {
         if (!this.memoMap) {
             this.memoMap = new Map();
             $log.info("new memoMap");
@@ -313,7 +338,7 @@ export class ComplaintHandlingDomain extends EventQueueService<ChDomaintEvents, 
         return retval;
     }
 
-    setMemoText ( keyString: string, keyValue: string ): void {
+    setMemoText ( keyString: string | number, keyValue: string ): void {
         if (!this.memoMap) {
             this.memoMap = new Map();
             $log.info("new memoMap");
@@ -378,4 +403,24 @@ export class ComplaintHandlingDomain extends EventQueueService<ChDomaintEvents, 
         return (userData && this.userData && this.userData.businessUnit !== userData.businessUnit)
     }
 
+    reassignPromptOkClicked(event: ReassignFindFormReassignEvent) {
+        let payload: FindFormEventPayload = {
+            "event": event
+        }
+        this.dispatchEvent("REASSIGN_FIND_FORM_RETURNED", payload);
+    }
+
+    standardTextFindFormClickOk(event: StandardTextFindFormOkClickEvent) {
+        let payload: FindFormEventPayload = {
+            "event": event
+        }
+        this.dispatchEvent("STANDARD_TEXT_FIND_FORM_RETURNED", payload);
+    }
+
+    loginIdFindFormGridClickOK(event: LoginIdFindFormEvent) {
+        let payload: FindFormEventPayload = {
+            "event": event
+        }
+        this.dispatchEvent("LOGIN_ID_FIND_FORM_RETURNED", payload);
+    }
 }
