@@ -16,6 +16,12 @@ import { CaSubscriptionSaveRequestDTO } from "../../common/dataservice/dto/caSub
 import { CaSubscriptionUpdateRequestDTO } from "../../common/dataservice/dto/caSubscriptionUpdateRequestDTO.model";
 import { FindFormLoginIdRequestDTO } from "../../common/dataservice/dto/findFormLoginIdRequestDTO.model";
 import { CaCustomDataSaveRequestDTO } from "../../common/dataservice/dto/caCustomDataSaveRequestDTO.model";
+import { CaProcessRequestDTO } from "../../common/dataservice/dto/caProcessRequestDTO.model";
+import { RecordLockingRequestDTO } from "../../common/dataservice/dto/recordLockingRequestDTO.model";
+import { CustomElementGetRequestDTO } from "../../common/dataservice/dto/customElementGetRequestDTO.model";
+import { CaCustomDataGetRequestDTO } from "../../common/dataservice/dto/caCustomDataGetRequestDTO.model";
+import { MemoRequestDTO } from "../../common/dataservice/dto/memoRequestDTO.model";
+import { EnableCustomDataCaptureRequestDTO } from "../../common/dataservice/dto/enableCustomDataCaptureRequestDTO.model";
 
 @Injectable({
     providedIn: "root"
@@ -32,6 +38,42 @@ export class CorrectiveActionService {
 
     reverseCa(params: CaReverseRequestDTO) {
         return this.angularDataService.reverseCa(params).pipe(map(result => result.body));
+    }
+
+    processCa(params: CaProcessRequestDTO) {
+        return this.angularDataService.processCa(params).pipe(map(result => result.body));
+    }
+
+    unlockCa(params: RecordLockingRequestDTO, cleanUp: boolean, hideLoadPanel: boolean) {
+        return this.angularDataService.unlockCa(params, cleanUp, hideLoadPanel).pipe(map(result => result.body));
+    }
+
+    lockCa(params: RecordLockingRequestDTO) {
+        return this.angularDataService.lockCa(params).pipe(map(result => result.body));
+    }
+
+    updateRecordLockWithNewSession(request: RecordLockingRequestDTO) {
+        return this.angularDataService.updateRecordLockWithNewSession(request).pipe(map(result => result.body));
+    }
+
+    recordLockStatus(request: RecordLockingRequestDTO) {
+        return this.angularDataService.recordLockStatus(request).pipe(map(result => result.body));
+    }
+
+    getAllCustomElements(request: CustomElementGetRequestDTO) {
+        return this.angularDataService.getAllCustomElements(request).pipe(map(result => result.body));
+    }
+
+    getSavedCustomElementDataForCa(request: CaCustomDataGetRequestDTO) {
+        return this.angularDataService.getSavedCustomElementDataForCa(request).pipe(map(result => result.body));
+    }
+
+    updateRecordsToElementsRelation(request: EnableCustomDataCaptureRequestDTO) {
+        return this.angularDataService.updateRecordsToElementsRelation(request).pipe(map(result => result.body));
+    }
+
+    getMemoText(request: MemoRequestDTO) {
+        return this.angularDataService.getMemoText(request).pipe(map(result => result.body));
     }
 
     getCaTypeList () {

@@ -50,7 +50,7 @@ export interface CaData extends Omit<CorrectiveActionResponseDTO, "caResults"> {
 	caDefectLocation?: GDefectLocation[];
 	caProcessCodes?: GProcessCodes[];
     caResults?: ExtendedCaRecord,
-    calineCaCo?: CalineCaCo;
+    calineCaCo?: CalineCaCo[];
     caPwadmin?: CaPwadmin,
     gpartCriticalityList?: GPartCriticality[];
 	gfracasIdentifierList?: GFracasIdentifier[];

@@ -1,4 +1,4 @@
-// LINT_TAG A157373BA996E53E798E409F94AFBE402B55260AA2B01F95375F820FC1393466
+// LINT_TAG E5DEB73BC32C69E3D714C7EB6610FBFD146DC6EAB7B4DFDFE5DBD4BE2237459
 'use strict';
 import WorkInstructionSpecificInstructionsController from '../workInstructionSpecificInstructions.controller';
 import GridController from '../../../grid/grid.controller';
@@ -94,6 +94,8 @@ class WorkInstructionSpecificInstructionsDataController extends WorkInstructionS
         this.initializeCustomVariable();
         var self = this;
 
+        this.summerNoteFonts = [ "Arial", "Courier New", "Georgia", "Impact", "Lucida Console", "Open Sans", "Tahoma", "Times New Roman", "Verdana", "sans-serif" ];
+
         $scope.$on(this.BROADCAST_MESSAGES.SPECIFIC_INSTRUCTION_LIST_CHANGED, () => {
             this.loadSpecificInstructionData();
         });
@@ -148,9 +150,11 @@ class WorkInstructionSpecificInstructionsDataController extends WorkInstructionS
     getSummerNoteConfig() {
         let self = this;
         let config = {
-            'toolbar': [
+            'fontNames': [ "Arial", "Courier New", "Georgia", "Impact", "Lucida Console", "Open Sans", "Tahoma", "Times New Roman", "Verdana" ],
+            'toolbar':   [
                 [ 'headline', [ 'style' ] ],
                 [ 'style', [ 'bold', 'italic', 'underline', 'superscript', 'subscript', 'strikethrough', 'clear' ] ],
+
                 [ 'fontface', [ 'fontname' ] ],
                 [ 'textsize', [ 'fontsize' ] ],
                 [ 'color', [ 'color' ] ],
@@ -169,6 +173,16 @@ class WorkInstructionSpecificInstructionsDataController extends WorkInstructionS
                         && self.domain.workInstructions.specificInstructionsHeaderText !== contents) {
                         self.updateSpecificInstructionText();
                         //$('#summernote').summernote('insertText', '');
+                    }
+                    if (contents.includes('font-family')) {
+                        let allSpans = $editable[0].querySelectorAll('span');
+                        font = font ? font.replace("\"", "").replace("'", "") : null;
+                        allSpans.forEach(span => {
+                            let font = span.style.fontFamily;
+                            if (font && !self.summerNoteFonts.includes(font)) {
+                                span.style.fontFamily = "sans-serif";
+                            }
+                        });
                     }
                 }
             },

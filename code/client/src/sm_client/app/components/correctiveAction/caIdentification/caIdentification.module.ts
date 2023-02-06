@@ -33,6 +33,8 @@ import { NonconformanceFindFormModule } from "../../common/findFormAngular/nonco
 import { ComplaintFindFormModule } from "../../common/findFormAngular/complaintFindForm/complaintFindForm.module";
 import { AuditFindFormModule } from "../../common/findFormAngular/auditFindForm/auditFindForm.module";
 import { ChangeManagementFindFormModule } from "../../common/findFormAngular/changeManagementFindForm/changeManagementFindForm.module";
+import { DxTextBoxModule } from "devextreme-angular";
+import { TipValidationTypeInfoModule } from "../../tipBasicComponents/tip-validation-type-info/tip-validation-type-info.module";
 
 @NgModule({
   imports: [
@@ -43,6 +45,7 @@ import { ChangeManagementFindFormModule } from "../../common/findFormAngular/cha
     TipQaUiModule,
     TipUiSortableModule,
     TipInfoDrilldownModule,
+    TipValidationTypeInfoModule,
     AlternatePartFindFormModule,
     ContractFindFormModule,
     CustomerFindFormModule,
@@ -67,6 +70,7 @@ import { ChangeManagementFindFormModule } from "../../common/findFormAngular/cha
     ComplaintFindFormModule,
     AuditFindFormModule,
     ChangeManagementFindFormModule,
+    DxTextBoxModule,
     UIRouterModule.forChild({
       states: [
         caIdentificationState
