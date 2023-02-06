@@ -4,7 +4,7 @@ import { FormsModule } from '@angular/forms';
 import { UIRouterModule } from "@uirouter/angular";
 import { DevExtremeModule, DxTextBoxModule } from "devextreme-angular";
 
-import { AmLoginIdRelation } from './amLoginIdRelation.component';
+import { AmLoginIdRelationComponent } from './amLoginIdRelation.component';
 import { amLoginIdRelationState } from './amLoginIdRelation.state';
 import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.module';
 import { LoginIdFindFormModule } from "src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module";
@@ -25,7 +25,7 @@ import { TipInfoDrilldownModule } from "src/sm_client/app/components/common/tipI
       ]
     }),
   ],
-  declarations: [AmLoginIdRelation],
+  declarations: [AmLoginIdRelationComponent],
   entryComponents: []
 })
 class AmLoginIdRelationModule { }

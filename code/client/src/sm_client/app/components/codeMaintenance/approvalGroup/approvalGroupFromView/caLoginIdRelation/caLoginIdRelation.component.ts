@@ -3,8 +3,8 @@
 import $log from 'hlog';
 import lodash from 'lodash';
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
-import { UIRouter } from '@uirouter/angular';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { CaLoginIdRelationService } from './caLoginIdRelation.service';
 
 // Module Specific common controler that extends BaseComponentController can be used
 import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
@@ -27,13 +27,12 @@ import { FindFormLoginIdRequestDTO } from 'src/sm_client/app/common/dataservice/
 import { TipInfoDrilldownComponent } from 'src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.component';
 import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { InfoDrilldownRequestDTO } from 'src/sm_client/app/common/dataservice/dto/infoDrilldownRequestDTO.model';
-import { CaLoginIdRelationService } from './caLoginIdRelation.service';
 
 @Component({
-    selector: 'apq-login-id-relation',
+    selector: 'ca-login-id-relation',
     templateUrl: './caLoginIdRelation.html'
 })
-export class CaLoginIdRelation extends ApprovalGroupCommonController implements OnInit, OnDestroy, AfterViewInit,
+export class CaLoginIdRelationComponent extends ApprovalGroupCommonController implements OnInit, OnDestroy, AfterViewInit,
     RelationTabInterface<GApprGroupsToLoginRel, ApprovalGroupDomain, CaLoginIdRelationService> {
 
     domain: ApprovalGroupDomain;
@@ -88,7 +87,7 @@ export class CaLoginIdRelation extends ApprovalGroupCommonController implements 
         });
         
         this.subscribeToEventQueueService(this.domain, "RECORD_CHANGED", () => {
-            if (!lodash.isEqual(this.domain.currentSelectedRecord,{})) {
+            if (this.domain.currentSelectedRecord) {
                 this.loadgridData();
             }
             this.domain.relationDataEdited = false;
@@ -120,11 +119,18 @@ export class CaLoginIdRelation extends ApprovalGroupCommonController implements 
         this.setAccess();
     }
 
+
     setAccess() {
-        this.relationIsScreenReadOnly = lodash.isEqual(this.domain.currentSelectedRecord, {}) || this.domain.screenIsViewOnly;
-     }
+       this.relationIsScreenReadOnly = lodash.isEqual(this.domain.currentSelectedRecord, {}) || this.domain.screenIsViewOnly;
+    }
+
+
 
     loadgridData() {
+
+          if(lodash.isEqual(this.domain.currentSelectedRecord,{})) {
+            return;
+           }
             let params: ApprGroupsRequestDTO = {
                 "businessUnit":  this.domain.currentSelectedRecord.businessUnit,
                 "approvalGroup": this.domain.currentSelectedRecord.approvalGroup,
@@ -171,62 +177,48 @@ export class CaLoginIdRelation extends ApprovalGroupCommonController implements 
                 this.disableDeleteButton = false;
                 e.component.columnOption("loginid", "allowEditing", true);
             }
- 
-           e.component.selectRowsByIndexes([e.rowIndex]);
-     
+           e.component.selectRowsByIndexes([e.rowIndex]);     
         };
 
         gridConfig.onEditingStart = (e) => {
             $log.info('onEditingStart', e);
-            var index = this.gridData.indexOf(e.data);
-            if (!this.domain.screenIsViewOnly) {
-                if (index != this.selectedRelationIndex) {
-                    if (e.column.dataField == 'useAsPrimary' || e.column.dataField == 'useAsEscalation' || e.column.dataField == 'appliesToApprovals' ) {
-                        e.cancel = true;
-                        return;
-                    }
-                    if (this.domain.relationDataEdited == true) {
-                        e.cancel = true;
-                        return;
-                    }
-                } else if (index == this.selectedRelationIndex) {
+            let index = this.gridData.indexOf(e.data);
+            if (this.domain.relationDataEdited == true && index != this.selectedRelationIndex) {
+                e.cancel = true;
+            } else {
+                if (index == this.selectedRelationIndex) {
                     this.oldRecord.gapprGroupsToLoginRelPk = e.data.gapprGroupsToLoginRelPk;
                 }
-            } else {
-                e.cancel = true;
             }
-
         };
 
         gridConfig.onEditorPreparing = ( e ) => {
             $log.info( 'onEditorPreparing', e );
-            gridConfig.onEditorPreparing = ( e ) => {
-                $log.info( 'onEditorPreparing', e );
-            
-                if ( e.parentType === "dataRow" && this.checkFieldOnEditorPreparation(e.dataField)  && e.row.rowIndex === this.selectedRelationIndex ) {
-                    let key = e.dataField;
-                    e.editorOptions.onValueChanged = ( args ) => {
+            let field = e.dataField;
+            if (e.parentType === "dataRow" && this.checkFieldOnEditorPreparation(field)) {
+                e.editorOptions.onValueChanged = ( args ) => {
+                    if(lodash.isEqual(e.row.data, this.selectedRelation) || !this.domain.relationDataEdited) {
                         $log.info( 'onValueChanged', args );
-                        e.row.data[key] = args.value == true ? 'T' : 'F';
+                        e.row.data[field] = args.value == true ? 'T' : 'F';
                         this.relationModified(true);
-                    };
-                }
-    
-    
-            };
-    
-            return gridConfig;
+                        this.selectedRelation = e.row.data;
+                        e.component.selectRows([this.selectedRelation], false);
+                        this.selectedRelationIndex = e.row.rowIndex; 
+                    } else {
+                        e.cancel = true;
+                    }
+                };
+            }
         };
 
         return gridConfig;
     }
 
+
     checkFieldOnEditorPreparation(key: string) {
         let arr = ["useAsPrimary", "useAsEscalation", "appliesToApprovals"];
-
         return arr.findIndex(val => val === key) >= 0;
     }
-
 
     showFindFormEllipsis(data) {
         return !(this.relationIsScreenReadOnly || data.businessUnit !== this.userData.businessUnit);
@@ -269,18 +261,6 @@ export class CaLoginIdRelation extends ApprovalGroupCommonController implements 
     }
 
     cancelRelationChanges() {
-        // if (this.isCreatingNewRelation) {
-        //     this.gridData.splice(this.gridData.length - 1, 1);
-        //     if (this.gridData.length > 0) {
-        //         this.selectedRelationIndex = 0;
-        //         this.selectedRelation = this.gridData[this.selectedRelationIndex];
-        //         let dataGrid = this.dataGrid.getGridInstance();
-        //         dataGrid.selectRowsByIndexes([this.selectedRelationIndex]);
-        //     }
-        // } else {
-        //     this.selectedRelation = lodash.cloneDeep(this.gridDataCopyBeforeInserting[this.selectedRelationIndex]);
-        //     this.gridData[this.selectedRelationIndex] = this.selectedRelation;
-        // }
         this.loadgridData();
         this.isCreatingNewRelation = false;
         this.relationModified(false);
@@ -300,7 +280,6 @@ export class CaLoginIdRelation extends ApprovalGroupCommonController implements 
         }
         let datagrid = this.dataGrid.getGridInstance();
         this.gridKey = datagrid.getKeyByRowIndex(index);
-        // this.gridDataCopyBeforeInserting = lodash.cloneDeep(this.gridData);
         this.oldRecord = this.gridKey;
         this.multiSelectFindForm = false;
       
@@ -309,21 +288,21 @@ export class CaLoginIdRelation extends ApprovalGroupCommonController implements 
         })
     }
 
-    onLoginIdValueChanged(e, options) {
+    onLoginIdValueChanged(e) {
 
         let loginId = e.value ? e.value.toLowerCase() : '';
-        options.data.loginid = loginId;
+        this.selectedRelation.loginid = loginId;
         let loginInfo = this.loginIdLookUp.find(item => {
             if (item.loginId === loginId) {
                 return item;
             }
         });
         if (loginInfo) {
-            options.data.firstName = loginInfo.firstName;
-            options.data.lastName = loginInfo.lastName;
+            this.selectedRelation.firstName = loginInfo.firstName;
+            this.selectedRelation.lastName = loginInfo.lastName;
         } else {
-            options.data.firstName = '';
-            options.data.lastName = '';
+            this.selectedRelation.firstName = '';
+            this.selectedRelation.lastName = '';
         }
         this.relationModified(true);
 
@@ -358,7 +337,7 @@ export class CaLoginIdRelation extends ApprovalGroupCommonController implements 
         }
     }
 
-    drilldownLoginId(data) {
+    drilldownLoginId(data: any) {
         let loginId = data.data.loginid;
         let index = data.rowIndex;
         if (this.domain.screenIsViewOnly || index != this.selectedRelationIndex) {
@@ -457,8 +436,8 @@ export class CaLoginIdRelation extends ApprovalGroupCommonController implements 
                     }
                 }
                 if (!exists) {
-                    let amLoginIdRel = lodash.cloneDeep(data[i]);
-                    params.relations.push(amLoginIdRel);
+                    let caLoginIdRel = lodash.cloneDeep(data[i]);
+                    params.relations.push(caLoginIdRel);
                 } else {
                     let warningMessage = this.vari[0].DUPLICATE_LOGIN_ID_REL_EXIST;
                     this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);

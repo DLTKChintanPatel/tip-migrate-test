@@ -8,7 +8,7 @@ import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid
 import { LoginIdFindFormModule } from "src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module";
 import { TipInfoDrilldownModule } from "src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.module";
 import { chLoginIdRelationState } from "./chLoginIdRelation.state";
-import { ChLoginIdRelation } from "./chLoginIdRelation.component";
+import { ChLoginIdRelationComponent } from "./chLoginIdRelation.component";
 
 @NgModule({
   imports: [
@@ -25,7 +25,7 @@ import { ChLoginIdRelation } from "./chLoginIdRelation.component";
       ]
     }),
   ],
-  declarations: [ChLoginIdRelation],
+  declarations: [ChLoginIdRelationComponent],
   entryComponents: []
 })
 class ChLoginIdRelationModule { }
