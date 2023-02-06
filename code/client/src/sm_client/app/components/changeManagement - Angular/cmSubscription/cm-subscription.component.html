@@ -1,0 +1,14 @@
+<!-- --ignore-html-conversion -->
+<!-- Cm Subscription Prompt -->
+<tip-process-subscription
+    [vari]="vari"
+    [dataSource]="cmProcessSubscriptionDataSource"
+    [headerTitle]="vari[0].CM_SUBSCRIPTIONS"
+    [gridContainer]="cmSubscriptionGridContainer"
+    [gridGenericName]="cmSubscriptionGridGenericName"
+>
+    <div headerFields class="form-inline">
+        <label>{{vari[0].CMSN}}</label>
+        <input type="text" *ngIf="parentInfo" class="input-sm form-control" [ngModel]="parentInfo.apqsn" readonly autocomplete="off"/>
+    </div>
+</tip-process-subscription>

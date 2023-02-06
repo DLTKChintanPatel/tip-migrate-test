@@ -1685,6 +1685,11 @@ import { CmApprovalsCreateOrUpdateResponseDTO } from './dto/cmApprovalsCreateOrU
 import { CmApprovalsListRequestDTO } from './dto/cmApprovalsListRequestDTO.model';
 import { CmApprovalsListResponseDTO } from './dto/cmApprovalsListResponseDTO.model';
 import { CmApprovalsListSaveRequestDTO } from './dto/cmApprovalsListSaveRequestDTO.model';
+import { CmSubscriptionListRequestDTO } from './dto/cmSubscriptionListRequestDTO.model';
+import { CmSubscriptionListResponseDTO } from './dto/cmSubscriptionListResponseDTO.model';
+import { CmSubscriptionSaveUpdateRequestDTO } from './dto/cmSubscriptionSaveUpdateRequestDTO.model';
+import { CmSubscriptionSaveUpdateResponseDTO } from './dto/cmSubscriptionSaveUpdateResponseDTO.model';
+import { CmSubscriptionDeleteRequestDTO } from './dto/cmSubscriptionDeleteRequestDTO.model';
 
 const HTTP = new WeakMap();
 const Q = new WeakMap();
@@ -7112,5 +7117,18 @@ getExportLicenseAuditTrailData(params: ExportLicenseGetRequestDTO) {
     updateCmApprovalCommentsAndAttach(params: CmApprovalCommentsAttachRequestDTO) {
         return this.doPut<CmApprovalCommentsAttachResponseDTO>("cm/updateCmApprovalCommentsAndAttach", params);
     }
+
+    getCmSubscriptionList(params: CmSubscriptionListRequestDTO) {
+        return this.doPut<CmSubscriptionListResponseDTO>("subscription/getCmSubscriptionList", params);
+    }
+
+    updateSaveCmSubscriptionRelation(params: CmSubscriptionSaveUpdateRequestDTO) {
+        return this.doPut<CmSubscriptionSaveUpdateResponseDTO>("subscription/updateSaveCmSubscriptionRelation", params);
+    }
+
+    deleteCmSubscriptionRelation(params: CmSubscriptionDeleteRequestDTO) {
+        return this.doPut<BaseDTO>("subscription/deleteCmSubscriptionRelation", params);
+    }
+    
 }
 

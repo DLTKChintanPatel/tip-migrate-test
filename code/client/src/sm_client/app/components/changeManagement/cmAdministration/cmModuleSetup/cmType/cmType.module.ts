@@ -12,6 +12,7 @@ import { CmTypeNotificationsModule } from "./cmtypenotifications/cmTypeNotificat
 import { CmTypeCommentsModule } from "./cmTypeComments/cmTypeComments.module";
 import { CmTypeComponent } from "./cmType.component";
 import { cmTypeState } from "./cmType.state";
+import { CmTypeUiConfigModule } from "./uiConfig/uiConfig.module";
 
 @NgModule({
   imports: [
@@ -25,6 +26,7 @@ import { cmTypeState } from "./cmType.state";
     CmTypeRelationsModule,
     CmTypeNotificationsModule,
     CmTypeCommentsModule,
+    CmTypeUiConfigModule,
     UIRouterModule.forChild({
       states: [ cmTypeState ],
     }),

@@ -20,6 +20,7 @@ import { TipInfoDrilldownComponent } from "../../common/tipInfoDrilldown/tipInfo
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
 import { DataSegmentFindFormComponent } from "../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component";
 import { CmRecord } from "src/sm_client/app/common/dataservice/domain/cmRecord.model";
+import { CmTypeDomain } from "../../changeManagement/cmAdministration/cmModuleSetup/cmType/cmType.domain";
 
 interface CmClosureApqRecord extends ExtendedCmRecord {
     closureComment?: string,
@@ -31,7 +32,6 @@ interface CmClosureApqRecord extends ExtendedCmRecord {
 })
 export class CmClosureComponent extends ChangemanagementCommonController implements OnInit, OnDestroy, AfterViewInit {
     cmRecord: CmClosureApqRecord;
-    cmTypeDomain: TempEmptyModel;// To-do remove
     closureAttachSettings: TipAttachmentSettings;
     generalView: TipQaUiElement[] = [];
     sortableOptionsAdminDrawer: TipUiSortableOptions;
@@ -48,7 +48,7 @@ export class CmClosureComponent extends ChangemanagementCommonController impleme
         this.dataSegmentFindForm.componentSetter(element);
     }
     constructor( public domain: ChangeManagementDomain, public tipSharedService: TipSharedService, public cmIdentificationService: CmClosureService,
-        public notificationService: NotificationService, public changeManagementService: ChangeManagementService) { // , public cmTypeDomain: TempEmptyModel This needs to be added in Contructor. TO-Do
+        public notificationService: NotificationService, public changeManagementService: ChangeManagementService, public cmTypeDomain: CmTypeDomain) {
         super('cmClosure', domain, tipSharedService, notificationService, changeManagementService);
         
     }
@@ -520,7 +520,7 @@ export class CmClosureComponent extends ChangemanagementCommonController impleme
             ]
                 .forEach(element => {
                     if (element) {
-                        element.localizationService = "cmTypeDomain.localizationService";
+                        element.localizationService = this.cmTypeDomain.localizationService;
                         element.labelEditEnabled = this.userData.isWebAdmin;
                     }
                 });

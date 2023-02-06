@@ -59,6 +59,7 @@ import { GridHelper } from "../../tipBasicComponents/grid/gridHelper.util";
 import DxDataGrid, { CellPreparedEvent, Column } from 'devextreme/ui/data_grid';
 import { TempEmptyModel } from "src/sm_client/app/common/dataservice/domain/tempEmptyModel.model";
 import { CmTypeHist } from "src/sm_client/app/common/dataservice/domain/cmTypeHist.model";
+import { CmTypeDomain } from "../../changeManagement/cmAdministration/cmModuleSetup/cmType/cmType.domain";
 
 interface CmProcessingRecord extends ExtendedCmRecord {
     categoryList?: TipQaDropDownSelectOptions[],
@@ -107,7 +108,6 @@ export class CmProcessingComponent extends ChangemanagementCommonController impl
     validationWarningMessage: string;
     thisContext: CmProcessingComponent = this;
     dmNumberFindFormParams: {};
-    cmTypeDomain: TempEmptyModel; // ToDO
     reassignFindForm = new LazyLoadedChildHelper<ReassigneeFindFormComponent>();
     partNumberFindForm = new LazyLoadedChildHelper<PartNumberFindFormComponent>();
     dmNumberFindForm = new LazyLoadedChildHelper<DmNumberFindFormComponent>();
@@ -153,7 +153,7 @@ export class CmProcessingComponent extends ChangemanagementCommonController impl
     
     // constructor(public cmProcessingService: CmProcessingService, public cmTypeDomain: CmTypeDomain, domain: ChangeManagementDomain, 
     constructor(public cmProcessingService: CmProcessingService, domain: ChangeManagementDomain, 
-        changeManagementService: ChangeManagementService, tipSharedService: TipSharedService, notificationService: NotificationService) {
+        changeManagementService: ChangeManagementService, tipSharedService: TipSharedService, notificationService: NotificationService, public cmTypeDomain: CmTypeDomain) {
         super("cmProcessing", domain, tipSharedService, notificationService, changeManagementService);
     }
 
@@ -177,7 +177,6 @@ export class CmProcessingComponent extends ChangemanagementCommonController impl
             if (recordSaved) {
                 this.saveConfiguration();
             } else {
-                this.populateDropdownLists();
                 this.initializeUILayout();
             }
         });
@@ -188,9 +187,8 @@ export class CmProcessingComponent extends ChangemanagementCommonController impl
             this.initializeCmProcessingFields();
         });
 
-        this.subscribeToEventQueueService(this.domain, "CANCEL_CM_TYPE_CHANGES", () => {
+        this.subscribeToEventQueueService(this.cmTypeDomain, "CANCEL_CM_TYPE_CHANGES", () => {
             this.domain.setCmType(this.cmTypeDomain.currentSelectedRecord);
-            this.populateDropdownLists();
             this.initializeUILayout();
         });
 
@@ -202,8 +200,27 @@ export class CmProcessingComponent extends ChangemanagementCommonController impl
             this.saveData();
         });
 
-        this.subscribeToEventQueueService(this.domain, "UI_CONFIG_LANGUAGE_CHANGED", () => {
+        this.subscribeToEventQueueService(this.cmTypeDomain, "CM_TYPE_RECORD_CHANGED", (recordSaved) => {
+            this.domain.setCmType(this.cmTypeDomain.currentSelectedRecord);
+            if (recordSaved.payload) {
+                this.saveConfiguration();
+            } else {
+                this.initializeUILayout();
+            }
+        });
+
+        this.subscribeToEventQueueService(this.cmTypeDomain, "CANCEL_CM_TYPE_CHANGES", () => {
+            this.domain.setCmType(this.cmTypeDomain.currentSelectedRecord);
+            this.initializeUILayout();
+        });
+
+        this.subscribeToEventQueueService(this.cmTypeDomain, "UI_CONFIG_LANGUAGE_CHANGED", () => {
             this.setLanguageFromUiConfiguration();
+        });
+
+        this.subscribeToEventQueueService(this.cmTypeDomain, "CM_SHOW_HISTORY_CHANGED", () => {
+            this.domain.setCmType(this.cmTypeDomain.currentSelectedRecord);
+            this.initializeUILayout();
         });
     }
 
@@ -502,10 +519,12 @@ export class CmProcessingComponent extends ChangemanagementCommonController impl
     }
 
     initializeCmProcessingFields(): void {
-        this.getCmRecordForProcessing();
-        this.populateDropdownLists();
-        this.populateDefaultFields();
-        this.populateStatusFields();
+        if(!this.isFromUIConfig) {
+            this.getCmRecordForProcessing();
+            this.populateDropdownLists();
+            this.populateDefaultFields();
+            this.populateStatusFields();
+        }
         this.initializeUILayout();
         this.initializeGridCanEdit();
     }

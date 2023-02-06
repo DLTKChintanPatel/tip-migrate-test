@@ -38,6 +38,7 @@ import { ChangeManagementDomain, ExtendedCmRecord } from "../changeManagement.do
 import DataService from "src/sm_client/app/common/dataservice/dataService";
 import { TipAttachmentBarComponent } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import { TipQaUiComponent } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.component";
+import { CmTypeDomain } from "../../changeManagement/cmAdministration/cmModuleSetup/cmType/cmType.domain";
 interface CmIdentificationApqRecord extends ExtendedCmRecord {
     supplierList?: TipQaDropDownSelectOptions[],
     siteCodeList?: TipQaDropDownSelectOptions[],
@@ -125,10 +126,9 @@ export class CmIdentificationComponent extends ChangemanagementCommonController 
 
     
     isOwnerValid: boolean;
-    cmTypeDomain: TempEmptyModel; // TO-do remove
 
     constructor( public domain: ChangeManagementDomain, public tipSharedService: TipSharedService, public cmIdentificationService: CmIdentificationService,
-        public notificationService: NotificationService, public changeManagementService: ChangeManagementService) { // , public cmTypeDomain: TempEmptyModel This needs to be added in Contructor. TO-Do
+        public notificationService: NotificationService, public changeManagementService: ChangeManagementService, public cmTypeDomain: CmTypeDomain) {
         super('cmIdentification', domain, tipSharedService, notificationService, changeManagementService);
         this.isFromUIConfig = false;
         this.domain.currentTab = this.name;
@@ -138,6 +138,7 @@ export class CmIdentificationComponent extends ChangemanagementCommonController 
         super.onInit();
         if (this.uiRouter.globals.current.name?.includes('cmtypeuiconfig')) {
             this.isFromUIConfig = true;
+            this.domain.clear();
             this.cmRecord = {};
             this.domain.setCmType(this.cmTypeDomain.currentSelectedRecord);
             this.setLanguageFromUiConfiguration();
@@ -159,7 +160,7 @@ export class CmIdentificationComponent extends ChangemanagementCommonController 
             this.subscribeForRecordLockNotification();
             this.initializeCmIdentificationFields();
         });
-        /* TO-Do add Proper cmTypeDomain First 
+
         this.subscribeToEventQueueService(this.cmTypeDomain, "CM_TYPE_RECORD_CHANGED", (recordSaved) => {
             this.domain.setCmType(this.cmTypeDomain.currentSelectedRecord);
             if (recordSaved.payload) {
@@ -181,7 +182,7 @@ export class CmIdentificationComponent extends ChangemanagementCommonController 
         this.subscribeToEventQueueService(this.cmTypeDomain, "CM_SHOW_HISTORY_CHANGED", () => {
             this.domain.setCmType(this.cmTypeDomain.currentSelectedRecord);
             this.initializeUILayout();
-        }); */
+        });
       
     }
 
@@ -295,7 +296,7 @@ export class CmIdentificationComponent extends ChangemanagementCommonController 
     }
 
     setElementState(element: string|number, readOnlyValue, validateValue: string, isRequired, forceRequired) {
-        let uiElement = this.lookUpUIElementById[element];
+        let uiElement = this.lookUpUIElementById.get(element);
         if (!uiElement) {
             return;
         }
@@ -313,7 +314,7 @@ export class CmIdentificationComponent extends ChangemanagementCommonController 
     }
 
     readOnlyBasedOnSupplier(element: string|number) {
-        if (!this.domain.supplierRestrictionObj.supplierRestricted) {
+        if (!lodash.get(this.domain,"supplierRestrictionObj.supplierRestricted", null)) {
             return false;
         }
         let supplierFieldId = [ "cmSupplier" ];
@@ -350,13 +351,13 @@ export class CmIdentificationComponent extends ChangemanagementCommonController 
             uiElementsForValidation.forEach(elementId => {
                 let validationFields = uiElementsToCmTypeValidationFields[elementId];
                 if (validationFields.lockField) {
-                    self.domain.getCmType()[validationFields.lockField] = self.lookUpUIElementById[elementId].isLocked ? "T" : "F";
+                    self.domain.getCmType()[validationFields.lockField] = self.lookUpUIElementById.get(elementId).isLocked ? "T" : "F";
                 }
                 if (validationFields.validationField) {
-                    self.domain.getCmType()[validationFields.validationField] = self.lookUpUIElementById[elementId].validationType;
+                    self.domain.getCmType()[validationFields.validationField] = self.lookUpUIElementById.get(elementId).validationType;
                 }
                 if (validationFields.forceRequiredField) {
-                    self.domain.getCmType()[validationFields.forceRequiredField] = self.lookUpUIElementById[elementId].forceRequired;
+                    self.domain.getCmType()[validationFields.forceRequiredField] = self.lookUpUIElementById.get(elementId).forceRequired;
                 }
             });
             self.setIsRequiredBasedOnPoNumber(self);
@@ -364,9 +365,9 @@ export class CmIdentificationComponent extends ChangemanagementCommonController 
     }
 
     setIsRequiredBasedOnPoNumber(self) {
-        self.lookUpUIElementById.cmPo.isRequired = self.domain.getCmType().poNumberValidate == 'V';
-        self.lookUpUIElementById.cmLn.isRequired = self.domain.getCmType().poNumberValidate == 'V';
-        self.lookUpUIElementById.releaseNum.isRequired = self.domain.getCmType().poNumberValidate == 'V';
+        self.lookUpUIElementById.get("cmPo").isRequired = self.domain.getCmType().poNumberValidate == 'V';
+        self.lookUpUIElementById.get("cmLn").isRequired = self.domain.getCmType().poNumberValidate == 'V';
+        self.lookUpUIElementById.get("releaseNum").isRequired = self.domain.getCmType().poNumberValidate == 'V';
     }
 
     loadUILayoutIdentification() {
@@ -1015,6 +1016,7 @@ export class CmIdentificationComponent extends ChangemanagementCommonController 
                 "drawRedBorder":           false,
                 "dataSource":              this.cmRecord,
                 "bindValue":               "cmProjectDesc",
+                "ngChangeEvent":           this.dataModified.bind(this),
                 "maxlength":               60,
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
@@ -1782,7 +1784,7 @@ export class CmIdentificationComponent extends ChangemanagementCommonController 
             ]
                 .forEach(element => {
                     if (element) {
-                        element.localizationService = "cmTypeDomain.localizationService";
+                        element.localizationService = this.cmTypeDomain.localizationService;
                         element.labelEditEnabled = this.userData.isWebAdmin;
                     }
                 });

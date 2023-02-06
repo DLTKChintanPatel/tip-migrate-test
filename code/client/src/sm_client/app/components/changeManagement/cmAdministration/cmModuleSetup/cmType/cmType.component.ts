@@ -26,6 +26,7 @@ export class CmTypeComponent extends CmTypeCommonController implements OnInit, O
 
     constructor(cmTypeDomain: CmTypeDomain, cmTypeService: CmTypeService, tipSharedService: TipSharedService) {
         super("cmType", cmTypeDomain, cmTypeService, tipSharedService);
+        this.domain = cmTypeDomain;
         this.domain.isStyleEngineering = false;
     }
 
@@ -35,9 +36,9 @@ export class CmTypeComponent extends CmTypeCommonController implements OnInit, O
         this.setAccess();
         this.useHistory = null;
         
-        this.subscribeToEventQueueService(this.domain, "CM_TYPE_RECORD_CHANGED", () => {
-            this.setAccess();
-        });
+        // this.subscribeToEventQueueService(this.domain, "CM_TYPE_RECORD_CHANGED", () => {
+        //     this.setAccess();
+        // });
     }
 
     ngOnDestroy(): void {
@@ -46,7 +47,7 @@ export class CmTypeComponent extends CmTypeCommonController implements OnInit, O
     
     activate(): void {
         super.activate();
-        if (this.tipSharedService.stateInfoService.getCurrentState().includes('app.cmtype.cmtypeuiconfig')) {
+        if (!this.tipSharedService.stateInfoService.getCurrentState().includes('app.cmtype.cmtypeuiconfig')) {
             this.domain.localizationService = this.createLocalizationService();
             this.domain.localizationService.initialize(true);
         }
