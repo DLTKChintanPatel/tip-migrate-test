@@ -874,10 +874,12 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
     CHANGE_MANAGEMENT_LIST_GRID_GENERIC_NAME = "cmListGridGenericName",
     CHANGE_MANAGEMENT_TYPE_LIST_GRID_CONTAINER = "cmTypeListGridContainer",
     CHANGE_MANAGEMENT_TYPE_LIST_GRID_GENERIC_NAME = "cmTypeListGridGenericName",
-    //APQ Subscription Grid
+    //CM Subscription Grid
     CM_SUBSCRIPTION_GRID_CONTAINER = "cmSubscriptionGridContainer",
     CM_SUBSCRIPTION_GRID_GENERIC_NAME = "cmSubscriptionGridGenericName",
-
+    // CM History Grid
+    CM_ACTION_HISTORY_GRID_CONTAINER = "cmActionHistoryGridContainer",
+    CM_ACTION_HISTORY_GENERIC_NAME = "cmActionHistoryGenericName",
 
     //TM Skill Level
     TM_SKILL_LEVEL_LIST_GRID_CONTAINER = "tmSkillLevelListGridContainer",
