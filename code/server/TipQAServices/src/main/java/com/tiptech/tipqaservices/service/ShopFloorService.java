@@ -4834,7 +4834,7 @@ public class ShopFloorService {
         snTransHistRecord.setPrevWorkOrder(null);
         snTransHistRecord.setQueTimeHrs(new Long(0));
         snTransHistRecord.setRawUid(null);
-        snTransHistRecord.setRetestInsp(null);
+        snTransHistRecord.setRetestInsp("F");
         snTransHistRecord.setRevision(1);
         snTransHistRecord.setReworkStep("F");
         snTransHistRecord.setRStatus("A");

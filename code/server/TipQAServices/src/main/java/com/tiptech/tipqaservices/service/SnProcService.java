@@ -253,19 +253,19 @@ public class SnProcService {
                 } else {
                     if ((snTransHist.getRetestInsp() == null || snTransHist.getRetestInsp().equalsIgnoreCase("F")) 
                             && (snTransHist.getDefectnum() == null || snTransHist.getDefectnum().equals("0"))) {
-                        if (isMultiQtyWo) {
+                        //if (isMultiQtyWo) {
                             quantityToUpdate = quantityToUpdate.add(BigDecimal.ONE);
-                        } else {
+                        /**} else {
                             quantityToUpdate = quantityToUpdate.add(BigDecimal.ZERO);
-                        }
+                        }*/
                     } else if ((snTransHist.getRetestInsp() != null && snTransHist.getRetestInsp().equalsIgnoreCase("T")) 
                             && (snTransHist.getDefectnum() == null || snTransHist.getDefectnum().equals("0"))) {
                         //When passing re inspection which is previously passed, don't do anything
-                        if (isMultiQtyWo) {
+                        //if (isMultiQtyWo) {
                             quantityToUpdate = quantityToUpdate.add(BigDecimal.ONE);
-                        } else {
+                        /**} else {
                             quantityToUpdate = quantityToUpdate.add(BigDecimal.ZERO);
-                        }
+                        }*/
                     } else if ((snTransHist.getRetestInsp() != null && snTransHist.getRetestInsp().equalsIgnoreCase("T")) 
                             && (snTransHist.getDefectnum() != null && !snTransHist.getDefectnum().equals("0"))) {
                         //When passing re inspection which is previously failed, increment accepted qty by 1

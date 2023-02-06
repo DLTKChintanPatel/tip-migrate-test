@@ -2165,9 +2165,13 @@ public class SnProcDAO extends BaseDAO {
                         }
                          
                     } else if (testInspectList.size() > 0) {
-                        GWorkOrders wo = workOrderDAO.getGWorkOrder(aRequest.getWorkOrder(), aRequest.getBusinessUnit());
-                        if (wo != null && wo.getOrderQty().compareTo(BigDecimal.ONE) == 0) {
-                            aRequest.setReinspect(true);
+                        TestInspectDTO firstTestInspectRecord = testInspectList.get(0);
+                        if(firstTestInspectRecord != null && firstTestInspectRecord.getDateCodeQuantity() > 0L &&
+                                 "0".equals(firstTestInspectRecord.getDefectnum())) {
+                            GWorkOrders wo = workOrderDAO.getGWorkOrder(aRequest.getWorkOrder(), aRequest.getBusinessUnit());
+                            if (wo != null && wo.getOrderQty().compareTo(BigDecimal.ONE) == 0) {
+                                aRequest.setReinspect(true);
+                            }
                         }
                     }
                     snTransSnDTO = processSerialNumber(aRequest, serialnum, isFromInterface,
