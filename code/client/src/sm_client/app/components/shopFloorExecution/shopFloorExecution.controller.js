@@ -1,4 +1,4 @@
-// LINT_TAG C5556CF561593637683AAD40219331847D16079871E209703DABEAE97EFE88A7
+// LINT_TAG FBECBAE493A8B311D65C11D0895DC7AEC13E08671EB9EB1B7EF9C57266412F4D
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -345,7 +345,7 @@ class ShopFloorExecutionController extends ComponentController {
         angular.element('#qeInput').focus();
 
         this.domain.operationNotes = null;
-        this.operationAttachSettings = {
+        this.domain.operationAttachSettings = {
             "isViewOnly":          false,
             "moduleType":          "G",
             "canInsertAttachment": false,
@@ -386,7 +386,7 @@ class ShopFloorExecutionController extends ComponentController {
             'Entry':       'E'
         };
         this.setupAttachBars(this.workOrderAttachSettings);
-        this.setupAttachBars(this.operationAttachSettings);
+        this.setupAttachBars(this.domain.operationAttachSettings);
         this.setupAttachBars(this.lowerLevelAttachSettings);
 
         // $scope.$on( 'SFE_SPLITTER_LOAD', function () {
@@ -3131,7 +3131,7 @@ class ShopFloorExecutionController extends ComponentController {
     updateShopDataViewOnlyFlag(viewOnly = false) {
         this.recordIsViewOnly = viewOnly || this.domain.currentOperationInfo.isOperationReadOnly || this.domain.sfeViewOnly || this.domain.readonlyOpSteps
             || this.domain.readonlyGroupOpStep || !this.doesUserHaveSkill();
-        this.operationAttachSettings.isViewOnly = this.recordIsViewOnly;
+        this.domain.operationAttachSettings.isViewOnly = this.recordIsViewOnly;
         this.lowerLevelAttachSettings.isViewOnly = this.recordIsViewOnly;
     }
 
@@ -9961,8 +9961,8 @@ class ShopFloorExecutionController extends ComponentController {
     getOperationNotesData(groupManagementInfo) {
         let operationStepObj = !this.objectIsEmpty(groupManagementInfo) ? groupManagementInfo : this.domain.currentOperationInfo.woOperationStepRecord;
         if (operationStepObj) {
-            this.operationAttachSettings.attachmentGrp = operationStepObj.stepOrderAttachmentGrp;
-            this.domain.savedAttachmentGroupForCurrentOpStep = this.operationAttachSettings.attachmentGrp;
+            this.domain.operationAttachSettings.attachmentGrp = operationStepObj.stepOrderAttachmentGrp;
+            this.domain.savedAttachmentGroupForCurrentOpStep = this.domain.operationAttachSettings.attachmentGrp;
             let request = {
                 "stepSn":       operationStepObj.stepSn,
                 "businessUnit": this.domain.currentOperationInfo.woOperationStepRecord.businessUnit
@@ -9985,7 +9985,7 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     cancelOperationData () {
-        cancelAttachmentBars([ this.operationAttachSettings ]).then(() => {
+        cancelAttachmentBars([ this.domain.operationAttachSettings ]).then(() => {
             this.timeout(() => {
                 this.restorePreviousAttachMentsOnOperationNoteChangeCancel();
                 let groupManagementInfo = this.domain.shopDataOpenedFromGroupManagement ? this.domain.selectedGroupManagementWoTabListingRow : null;
@@ -10004,7 +10004,7 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     saveOperationData() {
-        saveAttachmentBars([ this.operationAttachSettings ]).then(() => {
+        saveAttachmentBars([ this.domain.operationAttachSettings ]).then(() => {
             let operationStepObj = this.domain.shopDataOpenedFromGroupManagement ? this.domain.selectedGroupManagementWoTabListingRow : this.domain.currentOperationInfo.woOperationStepRecord;
             let request = {
                 "stepSn":                 operationStepObj.stepSn,
@@ -22186,7 +22186,7 @@ class ShopFloorExecutionController extends ComponentController {
         let groupManagementInfo = this.domain.shopDataOpenedFromGroupManagement ? this.domain.selectedGroupManagementWoTabListingRow : null;
         let isOperationNotesReadOnly = this.domain.currentOperationInfo.isOperationNotesReadOnly || this.isSfeViewOnlyConsideringGroupManagement(groupManagementInfo)
             || this.domain.readonlyOpSteps || this.domain.readonlyGroupOpStep || !this.doesUserHaveSkill() || this.readOnlyShopDataOperationNotes;
-        this.operationAttachSettings.isViewOnly = isOperationNotesReadOnly;
+        this.domain.operationAttachSettings.isViewOnly = isOperationNotesReadOnly;
         return isOperationNotesReadOnly;
     }
     openWoBomModal() {
