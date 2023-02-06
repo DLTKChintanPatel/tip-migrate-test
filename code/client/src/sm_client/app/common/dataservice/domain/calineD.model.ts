@@ -46,4 +46,7 @@ export interface CalineD extends DomainBase {
     eraText?: string;
     containmentText?: string;
     riskAssessmentText?: string;
+    discrepSourceBU?: string;
+	discrepSourceModule?: string;
+	discrepSourceMtsn?: number;
 }

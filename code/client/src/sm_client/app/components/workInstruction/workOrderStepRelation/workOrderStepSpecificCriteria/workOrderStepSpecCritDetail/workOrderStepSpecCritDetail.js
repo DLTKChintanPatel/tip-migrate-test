@@ -1,4 +1,4 @@
-// LINT_TAG 7D254E8D14CB5D3C84F8B3565AC91838EB651C8C047C4C0BD3901E9B89AF3C90
+// LINT_TAG B9F84B59899CA39B510F23D223B53B727F513A8E0DAA0E6194A40CEEC284FE39
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -7,15 +7,17 @@ import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
 import * as dx from 'devextreme/dist/js/dx.all';
 import Grid from '../../../../grid/grid';
-import specificCriteriaDetailService from '../../../../codeMaintenance/specificCriteria/specificCriteriaDetail/specificCriteriaDetail.svc';
+// import specificCriteriaDetailService from '../../../../codeMaintenance/specificCriteria/specificCriteriaDetail/specificCriteriaDetail.svc';
 // merged in from .component.js
-import controller from '../../../../codeMaintenance/specificCriteria/specificCriteriaDetail/specificCriteriaDetail.controller';
-import template from '../../../../codeMaintenance/specificCriteria/specificCriteriaDetail/specificCriteriaDetail.html-modified.js';
+// import controller from '../../../../codeMaintenance/specificCriteria/specificCriteriaDetail/specificCriteriaDetail.controller';
+// import template from '../../../../codeMaintenance/specificCriteria/specificCriteriaDetail/specificCriteriaDetail.html-modified.js';
+import { SpecificCriteriaFormView } from './../../../../codeMaintenance/specificCriteria/specificCriteriaFormView/specificCriteriaFormView.component';
+import { SpecificCriteriaFormViewService } from './../../../../codeMaintenance/specificCriteria/specificCriteriaFormView/specificCriteriaFormView.service';
 
 let specificCriteriaDetailComponent = function() {
     return {
-        template,
-        controller,
+        "template":         '<div></div>',    // Need to add template from SpecificCriteriaFormView when migrating to angular
+        SpecificCriteriaFormView,
         "restrict":         'E',
         "controllerAs":     'vm',
         "scope":            {},
@@ -36,6 +38,6 @@ let specificCriteriaDetail = angular.module('workOrderStepSpecCritDetail', [
             });
     })
     .directive('workorderstepspeccritdetail', specificCriteriaDetailComponent)
-    .factory('specificCriteriaDetailService', specificCriteriaDetailService.factory);
+    .factory('specificCriteriaDetailService', SpecificCriteriaFormViewService.factory);
 
 export default specificCriteriaDetail;

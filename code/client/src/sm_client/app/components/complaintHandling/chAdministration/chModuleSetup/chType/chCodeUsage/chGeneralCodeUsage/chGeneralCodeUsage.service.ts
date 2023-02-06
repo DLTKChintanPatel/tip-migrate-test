@@ -8,8 +8,7 @@ import { AngularDataService } from "src/sm_client/app/common/dataservice/angular
     providedIn: 'root',
 })
 export class ChGeneralCodeUsageService {
-    angularDataService: AngularDataService;
     constructor(angularDataService: AngularDataService) {
-        this.angularDataService = angularDataService;
+
     }
 }

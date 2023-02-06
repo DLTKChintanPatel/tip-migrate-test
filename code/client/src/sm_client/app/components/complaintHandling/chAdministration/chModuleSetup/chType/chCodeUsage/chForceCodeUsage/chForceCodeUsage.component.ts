@@ -5,7 +5,7 @@ import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogB
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { ChTypeDomain } from '../../chType.domain';
 import { ChTypeService } from '../../chType.service';
-import { chTypeCommonController } from '../../chTypeCommon.controller';
+import { ChTypeCommonController } from '../../chTypeCommon.controller';
 import { ChCodeUsageService } from '../chCodeUsage.service';
 import { ChForceCodeUsageService } from './chForceCodeUsage.service';
 
@@ -13,19 +13,10 @@ import { ChForceCodeUsageService } from './chForceCodeUsage.service';
     selector: 'ch-force-code-usage',
     templateUrl: './chForceCodeUsage.html'
 })
-export class ChForceCodeUsageComponent extends chTypeCommonController implements OnInit, OnDestroy {
-    chForceCodeUsageService: ChForceCodeUsageService;
-    chCodeUsageService: ChCodeUsageService;
-    chTypeService: ChTypeService;
-    domain: ChTypeDomain;
+export class ChForceCodeUsageComponent extends ChTypeCommonController implements OnInit, OnDestroy {
     messageDialogBoxService: MessageDialogBoxService;
-    constructor(chForceCodeUsageService: ChForceCodeUsageService, chTypeDomain: ChTypeDomain, chCodeUsageService: ChCodeUsageService, chTypeService: ChTypeService, tipSharedService: TipSharedService) {
-        super("chForceCodeUsage", chTypeDomain, tipSharedService);
-        this.chForceCodeUsageService = chForceCodeUsageService;
-        this.chForceCodeUsageService = chForceCodeUsageService;
-        this.chCodeUsageService = chCodeUsageService;
-        this.chTypeService = chTypeService;
-        this.domain = chTypeDomain;
+    constructor(public chForceCodeUsageService: ChForceCodeUsageService, public domain: ChTypeDomain, public chCodeUsageService: ChCodeUsageService, public chTypeService: ChTypeService, public tipSharedService: TipSharedService) {
+        super("chForceCodeUsage", domain, tipSharedService);
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
     }
     ngOnInit(): void {

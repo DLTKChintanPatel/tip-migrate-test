@@ -8,8 +8,8 @@ import 'angular-ui-sortable';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
 import * as dx from 'devextreme/dist/js/dx.all';
-import operationCodeQueryComponent from '../../../../codeMaintenance/operationCode/operationCodeQuery/operationCodeQuery.component';
-import operationCodeQueryService from '../../../../codeMaintenance/operationCode/operationCodeQuery/operationCodeQuery.svc';
+import operationCodeQueryComponent from '../../../../codeMaintenance/operationCodeOld/operationCodeQuery/operationCodeQuery.component';
+import operationCodeQueryService from '../../../../codeMaintenance/operationCodeOld/operationCodeQuery/operationCodeQuery.svc';
 import routeCodeFindForm from '../../../../common/routeCodeFindForm/routeCodeFindForm';
 
 let mdManufacturingPlanOperationCodeQuery = angular.module('mdManufacturingPlanOperationCodeQuery', [

@@ -7,7 +7,7 @@
                     <label>{{vari[0].CH_TYPE}}</label>
                 </div>
                 <div class="col-sm-1">
-                    <input type="text" class="form-control" [(ngModel)]="domain.currentSelectedRecord.chType" readonly name="none" autocomplete="off" style="text-transform:uppercase"
+                    <input type="text" class="form-control" [(ngModel)]="domain.currentSelectedRecord.chType" capitalize="true" readonly name="none" autocomplete="off"
                     (focus)="helpModalListener(vari[0].CH_TYPE, 'CH_Type', 'e32dd17732ff6084ebb9c378521f5fe89161a63c83d25622ffa59ab7b8f7dca9:0')" >
                 </div>
                 <div class="col-sm-4">
@@ -66,7 +66,7 @@
                     {{vari[0].INTEGRATION}}
                 </a>
             </li>
-            <li role="presentation" uiSrefActive="active"> <!-- {'active': 'app.chtype.chcodeusage.**'} -->
+            <li role="presentation" uiSrefActive="{'active': 'app.chtype.chcodeusage.**'}"> <!-- {'active': 'app.chtype.chcodeusage.**'} -->
                 <a id="nav_tab_code_usage" attr.title="{{vari[0].CODE_USAGE}}" class="inner_tab wrap-label" uiSref="app.chtype.chcodeusage.chforcecodeusage" aria-controls="tab_disposition" role="tab">
                     {{vari[0].CODE_USAGE}}
                 </a>
@@ -91,7 +91,7 @@
                     {{vari[0].COMMENTS}}
                 </a>
             </li>
-            <li role="presentation" uiSrefActive="active"><!-- {'active': 'app.chtype.chtyperelations.**'} -->
+            <li role="presentation" uiSrefActive="{'active': 'app.chtype.chtyperelations.**'}"><!-- {'active': 'app.chtype.chtyperelations.**'} -->
                 <a id="nav_tab_ch_relations" attr.title="{{vari[0].CH_TYPE_RELATIONS}}" class="inner_tab wrap-label" uiSref="app.chtype.chtyperelations.chtyperelcatype" aria-controls="tab_disposition" role="tab">
                     {{vari[0].CH_TYPE_RELATIONS}}
                 </a>

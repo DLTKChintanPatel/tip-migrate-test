@@ -31,16 +31,6 @@
                         </select>                        
                     </div>
                 </div>
-                <!-- <div class="row equal-margin">
-                    <div class="col-sm-5 text-right">
-                        <label>{{vari[0].LOT_QUANTITY}}</label>
-                    </div>
-                    <div class="col-sm-3">
-                        <input type="text" validate-number class="form-control" (change)="dataModified()" [disabled]="domain.isScreenReadOnly"
-                        [(ngModel)]="domain.currentSelectedRecord.dfltChLotQty" max="99999999999999" onkeypress="if(this.value.length == 14) return false;"
-                        (focus)="helpModalListener(vari[0].LOT_QUANTITY, 'Lot_Quantity', 'dd56572b51103ca79502bea893df2a3fd264c11b20e1726ea8b69bf6fc91cd3d:3')" >
-                    </div>
-                </div> -->
                 <div class="row equal-margin">
                     <div class="col-sm-5 text-right">
                         <label>{{vari[0].COMPLAINT_QUANTITY}}</label>
@@ -115,7 +105,7 @@
                     <div class="col-sm-4">
                         <select [(ngModel)]="domain.currentSelectedRecord.dfltEventLocation" class="form-control" [disabled]="domain.isScreenReadOnly" (ngModelChange)="dataModified()"
                         (focus)="helpModalListener(vari[0].EVENT_LOCATION, 'Event_Location', 'dd56572b51103ca79502bea893df2a3fd264c11b20e1726ea8b69bf6fc91cd3d:9')" >
-                            <option *ngFor="let item of domain.eventLocations" [ngValue]="item">{{item}}</option>
+                            <option *ngFor="let item of domain.eventLocations" [value]="item">{{item}}</option>
                         </select>
                     </div>
                 </div>
@@ -134,6 +124,5 @@
     </div>
 </div>
 
-<!-- <tipmanufacturerfindform lang="vari[0]" pagescope="vm"></tipmanufacturerfindform> -->
 <tip-manufacturer-find-form [lang]="vari[0]" *ngIf="manufacturerFindFormComponent.componentLoaded" (onOkClicked)="manufacturerFindFormGridClickOK($event)">
 </tip-manufacturer-find-form>

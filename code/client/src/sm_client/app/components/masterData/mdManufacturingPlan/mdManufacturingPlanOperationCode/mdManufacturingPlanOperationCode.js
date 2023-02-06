@@ -16,9 +16,9 @@ import mdManufacturingPlanOperationCodeDataCapture from './mdManufacturingPlanOp
 import mdManufacturingPlanOperationCodeDefectCodeRelation from './mdManufacturingPlanOperationCodeDefectCodeRelation/mdManufacturingPlanOperationCodeDefectCodeRelation';
 import mdManufacturingPlanOperationCodeDetails from './mdManufacturingPlanOperationCodeDetails/mdManufaturingPlanOperationCodeDetails';
 import mdManufacturingPlanOperationCodeSkillLevelRelation from './mdManufacturingPlanOperationCodeSkillLevelRelation/mdManufacturingPlanOperationCodeSkillLevelRelation';
-import operationCodeComponent from './../../../codeMaintenance/operationCode/operationCode.component';
-import operationCodeDomain from './../../../codeMaintenance/operationCode/operationCode.domain';
-import operationCodeService from './../../../codeMaintenance/operationCode/operationCode.svc';
+import operationCodeComponent from './../../../codeMaintenance/operationCodeOld/operationCode.component';
+import operationCodeDomain from './../../../codeMaintenance/operationCodeOld/operationCode.domain';
+import operationCodeService from './../../../codeMaintenance/operationCodeOld/operationCode.svc';
 import mdManufacturingPlanOperationCodeApprovals from './mdManufacturingPlanOperationCodeApprovals/mdManufacturingPlanOperationCodeApprovals';
 
 let mdManufacturingPlanOperationCode = angular.module('mdManufacturingPlanOperationCode', [

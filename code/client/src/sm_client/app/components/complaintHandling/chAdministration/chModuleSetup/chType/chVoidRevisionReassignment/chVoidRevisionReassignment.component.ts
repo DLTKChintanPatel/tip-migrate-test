@@ -4,22 +4,16 @@ import { Component, OnDestroy, OnInit } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { ChTypeDomain } from '../chType.domain';
 import { ChTypeService } from '../chType.service';
-import { chTypeCommonController } from '../chTypeCommon.controller';
+import { ChTypeCommonController } from '../chTypeCommon.controller';
 import { ChVoidRevisionReassignmentService } from './chVoidRevisionReassignment.service';
 
 @Component({
     selector: 'ch-void-revision-reassignment',
     templateUrl: './chVoidRevisionReassignment.html'
 })
-export class ChVoidRevisionReassignmentComponent extends chTypeCommonController implements OnInit, OnDestroy {
-    chVoidRevisionReassignmentService: ChVoidRevisionReassignmentService;
-    domain: ChTypeDomain;
-    chTypeService: ChTypeService;
-    constructor(chVoidRevisionReassignmentService: ChVoidRevisionReassignmentService, chTypeDomain: ChTypeDomain, chTypeService: ChTypeService, tipSharedService: TipSharedService) {
-        super("chVoidRevisionReassignment", chTypeDomain, tipSharedService);
-        this.chVoidRevisionReassignmentService = chVoidRevisionReassignmentService;
-        this.domain = chTypeDomain;
-        this.chTypeService = chTypeService;
+export class ChVoidRevisionReassignmentComponent extends ChTypeCommonController implements OnInit, OnDestroy {
+    constructor(public chVoidRevisionReassignmentService: ChVoidRevisionReassignmentService, public domain: ChTypeDomain, public chTypeService: ChTypeService, public tipSharedService: TipSharedService) {
+        super("chVoidRevisionReassignment", domain, tipSharedService);
     }
     ngOnInit(): void {
         super.onInit();

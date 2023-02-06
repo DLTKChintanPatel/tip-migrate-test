@@ -5,14 +5,14 @@ import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogB
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { ChTypeDomain } from '../chType.domain';
 import { ChTypeService } from '../chType.service';
-import { chTypeCommonController } from '../chTypeCommon.controller';
+import { ChTypeCommonController } from '../chTypeCommon.controller';
 import { CaTypeRelationsService } from './chTypeRelations.service';
 
 @Component({
     selector: 'ch-type-relations',
     templateUrl: './chTypeRelations.html'
 })
-export class ChTypeRelationsComponent extends chTypeCommonController {
+export class ChTypeRelationsComponent extends ChTypeCommonController {
     messageDialogBoxService: MessageDialogBoxService;
     constructor(public chTypeRelationsService: CaTypeRelationsService, public domain: ChTypeDomain, public chTypeService: ChTypeService, public tipSharedService: TipSharedService) {
         super("chTypeRelations", domain, tipSharedService);

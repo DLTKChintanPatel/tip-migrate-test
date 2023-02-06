@@ -1,4 +1,4 @@
-// LINT_TAG EE71DAA5E3F651195BFDB005CDD4EEDFF625B02A0CED745E7C22ED5436D0AEF0
+// LINT_TAG 14F9AB71AAC36DEA0F3FDAACDB7693811923E0EE65F3E841E7C172E66220BB96
 
 'use strict';
 import angular from 'angular';
@@ -14,20 +14,27 @@ import PartNumberFindForm from '../../../common/partNumberFindForm/partNumberFin
 import CustomerFindForm from '../../../common/customerFindForm/customerFindForm';
 // import specificCriteriaService from './specificCriteria.svc';
 // import specificCriteriaQuery from './workInstructionSpecCritQuery/workInstructionSpecCritQuery';
-import specificCriteriaDetail from './workOrderStepSpecCritDetail/workOrderStepSpecCritDetail';
-import specificCriteriaList from './workOrderStepSpecCritList/workOrderStepSpecCritList';
-import specificCriteriaReview from './workOrderStepSpecCritReview/workOrderStepSpecCritReview';
-import specificCriteriaUsage from './workOrderStepSpecCritUsage/workOrderStepSpecCritUsage';
-import specificCriteriaDomain from '../../../codeMaintenance/specificCriteria/specificCriteria.domain';
-import specificCriteriaService from '../../../codeMaintenance/specificCriteria/specificCriteria.svc';
+// import specificCriteriaDetail from './workOrderStepSpecCritDetail/workOrderStepSpecCritDetail';
+// import specificCriteriaList from './workOrderStepSpecCritList/workOrderStepSpecCritList';
+// import specificCriteriaReview from './workOrderStepSpecCritReview/workOrderStepSpecCritReview';
+// import specificCriteriaUsage from './workOrderStepSpecCritUsage/workOrderStepSpecCritUsage';
+// import specificCriteriaDomain from '../../../codeMaintenance/specificCriteria/specificCriteria.domain';
+// import specificCriteriaService from '../../../codeMaintenance/specificCriteria/specificCriteria.svc';
 import 'angular-ui-sortable';
-import template from './workOrderStepSpecificCriteria.html-modified.js';
-import controller from '../../../codeMaintenance/specificCriteria/specificCriteriaState.controller';
+// import template from './workOrderStepSpecificCriteria.html-modified.js';
+// import controller from '../../../codeMaintenance/specificCriteria/specificCriteriaState.controller';
+import { SpecificCriteria } from './../../../codeMaintenance/specificCriteria/specificCriteria.component';
+import { SpecificCriteriaService } from './../../../codeMaintenance/specificCriteria/specificCriteria.service';
+import { SpecificCriteriaDomain } from '../../../codeMaintenance/specificCriteria/specificCriteria.domain';
+import { SpecificCriteriaReview } from './../../../codeMaintenance/specificCriteria/specificCriteriaReview/specificCriteriaReview.component';
+import { SpecificCriteriaList } from './../../../codeMaintenance/specificCriteria/specificCriteriaList/specificCriteriaList.component';
+import { SpecificCriteriaFormView } from './../../../codeMaintenance/specificCriteria/specificCriteriaFormView/specificCriteriaFormView.component';
+import { SpecificCriteriaUsage } from './../../../codeMaintenance/specificCriteria/specificCriteriaUsage/specificCriteriaUsage.component';
 
 let workOrderSpecificCriteriaComponent = function() {
     return {
-        template,
-        controller,
+        "template":         '<div></div>',    // Need to add template from SpecificCriteria when migrating to angular
+        SpecificCriteria,
         "restrict":         'E',
         "controllerAs":     'vm',
         "scope":            {},
@@ -38,10 +45,10 @@ let workOrderSpecificCriteriaComponent = function() {
 let workOrderStepSpecificCriteria = angular.module('workOrderStepSpecificCriteria', [
     'ui.router',
     'ui.bootstrap',
-    specificCriteriaReview.name,
-    specificCriteriaList.name,
-    specificCriteriaDetail.name,
-    specificCriteriaUsage.name,
+    SpecificCriteriaReview,
+    SpecificCriteriaList,
+    SpecificCriteriaFormView,
+    SpecificCriteriaUsage,
     // specificCriteriaQuery.name,
     'operationfindform', 'processcodefindform',
     'partnumberfindform', 'customerfindform',
@@ -57,7 +64,7 @@ let workOrderStepSpecificCriteria = angular.module('workOrderStepSpecificCriteri
             });
     })
     .directive('workorderstepspecificcriteria', workOrderSpecificCriteriaComponent)
-    .factory('specificcriteriadomain', specificCriteriaDomain.factory)
-    .factory('specificcriteriaservice', specificCriteriaService.factory);
+    .factory('specificcriteriadomain', SpecificCriteriaDomain.factory)
+    .factory('specificcriteriaservice', SpecificCriteriaService.factory);
 
 export default workOrderStepSpecificCriteria;

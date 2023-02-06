@@ -5,7 +5,7 @@ import MessageDialogBoxService from "src/sm_client/app/components/messageDialogB
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { ChTypeDomain } from "./chType.domain";
 
-export class chTypeCommonController extends BaseComponentController {
+export class ChTypeCommonController extends BaseComponentController {
     messageDialogBoxService: MessageDialogBoxService;
     constructor(name: string, public domain: ChTypeDomain, public tipSharedService: TipSharedService) {
         super(name, tipSharedService.dataService, tipSharedService.uiRouter, domain, tipSharedService);

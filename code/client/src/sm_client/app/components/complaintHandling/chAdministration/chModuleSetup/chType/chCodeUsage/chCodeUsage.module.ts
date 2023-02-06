@@ -1,8 +1,6 @@
 import { CommonModule } from "@angular/common";
 import { NgModule } from "@angular/core";
-import { FormsModule } from "@angular/forms";
 import { UIRouterModule } from "@uirouter/angular";
-import { DxCheckBoxModule } from "devextreme-angular";
 import { ChCodeUsageComponent } from "./chCodeUsage.component";
 import { chCodeUsageState } from "./chCodeUsage.state";
 import { ChForceCodeUsageModule } from "./chForceCodeUsage/chForceCodeUsage.module";
