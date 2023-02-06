@@ -377,7 +377,7 @@
 
 <ng-template #keyWordEditTemplate let-options="options" class="cell-findform-editbox">
     <div class="cell-findform-editbox">
-        <dx-text-box [value]="selectedRelation.keyword"
+        <dx-text-box [value]="options.data.keyword"
             [inputAttr]="{'style': 'text-transform: uppercase'}" (onValueChanged)="keywordChanged($event)">
         </dx-text-box>
         <i *ngIf="!screenIsViewOnly" class="fa fa-ellipsis-v absolute-icon-middle-right"

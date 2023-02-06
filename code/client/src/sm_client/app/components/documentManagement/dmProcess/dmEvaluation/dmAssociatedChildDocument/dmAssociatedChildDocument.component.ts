@@ -115,9 +115,9 @@ export class DmAssociatedChildDocument extends DmProcessCommonController impleme
         let accessType = lodash.get(this.userData, 'menuAccessMap.DMtsEvaluation659.accessType');
         let dmStatus = lodash.get(this.domain, 'dmData.dmRecord.dmStatus');
         let dmDocBu = lodash.get(this.domain, 'dmData.dmRecord.businessUnit');
-        this.relationIsScreenReadOnly = accessType == 'E' && this.domain.screenViewOnly == false
+        this.relationIsScreenReadOnly = !(accessType == 'E' && this.domain.screenViewOnly == false
             && this.hasTypeEditAccess() && dmDocBu == this.userData.businessUnit
-            && (dmStatus == "WE" || this.isEditableForDmDocWhereStatusIsNotWE(dmStatus));
+            && (dmStatus == "WE" || this.isEditableForDmDocWhereStatusIsNotWE(dmStatus)));
     }
 
     isEditableForDmDocWhereStatusIsNotWE(dmStatus: string): boolean {
@@ -292,7 +292,7 @@ export class DmAssociatedChildDocument extends DmProcessCommonController impleme
     deleteRelation(): void {
         let params: DmChildDocs = lodash.cloneDeep(this.selectedRelation);
         this.tipSharedService.angularDataService.deleteDmChildDocument(params).subscribe(data => {
-            if (data.message) {
+            if (!data.success) {
                 this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.removeFromRelationGrid();

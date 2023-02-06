@@ -71,6 +71,7 @@ import { ReceiverFindFormEvent } from "src/sm_client/app/components/common/findF
 import { PoNumberFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/poNumberFindForm/poNumberFindForm.component";
 import { NotificationService } from "src/sm_client/app/common/notification/notification.svc";
 import { ValueChangedEvent } from "devextreme/ui/text_box";
+import { MESSAGE_DIALOG_BOX } from "src/sm_client/app/components/common/enums-angular";
 
 @Component({
     selector: 'dmParentDocument',
@@ -614,9 +615,9 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
             this.recordEdited();
         } else {
             let warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
-            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+            this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO)
                 .then(response => {
-                    if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    if (response == MESSAGE_DIALOG_BOX.YES) {
                         this.deleteKeywordRelation(true);
                     }
                 });
@@ -1027,7 +1028,7 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
             return directoryHandle.requestPermission({ "mode": 'readwrite' }).then(isGranted => {
                 if (isGranted == 'granted') {
                     return directoryHandle.getFileHandle(this.domain.dmData.dmRecord.filename, { "create": false }).then(fileHandle => {
-                        return this.messageDialogBoxService.show(this.getVariMessage('DUPLICATE_FILE_EXISTS_IN_THE_SELECTED_DIRECTORY'), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                        return this.messageDialogBoxService.show(this.getVariMessage('DUPLICATE_FILE_EXISTS_IN_THE_SELECTED_DIRECTORY'), MESSAGE_DIALOG_BOX.OK).then(() => {
                             return null;
                         });
                     }, () => {
@@ -1056,8 +1057,8 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
                 "comment": this.agingCommentModel
             });
         } else {
-            this.messageDialogBoxService.show(this.getVariMessage('ENTER_FILE_STATUS_COMMENT'), this.enums.MESSAGE_DIALOG_BOX.OK).then(response => {
-                if (response == this.enums.MESSAGE_DIALOG_BOX.OK) {
+            this.messageDialogBoxService.show(this.getVariMessage('ENTER_FILE_STATUS_COMMENT'), MESSAGE_DIALOG_BOX.OK).then(response => {
+                if (response == MESSAGE_DIALOG_BOX.OK) {
                     showModal("#checkOutModal")
                 }
             });
@@ -1087,8 +1088,8 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
                 "comment": this.agingCommentModel
             });
         } else {
-            this.messageDialogBoxService.show(this.getVariMessage('ENTER_FILE_STATUS_COMMENT'), this.enums.MESSAGE_DIALOG_BOX.OK).then(response => {
-                if (response == this.enums.MESSAGE_DIALOG_BOX.OK) {
+            this.messageDialogBoxService.show(this.getVariMessage('ENTER_FILE_STATUS_COMMENT'), MESSAGE_DIALOG_BOX.OK).then(response => {
+                if (response == MESSAGE_DIALOG_BOX.OK) {
                     showModal("#checkInModal")
                 }
             });
@@ -1277,7 +1278,7 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
                     });
                 });
             }, () => {
-                this.messageDialogBoxService.show(this.getVariMessage('FILE_NOT_FOUND'), this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.messageDialogBoxService.show(this.getVariMessage('FILE_NOT_FOUND'), MESSAGE_DIALOG_BOX.OK);
                 resolve(false);
             });
         });
@@ -1326,7 +1327,7 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
                         "fileHandle":      fileHandle
                     };
                 }, () => {
-                    return this.messageDialogBoxService.show(this.getVariMessage('FILE_NOT_FOUND'), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                    return this.messageDialogBoxService.show(this.getVariMessage('FILE_NOT_FOUND'), MESSAGE_DIALOG_BOX.OK).then(() => {
                         return null;
                     });
                 });
@@ -1455,9 +1456,9 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
         if (!this.agingCommentModel) {
             hideModal("#agingMess");
             let warningMessage = this.vari[0].ENTER_FILE_STATUS_COMMENT;
-            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK)
+            this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK)
                 .then(response => {
-                    if (response == this.enums.MESSAGE_DIALOG_BOX.OK) {
+                    if (response == MESSAGE_DIALOG_BOX.OK) {
                         showModal("#agingMess");
                     }
                 });
@@ -2328,7 +2329,7 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
                         this.lookUpUIElementById.get("programCode").drawRedBorder = false;
                     }
                     if (!isValid) {
-                        this.messageDialogBoxService.show(this.getVariMessage(errorMsg), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                        this.messageDialogBoxService.show(this.getVariMessage(errorMsg), MESSAGE_DIALOG_BOX.OK).then(() => {
                             this.warningClickOk();
                         });
                     }
@@ -3090,10 +3091,10 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
 
     relinkClick(): void {
         let warningMessage = this.vari[0].DOCUMENT_RE_LINK_WARN;
-        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNOCANCEL)
+        this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNOCANCEL)
             .then(response => {
-                if (response == this.enums.MESSAGE_DIALOG_BOX.YES || response == this.enums.MESSAGE_DIALOG_BOX.NO) {
-                    if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                if (response == MESSAGE_DIALOG_BOX.YES || response == MESSAGE_DIALOG_BOX.NO) {
+                    if (response == MESSAGE_DIALOG_BOX.YES) {
                         this.dropAutoLink = true;
                     } else {
                         this.dropAutoLink = false;
@@ -3161,9 +3162,9 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
                         //added because state reload is used on cancel changes
                         if (this.stateName != this.goingToStateWithoutSaving) {
                             let warningMessage = this.vari[0].WARN_ON_NAVIGATION;
-                            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+                            this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO)
                                 .then(response => {
-                                    if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                                    if (response == MESSAGE_DIALOG_BOX.YES) {
                                         if (this.goingToStateWithoutSaving) {
                                             TipAttachmentBarComponent.cancelAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
                                                 this.domain.saveDataDisable = true;

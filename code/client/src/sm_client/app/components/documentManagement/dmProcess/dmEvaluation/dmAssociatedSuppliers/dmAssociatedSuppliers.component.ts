@@ -74,8 +74,7 @@ export class DmAssociatedSuppliers extends DmProcessCommonController implements 
         });
         
         this.subscribeToEventQueueService(this.domain, "SELECTED_ROW_CHANGED", () => {
-            this.loadGridData();
-            this.setEditingAccess();
+            this.uiRouter.stateService.go(this.stateName, {}, { "reload": this.stateName });
         });
     }
 
@@ -236,7 +235,7 @@ export class DmAssociatedSuppliers extends DmProcessCommonController implements 
             "businessUnit": this.userData.businessUnit
         };
         this.relationService.deleteRelationRecord(params).subscribe(data => {
-            if (data.message) {
+            if (!data.success) {
                 this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.removeFromRelationGrid();

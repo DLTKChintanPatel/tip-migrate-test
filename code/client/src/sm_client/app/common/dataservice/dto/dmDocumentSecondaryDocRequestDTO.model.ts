@@ -4,7 +4,7 @@ export interface DmDocumentSecondaryDocRequestDTO {
     businessUnit?: string;
     loginId?: string;
     agingComments?: string;
-    false?: boolean;
+    isDeleting?: boolean;
     filename?: string;
     dmrsn?: number;
 }

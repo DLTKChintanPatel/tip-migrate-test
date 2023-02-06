@@ -43,9 +43,10 @@ export class DmAssociatedPartNumbers extends DmProcessCommonController implement
     gridConfig: TipGridConfig<DmItemDTO>;
     gridContainer: string = "dmAssociatedPartNumbers";
     gridContainerGenericName: string;
-    modifiedList: DmItemDTO[];
+    modifiedList: DmItemDTO[] = [];
     selectedRelationOriginalData: DmItemDTO;
     todayDate: Date;
+    stateName: string;
     @ViewChild("dmAssociatedPartNumbersGrid") dataGrid: GridComponent;
     partNumberFindForm = new LazyLoadedChildHelper<PartNumberFindFormComponent>();
     @ViewChild(PartNumberFindFormComponent) set supplierFindFormInit(element: PartNumberFindFormComponent) {
@@ -67,6 +68,7 @@ export class DmAssociatedPartNumbers extends DmProcessCommonController implement
         this.selectedRelationIndex = 0;
         this.isCreatingNewRelation = false;
         this.domain.relationDataEdited = false;
+        this.stateName = this.tipSharedService.stateInfoService.getCurrentState();
         this.setEditingAccess();
 
         this.subscribeToEventQueueService(this.domain, "LANGUAGE_READY", () => {
@@ -75,8 +77,7 @@ export class DmAssociatedPartNumbers extends DmProcessCommonController implement
         });
         
         this.subscribeToEventQueueService(this.domain, "SELECTED_ROW_CHANGED", () => {
-            this.loadGridData();
-            this.setEditingAccess();
+            this.uiRouter.stateService.go(this.stateName, {}, { "reload": this.stateName });
         });
     }
 
@@ -286,7 +287,7 @@ export class DmAssociatedPartNumbers extends DmProcessCommonController implement
             "businessUnit": this.userData.businessUnit
         };
         this.relationService.deleteRelationRecord(params).subscribe(data => {
-            if (data.message) {
+            if (!data.success) {
                 this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.removeFromRelationGrid();

@@ -72,5 +72,5 @@
     </div>
 </ng-template>
 
-<tip-audit-trail [vari]="vari"></tip-audit-trail>
+<tip-audit-trail [vari]="vari" *ngIf="auditTrailComponent.componentLoaded"></tip-audit-trail>
 <tip-dm-number-find-form  [lang]="vari[0]" *ngIf="dmNumberFindForm.componentLoaded" (onOkClicked)="dmNumberFindFormGridClickOK($event)"></tip-dm-number-find-form>

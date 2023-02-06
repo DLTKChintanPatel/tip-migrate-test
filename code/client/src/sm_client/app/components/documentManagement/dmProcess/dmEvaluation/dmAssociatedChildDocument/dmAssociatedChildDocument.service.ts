@@ -15,7 +15,9 @@ export class DmAssociatedChildDocumentService{
                 "alignment": 'center',
                 "dataField": 'childDmsn',
                 "dataType":  'number',
-                "caption":   lang["CHILD_DM_NUMBER"]
+                "caption":   lang["CHILD_DM_NUMBER"],
+                "cellTemplate": "DmNumberViewTemplate",
+                "editCellTemplate": "DmNumberEditTemplate"
             },
             {
                 "alignment":    'center',
