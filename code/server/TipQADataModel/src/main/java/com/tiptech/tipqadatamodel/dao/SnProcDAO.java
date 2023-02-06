@@ -6,24 +6,7 @@
  */
 package com.tiptech.tipqadatamodel.dao;
 
-import com.tiptech.tipqadatamodel.domain.AcIdsBum;
-import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
-import com.tiptech.tipqadatamodel.domain.GHostSerialAssignments;
-import com.tiptech.tipqadatamodel.domain.GHostTrans;
-import com.tiptech.tipqadatamodel.domain.GHostTransDisp;
-import com.tiptech.tipqadatamodel.domain.GOperation;
-import com.tiptech.tipqadatamodel.domain.GSerialAssign;
-import com.tiptech.tipqadatamodel.domain.GSerialAssignAudit;
-import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
-import com.tiptech.tipqadatamodel.domain.GWorkOrders;
-import com.tiptech.tipqadatamodel.domain.SnSetup;
-import com.tiptech.tipqadatamodel.domain.SnTransCurr;
-import com.tiptech.tipqadatamodel.domain.SnTransCurrAudit;
-import com.tiptech.tipqadatamodel.domain.SnTransHist;
-import com.tiptech.tipqadatamodel.domain.SnTransHistAudit;
-import com.tiptech.tipqadatamodel.domain.SnUpperLevel;
-import com.tiptech.tipqadatamodel.domain.StgWorkOrder;
-import com.tiptech.tipqadatamodel.domain.ZNextId;
+import com.tiptech.tipqadatamodel.domain.*;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.GSerialAssignDTO;
 import com.tiptech.tipqadatamodel.dto.OperationStepDTO;
@@ -2751,7 +2734,7 @@ public class SnProcDAO extends BaseDAO {
         return snTransHistList;
     }
 
-    public List<SnTransCurr> getSNTransCurrRecordsForNC ( String workOrder, String operation, Long stepOrder, Long stepOrderSub, String businessUnit, Long ncsn ) throws Exception {
+    public List<SnTransCurr> getSNTransCurrRecordsForNC ( String workOrder, String businessUnit, Long ncsn ) throws Exception {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria( SnTransCurr.class );
         cr.add( Restrictions.eq( "workOrder", workOrder ) );
@@ -2787,5 +2770,32 @@ public class SnProcDAO extends BaseDAO {
         session.save( snTransHistAudit );
         session.flush();
         return savedHist;
+    }
+
+    public List<SnTransSpecInstRel> getSnTransSpecInstRelForSnTransHist(SnTransHist snTransHistToUpdate) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria( SnTransSpecInstRel.class );
+        cr.add( Restrictions.eq( "snsn", snTransHistToUpdate.getSnsn() ) );
+        cr.add( Restrictions.eq( "snrev", snTransHistToUpdate.getRevision()) );
+        cr.add( Restrictions.eq( "businessUnit",  snTransHistToUpdate.getBusinessUnit() ) );
+        cr.addOrder( Order.desc( "dateModified" ) );
+
+        List<SnTransSpecInstRel> snTransSpecInstRelList = cr.list();
+        return snTransSpecInstRelList;
+    }
+
+    public void updateSnTransSpecInstRelRevisions(List<SnTransSpecInstRel> snTransSpecInstRelList, Long revision, Session session ) throws Exception {
+        if(snTransSpecInstRelList != null && !snTransSpecInstRelList.isEmpty()) {
+            if (session == null) {
+                session = sessionFactory.getCurrentSession();
+            }
+            for (SnTransSpecInstRel snTransSpecInstRel : snTransSpecInstRelList) {
+                snTransSpecInstRel.setSnrev(revision);
+                session.saveOrUpdate(snTransSpecInstRel);
+
+            }
+            session.flush();
+        }
+
     }
 }

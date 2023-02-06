@@ -8626,7 +8626,7 @@ public class NonconformanceService {
         if(!isNullorEmpty(ncRec.getModLinkFrom())) {
             switch (ncRec.getModLinkFrom()) {
                 case "SN":
-                    doSnModLinkVoid(ncRec);
+                    doSnModLinkVoid(ncRec, session);
                     break;
                 case "IP":
                     //Find all IP_RESULT record where NC exist and clear them
@@ -8715,7 +8715,7 @@ public class NonconformanceService {
         }
     }
 
-    private void doSnModLinkVoid(Nonconform ncRec) throws Exception {
+    private void doSnModLinkVoid(Nonconform ncRec, Session session) throws Exception {
         BigDecimal ncrQty = BigDecimal.ZERO;
         BigDecimal accQty = BigDecimal.ZERO;
         BigDecimal scrapQty = BigDecimal.ZERO;
@@ -8778,13 +8778,18 @@ public class NonconformanceService {
         // update w/o
         woCloseUtilService.updateWOAndWOOperationStepRecords(ncRec.getWorkOrder(), ncRec.getBusinessUnit(), "", ncRec.getOperationCode(),
                 ncRec.getStepOrder().intValue(), ncRec.getStepOrderSub().intValue(), true, accQty, scrapQty, ncrQty, userInfo.getLoginId(), dateUtils.getCurrentUTCDate(), false, true );
-        //updateSnTransCurr&SnTransHit - remove the NC value to NULL
-        List<SnTransCurr> snTransCurrList = snProcDAO.getSNTransCurrRecordsForNC(ncRec.getWorkOrder(), ncRec.getOperationCode(), ncRec.getStepOrder(), ncRec.getStepOrderSub(), ncRec.getBusinessUnit(), ncRec.getNcsn());
+
+        /**
+         * Clear the NC information the SNTrans Curr and SN Trans Hist records.
+         * Since SN Trans Hist records rev would be bumped up during the update, update the relevant
+         * SN Spec Inst Rel records as well.
+         */
+        List<SnTransCurr> snTransCurrList = snProcDAO.getSNTransCurrRecordsForNC(ncRec.getWorkOrder(), ncRec.getBusinessUnit(), ncRec.getNcsn());
         for(SnTransCurr snTransCurrToUpdate : snTransCurrList) {
             snTransCurrToUpdate.setNcsn(0L);
             snTransCurrToUpdate.setNcnumber(null);
             snTransCurrToUpdate.setNcLetter(null);
-            snProcDAO.saveSnTransCurr(snTransCurrToUpdate, null, userInfo.getLoginId());
+            snProcDAO.saveSnTransCurr(snTransCurrToUpdate, session, userInfo.getLoginId());
         }
         List<SnTransHist> snTransHistList = snProcDAO.getSNTransHistRecordsForNC(ncRec.getWorkOrder(), ncRec.getOperationCode(), ncRec.getStepOrder(), ncRec.getStepOrderSub(), ncRec.getBusinessUnit(), ncRec.getNcsn());
         for(SnTransHist snTransHistToUpdate : snTransHistList) {
@@ -8792,7 +8797,9 @@ public class NonconformanceService {
             snTransHistToUpdate.setNcnumber(null);
             snTransHistToUpdate.setNcLetter(null);
             snTransHistToUpdate.setWhoModified(userInfo.getLoginId());
-            snProcDAO.updateSnTransHist(snTransHistToUpdate, null, userInfo.getLoginId());
+            List<SnTransSpecInstRel> snTransSpecInstRelList = snProcDAO.getSnTransSpecInstRelForSnTransHist(snTransHistToUpdate);
+            snProcDAO.updateSnTransHist(snTransHistToUpdate, session, userInfo.getLoginId());
+            snProcDAO.updateSnTransSpecInstRelRevisions(snTransSpecInstRelList, snTransHistToUpdate.getRevision(), session);
         }
     }
 
