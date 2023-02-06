@@ -86,7 +86,7 @@ export class DmList extends  DmProcessCommonController implements OnInit, OnDest
         this.dmListGridData = this.domain.dmResults;
         this.domain.currentGridResults = lodash.cloneDeep(this.dmListGridData);
         if (!this.vari) {
-            this.subscribeToEventQueueService(this.domain, 'LANGUAGE_READY', () => {
+            this.tipSharedService.rootScope.$on('LANGUAGE_READY', () => {
                 this.vari = this.dataService.returnLanguage();
             });
         }

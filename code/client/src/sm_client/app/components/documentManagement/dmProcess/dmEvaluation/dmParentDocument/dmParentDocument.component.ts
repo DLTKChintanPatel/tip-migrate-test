@@ -1552,7 +1552,7 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
                         let treegrid = this.treeListComponent.getTreeListInstance();
                         treegrid.selectRowsByIndexes([0]);
                     }
-                    this.dmNodeView = data.DocumentFamilyNodeView;
+                    this.dmNodeView = data.documentFamilyNodeView;
                     this.treeListOptions = this.getTreeListGridConfig();
                     // let nodeView = new NodeViewController(); TODO Migration: After nodeViewController is migrated
                     // nodeView.nodeViewConfig(this.dmNodeView, this.state);

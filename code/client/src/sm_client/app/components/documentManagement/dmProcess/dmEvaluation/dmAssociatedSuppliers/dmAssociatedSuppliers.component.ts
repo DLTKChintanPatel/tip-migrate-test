@@ -68,8 +68,8 @@ export class DmAssociatedSuppliers extends DmProcessCommonController implements 
         this.setEditingAccess();
         this.stateName = this.tipSharedService.stateInfoService.getCurrentState();
 
-        this.subscribeToEventQueueService(this.domain, "LANGUAGE_READY", () => {
-            this.vari = this.tipSharedService.dataService.returnLanguage();
+        this.tipSharedService.rootScope.$on('LANGUAGE_READY', () => {
+            this.vari = this.dataService.returnLanguage();
             this.gridConfig = this.getGridConfig();
         });
         

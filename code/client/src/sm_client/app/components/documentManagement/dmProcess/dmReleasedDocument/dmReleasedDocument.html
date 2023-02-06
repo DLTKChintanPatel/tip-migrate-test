@@ -1,6 +1,6 @@
 <div class="container-fluid white-bk">
     <div class="row">
-        <div class="{{vm.chartWidth}}">
+        <div class="{{chartWidth}}">
             <div class="white-bk">
                 <div class="row">
                     <div class="col-lg-4 col-md-4 col-sm-6">
@@ -8,14 +8,14 @@
                             <div class="col-md-12 col-sm-12">
                                 <div class="row" id="radioset">
                                     <div class="col-md-6 col-sm-6">
-                                        <input type="radio" id="showTreeView" name="switchView" ng-model="vm.showChartView" ng-focus="vm.helpModalListener(vm.vari[0].SHOW_NODE_VIEW, 'Show_Node_View')"
-                                            value="true" checked>
-                                        <label for="showTreeView">{{vm.vari[0].SHOW_TREE_VIEW}}</label>
+                                        <input type="radio" id="showTreeView" name="switchView" [(ngModel)]="showChartView" (focus)="helpModalListener(vari[0].SHOW_NODE_VIEW, 'Show_Node_View')"
+                                            (ngModelChange)="viewChanged()" value="true" checked>
+                                        <label for="showTreeView">{{vari[0].SHOW_TREE_VIEW}}</label>
                                     </div>
                                     <div class="col-md-6 col-sm-6">
-                                        <input type="radio" id="showNodeView" name="switchView" ng-model="vm.showChartView"
-                                            value="false" ng-change="vm.viewChanged()" ng-disabled="!vm.releasedRow.dmsn" ng-focus="vm.helpModalListener(vm.vari[0].SHOW_TREE_VIEW, 'Show_Tree_View')">
-                                        <label for="showNodeView">{{vm.vari[0].SHOW_NODE_VIEW}}</label>
+                                        <input type="radio" id="showNodeView" name="switchView" [(ngModel)]="showChartView"
+                                            value="false" (ngModelChange)="viewChanged()" [disabled]="!releasedRow.dmsn" (focus)="helpModalListener(vari[0].SHOW_TREE_VIEW, 'Show_Tree_View')">
+                                        <label for="showNodeView">{{vari[0].SHOW_NODE_VIEW}}</label>
                                     </div>
                                 </div>
                             </div>
@@ -23,34 +23,19 @@
                     </div>
                 </div>
                 <hr />
-                <div id="showChart" ng-hide="vm.showChartView == 'false'">
-                    <tiptreelist treelistcontainer="vm.treeViewListGridContainer" treelistconfig="vm.treeListOptions"
-                        results="vm.dmTreeGridList"></tiptreelist>
+                <div id="showChart" [hidden]="showChartView == 'false'">
+                    <tip-tree-list
+                        [treeListConfig]="treeListOptions"
+                        [treeListContainer]="treeViewListGridContainer"
+                        [results]="dmTreeGridList">
+                    </tip-tree-list>
                 </div>
-                <div id="showNode" ng-hide="vm.showChartView == 'true'">
+                <div id="showNode" [hidden]="showChartView == 'true'">
                     <div id="chart-container"></div>
                 </div>
             </div>
         </div>
-        <div class="{{vm.pageWidth}}" ng-hide="vm.pageWidth == 'hide'">
-            <ui-view></ui-view>
-        </div>
-    </div>
-
-</div>
-
-<!-- General warning model -->
-<div class="modal" id="warningMess" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
-    <div class="modal-dialog" role="document" style="margin-top: 160px;">
-        <div class="modal-content">
-            <div class="modal-body" style="white-space:pre-line;">
-                {{vm.warningMessage}}
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK }}">
-                    <div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK }}</div>
-                </button>
-            </div>
-        </div>
     </div>
 </div>
+
+<tip-download-file [vari]="vari"></tip-download-file>
