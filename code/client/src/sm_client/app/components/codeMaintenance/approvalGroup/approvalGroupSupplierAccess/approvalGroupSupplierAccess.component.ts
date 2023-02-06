@@ -48,7 +48,6 @@ export class ApprovalGroupSupplierAccessComponent extends ApprovalGroupCommonCon
     @ViewChild(GridComponent) supplierHistoryGridComponent: GridComponent;
 
     supplierFindForm = new LazyLoadedChildHelper<SupplierFindFormComponent>()
-    approvalGroupSupplierAccessGridHelper: any;
     @ViewChild(SupplierFindFormComponent) set supplierFindFormInit(element: SupplierFindFormComponent) {
         this.supplierFindForm.componentSetter(element);
 

@@ -20,7 +20,7 @@ export class ApprGrpRelationOverviewComponent extends ApprovalGroupCommonControl
     apprGrpRelationOverviewGridData: ApprGroupsOverviewDTO[];
     gridListContainer: string;
     gridListGenericName: string;
-    gridListConfig: TipGridConfig<any>;
+    gridListConfig: TipGridConfig<ApprGroupsOverviewDTO>;
     gridHelper: GridHelper;
 
     @ViewChild(GridComponent) gridComponent: GridComponent;

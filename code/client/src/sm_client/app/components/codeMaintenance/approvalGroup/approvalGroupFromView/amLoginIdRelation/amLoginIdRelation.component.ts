@@ -303,21 +303,21 @@ export class AmLoginIdRelation extends ApprovalGroupCommonController implements 
         })
     }
 
-    onLoginIdValueChanged(e, options) {
+    onLoginIdValueChanged(e) {
 
         let loginId = e.value ? e.value.toLowerCase() : '';
-        options.data.loginid = loginId;
+        this.selectedRelation.loginid = loginId;
         let loginInfo = this.loginIdLookUp.find(item => {
             if (item.loginId === loginId) {
                 return item;
             }
         });
         if (loginInfo) {
-            options.data.firstName = loginInfo.firstName;
-            options.data.lastName = loginInfo.lastName;
+            this.selectedRelation.firstName = loginInfo.firstName;
+            this.selectedRelation.lastName = loginInfo.lastName;
         } else {
-            options.data.firstName = '';
-            options.data.lastName = '';
+            this.selectedRelation.firstName = '';
+            this.selectedRelation.lastName = '';
         }
         this.relationModified(true);
 

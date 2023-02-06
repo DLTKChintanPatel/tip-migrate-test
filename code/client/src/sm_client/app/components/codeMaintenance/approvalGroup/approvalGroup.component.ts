@@ -38,6 +38,7 @@ export class ApprovalGroupComponent extends ApprovalGroupCommonController implem
                 this.domain.screenIsViewOnly = false;
             }
         }
+        this.domain.onBusinessUnitUpdated(this.userData);
     }
 
 }

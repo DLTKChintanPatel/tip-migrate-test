@@ -2,6 +2,7 @@ import { Injectable } from "@angular/core";
 import DataSource from "devextreme/data/data_source";
 import { EventQueueService } from "src/sm_client/app/appEvent/event.queue.service";
 import { GApprGroups } from "src/sm_client/app/common/dataservice/domain/gApprGroup.model";
+import { ApprGroupsRequestDTO } from "src/sm_client/app/common/dataservice/dto/apprGroupsRequestDTO.model";
 import { ApprovalGroupSuppRelDTO } from "src/sm_client/app/common/dataservice/dto/approvalGroupSuppRelDTO.model";
 import { RelationTabDomainInterface } from "src/sm_client/app/interfaces/relationTabInterfaces/relationTabDomain.interface";
 
@@ -15,7 +16,7 @@ type ApprovalGroupEventType = "RECORD_CHANGED" | "SAVE_DATA" | "CANCEL_DATA" | "
 export class ApprovalGroupDomain extends EventQueueService<ApprovalGroupEventType,any> implements DomainInterface, RelationTabDomainInterface {
 
     mapSource: DataSource;
-    queryData: any;
+    queryData: QueryType;
     active: boolean;
     isNew: boolean;
     approvalGroupGridData: GApprGroups[];
@@ -33,6 +34,7 @@ export class ApprovalGroupDomain extends EventQueueService<ApprovalGroupEventTyp
     firstLoad: boolean;
     approvalGroupSupplierAccessGridData: ApprovalGroupSuppRelDTO;
     relationDataEdited: boolean;
+    businessUnit: string;
 
 
 
@@ -42,10 +44,10 @@ export class ApprovalGroupDomain extends EventQueueService<ApprovalGroupEventTyp
     }
    
     onBusinessUnitUpdated(userData: any) {
-       return false;
+       this.businessUnit = userData.businessUnit;
     }
     shouldClear(userData: any): boolean {
-       return false;
+        return userData.businessUnit != this.businessUnit;
     }
     clear() {
         this.mapSource = null;
@@ -62,4 +64,20 @@ export class ApprovalGroupDomain extends EventQueueService<ApprovalGroupEventTyp
         this.queryData = {};
     }
 
+}
+
+export interface ApprGroupsRequestDTOMod extends ApprGroupsRequestDTO {
+    rstatus?: string;
+    supplierNumber?: string,
+    siteCode?: string
+}
+
+
+type QueryType = {
+    approvalGroup?: string
+    groupName?: string
+    supplierNumber?: string
+    siteCode?: string
+    forceLoginidUse?: boolean
+    sendReminderEmail?: boolean
 }

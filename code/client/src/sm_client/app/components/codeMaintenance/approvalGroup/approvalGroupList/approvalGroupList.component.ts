@@ -106,7 +106,7 @@ export class ApprovalGroupListComponent extends ApprovalGroupCommonController im
                     if (rowData) {
                         this.domain.currentRecordIndex = 0;
                         this.domain.currentSelectedRecord = rowData;
-                        this.domain.deleteDisable = (this.domain.currentSelectedRecord.businessUnit != this.userData.businessUnit);
+                        this.domain.deleteDisable = (this.domain.currentSelectedRecord.businessUnit != this.userData.businessUnit || this.domain.currentSelectedRecord.rstatus == 'I');
                     }
                 } else if (keys.length < 1 && lastSelectedRow ) {
                     this.changeSelectedRow();
@@ -157,6 +157,6 @@ export class ApprovalGroupListComponent extends ApprovalGroupCommonController im
         let dataGrid = this.gridComponent.getGridInstance();
         dataGrid.selectRows([this.domain.currentSelectedRecord], false);
         GridHelper.scrollToSelectedListRowStandard(this.gridComponent.getGridInstance(),this.domain.currentSelectedRecord );
-        this.domain.deleteDisable = (this.domain.currentSelectedRecord.businessUnit != this.userData.businessUnit);
+        this.domain.deleteDisable = (this.domain.currentSelectedRecord.businessUnit != this.userData.businessUnit || this.domain.currentSelectedRecord.rstatus == 'I');
     }
 }

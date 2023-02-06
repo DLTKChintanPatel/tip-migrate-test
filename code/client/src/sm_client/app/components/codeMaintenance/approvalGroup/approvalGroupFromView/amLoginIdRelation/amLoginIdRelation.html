@@ -52,16 +52,6 @@
 
 
 
-<!-- <ng-template #loginIdViewTemplate let-options="options">
-    <div class="cell-findform-editbox">
-        {{options.value}}
-        <i 
-            class="fa fa-ellipsis-v absolute-icon-middle-right" 
-            *ngIf="showFindFormEllipsis(options.data)"
-            (click)="openLoginIdFindForm(options.rowIndex)">
-        </i>
-    </div>
-</ng-template> -->
 
 <ng-template #loginIdViewTemplate let-options="options">
     <div class="cell-findform-editbox">
@@ -76,8 +66,8 @@
 
 <ng-template #loginIdEditTemplate let-options="options">
     <div class="cell-findform-editbox">
-        <dx-text-box [value]="options.data.loginid"  [inputAttr]="{'style': 'text-transform: lowercase'}"  
-        (onValueChanged)="onLoginIdValueChanged($event, options)" 
+        <dx-text-box [value]="selectedRelation.loginid"  [inputAttr]="{'style': 'text-transform: lowercase'}"  
+        (onValueChanged)="onLoginIdValueChanged($event)" 
 >
         </dx-text-box>
         <i 

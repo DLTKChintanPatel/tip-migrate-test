@@ -1,6 +1,6 @@
 import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import { ApprovalGroupDomain } from "../approvalGroup.domain";
+import { ApprGroupsRequestDTOMod, ApprovalGroupDomain } from "../approvalGroup.domain";
 import { ApprovalGroupService } from "../approvalGroup.service";
 import { ApprovalGroupCommonController } from "../approvalGroupCommon.controller";
 import { ApprovalGroupQueryService } from "./approvalGroupQuery.service";
@@ -8,6 +8,7 @@ import $log from 'hlog';
 import { SupplierFindFormComponent, SupplierFindFormEvent } from "../../../common/findFormAngular/supplierFindForm/supplierFindForm.component";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
 import { triStateCheckBoxToggled } from "src/sm_client/app/utils/dxUtils/dxCheckboxUtils";
+import { ApprGroupsRequestDTO } from "src/sm_client/app/common/dataservice/dto/apprGroupsRequestDTO.model";
 
 
 @Component({
@@ -61,7 +62,7 @@ export class ApprovalGroupQueryComponent extends ApprovalGroupCommonController i
     }
 
     performQuery() {
-        let params = {
+        let params: ApprGroupsRequestDTOMod = {
             "approvalGroup":     this.domain.queryData.approvalGroup,
             "groupName":         this.domain.queryData.groupName ? this.domain.queryData.groupName : "",
             "businessUnit":      this.userData.businessUnit,
