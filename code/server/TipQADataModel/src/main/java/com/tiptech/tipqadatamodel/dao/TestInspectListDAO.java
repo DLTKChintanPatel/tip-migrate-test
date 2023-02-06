@@ -12,6 +12,7 @@ import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
+import org.hibernate.criterion.Order;
 import org.hibernate.criterion.Restrictions;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
@@ -44,6 +45,7 @@ public List<TestInspectDTO> getTestInspectList(String workOrder, String operatio
             cr.add(Restrictions.in("serialnum", serials));
         }
         cr.add(Restrictions.eq("RStatus", "A"));
+        cr.addOrder(Order.desc("snsn"));
         List<Object> queryResponse = cr.list();
         
         queryResponse.stream().forEach((record) -> {
