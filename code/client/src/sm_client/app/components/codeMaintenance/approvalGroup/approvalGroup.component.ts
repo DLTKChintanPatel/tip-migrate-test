@@ -17,19 +17,19 @@ export class ApprovalGroupComponent extends ApprovalGroupCommonController implem
     }
     ngOnInit(): void {
         super.onInit();
+        this.onConstructor()
     }
     ngOnDestroy(): void {
         super.onDestroy();
     }
 
-    initiate(): void {
+    onConstructor(): void {
         super.activate();
         this.domain.viewOnly = true;
         this.domain.createNewDisable = true;
         this.domain.deleteDisable = true;
         this.domain.saveDataDisable = true;
         this.domain.screenIsViewOnly = true;
-        // this.domain.saveDataDisable = true;
         if (this.userData.menuAccessMap.ACfrmGApprGroups330) {
             if (this.userData.menuAccessMap.ACfrmGApprGroups330.accessType == "E") {
                 this.domain.viewOnly = false;
