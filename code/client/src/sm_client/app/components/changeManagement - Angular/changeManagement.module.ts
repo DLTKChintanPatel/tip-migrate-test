@@ -25,6 +25,7 @@ import { CmProcessingModule } from "./cmProcessing/cmProcessing.module";
 // import { CmNotificationTemplateModule } from "./cmAdministration/cmModuleSetup/cmNotificationTemplate/cmNotificationTemplate.module";
 // import { CmProcessReportTypeModule } from "./cmAdministration/cmModuleSetup/cmProcessReportType/cmProcessReportType.module";
 import {CmReportsModule} from "./cmReports/cmReports.module";
+import { CmSubscriptionModule } from "./cmSubscription/cm-subscription.module";
 import { CmTaskPlanModule } from "./cmTaskPlan/cmTaskPlan.module";
 
 @NgModule({
@@ -45,6 +46,7 @@ import { CmTaskPlanModule } from "./cmTaskPlan/cmTaskPlan.module";
     ReassigneeFindFormModule,
     TipAttachmentBarModule,
     TipLinkedCaCreationPromptModule,
+    CmSubscriptionModule,
     // CmEscalationModule,
     // CmProcessReportTypeModule,
     // CmNotificationTemplateModule,

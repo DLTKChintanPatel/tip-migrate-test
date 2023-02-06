@@ -39,6 +39,7 @@ import { DxHtmlEditorComponent } from "devextreme-angular/ui/html-editor";
 import dxHtmlEditor from "devextreme/ui/html_editor";
 import { CmTypeHist } from "../../common/dataservice/domain/cmTypeHist.model";
 import { CmReverseRequestDTO } from "../../common/dataservice/dto/cmReverseRequestDTO.model";
+import { CmSubscriptionComponent } from "./cmSubscription/cm-subscription.component";
 
 type ProcessReportOption = {
     reportType?: any;
@@ -106,6 +107,10 @@ export class ChangeManagementComponent extends ChangemanagementCommonController 
     @ViewChild(TipLinkedCaCreationPromptComponent) set linkedCaCreationPromptInit(element: TipLinkedCaCreationPromptComponent) {
         this.linkedCaCreationPrompt.componentSetter(element);
     }
+    cmSubscriptionComponent = new LazyLoadedChildHelper<CmSubscriptionComponent>();
+    @ViewChild(CmSubscriptionComponent) set cmSubscriptionComponentInit(element: CmSubscriptionComponent) {
+        this.cmSubscriptionComponent.componentSetter(element);
+    }
 
     constructor( public domain: ChangeManagementDomain, public tipSharedService: TipSharedService,
         public notificationService: NotificationService, public changeManagementService: ChangeManagementService) {
@@ -116,6 +121,7 @@ export class ChangeManagementComponent extends ChangemanagementCommonController 
 
     ngOnInit(): void {
         super.onInit();
+        this.domain.supplierRestrictionObj = this.getSupplierRestrictionInformation();
         if (this.isHeaderScreen()) {
             this.getCmAuxiliaryData(this.isComingFromDifferentScreen());
         }
@@ -843,6 +849,17 @@ export class ChangeManagementComponent extends ChangemanagementCommonController 
                 this.domain.dispatchEvent('CM_RECORD_CHANGED');
             }
         });
+    }
+
+    openSubscriptionPromp() {
+        this.cmSubscriptionComponent.loadComponent()
+            .then(element => {
+                element.openCmSubscriptionPrompt(
+                    this.domain.getCmRecord(),
+                    this.domain.cmPwadmin,
+                    this.domain.supplierRestrictionObj.supplierRestricted
+                );
+            });
     }
 
 
