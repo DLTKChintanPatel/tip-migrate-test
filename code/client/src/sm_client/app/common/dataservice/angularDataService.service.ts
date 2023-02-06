@@ -1690,6 +1690,7 @@ import { CmSubscriptionListResponseDTO } from './dto/cmSubscriptionListResponseD
 import { CmSubscriptionSaveUpdateRequestDTO } from './dto/cmSubscriptionSaveUpdateRequestDTO.model';
 import { CmSubscriptionSaveUpdateResponseDTO } from './dto/cmSubscriptionSaveUpdateResponseDTO.model';
 import { CmSubscriptionDeleteRequestDTO } from './dto/cmSubscriptionDeleteRequestDTO.model';
+import { CmReverseRequestDTO } from './dto/cmReverseRequestDTO.model';
 
 const HTTP = new WeakMap();
 const Q = new WeakMap();
@@ -7129,6 +7130,9 @@ getExportLicenseAuditTrailData(params: ExportLicenseGetRequestDTO) {
     deleteCmSubscriptionRelation(params: CmSubscriptionDeleteRequestDTO) {
         return this.doPut<BaseDTO>("subscription/deleteCmSubscriptionRelation", params);
     }
-    
+
+    reverseCmRecord(params: CmReverseRequestDTO) {
+        return this.doPut<CmCreateOrUpdateResponseDTO>("cm/reverseCmRecord", params);
+    }
 }
 

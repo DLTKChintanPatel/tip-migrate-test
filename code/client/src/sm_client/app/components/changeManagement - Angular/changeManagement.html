@@ -149,7 +149,7 @@
 </div>
 
 <!-- Process Reverse Warning Modal -->
-<!-- <div class="modal" id="documentReversalMess" tabindex="-1" role="dialog" data-backdrop="static">
+<div class="modal" id="documentReversalMess" tabindex="-1" role="dialog" data-backdrop="static">
     <div class="modal-dialog" role="document">
         <div class="modal-content">
             <div class="modal-header">
@@ -161,7 +161,10 @@
                     <hr>
                     <div class="row">{{vari[0].COMMENTS_ON_WHY_THIS_DOCUMENT_IS_BEING_REVERSED}}<span class="red-color">*</span></div>
                     <div class="row">
-                        <div id="documentReversalCommentsContainer" dx-html-editor="getEditorConfigDocRev()"></div>
+                        <dx-html-editor 
+                            #documentReversalCommentsContainer
+                            [(value)]="documentReversalComment"
+                        ></dx-html-editor>
                     </div>
                 </div>
             </div>
@@ -172,7 +175,7 @@
             </div>
         </div>
     </div>
-</div> -->
+</div>
 
 <!-- CM Process Print -->
 <div class="modal" id="processReport" tabindex="-1" role="dialog" data-backdrop="static">

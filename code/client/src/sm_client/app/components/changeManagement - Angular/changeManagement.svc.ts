@@ -6,6 +6,7 @@ import { BaseRequestDTO } from "../../common/dataservice/dto/baseRequestDTO.mode
 import { ChangeManagementRequestDTO } from "../../common/dataservice/dto/changeManagementRequestDTO.model";
 import { CmCreateOrUpdateRequestDTO } from "../../common/dataservice/dto/cmCreateOrUpdateRequestDTO.model";
 import { CmProcessStatusRequestDTO } from "../../common/dataservice/dto/cmProcessStatusRequestDTO.model";
+import { CmReverseRequestDTO } from "../../common/dataservice/dto/cmReverseRequestDTO.model";
 import { CustomDataSaveRequestDTO } from "../../common/dataservice/dto/customDataSaveRequestDTO.model";
 import { CustomElementGetRequestDTO } from "../../common/dataservice/dto/customElementGetRequestDTO.model";
 import { EnableCustomDataCaptureRequestDTO } from "../../common/dataservice/dto/enableCustomDataCaptureRequestDTO.model";
@@ -106,5 +107,9 @@ export class ChangeManagementService {
 
     getCmTypeToRptTypeRelList(params: BaseRequestDTO) {
         return this.angularDataService.getCmTypeToRptTypeRelList(params).pipe(map(result => result.body));
+    }
+
+    reverseCmRecord(params: CmReverseRequestDTO) {
+        return this.angularDataService.reverseCmRecord(params).pipe(map(result => result.body));
     }
 }

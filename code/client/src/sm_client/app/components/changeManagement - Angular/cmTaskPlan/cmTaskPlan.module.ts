@@ -25,16 +25,10 @@ import { cmTaskPlanState } from "./cmTaskPlan.state";
         DxTextBoxModule,
         TipAttachmentBarModule,
         UIRouterModule.forChild({
-          states: [
-            cmTaskPlanState
-          ]
+          states: [ cmTaskPlanState ]
         }),
     ],
-    declarations: [
-        CmTaskPlanComponent
-    ],
-    exports: [
-        CmTaskPlanComponent
-    ]
+    declarations: [ CmTaskPlanComponent ],
+    exports: []
 })
 export class CmTaskPlanModule {}

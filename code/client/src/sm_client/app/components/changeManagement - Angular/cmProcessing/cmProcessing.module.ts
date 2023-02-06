@@ -42,16 +42,10 @@ import { cmProcessingState } from "./cmProcessing.state";
         ComplaintFindFormModule,
         ChangeManagementFindFormModule,
         UIRouterModule.forChild({
-          states: [
-            cmProcessingState
-          ]
+          states: [ cmProcessingState ]
         }),
     ],
-    declarations: [
-        CmProcessingComponent
-    ],
-    exports: [
-        CmProcessingComponent
-    ]
+    declarations: [ CmProcessingComponent ],
+    exports: []
 })
 export class CmProcessingModule {}

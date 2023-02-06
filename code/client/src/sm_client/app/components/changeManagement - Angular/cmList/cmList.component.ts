@@ -153,9 +153,9 @@ export class CmListComponent extends ChangemanagementCommonController implements
             superOnContentReady(e);
             let dataGrid = e.component;
             if (self.domain.originalCmGridData.length > 0) {
+                let selectedKeys = e.component.getSelectedRowKeys();
                 if (self.firstLoad) {
                     self.firstLoad = false;
-                    let selectedKeys = e.component.getSelectedRowKeys();
                     if (selectedKeys.length == 0 && self.domain.selectedCmListRow == null) {
                         self.domain.selectedCmListRow = self.domain.currentGridResults[0];
                     }
@@ -168,6 +168,18 @@ export class CmListComponent extends ChangemanagementCommonController implements
                     if (self.domain.currentCmRecordIndex >= 0) {
                         self.setCurrentRecord(self.domain.selectedCmListRow);
                     }
+                } else if (selectedKeys.length == 0) {
+                    if (self.domain.selectedCmListRow) {
+                        self.domain.currentCmRecordIndex = self.domain.currentGridResults.findIndex(row => {
+                            return (
+                                row.cmsn == self.domain.selectedCmListRow.cmsn &&
+                                row.businessUnit == self.domain.selectedCmListRow.businessUnit
+                            );
+                        });
+                    }
+                    self.domain.currentCmRecordIndex = self.domain.currentCmRecordIndex >= 0 ? self.domain.currentCmRecordIndex : 0;
+                    self.domain.selectedCmListRow = self.domain.currentGridResults[self.domain.currentCmRecordIndex];
+                    self.setCurrentRecord(self.domain.selectedCmListRow);
                 }
 
                 if (this.domain.originalCmGridData && this.domain.originalCmGridData.length > 0) {
@@ -252,7 +264,7 @@ export class CmListComponent extends ChangemanagementCommonController implements
             } else {
                 dataGrid.selectRows([this.domain.selectedCmListRow], preserve);
             }
-            this.scrollToSelectedListRow(dataGrid, this.domain.currentCmRecordIndex);
+            GridHelper.scrollToSelectedListRowAndPage(dataGrid, this.domain.currentCmRecordIndex, this.domain.selectedCmListRow);
         }
     }
 
@@ -330,9 +342,9 @@ export class CmListComponent extends ChangemanagementCommonController implements
 
                 $log.info("loadCmList.messageType: " + data.messageType);
                 this.domain.originalCmGridData = data.cmResultDTOList ? data.cmResultDTOList : [];
+                this.updateDateGridColumnsToMapSource();
                 this.domain.currentGridResults = lodash.cloneDeep(this.domain.originalCmGridData);
                 this.updatePivotDataSource();
-                this.updateDateGridColumnsToMapSource();
                 this.createMapSource();
 
                 this.domain.setHeaderInfo(this.domain.selectedCmListRow);

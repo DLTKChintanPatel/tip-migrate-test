@@ -6,7 +6,7 @@ import { NotificationService } from "../../common/notification/notification.svc"
 import { TipSharedService } from "../../sharedTools/tipSharedService.service";
 import { GridComponent, gridDoubleClick } from "../tipBasicComponents/grid/grid.component";
 import { TipGridConfig } from "../tipBasicComponents/grid/grid.types";
-import { ChangeManagementDomain } from "./changeManagement.domain";
+import { ChangeManagementDomain, ExtendedCmRecord } from "./changeManagement.domain";
 import { ChangeManagementService } from "./changeManagement.svc";
 import { ChangemanagementCommonController } from "./changeManagementCommon.controller";
 import $log from 'hlog';
@@ -34,6 +34,11 @@ import { CmTypeToRptTypeRelListResponseDTO } from "../../common/dataservice/dto/
 import { CmTypeRptTypeRel } from "../../common/dataservice/domain/cmTypeRptTypeRel.model";
 import { ReassignCmRequestDTO } from "../../common/dataservice/dto/reassignCmRequestDTO.model";
 import { LinkedCaCreationParams, TipLinkedCaCreationPromptComponent } from "../tipProcessComponents/tip-linked-ca-creation-prompt/tip-linked-ca-creation-prompt.component";
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from "../../utils/dxUtils/dxHtmlUtils";
+import { DxHtmlEditorComponent } from "devextreme-angular/ui/html-editor";
+import dxHtmlEditor from "devextreme/ui/html_editor";
+import { CmTypeHist } from "../../common/dataservice/domain/cmTypeHist.model";
+import { CmReverseRequestDTO } from "../../common/dataservice/dto/cmReverseRequestDTO.model";
 
 type ProcessReportOption = {
     reportType?: any;
@@ -56,6 +61,10 @@ export class ChangeManagementComponent extends ChangemanagementCommonController 
     cmTypeListGridConfig: TipGridConfig<CmType>;
     @ViewChild('cmTypeGrid') cmTypeGrid: GridComponent;
     dmDocumentFindForm = new LazyLoadedChildHelper<DmDocumentFindFormComponent>();
+    documentReversalCmStatus: string;
+    documentReversalComment: string;
+    documentReversalAskComments: boolean;
+    @ViewChild('documentReversalCommentsContainer') documentReversalCommentsContainer: DxHtmlEditorComponent;
     @ViewChild(DmDocumentFindFormComponent) set dmDocumentFindFormInit(element: DmDocumentFindFormComponent) {
         this.dmDocumentFindForm.componentSetter(element);
     }
@@ -126,6 +135,7 @@ export class ChangeManagementComponent extends ChangemanagementCommonController 
     ngAfterViewInit(): void {
         this.cmTypeListGridHelper = new GridHelper(this.dataService, this.cmTypeListGridContainer, this.cmTypeListConfigGenericName, this.cmTypeGrid.getGridInstance())
         this.cmTypeListGridConfig = this.getCmTypeListGridConfig();
+        this.setEditorConfigDocRev()
     }
 
     showAuditTrail() {
@@ -719,6 +729,120 @@ export class ChangeManagementComponent extends ChangemanagementCommonController 
                 lodash.get(this.domain.getCmType(), "usingCaTrace", "F" ) != "T" ||
                 lodash.get(this.domain, "cmPwadmin.allowCaDocumentCreation", "F") != "T" ||
                 lodash.get(this.domain.getCmRecord(), "cmStatus", "") != "WP");
+    }
+
+    allowReverse(): boolean {
+        let row: ExtendedCmRecord = this.domain.getCmRecord();
+        if (!row) {
+            return false;
+        }
+        if (this.domain.currentRecordLockedByOther) {
+            return false;
+        }
+        if (row.cmStatus === 'NEW' || row.cmStatus === 'VD') {
+            return false;
+        }
+
+        let cmType: CmTypeHist = this.domain.getCmType();
+        if ((this.domain.cmPwadmin.alwReverseRevisionClose !== 'T' || lodash.get(cmType, "alwRvrsFromCls", 'F') !== 'T') && row.cmStatus === 'CLS') {
+            return false;
+        }
+
+        let tabList: string[] = [ 'list', 'actionhistory', 'closure', 'approvals', 'processing' ];
+        if (this.domain.cmPwadmin.alwReverseRevisionOther === 'T' && row.cmStatus === 'WCL' && !this.checkCurrentPage(tabList.splice(0, 3))) {
+            return true;
+        }
+        if (this.domain.cmPwadmin.alwReverseRevisionOther === 'T' && row.cmStatus === 'WA' && !this.checkCurrentPage(tabList.splice(0, 4))) {
+            return true;
+        }
+        if (this.domain.cmPwadmin.alwReverseRevisionOther === 'T' && row.cmStatus === 'WP'  && !this.checkCurrentPage(tabList)) {
+            return true;
+        }
+        if ( this.domain.cmPwadmin.alwReverseRevisionClose === 'T' && row.cmStatus === 'CLS' &&
+                !this.checkCurrentPage(tabList.splice(0, 2)) && lodash.get(cmType, "alwRvrsFromCls", 'F') === 'T' ) {
+            return true;
+        }
+        return false;
+    }
+
+    checkCurrentPage(list: string[]): boolean {
+        let response: boolean = false;
+        list.forEach(pageName => {
+            if (this.uiRouter.globals.current.name.includes(pageName)) {
+                response = true;
+            }
+        });
+        return response;
+    }
+
+    reverseClicked(): void {
+        if (this.isEditingRecord()) {
+            this.showMessageBox("SAVE_DATA_WARNING", this.enums.MESSAGE_DIALOG_BOX.OK);
+            return;
+        }
+        this.documentReversalCmStatus = this.targetCmStatusForPage();
+        if (this.documentReversalCmStatus) {
+            this.documentReversalComment = "";
+            this.documentReversalAskComments = this.domain.getCmType() && this.domain.getCmType().rvrsCmntPrmpt === 'T';
+            showModal('#documentReversalMess');
+        }
+    }
+
+    documentReversalClickRestore(): void {
+        this.documentReversalComment = "";
+    }
+
+    documentReversalClickOk(): void {
+        if (this.domain.getCmType() && this.domain.getCmType().rvrsCmntPrmpt === 'T'
+            && this.domain.getCmType().forceReverseComment === 'T' && this.documentReversalComment.trim() === '') {
+            this.showMessageBox("PLEASE_ENTER_A_REVERSAL_COMMENT_BEFORE_CONTINUING", this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                setTimeout(() => {
+                    this.documentReversalCommentsContainer.instance.focus();
+                }, 0);
+            });
+            return;
+        }
+        hideModal('#documentReversalMess');
+        this.reverseCmRecord();
+    }
+
+    setEditorConfigDocRev(): void {
+        let editorConfig = getDefaultHtmlEditorConfig();
+        editorConfig.height = 300;
+        editorConfig.readOnly = false;
+        setHtmlConfigToComponent(this.documentReversalCommentsContainer, editorConfig);
+    }
+
+    targetCmStatusForPage(): string {
+        if (this.checkCurrentPage([ 'identification' ])) {
+            return 'NEW';
+        } else if (this.checkCurrentPage([ 'processing' ])) {
+            return 'WP';
+        } else if (this.checkCurrentPage([ 'approvals' ])) {
+            return 'WA';
+        } else if (this.checkCurrentPage([ 'closure' ])) {
+            return 'WCL';
+        } else {
+            return null;
+        }
+    }
+
+    reverseCmRecord(): void {
+        let params: CmReverseRequestDTO = {
+            "cmsn":            this.domain.selectedCmListRow.cmsn,
+            "businessUnit":    this.domain.selectedCmListRow.businessUnit ? this.domain.selectedCmListRow.businessUnit : this.userData.businessUnit,
+            "reverseToStatus": this.documentReversalCmStatus,
+            "comments":        this.documentReversalComment,
+            "conditions":      this.getListQueryConditions()
+        };
+        this.changeManagementService.reverseCmRecord(params).subscribe(data => {
+            if (data.message) {
+                this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                this.saveDataCompleted(data.cmData, data.cmListRow, false);
+                this.domain.dispatchEvent('CM_RECORD_CHANGED');
+            }
+        });
     }
 
 
