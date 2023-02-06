@@ -1648,6 +1648,8 @@ import {CustomerMasterSaveAddressResponseDTO} from "./dto/customerMasterSaveAddr
 import {CustomerMasterSaveGeneralResponseDTO} from "./dto/customerMasterSaveGeneralResponseDTO.model";
 import {CustomerMasterDeletePartNumberRelRequestDTO} from "./dto/customerMasterDeletePartNumberRelRequestDTO.model";
 import {CustomerMasterSavePartNumberRelRequestDTO} from "./dto/customerMasterSavePartNumberRelRequestDTO.model";
+import {SupplierPerformanceRequestDTO} from "./dto/supplierPerformanceRequestDTO.model";
+import {SupplierPerformanceResponseDTO} from "./dto/supplierPerformanceResponseDTO.model";
 
 
 const HTTP = new WeakMap();
@@ -6927,6 +6929,10 @@ getExportLicenseAuditTrailData(params: ExportLicenseGetRequestDTO) {
 
     deleteCustomerAddress(params: CustomerMasterDeleteAddressRequestDTO) {
         return this.doPut<CustomerMasterSaveAddressResponseDTO>("cm/deleteCustomerAddress", params);
+    }
+
+    getProcessMonthlyResultsData(params: SupplierPerformanceRequestDTO) {
+        return this.doPut<SupplierPerformanceResponseDTO>("SupplierPerformance/calculateSupplierRating", params);
     }
 
 }
