@@ -6,4 +6,4 @@ export const dmListState: Ng2StateDeclaration = {
     url: "/dmlist",
     component: DmList,
     params:   { "data": null }
-  };
+};

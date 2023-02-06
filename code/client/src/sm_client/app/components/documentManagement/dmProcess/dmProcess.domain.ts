@@ -92,6 +92,7 @@ export class DmProcessDomain extends EventQueueService<DmDomainEvents,any> imple
     poNumberFindForm = new LazyLoadedChildHelper<PoNumberFindFormComponent>();
     locationFindForm = new LazyLoadedChildHelper<LocationFindFormComponent>();
     relationDataEdited: boolean;
+    findFormLoaded: any;
     
     constructor() {
         super();

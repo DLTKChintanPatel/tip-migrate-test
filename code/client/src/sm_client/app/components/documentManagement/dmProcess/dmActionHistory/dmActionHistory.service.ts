@@ -1,17 +1,27 @@
-// LINT_TAG 4E74320B3934BF133C42B6939415DE071D401CFEF82CB55D7D5A6FF09307FB70
-'use strinct';
-import $log from 'hlog';
+import { Injectable } from "@angular/core";
+import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
+import { TipGridColumn } from "../../../tipBasicComponents/grid/grid.types";
+import { DmDocumentManagementRequestDTO } from "src/sm_client/app/common/dataservice/dto/dmDocumentManagementRequestDTO.model";
+import { MemoRequestDTO } from "src/sm_client/app/common/dataservice/dto/memoRequestDTO.model";
+import { map } from "rxjs/operators";
 
-class dmActionHistoryService {
-    constructor(dataService) {
-        this.dataService = dataService;
+@Injectable({
+    providedIn: "root"
+})
+export class DmActionHistoryService {
+    constructor(private angularDataService: AngularDataService) {
     }
-    getDmDocumentActionList(request) {
-        return this.dataService.getDmDocumentActionList(request).then(result => result.data);
+    
+    getDmDocumentActionList(params: DmDocumentManagementRequestDTO) {
+        return this.angularDataService.getDmDocumentActionList(params).pipe(map(result => result.body));
+    }
+    
+    getComments(params: MemoRequestDTO) {
+        return this.angularDataService.getMemo(params).pipe(map(result => result.body));
     }
 
-    getActionHistoryGridColumns(lang, vm, $scope, $compile) {
-        let columns = [
+    getActionHistoryGridColumns(lang): TipGridColumn[] {
+        let columns: TipGridColumn[] = [
             {
                 "alignment": 'center',
                 "dataField": 'beforeStat',
@@ -39,7 +49,6 @@ class dmActionHistoryService {
             {
                 "alignment": 'center',
                 "dataField": 'actionDate',
-                // "dataType":  'datetime',
                 "caption":   lang.DATE_OF_ACTION
             },
             {
@@ -47,7 +56,7 @@ class dmActionHistoryService {
                 "dataField":          'delayMin',
                 "caption":            lang.ACTION_DELAY_TIME,
                 "dataType":           'string',
-                "calculateCellValue": function (data) {
+                "calculateCellValue":  (data) => {
                     let days =  Math.trunc(((data.delayMin) ? (data.delayMin / 24 / 60) : 0));
                     let hrs =  Math.trunc(((data.delayMin) ? (data.delayMin / 60 % 24) : 0));
                     let mins = Math.trunc(((data.delayMin) ? (data.delayMin % 60) : 0));
@@ -74,7 +83,7 @@ class dmActionHistoryService {
                 "dataField":          'agingMtsn',
                 "dataType":           'string',
                 "caption":            lang.HAS_COMMENTS,
-                "calculateCellValue": function (data) {
+                "calculateCellValue": (data) => {
                     let cellvalue = data.agingMtsn ? 'X' : '';
                     return cellvalue;
                 },
@@ -83,16 +92,4 @@ class dmActionHistoryService {
         return columns;
     }
 
-    getComments(params) {
-        params.moduleType = "DM";
-        params.rStatus = "A";
-        return this.dataService.getMemo(params).then(result => result.data);
-    }
-
-    static factory(dataService) {
-        return new dmActionHistoryService(dataService);
-    }
 }
-
-dmActionHistoryService.factory.$inject = [ 'dataService' ];
-export default dmActionHistoryService;
