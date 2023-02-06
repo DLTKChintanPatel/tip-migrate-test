@@ -27,12 +27,12 @@
         </div>
         <div class="col-md-12 col-sm-12">
             <div class="equal-margin">
-                <input type="checkbox" [disabled]="domain.screenIsViewOnly || domain.approvalGroupHasSupplier" [(ngModel)]="segmentRecord.forceLoginidUse" tipTrueFalseValue trueValue="'T'" falseValue="'F'" (ngModelChange)="dataModified();"
+                <input type="checkbox" [disabled]="domain.screenIsViewOnly || domain.approvalGroupHasSupplier" [(ngModel)]="segmentRecord.forceLoginidUse" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="dataModified();"
                 (focus)="helpModalListener(vari[0].FORCE_LOGIN_ID_FOR_APPROVAL_GROUP, 'Force_Login_ID_to_be_used', 'c46d5b1ba97d4000cddf9b5c255e9dc46cf13990616fcb4d97a099b67a9b7058:3')">
                 <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].FORCE_LOGIN_ID_FOR_APPROVAL_GROUP}}">{{vari[0].FORCE_LOGIN_ID_FOR_APPROVAL_GROUP}}</label>
             </div>
             <div class="equal-margin">
-                <input type="checkbox" [disabled]="domain.screenIsViewOnly" [(ngModel)]="segmentRecord.sendReminderEmail" tipTrueFalseValue trueValue="'T'" falseValue="'F'" (ngModelChange)="dataModified();"
+                <input type="checkbox" [disabled]="domain.screenIsViewOnly" [(ngModel)]="segmentRecord.sendReminderEmail" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="dataModified();"
                 (focus)="helpModalListener(vari[0].SEND_REMINDER_TO_LAST_ACTION, 'When_Not_Performing_Escalations', 'c46d5b1ba97d4000cddf9b5c255e9dc46cf13990616fcb4d97a099b67a9b7058:4')" >
                 <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].SEND_REMINDER_TO_LAST_ACTION}}">{{vari[0].SEND_REMINDER_TO_LAST_ACTION}}</label>
             </div>

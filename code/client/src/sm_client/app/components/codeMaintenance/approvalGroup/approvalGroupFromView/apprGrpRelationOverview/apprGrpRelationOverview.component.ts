@@ -9,6 +9,7 @@ import $log from 'hlog';
 import { GridComponent } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
 import { GridHelper } from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
 import { ApprGroupsOverviewDTO } from "src/sm_client/app/common/dataservice/dto/apprGroupsOverviewDTO.model";
+import { ApprGroupsRequestDTO } from "src/sm_client/app/common/dataservice/dto/apprGroupsRequestDTO.model";
 
 
 @Component({
@@ -66,7 +67,7 @@ export class ApprGrpRelationOverviewComponent extends ApprovalGroupCommonControl
 
 
     loadApprGrpRelationOverviewGridData() {
-        let params = {
+        let params: ApprGroupsRequestDTO = {
             "businessUnit":  this.domain.currentSelectedRecord.businessUnit,
             "approvalGroup": this.domain.currentSelectedRecord.approvalGroup,
             "queryLbu":      this.domain.usingChildren
@@ -88,7 +89,6 @@ export class ApprGrpRelationOverviewComponent extends ApprovalGroupCommonControl
     }
 
     getListGridConfigs() {
-        var self = this;
         let gridConfig = GridComponent.getGridDefaultConfig(this.gridListContainer); //Load default config from Grid Component
         gridConfig.columns = this.apprGrpRelationOverviewService.getListGridColumns(this.vari[0]);
         return gridConfig;
