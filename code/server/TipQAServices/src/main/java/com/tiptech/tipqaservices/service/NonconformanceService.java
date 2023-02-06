@@ -52,83 +52,7 @@ import com.tiptech.tipqadatamodel.dao.UserDAO;
 import com.tiptech.tipqadatamodel.dao.UtilDAO;
 import com.tiptech.tipqadatamodel.dao.WorkCenterDAO;
 import com.tiptech.tipqadatamodel.dao.WorkOrderDAO;
-import com.tiptech.tipqadatamodel.domain.AcIdAssociation;
-import com.tiptech.tipqadatamodel.domain.AcIds;
-import com.tiptech.tipqadatamodel.domain.AcIdsBum;
-import com.tiptech.tipqadatamodel.domain.ChEvaluation;
-import com.tiptech.tipqadatamodel.domain.ChEvaluationStd;
-import com.tiptech.tipqadatamodel.domain.ChSerialEvaluation;
-import com.tiptech.tipqadatamodel.domain.Correct;
-import com.tiptech.tipqadatamodel.domain.DmDocument;
-import com.tiptech.tipqadatamodel.domain.GApprGroups;
-import com.tiptech.tipqadatamodel.domain.GApprGroupsToLoginRel;
-import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
-import com.tiptech.tipqadatamodel.domain.GCaCode;
-import com.tiptech.tipqadatamodel.domain.GCauseCodes;
-import com.tiptech.tipqadatamodel.domain.GDefectCodes;
-import com.tiptech.tipqadatamodel.domain.GDefectLocation;
-import com.tiptech.tipqadatamodel.domain.GDispCodes;
-import com.tiptech.tipqadatamodel.domain.GFracasIdentifier;
-import com.tiptech.tipqadatamodel.domain.GItemMaster;
-import com.tiptech.tipqadatamodel.domain.GPartCriticality;
-import com.tiptech.tipqadatamodel.domain.GProcessCodes;
-import com.tiptech.tipqadatamodel.domain.GProgramCode;
-import com.tiptech.tipqadatamodel.domain.GProgramProjectRel;
-import com.tiptech.tipqadatamodel.domain.GProject;
-import com.tiptech.tipqadatamodel.domain.GSecToApprGrp;
-import com.tiptech.tipqadatamodel.domain.GSerialAssign;
-import com.tiptech.tipqadatamodel.domain.GUiElementsRevisions;
-import com.tiptech.tipqadatamodel.domain.GVendor;
-import com.tiptech.tipqadatamodel.domain.GWorkCenter;
-import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
-import com.tiptech.tipqadatamodel.domain.GWorkOrders;
-import com.tiptech.tipqadatamodel.domain.GtCalRecord;
-import com.tiptech.tipqadatamodel.domain.GtPreventMaintenance;
-import com.tiptech.tipqadatamodel.domain.IpRecord;
-import com.tiptech.tipqadatamodel.domain.IpResult;
-import com.tiptech.tipqadatamodel.domain.IpTransact;
-import com.tiptech.tipqadatamodel.domain.IpType;
-import com.tiptech.tipqadatamodel.domain.NcAging;
-import com.tiptech.tipqadatamodel.domain.NcAppr;
-import com.tiptech.tipqadatamodel.domain.NcApprovals;
-import com.tiptech.tipqadatamodel.domain.NcCostPopup;
-import com.tiptech.tipqadatamodel.domain.NcDispManager;
-import com.tiptech.tipqadatamodel.domain.NcHoldRel;
-import com.tiptech.tipqadatamodel.domain.NcMultipleReceivers;
-import com.tiptech.tipqadatamodel.domain.NcMultipleWorkOrders;
-import com.tiptech.tipqadatamodel.domain.NcProcessReport;
-import com.tiptech.tipqadatamodel.domain.NcProgramToLogin;
-import com.tiptech.tipqadatamodel.domain.NcPwadmin;
-import com.tiptech.tipqadatamodel.domain.NcSerialCls;
-import com.tiptech.tipqadatamodel.domain.NcSerialCreate;
-import com.tiptech.tipqadatamodel.domain.NcSerialDisp;
-import com.tiptech.tipqadatamodel.domain.NcSerialList;
-import com.tiptech.tipqadatamodel.domain.NcSerialMaster;
-import com.tiptech.tipqadatamodel.domain.NcTaskCode;
-import com.tiptech.tipqadatamodel.domain.NcTaskPlan;
-import com.tiptech.tipqadatamodel.domain.NcTaskPlanTemplateLower;
-import com.tiptech.tipqadatamodel.domain.NcTaskPlanTemplateUpper;
-import com.tiptech.tipqadatamodel.domain.NcType;
-import com.tiptech.tipqadatamodel.domain.NcTypeHist;
-import com.tiptech.tipqadatamodel.domain.NcTypeRptTypeRel;
-import com.tiptech.tipqadatamodel.domain.NcTypeTaskPlanTemplate;
-import com.tiptech.tipqadatamodel.domain.Ncline;
-import com.tiptech.tipqadatamodel.domain.NclineC;
-import com.tiptech.tipqadatamodel.domain.NclineCls;
-import com.tiptech.tipqadatamodel.domain.NclineD;
-import com.tiptech.tipqadatamodel.domain.Nonconform;
-import com.tiptech.tipqadatamodel.domain.RiFirstArticle;
-import com.tiptech.tipqadatamodel.domain.RiMaster;
-import com.tiptech.tipqadatamodel.domain.RiRecord;
-import com.tiptech.tipqadatamodel.domain.RiResult;
-import com.tiptech.tipqadatamodel.domain.RiSetup;
-import com.tiptech.tipqadatamodel.domain.RiSrcResult;
-import com.tiptech.tipqadatamodel.domain.RiSubTierAssociation;
-import com.tiptech.tipqadatamodel.domain.RiTransact;
-import com.tiptech.tipqadatamodel.domain.SnTransHist;
-import com.tiptech.tipqadatamodel.domain.SnUpperLevel;
-import com.tiptech.tipqadatamodel.domain.SrSetup;
-import com.tiptech.tipqadatamodel.domain.ZNextId;
+import com.tiptech.tipqadatamodel.domain.*;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GetNcMultipleReceiverResponseDTO;
@@ -8650,7 +8574,7 @@ public class NonconformanceService {
 
         // update w/o
         woCloseUtilService.updateWOAndWOOperationStepRecords(ncRec.getWorkOrder(), ncRec.getBusinessUnit(), "", ncRec.getOperationCode(),
-                ncRec.getStepOrder().intValue(), ncRec.getStepOrderSub().intValue(), true, accQty, scrapQty, ncrQty, userInfo.getLoginId(), dateUtils.getCurrentUTCDate(), isFromInterface );
+                ncRec.getStepOrder().intValue(), ncRec.getStepOrderSub().intValue(), true, accQty, scrapQty, ncrQty, userInfo.getLoginId(), dateUtils.getCurrentUTCDate(), isFromInterface, false );
 
         return response;
     }
@@ -8853,7 +8777,23 @@ public class NonconformanceService {
 
         // update w/o
         woCloseUtilService.updateWOAndWOOperationStepRecords(ncRec.getWorkOrder(), ncRec.getBusinessUnit(), "", ncRec.getOperationCode(),
-                ncRec.getStepOrder().intValue(), ncRec.getStepOrderSub().intValue(), true, accQty, scrapQty, ncrQty, userInfo.getLoginId(), dateUtils.getCurrentUTCDate(), false );
+                ncRec.getStepOrder().intValue(), ncRec.getStepOrderSub().intValue(), true, accQty, scrapQty, ncrQty, userInfo.getLoginId(), dateUtils.getCurrentUTCDate(), false, true );
+        //updateSnTransCurr&SnTransHit - remove the NC value to NULL
+        List<SnTransCurr> snTransCurrList = snProcDAO.getSNTransCurrRecordsForNC(ncRec.getWorkOrder(), ncRec.getOperationCode(), ncRec.getStepOrder(), ncRec.getStepOrderSub(), ncRec.getBusinessUnit(), ncRec.getNcsn());
+        for(SnTransCurr snTransCurrToUpdate : snTransCurrList) {
+            snTransCurrToUpdate.setNcsn(0L);
+            snTransCurrToUpdate.setNcnumber(null);
+            snTransCurrToUpdate.setNcLetter(null);
+            snProcDAO.saveSnTransCurr(snTransCurrToUpdate, null, userInfo.getLoginId());
+        }
+        List<SnTransHist> snTransHistList = snProcDAO.getSNTransHistRecordsForNC(ncRec.getWorkOrder(), ncRec.getOperationCode(), ncRec.getStepOrder(), ncRec.getStepOrderSub(), ncRec.getBusinessUnit(), ncRec.getNcsn());
+        for(SnTransHist snTransHistToUpdate : snTransHistList) {
+            snTransHistToUpdate.setNcsn(0L);
+            snTransHistToUpdate.setNcnumber(null);
+            snTransHistToUpdate.setNcLetter(null);
+            snTransHistToUpdate.setWhoModified(userInfo.getLoginId());
+            snProcDAO.updateSnTransHist(snTransHistToUpdate, null, userInfo.getLoginId());
+        }
     }
 
     public NcWorkflowHoldStatusResponseDTO checkSerialsForNcHoldStatusWorkflow(NcWorkflowHoldStatusRequestDTO request) {
