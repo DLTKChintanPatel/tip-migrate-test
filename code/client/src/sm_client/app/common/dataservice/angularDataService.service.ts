@@ -1645,6 +1645,8 @@ import { CriteriaUsageListResponseDTO } from './dto/criteriaUsageListResponseDTO
 import { CorrectiveActionCleanupRequestDTO } from './dto/correctiveActionCleanupRequestDTO.model';
 import { CaCustomDataSaveRequestDTO } from './dto/caCustomDataSaveRequestDTO.model';
 import { ModelNumberInfoResponseDTO } from './dto/modelNumberInfoResponseDTO.model';
+import { CaCustomDataGetRequestDTO } from './dto/caCustomDataGetRequestDTO.model';
+import { CaCustomDataGetResponseDTO } from './dto/caCustomDataGetResponseDTO.model';
 import { ChTypeSaveUpdateRequestDTO } from './dto/chTypeSaveUpdateRequestDTO.model';
 import { ChTypeSaveUpdateResponseDTO } from './dto/chTypeSaveUpdateResponseDTO.model';
 import { ChTypeToCaTypeListRequestDTO } from './dto/chTypeToCaTypeListRequestDTO.model';
@@ -4546,6 +4548,22 @@ export class AngularDataService {
 
     processCa(params: CaProcessRequestDTO) {
         return this.doPut<CaProcessResponseDTO>('ca/processCa', params);
+    }
+
+    unlockCa(params: RecordLockingRequestDTO, cleanup: boolean, hideLoadPanel: boolean) {
+        if (cleanup) {
+            return this.doSyncPut<RecordLockingResponseDTO>('ca/unlock', params, hideLoadPanel);
+        } else {
+            return this.doPut<RecordLockingResponseDTO>('ca/unlock', params, hideLoadPanel);
+        }
+    }
+
+    lockCa(params: RecordLockingRequestDTO) {
+        return this.doPut<RecordLockingResponseDTO>('ca/lock', params);
+    }
+
+    getSavedCustomElementDataForCa(params: CaCustomDataGetRequestDTO) {
+        return this.doPut<CaCustomDataGetResponseDTO>('ca/dataCapture/getSavedData', params);
     }
 
     getCaPwAdmin(params: pwAdminRequestDTO) {
