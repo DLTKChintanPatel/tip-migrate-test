@@ -5,23 +5,17 @@ import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogB
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { ChTypeDomain } from '../chType.domain';
 import { ChTypeService } from '../chType.service';
-import { chTypeCommonController } from '../chTypeCommon.controller';
+import { ChTypeCommonController } from '../chTypeCommon.controller';
 import { ChCodeUsageService } from './chCodeUsage.service';
 
 @Component({
     selector: 'ch-code-usage',
     templateUrl: './chCodeUsage.html'
 })
-export class ChCodeUsageComponent extends chTypeCommonController implements OnInit, OnDestroy {
-    chCodeUsageService: ChCodeUsageService;
-    domain: ChTypeDomain;
-    chTypeService: ChTypeService;
+export class ChCodeUsageComponent extends ChTypeCommonController implements OnInit, OnDestroy {
     messageDialogBoxService: MessageDialogBoxService;
-    constructor(chCodeUsageService: ChCodeUsageService, chTypeDomain: ChTypeDomain, chTypeService: ChTypeService, tipSharedService: TipSharedService) {
-        super("chCodeUsage", chTypeDomain, tipSharedService);
-        this.chCodeUsageService = chCodeUsageService;
-        this.domain = chTypeDomain;
-        this.chTypeService = chTypeService;
+    constructor(public chCodeUsageService: ChCodeUsageService, public domain: ChTypeDomain, public chTypeService: ChTypeService, public tipSharedService: TipSharedService) {
+        super("chCodeUsage", domain, tipSharedService);
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
     }
     ngOnInit(): void {

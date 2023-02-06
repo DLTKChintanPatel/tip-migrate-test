@@ -38,7 +38,7 @@ let chIdentification = angular.module('chIdentification', [
     'ponumberfindform', 'zoommemoform', 'customerfindform', 'receiverfindform', 'workorderfindform',
     // 'infodrilldownform',
     'locationfindform', 'programfindform', 'operationfindform', 'alternatepartfindform',
-    'factoryfindform', 'productgroupfindform', 'productsubgroupfindform', WorkCenterFindForm.name,
+    'factoryfindform', 'productgroupfindform', ProductSubGroupFindForm.name, WorkCenterFindForm.name,
     'projectfindform', 'contractfindform', 'datasegmentfindform', 'twopaneform'
 ])
     .config(($stateProvider, $urlRouterProvider)=>{

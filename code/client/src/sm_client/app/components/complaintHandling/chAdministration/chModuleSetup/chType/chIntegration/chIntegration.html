@@ -7,9 +7,6 @@
                 <div class="row equal-margin">
                     <div class="col-sm-12 text-right">
                         <label>{{vari[0].ALLOW_RECORD_TO_BE_VIEWED_FROM_THE_PORTAL_WITHOUT_AN_ASSIGNED_CAUSE_CODE}}</label>
-                        <!-- <div dx-check-box="{bindingOptions: {disabled: 'domain.isScreenReadOnly'}}" (change)="dataModified()"
-                        [(ngModel)]="domain.currentSelectedRecord.allowPortalViewWoCauseValue"
-                        (focus)="helpModalListener(vari[0].ALLOW_RECORD_TO_BE_VIEWED_FROM_THE_PORTAL_WITHOUT_AN_ASSIGNED_CAUSE_CODE, 'Allow_Record_View_from_Portal', '48669c065a63a0f959e7dd1ba82514d0d102158d6cad6658694abd770340de3a:0')" ></div> -->
                         <dx-check-box [disabled]="domain.isScreenReadOnly" (ngModelChange)="dataModified()" [(ngModel)]="domain.currentSelectedRecord.allowPortalViewWoCauseValue"
                             (focus)="helpModalListener(vari[0].ALLOW_RECORD_TO_BE_VIEWED_FROM_THE_PORTAL_WITHOUT_AN_ASSIGNED_CAUSE_CODE, 'Allow_Record_View_from_Portal', '48669c065a63a0f959e7dd1ba82514d0d102158d6cad6658694abd770340de3a:0')" >
                         </dx-check-box>
@@ -66,7 +63,7 @@
                 <div class="row equal-margin">
                     <div class="col-sm-12 text-right">
                         <label>{{vari[0].ALLOW_GENERATION_OF_LINKED_NONCONFORMANCES}}</label>
-                        <dx-check-box [disabled]="domain.isScreenReadOnly" (change)="dataModified()" [(ngModel)]="domain.currentSelectedRecord.usingNcTraceValue"
+                        <dx-check-box [disabled]="domain.isScreenReadOnly" (ngModelChange)="dataModified()" [(ngModel)]="domain.currentSelectedRecord.usingNcTraceValue"
                             (focus)="helpModalListener(vari[0].ALLOW_GENERATION_OF_LINKED_NONCONFORMANCES, 'Allow_Generation_of_Linked_NCs', '48669c065a63a0f959e7dd1ba82514d0d102158d6cad6658694abd770340de3a:4')" >
                         </dx-check-box>
                     </div>
@@ -74,7 +71,7 @@
                 <div class="row equal-margin">
                     <div class="col-sm-12 text-right">
                         <label>{{vari[0].REQUIRE_LINKED_NC_TO_BE_CLOSED_BEFORE_COMPLAINT_CAN_BE_CLOSED}}</label>
-                        <dx-check-box [disabled]="domain.isScreenReadOnly" (change)="dataModified()" [(ngModel)]="domain.currentSelectedRecord.pventClsWOpnNcValue"
+                        <dx-check-box [disabled]="domain.isScreenReadOnly" (ngModelChange)="dataModified()" [(ngModel)]="domain.currentSelectedRecord.pventClsWOpnNcValue"
                             (focus)="helpModalListener(vari[0].REQUIRE_LINKED_NC_TO_BE_CLOSED_BEFORE_COMPLAINT_CAN_BE_CLOSED, 'Require_Linked_NC_Closure', '48669c065a63a0f959e7dd1ba82514d0d102158d6cad6658694abd770340de3a:5')" >
                         </dx-check-box>
                     </div>
@@ -82,7 +79,7 @@
                 <div class="row equal-margin">
                     <div class="col-sm-12 text-right">
                         <label>{{vari[0].REQUIRE_NONCONFORMANCE_IF_VALID_COMPLAINT}}</label>
-                        <dx-check-box [disabled]="domain.isScreenReadOnly" (change)="dataModified()" [(ngModel)]="domain.currentSelectedRecord.reqNcIfValidValue"
+                        <dx-check-box [disabled]="domain.isScreenReadOnly" (ngModelChange)="dataModified()" [(ngModel)]="domain.currentSelectedRecord.reqNcIfValidValue"
                             (focus)="helpModalListener(vari[0].REQUIRE_NONCONFORMANCE_IF_VALID_COMPLAINT, 'Require_Nonconformance_if', '48669c065a63a0f959e7dd1ba82514d0d102158d6cad6658694abd770340de3a:6')" >
                         </dx-check-box>
                     </div>
@@ -92,7 +89,7 @@
                         <label>{{vari[0].NC_TYPE_IF_NC_IS_REQUIRED}}</label>
                     </div>
                     <div class="col-sm-3">
-                        <select [(ngModel)]="domain.currentSelectedRecord.ncType" class="form-control" [disabled]="domain.isScreenReadOnly" (change)="dataModified()"
+                        <select [(ngModel)]="domain.currentSelectedRecord.ncType" class="form-control" [disabled]="domain.isScreenReadOnly" (ngModelChange)="dataModified()"
                         (focus)="helpModalListener(vari[0].NC_TYPE_IF_NC_IS_REQUIRED, 'NC_Type', '48669c065a63a0f959e7dd1ba82514d0d102158d6cad6658694abd770340de3a:7')" >
                             <option *ngFor="let item of domain.ncTypes" [ngValue]="item">{{item}}</option>
                         </select>

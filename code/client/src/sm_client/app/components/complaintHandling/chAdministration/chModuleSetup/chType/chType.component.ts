@@ -1,13 +1,12 @@
 // LINT_TAG 4D7E8913259BAEA255C2680DF1CFB4462BE923761828769A17418E0C64B613E7
 'use strict';
 import $log from 'hlog';
-import { chTypeCommonController } from './chTypeCommon.controller';
+import { ChTypeCommonController } from './chTypeCommon.controller';
 import { ChTypeService } from './chType.service';
 import { ChTypeDomain } from './chType.domain';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-import DataService from 'src/sm_client/app/common/dataservice/dataService';
 import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
 import lodash from 'lodash';
 import { ChType } from 'src/sm_client/app/common/dataservice/domain/ChType.model';
@@ -21,24 +20,18 @@ import { TipAttachmentBarComponent } from 'src/sm_client/app/components/tipBasic
     selector: 'ch-type',
     templateUrl: './chType.html'
 })
-export class ChTypeComponent extends chTypeCommonController implements OnInit, OnDestroy {
-    domain: ChTypeDomain;
-    chTypeService: ChTypeService;
+export class ChTypeComponent extends ChTypeCommonController implements OnInit, OnDestroy {
     angularDataService: AngularDataService;
-    dataService: DataService;
     messageDialogBoxService: MessageDialogBoxService;
-    goingToStateParam: any;
+    goingToStateParam: StateTransitionInfo["goingToStateParams"];
     hasSavedAttachmentBars: boolean;
     
     @ViewChild("commentsAttachment") commentsAttachmentBarComponent: TipAttachmentBarComponent;
     
-    constructor(chTypeService: ChTypeService, chTypeDomain: ChTypeDomain, tipSharedService: TipSharedService) {
-        super('chType', chTypeDomain, tipSharedService);
-        this.domain = chTypeDomain;
-        this.dataService = tipSharedService.dataService;
+    constructor(public chTypeService: ChTypeService, public domain: ChTypeDomain, public tipSharedService: TipSharedService) {
+        super('chType', domain, tipSharedService);
         this.angularDataService = tipSharedService.angularDataService;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
-        this.chTypeService = chTypeService;
     }
     ngOnInit(): void {
         super.onInit();
@@ -120,13 +113,11 @@ export class ChTypeComponent extends chTypeCommonController implements OnInit, O
         this.domain.recordEdited = true;
         this.domain.currentSelectedRecord = this.getNewCHType();
         this.domain.convertDataForUi(this.domain.currentSelectedRecord);
-        // this.$state.go('app.chtype.chactivation');
         this.navToActivationTab();
     }
 
     openDeleteConfirmModal(): void {
-        let warningMessage: string = this.getVariMessage('DELETE_RECORD_CONFIRM');
-        this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO)
+        this.messageDialogBoxService.show(this.getVariMessage('DELETE_RECORD_CONFIRM'), MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == MESSAGE_DIALOG_BOX.YES) {
                     this.deleteSelectedRecord();
@@ -141,8 +132,7 @@ export class ChTypeComponent extends chTypeCommonController implements OnInit, O
         };
         this.chTypeService.deleteChType(params).subscribe(data => {
             if (data.message) {
-                let warningMessage: string = this.getVariMessage(data.message);
-                this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
+                this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.removeFromGrid();
             }
@@ -156,9 +146,7 @@ export class ChTypeComponent extends chTypeCommonController implements OnInit, O
                 this.domain.chTypeGridData.splice(gridIndex, 1);
                 let originalIndex: number = this.domain.chTypeGridOriginalData.findIndex(item => item.chTypePk === this.domain.currentSelectedRecord.chTypePk);
                 this.domain.chTypeGridOriginalData.splice(originalIndex, 1);
-                /* index = this.domain.chTypeGridData.findIndex(item => item.chTypePk === this.domain.currentSelectedRecord.chTypePk);
-                this.domain.chTypeGridData.splice(index, 1); */
-                this.domain.createMapSource();
+                this.domain.refreshMapSource();
                 if (this.domain.chTypeGridData.length > 0) {
                     if (this.domain.chTypeGridData.length == gridIndex) {
                         gridIndex--;
@@ -173,8 +161,8 @@ export class ChTypeComponent extends chTypeCommonController implements OnInit, O
         }
     }
 
-    makeFieldsUpperCase(): void {
-        this.domain.currentSelectedRecord.chType = this.domain.currentSelectedRecord.chType.toUpperCase();
+    makeFieldsUpperCase(): void { // FIXME: check if this function is necessary anymore after using TipAttributeDirectivesModule
+        // this.domain.currentSelectedRecord.chType = this.domain.currentSelectedRecord.chType.toUpperCase();
     }
 
     saveAllChanges(): void {
@@ -201,8 +189,7 @@ export class ChTypeComponent extends chTypeCommonController implements OnInit, O
                 if ((!params.chType.dfltApprGrpWe && params.chType.dfltApprGrpWeCc) ||
                     (!params.chType.dfltApprGrpWca && params.chType.dfltApprGrpWcaCc) ||
                     (!params.chType.dfltApprGrpWcl && params.chType.dfltApprGrpWclCc)) {
-                    let warningMessage: string = this.getVariMessage('CANNOT_ENTER_A_C_EMAIL_RECIPIENT_FOR_AUTO_ASSIGNING_WITHOUT_ALSO_HAVING_A_PRIMARY_ASSIGNEE');
-                    this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
+                    this.messageDialogBoxService.show(this.getVariMessage('CANNOT_ENTER_A_C_EMAIL_RECIPIENT_FOR_AUTO_ASSIGNING_WITHOUT_ALSO_HAVING_A_PRIMARY_ASSIGNEE'), MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.saveUpdateChType(params);
                 }
@@ -215,9 +202,8 @@ export class ChTypeComponent extends chTypeCommonController implements OnInit, O
     saveUpdateChType(params: ChTypeSaveUpdateRequestDTO): void {
         this.chTypeService.saveUpdateChType(params).subscribe(data => {
             if (data.message) {
-                let warningMessage: string = this.getVariMessage(data.message);
                 if (data.message == "CH_HISTORY_RECORD_ACTIVATION_CONFIRMATION") {
-                    this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO).then(response => {
+                    this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.YESNO).then(response => {
                         if (response == MESSAGE_DIALOG_BOX.YES) {
                             let paramsToReactivate: ChTypeSaveUpdateRequestDTO = {
                                 "chType": this.domain.currentSelectedRecord,
@@ -236,7 +222,7 @@ export class ChTypeComponent extends chTypeCommonController implements OnInit, O
                         }
                     });
                 } else {
-                    this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
+                    this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
                 }
             } else {
                 this.domain.currentSelectedRecordOriginalData = data.chType;
@@ -245,6 +231,7 @@ export class ChTypeComponent extends chTypeCommonController implements OnInit, O
                 this.domain.updateChTypeGridData();
                 this.domain.clearFlags();
                 this.domain.setCustomerTypeDetails();
+                this.domain.memoTextEdited = false;
                 this.domain.dispatchEvent("CH_TYPE_RECORD_CHANGED");
                 this.domain.dispatchEvent("SAVE_CONFIGURATION");
             }
@@ -444,16 +431,13 @@ export class ChTypeComponent extends chTypeCommonController implements OnInit, O
                 };
                 this.chTypeService.getChTypeHistory(params).subscribe(data => {
                     if (data.message) {
-                        // let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                        let warningMessage: string = this.getVariMessage(data.message);
-                        this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
+                        this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
                     } else {
                         this.domain.showHistory = true;
                         this.domain.savedCurrentRecordIndex = this.domain.currentRecordIndex;
                         this.domain.savedCurrentSelectedRecord = this.domain.currentSelectedRecord;
                         this.domain.savedChTypeGridOriginalData = this.domain.chTypeGridOriginalData;
                         this.domain.savedChTypeGridData = this.domain.chTypeGridData;
-                        // this.domain.savedChTypeGridData = this.domain.chTypeGridData;
                         this.domain.savedChTypeFilterValue = this.domain.chTypeFilterValue;
                         this.domain.savedIsScreenReadOnly = this.domain.isScreenReadOnly;
                         let dateModifiedData = data.chTypeList.map(row => {
@@ -464,7 +448,6 @@ export class ChTypeComponent extends chTypeCommonController implements OnInit, O
                         this.domain.chTypeGridData = lodash.cloneDeep(dateModifiedData);
                         this.domain.currentRecordIndex = 0;
                         this.domain.currentSelectedRecord = this.domain.chTypeGridData[0];
-                        // this.domain.chTypeGridResults = lodash.cloneDeep(this.domain.chTypeGridData);
                         this.domain.chTypeFilterValue = "";
                         this.domain.isScreenReadOnly = true;
                         this.domain.dispatchEvent('CH_SHOW_HISTORY_CHANGED');
@@ -477,7 +460,6 @@ export class ChTypeComponent extends chTypeCommonController implements OnInit, O
             this.domain.currentSelectedRecord = this.domain.savedCurrentSelectedRecord;
             this.domain.chTypeGridOriginalData = this.domain.savedChTypeGridOriginalData;
             this.domain.chTypeGridData = this.domain.savedChTypeGridData;
-            // this.domain.chTypeGridResults = this.domain.savedChTypeGridData;
             this.domain.chTypeFilterValue = this.domain.savedChTypeFilterValue;
             this.domain.isScreenReadOnly = this.domain.savedIsScreenReadOnly;
             this.domain.dispatchEvent('CH_SHOW_HISTORY_CHANGED');
@@ -486,7 +468,6 @@ export class ChTypeComponent extends chTypeCommonController implements OnInit, O
 
     checkShouldPreventStateChange(transitionInfo: StateTransitionInfo): boolean {
         let shouldPreventStateChange: boolean = false;
-        // let goingToState = super.getGoingToState();
         let goingToState: string = transitionInfo.goingToState;
         let relationTabList = ['chTypeRelApprovalGroup', 'chTypeRelCaType', 'chTypeRelCauseCode', 'chTypeRelComplaintCode', 'chTypeRelProcessReportType',
             'chTypeRelProductGroup', 'chTypeRelProductSubGroup', 'chTypeRelProgramCode', 'chTypeRelSourceCode'];
@@ -499,7 +480,7 @@ export class ChTypeComponent extends chTypeCommonController implements OnInit, O
             shouldPreventStateChange = this.domain.relationDataEdited;
         } else if (chTypeTabListWithoutListAndUiConfigTab.indexOf(this.name) != -1) {
             shouldPreventStateChange = this.domain.recordEdited && !allowedState.includes(goingToState);
-        } else if (this.isLanguageEdited() && (!goingToState.startsWith('app.chtype.chtypeuiconfig') && !allowedState.includes(goingToState))) {
+        } else if (this.domain.recordEdited && (!goingToState.startsWith('app.chtype.chtypeuiconfig') && !allowedState.includes(goingToState))) {
             shouldPreventStateChange = true;
         }
         return shouldPreventStateChange;
@@ -514,7 +495,7 @@ export class ChTypeComponent extends chTypeCommonController implements OnInit, O
                     super.cleanup();
                     $log.info("goingtostate=", transitionInfo.goingToState);
                     let shouldPreventStateChange = this.checkShouldPreventStateChange(transitionInfo);
-                    this.goingToStateParam = /* super.getGoingToStateParams() */ transitionInfo.goingToStateParams;
+                    this.goingToStateParam = transitionInfo.goingToStateParams;
                     if (shouldPreventStateChange) {
                         // event.preventDefault();
                         // TODO: -> raihan : discussion with mahbub vai
@@ -535,7 +516,6 @@ export class ChTypeComponent extends chTypeCommonController implements OnInit, O
                     }
                 }
                 break;
-            // unloadHandler and tip:logout are copied from ncTypeSetup.component.ts
             case "unloadHandler":
                 super.cleanup("unloadHandler");
                 break;

@@ -4,7 +4,7 @@ import { Component, OnDestroy, OnInit } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { ChTypeDomain } from '../../chType.domain';
 import { ChTypeService } from '../../chType.service';
-import { chTypeCommonController } from '../../chTypeCommon.controller';
+import { ChTypeCommonController } from '../../chTypeCommon.controller';
 import { ChCodeUsageService } from '../chCodeUsage.service';
 import { ChGeneralCodeUsageService } from './chGeneralCodeUsage.service';
 
@@ -12,17 +12,9 @@ import { ChGeneralCodeUsageService } from './chGeneralCodeUsage.service';
     selector: 'ch-general-code-usage',
     templateUrl: './chGeneralCodeUsage.html'
 })
-export class ChGeneralCodeUsageComponent extends chTypeCommonController implements OnInit, OnDestroy {
-    chGeneralCodeUsageService: ChGeneralCodeUsageService;
-    chCodeUsageService: ChCodeUsageService;
-    chTypeService: ChTypeService;
-    domain: ChTypeDomain;
-    constructor(chGeneralCodeUsageService: ChGeneralCodeUsageService, chTypeDomain: ChTypeDomain, chCodeUsageService: ChCodeUsageService, chTypeService: ChTypeService, tipSharedService: TipSharedService) {
-        super("chGeneralCodeUsage", chTypeDomain, tipSharedService);
-        this.chGeneralCodeUsageService = chGeneralCodeUsageService;
-        this.chCodeUsageService = chCodeUsageService;
-        this.chTypeService = chTypeService;
-        this.domain = chTypeDomain;
+export class ChGeneralCodeUsageComponent extends ChTypeCommonController implements OnInit, OnDestroy {
+    constructor(public chGeneralCodeUsageService: ChGeneralCodeUsageService, public domain: ChTypeDomain, public chCodeUsageService: ChCodeUsageService, public chTypeService: ChTypeService, public tipSharedService: TipSharedService) {
+        super("chGeneralCodeUsage", domain, tipSharedService);
     }
     ngOnInit(): void {
         super.onInit();

@@ -6,32 +6,45 @@ import { ChTypeService } from '../chType.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { chTypeCommonController } from '../chTypeCommon.controller';
+import { ChTypeCommonController } from '../chTypeCommon.controller';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { LoginIdFindFormComponent, LoginIdFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
-import { ReassigneeFindFormComponent, ReassignFindFormPersonApprovalEvent } from 'src/sm_client/app/components/common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
+import { ReassigneeFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
 import { NotificationTemplateFindFormComponent, NotificationTemplateFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/notificationTemplateFindForm/notificationTemplateFindForm.component';
 import { MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
 import lodash from 'lodash';
 import { ChBaseDTO } from 'src/sm_client/app/common/dataservice/dto/chBaseDTO.model';
 import { AssigneeRecordDataDTO } from 'src/sm_client/app/common/dataservice/dto/assigneeRecordDataDTO.model';
+import { ChTypeExt } from 'src/sm_client/app/common/dataservice/domain/chTypeExt.model';
 
+interface ReassigneeFindFormSettings  {
+    personOnlyFindForm?: boolean;
+    fromModuleScreen?: string;
+    viewApprovalGroupOnly?: boolean;
+    forceCloseOperationWhenNoData?: boolean;
+    parentScope?: ChActivationComponent;
+    approvalOnly?: boolean;
+    showCCLoginFld?: boolean;
+    parentType?: ChTypeExt;
+}
 @Component({
     selector: 'ch-activation',
     templateUrl: './chActivation.html'
 })
-export class ChActivationComponent extends chTypeCommonController implements OnInit, OnDestroy{
-    chActivationService: ChActivationService;
-    chTypeService: ChTypeService;
+
+
+export class ChActivationComponent extends ChTypeCommonController implements OnInit, OnDestroy{
+
     messageDialogBoxService: MessageDialogBoxService;
     loginIdFindFormFor: string;
     loginIdForCC: string;
     isTypeStyleStandard: boolean;
     moduleType: string;
+    reassigneeFindFormSettings: ReassigneeFindFormSettings;
+
     loginIdFindFormComponent = new LazyLoadedChildHelper<LoginIdFindFormComponent>();
     reassigneeFindFormComponent = new LazyLoadedChildHelper<ReassigneeFindFormComponent>();
     notificationTemplateFindFormComponent = new LazyLoadedChildHelper<NotificationTemplateFindFormComponent>();
-
 
     @ViewChild(LoginIdFindFormComponent) set loginIdFindFormInit(element: LoginIdFindFormComponent) {
         this.loginIdFindFormComponent.componentSetter(element);
@@ -43,11 +56,9 @@ export class ChActivationComponent extends chTypeCommonController implements OnI
         this.notificationTemplateFindFormComponent.componentSetter(element);
     }
 
-    constructor(chActivationService: ChActivationService, chTypeDomain: ChTypeDomain, chTypeService: ChTypeService, tipSharedService: TipSharedService) {
-        super("chActivation", chTypeDomain, tipSharedService);
-        this.chActivationService = chActivationService;
+    constructor(public chActivationService: ChActivationService, public domain: ChTypeDomain, public chTypeService: ChTypeService, public tipSharedService: TipSharedService) {
+        super("chActivation", domain, tipSharedService);
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
-        this.chTypeService = chTypeService;
     }
     ngOnInit(): void {
         super.onInit();
@@ -59,16 +70,12 @@ export class ChActivationComponent extends chTypeCommonController implements OnI
 
     openLoginIdFindForm(loginIdFindFormFor: string): void {
         this.loginIdFindFormFor = loginIdFindFormFor;
-        /* showModal('#loginIdQuery');
-        openLoginIdFindForm(this); */
         this.loginIdFindFormComponent.loadComponent().then(component => {
             component.showFindForm();
         })
     }
 
     loginIdFindFormGridClickOK(selectedRows: LoginIdFindFormEvent): void {
-        // angular.element('#loginIdQuery').modal('hide');
-        // hideModal('#loginIdQuery');
         if (selectedRows && selectedRows[0] && selectedRows[0].loginId) {
             this.domain.currentSelectedRecord[this.loginIdFindFormFor] = selectedRows[0].loginId;
             this.dataModified();
@@ -82,8 +89,7 @@ export class ChActivationComponent extends chTypeCommonController implements OnI
             };
             this.chActivationService.validateAssignToData(params, true).subscribe(result => {
                 if (result.message) {
-                    let warningMessage = this.getVariMessage(result.message);
-                    this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
+                    this.messageDialogBoxService.show(this.getVariMessage(result.message), MESSAGE_DIALOG_BOX.OK);
                     this.domain.currentSelectedRecord[field] = lodash.cloneDeep(this.domain.currentSelectedRecordOriginalData[field]);
                 }
             });
@@ -92,15 +98,21 @@ export class ChActivationComponent extends chTypeCommonController implements OnI
 
     openPersonApprovalGroupModal(loginIdForCC: string): void {
         this.loginIdForCC = loginIdForCC;
-        // showModal(#reassignModel);
-        // openPersonApprovalGroupModal(this, 'LOGIN_OR_APPROVAL_GROUP');
+        this.reassigneeFindFormSettings = {
+            personOnlyFindForm: false,
+            fromModuleScreen: "LOGIN_OR_APPROVAL_GROUP",
+            viewApprovalGroupOnly: false,
+            forceCloseOperationWhenNoData: false,
+            parentScope: this,
+            approvalOnly: false,
+            showCCLoginFld: true,
+        }
         this.reassigneeFindFormComponent.loadComponent().then(component => {
             component.showPersonApprovalFindForm(false);
         })
     }
 
     approvalGroupFindFormGridClickOK(selectedRows: AssigneeRecordDataDTO[]): void {
-        // hideModal('#reassignModel');
         if (selectedRows && selectedRows[0]) {
             if (selectedRows[0].apprGrp || selectedRows[0].description) {
                 this.domain.currentSelectedRecord[this.loginIdForCC] = selectedRows[0].apprGrp;
@@ -113,19 +125,18 @@ export class ChActivationComponent extends chTypeCommonController implements OnI
     }
 
     changedTypeStyle(): void {
-        this.isTypeStyleStandard = this.domain.currentSelectedRecord.typeStyle == 'S'; // never used
+        this.isTypeStyleStandard = this.domain.currentSelectedRecord.typeStyle == 'S';
         this.dataModified();
     }
 
     openNotificationTemplateFindForm(): void {
-        // openNotificationTemplateFindForm(this, 'CH');
         this.notificationTemplateFindFormComponent.loadComponent().then(component => {
             component.showFindForm();
         })
     }
 
     notificationTemplateGridClickOK(template: NotificationTemplateFindFormEvent): void {
-        if (template) {
+        if (!lodash.isEmpty(template)) {
             this.domain.currentSelectedRecord.chTypeExt.notiTempltReassigned = template.description;
             this.dataModified();
         }

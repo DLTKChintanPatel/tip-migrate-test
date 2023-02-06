@@ -9,6 +9,7 @@ import { TipGridDataSource } from "src/sm_client/app/components/tipBasicComponen
 import { TipAttachmentBarComponent } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import lodash from "lodash";
 import { dateToFrmtDateDetailed } from "src/sm_client/app/utils/dateUtils";
+import { ChCustomerType } from "src/sm_client/app/common/dataservice/domain/chCustomerType.model";
 
 export type ChTypeDomainEventTypes =
     'UPDATE_LANG' |
@@ -46,11 +47,11 @@ export class ChTypeDomain extends EventQueueService<ChTypeDomainEventTypes, any>
     savedChTypeFilterValue: string;
     showHistory: boolean;
     memoTextEdited: boolean;
-    sourceCodes: any;
+    sourceCodes: string[];
     customerTypesDetails: string[];
-    eventLocations: any;
+    eventLocations: string[];
     ncTypes: string[];
-    customerTypesMap: any;
+    customerTypesMap: ChCustomerType;
     customerTypesMapByType: any;
     allAttachmentBarComponents: TipAttachmentBarComponent[];
     saveDataWarningModalActive: boolean;
@@ -93,9 +94,9 @@ export class ChTypeDomain extends EventQueueService<ChTypeDomainEventTypes, any>
         this.savedChTypeFilterValue = "";
         this.showHistory = false;
         this.memoTextEdited = false;
-        this.sourceCodes = null;
+        this.sourceCodes = [];
         this.customerTypesDetails = [];
-        this.eventLocations = null;
+        this.eventLocations = [];
         this.ncTypes = null;
         this.customerTypesMap = null;
         this.customerTypesMapByType = null;
@@ -156,7 +157,7 @@ export class ChTypeDomain extends EventQueueService<ChTypeDomainEventTypes, any>
                 let rowIndex: number = this.chTypeGridData.findIndex(item => item.chType == this.currentSelectedRecordOriginalData.chType);
                 if (rowIndex != -1) {
                     this.chTypeGridData[rowIndex] = this.currentSelectedRecordOriginalData;
-                    this.createMapSource();
+                    this.refreshMapSource();
                 }
             }
             if (lodash.size(this.chTypeGridData)) {
@@ -169,11 +170,11 @@ export class ChTypeDomain extends EventQueueService<ChTypeDomainEventTypes, any>
             this.chTypeGridOriginalData.push(this.currentSelectedRecordOriginalData);
             this.chTypeGridData.push(this.currentSelectedRecordOriginalData);
             // this.chTypeGridResults.push(this.currentSelectedRecordOriginalData);
-            this.createMapSource();
+            this.refreshMapSource();
         }
     }
 
-    createMapSource(): void {
+    refreshMapSource(): void {
         this.chTypeListGridDataSource.refreshMapSource();
     }
 

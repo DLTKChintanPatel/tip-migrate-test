@@ -2,15 +2,12 @@
 <div id="reporting" class="white-bk">
     <div class="row">
         <div class="col-sm-12">
-            <!-- <div id="commentsMemoContainer" dx-html-editor="vm.getEditorConfig()"></div> -->
-            <div>
+            <div (focus)="helpModalListener(vari[0].COMMENTS, 'Comments_Global')">
                 <dx-html-editor #commentsMemoContainer
-                [(value)]="domain.currentSelectedRecord.memoText"
-                [readOnly]="domain.isScreenReadOnly"
-                [disabled]="false">
+                [(value)]="commentsForType"
+                [readOnly]="domain.isScreenReadOnly">
                 </dx-html-editor>
             </div>
-            <!-- <attachmentbar class="dropup" settings="vm.chTypeAttachmentSettings" save-parent="vm.saveChTypeAttachment(attachmentGrp)"></attachmentbar> -->
             <tip-attachment-bar class="dropup" #commentsAttachment
                 [vari]="vari"
                 [(settings)]="chTypeAttachmentSettings"

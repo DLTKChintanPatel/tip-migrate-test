@@ -15,12 +15,14 @@ import { ChVoidRevisionReassignmentModule } from "./chVoidRevisionReassignment/c
 import { ChEscalationModule } from "./chEscalation/chEscalation.module";
 import { ChDefaultsModule } from "./chDefaults/chDefaults.module";
 import { ChTypeRelationsModule } from "./chTypeRelations/chTypeRelations.module";
+import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
 
 @NgModule({
     imports: [
         CommonModule,
         UIRouterModule,
         FormsModule,
+        TipAttributeDirectivesModule,
         UIRouterModule.forChild({
             states: [
                 chTypeState

@@ -8,6 +8,7 @@ import { ReassigneeFindFormModule } from "src/sm_client/app/components/common/fi
 import { ChActivationComponent } from "./chActivation.component";
 import { chActivationState } from "./chActivation.state";
 import { CommonModule } from '@angular/common'; 
+import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
 
 @NgModule({
     imports: [
@@ -17,6 +18,7 @@ import { CommonModule } from '@angular/common';
         LoginIdFindFormModule,
         ReassigneeFindFormModule,
         NotificationTemplateFindFormModule,
+        TipAttributeDirectivesModule,
         UIRouterModule.forChild({
             states: [
                 chActivationState

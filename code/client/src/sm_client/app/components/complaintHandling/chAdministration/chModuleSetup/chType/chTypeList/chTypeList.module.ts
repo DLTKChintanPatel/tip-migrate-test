@@ -5,12 +5,14 @@ import { ChTypeListComponent } from "./chTypeList.component";
 import { chTypeListState } from "./chTypeList.state";
 import { CommonModule } from "@angular/common";
 import { FormsModule } from "@angular/forms";
+import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
 
 @NgModule({
     imports: [
         CommonModule,
         GridModule,
         FormsModule,
+        TipAttributeDirectivesModule,
         UIRouterModule.forChild({
             states: [
                 chTypeListState
