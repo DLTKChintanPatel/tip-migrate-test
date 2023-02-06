@@ -27,7 +27,7 @@ export class AuditProcessComponent extends AuditProcessCommonController implemen
     messageDialogBoxService: any;
 
     @ViewChild(TipInfoDrilldownComponent) set infoDrillDownInit(element: TipInfoDrilldownComponent) {
-        this.infoDrillDown.componentSetter(element);
+        this.domain.infoDrillDown.componentSetter(element);
     }
 
     @ViewChild(GridComponent) amTypeListGridComponent: GridComponent;

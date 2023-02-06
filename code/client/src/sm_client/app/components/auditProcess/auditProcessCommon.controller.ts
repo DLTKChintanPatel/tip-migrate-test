@@ -12,7 +12,6 @@ import { RecordLockingRequestDTO } from '../../common/dataservice/dto/recordLock
 import { isNullOrEmpty } from '../../utils/objectUtils';
 import { InfoDrillDownType } from '../../common/dataservice/dto/infoDrilldownRequestDTO.model';
 import { LazyLoadedChildHelper } from '../../sharedTools/LazyLoadedChildHelper';
-import { TipInfoDrilldownComponent } from '../common/tipInfoDrilldown/tipInfoDrilldown.component';
 import { TipZoomMemoFormComponent } from '../common/tipZoomMemoForm/tipZoomMemoForm.component';
 import { ElementSpecificDataDTO } from '../../common/dataservice/dto/elementSpecificDataDTO.model';
 import { DataSegmentFindFormComponent, DataSegmentFindFormEvent } from '../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component';
@@ -34,7 +33,6 @@ export class AuditProcessCommonController extends BaseComponentController {
     isFromAmUIConfig: any;
     notificationService: any;
     lookUpUIElementById: Map<TipQaUiElementId, TipQaUiElement>;
-    infoDrillDown = new LazyLoadedChildHelper<TipInfoDrilldownComponent>();
     dataSegmentFindForm = new LazyLoadedChildHelper<DataSegmentFindFormComponent>();
     amTypeDomain: any;
     zoomMemoForm: TipZoomMemoFormComponent;
@@ -683,7 +681,7 @@ export class AuditProcessCommonController extends BaseComponentController {
     }
 
     viewInfoDrilldown(drilldownValue: any, caption: string, drilldownType: InfoDrillDownType, drilldownValue2?: string) {
-        this.infoDrillDown.loadComponent()
+        this.domain.infoDrillDown.loadComponent()
             .then(component => {
                 component.showInfoDrilldown(caption, {
                     drilldownType,

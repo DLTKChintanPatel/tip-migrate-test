@@ -48,6 +48,7 @@ import { TipGridConfig } from '../../tipBasicComponents/grid/grid.types';
 import { CriteriaDetailsResponseDTO } from 'src/sm_client/app/common/dataservice/dto/criteriaDetailsResponseDTO.model';
 import { SaveAuditRequestDTO } from 'src/sm_client/app/common/dataservice/dto/saveAuditRequestDTO.model';
 import { AuditIdentificationRequestDTO } from 'src/sm_client/app/common/dataservice/dto/auditIdentificationRequestDTO.model';
+import { InfoDrillDownType } from 'src/sm_client/app/common/dataservice/dto/infoDrilldownRequestDTO.model';
 
 type SetParamsType = {
     supplier?: string,
@@ -206,11 +207,6 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
         this.locationFindForm.componentSetter(element);
     }
     
-    // infoDrillDown = new LazyLoadedChildHelper<TipInfoDrilldownComponent>();
-    @ViewChild(TipInfoDrilldownComponent) set infoDrillDownInit(element: TipInfoDrilldownComponent) {
-        this.infoDrillDown.componentSetter(element);
-    }
-    
     customerFindForm = new LazyLoadedChildHelper<CustomerFindFormComponent>();
     @ViewChild(CustomerFindFormComponent) set customerFindFormInit(element: CustomerFindFormComponent) {
         this.customerFindForm.componentSetter(element);
@@ -228,15 +224,12 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
             public tipSharedService: TipSharedService) {
         super('auditIdentification', auditProcessService, domain, tipSharedService);
 
-        this.stateParams = this.tipSharedService.uiRouter.globals.params;
-        this.auditParams = this.stateParams.auditDTO;
-        this.auditamsn = this.stateParams.amsn;
+        
         this.showRecordLinkData = false;
         this.auditIdentificationData = {};
         this.domain.amRecord = {};
         this.auditIdentificationService = auditIdentificationService;
         this.params = this.domain.getAuditIdentificationParams();
-        this.domain.stateToReturn = this.domain.stateToReturn ? this.domain.stateToReturn : this.stateParams.stateToReturn;
         this.domain.defaultContacts = [];
         this.processCodeListData = [];
         this.partGroupListData = [];
@@ -277,6 +270,10 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
 
     ngOnInit(): void {
         super.onInit();
+        this.stateParams = this.tipSharedService.uiRouter.globals.params;
+        this.auditParams = this.stateParams.auditDTO;
+        this.auditamsn = this.stateParams.amsn;
+        this.domain.stateToReturn = this.domain.stateToReturn ? this.domain.stateToReturn : this.stateParams.stateToReturn;
         //if redirected from an am-link
         let url = new URL(window.location.href);
         console.log("URLLLLLLLLLLLLLLLLLL: ", url);
@@ -713,7 +710,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
                 let currentSiteCodeList = data.siteCodeList ? data.siteCodeList : [];
                 if (!this.isFromPreview && !this.isFromInitiate) {
                     this.auditIdentificationData.amRecord.siteCodeList = currentSiteCodeList;
-                    this.auditIdentificationData.amRecord.vname = data.SupplierName; //TODO: SupplierName
+                    this.auditIdentificationData.amRecord.vname = data.SupplierName;
                     // Assign back previous site code
                     this.auditIdentificationData.amRecord.siteCode = siteCode;
                 } else {
@@ -3039,5 +3036,9 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
     clickWarningNo() {
         hideModal('#warningMessYesNoAmIdent');
         // this.doFocus();
+    }
+
+    viewInfoDrillDownForCellTemplate(value: any, caption: string, type: InfoDrillDownType) {
+        this.viewInfoDrilldown(value, caption, type);
     }
 }

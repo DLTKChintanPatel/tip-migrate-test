@@ -10,6 +10,8 @@ import { AmRecordAndDescriptionDTO } from "../../common/dataservice/dto/amRecord
 import { AmType } from "../../common/dataservice/domain/amType.model";
 import { BaseInterface } from "../../common/dataservice/domain/baseInterface.model";
 import { CriteriaDetailsResponseDTO } from "../../common/dataservice/dto/criteriaDetailsResponseDTO.model";
+import { LazyLoadedChildHelper } from "../../sharedTools/LazyLoadedChildHelper";
+import { TipInfoDrilldownComponent } from "../common/tipInfoDrilldown/tipInfoDrilldown.component";
 
 export type AuditProcessDomainEventType = "AM_RECORD_SAVE" | "AM_RELOAD" | "AM_RECORD_CHANGED" 
     | "AM_INITIATE" | "AM_PREVIEW" | "AM_REASSIGN" | "AM_GENERATE_CA" | "AM_OFFLINE_AUDIT" 
@@ -72,6 +74,7 @@ export class AuditProcessDomain extends EventQueueService<AuditProcessDomainEven
     qfQuery: QueryBuilderQueryType;
     ignoreUrl: boolean;
     previewCritDataList: CriteriaDetailsResponseDTO[];
+    infoDrillDown = new LazyLoadedChildHelper<TipInfoDrilldownComponent>();
     
     constructor() {
         super();
@@ -187,7 +190,7 @@ export class AuditProcessDomain extends EventQueueService<AuditProcessDomainEven
         return AP.get(this);
     }
 
-    setAmType(type) {
+    setAmType(type: AmType) {
         this.amType = type;
     }
 
