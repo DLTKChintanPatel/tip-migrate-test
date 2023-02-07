@@ -298,10 +298,14 @@ class GtProcessToolCriteriaController extends GtProcessController {
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
-            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
-                let currentRow = this.gtToolCriteriaGridData.indexOf( e.data );
-                e.component.selectRowsByIndexes( currentRow );
-            }
+            // if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+            //     let currentRow = this.gtToolCriteriaGridData.indexOf( e.data );
+            //     e.component.selectRowsByIndexes( currentRow );
+            // }
+        };
+        gridConfig.onCellClick = ( e ) => {
+            $log.info( 'onCellClick', e );
+            e.component.selectRowsByIndexes( e.rowIndex );
         };
         let superCustomizeColumns = gridConfig.customizeColumns;
         gridConfig.customizeColumns = ( columns, refreshColumnOnly ) => {
@@ -413,29 +417,8 @@ class GtProcessToolCriteriaController extends GtProcessController {
                             e.row.data.isEdited = true;
                             self.setHasChanged();
                             e.setValue(measureValue);
-                            e.component.saveEditData().done(() => {
-                                let index = e.component.getRowIndexByKey(e.row.key);
-                                self.onMeasurementChange(e.row.key, measureValue);
-                                if (args.event.keyCode == 38) {
-                                    e.component.cancelEditData();
-                                    index--;
-                                } else if (args.event.keyCode == 40 || args.event.keyCode == 13) {
-                                    e.component.cancelEditData();
-                                    index++;
-                                }
-                                if (index >= 0 && index < e.component.totalCount()) {
-                                    this.timeout(() => {
-                                        e.component.beginUpdate();
-                                        e.component.selectRowsByIndexes([ index ]);
-                                        $log.info('Cell Component', e.component.getCellElement(index, e.dataField));
-                                        e.component.focus(e.component.getCellElement(index, e.dataField));
-                                        e.component.editCell(index, e.dataField);
-                                        e.component.endUpdate();
-                                    }, 0);
-                                }
-                            });
-                            args.event.preventDefault();
-                            args.event.stopPropagation();
+                            self.onMeasurementChange(e.row.key, measureValue);
+                            self.handleKeys(e, args);
                         }
                     };
                 } else if (e.dataField === 'actionCode') {
@@ -548,9 +531,21 @@ class GtProcessToolCriteriaController extends GtProcessController {
         if (isNaN(rowData.measure)) {
             rowData.measure = null;
         }
-        if ((rowData.specMin || rowData.specMin === 0) && (rowData.specMax || rowData.specMax === 0)) {
-            if (rowData.measure || rowData.measure === 0) {
+        if (rowData.measure || rowData.measure === 0) {
+            if ((rowData.specMin || rowData.specMin === 0) && (rowData.specMax || rowData.specMax === 0))  {
                 if ((rowData.measure >= rowData.specMin) && (rowData.measure <= rowData.specMax)) {
+                    rowData.passFail = 'P';
+                } else {
+                    rowData.passFail = 'F';
+                }
+            } else if ((rowData.specMin || rowData.specMin === 0) && !rowData.specMax) {
+                if ((rowData.measure >= rowData.specMin)) {
+                    rowData.passFail = 'P';
+                } else {
+                    rowData.passFail = 'F';
+                }
+            } else if ((rowData.specMax || rowData.specMax === 0) && !rowData.specMin) {
+                if ((rowData.measure <= rowData.specMax)) {
                     rowData.passFail = 'P';
                 } else {
                     rowData.passFail = 'F';
@@ -619,6 +614,35 @@ class GtProcessToolCriteriaController extends GtProcessController {
         this.setupAttachBars( this.resultRemarksAttachSettings );
         this.setupAttachBars( this.instructionEditAttachSettings );
         this.domain.allAttachmentBarSettings = [ this.resultRemarksAttachSettings ];
+    }
+
+    handleKeys(e, args) {
+        let selKey = e.component.getSelectedRowKeys();
+        e.component.saveEditData().done(() => {
+            if (selKey.length) {
+                var currentKey = selKey[0];
+                var index = e.component.getRowIndexByKey(currentKey);
+                if (args.event.keyCode == 38) {
+                    e.component.cancelEditData();
+                    index--;
+                } else if (args.event.keyCode == 40 || args.event.keyCode == 13) {
+                    e.component.cancelEditData();
+                    index++;
+                }
+                if (index >= 0 && index < e.component.totalCount()) {
+                    this.timeout(() => {
+                        e.component.beginUpdate();
+                        e.component.selectRowsByIndexes([ index ]);
+                        $log.info('Cell Component', e.component.getCellElement(index, e.dataField));
+                        e.component.focus(e.component.getCellElement(index, e.dataField));
+                        e.component.editCell(index, e.dataField);
+                        e.component.endUpdate();
+                    }, 300);
+                }
+            }
+        });
+        args.event.preventDefault();
+        args.event.stopPropagation();
     }
 
     checkPassFail() {
@@ -922,7 +946,7 @@ class GtProcessToolCriteriaController extends GtProcessController {
     }
 
     saveCritRows ( ) {
-        saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+        return saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
             let saveToolCriteriaRowRequestDTO = {
                 "assetNumber":  this.domain.gtSelectRow.toolNum,
                 "businessUnit": this.domain.gtSelectRow.businessUnit,

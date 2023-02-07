@@ -138,22 +138,36 @@ class GtProcessToolCriteriaService {
                 "dataType":     'string',
                 "cellTemplate": function (container, options) {
                     if (options.data.measure != null && options.data.minimumDecimalPrecision != null) {
-                        container[0].innerText = Number(options.data.measure).toFixed(options.data.minimumDecimalPrecision);
+                        container.append(`${Number(options.data.measure).toFixed(options.data.minimumDecimalPrecision)} `);
+                    } else if (options.data.measure) {
+                        container.append(`${options.data.measure}`);
                     } else {
-                        container[0].innerText = options.data.measure;
+                        container.append(`${""} `);
                     }
                     if (options.data.measurementType == "A") {
                         container.addClass('readonly');
                     } else {
-                        if ((options.data.specMin || options.data.specMin === 0) && (options.data.specMax || options.data.specMax === 0)) {
-                            if (options.data.measure || options.data.measure === 0) {
+                        if (options.data.measure || options.data.measure === 0) {
+                            if ((options.data.specMin || options.data.specMin === 0) && (options.data.specMax || options.data.specMax === 0)) {
                                 if ((options.data.measure >= options.data.specMin) && (options.data.measure <= options.data.specMax)) {
+                                      container.addClass('tip-green-background');
+                                } else {
+                                      container.addClass('tip-red-background');
+                                }
+                              } else if ((options.data.specMin || options.data.specMin === 0) && !options.data.specMax) {
+                                if ((options.data.measure >= options.data.specMin)) {
+                                    container.addClass('tip-green-background');
+                                } else {
+                                    container.addClass('tip-red-background');
+                                }
+                            } else if ((options.data.specMax || options.data.specMax === 0) && !options.data.specMin) {
+                                if ((options.data.measure <= options.data.specMax)) {
                                     container.addClass('tip-green-background');
                                 } else {
                                     container.addClass('tip-red-background');
                                 }
                             } else {
-                                container.addClass('tip-yellow-background');
+								container.addClass('tip-yellow-background');
                             }
                         } else {
                             container.addClass('tip-yellow-background');
