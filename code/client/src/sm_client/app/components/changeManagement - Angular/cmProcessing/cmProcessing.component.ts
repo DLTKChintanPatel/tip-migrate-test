@@ -1,4 +1,3 @@
-// LINT_TAG D625FE7FAE7376174D599CA2456AF5B0C6C4A614AE6F45972907D1E63FA7982A
 'use strict';
 import { Component, OnInit, OnDestroy, AfterViewInit, QueryList, ViewChild, ViewChildren } from "@angular/core";
 import $log from 'hlog';
@@ -57,7 +56,6 @@ import { FindFormDmNumberRecordDTO } from "src/sm_client/app/common/dataservice/
 import { GridComponent } from "../../tipBasicComponents/grid/grid.component";
 import { GridHelper } from "../../tipBasicComponents/grid/gridHelper.util";
 import DxDataGrid, { CellPreparedEvent, Column } from 'devextreme/ui/data_grid';
-import { TempEmptyModel } from "src/sm_client/app/common/dataservice/domain/tempEmptyModel.model";
 import { CmTypeHist } from "src/sm_client/app/common/dataservice/domain/cmTypeHist.model";
 import { CmTypeDomain } from "../../changeManagement/cmAdministration/cmModuleSetup/cmType/cmType.domain";
 
@@ -151,9 +149,8 @@ export class CmProcessingComponent extends ChangemanagementCommonController impl
     @ViewChild(TipZoomMemoFormComponent) zoomMemoForm: TipZoomMemoFormComponent;
     @ViewChildren(TipQaUiComponent) elementComponentList: QueryList<TipQaUiComponent>;
     
-    // constructor(public cmProcessingService: CmProcessingService, public cmTypeDomain: CmTypeDomain, domain: ChangeManagementDomain, 
-    constructor(public cmProcessingService: CmProcessingService, domain: ChangeManagementDomain, 
-        changeManagementService: ChangeManagementService, tipSharedService: TipSharedService, notificationService: NotificationService, public cmTypeDomain: CmTypeDomain) {
+    constructor(public cmProcessingService: CmProcessingService, public cmTypeDomain: CmTypeDomain, domain: ChangeManagementDomain,
+        changeManagementService: ChangeManagementService, tipSharedService: TipSharedService, notificationService: NotificationService) {
         super("cmProcessing", domain, tipSharedService, notificationService, changeManagementService);
     }
 
@@ -172,24 +169,10 @@ export class CmProcessingComponent extends ChangemanagementCommonController impl
             this.domain.setCmType(this.cmTypeDomain.currentSelectedRecord);
         }
 
-        this.subscribeToEventQueueService(this.domain, "CM_TYPE_RECORD_CHANGED", (recordSaved) => {
-            this.domain.setCmType(this.cmTypeDomain.currentSelectedRecord);
-            if (recordSaved) {
-                this.saveConfiguration();
-            } else {
-                this.initializeUILayout();
-            }
-        });
-
         this.subscribeToEventQueueService(this.domain, "CM_RECORD_CHANGED", () => {
             this.clearGridData();
             this.subscribeForRecordLockNotification();
             this.initializeCmProcessingFields();
-        });
-
-        this.subscribeToEventQueueService(this.cmTypeDomain, "CANCEL_CM_TYPE_CHANGES", () => {
-            this.domain.setCmType(this.cmTypeDomain.currentSelectedRecord);
-            this.initializeUILayout();
         });
 
         this.subscribeToEventQueueService(this.domain, "MAKE_SCREEN_VIEW_ONLY", () => {
@@ -356,7 +339,7 @@ export class CmProcessingComponent extends ChangemanagementCommonController impl
     }
 
     setElementState(element: string, readOnlyValue: string, validateValue: string, forceRequired: string): void {
-        let uiElement: TipQaUiElement = this.lookUpUIElementById[element];
+        let uiElement: TipQaUiElement = this.lookUpUIElementById.get(element);
         if (!uiElement) {
             return;
         }
@@ -402,8 +385,8 @@ export class CmProcessingComponent extends ChangemanagementCommonController impl
                 let params: LoadLayoutRequestDTO = {
                     "loginId":      this.userData.loginId,
                     "screenName":   this.name,
-                    "typeCode":     lodash.get(this, "domain.getCmType().type", ""),
-                    "typeRev":      lodash.get(this, "domain.getCmType().typeRev", ""),
+                    "typeCode":     this.domain.getCmType().type,
+                    "typeRev":      this.domain.getCmType().typeRev,
                     "businessUnit": this.userData.businessUnit
                 };
                 return super.loadUILayout(params).then(result => {
@@ -452,8 +435,8 @@ export class CmProcessingComponent extends ChangemanagementCommonController impl
         let params: SaveLayoutRequestDTO = {
             "loginId":      this.userData.loginId,
             "screenName":   this.name,
-            "typeCode":     lodash.get(this, "domain.getCmType().type", ""),
-            "typeRev":      lodash.get(this, "domain.getCmType().typeRev", ""),
+            "typeCode":     this.domain.getCmType().type,
+            "typeRev":      this.domain.getCmType().typeRev,
             "businessUnit": this.userData.businessUnit,
             "layoutObject": uiLayoutString
         };
@@ -1561,8 +1544,8 @@ export class CmProcessingComponent extends ChangemanagementCommonController impl
         let elementIdList: number[] = [];
         if (this.lookUpUIElementById) {
             for (let key in this.lookUpUIElementById) {
-                if (this.lookUpUIElementById[key] && this.lookUpUIElementById[key].isCustomElement) {
-                    elementIdList.push(this.lookUpUIElementById[key].elementId);
+                if (this.lookUpUIElementById.get(key) && this.lookUpUIElementById.get(key).isCustomElement) {
+                    elementIdList.push(this.lookUpUIElementById.get(key).elementId as number);
                 }
             }
         }
@@ -1728,7 +1711,7 @@ export class CmProcessingComponent extends ChangemanagementCommonController impl
         let elementIds: number[] = this.getElementIdList();
         for (let i = 0; i < this.cmProcessingGridData.length; i++) {
             elementIds.forEach(key => {
-                switch (this.lookUpUIElementById[key].elementType) {
+                switch (this.lookUpUIElementById.get(key).elementType) {
                     case 'input':
                     case 'checkbox':
                     case 'dropdown':
@@ -1754,14 +1737,14 @@ export class CmProcessingComponent extends ChangemanagementCommonController impl
 
         let elementIdList: number[] = this.getElementIdList();
         elementIdList.forEach(key => {
-            let columnObj: TipGridColumn = {};
-            switch (this.lookUpUIElementById[key].elementType) {
+            let columnObj = {};
+            switch (this.lookUpUIElementById.get(key).elementType) {
                 case 'input':
                     columnObj = {
                         "alignment":    'center',
                         "minWidth":     120,
-                        "dataField":    this.lookUpUIElementById[key].elementId.toString(),
-                        "caption":      this.lookUpUIElementById[key].label,
+                        "dataField":    this.lookUpUIElementById.get(key).elementId.toString(),
+                        "caption":      this.lookUpUIElementById.get(key).label,
                         "allowEditing": this.canEditCmProcessingGrid(),
                         "visible":      true
                     };
@@ -1771,8 +1754,8 @@ export class CmProcessingComponent extends ChangemanagementCommonController impl
                         "alignment":    'center',
                         "minWidth":     120,
                         "dataType":     'number',
-                        "dataField":    this.lookUpUIElementById[key].elementId.toString(),
-                        "caption":      this.lookUpUIElementById[key].label,
+                        "dataField":    this.lookUpUIElementById.get(key).elementId.toString(),
+                        "caption":      this.lookUpUIElementById.get(key).label,
                         "allowEditing": this.canEditCmProcessingGrid(),
                         "visible":      true
                     };
@@ -1782,8 +1765,8 @@ export class CmProcessingComponent extends ChangemanagementCommonController impl
                         "alignment":    'center',
                         "minWidth":     120,
                         "dataType":     'date',
-                        "dataField":    this.lookUpUIElementById[key].elementId.toString(),
-                        "caption":      this.lookUpUIElementById[key].label,
+                        "dataField":    this.lookUpUIElementById.get(key).elementId.toString(),
+                        "caption":      this.lookUpUIElementById.get(key).label,
                         "allowEditing": this.canEditCmProcessingGrid(),
                         "visible":      true
                     };
@@ -1792,12 +1775,12 @@ export class CmProcessingComponent extends ChangemanagementCommonController impl
                     columnObj = {
                         "alignment":    'center',
                         "minWidth":     120,
-                        "dataField":    this.lookUpUIElementById[key].elementId.toString(),
-                        "caption":      this.lookUpUIElementById[key].label,
+                        "dataField":    this.lookUpUIElementById.get(key).elementId.toString(),
+                        "caption":      this.lookUpUIElementById.get(key).label,
                         "allowEditing": this.canEditCmProcessingGrid(),
                         "visible":      true,
                         "lookup":       {
-                            "dataSource": this.lookUpUIElementById[key].dropdownselection
+                            "dataSource": this.lookUpUIElementById.get(key).dropdownselection
                         }
                     };
                     break;
@@ -1806,8 +1789,8 @@ export class CmProcessingComponent extends ChangemanagementCommonController impl
                         "alignment":          'center',
                         "minWidth":           120,
                         "dataType":           'boolean',
-                        "dataField":          this.lookUpUIElementById[key].elementId.toString(),
-                        "caption":            this.lookUpUIElementById[key].label,
+                        "dataField":          this.lookUpUIElementById.get(key).elementId.toString(),
+                        "caption":            this.lookUpUIElementById.get(key).label,
                         "allowEditing":       this.canEditCmProcessingGrid(),
                         "visible":            true,
                         "calculateCellValue": (data) => {
@@ -1820,14 +1803,14 @@ export class CmProcessingComponent extends ChangemanagementCommonController impl
                     break;
             }
             let editorOptions: any = {};
-            if (!isNullOrUndefined(this.lookUpUIElementById[key].maxlength)) {
-                editorOptions.maxLength = this.lookUpUIElementById[key].maxlength;
+            if (!isNullOrUndefined(this.lookUpUIElementById.get(key).maxlength)) {
+                editorOptions.maxLength = this.lookUpUIElementById.get(key).maxlength;
             }
-            if (!isNullOrUndefined(this.lookUpUIElementById[key].numMinValue)) {
-                editorOptions.min = Number(this.lookUpUIElementById[key].numMinValue);
+            if (!isNullOrUndefined(this.lookUpUIElementById.get(key).numMinValue)) {
+                editorOptions.min = Number(this.lookUpUIElementById.get(key).numMinValue);
             }
-            if (!isNullOrUndefined(this.lookUpUIElementById[key].numMaxValue)) {
-                editorOptions.max = Number(this.lookUpUIElementById[key].numMaxValue);
+            if (!isNullOrUndefined(this.lookUpUIElementById.get(key).numMaxValue)) {
+                editorOptions.max = Number(this.lookUpUIElementById.get(key).numMaxValue);
             }
             if (columnObj) {
                 if (!this.objectIsEmpty(editorOptions)) {
@@ -1855,7 +1838,7 @@ export class CmProcessingComponent extends ChangemanagementCommonController impl
             if (!record.customElementDataMap[key]) {
                 record.customElementDataMap[key] = {};
             }
-            switch (this.lookUpUIElementById[key].elementType) {
+            switch (this.lookUpUIElementById.get(key).elementType) {
                 case 'input':
                 case 'dropdown':
                     record.customElementDataMap[key].textValue = record[key];
@@ -1874,15 +1857,15 @@ export class CmProcessingComponent extends ChangemanagementCommonController impl
             }
             record.customElementDataMap[key].screenName = this.name;
             record.customElementDataMap[key].businessUnit = this.userData.businessUnit;
-            record.customElementDataMap[key].elementId = this.lookUpUIElementById[key].elementId;
-            record.customElementDataMap[key].guiElementsFk = this.lookUpUIElementById[key].guiElementsPk;
+            record.customElementDataMap[key].elementId = this.lookUpUIElementById.get(key).elementId;
+            record.customElementDataMap[key].guiElementsFk = this.lookUpUIElementById.get(key).guiElementsPk;
         });
         return record;
     }
 
     setRequiredCustomElementFieldLabelForWarning(key: number, value: any): void {
-        if (this.lookUpUIElementById[key] && this.lookUpUIElementById[key].isRequired && isNullOrEmptyZeroAsNotNull(value)) {
-            let message = this.getVariMessage("ENTER_VALUE_FOR_REQUIRED_CUSTOM_DATA_FIELD").replace("%1%", this.lookUpUIElementById[key].label);
+        if (this.lookUpUIElementById.get(key) && this.lookUpUIElementById.get(key).isRequired && isNullOrEmptyZeroAsNotNull(value)) {
+            let message = this.getVariMessage("ENTER_VALUE_FOR_REQUIRED_CUSTOM_DATA_FIELD").replace("%1%", this.lookUpUIElementById.get(key).label);
             if (!this.validationWarningMessage.includes(message)) {
                 this.validationWarningMessage += message + '\n';
             }
@@ -1892,7 +1875,7 @@ export class CmProcessingComponent extends ChangemanagementCommonController impl
     validateGridRequiredCustomFields(record: CmEngChngReqRelDTO): void {
         let elementIds: number[] = this.getElementIdList();
         elementIds.forEach(id => {
-            if (this.lookUpUIElementById[id].elementType != 'checkbox') {
+            if (this.lookUpUIElementById.get(id).elementType != 'checkbox') {
                 this.setRequiredCustomElementFieldLabelForWarning(id, record[id]);
             }
         });

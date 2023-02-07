@@ -124,7 +124,6 @@ export class CmTaskPlanService {
         return columns;
     }
 
-    // getCmTaskPlanGridColumns(lang, self, $scope, $compile ): TipGridColumn[] {
     getCmTaskPlanGridColumns(lang: Map<string, string>): TipGridColumn[] {
         let columns: TipGridColumn[] = [
             {
