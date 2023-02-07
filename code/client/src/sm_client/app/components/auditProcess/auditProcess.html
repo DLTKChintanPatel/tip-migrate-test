@@ -40,7 +40,7 @@
             <button class="btn" attr.title="{{vari[0].DELETE}}" [disabled]="canDeleteAudit()" [hidden]="domain.getQuery().rStatus == 'I'" (click)="deleteWarning()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
             <button class="btn" attr.title="{{vari[0].SAVE}}" [disabled]="!canSaveOrCancelAudits()" [hidden]="domain.getQuery().rStatus == 'I'" (click)="saveChanges()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
             <button class="btn" attr.title="{{vari[0].CANCEL}}" [disabled]="!canCancelAudits()" [hidden]="domain.getQuery().rStatus == 'I'" (mousedown)="cancelChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
-            <button class="btn" attr.title="{{vari[0].AUDIT_TRAIL}}" [disabled]="!sequenceNumber" [hidden]="domain.getQuery().rStatus == 'I' || userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'" (click)="showAuditTrail('AM', sequenceNumber)"><i class="fa fa-history"></i></button>
+            <button class="btn" attr.title="{{vari[0].AUDIT_TRAIL}}" [disabled]="!sequenceNumber" [hidden]="domain.getQuery().rStatus == 'I' || userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'" (click)="showAuditTrail()"><i class="fa fa-history"></i></button>
             <button class="btn btn-primary btn-md" attr.title="{{vari[0].REACTIVATE}}" type="button" name="button" [hidden]="!viewReactivateButton()"  (click)="reactivateAudit()">{{vari[0].REACTIVATE}}</button>
             <button class="btn" attr.title="{{vari[0].DOWNLOAD_REPORT}}" [disabled]="!canPrintOrPreviewReport()" [hidden]="domain.getQuery().rStatus == 'I'" (click)="downloadReport()"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>        
         </div>
@@ -266,3 +266,4 @@
 
 <!-- <tipemailreport lang='vari[0]' pagescope=''></tipemailreport> -->
 <tip-info-drill-down *ngIf="domain.infoDrillDown.componentLoaded" [lang]="vari[0]"></tip-info-drill-down>
+<tip-audit-trail *ngIf="auditTrailComponent.componentLoaded" [vari]="vari"></tip-audit-trail>

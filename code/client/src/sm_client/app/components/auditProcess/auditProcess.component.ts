@@ -14,6 +14,7 @@ import { TipInfoDrilldownComponent } from '../common/tipInfoDrilldown/tipInfoDri
 import { InfoDrillDownType } from '../../common/dataservice/dto/infoDrilldownRequestDTO.model';
 import { GridComponent, gridDoubleClick } from '../tipBasicComponents/grid/grid.component';
 import { RecordLockingRequestDTO } from '../../common/dataservice/dto/recordLockingRequestDTO.model';
+import { TipAuditTrailComponent } from '../tipProcessComponents/tip-audit-trail/tip-audit-trail.component';
 
 @Component({
     selector: 'audit-process',
@@ -31,6 +32,11 @@ export class AuditProcessComponent extends AuditProcessCommonController implemen
     }
 
     @ViewChild(GridComponent) amTypeListGridComponent: GridComponent;
+
+    auditTrailComponent = new LazyLoadedChildHelper<TipAuditTrailComponent>();
+    @ViewChild(TipAuditTrailComponent) set auditTrailComponentInit(element: TipAuditTrailComponent) {
+        this.auditTrailComponent.componentSetter(element);
+    }
     
     constructor(public auditProcessService: AuditProcessService, public domain: AuditProcessDomain, 
             public tipSharedService: TipSharedService) {
@@ -778,7 +784,9 @@ export class AuditProcessComponent extends AuditProcessCommonController implemen
         }
     }
 
-    showAuditTrail(a, b) {
-
+    showAuditTrail() {
+        this.auditTrailComponent.loadComponent().then(element => {
+            element.showAuditTrail('AM', this.sequenceNumber, this.userData.businessUnit)
+        });
     }
 }

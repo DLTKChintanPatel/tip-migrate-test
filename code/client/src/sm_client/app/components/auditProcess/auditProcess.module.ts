@@ -7,6 +7,7 @@ import { AuditProcessComponent } from "./auditProcess.component";
 import { AuditListModule } from "./auditList/auditList.module";
 import { AuditIdentificationModule } from "./auditIdentification/auditIdentification.module";
 import { TipInfoDrilldownModule } from "../common/tipInfoDrilldown/tipInfoDrilldown.module";
+import { TipAuditTrailModule } from "../tipProcessComponents/tip-audit-trail/tip-audit-trail.module";
 
 @NgModule({
     imports: [
@@ -18,6 +19,7 @@ import { TipInfoDrilldownModule } from "../common/tipInfoDrilldown/tipInfoDrilld
         AuditListModule,
         AuditIdentificationModule,
         TipInfoDrilldownModule,
+        TipAuditTrailModule,
     ],
     declarations: [AuditProcessComponent]
 })
