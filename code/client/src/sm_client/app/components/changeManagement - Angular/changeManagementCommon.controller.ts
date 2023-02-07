@@ -20,7 +20,7 @@ import { TipZoomMemoFormComponent } from "../common/tipZoomMemoForm/tipZoomMemoF
 import MessageDialogBoxService from "../messageDialogBox/messageDialogBox.service";
 import { TipQaUiElement, TipQaUiEvent } from "../tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
 import { ChangeManagementService } from "./changeManagement.svc";
-import { copyProperties, isNullOrEmpty } from "../../utils/objectUtils";
+import { copyProperties, isNullOrEmpty, objectIsEmpty } from "../../utils/objectUtils";
 import { ChangeManagementResponseDTO } from "../../common/dataservice/dto/changeManagementResponseDTO.model";
 import { ChangeManagementRequestDTO } from "../../common/dataservice/dto/changeManagementRequestDTO.model";
 import { GenericCustomDataGetRequestDTO } from "../../common/dataservice/dto/genericCustomDataGetRequestDTO.model";
@@ -38,6 +38,7 @@ import { TipAttachmentBarComponent } from "../tipBasicComponents/tip-attachment-
 import { CmProcessStatusRequestDTO } from "../../common/dataservice/dto/cmProcessStatusRequestDTO.model";
 import { ReassigneeFindFormComponent } from "../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component";
 import { LinkedCaCreationParams, TipLinkedCaCreationPromptComponent } from "../tipProcessComponents/tip-linked-ca-creation-prompt/tip-linked-ca-creation-prompt.component";
+import { CustomElementDataDTO } from "../../common/dataservice/dto/customElementDataDTO.model";
 
 type CmValidationError = {
     [key: string]: string
@@ -107,7 +108,7 @@ export class ChangemanagementCommonController extends BaseComponentController {
     }
 
     navigateToIdentification (stateParams = {}, alternateBroadcastMessage : CmDomainEvents = null) {
-        if (this.objectIsEmpty(stateParams) && this.rootScope.currentState.includes('app.changemanagement.cmidentification')) {
+        if (objectIsEmpty(stateParams) && this.rootScope.currentState.includes('app.changemanagement.cmidentification')) {
             if (alternateBroadcastMessage) {
                 this.domain.dispatchEvent( alternateBroadcastMessage );
             }
@@ -206,7 +207,7 @@ export class ChangemanagementCommonController extends BaseComponentController {
     }
 
     getCmAuxiliaryData (force) {
-        if (force || this.objectIsEmpty(this.domain.cmPwadmin)) {
+        if (force || objectIsEmpty(this.domain.cmPwadmin)) {
             let params : BaseRequestDTO = {
                 "businessUnit": this.userData.businessUnit
             };
@@ -337,7 +338,7 @@ export class ChangemanagementCommonController extends BaseComponentController {
 
     updateCustomElementsValidations() {
         if (this.lookUpUIElementById) {
-            for (var value of this.lookUpUIElementById.values()) {
+            for (let value of this.lookUpUIElementById.values()) {
                 if (value.isCustomElement) {
                     if (value.isRequired != value.forceRequired) {
                         value.isRequired = value.forceRequired;
@@ -468,7 +469,7 @@ export class ChangemanagementCommonController extends BaseComponentController {
     loadCustomElementsData(cmRecord) {
         let elementIdList: number[] = [];
         if (this.lookUpUIElementById) {
-            for (var value of this.lookUpUIElementById.values()) {
+            for (let value of this.lookUpUIElementById.values()) {
                 if (value && value.isCustomElement) {
                     elementIdList.push(value.elementId as number);
                 }
@@ -581,8 +582,8 @@ export class ChangemanagementCommonController extends BaseComponentController {
     }
 
     /**Creat custom element data dto for save request*/
-    createCustomElementDataDto() {
-        let customElementDataDTO: CustomElementDTO[] = [];
+    createCustomElementDataDto(): CustomElementDataDTO[] {
+        let customElementDataDTO: CustomElementDataDTO[] = [];
         if (this.customElementData) {
             for (let key in this.customElementData) {
                 if (key.includes('ev2') && !this.customElementData[key.replace('ev2', '')]) {
@@ -596,9 +597,9 @@ export class ChangemanagementCommonController extends BaseComponentController {
             }
             for (let key in this.customElementData) {
                 if (!key.includes('ev2') && !key.includes('ev3')) {
-                    let data: any = {};
-                    const element = this.lookUpUIElementById.get(key)
-                    data.elementId = key;
+                    let data: CustomElementDataDTO = {};
+                    data.elementId =  parseInt(key);
+                    const element = this.lookUpUIElementById.get(data.elementId);
                     data.guiElementsFk = element.guiElementsPk;
                     switch (element.elementType) {
                         case 'input':
@@ -682,7 +683,7 @@ export class ChangemanagementCommonController extends BaseComponentController {
 
     updateSelectedListRow(cmListRow) {
         let selectedListRow = this.domain.getSelectedListRow();
-        if (this.objectIsEmpty(selectedListRow)) {
+        if (objectIsEmpty(selectedListRow)) {
             selectedListRow = {};
         }
         lodash.merge(selectedListRow, cmListRow);
@@ -723,10 +724,10 @@ export class ChangemanagementCommonController extends BaseComponentController {
 
     saveDataCompleted(cmData, cmListRow, insertNewRecord, unlock = true) {
         this.resetEditFlags();
-        if (!this.objectIsEmpty(cmData)) {
+        if (!objectIsEmpty(cmData)) {
             this.setCmDataInScreen(cmData);
         }
-        if (!this.objectIsEmpty(cmListRow)) {
+        if (!objectIsEmpty(cmListRow)) {
             if (insertNewRecord) {
                 this.insertRecordIntoGrid(cmListRow);
             }
@@ -930,7 +931,7 @@ export class ChangemanagementCommonController extends BaseComponentController {
     setRecordLockedByOther(recordLockStatus: RecordLockStatusDTO): void {
         this.domain.lockedSnInCurrentSession = 0;
         this.domain.currentRecordLockedByOther = true;
-        if (!this.objectIsEmpty(recordLockStatus)) {
+        if (!objectIsEmpty(recordLockStatus)) {
             this.domain.recordLockStatusMessage = generateRecordLockInfoMessage(this.vari, recordLockStatus);
         }
         this.makeScreenViewOnly();
@@ -960,7 +961,7 @@ export class ChangemanagementCommonController extends BaseComponentController {
     }
 
     isScreenReadOnly(): boolean {
-        return !this.doesUserHasEditMenuAccessOnScreen() || this.objectIsEmpty(this.domain.cmData) || this.domain.isCmRecordViewOnly();
+        return !this.doesUserHasEditMenuAccessOnScreen() || objectIsEmpty(this.domain.cmData) || this.domain.isCmRecordViewOnly();
     }
 
     unsubscribeCmRecord(): void {

@@ -14,7 +14,7 @@ import { ChangeManagementDomain, ExtendedCmRecord } from "../changeManagement.do
 import { ChangeManagementService } from "../changeManagement.svc";
 import { ChangemanagementCommonController } from "../changeManagementCommon.controller";
 import { CmProcessingService } from "./cmProcessing.svc";
-import { isNullOrEmpty, isNullOrEmptyString, isNullOrEmptyZeroAsNotNull, isNullOrUndefined } from "src/sm_client/app/utils/objectUtils";
+import { isNullOrEmpty, isNullOrEmptyString, isNullOrEmptyZeroAsNotNull, isNullOrUndefined, objectIsEmpty } from "src/sm_client/app/utils/objectUtils";
 import { dateToFrmtDateDetailedWithoutAmPm } from "src/sm_client/app/utils/dateUtils";
 import { TipAttachmentBarComponent, TipAttachmentBarSaveAttachmentGrpEvent, TipAttachmentSettings } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import { LoadLayoutRequestDTO } from "../../../common/dataservice/dto/loadLayoutRequestDTO.model";
@@ -380,7 +380,7 @@ export class CmProcessingComponent extends ChangemanagementCommonController impl
 
     loadUILayout(): Promise<LoadLayoutResponseDTO> {
         this.defaultUiFields();
-        if (!this.objectIsEmpty(this.domain.getCmType()) && this.domain.getCmType().typeRev) {
+        if (!objectIsEmpty(this.domain.getCmType()) && this.domain.getCmType().typeRev) {
             return this.loadCustomElements().then(() => {
                 let params: LoadLayoutRequestDTO = {
                     "loginId":      this.userData.loginId,
@@ -1813,7 +1813,7 @@ export class CmProcessingComponent extends ChangemanagementCommonController impl
                 editorOptions.max = Number(this.lookUpUIElementById.get(key).numMaxValue);
             }
             if (columnObj) {
-                if (!this.objectIsEmpty(editorOptions)) {
+                if (!objectIsEmpty(editorOptions)) {
                     columnObj = {
                         ...columnObj,
                         "editorOptions": editorOptions

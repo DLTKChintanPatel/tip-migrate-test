@@ -12,7 +12,7 @@ import { ChangemanagementCommonController } from "./changeManagementCommon.contr
 import $log from 'hlog';
 import { GridHelper } from "../tipBasicComponents/grid/gridHelper.util";
 import { CmRecord } from "../../common/dataservice/domain/cmRecord.model";
-import { isNullOrEmpty } from "../../utils/objectUtils";
+import { isNullOrEmpty, objectIsEmpty } from "../../utils/objectUtils";
 import { DmDocumentFindFormComponent } from "../common/findFormAngular/dmDocumentFindForm/dmDocumentFindForm.component";
 import { LazyLoadedChildHelper } from "../../sharedTools/LazyLoadedChildHelper";
 import { MfgPlanFindFormComponent } from "../common/findFormAngular/mfgPlanFindForm/mfgPlanFindForm.component";
@@ -483,7 +483,7 @@ export class ChangeManagementComponent extends ChangemanagementCommonController 
         TipAttachmentBarComponent.cancelAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
             this.domain.setIsCmCreating(false);
             this.domain.setIsCmUpdating(false);
-            if (!this.objectIsEmpty(this.domain.originalCurrentSelectedRow)) {
+            if (!objectIsEmpty(this.domain.originalCurrentSelectedRow)) {
                 this.setCurrentRecord(this.domain.originalCurrentSelectedRow);
             } else {
                 this.setCmDataInScreen(this.getEmptyCmData());
@@ -509,7 +509,7 @@ export class ChangeManagementComponent extends ChangemanagementCommonController 
 
     setCmTypeToCmProcessReportType(): void {
         this.getCmReportTypeByBU().then(()=> {
-            if (this.objectIsEmpty(this.cmTypeToCmProcessReportList)) {
+            if (objectIsEmpty(this.cmTypeToCmProcessReportList)) {
                 let params: BaseRequestDTO = {
                     "businessUnit": this.userData.businessUnit
                 };
@@ -722,7 +722,7 @@ export class ChangeManagementComponent extends ChangemanagementCommonController 
                     this.linkedCaCreationPrompt.loadComponent().then(element => {
                         element.openLinkedCaCreationPrompt(params)
                     });
-            } else if (this.objectIsEmpty(data) || (data.isLocked && data.lockedBy != this.userData.loginId)) {
+            } else if (objectIsEmpty(data) || (data.isLocked && data.lockedBy != this.userData.loginId)) {
                 this.showMessageBox("UNABLE_TO_GET_LOCK", this.enums.MESSAGE_DIALOG_BOX.OK);
             }
         });

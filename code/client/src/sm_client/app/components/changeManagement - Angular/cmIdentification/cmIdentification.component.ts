@@ -12,7 +12,7 @@ import { ChangeManagementService } from "../changeManagement.svc";
 import { CmIdentificationService } from "./cmIdentification.svc";
 import $log from 'hlog';
 import { CmCreateOrUpdateRequestDTO } from "src/sm_client/app/common/dataservice/dto/cmCreateOrUpdateRequestDTO.model";
-import { isNullOrEmpty } from "src/sm_client/app/utils/objectUtils";
+import { isNullOrEmpty, objectIsEmpty } from "src/sm_client/app/utils/objectUtils";
 import { SupplierNameRequestDTO } from "src/sm_client/app/common/dataservice/dto/supplierNameRequestDTO.model";
 import { frmtDateToDate } from "src/sm_client/app/utils/dateUtils";
 import { CmRecord } from "src/sm_client/app/common/dataservice/domain/cmRecord.model";
@@ -371,7 +371,7 @@ export class CmIdentificationComponent extends ChangemanagementCommonController 
 
     loadUILayoutIdentification() {
         this.defaultUiFields();
-        if (!this.objectIsEmpty(this.domain.getCmType()) && this.domain.getCmType().typeRev) {
+        if (!objectIsEmpty(this.domain.getCmType()) && this.domain.getCmType().typeRev) {
             return this.loadCustomElements().then(() => {
                 let params = {
                     "loginId":      this.userData.loginId,

@@ -14,7 +14,7 @@ import { ChangeManagementDomain, ExtendedCmRecord } from "../changeManagement.do
 import { ChangeManagementService } from "../changeManagement.svc";
 import { ChangemanagementCommonController } from "../changeManagementCommon.controller";
 import { CmClosureService } from "./cmClosure.svs";
-import { isNullOrEmpty } from "src/sm_client/app/utils/objectUtils";
+import { isNullOrEmpty, objectIsEmpty } from "src/sm_client/app/utils/objectUtils";
 import { InfoDrilldownRequestDTO } from "src/sm_client/app/common/dataservice/dto/infoDrilldownRequestDTO.model";
 import { TipInfoDrilldownComponent } from "../../common/tipInfoDrilldown/tipInfoDrilldown.component";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
@@ -250,7 +250,7 @@ export class CmClosureComponent extends ChangemanagementCommonController impleme
     loadUILayout(): Promise<LoadLayoutResponseDTO> {
         this.initAttachmentBars();
         this.defaultUiFields();
-        if (!this.objectIsEmpty(this.domain.getCmType()) && this.domain.getCmType().typeRev) {
+        if (!objectIsEmpty(this.domain.getCmType()) && this.domain.getCmType().typeRev) {
             return this.loadCustomElements().then(() => {
                 let params = {
                     "loginId":      this.userData.loginId,

@@ -22,7 +22,7 @@ import { CmApprovalsListSaveRequestDTO } from 'src/sm_client/app/common/dataserv
 import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
 import { ValidateApprovedGrpRequestDTO } from 'src/sm_client/app/common/dataservice/dto/validateApprovedGrpRequestDTO.model';
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
-import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { isNullOrEmpty, objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { GridHelper } from '../../tipBasicComponents/grid/gridHelper.util';
 import { generateRecordLockInfoMessage } from 'src/sm_client/app/utils/recordLockUtils';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
@@ -122,7 +122,7 @@ export class CmApprovalsComponent extends ChangemanagementCommonController imple
 
             // check datatype of data
             this.checkRecordLockStatus(this.cmRecord.cmsn, false).then(data => {
-                if (!this.objectIsEmpty(data)) {
+                if (!objectIsEmpty(data)) {
                     if (data.message) {
                         this.showMessageBox(data.message, MESSAGE_DIALOG_BOX.OK).then(() => {
                             this.unlockCm(this.cmRecord.cmsn);
