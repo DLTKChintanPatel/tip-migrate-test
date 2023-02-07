@@ -1672,6 +1672,17 @@ import {CustomerMasterDeletePartNumberRelRequestDTO} from "./dto/customerMasterD
 import {CustomerMasterSavePartNumberRelRequestDTO} from "./dto/customerMasterSavePartNumberRelRequestDTO.model";
 import {SupplierPerformanceRequestDTO} from "./dto/supplierPerformanceRequestDTO.model";
 import {SupplierPerformanceResponseDTO} from "./dto/supplierPerformanceResponseDTO.model";
+import { RiSpecCritListResponseDTO } from './dto/riSpecCritListResponseDTO.model';
+import { RiSpecCritQueryRequestDTO } from './dto/riSpecCritQueryRequestDTO.model';
+import { SaveDeleteRiSpecCritRequestDTO } from './dto/saveDeleteRiSpecCritRequestDTO.model';
+import { RiCriteriaReqToolListRequestDTO } from './dto/riCriteriaReqToolListRequestDTO.model';
+import { RiCriteriaReqToolListResponseDTO } from './dto/riCriteriaReqToolListResponseDTO.model';
+import { RiSpecCriteriaRequestDTO } from './dto/riSpecCriteriaRequestDTO.model';
+import { ValidateRiSpecCritRequestDTO } from './dto/validateRiSpecCritRequestDTO.model';
+import { SaveMultipleRiSpecCritRequestDTO } from './dto/saveMultipleRiSpecCritRequestDTO.model';
+import { UploadRiCriteriaResponseDTO } from './dto/uploadRiCriteriaResponseDTO.model';
+import { RiCriteriaUsageListRequestDTO } from './dto/riCriteriaUsageListRequestDTO.model';
+import { RiCriteriaUsageListResponseDTO } from './dto/riCriteriaUsageListResponseDTO.model';
 
 
 const HTTP = new WeakMap();
@@ -7058,6 +7069,38 @@ getExportLicenseAuditTrailData(params: ExportLicenseGetRequestDTO) {
 
     getProcessMonthlyResultsData(params: SupplierPerformanceRequestDTO) {
         return this.doPut<SupplierPerformanceResponseDTO>("SupplierPerformance/calculateSupplierRating", params);
+    }
+
+    riSpecificCriteriaQuery(params: RiSpecCritQueryRequestDTO) {
+        return this.doPut<RiSpecCritListResponseDTO>('ri/specificCriteriaQuery', params);
+    }
+
+    saveRiCriteriaRecord(params: SaveDeleteRiSpecCritRequestDTO) {
+        return this.doPut<SaveDeleteRiSpecCritRequestDTO>('ri/saveDeleteRiSpecificCriteria', params);
+    }
+
+    getRiCriteriaReqToolList(params: RiCriteriaReqToolListRequestDTO) {
+        return this.doPut<RiCriteriaReqToolListResponseDTO>("ri/getRiCriteriaReqToolList", params);
+    }
+
+    getRiSpecCriteriaList(params: RiSpecCriteriaRequestDTO) {
+        return this.doPut<RiSpecCriteriaListResponseDTO>("ri/getRiSpecCriteriaList", params);
+    }
+
+    validateRiSpecCritList(params: ValidateRiSpecCritRequestDTO) {
+        return this.doPut<ValidateRiSpecCritRequestDTO>('ri/validateRiSpecCritList', params);
+    }
+
+    createMultipleRiCriteriaFromCopyWiz(params: SaveMultipleRiSpecCritRequestDTO) {
+        return this.doPut<SaveMultipleRiSpecCritRequestDTO>('ri/createMultipleRiCriteriaFromCopyWiz', params);
+    }
+
+    uploadRiCriteria(params: QIFUploadDTO) {
+        return this.doPut<UploadRiCriteriaResponseDTO>("ri/uploadRiCriteria", params);
+    }
+
+    getRiCriteriaUsageList(params: RiCriteriaUsageListRequestDTO) {
+        return this.doPut<RiCriteriaUsageListResponseDTO>('ri/getRiSpecUsage', params);
     }
 
 }
