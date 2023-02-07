@@ -1,80 +1,99 @@
+<!-- --ignore-html-conversion -->
 <div class=" white-bk" style="padding:20px">
     <div class="row">
         <div class="row">
             <div class="col-md-6 col-sm-12">
                 <div class="equal-margin has-feedback">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].CUSTOMER}}">{{vm.vari[0].CUSTOMER}}</label><span class="required">*</span>
-                    <input type="text" maxlength="30" class="form-control" capitalize="true" ng-disabled="vm.screenViewOnly || vm.generalDataObj.GCustomerPk != 0" ng-change="vm.dataModified()"
-                    ng-model="vm.generalDataObj.customerNumber" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].CUSTOMER, 'Customer', '397596a37d6ad6c1f2cec8beb4dfbcf75bd056c346495bfceef73bf72e5663dc:0')" >
-                    <span ng-click="vm.openCustomerFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback" ng-if="!vm.screenViewOnly" ng-hide="vm.screenViewOnly || vm.generalDataObj.GCustomerPk != 0"><i class="fa fa-ellipsis-v"></i></span>
+                    <label class="wrap-lablel">{{vari[0].CUSTOMER}}</label><span
+                        class="required">*</span>
+                    <input type="text" maxlength="30" class="form-control" capitalize="true"
+                           [disabled]="currentScreenViewOnly || generalDataObj.gcustomerPk != 0"
+                           (ngModelChange)="dataModified()"
+                           [(ngModel)]="generalDataObj.customerNumber" name="none" autocomplete="off"
+                           (focus)="helpModalListener(vari[0].CUSTOMER, 'Customer', '397596a37d6ad6c1f2cec8beb4dfbcf75bd056c346495bfceef73bf72e5663dc:0')">
+                    <span (click)="openCustomerFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
+                          class="form-control-feedback" *ngIf="!currentScreenViewOnly || generalDataObj.gcustomerPk == 0">
+                            <i class="fa fa-ellipsis-v"></i>
+                    </span>
                 </div>
             </div>
         </div>
         <div class="row">
             <div class="col-md-6 col-sm-12">
                 <div class="equal-margin">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].CUSTOMER_NAME}}">{{vm.vari[0].CUSTOMER_NAME}}</label>
+                    <label class="wrap-lablel">{{vari[0].CUSTOMER_NAME}}</label>
                     <span class="required">*</span>
-                    <input type="text" maxlength="80" class="form-control" ng-disabled="vm.screenViewOnly" ng-change="vm.dataModified()" ng-model="vm.generalDataObj.customerName"
-                    name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].CUSTOMER_NAME, 'Customer_Name', '397596a37d6ad6c1f2cec8beb4dfbcf75bd056c346495bfceef73bf72e5663dc:1')" >
+                    <input type="text" maxlength="80" class="form-control" [disabled]="currentScreenViewOnly" name="none"
+                           (ngModelChange)="dataModified()" [(ngModel)]="generalDataObj.customerName" autocomplete="off"
+                           (focus)="helpModalListener(vari[0].CUSTOMER_NAME, 'Customer_Name', '397596a37d6ad6c1f2cec8beb4dfbcf75bd056c346495bfceef73bf72e5663dc:1')">
                 </div>
             </div>
         </div>
         <div class="row">
             <div class="col-md-4 col-sm-12">
                 <div class="equal-margin">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ENTERPRISE_IDENTIFIER}}">{{vm.vari[0].ENTERPRISE_IDENTIFIER}}</label>
-                    <input type="text" maxlength="10" class="form-control uppercase" ng-disabled="vm.screenViewOnly" ng-change="vm.dataModified()"
-                    ng-model="vm.generalDataObj.enterpriseIdentifier" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].ENTERPRISE_IDENTIFIER, 'Enterprise_Identifier', '397596a37d6ad6c1f2cec8beb4dfbcf75bd056c346495bfceef73bf72e5663dc:2')" >
+                    <label class="wrap-lablel">{{vari[0].ENTERPRISE_IDENTIFIER}}</label>
+                    <input type="text" maxlength="10" class="form-control uppercase" [disabled]="currentScreenViewOnly"
+                           (ngModelChange)="dataModified()" [(ngModel)]="generalDataObj.enterpriseIdentifier" name="none" autocomplete="off"
+                           (focus)="helpModalListener(vari[0].ENTERPRISE_IDENTIFIER, 'Enterprise_Identifier', '397596a37d6ad6c1f2cec8beb4dfbcf75bd056c346495bfceef73bf72e5663dc:2')">
                 </div>
             </div>
         </div>
         <div class="row">
             <div class="col-md-2 col-sm-12">
                 <div class="equal-margin">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].HOST_CUSTOMER_ID}}">{{vm.vari[0].HOST_CUSTOMER_ID}}</label>
-                    <input type="text" maxlength="20" class="form-control" ng-model="vm.generalDataObj.hostCustomerId" readonly name="none" autocomplete="off"
-                    ng-focus="vm.helpModalListener(vm.vari[0].HOST_CUSTOMER_ID, 'Host_Customer_ID', '397596a37d6ad6c1f2cec8beb4dfbcf75bd056c346495bfceef73bf72e5663dc:3')" >
+                    <label class="wrap-lablel">{{vari[0].HOST_CUSTOMER_ID}}</label>
+                    <input type="text" maxlength="20" class="form-control" [(ngModel)]="generalDataObj.hostCustomerId"
+                           readonly name="none" autocomplete="off"
+                           (focus)="helpModalListener(vari[0].HOST_CUSTOMER_ID, 'Host_Customer_ID', '397596a37d6ad6c1f2cec8beb4dfbcf75bd056c346495bfceef73bf72e5663dc:3')">
                 </div>
             </div>
         </div>
         <div class="row">
             <div class="col-md-6 col-sm-12">
                 <div class="equal-margin">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].APPLIES_TO_FRACAS}}">{{vm.vari[0].APPLIES_TO_FRACAS}}</label>
-                    <input type="checkbox" ng-change="vm.dataModified()" ng-model="vm.generalDataObj.appliesToFracas" ng-true-value="'T'" ng-false-value="'F'"
-                    ng-disabled="vm.screenViewOnly" ng-focus="vm.helpModalListener(vm.vari[0].APPLIES_TO_FRACAS, 'Applies_to_FRACAS', '397596a37d6ad6c1f2cec8beb4dfbcf75bd056c346495bfceef73bf72e5663dc:4')" >
+                    <label class="wrap-lablel">{{vari[0].APPLIES_TO_FRACAS}}</label>
+                    <input type="checkbox" (ngModelChange)="dataModified()" [(ngModel)]="generalDataObj.appliesToFracas"
+                           tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="currentScreenViewOnly"
+                           (focus)="helpModalListener(vari[0].APPLIES_TO_FRACAS, 'Applies_to_FRACAS', '397596a37d6ad6c1f2cec8beb4dfbcf75bd056c346495bfceef73bf72e5663dc:4')">
                 </div>
             </div>
         </div>
         <div class="row">
             <div class="col-md-6 col-sm-12">
                 <div class="equal-margin">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].BUSINESS_UNIT}}">{{vm.vari[0].BUSINESS_UNIT}}</label>
-                    <input type="text" class="form-control" ng-model="vm.generalDataObj.businessUnit" readonly name="none" autocomplete="off"
-                    ng-focus="vm.helpModalListener(vm.vari[0].BUSINESS_UNIT, 'Business_Unit', '397596a37d6ad6c1f2cec8beb4dfbcf75bd056c346495bfceef73bf72e5663dc:5')">
+                    <label class="wrap-lablel">{{vari[0].BUSINESS_UNIT}}</label>
+                    <input type="text" class="form-control" [(ngModel)]="generalDataObj.businessUnit" readonly
+                           name="none" autocomplete="off"
+                           (focus)="helpModalListener(vari[0].BUSINESS_UNIT, 'Business_Unit', '397596a37d6ad6c1f2cec8beb4dfbcf75bd056c346495bfceef73bf72e5663dc:5')">
                 </div>
             </div>
         </div>
         <div class="row">
             <div class="col-md-6 col-sm-12">
                 <div class="equal-margin">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATA_CUSTOMER_LAST_LOGGED_IN}}">{{vm.vari[0].DATA_CUSTOMER_LAST_LOGGED_IN}}</label>
-                    <input type="date" class="form-control" ng-model="vm.generalDataObj.dateLastLogin" readonly
-                    ng-focus="vm.helpModalListener(vm.vari[0].DATA_CUSTOMER_LAST_LOGGED_IN, 'Date_Last_Logged_In', '397596a37d6ad6c1f2cec8beb4dfbcf75bd056c346495bfceef73bf72e5663dc:6')" >
+                    <label class="wrap-lablel">{{vari[0].DATA_CUSTOMER_LAST_LOGGED_IN}}</label>
+                    <input type="date" class="form-control" [(ngModel)]="generalDataObj.dateLastLogin" readonly
+                           (focus)="helpModalListener(vari[0].DATA_CUSTOMER_LAST_LOGGED_IN, 'Date_Last_Logged_In', '397596a37d6ad6c1f2cec8beb4dfbcf75bd056c346495bfceef73bf72e5663dc:6')">
                 </div>
             </div>
         </div>
         <div class="row">
             <div class="col-md-2 col-sm-12">
                 <div class="equal-margin">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ISSUING_AGENCY_CODE}}">{{vm.vari[0].ISSUING_AGENCY_CODE}}</label>
-                    <select ng-change="vm.dataModified()" ng-model="vm.generalDataObj.issuingAgencyCode" ng-disabled="vm.screenViewOnly" class="form-control"
-                    ng-options="temp.id as temp.id for temp in vm.agencyCodeList" ng-focus="vm.helpModalListener(vm.vari[0].ISSUING_AGENCY_CODE, 'Issuing_Agency_Code', '397596a37d6ad6c1f2cec8beb4dfbcf75bd056c346495bfceef73bf72e5663dc:7')" ></select>
+                    <label class="wrap-lablel">{{vari[0].ISSUING_AGENCY_CODE}}</label>
+                    <select (ngModelChange)="dataModified()" [(ngModel)]="generalDataObj.issuingAgencyCode"
+                            [disabled]="currentScreenViewOnly" class="form-control"
+                            (focus)="helpModalListener(vari[0].ISSUING_AGENCY_CODE, 'Issuing_Agency_Code', '397596a37d6ad6c1f2cec8beb4dfbcf75bd056c346495bfceef73bf72e5663dc:7')">
+                        <option *ngFor="let temp of domain.agencyCodeList" value="{{temp.id}}">{{temp.id}}</option>
+                    </select>
                 </div>
             </div>
         </div>
     </div>
 </div>
 
-<tipcustomerfindform lang="vm.vari[0]" pagescope="vm"></tipcustomerfindform>
+<!-- find forms-->
+<tip-customer-find-form
+        [lang]="vari[0]" *ngIf="customerFindForm.componentLoaded" (onOkClicked)="customerFindFormGridClickOK($event)">
+</tip-customer-find-form>

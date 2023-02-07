@@ -1,4 +1,4 @@
-// LINT_TAG 63C2AA52BB255BFF2492E4B0B7C93A91C4F5EA32CBB6CFFB8F0CE1ABA6D2E05D
+// LINT_TAG CFEB2E823C0D3B6C320A138E8E9417D78C6825D4FFEEF4333BDA8883E42292BC
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
 
@@ -32,7 +32,7 @@ import './codeMaintenance/itemMaster/itemMaster';
 import './auditAdministration/auditAdministration';
 // import './correctiveAction/correctiveAction';
 import './sourceInspection/sourceInspection';
-import './processMonthlyResults/processMonthlyResults';
+//import './processMonthlyResults/processMonthlyResults';
 import './supplierMaster/supplierMaster';
 import './shopFloorExecution/shopFloorExecution';
 import './supplierManagement/supplierManagement';
@@ -195,7 +195,7 @@ export default angular.module('app.components', [
     'app.auditadministration',
     // 'app.correctiveaction',
     'app.sourceinspection',
-    'app.processmonthlyresults',
+    //'app.processmonthlyresults',
     'app.suppliermaster',
     'app.suppliermanagement',
     'ui.bootstrap',
