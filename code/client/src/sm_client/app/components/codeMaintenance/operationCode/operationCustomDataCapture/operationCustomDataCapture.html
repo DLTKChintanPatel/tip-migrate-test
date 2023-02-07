@@ -1,22 +1,23 @@
+<!-- --ignore-html-conversion --> 
 <div id="reporting" class=" white-bk" style="padding:20px">
     <div class="row">
         <div class="col-md-3 col-sm-3" style="padding-top: 20px">
             <div class="equal-margin">
-                <input type="checkbox" ng-model="vm.enableCustomDataCapture"  ng-change="vm.dataModified()" ng-attr-title="{{vm.vari[0].ENABLE_CUSTOM_DATA_CAPTURE_OPERATION}}" ng-disabled="vm.screenIsViewOnly || vm.domain.currentSelectedOperationRecord.launchExternalType != 'N'" ng-change="vm.dataModified()"/> <label> {{vm.vari[0].ENABLE_CUSTOM_DATA_CAPTURE_OPERATION}}</label>
+                <input type="checkbox" [(ngModel)]="enableCustomDataCapture"  (change)="dataModified()" attr.title="{{vari[0].ENABLE_CUSTOM_DATA_CAPTURE_OPERATION}}" [disabled]="screenIsViewOnly || domain.currentSelectedOperationRecord.launchExternalType != 'N'" (change)="dataModified()"/> <label> {{vari[0].ENABLE_CUSTOM_DATA_CAPTURE_OPERATION}}</label>
             </div>
         </div>   
         <div class="col-md-4 col-sm-4">
             <div class="equal-margin">
                 <div class="row">
                     <div class="col-sm-7">
-                        <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].DATE_REVISED}}">{{vm.vari[0].DATE_REVISED}}</label>
-                        <input type="text" class="form-control" ng-model="vm.dateModified" readonly name="none" autocomplete="off"
-                        ng-focus="vm.helpModalListener(vm.vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', '1ed8a2bf48170cac75bce4acf734e76b45d71d9b3cbfe0e95cfc6e1e45e962e6:0')" >    
+                        <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].DATE_REVISED}}">{{vari[0].DATE_REVISED}}</label>
+                        <input type="text" class="form-control" [(ngModel)]="dateModified" readonly name="none" autocomplete="off"
+                        (focus)="helpModalListener(vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', '1ed8a2bf48170cac75bce4acf734e76b45d71d9b3cbfe0e95cfc6e1e45e962e6:0')" >    
                     </div>
                     <div class="col-sm-5">
-                        <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].REVISED_BY}}">{{vm.vari[0].REVISED_BY}}</label>
-                        <input type="text" class="form-control" ng-model="vm.whoModified" readonly name="none" autocomplete="off"
-                        ng-focus="vm.helpModalListener(vm.vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', '1ed8a2bf48170cac75bce4acf734e76b45d71d9b3cbfe0e95cfc6e1e45e962e6:1')">    
+                        <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].REVISED_BY}}">{{vari[0].REVISED_BY}}</label>
+                        <input type="text" class="form-control" [(ngModel)]="whoModified" readonly name="none" autocomplete="off"
+                        (focus)="helpModalListener(vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', '1ed8a2bf48170cac75bce4acf734e76b45d71d9b3cbfe0e95cfc6e1e45e962e6:1')">    
                     </div>
                 </div>
             </div>
@@ -25,21 +26,21 @@
             <div class="equal-margin">
                 <div class="row">
                     <div class="col-sm-6">
-                        <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].DATA_CAPTURE_REVISION}}">{{vm.vari[0].DATA_CAPTURE_REVISION}}</label>
-                        <input type="text" validate-number class="form-control" ng-model="vm.customRecordRev" readonly
-                        ng-focus="vm.helpModalListener(vm.vari[0].DATA_CAPTURE_REVISION, 'Data_Capture_Revision', '1ed8a2bf48170cac75bce4acf734e76b45d71d9b3cbfe0e95cfc6e1e45e962e6:2')" >    
+                        <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].DATA_CAPTURE_REVISION}}">{{vari[0].DATA_CAPTURE_REVISION}}</label>
+                        <input type="text" validate-number class="form-control" [(ngModel)]="customRecordRev" readonly
+                        (focus)="helpModalListener(vari[0].DATA_CAPTURE_REVISION, 'Data_Capture_Revision', '1ed8a2bf48170cac75bce4acf734e76b45d71d9b3cbfe0e95cfc6e1e45e962e6:2')" >    
                     </div>
                     <!--<div class="col-md-6" style="padding-top: 20px">
-                        <button class="btn btn-md btn-primary" ng-disabled="true" ng-click="vm.saveUiConfig()">{{ vm.vari[0].AUDIT_TRAIL}}</button>
+                        <button class="btn btn-md btn-primary" [disabled]="true" (click)="saveUiConfig()">{{ vari[0].AUDIT_TRAIL}}</button>
                     </div>-->
                 </div>
             </div>
         </div>
         <div class="col-md-3 col-sm-3">
-            <div class="equal-margin" ng-if="vm.enableCustomDataCapture">
+            <div class="equal-margin" *ngIf="enableCustomDataCapture">
                 <div class="row">
                     <div class="pull-right" style="margin-bottom:5px; padding-top: 20px">
-                        <button class="btn btn-default" ng-disabled="vm.screenIsViewOnly" ng-click="vm.clickPlus()">
+                        <button class="btn btn-default" [disabled]="screenIsViewOnly" (click)="clickPlus()">
                             <span class="glyphicon glyphicon-plus"></span>
                         </button>
                     </div>
@@ -48,113 +49,115 @@
         </div>
     </div>
     <div>
-        <label class="wrap-lablel" style="font-size: large;" ng-attr-title="{{vm.vari[0].OPERATION_LEVEL_DATA}}">{{vm.vari[0].OPERATION_LEVEL_DATA}}</label>
+        <label class="wrap-lablel" style="font-size: large;" attr.title="{{vari[0].OPERATION_LEVEL_DATA}}">{{vari[0].OPERATION_LEVEL_DATA}}</label>
         <hr style="margin-top: 0px;"/>
-        <div ui-sortable="vm.sortableOptionsCustomDataCaptureView" ng-model="vm.customDataCaptureView" ng-if="vm.customDataCaptureView.length > 0">
-            <div ng-class="{'form-group col-xs-12 col-sm-6 col-md-4': element.width == null && element.isVisible && element.elementType != 'customDataCalculation','form-group {{element.width}}': element.width != null && element.isVisible, 'col-xs-12 col-sm-12 col-md-12' : element.elementType === 'customDataCalculation','unsortable': (element.elementType == 'timeLapseEvent') || vm.screenIsViewOnly}" ng-hide="!element.isVisible" ng-repeat="element in vm.customDataCaptureView">
+        
+        <tip-ui-sortable  className="row tipitem margin-betn-divs" [options]="sortableOptionsCustomDataCaptureView" [(list)]="customDataCaptureView" *ngIf="customDataCaptureView?.length > 0">
+            <div [ngClass]="{'form-group col-xs-12 col-sm-6 col-md-4': element.width == null && element.isVisible && element.elementType != 'customDataCalculation','form-group {{element.width}}': element.width != null && element.isVisible, 'col-xs-12 col-sm-12 col-md-12' : element.elementType === 'customDataCalculation','unsortable': (element.elementType == 'timeLapseEvent') || screenIsViewOnly}" [hidden]="!element.isVisible" *ngFor="let element of customDataCaptureView;">
                 <div class="row">
                     <div class="col-sm-12">
-                        <div ng-if="element.elementType != 'recordAsset' || element.assetInputType == 'undefined'">
-                            <input type="checkbox" ng-disabled="(element.elementType == 'sectionHeader' && !element.isRequired) || vm.screenIsViewOnly" ng-model="element.isRequired" ng-change="vm.dataModified();"/>
-                            <label>{{vm.vari[0].REQUIRED}}</label>
+                        <div *ngIf="element.elementType != 'recordAsset' || element.assetInputType == 'undefined'">
+                            
+                            <input type="checkbox" [disabled]="(element.elementType == 'sectionHeader' && !element.isRequired) || screenIsViewOnly" [(ngModel)]="element.isRequired" (change)="dataModified();"/>
+                            <label>{{vari[0].REQUIRED}}</label>
                         </div>
-                        <span class="form-control-feedback glyphicon glyphicon-remove" ng-hide="vm.screenIsViewOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" ng-click="vm.deleteElement(element)"></span>
+                        <span class="form-control-feedback glyphicon glyphicon-remove" [hidden]="screenIsViewOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" (click)="deleteElement(element)"></span>
                     </div>
                 </div>
                 <div>
                     <div class="col-sm-12 tipqaui-dotted-border">
-                        <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
+                        {{element.elementType}}
+                        <tip-qa-ui [element]="element" [lang]="vari[0]"></tip-qa-ui>
                         
-                        <div class="equal-margin" ng-if="element.elementType == 'timeLapseEvent'">
-                            <div class="scheduler-border"  ng-show="true">
-                                <div class="row margin-btn-rows" ng-show="true">
+                        <div class="equal-margin" *ngIf="element.elementType == 'timeLapseEvent'">
+                            <div class="scheduler-border"  [hidden]="false">
+                                <div class="row margin-btn-rows" [hidden]="false">
                                     <div class='col-xs-6 text-left'>
-                                        <div class="col-sm-4 col-xs-4"><label style="font-size: large;">{{vm.vari[0].TIME_LAPSE_EVENT}}</label></div>
-                                        <div class="col-sm-8 col-xs-8"><input type="text" class="form-control" ng-model="element.label" readonly/></div>
+                                        <div class="col-sm-4 col-xs-4"><label style="font-size: large;">{{vari[0].TIME_LAPSE_EVENT}}</label></div>
+                                        <div class="col-sm-8 col-xs-8"><input type="text" class="form-control" [(ngModel)]="element.label" readonly/></div>
                                     </div>
                                     <div class='col-xs-6 text-right'>
                                         <button class="btn" title="Save"
-                                            ng-click="vm.updateRecordsToElementsRelation()"
-                                            ng-disabled="!element.isDataModified || vm.screenIsViewOnly">
+                                            (click)="updateRecordsToElementsRelation()"
+                                            [disabled]="!element.isDataModified || screenIsViewOnly">
                                             <span class="glyphicon glyphicon-ok"></span>
                                         </button>
                                         <button class="btn" title="Cancel"
-                                            ng-mousedown="vm.cancelTimeLapseEventChanges(element.guiElementsPk)"
-                                            ng-disabled="!element.isDataModified || vm.screenIsViewOnly">
+                                        (mousedown)="cancelTimeLapseEventChanges(element.guiElementsPk)"
+                                            [disabled]="!element.isDataModified || screenIsViewOnly">
                                             <span class="glyphicon glyphicon-remove"></span>
                                         </button>
                                     </div>
                                     <div class='col-xs-12 margin-btn-rows'>
-                                        <tipgrid
-                                            gridcontainer= "element.timeLapseEventListGridConainer" 
-                                            gridconfig= "element.timeLapseEventListGridConfig" 
-                                            results= "element.attributes" 
-                                            gridcanedit= "!vm.screenIsViewOnly"
-                                            stategenericname= "element.timeLapseEventListGenericName"
-                                            lang= "vm.vari[0]"
-                                            savestate= "vm.saveGridConfigOkClick"
-                                            deletestate= "vm.onGridConfigDeleteClick"
-                                            pagescope= "vm">
-                                        </tipgrid>
+                                        <tip-grid-angular
+                                            [gridContainer]= "element.timeLapseEventListGridConainer" 
+                                            [gridConfig]= "element.timeLapseEventListGridConfig" 
+                                            [results]= "element.attributes" 
+                                            [stateGenericName]= "element.timeLapseEventListGenericName"
+                                            [lang]= "vari[0]"
+                                            >
+                                        </tip-grid-angular>
                                     </div>
                                 </div>
                             </div>
                         </div>
-
-                        <div class="equal-margin" ng-if="element.elementType == 'customDataCalculation'">
-                            <div class="scheduler-border"  ng-show="true">
-                                <div class="row margin-btn-rows" ng-show="true">
+                        <!--  -->
+                        <div class="equal-margin" *ngIf="element.elementType == 'customDataCalculation'">
+                            <div class="scheduler-border"  [hidden]="false">
+                                <div class="row margin-btn-rows" [hidden]="false">
                                     <div class = "col-md-6">
-                                        <label > {{vm.vari[0].CUSTOM_DATA_CALCULATION}} </label>
+                                        <label > {{vari[0].CUSTOM_DATA_CALCULATION}} </label>
                                     </div>
                                     <div class = "col-md-3"></div>
                                     <div class = "col-mid-3">
-                                        <button class="btn" ng-disabled="vm.screenIsViewOnly" title="New" ><i class="glyphicon glyphicon-plus noMargin"></i></button>
-                                        <button class="btn" ng-disabled="vm.screenIsViewOnly" title="Delete" ><i class="glyphicon glyphicon-minus noMargin"></i></button>
-                                        <button class="btn" ng-disabled="vm.screenIsViewOnly" title="Save"><i class="glyphicon glyphicon-ok noMargin"></i></button>
-                                        <button class="btn" ng-disabled="vm.screenIsViewOnly" title="Cancel"><i class="glyphicon glyphicon-remove noMargin"></i></button>
+                                        <button class="btn" [disabled]="screenIsViewOnly" title="New" ><i class="glyphicon glyphicon-plus noMargin"></i></button>
+                                        <button class="btn" [disabled]="screenIsViewOnly" title="Delete" ><i class="glyphicon glyphicon-minus noMargin"></i></button>
+                                        <button class="btn" [disabled]="screenIsViewOnly" title="Save"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+                                        <button class="btn" [disabled]="screenIsViewOnly" title="Cancel"><i class="glyphicon glyphicon-remove noMargin"></i></button>
                                     </div>
                                     <div class='col-xs-12' >
-                                        <tipgrid
-                                            gridcontainer="vm.customDataCalcGridContainer"
-                                            gridconfig="vm.customDataCalcGridConfig"
-                                            results="vm.customDataCalcGridData[element.elementId]"
-                                            lang= "vm.vari[0]"
-                                            pagescope= "vm">
-                                        </tipgrid>
+                                        <tip-grid-angular
+                                            [gridContainer]="customDataCalcGridContainer"
+                                            [gridConfig]="customDataCalcGridConfig"
+                                            [stateGenericName]= "customDataCalcGridGenericName"
+                                            [results]="customDataCalcGridData[element.elementId]"
+                                            [gridHelper] = "customDataCalcGridHelper"
+                                            [lang]= "vari[0]"
+                                            >
+                                        </tip-grid-angular>
                                     </div>
                                 </div>
                             </div>
                         </div>
 
-                        <div class="equal-margin" ng-if="element.elementType == 'timeControlled' && element.requireInventoryItems == 'T'">
+                        <div class="equal-margin" *ngIf="element.elementType == 'timeControlled' && element.requireInventoryItems == 'T'">
                             <div class="row margin-btn-rows">
                                 <div class="col-md-12">
-                                    <label>{{vm.vari[0].SCAN_BARCODE_OR_ENTER_INVENTORY_ITEM_NUMBER}}</label> 
+                                    <label>{{vari[0].SCAN_BARCODE_OR_ENTER_INVENTORY_ITEM_NUMBER}}</label> 
                                     <div class="row no-gutters has-feedback">
                                         <div class="col-md-8">
-                                            <input type="text" id="invItemNumberMaterialAllocation" ng-model="vm.submitData.invItemNumber"
+                                            <input type="text" id="invItemNumberMaterialAllocation" [(ngModel)]="submitData.invItemNumber"
                                                 capitalize = "true"
                                                 width = "700px"
                                                 maxlength="15"
                                                 class="form-control"
-                                                ng-keydown="vm.keypressOnInvItemNumber($event)" name="invItemNumberMaterialAllocation" autocomplete="off">
+                                                (keydown)="keypressOnInvItemNumber($event)" name="invItemNumberMaterialAllocation" autocomplete="off">
                                             <span
-                                                ng-click="vm.openInventoryItemNumberFindForm()" 
+                                                (click)="openInventoryItemNumberFindForm()" 
                                                 style="pointer-events: auto;cursor:pointer;left: calc(100% + 0px); border: 1px solid #ccc; border-radius: 4px;"
                                                 class="form-control-feedback">
                                                 <i class="fa fa-ellipsis-v">
                                                 </i>
                                             </span>
                                             <span
-                                                ng-click="vm.clearInventoryItemNumber()"
+                                                (click)="clearInventoryItemNumber()"
                                                 style="pointer-events: auto;cursor:pointer;left: calc(100% + 33px); border: 1px solid #ccc; border-radius: 4px;"
                                                 class="form-control-feedback">
                                                 <i class="fa fa-eraser">
                                                 </i>
                                             </span>
                                             <span
-                                                ng-click="vm.getInvItemNumberGridDataList()"
+                                                (click)="getInvItemNumberGridDataList()"
                                                 style="pointer-events: auto;cursor:pointer;left: calc(100% + 66px); border: 1px solid #ccc; border-radius: 4px;"
                                                 class="form-control-feedback">
                                                 <i class="fa fa-refresh">
@@ -164,11 +167,11 @@
                                         
                                         <div class="col-md-3">
                                             <div class="pull-right">
-                                                <button class="btn" title="New" ng-click="vm.addNew()" ng-disabled="vm.screenIsViewOnly"><i 
+                                                <button class="btn" title="New" (click)="addNew()" [disabled]="screenIsViewOnly"><i 
                                                     class="glyphicon glyphicon-plus noMargin"></i>
                                                 </button>
-                                                <button class="btn" title="Delete" ng-click="vm.openDeleteConfirmModal()"
-                                                        ng-disabled="vm.domain.buttonDisableState.delete || vm.screenIsViewOnly"><i
+                                                <button class="btn" title="Delete" (click)="openDeleteConfirmModal()"
+                                                        [disabled]="domain.buttonDisableState.delete || screenIsViewOnly"><i
                                                         class="glyphicon glyphicon-minus noMargin"></i>
                                                 </button>
                                             </div>
@@ -178,16 +181,14 @@
                             </div>
                             <div class="row margin-btn-rows">
                                 <div class='col-xs-12'>
-                                    <tipgrid 
-                                        gridcontainer="vm.invItemNumberGridContainer"
-                                        gridconfig="vm.invItemNumberGridConfig"
-                                        results="vm.invItemNumberGridData"
-                                        stategenericname="vm.invItemNumberGridGenericName"
-                                        selectedgridlayoutconfig="vm.selectedGridLayoutConfig[vm.invItemNumberGridContainer]"
-                                        lang="vm.vari[0]"
-                                        securitygroups= "vm.securityGroups"
-                                        pagescope="vm">
-                                    </tipgrid>
+                                    <tip-grid-angular 
+                                        [gridContainer]="invItemNumberGridContainer"
+                                        [gridConfig]="invItemNumberGridConfig"
+                                        [results]="invItemNumberGridData"
+                                        [stateGenericName]="invItemNumberGridGenericName"
+                                        [lang]="vari[0]"
+                                        >
+                                    </tip-grid-angular>
                                 </div>
                             </div>
                         </div>
@@ -196,26 +197,24 @@
                 </div>
             </div>
             <div style="clear: both;"></div>
-        </div>
+        </tip-ui-sortable>
 
-        <label class="wrap-lablel" style="font-size: large;" ng-attr-title="{{vm.vari[0].PIECE_LEVEL_DATA}}">{{vm.vari[0].PIECE_LEVEL_DATA}}</label>
-        <input type="checkbox" ng-model="vm.operationRecord.allowEditPieceLevelData" style="margin-left: 100px;"  ng-change="vm.dataModified()" ng-attr-title="{{vm.vari[0].ALLOW_USER_TO_ADD_DELETE_PIECE_LEVEL_DATA_ROW}}" ng-disabled="vm.screenIsViewOnly || vm.domain.currentSelectedOperationRecord.allowGroupOpCompletion === 'T' || vm.enableCustomDataCapture != true || vm.disableEditPieceLevelData == true" ng-change="vm.dataModified()"/>
-        <label> {{vm.vari[0].ALLOW_USER_TO_ADD_DELETE_PIECE_LEVEL_DATA_ROW}}</label>
+        <label class="wrap-lablel" style="font-size: large;" attr.title="{{vari[0].PIECE_LEVEL_DATA}}">{{vari[0].PIECE_LEVEL_DATA}}</label>
+        <input type="checkbox" [(ngModel)]="operationRecord.allowEditPieceLevelData" style="margin-left: 100px;"  (change)="dataModified()" attr.title="{{vari[0].ALLOW_USER_TO_ADD_DELETE_PIECE_LEVEL_DATA_ROW}}" [disabled]="screenIsViewOnly || domain.currentSelectedOperationRecord.allowGroupOpCompletion === 'T' || enableCustomDataCapture != true || disableEditPieceLevelData == true" (change)="dataModified()"/>
+        <label> {{vari[0].ALLOW_USER_TO_ADD_DELETE_PIECE_LEVEL_DATA_ROW}}</label>
         <hr style="margin-top: 0px;"/>
-        <div ng-show="vm.viewPieceGrid">
-            <tipgrid 
-                gridcontainer= "vm.pieceLevelDataCaptureGridContainer"
-                gridconfig= "vm.pieceLevelElementsGridConfig" 
-                results= "vm.pieceLevelElementsGridData" 
-                gridcanedit= "vm.pieceLevelElementsGridCanEdit"
-                stategenericname= "vm.pieceLevelElementsConfigGenericName"
-                selectedgridlayoutconfig= "vm.selectedGridLayoutConfig[vm.pieceLevelDataCaptureGridContainer]" 
-                lang= "vm.vari[0]"
-                securitygroups= "vm.securityGroups"
-                savestate= "vm.saveGridConfigOkClick"
-                deletestate= "vm.onGridConfigDeleteClick"
-                pagescope= "vm">
-            </tipgrid>
+        <div [hidden]="!viewPieceGrid">
+            <tip-grid-angular #pieceLevelDataCaptureGrid
+                [gridContainer]= "pieceLevelDataCaptureGridContainer"
+                [gridConfig]= "pieceLevelElementsGridConfig" 
+                [results]= "pieceLevelElementsGridData" 
+                [stateGenericName]= "pieceLevelElementsConfigGenericName"
+                [gridHelper] = "gridHelper"
+                [templates]="[
+                                {templateName: 'cellnHeaderTemplate', template: cellnHeaderTemplate},
+                            ]"
+                [lang]= "vari[0]">
+            </tip-grid-angular>
         </div>
     </div>
 </div>
@@ -232,57 +231,57 @@
                 <div class="equal-margin">
                     <div class="row">
                         <div class="col-md-6 col-sm-6">
-                            <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].ELEMENT_TYPE}}">{{vm.vari[0].ELEMENT_TYPE}}</label>
-                            <select id="elementChooser" ng-model="vm.selectedElementType" class="form-control" ng-options="option.name for option in vm.elementTypes track by option.id"></select>
+                            <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].ELEMENT_TYPE}}">{{vari[0].ELEMENT_TYPE}}</label>
+                            <select id="elementChooser" [(ngModel)]="selectedElementType" class="form-control"><option *ngFor="let option of elementTypes; trackBy: trackTabBy" [value]="option.name">{{option.name}}</option></select>
                         </div>
                         <div class="col-md-6 col-sm-6">
-                            <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].FIELD_LABEL}}">{{vm.vari[0].FIELD_LABEL}}</label><span class="required">*</span>
-                            <input type="text" class="form-control" ng-model="vm.label" name="none" autocomplete="off">    
+                            <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].FIELD_LABEL}}">{{vari[0].FIELD_LABEL}}</label><span class="required">*</span>
+                            <input type="text" class="form-control" [(ngModel)]="label" name="none" autocomplete="off">    
                         </div>
-                        <div class="col-md-6 col-sm-6" ng-show="vm.selectedElementType.id == 'number'">
-                            <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].NUMERIC_MINIMUM_VALUE}}">{{vm.vari[0].NUMERIC_MINIMUM_VALUE}}</label>
-                            <input type="text" class="form-control" ng-model="vm.numMinValue" name="none" autocomplete="off">    
+                        <div class="col-md-6 col-sm-6" *ngIf="selectedElementType.id == 'number'">
+                            <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].NUMERIC_MINIMUM_VALUE}}">{{vari[0].NUMERIC_MINIMUM_VALUE}}</label>
+                            <input type="text" class="form-control" [(ngModel)]="numMinValue" name="none" autocomplete="off">    
                         </div>
                         <!-- Don't know what is the use of group name field-->
                         <!-- <div class="col-md-6 col-sm-6">
-                            <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].GROUP_NAME}}">{{vm.vari[0].GROUP_NAME}}</label>
-                            <input type="text" class="form-control" ng-model="vm.groupName" name="none" autocomplete="off">    
+                            <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].GROUP_NAME}}">{{vari[0].GROUP_NAME}}</label>
+                            <input type="text" class="form-control" [(ngModel)]="groupName" name="none" autocomplete="off">    
                         </div> -->
-                        <div class="col-md-6 col-sm-6" ng-show="vm.selectedElementType.id == 'number'">
-                            <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].NUMERIC_MAXIMUM_VALUE}}">{{vm.vari[0].NUMERIC_MAXIMUM_VALUE}}</label>
-                            <input type="text" class="form-control" ng-model="vm.numMaxValue" name="none" autocomplete="off">    
+                        <div class="col-md-6 col-sm-6" *ngIf="selectedElementType.id == 'number'">
+                            <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].NUMERIC_MAXIMUM_VALUE}}">{{vari[0].NUMERIC_MAXIMUM_VALUE}}</label>
+                            <input type="text" class="form-control" [(ngModel)]="numMaxValue" name="none" autocomplete="off">    
                         </div>
-                        <div class="col-md-6 col-sm-6" ng-show="vm.selectedElementType.id == 'input'">
-                            <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].FIELD_SIZE}}">{{vm.vari[0].FIELD_SIZE}}</label>
-                            <input type="text" validate-number class="form-control" ng-model="vm.maxlength">    
+                        <div class="col-md-6 col-sm-6" *ngIf="selectedElementType.id == 'input'">
+                            <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].FIELD_SIZE}}">{{vari[0].FIELD_SIZE}}</label>
+                            <input type="text" validate-number class="form-control" [(ngModel)]="maxlength">    
                         </div>
-                        <div class="col-md-6 col-sm-6" ng-show="vm.selectedElementType.id == 'radiogroup'">
-                            <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].DEFAULT_RADIO_GROUP_OPTION}}">{{vm.vari[0].DEFAULT_RADIO_GROUP_OPTION}}</label>
-                            <input type="text" class="form-control" ng-model="vm.defaultSelectedOption" name="none" autocomplete="off">    
+                        <div class="col-md-6 col-sm-6" *ngIf="selectedElementType.id == 'radiogroup'">
+                            <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].DEFAULT_RADIO_GROUP_OPTION}}">{{vari[0].DEFAULT_RADIO_GROUP_OPTION}}</label>
+                            <input type="text" class="form-control" [(ngModel)]="defaultSelectedOption" name="none" autocomplete="off">    
                         </div>
-                        <div class="col-md-6 col-sm-6" ng-show="vm.selectedElementType.id == 'radiogroup'">
-                            <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].RADIO_GROUP_OPTIONS}}">{{vm.vari[0].RADIO_GROUP_OPTIONS}}</label><span class="required">*</span>
-                            <input type="text" class="form-control" ng-model="vm.radioGroupOptions" name="none" autocomplete="off">    
+                        <div class="col-md-6 col-sm-6" *ngIf="selectedElementType.id == 'radiogroup'">
+                            <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].RADIO_GROUP_OPTIONS}}">{{vari[0].RADIO_GROUP_OPTIONS}}</label><span class="required">*</span>
+                            <input type="text" class="form-control" [(ngModel)]="radioGroupOptions" name="none" autocomplete="off">    
                         </div>
-                        <div class="col-md-6 col-sm-6" ng-show="vm.selectedElementType.id == 'dropdown'">
-                            <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].DROP_DOWN_OPTIONS}}">{{vm.vari[0].DROP_DOWN_OPTIONS}}</label><span class="required">*</span>
-                            <input type="text" class="form-control" ng-model="vm.dropDownOptions" name="none" autocomplete="off">    
+                        <div class="col-md-6 col-sm-6" *ngIf="selectedElementType.id == 'dropdown'">
+                            <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].DROP_DOWN_OPTIONS}}">{{vari[0].DROP_DOWN_OPTIONS}}</label><span class="required">*</span>
+                            <input type="text" class="form-control" [(ngModel)]="dropDownOptions" name="none" autocomplete="off">    
                         </div>
-                        <div class="row col-md-6 col-sm-6" ng-show="vm.selectedElementType.id != 'timeControlled'">
+                        <div class="row col-md-6 col-sm-6" *ngIf="selectedElementType.id != 'timeControlled'">
                             <div class="col-md-6 col-sm-6" style="padding-top: 20px;">
-                                <input type="checkbox" ng-model="vm.isRequired"  ng-attr-title="{{vm.vari[0].REQUIRED}}"/> <label>{{vm.vari[0].REQUIRED}}</label>
+                                <input type="checkbox" [(ngModel)]="isRequired"  attr.title="{{vari[0].REQUIRED}}"/> <label>{{vari[0].REQUIRED}}</label>
                             </div>
-                            <div class="col-md-6 col-sm-6" style="padding-top: 20px;" ng-show="vm.selectedElementType.id == 'input' || vm.selectedElementType.id == 'number'">
-                                <input type="checkbox" ng-model="vm.mruCapable"  ng-attr-title="{{vm.vari[0].MRU_CAPABLE}}"/> <label>{{vm.vari[0].MRU_CAPABLE}}</label>
+                            <div class="col-md-6 col-sm-6" style="padding-top: 20px;" *ngIf="selectedElementType.id == 'input' || selectedElementType.id == 'number'">
+                                <input type="checkbox" [(ngModel)]="mruCapable"  attr.title="{{vari[0].MRU_CAPABLE}}"/> <label>{{vari[0].MRU_CAPABLE}}</label>
                             </div>
                         </div>
-                        <div class="col-md-6 col-sm-6" ng-show="vm.selectedElementType.id == 'timeControlled'">
-                            <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].MIN}}">{{vm.vari[0].MIN}}</label><span class="required">*</span>
-                            <input type="text" validate-number class="form-control" ng-model="vm.minLimitTc">    
+                        <div class="col-md-6 col-sm-6" *ngIf="selectedElementType.id == 'timeControlled'">
+                            <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].MIN}}">{{vari[0].MIN}}</label><span class="required">*</span>
+                            <input type="text" validate-number class="form-control" [(ngModel)]="minLimitTc">    
                         </div>
-                        <div class="col-md-6 col-sm-6" ng-show="vm.selectedElementType.id == 'timeControlled'">
-                            <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].MAX}}">{{vm.vari[0].MAX}}</label><span class="required">*</span>
-                            <input type="text" validate-number class="form-control" ng-model="vm.maxLimitTc">    
+                        <div class="col-md-6 col-sm-6" *ngIf="selectedElementType.id == 'timeControlled'">
+                            <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].MAX}}">{{vari[0].MAX}}</label><span class="required">*</span>
+                            <input type="text" validate-number class="form-control" [(ngModel)]="maxLimitTc">    
                         </div>
                     </div>
                 </div>
@@ -290,9 +289,9 @@
             <div class="modal-footer">
                 <div class="row">
                     <div class="pull-right">
-                        <button type="button" class="btn btn-default" ng-attr-title="{{vm.vari[0].CLEAR}}" ng-click="vm.initializeVariables()" ><div class="fixed-length" style="width: 40px;">{{vm.vari[0].CLEAR}}</div></button>
-                        <button type="button" class="btn btn-default" data-dismiss="modal" ng-attr-title="{{vm.vari[0].CANCEL}}"><div class="fixed-length" style="width: 45px;">{{vm.vari[0].CANCEL}}</div></button>
-                        <button type="button" class="btn btn-primary" ng-click="vm.addCustomElement()" ng-disabled="!vm.label || (vm.selectedElementType.id == 'radiogroup' && !vm.radioGroupOptions ) || (vm.selectedElementType.id == 'timeControlled' && ((!vm.maxLimitTc && vm.maxLimitTc != 0) || (!vm.minLimitTc && vm.minLimitTc != 0)) )  ||  (vm.selectedElementType.id == 'dropdown' && !vm.dropDownOptions)" style="margin-right: 15px;" ng-attr-title="{{vm.vari[0].OK}}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK}}</div></button>
+                        <button type="button" class="btn btn-default" attr.title="{{vari[0].CLEAR}}" (click)="initializeVariables()" ><div class="fixed-length" style="width: 40px;">{{vari[0].CLEAR}}</div></button>
+                        <button type="button" class="btn btn-default" data-dismiss="modal" attr.title="{{vari[0].CANCEL}}"><div class="fixed-length" style="width: 45px;">{{vari[0].CANCEL}}</div></button>
+                        <button type="button" class="btn btn-primary" (click)="addCustomElement()" [disabled]="!label || (selectedElementType.id == 'radiogroup' && !radioGroupOptions ) || (selectedElementType.id == 'timeControlled' && ((!maxLimitTc && maxLimitTc != 0) || (!minLimitTc && minLimitTc != 0)) )  ||  (selectedElementType.id == 'dropdown' && !dropDownOptions)" style="margin-right: 15px;" attr.title="{{vari[0].OK}}"><div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div></button>
                     </div>
                 </div>
             </div>
@@ -301,7 +300,7 @@
 </div>
 <!-- <div class="fixed-footer-button">
     <div class="div-display-inline">
-        <button class="btn btn-primary btn-md" type="button" name="button" ng-disabled="vm.screenIsViewOnly" ng-click="vm.saveConfiguration()">{{vm.vari[0].SAVE_CONFIGURATION}}</button>
+        <button class="btn btn-primary btn-md" type="button" name="button" [disabled]="screenIsViewOnly" (click)="saveConfiguration()">{{vari[0].SAVE_CONFIGURATION}}</button>
     </div>
 </div> -->
     
@@ -310,10 +309,10 @@
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-body" >
-                {{vm.warningMessage}}
+                {{warningMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK}}" ng-click="vm.warningModalClickOk()"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK}}</div></button>
+                <button type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK}}" (click)="warningModalClickOk()"><div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div></button>
             </div>
         </div>
     </div>
@@ -323,10 +322,10 @@
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-body" >
-                <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-model="vm.clickedElement.isRequired" ng-change="vm.dataModified()"/> {{vm.vari[0].REQUIRED}}
+                <input type="checkbox" [disabled]="screenIsViewOnly" [(ngModel)]="clickedElement.isRequired" (change)="dataModified()"/> {{vari[0].REQUIRED}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK}}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK}}</div></button>
+                <button type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK}}"><div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div></button>
             </div>
         </div>
     </div>
@@ -336,11 +335,11 @@
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
         <div class="modal-content">
             <div class="modal-body">
-                {{vm.vari[0].CONFIRM_CUSTOM_ELEMENT_DELETE}}
+                {{vari[0].CONFIRM_CUSTOM_ELEMENT_DELETE}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vm.vari[0].NO}}</button>
-                <button type="button" class="btn-sm btn-primary" data-dismiss="modal" ng-click="vm.deleteElement(vm.elemetToDelete, true)">{{vm.vari[0].YES}}</button>
+                <button type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vari[0].NO}}</button>
+                <button type="button" class="btn-sm btn-primary" data-dismiss="modal" (click)="deleteElement(elemetToDelete, true)">{{vari[0].YES}}</button>
             </div>
         </div>
     </div>
@@ -351,41 +350,94 @@
         <div class="modal-content">
             <div class="modal-header">
                 <div class="text-center">
-                    <h4>{{ vm.assetTypePromtHeader }}</h4>
+                    <h4>{{ assetTypePromtHeader }}</h4>
                 </div>
             </div>
             <div class="modal-body">
                 <div class="col-sm-12">
-                    <tipgrid
-                        gridcontainer="vm.recordAssetGroupsGridContainer"
-                        gridconfig="vm.recordAssetGroupsGridConfig"
-                        results="vm.domain.recordAssetGroupsGridData"
-                        lang= "vm.vari[0]"
-                        pagescope= "vm">
-                    </tipgrid>
+                    <tip-grid-angular
+                        [gridContainer]="recordAssetGroupsGridContainer"
+                        [gridConfig]="recordAssetGroupsGridConfig"
+                        [results]="domain.recordAssetGroupsGridData"
+                        [lang]= "vari[0]"
+                        [templates]="[
+                                {templateName: 'assetNumberViewTemplate', template: assetNumberViewTemplate},
+                                {templateName: 'assetNumberEditTemplate', template: assetNumberEditTemplate},
+                                {templateName: 'assetFamilyViewTemplate', template: assetFamilyViewTemplate},
+                                {templateName: 'assetFamilyEditTemplate', template: assetFamilyEditTemplate},
+                            ]"
+                        >
+                    </tip-grid-angular>
                 </div>
             </div>
             <div class="modal-footer">
                 <div class="text-center">
-                    <button type="button" class="btn-sm btn-primary" ng-click="vm.assetPromptClickOk()">{{vm.vari[0].OK}}</button>
-                    <button type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vm.vari[0].CANCEL}}</button>
+                    <button type="button" class="btn-sm btn-primary" (click)="assetPromptClickOk()">{{vari[0].OK}}</button>
+                    <button type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vari[0].CANCEL}}</button>
                 </div>
             </div>
         </div>
     </div>
 </div>
+<ng-template #assetNumberViewTemplate let-options="options">
+    <div class="cell-findform-editbox">
+        {{options.data.assetValue}}
+        <i class="fa fa-ellipsis-v pull-right cell-findform"
+            (click)="openAssetNumberFindForm(options.rowIndex)"></i>
+    </div>
+</ng-template>
 
+<ng-template #assetNumberEditTemplate let-options="options" class="cell-findform-editbox">
+    <div class="cell-findform-editbox">
+        <dx-text-box [value]="options.data.assetValue" [maxLength]="8" 
+            (onValueChanged)="onAssetValueChange($event)">
+        </dx-text-box>
+        <i class="fa fa-ellipsis-v pull-right cell-findform"
+            (click)="openAssetNumberFindForm(options.rowIndex)"></i>
+    </div>
+</ng-template>
+
+<ng-template #assetFamilyViewTemplate let-options="options">
+    <div class="cell-findform-editbox">
+        {{options.data.assetValue}}
+        <i class="fa fa-ellipsis-v pull-right cell-findform"
+            (click)="openAssetFamilyFindForm(options.rowIndex)"></i>
+    </div>
+</ng-template>
+
+<ng-template #assetFamilyEditTemplate let-options="options" class="cell-findform-editbox">
+    <div class="cell-findform-editbox">
+        <dx-text-box [value]="options.data.assetValue" [maxLength]="8" 
+            (onValueChanged)="onAssetValueChange($event)">
+        </dx-text-box>
+        <i class="fa fa-ellipsis-v pull-right cell-findform"
+            (click)="openAssetFamilyFindForm(options.rowIndex)"></i>
+    </div>
+</ng-template>
+
+<ng-template #cellnHeaderTemplate let-options="options">
+    <div class="cell-findform-editbox">
+        <a (click)="openModalForPieceLevelElements(options.column.dataField)"
+            [value]="customDataCaptureView[i].label"></a> 
+            <i class="fa fa-ellipsis-v pull-right cell-findform" 
+            (click)="deleteElementGridClick(options.column.dataField)">
+            </i>
+    </div>
+</ng-template>
 
 
 <!-- Operation update form -->
-<tipoperationupdateform lang='vm.vari[0]' pagescope='vm'></tipoperationupdateform>
+<!-- blocked by migration of operation update form -->
+<!-- <tipoperationupdateform lang='vm.vari[0]' pagescope='vm'></tipoperationupdateform> -->
 
 <!-- Data segment find form -->
-<tipdatasegmentfindform lang='vm.vari[0]' pagescope='vm'></tipdatasegmentfindform>
+<tip-data-segment-find-form [lang]='vari[0]' (onOkClicked)="dataSegmentFindFormGridClickOK($event)"></tip-data-segment-find-form>
 
 <!-- Part Number/Family find form -->
-<tipassetnumberfindform lang='vm.vari[0]' pagescope='vm'></tipassetnumberfindform>
-<tipassetfamilyfindform lang='vm.vari[0]' pagescope='vm'></tipassetfamilyfindform>
+<tip-asset-number-find-form [lang]='vari[0]' (onOkClicked)="assetNumberFindFormGridClickOK($event)"></tip-asset-number-find-form>
+<tip-asset-family-find-form [lang]='vari[0]' (onOkClicked)="assetFamilyFindFormGridClickOK($event)"></tip-asset-family-find-form>
+
+
 
 
 

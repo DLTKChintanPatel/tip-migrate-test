@@ -344,12 +344,13 @@ export class RouteCodeFindFormComponent implements OnInit {
     }
 
     isPlanNumberDisabled() {
-        if (this.previousState.includes('app.masterdata.mdmanufacturingplan.mdmanufacturingplanrouting')) {
-            // return true;
-            return false;
-        } else {
-            return false;
-        }
+        // if (this.previousState.includes('app.masterdata.mdmanufacturingplan.mdmanufacturingplanrouting')) {
+        //     // return true;
+        //     return false;
+        // } else {
+        //     return false;
+        // }
+        return false;
     }
 
     loadRouteCodeStepOperations() {

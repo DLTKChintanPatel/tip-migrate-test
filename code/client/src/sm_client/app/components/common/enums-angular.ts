@@ -1,6 +1,8 @@
 // LINT_TAG 85794C45228F3DAD17441D3DA8C44822877810940DEF3E359C5BDC31F659755
 'use strict';
 
+import { BasicDropdownElement } from "../../types/tipBasicTypes";
+
 
 
 
@@ -933,7 +935,63 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   LOGIN_ID_PROGRAM_CODE_ALL_BUSINESS_UNITS_GRID_CONTAINER = "loginIdProgramCodeAllBusinessUnitsGridContainer",
   LOGIN_ID_PROGRAM_CODE_ALL_BUSINESS_UNITS_GENERIC_NAME = "loginIdProgramCodeAllBusinessUnitsGenericName",
 
-   //Approval Group Maintenance
+  DM_TYPE_LIST_GRID_CONTAINER = "dmTypeListGridContainer",
+  DM_TYPE_LIST_GRID_GENERIC_NAME = "dmTypeList",
+
+  APPROVAL_GROUP_DM_TYPE_LIST_GRID_CONTAINER = "approvalGroupDMTypeListGridContainer",
+  APPROVAL_GROUP_DM_TYPE_LIST_GRID_GENERIC_NAME = "approvalGroupDMTypeListGeneraicName",
+
+  
+  CATEGORY_DM_TYPE_LIST_GRID_CONTAINER = "dmcategoryTypeListGridContainer",
+  CATEGORY_DM_TYPE_TYPE_LIST_GRID_GENERIC_NAME = "dmcategoryTypeListGridGenericName",
+
+  // Operation Code
+  OPERATION_CODE_DEFECT_RELATION_LIST_GRID_CONTAINER = "operationCodeDefectRelationGridContainer",
+  OPERATION_CODE_DEFECT_RELATION_LIST_GENERIC_NAME = "operationCodeDefectRelation",
+  OPERATION_CODE_LIST_GRID_CONTAINER = "operationCodeListGridContainer",
+  OPERATION_CODE_LIST_GENERIC_NAME = "operationCodeList",
+  PIECE_LEVEL_DATA_CAPTURE_GRID = "pieceLevelDataCaptureGridContainer",
+  OPERATION_CODE_SKILL_LEVEL_RELATION_LIST_GRID_CONTAINER = "operationCodeSkillLevelRelationGridContainer",
+  OPERATION_CODE_SKILL_LEVEL_RELATION_LIST_GENERIC_NAME = "operationCodeSkillLevelRelation",
+  OPERATION_CODE_AUDIT_TRAIL_CONTAINER = "operationCodeAuditTrailContainer",
+  OPERATION_CODE_AUDIT_TRAIL_GENERIC_NAME = "operationCodeDetails",
+  ROUTE_CODE_TEMPLATE_GENERIC_NAME = "routeCodeTemplate",
+  ROUTE_CODE_TEMPLATE_CONTAINER = "routeCodeContainer",
+  OPEN_WORK_ORDER_CONTAINER = "openWorkOrderContainer",
+  OPEN_WORK_ORDER_GENERIC_NAME = "openWorkOrder",
+
+  DATA_SEGMENT_INVENTORY_GRID_CONTAINER = "dataSegmentInvItemNumberGridContainer",
+  DATA_SEGMENT_INVENTORY_GRID_GENERIC_NAME = "dataSegmentTcmTransactionInGenericName",
+  DATA_SEGMENT_RECORD_ASSET_GROUPS_GRID_CONTAINER = "dataSegmentRecordAssetGroupsGridContainer",
+
+  TIME_LAPSE_EVENT_LIST_GRID_CONTAINER = "timeLapseEventListGridContainer",
+  TIME_LAPSE_EVENT_LIST_GENERIC_NAME = "timeLapseEventListGenericName",
+
+  OPERATION_REQUIRED_TOOLS_GRID_CONTAINER = "operatinRequiredToolsGridContainer",
+  OPERATION_REQUIRED_TOOLS_GENERIC_NAME = "operatinRequiredToolsGenericName",
+
+  CUSTOM_DATA_CALC_GRID_CONTAINER = "opCodeCustomDataCalcGridContainer",
+  CUSTOM_DATA_CALC_GENERIC_NAME = "opCodeCustomDataCalcGenericName",
+  RECORD_TOOL_USAGE_GRID_GENERIC_NAME = "recordToolUsageGridContainer",
+  RECORD_TOOL_USAGE_GRID_CONTAINER = "recordToolUsageGridGenericNam",
+
+  // Specific Criteria
+  SPECIFIC_CRITERIA_LIST_GRID_CONTAINER = "specificCriteriaListGridContainer",
+  SPECIFIC_CRITERIA_LIST_GENERIC_NAME = "specificCriteriaListGenericName",
+  SPECIFIC_CRITERIA_USAGE_LIST_GRID_CONTAINER = "specificCriteriaUsageListGridContainer",
+  SPECIFIC_CRITERIA_USAGE_LIST_GENERIC_NAME = "specificCriteriaUsageListGenericName",
+  SPECIFIC_CRITERIA_HISTORY_LIST_GRID_CONTAINER = "specificCriteriaHistoryListGridContainer",
+  SPECIFIC_CRITERIA_HISTORY_LIST_GENERIC_NAME = "specificCriteriaHistoryListGridGenericName",
+  SPECIFIC_CRITERIA_CUSTOM_DATA_GRID_CONTAINER = "specificCritCustomDataGridContainer",
+  SPECIFIC_CRITERIA_CUSTOM_DATA_GRID_GENERIC_NAME = "specificCritCustomDataGridGenericName",
+  SPEC_CRIT_WIZ_LIST_GRID_CONTAINER = "specCriteriaWizListGridContainer",
+  SPEC_CRIT_WIZ_LIST_GENERIC_NAME = "specCriteriaWizListGridGenericName",
+  NEW_SPEC_CRIT_WIZ_LIST_GRID_CONTAINER = "newSpecCriteriaWizListGridContainer",
+  NEW_SPEC_CRIT_WIZ_LIST_GENERIC_NAME = "newSpecCriteriaWizListGridGenericName",
+  PREV_SPEC_CRIT_WIZ_LIST_GRID_CONTAINER = "prevSpecCriteriaWizListGridContainer",
+  PREV_SPEC_CRIT_WIZ_LIST_GENERIC_NAME = "prevSpecCriteriaWizListGridGenericName",
+
+ //Approval Group Maintenance
    APPROVAL_GROUP_LIST_GRID_CONTAINER = "approvalGroupListGridContainer",
    APPROVAL_GROUP_LIST_GENERIC_NAME = "approvalGroupList",
 
@@ -945,6 +1003,7 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
 
 
 }
+
 
 export enum MESSAGE_DIALOG_BOX {
   YES = "Yes",
@@ -1007,3 +1066,20 @@ export enum TM_SKILL_LEVEL_TABS  {
   FORM_VIEW =    "formView",
   TRAINING =  "training"
 }
+
+export const frequencyTypeList: BasicDropdownElement[] = [ {
+  "id":   '',
+  "name": ''
+}, {
+  "id":   'D',
+  "name": 'Day'
+}, {
+  "id":   'W',
+  "name": 'Week'
+}, {
+  "id":   'M',
+  "name": 'Month'
+}, {
+  "id":   'Y',
+  "name": 'Year'
+} ];

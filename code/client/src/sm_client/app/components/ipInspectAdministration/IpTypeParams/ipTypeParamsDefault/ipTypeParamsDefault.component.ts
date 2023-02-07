@@ -6,7 +6,7 @@ import { IpTypeParamsDefaultService } from './ipTypeParamsDefault.service';
 import { IpTypeParamsService } from '../ipTypeParams.service';
 import { IpTypeParamsDomain } from '../ipTypeParams.domain';
 import { IpTypeParamsCommonController } from '../ipTypeParamsCommonController';
-import { DropDownObjectType } from 'src/sm_client/app/types/utils';
+import { BasicDropdownElement } from 'src/sm_client/app/types/tipBasicTypes';
 
 @Component({
 	selector: 'ip-type-params-default',
@@ -14,7 +14,7 @@ import { DropDownObjectType } from 'src/sm_client/app/types/utils';
   })
 export class IpTypeParamsDefault extends IpTypeParamsCommonController implements OnInit, OnDestroy {
     domain: IpTypeParamsDomain;
-    defaultInspTypeArray: DropDownObjectType[];
+    defaultInspTypeArray: BasicDropdownElement[];
 
     constructor(ipTypeParamsDefaultService: IpTypeParamsDefaultService, ipTypeParamsDomain: IpTypeParamsDomain, 
         ipTypeParamsService: IpTypeParamsService,  public tipSharedService: TipSharedService) {

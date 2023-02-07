@@ -5,7 +5,7 @@ import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular
 import lodash from "lodash";
 import { CorrectiveActionCommonController } from '../correctiveActionCommon.controller';
 import { CorrectiveActionDomain } from '../correctiveAction.domain';
-import { CorrectiveActionService } from '../correctiveAction.svc';
+import { CorrectiveActionService } from '../correctiveAction.service';
 import { TipSharedService } from '../../../sharedTools/tipSharedService.service';
 import { NotificationService } from '../../../common/notification/notification.svc';
 import { UIRouter } from '@uirouter/core';
@@ -31,6 +31,7 @@ import { ConditionFormatColumn, ConditionFormatEvent } from '../../tipBasicCompo
 import { MassRecordLockRequestDTO } from 'src/sm_client/app/common/dataservice/dto/massRecordLockRequestDTO.model';
 import { CaListService } from './caList.service';
 import { CONDITIONAL_FORMAT_COLUMN_MAP, CONDITIONAL_FORMAT_MODULE_NAMES } from '../../tipBasicComponents/tip-condition-format/tip-condition-format.enums';
+import { CaPwadmin } from 'src/sm_client/app/common/dataservice/domain/caPwadmin.model';
 
 
 export interface CaProcessQueryParams extends QueryRequestDTO {
@@ -66,7 +67,7 @@ export class CaListComponent extends CorrectiveActionCommonController implements
     pivotGridContainer: string;
     pivotGridGenericName: string;
     caRowData: any;
-    caPwadmin: any;
+    caPwadmin: CaPwadmin;
     paramsForRecLock: MassRecordLockRequestDTO;
 
     massReassCommForNcCa = new LazyLoadedChildHelper<MassReassCommForNcCaComponent>();
@@ -273,13 +274,13 @@ export class CaListComponent extends CorrectiveActionCommonController implements
                             }
 
                             self.caRowData.isCaViewOnly = false;
-                            self.setCaTypeAllowEdit(self);
+                            self.setCaTypeAllowEdit();
                         });
                     }
                 } else if (lastSelectedRow) {
                     self.changeSelectedRow(false);
                     this.setCurrentRecord(lastSelectedRow);
-                    self.setCaTypeAllowEdit(self);
+                    self.setCaTypeAllowEdit();
                 }
 
                 if (self.mapSource) {
@@ -376,7 +377,7 @@ export class CaListComponent extends CorrectiveActionCommonController implements
                                 }
 
                                 self.caRowData.isCaViewOnly = false;
-                                self.setCaTypeAllowEdit(self);
+                                self.setCaTypeAllowEdit();
                             });
                             self.changeSelectedRow(false);
                         }

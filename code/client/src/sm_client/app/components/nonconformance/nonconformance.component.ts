@@ -293,6 +293,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
     }
 
     ngOnDestroy(): void {
+        super.onDestroy();
     }
 
 	getValidPrevUrls(): string[] {

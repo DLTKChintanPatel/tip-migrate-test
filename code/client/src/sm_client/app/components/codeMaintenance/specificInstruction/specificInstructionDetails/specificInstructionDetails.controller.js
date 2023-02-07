@@ -1,4 +1,4 @@
-// LINT_TAG 4A80AAD677040FC51FE73C8BD570C588B5F3F83764244EECC9A2B45D31A01768
+// LINT_TAG 3138B93240B25CBC4C0B5886EB02E9A357FD24DF99D7DD73FA5EBD9540D41460
 'use strict';
 import $log from 'hlog';
 import SpecificInstructionController from '../specificInstruction.controller';
@@ -35,6 +35,8 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
         this.stateParams = $stateParams;
 
         this.initializeCustomVariable();
+
+        this.summerNoteFonts = [ "Arial", "Courier New", "Georgia", "Impact", "Lucida Console", "Open Sans", "Tahoma", "Times New Roman", "Verdana", "sans-serif" ];
 
         // $('#summernote').summernote('disable');
 
@@ -128,7 +130,8 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
     getSummerNoteConfig() {
         let self = this;
         let config = {
-            'toolbar': [
+            'fontNames': [ "Arial", "Courier New", "Georgia", "Impact", "Lucida Console", "Open Sans", "Tahoma", "Times New Roman", "Verdana" ],
+            'toolbar':   [
                 [ 'headline', [ 'style' ] ],
                 [ 'style', [ 'bold', 'italic', 'underline', 'superscript', 'subscript', 'strikethrough', 'clear' ] ],
                 [ 'fontface', [ 'fontname' ] ],
@@ -149,7 +152,17 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
                         self.updateSpecificInstructionText();
                         //$('#summernote').summernote('insertText', '');
                     }
-                }
+                    if (contents.includes('font-family')) {
+                        let allSpans = $editable[0].querySelectorAll('span');
+                        allSpans.forEach(span => {
+                            let font = span.style.fontFamily;
+                            font = font ? font.replace("\"", "").replace("'", "") : null;
+                            if (font && !self.summerNoteFonts.includes(font)) {
+                                span.style.fontFamily = "sans-serif";
+                            }
+                        });
+                    }
+                },
             },
             'popover': {
                 "image": [],
