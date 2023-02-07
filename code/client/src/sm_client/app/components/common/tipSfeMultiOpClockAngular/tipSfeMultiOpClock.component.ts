@@ -6,9 +6,10 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 import { getVariMessage } from 'src/sm_client/app/utils/tipUtils';
-import { getGridInstance, GridComponent } from '../../tipBasicComponents/grid/grid.component';
+import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
 import { TipGridColumn, TipGridConfig } from '../../tipBasicComponents/grid/grid.types';
 import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from '../enums-angular';
+import { SaveClockOffRequestDTO } from 'src/sm_client/app/common/dataservice/dto/saveClockOffRequestDTO.model';
 
 @Component({
     selector: 'tip-sfe-multi-op-clock',
@@ -32,13 +33,6 @@ export class TipSfeMultiOpClockComponent implements OnInit {
         this.multipleOperationClockOnWarningGridContainer = GRID_CONTAINERS_GENERIC_NAMES.MULTIPLE_OPERATION_CLOCK_ON_WARNING_GRID_CONTAINER;
         this.multipleOperationClockOnWarningGridGenericName = GRID_CONTAINERS_GENERIC_NAMES.MULTIPLE_OPPERATION_CLOCK_ON_WARNING_GRID_GENERIC_NAME;
         $log.info("SfeMultiOpClockController: ", this.parentScope);
-    }
-
-    openMultipleOperationClockWarningModal(): void {
-        this.multipleOperationClockOnWarningGridData = this.gridData ? this.gridData : [];
-        this.multipleOperationClockOnWarningGridConfig = this.getMultipeOperationClockOnWarningGridConfig();
-        showModal('#multipleOperationClockOnWarning');
-        this.firstLoad = true;
     }
 
     getMultipeOperationClockOnWarningGridConfig(): TipGridConfig<SfeClockSubDTO> {
@@ -103,7 +97,7 @@ export class TipSfeMultiOpClockComponent implements OnInit {
     clockOffSelectedRecords(): void {
         hideModal('#multipleOperationClockOnWarning');
         let dataGrid = this.multipleOperationClockOnWarningGrid.getGridInstance();
-        let mutiOpClockWarningSelectedRows = dataGrid ? dataGrid.getSelectedRowsData() : [];
+        let mutiOpClockWarningSelectedRows: SfeClockSubDTO[] = dataGrid ? dataGrid.getSelectedRowsData() : [];
         if (mutiOpClockWarningSelectedRows.length > 0) {
             this.clockOffMultipleRecords(mutiOpClockWarningSelectedRows).then(() => {
                 this.parentScope.multiOpClockModalClickYes(mutiOpClockWarningSelectedRows);
@@ -121,7 +115,7 @@ export class TipSfeMultiOpClockComponent implements OnInit {
     clockOffMultipleRecords(selectedClockRecords: SfeClockSubDTO[]): Promise<void> {
         return new Promise(resolve => {
             if (selectedClockRecords && selectedClockRecords.length > 0) {
-                let params = {
+                let params: SaveClockOffRequestDTO = {
                     "businessUnit": this.parentScope.userData.businessUnit,
                     "sfeClockList": selectedClockRecords
                 };
@@ -146,7 +140,10 @@ export class TipSfeMultiOpClockComponent implements OnInit {
 
     openMultiOpClockWarningModal(): void {
         $log.info("SOFT-UM-003 modal");
-        this.openMultipleOperationClockWarningModal();
+        this.multipleOperationClockOnWarningGridData = this.gridData ? this.gridData : [];
+        this.multipleOperationClockOnWarningGridConfig = this.getMultipeOperationClockOnWarningGridConfig();
+        showModal('#multipleOperationClockOnWarning');
+        this.firstLoad = true;
     }
 }
 
