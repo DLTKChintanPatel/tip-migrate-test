@@ -73,7 +73,7 @@ export class CmActionHistoryComponent extends ChangemanagementCommonController i
         this.activate();
     }
 
-    activate() {
+    activate(): void {
         this.cmRecord = this.domain.getCmRecord();
         if (this.cmRecord && this.cmRecord.cmsn) {
             let dataGrid = this.cmActionHistoryGrid?.getGridInstance();
@@ -139,7 +139,7 @@ export class CmActionHistoryComponent extends ChangemanagementCommonController i
         return gridConfig;
     }
 
-    setActionHistoryComments(mtsn) {
+    setActionHistoryComments(mtsn: number): void {
         this.currentActionHistoryComments = "";
         if (mtsn > 0) {
             let params: MemoRequestDTO = {
@@ -158,7 +158,7 @@ export class CmActionHistoryComponent extends ChangemanagementCommonController i
         }
     }
 
-    setActionHistoryAttachmentSetting(attachmentGrp) {
+    setActionHistoryAttachmentSetting(attachmentGrp: number): void {
         this.commentsAttachSettings = {
             "isViewOnly":          true,
             "moduleType":          "CM",
@@ -172,7 +172,7 @@ export class CmActionHistoryComponent extends ChangemanagementCommonController i
         };
     }
 
-    viewInfoDrillDown(drilldownValue: any, caption: string, drilldownType: InfoDrillDownType) {
+    viewInfoDrillDown(drilldownValue: any, caption: string, drilldownType: InfoDrillDownType): void {
         this.infoDrillDown.loadComponent()
             .then(component => {
                 component.showInfoDrilldown(caption, {
@@ -183,7 +183,7 @@ export class CmActionHistoryComponent extends ChangemanagementCommonController i
             });
     }
 
-    setEditorConfig() {
+    setEditorConfig(): void {
         let editorConfig = getDefaultHtmlEditorConfig();
         editorConfig.height = 350;
         setHtmlConfigToComponent(this.commentHtmlEditor, editorConfig);

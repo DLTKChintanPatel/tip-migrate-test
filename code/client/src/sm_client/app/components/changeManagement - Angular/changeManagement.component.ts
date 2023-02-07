@@ -145,7 +145,7 @@ export class ChangeManagementComponent extends ChangemanagementCommonController 
         this.setEditorConfigDocRev()
     }
 
-    showAuditTrail() {
+    showAuditTrail(): void {
         this.auditTrailComponent.loadComponent()
             .then(element => {
                 element.showAuditTrail("CM", this.domain.cmData.cmRecord.cmsn, this.domain.cmData.cmRecord.businessUnit)
@@ -208,7 +208,7 @@ export class ChangeManagementComponent extends ChangemanagementCommonController 
         this.navigateCmRecord( this.domain.currentGridResults.length );
     }
 
-    createCmRecord() {
+    createCmRecord(): void {
         this.changeManagementService.getCmTypesToCreate(this.userData.businessUnit).subscribe( data => {
             if (data.message) {
                 this.showWarningMessage(data.message);
@@ -222,7 +222,7 @@ export class ChangeManagementComponent extends ChangemanagementCommonController 
         });
     }
 
-    generateCmStyleLabelFromValueForCmCreate(cmTypeList) {
+    generateCmStyleLabelFromValueForCmCreate(cmTypeList): void {
         cmTypeList.forEach(cmType => {
             //Get the presentable label for cmStyle from domain mapping
             cmType.cmStyleLabel = this.getVariMessage(this.domain.CHANAGE_MANAGEMENT_ENUMS.cmStyles[cmType.cmStyle]);
@@ -269,15 +269,14 @@ export class ChangeManagementComponent extends ChangemanagementCommonController 
         return gridConfig;
     }
 
-    cmTypeSelectOKClick () {
+    cmTypeSelectOKClick (): void {
         this.findRefDocumentsOnCmCreationAndInitialize();
     }
 
-    findRefDocumentsOnCmCreationAndInitialize() {
+    findRefDocumentsOnCmCreationAndInitialize(): void {
         if (!isNullOrEmpty(this.cmTypeSelect) && this.cmTypeSelect.cmStyle) {
             switch (this.cmTypeSelect.cmStyle) {
                 case "documentManagementChangeRequest":
-                    //this.findFormLoaded.dmTemplateFindForm = true; May Need to use
                     setTimeout(() => {
                         this.dmDocumentFindForm
                         .loadComponent()
@@ -289,8 +288,7 @@ export class ChangeManagementComponent extends ChangemanagementCommonController 
                     }, 0);
                     break;
                 case "manufacturingPlanChangeRequest":
-                    //this.findFormLoaded.mfgPlanFindForm = true;
-                    setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+                    setTimeout(() => {
                         this.mfgPlanFindForm
                         .loadComponent()
                         .then(element => {
@@ -307,7 +305,7 @@ export class ChangeManagementComponent extends ChangemanagementCommonController 
         }
     }
 
-    selectDmDocumentFind(row: any[]) {
+    selectDmDocumentFind(row: any[]): void {
         if (row) {
             let refDocObj = {
                 "refDocModuleCode": "DM",
@@ -318,7 +316,7 @@ export class ChangeManagementComponent extends ChangemanagementCommonController 
         }
     }
 
-    mfgPlanFindFormGridClickOK(row: GManufacturingPlan[]) {
+    mfgPlanFindFormGridClickOK(row: GManufacturingPlan[]): void {
         if (row) {
             let refDocObj = {
                 "planNumber":   row[0].planNumber,
@@ -328,7 +326,7 @@ export class ChangeManagementComponent extends ChangemanagementCommonController 
         }
     }
 
-    initializeCmCreation(refDocObj = {}) {
+    initializeCmCreation(refDocObj = {}): void {
         let cmType = this.cmTypeSelect;
         let cmData = this.getEmptyCmData();
         cmData.cmRecord = this.getNewCmRecord(cmType);
@@ -462,13 +460,13 @@ export class ChangeManagementComponent extends ChangemanagementCommonController 
         });
     }
 
-    saveChanges() {
+    saveChanges(): void {
         TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
             this.domain.dispatchEvent( "SAVE_CM" );
         });
     }
 
-    cancelChanges() {
+    cancelChanges(): void {
         TipAttachmentBarComponent.cancelAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
             this.domain.setIsCmCreating(false);
             this.domain.setIsCmUpdating(false);
@@ -481,7 +479,7 @@ export class ChangeManagementComponent extends ChangemanagementCommonController 
         });
     }
     
-    cmReportOptionChanged() {
+    cmReportOptionChanged(): void {
         this.reportTypeList = [];
         if (this.processReport.reportOption == "listOfAllCm") {
             this.reportTypeDisable = true;
@@ -518,7 +516,7 @@ export class ChangeManagementComponent extends ChangemanagementCommonController 
     filterReportSetup(): void {
         this.reportTypeList = this.cmProcessReportTypeList.map(item => item.cmRptType);
         if (this.processReport.reportOption == "selectedCurCm") {
-            let reportTypeRelList = this.getReportTypeRelListForCurrentlySelectedCm();
+            let reportTypeRelList: string[] = this.getReportTypeRelListForCurrentlySelectedCm();
             if (reportTypeRelList != null && reportTypeRelList.length > 0) {
                 this.reportTypeList = this.reportTypeList.filter(item => reportTypeRelList.includes(item));
             }
@@ -539,7 +537,7 @@ export class ChangeManagementComponent extends ChangemanagementCommonController 
         this.cmProcessReport = processReportSetup ? processReportSetup : {};
     }
  
-    downloadReport() {
+    downloadReport(): void {
         hideModal('#processReport');
         this.tipDownloadFileComponent
             .downloadFileFromServer({method: "PUT", name: 'cm/cmProcessReport', fields: this.prepParamsForReport()});
@@ -588,10 +586,10 @@ export class ChangeManagementComponent extends ChangemanagementCommonController 
         }
     }
 
-    getReportTypeRelListForCurrentlySelectedCm() {
+    getReportTypeRelListForCurrentlySelectedCm(): string[] {
         let selectedCmType = [];
         selectedCmType.push(this.domain.cmData.cmType.type);
-        let reportTypeRelListForCurCm = this.cmTypeToCmProcessReportList
+        let reportTypeRelListForCurCm: string[] = this.cmTypeToCmProcessReportList
             .filter(item => selectedCmType.includes(item.cmType))
             .map(item => item.cmRptType);
         return reportTypeRelListForCurCm;
@@ -607,7 +605,7 @@ export class ChangeManagementComponent extends ChangemanagementCommonController 
         showModal("#processReport")
     }
 
-    reassignCmPrompt() {
+    reassignCmPrompt(): void {
         let cmRecord = this.domain.getCmRecord();
         let cmType = lodash.cloneDeep(this.domain.cmData.cmType);
         if (!isNullOrEmpty(cmRecord.cmsn)) {
@@ -629,7 +627,7 @@ export class ChangeManagementComponent extends ChangemanagementCommonController 
         }
     }
 
-    reassignCm(event: ReassignFindFormReassignEvent) {
+    reassignCm(event: ReassignFindFormReassignEvent): void {
         const {newWhoResp, reassignComntText, ccLoginId} = event;
         let cmRecord = this.domain.getCmRecord();
         if (!isNullOrEmpty(cmRecord.cmWhoResp) && cmRecord.cmWhoResp == newWhoResp) {
@@ -668,7 +666,7 @@ export class ChangeManagementComponent extends ChangemanagementCommonController 
         this.unlockCm(this.domain.getCmRecord().cmsn);
     }
 
-    createCa() {
+    createCa(): void {
         let propertyMap = {
             "modLinkSn":     "cmsn",
             "caSummary":     "cmSummary",

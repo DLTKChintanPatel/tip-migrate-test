@@ -120,7 +120,6 @@ export class CmClosureComponent extends ChangemanagementCommonController impleme
         this.loadUILayout().then(()=> {
             this.initAttachmentBars();
             this.initUISortingOptions();
-            //this.assingViewDataSources( this.adminDrawerView, this.generalView ); Useless so far I know. Need to Remove. To-DO
             if (!this.isWebAdminAndFromUiConfig() || this.isViewOnlyUIConfig() || this.cmTypeDomain.isScreenReadOnly) {
                 uiLayoutUtils.disableValidationIcons(this.adminDrawerView);
                 uiLayoutUtils.disableValidationIcons(this.generalView);
@@ -237,11 +236,6 @@ export class CmClosureComponent extends ChangemanagementCommonController impleme
 
         this.setupAttachBars( this.closureAttachSettings );
     }
-
-    // assingViewDataSources ( adminDrawerView, generalView ) {
-    //     this.assignUILayoutDataSources( adminDrawerView );
-    //     this.assignUILayoutDataSources( generalView );
-    // } To-DO Remove.
 
     setScreenViewOnly (): void {
         uiLayoutUtils.setScreenViewOnly( this.getCombinedArrayOfAllSection() );

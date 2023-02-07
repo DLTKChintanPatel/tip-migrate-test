@@ -33,12 +33,13 @@ import { DataSegmentFindFormComponent, DataSegmentFindFormEvent } from "../commo
 import { TipInfoDrilldownComponent } from "../common/tipInfoDrilldown/tipInfoDrilldown.component";
 import { listNullOrEmpty } from "../../utils/listUtils";
 import { CmRecord } from "../../common/dataservice/domain/cmRecord.model";
-import { ChangeManagementDomain, CmDomainEvents } from "./changeManagement.domain";
+import { ChangeManagementDomain, CmDomainEvents, ExtendedCmRecord } from "./changeManagement.domain";
 import { TipAttachmentBarComponent } from "../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import { CmProcessStatusRequestDTO } from "../../common/dataservice/dto/cmProcessStatusRequestDTO.model";
 import { ReassigneeFindFormComponent } from "../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component";
 import { LinkedCaCreationParams, TipLinkedCaCreationPromptComponent } from "../tipProcessComponents/tip-linked-ca-creation-prompt/tip-linked-ca-creation-prompt.component";
 import { CustomElementDataDTO } from "../../common/dataservice/dto/customElementDataDTO.model";
+import { CmType } from "../../common/dataservice/domain/cmType.model";
 
 type CmValidationError = {
     [key: string]: string
@@ -933,7 +934,7 @@ export class ChangemanagementCommonController extends BaseComponentController {
         this.domain.recordLockStatusMessage = generateRecordLockInfoMessage(this.vari, recordLockStatus);
     }
 
-    getSubscriptionTokenForCurrentCmRecord(cmsn: number): string {
+    getSubscriptionTokenForCurrentCmRecord(cmsn?: number): string {
         if (!cmsn) {
             cmsn = this.getCurrentRecordSn();
         }
@@ -957,11 +958,11 @@ export class ChangemanagementCommonController extends BaseComponentController {
     }
 
     subscribeCmRecord(): void {
-        // if (this.notificationService) {
-        //     this.unsubscribeCmRecord(); // to make sure only one subscription at a time
-        //     this.notificationService.subscribe(this.getSubscriptionTokenForCurrentCmRecord(), this);
-        //     this.domain.subscribedRecords.push(this.getCurrentRecordSn());
-        // } To-do Implement Subsribe
+        if (this.notificationService) {
+            this.unsubscribeCmRecord(); // to make sure only one subscription at a time
+            this.notificationService.subscribe(this.getSubscriptionTokenForCurrentCmRecord(), this);
+            this.domain.subscribedRecords.push(this.getCurrentRecordSn());
+        }
     }
 
     isGoingToIdentificationToCreate(goingToState: string): boolean {
@@ -1019,9 +1020,9 @@ export class ChangemanagementCommonController extends BaseComponentController {
 
 
     getReassignInfoForProcess() {
-        let cmRecord = this.domain.getCmRecord();
-        let cmType = lodash.cloneDeep(this.domain.cmData.cmType);
-        let reassignInfo : any = { // TO-DO Add proper Type
+        let cmRecord : CmRecord|ExtendedCmRecord = this.domain.getCmRecord();
+        let cmType: CmType = lodash.cloneDeep(this.domain.cmData.cmType);
+        let reassignInfo : any = {
             "reassignCmRecord": true
         };
         switch (cmRecord.cmStatus) {
@@ -1253,11 +1254,11 @@ export class ChangemanagementCommonController extends BaseComponentController {
         return [ lineItem ];
     }
 
-    getUserCanViewPage ( thisScope, screen ) {
+    getUserCanViewPage ( thisScope, screen ): boolean {
         return ( !thisScope.objectIsEmpty( screen ) && screen.accessType != 'N' );
     }
 
-    canReassign() {
+    canReassign(): boolean {
         return (
             this.domain.cmPwadmin && this.domain.cmPwadmin.alwReassign == 'T' &&
             this.domain.selectedCmListRow && this.domain.selectedCmListRow.cmsn > 0 &&
@@ -1265,7 +1266,7 @@ export class ChangemanagementCommonController extends BaseComponentController {
         );
     }
 
-    isReassignAuthorOnly() {
+    isReassignAuthorOnly(): boolean {
         return (
             this.domain.getCmType() &&
             this.domain.getCmType().limitReassignToAuthor &&
@@ -1276,7 +1277,7 @@ export class ChangemanagementCommonController extends BaseComponentController {
         );
     }
 
-    getDefaultContacts( cmRecord) {
+    getDefaultContacts( cmRecord): void {
         if ( cmRecord && cmRecord.cmSupplier ) {
             let params = {
                 "supplier":     cmRecord.cmSupplier,
@@ -1309,7 +1310,7 @@ export class ChangemanagementCommonController extends BaseComponentController {
          !this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, cmRecord.cmWhoResp, this.enums.MODULE_NAME.CM));
     }
 
-    drilldownRevisedBy() {
+    drilldownRevisedBy(): void {
         if ( this.isFromUIConfig ) {
             return;
         }

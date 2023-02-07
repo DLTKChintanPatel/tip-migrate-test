@@ -25,70 +25,70 @@ export class CmActionHistoryService {
         return this.angularDataService.getMemo(params).pipe(map(result => result.body));
     }
 
-    getActionHistoryGridColumns(lang): TipGridColumn[] {
+    getActionHistoryGridColumns(lang: Map<string, string>): TipGridColumn[] {
         let columns: TipGridColumn[] = [
             {
                 "alignment": 'center',
                 "dataField": 'beforeStat',
                 "dataType":  'string',
-                "caption":   lang.STATUS_BEFORE
+                "caption":   lang['STATUS_BEFORE']
             },
             {
                 "alignment": 'center',
                 "dataField": 'afterStat',
                 "dataType":  'string',
-                "caption":   lang.STATUS_AFTER
+                "caption":   lang['STATUS_AFTER']
             },
             {
                 "alignment":    'center',
                 "dataField":    'afterResp',
                 "dataType":     'string',
-                "caption":      lang.AFTER_RESP,
+                "caption":      lang['AFTER_RESP'],
                 "cellTemplate": "actionByViewTemplate"
             },
             {
                 "alignment":    'center',
                 "dataField":    'afterDept',
                 "dataType":     'string',
-                "caption":      lang.AFTER_DEPT,
+                "caption":      lang['AFTER_DEPT'],
                 "cellTemplate": "departmentViewTemplate",
             },
             {
                 "alignment": 'center',
                 "dataField": 'actionDate',
                 "dataType":  'datetime',
-                "caption":   lang.DATE_OF_ACTION
+                "caption":   lang['DATE_OF_ACTION']
             },
             {
                 "alignment": 'center',
                 "dataField": 'prevActionDate',
                 "dataType":  'datetime',
-                "caption":   lang.DATE_OF_PREVIOUS_ACTION
+                "caption":   lang['DATE_OF_PREVIOUS_ACTION']
             },
             {
                 "alignment": 'center',
                 "dataField": 'delayMin',
                 "dataType":  'string',
-                "caption":   lang.ACTION_DELAY_TIME
+                "caption":   lang['ACTION_DELAY_TIME']
             },
             {
                 "alignment":    'center',
                 "dataField":    'actionBy',
                 "dataType":     'string',
-                "caption":      lang.ACTION_BY,
+                "caption":      lang['ACTION_BY'],
                 "cellTemplate": "actionByViewTemplate"
             },
             {
                 "alignment": 'center',
                 "dataField": 'revision',
                 "dataType":  'string',
-                "caption":   lang.REVISION
+                "caption":   lang['REVISION']
             },
             {
                 "alignment":          'center',
                 "dataField":          'agingMtsn',
                 "dataType":           'boolean',
-                "caption":            lang.HAS_COMMENTS,
+                "caption":            lang['HAS_COMMENTS'],
                 "calculateCellValue": (data) => data.agingMtsn ? true : false
             }
         ];
