@@ -263,11 +263,11 @@ export class DmProcessDomain extends EventQueueService<DmDomainEvents,any> imple
         }
     }
 
-    setPwadmin(pwadmin: any): void {
+    setPwadmin(pwadmin: DmPwadmin): void {
         this.pwAdmin = pwadmin;
     }
 
-    getPwadmin(): any {
+    getPwadmin(): DmPwadmin {
         return this.pwAdmin;
     }
 

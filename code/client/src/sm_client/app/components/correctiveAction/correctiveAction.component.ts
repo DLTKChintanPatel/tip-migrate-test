@@ -13,7 +13,7 @@ import { TipAttachmentBarComponent } from "../tipBasicComponents/tip-attachment-
 import { dateToFrmtDate, dateToFrmtDateDetailedWithoutAmPm, frmtDateToDate } from "../../utils/dateUtils";
 import { TipGridConfig } from "../tipBasicComponents/grid/grid.types";
 import { CorrectiveActionDomain, ExtendedCaRecord } from "./correctiveAction.domain";
-import { CorrectiveActionService } from "./correctiveAction.svc";
+import { CorrectiveActionService } from "./correctiveAction.service";
 import { CorrectiveActionCommonController } from "./correctiveActionCommon.controller";
 import { CaReverseRequestDTO } from "../../common/dataservice/dto/caReverseRequestDTO.model";
 import { CaType } from "../../common/dataservice/domain/caType.model";

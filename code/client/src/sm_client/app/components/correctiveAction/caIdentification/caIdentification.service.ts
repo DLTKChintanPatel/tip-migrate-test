@@ -123,7 +123,6 @@ export class CaIdentificationService {
                 "alignment":    'center',
                 "dataField":    'caAssociatedParts.partNumber',
                 "caption":      lang["PART_NUMBER"],
-                "allowEditing": self.caRecord && self.caRecord.caStatus == 'NEW' && self.domain.userHasEditAccess  && self.domain.relatedCaTypeAllowsEdit,
                 "cellTemplate": "associatedPartNumberViewTemplate",
                 "editCellTemplate": "associatedPartNumberEditTemplate"
             },
@@ -167,7 +166,8 @@ export class CaIdentificationService {
                 "dataField": 'modLinkNum',
                 "dataType":  'string',
                 "caption":   lang["DOCUMENT"],
-                "width":     "165px",
+                "width":     "165px",          
+                "allowEditing": true,   
                 "cellTemplate": "linkedDocumentViewTemplate",
                 "editCellTemplate": "linkedDocumentEditTemplate",
             },
