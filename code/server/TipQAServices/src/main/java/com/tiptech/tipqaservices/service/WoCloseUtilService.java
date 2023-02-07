@@ -45,7 +45,8 @@ public class WoCloseUtilService {
             long stepOrder,
             long subStepOrder,
             boolean updateQty,
-            BigDecimal inspectionQty, BigDecimal scrapQty, BigDecimal ncrQty, String whoModified, Date modifiedDate, boolean isFromInterface) throws Exception {
+            BigDecimal inspectionQty, BigDecimal scrapQty, BigDecimal ncrQty,
+            String whoModified, Date modifiedDate, boolean isFromInterface, boolean isVoidingNC) throws Exception {
 
         String woCloseVerificationMsg = null;
         if (StringHelper.isNullorEmpty(workOrder)
@@ -72,7 +73,7 @@ public class WoCloseUtilService {
                 }
                 gWorkOrderOperationSteps.setDateModifiedStep(modifiedDate);
                 gWorkOrderOperationSteps.setWhoModifiedStep(whoModified);
-                woCloseVerificationMsg = updateQtyAndStatusInWOOperationSteps(updateQty, inspectionQty, scrapQty, gWorkOrders.getOrderQty(), ncrQty, gWorkOrderOperationSteps, isFromInterface);
+                woCloseVerificationMsg = updateQtyAndStatusInWOOperationSteps(updateQty, inspectionQty, scrapQty, gWorkOrders.getOrderQty(), ncrQty, gWorkOrderOperationSteps, isFromInterface, isVoidingNC);
             }
         }
         return woCloseVerificationMsg;
@@ -85,7 +86,7 @@ public class WoCloseUtilService {
             BigDecimal orderQty,
             BigDecimal ncrQty,
             GWorkOrderOperationSteps gWorkOrderOperationSteps,
-            boolean isFromInterface) throws Exception {
+            boolean isFromInterface, boolean isVoidingNC) throws Exception {
         String woCloseVerificationMsg = null;
         if (updateQty) {
             BigDecimal qtyInspected = ((inspQty != null) ? inspQty : BigDecimal.ZERO);
@@ -101,7 +102,7 @@ public class WoCloseUtilService {
                 gWorkOrderOperationSteps.setQtyScrap(qtyScrapped);
             }
             BigDecimal qtyNcr = ((ncrQty != null) ? ncrQty : BigDecimal.ZERO);
-            if (gWorkOrderOperationSteps.getQtyNcr()!= null) {
+            if (gWorkOrderOperationSteps.getQtyNcr()!= null && !isVoidingNC) {
                 gWorkOrderOperationSteps.setQtyNcr(gWorkOrderOperationSteps.getQtyNcr().add(qtyNcr));
             } else {
                 gWorkOrderOperationSteps.setQtyNcr(qtyNcr);
