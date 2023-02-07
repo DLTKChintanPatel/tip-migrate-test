@@ -2778,7 +2778,7 @@ public class SnProcDAO extends BaseDAO {
         cr.add( Restrictions.eq( "snsn", snTransHistToUpdate.getSnsn() ) );
         cr.add( Restrictions.eq( "snrev", snTransHistToUpdate.getRevision()) );
         cr.add( Restrictions.eq( "businessUnit",  snTransHistToUpdate.getBusinessUnit() ) );
-        cr.addOrder( Order.desc( "dateModified" ) );
+        cr.addOrder( Order.desc( "snsn" ) );
 
         List<SnTransSpecInstRel> snTransSpecInstRelList = cr.list();
         return snTransSpecInstRelList;
