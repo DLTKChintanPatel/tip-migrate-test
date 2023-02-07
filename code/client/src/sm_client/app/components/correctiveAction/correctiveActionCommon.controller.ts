@@ -14,7 +14,7 @@ import { ElementSpecificDataDTO } from "../../common/dataservice/dto/elementSpec
 import { firstValueFrom } from "../../utils/observableUtils";
 import { TipZoomMemoFormComponent } from "../common/tipZoomMemoForm/tipZoomMemoForm.component";
 import { CaData, CaProcessHeaderInfo, CorrectiveActionDomain, ExtendedCaRecord } from "./correctiveAction.domain";
-import { CorrectiveActionService } from "./correctiveAction.svc";
+import { CorrectiveActionService } from "./correctiveAction.service";
 import { CAListResultDTO } from "../../common/dataservice/dto/cAListResultDTO.model";
 import { dateToFrmtDate, dateToFrmtDateDetailedWithoutAmPm, frmtDateToDate, frmtDateDetailedToDate } from "../../utils/dateUtils";
 import { CustomElementDataDTO } from "../../common/dataservice/dto/customElementDataDTO.model";
@@ -36,6 +36,8 @@ import { hideModal } from "../../utils/htmlComponentUtils";
 import { gridDoubleClick } from "../grid/grid.controller";
 import { tfToBoolean } from "../../utils/tipUtils";
 import { listNullOrEmpty } from "../../utils/listUtils";
+import { RecordLockStatusDTO } from "../../common/dataservice/dto/recordLockStatusDTO.model";
+import { MemoResponseDTO } from "../../common/dataservice/dto/memoResponseDTO.model";
 
 export class CorrectiveActionCommonController extends BaseComponentController {
     focusId: string;
@@ -222,8 +224,7 @@ export class CorrectiveActionCommonController extends BaseComponentController {
             // this.customDataCaptureView = [];
             this.customElementData = {};
             if (params.moduleFk && params.moduleFk != 0 && params.moduleRev && params.moduleRev != 0) {
-                return this.dataService.getAllCustomElements(params).then(result => {
-                    let data = result.data;
+                return firstValueFrom(this.correctiveActionService.getAllCustomElements(params)).then(data => {
                     let message = data.message;
                     if (message) {
                         this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
@@ -378,8 +379,7 @@ export class CorrectiveActionCommonController extends BaseComponentController {
             };
             /** Clear the custom data element values before loading them from DB and setting them. */
             this.clearCustomDataElementValues(elementIdList);
-            return this.dataService.getSavedCustomElementDataForCa(params).then(data => {
-                data = data.data;
+            return firstValueFrom(this.correctiveActionService.getSavedCustomElementDataForCa(params)).then(data => {
                 let message = data.message;
                 if (message) {
                     this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
@@ -602,17 +602,15 @@ export class CorrectiveActionCommonController extends BaseComponentController {
     }
 
     /**Return memotext for mtsn*/
-    getMemoTextByMtsn( mtsn?: number ) {
+    getMemoTextByMtsn( mtsn?: number ): Promise<MemoResponseDTO> {
         let caParams = {
             "businessUnit": this.userData.businessUnit,
             "moduleType":   'CA',
             "rStatus":      'A',
             "mtsn":         mtsn
         };
-        return this.dataService.getMemoText( caParams ).then( data => {
-            if ( data.data ) {
-                return data.data;
-            }
+        return firstValueFrom(this.correctiveActionService.getMemoText(caParams)).then(data => {
+            return data ? data : null;
         } );
     }
 
@@ -624,11 +622,9 @@ export class CorrectiveActionCommonController extends BaseComponentController {
             "rStatus": 'A',
             "mtsn": mtsn
         };
-        return this.dataService.getMemoText(caParams).then(data => {
-            if (data.data) {
-                return data.data;
-            }
-        });
+        return firstValueFrom(this.correctiveActionService.getMemoText(caParams)).then(data => {
+            return data ? data : null;
+        } );
     }
 
     /**Creat custom element data dto for save request*/
@@ -771,7 +767,7 @@ export class CorrectiveActionCommonController extends BaseComponentController {
     }
 
     /**Save screen to custom elements relation in database */
-    updateRecordsToElementsRelation() {
+    updateRecordsToElementsRelation(): void {
         let elementSpecData: ElementSpecificDataDTO[] = [];
         for (let element in this.lookUpUIElementById) {
             if (this.lookUpUIElementById[element].isCustomElement) {
@@ -796,8 +792,8 @@ export class CorrectiveActionCommonController extends BaseComponentController {
                 "screenName": this.name,
                 "businessUnit": this.userData.businessUnit
             };
-            this.dataService.updateRecordsToElementsRelation(params).then(result => {
-                let message = result.data.message;
+            this.correctiveActionService.updateRecordsToElementsRelation(params).subscribe(result => {
+                let message = result.message;
                 if (message) {
                     this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
                     this.showWarningMessage(this.warningMessage);
@@ -912,7 +908,7 @@ export class CorrectiveActionCommonController extends BaseComponentController {
     }
 
     processCa ( params ) {
-        return this.dataService.processCa( params ).then( result => result.data );
+        return this.correctiveActionService.processCa( params ).subscribe( result => result );
     }
 
     unlockCa(casn?: number, cleanup?: any, hideLoadPanel?: boolean) {
@@ -923,36 +919,35 @@ export class CorrectiveActionCommonController extends BaseComponentController {
                 "lockSN": casn,
                 "moduleCode": "CA"
             };
-            this.dataService.unlockCa(params, cleanup, hideLoadPanel);
+            this.correctiveActionService.unlockCa(params, cleanup, hideLoadPanel);
             this.domain.setSelectedViewOnlyStatus(true);
             this.setReassignButton();
             this.updateLockStatus(0, false);
         }
     }
 
-    lockCa(casn: number) {
+    lockCa(casn: number): Promise<RecordLockStatusDTO> {
         if (casn) {
             let params: RecordLockingRequestDTO = {
                 "businessUnit": this.userData.businessUnit,
                 "loginId": this.userData.loginId,
                 "lockSN": casn,
             };
-
-            return this.dataService.lockCa(params).then(result => {
-                if (result && result.data && result.data.lockStatus) {
-                    this.domain.recordLockStatusMessage = generateRecordLockInfoMessage(this.vari, result.data.lockStatus);
-                    if (result.data.lockStatus.lockedBy == this.userData.loginId) {
+            return firstValueFrom(this.correctiveActionService.lockCa(params)).then(result => {
+                if (result && result && result.lockStatus) {
+                    this.domain.recordLockStatusMessage = generateRecordLockInfoMessage(this.vari, result.lockStatus);
+                    if (result.lockStatus.lockedBy == this.userData.loginId) {
                         this.domain.setSelectedViewOnlyStatus(false);
-                        if (result.data.lockStatus.lockedInOtherSession === 'T') {
+                        if (result.lockStatus.lockedInOtherSession === 'T') {
                             return this.tipSharedService.messageDialogBoxService.show("LOCKED_BY_SAME_USER_IN_OTHER_SESSION_DO_YOU_WANT_TO_CONTINUE", this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                                     return this.updateRecordLockWithNewSession("CA", casn).then(() => {
-                                        return result.data.lockStatus;
+                                        return result.lockStatus;
                                     });
                                 } else {
                                     this.updateLockStatus(0, true);
                                 }
-                                return result.data.lockStatus;
+                                return result.lockStatus;
                             });
                         } else {
                             this.updateLockStatus(casn, false);
@@ -961,7 +956,7 @@ export class CorrectiveActionCommonController extends BaseComponentController {
                         this.updateLockStatus(0, true);
                         this.domain.setSelectedViewOnlyStatus(true);
                     }
-                    return result.data.lockStatus;
+                    return result.lockStatus;
                 }
                 return null;
             });
@@ -1035,7 +1030,7 @@ export class CorrectiveActionCommonController extends BaseComponentController {
         this.domain.lockedByOther = lockByOther;
     }
 
-    updateRecordLockWithNewSession(moduleCode: string, lockSn: number) {
+    updateRecordLockWithNewSession(moduleCode: string, lockSn: number): Promise<void> {
         let params: RecordLockingRequestDTO = {
             "businessUnit": this.userData.businessUnit,
             "loginId": this.userData.loginId,
@@ -1043,19 +1038,19 @@ export class CorrectiveActionCommonController extends BaseComponentController {
             "moduleCode": moduleCode
         };
 
-        return this.dataService.updateRecordLockWithNewSession(params).then(data => {
-            if (data.data) {
-                if (data.data.message) {
-                    this.warningMessage = this.vari[0][data.data.message] ? this.vari[0][data.data.message] : data.data.message;
+        return firstValueFrom(this.correctiveActionService.updateRecordLockWithNewSession(params)).then(data => {
+            if (data) {
+                if (data.message) {
+                    this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                } else if (data.data.recordLock) {
-                    this.updateLockStatus(data.data.recordLock.lockSn, false);
+                } else if (data.recordLock) {
+                    this.updateLockStatus(data.recordLock.lockSn, false);
                 }
             }
         });
     }
 
-    checkRecordLockStatus(lockSn: number) {
+    checkRecordLockStatus(lockSn: number): Promise<RecordLockStatusDTO> {
         this.domain.lockedByOther = false;
         this.domain.recordLockStatusMessage = "";
         let params: RecordLockingRequestDTO = {
@@ -1064,23 +1059,23 @@ export class CorrectiveActionCommonController extends BaseComponentController {
             "lockSN": lockSn,
             "moduleCode": "CA"
         };
-        return this.dataService.recordLockStatus(params).then(result => {
-            if (result && result.data) {
-                if (result.data.isLocked && result.data.lockedBy != this.userData.loginId) {
-                    this.domain.recordLockStatusMessage = generateRecordLockInfoMessage(this.vari, result.data);
+        return firstValueFrom(this.correctiveActionService.recordLockStatus(params)).then( result => {
+            if (result) {
+                if (result.isLocked && result.lockedBy != this.userData.loginId) {
+                    this.domain.recordLockStatusMessage = generateRecordLockInfoMessage(this.vari, result);
                     this.updateLockStatus(0, true);
-                } else if (result.data.isLocked && result.data.lockedBy == this.userData.loginId) {
-                    this.domain.recordLockStatusMessage = generateRecordLockInfoMessage(this.vari, result.data);
-                    if (result.data.lockedInOtherSession === 'T') {
+                } else if (result.isLocked && result.lockedBy == this.userData.loginId) {
+                    this.domain.recordLockStatusMessage = generateRecordLockInfoMessage(this.vari, result);
+                    if (result.lockedInOtherSession === 'T') {
                         return this.tipSharedService.messageDialogBoxService.show("LOCKED_BY_SAME_USER_IN_OTHER_SESSION_DO_YOU_WANT_TO_CONTINUE", this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                             if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                                 return this.updateRecordLockWithNewSession("CA", lockSn).then(() => {
-                                    return result.data;
+                                    return result;
                                 });
                             } else {
                                 this.updateLockStatus(0, true);
                             }
-                            return result.data;
+                            return result;
                         });
                     } else {
                         this.updateLockStatus(lockSn, false);
@@ -1088,7 +1083,7 @@ export class CorrectiveActionCommonController extends BaseComponentController {
                 } else {
                     this.updateLockStatus(0, false);
                 }
-                return result.data;
+                return result;
             }
 
             return null;

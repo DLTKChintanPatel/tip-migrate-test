@@ -1645,6 +1645,15 @@ import { CriteriaUsageListResponseDTO } from './dto/criteriaUsageListResponseDTO
 import { CorrectiveActionCleanupRequestDTO } from './dto/correctiveActionCleanupRequestDTO.model';
 import { CaCustomDataSaveRequestDTO } from './dto/caCustomDataSaveRequestDTO.model';
 import { ModelNumberInfoResponseDTO } from './dto/modelNumberInfoResponseDTO.model';
+import { CaCustomDataGetRequestDTO } from './dto/caCustomDataGetRequestDTO.model';
+import { CaCustomDataGetResponseDTO } from './dto/caCustomDataGetResponseDTO.model';
+import { ApprGroupsListResponseDTO } from './dto/apprGroupsListResponseDTO.model';
+import { ApprovalGroupSuppRelRequestDTO } from './dto/approvalGroupSuppRelRequestDTO.model';
+import { ApprovalGroupSuppRelResponseDTO } from './dto/approvalGroupSuppRelResponseDTO.model';
+import { ApprGrSuppRelAddDeleteRequestDTO } from './dto/apprGrSuppRelAddDeleteRequestDTO.model';
+import { ApprGroupsLoginRelationResponseDTO } from './dto/apprGroupsLoginRelationResponseDTO.model';
+import { ApprGroupsRelUpdateRequestDTO } from './dto/apprGroupsRelUpdateRequestDTO.model';
+import { removeApprGroupRelRequestDTO } from './dto/removeApprGroupRelRequestDTO.model';
 
 
 const HTTP = new WeakMap();
@@ -4542,6 +4551,22 @@ export class AngularDataService {
         return this.doPut<CaProcessResponseDTO>('ca/processCa', params);
     }
 
+    unlockCa(params: RecordLockingRequestDTO, cleanup: boolean, hideLoadPanel: boolean) {
+        if (cleanup) {
+            return this.doSyncPut<RecordLockingResponseDTO>('ca/unlock', params, hideLoadPanel);
+        } else {
+            return this.doPut<RecordLockingResponseDTO>('ca/unlock', params, hideLoadPanel);
+        }
+    }
+
+    lockCa(params: RecordLockingRequestDTO) {
+        return this.doPut<RecordLockingResponseDTO>('ca/lock', params);
+    }
+
+    getSavedCustomElementDataForCa(params: CaCustomDataGetRequestDTO) {
+        return this.doPut<CaCustomDataGetResponseDTO>('ca/dataCapture/getSavedData', params);
+    }
+
     getCaPwAdmin(params: pwAdminRequestDTO) {
         return this.doPut<caPwAdminResponseDTO>('ca/pwAdmin', params);
     }
@@ -6525,7 +6550,7 @@ getExportLicenseAuditTrailData(params: ExportLicenseGetRequestDTO) {
     activateOrDeleteLoginId(params: DeleteLoginIdRequestDTO) {
         return this.doPut<LoginIdResponseDTO>("activateOrDeleteLoginId", params);
     }
-    getGtToolUse(params: GtToolUseRequestDTO) {
+ getGtToolUse(params: GtToolUseRequestDTO) {
         return this.doPut<GtToolUseResponsetDTO>('gt/getGtToolUse', params);
     }
 
@@ -6914,7 +6939,6 @@ getExportLicenseAuditTrailData(params: ExportLicenseGetRequestDTO) {
         return this.doPut<CriteriaUsageListResponseDTO>('ipMaintenance/getIpCriteriaUsageList', params);
     }
 
-
     saveAndCleanupCa(params: CorrectiveActionCleanupRequestDTO, cleanup: boolean) {
         if (cleanup) {
             return this.doSyncPut<CaCreateOrUpdateResponseDTO>('ca/cleanup', params);
@@ -6929,4 +6953,41 @@ getExportLicenseAuditTrailData(params: ExportLicenseGetRequestDTO) {
    getModelNumberInfo(params: FindFormModelNumberRequestDTO) {
         return this.doPut<ModelNumberInfoResponseDTO>('find/getModelNumberInfo', params);
     }
+
+  updateApprovalGroup(params: ApprGroupsRequestDTO) {
+        return this.doPut<ResultDTO>("ac/updateApprovalGroup", params);
+    }
+
+    findApprovalGroup(params: ApprGroupsRequestDTO) {
+        return this.doPut<ApprGroupsListResponseDTO>("ac/getApprovalGroupsList", params);
+    }
+
+    addOrDeleteApprGrSuppRel(params: ApprGrSuppRelAddDeleteRequestDTO) {
+        return this.doPut<ApprovalGroupSuppRelResponseDTO>('ac/addOrDeleteApprGrSuppRel', params);
+    }
+
+    getApprovalGroupSupplierAccessList(params: ApprovalGroupSuppRelRequestDTO) {
+        return this.doPut<ApprovalGroupSuppRelResponseDTO>('ac/apprGroupSuppAccessList', params);
+    }
+
+    getApprovalGroupSupplierAccessAuditList(params: ApprovalGroupSuppRelRequestDTO) {
+        return this.doPut<ApprovalGroupSuppRelResponseDTO>('ac/apprGroupSuppAccessAuditList', params);
+    }
+
+    getApprovalLoginIdRelation(params: ApprGroupsRequestDTO) {
+        return this.doPut<ApprGroupsLoginRelationResponseDTO>("ac/getApprGroupsRelationList", params);
+    }
+
+    updateApprovalLoginIdRelation(params: ApprGroupsRelUpdateRequestDTO ) {
+        return this.doPut<ApprGroupsLoginRelationResponseDTO>("ac/updateApprovalGroupRel", params);
+    }
+
+    removeApprovalLoginIdRelation(params: removeApprGroupRelRequestDTO) {
+        return this.doPut<ResultDTO>("ac/removeApprovalGroupRel", params);
+    }
+
+    getApprGrpRelationOverview(params: ApprGroupsRequestDTO) {
+        return this.doPut<ApprGroupsOverviewResponseDTO>("ac/getApprGrpRelationOverview", params);
+    }
+
 }

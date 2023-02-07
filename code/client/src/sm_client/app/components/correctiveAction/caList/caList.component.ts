@@ -5,7 +5,7 @@ import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular
 import lodash from "lodash";
 import { CorrectiveActionCommonController } from '../correctiveActionCommon.controller';
 import { CorrectiveActionDomain } from '../correctiveAction.domain';
-import { CorrectiveActionService } from '../correctiveAction.svc';
+import { CorrectiveActionService } from '../correctiveAction.service';
 import { TipSharedService } from '../../../sharedTools/tipSharedService.service';
 import { NotificationService } from '../../../common/notification/notification.svc';
 import { UIRouter } from '@uirouter/core';

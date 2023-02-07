@@ -105,9 +105,8 @@ import { GageRRModule } from "./gageAndTool/process/gageRR/gageRR.module";
 import { OperationCodeModule } from "./codeMaintenance/operationCode/operationCode.module";
 import { RecordToolUsageModule } from "./gageAndTool/process/transactions/recordToolUsage/recordToolUsage.module"
 import { SpecificCriteriaModule } from "./codeMaintenance/specificCriteria/specificCriteria.module";
+import { ApprovalGroupModule } from "./codeMaintenance/approvalGroup/approvalGroup.module";
 import { DmProcessModule } from "./documentManagement/dmProcess/dmProcess.module";
-
-
 
 @NgModule({
   imports: [
@@ -219,6 +218,7 @@ import { DmProcessModule } from "./documentManagement/dmProcess/dmProcess.module
     IssuedToUpdateModule,
     RecordToolUsageModule,
     SpecificCriteriaModule,
+    ApprovalGroupModule,
     DmProcessModule
   ],
   entryComponents: []
