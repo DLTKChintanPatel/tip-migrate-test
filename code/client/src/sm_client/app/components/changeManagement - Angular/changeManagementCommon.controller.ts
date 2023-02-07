@@ -232,22 +232,6 @@ export class ChangemanagementCommonController extends BaseComponentController {
         return this.domain.getCmRecord() && this.domain.getCmRecord().cmsn && this.domain.cmPwadmin && (this.domain.cmPwadmin.allowSubscribeOwnLogin === 'T' || this.domain.cmPwadmin.allowSubscribeAllLogin === 'T');
     }
 
-    openSubscriptionPromp() {
-        /*this.findFormLoaded.subscriptionPrompt = true;
-        let params = {
-            "cmsn":                   this.domain.getCmRecord().cmsn,
-            "allowSubscribeOwnLogin": this.domain.cmPwadmin.allowSubscribeOwnLogin,
-            "allowSubscribeAllLogin": this.domain.cmPwadmin.allowSubscribeAllLogin,
-            "supplier":               this.domain.getCmRecord().cmSupplier,
-            "siteCode":               this.domain.getCmRecord().siteCode,
-            "supplierRestricted":     this.domain.supplierRestrictionObj.supplierRestricted
-        };
-        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
-            openCmSubscriptionPrompt(params);
-        }, 0); */
-        // To-do Implement Later.
-    }
-
     getCmRecordToRead() {
         return lodash.cloneDeep(this.domain.getCmRecord());
     }

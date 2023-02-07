@@ -245,7 +245,7 @@ export class CmIdentificationComponent extends ChangemanagementCommonController 
         return attachmentSettingsArray.filter(settings => settings);
     }
 
-    isIdentificationViewOnly() {
+    isIdentificationViewOnly(): boolean {
         return this.isFromUIConfig || this.isScreenReadOnly() || this.cmRecord.cmStatus != 'NEW';
     }
 
@@ -278,7 +278,7 @@ export class CmIdentificationComponent extends ChangemanagementCommonController 
     }
 
     /** Disable and enable field based on CM type */
-    enableDisableField() {
+    enableDisableField(): void {
         if (this.domain.getCmType()) {
             let uiElementsToEnableDisableFields = this.getUiElementsToCmTypeValidationFields();
             let uiElementsKey = Object.keys(uiElementsToEnableDisableFields);
@@ -295,7 +295,7 @@ export class CmIdentificationComponent extends ChangemanagementCommonController 
         }
     }
 
-    setElementState(element: string|number, readOnlyValue, validateValue: string, isRequired, forceRequired) {
+    setElementState(element: string|number, readOnlyValue, validateValue: string, isRequired, forceRequired): void {
         let uiElement = this.lookUpUIElementById.get(element);
         if (!uiElement) {
             return;
@@ -307,7 +307,7 @@ export class CmIdentificationComponent extends ChangemanagementCommonController 
         uiElement.forceRequired = this.isTrueValue(forceRequired);
     }
 
-    setElementReadOnlyBasedOnOtherFactors(uiElement) {
+    setElementReadOnlyBasedOnOtherFactors(uiElement): void {
         if (uiElement.id == "cmSupplier" || uiElement.id == "siteCode") {
             uiElement.isReadOnly = this.userData.restrictSupplier ? true : uiElement.isReadOnly;
         }
@@ -327,20 +327,20 @@ export class CmIdentificationComponent extends ChangemanagementCommonController 
         return false;
     }
 
-    uiConfigSetup() {
+    uiConfigSetup(): void {
         this.activateTypeCodeSetup();
         this.assignTypeCodeChangeEvent();
     }
 
-    activateTypeCodeSetup() {
+    activateTypeCodeSetup(): void {
         uiLayoutUtils.activateTypeCodeSetup(this.getCombinedArrayOfAllSection());
     }
 
-    assignTypeCodeChangeEvent() {
+    assignTypeCodeChangeEvent(): void {
         uiLayoutUtils.assignTypeCodeChangeEvent(this.getCombinedArrayOfAllSection(), this.updateCmType.bind(this));
     }
 
-    updateCmType() {
+    updateCmType(): void {
         if (this.isWebAdminAndFromUiConfig()) {
             this.updateCustomElementsValidations();
             this.cmTypeDomain.recordEdited = true;
@@ -363,7 +363,7 @@ export class CmIdentificationComponent extends ChangemanagementCommonController 
         }
     }
 
-    setIsRequiredBasedOnPoNumber(self) {
+    setIsRequiredBasedOnPoNumber(self): void {
         self.lookUpUIElementById.get("cmPo").isRequired = self.domain.getCmType().poNumberValidate == 'V';
         self.lookUpUIElementById.get("cmLn").isRequired = self.domain.getCmType().poNumberValidate == 'V';
         self.lookUpUIElementById.get("releaseNum").isRequired = self.domain.getCmType().poNumberValidate == 'V';
@@ -398,22 +398,23 @@ export class CmIdentificationComponent extends ChangemanagementCommonController 
         return Promise.resolve();
     }
 
-    processUILayoutString(uiLayoutObj) {
+    processUILayoutString(uiLayoutObj): void {
         let allSavedElements = uiLayoutUtils.createAndLoadLookUpMap([ uiLayoutObj.adminDrawerView, uiLayoutObj.partView, uiLayoutObj.criticalView, uiLayoutObj.standardView, uiLayoutObj.referenceDocView ]);
         let allDefaultElements = uiLayoutUtils.createAndLoadLookUpMap([ this.adminDrawerView, this.partView, this.criticalView, this.standardView, this.referenceDocView ]);
-        let viewList = [ 'adminDrawerView', 'partView', 'criticalView', 'standardView', 'referenceDocView' ];
+        let viewList: string[] = [ 'adminDrawerView', 'partView', 'criticalView', 'standardView', 'referenceDocView' ];
         viewList.forEach(item => {
             this.mergeUiLayout(item, uiLayoutObj, allSavedElements, allDefaultElements);
         });
     }
 
-    mergeUiLayout(viewName, uiLayoutObj, allSavedElements, allDefaultElements) {
+    mergeUiLayout(viewName: string, uiLayoutObj: TipQaUiElement[], allSavedElements: Map<string|number, TipQaUiElement>, 
+        allDefaultElements: Map<string|number, TipQaUiElement>): void {
         if (uiLayoutObj[viewName]) {
             this[viewName] = uiLayoutUtils.mergeUiLayout(uiLayoutObj[viewName], this[viewName], allSavedElements, allDefaultElements);
         }
     }
 
-    saveConfiguration() {
+    saveConfiguration(): void {
         this.updateRecordsToElementsRelation();
         let adminDrawerView = uiLayoutUtils.getViewWithoutDataSources(this.adminDrawerView);
         let partView = uiLayoutUtils.getViewWithoutDataSources(this.partView);
@@ -522,7 +523,7 @@ export class CmIdentificationComponent extends ChangemanagementCommonController 
         }
     }
 
-    getReadOnlyCmRecordOnThisScreen() {
+    getReadOnlyCmRecordOnThisScreen() : CmRecord | ExtendedCmRecord {
         return lodash.cloneDeep(this.cmRecord);
     }
 
@@ -611,7 +612,7 @@ export class CmIdentificationComponent extends ChangemanagementCommonController 
 
     updateSiteCode(siteCodeReadOnly): void {
         if (this.cmRecord) {
-            if (this.userData.restrictSupplier && this.isNullOrEmptyZeroAsNotNull(this.cmRecord.siteCode)) {
+            if (this.userData.restrictSupplier && isNullOrEmpty(this.cmRecord.siteCode)) {
                 this.cmRecord.siteCodeList = [];
                 let siteCodeList: string[] = [];
                 let cmSupplier = this.cmRecord.cmSupplier;
@@ -655,14 +656,14 @@ export class CmIdentificationComponent extends ChangemanagementCommonController 
         }
     }
 
-    openPoNumberFindForm() {
+    openPoNumberFindForm(): void {
         this.poNumberFindForm.loadComponent()
             .then(element => {
                 element.showFindForm(this, false);
             })
     }
 
-    poNumberFindFormGridClickOK(selectedRow) {
+    poNumberFindFormGridClickOK(selectedRow): void {
         if (this.cmRecord) {
             this.cmRecord.cmPo = selectedRow[0].poNumber;
             this.cmRecord.cmLn = selectedRow[0].poLine;
@@ -675,7 +676,7 @@ export class CmIdentificationComponent extends ChangemanagementCommonController 
         }
     }
 
-    openSupPartFindForm() {
+    openSupPartFindForm(): void {
         this.focusId = 'cmSupPn';
         this.alternateFindForm.loadComponent()
             .then(element => {
@@ -683,7 +684,7 @@ export class CmIdentificationComponent extends ChangemanagementCommonController 
             })
     }
     
-    openMfgPartFindForm() {
+    openMfgPartFindForm(): void {
         this.focusId = 'mfgPartNumber';
         this.alternateFindForm.loadComponent()
             .then(element => {
@@ -691,7 +692,7 @@ export class CmIdentificationComponent extends ChangemanagementCommonController 
             })
     }
 
-    alternatePartGridClickOK(selectedRows: AlternatePartFindFormEvent) {
+    alternatePartGridClickOK (selectedRows: AlternatePartFindFormEvent): void {
         const selectedRow = selectedRows[0];
         if (this.cmRecord) {
             if (this.focusId == 'cmSupPn') {
@@ -708,14 +709,14 @@ export class CmIdentificationComponent extends ChangemanagementCommonController 
         }
     }
 
-    openPartNumberFindForm() {
+    openPartNumberFindForm(): void {
         this.partNumberFindForm.loadComponent()
             .then(element => {
                 element.showFindForm(false);
             })
     }
 
-    partNumberFindFormGridClickOK(selectedRow: PartNumberFindFormEvent) {
+    partNumberFindFormGridClickOK(selectedRow: PartNumberFindFormEvent): void {
         if (selectedRow && selectedRow.length > 0 && selectedRow[0]) {
             this.partInfoFromItemMaster(selectedRow[0]);
         }
@@ -724,7 +725,7 @@ export class CmIdentificationComponent extends ChangemanagementCommonController 
         this.doFocus();
     }
 
-    partInfoFromItemMaster(rec) {
+    partInfoFromItemMaster(rec): void {
         if (this.cmRecord) {
             this.cmRecord.cmPn = rec.partNumber;
             this.cmRecord.partDescription = rec.partDesc;
@@ -742,14 +743,14 @@ export class CmIdentificationComponent extends ChangemanagementCommonController 
         }
     }
 
-    openProductGroupFindForm() {
+    openProductGroupFindForm(): void {
         this.productGroupFindForm.loadComponent()
             .then(element => {
                 element.showFindForm(false);
             })
     }
 
-    productGroupFindFormGridClickOK(selectedRow: ProductGroupFindFormEvent) {
+    productGroupFindFormGridClickOK(selectedRow: ProductGroupFindFormEvent): void {
         if (this.cmRecord) {
             this.cmRecord.productGroup = selectedRow[0].productGroup;
             this.dataModified();
@@ -758,14 +759,14 @@ export class CmIdentificationComponent extends ChangemanagementCommonController 
         }
     }
 
-    openProductSubGroupFindForm() {
+    openProductSubGroupFindForm(): void {
         this.productSubGroupFindForm.loadComponent()
             .then(element => {
                 element.showFindForm(false);
             })
     }
 
-    productSubGroupFindFormGridClickOK(selectedRow: ProductSubGroupFindFormEvent) {
+    productSubGroupFindFormGridClickOK(selectedRow: ProductSubGroupFindFormEvent): void {
         if (this.cmRecord) {
             this.cmRecord.productSubgroup = selectedRow[0].productSubgroup;
             this.dataModified();
@@ -774,14 +775,14 @@ export class CmIdentificationComponent extends ChangemanagementCommonController 
         }
     }
 
-    openContractFindForm() {
+    openContractFindForm(): void {
         this.contractFindForm.loadComponent()
             .then(element => {
                 element.showFindForm(false);
             })
     }
 
-    contractFindFormGridClickOK(selectedRow: ContractFindFormEvent) {
+    contractFindFormGridClickOK(selectedRow: ContractFindFormEvent): void {
         if (this.cmRecord) {
             this.cmRecord.cmContract = selectedRow[0].contract;
             if (selectedRow[0].project) {
@@ -793,14 +794,14 @@ export class CmIdentificationComponent extends ChangemanagementCommonController 
         }
     }
 
-    projectFindForm() {
+    projectFindForm(): void {
         this.projectFindFormComponent.loadComponent()
             .then(element => {
                 element.showFindForm(false);
             })
     }
 
-    projectFindFormGridClickOK(projectRowData: ProjectFindFormEvent) {
+    projectFindFormGridClickOK(projectRowData: ProjectFindFormEvent): void {
         if (this.cmRecord) {
             this.cmRecord.cmProject = projectRowData[0].project;
             this.populateProjectRelatedFields(projectRowData[0]);
@@ -839,7 +840,7 @@ export class CmIdentificationComponent extends ChangemanagementCommonController 
         }
     }
 
-    openProgramFindForm() {
+    openProgramFindForm(): void {
         let findFormParams: any = {};
         findFormParams.moduleType = "CM";
         findFormParams.useContractToProgram = "F";
@@ -852,7 +853,7 @@ export class CmIdentificationComponent extends ChangemanagementCommonController 
             })
     }
 
-    programFindFormGridClickOK(programRowData: ProgramFindFormEvent) {
+    programFindFormGridClickOK(programRowData: ProgramFindFormEvent): void {
         if (this.cmRecord) {
             this.cmRecord.cmProgramcode = programRowData[0].programCode;
             this.dataModified();
@@ -861,14 +862,14 @@ export class CmIdentificationComponent extends ChangemanagementCommonController 
         }
     }
 
-    openCustomerFindForm() {
+    openCustomerFindForm(): void {
         this.customerFindForm.loadComponent()
             .then(element => {
                 element.showFindForm();
             })
     }
 
-    customerFindFormGridClickOK(selectedRow: CustomerFindFormEvent) {
+    customerFindFormGridClickOK(selectedRow: CustomerFindFormEvent): void {
         if (this.cmRecord) {
             this.cmRecord.customerNumber = selectedRow[0].customer;
             this.dataModified();
@@ -877,14 +878,14 @@ export class CmIdentificationComponent extends ChangemanagementCommonController 
         }
     }
 
-    openLoginIdFindForm() {
+    openLoginIdFindForm(): void {
         this.loginIdFindForm.loadComponent()
             .then(element => {
                 element.showFindForm();
             })
     }
 
-    loginIdFindFormGridClickOK(rows: LoginIdFindFormEvent) {
+    loginIdFindFormGridClickOK(rows: LoginIdFindFormEvent): void {
         this.cmRecord.owner = rows[0].loginId;
         this.isOwnerValid = true;
         this.dataModified();
@@ -905,14 +906,14 @@ export class CmIdentificationComponent extends ChangemanagementCommonController 
         return Promise.resolve();
     }
 
-    openSupplierFindForm() {
+    openSupplierFindForm(): void {
         this.supplierFindForm.loadComponent()
             .then(element => {
                 element.showFindForm();
             })
     }
 
-    supplierFindFormGridClickOK(supplierRowsData: SupplierFindFormEvent) {
+    supplierFindFormGridClickOK(supplierRowsData: SupplierFindFormEvent): void {
         const supplierRowData = supplierRowsData[0];
         if (this.cmRecord) {
             this.cmRecord.cmSupplier = supplierRowData.supplierNumber;
@@ -924,7 +925,7 @@ export class CmIdentificationComponent extends ChangemanagementCommonController 
         }
     }
 
-    lookupPartNumber () {
+    lookupPartNumber (): void {
         if (this.cmRecord && this.cmRecord.cmPn) {
             this.loadPartNumberDetails(this.cmRecord.cmPn)
                 .then(() => this.dataModified());
@@ -933,41 +934,41 @@ export class CmIdentificationComponent extends ChangemanagementCommonController 
         }
     }
 
-    openAddDataSegment(fromEngr?: boolean) {
+    openAddDataSegment(fromEngr?: boolean): void {
         this.dataSegmentFindForm.loadComponent()
             .then(element => super.addDataSegment(element, fromEngr))
     }
 
-    drilldownBuyer() {
+    drilldownBuyer(): void {
         this.showInfoDrilldownFrom(this.cmRecord.cmBuyer, this.vari[0].PART_BUYER, this.enums.INFO_DRILLDOWN_TYPE.BUYER);
     }
 
-    drilldownPlanner() {
+    drilldownPlanner(): void {
         this.showInfoDrilldownFrom(this.cmRecord.planner, this.vari[0].PART_PLANNER, this.enums.INFO_DRILLDOWN_TYPE.PLANNER);
     }
 
-    supplierDrillDownOpen() {
+    supplierDrillDownOpen(): void {
         this.showInfoDrilldownFrom(this.cmRecord.cmSupplier, this.vari[0].SUPPLIER, this.enums.INFO_DRILLDOWN_TYPE.SUPPLIER, this.cmRecord.siteCode);
     }
 
-    partNumberDrillDownOpen() {
+    partNumberDrillDownOpen(): void{
         this.showInfoDrilldownFrom(this.cmRecord.cmPn, this.vari[0].PART_NUMBER, this.enums.INFO_DRILLDOWN_TYPE.PARTNUMBER);
     }
 
-    ownerDrillDownOpen() {
+    ownerDrillDownOpen(): void {
         this.showInfoDrilldownFrom(this.cmRecord.owner, this.vari[0].OWNER, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
     }
 
     //Author
-    drilldownCmInspector() {
+    drilldownCmInspector(): void {
         this.showInfoDrilldownFrom(this.cmRecord.cmInspector, this.vari[0].AUTHOR, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
     }
 
-    drilldownRevisedBy() {
+    drilldownRevisedBy(): void {
         this.showInfoDrilldownFrom(this.cmRecord.whoModified, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
     }
 
-    showInfoDrilldownFrom(fieldData: string, caption: string, type: number, fieldData2?: string) {
+    showInfoDrilldownFrom(fieldData: string, caption: string, type: number, fieldData2?: string): void {
         if (!isNullOrEmpty(fieldData) && type != null) {
             this.infoDrillDownComponent.loadComponent()
                 .then(element => {
@@ -1003,7 +1004,7 @@ export class CmIdentificationComponent extends ChangemanagementCommonController 
         };
     }
 
-    defaultUiFields() {
+    defaultUiFields(): void {
         this.adminDrawerView = [
             {
                 "id":                      "cmProjectDesc",
@@ -1617,7 +1618,7 @@ export class CmIdentificationComponent extends ChangemanagementCommonController 
                 "isReadOnly":              false,
                 "dataSource":              this.cmRecord,
                 "bindValue":               "customerNumber",
-                "ngClickEvent":            "openCustomerFindForm",
+                "ngClickEvent":            this.openCustomerFindForm.bind(this),
                 "ngChangeEvent":           this.tipUiDataModified.bind(this),
                 "maxlength":               30,
                 "isLockIconVisible":       true,

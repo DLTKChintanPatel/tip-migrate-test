@@ -260,32 +260,6 @@
     </div>
 </div>
 
-<!-- General warning model -->
-<!-- <div class="modal2" id="warningMessCm" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel" style="margin-top: 40px;">
-    <div class="modal-dialog" role="document">
-        <div class="modal-content">
-            <div class="modal-body" style="white-space:pre-line;">
-                {{warningMessage}}
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" [attr.title]="vari[0].OK" ><div class="fixed-length" style="width: 30px;">{{ vari[0].OK }}</div></button>
-            </div>
-        </div>
-    </div>
-</div> -->
-
-<!-- <tipinfodrilldownform lang='vari[0]' pagescope='vm' *ngIf="findFormLoaded.infoDrillDown"></tipinfodrilldownform>
-<tipcmsubscription lang='vari[0]' pagescope='vm' *ngIf="findFormLoaded.subscriptionPrompt"></tipcmsubscription>
-<tipreassigneefindform lang="vari[0]" pagescope="vm" ></tipreassigneefindform>
-<tipdmtemplatefindform lang="vari[0]" *ngIf="findFormLoaded.dmTemplateFindForm" pagescope="vm"></tipdmtemplatefindform>
-<tipmfgplanfindform lang="vari[0]" *ngIf="findFormLoaded.mfgPlanFindForm" pagescope="vm"></tipmfgplanfindform>
-<tipdmnumberfindform lang="vari[0]" pagescope="vm"></tipdmnumberfindform>
-<tipnonconformancefindform lang="lang" pagescope="vm"></tipnonconformancefindform>
-<tipcorrectiveactionfindform lang="vari[0]" pagescope="vm"></tipcorrectiveactionfindform>
-<tipcomplaintfindform lang="vari[0]" pagescope="vm"></tipcomplaintfindform>
-<tipchangemanagementfindform lang="vari[0]" pagescope="vm"></tipchangemanagementfindform>
-<tiplinkedcacreationprompt lang='vari[0]' pagescope='vm' *ngIf="findFormLoaded.linkedCaCreation"></tiplinkedcacreationprompt> -->
-<!-- Audit Trail modal -->
 <tip-audit-trail [vari]="vari"></tip-audit-trail>
 <tip-info-drill-down *ngIf="infoDrillDown.componentLoaded" [lang]="vari[0]"></tip-info-drill-down>
 <tip-reassignee-find-form *ngIf="reassignFindForm.componentLoaded" [lang]="vari[0]"
@@ -299,3 +273,5 @@
 <tip-download-file [vari]="vari"></tip-download-file>
 <tip-linked-ca-creation-prompt #linkedCaCreationPrompt *ngIf="linkedCaCreationPrompt.componentLoaded" [vari]="vari" (cancelCreationUnlock)="cancelCreationUnlock()"></tip-linked-ca-creation-prompt>
 <tip-cm-subscription [vari]="vari" *ngIf="cmSubscriptionComponent.componentLoaded"></tip-cm-subscription>
+<tip-dm-document-find-form [lang]="vari[0]" *ngIf="dmDocumentFindForm.componentLoaded" (onOkClicked)="selectDmDocumentFind($event)"></tip-dm-document-find-form>
+<tip-mfg-plan-find-form [lang]="vari[0]" *ngIf="mfgPlanFindForm.componentLoaded" (onOkClicked)="mfgPlanFindFormGridClickOK($event)"></tip-mfg-plan-find-form>

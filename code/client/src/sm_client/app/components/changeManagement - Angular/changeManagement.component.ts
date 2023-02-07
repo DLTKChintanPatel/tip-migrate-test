@@ -40,6 +40,7 @@ import dxHtmlEditor from "devextreme/ui/html_editor";
 import { CmTypeHist } from "../../common/dataservice/domain/cmTypeHist.model";
 import { CmReverseRequestDTO } from "../../common/dataservice/dto/cmReverseRequestDTO.model";
 import { CmSubscriptionComponent } from "./cmSubscription/cm-subscription.component";
+import { GManufacturingPlan } from "../../common/dataservice/domain/gManufacturingPlan.model";
 
 type ProcessReportOption = {
     reportType?: any;
@@ -306,34 +307,22 @@ export class ChangeManagementComponent extends ChangemanagementCommonController 
         }
     }
 
-    dmDocumentFindClickCancel() {
-        //this.findFormLoaded.dmTemplateFindForm = false;
-        this.cancelChanges(); /// TO-do implement. Need to add Emit in Find Forms.
-    }
-
-    selectDmDocumentFind(row) {
-        //this.findFormLoaded.dmTemplateFindForm = false;
+    selectDmDocumentFind(row: any[]) {
         if (row) {
             let refDocObj = {
                 "refDocModuleCode": "DM",
-                "refDocSequence":   row.dmsn,
-                "refDocRevision":   row.docRev
+                "refDocSequence":   row[0].dmsn,
+                "refDocRevision":   row[0].docRev
             };
             this.initializeCmCreation(refDocObj);
         }
     }
 
-    mfgPlanFindFormGrindClickCancel() {
-        //this.findFormLoaded.mfgPlanFindForm = false;
-        this.cancelChanges();
-    }
-
-    mfgPlanFindFormGridClickOK(row) {
-      //  this.findFormLoaded.mfgPlanFindForm = false;
+    mfgPlanFindFormGridClickOK(row: GManufacturingPlan[]) {
         if (row) {
             let refDocObj = {
-                "planNumber":   row.planNumber,
-                "planRevision": row.planRevision
+                "planNumber":   row[0].planNumber,
+                "planRevision": row[0].planRevision
             };
             this.initializeCmCreation(refDocObj);
         }
@@ -491,7 +480,6 @@ export class ChangeManagementComponent extends ChangemanagementCommonController 
             }
         });
     }
-
     
     cmReportOptionChanged() {
         this.reportTypeList = [];
@@ -550,14 +538,12 @@ export class ChangeManagementComponent extends ChangemanagementCommonController 
         let processReportSetup = this.cmProcessReportTypeList.find(item => item.cmRptType == this.processReport.reportType);
         this.cmProcessReport = processReportSetup ? processReportSetup : {};
     }
-
  
     downloadReport() {
         hideModal('#processReport');
         this.tipDownloadFileComponent
             .downloadFileFromServer({method: "PUT", name: 'cm/cmProcessReport', fields: this.prepParamsForReport()});
     }
-
 
     prepParamsForReport() : CmReportRequestDTO {
         let params: CmReportRequestDTO = {

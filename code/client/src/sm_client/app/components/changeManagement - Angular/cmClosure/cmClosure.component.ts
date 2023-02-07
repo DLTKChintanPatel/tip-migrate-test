@@ -75,28 +75,28 @@ export class CmClosureComponent extends ChangemanagementCommonController impleme
             this.initializeCmClosureFields();
         });
 
-        // this.subscribeToEventQueueService(this.cmTypeDomain, "CM_TYPE_RECORD_CHANGED", (recordSaved) => {
-        //     this.domain.setCmType(this.cmTypeDomain.currentSelectedRecord);
-        //     if (recordSaved.payload) {
-        //         this.saveConfiguration();
-        //     } else {
-        //         this.initializeUILayout();
-        //     }
-        // });
+        this.subscribeToEventQueueService(this.cmTypeDomain, "CM_TYPE_RECORD_CHANGED", (recordSaved) => {
+            this.domain.setCmType(this.cmTypeDomain.currentSelectedRecord);
+            if (recordSaved.payload) {
+                this.saveConfiguration();
+            } else {
+                this.initializeUILayout();
+            }
+        });
 
-        // this.subscribeToEventQueueService(this.cmTypeDomain, "CANCEL_CM_TYPE_CHANGES", () => {
-        //     this.domain.setCmType(this.cmTypeDomain.currentSelectedRecord);
-        //     this.initializeUILayout();
-        // });
+        this.subscribeToEventQueueService(this.cmTypeDomain, "CANCEL_CM_TYPE_CHANGES", () => {
+            this.domain.setCmType(this.cmTypeDomain.currentSelectedRecord);
+            this.initializeUILayout();
+        });
 
-        // this.subscribeToEventQueueService(this.cmTypeDomain, "UI_CONFIG_LANGUAGE_CHANGED", () => {
-        //     this.setLanguageFromUiConfiguration();
-        // });
+        this.subscribeToEventQueueService(this.cmTypeDomain, "UI_CONFIG_LANGUAGE_CHANGED", () => {
+            this.setLanguageFromUiConfiguration();
+        });
 
-        // this.subscribeToEventQueueService(this.cmTypeDomain, "CM_SHOW_HISTORY_CHANGED", () => {
-        //     this.domain.setCmType(this.cmTypeDomain.currentSelectedRecord);
-        //     this.initializeUILayout();
-        // }); To-do Add all of these
+        this.subscribeToEventQueueService(this.cmTypeDomain, "CM_SHOW_HISTORY_CHANGED", () => {
+            this.domain.setCmType(this.cmTypeDomain.currentSelectedRecord);
+            this.initializeUILayout();
+        });
 
         this.domain.currentTab = this.name;
     }
@@ -163,7 +163,7 @@ export class CmClosureComponent extends ChangemanagementCommonController impleme
         return [ this.adminDrawerView, this.generalView ];
     }
 
-    processUILayoutString(uiLayoutObj) {
+    processUILayoutString(uiLayoutObj): void {
         let allSavedElements = uiLayoutUtils.createAndLoadLookUpMap([ uiLayoutObj.adminDrawerView, uiLayoutObj.generalView ]);
         let allDefaultElements = uiLayoutUtils.createAndLoadLookUpMap([ this.adminDrawerView, this.generalView ]);
         let viewList = [ 'adminDrawerView', 'generalView' ];
@@ -178,7 +178,7 @@ export class CmClosureComponent extends ChangemanagementCommonController impleme
         }
     }
 
-    getSortableOptionsProperties(viewName) {
+    getSortableOptionsProperties(viewName): TipUiSortableOptions {
         return {
             "receive":     () => {
                 this.receiving = true;
@@ -330,17 +330,17 @@ export class CmClosureComponent extends ChangemanagementCommonController impleme
         this.dataModified();
     }
 
-    updateClosureComment () {
+    updateClosureComment (): void {
         this.cmRecord.isClosureTextRevised = 'T';
         this.dataModified();
     }
 
-    openAddDataSegment(fromEngr?: boolean) {
+    openAddDataSegment(fromEngr?: boolean): void {
         this.dataSegmentFindForm.loadComponent()
             .then(element => super.addDataSegment(element, fromEngr))
     }
 
-    saveData(userAcceptedAllWarnings) {
+    saveData(userAcceptedAllWarnings): void {
         if (!this.validateRequiredCustomFields()) {
             return;
         }
@@ -376,7 +376,7 @@ export class CmClosureComponent extends ChangemanagementCommonController impleme
         });
     }
 
-    getReadOnlyCmRecordOnThisScreen() {
+    getReadOnlyCmRecordOnThisScreen() : CmRecord | ExtendedCmRecord {
         return lodash.cloneDeep(this.cmRecord);
     }
 
@@ -407,13 +407,13 @@ export class CmClosureComponent extends ChangemanagementCommonController impleme
         }
     }
 
-    getRemoveableFieldsFromAdminDrawer() {
+    getRemoveableFieldsFromAdminDrawer(): any {
         return {
             'cmDocumentCompleted': 'generalView'
         };
     }
 
-    drilldownRevisedBy() {
+    drilldownRevisedBy(): void {
         this.showInfoDrilldownFrom(this.cmRecord.whoModified, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
     }
 
@@ -433,7 +433,7 @@ export class CmClosureComponent extends ChangemanagementCommonController impleme
         }
     }
 
-    defaultUiFields () {
+    defaultUiFields (): void {
         this.adminDrawerView = [];
         this.generalView = [
             {
