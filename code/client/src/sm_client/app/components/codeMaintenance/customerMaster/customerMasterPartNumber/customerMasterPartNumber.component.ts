@@ -89,16 +89,16 @@ export class CustomerMasterPartNumber extends CustomerMasterCommonController imp
         super.onDestroy();
     }
 
-    ngAfterViewInit() {
+    ngAfterViewInit() : void {
         this.setupGrid();
     }
 
-    setupGrid() {
+    setupGrid() : void {
         this.gridHelper = new GridHelper(this.dataService, this.gridListContainer, this.gridListGenericName, this.dataGrid.getGridInstance());
         this.gridListConfig = this.getListGridConfigs();
     }
 
-    partFamChanged() {
+    partFamChanged() : void {
         this.dataChanged();
         if (this.dispData.partFamily) {
             this.dispData.startingSerialNumber = '';
@@ -112,7 +112,7 @@ export class CustomerMasterPartNumber extends CustomerMasterCommonController imp
         }
     }
 
-    autoGenChanged() {
+    autoGenChanged() : void {
         this.dataChanged();
         if (this.dispData.autoGenSerialNumber == 'O' || this.dispData.autoGenSerialNumber == 'R') {
             this.dispData.autoAssignSerial = 'F';
@@ -121,11 +121,11 @@ export class CustomerMasterPartNumber extends CustomerMasterCommonController imp
         }
     }
 
-    dataChanged() {
+    dataChanged() : void {
         this.dataEdited = true;
     }
 
-    dispCustPartInfo(data) {
+    dispCustPartInfo(data) : void {
         showModal(this.custPartInfoElement.nativeElement);
         this.dispData = lodash.cloneDeep(data);
         if (this.dispData.businessUnit === this.userData.businessUnit) {
@@ -165,8 +165,8 @@ export class CustomerMasterPartNumber extends CustomerMasterCommonController imp
         }
     }
 
-    setScreenData() {
-        if (this.domain.selectedCustomerPartRel) {
+    setScreenData() : void {
+        if (this.domain.selectedCustomerPartRel.length > 0) {
             this.selectedPartNumberIndex = 0;
             this.selectedPartNumber = this.domain.selectedCustomerPartRel[this.selectedPartNumberIndex];
             this.partNumberDataObj = this.domain.selectedCustomerPartRel;
@@ -177,7 +177,7 @@ export class CustomerMasterPartNumber extends CustomerMasterCommonController imp
         this.currentScreenViewOnly = this.isCurrentScreenViewOnly(this.accessType, "MDtsGCustPartRel964");
     }
 
-    checkPart() {
+    checkPart() : void {
         if (!this.dispData.partNumber || this.cancelling) {
             return;
         }
@@ -208,7 +208,7 @@ export class CustomerMasterPartNumber extends CustomerMasterCommonController imp
         }
     }
 
-    checkPartFamily() {
+    checkPartFamily() : void {
         $log.info("curFamily: ", this.curFamily);
         if (this.dispData.partFamily && (!this.curFamily || this.curFamily.partFamily != this.dispData.partFamily) ) {
             let params : ItemMasterRequestDTO = {
@@ -239,7 +239,7 @@ export class CustomerMasterPartNumber extends CustomerMasterCommonController imp
         return this.customerMasterPartNumberService.getItemMaster(params);
     }
 
-    addPartNumber() {
+    addPartNumber(): void {
         this.dispData = {};
         this.dispData.businessUnit = this.userData.businessUnit;
         this.dispData.customerNumber = this.domain.currentSelectedRecord.customerNumber;
@@ -255,7 +255,7 @@ export class CustomerMasterPartNumber extends CustomerMasterCommonController imp
         }, 0);
     }
 
-    savePartNumberRel() {
+    savePartNumberRel(): void {
         if (this.dispData.partNumber) {
             this.dispData.partNumber = this.dispData.partNumber.toUpperCase();
         }
@@ -274,7 +274,7 @@ export class CustomerMasterPartNumber extends CustomerMasterCommonController imp
         });
     }
 
-    deletePartNumber() {
+    deletePartNumber(): void {
         let message = this.vari[0].DELETE_RECORD_CONFIRM;
         this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
             if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
@@ -283,7 +283,7 @@ export class CustomerMasterPartNumber extends CustomerMasterCommonController imp
         });
     }
 
-    deleteRelation() {
+    deleteRelation(): void {
         let params : CustomerMasterDeletePartNumberRelRequestDTO = {
             "gcustomerPartsPk": this.selectedPartNumber.gcustomerPartsPk,
             "customerNumber":   this.selectedPartNumber.customerNumber,
@@ -310,7 +310,7 @@ export class CustomerMasterPartNumber extends CustomerMasterCommonController imp
         });
     }
 
-    custPartSerialClickSave() {
+    custPartSerialClickSave(): void {
         $log.info("custPartSerialClickSave: ", this.dispData);
         //validate
         if (!this.dispData.partNumber) {
@@ -468,7 +468,7 @@ export class CustomerMasterPartNumber extends CustomerMasterCommonController imp
         }
     }
 
-    doSave() {
+    doSave(): void {
         this.savePartNumberRel();
         hideModal(this.custPartInfoElement.nativeElement);
     }
@@ -502,11 +502,11 @@ export class CustomerMasterPartNumber extends CustomerMasterCommonController imp
         return new RegExp(pat);
     }
 
-    setCancelling() {
+    setCancelling() : void {
         this.cancelling = true;
     }
 
-    custPartSerialClickCancel() {
+    custPartSerialClickCancel() :void {
         hideModal(this.custPartInfoElement.nativeElement);
         this.dataEdited = false;
         this.curPart = {};
@@ -542,7 +542,7 @@ export class CustomerMasterPartNumber extends CustomerMasterCommonController imp
                     this.dispCustPartInfo(e.data);
                 } else {
                     this.selectedPartNumber = e.data;
-                    this.selectedPartNumberIndex = this.partNumberDataObj.indexOf(e.data);
+                    this.selectedPartNumberIndex = this.partNumberDataObj.findIndex(partNumber => partNumber.gcustomerPartsPk == e.data.gcustomerPartsPk);
                     this.changeSelectedRow();
                 }
             }
@@ -668,19 +668,4 @@ export class CustomerMasterPartNumber extends CustomerMasterCommonController imp
         }
         return true;
     }
-}
-
-type CurrentPartDataType = {
-    origBusinessUnit: string,
-    patternNumber: string,
-    partFamily: string,
-    endingSerialNumber: string,
-    lastSerialNumberUsed: string,
-    startingSerialNumber: string,
-    serialNumberUniqueness: string,
-    autoGenSerialNumber: string,
-    promptCustSnInfo:string,
-    traceBySerialNumber: string,
-    partDesc: string,
-    partNumber: string
 }

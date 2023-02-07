@@ -17,14 +17,14 @@ export class CustomerMasterCommonController extends BaseComponentController {
         this.setAccess();
     }
 
-    navToTab(tabName: string) {
+    navToTab(tabName: string): void {
         let tab = this.domain.getTabInfoList().find((tab: TabInfo) => tab.name == tabName);
         if (tab) {
             this.uiRouter.stateService.go(tab.url);
         }
     }
 
-    isFieldReadOnly() {
+    isFieldReadOnly(): boolean {
         return this.domain.isViewOnly() ||
             (this.domain.newRecord == false &&
                 (this.objectIsNullOrEmpty(this.domain.currentSelectedRecord) ||
@@ -34,7 +34,7 @@ export class CustomerMasterCommonController extends BaseComponentController {
             );
     }
 
-    setAccess() {
+    setAccess() : void {
         this.validateUnAuthorizedAccess(this.domain.getMenuAccessKey(), "NOT_AUTHORIZED");
         if (this.userData.menuAccessMap[this.domain.getMenuAccessKey()] && this.userData.menuAccessMap[this.domain.getMenuAccessKey()].accessType == 'E') {
             this.domain.setViewOnly(false);
@@ -43,21 +43,21 @@ export class CustomerMasterCommonController extends BaseComponentController {
         }
     }
 
-    showWarningMessage(msg) {
+    showWarningMessage(msg: string) {
         return this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(msg), this.enums.MESSAGE_DIALOG_BOX.OK);
     }
 
-    isRecordEdited() {
+    isRecordEdited(): boolean {
         return this.domain.newRecord || this.domain.recordEdited;
     }
 
-    setRecord(record) {
+    setRecord(record) : void {
         this.domain.currentSelectedRecord = record;
         this.loadCustomerSiteData(false);
         this.domain.dispatchEvent(DOMAIN_EVENT_TYPES.RECORD_CHANGED);
     }
 
-    loadCustomerSiteData(onClick, deletedRecord = false) {
+    loadCustomerSiteData(onClick) : void {
         if (this.domain.currentSelectedRecord) {
             let params : CustomerSitesRequestDTO = {
                 "customerNumber": this.domain.currentSelectedRecord.customerNumber,
@@ -112,7 +112,7 @@ export class CustomerMasterCommonController extends BaseComponentController {
         ];
     }
 
-    isCurrentScreenViewOnly(accessType: string, menuAccesskey: string) {
+    isCurrentScreenViewOnly(accessType: string, menuAccesskey: string) : boolean {
         this.validateUnAuthorizedAccess(menuAccesskey, "NOT_AUTHORIZED");
         return this.isFieldReadOnly() || accessType != "E";
     }

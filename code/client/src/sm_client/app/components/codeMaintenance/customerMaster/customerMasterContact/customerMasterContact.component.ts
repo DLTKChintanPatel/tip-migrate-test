@@ -72,16 +72,16 @@ export class CustomerMasterContact extends CustomerMasterCommonController implem
         super.onDestroy();
     }
 
-    ngAfterViewInit() {
+    ngAfterViewInit() : void {
         this.setupGrid();
     }
 
-    setupGrid() {
+    setupGrid() : void {
         this.gridHelper = new GridHelper(this.dataService, this.gridListContainer, this.gridListGenericName, this.dataGrid.getGridInstance());
         this.loadData();
     }
 
-    loadData() {
+    loadData() : void {
         if (!this.siteDataList) {
             this.siteDataList = [];
         }
@@ -106,9 +106,10 @@ export class CustomerMasterContact extends CustomerMasterCommonController implem
                     this.siteIndex = 0;
                     this.siteData = (this.siteDataList && this.siteDataList.length > 0) ? this.siteDataList[0] : {};
                 } else {
-                    e.component.selectRowsByIndexes([this.siteDataList.indexOf(this.siteData)]);
-                    this.siteIndex = this.siteDataList.indexOf(this.siteData);
-                    this.siteData = this.siteDataList[this.siteDataList.indexOf(this.siteData)];
+                    let index = this.siteDataList.findIndex(siteData => siteData.gcustomerSitesPk == this.siteData.gcustomerSitesPk);
+                    e.component.selectRowsByIndexes([index]);
+                    this.siteIndex = index;
+                    this.siteData = this.siteDataList[index];
                 }
                 this.getCustomerSiteContactData();
             }
@@ -125,7 +126,7 @@ export class CustomerMasterContact extends CustomerMasterCommonController implem
         return gridConfig;
     }
 
-    setScreenData() {
+    setScreenData() : void {
         if (this.domain.selectedCustomerSiteData.length > 0) {
             this.siteDataList = lodash.cloneDeep(this.domain.selectedCustomerSiteData);
             this.siteIndex = 0;
@@ -145,17 +146,17 @@ export class CustomerMasterContact extends CustomerMasterCommonController implem
         this.contactNewRecord = false;
     }
 
-    dataModified() {
+    dataModified() : void {
         this.contactDataEdited = true;
     }
 
-    rowCancelChanges() {
+    rowCancelChanges() : void {
         this.selectedContact = this.selectedContactOrig;
         this.contactDataEdited = false;
         this.contactNewRecord = false;
     }
 
-    addContact() {
+    addContact() : void {
         this.selectedContact = {};
         this.contactDataEdited = true;
         this.contactNewRecord = true;
@@ -167,7 +168,7 @@ export class CustomerMasterContact extends CustomerMasterCommonController implem
         this.selectedContact.RStatus = "A";
     }
 
-    deleteContact() {
+    deleteContact() : void {
         this.messageDialogBoxService.show("DELETE_RECORD_CONFIRM", this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
             if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                 this.deleteContactData();
@@ -175,7 +176,7 @@ export class CustomerMasterContact extends CustomerMasterCommonController implem
         });
     }
 
-    deleteContactData() {
+    deleteContactData() : void {
         let params : CustomerMasterDeleteContactRequestDTO = {
             "gcustomerSiteContactsPk": this.selectedContact.gcustomerSiteContactsPk
         };
@@ -199,7 +200,7 @@ export class CustomerMasterContact extends CustomerMasterCommonController implem
         });
     }
 
-    saveContact() {
+    saveContact() : void {
         if (this.selectedContact.lastName != null) {
             let customerSites = this.domain.selectedCustomerSiteData ;
             if (customerSites && customerSites.length > 0) {
@@ -230,7 +231,7 @@ export class CustomerMasterContact extends CustomerMasterCommonController implem
         }
     }
 
-    getCustomerSiteContactData() {
+    getCustomerSiteContactData() : void {
         if (this.siteDataList.length > 0) {
             let params : CustomerSiteContactRequestDTO = {
                 "siteId":         this.siteData.siteId,
@@ -252,7 +253,6 @@ export class CustomerMasterContact extends CustomerMasterCommonController implem
                             this.contactList = [];
                             this.selectedContact = {};
                             this.selectedContactIndex = -1;
-                            //this.setDefaultContactSetup();
                             this.selectedContactOrig = {};
                         }
                     }
@@ -265,35 +265,35 @@ export class CustomerMasterContact extends CustomerMasterCommonController implem
     }
 
     //navigation
-    prevRecord() {
+    prevRecord() : void {
         if (this.contactList && this.contactList.length > 1 && this.selectedContactIndex > 0) {
             this.selectedContactIndex--;
             this.selectedContact = this.contactList[this.selectedContactIndex];
         }
     }
 
-    nextRecord() {
+    nextRecord() : void {
         if (this.contactList && this.contactList.length > 1 && this.selectedContactIndex < this.contactList.length - 1) {
             this.selectedContactIndex++;
             this.selectedContact = this.contactList[this.selectedContactIndex];
         }
     }
 
-    firstRecord() {
+    firstRecord() : void {
         if (this.contactList && this.contactList.length > 1) {
             this.selectedContactIndex = 0;
             this.selectedContact = this.contactList[this.selectedContactIndex];
         }
     }
 
-    lastRecord() {
+    lastRecord() : void {
         if (this.contactList && this.contactList.length > 1) {
             this.selectedContactIndex = this.contactList.length - 1;
             this.selectedContact = this.contactList[this.selectedContactIndex];
         }
     }
 
-    allowPrev() {
+    allowPrev() :boolean {
         let result = (this.selectedContactIndex > 0);
         if (this.contactDataEdited == true) {
             result = false;
@@ -301,7 +301,7 @@ export class CustomerMasterContact extends CustomerMasterCommonController implem
         return result;
     }
 
-    allowNext() {
+    allowNext() : boolean {
         let result = false;
         if (this.contactList) {
             result = (this.selectedContactIndex < (this.contactList.length - 1));
@@ -312,11 +312,11 @@ export class CustomerMasterContact extends CustomerMasterCommonController implem
         return result;
     }
 
-    isContactFieldDisabled() {
+    isContactFieldDisabled() : boolean {
         return this.currentScreenViewOnly || isObjectNullOrEmpty(this.selectedContact);
     }
 
-    cleanup(eventType, transitionInfo?) {
+    cleanup(eventType, transitionInfo?) : boolean {
         $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":

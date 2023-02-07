@@ -29,6 +29,8 @@ export class CustomerMasterList extends CustomerMasterCommonController implement
     gridConfig: TipGridConfig<GCustomer>;
     gridDataSource: TipGridDataSource<GCustomer>;
     @ViewChild(GridComponent) dataGrid: GridComponent;
+    clickTimer: number;
+    lastRowCLickedId: number;
 
     constructor(customerMasterListService: CustomerMasterListService,
                 customerMasterDomain: CustomerMasterDomain, tipSharedService: TipSharedService) {
@@ -52,11 +54,11 @@ export class CustomerMasterList extends CustomerMasterCommonController implement
         super.onDestroy();
     }
 
-    ngAfterViewInit() {
+    ngAfterViewInit() : void {
         this.setupGrid();
     }
 
-    setupGrid() {
+    setupGrid() : void {
         this.domain.dataGrid = this.dataGrid;
         this.gridHelper = new GridHelper(this.dataService, this.gridContainer, this.gridGenericName, this.dataGrid.getGridInstance());
         this.gridDataSource = new TipGridDataSource(
@@ -71,7 +73,7 @@ export class CustomerMasterList extends CustomerMasterCommonController implement
         this.loadGridData();
     }
 
-    loadGridData() {
+    loadGridData() : void {
         if (this.domain.originalGridData.length == 0) {
             this.domain.originalGridData = [];
         }
@@ -113,19 +115,30 @@ export class CustomerMasterList extends CustomerMasterCommonController implement
             $log.info( 'onSelectionChanged', e );
             if (e.selectedRowsData.length > 0) {
                 this.domain.currentSelectedRecord = e.selectedRowsData[0];
-                this.domain.currentRecordIndex = this.domain.currentGridResults.indexOf(e.selectedRowsData[0]);
+                this.domain.currentRecordIndex = this.domain.currentGridResults.findIndex(customer => customer.gcustomerPk == e.selectedRowsData[0].gcustomerPk);
                 this.loadCustomerSiteData(false);
             }
         };
 
         gridConfig.onRowClick = (e) => {
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
-                if (gridDoubleClick(e)) {
-                    this.navToTab('generalTab');
+                if (this.clickTimer && this.lastRowCLickedId === e.rowIndex) {
+                    clearTimeout(this.clickTimer);
+                    this.clickTimer = null;
+                    this.lastRowCLickedId = e.rowIndex;
+                    // console.log('double');
+                    if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                        this.navToTab('generalTab');
+                    }
                 } else {
-                    this.domain.currentSelectedRecord = e.data;
-                    this.domain.currentRecordIndex = this.domain.currentGridResults.indexOf(e.data);
+                    this.clickTimer = setTimeout(() => {
+                        if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                            this.domain.currentSelectedRecord = e.data;
+                            this.domain.currentRecordIndex = this.domain.currentGridResults.findIndex(customer => customer.gcustomerPk == e.data.gcustomerPk);
+                        }
+                    }, 350);
                 }
+                this.lastRowCLickedId = e.rowIndex;
                 this.setRecord(this.domain.currentSelectedRecord);
                 this.changeSelectedRow();
             }
@@ -134,7 +147,7 @@ export class CustomerMasterList extends CustomerMasterCommonController implement
         return gridConfig;
     }
 
-    changeSelectedRow() {
+    changeSelectedRow() : void {
         let dataGrid = this.domain.dataGrid.getGridInstance();
         dataGrid.selectRows([this.domain.currentSelectedRecord], false);
         GridHelper.scrollToSelectedListRowAndPage(dataGrid, this.domain.currentRecordIndex, this.domain.currentSelectedRecord);

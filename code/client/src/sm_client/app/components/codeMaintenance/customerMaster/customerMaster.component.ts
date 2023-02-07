@@ -40,8 +40,8 @@ export class CustomerMaster extends CustomerMasterCommonController implements On
         super.onDestroy();
     }
 
-    reactivateSelectedRecord() {
-        let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
+    reactivateSelectedRecord(): void {
+        let warningMessage: string = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
         warningMessage = warningMessage.replace("%1%", this.vari[0].CUSTOMER_MASTER);
         this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
@@ -51,12 +51,12 @@ export class CustomerMaster extends CustomerMasterCommonController implements On
             });
     }
 
-    deleteSelectedRecord() {
+    deleteSelectedRecord() : void {
         this.deleteOrReactivateSelectedRecord(false);
     }
 
 
-    deleteOrReactivateSelectedRecord(isReactivating: boolean) {
+    deleteOrReactivateSelectedRecord(isReactivating: boolean): void {
         let params : CustomerMasterInactivateCustomerRequestDTO = {
             "gcustomerPk":    this.domain.currentSelectedRecord.gcustomerPk,
             "customerNumber": this.domain.currentSelectedRecord.customerNumber,

@@ -43,6 +43,8 @@ export class CustomerMasterAddress extends CustomerMasterCommonController implem
 
         this.subscribeToEventQueueService(this.domain, DOMAIN_EVENT_TYPES.RECORD_CHANGED, () => {
             this.loadCustomerSiteData(false);
+        });
+        this.subscribeToEventQueueService(this.domain, "SET_CURRENT_SCREEN", () => {
             this.setScreenData();
         });
         this.subscribeToEventQueueService(this.domain, DOMAIN_EVENT_TYPES.CANCEL_CHANGES, () => {
@@ -55,8 +57,8 @@ export class CustomerMasterAddress extends CustomerMasterCommonController implem
         super.onDestroy();
     }
 
-    setScreenData() {
-        if (this.domain.selectedCustomerSiteData) {
+    setScreenData() : void {
+        if (this.domain.selectedCustomerSiteData.length > 0) {
             this.selectedAddressIndex = 0;
             this.addressDataObj = this.domain.selectedCustomerSiteData;
             this.setSelectedAdress(this.domain.selectedCustomerSiteData[this.selectedAddressIndex]);
@@ -67,17 +69,17 @@ export class CustomerMasterAddress extends CustomerMasterCommonController implem
         this.currentScreenViewOnly = this.isCurrentScreenViewOnly(this.accessType, "MDtsGCustAddress964");
     }
 
-    dataModified() {
+    dataModified() : void {
         this.addressDataEdited = true;
     }
 
-    rowCancelChanges() {
+    rowCancelChanges() : void {
         this.selectedAddress = lodash.cloneDeep(this.selectedAddressCopy);
         this.addressDataEdited = false;
         this.addressNewRecord = false;
     }
 
-    addAddress() {
+    addAddress() : void {
         this.selectedAddressCopy = lodash.cloneDeep(this.selectedAddress);
         this.selectedAddress = {
             "customerNumber":        this.domain.currentSelectedRecord.customerNumber,
@@ -89,7 +91,7 @@ export class CustomerMasterAddress extends CustomerMasterCommonController implem
         this.addressNewRecord = true;
     }
 
-    saveAddress() {
+    saveAddress() : void {
         if (this.selectedAddress.country && this.selectedAddress.address1 != null) {
             if (!this.selectedAddress.gcustomerSitesPk) {
                 this.selectedAddress.gcustomerSitesPk = 0;
@@ -105,9 +107,7 @@ export class CustomerMasterAddress extends CustomerMasterCommonController implem
                     } else {
                         this.addressDataObj = data.gCustomerSites;
                         this.domain.selectedCustomerSiteData = lodash.cloneDeep(this.addressDataObj);
-                        //this.domain.selectedCustomerSiteData = data.data.gCustomerSites;
                         if (this.addressNewRecord == true) {
-                            //this.addressDataObj.push( data.data.gCustomerSites );
                             this.selectedAddressIndex = (this.addressDataObj.length - 1);
                         }
                         this.setSelectedAdress(this.addressDataObj[this.selectedAddressIndex]);
@@ -120,7 +120,7 @@ export class CustomerMasterAddress extends CustomerMasterCommonController implem
         }
     }
 
-    deleteAddress() {
+    deleteAddress() : void {
         this.messageDialogBoxService.show("DELETE_RECORD_CONFIRM", this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
             if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                 this.deleteAddressData();
@@ -128,7 +128,7 @@ export class CustomerMasterAddress extends CustomerMasterCommonController implem
         });
     }
 
-    deleteAddressData() {
+    deleteAddressData() : void {
         let params : CustomerMasterDeleteAddressRequestDTO = {
             "gcustomerSitesPk": this.selectedAddress.gcustomerSitesPk,
             "customerNumber":   this.selectedAddress.customerNumber,
@@ -156,35 +156,35 @@ export class CustomerMasterAddress extends CustomerMasterCommonController implem
     }
 
     //navigation
-    prevRecord() {
+    prevRecord() : void {
         if (this.addressDataObj && this.addressDataObj.length > 1 && this.selectedAddressIndex > 0) {
             this.selectedAddressIndex--;
             this.setSelectedAdress(this.addressDataObj[this.selectedAddressIndex]);
         }
     }
 
-    nextRecord() {
+    nextRecord() : void {
         if (this.addressDataObj && this.addressDataObj.length > 1 && this.selectedAddressIndex < this.addressDataObj.length - 1) {
             this.selectedAddressIndex++;
             this.setSelectedAdress(this.addressDataObj[this.selectedAddressIndex]);
         }
     }
 
-    firstRecord() {
+    firstRecord() : void {
         if (this.addressDataObj && this.addressDataObj.length > 1) {
             this.selectedAddressIndex = 0;
             this.setSelectedAdress(this.addressDataObj[this.selectedAddressIndex]);
         }
     }
 
-    lastRecord() {
+    lastRecord() : void {
         if (this.addressDataObj && this.addressDataObj.length > 1) {
             this.selectedAddressIndex = this.addressDataObj.length - 1;
             this.setSelectedAdress(this.addressDataObj[this.selectedAddressIndex]);
         }
     }
 
-    allowFirst() {
+    allowFirst() : boolean {
         let result = (this.selectedAddressIndex > 0);
         if (this.addressDataEdited == true) {
             result = false;
@@ -192,7 +192,7 @@ export class CustomerMasterAddress extends CustomerMasterCommonController implem
         return result;
     }
 
-    allowPrev() {
+    allowPrev() : boolean {
         let result = (this.selectedAddressIndex > 0);
         if (this.addressDataEdited == true) {
             result = false;
@@ -200,7 +200,7 @@ export class CustomerMasterAddress extends CustomerMasterCommonController implem
         return result;
     }
 
-    allowNext() {
+    allowNext() : boolean {
         let result = false;
         if (this.addressDataObj) {
             result = (this.selectedAddressIndex < (this.addressDataObj.length - 1));
@@ -211,7 +211,7 @@ export class CustomerMasterAddress extends CustomerMasterCommonController implem
         return result;
     }
 
-    allowLast() {
+    allowLast() : boolean {
         let result = false;
         if (this.addressDataObj) {
             result = (this.selectedAddressIndex < (this.addressDataObj.length - 1));
@@ -222,14 +222,14 @@ export class CustomerMasterAddress extends CustomerMasterCommonController implem
         return result;
     }
 
-    setSelectedAdress(address) {
+    setSelectedAdress(address) : void {
         if (address) {
             this.selectedAddress = lodash.cloneDeep(address);
             this.selectedAddressCopy = lodash.cloneDeep(address);
         }
     }
 
-    cleanup(eventType, transitionInfo?) {
+    cleanup(eventType, transitionInfo?) : boolean {
         $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":

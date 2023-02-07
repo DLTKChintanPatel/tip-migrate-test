@@ -36,7 +36,7 @@ export class CustomerMasterQuery extends CustomerMasterCommonController implemen
         super.onDestroy();
     }
 
-    queryData(){
+    queryData() : void {
         if (this.domain.queryData.customerNumber) {
             this.dataService.addMRUEntry('customerNumberMRU', this.domain.queryData.customerNumber);
         }

@@ -11,6 +11,7 @@ import {LazyLoadedChildHelper} from "../../../../sharedTools/LazyLoadedChildHelp
 import {CustomerFindFormComponent,} from "../../../common/findFormAngular/customerFindForm/customerFindForm.component";
 import {DOMAIN_EVENT_TYPES} from "../../../common/enums-angular";
 import $log from "hlog";
+import {CustomerMasterSaveGeneralRequestDTO} from "../../../../common/dataservice/dto/customerMasterSaveGeneralRequestDTO.model";
 
 @Component({
     selector: 'customer-master-general',
@@ -75,6 +76,7 @@ export class CustomerMasterGeneral extends CustomerMasterCommonController implem
             this.generalDataObj = lodash.cloneDeep(this.domain.currentSelectedRecord);
             this.copyGeneralData = lodash.cloneDeep(this.generalDataObj);
             this.domain.recordEdited = false;
+            this.loadCustomerSiteData(false);
             this.setIsCurrentScreenViewOnly();
         });
     }
@@ -83,11 +85,11 @@ export class CustomerMasterGeneral extends CustomerMasterCommonController implem
         super.onDestroy();
     }
 
-    dataModified() {
+    dataModified() : void {
         this.domain.recordEdited = true;
     }
 
-    initializeData() {
+    initializeData() : void {
         this.copyGeneralData = {};
         if (this.domain.currentSelectedRecord) {
             this.generalDataObj = this.domain.currentSelectedRecord;
@@ -108,13 +110,13 @@ export class CustomerMasterGeneral extends CustomerMasterCommonController implem
         }
     }
 
-    setIsCurrentScreenViewOnly() {
+    setIsCurrentScreenViewOnly() : void {
         this.currentScreenViewOnly = this.isCurrentScreenViewOnly(this.accessType, "MDtsGCustGeneral964");
     }
 
-    saveData(record) {
+    saveData(record) : void {
         if (record.customerNumber && record.customerName) {
-            let params = {
+            let params : CustomerMasterSaveGeneralRequestDTO = {
                 "gCustomer": record
             };
 
@@ -138,6 +140,7 @@ export class CustomerMasterGeneral extends CustomerMasterCommonController implem
                     this.domain.clearFlags();
                     this.generalDataObj = this.domain.currentSelectedRecord;
                     this.copyGeneralData = lodash.cloneDeep(this.generalDataObj);
+                    this.setRecord(this.domain.currentSelectedRecord);
                 }
             } );
         } else {
@@ -146,7 +149,7 @@ export class CustomerMasterGeneral extends CustomerMasterCommonController implem
     }
 
     //Find Form Start
-    openCustomerFindForm() {
+    openCustomerFindForm() : void {
         if (!this.currentScreenViewOnly) {
             this.customerFindForm.loadComponent().then(component => {
                 component.showFindForm();
@@ -154,13 +157,13 @@ export class CustomerMasterGeneral extends CustomerMasterCommonController implem
         }
     }
 
-    customerFindFormGridClickOK(selectedRows) {
+    customerFindFormGridClickOK(selectedRows) : void {
         if (selectedRows != null && selectedRows[0] != null) {
             this.generalDataObj.customerNumber = selectedRows[0].customer;
         }
     }
 
-    cleanup(eventType, transitionInfo?) {
+    cleanup(eventType, transitionInfo?) : boolean {
         $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
