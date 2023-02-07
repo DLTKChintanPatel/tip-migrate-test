@@ -580,7 +580,8 @@ public class SpcDAO extends BaseDAO {
         sb.append("       N.MEASURE AS MEASURE,\n");
         sb.append("       N.DATE_MODIFIED AS DATE_MODIFIED,\n");
         sb.append("       N.RESULT_COUNTER AS RESULT_COUNTER,\n");
-        sb.append("       CC.CRIT_CODE AS CRIT_CODE2\n");
+        sb.append("       CC.CRIT_CODE AS CRIT_CODE2,\n");
+        sb.append("       S.WORK_CENTER AS WORK_CENTER \n");
         sb.append("FROM SPC_NUM_RESULT N LEFT JOIN SPC_SESSION S ON N.SESSION_SN = S.SESSION_SN AND N.BUSINESS_UNIT = S.BUSINESS_UNIT\n");
         sb.append("     LEFT JOIN SPC_CRITERIA C ON N.CRIT_SN = C.CRIT_SN AND N.BUSINESS_UNIT = C.BUSINESS_UNIT\n");
         sb.append("     LEFT JOIN SPC_COMM_CRIT CC ON N.CRIT_SN = CC.CRIT_SN AND N.BUSINESS_UNIT = CC.BUSINESS_UNIT\n");
@@ -758,6 +759,7 @@ public class SpcDAO extends BaseDAO {
                 if(isNull(dto.getCritCode())) {
                     dto.setCritCode((String) result[41]);
                 }
+                dto.setWorkCenter((String) result[42]);
                 response.add(dto);
             }
             return response;
