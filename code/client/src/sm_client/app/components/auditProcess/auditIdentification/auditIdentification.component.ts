@@ -298,6 +298,9 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
             this.domain.setAmType(this.amTypeDomain.currentSelectedRecord);
             this.domain.setAuditIdentificationParams(this.amTypeDomain.currentSelectedRecord);
             this.auditIdentificationData = this.amTypeDomain.currentSelectedRecord;
+            if (isNullOrUndefined(this.auditIdentificationData.amRecord)) {
+                this.auditIdentificationData.amRecord = {};
+            }
             this.setIsStatusViewOnly(true);
             this.loadUILayoutIdentification(this.domain.getAmType().auditTypeCode, this.domain.getAmType().typeRev);
             this.setLanguageFromUiConfiguration();
@@ -353,12 +356,12 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
             this.reassignAmPrompt();
         });
 
-        this.subscribeToEventQueueService(this.domain, 'SAVE_CONFIGURATION', () => {
+        this.subscribeToEventQueueService(this.amTypeDomain, 'SAVE_CONFIGURATION', () => {
             this.domain.setAmType(this.amTypeDomain.currentSelectedRecord);
             this.saveConfiguration();
         });
 
-        this.subscribeToEventQueueService(this.domain, 'AM_TYPE_RECORD_CHANGED_CHILD', () =>{
+        this.subscribeToEventQueueService(this.amTypeDomain, 'AM_TYPE_RECORD_CHANGED_CHILD', () =>{
             // this.tipSharedService.uiRouter.stateService.go(this.stateName, {}, { "reload": this.stateName });
             let stateName = this.tipSharedService.stateInfoService.getCurrentState();
             this.tipSharedService.uiRouter.stateService.go(stateName, {}, { "reload": stateName });
@@ -370,11 +373,11 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
             }
         });
 
-        this.subscribeToEventQueueService(this.domain, 'UI_CONFIG_LANGUAGE_CHANGED', () => {
+        this.subscribeToEventQueueService(this.amTypeDomain, 'UI_CONFIG_LANGUAGE_CHANGED', () => {
             this.setLanguageFromUiConfiguration();
         });
 
-        this.subscribeToEventQueueService(this.domain, 'AM_SHOW_HISTORY_CHANGED', () =>{
+        this.subscribeToEventQueueService(this.amTypeDomain, 'AM_SHOW_HISTORY_CHANGED', () =>{
             this.reflectChangesInAmTypeRecord();
         });
     }
@@ -500,7 +503,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
     initUISortingOptions() {
         this.sortableOptionsAdminDrawer = {
             "stop":        () => {
-                this.updateAmType(this);
+                this.updateAmType();
             },
             "receive": () => {
                 this.receiving = true;
@@ -511,12 +514,12 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
         };
         this.sortableOptionsCriticalView = {
             "stop":        () => {
-                this.updateAmType(this);
+                this.updateAmType();
             }
         };
         this.sortableOptionsStandardView = {
             "stop":        () => {
-                this.updateAmType(this);
+                this.updateAmType();
             }
         };
         //Disable drag and drop when user not webAdmin
@@ -569,10 +572,10 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
                         $log.warn("Error from server on uiLoad: ", result.message);
                     }
                 }
+                this.setEmptyDataSourceIfNullAndDefaultValues();
                 let combinedArrayOfAllSection = [ this.criticalView, this.standardView, this.adminDrawerView ];
                 this.lookUpUIElementById = uiLayoutUtils.createAndLoadLookUpMap(combinedArrayOfAllSection);
                 this.lookUpUIElementById.get("supplier").elementType = this.userData.restrictSupplier ? "dropdown" : "searchableinput"; //for Supplier
-                this.setEmptyDataSourceIfNullAndDefaultValues();
                 this.applyMenuItemAccess();
                 this.enableDisableFields();
 
@@ -2322,9 +2325,11 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
 
     //Audit Objective/ memo Text
     insertMemoText() {
-        this.memoTextFindForm.loadComponent().then(component => {
-            component.showFindForm()
-        });
+        if (!this.tipSharedService.stateInfoService.getCurrentState().includes('amtypeuiconfig')) {
+            this.memoTextFindForm.loadComponent().then(component => {
+                component.showFindForm()
+            });
+        }
     }
 
     memoTextFindFormGridClickOK(selectedRows: any) {
@@ -2869,8 +2874,8 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
     }
 
     /**When user click on validation icons for NcType setup, it doesn't update the actual value in NcType object. So we have to manualy update the NcType in domain object */
-    updateAmType(scope) {
-        let self = scope;
+    updateAmType() {
+        let self = this;
         if (self.amTypeDomain && !self.amTypeDomain.isScreenReadOnly) {
             self.updateCustomElementValidations(self);
             self.amTypeDomain.currentSelectedRecord.forceSummary = self.lookUpUIElementById.get("summary").forceRequired ? "T" : "F";
@@ -2917,7 +2922,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
             combinedArrayOfAllSection.push(this.standardView);
         }
         combinedArrayOfAllSection.push(this.adminDrawerView);
-        uiLayoutUtils.assignTypeCodeChangeEvent(combinedArrayOfAllSection, this.updateAmType);
+        uiLayoutUtils.assignTypeCodeChangeEvent(combinedArrayOfAllSection, this.updateAmType.bind(this));
     }
 
     openPreviewCritGridModal() {

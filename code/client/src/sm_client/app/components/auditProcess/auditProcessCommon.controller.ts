@@ -15,6 +15,8 @@ import { LazyLoadedChildHelper } from '../../sharedTools/LazyLoadedChildHelper';
 import { TipZoomMemoFormComponent } from '../common/tipZoomMemoForm/tipZoomMemoForm.component';
 import { ElementSpecificDataDTO } from '../../common/dataservice/dto/elementSpecificDataDTO.model';
 import { DataSegmentFindFormComponent, DataSegmentFindFormEvent } from '../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component';
+import { CustomElementDTO } from '../../common/dataservice/dto/customElementDTO.model';
+import { CustomElementGetRequestDTO } from '../../common/dataservice/dto/customElementGetRequestDTO.model';
 
 export class AuditProcessCommonController extends BaseComponentController {
     isAmSchedulingDisabled: boolean;
@@ -275,9 +277,9 @@ export class AuditProcessCommonController extends BaseComponentController {
     }
 
     /**Load custom element in screen */
-    loadCustomElements() {
+    loadCustomElements(): Promise<void> {
         let auditType = this.domain.getAmType();
-        let params = {
+        let params: CustomElementGetRequestDTO = {
             "moduleFk":     auditType.amTypeKey,
             "moduleRev":    auditType.typeRev,
             "moduleSn":     this.domain.amRecord ? this.domain.amRecord.amsn : 0,
@@ -288,7 +290,7 @@ export class AuditProcessCommonController extends BaseComponentController {
         // this.customDataCaptureView = [];
         this.customElementData = {};
         if (params.moduleFk && params.moduleFk != 0 && params.moduleRev && params.moduleRev != 0) {
-            return this.auditProcessService.getAllCustomElements(params).subscribe(data => {
+            return firstValueFrom(this.auditProcessService.getAllCustomElements(params)).then(data => {
                 if (data.message) {
                     this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
@@ -298,8 +300,7 @@ export class AuditProcessCommonController extends BaseComponentController {
                         for (let i = 0; i < data.elements.length; i++) {
                             data.elements[i].isCustomElement = true;
                             this.prepareElementToDisplay(data.elements[i]);
-                            // let index = this.adminDrawerView.findIndex(element => element.id === data.elements[i].id); TODO:
-                            let index = 0;
+                            let index = this.adminDrawerView.findIndex(element => element.id === data.elements[i].elementId); //TODO:
                             if (index === -1) {
                                 this.adminDrawerView.push(data.elements[i]);
                             }
@@ -311,7 +312,8 @@ export class AuditProcessCommonController extends BaseComponentController {
     }
 
     /**Call this function for each custom element */
-    prepareElementToDisplay(elementToView) {
+    prepareElementToDisplay(element: CustomElementDTO) {
+        const elementToView: TipQaUiElement = element as unknown as TipQaUiElement;
         elementToView.id = elementToView.elementId;
         elementToView.isRequired = elementToView.isRequired === "T" ? true : false;
         elementToView.mruCapable = elementToView.mruCapable === "T" ? true : false;
@@ -329,7 +331,7 @@ export class AuditProcessCommonController extends BaseComponentController {
         if (this.isFromAmUIConfig) {
             elementToView.typeCodeSetup = true;
             elementToView.typeCodeChangeEvent = () => {
-                // this.updateAmType(this); //TODO:
+                this.updateAmType(this);
             };
         }
 
@@ -344,7 +346,7 @@ export class AuditProcessCommonController extends BaseComponentController {
         //Convert String to JSON object
         if (elementToView.attributes) {
             let lData = JSON.parse(elementToView.attributes);
-            for (var key in lData) {
+            for (let key in lData) {
                 if (key == 'dropdownselection') {
                     elementToView[key] = lData[key].map(element => {
                         return element.trim().length > 0 ? element.trim() : element;
@@ -354,9 +356,9 @@ export class AuditProcessCommonController extends BaseComponentController {
                 }
             }
         }
-        elementToView.dataSourceName = 'customElementData';
-        elementToView.ngChangeEventName = "dataModified";
-        elementToView.zoomMemoEventName = "openZoomMemoForm";
+        elementToView.dataSource = this.customElementData;
+        elementToView.ngChangeEvent = this.dataModified.bind(this);
+        elementToView.zoomMemoEvent = this.openZoomMemoForm.bind(this);
         elementToView.bindValue = elementToView.elementId;
         elementToView.bindValue2 = elementToView.elementId + 'ev2';
         elementToView.bindValue3 = elementToView.elementId + 'ev3';
@@ -370,9 +372,7 @@ export class AuditProcessCommonController extends BaseComponentController {
         }
         if (elementToView.elementType === 'attachmentbarWithTextarea') {
             elementToView.attachmentSettings = this.getAttachmentSettings();
-            elementToView.attachmentSaveEvent = () => {
-                this[elementToView.ngChangeEventName]();
-            };
+            elementToView.attachmentSaveEvent = this.dataModified.bind(this);
         }
 
         // ASIF added this line
@@ -695,5 +695,13 @@ export class AuditProcessCommonController extends BaseComponentController {
     openZoomMemoForm: TipQaUiEvent = (e, element) => {
         this.zoomElement = element;
         this.zoomMemoForm.openZoomMemoForm(element)
+    }
+
+    updateAmType(self: any) {
+        // this is a placeholder method, the child class should implement this method
+    }
+
+    dataModified() {
+        // this is a placeholder method, the child class should implement this method
     }
 }
