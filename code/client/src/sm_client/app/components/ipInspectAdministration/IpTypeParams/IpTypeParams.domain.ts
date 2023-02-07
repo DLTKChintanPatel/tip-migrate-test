@@ -7,10 +7,10 @@ import { EventQueueService } from 'src/sm_client/app/appEvent/event.queue.servic
 import { TipGridDataSource } from 'src/sm_client/app/components/tipBasicComponents/grid/gridDataSource.util';
 import { LocalizationService } from 'src/sm_client/app/common/localizationServiceAngular/localizationService';
 import { TipAttachmentBarComponent, TipAttachmentSettings } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
-import { DropDownObjectType } from 'src/sm_client/app/types/utils';
 import { IpTypeSaveDeleteRequestDTO } from 'src/sm_client/app/common/dataservice/dto/ipTypeSaveDeleteRequestDTO.model';
 import { IpType } from 'src/sm_client/app/common/dataservice/domain/ipType.model';
 import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
+import { BasicDropdownElement } from 'src/sm_client/app/types/tipBasicTypes';
 
 export type IpTypeDomainEventTypes = 
     'RECORD_CHANGED' |
@@ -61,8 +61,9 @@ export class IpTypeParamsDomain extends EventQueueService<IpTypeDomainEventTypes
     selectedListRow: IpType;
     originalRecord: IpType;
 
-    messageTypeArray: DropDownObjectType[];
-    validateOptions: DropDownObjectType[];
+    messageTypeArray: BasicDropdownElement[];
+    validateOptions: BasicDropdownElement[];
+    buIndependent: boolean;
 
     constructor () {
         super();
@@ -80,8 +81,7 @@ export class IpTypeParamsDomain extends EventQueueService<IpTypeDomainEventTypes
         this.currentRecordCommentMemoFetched = false;
         this.allAttachmentBarSettings = [];
         this.allAttachmentBars = [];
-
-        // this.localizationService = {};
+        
         this.saveDataWarningModalActive = false;
         this.gridSettings = {};
         this.allowIpTypeValidation = false;
@@ -89,6 +89,8 @@ export class IpTypeParamsDomain extends EventQueueService<IpTypeDomainEventTypes
         // Initialize Only
         this.messageTypeArray = [];
         this.validateOptions = [];
+
+        this.buIndependent = false;
     }
 
     clear () {
@@ -108,10 +110,12 @@ export class IpTypeParamsDomain extends EventQueueService<IpTypeDomainEventTypes
     }
 
     shouldClear(userData: any): boolean {
-        return false;
+        return !this.isBuIndependent() && (!userData || !this.businessUnit || this.businessUnit !== userData.businessUnit);
     }
 
-    
+    isBuIndependent() {
+        return this.buIndependent;
+    }
 
     setScreenAccess() {
         let isEditable = true;
@@ -121,7 +125,7 @@ export class IpTypeParamsDomain extends EventQueueService<IpTypeDomainEventTypes
         return isEditable;
     }
 
-    removeHeadAndBodyTagsFromHTML ( memoText ) {
+    removeHeadAndBodyTagsFromHTML ( memoText: string ) {
         let htmlText = memoText;
         $log.info( 'Original text :' + htmlText );
         let wrapped = $( "<div>" + htmlText + "</div>" );
@@ -188,15 +192,15 @@ export class IpTypeParamsDomain extends EventQueueService<IpTypeDomainEventTypes
         return this.gridSettings;
     }
 
-    setOriginalGridData(originalGridData: any[]) {
+    setOriginalGridData(originalGridData: IpType[]) {
         this.ipTypeParamsGridData = originalGridData;
     }
 
-    setCurrentGridResults(currentGridResults: any[]) {
+    setCurrentGridResults(currentGridResults: IpType[]) {
         this.currentGridResults = currentGridResults;
     }
 
-    setSelectedListRow(currentSelectedRecord: any) {
+    setSelectedListRow(currentSelectedRecord: IpType) {
         this.originalRecord = lodash.cloneDeep(currentSelectedRecord);
         this.selectedListRow = currentSelectedRecord;
     }
@@ -205,7 +209,7 @@ export class IpTypeParamsDomain extends EventQueueService<IpTypeDomainEventTypes
         this.currentIpTypeParamsRecordIndex = currentRecordIndex;
     }
 
-    setGridSetting(gridSetting) {
+    setGridSetting(gridSetting: any) {
         this.gridSettings = gridSetting;
     }
 

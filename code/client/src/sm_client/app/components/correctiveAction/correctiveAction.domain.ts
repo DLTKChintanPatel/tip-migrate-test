@@ -12,6 +12,14 @@ import { GFracasIdentifier } from "../../common/dataservice/domain/gFracasIdenti
 import { GPartCriticality } from "../../common/dataservice/domain/gPartCriticality.model";
 import { TipInfoDrilldownComponent } from "../common/tipInfoDrilldown/tipInfoDrilldown.component";
 import { LazyLoadedChildHelper } from "../../sharedTools/LazyLoadedChildHelper";
+import { GProcessCodes } from "../../common/dataservice/domain/gProcessCodes.model";
+import { GCategory } from "../../common/dataservice/domain/GCategory.model";
+import { GRiskAssessmentLevel } from "../../common/dataservice/domain/gRiskAssessmentLevel.model";
+import { GCauseCodes } from "../../common/dataservice/domain/gCauseCodes.model";
+import { GCaCode } from "../../common/dataservice/domain/gCaCode.model";
+import { GDefectLocation } from "../../common/dataservice/domain/gDefectLocation.model";
+import { CaCategory } from "../../common/dataservice/domain/caCategory.model";
+import { CalineCaCo } from "../../common/dataservice/domain/calineCaCo.model";
 
 export type CADomainEvents = "CA_RECORD_CREATE" | "CA_RECORD_SAVE" | "CA_RECORD_PROCESS" | "CA_REASSIGNED" | "CA_RECORD_CHANGED" | "CANCEL_DATA_ACTION_HISTORY"| "CUSTOM_DATE_TIME_MODIFIED";
 
@@ -29,11 +37,20 @@ export type CaProcessHeaderInfo = {
     businessUnit?: string,
     modLinkFrom?: string,
     modLinkSn?: number,
-    caSubscriptionCasn?: string
+    caSubscriptionCasn?: number
 }
 
 export interface CaData extends Omit<CorrectiveActionResponseDTO, "caResults"> {
+	caCategories?: CaCategory[];
+	GCategories?: GCategory[];
+	subtierSuppliers?: string[];
+	riskAssessmentLevels?: GRiskAssessmentLevel[];
+	caCauseCodes?: GCauseCodes[];
+	caCode?: GCaCode[];
+	caDefectLocation?: GDefectLocation[];
+	caProcessCodes?: GProcessCodes[];
     caResults?: ExtendedCaRecord,
+    calineCaCo?: CalineCaCo[];
     caPwadmin?: CaPwadmin,
     gpartCriticalityList?: GPartCriticality[];
 	gfracasIdentifierList?: GFracasIdentifier[];
@@ -47,26 +64,7 @@ export type CaDateTypeKeys = 'caDateCreat'| 'caDateReq' | 'caDateEff'| 'caFlwDat
 'processDateAppr'|'processDateFlw'|'processDateCls'|'nextEscDate' |
 'datePcaVerified'|'dateEffectVerified'|'firstPassApprovalDate'|'dateEffectivenessDue'
 
-export interface ExtendedCaRecord extends Omit<Correct, CaDateTypeKeys> {
-    'caDateCreat'?: Date | string;
-    'caDateReq'?: Date | string | undefined;
-    'caDateEff'?: Date | string;
-    'caFlwDate'?: Date | string;
-    'dateModified'?: Date | string;
-    'flwDateModified'?: Date | string;
-    'dueDate'?: Date | string;
-    'dateIdentified'?: Date | string;
-    'dateResponseReceived'?: Date | string;
-    'processDateDis'?: Date | string;
-    'processDateCca'?: Date | string;
-    'processDateAppr'?: Date | string;
-    'processDateFlw'?: Date | string;
-    'processDateCls'?: Date | string;
-    'nextEscDate'?: Date | string;
-    'datePcaVerified'?: Date | string;
-    'dateEffectVerified'?: Date | string;
-    'firstPassApprovalDate'?: Date | string | number;
-    'dateEffectivenessDue'?: Date | string;
+export interface ExtendedCaRecord extends Correct {
 }
 
 @Injectable({

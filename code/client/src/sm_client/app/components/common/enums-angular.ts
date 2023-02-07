@@ -975,6 +975,31 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   RECORD_TOOL_USAGE_GRID_GENERIC_NAME = "recordToolUsageGridContainer",
   RECORD_TOOL_USAGE_GRID_CONTAINER = "recordToolUsageGridGenericNam",
 
+  // Specific Criteria
+  SPECIFIC_CRITERIA_LIST_GRID_CONTAINER = "specificCriteriaListGridContainer",
+  SPECIFIC_CRITERIA_LIST_GENERIC_NAME = "specificCriteriaListGenericName",
+  SPECIFIC_CRITERIA_USAGE_LIST_GRID_CONTAINER = "specificCriteriaUsageListGridContainer",
+  SPECIFIC_CRITERIA_USAGE_LIST_GENERIC_NAME = "specificCriteriaUsageListGenericName",
+  SPECIFIC_CRITERIA_HISTORY_LIST_GRID_CONTAINER = "specificCriteriaHistoryListGridContainer",
+  SPECIFIC_CRITERIA_HISTORY_LIST_GENERIC_NAME = "specificCriteriaHistoryListGridGenericName",
+  SPECIFIC_CRITERIA_CUSTOM_DATA_GRID_CONTAINER = "specificCritCustomDataGridContainer",
+  SPECIFIC_CRITERIA_CUSTOM_DATA_GRID_GENERIC_NAME = "specificCritCustomDataGridGenericName",
+  SPEC_CRIT_WIZ_LIST_GRID_CONTAINER = "specCriteriaWizListGridContainer",
+  SPEC_CRIT_WIZ_LIST_GENERIC_NAME = "specCriteriaWizListGridGenericName",
+  NEW_SPEC_CRIT_WIZ_LIST_GRID_CONTAINER = "newSpecCriteriaWizListGridContainer",
+  NEW_SPEC_CRIT_WIZ_LIST_GENERIC_NAME = "newSpecCriteriaWizListGridGenericName",
+  PREV_SPEC_CRIT_WIZ_LIST_GRID_CONTAINER = "prevSpecCriteriaWizListGridContainer",
+  PREV_SPEC_CRIT_WIZ_LIST_GENERIC_NAME = "prevSpecCriteriaWizListGridGenericName",
+
+ //Approval Group Maintenance
+   APPROVAL_GROUP_LIST_GRID_CONTAINER = "approvalGroupListGridContainer",
+   APPROVAL_GROUP_LIST_GENERIC_NAME = "approvalGroupList",
+
+  //Approval Group Supplier Access
+  APPROVAL_GROUP_SUPPLIER_ACCESS_GRID_CONTAINER = "approvalGroupSupplierAccessGridContainer",
+  APPROVAL_GROUP_SUPPLIER_ACCESS_GENERIC_NAME = "approvalGroupSupplierAccessGenericName",
+  APPROVAL_GROUP_SUPPLIER_HISTORY_GRID_CONTAINER = "approvalGroupSupplierHistoryGridContainer",
+  APPROVAL_GROUP_SUPPLIER_HISTORY_GENERIC_NAME = "approvalGroupSupplierHistoryGenericName",
 
     /// MD > Customer Master
     CUSTOMER_MASTER_GRID_CONTAINER = "customerMasterListContainer",
@@ -983,7 +1008,7 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
     CUSTOMER_MASTER_SITE_CODE_GRID_GENERIC_NAME = 'customerMasterSiteCodeGridGenericName',
     CUSTOMER_MASTER_PART_NUMBER_RELATION_GRID_CONTAINER = 'customerMasterPartNumberRelationGridContainer',
     CUSTOMER_MASTER_PART_NUMBER_RELATION_GRID_GENERIC_NAME = 'customerMasterPartNumberRelationGridGenericName',
-    
+
     // SM > Process Monthly Results
     SUPPLIER_PMR_DELIVERY_GENERIC_NAME = "suppmrdeliveryGenericName",
     SUPPLIER_PMR_QUALITY_GENERIC_NAME = "suppmrqualityGenericName",

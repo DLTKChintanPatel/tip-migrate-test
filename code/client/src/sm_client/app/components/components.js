@@ -1,4 +1,4 @@
-// LINT_TAG 46229BF033E0901ED41023366829DF5E7896A39FCF2963A28DF170CC4DE70826
+// LINT_TAG CFEB2E823C0D3B6C320A138E8E9417D78C6825D4FFEEF4333BDA8883E42292BC
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
 
@@ -27,7 +27,6 @@ import './supplierCategory/supplierCategory';
 import './codeMaintenance/codeMaintenance';
 //import './codeMaintenance/operationCodeOld/operationCode';
 import './codeMaintenance/specificInstruction/specificInstruction';
-import './codeMaintenance/specificCriteria/specificCriteria';
 // import './codeMaintenance/ipCommonCriteria1/ipCommonCriteria';
 import './codeMaintenance/itemMaster/itemMaster';
 import './auditAdministration/auditAdministration';
@@ -53,7 +52,7 @@ import './masterData/masterData';
 //import './processToCommonRelation/processToCommonRelation';
 import serialAssign from './serialAssign/serialAssign';
 import './codeMaintenance/dataSegment/dataSegment';
-import './codeMaintenance/approvalGroup/approvalGroup';
+// import './codeMaintenance/approvalGroup/approvalGroup';
 import './workInstruction/workInstruction';
 import './accessControl/accessControl';
 // import './accessControl/acAdministration/acGeneral/massDocReassignment/massDocReassignment';
@@ -67,7 +66,7 @@ import './riAdministration/riCommonCriteria/riCommonCriteria';
 import './riAdministration/riSpecificCritreria/riSpecificCriteria';
 
 import './riMaintenance/riMaintenance';
-import './codeMaintenance/approvalGroup/approvalGroup';
+// import './codeMaintenance/approvalGroup1/approvalGroup';
 // import './codeMaintenance/dmType/dmType';
 import './trainingManagement/trainingManagement';
 import './trainingManagement/tmProcess/tmClassScheduling/tmClassScheduling';
@@ -173,6 +172,7 @@ import consumableTransaction from './gageAndTool/process/transactions/consumable
 import './charManagement/charManagement';
 import dmViewer from './unAuthorized/dmViewer/dmViewer';
 import ipLotCertificationLetter from './ipInspect/ipReport/ipLotCertificationLetter/ipLotCertificationLetter';
+import stepOrderFindFormModule from './common/stepOrderFindForm/stepOrderFindForm';
 
 export default angular.module('app.components', [
     'app.complainthandling',
@@ -204,10 +204,10 @@ export default angular.module('app.components', [
     'app.shopfloorexecution',
     'app.sfedashboard',
     'app.ipinspect',
+    stepOrderFindFormModule.name, // added to ignore stepOrderFindFormModule not found in ipInspect
     'app.fai',
     serialAssign.name,
     'app.documentviewer',
-    'app.specificcriteria',
     // 'app.ipcommoncriteria',
     'app.masterdata',
     'app.traceableconfiguration',
@@ -218,8 +218,8 @@ export default angular.module('app.components', [
     // 'app.ipcommoditytocommonrelation',
     //'app.processtocommonrelation',
     'app.datasegment',
-    'app.approvalgroup',
-    'app.workinstruction',
+    //'app.approvalgroup',
+    //'app.workinstruction',
     'app.itemmaster',
     // error.name,
     'angularjs-dropdown-multiselect',
@@ -243,7 +243,7 @@ export default angular.module('app.components', [
     // riPriorityByPoLineNumber.name,
     //riPriorityByProject.name,
     // 'app.dmescalation',
-    'app.approvalgroup',
+    // 'app.approvalgroup',
     // 'app.ipglobalparams',
     // 'app.iptypeparams',
     // 'app.ipdefaultcriteria',
@@ -251,8 +251,8 @@ export default angular.module('app.components', [
     'app.ipmain',
     'app.statisticalprocesscontrol',
     'app.trainingmanagement',
-    'app.approvalgroup',
-    // 'app.dmtype',
+    //'app.approvalgroup',
+    //'app.dmtype',
     'app.specificcalibration',
     'app.commoncalibration',
     //'app.assetfamily',
@@ -346,5 +346,6 @@ export default angular.module('app.components', [
     //cmReports.name,
     consumableTransaction.name,
     //reorderPoint.name,
+    ipLotCertificationLetter.name,
 ])
     .controller('ComponentController', ComponentController);

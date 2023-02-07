@@ -100,6 +100,9 @@ export class TipInfoDrilldownComponent implements AfterViewInit {
                 "businessUnit":   this.userData.businessUnit,
                 "drilldownType":  type
             };
+            if (type == INFO_DRILLDOWN_TYPE.SPCCRITERIA) {
+                params.drilldownSn = parseInt(value);
+            }
             this.showInfoDrilldown(caption, params);
         }
     }

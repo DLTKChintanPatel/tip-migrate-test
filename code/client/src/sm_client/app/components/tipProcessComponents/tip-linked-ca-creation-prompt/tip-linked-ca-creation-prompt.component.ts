@@ -511,7 +511,7 @@ export class TipLinkedCaCreationPromptComponent implements OnInit, AfterViewInit
 							"typeRev":              caType.typeRev,
 							"caStatus":             'NEW',
 							"businessUnit":         this.userData.businessUnit,
-							"caNcnumber":           this.params.parentRecord.ncsn, //This is valid only if CA is created from NC
+							"caNcnumber":           this.params.parentRecord.ncsn.toString(), //This is valid only if CA is created from NC
 							"caPn":                 this.params.parentRecord[this.params.propertyMap.get("caPn")] ? this.params.parentRecord[this.params.propertyMap.get("caPn")] : '',
 							"caPnRev":              this.params.parentRecord[this.params.propertyMap.get("caPnRev")] ? this.params.parentRecord[this.params.propertyMap.get("caPnRev")] : '',
 							"partDescription":      this.params.parentRecord[this.params.propertyMap.get("partDescription")] ? this.params.parentRecord[this.params.propertyMap.get("partDescription")] : '',

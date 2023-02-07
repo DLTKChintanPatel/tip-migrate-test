@@ -1632,6 +1632,28 @@ import { MfgPlanApplyRoutingStepsRequestDTO } from './dto/mfgPlanApplyRoutingSte
 import { SavePlanApprovalCommentsRequestDTO } from './dto/savePlanApprovalCommentsRequestDTO.model';
 import { OperationDefectRelationListResponseDTO } from './dto/operationDefectRelationListResponseDTO.model';
 import { SaveUpdateRecordToolUsagesRequestDTO } from './dto/saveUpdateRecordToolUsagesRequestDTO.model';
+import { IpCriteriaBaseRequestDTO } from './dto/ipCriteriaBaseRequestDTO.model';
+import { IpSpecificCriteriaRequestDTO } from './dto/ipSpecificCriteriaRequestDTO.model';
+import { IpSpecificCriteriaResponseDTO } from './dto/ipSpecificCriteriaResponseDTO.model';
+import { SaveMultipleIpSpecCritRequestDTO } from './dto/saveMultipleIpSpecCritRequestDTO.model';
+import { UploadIpCriteriaResponseDTO } from './dto/uploadIpCriteriaResponseDTO.model';
+import { QIFUploadDTO } from './dto/qIFUploadDTO.model';
+import { GetIpCriteriaHistAuditTrailResponseDTO } from './dto/getIpCriteriaHistAuditTrailResponseDTO.model';
+import { SaveIpCriteriaRequestDTO } from './dto/saveIpCriteriaRequestDTO.model';
+import { CriteriaUsageListRequestDTO } from './dto/criteriaUsageListRequestDTO.model';
+import { CriteriaUsageListResponseDTO } from './dto/criteriaUsageListResponseDTO.model';
+import { CorrectiveActionCleanupRequestDTO } from './dto/correctiveActionCleanupRequestDTO.model';
+import { CaCustomDataSaveRequestDTO } from './dto/caCustomDataSaveRequestDTO.model';
+import { ModelNumberInfoResponseDTO } from './dto/modelNumberInfoResponseDTO.model';
+import { CaCustomDataGetRequestDTO } from './dto/caCustomDataGetRequestDTO.model';
+import { CaCustomDataGetResponseDTO } from './dto/caCustomDataGetResponseDTO.model';
+import { ApprGroupsListResponseDTO } from './dto/apprGroupsListResponseDTO.model';
+import { ApprovalGroupSuppRelRequestDTO } from './dto/approvalGroupSuppRelRequestDTO.model';
+import { ApprovalGroupSuppRelResponseDTO } from './dto/approvalGroupSuppRelResponseDTO.model';
+import { ApprGrSuppRelAddDeleteRequestDTO } from './dto/apprGrSuppRelAddDeleteRequestDTO.model';
+import { ApprGroupsLoginRelationResponseDTO } from './dto/apprGroupsLoginRelationResponseDTO.model';
+import { ApprGroupsRelUpdateRequestDTO } from './dto/apprGroupsRelUpdateRequestDTO.model';
+import { removeApprGroupRelRequestDTO } from './dto/removeApprGroupRelRequestDTO.model';
 import {CustomerSitesResponseDTO} from "./dto/customerSitesResponseDTO.model";
 import {CustomerMasterQueryRequestDTO} from "./dto/customerMasterQueryRequestDTO.model";
 import {CustomerMasterSaveContactRequestDTO} from "./dto/customerMasterSaveContactRequestDTO.model";
@@ -4547,6 +4569,22 @@ export class AngularDataService {
         return this.doPut<CaProcessResponseDTO>('ca/processCa', params);
     }
 
+    unlockCa(params: RecordLockingRequestDTO, cleanup: boolean, hideLoadPanel: boolean) {
+        if (cleanup) {
+            return this.doSyncPut<RecordLockingResponseDTO>('ca/unlock', params, hideLoadPanel);
+        } else {
+            return this.doPut<RecordLockingResponseDTO>('ca/unlock', params, hideLoadPanel);
+        }
+    }
+
+    lockCa(params: RecordLockingRequestDTO) {
+        return this.doPut<RecordLockingResponseDTO>('ca/lock', params);
+    }
+
+    getSavedCustomElementDataForCa(params: CaCustomDataGetRequestDTO) {
+        return this.doPut<CaCustomDataGetResponseDTO>('ca/dataCapture/getSavedData', params);
+    }
+
     getCaPwAdmin(params: pwAdminRequestDTO) {
         return this.doPut<caPwAdminResponseDTO>('ca/pwAdmin', params);
     }
@@ -6881,6 +6919,93 @@ getExportLicenseAuditTrailData(params: ExportLicenseGetRequestDTO) {
 
     saveOrUpdateRecordToolUsages(params: SaveUpdateRecordToolUsagesRequestDTO) {
         return this.doPut<BaseDTO>('gt/saveOrUpdateRecordToolUsages', params);
+    }
+
+    deleteIpCriteria(params: IpCriteriaBaseRequestDTO) {
+        return this.doPut<BaseDTO>('ipMaintenance/deleteIpCriteria', params);
+    }
+
+    getSpecificCriteriaList(params: IpSpecificCriteriaRequestDTO) {
+        return this.doPut<IpSpecificCriteriaResponseDTO>('ipMaintenance/getIpSpecificCrit', params);
+    }
+
+    validateIpSpecCritList(params: SaveMultipleIpSpecCritRequestDTO) {
+        return this.doPut<SaveMultipleIpSpecCritRequestDTO>('ipMaintenance/validateIpSpecCritList', params);
+    }
+
+    createMultipleIpCriteriaFromCopyWiz(params: SaveMultipleIpSpecCritRequestDTO) {
+        return this.doPut<SaveMultipleIpSpecCritRequestDTO>('ipMaintenance/createMultipleIpCriteriaFromCopyWiz', params);
+    }
+
+    uploadIpCriteria(params: QIFUploadDTO) {
+        return this.doPut<UploadIpCriteriaResponseDTO>("ip/uploadIpCriteria", params);
+    }
+
+    getMemoHistText(params: MemoRequestDTO) {
+        return this.doPut<MemoResponseDTO>('getMemoHist', params);
+    }
+
+    getIpCriteriaHistory(params: IpCriteriaBaseRequestDTO) {
+        return this.doPut<GetIpCriteriaHistAuditTrailResponseDTO>('ipMaintenance/getIpCriteriaHistory', params);
+    }
+
+    saveIpCriteriaRecord(params: SaveIpCriteriaRequestDTO) {
+        return this.doPut<SaveIpCriteriaRequestDTO>('ipMaintenance/saveIpCriteria', params);
+    }
+
+    getIpCriteriaUsageList(params: CriteriaUsageListRequestDTO) {
+        return this.doPut<CriteriaUsageListResponseDTO>('ipMaintenance/getIpCriteriaUsageList', params);
+    }
+
+    saveAndCleanupCa(params: CorrectiveActionCleanupRequestDTO, cleanup: boolean) {
+        if (cleanup) {
+            return this.doSyncPut<CaCreateOrUpdateResponseDTO>('ca/cleanup', params);
+        }
+        return this.getDummyObservable<CaCreateOrUpdateResponseDTO>();
+    }
+
+    saveCustomElementDataForCa(params: CaCustomDataSaveRequestDTO) {
+        return this.doPut<CustomElementSaveResponseDTO>('ca/dataCapture/saveData', params);
+    }
+
+   getModelNumberInfo(params: FindFormModelNumberRequestDTO) {
+        return this.doPut<ModelNumberInfoResponseDTO>('find/getModelNumberInfo', params);
+    }
+
+  updateApprovalGroup(params: ApprGroupsRequestDTO) {
+        return this.doPut<ResultDTO>("ac/updateApprovalGroup", params);
+    }
+
+    findApprovalGroup(params: ApprGroupsRequestDTO) {
+        return this.doPut<ApprGroupsListResponseDTO>("ac/getApprovalGroupsList", params);
+    }
+
+    addOrDeleteApprGrSuppRel(params: ApprGrSuppRelAddDeleteRequestDTO) {
+        return this.doPut<ApprovalGroupSuppRelResponseDTO>('ac/addOrDeleteApprGrSuppRel', params);
+    }
+
+    getApprovalGroupSupplierAccessList(params: ApprovalGroupSuppRelRequestDTO) {
+        return this.doPut<ApprovalGroupSuppRelResponseDTO>('ac/apprGroupSuppAccessList', params);
+    }
+
+    getApprovalGroupSupplierAccessAuditList(params: ApprovalGroupSuppRelRequestDTO) {
+        return this.doPut<ApprovalGroupSuppRelResponseDTO>('ac/apprGroupSuppAccessAuditList', params);
+    }
+
+    getApprovalLoginIdRelation(params: ApprGroupsRequestDTO) {
+        return this.doPut<ApprGroupsLoginRelationResponseDTO>("ac/getApprGroupsRelationList", params);
+    }
+
+    updateApprovalLoginIdRelation(params: ApprGroupsRelUpdateRequestDTO ) {
+        return this.doPut<ApprGroupsLoginRelationResponseDTO>("ac/updateApprovalGroupRel", params);
+    }
+
+    removeApprovalLoginIdRelation(params: removeApprGroupRelRequestDTO) {
+        return this.doPut<ResultDTO>("ac/removeApprovalGroupRel", params);
+    }
+
+    getApprGrpRelationOverview(params: ApprGroupsRequestDTO) {
+        return this.doPut<ApprGroupsOverviewResponseDTO>("ac/getApprGrpRelationOverview", params);
     }
 
     inactivateOrActiveCustomer(params: CustomerMasterInactivateCustomerRequestDTO) {

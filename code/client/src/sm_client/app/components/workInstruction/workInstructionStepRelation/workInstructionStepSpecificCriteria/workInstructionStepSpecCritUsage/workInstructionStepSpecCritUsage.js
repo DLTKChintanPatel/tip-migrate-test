@@ -1,4 +1,4 @@
-// LINT_TAG 13A4F080F4E20FCE7CBFCCD5E86A92394DF2768F34DDDEDC9C4626FB58F8B2C5
+// LINT_TAG D6F7396218ABE4743BCD21631F0E2B36AB08F2B0C5314E16501AA38B6431F2F3
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -7,15 +7,17 @@ import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
 import * as dx from 'devextreme/dist/js/dx.all';
 import Grid from '../../../../grid/grid';
-import specificCriteriaUsageService from '../../../../codeMaintenance/specificCriteria/specificCriteriaUsage/specificCriteriaUsage.svc';
+// import specificCriteriaUsageService from '../../../../codeMaintenance/specificCriteria/specificCriteriaUsage/specificCriteriaUsage.svc';
 // merged in from .component.js
-import controller from '../../../../codeMaintenance/specificCriteria/specificCriteriaUsage/specificCriteriaUsage.controller';
-import template from '../../../../codeMaintenance/specificCriteria/specificCriteriaUsage/specificCriteriaUsage.html-modified.js';
+// import controller from '../../../../codeMaintenance/specificCriteria/specificCriteriaUsage/specificCriteriaUsage.controller';
+// import template from '../../../../codeMaintenance/specificCriteria/specificCriteriaUsage/specificCriteriaUsage.html-modified.js';
+import { SpecificCriteriaUsage } from './../../../../codeMaintenance/specificCriteria/specificCriteriaUsage/specificCriteriaUsage.component';
+import { SpecificCriteriaUsageService } from './../../../../codeMaintenance/specificCriteria/specificCriteriaUsage/specificCriteriaUsage.service';
 
 let specificCriteriaUsageComponent = function() {
     return {
-        template,
-        controller,
+        "template":         '<div></div>',    // Need to add template from SpecificCriteriaUsage when migrating to angular
+        SpecificCriteriaUsage,
         "restrict":         'E',
         "controllerAs":     'vm',
         "scope":            {},
@@ -36,6 +38,6 @@ let specificCriteriaUsage = angular.module('workInstructionStepSpecCritUsage', [
             });
     })
     .directive('workinstructionstepspeccritusage', specificCriteriaUsageComponent)
-    .factory('specificCriteriaUsageService', specificCriteriaUsageService.factory);
+    .factory('specificCriteriaUsageService', SpecificCriteriaUsageService.factory);
 
 export default specificCriteriaUsage;

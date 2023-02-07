@@ -1,4 +1,4 @@
-// LINT_TAG 86F31228937874EECB619C4171F43FC83AFA41D064667566DFD92AD638DEFF89
+// LINT_TAG BFDD68CC149B0AFB93B55414943926CFA450DA9F4E64AFCCF4C11BE6CCF6A8BF
 
 'use strict';
 import angular from 'angular';
@@ -18,16 +18,20 @@ import specificCriteriaDetail from './workInstructionSpecCritDetail/workInstruct
 import specificCriteriaList from './workInstructionSpecCritList/workInstructionSpecCritList';
 import specificCriteriaReview from './workInstructionSpecCritReview/workInstructionSpecCritReview';
 import specificCriteriaUsage from './workInstructionSpecCritUsage/workInstructionSpecCritUsage';
-import specificCriteriaDomain from '../../codeMaintenance/specificCriteria/specificCriteria.domain';
-import specificCriteriaService from '../../codeMaintenance/specificCriteria/specificCriteria.svc';
 import 'angular-ui-sortable';
-import template from './workInstructionSpecificCriteria.html-modified.js';
-import controller from '../../codeMaintenance/specificCriteria/specificCriteriaState.controller';
+// import template from './workInstructionSpecificCriteria.html-modified.js';
+import { SpecificCriteria } from './../../codeMaintenance/specificCriteria/specificCriteria.component';
+import { SpecificCriteriaService } from './../../codeMaintenance/specificCriteria/specificCriteria.service';
+import { SpecificCriteriaDomain } from '../../codeMaintenance/specificCriteria/specificCriteria.domain';
+import { SpecificCriteriaReview } from './../../codeMaintenance/specificCriteria/specificCriteriaReview/specificCriteriaReview.component';
+import { SpecificCriteriaList } from './../../codeMaintenance/specificCriteria/specificCriteriaList/specificCriteriaList.component';
+import { SpecificCriteriaFormView } from './../../codeMaintenance/specificCriteria/specificCriteriaFormView/specificCriteriaFormView.component';
+import { SpecificCriteriaUsage } from './../../codeMaintenance/specificCriteria/specificCriteriaUsage/specificCriteriaUsage.component';
 
 let workInstructionSpecificCriteriaComponent = function() {
     return {
-        template,
-        controller,
+        "template":         '<div></div>',	// Need to add template from SpecificCriteria when migrating to angular
+        SpecificCriteria,
         "restrict":         'E',
         "controllerAs":     'vm',
         "scope":            {},
@@ -38,10 +42,10 @@ let workInstructionSpecificCriteriaComponent = function() {
 let workInstructionSpecificCriteria = angular.module('workInstructionSpecificCriteria', [
     'ui.router',
     'ui.bootstrap',
-    specificCriteriaReview.name,
-    specificCriteriaList.name,
-    specificCriteriaDetail.name,
-    specificCriteriaUsage.name,
+    SpecificCriteriaReview.name,
+    SpecificCriteriaList.name,
+    SpecificCriteriaFormView.name,
+    SpecificCriteriaUsage.name,
     // specificCriteriaQuery.name,
     'operationfindform', 'processcodefindform',
     'partnumberfindform', 'customerfindform',
@@ -57,7 +61,7 @@ let workInstructionSpecificCriteria = angular.module('workInstructionSpecificCri
             });
     })
     .directive('workinstructionspecificcriteria', workInstructionSpecificCriteriaComponent)
-    .factory('specificcriteriadomain', specificCriteriaDomain.factory)
-    .factory('specificcriteriaservice', specificCriteriaService.factory);
+    .factory('specificcriteriadomain', SpecificCriteriaDomain.factory)
+    .factory('specificcriteriaservice', SpecificCriteriaService.factory);
 
 export default workInstructionSpecificCriteria;
