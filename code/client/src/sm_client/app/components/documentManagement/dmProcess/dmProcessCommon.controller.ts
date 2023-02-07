@@ -386,8 +386,8 @@ export class DmProcessCommonController extends BaseComponentController {
 
     dataUpdated(): void {
         this.domain.saveDataDisable = false;
-        this.domain.dmData.dmRecord.docTitle = this.lookUpUIElementById["docTitle"].dataSource.docTitle;
-        this.domain.dmData.dmRecord.detailTaskPlanReq = this.lookUpUIElementById["detailTaskPlanReq"].dataSource.detailTaskPlanReq;
+        this.domain.dmData.dmRecord.docTitle = this.lookUpUIElementById.get("docTitle").dataSource["docTitle"];
+        this.domain.dmData.dmRecord.detailTaskPlanReq = this.lookUpUIElementById.get("detailTaskPlanReq").dataSource["detailTaskPlanReq"];
         //Lock the record
         if (this.domain.lockedDmsn != this.domain.dmData.dmRecord.dmsn) {
             this.lockDm(this.domain.dmData.dmRecord.dmsn);
@@ -414,9 +414,9 @@ export class DmProcessCommonController extends BaseComponentController {
     loadCustomElementsData(): Promise<void>  {
         let elementIdList = [];
         if (this.lookUpUIElementById) {
-            for (var key in this.lookUpUIElementById) {
-                if (this.lookUpUIElementById[key] && this.lookUpUIElementById[key].isCustomElement) {
-                    elementIdList.push(this.lookUpUIElementById[key].elementId);
+            for (let value of this.lookUpUIElementById.values()) {
+                if (value && value.isCustomElement) {
+                    elementIdList.push(value.elementId);
                 }
             }
         }
@@ -541,8 +541,8 @@ export class DmProcessCommonController extends BaseComponentController {
                 if (!key.includes('ev2') && !key.includes('ev3')) {
                     let data: NcCustomElementDataDTO = {};
                     data.elementId = parseInt(key);
-                    data.guiElementsFk = this.lookUpUIElementById[key].guiElementsPk;
-                    switch (this.lookUpUIElementById[key].elementType) {
+                    data.guiElementsFk = this.lookUpUIElementById.get(key).guiElementsPk;
+                    switch (this.lookUpUIElementById.get(key).elementType) {
                         case 'input':
                         case 'dropdown':
                         case 'radiogroup':
@@ -554,11 +554,11 @@ export class DmProcessCommonController extends BaseComponentController {
                         case 'textarea':
                         case 'attachmentbarWithTextarea':
                             data.memoText = this.customElementData[key];
-                            if (data.memoText != this.lookUpUIElementById[key].memoTextOriginal) {
+                            if (data.memoText != this.lookUpUIElementById.get(key).memoTextOriginal) {
                                 data.isMemoTextChanged = true;
                             }
-                            if (this.lookUpUIElementById[key].attachmentSettings && this.lookUpUIElementById[key].attachmentSettings.attachmentGrp) {
-                                data.attachmentGrp = this.lookUpUIElementById[key].attachmentSettings.attachmentGrp;
+                            if (this.lookUpUIElementById.get(key).attachmentSettings && this.lookUpUIElementById.get(key).attachmentSettings.attachmentGrp) {
+                                data.attachmentGrp = this.lookUpUIElementById.get(key).attachmentSettings.attachmentGrp;
                             }
                             break;
                         case 'number':

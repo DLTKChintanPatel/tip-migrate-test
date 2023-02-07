@@ -27,7 +27,11 @@
                     <tip-tree-list
                         [treeListConfig]="treeListOptions"
                         [treeListContainer]="treeViewListGridContainer"
-                        [results]="dmTreeGridList">
+                        [results]="dmTreeGridList"
+                        [templates]="[{
+                            templateName: 'downloadCellTemplate',
+                            template: downloadCellTemplate
+                        }]">
                     </tip-tree-list>
                 </div>
                 <div id="showNode" [hidden]="showChartView == 'true'">
@@ -37,5 +41,9 @@
         </div>
     </div>
 </div>
+
+<ng-template #downloadCellTemplate let-options="options">
+    <i class="glyphicon glyphicon-download-alt show-pointer"></i>
+</ng-template>
 
 <tip-download-file [vari]="vari"></tip-download-file>

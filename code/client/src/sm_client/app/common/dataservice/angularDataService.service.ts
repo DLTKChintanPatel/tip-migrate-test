@@ -6774,8 +6774,8 @@ getExportLicenseAuditTrailData(params: ExportLicenseGetRequestDTO) {
         return this.doPut<DmDocumentListResultDTO>('dm/queryDmDocList', params);
     }
 
-    saveGTaskPlans(params: GTaskPlanUpdateDTO) {
-        return this.doPut<GTaskPlanListDTO>('g/saveGTaskPlans', params);
+    saveGTaskPlans(params: GTaskPlanUpdateDTO, hideLoadPanel: boolean = false) {
+        return this.doPut<GTaskPlanListDTO>('g/saveGTaskPlans', params, hideLoadPanel);
     }
 
     completeOrReopenTasks(params: GTaskPlanUpdateDTO) {

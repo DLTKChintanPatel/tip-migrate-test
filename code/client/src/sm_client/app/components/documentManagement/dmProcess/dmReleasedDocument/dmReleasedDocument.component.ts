@@ -122,6 +122,11 @@ export class DmReleasedDocumentComponent extends DmProcessCommonController imple
                 this.validationBeforeDownload(e);
             }
         };
+        gridConfig.onCellPrepared = (e) =>{
+            if (e.rowType == "data" && e.column.dataField === 'docRev') {
+                e.cellElement.classList.add(e.data.docSuperseded == 'T' ? 'tip-yellow-background' : 'tip-red-background');
+            }
+        };
 
         return gridConfig;
     }
