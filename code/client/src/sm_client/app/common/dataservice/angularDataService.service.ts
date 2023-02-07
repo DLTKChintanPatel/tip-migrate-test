@@ -1645,6 +1645,7 @@ import { CriteriaUsageListResponseDTO } from './dto/criteriaUsageListResponseDTO
 import { CorrectiveActionCleanupRequestDTO } from './dto/correctiveActionCleanupRequestDTO.model';
 import { CaCustomDataSaveRequestDTO } from './dto/caCustomDataSaveRequestDTO.model';
 import { ModelNumberInfoResponseDTO } from './dto/modelNumberInfoResponseDTO.model';
+import { DmApprovalsListResponseDTO } from './dto/dmApprovalsListResponseDTO.model';
 
 
 const HTTP = new WeakMap();
@@ -6695,7 +6696,7 @@ getExportLicenseAuditTrailData(params: ExportLicenseGetRequestDTO) {
     }
 
     getDmApprovals(params: DmApprovalsListRequestDTO) {
-        return this.doPut<BaseDTO>('dm/ApprovalsList', params);
+        return this.doPut<DmApprovalsListResponseDTO>('dm/ApprovalsList', params);
     }
 
     addDmDocument(params: DmDocumentSaveRequestDTO) {

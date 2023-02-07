@@ -21,4 +21,4 @@ import { TipAttachmentBarModule } from "../../../tipBasicComponents/tip-attachme
     ],
     declarations: [ DmActionHistory ],
   })
-  export class DmActionHistoryModule { }
+export class DmActionHistoryModule { }

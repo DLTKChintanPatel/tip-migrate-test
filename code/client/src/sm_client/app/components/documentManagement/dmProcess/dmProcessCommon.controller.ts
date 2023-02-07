@@ -35,6 +35,10 @@ import { DmCreateAttachmentWithoutContentDTO } from "src/sm_client/app/common/da
 import { DmDocument } from "src/sm_client/app/common/dataservice/domain/dmDocument.model";
 import { TipUiSortableOptions } from '../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component';
 import { NotificationService } from 'src/sm_client/app/common/notification/notification.svc';
+import { GApprGroupsToLoginRel } from 'src/sm_client/app/common/dataservice/domain/gApprGroupsToLoginRel.model';
+import { showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
+import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
+import { TipGridColumn, TipGridConfig } from '../../tipBasicComponents/grid/grid.types';
 
 export type AttachmentUploadDTO = {
     "file"?: File,
@@ -76,7 +80,10 @@ export class DmProcessCommonController extends BaseComponentController {
     goingToStateWithoutSaving: string;
     userAcceptedAllWarnings: boolean;
     focusId: string;
-
+    assignToTemp: string;
+    loginIdContainer: string;
+    loginIdGridConfig: TipGridConfig<GApprGroupsToLoginRel>;
+    loginIdResolveFunc: (loginId: string) => any;
 
     constructor(public name: string, public domain: DmProcessDomain, public tipSharedService: TipSharedService, 
             public dmProcessService: DmProcessService) {
@@ -910,4 +917,102 @@ export class DmProcessCommonController extends BaseComponentController {
             this.domain.dispatchEvent("DM_SAVE_CHANGES");
         });
     }
+
+    forceLoginIdOpen(loginList: GApprGroupsToLoginRel[]): Promise<string> {
+        this.loginIdContainer = 'dmProcessLoginIdContainer';
+        if (!this.loginIdGridConfig) {
+            this.loginIdGridConfig = this.getLoginIdGridConfig();
+        }
+        this.domain.loginIdGridData = loginList;
+        showModal('#forceLoginIdModal');
+        return new Promise<string>(resolve => this.loginIdResolveFunc = resolve);
+    }
+
+    getLoginIdGridConfig(): TipGridConfig<GApprGroupsToLoginRel> {
+        let gridConfig = GridComponent.getGridDefaultConfig(this.loginIdContainer); //Load default config from Grid Component
+        gridConfig.columns = this.getLoginIdGridColumns(this.vari[0]);
+        gridConfig.columnAutoWidth = true;
+        gridConfig.wordWrapEnabled = true;
+        let superOnContentReady = gridConfig.onContentReady;
+        gridConfig.onContentReady = (e) => {
+            if (this.domain.loginIdGridData.length > 0) {
+                $log.info('onContentReady', e);
+                superOnContentReady(e);
+                let keys = e.component.getSelectedRowKeys();
+                if (keys.length == 0) {
+                    e.component.selectRowsByIndexes([0]);
+                    this.setData(e.component.getSelectedRowsData()[0]);
+                } else {
+                    this.setData(e.component.getSelectedRowsData()[0]);
+                }
+            }
+        };
+        gridConfig.paging = {
+            "pageSize": 10
+        };
+        gridConfig.onRowClick = (e) => {
+            $log.info('onRowClick getLoginIdGridConfig', e);
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                this.setData(e.data);
+            }
+        };
+        gridConfig.onSelectionChanged = (e) => {
+            $log.info('onSelectionChanged', e);
+        };
+        gridConfig.export = {
+            "enabled": false
+        };
+        return gridConfig;
+    }
+
+    setData (data: GApprGroupsToLoginRel): void {
+        if (data) {
+            this.assignToTemp = data.loginid;
+        }
+    }
+    
+    getLoginIdGridColumns(lang: Map<string, string>): TipGridColumn[] {
+        let columns: TipGridColumn[] = [
+            {
+                "alignment": 'center',
+                "dataField": 'approvalGroup',
+                "caption":   lang["APPROVAL_GROUP"]
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'loginid',
+                "caption":   lang["LOGIN_ID"]
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'firstName',
+                "caption":   lang["FIRST_NAME"]
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'lastName',
+                "caption":   lang["LAST_NAME"]
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "caption":   lang["BUSINESS_UNIT"]
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'dateModified',
+                "dataType":  'date',
+                "caption":   lang["DATE_MODIFIED"]
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'whoModified',
+                "caption":   lang["WHO_MODIFIED"]
+            }
+
+        ];
+        return columns;
+    }
+
 }
+

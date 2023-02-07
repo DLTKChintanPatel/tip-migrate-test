@@ -106,10 +106,6 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
     createUpdated: boolean;
     loginIdFindFormField: string;
     reassign: {"loginId"?: string, "emailId"?: string};
-    loginIdContainer: string;
-    loginIdGridConfig: TipGridConfig<GApprGroupsToLoginRel>;
-    loginIdResolveFunc: (loginId: string) => any;
-    assignToTemp: string;
     goToApprovals: boolean;
     screenIsViewOnly: boolean;
     documentReverseCommentModel: string;
@@ -1072,102 +1068,6 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
                 }
             }
         });
-    }
-
-    forceLoginIdOpen(loginList: GApprGroupsToLoginRel[]): Promise<string> {
-        this.loginIdContainer = 'dmProcessLoginIdContainer';
-        if (!this.loginIdGridConfig) {
-            this.loginIdGridConfig = this.getLoginIdGridConfig();
-        }
-        this.domain.loginIdGridData = loginList;
-        showModal('#forceLoginIdModal');
-        return new Promise<string>(resolve => this.loginIdResolveFunc = resolve);
-    }
-
-    getLoginIdGridConfig(): TipGridConfig<GApprGroupsToLoginRel> {
-        let gridConfig = GridComponent.getGridDefaultConfig(this.loginIdContainer); //Load default config from Grid Component
-        gridConfig.columns = this.getLoginIdGridColumns(this.vari[0]);
-        gridConfig.columnAutoWidth = true;
-        gridConfig.wordWrapEnabled = true;
-        let superOnContentReady = gridConfig.onContentReady;
-        gridConfig.onContentReady = (e) => {
-            if (this.domain.loginIdGridData.length > 0) {
-                $log.info('onContentReady', e);
-                superOnContentReady(e);
-                let keys = e.component.getSelectedRowKeys();
-                if (keys.length == 0) {
-                    e.component.selectRowsByIndexes([0]);
-                    this.setData(e.component.getSelectedRowsData()[0]);
-                } else {
-                    this.setData(e.component.getSelectedRowsData()[0]);
-                }
-            }
-        };
-        gridConfig.paging = {
-            "pageSize": 10
-        };
-        gridConfig.onRowClick = (e) => {
-            $log.info('onRowClick getLoginIdGridConfig', e);
-            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
-                this.setData(e.data);
-            }
-        };
-        gridConfig.onSelectionChanged = (e) => {
-            $log.info('onSelectionChanged', e);
-        };
-        gridConfig.export = {
-            "enabled": false
-        };
-        return gridConfig;
-    }
-
-    getLoginIdGridColumns(lang: Map<string, string>): TipGridColumn[] {
-        let columns: TipGridColumn[] = [
-            {
-                "alignment": 'center',
-                "dataField": 'approvalGroup',
-                "caption":   lang["APPROVAL_GROUP"]
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'loginid',
-                "caption":   lang["LOGIN_ID"]
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'firstName',
-                "caption":   lang["FIRST_NAME"]
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'lastName',
-                "caption":   lang["LAST_NAME"]
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'businessUnit',
-                "caption":   lang["BUSINESS_UNIT"]
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'dateModified',
-                "dataType":  'date',
-                "caption":   lang["DATE_MODIFIED"]
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'whoModified',
-                "caption":   lang["WHO_MODIFIED"]
-            }
-
-        ];
-        return columns;
-    }
-
-    setData (data: GApprGroupsToLoginRel): void {
-        if (data) {
-            this.assignToTemp = data.loginid;
-        }
     }
 
     forceLoginIdModalClickCancel(): void {

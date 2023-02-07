@@ -129,7 +129,7 @@ export class DmActionHistory extends DmProcessCommonController implements OnInit
 
     getActionHistoryGridConfig(): TipGridConfig<DmAging> {
         this.screenIsViewOnly = true;
-        let gridConfig = GridComponent.getGridDefaultConfig(this.dmActionHistoryGridContainer, true); //Load default config from Grid Component
+        let gridConfig = GridComponent.getGridDefaultConfig(this.dmActionHistoryGridContainer); //Load default config from Grid Component
         gridConfig.columns = this.dmActionHistoryService.getActionHistoryGridColumns( this.vari[0] );
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;

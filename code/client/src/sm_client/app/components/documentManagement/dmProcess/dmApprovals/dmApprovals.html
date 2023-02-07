@@ -3,48 +3,52 @@
         <br />
 
         <div>
-            <tipgrid gridcontainer="vm.dmApprovalsGridContainer" gridconfig="vm.dmApprovalsGridConfig" results="vm.domain.dmData.approvals"
-                gridcanedit="vm.dmApprovalsgridCanEdit" stategenericname="vm.caListConfigGenericName"
-                selectedgridlayoutconfig="vm.selectedGridLayoutConfig[vm.caListGridContainer]" lang="vm.vari[0]"
-                securitygroups="vm.securityGroups" savestate="vm.saveGridConfigOkClick" deletestate="vm.onGridConfigDeleteClick"
-                pagescope="vm">
-            </tipgrid>
+            <tip-grid-angular #dmApprovalsGrid 
+                [gridContainer]="dmApprovalsGridContainer" 
+                [gridConfig]="dmApprovalsGridConfig"
+                [results]="domain.dmData.approvals"
+                [lang]="vari[0]">
+            </tip-grid-angular>
         </div>
         <br />
         <div class="row margin-btn-rows" style="margin-left: 0px;margin-right: 0px">
             <div class="pull-right">
-                <!-- <button class="btn btn-primary btn-sm" type="button" name="button" ng-disabled="vm.isStatusViewOnly"
-                    ng-click="">{{vm.vari[0].AUDIT_TRAIL}}</button> -->
-                <button class="btn btn-primary btn-sm" type="button" name="button" ng-disabled="vm.allowAddReq()"
-                    ng-click="vm.addRequirement()">{{vm.vari[0].ADD_REQUIREMENT}}</button>
-                <!-- <button class="btn btn-primary btn-sm" type="button" name="button" ng-disabled="vm.isStatusViewOnly"
-                    ng-click="vm.sortReq()">{{vm.vari[0].SORT_REQUIREMENTS}}</button> -->
-                <button class="btn btn-primary btn-sm" type="button" name="button" ng-disabled="vm.allowNotApplicable()"
-                    ng-click="vm.markNotAppli()">{{vm.vari[0].MARK_NOT_APPLICABLE}}</button>
-                <button class="btn btn-primary btn-sm" type="button" name="button" ng-disabled="vm.allowApproved()"
-                    ng-click="vm.markAsApprovedToggle()">{{vm.vari[0].MARK_AS_APPROVED}}</button>
-                <button class="btn btn-primary btn-sm" type="button" name="button" ng-disabled="vm.allowReject()"
-                    ng-click="vm.markAsRejectToggle()">{{vm.vari[0].MARK_AS_REJECT}}</button>
-                <button class="btn btn-primary btn-sm" type="button" name="button" ng-disabled="vm.allowComments()"
-                    ng-click="vm.addMemoText()">{{vm.vari[0].COMMENTS}}</button>
+                <button class="btn btn-primary btn-sm" type="button" name="button" [disabled]="allowAddReq()"
+                    (click)="addRequirement()">{{vari[0].ADD_REQUIREMENT}}</button>
+                            <button class="btn btn-primary btn-sm" type="button" name="button" [disabled]="allowNotApplicable()"
+                    (click)="markNotAppli()">{{vari[0].MARK_NOT_APPLICABLE}}</button>
+                <button class="btn btn-primary btn-sm" type="button" name="button" [disabled]="allowApproved()"
+                    (click)="markAsApprovedToggle()">{{vari[0].MARK_AS_APPROVED}}</button>
+                <button class="btn btn-primary btn-sm" type="button" name="button" [disabled]="allowReject()"
+                    (click)="markAsRejectToggle()">{{vari[0].MARK_AS_REJECT}}</button>
+                <button class="btn btn-primary btn-sm" type="button" name="button" [disabled]="allowComments()"
+                    (click)="addMemoText()">{{vari[0].COMMENTS}}</button>
 
             </div>
         </div>
         <div>
             <div class="row">
                 <div class="col-sm-12">
-                    <label>{{vm.vari[0].APPROVAL_COMMENT}}</label>
+                    <label>{{vari[0].APPROVAL_COMMENT}}</label>
                 </div>
             </div>
             <div class="row">
                 <div class="col-sm-12" id="approvalsContainer">
-                    <div id="instructionsMemoContainer" dx-html-editor="vm.getEditorConfig()"
-                    ng-focus="vm.helpModalListener(vm.vari[0].APPROVAL_COMMENT, 'Comments_Global', '574333c3e6f699f4252ae600db9136e6a4046d465dd72d79de7ca2b71604130f:0')" ></div>
+                    <dx-html-editor #instructionsMemoContainer
+                        [(value)]="descriptionText"
+                        [readOnly]="true"
+                        [disabled]="false"
+                        [height]="250"
+                        (onFocusIn)="helpModalListener(vari[0].APPROVAL_COMMENT, 'Comments_Global', '574333c3e6f699f4252ae600db9136e6a4046d465dd72d79de7ca2b71604130f:0')">
+                    </dx-html-editor>
                 </div>
             </div>
             <div class="row">
                 <div class="col-sm-12">
-                    <attachmentbar settings="vm.commentsAttachSettings"></attachmentbar>
+                    <tip-attachment-bar #dmApprovalsAttachment
+                        [vari]="vari"
+                        [(settings)]="commentsAttachSettings">
+                    </tip-attachment-bar>
                 </div>
             </div>
         </div>
@@ -57,41 +61,41 @@
         <div style="margin-top:50px;" class="col-md-6 col-md-offset-3 col-sm-8 col-sm-offset-2">
             <div class="panel panel-info">
                 <div class="modal-header">
-                    <div class="modal-title text-center">{{vm.vari[0].CHANGE_APPR}}</div>
+                    <div class="modal-title text-center">{{vari[0].CHANGE_APPR}}</div>
                 </div>
                 <div class="modal-body">
-                    <div ng-if="vm.showInvalidLogin" class="row">
+                    <div *ngIf="showInvalidLogin" class="row">
                         <div class="col-md-12">
-                            <div style="color: red"><span>{{ vm.vari[0].INVALID_LOGINID_PASSWORD }}</span></div>
+                            <div style="color: red"><span>{{ vari[0].INVALID_LOGINID_PASSWORD }}</span></div>
                         </div>
                     </div>
                     <div class="row">
                         <div class="col-md-12">
-                            <label>{{vm.vari[0].NOT_AUTHORIZED_TO_MARK_APPROVALS}}</label>
+                            <label>{{vari[0].NOT_AUTHORIZED_TO_MARK_APPROVALS}}</label>
                         </div>
                     </div>
                     <div class="row">
                         <div class="col-md-3">
-                            <label>{{ vm.vari[0].USER}}</label>
+                            <label>{{ vari[0].USER}}</label>
                         </div>
                         <div class="col-md-9">
-                            <input type="text" ng-model="vm.changeAppr.userId" class="form-control" name="none" autocomplete="off"
-                            ng-focus="vm.helpModalListener(vm.vari[0].USER, 'USER', '574333c3e6f699f4252ae600db9136e6a4046d465dd72d79de7ca2b71604130f:1')" >
+                            <input type="text" [(ngModel)]="changeAppr.userId" class="form-control" name="none" autocomplete="off"
+                            (focus)="helpModalListener(vari[0].USER, 'USER', '574333c3e6f699f4252ae600db9136e6a4046d465dd72d79de7ca2b71604130f:1')" >
                         </div>
                     </div>
                     <div class="row">
                         <div class="col-md-3">
-                            <label>{{ vm.vari[0].PASSWORD}}</label>
+                            <label>{{ vari[0].PASSWORD}}</label>
                         </div>
                         <div class="col-md-9">
-                            <input type="password" ng-model="vm.changeAppr.password" class="form-control"
-                            ng-focus="vm.helpModalListener(vm.vari[0].PASSWORD, 'Password', '574333c3e6f699f4252ae600db9136e6a4046d465dd72d79de7ca2b71604130f:2')" >
+                            <input type="password" [(ngModel)]="changeAppr.password" class="form-control"
+                            (focus)="helpModalListener(vari[0].PASSWORD, 'Password', '574333c3e6f699f4252ae600db9136e6a4046d465dd72d79de7ca2b71604130f:2')" >
                         </div>
                     </div>
                 </div>
                 <div class="modal-footer">
-                    <button type="button" class="btn btn-default" ng-attr-title="{{vm.vari[0].CANCEL}}" data-dismiss="modal" ng-click="vm.clearChangeAppr()"><div class="fixed-length"  >{{vm.vari[0].CANCEL}}</div></button>
-                    <button type="button" class="btn btn-primary"  ng-attr-title="{{vm.vari[0].OK}}" ng-disabled="!vm.changeAppr.userId || !vm.changeAppr.password" ng-click="vm.validateAppr()"><div class="fixed-length">{{ vm.vari[0].OK}}</div></button>
+                    <button type="button" class="btn btn-default" [attr.title]="vari[0].CANCEL" data-dismiss="modal" (click)="clearChangeAppr()"><div class="fixed-length"  >{{vari[0].CANCEL}}</div></button>
+                    <button type="button" class="btn btn-primary"  [attr.title]="vari[0].OK" [disabled]="!changeAppr.userId || !changeAppr.password" (click)="validateAppr()"><div class="fixed-length">{{ vari[0].OK}}</div></button>
                 </div>
             </div>
         </div>
@@ -103,67 +107,38 @@
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-header">
-                <div class="modal-title text-center">{{vm.vari[0].APPROVAL_COMMENTS}}</div>
+                <div class="modal-title text-center">{{vari[0].APPROVAL_COMMENTS}}</div>
             </div>
             <div style="padding-top:30px" class="modal-body">
                 <div style="display:none" class="alert alert-danger col-sm-12"></div>
                 <div class="row">
                     <div class="col-sm-12">
-                        <div id="instructionsMemoContainer" dx-html-editor="vm.getEditorModelConfig()"></div>
-                        <!-- <textarea class="form-control textarea-smaller" rows="3" ng-model="vm.descriptionTextUpdate"
-                            ng-attr-title="{{vm.validations.resultRemarks.tooltip}}"></textarea> -->
+                        <div class="col-sm-12" id="approvalsContainer">
+                            <dx-html-editor #instructionsMemoContainer
+                                [(value)]="descriptionTextUpdate"
+                                [readOnly]="false"
+                                [disabled]="false"
+                                [height]="250">
+                            </dx-html-editor>
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-sm-12">
-                        <attachmentbar settings="vm.updatecommentsAttachSettings" save-parent="vm.saveCommentAttachments(attachmentGrp)"></attachmentbar>
+                        <tip-attachment-bar #approvalCommentsModalAttachment
+                            [vari]="vari"
+                            [(settings)]="updatecommentsAttachSettings">
+                        </tip-attachment-bar>
                     </div>
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" ng-click="vm.cancelComments()" data-dismiss="modal" ng-attr-title="{{vm.vari[0].CANCEL}}">
-                    <div class="fixed-length">{{vm.vari[0].CANCEL}}</div>
+                <button type="button" class="btn btn-primary" (click)="cancelComments()" data-dismiss="modal" [attr.title]="vari[0].CANCEL">
+                    <div class="fixed-length">{{vari[0].CANCEL}}</div>
                 </button>
-                <button type="button" class="btn btn-primary" ng-click="vm.saveComments()" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK}}">
-                    <div class="fixed-length" data-dismiss="modal" >{{vm.vari[0].OK}}</div>
-                </button>
-            </div>
-        </div>
-    </div>
-</div>
-
-<!-- Warning model -->
-<div class="modal" id="warningMessDmAppr" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
-    <div class="modal-dialog" role="document" style="margin-top: 160px;">
-        <div class="modal-content">
-            <div class="modal-body" style="white-space:pre-line;">
-                {{vm.warningMessage}}
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK}}">
-                    <div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK}}</div>
+                <button type="button" class="btn btn-primary" (click)="saveComments()" data-dismiss="modal" [attr.title]="vari[0].OK">
+                    <div class="fixed-length" data-dismiss="modal" >{{vari[0].OK}}</div>
                 </button>
             </div>
         </div>
     </div>
 </div>
-
-<!-- Yes/No Warning Model -->
-<div class="modal2" id="warningMessYesNoDmAppr" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel" style="margin-top: 40px;">
-    <div class="modal-dialog" role="document">
-        <div class="modal-content">
-            <div class="modal-body" style="white-space:pre-line;">
-                {{vm.warningMessage}}
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-default" ng-attr-title="{{vm.vari[0].NO}}" ng-click="vm.clickWarningNoAppr()"><div class="fixed-length" style="width: 30px;" >{{vm.vari[0].NO}}</div></button>
-                <button type="button" class="btn btn-primary"  ng-attr-title="{{vm.vari[0].YES}}" ng-click="vm.clickWarningYesAppr()"><div class="fixed-length" style="width: 55px;">{{ vm.vari[0].YES}}</div></button>
-            </div>
-        </div>
-    </div>
-</div>
-
-<!-- <tipinfodrilldownform lang='vm.vari[0]' pagescope='vm' ng-if='vm.domain.findFormLoaded.tipinfodrilldownform'></tipinfodrilldownform> -->
-
-<!-- Reassign and Find Assignee model -->
-<!-- <tipreassigneefindform lang='vm.vari[0]' pagescope='vm' ng-if='vm.domain.findFormLoaded.tipreassigneefindform'></tipreassigneefindform> -->
