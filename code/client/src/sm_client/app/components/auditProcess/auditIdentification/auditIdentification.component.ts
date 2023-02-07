@@ -2387,16 +2387,20 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
     }
 
     supplierFindFormGridClickOK(supplierRowData) {
-        let supplierNumber = lodash.get(supplierRowData, "supplierNumber", "");
-        let vName = lodash.get(supplierRowData, "vName", "");
+        if (!supplierRowData.length) {
+            return;
+        }
+        let rowData = supplierRowData[0];
+        let supplierNumber = lodash.get(rowData, "supplierNumber", "");
+        let vName = lodash.get(rowData, "vName", "");
 
         if (this.isFromPreview || this.isFromInitiate) {
             this.setParams.supplier = supplierNumber;
             this.updateSiteCode();
             return;
         }
-        if (supplierRowData && supplierRowData.siteCode) {
-            this.auditIdentificationData.amRecord.siteCode = supplierRowData.siteCode;
+        if (rowData && rowData.siteCode) {
+            this.auditIdentificationData.amRecord.siteCode = rowData.siteCode;
         } else {
             this.auditIdentificationData.amRecord.siteCode = "";
         }
@@ -2451,6 +2455,13 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
         this.lockAudit(this.amRecord.amsn).then(data => {
             if (this.domain.selectedListRow.amsn == this.domain.lockedSn ) {
                 let supplierRestObj = this.getRestrictSupplierParamInfoObj(this.amRecord.supplier, this.amRecord.siteCode, true, true, true);
+                this.reassignFindFormSettings = {
+                    fromModule: "AM",
+                    approvalOnly: false,
+                    supplierRestObj,
+                    parentType: this.amRecord.auditType,
+                    showCCLoginFld: false
+                }
                 this.reassigneeFindForm.loadComponent().then(component => {
                     component.openReassignModal(false, supplierRestObj)
                 });
