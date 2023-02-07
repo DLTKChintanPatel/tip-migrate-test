@@ -506,6 +506,6 @@
 </tip-linked-ca-creation-prompt>
 <!-- TODO: Need to change the linked nc creation prompt component after it gets migrated to angular -->
 <!-- <tiplinkednccreationprompt #linkedNcCreationPrompt lang='vari[0]' pagescope='vm' *ngIf='domain.findFormLoaded.tiplinkednccreationprompt'></tiplinkednccreationprompt> -->
-<tip-standard-text-find-form lang="vari[0]" businessUnit="userData.businessUnit" module="domain.standartTextAppliesToModule"
+<tip-standard-text-find-form #chStandardTextFindForm [lang]="vari[0]" [businessUnit]="userData.businessUnit" [module]="domain.standartTextAppliesToModule"
     *ngIf="domain.standardTextFindFormComponent.componentLoaded" (onOkClicked)="domain.standardTextFindFormClickOk($event)">
 </tip-standard-text-find-form>

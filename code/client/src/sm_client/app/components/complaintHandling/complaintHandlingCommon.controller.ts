@@ -93,12 +93,17 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
         super.onInit();
         this.currentStateName = this.stateInfoService.getCurrentState();
         this.previousStateName = this.stateInfoService.getCurrentState();
+        this.domain.allAttachmentBarComponents = [];
         
         this.getPwadmin();
         this.getCaPwadmin();
         this.getNcPwadmin();
 
         this.setReassignButton();
+        this.domain.userHasEditAccess = this.getUserHasEditAccess();
+        this.domain.userHasViewAccessForChType = this.getUserHasViewAccessForChType();
+        this.domain.relatedChTypeAllowsEdit = this.getChTypeAllowEdit();
+        this.setViewAccessFlagsForTheTasbs();
 
         if (this.previousStateName.includes('nonconformance') && this.domain.currentGridResults
             && this.domain.currentChRecordIndex) {
@@ -107,6 +112,25 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
         if (!this.previousStateName.includes('app.complainthandling')) {
             this.domain.clearOnStateChange();
         }
+    }
+
+    setViewAccessFlagsForTheTasbs(): void {
+        let menuMap = this.userData.menuAccessMap;
+        this.domain.userCanViewProduct = menuMap.CHtsProduct503 && (menuMap.CHtsProduct503.accessType == 'E' || menuMap.CHtsProduct503.accessType == 'V');
+        this.domain.userCanViewComplaint = menuMap.CHtsComplaint503 && (menuMap.CHtsComplaint503.accessType == 'E' || menuMap.CHtsComplaint503.accessType == 'V');
+        this.domain.userCanViewEvaluation = menuMap.CHtsEvaluation503 && (menuMap.CHtsEvaluation503.accessType == 'E' || menuMap.CHtsEvaluation503.accessType == 'V');
+        this.domain.userCanViewCCA = menuMap.CHtsCause503 && (menuMap.CHtsCause503.accessType == 'E' || menuMap.CHtsCause503.accessType == 'V');
+        this.domain.userCanViewApprovals = menuMap.CHtsApprovals503 && (menuMap.CHtsApprovals503.accessType == 'E' || menuMap.CHtsApprovals503.accessType == 'V');
+        this.domain.userCanViewClosure = menuMap.CHtsClosure503 && (menuMap.CHtsClosure503.accessType == 'E' || menuMap.CHtsClosure503.accessType == 'V');
+    }
+
+    getUserHasEditAccess(): boolean {
+        return (!this.objectIsEmpty(this.userData.menuAccessMap.CHfrmChProcess502) && this.userData.menuAccessMap.CHfrmChProcess502.accessType == 'E');
+    }
+
+    getUserHasViewAccessForChType(): boolean {
+        let accessType: string = lodash.get(this, "userData.menuAccessMap.CHfrmChType506.accessType", null);
+        return accessType == 'V';
     }
 
     setReassignButton(): void {

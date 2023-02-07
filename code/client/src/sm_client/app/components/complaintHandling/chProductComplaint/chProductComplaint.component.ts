@@ -55,7 +55,6 @@ import { GApprGroupsToLoginRel } from "src/sm_client/app/common/dataservice/doma
 import { ChRecordGetRequestDTO } from "src/sm_client/app/common/dataservice/dto/chRecordGetRequestDTO.model";
 import { ChProductDTO } from "src/sm_client/app/common/dataservice/dto/chProductDTO.model";
 import { MemoRequestDTO } from "src/sm_client/app/common/dataservice/dto/memoRequestDTO.model";
-import { ReassigneeFindFormComponent } from "../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component";
 import { DxHtmlEditorComponent } from "devextreme-angular";
 import { generateRecordLockInfoMessage } from "src/sm_client/app/utils/recordLockUtils";
 import { ValidatePartNumberRequestDTO } from "src/sm_client/app/common/dataservice/dto/validatePartNumberRequestDTO.model";
@@ -71,7 +70,7 @@ import { ItemMasterRequestDTO } from "src/sm_client/app/common/dataservice/dto/i
 import { ImCustomData } from "src/sm_client/app/common/dataservice/domain/imCustomData.model";
 import { ChLetterListResponseDTO } from "src/sm_client/app/common/dataservice/dto/chLetterListResponseDTO.model";
 import { ChLetterListRequestDTO } from "src/sm_client/app/common/dataservice/dto/chLetterListRequestDTO.model";
-import { StandardTextFindFormComponent, StandardTextFindFormOkClickEvent } from "../../common/findFormAngular/standardTextFindForm/standardTextFindForm.component";
+import { StandardTextFindFormOkClickEvent } from "../../common/findFormAngular/standardTextFindForm/standardTextFindForm.component";
 import { LoginIdFindFormComponent, LoginIdFindFormEvent } from "../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component";
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from "src/sm_client/app/utils/dxUtils/dxHtmlUtils";
 import { FindFormProjectListRequestDTO } from "src/sm_client/app/common/dataservice/dto/findFormProjectListRequestDTO.model";
@@ -307,15 +306,7 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
         this.manufacturerFindFormComponent.componentSetter(element);
     }
 
-    @ViewChild(ReassigneeFindFormComponent) set reassigneeFindFormInit(element : ReassigneeFindFormComponent) {
-        this.domain.reassignFindFormComponent.componentSetter(element);
-    };
-
-    @ViewChild(StandardTextFindFormComponent) set standardTextFindFormInit(element: StandardTextFindFormComponent) {
-        this.domain.standardTextFindFormComponent.componentSetter(element);
-    }
-
-    @ViewChild(LoginIdFindFormComponent) set loginIdFindFormInit(element: LoginIdFindFormComponent) {
+    @ViewChild(LoginIdFindFormComponent) set loginIdFindFormInit (element: LoginIdFindFormComponent) {
         this.domain.loginIdFindFormComponet.componentSetter(element);
     }
 
@@ -348,7 +339,10 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
         }
 
         this.initiateGridContainerAndGenericNames();
-        this.chProductComplaint = {};
+        this.chProductComplaint = {
+            product: {},
+            complaint: {}
+        };
         this.currentNumber = -1;
         this.letterHighest = '';
         this.taskPlanEnable = true;
@@ -375,7 +369,6 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
             this.subscribeToEventQueueService(this.chTypeDomain, "CH_SHOW_HISTORY_CHANGED", () => {
                 this.tipSharedService.uiRouter.stateService.go(this.tipSharedService.stateInfoService.getCurrentState(), {}, {"reload": this.tipSharedService.stateInfoService.getCurrentState()});
             });
-            this.setLanguageFromUiConfiguration();
         }
         this.creatingCH = false;
         // this.caChanged = new Set();
@@ -525,6 +518,10 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
         if ( this.vari ) {
             this.serialAssignGridConfig = this.getSerialAssignGridConfig();
         }
+
+        if ( this.stateName.includes('chtypeuiconfig') ) {
+            this.setLanguageFromUiConfiguration();
+        }
     }
 
 
@@ -552,7 +549,7 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
         // No need to check where it came from, chList always loads current record
         this.dataLoading = true;
         this.chData = this.domain.getChData();
-        this.chRecord = this.chData.chRecord;
+        this.chRecord = !lodash.isEmpty(this.chData.chRecord) ? this.chData.chRecord : {};
         this.chTypeObject = this.chData.chTypeObject ? this.chData.chTypeObject : this.domain.getChTypeObject();
         this.chPwAdmin = this.domain.getPwadmin();
         this.oldCaValues.clear();
@@ -717,7 +714,7 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
         if (this.domain.isFromChUIConfig) {
             return;
         }
-        if ( this.chRecord.chsn && !this.dataLoading ) {
+        if ( this.chRecord.chsn ) {
             this.domain.isChUpdating = true;
             //Lock the record
             if (this.domain.lockedChsn != this.chRecord.chsn) {
@@ -756,6 +753,7 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
                 "isRequired":              false,
                 "drawRedBorder":           false,
                 "dataSource":              this.chProductComplaint.product,
+                "dataSourceName":          "chProductComplaint.product",
                 "bindValue":               "projectDesc",
                 "maxlength":               60,
                 "isLockIconVisible":       false,
@@ -774,6 +772,7 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
                 "isVisible":      true,
                 "isReadOnly":     true,
                 "dataSource":     this.chProductComplaint.product,
+                "dataSourceName": "chProductComplaint.product",
                 "bindValue":      "chLetter",
                 "helpdoc_key":    "LETTER"
             },
@@ -794,6 +793,7 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
                 "isVisible":               true,
                 "isReadOnly":              false,
                 "dataSource":              this.chProductComplaint.product,
+                "dataSourceName":          "chProductComplaint.product",
                 "bindValue":               "lineQty",
                 "drawRedBorder":           false,
                 "numMinValue":             0,
@@ -817,6 +817,7 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
                 "drawRedBorder":           false,
                 "isReadOnly":              false,
                 "dataSource":              this.chProductComplaint.product,
+                "dataSourceName":          "chProductComplaint.product",
                 "bindValue":               "workOrder",
                 "ngBlurEvent":             this.workOrderModified.bind(this),
                 "ngClickEvent":            this.openWorkOrderFindForm.bind(this),
@@ -837,6 +838,7 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
                 "drawRedBorder":           false,
                 "isReadOnly":              false,
                 "dataSource":              this.chProductComplaint.product,
+                "dataSourceName":          "chProductComplaint.product",
                 "bindValue":               "partNumber",
                 "ngClickEvent":            this.insertPartNumber.bind(this),
                 "ngBlurEvent":             this.loadPartNumberDetails.bind(this),
@@ -856,6 +858,7 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
                 "drawRedBorder":  false,
                 "isReadOnly":     true, // never editable
                 "dataSource":     this.chProductComplaint.product,
+                "dataSourceName":          "chProductComplaint.product",
                 "bindValue":      "partDescription",
                 "helpdoc_key":    "PART_DESCRIPTION"
             },
@@ -866,6 +869,7 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
                 "isVisible":      true,
                 "isReadOnly":     true,
                 "dataSource":     this.chProductComplaint.product,
+                "dataSourceName":          "chProductComplaint.product",
                 "bindValue":      "casn",
                 // "ngChangeEvent": "handleCaChange",
                 // "ngClickEvent":  "handleCaSearch",
@@ -878,6 +882,7 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
                 "isVisible":      true,
                 "isReadOnly":     true,
                 "dataSource":     this.chProductComplaint.product,
+                "dataSourceName":          "chProductComplaint.product",
                 "bindValue":      "caStatus",
                 // "ngChangeEvent": "handleCaChange",
                 // "ngClickEvent":  "handleCaSearch",
@@ -891,6 +896,7 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
                 "drawRedBorder":           false,
                 "isReadOnly":              false,
                 "dataSource":              this.chProductComplaint.product,
+                "dataSourceName":          "chProductComplaint.product",
                 "bindValue":               "manufactureSite",
                 "ngClickEvent":            this.openManufacturingSiteFindForm.bind(this),
                 "ngChangeEvent":           this.dataModified.bind(this),
@@ -909,6 +915,7 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
                 "drawRedBorder":           false,
                 "isReadOnly":              false,
                 "dataSource":              this.chProductComplaint.product,
+                "dataSourceName":          "chProductComplaint.product",
                 "bindValue":               "locateCode",
                 "ngClickEvent":            this.openLocationFindForm.bind(this),
                 "ngChangeEvent":           this.dataModified.bind(this),
@@ -926,6 +933,7 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
                 "isVisible":               true,
                 "isReadOnly":              false,
                 "dataSource":              this.chProductComplaint.product,
+                "dataSourceName":          "chProductComplaint.product",
                 "bindValue":               "workSupervisor",
                 "ngChangeEvent":           this.dataModified.bind(this),
                 "ngClickEvent":            this.openworkSupervisorFindForm.bind(this),
@@ -946,6 +954,7 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
                 "drawRedBorder":           false,
                 "isReadOnly":              false,
                 "dataSource":              this.chProductComplaint.product,
+                "dataSourceName":          "chProductComplaint.product",
                 "bindValue":               "deviceType",
                 "ngChangeEvent":           this.dataModified.bind(this),
                 "isLockIconVisible":       false,
@@ -963,6 +972,7 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
                 "drawRedBorder":           false,
                 "isReadOnly":              false,
                 "dataSource":              this.chProductComplaint.product,
+                "dataSourceName":          "chProductComplaint.product",
                 "bindValue":               "productModelNum",
                 "ngChangeEvent":           this.dataModified.bind(this),
                 "isLockIconVisible":       false,
@@ -980,6 +990,7 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
                 "drawRedBorder":           false,
                 "isReadOnly":              false,
                 "dataSource":              this.chProductComplaint.product,
+                "dataSourceName":          "chProductComplaint.product",
                 "bindValue":               "lotNumber",
                 "ngChangeEvent":           this.dataModified.bind(this),
                 "isLockIconVisible":       false,
@@ -997,6 +1008,7 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
                 "drawRedBorder":           false,
                 "isReadOnly":              false,
                 "dataSource":              this.chProductComplaint.product,
+                "dataSourceName":          "chProductComplaint.product",
                 "bindValue":               "other",
                 "ngChangeEvent":           this.dataModified.bind(this),
                 "isLockIconVisible":       false,
@@ -1014,6 +1026,7 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
                 "drawRedBorder":           false,
                 "isReadOnly":              false,
                 "dataSource":              this.chProductComplaint.product,
+                "dataSourceName":          "chProductComplaint.product",
                 "bindValue":               "supplierPartNumber",
                 "ngChangeEvent":           this.dataModified.bind(this),
                 "ngClickEvent":            this.openSupPartFindForm.bind(this),
@@ -1032,6 +1045,7 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
                 "drawRedBorder":           false,
                 "isReadOnly":              false,
                 "dataSource":              this.chProductComplaint.product,
+                "dataSourceName":          "chProductComplaint.product",
                 "bindValue":               "mfgPartNumber",
                 "ngChangeEvent":           this.dataModified.bind(this),
                 "ngClickEvent":            this.openMfgPartFindForm.bind(this),
@@ -1050,6 +1064,7 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
                 "drawRedBorder":           false,
                 "isReadOnly":              false,
                 "dataSource":              this.chProductComplaint.product,
+                "dataSourceName":          "chProductComplaint.product",
                 "bindValue":               "contract",
                 "ngChangeEvent":           this.dataModified.bind(this),
                 "ngClickEvent":            this.openContractFindForm.bind(this),
@@ -1069,6 +1084,7 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
                 "drawRedBorder":           false,
                 "isReadOnly":              false,
                 "dataSource":              this.chProductComplaint.product,
+                "dataSourceName":          "chProductComplaint.product",
                 "bindValue":               "project",
                 "ngChangeEvent":           this.dataModified.bind(this),
                 "ngClickEvent":            this.openProjectFindForm.bind(this),
@@ -1088,6 +1104,7 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
                 "drawRedBorder":           false,
                 "isReadOnly":              false,
                 "dataSource":              this.chProductComplaint.product,
+                "dataSourceName":          "chProductComplaint.product",
                 "bindValue":               "returnAuthNumber",
                 "ngChangeEvent":           this.dataModified.bind(this),
                 "isLockIconVisible":       false,
@@ -1105,6 +1122,7 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
                 "drawRedBorder":           false,
                 "isReadOnly":              false,
                 "dataSource":              this.chProductComplaint.product,
+                "dataSourceName":          "chProductComplaint.product",
                 "bindValue":               "toBeReturned",
                 "ngChangeEvent":           this.dataModified.bind(this),
                 "isLockIconVisible":       false,
@@ -1122,6 +1140,7 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
                 "drawRedBorder":           false,
                 "isReadOnly":              false,
                 "dataSource":              this.chProductComplaint.product,
+                "dataSourceName":          "chProductComplaint.product",
                 "bindValue":               "dateExpectReturn",
                 "ngChangeEvent":           this.dataModified.bind(this),
                 "isLockIconVisible":       false,
@@ -1139,6 +1158,7 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
                 "drawRedBorder":           false,
                 "isReadOnly":              false,
                 "dataSource":              this.chProductComplaint.product,
+                "dataSourceName":          "chProductComplaint.product",
                 "bindValue":               "dateActualReturn",
                 "ngChangeEvent":           this.dataModified.bind(this),
                 "isLockIconVisible":       false,
@@ -1156,6 +1176,7 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
                 "drawRedBorder":           false,
                 "isReadOnly":              false,
                 "dataSource":              this.chProductComplaint.product,
+                "dataSourceName":          "chProductComplaint.product",
                 "bindValue":               "orgSalesOrderNumber",
                 "ngChangeEvent":           this.dataModified.bind(this),
                 "isLockIconVisible":       false,
@@ -1173,6 +1194,7 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
                 "drawRedBorder":           false,
                 "isReadOnly":              false,
                 "dataSource":              this.chProductComplaint.product,
+                "dataSourceName":          "chProductComplaint.product",
                 "bindValue":               "orgSalesLineItemNumber",
                 "ngChangeEvent":           this.dataModified.bind(this),
                 "isLockIconVisible":       false,
@@ -1190,6 +1212,7 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
                 "drawRedBorder":           false,
                 "isReadOnly":              false,
                 "dataSource":              this.chProductComplaint.product,
+                "dataSourceName":          "chProductComplaint.product",
                 "bindValue":               "invoiceDocNumber",
                 "ngChangeEvent":           this.dataModified.bind(this),
                 "isLockIconVisible":       false,
@@ -1207,6 +1230,7 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
                 "drawRedBorder":           false,
                 "isReadOnly":              false,
                 "dataSource":              this.chProductComplaint.product,
+                "dataSourceName":          "chProductComplaint.product",
                 "bindValue":               "customerQarNumber",
                 "ngChangeEvent":           this.dataModified.bind(this),
                 "isLockIconVisible":       false,
@@ -1224,6 +1248,7 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
                 "drawRedBorder":           false,
                 "isReadOnly":              false,
                 "dataSource":              this.chProductComplaint.product,
+                "dataSourceName":          "chProductComplaint.product",
                 "bindValue":               "value",
                 "ngChangeEvent":           this.dataModified.bind(this),
                 "numMinValue":             0,
@@ -1243,6 +1268,7 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
                 "drawRedBorder":           false,
                 "isReadOnly":              false,
                 "dataSource":              this.chProductComplaint.product,
+                "dataSourceName":          "chProductComplaint.product",
                 "bindValue":               "quantityShipped",
                 "ngChangeEvent":           this.dataModified.bind(this),
                 "isLockIconVisible":       false,
@@ -1259,6 +1285,7 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
                 "isVisible":      true,
                 "isReadOnly":     true,
                 "dataSource":     this.chProductComplaint.product,
+                "dataSourceName":          "chProductComplaint.product",
                 "bindValue":      "revision",
                 "helpdoc_key":    "REVISION"
             },
@@ -1269,6 +1296,7 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
                 "isVisible":               true,
                 "isReadOnly":              true,
                 "dataSource":              this.chProductComplaint.product,
+                "dataSourceName":          "chProductComplaint.product",
                 "bindValue":               "whoModified",
                 "isDrilldown":             true,
                 "drilldownClickEvent":     this.drilldownRevisedBy.bind(this),
@@ -1281,6 +1309,7 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
                 "isVisible":      true,
                 "isReadOnly":     true,
                 "dataSource":     this.chProductComplaint.product,
+                "dataSourceName":          "chProductComplaint.product",
                 "bindValue":      "dateModified",
                 "helpdoc_key":    "DATE_REVISED_OR_DATE_REVIEWED"
             }
@@ -1296,6 +1325,7 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
                 "isRequired":              false,
                 "width":                   'col-xs-12 col-sm-12 col-md-12 col-md-12',
                 "dataSource":              this.chProductComplaint.product,
+                "dataSourceName":          "chProductComplaint.product",
                 "bindValue":               "commentsText",
                 "attachmentSettings":      this.commentAttachSettings,
                 "attachmentSaveEvent":     this.saveCommentAttachments.bind(this),
@@ -1316,6 +1346,7 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
                 "isRequired":              false,
                 "width":                   'col-xs-12 col-sm-12 col-md-12 col-md-12',
                 "dataSource":              this.chProductComplaint.complaint,
+                "dataSourceName":          "chProductComplaint.complaint",
                 "bindValue":               "eventProblemDescription",
                 "attachmentSettings":      this.problemAttachSettings,
                 "attachmentSaveEvent":     this.saveProblemAttachments.bind(this),
@@ -1340,6 +1371,7 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
                 "isReadOnly":        false,
                 "isRequired":        false,
                 "dataSource":        this.chProductComplaint.complaint,
+                "dataSourceName":          "chProductComplaint.complaint",
                 "bindValue":         "dateOfIncident",
                 "ngChangeEvent":     this.dataModified.bind(this),
                 "drawRedBorder":     false,
@@ -1353,6 +1385,7 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
                 "isReadOnly":        false,
                 "isRequired":        false,
                 "dataSource":        this.chProductComplaint.complaint,
+                "dataSourceName":          "chProductComplaint.complaint",
                 "bindValue":         "dateShipped",
                 "ngChangeEvent":     this.dataModified.bind(this),
                 "drawRedBorder":     false,
@@ -1366,6 +1399,7 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
                 "isReadOnly":        true,
                 "isRequired":        false,
                 "dataSource":        this.chProductComplaint.complaint,
+                "dataSourceName":          "chProductComplaint.complaint",
                 "bindValue":         "elapsedTimeIndicator",
                 "ngChangeEvent":     this.dataModified.bind(this),
                 "drawRedBorder":     false,
@@ -1379,6 +1413,7 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
                 "isReadOnly":        false,
                 "isRequired":        false,
                 "dataSource":        this.chProductComplaint.complaint,
+                "dataSourceName":          "chProductComplaint.complaint",
                 "bindValue":         "dateWarrantyExp",
                 "ngChangeEvent":     this.dataModified.bind(this),
                 "drawRedBorder":     false,
@@ -1392,6 +1427,7 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
                 "drawRedBorder":           false,
                 "isReadOnly":              false,
                 "dataSource":              this.chProductComplaint.complaint,
+                "dataSourceName":          "chProductComplaint.complaint",
                 "bindValue":               "eventLocation",
                 "dropdownselection":       "eventLocationList",
                 "ngChangeEvent":           this.dataModified.bind(this),
@@ -1412,6 +1448,7 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
                 "drawRedBorder":           false,
                 "isReadOnly":              false,
                 "dataSource":              this.chProductComplaint.complaint,
+                "dataSourceName":          "chProductComplaint.complaint",
                 "bindValue":               "programCode",
                 "ngChangeEvent":           this.dataModified.bind(this),
                 "ngClickEvent":            this.openProgramFindForm.bind(this),
@@ -1429,6 +1466,7 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
                 "isVisible":               true,
                 "isReadOnly":              false,
                 "dataSource":              this.chProductComplaint.complaint,
+                "dataSourceName":          "chProductComplaint.complaint",
                 "dropdownselection":       "complaintCodeList",
                 "bindValue":               "complaintCode",
                 "codePropertyName":        "complaintCode",
@@ -1449,6 +1487,7 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
                 "isVisible":               true,
                 "isReadOnly":              false,
                 "dataSource":              this.chProductComplaint.complaint,
+                "dataSourceName":          "chProductComplaint.complaint",
                 "dropdownselection":       "productGroupList",
                 "bindValue":               "productGroup",
                 "codePropertyName":        "productGroup",
@@ -1470,6 +1509,7 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
                 "isVisible":               true,
                 "isReadOnly":              false,
                 "dataSource":              this.chProductComplaint.complaint,
+                "dataSourceName":          "chProductComplaint.complaint",
                 "dropdownselection":       "productSubGroupList",
                 "bindValue":               "productSubGroup",
                 "codePropertyName":        "productSubgroup",
@@ -1490,6 +1530,7 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
                 "isVisible":               true,
                 "isReadOnly":              false,
                 "dataSource":              this.chProductComplaint.complaint,
+                "dataSourceName":          "chProductComplaint.complaint",
                 "dropdownselection":       "environmentList",
                 "bindValue":               "environment",
                 "codePropertyName":        "environment",
@@ -1511,6 +1552,7 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
                 "isReadOnly":        false,
                 "isRequired":        false,
                 "dataSource":        this.chProductComplaint.complaint,
+                "dataSourceName":          "chProductComplaint.complaint",
                 "bindValue":         "deviceSiteLoc",
                 "ngChangeEvent":     this.dataModified.bind(this),
                 "drawRedBorder":     false,
@@ -1523,6 +1565,7 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
                 "isVisible":      true,
                 "isReadOnly":     true,
                 "dataSource":     this.chProductComplaint.complaint,
+                "dataSourceName":          "chProductComplaint.complaint",
                 "bindValue":      "revision",
                 "helpdoc_key":    "REVISION"
             },
@@ -1545,6 +1588,7 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
                 "isVisible":      true,
                 "isReadOnly":     true,
                 "dataSource":     this.chProductComplaint.complaint,
+                "dataSourceName":          "chProductComplaint.complaint",
                 "bindValue":      "dateModified",
                 "helpdoc_key":    "DATE_REVISED_OR_DATE_REVIEWED"
             },
@@ -1615,7 +1659,7 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
             if ( this.chRecord.chSerials == 'T' || this.chRecord.chLotControlled == 'T' ) {
                 this.loadSerialAssignGridWithData();
             }
-            this.chProductComplaint = lodash.cloneDeep(this.getChProductComplaint( 0 ));
+            this.chProductComplaint = this.getChProductComplaint( 0 );
             // this.checkModifyChProductComplaint();    //TODO - Rework
             // this.formatDate();
             if ( !lodash.isEmpty( this.chProductComplaint ) ) {
@@ -2003,7 +2047,7 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
     validateChProductComplaintRequired ( index: number, resolve: Function, reject: Function ): void {
         if ( index < this.chData.chProductComplaint.length ) {
             this.currentNumber = index;
-            this.chProductComplaint = lodash.cloneDeep(this.getChProductComplaint( index ));
+            this.chProductComplaint = this.getChProductComplaint( index );
             if ( this.isRequired( "locateCode", this.chProductComplaint.product.locateCode, this.vari[0].ENTER_VALID_LOCATION_CODE ) ) {
                 // this.checkModifyChProductComplaint();
                 reject( "chProductComplaint validation failed" );
@@ -2120,7 +2164,7 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
         } else {
             // let previousLetter = lodash.cloneDeep(this.chProductComplaint.product.chLetter);
             this.currentNumber = this.origIdx;
-            this.chProductComplaint = lodash.cloneDeep(this.getChProductComplaint( this.currentNumber ));
+            this.chProductComplaint = this.getChProductComplaint( this.currentNumber );
             // if( previousLetter != this.chProductComplaint.product.chLetter ) {
             this.loadCustomElementsData(this.chProductComplaint.product.chLetter);
             // }
@@ -2169,8 +2213,8 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
 
     saveData ( cleanup?: boolean ): Promise<any> {
         let self = this;
-
         if ( this.chRecord.chsn && this.chData.chProductComplaint.length > 0 ) {
+            this.chData.chProductComplaint[this.currentNumber] = this.chProductComplaint as ChProductComplaintDTO;
             let chProductComplaintList = lodash.cloneDeep( this.chData.chProductComplaint );
             for ( let i = 0; i < chProductComplaintList.length; i++ ) {
                 chProductComplaintList[i].product.dateExpectReturn = dateToFrmtDate( chProductComplaintList[i].product.dateExpectReturn );
@@ -2201,7 +2245,7 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
                             showModal("#warningMessChDiscrep");
                         } else {
                             self.chData.chProductComplaint = data.chProductComplaint;
-                            self.chProductComplaint = lodash.cloneDeep(self.getChProductComplaint( self.currentNumber ));
+                            self.chProductComplaint = self.getChProductComplaint( self.currentNumber );
                             self.resetMemoTextFlags();
                             // this.checkModifyChProductComplaint();   //TODO - Need to implement
                             self.dataLoading = true;
@@ -2390,7 +2434,7 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
                 //Show the letter where validation failed
                 this.currentLineIndex = this.getNumberFromLetter(letterHavingError);
                 this.currentNumber = lodash.cloneDeep(this.currentLineIndex);
-                this.chProductComplaint = lodash.cloneDeep(this.getChProductComplaint( this.currentNumber ));
+                this.chProductComplaint = this.getChProductComplaint( this.currentNumber );
                 this.checkViewUpdate();
             } else {
                 // If there are Warnings, user must accept them to continue
@@ -2407,7 +2451,7 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
             //Show the letter where validation failed
             this.currentLineIndex = this.getNumberFromLetter(this.invalidField.letter);
             this.currentNumber = lodash.cloneDeep(this.currentLineIndex);
-            this.chProductComplaint = lodash.cloneDeep(this.getChProductComplaint( this.currentNumber ));
+            this.chProductComplaint = this.getChProductComplaint( this.currentNumber );
             this.checkViewUpdate();
             this.focusId = this.invalidField.fieldName;
             this.warningMessage = this.vari[0].YES_NO_VARIABLE;
@@ -2448,7 +2492,7 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
 
         // No need to hit the server if we can't edit the data
         if ( this.isStatusViewOnly ) {
-            this.chProductComplaint = lodash.cloneDeep(this.getChProductComplaint( index ));
+            this.chProductComplaint = this.getChProductComplaint( index );
             this.loadCustomElementsData(this.chProductComplaint.product.chLetter);
             // this.checkModifyChProductComplaint();    ////TODO - Need to implement
             this.updateHeaderComplaintDate(this.chProductComplaint);
@@ -2458,7 +2502,7 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
             // this.saveDataWhenNavigateLatters().then(data => {
             //this.validateChProductComplaintData( () => {
             this.saveData().then( () => {
-                this.chProductComplaint = lodash.cloneDeep(this.getChProductComplaint( index ));;
+                this.chProductComplaint = this.getChProductComplaint( index );
                 this.loadCustomElementsData(this.chProductComplaint.product.chLetter);
                 // this.checkModifyChProductComplaint();    //TODO - Need to implement
                 this.getAllocatedBasedOnLetterForProduct();
@@ -2662,7 +2706,7 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
             if ( this.currentNumber > 0 ) {
                 this.currentNumber--;
             }
-            this.chProductComplaint = lodash.cloneDeep(this.getChProductComplaint( this.currentNumber ));
+            this.chProductComplaint = this.getChProductComplaint( this.currentNumber );
             this.loadCustomElementsData(this.chProductComplaint.product.chLetter);
             this.letterHighest = (this.getHighestChProductComplaint().product && this.getHighestChProductComplaint().product.chLetter) ? this.getHighestChProductComplaint().product.chLetter : '';
             // this.checkModifyChProductComplaint();    //TODO - Need to implement
@@ -2751,7 +2795,13 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
         let promise1 = this.loadMemosForLine( this.currentNumber );
         promise1.then( () => {
             this.setEmptyDataSourceIfNullAndDefaultValues( this.generalView, this.complaintView, this.productInfoView, this.productCommentView, this.problemDescriptionView, this.CHDrawerView );
+            this.updateUiElementDataSource();
         } );
+    }
+
+    updateUiElementDataSource(): void {
+        let combinedArrayOfAllSection = this.getCombinedArrayOfAllSection();
+        uiLayoutUtils.bindDataSourceToAllUiElements(combinedArrayOfAllSection, this);
     }
 
     /** Convert all string date into javascript object to display in UI*/
@@ -3050,6 +3100,7 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
                 } else {
                     this.loadCustomElementsData(this.chProductComplaint.product.chLetter);
                 }
+                this.domain.allAttachmentBarComponents = uiLayoutUtils.getAllAttachmentBarComponents(this.elementComponentList);
             } );
         });
     }
@@ -3711,6 +3762,7 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
     locationFindFormGridClickOK(selectedRows: LocationFindFormEvent): void  {
         if(lodash.size(selectedRows) > 0) {
             this.chProductComplaint.product.locateCode = selectedRows[0].locateCode;
+            this.dataModified();
         }
     }
 
@@ -3724,6 +3776,7 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
         if(lodash.size(selectedRows) > 0) {
             this.chProductComplaint.product.project = selectedRows[0].project;
             this.projectOrContractChanged('project');
+            this.dataModified();
         }
     }
 
@@ -3740,6 +3793,7 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
             this.chProductComplaint.product.priorityRating = selectedRows[0].priorityRating;
             this.focusId = 'contract';
             this.doFocus('contract');
+            this.dataModified();
         }
     }
 

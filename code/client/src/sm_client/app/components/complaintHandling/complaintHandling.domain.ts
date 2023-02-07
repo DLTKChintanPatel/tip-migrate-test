@@ -135,7 +135,7 @@ export class ComplaintHandlingDomain extends EventQueueService<ChDomaintEvents, 
     rowCount: number;
     typeReportList: string[];
     sName: string;
-    allAttachmentBarComponents: TipAttachmentBarComponent[];
+    allAttachmentBarComponents: TipAttachmentBarComponent[] = [];
     sfeWorkOrder: any; //TODO Migration: update type after migrating sfe
     sfeOperation: any; //TODO Migration: update type after migrating sfe
     sfeClockState: SfeClock;

@@ -142,6 +142,7 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
         this.domain.infoDrillDownComponent.componentSetter(element);
     }
 
+    
     constructor(public chIdentificationService: ChIdentificationService, public domain: ComplaintHandlingDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService, 
         public chTypeDomain: ChTypeDomain, public complainthandlingservice: ComplaintHandlingService) {
             super("chIdentification", domain, tipSharedService, notificationService, complainthandlingservice, chTypeDomain);

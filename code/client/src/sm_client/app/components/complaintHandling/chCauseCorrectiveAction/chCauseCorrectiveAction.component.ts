@@ -41,7 +41,7 @@ import { CaVoidFormViewModule } from "../../caVoid/caVoidFormView/caVoidFormView
 import { SaveLayoutRequestDTO } from "src/sm_client/app/common/dataservice/dto/saveLayoutRequestDTO.model";
 import { SupplierDefaultContactRequestDTO } from "src/sm_client/app/common/dataservice/dto/supplierDefaultContactRequestDTO.model";
 import { CleanUpEvents, StateTransitionInfo } from "../../baseComponent.controller";
-import { StandardTextFindFormOkClickEvent } from "../../common/findFormAngular/standardTextFindForm/standardTextFindForm.component";
+import { StandardTextFindFormComponent, StandardTextFindFormOkClickEvent } from "../../common/findFormAngular/standardTextFindForm/standardTextFindForm.component";
 
 export interface ChCcaExtendedDTO extends ChCca {
     causeCodeList?:  GCauseCodes[];
@@ -105,10 +105,6 @@ export class ChCauseCorrectiveActionComponent extends ComplaintHandlingCommonCon
     @ViewChild(TipZoomMemoFormComponent) set zoomMemoFormInit(element: TipZoomMemoFormComponent) {
         this.zoomMemoFormComponent.componentSetter(element);
     }
-
-    @ViewChild(ReassigneeFindFormComponent) set reassigneeFindFormInit(element : ReassigneeFindFormComponent) {
-        this.domain.reassignFindFormComponent.componentSetter(element);
-    };
 
     constructor(public chCauseCorrectiveActionService: ChCauseCorrectiveActionService, public domain: ComplaintHandlingDomain, public complainthandlingservice: ComplaintHandlingService,
         public tipSharedService: TipSharedService, chTypeDomain: ChTypeDomain, notificationService: NotificationService) {
@@ -1147,6 +1143,7 @@ export class ChCauseCorrectiveActionComponent extends ComplaintHandlingCommonCon
                 } else {
                     self.loadCustomElementsData( self.chLineItem.chLetter );
                 }
+                this.domain.allAttachmentBarComponents = uiLayoutUtils.getAllAttachmentBarComponents(this.elementComponentList);
                 // self.updateViews();
             } );
         });

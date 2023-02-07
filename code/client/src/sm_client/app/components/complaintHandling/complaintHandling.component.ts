@@ -60,6 +60,7 @@ import { FindFormLoginIdRequestDTO } from "../../common/dataservice/dto/findForm
 import { SubscriptionIdentifierListRequestDTO } from "../../common/dataservice/dto/subscriptionIdentifierListRequestDTO.model";
 import { ChTypeDomain } from "./chAdministration/chModuleSetup/chType/chType.domain";
 import { TipAuditTrailComponent } from "../tipProcessComponents/tip-audit-trail/tip-audit-trail.component";
+import { StandardTextFindFormComponent } from "../common/findFormAngular/standardTextFindForm/standardTextFindForm.component";
 
 @Component({
     selector: 'complainthandling',
@@ -157,6 +158,11 @@ export class ComplaintHandlingComponent extends ComplaintHandlingCommonControlle
         this.auditTrailComponent.componentSetter(element);
     }
 
+    
+    @ViewChild('chStandardTextFindForm') set standardTextFindFormInit(element: StandardTextFindFormComponent) {
+        this.domain.standardTextFindFormComponent.componentSetter(element);
+    }
+
     constructor(public domain: ComplaintHandlingDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService, 
         public chTypeDomain: ChTypeDomain, public complainthandlingservice: ComplaintHandlingService) {
 
@@ -190,10 +196,6 @@ export class ComplaintHandlingComponent extends ComplaintHandlingCommonControlle
 
         this.domain.isChUpdating = false;
         this.domain.isChCreating = false;
-        this.domain.userHasEditAccess = this.getUserHasEditAccess();
-        this.domain.userHasViewAccessForChType = this.getUserHasViewAccessForChType();
-        this.domain.relatedChTypeAllowsEdit = this.getChTypeAllowEdit();
-        this.setViewAccessFlagsForTheTasbs();
 
         this.subscribeToEventQueueService(this.domain, "CREATE_LINKED_CA", () => {
             this.createCa(this.domain.currentNumber);
@@ -230,16 +232,6 @@ export class ComplaintHandlingComponent extends ComplaintHandlingCommonControlle
             this.chSubscriptionDataGrid.getGridInstance());
         this.chKeyDataGridHelper = new GridHelper(this.dataService, this.keyDataGridContainer, this.keyDataGridGenericName, 
             this.chKeyDataGrid.getGridInstance());
-    }
- 
-    setViewAccessFlagsForTheTasbs(): void {
-        let menuMap = this.userData.menuAccessMap;
-        this.domain.userCanViewProduct = menuMap.CHtsProduct503 && (menuMap.CHtsProduct503.accessType == 'E' || menuMap.CHtsProduct503.accessType == 'V');
-        this.domain.userCanViewComplaint = menuMap.CHtsComplaint503 && (menuMap.CHtsComplaint503.accessType == 'E' || menuMap.CHtsComplaint503.accessType == 'V');
-        this.domain.userCanViewEvaluation = menuMap.CHtsEvaluation503 && (menuMap.CHtsEvaluation503.accessType == 'E' || menuMap.CHtsEvaluation503.accessType == 'V');
-        this.domain.userCanViewCCA = menuMap.CHtsCause503 && (menuMap.CHtsCause503.accessType == 'E' || menuMap.CHtsCause503.accessType == 'V');
-        this.domain.userCanViewApprovals = menuMap.CHtsApprovals503 && (menuMap.CHtsApprovals503.accessType == 'E' || menuMap.CHtsApprovals503.accessType == 'V');
-        this.domain.userCanViewClosure = menuMap.CHtsClosure503 && (menuMap.CHtsClosure503.accessType == 'E' || menuMap.CHtsClosure503.accessType == 'V');
     }
 
     initializeGridVariables(): void {
@@ -282,10 +274,6 @@ export class ComplaintHandlingComponent extends ComplaintHandlingCommonControlle
         options.data.isEdited = "T";
         let loginId = e.value ? lodash.toLower(e.value) : "";
         this.validateLoginId(loginId);
-    }
-
-    getUserHasEditAccess(): boolean {
-        return (!this.objectIsEmpty(this.userData.menuAccessMap.CHfrmChProcess502) && this.userData.menuAccessMap.CHfrmChProcess502.accessType == 'E');
     }
 
     // getCh(row) {
@@ -2101,11 +2089,6 @@ export class ComplaintHandlingComponent extends ComplaintHandlingCommonControlle
     //     };
     //     return editorConfig;
     // }
-
-    getUserHasViewAccessForChType(): boolean {
-        let accessType: string = lodash.get(this, "userData.menuAccessMap.CHfrmChType506.accessType", null);
-        return accessType == 'V';
-    }
 
     validateLoginId(loginId: string): void {
         if (lodash.isEmpty(loginId)) {
