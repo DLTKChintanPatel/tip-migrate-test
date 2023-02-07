@@ -18,6 +18,7 @@ public class SpcPointDTO {
     private long sessionSn;
     private long critSn;
     private String workOrder;
+    private String workCenter;
     private String operationCode;
     private String partNumber;
     private String partRevision;
@@ -380,6 +381,14 @@ public class SpcPointDTO {
 
     public void setResultCounter(Long resultCounter) {
         this.resultCounter = resultCounter;
+    }
+
+    public String getWorkCenter() {
+        return workCenter;
+    }
+
+    public void setWorkCenter(String workCenter) {
+        this.workCenter = workCenter;
     }
 }
 
