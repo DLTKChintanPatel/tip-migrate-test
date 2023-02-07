@@ -22,7 +22,7 @@
 
             <div class="pull-right">
                 <div class="row margin-btn-rows" style="margin-left: 0px;margin-right: 0px">
-                    <button class="btn btn-sm btn-primary" type="button" name="button" [hidden]="!domain.isFromChUIConfig || userData.menuAccessMap.CHfrmChType506.accessType != 'E' || (domain.chType && (domain.chType.businessUnit != userData.businessUnit)) || !userData.isWebAdmin" (click) ="addDataSegment()">{{vari[0].ADD_DATA_SEGMENT}}</button>
+                    <button class="btn btn-sm btn-primary" type="button" name="button" [hidden]="!domain.isFromChUIConfig || userData.menuAccessMap.CHfrmChType506.accessType != 'E' || (domain.chTypeObject && (domain.chTypeObject.businessUnit != userData.businessUnit)) || !userData.isWebAdmin" (click) ="addDataSegment()">{{vari[0].ADD_DATA_SEGMENT}}</button>
                     <button class="btn btn-sm btn-primary" type="button" name="button" (click)="openStandardTextFind(true , false, false)" [disabled]="isStatusViewOnly">{{vari[0].STANDARD_CAUSE_TEXT}}</button>
                     <button class="btn btn-sm btn-primary" type="button" name="button" (click)="openStandardTextFind(false , true, false)" [disabled]="isStatusViewOnly">{{vari[0].STANDARD_CA_TEXT}}</button>
                     <button class="btn btn-sm btn-primary" type="button" name="button" (click)="openStandardTextFind(false , false, true)" [disabled]="isStatusViewOnly">{{vari[0].STANDARD_PA_TEXT}}</button>

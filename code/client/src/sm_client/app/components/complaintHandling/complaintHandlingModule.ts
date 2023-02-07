@@ -11,6 +11,7 @@ import { StandardTextFindFormModule } from "../common/findFormAngular/standardTe
 import { TipInfoDrilldownModule } from "../common/tipInfoDrilldown/tipInfoDrilldown.module";
 import { GridModule } from "../tipBasicComponents/grid/grid.module";
 import { TipDownloadFileModule } from "../tipBasicComponents/tip-download-file/tip-download-file.module";
+import { TipAuditTrailModule } from "../tipProcessComponents/tip-audit-trail/tip-audit-trail.module";
 import { TipLinkedCaCreationPromptModule } from "../tipProcessComponents/tip-linked-ca-creation-prompt/tip-linked-ca-creation-prompt.module";
 import { ChCauseCorrectiveActionModule } from "./chCauseCorrectiveAction/chCauseCorrectiveAction.module";
 import { ChIdentificationModule } from "./chIdentification/chIdentification.module";
@@ -43,6 +44,7 @@ import { complaintHandlingState } from "./complaintHandling.state";
     ChIdentificationModule,
     ChProductComplaintModule,
     ChCauseCorrectiveActionModule,
+    TipAuditTrailModule,
     UIRouterModule.forChild({
       states: [
         complaintHandlingState

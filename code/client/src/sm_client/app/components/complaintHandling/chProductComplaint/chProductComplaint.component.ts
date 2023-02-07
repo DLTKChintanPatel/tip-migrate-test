@@ -733,7 +733,7 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
         this.showInfoDrillDown(this.vari[0].REVISED_BY, {
             drilldownType:  INFO_DRILLDOWN_TYPE.ASSIGNTO,
             drilldownValue: this.chProductComplaint.product.whoModified,
-            businessUnit: this.chProductComplaint.product.whoModified
+            businessUnit: this.chProductComplaint.product.businessUnit
         });
     }
 
@@ -741,7 +741,7 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
         this.showInfoDrillDown(this.vari[0].WORK_SUPERVISOR, {
             drilldownType:  INFO_DRILLDOWN_TYPE.SUPERVISOR,
             drilldownValue: this.chProductComplaint.product.workSupervisor,
-            businessUnit: this.chProductComplaint.product.whoModified
+            businessUnit: this.chProductComplaint.product.businessUnit
         });
     }
 
@@ -1615,7 +1615,7 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
             if ( this.chRecord.chSerials == 'T' || this.chRecord.chLotControlled == 'T' ) {
                 this.loadSerialAssignGridWithData();
             }
-            this.chProductComplaint = this.getChProductComplaint( 0 );
+            this.chProductComplaint = lodash.cloneDeep(this.getChProductComplaint( 0 ));
             // this.checkModifyChProductComplaint();    //TODO - Rework
             // this.formatDate();
             if ( !lodash.isEmpty( this.chProductComplaint ) ) {
@@ -2003,7 +2003,7 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
     validateChProductComplaintRequired ( index: number, resolve: Function, reject: Function ): void {
         if ( index < this.chData.chProductComplaint.length ) {
             this.currentNumber = index;
-            this.chProductComplaint = this.getChProductComplaint( index );
+            this.chProductComplaint = lodash.cloneDeep(this.getChProductComplaint( index ));
             if ( this.isRequired( "locateCode", this.chProductComplaint.product.locateCode, this.vari[0].ENTER_VALID_LOCATION_CODE ) ) {
                 // this.checkModifyChProductComplaint();
                 reject( "chProductComplaint validation failed" );
@@ -2120,7 +2120,7 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
         } else {
             // let previousLetter = lodash.cloneDeep(this.chProductComplaint.product.chLetter);
             this.currentNumber = this.origIdx;
-            this.chProductComplaint = this.getChProductComplaint( this.currentNumber );
+            this.chProductComplaint = lodash.cloneDeep(this.getChProductComplaint( this.currentNumber ));
             // if( previousLetter != this.chProductComplaint.product.chLetter ) {
             this.loadCustomElementsData(this.chProductComplaint.product.chLetter);
             // }
@@ -2201,7 +2201,7 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
                             showModal("#warningMessChDiscrep");
                         } else {
                             self.chData.chProductComplaint = data.chProductComplaint;
-                            self.chProductComplaint = self.getChProductComplaint( self.currentNumber );
+                            self.chProductComplaint = lodash.cloneDeep(self.getChProductComplaint( self.currentNumber ));
                             self.resetMemoTextFlags();
                             // this.checkModifyChProductComplaint();   //TODO - Need to implement
                             self.dataLoading = true;
@@ -2390,7 +2390,7 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
                 //Show the letter where validation failed
                 this.currentLineIndex = this.getNumberFromLetter(letterHavingError);
                 this.currentNumber = lodash.cloneDeep(this.currentLineIndex);
-                this.chProductComplaint = this.getChProductComplaint( this.currentNumber );
+                this.chProductComplaint = lodash.cloneDeep(this.getChProductComplaint( this.currentNumber ));
                 this.checkViewUpdate();
             } else {
                 // If there are Warnings, user must accept them to continue
@@ -2407,7 +2407,7 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
             //Show the letter where validation failed
             this.currentLineIndex = this.getNumberFromLetter(this.invalidField.letter);
             this.currentNumber = lodash.cloneDeep(this.currentLineIndex);
-            this.chProductComplaint = this.getChProductComplaint( this.currentNumber );
+            this.chProductComplaint = lodash.cloneDeep(this.getChProductComplaint( this.currentNumber ));
             this.checkViewUpdate();
             this.focusId = this.invalidField.fieldName;
             this.warningMessage = this.vari[0].YES_NO_VARIABLE;
@@ -2448,7 +2448,7 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
 
         // No need to hit the server if we can't edit the data
         if ( this.isStatusViewOnly ) {
-            this.chProductComplaint = this.getChProductComplaint( index );
+            this.chProductComplaint = lodash.cloneDeep(this.getChProductComplaint( index ));
             this.loadCustomElementsData(this.chProductComplaint.product.chLetter);
             // this.checkModifyChProductComplaint();    ////TODO - Need to implement
             this.updateHeaderComplaintDate(this.chProductComplaint);
@@ -2458,11 +2458,12 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
             // this.saveDataWhenNavigateLatters().then(data => {
             //this.validateChProductComplaintData( () => {
             this.saveData().then( () => {
-                this.chProductComplaint = this.getChProductComplaint( index );
+                this.chProductComplaint = lodash.cloneDeep(this.getChProductComplaint( index ));;
                 this.loadCustomElementsData(this.chProductComplaint.product.chLetter);
                 // this.checkModifyChProductComplaint();    //TODO - Need to implement
                 this.getAllocatedBasedOnLetterForProduct();
                 this.updateHeaderComplaintDate(this.chProductComplaint);
+                this.updateViews();
             } );
             //}, () => {
             //} );
@@ -2661,7 +2662,7 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
             if ( this.currentNumber > 0 ) {
                 this.currentNumber--;
             }
-            this.chProductComplaint = this.getChProductComplaint( this.currentNumber );
+            this.chProductComplaint = lodash.cloneDeep(this.getChProductComplaint( this.currentNumber ));
             this.loadCustomElementsData(this.chProductComplaint.product.chLetter);
             this.letterHighest = (this.getHighestChProductComplaint().product && this.getHighestChProductComplaint().product.chLetter) ? this.getHighestChProductComplaint().product.chLetter : '';
             // this.checkModifyChProductComplaint();    //TODO - Need to implement
@@ -3336,7 +3337,7 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
             && !this.preventAutoAllocateExistingLetters) {
             // The first letter is already included in the moveData array.
             for (let i = 1; i < this.chData.chProductComplaint.length; i++) {
-                let chProductComplaint = this.chData.chProductComplaint[i];
+                let chProductComplaint = lodash.cloneDeep(this.chData.chProductComplaint[i]);
                 let tempMoveData = lodash.cloneDeep(this.moveData[0]);
                 tempMoveData.chLetter = chProductComplaint.product.chLetter;
                 this.moveData.push(tempMoveData);

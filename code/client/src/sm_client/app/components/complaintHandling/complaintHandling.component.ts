@@ -59,6 +59,7 @@ import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from "../../util
 import { FindFormLoginIdRequestDTO } from "../../common/dataservice/dto/findFormLoginIdRequestDTO.model";
 import { SubscriptionIdentifierListRequestDTO } from "../../common/dataservice/dto/subscriptionIdentifierListRequestDTO.model";
 import { ChTypeDomain } from "./chAdministration/chModuleSetup/chType/chType.domain";
+import { TipAuditTrailComponent } from "../tipProcessComponents/tip-audit-trail/tip-audit-trail.component";
 
 @Component({
     selector: 'complainthandling',
@@ -151,7 +152,10 @@ export class ComplaintHandlingComponent extends ComplaintHandlingCommonControlle
 
 
 
-
+    auditTrailComponent = new LazyLoadedChildHelper<TipAuditTrailComponent>();
+    @ViewChild(TipAuditTrailComponent) set auditTrailComponentInit(element: TipAuditTrailComponent) {
+        this.auditTrailComponent.componentSetter(element);
+    }
 
     constructor(public domain: ComplaintHandlingDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService, 
         public chTypeDomain: ChTypeDomain, public complainthandlingservice: ComplaintHandlingService) {
@@ -2203,6 +2207,14 @@ export class ComplaintHandlingComponent extends ComplaintHandlingCommonControlle
         let loginId: string = lodash.get(e, 'row.data.loginId');
         return this.domain.getPwadmin().allowSubscribeAllLogin == 'T' ||
             (this.domain.getPwadmin().allowSubscribeOwnLogin == 'T' && loginId == this.userData.loginId);
+    }
+
+    showAuditTrail() {
+        this.auditTrailComponent.loadComponent()
+            .then(element => {
+                element.showAuditTrail("CH", this.domain.chData.chRecord.chsn, this.domain.chData.chRecord.businessUnit)
+            })
+        
     }
     
 }

@@ -56,7 +56,7 @@
             <button class="btn" title="Save" [disabled]="!saveOrCancelData()" (click)="saveData()" *ngIf="domain.userHasEditAccess"><i class="glyphicon glyphicon-ok noMargin"></i></button>
             <button class="btn" title="Cancel" [disabled]="!saveOrCancelData()" (mousedown)="cancelChanges()" *ngIf="domain.userHasEditAccess"><i class="glyphicon glyphicon-remove noMargin"></i></button>
             <!-- TODO: Chinmoy: audit trail discussion -->
-            <!-- <button class="btn" [attr.title]="vari[0].AUDIT_TRAIL" (click)="showAuditTrail('CH', domain.headerInfo.chsn)" [hidden]="userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'"><i class="fa fa-history"></i></button> -->
+            <button class="btn" [attr.title]="vari[0].AUDIT_TRAIL" (click)="showAuditTrail()" [hidden]="userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'"><i class="fa fa-history"></i></button>
             <!-- future report button -->
             <button class="btn" title="Report" (click)="processReport()"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>
             <!-- <button class="btn" title="Download" (click)="downloadReport()"><i class="glyphicon glyphicon-download-alt noMargin"></i></button> -->
@@ -488,6 +488,8 @@
         </i>
     </div>
 </ng-template>
+
+<tip-audit-trail [vari]="vari" *ngIf="auditTrailComponent.componentLoaded"></tip-audit-trail>
 
 <tip-reassignee-find-form *ngIf="domain.reassignFindFormComponent.componentLoaded" [lang]="vari[0]"
     [fromModuleScreen]="domain.reassignFindFormSettings.fromModule"
