@@ -939,7 +939,7 @@ class SFEClockController extends ComponentController {
     loginChanged() {
         this.loginid = this.loginid.toLowerCase();
         if (this.loginid != this.userData.loginId) {
-            // this.loginAuthenticated = "";
+            this.loginAuthenticated = "";
             this.isPwDisabled = false;
         } else {
             this.loginAuthenticated = this.userData.loginId;
@@ -1678,10 +1678,10 @@ class SFEClockController extends ComponentController {
 
         gridConfig.onSelectionChanged = (e) => {
             $log.info('sfeClock onSelectionChanged', e);
-            // if (e.selectedRowsData && e.selectedRowsData.length > 0 && e.selectedRowsData[0].loginid != self.loginid && this.userData.businessUnitObj.allowMultiTime == 'T') {
-                // self.loginid = e.selectedRowsData[0].loginid;
-                // self.loginChanged();
-            // }
+            if (e.selectedRowsData && e.selectedRowsData.length > 0 && e.selectedRowsData[0].loginid != self.loginid && this.userData.businessUnitObj.allowMultiTime == 'T') {
+                self.loginid = e.selectedRowsData[0].loginid;
+                self.loginChanged();
+            }
             self.selectedStepInSfeClockModalGrid = e.selectedRowsData;
         };
         return gridConfig;
