@@ -691,21 +691,14 @@ class ncClosureController extends NonconformanceController {
             physicalQty = physicalQty + this.ncData.nclinesCls[i].physicalQty;
         }
 
-        let epsilon = Number.EPSILON;
-        let qtyDifference = Math.abs(physicalQty - this.ncRecord.ncQtyNc);
-        let largestQty = Math.max(Math.abs(physicalQty), Math.abs(this.ncRecord.ncQtyNc));
-
-        if (qtyDifference >= 1 && physicalQty > this.ncRecord.ncQtyNc) {
-            return true;
-        } else {
-            return false;
-        }
+        //TWJ-9488 - removed changes from TWJ-8783 and changed to use parseFloat.
+        //The commented out EPSILON line was part of the original code
         // physicalQty = Math.round((physicalQty + Number.EPSILON) * 100) / 100;
-        // if (physicalQty > this.ncRecord.ncQtyNc) {
-        //     return true;
-        // } else {
-        //     return false;
-        // }
+         if (parseFloat(physicalQty.toFixed(6)) > parseFloat(this.ncRecord.ncQtyNc.toFixed(6))) {
+             return true;
+         } else {
+             return false;
+         }
     }
 
     checkFromState () {

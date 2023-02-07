@@ -1935,24 +1935,11 @@ class ncDiscrepancyController extends NonconformanceController {
             //NP: changed the way quantities were being compared
             //reference taken from https://randomascii.wordpress.com/2012/02/25/comparing-floating-point-numbers-2012-edition/
             //similar code change in ncClosure.controller.js
-            // let epsilon = Number.EPSILON;
-            // let qtyDifference = Math.abs(nclinesQtyTotal - this.ncRecord.ncQtyNc);
-            // let largestQty = Math.max(Math.abs(nclinesQtyTotal), Math.abs(this.ncRecord.ncQtyNc));
 
-            // if (qtyDifference <= largestQty * epsilon) {
-            //     deferred.resolve( [] );
-            // } else {
-            //     this.messageDialogBoxService.show("QTY_DO_NOT_MATCH", this.enums.MESSAGE_DIALOG_BOX.OK);
-            //     deferred.reject( "qty not valid" );
-            // }
-
+            //TWJ-9488 removed changes made for TWJ-8783 and updated the original code to use parseFloat.
+            //The commented out EPSILON line was part of the original code as well.
             // nclinesQtyTotal = Math.round((nclinesQtyTotal + Number.EPSILON) * 100) / 100;
-            // TWJ-8783 - Nc Quantity with more than two decimal points are not processing.
-            // TWJ-9488 - Incorrect NC message, above implementation of floating point comparison ( commented ) would fail if nclineQuantity is > ncQtyNc.
-            // which is a valid case as there can be multiple defects on a part. Must only check if the amount is less than the total nonconformance amount.
-            let A = Math.round(nclinesQtyTotal * 100000);
-            let B = Math.round(this.ncRecord.ncQtyNc * 100000);
-            if ( A < B ) {
+            if ( parseFloat(nclinesQtyTotal.toFixed(6)) < parseFloat(this.ncRecord.ncQtyNc.toFixed(6)) ) {
                 this.messageDialogBoxService.show("QTY_DO_NOT_MATCH", this.enums.MESSAGE_DIALOG_BOX.OK);
                 deferred.reject( "qty not valid" );
             } else {
