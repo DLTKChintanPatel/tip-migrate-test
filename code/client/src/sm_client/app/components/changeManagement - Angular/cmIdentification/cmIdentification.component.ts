@@ -337,30 +337,29 @@ export class CmIdentificationComponent extends ChangemanagementCommonController 
     }
 
     assignTypeCodeChangeEvent() {
-        uiLayoutUtils.assignTypeCodeChangeEvent(this.getCombinedArrayOfAllSection(), this.updateCmType);
+        uiLayoutUtils.assignTypeCodeChangeEvent(this.getCombinedArrayOfAllSection(), this.updateCmType.bind(this));
     }
 
-    updateCmType(scope) {
-        let self = scope;
-        if (self.isWebAdminAndFromUiConfig()) {
-            self.updateCustomElementsValidations(self);
-            self.cmTypeDomain.recordEdited = true;
-            self.cmTypeDomain.saveDataDisable = false;
-            let uiElementsToCmTypeValidationFields = self.getUiElementsToCmTypeValidationFields();
+    updateCmType() {
+        if (this.isWebAdminAndFromUiConfig()) {
+            this.updateCustomElementsValidations();
+            this.cmTypeDomain.recordEdited = true;
+            this.cmTypeDomain.saveDataDisable = false;
+            let uiElementsToCmTypeValidationFields = this.getUiElementsToCmTypeValidationFields();
             let uiElementsForValidation = Object.keys(uiElementsToCmTypeValidationFields);
             uiElementsForValidation.forEach(elementId => {
                 let validationFields = uiElementsToCmTypeValidationFields[elementId];
                 if (validationFields.lockField) {
-                    self.domain.getCmType()[validationFields.lockField] = self.lookUpUIElementById.get(elementId).isLocked ? "T" : "F";
+                    this.domain.getCmType()[validationFields.lockField] = this.lookUpUIElementById.get(elementId).isLocked ? "T" : "F";
                 }
                 if (validationFields.validationField) {
-                    self.domain.getCmType()[validationFields.validationField] = self.lookUpUIElementById.get(elementId).validationType;
+                    this.domain.getCmType()[validationFields.validationField] = this.lookUpUIElementById.get(elementId).validationType;
                 }
                 if (validationFields.forceRequiredField) {
-                    self.domain.getCmType()[validationFields.forceRequiredField] = self.lookUpUIElementById.get(elementId).forceRequired;
+                    this.domain.getCmType()[validationFields.forceRequiredField] = this.lookUpUIElementById.get(elementId).forceRequired ? "T" : "F";
                 }
             });
-            self.setIsRequiredBasedOnPoNumber(self);
+            this.setIsRequiredBasedOnPoNumber(this);
         }
     }
 
@@ -459,7 +458,7 @@ export class CmIdentificationComponent extends ChangemanagementCommonController 
             },
             "stop": () => {
                 if (this.updating) {
-                    this.updateCmType(this);
+                    this.updateCmType();
                 }
                 this.updating = false;
             }

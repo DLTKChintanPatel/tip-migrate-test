@@ -39,6 +39,9 @@ import { CmProcessStatusRequestDTO } from "../../common/dataservice/dto/cmProces
 import { ReassigneeFindFormComponent } from "../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component";
 import { LinkedCaCreationParams, TipLinkedCaCreationPromptComponent } from "../tipProcessComponents/tip-linked-ca-creation-prompt/tip-linked-ca-creation-prompt.component";
 
+type CmValidationError = {
+    [key: string]: string
+}
 export class ChangemanagementCommonController extends BaseComponentController {
     dataService: DataService;
     uiRouter: UIRouter;
@@ -312,32 +315,32 @@ export class ChangemanagementCommonController extends BaseComponentController {
         let selectedElements = !listNullOrEmpty(selectedRows) ? selectedRows : null;
         if (selectedElements) {
             for (let i = 0; i < selectedElements.length; i++) {
-                let duplicateElement = this.lookUpUIElementById[selectedElements[i].elementId];
+                let duplicateElement = this.lookUpUIElementById.get(selectedElements[i].elementId);
                 if (duplicateElement) {
                     this.showWarningMessage("DUPLICATE_DATA_SEGMENT_IN_TAB");
                 } else {
                     let newElementToAdd = lodash.cloneDeep(selectedElements[i]) as any;
                     this.prepareElementToDisplay(newElementToAdd, true);
                     this.adminDrawerView.push(newElementToAdd);
-                    this.lookUpUIElementById[newElementToAdd.id] = newElementToAdd;
+                    this.lookUpUIElementById.set(newElementToAdd.id, newElementToAdd);
                     this.hasCustomElement = true;
                     this.isCustomElementUpdated = true;
-                    this.updateCmType(this);
+                    this.updateCmType();
                 }
             }
         }
     }
 
-    updateCmType(self: any) {
+    updateCmType() {
         // this is a placeholder method, the child class should implement this method
     }
 
     updateCustomElementsValidations() {
         if (this.lookUpUIElementById) {
-            for (let key in this.lookUpUIElementById) {
-                if (this.lookUpUIElementById[key].isCustomElement) {
-                    if (this.lookUpUIElementById[key].isRequired != this.lookUpUIElementById[key].forceRequired) {
-                        this.lookUpUIElementById[key].isRequired = this.lookUpUIElementById[key].forceRequired;
+            for (var value of this.lookUpUIElementById.values()) {
+                if (value.isCustomElement) {
+                    if (value.isRequired != value.forceRequired) {
+                        value.isRequired = value.forceRequired;
                         this.isCustomElementUpdated = true;
                     }
                 }
@@ -360,7 +363,7 @@ export class ChangemanagementCommonController extends BaseComponentController {
             elementToView.forceRequired = elementToView.isRequired;
             elementToView.typeCodeSetup = true;
             elementToView.typeCodeChangeEvent = () => {
-                //this.updateCmType(this); // TO-Do add method in Child
+                this.updateCmType();
             };
         }
         if (elementToView.elementType === 'timeControlled') {
@@ -463,11 +466,11 @@ export class ChangemanagementCommonController extends BaseComponentController {
 
     /**Get custom element data from DB */
     loadCustomElementsData(cmRecord) {
-        let elementIdList = [];
-        if ( this.lookUpUIElementById ) {
-            for ( let key in this.lookUpUIElementById ) {
-                if ( this.lookUpUIElementById[key] && this.lookUpUIElementById[key].isCustomElement ) {
-                    elementIdList.push( this.lookUpUIElementById[key].elementId );
+        let elementIdList: number[] = [];
+        if (this.lookUpUIElementById) {
+            for (var value of this.lookUpUIElementById.values()) {
+                if (value && value.isCustomElement) {
+                    elementIdList.push(value.elementId as number);
                 }
             }
         }
@@ -497,9 +500,9 @@ export class ChangemanagementCommonController extends BaseComponentController {
     assignCustomDataToElement ( dataFromDb ) {
         if ( dataFromDb && dataFromDb.length > 0 ) {
             for ( let i = 0; i < dataFromDb.length; i++ ) {
-                for ( let key in this.lookUpUIElementById ) {
-                    if ( dataFromDb[i].elementId == this.lookUpUIElementById[key].elementId ) {
-                        switch ( this.lookUpUIElementById[key].elementType ) {
+                for ( let value of this.lookUpUIElementById.values() ) {
+                    if ( dataFromDb[i].elementId == value.elementId ) {
+                        switch ( value.elementType ) {
                             case 'input':
                             case 'checkbox':
                             case 'dropdown':
@@ -511,13 +514,13 @@ export class ChangemanagementCommonController extends BaseComponentController {
                                 if ( dataFromDb[i].textMtsn ) {
                                     this.getMemoTextByMtsn( dataFromDb[i].textMtsn ).then( data => {
                                         this.customElementData[ dataFromDb[i].elementId ] = data.text;
-                                        this.lookUpUIElementById[key].memoTextOriginal = lodash.cloneDeep(this.customElementData[ dataFromDb[i].elementId ]);
+                                        value.memoTextOriginal = lodash.cloneDeep(this.customElementData[ dataFromDb[i].elementId ]);
                                     });
                                 } else {
                                     this.customElementData[ dataFromDb[i].elementId ] = "";
                                 }
                                 if ( dataFromDb[i].attachmentGrp ) {
-                                    this.lookUpUIElementById[key].attachmentSettings.attachmentGrp = dataFromDb[i].attachmentGrp;
+                                    value.attachmentSettings.attachmentGrp = dataFromDb[i].attachmentGrp;
                                 }
                                 break;
                             case 'number':
@@ -578,25 +581,26 @@ export class ChangemanagementCommonController extends BaseComponentController {
     }
 
     /**Creat custom element data dto for save request*/
-    createCustomElementDataDto (): CustomElementDTO[] {
+    createCustomElementDataDto() {
         let customElementDataDTO: CustomElementDTO[] = [];
-        if ( this.customElementData ) {
-            for ( let key in this.customElementData ) {
-                if ( key.includes('ev2') && !this.customElementData[key.replace('ev2', '')]) {
+        if (this.customElementData) {
+            for (let key in this.customElementData) {
+                if (key.includes('ev2') && !this.customElementData[key.replace('ev2', '')]) {
                     let newKey = key.replace('ev2', '');
                     this.customElementData[newKey] = "";
                 }
-                if ( key.includes('ev3') && !this.customElementData[key.replace('ev3', '')]) {
+                if (key.includes('ev3') && !this.customElementData[key.replace('ev3', '')]) {
                     let newKey = key.replace('ev3', '');
                     this.customElementData[newKey] = "";
                 }
             }
-            for ( let key in this.customElementData ) {
+            for (let key in this.customElementData) {
                 if (!key.includes('ev2') && !key.includes('ev3')) {
                     let data: any = {};
+                    const element = this.lookUpUIElementById.get(key)
                     data.elementId = key;
-                    data.guiElementsFk = this.lookUpUIElementById[key].guiElementsPk;
-                    switch ( this.lookUpUIElementById[key].elementType ) {
+                    data.guiElementsFk = element.guiElementsPk;
+                    switch (element.elementType) {
                         case 'input':
                         case 'checkbox':
                         case 'dropdown':
@@ -606,26 +610,26 @@ export class ChangemanagementCommonController extends BaseComponentController {
                         case 'textarea':
                         case 'attachmentbarWithTextarea':
                             data.memoText = this.customElementData[key];
-                            if (data.memoText != this.lookUpUIElementById[key].memoTextOriginal) {
+                            if (data.memoText != element.memoTextOriginal) {
                                 data.isMemoTextChanged = true;
                             }
-                            if ( this.lookUpUIElementById[key].attachmentSettings && this.lookUpUIElementById[key].attachmentSettings.attachmentGrp ) {
-                                data.attachmentGrp = this.lookUpUIElementById[key].attachmentSettings.attachmentGrp;
+                            if (element.attachmentSettings && element.attachmentSettings.attachmentGrp) {
+                                data.attachmentGrp = element.attachmentSettings.attachmentGrp;
                             }
                             break;
                         case 'number':
-                            data.numberValue = Number( this.customElementData[key] );
+                            data.numberValue = Number(this.customElementData[key]);
                             break;
                         case 'date':
                         case 'datetime':
-                            data.dateValue = this.customElementData[key] ? dateToFrmtDateDetailedWithoutAmPm( this.customElementData[key], true ) : null;
+                            data.dateValue = this.customElementData[key] ? dateToFrmtDateDetailedWithoutAmPm(this.customElementData[key], true) : null;
                             break;
                         case 'timeControlled':
                             break;
                         default:
                             break;
                     }
-                    customElementDataDTO.push( data );
+                    customElementDataDTO.push(data);
                 }
             }
         }
@@ -633,12 +637,12 @@ export class ChangemanagementCommonController extends BaseComponentController {
     }
 
     updateRecordsToElementsRelation() {
-        let elementSpecData = [];
-        for (let element in this.lookUpUIElementById) {
-            if (this.lookUpUIElementById[element].isCustomElement) {
+        let elementSpecData: ElementSpecificDataDTO[] = [];
+        for (let element of this.lookUpUIElementById.keys()) {
+            if (this.lookUpUIElementById.get(element).isCustomElement) {
                 let spec: ElementSpecificDataDTO = {};
-                spec.elementId = this.lookUpUIElementById[element].elementId;
-                spec.isRequired = this.lookUpUIElementById[element].isRequired ? "T" : "F";
+                spec.elementId = Number.parseInt(this.lookUpUIElementById.get(element).elementId + "");
+                spec.isRequired = this.lookUpUIElementById.get(element).isRequired ? "T" : "F";
                 elementSpecData.push(spec);
             }
         }
@@ -1114,11 +1118,11 @@ export class ChangemanagementCommonController extends BaseComponentController {
         });
     }
 
-    isElementValid(element): boolean {
-        let isValid: boolean = true;
-        if (element.isCustomElement && element.isRequired  && isNullOrEmpty(this.customElementData[element.bindValue])) {
-            this.lookUpUIElementById[element.id].drawRedBorder = true;
-            this.focusId = element.id;
+    isElementValid(element: TipQaUiElement) {
+        let isValid = true;
+        if (element.isCustomElement && element.isRequired && isNullOrEmpty(this.customElementData[element.bindValue])) {
+            this.lookUpUIElementById.get(element.id).drawRedBorder = true;
+            this.focusId = "" + element.id;
             isValid = false;
         }
         return isValid;
@@ -1139,14 +1143,14 @@ export class ChangemanagementCommonController extends BaseComponentController {
     }
 
     handleValidationErrors(message: string, ignoreUiElements?) {
-        let notFoundFields = [];
-        let invalidFields = [];
-        let errors = JSON.parse(message);
+        let notFoundFields: string[] = [];
+        let invalidFields: string[] = [];
+        let errors: CmValidationError = JSON.parse(message);
 
         Object.keys(errors).forEach(key => {
             if (errors[key] == 'V' || errors[key] == 'N') {
-                if (!ignoreUiElements && this.lookUpUIElementById[key]) {
-                    this.lookUpUIElementById[key].drawRedBorder = true;
+                if (!ignoreUiElements && this.lookUpUIElementById.get(key)) {
+                    this.lookUpUIElementById.get(key).drawRedBorder = true;
                 }
                 invalidFields.push(key);
             } else {
