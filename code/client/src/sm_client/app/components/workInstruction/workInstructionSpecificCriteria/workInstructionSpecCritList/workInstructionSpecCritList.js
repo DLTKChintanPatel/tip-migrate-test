@@ -1,4 +1,4 @@
-// LINT_TAG 800A7553733B95AAC2706FF4571A4BE43B6ADD44EC2631CBE9F48C1AB2A81E35
+// LINT_TAG 8FA74DA114D8F80C0F110DBFD0C0DA172315004FDB90C2946809A8A34F7868EA
 // 'use strict';
 // import angular from 'angular';
 // import 'angular-ui-router';
@@ -27,7 +27,6 @@
 
 // export default specificCriteriaList;
 
-
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -36,38 +35,38 @@ import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
 import * as dx from 'devextreme/dist/js/dx.all';
 import Grid from '../../../grid/grid';
-import specificCriteriaListService from '../../../codeMaintenance/specificCriteria/specificCriteriaList/specificCriteriaList.svc';
 // merged in from .component.js
-import controller from '../../../codeMaintenance/specificCriteria/specificCriteriaList/specificCriteriaList.controller';
-import template from '../../../codeMaintenance/specificCriteria/specificCriteriaList/specificCriteriaList.html-modified.js';
+// import template from '../../../codeMaintenance/specificCriteria/specificCriteriaList/specificCriteriaList.html-modified.js';
+import { SpecificCriteriaList } from './../../../codeMaintenance/specificCriteria/specificCriteriaList/specificCriteriaList.component';
+import { SpecificCriteriaListService } from './../../../codeMaintenance/specificCriteria/specificCriteriaList/specificCriteriaList.service';
 
-let specificCriteriaListComponent = function(){
-	return {
-		template,
-		controller,
-		restrict: 'E',
-		controllerAs: 'vm',
-		scope: {},
-		bindToController: true
-	};
+let specificCriteriaListComponent = function() {
+    return {
+        "template":         '<div></div>',	// Need to add template from SpecificCriteriaList when migrating to angular
+        SpecificCriteriaList,
+        "restrict":         'E',
+        "controllerAs":     'vm',
+        "scope":            {},
+        "bindToController": true
+    };
 };
 
 let specificCriteriaList = angular.module('workInstructionSpecCritList', [
-	'ui.router','dx','ngSanitize','app.common', 'grid'
+    'ui.router', 'dx', 'ngSanitize', 'app.common', 'grid'
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');
 
         $stateProvider
             .state('app.workinstruction.workinstructionspecificcriteria.workinstructionspeccritlist', {
-                url: '/workinstructionspeccritlist',
-				template: '<workinstructionspeccritlist></workinstructionspeccritlist>',
-				params: {
-                    accessType : null, 
+                "url":      '/workinstructionspeccritlist',
+                "template": '<workinstructionspeccritlist></workinstructionspeccritlist>',
+                "params":   {
+                    "accessType": null,
                 },
             });
     })
-.directive('workinstructionspeccritlist', specificCriteriaListComponent)
-.factory('specificCriteriaListService', specificCriteriaListService.factory);
+    .directive('workinstructionspeccritlist', specificCriteriaListComponent)
+    .factory('specificCriteriaListService', SpecificCriteriaListService.factory);
 
 export default specificCriteriaList;

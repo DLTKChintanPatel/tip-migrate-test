@@ -1,0 +1,56 @@
+<div id="approvalGroupSupplierAccessGrid" class=" white-bk" style="padding:20px">
+    <div class="row equal-margin">
+        <div class="col-sm-12 col-md-12 text-center">
+                <button class="btn" title="New" ng-disabled="vm.addDeleteDisableForSupplierAccess()" ng-click="vm.addOrDeleteSupplierAccess()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
+                <button class="btn" title="Delete" ng-disabled="vm.addDeleteDisableForSupplierAccess()" ng-click="vm.addOrDeleteSupplierAccess(true)"><i class="glyphicon glyphicon-minus noMargin"></i></button>
+                <button class="btn btn-md  btn-primary" ng-click="vm.openAuditTrailModal()" ng-disabled="!vm.domain.currentSelectedRecord || !vm.domain.currentSelectedRecord.approvalGroup" ng-attr-title="{{vm.vari[0].AUDIT_TRAIL}}" ng-hide="vm.userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'">{{ vm.vari[0].AUDIT_TRAIL }}</button>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-sm-12 col-md-12">
+            <tipgrid
+                gridcontainer="vm.approvalGroupSupplierAccessGridContainer"
+                gridconfig="vm.approvalGroupSupplierAccessGridConfig"
+                results="vm.approvalGroupSupplierAccessGridData"
+                stategenericname="vm.approvalGroupSupplierAccessGenericName"
+                selectedgridlayoutconfig="vm.selectedGridLayoutConfig[vm.approvalGroupSupplierAccessGridContainer]"
+                lang="vm.vari[0]"
+                securitygroups="vm.securityGroups"
+                savestate="vm.saveGridConfigOkClick"
+                deletestate="vm.onGridConfigDeleteClick"
+                pagescope="vm">
+            </tipgrid>
+        </div>
+    </div>
+</div>
+
+<!-- Approval Group Supplier Access Audit Trail -->
+<div class="modal" id="supplierAccessAuditTrail" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px; width:70%;">
+        <div class="modal-content">
+            <div class="modal-header">
+                {{vm.vari[0].AUDIT_TRAIL}}
+            </div>
+            <div class="modal-body">
+                <tipgrid
+                    gridcontainer="vm.supplierHistoryGridContainer"
+                    gridconfig="vm.supplierHistoryGridConfig"
+                    results="vm.supplierHistoryData"
+                    stategenericname="vm.supplierHistoryGenericName"
+                    selectedgridlayoutconfig="vm.selectedGridLayoutConfig[vm.supplierHistoryGridContainer]"
+                    savestate="vm.saveGridConfigOkClick"
+                    deletestate="vm.onGridConfigDeleteClick"
+                    securitygroups= "vm.securityGroups"
+                    lang="vm.vari[0]"
+                    pagescope="vm">
+                </tipgrid>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vm.vari[0].OK}}</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Supplier Find Form -->
+<tipsupplierfindform lang='vm.vari[0]' pagescope='vm'></tipsupplierfindform>
