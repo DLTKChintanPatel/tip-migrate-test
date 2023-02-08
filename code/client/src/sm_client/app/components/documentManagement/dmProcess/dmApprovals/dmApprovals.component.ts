@@ -114,7 +114,7 @@ export class DmApprovals extends DmProcessCommonController implements OnInit, On
         this.checkRecordLockStatus(this.domain.dmData.dmRecord.dmsn).then( data => {
             if (!this.objectIsEmpty(data)) {
                 if (data.message) {
-                    this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.messageDialogBoxService.show( this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else if (data.isLocked && this.domain.lockedByOther ) {
                     this.domain.setScreenViewOnly(true);
                     if (data.lockedBy != this.userData.loginId) {

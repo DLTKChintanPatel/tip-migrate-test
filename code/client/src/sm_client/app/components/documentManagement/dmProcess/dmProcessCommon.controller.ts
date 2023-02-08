@@ -62,9 +62,6 @@ export interface ExtendedDmData extends DmRecordGetResponseDTO {
 export type DocumentStoredAsType = "P" | "S";
 
 export class DmProcessCommonController extends BaseComponentController {
-    getGoingToState(): string {
-        throw new Error('Method not implemented.');
-    }
     messageDialogBoxService: MessageDialogBoxService;
     pwAdmin: DmPwadmin;
     dataSegmentFindForm = new LazyLoadedChildHelper<DataSegmentFindFormComponent>();
