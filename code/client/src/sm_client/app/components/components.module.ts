@@ -107,6 +107,7 @@ import { RecordToolUsageModule } from "./gageAndTool/process/transactions/record
 import { ProcessMonthlyResultsModule } from "./processMonthlyResults/processMonthlyResults.module";
 import { SpecificCriteriaModule } from "./codeMaintenance/specificCriteria/specificCriteria.module";
 import { ApprovalGroupModule } from "./codeMaintenance/approvalGroup/approvalGroup.module";
+import { RiParametersModule } from "./riAdministration/riParameters/riParameters.module";
 
 
 @NgModule({
@@ -221,6 +222,8 @@ import { ApprovalGroupModule } from "./codeMaintenance/approvalGroup/approvalGro
     ProcessMonthlyResultsModule,
     ApprovalGroupModule,
     SpecificCriteriaModule,
+    DataSegmentExportModule,
+    RiParametersModule,
   ],
   entryComponents: []
 })
