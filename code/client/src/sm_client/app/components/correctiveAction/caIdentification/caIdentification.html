@@ -310,7 +310,7 @@
 
 <ng-template #linkedDocumentViewTemplate let-options="options">
     <div class="cell-findform-editbox">
-        {{options.value}}
+        {{options.data.modLinkNum}}
         <i *ngIf="!options.data.modLinkNum || caLinkedDocumentModified" class="fa fa-ellipsis-v absolute-icon-middle-right"
             (click)="openLinkedDocumentFindForm(options.rowIndex)"></i>
     </div>
@@ -318,7 +318,7 @@
 
 <ng-template #linkedDocumentEditTemplate let-options="options" class="cell-findform-editbox">
     <div class="cell-findform-editbox">
-        <dx-text-box [value]="options.modLinkNum" [maxLength]="8"
+        <dx-text-box [value]="options.value" [maxLength]="8"
             [inputAttr]="{'style': 'text-transform: uppercase'}" >
         </dx-text-box>
         <i *ngIf="!options.data.modLinkNum || caLinkedDocumentModified" class="fa fa-ellipsis-v absolute-icon-middle-right"
@@ -328,7 +328,7 @@
 
 <ng-template #associatedPartNumberViewTemplate let-options="options">
     <div class="cell-findform-editbox">
-        {{options.value}}
+        {{options.data.caAssociatedParts.partNumber}}
         <i *ngIf="isAssociatedPartFindFormEnable()" 
             class="fa fa-ellipsis-v absolute-icon-middle-right" (click)="openPartNumberFindForm(options.rowIndex)"></i>
     </div>
@@ -336,7 +336,7 @@
 
 <ng-template #associatedPartNumberEditTemplate let-options="options" class="cell-findform-editbox">
     <div class="cell-findform-editbox">
-        <dx-text-box [value]="selectedAssociatedPN.caAssociatedParts.partNumber" [maxLength]="10"  [inputAttr]="{'style': 'text-transform: uppercase'}" (onValueChanged)="validatePartNumber($event, options)">
+        <dx-text-box [value]="options.value" [maxLength]="10"  [inputAttr]="{'style': 'text-transform: uppercase'}" (onValueChanged)="validatePartNumber($event, options)">
         </dx-text-box>
         <i *ngIf="isAssociatedPartFindFormEnable()" 
             class="fa fa-ellipsis-v absolute-icon-middle-right" (click)="openPartNumberFindForm(options.rowIndex)"></i>

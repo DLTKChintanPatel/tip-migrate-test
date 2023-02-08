@@ -1037,6 +1037,46 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   // CM Approvals
   CM_APPROVALS_GRID_CONTAINER = "cmApprovalsGridContainer",
   CM_APPROVALS_GRID_GENERIC_NAME = "cmApprovalsGridGenericName",
+  
+  //Approval Group Maintenance
+   APPROVAL_GROUP_LIST_GRID_CONTAINER = "approvalGroupListGridContainer",
+   APPROVAL_GROUP_LIST_GENERIC_NAME = "approvalGroupList",
+
+  //Approval Group Supplier Access
+  APPROVAL_GROUP_SUPPLIER_ACCESS_GRID_CONTAINER = "approvalGroupSupplierAccessGridContainer",
+  APPROVAL_GROUP_SUPPLIER_ACCESS_GENERIC_NAME = "approvalGroupSupplierAccessGenericName",
+  APPROVAL_GROUP_SUPPLIER_HISTORY_GRID_CONTAINER = "approvalGroupSupplierHistoryGridContainer",
+  APPROVAL_GROUP_SUPPLIER_HISTORY_GENERIC_NAME = "approvalGroupSupplierHistoryGenericName",
+
+  //SFE multiple operation clocked warning modal grid
+  MULTIPLE_OPERATION_CLOCK_ON_WARNING_GRID_CONTAINER = "multipleOperationClockOnWarningGridContainer",
+  MULTIPLE_OPPERATION_CLOCK_ON_WARNING_GRID_GENERIC_NAME = "multipleOperationClockOnWarningGridGenericName",
+    /// MD > Customer Master
+    CUSTOMER_MASTER_GRID_CONTAINER = "customerMasterListContainer",
+    CUSTOMER_MASTER_GRID_GENERIC_NAME = "customerMasterListGenericName",
+    CUSTOMER_MASTER_SITE_CODE_GRID_CONTAINER = 'customerMasterSiteCodeGridContainer',
+    CUSTOMER_MASTER_SITE_CODE_GRID_GENERIC_NAME = 'customerMasterSiteCodeGridGenericName',
+    CUSTOMER_MASTER_PART_NUMBER_RELATION_GRID_CONTAINER = 'customerMasterPartNumberRelationGridContainer',
+    CUSTOMER_MASTER_PART_NUMBER_RELATION_GRID_GENERIC_NAME = 'customerMasterPartNumberRelationGridGenericName',
+
+    // SM > Process Monthly Results
+    SUPPLIER_PMR_DELIVERY_GENERIC_NAME = "suppmrdeliveryGenericName",
+    SUPPLIER_PMR_QUALITY_GENERIC_NAME = "suppmrqualityGenericName",
+    SUPPLIER_PMR_PODELIVERY_GENERIC_NAME = "suppmrpodeliveryGenericName",
+    SUPPLIER_PMR_NONCOMFORMANCE_GENERIC_NAME = "suppmnncGenericName",
+    SUPPLIER_PMR_CORRECTIVE_GENERIC_NAME = "suppmrcorrectGenericName",
+    SUPPLIER_PMR_DELIVERY_GRID_CONTAINER = "suppmrdeliveryGridContainer",
+    SUPPLIER_PMR_QUALITY_GRID_CONTAINER = "suppmrqualityGridContainer",
+    SUPPLIER_PMR_PODELIVERY_GRID_CONTAINER = "suppmrpodeliveryGridContainer",
+    SUPPLIER_PMR_NONCOMFORMANCE_GRID_CONTAINER = "suppmnncGridContainer",
+    SUPPLIER_PMR_CORRECTIVE_GRID_CONTAINER = "suppmrcorrectGridContainer",
+    SUPPLIER_PMR_DELIVERY_EARLY_LATE_GRID_CONTAINER = "suppmrdeliveryEarlyLate",
+    SUPPLIER_PMR_NONCOMFORMANCE_EARLY_LATE_GRID_CONTAINER = "suppmnncEarlyLate",
+    SUPPLIER_PMR_PODELIVERY_EARLY_LATE_GRID_CONTAINER = "suppmrpodeliveryEarlyLate",
+    SUPPLIER_PMR_NC_EARLY_LATE_GENERIC_NAME = "suppmrNcEarlyLateGenericName",
+    SUPPLIER_PMR_PO_DELIVERY_EARLY_LATE_GENERIC_NAME = "suppmrPodeliveryEarlyLateGenericName",
+    SUPPLIER_PMR_DELIVERY_EARLY_LATE_GENERIC_NAME = "suppmrdeliveryEarlyLateGenericName",
+
 
 }
 
@@ -1127,3 +1167,22 @@ export const frequencyTypeList: BasicDropdownElement[] = [ {
   "id":   'Y',
   "name": 'Year'
 } ];
+export enum SUPPLIER_PERFORMANCE_ACTIVITY_TYPE {
+    NONE = "N",
+    RECEIVE = "R",
+    QUALITY = "Q",
+    PO = "P",
+    ACTIVITY_NC = "A",
+    DORMANT = "D",
+}
+
+export enum SUPPLIER_PERFORMANCE_BY_PROCESS_TYPE {
+    UI,
+    CRON,
+}
+
+export enum SUPPLIER_PERFORMANCE_BY_MONTH_TYPE {
+    PREVIOUS= "P",
+    SPECIFIC= "S",
+    RANGE= "R",
+}
