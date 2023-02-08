@@ -104,7 +104,9 @@ import { DmTypeModule } from "./codeMaintenance/dmType/dmType.module";
 import { GageRRModule } from "./gageAndTool/process/gageRR/gageRR.module";
 import { OperationCodeModule } from "./codeMaintenance/operationCode/operationCode.module";
 import { RecordToolUsageModule } from "./gageAndTool/process/transactions/recordToolUsage/recordToolUsage.module"
+import { ProcessMonthlyResultsModule } from "./processMonthlyResults/processMonthlyResults.module";
 import { SpecificCriteriaModule } from "./codeMaintenance/specificCriteria/specificCriteria.module";
+import { ApprovalGroupModule } from "./codeMaintenance/approvalGroup/approvalGroup.module";
 
 
 @NgModule({
@@ -216,6 +218,8 @@ import { SpecificCriteriaModule } from "./codeMaintenance/specificCriteria/speci
      OperationCodeModule,
     IssuedToUpdateModule,
     RecordToolUsageModule,
+    ProcessMonthlyResultsModule,
+    ApprovalGroupModule,
     SpecificCriteriaModule,
   ],
   entryComponents: []
