@@ -329,12 +329,12 @@
                                 </div>
                                     <div class="col-lg-4 col-md-4 col-sm-4">
                                         <input type="radio" id="showTreeView" name="switchView" [(ngModel)]="showChartView"
-                                            value="true" checked>
+                                            value="true" (ngModelChange)="showNodeView()" checked>
                                     <label for="showTreeView">{{vari[0].SHOW_TREE_VIEW}}</label>
                                     </div>
                                     <div class="col-lg-4 col-md-4 col-sm-4">
                                         <input type="radio" id="showNodeView" name="switchView" [(ngModel)]="showChartView"
-                                            value="false">
+                                            value="false" (ngModelChange)="showNodeView()">
                                     <label for="showNodeView">{{vari[0].SHOW_NODE_VIEW}}</label>
                                 </div>
                             </div>
@@ -347,7 +347,7 @@
                                 </tip-tree-list>
                             </div>
                             <div id="showNode" [hidden]="showChartView == 'true'">
-                                <div id="chart-container"></div>
+                                <tip-node-view></tip-node-view>
                             </div>
                         </div>
                         <div class="modal-footer">

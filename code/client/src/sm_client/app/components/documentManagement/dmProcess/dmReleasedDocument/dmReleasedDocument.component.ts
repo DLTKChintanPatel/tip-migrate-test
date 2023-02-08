@@ -15,6 +15,7 @@ import { DocumentFamilyNodeView } from 'src/sm_client/app/common/dataservice/dto
 import { CellClickEvent } from 'devextreme/ui/tree_list';
 import { TipDownloadFileComponent } from '../../../tipBasicComponents/tip-download-file/tip-download-file.component';
 import { CleanUpEvents, StateTransitionInfo } from '../../../baseComponent.controller';
+import { TipChartNode, TipNodeViewComponent } from '../../../tipBasicComponents/tip-node-view/tip-node-view.component';
 
 @Component({
     selector: 'dm-released-document',
@@ -34,6 +35,7 @@ export class DmReleasedDocumentComponent extends DmProcessCommonController imple
     dmNodeView: DocumentFamilyNodeView;
     @ViewChild(TipTreeListComponent) treeListComponent: TipTreeListComponent;
     @ViewChild(TipDownloadFileComponent) tipDownloadFileComponent: TipDownloadFileComponent;
+    @ViewChild(TipNodeViewComponent) tipNodeViewComponent: TipNodeViewComponent;
 
     constructor(private dmReleasedDocumentService: DmReleasedDocumentService, dmProcessDomain: DmProcessDomain,
         dmProcessService: DmProcessService, tipSharedService: TipSharedService, notificationService: NotificationService) {
@@ -143,9 +145,7 @@ export class DmReleasedDocumentComponent extends DmProcessCommonController imple
                 } else {
                     this.dmNodeView = data.documentFamilyNodeView;
                     this.treeListOptions = this.getTreeListGridConfig();
-                    // TODO Migration after orgchart is done
-                    // let nodeView = new NodeViewController();
-                    // nodeView.nodeViewConfig(this.dmNodeView, this.state);
+                    this.tipNodeViewComponent.updateChart(this.dmNodeView as TipChartNode);
                 }
             });
     }
