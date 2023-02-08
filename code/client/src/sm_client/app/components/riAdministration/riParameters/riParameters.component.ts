@@ -1,0 +1,231 @@
+// LINT_TAG 1B6D4FABD525FDD847D2564C228297CB21D298A2B0D16345F977231F75F1989A
+'use strict';
+import { Component, OnDestroy, OnInit } from '@angular/core';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import DataService from '../../../common/dataservice/dataService';
+import {UIRouter} from '@uirouter/angular';
+import {RiParametersService} from './riParameters.service';
+import {RiParametersDomain} from './riParameters.domain';
+import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
+import { RiParametersCommonController } from './riParametersCommon.controller';
+import { LocalizationService } from 'src/sm_client/app/common/localizationServiceAngular/localizationService';
+import lodash from 'lodash';
+import { RISetupRequestDTO } from 'src/sm_client/app/common/dataservice/dto/rISetupRequestDTO.model';
+import { TipAttachmentBarComponent } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
+
+@Component({
+	selector: 'ri-parameters',
+    templateUrl: './riParameters.html'
+  })
+export class RiParameters extends RiParametersCommonController implements OnInit, OnDestroy{
+    riParametersService: RiParametersService;
+    dataService: DataService;
+    domain: RiParametersDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    uiRouter: UIRouter;
+	
+
+    constructor(riParametersService: RiParametersService,
+        riParametersDomain: RiParametersDomain, tipSharedService: TipSharedService) {
+        super("riParameters", riParametersService, riParametersDomain, tipSharedService);
+
+        this.domain = riParametersDomain;
+        this.dataService = tipSharedService.dataService;
+        this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
+        this.userData = this.dataService.getUser().getUserData();
+        this.riParametersService = riParametersService;
+        this.uiRouter = tipSharedService.uiRouter;
+        this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
+        this.domain.stateController = this;
+    }
+
+    ngOnInit(): void {
+        super.onInit();
+        this.activate();
+    }
+
+    ngOnDestroy(): void {
+        super.onDestroy();
+    }
+
+    activate() {
+        if (!this.tipSharedService.stateInfoService || !this.tipSharedService.stateInfoService.getCurrentState().includes('app.riparameters.uiconfiguration')) {
+            this.domain.localizationService = this.createLocalizationService(this.tipSharedService);
+            this.domain.localizationService.initialize(true);
+        }
+        super.activate();
+    }
+
+    prevRecord() {
+        if (this.checkNavigationValidity()) {
+            this.openSaveCancelWarningModal();
+            return;
+        }
+
+        if (this.domain.currentRevisionHistoryGridResults && this.domain.currentRevisionHistoryGridResults.length > 1 && this.domain.currentRevisionHistoryIndex > 0) {
+            this.domain.currentRevisionHistoryIndex--;
+            this.setRecord(this.domain.currentRevisionHistoryGridResults[this.domain.currentRevisionHistoryIndex]);
+        }
+    }
+
+    nextRecord() {
+        if (this.checkNavigationValidity()) {
+            this.openSaveCancelWarningModal();
+            return;
+        }
+
+        if (this.domain.currentRevisionHistoryGridResults && this.domain.currentRevisionHistoryGridResults.length > 1 && this.domain.currentRevisionHistoryIndex < this.domain.currentRevisionHistoryGridResults.length - 1) {
+            this.domain.currentRevisionHistoryIndex++;
+            this.setRecord(this.domain.currentRevisionHistoryGridResults[this.domain.currentRevisionHistoryIndex]);
+        }
+    }
+
+    firstRecord() {
+        if (this.checkNavigationValidity()) {
+            this.openSaveCancelWarningModal();
+            return;
+        }
+
+        if (this.domain.currentRevisionHistoryGridResults && this.domain.currentRevisionHistoryGridResults.length > 1) {
+            this.domain.currentRevisionHistoryIndex = 0;
+            this.setRecord(this.domain.currentRevisionHistoryGridResults[this.domain.currentRevisionHistoryIndex]);
+        }
+    }
+
+    lastRecord() {
+        if (this.checkNavigationValidity()) {
+            this.openSaveCancelWarningModal();
+            return;
+        }
+
+        if (this.domain.currentRevisionHistoryGridResults && this.domain.currentRevisionHistoryGridResults.length > 1) {
+            this.domain.currentRevisionHistoryIndex = this.domain.currentRevisionHistoryGridResults.length - 1;
+            this.setRecord(this.domain.currentRevisionHistoryGridResults[this.domain.currentRevisionHistoryIndex]);
+        }
+    }
+
+    setRecord(record) {
+        this.domain.loadRiSetupByRevision = true;
+        this.domain.currentSelectedRevision = record;
+        this.domain.currentRiSetupSn = this.domain.currentSelectedRevision.risetupSn;
+        this.domain.dispatchEvent('RI_REVISION_HISTORY_RECORD_CHANGED');
+    }
+
+    allowFirst() {
+        return !this.domain.recordIsEdited && !this.isLanguageEdited() && this.domain.currentRevisionHistoryIndex != 0 && this.domain.currentRevisionHistoryGridResults.length;
+    }
+
+    allowPrev() {
+        return !this.domain.recordIsEdited && !this.isLanguageEdited() && this.domain.currentRevisionHistoryIndex != 0 && this.domain.currentRevisionHistoryGridResults.length;
+    }
+
+    allowNext() {
+        return !this.domain.recordIsEdited && !this.isLanguageEdited() && this.domain.currentRevisionHistoryIndex != this.domain.currentRevisionHistoryGridResults.length - 1 && this.domain.currentRevisionHistoryGridResults.length;
+    }
+
+    allowLast() {
+        return !this.domain.recordIsEdited && !this.isLanguageEdited() && this.domain.currentRevisionHistoryIndex != this.domain.currentRevisionHistoryGridResults.length - 1 && this.domain.currentRevisionHistoryGridResults.length;
+    }
+
+    canCreate() {
+        return !this.domain.isScreenReadOnly && !this.domain.recordIsEdited && !this.isLanguageEdited();
+    }
+
+    canSave() {
+        return !this.domain.isScreenReadOnly && (this.domain.recordIsEdited || this.isLanguageEdited());
+    }
+
+    canCancel() {
+        return !this.domain.isScreenReadOnly && (this.domain.recordIsEdited || this.isLanguageEdited());
+    }
+
+    cancelChanges() {
+        TipAttachmentBarComponent.cancelAttachmentBars(this.domain.allAttachmentBar).then(() => {
+            this.domain.cancelChanges();
+            this.domain.localizationService.cancelChanges();
+            this.domain.revisionHistoryData.splice(0, 1);
+            this.domain.currentRevisionHistoryIndex = 0;
+            this.domain.currentSelectedRevision = lodash.cloneDeep(this.domain.riSetup);
+            this.domain.currentRiSetupSn = this.domain.currentSelectedRevision.risetupSn;
+            this.domain.dispatchEvent('CANCEL_RI_PARAMETERS_CHANGES');
+        });
+    }
+
+    saveAllChanges() {
+        let languageUpdatePromise = Promise.resolve(this.domain.recordIsEdited);
+        if (this.isLanguageEdited()) {
+            languageUpdatePromise = this.domain.localizationService.saveChanges();
+        }
+        if (this.domain.recordIsEdited) {
+            languageUpdatePromise.then(moveForward => moveForward && this.saveChanges());
+        }
+    }
+
+    saveChanges(suppressEvent = false) {
+        TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBar).then(() => {
+            let params : RISetupRequestDTO = {
+                "riSetup": this.domain.currentSelectedRevision,
+            };
+            if (this.domain.identificationUILayoutChanged) {
+                params.screenName = this.domain.identificationScreenName;
+                params.layoutObject = this.domain.identificationUILayout;
+            }
+            if (this.domain.commentsTextUpdated && this.domain.actualCommentsText != this.domain.currentSelectedRevision.commentsText) {
+                params.commentsText = this.domain.currentSelectedRevision.commentsText;
+                params.commentsChanged = true;
+            }
+            if (this.domain.pageHeaderTextUpdated && this.domain.actualPageHeaderText != this.domain.currentSelectedRevision.pageHeaderText) {
+                params.pageHeaderText = this.domain.currentSelectedRevision.pageHeaderText;
+                params.pageHeaderChanged = true;
+            }
+            if (this.domain.pageFooterTextUpdated && this.domain.actualPageFooterText != this.domain.currentSelectedRevision.pageFooterText) {
+                params.pageFooterText = this.domain.currentSelectedRevision.pageFooterText;
+                params.pageFooterChanged = true;
+            }
+            return this.riParametersService.createRevision(params).subscribe(data => {
+                if (data.message) {
+                    let message = this.getVariMessage(data.message);
+                    this.messageDialogBoxService.show(message, MESSAGE_DIALOG_BOX.OK);
+                    return false;
+                } else {
+                    this.domain.cancelChanges();
+                    return this.getRiSetup().then(() => {
+                        this.domain.loadRevisionHistoryGrid();
+                        this.domain.loadRevisions = false;
+                        if (!suppressEvent) {
+                            this.domain.dispatchEvent('RI_SETUP_LOADED', [ true ]);
+                        }
+                        return true;
+                    });
+                }
+            });
+        });
+    }
+
+    createLocalizationService(tipSharedService: TipSharedService) {
+        this.domain.localizationService = new LocalizationService(tipSharedService, {
+            "labelEditEnabled":     this.isUiLabelEditEnabled(),
+            "exceptionOccurred":    (message) => this.showWarningMessage(message),
+            "selectingNewLanguage": () => {
+                return this.isSelectingNewLanguageAllowed();
+            },
+            "onNewLangSelected": () => {
+                this.domain.dispatchEvent("UI_CONFIG_LANGUAGE_CHANGED");
+            }
+        });
+        return this.domain.localizationService;
+    }
+
+    isSelectingNewLanguageAllowed() {
+        if (this.domain.recordIsEdited || this.isLanguageEdited()) {
+            this.showWarningMessage("SAVE_DATA_WARNING");
+            return false;
+        }
+        return true;
+    }
+
+    isUiLabelEditEnabled() {
+        return this.userData.isWebAdmin;
+    }
+}

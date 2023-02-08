@@ -1672,6 +1672,9 @@ import {CustomerMasterDeletePartNumberRelRequestDTO} from "./dto/customerMasterD
 import {CustomerMasterSavePartNumberRelRequestDTO} from "./dto/customerMasterSavePartNumberRelRequestDTO.model";
 import {SupplierPerformanceRequestDTO} from "./dto/supplierPerformanceRequestDTO.model";
 import {SupplierPerformanceResponseDTO} from "./dto/supplierPerformanceResponseDTO.model";
+import { RISetupVersionRequestDTO } from './dto/rISetupVersionRequestDTO.model';
+import { RISetupRequestDTO } from './dto/rISetupRequestDTO.model';
+
 
 
 const HTTP = new WeakMap();
@@ -1879,7 +1882,7 @@ export class AngularDataService {
             "Content-Type": ""
         });
 
-        
+
         return this.http.post<T>(url, formData, {headers: headers, observe: "response"})
             .pipe(
                 tap(data => {
@@ -6170,7 +6173,7 @@ getExportLicenseAuditTrailData(params: ExportLicenseGetRequestDTO) {
     getIpSkipLotAuditTrail(params: IpSkipLotAuditTrailRequestDTO) {
         return this.doPut<IpSkipLotAuditTrailResponseDTO>('ip/getIpSkipLotAuditTrail', params);
     }
-    
+
     checkForPrintableWOTravelerReports(params: WorkOrderQueryRequestDTO) {
         return this.doPut<WorkOrderTravellerValidationResponseDTO>("checkForPrintableWorkOrderTravelerReports", params).pipe(map(response => response.body));
     }
@@ -6344,23 +6347,23 @@ getExportLicenseAuditTrailData(params: ExportLicenseGetRequestDTO) {
     getInvAndInInventoryStatuses(params: BaseRequestDTO) {
         return this.doPut<InvAndInStatusResponseDTO>("tcm/getInvAndInInventoryStatuses", params);
     }
-    
+
     requalifyInventory(params: TcmRequalificationRequestDTO) {
         return this.doPut<TcmReQualificationResponseDTO>('tcm/requalification', params);
     }
-    
+
     deleteOrReactivateInventory(params: TCMInventoryDeleteOrReactivateRequestDTO) {
         return this.doPut<BaseDTO>('tcm/deleteOrReactivateInventory', params);
     }
-    
+
     getRIIdent(params: RIIdentificationRequestDTO) {
         return this.doPut<RIIdentificationRecordDTO>("ri/getRiIdentRecord", params);
     }
-    
+
     getTcmInventoryList(params: QueryRequestDTO) {
         return this.doPut<TCMInventoryListResponseDTO>('tcm/queryTcmInventoryList', params);
     }
-    
+
     getMaxContainerVal(params: TCMInventoryFindFormQueryRequestDTO) {
         return this.doPut<TCMInventoryGetMaxContainerDTO>('tcm/getMaxContainerVal', params);
     }
@@ -7058,6 +7061,13 @@ getExportLicenseAuditTrailData(params: ExportLicenseGetRequestDTO) {
 
     getProcessMonthlyResultsData(params: SupplierPerformanceRequestDTO) {
         return this.doPut<SupplierPerformanceResponseDTO>("SupplierPerformance/calculateSupplierRating", params);
+    }
+    getRiSetupVersion(params: RISetupVersionRequestDTO) {
+        return this.doPut<RiSetupResponseDTO>("ri/getRiSetupVersion", params);
+    }
+
+    saveRiSetup(params: RISetupRequestDTO) {
+        return this.doPut<RiSetupResponseDTO>("ri/saveRiSetup", params);
     }
 
 }
