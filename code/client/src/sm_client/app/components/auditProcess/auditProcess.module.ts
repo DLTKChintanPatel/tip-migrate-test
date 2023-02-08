@@ -8,6 +8,8 @@ import { AuditListModule } from "./auditList/auditList.module";
 import { AuditIdentificationModule } from "./auditIdentification/auditIdentification.module";
 import { TipInfoDrilldownModule } from "../common/tipInfoDrilldown/tipInfoDrilldown.module";
 import { TipAuditTrailModule } from "../tipProcessComponents/tip-audit-trail/tip-audit-trail.module";
+import { TipEmailReportModule } from "../tipBasicComponents/tip-email-report/tip-email-report.module";
+import { TipDownloadFileModule } from './../tipBasicComponents/tip-download-file/tip-download-file.module';
 
 @NgModule({
     imports: [
@@ -20,6 +22,8 @@ import { TipAuditTrailModule } from "../tipProcessComponents/tip-audit-trail/tip
         AuditIdentificationModule,
         TipInfoDrilldownModule,
         TipAuditTrailModule,
+        TipEmailReportModule,
+        TipDownloadFileModule
     ],
     declarations: [AuditProcessComponent]
 })

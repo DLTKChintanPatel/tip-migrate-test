@@ -15,6 +15,8 @@ import { InfoDrillDownType } from '../../common/dataservice/dto/infoDrilldownReq
 import { GridComponent, gridDoubleClick } from '../tipBasicComponents/grid/grid.component';
 import { RecordLockingRequestDTO } from '../../common/dataservice/dto/recordLockingRequestDTO.model';
 import { TipAuditTrailComponent } from '../tipProcessComponents/tip-audit-trail/tip-audit-trail.component';
+import { TipDownloadFileComponent } from './../tipBasicComponents/tip-download-file/tip-download-file.component';
+import { TipEmailReportComponent } from './../tipBasicComponents/tip-email-report/tip-email-report.component';
 
 @Component({
     selector: 'audit-process',
@@ -31,6 +33,8 @@ export class AuditProcessComponent extends AuditProcessCommonController implemen
         this.domain.infoDrillDown.componentSetter(element);
     }
 
+    @ViewChild(TipEmailReportComponent) tipEmailReportComponent: TipEmailReportComponent;
+    @ViewChild(TipDownloadFileComponent) tipDownloadFileComponent: TipDownloadFileComponent;
     @ViewChild(GridComponent) amTypeListGridComponent: GridComponent;
 
     auditTrailComponent = new LazyLoadedChildHelper<TipAuditTrailComponent>();
@@ -635,38 +639,19 @@ export class AuditProcessComponent extends AuditProcessCommonController implemen
         // });
     }
 
-    // showAuditTrail() {
-    //     let params = {};
-    //     params.amsn = this.sequenceNumber;
-    //     params.module = "AM";
-    //     params.businessUnit = this.businessUnit;
-
-    //     this.API_BASE_URL = this.dataService.API_BASE_URL;
-    //     var url = this.API_BASE_URL + '/getAuditTrail';
-    //     var form = document.createElement("form");
-    //     form.method = "POST";
-    //     form.action = url;
-    //     form.encoding = "application/x-www-form-urlencoded";
-    //     this.addFieldsToDownloadForm(params, form);
-
-    //     document.body.appendChild(form);
-
-    // }
-
     downloadReport() {
-        // TODO:
-        // if (this.validateRequestData()) {
-        //     openReportOption(this);
-        // }
+        if (this.validateRequestData()) {
+            this.tipEmailReportComponent.openReportOption();
+        }
     }
 
-    reportSelectChoice(choice) {
-        // TODO:
-        // if (choice == 'download') {
-        //     downloadFileFromServer('POST', 'am/getReport', this.prepParamsForReport());
-        // } else if (choice == 'email') {
-        //     openEmailReport(this, this.prepParamsForReport(), 'AmProcessReportDTO');
-        // }
+    reportSelectChoice(choice: string) {
+        if (choice == 'download') {
+            this.tipDownloadFileComponent
+                   .downloadFileFromServer({method: 'POST', name: 'am/getReport', fields: this.prepParamsForReport()});
+        } else if (choice == 'email') {
+            this.tipEmailReportComponent.openEmailReport({emailClass: "AmProcessReportDTO", emailParams: this.prepParamsForReport()});
+        }
     }
 
     validateRequestData() {
@@ -681,57 +666,13 @@ export class AuditProcessComponent extends AuditProcessCommonController implemen
         return isValid;
     }
 
-    // constructDownloadForm() {
-    //     this.API_BASE_URL = this.dataService.API_BASE_URL;
-    //     var url = this.API_BASE_URL + 'am/getReport';
-    //     var form = document.createElement("form");
-    //     form.method = "POST";
-    //     form.action = url;
-    //     form.encoding = "application/x-www-form-urlencoded";
-    //     let params = this.prepParamsForReport();
-    //     this.addFieldsToDownloadForm(params, form);
-
-    //     document.body.appendChild(form);
-
-    //     return form;
-    // }
-
-    // addFieldsToDownloadForm(params, form) {
-    //     Object.keys(params).forEach(function (key) {
-    //         var value = params[key];
-
-    //         var hiddenField = document.createElement("input");
-    //         hiddenField.setAttribute("type", "hidden");
-    //         hiddenField.setAttribute("name", key);
-    //         hiddenField.setAttribute("value", value);
-
-    //         form.appendChild(hiddenField);
-    //     });
-    // }
-
     prepParamsForReport() {
-        // TODO:
-        // let params = {};
-        // params.amsn = this.sequenceNumber;
-        // params.businessUnit = this.businessUnit;
-        // return params;
+        let params = {
+            "amsn": this.sequenceNumber,
+            "businessUnit": this.businessUnit
+        };
+        return params;
     }
-
-    // //// ASIF moved it to auditIdentification.component.ts
-    // updateCustomElementValidations(self) {
-    //     if (self.lookUpUIElementById) {
-    //         for (let key in self.lookUpUIElementById) {
-    //             if (self.lookUpUIElementById.get(key).isCustomElement) {
-    //                 if ( self.name == "auditIdentification") {
-    //                     if (self.lookUpUIElementById.get(key).orignalCanFlowOver != self.lookUpUIElementById.get(key).canFlowOver) {
-    //                         self.lookUpUIElementById.get(key).orignalCanFlowOver = self.lookUpUIElementById.get(key).canFlowOver;
-    //                         self.isCustomElementUpdated = true;
-    //                     }
-    //                 }
-    //             }
-    //         }
-    //     }
-    // }
 
     updateSaveAmType() {
         const params = {

@@ -264,6 +264,7 @@
     </div>
 </div> -->
 
-<!-- <tipemailreport lang='vari[0]' pagescope=''></tipemailreport> -->
+<tip-email-report [vari]="vari" (reportSelectChoice)="reportSelectChoice($event)"></tip-email-report>
+<tip-download-file [vari]="vari"></tip-download-file>
 <tip-info-drill-down *ngIf="domain.infoDrillDown.componentLoaded" [lang]="vari[0]"></tip-info-drill-down>
 <tip-audit-trail *ngIf="auditTrailComponent.componentLoaded" [vari]="vari"></tip-audit-trail>
