@@ -1,4 +1,4 @@
-// LINT_TAG E5DEB73BC32C69E3D714C7EB6610FBFD146DC6EAB7B4DFDFE5DBD4BE2237459
+// LINT_TAG 9E8E0688DD1943D0762FF1ABC23FE5E3AEE9D69DE6E161CC62284F4F340D625F
 'use strict';
 import WorkInstructionSpecificInstructionsController from '../workInstructionSpecificInstructions.controller';
 import GridController from '../../../grid/grid.controller';
@@ -94,7 +94,7 @@ class WorkInstructionSpecificInstructionsDataController extends WorkInstructionS
         this.initializeCustomVariable();
         var self = this;
 
-        this.summerNoteFonts = [ "Arial", "Courier New", "Georgia", "Impact", "Lucida Console", "Open Sans", "Tahoma", "Times New Roman", "Verdana", "sans-serif" ];
+        this.summerNoteFonts = [ "Arial", "Courier New", "Georgia", "Impact", "Lucida Console", "Open Sans", "Tahoma", "Times New Roman", "Verdana" ];
 
         $scope.$on(this.BROADCAST_MESSAGES.SPECIFIC_INSTRUCTION_LIST_CHANGED, () => {
             this.loadSpecificInstructionData();
@@ -180,7 +180,7 @@ class WorkInstructionSpecificInstructionsDataController extends WorkInstructionS
                         allSpans.forEach(span => {
                             let font = span.style.fontFamily;
                             if (font && !self.summerNoteFonts.includes(font)) {
-                                span.style.fontFamily = "sans-serif";
+                                span.style.fontFamily = "Open Sans";
                             }
                         });
                     }
