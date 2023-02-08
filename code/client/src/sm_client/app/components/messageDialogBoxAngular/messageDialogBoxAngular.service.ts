@@ -1,9 +1,10 @@
 import { first, map } from 'rxjs/operators';
 import { Injectable } from "@angular/core";
 import { BsModalRef, BsModalService, ModalOptions } from 'ngx-bootstrap/modal';
-import { MessageDialogBoxAngular } from './messageDialogBoxAngular.component';
+
 import DataService from '../../common/dataservice/dataService';
-import { TipSharedService } from '../../sharedTools/tipSharedService.service';
+import { MessageDialogBoxAngular } from './messageDialogBoxAngular.component';
+import { AngularDataService } from '../../common/dataservice/angularDataService.service';
 
 @Injectable({
     providedIn: 'root',
@@ -13,9 +14,7 @@ export class MessageDialogBoxAngularService {
     
     bsModalRef?: BsModalRef;
     vari: any[];
-    dataService: DataService;
-    constructor(public modalService: BsModalService,public tipSharedService: TipSharedService) {
-        this.dataService = this.tipSharedService.dataService;
+    constructor(public modalService: BsModalService, public dataService: DataService, public angularDataService: AngularDataService) {
     }
 
     show(key, modalMode, modalHeader?, { isHtmlMessage, onModalReady } = { "isHtmlMessage": false,"onModalReady": null }) : Promise<string> {
