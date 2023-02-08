@@ -1,4 +1,4 @@
-// LINT_TAG CFEB2E823C0D3B6C320A138E8E9417D78C6825D4FFEEF4333BDA8883E42292BC
+// LINT_TAG C88F2B5D5875E67984E1302952047010175F5C1A43C90ED4D1DC5822AF1E6221
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
 
@@ -62,7 +62,6 @@ import './receivingInspection/riReports/riWarning/riWarning.state';
 import './auditAdministration/commodityToCommonCrit/amCommodityToCommonRelation';
 import './riAdministration/riFai/riFai.js';
 import './riAdministration/riCommonCriteria/riCommonCriteria';
-import './riAdministration/riSpecificCritreria/riSpecificCriteria';
 
 import './riMaintenance/riMaintenance';
 // import './codeMaintenance/approvalGroup1/approvalGroup';
@@ -233,7 +232,6 @@ export default angular.module('app.components', [
     // 'app.amescalation',
     //'app.rifai.rifaiquery',
     'app.ricommoncriteria',
-    'app.rispecificcriteria',
     // 'app.riprioritybyinspection',
     // 'app.riwarning',
     //riPriorityByPartNumber.name,
