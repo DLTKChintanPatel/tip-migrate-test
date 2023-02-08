@@ -72,6 +72,7 @@ import { PoNumberFindFormEvent } from "src/sm_client/app/components/common/findF
 import { NotificationService } from "src/sm_client/app/common/notification/notification.svc";
 import { ValueChangedEvent } from "devextreme/ui/text_box";
 import { MESSAGE_DIALOG_BOX } from "src/sm_client/app/components/common/enums-angular";
+import { TipChartNode, TipNodeViewComponent } from "src/sm_client/app/components/tipBasicComponents/tip-node-view/tip-node-view.component";
 
 @Component({
     selector: 'dmParentDocument',
@@ -82,6 +83,7 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
     @ViewChild('keyWordDmGrid') keyWordDmGrid: GridComponent;
     @ViewChild(TipTreeListComponent) treeListComponent: TipTreeListComponent;
     @ViewChild(TipDownloadFileComponent) tipDownloadFileComponent: TipDownloadFileComponent;
+    @ViewChild(TipNodeViewComponent) tipNodeViewComponent: TipNodeViewComponent;
     projectFindForm = new LazyLoadedChildHelper<ProjectFindFormComponent>();
     @ViewChild(ProjectFindFormComponent) set projectFindFormInit(element: ProjectFindFormComponent) {
         this.projectFindForm.componentSetter(element);
@@ -697,54 +699,6 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
         };
         gridConfig.export = {
             "enabled": false
-        };
-        let superCustomizeColumns = gridConfig.customizeColumns;
-        gridConfig.customizeColumns = (columns, refreshColumnOnly) => {
-            // TODO Migration: cell template
-            // superCustomizeColumns(columns);
-            // if (refreshColumnOnly) {
-            //     return;
-            // }
-            // $.each(columns, (index, col) => {
-            //     if (col.dataField === 'keyword') {
-            //         col.cellTemplate = (container, options) => {
-            //             if (options.data.keyword) {
-            //                 container.append(`${options.data.keyword} `);
-            //             } else {
-            //                 container.append(`${""} `);
-            //             }
-            //             if (options.data.businessUnit == self.userData.businessUnit) {
-            //                 container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openKeyword(${options.rowIndex})"></i>`)(self.Scope));
-            //             }
-            //         };
-            //         col.editCellTemplate = (cellElement, options) => {
-            //             $('<div>')
-            //                 .appendTo(cellElement)
-            //                 .dxTextBox({
-            //                     "value":     options.data.keyword,
-            //                     "inputAttr": {
-            //                         'style': "text-transform: uppercase"
-            //                     },
-            //                     "onValueChanged": (e) => {
-            //                         options.setValue(e.value ? e.value.toUpperCase() : null);
-            //                     },
-            //                     "onKeyDown": (e) => {
-            //                         if (e.event.keyCode == 9) {
-            //                             let keyword = lodash.get(e, 'event.target.value');
-            //                             options.setValue(keyword ? keyword.toUpperCase() : null);
-            //                         }
-            //                     }
-            //                 });
-            //             if (options.data.businessUnit == self.userData.businessUnit) {
-            //                 let template = "";
-            //                 template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback"
-            //                 style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openKeyword(${options.rowIndex})">`;
-            //                 template += `</i>`;
-            //                 cellElement.append(self.$compile(template)(self.scope));
-            //             }
-            //         };
-            //     }
-            // });
         };
         return gridConfig;
     }
@@ -1554,12 +1508,13 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
                     }
                     this.dmNodeView = data.documentFamilyNodeView;
                     this.treeListOptions = this.getTreeListGridConfig();
-                    // let nodeView = new NodeViewController(); TODO Migration: After nodeViewController is migrated
-                    // nodeView.nodeViewConfig(this.dmNodeView, this.state);
-
                     showModal('#dmViewDocumentFamily');
                 }
             });
+    }
+
+    showNodeView() {
+        this.tipNodeViewComponent.updateChart(this.dmNodeView as TipChartNode);
     }
 
     getTreeListGridConfig(): TipTreeListConfig<DocumentFamilyTreeView> {
@@ -1583,6 +1538,20 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
             if (keys.length == 0) {
                 e.component.selectRowsByIndexes([0]);
             }
+        };
+        gridConfig['onRowPrepared'] = (e) => {
+            $log.info('rowPrepared', e);
+            if (e.rowType != 'data') {
+                return;
+            }
+            if (e.data.docSuperseded == 'T') {
+                e.rowElement.classList.add('tip-yellow-background');
+            } else if (e.data.dmStatus == 'OBS') {
+                e.rowElement.classList.add.addClass('tip-red-background');
+            }
+            e.rowElement.innerText = e.data.docRev ? e.data.docRev : "";
+			// Could not migrate, not sure what is the functionality
+            // e.rowElement.addClass('myRow').data('keyValue', e.key); 
         };
 
         return gridConfig;
@@ -1681,16 +1650,7 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
                 "dataField": "docRev",
                 "caption":   lang["DM_REVISION"],
                 "alignment": "center",
-
-                "dataType":     'string',
-                "cellTemplate": function (container, options) {
-                    if (options.data.docSuperseded == 'T') {
-                        container.addClass('tip-yellow-background');
-                    } else if (options.data.dmStatus == 'OBS') {
-                        container.addClass('tip-red-background');
-                    }
-                    container[0].innerText = options.data.docRev ? options.data.docRev : "";
-                },
+                "dataType":     'string'
             },
             {
                 "dataField": "dmStatus",

@@ -6,6 +6,7 @@ import { DmReleasedDocumentComponent } from "./dmReleasedDocument.component";
 import { dmReleasedDocumentState } from "./dmReleasedDocument.state";
 import { TipTreeListModule } from "../../../tipBasicComponents/tip-tree-list/tip-tree-list.module";
 import { TipDownloadFileModule } from "../../../tipBasicComponents/tip-download-file/tip-download-file.module";
+import { TipNodeViewModule } from "../../../tipBasicComponents/tip-node-view/tip-node-view.module";
 
 @NgModule({
   imports: [
@@ -13,6 +14,7 @@ import { TipDownloadFileModule } from "../../../tipBasicComponents/tip-download-
     FormsModule,
     TipTreeListModule,
     TipDownloadFileModule,
+    TipNodeViewModule,
     UIRouterModule.forChild({
       states: [
         dmReleasedDocumentState

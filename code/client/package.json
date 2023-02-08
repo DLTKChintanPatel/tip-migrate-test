@@ -65,6 +65,7 @@
     "core-js": "^3.22.5",
     "crypto-js": "^4.1.1",
     "css-loader": "^6.7.1",
+    "d3-org-chart": "^2.7.0",
     "devexpress-gantt": "^4.0.21",
     "devextreme": "22.1.5",
     "devextreme-angular": "22.1.5",

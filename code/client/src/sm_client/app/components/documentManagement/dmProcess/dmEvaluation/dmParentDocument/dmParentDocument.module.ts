@@ -24,6 +24,7 @@ import { TipLinkedCaCreationPromptModule } from "src/sm_client/app/components/ti
 import { DataSegmentFindFormModule } from "src/sm_client/app/components/common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.module";
 import { TipDownloadFileModule } from "src/sm_client/app/components/tipBasicComponents/tip-download-file/tip-download-file.module";
 import { DxHtmlEditorModule, DxTextBoxModule } from "devextreme-angular";
+import { TipNodeViewModule } from "src/sm_client/app/components/tipBasicComponents/tip-node-view/tip-node-view.module";
 
 
 @NgModule({
@@ -51,6 +52,7 @@ import { DxHtmlEditorModule, DxTextBoxModule } from "devextreme-angular";
     TipDownloadFileModule,
     DxHtmlEditorModule,
     DxTextBoxModule,
+    TipNodeViewModule,
     UIRouterModule.forChild({
         states: [
             dmParentDocumentState
