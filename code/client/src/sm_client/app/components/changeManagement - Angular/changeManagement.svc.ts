@@ -13,6 +13,7 @@ import { EnableCustomDataCaptureRequestDTO } from "../../common/dataservice/dto/
 import { GenericCustomDataGetRequestDTO } from "../../common/dataservice/dto/genericCustomDataGetRequestDTO.model";
 import { MemoRequestDTO } from "../../common/dataservice/dto/memoRequestDTO.model";
 import { ReassignCmRequestDTO } from "../../common/dataservice/dto/reassignCmRequestDTO.model";
+import { SupplierDefaultContactRequestDTO } from "../../common/dataservice/dto/supplierDefaultContactRequestDTO.model";
 import { TipGridColumn } from "../tipBasicComponents/grid/grid.types";
 
 @Injectable({
@@ -112,4 +113,9 @@ export class ChangeManagementService {
     reverseCmRecord(params: CmReverseRequestDTO) {
         return this.angularDataService.reverseCmRecord(params).pipe(map(result => result.body));
     }
+
+    getSupplierDefaultContacts(request: SupplierDefaultContactRequestDTO) {
+        return this.angularDataService.getSupplierDefaultContacts(request).pipe(map(result => result.body));
+    }
 }
+

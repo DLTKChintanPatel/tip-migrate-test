@@ -1,7 +1,5 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from "@angular/core";
 import lodash from "lodash";
-import { TempEmptyModel } from "src/sm_client/app/common/dataservice/domain/tempEmptyModel.model";
-import { CmListResultDTO } from "src/sm_client/app/common/dataservice/dto/cmListResultDTO.model";
 import { NotificationService } from "src/sm_client/app/common/notification/notification.svc";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
@@ -35,7 +33,6 @@ import { DataSegmentFindFormComponent } from "../../common/findFormAngular/dataS
 import { TipAdminUiDrawerComponent } from "../../tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.component";
 import { ChangemanagementCommonController } from "../changeManagementCommon.controller";
 import { ChangeManagementDomain, ExtendedCmRecord } from "../changeManagement.domain";
-import DataService from "src/sm_client/app/common/dataservice/dataService";
 import { TipAttachmentBarComponent } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import { TipQaUiComponent } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.component";
 import { CmTypeDomain } from "../../changeManagement/cmAdministration/cmModuleSetup/cmType/cmType.domain";

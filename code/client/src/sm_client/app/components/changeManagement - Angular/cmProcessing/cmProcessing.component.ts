@@ -16,7 +16,7 @@ import { ChangemanagementCommonController } from "../changeManagementCommon.cont
 import { CmProcessingService } from "./cmProcessing.svc";
 import { isNullOrEmpty, isNullOrEmptyString, isNullOrEmptyZeroAsNotNull, isNullOrUndefined, objectIsEmpty } from "src/sm_client/app/utils/objectUtils";
 import { dateToFrmtDateDetailedWithoutAmPm } from "src/sm_client/app/utils/dateUtils";
-import { TipAttachmentBarComponent, TipAttachmentBarSaveAttachmentGrpEvent, TipAttachmentSettings } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
+import { TipAttachmentBarSaveAttachmentGrpEvent, TipAttachmentSettings } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import { LoadLayoutRequestDTO } from "../../../common/dataservice/dto/loadLayoutRequestDTO.model";
 import { SaveLayoutRequestDTO } from "../../../common/dataservice/dto/saveLayoutRequestDTO.model";
 import { CmCreateOrUpdateRequestDTO } from "../../../common/dataservice/dto/cmCreateOrUpdateRequestDTO.model";
@@ -250,7 +250,7 @@ export class CmProcessingComponent extends ChangemanagementCommonController impl
                     this.setScreenViewOnly();
                 }
                 this.domain.allAttachmentBarSettings = this.getAllAttachmentBarSettings();
-                this.domain.allAttachmentBarComponents = [];//ignoring Attachment for now. //uiLayoutUtils.getAllAttachmentBarComponents(this.elementComponentList);
+                this.domain.allAttachmentBarComponents = uiLayoutUtils.getAllAttachmentBarComponents(this.elementComponentList);
             });
         });
     }

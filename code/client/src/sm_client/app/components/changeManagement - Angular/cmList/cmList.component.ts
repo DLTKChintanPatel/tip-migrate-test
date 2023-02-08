@@ -6,12 +6,11 @@ import { CmListResultDTO } from "src/sm_client/app/common/dataservice/dto/cmList
 import { QueryRequestDTO } from "src/sm_client/app/common/dataservice/dto/queryRequestDTO.model";
 import { NotificationService } from "src/sm_client/app/common/notification/notification.svc";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import enums from "../../common/enums";
 import { GRID_CONTAINERS_GENERIC_NAMES } from "../../common/enums-angular";
 import { GridComponent } from "../../tipBasicComponents/grid/grid.component";
 import { TipGridConfig } from "../../tipBasicComponents/grid/grid.types";
 import { GridHelper } from "../../tipBasicComponents/grid/gridHelper.util";
-import { QueryBuilderConfig, QueryBuilderField, QueryBuilderQueryType, QueryParamsType } from "../../tipBasicComponents/query-builder/query-builder.types";
+import { QueryBuilderConfig, QueryBuilderField, QueryParamsType } from "../../tipBasicComponents/query-builder/query-builder.types";
 import { ChangeManagementService } from "../changeManagement.svc";
 import { ChangemanagementCommonController } from "../changeManagementCommon.controller";
 import { CmListService } from "./cmList.svc";
@@ -416,7 +415,7 @@ export class CmListComponent extends ChangemanagementCommonController implements
         }
     }
 
-    addOrRemoveDetailColumns(self) {
+    addOrRemoveDetailColumns(self): void {
         let dataGrid = this.cmListGrid.getGridInstance();
         let columns = self.cmListService.getListGridColumns(self.vari[0]);
         if (this.domain.showDetail) {
@@ -424,7 +423,7 @@ export class CmListComponent extends ChangemanagementCommonController implements
         }
 
         let state = dataGrid.state();
-        dataGrid.option("columns", columns);
+        dataGrid.option("columns", columns as any);
         dataGrid.state(state);
         dataGrid.refresh();
     }

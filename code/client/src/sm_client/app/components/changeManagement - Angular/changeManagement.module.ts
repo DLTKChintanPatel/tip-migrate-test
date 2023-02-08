@@ -4,9 +4,11 @@ import { FormsModule } from "@angular/forms";
 import { BrowserModule } from '@angular/platform-browser';
 import { UIRouterModule } from "@uirouter/angular";
 import { DxHtmlEditorModule } from "devextreme-angular";
+import { CmEscalationModule } from "../changeManagement/cmAdministration/cmGeneral/cmEscalation/cmEscalation.module";
+import { CmNotificationTemplateModule } from "../changeManagement/cmAdministration/cmModuleSetup/cmNotificationTemplate/cmNotificationTemplate.module";
+import { CmProcessReportTypeModule } from "../changeManagement/cmAdministration/cmModuleSetup/cmProcessReportType/cmProcessReportType.module";
 import { DmDocumentFindFormModule } from "../common/findFormAngular/dmDocumentFindForm/dmDocumentFindForm.module";
 import { MfgPlanFindFormModule } from "../common/findFormAngular/mfgPlanFindForm/mfgPlanFindForm.module";
-import { ReassigneeFindFormComponent } from "../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component";
 import { ReassigneeFindFormModule } from "../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.module";
 import { TipInfoDrilldownModule } from "../common/tipInfoDrilldown/tipInfoDrilldown.module";
 import { GridModule } from "../tipBasicComponents/grid/grid.module";
@@ -22,9 +24,6 @@ import { CmClosureModule } from "./cmClosure/cmClosure.module";
 import { CmIdentificationModule } from "./cmIdentification/cmIdentification.module";
 import { CmListModule } from "./cmList/cmList.module";
 import { CmProcessingModule } from "./cmProcessing/cmProcessing.module";
-// import { CmEscalationModule } from "./cmAdministration/cmGeneral/cmEscalation/cmEscalation.module";
-// import { CmNotificationTemplateModule } from "./cmAdministration/cmModuleSetup/cmNotificationTemplate/cmNotificationTemplate.module";
-// import { CmProcessReportTypeModule } from "./cmAdministration/cmModuleSetup/cmProcessReportType/cmProcessReportType.module";
 import {CmReportsModule} from "./cmReports/cmReports.module";
 import { CmSubscriptionModule } from "./cmSubscription/cm-subscription.module";
 import { CmTaskPlanModule } from "./cmTaskPlan/cmTaskPlan.module";
@@ -48,9 +47,9 @@ import { CmTaskPlanModule } from "./cmTaskPlan/cmTaskPlan.module";
     TipAttachmentBarModule,
     TipLinkedCaCreationPromptModule,
     CmSubscriptionModule,
-    // CmEscalationModule,
-    // CmProcessReportTypeModule,
-    // CmNotificationTemplateModule,
+    CmEscalationModule,
+    CmProcessReportTypeModule,
+    CmNotificationTemplateModule,
     UIRouterModule.forChild({
       states: [
         changeManagementState

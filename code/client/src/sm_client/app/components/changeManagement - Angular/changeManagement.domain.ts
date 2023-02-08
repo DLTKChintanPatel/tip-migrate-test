@@ -12,8 +12,10 @@ import { TempEmptyModel } from "../../common/dataservice/domain/tempEmptyModel.m
 import { ChangeManagementResponseDTO } from "../../common/dataservice/dto/changeManagementResponseDTO.model";
 import { CmAdditionalInfoDTO } from "../../common/dataservice/dto/cmAdditionalInfoDTO.model";
 import { CmListResultDTO } from "../../common/dataservice/dto/cmListResultDTO.model";
+import { SupplierContactDTO } from "../../common/dataservice/dto/supplierContactDTO.model";
 import { dateToFrmtDateDetailedWithoutAmPm } from "../../utils/dateUtils";
 import { TipAttachmentBarComponent, TipAttachmentSettings } from "../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
+import { CmProcessQueryParams } from "./cmList/cmList.component";
 
 export type CmDomainEvents = "CREATE_CM" | "SAVE_CM" | "CM_RECORD_CHANGED" | "MAKE_SCREEN_VIEW_ONLY"| "PROCESS_TO_NEXT_STATUS";
 
@@ -46,16 +48,14 @@ export class ChangeManagementDomain extends EventQueueService<CmDomainEvents,any
     selectedCmListRow: CmListResultDTO;
     allSelectedCmListRows: CmListResultDTO[];
     currentCmRecordIndex: number;
-    query: TempEmptyModel;
+    query: CmProcessQueryParams;
     isCmCreating: boolean;
     isCmUpdating: boolean;
     headerInfo: CmListResultDTO;
     originalCurrentSelectedRow: CmListResultDTO;
-    apqPwadmin: TempEmptyModel;
     lockedSnInCurrentSession: number;
     currentRecordLockedByOther: boolean;
     recordLockStatusMessage: string;
-    apqData: TempEmptyModel;
     cmData: CmData;
     categoryList: GCategory[];
     changeDispositionList: CmChangeDisposition[];
@@ -67,12 +67,11 @@ export class ChangeManagementDomain extends EventQueueService<CmDomainEvents,any
     userHasEditAccess: boolean;
     subscribedRecords: number[];
     showDetail: boolean;
-    apqTaskPlanGridData: TempEmptyModel[];
     allAttachmentBarSettings: TipAttachmentSettings[];
     allAttachmentBarComponents: TipAttachmentBarComponent[] = [];
-    lockedByOther: any;
+    lockedByOther: boolean;
     supplierRestrictionObj: any;
-    defaultContacts: any[];
+    defaultContacts: SupplierContactDTO[];
     processingGridDataEdited: boolean;
     cmPwadmin: CmPwadmin;
     CHANAGE_MANAGEMENT_ENUMS: any;
@@ -90,7 +89,6 @@ export class ChangeManagementDomain extends EventQueueService<CmDomainEvents,any
         this.isCmUpdating = false;
         this.headerInfo = {};
         this.originalCurrentSelectedRow = null;
-        this.apqPwadmin = null;
         this.lockedSnInCurrentSession = 0;
         this.currentRecordLockedByOther = false;
         this.recordLockStatusMessage = "";
@@ -138,7 +136,6 @@ export class ChangeManagementDomain extends EventQueueService<CmDomainEvents,any
         this.userHasEditAccess = false;
         this.subscribedRecords = [];
         this.showDetail = false;
-        this.apqTaskPlanGridData = [];
         this.allAttachmentBarSettings = [];
         this.processingGridDataEdited = false;
     }

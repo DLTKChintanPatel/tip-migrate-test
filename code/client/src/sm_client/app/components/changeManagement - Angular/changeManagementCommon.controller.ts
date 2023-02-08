@@ -12,7 +12,7 @@ import { RecordLockStatusDTO } from "../../common/dataservice/dto/recordLockStat
 import { NotificationService } from "../../common/notification/notification.svc";
 import { TipSharedService } from "../../sharedTools/tipSharedService.service";
 import { dateToFrmtDateDetailedWithoutAmPm, frmtDateToDate } from "../../utils/dateUtils";
-import { hideModal, showModal } from "../../utils/htmlComponentUtils";
+import { showModal } from "../../utils/htmlComponentUtils";
 import { firstValueFrom } from "../../utils/observableUtils";
 import { generateRecordLockInfoMessage } from "../../utils/recordLockUtils";
 import BaseComponentController, { CleanUpEvents, StateTransitionInfo } from "../baseComponent.controller";
@@ -20,26 +20,20 @@ import { TipZoomMemoFormComponent } from "../common/tipZoomMemoForm/tipZoomMemoF
 import MessageDialogBoxService from "../messageDialogBox/messageDialogBox.service";
 import { TipQaUiElement, TipQaUiEvent } from "../tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
 import { ChangeManagementService } from "./changeManagement.svc";
-import { copyProperties, isNullOrEmpty, objectIsEmpty } from "../../utils/objectUtils";
+import { isNullOrEmpty, objectIsEmpty } from "../../utils/objectUtils";
 import { ChangeManagementResponseDTO } from "../../common/dataservice/dto/changeManagementResponseDTO.model";
 import { ChangeManagementRequestDTO } from "../../common/dataservice/dto/changeManagementRequestDTO.model";
 import { GenericCustomDataGetRequestDTO } from "../../common/dataservice/dto/genericCustomDataGetRequestDTO.model";
 import { CustomDataSaveRequestDTO } from "../../common/dataservice/dto/customDataSaveRequestDTO.model";
-import { ReassignCmRequestDTO } from "../../common/dataservice/dto/reassignCmRequestDTO.model";
-import dxDataGrid from "devextreme/ui/data_grid";
-import { ViewChild } from "@angular/core";
 import { LazyLoadedChildHelper } from "../../sharedTools/LazyLoadedChildHelper";
 import { DataSegmentFindFormComponent, DataSegmentFindFormEvent } from "../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component";
 import { TipInfoDrilldownComponent } from "../common/tipInfoDrilldown/tipInfoDrilldown.component";
 import { listNullOrEmpty } from "../../utils/listUtils";
 import { CmRecord } from "../../common/dataservice/domain/cmRecord.model";
 import { ChangeManagementDomain, CmDomainEvents, ExtendedCmRecord } from "./changeManagement.domain";
-import { TipAttachmentBarComponent } from "../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
-import { CmProcessStatusRequestDTO } from "../../common/dataservice/dto/cmProcessStatusRequestDTO.model";
-import { ReassigneeFindFormComponent } from "../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component";
-import { LinkedCaCreationParams, TipLinkedCaCreationPromptComponent } from "../tipProcessComponents/tip-linked-ca-creation-prompt/tip-linked-ca-creation-prompt.component";
 import { CustomElementDataDTO } from "../../common/dataservice/dto/customElementDataDTO.model";
 import { CmType } from "../../common/dataservice/domain/cmType.model";
+import { SupplierDefaultContactRequestDTO } from "../../common/dataservice/dto/supplierDefaultContactRequestDTO.model";
 
 type CmValidationError = {
     [key: string]: string
@@ -234,7 +228,11 @@ export class ChangemanagementCommonController extends BaseComponentController {
     }
 
     getCmRecordToRead() {
-        return lodash.cloneDeep(this.domain.getCmRecord());
+        let cmRecord: ExtendedCmRecord | CmRecord = lodash.cloneDeep(this.domain.getCmRecord());
+        if(this.objectIsNullOrEmpty(cmRecord)) {
+            cmRecord = {};
+        }
+        return cmRecord;
     }
 
     doFocus() {
@@ -1279,20 +1277,20 @@ export class ChangemanagementCommonController extends BaseComponentController {
 
     getDefaultContacts( cmRecord): void {
         if ( cmRecord && cmRecord.cmSupplier ) {
-            let params = {
+            let params: SupplierDefaultContactRequestDTO = {
                 "supplier":     cmRecord.cmSupplier,
                 "siteCode":     isNullOrEmpty( cmRecord.siteCode ) ? this.userData.businessUnitObj.defaultSiteCode : cmRecord.siteCode,
                 "businessUnit": cmRecord.businessUnit
             };
-            this.dataService.getSupplierDefaultContacts(params).then(data => {
-                if (data.data.message) {
-                    this.warningMessage = data.data.message;
+            this.changeManagementService.getSupplierDefaultContacts(params).subscribe(data => {
+                if (data.message) {
+                    this.warningMessage = data.message;
                     showModal('#warningMessCm');
                 } else {
-                    if (data.data.contactList.length > 0) {
-                        this.domain.defaultContacts[0] = data.data.contactList[0];
-                        if (data.data.contactList[1]) {
-                            this.domain.defaultContacts[1] = data.data.contactList[1];
+                    if (data.contactList.length > 0) {
+                        this.domain.defaultContacts[0] = data.contactList[0];
+                        if (data.contactList[1]) {
+                            this.domain.defaultContacts[1] = data.contactList[1];
                         }
                     }
                 }

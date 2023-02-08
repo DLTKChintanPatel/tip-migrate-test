@@ -1,5 +1,4 @@
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
-import { BaseDTO } from "src/sm_client/app/common/dataservice/dto/baseDTO.model";
 import { CmSubscriptionDeleteRequestDTO } from "src/sm_client/app/common/dataservice/dto/cmSubscriptionDeleteRequestDTO.model";
 import { CmSubscriptionInfoDTO } from "src/sm_client/app/common/dataservice/dto/cmSubscriptionInfoDTO.model";
 import { CmSubscriptionListRequestDTO } from "src/sm_client/app/common/dataservice/dto/cmSubscriptionListRequestDTO.model";

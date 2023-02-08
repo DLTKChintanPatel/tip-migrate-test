@@ -1,7 +1,6 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import lodash from "lodash";
 import { CmType } from "../../common/dataservice/domain/cmType.model";
-import { TempEmptyModel } from "../../common/dataservice/domain/tempEmptyModel.model";
 import { NotificationService } from "../../common/notification/notification.svc";
 import { TipSharedService } from "../../sharedTools/tipSharedService.service";
 import { GridComponent, gridDoubleClick } from "../tipBasicComponents/grid/grid.component";
@@ -17,7 +16,6 @@ import { DmDocumentFindFormComponent } from "../common/findFormAngular/dmDocumen
 import { LazyLoadedChildHelper } from "../../sharedTools/LazyLoadedChildHelper";
 import { MfgPlanFindFormComponent } from "../common/findFormAngular/mfgPlanFindForm/mfgPlanFindForm.component";
 import { TipInfoDrilldownComponent } from "../common/tipInfoDrilldown/tipInfoDrilldown.component";
-import { dateToFrmtDateDetailed } from "../../utils/dateUtils";
 import { TipAuditTrailComponent } from "../tipProcessComponents/tip-audit-trail/tip-audit-trail.component";
 import { CmDeleteRequestDTO } from "../../common/dataservice/dto/cmDeleteRequestDTO.model";
 import { GRID_CONTAINERS_GENERIC_NAMES } from "../common/enums-angular";
@@ -30,13 +28,11 @@ import { CmReportRequestDTO } from "../../common/dataservice/dto/cmReportRequest
 import { BaseRequestDTO } from "../../common/dataservice/dto/baseRequestDTO.model";
 import { CmProcessReport } from "../../common/dataservice/domain/cmProcessReport.model";
 import { firstValueFrom } from "../../utils/observableUtils";
-import { CmTypeToRptTypeRelListResponseDTO } from "../../common/dataservice/dto/cmTypeToRptTypeRelListResponseDTO.model";
 import { CmTypeRptTypeRel } from "../../common/dataservice/domain/cmTypeRptTypeRel.model";
 import { ReassignCmRequestDTO } from "../../common/dataservice/dto/reassignCmRequestDTO.model";
 import { LinkedCaCreationParams, TipLinkedCaCreationPromptComponent } from "../tipProcessComponents/tip-linked-ca-creation-prompt/tip-linked-ca-creation-prompt.component";
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from "../../utils/dxUtils/dxHtmlUtils";
 import { DxHtmlEditorComponent } from "devextreme-angular/ui/html-editor";
-import dxHtmlEditor from "devextreme/ui/html_editor";
 import { CmTypeHist } from "../../common/dataservice/domain/cmTypeHist.model";
 import { CmReverseRequestDTO } from "../../common/dataservice/dto/cmReverseRequestDTO.model";
 import { CmSubscriptionComponent } from "./cmSubscription/cm-subscription.component";

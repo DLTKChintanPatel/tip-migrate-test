@@ -1,6 +1,5 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { DxHtmlEditorComponent } from "devextreme-angular";
-import DataService from "src/sm_client/app/common/dataservice/dataService";
 import { CmAging } from "src/sm_client/app/common/dataservice/domain/cmAging.model";
 import { CmActionHistoryListRequestDTO } from "src/sm_client/app/common/dataservice/dto/cmActionHistoryListRequestDTO.model";
 import { FindFormDepartmentListRequestDTO } from "src/sm_client/app/common/dataservice/dto/findFormDepartmentListRequestDTO.model";

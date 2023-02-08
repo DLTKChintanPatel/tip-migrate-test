@@ -313,6 +313,89 @@ export class CmListService {
         ];
     }
 
+
+    getDetailColumns(lang: Map<string, string>): TipGridColumn[] {
+        return [
+            {
+                "alignment": 'center',
+                "dataField": 'dueDate',
+                "dataType":  'date',
+                "caption":   lang['DATE_DUE']
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'category',
+                "dataType":  'string',
+                "caption":   lang['CATEGORY_CODE']
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'caNum',
+                "dataType":  'string',
+                "caption":   lang['CA_NUMBER']
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'chNum',
+                "dataType":  'string',
+                "caption":   lang['CH_NUMBER']
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'dmNum',
+                "dataType":  'string',
+                "caption":   lang['DM_NUMBER']
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'ncNum',
+                "dataType":  'string',
+                "caption":   lang['NC_NUMBER']
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'changeClassification',
+                "dataType":  'string',
+                "caption":   lang['CHANGE_CLASSIFICATION']
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'changeDisposition',
+                "dataType":  'string',
+                "caption":   lang['CHANGE_DISPOSITION']
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'changePriority',
+                "dataType":  'string',
+                "caption":   lang['CHANGE_PRIORITY']
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'dateCompleted',
+                "caption":   lang['TASK'] + " - " + lang['DATE_COMPLETED'],
+                "dataType":  "date"
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'dateExtended',
+                "caption":   lang['TASK'] + " - " + lang['DATE_EXTENDED'],
+                "dataType":  "date"
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'taskPlanNextEscDate',
+                "caption":   lang['TASK'] + " - " + lang['NEXT_ESC_DATE'],
+                "dataType":  'date'
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'taskPlanLastEscLoginid',
+                "caption":   lang['TASK'] + " - " + lang['LAST_ESC_LOGINID']
+            },
+        ];
+    }
+
     queryCmList(params: QueryRequestDTO) {
         return this.angularDataService.queryCmList(params).pipe(map(result => result.body));
     }
