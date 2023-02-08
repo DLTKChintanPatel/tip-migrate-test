@@ -36,7 +36,7 @@ import { ChangeManagementDomain, ExtendedCmRecord } from "../changeManagement.do
 import { TipAttachmentBarComponent } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import { TipQaUiComponent } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.component";
 import { CmTypeDomain } from "../../changeManagement/cmAdministration/cmModuleSetup/cmType/cmType.domain";
-interface CmIdentificationApqRecord extends ExtendedCmRecord {
+interface CmIdentificationCmRecord extends ExtendedCmRecord {
     supplierList?: TipQaDropDownSelectOptions[],
     siteCodeList?: TipQaDropDownSelectOptions[],
 }
@@ -57,7 +57,7 @@ export class CmIdentificationComponent extends ChangemanagementCommonController 
     sortableOptionsPartView: TipUiSortableOptions;
     sortableOptionsStandardView: TipUiSortableOptions;
     sortableOptionsReferenceDocView: TipUiSortableOptions;
-    cmRecord: CmIdentificationApqRecord;
+    cmRecord: CmIdentificationCmRecord;
     receiving: boolean;
     updating: boolean;
     poNumberFindForm = new LazyLoadedChildHelper<PoNumberFindFormComponent>();
@@ -916,7 +916,7 @@ export class CmIdentificationComponent extends ChangemanagementCommonController 
             this.cmRecord.cmSupplier = supplierRowData.supplierNumber;
             this.cmRecord.siteCode = supplierRowData.siteCode;
             this.updateSiteCode(false);
-            this.focusId = "apqSupplier";
+            this.focusId = "cmSupplier";
             this.doFocus();
             this.dataModified();
         }
