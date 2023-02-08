@@ -196,14 +196,6 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
         this.tipSharedService.rootScope.$on('LANGUAGE_READY', () => {
             this.vari = this.tipSharedService.dataService.returnLanguage();
         });
-        // TODO: on Cleanup
-        // $scope.$on('$stateChangeStart', function (event, toState, toParams, fromState, fromParams) {
-        //     if (self.domain.isChUpdating) {
-        //         event.preventDefault();
-        //         self.warningMessage = self.vari[0].SAVE_DATA_WARNING;
-        //         this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-        //     }
-        // });
 
         this.subscribeToEventQueueService(this.domain, "CREATE_LINKED_CA", () => {
             //Called from UI config tab of CH Type Setup
@@ -851,6 +843,7 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
         return this.loadMemoTextForLetter().then( () => {
             $log.info("assignViewDataSources chLineItem: ", this.chLineItem);
             this.assignViewDataSources( this.generalView, this.standardView, this.CHDrawerView );
+            // TODO: Chinmoy update datasource.
             return Promise.resolve([]);
         });
     }
@@ -924,7 +917,7 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
     setScreenViewOnly () {
         this.setIsStatusViewOnly( true );
         this.clsAttachSettings.isViewOnly = true;
-        // TODO: appropriate syntax
+        // TODO Chinmoy: Ensure if necessary and if yes, find Appropriate Syntax
         // $('#clsCommentsText').attr('contenteditable', false);
         let combinedArrayOfAllSection = [ this.generalView, this.standardView, this.CHDrawerView ];
         uiLayoutUtils.setScreenViewOnly( combinedArrayOfAllSection );
@@ -1041,7 +1034,7 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
                 } else {
                     this.setScreenViewOnly();
                 }
-                // TODO: Find Appropriate Syntax
+                // TODO Chinmoy: Ensure if necessary and if yes, find Appropriate Syntax
                 // $('#clsCommentsText').attr('contenteditable', !this.lookUpUIElementById["clsCommentsText"].isReadOnly);
                 this.drawAsterisks();
                 this.domain.allAttachmentBarSettings = this.getAllAttachmentBarSettings();

@@ -12,7 +12,6 @@ import { TipQaUiModule } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.modu
 import { TipUiSortableModule } from "../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.module";
 import { ChClosureComponent } from "./chClosure.component";
 import { chClosureState } from "./chClosure.state";
-import { StandardTextFindFormModule } from "../../common/findFormAngular/standardTextFindForm/standardTextFindForm.module";
 
 @NgModule({
     imports: [
@@ -26,7 +25,6 @@ import { StandardTextFindFormModule } from "../../common/findFormAngular/standar
         DataSegmentFindFormModule,
         TipZoomMemoFormModule,
         TipAttributeDirectivesModule,
-        StandardTextFindFormModule,
         UIRouterModule.forChild({
           states: [
             chClosureState

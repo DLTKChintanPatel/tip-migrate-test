@@ -136,7 +136,3 @@
 
 <!-- Data segment find form -->
 <tip-data-segment-find-form [lang]="vari[0]" *ngIf="dataSegmentFindFormComponent.componentLoaded" (onOkClicked)="dataSegmentFindFormGridClickOK($event)"></tip-data-segment-find-form>
-
-<tip-standard-text-find-form [lang]="vari[0]" [businessUnit]="userData.businessUnit" [module]="domain.standartTextAppliesToModule"
-    *ngIf="domain.standardTextFindFormComponent.componentLoaded" (onOkClicked)="domain.standardTextFindFormClickOk($event)">
-</tip-standard-text-find-form>
