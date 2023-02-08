@@ -1715,6 +1715,7 @@ import { ChTypeToProcessReportTypeListRequestDTO } from './dto/chTypeToProcessRe
 import { ChTypeToProcessReportTypeListResponseDTO } from './dto/chTypeToProcessReportTypeListResponseDTO.model';
 import { ChTypeToProcessReportTypeSaveUpdateRequestDTO } from './dto/chTypeToProcessReportTypeSaveUpdateRequestDTO.model';
 import { ChTypeToProcessReportTypeSaveUpdateResponseDTO } from './dto/chTypeToProcessReportTypeSaveUpdateResponseDTO.model';
+import { ChClosureListDTO } from './dto/chClosureListDTO.model';
 
 
 const HTTP = new WeakMap();
@@ -7270,6 +7271,10 @@ getExportLicenseAuditTrailData(params: ExportLicenseGetRequestDTO) {
 
     saveCaCoForCh(params: ChCcaListDTO) {
         return this.doPut<ChCcaListDTO>('ch/saveChCca', params);
+    }
+
+    saveChClosure(params: ChClosureListDTO) {
+        return this.doPut<ChClosureListDTO>('ch/saveChClosure', params);
     }
 
 

@@ -34,7 +34,14 @@ export type ChDomaintEvents = "CH_RECORD_CHANGED"
     | "CH_MODIFY_KEY_DATA_UPDATED"
     | "SET_WARNING_MESS"
     | "STANDARD_TEXT_FIND_FORM_RETURNED"
-    | "LOGIN_ID_FIND_FORM_RETURNED";
+    | "LOGIN_ID_FIND_FORM_RETURNED"
+    | "CANCEL_CH_TYPE_CHANGES"
+    | "CH_TYPE_RECORD_CHANGED_CHILD"
+    | "CH_SHOW_HISTORY_CHANGED"
+    | "RECORD_CHANGED"
+    | "SAVE_CONFIGURATION"
+    | "LANGUAGE_READY"
+    | "UI_CONFIG_LANGUAGE_CHANGED";
 
 
 export type FindFormEventPayload = {
@@ -183,6 +190,7 @@ export class ComplaintHandlingDomain extends EventQueueService<ChDomaintEvents, 
         this.isStateFromChUIConfig = false;
         this.standartTextAppliesToModule = "";
         this.reassignFindFormSettings = {};
+        this.allAttachmentBarComponents = [];
         this.clearRecordSpecificDomainData();
         this.clearFindFormObject();
     }

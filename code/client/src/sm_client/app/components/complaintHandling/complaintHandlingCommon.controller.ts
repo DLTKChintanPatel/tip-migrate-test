@@ -913,6 +913,7 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
                             this.assignCustomDataToElement(data.customElementsData);
                         }
                     }
+                    Promise.resolve([]);
             });
         }
     }
