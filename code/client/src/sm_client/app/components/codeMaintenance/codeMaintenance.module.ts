@@ -123,6 +123,7 @@ import { PopupCodeSetupModule } from "./popupCodeSetup/popupCodeSetup.module";
 import { SampleMethodToSampleSizeModule } from "./sampleMethodToSampleSize/sampleMethodToSampleSize.module";
 import { ProgramToNotificationRelationModule } from "./programToNotificationRelation/programToNotificationRelation.module";
 import { AssetRepairModule } from './assetRepair/assetRepair.module';
+import { AngularPartGroupModule } from "./angularPartGroup/angularPartGroup.module";
 
 
 
@@ -250,7 +251,8 @@ import { AssetRepairModule } from './assetRepair/assetRepair.module';
     PopupCodeSetupModule,
     SampleMethodToSampleSizeModule,
     ProgramToNotificationRelationModule,
-    AssetRepairModule
+    AssetRepairModule,
+    AngularPartGroupModule
   ],
   entryComponents: []
 })

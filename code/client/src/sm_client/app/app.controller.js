@@ -5692,6 +5692,13 @@ class AppController extends ComponentController {
                                         "accessType": this.userData && this.userData.menuAccessMap.MDfrmPartGroup953 ? this.userData.menuAccessMap.MDfrmPartGroup953.accessType : "N"
                                     },
                                     {
+                                        "name":       lang.PART_GROUP,
+                                        "url":        "app.codemaintenance.angularpartgroup.angularpartgroupquery",
+                                        "isVisible":  this.userCanViewPage('MDfrmPartGroup953'),
+                                        "parentName": "app.codemaintenance.angularpartgroup",
+                                        "accessType": this.userData && this.userData.menuAccessMap.MDfrmPartGroup953 ? this.userData.menuAccessMap.MDfrmPartGroup953.accessType : "N"
+                                    },
+                                    {
                                         "isVisible":  this.userCanViewPage('MDfrmPlanningApprovalType953'),
                                         "name":       lang.PLANNING_APPROVAL_TYPE,
                                         "url":        "app.planningapprovaltype.planningapprovaltypequery",
