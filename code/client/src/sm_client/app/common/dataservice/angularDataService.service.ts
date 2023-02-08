@@ -1508,6 +1508,19 @@ import { AuditTypesRequestDTO } from './dto/auditTypesRequestDTO.model';
 import { AmTypeToCaTypeListResponseDTO } from './dto/amTypeToCaTypeListResponseDTO.model';
 import { UpdateAmTypeToCaTypeRequestDTO } from './dto/updateAmTypeToCaTypeRequestDTO.model';
 import { AmTypeToCaTypeListRequestDTO } from './dto/amTypeToCaTypeListRequestDTO.model';
+import { AmApprovalRequestDTO } from './dto/amApprovalRequestDTO.model';
+import { AmApprovalResponseDTO } from './dto/amApprovalResponseDTO.model';
+import { AuditResultAddRequestDTO } from './dto/auditResultAddRequestDTO.model';
+import { CaTypesForAmRequestDTO } from './dto/caTypesForAmRequestDTO.model';
+import { CreateLinkedCAFromAMRequestDTO } from './dto/createLinkedCAFromAMRequestDTO.model';
+import { CriteriaDetailsResponseDTO } from './dto/criteriaDetailsResponseDTO.model';
+import { DeleteBlankResultRequestDTO } from './dto/deleteBlankResultRequestDTO.model';
+import { ReassignAuditRequestDTO } from './dto/reassignAuditRequestDTO.model';
+import { SavedCriteriaListRequestDTO } from './dto/savedCriteriaListRequestDTO.model';
+import { UpdateBlankResultRequestDTO } from './dto/updateBlankResultRequestDTO.model';
+import { UpdateCriteriaRequestDTO } from './dto/updateCriteriaRequestDTO.model';
+import { ReassignAuditResponseDTO } from './dto/reassignAuditResponseDTO.model';
+import { SavedCriteriaListResponseDTO } from './dto/savedCriteriaListResponseDTO.model';
 
 
 const HTTP = new WeakMap();
@@ -6357,5 +6370,57 @@ getExportLicenseAuditTrailData(params: ExportLicenseGetRequestDTO) {
 
     updateAmTypeToCaType(params: UpdateAmTypeToCaTypeRequestDTO) {
         return this.doPut<AmTypeToCaTypeListResponseDTO>('audit/updateAmTypeToCaType', params);
+    }
+
+    setAuditApproval(params: AmApprovalRequestDTO) {
+        return this.doPut<AmApprovalResponseDTO>('audit/setApproval', params);
+    }
+
+    getAuditCriteria(params: SavedCriteriaListRequestDTO) {
+        return this.doPut<SavedCriteriaListResponseDTO>('audit/getAuditResult', params);
+    }
+
+    addAuditResult(params: AuditResultAddRequestDTO) {
+        return this.doPut<CriteriaDetailsResponseDTO>('audit/addAuditResult', params);
+    }
+
+    updateBlankResult(params: UpdateBlankResultRequestDTO) {
+        return this.doPut<AuditSaveResponseDTO>('audit/updateBlankResult', params);
+    }
+
+    deleteBlankResult(params: DeleteBlankResultRequestDTO) {
+        return this.doPut<SuccessDTO>('audit/deleteBlankResult', params);
+    }
+
+    getAmMemoText(params: MemoRequestDTO) {
+        return this.doPut<MemoResponseDTO>('audit/memotext', params);
+    }
+
+    saveAuditCriteriaRow(params: UpdateCriteriaRequestDTO, hideLoadPanel: any) {
+        return this.doPut<AuditSaveResponseDTO>('audit/updateCriteria', params, hideLoadPanel);
+    }
+
+    saveAuditRecord(params: SaveAuditRequestDTO, cleanup: boolean) {
+        if (cleanup) {
+            return this.doSyncPut<AuditSaveResponseDTO>('audit/cleanup', params);
+        } else {
+            return this.doPut<AuditSaveResponseDTO>('audit/save', params);
+        }
+    }
+
+    reassignAudit(params: ReassignAuditRequestDTO) {
+        return this.doPut<ReassignAuditResponseDTO>('audit/reassign', params);
+    }
+
+    createLinkedCA(params: CreateLinkedCAFromAMRequestDTO) {
+        return this.doPut<CorrectiveActionResponseDTO>('ca/createLinkedCA', params);
+    }
+
+    getCaTypesListForCaGeneration(params: CaTypesForAmRequestDTO) {
+        return this.doPut<CaTypesResponseDTO>('ca/getCATypesToGenerateCAFromAM', params);
+    }
+
+    getMemoHistText(params: MemoRequestDTO) {
+        return this.doPut<MemoResponseDTO>('getMemoHist', params);
     }
 }
