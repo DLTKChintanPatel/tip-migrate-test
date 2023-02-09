@@ -1674,6 +1674,13 @@ import {SupplierPerformanceRequestDTO} from "./dto/supplierPerformanceRequestDTO
 import {SupplierPerformanceResponseDTO} from "./dto/supplierPerformanceResponseDTO.model";
 import { RISetupVersionRequestDTO } from './dto/rISetupVersionRequestDTO.model';
 import { RISetupRequestDTO } from './dto/rISetupRequestDTO.model';
+import { CharManagementSaveRequestDTO } from './dto/charManagementSaveRequestDTO.model';
+import { CharManagementActivePartNumRelListRequestDTO } from './dto/charManagementActivePartNumRelListRequestDTO.model';
+import { CharManagementActivePartNumRelListResponseDTO } from './dto/charManagementActivePartNumRelListResponseDTO.model';
+import { CharManagementBubblesDTO } from './dto/charManagementBubblesDTO.model';
+import { CharManagementAllBubblesRequestDTO } from './dto/charManagementAllBubblesRequestDTO.model';
+import { CharManagementQueryResponseDTO } from './dto/charManagementQueryResponseDTO.model';
+import { CharManagementQueryRequestDTO } from './dto/charManagementQueryRequestDTO.model';
 
 
 
@@ -7068,6 +7075,22 @@ getExportLicenseAuditTrailData(params: ExportLicenseGetRequestDTO) {
 
     saveRiSetup(params: RISetupRequestDTO) {
         return this.doPut<RiSetupResponseDTO>("ri/saveRiSetup", params);
+    }
+
+    saveOrUpdateCharManagement(params: CharManagementSaveRequestDTO) {
+        return this.doPut<CharManagementSaveRequestDTO>("saveUpdateCharManagement", params);
+    }
+
+    getCharManagementActivePartNumRelList(params: CharManagementActivePartNumRelListRequestDTO) {
+        return this.doPut<CharManagementActivePartNumRelListResponseDTO>("getCharManagementActivePartNumRelList", params);
+    }
+
+    getCharManagementAllBubbles(params: CharManagementAllBubblesRequestDTO) {
+        return this.doPut<CharManagementBubblesDTO>("getCharManagementAllBubbles", params);
+    }
+
+    queryCharManagement(params: CharManagementQueryRequestDTO) {
+        return this.doPut<CharManagementQueryResponseDTO>("queryCharManagement", params);
     }
 
 }

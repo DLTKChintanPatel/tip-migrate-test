@@ -1,0 +1,132 @@
+// LINT_TAG 1B6D4FABD525FDD847D2564C228297CB21D298A2B0D16345F977231F75F1989A
+'use strict';
+import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import {UIRouter} from '@uirouter/angular';
+import {CharManagementService} from './charManagement.service';
+import {CharManagementDomain} from './charManagement.domain';
+import { CustomerFindFormComponent } from '../common/findFormAngular/customerFindForm/customerFindForm.component';
+import { ManufacturerFindFormComponent } from '../common/findFormAngular/manufacturerFindForm/manufacturerFindForm.component';
+import { OperationFindFormComponent } from '../common/findFormAngular/operationFindForm/operationFindForm.component';
+import { PartNumberFindFormComponent } from '../common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
+import { PoNumberFindFormComponent } from '../common/findFormAngular/poNumberFindForm/poNumberFindForm.component';
+import { ProcessFindFormComponent } from '../common/findFormAngular/processFindForm/processFindForm.component';
+import { SupplierFindFormComponent } from '../common/findFormAngular/supplierFindForm/supplierFindForm.component';
+import DataService from '../../common/dataservice/dataService';
+import { GenericCodeMaintenanceHeaderButtonRowComponent } from '../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
+import { MESSAGE_DIALOG_BOX } from '../common/enums-angular';
+import MessageDialogBoxService from '../messageDialogBox/messageDialogBox.service';
+import { CharManagementCommonController } from './charManagementCommon.controller';
+
+@Component({
+	selector: 'char-management',
+    templateUrl: './charManagement.html'
+  })
+export class CharManagement extends CharManagementCommonController implements OnInit, OnDestroy{
+
+    charManagementService: CharManagementService;
+    dataService: DataService;
+    vari: any[];
+    domain: CharManagementDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    uiRouter: UIRouter;
+	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
+    fromModule: string;
+   
+    @ViewChild(OperationFindFormComponent) set operationFindFormInit(element: OperationFindFormComponent) {
+        this.domain.operationFindForm.componentSetter(element);
+    }
+
+    @ViewChild(ProcessFindFormComponent) set processFindFormInit(element: ProcessFindFormComponent) {
+        this.domain.processFindForm.componentSetter(element);
+    }
+        
+    @ViewChild(CustomerFindFormComponent) set customerFindFormInit(element: CustomerFindFormComponent) {
+        this.domain.customerFindForm.componentSetter(element);
+    }
+
+    @ViewChild(PartNumberFindFormComponent) set partNumberFindFormInit(element: PartNumberFindFormComponent) {
+        this.domain.partNumberFindForm.componentSetter(element);
+    }
+
+    @ViewChild(PoNumberFindFormComponent) set poNumberFindFormInit(element: PoNumberFindFormComponent) {
+        this.domain.poNumberFindForm.componentSetter(element);
+    }
+
+    @ViewChild(SupplierFindFormComponent) set supplierFindFormInit(element: SupplierFindFormComponent) {
+        this.domain.supplierFindForm.componentSetter(element);
+    }
+        
+    @ViewChild(ManufacturerFindFormComponent) set manufacturerFindFormInit(element: ManufacturerFindFormComponent) {
+        this.domain.manufacturerFindForm.componentSetter(element);
+    }
+
+    constructor(charManagementService: CharManagementService,
+        charManagementDomain: CharManagementDomain, tipSharedService: TipSharedService) {
+        super("charManagement", tipSharedService.dataService, tipSharedService.uiRouter, charManagementDomain, tipSharedService);
+
+        this.domain = charManagementDomain;
+        this.dataService = tipSharedService.dataService;
+        this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
+        this.userData = this.dataService.getUser().getUserData();
+        this.charManagementService = charManagementService;
+        this.vari = this.dataService.returnLanguage();
+        this.uiRouter = tipSharedService.uiRouter;
+    }
+
+    ngOnInit(): void {
+        super.onInit();
+        this.domain.onBusinessUnitUpdated(this.userData);
+        this.domain.loadCounter = 0;
+        this.activate();
+
+        if (!this.domain.tesseractWorker) {
+            //this.createTesseractWorker();
+        }
+    }
+
+    ngOnDestroy(): void {
+        super.onDestroy();
+    }
+
+    reactivateSelectedRecord() {
+        let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
+        warningMessage = warningMessage.replace("%1%", this.vari[0].CHAR_MANAGEMENT);
+        this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO)
+            .then(response => {
+                if (response == MESSAGE_DIALOG_BOX.YES) {
+                    this.deleteOrReactivateRecord(true);
+                }
+            });
+    }
+
+    deleteSelectedRecord() {
+        this.deleteOrReactivateRecord(false);
+    }
+            
+
+    activate() {
+        super.activate();
+    }
+
+    // createTesseractWorker() {
+    //     let self = this;
+    //     this.getServerIpAddress().then(data => {
+    //         self.domain.tesseractWorker = Tesseract.createWorker({
+    //             "workerPath": data + '/TipQAWeb/views/scripts/worker.min.js',
+    //             "corePath":   data + '/TipQAWeb/views/scripts/tesseract-core.wasm.js',
+    //             "langPath":   data + '/TipQAWeb/views/scripts',
+    //             "gzip":       false,
+    //             "logger":     m => console.log(m)
+    //         });
+
+    //         (async () => {
+    //             this.showLoadPanel();
+    //             await self.domain.tesseractWorker.load();
+    //             await self.domain.tesseractWorker.loadLanguage('gdt_model_17');
+    //             await self.domain.tesseractWorker.initialize('gdt_model_17');
+    //             this.hideLoadPanel();
+    //         })();
+    //     });
+    // }
+}

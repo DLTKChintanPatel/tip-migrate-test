@@ -1030,6 +1030,10 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
     SUPPLIER_PMR_PO_DELIVERY_EARLY_LATE_GENERIC_NAME = "suppmrPodeliveryEarlyLateGenericName",
     SUPPLIER_PMR_DELIVERY_EARLY_LATE_GENERIC_NAME = "suppmrdeliveryEarlyLateGenericName",
 
+    //IP/RI Charecteristic Management
+    CHAR_MANAGEMENT_LIST_CONTAINER = "charManagementGridContainer",
+    CHAR_MANAGEMENT_LIST_GENERIC_NAME = "charManagementGridGenericName",
+
 }
 
 

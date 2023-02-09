@@ -108,6 +108,7 @@ import { ProcessMonthlyResultsModule } from "./processMonthlyResults/processMont
 import { SpecificCriteriaModule } from "./codeMaintenance/specificCriteria/specificCriteria.module";
 import { ApprovalGroupModule } from "./codeMaintenance/approvalGroup/approvalGroup.module";
 import { RiParametersModule } from "./riAdministration/riParameters/riParameters.module";
+import { CharManagementModule } from "./charManagement/charManagement.module";
 
 
 @NgModule({
@@ -224,6 +225,7 @@ import { RiParametersModule } from "./riAdministration/riParameters/riParameters
     SpecificCriteriaModule,
     DataSegmentExportModule,
     RiParametersModule,
+    CharManagementModule,
   ],
   entryComponents: []
 })
