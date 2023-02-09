@@ -4,30 +4,30 @@ import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService
 import MessageDialogBoxService from "src/sm_client/app/components/messageDialogBox/messageDialogBox.service";
 import DataService from "src/sm_client/app/common/dataservice/dataService";
 import $log from 'hlog';
-import { AngularPartGroupCommonController } from "./angularPartGroupCommon.controller";
-import { AngularPartGroupDomain } from "./angularPartGroup.domain";
-import { AngularPartGroupService } from "./angularPartGroup.service";
+import { PartGroupCommonController } from "./partGroupCommon.controller";
+import { PartGroupDomain } from "./partGroup.domain";
+import { PartGroupService } from "./partGroup.service";
 
 @Component({
-    selector: 'angular-part-group',
-    templateUrl: './angularPartGroup.html',
+    selector: 'part-group',
+    templateUrl: './partGroup.html',
 })
 
-export class AngularPartGroup extends AngularPartGroupCommonController implements OnInit, OnDestroy{
-    angularPartGroupService: AngularPartGroupService;
+export class PartGroup extends PartGroupCommonController implements OnInit, OnDestroy{
+    partGroupService: PartGroupService;
     dataService: DataService;
-    domain: AngularPartGroupDomain;
+    domain: PartGroupDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
     vari: any[];
 
-    constructor(angularPartGroupService: AngularPartGroupService, dataService: DataService, angularPartGroupDomain: AngularPartGroupDomain,
+    constructor(partGroupService: PartGroupService, dataService: DataService, partGroupDomain: PartGroupDomain,
                 messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("angularPartGroup", dataService, uiRouter, angularPartGroupDomain, tipSharedService);
+        super("partGroup", dataService, uiRouter, partGroupDomain, tipSharedService);
         
-        this.angularPartGroupService = angularPartGroupService;
+        this.partGroupService = partGroupService;
         this.dataService = dataService;
-        this.domain = angularPartGroupDomain;
+        this.domain = partGroupDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.uiRouter = uiRouter;
         this.vari = this.dataService.languageObject;

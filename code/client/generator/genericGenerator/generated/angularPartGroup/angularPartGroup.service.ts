@@ -6,7 +6,7 @@ import { AngularDataService } from "src/sm_client/app/common/dataservice/angular
     providedIn: 'root',
 })
 
-export class AngularPartGroupService {
+export class PartGroupService {
     angularDataService: AngularDataService;
     constructor(angularDataService: AngularDataService) {
         this.angularDataService = angularDataService;

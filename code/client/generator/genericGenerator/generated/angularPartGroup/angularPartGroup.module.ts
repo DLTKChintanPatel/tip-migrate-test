@@ -2,8 +2,8 @@ import { NgModule } from "@angular/core";
 import { CommonModule } from "@angular/common";
 import { UIRouterModule } from "@uirouter/angular";
 import { GenericCodeMaintenanceTabsModule } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.module";
-import { angularPartGroupState } from './angularPartGroup.state';
-import { AngularPartGroup } from "./angularPartGroup.component";
+import { partGroupState } from './partGroup.state';
+import { PartGroup } from "./partGroup.component";
 
 
 @NgModule({
@@ -11,12 +11,12 @@ import { AngularPartGroup } from "./angularPartGroup.component";
         CommonModule,
         UIRouterModule.forChild({
             states: [
-                angularPartGroupState
+                partGroupState
             ]
         }),
         GenericCodeMaintenanceTabsModule,
     ],
-    declarations: [ AngularPartGroup ]
+    declarations: [ PartGroup ]
 })
 
-export class AngularPartGroupModule {};
+export class PartGroupModule {};

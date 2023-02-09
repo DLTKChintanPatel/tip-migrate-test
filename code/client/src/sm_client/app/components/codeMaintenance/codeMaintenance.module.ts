@@ -17,7 +17,6 @@ import { ProductGroupModule} from "./productGroup/productGroup.module"
 import { WorkCenterModule } from "./workCenter/workCenter.module";
 import { DefectLocationModule} from "./defectLocation/defectLocation.module";
 import { ProductSubgroupModule } from "./productSubgroup/productSubgroup.module";
-import { PartGroupModule } from "./partGroup/partGroup.module";
 import { PlanningTypeModule } from '../masterData/General/planningType/planningType.module'
 import { EndUsePartModelModule } from "./endUsePartModel/endUsePartModel.module";
 import { RiskAssessmentLevelModule } from "./riskAssessmentLevel/riskAssessmentLevel.module";
@@ -123,7 +122,7 @@ import { PopupCodeSetupModule } from "./popupCodeSetup/popupCodeSetup.module";
 import { SampleMethodToSampleSizeModule } from "./sampleMethodToSampleSize/sampleMethodToSampleSize.module";
 import { ProgramToNotificationRelationModule } from "./programToNotificationRelation/programToNotificationRelation.module";
 import { AssetRepairModule } from './assetRepair/assetRepair.module';
-import { AngularPartGroupModule } from "./angularPartGroup/angularPartGroup.module";
+import { PartGroupModule } from "./partGroup/partGroup.module";
 
 
 
@@ -149,7 +148,6 @@ import { AngularPartGroupModule } from "./angularPartGroup/angularPartGroup.modu
     WorkCenterModule,
     DefectLocationModule,
     ProductSubgroupModule,
-    PartGroupModule,
     PlanningTypeModule,
     EndUsePartModelModule,
     RiskAssessmentLevelModule,
@@ -252,7 +250,7 @@ import { AngularPartGroupModule } from "./angularPartGroup/angularPartGroup.modu
     SampleMethodToSampleSizeModule,
     ProgramToNotificationRelationModule,
     AssetRepairModule,
-    AngularPartGroupModule
+    PartGroupModule
   ],
   entryComponents: []
 })

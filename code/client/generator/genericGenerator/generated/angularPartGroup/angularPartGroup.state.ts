@@ -1,11 +1,11 @@
 import { Ng2StateDeclaration } from "@uirouter/angular";
-import { AngularPartGroup } from "./angularPartGroup.component";
+import { PartGroup } from "./partGroup.component";
 
-export const angularPartGroupState : Ng2StateDeclaration = {
+export const partGroupState : Ng2StateDeclaration = {
     /** Modify @name and @url to state and URL required. Present in controller (parent level) or app.controller.js */
-    name: 'app.angularpartgroup',
-    url: '/angularpartgroup',
-    component: AngularPartGroup,
+    name: 'app.partgroup',
+    url: '/partgroup',
+    component: PartGroup,
     /** remove abstract: true if single page module. */
     abstract: true
 }

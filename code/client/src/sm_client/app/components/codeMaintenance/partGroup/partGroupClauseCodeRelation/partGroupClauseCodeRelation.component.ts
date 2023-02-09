@@ -4,9 +4,9 @@ import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService
 import MessageDialogBoxService from "src/sm_client/app/components/messageDialogBox/messageDialogBox.service";
 import DataService from "src/sm_client/app/common/dataservice/dataService";
 import $log from 'hlog';
-import { AngularPartGroupDomain } from "../angularPartGroup.domain";
-import { AngularPartGroupClauseCodeRelationService } from "./angularPartGroupClauseCodeRelation.service";
-import { AngularPartGroupCommonController } from "../angularPartGroupCommon.controller";
+import { PartGroupDomain } from "../partGroup.domain";
+import { PartGroupClauseCodeRelationService } from "./partGroupClauseCodeRelation.service";
+import { PartGroupCommonController } from "../partGroupCommon.controller";
 import { CleanUpEvents, StateTransitionInfo } from "../../../baseComponent.controller";
 import { MESSAGE_DIALOG_BOX } from "../../../common/enums-angular";
 import { TipAttachmentBarComponent, TipAttachmentSettings } from "../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
@@ -23,14 +23,14 @@ import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from "src/sm_cli
 import { PartGroupClauseCodeRelationDTO } from "src/sm_client/app/common/dataservice/dto/partGroupClauseCodeRelationDTO.model";
 
 @Component({
-    selector: 'angular-part-group-clause-code-relation',
-    templateUrl: './angularPartGroupClauseCodeRelation.html',
+    selector: 'part-group-clause-code-relation',
+    templateUrl: './partGroupClauseCodeRelation.html',
 })
 
-export class AngularPartGroupClauseCodeRelation extends AngularPartGroupCommonController implements OnInit, OnDestroy, AfterViewInit{
-    angularPartGroupClauseCodeRelationService: AngularPartGroupClauseCodeRelationService;
+export class PartGroupClauseCodeRelation extends PartGroupCommonController implements OnInit, OnDestroy, AfterViewInit{
+    partGroupClauseCodeRelationService: PartGroupClauseCodeRelationService;
     dataService: DataService;
-    domain: AngularPartGroupDomain;
+    domain: PartGroupDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
     vari: any[];
@@ -58,12 +58,12 @@ export class AngularPartGroupClauseCodeRelation extends AngularPartGroupCommonCo
     @ViewChild("clauseCodeToolbar") clauseCodeToolbar: TipAttachmentBarComponent;
     @ViewChild("clauseCodeNotesContainer") clauseCodeNotesContainer: DxHtmlEditorComponent;
 
-    constructor(angularPartGroupClauseCodeRelationService: AngularPartGroupClauseCodeRelationService, dataService: DataService, angularPartGroupDomain: AngularPartGroupDomain,
+    constructor(partGroupClauseCodeRelationService: PartGroupClauseCodeRelationService, dataService: DataService, partGroupDomain: PartGroupDomain,
                 messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("angularPartGroupClauseCodeRelation", dataService, uiRouter, angularPartGroupDomain, tipSharedService);
-        this.angularPartGroupClauseCodeRelationService = angularPartGroupClauseCodeRelationService;
+        super("partGroupClauseCodeRelation", dataService, uiRouter, partGroupDomain, tipSharedService);
+        this.partGroupClauseCodeRelationService = partGroupClauseCodeRelationService;
         this.dataService = dataService;
-        this.domain = angularPartGroupDomain;
+        this.domain = partGroupDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.uiRouter = uiRouter;
         this.vari = this.dataService.languageObject;
@@ -152,7 +152,7 @@ export class AngularPartGroupClauseCodeRelation extends AngularPartGroupCommonCo
             "masterBusinessUnit": userData.masterBusinessUnit,
             "rStatus":            'A'
         };
-        this.angularPartGroupClauseCodeRelationService.getPurchasingDetailClauseList(params).subscribe(data => {
+        this.partGroupClauseCodeRelationService.getPurchasingDetailClauseList(params).subscribe(data => {
             let message = data.length > 0 ?  data[0].message : ""; //$$ make sure
             if (message) {
                 if (message.indexOf("exception") >= 0) {
@@ -336,7 +336,7 @@ export class AngularPartGroupClauseCodeRelation extends AngularPartGroupCommonCo
                 "partGroup":    this.domain.currentSelectedRecord.partGroup,
                 "businessUnit": this.domain.currentSelectedRecord.businessUnit,
             };
-            this.angularPartGroupClauseCodeRelationService.listPartGroupClauseCodeRelations( params ).subscribe( data =>{
+            this.partGroupClauseCodeRelationService.listPartGroupClauseCodeRelations( params ).subscribe( data =>{
                 if ( data.message ) {
                     this.warningMessage = data.message;
                     this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
@@ -376,7 +376,7 @@ export class AngularPartGroupClauseCodeRelation extends AngularPartGroupCommonCo
                 let params: ClauseCodeListRequestDTO = {
                     "businessUnit": this.userData.businessUnit
                 };
-                this.angularPartGroupClauseCodeRelationService.listClauseCodes(params).subscribe(data => {
+                this.partGroupClauseCodeRelationService.listClauseCodes(params).subscribe(data => {
                     if (data.message) {
                         this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                         this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK)
@@ -433,7 +433,7 @@ export class AngularPartGroupClauseCodeRelation extends AngularPartGroupCommonCo
                 "businessUnit":     this.userData.businessUnit,
                 "origBusinessUnit": origBusinessUnit
             };
-            this.angularPartGroupClauseCodeRelationService.saveUpdatePartGroupClauseCodeRelation(params).subscribe(data => {
+            this.partGroupClauseCodeRelationService.saveUpdatePartGroupClauseCodeRelation(params).subscribe(data => {
                 if (data.message) {
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
@@ -475,7 +475,7 @@ export class AngularPartGroupClauseCodeRelation extends AngularPartGroupCommonCo
                 "clauseCode":   record.clauseCode,
                 "businessUnit": record.businessUnit
             };
-            this.angularPartGroupClauseCodeRelationService.saveUpdatePartGroupClauseCodeRelation(params).subscribe(data => {
+            this.partGroupClauseCodeRelationService.saveUpdatePartGroupClauseCodeRelation(params).subscribe(data => {
                 if (data.message) {
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);

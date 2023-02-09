@@ -3,14 +3,14 @@ import DataService from "src/sm_client/app/common/dataservice/dataService";
 import { UIRouter } from "@uirouter/core";
 import BaseComponentController from "src/sm_client/app/components/baseComponent.controller";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import { AngularPartGroupDomain } from "./angularPartGroup.domain";
+import { PartGroupDomain } from "./partGroup.domain";
 import { TabInfo } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types";
 
-export class AngularPartGroupCommonController extends BaseComponentController {
-    domain: AngularPartGroupDomain;
-    constructor(name: string, dataService: DataService, uiRouter: UIRouter, angularPartGroupDomain: AngularPartGroupDomain, tipSharedService: TipSharedService) {
-        super(name, dataService, uiRouter, angularPartGroupDomain, tipSharedService);
-        this.domain = angularPartGroupDomain;
+export class PartGroupCommonController extends BaseComponentController {
+    domain: PartGroupDomain;
+    constructor(name: string, dataService: DataService, uiRouter: UIRouter, partGroupDomain: PartGroupDomain, tipSharedService: TipSharedService) {
+        super(name, dataService, uiRouter, partGroupDomain, tipSharedService);
+        this.domain = partGroupDomain;
     }
 
     navToTab(tabName: string) {

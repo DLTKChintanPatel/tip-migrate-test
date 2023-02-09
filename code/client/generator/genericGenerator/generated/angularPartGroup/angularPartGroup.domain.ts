@@ -3,7 +3,7 @@ import { EventQueueService } from "src/sm_client/app/appEvent/event.queue.servic
 import { TabInfo } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types";
 import { CustomTabInfoListSettings, GenericCodeMaintenanceUtils } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils";
 
-export type AngularPartGroupDomainEventTypes = "";
+export type PartGroupDomainEventTypes = "";
 
 const AP = new WeakMap();
 
@@ -11,7 +11,7 @@ const AP = new WeakMap();
     providedIn: 'root',
 })
 
-export class AngularPartGroupDomain extends EventQueueService<AngularPartGroupDomainEventTypes, any> implements DomainInterface{
+export class PartGroupDomain extends EventQueueService<PartGroupDomainEventTypes, any> implements DomainInterface{
     businessUnit: string;
     customTabSettings: CustomTabInfoListSettings;
     tabInfoList: TabInfo[];
@@ -23,7 +23,7 @@ export class AngularPartGroupDomain extends EventQueueService<AngularPartGroupDo
         this.clear();
         this.customTabSettings = this.getTabSettings();
         /** First argument in getCustomTabInfoList is the state name from *.state file */
-        this.tabInfoList = GenericCodeMaintenanceUtils.getCustomTabInfoList('app.codemaintenance.angularpartgroup', this.customTabSettings);
+        this.tabInfoList = GenericCodeMaintenanceUtils.getCustomTabInfoList('app.codemaintenance.partgroup', this.customTabSettings);
     }
 
     getTabSettings() {

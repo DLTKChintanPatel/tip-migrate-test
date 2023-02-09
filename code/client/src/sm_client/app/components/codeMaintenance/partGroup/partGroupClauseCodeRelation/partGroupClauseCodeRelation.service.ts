@@ -10,7 +10,7 @@ import { PartGroupClauseCodeRelationUpdateRequestDTO } from 'src/sm_client/app/c
     providedIn: 'root',
 })
 
-export class AngularPartGroupClauseCodeRelationService {
+export class PartGroupClauseCodeRelationService {
     angularDataService: AngularDataService;
     constructor(angularDataService: AngularDataService) {
         this.angularDataService = angularDataService;

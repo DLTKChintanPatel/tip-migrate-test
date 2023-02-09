@@ -5,39 +5,39 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import DataService from '../../../common/dataservice/dataService';
 
 import {UIRouter} from '@uirouter/angular';
-import {AngularPartGroupService} from './angularPartGroup.service';
-import {AngularPartGroupDomain} from './angularPartGroup.domain';
+import {PartGroupService} from './partGroup.service';
+import {PartGroupDomain} from './partGroup.domain';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import BaseComponentController from '../../baseComponent.controller';
 import { GenericCodeMaintenanceHeaderButtonRowComponent } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
 import { CODE_MAINTENANCE_TABS, DOMAIN_EVENT_TYPES, MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
-import { AngularPartGroupCommonController } from './angularPartGroupCommon.controller';
+import { PartGroupCommonController } from './partGroupCommon.controller';
 import $log from 'hlog';
 import { PartGroupUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/partGroupUpdateRequestDTO.model';
 import lodash from 'lodash';
 
 @Component({
-	selector: 'angular-part-group',
-    templateUrl: './angularPartGroup.html'
+	selector: 'part-group',
+    templateUrl: './partGroup.html'
   })
-export class AngularPartGroup extends AngularPartGroupCommonController implements OnInit, OnDestroy{
-    angularPartGroupService: AngularPartGroupService;
+export class PartGroup extends PartGroupCommonController implements OnInit, OnDestroy{
+    partGroupService: PartGroupService;
     dataService: DataService;
     vari: any[];
-    domain: AngularPartGroupDomain;
+    domain: PartGroupDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
-    constructor(angularPartGroupService: AngularPartGroupService,
-        angularPartGroupDomain: AngularPartGroupDomain, tipSharedService: TipSharedService) {
-        super("angularPartGroup", tipSharedService.dataService, tipSharedService.uiRouter, angularPartGroupDomain, tipSharedService);
+    constructor(partGroupService: PartGroupService,
+        partGroupDomain: PartGroupDomain, tipSharedService: TipSharedService) {
+        super("partGroup", tipSharedService.dataService, tipSharedService.uiRouter, partGroupDomain, tipSharedService);
 
-        this.domain = angularPartGroupDomain;
+        this.domain = partGroupDomain;
         this.dataService = tipSharedService.dataService;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.userData = this.dataService.getUser().getUserData();
-        this.angularPartGroupService = angularPartGroupService;
+        this.partGroupService = partGroupService;
         this.vari = this.dataService.returnLanguage();
         this.uiRouter = tipSharedService.uiRouter;
 
@@ -132,9 +132,9 @@ export class AngularPartGroup extends AngularPartGroupCommonController implement
             "businessUnit":    this.userData.businessUnit,
             "reactivating":    isReactivating
         };
-        params.partGroupRecord.RStatus = isReactivating ? "I" : "A";
+        params.partGroupRecord.RStatus = isReactivating ? "A" : "I";
 
-        this.angularPartGroupService.saveUpdatePartGroup( params )
+        this.partGroupService.saveUpdatePartGroup( params )
             .subscribe( data => {
                 $log.info( 'saveUpdatePartGroup: ', data );
                 if ( data.message ) {
