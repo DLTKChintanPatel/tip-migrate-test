@@ -13,7 +13,7 @@ import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
 import { generateRecordLockInfoMessage } from "src/sm_client/app/utils/recordLockUtils";
 import { InfoDrilldownRequestDTO } from "src/sm_client/app/common/dataservice/dto/infoDrilldownRequestDTO.model";
 import { SupplierDefaultContactRequestDTO } from "src/sm_client/app/common/dataservice/dto/supplierDefaultContactRequestDTO.model";
-import { copyProperties, isNullOrEmpty } from "src/sm_client/app/utils/objectUtils";
+import { isNullOrEmpty } from "src/sm_client/app/utils/objectUtils";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
 import { DataSegmentFindFormComponent, DataSegmentFindFormEvent } from "../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component";
 import { TipQaUiElement, TipQaUiElementId } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
@@ -39,6 +39,7 @@ import { GApprGroupsToLoginRel } from 'src/sm_client/app/common/dataservice/doma
 import { showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
 import { TipGridColumn, TipGridConfig } from '../../tipBasicComponents/grid/grid.types';
+import { CustomElementDTO } from 'src/sm_client/app/common/dataservice/dto/customElementDTO.model';
 
 export type AttachmentUploadDTO = {
     "file"?: File,
@@ -58,6 +59,7 @@ export type AttachmentUploadDTO = {
 export interface ExtendedDmData extends DmRecordGetResponseDTO {
     attachedDocuments?: AttachmentUploadDTO[];
 }
+
 
 export type DocumentStoredAsType = "P" | "S";
 
@@ -258,8 +260,7 @@ export class DmProcessCommonController extends BaseComponentController {
                     this.showWarningMessage("DUPLICATE_DATA_SEGMENT_IN_TAB");
                 } else {
                     let newElementToAdd: TipQaUiElement = {};
-                    copyProperties(selectedElements[i], newElementToAdd);
-                    this.prepareElementToDisplay(newElementToAdd);
+                    newElementToAdd = this.prepareElementToDisplay(selectedElements[i]);
                     if (this.adminDrawerView) {
                         this.adminDrawerView.push(newElementToAdd);
                     }
@@ -296,8 +297,7 @@ export class DmProcessCommonController extends BaseComponentController {
                         for (let i = 0; i < data.elements.length; i++) {
                             data.elements[i].isCustomElement = true;
                             let newElementToAdd: TipQaUiElement = {};
-                            copyProperties(data.elements[i], newElementToAdd);
-                            this.prepareElementToDisplay(newElementToAdd);
+                            newElementToAdd = this.prepareElementToDisplay(data.elements[i]);
                             if (this.adminDrawerView) {
                                 this.adminDrawerView.push(newElementToAdd);
                             }
@@ -324,7 +324,8 @@ export class DmProcessCommonController extends BaseComponentController {
     }
 
     /**Call this function for each custom element */
-    prepareElementToDisplay(elementToView: TipQaUiElement) {
+    prepareElementToDisplay(element: CustomElementDTO): TipQaUiElement {
+        let elementToView: TipQaUiElement = element as unknown as TipQaUiElement;
         elementToView.id = elementToView.elementId;
         elementToView.isRequired = elementToView.isRequired === "T" ? true : false;
         elementToView.mruCapable = elementToView.mruCapable === "T" ? true : false;
@@ -367,7 +368,7 @@ export class DmProcessCommonController extends BaseComponentController {
                 }
             }
         }
-        elementToView.dataSourceName = 'customElementData';
+        elementToView.dataSource = this.customElementData;
         elementToView.ngChangeEvent = this.dataUpdated.bind(this);
         elementToView.zoomMemoEvent = this.domain.openZoomMemoForm;
         elementToView.bindValue = elementToView.elementId;
@@ -386,6 +387,7 @@ export class DmProcessCommonController extends BaseComponentController {
             elementToView.attachmentSettings = this.getAttachmentSettings();
             elementToView.attachmentSaveEvent = this.dataUpdated.bind(this);
         }
+        return elementToView;
     }
 
     dataUpdated(): void {

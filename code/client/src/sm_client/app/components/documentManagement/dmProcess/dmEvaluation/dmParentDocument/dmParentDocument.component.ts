@@ -150,7 +150,7 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
     sortableOptionsClassificationView: TipUiSortableOptions;
     sortableOptionsLinkView: TipUiSortableOptions;
     sortableOptionsNonconformView: TipUiSortableOptions;
-    sortableOptionsconfManagementView: TipUiSortableOptions;
+    sortableOptionsConfManagementView: TipUiSortableOptions;
 
     stateName: string;
     keywordDmGridContainer: string = "keywordDmGridContainer";
@@ -260,21 +260,19 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
             this.goToApprovals = this.stateParams.goToApprovals;
         }
 
-        var displayAdminPane = false;
+        this.isFromUIConfiguration = this.stateName.includes('dmtypeuiconfig');
 
 	}
 
     ngAfterViewInit(): void {
         if (this.stateName.includes('dmtypeuiconfig')) {
             this.domain.dmData = {"dmRecord": {}, "dmType": {}};
-            this.isFromUIConfiguration = true;
             if (this.dmTypeDomain) {
                 copyProperties(this.dmTypeDomain.dmType, this.domain.dmData.dmType);
                 this.loadDmUILayout(this.domain.dmData.dmType.dmTypeCode);
             }
             this.setLanguageFromUiConfiguration();
         } else {
-            this.isFromUIConfiguration = false;
             if (this.domain.dmData && this.domain.dmData.dmRecord) {
                 this.loadDmUILayout(this.domain.dmData.dmRecord.dmTypeCode);
             } else {
@@ -1758,7 +1756,7 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
         this.sortableOptionsClassificationView = this.getSortableOptionsProperties(this.classificationView, this.updateDMType.bind(this));
         this.sortableOptionsLinkView = this.getSortableOptionsProperties(this.linkView, this.updateDMType.bind(this));
         this.sortableOptionsNonconformView = this.getSortableOptionsProperties(this.nonconfomView, this.updateDMType.bind(this));
-        this.sortableOptionsconfManagementView = this.getSortableOptionsProperties(this.confManagementView, this.updateDMType.bind(this));
+        this.sortableOptionsConfManagementView = this.getSortableOptionsProperties(this.confManagementView, this.updateDMType.bind(this));
         //Disable drag and drop when user not webAdmin
         if (!this.userData.isWebAdmin || !this.isFromUIConfiguration || (this.dmTypeDomain && this.dmTypeDomain.screenIsViewOnly)) {
             this.sortableOptionsAdminDrawer = {
@@ -1779,7 +1777,7 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
             this.sortableOptionsNonconformView = {
                 "disabled": true
             };
-            this.sortableOptionsconfManagementView = {
+            this.sortableOptionsConfManagementView = {
                 "disabled": true
             };
         }
@@ -3038,7 +3036,8 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
                 ...this.classificationView,
                 ...this.linkView,
                 ...this.nonconfomView,
-                ...this.confManagementView
+                ...this.confManagementView,
+                ...this.adminDrawerView
             ]
                 .forEach(element => {
                     if (element) {

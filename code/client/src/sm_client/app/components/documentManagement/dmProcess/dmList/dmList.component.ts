@@ -19,7 +19,6 @@ import { TipPivotGridHelper } from '../../../tipBasicComponents/tip-pivot-grid/t
 import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
 import PivotGridDataSource from 'devextreme/ui/pivot_grid/data_source';
 import { CleanUpEvents, StateTransitionInfo } from '../../../baseComponent.controller';
-import { copyProperties } from 'src/sm_client/app/utils/objectUtils';
 
 @Component({
     templateUrl: './dmList.html',

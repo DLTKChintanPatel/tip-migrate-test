@@ -25,6 +25,7 @@ import { DataSegmentFindFormModule } from "src/sm_client/app/components/common/f
 import { TipDownloadFileModule } from "src/sm_client/app/components/tipBasicComponents/tip-download-file/tip-download-file.module";
 import { DxHtmlEditorModule, DxTextBoxModule } from "devextreme-angular";
 import { TipNodeViewModule } from "src/sm_client/app/components/tipBasicComponents/tip-node-view/tip-node-view.module";
+import { TipUiSortableModule } from "src/sm_client/app/components/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.module";
 
 
 @NgModule({
@@ -53,6 +54,7 @@ import { TipNodeViewModule } from "src/sm_client/app/components/tipBasicComponen
     DxHtmlEditorModule,
     DxTextBoxModule,
     TipNodeViewModule,
+    TipUiSortableModule,
     UIRouterModule.forChild({
         states: [
             dmParentDocumentState

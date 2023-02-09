@@ -4,9 +4,9 @@
             <div class="col-md-12">
                 <div class="margin-btn-rows" style="margin-left: 0px;margin-right: 0px">
                     <button class="btn btn-sm btn-primary" type="button" name="button" (click)="checkOutPrepare()"
-                        [disabled]="!allowCheckOut()" >{{vari[0].CHECK_OUT}}</button>
+                        [disabled]="!isFromUIConfiguration || allowCheckOut()" >{{vari[0].CHECK_OUT}}</button>
                     <button class="btn btn-sm btn-primary" type="button" name="button" (click)="checkInPrepare()"
-                        [disabled]="!allowCheckIn()">{{vari[0].CHECK_IN}}</button>
+                        [disabled]="isFromUIConfiguration || !allowCheckIn()">{{vari[0].CHECK_IN}}</button>
                     <button class="btn btn-sm btn-primary" type="button" name="button" (click)="undoCheckOut()"
                         [disabled]="!allowUndoCheckout()">{{vari[0].UNDO_CHECK_OUT}}</button>
                     <span *ngIf="useSecuredFileSystemAccess()" [attr.title]="vari[0].IT_IS_PREFERRED_THAT_ALL_DOCUMENTS_CHECKED_OUT_FOR_THIS_DM_TYPE_USE_THIS_DIRECTORY"><label>{{vari[0].PREFERRED_CHECK_OUT_DIRECTORY}}:</label> {{domain.dmData.dmType.defaultDocPath ? domain.dmData.dmType.defaultDocPath : vari[0].NOT_SPECIFIED}}</span>
@@ -16,11 +16,11 @@
                     <button class="btn btn-sm btn-primary" type="button" name="button" title="{{vari[0].GENERATE_NC}}"
                         [disabled]="!allowNc()" (click)="generateNc()">{{vari[0].GENERATE_NC}}</button>
                     <button class="btn btn-sm btn-primary" type="button" name="button" title="{{vari[0].TASK_PLANNING}}"
-                        [disabled]="!allowTaskPlanning()" (click)="showTaskPlanning()">{{vari[0].TASK_PLANNING}}</button>
+                        [disabled]="isFromUIConfiguration || !allowTaskPlanning()" (click)="showTaskPlanning()">{{vari[0].TASK_PLANNING}}</button>
                     <button class="btn btn-sm btn-primary" type="button" name="button" [hidden]="!isFromUIConfiguration || userData.menuAccessMap.DMfrmDmType651.accessType != 'E' || (domain.dmData && domain.dmData.dmType && (domain.dmData.dmType.businessUnit != userData.businessUnit)) || !userData.isWebAdmin"
                     (click)="addDataSegment()">{{vari[0].ADD_DATA_SEGMENT}}</button>
                     <button class="btn btn-sm btn-primary" type="button" name="button" 
-                        [disabled]="!allowPrintReportHeader() || isFromUIConfiguration" (click)="clickDownload(true)">{{vari[0].PRINT}}</button>
+                        [disabled]="isFromUIConfiguration || !allowPrintReportHeader()" (click)="clickDownload(true)">{{vari[0].PRINT}}</button>
                 </div>
             </div>
         </div>
@@ -182,7 +182,7 @@
         <div class="modal-header">
             <h5 class="modal-title text-center">{{vari[0].DOCUMENT_FILE_STATUS_INFO}}</h5>
         </div>
-        <div class="modal-content">
+        <div class="modal-content" *ngIf="!isFromUIConfiguration">
             <div class="modal-body" style="margin-left: 15px; margin-right: 15px;">
                 <div class="row">{{vari[0].NOTE_DIRECTORY_PATH}}</div>
                 <div class="row">{{vari[0].DO_YOU_WISH_TO_CONTINUE}}</div>
@@ -214,7 +214,7 @@
         <div class="modal-header">
             <h5 class="modal-title text-center">{{vari[0].DOCUMENT_FILE_STATUS_INFO}}</h5>
         </div>
-        <div class="modal-content">
+        <div class="modal-content" *ngIf="!isFromUIConfiguration">
             <div class="modal-body" style="margin-left: 15px; margin-right: 15px;">
                 <div class="row">{{vari[0].CHECK_IN_MESSAGE}}</div>
                 <div class="row">{{vari[0].DO_YOU_WISH_TO_CONTINUE}}</div>
@@ -246,7 +246,7 @@
         <div class="modal-header">
             <h5 class="modal-title text-center">{{vari[0].DOCUMENT_FILE_STATUS_INFO}}</h5>
         </div>
-        <div class="modal-content">
+        <div class="modal-content" *ngIf="!isFromUIConfiguration">
             <div class="modal-body" style="margin-left: 15px; margin-right: 15px;">
                 <div class="row">{{vari[0].CHECK_IN_MESSAGE}}</div>
                 <div class="row">{{vari[0].DO_YOU_WISH_TO_CONTINUE}}</div>
@@ -267,7 +267,7 @@
         <div class="modal-header">
             <h5 class="modal-title text-center">{{vari[0].DOCUMENT_FILE_STATUS_INFO}}</h5>
         </div>
-        <div class="modal-content">
+        <div class="modal-content" *ngIf="!isFromUIConfiguration">
             <div class="modal-body" style="margin-left: 15px; margin-right: 15px;">
                 <div class="row" style="margin-left: 15px; margin-right: 15px;">
                     <div class="row">{{vari[0].CHECK_IN_OUT_REASON}}<span class="red-color">*</span></div>
@@ -317,7 +317,7 @@
             <div class="modal-header">
                 <h5 class="modal-title">{{vari[0].VIEW_DOC_FAMILY}}</h5>
             </div>
-            <div class="modal-body" style="margin-left: 15px; margin-right: 15px;">
+            <div class="modal-body" style="margin-left: 15px; margin-right: 15px;" *ngIf="!isFromUIConfiguration"   >
                 <div class="row">
                     <div class="{{chartWidth}}">
                         <div class="white-bk">
@@ -397,7 +397,7 @@
 <tip-keyword-find-form [lang]="vari[0]" *ngIf="keywordFindForm.componentLoaded" (onOkClicked)="keywordFindFormGridClickOK($event)"></tip-keyword-find-form>
 <tip-factory-find-form [lang]="vari[0]" *ngIf="factoryFindForm.componentLoaded" (onOkClicked)="factoryFindFormGridClickOK($event)"></tip-factory-find-form>
 <tip-fracas-identifier-find-form [lang]="vari[0]" *ngIf="fracasIdentifierFindForm.componentLoaded" (onOkClicked)="fracasIdentifierFindFormGridClickOK($event)"></tip-fracas-identifier-find-form>
-<tip-data-segment-find-form [lang]="vari[0]" *ngIf="dataSegmentFindForm.componentLoaded" (onOkClicked)="($event)"></tip-data-segment-find-form>
+<tip-data-segment-find-form [lang]="vari[0]" *ngIf="dataSegmentFindForm.componentLoaded" (onOkClicked)="dataSegmentFindFormGridClickOK($event)"></tip-data-segment-find-form>
 <tip-linked-ca-creation-prompt [vari]="vari" *ngIf="linkedCaCreationPrompt.componentLoaded"></tip-linked-ca-creation-prompt>
 <tip-download-file [vari]="vari"></tip-download-file>
 <!-- TODO: Migration -->
