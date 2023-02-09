@@ -1,4 +1,4 @@
-// LINT_TAG 8EA0657020BFD0E42D2B80ACF8CED80E37F8BF618033BC5208747D01FDB58591
+// LINT_TAG CBAB3D38D63423677815EAA57C65F223034FBE02B8BF55F621AB0C74245C573F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -31,6 +31,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
+import static java.util.Objects.isNull;
 
 //import com.tiptech.tipqadatamodel.dao.GApprGroupsToLoginRelDAO;
 //import com.tiptech.tipqadatamodel.dao.GSetupDAO;
@@ -151,7 +152,7 @@ public class DmTaskCodeService {
         
         memoRequestDTO.setModuleType(moduleType);
         memoRequestDTO.setBusinessUnit(businessUnit);
-        memoRequestDTO.setMtsn(taskPlanMtsn);
+        memoRequestDTO.setMtsn(isNull(taskPlanMtsn) ? 0L : taskPlanMtsn);
         memoRequestDTO.setrStatus(RStatus);
         memoResponseDTO = memoService.getMemoText(memoRequestDTO, businessUnit, false);
         memoText = memoResponseDTO.getText();
