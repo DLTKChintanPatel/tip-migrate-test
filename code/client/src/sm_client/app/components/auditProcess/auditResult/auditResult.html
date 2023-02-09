@@ -1,138 +1,203 @@
+<!-- --ignore-html-conversion -->
 <div role="tabpanel" class="tab-pane active" id="tab_identification">
     <div id="parentId">
-
         <div  class="white-bk">
             <div class="row" style="margin-left: 0px;margin-right: 0px">
                 <div class="pull-right">
-                    <button class="btn btn-md btn-sm btn-primary" ng-disabled="!vm.domain.hasEdit || vm.domain.amPwadmin.insertCriteria != 'T' || vm.domain.selectedListRow.auditStatus == 'W' || vm.domain.isAuditReadOnly" ng-click="vm.openInsertCriteria()"> {{ vm.vari[0].INSERT_CRITERIA }}</button>
-                    <button class="btn btn-sm btn-primary" type="button" name="button" ng-hide="!vm.isFromAmUIConfig || vm.amTypeDomain.isScreenReadOnly || !vm.userData.isWebAdmin"
-                        ng-click="vm.addDataSegment()">{{vm.vari[0].ADD_DATA_SEGMENT}}</button>
+                    <button class="btn btn-md btn-sm btn-primary" [disabled]="!domain.hasEdit || domain.amPwadmin.insertCriteria != 'T' || domain.selectedListRow.auditStatus == 'W' || domain.isAuditReadOnly" (click)="openInsertCriteria()"> {{ vari[0].INSERT_CRITERIA }}</button>
+                    <button class="btn btn-sm btn-primary" type="button" name="button" [hidden]="!isFromAmUIConfig || amTypeDomain.isScreenReadOnly || !userData.isWebAdmin"
+                        (click)="addDataSegment()">{{vari[0].ADD_DATA_SEGMENT}}</button>
                 </div>
             </div>
-            <div ng-hide="vm.domain.isFromUIConfiguration" class="row">
+            <div [hidden]="domain.isFromUIConfiguration" class="row">
                 <div class="col-sm-12">
-                    <tipgrid
-                        gridcontainer="vm.gridContainer"
-                        gridconfig="vm.gridConfig"
-                        results="vm.auditCriteriaGridData"
-                        gridcanedit="vm.gridCanEdit"
-                        stategenericname= "vm.auditResultGenericName"
-                        selectedgridlayoutconfig= "vm.selectedGridLayoutConfig[vm.gridContainer]"
-                        lang= "vm.vari[0]"
-                        securitygroups= "vm.securityGroups"
-                        savestate= "vm.saveGridConfigOkClick"
-                        deletestate= "vm.onGridConfigDeleteClick"
-                        pagescope= "vm">
-                    </tipgrid>
+                    <tip-grid-angular #auditCriteriaGrid
+                        [gridContainer]="gridContainer"
+                        [gridConfig]="gridConfig"
+                        [results]="auditCriteriaGridData"
+                        [stateGenericName]="auditResultGenericName"
+                        [gridHelper]="auditCriteriaGridHelper"
+                        [lang]="vari[0]"
+                        [templates]="[
+                            {templateName: 'revisedByViewTemplate', template: revisedByViewTemplate},
+                            {templateName: 'passFailViewTemplate', template: passFailViewTemplate},
+                            {templateName: 'caNumberViewTemplate', template: caNumberViewTemplate}
+                        ]">
+                    </tip-grid-angular>
                 </div>
             </div>
-            <tipadminuidrawer ng-show="vm.domain.isFromUIConfiguration && vm.userData.isWebAdmin" sortable-obptions="vm.sortableObptions" elements-array="vm.adminDrawerView" lang="vm.vari[0]" is-visible="true"></tipadminuidrawer>
+            <tip-admin-ui-drawer 
+                connectWith="#parentId .tipitem"
+                [elementsArray]="adminDrawerView"
+                [isVisible]="true"
+                [lang]="vari[0]"
+                *ngIf="domain.isFromUIConfiguration && userData.isWebAdmin"
+                [sortableOptions]="sortableObptions">
+            </tip-admin-ui-drawer>
+
             <div class="">
                 <div class="row">
                     <div class="col-md-12">
-                        <p>{{vm.vari[0].CRITERIA}}</p>
+                        <p>{{vari[0].CRITERIA}}</p>
                         <hr>
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-sm-12">
-                        <div class="tipitem" ui-sortable="vm.sortableObptions2" ng-model="vm.criteriaSectionElements" style="padding: 10px; border: 2px solid #ebebe0; ">
-                            <div ng-class="{'form-group col-xs-12 col-sm-6 col-md-4': element.width == null && element.isVisible}" ng-if="element.isVisible" ng-repeat="element in vm.criteriaSectionElements">
-                                <!--Directive for sourtable goes here-->
-                                <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
+                        <!-- <div class="tipitem" ui-sortable="sortableObptions2" [(ngModel)]="criteriaSectionElements" 
+                            style="padding: 10px; border: 2px solid #ebebe0; ">
+                            <div ng-class="{'form-group col-xs-12 col-sm-6 col-md-4': element.width == null && element.isVisible}" 
+                                *ngIf="element.isVisible" ng-repeat="element in criteriaSectionElements">
+
+                            </div>
+                        </div> -->
+
+                        <tip-ui-sortable
+                            connectWith="#parentId .tipitem" 
+                            className="row tipitem margin-betn-divs"
+                            [(list)]="criteriaSectionElements"
+                            [options]="sortableObptions2"
+                            *ngIf="domain.isFromUIConfiguration || (criteriaSectionElements && criteriaSectionElements.length > 0)">
+                            <div *ngFor="let element of criteriaSectionElements"
+                                class="tip-ui-sortable-item {{element.width}}"
+                                [ngClass]="{'form-group': element.isVisible, 'col-xs-12 col-sm-6 col-md-4': element.isVisible && element.width == null}">
+                                <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
                             </div>
                             <div style="clear: both;"></div>
-                        </div>
+                        </tip-ui-sortable>
+
                     </div>
                 </div>
             </div>
             <div class="">
                 <div class="row">
                     <div class="col-md-12">
-                        <p>{{vm.vari[0].RESULTS}}</p>
+                        <p>{{vari[0].RESULTS}}</p>
                         <hr>
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-md-6 col-sm-6">
-                        <div class="tipitem" ui-sortable="vm.sortableObptions3" ng-model="vm.resultSectionElements" style="padding: 10px; border: 2px solid #ebebe0; ">
-                            <div ng-class="{'form-group col-xs-12 col-sm-6': element.width == null && element.isVisible}" ng-if="element.isVisible" ng-repeat="element in vm.resultSectionElements">
-                                <!--Directive for sourtable goes here-->
-                                <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
+
+                        <!-- <div class="tipitem" ui-sortable="sortableObptions3" [(ngModel)]="resultSectionElements" style="padding: 10px; border: 2px solid #ebebe0; ">
+                            <div ng-class="{'form-group col-xs-12 col-sm-6': element.width == null && element.isVisible}" *ngIf="element.isVisible" ng-repeat="element in resultSectionElements">
+                                <tipqaui element="element" lang="vari[0]"></tipqaui>
                             </div>
                             <div class="col-xs-12">
-                                <button class="btn btn-md btn-sm btn-primary pull-right" ng-disabled="!vm.canGoSupplier()" ng-click="vm.gotoSupplierStatus()"> {{ vm.vari[0].SUPPLIER_STATUS }}</button>
+                                <button class="btn btn-md btn-sm btn-primary pull-right" [disabled]="!canGoSupplier()" (click)="gotoSupplierStatus()"> {{ vari[0].SUPPLIER_STATUS }}</button>
                             </div>
                             <div style="clear: both;"></div>
-                        </div>
+                        </div> -->
+
+                        <tip-ui-sortable
+                            connectWith="#parentId .tipitem" 
+                            className="row tipitem margin-betn-divs"
+                            [(list)]="resultSectionElements"
+                            [options]="sortableObptions3"
+                            *ngIf="domain.isFromUIConfiguration || (resultSectionElements && resultSectionElements.length > 0)">
+                            <div *ngFor="let element of resultSectionElements"
+                                class="tip-ui-sortable-item {{element.width}}"
+                                [[ngClass]]="{'form-group': element.isVisible, 'col-xs-12 col-sm-6 col-md-4': element.isVisible && element.width == null}">
+                                <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
+                            </div>
+                            <div class="col-xs-12">
+                                <button class="btn btn-md btn-sm btn-primary pull-right" [disabled]="!canGoSupplier()" (click)="gotoSupplierStatus()"> {{ vari[0].SUPPLIER_STATUS }}</button>
+                            </div>
+                            <div style="clear: both;"></div>
+                        </tip-ui-sortable>
+
                     </div>
                     <div class="col-md-6 col-sm-6">
                         <!--Directive for sourtable goes here-->
-                        <div class="panel-group" id="accordion" ng-if="vm.domain.getAmType().showAuditScoring == 'O'">
+                        <div class="panel-group" id="accordion" *ngIf="domain.getAmType().showAuditScoring == 'O'">
                             <div class="row" >
                                 <div class="col-sm-12 ">
                                     <div class="panel panel-default panel-border" id="panel1">
                                         <div class="panel-heading">
                                             <h4 class="panel-title">
-                                                <a data-toggle="collapse" data-target="#collapseOne" class="collapsed"><b>{{vm.vari[0].AUDIT_SCORE_TOTALS}}</b></a>
+                                                <a data-toggle="collapse" data-target="#collapseOne" class="collapsed"><b>{{vari[0].AUDIT_SCORE_TOTALS}}</b></a>
                                             </h4>
                                         </div>
                                         <div id="collapseOne" class="panel-collapse collapse">
                                             <div class="panel-body">
                                                     <div class="row audit-result-accordian-internal-margin" >
                                                         <div class="col-md-12 col-sm-12" >
-                                                            <tipqa-ui-label element="vm.totalPossibleScoreElement" lang="vm.vari[0]" parent-selector=".col-sm-12" class="tipui-label"></tipqa-ui-label>
-                                                            <input type="text" ng-model="vm.uiDataSource.totalPossible" ng-readonly="true" class="form-control" name="none" autocomplete="off"
-                                                            ng-focus="vm.helpModalListener(vm.vari[0].TOTAL_POSSIBLE_SCORE, 'Total_Possible_Score', '564f22e83eabaa6c310b279a3c7ae7a51a2cf891257ea90a160e67645424ef0a:0')" />
+                                                            <tip-qa-ui-label [element]="totalPossibleScoreElement" 
+                                                                [lang]="vari[0]" parentSelector=".col-sm-12" 
+                                                                class="tipui-label">
+                                                            </tip-qa-ui-label>
+                                                            <input type="text" [(ngModel)]="uiDataSource.totalPossible" [readonly]="true" class="form-control" name="none" autocomplete="off"
+                                                            (focus)="helpModalListener(vari[0].TOTAL_POSSIBLE_SCORE, 'Total_Possible_Score', '564f22e83eabaa6c310b279a3c7ae7a51a2cf891257ea90a160e67645424ef0a:0')" />
                                                         </div>
                                                     </div>
                                                     <div class="row audit-result-accordian-internal-margin" >
                                                         <div class="col-md-12 col-sm-12" >
-                                                            <tipqa-ui-label element="vm.totalScoreElement" lang="vm.vari[0]" parent-selector=".col-sm-12" class="tipui-label"></tipqa-ui-label>
-                                                            <input type="text" ng-model="vm.uiDataSource.totalScore" ng-readonly="true" class="form-control" name="none" autocomplete="off"
-                                                            ng-focus="vm.helpModalListener(vm.vari[0].TOTAL_SCORE, 'Total_Score', '564f22e83eabaa6c310b279a3c7ae7a51a2cf891257ea90a160e67645424ef0a:1')" />
+                                                            <tip-qa-ui-label [element]="totalScoreElement" 
+                                                                [lang]="vari[0]" parentSelector=".col-sm-12" 
+                                                                class="tipui-label">
+                                                            </tip-qa-ui-label>
+                                                            <input type="text" [(ngModel)]="uiDataSource.totalScore" [readonly]="true" class="form-control" name="none" autocomplete="off"
+                                                            (focus)="helpModalListener(vari[0].TOTAL_SCORE, 'Total_Score', '564f22e83eabaa6c310b279a3c7ae7a51a2cf891257ea90a160e67645424ef0a:1')" />
                                                         </div>
                                                     </div>
                                                     <div class="row audit-result-accordian-internal-margin">
-                                                        <div class="col-md-12 col-sm-12" style="">
-                                                            <tipqa-ui-label element="vm.totalPossibleWeightedScoreElement" lang="vm.vari[0]" parent-selector=".col-sm-12" class="tipui-label"></tipqa-ui-label>
-                                                            <input type="text" ng-model="vm.uiDataSource.totalPosWeighted" ng-readonly="true" class="form-control" name="none" autocomplete="off"
-                                                            ng-focus="vm.helpModalListener(vm.vari[0].TOTAL_POSSIBLE_WEIGHTED_SCORE, 'Total_Possible_Weighted_Score', '564f22e83eabaa6c310b279a3c7ae7a51a2cf891257ea90a160e67645424ef0a:2')" />
+                                                        <div class="col-md-12 col-sm-12">
+                                                            <tip-qa-ui-label [element]="totalPossibleWeightedScoreElement" 
+                                                                [lang]="vari[0]" parentSelector=".col-sm-12"
+                                                                class="tipui-label">
+                                                            </tip-qa-ui-label>
+                                                            <input type="text" [(ngModel)]="uiDataSource.totalPosWeighted" [readonly]="true" class="form-control" name="none" autocomplete="off"
+                                                            (focus)="helpModalListener(vari[0].TOTAL_POSSIBLE_WEIGHTED_SCORE, 'Total_Possible_Weighted_Score', '564f22e83eabaa6c310b279a3c7ae7a51a2cf891257ea90a160e67645424ef0a:2')" />
                                                         </div>
                                                     </div>
                                                     <div class="row audit-result-accordian-internal-margin">
-                                                        <div class="col-md-12 col-sm-12" style="">
-                                                            <tipqa-ui-label element="vm.totalWeightedScoreElement" lang="vm.vari[0]" parent-selector=".col-sm-12" class="tipui-label"></tipqa-ui-label>
-                                                            <input type="text" ng-model="vm.uiDataSource.totalWeighted" ng-readonly="true" class="form-control" name="none" autocomplete="off"
-                                                            ng-focus="vm.helpModalListener(vm.vari[0].TOTAL_WEIGHTED_SCORE, 'Total_Weighted_Score', '564f22e83eabaa6c310b279a3c7ae7a51a2cf891257ea90a160e67645424ef0a:3')" />
+                                                        <div class="col-md-12 col-sm-12">
+                                                            <tip-qa-ui-label [element]="totalWeightedScoreElement" 
+                                                                [lang]="vari[0]" parentSelector=".col-sm-12"
+                                                                class="tipui-label">
+                                                            </tip-qa-ui-label>
+                                                            <input type="text" [(ngModel)]="uiDataSource.totalWeighted" [readonly]="true" class="form-control" name="none" autocomplete="off"
+                                                            (focus)="helpModalListener(vari[0].TOTAL_WEIGHTED_SCORE, 'Total_Weighted_Score', '564f22e83eabaa6c310b279a3c7ae7a51a2cf891257ea90a160e67645424ef0a:3')" />
                                                         </div>
                                                     </div>
                                                     <div class="row audit-result-accordian-internal-margin">
-                                                        <div class="col-md-12 col-sm-12" style="">
-                                                            <tipqa-ui-label element="vm.percentQuantityPassedElement" lang="vm.vari[0]" parent-selector=".col-sm-12" class="tipui-label"></tipqa-ui-label>
-                                                            <input type="text" ng-model="vm.uiDataSource.qtyPassedPercent" ng-readonly="true" class="form-control" name="none" autocomplete="off"
-                                                            ng-focus="vm.helpModalListener(vm.vari[0].PERCENT_QUANTITY_PASSED, 'Percent_Quality_Passed', '564f22e83eabaa6c310b279a3c7ae7a51a2cf891257ea90a160e67645424ef0a:4')" />
+                                                        <div class="col-md-12 col-sm-12">
+                                                            <tip-qa-ui-label [element]="percentQuantityPassedElement" 
+                                                                [lang]="vari[0]" parentSelector=".col-sm-12"
+                                                                class="tipui-label">
+                                                            </tip-qa-ui-label>
+                                                            <input type="text" [(ngModel)]="uiDataSource.qtyPassedPercent" [readonly]="true" class="form-control" name="none" autocomplete="off"
+                                                            (focus)="helpModalListener(vari[0].PERCENT_QUANTITY_PASSED, 'Percent_Quality_Passed', '564f22e83eabaa6c310b279a3c7ae7a51a2cf891257ea90a160e67645424ef0a:4')" />
                                                         </div>
                                                     </div>
                                                     <div class="row audit-result-accordian-internal-margin">
-                                                        <div class="col-md-12 col-sm-12" style="">
-                                                            <tipqa-ui-label element="vm.percentOfWeightedScoreElement" lang="vm.vari[0]" parent-selector=".col-sm-12" class="tipui-label"></tipqa-ui-label>
-                                                            <input type="text" ng-model="vm.uiDataSource.pcntMaxWeighted" ng-readonly="true" class="form-control" name="none" autocomplete="off"
-                                                            ng-focus="vm.helpModalListener(vm.vari[0].PERCENT_OF_WEIGHTED_SCORE, 'Percent_Of_Weighted_Score', '564f22e83eabaa6c310b279a3c7ae7a51a2cf891257ea90a160e67645424ef0a:5')"/>
+                                                        <div class="col-md-12 col-sm-12">
+                                                            <tip-qa-ui-label [element]="percentOfWeightedScoreElement" 
+                                                                [lang]="vari[0]" parentSelector=".col-sm-12" 
+                                                                class="tipui-label">
+                                                            </tip-qa-ui-label>
+                                                            <input type="text" [(ngModel)]="uiDataSource.pcntMaxWeighted" [readonly]="true" class="form-control" name="none" autocomplete="off"
+                                                            (focus)="helpModalListener(vari[0].PERCENT_OF_WEIGHTED_SCORE, 'Percent_Of_Weighted_Score', '564f22e83eabaa6c310b279a3c7ae7a51a2cf891257ea90a160e67645424ef0a:5')"/>
                                                         </div>
                                                     </div>
                                                     <div class="row audit-result-accordian-internal-margin">
-                                                        <div class="col-md-12 col-sm-12" style="">
-                                                            <tipqa-ui-label element="vm.totalPassedElement" lang="vm.vari[0]" parent-selector=".col-sm-12" class="tipui-label"></tipqa-ui-label>
-                                                            <input type="text" ng-model="vm.uiDataSource.totalPassed" ng-readonly="true" class="form-control" name="none" autocomplete="off"
-                                                            ng-focus="vm.helpModalListener(vm.vari[0].TOTAL_PASSED, 'Total_Passed', '564f22e83eabaa6c310b279a3c7ae7a51a2cf891257ea90a160e67645424ef0a:6')" />
+                                                        <div class="col-md-12 col-sm-12">
+                                                            <tip-qa-ui-label [element]="totalPassedElement" 
+                                                                [lang]="vari[0]" parentSelector=".col-sm-12" 
+                                                                class="tipui-label">
+                                                            </tip-qa-ui-label>
+                                                            <input type="text" [(ngModel)]="uiDataSource.totalPassed" [readonly]="true" class="form-control" name="none" autocomplete="off"
+                                                            (focus)="helpModalListener(vari[0].TOTAL_PASSED, 'Total_Passed', '564f22e83eabaa6c310b279a3c7ae7a51a2cf891257ea90a160e67645424ef0a:6')" />
                                                         </div>
                                                     </div>
                                                     <div class="row audit-result-accordian-internal-margin">
-                                                        <div class="col-md-12 col-sm-12" style="">
-                                                            <tipqa-ui-label element="vm.totalFailedElement" lang="vm.vari[0]" parent-selector=".col-sm-12" class="tipui-label"></tipqa-ui-label>
-                                                            <input type="text" ng-model="vm.uiDataSource.totalFailed" ng-readonly="true" class="form-control" name="none" autocomplete="off"
-                                                            ng-focus="vm.helpModalListener(vm.vari[0].TOTAL_FAILED, 'Total_Failed', '564f22e83eabaa6c310b279a3c7ae7a51a2cf891257ea90a160e67645424ef0a:7')" />
+                                                        <div class="col-md-12 col-sm-12">
+                                                            <tip-qa-ui-label [element]="totalFailedElement" 
+                                                                [lang]="vari[0]" parentSelector=".col-sm-12" 
+                                                                class="tipui-label">
+                                                            </tip-qa-ui-label>
+                                                            <input type="text" [(ngModel)]="uiDataSource.totalFailed" [readonly]="true" class="form-control" name="none" autocomplete="off"
+                                                            (focus)="helpModalListener(vari[0].TOTAL_FAILED, 'Total_Failed', '564f22e83eabaa6c310b279a3c7ae7a51a2cf891257ea90a160e67645424ef0a:7')" />
                                                         </div>
                                                     </div>
                                             </div>
@@ -141,73 +206,91 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="col-sm-8 " ng-if="vm.isAuditApprReq == 'T'" >
+                        <div class="col-sm-8 " *ngIf="isAuditApprReq == 'T'" >
                             <fieldset class="scheduler-border">
-                                <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].REVIEW_APPROVAL}}">{{vm.vari[0].REVIEW_APPROVAL}}</legend>
+                                <legend class="scheduler-border" [attr.title]="vari[0].REVIEW_APPROVAL">{{vari[0].REVIEW_APPROVAL}}</legend>
                                 <div class="row">
-                                    <button class="btn btn-primary btn-md" type="button"ng-if="vm.params.auditApproved != 'T'" ng-disabled="!vm.canMarkApproved();" ng-click="vm.markApproved()">{{vm.vari[0].MARK_AS_APPROVED}}</button>
-                                    <button class="btn btn-primary btn-md" type="button"ng-if="vm.params.auditApproved == 'T'" ng-disabled="!vm.canMarkUnapproved();" ng-click="vm.markUnapproved()">{{vm.vari[0].MARK_AS_UNAPPROVED}}</button>
+                                    <button class="btn btn-primary btn-md" type="button"*ngIf="params.auditApproved != 'T'" [disabled]="!canMarkApproved()" (click)="markApproved()">{{vari[0].MARK_AS_APPROVED}}</button>
+                                    <button class="btn btn-primary btn-md" type="button"*ngIf="params.auditApproved == 'T'" [disabled]="!canMarkUnapproved()" (click)="markUnapproved()">{{vari[0].MARK_AS_UNAPPROVED}}</button>
                                 </div>
                                 <div class="row">
-                                    <tipqa-ui-label element="vm.auditApprovedLabelElement" lang="vm.vari[0]" parent-selector=".row" class="tipui-label tipui-checkbox-label" font-class="normal-font-weight" extra-space="10" sibling-selector-to-negate="#auditApprovedElmnt"></tipqa-ui-label>&nbsp;<input id="auditApprovedElmnt" type="checkbox" ng-disabled="true" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.params.auditApproved" ng-focus="vm.helpModalListener(vm.vari[0].AUDIT_APPROVED, 'Audit_Approved')"></div>
-                                <div class="row"><tipqa-ui-label element="vm.whoApprovedLabelElement" lang="vm.vari[0]" parent-selector=".row" class="tipui-label" sibling-selector-to-negate="#whoApprovedElmnt" font-class="normal-font-weight" extra-space="10"></tipqa-ui-label>&nbsp;<input id="whoApprovedElmnt" type="text" readonly ng-model="vm.params.whoApproved" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].APPROVED_BY, 'Approved_By')"></div>
-                                <div class="row"><tipqa-ui-label element="vm.dateApprovedLabelElement" lang="vm.vari[0]" parent-selector=".row" class="tipui-label" sibling-selector-to-negate="#dateApprovedElmnt" font-class="normal-font-weight" extra-space="10"></tipqa-ui-label>&nbsp;<input id="dateApprovedElmnt" type="datetime" readonly ng-model="vm.params.dateApproved" ng-focus="vm.helpModalListener(vm.vari[0].DATE_APPROVED, 'Date_Approved')"></div>
+                                    <tipqa-ui-label [element]="auditApprovedLabelElement" 
+                                        [lang]="vari[0]" parentSelector=".row" 
+                                        class="tipui-label tipui-checkbox-label" 
+                                        siblingSelectorToNegate="#auditApprovedElmnt"
+                                        fontClass="normal-font-weight" 
+                                        extraSpace="10">
+                                    </tipqa-ui-label>&nbsp;<input id="auditApprovedElmnt" type="checkbox" [disabled]="true" tipTrueFalseValue trueValue="'T'" falseValue="'F'" [(ngModel)]="params.auditApproved" (focus)="helpModalListener(vari[0].AUDIT_APPROVED, 'Audit_Approved')"></div>
+                                <div class="row">
+                                    <tipqa-ui-label [element]="whoApprovedLabelElement" 
+                                        [lang]="vari[0]" parentSelector=".row" 
+                                        class="tipui-label" 
+                                        siblingSelectorToNegate="#whoApprovedElmnt" 
+                                        fontClass="normal-font-weight" 
+                                        extraSpace="10">
+                                    </tipqa-ui-label>&nbsp;<input id="whoApprovedElmnt" type="text" readonly [(ngModel)]="params.whoApproved" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].APPROVED_BY, 'Approved_By')"></div>
+                                <div class="row">
+                                    <tipqa-ui-label [element]="dateApprovedLabelElement" 
+                                        [lang]="vari[0]" parentSelector=".row" 
+                                        class="tipui-label" 
+                                        siblingSelectorToNegate="#dateApprovedElmnt" 
+                                        fontClass="normal-font-weight" 
+                                        extraSpace="10">
+                                    </tipqa-ui-label>&nbsp;<input id="dateApprovedElmnt" type="datetime" readonly [(ngModel)]="params.dateApproved" (focus)="helpModalListener(vari[0].DATE_APPROVED, 'Date_Approved')"></div>
                             </fieldset>
                         </div>
                     </div>
                 </div>
-                <div ng-hide="vm.domain.isFromUIConfiguration" class="row" style="margin-bottom: 72px">
+                <div [hidden]="domain.isFromUIConfiguration" class="row" style="margin-bottom: 72px">
                     <div class="col-sm-12">
-                        <tipgrid
-                            gridcontainer="vm.auditToCaListGridContainer"
-                            gridconfig="vm.gridConfigForAuditToCaList"
-                            results="vm.auditToCaListGridData"
-                            gridcanedit="vm.gridCanEdit"
-                            stategenericname= "vm.auditToCaListGeneraicName"
-                            selectedgridlayoutconfig= "vm.selectedGridLayoutConfig[vm.auditToCaListGridContainer]"
-                            lang= "vm.vari[0]"
-                            securitygroups= "vm.securityGroups"
-                            savestate= "vm.saveGridConfigOkClick"
-                            deletestate= "vm.onGridConfigDeleteClick"
-                            pagescope= "vm">
-                        </tipgrid>
+                        <tip-grid-angular #auditToCaListGrid
+                            [gridContainer]="auditToCaListGridContainer"
+                            [gridConfig]="gridConfigForAuditToCaList"
+                            [results]="auditToCaListGridData"
+                            [stateGenericName]="auditToCaListGeneraicName"
+                            [gridHelper]="auditToCaListGridHelper"
+                            [lang]="vari[0]">
+                        </tip-grid-angular>
                     </div>
                 </div>
+            </div>            
+            <div class="margin-betn-divs" *ngIf="domain.isFromUIConfiguration">
+                <i class="fa fa-lock"></i>&nbsp;<label>{{vari[0].V_TYPE_LOCKED}}</label><br/>
+                <i class="fa fa-eye"></i>&nbsp;<label>{{vari[0].V_TYPE_LOOKUP}}</label><br/>
+                <i class="fa fa-check-circle-o"></i>&nbsp;<label>{{vari[0].V_TYPE_ALLOW_NULL}}</label><br/>
+                <i class="fa fa-registered"></i>&nbsp;<label>{{vari[0].V_TYPE_REQUIRED}}</label><br/>
+                <i class="fa fa-shield"></i>&nbsp;<label>{{vari[0].V_TYPE_VALIDATE}}</label><br/>
+                &nbsp;&nbsp;&nbsp;<label>{{vari[0].V_TYPE_OFF}}</label><br/>
+                &nbsp;&nbsp;&nbsp;<label>{{vari[0].V_TYPE_DISABLED}}</label><br/>
             </div>
-            <!-- <div class="fixed-footer-button" style="z-index: 1000">
-                <div class="div-display-inline" style="margin-left:15px" ng-show="vm.domain.isFromUIConfiguration">
-                    <button class="btn btn-primary btn-md" type="button" name="button"  ng-click="vm.saveConfiguration()">{{vm.vari[0].SAVE_CONFIGURATION}}</button>
-                </div>
-                
-            </div> -->
-            <div ng-include="'./app/common/html/global/validationTypeInfo.html'" ng-show="vm.domain.isFromUIConfiguration"></div>
         </div>
     </div>
 </div>
 
 
-<!-- Modal -->
+<!-- Modal
 <div class="modal" id="warningMessAm" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;">
-                {{vm.warningMessage}}
+                {{warningMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK }}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK}}</div></button>
+                <button type="button" class="btn btn-primary" data-dismiss="modal" [attr.title]="{{vari[0].OK }}"><div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div></button>
             </div>
         </div>
     </div>
-</div>
+</div> -->
+
 <div class="modal" id="OKCancelWarn" tabindex="-1" role="dialog" data-backdrop="static">
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
         <div class="modal-content">
             <div class="modal-body">
-                {{vm.warningMessage}}
+                {{warningMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn-sm btn-primary" data-dismiss="modal" ng-click="vm.clickNo()">{{vm.vari[0].NO}}</button>
-                <button type="button" class="btn-sm btn-primary" data-dismiss="modal" ng-click="vm.clickYes()">{{vm.vari[0].YES}}</button>
+                <button type="button" class="btn-sm btn-primary" data-dismiss="modal" (click)="clickNo()">{{vari[0].NO}}</button>
+                <button type="button" class="btn-sm btn-primary" data-dismiss="modal" (click)="clickYes()">{{vari[0].YES}}</button>
             </div>
         </div>
     </div>
@@ -218,33 +301,27 @@
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title text-center">{{vm.vari[0].SELECT_CRITERIA_FOR_GENERATING_CA}}</h5>
+                <h5 class="modal-title text-center">{{vari[0].SELECT_CRITERIA_FOR_GENERATING_CA}}</h5>
             </div>
             <div class="modal-body">
                 <div class="row">
                     <div class="col-sm-12">
                         <div class="row">
                             <div class="col-sm-12">
-                                <tipgrid
-                                gridcontainer="vm.generatingCaSelectListGridContainer"
-                                gridconfig="vm.generatingCaSelectListGridConfig"
-                                results="vm.generatingCaSelectListGridData"
-                                gridcanedit= "vm.generatingCaSelectgridCanEdit",
-                                stategenericname= "vm.generatingCaSelectListConfigGenericName",
-                                selectedgridlayoutconfig= "vm.selectedGridLayoutConfig[vm.generatingCaSelectListGridContainer]"
-                                lang= "vm.vari[0]",
-                                securitygroups= "vm.securityGroups"
-                                savestate= "vm.saveGridConfigOkClick"
-                                deletestate= "vm.onGridConfigDeleteClick"
-                                pagescope= "vm"></tipgrid>
+                                <tip-grid-angular #generatingCaSelectListGrid
+                                    [gridContainer]="generatingCaSelectListGridContainer"
+                                    [gridConfig]="generatingCaSelectListGridConfig"
+                                    [results]="generatingCaSelectListGridData"
+                                    [lang]="vari[0]">
+                                </tip-grid-angular>
                             </div>
                         </div>
                     </div>
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vm.vari[0].CANCEL}}</button>
-                <button type="button" class="btn-sm btn-primary" data-dismiss="modal" ng-click="vm.generatingCaSelectOKClick()">{{vm.vari[0].OK}}</button>
+                <button type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vari[0].CANCEL}}</button>
+                <button type="button" class="btn-sm btn-primary" data-dismiss="modal" (click)="generatingCaSelectOKClick()">{{vari[0].OK}}</button>
             </div>
         </div>
     </div>
@@ -255,50 +332,43 @@
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title text-center">{{vm.vari[0].SELECT_CA_TYPE}}</h5>
+                <h5 class="modal-title text-center">{{vari[0].SELECT_CA_TYPE}}</h5>
             </div>
             <div class="modal-body">
                 <div class="row">
                     <div class="col-sm-12">
                         <div class="row">
                             <div class="col-sm-12">
-                                <tipgrid
-                                gridcontainer="vm.caTypeListGridContainer"
-                                gridconfig="vm.caTypeListGridConfig"
-                                results="vm.caTypeListGridData"
-                                gridcanedit= "vm.caListgridCanEdit",
-                                stategenericname= "vm.caTypeListConfigGenericName",
-                                selectedgridlayoutconfig= "vm.selectedGridLayoutConfig[vm.caTypeListGridContainer]"
-                                lang= "vm.vari[0]",
-                                securitygroups= "vm.securityGroups"
-                                savestate= "vm.saveGridConfigOkClick"
-                                deletestate= "vm.onGridConfigDeleteClick"
-                                pagescope= "vm"></tipgrid>
+                                <tip-grid-angular #caTypeListGrid
+                                    [gridContainer]="caTypeListGridContainer"
+                                    [gridConfig]="caTypeListGridConfig"
+                                    [results]="caTypeListGridData"
+                                    [stateGenericName]="caTypeListGridGenericName"
+                                    [gridHelper]="caTypeListGridHelper"
+                                    [lang]="vari[0]">
+                                </tip-grid-angular>
                             </div>
                         </div>
                     </div>
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-sm" data-dismiss="modal">{{vm.vari[0].CANCEL}}</button>
-                <button type="button" class="btn btn-sm btn-primary" data-dismiss="modal" ng-click="vm.caTypeSelectOKClick()">{{vm.vari[0].OK}}</button>
+                <button type="button" class="btn btn-sm" data-dismiss="modal">{{vari[0].CANCEL}}</button>
+                <button type="button" class="btn btn-sm btn-primary" data-dismiss="modal" (click)="caTypeSelectOKClick()">{{vari[0].OK}}</button>
             </div>
         </div>
     </div>
 </div>
-
-<!-- Reassign and Find Assignee model -->
-<tipreassigneefindform lang='vm.vari[0]' pagescope='vm' ng-if="vm.findFormLoaded.reassign"></tipreassigneefindform>
 
 <!-- Unsaved Data Warning -->
 <div class="modal" id="unsavedDataWarning" tabindex="-1" role="dialog" data-backdrop="static">
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
         <div class="modal-content">
             <div class="modal-body">
-                {{vm.vari[0].UNSAVED_DATA_ONSCREEN_DO_YOU_WANT_TO_SAVE}}
+                {{vari[0].UNSAVED_DATA_ONSCREEN_DO_YOU_WANT_TO_SAVE}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-md btn-primary" data-dismiss="modal" ng-click="vm.unsavedDataOk()">{{vm.vari[0].OK}}</button>
+                <button type="button" class="btn btn-md btn-primary" data-dismiss="modal" (click)="unsavedDataOk()">{{vari[0].OK}}</button>
             </div>
         </div>
     </div>
@@ -309,83 +379,125 @@
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title">{{vm.vari[0].MAINTAIN_UNPLANNED_INSERTION_OF_ADDITIONAL_CRITERIA}}</h5>
+                <h5 class="modal-title">{{vari[0].MAINTAIN_UNPLANNED_INSERTION_OF_ADDITIONAL_CRITERIA}}</h5>
             </div>
             <div class="modal-body">
                 <div class="row margin-btn-rows" style="text-align: center">
-                    <button type="button" class="btn btn-primary" ng-click="vm.insertCriteriaType(false)" ng-disabled="!vm.selRowData.amResult" ng-attr-title="{{vm.vari[0].INSERT_BLANK }}"><div class="fixed-length" >{{vm.vari[0].INSERT_BLANK }}</div></button>
-                    <button type="button" class="btn btn-primary" ng-click="vm.insertCriteriaType(true)" ng-attr-title="{{vm.vari[0].INSERT_COMMON }}"><div class="fixed-length" >{{vm.vari[0].INSERT_COMMON }}</div></button>
-                    <button type="button" data-dismiss="modal" class="btn btn-primary" ng-click="vm.deleteCriteria()" ng-hide="vm.selRowData.amResult.critType != 'X' && vm.selRowData.amResult.critType != 'Inserted'" ng-attr-title="{{vm.vari[0].DELETE_INSERTED }}"><div class="fixed-length" >{{vm.vari[0].DELETE_INSERTED }}</div></button>
+                    <button type="button" class="btn btn-primary" (click)="insertCriteriaType(false)" [disabled]="!selRowData.amResult" [attr.title]="vari[0].INSERT_BLANK"><div class="fixed-length" >{{vari[0].INSERT_BLANK }}</div></button>
+                    <button type="button" class="btn btn-primary" (click)="insertCriteriaType(true)" [attr.title]="vari[0].INSERT_COMMON"><div class="fixed-length" >{{vari[0].INSERT_COMMON }}</div></button>
+                    <button type="button" data-dismiss="modal" class="btn btn-primary" (click)="deleteCriteria()" [hidden]="selRowData.amResult.critType != 'X' && selRowData.amResult.critType != 'Inserted'" [attr.title]="vari[0].DELETE_INSERTED"><div class="fixed-length" >{{vari[0].DELETE_INSERTED }}</div></button>
                     <div style="margin-top: 5px; margin-bottom: 5px">
-                        <button type="button"  class="btn btn-primary" ng-click="vm.editCriteria(true)" ng-hide="vm.selRowData.amResult.critType != 'X'" ng-attr-title="{{vm.vari[0].EDIT_INSERTED }}"><div class="fixed-length" >{{vm.vari[0].EDIT_INSERTED }}</div></button>
-                        <button type="button"  class="btn btn-primary" ng-click="vm.editCriteria(false)" ng-hide="vm.selRowData.amResult.critType != 'X'" ng-attr-title="{{vm.vari[0].INSERTED_CRITERIA_INSTRUCTION }}"><div class="fixed-length" >{{vm.vari[0].INSERTED_CRITERIA_INSTRUCTION }}</div></button>
+                        <button type="button"  class="btn btn-primary" (click)="editCriteria(true)" [hidden]="selRowData.amResult.critType != 'X'" [attr.title]="vari[0].EDIT_INSERTED"><div class="fixed-length" >{{vari[0].EDIT_INSERTED }}</div></button>
+                        <button type="button"  class="btn btn-primary" (click)="editCriteria(false)" [hidden]="selRowData.amResult.critType != 'X'" [attr.title]="vari[0].INSERTED_CRITERIA_INSTRUCTION"><div class="fixed-length" >{{vari[0].INSERTED_CRITERIA_INSTRUCTION }}</div></button>
                     </div>
                 </div>
-                <div ng-hide="vm.insertCriteriaObj.insertCommon != true">  
+                <div [hidden]="insertCriteriaObj.insertCommon != true">  
                     <div class="row">
                         <div class="col-sm-12 has-feedback">
-                            <label>{{vm.vari[0].COMMON_CRITERIA }}</label>
-                            <input type="text" ng-model="vm.insertCriteriaObj.commonCriteria" class="form-control" name="none" autocomplete="off"
-                            ng-focus="vm.helpModalListener(vm.vari[0].COMMON_CRITERIA, 'Common_Criteria_Code', '564f22e83eabaa6c310b279a3c7ae7a51a2cf891257ea90a160e67645424ef0a:7')" />
-                            <span ng-click="vm.findFormCommonCrit()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"/></span>
+                            <label>{{vari[0].COMMON_CRITERIA }}</label>
+                            <input type="text" [(ngModel)]="insertCriteriaObj.commonCriteria" class="form-control" name="none" autocomplete="off"
+                            (focus)="helpModalListener(vari[0].COMMON_CRITERIA, 'Common_Criteria_Code', '564f22e83eabaa6c310b279a3c7ae7a51a2cf891257ea90a160e67645424ef0a:7')" />
+                            <span (click)="findFormCommonCrit()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                         </div>
                     </div>
                 </div>
-                <div ng-hide="vm.insertCriteriaObj.insertBlank != true">
+                <div [hidden]="insertCriteriaObj.insertBlank != true">
                     <div class="row">
                         <div class="col-sm-12">
-                            <label>{{vm.vari[0].DESCRIPTION}}</label>
-                            <input type="text" ng-model="vm.insertCriteriaObj.blankCriteria" class="form-control"  name="none" autocomplete="off"
-                            ng-focus="vm.helpModalListener(vm.vari[0].DESCRIPTION, 'Description', '564f22e83eabaa6c310b279a3c7ae7a51a2cf891257ea90a160e67645424ef0a:8')" />
+                            <label>{{vari[0].DESCRIPTION}}</label>
+                            <input type="text" [(ngModel)]="insertCriteriaObj.blankCriteria" class="form-control"  name="none" autocomplete="off"
+                            (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', '564f22e83eabaa6c310b279a3c7ae7a51a2cf891257ea90a160e67645424ef0a:8')" />
                         </div> 
                     </div>
                 </div>
                 <!-- Blank Criteria -->
-                <div ng-hide="vm.insertCriteriaObj.editBlank != true">
+                <div [hidden]="insertCriteriaObj.editBlank != true">
                     <div class="row">
                         <div class="col-sm-12">
-                            <label>{{vm.vari[0].DESCRIPTION}}</label>
-                            <input type="text" ng-model="vm.insertCriteriaObj.blankDescription" class="form-control"  name="none" autocomplete="off"
-                            ng-focus="vm.helpModalListener(vm.vari[0].DESCRIPTION, 'Description', '564f22e83eabaa6c310b279a3c7ae7a51a2cf891257ea90a160e67645424ef0a:9')"/>
+                            <label>{{vari[0].DESCRIPTION}}</label>
+                            <input type="text" [(ngModel)]="insertCriteriaObj.blankDescription" class="form-control"  name="none" autocomplete="off"
+                            (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', '564f22e83eabaa6c310b279a3c7ae7a51a2cf891257ea90a160e67645424ef0a:9')"/>
                         </div> 
                     </div>
                 </div>
-                <div ng-hide="vm.insertCriteriaObj.editInstructions != true">
+                <div [hidden]="insertCriteriaObj.editInstructions != true">
                     <div class="row">
                         <div class="col-sm-12">
-                            <label>{{vm.vari[0].INSTRUCTIONS}}</label>
+                            <label>{{vari[0].INSTRUCTIONS}}</label>
                         </div>
                     </div>
                     <div class="row">
                         <div class="col-sm-12" id="resultInstructionsContainer">
-                            <textarea id="instructionsMemo" ng-readonly='false' ng-model="vm.insertCriteriaObj.blankInstructions" class="form-control textarea-smaller" rows="5"
-                            ng-focus="vm.helpModalListener(vm.vari[0].INSTRUCTIONS, 'Instructions', '564f22e83eabaa6c310b279a3c7ae7a51a2cf891257ea90a160e67645424ef0a:10')" ></textarea>
+                            <textarea id="instructionsMemo" [readonly]='false' [(ngModel)]="insertCriteriaObj.blankInstructions" class="form-control textarea-smaller" rows="5"
+                            (focus)="helpModalListener(vari[0].INSTRUCTIONS, 'Instructions', '564f22e83eabaa6c310b279a3c7ae7a51a2cf891257ea90a160e67645424ef0a:10')" ></textarea>
                         </div>
                     </div>
-                    <!-- <div class="row">
-                        <div class="col-sm-12">
-                            <attachmentbar  settings="vm.instructionEditAttachSettings"></attachmentbar>
-                        </div>
-                    </div> -->
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].CANCEL }}"><div class="fixed-length" >{{vm.vari[0].CANCEL }}</div></button>
-                <button type="button" class="btn btn-primary" ng-click="vm.insertCriteriaDone()" ng-disabled="!vm.insertCriteriaObj.commonCriteria && !vm.insertCriteriaObj.blankCriteria && !vm.insertCriteriaObj.blankDescription && !vm.insertCriteriaObj.blankInstructions" data-dismiss="modal" ng-attr-title="{{vm.vari[0].DONE }}"><div class="fixed-length" >{{vm.vari[0].DONE }}</div></button>
+                <button type="button" class="btn btn-primary" data-dismiss="modal" [attr.title]="vari[0].CANCEL"><div class="fixed-length" >{{vari[0].CANCEL }}</div></button>
+                <button type="button" class="btn btn-primary" (click)="insertCriteriaDone()" [disabled]="!insertCriteriaObj.commonCriteria && !insertCriteriaObj.blankCriteria && !insertCriteriaObj.blankDescription && !insertCriteriaObj.blankInstructions" data-dismiss="modal" [attr.title]="vari[0].DONE"><div class="fixed-length" >{{vari[0].DONE }}</div></button>
             </div>
         </div>
     </div>
 </div>
 
-<tipzoommemoform lang='vm.vari[0]' pagescope='vm'></tipzoommemoform>
+<ng-template #revisedByViewTemplate let-options="options">
+    <div class="cell-findform-editbox">
+        {{options.value}}
+        <i *ngIf="options.value" class="glyphicon glyphicon-info-sign show-pointer" 
+            (click)="drilldownRevisedBy(options.value, vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO)"></i>
+    </div>
+</ng-template>
 
-<tipinfodrilldownform lang='vm.vari[0]' pagescope='vm' ng-if="vm.findFormLoaded.infoDrillDown"></tipinfodrilldownform>
-<!-- Data segment find form -->
-<tipdatasegmentfindform lang='vm.vari[0]' pagescope='vm' ng-if="vm.findFormLoaded.dataSegment"></tipdatasegmentfindform>
-<!-- MemoText Find Form -->
-<tipmemotextfindform lang='vm.vari[0]' pagescope='vm'></tipmemotextfindform>
+<ng-template #passFailViewTemplate let-options="options">
+    <div class="cell-findform-editbox tip-blue-background">
+        {{options.value ? options.value : ""}}
+    </div>
+</ng-template>
 
-<tipstandardtextfindform lang="vm.vari[0]" pagescope="vm"></tipstandardtextfindform>
+<ng-template #caNumberViewTemplate let-options="options">
+    <div class="cell-findform-editbox">
+        {{options.value}}
+        <i *ngIf="!isNullOrEmpty(options.data)" class="fa fa-ellipsis-v absolute-icon-middle-right"
+            (click)="goToCA(options.rowIndex)"></i>
+    </div>
+</ng-template>
 
-<!-- Common Criteria Find Form -->
-<tipcommoncriteriafindform lang='vm.vari[0]' pagescope='vm'></tipcommoncriteriafindform>
+<!-- <ng-template #caNumberEditTemplate let-options="options" class="cell-findform-editbox">
+    <div class="cell-findform-editbox">
+        <dx-text-box [value]="options.data.amResult.caNumber" [maxLength]="8"
+            [inputAttr]="{'style': 'text-transform: uppercase'}" (onValueChanged)="onCaNumberValueChanged($event)">
+        </dx-text-box>
+        <i *ngIf="!isNullOrEmpty(options.data)" class="fa fa-ellipsis-v absolute-icon-middle-right"
+            (click)="goToCA(options.rowIndex)"></i>
+    </div>
+</ng-template> -->
+
+
+
+<tip-zoom-memo-form [lang]="vari[0]"></tip-zoom-memo-form>
+
+<!-- <tip-info-drill-down-form lang='vari[0]' pagescope='vm' *ngIf="findFormLoaded.infoDrillDown"></tip-info-drill-down-form> -->
+
+<tip-data-segment-find-form [lang]='vari[0]' *ngIf="dataSegmentFindForm.componentLoaded" (onOkClicked)="dataSegmentFindFormGridClickOK($event)"></tip-data-segment-find-form>
+
+<tip-memo-text-find-form [lang]='vari[0]' *ngIf="memoTextFindForm.componentLoaded" [moduleType]="'appliesToAmResult'" (onOkClicked)="memoTextFindFormGridClickOK($event)"></tip-memo-text-find-form>
+
+<tip-standard-text-find-form 
+    *ngIf="standardTextFindForm.componentLoaded"
+    [lang]="vari[0]" [businessUnit]="userData.businessUnit" 
+    [module]="'AM'" (onOkClicked)="standardTextFindFormGridClickOK($event)">
+</tip-standard-text-find-form>
+
+<tip-common-criteria-find-form [lang]="vari[0]" (onOkClicked)="commonCriteriaFindFormGridClickOK($event)"></tip-common-criteria-find-form>
+
+<tip-reassignee-find-form *ngIf="reassigneeFindForm.componentLoaded" [lang]="vari[0]"
+    [fromModuleScreen]="reassignFindFormSettings.fromModule"
+    [approvalOnly]="reassignFindFormSettings.approvalOnly"
+    [supplierRestObj]="reassignFindFormSettings.supplierRestObj"
+    [parentType]="reassignFindFormSettings.parentType"
+    [showCCLoginFld]="reassignFindFormSettings.showCCLoginFld"
+    (onReassign)="reassignAm($event)"
+    [parentScope]="this">
+</tip-reassignee-find-form>

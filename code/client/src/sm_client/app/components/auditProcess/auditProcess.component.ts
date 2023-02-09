@@ -17,6 +17,8 @@ import { RecordLockingRequestDTO } from '../../common/dataservice/dto/recordLock
 import { TipAuditTrailComponent } from '../tipProcessComponents/tip-audit-trail/tip-audit-trail.component';
 import { TipDownloadFileComponent } from './../tipBasicComponents/tip-download-file/tip-download-file.component';
 import { TipEmailReportComponent } from './../tipBasicComponents/tip-email-report/tip-email-report.component';
+import { NotificationService } from '../../common/notification/notification.svc';
+import { AuditListResponseDTO } from '../../common/dataservice/dto/auditListResponseDTO.model';
 
 @Component({
     selector: 'audit-process',
@@ -42,9 +44,11 @@ export class AuditProcessComponent extends AuditProcessCommonController implemen
         this.auditTrailComponent.componentSetter(element);
     }
     
-    constructor(public auditProcessService: AuditProcessService, public domain: AuditProcessDomain, 
+    constructor(public auditProcessService: AuditProcessService, 
+            public domain: AuditProcessDomain, 
+            public notificationService: NotificationService,
             public tipSharedService: TipSharedService) {
-        super('auditProcess', auditProcessService, domain, tipSharedService);
+        super('auditProcess', auditProcessService, domain, tipSharedService, notificationService);
         this.amTypeListGridContainer = 'amTypeListGridContainer';
         this.findFormLoaded = {};
         this.userData = this.dataService.getUser().getUserData();
@@ -245,13 +249,13 @@ export class AuditProcessComponent extends AuditProcessCommonController implemen
             });
     }
 
-    reloadList(data) {
+    reloadList(data: AuditListResponseDTO) {
         this.domain.clearAndInitiate();
         this.domain.setAuditList(data.auditResponseDTO);
         if (data.auditResponseDTO.length > 0 && data.auditResponseDTO.length - 1 > this.domain.currentAuditRecordIndex - 1) {
             this.domain.currentAuditRecordIndex--;
             this.setRecord(this.domain.currentGridResults[this.domain.currentAuditRecordIndex], this);
-        } else if (data.length == 1) {
+        } else if (data.auditResponseDTO.length == 1) {
             this.domain.currentAuditRecordIndex == 0;
             this.setRecord(this.domain.currentGridResults[this.domain.currentAuditRecordIndex], this);
         } else {
@@ -516,10 +520,6 @@ export class AuditProcessComponent extends AuditProcessCommonController implemen
         this.domain.dispatchEvent('AM_REASSIGN');
     }
 
-    setCaRequired(val) {
-        this.domain.caRequired = val;
-    }
-
     viewGenerateCAButton() {
         let canView = false;
         if (this.tipSharedService.stateInfoService.getCurrentState() == 'app.auditprocess.auditresult' && this.domain.caRequired) {
@@ -614,9 +614,9 @@ export class AuditProcessComponent extends AuditProcessCommonController implemen
                 if (data.message) {
                     this.tipSharedService.uiRouter.stateService.go('error', { "data": data.message });
                 } else {
-                    let AuditList = this.domain.getAuditList();
-                    AuditList[this.domain.currentAuditRecordIndex] = data.amRecord;
-                    this.domain.setAuditList(AuditList);
+                    let auditList = this.domain.getAuditList();
+                    auditList[this.domain.currentAuditRecordIndex] = data.amRecord;
+                    this.domain.setAuditList(auditList);
                     this.domain.setSelectedListRow(data.amRecord);
                     this.setRecord(data.amRecord, this);
                     this.domain.dispatchEvent('AM_RECORD_CHANGED');

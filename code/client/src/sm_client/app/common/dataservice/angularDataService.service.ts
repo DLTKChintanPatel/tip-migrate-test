@@ -6400,7 +6400,7 @@ getExportLicenseAuditTrailData(params: ExportLicenseGetRequestDTO) {
         return this.doPut<AuditSaveResponseDTO>('audit/updateCriteria', params, hideLoadPanel);
     }
 
-    saveAuditRecord(params: SaveAuditRequestDTO, cleanup: boolean) {
+    saveAuditRecord(params: SaveAuditRequestDTO, cleanup: boolean = false) {
         if (cleanup) {
             return this.doSyncPut<AuditSaveResponseDTO>('audit/cleanup', params);
         } else {

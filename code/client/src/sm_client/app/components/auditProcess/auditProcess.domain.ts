@@ -12,6 +12,8 @@ import { BaseInterface } from "../../common/dataservice/domain/baseInterface.mod
 import { CriteriaDetailsResponseDTO } from "../../common/dataservice/dto/criteriaDetailsResponseDTO.model";
 import { LazyLoadedChildHelper } from "../../sharedTools/LazyLoadedChildHelper";
 import { TipInfoDrilldownComponent } from "../common/tipInfoDrilldown/tipInfoDrilldown.component";
+import { SupplierContactDTO } from "../../common/dataservice/dto/supplierContactDTO.model";
+import { SavedCriteriaListResponseDTO } from "../../common/dataservice/dto/savedCriteriaListResponseDTO.model";
 
 export type AuditProcessDomainEventType = "AM_RECORD_SAVE" | "AM_RELOAD" | "AM_RECORD_CHANGED" 
     | "AM_INITIATE" | "AM_PREVIEW" | "AM_REASSIGN" | "AM_GENERATE_CA" | "AM_OFFLINE_AUDIT" 
@@ -26,7 +28,9 @@ export interface AmRecordAndDescriptionDTOModified extends AmRecordAndDescriptio
     supplierList?: string[],
     siteCodeList?: string[],
     isObjCommentModified?: string,
-    objCommentText?: string
+    objCommentText?: string,
+    isAuditRemarkTextRevised?: string,
+    auditRemarksText?: string
 }
 
 export interface AuditIdentificationResponseDTOModified extends Omit<AuditIdentificationResponseDTO, modifiedType>, BaseInterface {
@@ -43,15 +47,15 @@ export class AuditProcessDomain extends EventQueueService<AuditProcessDomainEven
     locationCodes: string[];
     fracasIdentifierList: string[];
     factoryCodes: string[];
-    defaultContacts: string[];
+    defaultContacts: SupplierContactDTO[];
     currentAuditRecordIndex: number;
     lockedSn: number;
     amPwadmin: AmPwadmin;
-    query: any;
+    query: QueryBuilderQueryType;
     caRequired: boolean;
-    auditCriteriaAndDetails: any;
+    auditCriteriaAndDetails: SavedCriteriaListResponseDTO;
     recordChanged: boolean;
-    auditResults: any[];
+    auditResults: AuditListResultDTO[];
     currentGridResults: AuditListResultDTO[];
     auditListGridState: string;
     auditTypeListGridState: string;
@@ -69,7 +73,7 @@ export class AuditProcessDomain extends EventQueueService<AuditProcessDomainEven
     lockedByOther: boolean;
     recordLockStatusMessage: string;
     amRecord: AmRecordAndDescriptionDTOModified;
-    stateToReturn: any;
+    stateToReturn: string;
     lastQuery: QueryBuilderQueryType;
     qfQuery: QueryBuilderQueryType;
     ignoreUrl: boolean;
@@ -86,7 +90,7 @@ export class AuditProcessDomain extends EventQueueService<AuditProcessDomainEven
         this.currentAuditRecordIndex = 0;
         this.lockedSn = 0;
         this.amPwadmin = null;
-        this.query = "";
+        this.query = {};
         this.caRequired = false;
         this.auditCriteriaAndDetails = null;
         this.recordChanged = false;
@@ -101,7 +105,7 @@ export class AuditProcessDomain extends EventQueueService<AuditProcessDomainEven
     }
 
     clear() {
-        
+        this.clearAndInitiate();
     }
 
     clearAndInitiate() {
@@ -109,7 +113,7 @@ export class AuditProcessDomain extends EventQueueService<AuditProcessDomainEven
         this.currentGridResults = [];
         this.auditListGridState = "";
         this.auditTypeListGridState = "";
-        this.auditIdentificationTabParams = "";
+        this.auditIdentificationTabParams = null;
         this.auditResultsTabParams = "";
         this.selectedListRow = null;
         this.amType = [];
@@ -127,7 +131,7 @@ export class AuditProcessDomain extends EventQueueService<AuditProcessDomainEven
         return this.currentGridResults;
     }
 
-    setQuery(params) {
+    setQuery(params: QueryBuilderQueryType) {
         this.query = params;
     }
 
@@ -150,7 +154,7 @@ export class AuditProcessDomain extends EventQueueService<AuditProcessDomainEven
         this.selectedListRow = selectedListRow;
     }
 
-    setAuditList(auditList) {
+    setAuditList(auditList: AuditListResultDTO[]) {
         this.auditResults = auditList;
     }
 
@@ -158,21 +162,21 @@ export class AuditProcessDomain extends EventQueueService<AuditProcessDomainEven
         return this.auditResults;
     }
 
-    setAuditListState(state) {
+    setAuditListState(state: string) {
         this.auditListGridState = state;
     }
 
-    setAuditTypeListState(state) {
-        this.auditTypeListGridState = state;
-    }
+    // setAuditTypeListState(state) {
+    //     this.auditTypeListGridState = state;
+    // }
 
     getAuditListState() {
         return this.auditListGridState;
     }
 
-    getAuditTypeListState() {
-        return this.auditTypeListGridState;
-    }
+    // getAuditTypeListState() {
+    //     return this.auditTypeListGridState;
+    // }
 
     setAuditIdentificationParams(params) {
         this.auditIdentificationTabParams = params;

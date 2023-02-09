@@ -49,6 +49,7 @@ import { CriteriaDetailsResponseDTO } from 'src/sm_client/app/common/dataservice
 import { SaveAuditRequestDTO } from 'src/sm_client/app/common/dataservice/dto/saveAuditRequestDTO.model';
 import { AuditIdentificationRequestDTO } from 'src/sm_client/app/common/dataservice/dto/auditIdentificationRequestDTO.model';
 import { InfoDrillDownType } from 'src/sm_client/app/common/dataservice/dto/infoDrilldownRequestDTO.model';
+import { NotificationService } from 'src/sm_client/app/common/notification/notification.svc';
 
 type SetParamsType = {
     supplier?: string,
@@ -85,7 +86,6 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
     fromAssignedTo: boolean;
     fromToBeAudited: boolean;
     supplierMRUValues: string[];
-    notificationService: any;
     amsn: string;
     standardAuditObjectiveAttachSettings: TipAttachmentSettings;
     sortableOptionsAdminDrawer: TipUiSortableOptions;
@@ -221,8 +221,9 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
             public auditProcessService: AuditProcessService,
             public domain: AuditProcessDomain,
             public amTypeDomain: AmTypeDomain,
-            public tipSharedService: TipSharedService) {
-        super('auditIdentification', auditProcessService, domain, tipSharedService);
+            public tipSharedService: TipSharedService,
+            public notificationService: NotificationService) {
+        super('auditIdentification', auditProcessService, domain, tipSharedService, notificationService);
 
         
         this.showRecordLinkData = false;

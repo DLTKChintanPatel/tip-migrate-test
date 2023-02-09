@@ -17,6 +17,7 @@ import { TipPivotGridHelper } from '../../tipBasicComponents/tip-pivot-grid/tip-
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 import { TipPivotGridConfig } from '../../tipBasicComponents/tip-pivot-grid/tip-pivot-grid.types';
 import { AuditListResultDTO } from 'src/sm_client/app/common/dataservice/dto/auditListResultDTO.model';
+import { NotificationService } from 'src/sm_client/app/common/notification/notification.svc';
 
 @Component({
     selector: 'audit-list',
@@ -50,9 +51,10 @@ export class AuditListComponent extends AuditProcessCommonController implements 
     constructor(private auditListService: AuditListService, 
             public auditProcessService: AuditProcessService, 
             public domain: AuditProcessDomain,
+            public notificationService: NotificationService,
             public tipSharedSevice: TipSharedService) {
         
-        super('auditList', auditProcessService, domain, tipSharedSevice);
+        super('auditList', auditProcessService, domain, tipSharedSevice, notificationService);
 
         this.gridContainer = this.enums.AUDIT_LIST_GRID_CONTAINER;
         this.auditListGenericName = this.enums.AUDIT_LIST_GRID_GENERIC_NAME;

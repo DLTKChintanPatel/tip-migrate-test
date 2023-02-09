@@ -17,6 +17,7 @@ import { ElementSpecificDataDTO } from '../../common/dataservice/dto/elementSpec
 import { DataSegmentFindFormComponent, DataSegmentFindFormEvent } from '../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component';
 import { CustomElementDTO } from '../../common/dataservice/dto/customElementDTO.model';
 import { CustomElementGetRequestDTO } from '../../common/dataservice/dto/customElementGetRequestDTO.model';
+import { NotificationService } from '../../common/notification/notification.svc';
 
 export class AuditProcessCommonController extends BaseComponentController {
     isAmSchedulingDisabled: boolean;
@@ -33,7 +34,6 @@ export class AuditProcessCommonController extends BaseComponentController {
     isCustomElementUpdated: boolean;
     adminDrawerView: TipQaUiElement[] = [];
     isFromAmUIConfig: any;
-    notificationService: any;
     lookUpUIElementById: Map<TipQaUiElementId, TipQaUiElement>;
     dataSegmentFindForm = new LazyLoadedChildHelper<DataSegmentFindFormComponent>();
     amTypeDomain: any;
@@ -43,7 +43,8 @@ export class AuditProcessCommonController extends BaseComponentController {
     constructor(public name: string, 
         public auditProcessService: AuditProcessService,
         public domain: AuditProcessDomain,
-        public tipSharedService: TipSharedService) {
+        public tipSharedService: TipSharedService,
+        public notificationService: NotificationService) {
         super(name, tipSharedService.dataService, tipSharedService.uiRouter, domain, tipSharedService);
     }
 
@@ -703,5 +704,9 @@ export class AuditProcessCommonController extends BaseComponentController {
 
     dataModified() {
         // this is a placeholder method, the child class should implement this method
+    }
+
+    setCaRequired(val) {
+        this.domain.caRequired = val;
     }
 }

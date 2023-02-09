@@ -10,6 +10,7 @@ import { TipInfoDrilldownModule } from "../common/tipInfoDrilldown/tipInfoDrilld
 import { TipAuditTrailModule } from "../tipProcessComponents/tip-audit-trail/tip-audit-trail.module";
 import { TipEmailReportModule } from "../tipBasicComponents/tip-email-report/tip-email-report.module";
 import { TipDownloadFileModule } from './../tipBasicComponents/tip-download-file/tip-download-file.module';
+import { AuditResultModule } from "./auditResult/auditResult.module";
 
 @NgModule({
     imports: [
@@ -20,6 +21,7 @@ import { TipDownloadFileModule } from './../tipBasicComponents/tip-download-file
         GridModule,
         AuditListModule,
         AuditIdentificationModule,
+        AuditResultModule,
         TipInfoDrilldownModule,
         TipAuditTrailModule,
         TipEmailReportModule,
