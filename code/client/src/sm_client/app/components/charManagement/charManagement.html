@@ -61,7 +61,7 @@
                         {{vari[0].LIST}}
                     </a>
                 </li>
-                <li role="presentation" ui-sref-active="active" *ngIf="domain.currentSelectedRecord.gCharMngmntPartNumRel.rStatus != 'I' && domain.currentSelectedRecord.rStatus != 'I'">
+                <li role="presentation" ui-sref-active="active" *ngIf="domain.currentSelectedRecord?.gCharMngmntPartNumRel?.rStatus != 'I' && domain.currentSelectedRecord?.rStatus != 'I'">
                     <a id="tab_7_clause_id" attr.title="{{vari[0].CHARECTERISTICS}}" class="inner_tab wrap-lablel" ui-sref="app.charmanagement.charmanagementformview" aria-controls="tab_disposition"
                         role="tab">
                         {{vari[0].CHARECTERISTICS}}
