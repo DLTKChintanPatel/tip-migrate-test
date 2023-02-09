@@ -1,0 +1,42 @@
+import { NgModule } from "@angular/core";
+import { UIRouterModule } from "@uirouter/angular";
+import { riSpecificCriteriaQueryState } from './riSpecificCriteriaQuery.state';
+import { RiSpecificCriteriaQuery } from './riSpecificCriteriaQuery.component';
+import { TipAttributeDirectivesModule } from '../../../../common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { FormsModule } from "@angular/forms";
+import { CommonModule } from '@angular/common';
+import { DxCheckBoxModule } from "devextreme-angular";
+import { GenericCodeMaintenanceQueryModule } from "../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.module";
+import { GenericCodeMaintenanceQueryButtonRowModule } from "../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.module";
+import { PartNumberFindFormModule } from "../../../common/findFormAngular/partNumberFindForm/partNumberFindForm.module";
+import { CustomerFindFormModule } from "../../../common/findFormAngular/customerFindForm/customerFindForm.module";
+import { LoginIdFindFormModule } from "../../../common/findFormAngular/loginIdFindForm/loginIdFindForm.module";
+import { ManufacturerFindFormModule } from "../../../common/findFormAngular/manufacturerFindForm/manufacturerFindForm.module";
+import { SkillLevelFindFormModule } from "../../../common/findFormAngular/skillLevelFindForm/skillLevelFindForm.module";
+import { SupplierFindFormModule } from "../../../common/findFormAngular/supplierFindForm/supplierFindForm.module";
+
+@NgModule({
+  imports: [
+    CommonModule,
+    FormsModule,
+    TipAttributeDirectivesModule,
+    DxCheckBoxModule,
+    GenericCodeMaintenanceQueryModule,
+    GenericCodeMaintenanceQueryButtonRowModule,
+    PartNumberFindFormModule,
+    SupplierFindFormModule,
+    CustomerFindFormModule,
+    ManufacturerFindFormModule,
+    LoginIdFindFormModule,
+    SkillLevelFindFormModule,
+    UIRouterModule.forChild({
+      states: [
+        riSpecificCriteriaQueryState
+      ]
+    }),
+  ],
+  declarations: [RiSpecificCriteriaQuery]
+})
+class RiSpecificCriteriaQueryModule { }
+
+export { RiSpecificCriteriaQueryModule };

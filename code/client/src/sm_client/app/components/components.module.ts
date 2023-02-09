@@ -106,7 +106,11 @@ import { DmTypeModule } from "./codeMaintenance/dmType/dmType.module";
 import { GageRRModule } from "./gageAndTool/process/gageRR/gageRR.module";
 import { OperationCodeModule } from "./codeMaintenance/operationCode/operationCode.module";
 import { RecordToolUsageModule } from "./gageAndTool/process/transactions/recordToolUsage/recordToolUsage.module"
+import { ProcessMonthlyResultsModule } from "./processMonthlyResults/processMonthlyResults.module";
 import { SpecificCriteriaModule } from "./codeMaintenance/specificCriteria/specificCriteria.module";
+import { ApprovalGroupModule } from "./codeMaintenance/approvalGroup/approvalGroup.module";
+import { RiParametersModule } from "./riAdministration/riParameters/riParameters.module";
+import { RiSpecificCriteriaModule } from "./riAdministration/riSpecificCriteria/riSpecificCriteria.module";
 
 import { ChTypeModule } from "./complaintHandling/chAdministration/chModuleSetup/chType/chType.module";
 
@@ -220,8 +224,13 @@ import { ChTypeModule } from "./complaintHandling/chAdministration/chModuleSetup
      OperationCodeModule,
     IssuedToUpdateModule,
     RecordToolUsageModule,
+    ProcessMonthlyResultsModule,
+    ApprovalGroupModule,
     SpecificCriteriaModule,
     ChTypeModule,
+    DataSegmentExportModule,
+    RiParametersModule,
+    RiSpecificCriteriaModule,
   ],
   entryComponents: []
 })
