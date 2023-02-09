@@ -56,7 +56,7 @@
                     <div class="col-md-4" style="height: 58px; padding-top: 30px;">
                         <label>
                             <input type="checkbox" class="ng-pristine ng-untouched ng-valid ng-empty"  [(ngModel)]="domain.dmData.dmRecord.revSupersedesPreRev"
-                                [disabled]="isStatusViewOnly || domain.dmTypeInDM.lockSupersededFld === 'T' || domain.selectedListRow.dmStatus === 'VD'"
+                                [disabled]="isStatusViewOnly || domain.dmType.lockSupersededFld === 'T' || domain.selectedListRow.dmStatus === 'VD'"
                                 tipTrueFalseValue trueValue="T" falseValue="F"
                                 (ngModelChange)="dataUpdated()"
                                 (focus)="helpModalListener(vari[0].REVISION_SUPERSEDES_PREVIOUS_REVISIONS, 'Revision_Supersedes_Previous', '5625ae08bff84b2638c7c120fe4fecb93d235dbaa752a66145b3ac8d12239eec:4')" />
@@ -67,7 +67,7 @@
                         <label for="docReviewDate">{{vari[0].DATE_PERIODIC_REVIEW_DUE}}</label>
                         <tip-date-field type="date" 
                             class-name="form-control input-sm" 
-                            ng-readonly="isStatusViewOnly || domain.dmTypeInDM.alwEditPeriodicReview === 'P' || domain.selectedListRow.dmStatus === 'VD'"
+                            [readOnly]="isStatusViewOnly || domain.dmType.alwEditPeriodicReview === 'P' || domain.selectedListRow.dmStatus === 'VD'"
                             [(ngModel)]="domain.dmData.dmRecord.docReviewDate" (ngModelChange)="dataUpdated()" 
                             [min]="currentDate"
                             max="9999-12-31"

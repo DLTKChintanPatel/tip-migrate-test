@@ -411,7 +411,6 @@ export class DmRelease extends DmProcessCommonController implements OnInit, OnDe
 		copyProperties(this.domain.dmData.dmRecord, params);
         params.keywordsUpdated = false;
         if (this.domain.dmData && this.domain.dmData.attachedDocuments && this.domain.dmData.attachedDocuments.length > 0) {
-            params.createAttach = this.domain.dmData.attachedDocuments[0];
             params.filename = this.domain.dmData.attachedDocuments[0].filename;
         }
         params.docReviewDate = params.docReviewDate ? dateToFrmtDate(params.docReviewDate) : null;
