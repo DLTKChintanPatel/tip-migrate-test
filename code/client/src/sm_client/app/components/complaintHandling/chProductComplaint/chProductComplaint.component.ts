@@ -1,5 +1,5 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from "@angular/core";
-import { any, StateParams } from "@uirouter/core";
+import {  StateParams } from "@uirouter/core";
 import { ChProductComplaintDTO } from "src/sm_client/app/common/dataservice/dto/chProductComplaintDTO.model";
 import { NotificationService } from "src/sm_client/app/common/notification/notification.svc";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
@@ -217,12 +217,6 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
     letterListGridConfig: TipGridConfig<ChLetterListResponseDTO>;
 
     chStdDisElement: TipQaUiElement;
-    // chStdDisElement: {
-    //     id:         string;
-    //     isReadOnly: boolean;
-    //     dataSource: any;
-    //     bindValue:  any;
-    // };
 
 
     @ViewChildren(TipQaUiComponent) elementComponentList!: QueryList<TipQaUiComponent>;

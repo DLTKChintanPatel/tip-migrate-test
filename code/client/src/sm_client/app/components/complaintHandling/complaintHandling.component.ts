@@ -14,21 +14,19 @@ import { NotificationService } from "../../common/notification/notification.svc"
 import { StateInfoService } from "../../common/stateInfoService/stateInfoService.service";
 import { TipSharedService } from "../../sharedTools/tipSharedService.service";
 import { GRID_CONTAINERS_GENERIC_NAMES, INFO_DRILLDOWN_TYPE, MESSAGE_DIALOG_BOX } from "../common/enums-angular";
-import { openLinkedNcCreationPrompt } from "../common/linkedNcCreationPrompt/linkedNcCreationPrompt.controller";
 import { runClockOn } from "../common/sfeClock/sfeClock.controller";
-import { getGridInstance, gridDoubleClick } from "../grid/grid.controller";
 import MessageDialogBoxService from "../messageDialogBox/messageDialogBox.service";
 import { showFirstPane, hideFirstPane } from "../splitter/splitter";
-import { GridComponent } from "../tipBasicComponents/grid/grid.component";
+import { GridComponent, gridDoubleClick } from "../tipBasicComponents/grid/grid.component";
 import { TipGridConfig } from "../tipBasicComponents/grid/grid.types";
 import { GridHelper } from "../tipBasicComponents/grid/gridHelper.util";
 import { ComplaintHandlingDomain } from "./complaintHandling.domain";
 import { ComplaintHandlingService } from "./complaintHandling.service";
-import { ComplaintHandlingCommonController, ExtendedChRecordType } from "./complaintHandlingCommon.controller";
+import { ComplaintHandlingCommonController } from "./complaintHandlingCommon.controller";
 import $log from 'hlog';
 import { ChListDTO } from "../../common/dataservice/dto/chListDTO.model";
 import { ChTypeReportListsResponseDTO } from "../../common/dataservice/dto/chTypeReportListsResponseDTO.model";
-import { SupplierRestrictionObj, TipPair } from "../../types/tipBasicTypes";
+import { TipPair } from "../../types/tipBasicTypes";
 import { hideModal, showModal } from "../../utils/htmlComponentUtils";
 import { TipDownloadFileComponent } from "../tipBasicComponents/tip-download-file/tip-download-file.component";
 import { TipAttachmentBarComponent } from "../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
@@ -46,15 +44,11 @@ import { TipInfoDrilldownComponent } from "../common/tipInfoDrilldown/tipInfoDri
 import { LoginIdFindFormComponent, LoginIdFindFormEvent } from "../common/findFormAngular/loginIdFindForm/loginIdFindForm.component";
 import { FindFormLoginIdDTO } from "../../common/dataservice/dto/findFormLoginIdDTO.model";
 import { ChProductComplaintListDTO } from "../../common/dataservice/dto/chProductComplaintListDTO.model";
-import { ChEvaluationDTO } from "../../common/dataservice/dto/chEvaluationDTO.model";
 import { BusinessUnitOnlyRequestDTO } from "../../common/dataservice/dto/businessUnitOnlyRequestDTO.model";
-import { ChProductComplaintDTO } from "../../common/dataservice/dto/chProductComplaintDTO.model";
-import { LinkedCaCreationParams, TipLinkedCaCreationPromptComponent } from "../tipProcessComponents/tip-linked-ca-creation-prompt/tip-linked-ca-creation-prompt.component";
+import { TipLinkedCaCreationPromptComponent } from "../tipProcessComponents/tip-linked-ca-creation-prompt/tip-linked-ca-creation-prompt.component";
 import { Nonconform } from "../../common/dataservice/domain/nonconform.model";
 import { ChSerialEvaluationListResponseDTO } from "../../common/dataservice/dto/chSerialEvaluationListResponseDTO.model";
 import { ChEvaluationListDTO } from "../../common/dataservice/dto/chEvaluationListDTO.model";
-import { ChSerialProductDTO } from "../../common/dataservice/dto/chSerialProductDTO.model";
-import { ChSerialEvaluation } from "../../common/dataservice/domain/chSerialEvaluation.model";
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from "../../utils/dxUtils/dxHtmlUtils";
 import { FindFormLoginIdRequestDTO } from "../../common/dataservice/dto/findFormLoginIdRequestDTO.model";
 import { SubscriptionIdentifierListRequestDTO } from "../../common/dataservice/dto/subscriptionIdentifierListRequestDTO.model";
@@ -555,133 +549,9 @@ export class ComplaintHandlingComponent extends ComplaintHandlingCommonControlle
         return (this.domain.currentGridResults && !this.isEditingRecord() && this.domain.currentChRecordIndex < (this.domain.currentGridResults.length - 1)) ? true : false;
     }
 
-    allowReverse(): boolean {
-        let row: ChListDTO = this.domain.getSelectedListRow();
-        if (!row) {
-            return false;
-        }
-        if (row.chStatus === 'NEW' || row.chStatus === 'VD') {
-            return false;
-        }
-        if (this.domain.lockedByOther) {
-            return false;
-        }
-        if ((this.domain.getPwadmin().alwRvrsRvsCls !== 'T' || (this.domain.chData && this.domain.chData.chTypeObject && this.domain.chData.chTypeObject.alwRvrsFromCls !== 'T')) && row.chStatus === 'CLS') {
-            return false;
-        }
-
-        if (this.domain.getPwadmin().alwRvrsRvsOther === 'T' && row.chStatus === 'WE' &&
-            !(this.checkCurrentPage('evaluation') || this.checkCurrentPage('causecorrectiveaction') || this.checkCurrentPage('approvals') ||
-                this.checkCurrentPage('closure') || this.checkCurrentPage('list') || this.checkCurrentPage('actionhistory'))) {
-            return true;
-        }
-        // $log.info('getChData: ',  this.domain.getChData());
-        // $log.info('CHTypeObject: ',  this.domain.getChData().chTypeObject);
-        if (this.domain.getPwadmin().alwRvrsRvsOther === 'T' && row.chStatus === 'WCA' &&
-            !(this.checkCurrentPage('causecorrectiveaction') ||
-                (this.checkCurrentPage('evaluation') &&
-                    this.domain.getChData() &&
-                    this.domain.getChData().chTypeObject &&
-                    this.domain.getChData().chTypeObject.activateWe != 'T') ||
-                this.checkCurrentPage('approvals') ||
-                this.checkCurrentPage('closure') || this.checkCurrentPage('list') || this.checkCurrentPage('actionhistory'))) {
-            return true;
-        }
-        if (this.domain.getPwadmin().alwRvrsRvsOther === 'T' && row.chStatus === 'WA' &&
-            !(this.checkCurrentPage('approvals') ||
-                (this.checkCurrentPage('evaluation') &&
-                    this.domain.getChData() &&
-                    this.domain.getChData().chTypeObject &&
-                    this.domain.getChData().chTypeObject.activateWe != 'T') ||
-                (this.checkCurrentPage('causecorrectiveaction') &&
-                    this.domain.getChData() &&
-                    this.domain.getChData().chTypeObject &&
-                    this.domain.getChData().chTypeObject.activateWca != 'T') ||
-                    this.checkCurrentPage('approvals') ||
-                    this.checkCurrentPage('closure') || this.checkCurrentPage('list') || this.checkCurrentPage('actionhistory'))) {
-            return true;
-        }
-
-        if (this.domain.getPwadmin().alwRvrsRvsOther === 'T' && row.chStatus === 'WCL' &&
-            !(this.checkCurrentPage('closure') ||
-                (this.checkCurrentPage('evaluation') &&
-                    this.domain.getChData() &&
-                    this.domain.getChData().chTypeObject &&
-                    this.domain.getChData().chTypeObject.activateWe != 'T') ||
-                (this.checkCurrentPage('causecorrectiveaction') &&
-                    this.domain.getChData() &&
-                    this.domain.getChData().chTypeObject &&
-                    this.domain.getChData().chTypeObject.activateWca != 'T') ||
-                (this.checkCurrentPage('approvals') &&
-                    this.domain.getChData() &&
-                    this.domain.getChData().chTypeObject &&
-                    this.domain.getChData().chTypeObject.activateWa != 'T') ||
-                this.checkCurrentPage('list') || this.checkCurrentPage('actionhistory'))) {
-            return true;
-        }
-        if (this.domain.getPwadmin().alwRvrsRvsCls === 'T' && row.chStatus === 'CLS' &&
-            !(this.checkCurrentPage('list') ||
-                (this.checkCurrentPage('evaluation') &&
-                    this.domain.getChData() &&
-                    this.domain.getChData().chTypeObject &&
-                    this.domain.getChData().chTypeObject.activateWe == 'F') ||
-                (this.checkCurrentPage('causecorrectiveaction') &&
-                    this.domain.getChData() &&
-                    this.domain.getChData().chTypeObject &&
-                    this.domain.getChData().chTypeObject.activateWca == 'F') ||
-                (this.checkCurrentPage('approvals') &&
-                    this.domain.getChData() &&
-                    this.domain.getChData().chTypeObject &&
-                    this.domain.getChData().chTypeObject.activateWa == 'F') ||
-                this.checkCurrentPage('actionhistory')) &&
-            this.domain.getChData() && this.domain.getChData().chTypeObject && this.domain.getChData().chTypeObject.alwRvrsFromCls === 'T') {
-            return true;
-        }
-        return false;
-    }
-
-    allowSubscription(): boolean {
-        return  this.domain.userHasEditAccess && this.domain.headerInfo.chSubscriptionChsn && this.domain.getPwadmin() && (this.domain.getPwadmin().allowSubscribeOwnLogin === 'T' || this.domain.getPwadmin().allowSubscribeAllLogin === 'T')
-                    && this.domain.relatedChTypeAllowsEdit;
-    }
-
-    allowNcCreate(): boolean {
-        let result: boolean = false;
-        if (this.domain.ncPwadmin &&
-                this.domain.ncPwadmin.allowDocumentCreation == 'T' &&
-                this.domain.chData && this.domain.chData.chTypeObject && this.domain.chData.chTypeObject.usingNcTrace == 'T' &&
-                this.domain.userHasEditAccess &&
-                !this.domain.lockedByOther &&
-                (this.domain.chData.chRecord.chStatus == 'WE' || this.domain.chData.chRecord.chStatus == 'WCA') &&
-                this.domain.chData.chProductComplaint && this.domain.chData.chProductComplaint.length > 0 &&
-                (this.domain.sName == 'chcausecorrectiveaction' || this.domain.sName == 'chclosure' || this.domain.sName == 'chevaluation' || this.domain.sName == 'chproductcomplaint') &&
-                this.domain.relatedChTypeAllowsEdit
-                && this.userData.businessUnitObj.buIsMasterBu == 'F') {
-            result = true;
-        }
-        return result;
-    }
-
-    allowCaCreate(): boolean {
-        return (
-            (this.domain.caPwadmin &&
-                this.domain.caPwadmin.allowDocumentCreation == 'T' &&
-                this.domain.chData && this.domain.chData.chTypeObject && this.domain.chData.chTypeObject.usingCaTrace == 'T' &&
-                this.domain.userHasEditAccess &&
-                !this.domain.lockedByOther &&
-                (this.domain.chData.chRecord.chStatus == 'WE' || this.domain.chData.chRecord.chStatus == 'WCA') &&
-                (this.domain.sName == 'chcausecorrectiveaction' || this.domain.sName == 'chclosure' || this.domain.sName == 'chevaluation' || this.domain.sName == 'chproductcomplaint') &&
-                this.domain.chData.chProductComplaint && this.domain.chData.chProductComplaint.length > 0) ? true : false &&
-                this.domain.relatedChTypeAllowsEdit);
-    }
-
     // allowModifyKeyData(): boolean {
     //     return this.keyDataChsn && this.domain.getPwadmin().allowEditKeyData === 'T' && (this.domain.chData && this.domain.chData.seralized);
     // }
-
-    checkCurrentPage(pageName: string): boolean {
-        return this.currentStateName.indexOf(pageName) != -1;
-    }
 
     canDelete(): boolean {
         return false;
@@ -1082,14 +952,14 @@ export class ComplaintHandlingComponent extends ComplaintHandlingCommonControlle
             angular.element("#stickySidebar").show();
             angular.element("#shopFloorUiTop").show();
             angular.element('#pageContent').removeClass("no-margin");
-            if (this.currentStateName.includes("app.shopfloorexecution.sfecomplainthandling")) {
+            if (this.tipSharedService.stateInfoService.getCurrentState().includes("app.shopfloorexecution.sfecomplainthandling")) {
                 showFirstPane("ShopFloorSplitter");
             }
         } else {
             angular.element("#stickySidebar").hide();
             angular.element("#shopFloorUiTop").hide();
             angular.element('#pageContent').addClass("no-margin");
-            if (this.currentStateName.includes("app.shopfloorexecution.sfecomplainthandling")) {
+            if (this.tipSharedService.stateInfoService.getCurrentState().includes("app.shopfloorexecution.sfecomplainthandling")) {
                 hideFirstPane("ShopFloorSplitter");
             }
         }
@@ -1957,7 +1827,7 @@ export class ComplaintHandlingComponent extends ComplaintHandlingCommonControlle
                 } else {
                     this.caIdentificationStateRedirectionParams = {
                         "casn": caRecord.casn, 
-                        "caReturnState": this.currentStateName
+                        "caReturnState": this.tipSharedService.stateInfoService.getCurrentState()
                     }
                     this.tipSharedService.uiRouter.stateService.go("app.correctiveaction.caidentification", this.caIdentificationStateRedirectionParams);
                 }
@@ -1995,7 +1865,7 @@ export class ComplaintHandlingComponent extends ComplaintHandlingCommonControlle
                     } else {
                         this.ncIdentificationStateRedirectionParams = {
                             "ncsn": ncRecord.ncsn, 
-                            "stateToReturn": this.currentStateName
+                            "stateToReturn": this.tipSharedService.stateInfoService.getCurrentState()
                         }
                         this.tipSharedService.uiRouter.stateService.go("app.nonconformance.ncidentification", this.ncIdentificationStateRedirectionParams);
                     }
@@ -2028,7 +1898,7 @@ export class ComplaintHandlingComponent extends ComplaintHandlingCommonControlle
                     } else {
                         this.ncIdentificationStateRedirectionParams = {
                             "ncsn": ncRecord.ncsn, 
-                            "stateToReturn": this.currentStateName
+                            "stateToReturn": this.tipSharedService.stateInfoService.getCurrentState()
                         }
                         this.tipSharedService.uiRouter.stateService.go("app.nonconformance.ncidentification", this.ncIdentificationStateRedirectionParams);
                     }

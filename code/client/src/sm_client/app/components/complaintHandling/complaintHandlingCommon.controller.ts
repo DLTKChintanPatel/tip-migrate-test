@@ -11,9 +11,8 @@ import MessageDialogBoxService from "../messageDialogBox/messageDialogBox.servic
 import $log from 'hlog';
 import { ChListDTO } from "../../common/dataservice/dto/chListDTO.model";
 import { ChIdentification } from "../../common/dataservice/domain/chIdentification.model";
-import { dateToFrmtDate, dateToFrmtDateDetailedWithoutAmPm, frmtDateDetailedToDate, frmtDateToDate } from "../../utils/dateUtils";
+import { dateToFrmtDate, dateToFrmtDateDetailedWithoutAmPm, frmtDateToDate } from "../../utils/dateUtils";
 import { ChCca } from "../../common/dataservice/domain/chCca.model";
-import { DmNumberFindFormModule } from "../common/findFormAngular/dmNumberFindForm/dmNumberFindForm.module";
 import { ChRecordGetRequestDTO } from "../../common/dataservice/dto/chRecordGetRequestDTO.model";
 import { firstValueFrom } from "../../utils/observableUtils";
 import { RecordLockStatusDTO } from "../../common/dataservice/dto/recordLockStatusDTO.model";
@@ -21,7 +20,7 @@ import { RecordLockingRequestDTO } from "../../common/dataservice/dto/recordLock
 import { generateRecordLockInfoMessage } from "../../utils/recordLockUtils";
 import { ComplaintCleanupRequestDTO } from "../../common/dataservice/dto/complaintCleanupRequestDTO.model";
 import { InfoDrilldownRequestDTO } from "../../common/dataservice/dto/infoDrilldownRequestDTO.model";
-import { TipAttachmentBarComponent, TipAttachmentSettings } from "../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
+import { TipAttachmentSettings } from "../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import { ChType } from "../../common/dataservice/domain/ChType.model";
 import { ComplaintHandlingDTO } from "../../common/dataservice/dto/complaintHandlingDTO.model";
 import { ChProductComplaintDTO } from "../../common/dataservice/dto/chProductComplaintDTO.model";
@@ -195,13 +194,13 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
         }
     }
 
-    setRecord(record: ChListDTO, skipBroadcast?: boolean) {
+    setRecord(record: ChListDTO, skipBroadcast?: boolean): void {
         if (record) {
             this.domain.relatedChTypeAllowsEdit = this.getChTypeAllowEdit();
             this.domain.setSelectedListRow(record);
             this.setReassignButton();
 
-            let request = {
+            let request: ChRecordGetRequestDTO = {
                 "loginId":        this.userData.loginId,
                 "businessUnit":   record.businessUnit,
                 "chsn":           record.chsn,
@@ -228,6 +227,131 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
     getChTypeAllowEdit(): boolean {
         return (!this.domain.chData || !this.domain.chData.chRecord
                     || this.userData.allowDenyMap.CHTypesEdit.includes(this.domain.chData.chRecord.chType));
+    }
+
+
+    allowReverse(): boolean {
+        let row: ChListDTO = this.domain.getSelectedListRow();
+        if (!row) {
+            return false;
+        }
+        if (row.chStatus === 'NEW' || row.chStatus === 'VD') {
+            return false;
+        }
+        if (this.domain.lockedByOther) {
+            return false;
+        }
+        if ((this.domain.getPwadmin().alwRvrsRvsCls !== 'T' || (this.domain.chData && this.domain.chData.chTypeObject && this.domain.chData.chTypeObject.alwRvrsFromCls !== 'T')) && row.chStatus === 'CLS') {
+            return false;
+        }
+
+        if (this.domain.getPwadmin().alwRvrsRvsOther === 'T' && row.chStatus === 'WE' &&
+            !(this.checkCurrentPage('evaluation') || this.checkCurrentPage('causecorrectiveaction') || this.checkCurrentPage('approvals') ||
+                this.checkCurrentPage('closure') || this.checkCurrentPage('list') || this.checkCurrentPage('actionhistory'))) {
+            return true;
+        }
+        // $log.info('getChData: ',  this.domain.getChData());
+        // $log.info('CHTypeObject: ',  this.domain.getChData().chTypeObject);
+        if (this.domain.getPwadmin().alwRvrsRvsOther === 'T' && row.chStatus === 'WCA' &&
+            !(this.checkCurrentPage('causecorrectiveaction') ||
+                (this.checkCurrentPage('evaluation') &&
+                    this.domain.getChData() &&
+                    this.domain.getChData().chTypeObject &&
+                    this.domain.getChData().chTypeObject.activateWe != 'T') ||
+                this.checkCurrentPage('approvals') ||
+                this.checkCurrentPage('closure') || this.checkCurrentPage('list') || this.checkCurrentPage('actionhistory'))) {
+            return true;
+        }
+        if (this.domain.getPwadmin().alwRvrsRvsOther === 'T' && row.chStatus === 'WA' &&
+            !(this.checkCurrentPage('approvals') ||
+                (this.checkCurrentPage('evaluation') &&
+                    this.domain.getChData() &&
+                    this.domain.getChData().chTypeObject &&
+                    this.domain.getChData().chTypeObject.activateWe != 'T') ||
+                (this.checkCurrentPage('causecorrectiveaction') &&
+                    this.domain.getChData() &&
+                    this.domain.getChData().chTypeObject &&
+                    this.domain.getChData().chTypeObject.activateWca != 'T') ||
+                    this.checkCurrentPage('approvals') ||
+                    this.checkCurrentPage('closure') || this.checkCurrentPage('list') || this.checkCurrentPage('actionhistory'))) {
+            return true;
+        }
+
+        if (this.domain.getPwadmin().alwRvrsRvsOther === 'T' && row.chStatus === 'WCL' &&
+            !(this.checkCurrentPage('closure') ||
+                (this.checkCurrentPage('evaluation') &&
+                    this.domain.getChData() &&
+                    this.domain.getChData().chTypeObject &&
+                    this.domain.getChData().chTypeObject.activateWe != 'T') ||
+                (this.checkCurrentPage('causecorrectiveaction') &&
+                    this.domain.getChData() &&
+                    this.domain.getChData().chTypeObject &&
+                    this.domain.getChData().chTypeObject.activateWca != 'T') ||
+                (this.checkCurrentPage('approvals') &&
+                    this.domain.getChData() &&
+                    this.domain.getChData().chTypeObject &&
+                    this.domain.getChData().chTypeObject.activateWa != 'T') ||
+                this.checkCurrentPage('list') || this.checkCurrentPage('actionhistory'))) {
+            return true;
+        }
+        if (this.domain.getPwadmin().alwRvrsRvsCls === 'T' && row.chStatus === 'CLS' &&
+            !(this.checkCurrentPage('list') ||
+                (this.checkCurrentPage('evaluation') &&
+                    this.domain.getChData() &&
+                    this.domain.getChData().chTypeObject &&
+                    this.domain.getChData().chTypeObject.activateWe == 'F') ||
+                (this.checkCurrentPage('causecorrectiveaction') &&
+                    this.domain.getChData() &&
+                    this.domain.getChData().chTypeObject &&
+                    this.domain.getChData().chTypeObject.activateWca == 'F') ||
+                (this.checkCurrentPage('approvals') &&
+                    this.domain.getChData() &&
+                    this.domain.getChData().chTypeObject &&
+                    this.domain.getChData().chTypeObject.activateWa == 'F') ||
+                this.checkCurrentPage('actionhistory')) &&
+            this.domain.getChData() && this.domain.getChData().chTypeObject && this.domain.getChData().chTypeObject.alwRvrsFromCls === 'T') {
+            return true;
+        }
+        return false;
+    }
+
+    allowSubscription(): boolean {
+        return  this.domain.userHasEditAccess && this.domain.headerInfo.chSubscriptionChsn && this.domain.getPwadmin() && (this.domain.getPwadmin().allowSubscribeOwnLogin === 'T' || this.domain.getPwadmin().allowSubscribeAllLogin === 'T')
+                    && this.domain.relatedChTypeAllowsEdit;
+    }
+
+    allowNcCreate(): boolean {
+        let result: boolean = false;
+        if (this.domain.ncPwadmin &&
+                this.domain.ncPwadmin.allowDocumentCreation == 'T' &&
+                this.domain.chData && this.domain.chData.chTypeObject && this.domain.chData.chTypeObject.usingNcTrace == 'T' &&
+                this.domain.userHasEditAccess &&
+                !this.domain.lockedByOther &&
+                (this.domain.chData.chRecord.chStatus == 'WE' || this.domain.chData.chRecord.chStatus == 'WCA') &&
+                this.domain.chData.chProductComplaint && this.domain.chData.chProductComplaint.length > 0 &&
+                (this.domain.sName == 'chcausecorrectiveaction' || this.domain.sName == 'chclosure' || this.domain.sName == 'chevaluation' || this.domain.sName == 'chproductcomplaint') &&
+                this.domain.relatedChTypeAllowsEdit
+                && this.userData.businessUnitObj.buIsMasterBu == 'F') {
+            result = true;
+        }
+        return result;
+    }
+
+    allowCaCreate(): boolean {
+        return (
+            (this.domain.caPwadmin &&
+                this.domain.caPwadmin.allowDocumentCreation == 'T' &&
+                this.domain.chData && this.domain.chData.chTypeObject && this.domain.chData.chTypeObject.usingCaTrace == 'T' &&
+                this.domain.userHasEditAccess &&
+                !this.domain.lockedByOther &&
+                (this.domain.chData.chRecord.chStatus == 'WE' || this.domain.chData.chRecord.chStatus == 'WCA') &&
+                (this.domain.sName == 'chcausecorrectiveaction' || this.domain.sName == 'chclosure' || this.domain.sName == 'chevaluation' || this.domain.sName == 'chproductcomplaint') &&
+                this.domain.chData.chProductComplaint && this.domain.chData.chProductComplaint.length > 0) ? true : false &&
+                this.domain.relatedChTypeAllowsEdit);
+    }
+
+    checkCurrentPage(pageName: string): boolean {
+        return this.tipSharedService.stateInfoService.getCurrentState().indexOf(pageName) != -1;
     }
 
     //Set the header information
@@ -521,7 +645,7 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
     }
 
 
-    subscribeRecordLockUpdate(record: ChIdentification) {
+    subscribeRecordLockUpdate(record: ChIdentification): void {
         if (this.notificationService) {
             if (record && record.chsn > 0) {
                 //First unsubscribe existing topics so we don't have user subscribed to duplicate topic.
@@ -553,7 +677,7 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
         this.domain.serialsAddedToCh = false;
     }
 
-    navigateToPage(pageName: string, params?: any, reloadPage?: boolean) {
+    navigateToPage(pageName: string, params?: any, reloadPage?: boolean): void {
         let pagePath: string = lodash.cloneDeep(this.currentStateName);
         if (pagePath.indexOf('app.complainthandling') != -1) {
             pagePath = 'app.complainthandling.' + pageName;
@@ -567,7 +691,7 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
         }
     }
 
-    updateWithChRecord(chRecord: ChIdentification) {
+    updateWithChRecord(chRecord: ChIdentification): void {
         if (chRecord) {
             this.setHeaderInfo(chRecord);
             let chList: ChListDTO[] = this.domain.getChList();
@@ -590,7 +714,7 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
         }
     }
 
-    addNewChRecord(chRecord: ChIdentification) {
+    addNewChRecord(chRecord: ChIdentification): void {
         if (chRecord) {
             this.setHeaderInfo(chRecord);
             let chList: ChListDTO[] = this.domain.getChList();
@@ -631,33 +755,33 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
 
     
 
-     //TODO: Chinmoy: Change the method to angular data service after ch type is done
-    saveChType() {
-        let params = {
-            "chType":       this.chType,
-            "businessUnit": this.userData.businessUnit
-        };
+     //This method is currently commented because everywhere the method being called is currently commented
+    // saveChType() {
+    //     let params = {
+    //         "chType":       this.chType,
+    //         "businessUnit": this.userData.businessUnit
+    //     };
        
-        return this.dataService.saveUpdateChType(params).then(data => {
-            if (data.data.message) {
-                this.messageDialogBoxService.show(this.getVariMessage(data.data.message), MESSAGE_DIALOG_BOX.OK);
-                return false;
-            } else {
-                if (data.data.chType) {
-                    this.domain.setChType(data.data.chType);
-                    this.domain.setChTypeObject(data.data);
-                    this.chType = this.domain.getChType();
-                    this.chTypeObject = this.domain.getChTypeObject();
-                    this.chTypeDomain.currentSelectedRecordOriginalData = this.chTypeObject;
-                    this.chTypeDomain.convertDataForUi(this.chTypeDomain.currentSelectedRecordOriginalData);
-                    this.chTypeDomain.currentSelectedRecord = lodash.cloneDeep(this.chTypeDomain.currentSelectedRecordOriginalData);
-                    this.chTypeDomain.updateChTypeGridData();
-                    this.chTypeDomain.clearFlags();
-                }
-                return true;
-            }
-        });
-    }
+    //     return this.dataService.saveUpdateChType(params).then(data => {
+    //         if (data.data.message) {
+    //             this.messageDialogBoxService.show(this.getVariMessage(data.data.message), MESSAGE_DIALOG_BOX.OK);
+    //             return false;
+    //         } else {
+    //             if (data.data.chType) {
+    //                 this.domain.setChType(data.data.chType);
+    //                 this.domain.setChTypeObject(data.data);
+    //                 this.chType = this.domain.getChType();
+    //                 this.chTypeObject = this.domain.getChTypeObject();
+    //                 this.chTypeDomain.currentSelectedRecordOriginalData = this.chTypeObject;
+    //                 this.chTypeDomain.convertDataForUi(this.chTypeDomain.currentSelectedRecordOriginalData);
+    //                 this.chTypeDomain.currentSelectedRecord = lodash.cloneDeep(this.chTypeDomain.currentSelectedRecordOriginalData);
+    //                 this.chTypeDomain.updateChTypeGridData();
+    //                 this.chTypeDomain.clearFlags();
+    //             }
+    //             return true;
+    //         }
+    //     });
+    // }
 
     getChProductComplaint(index: number): ChProductComplaintDTO {
         // this.resetMemoTextFlags();
@@ -721,12 +845,12 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
         };
     }
 
-    zoomMemoEvent(e: Event, element: TipQaUiElement) {
+    zoomMemoEvent(e: Event, element: TipQaUiElement): void {
         this.openZoomMemoForm(element);
     }
 
 
-    openZoomMemoForm(element: TipQaUiElement) {
+    openZoomMemoForm(element: TipQaUiElement): void {
         this.zoomElement = element;
         this.zoomElement.textValue = element.dataSource[element.bindValue];
         this.zoomMemoFormComponent.loadComponent().then(zoomMemoForm => {
@@ -986,7 +1110,7 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
     }
 
     // /**Save custom element data in DB*/
-    saveCustomElementsData(chLetter?: string) {
+    saveCustomElementsData(chLetter?: string): void {
         let dataToSave: NcCustomElementDataDTO[] = this.createCustomElemenetDataDto();
         if (this.chRecord && this.chRecord.chsn) {
             let params: ChCustomDataSaveRequestDTO = {
@@ -1118,7 +1242,7 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
         }
     }
 
-    startStampClickEvent(e: Event, element: TipQaUiElement) {
+    startStampClickEvent(e: Event, element: TipQaUiElement): void {
         if (element.elementType == 'datetimewithstamp') {
             if (!element.dataSource[element.bindValue]) {
                 //Stamp

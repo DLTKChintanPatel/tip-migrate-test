@@ -4,7 +4,6 @@ import { AngularDataService } from "../../common/dataservice/angularDataService.
 import DataService from "../../common/dataservice/dataService";
 import { GSubscriptionIdent } from "../../common/dataservice/domain/gSubscriptionIdent.model";
 import { BusinessUnitOnlyRequestDTO } from "../../common/dataservice/dto/businessUnitOnlyRequestDTO.model";
-import { caPwAdminResponseDTO } from "../../common/dataservice/dto/caPwAdminResponseDTO.model";
 import { ChCustomDataGetRequestDTO } from "../../common/dataservice/dto/chCustomDataGetRequestDTO.model";
 import { ChCustomDataSaveRequestDTO } from "../../common/dataservice/dto/chCustomDataSaveRequestDTO.model";
 import { ChEvaluationListDTO } from "../../common/dataservice/dto/chEvaluationListDTO.model";
