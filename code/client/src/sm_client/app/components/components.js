@@ -1,4 +1,4 @@
-// LINT_TAG 1589B590DE6230054AC8CF4E980761D7B09EBB576A713E89A8E2AC5C2DB59171
+// LINT_TAG C88F2B5D5875E67984E1302952047010175F5C1A43C90ED4D1DC5822AF1E6221
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
 
@@ -27,13 +27,12 @@ import './supplierCategory/supplierCategory';
 import './codeMaintenance/codeMaintenance';
 //import './codeMaintenance/operationCodeOld/operationCode';
 import './codeMaintenance/specificInstruction/specificInstruction';
-import './codeMaintenance/specificCriteria/specificCriteria';
 // import './codeMaintenance/ipCommonCriteria1/ipCommonCriteria';
 import './codeMaintenance/itemMaster/itemMaster';
 import './auditAdministration/auditAdministration';
 // import './correctiveAction/correctiveAction';
 import './sourceInspection/sourceInspection';
-import './processMonthlyResults/processMonthlyResults';
+//import './processMonthlyResults/processMonthlyResults';
 import './supplierMaster/supplierMaster';
 import './shopFloorExecution/shopFloorExecution';
 import './supplierManagement/supplierManagement';
@@ -52,7 +51,7 @@ import './masterData/masterData';
 //import './processToCommonRelation/processToCommonRelation';
 import serialAssign from './serialAssign/serialAssign';
 import './codeMaintenance/dataSegment/dataSegment';
-import './codeMaintenance/approvalGroup/approvalGroup';
+// import './codeMaintenance/approvalGroup/approvalGroup';
 import './workInstruction/workInstruction';
 import './accessControl/accessControl';
 // import './accessControl/acAdministration/acGeneral/massDocReassignment/massDocReassignment';
@@ -60,13 +59,11 @@ import './receivingInspection/receivingInspection';
 import './receivingInspection/riReports/riWarning/riWarning.state';
 // import './auditAdministration/auditTypeToCommonCrit/amAuditTypeToCommonRelation';
 import './auditAdministration/commodityToCommonCrit/amCommodityToCommonRelation';
-import './riAdministration/riParameters/riParameters.js';
 import './riAdministration/riFai/riFai.js';
 import './riAdministration/riCommonCriteria/riCommonCriteria';
-import './riAdministration/riSpecificCritreria/riSpecificCriteria';
 
 import './riMaintenance/riMaintenance';
-import './codeMaintenance/approvalGroup/approvalGroup';
+// import './codeMaintenance/approvalGroup1/approvalGroup';
 // import './codeMaintenance/dmType/dmType';
 import './trainingManagement/trainingManagement';
 import './trainingManagement/tmProcess/tmClassScheduling/tmClassScheduling';
@@ -172,6 +169,7 @@ import consumableTransaction from './gageAndTool/process/transactions/consumable
 import './charManagement/charManagement';
 import dmViewer from './unAuthorized/dmViewer/dmViewer';
 import ipLotCertificationLetter from './ipInspect/ipReport/ipLotCertificationLetter/ipLotCertificationLetter';
+import stepOrderFindFormModule from './common/stepOrderFindForm/stepOrderFindForm';
 
 export default angular.module('app.components', [
     'app.complainthandling',
@@ -194,7 +192,7 @@ export default angular.module('app.components', [
     'app.auditadministration',
     // 'app.correctiveaction',
     'app.sourceinspection',
-    'app.processmonthlyresults',
+    //'app.processmonthlyresults',
     'app.suppliermaster',
     'app.suppliermanagement',
     'ui.bootstrap',
@@ -202,10 +200,10 @@ export default angular.module('app.components', [
     'chartWizard',
     'app.shopfloorexecution',
     'app.sfedashboard',
+    stepOrderFindFormModule.name, // added to ignore stepOrderFindFormModule not found in ipInspect
     'app.fai',
     serialAssign.name,
     'app.documentviewer',
-    'app.specificcriteria',
     // 'app.ipcommoncriteria',
     'app.masterdata',
     'app.traceableconfiguration',
@@ -216,8 +214,8 @@ export default angular.module('app.components', [
     // 'app.ipcommoditytocommonrelation',
     //'app.processtocommonrelation',
     'app.datasegment',
-    'app.approvalgroup',
-    'app.workinstruction',
+    //'app.approvalgroup',
+    //'app.workinstruction',
     'app.itemmaster',
     // error.name,
     'angularjs-dropdown-multiselect',
@@ -231,17 +229,15 @@ export default angular.module('app.components', [
     // 'app.auditobjectivecomments',
     // 'app.ampassfailcode',
     // 'app.amescalation',
-    'app.riparameters',
     //'app.rifai.rifaiquery',
     'app.ricommoncriteria',
-    'app.rispecificcriteria',
     // 'app.riprioritybyinspection',
     // 'app.riwarning',
     //riPriorityByPartNumber.name,
     // riPriorityByPoLineNumber.name,
     //riPriorityByProject.name,
     // 'app.dmescalation',
-    'app.approvalgroup',
+    // 'app.approvalgroup',
     // 'app.ipglobalparams',
     // 'app.iptypeparams',
     // 'app.ipdefaultcriteria',
@@ -249,8 +245,8 @@ export default angular.module('app.components', [
     'app.ipmain',
     'app.statisticalprocesscontrol',
     'app.trainingmanagement',
-    'app.approvalgroup',
-    // 'app.dmtype',
+    //'app.approvalgroup',
+    //'app.dmtype',
     'app.specificcalibration',
     'app.commoncalibration',
     //'app.assetfamily',

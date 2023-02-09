@@ -1,0 +1,16 @@
+<!-- --ignore-html-conversion -->
+<tip-code-maintenance-list 
+    [lang]="vari[0]" 
+    [domain]="domain" 
+    [gridInfo]="gridInfo" 
+    [templates]="[
+        {templateName: 'gdtPrimaryTemplate', template: gdtPrimaryTemplate}
+    ]"
+>
+</tip-code-maintenance-list>
+
+<ng-template #gdtPrimaryTemplate let-options="options">
+    <div class="cell-findform-editbox" style="font-family: verisurfgdt">
+        {{options.value}}
+    </div>
+</ng-template>

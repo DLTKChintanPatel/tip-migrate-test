@@ -59,7 +59,7 @@ export interface InspectionCriteriaDTO {
     faiComplete?: string;
     defectLocation?: string;
     classification?: string;
-    attachment?: any; //byte[];
+    attachment?: number[];
     firstarticle?: string;
     spcCritSn?: number;
     inspectionLevel?: string;
