@@ -122,6 +122,7 @@ import { PopupCodeSetupModule } from "./popupCodeSetup/popupCodeSetup.module";
 import { SampleMethodToSampleSizeModule } from "./sampleMethodToSampleSize/sampleMethodToSampleSize.module";
 import { ProgramToNotificationRelationModule } from "./programToNotificationRelation/programToNotificationRelation.module";
 import { AssetRepairModule } from './assetRepair/assetRepair.module';
+import { CustomerMasterModule } from "./customerMaster/customerMaster.module";
 import { PartGroupModule } from "./partGroup/partGroup.module";
 
 
@@ -250,6 +251,7 @@ import { PartGroupModule } from "./partGroup/partGroup.module";
     SampleMethodToSampleSizeModule,
     ProgramToNotificationRelationModule,
     AssetRepairModule,
+    CustomerMasterModule,
     PartGroupModule
   ],
   entryComponents: []
