@@ -6,7 +6,7 @@ import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService
 import { GRID_CONTAINERS_GENERIC_NAMES, INFO_DRILLDOWN_TYPE, MESSAGE_DIALOG_BOX, MODULE_NAME } from "../../common/enums-angular";
 import { CorrectiveActionFindFormComponent, CorrectiveActionFindFormEvent } from "../../common/findFormAngular/correctiveActionFindForm/correctiveActionFindForm.component";
 import { ChTypeDomain } from "../chAdministration/chModuleSetup/chType/chType.domain";
-import { ComplaintHandlingDomain } from "../complaintHandling.domain";
+import { ComplaintHandlingDomain, WarningMessageType } from "../complaintHandling.domain";
 import { ComplaintHandlingService } from "../complaintHandling.service";
 import { ComplaintHandlingCommonController } from "../complaintHandlingCommon.controller";
 import { ChProductComplaintService } from "./chProductComplaint.service";
@@ -117,10 +117,6 @@ export interface ChProductComplaintExtendedDTO extends Omit<ChProductComplaintDT
     product?: ChProductExtendedDTO;
 }
 
-export type WarningMessageType = { 
-    fieldName: string; 
-    letter: string 
-}
 
 @Component({
     selector: 'ch-product-complaint',
@@ -197,7 +193,6 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
     savedDataWarningMsgs: WarningMessageType[];
     invalidField: WarningMessageType;
     origIdx: number;
-    isCreateApprovalGroup: boolean;
     validData: boolean;
     isStatusViewOnly: boolean;
     nextStatusAssignee: string;
@@ -2214,7 +2209,7 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
     saveData ( cleanup?: boolean ): Promise<any> {
         let self = this;
         if ( this.chRecord.chsn && this.chData.chProductComplaint.length > 0 ) {
-            this.chData.chProductComplaint[this.currentNumber] = this.chProductComplaint as ChProductComplaintDTO;
+            // this.chData.chProductComplaint[this.currentNumber] = this.chProductComplaint as ChProductComplaintDTO;
             let chProductComplaintList = lodash.cloneDeep( this.chData.chProductComplaint );
             for ( let i = 0; i < chProductComplaintList.length; i++ ) {
                 chProductComplaintList[i].product.dateExpectReturn = dateToFrmtDate( chProductComplaintList[i].product.dateExpectReturn );
@@ -2245,6 +2240,7 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
                             showModal("#warningMessChDiscrep");
                         } else {
                             self.chData.chProductComplaint = data.chProductComplaint;
+                            self.domain.chData.chProductComplaint = data.chProductComplaint;
                             self.chProductComplaint = self.getChProductComplaint( self.currentNumber );
                             self.resetMemoTextFlags();
                             // this.checkModifyChProductComplaint();   //TODO - Need to implement
@@ -3844,37 +3840,35 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
         if (this.domain.isFromChUIConfig) {
             return;
         }
-        if (!this.dataLoading) {
-            this.dataModified();
-            if (this.chProductComplaint.product.workOrder) {
-                let params: WorkOrderRequestDTO = {
-                    "workOrder":    this.chProductComplaint.product.workOrder,
-                    "businessUnit": this.userData.businessUnit
-                };
-                this.chProductComplaintService.getWorkOrder(params).subscribe(data => {
-                    if (data.message) {
-                        this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
-                    } else if (data.workOrder) {
-                        let workOrder = data.workOrder;
-                        this.workOrder = workOrder;
-                        this.dataLoading = true;
-                        this.chProductComplaint.product.partNumber = workOrder.partNumber;
-                        setTimeout(() => {
-                            this.dataLoading = false;
-                        }, 600);
-                        this.loadPartNumberDetails();
-                        this.dataModified();
-                    } else {
-                        this.chProductComplaint.product.partNumber = "";
-                        this.chProductComplaint.product.project = "";
-                        this.chProductComplaint.product.contract = "";
-                        this.chProductComplaint.product.partDescription = "";
-                        setTimeout(() => {
-                            this.dataLoading = false;
-                        }, 600);
-                    }
-                });
-            }
+        this.dataModified();
+        if (this.chProductComplaint.product.workOrder) {
+            let params: WorkOrderRequestDTO = {
+                "workOrder":    this.chProductComplaint.product.workOrder,
+                "businessUnit": this.userData.businessUnit
+            };
+            this.chProductComplaintService.getWorkOrder(params).subscribe(data => {
+                if (data.message) {
+                    this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
+                } else if (data.workOrder) {
+                    let workOrder = data.workOrder;
+                    this.workOrder = workOrder;
+                    this.dataLoading = true;
+                    this.chProductComplaint.product.partNumber = workOrder.partNumber;
+                    setTimeout(() => {
+                        this.dataLoading = false;
+                    }, 600);
+                    this.loadPartNumberDetails();
+                    this.dataModified();
+                } else {
+                    this.chProductComplaint.product.partNumber = "";
+                    this.chProductComplaint.product.project = "";
+                    this.chProductComplaint.product.contract = "";
+                    this.chProductComplaint.product.partDescription = "";
+                    setTimeout(() => {
+                        this.dataLoading = false;
+                    }, 600);
+                }
+            });
         }
     }
 
@@ -4009,7 +4003,6 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
     }
 
     setEditorConfigForStandardDisp(): void {
-        let self = this;
         let editorConfig = getDefaultHtmlEditorConfig();
         editorConfig.height = 250;
         editorConfig.readOnly = true;

@@ -1754,6 +1754,9 @@ import { ChTypeToProcessReportTypeListResponseDTO } from './dto/chTypeToProcessR
 import { ChTypeToProcessReportTypeSaveUpdateRequestDTO } from './dto/chTypeToProcessReportTypeSaveUpdateRequestDTO.model';
 import { ChTypeToProcessReportTypeSaveUpdateResponseDTO } from './dto/chTypeToProcessReportTypeSaveUpdateResponseDTO.model';
 import { ChClosureListDTO } from './dto/chClosureListDTO.model';
+import { Correct } from './domain/correct.model';
+import { CaLinkedDocumentUpdateRequestDTO } from './dto/caLinkedDocumentUpdateRequestDTO.model';
+import { CaLinkedDocumentDeleteRequestDTO } from './dto/caLinkedDocumentDeleteRequestDTO.model';
 
 
 const HTTP = new WeakMap();
@@ -7442,5 +7445,20 @@ getExportLicenseAuditTrailData(params: ExportLicenseGetRequestDTO) {
     saveChClosure(params: ChClosureListDTO) {
         return this.doPut<ChClosureListDTO>('ch/saveChClosure', params);
     }
+
+    getCorrectRecord(params: CorrectiveActionRequestDTO, hideLoadPanel?: boolean ) {
+        return this.doPut<Correct>('getCaRecord', params, hideLoadPanel);
+    }
+
+
+    updateSaveCaLinkedDocument(params: CaLinkedDocumentUpdateRequestDTO) {
+        return this.doPut<BaseDTO>('linkedDocument/updateSaveCaLinkedDocument', params);
+    }
+
+    deleteCaLinkedDocument(params: CaLinkedDocumentDeleteRequestDTO) {
+        return this.doPut<BaseDTO>('linkedDocument/deleteCaLinkedDocument', params);
+    }
+
+
 }
 

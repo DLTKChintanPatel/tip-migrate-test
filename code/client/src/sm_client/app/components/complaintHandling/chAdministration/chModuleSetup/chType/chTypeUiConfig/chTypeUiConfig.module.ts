@@ -6,6 +6,8 @@ import { LanguageOptionsModule } from "src/sm_client/app/components/common/langu
 import { ChTypeUiConfigComponent } from "./chTypeUiConfig.component";
 import { chTypeUiConfigState } from "./chTypeUiConfig.state";
 import { ChTypeUiConfigCauseCorrectiveActiontModule } from "./chTypeUiConfigCauseCorrectiveAction/chTypeUiConfigCauseCorrectiveAction.module";
+import { ChTypeUiConfigClosureModule } from "./chTypeUiConfigClosure/chTypeUiConfigClosure.module";
+import { ChTypeUiConfigEvaluationModule } from "./chTypeUiConfigEvaluation/chTypeUiConfigEvaluation.module";
 import { ChTypeUiConfigIdentificationModule } from "./chTypeUiConfigIdentification/chTypeUiConfigIdentification.module";
 import { ChTypeUiConfigProductComplaintModule } from "./chTypeUiConfigProductComplaint/chTypeUiConfigProductComplaint.module";
 
@@ -22,7 +24,9 @@ import { ChTypeUiConfigProductComplaintModule } from "./chTypeUiConfigProductCom
     }),
     ChTypeUiConfigIdentificationModule,
     ChTypeUiConfigProductComplaintModule,
-    ChTypeUiConfigCauseCorrectiveActiontModule
+    ChTypeUiConfigCauseCorrectiveActiontModule,
+    ChTypeUiConfigEvaluationModule, 
+    ChTypeUiConfigClosureModule,
   ],
   declarations: [ ChTypeUiConfigComponent ],
   entryComponents: []

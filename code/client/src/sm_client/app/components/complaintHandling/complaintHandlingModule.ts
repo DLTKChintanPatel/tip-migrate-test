@@ -21,6 +21,7 @@ import { ChProductComplaintModule } from "./chProductComplaint/chProductComplain
 import { ComplaintHandlingComponent } from "./complaintHandling.component";
 import { complaintHandlingState } from "./complaintHandling.state";
 import { ChClosureModule } from "./chClosure/chClosure.module";
+import { ChEvaluationModule } from "./chEvaluation/chEvaluation.module";
 
 
 //TODO: Linked Nc Creation prompt should be imported after the component being migrated to angular
@@ -47,6 +48,7 @@ import { ChClosureModule } from "./chClosure/chClosure.module";
     ChCauseCorrectiveActionModule,
     TipAuditTrailModule,
     ChClosureModule,
+    ChEvaluationModule,
     UIRouterModule.forChild({
       states: [
         complaintHandlingState

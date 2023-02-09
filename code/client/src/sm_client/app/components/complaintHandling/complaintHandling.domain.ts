@@ -48,6 +48,12 @@ export type FindFormEventPayload = {
     "event": ReassignFindFormReassignEvent | StandardTextFindFormOkClickEvent | LoginIdFindFormEvent;
 }
 
+
+export type WarningMessageType = { 
+    fieldName: string; 
+    letter: string 
+}
+
 @Injectable({
     providedIn: "root"
 })

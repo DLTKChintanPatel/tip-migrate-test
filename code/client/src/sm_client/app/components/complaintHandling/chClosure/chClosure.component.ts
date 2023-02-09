@@ -32,7 +32,7 @@ import { TipInfoDrilldownComponent } from "../../common/tipInfoDrilldown/tipInfo
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { GApprGroupsToLoginRel } from 'src/sm_client/app/common/dataservice/domain/gApprGroupsToLoginRel.model';
 import { ChLetterListResponseDTO } from 'src/sm_client/app/common/dataservice/dto/chLetterListResponseDTO.model';
-import { StandardTextFindFormComponent } from '../../common/findFormAngular/standardTextFindForm/standardTextFindForm.component';
+import { StandardTextFindFormComponent, StandardTextFindFormOkClickEvent } from '../../common/findFormAngular/standardTextFindForm/standardTextFindForm.component';
 
 @Component({
     selector: 'ch-identification',
@@ -90,10 +90,6 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
 
     @ViewChild(TipInfoDrilldownComponent) set infoDrillDownFormInit(element: TipInfoDrilldownComponent) {
         this.domain.infoDrillDownComponent.componentSetter(element);
-    }
-    
-    @ViewChild(StandardTextFindFormComponent) set standardTextFindFormInit(element: StandardTextFindFormComponent) {
-        this.domain.standardTextFindFormComponent.componentSetter(element);
     }
 
     
@@ -210,6 +206,11 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
         this.subscribeToEventQueueService(this.chTypeDomain, "UI_CONFIG_LANGUAGE_CHANGED_BROADCAST", () => {
             this.setLanguageFromUiConfiguration();
         });
+
+        this.subscribeToEventQueueService(this.domain, "STANDARD_TEXT_FIND_FORM_RETURNED", (payload) => {
+            let standartTextFindFormEvent: StandardTextFindFormOkClickEvent = payload.payload.event;
+            this.standardTextFindFormGridClickOK(standartTextFindFormEvent.memoText, standartTextFindFormEvent.attachmentGrp, standartTextFindFormEvent.attachmentGrpUpdated);
+        })
     }
 
     ngOnDestroy(): void {
@@ -335,7 +336,7 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
         });
     }
 
-    defaultUiFields () {
+    defaultUiFields (): void {
         this.CHDrawerView = [
 
         ];
@@ -348,6 +349,7 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
                 "isReadOnly":     true,
                 "width":          'col-xs-6 col-sm-3 col-md-3',
                 "dataSource":     this.chLineItem,
+                "dataSourceName": "chLineItem",
                 "bindValue":      "chLetter",
                 "helpdoc_key":    "LETTER"
             },
@@ -370,6 +372,7 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
                 "isReadOnly":     true,
                 "width":          'col-xs-6 col-sm-3 col-md-3',
                 "dataSource":     this.chLineItem,
+                "dataSourceName": "chLineItem",
                 "bindValue":      "revision",
                 "drawRedBorder":  false,
                 "helpdoc_key":    "REVISION"
@@ -382,6 +385,7 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
                 "isReadOnly":              true,
                 "width":                   'col-xs-6 col-sm-3 col-md-3',
                 "dataSource":              this.chLineItem,
+                "dataSourceName": "chLineItem",
                 "bindValue":               "whoModified",
                 "isDrilldown":             true,
                 "drilldownClickEvent":     this.drilldownRevisedBy.bind(this),
@@ -395,6 +399,7 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
                 "isReadOnly":     true,
                 "width":          'col-xs-6 col-sm-3 col-md-3',
                 "dataSource":     this.chLineItem,
+                "dataSourceName": "chLineItem",
                 "bindValue":      "dateModified",
                 "helpdoc_key":    "DATE_REVISED_OR_DATE_REVIEWED"
             },
@@ -406,6 +411,7 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
                 "isReadOnly":     true,
                 "width":          'col-xs-6 col-sm-3 col-md-3',
                 "dataSource":     this.chLineItem,
+                "dataSourceName": "chLineItem",
                 "bindValue":      "lineQty",
                 "drawRedBorder":  false,
                 "helpdoc_key":    "QUANTITY"
@@ -418,6 +424,7 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
                 "isReadOnly":        false,
                 "width":             'col-xs-6 col-sm-3 col-md-3',
                 "dataSource":        this.chLineItem,
+                "dataSourceName": "chLineItem",
                 "bindValue":         "shipDate",
                 "drawRedBorder":     false,
                 "ngChangeEvent":     this.dataModified.bind(this),
@@ -432,6 +439,7 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
                 "maxlength":         30,
                 "width":             'col-xs-6 col-sm-3 col-md-3',
                 "dataSource":        this.chLineItem,
+                "dataSourceName": "chLineItem",
                 "bindValue":         "trackingNumber",
                 "drawRedBorder":     false,
                 "ngChangeEvent":     this.dataModified.bind(this),
@@ -445,6 +453,7 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
                 "isReadOnly":        false,
                 "width":             'col-xs-6 col-sm-3 col-md-3',
                 "dataSource":        this.chLineItem,
+                "dataSourceName": "chLineItem",
                 "bindValue":         "customerNotified",
                 "drawRedBorder":     false,
                 "ngChangeEvent":     this.dataModified.bind(this),
@@ -461,6 +470,7 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
                 "isReadOnly":              false,
                 "isRequired":              false,
                 "dataSource":              this.chLineItem,
+                "dataSourceName":          "chLineItem",
                 "bindValue":               "clsCommentsText",
                 "attachmentSettings":      this.clsAttachSettings,
                 "attachmentSaveEvent":     this.saveClsCommentsAttachments.bind(this),
@@ -843,9 +853,14 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
         return this.loadMemoTextForLetter().then( () => {
             $log.info("assignViewDataSources chLineItem: ", this.chLineItem);
             this.assignViewDataSources( this.generalView, this.standardView, this.CHDrawerView );
-            // TODO: Chinmoy update datasource.
+            this.updateUiElementDataSource();
             return Promise.resolve([]);
         });
+    }
+
+    updateUiElementDataSource(): void {
+        let combinedArrayOfAllSection = [ this.generalView, this.standardView, this.CHDrawerView ];
+        uiLayoutUtils.bindDataSourceToAllUiElements(combinedArrayOfAllSection, this);
     }
 
     /** Convert all string date into javascript object to display in UI*/
@@ -917,8 +932,6 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
     setScreenViewOnly () {
         this.setIsStatusViewOnly( true );
         this.clsAttachSettings.isViewOnly = true;
-        // TODO Chinmoy: Ensure if necessary and if yes, find Appropriate Syntax
-        // $('#clsCommentsText').attr('contenteditable', false);
         let combinedArrayOfAllSection = [ this.generalView, this.standardView, this.CHDrawerView ];
         uiLayoutUtils.setScreenViewOnly( combinedArrayOfAllSection );
     }

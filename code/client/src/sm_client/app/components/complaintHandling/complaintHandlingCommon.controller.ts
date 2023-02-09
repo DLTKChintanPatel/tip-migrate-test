@@ -67,6 +67,7 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
     receiving: boolean;
     updating: boolean;
     lookUpUIElementById: Map<TipQaUiElementId, TipQaUiElement>;
+    isCreateApprovalGroup: boolean;
 
     dataSegmentFindFormComponent = new LazyLoadedChildHelper<DataSegmentFindFormComponent>();
     hasCustomElement: boolean;

@@ -55,7 +55,6 @@
             <button class="btn" title="Delete" [disabled]="!canDelete()" (click)="deleteWarning()" *ngIf="domain.userHasEditAccess"><i class="glyphicon glyphicon-minus noMargin"></i></button>
             <button class="btn" title="Save" [disabled]="!saveOrCancelData()" (click)="saveData()" *ngIf="domain.userHasEditAccess"><i class="glyphicon glyphicon-ok noMargin"></i></button>
             <button class="btn" title="Cancel" [disabled]="!saveOrCancelData()" (mousedown)="cancelChanges()" *ngIf="domain.userHasEditAccess"><i class="glyphicon glyphicon-remove noMargin"></i></button>
-            <!-- TODO: Chinmoy: audit trail discussion -->
             <button class="btn" [attr.title]="vari[0].AUDIT_TRAIL" (click)="showAuditTrail()" [hidden]="userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'"><i class="fa fa-history"></i></button>
             <!-- future report button -->
             <button class="btn" title="Report" (click)="processReport()"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>
@@ -509,3 +508,5 @@
 <tip-standard-text-find-form #chStandardTextFindForm [lang]="vari[0]" [businessUnit]="userData.businessUnit" [module]="domain.standartTextAppliesToModule"
     *ngIf="domain.standardTextFindFormComponent.componentLoaded" (onOkClicked)="domain.standardTextFindFormClickOk($event)">
 </tip-standard-text-find-form>
+<tip-download-file [vari]="vari"></tip-download-file>
+

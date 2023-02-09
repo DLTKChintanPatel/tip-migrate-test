@@ -344,7 +344,7 @@ export class ChCauseCorrectiveActionComponent extends ComplaintHandlingCommonCon
     }
 
     dataModified (): void {
-        if ( this.chRecord.chsn && !this.dataLoading ) {
+        if ( this.chRecord.chsn ) {
             this.domain.isChUpdating = true;
             //Lock the record
             if (this.domain.lockedChsn != this.chRecord.chsn) {
@@ -376,6 +376,7 @@ export class ChCauseCorrectiveActionComponent extends ComplaintHandlingCommonCon
                 "isReadOnly":     true,
                 "width":          'col-xs-6 col-sm-3 col-md-3',
                 "dataSource":     this.chLineItem,
+                "dataSourceName": "chLineItem",
                 "bindValue":      "chLetter",
                 "helpdoc_key":    "LETTER"
             },
@@ -398,6 +399,7 @@ export class ChCauseCorrectiveActionComponent extends ComplaintHandlingCommonCon
                 "isReadOnly":              true,
                 "width":                   'col-xs-6 col-sm-3 col-md-3',
                 "dataSource":              this.chLineItem,
+                "dataSourceName":          "chLineItem",
                 "bindValue":               "whoModified",
                 "isDrilldown":             true,
                 "drilldownClickEvent":     this.drilldownRevisedBy.bind(this),
@@ -411,6 +413,7 @@ export class ChCauseCorrectiveActionComponent extends ComplaintHandlingCommonCon
                 "isReadOnly":     true,
                 "width":          'col-xs-6 col-sm-3 col-md-3',
                 "dataSource":      this.chLineItem,
+                "dataSourceName": "chLineItem",
                 "bindValue":      "dateModified",
                 "helpdoc_key":    "DATE_REVISED_OR_DATE_REVIEWED"
             },
@@ -421,6 +424,7 @@ export class ChCauseCorrectiveActionComponent extends ComplaintHandlingCommonCon
                 "isVisible":               true,
                 "isReadOnly":              false,
                 "dataSource":              this.chLineItem,
+                "dataSourceName":          "chLineItem",
                 "width":                   'col-xs-6 col-sm-3 col-md-3',
                 "dropdownselection":       "causeCodeList",
                 "bindValue":               "causeCode",
@@ -437,6 +441,7 @@ export class ChCauseCorrectiveActionComponent extends ComplaintHandlingCommonCon
                 "isVisible":               true,
                 "isReadOnly":              false,
                 "dataSource":               this.chLineItem,
+                "dataSourceName":          "chLineItem",
                 "width":                   'col-xs-6 col-sm-3 col-md-3',
                 "dropdownselection":       "correctCodeList",
                 "bindValue":               "correctCode",
@@ -454,6 +459,7 @@ export class ChCauseCorrectiveActionComponent extends ComplaintHandlingCommonCon
                 "isReadOnly":              false,
                 "width":                   'col-xs-12 col-sm-6 col-md-6',
                 "dataSource":               this.chLineItem,
+                "dataSourceName":           "chLineItem",
                 "bindValue":               "causeDescription",
                 "attachmentSettings":      this.causeAttachSettings,
                 "attachmentSaveEvent":     this.saveCauseAttachments.bind(this),
@@ -469,6 +475,7 @@ export class ChCauseCorrectiveActionComponent extends ComplaintHandlingCommonCon
                 "isReadOnly":              false,
                 "width":                   'col-xs-12 col-sm-6 col-md-6',
                 "dataSource":               this.chLineItem,
+                "dataSourceName":           "chLineItem",
                 "bindValue":               "correctiveActionDescription",
                 "attachmentSettings":      this.correctiveActionAttachSettings,
                 "attachmentSaveEvent":     this.saveCorrectiveActionAttachments.bind(this),
@@ -484,6 +491,7 @@ export class ChCauseCorrectiveActionComponent extends ComplaintHandlingCommonCon
                 "isReadOnly":              false,
                 "width":                   'col-xs-12 col-sm-6 col-md-6',
                 "dataSource":              this.chLineItem,
+                "dataSourceName":          "chLineItem",
                 "bindValue":               "preventiveActionDescription",
                 "attachmentSettings":      this.preventiveActionAttachSettings,
                 "attachmentSaveEvent":     this.savePreventiveActionAttachments.bind(this),
@@ -682,6 +690,13 @@ export class ChCauseCorrectiveActionComponent extends ComplaintHandlingCommonCon
         this.resetMemoTextFlags();
         this.loadMemoTextForLetter();
         this.setEmptyDataSourceIfNullAndDefaultValues( this.generalView, this.CHDrawerView );
+        this.updateUiElementDataSource();
+    }
+
+
+    updateUiElementDataSource(): void {
+        let combinedArrayOfAllSection = [this.generalView, this.CHDrawerView];
+        uiLayoutUtils.bindDataSourceToAllUiElements(combinedArrayOfAllSection, this);
     }
 
     updateMemosTextForLetter (): void {

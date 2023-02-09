@@ -101,6 +101,7 @@ export class ComplaintHandlingComponent extends ComplaintHandlingCommonControlle
     keyDataSavedRow: any;
     chTypeObject: ChType;
     loginIdList: FindFormLoginIdDTO[];
+    thisContext: any;
 
     documentReversalChStatus: string;
     documentReversalCommentModel: string;
@@ -171,6 +172,7 @@ export class ComplaintHandlingComponent extends ComplaintHandlingCommonControlle
         this.dataService = tipSharedService.dataService;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.stateInfoService = tipSharedService.stateInfoService;
+        this.thisContext = this;
     }
 
     ngOnInit(): void {
@@ -573,8 +575,8 @@ export class ComplaintHandlingComponent extends ComplaintHandlingCommonControlle
                 this.checkCurrentPage('closure') || this.checkCurrentPage('list') || this.checkCurrentPage('actionhistory'))) {
             return true;
         }
-        $log.info('getChData: ',  this.domain.getChData());
-        $log.info('CHTypeObject: ',  this.domain.getChData().chTypeObject);
+        // $log.info('getChData: ',  this.domain.getChData());
+        // $log.info('CHTypeObject: ',  this.domain.getChData().chTypeObject);
         if (this.domain.getPwadmin().alwRvrsRvsOther === 'T' && row.chStatus === 'WCA' &&
             !(this.checkCurrentPage('causecorrectiveaction') ||
                 (this.checkCurrentPage('evaluation') &&
@@ -1011,7 +1013,7 @@ export class ComplaintHandlingComponent extends ComplaintHandlingCommonControlle
         this.chRecord = (this.domain.chData && this.domain.chData.chRecord) ? this.domain.chData.chRecord : this.chRecord;
         this.chTypeObject = (this.domain.chData && this.domain.chData.chTypeObject) ? this.domain.chData.chTypeObject : this.chTypeObject;
         let chsn: number = lodash.get(this, "chRecord.chsn", null);
-        if (!lodash.isEmpty(chsn)) {
+        if (chsn) {
             this.lockCh(this.chRecord.chsn).then(data => {
                 if (this.chRecord.chsn == this.domain.lockedChsn && !this.domain.lockedByOther) {
                     let supplierRestObj = null;
@@ -1047,7 +1049,7 @@ export class ComplaintHandlingComponent extends ComplaintHandlingCommonControlle
         if (!lodash.isEmpty(chWhoResp) && chWhoResp == event.newWhoResp) {
             this.messageDialogBoxService.show(this.getVariMessage("SAME_WHO_RESP_REASSIGN_WARN"), MESSAGE_DIALOG_BOX.OK);
             this.unlockCh(this.chRecord.chsn, false);
-        } else if (!lodash.isEmpty(chsn)) {
+        } else if (chsn) {
             let params: ReassignChRequestDTO = {
                 "businessUnit":      this.userData.businessUnit,
                 "chsn":              this.chRecord.chsn,
