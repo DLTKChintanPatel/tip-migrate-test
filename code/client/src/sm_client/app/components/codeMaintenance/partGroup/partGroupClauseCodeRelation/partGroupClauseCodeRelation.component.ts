@@ -105,15 +105,6 @@ export class PartGroupClauseCodeRelation extends PartGroupCommonController imple
         this.subscribeToEventQueueService(this.domain, 'CANCEL_DATA', () => {
             this.cancelData();
         } );
-        // this.subscribeToEventQueueService(this.domain, '$stateChangeStart', function ( event ) {
-        //     if ( this.domain.recordEdited ) {
-        //         event.preventDefault();
-        //         this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
-        //         angular.element('#partGroupClauseCodeRelationWarningModal').modal('show');
-        //     }
-        //     // transitionTo() promise will be rejected with
-        //     // a 'transition prevented' error
-        // } );
         this.subscribeToEventQueueService(this.domain, 'DELETE_DATA', () => {
             this.loadPartGroupClauseCodeRelationList();
         } );
@@ -139,9 +130,6 @@ export class PartGroupClauseCodeRelation extends PartGroupCommonController imple
         this.setupAttachBars(this.clauseCodeAttachmentSettings);
         this.loadPartGroupClauseCodeRelationList();
         this.getClauseList();
-        // this.getClauseList().then(() => {
-        //     this.partGroupClauseCodeRelationListGridConfig = this.partGroupClauseCodeRelationSetGridConfig( this );
-        // });
     }
 
     getClauseList() {
@@ -153,7 +141,7 @@ export class PartGroupClauseCodeRelation extends PartGroupCommonController imple
             "rStatus":            'A'
         };
         this.partGroupClauseCodeRelationService.getPurchasingDetailClauseList(params).subscribe(data => {
-            let message = data.length > 0 ?  data[0].message : ""; //$$ make sure
+            let message = data.length > 0 ?  data[0].message : "";
             if (message) {
                 if (message.indexOf("exception") >= 0) {
                     this.warningMessage = message;
@@ -164,8 +152,8 @@ export class PartGroupClauseCodeRelation extends PartGroupCommonController imple
             } else {
                 this.activeClauseList = data.map(item => item.clauseCode);
                 this.updateActiveInactiveClauseList();
-                this.partGroupClauseCodeRelationListGridConfig = this.partGroupClauseCodeRelationSetGridConfig(); //$$ make sure
             }
+            this.partGroupClauseCodeRelationListGridConfig = this.partGroupClauseCodeRelationSetGridConfig();
         });
     }
 

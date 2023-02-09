@@ -22,12 +22,12 @@ export class PartGroupDomain extends EventQueueService<PartGroupDomainEventTypes
     originalGridData: (PartGroupDTO) [];
     newRecord: boolean;
     queryData: { 
-        active: boolean; //$$ make sure
+        active: boolean;
         usingChildren: boolean;
         partGroup: string,
         partGroupDesc: string,
         clauseCode: string,
-    }; //Add properties, or create a separate type for queryData
+    };
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -35,12 +35,10 @@ export class PartGroupDomain extends EventQueueService<PartGroupDomainEventTypes
     menuAccessKey: string;
     tabInfoList: TabInfo[];
     viewOnly: boolean;
-    
-    //extra variables
+
     saveDataDisable: boolean;
     recordEditing: boolean;
     deleteDisable: boolean;
-
 
     constructor () {
         super();
@@ -48,7 +46,7 @@ export class PartGroupDomain extends EventQueueService<PartGroupDomainEventTypes
         this.buIndependent = true;
         
         // Set your menu access param key here
-        this.menuAccessKey = 'ACfrmAcTempEmpty330';
+        this.menuAccessKey = 'MDfrmPartGroup953';
 
         // Returns tab list of 3 tabs - Query, List, Form View - Check method info
         // In case your tabs are different add to the default list or prepare your own list.
@@ -60,8 +58,6 @@ export class PartGroupDomain extends EventQueueService<PartGroupDomainEventTypes
         };
         this.tabInfoList.push(additionalTab);
         this.clear();
-
-        this.saveDataDisable = true;
     }
 
     onBusinessUnitUpdated(userData: any) {
@@ -85,6 +81,10 @@ export class PartGroupDomain extends EventQueueService<PartGroupDomainEventTypes
         this.originalGridData = [];
         this.currentGridResults = [];
         this.currentSelectedRecord = {};
+        this.saveDataDisable = true;
+        this.gridSettings = {};
+        this.currentRecordIndex = -1;
+        this.viewOnly = false
     }
 
     getOriginalGridData() {
@@ -146,7 +146,8 @@ export class PartGroupDomain extends EventQueueService<PartGroupDomainEventTypes
 
     getNewRecord(userData: any) {
         return {
-            "whoModified": userData.loginId
+            "whoModified": userData.loginId,
+            "businessUnit": userData.businessUnit
         };
     }
 
@@ -192,9 +193,8 @@ export class PartGroupDomain extends EventQueueService<PartGroupDomainEventTypes
         };
     }
 
-    //Extra codes
-
     createRecord() {
+        this.recordEdited = true;
         this.newRecord = true;
         this.saveDataDisable = false;
     }
@@ -209,7 +209,4 @@ export class PartGroupDomain extends EventQueueService<PartGroupDomainEventTypes
         this.newRecord = false;
         this.saveDataDisable = true;
     }
-
-    //need create record
-
 }

@@ -1,6 +1,4 @@
 <!-- --ignore-html-conversion -->
-
-
 <div role="tabpanel" class="tab-pane active white-bk" >
     <div class="row margin-btn-rows">
         <div class="col-sm-12">
@@ -14,19 +12,6 @@
     </div>
     <div class="row margin-btn-rows">
         <div class="col-xs-12">
-            <!-- <tipgrid 
-            gridcontainer="partGroupClauseCodeRelationListGridContainer" 
-            gridconfig="partGroupClauseCodeRelationListGridConfig" 
-            results="partGroupClauseCodeRelationListData" 
-            gridcanedit="gridcanedit"
-            stategenericname="partGroupClauseCodeRelationListGenericName"
-            selectedgridlayoutconfig="selectedGridLayoutConfig[partGroupClauseCodeRelationListGridContainer]"
-            lang="vari[0]"
-            securitygroups= "securityGroups"
-            savestate="saveGridConfigOkClick"
-            deletestate="onGridConfigDeleteClick"
-            pagescope="vm">
-        </tipgrid>  -->
         <tip-grid-angular
             [gridContainer]="partGroupClauseCodeRelationListGridContainer" 
             [gridConfig]="partGroupClauseCodeRelationListGridConfig" 
@@ -47,20 +32,11 @@
     </div>
     <div class="row">
         <div class="col-sm-12">
-            <!-- <div id="clauseCodeNotesContainer" dx-html-editor="getEditorConfig()"></div> -->
             <dx-html-editor #clauseCodeNotesContainer
                 [(value)]="clauseCodeCommentsModel"
                 [readOnly]="true"
                 (onFocusIn)="helpModalListener(vari[0].COMMENTS_GLOBAL, 'Comments_Global')"
             ></dx-html-editor>
-            <!-- <attachmentbar 
-                id="clauseCodeToolbar" 
-                class="dropdown" 
-                settings="clauseCodeAttachmentSettings" 
-                save-parent="dmTemplateAttachmentSaveEvent(attachmentGrp)"
-                [disabled]="!domain.currentSelectedRecord" 
-                (focus)="helpModalListener(vari[0].CLAUSE_ID_NOTES, 'Clause_ID_Notes', 'd1f355ee93125e4efd13c71e50fdbc9c75926a713a50038aac23b62009be4516:0')">
-            </attachmentbar> -->
             <tip-attachment-bar #clauseCodeToolbar
                 [vari]="vari"
                 [(settings)]="clauseCodeAttachmentSettings"
