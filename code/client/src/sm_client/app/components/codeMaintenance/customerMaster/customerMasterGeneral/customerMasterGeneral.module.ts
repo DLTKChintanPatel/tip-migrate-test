@@ -1,0 +1,27 @@
+import {NgModule} from "@angular/core";
+import {UIRouterModule} from "@uirouter/angular";
+import {FormsModule} from "@angular/forms";
+import {CustomerMasterGeneralState} from "./customerMasterGeneral.state";
+import {CustomerMasterGeneral} from "./customerMasterGeneral.component";
+import {CustomerFindFormModule} from "../../../common/findFormAngular/customerFindForm/customerFindForm.module";
+import {TipAttributeDirectivesModule} from "../../../../common/tipAttributeDirectives/tipAttributeDirectives.module";
+import {CommonModule} from "@angular/common";
+
+@NgModule({
+    imports: [
+        FormsModule,
+        CommonModule,
+        UIRouterModule.forChild({
+            states: [
+                CustomerMasterGeneralState
+            ]
+        }),
+        CustomerFindFormModule,
+        TipAttributeDirectivesModule,
+    ],
+    declarations: [CustomerMasterGeneral]
+})
+class CustomerMasterGeneralModule {
+}
+
+export {CustomerMasterGeneralModule};
