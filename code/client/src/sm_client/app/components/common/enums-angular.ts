@@ -1030,6 +1030,21 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
     SUPPLIER_PMR_PO_DELIVERY_EARLY_LATE_GENERIC_NAME = "suppmrPodeliveryEarlyLateGenericName",
     SUPPLIER_PMR_DELIVERY_EARLY_LATE_GENERIC_NAME = "suppmrdeliveryEarlyLateGenericName",
 
+  // RI Specific Criteria
+  RI_SPECIFIC_CRITERIA_LIST_GRID_CONTAINER = "riSpecificCriteriaListGridContainer",
+  RI_SPECIFIC_CRITERIA_LIST_GENERIC_NAME = "riSpecificCriteriaListGenericName",
+  RI_SPECIFIC_CRITERIA_USAGE_LIST_GRID_CONTAINER = "riSpecificCriteriaUsageListGridContainer",
+  RI_SPECIFIC_CRITERIA_USAGE_LIST_GENERIC_NAME = "riSpecificCriteriaUsageListGenericName",
+  RI_SPEC_CRIT_WIZ_LIST_GRID_CONTAINER = "riSpecCriteriaWizListGridContainer",
+  RI_SPEC_CRIT_WIZ_LIST_GENERIC_NAME = "riSpecCriteriaWizListGridGenericName",
+  RI_NEW_SPEC_CRIT_WIZ_LIST_GRID_CONTAINER = "riNewSpecCriteriaWizListGridContainer",
+  RI_NEW_SPEC_CRIT_WIZ_LIST_GENERIC_NAME = "riNewSpecCriteriaWizListGridGenericName",
+  RI_PREV_SPEC_CRIT_WIZ_LIST_GRID_CONTAINER = "riPrevSpecCriteriaWizListGridContainer",
+  RI_PREV_SPEC_CRIT_WIZ_LIST_GENERIC_NAME = "riPrevSpecCriteriaWizListGridGenericName",
+  RI_SPECIFIC_CRITERIA_HISTORY_LIST_GRID_CONTAINER = "riSpecificCriteriaHistoryListGridContainer",
+  RI_SPECIFIC_CRITERIA_HISTORY_LIST_GENERIC_NAME = "riSpecificCriteriaHistoryListGridGenericName",
+  RI_SPECIFIC_CRITERIA_CUSTOM_DATA_GRID_CONTAINER = "riSpecificCritCustomDataGridContainer",
+  RI_SPECIFIC_CRITERIA_CUSTOM_DATA_GRID_GENERIC_NAME = "riSpecificCritCustomDataGridGenericName",
     //IP/RI Charecteristic Management
     CHAR_MANAGEMENT_LIST_CONTAINER = "charManagementGridContainer",
     CHAR_MANAGEMENT_LIST_GENERIC_NAME = "charManagementGridGenericName",

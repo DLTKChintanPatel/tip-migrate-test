@@ -108,6 +108,7 @@ import { ProcessMonthlyResultsModule } from "./processMonthlyResults/processMont
 import { SpecificCriteriaModule } from "./codeMaintenance/specificCriteria/specificCriteria.module";
 import { ApprovalGroupModule } from "./codeMaintenance/approvalGroup/approvalGroup.module";
 import { RiParametersModule } from "./riAdministration/riParameters/riParameters.module";
+import { RiSpecificCriteriaModule } from "./riAdministration/riSpecificCriteria/riSpecificCriteria.module";
 import { CharManagementModule } from "./charManagement/charManagement.module";
 
 
@@ -225,6 +226,7 @@ import { CharManagementModule } from "./charManagement/charManagement.module";
     SpecificCriteriaModule,
     DataSegmentExportModule,
     RiParametersModule,
+    RiSpecificCriteriaModule,
     CharManagementModule,
   ],
   entryComponents: []
