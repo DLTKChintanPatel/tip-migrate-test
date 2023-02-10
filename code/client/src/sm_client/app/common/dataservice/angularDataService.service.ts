@@ -1647,6 +1647,8 @@ import { CaCustomDataSaveRequestDTO } from './dto/caCustomDataSaveRequestDTO.mod
 import { ModelNumberInfoResponseDTO } from './dto/modelNumberInfoResponseDTO.model';
 import { CaCustomDataGetRequestDTO } from './dto/caCustomDataGetRequestDTO.model';
 import { CaCustomDataGetResponseDTO } from './dto/caCustomDataGetResponseDTO.model';
+import { DateRequestDTO } from './dto/dateRequestDTO.model';
+import { DateResponseDTO } from './dto/dateResponseDTO.model';
 
 
 const HTTP = new WeakMap();
@@ -6945,6 +6947,10 @@ getExportLicenseAuditTrailData(params: ExportLicenseGetRequestDTO) {
 
    getModelNumberInfo(params: FindFormModelNumberRequestDTO) {
         return this.doPut<ModelNumberInfoResponseDTO>('find/getModelNumberInfo', params);
+    }
+
+    getNextDateInRange(params: DateRequestDTO) {
+        return this.doPut<DateResponseDTO>('getNextDateInRange', params);
     }
 }
 
