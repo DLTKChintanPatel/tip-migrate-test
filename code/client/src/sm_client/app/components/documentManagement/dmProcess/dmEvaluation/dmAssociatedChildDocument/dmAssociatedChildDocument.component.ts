@@ -195,6 +195,7 @@ export class DmAssociatedChildDocument extends DmProcessCommonController impleme
         this.gridData[this.selectedRelationIndex].childDmsn = data[0].dmsn;
         this.gridData[this.selectedRelationIndex].childDocRev = data[0].docRev;
         this.gridData[this.selectedRelationIndex].childTitile = data[0].docTitle;
+        this.domain.relationDataEdited = true;
     }
 
     clickAddRelation(): void {
@@ -360,7 +361,8 @@ export class DmAssociatedChildDocument extends DmProcessCommonController impleme
         return true;
     }
 
-    dmNumberUpdated(): void {
+    dmNumberUpdated(options, event): void {
+        options.setValue(event.value);
         this.domain.relationDataEdited = true;
     }
 

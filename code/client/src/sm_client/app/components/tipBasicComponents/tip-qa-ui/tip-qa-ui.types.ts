@@ -181,6 +181,7 @@ export type TipQaUiElement = {
     isAssociatedAddDeleteEnable?: boolean;
     isHidden?: boolean;
     dataSourceName?: string;
+    isDisabled?: boolean;
 }
 
 export type TipQaDropDownSelectOptions = {

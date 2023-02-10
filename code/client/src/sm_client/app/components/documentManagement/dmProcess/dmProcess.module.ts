@@ -19,6 +19,8 @@ import { DmListModule } from "./dmList/dmList.module";
 import { DmEvaluationModule } from "./dmEvaluation/dmEvaluation.module";
 import { DmReleasedDocumentModule } from "./dmReleasedDocument/dmReleasedDocument.module";
 import { DmTaskPlanModule } from "./dmTaskPlan/dmTaskPlan.module";
+import { DmApprovalsModule } from "./dmApprovals/dmApprovals.module";
+import { DmReleaseModule } from "./dmRelease/dmRelease.module";
 
 @NgModule({
   imports: [
@@ -38,12 +40,14 @@ import { DmTaskPlanModule } from "./dmTaskPlan/dmTaskPlan.module";
     DmEvaluationModule,
     DmReleasedDocumentModule,
     DmTaskPlanModule,
+    DmReleaseModule,
+    DmListModule,
+    DmApprovalsModule,
     UIRouterModule.forChild({
       states: [
         dmProcessState
       ]
     }),
-    DmListModule,
   ],
   declarations: [ DmProcessComponent ],
   entryComponents: []
