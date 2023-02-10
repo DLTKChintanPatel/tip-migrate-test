@@ -868,6 +868,18 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
     //Spc Parameters Revision History
     SPC_PARAMETERS_REVISION_HISTORY_GRID_CONTAINER = "spcParametersRevisionHistoryGridContainer",
     SPC_PARAMETERS_REVISION_HISTORY_GRID_GENERIC_NAME = "spcParametersRevisionHistoryGridGenericName",
+    
+    // Change Management.
+    CHANGE_MANAGEMENT_LIST_GRID_CONTAINER = "cmListGridContainer",
+    CHANGE_MANAGEMENT_LIST_GRID_GENERIC_NAME = "cmListGridGenericName",
+    CHANGE_MANAGEMENT_TYPE_LIST_GRID_CONTAINER = "cmTypeListGridContainer",
+    CHANGE_MANAGEMENT_TYPE_LIST_GRID_GENERIC_NAME = "cmTypeListGridGenericName",
+    //CM Subscription Grid
+    CM_SUBSCRIPTION_GRID_CONTAINER = "cmSubscriptionGridContainer",
+    CM_SUBSCRIPTION_GRID_GENERIC_NAME = "cmSubscriptionGridGenericName",
+    // CM History Grid
+    CM_ACTION_HISTORY_GRID_CONTAINER = "cmActionHistoryGridContainer",
+    CM_ACTION_HISTORY_GENERIC_NAME = "cmActionHistoryGenericName",
 
     //TM Skill Level
     TM_SKILL_LEVEL_LIST_GRID_CONTAINER = "tmSkillLevelListGridContainer",
@@ -1039,6 +1051,42 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
     CH_CA_CO_LOGIN_GRID_CONTAINER = 'chCauseCorrectiveLoginIdGridContainer',
     CH_CA_CO_LOGIN_GRID_GENERIC_NAME = 'chCauseCorrectiveLoginIdGridGenericName',
 
+ //Approval Group Maintenance
+  // CM Type
+  CM_TYPE_LIST_GRID_CONTAINER = 'cmTypeListGridContainer',
+  CM_TYPE_LIST_GRID_GENERIC_NAME = 'cmTypeListGridGenericName',
+
+  // CM Type relation approval group
+  CM_TYPE_REL_APPROVAL_GROUP_LIST_GRID_CONTAINER = "cmTypeRelApprovalGroupListGridContainer",
+  CM_TYPE_REL_APPROVAL_GROUP_LIST_GRID_GENERIC_NAME = "cmTypeRelApprovalGroupListGridName",
+
+  // CM Type relation Task Plan Template
+  CM_TYPE_REL_TASK_PLAN_TEMPLATE_GRID_CONTAINER = "cmTypeRelTaskPlanTemplateGridContainer",
+  CM_TYPE_REL_TASK_PLAN_TEMPLATE_GENERIC_NAME = "cmTypeRelTaskPlanTemplateGridName",
+
+  // CM Type Process Report Type grid
+  CM_TYPE_REL_PROCESS_REPORT_LIST_GRID_CONTAINER = "cmTypeRelProcessReportListGridContainer",
+  CM_TYPE_REL_PROCESS_REPORT_LIST_GENERIC_NAME = "cmTypeRelProcessReportListGenericName",
+  
+  // Cm Type CA Type Relation grid
+  CM_TYPE_REL_CA_TYPE_GRID_CONTAINER = "cmTypeRelCaTypeGridContainer",
+  CM_TYPE_REL_CA_TYPE_GRID_GENERIC_NAME = "cmTypeRelCaTypeGridGenericName",
+
+  // CM Processsing List Grid
+  CM_PROCESSING_GRID_CONTAINER = 'cmProcessingGridContainer',
+  CM_PROCESSING_GRID_GENERIC_NAME = 'cmProcessingGridGenericName',
+
+  // CM Task Plan Grid
+  CM_TASK_PLAN_GRID_CONTAINER = "cmTaskPlanGridContainer",
+  CM_TASK_PLAN_GRID_GENERIC_NAME = "cmTaskPlanGridGenericName",
+  CM_TASK_CODE_GRID_CONTAINER = "cmTaskCodeGridContainer",
+  CM_TASK_PLAN_TEMPLATE_UPPER_GRID_CONTAINER = "cmTaskPlanTemplateUpperGridContainer",
+  CM_TASK_PLAN_TEMPLATE_LOWER_GRID_CONTAINER = "cmTaskPlanTemplateLowerGridContainer",
+
+  // CM Approvals
+  CM_APPROVALS_GRID_CONTAINER = "cmApprovalsGridContainer",
+  CM_APPROVALS_GRID_GENERIC_NAME = "cmApprovalsGridGenericName",
+  
   //Approval Group Maintenance
    APPROVAL_GROUP_LIST_GRID_CONTAINER = "approvalGroupListGridContainer",
    APPROVAL_GROUP_LIST_GENERIC_NAME = "approvalGroupList",
@@ -1098,6 +1146,14 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
     CH_APPROVALS_GRID_CONTAINER = 'chApprovalsGridContainer',
     CH_APPROVALS_GRID_GENERIC_NAME = 'chApprovalsGridGenericName',
 
+}
+
+export enum FIND_FORM_USE_CASES {
+  CM_TYPE_SELECT = 'cmTypeSelect'
+}
+
+export enum CHANAGE_MANAGEMENT_ENUMS {
+  MODULE_SHORT_NAME = "CM"
 }
 
 

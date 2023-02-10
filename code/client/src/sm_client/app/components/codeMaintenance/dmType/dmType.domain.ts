@@ -60,7 +60,7 @@ export class DmTypeDomain extends EventQueueService<NcTypeDomainEventTypes, any>
     }
 
     shouldClear(userData: any): boolean {
-        return (userData && this.userData && this.userData.businessUnit !== userData.businessUnit)
+        return (userData && this.businessUnit !== userData.businessUnit)
     }
 
     clear(): void {

@@ -1,4 +1,4 @@
-import { DomainBase } from '../domain/domainBase.model';
+import { DomainBase } from './domainBase.model';
 export interface ChSerialEvaluation extends DomainBase {
     chSerialEvaluationPk?: number;
     chsn?: number;

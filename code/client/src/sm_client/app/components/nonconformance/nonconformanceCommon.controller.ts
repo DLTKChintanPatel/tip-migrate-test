@@ -293,14 +293,14 @@ export class NonconformanceCommonController extends BaseComponentController {
 
     lockNc(ncsn: number): Promise<RecordLockStatusDTO> {
         if (ncsn) {
-            let params = {
+            let params: NonconformanceGetRequestDTO = {
                 "businessUnit": this.userData.businessUnit,
                 "loginId":      this.userData.loginId,
                 "ncsn":         ncsn,
             };
 
             return firstValueFrom(this.nonconformanceService.nonconformanceLock(params)).then( data => {
-                if (data && data && data.lockStatus) {
+                if (data && data.lockStatus) {
                     if (data.lockStatus.lockedBy == this.userData.loginId) {
                         this.domain.recordLockStatusMessage = generateRecordLockInfoMessage(this.vari, data.lockStatus);
                         if (data.lockStatus.lockedInOtherSession === 'T') {
