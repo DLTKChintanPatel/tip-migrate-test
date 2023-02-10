@@ -355,7 +355,7 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
 
         this.subscribeToEventQueueService(this.domain, 'UPDATE_LANG', () => {
             this.vari = this.angularDataService.returnLanguage();
-            this.defaultIptype = [
+            this.domain.defaultIptype = [
                 { "id": 'F', "name": this.vari[0].INSP_FIRST_ARTICLE },
                 { "id": 'L', "name": this.vari[0].INSP_LOT_BY_LOT },
                 { "id": 'R', "name": this.vari[0].INSP_REWORK },
@@ -366,7 +366,7 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
         if (!this.vari) {
             this.initLanguage();
         } else {
-            this.defaultIptype = [
+            this.domain.defaultIptype = [
                 { "id": 'F', "name": this.vari[0].INSP_FIRST_ARTICLE },
                 { "id": 'L', "name": this.vari[0].INSP_LOT_BY_LOT },
                 { "id": 'R', "name": this.vari[0].INSP_REWORK },
@@ -377,7 +377,7 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
         $log.info( "IPInspect Constructor for[", name, "]" );
         if (this.stateInfoService.getCurrentState().ipSelectRow) {
             this.domain.ipSelectRow = this.stateInfoService.getCurrentState().ipSelectRow;
-            this.domain.inspectDetails = null;
+            this.domain.inspectDetails = {};
         }
         this.newRec = {};
         this.banner = "";
@@ -2639,10 +2639,10 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
 
         this.newRec = {};
         this.newRec.ipTypes = [];
-        this.newRec.enumTypes = this.defaultIptype;
+        this.newRec.enumTypes = this.domain.defaultIptype;
         if (isInitiating) {
             this.newRec = this.domain.ipSelectRow;
-            this.newRec.enumTypes = this.defaultIptype;
+            this.newRec.enumTypes = this.domain.defaultIptype;
             if (this.domain.ipDtoOrig) {
                 this.domain.ipDto = lodash.cloneDeep(this.domain.ipDtoOrig);
             }

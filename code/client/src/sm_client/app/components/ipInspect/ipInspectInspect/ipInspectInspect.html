@@ -19,6 +19,7 @@
         <div class="row" [hidden]="instructionsExpanded || resultRemarksExpanded">
             <div class="col-xs-12">
                 <tip-grid-angular
+                    #ipInspectInspectionGrid
                     [gridContainer]= "ipInspectInspectionGridContainer"
                     [gridConfig]= "ipInspectInspectionGridConfig"
                     [stateGenericName]= "ipInspectInspectionGridGenericName"
@@ -167,6 +168,7 @@
                 <div class="row margin-btn-rows">
                     <!-- TODO -->
                      <tip-grid-angular
+                         #ipFaiDetailGrid
                         [gridContainer]= "ipFaiDetailGridContainer"
                         [gridConfig]= "ipFaiDetailGridConfig"
                         [results]= "ipFaiDetailGridData"
@@ -210,7 +212,7 @@
                         <button type="button"  class="btn btn-primary" (click)="editCriteria(false)" [hidden]="domain.selectedCriteria.critType != 'X'" attr.title="{{vari[0].INSERTED_CRITERIA_INSTRUCTION }}"><div class="fixed-length" >{{vari[0].INSERTED_CRITERIA_INSTRUCTION }}</div></button>
                     </div>
                 </div>
-                <div [hidden]="insertCriteriaObj.insertCommon != true">
+                <div [hidden]="insertCriteriaObj?.insertCommon != true">
                     <div class="row">
                         <div class="col-sm-12 has-feedback">
                             <label>{{vari[0].COMMON_CRITERIA }}</label>
@@ -220,7 +222,7 @@
                         </div>
                     </div>
                 </div>
-                <div [hidden]="insertCriteriaObj.insertBlank != true">
+                <div [hidden]="insertCriteriaObj?.insertBlank != true">
                     <div class="row">
                         <div class="col-sm-12">
                             <label>{{vari[0].DESCRIPTION}}</label>
@@ -359,6 +361,7 @@
             <div class="modal-body">
                 <!-- TODO -->
                  <tip-grid-angular
+                     #customDataCalcGrid
                      [gridContainer]="customDataCalcGridContainer"
                      [gridConfig]="customDataCalcGridConfig"
                      [results]="customDataCalcGridData"

@@ -168,8 +168,10 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
     @ViewChild("ResultsCommentsAttachment") resultsCommentsAttachment: TipAttachmentBarComponent;
     @ViewChild("FaiCommentsAttachment") faiCommentsAttachment: TipAttachmentBarComponent;
     @ViewChild("InstructionEditAttachment") instructionEditAttachment: TipAttachmentBarComponent;
+    @ViewChild("ipInspectInspectionGrid") dataGrid: GridComponent;
+    @ViewChild("customDataCalcGrid") customDataGrid: GridComponent;
+    @ViewChild("ipFaiDetailGrid") faiDataGrid: GridComponent;
 
-    @ViewChild(GridComponent) dataGrid: GridComponent;
 
     @ViewChild('ipInspectManageRows', { static: false }) ipInspectManageRows: ElementRef;
     @ViewChild('ipInsertCriteria', { static: false }) ipInsertCriteria: ElementRef;
@@ -186,6 +188,7 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
     }
 
     ngOnInit(): void {
+        this.insertCriteriaObj = {};
         this.ipInspectInspectionGridContainer = 'ipInspectInspectionGridContainer';
         this.ipInspectInspectionGridGenericName = 'ipInspectInspectionGridGenericName';
         this.ipFaiDetailGridContainer = 'ipFaiDetailGridContainer';
@@ -320,6 +323,7 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
     }
 
     activate () {
+        super.activate();
         // TODO: find syntax and usecase
         // $( "#ipInspectionImageDiv" ).draggable( {
         //     "handle": 'img',
@@ -469,8 +473,6 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
 
     getGridConfig ( lang ) {
         let self = this;
-
-        //let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
         let gridConfig = GridComponent.getGridDefaultConfig<InspectionSaveCritDTO>(this.ipInspectInspectionGridContainer);
         gridConfig.columns = this.ipInspectInspectService.getIpInspectInspectionColumns( lang, this.ipType, this.inspectionData.ipRec, this.domain.inspectDetails.ipPwadmin, this);
         gridConfig.columnAutoWidth = true;
@@ -484,93 +486,6 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
         gridConfig.sorting = {
             "mode": 'none'
         };
-        //let superCustomizeColumns = gridConfig.customizeColumns;
-        // gridConfig.customizeColumns = ( columns, refreshColumnOnly ) => {
-        //     superCustomizeColumns( columns );
-        //     if ( refreshColumnOnly ) {
-        //         return;
-        //     }
-        //     $.each( columns, function ( index, col ) {
-        //         if ( col.dataField === 'defectCode' ) {
-        //             let defectCodeList = lodash.cloneDeep(this.inspectionData.defectCodeList);
-        //             defectCodeList.push({ "defectCode": '' });
-        //             col.lookup = {
-        //                 "dataSource": function (options) {
-        //                     return {
-        //                         "store": defectCodeList
-        //                     };
-        //                 },
-        //                 "valueExpr":   'defectCode',
-        //                 "displayExpr": (item) => {
-        //                     if (item) {
-        //                         return item.defectCode + (item.defLongDesc ? " - " + item.defLongDesc : "");
-        //                     }
-        //                 }
-        //             };
-        //         }
-        //         if ( col.dataField === 'serialNumber' ) {
-        //             let serialList = lodash.cloneDeep(this.inspectionData.serialList);
-        //             serialList.push({ "serialNum": '' });
-        //             col.lookup = {
-        //                 "dataSource": function (options) {
-        //                     var dataSourceConfiguration = {
-        //                         "store": serialList
-        //                     };
-        //                     return dataSourceConfiguration;
-        //                 },
-        //                 "valueExpr":   'serialNum',
-        //                 "displayExpr": 'serialNum'
-        //             };
-        //         }
-        //         if ( col.dataField === 'attribute' ) {
-        //             col.lookup = {
-        //                 "dataSource": [
-        //                     { "key": 'PASS', "value": 'PASS' },
-        //                     { "key": 'FAIL', "value": 'FAIL' },
-        //                     { "key": '', "value": '' } ],
-        //                 "valueExpr":   'key',
-        //                 "displayExpr": 'value'
-        //             };
-        //         }
-        //         if ( col.dataField === 'operationStatus' ) {
-        //             let gOperationStatusList = lodash.cloneDeep(this.inspectionData.gOperationStatusList);
-        //             gOperationStatusList.push({ "statusCode": '' });
-        //             col.lookup = {
-        //                 "dataSource": function (options) {
-        //                     return {
-        //                         "store": gOperationStatusList
-        //                     };
-        //                 },
-        //                 "valueExpr":   'statusCode',
-        //                 "displayExpr": 'statusCode'
-        //             };
-        //         }
-        //         if (col.dataField === 'actionCode') {
-        //             col.lookup = {
-        //                 "dataSource": function (options) {
-        //                     let dataSourceConfiguration = {
-        //                         "store": this.actionList ? this.actionList : []
-        //                     };
-        //                     return dataSourceConfiguration;
-        //                 },
-        //                 "valueExpr":   'actionCode',
-        //                 "displayExpr": 'actionCode'
-        //             };
-        //         }
-        //         if (col.dataField === 'findingCode') {
-        //             col.lookup = {
-        //                 "dataSource": function (options) {
-        //                     let dataSourceConfiguration = {
-        //                         "store": this.findingList ? this.findingList : []
-        //                     };
-        //                     return dataSourceConfiguration;
-        //                 },
-        //                 "valueExpr":   'findingCode',
-        //                 "displayExpr": 'findingCode'
-        //             };
-        //         }
-        //     } );
-        // };
         gridConfig.onRowPrepared = ( e ) => {
             $log.info( 'onRowPrepared', e );
             if ( e.rowType == 'data' ) {
@@ -583,25 +498,6 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
-            // this.gridInstance = e.component;
-            // var keys = sel.gridInstance.getSelectedRowKeys();
-            // if (keys.length == 0 || this.domain.selectedRowIndex < 0) {
-            //     this.domain.selectedRowIndex = (this.domain.selectedRowIndex && this.domain.selectedRowIndex > 0) ? this.domain.selectedRowIndex : 0;
-            //     if (this.domain.selectedRowIndex >= this.domain.ipInspectInspectionGridData.length) {
-            //         this.domain.selectedRowIndex = this.domain.ipInspectInspectionGridData.length > 0 ? 0 : -1;
-            //     }
-            //     if (this.domain.selectedRowIndex >= 0) {
-            //         this.domain.selectedCriteria = this.domain.ipInspectInspectionGridData[this.domain.selectedRowIndex];
-            //     } else {
-            //         this.domain.selectedCriteria = null;
-            //     }
-            //     e.component.selectRowsByIndexes(this.domain.selectedRowIndex);
-            // } else if (this.isReload) {
-            //     this.domain.selectedCriteria = this.domain.ipInspectInspectionGridData[this.domain.selectedRowIndex];
-            //     e.component.selectRows(keys, false);
-            // } else {
-            //     e.component.selectRows(keys, false);
-            // }
             e.component.beginUpdate();
             superOnContentReady(e);
             $log.info( 'onContentReady', e );
@@ -1128,7 +1024,7 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
         };
         this.domain.validationMap.set(key, mapEntry);
         if (validation) {
-            getGridInstance(this.ipInspectInspectionGridContainer).selectRows([ this.validationData ], false);
+            this.dataGrid.getGridInstance().selectRows([ this.validationData ], false);
             this.validationData.hasBeenOverridden = this.validationData.skillLevel ? (whoApproved ? true : false) : false;   //Set to true only if criteria require skill level
             if (this.validationData.hasBeenOverridden) {
                 for (let i = 0; i < this.domain.ipInspectInspectionGridData.length; i++) {
@@ -2296,7 +2192,8 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
     }
 
     drilldownRevisedBy ( index ) {
-        let datagrid = getGridInstance( this.ipFaiDetailGridContainer );
+        //let datagrid = getGridInstance( this.ipFaiDetailGridContainer );
+        let datagrid = this.faiDataGrid.getGridInstance();
         let key = datagrid.getKeyByRowIndex( index );
         if ( key ) {
             datagrid.byKey( key ).then( data => {
@@ -2313,7 +2210,8 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
     }
 
     drilldownReviewedBy ( index ) {
-        let datagrid = getGridInstance( this.ipFaiDetailGridContainer );
+       // let datagrid = getGridInstance( this.ipFaiDetailGridContainer );
+        let datagrid = this.faiDataGrid.getGridInstance();
         let key = datagrid.getKeyByRowIndex( index );
         if ( key ) {
             datagrid.byKey( key ).then( data => {
@@ -2330,7 +2228,8 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
     }
 
     drilldownCompletedBy ( index ) {
-        let datagrid = getGridInstance( this.ipFaiDetailGridContainer );
+       // let datagrid = getGridInstance( this.ipFaiDetailGridContainer );
+        let datagrid = this.faiDataGrid.getGridInstance();
         let key = datagrid.getKeyByRowIndex( index );
         if ( key ) {
             datagrid.byKey( key ).then( data => {
@@ -2792,12 +2691,12 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
 
     expandIPInspectGrid() {
         this.showInspectionText = false;
-        getGridInstance(this.ipInspectInspectionGridContainer).option('height', 750);
+        this.dataGrid.getGridInstance().option('height', 750);
     }
 
     shrinkIPInspectGrid() {
         this.showInspectionText = true;
-        getGridInstance(this.ipInspectInspectionGridContainer).option('height', 500);
+        this.dataGrid.getGridInstance().option('height', 500);
     }
 
     openAssetNumberFindForm() {
@@ -3013,7 +2912,7 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
         gridConfig['selection'] = { "mode": 'single' };
         gridConfig['editing'] =  { "mode": 'cell' };
         gridConfig.onContentReady = ( e ) => {
-            let  dataGrid = getGridInstance(this.customDataCalcGridContainer);
+            let  dataGrid = this.customDataGrid.getGridInstance();
             this.customDataCalcGridInstance = e.component;
         };
         gridConfig['onEditorPreparing'] = (e) => {
@@ -3066,7 +2965,7 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
     saveCustomDataChanges() {
         this.showWarnForToleranceOutOfRange().then(continueSaving => {
             if (continueSaving) {
-                getGridInstance(this.customDataCalcGridContainer).saveEditData().then(() => {
+                this.customDataGrid.getGridInstance().saveEditData().then(() => {
                     this.saveCustomDataToDb();
                 });
             }
@@ -3207,7 +3106,7 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
     }
 
     goBackCustom() {
-        let dataGrid = getGridInstance( this.customDataCalcGridContainer );
+        let dataGrid = this.customDataGrid.getGridInstance();
         if (dataGrid) {
             let rows = dataGrid.getVisibleRows();
             let keys = dataGrid.getSelectedRowKeys();
@@ -3222,7 +3121,8 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
     }
 
     goForwardCustom() {
-        let dataGrid = getGridInstance( this.customDataCalcGridContainer );
+        //let dataGrid = getGridInstance( this.customDataCalcGridContainer );
+        let dataGrid = this.customDataGrid.getGridInstance();
         if (dataGrid) {
             let rows = dataGrid.getVisibleRows();
             let keys = dataGrid.getSelectedRowKeys();
@@ -3237,7 +3137,8 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
     }
 
     goFirstCustom() {
-        let dataGrid = getGridInstance( this.customDataCalcGridContainer );
+        //let dataGrid = getGridInstance( this.customDataCalcGridContainer );
+        let dataGrid = this.customDataGrid.getGridInstance();
         if (dataGrid) {
             let rows = dataGrid.getVisibleRows();
             let rowIndex = 0;
@@ -3246,7 +3147,8 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
     }
 
     goLastCustom() {
-        let dataGrid = getGridInstance( this.customDataCalcGridContainer );
+        //let dataGrid = getGridInstance( this.customDataCalcGridContainer );
+        let dataGrid = this.customDataGrid.getGridInstance();
         if (dataGrid) {
             let rows = dataGrid.getVisibleRows();
             let rowIndex = rows.length - 1;
@@ -3255,7 +3157,8 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
     }
 
     disableForwardCustom() {
-        let dataGrid = getGridInstance( this.customDataCalcGridContainer );
+       // let dataGrid = getGridInstance( this.customDataCalcGridContainer );
+        let dataGrid = this.customDataGrid.getGridInstance();
         if (dataGrid) {
             let rows = dataGrid.getVisibleRows();
             let keys = dataGrid.getSelectedRowKeys();
@@ -3270,7 +3173,8 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
     }
 
     disableBackCustom() {
-        let dataGrid = getGridInstance( this.customDataCalcGridContainer );
+        //let dataGrid = getGridInstance( this.customDataCalcGridContainer );
+        let dataGrid = this.customDataGrid.getGridInstance();
         if (dataGrid) {
             let rows = dataGrid.getVisibleRows();
             let keys = dataGrid.getSelectedRowKeys();
@@ -3298,12 +3202,13 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
                 this.customDataCalcGridData[item].measure = eval(currentFormula);
             }
         }
-        getGridInstance(this.customDataCalcGridContainer).refresh();
+        //getGridInstance(this.customDataCalcGridContainer).refresh();
+        this.customDataGrid.getGridInstance().refresh();
     }
 
     disableMachineButton(whereFrom) {
         if (whereFrom == 'inspCriteria') {
-            let dataGrid = this.dataGrid.getGridInstance();
+            let dataGrid = this.dataGrid?.getGridInstance();
             if (dataGrid && this.disableCustomButton()) {
                 let row = gridGetSelectedRowsDataAll( this.ipInspectInspectionGridContainer );
                 if (row && row.length > 0 && this.domain.ipSelectRow) {
@@ -3315,7 +3220,7 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
                 return true;
             }
         } else if (whereFrom == 'customDataCalc') {
-            let dataGrid = getGridInstance(this.customDataCalcGridContainer);
+            let dataGrid = this.customDataGrid?.getGridInstance();
             if (dataGrid) {
                 let rows = gridGetSelectedRowsDataAll(this.customDataCalcGridContainer);
                 if (rows && rows.length > 0) {
@@ -3444,7 +3349,7 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
 
         this.dataService.getInspectMachineFuncResponse(url, params).then(data=>{
             if (data.message) {
-                this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 if (data.value) {
                     if (this.isInPollingMode || this.isInAutoAcceptMode
@@ -3609,13 +3514,13 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
     }
 
     openRecordMeasurementPopUp(rowIndex) {
-        let dataGrid = this.dataGrid.getGridInstance();
-        let row = dataGrid.getVisibleRows()[rowIndex];
-        this.findFormLoaded.critRecordMeasurement = true;
-        // to do(arman) will be migrate when <tipcritrecmeasurementspopup> directive migrate.
-        // this.timeout(() => {
-        //     openCritRecMeasurementPopUp(this, "IP", row.data.attachment, JSON.parse(row.data.charDimProperties));
-        // }, 0);
+        // let dataGrid = this.dataGrid.getGridInstance();
+        // let row = dataGrid.getVisibleRows()[rowIndex];
+        // this.findFormLoaded.critRecordMeasurement = true;
+        // // to do(arman) will be migrate when <tipcritrecmeasurementspopup> directive migrate.
+        // // this.timeout(() => {
+        // //     openCritRecMeasurementPopUp(this, "IP", row.data.attachment, JSON.parse(row.data.charDimProperties));
+        // // }, 0);
     }
 
     recordMeasurementPopUpOkClicked(value, charDimProperties) {

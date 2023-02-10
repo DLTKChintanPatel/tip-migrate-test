@@ -73,12 +73,12 @@ export class IpInspectCommonController extends BaseComponentController {
     lookUpUIElementById: Map<string|number, TipQaUiElement>;
     adminDrawerView: any[];
     standardAuditObjectiveAttachSettings: any;
-    findFormLoaded: any;
+    findFormLoaded: any = {};
     iptypeSetFlag: boolean;
     createFail: boolean;
 
     tpTrans: any;
-    defaultIptype: BasicDropdownElement[];
+    //defaultIptype: BasicDropdownElement[];
     validatingSKillLevelValueSn:any;
     allCreateAttachmentBarSettings: TipAttachmentSettings[];
     ipType: any;
@@ -124,7 +124,7 @@ export class IpInspectCommonController extends BaseComponentController {
         public ipTypeParamsDomain: IpTypeParamsDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService) {
 
 		super(name, tipSharedService.dataService, tipSharedService.uiRouter, domain, tipSharedService);
-        this.activate();
+        //this.activate();
         this.newRec = {};
         if ( this.userData.moduleId == this.enums.MODULE_NAME.SFE ) {
             // tipSharedService.rootScope.$broadCast('SFE_SPLITTER_LOAD');
@@ -1635,7 +1635,7 @@ export class IpInspectCommonController extends BaseComponentController {
                                     }
 
                                     if ( idx >= 0 ) {
-                                        this.domain.inspectDetails = null;
+                                        this.domain.inspectDetails = {};
                                         this.navigateToIdentTab();
                                     } else {
                                         // problem with adding data, should never happen
@@ -2631,7 +2631,7 @@ export class IpInspectCommonController extends BaseComponentController {
                         this.newRec.enumTypes = [ { "id": 'F', "name": this.vari[0].INSP_FIRST_ARTICLE, "group": 1 } ];
                         this.newRec.iptype = 'F';
                     } else {
-                        this.newRec.enumTypes = this.defaultIptype;
+                        this.newRec.enumTypes = this.domain.defaultIptype;
                     }
                     this.newRec.enumTypes.sort();
                     if (this.domain.locus == "SFE") {
@@ -2659,7 +2659,7 @@ export class IpInspectCommonController extends BaseComponentController {
                 } );
             }
         } else {
-            this.newRec.enumTypes = this.defaultIptype;
+            this.newRec.enumTypes = this.domain.defaultIptype;
             this.newRec.enumTypes.sort();
             this.iptypeSetFlag = false;
             this.domain.ipDto.faiIpsn = null;

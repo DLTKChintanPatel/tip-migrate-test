@@ -67,7 +67,7 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
     standardView: TipQaUiElement[] = [];
     receiving: boolean;
     updating: boolean;
-    defaultIptype:BasicDropdownElement[];
+    //defaultIptype:BasicDropdownElement[];
     goingToStateWithoutSaving:string;
     sortableOptionsAdminDrawer: TipUiSortableOptions;
     sortableOptionsCriticalView: TipUiSortableOptions;
@@ -204,7 +204,7 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
 
     ngOnInit(): void {
         super.onInit();
-
+        this.domain.inspectDetails.ipRec = {};
         this.sfeRO = ( this.domain.locus === 'SFE' ? true : false );
 
         this.inspectionIdentProcessCodeGridContainer = "inspectionIdentProcessCodeGridContainer";
@@ -311,12 +311,12 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
 
                 if (this.domain.ncHoldStatusWorkflow != true) {
                     this.checkNcWorkFlowValidation().then(() => {
-                        this.domain.inspectDetails.ipRec.enumTypes =  this.defaultIptype;
+                        this.domain.inspectDetails.ipRec.enumTypes =  this.domain.defaultIptype;
                         //this.initUISortingOptions();
                         this.loadUiLayout();
                     });
                 } else {
-                    this.domain.inspectDetails.ipRec.enumTypes =  this.defaultIptype;
+                    this.domain.inspectDetails.ipRec.enumTypes =  this.domain.defaultIptype;
                    // this.initUISortingOptions();
                     this.loadUiLayout();
                 }
@@ -325,7 +325,7 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
         } else {
             this.domain.inspectDetails = {};
             this.domain.inspectDetails.ipRec = {};
-            this.domain.inspectDetails.ipRec.enumTypes =  this.defaultIptype;
+            this.domain.inspectDetails.ipRec.enumTypes =  this.domain.defaultIptype;
             this.loadUiLayout();
         }
     }
@@ -2117,7 +2117,7 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
                     this.domain.inspectDetails = data;
                     this.domain.inspectDetails.ipRec.orderDate = frmtDateToDate(this.domain.inspectDetails.ipRec.orderDate).toString();
                     this.domain.inspectDetails.ipRec.dueDate = frmtDateToDate(this.domain.inspectDetails.ipRec.dueDate).toString();
-                    this.domain.inspectDetails.ipRec.enumTypes =  this.defaultIptype;
+                    this.domain.inspectDetails.ipRec.enumTypes =  this.domain.defaultIptype;
                     this.domain.origDetails =lodash.cloneDeep( this.domain.inspectDetails );
                     this.assignViewDataSources( this.criticalView, this.adminDrawerView );
                     this.saveCustomElementsData(null).then(() => {

@@ -81,6 +81,7 @@ export interface IPInspectionResponseDTOExtended extends Omit<IPInspectionRespon
 export class IpInspectDomain extends EventQueueService<IpDomainEvents, any> implements DomainInterface {
 
     //
+    defaultIptype:BasicDropdownElement[];
     externalDomain: any;
     memoMap: Map<string, string>;
     showIpInspectHeader: boolean;
