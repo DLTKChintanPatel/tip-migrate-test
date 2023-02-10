@@ -95,7 +95,6 @@ export class ChApprovalsComponent extends ComplaintHandlingCommonController impl
         public chTypeDomain: ChTypeDomain, public complaintHandlingService: ComplaintHandlingService ) {
         super( 'chApprovals', domain, tipSharedService, notificationService, complaintHandlingService, chTypeDomain);
 
-        this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.uiRouter = tipSharedService.uiRouter;
 
         /* $scope.$on( 'tip:logout', () => {
@@ -252,7 +251,6 @@ export class ChApprovalsComponent extends ComplaintHandlingCommonController impl
         this.setupAttachBars( this.commentsAttachSettings );
         this.setupAttachBars( this.updatecommentsAttachSettings );
         this.domain.allAttachmentBarSettings = [ this.updatecommentsAttachSettings ];
-        // NOTE: below lines were not in the previous controller
         this.domain.allAttachmentBarComponents.push(this.commentsAttachmentComponent);
         this.domain.allAttachmentBarComponents.push(this.commentsAttachmentFormModalComponent);
     }
@@ -295,13 +293,6 @@ export class ChApprovalsComponent extends ComplaintHandlingCommonController impl
         gridConfig.editing = {
             "mode": 'row'
         };
-        // NOTE: let's see if works as expected without the bindingOptions
-        /* gridConfig['bindingOptions'] = {
-            "dataSource":            'results',
-            'editing.allowUpdating': false,
-            'editing.allowDeleting': false,
-            'editing.allowAdding':   false,
-        }; */
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e );
         };
@@ -423,7 +414,7 @@ export class ChApprovalsComponent extends ComplaintHandlingCommonController impl
     }
 
     saveComments (): void {
-        saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+        saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => { // NOTE: FIXME: use attachmentbarComponent
             let coRecordParams: ChIdentification = lodash.cloneDeep( this.chRecord );
             coRecordParams.chDateCreat = coRecordParams.chDateCreat ? dateToFrmtDate( coRecordParams.chDateCreat ) : null;
             coRecordParams.chDateReq = coRecordParams.chDateReq ? dateToFrmtDate( coRecordParams.chDateReq ) : null;
@@ -442,23 +433,23 @@ export class ChApprovalsComponent extends ComplaintHandlingCommonController impl
         });
     }
 
-    cancelComments (): void {
+    cancelComments (): void { // FIXME: use attachment
         cancelAttachmentBars(this.domain.allAttachmentBarSettings);
     }
 
     clearComments(): void {
-        // NOTE: demo method for testing purpose. used in html but it could be replaced by cancelComments()
+        // NOTE: placeholder method for testing purpose. used in html but it could be replaced by cancelComments()
     }
 
     addRequirement (): void {
         this.addApprovalGrp = true;
         this.domain.reassignFindFormSettings = {
-            fromModule: "CH",
+            fromModule: "CH_APPROVALS",
             parentType: this.chTypeObject,
             showCCLoginFld: this.domain.getPwadmin().allowReassignEmailCc == 'T'
         }
         this.domain.reassignFindFormComponent.loadComponent().then(reassignFindForm => {
-            reassignFindForm.openReassignModal(false);
+            reassignFindForm.showPersonApprovalFindForm(false);
         })
     }
 
@@ -628,7 +619,7 @@ export class ChApprovalsComponent extends ComplaintHandlingCommonController impl
             if ( !isNullOrEmpty(this.selectedRowData) ) {
                 this.warningMessage = "This approval has already been marked.";
                 showModal('#warningMessChAppr');
-            } else {
+            } else {  // TODO: move to language variable
                 this.infoMessage = "Do you wish to mark as 'Not Applicable' the line assigned to " + this.selectedRowData.presp + " ?";
                 showModal('#infoMess');
             }
@@ -1069,7 +1060,7 @@ export class ChApprovalsComponent extends ComplaintHandlingCommonController impl
                 doLogout = false;
                 break;
         }
-        return doLogout;
+        return doLogout; // TODO: return true
     }
 
     getDefaultContacts (): void {

@@ -9,7 +9,7 @@ import { NotificationService } from 'src/sm_client/app/common/notification/notif
 import { ChTypeDomain } from '../chAdministration/chModuleSetup/chType/chType.domain';
 import { ComplaintHandlingService } from '../complaintHandling.service';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
-import { GRID_CONTAINERS_GENERIC_NAMES, INFO_DRILLDOWN_TYPE, MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
+import { GRID_CONTAINERS_GENERIC_NAMES, INFO_DRILLDOWN_TYPE } from '../../common/enums-angular';
 import { ChAging } from 'src/sm_client/app/common/dataservice/domain/chAging.model';
 import { ComplaintHandlingCommonController } from '../complaintHandlingCommon.controller';
 import { UIRouter } from '@uirouter/core';
@@ -28,7 +28,6 @@ import { CleanUpEvents, StateTransitionInfo } from '../../baseComponent.controll
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
-import { GridHelper } from "../../tipBasicComponents/grid/gridHelper.util";
 import { TipAttachmentBarSaveAttachmentGrpEvent } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import { GenericHistory } from '../../tipTypeParameterComponents/genericHistory/genericHistory.component';
 
@@ -141,9 +140,8 @@ export class ChActionHistoryComponent extends ComplaintHandlingCommonController 
                     if ( data.message ) {
                         this.warningMessage = data.message;
                         showModal('#warningMessChAction');
-                        // this.messageDialogBoxService.show(this.getVariMessage(this.warningMessage), MESSAGE_DIALOG_BOX.OK);
                     } else {
-                        if ( !isNullOrUndefined(data.chActionHistoryList) && lodash.size(data.chActionHistoryList) > 0 ) {
+                        if ( lodash.size(data.chActionHistoryList) > 0 ) {
                             this.chActionHistoryData = data.chActionHistoryList;
                         } else {
                             this.chActionHistoryData = [];
@@ -162,10 +160,6 @@ export class ChActionHistoryComponent extends ComplaintHandlingCommonController 
         gridConfig.columns = this.chActionHistoryService.getActionHistoryGridColumns( this.vari[0] );
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
-        // NOTE: check if works without bindingOptions
-        /* gridConfig.bindingOptions = {
-            "dataSource": 'results',
-        }; */
         gridConfig.paging = {
             "enabled": false
         };

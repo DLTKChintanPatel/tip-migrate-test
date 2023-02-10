@@ -1,7 +1,6 @@
 // LINT_TAG 7B78E0D6A5F461F3B7735813423C8FEEACA47C1348288B1111A9045590EEE2C
 'use strinct';
 import { Injectable } from '@angular/core';
-import $log from 'hlog';
 import { Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
