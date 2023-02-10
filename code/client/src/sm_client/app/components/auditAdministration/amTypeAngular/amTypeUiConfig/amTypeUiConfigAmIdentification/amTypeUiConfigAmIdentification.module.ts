@@ -15,6 +15,6 @@ import { amTypeUiConfigAmIdentificationState } from "./amTypeUiConfigAmIdentific
     }),
   ],
 })
-class AmTypeUiConfigIdentificationModule { }
+class AmTypeUiConfigAmIdentificationModule { }
 
-export { AmTypeUiConfigIdentificationModule };
+export { AmTypeUiConfigAmIdentificationModule };
