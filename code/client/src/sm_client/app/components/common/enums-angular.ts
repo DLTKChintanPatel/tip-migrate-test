@@ -1001,6 +1001,14 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   APPROVAL_GROUP_SUPPLIER_HISTORY_GRID_CONTAINER = "approvalGroupSupplierHistoryGridContainer",
   APPROVAL_GROUP_SUPPLIER_HISTORY_GENERIC_NAME = "approvalGroupSupplierHistoryGenericName",
 
+  WO_LIST_GRID_CONTAINER = 'woListGridContainer',
+  WO_LIST_GRID_GENERIC_NAME = 'woListGridGenericName',
+
+  //Work Order Maintenance
+  WO_OPERATION_STEP_GRID_CONTAINER = "woOperationStepGridContainer",
+  WO_OPERATION_STEP_GRID_GENERIC_NAME = "woOperationStepList",
+
+
 
 }
 

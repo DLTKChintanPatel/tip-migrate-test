@@ -1,0 +1,308 @@
+import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
+import DataSource from "devextreme/data/data_source";
+import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+import BaseComponentController from "../../../baseComponent.controller";
+import { GridComponent, gridDoubleClick } from "../../../tipBasicComponents/grid/grid.component";
+import { TipGridConfig } from "../../../tipBasicComponents/grid/grid.types";
+import { MdWorkOrderDomain } from "../mdWorkOrder.domain";
+import { MdWorkOrderCommonController } from "../mdWorkOrderCommon.controller";
+import { WOListService } from "./woList.service";
+import $log from 'hlog';
+import { hideModal, showModal } from "src/sm_client/app/utils/htmlComponentUtils";
+import { isNullOrEmpty } from "src/sm_client/app/utils/objectUtils";
+import { GRID_CONTAINERS_GENERIC_NAMES } from "../../../common/enums-angular";
+import { GridHelper } from "../../../tipBasicComponents/grid/gridHelper.util";
+
+
+
+@Component({
+    selector: 'work-order-list',
+    templateUrl: './woList.html'
+})
+export class WOListComponent extends BaseComponentController implements OnInit, AfterViewInit, OnDestroy {
+   
+    woListGridContainer: string;
+    woListGridGenericName: string;
+    woListgridCanEdit: boolean;
+    woListGridHelper: GridHelper;
+    woListGridConfig: TipGridConfig<any>;
+    gridCanEdit: boolean;
+    woListGridData: any;
+    mapSource: DataSource;
+    sfeWoPriority: any;
+    prioritySequence: any;
+    clearExisting: boolean;
+    priorityAndPrioritySeqMap: any;
+    woRowData: any;
+    firstLoad: boolean;
+
+    @ViewChild(GridComponent) woListGridComponent: GridComponent;
+   
+    constructor(private woListService: WOListService,public domain: MdWorkOrderDomain, tipSharedService: TipSharedService) {
+        super('workOrderList', tipSharedService.dataService, tipSharedService.uiRouter, domain, tipSharedService);
+    }
+    ngOnInit(): void {
+        super.onInit();
+        this.onConstructor();
+        this.subscribeToEventQueueService(this.domain,"WO_RECORD_CHANGED", () => {
+            this.changeSelectedRow();
+        })
+
+        this.subscribeToEventQueueService(this.domain,"WORK_ORDER_CHANGED", () => {
+            this.updateGridRow();
+        })
+    }
+    ngAfterViewInit(): void {
+
+       this.woListGridHelper = new GridHelper(this.tipSharedService.dataService, this.woListGridContainer, this.woListGridGenericName,
+                                this.woListGridComponent.getGridInstance());
+       if ( this.vari ) { 
+        this.woListGridConfig = this.listGetGridConfig(  );
+        } else {   
+            this.tipSharedService.rootScope.$on('LANGUAGE_READY', () => {
+                this.vari = this.dataService.returnLanguage();
+                this.woListGridConfig = this.listGetGridConfig( );
+            })
+        }
+       
+    }
+    ngOnDestroy(): void {
+        super.onDestroy();
+    }
+
+    onConstructor(): void {
+        this.userData = this.dataService.getUser().getUserData();
+        this.woListGridContainer = GRID_CONTAINERS_GENERIC_NAMES.WO_LIST_GRID_CONTAINER;
+        this.woListGridGenericName = GRID_CONTAINERS_GENERIC_NAMES.WO_LIST_GRID_GENERIC_NAME;
+        this.woListgridCanEdit = this.gridCanEdit;
+
+
+        if (this.domain.getCurrentGridResults()) {
+            this.woListGridData = this.domain.getCurrentGridResults();
+            this.mapSource = new DataSource( {
+                "store":    this.woListGridData,
+                "paginate": false
+            } );
+        } else {
+            this.woListGridData = [];
+        }
+      
+    }
+
+    updateGridRow() {
+        let dataGrid = this.getGridInstance( this.woListGridComponent );
+        dataGrid.selectRows([this.domain.selectedListRow], false );
+    }
+
+    listGetGridConfig ( ) {
+        let gridConfig = GridComponent.getGridDefaultConfig(this.woListGridContainer); //Load default config from Grid Component
+        gridConfig.columns = this.woListService.getListGridColumns( this.vari[0], this.domain.isBUOracleERPIntegrated );
+        gridConfig.columnAutoWidth = true;
+        gridConfig.wordWrapEnabled = true;
+        gridConfig.editing = {
+            "mode": 'row'
+        };
+        gridConfig.export = {
+            "enabled": true
+        };
+        gridConfig.paging = {
+            "enabled": false,
+            "pageSize": 10
+        };
+
+        if (this.domain.fromSfeWoPriorty) {
+            gridConfig.selection = {
+                "mode": "multiple"
+            };
+        }
+
+        gridConfig.height = 500;
+
+        let superOnContentReady = gridConfig.onContentReady;
+        gridConfig.onContentReady = ( e ) => {
+            superOnContentReady(e);
+            let dataGrid = this.getGridInstance( this.woListGridComponent );
+            if ( this.domain.getCurrentGridResults().length > 0 ) {
+                let filter = dataGrid.getCombinedFilter();
+                $log.info( 'filter', filter );
+                let sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
+                var lastSelectedRow = this.domain.getSelectedListRow();
+                var keys = dataGrid.getSelectedRowKeys();
+                if ( keys.length == 0 && lastSelectedRow == null ) {
+                    e.component.selectRowsByIndexes( [0] );
+                    if ( e.component.getSelectedRowsData()[0] ) {
+                        this.domain.setSelectedListRow( e.component.getSelectedRowsData( )[0] );
+                        this.woRowData = e.component.getSelectedRowsData()[0];
+                    }
+                } else if ( lastSelectedRow ) {
+                    this.changeSelectedRow();
+                }
+
+                this.mapSource.filter( filter ? filter : null );
+                this.mapSource.sort( sortOptions ? sortOptions : null );
+
+                let gridData = this.mapSource.store() ? (this.mapSource.store() as any)._array : [];
+                this.domain.setCurrentGridResults(gridData);
+                
+                if ( filter || sortOptions ) {
+                    this.mapSource.load()
+                        .then( ( items ) => {
+                            $log.info( 'My filtered datasource', items );
+                            this.domain.setCurrentGridResults( items );
+                            if ( !this.firstLoad ) {
+                                this.domain.currentWoRecordIndex = this.domain.getCurrentGridResults().indexOf(this.domain.getSelectedListRow());
+                                if (this.domain.currentWoRecordIndex < 0) {
+                                    this.domain.currentWoRecordIndex = 0;
+                                }
+                                let record = this.domain.getCurrentGridResults()[this.domain.currentWoRecordIndex];
+                                this.domain.setSelectedListRow(record ? record : null);
+                                this.changeSelectedRow();
+                            } else {
+                                this.firstLoad = false;
+                            }
+                        } );
+                }
+            }
+        };
+
+
+        gridConfig.onSelectionChanged = ( e ) => {
+        };
+
+        gridConfig.onRowClick = ( e ) => {
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (gridDoubleClick(e)) {
+                    this.tipSharedService.uiRouter.stateService.go('app.masterdata.mdworkorder.workorder');
+                } else {
+                    this.domain.currentWoRecordIndex = this.domain.currentGridResults.findIndex((row) => row.gworkOrdersPk == e.data.gworkOrdersPk);
+                    this.domain.setSelectedListRow(e.data);
+                }
+            }
+        };
+   
+        gridConfig.onInitNewRow = ( e ) => {
+            $log.info( 'onInitNewRow', e );
+        };
+
+        gridConfig.stateStoring = this.woListGridHelper.initGridStateStoring();
+        gridConfig.toolbar = this.woListGridHelper.getToolBarConfig(gridConfig.columns);
+        return gridConfig;
+    }
+
+    changeSelectedRow () {
+        let dataGrid = this.getGridInstance( this.woListGridComponent );
+        dataGrid.selectRows( [this.domain.selectedListRow], false );
+        GridHelper.scrollToSelectedListRowStandard(this.getGridInstance(this.woListGridComponent));
+
+    }
+
+    isMassUpdateDisabled() {
+        let dataGrid = this.getGridInstance( this.woListGridComponent );
+        let selectedWorkOrderList;
+        if (dataGrid) {
+            selectedWorkOrderList = dataGrid.getSelectedRowsData();
+        }
+        return (this.domain.isReadOnlyFromSfeWoPriority || this.objectIsEmpty(selectedWorkOrderList));
+    }
+
+    openMassUpdateModal() {
+        this.sfeWoPriority = null;
+        this.prioritySequence = null;
+        this.clearExisting = false;
+        this.getPriorityAndPrioritySeqMap();
+        showModal("#woPriorityMassUpdateModal");
+    }
+
+    massUpdateClickOk() {
+        let dataGrid = this.getGridInstance( this.woListGridComponent );
+        let selectedWorkOrderList = dataGrid.getSelectedRowsData();
+        if (this.clearExisting == false && isNullOrEmpty(this.sfeWoPriority)) {
+            let warnMessage = this.vari[0].PLEASE_MAKE_A_SELECTION_BEFORE_CONTINUING;
+            this.tipSharedService.messageDialogBoxService.show(warnMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                this.doFocus('#sfeWoPriorityId');
+            });
+            return;
+        }
+
+        let workOrderList = selectedWorkOrderList.map(item => {
+            return item.workOrder;
+        });
+        let params = {
+            "workOrderList": workOrderList,
+            "priority":      this.sfeWoPriority,
+            "isDelete":      this.clearExisting == null ? false : this.clearExisting,
+            "businessUnit":  this.userData.businessUnit
+        };
+        this.woListService.massUpdateWorkOrderSfePriority(params).subscribe(data=> {
+            if (data.message) {
+                this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                if (this.clearExisting) {
+                    this.updateViewForClearExisting(workOrderList);
+                } else {
+                    this.updateViewForNonClearExisting(data.sfePriorityList);
+                }
+            }
+            hideModal("#woPriorityMassUpdateModal");
+        });
+    }
+
+    updateViewForClearExisting(workOrderList) {
+        this.domain.currentGridResults.forEach(item => {
+            let found = workOrderList.find(item2 => item.workOrder == item2);
+            if (found) {
+                item.priority = null;
+                item.prioritySn = null;
+            }
+        });
+
+        this.woListGridData.forEach(item => {
+            let found = workOrderList.find(item2 => item.workOrder == item2);
+            if (found) {
+                item.priority = null;
+                item.prioritySn = null;
+            }
+        });
+    }
+
+    updateViewForNonClearExisting(sfePriorityList) {
+        this.domain.currentGridResults.forEach(item => {
+            let found = sfePriorityList.find(item2 => item.workOrder == item2.workOrder);
+            if (found) {
+                item.priority = found.priority;
+                item.prioritySn = found.prioritySn;
+            }
+        });
+
+        this.woListGridData.forEach(item => {
+            let found = sfePriorityList.find(item2 => item.workOrder == item2.workOrder);
+            if (found) {
+                item.priority = found.priority;
+                item.prioritySn = found.prioritySn;
+            }
+        });
+    }
+
+    clearExistingValues() {
+        if (this.clearExisting) {
+            this.sfeWoPriority = null;
+            this.prioritySequence = null;
+        }
+    }
+
+    getPriorityAndPrioritySeqMap() {
+        this.priorityAndPrioritySeqMap = [];
+        this.domain.sfeWoPriorities.forEach(item => {
+            this.priorityAndPrioritySeqMap[item.priority] = item.prioritySequence;
+        });
+    }
+
+    updatePrioritySeq() {
+        this.prioritySequence = this.priorityAndPrioritySeqMap[this.sfeWoPriority];
+    }
+
+    getGridInstance(gridComponent: GridComponent) {
+        return gridComponent?.getGridInstance();
+    }
+
+}

@@ -1654,6 +1654,37 @@ import { ApprGrSuppRelAddDeleteRequestDTO } from './dto/apprGrSuppRelAddDeleteRe
 import { ApprGroupsLoginRelationResponseDTO } from './dto/apprGroupsLoginRelationResponseDTO.model';
 import { ApprGroupsRelUpdateRequestDTO } from './dto/apprGroupsRelUpdateRequestDTO.model';
 import { removeApprGroupRelRequestDTO } from './dto/removeApprGroupRelRequestDTO.model';
+import { WorkOrderQueryResponseDTO } from './dto/workOrderQueryResponseDTO.model';
+import { GetSfeWorkOrderPriorityListResponseDTO } from './dto/getSfeWorkOrderPriorityListResponseDTO.model';
+import { SaveWorkOrderDataRequestDTO } from './dto/saveWorkOrderDataRequestDTO.model';
+import { SaveWorkOrderResponseDTO } from './dto/saveWorkOrderResponseDTO.model';
+import { WorkOrderPreQueryResponseDTO } from './dto/workOrderPreQueryResponseDTO.model';
+import { WorkOrderAssociatedPlanRequestDTO } from './dto/workOrderAssociatedPlanRequestDTO.model';
+import { WorkOrderAssociatedPlanResponseDTO } from './dto/workOrderAssociatedPlanResponseDTO.model';
+import { WorkOrderCompleteRequest } from './dto/workOrderCompleteRequest.model';
+import { WorkOrderCompleteResponse } from './dto/workOrderCompleteResponse.model';
+import { MassUpdateOrSaveSfePriorityRequsetDTO } from './dto/massUpdateOrSaveSfePriorityRequsetDTO.model';
+import { MassUpdateOrSaveSfePriorityResponseDTO } from './dto/massUpdateOrSaveSfePriorityResponseDTO.model';
+import { WoPickListRequestDTO } from './dto/woPickListRequestDTO.model';
+import { WoPickListResponseDTO } from './dto/woPickListResponseDTO.model';
+import { WoBOMRequestDTO } from './dto/woBOMRequestDTO.model';
+import { WoBOMResponseDTO } from './dto/woBOMResponseDTO.model';
+import { UpdateOrSaveSfePriorityRequestDTO } from './dto/updateOrSaveSfePriorityRequestDTO.model';
+import { SfePriorityResponseDTO } from './dto/sfePriorityResponseDTO.model';
+import { GPlanApprListRequestDTO } from './dto/gPlanApprListRequestDTO.model';
+import { GPlanApprListResponseDTO } from './dto/gPlanApprListResponseDTO.model';
+import { CreateUpdatePlanApprovalRequestDTO } from './dto/createUpdatePlanApprovalRequestDTO.model';
+import { UpdateReadyForApprovalStatusResponseDTO } from './dto/updateReadyForApprovalStatusResponseDTO.model';
+import { UpdateReadyForApprovalStatusRequestDTO } from './dto/updateReadyForApprovalStatusRequestDTO.model';
+import { CancelPlanApprovalRequestDTO } from './dto/cancelPlanApprovalRequestDTO.model';
+import { WorkOrderApprovalValidationRequestDTO } from './dto/workOrderApprovalValidationRequestDTO.model';
+import { WorkOrderApprovalValidationResponseDTO } from './dto/workOrderApprovalValidationResponseDTO.model';
+import { WorkOrderNotesRequestDTO } from './dto/workOrderNotesRequestDTO.model';
+import { WorkOrderNotesResponseDTO } from './dto/workOrderNotesResponseDTO.model';
+import { SFEOperationNotesRequestDTO } from './dto/sFEOperationNotesRequestDTO.model';
+import { SFEOperationNotesResponseDTO } from './dto/sFEOperationNotesResponseDTO.model';
+import { WoOpStepRelRequestDTO } from './dto/woOpStepRelRequestDTO.model';
+import { WoOpStepRelResponseDTO } from './dto/woOpStepRelResponseDTO.model';
 
 
 const HTTP = new WeakMap();
@@ -6988,6 +7019,108 @@ getExportLicenseAuditTrailData(params: ExportLicenseGetRequestDTO) {
 
     getApprGrpRelationOverview(params: ApprGroupsRequestDTO) {
         return this.doPut<ApprGroupsOverviewResponseDTO>("ac/getApprGrpRelationOverview", params);
+    }
+
+    deleteWorkOrderData(params: WorkOrderQueryRequestDTO) {
+        return this.doPut<BaseDTO>('deleteWorkOrderData', params);
+    }
+
+    getWOQueryResult(params: WorkOrderQueryRequestDTO) {
+        return this.doPut<WorkOrderQueryResponseDTO>('getWOQueryResult', params);
+    }
+
+    getSfeWorkOrderPriorityList(params: BaseRequestDTO) {
+        return this.doPut<GetSfeWorkOrderPriorityListResponseDTO>("getSfeWorkOrderPriorityList", params);
+    }
+
+    saveOrUpdateWorkOrderData(params: SaveWorkOrderDataRequestDTO) {
+        return this.doPut<SaveWorkOrderResponseDTO>('saveOrUpdateWorkOrderData', params);
+    }
+
+    getPreWOQueryData(params: WorkOrderQueryRequestDTO) {
+        return this.doPut<WorkOrderPreQueryResponseDTO>('getPreWOQueryData', params);
+    }
+
+    getWorkOrderAssociatedPlan(params: WorkOrderAssociatedPlanRequestDTO) {
+        return this.doPut<WorkOrderAssociatedPlanResponseDTO>('wo/getWorkOrderAssociatedPlan', params);
+    }
+
+    woCloseValidation(params: WorkOrderCompleteRequest) {
+        return this.doPut<WorkOrderCompleteResponse>('wo/integration/WOComplete', params);
+    }
+
+     massUpdateWorkOrderSfePriority(params: MassUpdateOrSaveSfePriorityRequsetDTO) {
+        return this.doPut<MassUpdateOrSaveSfePriorityResponseDTO>('wo/massUpdateSaveSfePriority', params);
+    }
+
+    getWoPickList(params: WoPickListRequestDTO) {
+        return this.doPut<WoPickListResponseDTO>('wo/getWoPickList', params);
+    }
+
+    getWoBOM(params: WoBOMRequestDTO) {
+        return this.doPut<WoBOMResponseDTO>('wo/getWoBOM', params);
+    }
+
+     updateSaveSfePriority(params: UpdateOrSaveSfePriorityRequestDTO) {
+        return this.doPut<SfePriorityResponseDTO>("updateSaveSfePriority", params);
+    }
+
+   
+    updateWorkOrder(params: SaveWorkOrderDataRequestDTO) {
+        return this.doPut<SaveWorkOrderResponseDTO>('updateWorkOrder', params);
+    }
+
+    
+    getGAApprovals(params: GPlanApprListRequestDTO) {
+        return this.doPut<GPlanApprListResponseDTO>('gd/getGPlanApprovalList', params);
+    }
+
+    saveUpdateApprovalComments(params: SavePlanApprovalCommentsRequestDTO) {
+        return this.doPut<SavePlanApprovalCommentsRequestDTO>("gd/saveUpdateApprovalComments", params);
+    }
+
+    sortPlanApprovals(params: CreateUpdatePlanApprovalRequestDTO) {
+        return this.doPut<UpdateReadyForApprovalStatusResponseDTO>("gd/sortPlanApprovals", params);
+    }
+
+    readyForPlanApproval(params: UpdateReadyForApprovalStatusRequestDTO) {
+        return this.doPut<UpdateReadyForApprovalStatusResponseDTO>("gd/readyForApproval", params);
+    }
+
+    cancelPlanApproval(params: CancelPlanApprovalRequestDTO) {
+        return this.doPut<BaseDTO>("gd/cancelPlanApproval", params);
+    }
+
+    getMfgPlanByNumberAndRevision(params: MfgPlanApplyRoutingStepsRequestDTO) {
+        return this.doPut<SavePlanApprovalCommentsRequestDTO>("gd/getMfgPlanByNumberAndRevision", params);
+    }
+
+    getWoApprovalValidationResult(params: WorkOrderApprovalValidationRequestDTO) {
+        return this.doPut<WorkOrderApprovalValidationResponseDTO>("wo/workOrderApprovalValidate", params);
+    }
+
+    createUpdatePlanApprovals(params: CreateUpdatePlanApprovalRequestDTO) {
+        return this.doPut<CreateUpdatePlanApprovalRequestDTO>("gd/createUpdatePlanApprovals", params);
+    }
+
+    getWorkOrderNotes(params: WorkOrderNotesRequestDTO) {
+        return this.doPut<WorkOrderNotesResponseDTO>('wo/getWorkOrderNotes', params);
+    }
+
+    updateWorkOrderNotes(params: WorkOrderNotesRequestDTO) {
+        return this.doPut<WorkOrderNotesResponseDTO>('wo/updateWorkOrderNotes', params);
+    }
+
+    getOperationNotes(params: SFEOperationNotesRequestDTO) {
+        return this.doPut<SFEOperationNotesResponseDTO>('sf/getOperationNotes', params);
+    }
+
+    getAllRoutingOpCodes(params: BaseRequestDTO) {
+        return this.doPut<RoutingOpResponseDTO>('getAllRoutingOpCodes', params);
+    }
+
+    getWoOpStepRel(params: WoOpStepRelRequestDTO) {
+        return this.doPut<WoOpStepRelResponseDTO>('wo/getWoOpStepRel', params);
     }
 
 }

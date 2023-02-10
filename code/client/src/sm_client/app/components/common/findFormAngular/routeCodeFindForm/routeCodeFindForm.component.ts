@@ -21,6 +21,7 @@ export class RouteCodeFindFormComponent implements OnInit {
 	@Input() lang: any;
     @Input() previousState: string;
     @Input() launchExternalTypeList : string[] = [];
+    @Input() planApprovalStatus: string;
     @Output() onOkClicked= new EventEmitter<any[]>();
     multiSelect: boolean = false;
     findFormData: FindFormDataType;
@@ -39,7 +40,6 @@ export class RouteCodeFindFormComponent implements OnInit {
     ncNumberMRUValues: string[];
     routeCodeRowData: FindFormDataType;
     parentPlanNumber: number;
-    planApprovalStatus: string;
     currentBusinessUnitOnly?: boolean;
 	constructor(dataService: DataService, messageDialogBoxService: MessageDialogBoxService, angularDataService: AngularDataService) {
 		this.findFormData = {}

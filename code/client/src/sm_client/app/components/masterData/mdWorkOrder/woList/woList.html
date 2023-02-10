@@ -1,22 +1,20 @@
 <div id="woListGrid" class="white-bk margin-betn-divs">
-    <div class="row equal-margin" ng-hide="!vm.domain.fromSfeWoPriorty">
+    <div class="row equal-margin" [hidden]="!domain.fromSfeWoPriorty">
         <div class="col-sm-12 col-md-12 text-center">
-            <button class="btn btn-md btn-primary" ng-attr-title="{{vm.vari[0].MASS_UPDATE}}" ng-disabled="vm.isMassUpdateDisabled()" ng-click="vm.openMassUpdateModal()">{{ vm.vari[0].MASS_UPDATE }}</button>
+            <button class="btn btn-md btn-primary" attr.title="{{vari[0].MASS_UPDATE}}" [disabled]="isMassUpdateDisabled()" (click)="openMassUpdateModal()">{{ vari[0].MASS_UPDATE }}</button>
         </div>
     </div>
     <div style="margin-top: 5px;">
-        <tipgrid gridcontainer="vm.woListGridContainer" 
-            gridconfig="vm.woListGridConfig" 
-            results="vm.domain.originalGridData"
-            gridcanedit="vm.woListgridCanEdit"
-            stategenericname="vm.woListGridGenericName"
-            selectedgridlayoutconfig="vm.selectedGridLayoutConfig[vm.woListGridContainer]"
-            securitygroups= "vm.securityGroups"
-            savestate="vm.saveGridConfigOkClick"
-            deletestate="vm.onGridConfigDeleteClick"
-            lang="vm.vari[0]"
-            pagescope="vm">
-        </tipgrid>
+
+        <tip-grid-angular
+        [gridContainer]="woListGridContainer"
+        [gridConfig]="woListGridConfig"
+        [results]="domain.originalGridData"
+        [stateGenericName]="woListGridGenericName"
+        [gridHelper]="woListGridHelper"
+        [lang]="vari[0]"
+        >
+        </tip-grid-angular>
     </div>
 </div>
 
@@ -25,38 +23,40 @@
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title text-center">{{vm.vari[0].UPDATE_SFE_WORK_ORDER_PRIORITY}}</h5>
+                <h5 class="modal-title text-center">{{vari[0].UPDATE_SFE_WORK_ORDER_PRIORITY}}</h5>
             </div>
             <div class="modal-body">
                 <div class="row margin-btn-rows">
                     <div class="col-md-8">
-                        <label class="wrap-label equal-margin" ng-attr-title="{{vm.vari[0].SFE_WORK_ORDER_PRIORITY}}">{{vm.vari[0].SFE_WORK_ORDER_PRIORITY}}</label>
-                        <select id="sfeWoPriorityId" ng-model="vm.sfeWoPriority" ng-change="vm.updatePrioritySeq()"
-                        ng-options="sfeWOPriority for sfeWOPriority in vm.domain.sfeWorkOrderPriorityList" class="form-control"
-                        ng-focus="vm.helpModalListener(vm.vari[0].SFE_WORK_ORDER_PRIORITY, 'Work_Order_Priority', 'c777cbc85a4a93ca1ca29feab68552cbfcd515976877b153ee56d3b78d27df2f:0')" >
+                        <label class="wrap-label equal-margin" attr.title="{{vari[0].SFE_WORK_ORDER_PRIORITY}}">{{vari[0].SFE_WORK_ORDER_PRIORITY}}</label>
+                        <select id="sfeWoPriorityId" [(ngModel)]="sfeWoPriority" (ngModelChange)="updatePrioritySeq()"
+                         class="form-control"
+                        (focus)="helpModalListener(vari[0].SFE_WORK_ORDER_PRIORITY, 'Work_Order_Priority', 'c777cbc85a4a93ca1ca29feab68552cbfcd515976877b153ee56d3b78d27df2f:0')" >
+
+                        <option *ngFor="let sfeWOPriority of domain.sfeWorkOrderPriorityList" value="{{sfeWOPriority}}">{{sfeWOPriority}}</option>
                         </select>
                     </div>
                     <div class="col-md-4">
-                        <label>{{vm.vari[0].CLEAR_EXISTING}}</label>
-                        <div dx-check-box="{value: false}" ng-model="vm.clearExisting" ng-change="vm.clearExistingValues()"
-                        ng-focus="vm.helpModalListener(vm.vari[0].CLEAR_EXISTING, 'Clear_Existing', 'c777cbc85a4a93ca1ca29feab68552cbfcd515976877b153ee56d3b78d27df2f:1')" ></div>
+                        <label>{{vari[0].CLEAR_EXISTING}}</label>
+                        <div dx-check-box="{value: false}" [(ngModel)]="clearExisting" (ngModelChange)="clearExistingValues()"
+                        (focus)="helpModalListener(vari[0].CLEAR_EXISTING, 'Clear_Existing', 'c777cbc85a4a93ca1ca29feab68552cbfcd515976877b153ee56d3b78d27df2f:1')" ></div>
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-md-8">
-                        <label>{{vm.vari[0].PRIORITY_SEQUENCE}}</label>
-                        <input type="text" validate-number ng-model="vm.prioritySequence" class="form-control" readonly
-                        ng-focus="vm.helpModalListener(vm.vari[0].PRIORITY_SEQUENCE, 'PRIORITY_SEQUENCE', 'c777cbc85a4a93ca1ca29feab68552cbfcd515976877b153ee56d3b78d27df2f:2')" />
+                        <label>{{vari[0].PRIORITY_SEQUENCE}}</label>
+                        <input type="text" validate-number [(ngModel)]="prioritySequence" class="form-control" readonly
+                        (focus)="helpModalListener(vari[0].PRIORITY_SEQUENCE, 'PRIORITY_SEQUENCE', 'c777cbc85a4a93ca1ca29feab68552cbfcd515976877b153ee56d3b78d27df2f:2')" />
                     </div>
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-default" data-dismiss="modal" ng-attr-title="{{vm.vari[0].CANCEL}}">
-                    <div class="fixed-length" style="width: 60px;">{{vm.vari[0].CANCEL}}</div>
+                <button type="button" class="btn btn-default" data-dismiss="modal" attr.title="{{vari[0].CANCEL}}">
+                    <div class="fixed-length" style="width: 60px;">{{vari[0].CANCEL}}</div>
                 </button>
-                <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].OK}}"
-                    ng-click="vm.massUpdateClickOk()">
-                    <div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK}}</div>
+                <button type="button" class="btn btn-primary" attr.title="{{vari[0].OK}}"
+                    (click)="massUpdateClickOk()">
+                    <div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div>
                 </button>
             </div>
         </div>

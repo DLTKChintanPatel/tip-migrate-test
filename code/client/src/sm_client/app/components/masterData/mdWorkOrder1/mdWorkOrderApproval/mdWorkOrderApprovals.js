@@ -4,7 +4,7 @@ import 'angular-ui';
 import 'angular-ui-router';
 import mdWorkOrderApproval from './mdWorkOrderApprovals.component';
 import mdWorkOrderApprovalService from './mdWorkOrderApprovals.svc';
-import gaApprovals from '../../../../components/common/genericApproval/genericApproval';
+import gaApprovals from '../../../common/genericApproval/genericApproval';
 import 'angular-sanitize';
 import 'angular-ui-sortable';
 

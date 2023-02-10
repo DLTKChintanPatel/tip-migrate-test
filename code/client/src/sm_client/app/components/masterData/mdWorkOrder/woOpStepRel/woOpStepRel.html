@@ -1,35 +1,35 @@
 <div class="white-bk" style="margin-bottom: 100px">
     <div class="row">
         <div class="col-sm-12 col-md-4 col-lg-4">
-            <label for="mdRoutingNum">{{vm.vari[0].CURR_ROUTING_HEADER_REV}}</label>
-            <input class="form-control   input-sm" ng-model="vm.domain.selectedListRow.routeRev" readonly capitalize="true" ng-focus="vm.helpModalListener(vm.vari[0].CURR_ROUTING_HEADER_REV, 'Route_Revision')"> 
+            <label for="mdRoutingNum">{{vari[0].CURR_ROUTING_HEADER_REV}}</label>
+            <input class="form-control   input-sm" [(ngModel)]="domain.selectedListRow.routeRev" readonly capitalize="true" (focus)="helpModalListener(vari[0].CURR_ROUTING_HEADER_REV, 'Route_Revision')"> 
         </div>
         <div class="col-sm-12 col-md-4 col-lg-4">
-            <label for="mdRoutingNum">{{vm.vari[0].AUDIT_TRAIL_ROUTING_HEADER_REV}}</label>
-            <input type="text" validate-number class="form-control input-sm" ng-model="vm.auditTrailRouteRev" ng-disabled="true" ng-change="vm.getRouteCodeData()" min="1" max="{{vm.maxRouteRev}}" ng-focus="vm.helpModalListener(vm.vari[0].AUDIT_TRAIL_ROUTING_HEADER_REV, 'Route_Revision')">
+            <label for="mdRoutingNum">{{vari[0].AUDIT_TRAIL_ROUTING_HEADER_REV}}</label>
+            <input type="text" validate-number class="form-control input-sm" [(ngModel)]="auditTrailRouteRev" [disabled]="true" (ngModelChange)="getRouteCodeData()" min="1" max="{{maxRouteRev}}" (focus)="helpModalListener(vari[0].AUDIT_TRAIL_ROUTING_HEADER_REV, 'Route_Revision')">
         </div>  
         <div class="col-sm-12 col-md-4 col-lg-4">
             <div style="padding-bottom: 10px" class="pull-right">
-                <button class="btn btn-md btn-primary" ng-disabled="!vm.domain.recordEdited == true || vm.opRecordedEdited == true || vm.domain.active == false || vm.domain.screenIsViewOnly == true || vm.viewOnly" ng-mousedown="vm.cancelRequest()">{{vm.vari[0].CANCEL}}</button>
-                <button class="btn btn-md btn-primary" ng-disabled="!vm.domain.recordEdited == true || vm.opRecordedEdited == true || vm.domain.active == false || vm.domain.screenIsViewOnly == true || vm.viewOnly" ng-click="vm.applyRequest()">{{vm.vari[0].APPLY}}</button>
-				<button class="btn" ng-attr-title="{{vm.vari[0].NEW}}" 
-                    ng-disabled="vm.domain.selectedListRow.planNumber != 0 || vm.opRecordedEdited == true
-                        || vm.domain.active == false || vm.domain.screenIsViewOnly == true || vm.isScreenReadOnly || vm.viewOnly" 
-                    ng-click="vm.addStepRelation()">
+                <button class="btn btn-md btn-primary" [disabled]="!domain.recordEdited || opRecordedEdited == true || domain.active == false || domain.screenIsViewOnly == true || viewOnly" (mousedown)="cancelRequest()">{{vari[0].CANCEL}}</button>
+                <button class="btn btn-md btn-primary" [disabled]="!domain.recordEdited || opRecordedEdited == true || domain.active == false || domain.screenIsViewOnly == true || viewOnly" (click)="applyRequest()">{{vari[0].APPLY}}</button>
+				<button class="btn" attr.title="{{vari[0].NEW}}" 
+                    [disabled]="domain.selectedListRow.planNumber != 0 || opRecordedEdited == true
+                        || domain.active == false || domain.screenIsViewOnly == true || isScreenReadOnly || viewOnly" 
+                    (click)="addStepRelation()">
                     <i class="glyphicon glyphicon-plus noMargin"></i>
                 </button>
-                <button class="btn" ng-attr-title="{{vm.vari[0].DELETE}}" 
-                    ng-disabled="vm.domain.selectedListRow.planNumber != 0 || vm.opRecordedEdited == true || !vm.selectedStep 
-                        || vm.domain.active == false || vm.domain.screenIsViewOnly == true || vm.isScreenReadOnly || vm.viewOnly"
-                    ng-click="vm.deleteStepRelation()">
+                <button class="btn" attr.title="{{vari[0].DELETE}}" 
+                    [disabled]="domain.selectedListRow.planNumber != 0 || opRecordedEdited == true || !selectedStep 
+                        || domain.active == false || domain.screenIsViewOnly == true || isScreenReadOnly || viewOnly"
+                    (click)="deleteStepRelation()">
                     <i class="glyphicon glyphicon-minus noMargin"></i>
                 </button>
-                <button class="btn" ng-attr-title="{{vm.vari[0].SAVE}}" ng-disabled="vm.opRecordedEdited == false || vm.domain.active == false || vm.domain.screenIsViewOnly == true || vm.viewOnly"
-                    ng-click="vm.saveStepRelation()">
+                <button class="btn" attr.title="{{vari[0].SAVE}}" [disabled]="opRecordedEdited == false || domain.active == false || domain.screenIsViewOnly == true || viewOnly"
+                    (click)="saveStepRelation()">
                     <i class="glyphicon glyphicon-ok noMargin"></i>
                 </button>
-                <button class="btn" ng-attr-title="{{vm.vari[0].CANCEL}}" ng-disabled="vm.opRecordedEdited == false || vm.domain.active == false || vm.domain.screenIsViewOnly == true || vm.viewOnly"
-                    ng-click="vm.rowCancelChanges()">
+                <button class="btn" attr.title="{{vari[0].CANCEL}}" [disabled]="opRecordedEdited == false || domain.active == false || domain.screenIsViewOnly == true || viewOnly"
+                    (click)="rowCancelChanges()">
                     <i class="glyphicon glyphicon-remove noMargin"></i>
                 </button>
             </div>
@@ -37,32 +37,39 @@
     </div>
     <div class="row">
         <div class="col-xs-12">
-            <tipgrid gridcontainer="vm.workOrderStepGridContainer" 
-                gridconfig="vm.gridListConfig" 
-                results="vm.opStepListGridData" 
-                stategenericname= "vm.workOrderStepGridGenericName"
-                selectedgridlayoutconfig= "vm.selectedGridLayoutConfig[vm.workOrderStepGridContainer]" 
-                lang= "vm.vari[0]"
-                securitygroups= "vm.securityGroups"
-                savestate= "vm.saveGridConfigOkClick"
-                deletestate= "vm.onGridConfigDeleteClick"
-                pagescope= "vm">
-            </tipgrid>
+          
+            <tip-grid-angular
+            [gridContainer]="workOrderStepGridContainer"
+            [gridConfig]="gridListConfig"
+            [results]="opStepListGridData"
+            [gridHelper]="workOrderStepGridHelper"
+            [stateGenericName]="workOrderStepGridGenericName"
+            [templates]="[
+             {templateName: 'deptCodeEditTemplate', template: deptCodeEditTemplate},
+             {templateName: 'deptCodeViewTemplate', template: deptCodeViewTemplate} ]"
+            [lang]="vari[0]"
+            >
+            </tip-grid-angular>
         </div>
     </div>
     <div class="row">
             <div class="col-xs-12">
-                <label>{{vm.vari[0].STEP_ORDER_NOTES}}</label>
+                <label>{{vari[0].STEP_ORDER_NOTES}}</label>
             </div>
     </div>
     <div class="row">
         <div class="col-sm-12 col-md-12 col-lg-12">
-            <textarea ng-change="vm.updateText()" ng-disabled="vm.viewOnly || vm.domain.active == false || vm.domain.screenIsViewOnly == true || (vm.domain.workInstructions.selectedOperationStep && (vm.domain.workInstructions.selectedOperationStep.operationStatus == 'C' || vm.preventPriorCompleteForOperationSteps(vm.domain.workInstructions.selectedOperationStep))) || !vm.canEditSteps() || (vm.selectedStep && vm.selectedStep.fromHost == 'T' && !vm.allowEditRouteFromHost)" id="instructionsMemo" class="form-control textarea-smaller" rows="7" ng-model="vm.operationNotes" ng-attr-title="{{vm.validations.resultRemarks.tooltip}}" ng-focus="vm.helpModalListener(vm.vari[0].STEP_ORDER_NOTES, 'Step_Order_Notes')"></textarea>
+            <textarea (ngModelChange)="updateText()" [disabled]="viewOnly || domain.active == false || domain.screenIsViewOnly == true || (domain.workInstructions.selectedOperationStep && (domain.workInstructions.selectedOperationStep.operationStatus == 'C' )) || !canEditSteps() || (selectedStep && selectedStep.fromHost == 'T' && !allowEditRouteFromHost)" id="instructionsMemo" class="form-control textarea-smaller" rows="7" [(ngModel)]="operationNotes"  (focus)="helpModalListener(vari[0].STEP_ORDER_NOTES, 'Step_Order_Notes')"></textarea>
         </div>
     </div>
     <div class="row">
         <div class="col-sm-12 col-md-12 col-lg-12">
-            <attachmentbar settings="vm.stepOrderAttachSettings" save-parent="vm.saveAttachments(attachmentGrp)" ng-disabled="vm.domain.screenIsViewOnly"></attachmentbar>
+            <tip-attachment-bar #stepOrderAttachment
+            [vari]="vari"
+            [(settings)]="stepOrderAttachSettings"
+            (saveAttachmentGrp)="saveAttachments($event)"
+            
+           ></tip-attachment-bar>
         </div>
     </div>
 </div>
@@ -72,10 +79,10 @@
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
         <div class="modal-content">
             <div class="modal-body">
-                {{vm.warningMessage}}
+                {{warningMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vm.vari[0].OK}}</button>
+                <button type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vari[0].OK}}</button>
             </div>
         </div>
     </div>
@@ -86,20 +93,45 @@
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
         <div class="modal-content">
             <div class="modal-body">
-                {{vm.warningMessage}}
+                {{warningMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vm.vari[0].NO}}</button>
-                <button type="button" class="btn-sm btn-primary" ng-click="vm.modelClickYes()" data-dismiss="modal">{{vm.vari[0].YES}}</button>
+                <button type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vari[0].NO}}</button>
+                <button type="button" class="btn-sm btn-primary" (click)="modelClickYes()" data-dismiss="modal">{{vari[0].YES}}</button>
             </div>
         </div>
     </div>
 </div>
 
 
-<tipdepartmentfindform lang='vm.vari[0]' pagescope='vm'></tipdepartmentfindform>
-<tipworkcenterfind lang='vm.vari[0]' pagescope='vm'></tipworkcenterfind>
-<tipprocesscodefindform lang="vm.vari[0]" pagescope="vm"></tipprocesscodefindform>
-<tipassetnumberfindform lang='vm.vari[0]' pagescope='vm'></tipassetnumberfindform>
-<tipskilllevelfindform lang="vm.vari[0]" pagescope="vm"></tipskilllevelfindform>
-<tipoperationfindform lang="vm.vari[0]" pagescope="vm" ng-if='vm.findFormLoaded.operationFindForm'></tipoperationfindform>
+<tip-department-find-form [lang]="vari[0]" *ngIf="departmentFindForm.componentLoaded" (onOkClicked)="departmentFindFormGridClickOK($event)" ></tip-department-find-form>
+<tip-work-center-find-form [lang]="vari[0]" *ngIf="workCenterFindForm.componentLoaded" (onOkClicked)="workCenterFindFormGridClickOK($event)"></tip-work-center-find-form>
+<tip-process-find-form [lang]="vari[0]" *ngIf="processCodeFindForm.componentLoaded" (onOkClicked)="processCodeFindFormGridClickOK($event)"  ></tip-process-find-form>
+<tip-asset-number-find-form [lang]="vari[0]" *ngIf="assetNumberFindForm.componentLoaded" (onOkClicked)="assetNumberFindFormGridClickOK($event)"  ></tip-asset-number-find-form>
+<tip-skill-level-find-form [lang]="vari[0]"  *ngIf="skillLevelFindForm.componentLoaded" (onOkClicked)="skillLevelFindFormGridClickOK($event)"></tip-skill-level-find-form>
+<tip-operation-find-form [lang]="vari[0]" *ngIf="operationFindForm.componentLoaded" (onOkClicked)="selectOperationFind($event)" [lookupParams]="lookUpParam
+"></tip-operation-find-form>
+
+
+
+
+<ng-template #deptCodeViewTemplate let-options="options">
+    <div class="cell-findform-editbox">
+        {{options.value}}
+        <i class="fa fa-ellipsis-v pull-right cell-findform" *ngIf="showFindFormEllipses(options)" (click)="openFindFormFromGridRow(options)"></i>
+    </div>
+</ng-template>
+
+<ng-template #deptCodeEditTemplate let-options="options">
+    <div class="cell-findform-editbox">
+        <dx-text-box [value]="selectedStep[options.column.name]" (onValueChanged)="onValueChanged($event, options)" 
+            [inputAttr]="{'style': 'text-transform: uppercase'}">
+        </dx-text-box>
+        <i class="fa fa-ellipsis-v pull-right form-control-feedback" 
+        style="pointer-events: auto;cursor: pointer;margin-top: 5px; 
+        width: 20.57px; height: 25.74px; padding-right: 6px"
+        *ngIf="showFindFormEllipses(options)"
+        (click)="openFindFormFromGridRow(options)">`;
+        </i>
+    </div>
+</ng-template>
