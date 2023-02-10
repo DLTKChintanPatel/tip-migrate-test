@@ -1,6 +1,6 @@
 import $log from 'hlog';
 import lodash from 'lodash';
-import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
+import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from "@angular/core";
 import { AuditProcessCommonController } from "../auditProcessCommon.controller";
 import { AuditIdentificationService } from "./auditIdentification.service";
 import { AmRecordAndDescriptionDTOModified, AuditIdentificationResponseDTOModified, AuditProcessDomain } from "../auditProcess.domain";
@@ -50,6 +50,7 @@ import { SaveAuditRequestDTO } from 'src/sm_client/app/common/dataservice/dto/sa
 import { AuditIdentificationRequestDTO } from 'src/sm_client/app/common/dataservice/dto/auditIdentificationRequestDTO.model';
 import { InfoDrillDownType } from 'src/sm_client/app/common/dataservice/dto/infoDrilldownRequestDTO.model';
 import { NotificationService } from 'src/sm_client/app/common/notification/notification.svc';
+import { TipQaUiComponent } from '../../tipBasicComponents/tip-qa-ui/tip-qa-ui.component';
 
 type SetParamsType = {
     supplier?: string,
@@ -216,6 +217,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
     @ViewChild(DataSegmentFindFormComponent) set dataSegmentFindFormInit(element: DataSegmentFindFormComponent) {
         this.dataSegmentFindForm.componentSetter(element);
     }
+    @ViewChildren(TipQaUiComponent) elementComponentList!: QueryList<TipQaUiComponent>;
     
     constructor(private auditIdentificationService: AuditIdentificationService, 
             public auditProcessService: AuditProcessService,
@@ -606,6 +608,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
                 }
                 this.loadCustomElementsData();
                 this.domain.allAttachmentBarSettings = this.getAllAttachmentBarSettings();
+                this.domain.allAttachmentBarComponents = uiLayoutUtils.getAllAttachmentBarComponents(this.elementComponentList);
                 //Updating datasource may fire on change event
                 setTimeout(() => {
                     this.dataChanged = false;

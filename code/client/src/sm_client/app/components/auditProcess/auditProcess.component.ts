@@ -21,6 +21,7 @@ import { NotificationService } from '../../common/notification/notification.svc'
 import { AuditListResponseDTO } from '../../common/dataservice/dto/auditListResponseDTO.model';
 import { TipGridConfig } from '../tipBasicComponents/grid/grid.types';
 import { AmType } from '../../common/dataservice/domain/amType.model';
+import { TipAttachmentBarComponent } from '../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 
 @Component({
     selector: 'audit-process',
@@ -206,10 +207,9 @@ export class AuditProcessComponent extends AuditProcessCommonController implemen
     }
 
     saveChanges() {
-        //TODO: 
-        // saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+        TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
             this.domain.dispatchEvent('AM_RECORD_SAVE');
-        // });
+        });
     }
 
     viewReactivateButton() {
@@ -615,8 +615,7 @@ export class AuditProcessComponent extends AuditProcessCommonController implemen
     }
 
     cancelChanges() {
-        // TODO:
-        // cancelAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+        TipAttachmentBarComponent.cancelAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
             if (this.domain.getCurrentGridResults() && this.domain.getCurrentGridResults().length > 0) {
                 this.setRecord(this.domain.currentGridResults[this.domain.currentAuditRecordIndex], this);
                 this.domain.dispatchEvent('AM_RECORD_CHANGED');
@@ -626,7 +625,7 @@ export class AuditProcessComponent extends AuditProcessCommonController implemen
                 this.clearRecordChanged();
                 this.tipSharedService.uiRouter.stateService.go('app.auditprocess.auditlist');
             }
-        // });
+        });
     }
 
     downloadReport() {

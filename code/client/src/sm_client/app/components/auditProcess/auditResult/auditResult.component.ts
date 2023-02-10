@@ -1,6 +1,6 @@
 import $log from 'hlog';
 import lodash from 'lodash';
-import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
+import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from "@angular/core";
 import { AuditProcessCommonController } from "../auditProcessCommon.controller";
 import { AuditResultService } from "./auditResult.service";
 import { AuditProcessService } from "../auditProcess.service";
@@ -52,6 +52,7 @@ import { CustomElementGetRequestDTO } from 'src/sm_client/app/common/dataservice
 import { CaTypesForAmRequestDTO } from 'src/sm_client/app/common/dataservice/dto/caTypesForAmRequestDTO.model';
 import { AmApprovalRequestDTO } from 'src/sm_client/app/common/dataservice/dto/amApprovalRequestDTO.model';
 import { AuditResultAddRequestDTO } from 'src/sm_client/app/common/dataservice/dto/auditResultAddRequestDTO.model';
+import { TipQaUiComponent } from '../../tipBasicComponents/tip-qa-ui/tip-qa-ui.component';
 
 interface AmCommCritModified extends AmCommCrit {
     critGroupOrder?: number
@@ -189,6 +190,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
     @ViewChild(ReassigneeFindFormComponent) set reassigneeFindFormInit(element: ReassigneeFindFormComponent) {
         this.reassigneeFindForm.componentSetter(element);
     }
+    @ViewChildren(TipQaUiComponent) elementComponentList!: QueryList<TipQaUiComponent>;
 
     constructor(private auditResultService: AuditResultService, 
         public auditProcessService: AuditProcessService, 
@@ -1123,6 +1125,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
                     }
                 }
                 this.domain.allAttachmentBarSettings = this.getAllAttachmentBarSettings();
+                this.domain.allAttachmentBarComponents = uiLayoutUtils.getAllAttachmentBarComponents(this.elementComponentList);
             });
         });
     }
