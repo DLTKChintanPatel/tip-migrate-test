@@ -1061,13 +1061,13 @@ export class AuditResultComponent extends AuditProcessCommonController implement
                     if (uiLayoutObj) {
                         $log.info("Loading custom layout from server");
                         if (uiLayoutObj.criticalView) {
-                            this.criteriaSectionElements = uiLayoutObj.mergeUiLayout(uiLayoutObj.criticalView, this.criteriaSectionElements, allSavedElements, allDefaultElements);
+                            this.criteriaSectionElements = uiLayoutUtils.mergeUiLayout(uiLayoutObj.criticalView, this.criteriaSectionElements, allSavedElements, allDefaultElements);
                         }
                         if (uiLayoutObj.standardView) {
-                            this.resultSectionElements = uiLayoutObj.mergeUiLayout(uiLayoutObj.standardView, this.resultSectionElements, allSavedElements, allDefaultElements);
+                            this.resultSectionElements = uiLayoutUtils.mergeUiLayout(uiLayoutObj.standardView, this.resultSectionElements, allSavedElements, allDefaultElements);
                         }
                         if (uiLayoutObj.adminDrawerView) {
-                            this.adminDrawerView = uiLayoutObj.mergeUiLayout(uiLayoutObj.adminDrawerView, this.adminDrawerView, allSavedElements, allDefaultElements);
+                            this.adminDrawerView = uiLayoutUtils.mergeUiLayout(uiLayoutObj.adminDrawerView, this.adminDrawerView, allSavedElements, allDefaultElements);
                         }
                     }
                 } else {
@@ -1818,7 +1818,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
 
     cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo) {
         $log.info("cleanup eventType =" + eventType);
-        var doLogout = true;
+        let doLogout = true;
         switch (eventType) {
             case "stateChange":
                 super.cleanup();
@@ -1830,7 +1830,6 @@ export class AuditResultComponent extends AuditProcessCommonController implement
                 this.unlockAudit();
                 this.domain.lockedByOther = false;
                 this.notificationService.unsubscribe("AM" + this.uiDataSource.amsn + this.userData.businessUnit, this);
-                doLogout = false;
                 break;
             case "tip:download":
                 if (this.resultAttachSettings.viewingDoc || this.instructionAttachSettings.viewingDoc || this.auditorsRemarksAttachSettings.viewingDoc) {

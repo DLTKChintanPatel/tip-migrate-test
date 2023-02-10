@@ -15,6 +15,7 @@ import { ReassigneeFindFormModule } from "../../common/findFormAngular/reassigne
 import { TipAdminUiDrawerModule } from "../../tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.module";
 import { TipUiSortableModule } from "../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.module";
 import { TipQaUiLabelModule } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui-label/tip-qa-ui-label.module";
+import { TipQaUiModule } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.module";
 
 @NgModule({
     imports: [
@@ -34,6 +35,7 @@ import { TipQaUiLabelModule } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui
         TipAdminUiDrawerModule,
         TipUiSortableModule,
         TipQaUiLabelModule,
+        TipQaUiModule,
     ],
     declarations: [AuditResultComponent]
 })
