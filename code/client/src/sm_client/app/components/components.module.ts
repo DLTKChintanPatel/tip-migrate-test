@@ -10,7 +10,6 @@ import { NcVoidModule } from "./ncVoid/ncVoid.module";
 import { ReceivingInspectionModule } from "./receivingInspection/receivingInspection.module";
 import { RskAdministrationModule } from "./riskManagement/rskAdministration/rskAdministration.module";
 import { NcEscalationModule } from "./nonconformance/ncAdministration/ncGeneral/ncEscalation/ncEscalation.module";
-import { ChangeManagementModule } from "./changeManagement/changeManagement.module";
 import { AdvProductQualityModule } from "./advProductQuality/advProductQuality.module";
 import { CaVoidModule } from "./caVoid/caVoid.module";
 import { ApqVoidModule } from "./codeMaintenance/apqVoid/apqVoid.module";
@@ -106,6 +105,8 @@ import { OperationCodeModule } from "./codeMaintenance/operationCode/operationCo
 import { RecordToolUsageModule } from "./gageAndTool/process/transactions/recordToolUsage/recordToolUsage.module"
 import { ProcessMonthlyResultsModule } from "./processMonthlyResults/processMonthlyResults.module";
 import { SpecificCriteriaModule } from "./codeMaintenance/specificCriteria/specificCriteria.module";
+import { CmTypeModule } from "./changeManagement/cmAdministration/cmModuleSetup/cmType/cmType.module";
+import { ChangeManagementModule } from "./changeManagement - Angular/changeManagement.module";
 import { ApprovalGroupModule } from "./codeMaintenance/approvalGroup/approvalGroup.module";
 import { RiParametersModule } from "./riAdministration/riParameters/riParameters.module";
 import { RiSpecificCriteriaModule } from "./riAdministration/riSpecificCriteria/riSpecificCriteria.module";
@@ -223,6 +224,7 @@ import { RiSpecificCriteriaModule } from "./riAdministration/riSpecificCriteria/
     ProcessMonthlyResultsModule,
     ApprovalGroupModule,
     SpecificCriteriaModule,
+    CmTypeModule,
     DataSegmentExportModule,
     RiParametersModule,
     RiSpecificCriteriaModule,
