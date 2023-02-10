@@ -267,7 +267,7 @@ export class CmListComponent extends ChangemanagementCommonController implements
         }
     }
 
-    clearGridSelection() {
+    clearGridSelection(): void {
         this.domain.currentCmRecordIndex = -1;
         this.domain.selectedCmListRow = null;
         let dataGrid = this.cmListGrid.getGridInstance();

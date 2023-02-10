@@ -34,6 +34,7 @@ import { ChangeManagementDomain, CmDomainEvents, ExtendedCmRecord } from "./chan
 import { CustomElementDataDTO } from "../../common/dataservice/dto/customElementDataDTO.model";
 import { CmType } from "../../common/dataservice/domain/cmType.model";
 import { SupplierDefaultContactRequestDTO } from "../../common/dataservice/dto/supplierDefaultContactRequestDTO.model";
+import { CmListResultDTO } from "../../common/dataservice/dto/cmListResultDTO.model";
 
 type CmValidationError = {
     [key: string]: string
@@ -112,33 +113,33 @@ export class ChangemanagementCommonController extends BaseComponentController {
         }
     }
 
-    navigateToProcessing() {
+    navigateToProcessing(): void {
         this.uiRouter.stateService.go('app.changemanagement.cmprocessing');
     }
 
-    navigateToApproval() {
+    navigateToApproval(): void {
         this.uiRouter.stateService.go('app.changemanagement.cmapprovals');
     }
 
-    navigateToClosure() {
+    navigateToClosure(): void {
         this.uiRouter.stateService.go('app.changemanagement.cmclosure');
     }
 
-    showCmTypeModal() {
+    showCmTypeModal(): void {
         showModal('#cmTypeSelectId');
     }
 
-    setDomainFlagsForCmCreation() {
+    setDomainFlagsForCmCreation(): void {
         this.domain.setIsCmCreating(true);
         this.domain.setIsCmUpdating(false);
     }
 
-    setOriginalCurrentCmRecord() {
+    setOriginalCurrentCmRecord(): void {
         let currentSelectedRow = lodash.cloneDeep(this.domain.selectedCmListRow);
         this.domain.setOriginalCurrentSelectedRow(currentSelectedRow);
     }
 
-    navigateCmRecord(indexMove) {
+    navigateCmRecord(indexMove: number): void {
         if (this.domain.currentGridResults) {
             if (indexMove == 0) {
                 this.selectCmGridRow(0);
@@ -150,7 +151,7 @@ export class ChangemanagementCommonController extends BaseComponentController {
         }
     }
 
-    selectCmGridRow ( index ) {
+    selectCmGridRow ( index: number ): void {
         if ( index > -1 ) {
             if ( this.domain.getCmRecord() && this.domain.getCmRecord().cmsn > 0 ) {
                 this.unlockCm( this.domain.getCmRecord().cmsn, false );
@@ -161,14 +162,14 @@ export class ChangemanagementCommonController extends BaseComponentController {
         }
     }
 
-    cleanUpForPreviousRecord() {
+    cleanUpForPreviousRecord(): void {
         if (this.isCurrentRecordLockedByCurrentSession()) {
             this.unlockCm(this.getRecordLockedInCurrentSession(), true);
         }
         this.unsubscribeCmRecord();
     }
 
-    setCurrentRecord(record) {
+    setCurrentRecord(record: CmListResultDTO) {
         this.cleanUpForPreviousRecord();
         this.domain.selectedCmListRow = record;
         this.setOriginalCurrentCmRecord();
@@ -201,7 +202,7 @@ export class ChangemanagementCommonController extends BaseComponentController {
         return this.messageDialogBoxService.show(this.getVariMessage(message), option);
     }
 
-    getCmAuxiliaryData (force) {
+    getCmAuxiliaryData (force: boolean) {
         if (force || objectIsEmpty(this.domain.cmPwadmin)) {
             let params : BaseRequestDTO = {
                 "businessUnit": this.userData.businessUnit
@@ -223,19 +224,19 @@ export class ChangemanagementCommonController extends BaseComponentController {
         }
     }
 
-    subscriptionEnabled () {
+    subscriptionEnabled (): boolean {
         return this.domain.getCmRecord() && this.domain.getCmRecord().cmsn && this.domain.cmPwadmin && (this.domain.cmPwadmin.allowSubscribeOwnLogin === 'T' || this.domain.cmPwadmin.allowSubscribeAllLogin === 'T');
     }
 
-    getCmRecordToRead() {
-        let cmRecord: ExtendedCmRecord | CmRecord = lodash.cloneDeep(this.domain.getCmRecord());
+    getCmRecordToRead(): ExtendedCmRecord {
+        let cmRecord: ExtendedCmRecord = lodash.cloneDeep(this.domain.getCmRecord());
         if(this.objectIsNullOrEmpty(cmRecord)) {
             cmRecord = {};
         }
         return cmRecord;
     }
 
-    doFocus() {
+    doFocus(): void {
         if (this.focusId) {
             $('#' + this.focusId).trigger('focus');
             this.focusId = "";
@@ -249,7 +250,7 @@ export class ChangemanagementCommonController extends BaseComponentController {
     }
 
     /** formate Date field to save the record */
-    formatDatesToString (cmRecord) {
+    formatDatesToString (cmRecord: ExtendedCmRecord) {
         if (cmRecord) {
             let allDateFields = this.getAllDateFieldsOfCmRecord();
             allDateFields.forEach(dateField => {
@@ -259,7 +260,7 @@ export class ChangemanagementCommonController extends BaseComponentController {
     }
 
     /** formate Date fields for UI */
-    formatStringToDate (cmRecord) {
+    formatStringToDate (cmRecord: ExtendedCmRecord) {
         if (cmRecord) {
             let allDateFields = this.getAllDateFieldsOfCmRecord();
             allDateFields.forEach(dateField => {
@@ -268,25 +269,25 @@ export class ChangemanagementCommonController extends BaseComponentController {
         }
     }
 
-    resetCmRecordTextAttachmentEditFlags(cmRecord) {
+    resetCmRecordTextAttachmentEditFlags(cmRecord: ExtendedCmRecord) {
         let textAttachmentEditFlags = [ "isApprovalTextRevised", "isClosureTextRevised", "isProcessingTextRevised", "isChangeDescTextRevised", "isReasonChangeTextRevised",
             "isApprovalAttachmentRevised", "isClosureAttachmentRevised", "isProcessingAttachRevised", "isChangeDescAttachRevised", "isReasonChangeAttachRevised" ];
         textAttachmentEditFlags.forEach(flagName => cmRecord[flagName] = 'F');
     }
 
-    dataModified(lockRecord = true) {
+    dataModified(lockRecord: boolean = true) {
         this.domain.setIsCmUpdating(true);
         if (lockRecord && !this.domain.isCmCreating) {
             this.lockCm(this.domain.getCmRecord().cmsn);
         }
     }
 
-    isWebAdminAndFromUiConfig() {
+    isWebAdminAndFromUiConfig(): boolean {
         return (this.userData.isWebAdmin && this.isFromUIConfig);
     }
 
     /**Called when user click on Add Data segment from CM Type setup*/
-    addDataSegment(findFormComponent: DataSegmentFindFormComponent, fromEng?: boolean) {
+    addDataSegment(findFormComponent: DataSegmentFindFormComponent, fromEng?: boolean): void {
         let findFormParams = {
             "appliesTo": "CM",
             "fromEngr": fromEng
@@ -295,7 +296,7 @@ export class ChangemanagementCommonController extends BaseComponentController {
     }
 
     /**Called when user click on Ok button in data segment find form*/
-    dataSegmentFindFormGridClickOK(selectedRows: DataSegmentFindFormEvent) {
+    dataSegmentFindFormGridClickOK(selectedRows: DataSegmentFindFormEvent): void {
         let selectedElements = !listNullOrEmpty(selectedRows) ? selectedRows : null;
         if (selectedElements) {
             for (let i = 0; i < selectedElements.length; i++) {
@@ -319,7 +320,7 @@ export class ChangemanagementCommonController extends BaseComponentController {
         // this is a placeholder method, the child class should implement this method
     }
 
-    updateCustomElementsValidations() {
+    updateCustomElementsValidations(): void {
         if (this.lookUpUIElementById) {
             for (let value of this.lookUpUIElementById.values()) {
                 if (value.isCustomElement) {
@@ -386,7 +387,7 @@ export class ChangemanagementCommonController extends BaseComponentController {
         }
     }
 
-    tipUiDataModified() {
+    tipUiDataModified(): void {
         // separate method because dataModified expect a boolean as first param and current tipui will always send an event in that place
         this.dataModified();
     }
@@ -396,7 +397,7 @@ export class ChangemanagementCommonController extends BaseComponentController {
         this.zoomMemoForm.openZoomMemoForm(element)
     }
 
-    getAttachmentSettings(isReadOnly) {
+    getAttachmentSettings(isReadOnly: boolean) {
         let attachmentSetting = {
             "isViewOnly":          isReadOnly,
             "moduleType":          "CM",
@@ -528,7 +529,7 @@ export class ChangemanagementCommonController extends BaseComponentController {
         }
     }
 
-    getMemoTextByMtsn( mtsn ) {
+    getMemoTextByMtsn( mtsn: number ) {
         let params = {
             "businessUnit": this.userData.businessUnit,
             "moduleType":   'CM',
@@ -620,7 +621,7 @@ export class ChangemanagementCommonController extends BaseComponentController {
         return customElementDataDTO;
     }
 
-    updateRecordsToElementsRelation() {
+    updateRecordsToElementsRelation(): void {
         let elementSpecData: ElementSpecificDataDTO[] = [];
         for (let element of this.lookUpUIElementById.keys()) {
             if (this.lookUpUIElementById.get(element).isCustomElement) {
@@ -654,7 +655,7 @@ export class ChangemanagementCommonController extends BaseComponentController {
         }
     }
 
-    insertRecordIntoGrid(listRow) {
+    insertRecordIntoGrid(listRow: CmListResultDTO): void {
         let originalGridList = this.getOriginalGridRecords();
         let gridListResult = this.getCurrentGridRecords();
 
@@ -664,7 +665,7 @@ export class ChangemanagementCommonController extends BaseComponentController {
         this.domain.setSelectedListRow(listRow);
     }
 
-    updateSelectedListRow(cmListRow) {
+    updateSelectedListRow(cmListRow : CmListResultDTO | CmRecord | ExtendedCmRecord) {
         let selectedListRow = this.domain.getSelectedListRow();
         if (objectIsEmpty(selectedListRow)) {
             selectedListRow = {};
@@ -684,7 +685,7 @@ export class ChangemanagementCommonController extends BaseComponentController {
         }
     }
 
-    setCmDataInScreen(cmData) {
+    setCmDataInScreen(cmData): void {
         if (cmData) {
             this.domain.setCmData(cmData);
             this.domain.setCmRecord({ ...this.domain.getCmRecord(), ...this.domain.getCmRecordAdditionalInfo() });
@@ -699,13 +700,13 @@ export class ChangemanagementCommonController extends BaseComponentController {
         }
     }
 
-    makeScreenViewOnly() {
+    makeScreenViewOnly(): void {
         this.resetEditFlags();
         this.domain.setIsCmRecordViewOnly(true);
         this.domain.dispatchEvent("MAKE_SCREEN_VIEW_ONLY");
     }
 
-    saveDataCompleted(cmData, cmListRow, insertNewRecord, unlock = true) {
+    saveDataCompleted(cmData, cmListRow, insertNewRecord, unlock = true): void {
         this.resetEditFlags();
         if (!objectIsEmpty(cmData)) {
             this.setCmDataInScreen(cmData);
@@ -721,26 +722,26 @@ export class ChangemanagementCommonController extends BaseComponentController {
         }
     }
 
-    resetEditFlags() {
+    resetEditFlags(): void {
         this.domain.setIsCmCreating(false);
         this.domain.setIsCmUpdating(false);
     }
 
-    getCurrentGridRecords() {
+    getCurrentGridRecords(): CmListResultDTO[] {
         if (!this.domain.currentGridResults) {
             this.domain.currentGridResults = [];
         }
         return this.domain.currentGridResults;
     }
 
-    getOriginalGridRecords() {
+    getOriginalGridRecords(): CmListResultDTO[] {
         if (!this.domain.originalCmGridData) {
             this.domain.originalCmGridData = [];
         }
         return this.domain.originalCmGridData;
     }
 
-    setCurrentGridRecords(recordList) {
+    setCurrentGridRecords(recordList: CmListResultDTO[]): void {
         this.domain.currentGridResults = recordList;
     }
 
@@ -750,15 +751,15 @@ export class ChangemanagementCommonController extends BaseComponentController {
 
     // // #Record Lock
 
-    shouldCheckRecordLockInThisScreen() {
+    shouldCheckRecordLockInThisScreen(): boolean {
         return this.name != 'changemanagement' && this.getCurrentRecordSn() > 0;
     }
 
-    shouldSubscribeToRecordLockForCurrentRecord() {
+    shouldSubscribeToRecordLockForCurrentRecord(): boolean {
         return this.isCurrentRecordLockedByCurrentSession() || !this.isCurrentRecordLocked();
     }
 
-    subscribeForRecordLockNotification() {
+    subscribeForRecordLockNotification(): void {
         if (this.shouldCheckRecordLockInThisScreen()) {
             //Check the lock status, Subscribe to lock status update if record is unlock, make screen ready only if locked
             this.checkRecordLockStatus(this.getCurrentRecordSn(), true)
@@ -814,7 +815,7 @@ export class ChangemanagementCommonController extends BaseComponentController {
         return Promise.resolve();
     }
 
-    onNotificationArrived(data) {
+    onNotificationArrived(data): void {
         if ( data.isLocked && data.lockedBy != this.userData.loginId) {
             this.setRecordLockedByOther(data);
             this.showWarningMessage(this.getRecordLockStatusMessage());
@@ -833,7 +834,7 @@ export class ChangemanagementCommonController extends BaseComponentController {
         }
     }
 
-    updateRecordLockWithNewSession(moduleCode, lockSn) {
+    updateRecordLockWithNewSession(moduleCode: string, lockSn: number) {
         let params = {
             "businessUnit": this.userData.businessUnit,
             "loginId":      this.userData.loginId,
@@ -899,15 +900,15 @@ export class ChangemanagementCommonController extends BaseComponentController {
         return this.domain.currentRecordLockedByOther;
     }
 
-    isCurrentRecordLockedByCurrentSession() {
+    isCurrentRecordLockedByCurrentSession(): boolean {
         return this.getRecordLockedInCurrentSession() > 0;
     }
 
-    getRecordLockStatusMessage() {
+    getRecordLockStatusMessage(): string {
         return this.domain.recordLockStatusMessage;
     }
 
-    isCurrentRecordLocked() {
+    isCurrentRecordLocked(): boolean {
         return this.isCurrentRecordLockedByCurrentSession() || this.isCurrentRecordLockedByOther();
     }
 
@@ -1017,7 +1018,7 @@ export class ChangemanagementCommonController extends BaseComponentController {
     }
 
 
-    getReassignInfoForProcess() {
+    getReassignInfoForProcess(): any {
         let cmRecord : CmRecord|ExtendedCmRecord = this.domain.getCmRecord();
         let cmType: CmType = lodash.cloneDeep(this.domain.cmData.cmType);
         let reassignInfo : any = {
@@ -1203,7 +1204,7 @@ export class ChangemanagementCommonController extends BaseComponentController {
         return displayLabelOfAllValidationRequiredField[key];
     }
 
-    getAllValidationRequiredFieldWithDisplayLabel() {
+    getAllValidationRequiredFieldWithDisplayLabel(): any {
         return {
             'cmSummary':              'CM_SUMMARY',
             'cmPo':                   'PO_NUMBER',
@@ -1236,7 +1237,7 @@ export class ChangemanagementCommonController extends BaseComponentController {
         return value;
     }
 
-    prepareCaLines() {
+    prepareCaLines(): any {
         let shouldTransferText = lodash.get(this.domain.getCmType(), "transferTextGenCA", "F" ) == "T";
         let discrepSourceMtsn = shouldTransferText ? lodash.get(this.domain.getCmRecord(), "changeDescMtsn", 0) : 0;
         let attachmentGrp = shouldTransferText ? lodash.get(this.domain.getCmRecord(), "changeDescAttachGrp", 0) : 0;

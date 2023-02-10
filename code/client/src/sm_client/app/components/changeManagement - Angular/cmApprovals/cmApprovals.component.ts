@@ -31,6 +31,7 @@ import { TipInfoDrilldownComponent } from '../../common/tipInfoDrilldown/tipInfo
 import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
 import { RowDraggingReorderEvent } from 'devextreme/ui/data_grid';
 import { InfoDrillDownType } from 'src/sm_client/app/common/dataservice/dto/infoDrilldownRequestDTO.model';
+import { CmRecord } from 'src/sm_client/app/common/dataservice/domain/cmRecord.model';
 
 interface CmApprovalsData extends CmData {
     descriptionText?: string;
@@ -338,7 +339,7 @@ export class CmApprovalsComponent extends ChangemanagementCommonController imple
         this.ApprPassword = null;
     }
 
-    setCmRecordAndHeader(cmRecord: ExtendedCmRecord): void {
+    setCmRecordAndHeader(cmRecord: ExtendedCmRecord|CmRecord): void {
         this.domain.cmData.cmRecord = cmRecord;
         this.updateSelectedListRow(cmRecord);
         this.setCmDataInScreen(this.domain.cmData);

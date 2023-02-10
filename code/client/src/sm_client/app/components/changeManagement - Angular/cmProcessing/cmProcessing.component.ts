@@ -9,7 +9,7 @@ import { NotificationService } from "src/sm_client/app/common/notification/notif
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { uiLayoutUtils } from "src/sm_client/app/utils/uiLayoutUtils";
 import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from "../../common/enums-angular";
-import { TipQaDropDownSelectOptions, TipQaUiElement } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
+import { TipQaDropDownSelectOptions, TipQaUiElement, TipQaUiElementId } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
 import { ChangeManagementDomain, ExtendedCmRecord } from "../changeManagement.domain";
 import { ChangeManagementService } from "../changeManagement.svc";
 import { ChangemanagementCommonController } from "../changeManagementCommon.controller";
@@ -338,7 +338,7 @@ export class CmProcessingComponent extends ChangemanagementCommonController impl
         }
     }
 
-    setElementState(element: string, readOnlyValue: string, validateValue: string, forceRequired: string): void {
+    setElementState(element: TipQaUiElementId, readOnlyValue: string, validateValue: string, forceRequired: string): void {
         let uiElement: TipQaUiElement = this.lookUpUIElementById.get(element);
         if (!uiElement) {
             return;
@@ -1972,7 +1972,7 @@ export class CmProcessingComponent extends ChangemanagementCommonController impl
         }
     }
 
-    clearGridData() {
+    clearGridData(): void {
         this.cmProcessingGridData = [];
         this.currentProcessingGridRecord = null;
         this.currentProcessingGridOriginalRecord = null;

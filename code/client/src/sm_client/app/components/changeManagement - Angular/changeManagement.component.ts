@@ -393,7 +393,7 @@ export class ChangeManagementComponent extends ChangemanagementCommonController 
         });
     }
 
-    drilldownAssignedTo() {
+    drilldownAssignedTo(): void {
         this.infoDrillDown.loadComponent()
             .then(element => {
                 element.showInfoDrilldown(this.vari[0].ASSIGNED_TO, {

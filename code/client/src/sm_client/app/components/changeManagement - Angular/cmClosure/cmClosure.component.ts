@@ -59,7 +59,6 @@ export class CmClosureComponent extends ChangemanagementCommonController impleme
             this.domain.clear();
             this.cmRecord = {};
             this.domain.setCmType(this.cmTypeDomain.currentSelectedRecord);
-            this.setLanguageFromUiConfiguration();
         }
         this.subscribeToEventQueueService(this.domain, "MAKE_SCREEN_VIEW_ONLY", () => {
             this.setScreenViewOnly();
@@ -106,6 +105,9 @@ export class CmClosureComponent extends ChangemanagementCommonController impleme
 
     ngAfterViewInit(): void {
         this.initializeCmClosureFields();
+        if (this.uiRouter.globals.current.name?.includes('cmtypeuiconfig')) {
+            this.setLanguageFromUiConfiguration();
+        }
     }
 
     setLanguageFromUiConfiguration() {

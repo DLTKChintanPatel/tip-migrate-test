@@ -74,6 +74,7 @@ export class CmActionHistoryComponent extends ChangemanagementCommonController i
 
     activate(): void {
         this.cmRecord = this.domain.getCmRecord();
+        this.setActionHistoryAttachmentSetting();
         if (this.cmRecord && this.cmRecord.cmsn) {
             let dataGrid = this.cmActionHistoryGrid?.getGridInstance();
             if (dataGrid) {
@@ -157,7 +158,7 @@ export class CmActionHistoryComponent extends ChangemanagementCommonController i
         }
     }
 
-    setActionHistoryAttachmentSetting(attachmentGrp: number): void {
+    setActionHistoryAttachmentSetting(attachmentGrp?: number): void {
         this.commentsAttachSettings = {
             "isViewOnly":          true,
             "moduleType":          "CM",

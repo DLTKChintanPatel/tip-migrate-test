@@ -4,7 +4,7 @@ import { NotificationService } from "src/sm_client/app/common/notification/notif
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
 import { uiLayoutUtils } from "src/sm_client/app/utils/uiLayoutUtils";
-import { TipQaDropDownSelectOptions, TipQaUiElement } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
+import { TipQaDropDownSelectOptions, TipQaUiElement, TipQaUiElementId } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
 import { TipUiSortableOptions } from "../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component";
 import { ChangeManagementService } from "../changeManagement.svc";
 import { CmIdentificationService } from "./cmIdentification.svc";
@@ -292,7 +292,7 @@ export class CmIdentificationComponent extends ChangemanagementCommonController 
         }
     }
 
-    setElementState(element: string|number, readOnlyValue, validateValue: string, isRequired, forceRequired): void {
+    setElementState(element: TipQaUiElementId, readOnlyValue, validateValue: string, isRequired, forceRequired): void {
         let uiElement = this.lookUpUIElementById.get(element);
         if (!uiElement) {
             return;
@@ -520,7 +520,7 @@ export class CmIdentificationComponent extends ChangemanagementCommonController 
         }
     }
 
-    getReadOnlyCmRecordOnThisScreen() : CmRecord | ExtendedCmRecord {
+    getReadOnlyCmRecordOnThisScreen() : ExtendedCmRecord {
         return lodash.cloneDeep(this.cmRecord);
     }
 
