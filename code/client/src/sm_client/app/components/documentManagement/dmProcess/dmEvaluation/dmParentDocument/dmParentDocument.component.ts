@@ -215,7 +215,7 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
             this.process();
         });
         
-        this.subscribeToEventQueueService(this.domain, "RECORD_CHANGED", () => {
+        this.subscribeToEventQueueService(this.dmTypeDomain, "RECORD_CHANGED", () => {
             this.tipSharedService.uiRouter.stateService.go(this.stateName, {}, {"reload": this.stateName});
         });
         
@@ -1898,7 +1898,7 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
     /**Assign typeCodeChange event so the when user click on validation icons, we can update the chType in domain. Somehow two way binding doesn't work*/
     assignTypeCodeChangeEvent(): void {
         let combinedArrayOfAllSection = [ this.criticalView, this.projectView, this.classificationView, this.linkView, this.nonconfomView, this.confManagementView, this.adminDrawerView ];
-        uiLayoutUtils.assignTypeCodeChangeEvent(combinedArrayOfAllSection, this.updateDMType);
+        uiLayoutUtils.assignTypeCodeChangeEvent(combinedArrayOfAllSection, this.updateDMType.bind(this));
     }
     updateDMType(): void {
         if (this.dmTypeDomain && !this.dmTypeDomain.screenIsViewOnly) {
