@@ -213,7 +213,7 @@ export class AuditListComponent extends AuditProcessCommonController implements 
         this.gridConfig.onSelectionChanged = (e) => {
             $log.info('onSelectionChanged', e);
             // superOnRowScroll(e);
-            GridHelper.scrollToSelectedListRowStandard(e.component, e.selectedRowKeys);
+            GridHelper.scrollToSelectedListRowStandard(this.auditListGridComponent.getGridInstance());
         };
         this.gridConfig.onRowClick = (e) => {
             $log.info('onRowClick');
