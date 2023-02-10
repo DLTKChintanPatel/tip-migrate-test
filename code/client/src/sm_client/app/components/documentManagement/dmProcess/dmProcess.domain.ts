@@ -20,7 +20,7 @@ import { GApprGroupsToLoginRel } from "src/sm_client/app/common/dataservice/doma
 import { SupplierContactDTO } from "src/sm_client/app/common/dataservice/dto/supplierContactDTO.model";
 import { QueryBuilderQueryType } from "../../tipBasicComponents/query-builder/query-builder.types";
 
-export type DmDomainEvents = "SELECTED_ROW_CHANGED" | "DM_CANCEL_CHANGES" | "DM_SAVE_CHANGES" | "DM_PROCESS_SAVE" | "RECORD_CHANGED" | "PROCESS_DM";
+export type DmDomainEvents = "SELECTED_ROW_CHANGED" | "DM_CANCEL_CHANGES" | "DM_SAVE_CHANGES" | "DM_PROCESS_SAVE" | "PROCESS_DM";
 
 
 @Injectable({

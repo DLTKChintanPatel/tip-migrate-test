@@ -15,6 +15,7 @@ import { CleanUpEvents, StateTransitionInfo } from '../../../baseComponent.contr
 import { DxHtmlEditorComponent } from 'devextreme-angular';
 import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
 import { DmAging } from 'src/sm_client/app/common/dataservice/domain/dmAging.model';
+import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
 
 @Component({
     templateUrl: './dmActionHistory.html',
@@ -94,11 +95,18 @@ export class DmActionHistory extends DmProcessCommonController implements OnInit
 
     ngAfterViewInit(): void {
         this.gridHelper = new GridHelper(this.dataService, this.dmActionHistoryGridContainer, this.dmActionHistoryGenericName, this.dataGrid.getGridInstance());
-        if ( !this.userData.suppliers ) {
-            if ( this.vari ) {
+        if (listNullOrEmpty(this.userData.suppliers)) {
+            if (this.vari) {
                 this.dmActionHistoryGridConfig = this.getActionHistoryGridConfig();
+            } else {
+                this.tipSharedService.rootScope.$on( 'LANGUAGE_READY', () => {
+                    this.vari = this.dataService.returnLanguage();
+                    this.dmActionHistoryGridConfig = this.getActionHistoryGridConfig( );
+                } );
             }
             this.loadData();
+        } else {
+            this.uiRouter.stateService.go(this.tipSharedService.stateInfoService.getPreviousState());
         }
         this.setEditorConfig();
     }

@@ -369,6 +369,7 @@ export class DmRelease extends DmProcessCommonController implements OnInit, OnDe
             this.gridKey = this.dmReleaseGridData[index];
 			this.domain.reassignFindFormSettings = {
 				fromModule: "DM_RELEASE",
+                context: this
 			}
 			this.domain.reassignFindForm.loadComponent()
 				.then(element => {
@@ -407,7 +408,7 @@ export class DmRelease extends DmProcessCommonController implements OnInit, OnDe
         if (this.domain.copyDmData && this.domain.copyDmData.dmRecord && this.domain.copyDmData.dmRecord.dmsn) {
             this.unlockDocument();
         }
-        let params: DmDocumentManagementRequestDTO;
+        let params: DmDocumentManagementRequestDTO = {};
 		copyProperties(this.domain.dmData.dmRecord, params);
         params.keywordsUpdated = false;
         if (this.domain.dmData && this.domain.dmData.attachedDocuments && this.domain.dmData.attachedDocuments.length > 0) {

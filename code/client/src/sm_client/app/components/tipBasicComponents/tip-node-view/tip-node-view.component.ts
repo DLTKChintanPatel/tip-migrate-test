@@ -63,19 +63,21 @@ export class TipNodeViewComponent{
 		this.chart
 			.container(this.chartContainer.nativeElement)
 			.data(this.nodeList)
-			.nodeWidth(d => 200)
-			.nodeHeight(d => 100)
+			.expandLevel(100)
+			.nodeWidth((n) => 200)
+			.nodeHeight((n) => 100)
 			.onNodeClick(d => {
 				this.nodeClicked.emit(this.findDescription(d));
 			})
 			.nodeContent(d => {
 				return `
-						<div style="color:white;background-color:#2DA7C6;text-align: center;font-size:14">${
+						<div style="color:white;background-color:#4682b4;text-align: center;font-size:14">${
 								d.data.description}
 						</div>
 					`;
 			})
-			.render();
+			.render()
+			.expandAll();
 
 		
 		$('#chart-container').find('.nc-icon').on('click', (e) => {

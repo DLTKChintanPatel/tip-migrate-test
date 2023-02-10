@@ -8,7 +8,7 @@
         <div class="col-md-4">
             <div class="pull-right">
                 <button class="btn" attr.title="{{vari[0].NEW}}"
-                    [disabled]="domain.relationDataEdited || relationIsScreenReadOnly" (click)="clickAddRelation()">
+                    [disabled]="domain.relationDataEdited || relationIsScreenReadOnly || parentDocument == 'F'" (click)="clickAddRelation()">
                     <i class="glyphicon glyphicon-plus noMargin"></i>
                 </button>
                 <button class="btn" attr.title="{{vari[0].DELETE}}"
