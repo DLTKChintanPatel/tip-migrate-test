@@ -110,6 +110,7 @@ import { ChangeManagementModule } from "./changeManagement - Angular/changeManag
 import { ApprovalGroupModule } from "./codeMaintenance/approvalGroup/approvalGroup.module";
 import { RiParametersModule } from "./riAdministration/riParameters/riParameters.module";
 import { RiSpecificCriteriaModule } from "./riAdministration/riSpecificCriteria/riSpecificCriteria.module";
+import { DmProcessModule } from "./documentManagement/dmProcess/dmProcess.module";
 
 
 @NgModule({
@@ -228,6 +229,7 @@ import { RiSpecificCriteriaModule } from "./riAdministration/riSpecificCriteria/
     DataSegmentExportModule,
     RiParametersModule,
     RiSpecificCriteriaModule,
+    DmProcessModule,
   ],
   entryComponents: []
 })

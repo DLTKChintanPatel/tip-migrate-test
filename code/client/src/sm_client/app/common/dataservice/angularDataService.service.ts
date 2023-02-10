@@ -1733,6 +1733,9 @@ import { SaveMultipleRiSpecCritRequestDTO } from './dto/saveMultipleRiSpecCritRe
 import { UploadRiCriteriaResponseDTO } from './dto/uploadRiCriteriaResponseDTO.model';
 import { RiCriteriaUsageListRequestDTO } from './dto/riCriteriaUsageListRequestDTO.model';
 import { RiCriteriaUsageListResponseDTO } from './dto/riCriteriaUsageListResponseDTO.model';
+import { DmApprovalsListResponseDTO } from './dto/dmApprovalsListResponseDTO.model';
+import {RiCustomDataGetRequestDTO} from "./dto/riCustomDataGetRequestDTO.model";
+import {RiCustomDataGetResponseDTO} from "./dto/riCustomDataGetResponseDTO.model";
 
 
 const HTTP = new WeakMap();
@@ -6811,11 +6814,11 @@ getExportLicenseAuditTrailData(params: ExportLicenseGetRequestDTO) {
     }
 
     saveOrUpdateDmChildDocument(params: DmChildDocsRequestDTO) {
-        return this.doPut<DmChildListResponseDTO>("dm/saveOrUpdateDmChildDocument", params);
+        return this.doPut<DmChildListResponseDTO>("dm/saveOrUpdateDmChildDocument", params).pipe(map(response => response.body));
     }
 
     deleteDmChildDocument(params: DmChildDocs) {
-        return this.doPut<ResultDTO>("dm/deleteDmChildDocument", params);
+        return this.doPut<ResultDTO>("dm/deleteDmChildDocument", params).pipe(map(response => response.body));
     }
 
     getDmChildDocumentList(params: DmChildDocs) {
@@ -6843,7 +6846,7 @@ getExportLicenseAuditTrailData(params: ExportLicenseGetRequestDTO) {
     }
 
     getDmApprovals(params: DmApprovalsListRequestDTO) {
-        return this.doPut<BaseDTO>('dm/ApprovalsList', params);
+        return this.doPut<DmApprovalsListResponseDTO>('dm/ApprovalsList', params);
     }
 
     addDmDocument(params: DmDocumentSaveRequestDTO) {
@@ -6906,9 +6909,9 @@ getExportLicenseAuditTrailData(params: ExportLicenseGetRequestDTO) {
         return this.doPut<DocumentFamilyViewResponseDTO>('dm/getDocumentFamilyViewAll', params);
     }
 
-    validateLoginId(params: NcBaseDTO, hideLoadPanel: boolean) {
+    validateLoginId(params: NcBaseDTO, hideLoadPanel: boolean = false) {
         if (hideLoadPanel) {
-            return this.doPut('nc/validateLoginId', params, hideLoadPanel);
+            return this.doPut<ValidationAssignToDataResponseDTO>('nc/validateLoginId', params, hideLoadPanel);
         } else {
             return this.doPut<ValidationAssignToDataResponseDTO>('nc/validateLoginId', params);
         }
@@ -6922,8 +6925,8 @@ getExportLicenseAuditTrailData(params: ExportLicenseGetRequestDTO) {
         return this.doPut<DmDocumentListResultDTO>('dm/queryDmDocList', params);
     }
 
-    saveGTaskPlans(params: GTaskPlanUpdateDTO) {
-        return this.doPut<GTaskPlanListDTO>('g/saveGTaskPlans', params);
+    saveGTaskPlans(params: GTaskPlanUpdateDTO, hideLoadPanel: boolean = false) {
+        return this.doPut<GTaskPlanListDTO>('g/saveGTaskPlans', params, hideLoadPanel);
     }
 
     completeOrReopenTasks(params: GTaskPlanUpdateDTO) {
@@ -7300,6 +7303,9 @@ getExportLicenseAuditTrailData(params: ExportLicenseGetRequestDTO) {
 
     saveRiCriteriaRecord(params: SaveDeleteRiSpecCritRequestDTO) {
         return this.doPut<SaveDeleteRiSpecCritRequestDTO>('ri/saveDeleteRiSpecificCriteria', params);
+    }
+    getSavedCustomElementDataForRi(params : RiCustomDataGetRequestDTO ) {
+        return this.doPut<RiCustomDataGetResponseDTO>('ri/dataCapture/getSavedData', params);
     }
 
     getRiCriteriaReqToolList(params: RiCriteriaReqToolListRequestDTO) {

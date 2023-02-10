@@ -28,6 +28,7 @@
     (onRowInserted)="treeListConfig.onRowInserted && treeListConfig.onRowInserted($event)"
     (onRowInserting)="treeListConfig.onRowInserting && treeListConfig.onRowInserting($event)"
     (onRowRemoved)="treeListConfig.onRowRemoved && treeListConfig.onRowRemoved($event)"
+    (onCellPrepared)="treeListConfig.onCellPrepared && treeListConfig.onCellPrepared($event)"
     (onSelectionChanged)="treeListConfig.onSelectionChanged && treeListConfig.onSelectionChanged($event)">
 
     <dxo-column-chooser *ngIf="treeListConfig.columnChooser" [enabled]="treeListConfig.columnChooser.enabled"
