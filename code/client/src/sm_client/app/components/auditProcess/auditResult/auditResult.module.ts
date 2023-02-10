@@ -12,6 +12,9 @@ import { CommonCriteriaFindFormModule } from "../../common/findFormAngular/commo
 import { DataSegmentFindFormModule } from "../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.module";
 import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
 import { ReassigneeFindFormModule } from "../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.module";
+import { TipAdminUiDrawerModule } from "../../tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.module";
+import { TipUiSortableModule } from "../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.module";
+import { TipQaUiLabelModule } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui-label/tip-qa-ui-label.module";
 
 @NgModule({
     imports: [
@@ -28,6 +31,9 @@ import { ReassigneeFindFormModule } from "../../common/findFormAngular/reassigne
         CommonCriteriaFindFormModule,
         TipAttributeDirectivesModule,
         ReassigneeFindFormModule,
+        TipAdminUiDrawerModule,
+        TipUiSortableModule,
+        TipQaUiLabelModule,
     ],
     declarations: [AuditResultComponent]
 })

@@ -56,10 +56,9 @@
                             connectWith="#parentId .tipitem" 
                             className="row tipitem margin-betn-divs"
                             [(list)]="criteriaSectionElements"
-                            [options]="sortableObptions2"
-                            *ngIf="domain.isFromUIConfiguration || (criteriaSectionElements && criteriaSectionElements.length > 0)">
+                            [options]="sortableObptions2">
                             <div *ngFor="let element of criteriaSectionElements"
-                                class="tip-ui-sortable-item {{element.width}}"
+                                class="tip-ui-sortable-item"
                                 [ngClass]="{'form-group': element.isVisible, 'col-xs-12 col-sm-6 col-md-4': element.isVisible && element.width == null}">
                                 <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
                             </div>
@@ -93,11 +92,10 @@
                             connectWith="#parentId .tipitem" 
                             className="row tipitem margin-betn-divs"
                             [(list)]="resultSectionElements"
-                            [options]="sortableObptions3"
-                            *ngIf="domain.isFromUIConfiguration || (resultSectionElements && resultSectionElements.length > 0)">
+                            [options]="sortableObptions3">
                             <div *ngFor="let element of resultSectionElements"
-                                class="tip-ui-sortable-item {{element.width}}"
-                                [[ngClass]]="{'form-group': element.isVisible, 'col-xs-12 col-sm-6 col-md-4': element.isVisible && element.width == null}">
+                                class="tip-ui-sortable-item"
+                                [ngClass]="{'form-group': element.isVisible, 'col-xs-12 col-sm-6 col-md-4': element.isVisible && element.width == null}">
                                 <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
                             </div>
                             <div class="col-xs-12">
@@ -268,7 +266,7 @@
 </div>
 
 
-<!-- Modal
+<!-- Modal -->
 <div class="modal" id="warningMessAm" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
         <div class="modal-content">
@@ -276,11 +274,11 @@
                 {{warningMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" [attr.title]="{{vari[0].OK }}"><div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div></button>
+                <button type="button" class="btn btn-primary" data-dismiss="modal" [attr.title]="vari[0].OK"><div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div></button>
             </div>
         </div>
     </div>
-</div> -->
+</div>
 
 <div class="modal" id="OKCancelWarn" tabindex="-1" role="dialog" data-backdrop="static">
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
@@ -383,12 +381,12 @@
             </div>
             <div class="modal-body">
                 <div class="row margin-btn-rows" style="text-align: center">
-                    <button type="button" class="btn btn-primary" (click)="insertCriteriaType(false)" [disabled]="!selRowData.amResult" [attr.title]="vari[0].INSERT_BLANK"><div class="fixed-length" >{{vari[0].INSERT_BLANK }}</div></button>
+                    <button type="button" class="btn btn-primary" (click)="insertCriteriaType(false)" [disabled]="!selRowData?.amResult" [attr.title]="vari[0].INSERT_BLANK"><div class="fixed-length" >{{vari[0].INSERT_BLANK }}</div></button>
                     <button type="button" class="btn btn-primary" (click)="insertCriteriaType(true)" [attr.title]="vari[0].INSERT_COMMON"><div class="fixed-length" >{{vari[0].INSERT_COMMON }}</div></button>
-                    <button type="button" data-dismiss="modal" class="btn btn-primary" (click)="deleteCriteria()" [hidden]="selRowData.amResult.critType != 'X' && selRowData.amResult.critType != 'Inserted'" [attr.title]="vari[0].DELETE_INSERTED"><div class="fixed-length" >{{vari[0].DELETE_INSERTED }}</div></button>
+                    <button type="button" data-dismiss="modal" class="btn btn-primary" (click)="deleteCriteria()" [hidden]="selRowData?.amResult?.critType != 'X' && selRowData?.amResult?.critType != 'Inserted'" [attr.title]="vari[0].DELETE_INSERTED"><div class="fixed-length" >{{vari[0].DELETE_INSERTED }}</div></button>
                     <div style="margin-top: 5px; margin-bottom: 5px">
-                        <button type="button"  class="btn btn-primary" (click)="editCriteria(true)" [hidden]="selRowData.amResult.critType != 'X'" [attr.title]="vari[0].EDIT_INSERTED"><div class="fixed-length" >{{vari[0].EDIT_INSERTED }}</div></button>
-                        <button type="button"  class="btn btn-primary" (click)="editCriteria(false)" [hidden]="selRowData.amResult.critType != 'X'" [attr.title]="vari[0].INSERTED_CRITERIA_INSTRUCTION"><div class="fixed-length" >{{vari[0].INSERTED_CRITERIA_INSTRUCTION }}</div></button>
+                        <button type="button"  class="btn btn-primary" (click)="editCriteria(true)" [hidden]="selRowData?.amResult?.critType != 'X'" [attr.title]="vari[0].EDIT_INSERTED"><div class="fixed-length" >{{vari[0].EDIT_INSERTED }}</div></button>
+                        <button type="button"  class="btn btn-primary" (click)="editCriteria(false)" [hidden]="selRowData?.amResult?.critType != 'X'" [attr.title]="vari[0].INSERTED_CRITERIA_INSTRUCTION"><div class="fixed-length" >{{vari[0].INSERTED_CRITERIA_INSTRUCTION }}</div></button>
                     </div>
                 </div>
                 <div [hidden]="insertCriteriaObj.insertCommon != true">  

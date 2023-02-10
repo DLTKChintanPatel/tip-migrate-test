@@ -225,28 +225,11 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
             public notificationService: NotificationService) {
         super('auditIdentification', auditProcessService, domain, tipSharedService, notificationService);
 
+        this.name = 'auditIdentification';
         
-        this.showRecordLinkData = false;
-        this.auditIdentificationData = {};
-        this.domain.amRecord = {};
-        this.auditIdentificationService = auditIdentificationService;
-        this.params = this.domain.getAuditIdentificationParams();
-        this.domain.defaultContacts = [];
-        this.processCodeListData = [];
-        this.partGroupListData = [];
-        this.commodityCodeListData = [];
-        this.partNumberListData = [];
-        this.isRecordLocked = false;
         // this.$scope = $scope;
         // this.$compile = $compile;
         // this.$state = $state;
-        this.isFromPreview = false;
-        this.isFromInitiate = false;
-        this.assignVariables();
-        this.isFromAmUIConfig = false;
-        this.amTypeDomain = amTypeDomain;
-        
-        this.domain.supplierRestrictionObj = this.getSupplierRestrictionInformation();
         // $scope.$on('tip:logout', (event) => {
         //     $log.info("auditident tip:logout");
         //     this.removeOrAddListeners(false);
@@ -274,7 +257,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
         this.stateParams = this.tipSharedService.uiRouter.globals.params;
         this.auditParams = this.stateParams.auditDTO;
         this.auditamsn = this.stateParams.amsn;
-        this.domain.stateToReturn = this.domain.stateToReturn ? this.domain.stateToReturn : this.stateParams.stateToReturn;
+        this.showRecordLinkData = false;        
         //if redirected from an am-link
         let url = new URL(window.location.href);
         console.log("URLLLLLLLLLLLLLLLLLL: ", url);
@@ -291,8 +274,21 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
             this.auditamsn = this.stateParams.amsn;
         }
         console.log('toStateData--------', this.auditParams);
-
-
+        this.auditIdentificationData = {};
+        this.domain.amRecord = {};
+        this.params = this.domain.getAuditIdentificationParams();
+        this.domain.stateToReturn = this.domain.stateToReturn ? this.domain.stateToReturn : this.stateParams.stateToReturn;
+        this.domain.defaultContacts = [];
+        this.processCodeListData = [];
+        this.partGroupListData = [];
+        this.commodityCodeListData = [];
+        this.partNumberListData = [];
+        this.isRecordLocked = false;
+        
+        this.isFromPreview = false;
+        this.isFromInitiate = false;
+        this.assignVariables();
+        this.isFromAmUIConfig = false;        
         if (this.tipSharedService.stateInfoService.getCurrentState().includes('amtypeuiconfig')) {
             this.isFromAmUIConfig = true;
             this.domain.isFromUIConfiguration = true;
@@ -322,6 +318,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
         this.tipSharedService.rootScope.$on('LANGUAGE_READY', () => {
             this.vari = this.tipSharedService.dataService.returnLanguage();
         });
+        this.domain.supplierRestrictionObj = this.getSupplierRestrictionInformation();
         this.loadAndPopulateCodesInDomain();
 
         this.subscribeToEventQueueService(this.domain, 'AM_RECORD_CHANGED', () => {

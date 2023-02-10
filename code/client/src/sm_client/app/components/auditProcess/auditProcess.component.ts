@@ -19,6 +19,8 @@ import { TipDownloadFileComponent } from './../tipBasicComponents/tip-download-f
 import { TipEmailReportComponent } from './../tipBasicComponents/tip-email-report/tip-email-report.component';
 import { NotificationService } from '../../common/notification/notification.svc';
 import { AuditListResponseDTO } from '../../common/dataservice/dto/auditListResponseDTO.model';
+import { TipGridConfig } from '../tipBasicComponents/grid/grid.types';
+import { AmType } from '../../common/dataservice/domain/amType.model';
 
 @Component({
     selector: 'audit-process',
@@ -26,15 +28,12 @@ import { AuditListResponseDTO } from '../../common/dataservice/dto/auditListResp
 })
 export class AuditProcessComponent extends AuditProcessCommonController implements OnInit, OnDestroy {
     amTypeListGridContainer: string;
-    findFormLoaded: {};
-    amTypeListGridConfig: any;
-    amTypeListGridData: any;
-    messageDialogBoxService: any;
+    amTypeListGridConfig: TipGridConfig<AmType>;
+    amTypeListGridData: AmType[];
 
     @ViewChild(TipInfoDrilldownComponent) set infoDrillDownInit(element: TipInfoDrilldownComponent) {
         this.domain.infoDrillDown.componentSetter(element);
     }
-
     @ViewChild(TipEmailReportComponent) tipEmailReportComponent: TipEmailReportComponent;
     @ViewChild(TipDownloadFileComponent) tipDownloadFileComponent: TipDownloadFileComponent;
     @ViewChild(GridComponent) amTypeListGridComponent: GridComponent;
@@ -50,7 +49,6 @@ export class AuditProcessComponent extends AuditProcessCommonController implemen
             public tipSharedService: TipSharedService) {
         super('auditProcess', auditProcessService, domain, tipSharedService, notificationService);
         this.amTypeListGridContainer = 'amTypeListGridContainer';
-        this.findFormLoaded = {};
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
         this.domain.allAttachmentBarSettings = [];
@@ -89,10 +87,6 @@ export class AuditProcessComponent extends AuditProcessCommonController implemen
     ngOnDestroy(): void {
         super.onDestroy();
     }
-
-    // ngAfterViewInit(): void {
-    //     // throw new Error("Method not implemented.");
-    // }
 
     drilldownAssignedTo() {
         this.viewInfoDrilldown(this.assignedTo, this.vari[0].ASSIGNED_TO, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
@@ -390,7 +384,6 @@ export class AuditProcessComponent extends AuditProcessCommonController implemen
         this.setHeaderInfo(header);
         this.domain.isFromUIConfiguration = false;
         this.domain.setAuditIdentificationParams(newAuditParams);
-        // this.$state.go('app.auditprocess.auditidentification', newAuditParams);
         this.tipSharedService.uiRouter.stateService.go('app.auditprocess.auditidentification', newAuditParams, { "reload": 'app.auditprocess.auditidentification' });
     }
 
@@ -410,24 +403,21 @@ export class AuditProcessComponent extends AuditProcessCommonController implemen
 
     onNotificationArrived(data) {
         if ( data.isLocked && data.lockedBy != this.userData.loginId) {
-            // this.setScreenViewOnly(true); TODO:
-            // uiLayoutUtils.setScreenViewOnly();
+            this.setScreenViewOnly(true);
             let message = this.generateRecordLockInfoMessage(data);
             this.domain.recordLockStatusMessage = lodash.cloneDeep(message);
             this.domain.lockedByOther = true;
-            this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-            });
+            this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
         } else if (data.isLocked && data.lockedBy == this.userData.loginId) {
             this.domain.recordLockStatusMessage = this.generateRecordLockInfoMessage(data);
             this.handleRecordLockForSameUserOnNotificationArrived(data, "AM", {
                 "showPromptIfLockedInOtherSession": true,
-                "messageDialogBoxService":          this.messageDialogBoxService,
+                "messageDialogBoxService":          this.tipSharedService.messageDialogBoxService,
                 "handleLockInSameSession":          () => {
                     this.updateLockStatus(data.lockSn, false);
                 },
                 "handleLockInOtherSession": () => {
-                    // this.setScreenViewOnly(true); TODO:
-                    // uiLayoutUtils.setScreenViewOnly();
+                    this.setScreenViewOnly(true);
                     this.updateLockStatus(0, true);
                 },
                 "onClickOkInPrompt": () => this.clearRecordChanged()
@@ -656,12 +646,9 @@ export class AuditProcessComponent extends AuditProcessCommonController implemen
 
     validateRequestData() {
         let isValid = true;
-        //Todo
         if (!this.sequenceNumber) {
             $log.info("Select Audit before continue.");
             isValid = false;
-            // this.warningMessage = "Select Audit before continue.";
-            // angular.element('#warningMess').modal('show');
         }
         return isValid;
     }
@@ -692,12 +679,12 @@ export class AuditProcessComponent extends AuditProcessCommonController implemen
                     if (this.amTypeDomain.newRecord) {
                         this.amTypeDomain.amTypeGridData = this.amTypeDomain.amTypeGridData.filter(row => row.amTypePk > 0);
                         this.amTypeDomain.amTypeGridData.push(data.amType);
-                        // this.amTypeDomain.amTypeGridOriginalData = lodash.cloneDeep(this.amTypeGridData); TODO:
+                        this.amTypeDomain.amTypeGridOriginalData = lodash.cloneDeep(this.amTypeDomain.amTypeGridData);
                         this.amTypeDomain.currentRecordIndex = this.amTypeDomain.amTypeGridData.length - 1;
                         this.amTypeDomain.currentSelectedRecord = data.amType;
                     } else {
                         this.amTypeDomain.amTypeGridData[this.amTypeDomain.currentRecordIndex] = data.amType;
-                        // this.amTypeDomain.amTypeGridOriginalData = lodash.cloneDeep(this.amTypeGridData); TODO:
+                        this.amTypeDomain.amTypeGridOriginalData = lodash.cloneDeep(this.amTypeDomain.amTypeGridData);
                         this.amTypeDomain.currentSelectedRecord = data.amType;
                     }
                     this.domain.setAmType(this.amTypeDomain.currentSelectedRecord);

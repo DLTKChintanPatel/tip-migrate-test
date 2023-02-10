@@ -144,7 +144,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
     generatingCaSelectListGridData: CriteriaDetailsResponseDTOModified[];
     attachmentGrp: number;
     gridInstance: any;
-    insertCriteriaObj: InsertCriteriaObjType;
+    insertCriteriaObj: InsertCriteriaObjType = {};
     generatingCaSelectListGridConfig: TipGridConfig<CriteriaDetailsResponseDTOModified>;
     reassignFindFormSettings: {
         fromModule?: string,
@@ -153,7 +153,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
         supplierRestObj?: any,
         showCCLoginFld?: boolean,
         parentType?: any;
-    } = {}
+    } = {};
     clickNo: Function;
     clickYes: Function;
 
@@ -249,8 +249,8 @@ export class AuditResultComponent extends AuditProcessCommonController implement
         this.instructionText = "Describe Instruction";
         this.placeholderText = "Placeholder Text";
         this.internalUser = (this.userData.restrictSupplier == null ? true : false);
-        this.selRowKey = null;
-        this.selRowData = null;
+        this.selRowKey = {};
+        this.selRowData = {};
 
         this.subscribeToEventQueueService(this.domain, 'AM_RECORD_SAVE', () => {
             this.saveAudit();
@@ -317,6 +317,8 @@ export class AuditResultComponent extends AuditProcessCommonController implement
         this.auditCriteriaGridHelper = new GridHelper(this.tipSharedService.dataService, this.gridContainer, this.auditResultGenericName, this.auditCriteriaGridComponent.getGridInstance());
         this.auditToCaListGridHelper = new GridHelper(this.tipSharedService.dataService, this.auditToCaListGridContainer, this.auditToCaListGeneraicName, this.auditToCaListGridComponent.getGridInstance());
         this.caTypeListGridHelper = new GridHelper(this.tipSharedService.dataService, this.caTypeListGridContainer, this.caTypeListGridGenericName, this.caTypeListGridComponent.getGridInstance());
+        this.getAttachmentSettingsOfResultTab();
+        
         if (this.vari) {
             this.activate();
         } else {
@@ -325,7 +327,6 @@ export class AuditResultComponent extends AuditProcessCommonController implement
                 this.activate();
             });
         }
-        this.getAttachmentSettingsOfResultTab();
         this.initUISortingOptions();
 
         //If auditTypeCode is present in parameter that means, User is in UI config mode so we do not need to load data
@@ -335,7 +336,9 @@ export class AuditResultComponent extends AuditProcessCommonController implement
         } else {
             this.loadUILayoutResult(this.params.auditTypeCode, this.params.typeRev);
         }
-        this.adminUiDrawer.handleAdminUIPaneOpenClose("parentId", false);
+        if (this.isFromAmUIConfig) {
+            this.adminUiDrawer.handleAdminUIPaneOpenClose("parentId", false);
+        }
     }
 
     getAttachmentSettingsOfResultTab() {
@@ -421,7 +424,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
         };
         this.sortableObptions2 = {
             "stop":        () => {
-                let logEntry2 = this.criteriaSectionElements.map(function (i) {
+                let logEntry2 = this.criteriaSectionElements.map((i) => {
                     return i.id;
                 }).join(', ');
                 console.log('After: ' + logEntry2);
@@ -430,7 +433,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
         };
         this.sortableObptions3 = {
             "stop":        () => {
-                let logEntry3 = this.resultSectionElements.map(function (i) {
+                let logEntry3 = this.resultSectionElements.map((i) => {
                     return i.id;
                 }).join(', ');
                 console.log('After: ' + logEntry3);
@@ -625,7 +628,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
         this.gridConfig.onRowPrepared = (e) => {
             $log.info('onRowPrepared', e);
             if (this.lookUpUIElementById) {
-                this.lookUpUIElementById["resultText"].isReadOnly = this.domain.isAuditReadOnly;
+                this.lookUpUIElementById.get("resultText").isReadOnly = this.domain.isAuditReadOnly;
                 this.resultAttachSettings.isViewOnly = this.domain.isAuditReadOnly;
             }
         };
@@ -914,7 +917,6 @@ export class AuditResultComponent extends AuditProcessCommonController implement
     }
 
     saveCriteriaRow(modifiedData: AmResult, rowData: AmResult, key: CriteriaDetailsResponseDTOModified) {
-        let result = true;
         this.checkForCaRequired();
         //If user do not have required skill to pass/fail criteria then allow row change without saving
         if (!this.domain.isAuditReadOnly  && this.hasRequiredSkill) {
@@ -935,18 +937,17 @@ export class AuditResultComponent extends AuditProcessCommonController implement
             };
             this.rowDataToSave = params; //Need to access params from html as vm.rowDataToSave
             this.updatedRow = key;
-            result = this.validateRowSave(key, params);
+            return this.validateRowSave(key, params);
         } else {
-            return this.$q.resolve([]);
+            return Promise.resolve([]);
         }
-        return result;
     }
 
     validateRowSave(key: CriteriaDetailsResponseDTOModified, rowDataToSave: UpdateCriteriaRequestDTO) {
         if (this.domain.recordChanged) {
             return this.doSave(rowDataToSave, key, true);
         } else {
-            return this.$q.resolve([]);
+            return Promise.resolve([]);
         }
     }
 
@@ -1007,7 +1008,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
             params.amRecord.isAuditRemarkTextRevised = "T";
         }
         this.updateAmRecordOnSave(params.amRecord);
-        return this.auditResultService.createOrUpdateAudit(params).subscribe(data => {
+        return firstValueFrom(this.auditResultService.createOrUpdateAudit(params)).then(data => {
             if (data.message) {
                 this.warningMessage = this.getVariMessage(data.message);
                 showModal('#warningMessAm');
@@ -1023,8 +1024,8 @@ export class AuditResultComponent extends AuditProcessCommonController implement
     }
 
     saveCriteriaRowData(rowDataToSave: UpdateCriteriaRequestDTO, hideLoadPanel: boolean, key: CriteriaDetailsResponseDTOModified) {
-        return this.auditResultService.saveCriteriaRow(rowDataToSave, hideLoadPanel)
-            .subscribe(data => {
+        return firstValueFrom(this.auditResultService.saveCriteriaRow(rowDataToSave, hideLoadPanel))
+            .then(data => {
                 if (data.message) {
                     this.warningMessage = data.message;
                     showModal('#warningMessAm');
@@ -1085,13 +1086,13 @@ export class AuditResultComponent extends AuditProcessCommonController implement
                 this.applyMenuItemAccess();
                 this.loadCustomElementsData();
                 if (this.isRecordViewOnly) {
-                    this.lookUpUIElementById["auditorsRemarks"].isReadOnly = true;
+                    this.lookUpUIElementById.get("auditorsRemarks").isReadOnly = true;
                     this.auditorsRemarksAttachSettings.isViewOnly = true;
-                    this.lookUpUIElementById["passFail"].isReadOnly = true;
-                    this.lookUpUIElementById["auditPerformedBy"].isReadOnly = true;
+                    this.lookUpUIElementById.get("passFail").isReadOnly = true;
+                    this.lookUpUIElementById.get("auditPerformedBy").isReadOnly = true;
                 }
                 if (this.internalUser) {
-                    this.lookUpUIElementById["resultText"].isReadOnly = this.domain.isAuditReadOnly;
+                    this.lookUpUIElementById.get("resultText").isReadOnly = this.domain.isAuditReadOnly;
                     this.resultAttachSettings.isViewOnly = this.domain.isAuditReadOnly;
                 }
 
@@ -1155,7 +1156,9 @@ export class AuditResultComponent extends AuditProcessCommonController implement
     saveAudit(cleanup?: boolean) {
         let self2 = this;
         let deferred = this.auditCriteriaGridComponent.getGridInstance().saveEditData();
-        let deferred1 = this.$q.defer();
+        // let deferred1 = this.$q.defer();
+        let resolveFunc;
+        let deferred1 = new Promise<void>(resolve => resolveFunc = resolve);
         deferred.then(() => {
             let dataGrid = this.auditCriteriaGridComponent.getGridInstance();
             let selRowData = dataGrid.getSelectedRowsData();
@@ -1163,14 +1166,17 @@ export class AuditResultComponent extends AuditProcessCommonController implement
             let cont = false;
             if (selRowData && selRowData[0] && selRowKey) {
                 self2.saveCriteriaRow(selRowData[0], selRowData[0].amResult, selRowKey).then(() => {
-                    deferred1.resolve([]);
+                    // deferred1.resolve([]);
+                    resolveFunc();
                 });
                 //defaulted back to false because saveCriteriaRow also has save method and was causing duplicate history record error
                 cont = false;
             } else {
                 cont = true;
             }
-            let deferred2 = self2.$q.defer();
+            // let deferred2 = self2.$q.defer();
+            let resolveFunc2;
+            let deferred2 = new Promise<any>(resolve => resolveFunc2 => resolve);
             if (cont) {
                 //Save Auditor's remarks
                 let params = {
@@ -1186,7 +1192,8 @@ export class AuditResultComponent extends AuditProcessCommonController implement
                 };
                 if (cleanup) {
                     self2.auditResultService.saveAuditRecordAndCleanup(params, cleanup).subscribe(() => {
-                        deferred2.resolve(null);
+                        // deferred2.resolve(null);
+                        resolveFunc2();
                     });
                 } else {
                     if (self2.auditorsRemarksText != self2.uiDataSource.auditorsRemarks) {
@@ -1196,32 +1203,38 @@ export class AuditResultComponent extends AuditProcessCommonController implement
                     }
                     self2.auditResultService.saveAuditRecord(params).subscribe(data => {
                         if (data.message) {
-                            deferred2.resolve(data.message);
+                            // deferred2.resolve(data.message);
+                            resolveFunc2(data.message);
                         } else {
-                            deferred2.resolve(null);
+                            // deferred2.resolve(null);
+                            resolveFunc2();
                         }
                     });
                 }
             } else {
-                deferred2.resolve(null);
+                // deferred2.resolve(null);
+                resolveFunc2();
             }
-            deferred2.promise.then(message => {
+            deferred2.then(message => {
                 if (message) {
                     self2.warningMessage = this.getVariMessage(message);
                     showModal('#warningMessAm');
                     self2.unsavedDataIsOk = true;
-                    deferred1.resolve([]);
+                    // deferred1.resolve([]);
+                    resolveFunc();
                 } else {
                     self2.clearRecordChanged();
                     self2.saveCustomElementsData().then(() => {
                         self2.unlockAudit();
                         self2.unsavedDataIsOk = true;
-                        deferred1.resolve([]);
+                        // deferred1.resolve([]);
+                        resolveFunc();
                     });
                 }
             });
         });
-        return deferred1.promise;
+        // return deferred1.promise;
+        return deferred1;
     }
 
     saveUILayoutConfiguration(auditType: string, auditTypeRev: number) {
@@ -2354,7 +2367,6 @@ export class AuditResultComponent extends AuditProcessCommonController implement
     }
 
     loadCustomElementsforCA () {
-        let deferred = this.$q.defer();
         let params: CustomElementGetRequestDTO = {
             "moduleFk":     this.domain.getAmType().amTypeKey,
             "moduleRev":    this.domain.getAmType().typeRev,
@@ -2364,7 +2376,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
             "screenName":   "auditIdentification"
         };
         if (params.moduleFk && params.moduleFk != 0 && params.moduleRev && params.moduleRev != 0) {
-            return this.auditResultService.getAllCustomElements(params).subscribe(data => {
+            return firstValueFrom(this.auditResultService.getAllCustomElements(params)).then(data => {
                 let message = data.message;
                 if (!message) {
                     this.customDataDivArrayforCA = [];
@@ -2378,14 +2390,12 @@ export class AuditResultComponent extends AuditProcessCommonController implement
                 }
             });
         } else {
-            deferred.resolve([]);
-            return deferred.promise;
+            return Promise.resolve([]);
         }
     }
 
     loadCustomElementsDataforCA() {
         this.customElementsDataforCA = [];
-        let deferred = this.$q.defer();
         //No need to call if there are no custom elements in screen
         if (this.domain.amRecord && this.domain.amRecord.amsn && this.customDataDivArrayforCA && this.customDataDivArrayforCA.length > 0) {
             let params = {
@@ -2394,7 +2404,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
                 "screenName":   "auditIdentification",
                 "businessUnit": this.domain.amRecord.businessUnit
             };
-            return this.auditResultService.getSavedCustomElementDataForAm(params).subscribe(data => {
+            return firstValueFrom(this.auditResultService.getSavedCustomElementDataForAm(params)).then(data => {
                 let message = data.message;
                 if (message) {
                     this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
@@ -2406,13 +2416,11 @@ export class AuditResultComponent extends AuditProcessCommonController implement
                 }
             });
         } else {
-            deferred.resolve([]);
-            return deferred.promise;
+            return Promise.resolve([]);
         }
     }
 
     saveCustomElementsAttachment() {
-        let deferred = this.$q.defer();
         if (this.customElementsDataforCA && this.customElementsDataforCA.length > 0) {
             let processPromiseList = [];
             for (let index = 0; index < this.customElementsDataforCA.length; index++) {
@@ -2425,12 +2433,10 @@ export class AuditResultComponent extends AuditProcessCommonController implement
                 }
             }
             Promise.all(processPromiseList).then(()=>{
-                deferred.resolve([]);
+                return Promise.resolve([]);
             });
-            return deferred.promise;
         } else {
-            deferred.resolve([]);
-            return deferred.promise;
+            return Promise.resolve([]);
         }
     }
 

@@ -105,9 +105,9 @@ export class AuditListComponent extends AuditProcessCommonController implements 
     
     ngOnInit(): void {
         super.onInit();
-        this.fromState = this.tipSharedService.stateInfoService.stateInfo.previousState;
+        this.fromState = lodash.get(this.tipSharedService, 'stateInfoService.stateInfo.previousState');
         if (this.tipSharedService.uiRouter.globals.params.data) {
-            this.passedQuery = this.tipSharedService.uiRouter.globals.params.data.params;
+            this.passedQuery = lodash.get(this.tipSharedService, 'uiRouter.globals.params.data.params');
             $log.info("passedQuery: ", this.passedQuery);
         }
 
@@ -155,59 +155,6 @@ export class AuditListComponent extends AuditProcessCommonController implements 
             this.refreshData();
         }
     }
-
-
-    // initDragging($gridElement, self) {
-    //     $(".dx-treeview-node-container").find('.dx-treeview-node').draggable({
-    //         "cursor": "move",
-    //         "helper": 'clone',
-    //         "scroll": true,
-    //         "start":  function(event, ui) {
-    //             var $originalRow = $(this),
-    //                 $clonedRow = ui.helper;
-    //             var $originalRowCells = $originalRow.children(),
-    //                 $clonedRowCells = $clonedRow.children();
-    //             for (var i = 0; i < $originalRowCells.length; i++) {
-    //                 $($clonedRowCells.get(i)).width($($originalRowCells.get(i)).width());
-    //             }
-    //             $clonedRow
-    //                 .width($originalRow.width())
-    //                 .addClass('drag-helper');
-    //         }
-    //     });
-
-    //     $(".dx-treeview-node-container").find('.dx-treeview-node').droppable({
-    //         "hoverClass": 'column-chooser-drop-hover',
-    //         "drop":       function(event, ui) {
-    //             let columnChooserView = getGridInstance(self.gridContainer).getView("columnChooserView");
-    //             let visibleColumns = columnChooserView.getColumns();
-    //             let draggingRowKey = self.getColumnIndex(visibleColumns, ui.draggable.data("itemId"));
-    //             let targetRowKey = self.getColumnIndex(visibleColumns, $(event.target).data("itemId"));
-
-    //             let draggingIndex = null;
-    //             let targetIndex = null;
-    //             let dragginColumn = getGridInstance(self.gridContainer).columnOption(ui.draggable.data("itemId"));
-    //             let targetColumn = getGridInstance(self.gridContainer).columnOption($(event.target).data("itemId"));
-
-    //             draggingIndex = draggingRowKey;
-    //             targetIndex = targetRowKey;
-    //             var draggingDirection = (targetColumn.visibleIndex < dragginColumn.visibleIndex) ? 1 : -1;
-    //             var moveTo = lodash.cloneDeep(visibleColumns[targetColumn.visibleIndex]);
-    //             for (var dataIndex = 0; dataIndex < visibleColumns.length; dataIndex++) {
-    //                 if ((visibleColumns[dataIndex].visibleIndex > Math.min(targetColumn.visibleIndex, dragginColumn.visibleIndex)) && (visibleColumns[dataIndex].visibleIndex < Math.max(targetColumn.visibleIndex, dragginColumn.visibleIndex))) {
-    //                     let updatedIndex = visibleColumns[dataIndex].visibleIndex + draggingDirection;
-    //                     getGridInstance(self.gridContainer).columnOption(visibleColumns[dataIndex].dataField, "visibleIndex", updatedIndex);
-    //                 }
-    //             }
-    //             getGridInstance(self.gridContainer).columnOption(visibleColumns[targetIndex].dataField, "visibleIndex", visibleColumns[targetIndex].visibleIndex + draggingDirection);
-    //             getGridInstance(self.gridContainer).columnOption(visibleColumns[draggingIndex].dataField, "visibleIndex", moveTo.visibleIndex);
-
-    //             getGridInstance(self.gridContainer).refresh();
-    //             getGridInstance(self.gridContainer).repaint();
-    //             columnChooserView._updateList(true);
-    //         }
-    //     });
-    // }
 
     navigateBasedOnStatus(rowData: AuditListResultDTO) {
         console.log("rowdata", rowData);

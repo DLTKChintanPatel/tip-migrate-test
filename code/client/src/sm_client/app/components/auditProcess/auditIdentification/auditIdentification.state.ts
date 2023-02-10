@@ -6,7 +6,7 @@ export const auditIdentificationState: Ng2StateDeclaration = {
     url: '/auditidentification',
     component: AuditIdentificationComponent,
     params: {
-        "auditDTO":             {},
+        "auditDTO":             null,
         "amsn":                 null,
         "stateToReturn":        null
       }

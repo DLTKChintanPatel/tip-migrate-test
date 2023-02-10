@@ -105,7 +105,6 @@ export class AuditProcessDomain extends EventQueueService<AuditProcessDomainEven
     }
 
     clear() {
-        this.clearAndInitiate();
     }
 
     clearAndInitiate() {
@@ -121,6 +120,7 @@ export class AuditProcessDomain extends EventQueueService<AuditProcessDomainEven
         this.mapSource = {} as DataSource;
         this.auditCriteriaAndDetails = null;
         this.allAttachmentBarSettings = [];
+        this.amRecord = {};
     }
 
     setCurrentGridResults(results: AuditListResultDTO[]) {

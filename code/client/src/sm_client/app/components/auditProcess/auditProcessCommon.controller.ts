@@ -18,25 +18,25 @@ import { DataSegmentFindFormComponent, DataSegmentFindFormEvent } from '../commo
 import { CustomElementDTO } from '../../common/dataservice/dto/customElementDTO.model';
 import { CustomElementGetRequestDTO } from '../../common/dataservice/dto/customElementGetRequestDTO.model';
 import { NotificationService } from '../../common/notification/notification.svc';
+import { AmTypeDomain } from '../auditAdministration/amTypeAngular/amType.domain';
 
 export class AuditProcessCommonController extends BaseComponentController {
     isAmSchedulingDisabled: boolean;
-    $q: any;
-    sequenceNumber: any;
+    sequenceNumber: number;
     revision: number;
     auditType: string;
     auditStatus: string;
     businessUnit: string;
     assignedTo: string;
-    dateAuditDue: any;
-    customElementData: {};
+    dateAuditDue: string;
+    customElementData: any = {};
     hasCustomElement: boolean;
     isCustomElementUpdated: boolean;
     adminDrawerView: TipQaUiElement[] = [];
-    isFromAmUIConfig: any;
+    isFromAmUIConfig: boolean;
     lookUpUIElementById: Map<TipQaUiElementId, TipQaUiElement>;
     dataSegmentFindForm = new LazyLoadedChildHelper<DataSegmentFindFormComponent>();
-    amTypeDomain: any;
+    amTypeDomain: AmTypeDomain;
     zoomMemoForm: TipZoomMemoFormComponent;
     zoomElement: TipQaUiElement;
 
@@ -63,10 +63,7 @@ export class AuditProcessCommonController extends BaseComponentController {
                 }
             });
         } else {
-            return Promise.resolve();
-            // let deferred = this.$q.defer();
-            // deferred.resolve([]);
-            // return deferred.promise;
+            return Promise.resolve([]);
         }
     }
 
@@ -94,8 +91,8 @@ export class AuditProcessCommonController extends BaseComponentController {
         }
     }
 
-    clearHeaderInfo(thisScope?) {
-        this.sequenceNumber = "";
+    clearHeaderInfo() {
+        this.sequenceNumber = null;
         this.revision = null;
         this.auditType = "";
         this.auditStatus = "";
@@ -228,20 +225,6 @@ export class AuditProcessCommonController extends BaseComponentController {
         this.domain.recordChanged = false;
     }
 
-
-    /**Called when user click on Add Data segment from AM Type setup */
-    // TODO:
-    // addDataSegment() {
-    //     this.findFormLoaded.dataSegment = true;
-    //     setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
-    //         let findFormParams = {
-    //             "appliesTo": "AM"
-    //         };
-    //         openDataSegmentFindForm(this, false, findFormParams, this.timeout);
-    //     }, 0);
-    // }
-
-    // ASIF added this function
     addDataSegment(): void {
         this.dataSegmentFindForm.loadComponent()
             .then(element => {
@@ -301,7 +284,7 @@ export class AuditProcessCommonController extends BaseComponentController {
                         for (let i = 0; i < data.elements.length; i++) {
                             data.elements[i].isCustomElement = true;
                             this.prepareElementToDisplay(data.elements[i]);
-                            let index = this.adminDrawerView.findIndex(element => element.id === data.elements[i].elementId); //TODO:
+                            let index = this.adminDrawerView.findIndex(element => element.id === data.elements[i].elementId);
                             if (index === -1) {
                                 this.adminDrawerView.push(data.elements[i]);
                             }
@@ -536,13 +519,13 @@ export class AuditProcessCommonController extends BaseComponentController {
                 "amsn":               this.domain.amRecord.amsn,
                 "screenName":         this.name,
             };
-            return this.auditProcessService.saveCustomElementDataForAm(params).subscribe(data => {
+            return firstValueFrom(this.auditProcessService.saveCustomElementDataForAm(params)).then(data => {
                 if (data.message) {
                     this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                 }
             });
         } else {
-            return this.$q.resolve([]);
+            return Promise.resolve([]);
         }
     }
 
@@ -563,7 +546,7 @@ export class AuditProcessCommonController extends BaseComponentController {
             }
             for (let key in this.customElementData) {
                 if (!key.includes('ev2') && !key.includes('ev3')) {
-                    let data = {} as any; //TODO:
+                    let data: any = {};
                     data.elementId = key;
                     data.guiElementsFk = this.lookUpUIElementById.get(key).guiElementsPk;
                     switch (this.lookUpUIElementById.get(key).elementType) {
@@ -704,6 +687,10 @@ export class AuditProcessCommonController extends BaseComponentController {
 
     dataModified() {
         // this is a placeholder method, the child class should implement this method
+    }
+
+    setScreenViewOnly(value: boolean) {
+        // this is a placeholder, this child class should implement this
     }
 
     setCaRequired(val) {
