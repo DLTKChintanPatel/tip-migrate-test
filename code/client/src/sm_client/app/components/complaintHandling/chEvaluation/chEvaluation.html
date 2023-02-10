@@ -15,7 +15,7 @@
                 <button class="btn btn-default" (click)="clickLast()" [disabled] = "!allowNext()" attr.title="{{vari[0].LAST_LETTER}}">
                     <span class="glyphicon glyphicon-step-forward "></span>
                 </button>
-                <button class="btn btn-default" [disabled]="isStatusViewOnly || hasDependency" [hidden]="chRecord.chStatus == 'WPD'" (click)="clickCancel()" attr.title="{{vari[0].CANCEL}}">
+                <button class="btn btn-default" [disabled]="isStatusViewOnly || hasDependency" [hidden]="chRecord?.chStatus == 'WPD'" (click)="clickCancel()" attr.title="{{vari[0].CANCEL}}">
                     <span class="glyphicon glyphicon-remove"></span>
                 </button>
             </div>
