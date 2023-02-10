@@ -283,16 +283,16 @@ export class AuditResultComponent extends AuditProcessCommonController implement
             this.offlineAudit();
         });
 
-        this.subscribeToEventQueueService(this.domain, 'SAVE_CONFIGURATION', () => {
+        this.subscribeToEventQueueService(this.amTypeDomain, 'SAVE_CONFIGURATION', () => {
             this.domain.setAmType(this.amTypeDomain.currentSelectedRecord);
             this.saveConfiguration();
         });
 
-        this.subscribeToEventQueueService(this.domain, 'AM_TYPE_RECORD_CHANGED_CHILD', () =>{
+        this.subscribeToEventQueueService(this.amTypeDomain, 'AM_TYPE_RECORD_CHANGED_CHILD', () =>{
             this.tipSharedService.uiRouter.stateService.go(this.stateName, {}, { "reload": this.stateName });
         });
 
-        this.subscribeToEventQueueService(this.domain, 'UI_CONFIG_LANGUAGE_CHANGED', () => {
+        this.subscribeToEventQueueService(this.amTypeDomain, 'UI_CONFIG_LANGUAGE_CHANGED', () => {
             this.setLanguageFromUiConfiguration();
         });
 
@@ -304,7 +304,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
         //     }
         // });
 
-        this.subscribeToEventQueueService(this.domain, 'AM_SHOW_HISTORY_CHANGED', () =>{
+        this.subscribeToEventQueueService(this.amTypeDomain, 'AM_SHOW_HISTORY_CHANGED', () =>{
             this.reflectChangesInAmTypeRecord();
         });
     }
@@ -456,7 +456,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
 
     setGridConfigForCriteriaGrid() {
         let self1 = this;
-        this.gridConfig = GridComponent.getGridDefaultConfig(this.gridContainer); //Load default config from Grid Component
+        this.gridConfig = GridComponent.getGridDefaultConfig(this.gridContainer, true); //Load default config from Grid Component
         this.gridConfig.columns = this.auditResultService.getAuditResultGridColumns(this.vari[0], this, this.auditCriteriaAndDetails);
         this.gridConfig.columnAutoWidth = true;
         this.gridConfig.wordWrapEnabled = true;
@@ -1176,7 +1176,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
             }
             // let deferred2 = self2.$q.defer();
             let resolveFunc2;
-            let deferred2 = new Promise<any>(resolve => resolveFunc2 => resolve);
+            let deferred2 = new Promise<any>(resolve => resolveFunc2 = resolve);
             if (cont) {
                 //Save Auditor's remarks
                 let params = {

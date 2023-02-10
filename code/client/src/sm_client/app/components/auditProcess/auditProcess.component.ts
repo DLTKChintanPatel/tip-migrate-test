@@ -261,7 +261,11 @@ export class AuditProcessComponent extends AuditProcessCommonController implemen
     //Schedule Audit
     scheduleAudit() {
         this.amTypeListGridConfig = this.getAmTypeListGridConfigs();
-        this.auditProcessService.getAuditSchedulingTypeSelect(this.userData)
+        let params = {
+            "loginID":      this.userData.loginId,
+            "businessUnit": this.userData.businessUnit
+        };
+        this.auditProcessService.getAuditSchedulingTypeSelect(params)
             .subscribe(data => {
                 $log.info('Received: ', data);
                 // if (data.message) {

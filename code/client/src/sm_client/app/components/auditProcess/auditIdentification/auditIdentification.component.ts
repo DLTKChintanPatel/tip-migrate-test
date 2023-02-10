@@ -459,7 +459,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
                 this.unlockAudit(false);
                 this.domain.stateToReturn = null;
                 this.domain.lockedByOther = false;
-                // this.notificationService.unsubscribe("AM" + this.amsn + this.userData.businessUnit, this); TODO:
+                this.notificationService.unsubscribe("AM" + this.amsn + this.userData.businessUnit, this); TODO:
                 // return false;
                 return true;
             case "tip:download":
@@ -475,7 +475,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
             case "tip:logout":
                 super.cleanup();
                 this.unlockAudit(true);
-                // this.notificationService.unsubscribe("AM" + this.amsn + this.userData.businessUnit, this); TODO:
+                this.notificationService.unsubscribe("AM" + this.amsn + this.userData.businessUnit, this); TODO:
                 return false;
         }
         return true;
