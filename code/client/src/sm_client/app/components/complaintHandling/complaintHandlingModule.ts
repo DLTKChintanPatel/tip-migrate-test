@@ -23,7 +23,6 @@ import { complaintHandlingState } from "./complaintHandling.state";
 import { ChClosureModule } from "./chClosure/chClosure.module";
 import { ChEvaluationModule } from "./chEvaluation/chEvaluation.module";
 import { ChApprovalsModule } from "./chApprovals/chApprovals.module";
-import { ChActionHistoryModule } from "./chActionHistory/chActionHistory.module"
 
 
 //TODO: Linked Nc Creation prompt should be imported after the component being migrated to angular
