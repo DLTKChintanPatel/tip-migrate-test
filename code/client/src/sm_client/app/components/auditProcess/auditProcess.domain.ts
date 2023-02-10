@@ -14,6 +14,7 @@ import { LazyLoadedChildHelper } from "../../sharedTools/LazyLoadedChildHelper";
 import { TipInfoDrilldownComponent } from "../common/tipInfoDrilldown/tipInfoDrilldown.component";
 import { SupplierContactDTO } from "../../common/dataservice/dto/supplierContactDTO.model";
 import { SavedCriteriaListResponseDTO } from "../../common/dataservice/dto/savedCriteriaListResponseDTO.model";
+import { TipAttachmentBarComponent } from "../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 
 export type AuditProcessDomainEventType = "AM_RECORD_SAVE" | "AM_RELOAD" | "AM_RECORD_CHANGED" 
     | "AM_INITIATE" | "AM_PREVIEW" | "AM_REASSIGN" | "AM_GENERATE_CA" | "AM_OFFLINE_AUDIT" 
@@ -66,6 +67,7 @@ export class AuditProcessDomain extends EventQueueService<AuditProcessDomainEven
     isFromUIConfiguration: boolean;
     mapSource: DataSource;
     allAttachmentBarSettings: any[];
+    allAttachmentBarComponents: TipAttachmentBarComponent[];
     supplierRestrictionObj: SupplierRestrictionObj;
     isAuditReadOnly: boolean;
     hasEdit: boolean;
