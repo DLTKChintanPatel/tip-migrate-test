@@ -35,7 +35,7 @@ import {InspectionCriteriaDTO} from "../../../common/dataservice/dto/inspectionC
 import {TipGridConfig} from "../../tipBasicComponents/grid/grid.types";
 import {TipInfoDrilldownComponent} from "../../common/tipInfoDrilldown/tipInfoDrilldown.component";
 import {LazyLoadedChildHelper} from "../../../sharedTools/LazyLoadedChildHelper";
-import {MemoTextFindFormComponent} from "../../common/findFormAngular/memoTextFindForm/memoTextFindForm.component";
+import {MemoTextFindFormComponent, MemoTextFindFormResponse} from "../../common/findFormAngular/memoTextFindForm/memoTextFindForm.component";
 import {IpFaiDetaillistResponseDTO} from "../../../common/dataservice/dto/ipFaiDetaillistResponseDTO.model";
 import {IpFirstReceipt} from "../../../common/dataservice/domain/ipFirstReceipt.model";
 import {TipSkillValidationComponent} from "../../common/tipSkillValidation/tipSkillValidation.component";
@@ -1625,7 +1625,6 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
                 this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.domain.ipInspectInspectionGridData.splice( this.domain.selectedRowIndex, 1 );
-                // this.inspectionData.specificCriteriaDTOList.splice( this.domain.selectedRowIndex, 1 );
                 for (let row of this.domain.ipInspectInspectionGridData) {
                     this.calculatePassFailQty(row);
                 }
@@ -1634,19 +1633,17 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
     }
 
     openStandardRemarks () {
-        // angular.element( '#memoTextQuery' ).modal( 'show' );
-        // openMemoText FindForm( this, "appliesToIpCriteria" );
         this.memoTextFindForm.loadComponent().then((element)=>{
             element.showFindForm(false);
-        })
+        });
     }
 
-    memoTextFindFormGridClickOK ( data ) {
+    memoTextFindFormGridClickOK ( data: MemoTextFindFormResponse ) {
 
         if ( this.domain.ipInspectInspectionGridData[this.domain.selectedRowIndex].result ) {
-            this.domain.ipInspectInspectionGridData[this.domain.selectedRowIndex].result = data[0] + this.domain.ipInspectInspectionGridData[this.domain.selectedRowIndex].result;
+            this.domain.ipInspectInspectionGridData[this.domain.selectedRowIndex].result = data.memoText + this.domain.ipInspectInspectionGridData[this.domain.selectedRowIndex].result;
         } else {
-            this.domain.ipInspectInspectionGridData[this.domain.selectedRowIndex].result = data[0];
+            this.domain.ipInspectInspectionGridData[this.domain.selectedRowIndex].result = data.memoText;
         }
 
         this.processResultsRemarks(this.domain.ipInspectInspectionGridData[this.domain.selectedRowIndex]);
