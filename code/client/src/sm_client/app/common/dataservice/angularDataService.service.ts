@@ -1757,6 +1757,12 @@ import { ChClosureListDTO } from './dto/chClosureListDTO.model';
 import { Correct } from './domain/correct.model';
 import { CaLinkedDocumentUpdateRequestDTO } from './dto/caLinkedDocumentUpdateRequestDTO.model';
 import { CaLinkedDocumentDeleteRequestDTO } from './dto/caLinkedDocumentDeleteRequestDTO.model';
+import { CHApprovalCommentsRequestDTO } from './dto/cHApprovalCommentsRequestDTO.model';
+import { CHApprovalCommentsResponseDTO } from './dto/cHApprovalCommentsResponseDTO.model';
+import { ChApprovalsListRequestDTO } from './dto/chApprovalsListRequestDTO.model';
+import { ChApprovalsListResponseDTO } from './dto/chApprovalsListResponseDTO.model';
+import { ChSortApprovalRequestDTO } from './dto/chSortApprovalRequestDTO.model';
+import { ChActionHistoryResponseDTO } from './dto/chActionHistoryResponseDTO.model';
 
 
 const HTTP = new WeakMap();
@@ -7442,6 +7448,10 @@ getExportLicenseAuditTrailData(params: ExportLicenseGetRequestDTO) {
         return this.doPut<ChCcaListDTO>('ch/saveChCca', params);
     }
 
+    getCHApprovals(params: ChApprovalsListRequestDTO) {
+        return this.doPut<ChApprovalsListResponseDTO>('ch/ApprovalsList', params);
+    }
+
     saveChClosure(params: ChClosureListDTO) {
         return this.doPut<ChClosureListDTO>('ch/saveChClosure', params);
     }
@@ -7459,6 +7469,20 @@ getExportLicenseAuditTrailData(params: ExportLicenseGetRequestDTO) {
         return this.doPut<BaseDTO>('linkedDocument/deleteCaLinkedDocument', params);
     }
 
+    updateCHApprovalComment(params: CHApprovalCommentsRequestDTO) {
+        return this.doPut<CHApprovalCommentsResponseDTO>('ch/saveUpdateApprovalComments', params);
+    }
 
+    sortChApprovals(params: ChSortApprovalRequestDTO) {
+        return this.doPut<BaseDTO>('ch/sortApprovals', params);
+    }
+
+    createOrUpdateChApproval(params: ChProcessToNextStatusRequestDTO) {
+        return this.doPut<ChProcessToNextStatusResponseDTO>('ch/createOrUpdateApproval', params);
+    }
+
+    getChActionHistoryList(params: ChBaseDTO) {
+        return this.doPut<ChActionHistoryResponseDTO>('ch/actionHistory', params);
+    }
 }
 

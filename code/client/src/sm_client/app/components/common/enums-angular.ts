@@ -1094,6 +1094,10 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   RI_SPECIFIC_CRITERIA_CUSTOM_DATA_GRID_CONTAINER = "riSpecificCritCustomDataGridContainer",
   RI_SPECIFIC_CRITERIA_CUSTOM_DATA_GRID_GENERIC_NAME = "riSpecificCritCustomDataGridGenericName",
 
+  // CH -> Approvals
+    CH_APPROVALS_GRID_CONTAINER = 'chApprovalsGridContainer',
+    CH_APPROVALS_GRID_GENERIC_NAME = 'chApprovalsGridGenericName',
+
 }
 
 

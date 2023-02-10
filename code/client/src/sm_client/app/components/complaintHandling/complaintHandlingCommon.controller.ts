@@ -46,6 +46,9 @@ import { EnableCustomDataCaptureRequestDTO } from "../../common/dataservice/dto/
 import { ChTypeDomain } from "./chAdministration/chModuleSetup/chType/chType.domain";
 import { ChSerialEvaluation } from "../../common/dataservice/domain/chSerialEvaluation.model";
 import { ChSerialProductDTO } from "../../common/dataservice/dto/chSerialProductDTO.model";
+import { ReassignChRequestDTO } from "../../common/dataservice/dto/reassignChRequestDTO.model";
+import { ReassignFindFormReassignEvent } from "../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component";
+import { hideModal } from "../../utils/htmlComponentUtils";
 
 export type ExtendedChRecordType = ChIdentification & ChProductDTO & ChComplaintDTO;
 
@@ -1389,5 +1392,44 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
                     }
                 }
             });
+    }
+
+    reassignCh(event: ReassignFindFormReassignEvent): void {
+        let chWhoResp: string = lodash.get(this, "chRecord.chWhoResp", null);
+        let chsn: number = lodash.get(this, "chRecord.chsn", null);
+        if (!lodash.isEmpty(chWhoResp) && chWhoResp == event.newWhoResp) {
+            this.messageDialogBoxService.show(this.getVariMessage("SAME_WHO_RESP_REASSIGN_WARN"), MESSAGE_DIALOG_BOX.OK);
+            this.unlockCh(this.chRecord.chsn, false);
+        } else if (!lodash.isEmpty(chsn)) {
+            let params: ReassignChRequestDTO = {
+                "businessUnit":      this.userData.businessUnit,
+                "chsn":              this.chRecord.chsn,
+                "reassignComntText": event.reassignComntText ? event.reassignComntText : null,
+                "newChWhoResp":      event.newWhoResp,
+                "ccLoginId":         event.ccLoginId
+            };
+            this.complainthandlingservice.reassignCh(params).subscribe(data => {
+                if (data.message) {
+                    this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    // this.updateChRecordFieldAfterReassign(data.chRecord);
+                    this.domain.chData.chRecord = data.chRecord;
+                    this.setHeaderInfo(data.chRecord);
+                    this.warningMessage = this.getVariMessage("CH_REASSIGNED_TO") + " " + data.chRecord.ChWhoResp;
+                    this.domain.dispatchEvent("CH_RECORD_CHANGED");
+                }
+                this.unlockCh(this.chRecord.chsn, false);
+            });
+        } else {
+            this.messageDialogBoxService.show(this.getVariMessage("SAVE_CH_FIRST"), MESSAGE_DIALOG_BOX.OK);
+            this.unlockCh(this.chRecord.chsn, false);
+        }
+    }
+
+    warningClickOk() {
+        let okAction = () => {
+            hideModal('#warningMessCh');
+        };
+        okAction();
     }
 }
