@@ -1,205 +1,258 @@
+<!-- --ignore-html-conversion -->
 <div role="tabpanel" class="tab-pane active white-bk" id="tab_identification">
     <div class="row form-inline">
         <div class="col-sm-12">
             <div class="col-sm-12">&nbsp;</div>
             <div class="col-sm-3"></div>
             <div class="col-sm-9">
-                <label for="">{{vm.vari[0].BLENDED_RATING}}</label>
+                <label>{{vari[0].BLENDED_RATING}}</label>
             </div>
             <div class="col-sm-12">
                 <div class="col-sm-5">
                 </div>
                 <div class="col-sm-1">
-                    <label for="" ng-focus="vm.helpModalListener(vm.vari[0].RESULT, 'Results', '6d0a14e105fe3e6558113ef9bf32685cb218b8b1411fb518d3072f4e4df763f6:0')" >{{vm.vari[0].RESULT}}</label>
+                    <label (focus)="helpModalListener(vari[0].RESULT, 'Results', '6d0a14e105fe3e6558113ef9bf32685cb218b8b1411fb518d3072f4e4df763f6:0')">{{vari[0].RESULT}}</label>
                 </div>
                 <div class="col-sm-1">
-                    <label for="" ng-focus="vm.helpModalListener(vm.vari[0].QUALITY_SETTINGS, 'Quality_Settings', '6d0a14e105fe3e6558113ef9bf32685cb218b8b1411fb518d3072f4e4df763f6:1')" >{{vm.vari[0].QUALITY_SETTINGS}}</label>
+                    <label (focus)="helpModalListener(vari[0].QUALITY_SETTINGS, 'Quality_Settings', '6d0a14e105fe3e6558113ef9bf32685cb218b8b1411fb518d3072f4e4df763f6:1')">{{vari[0].QUALITY_SETTINGS}}</label>
                 </div>
                 <div class="col-sm-1">
-                    <label for="" ng-focus="vm.helpModalListener(vm.vari[0].QUALITY_RATING, 'Quality_Rating', '6d0a14e105fe3e6558113ef9bf32685cb218b8b1411fb518d3072f4e4df763f6:2')" >{{vm.vari[0].QUALITY_RATING}}</label>
+                    <label (focus)="helpModalListener(vari[0].QUALITY_RATING, 'Quality_Rating', '6d0a14e105fe3e6558113ef9bf32685cb218b8b1411fb518d3072f4e4df763f6:2')">{{vari[0].QUALITY_RATING}}</label>
                 </div>
                 <div class="col-sm-1">
-                    <label for="">{{vm.vari[0].DELIVERY_SETTINGS}}</label>
+                    <label>{{vari[0].DELIVERY_SETTINGS}}</label>
                 </div>
                 <div class="col-sm-1">
-                    <label for="" ng-focus="vm.helpModalListener(vm.vari[0].DELIVERY_RATING, 'Delivery_Rating', '6d0a14e105fe3e6558113ef9bf32685cb218b8b1411fb518d3072f4e4df763f6:3')" >{{vm.vari[0].DELIVERY_RATING}}</label>
+                    <label (focus)="helpModalListener(vari[0].DELIVERY_RATING, 'Delivery_Rating', '6d0a14e105fe3e6558113ef9bf32685cb218b8b1411fb518d3072f4e4df763f6:3')">{{vari[0].DELIVERY_RATING}}</label>
                 </div>
                 <div class="col-sm-1">
-                    <label for="" ng-focus="vm.helpModalListener(vm.vari[0].OVERALL_SETTINGS, 'Overall_Settings', '6d0a14e105fe3e6558113ef9bf32685cb218b8b1411fb518d3072f4e4df763f6:4')" >{{vm.vari[0].OVERALL_SETTINGS}}</label>
+                    <label (focus)="helpModalListener(vari[0].OVERALL_SETTINGS, 'Overall_Settings', '6d0a14e105fe3e6558113ef9bf32685cb218b8b1411fb518d3072f4e4df763f6:4')">{{vari[0].OVERALL_SETTINGS}}</label>
                 </div>
                 <div class="col-sm-1">
-                    <label for="" ng-focus="vm.helpModalListener(vm.vari[0].OVERALL_RATING, 'Overall_Rating', '6d0a14e105fe3e6558113ef9bf32685cb218b8b1411fb518d3072f4e4df763f6:5')" >{{vm.vari[0].OVERALL_RATING}}</label>
-                </div>
-            </div>
-            <div class="col-sm-12">
-                <div class="col-sm-5"><label for="" style="float:right" ng-focus="vm.helpModalListener(vm.vari[0].RI_QUALITY_RATING, 'RI_Quality_Rating', '6d0a14e105fe3e6558113ef9bf32685cb218b8b1411fb518d3072f4e4df763f6:6')" >{{vm.vari[0].RI_QUALITY_RATING}}</label></div>
-                <div class="col-sm-1">
-                    <input type="text" size="7" class="form-control input-sm" id="riqResult" readonly ng-model="vm.domain.month1Matrix.riQualityResult" name="riqResult" name="riqResult" autocomplete="off">
-                </div>
-                <div class="col-sm-1">
-                    <input type="text" size="7" class="form-control input-sm" id="riqQualSetting" readonly ng-model="vm.domain.month1Matrix.qRiQual" name="riqQualSetting" name="riqQualSetting" autocomplete="off">
-                </div>
-                <div class="col-sm-1">
-                    <input type="text" size="7" class="form-control input-sm" id="riqQualRating" readonly ng-model="vm.domain.month1Matrix.qRiQualRate" name="riqQualRating" name="riqQualRating" autocomplete="off">
-                </div>
-                <div class="col-sm-1">
-                    <input type="text" size="7" class="form-control input-sm" id="riqDelSetting" readonly value="--" name="riqDelSetting" name="riqDelSetting" autocomplete="off">
-                </div>
-                <div class="col-sm-1">
-                    <input type="text" size="7" class="form-control input-sm" id="riqDelRating" readonly value="--" name="riqDelRating" name="riqDelRating" autocomplete="off">
-                </div>
-                <div class="col-sm-1">
-                    <input type="text" size="7" class="form-control input-sm" id="riqOverSetting" readonly ng-model="vm.domain.month1Matrix.rriQual" name="riqOverSetting" name="riqOverSetting" autocomplete="off">
-                </div>
-                <div class="col-sm-1">
-                    <input type="text" size="7" class="form-control input-sm" id="riqOverRating" readonly ng-model="vm.domain.month1Matrix.rriQualRate" name="riqOverRating" name="riqOverRating" autocomplete="off">
+                    <label (focus)="helpModalListener(vari[0].OVERALL_RATING, 'Overall_Rating', '6d0a14e105fe3e6558113ef9bf32685cb218b8b1411fb518d3072f4e4df763f6:5')">{{vari[0].OVERALL_RATING}}</label>
                 </div>
             </div>
             <div class="col-sm-12">
-                <div class="col-sm-5"><label for="" style="float:right" ng-focus="vm.helpModalListener(vm.vari[0].RI_DELIVERY_RATING, 'RI_Delivery_Rating', '6d0a14e105fe3e6558113ef9bf32685cb218b8b1411fb518d3072f4e4df763f6:7')" >{{vm.vari[0].RI_DELIVERY_RATING}}</label></div>
-                <div class="col-sm-1">
-                    <input type="text" size="7" class="form-control input-sm" id="ridResult" readonly ng-model="vm.domain.month1Matrix.riDeliveryResult" name="ridResult" name="ridResult" autocomplete="off">
+                <div class="col-sm-5"><label style="float:right"
+                                             (focus)="helpModalListener(vari[0].RI_QUALITY_RATING, 'RI_Quality_Rating', '6d0a14e105fe3e6558113ef9bf32685cb218b8b1411fb518d3072f4e4df763f6:6')">{{vari[0].RI_QUALITY_RATING}}</label>
                 </div>
                 <div class="col-sm-1">
-                    <input type="text" size="7" class="form-control input-sm" id="ridQualSetting" readonly value="--" name="ridQualSetting" name="ridQualSetting" autocomplete="off">
+                    <input type="text" size="7" class="form-control input-sm" id="riqResult" readonly
+                           value={{domain.month1Matrix?.riQualityResult}}
+                           name="riqResult" autocomplete="off">
                 </div>
                 <div class="col-sm-1">
-                    <input type="text" size="7" class="form-control input-sm" id="ridQualRating" readonly value="--" name="ridQualRating" name="ridQualRating" autocomplete="off">
+                    <input type="text" size="7" class="form-control input-sm" id="riqQualSetting" readonly
+                           value={{domain.month1Matrix?.qRiQual}} name="riqQualSetting"
+                           autocomplete="off">
                 </div>
                 <div class="col-sm-1">
-                    <input type="text" size="7" class="form-control input-sm" id="ridDelSetting" readonly ng-model="vm.domain.month1Matrix.receivingDeliveryWeight" name="ridDelSetting" name="ridDelSetting" autocomplete="off">
+                    <input type="text" size="7" class="form-control input-sm" id="riqQualRating" readonly
+                           value={{domain.month1Matrix?.qRiQualRate}} name="riqQualRating"
+                           autocomplete="off">
                 </div>
                 <div class="col-sm-1">
-                    <input type="text" size="7" class="form-control input-sm" id="ridDelRating" readonly ng-model="vm.domain.month1Matrix.receivingDeliveryRate" name="ridDelRating" name="ridDelRating" autocomplete="off">
+                    <input type="text" size="7" class="form-control input-sm" id="riqDelSetting" readonly value="--"
+                           name="riqDelSetting" autocomplete="off">
                 </div>
                 <div class="col-sm-1">
-                    <input type="text" size="7" class="form-control input-sm" id="ridOverSetting" readonly ng-model="vm.domain.month1Matrix.rriDel" name="ridOverSetting" name="ridOverSetting" autocomplete="off">
+                    <input type="text" size="7" class="form-control input-sm" id="riqDelRating" readonly value="--"
+                           name="riqDelRating" autocomplete="off">
                 </div>
                 <div class="col-sm-1">
-                    <input type="text" size="7" class="form-control input-sm" id="ridOverRating" readonly ng-model="vm.domain.month1Matrix.rriDelRate" name="ridOverRating" name="ridOverRating" autocomplete="off">
-                </div>
-            </div>
-            <div class="col-sm-12">
-                <div class="col-sm-5"><label for="" style="float:right">{{vm.vari[0].PO_DELIVERY}}</label></div>
-                <div class="col-sm-1">
-                    <input type="text" size="7" class="form-control input-sm" id="podResult" readonly ng-model="vm.domain.month1Matrix.poDeliveryResult" name="podResult" name="podResult" autocomplete="off">
+                    <input type="text" size="7" class="form-control input-sm" id="riqOverSetting" readonly
+                           value={{domain.month1Matrix?.RRiQual}} name="riqOverSetting"
+                           autocomplete="off">
                 </div>
                 <div class="col-sm-1">
-                    <input type="text" size="7" class="form-control input-sm" id="podQualSetting" readonly value="--" name="podQualSetting" name="podQualSetting" autocomplete="off">
-                </div>
-                <div class="col-sm-1">
-                    <input type="text" size="7" class="form-control input-sm" id="podQualRating" readonly value="--" name="podQualRating" name="podQualRating" autocomplete="off">
-                </div>
-                <div class="col-sm-1">
-                    <input type="text" size="7" class="form-control input-sm" id="podDelSetting" readonly ng-model="vm.domain.month1Matrix.poLineDeliveryWeight" name="podDelSetting" name="podDelSetting" autocomplete="off">
-                </div>
-                <div class="col-sm-1">
-                    <input type="text" size="7" class="form-control input-sm" id="podDelRating" readonly ng-model="vm.domain.month1Matrix.poLineDeliveryRate" name="podDelRating" name="podDelRating" autocomplete="off">
-                </div>
-                <div class="col-sm-1">
-                    <input type="text" size="7" class="form-control input-sm" id="podOverSetting" readonly ng-model="vm.domain.month1Matrix.poLineDeliveryWeightOverall" name="podOverSetting" name="podOverSetting" autocomplete="off">
-                </div>
-                <div class="col-sm-1">
-                    <input type="text" size="7" class="form-control input-sm" id="podOverRating" readonly ng-model="vm.domain.month1Matrix.poLineDeliveryRateOverall" name="podOverRating" name="podOverRating" autocomplete="off">
-                </div>
-            </div>
-<!--
-rjw: Hide this for now, DPMO needs to be redesigned per Jim
-            <div class="col-sm-12">
-                <div class="col-sm-5"><label for="" style="float:right">{{vm.vari[0].DIRECT_PER_MILLION_OPPORTUNITY_RATING}}</label></div>
-                <div class="col-sm-1">
-                    <input type="text" size="4" class="form-control input-sm" id="dpmoResult" readonly ng-model="vm.domain.month1Matrix.dpmoResult" name="dpmoResult" name="dpmoResult" autocomplete="off">
-                </div>
-                <div class="col-sm-1">
-                    <input type="text" size="4" class="form-control input-sm" id="dpmoQualSetting" readonly ng-model="vm.domain.month1Matrix.dpmoWeight" name="dpmoQualSetting" name="dpmoQualSetting" autocomplete="off">
-                </div>
-                <div class="col-sm-1">
-                    <input type="text" size="4" class="form-control input-sm" id="dpmoQualRating" readonly ng-model="vm.domain.month1Matrix.dpmoRate" name="dpmoQualRating" name="dpmoQualRating" autocomplete="off">
-                </div>
-                <div class="col-sm-1">
-                    <input type="text" size="4" class="form-control input-sm" id="dpmoDelSetting" readonly value="--" name="dpmoDelSetting" name="dpmoDelSetting" autocomplete="off">
-                </div>
-                <div class="col-sm-1">
-                    <input type="text" size="4" class="form-control input-sm" id="dpmoDelRating" readonly value="--" name="dpmoDelRating" name="dpmoDelRating" autocomplete="off">
-                </div>
-                <div class="col-sm-1">
-                    <input type="text" size="4" class="form-control input-sm" id="dpmoOverSetting" readonly ng-model="vm.domain.month1Matrix.dpmoWeightOverall" name="dpmoOverSetting" name="dpmoOverSetting" autocomplete="off">
-                </div>
-                <div class="col-sm-1">
-                    <input type="text" size="4" class="form-control input-sm" id="dpmoOverRating" readonly ng-model="vm.domain.month1Matrix.dpmoRateOverall" name="dpmoOverRating" name="dpmoOverRating" autocomplete="off">
-                </div>
-            </div>
--->
-            <div class="col-sm-12">
-                <div class="col-sm-5"><label for="" style="float:right" ng-focus="vm.helpModalListener(vm.vari[0].FINAL_NC_RATING, 'Final_NC_Rating', '6d0a14e105fe3e6558113ef9bf32685cb218b8b1411fb518d3072f4e4df763f6:8')" >{{vm.vari[0].FINAL_NC_RATING}}</label></div>
-                <div class="col-sm-1">
-                    <input type="text" size="7" class="form-control input-sm" id="fncResult" readonly ng-model="vm.domain.month1Matrix.ncResult" name="fncResult" name="fncResult" autocomplete="off">
-                </div>
-                <div class="col-sm-1">
-                    <input type="text" size="7" class="form-control input-sm" id="fncQualSetting" readonly ng-model="vm.domain.month1Matrix.finalNcRatingWeight" name="fncQualSetting" name="fncQualSetting" autocomplete="off">
-                </div>
-                <div class="col-sm-1">
-                    <input type="text" size="7" class="form-control input-sm" id="fncQualRating" readonly ng-model="vm.domain.month1Matrix.finalNcRate" name="fncQualRating" name="fncQualRating" autocomplete="off">
-                </div>
-                <div class="col-sm-1">
-                    <input type="text" size="7" class="form-control input-sm" id="fncDelSetting" readonly value="--" name="fncDelSetting" name="fncDelSetting" autocomplete="off">
-                </div>
-                <div class="col-sm-1">
-                    <input type="text" size="7" class="form-control input-sm" id="fncDelRating" readonly value="--" name="fncDelRating" name="fncDelRating" autocomplete="off">
-                </div>
-                <div class="col-sm-1">
-                    <input type="text" size="7" class="form-control input-sm" id="fncOverSetting" readonly ng-model="vm.domain.month1Matrix.finalNcRatingWeightOverall" name="fncOverSetting" name="fncOverSetting" autocomplete="off">
-                </div>
-                <div class="col-sm-1">
-                    <input type="text" size="7" class="form-control input-sm" id="fncOverRating" readonly ng-model="vm.domain.month1Matrix.finalNcRatingRateOverall" name="fncOverRating" name="fncOverRating" autocomplete="off">
+                    <input type="text" size="7" class="form-control input-sm" id="riqOverRating" readonly
+                           value={{domain.month1Matrix?.RRiQualRate}} name="riqOverRating"
+                           autocomplete="off">
                 </div>
             </div>
             <div class="col-sm-12">
-                <div class="col-sm-5"><label for="" style="float:right" ng-focus="vm.helpModalListener(vm.vari[0].FINAL_CA_RATING, 'Final_CA_Rating', '6d0a14e105fe3e6558113ef9bf32685cb218b8b1411fb518d3072f4e4df763f6:9')" >{{vm.vari[0].FINAL_CA_RATING}}</label></div>
-                <div class="col-sm-1">
-                    <input type="text" size="7" class="form-control input-sm" id="fcaResult" readonly ng-model="vm.domain.month1Matrix.caResult" name="fcaResult" name="fcaResult" autocomplete="off">
+                <div class="col-sm-5"><label style="float:right"
+                                             (focus)="helpModalListener(vari[0].RI_DELIVERY_RATING, 'RI_Delivery_Rating', '6d0a14e105fe3e6558113ef9bf32685cb218b8b1411fb518d3072f4e4df763f6:7')">{{vari[0].RI_DELIVERY_RATING}}</label>
                 </div>
                 <div class="col-sm-1">
-                    <input type="text" size="7" class="form-control input-sm" id="fnaQualSetting" readonly ng-model="vm.domain.month1Matrix.qCa" name="fnaQualSetting" name="fnaQualSetting" autocomplete="off">
+                    <input type="text" size="7" class="form-control input-sm" id="ridResult" readonly
+                           value={{domain.month1Matrix?.riDeliveryResult}} name="ridResult"
+                           autocomplete="off">
                 </div>
                 <div class="col-sm-1">
-                    <input type="text" size="7" class="form-control input-sm" id="fnaQualRating" readonly ng-model="vm.domain.month1Matrix.qCaRate" name="fnaQualRating" name="fnaQualRating" autocomplete="off">
+                    <input type="text" size="7" class="form-control input-sm" id="ridQualSetting" readonly value="--"
+                           name="ridQualSetting" autocomplete="off">
                 </div>
                 <div class="col-sm-1">
-                    <input type="text" size="7" class="form-control input-sm" id="fnaDelSetting" readonly value="--" name="fnaDelSetting" name="fnaDelSetting" autocomplete="off">
+                    <input type="text" size="7" class="form-control input-sm" id="ridQualRating" readonly value="--"
+                           name="ridQualRating" autocomplete="off">
                 </div>
                 <div class="col-sm-1">
-                    <input type="text" size="7" class="form-control input-sm" id="fnaDelRating" readonly value="--" name="fnaDelRating" name="fnaDelRating" autocomplete="off">
+                    <input type="text" size="7" class="form-control input-sm" id="ridDelSetting" readonly
+                           value={{domain.month1Matrix?.receivingDeliveryWeight}} name="ridDelSetting"
+                           autocomplete="off">
                 </div>
                 <div class="col-sm-1">
-                    <input type="text" size="7" class="form-control input-sm" id="fnaOverSetting" readonly ng-model="vm.domain.month1Matrix.rca" name="fnaOverSetting" name="fnaOverSetting" autocomplete="off">
+                    <input type="text" size="7" class="form-control input-sm" id="ridDelRating" readonly
+                           value={{domain.month1Matrix?.receivingDeliveryRate}} name="ridDelRating"
+                           autocomplete="off">
                 </div>
                 <div class="col-sm-1">
-                    <input type="text" size="7" class="form-control input-sm" id="fnaOverRating" readonly ng-model="vm.domain.month1Matrix.rcaRate" name="fnaOverRating" name="fnaOverRating" autocomplete="off">
+                    <input type="text" size="7" class="form-control input-sm" id="ridOverSetting" readonly
+                           value={{domain.month1Matrix?.RRiDel}} name="ridOverSetting"
+                           autocomplete="off">
+                </div>
+                <div class="col-sm-1">
+                    <input type="text" size="7" class="form-control input-sm" id="ridOverRating" readonly
+                           value={{domain.month1Matrix?.RRiDelRate}} name="ridOverRating"
+                           autocomplete="off">
                 </div>
             </div>
             <div class="col-sm-12">
-                <div class="col-sm-5"><label for="" style="float:right">{{vm.vari[0].QUALITATIVE_ANALYSIS_RATING}}</label></div>
+                <div class="col-sm-5"><label style="float:right">{{vari[0].PO_DELIVERY}}</label></div>
                 <div class="col-sm-1">
-                    <input type="text" size="7" class="form-control input-sm" id="qarResult" readonly ng-model="vm.domain.month1Matrix.qualitativeResult" name="qarResult" name="qarResult" autocomplete="off">
+                    <input type="text" size="7" class="form-control input-sm" id="podResult" readonly
+                           value={{domain.month1Matrix?.poDeliveryResult}} name="podResult"
+                           autocomplete="off">
                 </div>
                 <div class="col-sm-1">
-                    <input type="text" size="7" class="form-control input-sm" id="qarQualSetting" readonly ng-model="vm.domain.month1Matrix.qualitativeAnalysisWeight" name="qarQualSetting" name="qarQualSetting" autocomplete="off">
+                    <input type="text" size="7" class="form-control input-sm" id="podQualSetting" readonly value="--"
+                           name="podQualSetting" autocomplete="off">
                 </div>
                 <div class="col-sm-1">
-                    <input type="text" size="7" class="form-control input-sm" id="qarQualRating" readonly ng-model="vm.domain.month1Matrix.qualitativeAnalysisRate" name="qarQualRating" name="qarQualRating" autocomplete="off">
+                    <input type="text" size="7" class="form-control input-sm" id="podQualRating" readonly value="--"
+                           name="podQualRating" autocomplete="off">
                 </div>
                 <div class="col-sm-1">
-                    <input type="text" size="7" class="form-control input-sm" id="qarDelSetting" readonly value="--" name="qarDelSetting" name="qarDelSetting" autocomplete="off">
+                    <input type="text" size="7" class="form-control input-sm" id="podDelSetting" readonly
+                           value={{domain.month1Matrix?.poLineDeliveryWeight}} name="podDelSetting"
+                           autocomplete="off">
                 </div>
                 <div class="col-sm-1">
-                    <input type="text" size="7" class="form-control input-sm" id="qarDelRating" readonly value="--" name="qarDelRating" name="qarDelRating" autocomplete="off">
+                    <input type="text" size="7" class="form-control input-sm" id="podDelRating" readonly
+                           value={{domain.month1Matrix?.poLineDeliveryRate}} name="podDelRating"
+                           autocomplete="off">
                 </div>
                 <div class="col-sm-1">
-                    <input type="text" size="7" class="form-control input-sm" id="qarOverSetting" readonly ng-model="vm.domain.month1Matrix.qualitativeAnalysisWeightOverall" name="qarOverSetting" name="qarOverSetting" autocomplete="off">
+                    <input type="text" size="7" class="form-control input-sm" id="podOverSetting" readonly
+                           value={{domain.month1Matrix?.poLineDeliveryWeightOverall}}
+                           name="podOverSetting" autocomplete="off">
                 </div>
                 <div class="col-sm-1">
-                    <input type="text" size="7" class="form-control input-sm" id="qarOverRating" readonly ng-model="vm.domain.month1Matrix.qualitativeAnalysisRateOverall" name="qarOverRating" name="qarOverRating" autocomplete="off">
+                    <input type="text" size="7" class="form-control input-sm" id="podOverRating" readonly
+                           value={{domain.month1Matrix?.poLineDeliveryRateOverall}} name="podOverRating" autocomplete="off">
+                </div>
+            </div>
+            <div class="col-sm-12">
+                <div class="col-sm-5"><label style="float:right"
+                                             (focus)="helpModalListener(vari[0].FINAL_NC_RATING, 'Final_NC_Rating', '6d0a14e105fe3e6558113ef9bf32685cb218b8b1411fb518d3072f4e4df763f6:8')">{{vari[0].FINAL_NC_RATING}}</label>
+                </div>
+                <div class="col-sm-1">
+                    <input type="text" size="7" class="form-control input-sm" id="fncResult" readonly
+                           value={{domain.month1Matrix?.ncResult}} name="fncResult"
+                           autocomplete="off">
+                </div>
+                <div class="col-sm-1">
+                    <input type="text" size="7" class="form-control input-sm" id="fncQualSetting" readonly
+                           value={{domain.month1Matrix?.finalNcRatingWeight}} name="fncQualSetting"
+                           autocomplete="off">
+                </div>
+                <div class="col-sm-1">
+                    <input type="text" size="7" class="form-control input-sm" id="fncQualRating" readonly
+                           value={{domain.month1Matrix?.finalNcRate}} name="fncQualRating"
+                           autocomplete="off">
+                </div>
+                <div class="col-sm-1">
+                    <input type="text" size="7" class="form-control input-sm" id="fncDelSetting" readonly value="--"
+                           name="fncDelSetting" autocomplete="off">
+                </div>
+                <div class="col-sm-1">
+                    <input type="text" size="7" class="form-control input-sm" id="fncDelRating" readonly value="--"
+                           name="fncDelRating" autocomplete="off">
+                </div>
+                <div class="col-sm-1">
+                    <input type="text" size="7" class="form-control input-sm" id="fncOverSetting" readonly
+                           value={{domain.month1Matrix?.finalNcRatingWeightOverall}}
+                           name="fncOverSetting" autocomplete="off">
+                </div>
+                <div class="col-sm-1">
+                    <input type="text" size="7" class="form-control input-sm" id="fncOverRating" readonly
+                           value={{domain.month1Matrix?.finalNcRatingRateOverall}}
+                           name="fncOverRating" autocomplete="off">
+                </div>
+            </div>
+            <div class="col-sm-12">
+                <div class="col-sm-5"><label style="float:right"
+                                             (focus)="helpModalListener(vari[0].FINAL_CA_RATING, 'Final_CA_Rating', '6d0a14e105fe3e6558113ef9bf32685cb218b8b1411fb518d3072f4e4df763f6:9')">{{vari[0].FINAL_CA_RATING}}</label>
+                </div>
+                <div class="col-sm-1">
+                    <input type="text" size="7" class="form-control input-sm" id="fcaResult" readonly
+                           value={{domain.month1Matrix?.caResult}} name="fcaResult"
+                           autocomplete="off">
+                </div>
+                <div class="col-sm-1">
+                    <input type="text" size="7" class="form-control input-sm" id="fnaQualSetting" readonly
+                           value={{domain.month1Matrix?.qCa}} name="fnaQualSetting"
+                           autocomplete="off">
+                </div>
+                <div class="col-sm-1">
+                    <input type="text" size="7" class="form-control input-sm" id="fnaQualRating" readonly
+                           value={{domain.month1Matrix?.qCaRate}} name="fnaQualRating"
+                           autocomplete="off">
+                </div>
+                <div class="col-sm-1">
+                    <input type="text" size="7" class="form-control input-sm" id="fnaDelSetting" readonly value="--"
+                           name="fnaDelSetting" autocomplete="off">
+                </div>
+                <div class="col-sm-1">
+                    <input type="text" size="7" class="form-control input-sm" id="fnaDelRating" readonly value="--"
+                           name="fnaDelRating" autocomplete="off">
+                </div>
+                <div class="col-sm-1">
+                    <input type="text" size="7" class="form-control input-sm" id="fnaOverSetting" readonly
+                           value={{domain.month1Matrix?.RCa}} name="fnaOverSetting"
+                           autocomplete="off">
+                </div>
+                <div class="col-sm-1">
+                    <input type="text" size="7" class="form-control input-sm" id="fnaOverRating" readonly
+                           value={{domain.month1Matrix?.RCaRate}} name="fnaOverRating"
+                           autocomplete="off">
+                </div>
+            </div>
+            <div class="col-sm-12">
+                <div class="col-sm-5"><label style="float:right">{{vari[0].QUALITATIVE_ANALYSIS_RATING}}</label></div>
+                <div class="col-sm-1">
+                    <input type="text" size="7" class="form-control input-sm" id="qarResult" readonly
+                           value={{domain.month1Matrix?.qualitativeResult}} name="qarResult"
+                           autocomplete="off">
+                </div>
+                <div class="col-sm-1">
+                    <input type="text" size="7" class="form-control input-sm" id="qarQualSetting" readonly
+                           value={{domain.month1Matrix?.qualitativeAnalysisWeight}}
+                           name="qarQualSetting" autocomplete="off">
+                </div>
+                <div class="col-sm-1">
+                    <input type="text" size="7" class="form-control input-sm" id="qarQualRating" readonly
+                           value={{domain.month1Matrix?.qualitativeAnalysisRate}}
+                           name="qarQualRating" autocomplete="off">
+                </div>
+                <div class="col-sm-1">
+                    <input type="text" size="7" class="form-control input-sm" id="qarDelSetting" readonly value="--"
+                           name="qarDelSetting" autocomplete="off">
+                </div>
+                <div class="col-sm-1">
+                    <input type="text" size="7" class="form-control input-sm" id="qarDelRating" readonly value="--"
+                           name="qarDelRating" autocomplete="off">
+                </div>
+                <div class="col-sm-1">
+                    <input type="text" size="7" class="form-control input-sm" id="qarOverSetting" readonly
+                           value={{domain.month1Matrix?.qualitativeAnalysisWeightOverall}} name="qarOverSetting"
+                           autocomplete="off">
+                </div>
+                <div class="col-sm-1">
+                    <input type="text" size="7" class="form-control input-sm" id="qarOverRating" readonly
+                           value={{domain.month1Matrix?.qualitativeAnalysisRateOverall}} name="qarOverRating"
+                           autocomplete="off">
                 </div>
             </div>
             <div class="col-sm-5">
@@ -211,68 +264,72 @@ rjw: Hide this for now, DPMO needs to be redesigned per Jim
                 <div class="col-sm-7">
                 </div>
                 <div class="col-sm-1">
-                    <label for="" ng-focus="vm.helpModalListener(vm.vari[0].QUALITY_1_MONTH, 'Quality_Rating', '6d0a14e105fe3e6558113ef9bf32685cb218b8b1411fb518d3072f4e4df763f6:10')" >{{vm.vari[0].QUALITY_1_MONTH}}</label>
+                    <label (focus)="helpModalListener(vari[0].QUALITY_1_MONTH, 'Quality_Rating', '6d0a14e105fe3e6558113ef9bf32685cb218b8b1411fb518d3072f4e4df763f6:10')">{{vari[0].QUALITY_1_MONTH}}</label>
                 </div>
                 <div class="col-sm-1">
                 </div>
                 <div class="col-sm-1">
-                    <label for="" ng-focus="vm.helpModalListener(vm.vari[0].DELIVERY_1_MONTH, 'Delivery_Rating', '6d0a14e105fe3e6558113ef9bf32685cb218b8b1411fb518d3072f4e4df763f6:11')" >{{vm.vari[0].DELIVERY_1_MONTH}}</label>
+                    <label (focus)="helpModalListener(vari[0].DELIVERY_1_MONTH, 'Delivery_Rating', '6d0a14e105fe3e6558113ef9bf32685cb218b8b1411fb518d3072f4e4df763f6:11')">{{vari[0].DELIVERY_1_MONTH}}</label>
                 </div>
                 <div class="col-sm-1">
                 </div>
                 <div class="col-sm-1">
-                    <label for="" ng-focus="vm.helpModalListener(vm.vari[0].OVERALL_1_MONTH, 'Overall_Rating', '6d0a14e105fe3e6558113ef9bf32685cb218b8b1411fb518d3072f4e4df763f6:12')" >{{vm.vari[0].OVERALL_1_MONTH}}</label>
+                    <label (focus)="helpModalListener(vari[0].OVERALL_1_MONTH, 'Overall_Rating', '6d0a14e105fe3e6558113ef9bf32685cb218b8b1411fb518d3072f4e4df763f6:12')">{{vari[0].OVERALL_1_MONTH}}</label>
                 </div>
             </div>
             <div class="col-sm-12">
                 <div class="col-sm-7">
                 </div>
                 <div class="col-sm-1">
-                    <input type="text" size="7" class="form-control input-sm" id="qual1Month" readonly ng-model="vm.domain.month1Matrix.summary.qualitySummary" name="qual1Month" name="qual1Month" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].QUALITY_1_MONTH, 'Quality_Rating', '6d0a14e105fe3e6558113ef9bf32685cb218b8b1411fb518d3072f4e4df763f6:13')">
+                    <input type="text" size="7" class="form-control input-sm" id="qual1Month" readonly
+                           value={{domain.month1Summary?.qualitySummary}} name="qual1Month"
+                           autocomplete="off"
+                           (focus)="helpModalListener(vari[0].QUALITY_1_MONTH, 'Quality_Rating', '6d0a14e105fe3e6558113ef9bf32685cb218b8b1411fb518d3072f4e4df763f6:13')">
                 </div>
                 <div class="col-sm-1">
                 </div>
                 <div class="col-sm-1">
-                    <input type="text" size="7" class="form-control input-sm" id="del2Month" readonly ng-model="vm.domain.month1Matrix.summary.deliverySummary" name="del2Month" name="del2Month" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].DELIVERY_1_MONTH, 'Delivery_Rating', '6d0a14e105fe3e6558113ef9bf32685cb218b8b1411fb518d3072f4e4df763f6:14')">
+                    <input type="text" size="7" class="form-control input-sm" id="del2Month" readonly
+                           value={{domain.month1Summary?.deliverySummary}} name="del2Month"
+                           autocomplete="off"
+                           (focus)="helpModalListener(vari[0].DELIVERY_1_MONTH, 'Delivery_Rating', '6d0a14e105fe3e6558113ef9bf32685cb218b8b1411fb518d3072f4e4df763f6:14')">
                 </div>
                 <div class="col-sm-1">
                 </div>
                 <div class="col-sm-1">
-                    <input type="text" size="7" class="form-control input-sm" id="over1Month" readonly ng-model="vm.domain.month1Matrix.summary.overallSummary" name="over1Month" name="over1Month" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].QUALITY_1_MONTH, 'Quality_Rating', '6d0a14e105fe3e6558113ef9bf32685cb218b8b1411fb518d3072f4e4df763f6:15')">
+                    <input type="text" size="7" class="form-control input-sm" id="over1Month" readonly
+                           value={{domain.month1Summary?.overallSummary}} name="over1Month"
+                           autocomplete="off"
+                           (focus)="helpModalListener(vari[0].QUALITY_1_MONTH, 'Quality_Rating', '6d0a14e105fe3e6558113ef9bf32685cb218b8b1411fb518d3072f4e4df763f6:15')">
                 </div>
             </div>
-            <!--<div class="col-sm-4">
-            </div>
-            <div class="col-sm-8">
-                <div class="col-sm-3"><label for="qual1Month" style="float:right" ng-focus="vm.helpModalListener(vm.vari[0].SPRsss, 'Month_Quality', '6d0a14e105fe3e6558113ef9bf32685cb218b8b1411fb518d3072f4e4df763f6:13')" >{{vm.vari[0].QUALITY_1_MONTH}}</label></div>
-                <div class="col-sm-1">
-                    <input type="text" size="7" class="form-control input-sm" id="qual1Month" readonly ng-model="vm.domain.month1Matrix.summary.qualitySummary" name="qual1Month" name="qual1Month" autocomplete="off">
-                </div>
-                <div class="col-sm-2"><label for="del2Month" style="float:right">{{vm.vari[0].DELIVERY_1_MONTH}}</label></div>
-                <div class="col-sm-1">
-                    <input type="text" size="7" class="form-control input-sm" id="del2Month" readonly ng-model="vm.domain.month1Matrix.summary.deliverySummary" name="del2Month" name="del2Month" autocomplete="off">
-                </div>
-                <div class="col-sm-2"><label for="over1Month" style="float:right" ng-focus="vm.helpModalListener(vm.vari[0].SPRsss, 'Month_Overall', '6d0a14e105fe3e6558113ef9bf32685cb218b8b1411fb518d3072f4e4df763f6:14')" >{{vm.vari[0].OVERALL_1_MONTH}}</label></div>
-                <div class="col-sm-1">
-                    <input type="text" size="7" class="form-control input-sm" id="over1Month" readonly ng-model="vm.domain.month1Matrix.summary.overallSummary" name="over1Month" name="over1Month" autocomplete="off">
-                </div>
-            </div>-->
             <div class="col-sm-5">
                 <div class="col-sm-3"></div>
                 <div class="col-sm-9">
-                    <label for="">{{vm.vari[0].CURRENT_MONTHLY_ACTIVITY}}</label>
+                    <label>{{vari[0].CURRENT_MONTHLY_ACTIVITY}}</label>
                 </div>
-                <div class="col-sm-7"><label for="poActivity" style="float:right">{{vm.vari[0].PURCHASING_ACTIVITY}}</label></div>
+                <div class="col-sm-7"><label for="poActivity"
+                                             style="float:right">{{vari[0].PURCHASING_ACTIVITY}}</label></div>
                 <div class="col-sm-5">
-                    <input type="text" size="7" class="form-control input-sm" id="poActivity" readonly ng-model="vm.domain.poDelivery.activeAbbr" name="poActivity" name="poActivity" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].PURCHASING_ACTIVITY, 'Current_Monthly_Activity', '6d0a14e105fe3e6558113ef9bf32685cb218b8b1411fb518d3072f4e4df763f6:16')">
+                    <input type="text" size="7" class="form-control input-sm" id="poActivity" readonly
+                           value={{domain.poDelivery?.activeAbbr}} name="poActivity"
+                           autocomplete="off"
+                           (focus)="helpModalListener(vari[0].PURCHASING_ACTIVITY, 'Current_Monthly_Activity', '6d0a14e105fe3e6558113ef9bf32685cb218b8b1411fb518d3072f4e4df763f6:16')">
                 </div>
-                <div class="col-sm-7"><label for="deliveryActivity" style="float:right">{{vm.vari[0].RECEIVING_ACTIVITY}}</label></div>
+                <div class="col-sm-7"><label for="deliveryActivity"
+                                             style="float:right">{{vari[0].RECEIVING_ACTIVITY}}</label></div>
                 <div class="col-sm-5">
-                    <input type="text" size="7" class="form-control input-sm" id="deliveryActivity" readonly ng-model="vm.domain.riDelivery.activeAbbr" name="deliveryActivity" name="deliveryActivity" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].RECEIVING_ACTIVITY, 'Current_Monthly_Activity', '6d0a14e105fe3e6558113ef9bf32685cb218b8b1411fb518d3072f4e4df763f6:17')">
+                    <input type="text" size="7" class="form-control input-sm" id="deliveryActivity" readonly
+                           value={{domain.riDelivery?.activeAbbr}} name="deliveryActivity"
+                           autocomplete="off"
+                           (focus)="helpModalListener(vari[0].RECEIVING_ACTIVITY, 'Current_Monthly_Activity', '6d0a14e105fe3e6558113ef9bf32685cb218b8b1411fb518d3072f4e4df763f6:17')">
                 </div>
-                <div class="col-sm-7"><label for="ncActivity" style="float:right">{{vm.vari[0].NONCONFORMANCE_ACTIVITY}}</label></div>
+                <div class="col-sm-7"><label for="ncActivity"
+                                             style="float:right">{{vari[0].NONCONFORMANCE_ACTIVITY}}</label></div>
                 <div class="col-sm-5">
-                    <input type="text" size="7" class="form-control input-sm" id="ncActivity" readonly ng-model="vm.domain.ncRate.activeAbbr" name="ncActivity" name="ncActivity" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].NONCONFORMANCE_ACTIVITY, 'Current_Monthly_Activity', '6d0a14e105fe3e6558113ef9bf32685cb218b8b1411fb518d3072f4e4df763f6:18')">
+                    <input type="text" size="7" class="form-control input-sm" id="ncActivity" readonly
+                           value={{domain.ncRate?.activeAbbr}} name="ncActivity" autocomplete="off"
+                           (focus)="helpModalListener(vari[0].NONCONFORMANCE_ACTIVITY, 'Current_Monthly_Activity', '6d0a14e105fe3e6558113ef9bf32685cb218b8b1411fb518d3072f4e4df763f6:18')">
                 </div>
             </div>
             <div class="col-sm-12">&nbsp;</div>

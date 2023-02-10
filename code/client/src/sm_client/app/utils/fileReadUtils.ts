@@ -25,3 +25,31 @@ export function getSerialsFromFile() {
         getSerialsFromFileElem.click();
     });
 }
+
+export function upload(start: number, end: number, temp_end: number, content: string, uploading_file: File): Promise<string> {
+    var BYTES_PER_CHUNK = 1000 * 1024;
+    if (start < end) {
+        //return new Promise(function (resolve, reject) {
+        var chunk = uploading_file.slice(start, temp_end);
+        var reader = new FileReader();
+        reader.readAsArrayBuffer(chunk);
+        reader.onload = (e) => {
+            if (e.target.readyState == 2) {
+                var bytes = new Uint8Array(e.target.result as ArrayBuffer);
+                var len = bytes.byteLength;
+                for ( var i = 0; i < len; i++ ) {
+                    content += String.fromCharCode( bytes[i] );
+                }
+                start = temp_end;
+                temp_end = start + BYTES_PER_CHUNK;
+                if (temp_end > end) {
+                    temp_end = end;
+                }
+                return upload(start, end, temp_end, content, uploading_file);
+            }
+        };
+        //});
+    } else {
+        return Promise.resolve(content);
+    }
+}

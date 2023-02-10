@@ -1,0 +1,23 @@
+import {NgModule} from "@angular/core";
+import {UIRouterModule} from "@uirouter/angular";
+import {FormsModule} from "@angular/forms";
+import {CustomerMasterAddressState} from "./customerMasterAddress.state";
+import {CustomerMasterAddress} from "./customerMasterAddress.component";
+import {TipAttributeDirectivesModule} from "../../../../common/tipAttributeDirectives/tipAttributeDirectives.module";
+
+@NgModule({
+    imports: [
+        FormsModule,
+        UIRouterModule.forChild({
+            states: [
+                CustomerMasterAddressState
+            ]
+        }),
+        TipAttributeDirectivesModule,
+    ],
+    declarations: [CustomerMasterAddress]
+})
+class CustomerMasterAddressModule {
+}
+
+export {CustomerMasterAddressModule};

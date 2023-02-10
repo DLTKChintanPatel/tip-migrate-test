@@ -5,4 +5,5 @@ export interface ReassignDmRequestDTO {
     dmsn?: number;
     newDmWhoResp?: string;
     emailResp?: string;
+    comments?: string;
 }

@@ -51,6 +51,7 @@ export class DmType extends DmTypeCommonController implements OnInit, OnDestroy 
     ngOnInit(): void {
         super.onInit();
         this.activate();
+        this.domain.onBusinessUnitUpdated(this.userData);
         this.domain.dmType = {};
         if (this.userData.menuAccessMap.DMfrmDmType651) {
             if (this.userData.menuAccessMap.DMfrmDmType651.accessType == "E") {
