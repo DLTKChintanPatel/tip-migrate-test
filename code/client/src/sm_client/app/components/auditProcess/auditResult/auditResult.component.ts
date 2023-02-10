@@ -121,17 +121,17 @@ export class AuditResultComponent extends AuditProcessCommonController implement
     auditToCaListGridContainer: string;
     auditToCaListGeneraicName: string;
     selectedRows: CriteriaDetailsResponseDTOModified;
-    totalPossibleScoreElement: LabelElement;
-    totalScoreElement: LabelElement;
-    totalPossibleWeightedScoreElement: LabelElement;
-    totalWeightedScoreElement: LabelElement;
-    percentQuantityPassedElement: LabelElement;
-    percentOfWeightedScoreElement: LabelElement;
-    totalPassedElement: LabelElement;
-    totalFailedElement: LabelElement;
-    auditApprovedLabelElement: LabelElement;
-    whoApprovedLabelElement: LabelElement;
-    dateApprovedLabelElement: LabelElement;
+    totalPossibleScoreElement: TipQaUiElement = {};
+    totalScoreElement: TipQaUiElement = {};
+    totalPossibleWeightedScoreElement: TipQaUiElement = {};
+    totalWeightedScoreElement: TipQaUiElement = {};
+    percentQuantityPassedElement: TipQaUiElement = {};
+    percentOfWeightedScoreElement: TipQaUiElement = {};
+    totalPassedElement: TipQaUiElement = {};
+    totalFailedElement: TipQaUiElement = {};
+    auditApprovedLabelElement: TipQaUiElement = {};
+    whoApprovedLabelElement: TipQaUiElement = {};
+    dateApprovedLabelElement: TipQaUiElement = {};
     resultText: string;
     rowDataToSave: UpdateCriteriaRequestDTO;
     updatedRow: CriteriaDetailsResponseDTOModified;
@@ -886,7 +886,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
     }
 
     createTipUiElementForNonUiConfigLabel(displayLabelID: string) {
-        let element: LabelElement =  {
+        let element: TipQaUiElement =  {
             displayLabelID,
             localizationService: null,
             labelEditEnabled: null
