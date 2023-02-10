@@ -137,7 +137,7 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
         this.domain.allAttachmentBarComponents = [];
         this.reassign = {};
         this.pwAdmin = {};
-        this.domain.dmData.dmRecord = {};
+        this.domain.dmData.dmRecord = this.domain.dmData.dmRecord ?? {};
         this.dmTypeListGridContainer = GRID_CONTAINERS_GENERIC_NAMES.DM_TYPE_LIST_GRID_CONTAINER;
         let isReadOnlyScreen = (this.userData.menuAccessMap.DMfrmDmProcess646 && this.userData.menuAccessMap.DMfrmDmProcess646.accessType == "E" ? false : true);
         if (!isReadOnlyScreen && this.domain.saveDataDisable && this.domain.selectedListRow) {
