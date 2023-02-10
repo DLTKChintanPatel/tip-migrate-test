@@ -1,5 +1,5 @@
 import { BaseDTO } from '../dto/baseDTO.model';
 import { DmAppr } from '../domain/dmAppr.model';
 export interface DmApprovalsListResponseDTO extends BaseDTO {
-    ApprovalsResponseDTO?: DmAppr[];
+    approvalsResponseDTO?: DmAppr[];
 }

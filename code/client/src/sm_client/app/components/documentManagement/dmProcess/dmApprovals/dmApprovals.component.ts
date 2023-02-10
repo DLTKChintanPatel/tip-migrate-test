@@ -1,6 +1,5 @@
 import $log from 'hlog';
-import { getGridInstance } from '../../../grid/grid.controller';
-import { Component, OnInit, OnDestroy, AfterViewInit, ViewChild, ViewChildren, QueryList } from '@angular/core';
+import { Component, OnInit, OnDestroy, AfterViewInit, ViewChild} from '@angular/core';
 import { DmProcessCommonController } from '../dmProcessCommon.controller';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { DmProcessDomain } from '../dmProcess.domain';
@@ -61,7 +60,8 @@ export class DmApprovals extends DmProcessCommonController implements OnInit, On
     @ViewChild('dmApprovalsGrid') dataGrid: GridComponent;
     @ViewChild("dmApprovalsAttachment") dmApprovalsAttachmentComponent: TipAttachmentBarComponent;
     @ViewChild("approvalCommentsModalAttachment") approvalCommentsModalAttachmentComponent: TipAttachmentBarComponent;
-    @ViewChildren("instructionsMemoContainer") instructionsMemoContainerComponentList: QueryList<DxHtmlEditorComponent>;
+    @ViewChild("instructionsMemoContainer") instructionsMemoContainerComponent: DxHtmlEditorComponent;
+    @ViewChild("modalInstructionsMemoContainer") modalInstructionsMemoContainerComponent: DxHtmlEditorComponent;
 
 	constructor (private dmApprovalsService: DmApprovalsService, tipSharedService: TipSharedService,
 		domain: DmProcessDomain, dmProcessService: DmProcessService ) {
@@ -198,7 +198,7 @@ export class DmApprovals extends DmProcessCommonController implements OnInit, On
         gridConfig.onContentReady = (e) => {
             $log.info('onContentReady');
             superOnContentReady(e);
-            var dataGrid = getGridInstance(this.dmApprovalsGridContainer);
+            var dataGrid = this.dataGrid.getGridInstance();
             if (dataGrid) {
                 var keys = dataGrid.getSelectedRowKeys();
                 if (keys.length == 0  && !this.selectedRowIndex) {
@@ -253,8 +253,10 @@ export class DmApprovals extends DmProcessCommonController implements OnInit, On
     }
 
     addRequirement(): void {
+        this.addApprovalGrp = true;
         this.domain.reassignFindFormSettings = {
             fromModule: "DM_APPROVALS",
+            context: this
         }
         this.domain.reassignFindForm.loadComponent()
             .then(element => {
@@ -293,6 +295,28 @@ export class DmApprovals extends DmProcessCommonController implements OnInit, On
             "isNew":          false
         };
         this.saveOrUpdateDmAppr(params);
+    }
+
+    approvalGroupClickOk(newWhoResp: string): void {
+        this.incrementOrd();
+        let params: DmApprRequestDTO = {
+            "dmsn":           this.domain.dmData.dmRecord.dmsn,
+            "docRev":         this.domain.dmData.dmRecord.docRev,
+            "approvedBy":     null,
+            "businessUnit":   this.userData.businessUnit,
+            "datetimeAppr":   null,
+            "presp":          newWhoResp,
+            "asmntOrder":     this.nextOrder,
+            "approvalStatus": "",
+            "isNew":          true
+
+        };
+        this.saveOrUpdateDmAppr(params);
+    }
+
+    incrementOrd(): void {
+        let lastOrder = Math.max(...this.domain.dmData.approvals.map(item => item.asmntOrder));
+        this.nextOrder = lastOrder + 1;
     }
 
     //mark as reject
@@ -350,8 +374,8 @@ export class DmApprovals extends DmProcessCommonController implements OnInit, On
                 this.domain.makeDmCopy();
                 if (this.selectedRowIndex + 1 < this.domain.dmData.approvals.length) {
                     this.selectedRowIndex++;
-                    let gridInstance = getGridInstance(this.dmApprovalsGridContainer);
-                    gridInstance.selectRowsByIndexes(this.selectedRowIndex);
+                    let gridInstance = this.dataGrid.getGridInstance();
+                    gridInstance.selectRowsByIndexes([this.selectedRowIndex]);
                     this.selectedRowData = this.domain.dmData.approvals[this.selectedRowIndex];
                 }
             }
@@ -652,7 +676,7 @@ export class DmApprovals extends DmProcessCommonController implements OnInit, On
     saveComments(): void {
         TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
             //call main update function
-            let params: DmDocumentManagementRequestDTO;
+            let params: DmDocumentManagementRequestDTO = {};
             copyProperties(this.domain.dmData.dmRecord, params);
             params.dmDocumentToKeywordList = lodash.cloneDeep(this.domain.dmData.keyword);
             params.attachGrpAppr = this.updatecommentsAttachSettings.attachmentGrp;
@@ -720,7 +744,8 @@ export class DmApprovals extends DmProcessCommonController implements OnInit, On
 
     getEditorConfig() {
         let editorConfig = getDefaultHtmlEditorConfig();
-        this.instructionsMemoContainerComponentList.forEach(component => setHtmlConfigToComponent(component, editorConfig));
+        setHtmlConfigToComponent(this.instructionsMemoContainerComponent, editorConfig);
+        setHtmlConfigToComponent(this.modalInstructionsMemoContainerComponent, editorConfig);
     }
 
     sortApprovals (): void {
@@ -746,7 +771,7 @@ export class DmApprovals extends DmProcessCommonController implements OnInit, On
                 if ( data.message ) {
                     this.uiRouter.stateService.go( 'error', { "data": data.message } );
                 } else {
-                    this.domain.dmData.approvals = data.ApprovalsResponseDTO;
+                    this.domain.dmData.approvals = data.approvalsResponseDTO;
                     this.getCurruntRevision( this.domain.dmData.approvals);
                     this.changeSelection( this.domain.dmData.approvals );
                 }
@@ -768,8 +793,8 @@ export class DmApprovals extends DmProcessCommonController implements OnInit, On
     changeSelection(dmApprovalsGridData: DmAppr[]): void {
         for (let record of dmApprovalsGridData) {
             if (record.approvalStatus == null || record.approvalStatus != 'ACC') {
-                let dataGrid = getGridInstance(this.dmApprovalsGridContainer);
-                dataGrid.selectRows(record, false);
+                let dataGrid = this.dataGrid.getGridInstance();
+                dataGrid.selectRows([record], false);
                 dataGrid.refresh();
                 break;
             }
