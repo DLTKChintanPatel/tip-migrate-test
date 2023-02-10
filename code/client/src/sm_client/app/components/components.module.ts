@@ -227,7 +227,7 @@ import { DmProcessModule } from "./documentManagement/dmProcess/dmProcess.module
     DataSegmentExportModule,
     RiParametersModule,
     RiSpecificCriteriaModule,
-    DmProcessModule
+    DmProcessModule,
   ],
   entryComponents: []
 })

@@ -17,7 +17,6 @@ import { KeywordFindFormComponent, KeywordFindFormEvent } from "src/sm_client/ap
 import { FactoryFindFormComponent, FactoryFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/factoryFindForm/factoryFindForm.component";
 import { FracasIdentifierFindFormComponent, fracasIdentifierFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/fracasIdentifierFindForm/fracasIdentifierFindForm.component";
 import { DataSegmentFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component";
-import { TipLinkedCaCreationPromptComponent } from "src/sm_client/app/components/tipProcessComponents/tip-linked-ca-creation-prompt/tip-linked-ca-creation-prompt.component";
 import { DmTypeDomain } from "src/sm_client/app/components/codeMaintenance/dmType/dmType.domain";
 import { copyProperties, isNullOrEmpty } from "src/sm_client/app/utils/objectUtils";
 import { StateParams } from "@uirouter/core";
@@ -73,6 +72,10 @@ import { NotificationService } from "src/sm_client/app/common/notification/notif
 import { ValueChangedEvent } from "devextreme/ui/text_box";
 import { MESSAGE_DIALOG_BOX } from "src/sm_client/app/components/common/enums-angular";
 import { TipChartNode, TipNodeViewComponent } from "src/sm_client/app/components/tipBasicComponents/tip-node-view/tip-node-view.component";
+import {
+    LinkedNcCreationParams, LinkedNcEmittedEventsType,
+    TipLinkedNcCreationPromptComponent
+} from "../../../../tipProcessComponents/linkedNcCreationPrompt/linkedNcCreationPrompt.component";
 
 @Component({
     selector: 'dmParentDocument',
@@ -127,9 +130,9 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
     @ViewChild(DataSegmentFindFormComponent) set dataSegmentFindFormInit(element: DataSegmentFindFormComponent) {
         this.dataSegmentFindForm.componentSetter(element);
     }
-    linkedCaCreationPrompt = new LazyLoadedChildHelper<TipLinkedCaCreationPromptComponent>();
-    @ViewChild(TipLinkedCaCreationPromptComponent) set linkedCaCreationPromptInit(element: TipLinkedCaCreationPromptComponent) {
-        this.linkedCaCreationPrompt.componentSetter(element);
+    linkedNcCreationPrompt = new LazyLoadedChildHelper<TipLinkedNcCreationPromptComponent>();
+    @ViewChild(TipLinkedNcCreationPromptComponent) set linkedNcCreationPromptInit(element: TipLinkedNcCreationPromptComponent) {
+        this.linkedNcCreationPrompt.componentSetter(element);
     }
     @ViewChild(TipZoomMemoFormComponent) zoomMemoForm: TipZoomMemoFormComponent;
 
@@ -1558,20 +1561,20 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
     generateNc() {
         let dmRecord =  this.domain.dmData.dmRecord;
 
-        let propertyMap = {
-            "ncContract":      "contract",
-            "ncProject":       "project",
-            "ncLocation":      "location",
-            "ncProgramCode":   "programCode",
-            "modLinkSn":       "dmsn",
-            "productGroup":    "productGroup",
-            "productSubgroup": "productSubgroup",
-            "ncSummary":       "docTitle"
-        };
+        let propertyMap: Map<string, string> = new Map( [
+            ["ncContract",      "contract"],
+            ["ncProject",       "project"],
+            ["ncLocation",      "location"],
+            ["ncProgramCode",   "programCode"],
+            ["modLinkSn",       "dmsn"],
+            ["productGroup",    "productGroup"],
+            ["productSubgroup", "productSubgroup"],
+            ["ncSummary",      "docTitle"]
+        ]);
 
-        let params = {
+        let params : LinkedNcCreationParams = {
             "parentRecord":            dmRecord,     //Object from where you want to copy data to NC identification
-            "parentLines":             dmRecord,       //Object(s) from where you want to copy data to NC Discrepancy
+            "parentLines":             [dmRecord],       //Object(s) from where you want to copy data to NC Discrepancy
             "propertyMap":             propertyMap,      //Map which map properties of two module
             "currentModule":           'DM',           //Module in which you are currently in
             "letterFieldName":         'chLetter',    //Filled name of letter eg: ncLetter, chLetter
@@ -1583,17 +1586,19 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
             "moduleFk":                ((this.domain.dmData.dmType) ? this.domain.dmData.dmType.dmTypePk : 0),
             "moduleRev":               ((this.domain.dmData.dmType.revision) ? this.domain.dmData.dmType.revision : 1),
             "moduleName":              "DM",
-            "moduleSn":                this.domain.dmData.dmRecord ? this.domain.dmData.dmRecord.dmsn : "",
+            "moduleSn":                this.domain.dmData.dmRecord ? this.domain.dmData.dmRecord.dmsn : 0,
             "screenNameforCustomData": "dmParentDocument"
         };
         // TODO: Migration after linked NC Creation
-        // this.domain.findFormLoaded.tiplinkednccreationprompt = true;
-        // this.timeout(() => {
-        //     openLinkedNcCreationPrompt(self, params);
-        // }, 0);
+        //this.domain.findFormLoaded.tiplinkednccreationprompt = true;
+        setTimeout(() => {
+            this.linkedNcCreationPrompt.loadComponent()
+                .then(element => element.openLinkedNcCreationPrompt(params))
+        }, 0);
     }
 
-    createLinkedNcCallback(ncRecord: Nonconform): void {
+    createLinkedNcCallback(value : LinkedNcEmittedEventsType): void {
+        let ncRecord : Nonconform  = value.ncRecord;
         this.domain.dmData.dmRecord.ncsn = ncRecord.ncsn;
         this.saveData();
     }
@@ -1870,7 +1875,13 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
                 this.domain.allAttachmentBarComponents = uiLayoutUtils.getAllAttachmentBarComponents(this.elementComponentList);
                 setTimeout(() => {
                     if (this.createdNcsn) {
-                        this.createLinkedNcCallback({ "ncsn": this.createdNcsn });
+                        let eventParams: LinkedNcEmittedEventsType = {
+                            ncRecord: {
+                                ncsn: this.createdNcsn
+                            },
+                            selectedLetters: null
+                        }
+                        this.createLinkedNcCallback(eventParams);
                     }
                 }, 250);
             });

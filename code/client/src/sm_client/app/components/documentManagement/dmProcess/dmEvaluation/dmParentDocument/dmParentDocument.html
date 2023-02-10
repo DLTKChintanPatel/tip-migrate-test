@@ -398,7 +398,7 @@
 <tip-factory-find-form [lang]="vari[0]" *ngIf="factoryFindForm.componentLoaded" (onOkClicked)="factoryFindFormGridClickOK($event)"></tip-factory-find-form>
 <tip-fracas-identifier-find-form [lang]="vari[0]" *ngIf="fracasIdentifierFindForm.componentLoaded" (onOkClicked)="fracasIdentifierFindFormGridClickOK($event)"></tip-fracas-identifier-find-form>
 <tip-data-segment-find-form [lang]="vari[0]" *ngIf="dataSegmentFindForm.componentLoaded" (onOkClicked)="dataSegmentFindFormGridClickOK($event)"></tip-data-segment-find-form>
-<tip-linked-ca-creation-prompt [vari]="vari" *ngIf="linkedCaCreationPrompt.componentLoaded"></tip-linked-ca-creation-prompt>
+<tip-linked-nc-creation-prompt [lang]="vari[0]" *ngIf="linkedNcCreationPrompt.componentLoaded" (createLinkedNcCallback)="createLinkedNcCallback($event)"></tip-linked-nc-creation-prompt>
 <tip-download-file [vari]="vari"></tip-download-file>
 <!-- TODO: Migration -->
 <!-- <tipfileform lang="vari[0]" pagescope="vm" *ngIf="domain.findFormLoaded.tipfileform"></tipfileform> -->

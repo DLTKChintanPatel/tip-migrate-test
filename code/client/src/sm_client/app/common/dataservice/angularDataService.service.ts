@@ -1686,6 +1686,8 @@ import { UploadRiCriteriaResponseDTO } from './dto/uploadRiCriteriaResponseDTO.m
 import { RiCriteriaUsageListRequestDTO } from './dto/riCriteriaUsageListRequestDTO.model';
 import { RiCriteriaUsageListResponseDTO } from './dto/riCriteriaUsageListResponseDTO.model';
 import { DmApprovalsListResponseDTO } from './dto/dmApprovalsListResponseDTO.model';
+import {RiCustomDataGetRequestDTO} from "./dto/riCustomDataGetRequestDTO.model";
+import {RiCustomDataGetResponseDTO} from "./dto/riCustomDataGetResponseDTO.model";
 
 
 const HTTP = new WeakMap();
@@ -7088,6 +7090,9 @@ getExportLicenseAuditTrailData(params: ExportLicenseGetRequestDTO) {
 
     saveRiCriteriaRecord(params: SaveDeleteRiSpecCritRequestDTO) {
         return this.doPut<SaveDeleteRiSpecCritRequestDTO>('ri/saveDeleteRiSpecificCriteria', params);
+    }
+    getSavedCustomElementDataForRi(params : RiCustomDataGetRequestDTO ) {
+        return this.doPut<RiCustomDataGetResponseDTO>('ri/dataCapture/getSavedData', params);
     }
 
     getRiCriteriaReqToolList(params: RiCriteriaReqToolListRequestDTO) {
