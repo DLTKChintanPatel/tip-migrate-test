@@ -19,8 +19,8 @@ export interface IPInspectionResponseDTO extends BaseDTO {
     ipRec?: IPInspectRecord;
     serialList?: SerialDTO[];
     processCodeList?: string[];
-    specificCriteriaDTOList?: InspectionCriteriaDTO[];
     gOperationStatusList?: GOperationStatus[];
+    specificCriteriaDTOList?: InspectionCriteriaDTO[];
     ipTypeObj?: IpType;
     ipPwadmin?: IpPwadmin;
     defectCodeList?: DefectCodeSubsetDTO[];

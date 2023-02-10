@@ -364,6 +364,10 @@ export function getGridInstance ( containerName ) {
     return (<any>$("#" + containerName)).dxDataGrid( 'instance' );
 }
 
+export function gridGetSelectedRowKeys ( containerName ) {
+    return getGridInstance( containerName ).getSelectedRowKeys();
+}
+
 export function getAllSortOptions(dataGrid) {
     let sortOptions = [];
     if (dataGrid) {

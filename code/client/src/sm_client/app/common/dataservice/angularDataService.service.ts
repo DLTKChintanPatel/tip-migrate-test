@@ -1747,6 +1747,15 @@ import { IpCustomDataSaveRequestDTO } from './dto/ipCustomDataSaveRequestDTO.mod
 import { AutoFillInspectionProcessCodeRequestDTO } from './dto/autoFillInspectionProcessCodeRequestDTO.model';
 import { ItemMasterHoldListResponseDTO } from './dto/itemMasterHoldListResponseDTO.model';
 import {firstValueFrom} from "../../utils/observableUtils";
+import { IPInspectDetailRequestDTO } from './dto/iPInspectDetailRequestDTO.model';
+import { IPInstructionsListRequestDTO } from './dto/iPInstructionsListRequestDTO.model';
+import { IPInstructionsListResponseDTO } from './dto/iPInstructionsListResponseDTO.model';
+import { NonconformanceLinkedCreateRequestDTO } from './dto/nonconformanceLinkedCreateRequestDTO.model';
+import { TraceableElementDTO } from './dto/traceableElementDTO.model';
+import { DefectDTO } from './dto/defectDTO.model';
+import { UserSettingsRequestDTO } from './dto/userSettingsRequestDTO.model';
+import { UserSettingsResponseDTO } from './dto/userSettingsResponseDTO.model';
+import { snSetupResponseDTO } from './dto/snSetupResponseDTO.model';
 
 
 const HTTP = new WeakMap();
@@ -7363,6 +7372,48 @@ export class AngularDataService {
 
     getItemMasterHoldList(params: ItemMasterHoldRequestDTO) {
         return this.doPut<ItemMasterHoldListResponseDTO>('itemMaster/getItemMasterHoldList', params);
+    }
+
+    getIpInspectionDetails(qryParms: IPInspectDetailRequestDTO) {
+        return this.doPut<IPInspectionResponseDTO>('ip/inspectDetail', qryParms);
+    }
+
+    getIPInstructionsTextList(qryParms: IPInstructionsListRequestDTO) {
+        return this.doPut<IPInstructionsListResponseDTO>('IPInspection/instructionslist', qryParms);
+    }
+
+    appendToNonconformance(ncNumber: string, businessUnit: string, loginId: string, ipsn: number, defects: DefectDTO[], 
+        traceableElements: TraceableElementDTO[], operationCode: string, stepOrder: number, stepOrderSub: number) {
+        const params: NonconformanceLinkedCreateRequestDTO = {
+            "ncnumber":          ncNumber,
+            "businessUnit":      businessUnit,
+            "loginId":           loginId,
+            "modLinkSn":         ipsn,
+            "defects":           defects,
+            "traceableElements": traceableElements,
+            "operationCode":     operationCode,
+            "stepOrder":         stepOrder,
+            "stepOrderSub":      stepOrderSub,
+            "isFromSFE":         true
+        };
+        return this.doPut<boolean>('appendToNonconformance', params, true);
+    }
+
+    reverseNonconformance(ncNumber: string, businessUnit: string, loginId: string) {
+        const params: NonconformanceGetRequestDTO = {
+            "ncnumber":     ncNumber,
+            "businessUnit": businessUnit,
+            "loginId":      loginId
+        };
+        return this.doPut<boolean>('reverseNonconformance', params, true);
+    }
+
+    getUserPref(params: UserSettingsRequestDTO) {
+        return this.doPut<UserSettingsResponseDTO>('web/getUserPreferences', params);
+    }
+
+    getSnSetup() {
+        return this.doPut<snSetupResponseDTO>('sf/snSetup');
     }
 
 }

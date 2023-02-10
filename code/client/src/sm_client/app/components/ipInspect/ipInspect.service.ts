@@ -29,6 +29,8 @@ import { AutoFillInspectionProcessCodeRequestDTO } from '../../common/dataservic
 import { ItemMasterHoldRequestDTO } from '../../common/dataservice/dto/itemMasterHoldRequestDTO.model';
 import { FindFormProjectListRequestDTO } from '../../common/dataservice/dto/findFormProjectListRequestDTO.model';
 import { MemoRequestDTO } from '../../common/dataservice/dto/memoRequestDTO.model';
+import { TraceableElementDTO } from '../../common/dataservice/dto/traceableElementDTO.model';
+import { DefectDTO } from '../../common/dataservice/dto/defectDTO.model';
 
 
 @Injectable({
@@ -197,6 +199,17 @@ export class IpInspectService {
 
     getIPPwAdmin() {
         return this.angularDataService.getIPPwAdmin().pipe(map(response => response.body));
+    }
+
+    appendToNonconformance(ncNumber: string, businessUnit: string, loginId: string, ipsn: number, defects: DefectDTO[], 
+        traceableElements: TraceableElementDTO[], operationCode: string, stepOrder: number, stepOrderSub: number) {
+        return this.angularDataService.appendToNonconformance(ncNumber, businessUnit, loginId, ipsn, defects, traceableElements, operationCode, stepOrder, stepOrderSub).pipe(
+            map(response => response.body));
+    }
+
+    reverseNonconformance(ncNumber: string, businessUnit: string, loginId: string) {
+        return this.angularDataService.reverseNonconformance(ncNumber, businessUnit, loginId).pipe(
+            map(response => response.body));
     }
 
     getModifyKeyDataColumns(lang: any) {

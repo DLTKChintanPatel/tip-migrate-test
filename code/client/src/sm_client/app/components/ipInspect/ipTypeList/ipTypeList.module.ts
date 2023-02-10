@@ -22,6 +22,6 @@ import {GridModule} from "../../tipBasicComponents/grid/grid.module";
     ],
     declarations: [IpTypeList]
 })
-class IpTypelistModule { }
+class IpTypeListModule { }
 
-export { IpTypelistModule };
+export { IpTypeListModule };

@@ -7,13 +7,6 @@ import { FormsModule } from "@angular/forms";
 import { GridModule } from "../tipBasicComponents/grid/grid.module";
 import { TipEmailReportModule } from "../tipBasicComponents/tip-email-report/tip-email-report.module";
 import { TipDownloadFileModule } from "../tipBasicComponents/tip-download-file/tip-download-file.module";
-// import { DxHtmlEditorModule } from "devextreme-angular";
-// import { TipAuditTrailModule } from "../tipProcessComponents/tip-audit-trail/tip-audit-trail.module";
-// import { TipSfeClockModule } from "../common/tipSfeClockAngular/tipSfeClock.module";
-// import { TipInfoDrilldownModule } from "../common/tipInfoDrilldown/tipInfoDrilldown.module";
-// import { TipAttachmentBarModule } from "../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
-// import { ReassigneeFindFormModule } from "../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.module";
-// import { SerialAssignFindFormModule } from "../common/findFormAngular/serialAssignFindForm/serialAssignFindForm.module";
 import { ipInspectState } from "./ipInspect.state";
 import { IpInspectComponent } from "./ipInspect.component";
 import { PartNumberFindFormModule } from "../common/findFormAngular/partNumberFindForm/partNumberFindForm.module";
@@ -41,6 +34,8 @@ import { IpInspectInspectModule } from "./ipInspectInspect/ipInspectInspect.modu
 import { TipQaUiModule } from "../tipBasicComponents/tip-qa-ui/tip-qa-ui.module";
 import { TipUiSortableModule } from "../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.module";
 import { TipQaUiLabelModule } from "../tipBasicComponents/tip-qa-ui/tip-qa-ui-label/tip-qa-ui-label.module";
+import { IpInspectResultModule } from "./ipInspectResult/ipInspectResult.module";
+import { TipSfeClockModule } from "../common/tipSfeClockAngular/tipSfeClock.module";
 
 @NgModule({
     imports: [
@@ -80,13 +75,8 @@ import { TipQaUiLabelModule } from "../tipBasicComponents/tip-qa-ui/tip-qa-ui-la
         TipQaUiModule,
         TipUiSortableModule,
         TipQaUiLabelModule,
-        // TipAuditTrailModule,
-        // TipSfeClockModule,
-        // DxHtmlEditorModule,
-        // ReassigneeFindFormModule,
-        // TipInfoDrilldownModule,
-        // TipAttachmentBarModule,
-        // SerialAssignFindFormModule,
+        IpInspectResultModule,
+        TipSfeClockModule
     ],
     declarations: [IpInspectComponent],
 })

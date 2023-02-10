@@ -14,7 +14,7 @@ import {
 } from "../../utils/dateUtils";
 import {cancelAttachmentBars, saveAttachmentBars} from "../attachmentBar/attachmentBar";
 import {openNcWorkflowHoldStatusPrompt} from "../common/ncWorkFlowHoldStatusPrompt/ncWorkflowHoldStatusPrompt.controller";
-import {TipAttachmentSettings} from "../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
+import {TipAttachmentBarComponent, TipAttachmentSettings} from "../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import {IpTypeParamsDomain} from "../ipInspectAdministration/IpTypeParams/IpTypeParams.domain";
 import {
     isNullOrEmpty,
@@ -52,6 +52,9 @@ import {StepOrderFindFormComponent} from "../common/findFormAngular/stepOrderFin
 import {ItemMasterControlFindFormComponent} from "../common/findFormAngular/itemMasterControlForm/itemMasterControlForm.component";
 import {TipSfeClockComponent} from "../common/tipSfeClockAngular/tipSfeClock.component";
 import { BasicDropdownElement } from 'src/sm_client/app/types/tipBasicTypes';
+import { IpCustomDataGetRequestDTO } from "../../common/dataservice/dto/ipCustomDataGetRequestDTO.model";
+import { IpCustomData } from "../../common/dataservice/domain/ipCustomData.model";
+import { AttachmentCopyRequestDTO } from "../../common/dataservice/dto/attachmentCopyRequestDTO.model";
 
 export class IpInspectCommonController extends BaseComponentController {
 
@@ -119,6 +122,9 @@ export class IpInspectCommonController extends BaseComponentController {
     banner: string;
     ipSkipLotRecord: IpSkipLot;
     ipSkipLotRecordActual: IpSkipLot;
+    customDataDivArrayforNC: number[];
+    customElementsDataforNC: IpCustomData[];
+    attachmentGrp: number;
 
     constructor(public name: string, public domain: IpInspectDomain, public ipInspectService: IpInspectService,
         public ipTypeParamsDomain: IpTypeParamsDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService) {
@@ -883,14 +889,12 @@ export class IpInspectCommonController extends BaseComponentController {
     }
 
     getInspectionData () {
-        let promise = null;
         if ( this.domain.ipSelectRow && this.domain.ipSelectRow.ipRecordPk ) {
             let params = {
                 "ipRecordPk": this.domain.ipSelectRow.ipRecordPk,
                 "lockRecord": this.canEditIP()
             };
-            var self = this;
-            promise = this.getIPInspectDTO( params ).then( data => {
+            return this.getIPInspectDTO( params ).then( data => {
                 $log.info( "getInspectionData: ", data );
                 if ( data.message ) {
                     this.setIpInspectMessage( this.getVariMessage( data.message ) );
@@ -910,9 +914,11 @@ export class IpInspectCommonController extends BaseComponentController {
                     //     this.scope.$apply();
                     // });
                 }
+                return Promise.resolve([]);
             } );
+        } else {
+            return Promise.resolve([]);
         }
-        return promise;
     }
 
     checkNcWorkFlowValidation() {
@@ -959,7 +965,12 @@ export class IpInspectCommonController extends BaseComponentController {
                         transitionInfo.preventDefault();
                         doLogout = false;
                         this.warningMessage = this.vari[0].WARN_ON_NAVIGATION;
-                        this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(this.warningMessage), this.enums.MESSAGE_DIALOG_BOX.OK);
+                        this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(this.warningMessage), 
+                        this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+                            if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                                this.changeState();
+                            }
+                        });
                         doLogout = false;
                         break;
                     }
@@ -993,6 +1004,15 @@ export class IpInspectCommonController extends BaseComponentController {
                 break;
         }
         return doLogout;
+    }
+
+    changeState () {
+        this.domain.setFlagChange( false );
+        if ( this.goingToStateWithoutSaving ) {
+            cancelAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+                this.tipSharedService.uiRouter.stateService.go( this.goingToStateWithoutSaving, {} );
+            });
+        }
     }
 
     saveCustomElementsData (ipsn) {
@@ -3526,5 +3546,307 @@ export class IpInspectCommonController extends BaseComponentController {
         }
     }
 
+    updateNC ( defects, traceableElements, nonconformanceListDto, ncStatus, ncNumber, businessUnit, loginId, ipsn, inspectionData, selectedNcType ) {
+        if ( ncStatus == "NEW" ) {
+            //if we are updating a status NEW NC, there is no need to reverse, just add the new defects and serials and open the NC Create screen
+            this.ipInspectService.appendToNonconformance( ncNumber, businessUnit, loginId, ipsn, defects, traceableElements, inspectionData.ipRec.operationCode, inspectionData.ipRec.stepOrder, inspectionData.ipRec.stepOrderSub ).subscribe( response =>{
+                if ( response ) {
+                    this.getNcRecordInfoAndNavigate( ncNumber, businessUnit, loginId, nonconformanceListDto.ncsn );
+                    // this.navigateToCreate(null, nonconformanceListDto, null, inspectionData, selectedNcType);
+                }
+            } );
+        } else {
+            //if we are updating a non-NEW NC, we need to reverse the NC to status NEW, then add the new defects and serial, then opent the NC Create screen
+            this.ipInspectService.reverseNonconformance( ncNumber, businessUnit, loginId ).subscribe( response =>{
+                if ( response ) {
+                    this.ipInspectService.appendToNonconformance( ncNumber, businessUnit, loginId, ipsn, defects, traceableElements, inspectionData.ipRec.operationCode, inspectionData.ipRec.stepOrder, inspectionData.ipRec.stepOrderSub ).subscribe( response2 =>{
+                        this.getNcRecordInfoAndNavigate( ncNumber, businessUnit, loginId, nonconformanceListDto.ncsn );
+                        // this.navigateToCreate(null, nonconformanceListDto, null, inspectionData, selectedNcType);
+                    } );
+                }
+            } );
+        }
+    }
 
+    getNcRecordInfoAndNavigate ( ncNumber, businessUnit, loginId, ncsn ) {
+        let reqParams = {
+            "ncnumber":       ncNumber,
+            "loginId":        loginId,
+            "businessUnit":   businessUnit,
+            "ncsn":           ncsn ? ncsn : 0,
+            "siteCode":       null,
+            "supplierNumber": null,
+            "securityGroups": this.userData.securityGroups
+        };
+        this.ipInspectService.getNcRecord( reqParams )
+            .subscribe( data => {
+                if ( data.message ) {
+                    this.setIpInspectMessage( data.message );
+                    this.tipSharedService.messageDialogBoxService.show(this.domain.ipInspectMessage, this.enums.MESSAGE_DIALOG_BOX.OK)
+                    .then(()=> {
+                        this.warningClickOk();
+                    });
+                } else {
+                    this.navigateToCreate( data );
+                }
+            } );
+    }
+
+    navigateToCreate ( ncData ) {
+        let params = {
+            "ncData": ncData ,
+            "stateToReturn": null
+        };
+        if (this.tipSharedService.stateInfoService.stateInfo.currentState.includes("shopfloorexecution")) {
+            this.uiRouter.stateService.go( 'app.shopfloorexecution.sfenonconformance.sfencdiscrepancy', params );
+            // this.tipSharedService.rootScope.$broadCast('UPDATE_STEP_NC_STATUS');
+            this.domain.dispatchEvent('UPDATE_STEP_NC_STATUS');
+        } else {
+            params.stateToReturn = this.tipSharedService.stateInfoService.stateInfo.currentState;
+            this.uiRouter.stateService.go('app.nonconformance.ncdiscrepancy', params);
+        }
+    }
+
+    createNewNCFromIP ( ncNumber, inspectionData, nonconformanceListDto, selectedNcType, acceptedAllWarnings? ) {
+        this.loadCustomElementsforNC().then(() => {
+            this.loadCustomElementsDataforNC().then(() => {
+                this.saveCustomElementsAttachment().then(() => {
+                    this.domain.newNcFromIP = [ ncNumber, inspectionData, nonconformanceListDto, selectedNcType ];
+                    let ncQtyNc = 0;
+                    let ncLotQty = 0;
+                    let ncInspQty = 0;
+                    if ( inspectionData.ipRec.isSerialized == "T" ) {
+                        for ( let i = 0; i < nonconformanceListDto.defects.length ;i++ ) {
+                            ncQtyNc = ncQtyNc + nonconformanceListDto.defects[i].failQty;
+                        }
+                        ncInspQty = ncQtyNc;
+                    } else if (nonconformanceListDto.traceableElements && nonconformanceListDto.traceableElements.length > 0) {
+                        for (let element of nonconformanceListDto.traceableElements) {
+                            ncQtyNc = ncQtyNc + element.quantity;
+                        }
+                        ncInspQty = ncQtyNc;
+                    } else {
+                        ncQtyNc = nonconformanceListDto.ncQty;
+                        ncInspQty = nonconformanceListDto.inspectionQty;
+                    }
+                    ncLotQty = nonconformanceListDto.lotQty;
+                    let ncRecordParams = {
+                        "loginId":                 this.userData.loginId,
+                        "isLotControlled":         nonconformanceListDto.lotControlled,
+                        "isNcCreating":            true,
+                        "isNcUpdating":            false,
+                        "userAcceptedAllWarnings": (acceptedAllWarnings ? true : false),
+                        "isSerialized":            nonconformanceListDto.isSerialized,
+                        "businessUnit":            inspectionData.ipRec.businessUnit,
+                        "ncsn":                    0,
+                        "nonconformance":          {
+                            "ncType":               selectedNcType.typeCode,
+                            "typeRev":              selectedNcType.typeRev,
+                            "ncStatus":             'NEW',
+                            "businessUnit":         inspectionData.ipRec.businessUnit,
+                            "ncNcnumber":           '', //This is valid only if NC is created from NC
+                            "ncRecNum":             '',
+                            "ncPn":                 inspectionData.ipRec.partNumber ? inspectionData.ipRec.partNumber : '',
+                            "ncPnRev":              inspectionData.ipRec.partRevision ? inspectionData.ipRec.partRevision : '',
+                            "partDescription":      inspectionData.ipRec.partDesc ? inspectionData.ipRec.partDesc : '',
+                            "ncSupplier":           inspectionData.ipRec.supplier ? inspectionData.ipRec.supplier : '',
+                            "siteCode":             '',
+                            "workOrder":            inspectionData.ipRec.workOrder ? inspectionData.ipRec.workOrder : '',
+                            "ncCommodity":          inspectionData.ipRec.commRefNum ? inspectionData.ipRec.commRefNum  : '',
+                            "ncContract":           inspectionData.ipRec.contract ? inspectionData.ipRec.contract : '',
+                            "ncModelNumber":        '',
+                            "ncProject":            inspectionData.ipRec.project ? inspectionData.ipRec.project : '',
+                            "ncPo":                 '',
+                            "ncQtyNc":              ncQtyNc,
+                            "ncLotQty":             ncLotQty,
+                            "ncQtyInsp":            ncInspQty,
+                            "ncLn":                 0, //PO Line Number
+                            "releaseNum":           0,
+                            "mslLevel":             '',
+                            "ncPartCriticality":    inspectionData.ipRec.partCriticalityCode ? inspectionData.ipRec.partCriticalityCode : '',
+                            "ncPriority":           '',
+                            "modLinkFrom":          "IP",
+                            "modLinkSn":            inspectionData.ipRec.ipsn,
+                            "ncWhoResp":            this.userData.loginId,
+                            "ncLocation":           inspectionData.ipRec.location ? inspectionData.ipRec.location : '',
+                            "ncFactoryCode":        inspectionData.ipRec.factoryCode ? inspectionData.ipRec.factoryCode : '',
+                            "fracasIdentifier":     inspectionData.ipRec.fracasIdentifier ? inspectionData.ipRec.fracasIdentifier : '',
+                            "ncProgramcode":        nonconformanceListDto.programCode ? nonconformanceListDto.programCode : '',
+                            "ncSummary":            '',
+                            "ncBuyer":              '',
+                            "ncSupPn":              inspectionData.ipRec.supplierPartNumber ? inspectionData.ipRec.supplierPartNumber : '',
+                            "mfgPartNumber":        inspectionData.ipRec.mfgPartNumber ? inspectionData.ipRec.mfgPartNumber : '',
+                            "ncDrawNum":            inspectionData.ipRec.drawingNumber ? inspectionData.ipRec.drawingNumber : '',
+                            "ncDrawRev":            inspectionData.ipRec.drawingRev ? inspectionData.ipRec.drawingRev : '',
+                            "workCenter":           inspectionData.ipRec.workCenter ? inspectionData.ipRec.workCenter : '',
+                            "planner":              inspectionData.ipRec.partPlanner ? inspectionData.ipRec.partPlanner : '',
+                            "lotNumber":            '',
+                            "productGroup":         inspectionData.ipRec.productGroup ? inspectionData.ipRec.productGroup : '',
+                            "productSubgroup":      inspectionData.ipRec.productSubgroup ? inspectionData.ipRec.productSubgroup : '',
+                            "customerNumber":       inspectionData.ipRec.customerNumber ? inspectionData.ipRec.customerNumber : '',
+                            "salesOrderNumber":     inspectionData.ipRec.salesOrderNumber ? inspectionData.ipRec.salesOrderNumber : '',
+                            "salesOrderLineNumber": inspectionData.ipRec.salesOrderLineNumber ? inspectionData.ipRec.salesOrderLineNumber : '',
+                            "workSupervisor":       inspectionData.ipRec.workSupervisor ? inspectionData.ipRec.workSupervisor : '',
+                            "operationCode":        inspectionData.ipRec.operationCode ? inspectionData.ipRec.operationCode : '',
+                            "stepOrder":            inspectionData.ipRec.stepOrder,
+                            "stepOrderSub":         inspectionData.ipRec.stepOrderSub,
+                            "ncToolNum":            '',
+                            "gtCommRefNum":         '',
+                            "ncToolDesc":           ''
+                        },
+                        "serialMaster":                               nonconformanceListDto.traceableElements,
+                        "customElementsData":                         [],
+                        "fromModuleName":                             "IP",
+                        "hasFlowOverData":                            true,
+                        "defects":                                    nonconformanceListDto.defects,
+                        "isFromSFE":                                  true,
+                        "isIPReinspect":                              (inspectionData.ipRec.reinspect == "T" ? true : false),
+                        "preventPopulatingFactoryCodeFromPartNumber": true,
+                    };
+                    if (this.customElementsDataforNC && this.customElementsDataforNC.length > 0) {
+                        ncRecordParams.customElementsData = this.customElementsDataforNC;
+                    }
+
+                    let ncDataInfo = {
+                        "ncRecordParams":              ncRecordParams,
+                        "parentLines":                 "",
+                        "selectedLetters":             "",
+                        "letterFieldName":             "",
+                        "selectLinesNotSerialNumbers": false,
+                        "selectedFailedCriteria":      "",
+                        "parentRecord":                "",
+                        "transactionList":             nonconformanceListDto.transactionList
+                    };
+                    if (this.tipSharedService.stateInfoService.stateInfo.currentState.includes("shopfloorexecution")) {
+                        setTimeout(() => {
+                            this.uiRouter.stateService.go('app.shopfloorexecution.sfenonconformance.sfencidentification', { "ncType": selectedNcType, "stateToReturn": this.tipSharedService.stateInfoService.stateInfo.currentState, "fromModule": "IP", "ncDataInfo": ncDataInfo, "isCreateFromOtherMod": true  });
+                        }, 0);
+                    } else {
+                        setTimeout(() => {
+                            this.uiRouter.stateService.go('app.nonconformance.ncidentification', { "ncType": selectedNcType, "stateToReturn": this.tipSharedService.stateInfoService.stateInfo.currentState, "fromModule": "IP", "ncDataInfo": ncDataInfo, "isCreateFromOtherMod": true  });
+                        }, 0);
+                    }
+                });
+            });
+        });
+    }
+
+    loadCustomElementsforNC () {
+        let params: CustomElementGetRequestDTO = {
+            "moduleFk":     this.myType.ipTypeKey,
+            "moduleRev":    this.myType.typeRev,
+            "moduleSn":     this.domain.inspectDetails.ipRec ? this.domain.inspectDetails.ipRec.ipsn : 0,
+            "businessUnit": this.myType ? this.myType.businessUnit : "",
+            "moduleName":   "IP",
+            "screenName":   "ipInspectIdent"
+        };
+        // this.customDataCaptureView = [];
+        if (params.moduleFk && params.moduleFk != 0 && params.moduleRev && params.moduleRev != 0) {
+            return firstValueFrom(this.ipInspectService.getAllCustomElements(params)).then(data => {
+                let message = data.message;
+                if (!message) {
+                    this.customDataDivArrayforNC = [];
+                    if (data.elements && data.elements.length > 0) {
+                        for (let i = 0; i < data.elements.length; i++) {
+                            if (data.elements[i].canFlowOver == "T") {
+                                this.customDataDivArrayforNC.push(data.elements[i].elementId);
+                            }
+                        }
+                    }
+                }
+            });
+        } else {
+            return Promise.resolve([]);
+        }
+    }
+
+    loadCustomElementsDataforNC() {
+        // this.ipInspectIdent = {};
+        //No need to call if there are no custom elements in screen
+        this.domain.inspectDetails && this.domain.inspectDetails.ipRec && this.domain.inspectDetails.ipRec.ipsn;
+        if (this.domain.inspectDetails && this.domain.inspectDetails.ipRec && this.domain.inspectDetails.ipRec.ipsn
+            && this.customDataDivArrayforNC && this.customDataDivArrayforNC.length > 0) {
+            let params: IpCustomDataGetRequestDTO = {
+                "elementId":    this.customDataDivArrayforNC,
+                "ipsn":         this.domain.inspectDetails.ipRec.ipsn,
+                // "screenName":   "ipInspectIdent",
+                "businessUnit": this.domain.inspectDetails.ipRec.businessUnit
+            };
+            return firstValueFrom(this.ipInspectService.getSavedCustomElementDataForIp(params)).then(data => {
+                let message = data.message;
+                if (message) {
+                    this.warningMessage = this.getVariMessage(message);
+                    this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    if (data.customElementsData) {
+                        this.customElementsDataforNC = data.customElementsData;
+                    }
+                }
+            });
+        } else {
+            return Promise.resolve([]);
+        }
+    }
+
+    saveCustomElementsAttachment() {
+        if (this.customElementsDataforNC && this.customElementsDataforNC.length > 0) {
+            let processPromiseList = [];
+            for (let index = 0; index < this.customElementsDataforNC.length; index++) {
+                this.attachmentGrp = 0;
+                if (this.customElementsDataforNC[index].attachmentGrp > 0) {
+                    let promise = this.copyAttachmentGrpFrmCustomData(this.customElementsDataforNC[index], "IP").then(()=>{
+                        this.customElementsDataforNC[index].attachmentGrp = this.attachmentGrp;
+                    });
+                    processPromiseList.push(promise);
+                }
+            }
+
+            Promise.all(processPromiseList).then(()=>{
+                return;
+            });
+        } else {
+            return Promise.resolve([]);
+        }
+    }
+
+    copyAttachmentGrpFrmCustomData (element, moduleType) {
+        let customDataFromAttachSettings  = {
+            "moduleType":    "G",
+            "businessUnit":  "",
+            "attachmentGrp": 0
+        };
+        let customDataToAttachSettings = {
+            "moduleType":    "NC",
+            "businessUnit":  this.userData.businessUnit,
+            "attachmentGrp": 0
+        };
+
+        customDataFromAttachSettings.businessUnit = element.businessUnit;
+        customDataFromAttachSettings.moduleType = moduleType || "NC";
+        customDataFromAttachSettings.attachmentGrp = element.attachmentGrp || 0;
+
+        let responsePromise = Promise.resolve();
+        if ( customDataFromAttachSettings.attachmentGrp != 0 ) {
+            let copyAttachmentsDTO: AttachmentCopyRequestDTO = {
+                "copyFromAttachmentDTO": {},
+                "copyToAttachmentDTO":   {}
+            };
+
+            copyAttachmentsDTO.copyFromAttachmentDTO.moduleType = customDataFromAttachSettings.moduleType;
+            copyAttachmentsDTO.copyFromAttachmentDTO.rStatus = "A";
+            copyAttachmentsDTO.copyFromAttachmentDTO.businessUnit = customDataFromAttachSettings.businessUnit;
+            copyAttachmentsDTO.copyFromAttachmentDTO.attachmentGrp = customDataFromAttachSettings.attachmentGrp;
+
+            copyAttachmentsDTO.copyToAttachmentDTO.moduleType = customDataToAttachSettings.moduleType;
+            copyAttachmentsDTO.copyToAttachmentDTO.rStatus = "A";
+            copyAttachmentsDTO.copyToAttachmentDTO.businessUnit = customDataToAttachSettings.businessUnit;
+            copyAttachmentsDTO.copyToAttachmentDTO.attachmentGrp = customDataToAttachSettings.attachmentGrp;
+
+            responsePromise = firstValueFrom(this.ipInspectService.copyAttachments( copyAttachmentsDTO ))
+                .then( data => {
+                    this.attachmentGrp = data;
+                } );
+        }
+        return responsePromise;
+    }
 }

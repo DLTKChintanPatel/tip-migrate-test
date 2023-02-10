@@ -22,13 +22,19 @@ import {IPInspectionTraceHistRequestDTO} from "../../../common/dataservice/dto/i
 import {SpcSessionUpdateRequestDTO} from "../../../common/dataservice/dto/spcSessionUpdateRequestDTO.model";
 import {TcCreateRequestDTO} from "../../../common/dataservice/dto/tcCreateRequestDTO.model";
 import { SpcSetupListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/spcSetupListRequestDTO.model';
+import { TipGridColumn } from '../../tipBasicComponents/grid/grid.types';
+import { IPInstructionsListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/iPInstructionsListRequestDTO.model';
+import { pwAdminRequestDTO } from 'src/sm_client/app/common/dataservice/dto/pwAdminRequestDTO.model';
+import { UserSettingsRequestDTO } from 'src/sm_client/app/common/dataservice/dto/userSettingsRequestDTO.model';
+import { WorkOrderRequestDTO } from 'src/sm_client/app/common/dataservice/dto/workOrderRequestDTO.model';
+import { LoginIdQueryRequestDTO } from 'src/sm_client/app/common/dataservice/dto/loginIdQueryRequestDTO.model';
 @Injectable({
     providedIn: 'root',
 })
 export class ipInspectResultService {
     constructor ( public angularDataService: AngularDataService) {}
 
-    getIpMemoText ( request: MemoRequestDTO ) {
+    getMemoText ( request: MemoRequestDTO ) {
         //return this.dataService.getMemoText( request ).then( result => result.data );
         return this.angularDataService.getMemoText(request).pipe(
             map(response => response.body)
@@ -158,7 +164,7 @@ export class ipInspectResultService {
         );
     }
 
-    getDispositionListColumns ( lang, self, $scope, $compile ) {
+    getDispositionListColumns ( lang, self) {
         //toad call for this page calls these tables, not sure which are needed:
         //IP_TYPE
         //G_ITEM_MASTER
@@ -168,7 +174,7 @@ export class ipInspectResultService {
         //SN_UPPER_LEVEL
         //work order MWI070617_001 has 5 dispositions to use
         //if work order is locked and nobody is using. delete the lock from G_LOCK_FILE
-        return [
+        let columns: TipGridColumn[] = [
             {
                 "alignment":          "center",
                 "dataField":          'configCreated', //
@@ -179,7 +185,7 @@ export class ipInspectResultService {
                     return cellvalue;
                 },
                 "setCellValue": function ( rowData, value ) {
-                    var newValue = ( value == true ? 'T' : 'F' ) ;
+                    let newValue = ( value == true ? 'T' : 'F' ) ;
                     this.defaultSetCellValue( rowData, newValue );
                 }
             },
@@ -232,12 +238,13 @@ export class ipInspectResultService {
                 "alignment":    "center",
                 "dataField":    'whoResp',
                 "caption":      lang.REVISED_BY,
-                "cellTemplate": ( container, options ) => {
-                    if ( options.data.whoResp ) {
-                        container.append( `${options.data.whoResp} ` );
-                        container.append( $compile( `<i class="glyphicon glyphicon-info-sign show-pointer" ng-click="vm.drilldownRevisedBy(${options.rowIndex})"></i>` )( $scope ) );
-                    }
-                },
+                // TODO: Nasif - use ng-template
+                // "cellTemplate": ( container, options ) => {
+                //     if ( options.data.whoResp ) {
+                //         container.append( `${options.data.whoResp} ` );
+                //         container.append( $compile( `<i class="glyphicon glyphicon-info-sign show-pointer" ng-click="vm.drilldownRevisedBy(${options.rowIndex})"></i>` )( $scope ) );
+                //     }
+                // },
                 "allowEditing": false
             },
             {
@@ -273,10 +280,12 @@ export class ipInspectResultService {
                 "allowEditing": false
             }
         ];
+
+        return columns;
     }
 
     getIpResultLinkedNcGridColumns(lang) {
-        let columns = [
+        let columns: TipGridColumn[] = [
             {
                 "alignment": 'center',
                 "dataField": 'ncnumber',
@@ -296,8 +305,8 @@ export class ipInspectResultService {
         return columns;
     }
 
-    getNcTypeListGridColumns ( lang, $scope, $compile ) {
-        let columns = [
+    getNcTypeListGridColumns ( lang) {
+        let columns: TipGridColumn[] = [
             {
                 "alignment": 'center',
                 "dataField": 'typeCode',
@@ -317,8 +326,8 @@ export class ipInspectResultService {
         return columns;
     }
 
-    getCreateNcPromptGridColumns ( lang, $scope, $compile ) {
-        return [
+    getCreateNcPromptGridColumns ( lang) {
+        let columns: TipGridColumn[] = [
             {
                 "alignment":    "center",
                 "allowEditing": false,
@@ -341,10 +350,12 @@ export class ipInspectResultService {
                 "dataField":    'ncStatus'
             }
         ];
+
+        return columns;
     }
 
-    getSelectCriteriaGridColumns ( lang, isTraceble, $scope, $compile ) {
-        return [
+    getSelectCriteriaGridColumns ( lang, isTraceble) {
+        let columns: TipGridColumn[] = [
             {
                 "caption":   lang.SERIAL_NUMBER,
                 "alignment": "center",
@@ -372,10 +383,11 @@ export class ipInspectResultService {
                 "dataField": 'defectCode'
             }
         ];
+        return columns;
     }
 
-    getBomPartRevListColumns ( lang, $scope, $compile ) {
-        return [
+    getBomPartRevListColumns ( lang ) {
+        let columns: TipGridColumn[] = [
             {
                 "alignment": "center",
                 "dataField": 'ulPartNumber',
@@ -393,6 +405,7 @@ export class ipInspectResultService {
             }
 
         ];
+        return columns;
     }
 
     createTc ( params: TcCreateRequestDTO ) {
@@ -403,7 +416,7 @@ export class ipInspectResultService {
     }
 
     getTraceHistoryGridColumns(lang) {
-        let columns = [
+        let columns: TipGridColumn[] = [
             {
                 "alignment": 'center',
                 "dataField": 'revision',
@@ -629,6 +642,46 @@ export class ipInspectResultService {
     checkSerialsForNcHoldStatus ( params: NcWorkflowHoldStatusRequestDTO ) {
         //return this.dataService.checkSerialsForNcHoldStatus( request ).then( result => result.data );
         return this.angularDataService.checkSerialsForNcHoldStatus(params).pipe(
+            map(response => response.body)
+        );
+    }
+
+    getSfeClockState() {
+        return this.angularDataService.getSfeClockState();
+    }
+
+    getIPInstructionsTextList( params: IPInstructionsListRequestDTO ) {
+        return this.angularDataService.getIPInstructionsTextList(params).pipe(
+            map(response => response.body)
+        );
+    }
+
+    getSnPwAdmin(params: pwAdminRequestDTO) {
+        return this.angularDataService.getSnPwAdmin(params).pipe(
+            map(response => response.body)
+        );
+    }
+
+    getUserPref(params: UserSettingsRequestDTO) {
+        return this.angularDataService.getUserPref(params).pipe(
+            map(response => response.body)
+        );
+    }
+    
+    getWorkOrder(params: WorkOrderRequestDTO) {
+        return this.angularDataService.getWorkOrder(params).pipe(
+            map(response => response.body)
+        );
+    }
+
+    getSnSetup() {
+        return this.angularDataService.getSnSetup().pipe(
+            map(response => response.body)
+        );
+    }
+    
+    getLoginIdQueryResult(params: LoginIdQueryRequestDTO) {
+        return this.angularDataService.getLoginIdQueryResult(params).pipe(
             map(response => response.body)
         );
     }

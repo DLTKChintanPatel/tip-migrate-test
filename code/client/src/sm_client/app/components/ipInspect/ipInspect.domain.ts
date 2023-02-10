@@ -51,11 +51,13 @@ import { GridComponent } from '../tipBasicComponents/grid/grid.component';
 import lodash from 'lodash';
 import { TipGridDataSource } from '../tipBasicComponents/grid/gridDataSource.util';
 import { BasicDropdownElement } from 'src/sm_client/app/types/tipBasicTypes';
+import { IpCritRequiredTools } from '../../common/dataservice/domain/ipCritRequiredTools.model';
 
 export type IpDomainEvents = "NC_RECORD_CHANGED" | "NC_RECORD_SAVE" | "CANCEL_DATA_ACTION_HISTORY" | "NC_RECORD_PROCESS" | "NC_MODIFY_KEY_DATA_UPDATED"
     | "CUSTOM_DATE_TIME_MODIFIED" | "UPDATE_STEP_NC_STATUS" | "RECORD_CHANGED_CHILD" | "RECORD_CHANGED" | "IP_RECORD_CHANGED" | "IP_RECORD_SAVE"
     | "IP_RECORD_CANCEL" | "IP_FOCUS" | "SAVE_CONFIGURATION" | "CUSTOM_DATE_TIME_MODIFIED" | "UI_CONFIG_LANGUAGE_CHANGED" | "UPDATE_LANG"
-    | "OPEN_IP_NC_HIST" | "IP_INSP_CREATED_UPDATE_OP_STATUS" | "UPDATE_STEP_NC_STATUS" | "SFE_SPLITTER_LOAD" | "TRACEABILITY_CLICK" | "PREP_QUERYBUILDER";
+    | "OPEN_IP_NC_HIST" | "IP_INSP_CREATED_UPDATE_OP_STATUS" | "UPDATE_STEP_NC_STATUS" | "SFE_SPLITTER_LOAD" | "TRACEABILITY_CLICK" | "PREP_QUERYBUILDER"
+    | "TAKE_CONFIRMATION_TO_CLOSE_WORK_ORDER" | "REFRESH_CURRENT_DATA";
 
 export type CreateTcModalRecord = {
     updateOption?: string;
@@ -66,14 +68,21 @@ export type CreateTcModalRecord = {
 export interface IPInspectRecordExtended extends IPInspectRecord {
     priority?: string,
     enums?: BasicDropdownElement[],
-    enumTypes?: BasicDropdownElement[]
+    enumTypes?: BasicDropdownElement[],
+    remarksUpdated?: boolean,
+    loginId?: string,
 }
 
-export type IpInspectRecordExtendExcludeKeys = 'ipRec';
+export interface IpCritRequiredToolsExtended extends IpCritRequiredTools {
+    req_satisfied?: boolean;
+}
+
+export type IpInspectRecordExtendExcludeKeys = 'ipRec'| 'critRequiredTools';
 export interface IPInspectionResponseDTOExtended extends Omit<IPInspectionResponseDTO, IpInspectRecordExtendExcludeKeys> {
     ipRec?: IPInspectRecordExtended,
     isFromUpdateTcModal?: boolean,
-    isFromIpMaintainance?: boolean
+    isFromIpMaintainance?: boolean,
+    critRequiredTools?: IpCritRequiredToolsExtended[],
 }
 @Injectable({
     providedIn: "root"
@@ -242,6 +251,7 @@ export class IpInspectDomain extends EventQueueService<IpDomainEvents, any> impl
             "ncSupplier":        'SUPPLIER',
             "siteCode":          'SITE_CODE'
         };
+        this.inspectDetails = { "ipRec": {} };
     }
 
     onBusinessUnitUpdated(userData: any): void {
