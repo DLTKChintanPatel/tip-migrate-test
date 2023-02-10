@@ -5,6 +5,7 @@ import { UIRouter } from '@uirouter/angular';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { TipHelpModalService } from 'src/sm_client/app/components/common/modalHelpDocAngular/tipHelpModal.service';
 import { StateInfoService } from '../common/stateInfoService/stateInfoService.service';
+import { MessageDialogBoxAngularService } from '../components/messageDialogBoxAngular/messageDialogBoxAngular.service';
 
 @Injectable({
   providedIn: 'root'
@@ -22,10 +23,12 @@ export class TipSharedService {
    * @param angularDataService Angular DataService for communicating with the server
    * @param tipHelpModalService Service to display help modal
    * @param stateInfoService Service that holds state transition information
+   * @param messageDialogBoxAngularService Previous AngularJS MessageDialogBoxService is now migrated to Angular 13 named messageDialogBoxAngularService
    */
     constructor(public dataService: DataService, @Inject('$rootScope') public rootScope: any, 
       public messageDialogBoxService: MessageDialogBoxService, public  uiRouter : UIRouter, 
       public angularDataService: AngularDataService, public tipHelpModalService: TipHelpModalService,
-      public stateInfoService: StateInfoService) {
+      public stateInfoService: StateInfoService,
+      public messageDialogBoxAngularService: MessageDialogBoxAngularService) {
     }
 }

@@ -1,26 +1,27 @@
+<!-- --ignore-html-conversion -->
 <div class=" white-bk" style="padding:20px">
     <fieldset class="scheduler-border">
-        <legend class="scheduler-border">{{vm.vari[0].SKIP_LOT}}</legend>
+        <legend class="scheduler-border">{{vari[0].SKIP_LOT}}</legend>
         <div class="row">
             <div class="col-md-12">
                 <div class="row" style="">
                     <div class="col-md-12">
                         <div>
                             <label>
-                                <input type="checkbox" ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()"
-                                    ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.skipactive"
-                                    ng-focus="vm.helpModalListener(vm.vari[0].ACTIVATE_SKIPLOT_CONTROL, 'Activate_Skip_Lot_Control', 'e0bebe6dd6fafe8b71ee4dc4143ccdfae29acf39d980379a3f2ee549d4badc57:0')" />
-                                {{vm.vari[0].ACTIVATE_SKIPLOT_CONTROL}}</label>
+                                <input type="checkbox" [disabled]="isFieldDisabled()" [readonly]="isFieldReadOnly()"
+                                    tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="valueChanged()" [(ngModel)]="domain.currentSelectedRevision.skipactive"
+                                    (focus)="helpModalListener(vari[0].ACTIVATE_SKIPLOT_CONTROL, 'Activate_Skip_Lot_Control', 'e0bebe6dd6fafe8b71ee4dc4143ccdfae29acf39d980379a3f2ee549d4badc57:0')" />
+                                {{vari[0].ACTIVATE_SKIPLOT_CONTROL}}</label>
                         </div>
                     </div>
                 </div>
 
                 <fieldset class="scheduler-border">
-                    <legend class="scheduler-border">{{vm.vari[0].LOT_RESULTS}}</legend>
+                    <legend class="scheduler-border">{{vari[0].LOT_RESULTS}}</legend>
                     <div class="row" style="">
                         <div class="col-md-12">
                             <div>
-                                <label ng-focus="vm.helpModalListener(vm.vari[0].RESET_SKIPLOT_STATUS_VALUES_LOTS_SKIPPED_AND_QUALIFICATION_LOTS_BASED_ON, 'Reset_Skip_Lot_Status_values', 'e0bebe6dd6fafe8b71ee4dc4143ccdfae29acf39d980379a3f2ee549d4badc57:1')" >{{vm.vari[0].RESET_SKIPLOT_STATUS_VALUES_LOTS_SKIPPED_AND_QUALIFICATION_LOTS_BASED_ON}}</label>
+                                <label (focus)="helpModalListener(vari[0].RESET_SKIPLOT_STATUS_VALUES_LOTS_SKIPPED_AND_QUALIFICATION_LOTS_BASED_ON, 'Reset_Skip_Lot_Status_values', 'e0bebe6dd6fafe8b71ee4dc4143ccdfae29acf39d980379a3f2ee549d4badc57:1')" >{{vari[0].RESET_SKIPLOT_STATUS_VALUES_LOTS_SKIPPED_AND_QUALIFICATION_LOTS_BASED_ON}}</label>
                             </div>
                         </div>
                     </div>
@@ -28,10 +29,10 @@
                         <div class="col-md-12">
                             <div>
                                 <label>
-                                    <input type="checkbox" ng-disabled="vm.isFieldDisabled() || vm.domain.currentSelectedRevision.skipactive == 'F'" ng-readonly="vm.isFieldReadOnly()"
-                                        ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.skipLotReject"
-                                        ng-focus="vm.helpModalListener(vm.vari[0].RTV_DISPOSITION_QUANTITY, 'RTV_Disposition_Qty', 'e0bebe6dd6fafe8b71ee4dc4143ccdfae29acf39d980379a3f2ee549d4badc57:2')" />
-                                    {{vm.vari[0].RTV_DISPOSITION_QUANTITY}}</label>
+                                    <input type="checkbox" [disabled]="isFieldDisabled() || domain.currentSelectedRevision.skipactive == 'F'" [readonly]="isFieldReadOnly()"
+                                        tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="valueChanged()" [(ngModel)]="domain.currentSelectedRevision.skipLotReject"
+                                        (focus)="helpModalListener(vari[0].RTV_DISPOSITION_QUANTITY, 'RTV_Disposition_Qty', 'e0bebe6dd6fafe8b71ee4dc4143ccdfae29acf39d980379a3f2ee549d4badc57:2')" />
+                                    {{vari[0].RTV_DISPOSITION_QUANTITY}}</label>
                             </div>
                         </div>
                     </div>
@@ -39,10 +40,10 @@
                         <div class="col-md-12">
                             <div>
                                 <label>
-                                    <input type="checkbox" ng-disabled="vm.isFieldDisabled() || vm.domain.currentSelectedRevision.skipactive == 'F'" ng-readonly="vm.isFieldReadOnly()"
-                                        ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.skipLotScrap"
-                                        ng-focus="vm.helpModalListener(vm.vari[0].SCRAP_DISPOSITION_QUANTITY, 'Scrap_Disposition_Qty', 'e0bebe6dd6fafe8b71ee4dc4143ccdfae29acf39d980379a3f2ee549d4badc57:3')" />
-                                    {{vm.vari[0].SCRAP_DISPOSITION_QUANTITY}}</label>
+                                    <input type="checkbox" [disabled]="isFieldDisabled() || domain.currentSelectedRevision.skipactive == 'F'" [readonly]="isFieldReadOnly()"
+                                        tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="valueChanged()" [(ngModel)]="domain.currentSelectedRevision.skipLotScrap"
+                                        (focus)="helpModalListener(vari[0].SCRAP_DISPOSITION_QUANTITY, 'Scrap_Disposition_Qty', 'e0bebe6dd6fafe8b71ee4dc4143ccdfae29acf39d980379a3f2ee549d4badc57:3')" />
+                                    {{vari[0].SCRAP_DISPOSITION_QUANTITY}}</label>
                             </div>
                         </div>
                     </div>
@@ -53,57 +54,64 @@
                     <div class="col-md-12">
                         <div>
                             <label>
-                                <input type="checkbox" ng-disabled="vm.isFieldDisabled() || vm.domain.currentSelectedRevision.skipactive == 'F'" ng-readonly="vm.isFieldReadOnly()"
-                                    ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.skipLotMrb"
-                                    ng-focus="vm.helpModalListener(vm.vari[0].RESET_SKIPLOT_STATUS_VALUES_LOTS_SKIPPED_AND_QUALIFICATION_LOTS_BASED_ON_CAUSE_CODE_SETTING, 'Reset_Skip_Lot_Status_values', 'e0bebe6dd6fafe8b71ee4dc4143ccdfae29acf39d980379a3f2ee549d4badc57:4')" />
-                                {{vm.vari[0].RESET_SKIPLOT_STATUS_VALUES_LOTS_SKIPPED_AND_QUALIFICATION_LOTS_BASED_ON_CAUSE_CODE_SETTING}}</label>
+                                <input type="checkbox" [disabled]="isFieldDisabled() || domain.currentSelectedRevision.skipactive == 'F'" [readonly]="isFieldReadOnly()"
+                                    tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="valueChanged()" [(ngModel)]="domain.currentSelectedRevision.skipLotMrb"
+                                    (focus)="helpModalListener(vari[0].RESET_SKIPLOT_STATUS_VALUES_LOTS_SKIPPED_AND_QUALIFICATION_LOTS_BASED_ON_CAUSE_CODE_SETTING, 'Reset_Skip_Lot_Status_values', 'e0bebe6dd6fafe8b71ee4dc4143ccdfae29acf39d980379a3f2ee549d4badc57:4')" />
+                                {{vari[0].RESET_SKIPLOT_STATUS_VALUES_LOTS_SKIPPED_AND_QUALIFICATION_LOTS_BASED_ON_CAUSE_CODE_SETTING}}</label>
                         </div>
                     </div>
                 </div>
                 <div class="row" style="">
                     <div class="col-md-12">
-                        <label>{{vm.vari[0].DATE_LAST_CRON_RUN}}</label>
-                        <input type="date" ng-disabled="vm.isFieldDisabled() || vm.domain.currentSelectedRevision.skipactive == 'F'" ng-readonly="vm.isFieldReadOnly()" class="form-control"
-                            ng-model="vm.domain.currentSelectedRevision.skipLotRunDate" ng-change="vm.valueChanged()"
-                            ng-focus="vm.helpModalListener(vm.vari[0].DATE_LAST_CRON_RUN, 'Date_Last_Cron_Run', 'e0bebe6dd6fafe8b71ee4dc4143ccdfae29acf39d980379a3f2ee549d4badc57:5')" />
+                            <label>{{vari[0].DATE_LAST_CRON_RUN}}</label>
+                            <tip-date-field
+                                class-name="form-control"
+                                class="margin-btn-rows"
+                                [showMessageInModal]="true"
+                                [(value)]="domain.currentSelectedRevision.skipLotRunDate"
+                                (onValueChanged)="dateValueChanged()"
+                                [elementTitle]="vari[0].DATE_LAST_CRON_RUN"
+                                [readOnly]="isFieldDisabled() || domain.currentSelectedRevision.skipactive == 'F' || isFieldReadOnly()"
+                                (onFocusIn)="helpModalListener(vari[0].DATE_LAST_CRON_RUN, 'Date_Last_Cron_Run', 'e0bebe6dd6fafe8b71ee4dc4143ccdfae29acf39d980379a3f2ee549d4badc57:5')">
+                            </tip-date-field>
                     </div>
                 </div>
 
                 <div class="row has-feedback" style="">
                     <div class="col-md-12">
-                        <label>{{vm.vari[0].LOGIN_ID_FOR_EMAIL_PROCESSING}}</label>
-                        <input type="text" ng-disabled="vm.isFieldDisabled() || vm.domain.currentSelectedRevision.skipactive == 'F'" ng-readonly="vm.isFieldReadOnly()" class="form-control"
-                            ng-model="vm.domain.currentSelectedRevision.skipLotEmailTo" ng-change="vm.valueChanged()"  name="none" autocomplete="off"
-                            ng-focus="vm.helpModalListener(vm.vari[0].LOGIN_ID_FOR_EMAIL_PROCESSING, 'Login_ID', 'e0bebe6dd6fafe8b71ee4dc4143ccdfae29acf39d980379a3f2ee549d4badc57:6')" />
-                            <span ng-hide="vm.isFieldDisabled() || vm.domain.currentSelectedRevision.skipactive == 'F'" ng-click="vm.openLoginIdFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
+                        <label>{{vari[0].LOGIN_ID_FOR_EMAIL_PROCESSING}}</label>
+                        <input type="text" [disabled]="isFieldDisabled() || domain.currentSelectedRevision.skipactive == 'F'" [readonly]="isFieldReadOnly()" class="form-control"
+                            [(ngModel)]="domain.currentSelectedRevision.skipLotEmailTo" (ngModelChange)="valueChanged()"  name="none" autocomplete="off"
+                            (focus)="helpModalListener(vari[0].LOGIN_ID_FOR_EMAIL_PROCESSING, 'Login_ID', 'e0bebe6dd6fafe8b71ee4dc4143ccdfae29acf39d980379a3f2ee549d4badc57:6')" />
+                            <span [hidden]="isFieldDisabled() || domain.currentSelectedRevision.skipactive == 'F'" (click)="openLoginIdForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
                                     class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                     </div>
                 </div>
             </div>
             <div class="col-md-6">
                 <fieldset class="scheduler-border">
-                    <legend class="scheduler-border">{{vm.vari[0].SKIP_LOT_RELATION}}</legend>
+                    <legend class="scheduler-border">{{vari[0].SKIP_LOT_RELATION}}</legend>
                     <div class="row equal-margin">
                         <div class="col-sm-6">
                             <label>
-                                <input type="radio" ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.skipLotKeyRel" value="S"
-                                    ng-disabled="vm.isFieldDisabled() || vm.domain.currentSelectedRevision.skipactive == 'F'" ng-readonly="vm.isFieldReadOnly()"
-                                    ng-focus="vm.helpModalListener(vm.vari[0].PART_NUMBER_TO_SUPPLIERSITE_CODE, 'Skip_Lot_Relation', 'e0bebe6dd6fafe8b71ee4dc4143ccdfae29acf39d980379a3f2ee549d4badc57:7')" />
-                                {{vm.vari[0].PART_NUMBER_TO_SUPPLIERSITE_CODE }}</label>
+                                <input type="radio" (ngModelChange)="valueChanged()" [(ngModel)]="domain.currentSelectedRevision.skipLotKeyRel" value="S"
+                                    [disabled]="isFieldDisabled() || domain.currentSelectedRevision.skipactive == 'F'" [readonly]="isFieldReadOnly()"
+                                    (focus)="helpModalListener(vari[0].PART_NUMBER_TO_SUPPLIERSITE_CODE, 'Skip_Lot_Relation', 'e0bebe6dd6fafe8b71ee4dc4143ccdfae29acf39d980379a3f2ee549d4badc57:7')" />
+                                {{vari[0].PART_NUMBER_TO_SUPPLIERSITE_CODE }}</label>
                         </div>
                         <div class="col-sm-6">
                             <label>
-                                <input type="radio" ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.skipLotKeyRel" value="M"
-                                    ng-disabled="vm.isFieldDisabled() || vm.domain.currentSelectedRevision.skipactive == 'F'" ng-readonly="vm.isFieldReadOnly()"
-                                    ng-focus="vm.helpModalListener(vm.vari[0].PART_NUMBER_TO_MANUFACTURER, 'Skip_Lot_Relation', 'e0bebe6dd6fafe8b71ee4dc4143ccdfae29acf39d980379a3f2ee549d4badc57:8')" />
-                                {{vm.vari[0].PART_NUMBER_TO_MANUFACTURER }}</label>
+                                <input type="radio" (ngModelChange)="valueChanged()" [(ngModel)]="domain.currentSelectedRevision.skipLotKeyRel" value="M"
+                                    [disabled]="isFieldDisabled() || domain.currentSelectedRevision.skipactive == 'F'" [readonly]="isFieldReadOnly()"
+                                    (focus)="helpModalListener(vari[0].PART_NUMBER_TO_MANUFACTURER, 'Skip_Lot_Relation', 'e0bebe6dd6fafe8b71ee4dc4143ccdfae29acf39d980379a3f2ee549d4badc57:8')" />
+                                {{vari[0].PART_NUMBER_TO_MANUFACTURER }}</label>
                         </div>
                         <div class="col-sm-6">
                             <label>
-                                <input type="radio" ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.skipLotKeyRel" value="B"
-                                    ng-disabled="vm.isFieldDisabled() || vm.domain.currentSelectedRevision.skipactive == 'F'" ng-readonly="vm.isFieldReadOnly()"
-                                    ng-focus="vm.helpModalListener(vm.vari[0].PART_NUMBER_TO_SUPPLIERSITE_CODE_TO_MANUFACTURER, 'Skip_Lot_Relation', 'e0bebe6dd6fafe8b71ee4dc4143ccdfae29acf39d980379a3f2ee549d4badc57:9')" />
-                                {{vm.vari[0].PART_NUMBER_TO_SUPPLIERSITE_CODE_TO_MANUFACTURER }}</label>
+                                <input type="radio" (ngModelChange)="valueChanged()" [(ngModel)]="domain.currentSelectedRevision.skipLotKeyRel" value="B"
+                                    [disabled]="isFieldDisabled() || domain.currentSelectedRevision.skipactive == 'F'" [readonly]="isFieldReadOnly()"
+                                    (focus)="helpModalListener(vari[0].PART_NUMBER_TO_SUPPLIERSITE_CODE_TO_MANUFACTURER, 'Skip_Lot_Relation', 'e0bebe6dd6fafe8b71ee4dc4143ccdfae29acf39d980379a3f2ee549d4badc57:9')" />
+                                {{vari[0].PART_NUMBER_TO_SUPPLIERSITE_CODE_TO_MANUFACTURER }}</label>
                         </div>
                     </div>
                 </fieldset>
@@ -111,4 +119,4 @@
         </div>
     </fieldset>
 </div>
-<tiploginidfindform lang="vm.vari[0]" pagescope="vm"></tiploginidfindform>
+<tip-login-id-find-form [lang]="vari[0]" *ngIf="loginIdFindFormComponent.componentLoaded" (onOkClicked)="loginIdFindFormGridClickOK($event)"></tip-login-id-find-form>

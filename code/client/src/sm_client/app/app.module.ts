@@ -10,6 +10,7 @@ import { HttpClientModule } from '@angular/common/http';
 import { httpInterceptorProviders} from './common/dataservice/http-interceptor-providers'
 import { ModalModule } from 'ngx-bootstrap/modal';
 import { setTheme } from 'ngx-bootstrap/utils';
+import { MessageDialogBoxAngularModule } from './components/messageDialogBoxAngular/messageDialogBoxAngular.module';
 
 @NgModule({
   imports: [
@@ -20,6 +21,7 @@ import { setTheme } from 'ngx-bootstrap/utils';
     CommonModule,
     FormsModule,
     ComponentModule,
+    MessageDialogBoxAngularModule,
     ModalModule.forRoot(),
   ],
   providers: [

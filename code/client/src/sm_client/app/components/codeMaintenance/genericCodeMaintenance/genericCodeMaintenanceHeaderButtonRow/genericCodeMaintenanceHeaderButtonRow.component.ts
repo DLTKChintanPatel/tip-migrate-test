@@ -19,6 +19,7 @@ export class GenericCodeMaintenanceHeaderButtonRowComponent extends GenericCodeM
     @Input() domain: CodeMaintenanceDomainInterface<any, any>;
 	@Input() lang: Map<string, string>;
     @Input() statusFieldName: string = "rstatus";
+    @Input() tabMoveTo: string = "formView";
     @Input() sampleType: string = "";
     @Input() showNewButton: boolean = true;
     @Input() showDeleteButton: boolean = true;
@@ -124,7 +125,7 @@ export class GenericCodeMaintenanceHeaderButtonRowComponent extends GenericCodeM
     createNewRecord() {
         this.domain.setRecordEdited(true);
         this.domain.setNewRecord(true);
-        this.navToTab('formView');
+        this.navToTab(this.tabMoveTo);
         this.domain.dispatchEvent(DOMAIN_EVENT_TYPES.CREATE_RECORD);
     }
 

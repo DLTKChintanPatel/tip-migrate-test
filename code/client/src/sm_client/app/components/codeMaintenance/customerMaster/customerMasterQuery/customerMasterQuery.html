@@ -1,101 +1,113 @@
-<div class=" white-bk" style="padding:20px" ng-keyup="$event.keyCode == 13 && vm.queryData()">
-    <div class="row">
-        <div class="col-md-12">
-            <div class="pull-right">
-                <span ng-if="vm.showChildBUCheckBox()"><div dx-check-box='{value: false, text: vm.vari[0].INCLUDE_CHILD_BU}' ng-model="vm.domain.queryData.usingChildren" class="dx-check-box-font-fix"></div></span>
-                <div dx-check-box="{value: true}" ng-model="vm.domain.active"
-                ng-focus="vm.helpModalListener(vm.vari[0].ACTIVE, 'Active_Status', '9593ab3004abee8134a56f380a82c157a4aed7ff76aab65d2a02480202486bad:0')" ></div>
-                <label>{{vm.vari[0].ACTIVE}}</label>
-                <button class="btn btn-md btn-primary" ng-click="vm.clearQuery()">{{vm.vari[0].CLEAR}}</button>
-                <button class="btn btn-md btn-primary" ng-click="vm.queryData()">{{vm.vari[0].OK}}</button>
+<!-- --ignore-html-conversion -->
+<tip-code-maintenance-query [domain]="domain">
+
+    <tip-code-maintenance-query-button-row queryButtonRow [lang]="vari[0]" [domain]="domain" (onQuery)="queryData()">
+    </tip-code-maintenance-query-button-row>
+
+    <div queryFields class="row">
+        <div class="row">
+            <div class="col-md-6">
+                <div class="row">
+                    <div class="col-md-6 col-sm-12">
+                        <div class="equal-margin">
+                            <label class="wrap-lablel">{{vari[0].CUSTOMER}}</label>
+                            <input type="text" maxlength="30" class="form-control uppercase"
+                                   list="customerNumberMRUList"
+                                   [(ngModel)]="domain.queryData.customerNumber" name="none" autocomplete="off"
+                                   (focus)="helpModalListener(vari[0].CUSTOMER, 'Customer', '9593ab3004abee8134a56f380a82c157a4aed7ff76aab65d2a02480202486bad:1')">
+                            <datalist id="customerNumberMRUList">
+                                <option *ngFor="let customerNumberMRUData of customerNumberMRUValues" value="{{customerNumberMRUData}}"></option>
+                            </datalist>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-6 col-sm-12">
+                        <div class="equal-margin">
+                            <label class="wrap-lablel"
+                            >{{vari[0].CUSTOMER_NAME}}</label>
+                            <input type="text" maxlength="80" class="form-control"
+                                   [(ngModel)]="domain.queryData.customerName" name="none" autocomplete="off"
+                                   (focus)="helpModalListener(vari[0].CUSTOMER_NAME, 'Customer_Name', '9593ab3004abee8134a56f380a82c157a4aed7ff76aab65d2a02480202486bad:2')">
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-4 col-sm-12">
+                        <div class="equal-margin">
+                            <label class="wrap-lablel">{{vari[0].CITY}}</label>
+                            <input type="text" maxlength="60" class="form-control" [(ngModel)]="domain.queryData.city"
+                                   name="none" autocomplete="off"
+                                   (focus)="helpModalListener(vari[0].CITY, 'City', '9593ab3004abee8134a56f380a82c157a4aed7ff76aab65d2a02480202486bad:3')">
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-2 col-sm-12">
+                        <div class="equal-margin">
+                            <label class="wrap-lablel">{{vari[0].STATE}}</label>
+                            <input type="text" maxlength="60" class="form-control" [(ngModel)]="domain.queryData.state"
+                                   name="none" autocomplete="off" capitalize="true"
+                                   (focus)="helpModalListener(vari[0].STATE, 'State', '9593ab3004abee8134a56f380a82c157a4aed7ff76aab65d2a02480202486bad:4')">
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-6 col-sm-12">
+                        <div class="equal-margin">
+                            <label class="wrap-lablel">{{vari[0].COUNTRY}}</label>
+                            <input type="text" maxlength="60" class="form-control"
+                                   [(ngModel)]="domain.queryData.country" name="none" autocomplete="off"
+                                   (focus)="helpModalListener(vari[0].COUNTRY, 'Country', '9593ab3004abee8134a56f380a82c157a4aed7ff76aab65d2a02480202486bad:5')">
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-6 col-sm-12">
+                        <div class="equal-margin">
+                            <label class="wrap-lablel"
+                            >{{vari[0].HOST_ADDRESS_ID}}</label>
+                            <input type="text" maxlength="20" class="form-control"
+                                   [(ngModel)]="domain.queryData.hostAddressId" name="none" autocomplete="off"
+                                   (focus)="helpModalListener(vari[0].HOST_ADDRESS_ID, 'Host_Address_ID', '9593ab3004abee8134a56f380a82c157a4aed7ff76aab65d2a02480202486bad:6')">
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-4 col-sm-12">
+                        <dx-check-box id="appliesToFracas" [(value)]="domain.queryData.appliesToFracas" (onValueChanged)="checkBoxToggled($event)"
+                                      (focus)="helpModalListener(vari[0].APPLIES_TO_FRACAS, 'Applies_To_Fracas')">
+                        </dx-check-box>
+                        <label>{{vari[0].SM_APPLIES_TO_FRACAS}}</label>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="row">
+                    <div class="col-md-2 col-sm-12">
+                        <div class="equal-margin">
+                            <label class="wrap-lablel"
+                            >{{vari[0].ISSUING_AGENCY_CODE}}</label>
+                            <select [(ngModel)]="domain.queryData.issuingAgencyCode" class="form-control"
+                                    (focus)="helpModalListener(vari[0].ISSUING_AGENCY_CODE, 'Issuing_Agency_Code', '9593ab3004abee8134a56f380a82c157a4aed7ff76aab65d2a02480202486bad:7')">
+                                <option *ngFor="let temp of domain.agencyCodeList" value="{{temp.id}}">{{temp.id}}</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-6 col-sm-12">
+                        <div class="equal-margin">
+                            <label class="wrap-lablel"
+                            >{{vari[0].ENTERPRISE_IDENTIFIER}}</label>
+                            <input type="text" maxlength="10" class="form-control"
+                                   [(ngModel)]="domain.queryData.enterpriseIdentifier" name="none" autocomplete="off"
+                                   (focus)="helpModalListener(vari[0].ENTERPRISE_IDENTIFIER, 'Enterprise_Identifier', '9593ab3004abee8134a56f380a82c157a4aed7ff76aab65d2a02480202486bad:8')">
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
     </div>
-    <div class="row">
-        <div class="col-md-6">
-            <div class="row">
-                <div class="col-md-6 col-sm-12">
-                    <div class="equal-margin">
-                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].CUSTOMER}}">{{vm.vari[0].CUSTOMER}}</label>
-                        <input type="text" maxlength="30" class="form-control uppercase" list="customerNumberMRUList" ng-model="vm.domain.queryData.customerNumber" name="none" autocomplete="off"
-                        ng-focus="vm.helpModalListener(vm.vari[0].CUSTOMER, 'Customer', '9593ab3004abee8134a56f380a82c157a4aed7ff76aab65d2a02480202486bad:1')" >
-                        <datalist id="customerNumberMRUList">
-                            <option ng-repeat="customerNumberMRUData in vm.customerNumberMRUValues" value="{{customerNumberMRUData}}"></option>
-                        </datalist>
-                    </div>
-                </div>
-            </div>
-            <div class="row">
-                <div class="col-md-6 col-sm-12">
-                    <div class="equal-margin">
-                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].CUSTOMER_NAME}}">{{vm.vari[0].CUSTOMER_NAME}}</label>
-                        <input type="text" maxlength="80" class="form-control" ng-model="vm.domain.queryData.customerName" name="none" autocomplete="off"
-                        ng-focus="vm.helpModalListener(vm.vari[0].CUSTOMER_NAME, 'Customer_Name', '9593ab3004abee8134a56f380a82c157a4aed7ff76aab65d2a02480202486bad:2')" >
-                    </div>
-                </div>
-            </div>
-            <div class="row">
-                <div class="col-md-4 col-sm-12">
-                    <div class="equal-margin">
-                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].CITY}}">{{vm.vari[0].CITY}}</label>
-                        <input type="text" maxlength="60" class="form-control" ng-model="vm.domain.queryData.city" name="none" autocomplete="off"
-                        ng-focus="vm.helpModalListener(vm.vari[0].CITY, 'City', '9593ab3004abee8134a56f380a82c157a4aed7ff76aab65d2a02480202486bad:3')" >
-                    </div>
-                </div>
-            </div>
-            <div class="row">
-                <div class="col-md-2 col-sm-12">
-                    <div class="equal-margin">
-                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].STATE}}">{{vm.vari[0].STATE}}</label>
-                        <input type="text" maxlength="60" class="form-control" ng-model="vm.domain.queryData.state" name="none" autocomplete="off" capitalize="true"
-                        ng-focus="vm.helpModalListener(vm.vari[0].STATE, 'State', '9593ab3004abee8134a56f380a82c157a4aed7ff76aab65d2a02480202486bad:4')" >
-                    </div>
-                </div>
-            </div>
-            <div class="row">
-                <div class="col-md-6 col-sm-12">
-                    <div class="equal-margin">
-                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].COUNTRY}}">{{vm.vari[0].COUNTRY}}</label>
-                        <input type="text" maxlength="60" class="form-control" ng-model="vm.domain.queryData.country" name="none" autocomplete="off"
-                        ng-focus="vm.helpModalListener(vm.vari[0].COUNTRY, 'Country', '9593ab3004abee8134a56f380a82c157a4aed7ff76aab65d2a02480202486bad:5')" >
-                    </div>
-                </div>
-            </div>
-            <div class="row">
-                <div class="col-md-6 col-sm-12">
-                    <div class="equal-margin">
-                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].HOST_ADDRESS_ID}}">{{vm.vari[0].HOST_ADDRESS_ID}}</label>
-                        <input type="text" maxlength="20" class="form-control" ng-model="vm.domain.queryData.hostAddressId" name="none" autocomplete="off"
-                        ng-focus="vm.helpModalListener(vm.vari[0].HOST_ADDRESS_ID, 'Host_Address_ID', '9593ab3004abee8134a56f380a82c157a4aed7ff76aab65d2a02480202486bad:6')" >
-                    </div>
-                </div>
-            </div>
-            <div class="row">
-                <div class="col-md-4 col-sm-12">
-                    <div dx-check-box="{value: undefined}" ng-model="vm.domain.queryData.appliesToFracas" ng-focus="vm.helpModalListener(vm.vari[0].APPLIES_TO_FRACAS, 'Applies_To_Fracas')"></div>
-                    <label>{{vm.vari[0].SM_APPLIES_TO_FRACAS}}</label>
-                </div>
-            </div>
-        </div>
-        <div class="col-md-6">
-            <div class="row">
-                <div class="col-md-2 col-sm-12">
-                    <div class="equal-margin">
-                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ISSUING_AGENCY_CODE}}">{{vm.vari[0].ISSUING_AGENCY_CODE}}</label>
-                        <select ng-model="vm.domain.queryData.issuingAgencyCode" class="form-control" ng-options="temp.id as temp.id for temp in vm.agencyCodeList"
-                        ng-focus="vm.helpModalListener(vm.vari[0].ISSUING_AGENCY_CODE, 'Issuing_Agency_Code', '9593ab3004abee8134a56f380a82c157a4aed7ff76aab65d2a02480202486bad:7')" ></select>
-                    </div>
-                </div>
-            </div>
-            <div class="row">
-                <div class="col-md-6 col-sm-12">
-                    <div class="equal-margin">
-                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ENTERPRISE_IDENTIFIER}}">{{vm.vari[0].ENTERPRISE_IDENTIFIER}}</label>
-                        <input type="text" maxlength="10" class="form-control" ng-model="vm.domain.queryData.enterpriseIdentifier" name="none" autocomplete="off"
-                        ng-focus="vm.helpModalListener(vm.vari[0].ENTERPRISE_IDENTIFIER, 'Enterprise_Identifier', '9593ab3004abee8134a56f380a82c157a4aed7ff76aab65d2a02480202486bad:8')" >
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-</div>
+
+</tip-code-maintenance-query>
