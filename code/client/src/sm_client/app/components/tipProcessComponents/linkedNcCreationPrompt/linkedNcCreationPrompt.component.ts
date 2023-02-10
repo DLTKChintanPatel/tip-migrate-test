@@ -270,7 +270,7 @@ export class TipLinkedNcCreationPromptComponent implements OnInit, AfterViewInit
                 this.warningMessage = this.lang.LINKED_NC_ALREADY_EXIST;
                 this.showWarningMessage(this.warningMessage);
             }
-        } else if (this.serialList) {
+        } else if (this.serialList && this.serialList.length > 0) {
             for (let serial of this.serialList) {
                 if (serial[this.ncDataField]) {
                     this.warningMessage = this.lang.LINKED_NC_ALREADY_EXIST;
