@@ -10,6 +10,7 @@ import { TipInfoDrilldownModule } from "../common/tipInfoDrilldown/tipInfoDrilld
 import { TipAuditTrailModule } from "../tipProcessComponents/tip-audit-trail/tip-audit-trail.module";
 import { TipEmailReportModule } from "../tipBasicComponents/tip-email-report/tip-email-report.module";
 import { TipDownloadFileModule } from './../tipBasicComponents/tip-download-file/tip-download-file.module';
+import { OfflineAuditModule } from "./offlineAudit/offlineAudit.module";
 import { AuditResultModule } from "./auditResult/auditResult.module";
 import { FormsModule } from "@angular/forms";
 
@@ -17,17 +18,17 @@ import { FormsModule } from "@angular/forms";
     imports: [
         CommonModule,
         FormsModule,
+        TipInfoDrilldownModule,
+        TipAuditTrailModule,
+        TipEmailReportModule,
+        TipDownloadFileModule,
         UIRouterModule.forChild({
             states: [auditProcessState]
         }),
         GridModule,
         AuditListModule,
         AuditIdentificationModule,
-        AuditResultModule,
-        TipInfoDrilldownModule,
-        TipAuditTrailModule,
-        TipEmailReportModule,
-        TipDownloadFileModule
+        OfflineAuditModule
     ],
     declarations: [AuditProcessComponent]
 })
