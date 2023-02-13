@@ -366,9 +366,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
         });
 
         this.subscribeToEventQueueService(this.amTypeDomain, 'AM_TYPE_RECORD_CHANGED_CHILD', () =>{
-            // this.tipSharedService.uiRouter.stateService.go(this.stateName, {}, { "reload": this.stateName });
-            let stateName = this.tipSharedService.stateInfoService.getCurrentState();
-            this.tipSharedService.uiRouter.stateService.go(stateName, {}, { "reload": stateName });
+           this.reflectChangesInAmTypeRecord();
         });
 
         this.subscribeToEventQueueService(this.domain, 'ESCAPE_PRESSED_MODAL_CLOSED', () => {
