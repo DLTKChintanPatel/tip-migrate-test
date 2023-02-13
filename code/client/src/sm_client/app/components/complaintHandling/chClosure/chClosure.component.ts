@@ -32,7 +32,7 @@ import { TipInfoDrilldownComponent } from "../../common/tipInfoDrilldown/tipInfo
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { GApprGroupsToLoginRel } from 'src/sm_client/app/common/dataservice/domain/gApprGroupsToLoginRel.model';
 import { ChLetterListResponseDTO } from 'src/sm_client/app/common/dataservice/dto/chLetterListResponseDTO.model';
-import { StandardTextFindFormComponent, StandardTextFindFormOkClickEvent } from '../../common/findFormAngular/standardTextFindForm/standardTextFindForm.component';
+import { StandardTextFindFormOkClickEvent } from '../../common/findFormAngular/standardTextFindForm/standardTextFindForm.component';
 
 @Component({
     selector: 'ch-identification',

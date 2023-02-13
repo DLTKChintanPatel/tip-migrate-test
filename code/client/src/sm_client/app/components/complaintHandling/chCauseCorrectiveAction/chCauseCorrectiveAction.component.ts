@@ -33,15 +33,13 @@ import { MemoRequestDTO } from "src/sm_client/app/common/dataservice/dto/memoReq
 import { hideModal, showModal } from "src/sm_client/app/utils/htmlComponentUtils";
 import { ChProcessToNextStatusRequestDTO } from "src/sm_client/app/common/dataservice/dto/chProcessToNextStatusRequestDTO.model";
 import { ApprovalGroupRequestDTO } from "src/sm_client/app/common/dataservice/dto/approvalGroupRequestDTO.model";
-import { ReassigneeFindFormComponent } from "../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component";
 import { ChRecordGetRequestDTO } from "src/sm_client/app/common/dataservice/dto/chRecordGetRequestDTO.model";
 import { LoadLayoutRequestDTO } from "src/sm_client/app/common/dataservice/dto/loadLayoutRequestDTO.model";
 import { generateRecordLockInfoMessage } from "src/sm_client/app/utils/recordLockUtils";
-import { CaVoidFormViewModule } from "../../caVoid/caVoidFormView/caVoidFormView.module";
 import { SaveLayoutRequestDTO } from "src/sm_client/app/common/dataservice/dto/saveLayoutRequestDTO.model";
 import { SupplierDefaultContactRequestDTO } from "src/sm_client/app/common/dataservice/dto/supplierDefaultContactRequestDTO.model";
 import { CleanUpEvents, StateTransitionInfo } from "../../baseComponent.controller";
-import { StandardTextFindFormComponent, StandardTextFindFormOkClickEvent } from "../../common/findFormAngular/standardTextFindForm/standardTextFindForm.component";
+import { StandardTextFindFormOkClickEvent } from "../../common/findFormAngular/standardTextFindForm/standardTextFindForm.component";
 
 export interface ChCcaExtendedDTO extends ChCca {
     causeCodeList?:  GCauseCodes[];
