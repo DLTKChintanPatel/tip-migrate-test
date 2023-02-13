@@ -501,7 +501,7 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
     }
 
     dataModified (): void {
-        if ( this.chRecord.chsn && !this.dataLoading ) {
+        if ( this.chRecord.chsn ) {
             this.domain.isChUpdating = true;
             //Lock the record
             if (this.domain.lockedChsn != this.chRecord.chsn) {
@@ -725,6 +725,7 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
                 "isVisible":             true,
                 "isReadOnly":            true,
                 "dataSourceName":        "chEvaluation",
+                "dataSource":              this.chEvaluation,
                 "bindValue":             "casn",
                 "ngChangeEvent":         this.dataModified.bind(this),
                 "externalLinkEvent":     this.navigateToCorrectiveAction.bind(this),
@@ -737,6 +738,7 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
                 "displayLabelID": "CA_STATUS",
                 "isVisible":      true,
                 "isReadOnly":     true,
+                "dataSource":              this.chEvaluation,
                 "dataSourceName": "chEvaluation",
                 "bindValue":      "caStatus",
                 "helpdoc_key":    "CA_STATUS"
@@ -747,6 +749,7 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
                 "displayLabelID":        "NCNUMBER",
                 "isVisible":             true,
                 "isReadOnly":            true,
+                "dataSource":              this.chEvaluation,
                 "dataSourceName":        "chEvaluation",
                 "bindValue":             "ncsn",
                 "externalLinkEvent":     this.navigateToNonconformance.bind(this),
@@ -758,6 +761,7 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
                 "displayLabelID": "NC_STATUS",
                 "isVisible":      true,
                 "isReadOnly":     true,
+                "dataSource":     this.chEvaluation,
                 "dataSourceName": "chEvaluation",
                 "bindValue":      "ncStatus",
                 "helpdoc_key":    "NC_STATUS"

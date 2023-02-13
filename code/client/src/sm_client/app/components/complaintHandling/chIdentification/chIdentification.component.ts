@@ -1442,7 +1442,7 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
     }
 
     dataModified(): void {
-        if (this.chRecord.chsn && !this.dataLoading) {
+        if (this.chRecord.chsn ) {
             this.domain.isChUpdating = true;
             //Lock the record
             if (this.domain.lockedChsn != this.chRecord.chsn) {

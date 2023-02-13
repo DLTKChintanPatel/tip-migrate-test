@@ -1400,7 +1400,7 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
         if (!lodash.isEmpty(chWhoResp) && chWhoResp == event.newWhoResp) {
             this.messageDialogBoxService.show(this.getVariMessage("SAME_WHO_RESP_REASSIGN_WARN"), MESSAGE_DIALOG_BOX.OK);
             this.unlockCh(this.chRecord.chsn, false);
-        } else if (!lodash.isEmpty(chsn)) {
+        } else if (chsn) {
             let params: ReassignChRequestDTO = {
                 "businessUnit":      this.userData.businessUnit,
                 "chsn":              this.chRecord.chsn,
