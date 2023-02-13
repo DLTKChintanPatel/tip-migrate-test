@@ -9,13 +9,14 @@ import * as dx from 'devextreme/dist/js/dx.all';
 import rskTaskPlanComponent from './rskTaskPlan.component';
 import RskTaskPlanService from './rskTaskPlan.svc';
 import ZoomMemoForm from '../../common/zoomMemoForm/zoomMemoForm';
+import linkedCaCreationPromptModule from '../../common/linkedCaCreationPrompt/linkedCaCreationPrompt';
 
 let rskTaskPlan = angular.module('rskTaskPlan', [
     'dx',
     'ui.router',
     'ui.bootstrap',
     'ngSanitize',
-    'linkedcacreationprompt',
+    linkedCaCreationPromptModule.name,
     ZoomMemoForm.name,
     Grid.name
 ]).config(($stateProvider, $urlRouterProvider) => {

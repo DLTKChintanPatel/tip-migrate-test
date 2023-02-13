@@ -89,6 +89,7 @@ export type TipGridConfig<TRowData> = {
 	focusedRowEnabled?: DxDataGridComponent["focusedRowEnabled"];
     hoverStateEnabled?: DxDataGridComponent["hoverStateEnabled"];
     height?: DxDataGridComponent["height"];
+    width?: DxDataGridComponent['width'];
     rowAlternationEnabled?: DxDataGridComponent["rowAlternationEnabled"];
     wordWrapEnabled?: DxDataGridComponent["wordWrapEnabled"];
     showBorders?: DxDataGridComponent["showBorders"];
