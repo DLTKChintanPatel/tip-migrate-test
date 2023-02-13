@@ -1,15 +1,16 @@
 import { AfterViewInit, Component, ElementRef, EventEmitter, Input, Output, ViewChild } from '@angular/core';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import Enums from '../../enums';
+import { makeModalResizableAndDraggable } from 'src/sm_client/app/utils/htmlComponentUtils';
 
 @Component({
-    selector: 'file-form',
+    selector: 'tip-file-form',
     templateUrl: './fileForm.html'
   })
 export class FileFormComponent implements AfterViewInit{
     @Input() lang: any;
     @Input() fileParams: FileFormParamsType;
-    @Output() onSubmitClicked = new EventEmitter<any>();
+    @Output() onSubmitClicked = new EventEmitter<FileFormSubmitEvent>();
 
     @ViewChild('fileFormElement', { static: false }) fileFormElement: ElementRef;
     files: File[] = [];
@@ -19,13 +20,7 @@ export class FileFormComponent implements AfterViewInit{
     }
 
     ngAfterViewInit(): void {
-        ($(this.fileFormElement.nativeElement).find('.modal-content') as any).resizable({ "minWidth": 400, "handles": 'e' });
-        ($(this.fileFormElement.nativeElement).find('.modal-content') as any).draggable({ "handle": '.modal-header' });
-        $(this.fileFormElement.nativeElement).on('show.bs.modal', function () {
-            $(this).find('.modal-body').css({
-                'max-height': '100%'
-            });
-        });
+        makeModalResizableAndDraggable(this.fileFormElement.nativeElement);
     }
 
     onSelect(event) {
@@ -66,6 +61,7 @@ export class FileFormComponent implements AfterViewInit{
         this.onSubmitClicked.emit(this.files);
         ($(this.fileFormElement.nativeElement) as any).modal('hide');
     }
+
     openFileForm() {
         this.files = [];
         ($(this.fileFormElement.nativeElement) as any).modal('show');
@@ -76,9 +72,11 @@ export class FileFormComponent implements AfterViewInit{
 	}
 }
 
+export type FileFormSubmitEvent = File[];
 
 export interface FileFormParamsType {
     multi?: boolean,
     nameMatch?: string,
     nameError?: string,
 }
+

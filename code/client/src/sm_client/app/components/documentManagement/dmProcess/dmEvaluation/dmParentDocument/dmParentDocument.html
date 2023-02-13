@@ -190,7 +190,7 @@
                 <div class="row" style="margin-left: 15px; margin-right: 15px;" [hidden]="domain.dmData.dmType?.promptForCommentsStatus != 'T'">
                     <div class="row">{{vari[0].CHECK_IN_OUT_REASON}}<span class="red-color">*</span></div>
                     <div class="row">
-                        <dx-html-editor #agingCommentsContainer
+                        <dx-html-editor #checkOutCommentsContainer
                             [(value)]="agingCommentModel"
                             [readOnly]="false"
                             [height]="250"
@@ -222,7 +222,7 @@
                 <div class="row" style="margin-left: 15px; margin-right: 15px;" [hidden]="domain.dmData.dmType?.promptForCommentsStatus != 'T'">
                     <div class="row">{{vari[0].CHECK_IN_OUT_REASON}}<span class="red-color">*</span></div>
                     <div class="row">
-                        <dx-html-editor #agingCommentsContainer
+                        <dx-html-editor #checkInCommentsContainer
                             [(value)]="agingCommentModel"
                             [readOnly]="false"
                             [height]="250"
@@ -401,5 +401,4 @@
 <tip-data-segment-find-form [lang]="vari[0]" *ngIf="dataSegmentFindForm.componentLoaded" (onOkClicked)="dataSegmentFindFormGridClickOK($event)"></tip-data-segment-find-form>
 <tip-linked-nc-creation-prompt [lang]="vari[0]" *ngIf="linkedNcCreationPrompt.componentLoaded" (createLinkedNcCallback)="createLinkedNcCallback($event)"></tip-linked-nc-creation-prompt>
 <tip-download-file [vari]="vari"></tip-download-file>
-<!-- TODO: Migration -->
-<!-- <tipfileform lang="vari[0]" pagescope="vm" *ngIf="domain.findFormLoaded.tipfileform"></tipfileform> -->
+<tip-file-form *ngIf="fileForm.componentLoaded" [lang]="vari[0]" [fileParams]="fileParams" (onSubmitClicked)="submitFiles($event)"></tip-file-form>
