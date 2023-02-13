@@ -1685,6 +1685,8 @@ import { SaveMultipleRiSpecCritRequestDTO } from './dto/saveMultipleRiSpecCritRe
 import { UploadRiCriteriaResponseDTO } from './dto/uploadRiCriteriaResponseDTO.model';
 import { RiCriteriaUsageListRequestDTO } from './dto/riCriteriaUsageListRequestDTO.model';
 import { RiCriteriaUsageListResponseDTO } from './dto/riCriteriaUsageListResponseDTO.model';
+import { SupplierMonthlyResultRequestDTO } from './dto/supplierMonthlyResultRequestDTO.model';
+import { SupplierMonthlyResultResponseDTO } from './dto/supplierMonthlyResultResponseDTO.model';
 
 
 const HTTP = new WeakMap();
@@ -7113,4 +7115,7 @@ getExportLicenseAuditTrailData(params: ExportLicenseGetRequestDTO) {
         return this.doPut<RiCriteriaUsageListResponseDTO>('ri/getRiSpecUsage', params);
     }
 
+    getMonthlyResultsLists(params: SupplierMonthlyResultRequestDTO) {
+        return this.doPut<SupplierMonthlyResultResponseDTO>('SupplierPerformance/getMonthlyResults', params);
+    }
 }
