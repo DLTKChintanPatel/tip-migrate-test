@@ -126,7 +126,7 @@ export class DmAssociatedChildDocument extends DmProcessCommonController impleme
     }
 
     isEditableForDmDocWhereStatusIsNotWE(dmStatus: string): boolean {
-        return [ "WA", "WR", "REL" ].includes(dmStatus) && this.pwAdmin.alwEditWoRev == 'T'
+        return [ "WA", "WR", "REL" ].includes(dmStatus) && this.domain.pwAdmin.alwEditWoRev == 'T'
             && lodash.get(this.domain, 'dmData.dmType.editParentdocWoReverse') == 'T'
             && lodash.get(this.domain, 'dmData.dmType.useAsFillInTemplate') == 'F';
     }
