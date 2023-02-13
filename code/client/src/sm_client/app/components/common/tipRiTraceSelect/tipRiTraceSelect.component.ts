@@ -1,6 +1,6 @@
 import { AfterViewInit, Component, ElementRef, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
-import { getGridInstance, GridComponent, gridDoubleClick } from '../../tipBasicComponents/grid/grid.component';
-import { TipGridColumn } from '../../tipBasicComponents/grid/grid.types';
+import { GridComponent, gridDoubleClick } from '../../tipBasicComponents/grid/grid.component';
+import { TipGridColumn, TipGridConfig } from '../../tipBasicComponents/grid/grid.types';
 import Enums from '../enums';
 import $log from 'hlog';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
@@ -18,18 +18,17 @@ export class TipRiTraceSelectComponent implements OnInit, AfterViewInit {
     @Input() lang: any;
     @Output() onOkClicked = new EventEmitter<RiTransact>();
     @Output() onCancelClicked = new EventEmitter<any>();
-    @Output() onEditReceiverNumber = new EventEmitter<any>(); //$$ found no use
+    @Output() onEditReceiverNumber = new EventEmitter<any>();
     @ViewChild('riTraceSelect', { static: false }) riTraceSelect: ElementRef;
-    @ViewChild(GridComponent) dataGridComponent: GridComponent;
+    @ViewChild(GridComponent) dataGrid: GridComponent;
     enums: Enums;
     riTraceListGridContainer: string;
     messageDialogBoxService: MessageDialogBoxService;
     tipRiTraceSelectService: TipRiTraceSelectService
-    riTraceListGridConfig: any;
+    riTraceListGridConfig: TipGridConfig<RiTransact>;
     riTraceListGridData: RiTransact[];
-    receiverNum: any;
+    receiverNum: string;
     userData: any;
-    dataGrid: any;
 
     constructor(messageDialogBoxService: MessageDialogBoxService, dataService: DataService, tipRiTraceSelectService: TipRiTraceSelectService) { 
         this.messageDialogBoxService = messageDialogBoxService;
@@ -44,7 +43,6 @@ export class TipRiTraceSelectComponent implements OnInit, AfterViewInit {
 
     ngAfterViewInit(): void {
         this.initialize();
-        this.dataGrid = this.dataGridComponent;
     }
 
     initialize() {
@@ -60,17 +58,16 @@ export class TipRiTraceSelectComponent implements OnInit, AfterViewInit {
         });
         this.riTraceListGridConfig = this.getRiTraceListGridConfig();
         this.riTraceListGridData = [];
-        this.receiverNum = null;
+        this.receiverNum = "";
     }
 
     openRiTraceSelect(partNumber:string, receiverNum:string, field?:string, value?:string) {
         this.receiverNum = receiverNum;
-        // getGridInstance(this.riTraceListGridContainer).selectRows([], false);
         let params: RiRecordRequestDTO = {
             "receiverNumber": receiverNum,
             "businessUnit":   this.userData.businessUnit
         };
-        this.tipRiTraceSelectService.getRiRecord(params).subscribe(data => { //$$make sure
+        this.tipRiTraceSelectService.getRiRecord(params).subscribe(data => {
             if (data.riRecord && data.riRecord.partNumber == partNumber) {
                 let params1: GetRiTransactListRequestDTO = {
                     "receiverNum":  receiverNum,
@@ -81,25 +78,25 @@ export class TipRiTraceSelectComponent implements OnInit, AfterViewInit {
                     if (field) {
                         rows = rows.filter(row => row[field] == value);
                     }
-                    // rows.forEach(row => {
-                    //     if (row.inventoryItemNumber) {
-                    //         //row.container = row.inventoryItemNumber.split("/")[1];
-                    //     } else {
-                    //         //row.container = null;
-                    //     }
-                    // });
+                    rows.forEach(row => {
+                        if (row.inventoryItemNumber) {
+                            row.container = row.inventoryItemNumber.split("/")[1];
+                        } else {
+                            row.container = null;
+                        }
+                    });
                     if (rows.length == 1) {
                         this.riTraceSelectGridClickOK(rows[0]);
                     } else if (rows.length == 0) {
                         if (this.userData.businessUnitObj.userPickListCreateConfig != 'T' && this.userData.businessUnitObj.materialTransaction != 'T') {
                             rows = data.riTransactList;
-                            // rows.forEach(row => {
-                            //     if (row.inventoryItemNumber) {
-                            //         //row.container = row.inventoryItemNumber.split("/")[1];
-                            //     } else {
-                            //         //row.container = null;
-                            //     }
-                            // });
+                            rows.forEach(row => {
+                                if (row.inventoryItemNumber) {
+                                    row.container = row.inventoryItemNumber.split("/")[1];
+                                } else {
+                                    row.container = null;
+                                }
+                            });
                             if (rows.length == 0) {
                                 this.riTraceSelectGridClickOK(null);
                             } else {
@@ -134,12 +131,9 @@ export class TipRiTraceSelectComponent implements OnInit, AfterViewInit {
 
     getRiTraceListGridConfig() {
         let gridConfig = GridComponent.getGridDefaultConfig(this.riTraceListGridContainer);
-        gridConfig.columns = this.getRiTraceListGridColumns();
+        gridConfig.columns = this.tipRiTraceSelectService.getRiTraceListGridColumns(this.lang);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
-        // gridConfig.bindingOptions =  {
-        //     "dataSource": 'vm.results'
-        // };
         gridConfig.height = 320;
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
@@ -159,76 +153,10 @@ export class TipRiTraceSelectComponent implements OnInit, AfterViewInit {
         return gridConfig;
     }
 
-    getRiTraceListGridColumns() {
-        let columns:Array<TipGridColumn> = [
-            {
-                "alignment": 'center',
-                "dataField": 'receiverNum',
-                "dataType":  'string',
-                "caption":   this.lang.RECEIVER_NUMBER
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'beginningSn',
-                "dataType":  'string',
-                "caption":   this.lang.SERIAL_NUMBER
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'lotCode',
-                "dataType":  'string',
-                "caption":   this.lang.LOT_CODE
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'dateCode',
-                "dataType":  'string',
-                "caption":   this.lang.DATE_CODE
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'heatCode',
-                "dataType":  'string',
-                "caption":   this.lang.HEAT_CODE
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'traceCode',
-                "dataType":  'string',
-                "caption":   this.lang.TRACE_CODE
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'inventoryItemNumber',
-                "dataType":  'string',
-                "caption":   this.lang.INVENTORY_ITEM_NUMBER
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'container',
-                "dataType":  'string',
-                "caption":   this.lang.CONTAINER
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'shelfLifeExpire',
-                "dataType":  'date',
-                "caption":   this.lang.SHELF_LIFE_EXPIRATION,
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'qtySn',
-                "dataType":  'number',
-                "caption":   this.lang.QUANTITY,
-            },
-        ];
-        return columns;
-    }
-
     riTraceGridClickOK() {
-        let rows = this.dataGrid.getGridInstance(this.riTraceListGridContainer).getSelectedRowsData();
-        this.clearFields();
+        let rows = this.dataGrid.getGridInstance().getSelectedRowsData();
         if (rows.length > 0) {
+            this.clearFields();
             this.riTraceSelectGridClickOK(rows[0])
             this.hideRiTraceSelect();
         } else {
@@ -245,7 +173,7 @@ export class TipRiTraceSelectComponent implements OnInit, AfterViewInit {
         ($(this.riTraceSelect.nativeElement) as any).modal('hide');
     }
 
-    editReceiverNumber() { //$$ found no use
+    editReceiverNumber() { 
         this.clearFields();
         this.onEditReceiverNumber.emit();
     }
