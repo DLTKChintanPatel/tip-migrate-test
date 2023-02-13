@@ -11629,3 +11629,4 @@ DEFAULT_ALL_ASSIGNED_TO = Default All Assigned To
 CLEAR_COMMENT = Clear Comment
 USE_INSERT_TAG = Use Insert Tag
 USE_UPDATE_TAG = Use Update Tag
+ENTER_CH_TYPE = Enter CH Type
