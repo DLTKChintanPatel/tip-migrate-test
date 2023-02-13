@@ -294,7 +294,7 @@ export class TipLinkedNcCreationPromptComponent implements OnInit, AfterViewInit
         }
     }
 
-    getLetterDataGridConfig() {
+    getLetterDataGridConfig() : TipGridConfig<any> {
         let gridConfig = GridComponent.getGridDefaultConfig(this.letterDataGridContainer);
         gridConfig.columns = this.getLetterDataGridColumns(this.lang);
         gridConfig.selection = {
@@ -390,7 +390,6 @@ export class TipLinkedNcCreationPromptComponent implements OnInit, AfterViewInit
 
     loadCustomElementsData(): Promise<void> {
         this.customElementsData = [];
-        let deferred = $.Deferred();
         //No need to call if there are no custom elements in screen
         if (this.parentRecord && this.customDataDivArray && this.customDataDivArray.length > 0) {
             if (this.moduleName == "CH" && this.parentRecord.chsn) {
@@ -662,8 +661,6 @@ export class TipLinkedNcCreationPromptComponent implements OnInit, AfterViewInit
             "businessUnit": selectedRowData.businessUnit
         };
 
-        //TODO: mohibur: test
-        let memoTextPromise = Promise.resolve();
         if ( standardDispoMemoReqDto.mtsn != null && standardDispoMemoReqDto.mtsn != 0 ) {
             return firstValueFrom(this.angularDataService.getStandardRemarkMemo( standardDispoMemoReqDto ))
                 .then( data => {

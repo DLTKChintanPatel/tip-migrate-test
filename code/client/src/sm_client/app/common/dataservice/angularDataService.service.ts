@@ -1736,6 +1736,8 @@ import { RiCriteriaUsageListResponseDTO } from './dto/riCriteriaUsageListRespons
 import { DmApprovalsListResponseDTO } from './dto/dmApprovalsListResponseDTO.model';
 import {RiCustomDataGetRequestDTO} from "./dto/riCustomDataGetRequestDTO.model";
 import {RiCustomDataGetResponseDTO} from "./dto/riCustomDataGetResponseDTO.model";
+import { DateRequestDTO } from './dto/dateRequestDTO.model';
+import { DateResponseDTO } from './dto/dateResponseDTO.model';
 
 
 const HTTP = new WeakMap();
@@ -7332,4 +7334,8 @@ getExportLicenseAuditTrailData(params: ExportLicenseGetRequestDTO) {
         return this.doPut<RiCriteriaUsageListResponseDTO>('ri/getRiSpecUsage', params);
     }
 
+
+    getNextDateInRange(params: DateRequestDTO) {
+        return this.doPut<DateResponseDTO>('getNextDateInRange', params);
+    }
 }

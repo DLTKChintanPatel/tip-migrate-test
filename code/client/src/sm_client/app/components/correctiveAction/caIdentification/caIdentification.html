@@ -143,7 +143,8 @@
                 <button class="btn btn-primary btn-md" type="button" name="button" (click)="processToWCA()" *ngIf="caPwadmin.allowProcNew == 'T' && !isCaViewOnly">{{vari[0].PROCESS}}</button>
             </div-->
         </div>
-        <div ng-include="'./app/common/html/global/validationTypeInfo.html'" ng-show="isFromCaUIConfig"></div>
+        <tip-validation-type-info [vari]="vari" *ngIf="isFromCaUIConfig && userData.isWebAdmin"></tip-validation-type-info>
+        <!-- <div ng-include="'./app/common/html/global/validationTypeInfo.html'" ng-show="isFromCaUIConfig"></div> -->
         <!-- <div class="fixed-footer-button" ng-show="isFromCaUIConfig && userData.isWebAdmin && caTypeDomain && !caTypeDomain.isScreenReadOnly">
             <div class="div-display-inline">
                 <button class="btn btn-primary btn-md" type="button" name="button" (click)="saveConfiguration()">{{vari[0].SAVE_CONFIGURATION}}</button>

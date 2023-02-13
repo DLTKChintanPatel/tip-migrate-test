@@ -106,10 +106,10 @@ import { RecordToolUsageModule } from "./gageAndTool/process/transactions/record
 import { ProcessMonthlyResultsModule } from "./processMonthlyResults/processMonthlyResults.module";
 import { SpecificCriteriaModule } from "./codeMaintenance/specificCriteria/specificCriteria.module";
 import { CmTypeModule } from "./changeManagement/cmAdministration/cmModuleSetup/cmType/cmType.module";
-import { ChangeManagementModule } from "./changeManagement - Angular/changeManagement.module";
 import { ApprovalGroupModule } from "./codeMaintenance/approvalGroup/approvalGroup.module";
 import { RiParametersModule } from "./riAdministration/riParameters/riParameters.module";
 import { RiSpecificCriteriaModule } from "./riAdministration/riSpecificCriteria/riSpecificCriteria.module";
+import { ChangeManagementModule } from "./changeManagement/changeManagement.module";
 import { DmProcessModule } from "./documentManagement/dmProcess/dmProcess.module";
 
 
