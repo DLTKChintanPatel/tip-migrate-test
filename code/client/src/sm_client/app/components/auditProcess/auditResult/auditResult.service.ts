@@ -238,7 +238,6 @@ export class AuditResultService {
                     this.defaultSetCellValue(rowData, newValue);
                     setTimeout(() => {
                         thisScope.checkForCaRequired();
-                        // $scope.$apply(); TODO:
                     }, 0);
                 }
             },

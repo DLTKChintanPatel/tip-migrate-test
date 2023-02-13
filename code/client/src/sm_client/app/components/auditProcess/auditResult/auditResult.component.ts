@@ -955,7 +955,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
 
     canGoSupplier() {
         let result = true;
-        if (this.domain.getAmPwadmin().allowViewSupplierStatus != 'T' && this.domain.getAmPwadmin().allowEditSupplierStatus != 'T' ) {
+        if (!this.domain.getAmPwadmin() || (this.domain.getAmPwadmin().allowViewSupplierStatus != 'T' && this.domain.getAmPwadmin().allowEditSupplierStatus != 'T' )) {
             result = false;
         }
         if ( !this.domain.getSelectedListRow() || !this.domain.getSelectedListRow().supplier ) {

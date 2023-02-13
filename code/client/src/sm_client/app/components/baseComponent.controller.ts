@@ -31,7 +31,7 @@ export type StateTransitionInfo = {
     goingToState: string,
     goingToStateParams: any
 }
-export type CleanUpEvents = "stateChange"|"tip:download"|"tip:logout"|"unloadHandler";
+export type CleanUpEvents = "stateChange"|"tip:download"|"tip:logout"|"unloadHandler"|"messageHandler";
 export type AttachmentModuleName = "AC"|"AM"|"CA"|"CH"|"DM"|"G"|"GT"|"IP"|"NC"|"RI"|"SN"|"SPC"|"SR"|"TM"|"TCM"|"APQ"|"FME"|"RSK"|"CM"
 export type MemoModuleName = "AC"|"AM"|"CA"|"CH"|"DM"|"G"|"GT"|"IP"|"NC"|"RI"|"SN"|"SPC"|"SR"|"TM"|"TCM"|"APQ"|"FME"|"RSK"|"CM";
 /** Contains the USER information */

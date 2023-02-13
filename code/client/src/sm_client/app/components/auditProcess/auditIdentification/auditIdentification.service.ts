@@ -305,10 +305,7 @@ export class AuditIdentificationService {
                 "allowEditing": false,
                 "alignment":    'center',
                 "dataField":    'amResult.pfCode',
-                "caption":      lang.PASS_OR_FAIL,
-                // "cellTemplate": function (container, options) { TODO:
-                //     container[0].innerText = options.data.amResult.pfCode ? options.data.amResult.pfCode : "";
-                // },
+                "caption":      lang.PASS_OR_FAIL
             },
             {
                 "allowEditing":       false,

@@ -4,7 +4,7 @@
         <div  class="white-bk">
             <div class="row" style="margin-left: 0px;margin-right: 0px">
                 <div class="pull-right">
-                    <button class="btn btn-md btn-sm btn-primary" [disabled]="!domain.hasEdit || domain.amPwadmin.insertCriteria != 'T' || domain.selectedListRow.auditStatus == 'W' || domain.isAuditReadOnly" (click)="openInsertCriteria()"> {{ vari[0].INSERT_CRITERIA }}</button>
+                    <button class="btn btn-md btn-sm btn-primary" [disabled]="!domain.hasEdit || domain.amPwadmin.insertCriteria != 'T' || domain.selectedListRow?.auditStatus == 'W' || domain.isAuditReadOnly" (click)="openInsertCriteria()"> {{ vari[0].INSERT_CRITERIA }}</button>
                     <button class="btn btn-sm btn-primary" type="button" name="button" [hidden]="!isFromAmUIConfig || amTypeDomain.isScreenReadOnly || !userData.isWebAdmin"
                         (click)="addDataSegment()">{{vari[0].ADD_DATA_SEGMENT}}</button>
                 </div>

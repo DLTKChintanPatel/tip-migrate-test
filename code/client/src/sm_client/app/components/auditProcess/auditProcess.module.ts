@@ -11,10 +11,12 @@ import { TipAuditTrailModule } from "../tipProcessComponents/tip-audit-trail/tip
 import { TipEmailReportModule } from "../tipBasicComponents/tip-email-report/tip-email-report.module";
 import { TipDownloadFileModule } from './../tipBasicComponents/tip-download-file/tip-download-file.module';
 import { AuditResultModule } from "./auditResult/auditResult.module";
+import { FormsModule } from "@angular/forms";
 
 @NgModule({
     imports: [
         CommonModule,
+        FormsModule,
         UIRouterModule.forChild({
             states: [auditProcessState]
         }),

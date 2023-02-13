@@ -449,11 +449,12 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
     cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo) {
         $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            // case "messageHandler": TODO:
-            //     super.cleanup();
-            //     return false;
+            case "messageHandler":
+                super.cleanup();
+                return false;
             case "stateChange":
                 if (this.domain.recordChanged) {
+                    this.tipSharedService.messageDialogBoxService.show(this.getVariMessage("SAVE_DATA_WARNING"), this.enums.MESSAGE_DIALOG_BOX.OK);
                     break;
                 }
                 super.cleanup();
@@ -461,8 +462,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
                 this.unlockAudit(false);
                 this.domain.stateToReturn = null;
                 this.domain.lockedByOther = false;
-                this.notificationService.unsubscribe("AM" + this.amsn + this.userData.businessUnit, this); TODO:
-                // return false;
+                this.notificationService.unsubscribe("AM" + this.amsn + this.userData.businessUnit, this);
                 return true;
             case "tip:download":
                 if (this.standardAuditObjectiveAttachSettings.viewingDoc) {
@@ -477,7 +477,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
             case "tip:logout":
                 super.cleanup();
                 this.unlockAudit(true);
-                this.notificationService.unsubscribe("AM" + this.amsn + this.userData.businessUnit, this); TODO:
+                this.notificationService.unsubscribe("AM" + this.amsn + this.userData.businessUnit, this);
                 return false;
         }
         return true;

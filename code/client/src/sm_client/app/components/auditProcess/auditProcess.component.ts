@@ -547,11 +547,6 @@ export class AuditProcessComponent extends AuditProcessCommonController implemen
     }
 
     isCompleteEnabled () {
-        // $log.info('alwCompleteAudit', this.domain.getAmPwadmin().alwCompleteAudit);
-        // $log.info('amRecord', this.domain.amRecord);
-        // if (this.domain.amRecord) {
-        //     $log.info('auditStatus', this.domain.amRecord.auditStatus);
-        // }
         return  (!this.domain.isAuditReadOnly && !this.domain.lockedByOther &&
                 this.domain.getAmPwadmin() && this.domain.getAmPwadmin().alwCompleteAudit == 'T' &&
                 this.domain.amRecord && this.domain.amRecord.auditStatus == 'S');
