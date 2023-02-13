@@ -4,7 +4,7 @@ import $log from 'hlog';
 import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { Component, OnDestroy, OnInit } from "@angular/core";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import { AmTypeCommonController } from './amTypeComon.controller';
+import { AmTypeCommonController } from './amTypeCommon.controller';
 import { AmTypeService } from './amType.service';
 import { AmTypeDomain } from './amType.domain';
 import { AmTypeUpdateSaveRequestDTO } from './../../../common/dataservice/dto/amTypeUpdateSaveRequestDTO.model';

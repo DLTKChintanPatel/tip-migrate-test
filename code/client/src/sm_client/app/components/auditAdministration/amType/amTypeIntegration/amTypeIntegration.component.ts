@@ -6,7 +6,7 @@ import { STATUS_CODE_TYPE } from './../../../common/enums-angular';
 import { AmTypeService } from './../amType.service';
 import { AmTypeDomain } from './../amType.domain';
 import { Component, OnDestroy, OnInit } from "@angular/core";
-import { AmTypeCommonController } from './../amTypeComon.controller';
+import { AmTypeCommonController } from './../amTypeCommon.controller';
 import { AmTypeIntegrationService } from './amTypeIntegration.service';
 
 @Component({

@@ -8,7 +8,7 @@ import { AmTypeListService } from './amTypeList.service';
 import { GridComponent, gridDoubleClick } from './../../../tipBasicComponents/grid/grid.component';
 import { GridHelper } from './../../../tipBasicComponents/grid/gridHelper.util';
 import { TipGridConfig } from './../../../tipBasicComponents/grid/grid.types';
-import { AmTypeCommonController } from './../amTypeComon.controller';
+import { AmTypeCommonController } from './../amTypeCommon.controller';
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
 import DataSource from 'devextreme/data/data_source';
 import { AmType } from './../../../../common/dataservice/domain/amType.model';

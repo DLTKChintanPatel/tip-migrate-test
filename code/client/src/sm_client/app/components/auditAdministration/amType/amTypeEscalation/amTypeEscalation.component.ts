@@ -3,7 +3,7 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import { AmTypeService } from './../amType.service';
 import { AmTypeDomain } from './../amType.domain';
 import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
-import { AmTypeCommonController } from './../amTypeComon.controller';
+import { AmTypeCommonController } from './../amTypeCommon.controller';
 import { AmTypeEscalationService } from './amTypeEscalation.service';
 import { LazyLoadedChildHelper } from './../../../../sharedTools/LazyLoadedChildHelper';
 import { NotificationTemplateFindFormComponent, NotificationTemplateFindFormEvent } from './../../../common/findFormAngular/notificationTemplateFindForm/notificationTemplateFindForm.component';

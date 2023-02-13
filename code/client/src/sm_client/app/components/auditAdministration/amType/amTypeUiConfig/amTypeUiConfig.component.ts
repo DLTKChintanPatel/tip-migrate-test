@@ -1,7 +1,7 @@
 'use strict';
 import { AmTypeDomain } from './../amType.domain';
 import { AmTypeService } from './../amType.service';
-import { AmTypeCommonController } from './../amTypeComon.controller';
+import { AmTypeCommonController } from './../amTypeCommon.controller';
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 
