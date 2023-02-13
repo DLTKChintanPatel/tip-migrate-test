@@ -82,7 +82,8 @@ export class DmProcessCommonController extends BaseComponentController {
     assignToTemp: string;
     loginIdContainer: string;
     loginIdGridConfig: TipGridConfig<GApprGroupsToLoginRel>;
-    loginIdResolveFunc: (loginId: string) => any;
+    screenIsViewOnly: boolean;
+    loginIdResolveFunc: Function;
 
     constructor(public name: string, public domain: DmProcessDomain, public tipSharedService: TipSharedService, 
             public dmProcessService: DmProcessService) {
@@ -547,8 +548,8 @@ export class DmProcessCommonController extends BaseComponentController {
                 if (!key.includes('ev2') && !key.includes('ev3')) {
                     let data: NcCustomElementDataDTO = {};
                     data.elementId = parseInt(key);
-                    data.guiElementsFk = this.lookUpUIElementById.get(key).guiElementsPk;
-                    switch (this.lookUpUIElementById.get(key).elementType) {
+                    data.guiElementsFk = this.lookUpUIElementById.get(data.elementId).guiElementsPk;
+                    switch (this.lookUpUIElementById.get(data.elementId).elementType) {
                         case 'input':
                         case 'dropdown':
                         case 'radiogroup':
@@ -560,11 +561,11 @@ export class DmProcessCommonController extends BaseComponentController {
                         case 'textarea':
                         case 'attachmentbarWithTextarea':
                             data.memoText = this.customElementData[key];
-                            if (data.memoText != this.lookUpUIElementById.get(key).memoTextOriginal) {
+                            if (data.memoText != this.lookUpUIElementById.get(data.elementId).memoTextOriginal) {
                                 data.isMemoTextChanged = true;
                             }
-                            if (this.lookUpUIElementById.get(key).attachmentSettings && this.lookUpUIElementById.get(key).attachmentSettings.attachmentGrp) {
-                                data.attachmentGrp = this.lookUpUIElementById.get(key).attachmentSettings.attachmentGrp;
+                            if (this.lookUpUIElementById.get(data.elementId).attachmentSettings && this.lookUpUIElementById.get(data.elementId).attachmentSettings.attachmentGrp) {
+                                data.attachmentGrp = this.lookUpUIElementById.get(data.elementId).attachmentSettings.attachmentGrp;
                             }
                             break;
                         case 'number':
@@ -968,6 +969,42 @@ export class DmProcessCommonController extends BaseComponentController {
         if (data) {
             this.assignToTemp = data.loginid;
         }
+    }
+
+    onNotificationArrived(data: RecordLockStatusDTO, setScreenViewOnlyMethod: Function): void {
+        if (data.isLocked && data.lockedBy != this.userData.loginId) {
+            this.domain.screenViewOnly = true;
+            this.screenIsViewOnly = true;
+            if (setScreenViewOnlyMethod) {
+                setScreenViewOnlyMethod();
+            }
+            let message = generateRecordLockInfoMessage(this.vari, data);
+            this.domain.recordLockStatusMessage = lodash.cloneDeep(message);
+            this.domain.lockedByOther = true;
+            this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+            });
+        } else if (data.isLocked && data.lockedBy == this.userData.loginId) {
+            this.handleRecordLockForSameUserOnNotificationArrived(data, "DM", {
+                "showPromptIfLockedInOtherSession": true,
+                "messageDialogBoxService":          this.messageDialogBoxService,
+                "handleLockInSameSession":          () => {
+                    this.updateLockStatus(data.lockSn, false);
+                },
+                "handleLockInOtherSession": () => {
+                    this.domain.screenViewOnly = true;
+                    this.screenIsViewOnly = true;
+                    if (setScreenViewOnlyMethod) {
+                        setScreenViewOnlyMethod(true);
+                    }
+                    this.updateLockStatus(0, true);
+                },
+                "onClickOkInPrompt": () => this.resetEditFlags()
+            });
+        }
+    }
+
+    resetEditFlags() {
+        this.domain.saveDataDisable = true;
     }
     
     getLoginIdGridColumns(lang: Map<string, string>): TipGridColumn[] {

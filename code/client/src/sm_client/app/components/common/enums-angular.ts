@@ -897,7 +897,6 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
     ASSET_INVENTORY_LIST_GENERIC_NAME = "assetInventoryListGenericName",
     ASSET_INVENTORY_LIST_GRID_CONTAINER = "assetInventoryGridContainer",
 
-
   // AC > Login ID
   ACCESS_CONTROL_LOGIN_ID_LIST_GRID_CONTAINER = "accessControlLoginIdListGridContainer",
   ACCESS_CONTROL_LOGIN_ID_LIST_GENERIC_NAME = "accessControlLoginIdListGenericName",
@@ -1002,7 +1001,57 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   NEW_SPEC_CRIT_WIZ_LIST_GENERIC_NAME = "newSpecCriteriaWizListGridGenericName",
   PREV_SPEC_CRIT_WIZ_LIST_GRID_CONTAINER = "prevSpecCriteriaWizListGridContainer",
   PREV_SPEC_CRIT_WIZ_LIST_GENERIC_NAME = "prevSpecCriteriaWizListGridGenericName",
+  // CH Type
+  CH_TYPE_LIST_GRID_CONTAINER = 'chTypeListGridContainer',
+  CH_TYPE_LIST_GRID_GENERIC_NAME = 'chtypelist',
+  COMPLAINT_HANDLING_ACTION_HISTORY_GRID_CONTAINER = "chActionHistoryGridContainer",
+  COMPLAINT_HANDLING_ACTION_HISTORY_GENERIC_NAME = "chActionHistoryGenericName",
+  CH_TYPE_REL_CA_TYPE_GRID_CONTAINER = 'chTypeRelCaTypeGridContainer',
+  CH_TYPE_REL_CA_TYPE_GRID_GENERIC_NAME = 'chTypeRelCaTypeGridGenericName',
+  CH_TYPE_REL_CAUSE_CODE_GRID_CONTAINER = 'chTypeRelCauseCodeGridContainer',
+  CH_TYPE_REL_CAUSE_CODE_GRID_GENERIC_NAME = 'chTypeRelCauseCodeGridGenericName',
+  CH_TYPE_REL_SOURCE_CODE_GRID_CONTAINER = 'chTypeRelSourceCodeGridContainer',
+  CH_TYPE_REL_SOURCE_CODE_GRID_GENERIC_NAME = 'chTypeRelSourceCodeGridGenericName',
+  CH_TYPE_REL_PROCESS_REPORT_TYPE_GRID_CONTAINER = 'chTypeRelProcessReportTypeGridContainer',
+  CH_TYPE_REL_PROCESS_REPORT_TYPE_GRID_GENERIC_NAME = 'chTypeRelProcessReportTypeGridGenericName',
+  CH_TYPE_REL_PRODUCT_GROUP_GRID_CONTAINER = 'chTypeRelProductGroupGridContainer',
+  CH_TYPE_REL_PRODUCT_GROUP_GRID_GENERIC_NAME = 'chTypeRelProductGroupGridGenericName',
+  CH_TYPE_REL_PRODUCT_SUB_GROUP_GRID_CONTAINER = 'chTypeRelProductSubGroupGridContainer',
+  CH_TYPE_REL_PRODUCT_SUB_GROUP_GRID_GENERIC_NAME = 'chTypeRelProductSubGroupGridGenericName',
+  CH_TYPE_REL_PROGRAM_CODE_GRID_CONTAINER = 'chTypeRelProgramCodeGridContainer',
+  CH_TYPE_REL_PROGRAM_CODE_GRID_GENERIC_NAME = 'chTypeRelProgramCodeGridGenericName',
+  CH_TYPE_REL_COMPLAINT_CODE_GRID_CONTAINER = 'chTypeComplaintCodeGridContainer',
+  CH_TYPE_REL_COMPLAINT_CODE_GRID_GENERIC_NAME = 'chTyperelComplaintCodeGridGenericName',
+  CH_TYPE_REL_APPROVAL_GROUP_GRID_CONTAINER = 'chTypeRelApprovalGroupGridContainer',
+  CH_TYPE_REL_APPROVAL_GROUP_GRID_GENERIC_NAME = 'chTypeRelArrovalGroupGridGenericName',
 
+    //CH Grids
+    COMPLAINT_HANDLING_LIST_GRID_CONTAINER = 'chListGridContainer',
+    COMPLAINT_HANDLING_LIST_GENERIC_NAME = 'chlist',
+    CH_SUBSCRIPTION_GRID_CONTAINER = "chSubscriptionGridContainer",
+    CH_SUBSCRIPTION_GRID_GENERIC_NAME = "chSubscriptionGridGenericName",
+    CH_KEY_DATA_GRID_CONTAINER = "keyDataGridContainer",
+    CH_KEY_DATA_GRID_GENERIC_NAMES = "keyDataGridGenericName",
+    CH_LIST_PIVOT_GRID_CONTAINER = "chListPivot",
+    CH_LIST_PIVOT_GRID_GENERIC_NAME = 'chListPivotGeneric',
+    CH_IDENT_TRACE_BY_SERIAL_GRID_CONTAINER = 'traceBySerialGridContainer',
+    CH_IDENT_TRACE_BY_SERIAL_GRID_GENRIC_NAME = 'traceBySerialGridGenericName',
+    CH_PROD_COMP_STANDARD_DISP_GRID_CONTAINER = 'standardDispoGridContainer',
+    CH_PROD_COMP_STANDARD_DISP_GRID_GENERIC_NAME = 'standardDispoGridGenericName',
+    CH_PROD_COMP_SERIAL_ASSIGN_GRID_CONTAINER = 'chProductComplaintSerialAssignGridContainer',
+    CH_PROD_COMP_SERIAL_ASSIGN_GRID_GENERIC_NAME = 'chProductComplaintSerialAssignGridGenericName',
+    CH_PROD_COMP_TRACE_GRID_CONTAINER = 'chProductComplaintTraceGridContainer',
+    CH_PROD_COMP_TRACE_GRID_GENERIC_NAME = 'chProductComplaintTraceGridGenericName',
+    CH_PROD_COMP_LETTER_LIST_GRID_CONTAINER = 'chProductComplaintLetterListGridContainer',
+    CH_PROD_COMP_LETTER_LIST_GRID_GENERIC_NAME = 'chProductComplaintLetterListGridGenericName',
+    CH_PROD_COMP_ASSIGN_GRID_CONTAINER = 'chProductComplaintAssignGridContainer',
+    CH_PROD_COMP_ASSIGN_GRID_GENERIC_NAME = 'chProductComplaintAssignGridGenericName',
+    CH_PROD_COMP_LOGIN_GRID_CONTAINER = 'chProductComplaintLoginIdGridContainer',
+    CH_PROD_COMP_LOGIN_GRID_GENERIC_NAME = 'chProductComplaintLoginIdGridGenericName',
+    CH_CA_CO_LOGIN_GRID_CONTAINER = 'chCauseCorrectiveLoginIdGridContainer',
+    CH_CA_CO_LOGIN_GRID_GENERIC_NAME = 'chCauseCorrectiveLoginIdGridGenericName',
+
+ //Approval Group Maintenance
   // CM Type
   CM_TYPE_LIST_GRID_CONTAINER = 'cmTypeListGridContainer',
   CM_TYPE_LIST_GRID_GENERIC_NAME = 'cmTypeListGridGenericName',
@@ -1093,6 +1142,10 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   RI_SPECIFIC_CRITERIA_CUSTOM_DATA_GRID_CONTAINER = "riSpecificCritCustomDataGridContainer",
   RI_SPECIFIC_CRITERIA_CUSTOM_DATA_GRID_GENERIC_NAME = "riSpecificCritCustomDataGridGenericName",
 
+  // CH -> Approvals
+    CH_APPROVALS_GRID_CONTAINER = 'chApprovalsGridContainer',
+    CH_APPROVALS_GRID_GENERIC_NAME = 'chApprovalsGridGenericName',
+
 }
 
 export enum FIND_FORM_USE_CASES {
@@ -1182,6 +1235,7 @@ export const frequencyTypeList: BasicDropdownElement[] = [ {
   "id":   'Y',
   "name": 'Year'
 } ];
+
 export enum SUPPLIER_PERFORMANCE_ACTIVITY_TYPE {
     NONE = "N",
     RECEIVE = "R",
@@ -1200,4 +1254,23 @@ export enum SUPPLIER_PERFORMANCE_BY_MONTH_TYPE {
     PREVIOUS= "P",
     SPECIFIC= "S",
     RANGE= "R",
+}
+
+export enum MESSAGE_TYPE {
+  INFO,
+  ERROR,
+  WARNING
+}
+
+export enum MODULE_NAME {
+  AM = 'AM',
+  NC = 'NC',
+  CA = 'CA',
+  CH = 'CH',
+  DM = 'DM',
+  SFE = 'SFE',
+  APQ = 'APQ',
+  FME = 'FME',
+  RSK = 'RSK',
+  CM = 'CM',
 }

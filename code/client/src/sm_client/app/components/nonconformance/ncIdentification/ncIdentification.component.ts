@@ -556,8 +556,6 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             this.ncsn = this.ncData.ncsn;
             this.ncType = this.ncData.ncTypeObject ? this.ncData.ncTypeObject : this.domain.getNcType();
             this.setHoldRelData();
-            this.initUISortingOptions();
-            this.loadNcIdentificationData();
             this.serialsAlreadyAssigned = false;
             if (this.tipSharedService.dataService.nonconformSavedData.childNcCreating) {
                 // Creating new Child NC from Disposition and Discrepancy
@@ -644,6 +642,8 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             } else if (this.stateParams.isCreateFromOtherMod) {
                 this.assignDataFromOtherModToNc();
             }
+            this.initUISortingOptions();
+            this.loadNcIdentificationData();
             this.getAssociatedWo();
         }
         this.loadTraceBySerialGridData();

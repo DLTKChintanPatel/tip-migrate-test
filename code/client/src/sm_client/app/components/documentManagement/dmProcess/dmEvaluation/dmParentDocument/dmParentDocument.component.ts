@@ -76,6 +76,7 @@ import {
     LinkedNcCreationParams, LinkedNcEmittedEventsType,
     TipLinkedNcCreationPromptComponent
 } from "../../../../tipProcessComponents/linkedNcCreationPrompt/linkedNcCreationPrompt.component";
+import { FileFormComponent, FileFormParamsType, FileFormSubmitEvent } from "src/sm_client/app/components/common/findFormAngular/fileForm/fileForm.component";
 
 @Component({
     selector: 'dmParentDocument',
@@ -134,11 +135,16 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
     @ViewChild(TipLinkedNcCreationPromptComponent) set linkedNcCreationPromptInit(element: TipLinkedNcCreationPromptComponent) {
         this.linkedNcCreationPrompt.componentSetter(element);
     }
+    fileForm = new LazyLoadedChildHelper<FileFormComponent>();
+    @ViewChild(FileFormComponent) set fileFormInit(element: FileFormComponent) {
+        this.fileForm.componentSetter(element);
+    }
     @ViewChild(TipZoomMemoFormComponent) zoomMemoForm: TipZoomMemoFormComponent;
 
     @ViewChild(TipAdminUiDrawerComponent) adminUiDrawer: TipAdminUiDrawerComponent;
     @ViewChildren(TipQaUiComponent) elementComponentList!: QueryList<TipQaUiComponent>;
-    @ViewChildren(DxHtmlEditorComponent) agingCommentsComponent!: QueryList<DxHtmlEditorComponent>;
+    @ViewChild('checkOutCommentsContainer') checkOutCommentsComponent: DxHtmlEditorComponent;
+    @ViewChild('checkInCommentsContainer') checkInCommentsComponent: DxHtmlEditorComponent;
     
 	criticalView: TipQaUiElement[] = [];
 	projectView: TipQaUiElement[] = [];
@@ -192,6 +198,7 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
     treeListOptions: TipTreeListConfig<DocumentFamilyTreeView>;
     zoomElement: TipQaUiElement;
     chartWidth: string = "col-md-12";
+    fileParams: FileFormParamsType;
     displayCheckOutModalResolve: (value: {success: boolean, comment: string}) => void;
     displayCheckInModalResolve:(value: {success: boolean, comment: string}) => void;
     displayUndoCheckOutModalResolve:(value: boolean) => void;
@@ -207,6 +214,7 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
 		super.onInit();
 		this.stateName = this.tipSharedService.stateInfoService.getCurrentState();
         this.domain.loginIdFindFormOkMethod = this.loginIdFindFormGridClickOK.bind(this);
+        this.domain.locationFindFormGridClickOKMethod = this.locationFindFormGridClickOK.bind(this);
         this.initAttachmentBars();
         this.domain.updateDmType = this.updateDMType.bind(this);
         this.domain.openZoomMemoForm = this.openZoomMemoForm.bind(this);
@@ -286,6 +294,7 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
         if (this.isFromUIConfiguration && this.userData.isWebAdmin) {
             this.adminUiDrawer.handleAdminUIPaneOpenClose("parentDocumentId", false);
         }
+        this.getEditorConfig();
         this.activate();
     }
 
@@ -894,7 +903,7 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
         }
     }
 
-    clickDownload(includeReportHeader): void {
+    clickDownload(includeReportHeader: boolean): void {
         if (this.isFromUIConfiguration) {
             return;
         }
@@ -921,7 +930,7 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
                 "_csrf": data._csrf
             };
             return this.tipDownloadFileComponent.downloadFileFromServer(
-                {method: "PUT", name: 'dm/printReportHeader', fields: downloadFileParams});
+                {method: "PUT", name: 'downloadDMDocument', fields: downloadFileParams});
         }
     }
 
@@ -1315,23 +1324,16 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
     }
 
     openCheckInLegacy() {
-        let params = {
-            "url":       null,
-            "addParams": {},
+        this.fileParams = {
             "multi":     false,
             "nameMatch": this.domain.dmData.dmRecord.filename,
             "nameError": this.vari[0].CHECK_IN_DOCUMENT_ERROR_ON_NEW_DOC
         };
-        // TODO: Migration after fileform is done
-        // this.domain.findFormLoaded.tipfileform = true;
-        // setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
-        //     openFileForm(this, params);
-        // }, 0);
+        this.fileForm.loadComponent().then(element => element.openFileForm());
     }
-    submitFiles(files) {
-        // TODO: Migration after fileform is done
-        // this.fileRef = files[0];
-        // this.preparedCheckInFileLegacy(this.fileRef);
+    submitFiles(files: FileFormSubmitEvent) {
+        this.fileRef = files[0];
+        this.preparedCheckInFileLegacy(this.fileRef);
     }
 
     checkInPrepareLegacy(): void {
@@ -1890,7 +1892,7 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
 
     enableLink(): void {
         if (this.domain.dmData.dmRecord && this.domain.dmData.dmRecord.docLinkFrom && this.domain.dmData.dmRecord.dmStatus == "WE") {
-            this.lookUpUIElementById.get("relink").isReadOnly = false;
+            this.lookUpUIElementById.get("relink").isDisabled = false;
         }
     }
 
@@ -2162,7 +2164,7 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
             }
             if (this.lookUpUIElementById.get("programCode")) {
                 this.lookUpUIElementById.get("programCode").isRequired = false;
-                if (this.domain.dmData.dmType.dmTypeExt.programValidate === "V") {
+                if (this.domain.dmData.dmType.dmTypeExt?.programValidate === "V") {
                     this.lookUpUIElementById.get("programCode").isRequired = true;
                 }
             }
@@ -2898,7 +2900,7 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
                 "elementType":             "button",
                 "displayLabelID":          "RE-LINK",
                 "isVisible":               true,
-                "isReadOnly":              true,
+                "isDisabled":              true,
                 "ngClickEvent":            this.relinkClick.bind(this),
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
@@ -3186,7 +3188,8 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
 
     getEditorConfig() {
         let editorConfig = getDefaultHtmlEditorConfig();
-        this.agingCommentsComponent.forEach(component => setHtmlConfigToComponent(component, editorConfig));
+        setHtmlConfigToComponent(this.checkOutCommentsComponent, editorConfig);
+        setHtmlConfigToComponent(this.checkInCommentsComponent, editorConfig);
     }
 
     allowObsVdDocPrint(): boolean {

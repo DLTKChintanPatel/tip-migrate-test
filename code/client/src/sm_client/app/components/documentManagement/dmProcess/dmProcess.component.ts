@@ -107,7 +107,6 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
     loginIdFindFormField: string;
     reassign: {"loginId"?: string, "emailId"?: string};
     goToApprovals: boolean;
-    screenIsViewOnly: boolean;
     documentReverseCommentModel: string;
     errorMessageShow: boolean;
     documentReassignCommentModel: string;
@@ -137,7 +136,7 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
         this.domain.allAttachmentBarComponents = [];
         this.reassign = {};
         this.pwAdmin = {};
-        this.domain.dmData.dmRecord = {};
+        this.domain.dmData.dmRecord = this.domain.dmData.dmRecord ?? {};
         this.dmTypeListGridContainer = GRID_CONTAINERS_GENERIC_NAMES.DM_TYPE_LIST_GRID_CONTAINER;
         let isReadOnlyScreen = (this.userData.menuAccessMap.DMfrmDmProcess646 && this.userData.menuAccessMap.DMfrmDmProcess646.accessType == "E" ? false : true);
         if (!isReadOnlyScreen && this.domain.saveDataDisable && this.domain.selectedListRow) {
@@ -1178,38 +1177,6 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
         this.listGridSelect(this.domain.getCurrentGridResults()[this.domain.currentDmRecordIndex], false, true);
     }
 
-    onNotificationArrived(data: RecordLockStatusDTO, setScreenViewOnlyMethod: Function): void {
-        if (data.isLocked && data.lockedBy != this.userData.loginId) {
-            this.domain.screenViewOnly = true;
-            this.screenIsViewOnly = true;
-            if (setScreenViewOnlyMethod) {
-                setScreenViewOnlyMethod();
-            }
-            let message = generateRecordLockInfoMessage(this.vari, data);
-            this.domain.recordLockStatusMessage = lodash.cloneDeep(message);
-            this.domain.lockedByOther = true;
-            this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-            });
-        } else if (data.isLocked && data.lockedBy == this.userData.loginId) {
-            this.handleRecordLockForSameUserOnNotificationArrived(data, "DM", {
-                "showPromptIfLockedInOtherSession": true,
-                "messageDialogBoxService":          this.messageDialogBoxService,
-                "handleLockInSameSession":          () => {
-                    this.updateLockStatus(data.lockSn, false);
-                },
-                "handleLockInOtherSession": () => {
-                    this.domain.screenViewOnly = true;
-                    this.screenIsViewOnly = true;
-                    if (setScreenViewOnlyMethod) {
-                        setScreenViewOnlyMethod(true);
-                    }
-                    this.updateLockStatus(0, true);
-                },
-                "onClickOkInPrompt": () => this.resetEditFlags()
-            });
-        }
-    }
-
     disallowReverse(): boolean {
         //defaults no record or record edited
         if (this.domain.lockedByOther) {
@@ -1875,10 +1842,6 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
             this.domain.dispatchEvent("DM_CANCEL_CHANGES");
             this.unlockDm();
         });
-    }
-
-    resetEditFlags() {
-        this.domain.saveDataDisable = true;
     }
     
     drilldownAssignedTo(): void {
