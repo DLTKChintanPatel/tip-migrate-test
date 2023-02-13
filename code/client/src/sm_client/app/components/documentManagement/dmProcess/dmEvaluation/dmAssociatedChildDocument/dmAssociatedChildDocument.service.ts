@@ -1,6 +1,8 @@
-// LINT_TAG 3570CE128B6B4D9733315BCA19857E4CB5B734BD80D64DD40F1705E74D664E2D
-'use strict';
 import { Injectable } from '@angular/core';
+import { map } from 'rxjs/operators';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { DmDocumentManagementRequestDTO } from 'src/sm_client/app/common/dataservice/dto/dmDocumentManagementRequestDTO.model';
+import { DmDocumentRequestDTO } from 'src/sm_client/app/common/dataservice/dto/dmDocumentRequestDTO.model';
 import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
 
@@ -8,6 +10,17 @@ import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
     providedIn: 'root',
 })
 export class DmAssociatedChildDocumentService{
+
+    constructor(private angularDataService: AngularDataService) {
+    }
+    
+    saveOrUpdateDmDocument(request: DmDocumentManagementRequestDTO) {
+        return this.angularDataService.saveOrUpdateDmDocument(request).pipe(map(result => result.body));
+    }
+
+    getDmDocument(request: DmDocumentRequestDTO) {
+        return this.angularDataService.getDmDocument(request).pipe(map(result => result.body));
+    }
 
     getGridColumns(lang: Map<string, string>): TipGridColumn[] {
         let columns: TipGridColumn[] = [
@@ -103,7 +116,5 @@ export class DmAssociatedChildDocumentService{
             }
         ];
         return columns;
-    }
-    constructor() {
     }
 }

@@ -99,7 +99,9 @@ import { DataSegmentExportModule } from "./dataSegmentExportAngular/dataSegmentE
 import { AssetInventoryModule } from "./codeMaintenance/assetInventory/assetInventory.module";
 import { LoginIdModule } from "./accessControl/loginId/loginId.module";
 import { IssuedToUpdateModule } from "./gageAndTool/process/transactions/issuedToUpdate/issuedToUpdate.module"
+
 import { DmTypeModule } from "./codeMaintenance/dmType/dmType.module";
+
 import { GageRRModule } from "./gageAndTool/process/gageRR/gageRR.module";
 import { OperationCodeModule } from "./codeMaintenance/operationCode/operationCode.module";
 import { RecordToolUsageModule } from "./gageAndTool/process/transactions/recordToolUsage/recordToolUsage.module"
@@ -111,6 +113,8 @@ import { RiParametersModule } from "./riAdministration/riParameters/riParameters
 import { RiSpecificCriteriaModule } from "./riAdministration/riSpecificCriteria/riSpecificCriteria.module";
 import { ChangeManagementModule } from "./changeManagement/changeManagement.module";
 import { DmProcessModule } from "./documentManagement/dmProcess/dmProcess.module";
+
+import { ChTypeModule } from "./complaintHandling/chAdministration/chModuleSetup/chType/chType.module";
 
 
 @NgModule({
@@ -225,6 +229,7 @@ import { DmProcessModule } from "./documentManagement/dmProcess/dmProcess.module
     ProcessMonthlyResultsModule,
     ApprovalGroupModule,
     SpecificCriteriaModule,
+    ChTypeModule,
     CmTypeModule,
     DataSegmentExportModule,
     RiParametersModule,

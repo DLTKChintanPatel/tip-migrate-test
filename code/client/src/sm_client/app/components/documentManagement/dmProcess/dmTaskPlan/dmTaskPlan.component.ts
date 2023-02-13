@@ -1148,4 +1148,10 @@ export class DmTaskPlanComponent extends DmProcessCommonController implements On
             this.gridKey.header = data[0].header;
         }
     }
+
+    onCellValueChanged(options, event) {
+		options.setValue(event.value);
+	}
+
+
 }

@@ -515,39 +515,6 @@
     </div>
 </div>
 
-<!-- Subscription Modal -->
-<!-- <div class="modal" id="dmSubscriptionModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
-    <div class="modal-dialog modal-lg" role="document" style="margin-top: 50px;">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h5 class="modal-title text-center">{{vari[0].DM_SUBSCRIPTIONS}}</h5>
-            </div>
-            <div class="modal-body">
-                <div class="row">
-                    <div class="col-md-12">
-                        <div class="pull-right">
-                            <button class="btn" title="New" [disabled]="subEdited" (click)="addSubRelation()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
-                            <button class="btn" title="Delete" [disabled]="subEdited" (click)="toggleSubDelete()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
-                            <button class="btn" title="Save" [disabled]="!subEdited" (click)="saveSubRelationChanges()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
-                            <button class="btn" title="Cancel" [disabled]="!subEdited" (click)="toggleSubscribe()"><i class="glyphicon glyphicon-remove noMargin"></i></button>     
-                        </div>
-                    </div>
-                </div>
-                <br>
-                <div class="row">
-                    <div class="col-md-12">
-                        <tipgrid gridcontainer="dmSubscriptionGridContainer" gridconfig="dmSubscriptionGridConfig"
-                            results="dmSubscriptionGridData"></tipgrid>
-                    </div>
-                </div>
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-primary" [disabled]="subEdited" data-dismiss="modal">{{vari[0].OK}}</button>
-            </div>
-        </div>
-    </div>
-</div> -->
-
 <!-- loginIdModal model -->
 <div class="modal" id="forceLoginIdModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
@@ -589,5 +556,5 @@
 <tip-login-id-find-form [lang]="vari[0]" *ngIf="domain.loginIdFindForm.componentLoaded" (onOkClicked)="loginIdFindFormClickOK($event)"></tip-login-id-find-form>
 <tip-audit-find-form [lang]="vari[0]" *ngIf="domain.auditFindForm.componentLoaded" (onOkClicked)="domain.auditFindFormOkMethod($event)"></tip-audit-find-form>
 <tip-receiver-find-form [lang]="vari[0]" *ngIf="domain.receiverFindForm.componentLoaded" (onOkClicked)="domain.receiverFindFormOkMethod($event)"></tip-receiver-find-form>
-<tip-location-find-form [lang]="vari[0]" *ngIf="domain.locationFindForm.componentLoaded" (onOkClicked)="locationFindFormGridClickOK($event)"></tip-location-find-form>
+<tip-location-find-form [lang]="vari[0]" *ngIf="domain.locationFindForm.componentLoaded" (onOkClicked)="domain.locationFindFormGridClickOKMethod($event)"></tip-location-find-form>
 <tip-po-number-find-form [lang]="vari[0]" *ngIf="domain.poNumberFindForm.componentLoaded" (onOkClicked)="domain.poNumberFindFormOkMethod($event)"></tip-po-number-find-form>

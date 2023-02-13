@@ -79,7 +79,7 @@ export class DmApprovals extends DmProcessCommonController implements OnInit, On
         this.domain.sName = this.stateName;
         this.nextOrder = 0;
         if (!this.vari) {
-           this.subscribeToEventQueueService(this.domain, 'LANGUAGE_READY',  () => {
+            this.tipSharedService.rootScope.$on('LANGUAGE_READY', () => {
                 this.vari = this.dataService.returnLanguage();
                 this.dmApprovalsGridConfig = this.getApprovalsGridConfig();
             });
@@ -105,7 +105,7 @@ export class DmApprovals extends DmProcessCommonController implements OnInit, On
         }
 		this.activate();
         
-        this.getEditorConfig()
+        this.getEditorConfig();
 	}
 
     activate(): void {

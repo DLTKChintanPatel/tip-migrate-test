@@ -195,7 +195,7 @@ type FindFormDataType = {
     shortDesc?: string;
 }
 
-type StandardTextFindFormOkClickEvent = {
+export type StandardTextFindFormOkClickEvent = {
     memoText: string;
     attachmentGrp: number;
     attachmentGrpUpdated: boolean;
