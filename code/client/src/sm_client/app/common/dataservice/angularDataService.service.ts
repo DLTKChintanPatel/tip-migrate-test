@@ -1817,6 +1817,8 @@ import { ChActionHistoryResponseDTO } from './dto/chActionHistoryResponseDTO.mod
 import { DateRequestDTO } from './dto/dateRequestDTO.model';
 import { DateResponseDTO } from './dto/dateResponseDTO.model';
 import { DmDocumentResultDTO } from './dto/dmDocumentResultDTO.model';
+import { GetRiTransactListRequestDTO } from './dto/getRiTransactListRequestDTO.model';
+import { GetRiTransactListResponseDTO } from './dto/getRiTransactListResponseDTO.model';
 
 
 const HTTP = new WeakMap();
@@ -7713,6 +7715,10 @@ getExportLicenseAuditTrailData(params: ExportLicenseGetRequestDTO) {
 
     getChActionHistoryList(params: ChBaseDTO) {
         return this.doPut<ChActionHistoryResponseDTO>('ch/actionHistory', params);
+    }
+
+    getRiTransactList(params: GetRiTransactListRequestDTO) {
+        return this.doPut<GetRiTransactListResponseDTO>('ri/getRiTransactList', params);
     }
 
 }
