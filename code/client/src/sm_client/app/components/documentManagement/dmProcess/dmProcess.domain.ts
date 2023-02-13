@@ -222,7 +222,8 @@ export class DmProcessDomain extends EventQueueService<DmDomainEvents,any> imple
             "released":     null,
             "releasedList": [],
             "history":      [],
-            "keyword":      []
+            "keyword":      [],
+            "dmType":       {}
         };
 
         this.copyDmData = null;
@@ -239,7 +240,8 @@ export class DmProcessDomain extends EventQueueService<DmDomainEvents,any> imple
             "released":     null,
             "releasedList": [],
             "history":      [],
-            "keyword":      []
+            "keyword":      [],
+            "dmType":       {}
         };
     }
 

@@ -23,6 +23,11 @@ import { DmChildDocs } from 'src/sm_client/app/common/dataservice/domain/dmChild
 import { CleanUpEvents, StateTransitionInfo } from 'src/sm_client/app/components/baseComponent.controller';
 import { DmDocument } from 'src/sm_client/app/common/dataservice/domain/dmDocument.model';
 import { TipAuditTrailComponent } from 'src/sm_client/app/components/tipProcessComponents/tip-audit-trail/tip-audit-trail.component';
+import { DmDocumentManagementRequestDTO } from 'src/sm_client/app/common/dataservice/dto/dmDocumentManagementRequestDTO.model';
+import { copyProperties } from 'src/sm_client/app/utils/objectUtils';
+import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
+import { Observable } from 'rxjs';
+import { map } from 'rxjs/operators';
 
 @Component({
     selector: 'dm-associated-child-document',
@@ -178,6 +183,20 @@ export class DmAssociatedChildDocument extends DmProcessCommonController impleme
                 }
                 this.selectedRelationOriginalData = lodash.cloneDeep(this.selectedRelation);
             }
+        };
+
+        gridConfig.onRowUpdating = (e) => {
+            $log.info('onRowUpdating', e);
+            e.cancel = new Promise((resolve) => {
+                if ( ( e.oldData.childDmsn != e.newData.childDmsn ) && e.newData.childDmsn ) {
+                    this.getDmDocument(e.newData.childDmsn).subscribe(docTitle => {
+                        e.key.childTitile = docTitle;
+                        resolve();
+                    });
+                } else {
+                    resolve();
+                }
+            });
         };
 
         return gridConfig;
@@ -380,30 +399,30 @@ export class DmAssociatedChildDocument extends DmProcessCommonController impleme
         if (this.domain.copyDmData && this.domain.copyDmData.dmRecord && this.domain.copyDmData.dmRecord.dmsn) {
             this.unlockDocument();
         }
-        let params: DmDocument = lodash.cloneDeep(this.domain.dmData.dmRecord);
+        let params: DmDocumentManagementRequestDTO;
+        copyProperties(this.domain.dmData.dmRecord, params);
         params.keywordsUpdated = false;
         if (this.domain.dmData && this.domain.dmData.attachedDocuments && this.domain.dmData.attachedDocuments.length > 0) {
-            params.createAttach = this.domain.dmData.attachedDocuments[0];
             params.filename = this.domain.dmData.attachedDocuments[0].filename;
         }
         params.docReviewDate = params.docReviewDate ? dateToFrmtDate(params.docReviewDate) : null;
-        this.dataService.saveOrUpdateDmDocument(params).then(data => {
-            if (data.data.message && data.data.message != "AUTO_PROCESS") {
-                this.handleValidationErrors(data.data.message);
-            } else if (data.data.dmDocument) {
+        this.relationService.saveOrUpdateDmDocument(params).subscribe(data => {
+            if (data.message && data.message != "AUTO_PROCESS") {
+                this.handleValidationErrors(data.message);
+            } else if (data.dmDocument) {
                 if (!this.domain.dmData.dmRecord.dmsn) {
-                    this.domain.dmResults.push(data.data.dmDocument);
-                    this.domain.getCurrentGridResults().push(data.data.dmDocument);
+                    this.domain.dmResults.push(data.dmDocument);
+                    this.domain.getCurrentGridResults().push(data.dmDocument);
                     this.domain.currentDmRecordIndex = this.domain.getCurrentGridResults().length - 1;
-                    this.domain.selectedListRow = data.data.dmDocument;
+                    this.domain.selectedListRow = data.dmDocument;
                 }
-                this.domain.dmData.dmRecord = data.data.dmDocument;
+                this.domain.dmData.dmRecord = data.dmDocument;
                 //Original copy for use
                 this.domain.createNewDisable = false;
                 this.domain.deleteDisable = false;
                 this.domain.saveDataDisable = true;
                 this.domain.makeDmCopy();
-                // if (data.data.message && data.data.message === "AUTO_PROCESS") {
+                // if (data.message && data.message === "AUTO_PROCESS") {
                 //     this.scope.$emit("PROCESS_DM", "PROCESS_DM");
                 // }
                 if (this.domain.relationDataEdited) {
@@ -420,5 +439,16 @@ export class DmAssociatedChildDocument extends DmProcessCommonController impleme
                 element.showAuditTrail("DM", this.domain.dmData.dmRecord.dmsn, this.domain.dmData.dmRecord.businessUnit)
             })
         
+    }
+
+    getDmDocument(childDmsn: number) {
+        let params: DmDocumentRequestDTO = {
+            "dmsn":         childDmsn,
+            "businessUnit": this.userData.businessUnit
+        };
+        return this.relationService.getDmDocument(params).pipe(map(data => data.docTitle));
+            // .subscribe(data => {
+            //     return data.docTitle;
+            // });
     }
 }

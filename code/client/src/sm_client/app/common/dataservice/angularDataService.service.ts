@@ -7334,8 +7334,12 @@ getExportLicenseAuditTrailData(params: ExportLicenseGetRequestDTO) {
         return this.doPut<RiCriteriaUsageListResponseDTO>('ri/getRiSpecUsage', params);
     }
 
-
     getNextDateInRange(params: DateRequestDTO) {
         return this.doPut<DateResponseDTO>('getNextDateInRange', params);
     }
+
+    getDmDocument(params: DmDocumentRequestDTO) {
+        return this.doPut<DmDocumentResultDTO>('sm/getDmDocument', params);
+    }
+
 }
