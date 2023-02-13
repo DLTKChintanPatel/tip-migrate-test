@@ -2112,34 +2112,34 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
         }
     }
 
-    onNotificationArrived(data) {
-        if ( data.isLocked && data.lockedBy != this.userData.loginId) {
-            this.setScreenViewOnly(true);
-            let message = this.generateRecordLockInfoMessage(data);
-            this.domain.recordLockStatusMessage = lodash.cloneDeep(message);
-            this.domain.lockedByOther = true;
-            this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-            });
-        } else if (data.isLocked && data.lockedBy == this.userData.loginId) {
-            this.domain.recordLockStatusMessage = this.generateRecordLockInfoMessage(data);
-            this.handleRecordLockForSameUserOnNotificationArrived(data, "IP", {
-                "showPromptIfLockedInOtherSession": true,
-                "messageDialogBoxService":          this.messageDialogBoxService,
-                "handleLockInSameSession":          () => {
-                    this.updateLockStatus(data.lockSn, false);
-                },
-                "handleLockInOtherSession": () => {
-                    this.setScreenViewOnly(true);
-                    this.updateLockStatus(0, true);
-                },
-                "onClickOkInPrompt": () => this.clearRecordChanged()
-            });
-        }
-    }
+    // onNotificationArrived(data) {
+    //     if ( data.isLocked && data.lockedBy != this.userData.loginId) {
+    //         this.setScreenViewOnly(true);
+    //         let message = this.generateRecordLockInfoMessage(data);
+    //         this.domain.recordLockStatusMessage = lodash.cloneDeep(message);
+    //         this.domain.lockedByOther = true;
+    //         this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+    //         });
+    //     } else if (data.isLocked && data.lockedBy == this.userData.loginId) {
+    //         this.domain.recordLockStatusMessage = this.generateRecordLockInfoMessage(data);
+    //         this.handleRecordLockForSameUserOnNotificationArrived(data, "IP", {
+    //             "showPromptIfLockedInOtherSession": true,
+    //             "messageDialogBoxService":          this.messageDialogBoxService,
+    //             "handleLockInSameSession":          () => {
+    //                 this.updateLockStatus(data.lockSn, false);
+    //             },
+    //             "handleLockInOtherSession": () => {
+    //                 this.setScreenViewOnly(true);
+    //                 this.updateLockStatus(0, true);
+    //             },
+    //             "onClickOkInPrompt": () => this.clearRecordChanged()
+    //         });
+    //     }
+    // }
 
-    clearRecordChanged() {
-        this.isInitiating = false;
-    }
+    // clearRecordChanged() {
+    //     this.isInitiating = false;
+    // }
 
     doTraceableCheckWarn ( field, etype ) {
         for ( let i = 0; i < this.domain.ipDto.serialList.length; i++ ) {

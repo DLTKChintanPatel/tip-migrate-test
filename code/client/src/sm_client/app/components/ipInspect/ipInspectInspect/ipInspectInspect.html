@@ -8,10 +8,10 @@
                 <button class="btn btn-md btn-sm btn-primary" [disabled]="!canEditIP() || (domain.inspectDetails.ipRec.inspStatus == 'C' && domain.inspectDetails.ipPwadmin.editClosedInsp == 'F')" (click)="openStandardRemarks()"> {{ vari[0].STANDARD_REMARK }}</button>
                 <button class="btn btn-md btn-sm btn-primary" [disabled]="!canEditIP() || !domain.selectedCriteria || (domain.inspectDetails.ipRec.inspStatus == 'C' && domain.inspectDetails.ipPwadmin.editClosedInsp == 'F')" (click)="createTimeStamp()"> {{ vari[0].TIMESTAMP }}</button>
                 <button class="btn btn-md btn-sm btn-primary" [disabled]="!canEditIP() || (domain.inspectDetails.ipRec.inspStatus == 'C' && domain.inspectDetails.ipPwadmin.editClosedInsp == 'F')" (click)="openAssetUsageEntryModal()"> {{ vari[0].RECORD_TOOLS }}</button>
-                <button class="btn btn-md btn-sm btn-primary" [hidden]="ipType.activateFaiButton == 'F'" [disabled]="!canEditIP() || ipType.activateFaiButton == 'F' || (domain.inspectDetails.ipRec.inspStatus == 'C' && domain.inspectDetails.ipPwadmin.editClosedInsp == 'F')" (click)="faiDetailOpen()"> {{ vari[0].FAI_DETAIL }}</button>
+                <button class="btn btn-md btn-sm btn-primary" [hidden]="ipType?.activateFaiButton == 'F'" [disabled]="!canEditIP() || ipType?.activateFaiButton == 'F' || (domain.inspectDetails.ipRec.inspStatus == 'C' && domain.inspectDetails.ipPwadmin.editClosedInsp == 'F')" (click)="faiDetailOpen()"> {{ vari[0].FAI_DETAIL }}</button>
                 <button class="btn btn-md btn-sm btn-primary" [hidden]="domain.ipSetup.enableIpCriteriaImport === 'F' || inspectionData.ipPwadmin.allowIpResultsImport === 'F'" [disabled]="!ipInspectInspectiongridCanEdit || restrictCriteriaOpForNotWaitingInsp || domain.inspectDetails.ipRec.inspStatus === 'W'" (click)="importIpCriteriaResults()">{{vari[0].IMPORT_CRITERIA_RESULTS}}</button>
-               <button class="btn btn-md btn-sm btn-primary" [disabled]="!canEditIP() || disableCustomButton()" (click)="customDataCalc()"> {{ vari[0].CUSTOM }}</button>
-               <button class="btn btn-md btn-sm btn-primary" [disabled]="!canEditIP() || disableMachineButton('inspCriteria')" (click)="machine('inspCriteria')" [hidden] = !hideAcceptForMachine()> {{ vari[0].MACHINE }}</button>
+               <button class="btn btn-md btn-sm btn-primary"  [disabled]="!canEditIP() || disableCustomButton()" (click)="customDataCalc()"> {{ vari[0].CUSTOM }}</button>
+               <button class="btn btn-md btn-sm btn-primary"  [disabled]="!canEditIP() || disableMachineButton('inspCriteria')" (click)="machine('inspCriteria')" [hidden] = !hideAcceptForMachine()> {{ vari[0].MACHINE }}</button>
                <button class="btn btn-md btn-sm btn-primary" [hidden] = "hideAcceptForMachine()" (click)="acceptPolingValueForMachineFunction()"> {{ vari[0].ACCEPT }}</button>
                <button class="btn btn-md btn-sm btn-primary" attr.title="{{vari[0].VIEW_OVERRIDE}}" (click)="openSkillLevelOverride()" [disabled]="!domain.selectedCriteria">{{vari[0].VIEW_OVERRIDE}}</button>
             </div>
@@ -50,11 +50,11 @@
                     <button class="btn btn-md btn-sm btn-default" (click)="zoomIn()" [disabled]="inspectionImage == transparentImage"><i class="fa fa-search-plus noMargin"></i></button>
                     <!--image-->
                     <!-- TODO -->
-<!--                     <div id="ipImageDiv" [ngStyle]="{'height':'390px','overflow': 'hidden', 'width':'100%'}">-->
-<!--                        <div #ipInspectionImageDiv id='ipInspectionImageDiv'  style='display:inline-block;width:100%; height:inherit' >-->
-<!--                            <img [src]="data:image/*;base64,{{inspectionImage}}" id="ipInspectionImage" style="height:inherit;display: block; margin-left: auto;margin-right: auto; height: 300px;" />-->
-<!--                        </div>-->
-<!--                    </div>-->
+                     <div #ipImageDiv id="ipImageDiv" [ngStyle]="{'height':'390px','overflow': 'hidden', 'width':'100%'}">
+                        <div #ipInspectionImageDiv id='ipInspectionImageDiv'  style='display:inline-block;width:100%; height:inherit' >
+                            <img [src]="image" id="ipInspectionImage" style="height:inherit;display: block; margin-left: auto;margin-right: auto; height: 300px;" />
+                        </div>
+                    </div>
                 </div>
             </div>
             <!-- right column-->
@@ -64,7 +64,7 @@
                     <button type="button" class="btn btn-primary" [hidden]="!instructionsExpanded" (click)="contractInstructions()" style="pointer-events: auto;cursor:pointer"><i class="glyphicon glyphicon-fullscreen noMargin"></i></button>
                 </div>
                 <!-- Result/Traceability No. -->
-                <div [hidden]="ipType.activateFaiRslt == 'F' || instructionsExpanded || resultRemarksExpanded">
+                <div [hidden]="ipType?.activateFaiRslt == 'F' || instructionsExpanded || resultRemarksExpanded">
                     <div class="row">
                         <div *ngIf = "criteriaAccountabilityType == 'P'" class="col-sm-12">
                             <label>{{vari[0].FAI_CERT_CONFORMANCE_NO}}</label>
@@ -94,9 +94,9 @@
                             <!-- TODO     -->
                              <dx-html-editor #InstructionsCommentsTextEditor
                                              [(value)]="domain.selectedCriteria.instructions"
-                                             [readOnly]="true"
                                              [disabled]="false">
                              </dx-html-editor>
+                             <!--                                             [readOnly]="true"-->
                          </div>
                     </div>
                 </div>
@@ -135,9 +135,10 @@
                         <!-- TODO     -->
                            <dx-html-editor #ResultsCommentsTextEditor
                                             [(value)]="domain.selectedCriteria.result"
-                                            [readOnly]="getResultTextEditingState()"
+
                                             [disabled]="false">
                             </dx-html-editor>
+                            <!--                                            [readOnly]="getResultTextEditingState()"-->
                         </div>
                     </div>
                 </div>
@@ -352,7 +353,7 @@
                         </button>
                         <button class="btn" title="Save" [disabled]="!editCustomDataRow" (click)="saveCustomDataChanges()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
                         <button class="btn" title="Cancel" [disabled]="!editCustomDataRow" (mousedown)="cancelCustomDataChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
-                        <button type="button" class="btn btn-primary center-block" attr.title="{{vari[0].OK }}" (click) = "customModalClickOk()"><div class="fixed-length" style="width: 60px;">{{ vari[0].OK }}</div></button>
+                        <button type="button" class="btn btn-primary center-block" data-dismiss="modal" attr.title="{{vari[0].OK }}" (click) = "customModalClickOk()"><div class="fixed-length" style="width: 60px;">{{ vari[0].OK }}</div></button>
                     </div>
 
                 </div>
@@ -375,7 +376,7 @@
 </div>
 
 <!-- Machine Data Modal -->
-<div class="modal" id="ipMachineModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel" width="20%">
+<div class="modal" #ipMachineModal id="ipMachineModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel" width="20%">
     <div class="modal-dialog" role="document" style="margin-top: 5px; margin-bottom: 5px">
         <div class="modal-content" >
             <div class="modal-header">
@@ -427,7 +428,7 @@
                     <div class = "col-md-3">
                     </div>
                     <div class="col-md-2">
-                        <button type="button" class="btn btn-primary center-block" attr.title="{{vari[0].OK }}" (click) = "machineDataPromptClickOk()" [disabled] = "disableMachineDataPromptOk()"><div class="fixed-length" style="width: 60px;">{{ vari[0].OK }}</div></button>
+                        <button type="button" class="btn btn-primary center-block" data-dismiss="modal" attr.title="{{vari[0].OK }}" (click) = "machineDataPromptClickOk()" [disabled] = "disableMachineDataPromptOk()"><div class="fixed-length" style="width: 60px;">{{ vari[0].OK }}</div></button>
                     </div>
                     <div class="col-md-2"></div>
                     <div class ="col-md-2">
@@ -496,7 +497,7 @@
 
 </tip-common-criteria-find-form>
 
-<tip-memo-text-find-form [lang]="vari[0]" [moduleType]="moduleType" (onOkClicked)="memoTextFindFormGridClickOK($event)">
+<tip-memo-text-find-form [lang]="vari[0]" [moduleType]="moduleType" [isStandardText]="true" (onOkClicked)="memoTextFindFormGridClickOK($event)">
 
 </tip-memo-text-find-form>
 
@@ -515,10 +516,9 @@
 
 </tip-asset-number-find-form>
 
-<tip-skill-level-override [lang]="vari[0]">
+<tip-skill-level-override [lang]="vari[0]" (onOkClicked) = "skillValidationDone($event)">
 
 </tip-skill-level-override>
-
 
 <!--//to do(arman)- these two directive are not migrated to Angular.-->
 <!--<tipcritrecmeasurementspopup lang='vari[0]' *ngIf="findFormLoaded.critRecordMeasurement" pagescope='vm'></tipcritrecmeasurementspopup>-->

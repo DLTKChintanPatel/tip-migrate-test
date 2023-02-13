@@ -225,7 +225,6 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
         }
         let displayAdminPane = false;
 
-        //this.handleAdminUIPaneOpenClose("ipInspectIdentParentId", displayAdminPane);
         this.subscribeToEventQueueService(this.domain, "RECORD_CHANGED_CHILD", (event) => {
            this.getData();
         });
@@ -287,7 +286,6 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
 
     changeState () {
         this.domain.setFlagChange( false );
-        //angular.element( '#warnOnUnSavedData' ).modal( 'hide' );
         if ( this.goingToStateWithoutSaving ) {
             cancelAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
                 this.tipSharedService.uiRouter.stateService.go( this.goingToStateWithoutSaving, {} );
@@ -312,16 +310,13 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
                 if (this.domain.ncHoldStatusWorkflow != true) {
                     this.checkNcWorkFlowValidation().then(() => {
                         this.domain.inspectDetails.ipRec.enumTypes =  this.domain.defaultIptype;
-                        //this.initUISortingOptions();
                         this.loadUiLayout();
                     });
                 } else {
                     this.domain.inspectDetails.ipRec.enumTypes =  this.domain.defaultIptype;
-                   // this.initUISortingOptions();
                     this.loadUiLayout();
                 }
             });
-            // }
         } else {
             this.domain.inspectDetails = {};
             this.domain.inspectDetails.ipRec = {};
@@ -1237,11 +1232,6 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
 
     createTipUiElementForNonUiConfigLabel(displayLabelID) {
         let localizationService:any, labelEditEnabled:any;
-        // let element =  {
-        //     "displayLabelID":displayLabelID,
-        //     "localizationService": localizationService,
-        //     "labelEditEnabled": labelEditEnabled
-        // };
         let element: TipQaUiElement =  {
             "displayLabelID": displayLabelID
         };
@@ -1253,9 +1243,6 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
         return element;
     }
 
-    // drilldownStartedBy () {
-    //     this.viewInfoDrilldown( this.domain.inspectDetails.ipRec.startedBy, this.vari[0].STARTED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO );
-    // }
     drilldownStartedBy(){
         this.infoDrillDown.loadComponent()
             .then(element => {
@@ -1268,7 +1255,6 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
     }
 
     drilldownWorkSupervisor () {
-        //this.viewInfoDrilldown( this.domain.inspectDetails.ipRec.workSupervisor, this.vari[0].WORK_SUPERVISOR, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO );
         this.infoDrillDown.loadComponent()
             .then(element => {
                 element.showInfoDrilldown(this.vari[0].WORK_SUPERVISOR, {
@@ -1279,7 +1265,6 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
             })
     }
     viewInfoDrilldown() {
-        //this.viewInfoDrilldown( this.domain.inspectDetails.ipRec.workSupervisor, this.vari[0].WORK_SUPERVISOR, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO );
         this.infoDrillDown.loadComponent()
             .then(element => {
                 element.showInfoDrilldown(this.vari[0].REVISED_BY, {
@@ -1300,10 +1285,6 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
             item.ngChangeEventName = "valChanged";
         } );
         // special readonly
-        // this.lookUpUIElementById["ipsn"].isReadOnly = true;
-        // this.lookUpUIElementById["typeCode"].isReadOnly = true;
-        // this.lookUpUIElementById["inspStatus"].isReadOnly = true;
-        // this.lookUpUIElementById["projectDesc"].isReadOnly = true;
         this.lookUpUIElementById.get("ipsn").isReadOnly = true;
         this.lookUpUIElementById.get("typeCode").isReadOnly = true;
         this.lookUpUIElementById.get("inspStatus").isReadOnly = true;
@@ -1654,11 +1635,7 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
 
     findPlanner () {
         this.findFormLoaded.loginIdFindForm = true;
-        // this.timeout(() => {
              this.idSwitch = 'planner';
-        //     openLoginIdFindForm( this );
-        //     angular.element( '#loginIdQuery' ).modal( 'show' );
-        // }, 0);
         this.loginIdFindForm.loadComponent()
             .then(element => {
                 element.showFindForm(false);
@@ -1667,11 +1644,7 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
 
     findStartBy () {
         this.findFormLoaded.loginIdFindForm = true;
-        // this.timeout(() => {
              this.idSwitch = 'started';
-        //     openLoginIdFindForm( this );
-        //     angular.element( '#loginIdQuery' ).modal( 'show' );
-        // }, 0);
         this.loginIdFindForm.loadComponent()
             .then(element => {
                 element.showFindForm(false);
@@ -1680,11 +1653,8 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
 
     findSuper () {
         this.findFormLoaded.loginIdFindForm = true;
-        // this.timeout(() => {
+
              this.idSwitch = 'super';
-        //     openLoginIdFindForm( this );
-        //     angular.element( '#loginIdQuery' ).modal( 'show' );
-        // }, 0);
         this.loginIdFindForm.loadComponent()
             .then(element => {
                 element.showFindForm(false);
@@ -1692,7 +1662,6 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
     }
 
     loginIdFindFormGridClickOK ( rowData ) {
-        //angular.element( '#loginIdQuery' ).modal( 'hide' );
         if (rowData && rowData.length > 0) {
             switch (this.idSwitch) {
                 case 'planner':
@@ -1712,9 +1681,6 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
 
     openPartFind () {
         this.findFormLoaded.partNumberFindForm = true;
-        // this.timeout(() => {
-        //     openPartNumberFindForm( this, true );
-        // }, 0);
         this.partNumberFindForm.loadComponent()
             .then(element => {
                 element.showFindForm(false);
@@ -1722,7 +1688,6 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
     }
 
     partNumberFindFormGridClickOK ( rowData ) {
-       // angular.element( '#partNumberQuery' ).modal( 'hide' );
         if (rowData && rowData.length > 0) {
             this.domain.inspectDetails.ipRec.partNumber = rowData[0].partNumber;
             this.loadPartNumberDetails(null);
@@ -1732,9 +1697,6 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
 
     openPartCriticalityFindForm() {
         this.findFormLoaded.partCriticalityFindForm = true;
-        // this.timeout(() => {
-        //     openPartCriticalityFindForm(this);
-        // }, 0);
         this.partCriticalityCodeFindForm.loadComponent()
             .then(element => {
                 element.showFindForm(false);
@@ -1759,9 +1721,6 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
             params.project = this.domain.inspectDetails.ipRec.project;
         }
         this.findFormLoaded.programFindForm = true;
-
-            //openProgramFindForm( this, params );
-            //angular.element( '#programQuery' ).modal( 'show' );
         this.programCodeFindForm.loadComponent()
             .then(element => {
                 element.showFindForm(params,false);
@@ -1781,10 +1740,6 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
 
     openCommodityFind () {
         this.findFormLoaded.commodityFindForm = true;
-       // // this.timeout(() => {
-       //      openCommodityFindForm( this );
-       //      angular.element( '#commodityQuery' ).modal( 'show' );
-       //  }, 0);
         this.commodityCodeFindForm.loadComponent()
             .then(element => {
                 element.showFindForm(false);
@@ -1800,10 +1755,6 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
 
     openPartGroupFind () {
         this.findFormLoaded.partGroupFindForm = true;
-        // this.timeout(() => {
-        //     openPartGroupFindForm( this );
-        //     angular.element( '#partGroupQuery' ).modal( 'show' );
-        // }, 0);
 
         this.partGroupFindForm.loadComponent()
             .then(element => {
@@ -1812,7 +1763,6 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
     }
 
     partGroupFindFormGridClickOK ( rowData ) {
-        //angular.element( '#partGroupQuery' ).modal( 'hide' );
         if (rowData && rowData.length > 0) {
             this.domain.inspectDetails.ipRec.partGroup = rowData[0].partGroup;
             this.valChanged();
@@ -1821,10 +1771,6 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
 
     openProdGroupFind () {
         this.findFormLoaded.productGroupFindForm = true;
-        // this.timeout(() => {
-        //     openProductGroupFindForm( this );
-        //     angular.element( '#productGroupQuery' ).modal( 'show' );
-        // }, 0);
         this.productGroupFindForm.loadComponent()
             .then(element => {
                 element.showFindForm(false);
@@ -1840,10 +1786,6 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
 
     openProdSubGroupFind () {
         this.findFormLoaded.productSubGroupFindForm = true;
-        // this.timeout(() => {
-        //     openProductSubGroupFindForm( this );
-        //     angular.element( '#productSubGroupQuery' ).modal( 'show' );
-        // }, 0);
         this.productSubGroupFindForm.loadComponent()
             .then(element => {
                 element.showFindForm(false);
@@ -1851,7 +1793,6 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
     }
 
     productSubGroupFindFormGridClickOK ( rowData ) {
-        //angular.element( '#productSubGroupQuery' ).modal( 'hide' );
         if (rowData && rowData.length > 0) {
             this.domain.inspectDetails.ipRec.productSubgroup = rowData[0].productSubgroup;
             this.valChanged();
@@ -1859,9 +1800,6 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
     }
 
     openWorkOrderFind () {
-        //     openWorkOrderFindForm( this );
-        //     angular.element( '#WorkOrderFind' ).modal( 'show' );
-        // }
         this.workOrderFindForm.loadComponent()
             .then(element => {
                 element.showFindForm(false);
@@ -1877,10 +1815,6 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
 
     openContractFind () {
         this.findFormLoaded.contractFindForm = true;
-        // this.timeout(() => {
-        //     openContractFindForm( this, 'IP' );
-        //     angular.element( '#contractQuery' ).modal( 'show' );
-        // }, 0);
         this.contractFindForm.loadComponent()
             .then(element => {
                 element.showFindForm(false);
@@ -1899,8 +1833,6 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
 
             let params: any = {};
             params.programCode = this.domain.inspectDetails.ipRec.programCode;
-            // openProjectFindForm( this, params );
-            // angular.element( '#projectQuery' ).modal( 'show' );
         this.projectFindForm.loadComponent()
             .then(element => {
                 element.showFindForm(params,false);
@@ -1947,10 +1879,6 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
 
     openWorkCenterFind () {
         this.findFormLoaded.workCenterFindForm = true;
-        // this.timeout(() => {
-        //     openWorkCenterFindForm( this );
-        //     angular.element( '#workCenterQuery' ).modal( 'show' );
-        // }, 0);
 
         this.workCenterFindForm.loadComponent()
             .then(element => {
@@ -1967,10 +1895,6 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
 
     openCustomerFind () {
         this.findFormLoaded.customerFindForm = true;
-        // this.timeout(() => {
-        //     openCustomerFindForm( this, "IP" );
-        //     angular.element( '#customerQuery' ).modal( 'show' );
-        // }, 0);
         this.customerFindForm.loadComponent()
             .then(element => {
                 element.showFindForm("IP", false);
@@ -1986,11 +1910,7 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
 
     openSupPartFindForm() {
         this.findFormLoaded.alternatePartFindForm = true;
-       // this.timeout(() => {
-            this.focusId = 'supplierPartNumber';
-          //  angular.element('#alternatePartQuery').modal('show');
-          //  openAlternatePartFindForm(this, this.domain.inspectDetails.ipRec.partNumber);
-       // }, 0);
+        this.focusId = 'supplierPartNumber';
         this.alternatePartFindForm.loadComponent()
             .then(element => {
                 element.showFindForm(false, this.domain.inspectDetails.ipRec.partNumber);
@@ -1999,11 +1919,7 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
 
     openMfgPartFindForm() {
         this.findFormLoaded.alternatePartFindForm = true;
-       // this.timeout(() => {
-            this.focusId = 'mfgPartNumber';
-           // angular.element('#alternatePartQuery').modal('show');
-           // openAlternatePartFindForm(this, this.domain.inspectDetails.ipRec.partNumber);
-        //}, 0);
+        this.focusId = 'mfgPartNumber';
         this.alternatePartFindForm.loadComponent()
             .then(element => {
                 element.showFindForm(false, this.domain.inspectDetails.ipRec.partNumber);
@@ -2024,10 +1940,6 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
 
     openFracasIdentifierFindForm() {
         this.findFormLoaded.fracasIdentifierFindForm = true;
-        // this.timeout(() => {
-        //     angular.element('#fracasIdentifierQuery').modal('show');
-        //     openFracasIdentifierFindForm(this, false);
-        // }, 0);
         this.fracasIndentifierFindForm.loadComponent()
             .then(element => {
                 element.showFindForm(false);
@@ -2044,7 +1956,6 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
     openLocationCodeFindForm() {
         let findFormParams: any = {};
         findFormParams.moduleType = "IP";
-        //openLocationFindForm(this, findFormParams, false);
         this.locationFindForm.loadComponent()
             .then(element => {
                 element.showFindForm(findFormParams, false);
@@ -2059,8 +1970,6 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
     }
 
     openFactoryCodeFindForm () {
-        // angular.element( '#factoryQuery' ).modal( 'show' );
-        // openFactoryFindForm( this );
         this.factoryFindForm.loadComponent()
             .then(element => {
                 element.showFindForm("IP", false);
@@ -2075,8 +1984,6 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
     }
 
     openWarehouseFindForm () {
-        // angular.element('#warehouseQuery').modal('show');
-        // openWarehouseFindForm(this);
         this.warehouseFindForm.loadComponent()
             .then(element => {
                 element.showFindForm(false);
@@ -2115,8 +2022,12 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
             } else {
                 if ( data ) {
                     this.domain.inspectDetails = data;
-                    this.domain.inspectDetails.ipRec.orderDate = frmtDateToDate(this.domain.inspectDetails.ipRec.orderDate).toString();
-                    this.domain.inspectDetails.ipRec.dueDate = frmtDateToDate(this.domain.inspectDetails.ipRec.dueDate).toString();
+                    if(lodash.get("this.domain.inspectDetails.ipRec", "orderDate",null)) {
+                        this.domain.inspectDetails.ipRec.orderDate = frmtDateToDate(this.domain.inspectDetails.ipRec.orderDate).toString();
+                    }
+                    if(lodash.get("this.domain.inspectDetails.ipRec", "dueDate",null)) {
+                        this.domain.inspectDetails.ipRec.dueDate = frmtDateToDate(this.domain.inspectDetails.ipRec.dueDate).toString();
+                    }
                     this.domain.inspectDetails.ipRec.enumTypes =  this.domain.defaultIptype;
                     this.domain.origDetails =lodash.cloneDeep( this.domain.inspectDetails );
                     this.assignViewDataSources( this.criticalView, this.adminDrawerView );
@@ -2148,7 +2059,7 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
     }
 
     inpspectionIdentProcessCodeModal () {
-       // angular.element( '#inspectionIdentProcessCodeModal' ).modal( 'show' );
+
         ($(this.processCodeElement.nativeElement) as any).modal('show');
         this.inspectionIdentProcessCodeGridConfig = this.getInspectionIdentProcessCodeConfig();
         if (this.domain.inspectDetails && this.domain.inspectDetails.processCodeRel) {
@@ -2159,7 +2070,6 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
     }
 
     getInspectionIdentProcessCodeConfig () {
-        //let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
         let gridConfig = GridComponent.getGridDefaultConfig<IpRecordToProcDTO>(this.inspectionIdentProcessCodeGridContainer);
         gridConfig.columns = this.getInspectionIdentProcessCodeColumns( this.vari[0] );
         gridConfig.height = 400;
@@ -2228,7 +2138,6 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
     }
 
     inpspectionIdentSerialModal () {
-        //angular.element( '#inspectionIdentSerialModal' ).modal( 'show' );
         ($(this.inspSerialElement.nativeElement) as any).modal('show');
         this.inspectionIdentSerialGridConfig = this.getInspectionIdentSerialConfig();
         if (this.domain.inspectDetails && this.domain.inspectDetails.serialList) {
@@ -2249,7 +2158,6 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
     }
 
     getInspectionIdentSerialConfig () {
-        //let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
         let gridConfig = GridComponent.getGridDefaultConfig<SerialDTO>(this.inspectionIdentSerialGridContainer);
         gridConfig.columns = this.getInspectionIdentSerialColumns( this.vari[0] );
         gridConfig.height = 400;

@@ -8,9 +8,7 @@ import {ItemMasterRequestDTO} from "../../../common/dataservice/dto/itemMasterRe
 import {Injectable} from "@angular/core";
 import {IpInspectDomain} from "../ipInspect.domain";
 import {IpTypeParamsDomain} from "../../ipInspectAdministration/IpTypeParams/IpTypeParams.domain";
-// @Injectable({
-//     //providedIn: 'root',
-// })
+import { IpCheckSkipLotRecordRequestDTO } from 'src/sm_client/app/common/dataservice/dto/ipCheckSkipLotRecordRequestDTO.model';
 @Injectable()
 export class IpInspectIdentService {
     locus: string;

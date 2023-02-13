@@ -172,9 +172,6 @@ export  class IpInspectInspectService {
             }
         });
     }
-    // saveTool(ipToolUsageRec) {
-    //     return this.dataService.ipSaveTool(ipToolUsageRec).then(result => result.data);
-    // }
 
     saveTool(params: IpToolUsageDTO) {
         return this.angularDataService.ipSaveTool(params).pipe(
@@ -200,7 +197,6 @@ export  class IpInspectInspectService {
             }
         }
         if (index > -1) {
-            //this.dataService.ipDeleteTool(ipToolUsageData[index]); //Delete from database.
             this.angularDataService.ipDeleteTool(ipToolUsageData[index]).pipe(
                 map(response => response.body)
             );
@@ -439,8 +435,9 @@ export  class IpInspectInspectService {
                     "valueExpr":   'serialNum',
                     "displayExpr": 'serialNum'
                 },
-                "cellTemplate":  (container, options) => {
-                    container[0].innerText = options.data.serialNumber ? options.data.serialNumber : "";
+                "cellTemplate":  (cellElement, options) => {
+                    const container = $(cellElement);
+                    container[0].innerText = options.data?.serialNumber ? options.data.serialNumber : "";
                 }
             },
             {
@@ -469,8 +466,9 @@ export  class IpInspectInspectService {
                     "valueExpr":   'key',
                     "displayExpr": 'value'
                 },
-                "cellTemplate": function (container, options) {
-                    container[0].innerText = options.data.attribute;
+                "cellTemplate":  (cellElement, options) => {
+                    const container = $(cellElement);
+                    container[0].innerText = options.data?.attribute;
                     if (options.data.attribute == 'PASS') {
                         container.addClass('tip-green-background');
                     } else if (options.data.attribute == 'FAIL') {
@@ -553,8 +551,9 @@ export  class IpInspectInspectService {
                 "dataField":    'passQty',
                 "caption":      lang["PASS_QUANTITY"],
                 "allowEditing": true,
-                "cellTemplate": function (container, options) {
-                    container[0].innerText = options.data.passQty;
+                "cellTemplate": (cellElement, options) => {
+                    const container = $(cellElement);
+                    container[0].innerText = options.data?.passQty;
                     // if (options.data.passQty > 0) {
                     //     container.css('background-color', '#01FF33');
                     // }
@@ -565,8 +564,9 @@ export  class IpInspectInspectService {
                 "dataField":    'failQty',
                 "allowEditing": true,
                 "caption":      lang["FAIL_QUANTITY"],
-                "cellTemplate": function (container, options) {
-                    container[0].innerText = options.data.failQty;
+                "cellTemplate":  (cellElement, options) => {
+                    const container = $(cellElement);
+                    container[0].innerText = options.data?.failQty;
                     // if (options.data.failQty > 0) {
                     //     container.css('background-color', 'red');
                     // }
@@ -619,7 +619,8 @@ export  class IpInspectInspectService {
                         }
                     }
                 },
-                "cellTemplate": (container, options) => {
+                "cellTemplate": (cellElement, options) => {
+                    const container = $(cellElement);
                     if (options.data && (options.data.isMeasurementFailed || (options.data.measurementType == 'A' && options.data.attribute == 'FAIL'))) {
                         container[0].innerText = options.data.defectCode ? self.calculateCellValueForDefectCode(options.data.defectCode, options.data.businessUnit) : "";
                     } else {
@@ -632,8 +633,9 @@ export  class IpInspectInspectService {
                 "alignment":    'center',
                 "dataField":    'dataCollection',
                 "caption":      lang["DATA_COLLECTION"],
-                "cellTemplate":  (container, options) => {
-                    container[0].innerText = options.data.dataCollection;
+                "cellTemplate":  (cellElement, options) => {
+                    const container = $(cellElement);
+                    container[0].innerText = options.data?.dataCollection;
                     if (options.data.measurementType == 'V'
                             && options.data.toleranceType == 'A'
                             && options.data.validateAlphanumVal == 'T'
@@ -759,8 +761,9 @@ export  class IpInspectInspectService {
                 "dataField":    'gdtPrimary',
                 "caption":      lang["GDT"],
                 "cellTemplate": (cellElement, cellInfo) => {
-                    cellElement.append("<div>" + cellInfo.text + "</div>")
-                        .css("font-family", "verisurfgdt");
+                    cellElement.append("<div>" + cellInfo.text + "</div>");
+                    // TODO
+                        //.css("font-family", "verisurfgdt");
                 },
                 "allowEditing": false,
                 "cssClass":     'readonly'
@@ -835,9 +838,6 @@ export  class IpInspectInspectService {
         return columns;
     }
 
-    // ipInspectionSave(request) {
-    //     return this.dataService.ipInspectionSave(request).then(result => result.data);
-    // }
 
     ipInspectionSave(request: SaveInspectionRowRequestDTO) {
         return this.angularDataService.ipInspectionSave(request).pipe(
@@ -846,47 +846,41 @@ export  class IpInspectInspectService {
     }
 
     getSingleCommonCriteriaLookup(params: SingleCommonCriteriaLookupRequestDTO) {
-        //return this.dataService.getSingleCommonCriteriaLookup(params).then(result => result.data);
+
         return this.angularDataService.getSingleCommonCriteriaLookup(params).pipe(
             map(response => response.body)
         );
     }
 
     setInsertCommonCriteria(params: InsertCommonCriteriaRequestDTO) {
-       // return this.dataService.setInsertCommonCriteria(params).then(result => result.data);
         return this.angularDataService.setInsertCommonCriteria(params).pipe(
             map(response => response.body)
         );
     }
 
     addIpCommonCriteria(params: AddCommonCriteriaRequestDTO) {
-       // return this.dataService.addIpCommonCriteria(params).then(result => result.data);
         return this.angularDataService.addIpCommonCriteria(params).pipe(
             map(response => response.body)
         );
     }
 
     findCommonCriteriaIpList(params: FindFormIpCommonCriteriaRequestDTO) {
-        //return this.dataService.findCommonCriteriaIpList(params).then(result => result.data);
         return this.angularDataService.findCommonCriteriaIpList(params);
     }
 
     getCustomDataCalcRunTimeData(params: GetCustomDataCalcRunTimeDataRequestDTO) {
-        //return this.dataService.getCustomDataCalcRunTimeData( params ).then(result => result.data);
         return this.angularDataService.getCustomDataCalcRunTimeData(params).pipe(
             map(response => response.body)
         );
     }
 
     saveIpNumCustomDataCalcHist(params: SaveIpNumCustDataCalcHistRequestDTO) {
-        //return this.dataService.saveIpNumCustomDataCalcHist(params).then(result => result.data);
         return this.angularDataService.saveIpNumCustomDataCalcHist(params).pipe(
             map(response => response.body)
         );
     }
 
     modifyBlankIpCriteria(params: IpBlankCritRequestDTO) {
-        //return this.dataService.modifyBlankIpCriteria(params).then(result => result.data);
         return this.angularDataService.modifyBlankIpCriteria(params).pipe(
             map(response => response.body)
         );

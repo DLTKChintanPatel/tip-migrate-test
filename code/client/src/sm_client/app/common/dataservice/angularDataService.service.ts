@@ -1756,6 +1756,7 @@ import { DefectDTO } from './dto/defectDTO.model';
 import { UserSettingsRequestDTO } from './dto/userSettingsRequestDTO.model';
 import { UserSettingsResponseDTO } from './dto/userSettingsResponseDTO.model';
 import { snSetupResponseDTO } from './dto/snSetupResponseDTO.model';
+import { InspectionMemoRequestDTO } from './dto/inspectionMemoRequestDTO.model';
 
 
 const HTTP = new WeakMap();
@@ -7197,7 +7198,7 @@ export class AngularDataService {
     }
 
     updateIpRecord(params: IPInspectionResponseDTO) {
-        return this.doPut<IPInspectionResponseDTO>('ip/ipCheckSkipLotRecord', params);
+        return this.doPut<IPInspectionResponseDTO>('ip/update', params);
     }
 
     getIpFaiDetailList(params: IpFaiDetaillistRequestDTO) {
@@ -7382,7 +7383,7 @@ export class AngularDataService {
         return this.doPut<IPInstructionsListResponseDTO>('IPInspection/instructionslist', qryParms);
     }
 
-    appendToNonconformance(ncNumber: string, businessUnit: string, loginId: string, ipsn: number, defects: DefectDTO[], 
+    appendToNonconformance(ncNumber: string, businessUnit: string, loginId: string, ipsn: number, defects: DefectDTO[],
         traceableElements: TraceableElementDTO[], operationCode: string, stepOrder: number, stepOrderSub: number) {
         const params: NonconformanceLinkedCreateRequestDTO = {
             "ncnumber":          ncNumber,
@@ -7414,6 +7415,14 @@ export class AngularDataService {
 
     getSnSetup() {
         return this.doPut<snSetupResponseDTO>('sf/snSetup');
+    }
+
+    getIpInspectionDetailsMemo(qryParms: InspectionMemoRequestDTO) {
+        return this.doPut<MemoResponseDTO>('IPInspection/memotext', qryParms, true);
+    }
+
+    uploadIpCriteriaResults(params: QIFUploadDTO) {
+        return this.doPut<SaveInspectionRowRequestDTO>("ip/uploadIpCriteriaResults", params);
     }
 
 }

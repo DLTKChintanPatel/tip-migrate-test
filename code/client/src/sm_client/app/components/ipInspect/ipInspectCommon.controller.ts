@@ -965,7 +965,7 @@ export class IpInspectCommonController extends BaseComponentController {
                         transitionInfo.preventDefault();
                         doLogout = false;
                         this.warningMessage = this.vari[0].WARN_ON_NAVIGATION;
-                        this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(this.warningMessage), 
+                        this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(this.warningMessage),
                         this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                             if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                                 this.changeState();
@@ -3545,28 +3545,31 @@ export class IpInspectCommonController extends BaseComponentController {
             });
         }
     }
-
-    updateNC ( defects, traceableElements, nonconformanceListDto, ncStatus, ncNumber, businessUnit, loginId, ipsn, inspectionData, selectedNcType ) {
-        if ( ncStatus == "NEW" ) {
-            //if we are updating a status NEW NC, there is no need to reverse, just add the new defects and serials and open the NC Create screen
-            this.ipInspectService.appendToNonconformance( ncNumber, businessUnit, loginId, ipsn, defects, traceableElements, inspectionData.ipRec.operationCode, inspectionData.ipRec.stepOrder, inspectionData.ipRec.stepOrderSub ).subscribe( response =>{
-                if ( response ) {
-                    this.getNcRecordInfoAndNavigate( ncNumber, businessUnit, loginId, nonconformanceListDto.ncsn );
-                    // this.navigateToCreate(null, nonconformanceListDto, null, inspectionData, selectedNcType);
-                }
-            } );
-        } else {
-            //if we are updating a non-NEW NC, we need to reverse the NC to status NEW, then add the new defects and serial, then opent the NC Create screen
-            this.ipInspectService.reverseNonconformance( ncNumber, businessUnit, loginId ).subscribe( response =>{
-                if ( response ) {
-                    this.ipInspectService.appendToNonconformance( ncNumber, businessUnit, loginId, ipsn, defects, traceableElements, inspectionData.ipRec.operationCode, inspectionData.ipRec.stepOrder, inspectionData.ipRec.stepOrderSub ).subscribe( response2 =>{
-                        this.getNcRecordInfoAndNavigate( ncNumber, businessUnit, loginId, nonconformanceListDto.ncsn );
-                        // this.navigateToCreate(null, nonconformanceListDto, null, inspectionData, selectedNcType);
-                    } );
-                }
-            } );
+    onNotificationArrived(data) {
+        if ( data.isLocked && data.lockedBy != this.userData.loginId) {
+            this.setScreenViewOnly(true);
+            let message = this.generateRecordLockInfoMessage(data);
+            this.domain.recordLockStatusMessage = lodash.cloneDeep(message);
+            this.domain.lockedByOther = true;
+            this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+            });
+        } else if (data.isLocked && data.lockedBy == this.userData.loginId) {
+            this.domain.recordLockStatusMessage = this.generateRecordLockInfoMessage(data);
+            this.handleRecordLockForSameUserOnNotificationArrived(data, "IP", {
+                "showPromptIfLockedInOtherSession": true,
+                "messageDialogBoxService":          this.tipSharedService.messageDialogBoxService,
+                "handleLockInSameSession":          () => {
+                    this.updateLockStatus(data.lockSn, false);
+                },
+                "handleLockInOtherSession": () => {
+                    this.setScreenViewOnly(true);
+                    this.updateLockStatus(0, true);
+                },
+                "onClickOkInPrompt": () => this.clearRecordChanged()
+            });
         }
     }
+
 
     getNcRecordInfoAndNavigate ( ncNumber, businessUnit, loginId, ncsn ) {
         let reqParams = {
@@ -3591,6 +3594,10 @@ export class IpInspectCommonController extends BaseComponentController {
                 }
             } );
     }
+
+ clearRecordChanged() {
+        this.isInitiating = false;
+}
 
     navigateToCreate ( ncData ) {
         let params = {
@@ -3848,5 +3855,27 @@ export class IpInspectCommonController extends BaseComponentController {
                 } );
         }
         return responsePromise;
+    }
+
+    updateNC ( defects, traceableElements, nonconformanceListDto, ncStatus, ncNumber, businessUnit, loginId, ipsn, inspectionData, selectedNcType ) {
+        if ( ncStatus == "NEW" ) {
+            //if we are updating a status NEW NC, there is no need to reverse, just add the new defects and serials and open the NC Create screen
+            this.dataService.appendToNonconformance( ncNumber, businessUnit, loginId, ipsn, defects, traceableElements, inspectionData.ipRec.operationCode, inspectionData.ipRec.stepOrder, inspectionData.ipRec.stepOrderSub ).then( response =>{
+                if ( response ) {
+                    this.getNcRecordInfoAndNavigate( ncNumber, businessUnit, loginId, nonconformanceListDto.ncsn );
+                    // this.navigateToCreate(null, nonconformanceListDto, null, inspectionData, selectedNcType);
+                }
+            } );
+        } else {
+            //if we are updating a non-NEW NC, we need to reverse the NC to status NEW, then add the new defects and serial, then opent the NC Create screen
+            this.dataService.reverseNonconformance( ncNumber, businessUnit, loginId ).then( response =>{
+                if ( response ) {
+                    this.dataService.appendToNonconformance( ncNumber, businessUnit, loginId, ipsn, defects, traceableElements, inspectionData.ipRec.operationCode, inspectionData.ipRec.stepOrder, inspectionData.ipRec.stepOrderSub ).then( response2 =>{
+                        this.getNcRecordInfoAndNavigate( ncNumber, businessUnit, loginId, nonconformanceListDto.ncsn );
+                        // this.navigateToCreate(null, nonconformanceListDto, null, inspectionData, selectedNcType);
+                    } );
+                }
+            } );
+        }
     }
 }
