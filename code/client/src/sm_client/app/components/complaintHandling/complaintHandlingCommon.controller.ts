@@ -49,7 +49,7 @@ import { ChSerialProductDTO } from "../../common/dataservice/dto/chSerialProduct
 import { ReassignChRequestDTO } from "../../common/dataservice/dto/reassignChRequestDTO.model";
 import { ReassignFindFormReassignEvent } from "../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component";
 import { hideModal } from "../../utils/htmlComponentUtils";
-import { LinkedNcCreationLineLetterType, LinkedNcCreationParams, LinkedNcEmittedEventsType } from "../tipProcessComponents/linkedNcCreationPrompt/linkedNcCreationPrompt.component";
+import { LinkedNcCreationLetterTypeForCh, LinkedNcCreationLineLetterType, LinkedNcCreationParams, LinkedNcEmittedEventsType } from "../tipProcessComponents/linkedNcCreationPrompt/linkedNcCreationPrompt.component";
 import { Nonconform } from "../../common/dataservice/domain/nonconform.model";
 import { ChSerialEvaluationListResponseDTO } from "../../common/dataservice/dto/chSerialEvaluationListResponseDTO.model";
 import { ChEvaluationListDTO } from "../../common/dataservice/dto/chEvaluationListDTO.model";
@@ -1383,7 +1383,7 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
 
     createLinkedNcCallback(event: LinkedNcEmittedEventsType): Promise<void> {
         let ncRecord: Nonconform = event.ncRecord;
-        let selectedLetters: LinkedNcCreationLineLetterType[] = event.selectedLetters;
+        let selectedLetters: LinkedNcCreationLetterTypeForCh[] = event.selectedLetters as LinkedNcCreationLetterTypeForCh[];
         if (this.chRecord.chSerials == "T") {
             // for(let j = 0; j < this.serialToCreateNc.length; j++) {
             for (let i = 0; i < selectedLetters.length; i++) {
@@ -1410,7 +1410,7 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
         } else {
             for (let j = 0; j < this.domain.chData.chEvaluation.length; j++) {
                 for (let i = 0; i < selectedLetters.length; i++) {
-                    if (this.domain.chData.chEvaluation[j].chLetter == selectedLetters[i].letter) {
+                    if (this.domain.chData.chEvaluation[j].chLetter == selectedLetters[i].chLetter) {
                         this.domain.chData.chEvaluation[j].ncsn = ncRecord.ncsn;
                         this.domain.chData.chEvaluation[j].ncStatus = ncRecord.ncStatus;
                     }

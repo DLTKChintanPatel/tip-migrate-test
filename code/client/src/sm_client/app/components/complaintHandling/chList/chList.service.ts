@@ -345,28 +345,4 @@ export class ChListService {
         ];
         return columns;
     }
-
-    getChTypeListGridColumns(lang: Map<string, string>): TipGridColumn[] {
-        let columns: TipGridColumn[] = [
-            {
-                "alignment": 'center',
-                "dataField": 'typeCode',
-                "dataType":  'string',
-                "caption":   lang["CH_TYPE"]
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'typeDesc',
-                "dataType":  'string',
-                "caption":   lang["CH_TYPE_DESCRIPTION"]
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'typeSrClass',
-                "dataType":  'string',
-                "caption":   lang["TYPE_CLASSIFICATION"]
-            }
-        ];
-        return columns;
-    }
 }

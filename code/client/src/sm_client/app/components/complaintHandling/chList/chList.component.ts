@@ -341,21 +341,11 @@ export class ChListComponent extends ComplaintHandlingCommonController implement
         };
         gridConfig.paging = {
             "enabled":  false,
-            "pageSize": 8
+            "pageSize": 10
         };
         gridConfig.scrolling.columnRenderingMode = 'virtual';
         //gridConfig.scrolling.rowRenderingMode = 'virtual';
         gridConfig.height = 500;
-        gridConfig.paging = 
-        {
-            pageSize:  10,
-        }
-        // gridConfig.bindingOptions = {
-        //     'dataSource':            'vm.results',
-        //     'editing.allowUpdating': false,
-        //     'editing.allowDeleting': 'vm.gridcanedit',
-        //     'editing.allowAdding':   'vm.gridcanedit',
-        // };
         gridConfig.selection = {
             "mode": 'multiple'
         };
