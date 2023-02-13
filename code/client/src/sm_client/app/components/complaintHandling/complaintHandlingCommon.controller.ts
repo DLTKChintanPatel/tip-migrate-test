@@ -1060,7 +1060,7 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
         if (lodash.size(dataFromDb) > 0) {
             for (let i = 0; i < dataFromDb.length; i++) {
                 for (let value of this.lookUpUIElementById.values()) {
-                    if (dataFromDb[i].elementId == value.elementId) {
+                    if (dataFromDb[i].elementId == value.elementId as number) {
                         switch (value.elementType) {
                             case 'input':
                             case 'checkbox':
@@ -1116,8 +1116,8 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
                         }
                     }
                 }
-                return this.customElementData;
             }
+            return this.customElementData;
         }
     }
 
