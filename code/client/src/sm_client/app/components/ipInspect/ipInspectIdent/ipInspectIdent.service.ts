@@ -9,6 +9,8 @@ import {Injectable} from "@angular/core";
 import {IpInspectDomain} from "../ipInspect.domain";
 import {IpTypeParamsDomain} from "../../ipInspectAdministration/IpTypeParams/IpTypeParams.domain";
 import { IpCheckSkipLotRecordRequestDTO } from 'src/sm_client/app/common/dataservice/dto/ipCheckSkipLotRecordRequestDTO.model';
+import { FindFormProjectListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/findFormProjectListRequestDTO.model';
+import { CustomElementGetRequestDTO } from 'src/sm_client/app/common/dataservice/dto/customElementGetRequestDTO.model';
 @Injectable()
 export class IpInspectIdentService {
     locus: string;
@@ -20,6 +22,18 @@ export class IpInspectIdentService {
             map(response => response.body)
         );
     }
+    getProjectList(params: FindFormProjectListRequestDTO) {
+        return this.angularDataService.getProjectList(params);
+        // return this.angularDataService.getProjectList(params).pipe(
+        //     map(response => response.body)
+        // );
+    }
+    getAllCustomElements(params: CustomElementGetRequestDTO) {
+        return this.angularDataService.getAllCustomElements(params).pipe(
+            map(response => response.body)
+        );
+    }
+
 
     defaultUiFieldsCrit (isInitiating: boolean,domain: IpInspectDomain , isSerialized  ) {
         let criticalView = [

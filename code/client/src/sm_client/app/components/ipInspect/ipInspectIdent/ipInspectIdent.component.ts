@@ -55,6 +55,9 @@ import { BasicDropdownElement } from 'src/sm_client/app/types/tipBasicTypes';
 import { IPInspectionResponseDTO } from 'src/sm_client/app/common/dataservice/dto/iPInspectionResponseDTO.model';
 import {TipAdminUiDrawerComponent} from "../../tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.component";
 import {LocationFindFormComponent} from "../../common/findFormAngular/locationFindForm/locationFindForm.component";
+import {first} from "rxjs/operators";
+import { CustomElementGetRequestDTO } from 'src/sm_client/app/common/dataservice/dto/customElementGetRequestDTO.model';
+import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 
 @Component({
     selector: 'ip-inspect-ident',
@@ -1856,11 +1859,11 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
                 "project":      this.domain.inspectDetails.ipRec.project,
                 "businessUnit": this.userData.businessUnit
             };
-            this.dataService.getProjectList(params).then(data => {
-                if (data.data.message) {
-                    this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+            this.ipInspectIdentService.getProjectList(params).subscribe(data => {
+                if (data.message) {
+                    this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    let projectList = data.data.projectList;
+                    let projectList = data.projectList;
                     if (projectList && projectList.length > 0) {
                         if (projectList[0].contract) {
                             this.domain.inspectDetails.ipRec.contract = projectList[0].contract;
@@ -2336,10 +2339,10 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
 
     /**Load custom element in screen */
     loadCustomElements ( ) {
-        let params = {
+        let params: CustomElementGetRequestDTO = {
             "moduleFk":     this.myType.ipTypeKey,
             "moduleRev":    this.myType.typeRev,
-            "moduleSn":     this.domain.inspectDetails.ipRec ? this.domain.inspectDetails.ipRec.ipsn : "",
+            "moduleSn":     this.domain.inspectDetails.ipRec ? this.domain.inspectDetails.ipRec.ipsn : 0,
             "businessUnit": this.myType ? this.myType.businessUnit : "",
             "moduleName":   "IP",
             "screenName":   this.name
@@ -2347,21 +2350,22 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
         // this.customDataCaptureView = [];
         this.customElementData = {};
         if (params.moduleFk && params.moduleFk != 0 && params.moduleRev && params.moduleRev != 0) {
-            return this.dataService.getAllCustomElements(params).then(data => {
-                let message = data.data.message;
+            return firstValueFrom(this.ipInspectIdentService.getAllCustomElements(params)).then(data => {
+                let message = data.message;
                 if (message) {
                     this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
                     this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(this.warningMessage), this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.customDataDivArray = [];
-                    if (data.data.elements && data.data.elements.length > 0) {
+                    if (data.elements && data.elements.length > 0) {
                         this.hasCustomElement = true;
                         this.isCustomElementUpdated = false;
-                        for (let i = 0; i < data.data.elements.length; i++) {
-                            data.data.elements[i].isCustomElement = true;
-                            this.prepareElementToDisplay(data.data.elements[i]);
-                            this.adminDrawerView.push(data.data.elements[i]);
-                            this.customDataDivArray.push(data.data.elements[i].id);
+                        for (let i = 0; i < data.elements.length; i++) {
+                            data.elements[i].isCustomElement = true;
+                            this.prepareElementToDisplay(data.elements[i]);
+                            this.adminDrawerView.push(data.elements[i]);
+                            //TODO
+                            //this.customDataDivArray.push(data.elements[i].id);
                         }
                     }
                 }

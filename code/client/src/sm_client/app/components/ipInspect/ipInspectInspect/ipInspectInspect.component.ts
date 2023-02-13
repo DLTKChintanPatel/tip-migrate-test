@@ -1720,7 +1720,6 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
                 "businessUnit": this.userData.businessUnit
             }
         };
-        //this.dataService.getIpInspectionDetailsMemo(params).then(data => {
         this.tipSharedService.angularDataService.getIpInspectionDetailsMemo(params).
         pipe(map(response=>response.body)).subscribe( data => {
             if (data.message) {
@@ -2772,7 +2771,6 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
                 "inspectionData": saveInspectionRowRequestDTO
             };
             let self = this;
-           //this.dataService.uploadIpCriteriaResults(params).then( data => {
             this.tipSharedService.angularDataService.uploadIpCriteriaResults(params).
             pipe(map(response=>response.body)).subscribe( data => {
                 if ( data.message ) {
