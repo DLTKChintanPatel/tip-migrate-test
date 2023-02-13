@@ -399,7 +399,7 @@ export class DmAssociatedChildDocument extends DmProcessCommonController impleme
         if (this.domain.copyDmData && this.domain.copyDmData.dmRecord && this.domain.copyDmData.dmRecord.dmsn) {
             this.unlockDocument();
         }
-        let params: DmDocumentManagementRequestDTO;
+        let params: DmDocumentManagementRequestDTO = {};
         copyProperties(this.domain.dmData.dmRecord, params);
         params.keywordsUpdated = false;
         if (this.domain.dmData && this.domain.dmData.attachedDocuments && this.domain.dmData.attachedDocuments.length > 0) {
@@ -422,9 +422,6 @@ export class DmAssociatedChildDocument extends DmProcessCommonController impleme
                 this.domain.deleteDisable = false;
                 this.domain.saveDataDisable = true;
                 this.domain.makeDmCopy();
-                // if (data.message && data.message === "AUTO_PROCESS") {
-                //     this.scope.$emit("PROCESS_DM", "PROCESS_DM");
-                // }
                 if (this.domain.relationDataEdited) {
                     this.saveRelationChanges();
                 }
@@ -447,8 +444,5 @@ export class DmAssociatedChildDocument extends DmProcessCommonController impleme
             "businessUnit": this.userData.businessUnit
         };
         return this.relationService.getDmDocument(params).pipe(map(data => data.docTitle));
-            // .subscribe(data => {
-            //     return data.docTitle;
-            // });
     }
 }

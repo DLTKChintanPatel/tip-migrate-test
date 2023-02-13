@@ -1,8 +1,6 @@
 import { TipGridConfig } from './../../../tipBasicComponents/grid/grid.types';
-import { getGridInstance } from '../../../grid/grid.controller';
 import lodash from 'lodash';
 import { Component, OnInit, OnDestroy, AfterViewInit, ViewChild } from '@angular/core';
-import angular from 'angular';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { DmProcessDomain } from '../dmProcess.domain';
 import { DmProcessService } from '../dmProcess.service';
@@ -86,7 +84,8 @@ export class DmRelease extends DmProcessCommonController implements OnInit, OnDe
        this.subscribeToEventQueueService(this.domain,'DM_CANCEL_CHANGES', () => {
             this.cancelChanges();
         });
-       this.subscribeToEventQueueService(this.domain,'LANGUAGE_READY',  () => {
+
+        this.tipSharedService.rootScope.$on('LANGUAGE_READY', () => {
             this.vari = this.dataService.returnLanguage();
             this.dmReleaseGridConfig = this.getDmReleaseGridConfig();
         });
@@ -275,10 +274,6 @@ export class DmRelease extends DmProcessCommonController implements OnInit, OnDe
                     }
                 }
             });
-    }
-
-    processToNextStatus() { // ! what is it? :|
-
     }
 
     getDmReleaseGridConfig(): TipGridConfig<DmNotifications> {
