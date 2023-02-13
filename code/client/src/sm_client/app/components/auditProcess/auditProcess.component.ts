@@ -90,7 +90,7 @@ export class AuditProcessComponent extends AuditProcessCommonController implemen
     }
 
     drilldownAssignedTo() {
-        this.viewInfoDrilldown(this.assignedTo, this.vari[0].ASSIGNED_TO, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+        this.viewInfoDrilldown(this.domain.assignedTo, this.vari[0].ASSIGNED_TO, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
     }
 
     canDeleteAudit() {
@@ -644,7 +644,7 @@ export class AuditProcessComponent extends AuditProcessCommonController implemen
 
     validateRequestData() {
         let isValid = true;
-        if (!this.sequenceNumber) {
+        if (!this.domain.sequenceNumber) {
             $log.info("Select Audit before continue.");
             isValid = false;
         }
@@ -653,8 +653,8 @@ export class AuditProcessComponent extends AuditProcessCommonController implemen
 
     prepParamsForReport() {
         let params = {
-            "amsn": this.sequenceNumber,
-            "businessUnit": this.businessUnit
+            "amsn": this.domain.sequenceNumber,
+            "businessUnit": this.domain.businessUnit
         };
         return params;
     }
@@ -712,7 +712,7 @@ export class AuditProcessComponent extends AuditProcessCommonController implemen
 
     showAuditTrail() {
         this.auditTrailComponent.loadComponent().then(element => {
-            element.showAuditTrail('AM', this.sequenceNumber, this.userData.businessUnit)
+            element.showAuditTrail('AM', this.domain.sequenceNumber, this.userData.businessUnit)
         });
     }
 }

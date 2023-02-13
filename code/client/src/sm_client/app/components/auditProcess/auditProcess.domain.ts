@@ -43,6 +43,12 @@ const AP = new WeakMap();
     providedIn: 'root'
 })
 export class AuditProcessDomain extends EventQueueService<AuditProcessDomainEventType, any> implements DomainInterface {
+    sequenceNumber: number;
+    revision: number;
+    auditStatus: string;
+    assignedTo: string;
+    auditType: string;
+    dateAuditDue: string;
     businessUnit: string;
     isBuIndependent: boolean;
     locationCodes: string[];

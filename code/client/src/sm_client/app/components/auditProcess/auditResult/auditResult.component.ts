@@ -27,7 +27,7 @@ import { CommonCriteriaFindFormComponent } from '../../common/findFormAngular/co
 import { TipGridConfig } from '../../tipBasicComponents/grid/grid.types';
 import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { AuditIdentificationResponseDTO } from 'src/sm_client/app/common/dataservice/dto/auditIdentificationResponseDTO.model';
-import { ReassigneeFindFormComponent } from '../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
+import { ReassignFindFormReassignEvent, ReassigneeFindFormComponent } from '../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
 import { NotificationService } from 'src/sm_client/app/common/notification/notification.svc';
 import { CleanUpEvents, StateTransitionInfo } from '../../baseComponent.controller';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
@@ -2731,7 +2731,8 @@ export class AuditResultComponent extends AuditProcessCommonController implement
         this.unlockAudit();
     }
 
-    reassignAm(toWho: string) {
+    reassignAm(event: ReassignFindFormReassignEvent) {
+        let toWho = event.newWhoResp;
         if (!this.isNullOrEmpty(this.domain.amRecord.assignedTo) && this.domain.amRecord.assignedTo == toWho) {
             this.warningMessage = this.vari[0].SAME_WHO_RESP_REASSIGN_WARN;
             showModal('#warningMessAm');
@@ -2747,7 +2748,6 @@ export class AuditResultComponent extends AuditProcessCommonController implement
                     this.warningMessage = this.vari[0][data.message];
                     showModal('#warningMessAm');
                 } else {
-                    // this.updateRecordFieldAfterReassign(data.data); TODO: found no method
                     this.applyMenuItemAccess();
                     this.warningMessage = this.vari[0].RECORD_REASSIGNED + " " + data.assignedTo;
                     showModal('#warningMessAm');

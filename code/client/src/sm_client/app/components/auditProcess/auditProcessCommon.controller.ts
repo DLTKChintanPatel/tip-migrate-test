@@ -22,13 +22,6 @@ import { AmTypeDomain } from '../auditAdministration/amType/amType.domain';
 
 export class AuditProcessCommonController extends BaseComponentController {
     isAmSchedulingDisabled: boolean;
-    sequenceNumber: number;
-    revision: number;
-    auditType: string;
-    auditStatus: string;
-    businessUnit: string;
-    assignedTo: string;
-    dateAuditDue: string;
     customElementData: any = {};
     hasCustomElement: boolean;
     isCustomElementUpdated: boolean;
@@ -86,24 +79,24 @@ export class AuditProcessCommonController extends BaseComponentController {
 
     setHeaderInfo(rowData: AuditListResultDTO) {
         if (rowData) {
-            this.sequenceNumber = rowData.amsn;
-            this.revision = rowData.revision;
-            this.auditType = rowData.auditType;
-            this.auditStatus = rowData.auditStatus;
-            this.businessUnit = rowData.businessUnit;
-            this.assignedTo = rowData.assignedTo;
-            this.dateAuditDue = dateToFrmtDate(rowData.scheduledDate);
+            this.domain.sequenceNumber = rowData.amsn;
+            this.domain.revision = rowData.revision;
+            this.domain.auditType = rowData.auditType;
+            this.domain.auditStatus = rowData.auditStatus;
+            this.domain.businessUnit = rowData.businessUnit;
+            this.domain.assignedTo = rowData.assignedTo;
+            this.domain.dateAuditDue = dateToFrmtDate(rowData.scheduledDate);
         }
     }
 
     clearHeaderInfo() {
-        this.sequenceNumber = null;
-        this.revision = null;
-        this.auditType = "";
-        this.auditStatus = "";
-        this.businessUnit = "";
-        this.assignedTo = "";
-        this.dateAuditDue = "";
+        this.domain.sequenceNumber = null;
+        this.domain.revision = null;
+        this.domain.auditType = "";
+        this.domain.auditStatus = "";
+        this.domain.businessUnit = "";
+        this.domain.assignedTo = "";
+        this.domain.dateAuditDue = "";
     }
 
     navigateToIdentification(params) {

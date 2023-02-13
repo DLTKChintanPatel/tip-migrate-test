@@ -28,7 +28,7 @@ import { PartNumberFindFormComponent } from '../../common/findFormAngular/partNu
 import { ProcessFindFormComponent } from '../../common/findFormAngular/processFindForm/processFindForm.component';
 import { ProgramFindFormComponent } from '../../common/findFormAngular/programFindForm/programFindForm.component';
 import { ProjectFindFormComponent } from '../../common/findFormAngular/projectFindForm/projectFindForm.component';
-import { ReassigneeFindFormComponent } from '../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
+import { ReassignFindFormReassignEvent, ReassigneeFindFormComponent } from '../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
 import { SupplierFindFormComponent } from '../../common/findFormAngular/supplierFindForm/supplierFindForm.component';
 import { TipInfoDrilldownComponent } from '../../common/tipInfoDrilldown/tipInfoDrilldown.component';
 import { MemoTextFindFormComponent } from '../../common/findFormAngular/memoTextFindForm/memoTextFindForm.component';
@@ -54,6 +54,7 @@ import { TipQaUiComponent } from '../../tipBasicComponents/tip-qa-ui/tip-qa-ui.c
 import { FindFormProjectListRequestDTO } from './../../../common/dataservice/dto/findFormProjectListRequestDTO.model';
 import { ReassignAuditRequestDTO } from './../../../common/dataservice/dto/reassignAuditRequestDTO.model';
 import { SupplierDefaultContactRequestDTO } from './../../../common/dataservice/dto/supplierDefaultContactRequestDTO.model';
+import { ReassignAuditResponseDTO } from 'src/sm_client/app/common/dataservice/dto/reassignAuditResponseDTO.model';
 
 type SetParamsType = {
     supplier?: string,
@@ -2484,7 +2485,8 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
         this.unlockAudit();
     }
 
-    reassignAm(toWho) {
+    reassignAm(event: ReassignFindFormReassignEvent) {
+        let toWho = event.newWhoResp;
         if (!this.isNullOrEmpty(this.amRecord.assignedTo) && this.amRecord.assignedTo == toWho) {
             this.tipSharedService.messageDialogBoxService.show(this.getVariMessage("SAME_WHO_RESP_REASSIGN_WARN"), this.enums.MESSAGE_DIALOG_BOX.OK);
             this.unlockAudit();
@@ -2501,7 +2503,8 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
                 } else {
                     this.updateRecordFieldAfterReassign(data);
                     this.applyMenuItemAccess();
-                    this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                    let message = this.vari[0].RECORD_REASSIGNED + " " + data.assignedTo;
+                    this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(message), this.enums.MESSAGE_DIALOG_BOX.OK);
                 }
                 this.unlockAudit();
             });
@@ -2511,7 +2514,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
         }
     }
 
-    updateRecordFieldAfterReassign(rec) {
+    updateRecordFieldAfterReassign(rec: ReassignAuditResponseDTO) {
         this.amRecord.whoModified = rec.whoModified;
         this.amRecord.dateModified = rec.dateModified;
         this.amRecord.revision = rec.revision;
