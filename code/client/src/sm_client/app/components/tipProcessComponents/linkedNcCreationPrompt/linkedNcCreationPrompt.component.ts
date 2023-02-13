@@ -62,18 +62,22 @@ export type LinkedNcCreationParams = {
     currentModule?: string;
 }
 
-// TODO Migration: add other line item types when they are migrated. Remove properties added here if already included in other
 
-export type CommonNcLineItemFields = "ncInvestigation" | "processCode" | "defectLocation";
-
-export type LinkedNcCreationLineLetterType = (Omit<NcLineItem, CommonNcLineItemFields> | ChEvaluationDTO) & {
-    letter?: string
-    defectCode?: string
-    ncDesc?: string,
+export type LinkedNcCreationLetterTypeForCh = LinkedNcCreationLetterCommonType & ChEvaluationDTO & {
     processCode?: string,
     defectLocation?: string,
     ncInvestigation?: string;
 }
+
+//TODO Migration: make module specific letter type (like LinkedNcCreationLetterTypeForCh) and add to this type as union
+export type LinkedNcCreationLineLetterType = LinkedNcCreationLetterTypeForCh;
+
+export type LinkedNcCreationLetterCommonType =  NcLineItem & {
+    letter?: string
+    defectCode?: string
+    ncDesc?: string,
+}
+
 export type LinkedNcCreationParentRecordType = (GtRepair | ExtendedChRecordType) & {[key: string]: any}; // TODO Migration: add other record types when they are migrated
 
 export type LinkedNcRecordCreateDataInfo = {
@@ -954,8 +958,8 @@ export class TipLinkedNcCreationPromptComponent implements OnInit, AfterViewInit
         let translatedi18nPropertyValue = "";
         if (keyFori18nTranslation) {
             translatedi18nPropertyValue = keyFori18nTranslation.trim();
-            if (vari[0][translatedi18nPropertyValue]) {
-                translatedi18nPropertyValue = vari[0][translatedi18nPropertyValue];
+            if (vari[translatedi18nPropertyValue]) {
+                translatedi18nPropertyValue = vari[translatedi18nPropertyValue];
             }
         }
         return translatedi18nPropertyValue;
