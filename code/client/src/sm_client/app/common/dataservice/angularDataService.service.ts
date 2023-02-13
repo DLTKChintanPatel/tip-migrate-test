@@ -1738,6 +1738,8 @@ import {RiCustomDataGetRequestDTO} from "./dto/riCustomDataGetRequestDTO.model";
 import {RiCustomDataGetResponseDTO} from "./dto/riCustomDataGetResponseDTO.model";
 import { DateRequestDTO } from './dto/dateRequestDTO.model';
 import { DateResponseDTO } from './dto/dateResponseDTO.model';
+import { CaClsLetterRequestDTO } from './dto/caClsLetterRequestDTO.model';
+import { CaClsLetterResponseDTO } from './dto/caClsLetterResponseDTO.model';
 
 
 const HTTP = new WeakMap();
@@ -4115,6 +4117,10 @@ export class AngularDataService {
 
     getCaListForEsca(params: CaListEscalationRequestDTO) {
         return this.doPut<CorrectListResponseDTO>('caGeneral/getCaListForEsca', params);
+    }
+
+    getCaClsLetter(params: CaClsLetterRequestDTO) {
+        return this.doPut<CaClsLetterResponseDTO>('ca/getClsLetter', params);
     }
 
     saveCaEscalationData(params: SaveCaEscalationDataRequestDTO) {

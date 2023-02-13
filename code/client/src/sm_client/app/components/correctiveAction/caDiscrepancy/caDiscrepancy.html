@@ -112,7 +112,8 @@
         connectWith="#CADiscrepancyParentId .tipitem" 
         className="row tipitem margin-betn-divs"
         [(list)]="popupView"
-        [options]="sortableOptionsPopupView">
+        [options]="sortableOptionsPopupView"
+        *ngIf="isFromCaUIConfig || ( popupView && popupView.length > 0)">
         <div *ngFor="let element of popupView"
             class="tip-ui-sortable-item"
             [ngClass]="{'form-group col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible}" >
@@ -273,7 +274,7 @@
 </div>
 
 <!-- Warning Model -->
-<!-- <div class="modal" id="closureCommentModel" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<div class="modal" id="closureCommentModel" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog">
         <div class="modal-content">
             <div class="modal-header">
@@ -281,9 +282,16 @@
             </div>
             <div class="modal-body" style="margin-left: 15px; margin-right: 15px;">
                 <div class="row">
-                    <div id="closureCommentsContainer" dx-html-editor="getEditorConfig()"></div>
+                    <dx-html-editor #closureComments
+                        [(value)]="closureCommentsModel"
+                        [readOnly]="false"
+                    ></dx-html-editor>
                 </div>
-                <attachmentbar class="dropup" settings="closureAttachmentSettings" class="form-control input-md" save-parent="saveClosureAttachment(attachmentGrp)"></attachmentbar>
+                <tip-attachment-bar #closureAttachment
+                    [vari]="vari"
+                    [(settings)]="closureAttachmentSettings"
+                    (saveAttachmentGrp)="saveClosureAttachment($event)"
+                ></tip-attachment-bar>
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-default" (click)="saveClosureComments()">{{vari[0].OK}}</button>
@@ -291,7 +299,7 @@
             </div>
         </div>
     </div>
-</div> -->
+</div>
 
 <!-- Append Replace modal -->
 <div class="modal" id="appendReplaceModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">

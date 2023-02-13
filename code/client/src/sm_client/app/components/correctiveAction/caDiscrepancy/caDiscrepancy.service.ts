@@ -2,6 +2,7 @@
 import { Injectable } from "@angular/core";
 import { map } from "rxjs/operators";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
+import { CaClsLetterRequestDTO } from "src/sm_client/app/common/dataservice/dto/caClsLetterRequestDTO.model";
 import { CalineDListDTO } from "src/sm_client/app/common/dataservice/dto/calineDListDTO.model";
 import { CaProcessRequestDTO } from "src/sm_client/app/common/dataservice/dto/caProcessRequestDTO.model";
 import { CaStdLinesRequestDTO } from "src/sm_client/app/common/dataservice/dto/caStdLinesRequestDTO.model";
@@ -56,7 +57,9 @@ export class CaDiscrepancyService {
         return this.angularDataService.getCaTypeCurrentList(params).pipe(map(result => result.body));
     }
 
-
+    getCaClsLetter(params: CaClsLetterRequestDTO) {
+        return this.angularDataService.getCaClsLetter(params).pipe(map(result => result.body));
+    }
 
     getStandardTextGridColumns(lang: Map<string, string>): TipGridColumn[] {
         let columns: TipGridColumn[] = [
