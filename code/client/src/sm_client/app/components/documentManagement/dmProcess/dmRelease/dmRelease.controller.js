@@ -1,4 +1,4 @@
-// LINT_TAG 414BF4D931043CEAEA78FBA7EA1B1A7DFD935ED80E40C1477619EFC845F035D6
+// LINT_TAG C448EEC2B3D181E46DED27BF18EC39B86F46E2ECEF1CB2BC2E75309B623AC837
 'use strict';
 import $log from 'hlog';
 import dmProcessController from '../dmProcess.controller';
@@ -28,8 +28,6 @@ class dmReleaseController extends dmProcessController {
         this.dmReleaseGridData = [];
         this.location = $location;
         this.domain.sName = $state.current.name;
-        // this.taskPlanEnable = true;
-        // this.taskPlanHide = false;
         this.processClick = false;
         this.messageDialogBoxService = messageDialogBoxService;
         this.internalUser = this.userData.restrictSupplier ? false : true;
@@ -115,8 +113,6 @@ class dmReleaseController extends dmProcessController {
         if (this.userData.restrictSupplier) {
             this.getDefaultContacts();
         }
-        // if (this.domain.dmData.dmRecord && this.domain.dmData.dmRecord.dmsn) {
-        //     this.canEditThisStatus = true;
         this.initAttachmentBars();
         this.activate();
 
@@ -147,7 +143,6 @@ class dmReleaseController extends dmProcessController {
 
     activate() {
         super.activate();
-        // this.initUISortingOptions();
         this.loadDmReleaseGridWithData();
         this.setDocumentAsPerDmSetUp();
         this.loadCommentData(this.domain.dmData.dmRecord);
@@ -185,7 +180,6 @@ class dmReleaseController extends dmProcessController {
                 if (memoRequestDto.mtsn != null && memoRequestDto.mtsn != 0) {
                     this.dataService.getMemo(memoRequestDto)
                         .then(data => {
-                            //$("#commentsText").html(data.data.memoHtml);
                             this.domain.dmData.dmRecord.relStringMtsn = angular.copy(data.data.text);
                         });
                 } else {
@@ -206,10 +200,6 @@ class dmReleaseController extends dmProcessController {
             if (this.domain.dmData.dmType.forcePriorRevSuperseded === "T") {
                 this.domain.dmData.dmRecord.revSupersedesPreRev = 'T';
             }
-
-            // if (this.domain.dmData.dmType.alwReleaseSecdOnly === "T") {
-            //     this.domain.dmData.dmRecord.alwReleaseSecdOnly = 'T';
-            // }
         }
     }
 
@@ -235,7 +225,6 @@ class dmReleaseController extends dmProcessController {
     clickOkWarnModal() {
         angular.element('#warningMessNcDiscrep').modal('hide');
         if (this.warningMessage == this.vari[0].SAVE_IDENTIFICATION_FIRST) {
-            // this.$state.go('app.nonconformance.ncidentification');
             super.navigateToPage('ncidentification');
         } else {
             this.doFocus();
@@ -249,36 +238,11 @@ class dmReleaseController extends dmProcessController {
     }
 
     openTaskPlanning() {
-        // this.validateNclinesData().then(() => {
-        //     let savePromise = this.saveData();
-        //     savePromise.then(() => {
-        //         let params = {
-        //             "currentLetter":    this.ncLineItem.ncLetter,
-        //             "fromState":        this.$state.current.name,
-        //             "recordIsViewOnly": this.getIsStatusViewOnly(),
-        //             "lineNumber":       1
-        //         };
-        //         // this.$state.go('app.nonconformance.nctaskplan', params);
-        //         super.navigateToPage('nctaskplan', params);
-        //     });
-        // }, () => {
-        // });
         this.saveData();
         this.$state.go("app.documentmanagement.dmprocess.dmtaskplan");
     }
 
     process() {
-        // this.processClick = true;
-        // this.saveCustomElementsData(this.ncLineItem.ncLetter);
-        // this.validateNclinesData().then(() => {
-        //     this.saveData().then(() => {
-        //         this.validateQty().then(() => {
-        //             this.processToNextNcStatus();
-        //         }, () => {
-        //         });
-        //     });
-        // }, () => {
-        // });
         let params = {
             'dmsn':         this.domain.dmData.dmRecord.dmsn,
             'businessUnit': this.domain.dmData.dmRecord.businessUnit,
@@ -400,18 +364,14 @@ class dmReleaseController extends dmProcessController {
     changeState() {
         $log.info('changeState from ' + this.ncRecord.ncStatus);
         if (this.ncRecord.ncStatus == 'WCA') {
-            // this.$state.go('app.nonconformance.nccausecorrectiveaction');
             super.navigateToPage('nccausecorrectiveaction');
         } else if (this.ncRecord.ncStatus == 'WD' && this.ncPwAdmin.allowViewWdPriorToWcl == 'F') {
             this.$state.go('app.nonconformance.ncidentification');
         } else if (this.ncRecord.ncStatus == 'WD') {
-            // this.$state.go('app.nonconformance.ncdisposition');
             super.navigateToPage('ncdisposition');
         } else if (this.ncRecord.ncStatus == 'WA') {
-            // this.$state.go('app.nonconformance.dmrelease', {}, {reload: true});
             super.navigateToPage('dmrelease', {}, true);
         } else if (this.ncRecord.ncStatus == 'WCL' || this.ncRecord.ncStatus == 'CLS') {
-            // this.$state.go('app.nonconformance.ncclosure');
             super.navigateToPage('ncclosure');
         }
     }
@@ -472,17 +432,6 @@ class dmReleaseController extends dmProcessController {
                         }
                     };
                     col.editCellTemplate = (cellElement, cellInfo) => {
-                        // cellElement.append(self.$compile(`<i style="margin-top:4px;margin-right:5px" class="fa fa-ellipsis-v pull-right" ng-disabled="vm.isStatusViewOnly" ng-click="vm.openDmCategoryFormView(${cellInfo.rowIndex})"></i>`)(self.dmScope));
-                        // $("<div class='cell-findform-editbox'>")
-                        //     .dxTextBox({
-                        //         "value":          cellInfo.data.approvalGroup,
-                        //         "onValueChanged": function(e) {
-                        //             cellInfo.setValue(e.value);
-                        //             self.notificationEdited = true;
-                        //         },
-                        //     })
-                        //     .appendTo(cellElement);
-
                         $('<div>')
                             .appendTo(cellElement)
                             .dxTextBox({
@@ -617,7 +566,6 @@ class dmReleaseController extends dmProcessController {
     openDmCategoryFormView(index) {
         if (this.domain.selectedListRow.dmStatus != 'VD') {
             let datagrid = getGridInstance( this.dmReleaseGridContainer );
-            // let tpsn = datagrid.getKeyByRowIndex(rowIndex);
             this.gridKey = this.dmReleaseGridData[index];
             this.domain.findFormLoaded.tipreassigneefindform = true;
             this.timeout(() => {
@@ -687,9 +635,6 @@ class dmReleaseController extends dmProcessController {
                     this.unlockDocument(this.domain.dmData.dmRecord.dmsn);
                 }
                 this.domain.makeDmCopy();
-                // if (data.data.message && data.data.message === "AUTO_PROCESS") {
-                //     this.scope.$emit("PROCESS_DM", "PROCESS_DM");
-                // }
                 if (this.notificationEdited) {
                     this.saveDmNotifications();
                 }

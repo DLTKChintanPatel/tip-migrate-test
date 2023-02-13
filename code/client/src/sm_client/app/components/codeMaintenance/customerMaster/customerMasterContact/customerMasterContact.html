@@ -1,50 +1,53 @@
+<!-- --ignore-html-conversion -->
 <div class=" white-bk" style="padding:20px">
     <div class="row">
         <div class="col-xs-12">
-            <tipgrid 
-                gridcontainer="vm.gridListContainer"
-                gridconfig="vm.gridListConfig"
-                results="vm.siteDataList"
-                stategenericname="vm.gridListGenericName"
-                selectedgridlayoutconfig="vm.selectedGridLayoutConfig[vm.gridListContainer]"
-                securitygroups= "vm.securityGroups"
-                savestate="vm.saveGridConfigOkClick"
-                deletestate="vm.onGridConfigDeleteClick"
-                lang="vm.vari[0]"
-                pagescope="vm">
-            </tipgrid>
+            <tip-grid-angular
+                    [gridContainer]="gridListContainer"
+                    [gridConfig]="gridListConfig"
+                    [results]="siteDataList"
+                    [stateGenericName]="gridListGenericName"
+                    [gridHelper]="gridHelper"
+                    [lang]="vari[0]">
+            </tip-grid-angular>
         </div>
     </div>
-    <br /><br />
+    <br/><br/>
     <div class="row ">
         <div class="col-md-6 col-sm-12">
             <div class="pull-right">
-                <button class="btn" ng-attr-title="{{vm.vari[0].BEGINNING}}" ng-disabled="!vm.allowPrev()" ng-click="vm.firstRecord()">
+                <button class="btn" [disabled]="!allowPrev()"
+                        (click)="firstRecord()">
                     <i class="glyphicon glyphicon-step-backward noMargin"></i>
                 </button>
-                <button class="btn" ng-attr-title="{{vm.vari[0].BACK}}" ng-disabled="!vm.allowPrev()" ng-click="vm.prevRecord()">
+                <button class="btn" [disabled]="!allowPrev()" (click)="prevRecord()">
                     <i class="glyphicon glyphicon-backward noMargin"></i>
                 </button>
-                <button class="btn" ng-attr-title="{{vm.vari[0].FORWARD}}" ng-disabled="!vm.allowNext()" ng-click="vm.nextRecord()">
+                <button class="btn" [disabled]="!allowNext()"
+                        (click)="nextRecord()">
                     <i class="glyphicon glyphicon-forward noMargin"></i>
                 </button>
-                <button class="btn" ng-attr-title="{{vm.vari[0].END}}" ng-disabled="!vm.allowNext()" ng-click="vm.lastRecord()">
+                <button class="btn" [disabled]="!allowNext()" (click)="lastRecord()">
                     <i class="glyphicon glyphicon-step-forward noMargin"></i>
                 </button>
-                <button class="btn" ng-attr-title="{{vm.vari[0].NEW}}" ng-disabled="(vm.contactDataEdited == true || vm.screenViewOnly || vm.siteDataList.length == 0)"
-                    ng-click="vm.addContact()">
+                <button class="btn"
+                        [disabled]="(contactDataEdited == true || currentScreenViewOnly)"
+                        (click)="addContact()">
                     <i class="glyphicon glyphicon-plus noMargin"></i>
                 </button>
-                <button class="btn" ng-attr-title="{{vm.vari[0].DELETE}}" ng-disabled="(vm.contactDataEdited == true || vm.siteDataList.length == 0  || vm.screenViewOnly)"
-                    ng-click="vm.deleteContact()">
+                <button class="btn"
+                        [disabled]="(contactDataEdited == true || !(siteDataList?.length != 0)  || currentScreenViewOnly)"
+                        (click)="deleteContact()">
                     <i class="glyphicon glyphicon-minus noMargin"></i>
                 </button>
-                <button class="btn" ng-attr-title="{{vm.vari[0].SAVE}}" ng-disabled="vm.contactDataEdited == false || vm.screenViewOnly"
-                    ng-click="vm.saveContact()">
+                <button class="btn"
+                        [disabled]="contactDataEdited == false || currentScreenViewOnly"
+                        (click)="saveContact()">
                     <i class="glyphicon glyphicon-ok noMargin"></i>
                 </button>
-                <button class="btn" ng-attr-title="{{vm.vari[0].CANCEL}}" ng-disabled="vm.contactDataEdited == false || vm.screenViewOnly"
-                    ng-click="vm.rowCancelChanges()">
+                <button class="btn"
+                        [disabled]="contactDataEdited == false || currentScreenViewOnly"
+                        (click)="rowCancelChanges()">
                     <i class="glyphicon glyphicon-remove noMargin"></i>
                 </button>
             </div>
@@ -54,55 +57,66 @@
         <div class="row">
             <div class="col-md-7 col-sm-12">
                 <div class="equal-margin">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].FIRST_NAME}}">{{vm.vari[0].FIRST_NAME}}</label>
-                    <input type="text" maxlength="40" class="form-control" ng-disabled="vm.screenViewOnly || !vm.selectedContact" ng-change="vm.dataModified()"
-                    ng-model="vm.selectedContact.firstName" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].FIRST_NAME, 'First_Name', '14728e3954137fa968eeaa9a0e1bb9c76a6f2d98992c43903d41b23c1cb31ad6:0')" >
+                    <label class="wrap-lablel">{{vari[0].FIRST_NAME}}</label>
+                    <input type="text" maxlength="40" class="form-control"
+                           [disabled]="isContactFieldDisabled()" (ngModelChange)="dataModified()"
+                           [(ngModel)]="selectedContact.firstName" name="none" autocomplete="off"
+                           (focus)="helpModalListener(vari[0].FIRST_NAME, 'First_Name', '14728e3954137fa968eeaa9a0e1bb9c76a6f2d98992c43903d41b23c1cb31ad6:0')">
                 </div>
             </div>
         </div>
         <div class="row">
             <div class="col-md-7 col-sm-12">
                 <div class="equal-margin">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].LAST_NAME}}">{{vm.vari[0].LAST_NAME}}</label>
+                    <label class="wrap-lablel">{{vari[0].LAST_NAME}}</label>
                     <span class="required">*</span>
-                    <input type="text" maxlength="50" class="form-control" ng-disabled="vm.screenViewOnly || !vm.selectedContact" ng-change="vm.dataModified()"
-                    ng-model="vm.selectedContact.lastName" required name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].LAST_NAME, 'Last_Name', '14728e3954137fa968eeaa9a0e1bb9c76a6f2d98992c43903d41b23c1cb31ad6:1')" >
+                    <input type="text" maxlength="50" class="form-control"
+                           [disabled]="isContactFieldDisabled()" (ngModelChange)="dataModified()"
+                           [(ngModel)]="selectedContact.lastName" required name="none" autocomplete="off"
+                           (focus)="helpModalListener(vari[0].LAST_NAME, 'Last_Name', '14728e3954137fa968eeaa9a0e1bb9c76a6f2d98992c43903d41b23c1cb31ad6:1')">
                 </div>
             </div>
         </div>
         <div class="row">
             <div class="col-md-7 col-sm-12">
                 <div class="equal-margin">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PHONE}}">{{vm.vari[0].PHONE}}</label>
-                    <input type="text" maxlength="25" class="form-control" ng-disabled="vm.screenViewOnly || !vm.selectedContact" ng-change="vm.dataModified()"
-                    ng-model="vm.selectedContact.phoneNumber" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].PHONE, 'Phone', '14728e3954137fa968eeaa9a0e1bb9c76a6f2d98992c43903d41b23c1cb31ad6:2')" >
+                    <label class="wrap-lablel">{{vari[0].PHONE}}</label>
+                    <input type="text" maxlength="25" class="form-control"
+                           [disabled]="isContactFieldDisabled()" (ngModelChange)="dataModified()"
+                           [(ngModel)]="selectedContact.phoneNumber" name="none" autocomplete="off"
+                           (focus)="helpModalListener(vari[0].PHONE, 'Phone', '14728e3954137fa968eeaa9a0e1bb9c76a6f2d98992c43903d41b23c1cb31ad6:2')">
                 </div>
             </div>
         </div>
         <div class="row">
             <div class="col-md-7 col-sm-12">
                 <div class="equal-margin">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].FAX_NUMBER}}">{{vm.vari[0].FAX_NUMBER}}</label>
-                    <input type="text" maxlength="25" class="form-control" ng-disabled="vm.screenViewOnly || !vm.selectedContact" ng-change="vm.dataModified()"
-                    ng-model="vm.selectedContact.faxNumber" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].FAX_NUMBER, 'Fax', '14728e3954137fa968eeaa9a0e1bb9c76a6f2d98992c43903d41b23c1cb31ad6:3')" >
+                    <label class="wrap-lablel">{{vari[0].FAX_NUMBER}}</label>
+                    <input type="text" maxlength="25" class="form-control"
+                           [disabled]="isContactFieldDisabled()" (ngModelChange)="dataModified()"
+                           [(ngModel)]="selectedContact.faxNumber" name="none" autocomplete="off"
+                           (focus)="helpModalListener(vari[0].FAX_NUMBER, 'Fax', '14728e3954137fa968eeaa9a0e1bb9c76a6f2d98992c43903d41b23c1cb31ad6:3')">
                 </div>
             </div>
         </div>
         <div class="row">
             <div class="col-md-7 col-sm-12">
                 <div class="equal-margin">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].EMAIL}}">{{vm.vari[0].EMAIL}}</label>
-                    <input type="text" maxlength="240" class="form-control" ng-disabled="vm.screenViewOnly || !vm.selectedContact" ng-change="vm.dataModified()"
-                    ng-model="vm.selectedContact.emailAddress" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].EMAIL, 'Email_Address', '14728e3954137fa968eeaa9a0e1bb9c76a6f2d98992c43903d41b23c1cb31ad6:4')" >
+                    <label class="wrap-lablel">{{vari[0].EMAIL}}</label>
+                    <input type="text" maxlength="240" class="form-control"
+                           [disabled]="isContactFieldDisabled()" (ngModelChange)="dataModified()"
+                           [(ngModel)]="selectedContact.emailAddress" name="none" autocomplete="off"
+                           (focus)="helpModalListener(vari[0].EMAIL, 'Email_Address', '14728e3954137fa968eeaa9a0e1bb9c76a6f2d98992c43903d41b23c1cb31ad6:4')">
                 </div>
             </div>
         </div>
         <div class="row">
             <div class="col-md-7 col-sm-12">
                 <div class="equal-margin">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].HOST_CONTACT_ID}}">{{vm.vari[0].HOST_CONTACT_ID}}</label>
-                    <input type="text" maxlength="20" class="form-control" ng-disabled="vm.screenViewOnly || !vm.selectedContact" ng-change="vm.dataModified()"
-                    ng-model="vm.selectedContact.hostContactId" readonly name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].HOST_CONTACT_ID, 'Host_Contact_ID', '14728e3954137fa968eeaa9a0e1bb9c76a6f2d98992c43903d41b23c1cb31ad6:5')" >
+                    <label class="wrap-lablel">{{vari[0].HOST_CONTACT_ID}}</label>
+                    <input type="text" maxlength="20" class="form-control" (ngModelChange)="dataModified()"
+                           [(ngModel)]="selectedContact.hostContactId" readonly name="none" autocomplete="off"
+                           (focus)="helpModalListener(vari[0].HOST_CONTACT_ID, 'Host_Contact_ID', '14728e3954137fa968eeaa9a0e1bb9c76a6f2d98992c43903d41b23c1cb31ad6:5')">
                 </div>
             </div>
         </div>

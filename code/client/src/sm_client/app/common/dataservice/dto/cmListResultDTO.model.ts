@@ -1,0 +1,33 @@
+import { CmRecord } from '../domain/cmRecord.model';
+import { CustomDataDTO } from '../dto/customDataDTO.model';
+export interface CmListResultDTO extends CmRecord {
+    assignedToName?: string;
+    authorName?: string;
+    partDescription?: string;
+    customerName?: string;
+    supplierName?: string;
+    isCmViewOnly?: boolean;
+    additionalFields?: CustomDataDTO[];
+    taskCode?: string;
+    taskDesc?: string;
+    isHeader?: string;
+    percentComplete?: number;
+    taskSequence?: number;
+    taskPlanRiskAssessmentLevel?: string;
+    assignTo?: string;
+    dateActionDue?: string;
+    dateExtended?: string;
+    scheduledStartDate?: string;
+    daysRequired?: number;
+    dateCompleted?: string;
+    completedBy?: string;
+    taskPlanNextEscDate?: string;
+    taskPlanLastEscLoginid?: string;
+    extendedBy?: string;
+    taskPlanRevision?: number;
+    taskPlanWhoModified?: string;
+    taskPlanDateModified?: string;
+    isTaskPlanTextRevised?: string;
+    taskPlanScheduleStatus?: string;
+    cmProjectDesc?: string;
+}

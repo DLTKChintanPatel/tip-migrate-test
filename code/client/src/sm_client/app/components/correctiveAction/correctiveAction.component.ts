@@ -89,6 +89,7 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
     thisContext: any;
     loginIdRowIndex: any;
     loginIdRecords: any[];
+
 	@ViewChild(TipInfoDrilldownComponent) set infoDrillDownInit(element: TipInfoDrilldownComponent) {
 		this.infoDrillDown = element;
 		if (this.infoDrillDownAfterInit) {
@@ -469,13 +470,13 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
     }
 
 	saveChanges () {
-        TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+        TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
 			this.domain.dispatchEvent("CA_RECORD_SAVE")
         });
     }
 
     process () {
-        TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+        TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
 			this.domain.dispatchEvent("CA_RECORD_PROCESS")
         });
     }
