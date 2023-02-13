@@ -64,8 +64,8 @@
 
 <ng-template #DmNumberEditTemplate let-options="options" class="cell-findform-editbox">
     <div class="cell-findform-editbox">
-        <dx-text-box [value]="options.value"
-            [inputAttr]="{'style': 'text-transform: uppercase'}" (onValueChanged)="dmNumberUpdated()">
+        <dx-text-box [value]="options.data.DmNumberNumber"
+            [inputAttr]="{'style': 'text-transform: uppercase'}" (onValueChanged)="dmNumberUpdated(options, $event)">
         </dx-text-box>
         <i *ngIf="showFindFormEllipsis(options.data)" class="fa fa-ellipsis-v absolute-icon-middle-right"
             (click)="openDmNumberFindForm()"></i>

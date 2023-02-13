@@ -138,7 +138,7 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
 
     @ViewChild(TipAdminUiDrawerComponent) adminUiDrawer: TipAdminUiDrawerComponent;
     @ViewChildren(TipQaUiComponent) elementComponentList!: QueryList<TipQaUiComponent>;
-    @ViewChildren(DxHtmlEditorComponent) agingCommentsComponent!: QueryList<DxHtmlEditorComponent>;
+    @ViewChildren('agingCommentsContainer') agingCommentsComponent!: QueryList<DxHtmlEditorComponent>;
     
 	criticalView: TipQaUiElement[] = [];
 	projectView: TipQaUiElement[] = [];
@@ -207,6 +207,7 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
 		super.onInit();
 		this.stateName = this.tipSharedService.stateInfoService.getCurrentState();
         this.domain.loginIdFindFormOkMethod = this.loginIdFindFormGridClickOK.bind(this);
+        this.domain.locationFindFormGridClickOKMethod = this.locationFindFormGridClickOK.bind(this);
         this.initAttachmentBars();
         this.domain.updateDmType = this.updateDMType.bind(this);
         this.domain.openZoomMemoForm = this.openZoomMemoForm.bind(this);
@@ -286,6 +287,7 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
         if (this.isFromUIConfiguration && this.userData.isWebAdmin) {
             this.adminUiDrawer.handleAdminUIPaneOpenClose("parentDocumentId", false);
         }
+        this.getEditorConfig();
         this.activate();
     }
 
@@ -1890,7 +1892,7 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
 
     enableLink(): void {
         if (this.domain.dmData.dmRecord && this.domain.dmData.dmRecord.docLinkFrom && this.domain.dmData.dmRecord.dmStatus == "WE") {
-            this.lookUpUIElementById.get("relink").isReadOnly = false;
+            this.lookUpUIElementById.get("relink").isDisabled = false;
         }
     }
 
@@ -2162,7 +2164,7 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
             }
             if (this.lookUpUIElementById.get("programCode")) {
                 this.lookUpUIElementById.get("programCode").isRequired = false;
-                if (this.domain.dmData.dmType.dmTypeExt.programValidate === "V") {
+                if (this.domain.dmData.dmType.dmTypeExt?.programValidate === "V") {
                     this.lookUpUIElementById.get("programCode").isRequired = true;
                 }
             }
@@ -2898,7 +2900,7 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
                 "elementType":             "button",
                 "displayLabelID":          "RE-LINK",
                 "isVisible":               true,
-                "isReadOnly":              true,
+                "isDisabled":              true,
                 "ngClickEvent":            this.relinkClick.bind(this),
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,

@@ -227,7 +227,7 @@
 
 <ng-template #taskCodeEditTemplate let-options="options" class="cell-findform-editbox">
     <div class="cell-findform-editbox">
-        <dx-text-box [value]="options.data.taskCode" (onValueChanged)="options.setValue($event.value.toUpperCase())">
+        <dx-text-box [value]="options.data.taskCode" (onValueChanged)="onCellValueChanged(options, $event)">
         </dx-text-box>
         <i class="fa fa-ellipsis-v absolute-icon-middle-right" (click)="openDmTaskCodeFindForm(options.rowIndex)"></i>
     </div>

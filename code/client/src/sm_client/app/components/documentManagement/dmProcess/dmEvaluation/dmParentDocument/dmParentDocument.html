@@ -1,3 +1,4 @@
+<!-- --ignore-html-conversion -->
 <div role="tabpanel" class="tab-pane active" id="tab_identification" style="margin-bottom: 100px">
     <div id="parentDocumentId" class="white-bk">
         <div class="row">
@@ -186,7 +187,7 @@
             <div class="modal-body" style="margin-left: 15px; margin-right: 15px;">
                 <div class="row">{{vari[0].NOTE_DIRECTORY_PATH}}</div>
                 <div class="row">{{vari[0].DO_YOU_WISH_TO_CONTINUE}}</div>
-                <div class="row" style="margin-left: 15px; margin-right: 15px;" [hidden]="domain.dmData.dmType.promptForCommentsStatus != 'T'">
+                <div class="row" style="margin-left: 15px; margin-right: 15px;" [hidden]="domain.dmData.dmType?.promptForCommentsStatus != 'T'">
                     <div class="row">{{vari[0].CHECK_IN_OUT_REASON}}<span class="red-color">*</span></div>
                     <div class="row">
                         <dx-html-editor #agingCommentsContainer
@@ -200,7 +201,7 @@
                 <div class="row"><input type="text" class="form-control" [(ngModel)]="domain.dmData.dmType.defaultDocPath" [disabled]="true"></div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" (click)="agingCommentModel = ''" [hidden]="domain.dmData.dmType.promptForCommentsStatus != 'T'">{{vari[0].RESTORE}}</button>
+                <button type="button" class="btn btn-primary" (click)="agingCommentModel = ''" [hidden]="domain.dmData.dmType?.promptForCommentsStatus != 'T'">{{vari[0].RESTORE}}</button>
                 <button type="button" class="btn btn-default" (click)="checkOutModalOk()">{{vari[0].OK}}</button>
                 <button type="button" class="btn btn-primary" data-dismiss="modal" (click)="checkOutModalCancel()">{{vari[0].CANCEL}}</button>
             </div>
@@ -218,7 +219,7 @@
             <div class="modal-body" style="margin-left: 15px; margin-right: 15px;">
                 <div class="row">{{vari[0].CHECK_IN_MESSAGE}}</div>
                 <div class="row">{{vari[0].DO_YOU_WISH_TO_CONTINUE}}</div>
-                <div class="row" style="margin-left: 15px; margin-right: 15px;" [hidden]="domain.dmData.dmType.promptForCommentsStatus != 'T'">
+                <div class="row" style="margin-left: 15px; margin-right: 15px;" [hidden]="domain.dmData.dmType?.promptForCommentsStatus != 'T'">
                     <div class="row">{{vari[0].CHECK_IN_OUT_REASON}}<span class="red-color">*</span></div>
                     <div class="row">
                         <dx-html-editor #agingCommentsContainer
@@ -232,7 +233,7 @@
                 <div class="row"><input type="text" class="form-control" [(ngModel)]="domain.dmData.dmRecord.checkedoutDocPath" [disabled]="true"></div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" (click)="agingCommentModel = ''" [hidden]="domain.dmData.dmType.promptForCommentsStatus != 'T'">{{vari[0].RESTORE}}</button>
+                <button type="button" class="btn btn-primary" (click)="agingCommentModel = ''" [hidden]="domain.dmData.dmType?.promptForCommentsStatus != 'T'">{{vari[0].RESTORE}}</button>
                 <button type="button" class="btn btn-default" (click)="checkInModalOk()">{{vari[0].OK}}</button>
                 <button type="button" class="btn btn-primary" data-dismiss="modal" (click)="checkInModalCancel()">{{vari[0].CANCEL}}</button>
             </div>
