@@ -153,22 +153,6 @@ export class CommodityToCommonCriteria extends IpCommodityToCommonRelationContro
             } else if (lastSelectedRow) {
                 dataGrid.selectRows([this.selectedRelation], false);
             }
-            // if ((this.selectedRelation && this.selectedRelation.businessUnit != this.userData.businessUnit) 
-            //     || this.domain.isViewOnly() || !this.selectedRelation) {
-            //     this.disableDeleteForIpCriteriaRel = true;
-            //     e.component.columnOption("critCode", "allowEditing", false);
-            //     e.component.columnOption("operationCode", "allowEditing", false);
-            //     e.component.columnOption("warehouse", "allowEditing", false);
-            //     e.component.columnOption("critCodeOrder", "allowEditing", false);
-
-            // } else {
-            //     this.disableDeleteForIpCriteriaRel = false;
-            //     e.component.columnOption("critCode", "allowEditing", true);
-            //     e.component.columnOption("operationCode", "allowEditing", true);
-            //     e.component.columnOption("warehouse", "allowEditing", true);
-            //     e.component.columnOption("critCodeOrder", "allowEditing", true);
-
-            // }
         };
 
         gridConfig.onRowClick = (e) => {

@@ -1,0 +1,34 @@
+import { BaseVendorRate } from './baseVendorRate.model';
+import { SrVendorRateActivity } from './srVendorRateActivity.model';
+import { SrVendorRateQm } from './srVendorRateQm.model';
+import { SpSettings } from './spSettings.model';
+import { SpRIDelivery } from './spRIDelivery.model';
+import { SpRIQuality } from './spRIQuality.model';
+import { SpPoDelivery } from './spPoDelivery.model';
+import { SpCaRate } from './spCaRate.model';
+import { SpNcRate } from './spNcRate.model';
+import { SpQualitative } from './spQualitative.model';
+import { SpBlendRate } from './spBlendRate.model';
+import { SpBlendMonthMatrix } from './spBlendMonthMatrix.model';
+import { SpBlendMonthSummary } from './spBlendMonthSummary.model';
+export interface SpRatingResult {
+    baseVendorRate?: BaseVendorRate;
+    srVendorRateActivity?: SrVendorRateActivity;
+    srVendorRateQm?: SrVendorRateQm;
+    spSettings?: SpSettings;
+    riDelivery?: SpRIDelivery;
+    riQuality?: SpRIQuality;
+    poDelivery?: SpPoDelivery;
+    caRate?: SpCaRate;
+    ncRate?: SpNcRate;
+    qualitativeRate?: SpQualitative;
+    blendRate?: SpBlendRate;
+    blendMonth1Matrix?: SpBlendMonthMatrix;
+    blendMonth3Matrix?: SpBlendMonthMatrix;
+    blendMonth6Matrix?: SpBlendMonthMatrix;
+    blendMonth12Matrix?: SpBlendMonthMatrix;
+    blendMonth1Summary?: SpBlendMonthSummary;
+    blendMonth3Summary?: SpBlendMonthSummary;
+    blendMonth6Summary?: SpBlendMonthSummary;
+    blendMonth12Summary?: SpBlendMonthSummary;
+}

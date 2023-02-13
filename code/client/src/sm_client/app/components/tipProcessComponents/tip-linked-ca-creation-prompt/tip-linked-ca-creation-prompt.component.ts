@@ -35,6 +35,8 @@ import { CaStdLinesRequestDTO } from 'src/sm_client/app/common/dataservice/dto/c
 import { StandardTextListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/standardTextListRequestDTO.model';
 import { CaStdLines } from 'src/sm_client/app/common/dataservice/domain/caStdLines.model';
 import { GStandardText } from 'src/sm_client/app/common/dataservice/domain/gStandardText.model';
+import { CmRecord } from 'src/sm_client/app/common/dataservice/domain/cmRecord.model';
+import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 
 export type LinkedCaCreationParams = {
 	parentLines?: LinkedCaCreationLineLetterType[];
@@ -64,7 +66,7 @@ export type LinkedCaCreationLineLetterType = NcLineItem & {
 	discrepMtsn?: number;
 	moduleType?: string
 } 
-export type LinkedCaCreationParentRecordType = Nonconform & {[key: string]: any}; // TODO Migration: add other record types when they are migrated (RSK, FME, CA)
+export type LinkedCaCreationParentRecordType = (Nonconform | CmRecord) & {[key: string]: any}; // TODO Migration: add other record types when they are migrated (RSK, FME, CA)
 
 export interface caTypeRelations extends BaseDTO {
     caRelation?: (CaRelationDTO & RskCaRelationDTO)[];
@@ -511,7 +513,7 @@ export class TipLinkedCaCreationPromptComponent implements OnInit, AfterViewInit
 							"typeRev":              caType.typeRev,
 							"caStatus":             'NEW',
 							"businessUnit":         this.userData.businessUnit,
-							"caNcnumber":           this.params.parentRecord.ncsn.toString(), //This is valid only if CA is created from NC
+							"caNcnumber":           isNullOrEmpty(this.params.parentRecord.ncsn) ? undefined : this.params.parentRecord.ncsn.toString(), //This is valid only if CA is created from NC
 							"caPn":                 this.params.parentRecord[this.params.propertyMap.get("caPn")] ? this.params.parentRecord[this.params.propertyMap.get("caPn")] : '',
 							"caPnRev":              this.params.parentRecord[this.params.propertyMap.get("caPnRev")] ? this.params.parentRecord[this.params.propertyMap.get("caPnRev")] : '',
 							"partDescription":      this.params.parentRecord[this.params.propertyMap.get("partDescription")] ? this.params.parentRecord[this.params.propertyMap.get("partDescription")] : '',

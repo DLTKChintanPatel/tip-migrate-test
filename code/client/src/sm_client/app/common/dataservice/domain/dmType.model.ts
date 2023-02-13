@@ -1,4 +1,5 @@
 import { BaseInterface } from "./baseInterface.model";
+import { DmTypeExt } from "./dmTypeExt.model";
 
 export class DmType implements BaseInterface{
     dmTypePk?: number;
@@ -85,4 +86,5 @@ export class DmType implements BaseInterface{
     escOverdueRelViewNoti?: number;
     escNotifyRelViewNoti?: number;
     defaultDocPath?: string;
+    dmTypeExt?: DmTypeExt;
 }

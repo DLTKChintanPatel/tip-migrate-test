@@ -6,7 +6,7 @@ import lodash from "lodash";
 import { CorrectiveActionCommonController } from "../correctiveActionCommon.controller";
 import { CaData, CorrectiveActionDomain, ExtendedCaRecord } from "../correctiveAction.domain";
 import { NotificationService } from "src/sm_client/app/common/notification/notification.svc";
-import { CorrectiveActionService } from "../correctiveAction.svc";
+import { CorrectiveActionService } from "../correctiveAction.service";
 import { CaIdentificationService } from "./caIdentification.service";
 import { CaTypeDomain } from "../caAdministration/caModuleSetup/caType/caType.domain";
 import { TipQaUiElement, TipQaUiElementId, TipQaUiEvent } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
@@ -1504,7 +1504,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
             "businessUnit": this.userData.businessUnit,
             "loginId":      this.userData.loginId
         };
-        this.processCa(params).then(data => {
+        this.correctiveActionService.processCa(params).subscribe(data => {
             let message = data.message;
             if (message) {
                 if (message.indexOf("exception") >= 0) {
@@ -1759,7 +1759,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
             },
             {
                 "id":                      "caDateCreat",
-                "elementType":             "date",
+                "elementType":             "tipDate",
                 "displayLabelID":          "DATE_CREATED",
                 "isVisible":               true,
                 "isReadOnly":              true,
@@ -2206,7 +2206,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
         this.standardView = [
             {
                 "id":                      "caDateReq",
-                "elementType":             "date",
+                "elementType":             "tipDate",
                 "displayLabelID":          "DATE_RESPONSE_DUE",
                 "isVisible":               true,
                 "isReadOnly":              false,
@@ -2304,7 +2304,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
             },
             {
                 "id":                      "dateResponseReceived",
-                "elementType":             "date",
+                "elementType":             "tipDate",
                 "displayLabelID":          "DATE_RESPONSE_RECEIVED",
                 "isVisible":               true,
                 "isReadOnly":              false,
@@ -2362,7 +2362,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
             },
             {
                 "id":                      "caExtension",
-                "elementType":             "date",
+                "elementType":             "tipDate",
                 "displayLabelID":          "DATE_EXTENDED",
                 "isVisible":               true,
                 "isReadOnly":              false,
@@ -2380,7 +2380,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
             },
             {
                 "id":                      "dateIdentified",
-                "elementType":             "date",
+                "elementType":             "tipDate",
                 "displayLabelID":          "DATE_IDENTIFIED",
                 "isVisible":               true,
                 "isReadOnly":              false,
@@ -2451,7 +2451,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
             },
             {
                 "id":                      "dateModified",
-                "elementType":             "date",
+                "elementType":             "tipDate",
                 "displayLabelID":          "DATE_REVISED",
                 "isVisible":               true,
                 "isReadOnly":              true,
@@ -2587,7 +2587,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
             },
             {
                 "id":                      "dateSubmitToCust",
-                "elementType":             "date",
+                "elementType":             "tipDate",
                 "displayLabelID":          "DATE_SUBMITTED_TO_CUSTOMER",
                 "isVisible":               true,
                 "isReadOnly":              true,
@@ -3228,14 +3228,14 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 
 	validatePartNumber(partNumber, options) {
         this.addingAssociatedPN = true;
-        partNumber = partNumber.toUpperCase();
+        partNumber = partNumber?.value.toUpperCase();
         options.setValue(partNumber);
 
         let dataGrid = this.associatedPartListGrid.getGridInstance();
         let idx = dataGrid.getRowIndexByKey(options.key);
 
         let itemMaster = this.associatedPartNumbersList.find(item => {
-            if (this.selectedAssociatedPN.caAssociatedParts.caAssociatedPartsPk != item.caAssociatedParts.caAssociatedPartsPk && item.caAssociatedParts.partNumber == partNumber) {
+            if (this.selectedAssociatedPN?.caAssociatedParts?.caAssociatedPartsPk != item.caAssociatedParts.caAssociatedPartsPk && item.caAssociatedParts.partNumber == partNumber) {
                 return item;
             }
         });
@@ -3534,7 +3534,6 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 	}
 
 	getAssociatedPartNumbersGridConfig(): TipGridConfig<CaAssociatedPartsDTO> {
-		let self = this;
 		let gridConfig = GridComponent.getGridDefaultConfig(this.associatedPartNumbersListContainer);
 		gridConfig.columns = this.caIdentificationService.getAssociatedPartNumbersColumns(this.vari[0], this);
 		gridConfig.editing = {
@@ -3556,6 +3555,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 						}
 					}
 				}
+				this.changeSelectedRowAssociatedPartNumbersList(this.associatedPNRowIndex);
 			}
 		};
 		gridConfig.onSelectionChanged = (e) => {
@@ -3574,7 +3574,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 				this.associatedPNRowIndex = this.associatedPartNumbersListResult.indexOf(e.data);
 				this.changeSelectedRowAssociatedPartNumbersList(this.associatedPNRowIndex);
 			}
-			if (!this.isAssociatedPartFindFormEnable() && (e.data && e.data.businessUnit != this.userData.businessUnit)) {
+			if (!(this.caRecord && this.caRecord.caStatus == 'NEW' && this.domain.userHasEditAccess  && this.domain.relatedCaTypeAllowsEdit) && (e.data && e.data.businessUnit != this.userData.businessUnit)) {
 				e.component.columnOption("caAssociatedParts.partNumber", "allowEditing", false);
 			} else {
 				e.component.columnOption("caAssociatedParts.partNumber", "allowEditing", true);

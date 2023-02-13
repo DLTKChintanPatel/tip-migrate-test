@@ -1,0 +1,216 @@
+import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
+import { DmReleasedDocumentService } from './dmReleasedDocument.service';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { DmProcessDomain } from '../dmProcess.domain';
+import { DmProcessService } from '../dmProcess.service';
+import { DmProcessCommonController } from '../dmProcessCommon.controller';
+import { DocumentFamilyTreeView } from 'src/sm_client/app/common/dataservice/dto/documentFamilyTreeView.model';
+import { generateRecordLockInfoMessage } from 'src/sm_client/app/utils/recordLockUtils';
+import { NotificationService } from 'src/sm_client/app/common/notification/notification.svc';
+import { TipTreeListComponent } from '../../../tipBasicComponents/tip-tree-list/tip-tree-list.component';
+import { TipTreeListConfig } from '../../../tipBasicComponents/tip-tree-list/tip-tree-list.types';
+import $log from 'hlog';
+import { DocumentFamilyViewRequestDTO } from 'src/sm_client/app/common/dataservice/dto/documentFamilyViewRequestDTO.model';
+import { DocumentFamilyNodeView } from 'src/sm_client/app/common/dataservice/dto/documentFamilyNodeView.model';
+import { CellClickEvent } from 'devextreme/ui/tree_list';
+import { TipDownloadFileComponent } from '../../../tipBasicComponents/tip-download-file/tip-download-file.component';
+import { CleanUpEvents, StateTransitionInfo } from '../../../baseComponent.controller';
+import { TipChartNode, TipNodeViewComponent } from '../../../tipBasicComponents/tip-node-view/tip-node-view.component';
+
+@Component({
+    selector: 'dm-released-document',
+    templateUrl: './dmReleasedDocument.html'
+})
+export class DmReleasedDocumentComponent extends DmProcessCommonController implements OnInit, OnDestroy, AfterViewInit {
+
+    chartWidth: string = "col-md-12";
+    stateName: string;
+    treeViewListGridContainer: string = "treeViewListGridContainer";
+    showChartView: string = "true";
+    treeView: boolean = true;
+    releasedRow: DocumentFamilyTreeView = {};
+    dmTreeGridList: DocumentFamilyTreeView[];
+    downloadOnce: boolean =  true;
+    treeListOptions: TipTreeListConfig<DocumentFamilyTreeView>;
+    dmNodeView: DocumentFamilyNodeView;
+    @ViewChild(TipTreeListComponent) treeListComponent: TipTreeListComponent;
+    @ViewChild(TipDownloadFileComponent) tipDownloadFileComponent: TipDownloadFileComponent;
+    @ViewChild(TipNodeViewComponent) tipNodeViewComponent: TipNodeViewComponent;
+
+    constructor(private dmReleasedDocumentService: DmReleasedDocumentService, dmProcessDomain: DmProcessDomain,
+        dmProcessService: DmProcessService, tipSharedService: TipSharedService, notificationService: NotificationService) {
+        super("dmReleasedDocument", dmProcessDomain, tipSharedService, dmProcessService);
+        this.domain = dmProcessDomain;
+        this.notificationService = notificationService;
+    }
+
+    ngOnInit(): void {
+        super.onInit();
+        this.stateName = this.tipSharedService.stateInfoService.getCurrentState();
+        this.domain.sName = this.stateName;
+        this.disObsoleteBtn(true);
+        this.checkRecordLockStatus(this.domain.dmData.dmRecord.dmsn).then( data => {
+            if (!this.objectIsEmpty(data)) {
+                if (data.message) {
+                    this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else if (data.isLocked && this.domain.lockedByOther ) {
+                    this.domain.setScreenViewOnly(true);
+                    if (data.lockedBy != this.userData.loginId) {
+                        let warningMessage = generateRecordLockInfoMessage(this.vari, data);
+                        this.showWarningMessage(warningMessage);
+                    }
+                } else {
+                    if (this.notificationService) {
+                        this.notificationService.subscribe("DM" + this.domain.dmData.dmRecord.dmsn + this.userData.businessUnit, this);
+                    }
+                }
+            }
+        });
+        this.tipSharedService.rootScope.$on('LANGUAGE_READY', () => {
+            this.vari = this.dataService.returnLanguage();
+        });
+        this.subscribeToEventQueueService(this.domain, "SELECTED_ROW_CHANGED", () => {
+            this.uiRouter.stateService.go(this.stateName, {}, { "reload": this.stateName });
+        });
+        
+    }
+
+    ngOnDestroy(): void {
+        super.onDestroy();
+    }
+
+    ngAfterViewInit(): void {
+        this.viewDocFamily();
+    }
+
+    viewDocFamily(): void {
+        let params: DocumentFamilyViewRequestDTO = {
+            "businessUnit": this.userData.businessUnit,
+            "dmsn":         this.domain.dmData.dmRecord.dmsn
+        };
+
+        this.dmReleasedDocumentService.getDMFamilyViewerListAll(params)
+            .subscribe(data => {
+                if (data.message) {
+                    this.showWarningMessage(data.message);
+                } else {
+                    this.dmTreeGridList = data.documentFamilyTreeView;
+                    this.treeListOptions = this.getTreeListGridConfig();
+                }
+            });
+    }
+
+    getTreeListGridConfig(): TipTreeListConfig<DocumentFamilyTreeView> {
+        let gridConfig = TipTreeListComponent.getTreeListDefaultConfig();
+        gridConfig['columns'] = this.dmReleasedDocumentService.getIndentureGridColumns(this.vari[0]);
+        gridConfig['height'] = 550;
+        gridConfig['columnAutoWidth'] = true;
+        gridConfig['wordWrapEnabled'] = true;
+        gridConfig['keyExpr'] = "keyId";
+        gridConfig['parentIdExpr'] = "parentId";
+        gridConfig['showRowLines'] = true;
+        gridConfig['onSelectionChanged'] = (e) => {
+            $log.info('onSelectionChanged', e);
+        };
+        gridConfig['onRowClick'] = (e) => {
+            $log.info('onRowClick', e);
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                this.releasedRow = e.data;
+            }
+        };
+        gridConfig['onCellClick'] = (e) =>{
+            $log.info('onCellClick', e);
+            if (e && e.column && e.column.dataField == "parentId") {
+                this.validationBeforeDownload(e);
+            }
+        };
+        gridConfig.onCellPrepared = (e) =>{
+            if (e.rowType == "data" && e.column.dataField === 'docRev') {
+                e.cellElement.classList.add(e.data.docSuperseded == 'T' ? 'tip-yellow-background' : 'tip-red-background');
+            }
+        };
+
+        return gridConfig;
+    }
+
+    viewChanged(): void {
+        let params: DocumentFamilyViewRequestDTO = {
+            "businessUnit": this.userData.businessUnit,
+            "dmsn":         this.releasedRow.dmsn
+        };
+        this.dmReleasedDocumentService.getDMFamilyViewerList(params)
+            .subscribe(data => {
+                if (data.message) {
+                    this.showWarningMessage(data.message);
+                } else {
+                    this.dmNodeView = data.documentFamilyNodeView;
+                    this.treeListOptions = this.getTreeListGridConfig();
+                    this.tipNodeViewComponent.updateChart(this.dmNodeView as TipChartNode);
+                }
+            });
+    }
+
+    validationBeforeDownload(e: CellClickEvent): void {
+        if (e && e.data && e.data.dmsn && e.data.docRev &&  e.data.businessUnit && this.downloadOnce) {
+            this.downloadOnce = false;
+            let dmDocumentDownloadRequestDTO = {
+                "dmsn":         e.data.dmsn,
+                "docRev":       e.data.docRev,
+                "fileName":     e.data.filename,
+                "businessUnit": e.data.businessUnit
+            };
+            this.downloadFile(dmDocumentDownloadRequestDTO);
+        }
+    }
+
+    downloadFile(data: any): void {
+        let downloadFileParams = {
+            "dmsn": data.dmsn,
+            "docRev": data.docRev,
+            "fileName": data.fileName,
+            "businessUnit": data.businessUnit,
+            "useDmDocument": true 
+        };
+        this.tipDownloadFileComponent.downloadFileFromServer({method: "POST", name: 'downloadDMDocument', fields: downloadFileParams});
+    }
+
+    cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
+        $log.info("cleanup eventType =" + eventType);
+        switch (eventType) {
+            case "stateChange":
+                if (transitionInfo) {
+                    //Need to show warning when user wants to navigate to different screen without creating a DM
+                    if (!this.domain.isFromUIConfiguration && !this.domain.saveDataDisable && this.domain.dmData.dmRecord && this.domain.dmData.dmRecord.dmsn) {
+                        this.goingToStateWithoutSaving =  transitionInfo.goingToState;
+                        //added because state reload is used on cancel changes
+                        let warningMessage = this.vari[0].WARN_ON_NAVIGATION;
+                        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+                            .then(response => {
+                                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                                    if (this.goingToStateWithoutSaving) {
+                                        this.domain.saveDataDisable = true;
+                                        this.domain.resetDmData();
+                                        this.uiRouter.stateService.go(this.goingToStateWithoutSaving, {});
+                                    }
+                                }
+                            });
+                        return false;
+                    }
+                }
+                super.cleanup();
+                $log.info("goingtostate=", transitionInfo.goingToState);
+                if (!transitionInfo.goingToState.includes("dmprocess") || transitionInfo.goingToState.includes("dmprocess.dmlist")) {
+                    this.unlockDocument();
+                }
+                break;
+            case "unloadHandler": {
+                super.cleanup("unloadHandler");
+                break;
+            }
+            case "tip:logout":
+                super.cleanup();
+                this.unlockDocument(true);
+        }
+        return true;
+    }
+}
