@@ -1814,6 +1814,9 @@ import { ChApprovalsListRequestDTO } from './dto/chApprovalsListRequestDTO.model
 import { ChApprovalsListResponseDTO } from './dto/chApprovalsListResponseDTO.model';
 import { ChSortApprovalRequestDTO } from './dto/chSortApprovalRequestDTO.model';
 import { ChActionHistoryResponseDTO } from './dto/chActionHistoryResponseDTO.model';
+import { DateRequestDTO } from './dto/dateRequestDTO.model';
+import { DateResponseDTO } from './dto/dateResponseDTO.model';
+import { DmDocumentResultDTO } from './dto/dmDocumentResultDTO.model';
 
 
 const HTTP = new WeakMap();
@@ -7424,7 +7427,15 @@ getExportLicenseAuditTrailData(params: ExportLicenseGetRequestDTO) {
         return this.doPut<RiCriteriaUsageListResponseDTO>('ri/getRiSpecUsage', params);
     }
 
-   getNcTypeListForChildrenAndParentBU(params: NcTypeRequestDTO) {
+    getNextDateInRange(params: DateRequestDTO) {
+        return this.doPut<DateResponseDTO>('getNextDateInRange', params);
+    }
+
+    getDmDocument(params: DmDocumentRequestDTO) {
+        return this.doPut<DmDocumentResultDTO>('sm/getDmDocument', params);
+    }
+
+    getNcTypeListForChildrenAndParentBU(params: NcTypeRequestDTO) {
         return this.doPut<NcTypeListResponseDTO>('nc/getNcTypeListForChildrenAndParentBU', params);
     }
 
@@ -7703,5 +7714,5 @@ getExportLicenseAuditTrailData(params: ExportLicenseGetRequestDTO) {
     getChActionHistoryList(params: ChBaseDTO) {
         return this.doPut<ChActionHistoryResponseDTO>('ch/actionHistory', params);
     }
-}
 
+}

@@ -27,7 +27,7 @@ import { DxHtmlEditorModule, DxTextBoxModule } from "devextreme-angular";
 import { TipNodeViewModule } from "src/sm_client/app/components/tipBasicComponents/tip-node-view/tip-node-view.module";
 import { TipUiSortableModule } from "src/sm_client/app/components/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.module";
 import { LinkedNcCreationPromptModule } from "../../../../tipProcessComponents/linkedNcCreationPrompt/linkedNcCreationPrompt.module";
-
+import { FileFormModule } from "src/sm_client/app/components/common/findFormAngular/fileForm/fileForm.module"
 
 @NgModule({
   imports: [
@@ -57,6 +57,7 @@ import { LinkedNcCreationPromptModule } from "../../../../tipProcessComponents/l
     TipNodeViewModule,
     TipUiSortableModule,
     LinkedNcCreationPromptModule,
+    FileFormModule,
     UIRouterModule.forChild({
         states: [
             dmParentDocumentState
