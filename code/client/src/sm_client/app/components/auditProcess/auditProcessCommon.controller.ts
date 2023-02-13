@@ -46,6 +46,11 @@ export class AuditProcessCommonController extends BaseComponentController {
         public tipSharedService: TipSharedService,
         public notificationService: NotificationService) {
         super(name, tipSharedService.dataService, tipSharedService.uiRouter, domain, tipSharedService);
+        if (this.userData.menuAccessMap.AMfrmAmType472 && this.userData.menuAccessMap.AMfrmAmType472.accessType) {
+            this.domain.userHasViewAccessAmType = this.userData.menuAccessMap.AMfrmAmType472.accessType == 'E' ? true : false;
+        } else {
+            this.domain.userHasViewAccessAmType = true;
+        }
     }
 
     setPwadmin() {
