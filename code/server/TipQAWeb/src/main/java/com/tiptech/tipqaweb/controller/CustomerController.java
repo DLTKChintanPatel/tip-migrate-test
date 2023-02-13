@@ -1,4 +1,4 @@
-// LINT_TAG C023C14877A954F073CDEB63AB2803FD5CCBCECEE0E53C16B5DD6745475B936E
+// LINT_TAG DAA25E69D2D63B564334188BA2C8B172A332941EA5F4B0CBDDB43ABD6AB968E2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,6 +7,7 @@
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.CustomerMasterDeleteAddressRequestDTO;
+import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.CustomerMasterDeleteContactRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CustomerMasterDeletePartNumberRelRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CustomerMasterInactivateCustomerRequestDTO;
@@ -226,12 +227,17 @@ public class CustomerController {
     }
 
     @RequestMapping(value = "/cm/inactivateOrActiveCustomer", method = RequestMethod.PUT)
-    public void inactivateOrActiveCustomer(@RequestBody CustomerMasterInactivateCustomerRequestDTO request) {
+    public BaseDTO inactivateOrActiveCustomer(@RequestBody CustomerMasterInactivateCustomerRequestDTO request) {
+        BaseDTO response = null;
         try {
             customerService.inactivateOrActiveCustomer(request);
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
+            response = new BaseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
+        return response;
     }
     
     @RequestMapping(value = "/cm/getCustomerMasterQueryResult", method = RequestMethod.PUT)
