@@ -51,6 +51,9 @@ import { AuditIdentificationRequestDTO } from 'src/sm_client/app/common/dataserv
 import { InfoDrillDownType } from 'src/sm_client/app/common/dataservice/dto/infoDrilldownRequestDTO.model';
 import { NotificationService } from 'src/sm_client/app/common/notification/notification.svc';
 import { TipQaUiComponent } from '../../tipBasicComponents/tip-qa-ui/tip-qa-ui.component';
+import { FindFormProjectListRequestDTO } from './../../../common/dataservice/dto/findFormProjectListRequestDTO.model';
+import { ReassignAuditRequestDTO } from './../../../common/dataservice/dto/reassignAuditRequestDTO.model';
+import { SupplierDefaultContactRequestDTO } from './../../../common/dataservice/dto/supplierDefaultContactRequestDTO.model';
 
 type SetParamsType = {
     supplier?: string,
@@ -443,7 +446,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
         this.setCommodityCodeListGridAndData();
         this.setPartGroupListGridAndData();
         this.setPartNumberListGridAndData();
-        this.supplierMRUValues = this.dataService.getMRUList("supplierMRU");
+        this.supplierMRUValues = this.tipSharedService.dataService.getMRUList("supplierMRU");
     }
 
     cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo) {
@@ -2431,21 +2434,21 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
 
     getDefaultContacts() {
         if (this.amRecord && this.amRecord.supplier) {
-            let params = {
+            let params: SupplierDefaultContactRequestDTO = {
                 "supplier":     this.amRecord.supplier,
                 "siteCode":     this.isNullOrEmpty(this.amRecord.siteCode) ? this.userData.businessUnitObj.defaultSiteCode : this.amRecord.siteCode,
                 "businessUnit": this.amRecord.businessUnit
             };
             var self = this;
-            this.dataService.getSupplierDefaultContacts(params).then(data =>{
-                if (data.data.message) {
+            this.auditIdentificationService.getSupplierDefaultContacts(params).subscribe(data =>{
+                if (data.message) {
                     this.tipSharedService.messageDialogBoxService.show(this.getVariMessage("VIEW_PERSON_APPR_GRP"), this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     self.domain.defaultContacts = [];
-                    if ( data.data.contactList.length > 0 ) {
-                        self.domain.defaultContacts[0] = data.data.contactList[0];
-                        if ( data.data.contactList[1] ) {
-                            self.domain.defaultContacts[1] = data.data.contactList[1];
+                    if ( data.contactList.length > 0 ) {
+                        self.domain.defaultContacts[0] = data.contactList[0];
+                        if ( data.contactList[1] ) {
+                            self.domain.defaultContacts[1] = data.contactList[1];
                         }
                     }
                 }
@@ -2486,20 +2489,19 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
             this.tipSharedService.messageDialogBoxService.show(this.getVariMessage("SAME_WHO_RESP_REASSIGN_WARN"), this.enums.MESSAGE_DIALOG_BOX.OK);
             this.unlockAudit();
         } else if (!this.isNullOrEmpty(this.amRecord.amsn) && this.amRecord.amsn != 0) {
-            let params = {
+            let params: ReassignAuditRequestDTO = {
                 "amsn":     this.amRecord.amsn,
                 "assignTo": toWho
             };
-            this.dataService.reassignAudit(params).then(data =>{
-                $log.info("reassignAm: " + data);
-                $log.info("message: " + data.data.message);
-                if (data.data.message) {
-                    this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+            this.auditIdentificationService.reassignAudit(params).subscribe(data => {
+                $log.info("reassignAm: " + data);   
+                $log.info("message: " + data.message);
+                if (data.message) {
+                    this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    this.updateRecordFieldAfterReassign(data.data);
+                    this.updateRecordFieldAfterReassign(data);
                     this.applyMenuItemAccess();
-                    let warningMessage = this.vari[0].RECORD_REASSIGNED + " " + data.data.assignedTo;
-                    this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                 }
                 this.unlockAudit();
             });
@@ -2623,7 +2625,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
         }
 
         if (this.setParams.supplier) {
-            this.dataService.addMRUEntry('supplierMRU', this.setParams.supplier);
+            this.tipSharedService.dataService.addMRUEntry('supplierMRU', this.setParams.supplier);
         }
         let params = {
             "amsn":         this.auditIdentificationData.amRecord.amsn,
@@ -2701,15 +2703,15 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
     lookUpProject() {
         let project = lodash.get(this, "auditIdentificationData.amRecord.project", null);
         if (!this.isNullOrEmpty(project)) {
-            let params = {
+            let params: FindFormProjectListRequestDTO = {
                 "project":      project,
                 "businessUnit": this.userData.businessUnit
             };
-            this.dataService.getProjectList(params).then(data =>{
-                if (data.data.message) {
-                    this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
-                } else if (data.data.projectList && data.data.projectList.length > 0) {
-                    this.populateProjectRelatedFields(data.data.projectList[0]);
+            this.auditIdentificationService.getProjectList(params).subscribe(data =>{
+                if (data.message) {
+                    this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else if (data.projectList && data.projectList.length > 0) {
+                    this.populateProjectRelatedFields(data.projectList[0]);
                 } else {
                     this.populateProjectRelatedFields({});
                 }

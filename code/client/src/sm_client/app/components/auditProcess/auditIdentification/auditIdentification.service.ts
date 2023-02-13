@@ -15,6 +15,9 @@ import { EnableCustomDataCaptureRequestDTO } from "src/sm_client/app/common/data
 import { SupplierNameRequestDTO } from "src/sm_client/app/common/dataservice/dto/supplierNameRequestDTO.model";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { TipGridColumn } from "../../tipBasicComponents/grid/grid.types";
+import { FindFormProjectListRequestDTO } from './../../../common/dataservice/dto/findFormProjectListRequestDTO.model';
+import { ReassignAuditRequestDTO } from './../../../common/dataservice/dto/reassignAuditRequestDTO.model';
+import { SupplierDefaultContactRequestDTO } from './../../../common/dataservice/dto/supplierDefaultContactRequestDTO.model';
 
 @Injectable({
     providedIn: 'root'
@@ -116,6 +119,22 @@ export class AuditIdentificationService {
         return this.angularDataService.updateRecordsToElementsRelation(params ).pipe(
             map(res => res.body)
         );
+    }
+
+    getSupplierDefaultContacts(params: SupplierDefaultContactRequestDTO) {
+        return this.angularDataService.getSupplierDefaultContacts(params).pipe(
+            map(res => res.body)
+        );
+    }
+
+    reassignAudit(params: ReassignAuditRequestDTO) {
+        return this.angularDataService.reassignAudit(params).pipe(
+            map(res => res.body)
+        );
+    }
+
+    getProjectList(params: FindFormProjectListRequestDTO) {
+        return this.angularDataService.getProjectList(params);
     }
 
     getProcessCodeListGridColumns(lang): TipGridColumn[] {
