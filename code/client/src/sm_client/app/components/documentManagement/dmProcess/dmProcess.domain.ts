@@ -9,7 +9,7 @@ import { LoginIdFindFormComponent, LoginIdFindFormEvent } from "../../common/fin
 import { AuditFindFormComponent, AuditFindFormEvent } from "../../common/findFormAngular/auditFindForm/auditFindForm.component";
 import { ReceiverFindFormComponent, ReceiverFindFormEvent } from "../../common/findFormAngular/receiverFindForm/receiverFindForm.component";
 import { PoNumberFindFormComponent, PoNumberFindFormEvent } from "../../common/findFormAngular/poNumberFindForm/poNumberFindForm.component";
-import { LocationFindFormComponent } from "../../common/findFormAngular/locationFindForm/locationFindForm.component";
+import { LocationFindFormComponent, LocationFindFormEvent } from "../../common/findFormAngular/locationFindForm/locationFindForm.component";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
 import { TipInfoDrilldownComponent } from "../../common/tipInfoDrilldown/tipInfoDrilldown.component";
 import { SupplierRestrictionObj } from "src/sm_client/app/types/tipBasicTypes";
@@ -80,6 +80,7 @@ export class DmProcessDomain extends EventQueueService<DmDomainEvents,any> imple
     auditFindFormOkMethod: ($event: AuditFindFormEvent) => void;
     receiverFindFormOkMethod: ($event: ReceiverFindFormEvent) => void;
     poNumberFindFormOkMethod: ($event: PoNumberFindFormEvent) => void;
+    locationFindFormGridClickOKMethod: ($event: LocationFindFormEvent) => void;
     isFromUIConfiguration: boolean;
     ignoreUrl: boolean;
     doNotWarnOnCheckout: boolean;
@@ -221,7 +222,8 @@ export class DmProcessDomain extends EventQueueService<DmDomainEvents,any> imple
             "released":     null,
             "releasedList": [],
             "history":      [],
-            "keyword":      []
+            "keyword":      [],
+            "dmType":       {}
         };
 
         this.copyDmData = null;
@@ -238,7 +240,8 @@ export class DmProcessDomain extends EventQueueService<DmDomainEvents,any> imple
             "released":     null,
             "releasedList": [],
             "history":      [],
-            "keyword":      []
+            "keyword":      [],
+            "dmType":       {}
         };
     }
 

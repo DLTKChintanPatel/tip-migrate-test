@@ -34,6 +34,7 @@ import $log from "hlog";
 import {MemoRequestDTO} from "../../../common/dataservice/dto/memoRequestDTO.model";
 import {Nonconform} from "../../../common/dataservice/domain/nonconform.model";
 import {ChSerialEvaluation} from "../../../common/dataservice/domain/chSerialEvaluation.model";
+import {MessageDialogBoxAngularService} from "../../messageDialogBoxAngular/messageDialogBoxAngular.service";
 
 export type LinkedNcCreationParams = {
     parentLines?: LinkedNcCreationLineLetterType[];
@@ -117,7 +118,7 @@ export class TipLinkedNcCreationPromptComponent implements OnInit, AfterViewInit
 
     angularDataService: AngularDataService;
     userData: any;
-    messageDialogBoxService: MessageDialogBoxService;
+    messageDialogBoxService: MessageDialogBoxAngularService;
     uiRouter: UIRouter;
     stateInfoService: StateInfoService;
     currentStateName: string;
@@ -171,7 +172,7 @@ export class TipLinkedNcCreationPromptComponent implements OnInit, AfterViewInit
 
 	constructor(tipSharedService: TipSharedService) {
         this.userData = tipSharedService.dataService.getUser().getUserData();
-        this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
+        this.messageDialogBoxService = tipSharedService.messageDialogBoxAngularService;
         this.angularDataService = tipSharedService.angularDataService;
         this.uiRouter = tipSharedService.uiRouter;
         this.stateInfoService = tipSharedService.stateInfoService;

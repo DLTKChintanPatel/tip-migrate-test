@@ -40,16 +40,16 @@ import { DmActionHistoryModule } from "./dmActionHistory/dmActionHistory.module"
     DmSubscriptionModule,
     DmEvaluationModule,
     DmReleasedDocumentModule,
-    DmApprovalsModule,
-    DmReleaseModule,
     DmTaskPlanModule,
+    DmReleaseModule,
+    DmListModule,
+    DmApprovalsModule,
     DmActionHistoryModule,
     UIRouterModule.forChild({
       states: [
         dmProcessState
       ]
     }),
-    DmListModule,
   ],
   declarations: [ DmProcessComponent ],
   entryComponents: []
