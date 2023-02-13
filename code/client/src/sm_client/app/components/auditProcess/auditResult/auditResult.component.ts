@@ -6,7 +6,7 @@ import { AuditResultService } from "./auditResult.service";
 import { AuditProcessService } from "../auditProcess.service";
 import { AmRecordAndDescriptionDTOModified, AuditProcessDomain } from "../auditProcess.domain";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import { AmTypeDomain } from '../../auditAdministration/amTypeAngular/amType.domain';
+import { AmTypeDomain } from '../../auditAdministration/amType/amType.domain';
 import { TipAdminUiDrawerComponent } from '../../tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.component';
 import { TipUiSortableOptions } from '../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component';
 import { TipQaUiElement } from '../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types';

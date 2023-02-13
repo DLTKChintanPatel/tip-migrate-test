@@ -6,7 +6,7 @@ import { AuditScheduleReportModule } from "./auditScheduleReport/auditScheduleRe
 import { AuditCompletionReportModule } from "./auditCompletionReport/auditCompletionReport.module";
 import { AuditScheduleCalendarReportModule } from "./auditScheduleCalendarReport/auditScheduleCalendarReport.module";
 import { AmToCaRelationReportModule } from "./amToCaRelationReport/amToCaRelationReport.module";
-import { AmTypeModule } from "./amTypeAngular/amType.module";
+import { AmTypeModule } from "./amType/amType.module";
 
 
 @NgModule({

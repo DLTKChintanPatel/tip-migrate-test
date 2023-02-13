@@ -35,7 +35,7 @@ import { MemoTextFindFormComponent } from '../../common/findFormAngular/memoText
 import { TipAdminUiDrawerComponent } from '../../tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.component';
 import { TipQaUiElement } from '../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
 import { TipZoomMemoFormComponent } from '../../common/tipZoomMemoForm/tipZoomMemoForm.component';
-import { AmTypeDomain } from '../../auditAdministration/amTypeAngular/amType.domain';
+import { AmTypeDomain } from '../../auditAdministration/amType/amType.domain';
 import { AmType } from 'src/sm_client/app/common/dataservice/domain/amType.model';
 import { AuditListResultDTO } from 'src/sm_client/app/common/dataservice/dto/auditListResultDTO.model';
 import { AmAuditToProc } from 'src/sm_client/app/common/dataservice/domain/amAuditToProc.model';

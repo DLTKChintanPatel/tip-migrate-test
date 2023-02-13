@@ -18,7 +18,7 @@ import { DataSegmentFindFormComponent, DataSegmentFindFormEvent } from '../commo
 import { CustomElementDTO } from '../../common/dataservice/dto/customElementDTO.model';
 import { CustomElementGetRequestDTO } from '../../common/dataservice/dto/customElementGetRequestDTO.model';
 import { NotificationService } from '../../common/notification/notification.svc';
-import { AmTypeDomain } from '../auditAdministration/amTypeAngular/amType.domain';
+import { AmTypeDomain } from '../auditAdministration/amType/amType.domain';
 
 export class AuditProcessCommonController extends BaseComponentController {
     isAmSchedulingDisabled: boolean;
