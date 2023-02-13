@@ -12,7 +12,7 @@
         </div>
 
         <div>
-            <tip-grid-angular
+            <tip-grid-angular #approvalsGrid
                 [gridContainer]= "chApprovalsGridContainer"
                 [gridConfig]= "chApprovalsGridConfig"
                 [results]= "chApprovalsGridData"
@@ -263,7 +263,7 @@
             <div class="modal-body">
                 <div class="row">
                     <div class="col-sm-12">
-                        <tip-grid-angular
+                        <tip-grid-angular #loginIdGrid
                             [gridContainer]="loginIdGridContainer"
                             [gridConfig]="loginIdGridConfig"
                             [results]="loginIdGridData"
