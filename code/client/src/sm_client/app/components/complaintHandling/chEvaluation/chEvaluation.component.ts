@@ -1362,6 +1362,7 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
                         this.messageDialogBoxService.show(this.getVariMessage("IP_MOD_LINK_CAN_NOT_BE_COMPLETED"), MESSAGE_DIALOG_BOX.OK);
                     }
                     if ( data.isCreateApprovalGroup ) {
+                        this.domain.thisContext = this;
                         this.domain.reassignFindFormSettings = {
                             fromModule: "CH_APPROVALS"
                         }

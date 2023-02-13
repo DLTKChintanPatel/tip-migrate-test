@@ -21,6 +21,7 @@ import { QueryBuilderQueryType } from "../tipBasicComponents/query-builder/query
 import { ReassigneeFindFormComponent, ReassignFindFormReassignEvent } from "../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component";
 import { TipLinkedCaCreationPromptComponent } from "../tipProcessComponents/tip-linked-ca-creation-prompt/tip-linked-ca-creation-prompt.component";
 import { LoginIdFindFormComponent, LoginIdFindFormEvent } from "../common/findFormAngular/loginIdFindForm/loginIdFindForm.component";
+import { TipLinkedNcCreationPromptComponent } from "../tipProcessComponents/linkedNcCreationPrompt/linkedNcCreationPrompt.component";
 
 export type ChDomaintEvents = "CH_RECORD_CHANGED" 
     | "CH_RECORD_SAVE" 
@@ -90,6 +91,7 @@ export class ComplaintHandlingDomain extends EventQueueService<ChDomaintEvents, 
     standardTextFindFormComponent = new LazyLoadedChildHelper<StandardTextFindFormComponent>();
     reassignFindFormComponent = new LazyLoadedChildHelper<ReassigneeFindFormComponent>();
     linkedCaCreationPrompt = new LazyLoadedChildHelper<TipLinkedCaCreationPromptComponent>();
+    linkedNcCreationPrompt = new LazyLoadedChildHelper<TipLinkedNcCreationPromptComponent>();
     loginIdFindFormComponet = new LazyLoadedChildHelper<LoginIdFindFormComponent>();
     standartTextAppliesToModule: string;
     startMs: number;
@@ -156,6 +158,7 @@ export class ComplaintHandlingDomain extends EventQueueService<ChDomaintEvents, 
     currentNumber: number;
     stateToReturn: string;
     listGridLoadModule: string;
+    thisContext: any;
 
     lastQuery: QueryBuilderQueryType;
     qfQuery: QueryBuilderQueryType;

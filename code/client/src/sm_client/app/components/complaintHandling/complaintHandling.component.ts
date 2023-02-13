@@ -46,15 +46,13 @@ import { FindFormLoginIdDTO } from "../../common/dataservice/dto/findFormLoginId
 import { ChProductComplaintListDTO } from "../../common/dataservice/dto/chProductComplaintListDTO.model";
 import { BusinessUnitOnlyRequestDTO } from "../../common/dataservice/dto/businessUnitOnlyRequestDTO.model";
 import { TipLinkedCaCreationPromptComponent } from "../tipProcessComponents/tip-linked-ca-creation-prompt/tip-linked-ca-creation-prompt.component";
-import { Nonconform } from "../../common/dataservice/domain/nonconform.model";
-import { ChSerialEvaluationListResponseDTO } from "../../common/dataservice/dto/chSerialEvaluationListResponseDTO.model";
-import { ChEvaluationListDTO } from "../../common/dataservice/dto/chEvaluationListDTO.model";
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from "../../utils/dxUtils/dxHtmlUtils";
 import { FindFormLoginIdRequestDTO } from "../../common/dataservice/dto/findFormLoginIdRequestDTO.model";
 import { SubscriptionIdentifierListRequestDTO } from "../../common/dataservice/dto/subscriptionIdentifierListRequestDTO.model";
 import { ChTypeDomain } from "./chAdministration/chModuleSetup/chType/chType.domain";
 import { TipAuditTrailComponent } from "../tipProcessComponents/tip-audit-trail/tip-audit-trail.component";
 import { StandardTextFindFormComponent } from "../common/findFormAngular/standardTextFindForm/standardTextFindForm.component";
+import { TipLinkedNcCreationPromptComponent } from "../tipProcessComponents/linkedNcCreationPrompt/linkedNcCreationPrompt.component";
 
 @Component({
     selector: 'complainthandling',
@@ -104,12 +102,7 @@ export class ComplaintHandlingComponent extends ComplaintHandlingCommonControlle
     caIdentificationStateRedirectionParams: { 
         casn?: number; 
         caReturnState?: string
-    } = {};
-
-    ncIdentificationStateRedirectionParams: { 
-        ncsn?: number; 
-        stateToReturn?: string
-    } = {};
+    } = {}; 
 
     
     warningMessage: string;
@@ -144,6 +137,10 @@ export class ComplaintHandlingComponent extends ComplaintHandlingCommonControlle
         this.domain.linkedCaCreationPrompt.componentSetter(element);
     }
 
+    @ViewChild(TipLinkedNcCreationPromptComponent) set linkedNcCreationInit(element: TipLinkedNcCreationPromptComponent) {
+        this.domain.linkedNcCreationPrompt.componentSetter(element);
+    }
+
     @ViewChild("documentReversalCommentsContainer") documentReversalCommentEditor: DxHtmlEditorComponent;
 
 
@@ -166,7 +163,7 @@ export class ComplaintHandlingComponent extends ComplaintHandlingCommonControlle
         this.dataService = tipSharedService.dataService;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.stateInfoService = tipSharedService.stateInfoService;
-        this.thisContext = this;
+        this.domain.thisContext = this;
     }
 
     ngOnInit(): void {
@@ -786,7 +783,6 @@ export class ComplaintHandlingComponent extends ComplaintHandlingCommonControlle
         };
         gridConfig.onRowClick = (e) => {
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
-                //TODO: Chinmoy
                 if (gridDoubleClick(e)) {
                     self.chTypeSelectOkClick();
                 }
@@ -894,6 +890,7 @@ export class ComplaintHandlingComponent extends ComplaintHandlingCommonControlle
                             supplierRestObj = this.getRestrictSupplierParamInfoObj(this.chRecord.chSupplier, null, this.domain.supplierRestrictionObj.supplierRestricted, true, true);
                         }
                     }
+                    this.domain.thisContext = this;
                     this.domain.reassignFindFormSettings = {
                         fromModule: "CH",
                         parentType: this.chTypeObject,
@@ -1844,68 +1841,6 @@ export class ComplaintHandlingComponent extends ComplaintHandlingCommonControlle
         }
     }
 
-
-    //TODO: Need to put specific type after linked nc creation prompt migratino
-    createLinkedNcCallback(ncRecord: Nonconform, selectedLetters: any[]): Promise<void> {
-        if (this.chRecord.chSerials == "T") {
-            // for(let j = 0; j < this.serialToCreateNc.length; j++) {
-            for (let i = 0; i < selectedLetters.length; i++) {
-                // if(this.serialToCreateNc[j].chLetter == selectedLetters[i].chLetter){
-                selectedLetters[i].ncsn = ncRecord.ncsn;
-                // }
-            }
-            // }
-            let params_C: ChSerialEvaluationListResponseDTO = {
-                "chSerialEvaluationList": selectedLetters
-            };
-            return firstValueFrom(this.complainthandlingservice.updateChSerialEvaluation(params_C))
-                .then(data2 => {
-                    if (data2.message) {
-                        this.messageDialogBoxService.show(this.getVariMessage(data2.message), MESSAGE_DIALOG_BOX.OK);
-                    } else {
-                        this.ncIdentificationStateRedirectionParams = {
-                            "ncsn": ncRecord.ncsn, 
-                            "stateToReturn": this.tipSharedService.stateInfoService.getCurrentState()
-                        }
-                        this.tipSharedService.uiRouter.stateService.go("app.nonconformance.ncidentification", this.ncIdentificationStateRedirectionParams);
-                    }
-                });
-        } else {
-            for (let j = 0; j < this.domain.chData.chEvaluation.length; j++) {
-                for (let i = 0; i < selectedLetters.length; i++) {
-                    if (this.domain.chData.chEvaluation[j].chLetter == selectedLetters[i].chLetter) {
-                        this.domain.chData.chEvaluation[j].ncsn = ncRecord.ncsn;
-                        this.domain.chData.chEvaluation[j].ncStatus = ncRecord.ncStatus;
-                    }
-                }
-            }
-            let chEvaluationList = angular.copy(this.domain.chData.chEvaluation);
-            // for (let i = 0; i < chEvaluationList.length; i++) {
-            //     if (typeof chEvaluationList[i].dateActualReturn == "Date") {
-            //         chEvaluationList[i].dateActualReturn = this.dateToFrmtDate(chEvaluationList[i].dateActualReturn);
-            //     }
-            // }
-            let params_C: ChEvaluationListDTO = {
-                "chEvaluation": chEvaluationList,
-                "chsn":         this.domain.chData.chRecord.chsn,
-                "businessUnit": this.userData.businessUnit,
-                "loginId":      this.userData.loginId
-            };
-            return firstValueFrom(this.complainthandlingservice.saveChEvaluation(params_C))
-                .then(data2 => {
-                    if (data2.message) {
-                        this.messageDialogBoxService.show(this.getVariMessage(data2.message), MESSAGE_DIALOG_BOX.OK);
-                    } else {
-                        this.ncIdentificationStateRedirectionParams = {
-                            "ncsn": ncRecord.ncsn, 
-                            "stateToReturn": this.tipSharedService.stateInfoService.getCurrentState()
-                        }
-                        this.tipSharedService.uiRouter.stateService.go("app.nonconformance.ncidentification", this.ncIdentificationStateRedirectionParams);
-                    }
-                });
-        }
-    }
-
     
 
     ncCreateClick(): void {
@@ -1947,20 +1882,6 @@ export class ComplaintHandlingComponent extends ComplaintHandlingCommonControlle
 
         setHtmlConfigToComponent(this.documentRevarsalCommentsEditor, editorConfig);
     }
-
-    //TODO: Chinmoy: Migrate audit trail after discussion
-    // setEditorConfigForAudit(memoText) {
-    //     let self = this;
-    //     let editorConfig = this.getDefaultHtmlEditorConfig();
-    //     editorConfig.height = 125;
-    //     editorConfig.readOnly = 'true';
-    //     editorConfig.bindingOptions = {
-    //         "value":    memoText,
-    //         "readOnly": 'true',
-    //         "disabled": 'false'
-    //     };
-    //     return editorConfig;
-    // }
 
     validateLoginId(loginId: string): void {
         if (lodash.isEmpty(loginId)) {

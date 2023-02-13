@@ -112,7 +112,7 @@ export class ChApprovalsComponent extends ComplaintHandlingCommonController impl
     }
     ngOnInit(): void {
         super.onInit();
-        this.stateParams = this.tipSharedService.stateInfoService.getTransitionInfo().currentStateParams;
+        this.stateParams = this.tipSharedService.uiRouter.globals.params;
         this.fromState = this.tipSharedService.stateInfoService.getTransitionInfo().previousState;
         this.siState = this.domain.getSiStateData();
         this.processClick = false;
@@ -140,10 +140,24 @@ export class ChApprovalsComponent extends ComplaintHandlingCommonController impl
             let reassigneeFindFormEvent: ReassignFindFormReassignEvent = payload.payload.event;
             this.reassignCh(reassigneeFindFormEvent);
         })
+
+        this.subscribeToEventQueueService(this.domain, "CH_RECORD_CHANGED", () => {
+            this.tipSharedService.uiRouter.stateService.go(this.tipSharedService.stateInfoService.getCurrentState(), {}, {"reload": this.tipSharedService.stateInfoService.getCurrentState()});
+        });
+
+        this.subscribeToEventQueueService(this.domain, "CH_RECORD_SAVE", () => {
+            this.saveData();
+        });
+
+        this.subscribeToEventQueueService(this.domain, "CH_RECORD_PROCESS", () => {
+            this.process(true);
+        })
     }
+
     ngOnDestroy(): void {
         super.onDestroy();
     }
+    
     ngAfterViewInit(): void {
         this.chApprovalsGridHelper = new GridHelper(this.tipSharedService.dataService, this.chApprovalsGridContainer, this.chApprovalsGridGenericName, this.chApprovalsDataGrid.getGridInstance());
         this.loginIdGridHelper = new GridHelper(this.tipSharedService.dataService, this.loginIdGridContainer, this.loginIdGridGenericName, this.loginIdDataGrid.getGridInstance());
@@ -165,6 +179,7 @@ export class ChApprovalsComponent extends ComplaintHandlingCommonController impl
         this.chData = this.domain.getChData();
         this.chRecord = this.chData.chRecord;
         this.chType = this.chData.chTypeObject ? this.chData.chTypeObject.chType : this.domain.getChType();
+        this.chTypeObject = this.chData.chTypeObject? this.chData.chTypeObject : this.domain.getChTypeObject();
 
         if ( this.userData.restrictSupplier ) {
             this.getDefaultContacts();
@@ -313,7 +328,8 @@ export class ChApprovalsComponent extends ComplaintHandlingCommonController impl
 
             if ( !isObjectNullOrEmpty(this.chApprovalsGridData) ) {
                 if ( lodash.size(this.chApprovalsGridData) > 0 && this.chRecord.chStatus == "WA" ) {
-                    this.process(this.stateParams.canAutoProcess);
+                    let canAutoProcess: boolean = lodash.get(this, "stateParams.canAutoProcess", false);
+                    this.process(canAutoProcess);
                 }
             }
         };
@@ -438,6 +454,7 @@ export class ChApprovalsComponent extends ComplaintHandlingCommonController impl
 
     addRequirement (): void {
         this.addApprovalGrp = true;
+        this.domain.thisContext = this;
         this.domain.reassignFindFormSettings = {
             fromModule: "CH_APPROVALS",
             parentType: this.chTypeObject,
@@ -610,13 +627,8 @@ export class ChApprovalsComponent extends ComplaintHandlingCommonController impl
 
     markNotApplicable ( markedTrue?: boolean, approvalGroup?: string ): void {
         if ( !markedTrue ) {
-            if ( !isNullOrEmpty(this.selectedRowData) ) {
-                this.warningMessage = this.getVariMessage("THIS_APPROVAL_HAS_ALREADY_BEEN_MARKED");
-                showModal('#warningMessChAppr');
-            } else {
-                this.warningMessage = this.getVariMessage("MARK_NOT_APPLICABLE_WARN").replace("%1%", this.selectedRowData.presp);
-                showModal('#infoMess');
-            }
+            this.infoMessage = this.getVariMessage("MARK_NOT_APPLICABLE_WARN").replace("%1%", this.selectedRowData.presp);
+            showModal('#infoMess');
         } else {
             let params: ChProcessToNextStatusRequestDTO = {
                 "chsn":           this.chRecord.chsn,
@@ -1052,7 +1064,7 @@ export class ChApprovalsComponent extends ComplaintHandlingCommonController impl
                 doLogout = false;
                 break;
         }
-        return doLogout; // TODO: return true
+        return true; 
     }
 
     getDefaultContacts (): void {

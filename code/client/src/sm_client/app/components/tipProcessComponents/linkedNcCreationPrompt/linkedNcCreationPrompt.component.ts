@@ -34,6 +34,8 @@ import $log from "hlog";
 import {MemoRequestDTO} from "../../../common/dataservice/dto/memoRequestDTO.model";
 import {Nonconform} from "../../../common/dataservice/domain/nonconform.model";
 import {ChSerialEvaluation} from "../../../common/dataservice/domain/chSerialEvaluation.model";
+import { ChEvaluationDTO } from 'src/sm_client/app/common/dataservice/dto/chEvaluationDTO.model';
+import { ExtendedChRecordType } from '../../complaintHandling/complaintHandlingCommon.controller';
 
 export type LinkedNcCreationParams = {
     parentLines?: LinkedNcCreationLineLetterType[];
@@ -61,12 +63,18 @@ export type LinkedNcCreationParams = {
 }
 
 // TODO Migration: add other line item types when they are migrated. Remove properties added here if already included in other
-export type LinkedNcCreationLineLetterType = NcLineItem & {
+
+export type CommonNcLineItemFields = "ncInvestigation" | "processCode" | "defectLocation";
+
+export type LinkedNcCreationLineLetterType = (Omit<NcLineItem, CommonNcLineItemFields> | ChEvaluationDTO) & {
     letter?: string
     defectCode?: string
-    ncDesc?: string
+    ncDesc?: string,
+    processCode?: string,
+    defectLocation?: string,
+    ncInvestigation?: string;
 }
-export type LinkedNcCreationParentRecordType = GtRepair & {[key: string]: any}; // TODO Migration: add other record types when they are migrated
+export type LinkedNcCreationParentRecordType = (GtRepair | ExtendedChRecordType) & {[key: string]: any}; // TODO Migration: add other record types when they are migrated
 
 export type LinkedNcRecordCreateDataInfo = {
     ncRecordParams: NcCreateAndUpdateRequestDTO;

@@ -49,6 +49,10 @@ import { ChSerialProductDTO } from "../../common/dataservice/dto/chSerialProduct
 import { ReassignChRequestDTO } from "../../common/dataservice/dto/reassignChRequestDTO.model";
 import { ReassignFindFormReassignEvent } from "../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component";
 import { hideModal } from "../../utils/htmlComponentUtils";
+import { LinkedNcCreationLineLetterType, LinkedNcCreationParams, LinkedNcEmittedEventsType } from "../tipProcessComponents/linkedNcCreationPrompt/linkedNcCreationPrompt.component";
+import { Nonconform } from "../../common/dataservice/domain/nonconform.model";
+import { ChSerialEvaluationListResponseDTO } from "../../common/dataservice/dto/chSerialEvaluationListResponseDTO.model";
+import { ChEvaluationListDTO } from "../../common/dataservice/dto/chEvaluationListDTO.model";
 
 export type ExtendedChRecordType = ChIdentification & ChProductDTO & ChComplaintDTO;
 
@@ -82,6 +86,11 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
     goingToStateWithoutSaving: string;
     serialToCreateNc: ChSerialEvaluation[];
     chDomainData: ComplaintHandlingDTO;
+
+    ncIdentificationStateRedirectionParams: { 
+        ncsn?: number; 
+        stateToReturn?: string
+    } = {};
 
 
 
@@ -1348,7 +1357,7 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
         };
         // CH Sequence, Work Order Number, Part Number, Contract, Project, and Program Code
         Promise.all(promiseList).then(function () {
-            let params = {
+            let params: LinkedNcCreationParams = {
                 "parentRecord":            chRecord,     //Object from where you want to copy data to NC identification
                 "parentLines":             chEvaluations,       //Object(s) from where you want to copy data to NC Discrepancy
                 "propertyMap":             new Map<string, string>(Object.entries(propertyMapObject)),      //Map which map properties of two module
@@ -1365,15 +1374,73 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
                 "moduleSn":                self.domain.chData.chRecord.chsn,
                 "screenNameforCustomData": "chIdentification"
             };
+            self.domain.linkedNcCreationPrompt.loadComponent().then(linkedNcCreationPrompt => {
+                linkedNcCreationPrompt.openLinkedNcCreationPrompt(params);
+            })
 
-
-            //TODO: This needs to be changes to lazy load after linked nc creation prompt gets migrated to angular
-            self.domain.findFormLoaded.tiplinkednccreationprompt = true;
-
-            setTimeout(() => {
-                // openLinkedNcCreationPrompt(self, params);
-            }, 500);
         });
+    }
+
+    createLinkedNcCallback(event: LinkedNcEmittedEventsType): Promise<void> {
+        let ncRecord: Nonconform = event.ncRecord;
+        let selectedLetters: LinkedNcCreationLineLetterType[] = event.selectedLetters;
+        if (this.chRecord.chSerials == "T") {
+            // for(let j = 0; j < this.serialToCreateNc.length; j++) {
+            for (let i = 0; i < selectedLetters.length; i++) {
+                // if(this.serialToCreateNc[j].chLetter == selectedLetters[i].chLetter){
+                selectedLetters[i].ncsn = ncRecord.ncsn;
+                // }
+            }
+            // }
+            let params_C: ChSerialEvaluationListResponseDTO = {
+                "chSerialEvaluationList": selectedLetters
+            };
+            return firstValueFrom(this.complainthandlingservice.updateChSerialEvaluation(params_C))
+                .then(data2 => {
+                    if (data2.message) {
+                        this.messageDialogBoxService.show(this.getVariMessage(data2.message), MESSAGE_DIALOG_BOX.OK);
+                    } else {
+                        this.ncIdentificationStateRedirectionParams = {
+                            "ncsn": ncRecord.ncsn, 
+                            "stateToReturn": this.tipSharedService.stateInfoService.getCurrentState()
+                        }
+                        this.tipSharedService.uiRouter.stateService.go("app.nonconformance.ncidentification", this.ncIdentificationStateRedirectionParams);
+                    }
+                });
+        } else {
+            for (let j = 0; j < this.domain.chData.chEvaluation.length; j++) {
+                for (let i = 0; i < selectedLetters.length; i++) {
+                    if (this.domain.chData.chEvaluation[j].chLetter == selectedLetters[i].letter) {
+                        this.domain.chData.chEvaluation[j].ncsn = ncRecord.ncsn;
+                        this.domain.chData.chEvaluation[j].ncStatus = ncRecord.ncStatus;
+                    }
+                }
+            }
+            let chEvaluationList = lodash.cloneDeep(this.domain.chData.chEvaluation);
+            // for (let i = 0; i < chEvaluationList.length; i++) {
+            //     if (typeof chEvaluationList[i].dateActualReturn == "Date") {
+            //         chEvaluationList[i].dateActualReturn = this.dateToFrmtDate(chEvaluationList[i].dateActualReturn);
+            //     }
+            // }
+            let params_C: ChEvaluationListDTO = {
+                "chEvaluation": chEvaluationList,
+                "chsn":         this.domain.chData.chRecord.chsn,
+                "businessUnit": this.userData.businessUnit,
+                "loginId":      this.userData.loginId
+            };
+            return firstValueFrom(this.complainthandlingservice.saveChEvaluation(params_C))
+                .then(data2 => {
+                    if (data2.message) {
+                        this.messageDialogBoxService.show(this.getVariMessage(data2.message), MESSAGE_DIALOG_BOX.OK);
+                    } else {
+                        this.ncIdentificationStateRedirectionParams = {
+                            "ncsn": ncRecord.ncsn, 
+                            "stateToReturn": this.tipSharedService.stateInfoService.getCurrentState()
+                        }
+                        this.tipSharedService.uiRouter.stateService.go("app.nonconformance.ncidentification", this.ncIdentificationStateRedirectionParams);
+                    }
+                });
+        }
     }
 
     getSerialsForNc(chLetter: string): Promise<void> {
