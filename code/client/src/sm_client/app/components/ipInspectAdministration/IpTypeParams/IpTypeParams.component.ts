@@ -16,6 +16,8 @@ import { IpTypeSaveDeleteRequestDTO } from 'src/sm_client/app/common/dataservice
 import { IpTypeBaseRequestDTO } from 'src/sm_client/app/common/dataservice/dto/ipTypeBaseRequestDTO.model';
 import { OperationStatusListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/operationStatusListRequestDTO.model';
 import { TipAttachmentBarComponent } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { LocalizationServiceType } from 'src/sm_client/app/common/localizationServiceAngular/localizationService.type';
+import { LocalizationService } from 'src/sm_client/app/common/localizationServiceAngular/localizationService';
 @Component({
 	selector: 'ip-type-params',
     templateUrl: './ipTypeParams.html'
@@ -39,6 +41,7 @@ export class IpTypeParams extends IpTypeParamsCommonController implements OnInit
 
     ngOnInit(): void {
         super.onInit();
+        this.activate();
         this.domain.allAttachmentBarSettings = [];
         this.domain.selectedListRow = {};
         this.domain.accessType = this.userData.menuAccessMap?.IPfrmIpType478?.accessType;
@@ -90,6 +93,40 @@ export class IpTypeParams extends IpTypeParamsCommonController implements OnInit
 
     ngOnDestroy(): void {
         super.onDestroy();
+    }
+
+    activate() {
+        super.activate();
+        if (!this.uiRouter.globals.current.name.includes('app.iptypeparams.iptypeparamsuiconfig')) {
+            this.domain.localizationService = this.createLocalizationService();
+            this.domain.localizationService.initialize(true);
+        }
+    }
+
+    createLocalizationService() {
+        let options: LocalizationServiceType = {
+            "labelEditEnabled":     this.isUiLabelEditEnabled(),
+            "exceptionOccurred":    (message) => this.showWarningMessage(message),
+            "selectingNewLanguage": () => {
+                return this.isSelectingNewLanguageAllowed();
+            },
+            "onNewLangSelected": () => {
+                this.domain.dispatchEvent('UI_CONFIG_LANGUAGE_CHANGED');
+            }
+        }
+        return new LocalizationService(this.tipSharedService, options);
+    }
+
+    isSelectingNewLanguageAllowed() {
+        if (!this.domain.saveDataDisable || this.isLanguageEdited()) {
+            this.showWarningMessage("SAVE_DATA_WARNING");
+            return false;
+        }
+        return true;
+    }
+
+    isUiLabelEditEnabled() {
+        return this.userData.isWebAdmin;
     }
 
     // Navigation
