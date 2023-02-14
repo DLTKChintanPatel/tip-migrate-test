@@ -174,17 +174,9 @@ export class AuditProcessDomain extends EventQueueService<AuditProcessDomainEven
         this.auditListGridState = state;
     }
 
-    // setAuditTypeListState(state) {
-    //     this.auditTypeListGridState = state;
-    // }
-
     getAuditListState() {
         return this.auditListGridState;
     }
-
-    // getAuditTypeListState() {
-    //     return this.auditTypeListGridState;
-    // }
 
     setAuditIdentificationParams(params) {
         this.auditIdentificationTabParams = params;

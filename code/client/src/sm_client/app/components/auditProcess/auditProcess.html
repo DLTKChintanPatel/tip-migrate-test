@@ -225,43 +225,6 @@
     </div>
 </div>
 
-<!-- Audit trail grid model -->
-<!-- <div class="modal" id="auditTrailGrid" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
-    <div class="modal-dialog" role="document" style="margin-top: 160px; width:70%;">
-        <div class="modal-content">
-            <div class="modal-header">
-                <button type="button" class="close" data-dismiss="modal">&times;</button>    
-                <h4 class="modal-title">{{vari[0].AUDIT_TRAIL}}</h4>   
-            </div>
-            <div class="modal-body" >
-                {{auditTrailWarningMessage}}
-                <div class="row">
-                    <div class="col-md-12" ng-repeat="item in allAuditTrails">
-                        <div class="panel panel-default panel-border" id="panel1">
-                            <div class="panel-heading">
-                                <h4 class="panel-title">
-                                    <a data-toggle="collapse" data-target="#auditTrailCollapse{{$index}}" class="collapsed">{{vari[0][auditTrailGridHeaders[$index]]}}</a>
-                                </h4>
-                            </div>
-                            <div id="auditTrailCollapse{{$index}}" class="panel-collapse collapse">
-                                <div class="panel-body">
-                                    <tipgrid 
-                                        gridcontainer= "auditTrailGridContainers[$index]" 
-                                        gridconfig= "auditTrailGridConfigs[$index]" 
-                                        results= "auditTrailGridData[$index]" 
-                                        gridcanedit= "false">
-                                    </tipgrid>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    </br>
-                </div>
-            </div>
-        </div>
-    </div>
-</div> -->
-
 <tip-email-report [vari]="vari" (reportSelectChoice)="reportSelectChoice($event)"></tip-email-report>
 <tip-download-file [vari]="vari"></tip-download-file>
 <tip-info-drill-down *ngIf="domain.infoDrillDown.componentLoaded" [lang]="vari[0]"></tip-info-drill-down>

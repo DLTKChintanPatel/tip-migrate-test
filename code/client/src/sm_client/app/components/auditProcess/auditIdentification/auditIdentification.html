@@ -402,7 +402,7 @@
 <tip-factory-find-form [lang]='vari[0]' *ngIf="factoryFindForm.componentLoaded" (onOkClicked)="factoryFindFormGridClickOK($event)"></tip-factory-find-form>
 
 <!-- Location Find Form -->
-<tip-location-find-form [lang]='vari[0]' *ngIf="locationFindForm.componentLoaded" (onOkClicked)="locationFindFormGridClickOK($event)"></tip-location-find-form>
+<tip-location-find-form [lang]='vari[0]' *ngIf="locationFindForm.componentLoaded" [moduleType]="'AM'" (onOkClicked)="locationFindFormGridClickOK($event)"></tip-location-find-form>
 
 <tip-zoom-memo-form [lang]='vari[0]'></tip-zoom-memo-form>
 

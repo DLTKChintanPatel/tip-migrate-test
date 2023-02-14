@@ -2,7 +2,7 @@ import $log from 'hlog';
 import lodash from 'lodash';
 import { TipSharedService } from "../../sharedTools/tipSharedService.service";
 import BaseComponentController from "../baseComponent.controller";
-import { AuditProcessDomain } from "./auditProcess.domain";
+import { AmRecordAndDescriptionDTOModified, AuditProcessDomain } from "./auditProcess.domain";
 import { AuditProcessService } from "./auditProcess.service";
 import { dateToFrmtDate, dateToFrmtDateDetailed, frmtDateDetailedToDate, frmtDateToDate } from '../../utils/dateUtils';
 import { firstValueFrom } from '../../utils/observableUtils';
@@ -19,6 +19,14 @@ import { CustomElementDTO } from '../../common/dataservice/dto/customElementDTO.
 import { CustomElementGetRequestDTO } from '../../common/dataservice/dto/customElementGetRequestDTO.model';
 import { NotificationService } from '../../common/notification/notification.svc';
 import { AmTypeDomain } from '../auditAdministration/amType/amType.domain';
+import { LocationCodeRequestDTO } from '../../common/dataservice/dto/locationCodeRequestDTO.model';
+import { FactoryCodeListRequestDTO } from '../../common/dataservice/dto/factoryCodeListRequestDTO.model';
+import { BaseRequestDTO } from '../../common/dataservice/dto/baseRequestDTO.model';
+import { AmCustomDataGetRequestDTO } from '../../common/dataservice/dto/amCustomDataGetRequestDTO.model';
+import { AmCustomData } from '../../common/dataservice/domain/amCustomData.model';
+import { MemoRequestDTO } from '../../common/dataservice/dto/memoRequestDTO.model';
+import { EnableCustomDataCaptureRequestDTO } from '../../common/dataservice/dto/enableCustomDataCaptureRequestDTO.model';
+import { AmCustomDataSaveRequestDTO } from '../../common/dataservice/dto/amCustomDataSaveRequestDTO.model';
 
 export class AuditProcessCommonController extends BaseComponentController {
     isAmSchedulingDisabled: boolean;
@@ -65,18 +73,6 @@ export class AuditProcessCommonController extends BaseComponentController {
         }
     }
 
-    // setHeaderInfo(rowData, thisScope) {
-    //     if (rowData) {
-    //         thisScope.sequenceNumber = rowData.amsn;
-    //         thisScope.revision = rowData.revision;
-    //         thisScope.auditType = rowData.auditType;
-    //         thisScope.auditStatus = rowData.auditStatus;
-    //         thisScope.businessUnit = rowData.businessUnit;
-    //         thisScope.assignedTo = rowData.assignedTo;
-    //         thisScope.dateAuditDue = dateToFrmtDate(rowData.scheduledDate);
-    //     }
-    // }
-
     setHeaderInfo(rowData: AuditListResultDTO) {
         if (rowData) {
             this.domain.sequenceNumber = rowData.amsn;
@@ -103,16 +99,16 @@ export class AuditProcessCommonController extends BaseComponentController {
         this.tipSharedService.uiRouter.stateService.go('app.auditprocess.auditidentification', params);
     }
 
-    setRecord(record, scope) {
+    setRecord(record) {
         this.setHeaderInfo(record);
         this.domain.setSelectedListRow(record);
         this.domain.setAuditIdentificationParams(record);
         this.domain.setAuditResultsParams("");
     }
 
-    lockAudit ( lockSn ) {
+    lockAudit(lockSn: number) {
         if (lockSn) {
-            let params = {
+            let params: RecordLockingRequestDTO = {
                 "businessUnit": this.userData.businessUnit,
                 "loginId":      this.userData.loginId,
                 "lockSN":       lockSn,
@@ -142,14 +138,12 @@ export class AuditProcessCommonController extends BaseComponentController {
 
                     return result.lockStatus;
                 }
-                // this.domain.setSelectedViewOnlyStatus( false );
-                // this.setReassignButton();
                 return null;
             });
         }
     }
 
-    subscribeRecordLockUpdate(record) {
+    subscribeRecordLockUpdate(record: AmRecordAndDescriptionDTOModified) {
         if (this.notificationService) {
             if (record && record.amsn > 0) {
                 //First unsubscribe existing topics so we don't have user subscribed to duplicate topic.
@@ -159,7 +153,7 @@ export class AuditProcessCommonController extends BaseComponentController {
         }
     }
 
-    canEditThisRecord(record) {
+    canEditThisRecord(record: AmRecordAndDescriptionDTOModified) {
         let setup = this.domain.amPwadmin;
         let currentLoginId = this.userData.loginId;
         return !(record && setup && currentLoginId && setup.alwAssignedToEditOnly == 'T' && currentLoginId != record.assignedTo);
@@ -172,7 +166,7 @@ export class AuditProcessCommonController extends BaseComponentController {
     }
 
     loadLocationCodes() {
-        let params = {
+        let params: LocationCodeRequestDTO = {
             "appliesToAm":  "T",
             "businessUnit": this.userData.businessUnit
         };
@@ -188,7 +182,7 @@ export class AuditProcessCommonController extends BaseComponentController {
     }
 
     loadFactoryCodes() {
-        let params = {
+        let params: FactoryCodeListRequestDTO = {
             "appliesToAm":  "T",
             "businessUnit": this.userData.businessUnit
         };
@@ -204,7 +198,7 @@ export class AuditProcessCommonController extends BaseComponentController {
     }
 
     loadFracasIdentifier() {
-        let params = {
+        let params: BaseRequestDTO = {
             "rStatus":      "A",
             "businessUnit": this.userData.businessUnit
         };
@@ -216,6 +210,32 @@ export class AuditProcessCommonController extends BaseComponentController {
                     this.domain.fracasIdentifierList = data.fracasIdentifierStringList;
                 }
             });
+        }
+    }
+
+    onNotificationArrived(data) {
+        if ( data.isLocked && data.lockedBy != this.userData.loginId) {
+            this.setScreenViewOnly(true);
+            let message = this.generateRecordLockInfoMessage(data);
+            this.domain.recordLockStatusMessage = lodash.cloneDeep(message);
+            this.domain.lockedByOther = true;
+            this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
+        } else if (data.isLocked && data.lockedBy == this.userData.loginId) {
+            this.domain.recordLockStatusMessage = this.generateRecordLockInfoMessage(data);
+            this.handleRecordLockForSameUserOnNotificationArrived(data, "AM", {
+                "showPromptIfLockedInOtherSession": true,
+                "messageDialogBoxService":          this.tipSharedService.messageDialogBoxService,
+                "handleLockInSameSession":          () => {
+                    this.updateLockStatus(data.lockSn, false);
+                },
+                "handleLockInOtherSession": () => {
+                    this.setScreenViewOnly(true);
+                    this.updateLockStatus(0, true);
+                },
+                "onClickOkInPrompt": () => this.clearRecordChanged()
+            });
+        } else {
+            this.domain.lockedByOther = false;
         }
     }
 
@@ -242,10 +262,7 @@ export class AuditProcessCommonController extends BaseComponentController {
                 if (duplicateElement) {
                     this.tipSharedService.messageDialogBoxService.show(this.getVariMessage("DUPLICATE_DATA_SEGMENT_IN_TAB"), this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    // ASIF changed the variable name from 'newElementToAdd' to 'newElement'
                     let newElement = lodash.cloneDeep(selectedElements[i]);
-                    // newElementToAdd.isRequired = 'T';
-                    // ASIF changed this line
                     let newElementToAdd = this.prepareElementToDisplay(newElement);
                     this.adminDrawerView.push(newElementToAdd);
                     this.lookUpUIElementById.set(newElementToAdd.id, newElementToAdd);
@@ -269,7 +286,6 @@ export class AuditProcessCommonController extends BaseComponentController {
             "moduleName":   "AM",
             "screenName":   this.name
         };
-        // this.customDataCaptureView = [];
         this.customElementData = {};
         if (params.moduleFk && params.moduleFk != 0 && params.moduleRev && params.moduleRev != 0) {
             return firstValueFrom(this.auditProcessService.getAllCustomElements(params)).then(data => {
@@ -389,7 +405,7 @@ export class AuditProcessCommonController extends BaseComponentController {
         }
 
         if (this.domain.amRecord && this.domain.amRecord.amsn && elementIdList.length > 0) {
-            let params = {
+            let params: AmCustomDataGetRequestDTO = {
                 "elementId":    elementIdList,
                 "amsn":         this.domain.amRecord.amsn,
                 "screenName":   this.name,
@@ -408,7 +424,7 @@ export class AuditProcessCommonController extends BaseComponentController {
     }
 
     /**Assign database data to element to display on screen */
-    assignCustomDataToElement ( dataFromDb ) {
+    assignCustomDataToElement(dataFromDb: AmCustomData[]) {
         if ( dataFromDb && dataFromDb.length > 0 ) {
             for ( let i = 0; i < dataFromDb.length; i++ ) {
                 for (let value of this.lookUpUIElementById.values()) {
@@ -457,7 +473,7 @@ export class AuditProcessCommonController extends BaseComponentController {
 
     /**Return memotext for mtsn*/
     getMemoTextByMtsn(mtsn: number) {
-        let chParams = {
+        let chParams: MemoRequestDTO = {
             "businessUnit": this.userData.businessUnit,
             "moduleType":   'AM',
             "rStatus":      'A',
@@ -484,7 +500,7 @@ export class AuditProcessCommonController extends BaseComponentController {
         }
         if (this.hasCustomElement && this.isCustomElementUpdated) {
             let auditType = this.domain.getAmType();
-            let params = {
+            let params: EnableCustomDataCaptureRequestDTO = {
                 "enableDataCapture": true,
                 "moduleFk":          auditType.amTypeKey,
                 "moduleRev":         auditType.typeRev,
@@ -498,7 +514,6 @@ export class AuditProcessCommonController extends BaseComponentController {
                 if (data.message) {
                     this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    //
                     this.isCustomElementUpdated = false;
                 }
             });
@@ -510,7 +525,7 @@ export class AuditProcessCommonController extends BaseComponentController {
     saveCustomElementsData() {
         let dataToSave = this.createCustomElementDataDto();
         if (this.domain.amRecord.amsn) {
-            let params = {
+            let params: AmCustomDataSaveRequestDTO = {
                 "customElementsData": dataToSave,
                 "loginId":            this.userData.loginId,
                 "businessUnit":       this.userData.businessUnit,
@@ -545,9 +560,9 @@ export class AuditProcessCommonController extends BaseComponentController {
             for (let key in this.customElementData) {
                 if (!key.includes('ev2') && !key.includes('ev3')) {
                     let data: any = {};
-                    data.elementId = key;
-                    data.guiElementsFk = this.lookUpUIElementById.get(key).guiElementsPk;
-                    switch (this.lookUpUIElementById.get(key).elementType) {
+                    data.elementId = parseInt(key);
+                    data.guiElementsFk = this.lookUpUIElementById.get(data.elementId).guiElementsPk;
+                    switch (this.lookUpUIElementById.get(data.elementId).elementType) {
                         case 'input':
                         case 'checkbox':
                         case 'dropdown':
@@ -557,11 +572,11 @@ export class AuditProcessCommonController extends BaseComponentController {
                         case 'textarea':
                         case 'attachmentbarWithTextarea':
                             data.memoText = this.customElementData[key];
-                            if (data.memoText != this.lookUpUIElementById.get(key).memoTextOriginal) {
+                            if (data.memoText != this.lookUpUIElementById.get(data.elementId).memoTextOriginal) {
                                 data.isMemoTextChanged = true;
                             }
-                            if (this.lookUpUIElementById.get(key).attachmentSettings && this.lookUpUIElementById.get(key).attachmentSettings.attachmentGrp) {
-                                data.attachmentGrp = this.lookUpUIElementById.get(key).attachmentSettings.attachmentGrp;
+                            if (this.lookUpUIElementById.get(data.elementId).attachmentSettings && this.lookUpUIElementById.get(data.elementId).attachmentSettings.attachmentGrp) {
+                                data.attachmentGrp = this.lookUpUIElementById.get(data.elementId).attachmentSettings.attachmentGrp;
                             }
                             break;
                         case 'number':
@@ -627,8 +642,8 @@ export class AuditProcessCommonController extends BaseComponentController {
         });
     }
 
-    updateRecordLockWithNewSession(moduleCode, lockSn) {
-        let params = {
+    updateRecordLockWithNewSession(moduleCode: string, lockSn: number) {
+        let params: RecordLockingRequestDTO = {
             "businessUnit": this.userData.businessUnit,
             "loginId":      this.userData.loginId,
             "lockSN":       lockSn,

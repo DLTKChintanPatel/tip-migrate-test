@@ -28,6 +28,7 @@ import { FormsModule } from "@angular/forms";
         GridModule,
         AuditListModule,
         AuditIdentificationModule,
+        AuditResultModule,
         OfflineAuditModule
     ],
     declarations: [AuditProcessComponent]

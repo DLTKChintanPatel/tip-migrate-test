@@ -23,7 +23,7 @@ import { MemoTextFindFormComponent } from '../../common/findFormAngular/memoText
 import { DataSegmentFindFormComponent } from '../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component';
 import { TipZoomMemoFormComponent } from '../../common/tipZoomMemoForm/tipZoomMemoForm.component';
 import { StandardTextFindFormComponent } from '../../common/findFormAngular/standardTextFindForm/standardTextFindForm.component';
-import { CommonCriteriaFindFormComponent } from '../../common/findFormAngular/commonCriteriaFindForm/commonCriteriaFindForm.component';
+import { CommonCriteriaFindFormComponent, CommonCriteriaFindFormEvent } from '../../common/findFormAngular/commonCriteriaFindForm/commonCriteriaFindForm.component';
 import { TipGridConfig } from '../../tipBasicComponents/grid/grid.types';
 import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { AuditIdentificationResponseDTO } from 'src/sm_client/app/common/dataservice/dto/auditIdentificationResponseDTO.model';
@@ -32,7 +32,6 @@ import { NotificationService } from 'src/sm_client/app/common/notification/notif
 import { CleanUpEvents, StateTransitionInfo } from '../../baseComponent.controller';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 import { TipAttachmentSettings } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
-import { ValueChangedEvent } from 'devextreme/ui/text_box';
 import { SavedCriteriaListResponseDTO } from 'src/sm_client/app/common/dataservice/dto/savedCriteriaListResponseDTO.model';
 import { Correct } from 'src/sm_client/app/common/dataservice/domain/correct.model';
 import { StateParams } from '@uirouter/core';
@@ -41,8 +40,6 @@ import { UpdateCriteriaRequestDTO } from 'src/sm_client/app/common/dataservice/d
 import { AmResult } from 'src/sm_client/app/common/dataservice/domain/amResult.model';
 import { CreateOrUpdateAuditRequestDTO } from 'src/sm_client/app/common/dataservice/dto/createOrUpdateAuditRequestDTO.model';
 import { SaveLayoutRequestDTO } from 'src/sm_client/app/common/dataservice/dto/saveLayoutRequestDTO.model';
-import { ReassignAuditRequestDTO } from 'src/sm_client/app/common/dataservice/dto/reassignAuditRequestDTO.model';
-import { AmRecordAndDescriptionDTO } from 'src/sm_client/app/common/dataservice/dto/amRecordAndDescriptionDTO.model';
 import { CriteriaDetailsResponseDTO } from 'src/sm_client/app/common/dataservice/dto/criteriaDetailsResponseDTO.model';
 import { AmAuditToCommCodeTabDTO } from 'src/sm_client/app/common/dataservice/dto/amAuditToCommCodeTabDTO.model';
 import { AmAuditToPartNumTabDTO } from 'src/sm_client/app/common/dataservice/dto/amAuditToPartNumTabDTO.model';
@@ -53,6 +50,16 @@ import { CaTypesForAmRequestDTO } from 'src/sm_client/app/common/dataservice/dto
 import { AmApprovalRequestDTO } from 'src/sm_client/app/common/dataservice/dto/amApprovalRequestDTO.model';
 import { AuditResultAddRequestDTO } from 'src/sm_client/app/common/dataservice/dto/auditResultAddRequestDTO.model';
 import { TipQaUiComponent } from '../../tipBasicComponents/tip-qa-ui/tip-qa-ui.component';
+import { LoadLayoutRequestDTO } from 'src/sm_client/app/common/dataservice/dto/loadLayoutRequestDTO.model';
+import { ReassignAuditRequestDTO } from 'src/sm_client/app/common/dataservice/dto/reassignAuditRequestDTO.model';
+import { SavedCriteriaListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/savedCriteriaListRequestDTO.model';
+import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
+import { AuditIdentificationRequestDTO } from 'src/sm_client/app/common/dataservice/dto/auditIdentificationRequestDTO.model';
+import { AmCustomDataGetRequestDTO } from 'src/sm_client/app/common/dataservice/dto/amCustomDataGetRequestDTO.model';
+import { CreateLinkedCAFromAMRequestDTO } from 'src/sm_client/app/common/dataservice/dto/createLinkedCAFromAMRequestDTO.model';
+import { SupplierDefaultContactRequestDTO } from 'src/sm_client/app/common/dataservice/dto/supplierDefaultContactRequestDTO.model';
+import { FindFormCommonCriteriaRequestDTO } from 'src/sm_client/app/common/dataservice/dto/findFormCommonCriteriaRequestDTO.model';
+import { UpdateBlankResultRequestDTO } from 'src/sm_client/app/common/dataservice/dto/updateBlankResultRequestDTO.model';
 
 interface AmCommCritModified extends AmCommCrit {
     critGroupOrder?: number
@@ -70,11 +77,17 @@ type InsertCriteriaObjType = {
     insertBlank?: boolean
 }
 
-type LabelElement = { displayLabelID?: string; localizationService?: any; labelEditEnabled?: any; }
-
 interface CriteriaDetailsResponseDTOModified extends CriteriaDetailsResponseDTO {
     instructionText?: string,
     resultText?: string
+}
+
+type CriteriaMemoType = {
+    criteriaCode?: string,
+    instructionText?: string,
+    resultText?: string,
+    instMtsn?: number,
+    resultMtsn?: number
 }
 
 @Component({
@@ -212,13 +225,11 @@ export class AuditResultComponent extends AuditProcessCommonController implement
 
     ngOnInit(): void {
         super.onInit();
-
         this.fromState = this.fromState = this.tipSharedService.stateInfoService.getPreviousState();
         $log.info("auditResult fromState:", this.fromState);
         this.auditCriteriaGridData = [];
         this.auditToCaListGridData = [];
         this.params = this.domain.getAuditIdentificationParams();
-
         if (!this.domain.isAuditReadOnly) {
             this.domain.isAuditReadOnly = ((this.params && this.params.isAuditViewOnly) ? true : false);
         } else if (this.params) {
@@ -297,14 +308,6 @@ export class AuditResultComponent extends AuditProcessCommonController implement
         this.subscribeToEventQueueService(this.amTypeDomain, 'UI_CONFIG_LANGUAGE_CHANGED', () => {
             this.setLanguageFromUiConfiguration();
         });
-
-        // this.subscribeToEventQueueService(this.domain, '$stateChangeStart',  (event, toState, toParams, fromState, fromParams) {
-        //     if (this.domain.recordChanged) {
-        //         event.preventDefault();
-        //         this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
-        //         this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-        //     }
-        // });
 
         this.subscribeToEventQueueService(this.amTypeDomain, 'AM_SHOW_HISTORY_CHANGED', () =>{
             this.reflectChangesInAmTypeRecord();
@@ -472,77 +475,6 @@ export class AuditResultComponent extends AuditProcessCommonController implement
             "mode": 'cell',
             "allowUpdating": this.gridCanEdit
         };
-        // let superCustomizeColumns = this.gridConfig.customizeColumns;
-        // this.gridConfig.customizeColumns = (columns, refreshColumnOnly) => {
-        //     superCustomizeColumns(columns);
-        //     if (refreshColumnOnly) {
-        //         return;
-        //     }
-        //     $.each(columns, function (index, col) {
-        //         if (col.dataField === 'amResult.pfCode') {
-        //             col.lookup = {
-        //                 "dataSource": function (options) {
-        //                     var dataSourceConfiguration = {
-        //                         "store": self1.auditCriteriaAndDetails.passFailCodesListDTO
-        //                     };
-        //                     return dataSourceConfiguration;
-        //                 },
-        //                 "valueExpr":   'pfCode',
-        //                 "displayExpr": 'pfCode'
-        //             };
-        //         }
-        //         if (col.dataField === 'amResult.operationStatus') {
-        //             col.lookup = {
-        //                 "dataSource": function (options) {
-        //                     var dataSourceConfiguration = {
-        //                         "store": self1.auditCriteriaAndDetails.gOperationStatusList
-        //                     };
-        //                     return dataSourceConfiguration;
-        //                 },
-        //                 "valueExpr":   'statusCode',
-        //                 "displayExpr": 'statusCode'
-        //             };
-        //         }
-        //         if (col.dataField === 'amResult.caNumber') {
-        //             col.cellTemplate = (container, options) => {
-        //                 if (options.data.amResult.caNumber) {
-        //                     container.append(`${options.data.amResult.caNumber} `);
-        //                 } else {
-        //                     container.append(`${""} `);
-        //                 }
-        //                 if (options.data.amResult.caNumber && options.data.amResult.caNumber != null && options.data.amResult.caNumber != undefined) {
-        //                     container.append(self1.$compile(`<i class="glyphicon glyphicon-info-sign pull-right" style="padding-right: 15px" ng-click="vm.goToCA(${options.rowIndex})"></i>`)(self1.$scope));
-        //                 }
-        //             };
-        //             col.editCellTemplate = (cellElement, options) => {
-        //                 $('<div>') 
-        //                     .appendTo(cellElement)
-        //                     .dxTextBox({
-        //                         "value":     options.data.amResult.caNumber,
-        //                         "inputAttr": {
-        //                             'style': "text-transform: uppercase"
-        //                         },
-        //                         "onValueChanged": (e) => {
-        //                             options.setValue(e.value);
-        //                         }
-        //                     });
-        //                 if (options.data.amResult.caNumber && options.data.amResult.caNumber != null && options.data.amResult.caNumber != undefined) {
-        //                     let template = "";
-        //                     template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
-        //                     style="pointer-events: auto;cursor: pointer;margin-top: 5px; width:10px;" ng-click = "vm.goToCA(${options.rowIndex})">`;
-        //                     template += `</i>`;
-        //                     cellElement.append(self1.$compile(template)(self1.scope));
-        //                 }
-        //             };
-        //             col.validationRules = [
-        //                 {
-        //                     "type":    "required",
-        //                     "message": self1.vari[0].ENTER_VALID_CA_NUMBER
-        //                 },
-        //             ];
-        //         }
-        //     });
-        // };
         let superOnContentReady = this.gridConfig.onContentReady;
         this.gridConfig.onContentReady = (e) => {
             $log.info('onContentReady');
@@ -752,12 +684,12 @@ export class AuditResultComponent extends AuditProcessCommonController implement
                 "displayLabelID":          "RESULT",
                 "isVisible":               true,
                 "isReadOnly":              true,
-                "dataSource":          this.uiDataSource,
+                "dataSource":              this.uiDataSource,
                 "bindValue":               "resultText",
-                "attachmentSettings":  this.resultAttachSettings,
-                "attachmentSaveEvent": this.saveResultAttachments.bind(this),
-                "ngChangeEvent":       this.recChanged.bind(this),
-                "zoomMemoEvent":       this.openZoomMemoForm.bind(this),
+                "attachmentSettings":      this.resultAttachSettings,
+                "attachmentSaveEvent":     this.saveResultAttachments.bind(this),
+                "ngChangeEvent":           this.recChanged.bind(this),
+                "zoomMemoEvent":           this.openZoomMemoForm.bind(this),
                 "helpdoc_key":             "RESULTS"
             }, {
                 "id":             "revision",
@@ -765,7 +697,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
                 "displayLabelID": "REVISION",
                 "isVisible":      true,
                 "isReadOnly":     true,
-                "dataSource": this.uiDataSource,
+                "dataSource":     this.uiDataSource,
                 "bindValue":      "revision",
                 "helpdoc_key":    "REVISION"
             }, {
@@ -774,7 +706,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
                 "displayLabelID": "DATE_REVISED",
                 "isVisible":      true,
                 "isReadOnly":     true,
-                "dataSource": this.uiDataSource,
+                "dataSource":     this.uiDataSource,
                 "bindValue":      "revisionDate",
                 "helpdoc_key":    "DATE_REVISED_OR_DATE_REVIEWED"
             }
@@ -821,10 +753,10 @@ export class AuditResultComponent extends AuditProcessCommonController implement
                 "displayLabelID":          "REVISED_BY",
                 "isVisible":               true,
                 "isReadOnly":              true,
-                "dataSource":          this.uiDataSource,
+                "dataSource":              this.uiDataSource,
                 "bindValue":               "revisedBy",
                 "isDrilldown":             true,
-                "drilldownClickEvent":   this.drilldownStandaloneRevisedBy.bind(this),
+                "drilldownClickEvent":     this.drilldownStandaloneRevisedBy.bind(this),
                 "helpdoc_key":             "REVISED_BY_OR_REVIEWED_BY"
             }, {
                 "id":                      "completedByName",
@@ -832,10 +764,10 @@ export class AuditResultComponent extends AuditProcessCommonController implement
                 "displayLabelID":          "COMPLETED_BY",
                 "isVisible":               true,
                 "isReadOnly":              true,
-                "dataSource":          this.uiDataSource,
+                "dataSource":              this.uiDataSource,
                 "bindValue":               "completedByName",
                 "isDrilldown":             false,
-                "drilldownClickEvent": this.drilldownCompletedBy.bind(this),
+                "drilldownClickEvent":     this.drilldownCompletedBy.bind(this),
                 "helpdoc_key":             "COMPLETED_BY"
             },
             {
@@ -844,9 +776,9 @@ export class AuditResultComponent extends AuditProcessCommonController implement
                 "displayLabelID":    "DATE_STARTED",
                 "isVisible":         true,
                 "isReadOnly":        this.domain.amType.alwDateInspEdit == "T" ? false : true,
-                "dataSource":    this.uiDataSource,
+                "dataSource":        this.uiDataSource,
                 "bindValue":         "dateStarted",
-                "ngChangeEvent": this.recChanged.bind(this),
+                "ngChangeEvent":     this.recChanged.bind(this),
                 "helpdoc_key":       "DATE_STARTED"
             },
             {
@@ -854,11 +786,11 @@ export class AuditResultComponent extends AuditProcessCommonController implement
                 "elementType":             "mixedcaseinput",
                 "displayLabelID":          "PERFORMED_BY",
                 "isVisible":               true,
-                "dataSource":          this.uiDataSource,
+                "dataSource":              this.uiDataSource,
                 "bindValue":               "auditPerformedBy",
                 "isDrilldown":             true,
-                "drilldownClickEvent": this.drilldownStandalonePerfromedBy.bind(this),
-                "ngChangeEvent":       this.recChanged.bind(this),
+                "drilldownClickEvent":     this.drilldownStandalonePerfromedBy.bind(this),
+                "ngChangeEvent":           this.recChanged.bind(this),
                 "helpdoc_key":             "PERFORMED_BY"
             },
         ];
@@ -1048,7 +980,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
         this.defaultUiFields();
         let loadCustomElementPromise = this.loadCustomElements();
         Promise.all([ loadCustomElementPromise ]).then(() => {
-            let params = {
+            let params: LoadLayoutRequestDTO = {
                 "loginId":      this.userData.loginId,
                 "screenName":   'auditResult',
                 "typeCode":     auditType,
@@ -1159,7 +1091,6 @@ export class AuditResultComponent extends AuditProcessCommonController implement
     saveAudit(cleanup?: boolean) {
         let self2 = this;
         let deferred = this.auditCriteriaGridComponent.getGridInstance().saveEditData();
-        // let deferred1 = this.$q.defer();
         let resolveFunc;
         let deferred1 = new Promise<void>(resolve => resolveFunc = resolve);
         deferred.then(() => {
@@ -1169,7 +1100,6 @@ export class AuditResultComponent extends AuditProcessCommonController implement
             let cont = false;
             if (selRowData && selRowData[0] && selRowKey) {
                 self2.saveCriteriaRow(selRowData[0], selRowData[0].amResult, selRowKey).then(() => {
-                    // deferred1.resolve([]);
                     resolveFunc();
                 });
                 //defaulted back to false because saveCriteriaRow also has save method and was causing duplicate history record error
@@ -1177,7 +1107,6 @@ export class AuditResultComponent extends AuditProcessCommonController implement
             } else {
                 cont = true;
             }
-            // let deferred2 = self2.$q.defer();
             let resolveFunc2;
             let deferred2 = new Promise<any>(resolve => resolveFunc2 = resolve);
             if (cont) {
@@ -1195,7 +1124,6 @@ export class AuditResultComponent extends AuditProcessCommonController implement
                 };
                 if (cleanup) {
                     self2.auditResultService.saveAuditRecordAndCleanup(params, cleanup).subscribe(() => {
-                        // deferred2.resolve(null);
                         resolveFunc2();
                     });
                 } else {
@@ -1206,16 +1134,13 @@ export class AuditResultComponent extends AuditProcessCommonController implement
                     }
                     self2.auditResultService.saveAuditRecord(params).subscribe(data => {
                         if (data.message) {
-                            // deferred2.resolve(data.message);
                             resolveFunc2(data.message);
                         } else {
-                            // deferred2.resolve(null);
                             resolveFunc2();
                         }
                     });
                 }
             } else {
-                // deferred2.resolve(null);
                 resolveFunc2();
             }
             deferred2.then(message => {
@@ -1223,20 +1148,17 @@ export class AuditResultComponent extends AuditProcessCommonController implement
                     self2.warningMessage = this.getVariMessage(message);
                     showModal('#warningMessAm');
                     self2.unsavedDataIsOk = true;
-                    // deferred1.resolve([]);
                     resolveFunc();
                 } else {
                     self2.clearRecordChanged();
                     self2.saveCustomElementsData().then(() => {
                         self2.unlockAudit();
                         self2.unsavedDataIsOk = true;
-                        // deferred1.resolve([]);
                         resolveFunc();
                     });
                 }
             });
         });
-        // return deferred1.promise;
         return deferred1;
     }
 
@@ -1352,7 +1274,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
         this.selRowKey = {};
         this.uiDataSource = {};
 
-        let request = {
+        let request: SavedCriteriaListRequestDTO = {
             "amSn":          params.amsn,
             "loginId":       this.userData.loginId,
             "businessUnit":  params.businessUnit,
@@ -1458,7 +1380,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
     }
 
     getCriteriaSectionMemoText(rowData: CriteriaDetailsResponseDTOModified) {
-        let instMemoReqDto = {
+        let instMemoReqDto: MemoRequestDTO = {
             "mtsn":         rowData.instMtsn,
             "businessUnit": rowData.amResult.origBusinessUnit,
             "moduleType": null,
@@ -1485,7 +1407,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
             this.uiDataSource.instructionText = '';
         }
 
-        let resultMemoReqDto = {
+        let resultMemoReqDto: MemoRequestDTO = {
             "mtsn":         rowData.amResult.resultMtsn,
             "businessUnit": rowData.amResult.businessUnit
         };
@@ -1605,7 +1527,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
         }
 
         let auditParams = this.domain.getAuditIdentificationParams();
-        let request = {
+        let request: AuditIdentificationRequestDTO = {
             "amSn":          auditParams.amsn,
             "auditTypeRev":  auditParams.auditTypeRev,
             "loginId":       this.userData.loginId,
@@ -1613,16 +1535,15 @@ export class AuditResultComponent extends AuditProcessCommonController implement
             "auditTypeCode": auditParams.auditType,
             "lockRecord":    false
         };
-        var self = this;
         if (request.amSn && request.loginId && request.businessUnit) {
             this.lockAudit(request.amSn).then(data => {
                 if (request.amSn == this.domain.lockedSn ) {
                     this.auditResultService.getAuditIdentificationData(request).subscribe(data => {
                         $log.info('Received: ', data);
                         if (data.message) {
-                            self.warningMessage = self.getVariMessage(data.message);
+                            this.warningMessage = this.getVariMessage(data.message);
                             showModal('#warningMessAm');
-                            self.unlockAudit();
+                            this.unlockAudit();
                         } else {
                             let params1: CreateOrUpdateAuditRequestDTO = {
                                 "amRecord":                data.amRecord,
@@ -1634,35 +1555,35 @@ export class AuditResultComponent extends AuditProcessCommonController implement
                                 "amAuditToProcessCode":    data.amAuditToProcTabDTO,
                                 "userAcceptedAllWarnings": true
                             };
-                            self.updateAmRecordOnSave(params1.amRecord);
-                            self.updateAmRecordOnComplete(params1.amRecord);
-                            self.auditResultService.createOrUpdateAudit(params1).subscribe(data1 => {
+                            this.updateAmRecordOnSave(params1.amRecord);
+                            this.updateAmRecordOnComplete(params1.amRecord);
+                            this.auditResultService.createOrUpdateAudit(params1).subscribe(data1 => {
                                 if (data1.message) {
-                                    self.warningMessage = self.getVariMessage(data1.message);
+                                    this.warningMessage = this.getVariMessage(data1.message);
                                     showModal('#warningMessAm');
                                 }
-                                self.domain.amRecord = data1.auditIdentificationData.amRecord;
-                                self.auditCriteriaAndDetails.auditRecord = self.domain.amRecord;
-                                this.domain.selectedListRow = self.domain.amRecord;
+                                this.domain.amRecord = data1.auditIdentificationData.amRecord;
+                                this.auditCriteriaAndDetails.auditRecord = this.domain.amRecord;
+                                this.domain.selectedListRow = this.domain.amRecord;
                                 let auditList = this.domain.getAuditList();
-                                auditList.forEach(function(row) {
-                                    if (row.amsn == self.domain.amRecord.amsn) {
+                                auditList.forEach((row) => {
+                                    if (row.amsn == this.domain.amRecord.amsn) {
                                         row.auditStatus = "C";
                                         return;
                                     }
                                 });
-                                self.setHeaderInfo(self.domain.amRecord);
-                                self.updateResultSection(self.domain.amRecord);
-                                self.applyMenuItemAccess();
+                                this.setHeaderInfo(this.domain.amRecord);
+                                this.updateResultSection(this.domain.amRecord);
+                                this.applyMenuItemAccess();
                                 if (this.auditCriteriaAndDetails.amType.freqNumber && this.auditCriteriaAndDetails.amType.freqNumber > 0 &&
                                     this.auditCriteriaAndDetails.amType.freqType) {
-                                    self.createFutureAmRecord(lodash.cloneDeep(self.domain.amRecord),
+                                    this.createFutureAmRecord(lodash.cloneDeep(this.domain.amRecord),
                                         data.amAuditToCommCodeTabDTO ? lodash.cloneDeep(data.amAuditToCommCodeTabDTO) : [],
                                         data.amAuditToPartNumTabDTO ? lodash.cloneDeep(data.amAuditToPartNumTabDTO) : [],
                                         data.amAuditToPgrpTabDTO ? lodash.cloneDeep(data.amAuditToPgrpTabDTO) : [],
                                         data.amAuditToProcTabDTO ? lodash.cloneDeep(data.amAuditToProcTabDTO) : []);
                                 }
-                                self.unlockAudit();
+                                this.unlockAudit();
                             });
                         }
                     });
@@ -1906,7 +1827,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
     }
 
     loadCriteriaIndexeddb(params) {
-        let request = {
+        let request: SavedCriteriaListRequestDTO = {
             "amSn":          params.amsn,
             "loginId":       this.userData.loginId,
             "businessUnit":  params.businessUnit,
@@ -1937,7 +1858,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
     }
 
     getAuditRemarksIndexeddb(businessUnit: string, inspMtsn: number) {
-        let auditorRemarksMemoReqDto = {
+        let auditorRemarksMemoReqDto: MemoRequestDTO = {
             "mtsn":         inspMtsn,
             "businessUnit": businessUnit
         };
@@ -1947,10 +1868,9 @@ export class AuditResultComponent extends AuditProcessCommonController implement
             });
     }
 
-    getCriteriaSectionMemoTextIndexeddb(criteriaCode: any, criteria: any, i: number) {
+    getCriteriaSectionMemoTextIndexeddb(criteriaCode: CriteriaDetailsResponseDTO, criteria: SavedCriteriaListResponseDTO, i: number) {
         var resultText = null;
-
-        var CriteriaMemo = {
+        var CriteriaMemo: CriteriaMemoType = {
             "criteriaCode":    criteriaCode.amResult.critCode,
             "instructionText": " ",
             "resultText":      " ",
@@ -1976,9 +1896,9 @@ export class AuditResultComponent extends AuditProcessCommonController implement
         }
     }
 
-    getResultInstructions(criteriaCode, CriteriaMemo, criteria, i, resultText) {
+    getResultInstructions(criteriaCode: CriteriaDetailsResponseDTO, CriteriaMemo: CriteriaMemoType, criteria: SavedCriteriaListResponseDTO, i: number, resultText: string) {
         var instructionText = null;
-        let instMemoReqDto = {
+        let instMemoReqDto: MemoRequestDTO = {
             "mtsn":         criteriaCode.instMtsn,
             "businessUnit": criteriaCode.amResult.origBusinessUnit
         };
@@ -1987,18 +1907,18 @@ export class AuditResultComponent extends AuditProcessCommonController implement
                 .subscribe(data => {
                     CriteriaMemo.instructionText = data.text;
                     instructionText = data.text;
-                    this.storeMemoTextIndexeddb(this.params, CriteriaMemo, criteria, i, resultText, instructionText);
+                    this.storeMemoTextIndexeddb(CriteriaMemo, criteria, i, resultText, instructionText);
                 });
         } else {
             CriteriaMemo.instructionText = " ";
             instructionText = " ";
-            this.storeMemoTextIndexeddb(this.params, CriteriaMemo, criteria, i, resultText, instructionText);
+            this.storeMemoTextIndexeddb(CriteriaMemo, criteria, i, resultText, instructionText);
         }
     }
 
     loadAuditIdentificationDataIndexeddb(auditParams) {
         let userData = this.tipSharedService.dataService.getUser().getUserData();
-        let request = {
+        let request: AuditIdentificationRequestDTO = {
             "amSn":          auditParams.amsn,
             "auditTypeRev":  auditParams.auditTypeRev,
             "loginId":       userData.loginId,
@@ -2026,7 +1946,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
         }
     }
 
-    storeCriteriaIndexeddb(criteria) {
+    storeCriteriaIndexeddb(criteria: SavedCriteriaListResponseDTO) {
         var _this = this;
         var indexedDB = (window as any).indexedDB || (Window as any).mozIndexedDB || (window as any).webkitIndexedDB || (window as any).msIndexedDB;
         window.IDBTransaction = (window as any).IDBTransaction || (window as any).webkitIDBTransaction || (window as any).msIDBTransaction || { "READ_WRITE": "readwrite" };
@@ -2112,7 +2032,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
         };
     }
 
-    storeMemoTextIndexeddb(params, memo, criteria, i, resultText, instructionText) {
+    storeMemoTextIndexeddb(memo: CriteriaMemoType, criteria: SavedCriteriaListResponseDTO, i: number, resultText: string, instructionText: string) {
         var indexedDB = (window as any).indexedDB || (window as any).mozIndexedDB || (window as any).webkitIndexedDB || (window as any).msIndexedDB;
         window.IDBTransaction = (window as any).IDBTransaction || (window as any).webkitIDBTransaction || (window as any).msIDBTransaction || { "READ_WRITE": "readwrite" };
         window.IDBKeyRange = (window as any).IDBKeyRange || (window as any).webkitIDBKeyRange || (window as any).msIDBKeyRange;
@@ -2400,7 +2320,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
         this.customElementsDataforCA = [];
         //No need to call if there are no custom elements in screen
         if (this.domain.amRecord && this.domain.amRecord.amsn && this.customDataDivArrayforCA && this.customDataDivArrayforCA.length > 0) {
-            let params = {
+            let params: AmCustomDataGetRequestDTO = {
                 "elementId":    this.customDataDivArrayforCA,
                 "amsn":         this.domain.amRecord.amsn,
                 "screenName":   "auditIdentification",
@@ -2562,7 +2482,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
                             }
                         }
 
-                        let params = {
+                        let params: CreateLinkedCAFromAMRequestDTO = {
                             "caRecordDataInfo": caRecordDataInfo,
                             "calineList":       this.generateCalineDList(),
                             "amResultList":     amResultList,
@@ -2681,7 +2601,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
     getDefaultContacts() {
         let selected = this.domain.getSelectedListRow();
         if (selected && selected.supplier) {
-            let params = {
+            let params: SupplierDefaultContactRequestDTO = {
                 "supplier":     selected.supplier,
                 "siteCode":     this.isNullOrEmpty(selected.siteCode) ? this.userData.businessUnitObj.defaultSiteCode : selected.siteCode,
                 "businessUnit": selected.businessUnit
@@ -2855,6 +2775,9 @@ export class AuditResultComponent extends AuditProcessCommonController implement
 
     //Audit Objective/ memo Text
     insertMemoText() {
+        if (this.isFromAmUIConfig) {
+            return;
+        }
         let copyToAttachmentDTO = {
             "moduleType":    this.auditorsRemarksAttachSettings.moduleType,
             "rStatus":       "A",
@@ -2954,21 +2877,20 @@ export class AuditResultComponent extends AuditProcessCommonController implement
         if ( this.insertCriteriaObj.commonCriteria) {
             if (!this.insertCriteriaObj.crit || this.insertCriteriaObj.crit.critCode != this.insertCriteriaObj.commonCriteria) {
                 // get the common criteria
-                let params = {
+                let params: FindFormCommonCriteriaRequestDTO = {
                     "businessUnit": this.userData.businessUnit,
                     "critCode":     this.insertCriteriaObj.commonCriteria
                 };
-                let self = this;
                 this.auditResultService.findCommonCriteriaAmList(params).subscribe( data => {
                     $log.info("findCommonCriteriaAmList: ", data);
                     if (data.message) {
-                        self.tipSharedService.messageDialogBoxService.show(data.message, self.enums.MESSAGE_DIALOG_BOX.OK);
+                        this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else if (data.commonCriteriaList && data.commonCriteriaList.length > 0) {
                         //
                         this.insertCriteriaObj.crit = data.commonCriteriaList[0];
                         this.createCommonRow();
                     } else {
-                        self.tipSharedService.messageDialogBoxService.show("COMM_CRIT_NOT_FOUND", self.enums.MESSAGE_DIALOG_BOX.OK);
+                        this.tipSharedService.messageDialogBoxService.show("COMM_CRIT_NOT_FOUND", this.enums.MESSAGE_DIALOG_BOX.OK);
                     }
                 });
             } else {
@@ -3000,7 +2922,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
             };
             this.newRow( params );
         } else if ( this.insertCriteriaObj.blankDescription ) {
-            let params = {
+            let params: UpdateBlankResultRequestDTO = {
                 "amResultPk":        this.selRowData.amResult.amResultPk,
                 "blankCritDesc":     this.insertCriteriaObj.blankDescription,
                 "blankInstructions": ""
@@ -3018,7 +2940,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
                 }
             });
         } else if ( this.insertCriteriaObj.blankInstructions ) {
-            let params = {
+            let params: UpdateBlankResultRequestDTO = {
                 "amResultPk":        this.selRowData.amResult.amResultPk,
                 "blankCritDesc":     "",
                 "blankInstructions": this.insertCriteriaObj.blankInstructions
@@ -3090,7 +3012,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
         });
     }
 
-    commonCriteriaFindFormGridClickOK(rows) {
+    commonCriteriaFindFormGridClickOK(rows: CommonCriteriaFindFormEvent) {
         this.insertCriteriaObj.crit = rows[0];
         this.insertCriteriaObj.commonCriteria = rows[0].critCode;
     }

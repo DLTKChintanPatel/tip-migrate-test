@@ -44,14 +44,6 @@
                 </div>
                 <div class="row">
                     <div class="col-sm-12">
-                        <!-- <div class="tipitem" ui-sortable="sortableObptions2" [(ngModel)]="criteriaSectionElements" 
-                            style="padding: 10px; border: 2px solid #ebebe0; ">
-                            <div ng-class="{'form-group col-xs-12 col-sm-6 col-md-4': element.width == null && element.isVisible}" 
-                                *ngIf="element.isVisible" ng-repeat="element in criteriaSectionElements">
-
-                            </div>
-                        </div> -->
-
                         <tip-ui-sortable
                             connectWith="#parentId .tipitem" 
                             className="row tipitem margin-betn-divs"
@@ -77,17 +69,6 @@
                 </div>
                 <div class="row">
                     <div class="col-md-6 col-sm-6">
-
-                        <!-- <div class="tipitem" ui-sortable="sortableObptions3" [(ngModel)]="resultSectionElements" style="padding: 10px; border: 2px solid #ebebe0; ">
-                            <div ng-class="{'form-group col-xs-12 col-sm-6': element.width == null && element.isVisible}" *ngIf="element.isVisible" ng-repeat="element in resultSectionElements">
-                                <tipqaui element="element" lang="vari[0]"></tipqaui>
-                            </div>
-                            <div class="col-xs-12">
-                                <button class="btn btn-md btn-sm btn-primary pull-right" [disabled]="!canGoSupplier()" (click)="gotoSupplierStatus()"> {{ vari[0].SUPPLIER_STATUS }}</button>
-                            </div>
-                            <div style="clear: both;"></div>
-                        </div> -->
-
                         <tip-ui-sortable
                             connectWith="#parentId .tipitem" 
                             className="row tipitem margin-betn-divs"
@@ -457,26 +438,12 @@
 <ng-template #caNumberViewTemplate let-options="options">
     <div class="cell-findform-editbox">
         {{options.value}}
-        <i *ngIf="!isNullOrEmpty(options.data)" class="fa fa-ellipsis-v absolute-icon-middle-right"
+        <i *ngIf="!isNullOrEmpty(options.value)" class="fa fa-ellipsis-v absolute-icon-middle-right"
             (click)="goToCA(options.rowIndex)"></i>
     </div>
 </ng-template>
 
-<!-- <ng-template #caNumberEditTemplate let-options="options" class="cell-findform-editbox">
-    <div class="cell-findform-editbox">
-        <dx-text-box [value]="options.data.amResult.caNumber" [maxLength]="8"
-            [inputAttr]="{'style': 'text-transform: uppercase'}" (onValueChanged)="onCaNumberValueChanged($event)">
-        </dx-text-box>
-        <i *ngIf="!isNullOrEmpty(options.data)" class="fa fa-ellipsis-v absolute-icon-middle-right"
-            (click)="goToCA(options.rowIndex)"></i>
-    </div>
-</ng-template> -->
-
-
-
 <tip-zoom-memo-form [lang]="vari[0]"></tip-zoom-memo-form>
-
-<!-- <tip-info-drill-down-form lang='vari[0]' pagescope='vm' *ngIf="findFormLoaded.infoDrillDown"></tip-info-drill-down-form> -->
 
 <tip-data-segment-find-form [lang]='vari[0]' *ngIf="dataSegmentFindForm.componentLoaded" (onOkClicked)="dataSegmentFindFormGridClickOK($event)"></tip-data-segment-find-form>
 
