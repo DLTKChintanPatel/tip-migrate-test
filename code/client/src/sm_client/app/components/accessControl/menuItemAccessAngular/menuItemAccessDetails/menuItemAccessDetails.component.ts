@@ -94,7 +94,7 @@ export class MenuItemAccessDetails extends MenuItemAccessCommonController implem
         this.setAccessOptions();
         this.domain.accessTypeChanged = false;
         if (!this.domain.currentSelectedModule) {
-            this.uiRouter.stateService.go('app.accesscontrol.menuitemaccess.securitygrouplist');
+            this.uiRouter.stateService.go('app.accesscontrol.menuitemaccessangular.securitygrouplist');
         }
 
         if ((this.userData.menuAccessMap.ACfrmAcAccessSetup318.accessType == "E") && (this.userData.consolidatedSecurityGroup.viewOnlySecurityGroup == "F")) {
@@ -317,7 +317,7 @@ export class MenuItemAccessDetails extends MenuItemAccessCommonController implem
 
     cancelAccessTypeChanges() {
         this.menuItemAccessGridData = lodash.cloneDeep(this.unChangedMenuItemAccessData);
-        this.currentGridResults = lodash.cloneDeep(this.unChangedMenuItemAccessData);
+        this.currentGridResults = this.unChangedMenuItemAccessData;
         this.domain.accessTypeChanged = false;
         this.menuItemAccessGridDataSource.refreshMapSource();
     }
@@ -355,8 +355,7 @@ export class MenuItemAccessDetails extends MenuItemAccessCommonController implem
                         filterMenuItemAccessList = filterMenuItemAccessList.filter(element => !filteredOut.includes(element.menuItem));
                     }
                     this.menuItemAccessGridData = this.buildHierarchyList(filterMenuItemAccessList as ExtendedAcMenuItemDTO[]);
-                    // this.currentGridResults = this.buildHierarchyList(data.menuItemAccessList);
-                    this.currentGridResults = lodash.cloneDeep(this.menuItemAccessGridData);
+                    this.currentGridResults = this.menuItemAccessGridData;
                     this.unChangedMenuItemAccessData = lodash.cloneDeep(this.menuItemAccessGridData);
                 } else {
                     this.menuItemAccessGridData = [];

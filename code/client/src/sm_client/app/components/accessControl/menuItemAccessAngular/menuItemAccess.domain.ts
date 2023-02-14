@@ -7,6 +7,9 @@ import { AcSecurityGroupDTO } from 'src/sm_client/app/common/dataservice/dto/acS
 import lodash from 'lodash';
 import { TipGridDataSource } from '../../tipBasicComponents/grid/gridDataSource.util';
 import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
+import { MenuItemAccess } from './menuItemAccess.component';
+import { MenuGtAccessListResponseDTO } from 'src/sm_client/app/common/dataservice/dto/menuGtAccessListResponseDTO.model';
+import { MenuGtAccessDTO } from 'src/sm_client/app/common/dataservice/dto/menuGtAccessDTO.model';
 
 export type MenuItemAccessDomainEventTypes = "MODULE_TYPE_CHANGED" 
     | "SEC_GROUP_CHANGED" 
@@ -84,10 +87,6 @@ export class MenuItemAccessDomain extends EventQueueService<MenuItemAccessDomain
         this.initializeDomain();
     }
 
-    // dumpToLog() {
-    //     $log.info('menuItemAccess', OC.get(this));
-    // }
-
     populateGtToolSetup () {
         this.gtTool = {
             hideTool: true,
@@ -101,7 +100,7 @@ export class MenuItemAccessDomain extends EventQueueService<MenuItemAccessDomain
         }
     }
 
-    initGtTool(data, componentRef) {
+    initGtTool(data: MenuGtAccessListResponseDTO, componentRef: MenuItemAccess) {
         this.gtTool.currentRecordIndex = 0;
         if (data.menuGtAccessList && data.menuGtAccessList.length > 0) {
             this.gtTool.menuGtAccessList = data.menuGtAccessList;
@@ -115,7 +114,7 @@ export class MenuItemAccessDomain extends EventQueueService<MenuItemAccessDomain
 
     }
 
-    updateGTModuleState(componentRef) {
+    updateGTModuleState(componentRef: MenuItemAccess) {
         let totalRecord = this.gtTool.menuGtAccessList.length;
         this.gtTool.disabledbtn = {
             firstBtn: !(totalRecord > 0 && this.gtTool.currentRecordIndex > 0),
@@ -135,7 +134,7 @@ export class MenuItemAccessDomain extends EventQueueService<MenuItemAccessDomain
             gtypeDesc: '',
             stockRoom: '',
             stockRoomDesc: '',
-            acGtAsn: -1
+            acGtsn: -1
         };
         this.gtTool.hideTool = true;
         this.gtTool.disabledbtn = {
@@ -196,8 +195,8 @@ export class MenuItemAccessDomain extends EventQueueService<MenuItemAccessDomain
 export type MenuItemAccessGtToolType = {
     hideTool: boolean,
     disabledbtn: NavigationBtnType,
-    menuGtAccessRecord: any,
-    menuGtAccessList: any[],
+    menuGtAccessRecord: MenuGtAccessDTO,
+    menuGtAccessList: MenuGtAccessDTO[],
     currentRecordIndex: number
     init: Function,
     updateGTModuleState: Function, 

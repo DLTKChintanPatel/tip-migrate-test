@@ -15,7 +15,6 @@ export class SecurityGroupListService {
     }
 
     getListGridColumns(lang) {
-        let self = this;
         let columns: TipGridColumn[] = [ {
             "alignment": 'center',
             "dataField": 'securityGroup',

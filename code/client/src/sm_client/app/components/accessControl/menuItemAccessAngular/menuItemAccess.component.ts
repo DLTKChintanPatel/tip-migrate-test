@@ -22,8 +22,6 @@ export class MenuItemAccess extends MenuItemAccessCommonController implements On
         
         this.menuItemAccessService = menuItemAccessService;
         this.uiRouter = tipSharedService.uiRouter;
-        this.userData = this.tipSharedService.angularDataService.getUser().getUserData();
-        this.vari = this.tipSharedService.angularDataService.returnLanguage();
     }
 
     ngOnInit(): void {
@@ -39,7 +37,7 @@ export class MenuItemAccess extends MenuItemAccessCommonController implements On
             this.initLanguage();
         }
 
-        if (!this.tipSharedService.stateInfoService.stateInfo.previousState.includes("app.accesscontrol.menuitemaccess")) {
+        if (!this.tipSharedService.stateInfoService.stateInfo.previousState.includes("app.accesscontrol.menuitemaccessangular")) {
             this.domain.clear();
         }
         this.activate();
@@ -114,13 +112,13 @@ export class MenuItemAccess extends MenuItemAccessCommonController implements On
             if (this.domain.accessTypeChanged) {
                 this.showWarningForSaveOrCancel(true);
             } else {
-                this.uiRouter.stateService.go('app.accesscontrol.menuitemaccess.securitygrouplist');
+                this.uiRouter.stateService.go('app.accesscontrol.menuitemaccessangular.securitygrouplist');
             }
         } else if (tab == "MENU_ITEM_ACCESS") {
             if (!this.domain.currentSelectedModule) {
                 this.showWarningForModuleSelect();
             } else {
-                this.uiRouter.stateService.go('app.accesscontrol.menuitemaccess.menuitemaccessdetails');
+                this.uiRouter.stateService.go('app.accesscontrol.menuitemaccessangular.menuitemaccessdetails');
             }
         }
     }
@@ -137,7 +135,6 @@ export class MenuItemAccess extends MenuItemAccessCommonController implements On
                 this.loadGtToolData();
             }, 0);
         } else {
-            // this.domain.dispatchEvent('MODULE_TYPE_CHANGED');
             this.broadCastModuleType();
             this.domain.gtTool.reset();
         }
