@@ -1,0 +1,688 @@
+import $log from 'hlog';
+import lodash from 'lodash';
+import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
+import { AuditProcessCommonController } from "./auditProcessCommon.controller";
+import { AuditProcessDomain } from "./auditProcess.domain";
+import { AuditProcessService } from "./auditProcess.service";
+import { TipSharedService } from "../../sharedTools/tipSharedService.service";
+import { hideModal, showModal } from '../../utils/htmlComponentUtils';
+import { firstValueFrom } from '../../utils/observableUtils';
+import { LazyLoadedChildHelper } from '../../sharedTools/LazyLoadedChildHelper';
+import { TipInfoDrilldownComponent } from '../common/tipInfoDrilldown/tipInfoDrilldown.component';
+import { GridComponent, gridDoubleClick } from '../tipBasicComponents/grid/grid.component';
+import { TipAuditTrailComponent } from '../tipProcessComponents/tip-audit-trail/tip-audit-trail.component';
+import { TipDownloadFileComponent } from './../tipBasicComponents/tip-download-file/tip-download-file.component';
+import { TipEmailReportComponent } from './../tipBasicComponents/tip-email-report/tip-email-report.component';
+import { NotificationService } from '../../common/notification/notification.svc';
+import { AuditListResponseDTO } from '../../common/dataservice/dto/auditListResponseDTO.model';
+import { TipGridConfig } from '../tipBasicComponents/grid/grid.types';
+import { AmType } from '../../common/dataservice/domain/amType.model';
+import { TipAttachmentBarComponent } from '../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { AmDeleteScheduledAuditRequestDTO } from '../../common/dataservice/dto/amDeleteScheduledAuditRequestDTO.model';
+import { AmReactivateScheduledAuditRequestDTO } from '../../common/dataservice/dto/amReactivateScheduledAuditRequestDTO.model';
+import { AuditSchedulingTypeRequestDTO } from '../../common/dataservice/dto/auditSchedulingTypeRequestDTO.model';
+import { AmReverseAuditRequestDTO } from '../../common/dataservice/dto/amReverseAuditRequestDTO.model';
+import { AmTypeUpdateSaveRequestDTO } from '../../common/dataservice/dto/amTypeUpdateSaveRequestDTO.model';
+
+@Component({
+    selector: 'audit-process',
+    templateUrl: './auditProcess.html'
+})
+export class AuditProcessComponent extends AuditProcessCommonController implements OnInit, OnDestroy {
+    amTypeListGridContainer: string;
+    amTypeListGridConfig: TipGridConfig<AmType>;
+    amTypeListGridData: AmType[];
+
+    @ViewChild(TipInfoDrilldownComponent) set infoDrillDownInit(element: TipInfoDrilldownComponent) {
+        this.domain.infoDrillDown.componentSetter(element);
+    }
+    @ViewChild(TipEmailReportComponent) tipEmailReportComponent: TipEmailReportComponent;
+    @ViewChild(TipDownloadFileComponent) tipDownloadFileComponent: TipDownloadFileComponent;
+    @ViewChild(GridComponent) amTypeListGridComponent: GridComponent;
+
+    auditTrailComponent = new LazyLoadedChildHelper<TipAuditTrailComponent>();
+    @ViewChild(TipAuditTrailComponent) set auditTrailComponentInit(element: TipAuditTrailComponent) {
+        this.auditTrailComponent.componentSetter(element);
+    }
+    
+    constructor(public auditProcessService: AuditProcessService, 
+            public domain: AuditProcessDomain, 
+            public notificationService: NotificationService,
+            public tipSharedService: TipSharedService) {
+        super('auditProcess', auditProcessService, domain, tipSharedService, notificationService);
+        this.amTypeListGridContainer = 'amTypeListGridContainer';
+        this.userData = this.dataService.getUser().getUserData();
+        this.vari = this.dataService.returnLanguage();
+        this.domain.allAttachmentBarSettings = [];
+
+        if (!this.vari) {
+            this.initLanguage();
+        }
+        this.tipSharedService.rootScope.$on('UPDATE_LANG', () => {
+            this.vari = this.dataService.returnLanguage();
+        });
+
+        this.domain.isAuditReadOnly = true;
+        this.domain.hasEdit = false;
+        if (this.userData.menuAccessMap.AMfrmAMAudit384) {
+            if (this.userData.menuAccessMap.AMfrmAMAudit384.accessType == "E") {
+                this.domain.isAuditReadOnly = false;
+                this.domain.hasEdit = true;
+            }
+        }
+
+        if (this.userData.menuAccessMap.AMfrmAmType472 && this.userData.menuAccessMap.AMfrmAmType472.accessType) {
+            this.domain.userHasViewAccessAmType = this.userData.menuAccessMap.AMfrmAmType472.accessType == 'E' ? true : false;
+        } else {
+            this.domain.userHasViewAccessAmType = true;
+        }
+    }
+    
+    ngOnInit(): void {
+        super.onInit();
+        this.loadAndPopulateCodesInDomain();
+        this.setPwadmin();
+        this.domain.supplierRestrictionObj = this.getSupplierRestrictionInformation();
+        super.activate();
+    }
+
+    ngOnDestroy(): void {
+        super.onDestroy();
+    }
+
+    drilldownAssignedTo() {
+        this.viewInfoDrilldown(this.domain.assignedTo, this.vari[0].ASSIGNED_TO, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+    }
+
+    canDeleteAudit() {
+        if (this.domain.recordChanged) {
+            return true;
+        }
+        if ((this.domain.isAuditReadOnly)) {
+            return true;
+        }
+        let disableDelete = true;
+        if (this.domain.getAmPwadmin() && this.domain.getAmPwadmin().alwCreateSchedAudit == 'T') {
+            let params = this.domain.getAmPwadmin();
+            let selectedRow = this.domain.getSelectedListRow();
+            if (selectedRow && selectedRow.businessUnit == this.userData.businessUnit) {
+                if (!this.isAmSchedulingDisabled && this.domain.getSelectedListRow()) {
+                    if (params.alwDelStatWa == "T" && selectedRow.auditStatus == "W") {
+                        disableDelete = false;
+                    }
+                    if (params.alwDelStatAll == "T") {
+                        disableDelete = false;
+                    }
+                }
+            }
+        }
+        return disableDelete;
+    }
+
+    deleteWarning() {
+        showModal('#deleteWarning');
+    }
+
+    deleteAudit() {
+        let selectedRow = this.domain.getSelectedListRow();
+        let query = this.domain.getQuery();
+
+        let params: AmDeleteScheduledAuditRequestDTO = {
+            "amsn":         selectedRow.amsn,
+            "businessUnit": selectedRow.businessUnit,
+            "queryType":    query.queryType,
+            "conditions":   query.conditions,
+            "loginID":      this.userData.loginId
+        };
+
+        this.auditProcessService.deleteAudit(params)
+            .subscribe(data => {
+                $log.info('Received: ', data);
+                if (data.message) {
+                    this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    this.reloadList(data);
+                    $('#audits').trigger('click');
+                }
+            });
+    }
+
+    canCancelAudits() {
+        return this.domain.recordChanged;
+    }
+
+    canSaveOrCancelAudits() {
+        let res = false;
+        if (!this.domain.recordChanged) {
+            return false;
+        }
+        if (this.domain.getAmPwadmin() && this.domain.getAmPwadmin().alwCreateSchedAudit == "T") {
+            if (this.domain.getAuditIdentificationParams() && !this.domain.isAuditReadOnly) {
+                if (this.tipSharedService.stateInfoService.getCurrentState() == 'app.auditprocess.auditresult') {
+                    if (this.domain.auditCriteriaAndDetails) {
+                        res = true;
+                    } else {
+                        res = false;
+                    }
+                } else {
+                    res = true;
+                }
+            }
+        }
+        return res;
+    }
+
+    canPrintOrPreviewReport() {
+        let result = false;
+        if (this.domain.getAmPwadmin() && this.domain.getAmPwadmin().alwProcessRptPrint == 'T') {
+            result = true;
+        }
+        return result;
+    }
+
+    canEditAudits() {
+        let allowScheduling = false;
+        if (!this.domain.recordChanged && (!this.domain.isAuditReadOnly) && this.domain.getAmPwadmin() && this.domain.getAmPwadmin().alwCreateSchedAudit == 'T') {
+            allowScheduling = true;
+        }
+        return allowScheduling;
+    }
+
+    allowPrev() {
+        if (this.domain.recordChanged) {
+            return false;
+        }
+        let result = (this.domain.currentAuditRecordIndex > 0 ? true : false);
+        return result;
+    }
+
+    allowNext() {
+        if (this.domain.recordChanged) {
+            return false;
+        }
+        let result = false;
+        if ( this.domain.currentGridResults ) {
+            result = (this.domain.currentAuditRecordIndex < (this.domain.currentGridResults.length - 1) ? true : false);
+        }
+        return result;
+    }
+
+    saveChanges() {
+        TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
+            this.domain.dispatchEvent('AM_RECORD_SAVE');
+        });
+    }
+
+    viewReactivateButton() {
+        let canReactivate = false;
+        if (this.domain.getSelectedListRow() && this.domain.getSelectedListRow().businessUnit == this.userData.businessUnit && this.domain.getQuery().rStatus == 'I') {
+            canReactivate = true;
+        }
+        return canReactivate;
+    }
+
+    reactivateAudit() {
+        let selectedRow = this.domain.getSelectedListRow();
+        let query = this.domain.getQuery();
+
+        let params: AmReactivateScheduledAuditRequestDTO = {
+            "amsn":         selectedRow.amsn,
+            "businessUnit": selectedRow.businessUnit,
+            "queryType":    query.queryType,
+            "conditions":   query.conditions,
+            "rStatus":      query.rStatus
+        };
+
+        this.auditProcessService.reactivateAudit(params)
+            .subscribe(data => {
+                $log.info('Received: ', data);
+                if (data.message) {
+                    this.tipSharedService.uiRouter.stateService.go('error', {'data': data.message});
+                } else {
+                    this.reloadList(data);
+                }
+            });
+    }
+
+    reloadList(data: AuditListResponseDTO) {
+        this.domain.clearAndInitiate();
+        this.domain.setAuditList(data.auditResponseDTO);
+        if (data.auditResponseDTO.length > 0 && data.auditResponseDTO.length - 1 > this.domain.currentAuditRecordIndex - 1) {
+            this.domain.currentAuditRecordIndex--;
+            this.setRecord(this.domain.currentGridResults[this.domain.currentAuditRecordIndex]);
+        } else if (data.auditResponseDTO.length == 1) {
+            this.domain.currentAuditRecordIndex == 0;
+            this.setRecord(this.domain.currentGridResults[this.domain.currentAuditRecordIndex]);
+        } else {
+            this.domain.currentAuditRecordIndex = 0;
+        }
+        this.domain.dispatchEvent("AM_RELOAD");
+    }
+
+    //Schedule Audit
+    scheduleAudit() {
+        this.amTypeListGridConfig = this.getAmTypeListGridConfigs();
+        let params: AuditSchedulingTypeRequestDTO = {
+            "loginID":      this.userData.loginId,
+            "businessUnit": this.userData.businessUnit
+        };
+        this.auditProcessService.getAuditSchedulingTypeSelect(params)
+            .subscribe(data => {
+                $log.info('Received: ', data);
+                this.amTypeListGridData = data;
+                showModal('#AmTypeSelect');
+            });
+    }
+
+    getAmTypeListGridConfigs() {
+        let gridConfig = GridComponent.getGridDefaultConfig(this.amTypeListGridContainer); //Load default config from Grid Component
+        gridConfig.columns = this.auditProcessService.getAmTypeListGridColumns(this.vari[0]);
+        gridConfig.columnAutoWidth = true;
+        gridConfig.wordWrapEnabled = true;
+        gridConfig.editing = {
+            "mode": 'row'
+        };
+        let superOnContentReady = gridConfig.onContentReady;
+        gridConfig.onContentReady = (e) => {
+            $log.info('onContentReady');
+            superOnContentReady(e);
+            let dataGrid = this.amTypeListGridComponent.getGridInstance();
+            let keys = dataGrid.getSelectedRowKeys();
+            if (keys.length == 0) {
+                e.component.selectRowsByIndexes([0]);
+            }
+        };
+        gridConfig.onSelectionChanged = (e) => {
+            $log.info('onSelectionChanged', e);
+        };
+        gridConfig.onRowClick = (e) => {
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (gridDoubleClick(e)) {
+                    this.amTypeSelectOkClick();
+                }
+            }
+        };
+        gridConfig.onKeyDown = (e) => {
+            $log.info('onKeyDown', e.event.key);
+            switch (e.event.key) {
+                case "Enter":
+                    e.handled = true;
+                    this.amTypeSelectOkClick();
+                    break;
+                case "Escape":
+                    e.handled = true;
+                    hideModal('#AmTypeSelect');
+                    break;
+            }
+        };
+        return gridConfig;
+    }
+
+    amTypeSelectOkClick() {
+        hideModal('#AmTypeSelect');
+
+        if (this.domain.getSelectedListRow()) {
+            this.unlockAudit();
+        }
+        let dataGrid = this.amTypeListGridComponent.getGridInstance();
+        let selectedRow = dataGrid.getSelectedRowsData();
+
+        let newAuditParams = {
+            "auditDTO": {
+                "amsn":                 null,
+                "assignedTo":           null,
+                "assignedToName":       null,
+                "auditApproved":        null,
+                "auditPerformedBy":     null,
+                "auditStatus":          null,
+                "auditType":            selectedRow[0].auditTypeCode,
+                "auditTypeRev":         selectedRow[0].typeRev,
+                "auditperformedByName": null,
+                "businessUnit":         this.userData.businessUnit,
+                "contract":             null,
+                "customerName":         null,
+                "customerNumber":       this.userData.restrictCustomer ? this.userData.restrictCustomer : null,
+                "dateApproved":         null,
+                "dateCompleted":        null,
+                "dateStarted":          null,
+                "factoryCode":          null,
+                "inspBy":               null,
+                "inspByName":           null,
+                "isAuditViewOnly":      false,
+                "location":             null,
+                "passFail":             null,
+                "priorityRating":       null,
+                "programCode":          null,
+                "project":              null,
+                "revision":             0,
+                "scheduleComments":     null,
+                "scheduledDate":        null,
+                "siteCode":             null,
+                "summary":              null,
+                "supplier":             null,
+                "supplierName":         null,
+                "toBeAudited":          null,
+                "toBeAuditedName":      null,
+                "whoModified":          this.userData.loginId,
+                "isNew":                true
+            }
+
+        };
+
+        this.domain.setAuditResultsParams("");
+        this.domain.setAmType(selectedRow[0]);
+        this.domain.setSelectedListRow(null);
+
+        let header = {
+            "sequenceNumber": "",
+            "revision":       null,
+            "auditType":      selectedRow[0].auditTypeCode,
+            "auditStatus":    "W",
+            "businessUnit":   this.userData.businessUnit,
+            "assignedTo":     "",
+            "dateAuditDue":   ""
+        };
+
+        this.setHeaderInfo(header);
+        this.domain.isFromUIConfiguration = false;
+        this.domain.setAuditIdentificationParams(newAuditParams);
+        this.tipSharedService.uiRouter.stateService.go('app.auditprocess.auditidentification', newAuditParams, { "reload": 'app.auditprocess.auditidentification' });
+    }
+
+    //unlockAudit
+    unlockAudit() {
+        if (this.domain.selectedListRow.amsn != 0 && !this.domain.lockedByOther) {
+            let params = {
+                "amSn":         this.domain.selectedListRow.amsn,
+                "businessUnit": this.domain.getSelectedListRow().businessUnit,
+                "loginId":      this.userData.loginId,
+                "moduleCode":   "AM"
+            };
+            this.tipSharedService.angularDataService.unlockAudit(params, false);
+            this.updateLockStatus(0, false);
+        }
+    }
+
+    //navigation
+    prevRecord() {
+        if (this.domain.currentGridResults && this.domain.currentGridResults.length > 1 && this.domain.currentAuditRecordIndex > 0) {
+            this.unlockAudit();
+            this.domain.currentAuditRecordIndex--;
+            this.setRecord(this.domain.currentGridResults[this.domain.currentAuditRecordIndex]);
+            this.domain.dispatchEvent('AM_RECORD_CHANGED');
+        }
+    }
+
+    nextRecord() {
+        if (this.domain.currentGridResults && this.domain.currentGridResults.length > 1 && this.domain.currentAuditRecordIndex < this.domain.currentGridResults.length - 1) {
+            this.unlockAudit();
+            this.domain.currentAuditRecordIndex++;
+            this.setRecord(this.domain.currentGridResults[this.domain.currentAuditRecordIndex]);
+            this.domain.dispatchEvent('AM_RECORD_CHANGED');
+        }
+    }
+
+    firstRecord() {
+        if (this.domain.currentGridResults && this.domain.currentGridResults.length > 1) {
+            this.unlockAudit();
+            this.domain.currentAuditRecordIndex = 0;
+            this.setRecord(this.domain.currentGridResults[this.domain.currentAuditRecordIndex]);
+            this.domain.dispatchEvent('AM_RECORD_CHANGED');
+        }
+    }
+
+    lastRecord() {
+        if (this.domain.currentGridResults && this.domain.currentGridResults.length > 1) {
+            this.unlockAudit();
+            this.domain.currentAuditRecordIndex = this.domain.currentGridResults.length - 1;
+            this.setRecord(this.domain.currentGridResults[this.domain.currentAuditRecordIndex]);
+            this.domain.dispatchEvent('AM_RECORD_CHANGED');
+        }
+    }
+
+    viewInitializeButton() {
+        let canView = false;
+        if (this.tipSharedService.stateInfoService.getCurrentState() != 'app.auditprocess.auditidentification') {
+            return canView;
+        }
+        if (
+            (this.domain.amRecord.auditStatus == 'W'
+            && this.domain.amRecord.amsn && this.domain.amRecord.amsn > 0
+            && !this.domain.isAuditReadOnly && !this.isAmSchedulingDisabled
+            && !this.domain.lockedByOther
+            && (this.domain.amRecord.assignedTo == this.userData.loginId || (this.domain.amRecord.assignedTo != this.userData.loginId && this.domain.getAmPwadmin() && this.domain.getAmPwadmin().alwAssignedToEditOnly == 'F'))))  {
+            canView = true;
+        }
+        return canView;
+    }
+
+    clickInitiate() {
+        this.domain.dispatchEvent('AM_INITIATE');
+    }
+
+    clickPreviewCrit() {
+        this.domain.dispatchEvent('AM_PREVIEW');
+    }
+
+    viewReassignButton() {
+        let canView = false;
+        if (this.tipSharedService.stateInfoService.getCurrentState() == 'app.auditprocess.auditlist') {
+            //
+        }
+        if (this.tipSharedService.stateInfoService.getCurrentState() == 'app.auditprocess.auditidentification') {
+            if (this.domain.amRecord && !this.domain.isAuditReadOnly && !this.isAmSchedulingDisabled && !this.domain.lockedByOther) {
+                canView = true;
+            } else {
+                canView = false;
+            }
+        }
+        if (this.tipSharedService.stateInfoService.getCurrentState() == 'app.auditprocess.auditresult') {
+            //
+        }
+        return canView;
+    }
+
+    clickReassign() {
+        this.domain.dispatchEvent('AM_REASSIGN');
+    }
+
+    viewGenerateCAButton() {
+        let canView = false;
+        if (this.tipSharedService.stateInfoService.getCurrentState() == 'app.auditprocess.auditresult' && this.domain.caRequired) {
+            canView = true;
+        }
+        return canView;
+    }
+
+    clickGenerateCA() {
+        this.domain.dispatchEvent('AM_GENERATE_CA');
+    }
+
+    viewOfflineButton() {
+        let canView = false;
+        if (this.tipSharedService.stateInfoService.getCurrentState() == 'app.auditprocess.auditresult' && !this.domain.isFromUIConfiguration && !this.domain.isAuditReadOnly) {
+            canView = true;
+        }
+        return canView;
+    }
+
+    clickOfflineAudit() {
+        this.domain.dispatchEvent('AM_OFFLINE_AUDIT');
+    }
+
+    viewCompleteButton() {
+        let canView = false;
+        if (this.tipSharedService.stateInfoService.getCurrentState() == 'app.auditprocess.auditresult' && !this.domain.isFromUIConfiguration) {
+            canView = true;
+        }
+        return canView;
+    }
+
+    isCompleteEnabled () {
+        return  (!this.domain.isAuditReadOnly && !this.domain.lockedByOther &&
+                this.domain.getAmPwadmin() && this.domain.getAmPwadmin().alwCompleteAudit == 'T' &&
+                this.domain.amRecord && this.domain.amRecord.auditStatus == 'S');
+    }
+
+    clickComplete () {
+        this.domain.dispatchEvent('AM_COMPLETE');
+    }
+
+    //reverse Function
+
+    viewReverseButton() {
+        let canView = false;
+        if (this.tipSharedService.stateInfoService.getCurrentState() == 'app.auditprocess.auditresult') {
+            return canView;
+        }
+        if (!this.domain.isAuditReadOnly && this.domain.getAuditList().length > 0 && this.domain.getSelectedListRow()
+                && this.domain.getSelectedListRow().businessUnit == this.userData.businessUnit && !this.domain.lockedByOther) {
+            if (this.domain.getAmPwadmin().alwRvrsRvsCls == "T" && this.domain.getSelectedListRow().auditStatus == "C") {
+                canView = true;
+            }
+            if (this.domain.getAmPwadmin().alwRvrsRvsOther == "T" && this.domain.getSelectedListRow().auditStatus == "S") {
+                canView = true;
+            }
+        }
+        return canView;
+    }
+
+    clickReverse() {
+        if (this.domain.getSelectedListRow().auditStatus == "S") {
+            showModal('#AmRevFromS');
+        } else {
+            showModal('#AmRevFromC');
+        }
+    }
+
+    reverseComp() {
+        showModal('#AmRevClearReview');
+    }
+
+    reverseAudit(input: string) {
+        let params: AmReverseAuditRequestDTO = {
+            "amsn":         this.domain.getSelectedListRow().amsn,
+            "businessUnit": this.domain.getSelectedListRow().businessUnit,
+            "loginId":      this.userData.loginId,
+            "clearReview":  Boolean(input)
+        };
+
+        this.auditProcessService.reverseAudit(params)
+            .subscribe(data => {
+                $log.info('Received: ', data);
+                if (data.message) {
+                    this.tipSharedService.uiRouter.stateService.go('error', { "data": data.message });
+                } else {
+                    let auditList = this.domain.getAuditList();
+                    auditList[this.domain.currentAuditRecordIndex] = data.amRecord;
+                    this.domain.setAuditList(auditList);
+                    this.domain.setSelectedListRow(data.amRecord);
+                    this.setRecord(data.amRecord);
+                    this.domain.dispatchEvent('AM_RECORD_CHANGED');
+                }
+            });
+    }
+
+    cancelChanges() {
+        TipAttachmentBarComponent.cancelAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
+            if (this.domain.getCurrentGridResults() && this.domain.getCurrentGridResults().length > 0) {
+                this.setRecord(this.domain.currentGridResults[this.domain.currentAuditRecordIndex]);
+                this.domain.dispatchEvent('AM_RECORD_CHANGED');
+                this.unlockAudit();
+                this.clearRecordChanged();
+            } else {
+                this.clearRecordChanged();
+                this.tipSharedService.uiRouter.stateService.go('app.auditprocess.auditlist');
+            }
+        });
+    }
+
+    downloadReport() {
+        if (this.validateRequestData()) {
+            this.tipEmailReportComponent.openReportOption();
+        }
+    }
+
+    reportSelectChoice(choice: string) {
+        if (choice == 'download') {
+            this.tipDownloadFileComponent
+                   .downloadFileFromServer({method: 'POST', name: 'am/getReport', fields: this.prepParamsForReport()});
+        } else if (choice == 'email') {
+            this.tipEmailReportComponent.openEmailReport({emailClass: "AmProcessReportDTO", emailParams: this.prepParamsForReport()});
+        }
+    }
+
+    validateRequestData() {
+        let isValid = true;
+        if (!this.domain.sequenceNumber) {
+            $log.info("Select Audit before continue.");
+            isValid = false;
+        }
+        return isValid;
+    }
+
+    prepParamsForReport() {
+        let params = {
+            "amsn": this.domain.sequenceNumber,
+            "businessUnit": this.domain.businessUnit
+        };
+        return params;
+    }
+
+    updateSaveAmType() {
+        const params: AmTypeUpdateSaveRequestDTO = {
+            "amType":         this.amTypeDomain.currentSelectedRecord,
+            "isDeleting":     false,
+            "businessUnit":   this.userData.businessUnit,
+            "memoText":       this.amTypeDomain.memoText,
+            "memoTextEdited": this.amTypeDomain.memoTextEdited
+        };
+
+        return this.auditProcessService.updateSaveAmTypeRecord(params)
+            .subscribe(data => {
+                if (data.message) {
+                    this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                    return false;
+                } else {
+                    if (this.amTypeDomain.newRecord) {
+                        this.amTypeDomain.amTypeGridData = this.amTypeDomain.amTypeGridData.filter(row => row.amTypePk > 0);
+                        this.amTypeDomain.amTypeGridData.push(data.amType);
+                        this.amTypeDomain.amTypeGridOriginalData = lodash.cloneDeep(this.amTypeDomain.amTypeGridData);
+                        this.amTypeDomain.currentRecordIndex = this.amTypeDomain.amTypeGridData.length - 1;
+                        this.amTypeDomain.currentSelectedRecord = data.amType;
+                    } else {
+                        this.amTypeDomain.amTypeGridData[this.amTypeDomain.currentRecordIndex] = data.amType;
+                        this.amTypeDomain.amTypeGridOriginalData = lodash.cloneDeep(this.amTypeDomain.amTypeGridData);
+                        this.amTypeDomain.currentSelectedRecord = data.amType;
+                    }
+                    this.domain.setAmType(this.amTypeDomain.currentSelectedRecord);
+                    this.domain.setAuditIdentificationParams(this.amTypeDomain.currentSelectedRecord);
+                    this.amTypeDomain.clearFlags();
+                    return true;
+                }
+            });
+    }
+
+    canClickDone() {
+        if (this.domain.stateToReturn) {
+            return true;
+        } else {
+            return false;
+        }
+    }
+
+    onDoneClick() {
+        if (this.domain.stateToReturn) {
+            let params = {};
+            let stateToGo = this.domain.stateToReturn;
+            this.tipSharedService.uiRouter.stateService.go(stateToGo, params);
+            this.domain.stateToReturn = null;
+        }
+    }
+
+    showAuditTrail() {
+        this.auditTrailComponent.loadComponent().then(element => {
+            element.showAuditTrail('AM', this.domain.sequenceNumber, this.userData.businessUnit)
+        });
+    }
+}
