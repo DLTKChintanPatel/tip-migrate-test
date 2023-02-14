@@ -1821,6 +1821,8 @@ import { GetRiTransactListRequestDTO } from './dto/getRiTransactListRequestDTO.m
 import { GetRiTransactListResponseDTO } from './dto/getRiTransactListResponseDTO.model';
 import { CaClsLetterRequestDTO } from './dto/caClsLetterRequestDTO.model';
 import { CaClsLetterResponseDTO } from './dto/caClsLetterResponseDTO.model';
+import { UserSettingsRequestDTO } from './dto/userSettingsRequestDTO.model';
+import { UserSettingsResponseDTO } from './dto/userSettingsResponseDTO.model';
 
 
 const HTTP = new WeakMap();
@@ -1835,6 +1837,8 @@ export class AngularDataService {
     xhr: number;
     startMs: number;
     chData: ComplaintHandlingDTO = {};
+    mruMapLoaded: boolean = false;
+    mruMap: Map<string, string[]>;
 
     customElementIdCache: any;
     constructor(private http: HttpClient, dataService: DataService) {
@@ -7725,6 +7729,77 @@ getExportLicenseAuditTrailData(params: ExportLicenseGetRequestDTO) {
 
     getRiTransactList(params: GetRiTransactListRequestDTO) {
         return this.doPut<GetRiTransactListResponseDTO>('ri/getRiTransactList', params);
+    }
+
+    getMRUList(mapname: string): string[] {
+        if (!this.mruMapLoaded) {
+            this.readMRUItems();
+        }
+        if (mapname) {
+            let rmap = this.mruMap.get(mapname);
+            if (!rmap) {
+                rmap = [];
+                this.mruMap.set(mapname, rmap);
+            }
+            return rmap;
+        }
+    }
+
+    addMRUEntry(mapName: string, entry: string): void {
+        let mruValues = this.getMRUList(mapName);
+        this.addToArray(mruValues, entry, 10);
+        this.setMRUItems(this.mruMap);
+    }
+
+    setMRUItems(map: Map<string, string[]>): void {
+        let req: UserSettingsRequestDTO = {
+            "loginId": this.getUser().getUserData().loginId,
+            "lData":   JSON.stringify([ ...map ])
+        };
+        this.doPut("web/setMRUItems", req);
+    }
+
+    addToArray(arr: string[], val: string, limit: number): void {
+        let idx = lodash.indexOf(arr, val);
+        if (idx >= 0) {
+            arr.splice(idx, 1);
+        }
+        arr.unshift(val);
+        if (limit && limit > 0) {
+            while (arr.length > limit) {
+                arr.pop();
+            }
+        }
+    }
+
+    readMRUItems(): void {
+        let req: UserSettingsRequestDTO = {
+            "loginId": this.getUser().getUserData().loginId,
+            "lData":   JSON.stringify([])
+        };
+        this.mruMapLoaded = true;
+        this.doPut<UserSettingsResponseDTO>("web/getMRUItems", req).pipe(map(response => response.body)).subscribe(resp => {
+            if (resp.ldata !== undefined && resp.ldata !== null && resp.ldata !== "") {
+                let pairArray = JSON.parse(resp.ldata);
+                for (let pair of pairArray) {
+                    let rmap = this.mruMap.get(pair[0]);
+                    if (!rmap) {
+                        rmap = [];
+                        this.mruMap.set(pair[0], rmap);
+                    }
+                    let copy = [ ...rmap ];
+                    rmap.splice(0, rmap.length);
+                    copy.reverse();
+                    pair[1].reverse();
+                    for (let entry of pair[1]) {
+                        this.addToArray(rmap, entry, 10);
+                    }
+                    for (let entry of copy) {
+                        this.addToArray(rmap, entry, 10);
+                    }
+                }
+            }
+        });
     }
 
 }
