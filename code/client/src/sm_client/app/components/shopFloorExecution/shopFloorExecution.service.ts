@@ -44,6 +44,27 @@ import { TipGridColumn } from "../tipBasicComponents/grid/grid.types";
 import { SFEClockRequestDTO } from "../../common/dataservice/dto/sfeClockRequestDTO.model";
 import { UserSettingsResponseDTO } from "../../common/dataservice/dto/userSettingsResponseDTO.model";
 import { pwAdminRequestDTO } from "../../common/dataservice/dto/pwAdminRequestDTO.model";
+import { WorkOrderOperationRequestDTO } from "../../common/dataservice/dto/workOrderOperationRequestDTO.model";
+import { SkillLevelOverrideDTO } from "../../common/dataservice/dto/skillLevelOverrideDTO.model";
+import { MemoRequestDTO } from "../../common/dataservice/dto/memoRequestDTO.model";
+import { SupervisorAuthenticateRequestDTO } from "../../common/dataservice/dto/supervisorAuthenticateRequestDTO.model";
+import { TCMInventoryFindFormQueryRequestDTO } from "../../common/dataservice/dto/tcmInventoryFindFormQueryRequestDTO.model";
+import { WorkOrderRequestDTO } from "../../common/dataservice/dto/workOrderRequestDTO.model";
+import { GetGSerialAssignRecordsRequestDTO } from "../../common/dataservice/dto/getGSerialAssignRecordsRequestDTO.model";
+import { SFEToolUsageRequestDTO } from "../../common/dataservice/dto/sFEToolUsageRequestDTO.model";
+import { ApplyCustomElementChangesToAllBatchInAGroupRequestDTO } from "../../common/dataservice/dto/applyCustomElementChangesToAllBatchInAGroupRequestDTO.model";
+import { CureMaterialAllocationRecordRequestDTO } from "../../common/dataservice/dto/cureMaterialAllocationRecordRequestDTO.model";
+import { CustomElementsSaveInBatchRequestDTO } from "../../common/dataservice/dto/customElementsSaveInBatchRequestDTO.model";
+import { GetCustomDataCalcRunTimeDataForSnRequestDTO } from "../../common/dataservice/dto/getCustomDataCalcRunTimeDataForSnRequestDTO.model";
+import { GetGUiAssetSpecDataRequestDTO } from "../../common/dataservice/dto/getGUiAssetSpecDataRequestDTO.model";
+import { GetMaterialAllocationListRequestDTO } from "../../common/dataservice/dto/getMaterialAllocationListRequestDTO.model";
+import { GetSfeBatchesByPksRequestDTO } from "../../common/dataservice/dto/getSfeBatchesByPksRequestDTO.model";
+import { SFEClockOnValidationsRequestDTO } from "../../common/dataservice/dto/sfeClockOnValidationsRequestDTO.model";
+import { SFEToolUsageDTO } from "../../common/dataservice/dto/sFEToolUsageDTO.model";
+import { SFETraceabilityValidationRequestDTO } from "../../common/dataservice/dto/sFETraceabilityValidationRequestDTO.model";
+import { WoOperationStepCompletionQtyUpdateRequestDTO } from "../../common/dataservice/dto/woOperationStepCompletionQtyUpdateRequestDTO.model";
+import { WoOperationStepUpdateRequestDTO } from "../../common/dataservice/dto/woOperationStepUpdateRequestDTO.model";
+import { WorkOrderCompleteRequest } from "../../common/dataservice/dto/workOrderCompleteRequest.model";
 
 @Injectable({
     providedIn: "root"
@@ -262,6 +283,121 @@ export class ShopFloorExecutionService {
     getSFEPwAdmin(params: pwAdminRequestDTO) {
         return this.angularDataService.getSFEPwAdmin(params).pipe(map(response => response.body));
     }
+
+    getSnSetup() {
+        return this.angularDataService.getSnSetup().pipe(map(response => response.body));
+    }
+
+    getOperationsList(params: WorkOrderOperationRequestDTO) { 
+        return this.angularDataService.getOperationsList(params).pipe(map(response => response.body));
+    }
+
+    checkSkillOverride(params: SkillLevelOverrideDTO) {
+        return this.angularDataService.checkSkillOverride(params);
+    }
+
+    getMemoText(params: MemoRequestDTO) {
+        return this.angularDataService.getMemoText(params).pipe(map(response => response.body));
+    }
+
+    supervisorAuthenticate(params: SupervisorAuthenticateRequestDTO) {
+        return this.angularDataService.supervisorAuthenticate(params);
+    }
+
+    saveSkillOverride(params: SkillLevelOverrideDTO) {
+        return this.angularDataService.saveSkillOverride(params).pipe(map(response => response.body));
+    }
+
+    getCurrentDBTime() {
+        return this.angularDataService.getCurrentDBTime();
+    }
+
+    getAssignedSerialNumbersForWorkOrder(params: WorkOrderRequestDTO) {
+        return this.angularDataService.getAssignedSerialNumbersForWorkOrder(params).pipe(map(response => response.body));
+    }
+
+    findInventoryItemNumberList(params : TCMInventoryFindFormQueryRequestDTO) {
+        return this.angularDataService.findInventoryItemNumberList(params);
+    }
+
+    getSnTransHistForWoStep(params: GetGSerialAssignRecordsRequestDTO) {
+        return this.angularDataService.getSnTransHistForWoStep(params).pipe(map(response => response.body));
+    }
+
+    getShopRecordToolsData(params: SFEToolUsageRequestDTO) {
+        return this.angularDataService.getShopRecordToolsData(params).pipe(map(response => response.body));
+    }
+
+    validateToolNumber(toolNum: string, gageValidate: string) {
+        return this.angularDataService.validateToolNumber(toolNum, gageValidate).pipe(map(response => response.body));
+    }
+
+    sfeSaveTool(params: SFEToolUsageDTO) {
+        return this.angularDataService.sfeSaveTool(params).pipe(map(response => response.body));
+    }
+
+    sfeDeleteTool(params: SFEToolUsageDTO) {
+        return this.angularDataService.sfeDeleteTool(params).pipe(map(response => response.body));
+    }
+
+    getCustomDataCalcRunTimeDataForSn(params: GetCustomDataCalcRunTimeDataForSnRequestDTO) {
+        return this.angularDataService.getCustomDataCalcRunTimeDataForSn(params).pipe(map(response => response.body));
+    }
+
+    getTraceabilityValidationResult(params: SFETraceabilityValidationRequestDTO) {
+        return this.angularDataService.getTraceabilityValidationResult(params).pipe(map(response => response.body));
+    }
+
+    updateWoOperationStepMfgPctUpdate(params: WoOperationStepUpdateRequestDTO) {
+        return this.angularDataService.updateWoOperationStepMfgPctUpdate(params).pipe(map(response => response.body));
+    }
+
+    updateCompletionQuantities(params: WoOperationStepCompletionQtyUpdateRequestDTO) { 
+        return this.angularDataService.updateCompletionQuantities(params).pipe(map(response => response.body));
+    }
+
+    woCloseValidation(params: WorkOrderCompleteRequest) {
+        return this.angularDataService.woCloseValidation(params).pipe(map(response => response.body));
+    }
+
+    completeWorkOrderAfterCompeteAllWoSteps(params: WoOperationStepCompletionQtyUpdateRequestDTO) { 
+        return this.angularDataService.completeWorkOrderAfterCompeteAllWoSteps(params).pipe(map(response => response.body));
+    }
+
+    clockOnValidation(params: SFEClockOnValidationsRequestDTO) { 
+        return this.angularDataService.clockOnValidation(params);
+    }
+
+    getGUiAssetSpecData(params: GetGUiAssetSpecDataRequestDTO) {
+        return this.angularDataService.getGUiAssetSpecData(params).pipe(map(response => response.body));
+    }
+
+    getGSerialAssignRecords(params: GetGSerialAssignRecordsRequestDTO) { 
+        return this.angularDataService.getGSerialAssignRecords(params);
+    }
+
+    saveCustomElementsInBatches(params: CustomElementsSaveInBatchRequestDTO) {
+        return this.angularDataService.saveCustomElementsInBatches(params).pipe(map(response => response.body));
+    }
+
+    getBatchRecordsByPks(params: GetSfeBatchesByPksRequestDTO) {
+        return this.angularDataService.getBatchRecordsByPks(params).pipe(map(response => response.body));
+    }
+
+    applyCustomDataChangesFromShopDataToAllBatchesInAGroup(params: ApplyCustomElementChangesToAllBatchInAGroupRequestDTO) { 
+        return this.angularDataService.applyCustomDataChangesFromShopDataToAllBatchesInAGroup(params).pipe(map(response => response.body));
+    }
+
+    getMaterialAllocationListWithBlankDataSegment(params: GetMaterialAllocationListRequestDTO) { 
+        return this.angularDataService.getMaterialAllocationListWithBlankDataSegment(params).pipe(map(response => response.body));
+    }
+
+    saveMaterialAllocationListForDataSegment(params: CureMaterialAllocationRecordRequestDTO) { 
+        return this.angularDataService.saveMaterialAllocationListForDataSegment(params).pipe(map(response => response.body));
+    }
+
+
+
 
     getWitnessHistListGridColumns(lang: Map<string, string>): TipGridColumn[] {
         let columns: TipGridColumn[] = [
