@@ -1146,6 +1146,10 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
     CH_APPROVALS_GRID_CONTAINER = 'chApprovalsGridContainer',
     CH_APPROVALS_GRID_GENERIC_NAME = 'chApprovalsGridGenericName',
 
+  // RSK Process
+  SELECT_RSK_TYPE_LIST_GRID_CONTAINER = 'rskTypeGridContainer',
+  SELECT_RSK_TYPE_LIST_GRID_GENERIC_NAME = 'rskTypeGridGenericName'
+
 }
 
 export enum FIND_FORM_USE_CASES {

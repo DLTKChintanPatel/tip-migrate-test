@@ -1,19 +1,23 @@
 import { Injectable } from "@angular/core";
 import { EventQueueService } from "../../appEvent/event.queue.service";
 import { GCategory } from "../../common/dataservice/domain/GCategory.model";
+import { RskPotAreaOfImpact } from "../../common/dataservice/domain/rskPotAreaOfImpact.model";
+import { RskPwadmin } from "../../common/dataservice/domain/rskPwadmin.model";
+import { LazyLoadedChildHelper } from "../../sharedTools/LazyLoadedChildHelper";
 import { dateToFrmtDateDetailedWithoutAmPm } from "../../utils/dateUtils";
+import { TipInfoDrilldownComponent } from "../common/tipInfoDrilldown/tipInfoDrilldown.component";
 import { TipAttachmentBarComponent, TipAttachmentSettings } from "../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import { RskProcessQueryParams } from "./rskList/rskList.component";
 
 export type RskDomainEvents = "CREATE_RSK" | "SAVE_RSK" | "RSK_RECORD_CHANGED" | "MAKE_SCREEN_VIEW_ONLY"| "PROCESS_TO_NEXT_STATUS";
 
-export type RskDateTypeKeys = 'cmDateCreat'|'dateModified'|'dueDate'|'cmExtension'|'dateRiskCompleted'|'processDateWp'|'processDateAppr'|'processDateWcl'|'processDateCls'|'nextEscDate'
+export type RskDateTypeKeys = 'rskDateCreat'|'dateModified'|'dueDate'|'rskExtension'|'dateRiskCompleted'|'processDateWp'|'processDateAppr'|'processDateWcl'|'processDateCls'|'nextEscDate'
 
-// export interface ExtendedCmRecord extends Omit<CmRecord, CmDateTypeKeys>, CmAdditionalInfoDTO {
-//     'cmDateCreat'?: Date | string;
+// export interface ExtendedRskRecord extends Omit<RskRecord, RskDateTypeKeys>, RskAdditionalInfoDTO {
+//     'rskDateCreat'?: Date | string;
 //     'dateModified'?: Date | string;
 //     'dueDate'?: Date | string;
-//     'cmExtension'?: Date | string;
+//     'rskExtension'?: Date | string;
 //     'dateRiskCompleted'?: Date | string;
 //     'processDateWp'?: Date | string;
 //     'processDateAppr'?: Date | string;
@@ -22,8 +26,8 @@ export type RskDateTypeKeys = 'cmDateCreat'|'dateModified'|'dueDate'|'cmExtensio
 //     'nextEscDate'?: Date | string;
 // }
 
-// export interface CmData extends Omit<ChangeManagementResponseDTO, "cmRecord"> {
-//     cmRecord?: ExtendedCmRecord,
+// export interface RskData extends Omit<ChangeManagementResponseDTO, "rskRecord"> {
+//     rskRecord?: ExtendedRskRecord,
 // }
 
 @Injectable ({
@@ -32,19 +36,19 @@ export type RskDateTypeKeys = 'cmDateCreat'|'dateModified'|'dueDate'|'cmExtensio
 export class RiskManagementDomain extends EventQueueService<RskDomainEvents,any> implements DomainInterface {
     userData: any;
     currentGridResults: any[];
-    originalCmGridData: any[];
-    selectedCmListRow: any;
-    allSelectedCmListRows: any[];
-    currentCmRecordIndex: number;
+    originalRskGridData: any[];
+    selectedRskListRow: any;
+    allSelectedRskListRows: any[];
+    currentRskRecordIndex: number;
     query: RskProcessQueryParams;
-    isCmCreating: boolean;
-    isCmUpdating: boolean;
+    isRskCreating: boolean;
+    isRskUpdating: boolean;
     headerInfo: any;
     originalCurrentSelectedRow: any;
     lockedSnInCurrentSession: number;
     currentRecordLockedByOther: boolean;
     recordLockStatusMessage: string;
-    cmData: any;
+    rskData: any;
     categoryList: GCategory[];
     changeDispositionList: any[];
     changeClassificationList: any[];
@@ -61,31 +65,33 @@ export class RiskManagementDomain extends EventQueueService<RskDomainEvents,any>
     supplierRestrictionObj: any;
     defaultContacts: any[];
     processingGridDataEdited: boolean;
-    cmPwadmin: any;
+    rskPwadmin: RskPwadmin;
     CHANAGE_MANAGEMENT_ENUMS: any;
-    cmTaskPlanGridData: any[];
+    rskTaskPlanGridData: any[];
+    potentialAreasOfImpactList: RskPotAreaOfImpact[];
+    infoDrillDown = new LazyLoadedChildHelper<TipInfoDrilldownComponent>();
     constructor () {
         super();
         this.userData = {};
         this.currentGridResults = [];
-        this.originalCmGridData = [];
-        this.selectedCmListRow = null;
-        this.allSelectedCmListRows = [];
-        this.currentCmRecordIndex = 0;
+        this.originalRskGridData = [];
+        this.selectedRskListRow = null;
+        this.allSelectedRskListRows = [];
+        this.currentRskRecordIndex = 0;
         this.query = null;
-        this.isCmCreating = false;
-        this.isCmUpdating = false;
+        this.isRskCreating = false;
+        this.isRskUpdating = false;
         this.headerInfo = {};
         this.originalCurrentSelectedRow = null;
         this.lockedSnInCurrentSession = 0;
         this.currentRecordLockedByOther = false;
         this.recordLockStatusMessage = "";
-        this.cmData = {};
+        this.rskData = {};
         this.categoryList = [];
         this.riskAssessmentLevelList = [];
         this.currentTab = "";
         this.defaultContacts = [];
-        this.cmTaskPlanGridData = [];
+        this.rskTaskPlanGridData = [];
         this.clear ();
     }
     onBusinessUnitUpdated(userData: any) {
@@ -99,8 +105,8 @@ export class RiskManagementDomain extends EventQueueService<RskDomainEvents,any>
     }
 
     clear () {
-        this.cmPwadmin = {};
-        this.cmData = {};
+        this.rskPwadmin = {};
+        this.rskData = {};
         this.processEnabled = false;
         this.userHasEditAccess = false;
         this.subscribedRecords = [];
@@ -117,97 +123,97 @@ export class RiskManagementDomain extends EventQueueService<RskDomainEvents,any>
         this.processEnabled = processEnabled;
     }
 
-    setCmRecord ( cmRecord: any ) {
-        this.cmData.cmRecord = cmRecord;
+    setRskRecord ( rskRecord: any ) {
+        this.rskData.rskRecord = rskRecord;
     }
 
-    getCmRecord (): any {
-        return this.cmData.cmRecord;
+    getRskRecord (): any {
+        return this.rskData.rskRecord;
     }
 
-    setCmData ( result: any ) {
-        this.cmData = result;
+    setRskData ( result: any ) {
+        this.rskData = result;
     }
 
-    getCmData () {
-        return this.cmData;
+    getRskData () {
+        return this.rskData;
     }
 
-    setCmType ( cmType: any ) {
-        this.cmData.cmType = cmType;
+    setRskType ( rskType: any ) {
+        this.rskData.rskType = rskType;
     }
 
-    getCmType (): any {
-        return this.cmData.cmType;
+    getRskType (): any {
+        return this.rskData.rskType;
     }
 
-    setIsCmRecordViewOnly ( isViewOnly: boolean ) {
-        this.cmData.isCmViewOnly = isViewOnly;
+    setIsRskRecordViewOnly ( isViewOnly: boolean ) {
+        this.rskData.isRskViewOnly = isViewOnly;
     }
 
-    isCmRecordViewOnly () {
-        return this.cmData.isCmViewOnly;
+    isRskRecordViewOnly () {
+        return this.rskData.isRskViewOnly;
     }
 
-    setCmRecordAdditionalInfo ( additionalInfo: any ) {
-        this.cmData.additionalInfo = additionalInfo;
+    setRskRecordAdditionalInfo ( additionalInfo: any ) {
+        this.rskData.additionalInfo = additionalInfo;
     }
 
-    getCmRecordAdditionalInfo () {
-        return this.cmData.additionalInfo;
+    getRskRecordAdditionalInfo () {
+        return this.rskData.additionalInfo;
     }
 
-    setIsCmCreating(value: boolean) {
-        this.isCmCreating = value;
+    setIsRskCreating(value: boolean) {
+        this.isRskCreating = value;
     }
 
-    setIsCmUpdating(value: boolean) {
-        this.isCmUpdating = value;
+    setIsRskUpdating(value: boolean) {
+        this.isRskUpdating = value;
     }
 
-    setSelectedListRow(cmRecord: any) {
-        this.selectedCmListRow = cmRecord;
+    setSelectedListRow(rskRecord: any) {
+        this.selectedRskListRow = rskRecord;
     }
 
     getSelectedListRow() {
-        return this.selectedCmListRow;
+        return this.selectedRskListRow;
     }
 
     setHeaderInfo(rowData: any | any) { //To-Do change type
         if ( rowData ) {
-            this.headerInfo.cmnumber = rowData.cmnumber;
-            this.headerInfo.cmStatus = rowData.cmStatus;
-            this.headerInfo.cmWhoResp = rowData.cmWhoResp;
-            this.headerInfo.cmsn = rowData.cmsn;
-            this.headerInfo.cmRev = rowData.cmRev;
+            this.headerInfo.rsknumber = rowData.rsknumber;
+            this.headerInfo.rskStatus = rowData.rskStatus;
+            this.headerInfo.rskWhoResp = rowData.rskWhoResp;
+            this.headerInfo.rsksn = rowData.rsksn;
+            this.headerInfo.rskRev = rowData.rskRev;
             this.headerInfo.revision = rowData.revision;
             this.headerInfo.whoModified = rowData.whoModified;
             this.headerInfo.dateModified = dateToFrmtDateDetailedWithoutAmPm(rowData.dateModified);
-            this.headerInfo.cmSupplier = rowData.cmSupplier;
+            this.headerInfo.rskSupplier = rowData.rskSupplier;
             this.headerInfo.siteCode = rowData.siteCode;
             this.headerInfo.businessUnit = rowData.businessUnit;
-            this.headerInfo.cmPn = rowData.cmPn;
+            this.headerInfo.rskPn = rowData.rskPn;
             this.headerInfo.partDescription = rowData.partDescription;
             this.headerInfo.dueDate = dateToFrmtDateDetailedWithoutAmPm(rowData.dueDate);
-            this.headerInfo.cmExtension  = dateToFrmtDateDetailedWithoutAmPm(rowData.cmExtension);
+            this.headerInfo.rskExtension  = dateToFrmtDateDetailedWithoutAmPm(rowData.rskExtension);
         } else {
             this.clearHeaderInfo();
         }
     }
 
     clearHeaderInfo() {
-        this.headerInfo.cmnumber = null;
-        this.headerInfo.cmStatus = null;
-        this.headerInfo.cmWhoResp = null;
-        this.headerInfo.cmsn = null;
-        this.headerInfo.cmRev = null;
+        this.headerInfo.rsknumber = null;
+        this.headerInfo.rskStatus = null;
+        this.headerInfo.rskWhoResp = null;
+        this.headerInfo.rsksn = null;
+        this.headerInfo.rskRev = null;
         this.headerInfo.revision = null;
         this.headerInfo.whoModified = null;
         this.headerInfo.dateModified = null;
-        this.headerInfo.cmSupplier = null;
+        this.headerInfo.rskSupplier = null;
         this.headerInfo.siteCode = null;
         this.headerInfo.businessUnit = null;
-        //this.headerInfo.hasTaskPlan = false; What is for cmTask?
+        //this.headerInfo.hasTaskPlan = false; What is for rskTask?
     }
 
     setOriginalCurrentSelectedRow(record: any) {

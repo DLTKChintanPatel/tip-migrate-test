@@ -11,6 +11,7 @@ import { RiskManagementRequestDTO } from "../../common/dataservice/dto/riskManag
 import { RskCreateOrUpdateRequestDTO } from "../../common/dataservice/dto/rskCreateOrUpdateRequestDTO.model";
 import { RskCustomDataGetRequestDTO } from "../../common/dataservice/dto/rskCustomDataGetRequestDTO.model";
 import { RskCustomDataSaveRequestDTO } from "../../common/dataservice/dto/rskCustomDataSaveRequestDTO.model";
+import { RskDeleteRequestDTO } from "../../common/dataservice/dto/rskDeleteRequestDTO.model";
 import { RskProcessStatusRequestDTO } from "../../common/dataservice/dto/rskProcessStatusRequestDTO.model";
 import { RskReverseRequestDTO } from "../../common/dataservice/dto/rskReverseRequestDTO.model";
 import { RskTaskPlanListRequestDTO } from "../../common/dataservice/dto/rskTaskPlanListRequestDTO.model";
@@ -115,6 +116,10 @@ export class RiskManagementService {
 
     getRskTaskPlanList ( request: RskTaskPlanListRequestDTO ) {
         return this.angularDataService.getRskTaskPlanList( request ).pipe(map(result => result.body));
+    }
+
+    deleteRsk( params: RskDeleteRequestDTO) {
+        return this.angularDataService.deleteRsk( params ).pipe(map(result => result.body));
     }
     
 }

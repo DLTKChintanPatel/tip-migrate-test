@@ -1838,6 +1838,7 @@ import { RskTypeToRptTypeRelListResponseDTO } from './dto/rskTypeToRptTypeRelLis
 import { ReassignRskRequestDTO } from './dto/reassignRskRequestDTO.model';
 import { RskTaskPlanListRequestDTO } from './dto/rskTaskPlanListRequestDTO.model';
 import { RskTaskPlanListResponseDTO } from './dto/rskTaskPlanListResponseDTO.model';
+import { RskDeleteRequestDTO } from './dto/rskDeleteRequestDTO.model';
 
 
 const HTTP = new WeakMap();
@@ -7782,6 +7783,18 @@ getExportLicenseAuditTrailData(params: ExportLicenseGetRequestDTO) {
         return this.doPut<RskTaskPlanListResponseDTO>('rsk/getRskTaskPlanList', params);
     }
 
+    deleteRsk(params: RskDeleteRequestDTO) {
+        return this.doPut<BaseDTO>('rsk/delete', params);
+    }
+
+    getRskTypesToCreate(params: BaseRequestDTO) {
+        return this.doPut<RskTypeResponseDTO>('rsk/getRskTypesToCreate', params);
+    }
+
+    processToNextRSKStatus(params: RskProcessStatusRequestDTO) {
+        return this.doPut<RskCreateOrUpdateResponseDTO>('rsk/processToNextStatus', params);
+    }
+
     getMRUList(mapname: string): string[] {
         if (!this.mruMapLoaded) {
             this.readMRUItems();
@@ -7794,14 +7807,6 @@ getExportLicenseAuditTrailData(params: ExportLicenseGetRequestDTO) {
             }
             return rmap;
         }
-    }
-
-    getRskTypesToCreate(params: BaseRequestDTO) {
-        return this.doPut<RskTypeResponseDTO>('rsk/getRskTypesToCreate', params);
-    }
-
-    processToNextRSKStatus(params: RskProcessStatusRequestDTO) {
-        return this.doPut<RskCreateOrUpdateResponseDTO>('rsk/processToNextStatus', params);
     }
 
     addMRUEntry(mapName: string, entry: string): void {
