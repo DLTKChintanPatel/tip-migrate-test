@@ -12,7 +12,6 @@ import DataSource from "devextreme/data/data_source";
 import { TipGridConfig } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 import { ViewMonthlyResultsService } from "../viewMonthlyResults.service";
 import { SupplierMonthlyResult } from "src/sm_client/app/common/dataservice/domain/supplierMonthlyResult.model";
-import { MessageDialogBoxAngularService } from "src/sm_client/app/components/messageDialogBoxAngular/messageDialogBoxAngular.service";
 
 @Component({
     selector: 'supplier-grid-view',
@@ -131,6 +130,7 @@ export class SupplierGridView extends ViewMonthlyResultsCommonController impleme
                 e.component.selectRowsByIndexes([this.viewMonthlyResultsService.supplierIndex]);
             } else if (this.viewMonthlyResultsService.supplierIndex || this.viewMonthlyResultsService.supplierIndex >= 0) {
                 e.component.selectRowsByIndexes([this.viewMonthlyResultsService.supplierIndex]);
+                GridHelper.scrollToSelectedListRowStandard(dataGrid, this.viewMonthlyResultsService.currentlySelectedSupplierRow);
             }
             this.mapSource.filter(filter ? filter : null);
             this.mapSource.sort(sortOptions ? sortOptions : null);
@@ -143,6 +143,7 @@ export class SupplierGridView extends ViewMonthlyResultsCommonController impleme
                         // self1.supplierGridViewService.multipleSuppliers =  self1.supplierGridViewService.sortedFilteredSupplierList.length > 0;
                     });
             }
+            
         };
 
         gridConfig['onRowClick'] = (e) =>{
@@ -150,7 +151,7 @@ export class SupplierGridView extends ViewMonthlyResultsCommonController impleme
                 this.viewMonthlyResultsService.supplierIndex = e.rowIndex;
                 this.selectPOLine(e.data);
                 if (gridDoubleClick(e)) {
-                    this.uiRouter.stateService.go('app.suppliermanagement.angularviewmonthlyresults.angularbysupplier');
+                    this.uiRouter.stateService.go('app.suppliermanagement.viewmonthlyresults.bysupplier');
                 }
             }
         };
@@ -162,7 +163,7 @@ export class SupplierGridView extends ViewMonthlyResultsCommonController impleme
     changeSelectedRow() {
         let dataGrid = this.dataGrid.getGridInstance();
         dataGrid.selectRows([this.viewMonthlyResultsService.currentlySelectedSupplierRow], false);
-        //GridHelper.scrollToSelectedListRowAndPage(dataGrid, this.viewMonthlyResultsService.supplierIndex, this.viewMonthlyResultsService.currentlySelectedSupplierRow);
+        GridHelper.scrollToSelectedListRowStandard(dataGrid, this.viewMonthlyResultsService.currentlySelectedSupplierRow);
     }
 
     // isEmpty(obj) {

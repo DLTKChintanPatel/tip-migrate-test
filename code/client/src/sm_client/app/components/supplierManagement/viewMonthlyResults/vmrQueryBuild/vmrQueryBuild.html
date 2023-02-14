@@ -1,169 +1,157 @@
+<!-- --ignore-html-conversion -->
 <div class="white-bk" id="vmrQuery" style="padding:20px 35px">
-        <div class="row" >
-            <div class="col-sm-12">&nbsp;</div>
-           <div class="row" id="vmrQueryFields">
-                    <div class="col-sm-6">
-                    </div>
-                    <div class="col-sm-6 pull-right">
-                        <button type="submit" class="btn btn-primary pull-right" ng-attr-title="{{vm.vari[0].OK }}" ng-click="vm.getQueryData()"><div class="fixed-length" style="width: 50px; padding:1px;">{{ vm.vari[0].OK }}</div></button>
-                        <button type="button" class="btn btn-default pull-right" ng-attr-title="{{vm.vari[0].CLEAR }}" ng-click="vm.clearFields()"><div class="fixed-length" style="width: 50px; padding:1px;">{{ vm.vari[0].CLEAR }}</div></button>                        
-                    </div>
-                    <div class="col-sm-12">&nbsp;</div>
-                    <div class="col-sm-12 col-md-6">
-                        <div class="col-sm-12 margin-btn-rows">
-                            <div class="col-sm-5">
-                                <label for="supplierSearch" >{{vm.vari[0].SUPPLIER}}</label>
-                            </div>
-                            <div class="col-sm-7">
-                                <input type="text" list="supplierMRUList" class="form-control input-sm" id="supplierSearch" size="30" ng-model="vm.vmrQueryBuildService.supplier" name="supplierSearch" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].SUPPLIER, 'Supplier', 'd594eb5ed1ee5804cd308226aab505baae2a6eba293f738eca80bc80d3a65e6f:0')">
-                                <datalist id="supplierMRUList">
-                                    <option ng-repeat="supplierMRUData in vm.supplierMRUValues" value="{{supplierMRUData}}"></option>
-                                </datalist>
-                                <span ng-click="vm.openVMRSupplierFindForm(false)" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"/></span>
-                            </div>
-                        </div>
-                        <div class="col-sm-12 margin-btn-rows">
-                            <div class="col-sm-5">
-                                <label for="supplierNameSeach" >{{vm.vari[0].SUPPLIER_NAME}}</label>
-                            </div>
-                            <div class="col-sm-7">
-                                <input type="text" class="form-control input-sm" id="supplierNameSeach" ng-model="vm.vmrQueryBuildService.resultsFilters.supplierName" name="supplierNameSeach" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].SUPPLIER_NAME, 'Supplier_Name', 'd594eb5ed1ee5804cd308226aab505baae2a6eba293f738eca80bc80d3a65e6f:1')">
-                            </div>
-                        </div>
-                        <div class="col-sm-12 margin-btn-rows">
-                            <div class="col-sm-5">
-                                <label for="vendorType" >{{vm.vari[0].SUPPLIER_TYPE}}</label>
-                            </div>
-                            <div class="col-sm-7">
-                                <select type="text" class="form-control input-sm" id="vendorType" 
-                                    ng-options="item as item.vendorType for item in vm.supplierTypeList  track by item.vendorType" 
-                                    ng-model="vm.vmrQueryBuildService.supplierType" 
-                                    ng-focus="vm.helpModalListener(vm.vari[0].SUPPLIER_TYPE, 'Supplier_Type', 'd594eb5ed1ee5804cd308226aab505baae2a6eba293f738eca80bc80d3a65e6f:2')">
-                                </select>
-                            </div>    
-                        </div>
-                        <div class="col-sm-12 margin-btn-rows">
-                            <div class="col-sm-5">
-                                <label for="srCategory" >{{vm.vari[0].SR_CATEGORY}}</label>
-                            </div>
-                            <div class="col-sm-7">
-                                <select type="text" class="form-control input-sm" id="srCategory" 
-                                    ng-options="item as item.srCategory for item in vm.supplierCategoryList track by item.srCategory" 
-                                    ng-model="vm.vmrQueryBuildService.supplierCategory" 
-                                    ng-focus="vm.helpModalListener(vm.vari[0].SR_CATEGORY, 'SR_Category', 'd594eb5ed1ee5804cd308226aab505baae2a6eba293f738eca80bc80d3a65e6f:3')">
-                                </select>
-                            </div>  
-                        </div>
-                        <div class="col-sm-12 margin-btn-rows">
-                            <div class="col-sm-5">
-                                <label for="city" >{{vm.vari[0].CITY}}</label>
-                            </div>
-                            <div class="col-sm-7">
-                                <input type="text" class="form-control input-sm" id="city" ng-model="vm.vmrQueryBuildService.resultsFilters.city" name="city" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].CITY, 'City', 'd594eb5ed1ee5804cd308226aab505baae2a6eba293f738eca80bc80d3a65e6f:4')">
-                            </div> 
-                        </div>
-                        <div class="col-sm-12 margin-btn-rows">
-                            <div class="col-sm-5">
-                                <label for="state" >{{vm.vari[0].STATE}}</label>
-                            </div>
-                            <div class="col-sm-7">
-                                <input type="text" class="form-control input-sm" id="state" ng-model="vm.vmrQueryBuildService.resultsFilters.state" name="state" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].STATE, 'State', 'd594eb5ed1ee5804cd308226aab505baae2a6eba293f738eca80bc80d3a65e6f:5')">
-                            </div>  
-                        </div>
-                    </div> 
-                    <div class="col-sm-12 col-md-6">
-                        <div class="col-sm-12 margin-btn-rows">
-                            <div class="col-sm-5">
-                                <label for="printGroup" >{{vm.vari[0].PRINT_GROUP}}</label>
-                            </div>
-                            <div class="col-sm-7">
-                                <input type="text" class="form-control input-sm" id="printGroup" ng-model="vm.vmrQueryBuildService.resultsFilters.printGroup" name="printGroup" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].PRINT_GROUP, 'Print_Group', 'd594eb5ed1ee5804cd308226aab505baae2a6eba293f738eca80bc80d3a65e6f:6')">
-                            </div>  
-                        </div>
-                        <div class="col-sm-12 margin-btn-rows">
-                            <div class="col-sm-5">
-                                <label for="ratingMonth" >{{vm.vari[0].RATE_MONTH}}</label>
-                            </div>
-                            <div class="col-sm-7">
-                                <input type="text" validate-number maxlength="10" class="form-control input-sm" id="ratingMonth" ng-model="vm.vmrQueryBuildService.resultsFilters.ratingMonth" ng-focus="vm.helpModalListener(vm.vari[0].RATE_MONTH, 'Month', 'd594eb5ed1ee5804cd308226aab505baae2a6eba293f738eca80bc80d3a65e6f:7')">
-                            </div>
-                        </div>
-                        <div class="col-sm-12 margin-btn-rows">
-                            <div class="col-sm-5">
-                                <label for="ratingYear" >{{vm.vari[0].RATE_YEAR}}</label>
-                            </div>
-                            <div class="col-sm-7">
-                                <input type="text" validate-number maxlength="10" class="form-control input-sm" id="ratingYear" ng-model="vm.vmrQueryBuildService.resultsFilters.ratingYear" ng-focus="vm.helpModalListener(vm.vari[0].RATE_YEAR, 'Year', 'd594eb5ed1ee5804cd308226aab505baae2a6eba293f738eca80bc80d3a65e6f:8')">
-                            </div>
-                        </div>
-                        <div class="col-sm-12 margin-btn-rows">
-                            <div class="col-sm-5">
-                                <label for="riActivity">{{vm.vari[0].RI_ACTIVITY}}</label>
-                            </div>
-                            <div class="col-sm-7">
-                                <select type="text" class="form-control input-sm" id="riActivity" ng-model="vm.vmrQueryBuildService.resultsFilters.riActivity" ng-focus="vm.helpModalListener(vm.vari[0].RI_ACTIVITY, 'RI_Activity', 'd594eb5ed1ee5804cd308226aab505baae2a6eba293f738eca80bc80d3a65e6f:9')">
-                                        <option value='R'>{{vm.vari[0].RECEIVER_ACTIVITY}}</option>
-                                        <option value='N'>{{vm.vari[0].NO_ACTIVITY}}</option>
-                                        <option value='Q'>{{vm.vari[0].QUALITY_ACTIVITY}}</option>
-                                    </select>
-                            </div> 
-                        </div>
-                        <div class="col-sm-12 margin-btn-rows">
-                            <div class="col-sm-5">
-                                <label for="parentSupplierId" >{{vm.vari[0].SM_PARENT_SUPPLIER_ID}}</label>
-                            </div>
-                            <div class="col-sm-7">
-                                <input type="text" class="form-control input-sm" id="parentSupplierId" size="30" ng-model="vm.vmrQueryBuildService.parentSupplierId" name="parentSupplierId" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].SM_PARENT_SUPPLIER_ID, 'Parent_Supplier_ID', 'd594eb5ed1ee5804cd308226aab505baae2a6eba293f738eca80bc80d3a65e6f:10')" >
-                                <span ng-click="vm.openVMRSupplierFindForm(true)" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"/></span>
-                            </div>
-                        </div>
-                        <div class="col-sm-12 margin-btn-rows">
-                            <div class="col-sm-5">
-                                <label for="surveyApprovalClass" >{{vm.vari[0].SURVEY_APPROVAL_CLASS}}</label>
-                            </div>
-                            <div class="col-sm-7">
-                                <input type="text" class="form-control input-sm" id="surveyApprovalClass" size="30" ng-model="vm.vmrQueryBuildService.surveyApprovalClass" name="surveyApprovalClass" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].SURVEY_APPROVAL_CLASS, 'Survey_Approval_Class', 'd594eb5ed1ee5804cd308226aab505baae2a6eba293f738eca80bc80d3a65e6f:11')">
-                                <span ng-click="vm.openSurveyApprovalFind()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"/></span>
-                            </div>  
-                        </div>
-                    </div>
-                </div>
-
-                <div class="col-sm-4">
-                    <div class="col-sm-12">
-                        <label for="sorting">{{vm.vari[0].ORDER_BY}}</label>
-                    </div>
-                    <div class="col-sm-12">
-                        <label class="radio-inline" >
-                            <input type="radio" name="sorting" ng-model="vm.vmrQueryBuildService.resultsFilters.orderBy" id="bySupplier" value="S" checked="checked" ng-focus="vm.helpModalListener(vm.vari[0].SUPPLIER, 'Order_By_GB', 'd594eb5ed1ee5804cd308226aab505baae2a6eba293f738eca80bc80d3a65e6f:12')"> 
-                            {{vm.vari[0].SUPPLIER}}
-                        </label>
-                    </div>
-                    <div class="col-sm-12">
-                        <label class="radio-inline" >
-                            <input type="radio" name="sorting" ng-model="vm.vmrQueryBuildService.resultsFilters.orderBy" id="bySupplierName" value="N" ng-focus="vm.helpModalListener(vm.vari[0].SUPPLIER_NAME, 'Order_By_GB', 'd594eb5ed1ee5804cd308226aab505baae2a6eba293f738eca80bc80d3a65e6f:13')"> 
-                            {{vm.vari[0].SUPPLIER_NAME}}
-                        </label>
-                    </div>
-                </div>
-        </div>
-</div>
-
-<!-- warning mess -->
-<div class="modal" id="vmrWarningMess" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
-    <div class="modal-dialog" role="document" style="margin-top: 160px;">
-        <div class="modal-content">
-            <div class="modal-body" style="white-space:pre-line;">
-                {{vm.warningMessage}}
+    <div class="row" >
+        <div class="col-sm-12">&nbsp;</div>
+        <div class="row" id="vmrQueryFields">
+            <div class="col-sm-6">
             </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK }}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK }}</div></button>
+            <div class="col-sm-6 pull-right">
+                <button type="submit" class="btn btn-primary pull-right" attr.title="{{vari[0].OK }}" (click)="getQueryData()"><div class="fixed-length" style="width: 50px; padding:1px;">{{ vari[0].OK }}</div></button>
+                <button type="button" class="btn btn-default pull-right" attr.title="{{vari[0].CLEAR }}" (click)="clearFields()"><div class="fixed-length" style="width: 50px; padding:1px;">{{ vari[0].CLEAR }}</div></button>                        
+            </div>
+            <div class="col-sm-12">&nbsp;</div>
+            <div class="col-sm-12 col-md-6">
+                <div class="col-sm-12 margin-btn-rows">
+                    <div class="col-sm-5">
+                        <label for="supplierSearch" >{{vari[0].SUPPLIER}}</label>
+                    </div>
+                    <div class="col-sm-7">
+                        <input type="text" list="supplierMRUList" class="form-control input-sm" id="supplierSearch" size="30" [(ngModel)]="viewMonthlyResultsService.supplier" name="supplierSearch" autocomplete="off" (focus)="helpModalListener(vari[0].SUPPLIER, 'Supplier', 'd594eb5ed1ee5804cd308226aab505baae2a6eba293f738eca80bc80d3a65e6f:0')">
+                        <datalist id="supplierMRUList">
+                            <option *ngFor="let supplierMRUData of supplierMRUValues" value="{{supplierMRUData}}"></option>
+                        </datalist>
+                        <span (click)="openSupplierFindForm(false)" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                    </div>
+                </div>
+                <div class="col-sm-12 margin-btn-rows">
+                    <div class="col-sm-5">
+                        <label for="supplierNameSeach" >{{vari[0].SUPPLIER_NAME}}</label>
+                    </div>
+                    <div class="col-sm-7">
+                        <input type="text" class="form-control input-sm" id="supplierNameSeach" [(ngModel)]="viewMonthlyResultsService.resultsFilters.supplierName" name="supplierNameSeach" autocomplete="off" (focus)="helpModalListener(vari[0].SUPPLIER_NAME, 'Supplier_Name', 'd594eb5ed1ee5804cd308226aab505baae2a6eba293f738eca80bc80d3a65e6f:1')">
+                    </div>
+                </div>
+                <div class="col-sm-12 margin-btn-rows">
+                    <div class="col-sm-5">
+                        <label for="vendorType" >{{vari[0].SUPPLIER_TYPE}}</label>
+                    </div>
+                    <!-- ng-options="item as item.vendorType for item in supplierTypeList  track by item.vendorType"  -->
+                    <div class="col-sm-7">
+                        <select type="text" class="form-control input-sm" id="vendorType" 
+                            [(ngModel)]="viewMonthlyResultsService.supplierType" 
+                            (focus)="helpModalListener(vari[0].SUPPLIER_TYPE, 'Supplier_Type', 'd594eb5ed1ee5804cd308226aab505baae2a6eba293f738eca80bc80d3a65e6f:2')">
+                            <option *ngFor="let item of supplierTypeList;" [ngValue]="item">{{item.vendorType}}</option>
+                        </select>
+                    </div>    
+                </div>
+                <div class="col-sm-12 margin-btn-rows">
+                    <div class="col-sm-5">
+                        <label for="srCategory" >{{vari[0].SR_CATEGORY}}</label>
+                    </div>
+                    <!-- ng-options="item as item.srCategory for item in vm.supplierCategoryList track by item.srCategory"  -->
+                    <div class="col-sm-7">
+                        <select type="text" class="form-control input-sm" id="srCategory" 
+                            [(ngModel)]="viewMonthlyResultsService.supplierCategory" 
+                            (focus)="helpModalListener(vari[0].SR_CATEGORY, 'SR_Category', 'd594eb5ed1ee5804cd308226aab505baae2a6eba293f738eca80bc80d3a65e6f:3')">
+                                    <option *ngFor="let item of supplierCategoryList;" [ngValue]="item">{{item.srCategory}}</option>
+                        </select>
+                    </div>  
+                </div>
+                <div class="col-sm-12 margin-btn-rows">
+                    <div class="col-sm-5">
+                        <label for="city" >{{vari[0].CITY}}</label>
+                    </div>
+                    <div class="col-sm-7">
+                        <input type="text" class="form-control input-sm" id="city" [(ngModel)]="viewMonthlyResultsService.resultsFilters.city" name="city" autocomplete="off" (focus)="helpModalListener(vari[0].CITY, 'City', 'd594eb5ed1ee5804cd308226aab505baae2a6eba293f738eca80bc80d3a65e6f:4')">
+                    </div> 
+                </div>
+                <div class="col-sm-12 margin-btn-rows">
+                    <div class="col-sm-5">
+                        <label for="state" >{{vari[0].STATE}}</label>
+                    </div>
+                    <div class="col-sm-7">
+                        <input type="text" class="form-control input-sm" id="state" [(ngModel)]="viewMonthlyResultsService.resultsFilters.state" name="state" autocomplete="off" (focus)="helpModalListener(vari[0].STATE, 'State', 'd594eb5ed1ee5804cd308226aab505baae2a6eba293f738eca80bc80d3a65e6f:5')">
+                    </div>  
+                </div>
+            </div> 
+            <div class="col-sm-12 col-md-6">
+                <div class="col-sm-12 margin-btn-rows">
+                    <div class="col-sm-5">
+                        <label for="printGroup" >{{vari[0].PRINT_GROUP}}</label>
+                    </div>
+                    <div class="col-sm-7">
+                        <input type="text" class="form-control input-sm" id="printGroup" [(ngModel)]="viewMonthlyResultsService.resultsFilters.printGroup" name="printGroup" autocomplete="off" (focus)="helpModalListener(vari[0].PRINT_GROUP, 'Print_Group', 'd594eb5ed1ee5804cd308226aab505baae2a6eba293f738eca80bc80d3a65e6f:6')">
+                    </div>  
+                </div>
+                <div class="col-sm-12 margin-btn-rows">
+                    <div class="col-sm-5">
+                        <label for="ratingMonth" >{{vari[0].RATE_MONTH}}</label>
+                    </div>
+                    <div class="col-sm-7">
+                        <input type="text" validateNumber maxlength="10" class="form-control input-sm" id="ratingMonth" [(ngModel)]="viewMonthlyResultsService.resultsFilters.ratingMonth" (focus)="helpModalListener(vari[0].RATE_MONTH, 'Month', 'd594eb5ed1ee5804cd308226aab505baae2a6eba293f738eca80bc80d3a65e6f:7')">
+                    </div>
+                </div>
+                <div class="col-sm-12 margin-btn-rows">
+                    <div class="col-sm-5">
+                        <label for="ratingYear" >{{vari[0].RATE_YEAR}}</label>
+                    </div>
+                    <div class="col-sm-7">
+                        <input type="text" validateNumber maxlength="10" class="form-control input-sm" id="ratingYear" [(ngModel)]="viewMonthlyResultsService.resultsFilters.ratingYear" (focus)="helpModalListener(vari[0].RATE_YEAR, 'Year', 'd594eb5ed1ee5804cd308226aab505baae2a6eba293f738eca80bc80d3a65e6f:8')">
+                    </div>
+                </div>
+                <div class="col-sm-12 margin-btn-rows">
+                    <div class="col-sm-5">
+                        <label for="riActivity">{{vari[0].RI_ACTIVITY}}</label>
+                    </div>
+                    <div class="col-sm-7">
+                        <select type="text" class="form-control input-sm" id="riActivity" [(ngModel)]="viewMonthlyResultsService.resultsFilters.riActivity" (focus)="helpModalListener(vari[0].RI_ACTIVITY, 'RI_Activity', 'd594eb5ed1ee5804cd308226aab505baae2a6eba293f738eca80bc80d3a65e6f:9')">
+                            <option value='R'>{{vari[0].RECEIVER_ACTIVITY}}</option>
+                            <option value='N'>{{vari[0].NO_ACTIVITY}}</option>
+                            <option value='Q'>{{vari[0].QUALITY_ACTIVITY}}</option>
+                        </select>
+                    </div> 
+                </div>
+                <div class="col-sm-12 margin-btn-rows">
+                    <div class="col-sm-5">
+                        <label for="parentSupplierId" >{{vari[0].SM_PARENT_SUPPLIER_ID}}</label>
+                    </div>
+                    <div class="col-sm-7">
+                        <input type="text" class="form-control input-sm" id="parentSupplierId" size="30" [(ngModel)]="viewMonthlyResultsService.parentSupplierId" name="parentSupplierId" autocomplete="off" (focus)="helpModalListener(vari[0].SM_PARENT_SUPPLIER_ID, 'Parent_Supplier_ID', 'd594eb5ed1ee5804cd308226aab505baae2a6eba293f738eca80bc80d3a65e6f:10')" >
+                        <span (click)="openSupplierFindForm(true)" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                    </div>
+                </div>
+                <div class="col-sm-12 margin-btn-rows">
+                    <div class="col-sm-5">
+                        <label for="surveyApprovalClass" >{{vari[0].SURVEY_APPROVAL_CLASS}}</label>
+                    </div>
+                    <div class="col-sm-7">
+                        <input type="text" class="form-control input-sm" id="surveyApprovalClass" size="30" [(ngModel)]="viewMonthlyResultsService.surveyApprovalClass" name="surveyApprovalClass" autocomplete="off" (focus)="helpModalListener(vari[0].SURVEY_APPROVAL_CLASS, 'Survey_Approval_Class', 'd594eb5ed1ee5804cd308226aab505baae2a6eba293f738eca80bc80d3a65e6f:11')">
+                        <span (click)="openSurveyApprovalFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                    </div>  
+                </div>
+            </div>
+        </div>
+        <div class="col-sm-4">
+            <div class="col-sm-12">
+                <label for="sorting">{{vari[0].ORDER_BY}}</label>
+            </div>
+            <div class="col-sm-12">
+                <label class="radio-inline" >
+                    <input type="radio" name="sorting" [(ngModel)]="viewMonthlyResultsService.resultsFilters.orderBy" id="bySupplier" value="S" checked="checked" (focus)="helpModalListener(vari[0].SUPPLIER, 'Order_By_GB', 'd594eb5ed1ee5804cd308226aab505baae2a6eba293f738eca80bc80d3a65e6f:12')"> 
+                    {{vari[0].SUPPLIER}}
+                </label>
+            </div>
+            <div class="col-sm-12">
+                <label class="radio-inline" >
+                    <input type="radio" name="sorting" [(ngModel)]="viewMonthlyResultsService.resultsFilters.orderBy" id="bySupplierName" value="N" (focus)="helpModalListener(vari[0].SUPPLIER_NAME, 'Order_By_GB', 'd594eb5ed1ee5804cd308226aab505baae2a6eba293f738eca80bc80d3a65e6f:13')"> 
+                    {{vari[0].SUPPLIER_NAME}}
+                </label>
             </div>
         </div>
     </div>
 </div>
 
-<!-- Supplier Find Form -->
-<tipsupplierfindform lang='vm.vari[0]' pagescope='vm'></tipsupplierfindform>
+<tip-supplier-find-form [lang]="vari[0]" *ngIf="supplierFindForm.componentLoaded" (onOkClicked)="supplierFindFormGridClickOK($event)"></tip-supplier-find-form>
+<tip-survey-approval-find-form [lang]="vari[0]" *ngIf="surveyApprovalFindForm.componentLoaded" (onOkClicked)="surveyApprovalFindFormGridClickOK($event)"></tip-survey-approval-find-form>
 
-<tipsurveyapprovalfindform lang='vm.vari[0]' pagescope='vm'></tipsurveyapprovalfindform>
+

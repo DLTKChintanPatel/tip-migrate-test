@@ -1,37 +1,47 @@
+<!-- --ignore-html-conversion -->
 <div class="white-bk">
     <div class="row margin-btn-rows">
         <div class="col-sm-9 col-xs-12">
             <div class="row">
                 <div class="col-sm-1 col-xs-2">
-                    <label for="month" >{{vm.vari[0].MONTH}}</label>
+                    <label for="month" >{{vari[0].MONTH}}</label>
                 </div>
                 <div class="col-sm-2 col-xs-2">
-                    <input type="text" validate-number readonly min='1' max="12" class="form-control input-sm" id="month" ng-model="vm.displayMonth" ng-focus="vm.helpModalListener(vm.vari[0].MONTH, 'Month', 'd59ca5dbc9dbd00976b03e5f9526d818ad61e33a715e463c6c9fd71c9d022280:0')">
+                    <input type="text" validateNumber readonly min='1' max="12" class="form-control input-sm" id="month" [(ngModel)]="displayMonth" (focus)="helpModalListener(vari[0].MONTH, 'Month', 'd59ca5dbc9dbd00976b03e5f9526d818ad61e33a715e463c6c9fd71c9d022280:0')">
                 </div>
                 <div class="col-sm-1 col-xs-2">
-                    <label for="year" >{{vm.vari[0].YEAR}}</label>
+                    <label for="year" >{{vari[0].YEAR}}</label>
                 </div>
                 <div class="col-sm-2 col-xs-2">
-                    <input type="text" validate-number readonly min='1' max="3000" class="form-control input-sm" id="year" ng-model="vm.displayYear" ng-focus="vm.helpModalListener(vm.vari[0].YEAR, 'Year', 'd59ca5dbc9dbd00976b03e5f9526d818ad61e33a715e463c6c9fd71c9d022280:1')">
+                    <input type="text" validateNumber readonly min='1' max="3000" class="form-control input-sm" id="year" [(ngModel)]="displayYear" (focus)="helpModalListener(vari[0].YEAR, 'Year', 'd59ca5dbc9dbd00976b03e5f9526d818ad61e33a715e463c6c9fd71c9d022280:1')">
                 </div>
             </div>
         </div>
     </div> 
     <div class="row margin-btn-rows">
         <div class="col-sm-12">
-            <tipgrid 
-                gridcontainer="vm.gridContainer" 
-                gridconfig="vm.gridConfig" 
-                results="vm.bySupplierService.monthlyResultBySupplier"
-                gridcanedit= "vm.gridcanedit"
-                stategenericname= "vm.viewMonthBySupGenericName"
-                selectedgridlayoutconfig= "vm.selectedGridLayoutConfig[vm.gridContainer]" 
-                lang= "vm.vari[0]"
-                securitygroups= "vm.securityGroups"
-                savestate= "vm.saveGridConfigOkClick"
-                deletestate= "vm.onGridConfigDeleteClick"
+            <!-- <tipgrid 
+                gridcontainer="gridContainer" 
+                gridconfig="gridConfig" 
+                results="bySupplierService.monthlyResultBySupplier"
+                gridcanedit= "gridcanedit"
+                stategenericname= "viewMonthBySupGenericName"
+                selectedgridlayoutconfig= "selectedGridLayoutConfig[gridContainer]" 
+                lang= "vari[0]"
+                securitygroups= "securityGroups"
+                savestate= "saveGridConfigOkClick"
+                deletestate= "onGridConfigDeleteClick"
                 pagescope= "vm">
-            </tipgrid>
+            </tipgrid> -->
+
+            <tip-grid-angular 
+                [gridContainer]="gridContainer"
+                [stateGenericName]= "viewMonthBySupGenericName"
+                [gridConfig]="gridConfig"
+                [results]="viewMonthlyResultsService.monthlyResultBySupplier"
+                [lang]="vari[0]"
+                [gridHelper]="gridHelper">
+             </tip-grid-angular>
         </div>
     </div>
 </div>

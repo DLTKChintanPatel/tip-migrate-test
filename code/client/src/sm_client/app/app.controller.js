@@ -3709,7 +3709,7 @@ class AppController extends ComponentController {
                                     {
                                         "isVisible":  this.userCanViewPage('SRfrmViewMonthly3'),
                                         "name":       lang.VIEW_MONTHLY_RESULTS,
-                                        "url":        "app.suppliermanagement.angularviewmonthlyresults.angularvmrquerybuild",
+                                        "url":        "app.suppliermanagement.viewmonthlyresults.vmrquerybuild",
                                         "parentName": "app.suppliermanagement.angularviewmonthlyresults",
                                         "accessType": this.userData && this.userData.menuAccessMap.SRfrmViewMonthly3 ? this.userData.menuAccessMap.SRfrmViewMonthly3.accessType : "N"
                                     }
@@ -3717,7 +3717,7 @@ class AppController extends ComponentController {
                                     // {
                                     //     "isVisible":  this.userCanViewPage('SRfrmViewMonthly3'),
                                     //     "name":       lang.VIEW_MONTHLY_RESULTS,
-                                    //     "url":        "app.suppliermanagement.angularviewmonthlyresults.angularvmrquerybuild",
+                                    //     "url":        "app.suppliermanagement.viewmonthlyresults.vmrquerybuild",
                                     //     "parentName": "app.suppliermanagement.angularviewmonthlyresults",
                                     //     "accessType": this.userData && this.userData.menuAccessMap.SRfrmViewMonthly3 ? this.userData.menuAccessMap.SRfrmViewMonthly3.accessType : "N"
                                     // }

@@ -27,27 +27,27 @@ export class ViewMonthlyResultsDomain extends EventQueueService<ViewMonthlyResul
         return [
             {
                 name:   "vmrQueryBuild",
-                url:    "app.suppliermanagement.angularviewmonthlyresults.angularvmrquerybuild",
+                url:    "app.suppliermanagement.viewmonthlyresults.vmrquerybuild",
                 title:  "QUERY"
             },
             {
                 name:   "supplierGridView",
-                url:    "app.suppliermanagement.angularviewmonthlyresults.angularsuppliergridview",
+                url:    "app.suppliermanagement.viewmonthlyresults.suppliergridview",
                 title:  "SUPPLIER_LIST"
             },
             {
                 name:   "bySupplier",
-                url:    "app.suppliermanagement.angularviewmonthlyresults.angularbysupplier",
+                url:    "app.suppliermanagement.viewmonthlyresults.bysupplier",
                 title:  "BY_SUPPLIER"
             },
             {
                 name:   "byPartNumber",
-                url:    "app.suppliermanagement.angularviewmonthlyresults.angularbypartnumber",
+                url:    "app.suppliermanagement.viewmonthlyresults.bypartnumber",
                 title:  "BY_PART_NUMBER"
             },
             {
                 name:   "byCommodityCode",
-                url:    "app.suppliermanagement.angularviewmonthlyresults.angularbycommoditycode",
+                url:    "app.suppliermanagement.viewmonthlyresults.bycommoditycode",
                 title:  "BY_COMMODITY_CODE"
             }
          ];

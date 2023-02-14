@@ -1,7 +1,7 @@
 import {NgModule} from "@angular/core";
 import {SupplierCommAdminModule} from "./supplierCommAdmin/supplierCommAdmin.module";
 import { LetterDistributionModule } from "./letterDistribution/letterDistribution.module";
-import { ViewMonthlyResultsModule } from "./angular/viewMonthlyResults/viewMonthlyResults.module";
+import { ViewMonthlyResultsModule } from "./viewMonthlyResults/viewMonthlyResults.module";
 
 @NgModule({
     imports: [

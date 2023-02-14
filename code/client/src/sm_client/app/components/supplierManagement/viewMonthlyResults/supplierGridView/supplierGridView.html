@@ -1,7 +1,8 @@
+<!-- --ignore-html-conversion -->
 <div class="white-bk">
     <div class="row">
         <div class="col-sm-12">
-            <tipgrid 
+            <!-- <tipgrid 
                 gridcontainer="vm.gridContainer" 
                 gridconfig="vm.gridConfig" 
                 results="vm.supplierGridViewService.monthlyResultList"
@@ -13,7 +14,15 @@
                 savestate= "vm.saveGridConfigOkClick"
                 deletestate= "vm.onGridConfigDeleteClick"
                 pagescope= "vm">
-            </tipgrid>
+            </tipgrid> -->
+            <tip-grid-angular 
+                [gridContainer]="gridContainer"
+                [stateGenericName]="supplierViewMonthListGenericName"
+                [gridConfig]="gridConfig"
+                [results]="viewMonthlyResultsService.monthlyResultList"
+                [lang]="vari[0]"
+                [gridHelper]="gridHelper">
+            </tip-grid-angular>
         </div>
     </div>
 </div>
