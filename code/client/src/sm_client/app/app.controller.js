@@ -4960,6 +4960,13 @@ class AppController extends ComponentController {
                                         "parentName": "app.accesscontrol.menuitemaccess",
                                         "accessType": this.userData && this.userData.menuAccessMap.ACfrmAcAccessSetup318 ? this.userData.menuAccessMap.ACfrmAcAccessSetup318.accessType : "N"
                                     },
+                                    {
+                                        "isVisible":  this.userCanViewPage('ACfrmAcAccessSetup318'),
+                                        "name":       "Menu Item Access Angular",
+                                        "url":        "app.accesscontrol.menuitemaccessangular.securitygrouplist",
+                                        "parentName": "app.accesscontrol.menuitemaccessangular",
+                                        "accessType": this.userData && this.userData.menuAccessMap.ACfrmAcAccessSetup318 ? this.userData.menuAccessMap.ACfrmAcAccessSetup318.accessType : "N"
+                                    },
                                     // {
                                     //     "isVisible": this.userCanViewPage('TMfrmTMPersonnelMaster571'),
                                     //     "name": lang.PERSONNEL_MASTER,
