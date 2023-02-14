@@ -1821,6 +1821,9 @@ import { GetRiTransactListRequestDTO } from './dto/getRiTransactListRequestDTO.m
 import { GetRiTransactListResponseDTO } from './dto/getRiTransactListResponseDTO.model';
 import { CaClsLetterRequestDTO } from './dto/caClsLetterRequestDTO.model';
 import { CaClsLetterResponseDTO } from './dto/caClsLetterResponseDTO.model';
+import { CriteriaBaseRequestDTO } from './dto/criteriaBaseRequestDTO.model';
+import { RiCommonCritUsageListResponseDTO } from './dto/riCommonCritUsageListResponseDTO.model';
+import { SaveDeleteRiCommonCritRequestDTO } from './dto/saveDeleteRiCommonCritRequestDTO.model';
 
 
 const HTTP = new WeakMap();
@@ -7725,6 +7728,18 @@ getExportLicenseAuditTrailData(params: ExportLicenseGetRequestDTO) {
 
     getRiTransactList(params: GetRiTransactListRequestDTO) {
         return this.doPut<GetRiTransactListResponseDTO>('ri/getRiTransactList', params);
+    }
+
+    getRiCommonCriteriaUsageList(params: CriteriaBaseRequestDTO) {
+        return this.doPut<RiCommonCritUsageListResponseDTO>("ri/getRiCommonCriteriaUsageList", params);
+    }
+
+    getRiCommCritHistory(params: CriteriaBaseRequestDTO) {
+        return this.doPut<RiCommonCritListResponseDTO>("ri/getRiCommCritHistory", params);
+    }
+
+    saveUpdateDeleteRiCommonCriteriaRecord(params: SaveDeleteRiCommonCritRequestDTO) {
+        return this.doPut<SaveDeleteRiCommonCritRequestDTO>("ri/saveDeleteRiCommonCriteria", params);
     }
 
 }

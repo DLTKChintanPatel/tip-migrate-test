@@ -1,4 +1,4 @@
-// LINT_TAG C88F2B5D5875E67984E1302952047010175F5C1A43C90ED4D1DC5822AF1E6221
+// LINT_TAG F299C87C2E2CC5733E48FC938AE14D1D9C62322D9368351CDBF05D5D14C57F4A
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
 
@@ -61,7 +61,7 @@ import './receivingInspection/riReports/riWarning/riWarning.state';
 // import './auditAdministration/auditTypeToCommonCrit/amAuditTypeToCommonRelation';
 import './auditAdministration/commodityToCommonCrit/amCommodityToCommonRelation';
 import './riAdministration/riFai/riFai.js';
-import './riAdministration/riCommonCriteria/riCommonCriteria';
+import './riAdministration/riCommonCriteria/riCommonCriteria.state';
 
 import './riMaintenance/riMaintenance';
 // import './codeMaintenance/approvalGroup1/approvalGroup';

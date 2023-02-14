@@ -1146,6 +1146,13 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
     CH_APPROVALS_GRID_CONTAINER = 'chApprovalsGridContainer',
     CH_APPROVALS_GRID_GENERIC_NAME = 'chApprovalsGridGenericName',
 
+  // RI -> Common Criteria
+    RI_COMMON_COMMODITY_REL_LIST_GRID_CONTAINER = "riCommonCommodityRelListGridContainer",
+    RI_COMMON_COMMODITY_REL_LIST_GENERIC_NAME = "riCommonCommodityRelListGenericName",
+    RI_COMMON_PART_GROUP_REL_LIST_GRID_CONTAINER = "riCommonPartGroupRelListGridContainer",
+    RI_COMMON_PART_GROUP_REL_LIST_GENERIC_NAME = "riCommonPartGroupRelListGenericName",
+    RI_COMMON_CLAUSE_REL_LIST_GRID_CONTAINER = "riCommonClauseRelListGridContainer",
+    RI_COMMON_CLAUSE_REL_LIST_GENERIC_NAME = "riCommonClauseRelListGenericName",
 }
 
 export enum FIND_FORM_USE_CASES {
