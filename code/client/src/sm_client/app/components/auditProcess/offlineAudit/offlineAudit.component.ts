@@ -14,7 +14,7 @@ import { NotificationService } from 'src/sm_client/app/common/notification/notif
 import { AuditProcessDomain } from "../auditProcess.domain";
 import { showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 
-var indexedDB;      //TODO:
+var indexedDB;
 
 @Component({
     selector: 'offline-audit',
@@ -22,7 +22,7 @@ var indexedDB;      //TODO:
 })
 export class OfflineAuditComponent extends AuditProcessCommonController implements OnInit, OnDestroy {
     isRecordViewOnly: boolean;
-    amsn: number;      //TODO:  verify
+    amsn: number;
 
     constructor(private offlineAuditService: OfflineAuditService, 
             public auditProcessService: AuditProcessService, 
@@ -115,7 +115,7 @@ export class OfflineAuditComponent extends AuditProcessCommonController implemen
                     _this.offlineAuditService.saveAuditRecord(params).subscribe(data =>{
                         if (data.message) {
                             _this.warningMessage = data.message;
-                            showModal('#warningMess');      // TODO: couldn't find #warningMess
+                            showModal('#warningMess');
                         }
                         //clear db
                         _this.tipSharedService.uiRouter.stateService.go('app.auditprocess.auditlist')
@@ -165,7 +165,7 @@ export class OfflineAuditComponent extends AuditProcessCommonController implemen
                         .subscribe(data => {
                             if (data.message) {
                                 this.warningMessage = data.message;
-                                showModal('#warningMess');      // TODO: couldn't find #warningMess
+                                showModal('#warningMess');
                             }
                         });
                 }
@@ -253,7 +253,6 @@ export class OfflineAuditComponent extends AuditProcessCommonController implemen
                                 appendedMemo = timestamp + "\n" + getCriteria.result.criteriaDetailsResponseListDTO[q].memo.resultText + "\n---\n" + appendedMemo;
 
                                 data = getCriteria.result;
-                                // data.criteriaDetailsResponseListDTO[q].memo.resultText = appendedMemo;   // TODO: commented this line out, not used 
 
                                 let tx2 = db.transaction(amsn, "readwrite");
                                 let store2 = tx2.objectStore(amsn);
@@ -293,7 +292,7 @@ export class OfflineAuditComponent extends AuditProcessCommonController implemen
                     case "app.auditprocess.offlineAudit":
                         break;
                     default:
-                        this.unlockAudit(false);    // TODO: sent false from here. verify
+                        this.unlockAudit(false);
                         break;
                 }
                 doLogout = false;

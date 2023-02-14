@@ -373,7 +373,6 @@ export class AuditProcessCommonController extends BaseComponentController {
             elementToView.attachmentSaveEvent = this.dataModified.bind(this);
         }
 
-        // ASIF added this line
         return elementToView;
     }
     
