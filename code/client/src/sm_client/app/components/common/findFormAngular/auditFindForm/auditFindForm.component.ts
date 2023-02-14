@@ -21,6 +21,7 @@ import { SupplierFindFormComponent } from '../supplierFindForm/supplierFindForm.
 import { PartNumberFindFormComponent } from '../partNumberFindForm/partNumberFindForm.component';
 import { CommodityFindFormComponent } from '../commodityFindForm/commodityFindForm.component';
 import { AuditFindFormRequestDTO } from '../../../../common/dataservice/dto/auditFindFormRequestDTO.model';
+import { AuditFindFormDTO } from 'src/sm_client/app/common/dataservice/dto/auditFindFormDTO.model';
 
 @Component({
   selector: 'tip-audit-find-form',
@@ -30,14 +31,14 @@ import { AuditFindFormRequestDTO } from '../../../../common/dataservice/dto/audi
 export class AuditFindFormComponent implements OnInit {
 	@Input() lang: any;
     @Input() moduleType: string;
-    @Output() onOkClicked= new EventEmitter<any[]>();
+    @Output() onOkClicked= new EventEmitter<AuditFindFormEvent>();
     multiSelect: boolean = false;
     findFormData: FindFormDataType;
     dataService: DataService;
     angularDataService: AngularDataService;
     userData: any;
     messageDialogBoxService: MessageDialogBoxService;
-    gridInfo: FindFormGridInfo<any> = {};
+    gridInfo: FindFormGridInfo<AuditFindFormDTO> = {};
     @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
     @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;
 
@@ -351,3 +352,5 @@ type FindFormDataType = {
     commodityMRUValues?: string[];
     partNumberMRUValues?: string[];
 }
+
+export type AuditFindFormEvent = AuditFindFormDTO[];

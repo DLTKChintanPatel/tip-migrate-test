@@ -45,7 +45,7 @@ let ipInspectIdentComponent = function () {
 
 let ipInspectIdent = angular.module( 'sfeipinspectident', [
     'ui.router', 'dx', 'ngSanitize', 'app.common', 'grid', 'programfindform', 'loginidfindform',
-    'partnumberfindform', 'commodityfindform', 'partgroupfindform', 'productgroupfindform',
+    'partnumberfindform', 'commodityfindform', 'partgroupfindform', ProductGroupFindForm.name,
     'productsubgroupfindform', 'customerfindform', 'workorderfindform', WorkCenterFindForm.name,
     'projectfindform', 'contractfindform', 'infodrilldownform', 'datasegmentfindform',
     alternatePartFindForm.name, fracasIdentifierFindForm.name

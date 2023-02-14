@@ -13,13 +13,14 @@ import LoginIdFindForm from '../../common/loginIdFindForm/loginIdFindForm';
 import DetectionControlFindForm from '../../common/detectionControlFindForm/detectionControlFindForm';
 import PreventionControlFindForm from '../../common/preventionControlFindForm/preventionControlFindForm';
 import FailureModeFindForm from '../../common/failureModeFindForm/failureModeFindForm';
+import linkedCaCreationPromptModule from '../../common/linkedCaCreationPrompt/linkedCaCreationPrompt';
 
 let fmeTaskPlan = angular.module('fmeTaskPlan', [
     'dx',
     'ui.router',
     'ui.bootstrap',
     'ngSanitize',
-    'linkedcacreationprompt',
+    linkedCaCreationPromptModule.name,
     ZoomMemoForm.name,
     Grid.name,
     LoginIdFindForm.name,
