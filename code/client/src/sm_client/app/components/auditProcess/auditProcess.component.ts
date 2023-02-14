@@ -398,7 +398,7 @@ export class AuditProcessComponent extends AuditProcessCommonController implemen
                 "loginId":      this.userData.loginId,
                 "moduleCode":   "AM"
             };
-            firstValueFrom(this.tipSharedService.angularDataService.unlockAudit(params, false));
+            this.tipSharedService.angularDataService.unlockAudit(params, false);
             this.updateLockStatus(0, false);
         }
     }

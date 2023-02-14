@@ -263,7 +263,6 @@ export class AuditResultService {
                 "dataField":    'amResult.caNumber',
                 "caption":      lang.CA_NUMBER,
                 "cellTemplate": 'caNumberViewTemplate',
-                // "editCellTemplate": 'caNumberEditTemplate',
                 "validationRules": [
                     {
                         "type":    "required",

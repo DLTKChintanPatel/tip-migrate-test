@@ -225,7 +225,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
 
     ngOnInit(): void {
         super.onInit();
-        this.fromState = this.fromState = this.tipSharedService.stateInfoService.getPreviousState();
+        this.fromState = this.tipSharedService.stateInfoService.getPreviousState();
         $log.info("auditResult fromState:", this.fromState);
         this.auditCriteriaGridData = [];
         this.auditToCaListGridData = [];
@@ -251,7 +251,6 @@ export class AuditResultComponent extends AuditProcessCommonController implement
             this.uiDataSource = this.amTypeDomain.currentSelectedRecord;
             this.isAuditApprReq = this.domain.getAmType().reqApprovalBeforeComplete;
             this.loadUILayoutResult(this.domain.getAmType().auditTypeCode, this.domain.getAmType().typeRev);
-            this.setLanguageFromUiConfiguration();
         }
         this.loadDataBasedOnPreviousState();
         if (this.fromState && !this.fromState.startsWith("/audit")) {
@@ -342,6 +341,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
             this.loadUILayoutResult(this.params.auditTypeCode, this.params.typeRev);
         }
         if (this.isFromAmUIConfig) {
+            this.setLanguageFromUiConfiguration();
             this.adminUiDrawer.handleAdminUIPaneOpenClose("parentId", false);
         }
     }
@@ -3013,8 +3013,10 @@ export class AuditResultComponent extends AuditProcessCommonController implement
     }
 
     commonCriteriaFindFormGridClickOK(rows: CommonCriteriaFindFormEvent) {
-        this.insertCriteriaObj.crit = rows[0];
-        this.insertCriteriaObj.commonCriteria = rows[0].critCode;
+        if(lodash.size(rows) > 0) {
+            this.insertCriteriaObj.crit = rows[0];
+            this.insertCriteriaObj.commonCriteria = rows[0].critCode;
+        }
     }
 
     // memoTextFindFormGridClickOK(data) {

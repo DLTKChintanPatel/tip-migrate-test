@@ -14,7 +14,7 @@ import { map } from "rxjs/operators";
 export class OfflineAuditService {
     constructor (private angularDataService: AngularDataService) {}
 
-    getCriteria(request: SavedCriteriaListRequestDTO) {                 // TODO: it doesn't have usage
+    getCriteria(request: SavedCriteriaListRequestDTO) {
         return this.angularDataService.getAuditCriteria(request).pipe(
             map(res => res.body)
         );
@@ -44,8 +44,6 @@ export class OfflineAuditService {
         );
     }
 
-    // TODO: this was not present in the service.js file, was directly being called from dataservice
-    // TODO: didn't need to return value PLUS map(res => res.body) was throwing error
     unlockAudit(request: AuditIdentificationRequestDTO | SaveAuditRequestDTO, cleanup: boolean) {
         return this.angularDataService.unlockAudit(request, cleanup);
     }

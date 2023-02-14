@@ -286,7 +286,6 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
             }
             this.setIsStatusViewOnly(true);
             this.loadUILayoutIdentification(this.domain.getAmType().auditTypeCode, this.domain.getAmType().typeRev);
-            this.setLanguageFromUiConfiguration();
         } else {
             this.commCodeTabVisible = false;
             this.partGroupTabVisible = false;
@@ -371,6 +370,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
     ngAfterViewInit(): void {
         this.activate();  
         if (this.isFromAmUIConfig) {
+            this.setLanguageFromUiConfiguration();
             this.adminUiDrawer.handleAdminUIPaneOpenClose("auditIdentificationParentId", false);
         }
     }
@@ -2035,7 +2035,10 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
     }
 
     customerFindFormGridClickOK(selectedRows: CustomerFindFormEvent) {
-        this.auditIdentificationData.amRecord.customerNumber = selectedRows[0].customer;
+        if (lodash.size(selectedRows) > 0) {
+            this.auditIdentificationData.amRecord.customerNumber = selectedRows[0].customer;
+            this.dataUpdated();
+        }
     }
 
     insertPartNumber() {
@@ -2658,8 +2661,10 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
     }
 
     programFindFormGridClickOK(programRowData: ProgramFindFormEvent) {
-        this.auditIdentificationData.amRecord.programCode = programRowData[0].programCode;
-        this.dataUpdated();
+        if (lodash.size(programRowData) > 0) {
+            this.auditIdentificationData.amRecord.programCode = programRowData[0].programCode;
+            this.dataUpdated();
+        }
     }
 
     //project find form
@@ -2670,8 +2675,10 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
     }
 
     projectFindFormGridClickOK(projectRowData: ProjectFindFormEvent) {
-        this.auditIdentificationData.amRecord.project = projectRowData[0].project;
-        this.populateProjectRelatedFields(projectRowData[0]);
+        if (lodash.size(projectRowData) > 0) {
+            this.auditIdentificationData.amRecord.project = projectRowData[0].project;
+            this.populateProjectRelatedFields(projectRowData[0]);
+        }
     }
 
     lookUpProject() {
@@ -2714,8 +2721,10 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
     }
 
     factoryFindFormGridClickOK(rows: FactoryFindFormEvent) {
-        this.auditIdentificationData.amRecord.factoryCode = rows[0].factoryCode;
-        this.dataUpdated();
+        if (lodash.size(rows) > 0) {
+            this.auditIdentificationData.amRecord.factoryCode = rows[0].factoryCode;
+            this.dataUpdated();
+        }
     }
 
     //Location find form
@@ -2729,8 +2738,10 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
     }
 
     locationFindFormGridClickOK(rows: LocationFindFormEvent) {
-        this.auditIdentificationData.amRecord.location = rows[0].locateCode;
-        this.dataUpdated();
+        if (lodash.size(rows) > 0) {
+            this.auditIdentificationData.amRecord.location = rows[0].locateCode;
+            this.dataUpdated();
+        }
     }
 
     drilldownApprovedBy() {
