@@ -36,6 +36,7 @@ import { TipUiSortableModule } from "../tipBasicComponents/tip-ui-sortable/tip-u
 import { TipQaUiLabelModule } from "../tipBasicComponents/tip-qa-ui/tip-qa-ui-label/tip-qa-ui-label.module";
 import { IpInspectResultModule } from "./ipInspectResult/ipInspectResult.module";
 import { TipSfeClockModule } from "../common/tipSfeClockAngular/tipSfeClock.module";
+import { TipAttributeDirectivesModule } from "../../common/tipAttributeDirectives/tipAttributeDirectives.module";
 
 @NgModule({
     imports: [
@@ -76,7 +77,8 @@ import { TipSfeClockModule } from "../common/tipSfeClockAngular/tipSfeClock.modu
         TipUiSortableModule,
         TipQaUiLabelModule,
         IpInspectResultModule,
-        TipSfeClockModule
+        TipSfeClockModule,
+        TipAttributeDirectivesModule
     ],
     declarations: [IpInspectComponent],
 })

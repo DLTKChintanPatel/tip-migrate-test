@@ -1,28 +1,11 @@
 // LINT_TAG 6CE4C2AB25BCFDE43C02848A923B65E987F501CC7A803C42B4F6891FA3AB7557
 'use strict';
-import $log from 'hlog';
+import lodash from 'lodash';
 
 import { ElementRef, Injectable } from "@angular/core";
 import { EventQueueService } from "../../appEvent/event.queue.service";
-// import { SfeClock } from '../../common/dataservice/domain/sfeClock.model';
-// import { NonconformanceDTO } from '../../common/dataservice/dto/nonconformanceDTO.model';
-// import { NcPwadmin } from '../../common/dataservice/domain/ncPwadmin.model';
-// import { SnUpperLevel } from '../../common/dataservice/domain/snUpperLevel.model';
-// import { SnPwadmin } from '../../common/dataservice/domain/snPwadmin.model';
-// import { NcSQMListDTO } from '../../common/dataservice/dto/ncSQMListDTO.model';
-// import { QueryBuilderQueryType } from '../tipBasicComponents/query-builder/query-builder.types';
-// import { NcTypeExtDTO } from '../../common/dataservice/dto/ncTypeExtDTO.model';
-// import { TipSfeClockComponent } from '../common/tipSfeClockAngular/tipSfeClock.component';
-// import { NcProcessReport } from '../../common/dataservice/domain/ncProcessReport.model';
-// import { GetNcTypeToNcProcessReportTypeDTO } from '../../common/dataservice/dto/getNcTypeToNcProcessReportTypeDTO.model';
-// import { Nonconform } from '../../common/dataservice/domain/nonconform.model';
 import { TipAttachmentBarComponent, TipAttachmentSettings } from '../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
-// import { CaPwadmin } from '../../common/dataservice/domain/caPwadmin.model';
-// import { NclineD } from '../../common/dataservice/domain/nclineD.model';
 import { LazyLoadedChildHelper } from '../../sharedTools/LazyLoadedChildHelper';
-import { TipInfoDrilldownComponent } from '../common/tipInfoDrilldown/tipInfoDrilldown.component';
-// import { StepOrderFindFormComponent } from '../common/findFormAngular/stepOrderFindForm/stepOrderFindForm.component';
-// import { ExtendedNonconformanceDTO } from './nonconformanceCommon.controller';
 import { SupplierRestrictionObj } from '../../types/tipBasicTypes';
 import { NcWorkFlowHoldStatusPromptComponent } from '../tipCommonComponents/nc-work-flow-hold-status-prompt/nc-work-flow-hold-status-prompt.component';
 import {IPInspectionResponseDTO} from "../../common/dataservice/dto/iPInspectionResponseDTO.model";
@@ -48,7 +31,6 @@ import {ProgramFindFormComponent} from "../common/findFormAngular/programFindFor
 import {ContractFindFormComponent} from "../common/findFormAngular/contractFindForm/contractFindForm.component";
 import {StepOrderFindFormComponent} from "../common/findFormAngular/stepOrderFindForm/stepOrderFindForm.component";
 import { GridComponent } from '../tipBasicComponents/grid/grid.component';
-import lodash from 'lodash';
 import { TipGridDataSource } from '../tipBasicComponents/grid/gridDataSource.util';
 import { BasicDropdownElement } from 'src/sm_client/app/types/tipBasicTypes';
 import { IpCritRequiredTools } from '../../common/dataservice/domain/ipCritRequiredTools.model';
@@ -89,7 +71,6 @@ export interface IPInspectionResponseDTOExtended extends Omit<IPInspectionRespon
 })
 export class IpInspectDomain extends EventQueueService<IpDomainEvents, any> implements DomainInterface {
 
-    //
     defaultIptype:BasicDropdownElement[];
     externalDomain: any;
     memoMap: Map<string, string>;
@@ -98,10 +79,10 @@ export class IpInspectDomain extends EventQueueService<IpDomainEvents, any> impl
     ipType: any;
     inspectDetails: IPInspectionResponseDTOExtended;
     origDetails: IPInspectionResponseDTOExtended;
-    ipSelectRow: any;
-    originalIpSelectRow: any;
-    savedDataWarningMsgs:any[];
-    ipInspectListGridData: any[];
+    ipSelectRow: IPInspectRecord;
+    originalIpSelectRow: IPInspectRecord;
+    savedDataWarningMsgs: string[][];
+    ipInspectListGridData: IPInspectRecord[];
     flagChange: boolean;
     lockedSn: number;
     ncPwAdmin: any;
@@ -112,7 +93,7 @@ export class IpInspectDomain extends EventQueueService<IpDomainEvents, any> impl
     ncHoldStatusWorkflow: boolean;
     validationMap: Map<string, any>;
     processCodeByOperationStep: any;
-    allAttachmentBarSettings: any[];
+    allAttachmentBarSettings: TipAttachmentSettings[];
     recordLockStatusMessage:string;
     currentIpInspectInspectionGridData:InspectionSaveCritDTO[];
     selectedCriteria: InspectionSaveCritDTO;
@@ -142,7 +123,6 @@ export class IpInspectDomain extends EventQueueService<IpDomainEvents, any> impl
         "siteCode":          string
     };
 
-    //
     isStateFromCaUIConfig: boolean;
     userData: any;
     IPAccess: string;
@@ -160,7 +140,7 @@ export class IpInspectDomain extends EventQueueService<IpDomainEvents, any> impl
     woInfo: any;
     alreadyWarnedForClockOn: boolean;
     isSkipDone: boolean;
-    currentIpGridResults: any;
+    currentIpGridResults: IPInspectRecord[];
     currentIpRecordIndex: number;
     operation: any;
     step: any;
@@ -204,7 +184,7 @@ export class IpInspectDomain extends EventQueueService<IpDomainEvents, any> impl
     ipTraceabilityModal: ElementRef;
     dataGrid: GridComponent;
     gridSettings: any;
-    ipInspectListGridDataSource: TipGridDataSource<any>;
+    ipInspectListGridDataSource: TipGridDataSource<IPInspectRecord>;
 
     constructor () {
         super();
@@ -228,6 +208,7 @@ export class IpInspectDomain extends EventQueueService<IpDomainEvents, any> impl
         this.validationMap = new Map();
         this.processCodeByOperationStep = null;
         this.allAttachmentBarSettings = [];
+        this.woInfo = {};
         this.displayLabelID = {
             "workOrder":         'WORK_ORDER',
             "ncRecNum":          'RECEIVER_NUMBER',
@@ -375,15 +356,15 @@ export class IpInspectDomain extends EventQueueService<IpDomainEvents, any> impl
         return this.gridSettings;
     }
 
-    setOriginalGridData(originalGridData: any[]) {
+    setOriginalGridData(originalGridData: IPInspectRecord[]) {
         this.ipInspectListGridData = originalGridData;
     }
 
-    setCurrentGridResults(currentIpGridResults: any[]) {
+    setCurrentGridResults(currentIpGridResults: IPInspectRecord[]) {
         this.currentIpGridResults = currentIpGridResults;
     }
 
-    setSelectedListRow(currentSelectedRecord: any) {
+    setSelectedListRow(currentSelectedRecord: IPInspectRecord) {
         this.originalIpSelectRow = lodash.cloneDeep(currentSelectedRecord);
         this.ipSelectRow = currentSelectedRecord;
     }

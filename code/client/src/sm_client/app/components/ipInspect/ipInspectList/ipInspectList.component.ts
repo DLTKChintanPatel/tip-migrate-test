@@ -4,8 +4,6 @@ import $log from 'hlog';
 import lodash from 'lodash';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 
-import { checkItemMasterControl } from '../../common/itemMasterControlForm/itemMasterControlForm.controller';
-import { runClockOn } from '../../common/sfeClock/sfeClock.controller';
 import { gridDoubleClick } from '../../tipBasicComponents/grid/grid.component'
 
 import { TipPivotGridConfig } from '../../tipBasicComponents/tip-pivot-grid/tip-pivot-grid.types';

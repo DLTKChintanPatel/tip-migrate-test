@@ -7,7 +7,7 @@ import { openUidForm } from '../../common/uidForm/uidForm.controller';
 
 import { AfterViewInit, Component, ElementRef, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipGridConfig } from '../../tipBasicComponents/grid/grid.types';
-import { GridComponent, getGridInstance, gridDoubleClick, gridGetSelectedRowKeys } from '../../tipBasicComponents/grid/grid.component';
+import { GridComponent, gridDoubleClick, gridGetSelectedRowKeys } from '../../tipBasicComponents/grid/grid.component';
 import { IpInspectCommonController } from '../ipInspectCommon.controller';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
@@ -207,6 +207,11 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
     @ViewChild("validationWarningMessYesNo") validationWarningMessYesNo: ElementRef;
     @ViewChild("traceableHistoryModal") traceableHistoryModal: ElementRef;
     @ViewChild("inspectorRemarksEditor") inspectorRemarksEditor: DxHtmlEditorComponent;
+    @ViewChild("ipInspectResultGrid") ipInspectResultGrid: GridComponent;
+    @ViewChild("createNcPromptGrid") createNcPromptGrid: GridComponent;
+    @ViewChild("selectCriteriaGrid") selectCriteriaGrid: GridComponent;
+    @ViewChild("selectBOMPartRevGrid") selectBOMPartRevGrid: GridComponent;
+    @ViewChild("traceableHistoryListGrid") traceableHistoryListGrid: GridComponent;
     snSetup: any;
     inspByFlag: boolean;
     critListMessage: string;
@@ -510,7 +515,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
     }
 
     updateUidEnabled () {
-        let dataGrid = getGridInstance(this.ipInspectResultGridContainer);
+        let dataGrid = this.ipInspectResultGrid.getGridInstance();
         let rows = dataGrid.getSelectedRowsData();
         if (rows.length === 0) {
             this.uidEnabled = false;
@@ -565,7 +570,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
     }
 
     nonOpenAllowed () {
-        let dataGrid = getGridInstance(this.ipInspectResultGridContainer);
+        let dataGrid = this.ipInspectResultGrid.getGridInstance();
         if (dataGrid) {
             for (let row of dataGrid.getSelectedRowsData()) {
                 if (row.mrpStatus != 'O') {
@@ -577,7 +582,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
     }
 
     openAllowed () {
-        let dataGrid = getGridInstance(this.ipInspectResultGridContainer);
+        let dataGrid = this.ipInspectResultGrid.getGridInstance();
         if (dataGrid) {
             for (let row of dataGrid.getSelectedRowsData()) {
                 if (!row.mrpStatus || (row.mrpStatus == 'O') || (row.mrpStatus == 'N' && row.childNcsn)) {
@@ -1031,7 +1036,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
     }
 
     canSplitRecord () {
-        let dataGrid = getGridInstance( this.ipInspectResultGridContainer );
+        let dataGrid = this.ipInspectResultGrid.getGridInstance();
         //        if(dataGrid) {
         let selectedRows = dataGrid ? dataGrid.getSelectedRowsData() : null;
         if ( selectedRows && selectedRows[0] && selectedRows[0].mrpStatus === "O" && selectedRows[0].quantity > 1 ) {
@@ -1046,7 +1051,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
     }
 
     executeSplit () {
-        let dataGrid = getGridInstance( this.ipInspectResultGridContainer );
+        let dataGrid = this.ipInspectResultGrid.getGridInstance();
         let selectedRows = dataGrid.getSelectedRowsData();
         let selectedQty = selectedRows[0].quantity;
         let key = selectedRows[0].ipTransactSn;
@@ -2101,7 +2106,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
     }
 
     actionOnTraceable(action: string, varName: string) {
-        let dataGrid = getGridInstance( this.ipInspectResultGridContainer );
+        let dataGrid = this.ipInspectResultGrid.getGridInstance();
         let selectedRows: SerialDTO[] = dataGrid.getSelectedRowsData();
         if (selectedRows.length > 0) {
             for (let selectedRow of selectedRows) {
@@ -2118,7 +2123,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
                     dataGrid.selectRows(selectedRows, false);
                 } else {
                     setTimeout(() => {
-                        dataGrid.selectRows(selectedRows[0], false);
+                        dataGrid.selectRows(selectedRows[0] as any[], false);
                     }, 0);
                     dataGrid.repaint();
                 }
@@ -2131,7 +2136,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
     }
 
     openTraceable() {
-        let dataGrid = getGridInstance( this.ipInspectResultGridContainer );
+        let dataGrid = this.ipInspectResultGrid.getGridInstance();
         let selectedRows = dataGrid.getSelectedRowsData();
         if (selectedRows.length > 0) {
             for (let selectedRow of selectedRows) {
@@ -2228,7 +2233,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
     }
 
     saveIpRecord() {
-        let dataGrid = getGridInstance(this.ipInspectResultGridContainer);
+        let dataGrid = this.ipInspectResultGrid.getGridInstance();
         if ( dataGrid ) {
             dataGrid.saveEditData().then( () => {
                 this.saveInspectionRecord();
@@ -2505,7 +2510,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
     // if the user clicks the add to existing button on the promptForNcCreation popup,
     //get the NC data for the selected row and opent the ipnccriteriaselect screen in update mode
     addToExistingNc () {
-        let dataGrid = getGridInstance( this.createNcPromptGridContainer );
+        let dataGrid = this.createNcPromptGrid.getGridInstance();
         let rows = dataGrid.getSelectedRowsData();
         let currentRow = rows[0];
         if ( currentRow ) {
@@ -2544,7 +2549,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
             showModal(this.ipCriteriaSelectModal.nativeElement);
             this.selectCriteriaGridConfig = this.getSelectCriteriaGridConfig();
             setTimeout( () => {
-                getGridInstance( this.selectCriteriaGridContainer ).refresh();
+                this.selectCriteriaGrid.getGridInstance().refresh();
             }
                 , 2000 );
         }
@@ -2605,7 +2610,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
             } else {
                 //JPC 3/14/16 ID#32159 Had to use this timeout solution with dxdatagrid version 15.2.5 and 15.2.7. With 15.2.4 the onInitialized event was used.
                 setTimeout( ()=>{
-                    getGridInstance( this.selectCriteriaGridContainer ).selectAll();
+                    this.selectCriteriaGrid.getGridInstance().selectAll();
                 }, 250 );
             }
         }
@@ -2648,7 +2653,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
                     keys.push( row );
                 }
             } );
-            getGridInstance( this.selectCriteriaGridContainer ).selectRows( keys, true );
+            this.selectCriteriaGrid.getGridInstance().selectRows( keys, true );
         } else {
             this.searchRelations( keyList, e.currentDeselectedRowKeys );
             let keys = [];
@@ -2657,7 +2662,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
                     keys.push( row );
                 }
             } );
-            getGridInstance( this.selectCriteriaGridContainer ).deselectRows( keys, true );
+            this.selectCriteriaGrid.getGridInstance().deselectRows( keys );
         }
     }
 
@@ -2759,7 +2764,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
             superOnContentReady(e);
-            var dataGrid = getGridInstance( this.ncTypeListGridContainer );
+            var dataGrid = e.component;
             var keys = dataGrid.getSelectedRowKeys();
             if ( keys.length == 0 ) {
                 e.component.selectRowsByIndexes( [0] );
@@ -3357,7 +3362,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
     }
 
     clickConfiguration () {
-        let dataGrid = getGridInstance( this.ipInspectResultGridContainer );
+        let dataGrid = this.ipInspectResultGrid.getGridInstance();
         let selectedRows = dataGrid.getSelectedRowsData();
         if ( selectedRows.length > 1 ) {
             this.createTc();
@@ -3376,7 +3381,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
         this.tccBottomView = this.tcDetailService.getTccBottom();
         let combinedArrayOfAllSection = [ this.tccTopView, this.tccMiddleView, this.tccBottomView ];
         this.lookUpUIElementById = uiLayoutUtils.createAndLoadLookUpMap( combinedArrayOfAllSection );
-        let dataGrid = getGridInstance( this.ipInspectResultGridContainer );
+        let dataGrid = this.ipInspectResultGrid.getGridInstance();
         let selectedRows = dataGrid.getSelectedRowsData();
         this.initCreateConfig( selectedRows );
         this.assignViewDataSourcesTc( this.tccTopView, this.tccMiddleView, this.tccBottomView );
@@ -3494,7 +3499,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
                     this.multipleTCBom = true;
                     showModal(this.noTcBomWarningMessYesNo.nativeElement);
                     if (this.snBOMUpperList.length > 0) {
-                        getGridInstance(this.selectBOMPartRevContainer).selectRows(this.snBOMUpperList[0], false);
+                        this.selectBOMPartRevGrid.getGridInstance().selectRows(this.snBOMUpperList[0] as any[], false);
                     }
                 } else {
                     this.warningMessage = data.message;
@@ -3543,7 +3548,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
                 this.promptWhenSNAssignTCCreateIsInited = false;
                 this.ClockOffCompletingSFEOP = false;
             }
-            Promise.resolve([]);
+            return Promise.resolve([]);
         } );
     }
 
@@ -3712,7 +3717,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
         }
         if ( this.serialNumberValidationFailed ) {
             //Auto select first row with invalid serial number
-            let dataGrid = getGridInstance( this.ipInspectResultGridContainer );
+            let dataGrid = this.ipInspectResultGrid.getGridInstance();
             let selectedRows = dataGrid.getSelectedRowsData();
             if ( this.failedSerialList.length > 0 ) {
                 for ( let i = 0; i < selectedRows.length ; i++ ) {
@@ -3803,7 +3808,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
     }
 
     drilldownRevisedBy ( index ) {
-        let datagrid = getGridInstance( this.ipInspectResultGridContainer );
+        let datagrid = this.ipInspectResultGrid.getGridInstance();
         let key = datagrid.getKeyByRowIndex( index );
         if ( key ) {
             datagrid.byKey( key ).then( data => {
@@ -3923,7 +3928,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
         gridConfig.height = 300;
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
-            getGridInstance( this.traceableHistoryListGridContainer ).option( 'selection.mode', 'single' );
+            this.traceableHistoryListGrid.getGridInstance().option( 'selection.mode', 'single' );
         };
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e );
@@ -3968,6 +3973,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
                 }
             });
         };
+        editorConfig.readOnly = !this.canEditIP() || (this.domain.inspectDetails.ipRec.inspStatus == "C" && this.domain.inspectDetails.ipPwadmin.editClosedInsp !== "T");
         editorConfig.bindingOptions = {
             "readOnly": '!canEditIP() || (domain.inspectDetails.ipRec.inspStatus == "C" && domain.inspectDetails.ipPwadmin.editClosedInsp == "F") || domain.lockedByOther',
             "disabled": 'false'
@@ -4005,7 +4011,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
 
     getSelectedMrbSerials () {
         let serials = [];
-        let dataGrid = getGridInstance(this.ipInspectResultGridContainer);
+        let dataGrid = this.ipInspectResultGrid.getGridInstance();
         if (dataGrid) {
             let selectedSerials = dataGrid.getSelectedRowsData();
             for (let serial of selectedSerials) {
@@ -4042,15 +4048,15 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
     }
 
     openUidForm () {
-        let dataGrid = getGridInstance(this.ipInspectResultGridContainer);
-        let rows = dataGrid.getSelectedRowsData();
-        for (let row of rows) {
+        let dataGrid = this.ipInspectResultGrid.getGridInstance();
+        let selectedRows = dataGrid.getSelectedRowsData();
+        for (let row of selectedRows) {
             if (!row.serialNum) {
                 return;
             }
         }
-        rows = rows.map(row => lodash.cloneDeep(row));
-        for (let row of rows) {
+        let mappedRows = selectedRows.map(row => lodash.cloneDeep(row));
+        for (let row of mappedRows) {
             row.partNumber = this.domain.inspectDetails.ipRec.partNumber;
             row.serialNumber = row.serialNum;
             row.dateUidConfirmed = row.dateConfirmed;
@@ -4058,7 +4064,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
         }
         this.findFormLoaded.uidForm = true;
         setTimeout(() => {
-            openUidForm(this, rows, true);
+            openUidForm(this, selectedRows, true);
         }, 0);
     }
 

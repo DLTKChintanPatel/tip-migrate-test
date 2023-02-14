@@ -12,6 +12,7 @@ import { TipAttachmentBarModule } from "../../tipBasicComponents/tip-attachment-
 import { TipZoomMemoFormModule } from "../../common/tipZoomMemoForm/tipZoomMemoForm.module";
 import { TipAuditTrailModule } from "../../tipProcessComponents/tip-audit-trail/tip-audit-trail.module";
 import { TipSfeClockModule } from "../../common/tipSfeClockAngular/tipSfeClock.module";
+import { TipQaUiModule } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.module";
 
 
 
@@ -31,7 +32,8 @@ import { TipSfeClockModule } from "../../common/tipSfeClockAngular/tipSfeClock.m
         TipAttachmentBarModule,
         TipZoomMemoFormModule,
         TipAuditTrailModule,
-        TipSfeClockModule
+        TipSfeClockModule,
+        TipQaUiModule,
     ],
     declarations: [IpInspectResultComponent]
 })

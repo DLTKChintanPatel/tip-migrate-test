@@ -19,7 +19,7 @@
                     <div class="col-xs-12" style="padding-top:10px">
                         <div class="row pull-right" style="margin-right: 0px">
                             <button type="button" class="btn btn-default"
-                                (ngClick)="openZoomMemo('inspRemMemoTraceable');" style="pointer-events: auto; cursor:pointer">
+                                (click)="openZoomMemo('inspRemMemoTraceable');" style="pointer-events: auto; cursor:pointer">
                                 <i class="glyphicon glyphicon-fullscreen noMargin"></i>
                             </button>
                         </div>
@@ -31,7 +31,6 @@
                     <div (focus)="helpModalListener(vari[0].INSPECTOR_REMARKS, 'Inspectors_Remarks', 'a1c309474a6f028812068e8e9b90a1e3082b9016b803f60cf51ab2bec36a6201:0')">
                         <dx-html-editor #inspectorRemarksEditor
                             [(value)]="currentInspectorRemarks"
-                            [readOnly]="!domain.setScreenAccess()"
                         ></dx-html-editor>
                     </div>
                     <tip-attachment-bar 
@@ -58,48 +57,48 @@
         <div class="row margin-btn-rows">
             <div class="col-md-4">
                 <div class="col-md-6" style="padding-top:10px" >
-                    <button type="button" (ngClick)="addStandardRemarks()" [disabled]="!canEditIP() || (domain.inspectDetails.ipRec.inspStatus == 'C' && this.domain.inspectDetails.ipPwadmin.editClosedInsp == 'F')" class="btn btn-primary " attr.title="{{vari[0].STANDARD_REMARKS}}"><div class="fixed-length" style="width: 125px; font-size:12px" >{{vari[0].STANDARD_REMARKS}}</div></button>
+                    <button type="button" (click)="addStandardRemarks()" [disabled]="!canEditIP() || (domain?.inspectDetails?.ipRec?.inspStatus == 'C' && this.domain.inspectDetails?.ipPwadmin?.editClosedInsp == 'F')" class="btn btn-primary " attr.title="{{vari[0].STANDARD_REMARKS}}"><div class="fixed-length" style="width: 125px; font-size:12px" >{{vari[0].STANDARD_REMARKS}}</div></button>
                 </div>
                 <div class="col-md-6" style="padding-top:10px">
-                    <button type="button" class="btn btn-primary " attr.title="{{vari[0].AUDIT_TRAIL}}" (ngClick)="showAuditTrail('IP', domain.inspectDetails.ipRec.ipsn)" *ngIf="!(userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F')"><div class="fixed-length" style="width: 135px; font-size:12px">{{vari[0].AUDIT_TRAIL}}</div></button>
+                    <button type="button" class="btn btn-primary " attr.title="{{vari[0].AUDIT_TRAIL}}" (click)="showAuditTrail('IP', domain?.inspectDetails?.ipRec?.ipsn)" *ngIf="!(userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F')"><div class="fixed-length" style="width: 135px; font-size:12px">{{vari[0].AUDIT_TRAIL}}</div></button>
                 </div>
                 <div class="col-md-6" style="padding-top:10px">
-                    <button type="button" class="btn btn-primary " attr.title="{{vari[0].PRINT_LABEL}}" (ngClick)="printLabel()" *ngIf="!(userData.consolidatedSecurityGroup.allowAcLabelPrint === 'F')" [disabled]="!allowPrintLabel || inspectionViewOnly"><div class="fixed-length" style="width: 125px; font-size:12px">{{vari[0].PRINT_LABEL}}</div></button>
+                    <button type="button" class="btn btn-primary " attr.title="{{vari[0].PRINT_LABEL}}" (click)="printLabel()" *ngIf="!(userData?.consolidatedSecurityGroup?.allowAcLabelPrint === 'F')" [disabled]="!allowPrintLabel || inspectionViewOnly"><div class="fixed-length" style="width: 125px; font-size:12px">{{vari[0].PRINT_LABEL}}</div></button>
                 </div>
                 <div class="col-md-6" style="padding-top:10px">
-                    <button type="button" class="btn btn-primary " attr.title="{{vari[0].IP_NC_HISTORY}}" (ngClick)="openIpNcHist()"><div class="fixed-length" style="width: 135px;" style="font-size:12px">{{vari[0].IP_NC_HISTORY}}</div></button>
+                    <button type="button" class="btn btn-primary " attr.title="{{vari[0].IP_NC_HISTORY}}" (click)="openIpNcHist()"><div class="fixed-length" style="width: 135px;" style="font-size:12px">{{vari[0].IP_NC_HISTORY}}</div></button>
                 </div>
             </div>
             <div class="col-md-4">
                 <div class="col-md-8" style="padding-top:10px">
-                    <button type="button" class="btn btn-primary btn-block" (ngClick)="AcceptAllTraceable()" attr.title="{{vari[0].ACCEPT_ALL_OPEN_AND_COMPLETE}}" [disabled]="!canEditIP() || (domain.woInfo.partIsOnHold =='T' && domain.step.opControlInspection=='T' && domain.preventIPInspectionCompletion ) || domain.inspectDetails.ipRec.inspStatus == 'C' || domain.inspectDetails.ipPwadmin.allowCompleteInspection == 'F' || disableIpCompletionButtons"><div class="fixed-length" style="width: 100%; font-size:12px" >{{vari[0].ACCEPT_ALL_OPEN_AND_COMPLETE}}</div></button>
+                    <button type="button" class="btn btn-primary btn-block" (click)="AcceptAllTraceable()" attr.title="{{vari[0].ACCEPT_ALL_OPEN_AND_COMPLETE}}" [disabled]="!canEditIP() || (domain.woInfo?.partIsOnHold =='T' && domain.step?.opControlInspection=='T' && domain.preventIPInspectionCompletion ) || domain?.inspectDetails?.ipRec?.inspStatus == 'C' || domain.inspectDetails?.ipPwadmin?.allowCompleteInspection == 'F' || disableIpCompletionButtons"><div class="fixed-length" style="width: 100%; font-size:12px" >{{vari[0].ACCEPT_ALL_OPEN_AND_COMPLETE}}</div></button>
                 </div>
                 <!-- [disabled]="isCreateNcDisable" -->
                 <div class="col-md-4" style="padding-top:10px">
-                    <button type="button" class="btn btn-primary btn-block" attr.title="{{vari[0].CREATE_NC}}" (ngClick)="createNCFromIP()"  [disabled]="isCreateNcDisabled() || !canEditIP() || (domain.inspectDetails.ipRec.inspStatus == 'C' && this.domain.inspectDetails.ipPwadmin.editClosedInsp == 'F')"><div class="fixed-length" style="width: 100%;"div style="font-size:12px">{{vari[0].CREATE_NC}}</div></button>
+                    <button type="button" class="btn btn-primary btn-block" attr.title="{{vari[0].CREATE_NC}}" (click)="createNCFromIP()"  [disabled]="isCreateNcDisabled() || !canEditIP() || (domain?.inspectDetails?.ipRec?.inspStatus == 'C' && this.domain.inspectDetails?.ipPwadmin?.editClosedInsp == 'F')"><div class="fixed-length" style="width: 100%;"div style="font-size:12px">{{vari[0].CREATE_NC}}</div></button>
                 </div>
                 <div class="col-md-8" style="padding-top:10px">
-                    <button type="button" class="btn btn-primary btn-block" [disabled]="!canEditIP() || domain.inspectDetails.ipRec.inspStatus == 'C' || domain.inspectDetails.ipPwadmin.allowCompleteInspection == 'F' || disableIpCompletionButtons" (ngClick)="completionsClick()" attr.title="{{vari[0].INSP_COMPLETE}}"><div class="fixed-length" style="width: 100%;" style="font-size:12px">{{vari[0].INSP_COMPLETE}}</div></button>
+                    <button type="button" class="btn btn-primary btn-block" [disabled]="!canEditIP() || domain?.inspectDetails?.ipRec?.inspStatus == 'C' || domain.inspectDetails?.ipPwadmin?.allowCompleteInspection == 'F' || disableIpCompletionButtons" (click)="completionsClick()" attr.title="{{vari[0].INSP_COMPLETE}}"><div class="fixed-length" style="width: 100%;" style="font-size:12px">{{vari[0].INSP_COMPLETE}}</div></button>
                 </div>
                 <div class="col-md-4" style="padding-top:10px">
-                    <button type="button" class="btn btn-primary btn-block" attr.title="{{vari[0].SPLIT}}" [disabled]="!canEditIP() || serializedRecord || !canSplitRecord()" (ngClick)="splitRecord()"><div class="fixed-length" style="width: 100%; font-size:12px">{{vari[0].SPLIT}}</div></button>
+                    <button type="button" class="btn btn-primary btn-block" attr.title="{{vari[0].SPLIT}}" [disabled]="!canEditIP() || serializedRecord || !canSplitRecord()" (click)="splitRecord()"><div class="fixed-length" style="width: 100%; font-size:12px">{{vari[0].SPLIT}}</div></button>
                 </div>
             </div>
             <div class="col-md-4">
                 <div class="row col-md-12">
                     <div class="col-md-4" style="padding-top:10px">
-                        <button type="button" class="btn btn-primary" attr.title="{{vari[0].TRACEABLE_CONFIGURATION}}" [disabled]="!canEditIP() || !canCreateConfig" (ngClick)="clickConfiguration()">{{vari[0].CONFIGURATION}}</button>
+                        <button type="button" class="btn btn-primary" attr.title="{{vari[0].TRACEABLE_CONFIGURATION}}" [disabled]="!canEditIP() || !canCreateConfig" (click)="clickConfiguration()">{{vari[0].CONFIGURATION}}</button>
                     </div>
                     <div class="col-md-6" style="padding-top:10px">
-                        <button type="button" class="btn btn-primary" attr.title="{{vari[0].VIEW_SPC_PAST_RESULTS}}" (ngClick)="viewSpcPastResults()">{{vari[0].VIEW_SPC_PAST_RESULTS}}</button>
+                        <button type="button" class="btn btn-primary" attr.title="{{vari[0].VIEW_SPC_PAST_RESULTS}}" (click)="viewSpcPastResults()">{{vari[0].VIEW_SPC_PAST_RESULTS}}</button>
                     </div>
                     <div class="col-md-2" style="padding-top:10px">
-                        <button type="button" class="btn btn-primary" attr.title="{{vari[0].HISTORY}}" [disabled]="multipleSelected != 1" (ngClick)="openTraceableHistory()">
+                        <button type="button" class="btn btn-primary" attr.title="{{vari[0].HISTORY}}" [disabled]="multipleSelected != 1" (click)="openTraceableHistory()">
                             {{vari[0].HISTORY}}
                         </button>
                     </div>
                     <div class="col-md-4" style="padding-top:10px">
-                        <button type="button" class="btn btn-primary" attr.title="{{vari[0].UID}}" [disabled]="!uidEnabled || !canEditIP() || domain.inspectDetails.ipRec.inspStatus == 'C'" (ngClick)="openUidForm()">{{vari[0].UID}}</button>
+                        <button type="button" class="btn btn-primary" attr.title="{{vari[0].UID}}" [disabled]="!uidEnabled || !canEditIP() || domain?.inspectDetails?.ipRec?.inspStatus == 'C'" (click)="openUidForm()">{{vari[0].UID}}</button>
                     </div>
                 </div>
                 <!-- <div class="col-md-6" style="padding-top:10px">
@@ -109,27 +108,26 @@
                     <button type="button" class="btn btn-primary" attr.title="{{vari[0].MODIFY_KEY_DATA}}"><div class="fixed-length" style="width: 120px;" style="font-size:12px">{{vari[0].MODIFY_KEY_DATA}}</div></button>
                 </div> -->
                 <div class="col-md-3" style="padding-top:10px">
-                    <button type="button" class="btn btn-primary" attr.title="{{vari[0].ACCEPT}}" [disabled]="!canEditIP() || !nonOpenAllowed() || !canEditIP() || (domain.inspectDetails.ipRec.inspStatus == 'C' && (domain.inspectDetails.ipPwadmin.editClosedQty == 'F' || domain.inspectDetails.ipPwadmin.editClosedInsp == 'F'))" (ngClick)="actionOnTraceable('A','qtyAccepted')"><div class="fixed-length" style="width: 60px; font-size:12px">{{vari[0].ACCEPT}}</div></button>
+                    <button type="button" class="btn btn-primary" attr.title="{{vari[0].ACCEPT}}" [disabled]="!canEditIP() || !nonOpenAllowed() || !canEditIP() || (domain?.inspectDetails?.ipRec?.inspStatus == 'C' && (domain.inspectDetails?.ipPwadmin?.editClosedQty == 'F' || domain.inspectDetails?.ipPwadmin?.editClosedInsp == 'F'))" (click)="actionOnTraceable('A','qtyAccepted')"><div class="fixed-length" style="width: 60px; font-size:12px">{{vari[0].ACCEPT}}</div></button>
                 </div>
                 <div class="col-md-3" style="padding-top:10px">
-                    <button type="button" class="btn btn-primary" attr.title="{{vari[0].NCR}}" [disabled]="!canEditIP() || !nonOpenAllowed() || (domain.inspectDetails.ipRec.inspStatus == 'C' && (domain.inspectDetails.ipPwadmin.editClosedQty == 'F' || domain.inspectDetails.ipPwadmin.editClosedInsp == 'F'))" (ngClick)="actionOnTraceable('N','qtyMrb')"><div class="fixed-length" style="width: 50px; font-size:12px">{{vari[0].NCR}}</div></button>
+                    <button type="button" class="btn btn-primary" attr.title="{{vari[0].NCR}}" [disabled]="!canEditIP() || !nonOpenAllowed() || (domain?.inspectDetails?.ipRec?.inspStatus == 'C' && (domain.inspectDetails?.ipPwadmin?.editClosedQty == 'F' || domain.inspectDetails?.ipPwadmin?.editClosedInsp == 'F'))" (click)="actionOnTraceable('N','qtyMrb')"><div class="fixed-length" style="width: 50px; font-size:12px">{{vari[0].NCR}}</div></button>
                 </div>
                 <div class="col-md-3" style="padding-top:10px">
-                    <button type="button" class="btn btn-primary" attr.title="{{vari[0].SCRAP}}" [disabled]="!canEditIP() || !nonOpenAllowed() || (domain.inspectDetails.ipRec.inspStatus == 'C' && (domain.inspectDetails.ipPwadmin.editClosedQty == 'F' || domain.inspectDetails.ipPwadmin.editClosedInsp == 'F'))" (ngClick)="actionOnTraceable('S','qtyScrap')"><div class="fixed-length" style="width: 50px; font-size:12px">{{vari[0].SCRAP}}</div></button>
+                    <button type="button" class="btn btn-primary" attr.title="{{vari[0].SCRAP}}" [disabled]="!canEditIP() || !nonOpenAllowed() || (domain?.inspectDetails?.ipRec?.inspStatus == 'C' && (domain.inspectDetails?.ipPwadmin?.editClosedQty == 'F' || domain.inspectDetails?.ipPwadmin?.editClosedInsp == 'F'))" (click)="actionOnTraceable('S','qtyScrap')"><div class="fixed-length" style="width: 50px; font-size:12px">{{vari[0].SCRAP}}</div></button>
                 </div>                
                 <div class="col-md-3" style="padding-top:10px">
-                    <button type="button" class="btn btn-primary" attr.title="{{vari[0].OPEN}}" [disabled]="!canEditIP() || !openAllowed() || (domain.inspectDetails.ipRec.inspStatus == 'C' && (domain.inspectDetails.ipPwadmin.editClosedQty == 'F' || domain.inspectDetails.ipPwadmin.editClosedInsp == 'F'))" (ngClick)="openTraceable()"><div class="fixed-length" style="width: 50px; font-size:12px">{{vari[0].OPEN}}</div></button>    
+                    <button type="button" class="btn btn-primary" attr.title="{{vari[0].OPEN}}" [disabled]="!canEditIP() || !openAllowed() || (domain?.inspectDetails?.ipRec?.inspStatus == 'C' && (domain.inspectDetails?.ipPwadmin?.editClosedQty == 'F' || domain.inspectDetails?.ipPwadmin?.editClosedInsp == 'F'))" (click)="openTraceable()"><div class="fixed-length" style="width: 50px; font-size:12px">{{vari[0].OPEN}}</div></button>    
                 </div>
             </div>
         </div>
         <div class="row margin-btn-rows">
             <div class="col-xs-12">
-                <tip-grid-angular 
+                <tip-grid-angular #ipInspectResultGrid
                     [gridContainer]= "ipInspectResultGridContainer" 
                     [gridConfig]= "ipInspectResultGridConfig" 
-                    [results]= "ipInspectResultGridData" 
-                    {gridcanedit}= "ipInspectResultgridCanEdit"
-                    {lang}= "vari[0]">
+                    [results]= "ipInspectResultGridData"
+                    [lang]= "vari[0]">
                 </tip-grid-angular>
             </div>
         </div>
@@ -163,28 +161,28 @@
         <div class="row margin-btn-rows">
             <div class='col-md-4'>
                 <div class="col-md-6 col-xs-12" style="padding-top:10px" style="width: 125px;">
-                    <button (ngClick)="addStandardRemarks()" [disabled]="!canEditIP() || domain.inspectDetails.ipRec.inspStatus == 'C'" type="button" class="btn btn-primary" attr.title="{{vari[0].STANDARD_REMARKS}}"><div class="fixed-length" >{{vari[0].STANDARD_REMARKS}}</div></button>
+                    <button (click)="addStandardRemarks()" [disabled]="!canEditIP() || domain?.inspectDetails?.ipRec?.inspStatus == 'C'" type="button" class="btn btn-primary" attr.title="{{vari[0].STANDARD_REMARKS}}"><div class="fixed-length" >{{vari[0].STANDARD_REMARKS}}</div></button>
                 </div>
                 <div class="col-md-6 col-xs-12" style="padding-top:10px" style="width: 135px">
-                    <button type="button" class="btn btn-primary " (ngClick)="completionsClick()" attr.title="{{vari[0].INSP_COMPLETE}}"[disabled]="!canEditIP() || (domain.woInfo.partIsOnHold =='T' && domain.step.opControlInspection=='T' && domain.preventIPInspectionCompletion) || domain.inspectDetails.ipRec.inspStatus == 'C' || domain.inspectDetails.ipPwadmin.allowCompleteInspection == 'F' || disableIpCompletionButtons"><div class="fixed-length">{{vari[0].INSP_COMPLETE}}</div></button>
+                    <button type="button" class="btn btn-primary " (click)="completionsClick()" attr.title="{{vari[0].INSP_COMPLETE}}" [disabled]="!canEditIP() || (domain.woInfo.partIsOnHold =='T' && domain.step.opControlInspection=='T' && domain.preventIPInspectionCompletion) || domain?.inspectDetails?.ipRec?.inspStatus == 'C' || domain.inspectDetails?.ipPwadmin?.allowCompleteInspection == 'F' || disableIpCompletionButtons"><div class="fixed-length">{{vari[0].INSP_COMPLETE}}</div></button>
                 </div>
                 <div class="col-md-6 col-xs-12" style="padding-top:10px" style="width: 125px;">
-                    <button type="button" class="btn btn-primary " attr.title="{{vari[0].PRINT_LABEL}}" (ngClick)="printLabel()" *ngIf="!(userData.consolidatedSecurityGroup.allowAcLabelPrint === 'F')" [disabled]="!canEditIP() || !allowPrintLabel || inspectionViewOnly"><div class="fixed-length">{{vari[0].PRINT_LABEL}}</div></button>
+                    <button type="button" class="btn btn-primary " attr.title="{{vari[0].PRINT_LABEL}}" (click)="printLabel()" *ngIf="!(userData.consolidatedSecurityGroup.allowAcLabelPrint === 'F')" [disabled]="!canEditIP() || !allowPrintLabel || inspectionViewOnly"><div class="fixed-length">{{vari[0].PRINT_LABEL}}</div></button>
                 </div>
                 <div class="col-md-6 col-xs-12" style="padding-top:10px" style="width: 135px;">
-                    <button type="button" class="btn btn-primary " (ngClick)="openIpNcHistory(vm)" attr.title="{{vari[0].IP_NC_HISTORY}}"><div class="fixed-length">{{vari[0].IP_NC_HISTORY}}</div></button>
+                    <button type="button" class="btn btn-primary " (click)="openIpNcHistory(vm)" attr.title="{{vari[0].IP_NC_HISTORY}}"><div class="fixed-length">{{vari[0].IP_NC_HISTORY}}</div></button>
                 </div>
                 <div class="col-md-6 col-xs-12" style="padding-top:10px" style="width: 135px;">
-                    <button type="button" class="btn btn-primary " (ngClick)="showIpAuditTrails()" attr.title="{{vari[0].AUDIT_TRAIL}}" *ngIf="!(userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F')"><div class="fixed-length">{{vari[0].AUDIT_TRAIL}}</div></button>
+                    <button type="button" class="btn btn-primary " (click)="showIpAuditTrails()" attr.title="{{vari[0].AUDIT_TRAIL}}" *ngIf="!(userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F')"><div class="fixed-length">{{vari[0].AUDIT_TRAIL}}</div></button>
                 </div>
                 <div class="col-md-6 col-xs-12" style="padding-top:10px" style="width: 135px;">
-                    <button type="button" class="btn btn-primary" attr.title="{{vari[0].TRACEABLE_CONFIGURATION}}" [disabled]="!canEditIP() || !canCreateConfig" (ngClick)="clickOnNonTraceableConfiguration()">{{vari[0].CONFIGURATION}}</button>
+                    <button type="button" class="btn btn-primary" attr.title="{{vari[0].TRACEABLE_CONFIGURATION}}" [disabled]="!canEditIP() || !canCreateConfig" (click)="clickOnNonTraceableConfiguration()">{{vari[0].CONFIGURATION}}</button>
                 </div>
                 <div class="col-xs-12">
                         <div class="col-xs-12" style="padding-top:10px">
                             <div class="row pull-right" style="margin-right: 0px">
                                 <button type="button" class="btn btn-default"
-                                    (ngClick)="openZoomMemo('inspRemMemoNonTrace');" style="pointer-events: auto; cursor:pointer">
+                                    (click)="openZoomMemo('inspRemMemoNonTrace');" style="pointer-events: auto; cursor:pointer">
                                     <i class="glyphicon glyphicon-fullscreen noMargin"></i>
                                 </button>
                             </div>
@@ -196,7 +194,6 @@
                         <div (focus)="helpModalListener(vari[0].INSPECTOR_REMARKS, 'Inspectors_Remarks', 'a1c309474a6f028812068e8e9b90a1e3082b9016b803f60cf51ab2bec36a6201:1')">
                             <dx-html-editor #inspectorRemarksEditor
                                 [(value)]="currentInspectorRemarks"
-                                [readOnly]="!domain.setScreenAccess()"
                             ></dx-html-editor>
                         </div>
                         <tip-attachment-bar #inspectorRemarks
@@ -209,10 +206,10 @@
             </div>
             <div class='col-md-4'>
                 <div class="col-md-12" style="padding-top:10px;">
-                    <button type="button" class="btn btn-primary" (ngClick)="AcceptAllNonTraceable()" attr.title="{{vari[0].ACCEPT_ALL_OPEN_AND_COMPLETE}}" [disabled]="!canEditIP() || (domain.woInfo.partIsOnHold =='T' && domain.step.opControlInspection=='T' && domain.preventIPInspectionCompletion) || domain.inspectDetails.ipRec.inspStatus == 'C'|| domain.inspectDetails.ipPwadmin.allowCompleteInspection == 'F' || disableIpCompletionButtons"><div class="fixed-length" style="width:200px;">{{vari[0].ACCEPT_ALL_OPEN_AND_COMPLETE}}</div></button>
+                    <button type="button" class="btn btn-primary" (click)="AcceptAllNonTraceable()" attr.title="{{vari[0].ACCEPT_ALL_OPEN_AND_COMPLETE}}" [disabled]="!canEditIP() || (domain.woInfo.partIsOnHold =='T' && domain.step.opControlInspection=='T' && domain.preventIPInspectionCompletion) || domain?.inspectDetails?.ipRec?.inspStatus == 'C'|| domain.inspectDetails?.ipPwadmin?.allowCompleteInspection == 'F' || disableIpCompletionButtons"><div class="fixed-length" style="width:200px;">{{vari[0].ACCEPT_ALL_OPEN_AND_COMPLETE}}</div></button>
                 </div>
                 <div class="col-md-12" style="padding-top:10px;">
-                    <button type="button" class="btn btn-primary" attr.title="{{vari[0].CREATE_NC}}" (ngClick)="createNCFromIP()" [disabled]="isCreateNcDisable" ><div class="fixed-length" style="width:200px;">{{vari[0].CREATE_NC}}</div></button>
+                    <button type="button" class="btn btn-primary" attr.title="{{vari[0].CREATE_NC}}" (click)="createNCFromIP()" [disabled]="isCreateNcDisable" ><div class="fixed-length" style="width:200px;">{{vari[0].CREATE_NC}}</div></button>
                 </div>
                 <!-- <div class="col-md-12" style="padding-top:10px;">
                     <button type="button" class="btn btn-primary" [disabled]="true" attr.title="{{vari[0].REVERSE}}"><div class="fixed-length" style="width:200px;">{{vari[0].REVERSE}}</div></button>
@@ -240,7 +237,6 @@
                     [gridContainer]="ipInspectResultNonTraceGridContainer" 
                     [gridConfig]="ipInspectResultNonTraceGridConfig" 
                     [results]="ipInspectResultNonTraceGridData" 
-                    [gridcanedit]="ipInspectResultNonTracegridCanEdit"
                     [lang]="vari[0]">
                 </tip-grid-angular>
             </div>
@@ -273,14 +269,14 @@
             <div class="modal-body">
                 <div class="row margin-btn-rows">
                     <div class="col-sm-12">
-                        <tip-grid-angular [gridContainer]="createNcPromptGridContainer" [gridConfig]="createNcPromptGridConfiguration" [results]="openNcList"></tip-grid-angular> 
+                        <tip-grid-angular #createNcPromptGrid [gridContainer]="createNcPromptGridContainer" [gridConfig]="createNcPromptGridConfiguration" [results]="openNcList"></tip-grid-angular> 
                     </div>
                 </div>
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn-sm btn-primary" data-dismiss="modal" >{{ vari[0].CANCEL }}</button>
-                <button type="button" class="btn-sm" (ngClick)="addToExistingNc()">{{ vari[0].ADD_TO_EXISTING }}</button>
-                <button type="button" class="btn-sm" data-dismiss="modal" (ngClick)="createNewNC()">{{ vari[0].CREATE_NEW_NC }}</button> 
+                <button type="button" class="btn-sm" (click)="addToExistingNc()">{{ vari[0].ADD_TO_EXISTING }}</button>
+                <button type="button" class="btn-sm" data-dismiss="modal" (click)="createNewNC()">{{ vari[0].CREATE_NEW_NC }}</button> 
             </div>
         </div>
     </div>
@@ -296,13 +292,13 @@
             <div class="modal-body">
                 <div class="row margin-btn-rows">
                     <div class="col-sm-12">
-                        <tip-grid-angular [gridContainer]="selectCriteriaGridContainer" [gridConfig]="selectCriteriaGridConfig" [results]="criteriaSelectGridData"></tip-grid-angular> 
+                        <tip-grid-angular #selectCriteriaGridContainer [gridContainer]="selectCriteriaGridContainer" [gridConfig]="selectCriteriaGridConfig" [results]="criteriaSelectGridData"></tip-grid-angular> 
                     </div>
                 </div>
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn-sm btn-primary" data-dismiss="modal" >{{ vari[0].CANCEL }}</button>
-                <button type="button" class="btn-sm" data-dismiss="modal" (ngClick)="addToExistingNcOrCreateNC()" [disabled]="!hasSelected">{{ vari[0].CREATE_NC }}</button> 
+                <button type="button" class="btn-sm" data-dismiss="modal" (click)="addToExistingNcOrCreateNC()" [disabled]="!hasSelected">{{ vari[0].CREATE_NC }}</button> 
             </div>
         </div>
     </div>
@@ -325,7 +321,7 @@
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn-sm" data-dismiss="modal" >{{vari[0].CANCEL}}</button>
-                <button type="button" class="btn-sm btn-primary" data-dismiss="modal" [disabled]="false" (ngClick)="ncTypeSelectClickOk()">{{vari[0].OK}}</button>
+                <button type="button" class="btn-sm btn-primary" data-dismiss="modal" [disabled]="false" (click)="ncTypeSelectClickOk()">{{vari[0].OK}}</button>
             </div>
         </div>
     </div>
@@ -374,7 +370,7 @@
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-default" data-dismiss="modal" >Cancel</button>
-                <button id="createOrUpdateNc" type="button" class="btn btn-default" (ngClick)="createNonSNNCFromIP()">Create NC</button>            
+                <button id="createOrUpdateNc" type="button" class="btn btn-default" (click)="createNonSNNCFromIP()">Create NC</button>            
             </div>
         </div>
     </div>
@@ -394,7 +390,7 @@
                 (focus)="helpModalListener(vari[0].QUANTITY, 'Quantity', 'a1c309474a6f028812068e8e9b90a1e3082b9016b803f60cf51ab2bec36a6201:7')">
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-md btn-sm btn-primary" (ngClick)="executeSplit()">{{vari[0].OK}}</button>
+                <button type="button" class="btn btn-md btn-sm btn-primary" (click)="executeSplit()">{{vari[0].OK}}</button>
                 <button type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal">{{vari[0].CANCEL}}</button>
             </div>
         </div>
@@ -409,8 +405,8 @@
                 {{warningMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal" (ngClick)="modalContinue()">{{vari[0].YES}}</button>
-                <button type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal" (ngClick)="modalNo()">{{vari[0].NO}}</button>
+                <button type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal" (click)="modalContinue()">{{vari[0].YES}}</button>
+                <button type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal" (click)="modalNo()">{{vari[0].NO}}</button>
             </div>
         </div>
     </div>
@@ -423,7 +419,7 @@
                 {{warningMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal" (ngClick)="warnClick()">{{vari[0].OK}}</button>
+                <button type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal" (click)="warnClick()">{{vari[0].OK}}</button>
             </div>
         </div>
     </div>
@@ -440,23 +436,23 @@
                 <div class="row">
                     <div class="col-sm-6 form-group">
                         <label>{{vari[0].SERIAL_NUMBER}}</label>
-                        <input type="text" class="form-control" [(ngModel)]="ipResultTransRow.serialNum" readonly name="none" autocomplete="off"
+                        <input type="text" class="form-control" [ngModel]="ipResultTransRow.serialNum" readonly name="none" autocomplete="off"
                         (focus)="helpModalListener(vari[0].SERIAL_NUMBER, 'Serial_Number_Global', 'a1c309474a6f028812068e8e9b90a1e3082b9016b803f60cf51ab2bec36a6201:8')" >
                     </div>
                     <div class="col-sm-6 form-group">
                         <label>{{vari[0].PART_NUMBER}}</label>
-                        <input type="text" class="form-control" [(ngModel)]="ipResultTransRow.partNumber" readonly name="none" autocomplete="off"
+                        <input type="text" class="form-control" [ngModel]="ipResultTransRow.partNumber" readonly name="none" autocomplete="off"
                         (focus)="helpModalListener(vari[0].PART_NUMBER, 'Part_Number', 'a1c309474a6f028812068e8e9b90a1e3082b9016b803f60cf51ab2bec36a6201:9')">
                     </div>
                     <div class="col-sm-6 form-group">
                         <label>{{vari[0].WORK_ORDER}}</label>
-                        <input type="text" class="form-control" [(ngModel)]="inspectionData.ipRec.workOrder" readonly name="none" autocomplete="off"
+                        <input type="text" class="form-control" [ngModel]="inspectionData.ipRec.workOrder" readonly name="none" autocomplete="off"
                         (focus)="helpModalListener(vari[0].WORK_ORDER, 'Work_Order', 'a1c309474a6f028812068e8e9b90a1e3082b9016b803f60cf51ab2bec36a6201:10')" >
                     </div>    
                 </div>
                 <div class="row">
                     <div class="col-sm-12">
-                        <tip-grid-angular
+                        <tip-grid-angular #traceableHistoryListGrid
                             [gridContainer]="traceableHistoryListGridContainer"
                             [gridConfig]="traceableHistoryListGridConfig"
                             [results]="traceableHistoryListGridData">
@@ -522,7 +518,7 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal" (ngClick)="validateRequiredTools(true)">{{vari[0].YES}}</button>
+                <button type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal" (click)="validateRequiredTools(true)">{{vari[0].YES}}</button>
                 <button type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal">{{vari[0].NO}}</button>
             </div>
         </div>
@@ -603,7 +599,7 @@
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-default" data-dismiss="modal" attr.title="{{vari[0].CANCEL}}">{{ vari[0].CANCEL }}</button>
-                <button type="button" class="btn btn-primary" (ngClick)="retrivePartRev()" attr.title="{{vari[0].OK}}">{{ vari[0].APPLY }}</button>
+                <button type="button" class="btn btn-primary" (click)="retrivePartRev()" attr.title="{{vari[0].OK}}">{{ vari[0].APPLY }}</button>
             </div>
         </div>
     </div>
@@ -617,8 +613,8 @@
                 {{defaultOperationWarningMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-default"  attr.title="{{vari[0].YES}}" (ngClick)="useDefaultOpCode(true)"><div class="fixed-length" style="width: 55px;">{{ vari[0].YES}}</div></button>
-                <button type="button" class="btn btn-primary" attr.title="{{vari[0].NO}}" (ngClick)="useDefaultOpCode(false)"><div class="fixed-length" style="width: 30px;" >{{vari[0].NO}}</div></button>
+                <button type="button" class="btn btn-default"  attr.title="{{vari[0].YES}}" (click)="useDefaultOpCode(true)"><div class="fixed-length" style="width: 55px;">{{ vari[0].YES}}</div></button>
+                <button type="button" class="btn btn-primary" attr.title="{{vari[0].NO}}" (click)="useDefaultOpCode(false)"><div class="fixed-length" style="width: 30px;" >{{vari[0].NO}}</div></button>
             </div>
         </div>
     </div>
@@ -632,8 +628,8 @@
                 {{warningMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-default"  attr.title="{{vari[0].YES}}" (ngClick)="useTraceableBOM(true)"><div class="fixed-length" style="width: 55px;">{{ vari[0].YES}}</div></button>
-                <button type="button" class="btn btn-primary" attr.title="{{vari[0].NO}}" (ngClick)="useTraceableBOM(false)"><div class="fixed-length" style="width: 30px;" >{{vari[0].NO}}</div></button>
+                <button type="button" class="btn btn-default"  attr.title="{{vari[0].YES}}" (click)="useTraceableBOM(true)"><div class="fixed-length" style="width: 55px;">{{ vari[0].YES}}</div></button>
+                <button type="button" class="btn btn-primary" attr.title="{{vari[0].NO}}" (click)="useTraceableBOM(false)"><div class="fixed-length" style="width: 30px;" >{{vari[0].NO}}</div></button>
             </div>
         </div>
     </div>
@@ -647,7 +643,7 @@
                 {{validationWarningMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal" (ngClick)="warningResponse()">{{vari[0].OK}}</button>
+                <button type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal" (click)="warningResponse()">{{vari[0].OK}}</button>
             </div>
         </div>
     </div>
@@ -659,8 +655,8 @@
                 {{validationWarningMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal" (ngClick)="modalResponseYes()">{{vari[0].YES}}</button>
-                <button type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal" (ngClick)="warningResponse()">{{vari[0].NO}}</button>
+                <button type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal" (click)="modalResponseYes()">{{vari[0].YES}}</button>
+                <button type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal" (click)="warningResponse()">{{vari[0].NO}}</button>
             </div>
         </div>
     </div>
@@ -692,7 +688,7 @@
                 <br/>
                 <div class="row">
                     <div class="col-sm-12"> 
-                        <tip-grid-angular
+                        <tip-grid-angular #selectBOMPartRevGrid
                             [gridContainer]="selectBOMPartRevContainer"
                             [gridConfig]="bomPartRevGridConfig"
                             results= "snBOMUpperList"
@@ -704,7 +700,7 @@
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-md btn-sm btn-primary" (mousedown)="cancelPartRevSelect()">{{vari[0].CANCEL}}</button>
-                <button type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal" (ngClick)="partRevFromModal()">{{vari[0].OK}}</button>
+                <button type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal" (click)="partRevFromModal()">{{vari[0].OK}}</button>
             </div>
         </div>
     </div>
@@ -718,8 +714,8 @@
                 {{partRevWarningMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal" (ngClick)="noTcBomModalResponseYes()">{{vari[0].YES}}</button>
-                <button type="button" class="btn btn-md btn-sm btn-primary" (ngClick)="noTcBomWarningResponse()">{{vari[0].NO}}</button>
+                <button type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal" (click)="noTcBomModalResponseYes()">{{vari[0].YES}}</button>
+                <button type="button" class="btn btn-md btn-sm btn-primary" (click)="noTcBomWarningResponse()">{{vari[0].NO}}</button>
             </div>
         </div>
     </div>
@@ -733,8 +729,8 @@
                 {{partRevWarningMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal" (ngClick)="singleTcBomModalResponseYes()">{{vari[0].YES}}</button>
-                <button type="button" class="btn btn-md btn-sm btn-primary" (ngClick)="singleTcBomWarningResponse()">{{vari[0].NO}}</button>
+                <button type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal" (click)="singleTcBomModalResponseYes()">{{vari[0].YES}}</button>
+                <button type="button" class="btn btn-md btn-sm btn-primary" (click)="singleTcBomWarningResponse()">{{vari[0].NO}}</button>
             </div>
         </div>
     </div>
@@ -825,7 +821,7 @@
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal">{{vari[0].CANCEL}}</button>
-                <button type="button" class="btn btn-md btn-sm btn-primary" (ngClick)="faiCompletionOK()">{{vari[0].OK}}</button>
+                <button type="button" class="btn btn-md btn-sm btn-primary" (click)="faiCompletionOK()">{{vari[0].OK}}</button>
             </div>
         </div>
     </div>
@@ -905,11 +901,11 @@
                         <label>{{vari[0].OPEN_CLOSED_HISTORY_RECORDS}} </label>
                     </div>
                     <div class="col-xs-3 col-md-3 col-lg-3">
-                        <button type="button" class="btn-sm btn-primary pull-right" (ngClick)="getAllHistory(vm)" data-dismiss="modal" [disabled]="false">{{vari[0].ALL_HISTORY}}</button>
+                        <button type="button" class="btn-sm btn-primary pull-right" (click)="getAllHistory(vm)" data-dismiss="modal" [disabled]="false">{{vari[0].ALL_HISTORY}}</button>
                     </div>
                 </div>
                 <div *ngIf="!showLimitedRecord" style="display: inline-block" class="pull-right">
-                    <button type="button" class="btn-sm btn-primary" (ngClick)="getLimitedHistory(vm)" data-dismiss="modal" [disabled]="false">{{vari[0].LIMIT_HISTORY}}</button>
+                    <button type="button" class="btn-sm btn-primary" (click)="getLimitedHistory(vm)" data-dismiss="modal" [disabled]="false">{{vari[0].LIMIT_HISTORY}}</button>
                 </div>
             </div>
             <div class="modal-body">
@@ -925,7 +921,7 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn-sm btn-primary" (ngClick)="closeHistoryModal()" data-dismiss="modal" [disabled]="false" style="margin-right: 15px;">{{vari[0].OK}}</button>
+                <button type="button" class="btn-sm btn-primary" (click)="closeHistoryModal()" data-dismiss="modal" [disabled]="false" style="margin-right: 15px;">{{vari[0].OK}}</button>
             </div>
         </div>
     </div>
