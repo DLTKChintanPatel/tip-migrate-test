@@ -29,7 +29,6 @@ export type DmDomainEvents = "SELECTED_ROW_CHANGED" | "DM_CANCEL_CHANGES" | "DM_
 export class DmProcessDomain extends EventQueueService<DmDomainEvents,any> implements DomainInterface{
     dmResults: DmDocument[];
     dmType: DmType;
-    dmSerailMasterList: any;
     currentDmRecordIndex: number;
     currentGridResults: DmDocument[];
     selectedListRow: DmDocument;
@@ -40,26 +39,22 @@ export class DmProcessDomain extends EventQueueService<DmDomainEvents,any> imple
     createNewDisable: boolean;
     saveDataDisable: boolean;
     screenViewOnly: boolean;
-    fracasIdentifierList: any[];
+    fracasIdentifierList: string[];
     lockedDmsn: number;
-    filenameUpload: any;
     allAttachmentBarComponents: TipAttachmentBarComponent[];
     sessionVariables: any;
     gridSettings: any;
     loginIdGridData: GApprGroupsToLoginRel[];
     defaultContacts: SupplierContactDTO[];
-    loginIdDefer: any;
     dmData: ExtendedDmData;
     copyDmData: ExtendedDmData;
     userData: any;
-    dmRecord: any;
-    memoMap: Map<string, any>;
     userHasViewAccessDmType: boolean;
     obsoleteDis: boolean;
     supplierRestrictionObj: SupplierRestrictionObj;
     dmCreating: boolean;
     lockedByOther: boolean;
-    lastQuery: any;
+    lastQuery: QueryBuilderQueryType;
     deleteDisable: boolean;
     sName: string;
     recordLockStatusMessage: string;
@@ -93,7 +88,6 @@ export class DmProcessDomain extends EventQueueService<DmDomainEvents,any> imple
     poNumberFindForm = new LazyLoadedChildHelper<PoNumberFindFormComponent>();
     locationFindForm = new LazyLoadedChildHelper<LocationFindFormComponent>();
     relationDataEdited: boolean;
-    findFormLoaded: any;
     
     constructor() {
         super();
@@ -185,12 +179,8 @@ export class DmProcessDomain extends EventQueueService<DmDomainEvents,any> imple
     clear(): void {
         this.dmType = {};
         this.dmData = {};
-        this.dmRecord = {};
-        this.dmSerailMasterList = {};
-        this.clearMemoText();
         this.dmResults = [];
         this.dmType = {};
-        this.dmSerailMasterList = {};
         this.currentDmRecordIndex = 0;
         this.currentGridResults = [];
         this.selectedListRow = null;
@@ -202,7 +192,6 @@ export class DmProcessDomain extends EventQueueService<DmDomainEvents,any> imple
         this.isProcessEnable = false;
         this.createNewDisable = false;
         this.saveDataDisable = true;
-        this.filenameUpload = null;
         this.screenViewOnly = false;
         this.allAttachmentBarComponents = [];
 
@@ -210,7 +199,6 @@ export class DmProcessDomain extends EventQueueService<DmDomainEvents,any> imple
         this.gridSettings = {};
         this.loginIdGridData = [];
         this.defaultContacts = [];
-        this.loginIdDefer = null;
 
         this.dmData = {
             "dmRecord":     {},
@@ -282,11 +270,11 @@ export class DmProcessDomain extends EventQueueService<DmDomainEvents,any> imple
         return this.currentGridResults;
     }
 
-    getSelectedListRow(): any {
+    getSelectedListRow(): DmDocument {
         return this.selectedListRow;
     }
 
-    setSelectedListRow(selectedListRow): void {
+    setSelectedListRow(selectedListRow: DmDocument): void {
         this.selectedListRow = selectedListRow;
     }
 
@@ -304,39 +292,6 @@ export class DmProcessDomain extends EventQueueService<DmDomainEvents,any> imple
 
     setGridSetting(): any {
         return this.gridSettings;
-    }
-
-    getMemoText(keyString: string): any {
-        if (!this.memoMap) {
-            this.memoMap = new Map();
-            $log.info("new memoMap");
-        }
-        let retval = null;
-        if (this.memoMap.has(keyString)) {
-            $log.info("getMemoText: ", this.memoMap);
-            retval = this.memoMap.get(keyString);
-        }
-        $log.info("getMemoText retval: ", retval);
-        return retval;
-    }
-
-    setMemoText(keyString: string, keyValue: any): void {
-        if (!this.memoMap) {
-            this.memoMap = new Map();
-            $log.info("new memoMap");
-        }
-        $log.info("setMemoText: ", keyString, keyValue);
-        this.memoMap.set(keyString, keyValue);
-        $log.info("setMemoText: ", this.memoMap);
-    }
-
-    clearMemoText(): void {
-        if (!this.memoMap) {
-            this.memoMap = new Map();
-            $log.info("new memoMap");
-        }
-        $log.info("clearMemoText");
-        this.memoMap.clear();
     }
 
     getProcessEnabled(): boolean {

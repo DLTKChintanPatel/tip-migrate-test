@@ -26,7 +26,7 @@ export class DmActionHistory extends DmProcessCommonController implements OnInit
     screenIsViewOnly: boolean;
     firstLoad: boolean;
     repaintGrid: boolean;
-    selectedListRow: any;
+    selectedListRow: DmAging;
     dmActionHistoryData: DmAging[];
     dmActionHistoryGridContainer: string;
     dmActionHistoryGenericName: string;
