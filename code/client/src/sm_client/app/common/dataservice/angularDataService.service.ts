@@ -1823,6 +1823,16 @@ import { CaClsLetterRequestDTO } from './dto/caClsLetterRequestDTO.model';
 import { CaClsLetterResponseDTO } from './dto/caClsLetterResponseDTO.model';
 import { UserSettingsRequestDTO } from './dto/userSettingsRequestDTO.model';
 import { UserSettingsResponseDTO } from './dto/userSettingsResponseDTO.model';
+import { AllowedModulesRequestDTO } from './dto/allowedModulesRequestDTO.model';
+import { AllowedModulesResponseDTO } from './dto/allowedModulesResponseDTO.model';
+import { MenuItemAccessRequestDTO } from './dto/menuItemAccessRequestDTO.model';
+import { MenuGtAccessListResponseDTO } from './dto/menuGtAccessListResponseDTO.model';
+import { SecurityGroupListRequestDTO } from './dto/securityGroupListRequestDTO.model';
+import { SecurityGroupListResponseDTO } from './dto/securityGroupListResponseDTO.model';
+import { CopyMenuItemAccessRequestDTO } from './dto/copyMenuItemAccessRequestDTO.model';
+import { AcMenuItemListResponseDTO } from './dto/acMenuItemListResponseDTO.model';
+import { SaveModuleAccessRequestDTO } from './dto/saveModuleAccessRequestDTO.model';
+import { MenuItemAccessSaveResponceDTO } from './dto/menuItemAccessSaveResponceDTO.model';
 
 
 const HTTP = new WeakMap();
@@ -7800,6 +7810,31 @@ getExportLicenseAuditTrailData(params: ExportLicenseGetRequestDTO) {
                 }
             }
         });
+    }
+
+    getAllowedModules(params: AllowedModulesRequestDTO) {
+        return this.doPut<AllowedModulesResponseDTO>("getAllowedModules", params);
+    }
+
+    getMenuGtAccessList(params: MenuItemAccessRequestDTO) {
+        return this.doPut<MenuGtAccessListResponseDTO>('getmenugtaccesslist', params);
+    }
+
+    // Security Group List
+    getSecurityGroupList(params: SecurityGroupListRequestDTO) {
+        return this.doPut<SecurityGroupListResponseDTO>('getsecuritygrouplist', params);
+    }
+
+    copyMenuItemAccess(params: CopyMenuItemAccessRequestDTO) {
+        return this.doPut<SuccessDTO>("ac/copyMenuItemAccess", params);
+    }
+
+    getMenuItemAccessList(params: MenuItemAccessRequestDTO) {
+        return this.doPut<AcMenuItemListResponseDTO>('getmenuitemaccesslist', params);
+    }
+
+    saveMenuItemAccessList(params: SaveModuleAccessRequestDTO) {
+        return this.doPut<MenuItemAccessSaveResponceDTO>('savemenuitemaccesslist', params);
     }
 
 }
