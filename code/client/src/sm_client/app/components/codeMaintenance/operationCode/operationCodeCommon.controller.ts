@@ -12,10 +12,8 @@ import BaseComponentController from '../../baseComponent.controller';
 import { OperationCodeService } from './operationCode.service';
 import { OperationCodeDomain } from './operationCode.domain';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
-import { MdManufacturingPlanDomain } from '../../masterData/mdManufacturingPlan/mdManufacturingPlantemp.domain';
+import { MdManufacturingPlanDomain } from '../../masterData/mdManufacturingPlan/mdManufacturingPlan.domain';
 import { LoadLayoutRequestDTO } from '../../../common/dataservice/dto/loadLayoutRequestDTO.model';
-
-
 
 export class OperationCodeCommonController extends  BaseComponentController  {
     isFromMfgPlan: boolean;

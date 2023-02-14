@@ -26,6 +26,7 @@ import { LoadLayoutRequestDTO } from '../common/dataservice/dto/loadLayoutReques
 import { SaveLayoutRequestDTO } from '../common/dataservice/dto/saveLayoutRequestDTO.model';
 import { SupplierRestrictionObj } from '../types/tipBasicTypes';
 
+
 export type StateTransitionInfo = {
     leavingState: string,
     goingToState: string,
@@ -81,6 +82,7 @@ class BaseComponentController {
         this.enums = new Enums();
         this.rootScope = this.tipSharedService?.rootScope;
         this.eventQueueServiceSubscriptions = [];
+       
         //Added to clear domain on business Unit change
         this.userData = dataService.getUser().getUserData();
         if (domain) {
@@ -1356,7 +1358,43 @@ class BaseComponentController {
             return true;
         }
     }
+
+    validateOperationStepsList(opStepsList) {
+        opStepsList.sort((a, b)=> {
+            if (a.stepOrder < b.stepOrder) {
+                return -1;
+            } else if (a.stepOrder > b.stepOrder) {
+                return 1;
+            } else {
+                return a.stepOrderSub - b.stepOrderSub;
+            }
+        });
+        let warningMessages: string[] = [];
+        let messageDialogBoxService = this.tipSharedService.messageDialogBoxService;
+        for (let opStepIndex = 0; opStepIndex < opStepsList.length; opStepIndex++) {
+            if (opStepsList[opStepIndex].stepOrderSub === 1 && opStepsList[opStepIndex].launchExternalType === 'P') {
+                let currentStepOrder = opStepsList[opStepIndex].stepOrder;
+                opStepIndex++;
+                while (opStepIndex < opStepsList.length && currentStepOrder === opStepsList[opStepIndex].stepOrder) {
+                    if (opStepsList[opStepIndex].stepOrderSub > 1 && opStepsList[opStepIndex].fromHost === 'T') {
+                        let warningMessage = this.vari[0].VALIDATE_OPERATION_STEP_RELATION_FOR_PARENT_OPERATION;
+                        warningMessage = warningMessage.replace(/%1%/g, currentStepOrder)
+                            .replace(/%2%/g, opStepsList[opStepIndex].stepOrderSub);
+                        warningMessages.push(warningMessage);
+                    }
+                    opStepIndex++;
+                }
+                opStepIndex--;
+            }
+        }
+        if (warningMessages.length) {
+            messageDialogBoxService.show(warningMessages);
+            return false;
+        }
+        return true;
+    }
 }
+
 
 export default BaseComponentController;
 
