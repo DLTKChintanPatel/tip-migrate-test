@@ -1,4 +1,4 @@
-// LINT_TAG 117AD19711389B481517DDCF19628782857845C9F0AB83B9C8236FAD6581D9F9
+// LINT_TAG BB2671D2AE033DA4631C6BAEB8DD056C7985ED9CE388D8F22CD45730C3C41F6
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -7,15 +7,17 @@ import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
 import * as dx from 'devextreme/dist/js/dx.all';
 import Grid from '../../../../grid/grid';
-import specificCriteriaListService from '../../../../codeMaintenance/specificCriteria/specificCriteriaList/specificCriteriaList.svc';
+// import specificCriteriaListService from '../../../../codeMaintenance/specificCriteria/specificCriteriaList/specificCriteriaList.svc';
 // merged in from .component.js
-import controller from '../../../../codeMaintenance/specificCriteria/specificCriteriaList/specificCriteriaList.controller';
-import template from '../../../../codeMaintenance/specificCriteria/specificCriteriaList/specificCriteriaList.html-modified.js';
+// import controller from '../../../../codeMaintenance/specificCriteria/specificCriteriaList/specificCriteriaList.controller';
+// import template from '../../../../codeMaintenance/specificCriteria/specificCriteriaList/specificCriteriaList.html-modified.js';
+import { SpecificCriteriaList } from './../../../../codeMaintenance/specificCriteria/specificCriteriaList/specificCriteriaList.component';
+import { SpecificCriteriaListService } from './../../../../codeMaintenance/specificCriteria/specificCriteriaList/specificCriteriaList.service';
 
 let specificCriteriaListComponent = function() {
     return {
-        template,
-        controller,
+        "template":         '<div></div>',    // Need to add template from SpecificCriteriaList when migrating to angular
+        SpecificCriteriaList,
         "restrict":         'E',
         "controllerAs":     'vm',
         "scope":            {},
@@ -39,6 +41,6 @@ let specificCriteriaList = angular.module('workOrderStepSpecCritList', [
             });
     })
     .directive('workorderstepspeccritlist', specificCriteriaListComponent)
-    .factory('specificCriteriaListService', specificCriteriaListService.factory);
+    .factory('specificCriteriaListService', SpecificCriteriaListService.factory);
 
 export default specificCriteriaList;

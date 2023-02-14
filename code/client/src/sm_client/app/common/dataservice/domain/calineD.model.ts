@@ -31,7 +31,7 @@ export interface CalineD extends DomainBase {
     isContainTextRevised?: string;
     isContainAttachmentRevised?: string;
     d2ProblemDefined?: string;
-    dateContainmentDue?: string;
+    dateContainmentDue?: string|Date;
     isLetterDeleted?: string;
     defectLocation?: string;
     riskCompleted?: string;
@@ -46,4 +46,7 @@ export interface CalineD extends DomainBase {
     eraText?: string;
     containmentText?: string;
     riskAssessmentText?: string;
+    discrepSourceBU?: string;
+	discrepSourceModule?: string;
+	discrepSourceMtsn?: number;
 }

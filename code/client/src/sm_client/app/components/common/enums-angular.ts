@@ -1,6 +1,8 @@
 // LINT_TAG 85794C45228F3DAD17441D3DA8C44822877810940DEF3E359C5BDC31F659755
 'use strict';
 
+import { BasicDropdownElement } from "../../types/tipBasicTypes";
+
 
 
 
@@ -844,6 +846,7 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   PROGRAM_TO_NOTIFICATION_GROUP_RELATION_GRID_CONTAINER = "programToNotificationRelationGridContainer",
   PROGRAM_TO_NOTIFICATION_GROUP_RELATION_GRID_GENERIC_NAME = "programToNotificationGridGenericName",
 
+
   TRACEABLE_BOM_UPPER_HISTORY_GRID_CONTAINER = "traceableBOMUpperHistoryGridContainer",
   TRACEABLE_BOM_UPPER_HISTORY_GRID_GENERIC_NAME = "traceableBOMUpperHistoryGridGenericName",
   TRACEABLE_BOM_LOWER_HISTORY_GRID_CONTAINER = "traceableBOMLowerHistoryGridContainer",
@@ -865,6 +868,18 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
     //Spc Parameters Revision History
     SPC_PARAMETERS_REVISION_HISTORY_GRID_CONTAINER = "spcParametersRevisionHistoryGridContainer",
     SPC_PARAMETERS_REVISION_HISTORY_GRID_GENERIC_NAME = "spcParametersRevisionHistoryGridGenericName",
+    
+    // Change Management.
+    CHANGE_MANAGEMENT_LIST_GRID_CONTAINER = "cmListGridContainer",
+    CHANGE_MANAGEMENT_LIST_GRID_GENERIC_NAME = "cmListGridGenericName",
+    CHANGE_MANAGEMENT_TYPE_LIST_GRID_CONTAINER = "cmTypeListGridContainer",
+    CHANGE_MANAGEMENT_TYPE_LIST_GRID_GENERIC_NAME = "cmTypeListGridGenericName",
+    //CM Subscription Grid
+    CM_SUBSCRIPTION_GRID_CONTAINER = "cmSubscriptionGridContainer",
+    CM_SUBSCRIPTION_GRID_GENERIC_NAME = "cmSubscriptionGridGenericName",
+    // CM History Grid
+    CM_ACTION_HISTORY_GRID_CONTAINER = "cmActionHistoryGridContainer",
+    CM_ACTION_HISTORY_GENERIC_NAME = "cmActionHistoryGenericName",
 
     //TM Skill Level
     TM_SKILL_LEVEL_LIST_GRID_CONTAINER = "tmSkillLevelListGridContainer",
@@ -880,8 +895,267 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
     COUTRSE_TEMP_LIST_GRID_CONTAINER = "courseTempListGridContainer",
     COURSE_TEMP_LIST_GENERIC_NAME = "courseTempListGenericName",
     ASSET_INVENTORY_LIST_GENERIC_NAME = "assetInventoryListGenericName",
-    ASSET_INVENTORY_LIST_GRID_CONTAINER = "assetInventoryGridContainer"
+    ASSET_INVENTORY_LIST_GRID_CONTAINER = "assetInventoryGridContainer",
+
+  // AC > Login ID
+  ACCESS_CONTROL_LOGIN_ID_LIST_GRID_CONTAINER = "accessControlLoginIdListGridContainer",
+  ACCESS_CONTROL_LOGIN_ID_LIST_GENERIC_NAME = "accessControlLoginIdListGenericName",
+  LOGIN_ID_COUNTRY_CODE_LIST_GRID_CONTAINER = "loginIdCountryCodeListGridContainer",
+  LOGIN_ID_COUNTRY_CODE_LIST_GENERIC_NAME = "loginIdCountryCodeList",
+  LOGIN_ID_ASSOCIATION_LIST_GRID_CONTAINER = "loginIdAssociationistGridContainer",
+  LOGIN_ID_ASSOCIATION_LIST_GENERIC_NAME = "loginIdAssociationList",
+  LOGIN_ID_COUNTRY_CODE_AUDIT_TRAIL_LIST_GRID_CONTAINER = "loginIdCountryCodeAuditTrailListGridContainer",
+  LOGIN_ID_COUNTRY_CODE_AUDIT_TRAIL_LIST_GENERIC_NAME = "loginIdCountryCodeAuditTrailList",
+  LOGIN_ID_ASSOCIATION_AUDIT_TRAIL_LIST_GRID_CONTAINER = "loginIdAssociationAuditTrailListGridContainer",
+  LOGIN_ID_ASSOCIATION_AUDIT_TRAIL_LIST_GENERIC_NAME = "loginIdAssociationAuditTrailList",
+  LOGIN_ID_AUDIT_TRAIL_LIST_GRID_CONTAINER = "loginIdAuditTrailListGridContainer",
+  LOGIN_ID_AUDIT_TRAIL_LIST_GENERIC_NAME = "loginIdAuditTrailList",
+  CURRENT_BUSINESS_UNIT_AUDIT_TRAIL_LIST_GRID_CONTAINER = "currentBusinessUnitAuditTrailListGridContainer",
+  CURRENT_BUSINESS_UNIT_AUDIT_TRAIL_LIST_GENERIC_NAME = "currentBusinessUnitAuditTrailList",
+  ALL_BUSINESS_UNIT_LIST_GRID_CONTAINER = "allBusinessUnitListGridContainer",
+  ALL_BUSINESS_UNIT_LIST_GRID_GENERIC_NAME = "allBusinessUnitListGridGenericName",
+  LOGIN_ID_SECURITY_GROUP_LIST_GRID_CONTAINER = "loginIdSecurityGroupListGridContainer",
+  LOGIN_ID_SECURITY_GROUP_LIST_GENERIC_NAME = "loginIdSecurityGroupList",
+  SECURITY_GROUP_AUDIT_TRAIL_GRID_CONTAINER = "securityGroupAuditTrailGridContainer",
+  SECURITY_GROUP_AUDIT_TRAIL_GENERIC_NAME = "securityGroupAuditTrail",
+  ACCESS_CONTROL_LOGIN_ID_LIST_PIVOT_CONTAINER = 'acLoginIdListPivotContainer',
+  ACCESS_CONTROL_LOGIN_ID_LIST_PIVOT_GENERIC_NAME = 'acLoginIdListPivotGenericName',
+
+  //supplierAccess
+  LOGIN_ID_SUPPLIER_ACCESS_GRID_CONTAINER = "loginIdSupplierAccessGridContainer",
+  LOGIN_ID_SUPPLIER_ACCESS_GENERIC_NAME = "loginIdSupplierAccessGenericName",
+  LOGIN_ID_SUPPLIER_HISTORY_GRID_CONTAINER = "loginIdSupplierHistoryGridContainer",
+  LOGIN_ID_SUPPLIER_HISTORY_GENERIC_NAME = "loginIdSupplierHistoryGenericName",
+  LOGIN_ID_ALL_BUSINESS_UNITS_GRID_CONTAINER = "loginIdSupplierAllBusinessUnitsGridContainer",
+  LOGIN_ID_ALL_BUSINESS_UNITS_GENERIC_NAME = "loginIdSupplierAllBusinessUnitsGenericName",
+
+  //projectAccess
+  LOGIN_ID_PROJECT_ACCESS_GRID_CONTAINER = "loginIdProjectAccessGridContainer",
+  LOGIN_ID_PROJECT_ACCESS_GENERIC_NAME = "loginIdProjectAccessGenericName",
+  LOGIN_ID_PROJECT_HISTORY_GRID_CONTAINER = "loginIdProjectHistoryGridContainer",
+  LOGIN_ID_PROJECT_HISTORY_GENERIC_NAME = "loginIdProjectHistoryGenericName",
+  LOGIN_ID_PROJECT_ALL_BUSINESS_UNITS_GRID_CONTAINER = "loginIdProjectAllBusinessUnitsGridContainer",
+  LOGIN_ID_PROJECT_ALL_BUSINESS_UNITS_GENERIC_NAME = "loginIdProjectAllBusinessUnitsGenericName",
+
+      // program code access
+
+  LOGIN_ID_PROGRAM_CODE_ACCESS_GRID_CONTAINER = "loginIdProgramCodeAccessGridContainer",
+  LOGIN_ID_PROGRAM_CODE_ACCESS_GENERIC_NAME = "loginIdProgramCodeAccessGenericName",
+  LOGIN_ID_PROGRAM_CODE_HISTORY_GRID_CONTAINER = "loginIdProgramCodeHistoryGridContainer",
+  LOGIN_ID_PROGRAM_CODE_HISTORY_GENERIC_NAME = "loginIdProgramCodeHistoryGenericName",
+  LOGIN_ID_PROGRAM_CODE_ALL_BUSINESS_UNITS_GRID_CONTAINER = "loginIdProgramCodeAllBusinessUnitsGridContainer",
+  LOGIN_ID_PROGRAM_CODE_ALL_BUSINESS_UNITS_GENERIC_NAME = "loginIdProgramCodeAllBusinessUnitsGenericName",
+
+  DM_TYPE_LIST_GRID_CONTAINER = "dmTypeListGridContainer",
+  DM_TYPE_LIST_GRID_GENERIC_NAME = "dmTypeList",
+
+  APPROVAL_GROUP_DM_TYPE_LIST_GRID_CONTAINER = "approvalGroupDMTypeListGridContainer",
+  APPROVAL_GROUP_DM_TYPE_LIST_GRID_GENERIC_NAME = "approvalGroupDMTypeListGeneraicName",
+
+  
+  CATEGORY_DM_TYPE_LIST_GRID_CONTAINER = "dmcategoryTypeListGridContainer",
+  CATEGORY_DM_TYPE_TYPE_LIST_GRID_GENERIC_NAME = "dmcategoryTypeListGridGenericName",
+
+  // Operation Code
+  OPERATION_CODE_DEFECT_RELATION_LIST_GRID_CONTAINER = "operationCodeDefectRelationGridContainer",
+  OPERATION_CODE_DEFECT_RELATION_LIST_GENERIC_NAME = "operationCodeDefectRelation",
+  OPERATION_CODE_LIST_GRID_CONTAINER = "operationCodeListGridContainer",
+  OPERATION_CODE_LIST_GENERIC_NAME = "operationCodeList",
+  PIECE_LEVEL_DATA_CAPTURE_GRID = "pieceLevelDataCaptureGridContainer",
+  OPERATION_CODE_SKILL_LEVEL_RELATION_LIST_GRID_CONTAINER = "operationCodeSkillLevelRelationGridContainer",
+  OPERATION_CODE_SKILL_LEVEL_RELATION_LIST_GENERIC_NAME = "operationCodeSkillLevelRelation",
+  OPERATION_CODE_AUDIT_TRAIL_CONTAINER = "operationCodeAuditTrailContainer",
+  OPERATION_CODE_AUDIT_TRAIL_GENERIC_NAME = "operationCodeDetails",
+  ROUTE_CODE_TEMPLATE_GENERIC_NAME = "routeCodeTemplate",
+  ROUTE_CODE_TEMPLATE_CONTAINER = "routeCodeContainer",
+  OPEN_WORK_ORDER_CONTAINER = "openWorkOrderContainer",
+  OPEN_WORK_ORDER_GENERIC_NAME = "openWorkOrder",
+
+  DATA_SEGMENT_INVENTORY_GRID_CONTAINER = "dataSegmentInvItemNumberGridContainer",
+  DATA_SEGMENT_INVENTORY_GRID_GENERIC_NAME = "dataSegmentTcmTransactionInGenericName",
+  DATA_SEGMENT_RECORD_ASSET_GROUPS_GRID_CONTAINER = "dataSegmentRecordAssetGroupsGridContainer",
+
+  TIME_LAPSE_EVENT_LIST_GRID_CONTAINER = "timeLapseEventListGridContainer",
+  TIME_LAPSE_EVENT_LIST_GENERIC_NAME = "timeLapseEventListGenericName",
+
+  OPERATION_REQUIRED_TOOLS_GRID_CONTAINER = "operatinRequiredToolsGridContainer",
+  OPERATION_REQUIRED_TOOLS_GENERIC_NAME = "operatinRequiredToolsGenericName",
+
+  CUSTOM_DATA_CALC_GRID_CONTAINER = "opCodeCustomDataCalcGridContainer",
+  CUSTOM_DATA_CALC_GENERIC_NAME = "opCodeCustomDataCalcGenericName",
+  RECORD_TOOL_USAGE_GRID_GENERIC_NAME = "recordToolUsageGridContainer",
+  RECORD_TOOL_USAGE_GRID_CONTAINER = "recordToolUsageGridGenericNam",
+
+  // Specific Criteria
+  SPECIFIC_CRITERIA_LIST_GRID_CONTAINER = "specificCriteriaListGridContainer",
+  SPECIFIC_CRITERIA_LIST_GENERIC_NAME = "specificCriteriaListGenericName",
+  SPECIFIC_CRITERIA_USAGE_LIST_GRID_CONTAINER = "specificCriteriaUsageListGridContainer",
+  SPECIFIC_CRITERIA_USAGE_LIST_GENERIC_NAME = "specificCriteriaUsageListGenericName",
+  SPECIFIC_CRITERIA_HISTORY_LIST_GRID_CONTAINER = "specificCriteriaHistoryListGridContainer",
+  SPECIFIC_CRITERIA_HISTORY_LIST_GENERIC_NAME = "specificCriteriaHistoryListGridGenericName",
+  SPECIFIC_CRITERIA_CUSTOM_DATA_GRID_CONTAINER = "specificCritCustomDataGridContainer",
+  SPECIFIC_CRITERIA_CUSTOM_DATA_GRID_GENERIC_NAME = "specificCritCustomDataGridGenericName",
+  SPEC_CRIT_WIZ_LIST_GRID_CONTAINER = "specCriteriaWizListGridContainer",
+  SPEC_CRIT_WIZ_LIST_GENERIC_NAME = "specCriteriaWizListGridGenericName",
+  NEW_SPEC_CRIT_WIZ_LIST_GRID_CONTAINER = "newSpecCriteriaWizListGridContainer",
+  NEW_SPEC_CRIT_WIZ_LIST_GENERIC_NAME = "newSpecCriteriaWizListGridGenericName",
+  PREV_SPEC_CRIT_WIZ_LIST_GRID_CONTAINER = "prevSpecCriteriaWizListGridContainer",
+  PREV_SPEC_CRIT_WIZ_LIST_GENERIC_NAME = "prevSpecCriteriaWizListGridGenericName",
+  // CH Type
+  CH_TYPE_LIST_GRID_CONTAINER = 'chTypeListGridContainer',
+  CH_TYPE_LIST_GRID_GENERIC_NAME = 'chtypelist',
+  COMPLAINT_HANDLING_ACTION_HISTORY_GRID_CONTAINER = "chActionHistoryGridContainer",
+  COMPLAINT_HANDLING_ACTION_HISTORY_GENERIC_NAME = "chActionHistoryGenericName",
+  CH_TYPE_REL_CA_TYPE_GRID_CONTAINER = 'chTypeRelCaTypeGridContainer',
+  CH_TYPE_REL_CA_TYPE_GRID_GENERIC_NAME = 'chTypeRelCaTypeGridGenericName',
+  CH_TYPE_REL_CAUSE_CODE_GRID_CONTAINER = 'chTypeRelCauseCodeGridContainer',
+  CH_TYPE_REL_CAUSE_CODE_GRID_GENERIC_NAME = 'chTypeRelCauseCodeGridGenericName',
+  CH_TYPE_REL_SOURCE_CODE_GRID_CONTAINER = 'chTypeRelSourceCodeGridContainer',
+  CH_TYPE_REL_SOURCE_CODE_GRID_GENERIC_NAME = 'chTypeRelSourceCodeGridGenericName',
+  CH_TYPE_REL_PROCESS_REPORT_TYPE_GRID_CONTAINER = 'chTypeRelProcessReportTypeGridContainer',
+  CH_TYPE_REL_PROCESS_REPORT_TYPE_GRID_GENERIC_NAME = 'chTypeRelProcessReportTypeGridGenericName',
+  CH_TYPE_REL_PRODUCT_GROUP_GRID_CONTAINER = 'chTypeRelProductGroupGridContainer',
+  CH_TYPE_REL_PRODUCT_GROUP_GRID_GENERIC_NAME = 'chTypeRelProductGroupGridGenericName',
+  CH_TYPE_REL_PRODUCT_SUB_GROUP_GRID_CONTAINER = 'chTypeRelProductSubGroupGridContainer',
+  CH_TYPE_REL_PRODUCT_SUB_GROUP_GRID_GENERIC_NAME = 'chTypeRelProductSubGroupGridGenericName',
+  CH_TYPE_REL_PROGRAM_CODE_GRID_CONTAINER = 'chTypeRelProgramCodeGridContainer',
+  CH_TYPE_REL_PROGRAM_CODE_GRID_GENERIC_NAME = 'chTypeRelProgramCodeGridGenericName',
+  CH_TYPE_REL_COMPLAINT_CODE_GRID_CONTAINER = 'chTypeComplaintCodeGridContainer',
+  CH_TYPE_REL_COMPLAINT_CODE_GRID_GENERIC_NAME = 'chTyperelComplaintCodeGridGenericName',
+  CH_TYPE_REL_APPROVAL_GROUP_GRID_CONTAINER = 'chTypeRelApprovalGroupGridContainer',
+  CH_TYPE_REL_APPROVAL_GROUP_GRID_GENERIC_NAME = 'chTypeRelArrovalGroupGridGenericName',
+
+    //CH Grids
+    COMPLAINT_HANDLING_LIST_GRID_CONTAINER = 'chListGridContainer',
+    COMPLAINT_HANDLING_LIST_GENERIC_NAME = 'chlist',
+    CH_SUBSCRIPTION_GRID_CONTAINER = "chSubscriptionGridContainer",
+    CH_SUBSCRIPTION_GRID_GENERIC_NAME = "chSubscriptionGridGenericName",
+    CH_KEY_DATA_GRID_CONTAINER = "keyDataGridContainer",
+    CH_KEY_DATA_GRID_GENERIC_NAMES = "keyDataGridGenericName",
+    CH_LIST_PIVOT_GRID_CONTAINER = "chListPivot",
+    CH_LIST_PIVOT_GRID_GENERIC_NAME = 'chListPivotGeneric',
+    CH_IDENT_TRACE_BY_SERIAL_GRID_CONTAINER = 'traceBySerialGridContainer',
+    CH_IDENT_TRACE_BY_SERIAL_GRID_GENRIC_NAME = 'traceBySerialGridGenericName',
+    CH_PROD_COMP_STANDARD_DISP_GRID_CONTAINER = 'standardDispoGridContainer',
+    CH_PROD_COMP_STANDARD_DISP_GRID_GENERIC_NAME = 'standardDispoGridGenericName',
+    CH_PROD_COMP_SERIAL_ASSIGN_GRID_CONTAINER = 'chProductComplaintSerialAssignGridContainer',
+    CH_PROD_COMP_SERIAL_ASSIGN_GRID_GENERIC_NAME = 'chProductComplaintSerialAssignGridGenericName',
+    CH_PROD_COMP_TRACE_GRID_CONTAINER = 'chProductComplaintTraceGridContainer',
+    CH_PROD_COMP_TRACE_GRID_GENERIC_NAME = 'chProductComplaintTraceGridGenericName',
+    CH_PROD_COMP_LETTER_LIST_GRID_CONTAINER = 'chProductComplaintLetterListGridContainer',
+    CH_PROD_COMP_LETTER_LIST_GRID_GENERIC_NAME = 'chProductComplaintLetterListGridGenericName',
+    CH_PROD_COMP_ASSIGN_GRID_CONTAINER = 'chProductComplaintAssignGridContainer',
+    CH_PROD_COMP_ASSIGN_GRID_GENERIC_NAME = 'chProductComplaintAssignGridGenericName',
+    CH_PROD_COMP_LOGIN_GRID_CONTAINER = 'chProductComplaintLoginIdGridContainer',
+    CH_PROD_COMP_LOGIN_GRID_GENERIC_NAME = 'chProductComplaintLoginIdGridGenericName',
+    CH_CA_CO_LOGIN_GRID_CONTAINER = 'chCauseCorrectiveLoginIdGridContainer',
+    CH_CA_CO_LOGIN_GRID_GENERIC_NAME = 'chCauseCorrectiveLoginIdGridGenericName',
+
+ //Approval Group Maintenance
+  // CM Type
+  CM_TYPE_LIST_GRID_CONTAINER = 'cmTypeListGridContainer',
+  CM_TYPE_LIST_GRID_GENERIC_NAME = 'cmTypeListGridGenericName',
+
+  // CM Type relation approval group
+  CM_TYPE_REL_APPROVAL_GROUP_LIST_GRID_CONTAINER = "cmTypeRelApprovalGroupListGridContainer",
+  CM_TYPE_REL_APPROVAL_GROUP_LIST_GRID_GENERIC_NAME = "cmTypeRelApprovalGroupListGridName",
+
+  // CM Type relation Task Plan Template
+  CM_TYPE_REL_TASK_PLAN_TEMPLATE_GRID_CONTAINER = "cmTypeRelTaskPlanTemplateGridContainer",
+  CM_TYPE_REL_TASK_PLAN_TEMPLATE_GENERIC_NAME = "cmTypeRelTaskPlanTemplateGridName",
+
+  // CM Type Process Report Type grid
+  CM_TYPE_REL_PROCESS_REPORT_LIST_GRID_CONTAINER = "cmTypeRelProcessReportListGridContainer",
+  CM_TYPE_REL_PROCESS_REPORT_LIST_GENERIC_NAME = "cmTypeRelProcessReportListGenericName",
+  
+  // Cm Type CA Type Relation grid
+  CM_TYPE_REL_CA_TYPE_GRID_CONTAINER = "cmTypeRelCaTypeGridContainer",
+  CM_TYPE_REL_CA_TYPE_GRID_GENERIC_NAME = "cmTypeRelCaTypeGridGenericName",
+
+  // CM Processsing List Grid
+  CM_PROCESSING_GRID_CONTAINER = 'cmProcessingGridContainer',
+  CM_PROCESSING_GRID_GENERIC_NAME = 'cmProcessingGridGenericName',
+
+  // CM Task Plan Grid
+  CM_TASK_PLAN_GRID_CONTAINER = "cmTaskPlanGridContainer",
+  CM_TASK_PLAN_GRID_GENERIC_NAME = "cmTaskPlanGridGenericName",
+  CM_TASK_CODE_GRID_CONTAINER = "cmTaskCodeGridContainer",
+  CM_TASK_PLAN_TEMPLATE_UPPER_GRID_CONTAINER = "cmTaskPlanTemplateUpperGridContainer",
+  CM_TASK_PLAN_TEMPLATE_LOWER_GRID_CONTAINER = "cmTaskPlanTemplateLowerGridContainer",
+
+  // CM Approvals
+  CM_APPROVALS_GRID_CONTAINER = "cmApprovalsGridContainer",
+  CM_APPROVALS_GRID_GENERIC_NAME = "cmApprovalsGridGenericName",
+  
+  //Approval Group Maintenance
+   APPROVAL_GROUP_LIST_GRID_CONTAINER = "approvalGroupListGridContainer",
+   APPROVAL_GROUP_LIST_GENERIC_NAME = "approvalGroupList",
+
+  //Approval Group Supplier Access
+  APPROVAL_GROUP_SUPPLIER_ACCESS_GRID_CONTAINER = "approvalGroupSupplierAccessGridContainer",
+  APPROVAL_GROUP_SUPPLIER_ACCESS_GENERIC_NAME = "approvalGroupSupplierAccessGenericName",
+  APPROVAL_GROUP_SUPPLIER_HISTORY_GRID_CONTAINER = "approvalGroupSupplierHistoryGridContainer",
+  APPROVAL_GROUP_SUPPLIER_HISTORY_GENERIC_NAME = "approvalGroupSupplierHistoryGenericName",
+
+  //SFE multiple operation clocked warning modal grid
+  MULTIPLE_OPERATION_CLOCK_ON_WARNING_GRID_CONTAINER = "multipleOperationClockOnWarningGridContainer",
+  MULTIPLE_OPPERATION_CLOCK_ON_WARNING_GRID_GENERIC_NAME = "multipleOperationClockOnWarningGridGenericName",
+    /// MD > Customer Master
+    CUSTOMER_MASTER_GRID_CONTAINER = "customerMasterListContainer",
+    CUSTOMER_MASTER_GRID_GENERIC_NAME = "customerMasterListGenericName",
+    CUSTOMER_MASTER_SITE_CODE_GRID_CONTAINER = 'customerMasterSiteCodeGridContainer',
+    CUSTOMER_MASTER_SITE_CODE_GRID_GENERIC_NAME = 'customerMasterSiteCodeGridGenericName',
+    CUSTOMER_MASTER_PART_NUMBER_RELATION_GRID_CONTAINER = 'customerMasterPartNumberRelationGridContainer',
+    CUSTOMER_MASTER_PART_NUMBER_RELATION_GRID_GENERIC_NAME = 'customerMasterPartNumberRelationGridGenericName',
+
+    // SM > Process Monthly Results
+    SUPPLIER_PMR_DELIVERY_GENERIC_NAME = "suppmrdeliveryGenericName",
+    SUPPLIER_PMR_QUALITY_GENERIC_NAME = "suppmrqualityGenericName",
+    SUPPLIER_PMR_PODELIVERY_GENERIC_NAME = "suppmrpodeliveryGenericName",
+    SUPPLIER_PMR_NONCOMFORMANCE_GENERIC_NAME = "suppmnncGenericName",
+    SUPPLIER_PMR_CORRECTIVE_GENERIC_NAME = "suppmrcorrectGenericName",
+    SUPPLIER_PMR_DELIVERY_GRID_CONTAINER = "suppmrdeliveryGridContainer",
+    SUPPLIER_PMR_QUALITY_GRID_CONTAINER = "suppmrqualityGridContainer",
+    SUPPLIER_PMR_PODELIVERY_GRID_CONTAINER = "suppmrpodeliveryGridContainer",
+    SUPPLIER_PMR_NONCOMFORMANCE_GRID_CONTAINER = "suppmnncGridContainer",
+    SUPPLIER_PMR_CORRECTIVE_GRID_CONTAINER = "suppmrcorrectGridContainer",
+    SUPPLIER_PMR_DELIVERY_EARLY_LATE_GRID_CONTAINER = "suppmrdeliveryEarlyLate",
+    SUPPLIER_PMR_NONCOMFORMANCE_EARLY_LATE_GRID_CONTAINER = "suppmnncEarlyLate",
+    SUPPLIER_PMR_PODELIVERY_EARLY_LATE_GRID_CONTAINER = "suppmrpodeliveryEarlyLate",
+    SUPPLIER_PMR_NC_EARLY_LATE_GENERIC_NAME = "suppmrNcEarlyLateGenericName",
+    SUPPLIER_PMR_PO_DELIVERY_EARLY_LATE_GENERIC_NAME = "suppmrPodeliveryEarlyLateGenericName",
+    SUPPLIER_PMR_DELIVERY_EARLY_LATE_GENERIC_NAME = "suppmrdeliveryEarlyLateGenericName",
+
+  // RI Specific Criteria
+  RI_SPECIFIC_CRITERIA_LIST_GRID_CONTAINER = "riSpecificCriteriaListGridContainer",
+  RI_SPECIFIC_CRITERIA_LIST_GENERIC_NAME = "riSpecificCriteriaListGenericName",
+  RI_SPECIFIC_CRITERIA_USAGE_LIST_GRID_CONTAINER = "riSpecificCriteriaUsageListGridContainer",
+  RI_SPECIFIC_CRITERIA_USAGE_LIST_GENERIC_NAME = "riSpecificCriteriaUsageListGenericName",
+  RI_SPEC_CRIT_WIZ_LIST_GRID_CONTAINER = "riSpecCriteriaWizListGridContainer",
+  RI_SPEC_CRIT_WIZ_LIST_GENERIC_NAME = "riSpecCriteriaWizListGridGenericName",
+  RI_NEW_SPEC_CRIT_WIZ_LIST_GRID_CONTAINER = "riNewSpecCriteriaWizListGridContainer",
+  RI_NEW_SPEC_CRIT_WIZ_LIST_GENERIC_NAME = "riNewSpecCriteriaWizListGridGenericName",
+  RI_PREV_SPEC_CRIT_WIZ_LIST_GRID_CONTAINER = "riPrevSpecCriteriaWizListGridContainer",
+  RI_PREV_SPEC_CRIT_WIZ_LIST_GENERIC_NAME = "riPrevSpecCriteriaWizListGridGenericName",
+  RI_SPECIFIC_CRITERIA_HISTORY_LIST_GRID_CONTAINER = "riSpecificCriteriaHistoryListGridContainer",
+  RI_SPECIFIC_CRITERIA_HISTORY_LIST_GENERIC_NAME = "riSpecificCriteriaHistoryListGridGenericName",
+  RI_SPECIFIC_CRITERIA_CUSTOM_DATA_GRID_CONTAINER = "riSpecificCritCustomDataGridContainer",
+  RI_SPECIFIC_CRITERIA_CUSTOM_DATA_GRID_GENERIC_NAME = "riSpecificCritCustomDataGridGenericName",
+
+  // CH -> Approvals
+    CH_APPROVALS_GRID_CONTAINER = 'chApprovalsGridContainer',
+    CH_APPROVALS_GRID_GENERIC_NAME = 'chApprovalsGridGenericName',
+
 }
+
+export enum FIND_FORM_USE_CASES {
+  CM_TYPE_SELECT = 'cmTypeSelect'
+}
+
+export enum CHANAGE_MANAGEMENT_ENUMS {
+  MODULE_SHORT_NAME = "CM"
+}
+
 
 export enum MESSAGE_DIALOG_BOX {
   YES = "Yes",
@@ -943,4 +1217,60 @@ export enum TM_SKILL_LEVEL_TABS  {
   LIST =      "list",
   FORM_VIEW =    "formView",
   TRAINING =  "training"
+}
+
+export const frequencyTypeList: BasicDropdownElement[] = [ {
+  "id":   '',
+  "name": ''
+}, {
+  "id":   'D',
+  "name": 'Day'
+}, {
+  "id":   'W',
+  "name": 'Week'
+}, {
+  "id":   'M',
+  "name": 'Month'
+}, {
+  "id":   'Y',
+  "name": 'Year'
+} ];
+
+export enum SUPPLIER_PERFORMANCE_ACTIVITY_TYPE {
+    NONE = "N",
+    RECEIVE = "R",
+    QUALITY = "Q",
+    PO = "P",
+    ACTIVITY_NC = "A",
+    DORMANT = "D",
+}
+
+export enum SUPPLIER_PERFORMANCE_BY_PROCESS_TYPE {
+    UI,
+    CRON,
+}
+
+export enum SUPPLIER_PERFORMANCE_BY_MONTH_TYPE {
+    PREVIOUS= "P",
+    SPECIFIC= "S",
+    RANGE= "R",
+}
+
+export enum MESSAGE_TYPE {
+  INFO,
+  ERROR,
+  WARNING
+}
+
+export enum MODULE_NAME {
+  AM = 'AM',
+  NC = 'NC',
+  CA = 'CA',
+  CH = 'CH',
+  DM = 'DM',
+  SFE = 'SFE',
+  APQ = 'APQ',
+  FME = 'FME',
+  RSK = 'RSK',
+  CM = 'CM',
 }

@@ -18,7 +18,7 @@ import {GFracasIdentifier} from "../../../../common/dataservice/domain/gFracasId
 
 export class FracasIdentifierFindFormComponent implements OnInit {
 	@Input() lang: any;
-    @Output() onOkClicked= new EventEmitter<GFracasIdentifier[]>();
+    @Output() onOkClicked= new EventEmitter<fracasIdentifierFindFormEvent>();
     multiSelect: boolean = false;
     findFormData: FindFormDataType;
     dataService: DataService;
@@ -118,3 +118,5 @@ type FindFormDataType = {
     fracasIdentifier?: string;
     description?: string;
 }
+
+export type fracasIdentifierFindFormEvent = GFracasIdentifier[];

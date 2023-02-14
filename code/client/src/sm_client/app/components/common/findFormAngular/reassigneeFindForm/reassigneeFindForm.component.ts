@@ -331,7 +331,7 @@ export class ReassigneeFindFormComponent implements OnInit {
         "RSK_APPROVALS",
         "CM_APPROVAL"];
         if (fromModuleScreens.includes(this.fromModuleScreen)) {
-           // angular.element('#reassignModel').modal('hide');
+            this.PersonApprovalFindFormComponent.hideFindForm();
             if (this.fromModuleScreen == "CA_APPROVALS") {
                 this.parentScope.createCAApprovalGroup(this.userData.loginId);
             } else if (this.fromModuleScreen == "NC_APPROVALS") {
@@ -343,8 +343,6 @@ export class ReassigneeFindFormComponent implements OnInit {
                 this.PersonApprovalFindFormComponent.hideFindForm();
             } else if (this.fromModuleScreen == "CM_APPROVAL") {
                 this.parentScope.approvalGroupFindFormGridClickCancel();
-            } else {
-                this.assigneeModelClickCancel();
             }
         } else if (this.fromModuleScreen.startsWith("QB-") || this.fromModuleScreen == "SINGLE_LOGIN_OR_APPROVAL_GROUP") {
             if (this.parentScope.approvalGroupFindFormGridClickCancel) {
@@ -556,7 +554,7 @@ export class ReassigneeFindFormComponent implements OnInit {
         }
     }
     commentTextChanged() {
-        if ((this.fromModuleScreen == "NC" && this.parentScope.ncType.reasCmntPrmpt == 'T') || (this.fromModuleScreen == "CH" && this.parentScope.chType.reasCmntPrmpt == 'T') || (this.fromModuleScreen == "CA" && this.parentScope.caType.reasCmntPrmpt == 'T')) {
+        if ((this.fromModuleScreen == "NC" && this.parentScope.ncType.reasCmntPrmpt == 'T') || (this.fromModuleScreen == "CH" && this.parentScope.chTypeObject.reasCmntPrmpt == 'T') || (this.fromModuleScreen == "CA" && this.parentScope.caType.reasCmntPrmpt == 'T')) {
             if (this.userData.restrictSupplier) {
                 if (this.reassignComntText) {
                     this.isNewAssigneeValid = true;
@@ -600,7 +598,7 @@ export class ReassigneeFindFormComponent implements OnInit {
                 $("#reassignCmntTextArea").css("border-color", "red");
                 return;
             }
-        } else if (this.fromModuleScreen == "CH" && this.parentScope.chType.forceReassignComment == 'T') {
+        } else if (this.fromModuleScreen == "CH" && this.parentScope.chTypeObject.forceReassignComment == 'T') {
             if (!this.reassignComntText || this.reassignComntText.length == 0) {
                 $("#reassignCmntTextArea").css("border-color", "red");
                 return;
@@ -1015,7 +1013,7 @@ export class ReassigneeFindFormComponent implements OnInit {
                 }
                 break;
             case "CH":
-                if (this.parentScope.chType.reasCmntPrmpt != 'T') {
+                if (this.parentScope.chTypeObject.reasCmntPrmpt != 'T') {
                     $('#commentSection').hide();
                 } else {
                     $('#commentSection').show();
