@@ -102,7 +102,7 @@ export class WOPickListComponent extends BaseComponentController implements OnIn
         }
     }
     
-    listGetGridConfig (): TipGridConfig<any> {
+    listGetGridConfig (): TipGridConfig<GWorkOrdersPickList> {
         let gridConfig = GridComponent.getGridDefaultConfig(this.woPickListGridContainer); //Load default config from Grid Component
         gridConfig.columns = this.woPickListService.getListGridColumns( this.vari[0] );
         gridConfig.columnAutoWidth = true;

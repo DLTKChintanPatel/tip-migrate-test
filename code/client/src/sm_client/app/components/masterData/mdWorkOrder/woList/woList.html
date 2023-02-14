@@ -9,7 +9,7 @@
         <tip-grid-angular
         [gridContainer]="woListGridContainer"
         [gridConfig]="woListGridConfig"
-        [results]="domain.originalGridData"
+        [results]="woListGridData"
         [stateGenericName]="woListGridGenericName"
         [gridHelper]="woListGridHelper"
         [lang]="vari[0]"
@@ -38,14 +38,15 @@
                     </div>
                     <div class="col-md-4">
                         <label>{{vari[0].CLEAR_EXISTING}}</label>
-                        <div dx-check-box="{value: false}" [(ngModel)]="clearExisting" (ngModelChange)="clearExistingValues()"
-                        (focus)="helpModalListener(vari[0].CLEAR_EXISTING, 'Clear_Existing', 'c777cbc85a4a93ca1ca29feab68552cbfcd515976877b153ee56d3b78d27df2f:1')" ></div>
+                        <dx-check-box [(value)]="clearExisting" class="dx-check-box-font-fix" (onValueChanged)="clearExistingValues()"
+                        (focus)="helpModalListener(vari[0].CLEAR_EXISTING, 'Clear_Existing', 'c777cbc85a4a93ca1ca29feab68552cbfcd515976877b153ee56d3b78d27df2f:1')"
+                        ></dx-check-box>
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-md-8">
                         <label>{{vari[0].PRIORITY_SEQUENCE}}</label>
-                        <input type="text" validate-number [(ngModel)]="prioritySequence" class="form-control" readonly
+                        <input type="text" validateNumber [(ngModel)]="prioritySequence" class="form-control" readonly
                         (focus)="helpModalListener(vari[0].PRIORITY_SEQUENCE, 'PRIORITY_SEQUENCE', 'c777cbc85a4a93ca1ca29feab68552cbfcd515976877b153ee56d3b78d27df2f:2')" />
                     </div>
                 </div>

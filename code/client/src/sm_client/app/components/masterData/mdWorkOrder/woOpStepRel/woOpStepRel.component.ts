@@ -6,14 +6,14 @@ import { GridComponent } from "../../../tipBasicComponents/grid/grid.component";
 import { TipGridConfig } from "../../../tipBasicComponents/grid/grid.types";
 import { GridHelper } from "../../../tipBasicComponents/grid/gridHelper.util";
 import { TipAttachmentBarComponent, TipAttachmentSettings } from "../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
-import { MdWorkOrderDomain } from "../mdWorkOrder.domain";
+import { MdWorkOrderDomain, WorkOrderQueryResultMod } from "../mdWorkOrder.domain";
 import { WOOpStepRelService } from "./woOpStepRel.service";
 import $log from 'hlog';
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
 import { DepartmentFindFormComponent, DepartmentFindFormEvent } from "../../../common/findFormAngular/departmentFindForm/departmentFindForm.component";
 import { WorkCenterFindFormComponent, WorkCenterFindFormEvent } from "../../../common/findFormAngular/workCenterFindForm/workCenterFindForm.component";
 import { ProcessFindFormComponent, ProcessFindFormEvent } from "../../../common/findFormAngular/processFindForm/processFindForm.component";
-import { AssetNumberFindFormComponent } from "../../../common/findFormAngular/assetNumberFindForm/assetNumberFindForm.component";
+import { AssetNumberFindFormComponent, AssetNumberFindFormResponseType } from "../../../common/findFormAngular/assetNumberFindForm/assetNumberFindForm.component";
 import { SkillLevelFindFormComponent, SkillLevelFindFormEvent } from "../../../common/findFormAngular/skillLevelFindForm/skillLevelFindForm.component";
 import { OperationFindFormComponent, OperationFindFormEvent } from "../../../common/findFormAngular/operationFindForm/operationFindForm.component";
 import { element } from "angular";
@@ -489,6 +489,7 @@ export class WOOpStepRelComponent extends BaseComponentController implements OnI
             } else {
                 e.component.selectRowsByIndexes([this.newRec]);
             }
+            e.component.columnOption("operationCode", "allowEditing", false);
         };
         gridConfig.onSelectionChanged = (e) => {
             $log.info('onSelectionChanged', e);
@@ -507,7 +508,7 @@ export class WOOpStepRelComponent extends BaseComponentController implements OnI
         gridConfig.onRowPrepared = (e) => {
             $log.info('onRowPrepared', e);
             if (e.key && e.key.fromHost == "T" && !this.allowEditRouteFromHost) {
-                // e.rowElement.addClass('disabled-row'); // to do
+                e.rowElement.classList.add('disabled-row')
             }
         };
 
@@ -943,12 +944,6 @@ export class WOOpStepRelComponent extends BaseComponentController implements OnI
         return gridConfig;
     }
 
-
-    checkDataField(field: string) {
-
-        let arr = ["priorityOverrideType", "altOperation", "operationHours", ]
-    }
-
     openFindFormFromGridRow(options: any): void {
         let index = options.rowIndex;
         if(this.opRecordedEdited && index != this.selectedStepIndex) {
@@ -969,6 +964,9 @@ export class WOOpStepRelComponent extends BaseComponentController implements OnI
                 break;
             case "workCenter":
                 this.workCenterFind(index);
+                break;
+            case "operationCode":
+                this.openOperationFindForm(index);
                 break;
         }
     }
@@ -1060,11 +1058,11 @@ export class WOOpStepRelComponent extends BaseComponentController implements OnI
 
     onValueChanged(e: any, options: any): void {
 
-        let column = options.column.name;
-        this.selectedStep[column] = lodash.upperCase(e.value);
         if (!this.opRecordedEdited) {
             this.selectedStepCopy = lodash.cloneDeep(this.selectedStep);
         }
+        let column = options.column.name;
+        options.data[column] = lodash.upperCase(e.value);
         this.domain.recordEdited = true;
         this.opRecordedEdited = true;
     }
@@ -1101,14 +1099,14 @@ export class WOOpStepRelComponent extends BaseComponentController implements OnI
         }
     }
 
-    departmentFind(idx: number) {
+    departmentFind(idx: number): void {
         this.index = idx;
         this.departmentFindForm.loadComponent().then(element => {
             element.showFindForm();
         })
     }
 
-    departmentFindFormGridClickOK(rows: DepartmentFindFormEvent) {
+    departmentFindFormGridClickOK(rows: DepartmentFindFormEvent): void {
 
         if (rows[0].deptCode != this.opStepListGridData[this.index].deptCode) {
             this.opStepListGridData[this.index].deptCode = rows[0].deptCode;
@@ -1117,7 +1115,7 @@ export class WOOpStepRelComponent extends BaseComponentController implements OnI
         }
     }
 
-    openProcessCodeFindForm (idx: number) {
+    openProcessCodeFindForm (idx: number): void {
         this.index = idx;
        
         this.processCodeFindForm.loadComponent().then(element => {
@@ -1125,7 +1123,7 @@ export class WOOpStepRelComponent extends BaseComponentController implements OnI
         })
     }
 
-    processCodeFindFormGridClickOK ( selectedRow: ProcessFindFormEvent ) {
+    processCodeFindFormGridClickOK ( selectedRow: ProcessFindFormEvent ): void {
         if (selectedRow[0].processCode != this.opStepListGridData[this.index].processCode) {
             this.opStepListGridData[this.index].processCode = selectedRow[0].processCode;
             this.opRecordedEdited = true;
@@ -1133,7 +1131,7 @@ export class WOOpStepRelComponent extends BaseComponentController implements OnI
         }
     }
 
-    openAssetNumberFindFormModal(idx: number) {
+    openAssetNumberFindFormModal(idx: number): void {
         this.index = idx;
       
         this.assetNumberFindForm.loadComponent().then(element => {
@@ -1141,7 +1139,8 @@ export class WOOpStepRelComponent extends BaseComponentController implements OnI
         })
     }
 
-    assetNumberFindFormGridClickOK(selectedRows) {
+    assetNumberFindFormGridClickOK(rows: AssetNumberFindFormResponseType): void {
+        let selectedRows = rows[0].selectedRows;
         if (selectedRows && selectedRows.length > 0 && selectedRows[0].toolNum != this.opStepListGridData[this.index].toolNum) {
             this.opStepListGridData[this.index].toolNum = selectedRows[0].toolNum;
             this.opRecordedEdited = true;
@@ -1149,7 +1148,7 @@ export class WOOpStepRelComponent extends BaseComponentController implements OnI
         }
     }
 
-    openSkillLevelFindFormModal(idx: number) {
+    openSkillLevelFindFormModal(idx: number): void {
         this.index = idx;
       
         this.skillLevelFindForm.loadComponent().then(element => {
@@ -1157,21 +1156,21 @@ export class WOOpStepRelComponent extends BaseComponentController implements OnI
         })
     }
 
-    skillLevelFindFormGridClickOK(rows: SkillLevelFindFormEvent) {
+    skillLevelFindFormGridClickOK(rows: SkillLevelFindFormEvent): void {
         let selectedRowData = rows[0];
         if (selectedRowData && selectedRowData.skillLevel && selectedRowData.skillLevel != this.opStepListGridData[this.index].skillLevel) {
             this.opStepListGridData[this.index].skillLevel = selectedRowData.skillLevel;
         }
     }
 
-    workCenterFind(idx: number) {
+    workCenterFind(idx: number): void {
         this.index = idx;
         this.workCenterFindForm.loadComponent().then(element => {
             element.showFindForm();
         })
     }
 
-    workCenterFindFormGridClickOK(data: WorkCenterFindFormEvent) {
+    workCenterFindFormGridClickOK(data: WorkCenterFindFormEvent): void {
         let row = data[0];
         if (row.workCenter != this.opStepListGridData[this.index].workCenter) {
             this.opStepListGridData[this.index].workCenter = row.workCenter;
@@ -1180,7 +1179,7 @@ export class WOOpStepRelComponent extends BaseComponentController implements OnI
         }
     }
 
-    updateText() {
+    updateText(): void {
         if (this.opRecordedEdited == false) {
             this.selectedStepCopy = lodash.cloneDeep(this.selectedStep);
         }
@@ -1190,7 +1189,7 @@ export class WOOpStepRelComponent extends BaseComponentController implements OnI
         this.opRecordedEdited = true;
     }
 
-    saveAttachments(grp: number) {
+    saveAttachments(grp: number): void {
         if (this.opRecordedEdited == false) {
             this.selectedStepCopy = lodash.cloneDeep(this.selectedStep);
         }
@@ -1199,12 +1198,12 @@ export class WOOpStepRelComponent extends BaseComponentController implements OnI
         this.opRecordedEdited = true;
     }
 
-    canEditSteps() {
+    canEditSteps(): boolean {
         return this.domain.selectedListRow && !this.checkWorkOrderNotOpen(this.domain.selectedListRow);
     }
 
 
-    convertDates( elem ) {
+    convertDates( elem: any ) {
         if ( elem.adddate ) {
             elem.adddate = new Date(elem.adddate);
         }
@@ -1225,7 +1224,7 @@ export class WOOpStepRelComponent extends BaseComponentController implements OnI
         }
     }
 
-    convertDatesForServer( elem ) {
+    convertDatesForServer( elem: any ) {
         let newElem = lodash.cloneDeep(elem);
         if ( newElem.adddate ) {
             newElem.adddate = dateToFrmtDate(newElem.adddate);
@@ -1246,6 +1245,26 @@ export class WOOpStepRelComponent extends BaseComponentController implements OnI
             newElem.hostLastImportDate = dateToFrmtDate(newElem.hostLastImportDate);
         }
         return newElem;
+    }
+
+    cleanup(eventType, transitionInfo?) {
+        $log.info("cleanup eventType =" + eventType);
+        switch (eventType) {
+            case "stateChange":
+                super.cleanup()
+                $log.info("goingtostate=", transitionInfo.goingToState);
+                if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
+                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    return false;
+                }
+                break;
+            case "unloadHandler":
+            case "tip:logout":
+                super.cleanup(eventType);
+                break;
+        }
+        return true;
     }
     
     

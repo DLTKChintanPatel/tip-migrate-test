@@ -23,7 +23,7 @@
         </div>
         <div class="col-sm-12 col-md-4 col-lg-4">
             <label class="wrap-lablel">{{vari[0].HOST_WORK_ORDER_PRIORITY}}</label>
-            <input type="text" validate-number readonly class="form-control input-sm"  [(ngModel)]="workOrderData.hostWorkOrderPriority"
+            <input type="text" validateNumber readonly class="form-control input-sm"  [(ngModel)]="workOrderData.hostWorkOrderPriority"
             (focus)="helpModalListener(vari[0].HOST_WORK_ORDER_PRIORITY, 'Work_Order_Priority', '61755f2dfa98e927ad1c5aea0ff45be777043c8974eb28455e75be0e2bf82d05:1')" >
         </div>
     </div>
@@ -31,7 +31,7 @@
         <div class="col-sm-12 col-md-4 col-lg-4">
             <div class="equal-margin has-feedback">
                 <label class="wrap-lablel" attr.title="{{vari[0].PRIORITY_SEQ}}" >{{vari[0].PRIORITY_SEQ}}</label>
-                <input type="text" validate-number readonly class="form-control" [(ngModel)]="sfePriority.prioritySequence"
+                <input type="text" validateNumber readonly class="form-control" [(ngModel)]="prioritySequence"
                 (focus)="helpModalListener(vari[0].PRIORITY_SEQ, 'PRIORITY_SEQUENCE', '61755f2dfa98e927ad1c5aea0ff45be777043c8974eb28455e75be0e2bf82d05:2')">
             </div>
         </div>
@@ -45,7 +45,7 @@
         <div class="col-sm-12 col-md-4 col-lg-4">
             <div class="equal-margin has-feedback">
                 <label class="wrap-lablel" attr.title="{{vari[0].DATE_ADDED_TO_SYSTEM}}">{{vari[0].DATE_ADDED_TO_SYSTEM}}</label>
-                <input type="text" class="form-control" [value]="dateToFrmtDateDetailedWithoutAmPm(sfePriority.dateAdded)" readonly
+                <input type="text" class="form-control" [value]="sfePriority.dateAdded" readonly
                 (focus)="helpModalListener(vari[0].DATE_ADDED_TO_SYSTEM, 'Date_Added_to_System', '61755f2dfa98e927ad1c5aea0ff45be777043c8974eb28455e75be0e2bf82d05:4')" >
             </div>
         </div>
@@ -80,7 +80,7 @@
                 <div class="col-sm-12 col-md-12 col-lg-12">
                     <div class="equal-margin has-feedback">
                         <label class="wrap-lablel" attr.title="{{vari[0].DATE_REVISED}}">{{vari[0].DATE_REVISED}}</label>
-                        <input type="text" class="form-control" [value]="dateToFrmtDateDetailedWithoutAmPm(sfePriority.dateModified)" readonly name="none"
+                        <input type="text" class="form-control" [value]="sfePriority.dateModified" readonly name="none"
                                (focus)="helpModalListener(vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', '61755f2dfa98e927ad1c5aea0ff45be777043c8974eb28455e75be0e2bf82d05:6')" >
                     </div>
                 </div>

@@ -1,4 +1,4 @@
-import { AfterViewInit, OnInit, OnDestroy, Component } from "@angular/core";
+import { AfterViewInit, OnInit, OnDestroy, Component, ViewChild } from "@angular/core";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import BaseComponentController from "../../../baseComponent.controller";
 import { GridComponent } from "../../../tipBasicComponents/grid/grid.component";
@@ -24,6 +24,8 @@ export class WOSerialNumbersComponent extends BaseComponentController implements
     woSerialNumbersGridHelper: GridHelper;
     woSerialNumbersGridGenericName: string;
 
+    @ViewChild(GridComponent) woSerialNumbersGridComponent: GridComponent;
+
     constructor(private woSerialNumbersService: WOSerialNumbersService,public domain: MdWorkOrderDomain, tipSharedService: TipSharedService) {
         super("woSerialNumbers", tipSharedService.dataService, tipSharedService.uiRouter, domain, tipSharedService);
     }
@@ -43,9 +45,19 @@ export class WOSerialNumbersComponent extends BaseComponentController implements
 
         
     }
+
     ngAfterViewInit(): void {
-        
+        this.woSerialNumbersGridHelper = new GridHelper(this.tipSharedService.dataService, this.woSerialNumbersGridContainer, this.woSerialNumbersGridGenericName, this.woSerialNumbersGridComponent.getGridInstance());
+        if ( this.vari ) {
+            this.woSerialNumbersGridConfig = this.listGetGridConfig();
+        } else {
+           this.tipSharedService.rootScope.$on( 'LANGUAGE_READY', () => {
+                this.vari = this.dataService.returnLanguage();
+                this.woSerialNumbersGridConfig = this.listGetGridConfig( );
+            } );
+        }
     }
+
     ngOnDestroy(): void {
 
         super.onDestroy();
@@ -57,15 +69,6 @@ export class WOSerialNumbersComponent extends BaseComponentController implements
         this.woSerialNumbersGridContainer = 'woSerialNumbersGridContainer';
         this.woSerialNumbersGridCanEdit = this.gridCanEdit;
 
-        if ( this.vari ) {
-            this.woSerialNumbersGridConfig = this.listGetGridConfig();
-        } else {
-           this.tipSharedService.rootScope.$on( 'LANGUAGE_READY', () => {
-                this.vari = this.dataService.returnLanguage();
-                this.woSerialNumbersGridConfig = this.listGetGridConfig( );
-            } );
-        }
-
         this.activate();
     }
 
@@ -75,7 +78,7 @@ export class WOSerialNumbersComponent extends BaseComponentController implements
         this.getWoSerialNumbers();
     }
 
-    listGetGridConfig () {
+    listGetGridConfig (): TipGridConfig<SnTransCurr> {
         let gridConfig = GridComponent.getGridDefaultConfig(this.woSerialNumbersGridContainer); //Load default config from Grid Component
         gridConfig.columns = this.woSerialNumbersService.getListGridColumns( this.vari[0] );
         gridConfig.columnAutoWidth = true;

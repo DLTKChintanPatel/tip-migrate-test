@@ -1,6 +1,6 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import { MdWorkOrderDomain } from "../mdWorkOrder.domain";
+import { MdWorkOrderDomain, WorkOrderQueryResultMod } from "../mdWorkOrder.domain";
 import $log from 'hlog';
 import BaseComponentController from "../../../baseComponent.controller";
 import { WONotesService } from "./woNotes.service";
@@ -21,7 +21,7 @@ export class WONotesComponent extends BaseComponentController implements OnInit,
     isDataLoading: boolean;
     workOrderAttachSettings: TipAttachmentSettings;
     tabSaved: boolean;
-    workOrderData: any;
+    workOrderData: WorkOrderQueryResultMod;
     dataLoading: boolean;
     workOrderNotes: string;
 
@@ -106,7 +106,7 @@ export class WONotesComponent extends BaseComponentController implements OnInit,
         if (lodash.size(this.domain.currentGridResults) > 0) {
             return this.domain.currentGridResults[this.domain.currentWoRecordIndex];
         } else {
-            return null;
+            return {};
         }
     }
 
@@ -176,6 +176,27 @@ export class WONotesComponent extends BaseComponentController implements OnInit,
                     }
                 });
         }
+    }
+
+    
+    cleanup(eventType, transitionInfo?) {
+        $log.info("cleanup eventType =" + eventType);
+        switch (eventType) {
+            case "stateChange":
+                super.cleanup()
+                $log.info("goingtostate=", transitionInfo.goingToState);
+                if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
+                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    return false;
+                }
+                break;
+            case "unloadHandler":
+            case "tip:logout":
+                super.cleanup(eventType);
+                break;
+        }
+        return true;
     }
 
     

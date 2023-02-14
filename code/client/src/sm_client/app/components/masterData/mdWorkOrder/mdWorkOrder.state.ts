@@ -6,5 +6,8 @@ export const mdWorkOrderState: Ng2StateDeclaration = {
   name: "app.masterdata.mdworkorder",
   url: "/mdworkorder",
   component: MdWorkOrderComponent,
-  abstract: true
+  abstract: true,
+  params: {
+    accessType: null
+  }
 };

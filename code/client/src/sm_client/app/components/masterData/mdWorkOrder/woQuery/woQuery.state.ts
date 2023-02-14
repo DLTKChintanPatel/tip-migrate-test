@@ -6,4 +6,7 @@ export const woQueryState: Ng2StateDeclaration = {
   name: "app.masterdata.mdworkorder.woquery",
   url: "/woquery",
   component: WOQueryComponent,
+  params: {
+    module: null
+  }
 };

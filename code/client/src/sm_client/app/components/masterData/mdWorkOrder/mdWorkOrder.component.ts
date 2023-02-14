@@ -30,7 +30,7 @@ export class  MdWorkOrderComponent extends MdWorkOrderCommonController implement
     }
 
     ngAfterViewInit(): void {
-        if (objectIsEmpty(this.domain.mdSetup)) {
+        if (objectIsEmpty(this.domain.sfeSetup)) {
             this.getMdSetup();
         }
         if (this.domain.loadPriorityList) {
@@ -50,9 +50,9 @@ export class  MdWorkOrderComponent extends MdWorkOrderCommonController implement
         }); 
         this.domain.screenIsViewOnly = false;
 
-        // if ($stateParams && $stateParams.accessType) {
-        //     this.domain.accessType = $stateParams.accessType; // to do
-        // }
+        if (this.tipSharedService.uiRouter.globals.params.accessType) {
+            this.domain.accessType = this.tipSharedService.uiRouter.globals.params.accessType;
+        }
 
         let mdMenuAccess = this.userData &&  this.userData.menuAccessMap.MDfrmWorkOrder953
             ? this.userData.menuAccessMap.MDfrmWorkOrder953.accessType : "N";
@@ -83,44 +83,44 @@ export class  MdWorkOrderComponent extends MdWorkOrderCommonController implement
     }
 
 
-    navigateToListTab() {
+    navigateToListTab(): void {
         this.tipSharedService.uiRouter.stateService.go('app.masterdata.mdworkorder.wolist');
     }
 
-    navigateToWorkOrderTab() {
+    navigateToWorkOrderTab(): void {
         this.tipSharedService.uiRouter.stateService.go('app.masterdata.mdworkorder.workorder');
     }
 
     //navigation
-    prevRecord() {
+    prevRecord(): void {
         if (this.domain.currentGridResults && this.domain.currentGridResults.length > 1 && this.domain.currentWoRecordIndex > 0) {
             this.domain.currentWoRecordIndex--;
             this.selectWoGridRow(this.domain.currentWoRecordIndex);
         }
     }
 
-    nextRecord() {
+    nextRecord(): void {
         if (this.domain.currentGridResults && this.domain.currentGridResults.length > 1 && this.domain.currentWoRecordIndex < this.domain.currentGridResults.length - 1) {
             this.domain.currentWoRecordIndex++;
             this.selectWoGridRow(this.domain.currentWoRecordIndex);
         }
     }
 
-    firstRecord() {
+    firstRecord(): void {
         if (this.domain.currentGridResults && this.domain.currentGridResults.length > 1) {
             this.domain.currentWoRecordIndex = 0;
             this.selectWoGridRow(this.domain.currentWoRecordIndex);
         }
     }
 
-    lastRecord() {
+    lastRecord(): void {
         if (this.domain.currentGridResults && this.domain.currentGridResults.length > 1) {
             this.domain.currentWoRecordIndex = this.domain.currentGridResults.length - 1;
             this.selectWoGridRow(this.domain.currentWoRecordIndex);
         }
     }
 
-    allowFirst() {
+    allowFirst(): boolean {
         let result = (this.domain.currentWoRecordIndex > 0 ? true : false);
         if (this.domain.recordEdited == true) {
             result = false;
@@ -128,7 +128,7 @@ export class  MdWorkOrderComponent extends MdWorkOrderCommonController implement
         return result;
     }
 
-    allowPrev() {
+    allowPrev(): boolean {
         let result = (this.domain.currentWoRecordIndex > 0 ? true : false);
         if (this.domain.recordEdited == true) {
             result = false;
@@ -136,7 +136,7 @@ export class  MdWorkOrderComponent extends MdWorkOrderCommonController implement
         return result;
     }
 
-    allowNext() {
+    allowNext(): boolean {
         let result = false;
         if (this.domain.currentGridResults) {
             result = (this.domain.currentWoRecordIndex < (this.domain.currentGridResults.length - 1) ? true : false);
@@ -147,7 +147,7 @@ export class  MdWorkOrderComponent extends MdWorkOrderCommonController implement
         return result;
     }
 
-    allowLast() {
+    allowLast(): boolean {
         let result = false;
         if (this.domain.currentGridResults) {
             result = (this.domain.currentWoRecordIndex < (this.domain.currentGridResults.length - 1) ? true : false);
@@ -158,7 +158,7 @@ export class  MdWorkOrderComponent extends MdWorkOrderCommonController implement
         return result;
     }
 
-    allowCreate() {
+    allowCreate(): boolean {
         let result = true;
         if (this.domain.recordEdited == true) {
             result = false;
@@ -166,7 +166,7 @@ export class  MdWorkOrderComponent extends MdWorkOrderCommonController implement
         return result;
     }
 
-    allowDelete() {
+    allowDelete(): boolean {
         let result = true;
         if (this.domain.recordEdited == true || !this.domain.currentGridResults || this.domain.currentGridResults.length == 0 || !this.domain.selectedListRow) {
             result = false;
@@ -174,7 +174,7 @@ export class  MdWorkOrderComponent extends MdWorkOrderCommonController implement
         return result;
     }
 
-    allowCopy() {
+    allowCopy(): boolean {
         let result = true;
         if (this.domain.recordEdited == true) {
             result = false;
@@ -182,17 +182,18 @@ export class  MdWorkOrderComponent extends MdWorkOrderCommonController implement
         return result;
     }
 
-    createWorkOrder() {
+    createWorkOrder(): void {
         this.domain.selectedListRow = {};
         //this.domain.currentGridResults = [];
         this.domain.newRecord = true;
         this.domain.alreadyCreated = false;
-        this.domain.recordEdited = true;
         this.domain.dispatchEvent('WORK_ORDER_CREATE');
         this.navigateToWorkOrderTab();
+        this.domain.recordEdited = true;
+
     }
 
-    deleteWorkOrder(confirm?: boolean) {
+    deleteWorkOrder(confirm?: boolean): void {
         if (confirm) {
             let params: WorkOrderQueryRequestDTO = {
                 "businessUnit": this.userData.businessUnit,
@@ -234,13 +235,13 @@ export class  MdWorkOrderComponent extends MdWorkOrderCommonController implement
         }
     }
 
-    saveWorkOrder() {
+    saveWorkOrder(): void {
         TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
             this.domain.dispatchEvent('WORK_ORDER_SAVE');
         });
     }
 
-    cancelWorkOrder() {
+    cancelWorkOrder(): void {
         TipAttachmentBarComponent.cancelAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
             this.domain.recordEdited = false;
             this.domain.selectedListRow = this.domain.currentGridResults[this.domain.currentWoRecordIndex];
@@ -262,7 +263,7 @@ export class  MdWorkOrderComponent extends MdWorkOrderCommonController implement
         });
     }
 
-    getWorkOrderData() {
+    getWorkOrderData(): void {
         if ( this.domain.selectedListRow &&  this.domain.selectedListRow.workOrder) {
             let queryParams: WorkOrderQueryRequestDTO = {
                 "businessUnit": this.userData.businessUnit ? this.userData.businessUnit : null,
@@ -315,7 +316,7 @@ export class  MdWorkOrderComponent extends MdWorkOrderCommonController implement
         }
     }
 
-    getSfeWorkOrderPriorityList() {
+    getSfeWorkOrderPriorityList(): void {
         let params: BaseRequestDTO = {
             "businessUnit": this.userData.businessUnit,
         };
@@ -358,25 +359,24 @@ export class  MdWorkOrderComponent extends MdWorkOrderCommonController implement
         }
     }
 
-    selectWoGridRow(index) {
+    selectWoGridRow(index: number): void {
         if (index > -1) {
-            this.setCurrentRecord(this.domain.currentGridResults[this.domain.currentWoRecordIndex], this, this.domain.currentWoRecordIndex);
+            this.setCurrentRecord(this.domain.currentGridResults[this.domain.currentWoRecordIndex], this.domain.currentWoRecordIndex);
         } else {
             this.domain.selectedListRow = {};
         }
     }
 
-    setCurrentRecord(rowData, thisScope, rowIndex) {
+    setCurrentRecord(rowData: any, rowIndex: number): void {
         $log.info("setSelectedWorkOrderData");
-        let self = thisScope;
-        self.domain.currentWoRecordIndex = rowIndex;
-        self.domain.selectedListRow = rowData;
+        this.domain.currentWoRecordIndex = rowIndex;
+        this.domain.selectedListRow = rowData;
         this.domain.setSelectedListRow(rowData);
         this.domain.dispatchEvent('WO_RECORD_CHANGED');
-        //self.setHeaderInfo( rowData, self );
+        //this.setHeaderInfo( rowData, this );
     }
 
-    reactiveWorkOrder() {
+    reactiveWorkOrder(): void {
         let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
         warningMessage = warningMessage.replace("%1%", this.vari[0].WORK_ORDER);
         this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
@@ -412,7 +412,7 @@ export class  MdWorkOrderComponent extends MdWorkOrderCommonController implement
             });
     }
 
-    allowApprovalTab() {
+    allowApprovalTab(): boolean {
         if (this.domain.selectedListRow && this.domain.selectedListRow.planNumber) {
             return true;
         } else {
@@ -420,7 +420,7 @@ export class  MdWorkOrderComponent extends MdWorkOrderCommonController implement
         }
     }
 
-    getMdSetup() {
+    getMdSetup(): any {
         let params: pwAdminRequestDTO = {
             "loginId":      this.userData.loginId,
             "businessUnit": this.userData.businessUnit,

@@ -27,6 +27,8 @@ import { SfePwadmin } from "src/sm_client/app/common/dataservice/domain/sfePwadm
 import { GPlanAppr } from "src/sm_client/app/common/dataservice/domain/gPlanAppr.model";
 import { ValidateApprovedGrpRequestDTO } from "src/sm_client/app/common/dataservice/dto/validateApprovedGrpRequestDTO.model";
 import { WorkOrderApprovalValidationRequestDTO } from "src/sm_client/app/common/dataservice/dto/workOrderApprovalValidationRequestDTO.model";
+import { GRID_CONTAINERS_GENERIC_NAMES } from "../enums-angular";
+import { objectIsEmpty } from "src/sm_client/app/utils/objectUtils";
 
 
 @Component({
@@ -50,7 +52,6 @@ export class GenericApprovalComponent extends BaseComponentController implements
     @Input() parentVm: any;
 
     gaApprovalsgridCanEdit: boolean;
-    moduleInfo: string;
     screenName: string;
     gaApprovalsGridContainer: string;
     gaApprovalsGridGenericName: string;
@@ -114,7 +115,8 @@ export class GenericApprovalComponent extends BaseComponentController implements
     ngAfterViewInit(): void {
        this.gaApprovalsGridHelper = new GridHelper(this.tipSharedService.dataService, this.gaApprovalsGridContainer, this.gaApprovalsGridGenericName, this.gaApprovalsGridComponent.getGridInstance());
        this.gaApprovalsGridConfig = this.getApprovalsGridConfig(this.vari ? this.vari[0] : {});
-       this.moduleInfo = this.parentVm.moduleInfo;
+       this.getEditorConfigForIns();
+       this.getEditorConfigForComments();
     }
     ngOnDestroy(): void {
         super.onDestroy();
@@ -122,13 +124,13 @@ export class GenericApprovalComponent extends BaseComponentController implements
 
     onConstructor(): void {
         this.vari = this.dataService.returnLanguage();
-        this.gaApprovalsGridContainer = this.enums.GENERIC_APPROVALS_GRID_CONTAINER;
-        this.gaApprovalsGridGenericName = this.enums.GENERIC_APPROVALS_GRID_GENERIC_NAME;
+        this.gaApprovalsGridContainer = GRID_CONTAINERS_GENERIC_NAMES.GENERIC_APPROVALS_GRID_CONTAINER;
+        this.gaApprovalsGridGenericName = GRID_CONTAINERS_GENERIC_NAMES.GENERIC_APPROVALS_GRID_GENERIC_NAME;
         this.userData = this.tipSharedService.dataService.getUser().getUserData();
         this.gaApprovalsgridCanEdit = false;
     
 
-        this.screenName = this.stateName.includes("workinstruction") ? "workInstruction" : null;;
+        this.screenName = this.stateName?.includes("workinstruction") ? "workInstruction" : null;;
  
         this.getSfeSetup();
         this.activate();
@@ -254,7 +256,7 @@ export class GenericApprovalComponent extends BaseComponentController implements
     }
 
     isViewOnly(): boolean {
-        return this.viewOnly || this.objectIsEmpty(this.parentObject) || this.planApprovalStatus == "APPROVED";
+        return this.viewOnly || objectIsEmpty(this.parentObject) || this.planApprovalStatus == "APPROVED";
     }
 
     loadGAApprovalsGrid (): void {
@@ -272,7 +274,7 @@ export class GenericApprovalComponent extends BaseComponentController implements
                 if ( data.message ) {
                     this.showWarningMessage(data.message);
                 } else {
-                    this.gaApprovalsGridData = data.gPlanApprList ? data.gPlanApprList : [];
+                    this.gaApprovalsGridData = data.gplanApprList  ? data.gplanApprList : [];
                     // this.gaApprovalsGridData = this.gaApprovalsGridData.sort((a, b) => a.asmntOrder - b.asmntOrder);
                     this.gaApprovalsGridData = this.gaApprovalsGridData.sort((a: any, b: any) => (a.revision == b.revision) ? (a.asmntOrder - b.asmntOrder) : (b.revision - a.revision));
                     //When user reload the page then vari is null that's why we are passing empty object to prevent exception
@@ -336,6 +338,7 @@ export class GenericApprovalComponent extends BaseComponentController implements
                 return;
             }
             // e.rowElement.addClass( 'myRow' ).data( 'keyValue', e.key ); // to do
+      
         };
 
         gridConfig.stateStoring = this.gaApprovalsGridHelper.initGridStateStoring();
@@ -803,7 +806,5 @@ export class GenericApprovalComponent extends BaseComponentController implements
             }
         }
     }
-
-
     
 }

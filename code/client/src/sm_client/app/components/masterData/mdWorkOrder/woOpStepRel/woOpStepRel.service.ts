@@ -79,10 +79,10 @@ export class WOOpStepRelService {
                 "dataField":     'operationCode',
                 "caption":       lang.OPERATION_CODE,
                 //"cssClass":  'uppercase'
-                // "customizeText": (e) => e.value ? lodash.upperCase(e.value) : null, // to do
+                "customizeText": (e) => e.value ? lodash.upperCase(e.value as string) : null, 
                 "allowEditing":  false,
                 "cssClass":      'readonly',
-                "editCellTemplate": 'deptCodeEditTemplate',
+                "cellTemplate": 'deptCodeViewTemplate',
                 
             },
             {

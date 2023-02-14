@@ -3,16 +3,16 @@ import lodash from "lodash";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { dateToFrmtDate, dateToFrmtDateDetailed, dateToFrmtDateYyyyMmDd, frmtDateDetailedToDate } from "src/sm_client/app/utils/dateUtils";
 import { isNullOrEmpty, objectIsEmpty } from "src/sm_client/app/utils/objectUtils";
-import { MdWorkOrderDomain } from "../mdWorkOrder.domain";
+import { MdWorkOrderDomain, WorkOrderQueryResultMod } from "../mdWorkOrder.domain";
 import { WorkOrderService } from "./workOrder.service";
 import $log from 'hlog';
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
-import { WorkOrderFindFormComponent } from "../../../common/findFormAngular/workOrderFindForm/workOrderFindForm.component";
-import { PartNumberFindFormComponent } from "../../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component";
-import { ProductGroupFindFormComponent } from "../../../common/findFormAngular/productGroupFindForm/productGroupFindForm.component";
-import { ProductSubGroupFindFormComponent } from "../../../common/findFormAngular/productSubGroupFindForm/productSubGroupFindForm.component";
-import { CustomerFindFormComponent } from "../../../common/findFormAngular/customerFindForm/customerFindForm.component";
-import { RouteCodeFindFormComponent } from "../../../common/findFormAngular/routeCodeFindForm/routeCodeFindForm.component";
+import { WorkOrderFindFormComponent, WorkOrderFindFormEvent } from "../../../common/findFormAngular/workOrderFindForm/workOrderFindForm.component";
+import { PartNumberFindFormComponent, PartNumberFindFormEvent } from "../../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component";
+import { ProductGroupFindFormComponent, ProductGroupFindFormEvent } from "../../../common/findFormAngular/productGroupFindForm/productGroupFindForm.component";
+import { ProductSubGroupFindFormComponent, ProductSubGroupFindFormEvent } from "../../../common/findFormAngular/productSubGroupFindForm/productSubGroupFindForm.component";
+import { CustomerFindFormComponent, CustomerFindFormEvent } from "../../../common/findFormAngular/customerFindForm/customerFindForm.component";
+import { RouteCodeFindFormComponent, RouteCodeFindFormEvent } from "../../../common/findFormAngular/routeCodeFindForm/routeCodeFindForm.component";
 import { LoginIdFindFormComponent, LoginIdFindFormEvent } from "../../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component";
 import { TipInfoDrilldownComponent } from "../../../common/tipInfoDrilldown/tipInfoDrilldown.component";
 import { WorkOrderAssociatedPlanRequestDTO } from "src/sm_client/app/common/dataservice/dto/workOrderAssociatedPlanRequestDTO.model";
@@ -20,6 +20,11 @@ import { WorkOrderCompleteRequest } from "src/sm_client/app/common/dataservice/d
 import BaseComponentController from "../../../baseComponent.controller";
 import { SaveWorkOrderDataRequestDTO } from "src/sm_client/app/common/dataservice/dto/saveWorkOrderDataRequestDTO.model";
 import { WorkOrderRequestDTO } from "src/sm_client/app/common/dataservice/dto/workOrderRequestDTO.model";
+import { WorkOrderManufacturingDTO } from "src/sm_client/app/common/dataservice/dto/workOrderManufacturingDTO.model";
+import { WoOpStepResultTextDTO } from "src/sm_client/app/common/dataservice/dto/woOpStepResultTextDTO.model";
+import { InfoDrillDownType } from "src/sm_client/app/common/dataservice/dto/infoDrilldownRequestDTO.model";
+import { validatePartNumAndPopulateRequestDTO } from "src/sm_client/app/common/dataservice/dto/validatePartNumAndPopulateRequestDTO.model";
+import { WoOpStepRelRequestDTO } from "src/sm_client/app/common/dataservice/dto/woOpStepRelRequestDTO.model";
 
 
 @Component({
@@ -28,7 +33,7 @@ import { WorkOrderRequestDTO } from "src/sm_client/app/common/dataservice/dto/wo
 })
 export class WorkOrderComponent extends BaseComponentController implements OnInit, OnDestroy {
 
-    workOrderData: any;
+    workOrderData: WorkOrderType;
     partNumberMRUValues: string[]; 
     customerNumberMRUValues: string[];
     workOrderMRUValues: string[];
@@ -39,13 +44,13 @@ export class WorkOrderComponent extends BaseComponentController implements OnIni
     duplicateWO : boolean;
     isOrderQtyBlank : boolean;
     skipSpecificRouting: boolean;
-    mfgPlan: any;
-    workOrderStatusList: any;
-    fracasIdentifierList: any;
-    gWarehouseList: any;
-    typeList: any;
-    specificRoutingInit: any; 
-    opStepListGridData: any;
+    mfgPlan: WorkOrderManufacturingDTO;
+    workOrderStatusList: StatusType[];
+    fracasIdentifierList: string[];
+    gWarehouseList: string[];
+    typeList: TypeList[];
+    specificRoutingInit: boolean; 
+    opStepListGridData: WoOpStepResultTextDTO[];
     viewOnlyState: boolean;
     useWorkOrderRouting: boolean;
     useRoutingTemp: boolean;
@@ -54,10 +59,8 @@ export class WorkOrderComponent extends BaseComponentController implements OnIni
     queryWO: boolean;
     queryWOTemplateUsed: boolean;
     dateModifiedRouting: string;
-    orderCloseValidationResultsList: any;
-    woCanClose: any;
-    checkBoxValueChanged: any;
-    // workOrderService: WorkOrderService;
+    orderCloseValidationResultsList: string[];
+    woCanClose: string;
 
     workOrderFindForm = new LazyLoadedChildHelper<WorkOrderFindFormComponent>();
     @ViewChild(WorkOrderFindFormComponent) set workOrderFindFormInit(element: WorkOrderFindFormComponent) {
@@ -135,13 +138,6 @@ export class WorkOrderComponent extends BaseComponentController implements OnIni
         this.customerNumberMRUValues = this.dataService.getMRUList('customerNumberMRU');
         this.workOrderMRUValues = this.dataService.getMRUList('workOrderMRU');
 
-       
-
-        this.checkBoxValueChanged = () =>{
-            this.dataChanged();
-        };
-
-
         this.activate();
         let partNumTemp = document.getElementById("partNumber");
         if (partNumTemp) {
@@ -157,7 +153,7 @@ export class WorkOrderComponent extends BaseComponentController implements OnIni
     }
 
 
-    activate() {
+    activate(): void {
         this.isDataLoading = true;
         if (this.domain.selectedListRow && !this.domain.newRecord) {
             this.workOrderData = lodash.cloneDeep(this.domain.selectedListRow);
@@ -190,13 +186,13 @@ export class WorkOrderComponent extends BaseComponentController implements OnIni
         this.getWorkOrderAssociatedPlan();
     }
 
-    dataChanged() {
+    dataChanged(): void {
         if (!this.isDataLoading) {
             this.domain.recordEdited = true;
         }
     }
 
-    loadDefaultData() {
+    loadDefaultData(): void {
         this.workOrderStatusList = [
             { "id": "REL", "name": this.vari[0].RELEASED },
             { "id": "WIP", "name": this.vari[0].STARTED },
@@ -245,17 +241,17 @@ export class WorkOrderComponent extends BaseComponentController implements OnIni
         });
     }
 
-    populateFields () {
+    populateFields(): void {
         if (!this.workOrderData.workOrderStatus) {
             this.workOrderData.workOrderStatus = 'REL';
         }
     }
 
-    completeWO() {
+    completeWO(): void {
         this.orderCloseValidation(true);
     }
 
-    saveRecord() {
+    saveRecord(): void {
         if (this.isManufacturingPlanRequired() && this.isNullOrEmpty(this.workOrderData.partRevision)) {
             this.tipSharedService.messageDialogBoxService.show(this.getVariMessage('PARTREV_REQUIRED'), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                 this.setFieldFocus("partRevision");
@@ -395,7 +391,7 @@ export class WorkOrderComponent extends BaseComponentController implements OnIni
     }
 
     
-    convertDates( elem ) {
+    convertDates( elem ): void {
         if ( elem.adddate ) {
             elem.adddate = dateToFrmtDateYyyyMmDd(new Date(elem.adddate));
         }
@@ -406,7 +402,7 @@ export class WorkOrderComponent extends BaseComponentController implements OnIni
             elem.schCompleteDate = dateToFrmtDateYyyyMmDd(new Date(elem.schCompleteDate));
         }
         if ( elem.configEffDate ) {
-            elem.configEffDate = new Date(elem.configEffDate);
+            elem.configEffDate = dateToFrmtDateYyyyMmDd(new Date(elem.configEffDate));
         }
         if ( elem.dateModifiedRouting ) {
             elem.dateModifiedRouting = dateToFrmtDateYyyyMmDd(new Date(elem.dateModifiedRouting));
@@ -416,7 +412,7 @@ export class WorkOrderComponent extends BaseComponentController implements OnIni
         }
     }
 
-    convertDatesForServer( elem ) {
+    convertDatesForServer( elem ): any {
         let newElem = lodash.cloneDeep(elem);
         if ( newElem.adddate ) {
             newElem.adddate = dateToFrmtDate(newElem.adddate);
@@ -439,9 +435,9 @@ export class WorkOrderComponent extends BaseComponentController implements OnIni
         return newElem;
     }
 
-    checkViewOnlyState() {
+    checkViewOnlyState(): void {
         this.viewOnlyState = this.domain.screenIsViewOnly ||
-            (this.objectIsEmpty(this.workOrderData) &&
+            (objectIsEmpty(this.workOrderData) &&
             this.workOrderData.businessUnit &&
             this.workOrderData.businessUnit != this.userData.businessUnit) ||
             this.checkWorkOrderCancelled(this.workOrderData);
@@ -454,11 +450,11 @@ export class WorkOrderComponent extends BaseComponentController implements OnIni
         }
     }
 
-    checkWorkOrderCancelled(workOrder) {
+    checkWorkOrderCancelled(workOrder): boolean {
         return objectIsEmpty(workOrder) || workOrder.workOrderStatus == "CLS";
     }
 
-    okClick() {
+    okClick(): void {
 
         if (this.duplicateWO) {
             this.setFieldFocus("workOrder");
@@ -467,23 +463,22 @@ export class WorkOrderComponent extends BaseComponentController implements OnIni
         }
     }
 
-    setFieldFocus(fieldId) {
-        setTimeout(() => {
-            $('#' + fieldId).focus();
-        }, 200);
+    setFieldFocus(fieldId: string): void {
+       this.doFocus("#" + fieldId);
     }
 
-    createSpecificRoutingYes() {
+    createSpecificRoutingYes(): void {
         this.skipSpecificRouting = false;
         this.saveRecord();
     }
 
-    createSpecificRoutingNo() {
+    createSpecificRoutingNo(): void {
         this.skipSpecificRouting = true;
         this.saveRecord();
     }
 
-    validateAndPopulatePartNumData() {
+    validateAndPopulatePartNumData(): void {
+      setTimeout(() => {
         if (this.workOrderData.partNumber && this.workOrderData.partNumber != "") {
             this.workOrderData.partNumber = this.workOrderData.partNumber.toUpperCase();
             if (!this.skipPartValidation && this.pnChanged) {
@@ -493,9 +488,10 @@ export class WorkOrderComponent extends BaseComponentController implements OnIni
             this.mfgPlan = null;
             this.clearPartAssociatedData();
         }
+      }, 300)
     }
 
-    useRoutingTmplt() {
+    useRoutingTmplt(): void {
         this.useWorkOrderRouting = false;
         this.useRoutingTemp = true;
         let warningMessage = this.vari[0].ROUTING_ALREADY_EXISTS;
@@ -508,7 +504,7 @@ export class WorkOrderComponent extends BaseComponentController implements OnIni
         })
     }
 
-    useWorkOrderRoutingTmplt() {
+    useWorkOrderRoutingTmplt(): void {
         this.useRoutingTemplate = false;
         this.useWORouting = true;
         let warningMessage = this.vari[0].ROUTING_ALREADY_EXISTS;
@@ -521,7 +517,7 @@ export class WorkOrderComponent extends BaseComponentController implements OnIni
         })
     }
 
-    createRoutingYes() {
+    createRoutingYes(): void {
         if (this.useRoutingTemp) {
             this.openRouteCode();
             this.useRoutingTemp = false;
@@ -531,13 +527,13 @@ export class WorkOrderComponent extends BaseComponentController implements OnIni
         }
     }
 
-    createRoutingNo() {
+    createRoutingNo(): void {
        
         this.useRoutingTemp = false;
         this.useWORouting = false;
     }
 
-    populatePartData(pn) {
+    populatePartData(pn): void {
         $log.info("populatePartData: ", pn);
         this.workOrderData.partRevision = pn.partRevision;
         if ( pn.snPattern ) {
@@ -557,13 +553,13 @@ export class WorkOrderComponent extends BaseComponentController implements OnIni
         this.getWorkOrderAssociatedPlan();
     }
 
-    validatePartNumAndPopulateData() {
-        let params = {
+    validatePartNumAndPopulateData(): void {
+        let params: validatePartNumAndPopulateRequestDTO = {
             "businessUnit": this.userData.businessUnit,
             "partNumber":   this.workOrderData.partNumber ? this.workOrderData.partNumber.toUpperCase() : "",
             "workOrder":    this.workOrderData.workOrder ? this.workOrderData.workOrder.toUpperCase() : ""
         };
-        this.dataService.validatePartNumAndPopulateData(params).then(data => {
+        this.workOrderService.validatePartNumAndPopulateData(params).subscribe(data => {
             $log.info('partValidateAndData: ', data);
             if (data.message) {
                 let warningMessage = data.message;
@@ -590,10 +586,10 @@ export class WorkOrderComponent extends BaseComponentController implements OnIni
         });
     }
 
-    clearPartAssociatedData() {
+    clearPartAssociatedData(): void {
         this.workOrderData.partRevision = "";
         this.workOrderData.snPattern = "";
-        this.workOrderData.partStdCost = "";
+        this.workOrderData.partStdCost = null;
         this.workOrderData.planner = "";
         this.workOrderData.productGroup = "";
         this.workOrderData.productSubgroup = "";
@@ -601,27 +597,27 @@ export class WorkOrderComponent extends BaseComponentController implements OnIni
         this.specificRoutingInit = false;
     }
 
-    partNumValidateYes() {
+    partNumValidateYes(): void {
         this.skipPartValidation = true;
         if (this.isPnMessageFromSave) {
             this.saveRecord();
         }
     }
 
-    partNumValidateNo() {
+    partNumValidateNo(): void {
         this.skipPartValidation = false;
         this.doFocus("#partNumber");
     }
 
     //Start Find Forms
-    queryWorkOrder() {
+    queryWorkOrder(): void {
        
         this.queryWO = true;
         this.workOrderFindForm.loadComponent().
         then(element => element.showFindForm());
     }
 
-    queryWorkOrderTemplateUsed() {
+    queryWorkOrderTemplateUsed(): void {
 
         this.queryWO = false;
         this.queryWOTemplateUsed = true;
@@ -629,7 +625,7 @@ export class WorkOrderComponent extends BaseComponentController implements OnIni
         then(element => element.showFindForm());
     }
 
-    queryWorkOrderRouting() {
+    queryWorkOrderRouting(): void {
       
         this.queryWO = false;
         this.queryWOTemplateUsed = true;
@@ -637,19 +633,19 @@ export class WorkOrderComponent extends BaseComponentController implements OnIni
         then(element => element.showFindForm());
     }
 
-    selectWorkOrderFind(data) {
+    selectWorkOrderFind(rows: WorkOrderFindFormEvent): void {
+        let data = rows[0];
         if (this.queryWO) {
             this.domain.currentWorkOrderData.workOrder = data.workOrder;
         } else if (this.queryWOTemplateUsed) {
             this.domain.currentWorkOrderData.woRoutingTemplate = data.workOrder;
         } else {
             if (data.workOrder) {
-                let params = {
+                let params: WorkOrderRequestDTO = {
                     "workOrder":    data.workOrder,
                     "businessUnit": this.userData.businessUnit
                 };
-                this.dataService.getWorkOrder(params).then(data1 => {
-                    data = data1.data;
+                this.workOrderService.getWorkOrder(params).subscribe(data => {
                     if (data.message) {
                         let warningMessage = this.getVariMessage(data.message);
                         this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
@@ -665,10 +661,10 @@ export class WorkOrderComponent extends BaseComponentController implements OnIni
                         })
                         this.workOrderData.woRoutingTemplate = woData.workOrder;
                         this.workOrderData.woRoutingTemplateRev = woData.routeRev;
-                        this.workOrderData.templateRoutingSeqIdUsed = "";
+                        this.workOrderData.templateRoutingSeqIdUsed = null;
                         this.workOrderData.templateRouteCodeUsed = "";
-                        this.workOrderData.templateRouteRevUsed = "";
-                        this.workOrderData.templateRouteNumberUsed = "";
+                        this.workOrderData.templateRouteRevUsed = null;
+                        this.workOrderData.templateRouteNumberUsed = null;
                         this.workOrderData.mrpRouteRev = "";
                         this.skipSpecificRouting = false;
                         this.domain.recordEdited = true;
@@ -679,7 +675,7 @@ export class WorkOrderComponent extends BaseComponentController implements OnIni
         }
     }
 
-    insertPartNumber() {
+    insertPartNumber(): void {
 
         this.partNumberFindForm.loadComponent().then(
             (element) => {
@@ -688,56 +684,57 @@ export class WorkOrderComponent extends BaseComponentController implements OnIni
         )
     }
 
-    partNumberFindFormGridClickOK(data) {
+    partNumberFindFormGridClickOK(data: PartNumberFindFormEvent): void {
         this.workOrderData.partNumber = data[0].partNumber;
         this.populatePartData(data[0]);
         this.dataChanged();
         // this.validateAndPopulatePartNumData();
     }
 
-    queryProductGroup() {
+    queryProductGroup(): void {
         this.productGroupFindForm.loadComponent().then(element => {
             element.showFindForm();
         })
     }
 
-    productGroupFindFormGridClickOK(data) {
+    productGroupFindFormGridClickOK(data: ProductGroupFindFormEvent): void {
         this.workOrderData.productGroup = data[0].productGroup;
         this.dataChanged();
     }
 
-    openProductSubGroupFindForm() {
+    openProductSubGroupFindForm(): void {
     
         this.productSubGroupFindForm.loadComponent().then(element => {
             element.showFindForm();
         })
     }
 
-    productSubGroupFindFormGridClickOK(data) {
+    productSubGroupFindFormGridClickOK(data: ProductSubGroupFindFormEvent): void {
         this.workOrderData.productSubgroup = data[0].productSubgroup;
         this.dataChanged();
     }
 
-    openCustomerFindForm() {
+    openCustomerFindForm(): void {
   
         this.customerFindForm.loadComponent().then(element => {
             element.showFindForm();
         })
     }
 
-    customerFindFormGridClickOK(data) {
+    customerFindFormGridClickOK(data: CustomerFindFormEvent): void {
         this.workOrderData.customerId = data[0].customer;
         this.dataChanged();
     }
 
-    openRouteCode() {
+    openRouteCode(): void {
 
         this.routeCodeFindForm.loadComponent().then(element => {
             element.showFindForm();
         }) 
     }
 
-    routeCodeFindFormGridClickOK(routeCodeRowData) {
+    routeCodeFindFormGridClickOK(rows: RouteCodeFindFormEvent): void {
+        let routeCodeRowData = rows[0];
         let warningMessage = this.vari[0].ROUTING_TEMPLATE_APPLIED_WO;
         warningMessage = warningMessage.replace("%1%", routeCodeRowData.routeCode);
         this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
@@ -751,7 +748,7 @@ export class WorkOrderComponent extends BaseComponentController implements OnIni
         this.workOrderData.planNumber = routeCodeRowData.planNumber;
         this.workOrderData.planRevision = routeCodeRowData.planRevision;
         this.workOrderData.woRoutingTemplate = "";
-        this.workOrderData.woRoutingTemplateRev = "";
+        this.workOrderData.woRoutingTemplateRev = null;
         this.skipSpecificRouting = false;
         this.domain.recordEdited = true;
         this.dataChanged();
@@ -760,19 +757,19 @@ export class WorkOrderComponent extends BaseComponentController implements OnIni
 
     // End Find Form
 
-    convertDate() {
+    convertDate(): void {
         this.dateModifiedRouting = dateToFrmtDateDetailed(this.workOrderData.dateModifiedRouting);
     }
 
-    drilldownSupervisor() {
+    drilldownSupervisor(): void {
         this.viewInfoDrilldown(this.workOrderData.workSupervisor, this.vari[0].WORK_SUPERVISOR, this.enums.INFO_DRILLDOWN_TYPE.SUPERVISOR);
     }
 
-    drilldownPlanner() {
+    drilldownPlanner(): void {
         this.viewInfoDrilldown(this.workOrderData.planner, this.vari[0].PART_PLANNER, this.enums.INFO_DRILLDOWN_TYPE.PLANNER);
     }
 
-    viewInfoDrilldown(value, caption, type) {
+    viewInfoDrilldown(value: string, caption: string, type: InfoDrillDownType): void {
         //caption is the title for said drilldown
         if (!isNullOrEmpty(value) && type != null) {
             let userData = this.dataService.getUser().getUserData();
@@ -787,17 +784,17 @@ export class WorkOrderComponent extends BaseComponentController implements OnIni
         }
     }
 
-    getWoStepRelationData() {
+    getWoStepRelationData(): void {
         this.opStepListGridData = [];
         if (this.domain.selectedListRow && this.domain.selectedListRow.workOrder) {
-            let params = {
+            let params: WoOpStepRelRequestDTO = {
                 "workOrder":    this.domain.selectedListRow.workOrder,
                 "routeRev":     this.domain.selectedListRow.routeRev,
                 "businessUnit": this.domain.selectedListRow.businessUnit
             };
 
-            this.dataService.getWoOpStepRel(params)
-                .then(data => {
+            this.workOrderService.getWoOpStepRel(params)
+                .subscribe(data => {
                     $log.info('operationList: ', data);
                     if (data.message) {
                         let warningMessage = data.message;
@@ -811,7 +808,7 @@ export class WorkOrderComponent extends BaseComponentController implements OnIni
         }
     }
 
-    orderCloseValidation(completeWorkOrder?: boolean) {
+    orderCloseValidation(completeWorkOrder?: boolean): void {
         let params: WorkOrderCompleteRequest = {
             "orderNum":     this.domain.selectedListRow.workOrder,
             "businessUnit": this.domain.selectedListRow.businessUnit
@@ -853,23 +850,23 @@ export class WorkOrderComponent extends BaseComponentController implements OnIni
             });
     }
 
-    openLoginIdFindForm() {    
+    openLoginIdFindForm(): void {    
        this.loginIdFindForm.loadComponent().
         then(element => element.showFindForm());
     }
 
-    loginIdFindFormGridClickOK(selectedRows: LoginIdFindFormEvent) {
+    loginIdFindFormGridClickOK(selectedRows: LoginIdFindFormEvent): void {
         if (selectedRows && selectedRows[0] && selectedRows[0].loginId) {
             this.workOrderData.workSupervisor = selectedRows[0].loginId;
             this.dataChanged();
         }
     }
 
-    isManufacturingPlanRequired() {
+    isManufacturingPlanRequired(): boolean {
         return lodash.get(this, 'workOrderData.manufacturingPlanRequired', 'F') === 'T';
     }
 
-    enableRoutingTemplateAndWoRoutingBtn() {
+    enableRoutingTemplateAndWoRoutingBtn(): boolean {
         return (
             (this.workOrderData.workOrder && !this.isManufacturingPlanRequired()) ||
             (this.isManufacturingPlanRequired() && this.mfgPlan && this.mfgPlan.planApprovalStatus === 'APPROVED') ||
@@ -877,7 +874,7 @@ export class WorkOrderComponent extends BaseComponentController implements OnIni
         );
     }
 
-    disableRoutingTemplateAndWoRoutingBtn() {
+    disableRoutingTemplateAndWoRoutingBtn(): boolean {
         return (
             this.viewOnlyState ||
             this.domain.newRecord ||
@@ -887,7 +884,7 @@ export class WorkOrderComponent extends BaseComponentController implements OnIni
         );
     }
 
-    getWorkOrderAssociatedPlan() {
+    getWorkOrderAssociatedPlan(): void {
 
         if (this.domain.newRecord || isNullOrEmpty(this.workOrderData.partNumber)) {
             return;
@@ -909,4 +906,44 @@ export class WorkOrderComponent extends BaseComponentController implements OnIni
             }
         });
     }
+
+    cleanup(eventType, transitionInfo?): boolean {
+        $log.info("cleanup eventType =" + eventType);
+        switch (eventType) {
+            case "stateChange":
+                super.cleanup()
+                $log.info("goingtostate=", transitionInfo.goingToState);
+                if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
+                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    return false;
+                }
+                break;
+            case "unloadHandler":
+            case "tip:logout":
+                super.cleanup(eventType);
+                break;
+        }
+        return true;
+    }
+}
+
+type TypeList = {
+    id?: number,
+    name?: string
+}
+
+type StatusType = {
+    id?: string,
+    name?: string,
+    disabled?: boolean
+}
+
+interface WorkOrderType extends WorkOrderQueryResultMod {
+    templateRoutingSeqIdUsed?: number;
+    templateRouteRevUsed?: number;
+    templateRouteNumberUsed?: number;
+    routeCodeSn?: number
+
+
 }

@@ -1685,6 +1685,9 @@ import { SFEOperationNotesRequestDTO } from './dto/sFEOperationNotesRequestDTO.m
 import { SFEOperationNotesResponseDTO } from './dto/sFEOperationNotesResponseDTO.model';
 import { WoOpStepRelRequestDTO } from './dto/woOpStepRelRequestDTO.model';
 import { WoOpStepRelResponseDTO } from './dto/woOpStepRelResponseDTO.model';
+import { validatePartNumAndPopulateRequestDTO } from './dto/validatePartNumAndPopulateRequestDTO.model';
+import { validatePartNumAndPopulateResponseDTO } from './dto/validatePartNumAndPopulateResponseDTO.model';
+import { GetSfePriorityRequestDTO } from './dto/getSfePriorityRequestDTO.model';
 
 
 const HTTP = new WeakMap();
@@ -7121,6 +7124,18 @@ getExportLicenseAuditTrailData(params: ExportLicenseGetRequestDTO) {
 
     getWoOpStepRel(params: WoOpStepRelRequestDTO) {
         return this.doPut<WoOpStepRelResponseDTO>('wo/getWoOpStepRel', params);
+    }
+
+    validatePartNumAndPopulateData(params: validatePartNumAndPopulateRequestDTO) {
+        return this.doPut<validatePartNumAndPopulateResponseDTO>('wo/validatePartNumAndPopulate', params);
+    }
+
+    getSfePriority(params: GetSfePriorityRequestDTO) {
+        return this.doPut<SfePriorityResponseDTO>("getSfePriority", params);
+    }
+
+    deleteSfePriority(params: UpdateOrSaveSfePriorityRequestDTO) {
+        return this.doPut<BaseDTO>("deleteSfePriority", params);
     }
 
 }

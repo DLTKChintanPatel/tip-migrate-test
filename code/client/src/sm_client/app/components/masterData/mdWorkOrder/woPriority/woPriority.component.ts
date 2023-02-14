@@ -1,13 +1,18 @@
 import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import lodash from "lodash";
+import { SfePriority } from "src/sm_client/app/common/dataservice/domain/sfePriority.model";
+import { GetSfePriorityRequestDTO } from "src/sm_client/app/common/dataservice/dto/getSfePriorityRequestDTO.model";
+import { SaveWorkOrderDataRequestDTO } from "src/sm_client/app/common/dataservice/dto/saveWorkOrderDataRequestDTO.model";
+import { SfePriorityResponseDTO } from "src/sm_client/app/common/dataservice/dto/sfePriorityResponseDTO.model";
+import { UpdateOrSaveSfePriorityRequestDTO } from "src/sm_client/app/common/dataservice/dto/updateOrSaveSfePriorityRequestDTO.model";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { dateToFrmtDate, dateToFrmtDateDetailedWithoutAmPm, frmtDateDetailedToDate } from "src/sm_client/app/utils/dateUtils";
-import { isNullOrEmpty } from "src/sm_client/app/utils/objectUtils";
+import { isNullOrEmpty, objectIsEmpty } from "src/sm_client/app/utils/objectUtils";
 import BaseComponentController from "../../../baseComponent.controller";
-import { ContractFindFormComponent } from "../../../common/findFormAngular/contractFindForm/contractFindForm.component";
-import { ProjectFindFormComponent } from "../../../common/findFormAngular/projectFindForm/projectFindForm.component";
-import { MdWorkOrderDomain } from "../mdWorkOrder.domain";
+import { ContractFindFormComponent, ContractFindFormEvent } from "../../../common/findFormAngular/contractFindForm/contractFindForm.component";
+import { ProjectFindFormComponent, ProjectFindFormEvent } from "../../../common/findFormAngular/projectFindForm/projectFindForm.component";
+import { MdWorkOrderDomain, WorkOrderQueryResultMod } from "../mdWorkOrder.domain";
 import { WOPriorityService } from "./woPriority.service";
 
 
@@ -18,10 +23,10 @@ import { WOPriorityService } from "./woPriority.service";
 export class WOPriorityComponent extends BaseComponentController implements OnInit, OnDestroy {
     
     recordEdited: boolean;
-    sfePriority: any;
-    curresntSfePriority: any;
-    workOrderData: any;
-    prioritySequence: string;
+    sfePriority: SfePriority;
+    curresntSfePriority: SfePriority;
+    workOrderData: WorkOrderType;
+    prioritySequence: number;
     isLoading: boolean;
 
     projectFindForm = new LazyLoadedChildHelper<ProjectFindFormComponent>();
@@ -62,7 +67,7 @@ export class WOPriorityComponent extends BaseComponentController implements OnIn
         super.onDestroy();
     }
 
-    onConstructor() {
+    onConstructor(): void {
     
         this.recordEdited = false;
         this.sfePriority = {};
@@ -70,7 +75,7 @@ export class WOPriorityComponent extends BaseComponentController implements OnIn
         this.loadData();
     }
 
-    loadData() {
+    loadData(): void {
         let currentSelectedWorkOrder = this.getCurrentSelectedWorkOrder();
         if (currentSelectedWorkOrder) {
             this.workOrderData = currentSelectedWorkOrder;
@@ -79,22 +84,22 @@ export class WOPriorityComponent extends BaseComponentController implements OnIn
         }
     }
 
-    loadSfePriority() {
-        let params = {
+    loadSfePriority(): void {
+        let params: GetSfePriorityRequestDTO = {
             "workOrder":    this.workOrderData.workOrder,
             "businessUnit": this.userData.businessUnit,
         };
-        this.dataService.getSfePriority(params)
-            .then(data=> {
-                if (data.data.message) {
-                    this.tipSharedService.messageDialogBoxService.show(data.data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+        this.woPriorityService.getSfePriority(params)
+            .subscribe(data=> {
+                if (data.message) {
+                    this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    this.setSfePriority(data.data);
+                    this.setSfePriority(data);
                 }
             });
     }
 
-    addNewSfeWoPriority() {
+    addNewSfeWoPriority(): void {
         this.sfePriority = {
             "prioritySn":   null,
             "dateAdded":    "",
@@ -103,66 +108,66 @@ export class WOPriorityComponent extends BaseComponentController implements OnIn
             "whoModified":  "",
             "priority":     ""
         };
-        this.prioritySequence = "";
+        this.prioritySequence = null;
         this.dataChanged();
     }
 
-    dataChanged() {
+    dataChanged(): void {
         this.recordEdited = true;
     }
 
-    setSfePriority(sfePriorityData) {
+    setSfePriority(sfePriorityData: SfePriorityResponseDTO) {
         this.sfePriority = sfePriorityData.sfePriority;
-        this.sfePriority.prioritySequence = sfePriorityData.prioritySequence;
+        this.prioritySequence = sfePriorityData.prioritySequence;
         this.curresntSfePriority = lodash.cloneDeep(this.sfePriority);
     }
 
-    cancelChange() {
+    cancelChange(): void {
         this.recordEdited = false;
         this.sfePriority = lodash.cloneDeep(this.curresntSfePriority);
     }
 
-    getCurrentSelectedWorkOrder() {
+    getCurrentSelectedWorkOrder(): WorkOrderQueryResultMod {
         if (this.domain.currentGridResults.length > 0) {
             return this.domain.currentGridResults[this.domain.currentWoRecordIndex];
         } else {
-            return null;
+            return {};
         }
     }
 
-    checkIfWorkOrderIsNotApproved() {
+    checkIfWorkOrderIsNotApproved(): boolean {
         if (this.workOrderData.changeEventNum > 0 && this.workOrderData.planApprovalStatus != 'APPROVED') {
             return true;
         }
         return false;
     }
 
-    isSfePriorityExist() {
-        return !this.objectIsEmpty(this.sfePriority) && !isNullOrEmpty(this.sfePriority.priority);
+    isSfePriorityExist(): boolean {
+        return !objectIsEmpty(this.sfePriority) && !isNullOrEmpty(this.sfePriority.priority);
     }
 
-    saveSfePriorityRecord() {
-        let params = {
+    saveSfePriorityRecord(): void {
+        let params: UpdateOrSaveSfePriorityRequestDTO = {
             "workOrder":    this.workOrderData.workOrder,
             "businessUnit": this.userData.businessUnit,
             "priority":     this.sfePriority.priority
         };
-        this.dataService.updateSaveSfePriority(params)
-            .then(data => {
-                if (data.data.message) {
-                    let warningMessage = this.vari[0][data.data.message] ? this.vari[0][data.data.message] : data.data.message;
+        this.woPriorityService.updateSaveSfePriority(params)
+            .subscribe(data => {
+                if (data.message) {
+                    let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    this.setSfePriority(data.data);
+                    this.setSfePriority(data);
                     this.recordEdited = false;
                     this.domain.currentGridResults[this.domain.currentWoRecordIndex].priority = this.sfePriority.priority;
-                    this.domain.currentGridResults[this.domain.currentWoRecordIndex].prioritySequence = this.sfePriority.prioritySequence;
+                    this.domain.currentGridResults[this.domain.currentWoRecordIndex].prioritySequence = this.prioritySequence;
                     this.domain.selectedListRow = lodash.cloneDeep(this.domain.currentGridResults[this.domain.currentWoRecordIndex]);
                 }
             });
     }
 
-    openDeleteConfirmModal() {
+    openDeleteConfirmModal(): void {
         let warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
         this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
@@ -172,15 +177,15 @@ export class WOPriorityComponent extends BaseComponentController implements OnIn
             });
     }
 
-    deleteSfePriority() {
-        let params = {
+    deleteSfePriority(): void {
+        let params: UpdateOrSaveSfePriorityRequestDTO = {
             "workOrder":    this.workOrderData.workOrder,
             "businessUnit": this.userData.businessUnit,
         };
-        this.dataService.deleteSfePriority(params)
-            .then(data => {
-                if (data.data.message) {
-                    this.tipSharedService.messageDialogBoxService.show(data.data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+        this.woPriorityService.deleteSfePriority(params)
+            .subscribe(data => {
+                if (data.message) {
+                    this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.setSfePriority({
                         "sfePriority": {}
@@ -191,7 +196,7 @@ export class WOPriorityComponent extends BaseComponentController implements OnIn
             });
     }
 
-    isEditable() {
+    isEditable(): boolean {
         if (this.domain.fromSfeWoPriorty) {
             return this.domain.isReadOnlyFromSfeWoPriority;
         }
@@ -201,27 +206,27 @@ export class WOPriorityComponent extends BaseComponentController implements OnIn
             || this.checkIfWorkOrderIsNotApproved();
     }
 
-    saveRecord() {
-        let params = {
+    saveRecord(): void {
+        let params: SaveWorkOrderDataRequestDTO = {
             "businessUnit":    this.userData.businessUnit,
             "workOrderRecord": this.convertDatesForServer(this.workOrderData),
         };
-        this.dataService.updateWorkOrder(params).then(data => {
-            if (data.data.message) {
-                this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+        this.woPriorityService.updateWorkOrder(params).subscribe(data => {
+            if (data.message) {
+                this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
-                this.workOrderData = lodash.cloneDeep(data.data.workOrder);
+                this.workOrderData = lodash.cloneDeep(data.workOrder);
                 this.convertDates(this.workOrderData);
                 this.domain.currentGridResults[this.domain.currentWoRecordIndex] = lodash.cloneDeep(this.workOrderData);
                 if (this.domain.selectedListRow == null) {
                     this.domain.selectedListRow = {};
                 }
-                if (data.data.workOrder == null) {
-                    data.data.workOrder = {};
+                if (data.workOrder == null) {
+                    data.workOrder = {};
                 }
                 this.domain.selectedListRow = {
                     ...this.domain.selectedListRow,
-                    ...data.data.workOrder
+                    ...data.workOrder
                 };
                 this.domain.recordEdited = false;
                 this.getProjectData(false);
@@ -229,7 +234,7 @@ export class WOPriorityComponent extends BaseComponentController implements OnIn
         });
     }
 
-    convertDates( elem ) {
+    convertDates( elem ): void {
         if ( elem.adddate ) {
             elem.adddate = new Date(elem.adddate);
         }
@@ -273,23 +278,23 @@ export class WOPriorityComponent extends BaseComponentController implements OnIn
         return newElem;
     }
 
-    dateToFrmtDateDetailedWithoutAmPm(date: Date) {
+    dateToFrmtDateDetailedWithoutAmPm(date: Date): string {
         return dateToFrmtDateDetailedWithoutAmPm(date)
     }
 
-    getProjectData(isProjectChanged) {
+    getProjectData(isProjectChanged: boolean): void {
         if (!isNullOrEmpty(this.workOrderData.project)) {
             let params = {
                 "project":      this.workOrderData.project,
                 "businessUnit": this.userData.businessUnit
             };
             this.dataService.getProjectList(params).then(data => {
-                if (data.data.message) {
-                    let warningMessage = this.getVariMessage(data.data.message);
+                if (data.message) {
+                    let warningMessage = this.getVariMessage(data.message);
                     this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
 
                 } else {
-                    let projectList = data.data.projectList;
+                    let projectList = data.projectList;
                     if (projectList && projectList.length > 0) {
                         this.workOrderData.projectDesc = projectList[0].projectDesc;
                         this.workOrderData.projectPriorityRating = projectList[0].priorityRating;
@@ -302,14 +307,14 @@ export class WOPriorityComponent extends BaseComponentController implements OnIn
         }
     }
 
-    openProjectFindForm() {
+    openProjectFindForm(): void {
 
         this.projectFindForm.loadComponent().then(element => {
             element.showFindForm();
         })
     }
 
-    projectFindFormGridClickOK(data) {
+    projectFindFormGridClickOK(data: ProjectFindFormEvent): void {
         this.workOrderData.project = data[0].project;
         this.workOrderData.contract = data[0].contract;
         this.workOrderData.projectPriorityRating = data[0].priorityRating;
@@ -317,21 +322,25 @@ export class WOPriorityComponent extends BaseComponentController implements OnIn
         this.dataChangedForWO();
     }
 
-    openContractFindForm() {
+    openContractFindForm(): void {
         this.contractFindForm.loadComponent().then(element => {
             element.showFindForm();
         })
     }
 
-    contractFindFormGridClickOK (data) {
+    contractFindFormGridClickOK (data: ContractFindFormEvent): void {
         this.workOrderData.contract = data[0].contract;
         this.dataChangedForWO();
     }
 
-    dataChangedForWO() {
+    dataChangedForWO(): void {
         if (!this.isLoading) {
             this.domain.recordEdited = true;
         }
     }
 }
+
+interface WorkOrderType extends WorkOrderQueryResultMod {
+    projectDesc?: string
+} 
 

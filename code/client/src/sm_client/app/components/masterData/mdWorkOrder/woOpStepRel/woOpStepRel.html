@@ -6,7 +6,7 @@
         </div>
         <div class="col-sm-12 col-md-4 col-lg-4">
             <label for="mdRoutingNum">{{vari[0].AUDIT_TRAIL_ROUTING_HEADER_REV}}</label>
-            <input type="text" validate-number class="form-control input-sm" [(ngModel)]="auditTrailRouteRev" [disabled]="true" (ngModelChange)="getRouteCodeData()" min="1" max="{{maxRouteRev}}" (focus)="helpModalListener(vari[0].AUDIT_TRAIL_ROUTING_HEADER_REV, 'Route_Revision')">
+            <input type="text" validateNumber class="form-control input-sm" [(ngModel)]="auditTrailRouteRev" [disabled]="true" (ngModelChange)="getRouteCodeData()" min="1" max="{{maxRouteRev}}" (focus)="helpModalListener(vari[0].AUDIT_TRAIL_ROUTING_HEADER_REV, 'Route_Revision')">
         </div>  
         <div class="col-sm-12 col-md-4 col-lg-4">
             <div style="padding-bottom: 10px" class="pull-right">
@@ -109,7 +109,7 @@
 <tip-process-find-form [lang]="vari[0]" *ngIf="processCodeFindForm.componentLoaded" (onOkClicked)="processCodeFindFormGridClickOK($event)"  ></tip-process-find-form>
 <tip-asset-number-find-form [lang]="vari[0]" *ngIf="assetNumberFindForm.componentLoaded" (onOkClicked)="assetNumberFindFormGridClickOK($event)"  ></tip-asset-number-find-form>
 <tip-skill-level-find-form [lang]="vari[0]"  *ngIf="skillLevelFindForm.componentLoaded" (onOkClicked)="skillLevelFindFormGridClickOK($event)"></tip-skill-level-find-form>
-<tip-operation-find-form [lang]="vari[0]" *ngIf="operationFindForm.componentLoaded" (onOkClicked)="selectOperationFind($event)" [lookupParams]="lookUpParam
+<tip-operation-find-form [lang]="vari[0]" *ngIf="operationFindForm.componentLoaded" (onOkClicked)="selectOperationFind($event)" [lookupParams]="lookUpParams
 "></tip-operation-find-form>
 
 
@@ -118,13 +118,13 @@
 <ng-template #deptCodeViewTemplate let-options="options">
     <div class="cell-findform-editbox">
         {{options.value}}
-        <i class="fa fa-ellipsis-v pull-right cell-findform" *ngIf="showFindFormEllipses(options)" (click)="openFindFormFromGridRow(options)"></i>
+        <i class="fa fa-ellipsis-v pull-right cell-findform"  *ngIf="showFindFormEllipses(options)" (click)="openFindFormFromGridRow(options)"></i>
     </div>
 </ng-template>
 
 <ng-template #deptCodeEditTemplate let-options="options">
     <div class="cell-findform-editbox">
-        <dx-text-box [value]="selectedStep[options.column.name]" (onValueChanged)="onValueChanged($event, options)" 
+        <dx-text-box [value]="options.data[options.column.name]" (onValueChanged)="onValueChanged($event, options)" 
             [inputAttr]="{'style': 'text-transform: uppercase'}">
         </dx-text-box>
         <i class="fa fa-ellipsis-v pull-right form-control-feedback" 

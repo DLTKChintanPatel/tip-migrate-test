@@ -277,8 +277,10 @@
                 (focus)="helpModalListener(vari[0].SERIAL_NUMBER, 'Serial_Number_Global', '885c0391d9c98a6d6bd22d507137d544ce1f37ca44d855bcc27153cd18779d2f:32')" >
             </div>
             <div class="col-sm-12 col-md-4 col-lg-4">
-                <div id="mdCurrentSNAssignment" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' [(ngModel)]="dataObject.mdCurrentSNAssignment"
-                (focus)="helpModalListener(vari[0].CURRENT_SN_ASSIG_ONLY, 'Current_SN_Assignment_only', '885c0391d9c98a6d6bd22d507137d544ce1f37ca44d855bcc27153cd18779d2f:33')" ></div>
+                <dx-check-box (onValueChanged)="checkBoxToggled($event)" id="mdCurrentSNAssignment" name="mdCurrentSNAssignment" [(value)]="dataObject.mdCurrentSNAssignment" 
+                class="dx-check-box-font-fix" 
+                (focus)="helpModalListener(vari[0].CURRENT_SN_ASSIG_ONLY, 'Current_SN_Assignment_only', '885c0391d9c98a6d6bd22d507137d544ce1f37ca44d855bcc27153cd18779d2f:33')">
+                </dx-check-box>
                 <label style="margin-left:5px;">{{vari[0].CURRENT_SN_ASSIG_ONLY}}</label>
             </div>
         </div>
@@ -390,13 +392,17 @@
 
             <div class="row">
                 <div class="col-sm-12 col-md-4 col-lg-4" [hidden]="domain.isBUOracleERPIntegrated">
-                    <div id="routingReleased" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' [(ngModel)]="dataObject.routingReleased"
-                    (focus)="helpModalListener(vari[0].ROUTING_RELEASED, 'Routing_Released_CB', '885c0391d9c98a6d6bd22d507137d544ce1f37ca44d855bcc27153cd18779d2f:46')" ></div>
+                    <dx-check-box (onValueChanged)="checkBoxToggled($event)" id="routingReleased" name="routingReleased" [(value)]="dataObject.routingReleased" 
+                    class="dx-check-box-font-fix" 
+                    (focus)="helpModalListener(vari[0].ROUTING_RELEASED, 'Routing_Released_CB', '885c0391d9c98a6d6bd22d507137d544ce1f37ca44d855bcc27153cd18779d2f:46')">
+                    </dx-check-box>
                     <label style="margin-left:5px;">{{vari[0].ROUTING_RELEASED}}</label>
                 </div>
                 <div class="col-sm-12 col-md-4 col-lg-4">
-                    <div id="fromHost" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' [(ngModel)]="dataObject.fromHost"
-                    (focus)="helpModalListener(vari[0].FROM_HOST, 'From_Host', '885c0391d9c98a6d6bd22d507137d544ce1f37ca44d855bcc27153cd18779d2f:47')" ></div>
+                    <dx-check-box (onValueChanged)="checkBoxToggled($event)" id="fromHost" name="fromHost" [(value)]="dataObject.fromHost" 
+                    class="dx-check-box-font-fix" 
+                    (focus)="helpModalListener(vari[0].FROM_HOST, 'From_Host', '885c0391d9c98a6d6bd22d507137d544ce1f37ca44d855bcc27153cd18779d2f:47')">
+                    </dx-check-box>
                     <label style="margin-left:5px;">{{vari[0].FROM_HOST}}</label>
                 </div>
                 <div class="col-sm-12 col-md-4 col-lg-4">

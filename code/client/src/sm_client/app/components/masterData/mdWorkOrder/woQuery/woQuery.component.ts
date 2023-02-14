@@ -8,9 +8,9 @@ import { PartNumberFindFormComponent, PartNumberFindFormEvent } from "../../../c
 import { ContractFindFormComponent, ContractFindFormEvent } from "../../../common/findFormAngular/contractFindForm/contractFindForm.component";
 import { ProjectFindFormComponent, ProjectFindFormEvent } from "../../../common/findFormAngular/projectFindForm/projectFindForm.component";
 import { ProductGroupFindFormComponent, ProductGroupFindFormEvent } from "../../../common/findFormAngular/productGroupFindForm/productGroupFindForm.component";
-import { ProductSubGroupFindFormComponent } from "../../../common/findFormAngular/productSubGroupFindForm/productSubGroupFindForm.component";
+import { ProductSubGroupFindFormComponent, ProductSubGroupFindFormEvent } from "../../../common/findFormAngular/productSubGroupFindForm/productSubGroupFindForm.component";
 import { CustomerFindFormComponent, CustomerFindFormEvent } from "../../../common/findFormAngular/customerFindForm/customerFindForm.component";
-import { RouteCodeFindFormComponent } from "../../../common/findFormAngular/routeCodeFindForm/routeCodeFindForm.component";
+import { RouteCodeFindFormComponent, RouteCodeFindFormEvent } from "../../../common/findFormAngular/routeCodeFindForm/routeCodeFindForm.component";
 import { LoginIdFindFormComponent, LoginIdFindFormEvent } from "../../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { dateToFrmtDate } from "src/sm_client/app/utils/dateUtils";
@@ -21,6 +21,7 @@ import BaseComponentController from "../../../baseComponent.controller";
 import { WorkOrderQueryRequestDTO } from "src/sm_client/app/common/dataservice/dto/workOrderQueryRequestDTO.model";
 import { WorkOrderQueryResult } from "src/sm_client/app/common/dataservice/dto/workOrderQueryResult.model";
 import { InfoDrilldownRequestDTO, InfoDrillDownType } from "src/sm_client/app/common/dataservice/dto/infoDrilldownRequestDTO.model";
+import { triStateCheckBoxToggled } from "src/sm_client/app/utils/dxUtils/dxCheckboxUtils";
 
 
 
@@ -121,29 +122,33 @@ export class  WOQueryComponent extends BaseComponentController implements OnInit
         this.allOpenStatusSelected = true;
         this.toggleBtn = this.vari[0].CLEAR;
 
-        this.domain.fromSfeWoPriorty = false;
-        this.domain.isReadOnlyFromSfeWoPriority = true;
-        // if (this.$stateParams && this.$stateParams.module == "sfeWoPriority") { // to do
-        //     this.domain.fromSfeWoPriorty = true;
-        //     this.domain.screenIsViewOnly = true;
-        //     if (this.userData.menuAccessMap.SFEfrmWorkOrderPriority822.accessType == "E") {
-        //         this.domain.isReadOnlyFromSfeWoPriority = false;
-        //     }
-        // }
+        let module = this.tipSharedService.uiRouter.globals.params.module;
+        if (module == "sfeWoPriority") {
+            this.domain.fromSfeWoPriorty = true;
+            this.domain.screenIsViewOnly = true;
+            if (this.userData.menuAccessMap.SFEfrmWorkOrderPriority822.accessType == "E") {
+                this.domain.isReadOnlyFromSfeWoPriority = false;
+            }
+        }
 
-        // if (this.$stateParams && this.$stateParams.module == "MD") { // to do
-        //     this.domain.screenIsViewOnly = false;
-        //     if (this.domain.accessType == "V") {
-        //         this.domain.screenIsViewOnly = true;
-        //     }
-        // }
+        if (module == "MD") { 
+            this.domain.screenIsViewOnly = false;
+            if (this.domain.accessType == "V") {
+                this.domain.screenIsViewOnly = true;
+            }
+        }
 
-        // if (this.$stateParams && this.$stateParams.module == "SFE") { // to do
-        //     this.domain.screenIsViewOnly = false;
-        //     if (this.domain.accessType == "V") {
-        //         this.domain.screenIsViewOnly = true;
-        //     }
-        // }
+        if (module == "SFE") { 
+            this.domain.screenIsViewOnly = false;
+            if (this.domain.accessType == "V") {
+                this.domain.screenIsViewOnly = true;
+            }
+        }
+
+        if(module === "MD" || module === "SFE") {
+            this.domain.fromSfeWoPriorty = false;
+            this.domain.isReadOnlyFromSfeWoPriority = true;
+        }
 
 
         if (this.domain.queryData && this.domain.queryData != null) {
@@ -304,10 +309,9 @@ export class  WOQueryComponent extends BaseComponentController implements OnInit
 
             } else {
                 this.workOrderQueryResult = data.workOrderQueryResult;
-                // convert dates
-                // this.workOrderQueryResult.forEach( function(elem) {
-                //     this.convertDates(elem);
-                // } );  // to do
+                this.workOrderQueryResult.forEach( (elem) => {
+                    this.convertDates(elem);
+                } ); 
                 this.domain.setOriginalGridData(this.workOrderQueryResult);
                 this.domain.setCurrentGridResults(lodash.cloneDeep(this.workOrderQueryResult));
                 this.domain.setIsWoUpdating(false);
@@ -380,7 +384,7 @@ export class  WOQueryComponent extends BaseComponentController implements OnInit
         })
     }
 
-    productSubGroupFindFormGridClickOK(selectedRow): void {
+    productSubGroupFindFormGridClickOK(selectedRow: ProductSubGroupFindFormEvent): void {
         this.dataObject.mdProdSubGroup = selectedRow[0].productSubgroup;
     }
 
@@ -401,7 +405,7 @@ export class  WOQueryComponent extends BaseComponentController implements OnInit
         })
     }
 
-    routeCodeFindFormGridClickOK(routeCodeSelectedRow): void {
+    routeCodeFindFormGridClickOK(routeCodeSelectedRow: RouteCodeFindFormEvent): void {
         this.dataObject.mdRoutingTemplateUsed = routeCodeSelectedRow[0].routeCode;
     }
 
@@ -586,11 +590,20 @@ export class  WOQueryComponent extends BaseComponentController implements OnInit
             this.allOpenStatusSelected = false;
         }
     }
-    
+
+    checkBoxToggled(event: any): void {
+        triStateCheckBoxToggled(event);
+    }
+
 }
 
 
 type WoStatusType = {
     key: string,
     display: string;
+}
+
+
+interface WorkOrderQueryRequestDTOMru extends WorkOrderQueryRequestDTO {
+
 }

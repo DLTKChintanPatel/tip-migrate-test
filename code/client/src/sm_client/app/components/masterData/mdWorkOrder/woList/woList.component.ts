@@ -4,14 +4,17 @@ import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService
 import BaseComponentController from "../../../baseComponent.controller";
 import { GridComponent, gridDoubleClick } from "../../../tipBasicComponents/grid/grid.component";
 import { TipGridConfig } from "../../../tipBasicComponents/grid/grid.types";
-import { MdWorkOrderDomain } from "../mdWorkOrder.domain";
-import { MdWorkOrderCommonController } from "../mdWorkOrderCommon.controller";
+import { MdWorkOrderDomain, WorkOrderQueryResultMod } from "../mdWorkOrder.domain";
 import { WOListService } from "./woList.service";
 import $log from 'hlog';
 import { hideModal, showModal } from "src/sm_client/app/utils/htmlComponentUtils";
-import { isNullOrEmpty } from "src/sm_client/app/utils/objectUtils";
+import { isNullOrEmpty, objectIsEmpty } from "src/sm_client/app/utils/objectUtils";
 import { GRID_CONTAINERS_GENERIC_NAMES } from "../../../common/enums-angular";
 import { GridHelper } from "../../../tipBasicComponents/grid/gridHelper.util";
+import { SfePriority } from "src/sm_client/app/common/dataservice/domain/sfePriority.model";
+import lodash from "lodash";
+import { MassUpdateOrSaveSfePriorityRequsetDTO } from "src/sm_client/app/common/dataservice/dto/massUpdateOrSaveSfePriorityRequsetDTO.model";
+import dxDataGrid from "devextreme/ui/data_grid";
 
 
 
@@ -25,15 +28,15 @@ export class WOListComponent extends BaseComponentController implements OnInit, 
     woListGridGenericName: string;
     woListgridCanEdit: boolean;
     woListGridHelper: GridHelper;
-    woListGridConfig: TipGridConfig<any>;
+    woListGridConfig: TipGridConfig<WorkOrderQueryResultMod>;
     gridCanEdit: boolean;
-    woListGridData: any;
+    woListGridData: WorkOrderQueryResultMod[];
     mapSource: DataSource;
-    sfeWoPriority: any;
-    prioritySequence: any;
+    sfeWoPriority: string;
+    prioritySequence: number;
     clearExisting: boolean;
-    priorityAndPrioritySeqMap: any;
-    woRowData: any;
+    priorityAndPrioritySeqMap: Map<string,string>;
+    woRowData: WorkOrderQueryResultMod;
     firstLoad: boolean;
 
     @ViewChild(GridComponent) woListGridComponent: GridComponent;
@@ -71,6 +74,7 @@ export class WOListComponent extends BaseComponentController implements OnInit, 
     }
 
     onConstructor(): void {
+        this.firstLoad = true;
         this.userData = this.dataService.getUser().getUserData();
         this.woListGridContainer = GRID_CONTAINERS_GENERIC_NAMES.WO_LIST_GRID_CONTAINER;
         this.woListGridGenericName = GRID_CONTAINERS_GENERIC_NAMES.WO_LIST_GRID_GENERIC_NAME;
@@ -89,12 +93,12 @@ export class WOListComponent extends BaseComponentController implements OnInit, 
       
     }
 
-    updateGridRow() {
+    updateGridRow(): void {
         let dataGrid = this.getGridInstance( this.woListGridComponent );
         dataGrid.selectRows([this.domain.selectedListRow], false );
     }
 
-    listGetGridConfig ( ) {
+    listGetGridConfig ( ): TipGridConfig<WorkOrderQueryResultMod> {
         let gridConfig = GridComponent.getGridDefaultConfig(this.woListGridContainer); //Load default config from Grid Component
         gridConfig.columns = this.woListService.getListGridColumns( this.vari[0], this.domain.isBUOracleERPIntegrated );
         gridConfig.columnAutoWidth = true;
@@ -104,6 +108,9 @@ export class WOListComponent extends BaseComponentController implements OnInit, 
         };
         gridConfig.export = {
             "enabled": true
+        };
+        gridConfig.scrolling = {
+            "mode": 'virtual',
         };
         gridConfig.paging = {
             "enabled": false,
@@ -121,22 +128,26 @@ export class WOListComponent extends BaseComponentController implements OnInit, 
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             superOnContentReady(e);
-            let dataGrid = this.getGridInstance( this.woListGridComponent );
-            if ( this.domain.getCurrentGridResults().length > 0 ) {
+                let dataGrid = this.getGridInstance( this.woListGridComponent );
+                if ( this.domain.getCurrentGridResults().length > 0 && this.firstLoad ) {
+                    this.firstLoad  = false;
+                    var lastSelectedRow = this.domain.getSelectedListRow();
+                    var keys = dataGrid.getSelectedRowKeys();
+                    if ( keys.length == 0 && lodash.isEqual(lastSelectedRow, {})) {
+                        e.component.selectRowsByIndexes( [0] );
+                        if ( e.component.getSelectedRowsData()[0] ) {
+                            this.domain.setSelectedListRow( e.component.getSelectedRowsData( )[0] );
+                            this.woRowData = e.component.getSelectedRowsData()[0];
+                        }
+                    } else if ( lastSelectedRow ) {
+                        this.changeSelectedRow();
+                    }
+                }
+
+               
                 let filter = dataGrid.getCombinedFilter();
                 $log.info( 'filter', filter );
                 let sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
-                var lastSelectedRow = this.domain.getSelectedListRow();
-                var keys = dataGrid.getSelectedRowKeys();
-                if ( keys.length == 0 && lastSelectedRow == null ) {
-                    e.component.selectRowsByIndexes( [0] );
-                    if ( e.component.getSelectedRowsData()[0] ) {
-                        this.domain.setSelectedListRow( e.component.getSelectedRowsData( )[0] );
-                        this.woRowData = e.component.getSelectedRowsData()[0];
-                    }
-                } else if ( lastSelectedRow ) {
-                    this.changeSelectedRow();
-                }
 
                 this.mapSource.filter( filter ? filter : null );
                 this.mapSource.sort( sortOptions ? sortOptions : null );
@@ -149,20 +160,19 @@ export class WOListComponent extends BaseComponentController implements OnInit, 
                         .then( ( items ) => {
                             $log.info( 'My filtered datasource', items );
                             this.domain.setCurrentGridResults( items );
-                            if ( !this.firstLoad ) {
-                                this.domain.currentWoRecordIndex = this.domain.getCurrentGridResults().indexOf(this.domain.getSelectedListRow());
+                            // if ( !this.firstLoad ) {
+                                this.domain.currentWoRecordIndex = this.domain.getCurrentGridResults().findIndex((data) => data.gworkOrdersPk === this.domain.getSelectedListRow().gworkOrdersPk);
                                 if (this.domain.currentWoRecordIndex < 0) {
                                     this.domain.currentWoRecordIndex = 0;
                                 }
                                 let record = this.domain.getCurrentGridResults()[this.domain.currentWoRecordIndex];
                                 this.domain.setSelectedListRow(record ? record : null);
                                 this.changeSelectedRow();
-                            } else {
-                                this.firstLoad = false;
-                            }
+                            // } else {
+                            //     this.firstLoad = false; // to do
+                            // }
                         } );
                 }
-            }
         };
 
 
@@ -189,23 +199,23 @@ export class WOListComponent extends BaseComponentController implements OnInit, 
         return gridConfig;
     }
 
-    changeSelectedRow () {
-        let dataGrid = this.getGridInstance( this.woListGridComponent );
-        dataGrid.selectRows( [this.domain.selectedListRow], false );
-        GridHelper.scrollToSelectedListRowStandard(this.getGridInstance(this.woListGridComponent));
+    changeSelectedRow (): void {
+        let dataGrid = this.woListGridComponent.getGridInstance();
+        dataGrid.selectRows( [this.domain.getSelectedListRow()], false );
+       GridHelper.scrollToSelectedListRowAndPage(dataGrid, this.domain.currentWoRecordIndex, this.domain.getSelectedListRow());
 
     }
 
-    isMassUpdateDisabled() {
+    isMassUpdateDisabled(): boolean {
         let dataGrid = this.getGridInstance( this.woListGridComponent );
         let selectedWorkOrderList;
         if (dataGrid) {
             selectedWorkOrderList = dataGrid.getSelectedRowsData();
         }
-        return (this.domain.isReadOnlyFromSfeWoPriority || this.objectIsEmpty(selectedWorkOrderList));
+        return (this.domain.isReadOnlyFromSfeWoPriority || objectIsEmpty(selectedWorkOrderList));
     }
 
-    openMassUpdateModal() {
+    openMassUpdateModal(): void {
         this.sfeWoPriority = null;
         this.prioritySequence = null;
         this.clearExisting = false;
@@ -213,7 +223,7 @@ export class WOListComponent extends BaseComponentController implements OnInit, 
         showModal("#woPriorityMassUpdateModal");
     }
 
-    massUpdateClickOk() {
+    massUpdateClickOk(): void {
         let dataGrid = this.getGridInstance( this.woListGridComponent );
         let selectedWorkOrderList = dataGrid.getSelectedRowsData();
         if (this.clearExisting == false && isNullOrEmpty(this.sfeWoPriority)) {
@@ -227,7 +237,7 @@ export class WOListComponent extends BaseComponentController implements OnInit, 
         let workOrderList = selectedWorkOrderList.map(item => {
             return item.workOrder;
         });
-        let params = {
+        let params: MassUpdateOrSaveSfePriorityRequsetDTO = {
             "workOrderList": workOrderList,
             "priority":      this.sfeWoPriority,
             "isDelete":      this.clearExisting == null ? false : this.clearExisting,
@@ -247,7 +257,7 @@ export class WOListComponent extends BaseComponentController implements OnInit, 
         });
     }
 
-    updateViewForClearExisting(workOrderList) {
+    updateViewForClearExisting(workOrderList: string[]): void {
         this.domain.currentGridResults.forEach(item => {
             let found = workOrderList.find(item2 => item.workOrder == item2);
             if (found) {
@@ -263,9 +273,10 @@ export class WOListComponent extends BaseComponentController implements OnInit, 
                 item.prioritySn = null;
             }
         });
+        this.woListGridComponent.getGridInstance().refresh();
     }
 
-    updateViewForNonClearExisting(sfePriorityList) {
+    updateViewForNonClearExisting(sfePriorityList: SfePriority[]): void {
         this.domain.currentGridResults.forEach(item => {
             let found = sfePriorityList.find(item2 => item.workOrder == item2.workOrder);
             if (found) {
@@ -281,27 +292,29 @@ export class WOListComponent extends BaseComponentController implements OnInit, 
                 item.prioritySn = found.prioritySn;
             }
         });
+
+        this.woListGridComponent.getGridInstance().refresh();
     }
 
-    clearExistingValues() {
+    clearExistingValues(): void {
         if (this.clearExisting) {
             this.sfeWoPriority = null;
             this.prioritySequence = null;
         }
     }
 
-    getPriorityAndPrioritySeqMap() {
-        this.priorityAndPrioritySeqMap = [];
+    getPriorityAndPrioritySeqMap(): void {
+        this.priorityAndPrioritySeqMap = new Map();
         this.domain.sfeWoPriorities.forEach(item => {
             this.priorityAndPrioritySeqMap[item.priority] = item.prioritySequence;
         });
     }
 
-    updatePrioritySeq() {
+    updatePrioritySeq(): void {
         this.prioritySequence = this.priorityAndPrioritySeqMap[this.sfeWoPriority];
     }
 
-    getGridInstance(gridComponent: GridComponent) {
+    getGridInstance(gridComponent: GridComponent): dxDataGrid {
         return gridComponent?.getGridInstance();
     }
 

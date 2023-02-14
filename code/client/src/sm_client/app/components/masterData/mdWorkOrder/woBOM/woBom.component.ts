@@ -78,7 +78,7 @@ export class WOBomComponent extends BaseComponentController implements OnInit, A
         this.getWoBOM();
     }
 
-    listGetGridConfig (): TipGridConfig<any> {
+    listGetGridConfig (): TipGridConfig<SnBomLower> {
         let gridConfig = GridComponent.getGridDefaultConfig(this.woBOMGridContainer); //Load default config from Grid Component
         gridConfig.columns = this.woBOMService.getListGridColumns( this.vari[0] );
         gridConfig.columnAutoWidth = true;

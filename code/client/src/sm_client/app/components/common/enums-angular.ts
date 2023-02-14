@@ -1008,6 +1008,9 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   WO_OPERATION_STEP_GRID_CONTAINER = "woOperationStepGridContainer",
   WO_OPERATION_STEP_GRID_GENERIC_NAME = "woOperationStepList",
 
+   // Generic Approvals
+   GENERIC_APPROVALS_GRID_CONTAINER = "gaApprovalsGridContainer",
+   GENERIC_APPROVALS_GRID_GENERIC_NAME = "gaApprovalsGridGenericName",
 
 
 }

@@ -3,7 +3,9 @@ import DataSource from "devextreme/data/data_source";
 import { EventQueueService } from "src/sm_client/app/appEvent/event.queue.service";
 import { GWorkOrders } from "src/sm_client/app/common/dataservice/domain/gWorkOrders.model";
 import { SfePwadmin } from "src/sm_client/app/common/dataservice/domain/sfePwadmin.model";
+import { SfeWorkOrderPriority } from "src/sm_client/app/common/dataservice/domain/sfeWorkOrderPriority.model";
 import { WorkOrderNotesResponseDTO } from "src/sm_client/app/common/dataservice/dto/workOrderNotesResponseDTO.model";
+import { WorkOrderQueryRequestDTO } from "src/sm_client/app/common/dataservice/dto/workOrderQueryRequestDTO.model";
 import { WorkOrderQueryResult } from "src/sm_client/app/common/dataservice/dto/workOrderQueryResult.model";
 import { TipAttachmentBarComponent } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 
@@ -13,16 +15,15 @@ import { TipAttachmentBarComponent } from "../../tipBasicComponents/tip-attachme
 export class MdWorkOrderDomain extends EventQueueService<any,any> implements DomainInterface {
 
     mapSource: DataSource;
-    woData: any;
+    woData: WoDataType;
     currentWorkOrderData: GWorkOrders;
     originalGridData: WorkOrderQueryResult[];
     currentGridResults: WorkOrderQueryResultMod[];
-    selectedListRow: any;
+    selectedListRow: WorkOrderQueryResultMod;
     workOrderNotesData: WorkOrderNotesResponseDTO;
     currentWoRecordIndex: number;
     active: boolean;
     alreadyCreated: boolean;
-    mdSetup: any;
     sfeWorkOrderPriorityList:any;
     loadPriorityList: boolean;
     allAttachmentBarComponents: TipAttachmentBarComponent[];
@@ -30,11 +31,11 @@ export class MdWorkOrderDomain extends EventQueueService<any,any> implements Dom
     accessType: string;
     recordEdited: boolean;
     newRecord: boolean;
-    sfeWoPriorities: any[];
+    sfeWoPriorities: SfeWorkOrderPriority[];
     sfeSetup: SfePwadmin;
     fromSfeWoPriorty: boolean;
     isReadOnlyFromSfeWoPriority: boolean;
-    queryData: any;
+    queryData: WorkOrderQueryRequestDTO;
     isBUOracleERPIntegrated: boolean;
     workInstructions: any;
     
@@ -52,57 +53,57 @@ export class MdWorkOrderDomain extends EventQueueService<any,any> implements Dom
     }
     
 
-    getSelectedListRow () {
+    getSelectedListRow (): WorkOrderQueryResultMod {
         return this.selectedListRow;
     }
 
-    setSelectedListRow ( selectedListRow ) {
+    setSelectedListRow ( selectedListRow: WorkOrderQueryResultMod ): void {
         this.selectedListRow = selectedListRow;
     }
 
     // Object that holds the original list grid data
-    setOriginalGridData ( results ) {
+    setOriginalGridData ( results: WorkOrderQueryResult[] ): void {
         this.originalGridData = results;
     }
 
-    getOriginalGridData () {
+    getOriginalGridData (): WorkOrderQueryResult[] {
         return this.originalGridData;
     }
 
     // Object that holds the current sorted and filtered list grid data
-    setCurrentGridResults ( results ) {
+    setCurrentGridResults ( results: WorkOrderQueryResult[] ): void {
         this.currentGridResults = results;
     }
 
-    getCurrentGridResults () {
+    getCurrentGridResults (): WorkOrderQueryResultMod[] {
         return this.currentGridResults;
     }
 
-    setIsWoCreating ( value ) {
+    setIsWoCreating ( value: boolean ): void {
         this.woData.isWoCreating = value;
     }
 
-    getIsWoCreating () {
+    getIsWoCreating (): boolean {
         return ( this.woData.isWoCreating ? this.woData.isWoCreating : false );
     }
 
-    setIsWoUpdating ( value ) {
+    setIsWoUpdating ( value: boolean ) {
         this.woData.isWoUpdating = value;
     }
 
-    getIsWoUpdating () {
+    getIsWoUpdating (): boolean {
         return ( this.woData.isWoUpdating ? this.woData.isWoUpdating : false );
     }
 
-    setWorkOrderNotesData ( data: WorkOrderNotesResponseDTO ) {
+    setWorkOrderNotesData ( data: WorkOrderNotesResponseDTO ): void {
         this.workOrderNotesData = data;
     }
 
-    getWorkOrderNotesData () {
+    getWorkOrderNotesData (): WorkOrderNotesResponseDTO {
         return this.workOrderNotesData;
     }
 
-    clear () {
+    clear (): void {
     
         this.mapSource = null;
         this.woData = {};
@@ -114,7 +115,6 @@ export class MdWorkOrderDomain extends EventQueueService<any,any> implements Dom
         this.currentWoRecordIndex = 0;
         this.active = true;
         this.alreadyCreated = false;
-        this.mdSetup = {};
         this.sfeWorkOrderPriorityList = [];
         this.loadPriorityList = true;
         this.allAttachmentBarComponents = [];
@@ -126,5 +126,10 @@ export class MdWorkOrderDomain extends EventQueueService<any,any> implements Dom
 }
 
 export interface WorkOrderQueryResultMod extends WorkOrderQueryResult {
-    prioritySn?: number
+    prioritySn?: number;
+}
+
+type WoDataType = {
+    isWoCreating?: boolean,
+    isWoUpdating?: boolean,
 }

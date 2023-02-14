@@ -11,6 +11,7 @@ import { FindFormGridComponent } from '../findForm/findFormGrid/findFormGrid.com
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { FindFormRouteCodeRequestDTO } from '../../../../common/dataservice/dto/findFormRouteCodeRequestDTO.model';
 import { GetRouteOperationStepsForMassUpdateRequestDTO } from '../../../../common/dataservice/dto/getRouteOperationStepsForMassupdateRequestDTO.model';
+import { RouteCodeDTO } from 'src/sm_client/app/common/dataservice/dto/routeCodeDTO.model';
 
 @Component({
   selector: 'tip-route-code-find-form',
@@ -411,6 +412,7 @@ export class RouteCodeFindFormComponent implements OnInit {
     }
 }
 
+
 type FindFormDataType = {
     routeCode?: string;
     originalRouteCode?: string;
@@ -433,3 +435,5 @@ type FindFormDataType = {
     routingSequenceId?: number;
     mrpRouteRev?: string;
 }
+
+export type RouteCodeFindFormEvent = RouteCodeDTO[];
