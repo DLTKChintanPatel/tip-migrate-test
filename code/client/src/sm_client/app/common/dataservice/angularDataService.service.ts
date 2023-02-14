@@ -1464,6 +1464,21 @@ import { SrLetterDistributionListRequestDTO } from './dto/srLetterDistributionLi
 import { SrLetterDistributionListResponseDTO } from './dto/srLetterDistributionListResponseDTO.model';
 import { SupplierLetterDistributionRequestDTO } from './dto/supplierLetterDistributionRequestDTO.model';
 import { SupplierAddressResponseDTO } from './dto/supplierAddressResponseDTO.model';
+import { AmType } from './domain/amType.model';
+import { AmCustomDataGetRequestDTO } from './dto/amCustomDataGetRequestDTO.model';
+import { AmCustomDataGetResponseDTO } from './dto/amCustomDataGetResponseDTO.model';
+import { AmCustomDataSaveRequestDTO } from './dto/amCustomDataSaveRequestDTO.model';
+import { AmDeleteScheduledAuditRequestDTO } from './dto/amDeleteScheduledAuditRequestDTO.model';
+import { AmReactivateScheduledAuditRequestDTO } from './dto/amReactivateScheduledAuditRequestDTO.model';
+import { AmReverseAuditRequestDTO } from './dto/amReverseAuditRequestDTO.model';
+import { AmReverseAuditResponseDTO } from './dto/amReverseAuditResponseDTO.model';
+import { AmTypeUpdateSaveRequestDTO } from './dto/amTypeUpdateSaveRequestDTO.model';
+import { AmTypeUpdateSaveResponseDTO } from './dto/amTypeUpdateSaveResponseDTO.model';
+import { AuditIdentificationRequestDTO } from './dto/auditIdentificationRequestDTO.model';
+import { AuditListResponseDTO } from './dto/auditListResponseDTO.model';
+import { AuditSaveResponseDTO } from './dto/auditSaveResponseDTO.model';
+import { AuditSchedulingTypeRequestDTO } from './dto/auditSchedulingTypeRequestDTO.model';
+import { SaveAuditRequestDTO } from './dto/saveAuditRequestDTO.model';
 import { DataSegmentExportListResponseDTO } from './dto/dataSegmentExportListResponseDTO.model';
 import { CaLinkedDocumentListRequestDTO } from './dto/caLinkedDocumentListRequestDTO.model';
 import { CaLinkedDocumentListResponseDTO } from './dto/caLinkedDocumentListResponseDTO.model';
@@ -1863,6 +1878,33 @@ import { RoutingUpdateRequestDTO } from './dto/routingUpdateRequestDTO.model';
 import { RoutingUpdateResponseDTO } from './dto/routingUpdateResponseDTO.model';
 import { RoutingListRequestDTO } from './dto/routingListRequestDTO.model';
 import { RoutingAuditListResponseDTO } from './dto/routingAuditListResponseDTO.model';
+import { AmAuditToCommSaveOrDeleteRequestDTO } from './dto/amAuditToCommSaveOrDeleteRequestDTO.model';
+import { AmAuditToPartGroupSaveOrDeleteRequestDTO } from './dto/amAuditToPartGroupSaveOrDeleteRequestDTO.model';
+import { AmAuditToPartNumberSaveOrDeleteRequestDTO } from './dto/amAuditToPartNumberSaveOrDeleteRequestDTO.model';
+import { AmAuditToProcessCodeSaveOrDeleteRequestDTO } from './dto/amAuditToProcessCodeSaveOrDeleteRequestDTO.model';
+import { AuditIdentificationResponseDTO } from './dto/auditIdentificationResponseDTO.model';
+import { AuditInitiateRequestDTO } from './dto/auditInitiateRequestDTO.model';
+import { CreateOrUpdateAuditRequestDTO } from './dto/createOrUpdateAuditRequestDTO.model';
+import { AuditTypeHistoryRequestDTO } from './dto/auditTypeHistoryRequestDTO.model';
+import { AuditTypesRequestDTO } from './dto/auditTypesRequestDTO.model';
+import { AmTypeToCaTypeListResponseDTO } from './dto/amTypeToCaTypeListResponseDTO.model';
+import { UpdateAmTypeToCaTypeRequestDTO } from './dto/updateAmTypeToCaTypeRequestDTO.model';
+import { AmTypeToCaTypeListRequestDTO } from './dto/amTypeToCaTypeListRequestDTO.model';
+import { AmApprovalRequestDTO } from './dto/amApprovalRequestDTO.model';
+import { AmApprovalResponseDTO } from './dto/amApprovalResponseDTO.model';
+import { AuditResultAddRequestDTO } from './dto/auditResultAddRequestDTO.model';
+import { CaTypesForAmRequestDTO } from './dto/caTypesForAmRequestDTO.model';
+import { CreateLinkedCAFromAMRequestDTO } from './dto/createLinkedCAFromAMRequestDTO.model';
+import { CriteriaDetailsResponseDTO } from './dto/criteriaDetailsResponseDTO.model';
+import { DeleteBlankResultRequestDTO } from './dto/deleteBlankResultRequestDTO.model';
+import { ReassignAuditRequestDTO } from './dto/reassignAuditRequestDTO.model';
+import { SavedCriteriaListRequestDTO } from './dto/savedCriteriaListRequestDTO.model';
+import { UpdateBlankResultRequestDTO } from './dto/updateBlankResultRequestDTO.model';
+import { UpdateCriteriaRequestDTO } from './dto/updateCriteriaRequestDTO.model';
+import { ReassignAuditResponseDTO } from './dto/reassignAuditResponseDTO.model';
+import { SavedCriteriaListResponseDTO } from './dto/savedCriteriaListResponseDTO.model';
+import { SupplierMonthlyResultRequestDTO } from './dto/supplierMonthlyResultRequestDTO.model';
+import { SupplierMonthlyResultResponseDTO } from './dto/supplierMonthlyResultResponseDTO.model';
 
 
 const HTTP = new WeakMap();
@@ -7988,5 +8030,165 @@ getExportLicenseAuditTrailData(params: ExportLicenseGetRequestDTO) {
 
     copyPlanRouteStepsForMfg(params: MfgPlanApplyRoutingStepsRequestDTO) {
         return this.doPut<RoutingUpdateResponseDTO>("gd/copyPlanRouteSteps", params);
+    }
+
+    deleteAudit(params: AmDeleteScheduledAuditRequestDTO) {
+        return this.doPut<AuditListResponseDTO>('audit/deleteScheduledAudit', params);
+    }
+
+    reactivateAudit(params: AmReactivateScheduledAuditRequestDTO) {
+        return this.doPut<AuditListResponseDTO>('audit/reactivateScheduledAudit', params);
+    }
+
+    getAuditSchedulingTypeSelect(params: AuditSchedulingTypeRequestDTO) {
+        return this.doPut<AmType[]>('audit/amSchedulingTypeSelect', params);
+    }
+
+    unlockAudit(params: AuditIdentificationRequestDTO | SaveAuditRequestDTO, cleanup: boolean): Observable<HttpResponse<AuditSaveResponseDTO>> | Observable<HttpResponse<RecordLockingResponseDTO>> {
+        if (cleanup) {
+            return this.doSyncPut<AuditSaveResponseDTO>('audit/unlockLogout', params);
+        } else {
+            return this.doPut<RecordLockingResponseDTO>('audit/unlock', params);
+        }
+    }
+
+    reverseAudit(params: AmReverseAuditRequestDTO) {
+        return this.doPut<AmReverseAuditResponseDTO>('audit/reverseAudit', params);
+    }
+
+    getSavedCustomElementDataForAm(params: AmCustomDataGetRequestDTO) {
+        return this.doPut<AmCustomDataGetResponseDTO>('am/dataCapture/getSavedData', params);
+    }
+
+    saveCustomElementDataForAm(params: AmCustomDataSaveRequestDTO) {
+        return this.doPut<CustomElementSaveResponseDTO>('am/dataCapture/saveData', params);
+    }
+
+    updateSaveAmTypeRecord(params: AmTypeUpdateSaveRequestDTO) {
+        return this.doPut<AmTypeUpdateSaveResponseDTO>('audit/updateSaveAmTypeRecord', params);
+    }
+
+    getFactoryCodeList(params: FactoryCodeListRequestDTO) {
+        return this.doPut<FactoryCodeListResponseDTO>('find/getFactoryCodesBasedOnModule', params);
+    }
+
+    queryAuditList(params: QueryRequestDTO) {
+        return this.doPut<AuditListResponseDTO>('audit/queryAuditList', params);
+    }
+
+    createOrUpdateAudit(params: CreateOrUpdateAuditRequestDTO) {
+        return this.doPut<CreateOrUpdateAuditRequestDTO>('audit/createOrUpdateAuditRecord', params);
+    }
+
+    getAuditIdentificationData(params: AuditIdentificationRequestDTO) {
+        return this.doPut<AuditIdentificationResponseDTO>('audit/getAuditIdentification', params);
+    }
+
+    saveAmAuditToCommodity(params: AmAuditToCommSaveOrDeleteRequestDTO) {
+        return this.doPut<AmAuditToCommSaveOrDeleteRequestDTO>('audit/saveAmAuditToCommodity', params);
+    }
+
+    deleteAmAuditToCommodity(params: AmAuditToCommSaveOrDeleteRequestDTO) {
+        return this.doPut<AmAuditToCommSaveOrDeleteRequestDTO>('audit/deleteAmAuditToCommodity', params);
+    }
+
+    saveAmAuditToPartNumber(params: AmAuditToPartNumberSaveOrDeleteRequestDTO) {
+        return this.doPut<AmAuditToPartNumberSaveOrDeleteRequestDTO>('audit/saveAmAuditToPartNumber', params);
+    }
+
+    deleteAmAuditToPartNumber(params: AmAuditToPartNumberSaveOrDeleteRequestDTO) {
+        return this.doPut<AmAuditToPartNumberSaveOrDeleteRequestDTO>('audit/deleteAmAuditToPartNumber', params);
+    }
+
+    savePartGroupList(params: AmAuditToPartGroupSaveOrDeleteRequestDTO) {
+        return this.doPut<AmAuditToPartGroupSaveOrDeleteRequestDTO>('audit/saveAmAuditToPartGroup', params);
+    }
+
+    deletePartGroupList(params: AmAuditToPartGroupSaveOrDeleteRequestDTO) {
+        return this.doPut<AmAuditToPartGroupSaveOrDeleteRequestDTO>('audit/deleteAmAuditToPartGroup', params);
+    }
+
+    saveProcessCodeList(params: AmAuditToProcessCodeSaveOrDeleteRequestDTO) {
+        return this.doPut<AmAuditToProcessCodeSaveOrDeleteRequestDTO>('audit/saveAmAuditToProcessCode', params);
+    }
+
+    deleteProcessCodeList(params: AmAuditToProcessCodeSaveOrDeleteRequestDTO) {
+        return this.doPut<AmAuditToProcessCodeSaveOrDeleteRequestDTO>('audit/deleteAmAuditToProcessCode', params);
+    }
+
+    auditInitiate(params: AuditInitiateRequestDTO) {
+        return this.doPut<CreateOrUpdateAuditRequestDTO>('audit/auditInitiate', params);
+    }
+
+    getAuditTypeList(params: AuditTypesRequestDTO) {
+        return this.doPut<AmTypeListResponseDTO>('audit/getAvailableAuditTypes', params);
+    }
+
+    getAuditTypeHistory(params: AuditTypeHistoryRequestDTO) {
+        return this.doPut<AmTypeListResponseDTO>('audit/getAuditTypeHistory', params);
+    }
+
+    getAmTypeToCaTypeList(params: AmTypeToCaTypeListRequestDTO) {
+        return this.doPut<AmTypeToCaTypeListResponseDTO>('audit/getAmTypeToCaTypeList', params);
+    }
+
+    updateAmTypeToCaType(params: UpdateAmTypeToCaTypeRequestDTO) {
+        return this.doPut<AmTypeToCaTypeListResponseDTO>('audit/updateAmTypeToCaType', params);
+    }
+
+    setAuditApproval(params: AmApprovalRequestDTO) {
+        return this.doPut<AmApprovalResponseDTO>('audit/setApproval', params);
+    }
+
+    getAuditCriteria(params: SavedCriteriaListRequestDTO) {
+        return this.doPut<SavedCriteriaListResponseDTO>('audit/getAuditResult', params);
+    }
+
+    addAuditResult(params: AuditResultAddRequestDTO) {
+        return this.doPut<CriteriaDetailsResponseDTO>('audit/addAuditResult', params);
+    }
+
+    updateBlankResult(params: UpdateBlankResultRequestDTO) {
+        return this.doPut<AuditSaveResponseDTO>('audit/updateBlankResult', params);
+    }
+
+    deleteBlankResult(params: DeleteBlankResultRequestDTO) {
+        return this.doPut<SuccessDTO>('audit/deleteBlankResult', params);
+    }
+
+    getAmMemoText(params: MemoRequestDTO) {
+        return this.doPut<MemoResponseDTO>('audit/memotext', params);
+    }
+
+    saveAuditCriteriaRow(params: UpdateCriteriaRequestDTO, hideLoadPanel: any) {
+        return this.doPut<AuditSaveResponseDTO>('audit/updateCriteria', params, hideLoadPanel);
+    }
+
+    saveAuditRecord(params: SaveAuditRequestDTO, cleanup: boolean = false) {
+        if (cleanup) {
+            return this.doSyncPut<AuditSaveResponseDTO>('audit/cleanup', params);
+        } else {
+            return this.doPut<AuditSaveResponseDTO>('audit/save', params);
+        }
+    }
+
+    reassignAudit(params: ReassignAuditRequestDTO) {
+        return this.doPut<ReassignAuditResponseDTO>('audit/reassign', params);
+    }
+
+    createLinkedCA(params: CreateLinkedCAFromAMRequestDTO) {
+        return this.doPut<CorrectiveActionResponseDTO>('ca/createLinkedCA', params);
+    }
+
+    getCaTypesListForCaGeneration(params: CaTypesForAmRequestDTO) {
+        return this.doPut<CaTypesResponseDTO>('ca/getCATypesToGenerateCAFromAM', params);
+    }
+    
+    getMonthlyResultsLists(params: SupplierMonthlyResultRequestDTO) {
+        return this.doPut<SupplierMonthlyResultResponseDTO>('SupplierPerformance/getMonthlyResults', params);
+    }
+
+    getMonthlyResultsByCalcTypeLists(params: SupplierMonthlyResultRequestDTO) {
+        return this.doPut<SupplierMonthlyResultResponseDTO>('SupplierPerformance/getMonthlyResultsByCalcType', params);
     }
 }
