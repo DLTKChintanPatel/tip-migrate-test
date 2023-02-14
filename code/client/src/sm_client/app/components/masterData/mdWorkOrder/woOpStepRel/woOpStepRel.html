@@ -59,7 +59,7 @@
     </div>
     <div class="row">
         <div class="col-sm-12 col-md-12 col-lg-12">
-            <textarea (ngModelChange)="updateText()" [disabled]="viewOnly || domain.active == false || domain.screenIsViewOnly == true || (domain.workInstructions.selectedOperationStep && (domain.workInstructions.selectedOperationStep.operationStatus == 'C' )) || !canEditSteps() || (selectedStep && selectedStep.fromHost == 'T' && !allowEditRouteFromHost)" id="instructionsMemo" class="form-control textarea-smaller" rows="7" [(ngModel)]="operationNotes"  (focus)="helpModalListener(vari[0].STEP_ORDER_NOTES, 'Step_Order_Notes')"></textarea>
+            <textarea (ngModelChange)="updateText()" [disabled]="isStepOrderNotesDisable()" id="instructionsMemo" class="form-control textarea-smaller" rows="7" [(ngModel)]="operationNotes"  (focus)="helpModalListener(vari[0].STEP_ORDER_NOTES, 'Step_Order_Notes')"></textarea>
         </div>
     </div>
     <div class="row">

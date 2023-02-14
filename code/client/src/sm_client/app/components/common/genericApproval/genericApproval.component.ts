@@ -29,6 +29,7 @@ import { ValidateApprovedGrpRequestDTO } from "src/sm_client/app/common/dataserv
 import { WorkOrderApprovalValidationRequestDTO } from "src/sm_client/app/common/dataservice/dto/workOrderApprovalValidationRequestDTO.model";
 import { GRID_CONTAINERS_GENERIC_NAMES } from "../enums-angular";
 import { objectIsEmpty } from "src/sm_client/app/utils/objectUtils";
+import { MemoRequestDTO } from "src/sm_client/app/common/dataservice/dto/memoRequestDTO.model";
 
 
 @Component({
@@ -154,14 +155,17 @@ export class GenericApprovalComponent extends BaseComponentController implements
             '#approvalCommentsModel'
         ];
         for (let id of ids) {
+            // let a: any =  $(id).find('.modal-content');
+            // a.resizable({ "minWidth": 400, "handles": 'e' })
+
             // $(id).find('.modal-content').resizable({ "minWidth": 400, "handles": 'e' });
-            // $(id).find('.modal-dialog').draggable({ "handle": '.modal-header' }); // to do
+            // $(id).find('.modal-dialog').draggable({ "handle": '.modal-header' }); 
             $(id).on('show.bs.modal',  () => {
                 $(this).find('.modal-body').css({
                     'max-height': '100%'
                 });
             });
-            $(id).on('shown.bs.modal', function () {
+            $(id).on('shown.bs.modal',  () => {
                 $(document).off('focusin.modal');
             });
         }
@@ -702,7 +706,7 @@ export class GenericApprovalComponent extends BaseComponentController implements
     }
 
     loadCommentMemoText (): void {
-        let params = {
+        let params: MemoRequestDTO = {
             "moduleType":   this.planItem == "INSTRUCTIONS" ? 'SN' : 'G',
             "rStatus":      "A",
             "mtsn":         this.parentObject.approvalMtsn ? this.parentObject.approvalMtsn : 0,

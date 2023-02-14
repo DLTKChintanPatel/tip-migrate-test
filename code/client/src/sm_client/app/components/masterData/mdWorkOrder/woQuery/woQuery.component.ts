@@ -37,7 +37,7 @@ export class  WOQueryComponent extends BaseComponentController implements OnInit
     toggleBtn: string;
     dataObject: any;
     fracasIdentifierList: string[];
-    selectedWOStatusList: WoStatusType[];
+    selectedWOStatusList: string[];
     workOrderQueryResult: WorkOrderQueryResult[];
     woFindField: string;
     gWarehouseList: string[];
@@ -269,16 +269,8 @@ export class  WOQueryComponent extends BaseComponentController implements OnInit
     }
 
     initiateWorkOrderStatusList(): void {
-        this.selectedWOStatusList = [
-            {
-                "key":     "REL",
-                "display": "Released"
-            },
-            {
-                "key":     "WIP",
-                "display": "Started"
-            }
-        ];
+    
+        this.selectedWOStatusList = [ "REL", "WIP"];
     }
 
     queryApply(): void {
@@ -291,10 +283,7 @@ export class  WOQueryComponent extends BaseComponentController implements OnInit
         if (this.dataObject.mdCustomerNumber) {
             this.dataService.addMRUEntry('customerNumberMRU', this.dataObject.mdCustomerNumber);
         }
-        this.dataObject.mdWOStatus = [];
-        lodash.forEach(this.selectedWOStatusList, (record) => {
-            this.dataObject.mdWOStatus.push(record.key);
-        });
+        this.dataObject.mdWOStatus = this.selectedWOStatusList.length > 0 ? this.selectedWOStatusList : [];
         this.domain.queryData = this.dataObject;
         this.domain.active = this.dataObject.mdActive;
         this.domain.currentWoRecordIndex = 0;
@@ -572,16 +561,7 @@ export class  WOQueryComponent extends BaseComponentController implements OnInit
 
     selectAllOpenStatus(): void {
         if (!this.allOpenStatusSelected) {
-            this.selectedWOStatusList = [
-                {
-                    "key":     "REL",
-                    "display": "Released"
-                },
-                {
-                    "key":     "WIP",
-                    "display": "Started"
-                }
-            ];
+            this.selectedWOStatusList = [ "REL", "WIP"];
             this.allOpenStatusSelected = true;
             this.toggleBtn = this.vari[0].CLEAR;
         } else {

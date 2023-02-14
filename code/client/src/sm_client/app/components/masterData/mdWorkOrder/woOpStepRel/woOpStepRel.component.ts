@@ -6,7 +6,7 @@ import { GridComponent } from "../../../tipBasicComponents/grid/grid.component";
 import { TipGridConfig } from "../../../tipBasicComponents/grid/grid.types";
 import { GridHelper } from "../../../tipBasicComponents/grid/gridHelper.util";
 import { TipAttachmentBarComponent, TipAttachmentSettings } from "../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
-import { MdWorkOrderDomain, WorkOrderQueryResultMod } from "../mdWorkOrder.domain";
+import { MdWorkOrderDomain } from "../mdWorkOrder.domain";
 import { WOOpStepRelService } from "./woOpStepRel.service";
 import $log from 'hlog';
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
@@ -25,13 +25,14 @@ import { GOperation } from "src/sm_client/app/common/dataservice/domain/gOperati
 import { WoOpStepResultTextDTO } from "src/sm_client/app/common/dataservice/dto/woOpStepResultTextDTO.model";
 import { GRID_CONTAINERS_GENERIC_NAMES } from "../../../common/enums-angular";
 import { SaveWorkOrderDataRequestDTO } from "src/sm_client/app/common/dataservice/dto/saveWorkOrderDataRequestDTO.model";
+import { MdWorkOrderCommonController } from "../mdWorkOrderCommon.controller";
 
 
 @Component({
     selector: 'work-order-operation-step',
     templateUrl: './woOpStepRel.html'
 })
-export class WOOpStepRelComponent extends BaseComponentController implements OnInit, AfterViewInit, OnDestroy {
+export class WOOpStepRelComponent extends MdWorkOrderCommonController implements OnInit, AfterViewInit, OnDestroy {
     
     isScreenReadOnly: boolean;;
     viewOnly: boolean;
@@ -95,7 +96,8 @@ export class WOOpStepRelComponent extends BaseComponentController implements OnI
     }
 
     constructor(private woOpStepRelService: WOOpStepRelService,public domain: MdWorkOrderDomain, tipSharedService: TipSharedService) {
-        super("woOpStepRel", tipSharedService.dataService, tipSharedService.uiRouter, domain, tipSharedService);
+        // super("woOpStepRel", tipSharedService.dataService, tipSharedService.uiRouter, domain, tipSharedService);
+        super("woOpStepRel", domain, tipSharedService);
     }
  
     ngOnInit(): void {
@@ -536,211 +538,7 @@ export class WOOpStepRelComponent extends BaseComponentController implements OnI
                 e.component.selectRowsByIndexes([this.newRec]);
             }
         };
-        let superCustomizeColumns = gridConfig.customizeColumns;
-        // gridConfig.customizeColumns = (columns, refreshColumnOnly) => {
-        //     superCustomizeColumns( columns );
-        //     $.each(columns, function (index, col) {
-                // if (col.dataField === 'operationCode') {
-                //     col.cellTemplate = (container, options) => {
-                //         if (options.data.operationCode) {
-                //             container.append(`${options.data.operationCode} `);
-                //         } else {
-                //             container.append(`${""} `);
-                //         }
-                //         if (options.data.businessUnit == this.userData.businessUnit && !this.isScreenReadOnly && !(this.domain.active == false || this.domain.screenIsViewOnly == true || this.domain.selectedListRow.planNumber != 0)) {
-                //             container.append(this.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openOperationFindForm(${options.rowIndex})"></i>`)(this.scope));
-                //         }
-                //     };
-    
-                // }
-                // if (col.dataField === 'deptCode') {
-                //     col.cellTemplate = (container, options) => {
-                //         if (options.data.deptCode) {
-                //             container.append(`${options.data.deptCode} `);
-                //         } else {
-                //             container.append(`${""} `);
-                //         }
-                //         if (options.data.businessUnit == this.userData.businessUnit && !this.isScreenReadOnly) {
-                //             container.append(this.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.departmentFind(${options.rowIndex})"></i>`)(this.scope));
-                //         }
-                //     };
-                //     col.editCellTemplate = (cellElement, options) => {
-                //         $('<div>')
-                //             .appendTo(cellElement)
-                //             .dxTextBox({
-                //                 "value":     options.data.deptCode,
-                //                 "inputAttr": {
-                //                     'style': "text-transform: uppercase"
-                //                 },
-                //                 "onValueChanged": (e) => {
-                //                     if (!this.opRecordedEdited) {
-                //                         this.selectedStepCopy = lodash.cloneDeep(this.selectedStep);
-                //                     }
-                //                     options.setValue(e.value ? e.value.toUpperCase() : '');
-                //                     this.domain.recordEdited = true;
-                //                     this.opRecordedEdited = true;
-                //                 }
-                //             });
-                //         if (options.data.businessUnit == this.userData.businessUnit && !this.isScreenReadOnly) {
-                //             let template = "";
-                //             template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
-                //             style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.departmentFind(${options.rowIndex})">`;
-                //             template += `</i>`;
-                //             cellElement.append(this.$compile(template)(this.scope));
-                //         }
-                //     };
-                // }
-        //         if (col.dataField === 'processCode') {
-        //             col.cellTemplate = (container, options) => {
-        //                 if (options.data.processCode) {
-        //                     container.append(`${options.data.processCode} `);
-        //                 } else {
-        //                     container.append(`${""} `);
-        //                 }
-        //                 if (options.data.businessUnit == this.userData.businessUnit && !this.isScreenReadOnly) {
-        //                     container.append(this.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openProcessCodeFindForm(${options.rowIndex})"></i>`)(this.scope));
-        //                 }
-        //             };
-        //             col.editCellTemplate = (cellElement, options) => {
-        //                 $('<div>')
-        //                     .appendTo(cellElement)
-        //                     .dxTextBox({
-        //                         "value":     options.data.processCode,
-        //                         "inputAttr": {
-        //                             'style': "text-transform: uppercase"
-        //                         },
-        //                         "onValueChanged": (e) => {
-        //                             if (!this.opRecordedEdited) {
-        //                                 this.selectedStepCopy = lodash.cloneDeep(this.selectedStep);
-        //                             }
-        //                             options.setValue(e.value ? e.value.toUpperCase() : '');
-        //                             this.domain.recordEdited = true;
-        //                             this.opRecordedEdited = true;
-        //                         }
-        //                     });
-        //                 if (options.data.businessUnit == this.userData.businessUnit && !this.isScreenReadOnly) {
-        //                     let template = "";
-        //                     template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
-        //                     style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openProcessCodeFindForm(${options.rowIndex})">`;
-        //                     template += `</i>`;
-        //                     cellElement.append(this.$compile(template)(this.scope));
-        //                 }
-        //             };
-        //         }
-        //         if (col.dataField === 'toolNum') {
-        //             col.cellTemplate = (container, options) => {
-        //                 if (options.data.toolNum) {
-        //                     container.append(`${options.data.toolNum} `);
-        //                 } else {
-        //                     container.append(`${""} `);
-        //                 }
-        //                 if (options.data.businessUnit == this.userData.businessUnit && !this.isScreenReadOnly) {
-        //                     container.append(this.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openAssetNumberFindFormModal(${options.rowIndex})"></i>`)(this.scope));
-        //                 }
-        //             };
-        //             col.editCellTemplate = (cellElement, options) => {
-        //                 $('<div>')
-        //                     .appendTo(cellElement)
-        //                     .dxTextBox({
-        //                         "value":     options.data.toolNum,
-        //                         "inputAttr": {
-        //                             'style': "text-transform: uppercase"
-        //                         },
-        //                         "onValueChanged": (e) => {
-        //                             if (!this.opRecordedEdited) {
-        //                                 this.selectedStepCopy = lodash.cloneDeep(this.selectedStep);
-        //                             }
-        //                             options.setValue(e.value ? e.value.toUpperCase() : '');
-        //                             this.domain.recordEdited = true;
-        //                             this.opRecordedEdited = true;
-        //                         }
-        //                     });
-        //                 if (options.data.businessUnit == this.userData.businessUnit && !this.isScreenReadOnly) {
-        //                     let template = "";
-        //                     template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
-        //                     style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openAssetNumberFindFormModal(${options.rowIndex})">`;
-        //                     template += `</i>`;
-        //                     cellElement.append(this.$compile(template)(this.scope));
-        //                 }
-        //             };
-        //         }
-        //         if (col.dataField === 'skillLevel') {
-        //             col.cellTemplate = (container, options) => {
-        //                 if (options.data.skillLevel) {
-        //                     container.append(`${options.data.skillLevel} `);
-        //                 } else {
-        //                     container.append(`${""} `);
-        //                 }
-        //                 if (options.data.businessUnit == this.userData.businessUnit && !this.isScreenReadOnly) {
-        //                     container.append(this.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openSkillLevelFindFormModal(${options.rowIndex})"></i>`)(this.scope));
-        //                 }
-        //             };
-        //             col.editCellTemplate = (cellElement, options) => {
-        //                 $('<div>')
-        //                     .appendTo(cellElement)
-        //                     .dxTextBox({
-        //                         "value":     options.data.skillLevel,
-        //                         "inputAttr": {
-        //                             'style': "text-transform: uppercase"
-        //                         },
-        //                         "onValueChanged": (e) => {
-        //                             if (!this.opRecordedEdited) {
-        //                                 this.selectedStepCopy = lodash.cloneDeep(this.selectedStep);
-        //                             }
-        //                             options.setValue(e.value ? e.value.toUpperCase() : '');
-        //                             this.domain.recordEdited = true;
-        //                             this.opRecordedEdited = true;
-        //                         }
-        //                     });
-        //                 if (options.data.businessUnit == this.userData.businessUnit && !this.isScreenReadOnly) {
-        //                     let template = "";
-        //                     template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
-        //                     style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openSkillLevelFindFormModal(${options.rowIndex})">`;
-        //                     template += `</i>`;
-        //                     cellElement.append(this.$compile(template)(this.scope));
-        //                 }
-        //             };
-        //         }
-        //         if (col.dataField === 'workCenter') {
-        //             col.cellTemplate = (container, options) => {
-        //                 if (options.data.workCenter) {
-        //                     container.append(`${options.data.workCenter} `);
-        //                 } else {
-        //                     container.append(`${""} `);
-        //                 }
-        //                 if (options.data.businessUnit == this.userData.businessUnit && !this.isScreenReadOnly) {
-        //                     container.append(this.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.workCenterFind(${options.rowIndex})"></i>`)(this.scope));
-        //                 }
-        //             };
-        //             col.editCellTemplate = (cellElement, options) => {
-        //                 $('<div>')
-        //                     .appendTo(cellElement)
-        //                     .dxTextBox({
-        //                         "value":     options.data.workCenter,
-        //                         "inputAttr": {
-        //                             'style': "text-transform: uppercase"
-        //                         },
-        //                         "onValueChanged": (e) => {
-        //                             if (!this.opRecordedEdited) {
-        //                                 this.selectedStepCopy = lodash.cloneDeep(this.selectedStep);
-        //                             }
-        //                             options.setValue(e.value ? e.value.toUpperCase() : '');
-        //                             this.domain.recordEdited = true;
-        //                             this.opRecordedEdited = true;
-        //                         }
-        //                     });
-        //                 if (options.data.businessUnit == this.userData.businessUnit && !this.isScreenReadOnly) {
-        //                     let template = "";
-        //                     template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
-        //                     style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.workCenterFind(${options.rowIndex})">`;
-        //                     template += `</i>`;
-        //                     cellElement.append(this.$compile(template)(this.scope));
-        //                 }
-        //             };
-        //         }
-        //     });
-        // };
-
+        
         gridConfig.onEditorPreparing = (e) => {
             $log.info('onEditorPreparing', e);
             if (e.row) {
@@ -1140,7 +938,7 @@ export class WOOpStepRelComponent extends BaseComponentController implements OnI
     }
 
     assetNumberFindFormGridClickOK(rows: AssetNumberFindFormResponseType): void {
-        let selectedRows = rows[0].selectedRows;
+        let selectedRows = rows.selectedRows;
         if (selectedRows && selectedRows.length > 0 && selectedRows[0].toolNum != this.opStepListGridData[this.index].toolNum) {
             this.opStepListGridData[this.index].toolNum = selectedRows[0].toolNum;
             this.opRecordedEdited = true;
@@ -1247,6 +1045,11 @@ export class WOOpStepRelComponent extends BaseComponentController implements OnI
         return newElem;
     }
 
+    isStepOrderNotesDisable(): boolean {
+        return  this.viewOnly || this.domain.active == false || this.domain.screenIsViewOnly == true || (this.domain.workInstructions.selectedOperationStep && (this.domain.workInstructions.selectedOperationStep.operationStatus == 'C' )) || !this.canEditSteps() || (this.selectedStep && this.selectedStep.fromHost == 'T' && !this.allowEditRouteFromHost)
+     }
+     
+
     cleanup(eventType, transitionInfo?) {
         $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
@@ -1266,7 +1069,6 @@ export class WOOpStepRelComponent extends BaseComponentController implements OnI
         }
         return true;
     }
-    
-    
+
     
 }

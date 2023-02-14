@@ -21,7 +21,7 @@ export class WONotesComponent extends BaseComponentController implements OnInit,
     isDataLoading: boolean;
     workOrderAttachSettings: TipAttachmentSettings;
     tabSaved: boolean;
-    workOrderData: WorkOrderQueryResultMod;
+    workOrderData: WorkOrderQueryResultMod = {};
     dataLoading: boolean;
     workOrderNotes: string;
 

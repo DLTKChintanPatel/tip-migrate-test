@@ -3,6 +3,7 @@ import { map } from "rxjs/operators";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { GetSfePriorityRequestDTO } from "src/sm_client/app/common/dataservice/dto/getSfePriorityRequestDTO.model";
 import { SaveWorkOrderDataRequestDTO } from "src/sm_client/app/common/dataservice/dto/saveWorkOrderDataRequestDTO.model";
+
 import { UpdateOrSaveSfePriorityRequestDTO } from "src/sm_client/app/common/dataservice/dto/updateOrSaveSfePriorityRequestDTO.model";
 
 
@@ -12,7 +13,7 @@ import { UpdateOrSaveSfePriorityRequestDTO } from "src/sm_client/app/common/data
 export class WOPriorityService {
     constructor(private angularDataService: AngularDataService) {};
 
-    updateSaveSfePriority(params: UpdateOrSaveSfePriorityRequestDTO) {
+    updateSaveSfePriority(params: UpdateOrSaveSfePriorityRequestDTO)  {
       return   this.angularDataService.updateSaveSfePriority(params).pipe(
             map(response => response.body)
         );

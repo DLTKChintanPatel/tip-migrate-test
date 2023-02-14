@@ -96,7 +96,7 @@ export class GenericApprovalService {
         );
     }
 
-    getApprovalsGridColumns(lang, planItem, showAssignOrder) {
+    getApprovalsGridColumns(lang: any, planItem: string, showAssignOrder: boolean) {
         let defaultColumnConfig = {
             "allowFiltering": false,
             "allowGrouping":  false,
@@ -138,7 +138,7 @@ export class GenericApprovalService {
                 "alignment": 'center',
                 "dataField": 'asmntOrder',
                 "caption":   lang.ASSIGN_ORDER,
-                // "isVisible": showAssignOrder, // to do
+                "visible": showAssignOrder, 
                 ...defaultColumnConfig
             }
         ];

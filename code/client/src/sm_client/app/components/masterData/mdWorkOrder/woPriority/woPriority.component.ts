@@ -23,9 +23,9 @@ import { WOPriorityService } from "./woPriority.service";
 export class WOPriorityComponent extends BaseComponentController implements OnInit, OnDestroy {
     
     recordEdited: boolean;
-    sfePriority: SfePriority;
-    curresntSfePriority: SfePriority;
-    workOrderData: WorkOrderType;
+    sfePriority: SfePriority = {};
+    curresntSfePriority: SfePriority = {};
+    workOrderData: WorkOrderType = {};
     prioritySequence: number;
     isLoading: boolean;
 
@@ -117,7 +117,7 @@ export class WOPriorityComponent extends BaseComponentController implements OnIn
     }
 
     setSfePriority(sfePriorityData: SfePriorityResponseDTO) {
-        this.sfePriority = sfePriorityData.sfePriority;
+        this.sfePriority = sfePriorityData.sfePriority ? sfePriorityData.sfePriority : {};
         this.prioritySequence = sfePriorityData.prioritySequence;
         this.curresntSfePriority = lodash.cloneDeep(this.sfePriority);
     }
