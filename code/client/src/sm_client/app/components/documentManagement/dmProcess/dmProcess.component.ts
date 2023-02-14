@@ -90,7 +90,7 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
     dmTypeListGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
     dmTypeListGridConfig: TipGridConfig<DmType>;
     dmTypeListGridData: DmType[] = [];
-    inputElem: any = null;
+    inputElem: HTMLElement  = null;
     isObsoleteFlag: boolean;
     dmDocumentToKeywordList: DmDocumentToKeyword[];
     documentObsoleteCommentModel: string;
