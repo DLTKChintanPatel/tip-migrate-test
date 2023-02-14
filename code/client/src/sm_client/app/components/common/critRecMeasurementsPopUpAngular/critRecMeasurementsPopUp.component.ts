@@ -4,6 +4,7 @@ import {Component, ElementRef, EventEmitter, Input, OnDestroy, OnInit, Output, V
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import baseComponentController from '../../baseComponent.controller';
 import { DomSanitizer } from '@angular/platform-browser';
+import { isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
 @Component({
     selector: 'tip-crit-rec-measurements-pop-up-angular',
     templateUrl: './critRecMeasurementsPopUp.html'
@@ -24,6 +25,7 @@ export class TipCritRecMeasurementPopUpComponent extends baseComponentController
     ngOnInit(): void {
         super.onInit();
         this.name = 'critRecMeasurementPopUp';
+        this.charDimData = {} as charDimDataType;
         this.setup();
     }
 
@@ -31,21 +33,22 @@ export class TipCritRecMeasurementPopUpComponent extends baseComponentController
         super.onDestroy();
     }
 
-    setup() {
-        ($(this.critRecMeasurementPopUp.nativeElement).find('.modal-content') as any).resizable({ "minWidth": 400, "handles": 'e' });
-        ($(this.critRecMeasurementPopUp.nativeElement).find('.modal-content') as any).draggable({ "handle": '.modal-header' });
-        $(this.critRecMeasurementPopUp.nativeElement).on('show.bs.modal',  () =>{
+    setup():void {
+        ($(this.critRecMeasurementPopUp).find('.modal-content') as any).resizable({ "minWidth": 400, "handles": 'e' });
+        ($(this.critRecMeasurementPopUp).find('.modal-content') as any).draggable({ "handle": '.modal-header' });
+        $(this.critRecMeasurementPopUp).on('show.bs.modal',  () =>{
             $(this).find('.modal-body').css({
                 'max-height': '100%'
             });
         });
-        $(this.critRecMeasurementPopUp.nativeElement).on('shown.bs.modal',  () => {
+
+        $(this.critRecMeasurementPopUp).on('shown.bs.modal',  () => {
             $(document).off('focusin.modal');
         });
 
     }
 
-    clearClicked() {
+    clearClicked():void {
         this.charDimData.actualX = null;
         this.charDimData.actualY = null;
         this.charDimData.truePosition = null;
@@ -56,7 +59,6 @@ export class TipCritRecMeasurementPopUpComponent extends baseComponentController
             "truePosition":this.charDimData.truePosition,
             "charDimData":JSON.stringify(this.charDimData)
         }
-        // parentScope.recordMeasurementPopUpOkClicked(thisScope.charDimData.truePosition, JSON.stringify(thisScope.charDimData));
         this.onOkClicked.emit(data);
     }
 
@@ -72,14 +74,14 @@ export class TipCritRecMeasurementPopUpComponent extends baseComponentController
         }
     }
 
-    actualChanged() {
+    actualChanged():void {
         this.charDimData.truePosition = (2 * Math.sqrt(Math.pow(this.charDimData.actualX, 2) + Math.pow(this.charDimData.actualY, 2))).toFixed(2);
     }
 
     openCritRecMeasurementPopUp(moduleType, attachment, charDimData) {
-        this.attachment = attachment;
+        this.attachment = isNullOrUndefined(attachment) ? {} : attachment;
         this.moduleType = moduleType;
-        this.charDimData = charDimData;
+        this.charDimData = isNullOrUndefined(charDimData) ? {}: charDimData;
         this.zoom = 1;
         let objectURL = 'data:image/png;base64,' + attachment;
         this.imageUrl = this.sanitizer.bypassSecurityTrustUrl(objectURL);
