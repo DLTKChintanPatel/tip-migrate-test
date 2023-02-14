@@ -19,7 +19,7 @@ import { map } from 'rxjs/operators';
 import BaseComponentController from '../../../baseComponent.controller';
 import DataService from '../../../../common/dataservice/dataService';
 import { OpCritRequiredTools } from '../../../../common/dataservice/domain/opCritRequiredTools.model';
-import { MdManufacturingPlanDomain } from '../../../masterData/mdManufacturingPlan/mdManufacturingPlantemp.domain';
+import { MdManufacturingPlanDomain } from '../../../masterData/mdManufacturingPlan/mdManufacturingPlan.domain';
 import { GOperation } from '../../../../common/dataservice/domain/gOperation.model';
 import { CustomElementDTO } from '../../../../common/dataservice/dto/customElementDTO.model';
 import { AssetNumberFindFormComponent } from '../../../common/findFormAngular/assetNumberFindForm/assetNumberFindForm.component';
@@ -267,9 +267,7 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
                             && this.mdManufacturingPlanDomain.currentSelectedRecord.rStatus == 'A') ? false : true;
                         }
                     }
-                    this.screenIsViewOnly = this.screenIsViewOnly || !this.userData.menuAccessMap.SFEfrmManufacturingPlan822 || this.userData.menuAccessMap.SFEfrmManufacturingPlan822.accessType != 'E';
-                     //need to add this condition to the following statement after migration of mdManufacturingPlan
-                     //|| !this.mdManufacturingPlanDomain.ifMfgPlanLatest()
+                    this.screenIsViewOnly = this.screenIsViewOnly || !this.userData.menuAccessMap.SFEfrmManufacturingPlan822 || this.userData.menuAccessMap.SFEfrmManufacturingPlan822.accessType != 'E'|| !this.mdManufacturingPlanDomain.ifMfgPlanLatest();
                     this.screenIsViewOnly = this.screenIsViewOnly  || this.viewOnlyCheckForMfgPlan() || !this.domain.isRecordEditableBasedOnOpMethod();
                 }
             } else if (this.domain.currentSelectedOperationRecord.planNumber) {
@@ -898,14 +896,12 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
     }
 
     updateIsApprovalStatus() {
-        //remove the enclosing if(this.mdManufacturingPlanDomain) condition after the migration of mdManufacturingPlanModule
-        if(this.mdManufacturingPlanDomain){
         if (this.mdManufacturingPlanDomain.currentSelectedRecord && this.mdManufacturingPlanDomain.currentSelectedRecord.planApprovalStatus == "APPROVED") {
             this.isPlanApproved = true;
         } else {
             this.isPlanApproved = false;
         }
-    }
+    
     }
 
     commonOpCheckboxupdate(value) {

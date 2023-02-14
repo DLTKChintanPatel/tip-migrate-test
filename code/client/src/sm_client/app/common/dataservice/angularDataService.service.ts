@@ -1852,6 +1852,32 @@ import { CopyMenuItemAccessRequestDTO } from './dto/copyMenuItemAccessRequestDTO
 import { AcMenuItemListResponseDTO } from './dto/acMenuItemListResponseDTO.model';
 import { SaveModuleAccessRequestDTO } from './dto/saveModuleAccessRequestDTO.model';
 import { MenuItemAccessSaveResponceDTO } from './dto/menuItemAccessSaveResponceDTO.model';
+import { SaveUpdateManufacturingPlanRequestDTO } from './dto/saveUpdateManufacturingPlanRequestDTO.model';
+import { SaveUpdateManufacturingPlanResponseDTO } from './dto/saveUpdateManufacturingPlanResponseDTO.model';
+import { CancelManufacturingaPlanRequestDTO } from './dto/cancelManufacturingaPlanRequestDTO.model';
+import { CancelManufacturingaPlanResponseDTO } from './dto/cancelManufacturingaPlanResponseDTO.model';
+import { ApplyPriorManufacturingPlanRequestDTO } from './dto/applyPriorManufacturingPlanRequestDTO.model';
+import { ApplyPriorManufacturingPlanResponseDTO } from './dto/applyPriorManufacturingPlanResponseDTO.model';
+import { GetManufacturingPlanReportRequestDTO } from './dto/getManufacturingPlanReportRequestDTO.model';
+import { GetRouteCodeByPlanRequestDTO } from './dto/getRouteCodeByPlanRequestDTO.model';
+import { RoutingStepRelationResponseDTO } from './dto/routingStepRelationResponseDTO.model';
+import { RoutingDataRequestDTO } from './dto/routingDataRequestDTO.model';
+import { RoutingDataResponseDTO } from './dto/routingDataResponseDTO.model';
+import { ManufacturingPlanQueryListResponseDTO } from './dto/manufacturingPlanQueryListResponseDTO.model';
+import { GetSummeryChagesForPlanRequestDTO } from './dto/getSummeryChagesForPlanRequestDTO.model';
+import { GetSummeryChagesForPlanResponseDTO } from './dto/getSummeryChagesForPlanResponseDTO.model';
+import { ManufacturingPlanAuditTrailRequestDTO } from './dto/manufacturingPlanAuditTrailRequestDTO.model';
+import { ManufacturingPlanAuditTrailResponseDTO } from './dto/manufacturingPlanAuditTrailResponseDTO.model';
+import { CreateUpdatePlanApprovalRequestDTO } from './dto/createUpdatePlanApprovalRequestDTO.model';
+import { UpdateReadyForApprovalStatusRequestDTO } from './dto/updateReadyForApprovalStatusRequestDTO.model';
+import { UpdateReadyForApprovalStatusResponseDTO } from './dto/updateReadyForApprovalStatusResponseDTO.model';
+import { CancelPlanApprovalRequestDTO } from './dto/cancelPlanApprovalRequestDTO.model';
+import { GPlanApprListRequestDTO } from './dto/gPlanApprListRequestDTO.model';
+import { GPlanApprListResponseDTO } from './dto/gPlanApprListResponseDTO.model';
+import { RoutingUpdateRequestDTO } from './dto/routingUpdateRequestDTO.model';
+import { RoutingUpdateResponseDTO } from './dto/routingUpdateResponseDTO.model';
+import { RoutingListRequestDTO } from './dto/routingListRequestDTO.model';
+import { RoutingAuditListResponseDTO } from './dto/routingAuditListResponseDTO.model';
 import { AmAuditToCommSaveOrDeleteRequestDTO } from './dto/amAuditToCommSaveOrDeleteRequestDTO.model';
 import { AmAuditToPartGroupSaveOrDeleteRequestDTO } from './dto/amAuditToPartGroupSaveOrDeleteRequestDTO.model';
 import { AmAuditToPartNumberSaveOrDeleteRequestDTO } from './dto/amAuditToPartNumberSaveOrDeleteRequestDTO.model';
@@ -7113,9 +7139,6 @@ getExportLicenseAuditTrailData(params: ExportLicenseGetRequestDTO) {
         return this.doPut<GtRRValuesDTO>('gt/saveGtRRValues', params);
     }
 
-
-
-
     addOperationCodeToPlan(params : AddOperationCodeToPlanRequestDTO) {
         return this.doPut<AddOperationCodeToPlanResponseDTO>('gd/addOperationCodeToPlan', params);
     }
@@ -7898,6 +7921,112 @@ getExportLicenseAuditTrailData(params: ExportLicenseGetRequestDTO) {
 
     saveMenuItemAccessList(params: SaveModuleAccessRequestDTO) {
         return this.doPut<MenuItemAccessSaveResponceDTO>('savemenuitemaccesslist', params);
+    }
+
+    //Md Manufacturing Plan Service
+
+    saveUpdateManufacturingPlan(params: SaveUpdateManufacturingPlanRequestDTO) {
+        return this.doPut<SaveUpdateManufacturingPlanResponseDTO>('gd/saveUpdateManufacturingPlan', params);
+    }
+
+    cancelManufacturingPlanRevision(params: CancelManufacturingaPlanRequestDTO) {
+        return this.doPut<CancelManufacturingaPlanResponseDTO>("gd/cancelManufacturingPlanRevision", params);
+    }
+
+    applyPriorReleasedManufacturingPlan(params: ApplyPriorManufacturingPlanRequestDTO) {
+        return this.doPut<ApplyPriorManufacturingPlanResponseDTO>("gd/applyPriorReleasedManufacturingPlan", params);
+    }
+
+    getGPlanningTypeList(params: GPlanningTypeRequestDTO) {
+        return this.doPut<GPlanningTypeResponseListDTO>('gd/getGPlanningTypeList', params);
+    }
+
+    downloadMfgPlanReport(params: GetManufacturingPlanReportRequestDTO) {
+        return this.doPutBlob("gd/getManufacturingPlanReport", params);
+    }
+
+    updateManufacturingPlanForMfg(params: MfgPlanApplyRoutingStepsRequestDTO) {
+        return this.doPut<SaveUpdateManufacturingPlanResponseDTO>("gd/updateManufacturingPlan", params);
+    }
+
+    getManufacturingPlanRouteCode(params: GetRouteCodeByPlanRequestDTO) {
+        return this.doPut<RoutingStepRelationResponseDTO>("gd/getRouteCodeByManufacturingPlan", params);
+    }
+
+    getRoutingData(params: RoutingDataRequestDTO) {
+        return this.doPut<RoutingDataResponseDTO>("getRoutingData", params);
+    }
+
+    getManufacturingPlanQueryList(params: QueryRequestDTO) {
+        return this.doPut<ManufacturingPlanQueryListResponseDTO>("gd/getManufacturingPlanQueryList", params);
+    }
+
+    getManufacturingPlanForDashboard(params: BaseRequestDTO) {
+        return this.doPut<ManufacturingPlanQueryListResponseDTO>("gd/getManufacturingPlanForDashBoard", params);
+    }
+
+    getSummaryChangesForPlan(params: GetSummeryChagesForPlanRequestDTO) {
+        return this.doPut<GetSummeryChagesForPlanResponseDTO>("gd/getSummaryChangesForPlan", params);
+    }
+
+    getManufacturingPlanAudits(params: ManufacturingPlanAuditTrailRequestDTO) {
+        return this.doPut<ManufacturingPlanAuditTrailResponseDTO>("gd/getManufacturingPlanAuditList", params);
+    }
+
+    saveUpdateApprovalComments(params: SavePlanApprovalCommentsRequestDTO) {
+        return this.doPut<SavePlanApprovalCommentsRequestDTO>("gd/saveUpdateApprovalComments", params);
+    }
+
+    sortPlanApprovals(params: CreateUpdatePlanApprovalRequestDTO) {
+        return this.doPut<CreateUpdatePlanApprovalRequestDTO>("gd/sortPlanApprovals", params);
+    }
+
+    readyForPlanApproval(params: UpdateReadyForApprovalStatusRequestDTO) {
+        return this.doPut<UpdateReadyForApprovalStatusResponseDTO>("gd/readyForApproval", params);
+    }
+
+    cancelPlanApproval(params: CancelPlanApprovalRequestDTO) {
+        return this.doPut<BaseDTO>("gd/cancelPlanApproval", params);
+    }
+
+    getMfgPlanByNumberAndRevision(params: MfgPlanApplyRoutingStepsRequestDTO) {
+        return this.doPut<SavePlanApprovalCommentsRequestDTO>("gd/getMfgPlanByNumberAndRevision", params);
+    }
+
+    getGAApprovals(params: GPlanApprListRequestDTO) {
+        return this.doPut<GPlanApprListResponseDTO>('gd/getGPlanApprovalList', params);
+    }
+
+    createUpdatePlanApprovals(params: CreateUpdatePlanApprovalRequestDTO) {
+        return this.doPut<CreateUpdatePlanApprovalRequestDTO>("gd/createUpdatePlanApprovals", params);
+    }
+
+    saveUpdateRouting(params: RoutingUpdateRequestDTO) {
+        return this.doPut<RoutingUpdateResponseDTO>('createSaveRoutingData', params);
+    }
+
+    reactivateRouting(params: RoutingUpdateRequestDTO) {
+        return this.doPut<RoutingUpdateResponseDTO>('reactivateRouting', params);
+    }
+
+    applyRoutingOperationStepsForMfg(params: MfgPlanApplyRoutingStepsRequestDTO) {
+        return this.doPut<RoutingUpdateResponseDTO>("gd/applyRoutingOperationSteps", params);
+    }
+   
+    removeRoutingFromPlanForMfg(params: MfgPlanApplyRoutingStepsRequestDTO) {
+        return this.doPut<RoutingUpdateResponseDTO>("gd/removeRoutingFromPlan", params);
+    }
+
+    addRouteToPlanForMfg(params: MfgPlanApplyRoutingStepsRequestDTO) {
+        return this.doPut<RoutingUpdateResponseDTO>("gd/addRouteToPlan", params);
+    }
+
+    getRoutingAuditList(params: RoutingListRequestDTO) {
+        return this.doPut<RoutingAuditListResponseDTO>('getRoutingAuditList', params);
+    }
+
+    copyPlanRouteStepsForMfg(params: MfgPlanApplyRoutingStepsRequestDTO) {
+        return this.doPut<RoutingUpdateResponseDTO>("gd/copyPlanRouteSteps", params);
     }
 
     deleteAudit(params: AmDeleteScheduledAuditRequestDTO) {
