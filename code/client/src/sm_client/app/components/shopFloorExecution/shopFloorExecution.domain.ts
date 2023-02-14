@@ -4,6 +4,7 @@ import { GRID_CONTAINERS_GENERIC_NAMES } from "../common/enums-angular";
 import { TipGridConfig } from "../tipBasicComponents/grid/grid.types";
 import lodash from "lodash";
 import $log from 'hlog';
+import { SfeClock } from "../../common/dataservice/domain/sfeClock.model";
 
 export type DmDomainEvents = "PROCESS_DM";
 
@@ -93,6 +94,20 @@ export class ShopFloorExecutionDomain extends EventQueueService<DmDomainEvents,a
     ncData: any;
     workOrderSerialNumbers: any[];
     preventionMessageForLessSerialInWoThenRequired: string;
+    sfeClockState: SfeClock;
+    serialNumbers: string[];
+    sfeOperationQuickGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
+    sfeOperationQuickListGenericName: GRID_CONTAINERS_GENERIC_NAMES;
+    timeLapseNonSerializedBatchSelectGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
+    timeLapseNonSerializedBatchSelectGenericName: GRID_CONTAINERS_GENERIC_NAMES;
+    timeLapseSerializedBatchSelectGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
+    sfeGroupListingGenericName: GRID_CONTAINERS_GENERIC_NAMES;
+    sfeGroupListingGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
+    sfeGroupManagementWoGridGenericName: GRID_CONTAINERS_GENERIC_NAMES;
+    sfeGroupManagementWoGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
+    sfeSerialListingForGroupCreationGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
+    sfeSerialListingForGroupCreationGenericName: GRID_CONTAINERS_GENERIC_NAMES;
+    sfeViewOnly: boolean;
     
     constructor() {
         super();
