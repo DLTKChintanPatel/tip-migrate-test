@@ -1,16 +1,15 @@
 import { Injectable } from "@angular/core";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
-import DataService from 'src/sm_client/app/common/dataservice/dataService';
-import { MessageDialogBoxAngularService } from 'src/sm_client/app/components/messageDialogBoxAngular/messageDialogBoxAngular.service';
 
 @Injectable({
     providedIn: 'root',
 })
 export class SupplierGridViewService {
-  
-    constructor() {
-        
+    angularDataService: AngularDataService;
+    
+    constructor(angularDataService: AngularDataService) {
+        this.angularDataService = angularDataService;
     }
 
     getSupplierGridViewColumns(lang) {
