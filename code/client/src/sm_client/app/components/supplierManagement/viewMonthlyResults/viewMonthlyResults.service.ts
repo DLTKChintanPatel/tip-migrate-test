@@ -15,7 +15,6 @@ import { SrCategoryDTO } from 'src/sm_client/app/common/dataservice/dto/srCatego
 @Injectable({
     providedIn: 'root',
 })
-
 export class ViewMonthlyResultsService {
     angularDataService: AngularDataService;
     dataService: DataService
@@ -44,8 +43,6 @@ export class ViewMonthlyResultsService {
         this.dataService = dataService;
         this.messageDialogBoxAngularService = messageDialogBoxAngularService;
         this.vari = this.dataService.languageObject;
-
-        //this.viewMonthlyResults = {};
         this.resultsFilters = {};
         this.supplier = "";
         this.monthlyResultList = [];
@@ -87,15 +84,9 @@ export class ViewMonthlyResultsService {
         this.getMonthlyResultsByCalcTypeLists(params).subscribe(data => {
             let message = data.message;
             if (message) {
-                if (message.indexOf("exception") >= 0) {
-                    this.warningMessage = message;
-                } else {
-                    this.warningMessage = this.vari[0][message];
-                }
+                this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
                 this.messageDialogBoxAngularService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
             } else {
-                //$log.info('data.data', data.data);
-
                 this.monthlyResultBySupplier = data.monthlyResultBySupplier;
                 this.monthlyResultByPart = data.monthlyResultByPart;
                 this.monthlyResultByCommodity = data.monthlyResultByCommodity;
@@ -149,9 +140,6 @@ export class ViewMonthlyResultsService {
                 let message = data.message;
                 if (message && data.messageType != "INFO") {
                     this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
-                    //angular.element('#tabSupplierGridView').trigger('click');
-                    let element:HTMLElement = document.getElementById('supplierGridView') as HTMLElement;
-                    element.click();
                     this.messageDialogBoxAngularService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
                 } else {
                     if (message) {
@@ -174,7 +162,6 @@ export class ViewMonthlyResultsService {
                         this.multipleSuppliers = false;
                     }
                     this.listLoaded = true;
-                    // angular.element('#tabSupplierGridView').trigger('click');
                     let element:HTMLElement = document.getElementById('supplierGridView') as HTMLElement;
                     element.click();
                 }

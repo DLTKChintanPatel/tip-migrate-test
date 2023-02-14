@@ -1,8 +1,8 @@
 import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { UIRouter } from "@uirouter/core";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import DataService from "src/sm_client/app/common/dataservice/dataService";
 import $log from 'hlog';
+import DataService from "src/sm_client/app/common/dataservice/dataService";
 import { ViewMonthlyResultsDomain } from "../viewMonthlyResults.domain";
 import { VmrQueryBuildService } from "./vmrQueryBuild.service";
 import { SrCategoryDTO } from "src/sm_client/app/common/dataservice/dto/srCategoryDTO.model";
@@ -20,7 +20,6 @@ import { MessageDialogBoxAngularService } from "src/sm_client/app/components/mes
     selector: 'vmr-query-build',
     templateUrl: './vmrQueryBuild.html',
 })
-
 export class VmrQueryBuild extends ViewMonthlyResults implements OnInit, OnDestroy{
     vmrQueryBuildService: VmrQueryBuildService;
     dataService: DataService;
@@ -28,7 +27,7 @@ export class VmrQueryBuild extends ViewMonthlyResults implements OnInit, OnDestr
     messageDialogBoxAngularService: MessageDialogBoxAngularService;
     uiRouter: UIRouter;
     vari: any[];
-    partNumber: any; //**TODO */
+    partNumber: any;
     supplierCategoryList: SrCategoryDTO[];
     supplierTypeList: SrVendorType[];
     isParentSupplier: boolean;
@@ -114,7 +113,7 @@ export class VmrQueryBuild extends ViewMonthlyResults implements OnInit, OnDestr
         return {
             "loginId":      userData.loginId,
             "businessUnit": userData.businessUnit,
-            "partNumber":   this.partNumber //**TODO */
+            "partNumber":   this.partNumber
         };
     }
 

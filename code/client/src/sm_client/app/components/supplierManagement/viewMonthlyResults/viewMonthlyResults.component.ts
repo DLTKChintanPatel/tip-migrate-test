@@ -1,8 +1,8 @@
 import { Component, OnDestroy, OnInit } from "@angular/core";
 import { UIRouter } from "@uirouter/core";
+import $log from 'hlog';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import DataService from "src/sm_client/app/common/dataservice/dataService";
-import $log from 'hlog';
 import { ViewMonthlyResultsCommonController } from "./viewMonthlyResultsCommon.controller";
 import { ViewMonthlyResultsDomain } from "./viewMonthlyResults.domain";
 import { ViewMonthlyResultsService } from "./viewMonthlyResults.service";
@@ -21,7 +21,6 @@ export class ViewMonthlyResults extends ViewMonthlyResultsCommonController imple
     messageDialogBoxAngularService: MessageDialogBoxAngularService;
     uiRouter: UIRouter;
     vari: any[];
-    //currentShipmentIndex: number;
     userCanEdit: boolean;
 
     constructor(viewMonthlyResultsService: ViewMonthlyResultsService, dataService: DataService, viewMonthlyResultsDomain: ViewMonthlyResultsDomain,
@@ -34,10 +33,6 @@ export class ViewMonthlyResults extends ViewMonthlyResultsCommonController imple
         this.messageDialogBoxAngularService = messageDialogBoxAngularService;
         this.uiRouter = uiRouter;
         this.vari = this.dataService.languageObject;
-
-        //this.currentShipmentIndex = 0;
-        //this.purchaseData = this.viewMonthlyResultsService.purchaseData;
-        //this.gridViewDataGrid = this.viewMonthlyResultsService.gridViewDataGrid;
 
         if (!this.userData.menuAccessMap.SRfrmViewMonthly3) {
             this.userCanEdit = false;
@@ -73,6 +68,7 @@ export class ViewMonthlyResults extends ViewMonthlyResultsCommonController imple
         this.selectPOLine(this.viewMonthlyResultsService.sortedFilteredSupplierList[this.viewMonthlyResultsService.supplierIndex]);
         this.domain.dispatchEvent('SELECTED_SUPPLIER_CHANGED');
     }
+    
     movePrev() {
         if (this.viewMonthlyResultsService.supplierIndex > 0) {
             this.viewMonthlyResultsService.supplierIndex--;
@@ -81,6 +77,7 @@ export class ViewMonthlyResults extends ViewMonthlyResultsCommonController imple
             this.domain.dispatchEvent('SELECTED_SUPPLIER_CHANGED');
         }
     }
+
     moveNext() {
         if (this.viewMonthlyResultsService.supplierIndex < this.viewMonthlyResultsService.sortedFilteredSupplierList.length - 1) {
             this.viewMonthlyResultsService.supplierIndex++;
@@ -89,6 +86,7 @@ export class ViewMonthlyResults extends ViewMonthlyResultsCommonController imple
             this.domain.dispatchEvent('SELECTED_SUPPLIER_CHANGED');
         }
     }
+
     moveToLast() {
         if (this.viewMonthlyResultsService.sortedFilteredSupplierList.length - 1 > 0) {
             this.viewMonthlyResultsService.supplierIndex = this.viewMonthlyResultsService.sortedFilteredSupplierList.length - 1;
@@ -104,26 +102,6 @@ export class ViewMonthlyResults extends ViewMonthlyResultsCommonController imple
 
     allowNext() {
         return this.viewMonthlyResultsService.sortedFilteredSupplierList && this.viewMonthlyResultsService.sortedFilteredSupplierList.length > 1 &&  this.viewMonthlyResultsService.supplierIndex < this.viewMonthlyResultsService.sortedFilteredSupplierList.length - 1;
-    }
-
-    cleanup(eventType, transitionInfo?) {
-        $log.info("cleanup eventType =" + eventType);
-        switch (eventType) {
-            case "stateChange":
-                super.cleanup()
-                $log.info("goingtostate=", transitionInfo.goingToState);
-                if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
-                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
-                    this.messageDialogBoxAngularService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                    return false;
-                }
-                break;
-            case "unloadHandler":
-            case "tip:logout":
-                super.cleanup(eventType);
-                break;
-        }
-        return true;
     }
 
     trackTabBy(index: number, item: TabInfo) {

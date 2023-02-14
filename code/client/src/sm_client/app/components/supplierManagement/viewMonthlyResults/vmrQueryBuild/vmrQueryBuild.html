@@ -35,7 +35,6 @@
                     <div class="col-sm-5">
                         <label for="vendorType" >{{vari[0].SUPPLIER_TYPE}}</label>
                     </div>
-                    <!-- ng-options="item as item.vendorType for item in supplierTypeList  track by item.vendorType"  -->
                     <div class="col-sm-7">
                         <select type="text" class="form-control input-sm" id="vendorType" 
                             [(ngModel)]="viewMonthlyResultsService.supplierType" 
@@ -48,7 +47,6 @@
                     <div class="col-sm-5">
                         <label for="srCategory" >{{vari[0].SR_CATEGORY}}</label>
                     </div>
-                    <!-- ng-options="item as item.srCategory for item in vm.supplierCategoryList track by item.srCategory"  -->
                     <div class="col-sm-7">
                         <select type="text" class="form-control input-sm" id="srCategory" 
                             [(ngModel)]="viewMonthlyResultsService.supplierCategory" 
@@ -153,5 +151,3 @@
 
 <tip-supplier-find-form [lang]="vari[0]" *ngIf="supplierFindForm.componentLoaded" (onOkClicked)="supplierFindFormGridClickOK($event)"></tip-supplier-find-form>
 <tip-survey-approval-find-form [lang]="vari[0]" *ngIf="surveyApprovalFindForm.componentLoaded" (onOkClicked)="surveyApprovalFindFormGridClickOK($event)"></tip-survey-approval-find-form>
-
-

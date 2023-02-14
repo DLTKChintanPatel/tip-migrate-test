@@ -1,8 +1,8 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { UIRouter } from "@uirouter/core";
+import $log from 'hlog';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import DataService from "src/sm_client/app/common/dataservice/dataService";
-import $log from 'hlog';
 import { ViewMonthlyResultsCommonController } from "../viewMonthlyResultsCommon.controller";
 import { ViewMonthlyResultsDomain } from "../viewMonthlyResults.domain";
 import { ByPartNumberService } from "./byPartNumber.service";
@@ -16,7 +16,6 @@ import { SupplierRating } from "src/sm_client/app/common/dataservice/domain/supp
     selector: 'by-part-number',
     templateUrl: './byPartNumber.html',
 })
-
 export class ByPartNumber extends ViewMonthlyResultsCommonController implements OnInit, OnDestroy, AfterViewInit{
     byPartNumberService: ByPartNumberService;
     dataService: DataService;
@@ -47,9 +46,7 @@ export class ByPartNumber extends ViewMonthlyResultsCommonController implements 
 
         this.gridContainer = "byPartNumberGridView";
         this.viewMonthByPartGenericName = this.enums.SUPPLIER_VIEWMONTH_BYPART_GENERIC_NAME;
-        // this.displayMonth = '';
-        // this.displayYear = '';
-        // this.displayPartNumber = '';
+        this.displayPartNumber = '';
         let self = this;
         this.subscribeToEventQueueService(this.domain, 'UPDATE_LANG', () => {
             self.vari = self.dataService.returnLanguage();

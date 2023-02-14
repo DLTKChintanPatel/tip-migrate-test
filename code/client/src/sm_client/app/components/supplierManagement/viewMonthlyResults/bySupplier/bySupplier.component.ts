@@ -1,8 +1,8 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { UIRouter } from "@uirouter/core";
+import $log from 'hlog';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import DataService from "src/sm_client/app/common/dataservice/dataService";
-import $log from 'hlog';
 import { ViewMonthlyResultsCommonController } from "../viewMonthlyResultsCommon.controller";
 import { ViewMonthlyResultsDomain } from "../viewMonthlyResults.domain";
 import { BySupplierService } from "./bySupplier.service";
@@ -16,7 +16,6 @@ import { SupplierRating } from "src/sm_client/app/common/dataservice/domain/supp
     selector: 'by-supplier',
     templateUrl: './bySupplier.html',
 })
-
 export class BySupplier extends ViewMonthlyResultsCommonController implements OnInit, OnDestroy, AfterViewInit{
     bySupplierService: BySupplierService;
     dataService: DataService;
@@ -44,10 +43,6 @@ export class BySupplier extends ViewMonthlyResultsCommonController implements On
 
         this.gridContainer = "bySupplierGridView";
         this.viewMonthBySupGenericName = this.enums.SUPPLIER_VIEWMONTH_BYSUPPLIER_GENERIC_NAME;
-
-        // this.gridcanedit = false;   
-        // this.displayMonth = '';
-        // this.displayYear = '';
 
         let self = this;
         this.subscribeToEventQueueService(this.domain, 'UPDATE_LANG', () =>{
@@ -109,21 +104,4 @@ export class BySupplier extends ViewMonthlyResultsCommonController implements On
 
         return gridConfig;
     }
-
-    // getQueryData(){
-    //     this.viewMonthlyResultsService.getMonthlyResultsData(); 
-    // }
-
-    // clearFields(){
-    //     this.viewMonthlyResultsService.resetMonthlyResultsDataFilters();
-    // }
-
-    // getParamBase(){
-    //     let userData = this.dataService.getUser().getUserData();
-    //     return {
-    //             "loginId" : userData.loginId,
-    //             "businessUnit" : userData.businessUnit,
-    //            // "partNumber" : this.partNumber
-    //     } 
-    // }
 }

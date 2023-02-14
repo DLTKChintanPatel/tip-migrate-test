@@ -1,19 +1,19 @@
-import DataService from "src/sm_client/app/common/dataservice/dataService";
-
 import { UIRouter } from "@uirouter/core";
+import $log from 'hlog';
+
+import DataService from "src/sm_client/app/common/dataservice/dataService";
 import BaseComponentController from "src/sm_client/app/components/baseComponent.controller";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { ViewMonthlyResultsDomain } from "./viewMonthlyResults.domain";
 import { TabInfo } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types";
 import { ViewMonthlyResultsService } from "./viewMonthlyResults.service";
-import $log from 'hlog';
 
 export class ViewMonthlyResultsCommonController extends BaseComponentController {
     domain: ViewMonthlyResultsDomain;
     viewMonthlyResultsService: ViewMonthlyResultsService;
 
-    constructor(name: string, dataService: DataService, uiRouter: UIRouter, viewMonthlyResultsDomain: ViewMonthlyResultsDomain, tipSharedService: TipSharedService,
-                viewMonthlyResultsService: ViewMonthlyResultsService) {
+    constructor(name: string, dataService: DataService, uiRouter: UIRouter, viewMonthlyResultsDomain: ViewMonthlyResultsDomain,
+        tipSharedService: TipSharedService, viewMonthlyResultsService: ViewMonthlyResultsService) {
         super(name, dataService, uiRouter, viewMonthlyResultsDomain, tipSharedService);
         this.domain = viewMonthlyResultsDomain;
         this.viewMonthlyResultsService = viewMonthlyResultsService;

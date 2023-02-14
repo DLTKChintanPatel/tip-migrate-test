@@ -1,8 +1,8 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { UIRouter } from "@uirouter/core";
+import $log from 'hlog';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import DataService from "src/sm_client/app/common/dataservice/dataService";
-import $log from 'hlog';
 import { ViewMonthlyResultsCommonController } from "../viewMonthlyResultsCommon.controller";
 import { ViewMonthlyResultsDomain } from "../viewMonthlyResults.domain";
 import { SupplierGridViewService } from "./supplierGridView.service";
@@ -17,7 +17,6 @@ import { SupplierMonthlyResult } from "src/sm_client/app/common/dataservice/doma
     selector: 'supplier-grid-view',
     templateUrl: './supplierGridView.html',
 })
-
 export class SupplierGridView extends ViewMonthlyResultsCommonController implements OnInit, OnDestroy, AfterViewInit{
     supplierGridViewService: SupplierGridViewService;
     dataService: DataService;
@@ -45,7 +44,7 @@ export class SupplierGridView extends ViewMonthlyResultsCommonController impleme
         this.vari = this.dataService.languageObject;
         this.viewMonthlyResultsService = viewMonthlyResultsService;
 
-        this.fromName = tipSharedService.rootScope.previousState; //**TODO */
+        this.fromName = tipSharedService.rootScope.previousState;
         $log.info("previous state: " + this.fromName);
         this.gridContainer = "supplierGridViewGridView";
     }
@@ -105,10 +104,8 @@ export class SupplierGridView extends ViewMonthlyResultsCommonController impleme
             "enabled":  false,
             "pageSize": 16
         };
-        //let superOnRowScroll = gridConfig.onRowScroll;
         gridConfig.onSelectionChanged = (e) => {
             $log.info('onSelectionChanged', e);
-            //superOnRowScroll(e);
             if (e.selectedRowsData.length) {
                 this.viewMonthlyResultsService.resultsFilters.supplierHeader = e.selectedRowsData[0].supplier;
                 this.viewMonthlyResultsService.resultsFilters.supplierNameHeader = e.selectedRowsData[0].supplierName;
@@ -165,12 +162,4 @@ export class SupplierGridView extends ViewMonthlyResultsCommonController impleme
         dataGrid.selectRows([this.viewMonthlyResultsService.currentlySelectedSupplierRow], false);
         GridHelper.scrollToSelectedListRowStandard(dataGrid, this.viewMonthlyResultsService.currentlySelectedSupplierRow);
     }
-
-    // isEmpty(obj) {
-    //     for (var key in obj) {
-    //         if (obj.hasOwnProperty(key))
-    //             return false;
-    //     }
-    //     return true;
-    // }
 }
