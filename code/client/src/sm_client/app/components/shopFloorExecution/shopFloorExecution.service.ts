@@ -65,6 +65,8 @@ import { SFETraceabilityValidationRequestDTO } from "../../common/dataservice/dt
 import { WoOperationStepCompletionQtyUpdateRequestDTO } from "../../common/dataservice/dto/woOperationStepCompletionQtyUpdateRequestDTO.model";
 import { WoOperationStepUpdateRequestDTO } from "../../common/dataservice/dto/woOperationStepUpdateRequestDTO.model";
 import { WorkOrderCompleteRequest } from "../../common/dataservice/dto/workOrderCompleteRequest.model";
+import { SFEOperationNotesRequestDTO } from "../../common/dataservice/dto/sFEOperationNotesRequestDTO.model";
+import { UserSettingsRequestDTO } from "../../common/dataservice/dto/userSettingsRequestDTO.model";
 
 @Injectable({
     providedIn: "root"
@@ -396,8 +398,24 @@ export class ShopFloorExecutionService {
         return this.angularDataService.saveMaterialAllocationListForDataSegment(params).pipe(map(response => response.body));
     }
 
+    sfeCureMaterialAllocationRecord(params: CureMaterialAllocationRecordRequestDTO) { 
+        this.angularDataService.sfeCureMaterialAllocationRecord(params).pipe(map(response => response.body));
+    }
+
+    getOperationNotes(params: SFEOperationNotesRequestDTO) { 
+        return this.angularDataService.getOperationNotes(params).pipe(map(response => response.body));
+    }
+
+    getSnPwAdmin(params: pwAdminRequestDTO) { 
+        return this.angularDataService.getSnPwAdmin(params).pipe(map(response => response.body));
+    }
 
 
+    getUserPref(params: UserSettingsRequestDTO) {
+        return this.angularDataService.getUserPref(params).pipe(map(response => response.body));
+    }
+
+    
 
     getWitnessHistListGridColumns(lang: Map<string, string>): TipGridColumn[] {
         let columns: TipGridColumn[] = [

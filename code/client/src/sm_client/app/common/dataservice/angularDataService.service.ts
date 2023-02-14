@@ -1905,6 +1905,8 @@ import { ApplyCustomElementChangesToAllBatchInAGroupRequestDTO } from './dto/app
 import { GetMaterialAllocationListRequestDTO } from './dto/getMaterialAllocationListRequestDTO.model';
 import { GetMaterialAllocationListResponseDTO } from './dto/getMaterialAllocationListResponseDTO.model';
 import { CureMaterialAllocationRecordRequestDTO } from './dto/cureMaterialAllocationRecordRequestDTO.model';
+import { SFEOperationNotesResponseDTO } from './dto/sFEOperationNotesResponseDTO.model';
+import { SFEOperationNotesRequestDTO } from './dto/sFEOperationNotesRequestDTO.model';
 
 
 const HTTP = new WeakMap();
@@ -8156,5 +8158,18 @@ getExportLicenseAuditTrailData(params: ExportLicenseGetRequestDTO) {
     saveMaterialAllocationListForDataSegment(params: CureMaterialAllocationRecordRequestDTO) {
         return this.doPut<BaseDTO>("im/saveMaterialAllocationListForDataSegment", params);
     }
+
+    sfeCureMaterialAllocationRecord(params: CureMaterialAllocationRecordRequestDTO) {
+        return this.doPut<BaseDTO>('im/sfeCureMaterialAllocationRecord', params);
+    }
+
+    getOperationNotes(params: SFEOperationNotesRequestDTO) {
+        return this.doPut<SFEOperationNotesResponseDTO>('sf/getOperationNotes', params);
+    }
+
+    getUserPref(params: UserSettingsRequestDTO) {
+        return this.doPut<UserSettingsResponseDTO>('web/getUserPreferences', params);
+    }
+
 
 }
