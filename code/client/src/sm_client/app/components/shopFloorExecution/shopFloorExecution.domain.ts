@@ -1,0 +1,415 @@
+import { Injectable } from "@angular/core";
+import { EventQueueService } from "../../appEvent/event.queue.service";
+import { GRID_CONTAINERS_GENERIC_NAMES } from "../common/enums-angular";
+import { TipGridConfig } from "../tipBasicComponents/grid/grid.types";
+import lodash from "lodash";
+import $log from 'hlog';
+
+export type DmDomainEvents = "PROCESS_DM";
+
+export type SfeListInfo<T> = {
+    "queryType"?: string,
+    "query"?: string,
+    "recordIndex"?: number
+    "gridController"?: string,
+    "gridConfig"?: TipGridConfig<T>,    
+    "gridData"?: T[],   
+    "gridContainer"?: string,
+    "gridResults"?: T[],    
+    "selectedListRow"?: T,
+    "genericName"?: GRID_CONTAINERS_GENERIC_NAMES
+}
+
+const TIC: WeakMap<any, any> = new WeakMap();
+
+@Injectable({
+    providedIn: "root"
+})
+export class ShopFloorExecutionDomain extends EventQueueService<DmDomainEvents,any> implements DomainInterface {
+    
+    userData: any;
+    isNcNonTraceble: boolean;
+    isNcLotControlled: boolean;
+    isNcSerialized: boolean;
+    spcModalLoaded: boolean;
+    ncSerailMasterList: any;
+    ncType: any;
+    highestLetter: string;
+    woNotificationSet: any;
+    customElementAttachmentBarSettings: any;
+    subscriptionId: number;
+    showSfeHeader: boolean;
+    isOperationAccesible: boolean;
+    fullScreenDisable: boolean;
+    currentOperationInfo: any;
+    selectedWorkOrderData: any;
+    currentTestInspection: any;
+    failedOpSerialNumbers: any;
+    openNcSerialNumbers: any;
+    failedPreReleaseMaterialSerialNumbers: any;
+    snPwadmin: any;
+    tcmSetup: any;
+    infoTI: SfeListInfo<any>;
+    infoWORoute: SfeListInfo<any>;
+    current: SfeListInfo<any>;
+    infoWO: SfeListInfo<any>;
+    snSetup: any;
+    sfePwAdmin: any;
+    sfeList: any;
+    sfeInstructionData: any;
+    sfeOperationNotesData: any;
+    originalOperationGridData: any[];
+    opGridResults: any[];
+    opGridController: string;
+    sfeOperationsListGenericName: string;
+    opResIndex: any;
+    ipInspectionRecordGridData: any[];
+    testInspectRecordGridData: any[];
+    nonconformanceGridData: any[];
+    traceableConfigGridData: any[];
+    QEChoices: any[];
+    quickQueryEntry: boolean;
+    opGridContainer: string;
+    travelerReportGridConfig: TipGridConfig<any>;
+    sfeOperationsgridCanEdit: boolean;
+    sfeOperationsGenericName: string;
+    travelerReportSelectedSteps: any[];
+    revisionChangeWarningData: any;
+    revisionChangeWarningInitializationInProgress: boolean;
+    tcLowerLevelDataChanged: boolean;
+    reloadExistingGridData: boolean;
+    eligibleForPerformingReverse: boolean;
+    singleModalDialogInstance: any;
+    nonSerializedWorkingQty: any;
+    isAllocateSerialModalOpenFromAddButton: boolean;
+    isFromSfeInstruction: boolean;
+    minStepSnMap: any;
+    customInstViewNBatchInfoDeferredForSingleQtyWo: any;
+    completionsStepSnFetchPromises: any;
+    operationNotes: any;
+    userHasSkill: boolean;
+    disableWOButtons: boolean;
+    showGroupOp: any;
+    ncData: any;
+    workOrderSerialNumbers: any[];
+    preventionMessageForLessSerialInWoThenRequired: string;
+    
+    constructor() {
+        super();
+        this.clear();
+    }
+
+    onBusinessUnitUpdated(userData: any): void {
+        this.setUserData(userData)
+    }
+
+    setUserData(userData: any): void {
+        this.userData = userData;
+    }
+
+    shouldClear(userData: any): boolean {
+        return (userData && this.userData && this.userData.businessUnit !== userData.businessUnit)
+    }
+
+    clear(): void {
+        this.setNcData({});
+        this.ncType = {};
+        this.ncSerailMasterList = {};
+        this.isNcNonTraceble = false;
+        this.isNcLotControlled = false;
+        this.isNcSerialized = false;
+        this.highestLetter = '';
+        this.woNotificationSet = {};
+        this.customElementAttachmentBarSettings = [];
+        this.spcModalLoaded = false;
+        this.subscriptionId = -1;
+        this.showSfeHeader = true;
+        this.isOperationAccesible = true;
+        this.fullScreenDisable = true;
+        this.currentOperationInfo = {};
+        this.selectedWorkOrderData = {};
+        this.currentTestInspection = {};
+        this.failedOpSerialNumbers = {};
+        this.openNcSerialNumbers = {};
+        this.failedPreReleaseMaterialSerialNumbers = {};
+        
+        this.snPwadmin = {};
+        this.tcmSetup = {};
+
+        this.infoTI = {
+            "queryType":      'SFE_TI',
+            "query":          'getSFETraceableItemList',
+            "recordIndex":    0,
+            "gridController": "sfeListGridContainerTI",
+            "gridConfig":     {},
+            "gridData":       [],
+            "gridContainer":  'gridContainerTI',
+            "gridResults":    [],
+            "genericName":    GRID_CONTAINERS_GENERIC_NAMES.SFE_LIST_GENERIC_NAME_TI
+        };
+
+        this.clearInfoWo();
+
+        this.infoWORoute = {
+            "queryType":      'SFE_WO_ROUTE',
+            "query":          'getSFEWorkOrderList',
+            "recordIndex":    0,
+            "gridController": "sfeListGridContainerWORoute",
+            "gridConfig":     {},
+            "gridData":       [],
+            "gridContainer":  'gridContainerWORoute',
+            "gridResults":    [],
+            "genericName":    GRID_CONTAINERS_GENERIC_NAMES.SFE_LIST_GENERIC_NAME_WO_ROUTE
+        };
+
+        this.snSetup = {};
+        this.current = this.infoWO;
+        this.sfePwAdmin = {};
+        this.sfeList = null;
+        this.sfeInstructionData = null;
+        this.sfeOperationNotesData = null;
+        this.originalOperationGridData = [];
+        this.currentOperationInfo = {};
+        this.opGridController = 'sfeOperationsGridContainer';
+        this.opGridResults = [];
+        this.sfeOperationsListGenericName = "";
+        this.opResIndex;
+
+        this.ipInspectionRecordGridData = [];
+        this.testInspectRecordGridData = [];
+        this.nonconformanceGridData = [];
+        this.traceableConfigGridData = [];
+
+        this.QEChoices = [];
+
+        this.quickQueryEntry = false;
+        this.opGridContainer;
+        this.travelerReportGridConfig;
+        this.sfeOperationsgridCanEdit = false;
+        this.sfeOperationsGenericName;
+        this.travelerReportSelectedSteps = [];
+        this.revisionChangeWarningData = {};
+        this.revisionChangeWarningInitializationInProgress = false;
+        this.tcLowerLevelDataChanged = true;
+        this.woNotificationSet = {};
+        this.reloadExistingGridData = false;
+        this.eligibleForPerformingReverse = false;
+        this.singleModalDialogInstance = null;
+        this.nonSerializedWorkingQty = null;
+        this.isAllocateSerialModalOpenFromAddButton = false;
+        this.isFromSfeInstruction = false;
+        this.minStepSnMap = {};
+        this.customInstViewNBatchInfoDeferredForSingleQtyWo = null;
+        this.completionsStepSnFetchPromises = {};
+        this.operationNotes = null;
+    }
+
+    clearData(): void {
+        TIC.set(this, {});
+    }
+    addData(tiData: any): void {
+        TIC.set(this, lodash.merge(TIC.get(this), tiData));
+        this.dumpToLog();
+    }
+
+    getData(): any {
+        return TIC.get(this);
+    }
+
+    setTiCreateObj(dto: any): void {
+        this.addData({ "tiCreateObj": null });
+        this.addData({ "tiCreateObj": dto });
+        $log.info('ticDomain::tiCreateObj', dto);
+    }
+
+    dumpToLog(): void {
+        $log.info('testInspectCreate', TIC.get(this));
+    }
+
+    clearDomainForClearScreen(): void {
+        this.sfeInstructionData = null;
+        this.sfeOperationNotesData = null;
+        this.userHasSkill = false;
+        this.current.gridData = [];
+        this.current.gridResults = [];
+        this.originalOperationGridData = [];
+        this.opGridResults = [];
+        this.current.recordIndex = 0;
+        this.opResIndex = 0;
+        this.selectedWorkOrderData = {};
+        this.currentOperationInfo = {};
+        this.disableWOButtons = true;
+    }
+
+    clearOperationDependentData(): void {
+        this.sfeInstructionData = null;
+        this.sfeOperationNotesData = null;
+    }
+
+    setCurrentGridResults(results: any[]): void{
+        this.current.gridResults = results;
+    }
+
+    getCurrentGridResults(): any[] {
+        return this.current.gridResults;
+    }
+
+    setOpCurrentGridResults(results: any[]): void {
+        this.opGridResults = results;
+    }
+
+    getOpCurrentGridResults(): any[] {
+        return this.opGridResults;
+    }
+
+    getSelectedListRow(): any {
+        return this.current.selectedListRow;
+    }
+
+    setSelectedListRow(selectedListRow: any): void {
+        this.current.selectedListRow = selectedListRow;
+    }
+
+    getQueryType(): string {
+        return this.current.queryType;
+    }
+
+    setQueryType (qt) {
+        if (qt == "SFE_WO" && this.current != this.infoWO) {
+            this.current = this.infoWO;
+        }
+        if (qt == "SFE_TI" && this.current != this.infoTI) {
+            this.current = this.infoTI;
+        }
+        if (qt == "SFE_WO_ROUTE" && this.current != this.infoWORoute) {
+            this.current = this.infoWORoute;
+        }
+    }
+
+    setGroupOp(op: any): void {
+        this.showGroupOp = op;
+    }
+
+    setSfePwadmin(pwadmin: any): void {
+        this.sfePwAdmin = pwadmin;
+    }
+
+    getSfePwadmin(): any {
+        return this.sfePwAdmin;
+    }
+
+    setSnSetup(snSetup: any): void {
+        this.snSetup = snSetup;
+    }
+
+    getSnSetup(): any {
+        return this.snSetup;
+    }
+
+    setSfeInstructionData(data: any): void {
+        this.sfeInstructionData = data;
+    }
+
+    getSfeInstructionData(): any {
+        return this.sfeInstructionData;
+    }
+
+    setNcData(result: any): void {
+        this.ncData = result;
+    }
+
+    getNcData(): any {
+        return this.ncData;
+    }
+
+    setNcType(type: any): void {
+        this.ncType = type;
+    }
+
+    getNcType(): any {
+        return this.ncType;
+    }
+
+    setSfeOperationNotesData(data: any): void {
+        this.sfeOperationNotesData = data;
+    }
+
+    getSfeOperationNotesData(): any {
+        return this.sfeOperationNotesData;
+    }
+
+    clearRevisionChangeWarningData(): any {
+        this.revisionChangeWarningData = {};
+    }
+
+    getRevisionChangeWarningData(): any {
+        return this.revisionChangeWarningData;
+    }
+
+    initRevisionChangeWarningDataForWorkOrder(workOrder: string): void {
+        if (!this.revisionChangeWarningData) {
+            this.clearRevisionChangeWarningData();
+        }
+        this.revisionChangeWarningData[workOrder] = {
+            "acknowledgedBySteps": [],
+            "lastSelectedStep":    {}
+        };
+    }
+
+    setLastStepRevisionChangeWarning(workOrder: string, stepOrder: number, stepOrderSub: number, operationCode: string): void {
+        if (this.revisionChangeWarningData && this.revisionChangeWarningData[workOrder]) {
+            this.revisionChangeWarningData[workOrder].lastSelectedStep = { stepOrder, stepOrderSub, operationCode };
+        }
+    }
+
+    didAcknowledgeRevisionChangeWarning(workOrder: string, stepOrder: number, stepOrderSub: number, operationCode: string): boolean {
+        let acknowledged = false;
+        if (this.revisionChangeWarningData && this.revisionChangeWarningData[workOrder]) {
+            acknowledged = Boolean(this.revisionChangeWarningData[workOrder]
+                .acknowledgedBySteps
+                .find(step => step.stepOrder == stepOrder && step.stepOrderSub == stepOrderSub && step.operationCode == operationCode));
+        }
+        return acknowledged;
+    }
+
+    acknowledgedRevisionChangeWarning(workOrder: string, stepOrder: number, stepOrderSub: number, operationCode: string): void {
+        if (this.revisionChangeWarningData) {
+            if (!this.revisionChangeWarningData[workOrder]) {
+                this.initRevisionChangeWarningDataForWorkOrder(workOrder);
+            }
+            this.revisionChangeWarningData[workOrder]
+                .acknowledgedBySteps
+                .push({ stepOrder, stepOrderSub, operationCode });
+        }
+    }
+
+    isRevisionChangeWarningInitializationInProgress(): boolean {
+        return this.revisionChangeWarningInitializationInProgress == true;
+    }
+
+    setRevisionChangeWarningInitializationInProgress(inProgress: boolean): void {
+        this.revisionChangeWarningInitializationInProgress = inProgress;
+    }
+
+    getPreventionMessageForLessSerialOnAWorkOrder(numberOfAssignedSerials: number = lodash.size(this.workOrderSerialNumbers),
+            workOrderQty: number = lodash.get(this, "selectedWorkOrderData.orderQty", 0)): string {
+        let message = this.preventionMessageForLessSerialInWoThenRequired.replace("%1%", numberOfAssignedSerials.toString());
+        message = message.replace("%2%", workOrderQty.toString());
+        return message;
+    }
+
+    clearInfoWo(): void {
+        this.infoWO = {
+            "queryType":      'SFE_WO',
+            "query":          'getSFEWorkOrderList',
+            "recordIndex":    0,
+            "gridController": "sfeListGridContainerWO",
+            "gridConfig":     {},
+            "gridData":       [],
+            "gridContainer":  'gridContainerWO',
+            "gridResults":    [],
+            "genericName":    GRID_CONTAINERS_GENERIC_NAMES.SFE_LIST_GENERIC_NAME_WO
+        };
+    }
+    
+}

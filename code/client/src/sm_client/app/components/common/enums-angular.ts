@@ -1146,6 +1146,11 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
     CH_APPROVALS_GRID_CONTAINER = 'chApprovalsGridContainer',
     CH_APPROVALS_GRID_GENERIC_NAME = 'chApprovalsGridGenericName',
 
+    SFE_LIST_GENERIC_NAME_WO = "shopfloorexecutionlistwo",
+    SFE_LIST_GENERIC_NAME_TI = "shopfloorexecutionlistti",
+    SFE_LIST_GENERIC_NAME_WO_ROUTE = "shopfloorexecutionlistworoute"
+
+
 }
 
 export enum FIND_FORM_USE_CASES {
