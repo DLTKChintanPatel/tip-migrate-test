@@ -5,10 +5,10 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import baseComponentController from '../../baseComponent.controller';
 import { DomSanitizer } from '@angular/platform-browser';
 @Component({
-    selector: 'tip-crit-rec-measurements-pop-up',
+    selector: 'tip-crit-rec-measurements-pop-up-angular',
     templateUrl: './critRecMeasurementsPopUp.html'
 })
-export class CritRecMeasurementPopUp extends baseComponentController implements OnInit,OnDestroy{
+export class TipCritRecMeasurementPopUpComponent extends baseComponentController implements OnInit,OnDestroy{
     @Input() lang: any;
     @Output() onOkClicked= new EventEmitter<any>();
     zoom:number;

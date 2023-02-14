@@ -1,7 +1,9 @@
 import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
 import { BrowserModule } from "@angular/platform-browser";
-import { CritRecMeasurementPopUp } from "./critRecMeasurementsPopUp.component";
+import { TipCritRecMeasurementPopUpComponent } from "./critRecMeasurementsPopUp.component";
+
+
 
 
 @NgModule({
@@ -10,10 +12,10 @@ import { CritRecMeasurementPopUp } from "./critRecMeasurementsPopUp.component";
         FormsModule
     ],
     declarations: [
-        CritRecMeasurementPopUp
+        TipCritRecMeasurementPopUpComponent
     ],
     exports: [
-        CritRecMeasurementPopUp
+        TipCritRecMeasurementPopUpComponent
     ]
 })
 class CritRecMeasurementPopUpModule { }
