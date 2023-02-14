@@ -570,7 +570,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
     }
 
     nonOpenAllowed () {
-        let dataGrid = this.ipInspectResultGrid.getGridInstance();
+        let dataGrid = this.ipInspectResultGrid?.getGridInstance();
         if (dataGrid) {
             for (let row of dataGrid.getSelectedRowsData()) {
                 if (row.mrpStatus != 'O') {
@@ -582,7 +582,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
     }
 
     openAllowed () {
-        let dataGrid = this.ipInspectResultGrid.getGridInstance();
+        let dataGrid = this.ipInspectResultGrid?.getGridInstance();
         if (dataGrid) {
             for (let row of dataGrid.getSelectedRowsData()) {
                 if (!row.mrpStatus || (row.mrpStatus == 'O') || (row.mrpStatus == 'N' && row.childNcsn)) {

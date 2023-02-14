@@ -1234,7 +1234,6 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
     }
 
     createTipUiElementForNonUiConfigLabel(displayLabelID) {
-        let localizationService:any, labelEditEnabled:any;
         let element: TipQaUiElement =  {
             "displayLabelID": displayLabelID
         };

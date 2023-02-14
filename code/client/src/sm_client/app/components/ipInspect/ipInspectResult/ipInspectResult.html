@@ -60,7 +60,7 @@
                     <button type="button" (click)="addStandardRemarks()" [disabled]="!canEditIP() || (domain?.inspectDetails?.ipRec?.inspStatus == 'C' && this.domain.inspectDetails?.ipPwadmin?.editClosedInsp == 'F')" class="btn btn-primary " attr.title="{{vari[0].STANDARD_REMARKS}}"><div class="fixed-length" style="width: 125px; font-size:12px" >{{vari[0].STANDARD_REMARKS}}</div></button>
                 </div>
                 <div class="col-md-6" style="padding-top:10px">
-                    <button type="button" class="btn btn-primary " attr.title="{{vari[0].AUDIT_TRAIL}}" (click)="showAuditTrail('IP', domain?.inspectDetails?.ipRec?.ipsn)" *ngIf="!(userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F')"><div class="fixed-length" style="width: 135px; font-size:12px">{{vari[0].AUDIT_TRAIL}}</div></button>
+                    <button type="button" class="btn btn-primary " attr.title="{{vari[0].AUDIT_TRAIL}}" (click)="showIpAuditTrails(" *ngIf="!(userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F')"><div class="fixed-length" style="width: 135px; font-size:12px">{{vari[0].AUDIT_TRAIL}}</div></button>
                 </div>
                 <div class="col-md-6" style="padding-top:10px">
                     <button type="button" class="btn btn-primary " attr.title="{{vari[0].PRINT_LABEL}}" (click)="printLabel()" *ngIf="!(userData?.consolidatedSecurityGroup?.allowAcLabelPrint === 'F')" [disabled]="!allowPrintLabel || inspectionViewOnly"><div class="fixed-length" style="width: 125px; font-size:12px">{{vari[0].PRINT_LABEL}}</div></button>
