@@ -3,7 +3,6 @@ import $log from 'hlog';
 import { GWorkOrdersPickList } from "src/sm_client/app/common/dataservice/domain/gWorkOrdersPickList.model";
 import { WoPickListRequestDTO } from "src/sm_client/app/common/dataservice/dto/woPickListRequestDTO.model";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import BaseComponentController from "../../../baseComponent.controller";
 import { GridComponent } from "../../../tipBasicComponents/grid/grid.component";
 import { TipGridConfig } from "../../../tipBasicComponents/grid/grid.types";
 import { GridHelper } from "../../../tipBasicComponents/grid/gridHelper.util";
@@ -15,7 +14,7 @@ import { WOPickListService } from "./woPickList.service";
     selector: 'work-order-pick-list',
     templateUrl: './woPickList.html'
 })
-export class WOPickListComponent extends BaseComponentController implements OnInit, AfterViewInit, OnDestroy {
+export class WOPickListComponent extends MdWorkOrderCommonController implements OnInit, AfterViewInit, OnDestroy {
     
     woPickListGridContainer: string;
     woPickListGridCanEdit: boolean;
@@ -29,7 +28,7 @@ export class WOPickListComponent extends BaseComponentController implements OnIn
 
 
     constructor(private woPickListService: WOPickListService, public domain: MdWorkOrderDomain, tipSharedService: TipSharedService) {
-        super('workOrderList', tipSharedService.dataService, tipSharedService.uiRouter, domain, tipSharedService);
+        super('workOrderList',  domain, tipSharedService);
     }
     
     
@@ -38,11 +37,11 @@ export class WOPickListComponent extends BaseComponentController implements OnIn
        this.onConstructor();
 
        this.subscribeToEventQueueService(this.domain,"WO_RECORD_CHANGED", () => {
-           this.activate()
+           this.loadPickList()
         })
 
         this.subscribeToEventQueueService(this.domain,"WORK_ORDER_CHANGED", () => {
-            this.activate();
+            this.loadPickList();
         })
     }
 
@@ -71,13 +70,13 @@ export class WOPickListComponent extends BaseComponentController implements OnIn
             } );
         }
 
-        this.activate();
+        this.loadPickList();
         
     }
 
 
     
-    activate(): void{
+    loadPickList(): void{
         super.activate();
         this.getWoPickList();
     }

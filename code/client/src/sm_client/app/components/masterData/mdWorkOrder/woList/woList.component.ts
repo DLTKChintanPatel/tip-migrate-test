@@ -1,7 +1,6 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import DataSource from "devextreme/data/data_source";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import BaseComponentController from "../../../baseComponent.controller";
 import { GridComponent, gridDoubleClick } from "../../../tipBasicComponents/grid/grid.component";
 import { TipGridConfig } from "../../../tipBasicComponents/grid/grid.types";
 import { MdWorkOrderDomain, WorkOrderQueryResultMod } from "../mdWorkOrder.domain";
@@ -15,6 +14,7 @@ import { SfePriority } from "src/sm_client/app/common/dataservice/domain/sfePrio
 import lodash from "lodash";
 import { MassUpdateOrSaveSfePriorityRequsetDTO } from "src/sm_client/app/common/dataservice/dto/massUpdateOrSaveSfePriorityRequsetDTO.model";
 import dxDataGrid from "devextreme/ui/data_grid";
+import { MdWorkOrderCommonController } from "../mdWorkOrderCommon.controller";
 
 
 
@@ -22,7 +22,7 @@ import dxDataGrid from "devextreme/ui/data_grid";
     selector: 'work-order-list',
     templateUrl: './woList.html'
 })
-export class WOListComponent extends BaseComponentController implements OnInit, AfterViewInit, OnDestroy {
+export class WOListComponent extends MdWorkOrderCommonController implements OnInit, AfterViewInit, OnDestroy {
    
     woListGridContainer: string;
     woListGridGenericName: string;
@@ -43,7 +43,7 @@ export class WOListComponent extends BaseComponentController implements OnInit, 
     @ViewChild(GridComponent) woListGridComponent: GridComponent;
    
     constructor(private woListService: WOListService,public domain: MdWorkOrderDomain, tipSharedService: TipSharedService) {
-        super('workOrderList', tipSharedService.dataService, tipSharedService.uiRouter, domain, tipSharedService);
+        super('workOrderList', domain, tipSharedService);
     }
     ngOnInit(): void {
         super.onInit();

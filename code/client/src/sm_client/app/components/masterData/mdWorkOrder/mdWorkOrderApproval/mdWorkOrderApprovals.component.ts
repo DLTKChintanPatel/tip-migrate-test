@@ -1,8 +1,7 @@
 import { Component, OnDestroy, OnInit } from "@angular/core";
-import lodash from "lodash";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import BaseComponentController from "../../../baseComponent.controller";
 import { MdWorkOrderDomain } from "../mdWorkOrder.domain";
+import { MdWorkOrderCommonController } from "../mdWorkOrderCommon.controller";
 import { MdWorkOrderApprovalsService } from "./mdWorkOrderApprovals.service";
 
 
@@ -11,12 +10,12 @@ import { MdWorkOrderApprovalsService } from "./mdWorkOrderApprovals.service";
     selector: 'md-work-order-approvals',
     templateUrl: './mdWorkOrderApprovals.html'
 })
-export class MdWorkOrderApprovalsComponent extends BaseComponentController implements OnInit, OnDestroy {
+export class MdWorkOrderApprovalsComponent extends MdWorkOrderCommonController implements OnInit, OnDestroy {
 
     approvalViewOnly: boolean;
     thisContext: any;
     constructor(mdWorkOrderApprovalsService: MdWorkOrderApprovalsService,public domain: MdWorkOrderDomain, tipSharedService: TipSharedService) {
-        super("mdWorkOrderApprovals", tipSharedService.dataService, tipSharedService.uiRouter, domain, tipSharedService);
+        super("mdWorkOrderApprovals", domain, tipSharedService);
     }
     ngOnInit(): void {
         super.onInit();

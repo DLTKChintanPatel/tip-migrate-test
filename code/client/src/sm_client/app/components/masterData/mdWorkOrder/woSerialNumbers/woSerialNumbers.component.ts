@@ -1,6 +1,5 @@
 import { AfterViewInit, OnInit, OnDestroy, Component, ViewChild } from "@angular/core";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import BaseComponentController from "../../../baseComponent.controller";
 import { GridComponent } from "../../../tipBasicComponents/grid/grid.component";
 import { TipGridConfig } from "../../../tipBasicComponents/grid/grid.types";
 import { MdWorkOrderDomain } from "../mdWorkOrder.domain";
@@ -9,12 +8,13 @@ import  $log from 'hlog';
 import { GridHelper } from "../../../tipBasicComponents/grid/gridHelper.util";
 import { SnTransCurr } from "src/sm_client/app/common/dataservice/domain/snTransCurr.model";
 import { WoSerialNumbersRequestDTO } from "src/sm_client/app/common/dataservice/dto/woSerialNumbersRequestDTO.model";
+import { MdWorkOrderCommonController } from "../mdWorkOrderCommon.controller";
 
 @Component({
     selector: 'work-order-serial-numbers',
     templateUrl: './woSerialNumbers.html'
 })
-export class WOSerialNumbersComponent extends BaseComponentController implements OnInit, AfterViewInit, OnDestroy {
+export class WOSerialNumbersComponent extends MdWorkOrderCommonController implements OnInit, AfterViewInit, OnDestroy {
     
     woSerialNumbersGridContainer: string;
     woSerialNumbersGridCanEdit: boolean;
@@ -27,7 +27,7 @@ export class WOSerialNumbersComponent extends BaseComponentController implements
     @ViewChild(GridComponent) woSerialNumbersGridComponent: GridComponent;
 
     constructor(private woSerialNumbersService: WOSerialNumbersService,public domain: MdWorkOrderDomain, tipSharedService: TipSharedService) {
-        super("woSerialNumbers", tipSharedService.dataService, tipSharedService.uiRouter, domain, tipSharedService);
+        super("woSerialNumbers", domain, tipSharedService);
     }
     
     ngOnInit(): void {
@@ -36,11 +36,11 @@ export class WOSerialNumbersComponent extends BaseComponentController implements
         this.onConstructor();
 
         this.subscribeToEventQueueService(this.domain, 'WO_RECORD_CHANGED',  () => {
-            this.activate();
+            this.loadSerialNumbers();
         });
 
         this.subscribeToEventQueueService(this.domain, 'WORK_ORDER_CHANGED',  () => {
-            this.activate();
+            this.loadSerialNumbers();
         });
 
         
@@ -69,11 +69,11 @@ export class WOSerialNumbersComponent extends BaseComponentController implements
         this.woSerialNumbersGridContainer = 'woSerialNumbersGridContainer';
         this.woSerialNumbersGridCanEdit = this.gridCanEdit;
 
-        this.activate();
+        this.loadSerialNumbers();
     }
 
 
-    activate(): void {
+    loadSerialNumbers(): void {
         super.activate();
         this.getWoSerialNumbers();
     }

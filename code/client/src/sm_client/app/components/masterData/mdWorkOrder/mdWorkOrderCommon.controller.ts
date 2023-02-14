@@ -1,3 +1,4 @@
+import { Component } from "@angular/core";
 import lodash from "lodash";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { dateToFrmtDate, frmtDateDetailedToDate } from "src/sm_client/app/utils/dateUtils";
@@ -6,14 +7,11 @@ import { MdWorkOrderDomain } from "./mdWorkOrder.domain";
 
 export class MdWorkOrderCommonController extends BaseComponentController {
 
-    constructor(name: string,public domain: MdWorkOrderDomain, tipSharedService: TipSharedService) {
+    constructor(public name: string,public domain: MdWorkOrderDomain,public tipSharedService: TipSharedService, service?: any) {
         super(name, tipSharedService.dataService, tipSharedService.uiRouter, domain, tipSharedService);
-        this.onConstructor();
+        this.activate();
     }
 
-    onConstructor() {
-        super.activate();
-    }
 
     workOrderScreen () {
         this.tipSharedService.uiRouter.stateService.go("app.masterdata.mdworkorder.woquery");

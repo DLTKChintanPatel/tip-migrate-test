@@ -17,11 +17,11 @@ import { dateToFrmtDate } from "src/sm_client/app/utils/dateUtils";
 import { TipInfoDrilldownComponent } from "../../../common/tipInfoDrilldown/tipInfoDrilldown.component";
 import { isNullOrEmpty } from "src/sm_client/app/utils/objectUtils";
 import { WOQueryService } from "./woQuery.service";
-import BaseComponentController from "../../../baseComponent.controller";
 import { WorkOrderQueryRequestDTO } from "src/sm_client/app/common/dataservice/dto/workOrderQueryRequestDTO.model";
 import { WorkOrderQueryResult } from "src/sm_client/app/common/dataservice/dto/workOrderQueryResult.model";
 import { InfoDrilldownRequestDTO, InfoDrillDownType } from "src/sm_client/app/common/dataservice/dto/infoDrilldownRequestDTO.model";
 import { triStateCheckBoxToggled } from "src/sm_client/app/utils/dxUtils/dxCheckboxUtils";
+import { MdWorkOrderCommonController } from "../mdWorkOrderCommon.controller";
 
 
 
@@ -29,7 +29,7 @@ import { triStateCheckBoxToggled } from "src/sm_client/app/utils/dxUtils/dxCheck
     selector: 'work-order-query',
     templateUrl: './woQuery.html'
 })
-export class  WOQueryComponent extends BaseComponentController implements OnInit, OnDestroy {
+export class  WOQueryComponent extends MdWorkOrderCommonController implements OnInit, OnDestroy {
     partNumberMRUValues: string[];
     workOrderMRUValues: string[];
     customerNumberMRUValues: string[];
@@ -95,7 +95,7 @@ export class  WOQueryComponent extends BaseComponentController implements OnInit
     }
 
     constructor(public woQueryService: WOQueryService, public domain: MdWorkOrderDomain, tipSharedService: TipSharedService) {
-        super('workOrderQuery', tipSharedService.dataService, tipSharedService.uiRouter, domain, tipSharedService);
+        super('workOrderQuery', domain, tipSharedService);
         
     }
     ngOnInit(): void {

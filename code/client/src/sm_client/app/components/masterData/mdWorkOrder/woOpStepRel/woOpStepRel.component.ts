@@ -1,7 +1,6 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import lodash from "lodash";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import BaseComponentController from "../../../baseComponent.controller";
 import { GridComponent } from "../../../tipBasicComponents/grid/grid.component";
 import { TipGridConfig } from "../../../tipBasicComponents/grid/grid.types";
 import { GridHelper } from "../../../tipBasicComponents/grid/gridHelper.util";
@@ -16,7 +15,6 @@ import { ProcessFindFormComponent, ProcessFindFormEvent } from "../../../common/
 import { AssetNumberFindFormComponent, AssetNumberFindFormResponseType } from "../../../common/findFormAngular/assetNumberFindForm/assetNumberFindForm.component";
 import { SkillLevelFindFormComponent, SkillLevelFindFormEvent } from "../../../common/findFormAngular/skillLevelFindForm/skillLevelFindForm.component";
 import { OperationFindFormComponent, OperationFindFormEvent } from "../../../common/findFormAngular/operationFindForm/operationFindForm.component";
-import { element } from "angular";
 import { dateToFrmtDate, dateToFrmtDateDetailedWithoutAmPm, frmtDateDetailedToDate } from "src/sm_client/app/utils/dateUtils";
 import { WoOpStepRelRequestDTO } from "src/sm_client/app/common/dataservice/dto/woOpStepRelRequestDTO.model";
 import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
@@ -95,8 +93,7 @@ export class WOOpStepRelComponent extends MdWorkOrderCommonController implements
         this.operationFindForm.componentSetter(element);
     }
 
-    constructor(private woOpStepRelService: WOOpStepRelService,public domain: MdWorkOrderDomain, tipSharedService: TipSharedService) {
-        // super("woOpStepRel", tipSharedService.dataService, tipSharedService.uiRouter, domain, tipSharedService);
+    constructor(public woOpStepRelService: WOOpStepRelService,public domain: MdWorkOrderDomain, tipSharedService: TipSharedService) {
         super("woOpStepRel", domain, tipSharedService);
     }
  
@@ -105,7 +102,7 @@ export class WOOpStepRelComponent extends MdWorkOrderCommonController implements
         this.onConstructor();
 
         this.subscribeToEventQueueService(this.domain, 'WO_RECORD_CHANGED', () => {
-            this.activate();
+            this.loadData();
         });
         
     }
@@ -119,10 +116,9 @@ export class WOOpStepRelComponent extends MdWorkOrderCommonController implements
     }
 
     onConstructor(): void {
-
-       
         this.isScreenReadOnly = true;
         this.viewOnly = false;
+      
 
         if (this.domain.selectedListRow && this.domain.selectedListRow.workOrderStatus != 'CMP'
                 && this.domain.selectedListRow.manufacturingPlanRequired != 'T'
@@ -150,12 +146,12 @@ export class WOOpStepRelComponent extends MdWorkOrderCommonController implements
         };
 
         this.setupAttachBars(this.stepOrderAttachSettings);
-        this.activate();
+        this.loadData();
     }
 
 
 
-    activate(): void {
+    loadData(): void {
         if (this.domain.selectedListRow) {
             this.auditTrailRouteRev = this.domain.selectedListRow.routeRev;
             this.maxRouteRev = this.domain.selectedListRow.routeRev;
@@ -468,7 +464,7 @@ export class WOOpStepRelComponent extends MdWorkOrderCommonController implements
         this.opNewRecord = false;
         this.opRecordedEdited = false;
         this.opStepListGridData = [];
-        this.activate();
+        this.loadData();
     }
 
     getListGridConfigs(): TipGridConfig<WoOpStepResultTextDTO> {

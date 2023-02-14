@@ -7,8 +7,8 @@ import { WOBomService } from "./woBom.service";
 import $log from 'hlog';
 import { WoBOMRequestDTO } from "src/sm_client/app/common/dataservice/dto/woBOMRequestDTO.model";
 import { GridHelper } from "../../../tipBasicComponents/grid/gridHelper.util";
-import BaseComponentController from "../../../baseComponent.controller";
 import { SnBomLower } from "src/sm_client/app/common/dataservice/domain/snBomLower.model";
+import { MdWorkOrderCommonController } from "../mdWorkOrderCommon.controller";
 
 
 
@@ -16,7 +16,7 @@ import { SnBomLower } from "src/sm_client/app/common/dataservice/domain/snBomLow
     selector: 'work-order-bom',
     templateUrl: './woBom.html'
 })
-export class WOBomComponent extends BaseComponentController implements OnInit, AfterViewInit, OnDestroy {
+export class WOBomComponent extends MdWorkOrderCommonController implements OnInit, AfterViewInit, OnDestroy {
 
     woBOMGridContainer: string;
     woBOMGridGenericName: string;
@@ -29,7 +29,7 @@ export class WOBomComponent extends BaseComponentController implements OnInit, A
     @ViewChild(GridComponent) woBOMGridComponent: GridComponent;
 
     constructor(private woBOMService: WOBomService, public domain: MdWorkOrderDomain, tipSharedService: TipSharedService) {
-        super('workOrderBom', tipSharedService.dataService, tipSharedService.uiRouter, domain, tipSharedService);
+        super('workOrderBom', domain, tipSharedService);
     }
 
     ngOnInit(): void {
@@ -37,11 +37,11 @@ export class WOBomComponent extends BaseComponentController implements OnInit, A
         this.onConstructor();
 
         this.subscribeToEventQueueService(this.domain, 'WO_RECORD_CHANGED', () => {
-            this.activate();
+            this.loadBom();
         });
 
         this.subscribeToEventQueueService(this.domain,'WORK_ORDER_CHANGED', () => {
-            this.activate();
+            this.loadBom();
         });
     }
 
@@ -70,10 +70,10 @@ export class WOBomComponent extends BaseComponentController implements OnInit, A
                 this.woBOMGridConfig = this.listGetGridConfig( );
             } );
         }
-        this.activate();
+        this.loadBom();
     }
 
-    activate(): void {
+    loadBom(): void {
         super.activate();
         this.getWoBOM();
     }

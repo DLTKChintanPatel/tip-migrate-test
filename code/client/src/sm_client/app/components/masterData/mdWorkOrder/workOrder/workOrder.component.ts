@@ -17,7 +17,6 @@ import { LoginIdFindFormComponent, LoginIdFindFormEvent } from "../../../common/
 import { TipInfoDrilldownComponent } from "../../../common/tipInfoDrilldown/tipInfoDrilldown.component";
 import { WorkOrderAssociatedPlanRequestDTO } from "src/sm_client/app/common/dataservice/dto/workOrderAssociatedPlanRequestDTO.model";
 import { WorkOrderCompleteRequest } from "src/sm_client/app/common/dataservice/dto/workOrderCompleteRequest.model";
-import BaseComponentController from "../../../baseComponent.controller";
 import { SaveWorkOrderDataRequestDTO } from "src/sm_client/app/common/dataservice/dto/saveWorkOrderDataRequestDTO.model";
 import { WorkOrderRequestDTO } from "src/sm_client/app/common/dataservice/dto/workOrderRequestDTO.model";
 import { WorkOrderManufacturingDTO } from "src/sm_client/app/common/dataservice/dto/workOrderManufacturingDTO.model";
@@ -25,13 +24,14 @@ import { WoOpStepResultTextDTO } from "src/sm_client/app/common/dataservice/dto/
 import { InfoDrillDownType } from "src/sm_client/app/common/dataservice/dto/infoDrilldownRequestDTO.model";
 import { validatePartNumAndPopulateRequestDTO } from "src/sm_client/app/common/dataservice/dto/validatePartNumAndPopulateRequestDTO.model";
 import { WoOpStepRelRequestDTO } from "src/sm_client/app/common/dataservice/dto/woOpStepRelRequestDTO.model";
+import { MdWorkOrderCommonController } from "../mdWorkOrderCommon.controller";
 
 
 @Component({
     selector: 'work-order-',
     templateUrl: './workOrder.html'
 })
-export class WorkOrderComponent extends BaseComponentController implements OnInit, OnDestroy {
+export class WorkOrderComponent extends MdWorkOrderCommonController implements OnInit, OnDestroy {
 
     workOrderData: WorkOrderType;
     partNumberMRUValues: string[]; 
@@ -104,14 +104,14 @@ export class WorkOrderComponent extends BaseComponentController implements OnIni
    
 
     constructor(private workOrderService: WorkOrderService,public domain: MdWorkOrderDomain, tipSharedService: TipSharedService) {
-        super('workOrder', tipSharedService.dataService, tipSharedService.uiRouter, domain, tipSharedService);
+        super('workOrder', domain, tipSharedService);
     ;
     }
     ngOnInit(): void {
         super.onInit();
         this.onConstructor()
         this.subscribeToEventQueueService(this.domain, "WO_RECORD_CHANGED", () => {
-            this.activate();
+            this.loadWorkOrder();
         })
 
         this.subscribeToEventQueueService(this.domain, "WORK_ORDER_SAVE", () => {
@@ -120,11 +120,11 @@ export class WorkOrderComponent extends BaseComponentController implements OnIni
 
         this.subscribeToEventQueueService(this.domain, "WORK_ORDER_CHANGED", () => {
             this.domain.newRecord = false;
-            this.activate();
+            this.loadWorkOrder();
         })
 
         this.subscribeToEventQueueService(this.domain, "WORK_ORDER_CREATE", () => {
-            this.activate();
+            this.loadWorkOrder();
         })
     }
     ngOnDestroy(): void {
@@ -138,7 +138,7 @@ export class WorkOrderComponent extends BaseComponentController implements OnIni
         this.customerNumberMRUValues = this.dataService.getMRUList('customerNumberMRU');
         this.workOrderMRUValues = this.dataService.getMRUList('workOrderMRU');
 
-        this.activate();
+        this.loadWorkOrder();
         let partNumTemp = document.getElementById("partNumber");
         if (partNumTemp) {
             partNumTemp.onchange = () => {
@@ -153,7 +153,7 @@ export class WorkOrderComponent extends BaseComponentController implements OnIni
     }
 
 
-    activate(): void {
+    loadWorkOrder(): void {
         this.isDataLoading = true;
         if (this.domain.selectedListRow && !this.domain.newRecord) {
             this.workOrderData = lodash.cloneDeep(this.domain.selectedListRow);

@@ -9,10 +9,10 @@ import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedC
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { dateToFrmtDate, dateToFrmtDateDetailedWithoutAmPm, frmtDateDetailedToDate } from "src/sm_client/app/utils/dateUtils";
 import { isNullOrEmpty, objectIsEmpty } from "src/sm_client/app/utils/objectUtils";
-import BaseComponentController from "../../../baseComponent.controller";
 import { ContractFindFormComponent, ContractFindFormEvent } from "../../../common/findFormAngular/contractFindForm/contractFindForm.component";
 import { ProjectFindFormComponent, ProjectFindFormEvent } from "../../../common/findFormAngular/projectFindForm/projectFindForm.component";
 import { MdWorkOrderDomain, WorkOrderQueryResultMod } from "../mdWorkOrder.domain";
+import { MdWorkOrderCommonController } from "../mdWorkOrderCommon.controller";
 import { WOPriorityService } from "./woPriority.service";
 
 
@@ -20,7 +20,7 @@ import { WOPriorityService } from "./woPriority.service";
     selector: 'work-order-priority',
     templateUrl: './woPriority.html'
 })
-export class WOPriorityComponent extends BaseComponentController implements OnInit, OnDestroy {
+export class WOPriorityComponent extends MdWorkOrderCommonController implements OnInit, OnDestroy {
     
     recordEdited: boolean;
     sfePriority: SfePriority = {};
@@ -40,7 +40,7 @@ export class WOPriorityComponent extends BaseComponentController implements OnIn
     }
 
     constructor(private woPriorityService: WOPriorityService,public domain: MdWorkOrderDomain, tipSharedService: TipSharedService) {
-        super("woPriority", tipSharedService.dataService, tipSharedService.uiRouter, domain, tipSharedService)
+        super("woPriority", domain, tipSharedService)
     }
     ngOnInit(): void {
         super.onInit();

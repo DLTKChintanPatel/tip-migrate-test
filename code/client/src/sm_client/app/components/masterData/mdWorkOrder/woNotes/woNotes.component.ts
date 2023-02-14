@@ -2,11 +2,11 @@ import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { MdWorkOrderDomain, WorkOrderQueryResultMod } from "../mdWorkOrder.domain";
 import $log from 'hlog';
-import BaseComponentController from "../../../baseComponent.controller";
 import { WONotesService } from "./woNotes.service";
 import { TipAttachmentBarComponent, TipAttachmentSettings } from "../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import lodash from "lodash";
 import { WorkOrderNotesRequestDTO } from "src/sm_client/app/common/dataservice/dto/workOrderNotesRequestDTO.model";
+import { MdWorkOrderCommonController } from "../mdWorkOrderCommon.controller";
 
 
 
@@ -14,7 +14,7 @@ import { WorkOrderNotesRequestDTO } from "src/sm_client/app/common/dataservice/d
     selector: 'work-order-notes',
     templateUrl: './woNotes.html'
 })
-export class WONotesComponent extends BaseComponentController implements OnInit, AfterViewInit, OnDestroy {
+export class WONotesComponent extends MdWorkOrderCommonController implements OnInit, AfterViewInit, OnDestroy {
     
 
     changed: boolean;
@@ -29,7 +29,8 @@ export class WONotesComponent extends BaseComponentController implements OnInit,
     @ViewChild("workOrderAttachment") workOrderAttachmentComponent: TipAttachmentBarComponent;
  
    constructor(private woNotesService: WONotesService, public domain: MdWorkOrderDomain, tipSharedService: TipSharedService) {
-        super('woNotes', tipSharedService.dataService, tipSharedService.uiRouter, domain, tipSharedService);
+        super("woOpStepRel", domain, tipSharedService);
+
     }
 
     ngOnInit(): void {
@@ -43,11 +44,11 @@ export class WONotesComponent extends BaseComponentController implements OnInit,
 
 
         this.subscribeToEventQueueService(this.domain, 'WORK_ORDER_CHANGED', () => {
-            this.activate();
+            this.loadNotes();
         });
 
         this.subscribeToEventQueueService(this.domain, 'WO_RECORD_CHANGED', () => {
-            this.activate();
+            this.loadNotes();
         });
     }
 
@@ -60,7 +61,6 @@ export class WONotesComponent extends BaseComponentController implements OnInit,
     }
 
     onConstructor(): void {
-      
         this.changed = false;
         this.workOrderNotes = "";
         this.isDataLoading = false;
@@ -81,11 +81,11 @@ export class WONotesComponent extends BaseComponentController implements OnInit,
         
         this.setupAttachBars( this.workOrderAttachSettings );
 
-        this.activate();
+        this.loadNotes();
     }
 
 
-    activate() {
+    loadNotes() {
         super.activate();
         this.tabSaved = true;
         this.getWorkOrderNotes();
