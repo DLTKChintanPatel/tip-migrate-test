@@ -1823,6 +1823,10 @@ import { CaClsLetterRequestDTO } from './dto/caClsLetterRequestDTO.model';
 import { CaClsLetterResponseDTO } from './dto/caClsLetterResponseDTO.model';
 import { UserSettingsRequestDTO } from './dto/userSettingsRequestDTO.model';
 import { UserSettingsResponseDTO } from './dto/userSettingsResponseDTO.model';
+import { SFQuerySetupResponseDTO } from './dto/sFQuerySetupResponseDTO.model';
+import { SFQueryGetSavedResponseDTO } from './dto/sFQueryGetSavedResponseDTO.model';
+import { SFQuerySaveMachineRequestDTO } from './dto/sFQuerySaveMachineRequestDTO.model';
+import { SFQueryMachineResponseDTO } from './dto/sFQueryMachineResponseDTO.model';
 
 
 const HTTP = new WeakMap();
@@ -7800,6 +7804,26 @@ getExportLicenseAuditTrailData(params: ExportLicenseGetRequestDTO) {
                 }
             }
         });
+    }
+
+    getSFQuerySetup() {
+        return this.doPut<SFQuerySetupResponseDTO>('sfquery/getSetup').pipe(map(response => response.body));
+    }
+
+    getSFSavedQueries() {
+        return this.doPut<SFQueryGetSavedResponseDTO>('sfquery/getSavedQueries').pipe(map(response => response.body));
+    }
+
+    saveSFMachineQuery(params: SFQuerySaveMachineRequestDTO) {
+        return this.doPut<SFQueryMachineResponseDTO>('sfquery/saveMachineQuery', params).pipe(map(response => response.body));
+    }
+
+    saveSFUserQuery(params: QuerySaveRequestDTO) {
+        return this.doPut<QuerySaveResponseDTO>('sfquery/saveUserQuery', params).pipe(map(response => response.body));
+    }
+
+    deleteSFMachineQuery() {
+        return this.doPut<SFQueryMachineResponseDTO>('sfquery/deleteMachineQuery').pipe(map(response => response.body));
     }
 
 }
