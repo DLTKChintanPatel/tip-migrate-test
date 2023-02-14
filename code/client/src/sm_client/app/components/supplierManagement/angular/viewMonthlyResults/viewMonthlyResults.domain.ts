@@ -13,7 +13,6 @@ const AP = new WeakMap();
 
 export class ViewMonthlyResultsDomain extends EventQueueService<ViewMonthlyResultsDomainEventTypes, any> implements DomainInterface{
     businessUnit: string;
-    customTabSettings: CustomTabInfoListSettings;
     tabInfoList: TabInfo[];
     readOnly: boolean;
     recordEdited: boolean;
@@ -21,13 +20,10 @@ export class ViewMonthlyResultsDomain extends EventQueueService<ViewMonthlyResul
     constructor() {
         super();
         this.clear();
-        this.customTabSettings = this.getTabSettings();
-        /** First argument in getCustomTabInfoList is the state name from *.state file */
-        //this.tabInfoList = GenericCodeMaintenanceUtils.getCustomTabInfoList('app.codemaintenance.viewmonthlyresults', this.customTabSettings);
-        this.tabInfoList = this.getTabInfo();
+        this.tabInfoList = this.getTabSettings();
     }
 
-    getTabInfo() {
+    getTabSettings() {
         return [
             {
                 name:   "vmrQueryBuild",
@@ -55,16 +51,6 @@ export class ViewMonthlyResultsDomain extends EventQueueService<ViewMonthlyResul
                 title:  "BY_COMMODITY_CODE"
             }
          ];
-    }
-
-    getTabSettings() {
-        return [
-            {
-                title:'QUERY',
-                url:'query',
-                name:'query',
-            },
-        ]
     }
 
     getTabInfoList() {

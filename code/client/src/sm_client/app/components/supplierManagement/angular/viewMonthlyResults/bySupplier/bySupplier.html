@@ -1,4 +1,4 @@
-<!-- Add HTML here -->
+<!-- --ignore-html-conversion -->
 <div class="white-bk">
     <div class="row margin-btn-rows">
         <div class="col-sm-9 col-xs-12">
@@ -36,6 +36,7 @@
 
             <tip-grid-angular 
                 [gridContainer]="gridContainer"
+                [stateGenericName]= "viewMonthBySupGenericName"
                 [gridConfig]="gridConfig"
                 [results]="viewMonthlyResultsService.monthlyResultBySupplier"
                 [lang]="vari[0]"

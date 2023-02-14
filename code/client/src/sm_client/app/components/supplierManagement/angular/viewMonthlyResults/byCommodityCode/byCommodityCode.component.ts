@@ -1,7 +1,6 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { UIRouter } from "@uirouter/core";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import MessageDialogBoxService from "src/sm_client/app/components/messageDialogBox/messageDialogBox.service";
 import DataService from "src/sm_client/app/common/dataservice/dataService";
 import $log from 'hlog';
 import { ViewMonthlyResultsCommonController } from "../viewMonthlyResultsCommon.controller";
@@ -11,6 +10,7 @@ import { ViewMonthlyResultsService } from "../viewMonthlyResults.service";
 import { GridComponent } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
 import { TipGridConfig } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 import { GridHelper } from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
+import { SupplierRating } from "src/sm_client/app/common/dataservice/domain/supplierRating.model";
 
 @Component({
     selector: 'by-commodity-code',
@@ -21,7 +21,6 @@ export class ByCommodityCode extends ViewMonthlyResultsCommonController implemen
     byCommodityCodeService: ByCommodityCodeService;
     dataService: DataService;
     domain: ViewMonthlyResultsDomain;
-    messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
     vari: any[];
     viewMonthlyResultsService: ViewMonthlyResultsService;
@@ -32,32 +31,33 @@ export class ByCommodityCode extends ViewMonthlyResultsCommonController implemen
     displayYear: number;
     displayCommodityCode: string;
 
-    gridConfig: TipGridConfig<any>;
+    gridConfig: TipGridConfig<SupplierRating>;
     gridHelper: GridHelper;
     @ViewChild(GridComponent) dataGrid: GridComponent;
 
     constructor(byCommodityCodeService: ByCommodityCodeService, dataService: DataService, viewMonthlyResultsDomain: ViewMonthlyResultsDomain,
-                messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService, viewMonthlyResultsService: ViewMonthlyResultsService) {
+                uiRouter: UIRouter, tipSharedService: TipSharedService, viewMonthlyResultsService: ViewMonthlyResultsService) {
         super("byCommodityCode", dataService, uiRouter, viewMonthlyResultsDomain, tipSharedService, viewMonthlyResultsService);
         this.byCommodityCodeService = byCommodityCodeService;
         this.dataService = dataService;
         this.domain = viewMonthlyResultsDomain;
-        this.messageDialogBoxService = messageDialogBoxService;
         this.uiRouter = uiRouter;
         this.vari = this.dataService.languageObject;
 
         this.gridContainer = "byCommodityCodeGridView";
         this.viewMonthCommodityGenericName = this.enums.SUPPLIER_VIEWMONTH_BYCOMMODITY_GENERIC_NAME;
         
-       
         //this.gridcanedit = false; 
- 
-        // this.displayMonth = '';
-        // this.displayYear = '';
+        //this.displayMonth = '';
+        //this.displayYear = '';
+
         this.displayCommodityCode = '';
-        
-        
+        let self = this;
+        this.subscribeToEventQueueService(this.domain, 'UPDATE_LANG', () => {
+            self.vari = self.dataService.returnLanguage();
+        });  
     }
+
     ngAfterViewInit(): void {
         this.gridHelper = new GridHelper(this.dataService, this.gridContainer, this.viewMonthCommodityGenericName, this.dataGrid.getGridInstance());
         let self = this;
@@ -69,10 +69,6 @@ export class ByCommodityCode extends ViewMonthlyResultsCommonController implemen
                 self.gridConfig = self.listGridConfig(self.vari);
             });
         }
-
-        this.subscribeToEventQueueService(this.domain, 'UPDATE_LANG', () => {
-            self.vari = self.dataService.returnLanguage();
-        });  
     }
 
     ngOnInit(): void {
@@ -109,4 +105,21 @@ export class ByCommodityCode extends ViewMonthlyResultsCommonController implemen
 
         return gridConfig;
     }
+
+    // getQueryData(){
+    //     this.byCommodityCodeService.getMonthlyResultsData(); 
+    // }
+
+    // clearFields(){
+    //     this.byCommodityCodeService.resetMonthlyResultsDataFilters();
+    // }
+
+    // getParamBase(){
+    //     let userData = this.dataService.getUser().getUserData();
+    //     return {
+    //             "loginId" : userData.loginId,
+    //             "businessUnit" : userData.businessUnit,
+    //             "partNumber" : this.partNumber
+    //     } 
+    // }
 }

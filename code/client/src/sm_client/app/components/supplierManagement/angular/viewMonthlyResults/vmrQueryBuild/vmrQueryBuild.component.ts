@@ -1,10 +1,8 @@
 import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { UIRouter } from "@uirouter/core";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import MessageDialogBoxService from "src/sm_client/app/components/messageDialogBox/messageDialogBox.service";
 import DataService from "src/sm_client/app/common/dataservice/dataService";
 import $log from 'hlog';
-import { ViewMonthlyResultsCommonController } from "../viewMonthlyResultsCommon.controller";
 import { ViewMonthlyResultsDomain } from "../viewMonthlyResults.domain";
 import { VmrQueryBuildService } from "./vmrQueryBuild.service";
 import { SrCategoryDTO } from "src/sm_client/app/common/dataservice/dto/srCategoryDTO.model";
@@ -15,17 +13,19 @@ import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedC
 import { SupplierFindFormComponent, SupplierFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/supplierFindForm/supplierFindForm.component";
 import { ViewMonthlyResultsService } from "../viewMonthlyResults.service";
 import { SurveyApprovalFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/surveyApprovalFindForm/surveyApprovalFindForm.component";
+import { ViewMonthlyResults } from "../viewMonthlyResults.component";
+import { MessageDialogBoxAngularService } from "src/sm_client/app/components/messageDialogBoxAngular/messageDialogBoxAngular.service";
 
 @Component({
     selector: 'vmr-query-build',
     templateUrl: './vmrQueryBuild.html',
 })
 
-export class VmrQueryBuild extends ViewMonthlyResultsCommonController implements OnInit, OnDestroy{
+export class VmrQueryBuild extends ViewMonthlyResults implements OnInit, OnDestroy{
     vmrQueryBuildService: VmrQueryBuildService;
     dataService: DataService;
     domain: ViewMonthlyResultsDomain;
-    messageDialogBoxService: MessageDialogBoxService;
+    messageDialogBoxAngularService: MessageDialogBoxAngularService;
     uiRouter: UIRouter;
     vari: any[];
     partNumber: any; //**TODO */
@@ -46,19 +46,31 @@ export class VmrQueryBuild extends ViewMonthlyResultsCommonController implements
     }
 
     constructor(vmrQueryBuildService: VmrQueryBuildService, dataService: DataService, viewMonthlyResultsDomain: ViewMonthlyResultsDomain,
-                messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService, 
+                messageDialogBoxAngularService: MessageDialogBoxAngularService, uiRouter: UIRouter, tipSharedService: TipSharedService, 
                 viewMonthlyResultsService: ViewMonthlyResultsService) {
-        super("vmrQueryBuild", dataService, uiRouter, viewMonthlyResultsDomain, tipSharedService, viewMonthlyResultsService);
+        super(viewMonthlyResultsService, dataService, viewMonthlyResultsDomain, messageDialogBoxAngularService, uiRouter, tipSharedService)
         this.vmrQueryBuildService = vmrQueryBuildService;
         this.dataService = dataService;
         this.domain = viewMonthlyResultsDomain;
-        this.messageDialogBoxService = messageDialogBoxService;
+        this.messageDialogBoxAngularService = messageDialogBoxAngularService;
         this.uiRouter = uiRouter;
         this.vari = this.dataService.languageObject;
         this.viewMonthlyResultsService = viewMonthlyResultsService;
 
         this.isParentSupplier = false;
+        let self = this;
+        this.supplierCategoryList = [];
+        this.supplierTypeList = [];
         this.supplierMRUValues = this.dataService.getMRUList("supplierMRU");
+
+
+        this.subscribeToEventQueueService(this.domain, 'UPDATE_LANG', () => {
+            self.vari = self.dataService.returnLanguage();
+        });
+
+        if ( !this.userCanEdit ) {
+            this.viewMonthlyResultsService.getDefaultResultsData(this.dataService.getUser().getUserData().suppliers);
+        }
 
         this.getSetupData();
     }
@@ -121,12 +133,6 @@ export class VmrQueryBuild extends ViewMonthlyResultsCommonController implements
         this.viewMonthlyResultsService.resetMonthlyResultsDataFilters();
     }
 
-    // openVMRSupplierFindForm(isParentSupplier) {
-    //     angular.element('#supplierQuery').modal('show');
-    //     openSupplierFindForm(this);
-    //     this.isParentSupplier = isParentSupplier;
-    // }
-
     openSupplierFindForm(isParentSupplier: boolean) {
         this.supplierFindForm.loadComponent().then((element) => {
             element.showFindForm();
@@ -142,13 +148,7 @@ export class VmrQueryBuild extends ViewMonthlyResultsCommonController implements
                 this.viewMonthlyResultsService.parentSupplierId = selectedRow[0].supplierNumber;
             }
         }
-        //angular.element('#supplierQuery').modal('hide');
     }
-
-    // openSurveyApprovalFind() {
-    //     angular.element("#surveyApprovalQuery").modal("show");
-    //     openSurveyApprovalFindForm(this);
-    // }
 
     openSurveyApprovalFindForm() {
        this.surveyApprovalFindForm.loadComponent().then(element => {
@@ -160,6 +160,5 @@ export class VmrQueryBuild extends ViewMonthlyResultsCommonController implements
         if (selectedRow != null) {
             this.viewMonthlyResultsService.surveyApprovalClass = selectedRow[0].appClass;
         }
-        //angular.element('#surveyApprovalQuery').modal('hide');
     }
 }

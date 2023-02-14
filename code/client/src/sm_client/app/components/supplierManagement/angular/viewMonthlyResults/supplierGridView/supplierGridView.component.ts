@@ -1,7 +1,6 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { UIRouter } from "@uirouter/core";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import MessageDialogBoxService from "src/sm_client/app/components/messageDialogBox/messageDialogBox.service";
 import DataService from "src/sm_client/app/common/dataservice/dataService";
 import $log from 'hlog';
 import { ViewMonthlyResultsCommonController } from "../viewMonthlyResultsCommon.controller";
@@ -13,6 +12,7 @@ import DataSource from "devextreme/data/data_source";
 import { TipGridConfig } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 import { ViewMonthlyResultsService } from "../viewMonthlyResults.service";
 import { SupplierMonthlyResult } from "src/sm_client/app/common/dataservice/domain/supplierMonthlyResult.model";
+import { MessageDialogBoxAngularService } from "src/sm_client/app/components/messageDialogBoxAngular/messageDialogBoxAngular.service";
 
 @Component({
     selector: 'supplier-grid-view',
@@ -23,34 +23,30 @@ export class SupplierGridView extends ViewMonthlyResultsCommonController impleme
     supplierGridViewService: SupplierGridViewService;
     dataService: DataService;
     domain: ViewMonthlyResultsDomain;
-    messageDialogBoxService: MessageDialogBoxService;
+
     uiRouter: UIRouter;
     vari: any[];
     gridContainer: string;
     @ViewChild(GridComponent) dataGrid: GridComponent;
     gridHelper: GridHelper;
-
     supplierViewMonthListGenericName: string;
-    supplierViewMonthListDataGrid: GridComponent;
-
     mapSource: any;
     gridConfig: TipGridConfig<SupplierMonthlyResult>;
     viewMonthlyResultsService: ViewMonthlyResultsService
     fromName: string;
 
     constructor(supplierGridViewService: SupplierGridViewService, dataService: DataService, viewMonthlyResultsDomain: ViewMonthlyResultsDomain,
-                messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService, 
+                uiRouter: UIRouter, tipSharedService: TipSharedService, 
                 viewMonthlyResultsService: ViewMonthlyResultsService) {
         super("supplierGridView", dataService, uiRouter, viewMonthlyResultsDomain, tipSharedService, viewMonthlyResultsService);
         this.supplierGridViewService = supplierGridViewService;
         this.dataService = dataService;
         this.domain = viewMonthlyResultsDomain;
-        this.messageDialogBoxService = messageDialogBoxService;
         this.uiRouter = uiRouter;
         this.vari = this.dataService.languageObject;
         this.viewMonthlyResultsService = viewMonthlyResultsService;
 
-        this.fromName = tipSharedService.rootScope.previousState;
+        this.fromName = tipSharedService.rootScope.previousState; //**TODO */
         $log.info("previous state: " + this.fromName);
         this.gridContainer = "supplierGridViewGridView";
     }
@@ -58,6 +54,18 @@ export class SupplierGridView extends ViewMonthlyResultsCommonController impleme
     ngOnInit(): void {
         super.onInit();
         this.supplierViewMonthListGenericName = this.enums.SUPPLIER_VIEWMONTH_LIST_GENERIC_NAME;
+
+        $log.info("listLoaded: " + this.viewMonthlyResultsService.listLoaded);
+
+        this.mapSource = new DataSource({
+            "store":    this.viewMonthlyResultsService.monthlyResultList,
+            "paginate": false
+        });
+
+        if ( !this.viewMonthlyResultsService.listLoaded || !this.fromName.startsWith("app.suppliermanagement.viewmonthlyresults") ) {
+            $log.info("suppliers: " + this.dataService.getUser().getUserData().suppliers.length);
+            this.viewMonthlyResultsService.getDefaultResultsData(this.dataService.getUser().getUserData().suppliers);
+        }
     }
 
     ngOnDestroy(): void {
@@ -66,7 +74,6 @@ export class SupplierGridView extends ViewMonthlyResultsCommonController impleme
 
     ngAfterViewInit() {
         this.gridHelper = new GridHelper(this.dataService, this.gridContainer, this.supplierViewMonthListGenericName, this.dataGrid.getGridInstance());
-        this.supplierViewMonthListDataGrid = this.dataGrid;
 
         let self = this;
         if (this.vari) {
@@ -81,18 +88,6 @@ export class SupplierGridView extends ViewMonthlyResultsCommonController impleme
         this.subscribeToEventQueueService(this.domain, 'UPDATE_LANG', () => {
             self.vari = self.dataService.returnLanguage();
             self.gridConfig = self.listGridConfig(self.vari);
-        });
-
-        $log.info("listLoaded: " + this.viewMonthlyResultsService.listLoaded);
-
-        if ( !this.viewMonthlyResultsService.listLoaded || !this.fromName.startsWith("app.suppliermanagement.viewmonthlyresults") ) {
-            $log.info("suppliers: " + this.dataService.getUser().getUserData().suppliers.length);
-            this.viewMonthlyResultsService.getDefaultResultsData(this.dataService.getUser().getUserData().suppliers);
-        }
-
-        this.mapSource = new DataSource({
-            "store":    this.viewMonthlyResultsService.monthlyResultList,
-            "paginate": false
         });
   
         this.subscribeToEventQueueService(this.domain, 'SELECTED_SUPPLIER_CHANGED', () => {
@@ -121,14 +116,14 @@ export class SupplierGridView extends ViewMonthlyResultsCommonController impleme
             }
         };
         gridConfig.scrolling = {
-            "mode": 'virtual'
+            "mode": 'standard'
         };
         gridConfig['onContentReady'] = ( e ) => {
             $log.info( 'onContentReady', e );
             superOnContentReady(e);
             let self1 = this;
             $log.info('onContentReady', e);
-            let dataGrid = this.supplierViewMonthListDataGrid.getGridInstance();
+            let dataGrid = this.dataGrid.getGridInstance();
             let filter =  dataGrid.getCombinedFilter();
             let sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
             if (filter) {
@@ -165,15 +160,16 @@ export class SupplierGridView extends ViewMonthlyResultsCommonController impleme
     }
 
     changeSelectedRow() {
-        let dataGrid = this.supplierViewMonthListDataGrid.getGridInstance();
+        let dataGrid = this.dataGrid.getGridInstance();
         dataGrid.selectRows([this.viewMonthlyResultsService.currentlySelectedSupplierRow], false);
+        //GridHelper.scrollToSelectedListRowAndPage(dataGrid, this.viewMonthlyResultsService.supplierIndex, this.viewMonthlyResultsService.currentlySelectedSupplierRow);
     }
 
-    isEmpty(obj) {
-        for (var key in obj) {
-            if (obj.hasOwnProperty(key))
-                return false;
-        }
-        return true;
-    }
+    // isEmpty(obj) {
+    //     for (var key in obj) {
+    //         if (obj.hasOwnProperty(key))
+    //             return false;
+    //     }
+    //     return true;
+    // }
 }

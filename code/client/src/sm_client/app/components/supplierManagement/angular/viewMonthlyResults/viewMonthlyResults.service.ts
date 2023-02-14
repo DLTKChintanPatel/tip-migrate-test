@@ -9,6 +9,8 @@ import { SupplierMonthlyResultRequestDTO } from 'src/sm_client/app/common/datase
 import { SupplierMonthlyResult } from 'src/sm_client/app/common/dataservice/domain/supplierMonthlyResult.model';
 import { SupplierRating } from 'src/sm_client/app/common/dataservice/domain/supplierRating.model';
 import $log from 'hlog'
+import { SrVendorType } from 'src/sm_client/app/common/dataservice/domain/srVendorType.model';
+import { SrCategoryDTO } from 'src/sm_client/app/common/dataservice/dto/srCategoryDTO.model';
 
 @Injectable({
     providedIn: 'root',
@@ -18,16 +20,14 @@ export class ViewMonthlyResultsService {
     angularDataService: AngularDataService;
     dataService: DataService
     messageDialogBoxAngularService: MessageDialogBoxAngularService;
-
-    supplierType: any;
-    supplierCategory: any;
-    parentSupplierId:any;
-    surveyApprovalClass: any ;
-    supplier: string;
     resultsFilters: any;
+    supplierType: SrVendorType;
+    supplierCategory: SrCategoryDTO;
+    parentSupplierId: string;
+    surveyApprovalClass: string;
+    supplier: string;
     warningMessage: string;
     vari: any[];
-
     sortedFilteredSupplierList: SupplierMonthlyResult[];
     monthlyResultList: SupplierMonthlyResult[];
     monthlyResultBySupplier: SupplierRating[];
@@ -35,8 +35,9 @@ export class ViewMonthlyResultsService {
     monthlyResultByCommodity: SupplierRating[];
     supplierIndex: number;
     multipleSuppliers: boolean;
-    currentlySelectedSupplierRow: any;
+    currentlySelectedSupplierRow: SupplierMonthlyResult;
     listLoaded: boolean;
+    multipleSelection: boolean;
     
     constructor(angularDataService: AngularDataService, dataService: DataService, messageDialogBoxAngularService: MessageDialogBoxAngularService) {
         this.angularDataService = angularDataService;
@@ -44,27 +45,78 @@ export class ViewMonthlyResultsService {
         this.messageDialogBoxAngularService = messageDialogBoxAngularService;
         this.vari = this.dataService.languageObject;
 
-       // this.monthlyResultList = [];
+        //this.viewMonthlyResults = {};
+        this.resultsFilters = {};
+        this.supplier = "";
+        this.monthlyResultList = [];
         this.monthlyResultBySupplier = [];
         this.monthlyResultByPart = [];
         this.monthlyResultByCommodity = [];
+        this.listLoaded = false;
+        this.supplierType = {};
+        this.supplierCategory = {};
+        this.parentSupplierId = "";
+        this.surveyApprovalClass = "";
+
+        this.multipleSuppliers = false;
         this.sortedFilteredSupplierList = [];
         this.supplierIndex = 0;
-        this.multipleSuppliers = false;
-        this.currentlySelectedSupplierRow = {}
-        this.listLoaded = false;
-        this.resultsFilters = {};
+
+        this.multipleSelection = false;
+
+        this.currentlySelectedSupplierRow = {};
+        this.resetMonthlyResultsDataFilters();
     }
     
-    //response SupplierMonthlyResultResponseDTO
     getMonthlyResultsLists(params: SupplierMonthlyResultRequestDTO){
         return this.angularDataService.getMonthlyResultsLists(params).pipe(
             map(response => response.body)
         );
     }
+    
+    getMonthlyResultsByCalcTypeLists(params: SupplierMonthlyResultRequestDTO){
+        return this.angularDataService.getMonthlyResultsByCalcTypeLists(params).pipe(
+            map(response => response.body)
+        );
+    }
+
+    getSelectedSupplierMonthlyResults(supplierId) {
+        let params: SupplierMonthlyResultRequestDTO = lodash.merge(this.getParamBase(), this.resultsFilters);
+        params.supplier = [ supplierId ];
+
+        this.getMonthlyResultsByCalcTypeLists(params).subscribe(data => {
+            let message = data.message;
+            if (message) {
+                if (message.indexOf("exception") >= 0) {
+                    this.warningMessage = message;
+                } else {
+                    this.warningMessage = this.vari[0][message];
+                }
+                this.messageDialogBoxAngularService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
+            } else {
+                //$log.info('data.data', data.data);
+
+                this.monthlyResultBySupplier = data.monthlyResultBySupplier;
+                this.monthlyResultByPart = data.monthlyResultByPart;
+                this.monthlyResultByCommodity = data.monthlyResultByCommodity;
+            }
+        });
+    }
+
+    getDefaultResultsData(suppliers: string[]) {
+        let params: SupplierMonthlyResultRequestDTO = null;
+        if (suppliers && suppliers.length > 0) {
+            $log.info("getDefaultResultsData: " + suppliers.length);
+            params = this.getParamBase();
+            params.supplier = suppliers;
+        }
+        if (params) {
+            this.getResultsData(params);
+        }
+    }
 
     getMonthlyResultsData() {
-        let params = lodash.merge(this.getParamBase(), this.resultsFilters);
+        let params: SupplierMonthlyResultRequestDTO = lodash.merge(this.getParamBase(), this.resultsFilters);
         if (lodash.get(this, "supplier", null)) {
             params.supplier = [ this.supplier ];
         }
@@ -88,16 +140,7 @@ export class ViewMonthlyResultsService {
         this.getResultsData(params);
     }
 
-    getParamBase() {
-        let userData = this.dataService.getUser().getUserData();
-        return {
-            "loginId":            userData.loginId,
-            "businessUnit":       userData.businessUnit,
-            "masterBusinessUnit": userData.masterBusinessUnit
-        };
-    }
-
-    getResultsData(params) {
+    getResultsData(params: SupplierMonthlyResultRequestDTO) {
         if (params) {
             if (this.supplier) {
                 this.dataService.addMRUEntry('supplierMRU', this.supplier);
@@ -147,8 +190,8 @@ export class ViewMonthlyResultsService {
 
         // Search Parameters
         this.supplier = "";
-      //  this.supplierType = "";
-     //   this.supplierCategory = "";
+        this.supplierType = {};
+        this.supplierCategory = {};
         this.parentSupplierId = "";
         this.surveyApprovalClass = "";
         this.resultsFilters.supplierName = "";
@@ -165,39 +208,12 @@ export class ViewMonthlyResultsService {
         this.resultsFilters.orderBy = "S";
     }
 
-    getSelectedSupplierMonthlyResults(supplierId) {
-        let params = lodash.merge(this.getParamBase(), this.resultsFilters);
-        params.supplier = [ supplierId ];
-
-        this.dataService.getMonthlyResultsByCalcTypeLists(params).then(data => {
-            let message = data.data.message;
-            if (message) {
-                if (message.indexOf("exception") >= 0) {
-                    this.warningMessage = message;
-                } else {
-                    this.warningMessage = this.vari[0][message];
-                }
-                this.messageDialogBoxAngularService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
-            } else {
-                //$log.info('data.data', data.data);
-
-                this.monthlyResultBySupplier = data.data.monthlyResultBySupplier;
-                this.monthlyResultByPart = data.data.monthlyResultByPart;
-                this.monthlyResultByCommodity = data.data.monthlyResultByCommodity;
-            }
-        });
-
-    }
-
-    getDefaultResultsData(suppliers) {
-        let params = null;
-        if (suppliers && suppliers.length > 0) {
-            $log.info("getDefaultResultsData: " + suppliers.length);
-            params = this.getParamBase();
-            params.supplier = suppliers;
-        }
-        if (params) {
-            this.getResultsData(params);
-        }
+    getParamBase() {
+        let userData = this.dataService.getUser().getUserData();
+        return {
+            "loginId":            userData.loginId,
+            "businessUnit":       userData.businessUnit,
+            "masterBusinessUnit": userData.masterBusinessUnit
+        };
     }
 }

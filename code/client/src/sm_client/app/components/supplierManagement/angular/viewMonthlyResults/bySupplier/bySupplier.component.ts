@@ -1,7 +1,6 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { UIRouter } from "@uirouter/core";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import MessageDialogBoxService from "src/sm_client/app/components/messageDialogBox/messageDialogBox.service";
 import DataService from "src/sm_client/app/common/dataservice/dataService";
 import $log from 'hlog';
 import { ViewMonthlyResultsCommonController } from "../viewMonthlyResultsCommon.controller";
@@ -11,6 +10,7 @@ import { ViewMonthlyResultsService } from "../viewMonthlyResults.service";
 import { TipGridConfig } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 import { GridComponent } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
 import { GridHelper } from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
+import { SupplierRating } from "src/sm_client/app/common/dataservice/domain/supplierRating.model";
 
 @Component({
     selector: 'by-supplier',
@@ -21,13 +21,12 @@ export class BySupplier extends ViewMonthlyResultsCommonController implements On
     bySupplierService: BySupplierService;
     dataService: DataService;
     domain: ViewMonthlyResultsDomain;
-    messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
     vari: any[];
     viewMonthlyResultsService: ViewMonthlyResultsService
     gridContainer: string;
     viewMonthBySupGenericName: string;
-    gridConfig: TipGridConfig<any>;
+    gridConfig: TipGridConfig<SupplierRating>;
 
     displayMonth: number;
     displayYear: number;
@@ -35,18 +34,26 @@ export class BySupplier extends ViewMonthlyResultsCommonController implements On
     @ViewChild(GridComponent) dataGrid: GridComponent;
 
     constructor(bySupplierService: BySupplierService, dataService: DataService, viewMonthlyResultsDomain: ViewMonthlyResultsDomain,
-                messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService, viewMonthlyResultsService: ViewMonthlyResultsService) {
+                uiRouter: UIRouter, tipSharedService: TipSharedService, viewMonthlyResultsService: ViewMonthlyResultsService) {
         super("bySupplier", dataService, uiRouter, viewMonthlyResultsDomain, tipSharedService, viewMonthlyResultsService);
         this.bySupplierService = bySupplierService;
         this.dataService = dataService;
         this.domain = viewMonthlyResultsDomain;
-        this.messageDialogBoxService = messageDialogBoxService;
         this.uiRouter = uiRouter;
         this.vari = this.dataService.languageObject;
 
-
         this.gridContainer = "bySupplierGridView";
         this.viewMonthBySupGenericName = this.enums.SUPPLIER_VIEWMONTH_BYSUPPLIER_GENERIC_NAME;
+
+        // this.gridcanedit = false;   
+        // this.displayMonth = '';
+        // this.displayYear = '';
+
+        let self = this;
+        this.subscribeToEventQueueService(this.domain, 'UPDATE_LANG', () =>{
+            self.vari = self.dataService.returnLanguage();
+            self.gridConfig = self.listGridConfig(self.vari);
+        });  
     }
   
     ngOnInit(): void {

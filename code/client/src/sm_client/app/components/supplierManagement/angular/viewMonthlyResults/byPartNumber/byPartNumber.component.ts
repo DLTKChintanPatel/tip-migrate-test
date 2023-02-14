@@ -1,7 +1,6 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { UIRouter } from "@uirouter/core";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import MessageDialogBoxService from "src/sm_client/app/components/messageDialogBox/messageDialogBox.service";
 import DataService from "src/sm_client/app/common/dataservice/dataService";
 import $log from 'hlog';
 import { ViewMonthlyResultsCommonController } from "../viewMonthlyResultsCommon.controller";
@@ -11,6 +10,7 @@ import { ViewMonthlyResultsService } from "../viewMonthlyResults.service";
 import { TipGridConfig } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 import { GridComponent } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
 import { GridHelper } from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
+import { SupplierRating } from "src/sm_client/app/common/dataservice/domain/supplierRating.model";
 
 @Component({
     selector: 'by-part-number',
@@ -21,14 +21,13 @@ export class ByPartNumber extends ViewMonthlyResultsCommonController implements 
     byPartNumberService: ByPartNumberService;
     dataService: DataService;
     domain: ViewMonthlyResultsDomain;
-    messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
     vari: any[];
     viewMonthlyResultsService: ViewMonthlyResultsService
 
     gridContainer: string;
     viewMonthByPartGenericName: string;
-    gridConfig: TipGridConfig<any>;
+    gridConfig: TipGridConfig<SupplierRating>;
 
     displayMonth: number;
     displayYear: number;
@@ -38,12 +37,11 @@ export class ByPartNumber extends ViewMonthlyResultsCommonController implements 
     @ViewChild(GridComponent) dataGrid: GridComponent;
 
     constructor(byPartNumberService: ByPartNumberService, dataService: DataService, viewMonthlyResultsDomain: ViewMonthlyResultsDomain,
-                messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService, viewMonthlyResultsService: ViewMonthlyResultsService) {
+                uiRouter: UIRouter, tipSharedService: TipSharedService, viewMonthlyResultsService: ViewMonthlyResultsService) {
         super("byPartNumber", dataService, uiRouter, viewMonthlyResultsDomain, tipSharedService, viewMonthlyResultsService);
         this.byPartNumberService = byPartNumberService;
         this.dataService = dataService;
         this.domain = viewMonthlyResultsDomain;
-        this.messageDialogBoxService = messageDialogBoxService;
         this.uiRouter = uiRouter;
         this.vari = this.dataService.languageObject;
 
