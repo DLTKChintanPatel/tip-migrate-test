@@ -24,6 +24,7 @@ import 'angular-ui-sortable';
 import template from './sfeNonconformance.html-modified.js';
 // import controller from '../../nonconformance/nonconformanceState.controller';
 import ncWorkflowHoldStatusPrompt from '../../common/ncWorkflowHoldStatusPrompt/ncWorkflowHoldStatusPrompt';
+import linkedCaCreationPromptModule from '../../common/linkedCaCreationPrompt/linkedCaCreationPrompt';
 
 let sfeNonconformanceComponent = function() {
     return {
@@ -49,7 +50,7 @@ let sfeNonconformance = angular.module('sfeNonconformance', [
     ncClosure.name,
     ncTypeList.name,
     ncActionHistory.name,
-    'linkedcacreationprompt',
+    linkedCaCreationPromptModule.name,
     'reassigneefindform',
     'sfeclock',
     ncWorkflowHoldStatusPrompt.name

@@ -14,4 +14,6 @@ export interface ApprGroupsRequestDTO extends BaseRequestDTO {
     isCreating?: boolean;
     isReactivating?: boolean;
     queryLbu?: boolean;
+    supplierNumber?: string;
+    siteCode?: string;
 }

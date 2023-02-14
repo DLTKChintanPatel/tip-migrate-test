@@ -142,6 +142,7 @@ export type TipQaUiElement = {
     selectList?: QueryChoiceDTO[];
     ngClickEvent?: TipQaUiEvent;
     ngEnterEvent?: TipQaUiEvent;   
+    ngTabEvent?: TipQaUiEvent;   
     machineEvent?: TipQaUiEvent; 
     disableMachineEvent?: (element?: TipQaUiElement) => boolean;  
     acceptPolingValueEvent?: TipQaUiEvent;   
@@ -181,6 +182,7 @@ export type TipQaUiElement = {
     isAssociatedAddDeleteEnable?: boolean;
     isHidden?: boolean;
     dataSourceName?: string;
+    isDisabled?: boolean;
 }
 
 export type TipQaDropDownSelectOptions = {

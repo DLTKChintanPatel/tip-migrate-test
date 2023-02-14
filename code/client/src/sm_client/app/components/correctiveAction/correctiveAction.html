@@ -205,7 +205,7 @@
                 <div class="modal-footer">
                     <button type="button" class="btn-sm" data-dismiss="modal">{{vari[0].CANCEL}}</button>
                     <button type="button" class="btn-sm btn-primary" data-dismiss="modal"
-                        (click)="caTypeSelectOKClick()">{{vari[0].OK}}</button>
+                        (click)="caTypeSelectOKClick(caTypeGrid)">{{vari[0].OK}}</button>
                 </div>
             </div>
         </div>
@@ -431,5 +431,5 @@
     [supplierRestObj]="reassignFindFormSettings.supplierRestObj"
     [parentType]="reassignFindFormSettings.parentType"
     [showCCLoginFld]="reassignFindFormSettings.showCCLoginFld"
-    (onReassign)="reassignApq($event)"
+    (onReassign)="reassignCa($event)"
     [parentScope]="thisContext"></tip-reassignee-find-form>

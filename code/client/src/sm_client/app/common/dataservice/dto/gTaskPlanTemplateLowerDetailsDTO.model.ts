@@ -1,6 +1,7 @@
 
+import { BaseInterface } from '../domain/baseInterface.model';
 
-export interface GTaskPlanTemplateLowerDetailsDTO {
+export interface GTaskPlanTemplateLowerDetailsDTO extends BaseInterface {
      templateLLSN?: number;
      businessUnit?: string;
      templateULSN?: number;

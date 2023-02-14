@@ -1,6 +1,6 @@
 import { BaseInterface } from "./baseInterface.model";
 
-export interface Nonconform {
+export interface Nonconform extends BaseInterface {
     nonconformPk?: number;
     ncsn?: number;
     ncPn?: string;

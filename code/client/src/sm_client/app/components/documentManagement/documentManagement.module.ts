@@ -7,6 +7,7 @@ import { DxHtmlEditorModule } from "devextreme-angular";
 import { DocumentManagement } from "./documentManagement.component";
 import { documentManagementState } from "./documentManagement.state";
 import { SessionVariablesModule } from "./sessionVariables/sessionVariables.module";
+import { DmProcessModule } from "./dmProcess/dmProcess.module";
 
 
 @NgModule({
@@ -16,6 +17,7 @@ import { SessionVariablesModule } from "./sessionVariables/sessionVariables.modu
     CommonModule,
     DxHtmlEditorModule,
     SessionVariablesModule,
+    DmProcessModule,
     UIRouterModule.forChild({
         states: [
           documentManagementState

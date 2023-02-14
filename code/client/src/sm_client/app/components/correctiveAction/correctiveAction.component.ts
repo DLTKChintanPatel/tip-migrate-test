@@ -13,7 +13,7 @@ import { TipAttachmentBarComponent } from "../tipBasicComponents/tip-attachment-
 import { dateToFrmtDate, dateToFrmtDateDetailedWithoutAmPm, frmtDateToDate } from "../../utils/dateUtils";
 import { TipGridConfig } from "../tipBasicComponents/grid/grid.types";
 import { CorrectiveActionDomain, ExtendedCaRecord } from "./correctiveAction.domain";
-import { CorrectiveActionService } from "./correctiveAction.svc";
+import { CorrectiveActionService } from "./correctiveAction.service";
 import { CorrectiveActionCommonController } from "./correctiveActionCommon.controller";
 import { CaReverseRequestDTO } from "../../common/dataservice/dto/caReverseRequestDTO.model";
 import { CaType } from "../../common/dataservice/domain/caType.model";
@@ -89,6 +89,7 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
     thisContext: any;
     loginIdRowIndex: any;
     loginIdRecords: any[];
+
 	@ViewChild(TipInfoDrilldownComponent) set infoDrillDownInit(element: TipInfoDrilldownComponent) {
 		this.infoDrillDown = element;
 		if (this.infoDrillDownAfterInit) {
@@ -146,6 +147,7 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
 	ngOnInit(): void {
         super.onInit();
 		this.domain.pwadminLoaded = this.getPwadmin();
+        this.setCaTypeAllowEdit();
         this.getSubscriptionIdentifiers();
     }
 
@@ -155,6 +157,7 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
 
     ngAfterViewInit(): void {
         this.caSubscriptionListGridHelper = new GridHelper(this.dataService, this.caSubscriptionGridContainer, this.caSubscriptionGridGenericName, this.caSubscriptionGrid.getGridInstance())
+        this.caTypeListGridHelper = new GridHelper(this.dataService, this.caTypeListGridContainer, this.caTypeListConfigGenericName, this.caTypeGrid.getGridInstance())
         this.caSubscriptionListGridConfig = this.getCaSubscriptionGridConfig();
     }
 
@@ -194,7 +197,7 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
 
 	canReassign() {
         return this.domain.userHasEditAccess &&
-        this.domain.sName.indexOf( 'calist' ) == -1 &&
+        this.domain.sName?.indexOf( 'calist' ) == -1 &&
         this.domain.getCaRecord() &&
         this.domain.getCaRecord()?.casn > 0 &&
         (!this.domain.getCaRecord()?.isCaViewOnly || this.domain.getCaRecord()?.isCaViewOnly == false ) &&
@@ -467,20 +470,20 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
     }
 
 	saveChanges () {
-        TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+        TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
 			this.domain.dispatchEvent("CA_RECORD_SAVE")
         });
     }
 
     process () {
-        TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+        TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
 			this.domain.dispatchEvent("CA_RECORD_PROCESS")
         });
     }
 
-    createCorrectiveAction () {
+    createCorrectiveAction (): void {
         //Clear domain data
-        this.caTypeListGridConfig = this.getCaTypeListGrid();
+        this.caTypeListGridConfig = this.getCaTypeListGrid(this.caTypeListGridContainer, this.caTypeGrid, this.caTypeListGridHelper);
         this.correctiveActionService.getCaTypeList()
             .subscribe( data => {
                 $log.info( 'Received: ', data );
@@ -495,6 +498,10 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
 			showModal('#CaTypeSelect');
         // this.domain.setDomainData([]);
         // this.navigateToIdentificationTab();
+    }
+
+    cancelReassignModal(): void {
+        this.unlockCa(this.domain.selectedListRow.casn);
     }
 
     reassignCaPrompt (): void {
@@ -566,7 +573,7 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
         let clipboardLink = "%http%//%url%/TipQAWeb/views/home.html?state=app.correctiveaction.caidentification&casn=%casn%&businessUnit=%bu%";
         clipboardLink = clipboardLink.replace("%http%", split[0]);
         clipboardLink = clipboardLink.replace("%url%", split[2]);
-        clipboardLink = clipboardLink.replace("%casn%", this.domain.getCaRecord()?.casn);
+        clipboardLink = clipboardLink.replace("%casn%", this.domain.getCaRecord()?.casn.toString());
         clipboardLink = clipboardLink.replace("%bu%", this.domain.getCaRecord()?.businessUnit);
         var textArea = document.createElement("textarea");
         document.body.appendChild(textArea);
