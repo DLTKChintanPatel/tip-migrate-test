@@ -111,12 +111,15 @@ export class AdvProductQualityDomain extends EventQueueService<APQDomainEvents,a
         this.defaultContacts = [];
         this.clear ();
     }
+
     onBusinessUnitUpdated(userData: any) {
         this.setUserData(userData)
     }
+
     setUserData(userData: any) {
         this.userData = userData;
-    }    
+    }
+        
     shouldClear(userData: any): boolean {
         return (userData && this.userData && this.userData.businessUnit !== userData.businessUnit)
     }

@@ -3068,7 +3068,7 @@ class DataService {
         return this.doPut('ch/saveUpdateChTypeToComplaint', params);
     }
 
-    deleteChTypeToComplaintCode(params) {
+    getChTypeToComplaintCodeList(params) {
         return this.doPut('ch/deleteChTypeToComplaint', params);
     }
 

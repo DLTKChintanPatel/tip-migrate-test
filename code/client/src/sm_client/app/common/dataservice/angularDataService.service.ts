@@ -583,8 +583,6 @@ import {SampleAdjustSetupReponseDTO} from "./dto/SampleAdjustSetupReponseDTO.mod
 import { NcVoidDataRequestDTO } from './dto/ncVoidDataRequestDTO.model';
 import { NcVoidDataResponseDTO } from './dto/ncVoidDataResponseDTO.model';
 import { NcTypeRecResponseDTO } from './dto/ncTypeRecResponseDTO.model';
-
-
 import { ChTypeListRequestDTO } from './dto/chTypeListRequestDTO.model';
 import { ChTypeListResponseDTO } from './dto/chTypeListResponseDTO.model';
 import { ChTypeRequestDTO } from './dto/chTypeRequestDTO.model';
@@ -905,7 +903,6 @@ import { CaProcessResponseDTO } from './dto/caProcessResponseDTO.model';
 import { caPwAdminResponseDTO } from './dto/caPwAdminResponseDTO.model';
 import { CaTypesResponseDTO } from './dto/caTypesResponseDTO.model';
 import { pwAdminRequestDTO } from './dto/pwAdminRequestDTO.model';
-
 import { ApqApprovalCommentsAttachRequestDTO } from './dto/apqApprovalCommentsAttachRequestDTO.model';
 import { ApqApprovalCommentsAttachResponseDTO } from './dto/apqApprovalCommentsAttachResponseDTO.model';
 import { ApqApprovalsCreateOrUpdateRequestDTO } from './dto/apqApprovalsCreateOrUpdateRequestDTO.model';
@@ -1397,8 +1394,6 @@ import { AssetRepairRequestDTO } from './dto/assetRepairRequestDTO.model';
 import { AssetRepairResponseListDTO } from './dto/assetRepairResponseListDTO.model';
 import { GtTypeRespDTO } from './dto/gtTypeRespDTO.model';
 import { GtTypeGetRequestDTO } from './dto/gtTypeGetRequestDTO.model';
-
-
 import { WorkOrderQueryRequestDTO } from './dto/workOrderQueryRequestDTO.model';
 import { WorkOrderTravellerValidationResponseDTO } from './dto/workOrderTravellerValidationResponseDTO.model';
 import { GetSampleMethodToSampleSizeListRequestDTO } from './dto/getSampleMethodToSampleSizeListRequestDTO.model';
@@ -1645,6 +1640,59 @@ import { CriteriaUsageListResponseDTO } from './dto/criteriaUsageListResponseDTO
 import { CorrectiveActionCleanupRequestDTO } from './dto/correctiveActionCleanupRequestDTO.model';
 import { CaCustomDataSaveRequestDTO } from './dto/caCustomDataSaveRequestDTO.model';
 import { ModelNumberInfoResponseDTO } from './dto/modelNumberInfoResponseDTO.model';
+import { CmListResponseDTO } from './dto/cmListResponseDTO.model';
+import { CmTypeHistListResponseDTO } from './dto/cmTypeHistListResponseDTO.model';
+import { CmTypeRequestDTO } from './dto/cmTypeRequestDTO.model';
+import { CmTypeSaveOrUpdateRequestDTO } from './dto/cmTypeSaveOrUpdateRequestDTO.model';
+import { CmTypeSaveOrUpdateResponseDTO } from './dto/cmTypeSaveOrUpdateResponseDTO.model';
+import { CmPwAdminRequestDTO } from './dto/cmPwAdminRequestDTO.model';
+import { CmPwAdminResponseDTO } from './dto/cmPwAdminResponseDTO.model';
+import { CmTypeApprGroupRelListResponseDTO } from './dto/cmTypeApprGroupRelListResponseDTO.model';
+import { CmTypeApprGroupRelUpdateSaveRequestDTO } from './dto/cmTypeApprGroupRelUpdateSaveRequestDTO.model';
+import { CmTypeApprGroupRelUpdateSaveResponseDTO } from './dto/cmTypeApprGroupRelUpdateSaveResponseDTO.model';
+import { CmTypeTaskPlanTempRelListResponseDTO } from './dto/cmTypeTaskPlanTempRelListResponseDTO.model';
+import { CmTypeTaskPlanTempRelUpdateSaveRequestDTO } from './dto/cmTypeTaskPlanTempRelUpdateSaveRequestDTO.model';
+import { CmTypeTaskPlanTempRelUpdateSaveResponseDTO } from './dto/cmTypeTaskPlanTempRelUpdateSaveResponseDTO.model';
+import { CmTypeReportTypeRelListResponseDTO } from './dto/cmTypeReportTypeRelListResponseDTO.model';
+import { CmTypeReportTypeRelUpdateSaveRequestDTO } from './dto/cmTypeReportTypeRelUpdateSaveRequestDTO.model';
+import { CmTypeReportTypeRelUpdateSaveResponseDTO } from './dto/cmTypeReportTypeRelUpdateSaveResponseDTO.model';
+import { CmTypeCaTypeRelListResponseDTO } from './dto/cmTypeCaTypeRelListResponseDTO.model';
+import { CmTypeCaTypeRelUpdateSaveRequestDTO } from './dto/cmTypeCaTypeRelUpdateSaveRequestDTO.model';
+import { CmTypeCaTypeRelUpdateSaveResponseDTO } from './dto/cmTypeCaTypeRelUpdateSaveResponseDTO.model';
+import { CmDeleteRequestDTO } from './dto/cmDeleteRequestDTO.model';
+import { ChangeManagementRequestDTO } from './dto/changeManagementRequestDTO.model';
+import { ChangeManagementResponseDTO } from './dto/changeManagementResponseDTO.model';
+import { CmAuxiliaryDataResponseDTO } from './dto/cmAuxiliaryDataResponseDTO.model';
+import { GenericCustomDataGetRequestDTO } from './dto/genericCustomDataGetRequestDTO.model';
+import { GenericCustomDataGetResponseDTO } from './dto/genericCustomDataGetResponseDTO.model';
+import { CustomDataSaveRequestDTO } from './dto/customDataSaveRequestDTO.model';
+import { ReassignCmRequestDTO } from './dto/reassignCmRequestDTO.model';
+import { CmCreateOrUpdateResponseDTO } from './dto/cmCreateOrUpdateResponseDTO.model';
+import { CmEngChngReqRelListRequestDTO } from './dto/cmEngChngReqRelListRequestDTO.model';
+import { CmEngChngReqRelListResponseDTO } from './dto/cmEngChngReqRelListResponseDTO.model';
+import { CmEngChngReqRelSaveDeleteRequestDTO } from './dto/cmEngChngReqRelSaveDeleteRequestDTO.model';
+import { CmEngChngReqRelSaveDeleteResponseDTO } from './dto/cmEngChngReqRelSaveDeleteResponseDTO.model';
+import { CmTaskPlanListRequestDTO } from './dto/cmTaskPlanListRequestDTO.model';
+import { CmTaskPlanListResponseDTO } from './dto/cmTaskPlanListResponseDTO.model';
+import { CmCreateOrUpdateRequestDTO } from './dto/cmCreateOrUpdateRequestDTO.model';
+import { CmTaskPlanSaveRequestDTO } from './dto/cmTaskPlanSaveRequestDTO.model';
+import { CmProcessStatusRequestDTO } from './dto/cmProcessStatusRequestDTO.model';
+import { CmTypeToRptTypeRelListResponseDTO } from './dto/cmTypeToRptTypeRelListResponseDTO.model';
+import { CmApprovalCommentsAttachRequestDTO } from './dto/cmApprovalCommentsAttachRequestDTO.model';
+import { CmApprovalCommentsAttachResponseDTO } from './dto/cmApprovalCommentsAttachResponseDTO.model';
+import { CmApprovalsCreateOrUpdateRequestDTO } from './dto/cmApprovalsCreateOrUpdateRequestDTO.model';
+import { CmApprovalsCreateOrUpdateResponseDTO } from './dto/cmApprovalsCreateOrUpdateResponseDTO.model';
+import { CmApprovalsListRequestDTO } from './dto/cmApprovalsListRequestDTO.model';
+import { CmApprovalsListResponseDTO } from './dto/cmApprovalsListResponseDTO.model';
+import { CmApprovalsListSaveRequestDTO } from './dto/cmApprovalsListSaveRequestDTO.model';
+import { CmSubscriptionListRequestDTO } from './dto/cmSubscriptionListRequestDTO.model';
+import { CmSubscriptionListResponseDTO } from './dto/cmSubscriptionListResponseDTO.model';
+import { CmSubscriptionSaveUpdateRequestDTO } from './dto/cmSubscriptionSaveUpdateRequestDTO.model';
+import { CmSubscriptionSaveUpdateResponseDTO } from './dto/cmSubscriptionSaveUpdateResponseDTO.model';
+import { CmSubscriptionDeleteRequestDTO } from './dto/cmSubscriptionDeleteRequestDTO.model';
+import { CmReverseRequestDTO } from './dto/cmReverseRequestDTO.model';
+import { CmActionHistoryListRequestDTO } from './dto/cmActionHistoryListRequestDTO.model';
+import { CmActionHistoryListResponseDTO } from './dto/cmActionHistoryListResponseDTO.model';
 import { CaCustomDataGetRequestDTO } from './dto/caCustomDataGetRequestDTO.model';
 import { CaCustomDataGetResponseDTO } from './dto/caCustomDataGetResponseDTO.model';
 import { ApprGroupsListResponseDTO } from './dto/apprGroupsListResponseDTO.model';
@@ -1685,6 +1733,136 @@ import { SaveMultipleRiSpecCritRequestDTO } from './dto/saveMultipleRiSpecCritRe
 import { UploadRiCriteriaResponseDTO } from './dto/uploadRiCriteriaResponseDTO.model';
 import { RiCriteriaUsageListRequestDTO } from './dto/riCriteriaUsageListRequestDTO.model';
 import { RiCriteriaUsageListResponseDTO } from './dto/riCriteriaUsageListResponseDTO.model';
+import { DmApprovalsListResponseDTO } from './dto/dmApprovalsListResponseDTO.model';
+import {RiCustomDataGetRequestDTO} from "./dto/riCustomDataGetRequestDTO.model";
+import {RiCustomDataGetResponseDTO} from "./dto/riCustomDataGetResponseDTO.model";
+import { ChTypeSaveUpdateRequestDTO } from './dto/chTypeSaveUpdateRequestDTO.model';
+import { ChTypeSaveUpdateResponseDTO } from './dto/chTypeSaveUpdateResponseDTO.model';
+import { ChTypeToCaTypeListRequestDTO } from './dto/chTypeToCaTypeListRequestDTO.model';
+import { ChTypeToCaTypeListResponseDTO } from './dto/chTypeToCaTypeListResponseDTO.model';
+import { ChTypeToCaTypeSaveUpdateRequestDTO } from './dto/chTypeToCaTypeSaveUpdateRequestDTO.model';
+import { ChTypeToCaTypeSaveUpdateResponseDTO } from './dto/chTypeToCaTypeSaveUpdateResponseDTO.model';
+import { ChReverseRequestDTO } from './dto/chReverseRequestDTO.model';
+import { ChSubscriptionListRequestDTO } from './dto/chSubscriptionListRequestDTO.model';
+import { ChSubscriptionListResponseDTO } from './dto/chSubscriptionListResponseDTO.model';
+import { ChSubscriptionUpdateRequestDTO } from './dto/chSubscriptionUpdateRequestDTO.model';
+import { ChSubscriptionSaveRequestDTO } from './dto/chSubscriptionSaveRequestDTO.model';
+import { ChSubscriptionDeleteRequestDTO } from './dto/chSubscriptionDeleteRequestDTO.model';
+import { ComplaintCleanupRequestDTO } from './dto/complaintCleanupRequestDTO.model';
+import { ChTypeReportListsResponseDTO } from './dto/chTypeReportListsResponseDTO.model';
+import { ComplaintHandlingDTO } from './dto/complaintHandlingDTO.model';
+import { ReassignChRequestDTO } from './dto/reassignChRequestDTO.model';
+import { ReassignChResponseDTO } from './dto/reassignChResponseDTO.model';
+import { ChProductComplaintListDTO } from './dto/chProductComplaintListDTO.model';
+import { ChSerialEvaluationListResponseDTO } from './dto/chSerialEvaluationListResponseDTO.model';
+import { ChEvaluationListDTO } from './dto/chEvaluationListDTO.model';
+import { ChSerialProductDTO } from './dto/chSerialProductDTO.model';
+import { ChSerialMasterListResponseDTO } from './dto/chSerialMasterListResponseDTO.model';
+import { ChListResponseDTO } from './dto/chListResponseDTO.model';
+import { ChCreateAndUpdateRequestDTO } from './dto/chCreateAndUpdateRequestDTO.model';
+import { CustomerRequestDTO } from './dto/customerRequestDTO.model';
+import { CustomerResponseDTO } from './dto/customerResponseDTO.model';
+import { ChCustomDataSaveRequestDTO } from './dto/chCustomDataSaveRequestDTO.model';
+import { ChSerialProductListResponseDTO } from './dto/chSerialProductListResponseDTO.model';
+import { ChLetterListRequestDTO } from './dto/chLetterListRequestDTO.model';
+import { ChLetterListResp } from './dto/chLetterListResp.model';
+import { ChProcessToNextStatusRequestDTO } from './dto/chProcessToNextStatusRequestDTO.model';
+import { ChSerialProductListDTO } from './dto/chSerialProductListDTO.model';
+import { ChBaseDTO } from './dto/chBaseDTO.model';
+import { ChProcessToNextStatusResponseDTO } from './dto/chProcessToNextStatusResponseDTO.model';
+import { ChCcaListDTO } from './dto/chCcaListDTO.model';
+import { ChTypeToCauseCodeDeleteDTO } from './dto/chTypeToCauseCodeDeleteDTO.model';
+import { ChTypeToCauseCodeListRequestDTO } from './dto/chTypeToCauseCodeListRequestDTO.model';
+import { ChTypeToCauseCodeListResponseDTO } from './dto/chTypeToCauseCodeListResponseDTO.model';
+import { ChTypeToCauseCodeSaveRequestDTO } from './dto/chTypeToCauseCodeSaveRequestDTO.model';
+import { ChTypeToSourceDeleteRequestDTO } from './dto/chTypeToSourceDeleteRequestDTO.model';
+import { ChTypeToSourceListRequestDTO } from './dto/chTypeToSourceListRequestDTO.model';
+import { ChTypeToSourceListResponseDTO } from './dto/chTypeToSourceListResponseDTO.model';
+import { ChTypeToSourceSaveUpdateRequestDTO } from './dto/chTypeToSourceSaveUpdateRequestDTO.model';
+import { ChTypeToComplaintDeleteRequestDTO } from './dto/chTypeToComplaintDeleteRequestDTO.model';
+import { ChTypeToComplaintListRequestDTO } from './dto/chTypeToComplaintListRequestDTO.model';
+import { ChTypeToComplaintListResponseDTO } from './dto/chTypeToComplaintListResponseDTO.model';
+import { ChTypeToComplaintSaveUpdateRequestDTO } from './dto/chTypeToComplaintSaveUpdateRequestDTO.model';
+import { ChTypeToProductGroupListRequestDTO } from './dto/chTypeToProductGroupListRequestDTO.model';
+import { ChTypeToProductGroupDeleteRequestDTO } from './dto/chTypeToProductGroupDeleteRequestDTO.model';
+import { ChTypeToProductGroupListResponseDTO } from './dto/chTypeToProductGroupListResponseDTO.model';
+import { ChTypeToProductGroupSaveUpdateRequestDTO } from './dto/chTypeToProductGroupSaveUpdateRequestDTO.model';
+import { ChTypeToProductSubgroupDeleteRequestDTO } from './dto/chTypeToProductSubgroupDeleteRequestDTO.model';
+import { ChTypeToProductSubgroupListResponseDTO } from './dto/chTypeToProductSubgroupListResponseDTO.model';
+import { ChTypeToProductSubgroupSaveUpdateRequestDTO } from './dto/chTypeToProductSubgroupSaveUpdateRequestDTO.model';
+import { ChTypeToProductSubgroupListRequestDTO } from './dto/chTypeToProductSubgroupListRequestDTO.model';
+import { ChTypeToProgramDeleteRequestDTO } from './dto/chTypeToProgramDeleteRequestDTO.model';
+import { ChTypeToProgramListRequestDTO } from './dto/chTypeToProgramListRequestDTO.model';
+import { ChTypeToProgramListResponseDTO } from './dto/chTypeToProgramListResponseDTO.model';
+import { ChTypeToProgramSaveUpdateRequestDTO } from './dto/chTypeToProgramSaveUpdateRequestDTO.model';
+import { ChTypeToApprovalGroupListRequestDTO } from './dto/chTypeToApprovalGroupListRequestDTO.model';
+import { ChTypeToApprovalGroupListResponseDTO } from './dto/chTypeToApprovalGroupListResponseDTO.model';
+import { ChTypeToApprovalGroupSaveUpdateRequestDTO } from './dto/chTypeToApprovalGroupSaveUpdateRequestDTO.model';
+import { ChTypeToApprovalGroupDeleteRequestDTO } from './dto/chTypeToApprovalGroupDeleteRequestDTO.model';
+import { ChTypeToProcessReportTypeDeleteRequestDTO } from './dto/chTypeToProcessReportTypeDeleteRequestDTO.model';
+import { ChTypeToProcessReportTypeListRequestDTO } from './dto/chTypeToProcessReportTypeListRequestDTO.model';
+import { ChTypeToProcessReportTypeListResponseDTO } from './dto/chTypeToProcessReportTypeListResponseDTO.model';
+import { ChTypeToProcessReportTypeSaveUpdateRequestDTO } from './dto/chTypeToProcessReportTypeSaveUpdateRequestDTO.model';
+import { ChTypeToProcessReportTypeSaveUpdateResponseDTO } from './dto/chTypeToProcessReportTypeSaveUpdateResponseDTO.model';
+import { ChClosureListDTO } from './dto/chClosureListDTO.model';
+import { Correct } from './domain/correct.model';
+import { CaLinkedDocumentUpdateRequestDTO } from './dto/caLinkedDocumentUpdateRequestDTO.model';
+import { CaLinkedDocumentDeleteRequestDTO } from './dto/caLinkedDocumentDeleteRequestDTO.model';
+import { CHApprovalCommentsRequestDTO } from './dto/cHApprovalCommentsRequestDTO.model';
+import { CHApprovalCommentsResponseDTO } from './dto/cHApprovalCommentsResponseDTO.model';
+import { ChApprovalsListRequestDTO } from './dto/chApprovalsListRequestDTO.model';
+import { ChApprovalsListResponseDTO } from './dto/chApprovalsListResponseDTO.model';
+import { ChSortApprovalRequestDTO } from './dto/chSortApprovalRequestDTO.model';
+import { ChActionHistoryResponseDTO } from './dto/chActionHistoryResponseDTO.model';
+import { DateRequestDTO } from './dto/dateRequestDTO.model';
+import { DateResponseDTO } from './dto/dateResponseDTO.model';
+import { DmDocumentResultDTO } from './dto/dmDocumentResultDTO.model';
+import { GetRiTransactListRequestDTO } from './dto/getRiTransactListRequestDTO.model';
+import { GetRiTransactListResponseDTO } from './dto/getRiTransactListResponseDTO.model';
+import { CaClsLetterRequestDTO } from './dto/caClsLetterRequestDTO.model';
+import { CaClsLetterResponseDTO } from './dto/caClsLetterResponseDTO.model';
+import { UserSettingsRequestDTO } from './dto/userSettingsRequestDTO.model';
+import { UserSettingsResponseDTO } from './dto/userSettingsResponseDTO.model';
+import { SFQuerySetupResponseDTO } from './dto/sFQuerySetupResponseDTO.model';
+import { SFQueryGetSavedResponseDTO } from './dto/sFQueryGetSavedResponseDTO.model';
+import { SFQuerySaveMachineRequestDTO } from './dto/sFQuerySaveMachineRequestDTO.model';
+import { SFQueryMachineResponseDTO } from './dto/sFQueryMachineResponseDTO.model';
+import { AllowedModulesRequestDTO } from './dto/allowedModulesRequestDTO.model';
+import { AllowedModulesResponseDTO } from './dto/allowedModulesResponseDTO.model';
+import { MenuItemAccessRequestDTO } from './dto/menuItemAccessRequestDTO.model';
+import { MenuGtAccessListResponseDTO } from './dto/menuGtAccessListResponseDTO.model';
+import { SecurityGroupListRequestDTO } from './dto/securityGroupListRequestDTO.model';
+import { SecurityGroupListResponseDTO } from './dto/securityGroupListResponseDTO.model';
+import { CopyMenuItemAccessRequestDTO } from './dto/copyMenuItemAccessRequestDTO.model';
+import { AcMenuItemListResponseDTO } from './dto/acMenuItemListResponseDTO.model';
+import { SaveModuleAccessRequestDTO } from './dto/saveModuleAccessRequestDTO.model';
+import { MenuItemAccessSaveResponceDTO } from './dto/menuItemAccessSaveResponceDTO.model';
+import { SaveUpdateManufacturingPlanRequestDTO } from './dto/saveUpdateManufacturingPlanRequestDTO.model';
+import { SaveUpdateManufacturingPlanResponseDTO } from './dto/saveUpdateManufacturingPlanResponseDTO.model';
+import { CancelManufacturingaPlanRequestDTO } from './dto/cancelManufacturingaPlanRequestDTO.model';
+import { CancelManufacturingaPlanResponseDTO } from './dto/cancelManufacturingaPlanResponseDTO.model';
+import { ApplyPriorManufacturingPlanRequestDTO } from './dto/applyPriorManufacturingPlanRequestDTO.model';
+import { ApplyPriorManufacturingPlanResponseDTO } from './dto/applyPriorManufacturingPlanResponseDTO.model';
+import { GetManufacturingPlanReportRequestDTO } from './dto/getManufacturingPlanReportRequestDTO.model';
+import { GetRouteCodeByPlanRequestDTO } from './dto/getRouteCodeByPlanRequestDTO.model';
+import { RoutingStepRelationResponseDTO } from './dto/routingStepRelationResponseDTO.model';
+import { RoutingDataRequestDTO } from './dto/routingDataRequestDTO.model';
+import { RoutingDataResponseDTO } from './dto/routingDataResponseDTO.model';
+import { ManufacturingPlanQueryListResponseDTO } from './dto/manufacturingPlanQueryListResponseDTO.model';
+import { GetSummeryChagesForPlanRequestDTO } from './dto/getSummeryChagesForPlanRequestDTO.model';
+import { GetSummeryChagesForPlanResponseDTO } from './dto/getSummeryChagesForPlanResponseDTO.model';
+import { ManufacturingPlanAuditTrailRequestDTO } from './dto/manufacturingPlanAuditTrailRequestDTO.model';
+import { ManufacturingPlanAuditTrailResponseDTO } from './dto/manufacturingPlanAuditTrailResponseDTO.model';
+import { CreateUpdatePlanApprovalRequestDTO } from './dto/createUpdatePlanApprovalRequestDTO.model';
+import { UpdateReadyForApprovalStatusRequestDTO } from './dto/updateReadyForApprovalStatusRequestDTO.model';
+import { UpdateReadyForApprovalStatusResponseDTO } from './dto/updateReadyForApprovalStatusResponseDTO.model';
+import { CancelPlanApprovalRequestDTO } from './dto/cancelPlanApprovalRequestDTO.model';
+import { GPlanApprListRequestDTO } from './dto/gPlanApprListRequestDTO.model';
+import { GPlanApprListResponseDTO } from './dto/gPlanApprListResponseDTO.model';
+import { RoutingUpdateRequestDTO } from './dto/routingUpdateRequestDTO.model';
+import { RoutingUpdateResponseDTO } from './dto/routingUpdateResponseDTO.model';
+import { RoutingListRequestDTO } from './dto/routingListRequestDTO.model';
+import { RoutingAuditListResponseDTO } from './dto/routingAuditListResponseDTO.model';
 import { SupplierMonthlyResultRequestDTO } from './dto/supplierMonthlyResultRequestDTO.model';
 import { SupplierMonthlyResultResponseDTO } from './dto/supplierMonthlyResultResponseDTO.model';
 
@@ -1700,6 +1878,10 @@ export class AngularDataService {
     gridLayoutConfigCache: any = {};
     xhr: number;
     startMs: number;
+    chData: ComplaintHandlingDTO = {};
+    mruMapLoaded: boolean = false;
+    mruMap: Map<string, string[]>;
+
     customElementIdCache: any;
     constructor(private http: HttpClient, dataService: DataService) {
         this.dataService = dataService;
@@ -4066,6 +4248,10 @@ export class AngularDataService {
         return this.doPut<CorrectListResponseDTO>('caGeneral/getCaListForEsca', params);
     }
 
+    getCaClsLetter(params: CaClsLetterRequestDTO) {
+        return this.doPut<CaClsLetterResponseDTO>('ca/getClsLetter', params);
+    }
+
     saveCaEscalationData(params: SaveCaEscalationDataRequestDTO) {
         return this.doPut<CorrectListResponseDTO>('caGeneral/saveCaEscalationData', params);
     }
@@ -6392,7 +6578,7 @@ getExportLicenseAuditTrailData(params: ExportLicenseGetRequestDTO) {
         return this.doPut<TCMInventoryPartResponseDTO>('tcm/getAdditionalPartData', params);
     }
 
-    validatePoData(params: TCMInventoryPoValidationDTO) {
+    validatePoData(params: TCMInventoryPoValidationDTO) {   
         return this.doPut<TCMInventoryValidatePoResponseDTO>('tcm/validatePoData', params);
     }
 
@@ -6404,8 +6590,64 @@ getExportLicenseAuditTrailData(params: ExportLicenseGetRequestDTO) {
         return this.doPut<DataSegmentExportListResponseDTO>('sf/getDataSegmentExportListing', params);
     }
 
+    getChTypeHistory(params: ChTypeListRequestDTO) {
+        return this.doPut<ChTypeListResponseDTO>('ch/getChTypeHistory', params);
+    }
+
+    saveUpdateChType(params: ChTypeSaveUpdateRequestDTO) {
+        return this.doPut<ChTypeSaveUpdateResponseDTO>('ch/saveUpdateChType', params);
+    }
+
+    deleteChType(params: ChTypeSaveUpdateRequestDTO) {
+        return this.doPut<BaseDTO>('ch/deleteChType', params);
+    }
+
     saveUpdateAssetRepair(params: AssetRepairRequestDTO) {
         return this.doPut<AssetRepairResponseListDTO>("gt/saveOrUpdateToolRepair", params);
+    }
+
+    getCmTypesToCreate(params: BaseRequestDTO) {
+        return this.doPut<CmTypeListResponseDTO>('cm/getCmTypesToCreate', params);
+    }
+
+    deleteCm(params: CmDeleteRequestDTO) {
+        return this.doPut<BaseDTO>('cm/delete', params);
+    }
+
+    getCmData(params: ChangeManagementRequestDTO) {
+        return this.doPut<ChangeManagementResponseDTO>('cm/getCmData', params);
+    }
+
+    getCmAuxiliaryData(params: BaseRequestDTO) {
+        return this.doPut<CmAuxiliaryDataResponseDTO>('cm/getCmAuxiliaryData', params);
+    }
+
+    getSavedCustomElementData(params: GenericCustomDataGetRequestDTO) {
+        return this.doPut<GenericCustomDataGetResponseDTO>('generic/dataCapture/getSavedData', params);
+    }
+
+    saveCustomElementDataForCm(params: CustomDataSaveRequestDTO) {
+        return this.doPut<CustomElementSaveResponseDTO>('cm/dataCapture/saveData', params);
+    }
+
+    reassignCmRecord(params: ReassignCmRequestDTO) {
+        return this.doPut<CmCreateOrUpdateResponseDTO>('cm/reassignCmRecord', params);
+    }
+
+    queryCmList(params: QueryRequestDTO) {
+        return this.doPut<CmListResponseDTO>('cm/queryCmList', params);
+    }
+
+    saveOrUpdateCmRecord(params: CmCreateOrUpdateRequestDTO) {
+        return this.doPut<CmCreateOrUpdateResponseDTO>("cm/createOrUpdate", params);
+    }
+
+    processToNextCMStatus(params: CmProcessStatusRequestDTO) {
+        return this.doPut<CmCreateOrUpdateResponseDTO>("cm/processToNextStatus", params);
+    }
+    
+    getCmTypeToRptTypeRelList(params: BaseReportDTO) {
+        return this.doPut<CmTypeToRptTypeRelListResponseDTO>('cm/getCmTypeToRptTypeRelList', params);
     }
 
     getGtType(params: GtTypeGetRequestDTO) {
@@ -6447,7 +6689,7 @@ getExportLicenseAuditTrailData(params: ExportLicenseGetRequestDTO) {
         return this.doPut<AssetInventoryResponseDTO>("gt/saveOrUpdateInventory", params);
     }
 
-   saveOrUpdateLoginId(params: SaveLoginIdRequestDTO) {
+    saveOrUpdateLoginId(params: SaveLoginIdRequestDTO) {
         return this.doPut<SaveLoginIdResponseDTO>('saveorupdateloginid', params);
     }
 
@@ -6721,11 +6963,11 @@ getExportLicenseAuditTrailData(params: ExportLicenseGetRequestDTO) {
     }
 
     saveOrUpdateDmChildDocument(params: DmChildDocsRequestDTO) {
-        return this.doPut<DmChildListResponseDTO>("dm/saveOrUpdateDmChildDocument", params);
+        return this.doPut<DmChildListResponseDTO>("dm/saveOrUpdateDmChildDocument", params).pipe(map(response => response.body));
     }
 
     deleteDmChildDocument(params: DmChildDocs) {
-        return this.doPut<ResultDTO>("dm/deleteDmChildDocument", params);
+        return this.doPut<ResultDTO>("dm/deleteDmChildDocument", params).pipe(map(response => response.body));
     }
 
     getDmChildDocumentList(params: DmChildDocs) {
@@ -6753,7 +6995,7 @@ getExportLicenseAuditTrailData(params: ExportLicenseGetRequestDTO) {
     }
 
     getDmApprovals(params: DmApprovalsListRequestDTO) {
-        return this.doPut<BaseDTO>('dm/ApprovalsList', params);
+        return this.doPut<DmApprovalsListResponseDTO>('dm/ApprovalsList', params);
     }
 
     addDmDocument(params: DmDocumentSaveRequestDTO) {
@@ -6816,9 +7058,9 @@ getExportLicenseAuditTrailData(params: ExportLicenseGetRequestDTO) {
         return this.doPut<DocumentFamilyViewResponseDTO>('dm/getDocumentFamilyViewAll', params);
     }
 
-    validateLoginId(params: NcBaseDTO, hideLoadPanel: boolean) {
+    validateLoginId(params: NcBaseDTO, hideLoadPanel: boolean = false) {
         if (hideLoadPanel) {
-            return this.doPut('nc/validateLoginId', params, hideLoadPanel);
+            return this.doPut<ValidationAssignToDataResponseDTO>('nc/validateLoginId', params, hideLoadPanel);
         } else {
             return this.doPut<ValidationAssignToDataResponseDTO>('nc/validateLoginId', params);
         }
@@ -6832,8 +7074,8 @@ getExportLicenseAuditTrailData(params: ExportLicenseGetRequestDTO) {
         return this.doPut<DmDocumentListResultDTO>('dm/queryDmDocList', params);
     }
 
-    saveGTaskPlans(params: GTaskPlanUpdateDTO) {
-        return this.doPut<GTaskPlanListDTO>('g/saveGTaskPlans', params);
+    saveGTaskPlans(params: GTaskPlanUpdateDTO, hideLoadPanel: boolean = false) {
+        return this.doPut<GTaskPlanListDTO>('g/saveGTaskPlans', params, hideLoadPanel);
     }
 
     completeOrReopenTasks(params: GTaskPlanUpdateDTO) {
@@ -6859,9 +7101,6 @@ getExportLicenseAuditTrailData(params: ExportLicenseGetRequestDTO) {
     saveGtRrValues(params: GtRRValuesDTO) {
         return this.doPut<GtRRValuesDTO>('gt/saveGtRRValues', params);
     }
-
-
-
 
     addOperationCodeToPlan(params : AddOperationCodeToPlanRequestDTO) {
         return this.doPut<AddOperationCodeToPlanResponseDTO>('gd/addOperationCodeToPlan', params);
@@ -6983,11 +7222,132 @@ getExportLicenseAuditTrailData(params: ExportLicenseGetRequestDTO) {
         return this.doPut<CustomElementSaveResponseDTO>('ca/dataCapture/saveData', params);
     }
 
-   getModelNumberInfo(params: FindFormModelNumberRequestDTO) {
+    getModelNumberInfo(params: FindFormModelNumberRequestDTO) {
         return this.doPut<ModelNumberInfoResponseDTO>('find/getModelNumberInfo', params);
     }
+    
+    getCmTypeList(params: BaseRequestDTO) {
+        return this.doPut<CmTypeListResponseDTO>('cm/getCmTypeList', params);
+    }
+    
+    getCmTypeHistList(params: CmTypeRequestDTO) {
+        return this.doPut<CmTypeHistListResponseDTO>('cm/getCmTypeHistList', params);
+    }
+    
+    saveOrUpdateCmType(params: CmTypeSaveOrUpdateRequestDTO) {
+        return this.doPut<CmTypeSaveOrUpdateResponseDTO>('cm/saveOrUpdateCmType', params);
+    }
+    
+    deleteCmType(params: CmTypeRequestDTO) {
+        return this.doPut<BaseDTO>('cm/deleteCmType', params);
+    }
+    
+    saveOrUpdateChangeManagementModule(params: CmPwAdminRequestDTO) {
+        return this.doPut<CmPwAdminResponseDTO>('saveOrUpdateChangeManagementModule', params);
+    }
+    
+    getCmTypeApprGroupRelList(params: CmTypeRequestDTO) {
+        return this.doPut<CmTypeApprGroupRelListResponseDTO>('cm/getCmTypeApprGroupRelList', params);
+    }
+    
+    updateSaveCmApprGroupRelRecord(params: CmTypeApprGroupRelUpdateSaveRequestDTO) {
+        return this.doPut<CmTypeApprGroupRelUpdateSaveResponseDTO>('cm/updateSaveCmApprGroupRelRecord', params);
+    }
+    
+    deleteCmTypeApprGroupRelRecord(params: CmTypeApprGroupRelUpdateSaveRequestDTO) {
+        return this.doPut<BaseDTO>('cm/deleteCmTypeApprGroupRelRecord', params);
+    }
+    
+    getCmTypeTaskPlanTempRelList(params: CmTypeRequestDTO) {
+        return this.doPut<CmTypeTaskPlanTempRelListResponseDTO>('cm/getCmTypeTaskPlanTempRelList', params);
+    }
+    
+    updateSaveCmTypeTaskPlanTempRelRecord(params: CmTypeTaskPlanTempRelUpdateSaveRequestDTO) {
+        return this.doPut<CmTypeTaskPlanTempRelUpdateSaveResponseDTO>('cm/updateSaveCmTypeTaskPlanTempRelRecord', params);
+    }
+    
+    deleteCmTypeTaskPlanTempRelRecord(params: CmTypeTaskPlanTempRelUpdateSaveRequestDTO) {
+        return this.doPut<BaseDTO>('cm/deleteCmTypeTaskPlanTempRelRecord', params);
+    }
+    
+    getCmTypeReportTypeRelList(params: CmTypeRequestDTO) {
+        return this.doPut<CmTypeReportTypeRelListResponseDTO>('cm/getCmTypeReportTypeRelList', params);
+    }
+    
+    updateSaveCmReportTypeRelRecord(params: CmTypeReportTypeRelUpdateSaveRequestDTO) {
+        return this.doPut<CmTypeReportTypeRelUpdateSaveResponseDTO>('cm/updateSaveCmReportTypeRelRecord', params);
+    }
+    
+    deleteCmTypeReportTypeRelRecord(params: CmTypeReportTypeRelUpdateSaveRequestDTO) {
+        return this.doPut<BaseDTO>('cm/deleteCmTypeReportTypeRelRecord', params);
+    }
+    
+    getCmTypeToCaTypeList(params: CmTypeRequestDTO) {
+        return this.doPut<CmTypeCaTypeRelListResponseDTO>('cm/getCmTypeToCaTypeList', params);
+    }
+    
+    saveUpdateCmTypeToCaType(params: CmTypeCaTypeRelUpdateSaveRequestDTO) {
+        return this.doPut<CmTypeCaTypeRelUpdateSaveResponseDTO>('cm/saveUpdateCmTypeToCaType', params);
+    }
+    
+    deleteCmTypeToCaType(params: CmTypeCaTypeRelUpdateSaveRequestDTO) {
+        return this.doPut<BaseDTO>('cm/deleteCmTypeToCaType', params);
+    }
 
-  updateApprovalGroup(params: ApprGroupsRequestDTO) {
+    getCmTaskPlanList(params: CmTaskPlanListRequestDTO) {
+        return this.doPut<CmTaskPlanListResponseDTO>("cm/getCmTaskPlanList", params);
+    }
+
+    getCmProcessingGridList(params: CmEngChngReqRelListRequestDTO) {
+        return this.doPut<CmEngChngReqRelListResponseDTO>("cm/getCmEngChngReqRelList", params);
+    }
+
+    saveDeleteCmEngChngReqRel(params: CmEngChngReqRelSaveDeleteRequestDTO) {
+        return this.doPut<CmEngChngReqRelSaveDeleteResponseDTO>("cm/saveDeleteCmEngChngReqRel", params);
+    }
+
+    saveCmTaskPlans(params: CmTaskPlanSaveRequestDTO) {
+        return this.doPut<CmTaskPlanListResponseDTO>("cm/saveCmTaskPlans", params);
+    }
+
+    getCmApprovalsList(params: CmApprovalsListRequestDTO) {
+        return this.doPut<CmApprovalsListResponseDTO>("cm/getCmApprovalsList", params);
+    }
+
+    createOrUpdateCmApproval(params: CmApprovalsCreateOrUpdateRequestDTO) {
+        return this.doPut<CmApprovalsCreateOrUpdateResponseDTO>("cm/createOrUpdateCmApproval", params);
+    }
+
+    saveCmApprovalList(params: CmApprovalsListSaveRequestDTO) {
+        return this.doPut<CmApprovalsListResponseDTO>("cm/saveCmApprovalList", params);
+    }
+
+    updateCmApprovalCommentsAndAttach(params: CmApprovalCommentsAttachRequestDTO) {
+        return this.doPut<CmApprovalCommentsAttachResponseDTO>("cm/updateCmApprovalCommentsAndAttach", params);
+    }
+
+    getCmSubscriptionList(params: CmSubscriptionListRequestDTO) {
+        return this.doPut<CmSubscriptionListResponseDTO>("subscription/getCmSubscriptionList", params);
+    }
+
+    updateSaveCmSubscriptionRelation(params: CmSubscriptionSaveUpdateRequestDTO) {
+        return this.doPut<CmSubscriptionSaveUpdateResponseDTO>("subscription/updateSaveCmSubscriptionRelation", params);
+    }
+
+    deleteCmSubscriptionRelation(params: CmSubscriptionDeleteRequestDTO) {
+        return this.doPut<BaseDTO>("subscription/deleteCmSubscriptionRelation", params);
+    }
+
+    reverseCmRecord(params: CmReverseRequestDTO) {
+        return this.doPut<CmCreateOrUpdateResponseDTO>("cm/reverseCmRecord", params);
+    }
+
+    getCmActionHistoryList(params: CmActionHistoryListRequestDTO) {
+        return this.doPut<CmActionHistoryListResponseDTO>('cm/getCmActionHistoryList', params);
+    }
+
+
+    updateApprovalGroup(params: ApprGroupsRequestDTO) {
         return this.doPut<ResultDTO>("ac/updateApprovalGroup", params);
     }
 
@@ -7090,6 +7450,9 @@ getExportLicenseAuditTrailData(params: ExportLicenseGetRequestDTO) {
     saveRiCriteriaRecord(params: SaveDeleteRiSpecCritRequestDTO) {
         return this.doPut<SaveDeleteRiSpecCritRequestDTO>('ri/saveDeleteRiSpecificCriteria', params);
     }
+    getSavedCustomElementDataForRi(params : RiCustomDataGetRequestDTO ) {
+        return this.doPut<RiCustomDataGetResponseDTO>('ri/dataCapture/getSavedData', params);
+    }
 
     getRiCriteriaReqToolList(params: RiCriteriaReqToolListRequestDTO) {
         return this.doPut<RiCriteriaReqToolListResponseDTO>("ri/getRiCriteriaReqToolList", params);
@@ -7115,6 +7478,520 @@ getExportLicenseAuditTrailData(params: ExportLicenseGetRequestDTO) {
         return this.doPut<RiCriteriaUsageListResponseDTO>('ri/getRiSpecUsage', params);
     }
 
+    getNextDateInRange(params: DateRequestDTO) {
+        return this.doPut<DateResponseDTO>('getNextDateInRange', params);
+    }
+
+    getDmDocument(params: DmDocumentRequestDTO) {
+        return this.doPut<DmDocumentResultDTO>('sm/getDmDocument', params);
+    }
+
+    getNcTypeListForChildrenAndParentBU(params: NcTypeRequestDTO) {
+        return this.doPut<NcTypeListResponseDTO>('nc/getNcTypeListForChildrenAndParentBU', params);
+    }
+
+    getChTypeToCaTypeList(params: ChTypeToCaTypeListRequestDTO) {
+        return this.doPut<ChTypeToCaTypeListResponseDTO>('ch/getChTypeToCaTypeList', params);
+    }
+    
+    saveUpdateChTypeToCaType(params: ChTypeToCaTypeSaveUpdateRequestDTO) {
+        return this.doPut<ChTypeToCaTypeSaveUpdateResponseDTO>('ch/saveUpdateChTypeToCaType', params);
+    }
+
+    deleteChTypeToCaType(params: ChTypeToCaTypeSaveUpdateRequestDTO) {
+        return this.doPut<BaseDTO>('ch/deleteChTypeToCaType', params);
+    }
+
+
+    getChTypeToCauseCodeList(params: ChTypeToCauseCodeListRequestDTO) {
+        return this.doPut<ChTypeToCauseCodeListResponseDTO>('ch/getChTypeToCauseCodeList', params);
+    }
+
+    saveUpdateChTypeToCauseCode(params: ChTypeToCauseCodeSaveRequestDTO) {
+        return this.doPut<ChTypeToCauseCodeListResponseDTO>('ch/saveUpdateChTypeToCauseCode', params);
+    }
+
+    deleteChTypeToCauseCode(params: ChTypeToCauseCodeDeleteDTO) {
+        return this.doPut<BaseDTO>('ch/deleteChTypeToCauseCode', params);
+    }
+
+    getChTypeToSourceList(params: ChTypeToSourceListRequestDTO) {
+        return this.doPut<ChTypeToSourceListResponseDTO>('ch/getChTypeToSourceList', params);
+    }
+
+    saveUpdateChTypeToSource(params: ChTypeToSourceSaveUpdateRequestDTO) {
+        return this.doPut<ChTypeToSourceListResponseDTO>('ch/saveUpdateChTypeToSource', params);
+    }
+
+    deleteChTypeToSource(params: ChTypeToSourceDeleteRequestDTO) {
+        return this.doPut<BaseDTO>('ch/deleteChTypeToSource', params);
+    }
+
+    getChTypeToComplaintCodeList(params: ChTypeToComplaintListRequestDTO) {
+        return this.doPut<ChTypeToComplaintListResponseDTO>('ch/getChTypeToComplaintList', params);
+    }
+
+    saveUpdateChTypeToComplaintCode(params: ChTypeToComplaintSaveUpdateRequestDTO) {
+        return this.doPut<ChTypeToComplaintListResponseDTO>('ch/saveUpdateChTypeToComplaint', params);
+    }
+
+    deleteChTypeToComplaintCode(params: ChTypeToComplaintDeleteRequestDTO) {
+        return this.doPut<BaseDTO>('ch/deleteChTypeToComplaint', params);
+    }
+
+    getChTypeToProductGroupList(params: ChTypeToProductGroupListRequestDTO) {
+        return this.doPut<ChTypeToProductGroupListResponseDTO>('ch/getChTypeToProductGroupList', params);
+    }
+
+    saveUpdateChTypeToProductGroup(params: ChTypeToProductGroupSaveUpdateRequestDTO) {
+        return this.doPut<ChTypeToProductGroupListResponseDTO>('ch/saveUpdateChTypeToProductGroup', params);
+    }
+
+    deleteChTypeToProductGroup(params: ChTypeToProductGroupDeleteRequestDTO) {
+        return this.doPut<BaseDTO>('ch/deleteChTypeToProductGroup', params);
+    }
+
+    getChTypeToProductSubGroupList(params: ChTypeToProductSubgroupListRequestDTO) {
+        return this.doPut<ChTypeToProductSubgroupListResponseDTO>('ch/getChTypeToProductSubgroupList', params);
+    }
+
+    saveUpdateChTypeToProductSubGroup(params: ChTypeToProductSubgroupSaveUpdateRequestDTO) {
+        return this.doPut<ChTypeToProductSubgroupListResponseDTO>('ch/saveUpdateChTypeToProductSubgroup', params);
+    }
+
+    deleteChTypeToProductSubGroup(params: ChTypeToProductSubgroupDeleteRequestDTO) {
+        return this.doPut<BaseDTO>('ch/deleteChTypeToProductSubgroup', params);
+    }
+
+    getChTypeToProgramList(params: ChTypeToProgramListRequestDTO) {
+        return this.doPut<ChTypeToProgramListResponseDTO>('ch/getChTypeToProgramList', params);
+    }
+
+    saveUpdateChTypeToProgram(params: ChTypeToProgramSaveUpdateRequestDTO) {
+        return this.doPut<ChTypeToProgramListResponseDTO>('ch/saveUpdateChTypeToProgram', params);
+    }
+
+    deleteChTypeToProgram(params: ChTypeToProgramDeleteRequestDTO) {
+        return this.doPut<BaseDTO>('ch/deleteChTypeToProgram', params);
+    }
+
+    getChTypeToApprovalGroupList(params: ChTypeToApprovalGroupListRequestDTO) {
+        return this.doPut<ChTypeToApprovalGroupListResponseDTO>('ch/getChTypeToApprovalGroupList', params);
+    }
+
+    saveUpdateChTypeToApprovalGroup(params: ChTypeToApprovalGroupSaveUpdateRequestDTO) {
+        return this.doPut<ChTypeToApprovalGroupListResponseDTO>('ch/saveUpdateChTypeToApprovalGroup', params);
+    }
+
+    deleteChTypeToApprovalGroup(params: ChTypeToApprovalGroupDeleteRequestDTO) {
+        return this.doPut<BaseDTO>('ch/deleteChTypeToApprovalGroup', params);
+    }
+
+    getChTypeToProcessReportTypeList(params: ChTypeToProcessReportTypeListRequestDTO) {
+        return this.doPut<ChTypeToProcessReportTypeListResponseDTO>('ch/getChTypeToProcessReportTypeList', params);
+    }
+
+    saveUpdateChTypeToProcessReportType(params: ChTypeToProcessReportTypeSaveUpdateRequestDTO) {
+        return this.doPut<ChTypeToProcessReportTypeSaveUpdateResponseDTO>('ch/saveUpdateChTypeToProcessReportType', params);
+    }
+
+    deleteChTypeToProcessReportType(params: ChTypeToProcessReportTypeDeleteRequestDTO) {
+        return this.doPut<BaseDTO>('ch/deleteChTypeToProcessReportType', params);
+    }
+
+    reverseCh(params: ChReverseRequestDTO) {
+        return this.doPut<BaseDTO>('ch/reverse', params);
+    }
+
+    getChSubscriptionList(params: ChSubscriptionListRequestDTO) {
+        return this.doPut<ChSubscriptionListResponseDTO>('subscription/getChSubscriptionList', params);
+    }
+
+    updateChSubscriptionRelation(params: ChSubscriptionUpdateRequestDTO) {
+        return this.doPut<BaseDTO>('subscription/updateChSubscriptionRelation', params);
+    }
+
+    saveChSubscriptionRelation(params: ChSubscriptionSaveRequestDTO) {
+        return this.doPut<BaseDTO>('subscription/saveChSubscriptionRelation', params);
+    }
+
+    deleteChSubscriptionRelation(params: ChSubscriptionDeleteRequestDTO) {
+        return this.doPut<BaseDTO>('subscription/deleteChSubscriptionRelation', params);
+    }
+
+   unlockCh(params: ChRecordGetRequestDTO, cleanup: boolean) {
+        if (cleanup) {
+            return this.doSyncPut<RecordLockingResponseDTO>('ch/Unlock', params);
+        } else {
+            return this.doPut<RecordLockingResponseDTO>('ch/Unlock', params);
+        }
+    }
+
+    complaintHandlingLock(params: ChRecordGetRequestDTO) {
+        return this.doPut<RecordLockingResponseDTO>('ch/Lock', params, true);
+    }
+
+    saveAndCleanupCh(params: ComplaintCleanupRequestDTO, cleanup: boolean) {
+        if (cleanup) {
+            return this.doSyncPut<BaseDTO>('ch/cleanup', params);
+        }
+    }
+
+    getChTypeReportLists(params: BusinessUnitOnlyRequestDTO) {
+        return this.doPut<ChTypeReportListsResponseDTO>('ch/getTypeReportLists', params);
+    }
+
+    getChRecord(params: ChRecordGetRequestDTO) {
+        return this.doPut<ComplaintHandlingDTO>('ch/get', params);
+    }
+
+    reassignCh(params: ReassignChRequestDTO) {
+        return this.doPut<ReassignChResponseDTO>('ch/reassigComplaint', params);
+    }
+
+    saveChProductComplaint(params: ChProductComplaintListDTO) {
+        return this.doPut<ChProductComplaintListDTO>('ch/saveProductComplaint', params);
+    }
+
+    updateChSerialEvaluation(params: ChSerialEvaluationListResponseDTO) {
+        return this.doPut<BaseDTO>('ch/updateChSerialEvaluation', params);
+    }
+
+    saveChEvaluation(params: ChEvaluationListDTO) {
+        return this.doPut<ChEvaluationListDTO>('ch/saveEvaluation', params);
+    }
+
+    getAllocatedBasedOnLetterForEvaluation(params: ChSerialProductDTO) {
+        return this.doPut<ChSerialEvaluationListResponseDTO>('ch/getChSerialMasterFromChSerialEvaluation', params);
+    }
+
+    queryChList(params: QueryRequestDTO) {
+        return this.doPut<ChListResponseDTO>('ch/queryChList', params);
+    }
+
+    saveChIdentification(params: ChCreateAndUpdateRequestDTO) {
+        return this.doPut<ChCreateAndUpdateRequestDTO>('ch/createOrUpdate', params);
+    }
+
+    getCustomerData(params: CustomerRequestDTO) {
+        return this.doPut<CustomerResponseDTO>('customer/getCustomer', params);
+    }
+
+    saveCustomElementDataForCh(params: ChCustomDataSaveRequestDTO) {
+        return this.doPut<CustomElementSaveResponseDTO>('ch/dataCapture/saveData', params);
+    }
+
+    getChSerialProduct(params: ChSerialProductDTO) {
+        return this.doPut<ChSerialProductListResponseDTO>('ch/getSerialProduct', params);
+    }
+
+    getCustomerTypeList(params: BaseRequestDTO) {
+        return this.doPut<CustomerTypeListResponseDTO>('find/getActiveDeactiveCustomerType', params);
+    }
+
+    getChLetterList(params: ChLetterListRequestDTO) {
+        return this.doPut<ChLetterListResp>('ch/letterList', params);
+    }
+
+    getNextStatusAssignToCh(params: ChProcessToNextStatusRequestDTO) {
+        return this.doPut<ApprovalGroupResponseDTO>('ch/getNextStatusAssignTo', params);
+    }
+
+    getAllocatedBasedOnLetterForProduct(params: ChSerialProductDTO) {
+        return this.doPut<ChSerialMasterListResponseDTO>('ch/getChSerialMasterFromChSerialProduct', params);
+    }
+
+    saveChSerialProductPerLetterPerTracebility(params: ChSerialProductListDTO) {
+        return this.doPut<BaseDTO>('ch/saveChSerialProduct', params);
+    }
+
+    deleteChSerialProduct(params: ChSerialProductListDTO) {
+        return this.doPut<BaseDTO>('ch/deleteChSerialProduct', params);
+    }
+
+    validateSerialAllotmentForCh(params: ChBaseDTO) {
+        return this.doPut<ValidateSerialAllotmentResponseDTO>('ch/validateSerialAllotment', params);
+    }
+
+    processToNextChStatus(params: ChProcessToNextStatusRequestDTO) {
+        return this.doPut<ChProcessToNextStatusResponseDTO>('ch/processToNextState', params);
+    }
+
+    getChData():ComplaintHandlingDTO {
+        return this.chData;
+    }
+
+    setChData(chData: ComplaintHandlingDTO): void {
+        this.chData = chData;
+    }
+
+    saveCaCoForCh(params: ChCcaListDTO) {
+        return this.doPut<ChCcaListDTO>('ch/saveChCca', params);
+    }
+
+    getCHApprovals(params: ChApprovalsListRequestDTO) {
+        return this.doPut<ChApprovalsListResponseDTO>('ch/ApprovalsList', params);
+    }
+
+    saveChClosure(params: ChClosureListDTO) {
+        return this.doPut<ChClosureListDTO>('ch/saveChClosure', params);
+    }
+
+    getCorrectRecord(params: CorrectiveActionRequestDTO, hideLoadPanel?: boolean ) {
+        return this.doPut<Correct>('getCaRecord', params, hideLoadPanel);
+    }
+
+
+    updateSaveCaLinkedDocument(params: CaLinkedDocumentUpdateRequestDTO) {
+        return this.doPut<BaseDTO>('linkedDocument/updateSaveCaLinkedDocument', params);
+    }
+
+    deleteCaLinkedDocument(params: CaLinkedDocumentDeleteRequestDTO) {
+        return this.doPut<BaseDTO>('linkedDocument/deleteCaLinkedDocument', params);
+    }
+
+    updateCHApprovalComment(params: CHApprovalCommentsRequestDTO) {
+        return this.doPut<CHApprovalCommentsResponseDTO>('ch/saveUpdateApprovalComments', params);
+    }
+
+    sortChApprovals(params: ChSortApprovalRequestDTO) {
+        return this.doPut<BaseDTO>('ch/sortApprovals', params);
+    }
+
+    createOrUpdateChApproval(params: ChProcessToNextStatusRequestDTO) {
+        return this.doPut<ChProcessToNextStatusResponseDTO>('ch/createOrUpdateApproval', params);
+    }
+
+    getChActionHistoryList(params: ChBaseDTO) {
+        return this.doPut<ChActionHistoryResponseDTO>('ch/actionHistory', params);
+    }
+
+    getRiTransactList(params: GetRiTransactListRequestDTO) {
+        return this.doPut<GetRiTransactListResponseDTO>('ri/getRiTransactList', params);
+    }
+
+    getMRUList(mapname: string): string[] {
+        if (!this.mruMapLoaded) {
+            this.readMRUItems();
+        }
+        if (mapname) {
+            let rmap = this.mruMap.get(mapname);
+            if (!rmap) {
+                rmap = [];
+                this.mruMap.set(mapname, rmap);
+            }
+            return rmap;
+        }
+    }
+
+    addMRUEntry(mapName: string, entry: string): void {
+        let mruValues = this.getMRUList(mapName);
+        this.addToArray(mruValues, entry, 10);
+        this.setMRUItems(this.mruMap);
+    }
+
+    setMRUItems(map: Map<string, string[]>): void {
+        let req: UserSettingsRequestDTO = {
+            "loginId": this.getUser().getUserData().loginId,
+            "lData":   JSON.stringify([ ...map ])
+        };
+        this.doPut("web/setMRUItems", req);
+    }
+
+    addToArray(arr: string[], val: string, limit: number): void {
+        let idx = lodash.indexOf(arr, val);
+        if (idx >= 0) {
+            arr.splice(idx, 1);
+        }
+        arr.unshift(val);
+        if (limit && limit > 0) {
+            while (arr.length > limit) {
+                arr.pop();
+            }
+        }
+    }
+
+    readMRUItems(): void {
+        let req: UserSettingsRequestDTO = {
+            "loginId": this.getUser().getUserData().loginId,
+            "lData":   JSON.stringify([])
+        };
+        this.mruMapLoaded = true;
+        this.doPut<UserSettingsResponseDTO>("web/getMRUItems", req).pipe(map(response => response.body)).subscribe(resp => {
+            if (resp.ldata !== undefined && resp.ldata !== null && resp.ldata !== "") {
+                let pairArray = JSON.parse(resp.ldata);
+                for (let pair of pairArray) {
+                    let rmap = this.mruMap.get(pair[0]);
+                    if (!rmap) {
+                        rmap = [];
+                        this.mruMap.set(pair[0], rmap);
+                    }
+                    let copy = [ ...rmap ];
+                    rmap.splice(0, rmap.length);
+                    copy.reverse();
+                    pair[1].reverse();
+                    for (let entry of pair[1]) {
+                        this.addToArray(rmap, entry, 10);
+                    }
+                    for (let entry of copy) {
+                        this.addToArray(rmap, entry, 10);
+                    }
+                }
+            }
+        });
+    }
+
+    getSFQuerySetup() {
+        return this.doPut<SFQuerySetupResponseDTO>('sfquery/getSetup').pipe(map(response => response.body));
+    }
+
+    getSFSavedQueries() {
+        return this.doPut<SFQueryGetSavedResponseDTO>('sfquery/getSavedQueries').pipe(map(response => response.body));
+    }
+
+    saveSFMachineQuery(params: SFQuerySaveMachineRequestDTO) {
+        return this.doPut<SFQueryMachineResponseDTO>('sfquery/saveMachineQuery', params).pipe(map(response => response.body));
+    }
+
+    saveSFUserQuery(params: QuerySaveRequestDTO) {
+        return this.doPut<QuerySaveResponseDTO>('sfquery/saveUserQuery', params).pipe(map(response => response.body));
+    }
+
+    deleteSFMachineQuery() {
+        return this.doPut<SFQueryMachineResponseDTO>('sfquery/deleteMachineQuery').pipe(map(response => response.body));
+    }
+
+    getAllowedModules(params: AllowedModulesRequestDTO) {
+        return this.doPut<AllowedModulesResponseDTO>("getAllowedModules", params);
+    }
+
+    getMenuGtAccessList(params: MenuItemAccessRequestDTO) {
+        return this.doPut<MenuGtAccessListResponseDTO>('getmenugtaccesslist', params);
+    }
+
+    // Security Group List
+    getSecurityGroupList(params: SecurityGroupListRequestDTO) {
+        return this.doPut<SecurityGroupListResponseDTO>('getsecuritygrouplist', params);
+    }
+
+    copyMenuItemAccess(params: CopyMenuItemAccessRequestDTO) {
+        return this.doPut<SuccessDTO>("ac/copyMenuItemAccess", params);
+    }
+
+    getMenuItemAccessList(params: MenuItemAccessRequestDTO) {
+        return this.doPut<AcMenuItemListResponseDTO>('getmenuitemaccesslist', params);
+    }
+
+    saveMenuItemAccessList(params: SaveModuleAccessRequestDTO) {
+        return this.doPut<MenuItemAccessSaveResponceDTO>('savemenuitemaccesslist', params);
+    }
+
+    //Md Manufacturing Plan Service
+
+    saveUpdateManufacturingPlan(params: SaveUpdateManufacturingPlanRequestDTO) {
+        return this.doPut<SaveUpdateManufacturingPlanResponseDTO>('gd/saveUpdateManufacturingPlan', params);
+    }
+
+    cancelManufacturingPlanRevision(params: CancelManufacturingaPlanRequestDTO) {
+        return this.doPut<CancelManufacturingaPlanResponseDTO>("gd/cancelManufacturingPlanRevision", params);
+    }
+
+    applyPriorReleasedManufacturingPlan(params: ApplyPriorManufacturingPlanRequestDTO) {
+        return this.doPut<ApplyPriorManufacturingPlanResponseDTO>("gd/applyPriorReleasedManufacturingPlan", params);
+    }
+
+    getGPlanningTypeList(params: GPlanningTypeRequestDTO) {
+        return this.doPut<GPlanningTypeResponseListDTO>('gd/getGPlanningTypeList', params);
+    }
+
+    downloadMfgPlanReport(params: GetManufacturingPlanReportRequestDTO) {
+        return this.doPutBlob("gd/getManufacturingPlanReport", params);
+    }
+
+    updateManufacturingPlanForMfg(params: MfgPlanApplyRoutingStepsRequestDTO) {
+        return this.doPut<SaveUpdateManufacturingPlanResponseDTO>("gd/updateManufacturingPlan", params);
+    }
+
+    getManufacturingPlanRouteCode(params: GetRouteCodeByPlanRequestDTO) {
+        return this.doPut<RoutingStepRelationResponseDTO>("gd/getRouteCodeByManufacturingPlan", params);
+    }
+
+    getRoutingData(params: RoutingDataRequestDTO) {
+        return this.doPut<RoutingDataResponseDTO>("getRoutingData", params);
+    }
+
+    getManufacturingPlanQueryList(params: QueryRequestDTO) {
+        return this.doPut<ManufacturingPlanQueryListResponseDTO>("gd/getManufacturingPlanQueryList", params);
+    }
+
+    getManufacturingPlanForDashboard(params: BaseRequestDTO) {
+        return this.doPut<ManufacturingPlanQueryListResponseDTO>("gd/getManufacturingPlanForDashBoard", params);
+    }
+
+    getSummaryChangesForPlan(params: GetSummeryChagesForPlanRequestDTO) {
+        return this.doPut<GetSummeryChagesForPlanResponseDTO>("gd/getSummaryChangesForPlan", params);
+    }
+
+    getManufacturingPlanAudits(params: ManufacturingPlanAuditTrailRequestDTO) {
+        return this.doPut<ManufacturingPlanAuditTrailResponseDTO>("gd/getManufacturingPlanAuditList", params);
+    }
+
+    saveUpdateApprovalComments(params: SavePlanApprovalCommentsRequestDTO) {
+        return this.doPut<SavePlanApprovalCommentsRequestDTO>("gd/saveUpdateApprovalComments", params);
+    }
+
+    sortPlanApprovals(params: CreateUpdatePlanApprovalRequestDTO) {
+        return this.doPut<CreateUpdatePlanApprovalRequestDTO>("gd/sortPlanApprovals", params);
+    }
+
+    readyForPlanApproval(params: UpdateReadyForApprovalStatusRequestDTO) {
+        return this.doPut<UpdateReadyForApprovalStatusResponseDTO>("gd/readyForApproval", params);
+    }
+
+    cancelPlanApproval(params: CancelPlanApprovalRequestDTO) {
+        return this.doPut<BaseDTO>("gd/cancelPlanApproval", params);
+    }
+
+    getMfgPlanByNumberAndRevision(params: MfgPlanApplyRoutingStepsRequestDTO) {
+        return this.doPut<SavePlanApprovalCommentsRequestDTO>("gd/getMfgPlanByNumberAndRevision", params);
+    }
+
+    getGAApprovals(params: GPlanApprListRequestDTO) {
+        return this.doPut<GPlanApprListResponseDTO>('gd/getGPlanApprovalList', params);
+    }
+
+    createUpdatePlanApprovals(params: CreateUpdatePlanApprovalRequestDTO) {
+        return this.doPut<CreateUpdatePlanApprovalRequestDTO>("gd/createUpdatePlanApprovals", params);
+    }
+
+    saveUpdateRouting(params: RoutingUpdateRequestDTO) {
+        return this.doPut<RoutingUpdateResponseDTO>('createSaveRoutingData', params);
+    }
+
+    reactivateRouting(params: RoutingUpdateRequestDTO) {
+        return this.doPut<RoutingUpdateResponseDTO>('reactivateRouting', params);
+    }
+
+    applyRoutingOperationStepsForMfg(params: MfgPlanApplyRoutingStepsRequestDTO) {
+        return this.doPut<RoutingUpdateResponseDTO>("gd/applyRoutingOperationSteps", params);
+    }
+   
+    removeRoutingFromPlanForMfg(params: MfgPlanApplyRoutingStepsRequestDTO) {
+        return this.doPut<RoutingUpdateResponseDTO>("gd/removeRoutingFromPlan", params);
+    }
+
+    addRouteToPlanForMfg(params: MfgPlanApplyRoutingStepsRequestDTO) {
+        return this.doPut<RoutingUpdateResponseDTO>("gd/addRouteToPlan", params);
+    }
+
+    getRoutingAuditList(params: RoutingListRequestDTO) {
+        return this.doPut<RoutingAuditListResponseDTO>('getRoutingAuditList', params);
+    }
+
+    copyPlanRouteStepsForMfg(params: MfgPlanApplyRoutingStepsRequestDTO) {
+        return this.doPut<RoutingUpdateResponseDTO>("gd/copyPlanRouteSteps", params);
+    }
+    
     getMonthlyResultsLists(params: SupplierMonthlyResultRequestDTO) {
         return this.doPut<SupplierMonthlyResultResponseDTO>('SupplierPerformance/getMonthlyResults', params);
     }

@@ -1,5 +1,6 @@
 import { DomainBase } from '../domain/domainBase.model';
-export interface RiTransact extends DomainBase {
+import { BaseInterface } from './baseInterface.model';
+export interface RiTransact extends DomainBase, BaseInterface {
     riTransactPk?: number;
     receiverNum?: string;
     partNumber?: string;

@@ -64,6 +64,8 @@ import { NonconformanceFindFormComponent, NonconformanceFindFormEvent } from "..
 import { ComplaintFindFormComponent } from "../../common/findFormAngular/complaintFindForm/complaintFindForm.component";
 import { AuditFindFormComponent } from "../../common/findFormAngular/auditFindForm/auditFindForm.component";
 import { ChangeManagementFindFormComponent } from "../../common/findFormAngular/changeManagementFindForm/changeManagementFindForm.component";
+import { DataSegmentFindFormComponent } from "../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component";
+import { TipQaUiComponent } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.component";
 
 export interface ExtendedCaLinkedDocuments extends CaLinkedDocuments {
 	ncLetters?: any[];
@@ -145,11 +147,12 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 	findFormRowIndex: number;
 	newMaster: ExtendedCaLinkedDocuments;
 	linkNcLetter: any;
+	partNumberList: any;
 
-
+	@ViewChildren(TipQaUiComponent) elementComponentList!: QueryList<TipQaUiComponent>;
     @ViewChild(TipZoomMemoFormComponent) zoomMemoForm: TipZoomMemoFormComponent;
 	poNumberFindForm = new LazyLoadedChildHelper<PoNumberFindFormComponent>();
-	partNumberList: any;
+
     @ViewChild(PoNumberFindFormComponent) set poNumberFindFormInit(element: PoNumberFindFormComponent) {
         this.poNumberFindForm.componentSetter(element);
     }
@@ -228,6 +231,9 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 	changeManagementFindForm = new LazyLoadedChildHelper<ChangeManagementFindFormComponent>();
 	@ViewChild(ChangeManagementFindFormComponent) set 	changeManagementFindFormInit(element: ChangeManagementFindFormComponent) {
         this.changeManagementFindForm.componentSetter(element);
+    }
+	@ViewChild(DataSegmentFindFormComponent) set dataSegmentFindFormInit(element: DataSegmentFindFormComponent) {
+        this.dataSegmentFindForm.componentSetter(element)
     }
     @ViewChild('caLinkedDocumentGrid') caLinkedDocumentGrid: GridComponent;
 	@ViewChild('associatedPartListGrid') associatedPartListGrid: GridComponent;
@@ -488,7 +494,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 			this.caRecord.caRev = "B";
 			this.caRecord.caWhoResp = this.userData.loginId;
 			this.caType = this.domain.getCaType();
-			this.domain.setHeaderInfo(this.caRecord);
+			let dataGrid = this.caTypeUpdateListGrid.getGridInstance();
 			this.dataModified();
 			this.loadUILayoutIdentification();
 		}
@@ -711,6 +717,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 				if (!this.caRecord) {
 					this.setScreenViewOnly();
 				}
+				this.domain.allAttachmentBarComponents = uiLayoutUtils.getAllAttachmentBarComponents(this.elementComponentList);
 			});
 		});
 	}
@@ -1135,7 +1142,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 		// if (this.validateRequiredFields()) {
 		this.validateRequiredFields().then(success => {
 			if (success && this.isPoValid) {
-				TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+				TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
 					this.caRecord.businessUnit = this.caRecord.businessUnit ? this.caRecord.businessUnit : this.userData.businessUnit;
 					this.caRecord.caType = this.caRecord.caType ? this.caRecord.caType : this.caData.caTypes.type;
 					this.caRecord.typeRev = this.caRecord.typeRev ? this.caRecord.typeRev : this.caData.caTypes.typeRev;
@@ -4710,7 +4717,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 	changeState() {
         this.continueWithoutSaving = true;
         if (this.goingToStateWithoutSaving) {
-			TipAttachmentBarComponent.cancelAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+			TipAttachmentBarComponent.cancelAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
                 this.tipSharedService.uiRouter.stateService.go(this.goingToStateWithoutSaving, {});
                 this.domain.setIsCaCreating( false );
                 this.domain.setIsCaUpdating( false );
