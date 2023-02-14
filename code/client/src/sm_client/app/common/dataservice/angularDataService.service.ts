@@ -1863,6 +1863,8 @@ import { RoutingUpdateRequestDTO } from './dto/routingUpdateRequestDTO.model';
 import { RoutingUpdateResponseDTO } from './dto/routingUpdateResponseDTO.model';
 import { RoutingListRequestDTO } from './dto/routingListRequestDTO.model';
 import { RoutingAuditListResponseDTO } from './dto/routingAuditListResponseDTO.model';
+import { SupplierMonthlyResultRequestDTO } from './dto/supplierMonthlyResultRequestDTO.model';
+import { SupplierMonthlyResultResponseDTO } from './dto/supplierMonthlyResultResponseDTO.model';
 
 
 const HTTP = new WeakMap();
@@ -7988,5 +7990,13 @@ getExportLicenseAuditTrailData(params: ExportLicenseGetRequestDTO) {
 
     copyPlanRouteStepsForMfg(params: MfgPlanApplyRoutingStepsRequestDTO) {
         return this.doPut<RoutingUpdateResponseDTO>("gd/copyPlanRouteSteps", params);
+    }
+    
+    getMonthlyResultsLists(params: SupplierMonthlyResultRequestDTO) {
+        return this.doPut<SupplierMonthlyResultResponseDTO>('SupplierPerformance/getMonthlyResults', params);
+    }
+
+    getMonthlyResultsByCalcTypeLists(params: SupplierMonthlyResultRequestDTO) {
+        return this.doPut<SupplierMonthlyResultResponseDTO>('SupplierPerformance/getMonthlyResultsByCalcType', params);
     }
 }

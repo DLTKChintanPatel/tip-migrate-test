@@ -13,7 +13,7 @@ import supplierManagementDomain from './supplierManagement.domain';
 import supplierRecovery from './supplierRecovery/supplierRecovery';
 import bidCalculator from './bidCalculator/bidCalculator';
 import purchasingDetail from './purchasingDetail/purchasingDetail';
-import viewMonthlyResults from './viewMonthlyResults/viewMonthlyResults';
+//import viewMonthlyResults from './viewMonthlyResults/viewMonthlyResults';
 
 let supplierManagement = angular.module('app.suppliermanagement', [
     'ui.router',
@@ -21,7 +21,7 @@ let supplierManagement = angular.module('app.suppliermanagement', [
     supplierRecovery.name,
     bidCalculator.name,
     purchasingDetail.name,
-    viewMonthlyResults.name
+    //viewMonthlyResults.name
 
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
