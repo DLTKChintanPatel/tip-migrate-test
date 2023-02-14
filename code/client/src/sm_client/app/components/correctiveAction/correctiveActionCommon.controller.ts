@@ -57,6 +57,9 @@ export type CaLineItem = CalineD & CalineCaCo & CalineCls & {
     riskAssessmentList?: any[];
     riskInitiated?: boolean;
     discrepModuleType?: string;
+    closureComments?: string;
+    closureCommentsEdited?: boolean;
+    clsAttachmentGrp?: number;
 };
 
 
