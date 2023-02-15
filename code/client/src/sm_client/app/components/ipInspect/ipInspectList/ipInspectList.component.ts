@@ -61,7 +61,7 @@ export class IpInspectListComponent extends IpInspectCommonController implements
     goingToStateWithoutSaving: any;
     goingToStateParam: any;
     standardAuditObjectiveAttachSettings: any;
-    pivotGridConfig: TipPivotGridConfig;
+    pivotGridConfig: TipPivotGridConfig = {};
     pivotGridHelper: TipPivotGridHelper;
     pivotDataSource: PivotGridDataSource;
     @ViewChild(TipPivotGridComponent) pivotGridComponent: TipPivotGridComponent;
