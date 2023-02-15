@@ -230,12 +230,12 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
         }
         let displayAdminPane = false;
 
-        this.subscribeToEventQueueService(this.domain, "RECORD_CHANGED_CHILD", (event) => {
+        this.subscribeToEventQueueService(this.ipTypeParamsDomain, "RECORD_CHANGED_CHILD", (event) => {
            this.getData();
         });
 
 
-        this.subscribeToEventQueueService(this.domain, "RECORD_CHANGED", (event) => {
+        this.subscribeToEventQueueService(this.ipTypeParamsDomain, "RECORD_CHANGED", (event) => {
             this.getData();
         });
 
@@ -256,7 +256,7 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
             $log.info( "IP_FOCUS", event );
         });
 
-        this.subscribeToEventQueueService(this.domain, "SAVE_CONFIGURATION", (event) => {
+        this.subscribeToEventQueueService(this.ipTypeParamsDomain, "SAVE_CONFIGURATION", (event) => {
             this.saveConfiguration();
         });
 
@@ -264,7 +264,7 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
             this.dataModified();
         });
 
-        this.subscribeToEventQueueService(this.domain, "UI_CONFIG_LANGUAGE_CHANGED", (event) => {
+        this.subscribeToEventQueueService(this.ipTypeParamsDomain, "UI_CONFIG_LANGUAGE_CHANGED", (event) => {
             this.setLanguageFromUiConfiguration();
         });
 
@@ -384,7 +384,7 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
     /**Assign typeCodeChange event so the when user click on validation icons, we can update the ncType in domain. Somehow two way binding doesn't work*/
     assignTypeCodeChangeEvent() {
         let combinedArrayOfAllSection = [ this.criticalView, this.adminDrawerView ];
-        uiLayoutUtils.assignTypeCodeChangeEvent(combinedArrayOfAllSection, this.updateIpType);
+        uiLayoutUtils.assignTypeCodeChangeEvent(combinedArrayOfAllSection, this.updateIpType.bind(this));
     }
 
     /**Prepare for Nc Type setup. This function will be called only if user is coming from NC Type setup */
@@ -1330,7 +1330,7 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
             this.setElementState("mfgPartNumber", "F", this.myType.manPartNumValidate, "F");
             this.setElementState("fracasIdentifier", "F", this.myType.fracasIdValidate, "F");
             this.setElementState("productGroup", "F", this.myType.productGroupValidate, "F");
-            this.setElementState("productSubgroup", "F", this.myType.productSubgroupValidate, "F");
+            this.setElementState("productSubgroup", "F", this.myType.productSubGroupValidate, "F");
             this.setElementState("salesOrderNumber", "F", this.myType.salesOrdNumValidate, "F");
             this.setElementState("salesOrderLineNumber", "F", this.myType.salesOrdLineNumValidate, "F");
             this.setElementState("commRefNum", "F", this.myType.commCodeValidate, "F");
@@ -1423,11 +1423,6 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
                 this.updateIpType();
             },
             "update":  (ui) => {
-                if ( !ui.received &&
-                    ui.source[0] !== ui.droptarget[0] &&
-                    ui.model.isRequired ) {
-                    ui.cancel();
-                }
                 if (this.receiving) {
                     this.criticalView.map((i) => {
                         if (i.validationType == 'D') {
@@ -2241,10 +2236,6 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
 
         if (this.isFromAmUIConfig) {
             elementToView.typeCodeSetup = true;
-            elementToView.typeCodeChangeEvent = () => {
-                //to do(arman)
-                //this.updateAmType(this);
-            };
         }
 
         if (elementToView.elementType === 'timeControlled') {
@@ -2272,7 +2263,7 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
             }
         }
         elementToView.zoomMemoEventName = "openZoomMemoForm";
-        elementToView.dataSourceName = 'customElementData';
+        elementToView.dataSource = this.customElementData;
         elementToView.ngChangeEventName = "dataModified";
         elementToView.bindValue = elementToView.elementId;
         elementToView.bindValue2 = elementToView.elementId + 'ev2';

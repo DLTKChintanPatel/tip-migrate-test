@@ -2,16 +2,9 @@
 <div role="tabpanel" class="tab-pane active" id="tab_identification" style="margin-bottom: 100px">
     <div class="white-bk" id="ipInspectCreateUiId">
         <div id="ipInspectCreateParentId" class="white-bk">
-<!--            <tipadminuidrawer
-                            ng-show="userData.isWebAdmin"
-                            sortable-obptions="sortableOptionsAdminDrawer"
-                            elements-array="adminDrawerView"
-                            lang="vari[0]"
-                            is-visible="true">
-                            </tipadminuidrawer>-->
 
             <tip-admin-ui-drawer
-                connectWith="#ipInspectCreateUiId .tipitem"
+                connectWith="#ipInspectCreateParentId .tipitem"
                 [elementsArray]="adminDrawerView"
                 [isVisible]="true"
                 [lang]="vari[0]"
@@ -21,15 +14,8 @@
             <div class="row">
                 <div class="col-md-2"></div>
                 <div class="col-md-8">
-<!--                    <div class="tipitem margin-betn-divs" ui-sortable="sortableOptionsCriticalView" ng-model="criticalView">-->
-<!--                        <div ng-class="{'col-xs-12 col-sm-6 col-md-4': element.width == null && element.isVisible}" ng-if="element.isVisible" ng-repeat="element in criticalView">-->
-<!--                            <tipqaui element="element" lang="vari[0]"></tipqaui>-->
-<!--                        </div>-->
-<!--                        <div style="clear: both;"></div>-->
-<!--                    </div>-->
-
                     <tip-ui-sortable
-                        connectWith="#ipInspectIdentParentId .tipitem"
+                        connectWith="#ipInspectCreateParentId .tipitem"
                         className="row tipitem margin-betn-divs"
                         [(list)]="criticalView"
                         [options]="sortableOptionsCriticalView"
@@ -45,16 +31,11 @@
                 </div>
             </div>
         </div>
-<!--        <div ng-include="'./app/common/html/global/validationTypeInfo.html'" *ngIf="userData.isWebAdmin"></div>-->
             <tip-validation-type-info [vari]="vari" *ngIf="userData.isWebAdmin"></tip-validation-type-info>
     </div>
 </div>
 </div>
 
-<!-- Data segment find form -->
-<tip-data-segment-find-form [lang]="vari[0]" *ngIf="dataSegmentFindForm.componentLoaded">
-
-</tip-data-segment-find-form>
 
 <tip-zoom-memo-form [lang] = "vari[0]">
 

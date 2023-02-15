@@ -7,6 +7,7 @@ import {IpInspectIdentState} from "./IpInspectIdentState.state";
 import {TipInfoDrilldownModule} from "../../common/tipInfoDrilldown/tipInfoDrilldown.module";
 import {ProgramFindFormModule} from "../../common/findFormAngular/programFindForm/programFindForm.module";
 import {LoginIdFindFormModule} from "../../common/findFormAngular/loginIdFindForm/loginIdFindForm.module";
+import { DataSegmentFindFormModule } from "../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.module";
 import {PartNumberFindFormModule} from "../../common/findFormAngular/partNumberFindForm/partNumberFindForm.module";
 import {CommodityFindFormModule} from "../../common/findFormAngular/commodityFindForm/commodityFindForm.module";
 import {PartGroupFindFormModule} from "../../common/findFormAngular/partGroupFindForm/partGroupFindForm.module";
@@ -32,6 +33,7 @@ import { GridModule } from "../../tipBasicComponents/grid/grid.module";
 import {LocationFindFormModule} from "../../common/findFormAngular/locationFindForm/locationFindForm.module";
 import {IpInspectIdentService} from "./ipInspectIdent.service";
 import { TipZoomMemoFormModule } from "../../common/tipZoomMemoForm/tipZoomMemoForm.module";
+import { TipValidationTypeInfoModule } from "../../tipBasicComponents/tip-validation-type-info/tip-validation-type-info.module";
 
 
 
@@ -71,6 +73,8 @@ import { TipZoomMemoFormModule } from "../../common/tipZoomMemoForm/tipZoomMemoF
         TipQaUiLabelModule,
         LocationFindFormModule,
         TipZoomMemoFormModule,
+        TipValidationTypeInfoModule,
+        DataSegmentFindFormModule
     ],
     providers: [IpInspectIdentService],
     declarations: [IpInspectIdent]
