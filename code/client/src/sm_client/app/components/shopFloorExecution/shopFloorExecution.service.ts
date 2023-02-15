@@ -67,6 +67,25 @@ import { WoOperationStepUpdateRequestDTO } from "../../common/dataservice/dto/wo
 import { WorkOrderCompleteRequest } from "../../common/dataservice/dto/workOrderCompleteRequest.model";
 import { SFEOperationNotesRequestDTO } from "../../common/dataservice/dto/sFEOperationNotesRequestDTO.model";
 import { UserSettingsRequestDTO } from "../../common/dataservice/dto/userSettingsRequestDTO.model";
+import { BatchInformationForWorkOrdersRequestDTO } from "../../common/dataservice/dto/batchInformationForWorkOrdersRequestDTO.model";
+import { CustomElementGetSaveDataForMultipleStepsRequestDTO } from "../../common/dataservice/dto/customElementGetSaveDataForMultipleStepsRequestDTO.model";
+import { GetGroupManagementWoListRequestDTO } from "../../common/dataservice/dto/getGroupManagementWoListRequestDTO.model";
+import { GetOpStepsInfoListForGroupCreationRequestDTO } from "../../common/dataservice/dto/getOpStepsInfoListForGroupCreationRequestDTO.model";
+import { OperationCodeRequestDTO } from "../../common/dataservice/dto/operationCodeRequestDTO.model";
+import { RecordAssetNumberValidationRequestDTO } from "../../common/dataservice/dto/recordAssetNumberValidationRequestDTO.model";
+import { SaveCustomDataCalcRunTimeForSnRequestDTO } from "../../common/dataservice/dto/saveCustomDataCalcRunTimeForSnRequestDTO.model";
+import { SaveSfeGroupNotesRequestDTO } from "../../common/dataservice/dto/saveSfeGroupNotesRequestDTO.model";
+import { SfeBatchLockRequestDTO } from "../../common/dataservice/dto/sfeBatchLockRequestDTO.model";
+import { SfeInstructionDataForGroupManagementRequestDTO } from "../../common/dataservice/dto/sfeInstructionDataForGroupManagementRequestDTO.model";
+import { SfeSetWorkingQuantityRequestDTO } from "../../common/dataservice/dto/sfeSetWorkingQuantityRequestDTO.model";
+import { SfeWorkOrderGroupDeleteRequestDTO } from "../../common/dataservice/dto/sfeWorkOrderGroupDeleteRequestDTO.model";
+import { SfeWorkOrderGroupsCreateRequestDTO } from "../../common/dataservice/dto/sfeWorkOrderGroupsCreateRequestDTO.model";
+import { TcBOMUpperRequestDTO } from "../../common/dataservice/dto/tcBOMUpperRequestDTO.model";
+import { TcCreateRequestDTO } from "../../common/dataservice/dto/tcCreateRequestDTO.model";
+import { TCMInventorySaveOrUpdateRequestDTO } from "../../common/dataservice/dto/tCMInventorySaveOrUpdateRequestDTO.model";
+import { TraceableConfigurationLotCodeRequestDTO } from "../../common/dataservice/dto/traceableConfigurationLotCodeRequestDTO.model";
+import { UpperLowerPartRevRequestDTO } from "../../common/dataservice/dto/upperLowerPartRevRequestDTO.model";
+import { ValidateAllRecordAssetElementDataRequestDTO } from "../../common/dataservice/dto/validateAllRecordAssetElementDataRequestDTO.model";
 
 @Injectable({
     providedIn: "root"
@@ -410,12 +429,131 @@ export class ShopFloorExecutionService {
         return this.angularDataService.getSnPwAdmin(params).pipe(map(response => response.body));
     }
 
-
     getUserPref(params: UserSettingsRequestDTO) {
         return this.angularDataService.getUserPref(params).pipe(map(response => response.body));
     }
 
+    getConfigurationPartRev(params: UpperLowerPartRevRequestDTO) {
+        return this.angularDataService.getConfigurationPartRev(params).pipe(map(response => response.body));
+    }
     
+    getTraceableBOMUpper(params: TcBOMUpperRequestDTO) {
+        return this.angularDataService.getTraceableBOMUpper(params).pipe(map(response => response.body));
+    }
+
+    createTc(params: TcCreateRequestDTO) {
+        return this.angularDataService.createTc(params).pipe(map(response => response.body));
+    }
+
+    saveCustomDataCalcRunTimeDataForSn(params: SaveCustomDataCalcRunTimeForSnRequestDTO) {
+        return this.angularDataService.saveCustomDataCalcRunTimeDataForSn(params).pipe(map(response => response.body));
+    }
+
+    saveOrUpdateInventory(params: TCMInventorySaveOrUpdateRequestDTO) {
+        return this.angularDataService.saveOrUpdateInventory(params).pipe(map(response => response.body));
+    }
+
+    getInventoryList(params: TCMInventoryFindFormQueryRequestDTO) {
+        return this.angularDataService.getInventoryList(params).pipe(map(response => response.body));
+    }
+
+    lookupLotCode (params: TraceableConfigurationLotCodeRequestDTO, hideLoadPanel: boolean = false) {
+        return this.angularDataService.lookupLotCode(params).pipe(map(response => response.body));
+    }
+
+    //TODO: migration: double check while using the method
+    getInspectMachineFuncResponse(url?: string, params?: any) {
+        return this.angularDataService.getInspectMachineFuncResponse(url, params);
+    }
+
+    validateRecordAssetNumber(params: RecordAssetNumberValidationRequestDTO) {
+        return this.angularDataService.validateRecordAssetNumber(params).pipe(map(response => response.body));
+    }
+
+    validateAllRecordAssetElementData(params: ValidateAllRecordAssetElementDataRequestDTO) {
+        return this.angularDataService.validateAllRecordAssetElementData(params).pipe(map(response => response.body));
+    }
+
+    checkEligibilityToShowRevisionChangeWarning(params: SFEInstructionDataRequestDTO) {
+        return this.angularDataService.checkEligibilityToShowRevisionChangeWarning(params).pipe(map(response => response.body));
+    }
+
+    saveRevisionWarningAcknowledgment(params: SFEInstructionDataRequestDTO) {
+        return this.angularDataService.saveRevisionWarningAcknowledgment(params).pipe(map(response => response.body));
+    }
+
+    materialAllocationCureValidate(params: WoOperationStepCompletionQtyUpdateRequestDTO) {
+        return this.angularDataService.materialAllocationCureValidate(params).pipe(map(response => response.body));
+    }
+
+    getAllOpenGroupsByBusinessUnit(params: BaseRequestDTO) {
+        return this.angularDataService.getAllOpenGroupsByBusinessUnit(params).pipe(map(response => response.body));
+    }
+
+    getSfeGroupManagemenWoListing(params: GetGroupManagementWoListRequestDTO) {
+        return this.angularDataService.getSfeGroupManagemenWoListing(params).pipe(map(response => response.body));
+    }
+
+    getSfeInstructionDataForGroupManagement(params: SfeInstructionDataForGroupManagementRequestDTO) {
+        return this.angularDataService.getSfeInstructionDataForGroupManagement(params).pipe(map(response => response.body));
+    }
+
+    groupManagementSetWorkingQuantity(params: SfeSetWorkingQuantityRequestDTO) {
+        return this.angularDataService.groupManagementSetWorkingQuantity(params).pipe(map(response => response.body));
+    }
+
+    deleteSfeWorkOrderGroupRow(params: SfeWorkOrderGroupDeleteRequestDTO) {
+        return this.angularDataService.deleteSfeWorkOrderGroupRow(params).pipe(map(response => response.body));
+    }
+
+    createSfeWorkOrderGroups(params: SfeWorkOrderGroupsCreateRequestDTO) {
+        return this.angularDataService.createSfeWorkOrderGroups(params).pipe(map(response => response.body));
+    }
+
+    getSavedElementDataForMultipleSn(params: CustomElementGetSaveDataForMultipleStepsRequestDTO) {
+        return this.angularDataService.getSavedElementDataForMultipleSn(params).pipe(map(response => response.body));
+    }
+
+    saveSfeGroupNotes(params: SaveSfeGroupNotesRequestDTO) {
+        return this.angularDataService.saveSfeGroupNotes(params).pipe(map(response => response.body));
+    }
+
+    getCustomElementsFromBothOpAndSpecInst(params: SFEInstructionDataRequestDTO) {
+        return this.angularDataService.getCustomElementsFromBothOpAndSpecInst(params).pipe(map(response => response.body));
+    }
+
+    verifyOpAndGetStepsListForGroupCreation(params: GetOpStepsInfoListForGroupCreationRequestDTO) {
+        return this.angularDataService.verifyOpAndGetStepsListForGroupCreation(params).pipe(map(response => response.body));
+    }
+
+    unlockBatchRecord(params: SfeBatchLockRequestDTO, cleanup: boolean = false, hideLoadPanel?: boolean) {
+        return this.angularDataService.unlockBatchRecord(params, cleanup, hideLoadPanel).pipe(map(response => response.body));
+    }
+
+    lockBatchRecord(params: SfeBatchLockRequestDTO) {
+        return this.angularDataService.lockBatchRecord(params).pipe(map(response => response.body));
+    }
+
+    getSfeMultipleOperationClockOnWarningData(params: SFEClockRequestDTO) {
+        return this.angularDataService.getSfeMultipleOperationClockOnWarningData(params).pipe(map(response => response.body));
+    }
+
+    getBatchInformationForWorkOrders(params: BatchInformationForWorkOrdersRequestDTO) {
+        return this.angularDataService.getBatchInformationForWorkOrders(params).pipe(map(response => response.body));
+    }
+
+    validateOperationCodeForGroupCreation(params: OperationCodeRequestDTO) {
+        return this.angularDataService.validateOperationCodeForGroupCreation(params).pipe(map(response => response.body));
+    }
+
+    getOpAndWoSpecificStepsListForGroupCreation(params: GetOpStepsInfoListForGroupCreationRequestDTO) {
+        return this.angularDataService.getOpAndWoSpecificStepsListForGroupCreation(params).pipe(map(response => response.body));
+    }
+
+    getTcmImSetup(params: BaseRequestDTO) {
+        return this.angularDataService.getTcmImSetup(params).pipe(map(response => response.body));
+    }
+
 
     getWitnessHistListGridColumns(lang: Map<string, string>): TipGridColumn[] {
         let columns: TipGridColumn[] = [

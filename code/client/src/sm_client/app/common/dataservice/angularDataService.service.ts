@@ -1907,6 +1907,39 @@ import { GetMaterialAllocationListResponseDTO } from './dto/getMaterialAllocatio
 import { CureMaterialAllocationRecordRequestDTO } from './dto/cureMaterialAllocationRecordRequestDTO.model';
 import { SFEOperationNotesResponseDTO } from './dto/sFEOperationNotesResponseDTO.model';
 import { SFEOperationNotesRequestDTO } from './dto/sFEOperationNotesRequestDTO.model';
+import { UpperLowerPartRevResponseDTO } from './dto/upperLowerPartRevResponseDTO.model';
+import { UpperLowerPartRevRequestDTO } from './dto/upperLowerPartRevRequestDTO.model';
+import { TcCreateRequestDTO } from './dto/tcCreateRequestDTO.model';
+import { TcCreateResponseDTO } from './dto/tcCreateResponseDTO.model';
+import { SaveCustomDataCalcRunTimeForSnRequestDTO } from './dto/saveCustomDataCalcRunTimeForSnRequestDTO.model';
+import { SaveCustomDataCalcRunTimeForSnResponseDTO } from './dto/saveCustomDataCalcRunTimeForSnResponseDTO.model';
+import { TCMInventoryListDTO } from './dto/tCMInventoryListDTO.model';
+import { TraceableConfigurationLotCodeResponseDTO } from './dto/traceableConfigurationLotCodeResponseDTO.model';
+import { TraceableConfigurationLotCodeRequestDTO } from './dto/traceableConfigurationLotCodeRequestDTO.model';
+import { RecordAssetNumberValidationRequestDTO } from './dto/recordAssetNumberValidationRequestDTO.model';
+import { ValidateAllRecordAssetElementDataRequestDTO } from './dto/validateAllRecordAssetElementDataRequestDTO.model';
+import { CommonBooleanResponseDTO } from './dto/commonBooleanResponseDTO.model';
+import { MatAllocCureValidationForWoResponseDTO } from './dto/matAllocCureValidationForWoResponseDTO.model';
+import { GetAllOpenGroupsResponseDTO } from './dto/getAllOpenGroupsResponseDTO.model';
+import { GetGroupManagementWoListRequestDTO } from './dto/getGroupManagementWoListRequestDTO.model';
+import { GetGroupManagementWoListResponseDTO } from './dto/getGroupManagementWoListResponseDTO.model';
+import { SfeInstructinoDataForGroupManagementResponseDTO } from './dto/sfeInstructinoDataForGroupManagementResponseDTO.model';
+import { SfeInstructionDataForGroupManagementRequestDTO } from './dto/sfeInstructionDataForGroupManagementRequestDTO.model';
+import { SfeSetWorkingQuantityRequestDTO } from './dto/sfeSetWorkingQuantityRequestDTO.model';
+import { SfeSetWorkingQuantityResponseDTO } from './dto/sfeSetWorkingQuantityResponseDTO.model';
+import { SfeWorkOrderGroupDeleteRequestDTO } from './dto/sfeWorkOrderGroupDeleteRequestDTO.model';
+import { SfeWorkOrderGroupsCreateRequestDTO } from './dto/sfeWorkOrderGroupsCreateRequestDTO.model';
+import { SfeWorkOrderGroupsCreateResponseDTO } from './dto/sfeWorkOrderGroupsCreateResponseDTO.model';
+import { CustomElementGetSaveDataForMultipleStepsRequestDTO } from './dto/customElementGetSaveDataForMultipleStepsRequestDTO.model';
+import { SaveSfeGroupNotesRequestDTO } from './dto/saveSfeGroupNotesRequestDTO.model';
+import { GetCustomElementsFromBothOpAndSpecInstResponseDTO } from './dto/getCustomElementsFromBothOpAndSpecInstResponseDTO.model';
+import { GetOpStepsInfoListForGroupCreationRequestDTO } from './dto/getOpStepsInfoListForGroupCreationRequestDTO.model';
+import { GetOpStepsInfoListForGroupCreationResponseDTO } from './dto/getOpStepsInfoListForGroupCreationResponseDTO.model';
+import { SfeBatchLockRequestDTO } from './dto/sfeBatchLockRequestDTO.model';
+import { GetSfeMultipleOperarionClockWarningDataResponseDTO } from './dto/getSfeMultipleOperarionClockWarningDataResponseDTO.model';
+import { SFEWorkOrderListResponseDTO } from './dto/sFEWorkOrderListResponseDTO.model';
+import { BatchInformationForWorkOrdersRequestDTO } from './dto/batchInformationForWorkOrdersRequestDTO.model';
+import { GetOperationRecordResponseDTO } from './dto/getOperationRecordResponseDTO.model';
 
 
 const HTTP = new WeakMap();
@@ -1926,6 +1959,8 @@ export class AngularDataService {
     //TODO: migration: Check the type
     selectedWorkOrderData: GWorkOrders;
     currentOperationInfo: any;
+    originalOperationGridData: any[];
+    sfeOperationQuickGridData: any[];
 
     customElementIdCache: any;
     constructor(private http: HttpClient, dataService: DataService) {
@@ -6081,7 +6116,7 @@ export class AngularDataService {
         return this.doPut<ExportLicenseGetResponseDTO>('exportLicense/get', params);
     }
 
-getExportLicenseAuditTrailData(params: ExportLicenseGetRequestDTO) {
+    getExportLicenseAuditTrailData(params: ExportLicenseGetRequestDTO) {
         return this.doPut<ExportLicenseAuditTrailListResponseDTO>('exportLicense/auditTrailList', params);
     }
 
@@ -8171,5 +8206,128 @@ getExportLicenseAuditTrailData(params: ExportLicenseGetRequestDTO) {
         return this.doPut<UserSettingsResponseDTO>('web/getUserPreferences', params);
     }
 
+    getConfigurationPartRev(params: UpperLowerPartRevRequestDTO) {
+        return this.doPut<UpperLowerPartRevResponseDTO>('tc/getConfigurationPartRev', params);
+    }
+
+    createTc(params: TcCreateRequestDTO) {
+        return this.doPut<TcCreateResponseDTO>('tc/create', params);
+    }
+
+    saveCustomDataCalcRunTimeDataForSn(params: SaveCustomDataCalcRunTimeForSnRequestDTO) {
+        return this.doPut<SaveCustomDataCalcRunTimeForSnResponseDTO>('sn/dataCapture/saveCustDataCalcRunTimeForSn', params);
+    }
+
+    getInventoryList(params: TCMInventoryFindFormQueryRequestDTO) {
+        return this.doPut<TCMInventoryListDTO>('tcm/getInventoryList', params);
+    }
+
+    lookupLotCode (params: TraceableConfigurationLotCodeRequestDTO, hideLoadPanel: boolean = false) {
+        return this.doPut<TraceableConfigurationLotCodeResponseDTO>('traceableConfiguration/lookupLotCode', params, hideLoadPanel);
+    }
+
+    validateRecordAssetNumber(params: RecordAssetNumberValidationRequestDTO) {
+        return this.doPut<BaseDTO>('sf/validateRecordAssetInput', params);
+    }
+
+    validateAllRecordAssetElementData(params: ValidateAllRecordAssetElementDataRequestDTO) {
+        return this.doPut<BaseDTO>('sf/validateAllRecordAssetElementData', params);
+    }
+
+    checkEligibilityToShowRevisionChangeWarning(params: SFEInstructionDataRequestDTO) {
+        return this.doPut<CommonBooleanResponseDTO>('sf/checkEligibilityToShowRevisionChangeWarning', params);
+    }
+
+    saveRevisionWarningAcknowledgment(params: SFEInstructionDataRequestDTO) {
+        return this.doPut<CommonBooleanResponseDTO>('sf/saveRevisionWarningAcknowledgment', params);
+    }
+
+    materialAllocationCureValidate(params: WoOperationStepCompletionQtyUpdateRequestDTO) {
+        return this.doPut<MatAllocCureValidationForWoResponseDTO>('sf/validateMaterialCureForWorkOrder', params);
+    }
+
+    getAllOpenGroupsByBusinessUnit(params: BaseRequestDTO) {
+        return this.doPut<GetAllOpenGroupsResponseDTO>('sf/getAllOpenGroupsByBu', params);
+    }
+
+    getSfeGroupManagemenWoListing(params: GetGroupManagementWoListRequestDTO) {
+        return this.doPut<GetGroupManagementWoListResponseDTO>('sf/getGroupManagementWoListing', params);
+    }
+
+    getSfeInstructionDataForGroupManagement(params: SfeInstructionDataForGroupManagementRequestDTO) {
+        return this.doPut<SfeInstructinoDataForGroupManagementResponseDTO>('sf/getInstructionDataForGroupManagement', params);
+    }
+
+    groupManagementSetWorkingQuantity(params: SfeSetWorkingQuantityRequestDTO) {
+        return this.doPut<SfeSetWorkingQuantityResponseDTO>('sf/setWorkingQuantity', params);
+    }
+
+    deleteSfeWorkOrderGroupRow(params: SfeWorkOrderGroupDeleteRequestDTO) {
+        return this.doPut<BaseDTO>('sf/deleteSfeWorkOrderGroupRow', params);
+    }
+
+    createSfeWorkOrderGroups(params: SfeWorkOrderGroupsCreateRequestDTO) {
+        return this.doPut<SfeWorkOrderGroupsCreateResponseDTO>('sf/createSfeWorkOrderGroups', params);
+    }
+
+    getSavedElementDataForMultipleSn(params: CustomElementGetSaveDataForMultipleStepsRequestDTO) {
+        return this.doPut<CustomElementGetSaveDataForMultipleStepsRequestDTO>('sn/dataCapture/getSavedDataForMultipleSteps', params);
+    }
+
+    saveSfeGroupNotes(params: SaveSfeGroupNotesRequestDTO) {
+        return this.doPut<SfeWorkOrderGroupsCreateResponseDTO>('sf/saveSfeGroupNotes', params);
+    }
+
+    getCustomElementsFromBothOpAndSpecInst(params: SFEInstructionDataRequestDTO) {
+        return this.doPut<GetCustomElementsFromBothOpAndSpecInstResponseDTO>('sf/getCustomElementsFromBothOpAndSpecInst', params);
+    }
+
+    verifyOpAndGetStepsListForGroupCreation(params: GetOpStepsInfoListForGroupCreationRequestDTO) {
+        return this.doPut<GetOpStepsInfoListForGroupCreationResponseDTO>('sf/verifyOpAndGetStepsListForGroupCreation', params, true);
+    }
+
+    getOriginalOperationGridData() {
+        return this.originalOperationGridData;
+    }
+
+    setOriginalOperationGridData(data) {
+        this.originalOperationGridData = data;
+    }
+
+    unlockBatchRecord(params: SfeBatchLockRequestDTO, cleanup: boolean = false, hideLoadPanel?: boolean) {
+        if (cleanup) {
+            return this.doSyncPut<RecordLockingResponseDTO>('sf/unlockBatchRecord', params, hideLoadPanel);
+        } else {
+            return this.doPut<RecordLockingResponseDTO>('sf/unlockBatchRecord', params, hideLoadPanel);
+        }
+    }
+
+    lockBatchRecord(params: SfeBatchLockRequestDTO) {
+        return this.doPut<RecordLockingResponseDTO>('sf/lockBatchRecord', params, true);
+    }
+
+    getSfeMultipleOperationClockOnWarningData(params: SFEClockRequestDTO) {
+        return this.doPut<GetSfeMultipleOperarionClockWarningDataResponseDTO>('sf/getMultipleOperationClockWarningData', params);
+    }
+
+    getBatchInformationForWorkOrders(params: BatchInformationForWorkOrdersRequestDTO) {
+        return this.doPut<SFEWorkOrderListResponseDTO>('sf/getBatchInformationForWorkOrders', params);
+    }
+
+    validateOperationCodeForGroupCreation(params: OperationCodeRequestDTO) {
+        return this.doPut<GetOperationRecordResponseDTO>('sf/validateOperationCodeForGroupCreation', params);
+    }
+
+    getOpAndWoSpecificStepsListForGroupCreation(params: GetOpStepsInfoListForGroupCreationRequestDTO) {
+        return this.doPut<GetOpStepsInfoListForGroupCreationResponseDTO>('sf/getOpAndWoSpecificStepsListForGroupCreation', params);
+    }
+
+    getSfeOperationQuickGridData() {
+        return this.sfeOperationQuickGridData;
+    }
+
+    setSfeOperationQuickGridData(data) {
+        this.sfeOperationQuickGridData = data;
+    }
 
 }
