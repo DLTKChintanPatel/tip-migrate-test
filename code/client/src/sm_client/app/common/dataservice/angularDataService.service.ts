@@ -1905,6 +1905,10 @@ import { ReassignAuditResponseDTO } from './dto/reassignAuditResponseDTO.model';
 import { SavedCriteriaListResponseDTO } from './dto/savedCriteriaListResponseDTO.model';
 import { SupplierMonthlyResultRequestDTO } from './dto/supplierMonthlyResultRequestDTO.model';
 import { SupplierMonthlyResultResponseDTO } from './dto/supplierMonthlyResultResponseDTO.model';
+import { GtCommCritHistRequestDTO } from './dto/gtCommCritHistRequestDTO.model';
+import { GtCommCritHistResponseListDTO } from './dto/gtCommCritHistResponseListDTO.model';
+import { GtCriteriaReqToolListRequestDTO } from './dto/gtCriteriaReqToolListRequestDTO.model';
+import { GtCriteriaReqToolListResponseDTO } from './dto/gtCriteriaReqToolListResponseDTO.model';
 
 
 const HTTP = new WeakMap();
@@ -8190,5 +8194,21 @@ getExportLicenseAuditTrailData(params: ExportLicenseGetRequestDTO) {
 
     getMonthlyResultsByCalcTypeLists(params: SupplierMonthlyResultRequestDTO) {
         return this.doPut<SupplierMonthlyResultResponseDTO>('SupplierPerformance/getMonthlyResultsByCalcType', params);
+    }
+
+    saveOrUpdateCommonCalibration(params: GtCommCritRequestDTO) {
+        return this.doPut<GtCommCritResponseDTO>("cm/saveOrUpdateCommonCalibration", params);
+    }
+
+    deleteCommonCalibration(params: GtCommCritRequestDTO) {
+        return this.doPut<GtCommCritResponseDTO>("cm/deleteGtCommCrit", params);
+    }
+
+    getGtCriteriaReqToolList(params: GtCriteriaReqToolListRequestDTO) {
+        return this.doPut<GtCriteriaReqToolListResponseDTO>("gt/getGtCriteriaReqToolList", params);
+    }
+
+    getCommonCalibrationHist(params: GtCommCritHistRequestDTO) {
+        return this.doPut<GtCommCritHistResponseListDTO>("cm/getCommonCalibrationHist", params);
     }
 }

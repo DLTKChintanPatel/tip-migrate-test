@@ -116,6 +116,7 @@ import { DmProcessModule } from "./documentManagement/dmProcess/dmProcess.module
 
 import { ChTypeModule } from "./complaintHandling/chAdministration/chModuleSetup/chType/chType.module";
 import { AuditProcessModule } from "./auditProcess/auditProcess.module";
+import { CommonCalibrationModule } from "./codeMaintenance/commonCalibrationAngular/commonCalibration.module";
 
 
 @NgModule({
@@ -237,6 +238,7 @@ import { AuditProcessModule } from "./auditProcess/auditProcess.module";
     RiSpecificCriteriaModule,
     DmProcessModule,
     AuditProcessModule,
+    CommonCalibrationModule,
   ],
   entryComponents: []
 })

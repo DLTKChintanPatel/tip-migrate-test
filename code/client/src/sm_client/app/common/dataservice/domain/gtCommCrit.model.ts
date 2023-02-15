@@ -1,4 +1,5 @@
-export interface GtCommCrit {
+import { DomainBase } from '../domain/domainBase.model';
+export interface GtCommCrit extends DomainBase {
     gtCommCritPk?: number;
     critSn?: number;
     critCode?: string;
@@ -6,7 +7,7 @@ export interface GtCommCrit {
     critDesc?: string;
     measurementReq?: string;
     alwNumValues?: string;
-    critDate?: Date;
+    critDate?: string;
     whoModified?: string;
     specMin?: number;
     specMax?: number;
@@ -23,7 +24,7 @@ export interface GtCommCrit {
     appliesToPmNewArticle?: string;
     appliesToPmMonthly?: string;
     appliesToPmQuarterly?: string;
-    appliesToPmSemiAnnual?: number;
+    appliesToPmSemiAnnual?: string;
     appliesToPmAnnual?: string;
     attachmentGrpTemplate?: number;
     appliesToPmWeekly?: string;
