@@ -5,12 +5,12 @@ import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import DataService from '../../../common/dataservice/dataService';
 import lodash from 'lodash';
-import {UIRouter} from '@uirouter/angular';
+import {StateParams, UIRouter} from '@uirouter/angular';
 import BaseComponentController from '../../baseComponent.controller';
 import { OperationCodeService } from './operationCode.service';
 import { OperationCodeDomain } from './operationCode.domain';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
-import { MdManufacturingPlanDomain } from '../../masterData/mdManufacturingPlan/mdManufacturingPlantemp.domain';
+import { MdManufacturingPlanDomain } from '../../masterData/mdManufacturingPlan/mdManufacturingPlan.domain';
 import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from './../../common/enums-angular';
 import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 import { hideModal, showModal } from '../../../utils/htmlComponentUtils'
@@ -22,8 +22,6 @@ import { sfePwAdminResponseDTO } from '../../../common/dataservice/dto/sfePwAdmi
 import { GridHelper } from '../../tipBasicComponents/grid/gridHelper.util';
 import { map } from 'rxjs/operators';
 import { isNullOrEmpty } from '../../../utils/objectUtils';
-
-
 @Component({
 	selector: 'operation-code',
     templateUrl: './operationCode.html'
@@ -58,6 +56,7 @@ export class OperationCodeComponent extends  BaseComponentController implements 
     defectCodeRelationState: string;
     @ViewChild(GridComponent) operationCodeAuditGrid: GridComponent;
     gridHelper: GridHelper;
+    stateParams: StateParams;
   
     constructor(operationCodeservice : OperationCodeService, dataService : DataService, operationcodedomain : OperationCodeDomain, mdManufacturingPlanDomain : MdManufacturingPlanDomain, messageDialogBoxService : MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService, angularDataService: AngularDataService ) {
        super("operationCode", dataService, uiRouter, operationcodedomain,  tipSharedService);
@@ -69,6 +68,7 @@ export class OperationCodeComponent extends  BaseComponentController implements 
         this.operationCodeservice = operationCodeservice;
         this.vari = this.angularDataService.returnLanguage();
         this.uiRouter = uiRouter;
+        this.stateParams = this.tipSharedService.uiRouter.globals.params;
         // if(!this.userData.menuAccessMap.SFEfrmGOperation828){
         //     this.warningMessage = "You are not authorized to access operation Codes";
         //     this.$state.go('error', {data: this.warningMessage });
@@ -102,6 +102,10 @@ export class OperationCodeComponent extends  BaseComponentController implements 
 
         let self = this;
 
+        if (this.stateParams && this.stateParams.accessType) {
+            this.domain.accessType = this.stateParams.accessType;
+        }
+
         let mdMenuAccess = this.userData &&  this.userData.menuAccessMap.MDfrmOperation953
             ? this.userData.menuAccessMap.MDfrmOperation953.accessType : "N";
 
@@ -134,7 +138,7 @@ export class OperationCodeComponent extends  BaseComponentController implements 
         this.approvalStateUrl = "app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode.mdmanufacturingplanoperationcodeapprovals";
         if (!this.isFromMfgPlan) {
             this.approvalStateUrl = "app.operationcode.operationcodeapprovals";
-            this.mdManufacturingPlanDomain = {};
+           // this.mdManufacturingPlanDomain = {};
         } else {
             this.displayDetail = false;
             this.domain.accessType = this.userData.menuAccessMap.SFEfrmManufacturingPlan822 ? this.userData.menuAccessMap.SFEfrmManufacturingPlan822.accessType : "N";
@@ -411,8 +415,6 @@ export class OperationCodeComponent extends  BaseComponentController implements 
         });
     }
 
-    //&& !this.mdManufacturingPlanDomain.ifMfgPlanLatest() 
-    //Need to add this condition after ticket TWJ-9139
     disableAddToPlan() {
         return lodash.isEqual(this.domain.currentSelectedOperationRecord, {})
         || this.domain.currentSelectedOperationRecord == null
@@ -421,13 +423,12 @@ export class OperationCodeComponent extends  BaseComponentController implements 
         ||  this.mdManufacturingPlanDomain.currentSelectedRecord.planApprovalStatus != "NEW"
         || this.domain.currentSelectedOperationRecord.planNumber != 0
         || this.domain.currentSelectedOperationRecord.commonOperation == "T"
-        || (this.isFromMfgPlan)
+        || (this.isFromMfgPlan && !this.mdManufacturingPlanDomain.ifMfgPlanLatest())
         || (this.isFromMfgPlan && (!this.userData.menuAccessMap.SFEfrmManufacturingPlan822 || this.userData.menuAccessMap.SFEfrmManufacturingPlan822.accessType != 'E'))
         ;
     }
 
-    //&& !this.mdManufacturingPlanDomain.ifMfgPlanLatest()
-    //Need to add this condition after ticket TWJ-9139
+  
     disabledCopyOperation() {
         return this.domain.accessType != 'E'
         || lodash.isEqual(this.domain.currentSelectedOperationRecord, {})
@@ -435,7 +436,7 @@ export class OperationCodeComponent extends  BaseComponentController implements 
         || !this.domain.currentSelectedOperationRecord.operationCode
         || this.domain.currentSelectedOperationRecord.rstatus == 'I'
         || (this.objectIsEmpty(this.mdManufacturingPlanDomain) ? false : this.mdManufacturingPlanDomain.currentSelectedRecord.planApprovalStatus != "NEW")
-        || (this.isFromMfgPlan)
+        || (this.isFromMfgPlan && !this.mdManufacturingPlanDomain.ifMfgPlanLatest())
         || (this.isFromMfgPlan && (!this.userData.menuAccessMap.SFEfrmManufacturingPlan822 || this.userData.menuAccessMap.SFEfrmManufacturingPlan822.accessType != 'E'))
         ;
     }

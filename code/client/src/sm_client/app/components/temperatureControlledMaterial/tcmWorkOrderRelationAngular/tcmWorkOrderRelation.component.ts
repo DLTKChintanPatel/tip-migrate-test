@@ -1,5 +1,3 @@
-import { TCMWOValidateRequestDTO } from './../../../common/dataservice/dto/tCMWOValidateRequestDTO.model';
-import { TCMWOPatchRelationsRequestDTO } from './../../../common/dataservice/dto/tCMWOPatchRelationsRequestDTO.model';
 'use restrict';
 import lodash from 'lodash';
 import { GridComponent } from './../../tipBasicComponents/grid/grid.component';
@@ -12,6 +10,11 @@ import { TipDownloadFileComponent } from 'src/sm_client/app/components/tipBasicC
 import { TCMWORelationDTO } from './../../../common/dataservice/dto/tCMWORelationDTO.model';
 import { dateToFrmtDateDetailed } from 'src/sm_client/app/utils/dateUtils';
 import { KeyDownEvent } from 'devextreme/ui/text_box';
+import { openWorkOrderFindForm } from '../../common/workOrderFindForm/workOrderFindForm.controller';
+import { LazyLoadedChildHelper } from './../../../sharedTools/LazyLoadedChildHelper';
+import { WorkOrderFindFormComponent } from './../../common/findFormAngular/workOrderFindForm/workOrderFindForm.component';
+import { TCMWOValidateRequestDTO } from './../../../common/dataservice/dto/tCMWOValidateRequestDTO.model';
+import { TCMWOPatchRelationsRequestDTO } from './../../../common/dataservice/dto/tCMWOPatchRelationsRequestDTO.model';
 
 type currentMetaType = {
     intent?: string;
@@ -26,6 +29,11 @@ export class TcmWorkOrderRelationComponent extends TcmWorkOrderRelationCommonCon
     isScreenReadOnly: boolean;
     @ViewChild(GridComponent) tcmWorkOrderRelationListComponent: GridComponent;
     @ViewChild(TipDownloadFileComponent) tipDownloadFileComponent: TipDownloadFileComponent;
+
+    workOrderFindForm = new LazyLoadedChildHelper<WorkOrderFindFormComponent>();
+    @ViewChild(WorkOrderFindFormComponent) set workOrderFindFormInit(element: WorkOrderFindFormComponent) {
+        this.workOrderFindForm.componentSetter(element);
+    }
 
     constructor(public domain: TcmWorkOrderRelationDomain,
         public tipSharedService: TipSharedService,
@@ -358,12 +366,11 @@ export class TcmWorkOrderRelationComponent extends TcmWorkOrderRelationCommonCon
         this.domain.currentInputField.childWorkOrder = "";
     }
 
-    parentWorkOrderFindForm() {
-        // openWorkOrderFindForm(this, 'parent');
-    }
-
-    childWorkOrderFindForm() {
-        // openWorkOrderFindForm(this, 'child');
+    openWorkOrderFindForm(target: string) {
+        this.workOrderFindForm.loadComponent()
+        .then(component => {
+            component.showFindForm(false, false, target);
+        });
     }
 
     queryData() {

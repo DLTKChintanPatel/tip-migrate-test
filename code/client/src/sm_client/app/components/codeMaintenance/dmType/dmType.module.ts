@@ -16,6 +16,7 @@ import { DmTypeIntegrationModule } from "./dmTypeIntegration/dmTypeIntegration.m
 import { DmTypeListModule } from "./dmTypeList/dmTypeList.module";
 import { DmTypeValidationModule } from "./dmTypeValidation/dmTypeValidation.module";
 import { DmTypeVoidRevReassignModule } from "./dmTypeVoidRevReassign/dmTypeVoidRevReassign.module";
+import { DmTypeUiConfigModule } from "./dmTypeUiConfig/dmTypeUiConfig.module";
 
 @NgModule({
   imports: [
@@ -36,7 +37,8 @@ import { DmTypeVoidRevReassignModule } from "./dmTypeVoidRevReassign/dmTypeVoidR
     DmTypeCodeUsageModule,
     DmTypeCategoryRelationModule,
     DmTypeApprovalGroupModule,
-    DmTypeActivationModule
+    DmTypeActivationModule,
+    DmTypeUiConfigModule
   ],
   declarations: [ DmType ],
   entryComponents: []

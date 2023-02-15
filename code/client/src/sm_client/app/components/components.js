@@ -19,10 +19,10 @@ import './serializedTestInspection/snProcess/viewDpmResults/viewDpmResults';
 import './serializedTestInspection/snModuleSetup/snParams/snParams';
 // import './serializedTestInspection/snModuleSetup/snNotificationTemplate1/snNotificationTemplate';
 // import './nonconformance/ncAdministration/ncTypeSetup/ncTypeSetup';
-import './complaintHandling/complaintHandling';
+// import './complaintHandling/complaintHandling';
 import './transfer/transfer';
 import './dashboard/dashboard';
-import './auditProcess/auditProcess';
+// import './auditProcess/auditProcess';
 import './supplierCategory/supplierCategory';
 import './codeMaintenance/codeMaintenance';
 //import './codeMaintenance/operationCodeOld/operationCode';
@@ -118,7 +118,7 @@ import checkOutTransaction from './gageAndTool/process/transactions/checkOutTran
 import './codeMaintenance/assetTransaction/assetTransaction';
 //import './codeMaintenance/issuetoUpdate/issuetoUpdate';
 // import './complaintHandling/chAdministration/chModuleSetup/chLetterType/chLetterType';
-import chEscalation from './complaintHandling/chAdministration/chGeneral/chEscalation/chEscalation';
+// import chEscalation from './complaintHandling/chAdministration/chGeneral/chEscalation/chEscalation';
 // import './complaintHandling/chAdministration/chReports/chReports';
 import './codeMaintenance/dmHeaderPage/dmHeaderPage';
 import './gtProcess/gtProcess';
@@ -158,8 +158,7 @@ import fmeEscalation from './failureModeEffects/fmeAdministration/fmeGeneral/fme
 // import detectionControl from './codeMaintenance/detectionControl/detectionControl';
 // import preventionControl from './codeMaintenance/preventionControl/preventionControl';
 // import failureMode from './codeMaintenance/failureMode/failureMode';
-import cmType from './changeManagement/cmAdministration/cmModuleSetup/cmType/cmType';
-import changeManagement from './changeManagement/changeManagement';
+//import changeManagement from './changeManagement/changeManagement';
 //import cmReports from './changeManagement/cmReports/cmReports';
 import events from './codeMaintenance/events/events';
 import logEvents from './logEvents/logEvents';
@@ -173,7 +172,7 @@ import ipLotCertificationLetter from './ipInspect/ipReport/ipLotCertificationLet
 import stepOrderFindFormModule from './common/stepOrderFindForm/stepOrderFindForm';
 
 export default angular.module('app.components', [
-    'app.complainthandling',
+    // 'app.complainthandling',
     // 'app.nctypesetup',
     //'app.contracttoprogramrelation',
     //'app.defectlocationtodefectrelation',
@@ -183,7 +182,7 @@ export default angular.module('app.components', [
     'app.projecttoncrapprovalrelation',
     // 'dayofweek',
     'app.traceableelementtransactions',
-    'app.auditprocess',
+    // 'app.auditprocess',
     // 'app.auditscheduling',
     //'app.operationcode',
     'dashboard',
@@ -334,8 +333,7 @@ export default angular.module('app.components', [
     // detectionControl.name,
     // preventionControl.name,
     // failureMode.name,
-    cmType.name,
-    changeManagement.name,
+    //changeManagement.name,
     events.name,
     dmViewer.name,
     logEvents.name,

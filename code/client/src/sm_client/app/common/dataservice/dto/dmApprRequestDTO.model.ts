@@ -11,6 +11,6 @@ export interface DmApprRequestDTO extends BaseRequestDTO {
     businessUnit?: string;
     isNew?: boolean;
     groupId?: string;
-    false?: boolean;
+    byPassPntControl?: boolean;
     reassignTo?: string;
 }

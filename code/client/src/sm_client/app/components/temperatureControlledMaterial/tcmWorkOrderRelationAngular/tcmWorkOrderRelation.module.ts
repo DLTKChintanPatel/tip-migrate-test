@@ -6,12 +6,14 @@ import { CommonModule } from "@angular/common";
 import { NgModule } from "@angular/core";
 import { FormsModule } from '@angular/forms';
 import { TcmWorkOrderRelationListModule } from "./tcmWorkOrderRelationList/tcmWorkOrderRelationList.module";
+import { WorkOrderFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/workOrderFindForm/workOrderFindForm.module';
 
 @NgModule({
     imports: [ 
         CommonModule,
         FormsModule,
         TipDownloadFileModule,
+        WorkOrderFindFormModule,
         UIRouterModule.forChild({
             states: [
                 tcmWorkOrderRelationState
