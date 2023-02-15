@@ -1,3 +1,4 @@
+<!-- --ignore-html-conversion -->
 <div id="woListGrid" class="white-bk margin-betn-divs">
     <div class="row equal-margin" [hidden]="!domain.fromSfeWoPriorty">
         <div class="col-sm-12 col-md-12 text-center">
@@ -7,6 +8,7 @@
     <div style="margin-top: 5px;">
 
         <tip-grid-angular
+        #woListGrid
         [gridContainer]="woListGridContainer"
         [gridConfig]="woListGridConfig"
         [results]="woListGridData"

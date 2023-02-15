@@ -1,6 +1,6 @@
 import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import lodash from "lodash";
-import { MdWorkOrderDomain } from "../mdWorkOrder.domain";
+import { QueryType, MdWorkOrderDomain } from "../mdWorkOrder.domain";
 import  $log from 'hlog';
 import { WorkOrderFindFormComponent, WorkOrderFindFormEvent } from "../../../common/findFormAngular/workOrderFindForm/workOrderFindForm.component";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
@@ -35,14 +35,13 @@ export class  WOQueryComponent extends MdWorkOrderCommonController implements On
     customerNumberMRUValues: string[];
     allOpenStatusSelected: boolean;
     toggleBtn: string;
-    dataObject: any;
+    dataObject: QueryType = {};
     fracasIdentifierList: string[];
     selectedWOStatusList: string[];
     workOrderQueryResult: WorkOrderQueryResult[];
     woFindField: string;
     gWarehouseList: string[];
     workOrderStatusList: WoStatusType[];
-    workOrderStatusListWithEmptyString: WoStatusType[];
 
     workOrderFindForm = new LazyLoadedChildHelper<WorkOrderFindFormComponent>();
     @ViewChild(WorkOrderFindFormComponent) set workOrderFindFormInit(element: WorkOrderFindFormComponent) {
@@ -184,28 +183,6 @@ export class  WOQueryComponent extends MdWorkOrderCommonController implements On
             }
         ];
 
-        this.workOrderStatusListWithEmptyString = [
-            {
-                "key":     "",
-                "display": ""
-            },
-            {
-                "key":     "REL",
-                "display": this.vari[0].RELEASED
-            },
-            {
-                "key":     "WIP",
-                "display": this.vari[0].STARTED
-            },
-            {
-                "key":     "CLS",
-                "display": this.vari[0].CANCELLED
-            },
-            {
-                "key":     "CMP",
-                "display": this.vari[0].COMPLETE
-            }
-        ];
     }
 
 
@@ -318,7 +295,7 @@ export class  WOQueryComponent extends MdWorkOrderCommonController implements On
         })
     }
 
-    selectWorkOrderFind (data: WorkOrderFindFormEvent) {
+    selectWorkOrderFind (data: WorkOrderFindFormEvent): void {
         this.dataObject[this.woFindField] = data.workOrder;
     }
 
@@ -328,7 +305,7 @@ export class  WOQueryComponent extends MdWorkOrderCommonController implements On
         })
     }
 
-    partNumberFindFormGridClickOK(selectedRow: PartNumberFindFormEvent) {
+    partNumberFindFormGridClickOK(selectedRow: PartNumberFindFormEvent): void {
         this.dataObject.mdPartNumber = selectedRow[0].partNumber;
         this.dataObject.mdPartRevision = selectedRow[0].partRevision;
     }
@@ -431,9 +408,8 @@ export class  WOQueryComponent extends MdWorkOrderCommonController implements On
         }
     }
 
-    setBaseParams(): any {
+    setBaseParams(): WorkOrderQueryRequestDTO {
         return {
-            "loginId":                 this.userData.loginId ? this.userData.loginId : null, 
             "businessUnit":            this.userData.businessUnit ? this.userData.businessUnit : null,
             "RStatus":                 this.dataObject.mdActive ? 'A' : 'I',
             "workOrder":               this.dataObject.mdWorkOrder ? this.dataObject.mdWorkOrder : null,
@@ -466,7 +442,6 @@ export class  WOQueryComponent extends MdWorkOrderCommonController implements On
             "fracasIdentifier":        this.dataObject.mdFracasIdentifier ? this.dataObject.mdFracasIdentifier : null,
             "serialNmber":             this.dataObject.mdSerialNumber ? this.dataObject.mdSerialNumber : null,
             "warehouse":               this.dataObject.mdWareHouse ? this.dataObject.mdWareHouse : null,
-            "mdCurrentSNAssignment":   this.dataObject.mdCurrentSNAssignment == true ? 'T' : (this.dataObject.mdCurrentSNAssignment == false ? 'F' : this.dataObject.mdCurrentSNAssignment),
             "partStdCost":             this.dataObject.mdPartStandardCost ? this.dataObject.mdPartStandardCost : null,
             "actualCost":              this.dataObject.mdActualCost ? this.dataObject.mdActualCost : null,
             "totalIncurredCost":       this.dataObject.mdTotalIncurCost ? this.dataObject.mdTotalIncurCost : null,
@@ -509,12 +484,12 @@ export class  WOQueryComponent extends MdWorkOrderCommonController implements On
         this.dataObject.mdDateAddedToSystem = "";
         this.dataObject.mdSubJobNumber = "";
         this.dataObject.mdCustomerNumber = "";
-        this.dataObject.mdOrderQty = "";
+        this.dataObject.mdOrderQty = null;
         // date released
         this.dataObject.mdDateCompletionScheduled = "";
         this.dataObject.mdContract = "";
-        this.dataObject.mdWOPriority = "";
-        this.dataObject.mdWOOffset = "";
+        this.dataObject.mdWOPriority = null;
+        this.dataObject.mdWOOffset = null;
         this.dataObject.mdPlanner = "";
         this.dataObject.mdProject = "";
         this.dataObject.mdBOMConfigID = "";
@@ -527,17 +502,17 @@ export class  WOQueryComponent extends MdWorkOrderCommonController implements On
         this.dataObject.mdWareHouse = "";
         this.dataObject.mdSerialNumber = "";
         this.dataObject.mdCurrentSNAssignment = undefined;
-        this.dataObject.mdPartStandardCost = "";
-        this.dataObject.mdActualCost = "";
-        this.dataObject.mdTotalIncurCost = "";
+        this.dataObject.mdPartStandardCost = null;
+        this.dataObject.mdActualCost = null;
+        this.dataObject.mdTotalIncurCost = null;
         this.dataObject.mdRoutingTemplateUsed = "";
-        this.dataObject.mdRoutingTemplateRev = "";
-        this.dataObject.mdRoutingNum = "";
+        this.dataObject.mdRoutingTemplateRev = null;
+        this.dataObject.mdRoutingNum = null;
         this.dataObject.mdMRPRev = "";
         this.dataObject.routingReleased = undefined;
         this.dataObject.fromHost = undefined;
         this.dataObject.mdWOTemplateUsed = "";
-        this.dataObject.mdWOTemplateRev = "";
+        this.dataObject.mdWOTemplateRev = null;
         this.dataObject.mdRoutingType = "";
         this.dataObject.mdDateReleasedFrom = null;
         this.dataObject.mdDateReleasedTo = null;
@@ -545,8 +520,8 @@ export class  WOQueryComponent extends MdWorkOrderCommonController implements On
         this.dataObject.mdDateCompletionScheduledTo = null;
         this.dataObject.mdDateAddedToSystemFrom = null;
         this.dataObject.mdDateAddedToSystemTo = null;
-        this.dataObject.planNumber = "";
-        this.dataObject.planRevision = "";
+        this.dataObject.planNumber = null;
+        this.dataObject.planRevision = null;
         this.dataObject.alternate = "";
         this.dataObject.taskName = "";
         this.dataObject.planningGroup = "";
@@ -554,9 +529,12 @@ export class  WOQueryComponent extends MdWorkOrderCommonController implements On
         this.dataObject.groupNumber = "";
         this.dataObject.priority = "";
         this.dataObject.projectPriorityRating = "";
-        this.dataObject.prioritySequence = "";
-        this.dataObject.hostWorkOrderPriority = "";
+        this.dataObject.prioritySequence = null;
+        this.dataObject.hostWorkOrderPriority = null;
         this.dataObject.mdActive = true;
+        this.selectedWOStatusList = [ "REL", "WIP"];
+        this.allOpenStatusSelected = true;
+        this.toggleBtn = this.vari[0].CLEAR;
     }
 
     selectAllOpenStatus(): void {
@@ -584,6 +562,3 @@ type WoStatusType = {
 }
 
 
-interface WorkOrderQueryRequestDTOMru extends WorkOrderQueryRequestDTO {
-
-}

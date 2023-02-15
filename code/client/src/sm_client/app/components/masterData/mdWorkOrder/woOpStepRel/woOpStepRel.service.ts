@@ -82,7 +82,7 @@ export class WOOpStepRelService {
                 "customizeText": (e) => e.value ? lodash.upperCase(e.value as string) : null, 
                 "allowEditing":  false,
                 "cssClass":      'readonly',
-                "cellTemplate": 'deptCodeViewTemplate',
+                "cellTemplate": 'findFormDataViewTemplate',
                 
             },
             {
@@ -173,8 +173,8 @@ export class WOOpStepRelService {
                 "caption":      lang.DEPARTMENT_CODE,
                 "allowEditing": planNumber == 0,
                 "cssClass":     planNumber != 0 ? 'readonly' : null,
-                "editCellTemplate": 'deptCodeEditTemplate',
-                "cellTemplate": "deptCodeViewTemplate",
+                "editCellTemplate": 'findFormDataEditTemplate',
+                "cellTemplate": "findFormDataViewTemplate",
             },
             {
                 "alignment":    'center', //can edit
@@ -182,8 +182,8 @@ export class WOOpStepRelService {
                 "caption":      lang.WORK_CENTER,
                 "allowEditing": planNumber == 0,
                 "cssClass":     planNumber != 0 ? 'readonly' : null,
-                "editCellTemplate": 'deptCodeEditTemplate',
-                "cellTemplate": "deptCodeViewTemplate",
+                "editCellTemplate": 'findFormDataEditTemplate',
+                "cellTemplate": "findFormDataViewTemplate",
             },
             {
                 "alignment":    'center',
@@ -235,8 +235,8 @@ export class WOOpStepRelService {
                 "caption":      lang.PROCESS_CODE,
                 "allowEditing": planNumber == 0,
                 "cssClass":     planNumber != 0 ? 'readonly' : null,
-                "editCellTemplate": 'deptCodeEditTemplate',
-                "cellTemplate": "deptCodeViewTemplate",
+                "editCellTemplate": 'findFormDataEditTemplate',
+                "cellTemplate": "findFormDataViewTemplate",
             },
             {
                 "alignment":    'center', //can edit
@@ -244,8 +244,8 @@ export class WOOpStepRelService {
                 "caption":      lang.TOOL_NUMBER,
                 "allowEditing": planNumber == 0,
                 "cssClass":     planNumber != 0 ? 'readonly' : null,
-                "editCellTemplate": 'deptCodeEditTemplate',
-                "cellTemplate": "deptCodeViewTemplate",
+                "editCellTemplate": 'findFormDataEditTemplate',
+                "cellTemplate": "findFormDataViewTemplate",
             },
             {
                 "alignment":    'center', //can edit
@@ -253,8 +253,8 @@ export class WOOpStepRelService {
                 "caption":      lang.SKILL_LEVEL,
                 "allowEditing": planNumber == 0,
                 "cssClass":     planNumber != 0 ? 'readonly' : null,
-                "editCellTemplate": 'deptCodeEditTemplate',
-                "cellTemplate": "deptCodeViewTemplate",
+                "editCellTemplate": 'findFormDataEditTemplate',
+                "cellTemplate": "findFormDataViewTemplate",
             },
             {
                 "alignment":          'center',

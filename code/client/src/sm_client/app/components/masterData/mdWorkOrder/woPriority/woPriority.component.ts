@@ -7,7 +7,6 @@ import { SfePriorityResponseDTO } from "src/sm_client/app/common/dataservice/dto
 import { UpdateOrSaveSfePriorityRequestDTO } from "src/sm_client/app/common/dataservice/dto/updateOrSaveSfePriorityRequestDTO.model";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import { dateToFrmtDate, dateToFrmtDateDetailedWithoutAmPm, frmtDateDetailedToDate } from "src/sm_client/app/utils/dateUtils";
 import { isNullOrEmpty, objectIsEmpty } from "src/sm_client/app/utils/objectUtils";
 import { ContractFindFormComponent, ContractFindFormEvent } from "../../../common/findFormAngular/contractFindForm/contractFindForm.component";
 import { ProjectFindFormComponent, ProjectFindFormEvent } from "../../../common/findFormAngular/projectFindForm/projectFindForm.component";
@@ -25,7 +24,7 @@ export class WOPriorityComponent extends MdWorkOrderCommonController implements 
     recordEdited: boolean;
     sfePriority: SfePriority = {};
     curresntSfePriority: SfePriority = {};
-    workOrderData: WorkOrderType = {};
+    workOrderData: WorkOrderQueryResultMod = {};
     prioritySequence: number;
     isLoading: boolean;
 
@@ -234,54 +233,6 @@ export class WOPriorityComponent extends MdWorkOrderCommonController implements 
         });
     }
 
-    convertDates( elem ): void {
-        if ( elem.adddate ) {
-            elem.adddate = new Date(elem.adddate);
-        }
-        if ( elem.jobdate ) {
-            elem.jobdate = new Date(elem.jobdate);
-        }
-        if ( elem.schCompleteDate ) {
-            elem.schCompleteDate = new Date(elem.schCompleteDate);
-        }
-        if ( elem.configEffDate ) {
-            elem.configEffDate = new Date(elem.configEffDate);
-        }
-        if ( elem.dateModifiedRouting ) {
-            elem.dateModifiedRouting = frmtDateDetailedToDate(new Date(elem.dateModifiedRouting));
-        }
-        if ( elem.hostLastImportDate ) {
-            elem.hostLastImportDate = new Date(elem.hostLastImportDate);
-        }
-    }
-
-    convertDatesForServer( elem ) {
-        let newElem = lodash.cloneDeep(elem);
-        if ( newElem.adddate ) {
-            newElem.adddate = dateToFrmtDate(newElem.adddate);
-        }
-        if ( newElem.jobdate ) {
-            newElem.jobdate = dateToFrmtDate(newElem.jobdate);
-        }
-        if ( newElem.schCompleteDate ) {
-            newElem.schCompleteDate = dateToFrmtDate(newElem.schCompleteDate);
-        }
-        if ( newElem.configEffDate ) {
-            newElem.configEffDate = dateToFrmtDate(newElem.configEffDate);
-        }
-        if ( newElem.dateModifiedRouting ) {
-            newElem.dateModifiedRouting = frmtDateDetailedToDate(newElem.dateModifiedRouting);
-        }
-        if ( newElem.hostLastImportDate ) {
-            newElem.hostLastImportDate = dateToFrmtDate(newElem.hostLastImportDate);
-        }
-        return newElem;
-    }
-
-    dateToFrmtDateDetailedWithoutAmPm(date: Date): string {
-        return dateToFrmtDateDetailedWithoutAmPm(date)
-    }
-
     getProjectData(isProjectChanged: boolean): void {
         if (!isNullOrEmpty(this.workOrderData.project)) {
             let params = {
@@ -339,8 +290,3 @@ export class WOPriorityComponent extends MdWorkOrderCommonController implements 
         }
     }
 }
-
-interface WorkOrderType extends WorkOrderQueryResultMod {
-    projectDesc?: string
-} 
-

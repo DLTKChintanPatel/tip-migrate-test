@@ -1,6 +1,6 @@
 import { AfterViewInit, Component, OnDestroy, OnInit } from "@angular/core";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import { MdWorkOrderDomain } from "./mdWorkOrder.domain";
+import { MdWorkOrderDomain, WorkOrderQueryResultMod } from "./mdWorkOrder.domain";
 import { MdWorkOrderService } from "./mdWorkOrder.service";
 import { MdWorkOrderCommonController } from "./mdWorkOrderCommon.controller";
 import $log from 'hlog';
@@ -368,7 +368,7 @@ export class  MdWorkOrderComponent extends MdWorkOrderCommonController implement
         }
     }
 
-    setCurrentRecord(rowData: any, rowIndex: number): void {
+    setCurrentRecord(rowData: WorkOrderQueryResultMod, rowIndex: number): void {
         $log.info("setSelectedWorkOrderData");
         this.domain.currentWoRecordIndex = rowIndex;
         this.domain.selectedListRow = rowData;
@@ -421,12 +421,12 @@ export class  MdWorkOrderComponent extends MdWorkOrderCommonController implement
         }
     }
 
-    getMdSetup(): any {
+    getMdSetup(): void {
         let params: pwAdminRequestDTO = {
             "loginId":      this.userData.loginId,
             "businessUnit": this.userData.businessUnit,
         };
-        return this.mdWorkOrderService.getSFEPwAdmin(params)
+        this.mdWorkOrderService.getSFEPwAdmin(params)
             .subscribe(data => {
                 this.domain.sfeSetup = data.sfePwAdmin;
             });

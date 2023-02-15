@@ -1,7 +1,7 @@
 import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import lodash from "lodash";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import { dateToFrmtDate, dateToFrmtDateDetailed, dateToFrmtDateYyyyMmDd, frmtDateDetailedToDate } from "src/sm_client/app/utils/dateUtils";
+import { dateToFrmtDateDetailed, dateToFrmtDateDetailedWithoutAmPm, dateToFrmtDateYyyyMmDd } from "src/sm_client/app/utils/dateUtils";
 import { isNullOrEmpty, objectIsEmpty } from "src/sm_client/app/utils/objectUtils";
 import { MdWorkOrderDomain, WorkOrderQueryResultMod } from "../mdWorkOrder.domain";
 import { WorkOrderService } from "./workOrder.service";
@@ -33,7 +33,7 @@ import { MdWorkOrderCommonController } from "../mdWorkOrderCommon.controller";
 })
 export class WorkOrderComponent extends MdWorkOrderCommonController implements OnInit, OnDestroy {
 
-    workOrderData: WorkOrderType;
+    workOrderData: WorkOrderQueryResultMod;
     partNumberMRUValues: string[]; 
     customerNumberMRUValues: string[];
     workOrderMRUValues: string[];
@@ -163,7 +163,7 @@ export class WorkOrderComponent extends MdWorkOrderCommonController implements O
             this.workOrderData.whoModifiedRouting = this.userData.loginId;
             this.workOrderData.planApprovalStatus = "APPROVED";
             this.workOrderData.routeNumber = 1;
-            let currentDate = frmtDateDetailedToDate(new Date());
+            let currentDate = dateToFrmtDateDetailedWithoutAmPm(new Date());
             this.workOrderData.dateModifiedRouting = currentDate;
         }
         this.getWoStepRelationData();
@@ -230,7 +230,7 @@ export class WorkOrderComponent extends MdWorkOrderCommonController implements O
                         this.workOrderData.workOrderType = data.typeList[0].workOrderType;
                     }
                     data.typeList.forEach( (item) => {
-                        let obj: any = {};
+                        let obj: StatusType = {};
                         obj.id = item.workOrderType;
                         obj.name = item.workOrderType + (item.workOrderTypeDesc ? " - " + item.workOrderTypeDesc : "");
                         tempList.push(obj);
@@ -412,28 +412,7 @@ export class WorkOrderComponent extends MdWorkOrderCommonController implements O
         }
     }
 
-    convertDatesForServer( elem ): any {
-        let newElem = lodash.cloneDeep(elem);
-        if ( newElem.adddate ) {
-            newElem.adddate = dateToFrmtDate(newElem.adddate);
-        }
-        if ( newElem.jobdate ) {
-            newElem.jobdate = dateToFrmtDate(newElem.jobdate);
-        }
-        if ( newElem.schCompleteDate ) {
-            newElem.schCompleteDate = frmtDateDetailedToDate(newElem.schCompleteDate);
-        }
-        if ( newElem.configEffDate ) {
-            newElem.configEffDate = dateToFrmtDate(newElem.configEffDate);
-        }
-        if ( newElem.dateModifiedRouting ) {
-            newElem.dateModifiedRouting = frmtDateDetailedToDate(newElem.dateModifiedRouting);
-        }
-        if ( newElem.hostLastImportDate ) {
-            newElem.hostLastImportDate = dateToFrmtDate(newElem.hostLastImportDate);
-        }
-        return newElem;
-    }
+   
 
     checkViewOnlyState(): void {
         this.viewOnlyState = this.domain.screenIsViewOnly ||
@@ -937,13 +916,4 @@ type StatusType = {
     id?: string,
     name?: string,
     disabled?: boolean
-}
-
-interface WorkOrderType extends WorkOrderQueryResultMod {
-    templateRoutingSeqIdUsed?: number;
-    templateRouteRevUsed?: number;
-    templateRouteNumberUsed?: number;
-    routeCodeSn?: number
-
-
 }

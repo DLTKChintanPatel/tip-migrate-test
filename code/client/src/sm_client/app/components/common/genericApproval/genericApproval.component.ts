@@ -7,7 +7,7 @@ import { GenericApprovalService } from "./genericApproval.service";
 import $log from 'hlog';
 import { GridComponent } from "../../tipBasicComponents/grid/grid.component";
 import { dateToFrmtDateDetailedWithoutAmPm } from "src/sm_client/app/utils/dateUtils";
-import { hideModal, showModal } from "src/sm_client/app/utils/htmlComponentUtils";
+import { hideModal, makeModalResizableAndDraggable, showModal } from "src/sm_client/app/utils/htmlComponentUtils";
 import lodash from "lodash";
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from "src/sm_client/app/utils/dxUtils/dxHtmlUtils";
 import { CreateUpdatePlanApprovalRequestDTO } from "src/sm_client/app/common/dataservice/dto/createUpdatePlanApprovalRequestDTO.model";
@@ -155,16 +155,7 @@ export class GenericApprovalComponent extends BaseComponentController implements
             '#approvalCommentsModel'
         ];
         for (let id of ids) {
-            // let a: any =  $(id).find('.modal-content');
-            // a.resizable({ "minWidth": 400, "handles": 'e' })
-
-            // $(id).find('.modal-content').resizable({ "minWidth": 400, "handles": 'e' });
-            // $(id).find('.modal-dialog').draggable({ "handle": '.modal-header' }); 
-            $(id).on('show.bs.modal',  () => {
-                $(this).find('.modal-body').css({
-                    'max-height': '100%'
-                });
-            });
+            makeModalResizableAndDraggable(id);
             $(id).on('shown.bs.modal',  () => {
                 $(document).off('focusin.modal');
             });
@@ -646,7 +637,7 @@ export class GenericApprovalComponent extends BaseComponentController implements
         } else if (this.checkLoginId) {
             this.checkLoginId = false;
             hideModal("#changeApprovalModel");
-            let params = {
+            let params: WorkOrderApprovalValidationRequestDTO = {
                 "project":      this.parentObject.project,
                 "loginId":      this.ApprUserName,
                 "businessUnit": this.userData.businessUnit
@@ -672,7 +663,7 @@ export class GenericApprovalComponent extends BaseComponentController implements
                     }
                 });
         } else {
-            let params = {
+            let params: ValidateApprovedGrpRequestDTO = {
                 "loginid":            this.ApprUserName,
                 "passwd":             this.ApprPassword,
                 "businessUnit":       this.userData.businessUnit,

@@ -15,7 +15,6 @@ import { ProcessFindFormComponent, ProcessFindFormEvent } from "../../../common/
 import { AssetNumberFindFormComponent, AssetNumberFindFormResponseType } from "../../../common/findFormAngular/assetNumberFindForm/assetNumberFindForm.component";
 import { SkillLevelFindFormComponent, SkillLevelFindFormEvent } from "../../../common/findFormAngular/skillLevelFindForm/skillLevelFindForm.component";
 import { OperationFindFormComponent, OperationFindFormEvent } from "../../../common/findFormAngular/operationFindForm/operationFindForm.component";
-import { dateToFrmtDate, dateToFrmtDateDetailedWithoutAmPm, frmtDateDetailedToDate } from "src/sm_client/app/utils/dateUtils";
 import { WoOpStepRelRequestDTO } from "src/sm_client/app/common/dataservice/dto/woOpStepRelRequestDTO.model";
 import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
 import { BaseRequestDTO } from "src/sm_client/app/common/dataservice/dto/baseRequestDTO.model";
@@ -48,7 +47,7 @@ export class WOOpStepRelComponent extends MdWorkOrderCommonController implements
     opRecordedEdited: boolean;
     opNewRecord: boolean;
     newRec: number;
-    continueModel: any;
+    continueModel: Function;
     updatedOpSteps: WoOpStepResultTextDTO[];
     selectedStepIndex: number;
     operationNotes: string;
@@ -203,7 +202,7 @@ export class WOOpStepRelComponent extends MdWorkOrderCommonController implements
         this.opRecordedEdited = false;
         this.opNewRecord = false;
         this.newRec = 0;
-        this.continueModel = [];
+        this.continueModel = null;
 
         this.updatedOpSteps = [];
     }
@@ -809,24 +808,6 @@ export class WOOpStepRelComponent extends MdWorkOrderCommonController implements
         }
     }
 
-    fillRowOpCodeDesc (row: any): void {
-        for (let j = 0; j < this.operationCodes.length; j++) {
-            if (row.operationCode == this.operationCodes[j].operationCode) {
-                row.operationDesc = this.operationCodes[j].operationDesc;
-                row.opcodeRevision = this.operationCodes[j].revision;
-                row.opControlInspection = this.operationCodes[j].opControlInspection;
-                row.opControlManufacturing = this.operationCodes[j].opControlManufacturing;
-                row.opControlOsp = this.operationCodes[j].opControlOsp;
-                row.reworkStep = this.operationCodes[j].reworkStep;
-                row.businessUnit = this.operationCodes[j].businessUnit;
-                row.launchExternalType = this.operationCodes[j].launchExternalType;
-                row.planNumber = this.operationCodes[j].planNumber;
-                row.planRevision = this.operationCodes[j].planRevision;
-                row.goperationHistPk = this.operationCodes[j].goperationHistPk;
-            }
-        }
-    }
-
 
     getRouteCodeData(): void {
         if (this.domain.selectedListRow && this.auditTrailRouteRev <= this.domain.selectedListRow.routeRev && this.auditTrailRouteRev != null) {
@@ -994,51 +975,6 @@ export class WOOpStepRelComponent extends MdWorkOrderCommonController implements
 
     canEditSteps(): boolean {
         return this.domain.selectedListRow && !this.checkWorkOrderNotOpen(this.domain.selectedListRow);
-    }
-
-
-    convertDates( elem: any ) {
-        if ( elem.adddate ) {
-            elem.adddate = new Date(elem.adddate);
-        }
-        if ( elem.jobdate ) {
-            elem.jobdate = new Date(elem.jobdate);
-        }
-        if ( elem.schCompleteDate ) {
-            elem.schCompleteDate = new Date(elem.schCompleteDate);
-        }
-        if ( elem.configEffDate ) {
-            elem.configEffDate = new Date(elem.configEffDate);
-        }
-        if ( elem.dateModifiedRouting ) {
-            elem.dateModifiedRouting = dateToFrmtDateDetailedWithoutAmPm(new Date(elem.dateModifiedRouting));
-        }
-        if ( elem.hostLastImportDate ) {
-            elem.hostLastImportDate = new Date(elem.hostLastImportDate);
-        }
-    }
-
-    convertDatesForServer( elem: any ) {
-        let newElem = lodash.cloneDeep(elem);
-        if ( newElem.adddate ) {
-            newElem.adddate = dateToFrmtDate(newElem.adddate);
-        }
-        if ( newElem.jobdate ) {
-            newElem.jobdate = dateToFrmtDate(newElem.jobdate);
-        }
-        if ( newElem.schCompleteDate ) {
-            newElem.schCompleteDate = dateToFrmtDate(newElem.schCompleteDate);
-        }
-        if ( newElem.configEffDate ) {
-            newElem.configEffDate = dateToFrmtDate(newElem.configEffDate);
-        }
-        if ( newElem.dateModifiedRouting ) {
-            newElem.dateModifiedRouting = frmtDateDetailedToDate(newElem.dateModifiedRouting);
-        }
-        if ( newElem.hostLastImportDate ) {
-            newElem.hostLastImportDate = dateToFrmtDate(newElem.hostLastImportDate);
-        }
-        return newElem;
     }
 
     isStepOrderNotesDisable(): boolean {

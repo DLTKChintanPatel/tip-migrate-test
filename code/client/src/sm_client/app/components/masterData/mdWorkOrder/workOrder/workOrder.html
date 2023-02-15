@@ -1,3 +1,4 @@
+<!-- --ignore-html-conversion -->
 <div class="form-horizontal white-bk">
     <div class="form-group">
         <div class="row">
@@ -436,53 +437,8 @@
     </div>
 </div>
 
-<!-- PartNUmber Yes No model -->
-<div class="modal" id="partNumYesNoModel" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel"
-    style="margin-top: 40px;">
-    <div class="modal-dialog" role="document">
-        <div class="modal-content">
-            <div class="modal-body" style="white-space:pre-line;">
-                {{warningMessage}}
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-primary" (click)="partNumValidateYes()" attr.title="{{vari[0].YES }}"><div class="fixed-length" style="width: 30px;">{{vari[0].YES }}</div></button>
-                <button type="button" class="btn btn-primary" (click)="partNumValidateNo()" attr.title="{{vari[0].NO }}"><div class="fixed-length" style="width: 30px;">{{vari[0].NO }}</div></button>
-            </div>
-        </div>
-    </div>
-</div>
 
-<!-- Create Specific Routing Yes No model -->
-<div class="modal" id="createSpecificRoutingYesNo" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel"
-    style="margin-top: 40px;">
-    <div class="modal-dialog" role="document">
-        <div class="modal-content">
-            <div class="modal-body" style="white-space:pre-line;">
-                {{warningMessage}}
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-primary" (click)="createSpecificRoutingYes()" attr.title="{{vari[0].YES }}"><div class="fixed-length" style="width: 30px;">{{vari[0].YES }}</div></button>
-                <button type="button" class="btn btn-primary" (click)="createSpecificRoutingNo()" attr.title="{{vari[0].NO }}"><div class="fixed-length" style="width: 30px;">{{vari[0].NO }}</div></button>
-            </div>
-        </div>
-    </div>
-</div>
 
-<!-- Routing Already Exists Yes No model -->
-<div class="modal" id="createRoutingYesNo" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel"
-    style="margin-top: 40px;">
-    <div class="modal-dialog" role="document">
-        <div class="modal-content">
-            <div class="modal-body" style="white-space:pre-line;">
-                {{warningMessage}}
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-primary" (click)="createRoutingYes()" attr.title="{{vari[0].YES }}"><div class="fixed-length" style="width: 30px;">{{vari[0].YES }}</div></button>
-                <button type="button" class="btn btn-primary" (click)="createRoutingNo()" attr.title="{{vari[0].NO }}"><div class="fixed-length" style="width: 30px;">{{vari[0].NO }}</div></button>
-            </div>
-        </div>
-    </div>
-</div>
 
 <tip-work-order-find-form [lang]="vari[0]"  *ngIf="workOrderFindForm.componentLoaded" (onOkClicked)="selectWorkOrderFind($event)"></tip-work-order-find-form>
 <tip-part-number-find-form [lang]="vari[0]"  *ngIf="partNumberFindForm.componentLoaded" (onOkClicked)="partNumberFindFormGridClickOK($event)"></tip-part-number-find-form>

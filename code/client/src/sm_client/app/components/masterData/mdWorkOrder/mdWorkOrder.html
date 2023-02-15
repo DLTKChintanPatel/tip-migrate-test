@@ -1,3 +1,4 @@
+<!-- --ignore-html-conversion -->
 <div class="page-bar">
     <ul class="page-breadcrumb">
         <li>
@@ -124,33 +125,4 @@
     <ui-view></ui-view>
 </div>
 
-<!-- General warning model -->
-<div class="modal" id="workOrderDetailsWarningModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel"
-    style="margin-top: 40px;">
-    <div class="modal-dialog" role="document">
-        <div class="modal-content">
-            <div class="modal-body" style="white-space:pre-line;">
-                {{warningMessage}}
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK }}">
-                    <div class="fixed-length" style="width: 30px;">{{ vari[0].OK }}</div>
-                </button>
-            </div>
-        </div>
-    </div>
-</div>
-<!-- Duplicate routing Warning -->
-<div class="modal" id="deleteWarningModal" tabindex="-1" role="dialog" data-backdrop="static">
-    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
-        <div class="modal-content">
-            <div class="modal-body">
-                {{warningMessage}}
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vari[0].NO}}</button>
-                <button type="button" class="btn-sm btn-primary" data-dismiss="modal" (click)="deleteWorkOrder(true)">{{vari[0].YES}}</button>
-            </div>
-        </div>
-    </div>
-</div>
+

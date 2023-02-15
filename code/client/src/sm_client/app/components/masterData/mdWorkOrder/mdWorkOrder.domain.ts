@@ -5,19 +5,22 @@ import { GWorkOrders } from "src/sm_client/app/common/dataservice/domain/gWorkOr
 import { SfePwadmin } from "src/sm_client/app/common/dataservice/domain/sfePwadmin.model";
 import { SfeWorkOrderPriority } from "src/sm_client/app/common/dataservice/domain/sfeWorkOrderPriority.model";
 import { WorkOrderNotesResponseDTO } from "src/sm_client/app/common/dataservice/dto/workOrderNotesResponseDTO.model";
-import { WorkOrderQueryRequestDTO } from "src/sm_client/app/common/dataservice/dto/workOrderQueryRequestDTO.model";
 import { WorkOrderQueryResult } from "src/sm_client/app/common/dataservice/dto/workOrderQueryResult.model";
 import { TipAttachmentBarComponent } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 
+type ApprovalGroupEventType = "WORK_ORDER_CREATE"
+                              | "WORK_ORDER_SAVE"
+                             | "WORK_ORDER_CHANGED"
+                             | "WO_RECORD_CHANGED";
 @Injectable({
     providedIn: 'root'
 })
-export class MdWorkOrderDomain extends EventQueueService<any,any> implements DomainInterface {
+export class MdWorkOrderDomain extends EventQueueService<ApprovalGroupEventType,any> implements DomainInterface {
 
     mapSource: DataSource;
     woData: WoDataType;
     currentWorkOrderData: GWorkOrders;
-    originalGridData: WorkOrderQueryResult[];
+    originalGridData: WorkOrderQueryResultMod[];
     currentGridResults: WorkOrderQueryResultMod[];
     selectedListRow: WorkOrderQueryResultMod;
     workOrderNotesData: WorkOrderNotesResponseDTO;
@@ -35,7 +38,7 @@ export class MdWorkOrderDomain extends EventQueueService<any,any> implements Dom
     sfeSetup: SfePwadmin;
     fromSfeWoPriorty: boolean;
     isReadOnlyFromSfeWoPriority: boolean;
-    queryData: WorkOrderQueryRequestDTO;
+    queryData: QueryType;
     isBUOracleERPIntegrated: boolean;
     workInstructions: any;
     
@@ -66,7 +69,7 @@ export class MdWorkOrderDomain extends EventQueueService<any,any> implements Dom
         this.originalGridData = results;
     }
 
-    getOriginalGridData (): WorkOrderQueryResult[] {
+    getOriginalGridData (): WorkOrderQueryResultMod[] {
         return this.originalGridData;
     }
 
@@ -125,11 +128,94 @@ export class MdWorkOrderDomain extends EventQueueService<any,any> implements Dom
 
 }
 
-export interface WorkOrderQueryResultMod extends WorkOrderQueryResult {
+type dateField = "adddate" | "jobdate" | "schCompleteDate" 
+           | "configEffDate" | "dateModifiedRouting" | "hostLastImportDate";
+
+
+export interface WorkOrderQueryResultMod extends Omit<WorkOrderQueryResult, dateField> {
     prioritySn?: number;
+    adddate?: Date | string;
+    jobdate?: Date | string;
+    schCompleteDate?: Date | string;
+    configEffDate?: Date | string;
+    dateModifiedRouting?: Date | string;
+    hostLastImportDate?: Date | string;
+    projectDesc?: string;
+    templateRoutingSeqIdUsed?: number;
+    templateRouteRevUsed?: number;
+    templateRouteNumberUsed?: number;
+    routeCodeSn?: number
+
 }
+
 
 type WoDataType = {
     isWoCreating?: boolean,
     isWoUpdating?: boolean,
+}
+
+
+export type QueryType = {
+    mdWOStatus?: string[]
+    mdCurrentSNAssignment?: boolean
+    routingReleased?: boolean
+    fromHost?: boolean
+    mdDateCompletionScheduled?: string
+    mdDateAddedToSystem?: string
+    mdActive?: boolean,
+    mdWorkOrder?: string
+    mdWOType?: string
+    mdPartNumber?: string
+    mdPartRevision?: string
+    mdSNPatternFormat?: string
+    mdOrderQty?: number
+    mdSubJobNumber?: string
+    mdCustomerNumber?: string
+    mdDateAddedToSystemFrom?: Date
+    mdDateAddedToSystemTo?: Date
+    mdDateReleasedFrom?: Date
+    mdDateReleasedTo?: Date
+    mdDateCompletionScheduledFrom?: Date
+    mdDateCompletionScheduledTo?: Date
+    mdContract?: string
+    mdWOPriority?: number
+    mdWOOffset?: number
+    mdPlanner?: string
+    mdProject?: string
+    taskName?: string
+    mdBOMConfigID?: string
+    planningGroup?: string
+    priority?: string
+    mdProductGroup?: string
+    mdProdSubGroup?: string
+    mdAcctClassCode?: string
+    mdRepairNum?: string
+    mdWorkSupervisor?: string
+    mdFracasIdentifier?: string
+    mdWareHouse?: string
+    mdSerialNumber?: string
+    mdPartStandardCost?: number
+    mdActualCost?: number
+    mdTotalIncurCost?: number
+    projectPriorityRating?: string
+    prioritySequence?: number
+    hostWorkOrderPriority?: number
+    lotCode?: string
+    groupNumber?: string
+    defaultBuildTo?: string
+    subassembly?: string
+    rawMaterial?: string
+    commonStock?: string
+    projAbbrev?: string
+    mdRoutingTemplateUsed?: string
+    mdRoutingTemplateRev?: number
+    mdRoutingNum?: number
+    mdMRPRev?: string
+    mdWOTemplateUsed?: string
+    mdWOTemplateRev?: number
+    planNumber?: number
+    planRevision?: number
+    alternate?: string
+    mdRoutingType?: string
+
 }

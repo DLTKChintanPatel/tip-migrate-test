@@ -1,13 +1,15 @@
-import { Component } from "@angular/core";
 import lodash from "lodash";
+import { GWorkOrders } from "src/sm_client/app/common/dataservice/domain/gWorkOrders.model";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import { dateToFrmtDate, frmtDateDetailedToDate } from "src/sm_client/app/utils/dateUtils";
+import { dateToFrmtDate, dateToFrmtDateDetailedWithoutAmPm } from "src/sm_client/app/utils/dateUtils";
 import BaseComponentController from "../../baseComponent.controller";
-import { MdWorkOrderDomain } from "./mdWorkOrder.domain";
+import { MdWorkOrderDomain, WorkOrderQueryResultMod } from "./mdWorkOrder.domain";
+
+
 
 export class MdWorkOrderCommonController extends BaseComponentController {
 
-    constructor(public name: string,public domain: MdWorkOrderDomain,public tipSharedService: TipSharedService, service?: any) {
+    constructor(public name: string,public domain: MdWorkOrderDomain,public tipSharedService: TipSharedService) {
         super(name, tipSharedService.dataService, tipSharedService.uiRouter, domain, tipSharedService);
         this.activate();
     }
@@ -17,7 +19,7 @@ export class MdWorkOrderCommonController extends BaseComponentController {
         this.tipSharedService.uiRouter.stateService.go("app.masterdata.mdworkorder.woquery");
     }
 
-    convertDates( elem ) {
+    convertDates( elem: WorkOrderQueryResultMod ) {
         if ( elem.adddate ) {
             elem.adddate = new Date(elem.adddate);
         }
@@ -31,15 +33,15 @@ export class MdWorkOrderCommonController extends BaseComponentController {
             elem.configEffDate = new Date(elem.configEffDate);
         }
         if ( elem.dateModifiedRouting ) {
-            elem.dateModifiedRouting = frmtDateDetailedToDate(new Date(elem.dateModifiedRouting));
+            elem.dateModifiedRouting = dateToFrmtDateDetailedWithoutAmPm(new Date(elem.dateModifiedRouting));
         }
         if ( elem.hostLastImportDate ) {
             elem.hostLastImportDate = new Date(elem.hostLastImportDate);
         }
     }
 
-    convertDatesForServer( elem ) {
-        let newElem = lodash.cloneDeep(elem);
+    convertDatesForServer( elem: WorkOrderQueryResultMod ): GWorkOrders {
+        let newElem: any = lodash.cloneDeep(elem);
         if ( newElem.adddate ) {
             newElem.adddate = dateToFrmtDate(newElem.adddate);
         }
@@ -47,13 +49,13 @@ export class MdWorkOrderCommonController extends BaseComponentController {
             newElem.jobdate = dateToFrmtDate(newElem.jobdate);
         }
         if ( newElem.schCompleteDate ) {
-            newElem.schCompleteDate = dateToFrmtDate(newElem.schCompleteDate);
+            newElem.schCompleteDate = dateToFrmtDateDetailedWithoutAmPm(newElem.schCompleteDate);
         }
         if ( newElem.configEffDate ) {
             newElem.configEffDate = dateToFrmtDate(newElem.configEffDate);
         }
         if ( newElem.dateModifiedRouting ) {
-            newElem.dateModifiedRouting = frmtDateDetailedToDate(newElem.dateModifiedRouting);
+            newElem.dateModifiedRouting = dateToFrmtDateDetailedWithoutAmPm(newElem.dateModifiedRouting);
         }
         if ( newElem.hostLastImportDate ) {
             newElem.hostLastImportDate = dateToFrmtDate(newElem.hostLastImportDate);

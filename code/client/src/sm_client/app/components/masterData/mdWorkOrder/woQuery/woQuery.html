@@ -1,3 +1,4 @@
+<!-- --ignore-html-conversion -->
 <div class="form-horizontal white-bk">
     <div class="form-group">
         <div class="row">
@@ -505,22 +506,7 @@
     </div>
 </div>
 
-<!-- General warning model -->
-<div class="modal" id="warningMessWOQuery" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel"
-    style="margin-top: 40px;">
-    <div class="modal-dialog" role="document">
-        <div class="modal-content">
-            <div class="modal-body" style="white-space:pre-line;">
-                {{warningMessage}}
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK }}">
-                    <div class="fixed-length" style="width: 30px;">{{ vari[0].OK }}</div>
-                </button>
-            </div>
-        </div>
-    </div>
-</div>
+
 
 
 <tip-work-order-find-form [lang]="vari[0]"  *ngIf="workOrderFindForm.componentLoaded" (onOkClicked)="selectWorkOrderFind($event)"></tip-work-order-find-form>
