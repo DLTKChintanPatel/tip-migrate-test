@@ -13,14 +13,14 @@ import factoryFindForm from '../../../../common/factoryFindForm/factoryFindForm'
 import locationFindForm from '../../../../common/locationFindForm/locationFindForm';
 import workCenterFind from '../../../../common/workCenterFind/workCenterFind';
 import supplierFindForm from '../../../../common/supplierFindForm/supplierFindForm';
-import defectCodeFindForm from '../../../../common/defectCodeFindForm/defectCodeFindForm';
+import DefectcodefindformModule from '../../../../common/defectCodeFindForm/defectCodeFindForm';
 import workShiftFindFormModule from '../../../../common/workShiftFindForm/workShiftFindForm';
 
 let traceableelementtransactionsformview = angular.module( 'traceableelementtransactionsformview', [
     'ui.router',
     'ui.bootstrap',
     'partnumberfindform', 'operationfindform', 'workorderfindform',
-    'factoryfindform', 'workcenterfind', 'locationfindform', 'supplierfindform', 'defectcodefindform',
+    'factoryfindform', 'workcenterfind', 'locationfindform', 'supplierfindform', DefectcodefindformModule.name,
     workShiftFindFormModule.name
 ] )
     .config( ( $stateProvider, $urlRouterProvider )=>{

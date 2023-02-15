@@ -115,6 +115,7 @@ import { ChangeManagementModule } from "./changeManagement/changeManagement.modu
 import { DmProcessModule } from "./documentManagement/dmProcess/dmProcess.module";
 
 import { ChTypeModule } from "./complaintHandling/chAdministration/chModuleSetup/chType/chType.module";
+import { AuditProcessModule } from "./auditProcess/auditProcess.module";
 
 import { IpInspectModule } from "./ipInspect/ipInspect.module";
 
@@ -236,6 +237,7 @@ import { IpInspectModule } from "./ipInspect/ipInspect.module";
     RiParametersModule,
     RiSpecificCriteriaModule,
     DmProcessModule,
+    AuditProcessModule,
     IpInspectModule,
   ],
   entryComponents: []

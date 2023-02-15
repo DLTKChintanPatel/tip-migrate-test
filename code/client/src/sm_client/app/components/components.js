@@ -22,7 +22,7 @@ import './serializedTestInspection/snModuleSetup/snParams/snParams';
 // import './complaintHandling/complaintHandling';
 import './transfer/transfer';
 import './dashboard/dashboard';
-import './auditProcess/auditProcess';
+// import './auditProcess/auditProcess';
 import './supplierCategory/supplierCategory';
 import './codeMaintenance/codeMaintenance';
 //import './codeMaintenance/operationCodeOld/operationCode';
@@ -181,7 +181,7 @@ export default angular.module('app.components', [
     'app.projecttoncrapprovalrelation',
     // 'dayofweek',
     'app.traceableelementtransactions',
-    'app.auditprocess',
+    // 'app.auditprocess',
     // 'app.auditscheduling',
     //'app.operationcode',
     'dashboard',

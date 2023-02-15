@@ -16,7 +16,7 @@ import masterDataDomain from './masterData.domain';
 import mdRouting from './mdRouting/mdRouting';
 import mdRoutingList from './mdRouting/mdRoutingList/mdRoutingList';
 
-import mdManufacturingPlan from './mdManufacturingPlan/mdManufacturingPlan';
+//import mdManufacturingPlan from './mdManufacturingPlan/mdManufacturingPlan';
 //import projectToPlanApprovalRelation from './General/projectToPlanApprovalRelation/projectToPlanApprovalRelation';
 
 //import planningType from './General/planningType/planningType';
@@ -30,7 +30,7 @@ let masterData = angular.module('app.masterdata', [
     mdRoutingList.name,
     workOrder.name,
     woQuery.name,
-    mdManufacturingPlan.name,
+   // mdManufacturingPlan.name,
     //projectToPlanApprovalRelation.name,
     // planningType.name
 ])

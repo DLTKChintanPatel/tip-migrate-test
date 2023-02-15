@@ -1,7 +1,7 @@
 export class GManufacturingPlan {
     gManufacturingPlanPk?: number;
-    planNumber?: number;
-    planRevision?: number;
+    planNumber?: any;
+    planRevision?: any;
     partNumber?: string;
     partRevision?: string;
     priorPlanOnHold?: string;
@@ -17,7 +17,7 @@ export class GManufacturingPlan {
     planningType?: string;
     whoModified?: string;
     alternate?: string;
-    dateModified?: Date;
+    dateModified?: string;
     approvalMtsn?: number;
     attachGrpAppr?: number;
     mrpRouteRev?: string;
@@ -30,4 +30,6 @@ export class GManufacturingPlan {
     shopFloorHeaderAttachGrp?: number;
     shopFloorHeaderEnable?: string;
     routeNumber?: number;
+    routeCode?: any;
+    priorPlanOnHoldValue? : any;
 }

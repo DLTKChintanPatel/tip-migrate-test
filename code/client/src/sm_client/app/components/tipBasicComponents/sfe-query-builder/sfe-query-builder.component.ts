@@ -28,6 +28,14 @@ import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 import { QFieldDTO } from 'src/sm_client/app/common/dataservice/dto/qFieldDTO.model';
 import { QueryOperationDTO } from 'src/sm_client/app/common/dataservice/dto/queryOperationDTO.model';
 
+interface IDropdownSettingsExtend extends IDropdownSettings {
+    scrollableHeight?: string,
+    scrollable?:       boolean,
+    showCheckAll?:     boolean,
+    showUncheckAll?:   boolean,
+    checkBoxes?:       boolean
+}
+
 @Component({
   selector: 'tip-sfe-query-builder',
   templateUrl: './sfe-query-builder.html'
@@ -54,7 +62,7 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
     setupTI: QuerySetupDTO;
     angularDataService: AngularDataService;
     scope: this;
-    dropdownSettings: IDropdownSettings;
+    dropdownSettings: IDropdownSettingsExtend;
     queryType: TipSfeQueryBuilderModuleType;
     currentQuery: QueryRecord;
     currentQueryId: number;

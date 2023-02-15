@@ -27,12 +27,13 @@ import { SaveLayoutRequestDTO } from '../common/dataservice/dto/saveLayoutReques
 import { SupplierRestrictionObj } from '../types/tipBasicTypes';
 import { dateToFrmtDateDetailed, dateToFrmtDateDetailedCorrectHours, frmtDateToDate } from '../utils/dateUtils';
 
+
 export type StateTransitionInfo = {
     leavingState: string,
     goingToState: string,
     goingToStateParams: any
 }
-export type CleanUpEvents = "stateChange"|"tip:download"|"tip:logout"|"unloadHandler";
+export type CleanUpEvents = "stateChange"|"tip:download"|"tip:logout"|"unloadHandler"|"messageHandler";
 export type AttachmentModuleName = "AC"|"AM"|"CA"|"CH"|"DM"|"G"|"GT"|"IP"|"NC"|"RI"|"SN"|"SPC"|"SR"|"TM"|"TCM"|"APQ"|"FME"|"RSK"|"CM"
 export type MemoModuleName = "AC"|"AM"|"CA"|"CH"|"DM"|"G"|"GT"|"IP"|"NC"|"RI"|"SN"|"SPC"|"SR"|"TM"|"TCM"|"APQ"|"FME"|"RSK"|"CM";
 /** Contains the USER information */
@@ -82,6 +83,7 @@ class BaseComponentController {
         this.enums = new Enums();
         this.rootScope = this.tipSharedService?.rootScope;
         this.eventQueueServiceSubscriptions = [];
+       
         //Added to clear domain on business Unit change
         this.userData = dataService.getUser().getUserData();
         if (domain) {
@@ -1358,6 +1360,42 @@ class BaseComponentController {
         }
     }
 
+    validateOperationStepsList(opStepsList) {
+        opStepsList.sort((a, b)=> {
+            if (a.stepOrder < b.stepOrder) {
+                return -1;
+            } else if (a.stepOrder > b.stepOrder) {
+                return 1;
+            } else {
+                return a.stepOrderSub - b.stepOrderSub;
+            }
+        });
+        let warningMessages: string[] = [];
+        let messageDialogBoxService = this.tipSharedService.messageDialogBoxService;
+        for (let opStepIndex = 0; opStepIndex < opStepsList.length; opStepIndex++) {
+            if (opStepsList[opStepIndex].stepOrderSub === 1 && opStepsList[opStepIndex].launchExternalType === 'P') {
+                let currentStepOrder = opStepsList[opStepIndex].stepOrder;
+                opStepIndex++;
+                while (opStepIndex < opStepsList.length && currentStepOrder === opStepsList[opStepIndex].stepOrder) {
+                    if (opStepsList[opStepIndex].stepOrderSub > 1 && opStepsList[opStepIndex].fromHost === 'T') {
+                        let warningMessage = this.vari[0].VALIDATE_OPERATION_STEP_RELATION_FOR_PARENT_OPERATION;
+                        warningMessage = warningMessage.replace(/%1%/g, currentStepOrder)
+                            .replace(/%2%/g, opStepsList[opStepIndex].stepOrderSub);
+                        warningMessages.push(warningMessage);
+                    }
+                    opStepIndex++;
+                }
+                opStepIndex--;
+            }
+        }
+        if (warningMessages.length) {
+            messageDialogBoxService.show(warningMessages);
+            return false;
+        }
+        return true;
+    }
+
+
     generateRecordLockInfoMessage(recordLockInfoObj) {
         let message = !this.isNullOrEmpty(recordLockInfoObj.recordLockMessage) ? this.getVariMessage(recordLockInfoObj.recordLockMessage) : this.vari[0].RECORD_LOCK_INFO_MESSAGE;
         message = message.replace('%1%', recordLockInfoObj.lockedBy);
@@ -1384,8 +1422,8 @@ class BaseComponentController {
             }
         }
     }
-
 }
+
 
 export default BaseComponentController;
 
