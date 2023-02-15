@@ -1,4 +1,4 @@
-// LINT_TAG 38481A77150EFFAB1A7CC14842E2D64B3ACB58AAB143D3F785CDCCAEDE0F3EAD
+// LINT_TAG 52C61FC97DFB2646F31E7F1494B3CBC61F0194A2F44E7B66432FD7EBFE7F1595
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -294,6 +294,13 @@ public class NonconformanceListService {
         dto.setDbField("NCLINE.REFERENCE_DESIGNATOR");
         dto.setSelectAs("NEW_REFERENCE_DESIGNATOR");
         dto.setDisplayKey("SLD_NEW_REFDESIG");
+        selects.add(i, dto);
+
+        i++;
+        dto = new SelectDTO();
+        dto.setDbField("NCLINE.RESPONSIBLE_USER");
+        dto.setSelectAs("RESPONSIBLE_USER");
+        dto.setDisplayKey("RESPONSIBLE_USER");
         selects.add(i, dto);
 
         //NCLINE_D
@@ -793,6 +800,7 @@ public class NonconformanceListService {
         queryService.textSpecial(columns, sql, curr, variables, key);
     }
 
+    // specialHandling method From utilService may be used instead of this method
     public void specialHandling(QueryOptionsDTO qOptions) throws Throwable {
         int critIdx = -1;
         int specIdx = -1;

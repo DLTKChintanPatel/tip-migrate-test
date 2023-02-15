@@ -1,4 +1,4 @@
-// LINT_TAG 5D88912E01B296BBF8FC1C8B341F4B9A6E8E5BB4AA258942CCB8D52F13646088
+// LINT_TAG 436DDD4CFE18B8148B5937E850888314F8B7D7A29DE58A9FFD9BEEE6D00F6526
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -116,6 +116,7 @@ import com.tiptech.tipqaservices.dto.ExternalClockSendDataToApiFromCronRequestDT
 import com.tiptech.tipqaservices.dto.TmNotificationTemplateFieldsDTO;
 import com.tiptech.tipqaservices.dto.UserIdAndClockoutTimeDTO;
 import com.tiptech.tipqaservices.util.NextDateInRange;
+import static java.util.Objects.isNull;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.apache.maven.shared.utils.StringUtils;
@@ -123,6 +124,7 @@ import org.jsoup.Jsoup;
 import org.jsoup.nodes.Document;
 import org.jsoup.nodes.Element;
 import org.jsoup.select.Elements;
+import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
@@ -3313,6 +3315,9 @@ public class InterfaceCronsService extends InterfaceERPService {
                     responseFromExternalAPI = scanner.next();
                 }
                 String errorMessageFromAPI = "The Error message received from the Labor data API is:" + responseFromExternalAPI;
+                if (responseFromExternalAPI.contains("<html>")) {
+                    responseFromExternalAPI = "{ \"errorDetail\": [{ \"message\": \"" + responseFromExternalAPI + "\"}]}";
+                }
                 logger.error(errorMessageFromAPI);
                 agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
                         errorMessageFromAPI, logs);
@@ -3334,7 +3339,7 @@ public class InterfaceCronsService extends InterfaceERPService {
                         agentInfo, logId);
                 shopFloorService.sendDataToExternalAPI(new ArrayList<>(), sendDataToApiRequestDTO, logs);
             }
-
+            this.clockOutUsersClockInBeforeThreshold(agentInfo, businessUnitObj);
         } catch (Exception e) {
             interfaceCronsDAO.pushExceptionLog(agentInfo, logs, logId, agentName, e);
         } finally {
@@ -3342,6 +3347,44 @@ public class InterfaceCronsService extends InterfaceERPService {
         }
 
         return response;
+    }
+
+    public void clockOutUsersClockInBeforeThreshold(AgentInfoDTO agentInfo, GBusinessUnit businessUnitObj) throws Exception {
+        int autoCleanupThreshold = 24;
+        if (!isNull(agentInfo.getAgentOptions()) && agentInfo.getAgentOptions().getLaborDataSyncOptions().autoCleanupThreshold != null) {
+            autoCleanupThreshold = agentInfo.getAgentOptions().getLaborDataSyncOptions().autoCleanupThreshold.intValue();
+        }
+        Date tresholdDate = dateUtils.addOrSubtractMinutes(dateUtils.getCurrentUTCDate(), autoCleanupThreshold * -60);
+        List<SfeClock> sfeClockList = sfeClockDAO.getCurrentSfeClockInRecords();
+        for (SfeClock sfeClock: sfeClockList) {
+            if (tresholdDate.after(sfeClock.getClockInOutTime())) {
+                SfeClock newSfeClock = new SfeClock();
+                BeanUtils.copyProperties(sfeClock, newSfeClock);
+                newSfeClock.setSfeClockPk(0);
+                newSfeClock.setClockSn(0);
+                newSfeClock.setTransactType("O");
+                newSfeClock.setRevisedBy(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
+                newSfeClock.setClockInOutTime(dateUtils.getCurrentUTCDate());
+                sfeClockDAO.saveSfeClockRecord(newSfeClock);
+            }
+        }
+        // Also add inactive external clock record
+        List<ExternalClockData> externalClockDataList = sfeClockDAO.getCurrentClockedInExternalClockDataForLaborDataCron();
+        for (ExternalClockData externalClockData : externalClockDataList) {
+            if (tresholdDate.after(externalClockData.getClockInOutTime())) {
+                ExternalClockData externalClockDataToSave = shopFloorService.prepareClockoutExternalClockDataToSave(externalClockData,
+                        businessUnitObj, true);
+                externalClockDataToSave.setClockInOutTime(dateUtils.getCurrentUTCDate());
+                //Added to clock out the pair in record (according to design the pair records should match
+                externalClockData.setClockedOut("T");
+                externalClockData.setrStatus("I");
+                sfeClockDAO.saveOrUpdate(externalClockData);
+                sfeClockDAO.saveOrUpdate(externalClockDataToSave);
+            }
+        }
+
+
+
     }
 
     public List<UserIdAndClockoutTimeDTO> getUserIdAndClockOutListingFromApiResponse(Document responseDocument,  GHostTableDates hostDate) throws ParseException {
@@ -3452,6 +3495,7 @@ public class InterfaceCronsService extends InterfaceERPService {
         sfeClockToSave.setClockSn(0);
         sfeClockToSave.setTransactType("O");
         sfeClockToSave.setClockInOutTime(clockoutTime);
+        sfeClockToSave.setRevisedBy(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
         return sfeClockToSave;
     }
 
@@ -3488,7 +3532,7 @@ public class InterfaceCronsService extends InterfaceERPService {
 
         for (ExternalClockData externalClockData : externalClockDataList) {
             ExternalClockData externalClockDataToSave = shopFloorService.prepareClockoutExternalClockDataToSave(externalClockData,
-                    businessUnitObj);
+                    businessUnitObj, true);
             externalClockDataToSave.setClockInOutTime(userClockoutDTO.getClockOutTime());
             agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                     "Processing External Clock Data" +
@@ -3497,6 +3541,10 @@ public class InterfaceCronsService extends InterfaceERPService {
                             " Operation Code: " + externalClockData.getOperationCode() +
                             " Step Order: " + externalClockData.getStepOrder() +
                             " Sub Step Order: " + externalClockData.getStepOrderSub(), logs);
+            //Added to clock out the pair in record (according to design the pair records should match
+            externalClockData.setClockedOut("T");
+            externalClockData.setrStatus("I");
+            sfeClockDAO.saveOrUpdate(externalClockData);
             sfeClockDAO.saveOrUpdate(externalClockDataToSave);
         }
     }

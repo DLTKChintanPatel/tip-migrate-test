@@ -1,0 +1,1175 @@
+{
+	"info": {
+		"_postman_id": "90cf4934-0762-4cee-aafc-79e8f39e73a8",
+		"name": "API_Collection1",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "15556668"
+	},
+	"item": [
+		{
+			"name": "LogIn",
+			"item": [
+				{
+					"name": "api/login",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"var jsonData = JSON.parse(responseBody);\r",
+									"// if (jsonData.threeds2_data) {\r",
+									"// postman.setEnvironmentVariable(\"creq\", jsonData.threeds2_data.creq);\r",
+									"// postman.setEnvironmentVariable(\"3dioAcsUrl\", jsonData.threeds2_data.acs_url);    \r",
+									"// }\r",
+									"pm.test(jsonData.message == null ? \"Login Successful\" : \"Login Failed.\", function() {\r",
+									"    pm.expect(jsonData.message).to.eql(null) && pm.expect(jsonData.messageType).to.eql(\"INFO\");\r",
+									"});\r",
+									"\r",
+									"pm.test(\"Correct HTTP Status code\", function() {   pm.response.to.have.status(200);});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "",
+								"type": "text",
+								"disabled": true
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"loginId\": \"admin\",\r\n    \"password\": \"admin\"\r\n}\r\n",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{BaseURL}}/api/login",
+							"host": [
+								"{{BaseURL}}"
+							],
+							"path": [
+								"api",
+								"login"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "RI_APIs",
+			"item": [
+				{
+					"name": "api/updateRISpecificCriteria",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"var jsonData = JSON.parse(responseBody);\r",
+									"\r",
+									"pm.test(jsonData.messageType == \"INFO\" ? jsonData.message : \"Failed.\", function() {\r",
+									"    pm.expect(jsonData.message).to.eql(\"Criteria Update Request Successful\") && pm.expect(jsonData.messageType).to.eql(\"INFO\");\r",
+									"});\r",
+									"\r",
+									"pm.test(\"Correct HTTP Status code\", function() {   pm.response.to.have.status(200);});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "",
+								"type": "text",
+								"disabled": true
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n\"criteriaCode\" : \"RI_SPEC_API2\",\r\n\"businessUnit\" : \"ORA\",\r\n\"rStatus\" : \"A\", \r\n\"partNumber\" : \"PRE001\",\r\n\"partRevision\" : \"A\",\r\n\"supplier\" : null,\r\n\"siteCode\" : null,\r\n\"customerNumber\" : null,\r\n\"manufacturer\" : null,\r\n\"poNumber\" : null,\r\n\"poLine\" : null,\r\n\"samplingQtyOrPercent\" : \"80\", \r\n\"criteriaDescription\" : \"API crit code updated 90%\", \r\n\"referenceLocation\": null, \r\n\"classificationCode\": \"CRITICAL\", \r\n\"skillLevel\": \"SKILL2\", \r\n\"defectLocation\" : \"JDEF LOC1\", \r\n\"accountabilityType\" : \"A\", \r\n\"samplingMethod\" : \"%\", \r\n\"aqlLevel\" : null, \r\n\"inspectionLevel\" : null, \r\n\"appliesToFirstArticle\" : \"T\",\r\n\"appliesToStandardLot\" : \"T\",\r\n\"appliesToRework\" : \"T\",\r\n\"appliesToEngineering\" : \"T\",\r\n\"appliesToCertified\": \"T\",\r\n\"appliesToSourceInspection\": \"T\",\r\n\"appliesToPeriodicInspection\" : \"T\",\r\n\"measurementType\" : \"V\", \r\n\"measurementReq\" : \"F\", \r\n\"showMeasurementLimits\" : \"F\", \r\n\"preLoadQtyType\" : \"1\", \r\n\"specificRowsPerPiece\" : 3,\r\n\"criteriaInstruction\": \"This is crit instruction v2\",\r\n\"requireAssetNumberEntry\": \"T\", \r\n\"minimumNumberOfAssetsRequired\" : 1, \r\n\"requiredAssetsList\" : [{\r\n\"assetName\" : \"400\",\r\n\"assetType\" : \"N\"\r\n}],\r\n\"toleranceControl\" : \"M\",\r\n\"minimumDecimalPrecision\": 1, \r\n\"minimumCharacteristic\" : 5.0, \r\n\"negativeToleranceCharacteristic\" : 2.0, \r\n\"targetCharacteristic\" : 10.0, \r\n\"bilateralToleranceCharacteristic\": 2.0, \r\n\"maximumCharacteristic\" : null, \r\n\"positiveToleranceCharacteristic\" : null,\r\n\"periodType\" : \"N\",\r\n\"frequency\" : null,\r\n\"frequencyType\" : null,\r\n\"quantityType\" : null,\r\n\"quantity\" : null ,\r\n\"dateExpires\" : null ,\r\n\"componentPartNumber\" : null,\r\n\"transactionDate\": \"02/05/2010 12:35:40\" \r\n}\r\n",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{BaseURL}}/api/updateRISpecificCriteria",
+							"host": [
+								"{{BaseURL}}"
+							],
+							"path": [
+								"api",
+								"updateRISpecificCriteria"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "api/ri/saveDeleteRiCommonCriteria",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"var jsonData = JSON.parse(responseBody);\r",
+									"\r",
+									"pm.test(jsonData.message == null ? \"Successful.\" : \"Failed.\", function() {\r",
+									"    pm.expect(jsonData.message).to.eql(null);\r",
+									"});\r",
+									"\r",
+									"pm.test(\"Correct HTTP Status code\", function() {   pm.response.to.have.status(200);});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "",
+								"type": "text",
+								"disabled": true
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"isUpdating\": true,\r\n    \"critRecord\" : {\r\n        \"critCode\": \"00AA\",\r\n        \"businessUnit\" : \"PRD\",\r\n        \"measurementReq\": \"F\",\r\n        \"firstarticle\": \"\",\r\n        \"lotByLot\": \"\",\r\n        \"periodicInsp\": \"\",\r\n        \"engineering\": \"\",\r\n        \"appliesToCertify\": \"\",\r\n        \"sourceInsp\": \"\",\r\n        \"critStatus\": \"\",\r\n        \"accountability\": \"\",\r\n        \"measurementType\": \"\",\r\n        \"toleranceType\": \"\",\r\n        \"preloadQtyType\": \"\",\r\n        \"toolNumbersRequired\": \"F\",\r\n        \"allowAttributeSpecs\": \"\"\r\n    },\r\n    \"businessUnit\" : \"PRD\",\r\n    \"rStatus\" : \"A\", \r\n    \"samplingQtyOrPercent\" : \"\", \r\n    \"criteriaDescription\" : \"\", \r\n    \"referenceLocation\": \"\", \r\n    \"classificationCode\": \"\", \r\n    \"skillLevel\": \"\", \r\n    \"defectLocation\" : \"\", \r\n    \"accountabilityType\" : \"A\", \r\n    \"samplingMethod\" : \"%\", \r\n    \"aqlLevel\" : 100, \r\n    \"inspectionLevel\" : null, \r\n    \"appliesToFirstArticle\" : \"T\",\r\n    \"appliesToStandardLot\" : \"T\",\r\n    \"appliesToPeriodicInspection\" : \"F\",\r\n    \"appliesToEngineering\" : \"T\",\r\n    \"appliesToSourceInspection\" : \"T\",\r\n    \"appliesToCertified\" : \"T\",\r\n    \"measurementType\" : \"A\", \r\n    \"measurementReq\" : \"F\", \r\n    \"showMeasurementLimits\" : \"F\", \r\n    \"preLoadQtyType\" : \"1\", \r\n    \"specificRowsPerPiece\" : 3,\r\n    \"criteriaInstruction\": \"This is crit instruction v2\",\r\n    \"requireAssetNumberEntry\": \"T\", \r\n    \"minimumNumberOfAssetsRequired\" : 1, \r\n    \"requiredAssetsList\" : [{\r\n    \"assetName\" : \"400\",\r\n    \"assetType\" : \"N\"\r\n    }],\r\n    \"toleranceControl\" : \"M\",\r\n    \"minimumDecimalPrecision\": 1, \r\n    \"minimumCharacteristic\" : 5.0, \r\n    \"negativeToleranceCharacteristic\" : 2.0, \r\n    \"targetCharacteristic\" : 10.0, \r\n    \"bilateralToleranceCharacteristic\": 2.0, \r\n    \"maximumCharacteristic\" : null, \r\n    \"positiveToleranceCharacteristic\" : null,\r\n    \"transactionDate\": \"02/05/2020 12:35:40\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{BaseURL}}/api/ri/saveDeleteRiCommonCriteria",
+							"host": [
+								"{{BaseURL}}"
+							],
+							"path": [
+								"api",
+								"ri",
+								"saveDeleteRiCommonCriteria"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "api/updateRICriteriaRelation",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"var jsonData = JSON.parse(responseBody);\r",
+									"\r",
+									"pm.test(jsonData.messageType == \"INFO\" ? jsonData.message : \"Failed.\", function() {\r",
+									"    pm.expect(jsonData.message).to.eql(\"Finished processing the RI criteria relation update request.\") && pm.expect(jsonData.messageType).to.eql(\"INFO\");\r",
+									"});\r",
+									"\r",
+									"pm.test(\"Correct HTTP Status code\", function() {   pm.response.to.have.status(200);});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "",
+								"type": "text",
+								"disabled": true
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n\"criteriaCodesList\" : [\"NEW\", \"NEW-CR\"], \r\n\"rStatus\" : \"A\", \r\n\"businessUnit\" : \"PRD\", \r\n\"clauseCode\" : \"SJL1\", \r\n\"warehouse\" : \"M1\",\r\n    \"transactionDate\": \"02/05/2010 12:35:40\"\r\n}\r\n",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{BaseURL}}/api/updateRICriteriaRelation",
+							"host": [
+								"{{BaseURL}}"
+							],
+							"path": [
+								"api",
+								"updateRICriteriaRelation"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "api/ri/riClauseToCommonCritSaveOrUpdate",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"var jsonData = JSON.parse(responseBody);\r",
+									"\r",
+									"pm.test(jsonData.message == null ? \"Successful.\" : jsonData.message.includes(\"duplicate\") ? jsonData.message : \"Failed.\", function() {\r",
+									"    pm.expect(jsonData.message).to.eql(null);\r",
+									"});\r",
+									"\r",
+									"\r",
+									"pm.test(\"Correct HTTP Status code\", function() {   pm.response.to.have.status(200);});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "",
+								"type": "text",
+								"disabled": true
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n\"clauseToCommonCritList\" : [{\r\n        \"critCode\": \"00BB\",\r\n        \"clauseCode\": \"100134\",\r\n        \"businessUnit\":\"PRD\",\r\n        \"warehouse\": \"M1\"\r\n    }\r\n], \r\n\"rStatus\" : \"A\", \r\n\"businessUnit\" : \"PRD\", \r\n\"clauseCode\" : \"100134\", \r\n\"transactionDate\": \"02/05/2010 12:35:40\"\r\n}\r\n",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{BaseURL}}/api/ri/riClauseToCommonCritSaveOrUpdate",
+							"host": [
+								"{{BaseURL}}"
+							],
+							"path": [
+								"api",
+								"ri",
+								"riClauseToCommonCritSaveOrUpdate"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "api/ri/saveDeleteRiSpecificCriteria",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"var jsonData = JSON.parse(responseBody);\r",
+									"\r",
+									"pm.test(jsonData.message == null ? \"Successful.\" : \"Failed.\", function() {\r",
+									"    pm.expect(jsonData.message).to.eql(null);\r",
+									"});\r",
+									"\r",
+									"pm.test(\"Correct HTTP Status code\", function() {   pm.response.to.have.status(200);});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "",
+								"type": "text",
+								"disabled": true
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n\"criteriaCode\" : \"RI_SPEC_API2\",\r\n\"businessUnit\" : \"ORA\",\r\n\"rStatus\" : \"A\", \r\n\"partNumber\" : \"PRE001\",\r\n\"partRevision\" : \"A\",\r\n\"supplier\" : null,\r\n\"siteCode\" : null,\r\n\"customerNumber\" : null,\r\n\"manufacturer\" : null,\r\n\"poNumber\" : null,\r\n\"poLine\" : null,\r\n\"samplingQtyOrPercent\" : \"80\", \r\n\"criteriaDescription\" : \"API crit code updated 90%\", \r\n\"referenceLocation\": null, \r\n\"classificationCode\": \"CRITICAL\", \r\n\"skillLevel\": \"SKILL2\", \r\n\"defectLocation\" : \"JDEF LOC1\", \r\n\"accountabilityType\" : \"A\", \r\n\"samplingMethod\" : \"%\", \r\n\"aqlLevel\" : null, \r\n\"inspectionLevel\" : null, \r\n\"appliesToFirstArticle\" : \"T\",\r\n\"appliesToStandardLot\" : \"T\",\r\n\"appliesToRework\" : \"T\",\r\n\"appliesToEngineering\" : \"T\",\r\n\"appliesToCertified\": \"T\",\r\n\"appliesToSourceInspection\": \"T\",\r\n\"appliesToPeriodicInspection\" : \"T\",\r\n\"measurementType\" : \"V\", \r\n\"measurementReq\" : \"F\", \r\n\"showMeasurementLimits\" : \"F\", \r\n\"preLoadQtyType\" : \"1\", \r\n\"specificRowsPerPiece\" : 3,\r\n\"criteriaInstruction\": \"This is crit instruction v2\",\r\n\"requireAssetNumberEntry\": \"T\", \r\n\"minimumNumberOfAssetsRequired\" : 1, \r\n\"requiredAssetsList\" : [{\r\n\"assetName\" : \"400\",\r\n\"assetType\" : \"N\"\r\n}],\r\n\"toleranceControl\" : \"M\",\r\n\"minimumDecimalPrecision\": 1, \r\n\"minimumCharacteristic\" : 5.0, \r\n\"negativeToleranceCharacteristic\" : 2.0, \r\n\"targetCharacteristic\" : 10.0, \r\n\"bilateralToleranceCharacteristic\": 2.0, \r\n\"maximumCharacteristic\" : null, \r\n\"positiveToleranceCharacteristic\" : null,\r\n\"periodType\" : \"N\",\r\n\"frequency\" : null,\r\n\"frequencyType\" : null,\r\n\"quantityType\" : null,\r\n\"quantity\" : null ,\r\n\"dateExpires\" : null ,\r\n\"componentPartNumber\" : null,\r\n\"transactionDate\": \"02/05/2020 12:35:40\"\r\n}\r\n",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{BaseURL}}/api/ri/saveDeleteRiSpecificCriteria",
+							"host": [
+								"{{BaseURL}}"
+							],
+							"path": [
+								"api",
+								"ri",
+								"saveDeleteRiSpecificCriteria"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "api/ri/riCommodityToCommonCritSaveOrUpdate",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"var jsonData = JSON.parse(responseBody);\r",
+									"\r",
+									"pm.test(jsonData.message == null ? \"Successful.\" : jsonData.message.includes(\"duplicate\") ? jsonData.message : \"Failed.\", function() {\r",
+									"    pm.expect(jsonData.message).to.eql(null);\r",
+									"});\r",
+									"\r",
+									"pm.test(\"Correct HTTP Status code\", function() {   pm.response.to.have.status(200);});\r",
+									""
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "",
+								"type": "text",
+								"disabled": true
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n\"riCommodityToCommList\" : [{\r\n        \"critCode\": \"00AA\",\r\n        \"commRefNum\": \"100134\",\r\n        \"businessUnit\":\"PRD\",\r\n        \"warehouse\": \"M1\"\r\n    }\r\n], \r\n\"rStatus\" : \"A\", \r\n\"businessUnit\" : \"PRD\", \r\n\"commRefNum\" : \"100134\", \r\n\"transactionDate\": \"02/05/2010 12:35:40\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{BaseURL}}/api/ri/riCommodityToCommonCritSaveOrUpdate",
+							"host": [
+								"{{BaseURL}}"
+							],
+							"path": [
+								"api",
+								"ri",
+								"riCommodityToCommonCritSaveOrUpdate"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "api/ri/riPartGrpToCommonCritSaveOrUpdate",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"var jsonData = JSON.parse(responseBody);\r",
+									"\r",
+									"pm.test(jsonData.message == null ? \"Successful.\" : jsonData.message.includes(\"duplicate\") ? jsonData.message : \"Failed.\", function() {\r",
+									"    pm.expect(jsonData.message).to.eql(null);\r",
+									"});\r",
+									"\r",
+									"pm.test(\"Correct HTTP Status code\", function() {   pm.response.to.have.status(200);});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "",
+								"type": "text",
+								"disabled": true
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n\"partGrpToCommCritList\" : [{\r\n        \"critCode\": \"00AA\",\r\n        \"partGroup\": \"100134\",\r\n        \"businessUnit\":\"PRD\",\r\n        \"warehouse\": \"M1\"\r\n    }\r\n], \r\n\"rStatus\" : \"A\", \r\n\"businessUnit\" : \"PRD\", \r\n\"partGroup\" : \"100134\", \r\n\"transactionDate\": \"02/05/2010 12:35:40\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{BaseURL}}/api/ri/riPartGrpToCommonCritSaveOrUpdate",
+							"host": [
+								"{{BaseURL}}"
+							],
+							"path": [
+								"api",
+								"ri",
+								"riPartGrpToCommonCritSaveOrUpdate"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "IP_APIs",
+			"item": [
+				{
+					"name": "api/deleteIpProcessToCommonCriteria",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"var jsonData = JSON.parse(responseBody);\r",
+									"\r",
+									"pm.test(jsonData.message == null ? \"Successful.\" : \"Failed.\", function() {\r",
+									"    pm.expect(jsonData.message).to.eql(null);\r",
+									"});\r",
+									"\r",
+									"pm.test(\"Correct HTTP Status code\", function() {   pm.response.to.have.status(200);});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "",
+								"type": "text",
+								"disabled": true
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n\"businessUnit\": \"PRD\",\r\n\"criteriaCode\":\"6308BEARING\",\r\n\"ipProcessToCritPk\":10056,\r\n\"isNew\": false,\r\n\"loginId\": \"admin\",\r\n\"processCode\": \"0\",\r\n\"transactionDate\": \"03/04/2010 12:35:40\"\r\n}\r\n",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{BaseURL}}/api/deleteIpProcessToCommonCriteria",
+							"host": [
+								"{{BaseURL}}"
+							],
+							"path": [
+								"api",
+								"deleteIpProcessToCommonCriteria"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "api/ipMaintenance/saveIpCriteria",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"var jsonData = JSON.parse(responseBody);\r",
+									"\r",
+									"pm.test(jsonData.message == null ? \"Successful.\" : jsonData.message == \"IP_CRIT_EXIST\" ? \"Duplicate Criteria Code already exists.\" : \"Failed.\", function() {\r",
+									"    pm.expect(jsonData.message).to.eql(null);\r",
+									"});\r",
+									"\r",
+									"pm.test(\"Correct HTTP Status code\", function() {   pm.response.to.have.status(200);});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "",
+								"type": "text",
+								"disabled": true
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"critRecord\": {\r\n        \"critCode\" : \"TEST1111\",\r\n        \"measurementReq\": \"F\",\r\n        \"firstarticle\": \"A\",\r\n        \"lotByLot\": \"A\",\r\n        \"engineering\": \"\",\r\n        \"rework\": \"F\",\r\n        \"businessUnit\":\"PRD\",\r\n        \"accountability\": \"F\",\r\n        \"measurementType\":\"A\",\r\n        \"toleranceType\": \"F\",\r\n        \"preloadQtyType\": \"F\",\r\n        \"toolNumbersRequired\": \"F\",\r\n        \"allowAttributeSpecs\": \"\",\r\n        \"requireRevision\": \"\",\r\n        \"isReviewTextRevised\": \"F\",\r\n        \"prvntIfPriorCritIncmp\": \"F\",\r\n        \"periodType\": \"N\",\r\n        \"validateAlphanumVal\": \"F\",\r\n        \"configurationReportable\": \"F\"\r\n    },\r\n\"businessUnit\" : \"PRD\",\r\n\"isUpdating\": false,\r\n\"isCreating\": true,\r\n\"rStatus\" : \"A\", \r\n\"transactionDate\": \"03/04/2010 12:35:40\"\r\n}\r\n",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{BaseURL}}/api/ipMaintenance/saveIpCriteria",
+							"host": [
+								"{{BaseURL}}"
+							],
+							"path": [
+								"api",
+								"ipMaintenance",
+								"saveIpCriteria"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "api/ipMaintenance/saveIpCommonCriteria",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"var jsonData = JSON.parse(responseBody);\r",
+									"\r",
+									"pm.test(jsonData.message == null ? \"Successful.\" : \"Failed.\", function() {\r",
+									"    pm.expect(jsonData.message).to.eql(null);\r",
+									"});\r",
+									"\r",
+									"pm.test(\"Correct HTTP Status code\", function() {   pm.response.to.have.status(200);});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "",
+								"type": "text",
+								"disabled": true
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"critRecord\": {\r\n        \"critCode\" : \"SJL_IP_CRIT\",\r\n        \"measurementReq\": \"F\",\r\n        \"firstarticle\": \"\",\r\n        \"lotByLot\": \"\",\r\n        \"engineering\": \"\",\r\n        \"rework\": \"\",\r\n        \"businessUnit\":\"PRD\",\r\n        \"accountability\": \"\",\r\n        \"measurementType\":\"A\",\r\n        \"toleranceType\": \"\",\r\n        \"preloadQtyType\": \"\",\r\n        \"toolNumbersRequired\": \"F\",\r\n        \"allowAttributeSpecs\": \"\",\r\n        \"requireRevision\": \"\",\r\n        \"isReviewTextRevised\": \"F\",\r\n        \"prvntIfPriorCritIncmp\": \"\"\r\n    },\r\n\"businessUnit\" : \"PRD\",\r\n\"isUpdating\": true,\r\n\"rStatus\" : \"A\", \r\n\"transactionDate\": \"03/04/2010 12:35:40\"\r\n}\r\n",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{BaseURL}}/api/ipMaintenance/saveIpCommonCriteria",
+							"host": [
+								"{{BaseURL}}"
+							],
+							"path": [
+								"api",
+								"ipMaintenance",
+								"saveIpCommonCriteria"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "api/updateIPCommonCriteria",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"var jsonData = JSON.parse(responseBody);\r",
+									"\r",
+									"pm.test(jsonData.messageType == \"INFO\" ? jsonData.message : \"Failed.\", function() {\r",
+									"    pm.expect(jsonData.message).to.eql(\"Criteria Update Request Successful\") && pm.expect(jsonData.messageType).to.eql(\"INFO\");\r",
+									"});\r",
+									"\r",
+									"pm.test(\"Correct HTTP Status code\", function() {   pm.response.to.have.status(200);});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "",
+								"type": "text",
+								"disabled": true
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n\"criteriaCode\" : \"SJL_IP_CRIT\",\r\n\"businessUnit\" : \"PRD\",\r\n\"rStatus\" : \"A\", \r\n\"samplingQtyOrPercent\" : \"100\", \r\n\"accountabilityType\" : \"A\", \r\n\"samplingMethod\" : \"%\", \r\n\"aqlLevel\" : 100, \r\n\"inspectionLevel\" : null, \r\n\"appliesToFirstArticle\" : \"T\",\r\n\"appliesToStandardLot\" : \"T\",\r\n\"appliesToPeriodicInspection\" : \"F\",\r\n\"appliesToEngineering\" : \"T\",\r\n\"appliesToSourceInspection\" : \"T\",\r\n\"appliesToCertified\" : \"T\",\r\n\"measurementType\" : \"A\", \r\n\"measurementReq\" : \"F\", \r\n\"showMeasurementLimits\" : \"F\", \r\n\"preLoadQtyType\" : \"1\", \r\n\"specificRowsPerPiece\" : 3,\r\n\"criteriaInstruction\": \"This is crit instruction v2\",\r\n\"requireAssetNumberEntry\": \"T\", \r\n\"minimumNumberOfAssetsRequired\" : 1, \r\n\"requiredAssetsList\" : [{\r\n\"assetName\" : \"400\",\r\n\"assetType\" : \"N\"\r\n}],\r\n\"toleranceControl\" : \"M\",\r\n\"minimumDecimalPrecision\": 1, \r\n\"minimumCharacteristic\" : 5.0, \r\n\"negativeToleranceCharacteristic\" : 2.0, \r\n\"targetCharacteristic\" : 10.0, \r\n\"bilateralToleranceCharacteristic\": 2.0, \r\n\"maximumCharacteristic\" : null, \r\n\"positiveToleranceCharacteristic\" : null,\r\n\"transactionDate\": \"03/04/2010 12:35:40\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{BaseURL}}/api/updateIPCommonCriteria",
+							"host": [
+								"{{BaseURL}}"
+							],
+							"path": [
+								"api",
+								"updateIPCommonCriteria"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "api/createOrUpdateOperationToCommonCriteria",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"var jsonData = JSON.parse(responseBody);\r",
+									"\r",
+									"pm.test(jsonData.message == null ? \"Successful.\" : \"Failed.\", function() {\r",
+									"    pm.expect(jsonData.message).to.eql(null);\r",
+									"});\r",
+									"\r",
+									"pm.test(\"Correct HTTP Status code\", function() {   pm.response.to.have.status(200);});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "",
+								"type": "text",
+								"disabled": true
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n\"businessUnit\": \"PRD\",\r\n\"criteriaCode\":\"6308BEARING\",\r\n\"ipOperationToCritPk\":10056,\r\n\"isNew\": false,\r\n\"loginId\": \"admin\",\r\n\"operationCode\": \"SJL\",\r\n\"transactionDate\": \"03/04/2010 12:35:40\"\r\n}\r\n",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{BaseURL}}/api/createOrUpdateOperationToCommonCriteria",
+							"host": [
+								"{{BaseURL}}"
+							],
+							"path": [
+								"api",
+								"createOrUpdateOperationToCommonCriteria"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "api/createOrUpdateIpProcessToCommonCriteria",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"var jsonData = JSON.parse(responseBody);\r",
+									"\r",
+									"pm.test(jsonData.message == null ? \"Successful.\" : \"Failed.\", function() {\r",
+									"    pm.expect(jsonData.message).to.eql(null);\r",
+									"});\r",
+									"\r",
+									"pm.test(\"Correct HTTP Status code\", function() {   pm.response.to.have.status(200);});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "",
+								"type": "text",
+								"disabled": true
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n\"businessUnit\": \"PRD\",\r\n\"criteriaCode\":\"6308BEARING\",\r\n\"ipProcessToCritPk\":10056,\r\n\"isNew\": false,\r\n\"loginId\": \"admin\",\r\n\"processCode\": \"0\",\r\n\"transactionDate\": \"03/04/2010 12:35:40\"\r\n}\r\n",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{BaseURL}}/api/createOrUpdateIpProcessToCommonCriteria",
+							"host": [
+								"{{BaseURL}}"
+							],
+							"path": [
+								"api",
+								"createOrUpdateIpProcessToCommonCriteria"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "TCM_APIs",
+			"item": [
+				{
+					"name": "api/tcm/saveTcmTransactionOutRecord",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"var jsonData = JSON.parse(responseBody);\r",
+									"\r",
+									"pm.test(jsonData.message == null ? \"Successful.\" : \"Failed.\", function() {\r",
+									"    pm.expect(jsonData.message).to.eql(null);\r",
+									"});\r",
+									"\r",
+									"pm.test(\"Correct HTTP Status code\", function() {   pm.response.to.have.status(200);});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "",
+								"type": "text",
+								"disabled": true
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n\t\"transactionSnList\": null,\r\n\t\"transactionPkList\": null,\r\n\t\"errorValue\": null,\r\n\t\"takeConfirmation\": null,\r\n\t\"toolNum\": null,\r\n\t\"remainingCoolerMinutes\": null,\r\n\t\"dependsOnNextWarning\": null,\r\n\t\"materialExpirSupOverrides\": [\r\n\t\t{\r\n\t\t\t\"materialExpirSupOverridePk\": null,\r\n\t\t\t\"modLinkFrom\": null,\r\n\t\t\t\"modLinkPk\": null,\r\n\t\t\t\"modLinkRev\": null,\r\n\t\t\t\"overrideMtsn\": null,\r\n\t\t\t\"overrideAttachmentGrp\": null,\r\n\t\t\t\"whoApproved\": null,\r\n\t\t\t\"overriddenFor\": null,\r\n\t\t\t\"dateApproved\": null,\r\n\t\t\t\"businessUnit\": null,\r\n\t\t\t\"inventoryItemNumber\": null,\r\n\t\t\t\"workOrder\": null,\r\n\t\t\t\"comments\": null\r\n\t\t}\r\n\t],\r\n\t\"inventoryRecord\": {},\r\n\t\"allocationStatus\": \"\",\r\n\t\"businessUnit\": \"PRD\",\r\n\t\"containerTransacCB\": \"T\",\r\n\t\"transactionType\" : \"Inventory\",\r\n\t\"workOrder\": null,\r\n\t\"inventoryList\": [\r\n\t\t{\r\n\t\t\t\"inventoryItemNumber\": \"INV_LOT/2\",\r\n\t\t\t\"partNumber\": \"MK-LOT\",\r\n\t\t\t\"transactionIn\": false,\r\n\t\t\t\"stockRoomLocation\": \"\",\r\n\t\t\t\"locationCode\": \"\",\r\n\t\t\t\"workOrder\": null,\r\n\t\t\t\"parentWorkOrder\": null,\r\n\t\t\t\"allocationStatus\": null,\r\n\t\t\t\"inventoryStatus\": null,\r\n\t\t\t\"partDesc\": null,\r\n\t\t\t\"lotCode\": null,\r\n\t\t\t\"container\": null,\r\n\t\t\t\"shelfLifeExpirationDate\": null,\r\n\t\t\t\"remainingRoomMinutes\": null,\r\n\t\t\t\"preReleaseNumber\": null,\r\n\t\t\t\"businessUnit\": null,\r\n\t\t\t\"shelfLifeWarningDays\": null,\r\n\t\t\t\"shelfLifeWipExpirationDate\": null,\r\n\t\t\t\"coolerLifeWarningMinutes\": null,\r\n\t\t\t\"lifeLimitExpDate\": null,\r\n\t\t\t\"toolNum\": null,\r\n\t\t\t\"poNumber\": null,\r\n\t\t\t\"dateOfInventory\": null,\r\n\t\t\t\"receivedBy\": null,\r\n\t\t\t\"receiverNumber\": null,\r\n\t\t\t\"requalificationPerformed\": null,\r\n\t\t\t\"inspectedBy\": null,\r\n\t\t\t\"commentMtsn\": null,\r\n\t\t\t\"attachmentGrp\": null,\r\n\t\t\t\"revision\": null,\r\n\t\t\t\"revisedBy\": null,\r\n\t\t\t\"dateRevised\": null,\r\n\t\t\t\"receiverDisposition\": null,\r\n\t\t\t\"certificateNumber\": null,\r\n\t\t\t\"rStatus\": null,\r\n\t\t\t\"tcmInventoryPk\": null,\r\n\t\t\t\"poLine\": null,\r\n\t\t\t\"poReleaseNum\": null,\r\n\t\t\t\"dateReceiverCompleted\": null,\r\n\t\t\t\"transactionSn\": null,\r\n\t\t\t\"containerOpened\": null,\r\n\t\t\t\" dateContainerOpened\": null,\r\n\t\t\t\"partBuyer\": null,\r\n\t\t\t\"partPlanne\": null,\r\n\t\t\t\"roomLifeMinutes\": null,\r\n\t\t\t\"requalificationLimit\": null,\r\n\t\t\t\"mslLevel\": null,\r\n\t\t\t\"msdsNumber\": null,\r\n\t\t\t\"shelfLifeDaysWip\": null,\r\n\t\t\t\"roomLifeWarningMinutes\": null,\r\n\t\t\t\"coolerLifeMinutes\": null,\r\n\t\t\t\"tcmTransaction\": null,\r\n\t\t\t\"shelfLifeWipExpDate\": null,\r\n\t\t\t\"manufactureDate\": null\r\n\t\t}\r\n\t],\r\n\t\"inventoryStatus\": \"OUT/OPEN\",\r\n\t\"locationCode\": \"LOCATION1\",\r\n\t\"loginId\": \"njp\",\r\n\"transactionDate\": \"02/05/2010 12:35:40\" \r\n}\r\n",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{BaseURL}}/api/tcm/saveTcmTransactionOutRecord",
+							"host": [
+								"{{BaseURL}}"
+							],
+							"path": [
+								"api",
+								"tcm",
+								"saveTcmTransactionOutRecord"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "api/tcm/saveTcmTransactionInRecord",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"var jsonData = JSON.parse(responseBody);\r",
+									"\r",
+									"pm.test(jsonData.message == null ? \"Successful.\" : \"Failed.\", function() {\r",
+									"    pm.expect(jsonData.message).to.eql(null);\r",
+									"});\r",
+									"\r",
+									"pm.test(\"Correct HTTP Status code\", function() {   pm.response.to.have.status(200);});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "",
+								"type": "text",
+								"disabled": true
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n\t\"allocationStatus\": \"\",\r\n\t\"businessUnit\": \"PRD\",\r\n\t\"transactionSnList\": null,\r\n\t\"transactionPkList\": null,\r\n\t\"errorValue\": null,\r\n\t\"takeConfirmation\": null,\r\n\t\"containerTransacCB\": null,\r\n\t\"validateAssetNumber\": false,\r\n\t\"fromAPI\": true,\r\n\t\"isCreatingInventory\": null,\r\n\t\"materialExpirSupOverrides\": [\r\n\t\t{\r\n\t\t\t\"materialExpirSupOverridePk\": null,\r\n\t\t\t\"modLinkFrom\": null,\r\n\t\t\t\"modLinkPk\": null,\r\n\t\t\t\"modLinkRev\": null,\r\n\t\t\t\"overrideMtsn\": null,\r\n\t\t\t\"overrideAttachmentGrp\": null,\r\n\t\t\t\"whoApproved\": null,\r\n\t\t\t\"overriddenFor\": null,\r\n\t\t\t\"dateApproved\": null,\r\n\t\t\t\"businessUnit\": null,\r\n\t\t\t\"inventoryItemNumber\": \"\",\r\n\t\t\t\"workOrder\": null,\r\n\t\t\t\"comments\": null\r\n\t\t}\r\n\t],\r\n\t\"transactionOutDTO\": null,\r\n\r\n\t\"inventoryList\": [\r\n\t\t{\r\n\t\t\t\"inventoryItemNumber\": \"SJL_TEST/A\",\r\n\t\t\t\"partNumber\": \"SJL\",\r\n\t\t\t\"shelfLifeWipExpDate\" : null,\r\n\t\t\t\"remainingRoomMinutes\": null,\r\n\t\t\t\"transactionIn\": true,\r\n\t\t\t\"stockRoomLocation\": \"\",\r\n\t\t\t\"locationCode\": \"\",\r\n\t\t\t\"workOrder\": null,\r\n\t\t\t\"parentWorkOrder\": null,\r\n\t\t\t\"allocationStatus\": null,\r\n\t\t\t\"inventoryStatus\": \"OUT\",\r\n\t\t\t\"partDesc\": null,\r\n\t\t\t\"lotCode\": \"SJL_TEST\",\r\n\t\t\t\"container\": null,\r\n\t\t\t\"shelfLifeExpirationDate\": null,\r\n\t\t\t\"preReleaseNumber\": null,\r\n\t\t\t\"businessUnit\": \"PRD\",\r\n\t\t\t\"shelfLifeWarningDays\": null,\r\n\t\t\t\"shelfLifeWipExpirationDate\": null,\r\n\t\t\t\"coolerLifeWarningMinutes\": null,\r\n\t\t\t\"lifeLimitExpDate\": null,\r\n\t\t\t\"toolNum\": null,\r\n\t\t\t\"poNumber\": null,\r\n\t\t\t\"dateOfInventory\": null,\r\n\t\t\t\"receivedBy\": \"admin\",\r\n\t\t\t\"receiverNumber\": null,\r\n\t\t\t\"requalificationPerformed\": null,\r\n\t\t\t\"inspectedBy\": null,\r\n\t\t\t\"commentMtsn\": null,\r\n\t\t\t\"attachmentGrp\": null,\r\n\t\t\t\"revision\": 4,\r\n\t\t\t\"revisedBy\": null,\r\n\t\t\t\"dateRevised\": null,\r\n\t\t\t\"receiverDisposition\": null,\r\n\t\t\t\"certificateNumber\": null,\r\n\t\t\t\"rStatus\": \"A\",\r\n\t\t\t\"tcmInventoryPk\": null,\r\n\t\t\t\"poLine\": null,\r\n\t\t\t\"poReleaseNum\": null,\r\n\t\t\t\"dateReceiverCompleted\": null,\r\n\t\t\t\"transactionSn\": 1612,\r\n\t\t\t\"containerOpened\": null,\r\n\t\t\t\"dateContainerOpened\": null,\r\n\t\t\t\"partBuyer\": null,\r\n\t\t\t\"partPlanne\": null,\r\n\t\t\t\"roomLifeMinutes\": null,\r\n\t\t\t\"requalificationLimit\": null,\r\n\t\t\t\"mslLevel\": null,\r\n\t\t\t\"msdsNumber\": null,\r\n\t\t\t\"shelfLifeDaysWip\": null,\r\n\t\t\t\"roomLifeWarningMinutes\": null,\r\n\t\t\t\"coolerLifeMinutes\": null,\r\n\t\t\t\"tcmTransaction\": null,\r\n\t\t\t\"manufactureDate\": null\r\n\t\t\t\r\n\t\t}\r\n\t],\r\n\t\"inventoryStatus\": \"IN\",\r\n\t\"storageType\": \"\",\r\n\t\"toolNum\": \"\",\r\n\t\"transactionType\": \"Inventory\",\r\n\t\"stockRoomLocation\": \"\",\r\n\t\"loginId\": \"admin\",\r\n\"transactionDate\": \"02/05/2010 12:35:40\" \r\n}\r\n",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{BaseURL}}/api/tcm/saveTcmTransactionInRecord",
+							"host": [
+								"{{BaseURL}}"
+							],
+							"path": [
+								"api",
+								"tcm",
+								"saveTcmTransactionInRecord"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "api/tcm/createInventoryRecord",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"var jsonData = JSON.parse(responseBody);\r",
+									"\r",
+									"pm.test(jsonData.message == null ? \"Successful.\" : jsonData.message == \"DUPLICATE_INVENTORY\" ? \"Duplicate Inventory already exists.\" : \"Failed.\", function() {\r",
+									"    pm.expect(jsonData.message).to.eql(null);\r",
+									"});\r",
+									"\r",
+									"pm.test(\"Correct HTTP Status code\", function() {   pm.response.to.have.status(200);});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "",
+								"type": "text",
+								"disabled": true
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n\t\"acceptedWarn\": false,\r\n\t\"businessUnit\": \"PRD\",\r\n\t\"commentText\": \"<p>Comment</p>\",\r\n\t\"commentUpdated\": true,\r\n\t\"isNew\": true,\r\n\t\"validationSuppress\": false,\r\n\t\"numberOfCopies\": null,\r\n\t\"manufactureDateValidationIgnored\": null,\r\n\t\"fromAPI\": null,\r\n\t\"updateQtySn\": null,\r\n\t\"remainingRoomMinutes\": null,\r\n\r\n\t\"copyInventoryRecordList\": [\r\n{\r\n\t\"recordNumber\": null,\r\n\t\"initialContainerQty\": null,\r\n\t\"container\": null\r\n}\r\n],\r\n\t\"inventory\": {\r\n\t\t\"container\": \"2\",\r\n\t\t\"containerOpened\": \"F\",\r\n\t\t\"coolerLifeMinutes\": null,\r\n\t\t\"coolerLifeWarningMinutes\": null,\r\n\t\t\"customerId\": null,\r\n\t\t\"dateOfInventory\": \"12/03/2019\",\r\n\t\t\"dateRevised\": \"12/03/2019 16:11:37 pm\",\r\n\t\t\"inventoryItemNumber\": \"TEST1/3\",\r\n\t\t\"inventoryStatus\": \"NEW\",\r\n\t\t\"lotCode\": \"TEST1\",\r\n\t\t\"msdsNumber\": null,\r\n\t\t\"mslLevel\": \"1\",\r\n\t\t\"partBuyer\": null,\r\n\t\t\"partDesc\": \"Sample Part Serial Controlled\",\r\n\t\t\"partNumber\": \"TIP-TEST-SN-Y\",\r\n\t\t\"partPlanner\": null,\r\n\t\t\"poReleaseNum\": 0,\r\n\t\t\"priorityRating\": \"DX\",\r\n\t\t\"project\": \"20003.0001\",\r\n\t\t\"rStatus\": \"A\",\r\n\t\t\"receivedBy\": \"admin\",\r\n\t\t\"remainingRoomMinutes\": 0,\r\n\t\t\"requalificationLimit\": 0,\r\n\t\t\"requalificationPerformed\": 0,\r\n\t\t\"revisedBy\": \"admin\",\r\n\t\t\"revision\": 1,\r\n\t\t\"roomLifeMinutes\": 0,\r\n\t\t\"roomLifeWarningMinutes\": 0,\r\n\t\t\"shelfLife\": 0,\r\n\t\t\"shelfLifeDaysWip\": null,\r\n\t\t\"shelfLifeExpirationDate\": \"12/03/2019\",\r\n\t\t\"shelfLifeWarningDays\": 0,\r\n\t\t\"supplierName\": null,\r\n\t\t\"toolNum\": \"12\",\r\n\t\t\"workOrder\": \".25.19.3\",\r\n\t\t\"attachmentGrp\": null,\r\n\t\t\"receiverNumber\": \"\",\r\n\t\t\"poNumber\": null,\r\n\t\t\"poLine\":\t0,\r\n\t\t\"supplier\": \"\",\r\n\t\t\"siteCode\": \"\",\r\n\t\t\"contract\": \"\",\r\n\t\t\"shelfLifeWipExpirationDate\": null,\r\n\t\t\"manufactureDate\": null,\r\n\t\t\"dateContainerOpened\": null,\r\n\t\t\"receiverDisposition\": \"\",\r\n\t\t\"dateReceiverCompleted\": null,\r\n\t\t\"inspectedBy\": \"\",\r\n\t\t\"certificateNumber\": \"\",\r\n\t\t\"preReleaseNumber\": \"\",\r\n\t\t\"stockRoomLocation\": \"\",\r\n\t\t\"locationCode\": \"\",\r\n\t\t\"itemMasterUom\": \"\",\r\n\t\t\"purchasingUom\": \"\",\r\n\t\t\"receiverQuantity\": null,\r\n\t\t\"risn\": null\r\n\t},\r\n\"transactionDate\": \"02/05/2010 12:35:40\" \r\n}\r\n",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{BaseURL}}/api/tcm/createInventoryRecord",
+							"host": [
+								"{{BaseURL}}"
+							],
+							"path": [
+								"api",
+								"tcm",
+								"createInventoryRecord"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "GT_APIs",
+			"item": [
+				{
+					"name": "api/gt/saveOrUpdateGtmaster",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"var jsonData = JSON.parse(responseBody);\r",
+									"\r",
+									"pm.test(jsonData.message == null ?\"Successful.\" : jsonData.message == \"DUPLICATE_GTMASTER\" ? \"Duplicate GT_Master already exists.\" : \"Failed.\", function() {\r",
+									"    pm.expect(jsonData.message).to.eql(null);\r",
+									"});\r",
+									"\r",
+									"pm.test(\"Correct HTTP Status code\", function() {   pm.response.to.have.status(200);});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "",
+								"type": "text",
+								"disabled": true
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n\"businessUnit\": \"PRD\",\r\n\"toolNum\": \"TIP-0221\",\r\n\"stockRoom\": \"00\",\r\n\"gtype\": \"DFLT\",\r\n\"toolNumDesc\": \"TIP Tool Description\",\r\n\"calIntOrExt\": \"I\",\r\n\"gtStatusCode\": \"NEW\",\r\n\"isNew\": true,\r\n\"transactionDate\": \"02/05/2010 12:35:40\" \r\n}\r\n",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{BaseURL}}/api/gt/saveOrUpdateGtmaster",
+							"host": [
+								"{{BaseURL}}"
+							],
+							"path": [
+								"api",
+								"gt",
+								"saveOrUpdateGtmaster"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "NC_APIs",
+			"item": [
+				{
+					"name": "api/nc/createOrUpdateNC",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"var jsonData = JSON.parse(responseBody);\r",
+									"\r",
+									"pm.test(jsonData.message == null ? \"Successful.\" : \"Failed.\", function() {\r",
+									"    pm.expect(jsonData.message).to.eql(null);\r",
+									"});\r",
+									"\r",
+									"pm.test(\"Correct HTTP Status code\", function() {   pm.response.to.have.status(200);});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "",
+								"type": "text",
+								"disabled": true
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n\t\"businessUnit\": \"PRD\",\r\n\t\"isLotControlled\": false,\r\n\t\"isNcCreating\": true,\r\n\t\"isSerialized\": true,\r\n\t\"loginId\": \"admin\",\r\n\t\"nonconformance\": {\r\n\t\t\"businessUnit\": \"PRD\",\r\n\t\t\"ncLotQty\": 2,\r\n\t\t\"ncPn\": \"DEMO-PN-BUY-2\",\r\n\t\t\"ncPnRev\": \"A\",\r\n\t\t\"ncQtyNc\": 2,\r\n\t\t\"ncSummary\": \"Serialized NC\",\r\n\t\t\"ncType\": \"AX\",\r\n\t\t\"operationCode\": \"DEMO-CARD-ASSY\",\r\n\t\t\"processCode\": \"DEMO-ELECTRICAL\",\r\n\t\t\"productGroup\": \"\",\r\n\t\t\"productSubgroup\": \"\",\r\n\t\t\"stepOrder\": null,\r\n\t\t\"stepOrderSub\": null,\r\n\t\t\"workCenter\": \"\",\r\n\t\t\"workOrder\": \"\"\r\n\t},\r\n\t\"serialMaster\": [\r\n\t\t{\r\n\t\t\t\"businessUnit\": \"PRD\",\r\n\t\t\t\"dateCode\": null,\r\n\t\t\t\"heatCode\": null,\r\n\t\t\t\"lotCode\": null,\r\n\t\t\t\"quantity\": 1,\r\n\t\t\t\"serialNumber\": \"DEMO0316\"\r\n\t\t},\r\n{\r\n\t\t\t\"businessUnit\": \"PRD\",\r\n\t\t\t\"dateCode\": null,\r\n\t\t\t\"heatCode\": null,\r\n\t\t\t\"lotCode\": null,\r\n\t\t\t\"quantity\": 1,\r\n\t\t\t\"serialNumber\": \"DEMO0317\"\r\n\t\t}\r\n\t],\r\n\"transactionDate\": \"02/05/2010 12:35:40\" \r\n}\r\n",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{BaseURL}}/api/nc/createOrUpdateNC",
+							"host": [
+								"{{BaseURL}}"
+							],
+							"path": [
+								"api",
+								"nc",
+								"createOrUpdateNC"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "SN_APIs",
+			"item": [
+				{
+					"name": "api/autoAssignCustSerialNumbers",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"var jsonData = JSON.parse(responseBody);\r",
+									"\r",
+									"pm.test(jsonData.message == null ? \"Successful.\" : \"Failed.\", function() {\r",
+									"    pm.expect(jsonData.message).to.eql(null) && pm.expect(jsonData.success).to.eql(true);\r",
+									"});\r",
+									"\r",
+									"pm.test(\"Correct HTTP Status code\", function() {   pm.response.to.have.status(200);});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "",
+								"type": "text",
+								"disabled": true
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n\t\"workOrder\": \"SJL\",\r\n\t\"businessUnit\": \"PRD\",\r\n    \"transactionDate\": \"02/05/2010 12:35:40\" \r\n}\r\n",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{BaseURL}}/api/autoAssignCustSerialNumbers",
+							"host": [
+								"{{BaseURL}}"
+							],
+							"path": [
+								"api",
+								"autoAssignCustSerialNumbers"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "api/createOrUpdateSpecificInstruction",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"var jsonData = JSON.parse(responseBody);\r",
+									"\r",
+									"pm.test(jsonData.message == null ? \"Successful.\" : \"Failed.\", function() {\r",
+									"    pm.expect(jsonData.message).to.eql(null);\r",
+									"});\r",
+									"\r",
+									"pm.test(\"Correct HTTP Status code\", function() {   pm.response.to.have.status(200);});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "",
+								"type": "text",
+								"disabled": true
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"businessUnit\": \"PRD\",\r\n    \"transType\": \"A\",\r\n    \"snSpecificInstructions\": [\r\n        {\r\n            \"operationCode\": \"SJL\",\r\n            \"stepOrder\": 100,\r\n            \"stepOrderSub\": 1,\r\n            \"specificInstructionText\": \"This is a test\",\r\n            \"visibleAttachment\": {\r\n                \"filename\": \"visibleImage.jpg\",\r\n                \"url\" :\"https://images.unsplash.com/photo-1635100513069-5e89827da127?ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&ixlib=rb-1.2.1&auto=format&fit=crop&w=680&q=80\"\r\n            },\r\n            \"attachmentList\": [\r\n                {\r\n                \"filename\": \"normalImage1.jpg\",\r\n                \"url\" :\"https://images.unsplash.com/photo-1635100513069-5e89827da127?ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&ixlib=rb-1.2.1&auto=format&fit=crop&w=680&q=80\"\r\n                },\r\n                {\r\n                \"filename\": \"normalImage2.jpg\",\r\n                \"url\" :\"https://images.unsplash.com/photo-1635925088780-6c1c8e55a19e?ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&ixlib=rb-1.2.1&auto=format&fit=crop&w=687&q=80\"\r\n                }\r\n            ]\r\n        }\r\n    ],\r\n    \"transactionDate\": \"02/05/2010 12:35:40\"\r\n}\r\n",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{BaseURL}}/api/createOrUpdateSpecificInstruction",
+							"host": [
+								"{{BaseURL}}"
+							],
+							"path": [
+								"api",
+								"createOrUpdateSpecificInstruction"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		}
+	],
+	"auth": {
+		"type": "bearer",
+		"bearer": [
+			{
+				"key": "token",
+				"value": "{{TokenValue}}",
+				"type": "string"
+			}
+		]
+	},
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "TokenValue",
+			"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJhZG1pbiIsIm5hbWUiOiJKb2huIERvZSIsImlhdCI6MTcxNjIzOTAyMn0.qLx4wvg4eh3D4fLRt2bIUHGRlR8PDnjiFUiiRYbr-20",
+			"type": "string"
+		},
+		{
+			"key": "BaseURL",
+			"value": "http://localhost:8080/TipQAWeb",
+			"type": "string"
+		}
+	]
+}

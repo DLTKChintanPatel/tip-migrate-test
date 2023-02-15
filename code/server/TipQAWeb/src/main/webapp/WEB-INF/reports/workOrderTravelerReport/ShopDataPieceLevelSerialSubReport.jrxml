@@ -36,7 +36,7 @@
 		<band splitType="Stretch"/>
 	</title>
 	<detail>
-		<band height="26" splitType="Prevent">
+		<band height="26" splitType="Immediate">
 			<property name="com.jaspersoft.studio.unit.height" value="px"/>
 			<textField>
 				<reportElement x="10" y="3" width="300" height="20" uuid="d3d75b55-9190-487d-8115-df087674b0f3">

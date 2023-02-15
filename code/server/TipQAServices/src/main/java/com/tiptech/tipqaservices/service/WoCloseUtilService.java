@@ -1,4 +1,4 @@
-// LINT_TAG 4AD507E6033BA6942C46745211553B1401F17498567EBB965F35039986265BFB
+// LINT_TAG 31A711A7A9E698768C697DF4CA96719C6E752AA8C2F02E89B42F3FC32D22B9D9
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.GSerialAssignDAO;
@@ -45,7 +45,8 @@ public class WoCloseUtilService {
             long stepOrder,
             long subStepOrder,
             boolean updateQty,
-            BigDecimal inspectionQty, BigDecimal scrapQty, BigDecimal ncrQty, String whoModified, Date modifiedDate, boolean isFromInterface) throws Exception {
+            BigDecimal inspectionQty, BigDecimal scrapQty, BigDecimal ncrQty,
+            String whoModified, Date modifiedDate, boolean isFromInterface, boolean isVoidingNC) throws Exception {
 
         String woCloseVerificationMsg = null;
         if (StringHelper.isNullorEmpty(workOrder)
@@ -72,7 +73,7 @@ public class WoCloseUtilService {
                 }
                 gWorkOrderOperationSteps.setDateModifiedStep(modifiedDate);
                 gWorkOrderOperationSteps.setWhoModifiedStep(whoModified);
-                woCloseVerificationMsg = updateQtyAndStatusInWOOperationSteps(updateQty, inspectionQty, scrapQty, gWorkOrders.getOrderQty(), ncrQty, gWorkOrderOperationSteps, isFromInterface);
+                woCloseVerificationMsg = updateQtyAndStatusInWOOperationSteps(updateQty, inspectionQty, scrapQty, gWorkOrders.getOrderQty(), ncrQty, gWorkOrderOperationSteps, isFromInterface, isVoidingNC);
             }
         }
         return woCloseVerificationMsg;
@@ -85,7 +86,7 @@ public class WoCloseUtilService {
             BigDecimal orderQty,
             BigDecimal ncrQty,
             GWorkOrderOperationSteps gWorkOrderOperationSteps,
-            boolean isFromInterface) throws Exception {
+            boolean isFromInterface, boolean isVoidingNC) throws Exception {
         String woCloseVerificationMsg = null;
         if (updateQty) {
             BigDecimal qtyInspected = ((inspQty != null) ? inspQty : BigDecimal.ZERO);
@@ -101,7 +102,7 @@ public class WoCloseUtilService {
                 gWorkOrderOperationSteps.setQtyScrap(qtyScrapped);
             }
             BigDecimal qtyNcr = ((ncrQty != null) ? ncrQty : BigDecimal.ZERO);
-            if (gWorkOrderOperationSteps.getQtyNcr()!= null) {
+            if (gWorkOrderOperationSteps.getQtyNcr()!= null && !isVoidingNC) {
                 gWorkOrderOperationSteps.setQtyNcr(gWorkOrderOperationSteps.getQtyNcr().add(qtyNcr));
             } else {
                 gWorkOrderOperationSteps.setQtyNcr(qtyNcr);
@@ -115,7 +116,7 @@ public class WoCloseUtilService {
             shouldSendEmail = "C".equals(newStatus) || "S".equals(newStatus);
             gWorkOrderOperationSteps.setOperationStatus(newStatus);
             GWorkOrders wo = workOrderDAO.getGWorkOrder(gWorkOrderOperationSteps.getWorkOrder(), gWorkOrderOperationSteps.getBusinessUnit());
-            WorkOrderCompleteResponse workOrderCompleteResponse = shopFloorService.checkValidationForLastOperationStep(gWorkOrderOperationSteps.getWorkOrder(),
+            WorkOrderCompleteResponse workOrderCompleteResponse = shopFloorService.checkValidationForLastOperationStep(wo,
                     wo.getRouteRev(),
                     gWorkOrderOperationSteps.getOperationStatus(),
                     gWorkOrderOperationSteps.getBusinessUnit());

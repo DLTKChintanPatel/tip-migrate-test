@@ -1,4 +1,4 @@
-// LINT_TAG 221E8597EB006C453C2A9285F6423612615A52497172F3E24868642E951F8A0F
+// LINT_TAG BF434422E418A0039B4220A02156B630AA6A4EA61B0CFFAD04DA3793CA1B85
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -219,7 +219,7 @@ public class TrainingManagementService {
             maxplus = max + 1;
         }
 
-        List<GInspSkillLevel> skillLevelList =  inspSkillLevelDAO.getSkillLevelQueryResult(buList, req.getPreSkillLevel(), req.getSkillLevel(), req.getSkillDesc(), req.getAppliesToAm(), req.getAppliesToCa(), req.getAppliesToGt(), req.getAppliesToIp(), req.getAppliesToRi(), req.getAppliesToSn(), req.getAppliesToTm(), req.getAppliesToNc(), req.getrStatus(), maxplus);
+        List<GInspSkillLevel> skillLevelList =  inspSkillLevelDAO.getSkillLevelQueryResult(buList, req.getPreSkillLevel(), req.getSkillLevel(), req.getSkillDesc(), req.getAppliesToAm(), req.getAppliesToCa(), req.getAppliesToGt(), req.getAppliesToIp(), req.getAppliesToRi(), req.getAppliesToSn(), req.getAppliesToTm(), req.getAppliesToNc(), req.getrStatus(), maxplus, req.getAllowSupervisorOverride());
         if (skillLevelList != null && max > 0 && skillLevelList.size() > max) {
             response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
             response.setMessage("RESULT_EXCEEDED_MAX_RECORD_COUNT");
@@ -1239,7 +1239,7 @@ public class TrainingManagementService {
             tmPersonnelToSkillRelListFromDb.forEach((tmPersonnelToSkillRelFromDb) -> {
                 boolean found = false;
                 for(int i = 0; i < tmPersonnelToSkillRelList.size() && !found; i++) {
-                    found = (tmPersonnelToSkillRelList.get(i).getSkillLevel().equals(tmPersonnelToSkillRelFromDb.getSkillLevel()));
+                    found = (tmPersonnelToSkillRelList.get(i).getSkillLevel().equals(tmPersonnelToSkillRelFromDb.getSkillLevel()) || "I".equals(tmPersonnelToSkillRelFromDb.getRStatus()));
                 }
                 if (!found) {
                     tmPersonnelToSkillRelFromDb.setRStatus("I");
@@ -1276,7 +1276,7 @@ public class TrainingManagementService {
                 //SET DEFAULT PEOPERTIES
 //                setDeafultNclineFields(nclineUpdate);
             } else {
-                String[] excludedProperties = {"GSkillsToEmpPk","commentText","isCommentTextRevised"};
+                String[] excludedProperties = {"GSkillsToEmpPk","commentText","isCommentTextRevised", "dateModified"};
                 canSave = (PropertyHelper.isModified(fetchedTmSkillsToEmp, updatesTmSkillToCourseTemp, false, excludedProperties) || "T".equals(updatesTmSkillToCourseTemp.getIsCommentTextRevised()));
                 gSkillsToEmpUpdate = fetchedTmSkillsToEmp;
             }
@@ -1784,6 +1784,14 @@ public class TrainingManagementService {
 
         if(isNullorEmpty(tmPersonnelDTO.getInstructor())) {
             tmPersonnelDTO.setInstructor("F");
+        }
+
+        TmPersonnel tmPersonnelByPersonnelId = tmPersonnelDAO.getTmPersonnelByPersonnelId(tmPersonnelDTO.getPersonnelId());
+
+        if (tmPersonnelByPersonnelId != null
+                && (request.isIsNew() || tmPersonnelByPersonnelId.getTmPersonnelPk() != tmPersonnelDTO.getTmPersonnelPk())) {
+                response.setMessage("DUPLICATE_PERSONNEL_ID_EXISTS");
+                return response;
         }
 
         TmPersonnel personnel = tmPersonnelDAO.getTmPersonnelToCheckValidation(tmPersonnelDTO.getPersonnelId(), tmPersonnelDTO.getLoginid());

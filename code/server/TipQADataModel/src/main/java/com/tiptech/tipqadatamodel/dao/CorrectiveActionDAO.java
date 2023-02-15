@@ -1,4 +1,4 @@
-// LINT_TAG B4A891EE6D82819D13A7A320E97652A412BA9713D3BAE7BAF9E2340D130E9DBC
+// LINT_TAG 9BCE8121EC190E1BBF51929DED662F1411B9D53C83ED1AF0BBD150771791ACAF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -866,7 +866,11 @@ public class CorrectiveActionDAO extends BaseDAO {
                 ca.setWhoModified((String) item[16]);
                 ca.setDateModified((Date) item[17]);
                 ca.setCaWhoResp((String) item[18]);
-                ca.setCaSupplier((String) item[19]);
+                if(item[19] instanceof Character) {
+                    ca.setCaSupplier(Character.toString((char) item[19]));
+                } else {
+                    ca.setCaSupplier((String) item[19]);
+                }
                 ca.setProcessDateCls((Date) item[20]);
                 ca.setCustomerNumber((String) item[21]);
                 ca.setCaQtyNc((BigDecimal) item[22]);

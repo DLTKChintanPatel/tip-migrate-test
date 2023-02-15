@@ -1,4 +1,4 @@
-// LINT_TAG 8FDAB9BE994B44C0FA0CE40C7A6113C746B5926A266CF296AF7341D0059D1289
+// LINT_TAG 56D94077E51CA5AD5656262534DF84D58EB6A2EAB922EE0A1CBD0BBA20B52610
 package com.tiptech.tipqadatamodel.domain;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
@@ -46,6 +46,7 @@ public class NcTypeExt {
     private String discrepancyDesc;
     private String dispositionDesc;
     private String editOwnerWoReverse;
+    private String validateResponsibleUser;
             
     @JsonIgnore
     private NcType ncType;
@@ -64,6 +65,7 @@ public class NcTypeExt {
         this.lockSubstepOrder = "F";
         this.lockNcEndItemSn = "F";
         this.forceDefectLoc = "F";
+        this.validateResponsibleUser = "O";
         this.notiTempltApproved = "Default NC Escalation Template";
         this.notiTempltTaskCompleted = "Default NC Escalation Template";
         this.notiTempltAssigned = "Default NC Escalation Template";
@@ -358,5 +360,13 @@ public class NcTypeExt {
 
     public void setEditOwnerWoReverse(String editOwnerWoReverse) {
         this.editOwnerWoReverse = editOwnerWoReverse;
+    }
+
+    public String getValidateResponsibleUser() {
+        return validateResponsibleUser;
+    }
+
+    public void setValidateResponsibleUser(String validateResponsibleUser) {
+        this.validateResponsibleUser = validateResponsibleUser;
     }
 }

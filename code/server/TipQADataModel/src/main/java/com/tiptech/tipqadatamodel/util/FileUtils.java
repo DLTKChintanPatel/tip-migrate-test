@@ -1,4 +1,4 @@
-// LINT_TAG 2205F771D21AC2B97E63BAD274192F185C367CFEFCA5ED5033C215ABCF1DE48
+// LINT_TAG C8D0E45AE4891024E0291636384898ECF2727F1032765251EF7D15D2409D2904
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -13,13 +13,15 @@ import org.apache.commons.io.FilenameUtils;
 import org.apache.commons.io.IOUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
-import org.springframework.util.ResourceUtils;
 import org.springframework.web.multipart.MultipartFile;
 
 import java.io.BufferedOutputStream;
+import java.io.BufferedWriter;
 import java.io.File;
+import java.io.FileInputStream;
 import java.io.FileNotFoundException;
 import java.io.FileOutputStream;
+import java.io.FileWriter;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
@@ -34,8 +36,11 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import java.util.stream.Stream;
+import java.util.zip.GZIPInputStream;
 import java.util.zip.ZipEntry;
 import java.util.zip.ZipInputStream;
+
+import static java.util.Objects.isNull;
 
 /**
  *
@@ -288,4 +293,86 @@ public final class FileUtils {
         return FilenameUtils.getName(link);
     }
 
+    public static boolean validateFileExists(String fileName) {
+        return new File(fileName).isFile();
+    }
+
+    public static void unzipGzip(String source, String target) throws IOException {
+        Path sourcePath = Paths.get(source);
+        Path targetPath = Paths.get(target);
+        File destDir = targetPath.toFile();
+        if (!destDir.exists()) {
+            destDir.mkdir();
+        }
+
+        validateGzipFilePath(destDir, destDir.getName() + ".log");
+
+        File targetFile = new File(destDir, destDir.getName() + ".log");
+        targetFile.getParentFile().mkdirs();
+        targetFile.createNewFile();
+        FileOutputStream fos = new FileOutputStream(targetFile, false);
+        try (GZIPInputStream gis = new GZIPInputStream(
+                new FileInputStream(sourcePath.toFile()))) {
+
+            // copy GZIPInputStream to FileOutputStream
+            byte[] buffer = new byte[5242880];
+            int len;
+            while ((len = gis.read(buffer)) > 0) {
+                fos.write(buffer, 0, len);
+            }
+            fos.close();
+        } catch (Exception ex) {
+            System.out.println(destDir.getName() + ".log");
+            logger.error(ex);
+        }
+    }
+
+    public static byte[] getGzipBuffer(String source) throws IOException {
+        byte[] buffer;
+        Path sourcePath = Paths.get(source);
+
+        try (GZIPInputStream gis = new GZIPInputStream(
+                new FileInputStream(sourcePath.toFile()))) {
+
+            buffer = gis.readAllBytes();
+        } catch (Exception ex) {
+            buffer = new byte[10];
+            System.out.println(sourcePath.getFileName());
+            logger.error(ex);
+        }
+
+        return buffer;
+    }
+
+    private static void validateGzipFilePath(File destinationDir, String fileName) throws IOException {
+        File destFile = new File(destinationDir, fileName);
+
+        String destDirPath = destinationDir.getCanonicalPath();
+        String destFilePath = destFile.getCanonicalPath();
+        // This will guard against writing files to the file system outside of the target folder.
+        // This vulnerability is called Zip Slip and you can read more about it here: https://snyk.io/research/zip-slip-vulnerability
+        if (!destFilePath.startsWith(destDirPath + File.separator)) {
+            throw new IOException("Entry is outside of the target dir: " + fileName);
+        }
+    }
+
+    public static void createFile(String destination, String fileName, String extention) throws IOException {
+        String fileFullName = destination;
+        if (!isNull(fileName)) {
+            fileFullName = fileFullName + fileName;
+        }
+
+        if (!isNull(extention)) {
+            fileFullName = fileFullName + "." + extention;
+        }
+        File targetFile = new File(fileFullName);
+        targetFile.getParentFile().mkdirs();
+        targetFile.createNewFile();
+    }
+
+    public static void writeToFile(String str, String filePath, boolean shouldAppend) throws IOException {
+        BufferedWriter writer = new BufferedWriter(new FileWriter(filePath));
+        writer.write(str);
+        writer.close();
+    }
 }

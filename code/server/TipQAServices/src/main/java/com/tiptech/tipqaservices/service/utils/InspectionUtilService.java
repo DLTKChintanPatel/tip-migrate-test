@@ -1,4 +1,4 @@
-// LINT_TAG E25DE3A74EFF185D9A62A55831BCAAB609F384647BD656659CE59F0D7E8FC687
+// LINT_TAG E1C27AF1263AA3CDE21849B74A44884B2FE1596A7BE7675C5680FC6137F14406
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -15,6 +15,7 @@ import com.tiptech.tipqadatamodel.domain.GWorkOrders;
 import com.tiptech.tipqadatamodel.domain.IpRecord;
 import com.tiptech.tipqadatamodel.dto.UpdateWorkOrderOperationStepsRequestDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderCompleteResponse;
+import com.tiptech.tipqadatamodel.dto.WorkOrderOperationsResponseDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.SerialListResponseDTO;
@@ -30,10 +31,12 @@ import org.springframework.stereotype.Service;
 
 import java.math.BigDecimal;
 import java.math.BigInteger;
+import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 import java.util.stream.Collectors;
 
+import static com.tiptech.tipqadatamodel.util.PropertyHelper.copyProperties;
 import static java.util.Objects.isNull;
 
 @Service(value = "InspectionUtilService")
@@ -164,7 +167,7 @@ public class InspectionUtilService {
         if (!newStatus.equals(gWorkOrderOperationSteps.getOperationStatus())) {
             gWorkOrderOperationSteps.setOperationStatus(newStatus);
             GWorkOrders wo = workOrderDAO.getGWorkOrder(gWorkOrderOperationSteps.getWorkOrder(), gWorkOrderOperationSteps.getBusinessUnit());
-            WorkOrderCompleteResponse workOrderCompleteResponse = shopFloorService.checkValidationForLastOperationStep(gWorkOrderOperationSteps.getWorkOrder(),
+            WorkOrderCompleteResponse workOrderCompleteResponse = shopFloorService.checkValidationForLastOperationStep(wo,
                     wo.getRouteRev(),
                     gWorkOrderOperationSteps.getOperationStatus(),
                     gWorkOrderOperationSteps.getBusinessUnit());
@@ -396,5 +399,30 @@ public class InspectionUtilService {
                         currentDBDate,
                         false);
                 }
+    }
+
+    public boolean isAllOpStepsAreCompletedForWO(List<GWorkOrderOperationSteps> operationStepsList) {
+        boolean allOpStepsCompleted = true;
+        List<WorkOrderOperationsResponseDTO> workOrderOperationsDTOList = new ArrayList<>();
+        for (GWorkOrderOperationSteps opStep : operationStepsList) {
+            WorkOrderOperationsResponseDTO workOrderOperationsDTO = new WorkOrderOperationsResponseDTO();
+            copyProperties(opStep, workOrderOperationsDTO);
+            workOrderOperationsDTOList.add(workOrderOperationsDTO);
+        }
+
+        for (WorkOrderOperationsResponseDTO opStep : workOrderOperationsDTOList) {
+            if (!opStep.getOperationStatus().equals("C")) {
+                if ("Y".equals(opStep.getAltOperation()) && opStep.getAlternateGrp() == null) {
+                    //consider it as complete
+                } else if ("Y".equals(opStep.getAltOperation()) && opStep.getAlternateGrp() != null
+                        && shopFloorService.allSubStepsInAlternateGroupComplete(opStep, workOrderOperationsDTOList)) {
+                    //consider it as complete
+                } else {
+                    allOpStepsCompleted = false;
+                    break;
+                }
+            }
+        }
+        return allOpStepsCompleted;
     }
 }

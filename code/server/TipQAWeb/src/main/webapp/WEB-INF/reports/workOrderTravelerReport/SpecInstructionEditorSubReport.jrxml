@@ -38,7 +38,7 @@
 		<band splitType="Stretch"/>
 	</title>
 	<detail>
-		<band height="151" splitType="Stretch">
+		<band height="151" splitType="Immediate">
 			<property name="com.jaspersoft.studio.unit.height" value="px"/>
 			<printWhenExpression><![CDATA[$F{htmlTable} != null || !$F{htmlTable}.isEmpty()]]></printWhenExpression>
 			<componentElement>
@@ -50,7 +50,7 @@
 				</hc:html>
 			</componentElement>
 		</band>
-		<band height="30" splitType="Stretch">
+		<band height="30" splitType="Immediate">
 			<property name="com.jaspersoft.studio.unit.height" value="px"/>
 			<printWhenExpression><![CDATA[$F{text} != null || !$F{text}.isEmpty()]]></printWhenExpression>
 			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
@@ -61,7 +61,7 @@
 				<textFieldExpression><![CDATA[$F{text}]]></textFieldExpression>
 			</textField>
 		</band>
-		<band height="30">
+		<band height="30" splitType="Immediate">
 			<property name="com.jaspersoft.studio.unit.height" value="px"/>
 			<printWhenExpression><![CDATA[$F{image} != null]]></printWhenExpression>
 			<image scaleImage="RealSize" hAlign="Center" vAlign="Middle">
@@ -69,7 +69,7 @@
 				<imageExpression><![CDATA[$F{image}]]></imageExpression>
 			</image>
 		</band>
-		<band height="30">
+		<band height="30" splitType="Immediate">
 			<property name="com.jaspersoft.studio.unit.height" value="px"/>
 			<printWhenExpression><![CDATA[$F{dataSegmentTypesDTO} != null && $F{dataSegmentTypesDTO}.size() > 0]]></printWhenExpression>
 			<subreport>

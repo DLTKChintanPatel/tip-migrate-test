@@ -1238,8 +1238,16 @@ public class ComplaintHandlingDAO extends BaseDAO {
                 "LEFT JOIN G_ITEM_MASTER IM ON CH_PRODUCT.PART_NUMBER = IM.PART_NUMBER AND IM.BUSINESS_UNIT IN ( :buList ) \n");
 
         for (String join : qOptions.getJoins()) {
-            sql.append(join);
-            sql.append("\n");
+            // This check for substring is added to prevent the addition of double adding Project Joins which is accomplished
+            // prior to calling this method.
+            if (sql.indexOf("JOIN CH_PRODUCT_STD ") != -1 && join.indexOf("JOIN CH_PRODUCT_STD ") != -1) {
+                continue;
+            } else if (sql.indexOf("JOIN G_PROJECT ") != -1 && join.indexOf("JOIN G_PROJECT ") != -1) {
+                continue;
+            } else {
+                sql.append(join);
+                sql.append("\n");
+            }
         }
 
         sql.append("WHERE CH_IDENTIFICATION.BUSINESS_UNIT IN ( :buList ) \n");

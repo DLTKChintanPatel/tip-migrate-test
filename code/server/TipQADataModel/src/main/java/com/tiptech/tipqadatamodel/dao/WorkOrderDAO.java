@@ -1,4 +1,4 @@
-// LINT_TAG C2A0A54065739F3DA65B2BDDD1C9DCD565AF5B541162B92760A9399124C6478D
+// LINT_TAG 570283F43EA45E198B83F4510B33ECB25D0B18FED7F59480E5AEAEFE801A93A1
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GSetup;
@@ -79,10 +79,12 @@ public class WorkOrderDAO extends BaseDAO {
     private GSetupDAO gSetupDao;
 
     public GWorkOrders getGWorkOrder(Session session, String workOrder, String businessUnit) {
+        logger.error("TWJ-8760: Starting getGWorkOrder");
         Criteria cr = session.createCriteria(GWorkOrders.class);
         cr.add(Restrictions.eq("workOrder", workOrder));
         cr.add(Restrictions.eq("businessUnit", businessUnit));
         GWorkOrders gWorkOrders = (GWorkOrders) cr.uniqueResult();
+        logger.error("TWJ-8760: End of getGWorkOrder ");
         return gWorkOrders;
     }
 
@@ -126,6 +128,7 @@ public class WorkOrderDAO extends BaseDAO {
     }
 
     public GWorkOrders getGWorkOrder(Session session, String workOrder, List<String> buList) {
+        logger.error("TWJ-8760: Starting  getGWorkOrder ");
         CriteriaBuilder builder = session.getCriteriaBuilder();
         CriteriaQuery<GWorkOrders> criteria = builder.createQuery(GWorkOrders.class);
         Root<GWorkOrders> root = criteria.from(GWorkOrders.class);
@@ -143,6 +146,7 @@ public class WorkOrderDAO extends BaseDAO {
         if (!rlist.isEmpty()) {
             result = rlist.get(0);
         }
+        logger.error("TWJ-8760: End of getGWorkOrder ");
         return result;
     }
 
@@ -349,7 +353,8 @@ public class WorkOrderDAO extends BaseDAO {
         sql.append("       PLAN_APPROVAL_STATUS, \n");
         sql.append("       CHANGE_EVENT_NUM, \n");
         sql.append("       G_OPERATION_HIST_PK, \n");
-        sql.append("       IS_STEP_REVERSED_FROM_COMPLETE \n");
+        sql.append("       IS_STEP_REVERSED_FROM_COMPLETE, \n");
+        sql.append("       MFG_PCT_COMPLETE \n");
         sql.append("from G_WORK_ORDER_OPERATION_STEPS \n");
         sql.append("where STEP_SN = ( \n");
         sql.append("  Select Max(STEP_SN) \n");
@@ -430,7 +435,8 @@ public class WorkOrderDAO extends BaseDAO {
         sql.append("       PLAN_APPROVAL_STATUS, \n");
         sql.append("       CHANGE_EVENT_NUM, \n");
         sql.append("       G_OPERATION_HIST_PK, \n");
-        sql.append("       IS_STEP_REVERSED_FROM_COMPLETE \n");
+        sql.append("       IS_STEP_REVERSED_FROM_COMPLETE, \n");
+        sql.append("       MFG_PCT_COMPLETE \n");
         sql.append("from G_WORK_ORDER_OPERATION_STEPS \n");
         sql.append("where STEP_SN IN ( \n");
         sql.append("  Select Max(STEP_SN) \n");
@@ -529,7 +535,8 @@ public class WorkOrderDAO extends BaseDAO {
         sql.append("       PLAN_APPROVAL_STATUS, \n");
         sql.append("       CHANGE_EVENT_NUM, \n");
         sql.append("       G_OPERATION_HIST_PK, \n");
-        sql.append("       IS_STEP_REVERSED_FROM_COMPLETE \n");
+        sql.append("       IS_STEP_REVERSED_FROM_COMPLETE, \n");
+        sql.append("       MFG_PCT_COMPLETE \n");
         sql.append("from G_WORK_ORDER_OPERATION_STEPS \n");
         sql.append("where STEP_SN = ( \n");
         sql.append("  Select Max(STEP_SN) \n");
@@ -1358,7 +1365,9 @@ public class WorkOrderDAO extends BaseDAO {
         sb.append("          G_WORK_ORDER_OPERATION_STEPS.CHANGE_EVENT_NUM, \n");        //59
         sb.append("          G_WORK_ORDER_OPERATION_STEPS.G_OPERATION_HIST_PK, \n");      //60
         sb.append("          G_WORK_ORDER_OPERATION_STEPS.OPERATOR, \n");      
-        sb.append("          G_WORK_ORDER_OPERATION_STEPS.IS_STEP_REVERSED_FROM_COMPLETE \n"); //62
+        sb.append("          G_WORK_ORDER_OPERATION_STEPS.IS_STEP_REVERSED_FROM_COMPLETE, \n"); //62
+        sb.append("          G_WORK_ORDER_OPERATION_STEPS.TOTAL_RUN_HOURS, \n");
+        sb.append("          G_WORK_ORDER_OPERATION_STEPS.MFG_PCT_COMPLETE \n");
         sb.append("FROM G_WORK_ORDER_OPERATION_STEPS G_WORK_ORDER_OPERATION_STEPS \n");
         sb.append(" LEFT JOIN G_WORK_ORDERS ON G_WORK_ORDER_OPERATION_STEPS.WORK_ORDER = G_WORK_ORDERS.WORK_ORDER AND G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT = G_WORK_ORDERS.BUSINESS_UNIT ");
         sb.append("LEFT JOIN G_OPERATION_HIST G_OPERATION_HIST ON G_OPERATION_HIST.G_OPERATION_HIST_PK = G_WORK_ORDER_OPERATION_STEPS.G_OPERATION_HIST_PK \n");
@@ -1370,6 +1379,8 @@ public class WorkOrderDAO extends BaseDAO {
             sb.append(" LEFT JOIN G_PROJECT ON G_PROJECT.PROJECT = G_WORK_ORDERS.PROJECT AND G_PROJECT.BUSINESS_UNIT IN (:businessUnitList) \n");
             sb.append(" LEFT JOIN SFE_WORK_ORDER_PRIORITY ON SFE_WORK_ORDER_PRIORITY.PRIORITY = SFE_PRIORITY.PRIORITY " +
                     "AND SFE_WORK_ORDER_PRIORITY.BUSINESS_UNIT IN (:businessUnitList) \n");
+            sb.append( "LEFT JOIN SN_TRANS_CURR ON SN_TRANS_CURR.WORK_ORDER = G_WORK_ORDERS.WORK_ORDER " +
+                    "AND SN_TRANS_CURR.BUSINESS_UNIT IN (:businessUnitList) \n" );
         if(!isNull(qOptions)) {
             for ( String crit : qOptions.getJoins() ) {
                 if(!crit.contains("G_WORK_ORDER_OPERATION_STEPS")) {
@@ -1408,8 +1419,8 @@ public class WorkOrderDAO extends BaseDAO {
         }
         logger.debug("TWJ-8149: showBatchOp: " + showBatchOp);
         if("T".equals(showBatchOp)) {
-            sb.append("AND (G_OPERATION_EXT.ALLOW_GROUP_OP_COMPLETION = 'T') \n");
-            sb.append("AND (G_WORK_ORDER_OPERATION_STEPS.OPERATION_STATUS in ('W', 'S', 'A'))\n");
+            sb.append("AND ("+ getWorkOrderOperationExtConditionForOpGroup() +") \n");
+            sb.append("AND ("+ getWorkOrderOperationStepConditionForOpGroup() + ")\n");
         }
         sb.append("AND (G_WORK_ORDER_OPERATION_STEPS.R_STATUS = 'A') \n");
         if(stepOrder != 0) {
@@ -1483,6 +1494,14 @@ public class WorkOrderDAO extends BaseDAO {
             logger.debug("TWJ-8149: Total Record Sending from WorkOrderDAO so far: " + resultList.size());
         }
         return resultList;
+    }
+
+    public String getWorkOrderOperationExtConditionForOpGroup() {
+        return "G_OPERATION_EXT.ALLOW_GROUP_OP_COMPLETION = 'T'";
+    }
+
+    public String getWorkOrderOperationStepConditionForOpGroup() {
+        return "G_WORK_ORDER_OPERATION_STEPS.OPERATION_STATUS IN ('W', 'S', 'A')";
     }
 
     public WorkOrderOperationsListResponseDTO getWorkOrderOperationsList(String workOrder, String businessUnit, List<String> businessUnitList, long routeRev, boolean allowQueryLbu) {
@@ -1577,25 +1596,37 @@ public class WorkOrderDAO extends BaseDAO {
 
     public synchronized boolean updateGWorkOrderOperationStep(String updateField, UpdateWorkOrderOperationStepsRequestDTO request, Session session) throws SQLException {
         //TODO change to use StringBuffer for sql creation
-        String sql = " UPDATE G_WORK_ORDER_OPERATION_STEPS SET WHO_MODIFIED_STEP = :modifiedBy, DATE_MODIFIED_STEP = :currentDate, \n";
+        StringBuilder sql = new StringBuilder();
+        sql.append(" UPDATE G_WORK_ORDER_OPERATION_STEPS SET WHO_MODIFIED_STEP = :modifiedBy, DATE_MODIFIED_STEP = :currentDate, \n");
         switch (updateField) {
             case "OPERATION_STATUS":
-                sql = sql + "  OPERATION_STATUS = :operationStatus \n";
+                sql.append("  OPERATION_STATUS = :operationStatus ");
+                if("W".equals(request.getOperationStatus())) {
+                    sql.append(", MFG_PCT_COMPLETE = :mfgPercentageCmplt");
+                }
+                sql.append(" \n");
                 break;
             case "QTY_MFG":
-                sql = sql + "  QTY_MFG = :mfgQty \n";
+                sql.append("  QTY_MFG = :mfgQty \n");
                 break;
             case "QTY_AND_STATUS":
-                sql = sql + "  QTY_MFG = :mfgQty, OPERATION_STATUS = :operationStatus \n";
+                sql.append("  QTY_MFG = :mfgQty, OPERATION_STATUS = :operationStatus");
+                if(!isNull(request.getMfgPercentageCmplt())) {
+                    sql.append(",  MFG_PCT_COMPLETE = :mfgPercentageCmplt");
+                }
+                sql.append(" \n");
                 break;
             case "STATUS_AND_REVERSED_COMPLETE":
-                sql = sql + "  IS_STEP_REVERSED_FROM_COMPLETE = :isStepReversedFromComplete, OPERATION_STATUS = :operationStatus \n";
+                sql.append("  IS_STEP_REVERSED_FROM_COMPLETE = :isStepReversedFromComplete, OPERATION_STATUS = :operationStatus \n");
+                break;
+            case "MFG_PCT":
+                sql.append("  MFG_PCT_COMPLETE = :mfgPercentageCmplt");
                 break;
             default:
                 break;
         }
 
-        sql = sql + " WHERE     (WORK_ORDER = :workOrder)\n"
+        sql.append(" WHERE     (WORK_ORDER = :workOrder)\n"
                 + "       AND (STEP_ORDER = :stepOrder)\n"
                 + "       AND (STEP_ORDER_SUB = :stepOrderSub)\n"
                 + "       AND (BUSINESS_UNIT = :businessUnit)\n"
@@ -1606,17 +1637,20 @@ public class WorkOrderDAO extends BaseDAO {
                 + "                 WHERE     WORK_ORDER = :workOrder\n"
                 + "                       AND STEP_ORDER = :stepOrder\n"
                 + "                       AND STEP_ORDER_SUB = :stepOrderSub\n"
-                + "                       AND BUSINESS_UNIT = :businessUnit\n)";
+                + "                       AND BUSINESS_UNIT = :businessUnit\n)");
 
         boolean success = false;
         
         if ( session == null ) {
             session = sessionFactory.getCurrentSession();
         }
-        NativeQuery query = session.createNativeQuery(sql);
+        NativeQuery query = session.createNativeQuery(sql.toString());
         switch (updateField) {
             case "OPERATION_STATUS":
                 query.setParameter("operationStatus", request.getOperationStatus());
+                if("W".equals(request.getOperationStatus())) {
+                    query.setParameter("mfgPercentageCmplt", 0L);
+                }
                 break;
             case "QTY_MFG":
                 query.setParameter("mfgQty", request.getMfgQty());
@@ -1624,11 +1658,16 @@ public class WorkOrderDAO extends BaseDAO {
             case "QTY_AND_STATUS":
                 query.setParameter("mfgQty", request.getMfgQty());
                 query.setParameter("operationStatus", request.getOperationStatus());
+                if(!isNull(request.getMfgPercentageCmplt())) {
+                    query.setParameter("mfgPercentageCmplt", request.getMfgPercentageCmplt());
+                }
                 break;
             case "STATUS_AND_REVERSED_COMPLETE":
                 query.setParameter("isStepReversedFromComplete", request.getIsStepReversedFromComplete());
                 query.setParameter("operationStatus", request.getOperationStatus());
                 break;
+            case "MFG_PCT":
+                query.setParameter("mfgPercentageCmplt", request.getMfgPercentageCmplt());
             default:
                 break;
         }
@@ -1663,6 +1702,15 @@ public class WorkOrderDAO extends BaseDAO {
         } else {
             logger.error("TCS-2246: Work order operation step update failed");
         }
+        return success;
+    }
+
+    public boolean updateMfgPctForWOOpStep(UpdateWorkOrderOperationStepsRequestDTO request, Session session) throws SQLException {
+        boolean success = false;
+        if(session == null) {
+            session = sessionFactory.getCurrentSession();
+        }
+        success = updateGWorkOrderOperationStep("MFG_PCT", request, session);
         return success;
     }
 
@@ -1781,6 +1829,7 @@ public class WorkOrderDAO extends BaseDAO {
     }
 
     public List<WorkOrderQueryResult> getWorkOrderQueryList(WorkOrderQueryRequestDTO req, List<String> buList, List<String> approvalGroup, boolean ignorWildCard, int limit, String projectAccessCondition) {
+        logger.error("TWJ-8760: Starting  getWorkOrderQueryList ");
         StringBuilder sb = new StringBuilder(2048);
         Session session = sessionFactory.getCurrentSession();
         sb.append("SELECT DISTINCT  ");
@@ -2208,6 +2257,7 @@ public class WorkOrderDAO extends BaseDAO {
         sb.append("ORDER BY G_WORK_ORDERS.WORK_ORDER");
         
         logger.debug( sb.toString() );
+        logger.error("TWJ-8760: SQLquery " + sb);
         //Get current session and create query:
         NativeQuery query = session.createNativeQuery(sb.toString());
         //Add parameters in:
@@ -2426,7 +2476,9 @@ public class WorkOrderDAO extends BaseDAO {
             query.setParameter("templateRouteNumberUsed", req.getTemplateRouteNumberUsed());
         }
         //Execute query and get response:
+        logger.error("TWJ-8760: query.list process Started ");
         List<Object[]> queryResponseList = query.list();
+        logger.error("TWJ-8760: query.list process completed ");
         List<WorkOrderQueryResult> response = new ArrayList<>();
         for (Object[] element : queryResponseList) {
             WorkOrderQueryResult record = new WorkOrderQueryResult();
@@ -2515,6 +2567,7 @@ public class WorkOrderDAO extends BaseDAO {
             record.setRouteNumber((element[81] != null) ? ((BigDecimal) element[81]).longValue() : 0);
 			response.add(record);
         }
+        logger.error("TWJ-8760: End of getWorkOrderQueryList ");
         return response;
     }
 
@@ -2742,7 +2795,9 @@ public class WorkOrderDAO extends BaseDAO {
         sb.append("G_WORK_ORDER_OPERATION_STEPS.PLAN_APPROVAL_STATUS, G_WORK_ORDER_OPERATION_STEPS.CHANGE_EVENT_NUM, \n");
         sb.append("G_OPERATION_HIST.OPERATION_DESC, G_OPERATION_HIST.PREVENT_IF_PRIOR_INCOMPLETE, \n");
         sb.append("G_WORK_ORDER_OPERATION_STEPS.G_OPERATION_HIST_PK, \n");
-        sb.append("G_WORK_ORDER_OPERATION_STEPS.OPERATOR \n");
+        sb.append("G_WORK_ORDER_OPERATION_STEPS.OPERATOR, \n");
+        sb.append("G_WORK_ORDER_OPERATION_STEPS.TOTAL_RUN_HOURS, \n");
+        sb.append("G_WORK_ORDER_OPERATION_STEPS.MFG_PCT_COMPLETE \n");
         sb.append("FROM G_WORK_ORDER_OPERATION_STEPS \n ");
         sb.append("LEFT JOIN G_WORK_ORDERS ");
         sb.append("ON G_WORK_ORDERS.WORK_ORDER = G_WORK_ORDER_OPERATION_STEPS.WORK_ORDER AND G_WORK_ORDERS.BUSINESS_UNIT = G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT \n");
@@ -2879,17 +2934,19 @@ public class WorkOrderDAO extends BaseDAO {
     }
     
     public List<WorkOrderTravelerDetailReportDTO> getWorkOrderTravelerDetailRepor(String workOrder, String businessUnit,String serialNumber,String workCenter, long routeRev, List<String> buList) {
-
+        logger.error("TWJ-8760: Starting getWorkOrderTravelerDetailRepor " + workOrder);
         StringBuilder sb = new StringBuilder(2048);
 
         sb.append("SELECT DISTINCT GWOPS.STEP_ORDER, GWOPS.STEP_ORDER_DESC, GWOPS.STEP_ORDER_SUB, GWOPS.OPERATION_CODE, GWOPS.OPERATION_STATUS, \n");
-        sb.append("  GWOPS.WHO_MODIFIED_STEP, GP.OPERATION_DESC, GWOPS.CHANGE_EVENT_NUM, GWOPS.G_WORK_ORDER_OPER_STEPS_PK, G_WORK_ORDERS.ORDER_QTY \n");
+        sb.append("  GWOPS.WHO_MODIFIED_STEP, GP.OPERATION_DESC, GWOPS.CHANGE_EVENT_NUM, GWOPS.G_WORK_ORDER_OPER_STEPS_PK, G_WORK_ORDERS.ORDER_QTY, \n");
+        sb.append("  GWOPS.STEP_SN \n");
         sb.append("FROM G_WORK_ORDER_OPERATION_STEPS GWOPS \n");
         sb.append("INNER JOIN G_OPERATION GP ON GP.OPERATION_CODE = GWOPS.OPERATION_CODE AND GP.BUSINESS_UNIT IN (:buList) \n");
         sb.append("LEFT JOIN G_OPERATION_EXT ON (GP.G_OPERATION_PK = G_OPERATION_EXT.G_OPERATION_PK) AND (GP.REVISION = G_OPERATION_EXT.REVISION) \n");
         sb.append("INNER JOIN G_WORK_ORDERS ON G_WORK_ORDERS.WORK_ORDER = GWOPS.WORK_ORDER AND G_WORK_ORDERS.BUSINESS_UNIT = GWOPS.BUSINESS_UNIT \n");
         sb.append("WHERE GWOPS.WORK_ORDER = :workOrder \n");
         sb.append("AND GWOPS.BUSINESS_UNIT = :businessUnit \n");
+        sb.append("AND GWOPS.R_STATUS = 'A' \n");
         sb.append("AND GWOPS.STEP_SN IN ( SELECT MAX (STEP_SN) \n ");
         sb.append("    FROM G_WORK_ORDER_OPERATION_STEPS \n ");
         sb.append("    WHERE     WORK_ORDER = :workOrder \n ");
@@ -2906,6 +2963,7 @@ public class WorkOrderDAO extends BaseDAO {
         sb.append(" ORDER BY GWOPS.STEP_ORDER, GWOPS.STEP_ORDER_SUB \n ");
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sb.toString());
+        logger.error("TWJ-8760: SQLquery " + sb);
         query.setParameter("businessUnit", businessUnit);
         query.setParameter("workOrder", workOrder);
         query.setParameter("routeRev", routeRev);
@@ -2915,11 +2973,13 @@ public class WorkOrderDAO extends BaseDAO {
         }
         
         List<Object[]> resultList = query.list();
+        logger.error("TWJ-8760: query.list process completed ");
         List<WorkOrderTravelerDetailReportDTO> returnList = new ArrayList<>();
         for (Object[] element : resultList) {
             WorkOrderTravelerDetailReportDTO record = new WorkOrderTravelerDetailReportDTO(element);
             returnList.add(record);
         }
+        logger.error("TWJ-8760: End of getWorkOrderTravelerDetailRepor " + returnList);
         return returnList;
     }
      
@@ -2939,6 +2999,7 @@ public class WorkOrderDAO extends BaseDAO {
                                                                                                  Long stepOrderSub,
                                                                                                  String serialNumber) {
 
+        logger.error("TWJ-8760: Starting getWOTTransactionSequencesDetailReport ");
         StringBuilder sb = new StringBuilder(2048);
 
         sb.append("SELECT SN_TRANS_HIST.SERIALNUM, SN_TRANS_HIST.STEP_ORDER, SN_TRANS_HIST.OPERATOR, \n");
@@ -2952,6 +3013,7 @@ public class WorkOrderDAO extends BaseDAO {
         sb.append("AND SN_TRANS_HIST.STEP_ORDER_SUB= :stepOrderSub \n");
         sb.append("AND SN_TRANS_HIST.WORK_ORDER = :workOrder \n");
         sb.append("AND SN_TRANS_HIST.BUSINESS_UNIT = :businessUnit \n");
+        sb.append("AND SN_TRANS_HIST.DATE_CODE_QUANTITY > 0 \n");
 
         if (!isNullorEmpty(serialNumber)) {
             sb.append("AND SN_TRANS_HIST.SERIALNUM ");
@@ -2963,6 +3025,7 @@ public class WorkOrderDAO extends BaseDAO {
 
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sb.toString());
+        logger.error("TWJ-8760: SQLquery " + sb);
         query.setParameter("stepOrder", stepOrder);
         query.setParameter("businessUnit", businessUnit);
         query.setParameter("workOrder", workOrder);
@@ -2971,17 +3034,18 @@ public class WorkOrderDAO extends BaseDAO {
             query.setParameter("serialNumber", serialNumber);
         }
         List<Object[]> resultList = query.list();
+        logger.error("TWJ-8760: query.list process completed " + resultList);
         List<WorkOrderTravelerTransactionSequencesDTO> responseList = new ArrayList<>();
         for (Object[] element : resultList) {
             WorkOrderTravelerTransactionSequencesDTO record = new WorkOrderTravelerTransactionSequencesDTO(element);
             responseList.add(record);
         }
-
+        logger.error("TWJ-8760: End of getWOTTransactionSequencesDetailReport " + responseList);
         return responseList;
     }
 
     public List<WorkOrderTravelerInProcessInspectionDTO> getWOTInProcessInspectionDetailReport(String workOrder, String businessUnit, Long stepOrder, String serialNumber) {
-
+        logger.error("TWJ-8760: Starting getWOTInProcessInspectionDetailReport ");
         StringBuilder sb = new StringBuilder(2048);
 
         sb.append(" SELECT IP_TRANSACT.SERIAL_NUM, IP_RECORD.STEP_ORDER, IP_TRANSACT.WHO_RESP,\n"
@@ -3006,6 +3070,7 @@ public class WorkOrderDAO extends BaseDAO {
 
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sb.toString());
+        logger.error("TWJ-8760: SQLquery " + sb);
         query.setParameter("businessUnit", businessUnit);
         query.setParameter("stepOrder", stepOrder);
         query.setParameter("workOrder", workOrder);
@@ -3013,11 +3078,13 @@ public class WorkOrderDAO extends BaseDAO {
             query.setParameter("serialNumber", serialNumber);
         }
         List<Object[]> resultList = query.list();
+        logger.error("TWJ-8760: query.list process completed " + resultList);
         List<WorkOrderTravelerInProcessInspectionDTO> responseList = new ArrayList<>();
         for (Object[] element : resultList) {
             WorkOrderTravelerInProcessInspectionDTO record = new WorkOrderTravelerInProcessInspectionDTO(element);
             responseList.add(record);
         }
+        logger.error("TWJ-8760: End of getWOTInProcessInspectionDetailReport " + responseList);
         return responseList;
     }
     
@@ -3126,7 +3193,9 @@ public class WorkOrderDAO extends BaseDAO {
         sb.append("G_WORK_ORDER_OPERATION_STEPS.ALTERNATE_GRP, ");
         sb.append("G_OPERATION_HIST.OPERATION_DESC, G_OPERATION_HIST.PREVENT_IF_PRIOR_INCOMPLETE, \n");
         sb.append("G_WORK_ORDER_OPERATION_STEPS.G_OPERATION_HIST_PK, \n");
-        sb.append("G_WORK_ORDER_OPERATION_STEPS.OPERATOR \n");
+        sb.append("G_WORK_ORDER_OPERATION_STEPS.OPERATOR, \n");
+        sb.append(" G_WORK_ORDER_OPERATION_STEPS.TOTAL_RUN_HOURS, \n");
+        sb.append(" G_WORK_ORDER_OPERATION_STEPS.MFG_PCT_COMPLETE \n");
         sb.append(" FROM G_WORK_ORDER_OPERATION_STEPS \n ");
         sb.append(" LEFT JOIN G_WORK_ORDERS ");
         sb.append(" ON G_WORK_ORDERS.WORK_ORDER = G_WORK_ORDER_OPERATION_STEPS.WORK_ORDER AND G_WORK_ORDERS.BUSINESS_UNIT = G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT ");
@@ -3387,6 +3456,8 @@ public class WorkOrderDAO extends BaseDAO {
         sb.append("G_OPERATION_HIST.OPERATION_DESC, G_OPERATION_HIST.PREVENT_IF_PRIOR_INCOMPLETE, \n");
         sb.append("G_WORK_ORDER_OPERATION_STEPS.G_OPERATION_HIST_PK, \n");
         sb.append("G_WORK_ORDER_OPERATION_STEPS.OPERATOR, \n");
+        sb.append(" G_WORK_ORDER_OPERATION_STEPS.TOTAL_RUN_HOURS, \n");
+        sb.append(" G_WORK_ORDER_OPERATION_STEPS.MFG_PCT_COMPLETE, \n ");
         sb.append(" ROW_NUMBER() OVER(PARTITION BY STEP_ORDER, STEP_ORDER_SUB  ORDER BY STEP_SN DESC) AS ROW_NO \n ");
         sb.append(" FROM G_WORK_ORDER_OPERATION_STEPS \n ");
         sb.append(" LEFT JOIN G_WORK_ORDERS ");
@@ -3553,7 +3624,8 @@ public class WorkOrderDAO extends BaseDAO {
         sb.append("                 G_WORK_ORDER_OPERATION_STEPS.PLAN_APPROVAL_STATUS, \n");
         sb.append("                 G_WORK_ORDER_OPERATION_STEPS.CHANGE_EVENT_NUM, \n");
         sb.append("                 G_WORK_ORDER_OPERATION_STEPS.G_OPERATION_HIST_PK, \n");
-        sb.append("                 G_WORK_ORDER_OPERATION_STEPS.IS_STEP_REVERSED_FROM_COMPLETE \n");
+        sb.append("                 G_WORK_ORDER_OPERATION_STEPS.IS_STEP_REVERSED_FROM_COMPLETE, \n");
+        sb.append("                 G_WORK_ORDER_OPERATION_STEPS.MFG_PCT_COMPLETE \n");
         sb.append(" FROM G_WORK_ORDER_OPERATION_STEPS \n ");
         sb.append(" WHERE G_WORK_ORDER_OPERATION_STEPS.STEP_SN IN \n ");
         sb.append(" (  SELECT MAX (STEP_SN) \n ");
@@ -3964,5 +4036,15 @@ public class WorkOrderDAO extends BaseDAO {
         orders.add(new OrderCondition(OrderType.ORDER_BY_DESC, "workOrderRevision"));
         List<GWorkOrdersAudit> gWorkOrdersAuditList = queryList(GWorkOrdersAudit.class, conditions, orders, 1);
         return (gWorkOrdersAuditList.isEmpty() || gWorkOrdersAuditList.get(0) == null ? null: gWorkOrdersAuditList.get(0));
+    }
+
+    public void updateOperationStepTotalRunHours(GWorkOrderOperationSteps gWoOpSteps, GWorkOrders gWorkOrders) {
+        if("W".equals(gWoOpSteps.getOperationStatus()) || "A".equals(gWoOpSteps.getOperationStatus()) ) {
+            if (!isNull(gWoOpSteps.getOperationHours()) && gWoOpSteps.getOperationHours().compareTo(BigDecimal.ZERO) != 0) {
+                gWoOpSteps.setTotalRunHours(gWoOpSteps.getOperationHours().multiply(gWorkOrders.getOrderQty()));
+            } else {
+                gWoOpSteps.setTotalRunHours(BigDecimal.ZERO);
+            }
+        }
     }
 }

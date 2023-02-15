@@ -1,4 +1,4 @@
-// LINT_TAG 962E280A7D0AC4572BE19429736882A2B0DBF747F01EECAAEF6EACE0C8D16393
+// LINT_TAG AF3B989957D2F980509FC0E054E9A8641C3741D50F215E8F284DC3C4F1121202
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -423,7 +423,8 @@ public class DMDocumentDAO extends BaseDAO {
         sql.append( " dcd.DOC_REV as parentDocRev, \n");
         sql.append( " d.PO_LINE, \n" );
         sql.append( " d.PO_NUMBER, \n" );
-        sql.append( " d.RELEASE_NUM \n" );
+        sql.append( " d.RELEASE_NUM, \n" );
+        sql.append( " d.revision \n" );
         sql.append( "FROM DM_DOCUMENT_HIST d \n");
         sql.append( "inner join dm_document dd on dd.business_unit = d.business_unit and dd.dmsn = d.dmsn \n");
         sql.append( "left join DM_CHILD_DOCS dcd on dcd.business_unit = d.business_unit and dcd.child_dmsn = d.dmsn and dcd.owned_by_parent = 'T'\n");
@@ -438,7 +439,7 @@ public class DMDocumentDAO extends BaseDAO {
         if ( StringUtils.isNotEmpty(req.getKeyword())) {
             sql.append( "inner join dm_document_to_keyword k on k.dmsn = d.dmsn and k.business_unit = d.business_unit \n");
         }
-        if (!"T".equals(req.getIsForAttachmentBar())) {
+        if (!"T".equals(req.getIsForAttachmentBar()) && !req.getFromDmViewer()) {
             sql.append("inner join dm_released r on r.dmsn = d.dmsn and r.business_unit = d.business_unit and r.doc_rev = d.doc_rev \n");
         } else {
             sql.append("left join dm_released r on r.dmsn = d.dmsn and r.business_unit = d.business_unit and r.doc_rev = d.doc_rev \n");
@@ -448,9 +449,24 @@ public class DMDocumentDAO extends BaseDAO {
         }
         sql.append( " left join G_DM_ITEM_MASTER_REL dimr on dimr.dmsn = d.dmsn and dimr.business_unit = d.business_unit\n");
         sql.append( " left join G_ITEM_MASTER gim on dimr.part_number = gim.part_number and gim.business_unit = dimr.business_unit\n");
-        sql.append( " WHERE d.revision = (SELECT MAX (revision) \n" );
+        if( req.getFromDmViewer() ){
+            sql.append( " WHERE d.revision IN (SELECT revision \n" );
+        } else {
+            sql.append(" WHERE d.revision = (SELECT MAX (revision) \n");
+        }
         sql.append( "     FROM dm_document_hist x \n" );
-        sql.append( "     WHERE     ((r.doc_rev IS NOT NULL AND x.doc_rev = r.doc_rev) OR (r.doc_rev IS NULL AND x.doc_rev = dd.doc_rev)) \n" );
+        if (req.getFromDmViewer()) {
+            if("T".equals(req.getIsDocSuperseded()) && "T".equals(req.getIsObsoleteDocument())){
+                sql.append("      WHERE x.DM_STATUS IN ('OBS','REL') \n");
+            }
+            else if("T".equals(req.getIsObsoleteDocument())){
+                sql.append("      WHERE x.DM_STATUS = 'OBS' \n");
+            } else {
+                sql.append("      WHERE x.DM_STATUS = 'REL' \n");
+            }
+        } else {
+            sql.append( "     WHERE     ((r.doc_rev IS NOT NULL AND x.doc_rev = r.doc_rev) OR (r.doc_rev IS NULL AND x.doc_rev = dd.doc_rev)) \n" );
+        }
         sql.append( "     AND x.dmsn = d.dmsn \n" );
         sql.append( "     AND x.business_unit = d.business_unit) \n" );
         if(req.isAuthenticated()) {
@@ -464,22 +480,41 @@ public class DMDocumentDAO extends BaseDAO {
             sql.append(" AND business_unit = d.business_unit) \n");
             sql.append(" AND deny_view_edit = 'T') \n");
         }
-
+        sql.append( " AND (r.business_unit IN ( :businessUnitList ) OR r.business_unit IS NULL) \n" );
         // Superseded
         if (dmPwAdmin == null || "F".equals(dmPwAdmin.getAlwSupersededDocPrint()) || ("F".equals(req.getIsDocSuperseded()))) {
-            sql.append(" AND (r.doc_superseded = 'F' OR r.doc_superseded IS NULL) \n");
-        } else if ("T".equals(dmPwAdmin.getAlwSupersededDocPrint()) && "T".equals(req.getIsDocSuperseded()) )  {
-            sql.append(" AND (t.alw_view_superseded_doc <> 'P' AND (r.doc_superseded = 'T')) \n");
+            if(req.getFromDmViewer()){
+                sql.append(" AND ((r.doc_superseded = 'F' OR r.doc_superseded IS NULL) AND DD.DM_STATUS != 'OBS'  \n");
+            } else {
+                sql.append(" AND (r.doc_superseded = 'F' OR r.doc_superseded IS NULL) \n");
+            }
+        } else if ("T".equals(dmPwAdmin.getAlwSupersededDocPrint()) && "T".equals(req.getIsDocSuperseded())) {
+                sql.append(" AND ((t.alw_view_superseded_doc <> 'P' " +
+                        "AND ((r.doc_superseded = 'T') OR (r.REV_SUPERSEDES_PRE_REV = 'T' ))) \n");
         } else if (!"T".equals(req.getIsForAttachmentBar())) {
-            sql.append( " AND ( (t.alw_view_superseded_doc <> 'P') OR (r.doc_superseded = 'F' OR r.doc_superseded IS NULL)) \n" );
+            if(req.getFromDmViewer()){
+                sql.append( " AND (( (t.alw_view_superseded_doc <> 'P') OR (r.doc_superseded = 'F' OR r.doc_superseded IS NULL)) \n" );
+            } else {
+                sql.append( " AND ( (t.alw_view_superseded_doc <> 'P') OR (r.doc_superseded = 'F' OR r.doc_superseded IS NULL)) \n" );
+            }
+
         } else {
-            sql.append(" AND (r.doc_superseded = 'F' OR r.doc_superseded IS NULL) \n");
+            if(req.getFromDmViewer()){
+                sql.append(" AND ((r.doc_superseded = 'F' OR r.doc_superseded IS NULL) \n");
+            } else {
+                sql.append(" AND (r.doc_superseded = 'F' OR r.doc_superseded IS NULL) \n");
+            }
         }
 
-        sql.append( " AND (r.business_unit IN ( :businessUnitList ) OR r.business_unit IS NULL) \n" );
+
 
         // current version (which may not be released yet) is obsolete
-        sql.append( " AND d.dmsn IN \n" );
+        if(req.getFromDmViewer()){
+            sql.append( " OR d.dmsn IN \n" );
+        } else {
+            sql.append( " AND d.dmsn IN \n" );
+        }
+
         sql.append( " (SELECT dmsn \n" );
         sql.append( " FROM dm_document \n" );
         if ( dmPwAdmin == null || "F".equals( dmPwAdmin.getAlwObsoleteDocPrint() ) || "F".equals(req.getIsObsoleteDocument())) {
@@ -491,10 +526,26 @@ public class DMDocumentDAO extends BaseDAO {
         } else {
             sql.append( " WHERE ");
         }
-        if ("T".equals(req.getIsForAttachmentBar()) || (dmPwAdmin != null && "T".equals(dmPwAdmin.getAlwSupersededDocPrint()) && "T".equals(req.getIsDocSuperseded()))) {
+
+        if ( (dmPwAdmin == null
+                || "F".equals( dmPwAdmin.getAlwObsoleteDocPrint() )
+                || "F".equals(req.getIsObsoleteDocument()))
+                && "T".equals(req.getIsDocSuperseded())) {
+
+            sql.append("  ((r.doc_superseded = 'T') OR (r.REV_SUPERSEDES_PRE_REV = 'T' ))  AND \n");
+        }
+
+        if ("T".equals(req.getIsObsoleteDocument()) && "T".equals(req.getIsDocSuperseded())){
+            sql.append("  (((r.doc_superseded = 'T') OR (r.REV_SUPERSEDES_PRE_REV = 'T' )) OR D.dm_status IN ('OBS','VD')) AND \n");
+        }
+
+        if ("T".equals(req.getIsForAttachmentBar()) || req.getFromDmViewer() || (dmPwAdmin != null && "T".equals(dmPwAdmin.getAlwSupersededDocPrint()) && "T".equals(req.getIsDocSuperseded()))) {
             sql.append(" (business_unit = d.business_unit)) \n");
         } else {
             sql.append(" (business_unit = d.business_unit) AND (revision = d.revision)) \n");
+        }
+        if(req.getFromDmViewer()){
+            sql.append(" ) \n");
         }
 
         // match bus unit
@@ -702,7 +753,12 @@ public class DMDocumentDAO extends BaseDAO {
         if (!StringHelper.isNullorEmpty(programCodeAllowDenySql)) {
             sql.append(programCodeAllowDenySql);
         }
-        sql.append( "order by d.dmsn ASC" );
+        if(req.getFromDmViewer()){
+            // sort query record while query perform from Dm Viewer to filterOut Duplicate Dm Record with same revision.
+            sql.append("order by d.dmsn ASC, d.revision DESC");
+        } else {
+            sql.append("order by d.dmsn ASC");
+        }
 
         logger.debug(sql.toString());
         //Get current session and create query:
@@ -808,6 +864,7 @@ public class DMDocumentDAO extends BaseDAO {
             if (element[47] != null) {
                 record.setReleaseNum(((BigDecimal) element[47]).longValueExact());
             }
+            record.setRevision(((BigDecimal) element[48]).longValue());
             response.add( record );
         }
         return response;
@@ -1229,6 +1286,7 @@ public class DMDocumentDAO extends BaseDAO {
     }
 
     public String getLatestReleasedDocRev (Session session, String businessUnit, Long dmsn) {
+        logger.error("TWJ-8760: Starting  getLatestReleasedDocRev ");
         StringBuilder sb = new StringBuilder( 200 );
         sb.append( "SELECT hist.doc_rev \n" );
         sb.append( "FROM DM_DOCUMENT_HIST hist \n" );
@@ -1239,6 +1297,7 @@ public class DMDocumentDAO extends BaseDAO {
                 " AND hist2.BUSINESS_UNIT = hist.BUSINESS_UNIT ) \n" );
 
         NativeQuery query = session.createNativeQuery( sb.toString() );
+        logger.error("TWJ-8760: SqlQuery " + sb);
         query.setParameter( "BUSINESS_UNIT", businessUnit );
         query.setParameter( "DMSN", dmsn );
         List<String> revList = query.list();
@@ -1259,6 +1318,7 @@ public class DMDocumentDAO extends BaseDAO {
                 }
             }
         }
+        logger.error("TWJ-8760: End of getLatestReleasedDocRev ");
         return Integer.toString(major) + minor;
     }
 
@@ -1629,6 +1689,16 @@ public class DMDocumentDAO extends BaseDAO {
     public DmDocument getDmDocument(String businessUnit, long dmsn ) {
         Session session = sessionFactory.getCurrentSession();
         return getDmDocument(session, businessUnit, dmsn);
+    }
+
+    public List<DmDocument> documentLoadProcessedChildDocuments(List<Long> childSns, String businessUnit) {
+        Session session = sessionFactory.openSession();
+        Criteria cr = session.createCriteria(DmDocument.class);
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.in("dmsn", childSns));
+        List<DmDocument> childDocs = cr.list();
+        return childDocs;
+
     }
     
     public DmDocument getDmDocument(Session session, String businessUnit, long dmsn ) {

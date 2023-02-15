@@ -1,4 +1,4 @@
-// LINT_TAG A7207067E004E2670CF5A9C2DA566945DF3A45A86B8B5B10BA4A59EE4A19D503
+// LINT_TAG B687FF9F32669192DF0ADE12AB6F11FAAF61C6227D91A59505B0A15113021A6D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -106,6 +106,8 @@ import com.tiptech.tipqadatamodel.dto.DmDocumentSecondaryDocRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DmGetDocumentSubscriptionRelRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DmGetDocumentSubscriptionRelResponseDTO;
 import com.tiptech.tipqadatamodel.dto.DmItemDTO;
+import com.tiptech.tipqadatamodel.dto.DmLoadProcessedChildDocumentsRequestDTO;
+import com.tiptech.tipqadatamodel.dto.DmLoadProcessedChildDocumentsResponseDTO;
 import com.tiptech.tipqadatamodel.dto.DmNotificationsRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DmPageHeaderDTO;
 import com.tiptech.tipqadatamodel.dto.DmRecordGetRequestDTO;
@@ -421,7 +423,23 @@ public class DMDocumentService {
         } else {
             filteredDmRecords = dmRecordsWithPartNumbers;
         }
-
+        if(req.getFromDmViewer()){
+            Map<String, DmDocumentResultDTO> filterDuplicateWithSaveRev = new HashMap<>();
+            for(DmDocumentResultDTO dmRecord : filteredDmRecords) {
+                String KeyUsingDmsnDocRevBu = Long.toString(dmRecord.getDmsn()) + "_" + dmRecord.getDocRev() + "_" + dmRecord.getBusinessUnit();
+                if(filterDuplicateWithSaveRev.containsKey(KeyUsingDmsnDocRevBu)){
+                    if("OBS".equals(dmRecord.getDmStatus())) {
+                        filterDuplicateWithSaveRev.put(KeyUsingDmsnDocRevBu,dmRecord);
+                    }
+                } else{
+                    filterDuplicateWithSaveRev.put(KeyUsingDmsnDocRevBu,dmRecord);
+                }
+            }
+            for(DmDocumentResultDTO dmRecord : filterDuplicateWithSaveRev.values()) {
+                responseList.add(dmRecord);
+            }
+            return responseList;
+        }
         // adding if none of (dmsn, bu) records is excluded by checking count
         for (DmDocumentResultDTO dmRecord : filteredDmRecords) {
             Pair<Long,String> dmsnBu = new ImmutablePair<>(dmRecord.getDmsn(), dmRecord.getBusinessUnit());
@@ -1192,7 +1210,7 @@ public class DMDocumentService {
             response.setMessage("PLEASE_ENTER_VALID_PROGRAM_CODE_BEFORE_CONTINUING");
             return response;
         }
-        String saveValidation = getValidationMsg(req, dmType, req.isUserAcceptedWarnings());
+        String saveValidation = getValidationMsg(req, dmType, req.isUserAcceptedWarnings()  || isNull(req.isFromDmEvaluation()));
         if(!isNullorEmpty(saveValidation)){
             response.setMessage(saveValidation);
             return response;
@@ -1828,7 +1846,7 @@ public class DMDocumentService {
                     for(DmChildDocsResponseDTO child : childDocs) {
                         if(child.getOwnedByParent().equals("T")){
                             DmAppr childAppr = dmApprDAO.getDmAppr(child.getChildDmsn(), req.getPresp(),
-                                    req.getDocRev(), businessUnits);
+                                    child.getChildDocRev(), businessUnits);
                             if(!isNull(childAppr) && isNullorEmpty(childAppr.getApprovalStatus())) {
                                 childAppr.setApprovedBy(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
                                 childAppr.setApprovalStatus(req.getApprovalStatus());
@@ -1953,7 +1971,13 @@ public class DMDocumentService {
     public boolean isParallelEmailAllowed(DmType dmTypeObj) {
         return "T".equals(dmTypeObj.getActivateParallelEmails()) && dmTypeObj.getDmTypeExt() != null && "T".equals(dmTypeObj.getDmTypeExt().getUseEmailForDm());
     }
-      
+
+    public DmLoadProcessedChildDocumentsResponseDTO documentLoadProcessedChildDocuments(DmLoadProcessedChildDocumentsRequestDTO req) {
+        DmLoadProcessedChildDocumentsResponseDTO response = new DmLoadProcessedChildDocumentsResponseDTO();
+        List<DmDocument> childDocs = dmDocumentDAO.documentLoadProcessedChildDocuments(req.getChildDocSns(), req.getBusinessUnit());
+        response.setChildDocs(childDocs);
+        return response;
+    }
      public DmDocumentNextStatusResponseDTO documentProcessToNextStatus(DmDocumentRequestDTO req) throws Throwable {
         DmDocumentNextStatusResponseDTO response = new DmDocumentNextStatusResponseDTO();
         List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
@@ -3151,6 +3175,11 @@ public class DMDocumentService {
                 dmDocument.setNextEscDate(setDmEscDate("WA",dmDocument.getDmTypeCode(),req.getBusinessUnit()));
                 break;
             case "WR":
+                DmReleased released = dmDocumentDAO.getDmReleased(dmDocument.getBusinessUnit(), dmDocument.getDmsn(),
+                        dmDocument.getDocRev());
+                if(!isNull(released)) {
+                    dmDocument.setDocRev(incrementDocRevLetter(dmDocument.getDocRev()));
+                }
                 dmDocument.setDmStatus("WR");
                 dmDocument.setNextEscDate(setDmEscDate("WR",dmDocument.getDmTypeCode(),req.getBusinessUnit()));
                 dmReleasedToDelete = dmDocumentDAO.getDmReleased(dmDocument.getBusinessUnit(), dmDocument.getDmsn(),
@@ -3563,7 +3592,7 @@ public class DMDocumentService {
                 dmPageHeaderData.setDepartmentNumber(null);
             }
             if ("T".equals(dmProcessReport.getShowRevision())) {
-                dmPageHeaderData.setDocumentRevision(dmDocument.getRevision());
+                dmPageHeaderData.setDocumentRevision(dmDocument.getDocumentRevision());
             } else {
                 dmPageHeaderData.setDocumentRevision(null);
             }

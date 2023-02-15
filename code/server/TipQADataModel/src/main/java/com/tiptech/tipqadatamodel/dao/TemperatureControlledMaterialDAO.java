@@ -1,4 +1,4 @@
-// LINT_TAG 369A48398254759DD6015C4AF8F2AC9D7B50690F4BB5F246E36A3012FD71AC7C
+// LINT_TAG E3BBCD790FCF3DC9D2563C8F1B097510F826C9007E8B752C40ABB11F46FCF14A
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GLotTransactions;
@@ -451,10 +451,13 @@ public class TemperatureControlledMaterialDAO extends BaseDAO {
     }
     
     public TCMInventoryStatus getInventoryStatus(String inventoryStatus, List<String> buList) {
+        return getInventoryStatus(null, inventoryStatus, buList);
+    }
+    public TCMInventoryStatus getInventoryStatus(Session session, String inventoryStatus, List<String> buList) {
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", buList));
         conditions.add(new QueryCondition(ConditionType.EQ, "title", inventoryStatus));
-        return querySingle(TCMInventoryStatus.class, conditions);
+        return session == null ? querySingle(TCMInventoryStatus.class, conditions) : querySingle(session, TCMInventoryStatus.class, conditions);
     }
     
     public TcmTransaction getTcmOutTransactionRecordByInvetoryNumber(String inventoryItemNumber, List<String> buList) {
@@ -489,10 +492,14 @@ public class TemperatureControlledMaterialDAO extends BaseDAO {
     }
     
     public TcmTransaction getTcmTransactionRecordByTransactionSn(Long transactionSn, List<String> buList) {
+        return getTcmTransactionRecordByTransactionSn(null, transactionSn, buList);
+    }
+
+    public TcmTransaction getTcmTransactionRecordByTransactionSn(Session session, Long transactionSn, List<String> buList) {
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", buList));
         conditions.add(new QueryCondition(ConditionType.EQ, "transactionSn", transactionSn));
-        return querySingle(TcmTransaction.class, conditions);
+        return session == null ? querySingle(TcmTransaction.class, conditions) : querySingle(session, TcmTransaction.class, conditions);
     }
 
     public void saveOrUpdateTcmTransactionRecord(TcmTransaction transactionRecord, boolean isRecordNew) {
@@ -594,8 +601,8 @@ public class TemperatureControlledMaterialDAO extends BaseDAO {
         sql.append(" 	G_ITEM_MASTER_EXT.MINIMUM_WARMUP_MINUTES, ");
         sql.append(" 	RI_PO_LINE_ITEM.SUPPLIER, ");
         sql.append(" 	RI_PO_LINE_ITEM.SITE_CODE, ");
-        sql.append(" 	TCM_INVENTORY.LOT_CODE, ");
-        sql.append(" 	TCM_INVENTORY.CONTAINER, ");
+        sql.append(" 	TCM_TRANSACTION.LOT_CODE, ");
+        sql.append(" 	TCM_TRANSACTION.CONTAINER, ");
         sql.append(" 	TCM_INVENTORY.RECEIVER_DISPOSITION, ");
         sql.append(" 	TCM_INVENTORY.DATE_RECEIVER_COMPLETED, ");
         sql.append(" 	TCM_INVENTORY.INSPECTED_BY, ");
@@ -606,7 +613,7 @@ public class TemperatureControlledMaterialDAO extends BaseDAO {
         sql.append(" 	TCM_INVENTORY.SHELF_LIFE_EXPIRATION_DATE, ");
         sql.append(" 	TCM_TRANSACTION.ROOM_TEMP_EXPIRATION, ");
         sql.append(" 	TCM_INVENTORY.PRE_RELEASE_NUMBER, ");
-        sql.append("    TCM_INVENTORY.REMAINING_ROOM_MINUTES, ");
+        sql.append("    TCM_TRANSACTION.REMAINING_ROOM_MINUTES, ");
         sql.append(" 	TCM_TRANSACTION.WORK_ORDER, ");
         sql.append("    TCM_INVENTORY.PO_NUMBER, ");
         sql.append("    TCM_INVENTORY.PO_LINE, ");

@@ -1,4 +1,4 @@
-// LINT_TAG 58E70B3D8D1033279A551065DEC71886971B92BD531503E435ADEE9E70B59261
+// LINT_TAG D3536E6A1B5A894B568ADBFE3A7A9D4A5C774E128B6A1934403508F8B797E6BB
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcIdSecgrpRel;
@@ -137,9 +137,15 @@ public class BusinessUnitDAO extends BaseDAO {
 
     @Transactional
     public GBusinessUnit getGBusinessUnit(String businessUnit, Session session) {
+        DetachedCriteria maxRevisionQuery = DetachedCriteria.forClass(GBusinessUnit.class);
+        Projection proj = Projections.max("businessUnitRev");
+        maxRevisionQuery.add(Restrictions.eq("businessUnit", businessUnit));
+        maxRevisionQuery.add(Restrictions.eq("RStatus", "A"));
+        maxRevisionQuery.setProjection(proj);
+        
         Criteria cr = session.createCriteria(GBusinessUnit.class);
         cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("RStatus", "A"));
+        cr.add(Subqueries.propertyEq("businessUnitRev", maxRevisionQuery));
         GBusinessUnit gBusinessUnit = (GBusinessUnit) cr.uniqueResult();
         return gBusinessUnit;
     }
@@ -149,9 +155,15 @@ public class BusinessUnitDAO extends BaseDAO {
         if(session == null){
             session = sessionFactory.getCurrentSession();
         }
+        DetachedCriteria maxRevisionQuery = DetachedCriteria.forClass(GBusinessUnit.class);
+        Projection proj = Projections.max("businessUnitRev");
+        maxRevisionQuery.add(Restrictions.eq("businessUnit", businessUnit));
+        maxRevisionQuery.add(Restrictions.eq("RStatus", "A"));
+        maxRevisionQuery.setProjection(proj);
+        
         Criteria cr = session.createCriteria(GBusinessUnit.class);
         cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("RStatus", "A"));
+        cr.add(Subqueries.propertyEq("businessUnitRev", maxRevisionQuery));
         GBusinessUnit gBusinessUnit = (GBusinessUnit) cr.uniqueResult();
         return gBusinessUnit;
     }

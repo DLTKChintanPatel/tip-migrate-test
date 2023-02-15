@@ -1,4 +1,4 @@
-// LINT_TAG 299CAB6A892145044ADACCAB23A454A8D0214D51482E76B9E3552DA20E787227
+// LINT_TAG FBECE1DB8C4D2BCBDA58A1F0B6A66B19D46F6D277847FA9C7BDE5F3ABF693697
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,14 +8,15 @@ package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.domain.RiCritRequiredTools;
 import com.tiptech.tipqadatamodel.domain.RiCriteria;
-import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
+
 import java.util.List;
 
 /**
  *
  * @author Dhaivat
  */
-public class SaveDeleteRiSpecCritRequestDTO extends BaseDTO{
+public class SaveDeleteRiSpecCritRequestDTO extends BaseRequestDTO{
     private RiCriteria critRecord;
     private String businessUnit;
     private boolean isCreating;

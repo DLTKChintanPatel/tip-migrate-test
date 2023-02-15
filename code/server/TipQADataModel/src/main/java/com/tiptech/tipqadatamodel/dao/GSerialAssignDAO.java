@@ -1,4 +1,4 @@
-// LINT_TAG D4F9CE7477C83D33D25389D24962A8698D8555249300136552880FC3CFFA1E23
+// LINT_TAG BE68E3898BA6F591E5AB9D3105B431BF4E7843517D1264E8FDA33CB33E09073B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -547,6 +547,19 @@ public class GSerialAssignDAO extends BaseDAO {
         GSerialAssign records = (GSerialAssign) ca.uniqueResult();
         return records;
     }
+
+    public List<GSerialAssign> getGSerialAssignRecordsByPnAndSnList(List<String> serialNumberList, String partNumber, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        return getGSerialAssignRecordsByPnAndSnList(session, serialNumberList, partNumber, businessUnit);
+    }
+    
+    public List<GSerialAssign> getGSerialAssignRecordsByPnAndSnList(Session session, List<String> serialNumberList, String partNumber, String businessUnit) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "partNumber", partNumber));
+        conditions.add(new QueryCondition(ConditionType.IN, "serialnum", serialNumberList));
+        return queryList(GSerialAssign.class, conditions, session);
+    }
     
     public GSerialAssign getGSerialAssignRecordByPk(long GSerialAssignPk){
         Session session = sessionFactory.getCurrentSession();
@@ -557,10 +570,12 @@ public class GSerialAssignDAO extends BaseDAO {
     }
 
     public List<GSerialAssign> getGSerialAssignRecordByPk(List<Long> GSerialAssignPks){
+        logger.error("TWJ-8760: Starting  getGSerialAssignRecordByPk ");
         Session session = sessionFactory.getCurrentSession();
         Criteria ca = session.createCriteria(GSerialAssign.class);
         ca.add(Restrictions.in("GSerialAssignPk", GSerialAssignPks));
         List<GSerialAssign> record = ca.list();
+        logger.error("TWJ-8760: End of getGSerialAssignRecordByPk ");
         return record;
     }
     

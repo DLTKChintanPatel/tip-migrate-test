@@ -1,4 +1,4 @@
-// LINT_TAG 861E9492E7C0A4A5E13A991BC006AD09A5CD655116C686F8FDCB6576E3370675
+// LINT_TAG 5F5811ED7107E9F94322D30F171A20B1C79F21FAC4E5AAAACE8F04151B44A594
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -136,10 +136,9 @@ public class ProcessCodeService {
             ipProcessToCrit.setIpProcessToCritPk(ipProcessToCritPk);
         }
         criteriaDAO.saveOrUpdate(ipProcessToCrit);
-
         BeanUtils.copyProperties(request, ipProcessToCritExt);
         ipProcessToCritExt.setRevisedBy(request.getLoginId());
-        ipProcessToCritExt.setDateRevised(dateUtils.getCurrentUTCDate());
+        ipProcessToCritExt.setDateRevised(isNull(request.getTransactionDate()) ? dateUtils.getCurrentUTCDate() : request.getTransactionDate());
         ipProcessToCritExt.setRStatus("A");
         if(ipProcessToCritPk == 0L){
             ipProcessToCritPk = criteriaDAO.getIpProcessToCrit(request.getProcessCode(), request.getCriteriaCode(), request.getWarehouse(), request.getBusinessUnit()).getIpProcessToCritPk();

@@ -58,7 +58,7 @@
 				<textFieldExpression><![CDATA[$F{checkboxLabel}]]></textFieldExpression>
 			</textField>
 		</band>
-		<band height="40">
+		<band height="40" splitType="Stretch">
 			<property name="com.jaspersoft.studio.unit.height" value="px"/>
 			<printWhenExpression><![CDATA[$F{sectionHeaderTypeSegBool} == true]]></printWhenExpression>
 			<textField textAdjust="ScaleFont">

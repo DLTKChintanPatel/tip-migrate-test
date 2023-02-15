@@ -1,4 +1,4 @@
-// LINT_TAG A10ABFFD8458B7E6F36A0243CCD225AB26F94A47059A12458C8AFA75A853E91
+// LINT_TAG C2AA9FDD1A5AC6BEFCFA8C1C8A77663DBB9436689B51F35A23CC6226987D4A43
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GManufacturingChangeRecord;
@@ -72,32 +72,59 @@ public class SnSpecInstDAO extends BaseDAO {
         return qlist;
     }
 
-    public List<SnSpecInstructions> getSnSpecInstructionForChangeEvent(String workOrder, String businessUnit,
-                                                                 String operationCode, long stepOrder,
-                                                                 long stepOrderSub, long changeEventNum, String substWO) {
+    public List<SnSpecInstructions> getSnSpecInstructionForChangeEvent(long planNumber, long planRev, String workOrder, String substWorkOrder, String partNumber, String substPartNum, List<String> businessUnits,
+                                                                       String operationCode, long stepOrder, long stepOrderSub, long changeEventNum, boolean common) {
         StringBuilder sql = new StringBuilder(2048);
-        sql.append(
-                " SELECT * FROM SN_SPEC_INSTRUCTIONS sn1  " +
-                        " WHERE sn1.WORK_ORDER IN :woList  \n" +
-                        " AND sn1.BUSINESS_UNIT = :businessUnit \n" +
-                        " AND sn1.STEP_ORDER = :stepOrder \n" +
-                        " AND sn1.STEP_ORDER_SUB = :stepOrderSub \n" +
-                        " AND sn1.OPERATION_CODE = :operationCode \n" +
-                        " AND sn1.SPEC_INST_REV = (SELECT max(SPEC_INST_REV) from SN_SPEC_INSTRUCTIONS sn2 WHERE sn1.SPEC_INST_SN = sn2.SPEC_INST_SN AND sn1.BUSINESS_UNIT = sn2.BUSINESS_UNIT and sn2.CHANGE_EVENT_NUM <= :changeEventNum) ");
+        sql.append("SELECT DISTINCT sn1.*, se1.PLAN_NUMBER, se1.PLAN_REVISION, se1.PLAN_APPROVAL_STATUS, se1.APPROVAL_MTSN, se1.ATTACH_GRP_APPR, se1.RECORD_CHANGED FROM SN_SPEC_INSTRUCTIONS sn1 \n" +
+                "LEFT JOIN SN_SPEC_INSTRUCTIONS_EXT se1 ON \n" +
+                    "se1.SPEC_INST_SN = sn1.SPEC_INST_SN \n" +
+                    "AND se1.PLAN_NUMBER IN :planNumbers \n" +
+                    "AND se1.PLAN_REVISION IN :planRevs \n" +
+                    "AND se1.BUSINESS_UNIT IN :businessUnits \n" +
+                "WHERE sn1.WORK_ORDER IN :workOrders \n" +
+                    "AND sn1.PART_NUMBER IN :partNumbers \n" +
+                    "AND sn1.BUSINESS_UNIT IN :businessUnits \n" +
+                    "AND sn1.OPERATION_CODE = :operationCode \n");
+        if ( !common ) {
+            sql.append("AND sn1.STEP_ORDER = :stepOrder \n");
+            sql.append("AND sn1.STEP_ORDER_SUB = :stepOrderSub \n");
+        }
+        sql.append("AND sn1.SPEC_INST_REV = (SELECT MAX(SPEC_INST_REV) FROM SN_SPEC_INSTRUCTIONS sn2 WHERE sn1.SPEC_INST_SN = sn2.SPEC_INST_SN AND sn1.BUSINESS_UNIT = sn2.BUSINESS_UNIT and sn2.CHANGE_EVENT_NUM = :changeEventNum) \n");
+        sql.append("AND se1.SPEC_INST_REV = (SELECT MAX(SPEC_INST_REV) FROM SN_SPEC_INSTRUCTIONS_EXT se2 WHERE se1.SPEC_INST_SN = se2.SPEC_INST_SN AND se1.BUSINESS_UNIT = se2.BUSINESS_UNIT)");
+
 
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
         query.addEntity(SnSpecInstructions.class);
-        query.setParameter("businessUnit", businessUnit);
 
-        List<String> woList = new ArrayList<>();
-        woList.add(workOrder);
-        woList.add(substWO);
-        query.setParameter("woList", woList);
+        List<Long> planNumbers = new ArrayList<>();
+        planNumbers.add(planNumber);
+        planNumbers.add(0L);
+        query.setParameter("planNumbers", planNumbers);
 
+        List<Long> planRevs = new ArrayList<>();
+        planRevs.add(planRev);
+        planRevs.add(0L);
+        query.setParameter("planRevs", planRevs);
+
+        List<String> workOrders = new ArrayList<>();
+        workOrders.add(workOrder);
+        workOrders.add(substWorkOrder);
+        query.setParameter("workOrders", workOrders);
+
+        List<String> partNumbers = new ArrayList<>();
+        partNumbers.add(partNumber);
+        partNumbers.add(substPartNum);
+        query.setParameter("partNumbers", partNumbers);
+
+        query.setParameter("businessUnits", businessUnits);
         query.setParameter("operationCode", operationCode);
-        query.setParameter("stepOrder", stepOrder);
-        query.setParameter("stepOrderSub", stepOrderSub);
+
+        if ( !common ) {
+            query.setParameter("stepOrder", stepOrder);
+            query.setParameter("stepOrderSub", stepOrderSub);
+        }
+
         query.setParameter("changeEventNum", ((changeEventNum >= 0) ? changeEventNum : 0));
 
         List<SnSpecInstructions> snSpecInstructionsList = query.list();
@@ -298,6 +325,7 @@ public class SnSpecInstDAO extends BaseDAO {
                                                                         List<String> businessUnits,
                                                                         long changeEventNum,
                                                                         AdditionalParamsToFetchInstruction additionalParams) {
+        logger.error("TWJ-8760: Starting  getSnSpecInstructionUptoChangeEvent ");
         String naString = "'N/A'";
         String zeroString = "0";
         StringBuilder sql = new StringBuilder();
@@ -358,6 +386,7 @@ public class SnSpecInstDAO extends BaseDAO {
         }
 
         NativeQuery query = session.createNativeQuery(sql.toString());
+        logger.error("TWJ-8760: SqlQuery " + sql);
         query.addEntity(SnSpecInstructions.class);
         query.setParameterList("businessUnits", businessUnits);
         query.setParameter("workOrder", workOrder);
@@ -397,6 +426,7 @@ public class SnSpecInstDAO extends BaseDAO {
                 session.detach(instruction);
             }
         }
+        logger.error("TWJ-8760: End of getSnSpecInstructionUptoChangeEvent ");
         return snSpecInstructionsList;
     }
 
@@ -406,6 +436,7 @@ public class SnSpecInstDAO extends BaseDAO {
     }
 
     public Long maxRevisionOfASpecificInstruction(Session session, long specInstSn, String businessUnit) {
+        logger.error("TWJ-8760: Starting maxRevisionOfASpecificInstruction  ");
         StringBuilder sql = new StringBuilder();
         sql.append("SELECT MAX(SPEC_INST_REV) AS MAXREV FROM SN_SPEC_INSTRUCTIONS WHERE SPEC_INST_SN = :specInstSn AND BUSINESS_UNIT = :bu ");
 
@@ -413,10 +444,12 @@ public class SnSpecInstDAO extends BaseDAO {
             session = sessionFactory.getCurrentSession();
         }
         NativeQuery query = session.createNativeQuery(sql.toString());
+        logger.error("TWJ-8760: SqlQuery " + sql);
         query.addScalar("MAXREV", StandardBasicTypes.LONG);
         query.setParameter("bu", businessUnit);
         query.setParameter("specInstSn", specInstSn);
         Long max = (Long) query.uniqueResult();
+        logger.error("TWJ-8760: End of maxRevisionOfASpecificInstruction ");
         return max == null ? 0L : max;
     }
 }

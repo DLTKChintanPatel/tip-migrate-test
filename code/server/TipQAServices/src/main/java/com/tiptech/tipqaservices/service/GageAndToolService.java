@@ -1,4 +1,4 @@
-// LINT_TAG 9860E57278909289880F6BD31DB6601EA876982334AD979D458187701D859E65
+// LINT_TAG 988E4850CF89C77A306F78639EF47C7E9CC2D819E994AF68366D8D3A54E9A650
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -307,13 +307,13 @@ public class GageAndToolService {
 
     @Autowired
     private SupplierDAO supplierDAO;
-    
+
     @Autowired
     private ToolDAO toolDAO;
 
     @Autowired
     private GtStockRoomDAO stockRoomDao;
-    
+
     @Autowired
     private NextDateInRange nextDateInRange;
 
@@ -1253,7 +1253,7 @@ public class GageAndToolService {
                 response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
                 return response;
             }
-            Date now = dateUtils.getCurrentUTCDate();
+            Date now = isNull(req.getTransactionDate()) ? dateUtils.getCurrentUTCDate() :  req.getTransactionDate();
             if(req.isIsNew()) {
                 GtMaster newGtMaster = new GtMaster();
                 copyProperties(req, newGtMaster);
@@ -1357,7 +1357,7 @@ public class GageAndToolService {
         return response;
     }
 
-    
+
     private void updateMemoText(GtMasterRequestDTO req, GtMaster gtMaster) {
         if(req.isIsCommentUpdated()) {
             long memo = memoService.saveMemo("GT", req.getBusinessUnit(), req.getCommentText(), Long.valueOf(0));
@@ -1766,7 +1766,7 @@ public class GageAndToolService {
                 fails.put("customer", validation.getText());
             }
         }
-        
+
         if (warningAccepted.contains("owningContract") == false) {
             validation = ValidationType.fromString(gtType.getContractValidate());
             resultPair = validationService.validateContract(commonData.getContract(), businessUnit, businessUnitList, validation);
@@ -2512,9 +2512,10 @@ public class GageAndToolService {
         }
 
         if (isNull(newDueDate)) {
-            gtMaster.setEscCalibDate(assetManagementService.getEscCalibDate(gtMaster.getBusinessUnit(), gtMaster, gtType));
-        } else {
-            gtMaster.setEscCalibDate(null);
+            Date escCalibDate = assetManagementService.getEscCalibDate(gtMaster.getBusinessUnit(), gtMaster, gtType);
+            if (!isNull(escCalibDate)) {
+                gtMaster.setEscCalibDate(escCalibDate);
+            }
         }
         gtMaster.setEscCalibLoginid(null);
         gtMaster.setEscTransDate(assetManagementService.getEscTransectionDate(gtMaster.getBusinessUnit(), gtMaster, gtType));

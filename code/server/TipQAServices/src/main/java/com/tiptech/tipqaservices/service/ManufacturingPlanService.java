@@ -1,4 +1,4 @@
-// LINT_TAG E904A4BD3030A5E67A147893598E4A875A9848F4A07D8AE65372E2AC8529F8C5
+// LINT_TAG A67DB3623134C1547F34D17B4E3694A050F8E585E42F3490AB19F888AFB75AE
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -514,6 +514,8 @@ public class ManufacturingPlanService {
                         if (!isNull(operationCode)) {
                             opstep.setCommonOperation(operationCode.getCommonOperation());
                             opstep.setCloneAssociatedSpecInst(operationCode.getCloneAssociatedSpecInst());
+                            opstep.setOperationDesc(operationCode.getOperationDesc());
+                            opstep.setPreventIfPriorIncomplete(operationCode.getPreventIfPriorIncomplete());
                         }
                     }
                     if (isNull(opstep.getOperationHours())) {
@@ -1738,7 +1740,8 @@ public class ManufacturingPlanService {
                     manufacturinPlan.setChangeCommentsMtsn(memoService.saveMemoHtml("G", manufacturinPlan.getBusinessUnit(), request.getChangeCommentsText(), manufacturinPlan.getChangeCommentsMtsn(), false));
                 }
                 if(request.isPlanCommentsUpdated()) {
-                    manufacturinPlan.setPlanCommentsMtsn(memoService.saveMemoHtml("G", manufacturinPlan.getBusinessUnit(), request.getPlanCommentsText(), manufacturinPlan.getPlanCommentsMtsn(), false));
+                    // TCS-2982 We pass 0 into saveMemoHtml to prevent application from inactivating the previous Memo associated with Plan Comments.
+                    manufacturinPlan.setPlanCommentsMtsn(memoService.saveMemoHtml("G", manufacturinPlan.getBusinessUnit(), request.getPlanCommentsText(), 0L, false));
                 }
                 if (request.isShopFloorHeaderTextUpdated()) {
                     manufacturinPlan.setShopFloorHeaderMtsn(memoService.saveMemoHtml("G", manufacturinPlan.getBusinessUnit(), request.getShopFloorHeaderText(), manufacturinPlan.getShopFloorHeaderMtsn(), false));
@@ -1835,6 +1838,10 @@ public class ManufacturingPlanService {
         ManufacturingPlanQueryListResponseDTO response = new ManufacturingPlanQueryListResponseDTO();
         List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(userInfo.getBusinessUnit());
         QueryOptionsDTO qOptions = queryService.processQuery(request.getQueryType(), request.getConditions());
+
+        if (!qOptions.getSpecialRequests().isEmpty()) {
+            utilService.specialHandling(qOptions);
+        }
         GSetup setup = gSetupDAO.getGSetup(TipUtils.TIPWEB_IDENTIFIER);
         int max = (int) setup.getMaxRecordCount();
         int maxplus = 0;
@@ -2048,6 +2055,7 @@ public class ManufacturingPlanService {
                         }
                         workOrderOperationSteps.setPlanApprovalStatus("APPROVED");
                         workOrderSerive.decideStepPlanNumberWhileAddingWoOpStep(workOrderOperationSteps);
+                        workOrderOperationSteps.setMfgPercentageCmplt(0L);
                         objectsToSaveOrUpdate.add(workOrderOperationSteps);
                     }
                 }
@@ -2582,6 +2590,7 @@ public class ManufacturingPlanService {
                     workOrderOperationSteps.setRouteRev(workOrder.getRouteRev());
                     workOrderOperationSteps.setPlanApprovalStatus("APPROVED");
                     workOrderSerive.decideStepPlanNumberWhileAddingWoOpStep(workOrderOperationSteps);
+                    workOrderOperationSteps.setMfgPercentageCmplt(0L);
                     objectsToSaveOrUpdate.add(workOrderOperationSteps);
                 }
             }
@@ -3752,6 +3761,7 @@ public class ManufacturingPlanService {
                         }
                         workOrderOperationSteps.setPlanApprovalStatus("APPROVED");
                         workOrderSerive.decideStepPlanNumberWhileAddingWoOpStep(workOrderOperationSteps);
+                        workOrderOperationSteps.setMfgPercentageCmplt(0L);
                         objectsToSaveOrUpdate.add(workOrderOperationSteps);
                     }
                 }
@@ -3977,7 +3987,14 @@ public class ManufacturingPlanService {
         if(routeCode != null) {
             copyProperties(routeCode, routeData);
             routeData.convertRouteTypeKeyToValue();
-            List<GRouteOperationStepsDetailsDTO> routeOpStepData = getRouteOperationStepsDetailsForRoute(routeCode);
+            List<GRouteOperationStepsDetailsDTO> routeOpStepData = routeCodeDetails.getOperationSteps().stream().
+                    map((routeCodeDetail) -> {
+                        GRouteOperationStepsDetailsDTO opStepsDetail = new GRouteOperationStepsDetailsDTO();
+                        copyProperties(routeCodeDetail, opStepsDetail);
+                        return opStepsDetail;
+                    })
+                    .collect(Collectors.toList());
+
             if(request.getIsWasReport()) {
                 routeOpStepData = mergeOpStepWithPreviousPlanRevOpSteps(request, routeCode.getRouteCode(), routeOpStepData);
             }
@@ -4468,6 +4485,7 @@ public class ManufacturingPlanService {
             for (GRouteOperationSteps addStep : addsteps) {
                 GWorkOrderOperationSteps newStep = new GWorkOrderOperationSteps();
                 copyProperties(addStep, newStep);
+                newStep.setMfgPercentageCmplt(0L);
                 stepListToCopy.add(newStep);
             }
         } else {
@@ -4543,6 +4561,9 @@ public class ManufacturingPlanService {
             if(newStep.getQtyMfg() == null) {
                 newStep.setQtyMfg(BigDecimal.ZERO);
             }
+            if(isNull(newStep.getMfgPercentageCmplt())) {
+                newStep.setMfgPercentageCmplt(0L);
+            }
 
             Long stepOrder = 0L;
             Long stepOrderSub = 0L;
@@ -4563,7 +4584,7 @@ public class ManufacturingPlanService {
                     }
                 }
                 specificInstructionsList = workOrderSerive.getSpecificInstructionsByOperationForCopy(workOrder,
-                        woOpStepResult, operation, businessUnitList, dataSegmentsOfPlanZeroInsts, stepOrder, stepOrderSub, previousSpecInstPkToUpdatedSpecInstSn);
+                        woOpStepResult, operation, businessUnitList, dataSegmentsOfPlanZeroInsts, stepOrder, stepOrderSub, previousSpecInstPkToUpdatedSpecInstSn, true);
             } else{
                 long gRouteOperationStepsPk = 0;
                 for(GRouteOperationSteps addstep : addsteps){
@@ -4581,10 +4602,15 @@ public class ManufacturingPlanService {
                     }
                 }
                 specificInstructionsList = workOrderSerive.getSpecificInstructionsByOperationForCopy(workOrder,
-                        woOpStepResult, operation, businessUnitList, dataSegmentsOfPlanZeroInsts, stepOrder, stepOrderSub, previousSpecInstPkToUpdatedSpecInstSn);
+                        woOpStepResult, operation, businessUnitList, dataSegmentsOfPlanZeroInsts, stepOrder, stepOrderSub, previousSpecInstPkToUpdatedSpecInstSn, false);
             }
 
             if (!isNull(specificInstructionsList) && !specificInstructionsList.isEmpty()) {
+                if ("workOrder".equals(req.getCopyStepsFrom())) {
+                    // Inactivate the existing specific instructions and remove existing specific instructions from specificInstructionsList list
+                    inactivateExistingSpecificInstructions(specificInstructionsList);
+                }
+
                 shopFloorDAO.saveOrUpdateSpecificInstructionList(specificInstructionsList);
                 updateDataSegmentsForPlanZeroInstructions(dataSegmentsOfPlanZeroInsts, req.getBusinessUnit());
                 if(!previousSpecInstPkToUpdatedSpecInstSn.isEmpty()) {
@@ -4592,6 +4618,7 @@ public class ManufacturingPlanService {
                 }
             }
 
+            newStep.setMfgPercentageCmplt(0L);
             workOrderDAO.saveGWorkOrderOperationSteps(newStep, true);
         }
 
@@ -4936,7 +4963,7 @@ public class ManufacturingPlanService {
                 updatedChildOpStep.setWhoModifiedStep(userInfo.getLoginId());
                 updatedChildOpStep.setDateModifiedStep(now);
                 updatedChildOpStep.setPlanApprovalStatus("APPROVED");
-                updatedChildOpStep.setFromHost("F");
+                //updatedChildOpStep.setFromHost("F"); TCS-2981 - Why are we setting it to F
                 updatedChildOpStep.setGWorkOrderOperStepsPk(0);
                 updatedChildOpStep.setStepSn(0);
                 updatedChildOpStep.setGroupId(isNull(opStepExistsInChild) ? 0 : opStepExistsInChild.getGroupId());
@@ -5118,6 +5145,14 @@ public class ManufacturingPlanService {
             );
         }
         return savePlanResp;
+    }
+
+    private void inactivateExistingSpecificInstructions(List<SnSpecInstructions> specificInstructionsList) {
+        List<SnSpecInstructions> instructionsToInactivate = specificInstructionsList.stream().filter(item -> "I".equals(item.getRStatus())).collect(Collectors.toList());
+        specificInstructionsList.removeIf(item -> "I".equals(item.getRStatus()));
+        if (!instructionsToInactivate.isEmpty()) {
+            shopFloorDAO.saveOrUpdateSpecificInstructionList(instructionsToInactivate);
+        }
     }
 }
 

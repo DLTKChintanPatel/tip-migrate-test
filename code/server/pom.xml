@@ -211,6 +211,7 @@
                             <ServerGitHash>${serverHash}</ServerGitHash>
                             <ClientGitHash>${clientHash}</ClientGitHash>
                             <CIBuildNumber>${teamcityBuildNum}</CIBuildNumber>
+                            <Costpoint-View-Version>${costpointViewVersion}</Costpoint-View-Version>
                         </manifestEntries>
                     </archive>
                     <warSourceExcludes>

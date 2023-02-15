@@ -1,4 +1,4 @@
-// LINT_TAG 4E204BAD732BB9180474BBC06EC9E15D198D44ECD801055D4C76078D0A076F7F
+// LINT_TAG CD2DA103B9283403E11E1565CA47320157E7B96689C14B60033DA8EAFFFB6EAA
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
@@ -11,7 +11,7 @@ import java.math.BigDecimal;
 import java.util.Date;
 import java.util.List;
 
-public class CreateOrUpdateRISpecificDTO {
+public class CreateOrUpdateRISpecificDTO extends BaseRequestDTO {
     private String criteriaCode;
     private String businessUnit;
     private String rStatus;     //I for Deletion, A - For Active

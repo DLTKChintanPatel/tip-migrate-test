@@ -1,4 +1,4 @@
-// LINT_TAG 5C0848EE0788A22B60D29140DC55276A3BB5A1244D0AF2F9ACFB74250FABD3ED
+// LINT_TAG 24BBE4CEA479DA49317A2178E0A708246FB89D59AF1DB295687C80225E8825C5
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
@@ -791,7 +791,7 @@ public class GDashboardAssignedUsersDAO extends GDashboardDAO {
         return result;
     }
 
-    public Map<String,Map<String,Integer>> getActionItemCounts(Session session, List<String> assignTo) {
+    public Map<String,Map<String,Integer>> getActionItemCounts(Session session, List<String> assignTo, boolean actionItemForApprGroup) {
 
         StringBuilder sql = new StringBuilder(1024);
 
@@ -823,8 +823,13 @@ public class GDashboardAssignedUsersDAO extends GDashboardDAO {
             sql.append(" COLLATE SQL_Latin1_General_Cp1_CS_AS ");
         }
         sql.append(" IN ( :assignToList ) \n");
-        sql.append("AND (ai.BUSINESS_UNIT IN (SELECT BUSINESS_UNIT FROM AC_IDS_BUM " +
-                "WHERE LOGINID = ai.ASSIGNED_TO AND ALLOW_BU_ACCESS = 'T') ) \n");
+        if (actionItemForApprGroup) {
+            sql.append("AND (ai.BUSINESS_UNIT IN (SELECT BUSINESS_UNIT FROM G_APPR_GROUPS " +
+                    "WHERE APPROVAL_GROUP = ai.ASSIGNED_TO) ) \n");
+        } else {
+            sql.append("AND (ai.BUSINESS_UNIT IN (SELECT BUSINESS_UNIT FROM AC_IDS_BUM " +
+                    "WHERE LOGINID = ai.ASSIGNED_TO AND ALLOW_BU_ACCESS = 'T') ) \n");
+        }
         sql.append("GROUP BY ai.BUSINESS_UNIT, ai.ASSIGNED_TO ");
 
         LOGGER.debug("getAssignedToCmTaskCounts: " + sql.toString());

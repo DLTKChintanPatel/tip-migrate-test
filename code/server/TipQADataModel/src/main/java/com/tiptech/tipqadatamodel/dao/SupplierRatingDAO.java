@@ -136,17 +136,18 @@ public class SupplierRatingDAO {
         switch (calcType) {
             case PART_NUMBER:
                 sql.append(" VR.PART_NUMBER, ");
-                sql.append(" null as COMM_REF ");
+                sql.append(" null as COMM_REF, ");
                 break;
             case COMMODITY:
                 sql.append(" null as PART_NUMBER, ");
-                sql.append(" VR.COMM_REF ");
+                sql.append(" VR.COMM_REF, ");
                 break;
             default :   //SUPPLIER
                 sql.append(" null as PART_NUMBER, ");
-                sql.append(" null as COMM_REF ");
+                sql.append(" null as COMM_REF, ");
                 break;
         }
+        sql.append(" VR.ACTIVITY ");
         sql.append("\n");
         sql.append(String.format("FROM %s VR \n", targetTable));
         sql.append(String.format("LEFT OUTER JOIN SR_VENDOR_RATE_ACTIVITY VRA ON (VRA.RATE_FK = %s) \n", targetPkField));

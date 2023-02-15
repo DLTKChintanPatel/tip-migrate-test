@@ -1,4 +1,4 @@
-// LINT_TAG 6CBA31E68C2719C49A640F9397656302C4482DC1BE6E52E67B8BEA5323BA750
+// LINT_TAG 228DBA1AA40BACA19E6EB813246AE5C0BBFE65EA7E7ECD77A78979EA8B8FBCE
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -75,6 +75,7 @@ import com.tiptech.tipqadatamodel.dto.InterfaceProfileToBuDTO;
 import com.tiptech.tipqadatamodel.dto.IpRecMinimalInfoObj;
 import com.tiptech.tipqadatamodel.dto.ItemMasterDTO;
 import com.tiptech.tipqadatamodel.dto.LowerLevelResponseDTO;
+import com.tiptech.tipqadatamodel.dto.LowerLevelResponseWithPickListDTO;
 import com.tiptech.tipqadatamodel.dto.NcKeyDataDTO;
 import com.tiptech.tipqadatamodel.dto.NcTypeExtDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
@@ -1269,7 +1270,7 @@ public class TraceableConfigurationListService {
 
         newSnUpperLevel.setUlRev(UlRev);
         newSnUpperLevel.setWhoModified(requestDTO.getLoginId());
-        Date now = dateUtils.getCurrentUTCDate();
+        Date now = isNull(requestDTO.getTransactionDate()) ? dateUtils.getCurrentUTCDate() : requestDTO.getTransactionDate();
         newSnUpperLevel.setDateConfirmed(now);
         newSnUpperLevel.setDateModified(now);  //JPC 7/24/16 ID#33126
         newSnUpperLevel.setSnUpperLevelPk(0);  //For insert of new row.
@@ -1357,7 +1358,7 @@ public class TraceableConfigurationListService {
                     long llsn = traceableConfigurationListDAO.getLlsn(requestDTO.getBusinessUnit());
                     newSnLowerLevel.setLlsn(llsn);
                     newSnLowerLevel.setWhoModified(requestDTO.getLoginId());
-                    newSnLowerLevel.setDateModified(dateUtils.getCurrentUTCDate());
+                    newSnLowerLevel.setDateModified(now);
 //                    if(newSnLowerLevel.getComponentId() == 0 || !requestDTO.isFromTransactMaterial()) {
                     if(newSnLowerLevel.getComponentId() == 0) {
                         long componentId = traceableConfigurationListDAO.getComponentId(requestDTO.getBusinessUnit());
@@ -1397,7 +1398,7 @@ public class TraceableConfigurationListService {
                         newSnLowerLevel.setLlCustMtsn(memosDAO.updateMemo("SN", lowerConfigurationDTO.getLlcustText(), requestDTO.getBusinessUnit(), lowerConfigurationDTO.getLlCustMtsn()));
                     }
                     newSnLowerLevel.setWhoModified(requestDTO.getLoginId());  //mob 7/15/16 #33126: Added missing assignment.
-                    newSnLowerLevel.setDateModified(dateUtils.getCurrentUTCDate());
+                    newSnLowerLevel.setDateModified(now);
                     SnLowerLevelExt lowerLevelExt = new SnLowerLevelExt();
                     if(newSnLowerLevel.getSnLowerLevelExt() != null) {
                         BeanUtils.copyProperties(lowerLevelExt, newSnLowerLevel.getSnLowerLevelExt());
@@ -1450,7 +1451,7 @@ public class TraceableConfigurationListService {
                         customData.setLlsn(newSnLowerLevel.getLlsn());
                         customData.setUlsn(newSnLowerLevel.getLlUlsn());
                         customData.setWhoModified(requestDTO.getLoginId());
-                        customData.setDateModified(dateUtils.getCurrentUTCDate());
+                        customData.setDateModified(now);
                         customData.setBusinessUnit(requestDTO.getBusinessUnit());
                         customElementDAO.saveOrUpdate(customData);
                     }
@@ -2491,7 +2492,15 @@ public class TraceableConfigurationListService {
             if(snUpperLevelDto.getUlConfigMtsn() == null) {
                 snUpperLevelDto.setUlConfigMtsn(0L);
             }
-            List<LowerLevelResponseDTO> lowerLevelConfiguration = itemDAO.getSnLowerLevel(snUpperLevelDto.getBusinessUnit(), snUpperLevelDto.getUlsn(), snUpperLevelDto.getUlRev(), businessUnits, requestDTO.getStepOrder());
+            List<LowerLevelResponseDTO> lowerLevelConfiguration = new ArrayList<>();
+            if("T".equals(gbu.getUsePickListCreateConfig())) {
+                List<LowerLevelResponseWithPickListDTO> lowerLevelResponseWithPickListDTOS = itemDAO.getSnLowerLevelWithPickListItems(snUpperLevelDto.getBusinessUnit(),
+                        snUpperLevelDto.getUlsn(), snUpperLevelDto.getUlRev(), businessUnits, requestDTO.getStepOrder());
+                lowerLevelConfiguration = prepareLowerLevelListWithPickListItems(lowerLevelResponseWithPickListDTOS);
+            } else {
+                lowerLevelConfiguration = itemDAO.getSnLowerLevel(snUpperLevelDto.getBusinessUnit(),
+                        snUpperLevelDto.getUlsn(), snUpperLevelDto.getUlRev(), businessUnits, requestDTO.getStepOrder());
+            }
             if("T".equals(gbu.getUsePickListCreateConfig())) {
                 for(LowerLevelResponseDTO llConf : lowerLevelConfiguration) {
                     String workOrder = llConf.getWorkOrder();
@@ -3256,8 +3265,9 @@ public class TraceableConfigurationListService {
 
         success = snUpperLevelDAO.saveOrUpdateSnUpperLevel(snUpperLevel);
         if(success) {
-            //Create SnLowerLevel if BOMLower exist
-            if(bomLowerList.size() > 0) {
+            //Create SnLowerLevel if BOMLower exist -- unless reactivating, if reactivating we are setting upper to active without touching lower level
+            // which should already be in place.
+            if(bomLowerList.size() > 0 && requestDTO.isReactivating() == false) {
                 boolean checkDateRange = false;
                 Date woRelDate = null;
                 Date woConfigEffDate = null;
@@ -4982,7 +4992,7 @@ public class TraceableConfigurationListService {
 
     public BaseDTO transactOrReturnMaterial(TransactOrReturnMaterialRequestDTO requestDTO) throws Throwable {
         BaseDTO response = new BaseDTO();
-        Date now = dateUtils.getCurrentUTCDate();
+        Date now = isNull(requestDTO.getTransactionDate()) ? dateUtils.getCurrentUTCDate() : requestDTO.getTransactionDate();
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(requestDTO.getBusinessUnit());
         UpdateLotTransactionRecordRequestDTO updateLotReq = new UpdateLotTransactionRecordRequestDTO();
 
@@ -5142,6 +5152,7 @@ public class TraceableConfigurationListService {
                     lowerConfigurationDTOList.add(lowerConfigurationDTO);
                 }
                 tcSaveRequestDTO.setLowerConfigurationList(lowerConfigurationDTOList);
+                tcSaveRequestDTO.setTransactionDate(now);
 
                 TraceableConfigurationUpdateLowerLevelResponseDTO rcSaveResponse = traceableConfigurationListService.updateLowerLevel(tcSaveRequestDTO);
                 if(!isNullorEmpty(rcSaveResponse.getMessage())) {
@@ -5188,6 +5199,7 @@ public class TraceableConfigurationListService {
                     outboundCreateReq.setTransactionQuantity(requestDTO.getLowerLevelIssuedQuantity());
                     outboundCreateReq.setTransactionType(allocationStatusObj.getTransactionType());
                     outboundCreateReq.setTransactionTypeId(allocationStatusObj.getHostTransactionTypeId());
+                    outboundCreateReq.setTransactionDate(requestDTO.getTransactionDate());
                     shopFloorService.outboundRecordCreationNonTcm(outboundCreateReq);
                     //----------------G_HOST_TRANS update ends---------------//
                 }
@@ -5363,6 +5375,39 @@ public class TraceableConfigurationListService {
             data = "";
         }
         return data;
+    }
+
+    private List<LowerLevelResponseDTO>  prepareLowerLevelListWithPickListItems(List<LowerLevelResponseWithPickListDTO>
+                                                                                        lowerLevelResponseWithPickList) throws InvocationTargetException, IllegalAccessException {
+        List<LowerLevelResponseDTO> lowerLevelResponseList = new ArrayList<>();
+        HashMap<Long, Boolean> lowerLevelResponseMap = new HashMap<>();
+        for (LowerLevelResponseWithPickListDTO lowerLevelWithPickList: lowerLevelResponseWithPickList) {
+            if (!lowerLevelResponseMap.containsKey(Long.valueOf(lowerLevelWithPickList.getLlsn()))) {
+                LowerLevelResponseDTO lowerLevel = new LowerLevelResponseDTO();
+                BeanUtils.copyProperties(lowerLevel, lowerLevelWithPickList);
+                updateTraceItemsFromPickListToLowerLevel(lowerLevelResponseWithPickList, lowerLevel);
+                lowerLevelResponseMap.put(lowerLevel.getLlsn(), true);
+                lowerLevelResponseList.add(lowerLevel);
+            }
+        }
+        return lowerLevelResponseList;
+    }
+
+    private void updateTraceItemsFromPickListToLowerLevel(List<LowerLevelResponseWithPickListDTO> lowerLevelWithPickList,
+                                                          LowerLevelResponseDTO lowerLevel) {
+
+        List<String> serialNumberList = lowerLevelWithPickList.stream().filter(row -> row.getLlsn() == lowerLevel.getLlsn()).map(LowerLevelResponseWithPickListDTO::getSerialNum).sorted().toList();
+        lowerLevel.setSerialNumList(serialNumberList);
+
+        List<String> heatCodeList = lowerLevelWithPickList.stream().filter(row -> row.getLlsn() == lowerLevel.getLlsn()).map(LowerLevelResponseWithPickListDTO::getPickListHeatCode).sorted().toList();
+        lowerLevel.setHeatCodeList(heatCodeList);
+
+        List<String> dateCodeList = lowerLevelWithPickList.stream().filter(row -> row.getLlsn() == lowerLevel.getLlsn()).map(LowerLevelResponseWithPickListDTO::getPickListDateCode).sorted().toList();
+        lowerLevel.setDateCodeList(dateCodeList);
+
+        List<String> lotCodes = lowerLevelWithPickList.stream().filter(row -> row.getLlsn() == lowerLevel.getLlsn()).map(LowerLevelResponseWithPickListDTO::getBatchLotCode).sorted().toList();
+        lowerLevel.setLotCodeList(lotCodes);
+
     }
 }
 

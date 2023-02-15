@@ -1,4 +1,4 @@
-// LINT_TAG 875105C522423978C2BB37E42D9FCBE3D5956E6D1D71900ED153A6C858C0BA0A
+// LINT_TAG 3D7759C28A7C5A2586B12C7D4AC74C252F77BB6F2C06D3D745DFEEA04C84800B
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -41,6 +41,7 @@ import com.tiptech.tipqaservices.dto.CommonCriteriaLookupResponseDTO;
 import com.tiptech.tipqaservices.dto.SingleCommonCriteriaLookupRequestDTO;
 import com.tiptech.tipqaservices.dto.SingleCommonCriteriaLookupResponseDTO;
 import com.tiptech.tipqaservices.util.CalculationHelper;
+import static java.util.Objects.isNull;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
@@ -281,7 +282,7 @@ public class CriteriaService {
     }
 
     private void updateAndSaveIpCommonCriteria(CreateOrUpdateIPCommonDTO request, IpCommCrit ipCommonCriteria) throws Exception {
-        Date now = dateUtils.getCurrentUTCDate();
+        Date now = isNull(request.getTransactionDate()) ? dateUtils.getCurrentUTCDate() : request.getTransactionDate();
         ipCommonCriteria.setAccountability(request.getAccountabilityType());
         ipCommonCriteria.setAllowAttributeSpecs(request.getShowMeasurementLimits());
         ipCommonCriteria.setAql(request.getAqlLevel());
@@ -445,7 +446,7 @@ public class CriteriaService {
         StringBuilder messagesToTheCaller = new StringBuilder();
         List<String> buList = new ArrayList<>();
         buList.add(request.getBusinessUnit());
-        Date now = dateUtils.getCurrentUTCDate();
+        Date now = isNull(request.getTransactionDate()) ? dateUtils.getCurrentUTCDate() : request.getTransactionDate();
 
         List<GClauseCode> clauseCodes = gClauseCodeDAO.getClauseCodes(buList, request.getClauseCode());
         if(clauseCodes == null || clauseCodes.isEmpty()) {
@@ -515,7 +516,7 @@ public class CriteriaService {
         StringBuilder messagesToTheCaller = new StringBuilder();
         List<String> buList = new ArrayList<>();
         buList.add(request.getBusinessUnit());
-        Date now = dateUtils.getCurrentUTCDate();
+        Date now = isNull(request.getTransactionDate()) ? dateUtils.getCurrentUTCDate() : request.getTransactionDate();
         List<GCommCode> commodityCodes = gCommCodeDAO.getCommodityCodes(request.getCommodityCode(), buList);
         if(commodityCodes == null || commodityCodes.isEmpty()) {
             messagesToTheCaller.append("The commodity code specified does not exist in the system. Ignoring the erroneous code :" + request.getCommodityCode());
@@ -586,7 +587,7 @@ public class CriteriaService {
         StringBuilder messagesToTheCaller = new StringBuilder();
         List<String> buList = new ArrayList<>();
         buList.add(request.getBusinessUnit());
-        Date now = dateUtils.getCurrentUTCDate();
+        Date now = isNull(request.getTransactionDate()) ? dateUtils.getCurrentUTCDate() : request.getTransactionDate();
         GPartGroup partGroupObj = gPartGroupDAO.getPartGroup(request.getPartGroup(), buList);
         if(partGroupObj == null) {
             messagesToTheCaller.append("The part group specified does not exist in the system. Ignoring the erroneous part group :" + request.getPartGroup());

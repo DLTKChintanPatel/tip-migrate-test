@@ -65,7 +65,8 @@ public class SupplierPerformanceRIQualityDAO {
         sql.append("     FROM NONCONFORM N, NCLINE_D L, G_CAUSE_CODES C ");
         sql.append("     WHERE (L.NCSN = N.NCSN) ");
         sql.append("       AND (L.CAUSE_CODE = C.CAUSE_CODE) ");
-        sql.append("       AND (C.BUSINESS_UNIT = L.BUSINESS_UNIT) ");
+        sql.append("       AND (C.BUSINESS_UNIT IN (L.BUSINESS_UNIT, (SELECT PARENT_BU FROM G_BUSINESS_UNIT WHERE BUSINESS_UNIT = L.BUSINESS_UNIT ");
+        sql.append("       AND BUSINESS_UNIT_REV = (SELECT MAX(BUSINESS_UNIT_REV) FROM G_BUSINESS_UNIT WHERE BUSINESS_UNIT = L.BUSINESS_UNIT)))) ");
         sql.append("       AND (C.CHARGE_V = 'T') ");
         sql.append("       AND (L.BUSINESS_UNIT = N.BUSINESS_UNIT) ");
         sql.append("       AND (N.MOD_LINK_SN = R.RISN) ");
@@ -73,7 +74,9 @@ public class SupplierPerformanceRIQualityDAO {
         sql.append("       AND (N.MOD_LINK_FROM = 'RI')");
         sql.append("     ) as DEFECT_QTY ");
         sql.append("FROM RI_RECORD R, G_ITEM_MASTER I ");
-        sql.append("WHERE (I.PART_NUMBER = R.PART_NUMBER) AND (I.BUSINESS_UNIT = R.BUSINESS_UNIT) ");
+        sql.append("WHERE (I.PART_NUMBER = R.PART_NUMBER) ");
+        sql.append("AND (I.BUSINESS_UNIT IN (R.BUSINESS_UNIT, (SELECT PARENT_BU FROM G_BUSINESS_UNIT WHERE BUSINESS_UNIT = R.BUSINESS_UNIT ");
+        sql.append("AND BUSINESS_UNIT_REV = (SELECT MAX(BUSINESS_UNIT_REV) FROM G_BUSINESS_UNIT WHERE BUSINESS_UNIT = R.BUSINESS_UNIT)))) ");
         sql.append("  AND (R.R_STATUS = 'A') ");
         sql.append("  AND (R.INSP_ORIGIN = 'R') ");  //Only (R)eceiving inpections; no (S)ource or (I)nternal
 

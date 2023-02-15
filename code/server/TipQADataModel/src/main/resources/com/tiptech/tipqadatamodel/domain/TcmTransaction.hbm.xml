@@ -80,7 +80,7 @@
             <column name="STATUS_TYPE" length="3"/>
         </property>
         <property name="inventoryItemNumber" type="string">
-            <column name="INVENTORY_ITEM_NUMBER" length="60" not-null="true"/>
+            <column name="INVENTORY_ITEM_NUMBER" length="101" not-null="true"/>
         </property>
         <property name="businessUnit" type="string">
             <column name="BUSINESS_UNIT" length="3" not-null="true"/>

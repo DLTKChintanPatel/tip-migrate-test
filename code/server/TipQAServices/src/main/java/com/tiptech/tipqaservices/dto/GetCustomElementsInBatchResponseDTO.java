@@ -1,4 +1,4 @@
-// LINT_TAG 41281AC60AE7DBDC0BDD41CF34B627D22CC19E1543F30B780797A6F158E8F9F6
+// LINT_TAG E3CB21E5AFC737E1AB07431272F3AF271C2953EAEFCCDE298A0182A0999273E4
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
@@ -14,5 +14,12 @@ public class GetCustomElementsInBatchResponseDTO extends BaseDTO {
 
     public void setResponseDTOList(List<CustomElementGetResponseDTO> responseDTOList) {
         this.responseDTOList = responseDTOList;
+    }
+
+    @Override
+    public String toString() {
+        return "GetCustomElementsInBatchResponseDTO{" +
+                "responseDTOList=" + responseDTOList +
+                '}';
     }
 }

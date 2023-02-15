@@ -1,4 +1,4 @@
-// LINT_TAG 5DD7DE1CA395EC1230AC9140E334E368E7FC3CD2BC7262F3845C1B32F2C4EF
+// LINT_TAG D2C09B64E09BEBD0A3A0BDAFFD4E17C43D0D1A0F43C8AC90C2FEF992DB2A8F67
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -74,6 +74,7 @@ public class DMDocumentQueryRequestDTO {
     private boolean authenticated;
     private List<String> businessUnits;
     private Map<String, Set<String>> supplierSiteCodeMap;
+    private boolean fromDmViewer;
 
     public String getAssignedTo() {
         return assignedTo;
@@ -390,5 +391,13 @@ public class DMDocumentQueryRequestDTO {
 
     public void setKeyword(String keyword) {
         this.keyword = keyword;
+    }
+
+    public boolean getFromDmViewer() {
+        return fromDmViewer;
+    }
+
+    public void setFromDmViewer(boolean fromDmViewer) {
+        this.fromDmViewer = fromDmViewer;
     }
 }

@@ -1,4 +1,4 @@
-// LINT_TAG 8E39157A69EB25DC2D4EC0691907B61B9216B746190E50C74922B51D333CF607
+// LINT_TAG 18955C21EBF4AADD53B406BFDFD1F5C69C890C8FF2E0C9F6F8B313AEA129AC56
 //Matthew P. Menze, Saturn Systems - 2016
 package com.tiptech.tipqaservices.service;
 
@@ -9,6 +9,7 @@ import com.tiptech.tipqadatamodel.dao.ToolDAO;
 import com.tiptech.tipqadatamodel.dao.WorkOrderDAO;
 import com.tiptech.tipqadatamodel.domain.AcIdsBum;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
+import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
 import com.tiptech.tipqadatamodel.domain.Nonconform;
 import com.tiptech.tipqadatamodel.domain.SnCustomPopup;
 import com.tiptech.tipqadatamodel.domain.SnDefectPopup;
@@ -20,6 +21,8 @@ import com.tiptech.tipqadatamodel.dto.SnProcResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SnTransSnDTO;
 import com.tiptech.tipqadatamodel.dto.TestInspectComponentsDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
+import static com.tiptech.tipqadatamodel.util.ListUtils.isListNullOrEmpty;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.OperationCustomPopupDTO;
 import com.tiptech.tipqaservices.dto.RecordToolUsageRequestDTO;
 import com.tiptech.tipqaservices.dto.SpecInstructionsDTO;
@@ -79,9 +82,6 @@ public class TestInspectSaveService {
     
     @Autowired
     CustomDataCaptureService customDataCaptureService;
-
-    @Autowired
-    private UserInfo userInfo;
     
     public TestInspectSaveResponseDTO saveTestInspect(TestInspectSaveRequestDTO requestDTO) throws Exception{
 
@@ -128,7 +128,7 @@ public class TestInspectSaveService {
             snProcDTO.setDateCode(component.getDateCode());
             snProcDTO.setLotCode(component.getLotCode());
             snProcDTO.setTraceCode(component.getTraceCode());
-            snProcDTO.setOperator(userInfo.getLoginId());
+            snProcDTO.setOperator(requestDTO.getOperator());
 
             procResponse = snProcService.executeSnProc(snProcDTO, doOutbound, false);
             if (procResponse.isIsSuccess()) {
@@ -200,7 +200,7 @@ public class TestInspectSaveService {
         boolean updateQty = (requestDTO.isIsPass() && !requestDTO.getRetestInsp())
                 || (!requestDTO.isIsPass() && requestDTO.getRetestInsp())
                 || (requestDTO.isIsPass() && requestDTO.getRetestInsp() && !testInspectDAO.isNcLinkedSnTestInsp(requestDTO.getBusinessUnit(), 
-                                                        requestDTO.getSelectedSerials().get(0), 
+                                                        !isListNullOrEmpty(requestDTO.getSelectedSerials()) ? requestDTO.getSelectedSerials().get(0) : null,
                                                         requestDTO.getPartNumber(), 
                                                         requestDTO.getWorkOrder(), 
                                                         requestDTO.getOperationCode(), 
@@ -220,6 +220,13 @@ public class TestInspectSaveService {
                 requestDTO.getLoginId(),
                 currentDBDate);
         responseDTO.setWoCloseVerificationMsg(wocvMsg);
+        if (requestDTO.isFromSFE() && StringHelper.isNullorEmpty(wocvMsg)) {
+            List<GWorkOrderOperationSteps> gWorkOrderOperationStepsList = workOrderDAO.getOrderedGWorkOrderOperationSteps(requestDTO.getWorkOrder(),
+                    null, null, null, requestDTO.getBusinessUnit(), "");
+            boolean allOpStepsCompleted = inspectionUtilService.isAllOpStepsAreCompletedForWO(gWorkOrderOperationStepsList);
+            responseDTO.setAllOpStepsCompleted(allOpStepsCompleted);
+
+        }
         return responseDTO;
     }
 

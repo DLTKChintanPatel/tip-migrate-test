@@ -1,4 +1,4 @@
-// LINT_TAG B642E524FFC88C03867355E4E494DF9AADBAFC4D2857A8A60BCCAFD84A6EB0B7
+// LINT_TAG AB9DD4E9C1CE6BE6D2911C28F8010B4C40A8BF42D74DAF8825281B0E794F445C
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -45,6 +45,9 @@ public class AmResultHist  extends DomainBase {
      private String origBusinessUnit;
      private Long amResultPk;
      private long instAttachmentGrp;
+     private String processCode;
+     private String partGroup;
+     private String commCode;
 
     public AmResultHist() {
     }
@@ -271,9 +274,29 @@ public class AmResultHist  extends DomainBase {
         this.instAttachmentGrp = instAttachmentGrp;
     }
 
+    public String getProcessCode() {
+        return processCode;
+    }
 
+    public void setProcessCode(String processCode) {
+        this.processCode = processCode;
+    }
 
+    public String getPartGroup() {
+        return partGroup;
+    }
 
+    public void setPartGroup(String partGroup) {
+        this.partGroup = partGroup;
+    }
+
+    public String getCommCode() {
+        return commCode;
+    }
+
+    public void setCommCode(String commCode) {
+        this.commCode = commCode;
+    }
 }
 
 

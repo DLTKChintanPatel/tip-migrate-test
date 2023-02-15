@@ -55,6 +55,7 @@ public class MainWindowController {
     Label indexTableSpaceLabel;
     Label viewSelectionMethodLabel;
     Label costpointViewsVersionLabel;
+    Label costpointCloudLabel;
     ComboBox databaseTypeComboBox;
     ComboBox interfaceTypeComboBox;
     ComboBox mrpVersionComboBox;
@@ -276,7 +277,18 @@ public class MainWindowController {
         costpointViewsVersionLabel.setMinWidth(290);
         costpointViewsVersionLabel.setPrefSize(165 * scaleValue, 35 * scaleValue);
         costpointViewsVersionLabel.setVisible(false);
-        costpointViewsVersionLabel.setText("Costpoint Views Compatibility Version:   1.1");
+        costpointViewsVersionLabel.setText("Costpoint Views Compatibility Version:   1.2");
+
+        costpointCloudLabel = new Label();
+        costpointCloudLabel.setAlignment(Pos.CENTER_RIGHT);
+        costpointCloudLabel.setStyle("-fx-font-size: 13px;-fx-font-weight: bold;");
+        costpointCloudLabel.setLayoutX(400 * scaleValue);
+        costpointCloudLabel.setLayoutY(430 * scaleValue);
+        costpointCloudLabel.setMinWidth(290);
+        costpointCloudLabel.setPrefSize(165 * scaleValue, 35 * scaleValue);
+        costpointCloudLabel.setVisible(false);
+        costpointCloudLabel.setText("Please create ticket with GCCM/GCCS.");
+
         exportSqlButton = new Button();
         exportSqlButton.setAlignment(Pos.CENTER);
         exportSqlButton.setText("Export SQL");
@@ -345,7 +357,8 @@ public class MainWindowController {
                 barPercent,
                 viewSelectionMethodGroupBox,
                 viewSelectionMethodLabel,
-                costpointViewsVersionLabel
+                costpointViewsVersionLabel,
+                costpointCloudLabel
         );
     }
 
@@ -390,12 +403,14 @@ public class MainWindowController {
             indexOwnerTextField.setDisable(true);
             indexTableSpaceTextField.setDisable(true);
             viewSelectionMethodGroupBox.setDisable(true);
+            costpointCloudLabel.setVisible(true);
         } else {
             viewOwnerTextField.setDisable(false);
             tableOwnerTextField.setDisable(false);
             indexOwnerTextField.setDisable(false);
             indexTableSpaceTextField.setDisable(false);
             viewSelectionMethodGroupBox.setDisable(false);
+            costpointCloudLabel.setVisible(false);
         }
 
         validateInputFields();

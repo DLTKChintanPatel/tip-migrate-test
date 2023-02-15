@@ -13,6 +13,8 @@ DECLARE
   res NUMBER;
   BusinessUnit varchar2(3 char);
   zNextId NUMBER;
+  table_not_exists EXCEPTION;
+  PRAGMA EXCEPTION_INIT(table_not_exists, -942);
    
   CURSOR business_unit_cursor is 
     SELECT DISTINCT BUSINESS_UNIT FROM G_BUSINESS_UNIT;
@@ -37,18 +39,19 @@ BEGIN
 		 
 		DECLARE max_id number := 0;
 		    BEGIN
-            SELECT MAX(LOG_ID_FOR_EACH_RUN) INTO max_id FROM G_AGENT_LOG;
+            SELECT NVL(MAX(LOG_ID_FOR_EACH_RUN),0) INTO max_id FROM G_AGENT_LOG;
             SELECT NEXT_ID + 1 INTO zNextId FROM Z_NEXT_ID zni 
                 WHERE zni.TABLE_NAME = 'G_AGENT_LOG' AND zni.BUSINESS_UNIT = BusinessUnit AND zni.FIELD_NAME = 'LOG_ID_FOR_EACH_RUN';
             UPDATE Z_NEXT_ID SET NEXT_ID = max_id WHERE TABLE_NAME = 'G_AGENT_LOG' AND BUSINESS_UNIT = BusinessUnit AND FIELD_NAME = 'LOG_ID_FOR_EACH_RUN';
             EXCEPTION
                 WHEN NO_DATA_FOUND THEN
                 BEGIN 
-                SELECT MAX(LOG_ID_FOR_EACH_RUN) INTO max_id FROM G_AGENT_LOG;
+                SELECT NVL(MAX(LOG_ID_FOR_EACH_RUN),0) INTO max_id FROM G_AGENT_LOG;
                 INSERT INTO Z_NEXT_ID (BUSINESS_UNIT , FIELD_NAME , TABLE_NAME , NEXT_ID )
                     VALUES(BusinessUnit, 'LOG_ID_FOR_EACH_RUN', 'G_AGENT_LOG', max_id);
                     zNextId := 1; 
-                END;	  
+                END;
+               WHEN table_not_exists THEN NULL;
             END;
 	   END LOOP; 
 	   CLOSE business_unit_cursor; 

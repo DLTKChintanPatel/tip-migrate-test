@@ -1,4 +1,4 @@
-// LINT_TAG 45A37F3BDBCA143A31275A89C5C6130D782201BA4D551CA8C384217F71544756
+// LINT_TAG 275415706DB8436FD9AB8E011E85D1FFF1C21EE79D24BA1A7B95E13AD5EB6952
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -31,6 +31,7 @@ import javax.annotation.PreDestroy;
 import javax.servlet.ServletContext;
 import java.io.IOException;
 import java.sql.SQLException;
+import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.HashMap;
@@ -259,7 +260,9 @@ public class InterfaceDeltekViewsToTipQaDAO extends InterfaceERPToTipQaDAO {
                 " RI_PLANNING_REQUIRED,\n" +
                 " PART_REVISION_CTRLD,\n" +
                 " HOST_ORGANIZATION ,\n" +
-                " TRACE_BY_SHELF_LIFE from ");
+                " TRACE_BY_SHELF_LIFE,\n" +
+                " DFLT_LOCATION_ACCEPT,\n" +
+                " TIPQA_VIEW_VERSION from ");
         sql.append(viewName);
         sql.append(" WHERE 1=1 ");
         if (!agentOptions.companyID.isEmpty()) {
@@ -349,7 +352,8 @@ public class InterfaceDeltekViewsToTipQaDAO extends InterfaceERPToTipQaDAO {
                columns += "R_STATUS,";
                columns += "SUPERVISOR,";
                columns += "DEPT_NUM,";
-               columns += "ORG_ID";         //19
+               columns += "ORG_ID,";         //19
+                columns += "TIPQA_VIEW_VERSION";
         return columns;
     }
 
@@ -708,6 +712,28 @@ public class InterfaceDeltekViewsToTipQaDAO extends InterfaceERPToTipQaDAO {
             woRoutingSql.append(" AND R.WHSE_ID IN :warehouseFilter ");
             woRoutingSql.append(" AND R.WHSE_ID = ROP.WHSE_ID ");
         }
+        if (agentOptions.organizations != null && !agentOptions.organizations.isEmpty() && agentOptions.NLCharsForOrgFilter != null && agentOptions.NLCharsForOrgFilter > 0) {
+            InterfaceProfileToBuDTO interfaceProfile = HostConnectionUtils.getHostInterfaceProfile(agentInfo);
+            String databaseType = (interfaceProfile == null) ? null : interfaceProfile.getInterfaceDbType();
+            if("MSSQL".equals(databaseType)) {
+                woRoutingSql.append(" AND SUBSTRING(R.ORG_ID, 1, "+ agentOptions.NLCharsForOrgFilter +") IN :orgIdFilter ");
+                woRoutingSql.append(" AND R.ORG_ID = ROP.ORG_ID ");
+            } else {
+                woRoutingSql.append(" AND SUBSTR(R.ORG_ID, 1, "+ agentOptions.NLCharsForOrgFilter +") IN :orgIdFilter ");
+                woRoutingSql.append(" AND R.ORG_ID = ROP.ORG_ID ");
+            }
+        } else if (agentOptions.organizations != null && !agentOptions.organizations.isEmpty()) {
+            boolean atleastOneActiveOrgExists = false;
+            for(OrganizationFilterItem list : agentOptions.organizations) {
+                if ("A".equals(list.RSTATUS)) {
+                    atleastOneActiveOrgExists = true;
+                }
+            }
+            if(atleastOneActiveOrgExists) {
+                woRoutingSql.append(" AND R.ORG_ID IN :orgIdFilter ");
+                woRoutingSql.append(" AND R.ORG_ID = ROP.ORG_ID ");
+            }
+        }
 
         woRoutingSql.append(") T ");
         woRoutingSql.append("ORDER BY T.HOST_ORGANIZATION, T.ROUTE_CODE, T.WORK_ORDER ");
@@ -722,6 +748,7 @@ public class InterfaceDeltekViewsToTipQaDAO extends InterfaceERPToTipQaDAO {
                 query.setParameterList("orgIds", orgIds);
             }
             setWareHouseFilterParameter(agentOptions, query);
+            setOrganizationIdFilterParameter(agentOptions, query);
             hostRoutings = getQueryResultFromERP(query, lastRan, agentInfo);
         } finally {
             if(session != null) {
@@ -756,6 +783,8 @@ public class InterfaceDeltekViewsToTipQaDAO extends InterfaceERPToTipQaDAO {
         woBomUpperSql.append(viewName);
         woBomUpperSql.append(" WHERE HOST_ORGANIZATION IN (:orgIds) ");
         woBomUpperSql = appendLastRun(woBomUpperSql);
+        addWareHouseFilter(agentOptions, woBomUpperSql);
+        addOrganizationIdFilter(agentOptions, woBomUpperSql, agentInfo);
         woBomUpperSql.append(" ) B ORDER BY B.UL_PART_NUMBER, B.UL_PART_REV, B.WORK_ORDER, B.BOM_CONFIG_ID ");
 
         Session session = null;
@@ -765,6 +794,8 @@ public class InterfaceDeltekViewsToTipQaDAO extends InterfaceERPToTipQaDAO {
             String[] orgIds = getOrganizationIDFilters(agentOptions);
             SQLQuery query = session.createSQLQuery(woBomUpperSql.toString());
             query.setParameterList("orgIds", orgIds);
+            setOrganizationIdFilterParameter(agentOptions, query);
+            setWareHouseFilterParameter(agentOptions, query);
 
             hostBomUppers = getQueryResultFromERP(query, lastRan, agentInfo);
         } finally {
@@ -1230,7 +1261,8 @@ String appendLastRunForPoLineItem(Date poLineTimeStamp, Date hrdNoteTimeStamp, D
         columns += " MFG_PART_NUMBER, ";
         columns += " SUPPLIER_PART_NUMBER, ";
         columns += " WHSE_ID, ";
-        columns += " SITE_CODE ";
+        columns += " SITE_CODE, ";
+        columns += " TIPQA_VIEW_VERSION ";
         return columns;
     }
 public List<Object[]> getPOLineItemData(String viewName, Date poLineTimeStamp, Date hrdNoteTimeStamp, Date lnNoteTimeStamp,
@@ -1282,7 +1314,8 @@ public List<Object[]> getPOLineItemData(String viewName, Date poLineTimeStamp, D
         columns += " PO_LINE, ";
         columns += " RELEASE_NUM, ";
         columns += " CLAUSE_CODE, ";
-        columns += " HOST_ORGANIZATION ";
+        columns += " HOST_ORGANIZATION, ";
+        columns += " TIPQA_VIEW_VERSION ";
 
         return columns;
     }
@@ -1293,7 +1326,8 @@ public List<Object[]> getPOLineItemData(String viewName, Date poLineTimeStamp, D
         columns += " CLAUSE_TEXT, ";
         columns += " R_STATUS, ";
         columns += " HOST_ORGANIZATION, ";
-        columns += " HOST_LAST_MODIFIED_DATE ";
+        columns += " HOST_LAST_MODIFIED_DATE, ";
+        columns += " TIPQA_VIEW_VERSION ";
 
         return columns;
     }
@@ -1382,7 +1416,8 @@ public List<Object[]> getPOLineItemData(String viewName, Date poLineTimeStamp, D
         sql.append("    CONTRACT, \n");
         sql.append("    PRIORITY_RATING, \n");
         sql.append("    HOST_ORGANIZATION, \n");
-        sql.append("    PROJECT_DESC \n");
+        sql.append("    PROJECT_DESC, \n");
+        sql.append("    TIPQA_VIEW_VERSION \n");
         sql.append("FROM ").append(viewName).append(" \n");
         sql.append("WHERE HOST_ORGANIZATION IN (:hostOrganizationFilter) \n");
 
@@ -1473,7 +1508,8 @@ public List<Object[]> getPOLineItemData(String viewName, Date poLineTimeStamp, D
                 "PTI_UOM_CONV_METHOD, " +
                 "PTI_INV_UOM_CONV_ROUNDING, " +
                 "WHSE_ID, " +
-                "ORG_ID from ");
+                "ORG_ID, " +
+                "TIPQA_VIEW_VERSION from ");
         sql.append(viewName);
         sql.append(" WHERE 1 = 1  ");
         if(poLineTypes != null && poLineTypes.length > 0 && !"".equals(poLineTypes[0])) {
@@ -1899,7 +1935,8 @@ public List<Object[]> getPOLineItemData(String viewName, Date poLineTimeStamp, D
                 "SUB_INV, " +                   // 25
                 "COM_STOCK_INV, " +             // 26
                 "COMMON_STOCK_FL, " +           // 27
-                "MRP_OP " +                     // 28
+                "MRP_OP, " +                     // 28
+                "TIPQA_VIEW_VERSION " +        // 29
                 "FROM ");
         sql.append(viewName);
         sql.append(" WHERE ");
@@ -1910,7 +1947,6 @@ public List<Object[]> getPOLineItemData(String viewName, Date poLineTimeStamp, D
         if (!agentOptions.warehouses.isEmpty()) {
             sql.append(" AND WAREHOUSE IN :warehouseFilter ");
         }
-        sql.append(" AND TRANSACTION_QUANTITY <> 0 ");
 
         try {
             session = sessionFactoryDeltek.openSession();
@@ -1927,4 +1963,43 @@ public List<Object[]> getPOLineItemData(String viewName, Date poLineTimeStamp, D
         return result;
     }
 
+    // method to check view version in views with TIME_STAMP column in view
+    public Boolean isViewVersionMatch(SessionFactory sessionFactory, DeltekToQAOptions agentOptions,
+                                      String viewName, Date lastRan, AgentInfoDTO agentInfo, String mainfestViewVersion) {
+        Boolean isViewVersionMatched = true;
+        StringBuilder sql = new StringBuilder(1024);
+        sql.append("SELECT TIPQA_VIEW_VERSION FROM ");
+        sql.append(viewName);
+        sql.append(" WHERE 1=1 ");
+        sql = appendLastRun(sql);
+        Session session = null;
+        List<String> hostRecords;
+        try {
+            session = sessionFactory.openSession();
+            SQLQuery query = session.createSQLQuery(sql.toString());
+            InterfaceProfileToBuDTO interfaceProfile = HostConnectionUtils.getHostInterfaceProfile(agentInfo);
+            String databaseType = (interfaceProfile == null) ? null : interfaceProfile.getInterfaceDbType();
+            if("MSSQL".equals(databaseType)) {
+                SimpleDateFormat dateFormatter = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss.SSS");
+                String lastRanString = dateFormatter.format(lastRan);
+                query.setParameter("lastRan", lastRanString);
+            } else {
+                query.setParameter("lastRan", lastRan);
+            }
+            hostRecords = query.list();
+            if (hostRecords.size()> 0 && hostRecords.get(0) != null ) {
+                String viewVersion =  hostRecords.get(0);
+                    if (viewVersion.equals(mainfestViewVersion)) {
+                        isViewVersionMatched =true;
+                    } else {
+                        isViewVersionMatched = false;
+                    }
+            }
+            return isViewVersionMatched;
+        } finally {
+            if(session != null) {
+                session.close();
+            }
+        }
+    }
 }

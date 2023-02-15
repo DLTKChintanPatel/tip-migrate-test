@@ -101,7 +101,7 @@ public class TCMInventoryRecordDTO extends BaseDTO {
     private long coolerLifeMinutes;
     private long coolerLifeWarningMinutes;
     private String locationCode;
-    private Long initialContainerQty;
+    private BigDecimal initialContainerQty;
     private String itemMasterUom;
     private String purchasingUom;
     private BigDecimal receiverQuantity;
@@ -645,11 +645,11 @@ public class TCMInventoryRecordDTO extends BaseDTO {
         this.coolerLifeWarningMinutes = coolerLifeWarningMinutes;
     }
     
-    public Long getInitialContainerQty() {
+    public BigDecimal getInitialContainerQty() {
         return initialContainerQty;
     }
 
-    public void setInitialContainerQty(Long initialContainerQty) {
+    public void setInitialContainerQty(BigDecimal initialContainerQty) {
         this.initialContainerQty = initialContainerQty;
     }
 

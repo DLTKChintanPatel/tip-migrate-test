@@ -27,7 +27,7 @@
             </column>
         </property>
         <property name="RStatus" type="string">
-            <column length="1" name="R_STATUS" not-null="true"/>
+            <column length="1" name="R_STATUS" not-null="true" default="'A'"/>
         </property>
         <property name="component" type="string">
             <column length="50" name="COMPONENT" not-null="true">
@@ -180,6 +180,13 @@
     <database-object>
         <create>
             CREATE INDEX "G_WORK_ORDERS_PICK_LIST004" ON "G_WORK_ORDERS_PICK_LIST" ("BUSINESS_UNIT", "COMPONENT")
+        </create>
+        <drop></drop>
+    </database-object>
+
+    <database-object>
+        <create>
+            CREATE INDEX "G_WORK_ORDERS_PICK_LIST005" ON "G_WORK_ORDERS_PICK_LIST" ("WORK_ORDER", "BUSINESS_UNIT", "COMPONENT", "LL_COMPONENT_BOM_CONFIG_ID", "R_STATUS")
         </create>
         <drop></drop>
     </database-object>

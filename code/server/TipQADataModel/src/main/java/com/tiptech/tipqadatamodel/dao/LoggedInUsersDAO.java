@@ -1,4 +1,4 @@
-// LINT_TAG 87F10C7250F038C5E13025F1D250524497D6FB1118078E033B178C065ED44395
+// LINT_TAG 6606E1E76DCA067A8EF36CB809018AA838BCC6C8E00A63869132E730859B2D9
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GLoggedInUsers;
@@ -13,12 +13,12 @@ import org.hibernate.criterion.Restrictions;
 import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.Date;
 import java.util.List;
-import org.springframework.transaction.annotation.Transactional;
 
 @Repository(value = "LoggedInUsersDAO")
 public class LoggedInUsersDAO extends BaseDAO {

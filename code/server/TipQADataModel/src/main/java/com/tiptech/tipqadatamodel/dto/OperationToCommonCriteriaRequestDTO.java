@@ -1,4 +1,4 @@
-// LINT_TAG 216966516B478BADE30384ADBC6466554C7AF16239A9BF0C7F1C455116E1904C
+// LINT_TAG FA48784EEF2309261CA1C84F1BE6039BCF8B083D1FF6E1C90829F3131E821BF0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -10,7 +10,7 @@ package com.tiptech.tipqadatamodel.dto;
  *
  * @author aef
  */
-public class OperationToCommonCriteriaRequestDTO {
+public class OperationToCommonCriteriaRequestDTO extends BaseRequestDTO{
     private long ipOperationToCritPk;
     private String operationCode;
     private String criteriaCode;

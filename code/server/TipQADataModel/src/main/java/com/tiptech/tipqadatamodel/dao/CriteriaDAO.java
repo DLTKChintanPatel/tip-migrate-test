@@ -1,4 +1,4 @@
-// LINT_TAG 532A1D0A29E4C1D4433E996264DB591024AA71AF1623FC849DBF3F509620B880
+// LINT_TAG 3726BFD97F1978032166364C2DC621FB03FDB9FC96395C60E42743EBD78E21A1
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqadatamodel.dao;
 
@@ -2297,17 +2297,18 @@ public class CriteriaDAO extends BaseDAO{
             cr2.add(Restrictions.eq("ipProcessToCritPk", newOpCrit.getIpProcessToCritPk()));
             ipProcessCritExt = (IpProcessToCritExt) cr2.uniqueResult();
 
+            Date currentDate = isNull(request.getTransactionDate()) ? dateUtils.getCurrentUTCDate() : request.getTransactionDate();
             if(ipProcessCritExt != null){
                 ipProcessCritExt.setRStatus("I");
                 ipProcessCritExt.setRevisedBy(request.getLoginId());
-                ipProcessCritExt.setDateRevised(dateUtils.getCurrentUTCDate());
+                ipProcessCritExt.setDateRevised(currentDate);
                 session.update(ipProcessCritExt);
             }else{
                 ipProcessCritExt = new IpProcessToCritExt();
                 ipProcessCritExt.setIpProcessToCritPk(newOpCrit.getIpProcessToCritPk());
                 ipProcessCritExt.setRStatus("I");
                 ipProcessCritExt.setRevisedBy(request.getLoginId());
-                ipProcessCritExt.setDateRevised(dateUtils.getCurrentUTCDate());
+                ipProcessCritExt.setDateRevised(currentDate);
                 session.saveOrUpdate(ipProcessCritExt);
             }
 

@@ -1,4 +1,4 @@
-// LINT_TAG 28DAA7B51A1B314D551B2B2FCF2398701B5697AA8D9990A359189A4BEA9F548E
+// LINT_TAG FFC9AD9688632DEE5EEC3BB1431EBAEC7D68BBAC6FA74237216AC87DB5D56363
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -51,7 +51,7 @@ import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
  */
 @Repository(value = "TmPersonnelDAO")
 @Transactional
-public class TmPersonnelDAO {
+public class TmPersonnelDAO extends BaseDAO {
     final static Logger logger = LogManager.getLogger(TmPersonnelDAO.class);
     
     @Autowired
@@ -706,4 +706,10 @@ public class TmPersonnelDAO {
         return responseList;
     }
 
+    public TmPersonnel getTmPersonnelByPersonnelId(String personnelId) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(BaseDAO.ConditionType.EQ, "personnelId", personnelId));
+        TmPersonnel tmPersonnel = querySingle(TmPersonnel.class, conditions);
+        return tmPersonnel;
+    }
 }

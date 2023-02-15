@@ -1,4 +1,4 @@
-// LINT_TAG 5EBFBDE7423E983AE44A483E4D3991F2FD15DDFF13DA5360B9C4596C35E268EA
+// LINT_TAG 85B3DB99119A3C53496166ABC970274B37C2B642BA05FBFB879FC0CA59A47DDB
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -61,6 +61,10 @@ public class GWorkOrderOperationSteps extends DomainBase {
     private Long GOperationHistPk;
     private String isStepReversedFromComplete;
 
+    private Long mfgPercentageCmplt;
+
+    private BigDecimal totalRunHours;
+
     public Long getGOperationHistPk() {
         return GOperationHistPk;
     }
@@ -70,6 +74,7 @@ public class GWorkOrderOperationSteps extends DomainBase {
     }
 
     public GWorkOrderOperationSteps() {
+        super();
     }
 
 
@@ -150,6 +155,7 @@ public class GWorkOrderOperationSteps extends DomainBase {
         this.changeEventNum = queryResponse[43] == null ? 0L : ((BigDecimal) queryResponse[43]).longValue();
         this.GOperationHistPk = queryResponse[44] == null ? null : ((BigDecimal) queryResponse[44]).longValue();
         this.isStepReversedFromComplete = (String) queryResponse[45];
+        this.mfgPercentageCmplt = queryResponse[46] == null ? Long.valueOf(0L) : ((BigDecimal) queryResponse[46]).longValue() ;
     }
 
     public GWorkOrderOperationSteps(long GWorkOrderOperStepsPk, String workOrder, long stepSn, long groupId,
@@ -611,5 +617,76 @@ public class GWorkOrderOperationSteps extends DomainBase {
     public String getIsStepReversedFromComplete() { return isStepReversedFromComplete;}
 
     public void setIsStepReversedFromComplete(String isStepReversedFromComplete) { this.isStepReversedFromComplete = isStepReversedFromComplete;}
+
+    public BigDecimal getTotalRunHours() {
+        return totalRunHours;
+    }
+
+    public void setTotalRunHours(BigDecimal totalRunHours) {
+        this.totalRunHours = totalRunHours;
+    }
+
+    public Long getMfgPercentageCmplt() {
+        return mfgPercentageCmplt;
+    }
+
+    public void setMfgPercentageCmplt(Long mfgPercentageCmplt) {
+        this.mfgPercentageCmplt = mfgPercentageCmplt;
+    }
+
+    @Override
+    public String toString() {
+        return "GWorkOrderOperationSteps{" +
+                "GWorkOrderOperStepsPk=" + GWorkOrderOperStepsPk +
+                ", workOrder='" + workOrder + '\'' +
+                ", stepSn=" + stepSn +
+                ", groupId=" + groupId +
+                ", routeRev=" + routeRev +
+                ", operationCode='" + operationCode + '\'' +
+                ", stepOrder=" + stepOrder +
+                ", altOperation='" + altOperation + '\'' +
+                ", operationHours=" + operationHours +
+                ", businessUnit='" + businessUnit + '\'' +
+                ", workCenter='" + workCenter + '\'' +
+                ", operationStatus='" + operationStatus + '\'' +
+                ", deptCode='" + deptCode + '\'' +
+                ", reworkType='" + reworkType + '\'' +
+                ", processCode='" + processCode + '\'' +
+                ", toolNum='" + toolNum + '\'' +
+                ", priorityOverrideType='" + priorityOverrideType + '\'' +
+                ", skillLevel='" + skillLevel + '\'' +
+                ", launchExternalType='" + launchExternalType + '\'' +
+                ", stepOrderDesc='" + stepOrderDesc + '\'' +
+                ", RStatus='" + RStatus + '\'' +
+                ", whoModifiedStep='" + whoModifiedStep + '\'' +
+                ", dateModifiedStep=" + dateModifiedStep +
+                ", hostMrpType='" + hostMrpType + '\'' +
+                ", hostOrganization='" + hostOrganization + '\'' +
+                ", hostLastImportDate=" + hostLastImportDate +
+                ", hostItemid=" + hostItemid +
+                ", stepOrderSub=" + stepOrderSub +
+                ", fromHost='" + fromHost + '\'' +
+                ", reworkStep='" + reworkStep + '\'' +
+                ", stepOrderMtsn=" + stepOrderMtsn +
+                ", stepOrderAttachmentGrp=" + stepOrderAttachmentGrp +
+                ", opControlInspection='" + opControlInspection + '\'' +
+                ", opControlManufacturing='" + opControlManufacturing + '\'' +
+                ", opControlOsp='" + opControlOsp + '\'' +
+                ", qtyAccepted=" + qtyAccepted +
+                ", qtyScrap=" + qtyScrap +
+                ", qtyNcr=" + qtyNcr +
+                ", qtyMfg=" + qtyMfg +
+                ", opcodeRevision=" + opcodeRevision +
+                ", planNumber=" + planNumber +
+                ", planRevision=" + planRevision +
+                ", planApprovalStatus='" + planApprovalStatus + '\'' +
+                ", changeEventNum=" + changeEventNum +
+                ", alternateGrp=" + alternateGrp +
+                ", operator='" + operator + '\'' +
+                ", GOperationHistPk=" + GOperationHistPk +
+                ", isStepReversedFromComplete='" + isStepReversedFromComplete + '\'' +
+                ", totalRunHours=" + totalRunHours +
+                '}';
+    }
 }
 

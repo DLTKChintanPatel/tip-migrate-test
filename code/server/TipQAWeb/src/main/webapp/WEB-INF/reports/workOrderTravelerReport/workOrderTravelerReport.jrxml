@@ -46,11 +46,50 @@
 	<field name="stepOrderSub" class="java.lang.Long"/>
 	<field name="specInstructionList" class="java.util.ArrayList"/>
 	<field name="shopDataBatchList" class="java.util.ArrayList"/>
+	<field name="operationNotesList" class="java.util.ArrayList"/>
 	<field name="sfeClockData" class="java.util.ArrayList"/>
+	<group name="Group1" isReprintHeaderOnEachPage="true">
+		<groupExpression><![CDATA[$F{stepOrder}*17+$F{stepOrderSub}*13+$F{operationCode}]]></groupExpression>
+		<groupHeader>
+			<band height="19">
+				<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				<textField isBlankWhenNull="true">
+					<reportElement x="3" y="0" width="95" height="19" uuid="595c1c72-06af-404e-8ea6-c60f3b3bf6d6"/>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font size="11" isBold="false"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$F{stepOrder} + " . " + $F{stepOrderSub}]]></textFieldExpression>
+				</textField>
+				<textField isBlankWhenNull="true">
+					<reportElement x="577" y="0" width="99" height="19" uuid="e64d0397-46eb-4f26-9734-4824cf721dc8">
+						<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					</reportElement>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font size="10" isBold="false"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$F{operationStatus}]]></textFieldExpression>
+				</textField>
+				<textField isBlankWhenNull="true">
+					<reportElement x="98" y="0" width="278" height="19" uuid="8690b3fd-325a-4637-b97c-a8d7bc080aa5"/>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font size="10" isBold="false"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$F{stepOrderDesc}]]></textFieldExpression>
+				</textField>
+				<textField isBlankWhenNull="true">
+					<reportElement x="378" y="0" width="199" height="19" uuid="f31e98d9-ac8a-414f-95e5-1ae536d67a9a"/>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font size="10" isBold="false"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$F{operationCode}+ " - " + $F{operationDesc}]]></textFieldExpression>
+				</textField>
+			</band>
+		</groupHeader>
+	</group>
 	<title>
 		<band height="211" splitType="Stretch">
 			<staticText>
-				<reportElement x="390" y="53" width="123" height="15" uuid="5e365122-64d4-441d-ad26-3c56c4569712">
+				<reportElement x="410" y="53" width="103" height="15" uuid="5e365122-64d4-441d-ad26-3c56c4569712">
 					<property name="com.jaspersoft.studio.unit.y" value="px"/>
 				</reportElement>
 				<textElement textAlignment="Right">
@@ -59,7 +98,7 @@
 				<text><![CDATA[Quantity Ordered:]]></text>
 			</staticText>
 			<staticText>
-				<reportElement x="676" y="20" width="47" height="13" uuid="09acb3b7-5a2e-472e-b70e-fd62a67a7df9"/>
+				<reportElement x="672" y="20" width="48" height="13" uuid="09acb3b7-5a2e-472e-b70e-fd62a67a7df9"/>
 				<textElement textAlignment="Right">
 					<font size="11" isBold="true"/>
 				</textElement>
@@ -75,7 +114,7 @@
 				<text><![CDATA[WO Type:]]></text>
 			</staticText>
 			<staticText>
-				<reportElement x="439" y="19" width="78" height="16" uuid="4a84fecc-3dff-429f-b493-20b79f9dfc8e"/>
+				<reportElement x="433" y="19" width="84" height="16" uuid="4a84fecc-3dff-429f-b493-20b79f9dfc8e"/>
 				<textElement textAlignment="Right">
 					<font size="11" isBold="true"/>
 				</textElement>
@@ -121,14 +160,16 @@
 				<text><![CDATA[Part Criticality:]]></text>
 			</staticText>
 			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
-				<reportElement x="103" y="18" width="330" height="14" uuid="06903023-0c02-4666-bebb-eda1e808237b"/>
+				<reportElement x="103" y="18" width="316" height="14" uuid="06903023-0c02-4666-bebb-eda1e808237b"/>
 				<textElement>
 					<font size="11" isBold="true"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$P{workOrder}]]></textFieldExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
-				<reportElement x="103" y="53" width="120" height="20" uuid="aa3e1fa9-a010-45d7-ba94-7b87bd558e64"/>
+				<reportElement x="103" y="53" width="296" height="14" uuid="aa3e1fa9-a010-45d7-ba94-7b87bd558e64">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
 				<textElement>
 					<font size="11" isBold="true"/>
 				</textElement>
@@ -144,7 +185,7 @@
 				<textFieldExpression><![CDATA[$P{partCriticalityCode}]]></textFieldExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
-				<reportElement x="521" y="19" width="151" height="13" uuid="2de99bc0-8fd4-4271-a09c-cf257b421d58"/>
+				<reportElement x="521" y="19" width="140" height="13" uuid="2de99bc0-8fd4-4271-a09c-cf257b421d58"/>
 				<textElement>
 					<font size="11" isBold="false"/>
 				</textElement>
@@ -224,7 +265,7 @@
 				</jr:barbecue>
 			</componentElement>
 			<componentElement>
-				<reportElement positionType="Float" x="103" y="67" width="138" height="18" isRemoveLineWhenBlank="true" uuid="770799be-d95e-4d30-a93a-c7ea905324a9"/>
+				<reportElement positionType="Float" x="103" y="70" width="138" height="20" isRemoveLineWhenBlank="true" uuid="770799be-d95e-4d30-a93a-c7ea905324a9"/>
 				<jr:barbecue xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd" type="Code128" drawText="false" checksumRequired="false" rotation="UpsideDown">
 					<jr:codeExpression><![CDATA[$P{partNumber}]]></jr:codeExpression>
 				</jr:barbecue>
@@ -385,50 +426,21 @@
 		</band>
 	</columnHeader>
 	<detail>
-		<band height="162">
+		<band height="179" splitType="Immediate">
 			<property name="com.jaspersoft.studio.unit.height" value="px"/>
-			<textField isBlankWhenNull="true">
-				<reportElement x="5" y="0" width="95" height="19" uuid="e89cbc59-7fba-4e9b-beb2-8e5653d56a74"/>
-				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font size="11" isBold="false"/>
-				</textElement>
-				<textFieldExpression><![CDATA[$F{stepOrder} + " . " + $F{stepOrderSub}]]></textFieldExpression>
-			</textField>
-			<textField isBlankWhenNull="true">
-				<reportElement x="579" y="0" width="99" height="19" uuid="70bb4d32-e42d-4660-b61f-7f30a3927036">
-					<property name="com.jaspersoft.studio.unit.width" value="px"/>
-				</reportElement>
-				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font size="10" isBold="false"/>
-				</textElement>
-				<textFieldExpression><![CDATA[$F{operationStatus}]]></textFieldExpression>
-			</textField>
-			<textField isBlankWhenNull="true">
-				<reportElement x="100" y="0" width="278" height="19" uuid="9c274fb1-d942-4dbb-a0b3-bb7cd6b86934"/>
-				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font size="10" isBold="false"/>
-				</textElement>
-				<textFieldExpression><![CDATA[$F{stepOrderDesc}]]></textFieldExpression>
-			</textField>
-			<textField isBlankWhenNull="true">
-				<reportElement x="380" y="0" width="199" height="19" uuid="cf999519-9899-4ba6-a4bc-257cf9a6ef97"/>
-				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font size="10" isBold="false"/>
-				</textElement>
-				<textFieldExpression><![CDATA[$F{operationCode}+ " - " + $F{operationDesc}]]></textFieldExpression>
-			</textField>
+			<property name="com.jaspersoft.studio.layout"/>
 			<subreport>
-				<reportElement positionType="Float" x="0" y="19" width="752" height="25" isRemoveLineWhenBlank="true" uuid="2b20ec35-90d2-41fc-857f-a352b06434c9"/>
+				<reportElement positionType="Float" x="0" y="4" width="752" height="25" isRemoveLineWhenBlank="true" uuid="2b20ec35-90d2-41fc-857f-a352b06434c9"/>
 				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($F{transactionSequencesList})]]></dataSourceExpression>
 				<subreportExpression><![CDATA["workOrderTSSubreport.jasper"]]></subreportExpression>
 			</subreport>
 			<subreport>
-				<reportElement positionType="Float" x="0" y="45" width="752" height="25" isRemoveLineWhenBlank="true" uuid="278a4acf-bc02-418a-b757-b28b2aec6571"/>
+				<reportElement positionType="Float" x="0" y="30" width="752" height="25" isRemoveLineWhenBlank="true" uuid="278a4acf-bc02-418a-b757-b28b2aec6571"/>
 				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($F{procesInspectionList})]]></dataSourceExpression>
 				<subreportExpression><![CDATA["workOrderIPSubreport.jasper"]]></subreportExpression>
 			</subreport>
 			<subreport>
-				<reportElement positionType="Float" x="0" y="70" width="752" height="30" isRemoveLineWhenBlank="true" uuid="b007cef3-162b-4ee7-b0f6-69e9ac581890">
+				<reportElement positionType="Float" x="0" y="55" width="752" height="30" isRemoveLineWhenBlank="true" uuid="b007cef3-162b-4ee7-b0f6-69e9ac581890">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<printWhenExpression><![CDATA[$F{specInstructionList} != null && $F{specInstructionList}.size() > 0]]></printWhenExpression>
 				</reportElement>
@@ -436,7 +448,7 @@
 				<subreportExpression><![CDATA["workOrderTravelerSpecificInstructionSubreport.jasper"]]></subreportExpression>
 			</subreport>
 			<subreport>
-				<reportElement style="BoldFont" positionType="Float" x="0" y="100" width="752" height="30" isRemoveLineWhenBlank="true" uuid="cc6b74b3-2dce-4c12-9cce-0bdba3c0c260">
+				<reportElement style="BoldFont" positionType="Float" x="0" y="85" width="752" height="30" isRemoveLineWhenBlank="true" uuid="cc6b74b3-2dce-4c12-9cce-0bdba3c0c260">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<printWhenExpression><![CDATA[$F{shopDataBatchList} != null && $F{shopDataBatchList}.size() > 0]]></printWhenExpression>
 				</reportElement>
@@ -447,19 +459,27 @@
 				<subreportExpression><![CDATA["workOrderTravelerShopDataSubreport.jasper"]]></subreportExpression>
 			</subreport>
 			<subreport>
-				<reportElement style="BoldFont" positionType="Float" x="1" y="131" width="752" height="30" isRemoveLineWhenBlank="true" uuid="52725821-188d-44b8-9aa7-67811f4d8ae0">
+				<reportElement style="BoldFont" positionType="Float" x="0" y="116" width="752" height="30" isRemoveLineWhenBlank="true" uuid="52725821-188d-44b8-9aa7-67811f4d8ae0">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<printWhenExpression><![CDATA[$F{sfeClockData} != null && $F{sfeClockData}.size() > 0]]></printWhenExpression>
 				</reportElement>
 				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($F{sfeClockData})]]></dataSourceExpression>
 				<subreportExpression><![CDATA["workOrderClockSubReport.jasper"]]></subreportExpression>
 			</subreport>
+			<subreport>
+				<reportElement style="BoldFont" positionType="Float" x="0" y="146" width="752" height="30" isRemoveLineWhenBlank="true" uuid="f90fe55b-3091-400e-8bdc-dc37e4029ea5">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<printWhenExpression><![CDATA[$F{operationNotesList} != null && $F{operationNotesList}.size() > 0]]></printWhenExpression>
+				</reportElement>
+				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($F{operationNotesList})]]></dataSourceExpression>
+				<subreportExpression><![CDATA["workOrderOperationNotesSubReport.jasper"]]></subreportExpression>
+			</subreport>
 		</band>
 	</detail>
 	<pageFooter>
 		<band height="58">
 			<textField>
-				<reportElement x="641" y="33" width="57" height="17" uuid="2f366461-4ef3-470c-a0c7-681585624ed3">
+				<reportElement x="641" y="31" width="57" height="17" uuid="2f366461-4ef3-470c-a0c7-681585624ed3">
 					<property name="com.jaspersoft.studio.unit.y" value="px"/>
 				</reportElement>
 				<textElement textAlignment="Right">

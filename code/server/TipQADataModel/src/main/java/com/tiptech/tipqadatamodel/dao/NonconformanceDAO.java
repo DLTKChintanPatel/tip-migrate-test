@@ -1,4 +1,4 @@
-// LINT_TAG 3964D6045BFFDA711E545A2624B8488EA275A8E91C2D184C74A9EB53B0E57816
+// LINT_TAG 6AF06A3EC8E6381A8C148100AF7C0E8A3F35FDDE1A58CE55E81C7B083969817F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -103,15 +103,7 @@ import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
-import org.hibernate.criterion.Criterion;
-import org.hibernate.criterion.DetachedCriteria;
-import org.hibernate.criterion.Disjunction;
-import org.hibernate.criterion.LogicalExpression;
-import org.hibernate.criterion.Order;
-import org.hibernate.criterion.Projection;
-import org.hibernate.criterion.Projections;
-import org.hibernate.criterion.Restrictions;
-import org.hibernate.criterion.Subqueries;
+import org.hibernate.criterion.*;
 import org.hibernate.query.NativeQuery;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -126,12 +118,8 @@ import java.lang.reflect.InvocationTargetException;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.sql.SQLException;
-import java.util.ArrayList;
-import java.util.Calendar;
-import java.util.Date;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
+import java.util.logging.Level;
 import java.util.stream.Collectors;
 
 import static java.util.Objects.isNull;
@@ -614,9 +602,12 @@ public class NonconformanceDAO extends BaseDAO {
                 deleteNclineC(session, lineC);
             }
 
+            logger.error("nclineHist Delete: " + ncl.getNcsn() + " Stack Trace: " + Arrays.toString(Thread.currentThread().getStackTrace()));
+
             session.delete(ncl);
             //JPC 4/8/16 ID#32239 mark letter as deleted in audit trail.
             BeanUtils.copyProperties(ncl, nclineHist);
+            nclineHist.setNdate(utilDAO.getCurrentUTCDate());
             nclineHist.setIsLetterDeleted("T");
             nclineHist.setRevision(ncl.getRevision() + 1);
             session.save(nclineHist);
@@ -2302,7 +2293,8 @@ public class NonconformanceDAO extends BaseDAO {
     }
 
     
-    public List<NcApprovals> getNcApprovalGroups(List<String> businessUnitList, String ncType, List<String> dispositionList, String locateCode, Boolean isEnableApprovalByLocateCode) {
+    public List<NcApprovals> getNcApprovalGroups(List<String> businessUnitList, String ncType, List<String> dispositionList, String locateCode,
+                                                 Boolean isEnableApprovalByLocateCode, Boolean excludeConditionalGroups) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(NcApprovals.class);
         cr.add(Restrictions.in("businessUnit", businessUnitList));
@@ -2316,9 +2308,55 @@ public class NonconformanceDAO extends BaseDAO {
             cr.add(Restrictions.or(Restrictions.isNull("locateCode"), Restrictions.eq("locateCode", "")));
         }
         cr.add(Restrictions.in("disposition", dispositionList));
+        if(excludeConditionalGroups) {
+            cr.add(Restrictions.isNull("minimumExtendedCost"));
+            cr.add(Restrictions.isNull("maximumExtendedCost"));
+        }
         cr.addOrder(Order.asc("asmntOrder"));
         List<NcApprovals> ncApprovals = cr.list();
         return ncApprovals;
+    }
+
+    public Boolean checkForConditionalGroups(List<String> businessUnitList, String ncType, List<String> dispositionList, String locateCode,
+                                                 Boolean isEnableApprovalByLocateCode, BigDecimal partExtendedCost) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(NcApprovals.class);
+        cr.add(Restrictions.in("businessUnit", businessUnitList));
+        cr.add(Restrictions.eq("ncType", ncType));
+        Criterion nullCode = Restrictions.isNull("locateCode");
+        if(isEnableApprovalByLocateCode) {
+            Criterion locCode = Restrictions.eq("locateCode", locateCode);
+            LogicalExpression orExp = Restrictions.or(nullCode, locCode);
+            cr.add(orExp);
+        } else {
+            cr.add(Restrictions.or(Restrictions.isNull("locateCode"), Restrictions.eq("locateCode", "")));
+        }
+        cr.add(Restrictions.in("disposition", dispositionList));
+        //need to add the following conditions here
+        //1) min is not null and max is not null and partExtendedCost is in between or equal
+        Conjunction minAndMax = Restrictions.conjunction();
+        minAndMax.add(Restrictions.isNotNull("minimumExtendedCost"));
+        minAndMax.add(Restrictions.isNotNull("maximumExtendedCost"));
+        minAndMax.add(Restrictions.le("minimumExtendedCost", partExtendedCost));
+        minAndMax.add(Restrictions.ge("maximumExtendedCost", partExtendedCost));
+        //2) min is null and max is not null and partExtendedCost is less than or equal to max
+        Conjunction maxOnly = Restrictions.conjunction();
+        maxOnly.add(Restrictions.isNull("minimumExtendedCost"));
+        maxOnly.add(Restrictions.isNotNull("maximumExtendedCost"));
+        maxOnly.add(Restrictions.ge("maximumExtendedCost", partExtendedCost));
+        //3) min is not null and max is null and partExtendedCost is greated than min
+        Conjunction minOnly = Restrictions.conjunction();
+        minOnly.add(Restrictions.isNotNull("minimumExtendedCost"));
+        minOnly.add(Restrictions.isNull("maximumExtendedCost"));
+        minOnly.add(Restrictions.le("minimumExtendedCost", partExtendedCost));
+        //now combine all the conjunctions in an or condition
+        Disjunction costCheck = Restrictions.disjunction();
+        costCheck.add(minAndMax);
+        costCheck.add(maxOnly);
+        costCheck.add(minOnly);
+        cr.add(costCheck);
+        List<NcApprovals> ncApprovals = cr.list();
+        return !ncApprovals.isEmpty();
     }
     
     public List<NcApprovals> getNcApprovalGroups(List<String> businessUnitList, String ncType) {
@@ -5176,7 +5214,7 @@ public class NonconformanceDAO extends BaseDAO {
             record.setNcsn(((Number) queryObj[0]).longValue());
             record.setNcnumber(((String) queryObj[1]));
             record.setNcStatus(((String) queryObj[2]));
-            record.setNcQtyNc((queryObj[3] != null)?((Number)queryObj[3]).longValue() : 0L);
+            record.setNcQtyNc((queryObj[3] != null)?((BigDecimal)queryObj[3]) : BigDecimal.ZERO);
             record.setModLinkFrom(((String) queryObj[4]));
             record.setModLinkSn((queryObj[5] != null)?((Number)queryObj[5]).longValue() : 0L);
             response.add(record);

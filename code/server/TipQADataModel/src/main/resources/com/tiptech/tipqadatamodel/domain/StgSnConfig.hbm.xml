@@ -147,31 +147,31 @@
             <column name="R_STATUS" length="1" not-null="true" default="'A'" />
         </property>
         <property name="traceByHeatCode" type="string">
-            <column length="1" name="TRACE_BY_HEAT_CODE" not-null="true"/>
+            <column length="1" name="TRACE_BY_HEAT_CODE" not-null="true" default="'F'"/>
         </property>
         <property name="traceByTraceCode" type="string">
-            <column length="1" name="TRACE_BY_TRACE_CODE" not-null="true"/>
+            <column length="1" name="TRACE_BY_TRACE_CODE" not-null="true" default="'F'"/>
         </property>
         <property name="traceBySerialNumber" type="string">
-            <column length="1" name="TRACE_BY_SERIAL_NUMBER" not-null="true"/>
+            <column length="1" name="TRACE_BY_SERIAL_NUMBER" not-null="true" default="'F'"/>
         </property>
         <property name="traceByLotCode" type="string">
-            <column length="1" name="TRACE_BY_LOT_CODE" not-null="true"/>
+            <column length="1" name="TRACE_BY_LOT_CODE" not-null="true" default="'F'"/>
         </property>
         <property name="traceByDateCode" type="string">
-            <column length="1" name="TRACE_BY_DATE_CODE" not-null="true"/>
+            <column length="1" name="TRACE_BY_DATE_CODE" not-null="true" default="'F'"/>
         </property>
         <property name="traceByReceiverNumber" type="string">
-            <column length="1" name="TRACE_BY_RECEIVER_NUMBER" not-null="true"/>
+            <column length="1" name="TRACE_BY_RECEIVER_NUMBER" not-null="true" default="'F'"/>
         </property>
         <property name="traceByShelfLife" type="string">
-            <column length="1" name="TRACE_BY_SHELF_LIFE" not-null="true"/>
+            <column length="1" name="TRACE_BY_SHELF_LIFE" not-null="true" default="'F'"/>
         </property>
         <property name="traceByUid" type="string">
-            <column length="1" name="TRACE_BY_UID" not-null="true"/>
+            <column length="1" name="TRACE_BY_UID" not-null="true" default="'F'"/>
         </property>
         <property name="traceByWorkOrder" type="string">
-            <column length="1" name="TRACE_BY_WORK_ORDER" not-null="true"/>
+            <column length="1" name="TRACE_BY_WORK_ORDER" not-null="true" default="'F'"/>
         </property>
         <property name="transType" type="string">
             <column name="TRANS_TYPE" length="1" not-null="true" default="'A'" />

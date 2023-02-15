@@ -1,4 +1,4 @@
-// LINT_TAG 4BCE58FA9E75650D977F7861CF3741C0641B5838853FE783E7B340AE9068DEE1
+// LINT_TAG 57BB021DB1D1DC585E16C622F8C0056CF9B0C8B39B8E4BAFDFE91D20842B12DB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1602,7 +1602,8 @@ public class ReceivingDAO extends BaseDAO {
         sql.append("  RI_RECORD.DATE_APPROVED, \n");
         sql.append("  RI_RECORD.APPROVED_BY, \n");
         sql.append("  RI_RECORD.R_STATUS, \n");
-        sql.append("  G_PROJECT.PROJECT_DESC \n");
+        sql.append("  G_PROJECT.PROJECT_DESC, \n");
+        sql.append("  RI_RECORD.PURCHASING_UOM \n");
         // handle selection additions here
         for(SelectDTO s : selects) {
             sql.append(", \n");
@@ -1906,6 +1907,7 @@ public class ReceivingDAO extends BaseDAO {
             dto.setApprovedBy((String)item[97]);
             dto.setrStatus((String)item[98]);
             dto.setWdsProjectDesc((String)item[99]);
+            dto.setPurchasingUom((String) item[100]);
             results.add(dto);
         }
 
@@ -4277,7 +4279,7 @@ public class ReceivingDAO extends BaseDAO {
         StringBuilder sql = new StringBuilder(1024);
         sql.append(" UPDATE  ").append(tableName);
         sql.append(" SET RECEIVER_NUM = :receiverNum ");
-        sql.append(" WHERE RECEIVER_NUM IN (SELECT RECEIVER_NUM FROM RI_RECORD WHERE BUSINESS_UNIT = :businessUnit AND PO_NUMBER = :poNumber AND LINE_NUMBER = :lineNumber AND RECEIVER_NUM LIKE :receiptNum )");
+        sql.append(" WHERE RECEIVER_NUM IN (SELECT RECEIVER_NUM FROM RI_RECORD WHERE BUSINESS_UNIT = :businessUnit AND PO_NUMBER = :poNumber AND LINE_NUMBER = :lineNumber AND INSP_STATUS = 'W' AND RECEIVER_NUM LIKE :receiptNum )");
         sql.append(" AND BUSINESS_UNIT = :businessUnit ");
         try{
             session = sessionFactory.openSession();

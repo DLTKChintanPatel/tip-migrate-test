@@ -48,6 +48,8 @@ import com.tiptech.tipqadatamodel.dto.DmDocumentSecondaryDocRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DmDocumentToKeywordRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DmGetDocumentSubscriptionRelRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DmGetDocumentSubscriptionRelResponseDTO;
+import com.tiptech.tipqadatamodel.dto.DmLoadProcessedChildDocumentsRequestDTO;
+import com.tiptech.tipqadatamodel.dto.DmLoadProcessedChildDocumentsResponseDTO;
 import com.tiptech.tipqadatamodel.dto.DmNotificationsRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DmRecordGetRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DmRecordGetResponseDTO;
@@ -830,6 +832,19 @@ public class DMDocumentController {
         }
         return dmChildDocsHist;
         
+    }
+
+    @RequestMapping(value = "/dm/documentLoadProcessedChildDocuments", method = RequestMethod.PUT)
+    public DmLoadProcessedChildDocumentsResponseDTO documentLoadProcessedChildDocuments(@RequestBody DmLoadProcessedChildDocumentsRequestDTO req) throws Exception, Throwable {
+        DmLoadProcessedChildDocumentsResponseDTO response = new DmLoadProcessedChildDocumentsResponseDTO();
+        try {
+            response = dmDocumentService.documentLoadProcessedChildDocuments(req);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new DmLoadProcessedChildDocumentsResponseDTO();
+            response.setMessage(e.getMessage());
+        }
+        return response;
     }
     
      @RequestMapping(value = "/dm/documentProcessToNextStatus", method = RequestMethod.PUT)

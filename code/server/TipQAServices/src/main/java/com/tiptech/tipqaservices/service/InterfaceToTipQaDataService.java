@@ -1,4 +1,4 @@
-// LINT_TAG 73E840EADE8AAD34C7B32C6C8D25EF37E71F060EBF383C14F77D4D2A00199BCD
+// LINT_TAG 46BA0D37B369810F84A6924C213A93D0D6ECBFBC739DEA315C4C6D8454E88516
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -804,6 +804,9 @@ public class InterfaceToTipQaDataService {
     @Autowired
     private SerialDAO serialDAO;
 
+    @Autowired
+    private DashboardService dashboardService;
+
     private Map<Class, Map<String, Boolean> > timezoneConversionFieldMap = new HashMap();
 
     public Boolean woRoutingOperationStepsChanged(StgWorkOrderOperationSteps stgOp, GWorkOrderOperationSteps gOp) {
@@ -1319,9 +1322,6 @@ public class InterfaceToTipQaDataService {
             }
             if (agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.DELTEK.getValue())) {
                 shouldExplodeBom = "T".equalsIgnoreCase(itemMasterForBom.getTraceBySerialNumber());
-                if (shouldExplodeBom) {
-                    explodeBomForDeltekMap.put(itemMasterForBom.getPartNumber(), true);
-                }
             }
 
             boolean refDegNA = shouldExplodeBom && isNullorEmpty(stgBomlower.getLlRefDesignator());
@@ -1352,6 +1352,10 @@ public class InterfaceToTipQaDataService {
 
             Boolean newLowerRecord = !(snBomLower.getSnBomLowerPk() > 0L);
             String countingKey = stgBomDAO.getKeyForCountingLowerBomMap(snBomUpper, stgBomlower, snBomLower, hostItemId);
+
+            if (agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.DELTEK.getValue()) && shouldExplodeBom) {
+                    explodeBomForDeltekMap.put(countingKey, true);
+            }
 
             if (shouldExplodeBom && stgBomlower.getLlRefDesignator() != null && newLowerRecord) {
                 snBomLower = itemDAO.getsnBomLower(snBomUpper.getUlsn(), previousUlRev,
@@ -1407,6 +1411,11 @@ public class InterfaceToTipQaDataService {
                             Arrays.stream(defaultLowerProperties)).toArray(String[]::new);
                     lowerPropertiesToSkip = Stream.concat(Arrays.stream(lowerPropertiesToSkip),
                             Arrays.stream(propertiesToSkip)).toArray(String[]::new);
+                    // TWJ-8669 QARBON failure -Application was exploding records again When an update to an existing Work Order flows down the BOM. To fix this issue,removed from explodeBomForDeltekMap if record is not new.
+                    // After discussion with jmw and ajg we have decided not to explode again and created new ticket(TWJ-8721) to handle esge case when updating previously exploded BOM rows when Qty changes.
+                    if (agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.DELTEK.getValue()) && explodeBomForDeltekMap.containsKey(countingKey)) {
+                        explodeBomForDeltekMap.remove(countingKey);
+                    }
                 }
 
                 applyOverwriteSettings(logId, agentInfo, stgBomlower,snBomLower, newLowerRecord, new HashMap<>(), lowerPropertiesToSkip);
@@ -1422,7 +1431,7 @@ public class InterfaceToTipQaDataService {
                             (!isNullorEmpty(stgBomlower.getLlRefDesignator()) ||
                                     "T".equalsIgnoreCase(snBomLower.getTraceBySerialNumber()));
                 }
-                if(!newLowerRecord && !"D".equals(stgBomlower.getTransType())) {
+                if(!newLowerRecord && !"D".equals(stgBomlower.getTransType()) && !agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.DELTEK.getValue())) {
                     explodeCurrentBom = explodeCurrentBom || stgBomDAO.hasRefDegLowers(snBomUpper.getUlsn(), previousUlRev, businessUnit,
                             stgBomlower.getLlPartNumber(), stgBomlower.getLlOrder(), hostItemId, stgBomlower.getLlPartRev());
                 }
@@ -1503,8 +1512,11 @@ public class InterfaceToTipQaDataService {
                 uniqueIdentifier = "BOM Lower - Lower Id: " + snBomLower.getLlsn();
                 int numberOfLowerToAdd = snBomLowerCountMap.get(entry.getKey());
                 if (agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.DELTEK.getValue())) {
-                    if (explodeBomForDeltekMap.containsKey(snBomLower.getLlPartNumber())) {
+                    if (explodeBomForDeltekMap.containsKey(entry.getKey())
+                            && "T".equalsIgnoreCase(snBomLower.getTraceBySerialNumber())) {
                         shouldExplodeBom = true;
+                    } else {
+                        shouldExplodeBom = false;
                     }
                 }
                 if (snBomLower != null && numberOfLowerToAdd > 0 && shouldExplodeBom &&
@@ -2736,7 +2748,7 @@ public class InterfaceToTipQaDataService {
                         String[] defaultProperties = {"traceByHeatCode", "traceByTraceCode", "autoGenSerialNumber"
                                 , "itemCfeGfe", "proprietary", "traceByUid", "traceByWorkOrder", "configurationRequired",
                                 "timeControlledItem", "softwareRequired", "hazmatControlled",
-                                "itemType", "softwareType", "setLineReplaceableUnit", "mslLevel", "cotsItem",
+                               "softwareType", "setLineReplaceableUnit", "mslLevel", "cotsItem",
                                 "externallyManaged"};
 
                         propertiesToSkip = defaultProperties;
@@ -2750,6 +2762,12 @@ public class InterfaceToTipQaDataService {
                     applyOverwriteSettings(logId, agentInfo, stgItemMasterToBeUsedForCopy, itemMaster, newRecord, new HashMap<>(),
                             propertiesToSkip);
 
+                    String itemType = itemMaster.getItemType();
+                    if ( itemType == null ||
+                            (!("E".equals(itemType) || "M".equals(itemType) || "P".equals(itemType) || "R".equals(itemType)))) {
+                        itemType = "E";
+                        itemMaster.setItemType("E");
+                    }
                     itemMaster.setWhoModified(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
                     itemMaster.setDateModified(dateUtils.getCurrentUTCDate());
                     itemMaster.setDesignAuthority("F");
@@ -2906,6 +2924,7 @@ public class InterfaceToTipQaDataService {
             List<StgWorkOrder> stgWorkOrders = stgWorkOrderDAO.getWorkOrders(businessUnit);
             List<Pair<StgWorkOrder,Boolean>> stgWorkOrdersPairForSn = new ArrayList<>();
             List<String> workOrderUpdateList = new ArrayList<>();
+            List<String> qtyUpdatedWoList = new ArrayList<>();
             if(stgWorkOrders != null) {
                 agentRecordProcessCount = stgWorkOrders.size();
             }
@@ -2921,6 +2940,9 @@ public class InterfaceToTipQaDataService {
                 boolean responseStgWorkOrder = false;
                 GWorkOrders workOrder = stgWorkOrderDAO.getWorkOrder(businessUnit, stgWorkOrder.getWorkOrder());
                 Boolean newRecord = !(workOrder.getGWorkOrdersPk() > 0L);
+                if(!newRecord && !(workOrder.getOrderQty().equals(stgWorkOrder.getOrderQty()))) {
+                    qtyUpdatedWoList.add(stgWorkOrder.getWorkOrder());
+                }
                 if (!newRecord) {
                     workOrderUpdateList.add(workOrder.getWorkOrder());
                 }
@@ -3020,6 +3042,9 @@ public class InterfaceToTipQaDataService {
             }
             response = true;
 
+            if(!qtyUpdatedWoList.isEmpty()) {
+                gWorkOrderOperationStepsDAO.updateTotalRunHoursForWoOpSteps(qtyUpdatedWoList, businessUnit);
+            }
             // WO Customer
             boolean shouldProcessWoCustomer = shouldRunWoCustomer(agentInfo, oracleAgentOptions, sapOptions, deltekToQAOptions);
             if (shouldProcessWoCustomer) {
@@ -3281,7 +3306,7 @@ public class InterfaceToTipQaDataService {
     }
 
     private void populateGWorkOrderOperationStepsDefaultValues(
-            GWorkOrderOperationSteps gWoOpSteps) throws SQLException {
+        GWorkOrderOperationSteps gWoOpSteps) throws SQLException {
         gWoOpSteps.setStepSn(0L);
         gWoOpSteps.setGroupId(0L);
         gWoOpSteps.setOperationStatus("");
@@ -3298,6 +3323,7 @@ public class InterfaceToTipQaDataService {
         gWoOpSteps.setQtyNcr(BigDecimal.ZERO);
         gWoOpSteps.setQtyScrap(BigDecimal.ZERO);
         gWoOpSteps.setIsStepReversedFromComplete("F");
+        gWoOpSteps.setMfgPercentageCmplt(0L);
     }
 
     private void populateOperationStepsFromOperation(GWorkOrderOperationSteps gWoOpSteps, GOperation gOperation) {
@@ -3356,7 +3382,6 @@ public class InterfaceToTipQaDataService {
                 propertiesToSkip = Stream.concat(Arrays.stream(nullPropertyNames),
                         Arrays.stream(ignoreProperties)).toArray(String[]::new);
                 copyProperties(stgWoOpStep, gWoOpSteps, propertiesToSkip);
-
                 if (isMfgPlanWOUpdating) {
                     updateOpStepMfgWoChangeEventFields(gWorkOrder, gWoOpSteps);
                 }
@@ -3396,6 +3421,7 @@ public class InterfaceToTipQaDataService {
             if (null != gWoOpSteps.getAltOperation()) {
                 gWoOpSteps.setOperationStatus(("Y".equals(gWoOpSteps.getAltOperation())) ? "A" : "W");
             }
+            workOrderDAO.updateOperationStepTotalRunHours(gWoOpSteps, gWorkOrder);
 
             GOperation gOperation = stgOperationDAO.getGOperation(gWoOpSteps.getOperationCode(), businessUnits, businessUnit, false);
             if (gOperation == null) {
@@ -3633,7 +3659,8 @@ public class InterfaceToTipQaDataService {
         } catch (Exception e) {
             logExceptionForAgent(e, "InterfaceToTipQaDataService.processAgentPickList", uniqueIdentifier, interfaceAgentLogDTO);
         }
-
+        agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
+                "Completed Work Order Picklist", logs);
         if (agentRecordProcessCount > 0L) {
             agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                     agentRecordProcessCount + " Records have been processed by the Work Order Picklist Agent", logs);
@@ -3856,10 +3883,13 @@ public class InterfaceToTipQaDataService {
                 if (gWorkOrderOperationSteps.getQtyMfg() == null) {
                     gWorkOrderOperationSteps.setQtyMfg(BigDecimal.ZERO);
                 }
+                // GRouteOperationSteps does not have MfgPercentageCmplt field
+                gWorkOrderOperationSteps.setMfgPercentageCmplt(0L);
                 gWorkOrderOperationSteps.setRouteRev(workOrder.getRouteRev());
                 gWorkOrderOperationSteps.setDateModifiedStep(now);
                 decideStepPlanNumberWhileAddingWoOpStep(gWorkOrderOperationSteps);
                 gWorkOrderOperationSteps.setWhoModifiedStep(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
+                workOrderDAO.updateOperationStepTotalRunHours(gWorkOrderOperationSteps, workOrder);
                 workOrderDAO.saveGWorkOrderOperationSteps(gWorkOrderOperationSteps, false);
             }
         } else if (!isNullorEmpty(workOrder.getWoRoutingTemplate())) {
@@ -3885,10 +3915,12 @@ public class InterfaceToTipQaDataService {
                 if (gWorkOrderOperationSteps.getQtyMfg() == null) {
                     gWorkOrderOperationSteps.setQtyMfg(BigDecimal.ZERO);
                 }
+                gWorkOrderOperationSteps.setMfgPercentageCmplt(0L);
                 gWorkOrderOperationSteps.setRouteRev(workOrder.getRouteRev());
                 gWorkOrderOperationSteps.setDateModifiedStep(now);
                 gWorkOrderOperationSteps.setWhoModifiedStep(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
                 decideStepPlanNumberWhileAddingWoOpStep(gWorkOrderOperationSteps);
+                workOrderDAO.updateOperationStepTotalRunHours(gWorkOrderOperationSteps, workOrder);
                 workOrderDAO.saveGWorkOrderOperationSteps(gWorkOrderOperationSteps, false);
             }
         }
@@ -4028,7 +4060,7 @@ public class InterfaceToTipQaDataService {
                 if (filteredList.isEmpty()) {
                     String logMessage = String.format(
                             "Could not find component config ID %s in any open configurations for Work Order %s",
-                            String.valueOf(pickList.getLlComponentBomConfigId()),
+                            String.valueOf(isDeltekInterface ? pickList.getComponent() : pickList.getLlComponentBomConfigId()),
                             String.valueOf(pickList.getWorkOrder()));
                     agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                             logMessage, logs);
@@ -4065,7 +4097,7 @@ public class InterfaceToTipQaDataService {
 
                 boolean[] traceCheckResults = new boolean[2];
                 traceCheckResults = canUpdateTraceability(agentInfo, pickList, totalQtyIssued,
-                        filteredList.get(i), upperConfigurations, qtyConfigurations, qtyPerLine, logId, logs, traceCheckResults);
+                        filteredList.get(i), upperConfigurations, qtyConfigurations, qtyPerLine, logId, logs, traceCheckResults, isDeltekInterface);
 
                 boolean canUpdateTraceExceptLot = traceCheckResults[0];
 
@@ -4234,7 +4266,7 @@ public class InterfaceToTipQaDataService {
                                           BigDecimal totalQtyIssued, Object[] lowerConfigObject,
                                           List<Object[]> upperConfig, BigDecimal qtyConfigurations,
                                           BigDecimal qtyPerLine, Long logId, List<AgentLogDTO> logs,
-                                          boolean[] traceCheckResults) {
+                                          boolean[] traceCheckResults, boolean isDeltekInterface) {
         boolean result = false;
         boolean isSerialized =
          gWorkOrdersPickList.getSerialNumber() != null && !gWorkOrdersPickList.getSerialNumber().isEmpty();
@@ -4252,13 +4284,24 @@ public class InterfaceToTipQaDataService {
         }
         if (isSerialized) {
             BigDecimal llQuantity = PropertyHelper.convertFloatToBigDecimal(lowerConfigObject[1]);
-            result = (qtyConfigurations.compareTo(BigDecimal.ONE) == 0)
-                    && equalBigDecimal(llQuantity, qtyPerLine)
-                    && (!hasReferenceDesignator || (BigDecimal.ONE.compareTo(gWorkOrdersPickList.getQtyRequired()) == 0));
+            //TWJ-8750 - Ignoring referenceDesignator for deltek interface
+            if (!isDeltekInterface) {
+                result = (qtyConfigurations.compareTo(BigDecimal.ONE) == 0)
+                        && equalBigDecimal(llQuantity, qtyPerLine)
+                        && (!hasReferenceDesignator || (BigDecimal.ONE.compareTo(gWorkOrdersPickList.getQtyRequired()) == 0));
+            } else {
+                result = (qtyConfigurations.compareTo(BigDecimal.ONE) == 0)
+                        && equalBigDecimal(llQuantity, qtyPerLine);
+            }
             traceCheckResults[0] = result;
             traceCheckResults[1] = result;
         } else {
+            //TWJ-8750 - Ignoring referenceDesignator for deltek interface
+            if (!isDeltekInterface) {
                 traceCheckResults[0] = ((qtyConfigurations.compareTo(BigDecimal.ONE) == 0) || isSingleLot) && !hasReferenceDesignator; //can update all traceability except lot
+            } else {
+                traceCheckResults[0] = ((qtyConfigurations.compareTo(BigDecimal.ONE) == 0) || isSingleLot); //can update all traceability except lot
+            }
                 traceCheckResults[1] = ((qtyConfigurations.compareTo(BigDecimal.ONE) == 0) || isSingleLot); //can update lot
         }
 
@@ -4617,9 +4660,12 @@ public class InterfaceToTipQaDataService {
                         workOrderDAO.saveGWorkOrderOperationSteps(woOpStep, false);
 
                         // Send Email for Inspection Operation Step
-                        GWorkOrderOperationSteps nextOpStep = shopFloorService.getNextOperationStep(woOpStep.getWorkOrder(), woOpStep.getBusinessUnit(),
+                        GWorkOrderOperationSteps nextOpStep = shopFloorService.checkAndGetOpStepForCallBoardIncrement(woOpStep.getWorkOrder(), woOpStep.getBusinessUnit(),
                                 woOpStep.getRouteRev(), woOpStep.getOperationCode(), woOpStep.getStepOrder(),
                                 woOpStep.getStepOrderSub(), true);
+
+                        dashboardService.decreaseCallBoardCount(woOpStep.getWorkOrder(), woOpStep.getBusinessUnit(),
+                                woOpStep.getStepOrder(), woOpStep.getStepOrderSub());
 
                         if (!isNull(nextOpStep)) {
                             shopFloorService.writeEmailRecordsForSfeOpSteps(nextOpStep, true, null);
@@ -7642,18 +7688,24 @@ public class InterfaceToTipQaDataService {
             if(stgWorkCenterList != null) {
                 agentRecordProcessCount = stgWorkCenterList.size();
             }
+            List<String> childOrParentBuList = businessUnitService.getChildrenOrParentBusinessUnits(businessUnit);
             for (StgWorkCenter stgWorkCenter : stgWorkCenterList) {
                 if(AgentUtil.shouldForceStopAgent(agentInfo)) {
                     break;
                 }
+
                 uniqueIdentifier = "Work Center record - Work Center: " + stgWorkCenter.getWorkCenter();
                 String errorMessage = null;
                 agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, uniqueIdentifier, logs);
 
-                GWorkCenter gWorkCenter = stgWorkCenterDAO.getGWorkCenter(stgWorkCenter.getWorkCenter(), businessUnit);
-                Boolean newRecord = !(gWorkCenter.getGWorkCenterPk() > 0L);
+                GWorkCenter gWorkCenter = stgWorkCenterDAO.getGWorkCenter(stgWorkCenter.getWorkCenter(), businessUnit, childOrParentBuList);
+                if(!gWorkCenter.getBusinessUnit().equals((stgWorkCenter.getBusinessUnit()))) {
+                    errorMessage = "A Duplicate Work Center already exists in child/parent business unit.";
+                    agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, errorMessage, logs);
+                    updateStgWorkCenter(false, stgWorkCenter, errorMessage, uniqueIdentifier, interfaceAgentLogDTO, logId, agentInfo, logs);
+                } else if ("A".equals(gWorkCenter.getRStatus())) {
+                    Boolean newRecord = !(gWorkCenter.getGWorkCenterPk() > 0L);
 
-                if ("A".equals(gWorkCenter.getRStatus())) {
                     if ("D".equals(stgWorkCenter.getTransType()) && !newRecord) {
                         gWorkCenter.setRStatus("I");
                     }
@@ -7673,10 +7725,7 @@ public class InterfaceToTipQaDataService {
                                 errorMessage, logs, stackTrace);
                         logger.error(e);
                     }
-                    stgWorkCenter.setrStatus(saveResult ? "C" : "E");
-                    ErrorHandler.handleError(ErrorHandler.getStat(saveResult), errorMessage, stgWorkCenter);
-                    interfaceAgentNotificationService.handleAgentNotifications(stgWorkCenter, uniqueIdentifier, interfaceAgentLogDTO.getAgentNotifications());
-                    stgWorkCenterDAO.saveStgWorkCenter(stgWorkCenter, false, logId, agentInfo, logs);
+                    updateStgWorkCenter(saveResult, stgWorkCenter, errorMessage, uniqueIdentifier, interfaceAgentLogDTO, logId, agentInfo, logs);
                 }
             }
             response = true;
@@ -7687,6 +7736,14 @@ public class InterfaceToTipQaDataService {
             completeAgentLogForAgent("Work Center", agentRecordProcessCount, interfaceAgentLogDTO);
         }
         return response;
+    }
+
+    public void updateStgWorkCenter(boolean noError, StgWorkCenter stgWorkCenter, String errorMessage, String uniqueIdentifier,
+                                    InterfaceAgentLogDTO interfaceAgentLogDTO, long logId, AgentInfoDTO agentInfo, List<AgentLogDTO> logs) throws  Exception {
+        stgWorkCenter.setrStatus(noError ? "C" : "E");
+        ErrorHandler.handleError(ErrorHandler.getStat(noError), errorMessage, stgWorkCenter);
+        interfaceAgentNotificationService.handleAgentNotifications(stgWorkCenter, uniqueIdentifier, interfaceAgentLogDTO.getAgentNotifications());
+        stgWorkCenterDAO.saveStgWorkCenter(stgWorkCenter, false, logId, agentInfo, logs);
     }
 
     public Boolean isIntegratingActiveDirectory (AgentInfoDTO agentInfo) {
@@ -7740,24 +7797,17 @@ public class InterfaceToTipQaDataService {
                 String errorMessage = null;
                 if (!("A".equals(stgPersonnel.getTmAcRecord())) && !isNullorEmpty(stgPersonnel.getPersonnelId())) {
                     //Should be T or B - Update TM Personnel
-                    //TM Personnel UPDATE Begins
-                    TmPersonnel tmPersonnel = null;
-                    if(agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.SAP.getValue())) {
-                        tmPersonnel = stgPersonnelDAO.getTmPersonnelByPersonnelIdAndMrpType(agentInfo.getMrpType(), stgPersonnel.getPersonnelId());
-                    } else {
-                        tmPersonnel = stgPersonnelDAO.getTmPersonnel(loginIdLowercase,
-                                stgPersonnel.getPersonnelId());
+                    TmPersonnel tmPersonnel = tmPersonnelDAO.getTmPersonnelByPersonnelId(stgPersonnel.getPersonnelId());
+                    if (tmPersonnel == null) {
+                        tmPersonnel = new TmPersonnel();
                     }
-
-                    if(!(tmPersonnel.getTmPersonnelPk() > 0L) && (isIntegratingActiveDirectory(agentInfo) || agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.DELTEK.getValue()))) {
-                        tmPersonnel = stgPersonnelDAO.getTmPersonnelByPersonnelIdAndMrpType(agentInfo.getMrpType(), stgPersonnel.getPersonnelId());
-                    }
-
                     boolean newRecord = !(tmPersonnel.getTmPersonnelPk() > 0L);
                     if(newRecord) {
                         tmPersonnel.setLoginid(loginIdLowercase);
                         tmPersonnel.setPersonnelId(stgPersonnel.getPersonnelId());
                     }
+
+                    //TM Personnel UPDATE Begins
                     uniqueIdentifier = "Personnel Id " + tmPersonnel.getPersonnelId();
                     agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Updating TM " + uniqueIdentifier, logs);
 
@@ -7776,7 +7826,7 @@ public class InterfaceToTipQaDataService {
                         savePersonnelOrAcids = insertOrUpdateTmPersonnel(tmPersonnel, stgPersonnel, agentInfo, logId,
                                 newRecord, logs);
                         if(isGenericPersonnelAgent(agentInfo)) {
-                            saveSecurityGrpAndApprovalGrp(stgPersonnel, agentInfo, logId, logs, businessUnitObject.getSecurityGroupDefault());
+                            saveSecurityGrpAndApprovalGrp(stgPersonnel, agentInfo, logId, logs, businessUnitObject.getSecurityGroupDefault(), newRecord);
                             updatedSecAndApprGrps = true;
                         }
                         TmPersonnelAudit tmPersonnelAudit = new TmPersonnelAudit();
@@ -7910,7 +7960,7 @@ public class InterfaceToTipQaDataService {
                                         businessUnitObject.getBusinessUnit());
                             }
                             if(!updatedSecAndApprGrps && isGenericPersonnelAgent(agentInfo)) {
-                                saveSecurityGrpAndApprovalGrp(stgPersonnel, agentInfo, logId, logs, businessUnitObject.getSecurityGroupDefault());
+                                saveSecurityGrpAndApprovalGrp(stgPersonnel, agentInfo, logId, logs, businessUnitObject.getSecurityGroupDefault(), newRecord);
                             }
                             /*Inserting into AcIdsAudit*/
                             AcIdsAudit acIdsAudit = new AcIdsAudit();
@@ -8101,16 +8151,24 @@ public class InterfaceToTipQaDataService {
     }
 
 
-    private void saveSecurityGrpAndApprovalGrp( StgPersonnel stgPersonnel, AgentInfoDTO agentInfo, long logId, List<AgentLogDTO> logs, String buDefaultSecurityGroup) throws Exception {
+    private void saveSecurityGrpAndApprovalGrp( StgPersonnel stgPersonnel, AgentInfoDTO agentInfo, long logId, List<AgentLogDTO> logs, String buDefaultSecurityGroup, boolean newRecord) throws Exception {
         boolean appGrpCreated = false;
-        if(!isNullorEmpty(stgPersonnel.getApprovalGroup())) {
+        List<GAgentOverwriteSettings> overwriteSettings = interfaceService.getAgentOverwriteSettings(
+                agentInfo.getInterfaceType(), agentInfo.getAgentType(), agentInfo.getBusinessUnit(), agentInfo.getMrpType());
+
+        Long allowType = getAllowType(overwriteSettings, "SECURITY_GROUPS");
+
+        if (!isNullorEmpty(stgPersonnel.getApprovalGroup())) {
             appGrpCreated = createApprovalGrp(stgPersonnel, agentInfo, logId, logs);
         }
-        if(!isNullorEmpty(stgPersonnel.getSecurityGroups())) {
-            createSecurityGrp(stgPersonnel, agentInfo, logId, logs, appGrpCreated);
-        }
 
-        deleteLoginIdSecurityGroupRelationsForMissingSecurityGroups(stgPersonnel, agentInfo, logId, logs, buDefaultSecurityGroup);
+        //Update Security group information if new record or if Allow Type is set to allow(1) or allow not null(1)
+        if (newRecord || allowType == 0 || (allowType == 1 && !isNullorEmpty(stgPersonnel.getSecurityGroups()))){
+            if (!isNullorEmpty(stgPersonnel.getSecurityGroups())) {
+                createSecurityGrp(stgPersonnel, agentInfo, logId, logs, appGrpCreated);
+            }
+            deleteLoginIdSecurityGroupRelationsForMissingSecurityGroups(stgPersonnel, agentInfo, logId, logs, buDefaultSecurityGroup);
+        }
     }
 
     private String [] getTrimSecurityGrpNameList (String securityGrpNames) {
@@ -8275,7 +8333,7 @@ public class InterfaceToTipQaDataService {
         List<String> updatedSecurityGroupList = Arrays.stream(getTrimSecurityGrpNameList(stgPersonnel.getSecurityGroups())).toList();
         List<AcIdSecgrpRel> existingSecurityGrp = userDAO.getSecurityGrp(stgPersonnel.getLoginid(), stgPersonnel.getDfltBusinessUnit());
         existingSecurityGrp.removeAll(existingSecurityGrp.stream().filter(item ->
-                updatedSecurityGroupList.contains(item.getSecurityGroup()) || item.getSecurityGroup().equals(buDefaultSecurityGroup)).toList());
+                updatedSecurityGroupList.contains(item.getSecurityGroup())).toList());
 
         if (!existingSecurityGrp.isEmpty()) {
             SaveLoginIdSecurityGroupRequest request = new SaveLoginIdSecurityGroupRequest();
@@ -8289,7 +8347,8 @@ public class InterfaceToTipQaDataService {
                             + " for Login-Id/Personnel-Id : {" + stgPersonnel.getLoginid() + "/" + stgPersonnel.getPersonnelId() + "}", logs);
 
             existingSecurityGrp = userDAO.getSecurityGrp(stgPersonnel.getLoginid(), stgPersonnel.getDfltBusinessUnit());
-            if (existingSecurityGrp.stream().filter(item -> item.getSecurityGroup().equals(buDefaultSecurityGroup)).toList().isEmpty()) {
+            // We are only adding the Default security group if current users security group relation is empty. This will happen for new or update.
+            if (existingSecurityGrp.isEmpty()) {
                 insertNewAcIdSecgroupRelation(stgPersonnel.getLoginid(), buDefaultSecurityGroup, stgPersonnel.getDfltBusinessUnit());
             }
         }

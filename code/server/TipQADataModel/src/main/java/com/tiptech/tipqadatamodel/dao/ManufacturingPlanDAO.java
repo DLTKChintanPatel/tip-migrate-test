@@ -1,4 +1,4 @@
-// LINT_TAG E29007D35FC12ABDF43EF9C220E7DC856644053F2F1E42B67690AEBFFB82455D
+// LINT_TAG 3922AC8466FBD8444599BA0A6B41A75FEAF01C20849F1ACCE7CBA2B315C5A2EE
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GManufacturingChangeRecord;
@@ -10,12 +10,14 @@ import com.tiptech.tipqadatamodel.domain.GOperationHist;
 import com.tiptech.tipqadatamodel.domain.GPlanAppr;
 import com.tiptech.tipqadatamodel.domain.GPlanApprTypeApprGrp;
 import com.tiptech.tipqadatamodel.domain.GRouteCode;
+import com.tiptech.tipqadatamodel.domain.GUiCustomRecords;
 import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
 import com.tiptech.tipqadatamodel.domain.GWorkOrdersAudit;
 import com.tiptech.tipqadatamodel.domain.SnSpecInstructions;
 import com.tiptech.tipqadatamodel.domain.SnSpecInstructionsExt;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
+import com.tiptech.tipqadatamodel.domain.GUiRecordsToElements;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.ManufacturingPlanDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
@@ -73,6 +75,9 @@ public class ManufacturingPlanDAO extends BaseDAO{
     
     @Autowired
     private ShopFloorDAO shopFloorDAO;
+
+    @Autowired
+    private CustomElementDAO customElementDao;
     
     public List<ManufacturingPlanDTO> getManufacturingPlanQueryList(QueryOptionsDTO qOptions, String rStatus, String businessUnit, List<String> businessUnitList, String radio, int limit) {
         StringBuilder sql = new StringBuilder(4096);
@@ -387,7 +392,7 @@ public class ManufacturingPlanDAO extends BaseDAO{
     }
      
     private void addManufacturingPlanQuerySelectString(StringBuilder sql) {
-        sql.append("SELECT G_MANUFACTURING_PLAN.G_MANUFACTURING_PLAN_PK, \n");
+        sql.append("SELECT DISTINCT G_MANUFACTURING_PLAN.G_MANUFACTURING_PLAN_PK, \n");
         sql.append("        G_MANUFACTURING_PLAN.PLAN_NUMBER, \n");
         sql.append("        G_MANUFACTURING_PLAN.PLAN_REVISION, \n");
         sql.append("        G_MANUFACTURING_PLAN.PART_NUMBER, \n");
@@ -1640,6 +1645,7 @@ public class ManufacturingPlanDAO extends BaseDAO{
             predicates.add(builder.equal(root.get("specInstSn"), specInstSn));
             predicates.add(builder.equal(root.get("RStatus"), "I"));
 
+
             criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
             criteria.orderBy(builder.desc(root.get("specInstRev")));
 
@@ -1649,20 +1655,62 @@ public class ManufacturingPlanDAO extends BaseDAO{
             SnSpecInstructions oldSnSpecInstructionRecord = query.uniqueResult();
 
             if(!isNull(oldSnSpecInstructionRecord)) {
-                SnSpecInstructions newSnSpecInstructionRecord = new SnSpecInstructions();
-                copyProperties(oldSnSpecInstructionRecord, newSnSpecInstructionRecord);
-                newSnSpecInstructionRecord.setSnSpecInstructionsPk(0L);
-                newSnSpecInstructionRecord.setRStatus("A");
-                newSnSpecInstructionRecord.setChangeEventNum(changeEventNum - 1);
-                newSnSpecInstructionRecord.setSpecInstRev(oldSnSpecInstructionRecord.getSpecInstRev() + 1);
-                session.save(newSnSpecInstructionRecord);
-                SnSpecInstructionsExt oldExt = getSpecificInstructionExt(oldSnSpecInstructionRecord.getSpecInstSn(),
-                        oldSnSpecInstructionRecord.getSpecInstRev(),
-                        businessUnit);
-                SnSpecInstructionsExt newExt = new SnSpecInstructionsExt();
-                copyProperties(oldExt, newExt);
-                copyProperties(newSnSpecInstructionRecord, newExt);
-                session.save(newExt);
+
+              SnSpecInstructions newSnSpecInstructionRecord = new SnSpecInstructions();
+              copyProperties(oldSnSpecInstructionRecord, newSnSpecInstructionRecord);
+              newSnSpecInstructionRecord.setSnSpecInstructionsPk(0L);
+              newSnSpecInstructionRecord.setRStatus("A");
+              newSnSpecInstructionRecord.setChangeEventNum(changeEventNum - 1);
+              newSnSpecInstructionRecord.setSpecInstRev(oldSnSpecInstructionRecord.getSpecInstRev() + 1);
+              session.save(newSnSpecInstructionRecord);
+              SnSpecInstructionsExt oldExt = getSpecificInstructionExt(oldSnSpecInstructionRecord.getSpecInstSn(),
+                       oldSnSpecInstructionRecord.getSpecInstRev(),
+                      businessUnit);
+              SnSpecInstructionsExt newExt = new SnSpecInstructionsExt();
+              copyProperties(oldExt, newExt);
+              String[] ignoreProperties = {"planNumber" , "planRevision"};
+              copyProperties(newSnSpecInstructionRecord, newExt , ignoreProperties);
+              session.save(newExt);
+              //Here get gui custom record using the moduleFK (property of GUI custom data ) which is snSpecInstructionsPk and update that
+
+
+                GUiCustomRecords latestCustomRecord = null;
+
+                if (session != null) {
+                    latestCustomRecord = customElementDao.getMaxVersionedCustomRecord(session, oldSnSpecInstructionRecord.getSnSpecInstructionsPk(), oldSnSpecInstructionRecord.getSpecInstRev(), "SNS");
+                } else {
+                    latestCustomRecord = customElementDao.getMaxVersionedCustomRecord(oldSnSpecInstructionRecord.getSnSpecInstructionsPk(), oldSnSpecInstructionRecord.getSpecInstRev(), "SNS");
+                }
+
+                List<GUiRecordsToElements> recordsToElementsRel = new ArrayList<>();
+                if(latestCustomRecord != null){
+                    GUiCustomRecords newCustomRecord = new GUiCustomRecords();
+                    copyProperties(latestCustomRecord,newCustomRecord);
+                    newCustomRecord.setModuleFk(newSnSpecInstructionRecord.getSnSpecInstructionsPk());
+                    newCustomRecord.setModuleRev(newSnSpecInstructionRecord.getSpecInstRev());
+                    session.save(newCustomRecord);
+
+                    if(session != null) {
+                        recordsToElementsRel = customElementDao.getElementsByCustomRecord(session, latestCustomRecord.getGUiCustomRecordsPk(), "specificInstructions");
+                    } else {
+                        recordsToElementsRel = customElementDao.getElementsByCustomRecord(latestCustomRecord.getGUiCustomRecordsPk(), "specificInstructions");
+                    }
+
+                    if(recordsToElementsRel != null && recordsToElementsRel.size() > 0 && newCustomRecord != null){
+                        for(GUiRecordsToElements gRecordsToElements : recordsToElementsRel){
+                            if(gRecordsToElements != null){
+                                GUiRecordsToElements newGUiRecordsToElements = new GUiRecordsToElements();
+                                copyProperties(gRecordsToElements, newGUiRecordsToElements);
+                                newGUiRecordsToElements.setGUiCustomRecordsPk(newCustomRecord.getGUiCustomRecordsPk());
+                                session.save(newGUiRecordsToElements);
+                            }
+                        }
+
+                    }
+
+                }
+
+              
             }
         }
         return response;
@@ -1828,11 +1876,15 @@ public class ManufacturingPlanDAO extends BaseDAO{
         return getSpecificInstructionsWithNoWorkOrderForPlan(planNumber, planRevision, businessUnitList, operationCode, partNumber, withNoRouteCode, stepOrder, stepOrderSub, includeInstructionsWithNoSteps, false);
     }
 
+    public List<SnSpecInstructions> getSpecificInstructionsWithNoWorkOrderForPlan(long planNumber, long planRevision, List<String> businessUnitList, String operationCode, String partNumber, boolean withNoRouteCode, Long stepOrder, Long stepOrderSub, boolean includeInstructionsWithNoSteps, boolean ignoreWorkOrder) {
+        return getSpecificInstructionsWithNoWorkOrderForPlan(planNumber, planRevision, businessUnitList, operationCode, partNumber, withNoRouteCode, stepOrder, stepOrderSub, includeInstructionsWithNoSteps, ignoreWorkOrder, null);
+    }
+
     public List<SnSpecInstructions> getSpecificInstructionsWithNoWorkOrderForPlan(long planNumber, long planRevision,
                                                                                   List<String> businessUnitList, String operationCode,
                                                                                   String partNumber, boolean withNoRouteCode,
                                                                                   Long stepOrder, Long stepOrderSub,
-                                                                                  boolean includeInstructionsWithNoSteps, boolean ignoreWorkOrder) {
+                                                                                  boolean includeInstructionsWithNoSteps, boolean ignoreWorkOrder, String workOrder) {
         StringBuilder sql = new StringBuilder(1024);
         sql.append("SELECT A.* FROM SN_SPEC_INSTRUCTIONS A");
         sql.append("        LEFT JOIN SN_SPEC_INSTRUCTIONS_EXT EXT");
@@ -1849,8 +1901,16 @@ public class ManufacturingPlanDAO extends BaseDAO{
         sql.append("        AND EXT.PLAN_REVISION = :planRevision");
         sql.append("        AND A.R_STATUS = 'A'");
 
-        if(!ignoreWorkOrder){
-            sql.append("        AND A.WORK_ORDER = 'N/A'");
+        if(!ignoreWorkOrder) {
+            String workOrderInClause = "( 'N/A' ";
+            if(workOrder != null) {
+                workOrderInClause = workOrderInClause + ", :workOrder)";
+            } else {
+                workOrderInClause = workOrderInClause + ")";
+            }
+            sql.append("        AND A.WORK_ORDER IN " + workOrderInClause);
+        } else if(workOrder != null) {
+            sql.append("        AND A.WORK_ORDER IN ( :workOrder ) ");
         }
 
         if(partNumber != null) {
@@ -1881,6 +1941,9 @@ public class ManufacturingPlanDAO extends BaseDAO{
 
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString(), SnSpecInstructions.class);
+        if(workOrder != null) {
+            query.setParameter("workOrder", workOrder);
+        }
         query.setParameter("businessUnitList", businessUnitList);
         query.setParameter("planNumber", planNumber);
         query.setParameter("planRevision", planRevision);

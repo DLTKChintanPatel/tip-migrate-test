@@ -1,4 +1,4 @@
-// LINT_TAG EAFDC5F05E7CFA47772DB2CFE59D4F8FC33DEDD6D5BC6B4B24A4DBFA48C8D7C4
+// LINT_TAG BB48BAF206C640F392CB165A9D7DFC641D80768038C54269E5F92E7B459EC7C0
 //Matthew P. Menze, Saturn Systems - 2016
 package com.tiptech.tipqaservices.service;
 
@@ -817,9 +817,9 @@ public class OperationCodeService {
             ipOpToCrit.setIpOperationToCritPk(ipOpToCritPk);
         }
         criteriaDAO.saveOrUpdate(ipOpToCrit);
-
+        Date currentDate = isNull(request.getTransactionDate()) ? dateUtils.getCurrentUTCDate() : request.getTransactionDate();
         ipOpToCritExt.setRevisedBy(request.getLoginId());
-        ipOpToCritExt.setDateRevised(dateUtils.getCurrentUTCDate());
+        ipOpToCritExt.setDateRevised(currentDate);
         ipOpToCritExt.setRStatus("A");
 
        if(ipOpToCritPk == 0L){

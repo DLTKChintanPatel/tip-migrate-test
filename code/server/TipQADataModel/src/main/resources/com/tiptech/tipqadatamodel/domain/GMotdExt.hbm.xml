@@ -39,7 +39,7 @@
       </column>
     </property>
     <property name="appliesToFme" type="string">
-      <column length="1" name="APPLIES_TO_FME" not-null="true" default ="F">
+      <column length="1" name="APPLIES_TO_FME" not-null="true" default ="'F'">
         <comment>Applies To FME : When the field is true it denotes that this setup parameter, code, type, etc., can be used in the FME module. When false it is not used in
           FME module.</comment>
       </column>

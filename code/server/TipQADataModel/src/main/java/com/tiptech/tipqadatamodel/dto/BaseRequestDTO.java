@@ -1,4 +1,4 @@
-// LINT_TAG 5E0BABA62C63EDE666947171E71D5B5B6587845B0ABEAFD1EAC120A6ED6A2B43
+// LINT_TAG 3B258C67599513B6E70B86765511A53F2B2F9B5F24F7BC654257368556875763
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,7 +6,13 @@
  */
 package com.tiptech.tipqadatamodel.dto;
 
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
+
 import java.io.Serializable;
+import java.util.Date;
 import java.util.Map;
 import java.util.Set;
 
@@ -17,12 +23,15 @@ import java.util.Set;
 public class BaseRequestDTO extends BaseDTO implements Serializable {
 
     private String businessUnit;
-    private String rStatus;    
+    private String rStatus;
     private String allowQueryLbu;
     // need to refactor the string object into boolean
     private Boolean queryLbu = false;
     private Map<String, Set<String>> supplierSiteCodeMap;
-    
+    @JsonSerialize(using= UTCDateSerializer.class)
+    @JsonDeserialize(using= UTCDateDeserializer.class)
+    private Date transactionDate;
+
     public String getBusinessUnit() {
         return businessUnit;
     }
@@ -61,6 +70,14 @@ public class BaseRequestDTO extends BaseDTO implements Serializable {
 
     public void setSupplierSiteCodeMap(Map<String, Set<String>> supplierSiteCodeMap) {
         this.supplierSiteCodeMap = supplierSiteCodeMap;
+    }
+
+    public Date getTransactionDate() {
+        return transactionDate;
+    }
+
+    public void setTransactionDate(Date transactionDate) {
+        this.transactionDate = transactionDate;
     }
 
     @Override

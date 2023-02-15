@@ -1,4 +1,4 @@
-// LINT_TAG FE4DD57CC3197FD75472A6C3EA5E94D5DB7930CFF004342F60F090D475BD31A9
+// LINT_TAG 280D8A9B7EB5455B125F5B171F150D18117B79BB73D7C6F6CB2BDDA3623E2BCC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,7 +6,6 @@
  */
 package com.tiptech.tipqadatamodel.dao;
 
-import com.tiptech.tipqadatamodel.domain.AcIdSecgrpRel;
 import com.tiptech.tipqadatamodel.domain.ExternalClockData;
 import com.tiptech.tipqadatamodel.domain.SfeClock;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
@@ -35,7 +34,6 @@ import java.time.LocalDateTime;
 import java.time.ZoneId;
 import java.util.ArrayList;
 import java.util.Date;
-import java.util.HashMap;
 import java.util.List;
 
 import static java.util.Objects.isNull;
@@ -152,9 +150,15 @@ public class SfeClockDAO extends BaseDAO {
     }
 
     public List<SfeClockSubDTO> getSfeClockData (String workOrder, String businessUnit, Long stepOrder, Long stepOrderSub) {
+        logger.error("TWJ-8760: Starting  getSfeClockData ");
         StringBuilder sql = new StringBuilder();
 
-        sql.append(" SELECT SFE_CLOCK.CLOCK_SN, SFE_CLOCK.LOGINID, SFE_CLOCK.TRANSACT_TYPE, SFE_CLOCK.WORK_ORDER, SFE_CLOCK.OPERATION_CODE, SFE_CLOCK.STEP_ORDER, SFE_CLOCK.WORK_CENTER, SFE_CLOCK.CLOCK_IN_OUT_TIME, SFE_CLOCK.BUSINESS_UNIT, SFE_CLOCK.STEP_ORDER_SUB, SFE_CLOCK.LABOR_TYPE, SFE_CLOCK.REJECT_DOCUMENT, SFE_CLOCK.DEPT_NUM, SFE_CLOCK.SFE_CLOCK_PK, SFE_CLOCK.WORK_SHIFT, SFE_CLOCK.CLOCK_FROM_MACHINE\n" +
+        sql.append(" SELECT SFE_CLOCK.CLOCK_SN, SFE_CLOCK.LOGINID, SFE_CLOCK.TRANSACT_TYPE, SFE_CLOCK.WORK_ORDER, " +
+                "SFE_CLOCK.OPERATION_CODE, " + "SFE_CLOCK.STEP_ORDER, SFE_CLOCK.WORK_CENTER, " +
+                "SFE_CLOCK.CLOCK_IN_OUT_TIME," + " SFE_CLOCK.BUSINESS_UNIT, SFE_CLOCK.STEP_ORDER_SUB, " +
+                "SFE_CLOCK.LABOR_TYPE, SFE_CLOCK.REJECT_DOCUMENT," + " SFE_CLOCK.DEPT_NUM, SFE_CLOCK.SFE_CLOCK_PK, " +
+                "SFE_CLOCK.WORK_SHIFT, " + "SFE_CLOCK.CLOCK_FROM_MACHINE\n" +
+                ", SFE_CLOCK.REVISED_BY\n" +
                 ", AC_IDS.FIRSTNAME\n" +
                 ", AC_IDS.LASTNAME\n" +
                 ", G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER_DESC\n" +
@@ -182,6 +186,7 @@ public class SfeClockDAO extends BaseDAO {
 
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createSQLQuery(sql.toString());
+        logger.error("TWJ-8760: SQLquery " + sql);
 
         query.setParameter("businessUnit", businessUnit);
         query.setParameter("workOrder", workOrder);
@@ -200,14 +205,18 @@ public class SfeClockDAO extends BaseDAO {
             SfeClockSubDTO record = new SfeClockSubDTO(element);
             sfeClockList.add(record);
         }
-
+        logger.error("TWJ-8760: End of getSfeClockData " + sfeClockList);
         return sfeClockList;
     }
 
     public List<SfeClockApiDTO> getSfeClockApiData (SFEClockAPIRequestDTO req) {
         StringBuilder sql = new StringBuilder();
 
-        sql.append(" SELECT SFE_CLOCK.CLOCK_SN, SFE_CLOCK.LOGINID, SFE_CLOCK.TRANSACT_TYPE, SFE_CLOCK.WORK_ORDER, SFE_CLOCK.OPERATION_CODE, SFE_CLOCK.STEP_ORDER, SFE_CLOCK.WORK_CENTER, SFE_CLOCK.CLOCK_IN_OUT_TIME, SFE_CLOCK.BUSINESS_UNIT, SFE_CLOCK.STEP_ORDER_SUB, SFE_CLOCK.LABOR_TYPE, SFE_CLOCK.REJECT_DOCUMENT, SFE_CLOCK.DEPT_NUM, SFE_CLOCK.SFE_CLOCK_PK, SFE_CLOCK.WORK_SHIFT, SFE_CLOCK.CLOCK_FROM_MACHINE\n" +
+        sql.append(" SELECT SFE_CLOCK.CLOCK_SN, SFE_CLOCK.LOGINID, SFE_CLOCK.TRANSACT_TYPE, SFE_CLOCK.WORK_ORDER, " +
+                "SFE_CLOCK.OPERATION_CODE, SFE_CLOCK.STEP_ORDER, SFE_CLOCK.WORK_CENTER, SFE_CLOCK.CLOCK_IN_OUT_TIME, " +
+                "SFE_CLOCK.BUSINESS_UNIT, SFE_CLOCK.STEP_ORDER_SUB, SFE_CLOCK.LABOR_TYPE, SFE_CLOCK.REJECT_DOCUMENT, " +
+                "SFE_CLOCK.DEPT_NUM, SFE_CLOCK.SFE_CLOCK_PK, SFE_CLOCK.WORK_SHIFT, SFE_CLOCK.CLOCK_FROM_MACHINE\n" +
+                ", SFE_CLOCK.REVISED_BY" +
                 ", TM_PERSONNEL.PERSONNEL_ID\n" +
                 ", G_WORK_ORDER_OPERATION_STEPS.LAUNCH_EXTERNAL_TYPE\n" +
                 "  FROM SFE_CLOCK \n" +
@@ -408,7 +417,11 @@ public class SfeClockDAO extends BaseDAO {
     public List<SfeClockSubDTO> getClockedInForWOStep(String busUnit, String wo, String opCode, Long step, Long stepSub, String machine, String allowAllWorkOrderTime, String loginId) {
         List<SfeClockSubDTO> sfeClockList = new ArrayList<>();
         StringBuilder sql = new StringBuilder();
-        sql.append(" SELECT SFE_CLOCK.CLOCK_SN, SFE_CLOCK.LOGINID, SFE_CLOCK.TRANSACT_TYPE, SFE_CLOCK.WORK_ORDER, SFE_CLOCK.OPERATION_CODE, SFE_CLOCK.STEP_ORDER, SFE_CLOCK.WORK_CENTER, SFE_CLOCK.CLOCK_IN_OUT_TIME, SFE_CLOCK.BUSINESS_UNIT, SFE_CLOCK.STEP_ORDER_SUB, SFE_CLOCK.LABOR_TYPE, SFE_CLOCK.REJECT_DOCUMENT, SFE_CLOCK.DEPT_NUM, SFE_CLOCK.SFE_CLOCK_PK, SFE_CLOCK.WORK_SHIFT, SFE_CLOCK.CLOCK_FROM_MACHINE\n" +
+        sql.append(" SELECT SFE_CLOCK.CLOCK_SN, SFE_CLOCK.LOGINID, SFE_CLOCK.TRANSACT_TYPE, SFE_CLOCK.WORK_ORDER, " +
+                "SFE_CLOCK.OPERATION_CODE, SFE_CLOCK.STEP_ORDER, SFE_CLOCK.WORK_CENTER, SFE_CLOCK.CLOCK_IN_OUT_TIME, " +
+                "SFE_CLOCK.BUSINESS_UNIT, SFE_CLOCK.STEP_ORDER_SUB, SFE_CLOCK.LABOR_TYPE, SFE_CLOCK.REJECT_DOCUMENT, " +
+                "SFE_CLOCK.DEPT_NUM, SFE_CLOCK.SFE_CLOCK_PK, SFE_CLOCK.WORK_SHIFT, SFE_CLOCK.CLOCK_FROM_MACHINE\n" +
+                ", SFE_CLOCK.REVISED_BY\n" +
                 ", AC_IDS.FIRSTNAME\n" +
                 ", AC_IDS.LASTNAME\n" +
                 ", G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER_DESC\n" +
@@ -501,7 +514,10 @@ public class SfeClockDAO extends BaseDAO {
     public List<SfeClockRetDTO> getSfeClockDataForCurrentLoggedInUser(String loginId, String businessUnit, String allTimeCharges) {
         List<SfeClockRetDTO> sfeClockData = new ArrayList<>();
         StringBuilder sql = new StringBuilder();
-        sql.append("SELECT SFE_CLOCK.CLOCK_SN, SFE_CLOCK.LOGINID, SFE_CLOCK.TRANSACT_TYPE, SFE_CLOCK.WORK_ORDER, SFE_CLOCK.OPERATION_CODE, SFE_CLOCK.STEP_ORDER, SFE_CLOCK.WORK_CENTER, SFE_CLOCK.CLOCK_IN_OUT_TIME, SFE_CLOCK.BUSINESS_UNIT, SFE_CLOCK.STEP_ORDER_SUB, SFE_CLOCK.LABOR_TYPE, SFE_CLOCK.REJECT_DOCUMENT, SFE_CLOCK.DEPT_NUM, SFE_CLOCK.SFE_CLOCK_PK, SFE_CLOCK.WORK_SHIFT, SFE_CLOCK.CLOCK_FROM_MACHINE\n" +
+        sql.append("SELECT SFE_CLOCK.CLOCK_SN, SFE_CLOCK.LOGINID, SFE_CLOCK.TRANSACT_TYPE, SFE_CLOCK.WORK_ORDER, " +
+                "SFE_CLOCK.OPERATION_CODE, SFE_CLOCK.STEP_ORDER, SFE_CLOCK.WORK_CENTER, SFE_CLOCK.CLOCK_IN_OUT_TIME, " +
+                "SFE_CLOCK.BUSINESS_UNIT, SFE_CLOCK.STEP_ORDER_SUB, SFE_CLOCK.LABOR_TYPE, SFE_CLOCK.REJECT_DOCUMENT, " +
+                "SFE_CLOCK.DEPT_NUM, SFE_CLOCK.SFE_CLOCK_PK, SFE_CLOCK.WORK_SHIFT, SFE_CLOCK.CLOCK_FROM_MACHINE, SFE_CLOCK.REVISED_BY\n" +
                 "FROM SFE_CLOCK\n" +
                 "WHERE SFE_CLOCK.BUSINESS_UNIT=:businessUnit\n");
         if ("F".equals(allTimeCharges)) {
@@ -597,7 +613,7 @@ public class SfeClockDAO extends BaseDAO {
         sb.append(" SELECT \n");
         sb.append(" CLOCK_SN, LOGINID, TRANSACT_TYPE, WORK_ORDER, OPERATION_CODE, \n");
         sb.append(" STEP_ORDER, WORK_CENTER, CLOCK_IN_OUT_TIME, BUSINESS_UNIT, STEP_ORDER_SUB, \n");
-        sb.append(" LABOR_TYPE, REJECT_DOCUMENT, DEPT_NUM, SFE_CLOCK_PK, WORK_SHIFT, CLOCK_FROM_MACHINE \n");
+        sb.append(" LABOR_TYPE, REJECT_DOCUMENT, DEPT_NUM, SFE_CLOCK_PK, WORK_SHIFT, CLOCK_FROM_MACHINE, REVISED_BY \n");
         sb.append(" FROM SFE_CLOCK sc \n");
         sb.append(" WHERE sc.TRANSACT_TYPE = 'I' \n");
         sb.append(" AND sc.LOGINID = :loginId \n");
@@ -629,13 +645,13 @@ public class SfeClockDAO extends BaseDAO {
     }
 
     public List<ExternalClockData> getClockedInExternalClockDataForLaborDataCron(String loginId, String businessUnit, Date clockoutTime) {
+        // Removed R Status from Query because we do not care if the record was sent to Deltek or Not
         StringBuilder sql = new StringBuilder( 1048 );
         sql.append(" SELECT * FROM EXTERNAL_CLOCK_DATA ecd  \n");
         sql.append(" WHERE ecd.TRANSACT_TYPE = 'I' \n");
         sql.append(" AND ecd.LOGINID = :loginId \n");
         sql.append(" AND ecd.BUSINESS_UNIT = :businessUnit \n");
         sql.append(" AND ecd.CLOCK_IN_OUT_TIME < :clockoutTime \n");
-        sql.append(" AND ecd.R_STATUS = 'A' \n");
         sql.append(" AND ecd.EXTERNAL_CLOCK_DATA_PK IN ( \n");
         sql.append(" SELECT MAX(EXTERNAL_CLOCK_DATA_PK) FROM EXTERNAL_CLOCK_DATA ecd2 \n");
         sql.append(" 	WHERE ecd.LOGINID = ecd2.LOGINID  \n");
@@ -654,6 +670,79 @@ public class SfeClockDAO extends BaseDAO {
         query.setParameter("loginId", loginId);
         query.setParameter("clockoutTime", clockoutTime);
         query.setParameter("businessUnit", businessUnit);
+
+        List<ExternalClockData> externalClockDataList = query.list();
+        return externalClockDataList;
+    }
+    public List<SfeClock> getCurrentSfeClockInRecords() {
+        StringBuilder sql = new StringBuilder();
+        sql.append("SELECT " +
+                "allClockRecord.CLOCK_SN, " +
+                "allClockRecord.LOGINID, " +
+                "allClockRecord.TRANSACT_TYPE, " +
+                "allClockRecord.WORK_ORDER, " +
+                "allClockRecord.OPERATION_CODE, " +
+                "allClockRecord.STEP_ORDER, " +
+                "allClockRecord.WORK_CENTER, " +
+                "allClockRecord.CLOCK_IN_OUT_TIME, " +
+                "allClockRecord.BUSINESS_UNIT, " +
+                "allClockRecord.STEP_ORDER_SUB, " +
+                "allClockRecord.LABOR_TYPE, " +
+                "allClockRecord.REJECT_DOCUMENT, " +
+                "allClockRecord.DEPT_NUM, " +
+                "allClockRecord.SFE_CLOCK_PK, " +
+                "allClockRecord.WORK_SHIFT, " +
+                "allClockRecord.CLOCK_FROM_MACHINE, " +
+                "allClockRecord.REVISED_BY \n" +
+                "FROM SFE_CLOCK allClockRecord\n");
+        sql.append("INNER JOIN (SELECT allClockRecordInner.LOGINID, " +
+                "allClockRecordInner.BUSINESS_UNIT, " +
+                "allClockRecordInner.WORK_ORDER, " +
+                "allClockRecordInner.OPERATION_CODE, " +
+                "allClockRecordInner.STEP_ORDER, " +
+                "allClockRecordInner.STEP_ORDER_SUB, " +
+                "MAX(allClockRecordInner.CLOCK_SN) as maxSnValue \n" +
+                "FROM SFE_CLOCK allClockRecordInner\n" +
+                "GROUP BY allClockRecordInner.LOGINID, " +
+                "allClockRecordInner.BUSINESS_UNIT, " +
+                "allClockRecordInner.WORK_ORDER, " +
+                "allClockRecordInner.OPERATION_CODE, " +
+                "allClockRecordInner.STEP_ORDER, " +
+                "allClockRecordInner.STEP_ORDER_SUB) recordsWithMaxSn \n" +
+                "ON allClockRecord.BUSINESS_UNIT = recordsWithMaxSn.BUSINESS_UNIT AND \n" +
+                "allClockRecord.WORK_ORDER = recordsWithMaxSn.WORK_ORDER AND \n" +
+                "allClockRecord.STEP_ORDER = recordsWithMaxSn.STEP_ORDER AND \n" +
+                "allClockRecord.STEP_ORDER_SUB = recordsWithMaxSn.STEP_ORDER_SUB AND \n" +
+                "allClockRecord.OPERATION_CODE = recordsWithMaxSn.OPERATION_CODE AND \n" +
+                "allClockRecord.LOGINID = recordsWithMaxSn.LOGINID AND \n" +
+                "allClockRecord.CLOCK_SN = recordsWithMaxSn.maxSnValue AND \n" +
+                "allClockRecord .TRANSACT_TYPE = 'I' \n");
+
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.addEntity(SfeClock.class);
+        return (List<SfeClock>) query.getResultList();
+    }
+
+    public List<ExternalClockData> getCurrentClockedInExternalClockDataForLaborDataCron() {
+        StringBuilder sql = new StringBuilder( 1048 );
+        sql.append(" SELECT * FROM EXTERNAL_CLOCK_DATA ecd  \n");
+        sql.append(" WHERE ecd.TRANSACT_TYPE = 'I' \n");
+        sql.append(" AND ecd.EXTERNAL_CLOCK_DATA_PK IN ( \n");
+        sql.append(" SELECT MAX(EXTERNAL_CLOCK_DATA_PK) FROM EXTERNAL_CLOCK_DATA ecd2 \n");
+        sql.append(" 	WHERE ecd.LOGINID = ecd2.LOGINID  \n");
+        sql.append(" 	AND ecd.BUSINESS_UNIT = ecd2.BUSINESS_UNIT  \n");
+        sql.append(" 	AND ecd.WORK_ORDER = ecd2.WORK_ORDER  \n");
+        sql.append(" 	AND (ecd.OPERATION_CODE = ecd2.OPERATION_CODE OR ecd.OPERATION_CODE IS NULL)  \n");
+        sql.append(" 	AND ecd.STEP_ORDER = ecd2.STEP_ORDER  \n");
+        sql.append(" 	AND ecd.STEP_ORDER_SUB = ecd2.STEP_ORDER_SUB  \n");
+        sql.append(" 	GROUP BY LOGINID, BUSINESS_UNIT, WORK_ORDER, OPERATION_CODE, STEP_ORDER, STEP_ORDER_SUB )\n");
+        sql.append(" ORDER BY ecd.EXTERNAL_CLOCK_DATA_PK \n");
+
+
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.addEntity(ExternalClockData.class);
 
         List<ExternalClockData> externalClockDataList = query.list();
         return externalClockDataList;

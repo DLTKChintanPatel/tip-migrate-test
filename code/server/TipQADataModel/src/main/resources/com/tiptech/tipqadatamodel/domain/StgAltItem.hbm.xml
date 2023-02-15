@@ -19,12 +19,12 @@
             </column>
         </property>
         <property name="rStatus" type="string">
-            <column name="R_STATUS" length="1" not-null="true">
+            <column name="R_STATUS" length="1" not-null="true" default="'A'">
                 <comment>Default Value should be A. After running the agent, it will be converted to C (Completed) or E (Error).</comment>
             </column>
         </property>
         <property name="transType" type="string">
-            <column name="TRANS_TYPE" length="1" not-null="true">
+            <column name="TRANS_TYPE" length="1" not-null="true" default="'A'">
                 <comment>Transfer Type. Valid values are A, U,D which means add, update or delete respectively.</comment>
             </column>
         </property>
@@ -39,7 +39,7 @@
             </column>
         </property>
         <property name="preferredPart" type="string">
-            <column name="PREFERRED_PART" length="1" not-null="true">
+            <column name="PREFERRED_PART" length="1" not-null="true" default="'T'">
                 <comment>A flag which denotes the preferrred Alternate Part Number.</comment>
             </column>
         </property>
@@ -90,7 +90,7 @@
             </column>
         </property>
         <property name="hostMrpType" type="string">
-            <column name="HOST_MRP_TYPE" length="20" not-null="true">
+            <column name="HOST_MRP_TYPE" length="20" not-null="true" default="'TIPQA'">
                 <comment>Type of the ERP. Default value is TIPQA.</comment>
             </column>
         </property>
