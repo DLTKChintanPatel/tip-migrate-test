@@ -13,7 +13,7 @@ import { openWorkOrderFindForm } from '../../common/workOrderFindForm/workOrderF
 import lodash from 'lodash';
 import { hideFirstPane, showFirstPane, hideSecondPane, showSecondPane } from '../../splitter/splitter';
 import { saveAttachmentBars, cancelAttachmentBars } from '../../attachmentBar/attachmentBar';
-import { getUserDecisionOnFromHostValue } from '../../../components/masterData/mdManufacturingPlan/mdManufacturingPlanRouting/mdManufacturingPlanRouting.svc';
+import { getUserDecisionOnFromHostValue } from '../../../components/masterData/mdManufacturingPlan/mdManufacturingPlanRouting/mdManufacturingPlanRouting.service';
 
 class WOOpStepRelController extends WorkInstructionController {
     constructor(dataService, workinstructiondomain, workOrderStepRelationService, $state, $stateParams, $q, $scope, $timeout, $compile, messageDialogBoxService) {

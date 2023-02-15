@@ -15,7 +15,7 @@ import workCenterFind from '../../../../common/workCenterFind/workCenterFind';
 import reassigneeFindForm from '../../../../common/reassigneeFindForm/reassigneeFindForm';
 import routeCodeFindForm from '../../../../common/routeCodeFindForm/routeCodeFindForm';
 import supplierFindForm from '../../../../common/supplierFindForm/supplierFindForm';
-import defectCodeFindForm from '../../../../common/defectCodeFindForm/defectCodeFindForm';
+import DefectcodefindformModule from '../../../../common/defectCodeFindForm/defectCodeFindForm';
 import nonconformanceFindForm from '../../../../common/nonconformanceFindForm/nonconformanceFindForm';
 import projectFindForm from '../../../../common/projectFindForm/projectFindForm';
 import workShiftFindFormModule from '../../../../common/workShiftFindForm/workShiftFindForm';
@@ -26,7 +26,7 @@ let traceableelementtransactionsquery = angular.module( 'traceableelementtransac
     'ui.bootstrap',
     'partnumberfindform', 'operationfindform', 'workorderfindform',
     'factoryfindform', 'workcenterfind', 'locationfindform', 'reassigneefindform',
-    'routecodefindform', 'supplierfindform', 'defectcodefindform', 'nonconformancefindform', 'projectfindform',
+    'routecodefindform', 'supplierfindform', DefectcodefindformModule.name, 'nonconformancefindform', 'projectfindform',
     workShiftFindFormModule.name, assetNumberFindForm.name
 ] )
     .config( ( $stateProvider, $urlRouterProvider )=>{

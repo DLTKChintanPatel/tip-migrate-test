@@ -381,7 +381,6 @@ export class DmRelease extends DmProcessCommonController implements OnInit, OnDe
     }
 
     drilldownAssignedTo(fieldValue: string): void {
-        this.domain.findFormLoaded.tipinfodrilldownform = true;
 		if (this.domain.dmData && this.domain.dmData.dmRecord && fieldValue) {
 			this.showInfoDrillDown(this.vari[0].ASSIGNED_TO, {
 				drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO,

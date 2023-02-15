@@ -115,6 +115,7 @@ import { ChangeManagementModule } from "./changeManagement/changeManagement.modu
 import { DmProcessModule } from "./documentManagement/dmProcess/dmProcess.module";
 
 import { ChTypeModule } from "./complaintHandling/chAdministration/chModuleSetup/chType/chType.module";
+import { AuditProcessModule } from "./auditProcess/auditProcess.module";
 
 
 @NgModule({
@@ -235,6 +236,7 @@ import { ChTypeModule } from "./complaintHandling/chAdministration/chModuleSetup
     RiParametersModule,
     RiSpecificCriteriaModule,
     DmProcessModule,
+    AuditProcessModule,
   ],
   entryComponents: []
 })

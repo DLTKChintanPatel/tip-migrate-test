@@ -29,4 +29,6 @@ export interface GRouteCode extends DomainBase {
     planApprovalStatus?: string;
     approvalMtsn?: number;
     attachGrpAppr?: number;
+    partNumber?:number;
+    partRevision?:number
 }
