@@ -1887,10 +1887,10 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
                         // this.displayErrorMessage(this.warningMessage);
                         this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     }
-                    return;
+                    return Promise.resolve([]);;
                 });
             } else {
-                Promise.resolve([]);
+                return Promise.resolve([]);
             }
     }
 

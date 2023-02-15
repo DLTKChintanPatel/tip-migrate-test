@@ -1183,6 +1183,7 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
                 const message = this.getVariMessage("PASS_FAIL_QTY_GREATER_THAN_LOT_QTY").replace("%1%", ipInspectInspectWarningData.join());
                 return Promise.reject(message);
             }
+            return Promise.resolve();
         }
         return Promise.resolve();
     }
@@ -1670,7 +1671,7 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
 
         let userData = super.getUser().getUserData();
         var timeStamp = userData.firstName + ' ' + userData.lastName + ' ' + currentTime + "\n\n";
-        this.resultEditor.insertText(0, timeStamp, {});
+        this.resultsCommentsTextEditor.instance.insertText(0, timeStamp,  {});
         this.changedMemotext();
     }
 
@@ -2955,7 +2956,9 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
                     let warningMessage = this.vari[0].ONE_OR_MORE_CUSTOM_DATA_CALCULATIONS_ARE_NOT_WITHIN_TOLERANCE;
                     warningMessage = warningMessage.replace("%1%", rows[0].critCode);
                     return this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK)
-                        .then(res => res == this.enums.MESSAGE_DIALOG_BOX.OK);
+                        .then(res => res == this.enums.MESSAGE_DIALOG_BOX.OK).then(()=>{
+                            return Promise.resolve(false);
+                        })
                 }
             }
         }
@@ -3454,10 +3457,10 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
             });
         };
         editorConfig.bindingOptions = {
-            "value":    'vm.domain.selectedCriteria.result',
-            "readOnly": '!vm.getResultTextEditingState()',
-            "disabled": 'false',
-            "height":   'vm.resultEditorHeight'
+            "value":    this.domain.selectedCriteria.result,
+            "readOnly": !this.getResultTextEditingState(),
+            "disabled": false,
+            "height":   this.resultEditorHeight
         };
         editorConfig.onInitialized = (e) => {
             this.resultEditor = e.component;

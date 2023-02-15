@@ -13,7 +13,7 @@ import { TipQaUiElement } from '../../tipBasicComponents/tip-qa-ui/tip-qa-ui.typ
 export class TcDetailService {
     constructor() {}
 
-    getTccTop () {
+    getTccTop (self) {
         let tccTopView: TipQaUiElement[] = [
             {
                 "id":               "tccOperationCode",
@@ -24,8 +24,9 @@ export class TcDetailService {
                 "isRequired":       false,
                 "drawRedBorder":    false,
                 "dataSourceName":   "tccData",
+                "dataSource":         self.tccData,
                 "bindValue":        "operationCode",
-                // "ngClickEvent":     "openOperationFind"
+                "ngClickEvent":     self.openOperationFind
             },
             {
                 "id":               "tccWorkOrder",
@@ -36,8 +37,9 @@ export class TcDetailService {
                 "isRequired":       true,
                 "drawRedBorder":    false,
                 "dataSourceName":   "tccData",
+                "dataSource":         self.tccData,
                 "bindValue":        "workOrder",
-                // "ngClickEvent":     "openTccWorkOrderFind",
+                "ngClickEvent":     self.openTccWorkOrderFind,
             },
             {
                 "id":               "tccPartNumber",
@@ -48,8 +50,9 @@ export class TcDetailService {
                 "isRequired":       true,
                 "drawRedBorder":    false,
                 "dataSourceName":   "tccData",
+                "dataSource":         self.tccData,
                 "bindValue":        "partNumber",
-                // "ngClickEvent":     "openTccPartFind"
+                "ngClickEvent":     self.openTccPartFind
             },
             {
                 "id":             "tccPartRevision",
@@ -59,7 +62,8 @@ export class TcDetailService {
                 "isReadOnly":     true,
                 "isRequired":     true,
                 "drawRedBorder":  false,
-                "dataSourceName": "tccData",
+                "dataSourceName":   "tccData",
+                "dataSource":         self.tccData,
                 "maxlength":      20,
                 "bindValue":      "partRevision"
             },
@@ -71,14 +75,15 @@ export class TcDetailService {
                 "isReadOnly":     true,
                 "isRequired":     false,
                 "drawRedBorder":  false,
-                "dataSourceName": "tccData",
+                "dataSourceName":   "tccData",
+                "dataSource":         self.tccData,
                 "bindValue":      "serialNumber"
             }
         ];
         return tccTopView;
     }
 
-    getTccMiddle (fromIp: boolean) {
+    getTccMiddle (self, fromIp: boolean) {
         let tccMiddleView: TipQaUiElement[] = [
             {
                 "id":             "tccQuantity",
@@ -88,7 +93,8 @@ export class TcDetailService {
                 "isReadOnly":     true,
                 "isRequired":     false,
                 "drawRedBorder":  false,
-                "dataSourceName": "tccData",
+                "dataSourceName":   "tccData",
+                "dataSource":         self.tccData,
                 "bindValue":      "quantity"
             },
             {
@@ -99,7 +105,8 @@ export class TcDetailService {
                 "isReadOnly":     true,
                 "isRequired":     false,
                 "drawRedBorder":  false,
-                "dataSourceName": "tccData",
+                "dataSourceName":   "tccData",
+                "dataSource":         self.tccData,
                 "bindValue":      "lotCode"
             },
             {
@@ -110,7 +117,8 @@ export class TcDetailService {
                 "isReadOnly":     true,
                 "isRequired":     false,
                 "drawRedBorder":  false,
-                "dataSourceName": "tccData",
+                "dataSourceName":   "tccData",
+                "dataSource":         self.tccData,
                 "bindValue":      "dateCode"
             },
             {
@@ -121,7 +129,8 @@ export class TcDetailService {
                 "isReadOnly":     true,
                 "isRequired":     false,
                 "drawRedBorder":  false,
-                "dataSourceName": "tccData",
+                "dataSourceName":   "tccData",
+                "dataSource":         self.tccData,
                 "bindValue":      "heatCode"
             },
             {
@@ -132,7 +141,8 @@ export class TcDetailService {
                 "isReadOnly":     true,
                 "isRequired":     false,
                 "drawRedBorder":  false,
-                "dataSourceName": "tccData",
+                "dataSourceName":   "tccData",
+                "dataSource":         self.tccData,
                 "bindValue":      "traceCode"
             },
             {
@@ -143,14 +153,15 @@ export class TcDetailService {
                 "isReadOnly":     true,
                 "isRequired":     false,
                 "drawRedBorder":  false,
-                "dataSourceName": "tccData",
+                "dataSourceName":   "tccData",
+                "dataSource":         self.tccData,
                 "bindValue":      "receiverNum"
             }
         ];
         return tccMiddleView;
     }
 
-    getTccBottom () {
+    getTccBottom (self) {
         let tccBottomView: TipQaUiElement[] = [
             {
                 "id":             "useTraceBom",
@@ -160,7 +171,8 @@ export class TcDetailService {
                 "isReadOnly":     false,
                 "isRequired":     false,
                 "drawRedBorder":  false,
-                "dataSourceName": "tccData",
+                "dataSourceName":   "tccData",
+                "dataSource":         self.tccData,
                 "bindValue":      "useTraceBom"
             },
             {
@@ -171,7 +183,8 @@ export class TcDetailService {
                 "isReadOnly":     false,
                 "isRequired":     false,
                 "drawRedBorder":  false,
-                "dataSourceName": "tccData",
+                "dataSourceName":   "tccData",
+                "dataSource":         self.tccData,
                 "bindValue":      "usePickList"
             },
             {
@@ -182,7 +195,8 @@ export class TcDetailService {
                 "isReadOnly":     false,
                 "isRequired":     false,
                 "drawRedBorder":  false,
-                "dataSourceName": "tccData",
+                "dataSourceName":   "tccData",
+                "dataSource":         self.tccData,
                 "bindValue":      "ulComments"
             }
         ];

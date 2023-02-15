@@ -276,6 +276,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
         this.auditTrailComponent.componentSetter(element);
     }
     @ViewChild(TipDownloadFileComponent) tipDownloadFileComponent: TipDownloadFileComponent;
+    self: IpInspectResultComponent;
 
     constructor(public domain: IpInspectDomain, public ipTypeParamsDomain: IpTypeParamsDomain, public tipSharedService: TipSharedService,
         public ipInspectService: IpInspectService, public ipInspectResultService: ipInspectResultService,
@@ -289,6 +290,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
     }
     
     ngOnInit(): void {
+        this.self = this;
         this.ipInspectResultGridContainer = this.enums.IP_RESULT_TRACEABLE_CONTAINER;
         this.ipInspectResultNonTraceGridContainer = 'ipInspectResultNonTraceGridContainer';
         this.selectCriteriaGridContainer = 'selectCriteriaGridContainer';
@@ -3284,9 +3286,9 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
     }
 
     createTcForNonTraceableIp () {
-        this.tccTopView = this.ipInspectResultService.getTccTop();
-        this.tccMiddleView = this.tcDetailService.getTccMiddle(true);
-        this.tccBottomView = this.tcDetailService.getTccBottom();
+        this.tccTopView = this.ipInspectResultService.getTccTop(this);
+        this.tccMiddleView = this.tcDetailService.getTccMiddle(this, true);
+        this.tccBottomView = this.tcDetailService.getTccBottom(this);
         let combinedArrayOfAllSection = [ this.tccTopView, this.tccMiddleView, this.tccBottomView ];
         this.lookUpUIElementById = uiLayoutUtils.createAndLoadLookUpMap( combinedArrayOfAllSection );
         this.startCreateConfigForNonTraceableIp();
@@ -3376,9 +3378,9 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
     }
 
     createTc () {
-        this.tccTopView = this.tcDetailService.getTccTop();
-        this.tccMiddleView = this.tcDetailService.getTccMiddle(true);
-        this.tccBottomView = this.tcDetailService.getTccBottom();
+        this.tccTopView = this.tcDetailService.getTccTop(this);
+        this.tccMiddleView = this.tcDetailService.getTccMiddle(this, true);
+        this.tccBottomView = this.tcDetailService.getTccBottom(this);
         let combinedArrayOfAllSection = [ this.tccTopView, this.tccMiddleView, this.tccBottomView ];
         this.lookUpUIElementById = uiLayoutUtils.createAndLoadLookUpMap( combinedArrayOfAllSection );
         let dataGrid = this.ipInspectResultGrid.getGridInstance();
@@ -3408,6 +3410,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
         this.tccData.ipsn = this.domain.inspectDetails.ipRec.ipsn;
         this.tccData.partRevision = this.domain.inspectDetails.ipRec.partRevision ? this.domain.inspectDetails.ipRec.partRevision : this.snSetup ? this.snSetup.substPartRev : 'N/A';
         this.tccData.serialNumberList = [];
+        this.tccData.operationCode = "";
         //When only one row is selected
         if ( selectedRows.length == 1 && selectedRows[0].serialNum ) {
             this.tccData.serialNumber = selectedRows[0].serialNum;

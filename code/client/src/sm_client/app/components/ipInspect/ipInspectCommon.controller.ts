@@ -928,7 +928,7 @@ export class IpInspectCommonController extends BaseComponentController {
 
     checkSerialsForNcHoldStatusWorkflow(ipRec, serialList) {
         if (!serialList || serialList.length == 0) {
-            Promise.resolve([]);
+            return Promise.resolve([]);
         }
         let params = {
             "workOrder":     ipRec.workOrder,
@@ -2599,6 +2599,7 @@ export class IpInspectCommonController extends BaseComponentController {
                         }
                     }
                 }
+                return Promise.resolve([]);
             });
         } else {
             return Promise.resolve([]);
@@ -3761,6 +3762,7 @@ export class IpInspectCommonController extends BaseComponentController {
                         }
                     }
                 }
+                return Promise.resolve([]);
             });
         } else {
             return Promise.resolve([]);
@@ -3789,6 +3791,7 @@ export class IpInspectCommonController extends BaseComponentController {
                         this.customElementsDataforNC = data.customElementsData;
                     }
                 }
+                return Promise.resolve([]);
             });
         } else {
             return Promise.resolve([]);
@@ -3808,8 +3811,8 @@ export class IpInspectCommonController extends BaseComponentController {
                 }
             }
 
-            Promise.all(processPromiseList).then(()=>{
-                return;
+            return Promise.all(processPromiseList).then(()=>{
+                return Promise.resolve([]);
             });
         } else {
             return Promise.resolve([]);

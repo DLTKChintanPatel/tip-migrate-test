@@ -578,7 +578,7 @@ export class ipInspectResultService {
         return columns;
     }
 
-    getTccTop () {
+    getTccTop (self) {
         let tccTopView = [
             {
                 "id":               "tccOperationCode",
@@ -589,8 +589,9 @@ export class ipInspectResultService {
                 "isRequired":       false,
                 "drawRedBorder":    false,
                 "dataSourceName":   "tccData",
+                "dataSource":       self.tccData,
                 "bindValue":        "operationCode",
-                "ngClickEventName": "openOperationFind"
+                "ngClickEvent":     self.openOperationFind
             },
             {
                 "id":               "tccWorkOrder",
@@ -601,8 +602,9 @@ export class ipInspectResultService {
                 "isRequired":       true,
                 "drawRedBorder":    false,
                 "dataSourceName":   "tccData",
+                "dataSource":       self.tccData,
                 "bindValue":        "workOrder",
-                "ngClickEventName": "openTccWorkOrderFind",
+                "ngClickEventName":  self.openTccWorkOrderFind,
             },
             {
                 "id":               "tccPartNumber",
@@ -613,8 +615,9 @@ export class ipInspectResultService {
                 "isRequired":       true,
                 "drawRedBorder":    false,
                 "dataSourceName":   "tccData",
+                "dataSource":       self.tccData,
                 "bindValue":        "partNumber",
-                "ngClickEventName": "openTccPartFind"
+                "ngClickEventName": self.openTccPartFind
             },
             {
                 "id":             "tccPartRevision",
@@ -625,6 +628,7 @@ export class ipInspectResultService {
                 "isRequired":     true,
                 "drawRedBorder":  false,
                 "dataSourceName": "tccData",
+                "dataSource":      self.tccData,
                 "maxlength":      20,
                 "bindValue":      "partRevision"
             },

@@ -1452,32 +1452,6 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
         }
     }
 
-    // saveConfiguration () {
-    //     let tCode = this.domain.ipType.typeCode;
-    //     let typeRev = this.domain.ipType.typeRev;
-    //     let criticalView = this.getViewWithoutDataSources( this.criticalView );
-    //     let adminDrawerView = this.getViewWithoutDataSources( this.adminDrawerView );
-
-    //     let uiLayout = { "criticalView": criticalView, "adminDrawerView": adminDrawerView };
-    //     let uiLayoutString = angular.toJson( uiLayout ); //Angular toJson strips out any $$ properties.
-
-    //     let params = {
-    //         "loginId":      this.userData.loginId,
-    //         "screenName":   this.name,
-    //         "typeCode":     tCode,
-    // 		"typeRev": 		   typeRev,
-    //         "businessUnit": this.userData.businessUnit,
-    //         "layoutObject": uiLayoutString
-    //     };
-    //     $log.info( "UI Layout save obj:", params );
-    //     super.saveUILayout( params ).then( result =>{
-    //         if ( result.message ) {
-    //             this.warningMessage = "Error saving UI Layout. The layout was not saved. Error is: " + result.message;
-    //             angular.element( '#warningMess' ).modal( 'show' );
-    //         }
-    //     } );
-    // }
-
     /** Save UI layout configuration into the database */
     saveConfiguration() {
         //First save IP Type then use new revision of IP type to go with UI layout
@@ -2039,8 +2013,6 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
                         this.ipDataWasSaved();
                     });
                 }
-                //TODO
-                // this.loadUiLayout( self );
             }
         } );
     }
@@ -2363,11 +2335,11 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
                             data.elements[i].isCustomElement = true;
                             this.prepareElementToDisplay(data.elements[i]);
                             this.adminDrawerView.push(data.elements[i]);
-                            //TODO
                             this.customDataDivArray.push(data.elements[i].elementId);
                         }
                     }
                 }
+                return Promise.resolve([]);
             });
         } else {
             return Promise.resolve([]);
