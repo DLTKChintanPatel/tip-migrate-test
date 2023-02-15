@@ -13,7 +13,7 @@ import WorkOrderFindForm from '../../../common/workOrderFindForm/workOrderFindFo
 import OperationFindForm from '../../../common/operationFindForm/operationFindForm';
 import LoginIdFindForm from '../../../common/loginIdFindForm/loginIdFindForm';
 import ZoomMemoForm from '../../../common/zoomMemoForm/zoomMemoForm';
-import StandardTextFindForm from '../../../common/standardTextFindForm/standardTextFindForm';
+import StandardTextFindFormModule from '../../../common/standardTextFindForm/standardTextFindForm';
 
 import riFaiInspectComponent from './riFaiInspect.component';
 import riFaiInspectService from './riFaiInspect.svc';
@@ -21,7 +21,7 @@ import riFaiInspectService from './riFaiInspect.svc';
 let riFaiInspect = angular.module( 'rifaiinspect', [
     'ui.router', 'dx', 'ngSanitize', 'app.common', 'grid', 'loginidfindform',
     'partnumberfindform', 'factoryfindform', 'workorderfindform', 'operationfindform',
-    'zoommemoform', 'standardtextfindform'
+    'zoommemoform', StandardTextFindFormModule.name
 ] )
     .config( ( $stateProvider, $urlRouterProvider )=>{
         $urlRouterProvider.otherwise( '/' );

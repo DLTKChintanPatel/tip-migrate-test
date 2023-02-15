@@ -12,7 +12,7 @@ import WorkOrderFindForm from '../../common/workOrderFindForm/workOrderFindForm'
 import OperationFindForm from '../../common/operationFindForm/operationFindForm';
 import LoginIdFindForm from '../../common/loginIdFindForm/loginIdFindForm';
 import ZoomMemoForm from '../../common/zoomMemoForm/zoomMemoForm';
-import StandardTextFindForm from '../../common/standardTextFindForm/standardTextFindForm';
+import StandardTextFindFormModule from '../../common/standardTextFindForm/standardTextFindForm';
 
 import faiInspectComponent from './faiInspect.component';
 import faiInspectService from './faiInspect.svc';
@@ -20,7 +20,7 @@ import faiInspectService from './faiInspect.svc';
 let faiInspect = angular.module( 'faiinspect', [
     'ui.router', 'dx', 'ngSanitize', 'app.common', 'grid', 'loginidfindform',
     'partnumberfindform', 'factoryfindform', 'workorderfindform', 'operationfindform',
-    'zoommemoform', 'standardtextfindform'
+    'zoommemoform', StandardTextFindFormModule.name
 ] )
     .config( ( $stateProvider, $urlRouterProvider )=>{
         $urlRouterProvider.otherwise( '/' );

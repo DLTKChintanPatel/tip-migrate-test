@@ -7,14 +7,14 @@ import gtProcessPmResultsComponent from './gtProcessPmResults.component';
 import gtProcessPmResultsService from './gtProcessPmResults.svc';
 import infoDrilldownForm from '../../../common/infoDrilldownForm/infoDrilldownForm';
 import LinkedNcCreationPrompt from '../../../common/linkedNcCreationPrompt/linkedNcCreationPrompt';
-import standardTextFindForm from '../../../common/standardTextFindForm/standardTextFindForm';
+import StandardTextFindFormModule from '../../../common/standardTextFindForm/standardTextFindForm';
 import assetNumberFindForm from '../../../common/assetNumberFindForm/assetNumberFindForm';
 import locationFindForm from '../../../common/locationFindForm/locationFindForm';
 import SupplierFindForm from '../../../common/supplierFindForm/supplierFindForm';
 import maintenanceDetailsModule from '../../../gageAndTool/common/maintenanceDetails/maintenanceDetails';
 
 let GtProcessPmResults = angular.module('gtProcessPmResults', [
-    'ui.router', 'dx', 'ngSanitize', 'app.common', 'grid', 'standardtextfindform', 'assetnumberfindform', 'locationfindform', maintenanceDetailsModule.name,
+    'ui.router', 'dx', 'ngSanitize', 'app.common', 'grid', StandardTextFindFormModule.name, 'assetnumberfindform', 'locationfindform', maintenanceDetailsModule.name,
     infoDrilldownForm.name,
     LinkedNcCreationPrompt.name,
     SupplierFindForm.name
