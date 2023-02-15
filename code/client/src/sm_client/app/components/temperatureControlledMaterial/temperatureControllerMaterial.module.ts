@@ -6,7 +6,7 @@ import { TcmTransactionInModule } from "./tcmTransactionInAngular/tcmTransaction
 import { ViewAllocationsModule } from "./viewAllocations/viewAllocations.module";
 import { TcmWorkOrderRelationModule } from "./tcmWorkOrderRelationAngular/tcmWorkOrderRelation.module";
 import { ImSetupModule } from "./imSetup/imSetup.module";
-import { InventoryMasterModule } from "./inventoryMasterAngular/inventoryMaster.module";
+import { InventoryMasterModule } from "./inventoryMaster/inventoryMaster.module";
 
 @NgModule({
   imports: [
