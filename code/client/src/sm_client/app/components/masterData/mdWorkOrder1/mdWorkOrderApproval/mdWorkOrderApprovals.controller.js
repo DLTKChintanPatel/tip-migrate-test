@@ -1,5 +1,5 @@
 'use strict';
-import masterDataController from './../../masterData.controller';
+import masterDataController from '../../masterData.controller';
 
 class mdWorkOrderApprovalsController extends masterDataController {
     constructor(woBOMService, dataService, $state, mdworkorderdomain, $stateParams, $q, $scope, $location, $timeout) {
