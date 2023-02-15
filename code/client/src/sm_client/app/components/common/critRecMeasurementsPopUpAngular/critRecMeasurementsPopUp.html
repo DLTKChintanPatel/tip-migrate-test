@@ -1,4 +1,4 @@
-
+<!-- --ignore-html-conversion -->
 <div class="modal2" #critRecMeasurementPopUp id="critRecMeasurementPopUp" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="width: 75%;top:-60px">
         <div class="modal-content">
@@ -12,7 +12,7 @@
                             <button class="btn btn-md btn-sm btn-default" (click)="zoomOut()" [disabled]="zoom <= 1"><i class="fa fa-search-minus noMargin"></i></button>
                             <button class="btn btn-md btn-sm btn-default" (click)="zoomIn()" [disabled]=""><i class="fa fa-search-plus noMargin"></i></button>
                             <!--image-->
-                            <div id="ipImageDiv" style='height:390px; overflow: hidden; width:100%'>
+                            <div  #ipImageDiv id="ipImageDiv" style='height:390px; overflow: hidden; width:100%'>
                                 <div id='ipInspectionImageDiv' style='display:inline-block;width:100%; height:inherit' >
                                     <img [src]="imageUrl" id="ipInspectionImage" style="height:inherit;display: block; margin-left: auto;margin-right: auto; height: 300px;" />
                                 </div>

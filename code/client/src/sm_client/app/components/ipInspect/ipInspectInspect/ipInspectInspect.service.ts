@@ -53,9 +53,7 @@ export  class IpInspectInspectService {
         );
     }
 
-    // getMemoHistText(params) {
-    //     return this.dataService.getMemoHistText(params).then(data => data.data);
-    // }
+
 
     getMemoHistText(params: MemoRequestDTO) {
         return this.angularDataService.getMemoHistText(params).pipe(
@@ -63,9 +61,7 @@ export  class IpInspectInspectService {
         );
     }
 
-    // ipInsertCommonCriteria(params) {
-    //     return this.dataService.ipInsertCommonCriteria(params).then(data => data.data);
-    // }
+
 
     ipInsertCommonCriteria(params: InsertCommonCriteriaRequestDTO) {
         return this.angularDataService.ipInsertCommonCriteria(params).pipe(
@@ -73,9 +69,7 @@ export  class IpInspectInspectService {
         );
     }
 
-    // ipDeleteCriteria(params) {
-    //     return this.dataService.ipDeleteCriteria(params).then(data => data.data);
-    // }
+
 
     ipDeleteCriteria(params: DeleteInspectionRowRequestDTO) {
         return this.angularDataService.ipDeleteCriteria(params).pipe(
@@ -84,19 +78,13 @@ export  class IpInspectInspectService {
     }
 
 
-    // listActionCodes(params) {  //implemented
-    //     return this.dataService.listActionCodes(params).then(result => result.data);
-    // }
+
 
     listActionCodes(params: ActionCodeListRequestDTO) {
         return this.angularDataService.listActionCodes(params).pipe(
             map(response => response.body)
         );
     }
-
-    // listFindingCodes(params) { // implemented
-    //     return this.dataService.listFindingCodes(params).then(result => result.data);
-    // }
 
 
     listFindingCodes(params: FindingCodeListRequestDTO) {
@@ -105,7 +93,7 @@ export  class IpInspectInspectService {
         );
     }
 
-    //TODO: Need migration check
+    //TODO:
     // validateToolNumber(toolNum, criteriaRow, toolUsage, skillsToEmpList, gageValidate, lang) {
     //     var deferred = this.$q.defer();
     //     let validation = {};
@@ -138,7 +126,6 @@ export  class IpInspectInspectService {
     }
 
     doToolValidation(toolNum, gageValidate, lang) {
-        //have to check later(arman)
         return firstValueFrom( this.angularDataService.validateToolNumber(toolNum, gageValidate)).then( response => {
             let result = response.body;
             let message = lang[result.message] ? lang[result.message] : result.message;

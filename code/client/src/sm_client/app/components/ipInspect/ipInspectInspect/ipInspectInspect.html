@@ -450,10 +450,10 @@
          'tip-green-background': options.data.measure !== null && options.data.measure !== undefined && !options.data.isMeasurementFailed,
          'tip-red-background': options.data.measure !== null && options.data.measure !== undefined  && options.data.isMeasurementFailed}">
         {{options.value}}
-        <i  *ngIf="options.data.measurementType == 'V'
-        && options.data.toleranceType == 'P'
-        && (options.data.charDimProperties != null && options.data.charDimProperties != '')"
-
+        <i
+            *ngIf="options.data.measurementType == 'V'
+            && options.data.toleranceType == 'P'
+            && (options.data.charDimProperties != null && options.data.charDimProperties != '')"
             class="fa fa-ellipsis-v pull-right cell-findform"
             (click)="openRecordMeasurementPopUp(options.rowIndex)">
         </i>
@@ -493,7 +493,7 @@
 </ng-template>
 
 
-<tip-common-criteria-find-form [lang]="vari[0]" (onOkClicked)="commonCriteriaFindFormGridClickOK($event)">
+<tip-common-criteria-find-form [lang]="vari[0]" *ngIf="commonCriteriaFindForm.componentLoaded" (onOkClicked)="commonCriteriaFindFormGridClickOK($event)">
 
 </tip-common-criteria-find-form>
 
@@ -519,9 +519,12 @@
 <tip-skill-level-override [lang]="vari[0]" (onOkClicked) = "skillValidationDone($event)">
 
 </tip-skill-level-override>
+<tip-crit-rec-measurements-pop-up-angular [lang]="vari[0]" *ngIf="critRecMeasurementPopUp.componentLoaded" (onOkClicked) = "recordMeasurementPopUpOkClicked($event)"></tip-crit-rec-measurements-pop-up-angular>
+
 
 <!--//to do(arman)- these two directive are not migrated to Angular.-->
 <!--<tipcritrecmeasurementspopup lang='vari[0]' *ngIf="findFormLoaded.critRecordMeasurement" pagescope='vm'></tipcritrecmeasurementspopup>-->
+
 <!--<tipcritassetusageentry lang='vari[0]' pagescope='vm'></tipcritassetusageentry>-->
 
 

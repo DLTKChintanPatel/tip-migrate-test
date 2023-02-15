@@ -58,6 +58,7 @@ import {LocationFindFormComponent} from "../../common/findFormAngular/locationFi
 import {first} from "rxjs/operators";
 import { CustomElementGetRequestDTO } from 'src/sm_client/app/common/dataservice/dto/customElementGetRequestDTO.model';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
+import { TipZoomMemoFormComponent } from '../../common/tipZoomMemoForm/tipZoomMemoForm.component';
 
 @Component({
     selector: 'ip-inspect-ident',
@@ -85,6 +86,7 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
     isFromAmUIConfig:boolean;
     hasCustomElement:boolean;
     tipUiSortableOptions: TipUiSortableOptions;
+    @ViewChild(TipZoomMemoFormComponent) zoomMemoForm: TipZoomMemoFormComponent;
     auditTrailComponent = new LazyLoadedChildHelper<TipAuditTrailComponent>();
     @ViewChild(TipAuditTrailComponent) set auditTrailComponentInit(element: TipAuditTrailComponent) {
         this.auditTrailComponent.componentSetter(element);
@@ -2000,9 +2002,7 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
     }
 
     openZoomMemoForm ( element ) {
-        // this.zoomElement = element;
-        // angular.element( "#zoomMemo" ).modal( "show" );
-        // openZoomMemoForm( this );
+        this.zoomMemoForm.openZoomMemoForm(element);
     }
 
     saveIpIdent () {
@@ -2364,7 +2364,7 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
                             this.prepareElementToDisplay(data.elements[i]);
                             this.adminDrawerView.push(data.elements[i]);
                             //TODO
-                            //this.customDataDivArray.push(data.elements[i].id);
+                            this.customDataDivArray.push(data.elements[i].elementId);
                         }
                     }
                 }

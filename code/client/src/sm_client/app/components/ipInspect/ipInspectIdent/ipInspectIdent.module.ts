@@ -31,6 +31,7 @@ import { TipQaUiLabelModule } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui
 import { GridModule } from "../../tipBasicComponents/grid/grid.module";
 import {LocationFindFormModule} from "../../common/findFormAngular/locationFindForm/locationFindForm.module";
 import {IpInspectIdentService} from "./ipInspectIdent.service";
+import { TipZoomMemoFormModule } from "../../common/tipZoomMemoForm/tipZoomMemoForm.module";
 
 
 
@@ -69,6 +70,7 @@ import {IpInspectIdentService} from "./ipInspectIdent.service";
         TipUiSortableModule,
         TipQaUiLabelModule,
         LocationFindFormModule,
+        TipZoomMemoFormModule,
     ],
     providers: [IpInspectIdentService],
     declarations: [IpInspectIdent]

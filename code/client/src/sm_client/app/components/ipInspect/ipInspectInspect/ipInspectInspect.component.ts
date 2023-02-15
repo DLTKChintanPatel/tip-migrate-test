@@ -61,6 +61,7 @@ import { GActionCodes } from 'src/sm_client/app/common/dataservice/domain/gActio
 import { GFindingCodes } from 'src/sm_client/app/common/dataservice/domain/gFindingCodes.model';
 import { map } from 'rxjs/operators';
 import { QIFUploadDTO } from 'src/sm_client/app/common/dataservice/dto/qIFUploadDTO.model';
+import { TipCritRecMeasurementPopUpComponent } from '../../common/critRecMeasurementsPopUpAngular/critRecMeasurementsPopUp.component';
 var inputElem = null;
 
 @Component({
@@ -173,6 +174,11 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
     skillValidationFindForm = new LazyLoadedChildHelper<TipSkillValidationComponent>();
     @ViewChild(TipSkillValidationComponent) set SkillValidationFindFormInit(e: TipSkillValidationComponent) {
         this.skillValidationFindForm.componentSetter(e);
+    }
+
+    critRecMeasurementPopUp = new LazyLoadedChildHelper<TipCritRecMeasurementPopUpComponent>();
+    @ViewChild(TipCritRecMeasurementPopUpComponent) set CritRecMeasurementPopUpInit(e: TipCritRecMeasurementPopUpComponent) {
+        this.critRecMeasurementPopUp.componentSetter(e);
     }
 
     @ViewChild("InstructionsCommentsTextEditor") instructionsCommentsTextEditor: DxHtmlEditorComponent;
@@ -1668,7 +1674,7 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
         let userData = super.getUser().getUserData();
         var timeStamp = userData.firstName + ' ' + userData.lastName + ' ' + currentTime + "\n\n";
          //TODO: HAVE TO CHECK
-        //this.resultEditor.insertText(0, timeStamp, {});
+        this.resultEditor.insertText(0, timeStamp, {});
         this.changedMemotext();
     }
 
@@ -2917,7 +2923,7 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
             let  dataGrid = this.customDataGrid?.getGridInstance();
             this.customDataCalcGridInstance = e.component;
         };
-        //TODO
+
         gridConfig['onEditorPreparing'] = (e) => {
             if (e.row && e.row.data) {
                 e.component.selectRowsByIndexes([ e.row.rowIndex ]);
@@ -3512,16 +3518,17 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
     }
 
     openRecordMeasurementPopUp(rowIndex) {
-        // let dataGrid = this.dataGrid.getGridInstance();
-        // let row = dataGrid.getVisibleRows()[rowIndex];
-        // this.findFormLoaded.critRecordMeasurement = true;
-        // // to do(arman) will be migrate when <tipcritrecmeasurementspopup> directive migrate.
-        // // this.timeout(() => {
-        // //     openCritRecMeasurementPopUp(this, "IP", row.data.attachment, JSON.parse(row.data.charDimProperties));
-        // // }, 0);
+        let dataGrid = this.dataGrid.getGridInstance();
+        let row = dataGrid.getVisibleRows()[rowIndex];
+        this.findFormLoaded.critRecordMeasurement = true;
+        this.critRecMeasurementPopUp.loadComponent().then( (element) => {
+           element.openCritRecMeasurementPopUp("IP", row.data.attachment, isNullOrEmpty(row.data.charDimProperties) ? null : JSON.parse(row.data.charDimProperties));
+        });
     }
 
-    recordMeasurementPopUpOkClicked(value, charDimProperties) {
+    recordMeasurementPopUpOkClicked(data) {
+        let value = data.truePosition;
+        let charDimProperties = data.charDimData;
         if (value != this.domain.selectedCriteria.measure) {
             this.domain.selectedCriteria.measure = value != null ? value : null;
             this.setHasChanged();

@@ -15,6 +15,7 @@ import {TipAttachmentBarModule} from "../../tipBasicComponents/tip-attachment-ba
 import {GridModule} from "../../tipBasicComponents/grid/grid.module";
 import {DxHtmlEditorModule} from "devextreme-angular";
 import {IpInspectInspectService} from "./ipInspectInspect.service";
+import { CritRecMeasurementPopUpModule } from "../../common/critRecMeasurementsPopUpAngular/critRecMeasurementsPopUp.module";
 
 
 
@@ -37,6 +38,7 @@ import {IpInspectInspectService} from "./ipInspectInspect.service";
         TipAttachmentBarModule,
         GridModule,
         DxHtmlEditorModule,
+        CritRecMeasurementPopUpModule
 
 
     ],

@@ -1277,8 +1277,8 @@ export class IpInspectCommonController extends BaseComponentController {
 
     localCreateValidate () {
         let list = [];
-        for ( let key in this.lookUpCreateElementById ) {
-            let item = this.lookUpCreateElementById[key];
+        for ( let key of this.lookUpCreateElementById.keys() ) {
+            let item = this.lookUpCreateElementById.get(key);
             if ( item.isRequired === true && item.dataSource && !item.dataSource[item.bindValue] ) {
                 list.push(this.vari[0][item.displayLabelID]);
                 item.drawRedBorder = true;
