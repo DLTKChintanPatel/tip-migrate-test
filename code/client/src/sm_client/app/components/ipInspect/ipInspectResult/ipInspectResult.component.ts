@@ -18,7 +18,7 @@ import { IpInspectService } from '../ipInspect.service';
 import { ipInspectResultService } from './ipInspectResult.service';
 import { NotificationService } from 'src/sm_client/app/common/notification/notification.svc';
 import { TipSfeClockComponent } from '../../common/tipSfeClockAngular/tipSfeClock.component';
-import { IpTypeParamsDomain } from '../../ipInspectAdministration/IpTypeParams/ipTypeParams.domain';
+import { IpTypeParamsDomain } from '../../ipInspectAdministration/ipTypeParams/ipTypeParams.domain';
 import { TcDetailService } from 'src/sm_client/app/components/traceableConfiguration/tcDetail/tcDetail.service';
 import { BasicDropdownElement } from 'src/sm_client/app/types/tipBasicTypes';
 import { InspectionCriteriaDTO } from 'src/sm_client/app/common/dataservice/dto/inspectionCriteriaDTO.model';

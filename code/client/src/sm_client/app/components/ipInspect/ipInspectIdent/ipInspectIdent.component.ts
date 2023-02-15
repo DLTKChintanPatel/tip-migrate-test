@@ -41,7 +41,7 @@ import {IpRecordToProcDTO} from "../../../common/dataservice/dto/ipRecordToProcD
 import {SerialDTO} from "../../../common/dataservice/dto/SerialDTO.model";
 import {TipQaUiElement} from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
 import {TipUiSortableOptions} from "../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component";
-import {IpTypeParamsDomain} from "../../ipInspectAdministration/IpTypeParams/IpTypeParams.domain";
+import {IpTypeParamsDomain} from "../../ipInspectAdministration/ipTypeParams/ipTypeParams.domain";
 import {IpInspectCommonController} from "../ipInspectCommon.controller";
 import {uiLayoutUtils} from "../../../utils/uiLayoutUtils";
 import {WorkOrderFindFormComponent} from "../../common/findFormAngular/workOrderFindForm/workOrderFindForm.component";

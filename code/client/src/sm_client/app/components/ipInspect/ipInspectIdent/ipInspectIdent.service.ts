@@ -7,7 +7,7 @@ import {map} from "rxjs/operators";
 import {ItemMasterRequestDTO} from "../../../common/dataservice/dto/itemMasterRequestDTO.model";
 import {Injectable} from "@angular/core";
 import {IpInspectDomain} from "../ipInspect.domain";
-import {IpTypeParamsDomain} from "../../ipInspectAdministration/IpTypeParams/IpTypeParams.domain";
+import {IpTypeParamsDomain} from "../../ipInspectAdministration/ipTypeParams/ipTypeParams.domain";
 import { IpCheckSkipLotRecordRequestDTO } from 'src/sm_client/app/common/dataservice/dto/ipCheckSkipLotRecordRequestDTO.model';
 import { FindFormProjectListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/findFormProjectListRequestDTO.model';
 import { CustomElementGetRequestDTO } from 'src/sm_client/app/common/dataservice/dto/customElementGetRequestDTO.model';

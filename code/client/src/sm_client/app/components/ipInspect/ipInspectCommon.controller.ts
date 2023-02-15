@@ -15,7 +15,7 @@ import {
 import {cancelAttachmentBars, saveAttachmentBars} from "../attachmentBar/attachmentBar";
 import {openNcWorkflowHoldStatusPrompt} from "../common/ncWorkFlowHoldStatusPrompt/ncWorkflowHoldStatusPrompt.controller";
 import {TipAttachmentBarComponent, TipAttachmentSettings} from "../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
-import {IpTypeParamsDomain} from "../ipInspectAdministration/IpTypeParams/IpTypeParams.domain";
+import {IpTypeParamsDomain} from "../ipInspectAdministration/ipTypeParams/ipTypeParams.domain";
 import {
     isNullOrEmpty,
     isNullOrEmptyString,

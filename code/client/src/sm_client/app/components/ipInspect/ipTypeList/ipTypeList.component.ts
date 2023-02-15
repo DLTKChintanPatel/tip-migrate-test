@@ -7,7 +7,7 @@ import {IpTypeListService} from "./ipTypeList.service";
 import {IpInspectDomain} from "../ipInspect.domain";
 import {TipSharedService} from "../../../sharedTools/tipSharedService.service";
 import {NotificationService} from "../../../common/notification/notification.svc";
-import {IpTypeParamsDomain} from "../../ipInspectAdministration/IpTypeParams/IpTypeParams.domain";
+import {IpTypeParamsDomain} from "../../ipInspectAdministration/ipTypeParams/ipTypeParams.domain";
 import {IpInspectService} from "../ipInspect.service";
 import {TipGridConfig} from "../../tipBasicComponents/grid/grid.types";
 import {IpType} from "../../../common/dataservice/domain/ipType.model";

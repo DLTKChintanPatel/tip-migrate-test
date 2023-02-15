@@ -15,7 +15,7 @@ import MessageDialogBoxService from '../messageDialogBox/messageDialogBox.servic
 import { UIRouter } from '@uirouter/core';
 import { StateInfoService } from '../../common/stateInfoService/stateInfoService.service';
 import { TipGridColumn, TipGridConfig } from '../tipBasicComponents/grid/grid.types';
-import { IpTypeParamsDomain } from '../ipInspectAdministration/IpTypeParams/ipTypeParams.domain';
+import { IpTypeParamsDomain } from '../ipInspectAdministration/ipTypeParams/ipTypeParams.domain';
 import { GridComponent, getGridInstance, gridGetRowIndexByKey, gridDeleteRow, gridSaveEditData } from '../tipBasicComponents/grid/grid.component';
 import { uiLayoutUtils } from "src/sm_client/app/utils/uiLayoutUtils";
 import { TipAttachmentSettings } from '../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';

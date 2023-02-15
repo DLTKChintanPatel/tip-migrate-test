@@ -23,7 +23,7 @@ import {any} from "@uirouter/angular";
 import {IpInspectIdentService} from "../ipInspectIdent/ipInspectIdent.service";
 import {NotificationService} from "../../../common/notification/notification.svc";
 import {IpCritRequiredToolsExtended, IpInspectDomain, IPInspectionResponseDTOExtended} from "../ipInspect.domain";
-import {IpTypeParamsDomain} from "../../ipInspectAdministration/IpTypeParams/IpTypeParams.domain";
+import {IpTypeParamsDomain} from "../../ipInspectAdministration/ipTypeParams/ipTypeParams.domain";
 import {IpInspectService} from "../ipInspect.service";
 import {IpInspectInspectService} from "./ipInspectInspect.service";
 import {GridComponent, gridDeleteRow, gridGetRowIndexByKey, gridGetSelectedRowsDataAll, gridSaveEditData} from "../../tipBasicComponents/grid/grid.component";

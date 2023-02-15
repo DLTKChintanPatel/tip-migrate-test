@@ -25,7 +25,7 @@ import { NotificationService } from 'src/sm_client/app/common/notification/notif
 import { ItemMasterControlFindFormComponent } from '../../common/findFormAngular/itemMasterControlForm/itemMasterControlForm.component';
 import { TipSfeClockComponent } from '../../common/tipSfeClockAngular/tipSfeClock.component';
 import { QueryBuilderConfig, QueryBuilderField, QueryBuilderQueryType, QueryParamsType, QuerySourceType } from '../../tipBasicComponents/query-builder/query-builder.types';
-import { IpTypeParamsDomain } from '../../ipInspectAdministration/IpTypeParams/ipTypeParams.domain';
+import { IpTypeParamsDomain } from '../../ipInspectAdministration/ipTypeParams/ipTypeParams.domain';
 import { TipGridDataSource } from '../../tipBasicComponents/grid/gridDataSource.util';
 
 @Component({

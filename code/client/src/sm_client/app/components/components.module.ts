@@ -84,7 +84,7 @@ import { IpGlobalParamsModule } from "./ipInspectAdministration/ipGlobalParams/i
 import {IpSkipLotModule} from "./ipInspectAdministration/ipSkipLot/ipSkipLot.module";
 import { ProcedureToCommonRelationModule } from "./codeMaintenance/procedureToCommonRelation/procedureToCommonRelation.module";
 import { RiDefaultCriteriaModule } from "./riAdministration/riDefaultCriteria/riDefaultCriteria.module";
-import { IpTypeParamsModule } from "./ipInspectAdministration/IpTypeParams/IpTypeParams.module";
+import { IpTypeParamsModule } from "./ipInspectAdministration/ipTypeParams/ipTypeParams.module";
 import {OperationToCommonRelationModule} from "./operationToCommonRelation/operationToCommonRelation.module";
 import { MotdModule } from "./accessControl/acAdministration/acGeneral/motd/motd.module";
 import { WorkOrderTravellerModule } from "./workOrderTraveller/workOrderTraveller.module";
