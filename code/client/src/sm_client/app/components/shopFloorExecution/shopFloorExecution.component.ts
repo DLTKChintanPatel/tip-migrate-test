@@ -9,6 +9,10 @@ import MessageDialogBoxService from '../messageDialogBox/messageDialogBox.servic
 import { GRID_CONTAINERS_GENERIC_NAMES } from "../common/enums-angular";
 import { TipBooleanType } from 'src/sm_client/app/types/tipBasicTypes.ts';
 import $log from 'hlog';
+import { showModal } from '../../utils/htmlComponentUtils';
+import { AngularDataService } from '../../common/dataservice/angularDataService.service';
+import { TipQaUiElement } from '../tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
+import { TipAttachmentSettings } from '../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 
 @Component({
     selector: 'shop-floor-execution',
@@ -17,6 +21,7 @@ import $log from 'hlog';
 export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonController implements OnInit, OnDestroy, AfterViewInit {
     domain: ShopFloorExecutionDomain;
     messageDialogBoxService: MessageDialogBoxService;
+    angularDataService: AngularDataService;
     clockOnActive: boolean;
     customDataLoadStatus: Map<string, boolean> = new Map();
     pieceLevelDataCaptureGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
@@ -65,6 +70,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     lowerLevelRowsSelected: boolean = false;
     lowerLevelTransactMaterialRowsSelected: boolean = false;
     disableDeletePieceRow: boolean = true;
+    allowSupervisorOverride: boolean = true;
     timeLapseInfoGridDataCollection: any;
     targetRow: any = null;
     maxSequence: any = null;
@@ -72,6 +78,59 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     sfeNCAccess: boolean;
     sfeTestAccess: boolean;
     snTcAccess: boolean;
+    allowQEPartFind: boolean;
+    witnessComments: string = "";
+    witnessQuantity: number = 0;
+    witnessCompleteQuantity: number = 0;
+    witnessSerialSet: boolean = false;
+    originalWitnessedList: any[] = [];
+    originalNonWitnessedList: any[] = [];
+    tempWitnessedList: any[] = [];
+    tempNonWitnessedList: any[] = [];
+    witnessSerialNumbers: any[] = [];
+    witnessLoginId: string = "";
+    nonWitnessSerialNumbers: any[] = [];
+    witnessSkillLevelList: any[] = [];
+    witnessClockState = null;
+    opValidateSkillFor: string = "";
+    tempCompleteWitnessSerials: any[];
+    tempInventoryGridData: any = {};
+    materialExpirSupOverrides: any[] = [];
+    expirationWarningFromMaterialAllocationLoad: boolean = false;
+    overConsumptionAuthorizationFromTransactionModal: boolean = false;
+    overrideInv: boolean = false;
+    showDetailsForQty: boolean = false;
+    suppressingMatAllocForInventory: boolean = false;
+    tempInventoryItemData: any = {};
+    hasSelectedLotCode: boolean = false;
+    selectedLotCode: any = null;
+    selectedSerialNumber: any = null;
+    selectedLotCodeDisabled: boolean = true;
+    warnMultipleLl: boolean = false;
+    warnInvalidPnSnV: boolean = false;
+    warnInvalidPnSnL: boolean = false;
+    productIdentReport: any = {};
+    issuedQuantityMap: Map<any, any> = new Map();
+    ignoreActionItemValidationWhenCompleting: boolean = false;
+    inventoryCheckCalledInternally: boolean = false;
+    lowerLevelIdToElementMap: any = {};
+    multiSelectedStepsForOperations: any[] = [];
+    completedSteps: any[] = [];
+    isValidationNeededOnStepSelectionChanged: boolean = true;
+    sfeEntryStateParams: any;
+    allowQEFind: boolean = true;
+    QEValue: string = "";
+    serialNumbersDisabled: boolean = true;
+    isNcNumberDisabled: boolean = true;
+    laborTypeDisable: boolean = false;
+    witnessCommentsTextElement: TipQaUiElement;
+    witnessHistCommentsTextElement: TipQaUiElement;
+    refreshPromise: Promise<void>;
+    operationAttachSettings: TipAttachmentSettings;
+    lowerLevelAttachSettings: TipAttachmentSettings;
+    workOrderAttachSettings: TipAttachmentSettings;
+    machineRetrievalMethods: Map<string, string>;
+    notificationService: NotificationService;
 
     constructor(shopfloorexecutiondomain: ShopFloorExecutionDomain, shopfloorexecutionservice: ShopFloorExecutionService, 
             tipSharedService: TipSharedService, private tcDetailService: tcDetailService, notificationService: NotificationService) {
@@ -79,9 +138,11 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         $log.info("shopFloorExecution");
         this.domain = shopfloorexecutiondomain;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
+        this.angularDataService = tipSharedService.angularDataService;
         this.domain.serialNumbers = null;
         this.pieceLevelDataCaptureGridContainer = GRID_CONTAINERS_GENERIC_NAMES.PIECE_LEVEL_DATA_CAPTURE_GRID;
         this.dataService = tipSharedService.dataService;
+        this.notificationService = notificationService;
         // dropdown values for software types in TC for shop data
         this.softwareTypes = [
             { "ID": 'N', "Name": "N/A", "SOFTREQ": 'F' },
@@ -118,154 +179,8 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         this.witnessHistContainer = GRID_CONTAINERS_GENERIC_NAMES.SFE_WITNESS_HISTORY_GRID_CONTAINER;
         this.duplicateInventoryForTcLowerGridContainer = GRID_CONTAINERS_GENERIC_NAMES.DUPLICATE_INVENTORY_FOR_TC_LOWER_GRID_CONTAINER;
         this.duplicateInventoryForTcLowerGridGenericName = GRID_CONTAINERS_GENERIC_NAMES.DUPLICATE_INVENTORY_FOR_TC_LOWER_GRID_GENERIC_NAME;
+        this.domain.sfeOperationsListGenericName = GRID_CONTAINERS_GENERIC_NAMES.SFE_OPERATIONS_LIST_GENERIC_NAME;
        
-
-        this.domain.sfeOperationsgridCanEdit = false;
-        this.allowSupervisorOverride = true;
-        this.initializeSfeHeaderInfo();
-
-        this.allowQEPartFind = this.userData.consolidatedSecurityGroup.itarAllowFindPartForm == 'T';
-        this.domain.sfeOperationsListGenericName = this.enums.SFE_OPERATIONS_LIST_GENERIC_NAME;
-
-        this.domain.fullScreenDisable = true;
-        if (!this.domain.witness) {
-            this.domain.witness = {
-                "loginId": "",
-            };
-        }
-        this.domain.disableReverseFunction = true;
-        this.domain.showCurrentStepOrderOnlySelected = this.getCachedCurrentStepOrderOnlySelectedValue();
-        this.witnessComments = "";
-        this.witnessQuantity = 0;
-        this.witnessCompleteQuantity = 0;
-        this.witnessSerialSet = false;
-        this.originalWitnessedList = [];
-        this.originalNonWitnessedList = [];
-        this.tempWitnessedList = [];
-        this.tempNonWitnessedList = [];
-        this.witnessSerialNumbers = [];
-        this.witnessLoginId = "";
-        this.nonWitnessSerialNumbers = [];
-        this.witnessSkillLevelList = [];
-        this.witnessClockState = null;
-
-        this.opValidateSkillFor = "";
-        this.tempCompleteWitnessSerials;
-        this.tempInventoryGridData = {};
-        this.materialExpirSupOverrides = [];
-        this.expirationWarningFromMaterialAllocationLoad = false;
-        this.overConsumptionAuthorizationFromTransactionModal = false;
-        this.workOrderMRUValues = this.dataService.getMRUList("workOrderMRU");
-        let self = this;
-        this.domain.sfeOperationQuickGridConfig = {};
-        this.overrideInv = false;
-        this.showDetailsForQty = false;
-        this.suppressingMatAllocForInventory = false;
-        this.tempInventoryItemData = {};
-        this.hasSelectedLotCode = false;
-        this.selectedLotCode = null;
-        this.selectedSerialNumber = null;
-        this.selectedLotCodeDisabled = true;
-        this.warnMultipleLl = false;
-        this.warnInvalidPnSnV = false;
-        this.warnInvalidPnSnL = false;
-        this.domain.opQuickGridDoNotSelectRow = false;
-        this.productIdentReport = {};
-        this.issuedQuantityMap = new Map();
-        this.domain.sfeClockWarningShownOnStateChange = false;
-        this.ignoreActionItemValidationWhenCompleting = false;
-        this.domain.completionMemoTextCache = null;
-        this.inventoryCheckCalledInternally = false;
-        this.lowerLevelIdToElementMap = {};
-        this.multiSelectedStepsForOperations = [];
-        this.completedSteps = [];
-        this.isValidationNeededOnStepSelectionChanged = true;
-        this.domain.isMultipleOperationStepSelected = false;
-        if (this.vari) {
-            if (this.domain.QEChoices.length == 0) {
-                this.buildQuickEntry(this.vari[0]);
-            }
-            this.domain.sfeOperationQuickGridConfig = this.OperationQuickGetGridConfig(this);
-        } else {
-            $scope.$on('LANGUAGE_READY', function () {
-                self.vari = self.dataService.returnLanguage();
-                if (self.domain.QEChoices.length == 0) {
-                    self.buildQuickEntry(self.vari[0]);
-                }
-                self.domain.sfeOperationQuickGridConfig = self.OperationQuickGetGridConfig(self);
-            });
-        }
-
-        super.activate();
-
-        $scope.$on('UPDATE_LANG', function () {
-            self.vari = self.dataService.returnLanguage();
-            self.buildQuickEntry(self.vari[0]);
-        });
-
-        $scope.$on('UPDATE_STEP_NC_STATUS', function () {
-            self.loadWoOperationsList(self.domain.selectedWorkOrderData, self);
-        });
-
-        $scope.$on('REFRESH_CURRENT_DATA', function () {
-            self.refreshCurrentData();
-        });
-
-        $scope.$on('UPDATE_OP_STATUS', function () {
-            self.startOperationIfNotStarted();
-        });
-
-        $scope.$on('CHECK_OP_VALIDATION', function () {
-            self.checkNavigationSkillLevel();
-        });
-
-        $scope.$on('IP_INSP_CREATED_UPDATE_OP_STATUS', function () {
-            self.startOperationIfNotStarted();
-        });
-
-        $scope.$on('$viewContentLoaded', function() {
-            importingSplitterPosition("ShopFloorSplitter");
-        });
-
-        $scope.$on('UPDATE_OP_NOTES', function() {
-            self.getOperationNotesData();
-        });
-
-        $scope.$on("USER_DATA_CHANGED_DUE_TO_BU_CHANGE", () => {
-            self.userData = this.dataService.getUser().getUserData();
-        });
-
-        $scope.$on('LAUNCH_GROUP_MANAGEMENT', function() {
-            self.domain.showGroupManagementFooter = false;
-            self.domain.currentGroupManagementModalState = "fullScreen";
-            self.toggleBetweenFullScreenAndModal();
-            self.readOnlyShopDataOperationNotes = true;
-            angular.element('#sfeGroupManagement').modal('show');
-            self.timeout(function() {
-                angular.element('#gmListing').trigger('click');
-                angular.element('#groupManagementListingTab').addClass('active');
-            });
-            self.populateGroupListing(self.domain.selectedWoRows, false, true);
-        });
-
-        $scope.$on('TAKE_CONFIRMATION_TO_CLOSE_WORK_ORDER', () => {
-            let woOperationStepRecord = lodash.get(this.domain, 'currentOperationInfo.woOperationStepRecord');
-            this.takeConfirmationToCloseWO(woOperationStepRecord);
-        });
-
-        this.allowQEFind = true;
-
-        this.getSessionVars();
-        this.QEValue = "";
-
-        this.initAttachmentBars();
-        this.serialNumbersDisabled = true;
-        this.isNcNumberDisabled = true;
-        this.laborTypeDisable = false;
-        // this.disableSubMenu();
-        // this.domain.sfeOperationQuickGridConfig = this.OperationQuickGetGridConfig( this );
-        this.setSfeOperationQuickGridData(this.domain.originalOperationGridData && this.domain.originalOperationGridData.length > 0 ? this.domain.originalOperationGridData : []);
-
         this.witnessCommentsTextElement = {
             "id":         "witComText",
             "isReadOnly": true,
@@ -280,102 +195,9 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             "bindValue":  "witnessHistComments"
         };
 
-        $(document).keyup(function (e) {
-            var keyCode = e.keyCode || e.which;
-            if (keyCode == 27) {
-                angular.element("#stickySidebar").show();
-                angular.element("#shopFloorUiTop").show();
-                angular.element('#pageContent').removeClass("no-margin");
-                if (!self.$state.current.name.includes("app.shopfloorexecution.sfelist") && !self.$state.current.name.includes("app.shopfloorexecution.sfeoperations")) {
-                    showFirstPane("ShopFloorSplitter");
-                    saveSplitterPosition('ShopFloorSplitter');
-                }
-            }
-        });
-
-        $(document).ready(() => {
-            $("#supervisorOverride").keyup((event) => {
-                if ("shopfloorexecution" === self.name) {
-                    self.checkAuthenticationModalEvent(self, event, document.activeElement.id, 'supervisorOverride');
-                }
-            });
-            $("#witnessAuthenticate").keyup((event) => {
-                if ("shopfloorexecution" === self.name) {
-                    self.checkAuthenticationModalEvent(self, event, document.activeElement.id, 'witnessAuthenticate');
-                }
-            });
-            $('#shopDataModal').scroll(function() {
-                if ("shopfloorexecution" === self.name) {
-                    self.shopDataModalOnScroll(self);
-                }
-            });
-        });
-
-        // rjw: need to reload the WO & operations when something changes in NC, IP or TI
-        this.refreshPromise = promisePwadmin.then(() => {
-            self.sfeIPAccess = self.userCanViewPage(self.userData.menuAccessMap.IPfrmIpInspect4) && self.domain.sfePwAdmin && self.domain.sfePwAdmin.shopFloorInspection == 'T';
-            self.sfeTestAccess = self.userCanViewPage(self.userData.menuAccessMap.SNfrmSnTestInsp5)  && self.domain.sfePwAdmin && self.domain.sfePwAdmin.shopFloorInspection == 'T';
-            let promise;
-            if (!self.domain.refreshData) {
-                self.domain.refreshData = false;
-                promise = self.$q.resolve();
-            } else {
-                promise = self.refreshCurrentData();
-            }
-            return promise;
-        });
-
-        //Auto focus input field when page opens
-        angular.element('#qeInput').focus();
-
-        this.domain.operationNotes = null;
-        this.operationAttachSettings = {
-            "isViewOnly":          false,
-            "moduleType":          "G",
-            "canInsertAttachment": false,
-            "maxAttachmentSize":   0,
-            "allowProprietary":    false,
-            "canShowProprietary":  false,
-            "businessUnit":        "",
-            "attachmentGrp":       0,
-            "viewingDoc":          false
-        };
-        this.lowerLevelAttachSettings = {
-            "isViewOnly":          false,
-            "moduleType":          "SN",
-            "canInsertAttachment": true,
-            "maxAttachmentSize":   0,
-            "allowProprietary":    false,
-            "canShowProprietary":  false,
-            "businessUnit":        "",
-            "attachmentGrp":       0,
-            "viewingDoc":          false
-        };
-        this.workOrderAttachSettings = {
-            "isViewOnly":          true,
-            "moduleType":          "G",
-            "canInsertAttachment": true,
-            "maxAttachmentSize":   0,
-            "allowProprietary":    false,
-            "canShowProprietary":  false,
-            "businessUnit":        "",
-            "attachmentGrp":       0,
-            "viewingDoc":          false
-        };
-        this.machineRetrievalMethods = {
-            'Static':      'S',
-            'Polling':     'P',
-            'Auto-Accept': 'A',
-            'Formula':     'F',
-            'Entry':       'E'
-        };
-        this.setupAttachBars(this.workOrderAttachSettings);
-        this.setupAttachBars(this.operationAttachSettings);
-        this.setupAttachBars(this.lowerLevelAttachSettings);
-        this.notificationService = notificationService;
-        if (this.name == "shopfloorexecution" && notificationService) { // should be subscribed by only parent controller, no problem happened before because notification service allowed only one subscription in a sfe screen in a session which is also a bug reported under TWJ-4465
-            this.notificationService.subscribe(this.userData.businessUnit, this);
-        }
+        
+       
+        
 
         this.initializeCustomDataMeasurementVariables();
 
@@ -428,6 +250,211 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         this.sfeNCAccess = this.userCanViewPage(this.userData.menuAccessMap.NCfrmNcProcess65);
         this.sfeTestAccess = this.userCanViewPage(this.userData.menuAccessMap.SNfrmSnTestInsp5) && this.domain.sfePwAdmin && this.domain.sfePwAdmin.shopFloorInspection == 'T';
         this.snTcAccess = this.userCanViewPage(this.userData.menuAccessMap.SNfrmSnConfiguration5);
+
+        this.initializeSfeHeaderInfo();
+        this.domain.sfeOperationsgridCanEdit = false;
+        this.allowQEPartFind = this.userData.consolidatedSecurityGroup.itarAllowFindPartForm == 'T';
+        this.domain.fullScreenDisable = true;
+        if (!this.domain.witness) {
+            this.domain.witness = {
+                "loginId": "",
+            };
+        }
+        
+        this.domain.disableReverseFunction = true;
+        this.domain.showCurrentStepOrderOnlySelected = this.getCachedCurrentStepOrderOnlySelectedValue();
+        this.domain.sfeOperationQuickGridConfig = {};
+        this.domain.opQuickGridDoNotSelectRow = false;
+        this.domain.sfeClockWarningShownOnStateChange = false;
+        this.domain.completionMemoTextCache = null;
+        this.domain.isMultipleOperationStepSelected = false;
+
+        this.workOrderMRUValues = this.angularDataService.getMRUList("workOrderMRU");
+        if (this.vari) {
+            if (this.domain.QEChoices.length == 0) {
+                this.buildQuickEntry(this.vari[0]);
+            }
+            this.domain.sfeOperationQuickGridConfig = this.OperationQuickGetGridConfig(this);
+        } else {
+            this.tipSharedService.rootScope.$on('LANGUAGE_READY', () => {
+                this.vari = this.dataService.returnLanguage();
+                if (this.domain.QEChoices.length == 0) {
+                    this.buildQuickEntry(this.vari[0]);
+                }
+                this.domain.sfeOperationQuickGridConfig = this.OperationQuickGetGridConfig(this);
+            });
+        }
+
+        this.domain.operationNotes = null;
+        super.activate();
+        this.getSessionVars();
+        this.initAttachmentBars();
+        this.setSfeOperationQuickGridData(this.domain.originalOperationGridData && this.domain.originalOperationGridData.length > 0 ? this.domain.originalOperationGridData : []);
+        this.initAttachmentSettings();
+        // rjw: need to reload the WO & operations when something changes in NC, IP or TI
+        this.refreshPromise = promisePwadmin.then(() => {
+            this.sfeIPAccess = this.userCanViewPage(this.userData.menuAccessMap.IPfrmIpInspect4) && this.domain.sfePwAdmin && this.domain.sfePwAdmin.shopFloorInspection == 'T';
+            this.sfeTestAccess = this.userCanViewPage(this.userData.menuAccessMap.SNfrmSnTestInsp5)  && this.domain.sfePwAdmin && this.domain.sfePwAdmin.shopFloorInspection == 'T';
+            let promise: Promise<void>;
+            if (!this.domain.refreshData) {
+                this.domain.refreshData = false;
+                promise = Promise.resolve();
+            } else {
+                promise = this.refreshCurrentData();
+            }
+            return promise;
+        });
+        if (this.name == "shopfloorexecution" && notificationService) { // should be subscribed by only parent controller, no problem happened before because notification service allowed only one subscription in a sfe screen in a session which is also a bug reported under TWJ-4465
+            this.notificationService.subscribe(this.userData.businessUnit, this);
+        }
+        
+        // TODO Migration: Need to change these broadcasts using rootscope. We may need to create a global event service
+        this.tipSharedService.rootScope.$on('UPDATE_LANG', () => {
+            this.vari = this.dataService.returnLanguage();
+            this.buildQuickEntry(this.vari[0]);
+        });
+
+        this.tipSharedService.rootScope.$on('UPDATE_STEP_NC_STATUS', () => {
+            this.loadWoOperationsList(this.domain.selectedWorkOrderData, this);
+        });
+
+        this.tipSharedService.rootScope.$on('REFRESH_CURRENT_DATA', () => {
+            this.refreshCurrentData();
+        });
+
+        this.tipSharedService.rootScope.$on('UPDATE_OP_STATUS', () => {
+            this.startOperationIfNotStarted();
+        });
+
+        this.tipSharedService.rootScope.$on('IP_INSP_CREATED_UPDATE_OP_STATUS', () => {
+            this.startOperationIfNotStarted();
+        });
+
+        this.tipSharedService.rootScope.$on("USER_DATA_CHANGED_DUE_TO_BU_CHANGE", () => {
+            this.userData = this.dataService.getUser().getUserData();
+        });
+
+        // TODO Migration: add splitter
+        this.tipSharedService.rootScope.$on('$viewContentLoaded', () => {
+            importingSplitterPosition("ShopFloorSplitter");
+        });
+
+        this.subscribeToEventQueueService(this.domain, "CHECK_OP_VALIDATION", () => {
+            this.checkNavigationSkillLevel();
+        });
+
+        this.subscribeToEventQueueService(this.domain, "UPDATE_OP_NOTES", () => {
+            this.getOperationNotesData();
+        });
+
+        this.subscribeToEventQueueService(this.domain, "LAUNCH_GROUP_MANAGEMENT", () => {
+            this.domain.showGroupManagementFooter = false;
+            this.domain.currentGroupManagementModalState = "fullScreen";
+            this.toggleBetweenFullScreenAndModal();
+            this.readOnlyShopDataOperationNotes = true;
+            showModal('#sfeGroupManagement');
+            setTimeout(() => {
+                $('#gmListing').trigger('click');
+                angular.element('#groupManagementListingTab').addClass('active');
+            });
+            this.populateGroupListing(this.domain.selectedWoRows, false, true);
+        });
+
+        $scope.$on('LAUNCH_GROUP_MANAGEMENT', () => {
+            this.domain.showGroupManagementFooter = false;
+            this.domain.currentGroupManagementModalState = "fullScreen";
+            this.toggleBetweenFullScreenAndModal();
+            this.readOnlyShopDataOperationNotes = true;
+            angular.element('#sfeGroupManagement').modal('show');
+            this.timeout(() => {
+                angular.element('#gmListing').trigger('click');
+                angular.element('#groupManagementListingTab').addClass('active');
+            });
+            this.populateGroupListing(this.domain.selectedWoRows, false, true);
+        });
+
+        $scope.$on('TAKE_CONFIRMATION_TO_CLOSE_WORK_ORDER', () => {
+            let woOperationStepRecord = lodash.get(this.domain, 'currentOperationInfo.woOperationStepRecord');
+            this.takeConfirmationToCloseWO(woOperationStepRecord);
+        });
+
+        
+        // TODO Migration, will add event in  html and call method from there
+        $(document).keyup((e) => {
+            var keyCode = e.keyCode || e.which;
+            if (keyCode == 27) {
+                angular.element("#stickySidebar").show();
+                angular.element("#shopFloorUiTop").show();
+                angular.element('#pageContent').removeClass("no-margin");
+                if (!this.$state.current.name.includes("app.shopfloorexecution.sfelist") && !this.$state.current.name.includes("app.shopfloorexecution.sfeoperations")) {
+                    showFirstPane("ShopFloorSplitter");
+                    saveSplitterPosition('ShopFloorSplitter');
+                }
+            }
+        });
+
+        $("#supervisorOverride").keyup((event) => {
+            if ("shopfloorexecution" === this.name) {
+                this.checkAuthenticationModalEvent(this, event, document.activeElement.id, 'supervisorOverride');
+            }
+        });
+        $("#witnessAuthenticate").keyup((event) => {
+            if ("shopfloorexecution" === this.name) {
+                this.checkAuthenticationModalEvent(this, event, document.activeElement.id, 'witnessAuthenticate');
+            }
+        });
+        $('#shopDataModal').scroll(function() {
+            if ("shopfloorexecution" === this.name) {
+                this.shopDataModalOnScroll(this);
+            }
+        });
+        $('#qeInput').focus();
+    }
+
+    initAttachmentSettings() {
+        this.operationAttachSettings = {
+            "isViewOnly":          false,
+            "moduleType":          "G",
+            "canInsertAttachment": false,
+            "maxAttachmentSize":   0,
+            "allowProprietary":    false,
+            "canShowProprietary":  false,
+            "businessUnit":        "",
+            "attachmentGrp":       0,
+            "viewingDoc":          false
+        };
+        this.lowerLevelAttachSettings = {
+            "isViewOnly":          false,
+            "moduleType":          "SN",
+            "canInsertAttachment": true,
+            "maxAttachmentSize":   0,
+            "allowProprietary":    false,
+            "canShowProprietary":  false,
+            "businessUnit":        "",
+            "attachmentGrp":       0,
+            "viewingDoc":          false
+        };
+        this.workOrderAttachSettings = {
+            "isViewOnly":          true,
+            "moduleType":          "G",
+            "canInsertAttachment": true,
+            "maxAttachmentSize":   0,
+            "allowProprietary":    false,
+            "canShowProprietary":  false,
+            "businessUnit":        "",
+            "attachmentGrp":       0,
+            "viewingDoc":          false
+        };
+        this.machineRetrievalMethods = new Map([
+            ['Static',      'S'],
+            ['Polling',     'P'],
+            ['Auto-Accept', 'A'],
+            ['Formula',     'F'],
+            ['Entry',       'E']
+        ]);
+        this.setupAttachBars(this.workOrderAttachSettings);
+        this.setupAttachBars(this.operationAttachSettings);
+        this.setupAttachBars(this.lowerLevelAttachSettings);
     }
 
     ngOnDestroy(): void {

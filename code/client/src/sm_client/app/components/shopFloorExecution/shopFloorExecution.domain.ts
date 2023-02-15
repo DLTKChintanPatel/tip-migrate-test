@@ -108,6 +108,14 @@ export class ShopFloorExecutionDomain extends EventQueueService<DmDomainEvents,a
     sfeSerialListingForGroupCreationGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
     sfeSerialListingForGroupCreationGenericName: GRID_CONTAINERS_GENERIC_NAMES;
     sfeViewOnly: boolean;
+    witness: {loginId: string};
+    disableReverseFunction: boolean;
+    showCurrentStepOrderOnlySelected: boolean;
+    sfeOperationQuickGridConfig: any
+    opQuickGridDoNotSelectRow: boolean;
+    sfeClockWarningShownOnStateChange: boolean;
+    completionMemoTextCache: any;
+    isMultipleOperationStepSelected: boolean;
     
     constructor() {
         super();
