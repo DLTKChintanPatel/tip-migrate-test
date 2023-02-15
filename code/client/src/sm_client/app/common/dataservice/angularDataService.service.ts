@@ -1905,6 +1905,22 @@ import { ReassignAuditResponseDTO } from './dto/reassignAuditResponseDTO.model';
 import { SavedCriteriaListResponseDTO } from './dto/savedCriteriaListResponseDTO.model';
 import { SupplierMonthlyResultRequestDTO } from './dto/supplierMonthlyResultRequestDTO.model';
 import { SupplierMonthlyResultResponseDTO } from './dto/supplierMonthlyResultResponseDTO.model';
+import { FailureModeEffectsRequestDTO } from './dto/failureModeEffectsRequestDTO.model';
+import { FailureModeEffectsResponseDTO } from './dto/failureModeEffectsResponseDTO.model';
+import { FmeAuxiliaryDataResponseDTO } from './dto/fmeAuxiliaryDataResponseDTO.model';
+import { FmeCreateOrUpdateRequestDTO } from './dto/fmeCreateOrUpdateRequestDTO.model';
+import { FmeCreateOrUpdateResponseDTO } from './dto/fmeCreateOrUpdateResponseDTO.model';
+import { FmeCustomDataGetRequestDTO } from './dto/fmeCustomDataGetRequestDTO.model';
+import { FmeCustomDataGetResponseDTO } from './dto/fmeCustomDataGetResponseDTO.model';
+import { FmeCustomDataSaveRequestDTO } from './dto/fmeCustomDataSaveRequestDTO.model';
+import { FmeDeleteRequestDTO } from './dto/fmeDeleteRequestDTO.model';
+import { FmeProcessStatusRequestDTO } from './dto/fmeProcessStatusRequestDTO.model';
+import { FmeReverseRequestDTO } from './dto/fmeReverseRequestDTO.model';
+import { FmeTypeHistResponseDTO } from './dto/fmeTypeHistResponseDTO.model';
+import { FmeTypeRequestDTO } from './dto/fmeTypeRequestDTO.model';
+import { FmeTypeResponseDTO } from './dto/fmeTypeResponseDTO.model';
+import { ReassignFmeRequestDTO } from './dto/reassignFmeRequestDTO.model';
+import { FmeTypeToRptTypeRelListResponseDTO } from './dto/fmeTypeToRptTypeRelListResponseDTO.model';
 
 
 const HTTP = new WeakMap();
@@ -8190,5 +8206,53 @@ getExportLicenseAuditTrailData(params: ExportLicenseGetRequestDTO) {
 
     getMonthlyResultsByCalcTypeLists(params: SupplierMonthlyResultRequestDTO) {
         return this.doPut<SupplierMonthlyResultResponseDTO>('SupplierPerformance/getMonthlyResultsByCalcType', params);
+    }
+
+    getFmeData(params: FailureModeEffectsRequestDTO) {
+        return this.doPut<FailureModeEffectsResponseDTO>('fme/getFmeData', params);
+    }
+
+    getFmeAuxiliaryData(params: BaseRequestDTO) {
+        return this.doPut<FmeAuxiliaryDataResponseDTO>('fme/getFmeAuxiliaryData', params);
+    }
+
+    getSavedCustomElementDataForFme(params: FmeCustomDataGetRequestDTO) {
+        return this.doPut<FmeCustomDataGetResponseDTO>('fme/dataCapture/getSavedData', params);
+    }
+
+    saveCustomElementDataForFme(params: FmeCustomDataSaveRequestDTO) {
+        return this.doPut<CustomElementSaveResponseDTO>('fme/dataCapture/saveData', params);
+    }
+
+    getFmeTypesToCreate(params: BaseRequestDTO) {
+        return this.doPut<FmeTypeResponseDTO>('fme/getFmeTypesToCreate', params);
+    }
+
+    processToNextFMEStatus(params: FmeProcessStatusRequestDTO) {
+        return this.doPut<FmeCreateOrUpdateResponseDTO>('fme/processToNextStatus', params);
+    }
+
+    getFmeTypeHist(params: FmeTypeRequestDTO) {
+        return this.doPut<FmeTypeHistResponseDTO>('fme/getFmeTypeHist', params);
+    }
+
+    saveOrUpdateFmeRecord(params: FmeCreateOrUpdateRequestDTO) {
+        return this.doPut<FmeCreateOrUpdateResponseDTO>('fme/createOrUpdate', params);
+    }
+
+    reverseFmeRecord(params: FmeReverseRequestDTO) {
+        return this.doPut<FmeCreateOrUpdateResponseDTO>('fme/reverseFmeRecord', params);
+    }
+
+    getFmeTypeToRptTypeRelList(params: BaseRequestDTO) {
+        return this.doPut<FmeTypeToRptTypeRelListResponseDTO>('fme/getFmeTypeToRptTypeRelList', params);
+    }
+
+    reassignFmeRecord(params: ReassignFmeRequestDTO) {
+        return this.doPut<FmeCreateOrUpdateResponseDTO>('fme/reassignFmeRecord', params);
+    }
+
+    deleteFme(params: FmeDeleteRequestDTO) {
+        return this.doPut<BaseDTO>('fme/delete', params);
     }
 }
