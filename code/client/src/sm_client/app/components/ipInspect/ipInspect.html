@@ -6,7 +6,7 @@
                 <span><i class="glyphicon glyphicon-remove-circle"></i></span>
             </div>
             <div class="hidden-xs" style="display: inline-block;" attr.title="{{vari[0].INSPECTION_SEQUENCE_NUMBER}}">{{vari[0].INSPECTION_SEQUENCE_NUMBER}}
-                : &nbsp; {{domain.ipSelectRow.ipsn}}</div>
+                : &nbsp; {{domain.ipSelectRow?.ipsn}}</div>
 
             <div class="pull-right">
                 <button id="offlineButton" (click)="clickOfflineIpRecords()" class="btn btn-primary btn-md" name="button" [disabled]="isOfflineDisabled()" *ngIf="vari[0].IP_OFFLINE_ENABLED == 'TRUE'">
@@ -63,19 +63,19 @@
         <label (focus)="helpModalListener(vari[0].WORK_ORDER, 'Work_Order', 'c906f767d000d01ae00ff6f164434b69e4fbb71176dd47a17e374b5d8611b727:0')" >{{vari[0].WORK_ORDER}} :</label>
     </div>
     <div class="col-sm-2">
-        <label>{{domain.ipSelectRow.workOrder}}</label>
+        <label>{{domain.ipSelectRow?.workOrder}}</label>
     </div>
     <div class="col-sm-2 text-right">
         <label (focus)="helpModalListener(vari[0].INSPQTY, 'Inspection_Quantity', 'c906f767d000d01ae00ff6f164434b69e4fbb71176dd47a17e374b5d8611b727:1')" >{{vari[0].INSPQTY}} :</label>
     </div>
     <div class="col-sm-2">
-        <label>{{domain.ipSelectRow.lotQty}}</label>
+        <label>{{domain.ipSelectRow?.lotQty}}</label>
     </div>
     <div class="col-sm-2 text-right">
         <label (focus)="helpModalListener(vari[0].PART_NUMBER, 'Part_Number', 'c906f767d000d01ae00ff6f164434b69e4fbb71176dd47a17e374b5d8611b727:2')" >{{vari[0].PART_NUMBER}} :</label>
     </div>
     <div class="col-sm-2">
-        <label>{{domain.ipSelectRow.partNumber}}</label>
+        <label>{{domain.ipSelectRow?.partNumber}}</label>
     </div>
 </div>
 
@@ -84,19 +84,19 @@
         <label (focus)="helpModalListener(vari[0].OPERATION_CODE, 'Operation_Code', 'c906f767d000d01ae00ff6f164434b69e4fbb71176dd47a17e374b5d8611b727:3')" >{{vari[0].OPERATION_CODE}} :</label>
     </div>
     <div class="col-sm-2">
-        <label>{{domain.ipSelectRow.operationCode}}</label>
+        <label>{{domain.ipSelectRow?.operationCode}}</label>
     </div>
     <div class="col-sm-2 text-right">
         <label (focus)="helpModalListener(vari[0].STEP_ORDER, 'Step_Order_Sub_Step_Order', 'c906f767d000d01ae00ff6f164434b69e4fbb71176dd47a17e374b5d8611b727:4')" >{{vari[0].STEP_ORDER}} :</label>
     </div>
     <div class="col-sm-2">
-        <label>{{domain.ipSelectRow.stepOrder}}</label>
+        <label>{{domain.ipSelectRow?.stepOrder}}</label>
     </div>
     <div class="col-sm-2 text-right">
         <label (focus)="helpModalListener(vari[0].SUB_STEP_ORDER, 'Step_Order_Sub_Step_Order', 'c906f767d000d01ae00ff6f164434b69e4fbb71176dd47a17e374b5d8611b727:5')" >{{vari[0].SUB_STEP_ORDER}} :</label>
     </div>
     <div class="col-sm-2">
-        <label>{{domain.ipSelectRow.stepOrderSub}}</label>
+        <label>{{domain.ipSelectRow?.stepOrderSub}}</label>
     </div>
 </div>
 
@@ -832,7 +832,7 @@
 
 <tip-email-report [vari]="vari"></tip-email-report>
 
-<nc-work-flow-hold-status-prompt [lang]="vari" ></nc-work-flow-hold-status-prompt>
+<nc-work-flow-hold-status-prompt [lang]="vari" *ngIf="domain.ncWorkFlowStatus.componentLoaded"></nc-work-flow-hold-status-prompt>
 
 <tip-download-file [vari]="vari"></tip-download-file>
 <tip-item-master-control-find-form [lang]="vari[0]" [loginId]="userData.loginid" [businessUnit]="userData.businessUnit"></tip-item-master-control-find-form>

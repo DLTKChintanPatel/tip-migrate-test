@@ -380,7 +380,7 @@ export class IpInspectListComponent extends IpInspectCommonController implements
                         this.domain.ipInspectListGridDataSource.refreshMapSource();
                         this.domain.currentIpInspectInspectionGridData = lodash.cloneDeep(this.domain.ipInspectListGridData);
                         this.updatePivotDataSource();
-                        this.domain.ipSelectRow = null;
+                        this.resetCurrentSelectedRecordAndIndex();
                         if ( this.domain.ipInspectListGridData.length > 0 ) {
                             this.domain.currentIpRecordIndex = 0;
                             this.firstLoad = true;
@@ -394,6 +394,17 @@ export class IpInspectListComponent extends IpInspectCommonController implements
             }
         } else if (this.domain.lastQuery) {
             this.loadIPListGrid(this.domain.lastQuery);
+        }
+    }
+
+    resetCurrentSelectedRecordAndIndex() {
+        let index = this.domain.currentIpGridResults.findIndex( item => {
+            return item.ipsn == this.domain.ipSelectRow.ipsn;});
+        if (!this.domain.ipSelectRow || index< 0) {
+            this.domain.ipSelectRow = null;
+            this.domain.currentIpRecordIndex = 0;
+        } else {
+            this.domain.currentIpRecordIndex = index;
         }
     }
 
@@ -438,8 +449,7 @@ export class IpInspectListComponent extends IpInspectCommonController implements
                     this.domain.ipInspectListGridDataSource.refreshMapSource();
                     this.updatePivotDataSource();
                     if (this.domain.currentIpGridResults.length > 0) {
-                        this.domain.ipSelectRow = this.domain.currentIpGridResults[0];
-                        this.domain.currentIpRecordIndex = 0;
+                        this.resetCurrentSelectedRecordAndIndex();
                         this.firstLoad = true;
                         this.changeSelectedRow();
                     }

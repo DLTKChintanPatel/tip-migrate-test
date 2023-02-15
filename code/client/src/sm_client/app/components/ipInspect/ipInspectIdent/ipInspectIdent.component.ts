@@ -314,20 +314,24 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
 
                 if (this.domain.ncHoldStatusWorkflow != true) {
                     this.checkNcWorkFlowValidation().then(() => {
-                        this.domain.inspectDetails.ipRec.enumTypes =  this.domain.defaultIptype;
-                        this.loadUiLayout();
+                        this.loadUiLayOutAandSetEnumTypes();
+                    }).catch(()=>{
+                        this.loadUiLayOutAandSetEnumTypes();
                     });
                 } else {
-                    this.domain.inspectDetails.ipRec.enumTypes =  this.domain.defaultIptype;
-                    this.loadUiLayout();
+                    this.loadUiLayOutAandSetEnumTypes();
                 }
             });
         } else {
             this.domain.inspectDetails = {};
             this.domain.inspectDetails.ipRec = {};
-            this.domain.inspectDetails.ipRec.enumTypes =  this.domain.defaultIptype;
-            this.loadUiLayout();
+            this.loadUiLayOutAandSetEnumTypes();
         }
+    }
+
+    loadUiLayOutAandSetEnumTypes() {
+        this.domain.inspectDetails.ipRec.enumTypes =  this.domain.defaultIptype;
+        this.loadUiLayout();
     }
 
     setElementState(element, readOnlyValue, validateValue, forceRequired) {

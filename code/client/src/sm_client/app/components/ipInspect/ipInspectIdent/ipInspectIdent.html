@@ -62,12 +62,12 @@
                          class="tip-ui-sortable-item"
                          [ngClass]="{'col-xs-12 col-sm-6 col-md-4': element.width == null && element.isVisible}"
                          >
-                        <tip-qa-ui [lang]="vari[0]" [element]="element" *ngIf ="element.isVisible && element.dataSource"></tip-qa-ui>
+                        <tip-qa-ui [lang]="vari[0]" [element]="element" *ngIf="element.isVisible && element.dataSource"></tip-qa-ui>
                     </div>
                     <div style="clear: both;"></div>
                 </tip-ui-sortable>
             </div>
-        <tip-validation-type-info [vari]="vari" *ngIf="userData.isWebAdmin"></tip-validation-type-info>
+        <tip-validation-type-info [vari]="vari" *ngIf="userData.isWebAdmin && isFromIpUiConfig"></tip-validation-type-info>
     </div>
 </div>
 

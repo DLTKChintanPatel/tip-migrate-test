@@ -55,6 +55,7 @@ import { BasicDropdownElement } from 'src/sm_client/app/types/tipBasicTypes';
 import { IpCustomDataGetRequestDTO } from "../../common/dataservice/dto/ipCustomDataGetRequestDTO.model";
 import { IpCustomData } from "../../common/dataservice/domain/ipCustomData.model";
 import { AttachmentCopyRequestDTO } from "../../common/dataservice/dto/attachmentCopyRequestDTO.model";
+import { NcWorkflowHoldStatusRequestDTO } from "../../common/dataservice/dto/ncWorkflowHoldStatusRequestDTO.model";
 
 export class IpInspectCommonController extends BaseComponentController {
 
@@ -930,7 +931,7 @@ export class IpInspectCommonController extends BaseComponentController {
         if (!serialList || serialList.length == 0) {
             return Promise.resolve([]);
         }
-        let params = {
+        let params: NcWorkflowHoldStatusRequestDTO = {
             "workOrder":     ipRec.workOrder,
             "operationCode": ipRec.operationCode,
             "stepOrder":     ipRec.stepOrder,
@@ -962,7 +963,6 @@ export class IpInspectCommonController extends BaseComponentController {
                     //Need to show warning when user wants to navigate to different screen without saving
                     if ( this.domain.getFlagChange() ) {
                         this.goingToStateWithoutSaving = transitionInfo.goingToState;
-                        transitionInfo.preventDefault();
                         doLogout = false;
                         this.warningMessage = this.vari[0].WARN_ON_NAVIGATION;
                         this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(this.warningMessage),
@@ -976,7 +976,6 @@ export class IpInspectCommonController extends BaseComponentController {
                     }
                 }
                 super.cleanup();
-                //let goingTo = super.getGoingToState();
                 let goingTo = transitionInfo.goingToState;
                 $log.info( "goingtostate=", goingTo );
                 if (this.domain.inspectDetails && this.domain.inspectDetails.ipRec && this.domain.inspectDetails.ipRec.ipsn > 0) {

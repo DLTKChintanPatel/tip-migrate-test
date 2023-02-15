@@ -52,6 +52,7 @@ import { TipZoomMemoFormComponent, ZoomElementDataType } from '../../common/tipZ
 import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
 import { TipAuditTrailComponent } from '../../tipProcessComponents/tip-audit-trail/tip-audit-trail.component';
 import { TipDownloadFileComponent } from '../../tipBasicComponents/tip-download-file/tip-download-file.component';
+import { LinkedNcDTO } from 'src/sm_client/app/common/dataservice/dto/linkedNcDTO.model';
 
 export interface ExtendedInspectionCriteriaDTO extends InspectionCriteriaDTO {
     consumed?: boolean,
@@ -132,12 +133,12 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
     openNcList: Nonconform[] = [];
     hasSelected: boolean;
     ipInspectResultgridCanEdit: boolean;
-    ipInspectResultGridConfig: TipGridConfig<any>;
+    ipInspectResultGridConfig: TipGridConfig<SerialDTO>;
     ipInspectResultGridData: SerialDTO[];
     createConfigRowsData: ExtendedSerialDTO[];
     ipInspectResultNonTracegridCanEdit: boolean;
-    ipInspectResultNonTraceGridConfig: TipGridConfig<any>;
-    ipInspectResultNonTraceGridData: any[] = [];
+    ipInspectResultNonTraceGridConfig: TipGridConfig<LinkedNcDTO>;
+    ipInspectResultNonTraceGridData: LinkedNcDTO[] = [];
     tOpen: boolean;
     tScrap: boolean;
     tNcr: boolean;
@@ -1104,14 +1105,14 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
 
     enableDisableFields () {
         if ( this.inspectionData.ipTypeObj.lockInspectedBy == "F" ) {
-            this.lookUpUIElementById["inspectedBy"].isReadOnly = false;
+            this.lookUpUIElementById.get("inspectedBy").isReadOnly = false;
         }
 
         //Todo find inspect start date in typeObject
         if ( this.inspectionData.ipTypeObj.alwDtEntOnLot == "T" ) {
-            this.lookUpUIElementById["inspectStartDate"].isReadOnly = false;
+            this.lookUpUIElementById.get("inspectStartDate").isReadOnly = false;
         }
-        this.lookUpUIElementById["partRevision"].isReadOnly = this.snSetup.revFromBomRecv == "N" ? false : true;
+        this.lookUpUIElementById.get("partRevision").isReadOnly = this.snSetup.revFromBomRecv == "N" ? false : true;
     }
 
     AcceptAllTraceable () {
@@ -1949,8 +1950,8 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
                 this.domain.setFlagChange( false );
                 this.unlockIP( false );
                 if (data && data.allOpStepsCompleted && isNullOrEmpty(data.woCloseVerificationMsg)) {
-                    this.tipSharedService.rootScope.$broadCast("TAKE_CONFIRMATION_TO_CLOSE_WORK_ORDER");
-                    // this.domain.dispatchEvent("TAKE_CONFIRMATION_TO_CLOSE_WORK_ORDER");
+                    // this.tipSharedService.rootScope.$broadCast("TAKE_CONFIRMATION_TO_CLOSE_WORK_ORDER");
+                    this.domain.dispatchEvent("TAKE_CONFIRMATION_TO_CLOSE_WORK_ORDER");
                 }
 
                 let woCloseVerificationMsgPromise = Promise.resolve(this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -1980,8 +1981,8 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
                             if (data.operationStepComplete != true) {
                                 this.domain.dispatchEvent("UPDATE_STEP_NC_STATUS");
                             } else {
-                                this.tipSharedService.rootScope.$broadCast("REFRESH_CURRENT_DATA");
-                                // this.domain.dispatchEvent("REFRESH_CURRENT_DATA");
+                                // this.tipSharedService.rootScope.$broadCast("REFRESH_CURRENT_DATA");
+                                this.domain.dispatchEvent("REFRESH_CURRENT_DATA");
                             }
                         }
                     });
@@ -2038,19 +2039,22 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
     }
 
     updateNewAcceptedQuantity () {
-        if ( !Number.isInteger( this.quantities.qtyAcceptedChanged ) ) {
+        if ( isNaN( this.quantities.qtyAcceptedChanged ) ) {
             this.quantities.qtyAcceptedChanged = 0;
             this.quantities.qtyAcceptedNew = 0;
-        } else if ((this.domain.inspectDetails.ipRec.qtyAccepted + this.quantities.qtyAcceptedChanged) < 0) {
-            this.warningMessage = this.vari[0].NEW_LESS_THEN_ZERO;
-            this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-            this.quantities.qtyAcceptedChanged = 0;
-        } else if ( this.currentSetQuantity() <= this.domain.inspectDetails.ipRec.lotQty ) {
-            this.quantities.qtyAcceptedNew = this.quantities.qtyAcceptedChanged  +  this.domain.inspectDetails.ipRec.qtyAccepted;
         } else {
-            this.warningMessage = this.vari[0].NEW_GREATER_THAN_OPEN;
-            this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-            this.quantities.qtyAcceptedChanged = 0;
+            this.quantities.qtyAcceptedChanged = parseInt(this.quantities.qtyAcceptedChanged.toString());
+            if ((this.domain.inspectDetails.ipRec.qtyAccepted + this.quantities.qtyAcceptedChanged) < 0) {
+               this.warningMessage = this.vari[0].NEW_LESS_THEN_ZERO;
+               this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+               this.quantities.qtyAcceptedChanged = 0;
+           } else if ( this.currentSetQuantity() <= this.domain.inspectDetails.ipRec.lotQty ) {
+               this.quantities.qtyAcceptedNew = this.quantities.qtyAcceptedChanged  +  this.domain.inspectDetails.ipRec.qtyAccepted;
+           } else {
+               this.warningMessage = this.vari[0].NEW_GREATER_THAN_OPEN;
+               this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+               this.quantities.qtyAcceptedChanged = 0;
+           }
         }
         this.calculateOpenQuantity();
         this.dataModified();
@@ -2058,19 +2062,22 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
     }
 
     updateNewScrappedQuantity () {
-        if ( !Number.isInteger( this.quantities.qtyScrapChanged )) {
+        if ( isNaN( this.quantities.qtyScrapChanged )) {
             this.quantities.qtyScrapChanged = 0;
             this.quantities.qtyScrapNew = 0;
-        } else if ((this.domain.inspectDetails.ipRec.qtyScrap + this.quantities.qtyScrapChanged) < 0) {
-            this.warningMessage = this.vari[0].NEW_LESS_THEN_ZERO;
-            this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-            this.quantities.qtyAcceptedChanged = 0;
-        } else if ( this.currentSetQuantity() <= this.domain.inspectDetails.ipRec.lotQty ) {
-            this.quantities.qtyScrapNew = this.quantities.qtyScrapChanged + this.domain.inspectDetails.ipRec.qtyScrap;
         } else {
-            this.warningMessage = this.vari[0].NEW_GREATER_THAN_OPEN;
-            this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-            this.quantities.qtyScrapChanged = 0;
+            this.quantities.qtyScrapChanged = parseInt(this.quantities.qtyScrapChanged.toString());
+            if ((this.domain.inspectDetails.ipRec.qtyScrap + this.quantities.qtyScrapChanged) < 0) {
+                this.warningMessage = this.vari[0].NEW_LESS_THEN_ZERO;
+                this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.quantities.qtyAcceptedChanged = 0;
+            } else if ( this.currentSetQuantity() <= this.domain.inspectDetails.ipRec.lotQty ) {
+                this.quantities.qtyScrapNew = this.quantities.qtyScrapChanged + this.domain.inspectDetails.ipRec.qtyScrap;
+            } else {
+                this.warningMessage = this.vari[0].NEW_GREATER_THAN_OPEN;
+                this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.quantities.qtyScrapChanged = 0;
+            }
         }
         this.calculateOpenQuantity();
         this.dataModified();
@@ -2078,19 +2085,22 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
     }
 
     updateNewNonconformQuantity () {
-        if ( !Number.isInteger( this.quantities.qtyMrbChanged )) {
+        if ( isNaN( this.quantities.qtyMrbChanged )) {
             this.quantities.qtyMrbChanged = 0;
             this.quantities.qtyMrbNew = 0;
-        } else if ((this.domain.inspectDetails.ipRec.qtyMrb + this.quantities.qtyMrbChanged) < 0) {
-            this.warningMessage = this.vari[0].NEW_LESS_THEN_ZERO;
-            this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-            this.quantities.qtyAcceptedChanged = 0;
-        } else if ( this.currentSetQuantity() <= this.domain.inspectDetails.ipRec.lotQty ) {
-            this.quantities.qtyMrbNew = this.quantities.qtyMrbChanged + this.domain.inspectDetails.ipRec.qtyMrb;
         } else {
-            this.warningMessage = this.vari[0].NEW_GREATER_THAN_OPEN;
-            this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-            this.quantities.qtyMrbChanged = 0;
+            this.quantities.qtyMrbChanged = parseInt(this.quantities.qtyMrbChanged.toString());
+            if ((this.domain.inspectDetails.ipRec.qtyMrb + this.quantities.qtyMrbChanged) < 0) {
+                this.warningMessage = this.vari[0].NEW_LESS_THEN_ZERO;
+                this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.quantities.qtyAcceptedChanged = 0;
+            } else if ( this.currentSetQuantity() <= this.domain.inspectDetails.ipRec.lotQty ) {
+                this.quantities.qtyMrbNew = this.quantities.qtyMrbChanged + this.domain.inspectDetails.ipRec.qtyMrb;
+            } else {
+                this.warningMessage = this.vari[0].NEW_GREATER_THAN_OPEN;
+                this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.quantities.qtyMrbChanged = 0;
+            }
         }
         this.calculateOpenQuantity();
         this.dataModified();
@@ -2235,7 +2245,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
     }
 
     saveIpRecord() {
-        let dataGrid = this.ipInspectResultGrid.getGridInstance();
+        let dataGrid = this.ipInspectResultGrid?.getGridInstance();
         if ( dataGrid ) {
             dataGrid.saveEditData().then( () => {
                 this.saveInspectionRecord();
@@ -3207,8 +3217,8 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
     openIpNcHist () {
         this.findFormLoaded.ipNcHistory = true;
         setTimeout(() => {
-            // this.domain.dispatchEvent("OPEN_IP_NC_HIST");
-            this.tipSharedService.rootScope.$broadCast("OPEN_IP_NC_HIST");
+            this.domain.dispatchEvent("OPEN_IP_NC_HIST");
+            // this.tipSharedService.rootScope.$broadCast("OPEN_IP_NC_HIST");
         }, 0);
     }
 
@@ -3303,7 +3313,8 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
         this.tccData.partRevision = this.domain.inspectDetails.ipRec.partRevision ? this.domain.inspectDetails.ipRec.partRevision : this.snSetup ? this.snSetup.substPartRev : 'N/A';
         this.tccData.quantity = this.domain.inspectDetails.ipRec.lotQty;
         this.tccData.ipsn = this.domain.inspectDetails.ipRec.ipsn;
-        this.lookUpUIElementById["tccOperationCode"].isRequired = this.snSetup && this.snSetup.operationValidate == 'V' ? true : false;
+        this.tccData.operationCode = "";
+        this.lookUpUIElementById.get("tccOperationCode").isRequired = this.snSetup && this.snSetup.operationValidate == 'V' ? true : false;
         this.tccData.useTraceBom = 'T';
         this.tccData.usePickList = 'T';
         this.tccData.lotCode = '';
@@ -3415,7 +3426,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
         if ( selectedRows.length == 1 && selectedRows[0].serialNum ) {
             this.tccData.serialNumber = selectedRows[0].serialNum;
             this.tccData.serialNumberList.push( this.tccData.serialNumber );
-            this.lookUpUIElementById["tccSerialNumber"].isVisible = true;
+            this.lookUpUIElementById.get("tccSerialNumber").isVisible = true;
             this.tccData.quantity = selectedRows[0].quantity;
         } else if ( selectedRows ) {
             this.tccData.serialNumber = "";
@@ -3431,14 +3442,14 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
         this.tccData.dateCode = lodash.toUpper(selectedRows[0].dateCode);
         this.tccData.heatCode = lodash.toUpper(selectedRows[0].heatCode);
         this.tccData.traceCode = lodash.toUpper(selectedRows[0].traceCode);
-        this.lookUpUIElementById["tccOperationCode"].isRequired = this.snSetup && this.snSetup.operationValidate == 'V' ? true : false;
+        this.lookUpUIElementById.get("tccOperationCode").isRequired = this.snSetup && this.snSetup.operationValidate == 'V' ? true : false;
         if ( this.snSetup && this.snSetup.activateTraceItemConfig == 'T' ) {
             //TODO enable this in future sprint as per req WR-III-35482-0107.15
         } else {
-            this.lookUpUIElementById["tccLotCode"].isReadOnly = false;
-            this.lookUpUIElementById["tccDateCode"].isReadOnly = false;
-            this.lookUpUIElementById["tccHeatCode"].isReadOnly = false;
-            this.lookUpUIElementById["tccTraceCode"].isReadOnly = false;
+            this.lookUpUIElementById.get("tccLotCode").isReadOnly = false;
+            this.lookUpUIElementById.get("tccDateCode").isReadOnly = false;
+            this.lookUpUIElementById.get("tccHeatCode").isReadOnly = false;
+            this.lookUpUIElementById.get("tccTraceCode").isReadOnly = false;
         }
         this.tccData.useTraceBom = 'T';
         this.tccData.usePickList = 'T';
