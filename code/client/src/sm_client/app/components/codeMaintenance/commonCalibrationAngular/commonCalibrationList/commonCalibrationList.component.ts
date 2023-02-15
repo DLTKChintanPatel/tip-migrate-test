@@ -23,7 +23,7 @@ export class CommonCalibrationListComponent extends CommonCalibrationCommonContr
     
     constructor(public commonCalibrationListService: CommonCalibrationListService, domain: CommonCalibrationDomain, 
         commonCalibrationService: CommonCalibrationService, tipSharedService: TipSharedService) {
-        super("letterdistributionlist", domain, commonCalibrationService, tipSharedService);
+        super("commonCalibrationList", domain, commonCalibrationService, tipSharedService);
     }
 
     ngOnInit(): void {

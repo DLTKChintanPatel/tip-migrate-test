@@ -5,8 +5,6 @@ import { AngularDataService } from 'src/sm_client/app/common/dataservice/angular
 import { Observable } from 'rxjs';
 import { GtCommCritRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtCommCritRequestDTO.model';
 import { GtCommCritResponseDTO } from 'src/sm_client/app/common/dataservice/dto/gtCommCritResponseDTO.model';
-import { GtCriteriaReqToolListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtCriteriaReqToolListRequestDTO.model';
-import { GtCriteriaReqToolListResponseDTO } from 'src/sm_client/app/common/dataservice/dto/gtCriteriaReqToolListResponseDTO.model';
 import { ClassCodeListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/classCodeListRequestDTO.model';
 import { ClassCodeListResponseDTO } from 'src/sm_client/app/common/dataservice/dto/classCodeListResponseDTO.model';
 import { DefaultListsForCriteriaRequestDTO } from 'src/sm_client/app/common/dataservice/dto/defaultListsForCriteriaRequestDTO.model';

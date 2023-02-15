@@ -4,18 +4,14 @@ import { Injectable } from '@angular/core';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { TipGridColumn } from '../../../tipBasicComponents/grid/grid.types';
 import { Observable } from 'rxjs';
-import { DefaultListsForCriteriaRequestDTO } from 'src/sm_client/app/common/dataservice/dto/defaultListsForCriteriaRequestDTO.model';
 import { GetAQLListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/getAQLListRequestDTO.model';
 import { GetAQLListResponseDTO } from 'src/sm_client/app/common/dataservice/dto/getAQLListResponseDTO.model';
 import { GetIpCommonCriteriaHistAuditTrailResponseDTO } from 'src/sm_client/app/common/dataservice/dto/getIpCommonCriteriaHistAuditTrailResponseDTO.model';
 import { IpCommonCriteriaBaseRequestDTO } from 'src/sm_client/app/common/dataservice/dto/ipCommonCriteriaBaseRequestDTO.model';
-import { IpCriteriaDetailDropDownInfoResponseDTO } from 'src/sm_client/app/common/dataservice/dto/ipCriteriaDetailDropDownInfoResponseDTO.model';
 import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
 import { MemoResponseDTO } from 'src/sm_client/app/common/dataservice/dto/memoResponseDTO.model';
 import { GtCommCritHistRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtCommCritHistRequestDTO.model';
 import { GtCommCritHistResponseListDTO } from 'src/sm_client/app/common/dataservice/dto/gtCommCritHistResponseListDTO.model';
-import { ClassCodeListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/classCodeListRequestDTO.model';
-import { ClassCodeListResponseDTO } from 'src/sm_client/app/common/dataservice/dto/classCodeListResponseDTO.model';
 import { GtCriteriaReqToolListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtCriteriaReqToolListRequestDTO.model';
 import { GtCriteriaReqToolListResponseDTO } from 'src/sm_client/app/common/dataservice/dto/gtCriteriaReqToolListResponseDTO.model';
 

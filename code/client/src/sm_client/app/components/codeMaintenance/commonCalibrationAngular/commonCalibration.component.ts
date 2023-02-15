@@ -1,18 +1,13 @@
 'use strict';
-import $log from 'hlog';
-import lodash from 'lodash';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { CommonCalibrationService } from './commonCalibration.svc';
 import { CommonCalibrationDomain } from './commonCalibration.domain';
 import { CommonCalibrationCommonController } from './commonCalibrationCommon.controller';
 import { GenericCodeMaintenanceHeaderButtonRowComponent } from '../genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
-import { TipAttachmentBarComponent } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
-import { DOMAIN_EVENT_TYPES, MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
-import { isNullOrEmptyString } from 'src/sm_client/app/utils/objectUtils';
+import { MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
 import { GtCommCritRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtCommCritRequestDTO.model';
 import { DefaultListsForCriteriaRequestDTO } from 'src/sm_client/app/common/dataservice/dto/defaultListsForCriteriaRequestDTO.model';
-import { removeHeadAndBodyTagsFromHTML } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
 
 @Component({
     selector: 'common-calibration',

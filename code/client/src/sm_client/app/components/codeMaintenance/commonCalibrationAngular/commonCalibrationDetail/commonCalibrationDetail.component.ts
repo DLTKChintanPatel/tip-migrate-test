@@ -341,7 +341,7 @@ export class CommonCalibrationDetailComponent extends CommonCalibrationCommonCon
         this.dataChanged();
     }
 
-    enableDisableToolNumberBtns() {
+    enableDisableToolNumberBtns(): void {
         this.toolNumberBtnDisable = {
             "add":    this.critRecord.toolNumbersRequired == 'F',
             "delete": true,
