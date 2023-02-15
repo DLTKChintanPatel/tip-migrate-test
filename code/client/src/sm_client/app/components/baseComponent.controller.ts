@@ -15,7 +15,7 @@ import { Transition, UIRouter } from '@uirouter/core';
 import { hideModal, makeAllTipUsedModalResizableAndDraggable, showModal, unhideBackgroundTab } from '../utils/htmlComponentUtils';
 import { fillUpFromToDatesIfNull } from '../utils/tipElementUtils';
 import {environment} from "../../../environments/environment";
-import { Subscription} from "rxjs";
+import { Observable, Subscription} from "rxjs";
 import {EventQueueService} from "../appEvent/event.queue.service";
 import { AppEvent } from '../appEvent/event.class';
 import { TipAttachmentSettings } from './tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
@@ -27,7 +27,7 @@ import { SaveLayoutRequestDTO } from '../common/dataservice/dto/saveLayoutReques
 import { SupplierRestrictionObj } from '../types/tipBasicTypes';
 import { map } from 'rxjs/operators';
 import { InterfaceProfileRequestDTO } from '../common/dataservice/dto/interfaceProfileRequestDTO.model';
-
+import { InterfaceProfileListResponseDTO } from '../common/dataservice/dto/interfaceProfileListResponseDTO.model';
 
 export type StateTransitionInfo = {
     leavingState: string,
@@ -84,7 +84,6 @@ class BaseComponentController {
         this.enums = new Enums();
         this.rootScope = this.tipSharedService?.rootScope;
         this.eventQueueServiceSubscriptions = [];
-       
         //Added to clear domain on business Unit change
         this.userData = dataService.getUser().getUserData();
         if (domain) {
@@ -180,7 +179,7 @@ class BaseComponentController {
     }
 
     checkWorkOrderCancelled(workOrder) {
-        return this.objectIsEmpty(workOrder) || workOrder.workOrderStatus == "CLS";
+        return objectIsEmpty(workOrder) || workOrder.workOrderStatus == "CLS";
     }
 
     cleanUpHelpModal() {
@@ -1375,8 +1374,7 @@ class BaseComponentController {
                 return a.stepOrderSub - b.stepOrderSub;
             }
         });
-        let warningMessages: string[] = [];
-        let messageDialogBoxService = this.tipSharedService.messageDialogBoxService;
+        let warningMessages = [];
         for (let opStepIndex = 0; opStepIndex < opStepsList.length; opStepIndex++) {
             if (opStepsList[opStepIndex].stepOrderSub === 1 && opStepsList[opStepIndex].launchExternalType === 'P') {
                 let currentStepOrder = opStepsList[opStepIndex].stepOrder;
@@ -1394,13 +1392,13 @@ class BaseComponentController {
             }
         }
         if (warningMessages.length) {
-            messageDialogBoxService.show(warningMessages);
+            this.showWarningForOpStepList(warningMessages);
             return false;
         }
         return true;
     }
 
- showWarningForOpStepList(warningMessages) {
+    showWarningForOpStepList(warningMessages: string[]) {
         let warningMessage = warningMessages[0];
         for (let warningMessageIndex = 1; warningMessageIndex < warningMessages.length; warningMessageIndex++) {
             warningMessage = warningMessage.concat("\n" + warningMessages[warningMessageIndex]);
@@ -1417,7 +1415,7 @@ class BaseComponentController {
         return isNullOrEmpty(workOrderStatus) || notEmptyStates.includes(workOrderStatus);
     }
 
-    getBUIntegratedInterfaceInfoFromDBPromise() {
+    getBUIntegratedInterfaceInfoFromDBPromise(): Observable<InterfaceProfileListResponseDTO> {
         let params: InterfaceProfileRequestDTO = {
             "businessUnit": this.userData.businessUnit
         };
@@ -1426,22 +1424,22 @@ class BaseComponentController {
         );
     }
 
-    getBUIntegratedInterfaceInfo(mrpType: string) {
+    getBUIntegratedInterfaceInfo(mrpType: string): Promise<boolean> {
      
         if (!this.userData.interfaceProfileListForCurrentBU) {
             let response = this.getBUIntegratedInterfaceInfoFromDBPromise();
-            return firstValueFrom(response).then(data => {
+            return  firstValueFrom(response).then(data => {
                 if (data) {
                     this.userData.interfaceProfileListForCurrentBU = lodash.cloneDeep(data.interfaceProfileToBuDTO);
-                    return Promise.resolve(this.userData.interfaceProfileListForCurrentBU.find(x => x.mrpType == mrpType) ? true : false);
+                    return  this.userData.interfaceProfileListForCurrentBU.find(x => x.mrpType == mrpType) ? true : false;
                 }
             });
         } else {
             return Promise.resolve(this.userData.interfaceProfileListForCurrentBU.find(x => x.mrpType == mrpType) ? true : false);
+
         }
     }
 }
-
 
 export default BaseComponentController;
 

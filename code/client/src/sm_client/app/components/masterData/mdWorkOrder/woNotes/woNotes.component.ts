@@ -7,8 +7,7 @@ import { TipAttachmentBarComponent, TipAttachmentSettings } from "../../../tipBa
 import lodash from "lodash";
 import { WorkOrderNotesRequestDTO } from "src/sm_client/app/common/dataservice/dto/workOrderNotesRequestDTO.model";
 import { MdWorkOrderCommonController } from "../mdWorkOrderCommon.controller";
-
-
+import { CleanUpEvents, StateTransitionInfo } from "../../../baseComponent.controller";
 
 @Component({
     selector: 'work-order-notes',
@@ -179,7 +178,7 @@ export class WONotesComponent extends MdWorkOrderCommonController implements OnI
     }
 
     
-    cleanup(eventType, transitionInfo?) {
+    cleanup(eventType: CleanUpEvents, transitionInfo?: StateTransitionInfo) {
         $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":

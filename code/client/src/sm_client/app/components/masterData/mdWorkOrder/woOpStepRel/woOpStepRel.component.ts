@@ -23,6 +23,7 @@ import { WoOpStepResultTextDTO } from "src/sm_client/app/common/dataservice/dto/
 import { GRID_CONTAINERS_GENERIC_NAMES } from "../../../common/enums-angular";
 import { SaveWorkOrderDataRequestDTO } from "src/sm_client/app/common/dataservice/dto/saveWorkOrderDataRequestDTO.model";
 import { MdWorkOrderCommonController } from "../mdWorkOrderCommon.controller";
+import { CleanUpEvents, StateTransitionInfo } from "../../../baseComponent.controller";
 
 
 @Component({
@@ -982,7 +983,7 @@ export class WOOpStepRelComponent extends MdWorkOrderCommonController implements
      }
      
 
-    cleanup(eventType, transitionInfo?) {
+    cleanup(eventType: CleanUpEvents, transitionInfo?: StateTransitionInfo) {
         $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":

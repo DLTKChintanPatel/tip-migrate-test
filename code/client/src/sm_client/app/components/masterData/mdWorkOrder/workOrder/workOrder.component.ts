@@ -25,6 +25,7 @@ import { InfoDrillDownType } from "src/sm_client/app/common/dataservice/dto/info
 import { validatePartNumAndPopulateRequestDTO } from "src/sm_client/app/common/dataservice/dto/validatePartNumAndPopulateRequestDTO.model";
 import { WoOpStepRelRequestDTO } from "src/sm_client/app/common/dataservice/dto/woOpStepRelRequestDTO.model";
 import { MdWorkOrderCommonController } from "../mdWorkOrderCommon.controller";
+import { CleanUpEvents, StateTransitionInfo } from "../../../baseComponent.controller";
 
 
 @Component({
@@ -886,7 +887,7 @@ export class WorkOrderComponent extends MdWorkOrderCommonController implements O
         });
     }
 
-    cleanup(eventType, transitionInfo?): boolean {
+    cleanup(eventType: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
         $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
