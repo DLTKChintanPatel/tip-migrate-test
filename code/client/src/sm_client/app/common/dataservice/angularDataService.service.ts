@@ -1905,6 +1905,15 @@ import { ReassignAuditResponseDTO } from './dto/reassignAuditResponseDTO.model';
 import { SavedCriteriaListResponseDTO } from './dto/savedCriteriaListResponseDTO.model';
 import { SupplierMonthlyResultRequestDTO } from './dto/supplierMonthlyResultRequestDTO.model';
 import { SupplierMonthlyResultResponseDTO } from './dto/supplierMonthlyResultResponseDTO.model';
+import { RITransactListResponseDTO } from './dto/rITransactListResponseDTO.model';
+import { RICriteriaRequestDTO } from './dto/rICriteriaRequestDTO.model';
+import { RiRecordDeleteRequestDTO } from './dto/riRecordDeleteRequestDTO.model';
+import { RIFirstArticleResponseDTO } from './dto/rIFirstArticleResponseDTO.model';
+import { RICriteriaAuxRequestDTO } from './dto/rICriteriaAuxRequestDTO.model';
+import { RIFirstArticleRequestDTO } from './dto/rIFirstArticleRequestDTO.model';
+import { RiResultSaveRequestDTO } from './dto/riResultSaveRequestDTO.model';
+import { RiResultSaveResponseDTO } from './dto/riResultSaveResponseDTO.model';
+import { RIPurchaseDetailResponseDTO } from './dto/rIPurchaseDetailResponseDTO.model';
 
 
 const HTTP = new WeakMap();
@@ -8191,4 +8200,47 @@ getExportLicenseAuditTrailData(params: ExportLicenseGetRequestDTO) {
     getMonthlyResultsByCalcTypeLists(params: SupplierMonthlyResultRequestDTO) {
         return this.doPut<SupplierMonthlyResultResponseDTO>('SupplierPerformance/getMonthlyResultsByCalcType', params);
     }
+
+    updateRiIdentificationRecord(params: RIIdentificationRecordDTO) {
+        return this.doPut<RIIdentificationRecordDTO>("ri/updateRiIdentRecord", params);
+    }
+
+    createRiIdentificationRecord(params: RIIdentificationRecordDTO) {
+        return this.doPut<RIIdentificationRecordDTO>('ri/createRiIdentRecord', params);
+    }
+
+    saveRITransactList(params: RITransactListRequestDTO) {
+        return this.doPut<RITransactListResponseDTO>("ri/saveRiTransactList", params);
+    }
+
+    getRiCriteriaList(params: RICriteriaRequestDTO) {
+        return this.doPut<RICriteriaListResponseDTO>("ri/getRiCriteriaList", params);
+    }
+
+    deleteOrReactivateRiRecord(params: RiRecordDeleteRequestDTO) {
+        return this.doPut<BaseDTO>("ri/deleteOrReactivateRiRecord", params);
+    }
+
+    riGetRiFirstArticle(params: RICriteriaAuxRequestDTO) {
+        return this.doPut<RIFirstArticleResponseDTO>("ri/getRiFirstArticle", params);
+    }
+
+    riSaveRiFirstArticle(params: RIFirstArticleRequestDTO) {
+        return this.doPut<RIFirstArticleResponseDTO>("ri/saveRiFirstArticle", params);
+    }
+
+    riGetPurchasingDetail(params: RICriteriaAuxRequestDTO) {
+        return this.doPut<RIPurchaseDetailResponseDTO>('ri/getPurchasingDetail', params);
+    }
+
+    riReverseRiRecord(params: RIIdentificationRequestDTO) {
+        return this.doPut<RIIdentificationRecordDTO>('ri/reverseRiRecord', params);
+    }
+
+    saveRiResult(params: RiResultSaveRequestDTO) {
+        return this.doPut<RiResultSaveResponseDTO>('ri/saveRiResult', params);
+    }
+
+
+
 }
