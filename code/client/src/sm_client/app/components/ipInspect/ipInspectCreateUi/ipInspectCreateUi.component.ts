@@ -19,23 +19,6 @@ import {TipQaUiElement} from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types
 import {TipZoomMemoFormComponent} from "../../common/tipZoomMemoForm/tipZoomMemoForm.component";
 import {LazyLoadedChildHelper} from "../../../sharedTools/LazyLoadedChildHelper";
 import {DataSegmentFindFormComponent} from "../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component";
-import {ProcessFindFormComponent} from "../../common/findFormAngular/processFindForm/processFindForm.component";
-import {PartNumberFindFormComponent} from "../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component";
-import {FactoryFindFormComponent} from "../../common/findFormAngular/factoryFindForm/factoryFindForm.component";
-import {LocationFindFormComponent} from "../../common/findFormAngular/locationFindForm/locationFindForm.component";
-import {WarehouseFindFormComponent} from "../../common/findFormAngular/warehouseFindForm/warehouseFindForm.component";
-import {PartGroupFindFormComponent} from "../../common/findFormAngular/partGroupFindForm/partGroupFindForm.component";
-import {CommodityFindFormComponent} from "../../common/findFormAngular/commodityFindForm/commodityFindForm.component";
-import {ProjectFindFormComponent} from "../../common/findFormAngular/projectFindForm/projectFindForm.component";
-import {WorkOrderFindFormComponent} from "../../common/findFormAngular/workOrderFindForm/workOrderFindForm.component";
-import {OperationFindFormComponent} from "../../common/findFormAngular/operationFindForm/operationFindForm.component";
-import {WorkCenterFindFormComponent} from "../../common/findFormAngular/workCenterFindForm/workCenterFindForm.component";
-import {ProgramFindFormComponent} from "../../common/findFormAngular/programFindForm/programFindForm.component";
-import {ContractFindFormComponent} from "../../common/findFormAngular/contractFindForm/contractFindForm.component";
-import {NcWorkFlowHoldStatusPromptComponent} from "../../tipCommonComponents/nc-work-flow-hold-status-prompt/nc-work-flow-hold-status-prompt.component";
-import {StepOrderFindFormComponent} from "../../common/findFormAngular/stepOrderFindForm/stepOrderFindForm.component";
-import {ItemMasterControlFindFormComponent} from "../../common/findFormAngular/itemMasterControlForm/itemMasterControlForm.component";
-import {TipSfeClockComponent} from "../../common/tipSfeClockAngular/tipSfeClock.component";
 import {TipAdminUiDrawerComponent} from "../../tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.component";
 @Component({
     selector: 'ip-inspect-create-ui',
@@ -113,12 +96,6 @@ export class IpInspectCreateUi extends IpInspectCommonController implements OnIn
     initUISortingOptions () {
         $log.info( "initUISortingOptions" );
         this.sortableOptionsAdminDrawer = {
-            // "connectWith": '#ipInspectCreateParentId .tipitem',
-            // 'ui-floating': true,
-            // "helper":      'clone',
-            // "receive":     () => {
-            //     this.receiving = true;
-            // },
             "stop": () => {
                 this.updateIpType(this);
             },
@@ -135,12 +112,6 @@ export class IpInspectCreateUi extends IpInspectCommonController implements OnIn
             }
         };
         this.sortableOptionsCriticalView = {
-            // "connectWith": '#ipInspectCreateParentId .tipitem',
-            // 'ui-floating': true,
-            // "helper":      'clone',
-            // "receive":     () => {
-            //     this.receiving = true;
-            // },
             "stop": () => {
                 this.updateIpType(this);
             },
@@ -190,7 +161,6 @@ export class IpInspectCreateUi extends IpInspectCommonController implements OnIn
                     "typeRev": 		   typeRev,
                     "businessUnit": this.userData.businessUnit
                 };
-                //var this = this;
 
                 super.loadUILayout( params ).then( result =>{
                     if ( result && lodash.isString( result.layoutObject ) ) {
@@ -206,11 +176,7 @@ export class IpInspectCreateUi extends IpInspectCommonController implements OnIn
                                 this.adminDrawerView = uiLayoutUtils.mergeUiLayout(uiLayoutObj.adminDrawerView, this.adminDrawerView, allDefaultElements, allDefaultElements);
                             }
                         }
-                        // else {
-                        //     this.defaultUiFields();
-                        // }
                     } else {
-                        // this.defaultUiFields();
                         $log.info( "using default UI Layout for screen:" + params.screenName );
                         if ( result && result.message ) {
                             $log.warn( "Error from server on uiLoad: ", result.message );
@@ -847,7 +813,7 @@ export class IpInspectCreateUi extends IpInspectCommonController implements OnIn
             ]
                 .forEach(element => {
                     if (element) {
-                        element.localizationServiceName = "iptypeparamsdomain.localizationService";
+                        element.localizationServiceName = lodash.get(this, "iptypeparamsdomain.localizationService", null);
                         element.labelEditEnabled = this.userData.isWebAdmin;
                     }
                 });
