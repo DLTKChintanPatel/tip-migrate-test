@@ -2,6 +2,7 @@ import { Injectable } from "@angular/core";
 import { map } from "rxjs/operators";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { CriteriaBaseRequestDTO } from "src/sm_client/app/common/dataservice/dto/criteriaBaseRequestDTO.model";
+import { TipGridColumn } from "../../../tipBasicComponents/grid/grid.types";
 
 @Injectable({
     providedIn: "root"
@@ -13,8 +14,8 @@ export class RiCommonCriteriaUsageService {
         return this.angularDataService.getRiCommonCriteriaUsageList(request).pipe(map(response => response.body));
     }
 
-    getCommodityCritUsageListGridColumns(lang: Map<string, string>){
-        let columns = [
+    getCommodityCritUsageListGridColumns(lang: Map<string, string>): TipGridColumn[] {
+        let columns: TipGridColumn[] =  [
             {            
                 alignment: 'center',
                 dataField: 'critCode',
@@ -60,8 +61,8 @@ export class RiCommonCriteriaUsageService {
         return columns
     }
 
-    getPartGroupCritUsageListGridColumns(lang: Map<string, string>){
-        let columns = [
+    getPartGroupCritUsageListGridColumns(lang: Map<string, string>): TipGridColumn[] {
+        let columns: TipGridColumn[] =  [
             {            
                 alignment: 'center',
                 dataField: 'critCode',
@@ -107,8 +108,8 @@ export class RiCommonCriteriaUsageService {
         return columns
     }
 
-    getClauseCodeCritUsageListGridColumns(lang: Map<string, string>){
-        let columns = [
+    getClauseCodeCritUsageListGridColumns(lang: Map<string, string>): TipGridColumn[] {
+        let columns: TipGridColumn[] =  [
             {            
                 alignment: 'center',
                 dataField: 'critCode',

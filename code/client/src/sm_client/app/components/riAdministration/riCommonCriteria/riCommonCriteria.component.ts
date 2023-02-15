@@ -197,7 +197,7 @@ export class RiCommonCriteria extends RiCommonCriteriaCommonController implement
 
     checkIfNoApplies(): boolean {
         return (this.domain.selectedListRow.firstarticle != 'T' && this.domain.selectedListRow.lotByLot != 'T' 
-			&& this.domain.selectedListRow.rework != 'T' && this.domain.selectedListRow.engineering != 'T' 
+			/*&& this.domain.selectedListRow.rework != 'T'*/ && this.domain.selectedListRow.engineering != 'T' 
 			&& this.domain.selectedListRow.sourceInsp != 'T' && this.domain.selectedListRow.appliesToCertify != 'T');
     }
 
