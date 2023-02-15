@@ -1,4 +1,4 @@
-// LINT_TAG D57049805700E424F892686F18FA857FF52BD388DEE6DDC220B9B6B368BC16D5
+// LINT_TAG 294B40D7979362004D0B864B09B742FCA4B95C91BD5F9C6777A5354854FDF665
 'use strict';
 import 'angular-ui';
 import angular from 'angular';
@@ -45,7 +45,7 @@ let ipInspectIdentComponent = function () {
 
 let ipInspectIdent = angular.module( 'sfeipinspectident', [
     'ui.router', 'dx', 'ngSanitize', 'app.common', 'grid', 'programfindform', 'loginidfindform',
-    'partnumberfindform', 'commodityfindform', 'partgroupfindform', 'productgroupfindform',
+    'partnumberfindform', 'commodityfindform', 'partgroupfindform', ProductGroupFindForm.name,
     'productsubgroupfindform', 'customerfindform', 'workorderfindform', WorkCenterFindForm.name,
     'projectfindform', 'contractfindform', 'infodrilldownform', 'datasegmentfindform',
     alternatePartFindForm.name, fracasIdentifierFindForm.name

@@ -1,0 +1,31 @@
+import { BaseRequestDTO } from '../dto/baseRequestDTO.model';
+export interface RoutingListRequestDTO extends BaseRequestDTO {
+    routeCode?: string;
+    description?: string;
+    routingNumber?: number;
+    routingReleased?: string;
+    routeRev?: number;
+    mrpRevision?: string;
+    alternate?: string;
+    hostOrganization?: string;
+    orgRouteCode?: string;
+    ncNumber?: string;
+    dateRevisedFrom?: string;
+    dateRevisedTo?: string;
+    whoModified?: string;
+    routingTypeList?: string[];
+    operationCode?: string;
+    workCenter?: string;
+    departmentCode?: string;
+    processCode?: string;
+    toolNumber?: string;
+    skillLevel?: string;
+    routingSequenceId?: number;
+    planNumber?: number;
+    planRevision?: number;
+    workCenterDesc?: string;
+    allowMaxRecordsLimit?: boolean;
+    mrpRouteRev?: string;
+    partNumber?: string;
+    partRevision?: string;
+}

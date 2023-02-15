@@ -28,12 +28,13 @@ import { SupplierRestrictionObj } from '../types/tipBasicTypes';
 import { map } from 'rxjs/operators';
 import { InterfaceProfileRequestDTO } from '../common/dataservice/dto/interfaceProfileRequestDTO.model';
 
+
 export type StateTransitionInfo = {
     leavingState: string,
     goingToState: string,
     goingToStateParams: any
 }
-export type CleanUpEvents = "stateChange"|"tip:download"|"tip:logout"|"unloadHandler";
+export type CleanUpEvents = "stateChange"|"tip:download"|"tip:logout"|"unloadHandler"|"messageHandler";
 export type AttachmentModuleName = "AC"|"AM"|"CA"|"CH"|"DM"|"G"|"GT"|"IP"|"NC"|"RI"|"SN"|"SPC"|"SR"|"TM"|"TCM"|"APQ"|"FME"|"RSK"|"CM"
 export type MemoModuleName = "AC"|"AM"|"CA"|"CH"|"DM"|"G"|"GT"|"IP"|"NC"|"RI"|"SN"|"SPC"|"SR"|"TM"|"TCM"|"APQ"|"FME"|"RSK"|"CM";
 /** Contains the USER information */
@@ -83,6 +84,7 @@ class BaseComponentController {
         this.enums = new Enums();
         this.rootScope = this.tipSharedService?.rootScope;
         this.eventQueueServiceSubscriptions = [];
+       
         //Added to clear domain on business Unit change
         this.userData = dataService.getUser().getUserData();
         if (domain) {
@@ -1373,7 +1375,8 @@ class BaseComponentController {
                 return a.stepOrderSub - b.stepOrderSub;
             }
         });
-        let warningMessages = [];
+        let warningMessages: string[] = [];
+        let messageDialogBoxService = this.tipSharedService.messageDialogBoxService;
         for (let opStepIndex = 0; opStepIndex < opStepsList.length; opStepIndex++) {
             if (opStepsList[opStepIndex].stepOrderSub === 1 && opStepsList[opStepIndex].launchExternalType === 'P') {
                 let currentStepOrder = opStepsList[opStepIndex].stepOrder;
@@ -1391,13 +1394,13 @@ class BaseComponentController {
             }
         }
         if (warningMessages.length) {
-            this.showWarningForOpStepList(warningMessages);
+            messageDialogBoxService.show(warningMessages);
             return false;
         }
         return true;
     }
 
-    showWarningForOpStepList(warningMessages) {
+ showWarningForOpStepList(warningMessages) {
         let warningMessage = warningMessages[0];
         for (let warningMessageIndex = 1; warningMessageIndex < warningMessages.length; warningMessageIndex++) {
             warningMessage = warningMessage.concat("\n" + warningMessages[warningMessageIndex]);
@@ -1438,6 +1441,7 @@ class BaseComponentController {
         }
     }
 }
+
 
 export default BaseComponentController;
 

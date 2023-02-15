@@ -12,7 +12,7 @@
                         <div class="panel panel-default panel-border" id="panel1{{i}}">
                             <div class="panel-heading">
                                 <h4 class="panel-title">
-                                    <a data-toggle="collapse" role="button" href="#auditTrailCollapse{{i}}" class="collapsed">{{vari[0][auditTrailGridHeaders[i]]}}</a>
+                                    <a data-toggle="collapse" role="button" href="#auditTrailCollapse{{i}}" class="collapsed">{{vari[0][auditTrailGridHeaders[i]] ? vari[0][auditTrailGridHeaders[i]] : auditTrailGridHeaders[i]}}</a>
                                 </h4>
                             </div>
                             <div id="auditTrailCollapse{{i}}" class="panel-collapse collapse">

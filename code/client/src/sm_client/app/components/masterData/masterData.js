@@ -1,4 +1,4 @@
-// LINT_TAG 54174D4EA1C3186ABC928C98BE11C61FCC23B778272B1B3E3CEE72BA3F04FCD2
+// LINT_TAG 127F3BE28FABE18F7A311250ECDAD88D9A5A7BFAB3ED691FDD6F78B17A7DA9D1
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -16,7 +16,7 @@ import masterDataDomain from './masterData.domain';
 import mdRouting from './mdRouting/mdRouting';
 import mdRoutingList from './mdRouting/mdRoutingList/mdRoutingList';
 
-import mdManufacturingPlan from './mdManufacturingPlan/mdManufacturingPlan';
+//import mdManufacturingPlan from './mdManufacturingPlan/mdManufacturingPlan';
 //import projectToPlanApprovalRelation from './General/projectToPlanApprovalRelation/projectToPlanApprovalRelation';
 
 //import planningType from './General/planningType/planningType';
@@ -30,7 +30,7 @@ let masterData = angular.module('app.masterdata', [
     mdRoutingList.name,
     // workOrder.name,
     // woQuery.name,
-    mdManufacturingPlan.name,
+    // mdManufacturingPlan.name,
     //projectToPlanApprovalRelation.name,
     // planningType.name
 ])

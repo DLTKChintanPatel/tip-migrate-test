@@ -1,4 +1,4 @@
-// LINT_TAG 31341B27527307C8E7D7398CD07D9137B1611396E814E3D9B22C5B0B333ED65F
+// LINT_TAG 4E99F0F9137C3A6B1322E44E882355382CF3CBEF57F34AD638FD0C090D8CA486
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -13,7 +13,7 @@ import supplierManagementDomain from './supplierManagement.domain';
 import supplierRecovery from './supplierRecovery/supplierRecovery';
 import bidCalculator from './bidCalculator/bidCalculator';
 import purchasingDetail from './purchasingDetail/purchasingDetail';
-import viewMonthlyResults from './viewMonthlyResults/viewMonthlyResults';
+//import viewMonthlyResults from './viewMonthlyResults/viewMonthlyResults';
 
 let supplierManagement = angular.module('app.suppliermanagement', [
     'ui.router',
@@ -21,7 +21,7 @@ let supplierManagement = angular.module('app.suppliermanagement', [
     supplierRecovery.name,
     bidCalculator.name,
     purchasingDetail.name,
-    viewMonthlyResults.name
+    //viewMonthlyResults.name
 
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
