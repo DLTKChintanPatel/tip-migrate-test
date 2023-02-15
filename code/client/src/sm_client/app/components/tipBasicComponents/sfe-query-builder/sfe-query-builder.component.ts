@@ -111,11 +111,11 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
         this.scope = this;
         this.isStatusActive = 'A';
         this.dropdownSettings = {
-            scrollableHeight: '150px',
-            scrollable:       true,
-            showCheckAll:     false,
-            showUncheckAll:   false,
-            checkBoxes:       true
+            // scrollableHeight: '150px',
+            // scrollable:       true,
+            // showCheckAll:     false,
+            // showUncheckAll:   false,
+            // checkBoxes:       true
         };
         this.vari = this.dataService.returnLanguage();
         this.currentQuery = {};
