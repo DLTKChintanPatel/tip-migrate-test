@@ -344,9 +344,6 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
     activate () {
         super.activate();
          //TODO: find syntax and usecase
-        // $( "#ipInspectionImageDiv" ).draggable( {
-        //     "handle": 'img',
-        // } );
         ($(this.ipInspectionImageDiv) as any).draggable({ "handle": 'img' });
 
         this.restrictCriteriaOpForNotWaitingInsp = this.domain.inspectDetails.ipRec.inspStatus != 'W' && this.domain.inspectDetails.ipPwadmin.insertCriteria == 'F';
@@ -1673,7 +1670,6 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
 
         let userData = super.getUser().getUserData();
         var timeStamp = userData.firstName + ' ' + userData.lastName + ' ' + currentTime + "\n\n";
-         //TODO: HAVE TO CHECK
         this.resultEditor.insertText(0, timeStamp, {});
         this.changedMemotext();
     }
@@ -1696,11 +1692,6 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
 
     tryAutoExpandInstructions () {
         if (this.domain.ipSetup.autoExpCritInstr == 'T') {
-                // TODO: Find out usage and migration syntax.
-            // let quill:any = ($(this.ipInspectionImageDiv.nativeElement) as any).dxHtmlEditor('instance').getQuillInstance();
-            // if (quill.getLines().length > 13) {
-            //     this.expandInstructions();
-            // }
 
             let instance : any = this.instructionsMemoContainer.instance;
             let quill:any = instance.getQuillInstance();
@@ -1769,7 +1760,7 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
         this.domain.ipInspectInspectionGridData[this.domain.selectedRowIndex].isTextRevised = true;
         this.processResultsRemarks( this.domain.ipInspectInspectionGridData[this.domain.selectedRowIndex] );
     }
- //  TODO: (arman) doesnot use anywhere.
+ //  TODO:  doesnot use anywhere.
     addRemainingMeasurement () {
         //get critlist to tell amount of current rows;
        // this.domain.ipInspectInspectionGridData.filter( c =>{
@@ -2734,7 +2725,6 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
             inputElem.setAttribute( "accept", ".qif, .xml" );
 
             var self = this;
-            //TODO(arman) -- doesnot find reference.
             inputElem.addEventListener( 'change', ( evt ) => {
                 var selectedFiles = evt.target.files;
                 var fileRef = selectedFiles[0];

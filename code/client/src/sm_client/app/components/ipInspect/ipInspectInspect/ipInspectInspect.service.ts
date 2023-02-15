@@ -22,9 +22,7 @@ import {SaveIpNumCustDataCalcHistRequestDTO} from "../../../common/dataservice/d
 import {IpBlankCritRequestDTO} from "../../../common/dataservice/dto/ipBlankCritRequestDTO.model";
 import lodash from "lodash";
 import {TipGridColumn} from "../../tipBasicComponents/grid/grid.types";
-// @Injectable({
-//     providedIn: 'root',
-// })
+
 @Injectable()
 export  class IpInspectInspectService {
     constructor ( public angularDataService: AngularDataService) {}
@@ -93,16 +91,9 @@ export  class IpInspectInspectService {
         );
     }
 
-    //TODO:
-    // validateToolNumber(toolNum, criteriaRow, toolUsage, skillsToEmpList, gageValidate, lang) {
-    //     var deferred = this.$q.defer();
-    //     let validation = {};
-    //     const dupExits = toolUsage.some(row => {
-    //         return (row.toolNum === toolNum) && (row.critCode === criteriaRow.critCode) && (row.critSn === criteriaRow.critSN) && (row.critType === criteriaRow.critType);
-    //     });
+
 
     validateToolNumber(toolNum, criteriaRow, toolUsage, skillsToEmpList, gageValidate, lang) {
-        //var deferred = this.$q.defer();
         let validation: any = {};
         const dupExits = toolUsage.some(row => {
             return (row.toolNum === toolNum) && (row.critCode === criteriaRow.critCode) && (row.critSn === criteriaRow.critSN) && (row.critType === criteriaRow.critType);
