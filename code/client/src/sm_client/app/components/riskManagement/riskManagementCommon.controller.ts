@@ -1,19 +1,57 @@
 import lodash from "lodash";
 import { AngularDataService } from "../../common/dataservice/angularDataService.service";
+import { CustomElementDataDTO } from "../../common/dataservice/dto/customElementDataDTO.model";
+import { CustomElementDTO } from "../../common/dataservice/dto/customElementDTO.model";
+import { CustomElementGetRequestDTO } from "../../common/dataservice/dto/customElementGetRequestDTO.model";
+import { ElementSpecificDataDTO } from "../../common/dataservice/dto/elementSpecificDataDTO.model";
+import { EnableCustomDataCaptureRequestDTO } from "../../common/dataservice/dto/enableCustomDataCaptureRequestDTO.model";
 import { InfoDrilldownRequestDTO } from "../../common/dataservice/dto/infoDrilldownRequestDTO.model";
+import { MemoRequestDTO } from "../../common/dataservice/dto/memoRequestDTO.model";
+import { RskCustomDataGetRequestDTO } from "../../common/dataservice/dto/rskCustomDataGetRequestDTO.model";
+import { RskCustomDataSaveRequestDTO } from "../../common/dataservice/dto/rskCustomDataSaveRequestDTO.model";
 import { NotificationService } from "../../common/notification/notification.svc";
+import { LazyLoadedChildHelper } from "../../sharedTools/LazyLoadedChildHelper";
 import { TipSharedService } from "../../sharedTools/tipSharedService.service";
-import BaseComponentController from "../baseComponent.controller";
+import { dateToFrmtDateDetailed, dateToFrmtDateDetailedCorrectHours, dateToFrmtDateDetailedWithoutAmPm, frmtDateToDate } from "../../utils/dateUtils";
+import { listNullOrEmpty } from "../../utils/listUtils";
+import { isNullOrEmpty } from "../../utils/objectUtils";
+import { firstValueFrom } from "../../utils/observableUtils";
+import { generateRecordLockInfoMessage } from "../../utils/recordLockUtils";
+import BaseComponentController, { CleanUpEvents, StateTransitionInfo } from "../baseComponent.controller";
+import { DataSegmentFindFormComponent, DataSegmentFindFormEvent } from "../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component";
+import { TipZoomMemoFormComponent } from "../common/tipZoomMemoForm/tipZoomMemoForm.component";
 import { MessageDialogBoxAngularService } from "../messageDialogBoxAngular/messageDialogBoxAngular.service";
-import { RiskManagementDomain } from "./riskManagement.domian";
+import { TipQaUiElement, TipQaUiEvent } from "../tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
+import { RiskManagementDomain, RskDomainEvents } from "./riskManagement.domian";
 import { RiskManagementService } from "./riskManagement.svc";
+import $log from 'hlog'
+import { RiskManagementResponseDTO } from "../../common/dataservice/dto/riskManagementResponseDTO.model";
 
 export class RiskManagementCommonController extends BaseComponentController {
     rsksn: number;
     messageDialogBoxService: MessageDialogBoxAngularService;
     angularDataService: AngularDataService;
+    focusId: string;
+    isFromUIConfig: boolean;
+    goingToStateWithoutSaving: string;
+    customElementData: any;
+    requireGroupForProcess: boolean;
+    nextTaskAfterApprovalGroupFindFormClickOk: string;
+    hasCustomElement: boolean;
+    isCustomElementUpdated: boolean;
+    lookUpUIElementById: Map<string|number, TipQaUiElement>;
+    adminDrawerView: TipQaUiElement[];
+    zoomElement: TipQaUiElement;
+    zoomMemoForm: TipZoomMemoFormComponent;
+    BROADCAST_MESSAGES: any = {
+        "CREATE_RSK":            'RSK_RECORD_CREATE',
+        "SAVE_RSK":              'RSK_RECORD_SAVE',
+        "RSK_RECORD_CHANGED":    'RSK_RECORD_CHANGED',
+        "MAKE_SCREEN_VIEW_ONLY": "MAKE_SCREEN_VIEW_ONLY"
+    };
+    dataSegmentFindForm = new LazyLoadedChildHelper<DataSegmentFindFormComponent>();
     constructor(public name: string, public domain: RiskManagementDomain, public tipSharedService: TipSharedService,
-        public notificationService: NotificationService, public changeManagementService: RiskManagementService) {
+        public notificationService: NotificationService, public riskManagementService: RiskManagementService) {
         super(name, tipSharedService.dataService, tipSharedService.uiRouter, domain, tipSharedService);
         this.dataService = tipSharedService.dataService;
         this.uiRouter = tipSharedService.uiRouter;
@@ -45,4 +83,1049 @@ export class RiskManagementCommonController extends BaseComponentController {
                 element.showInfoDrilldown(caption, params);
             })
     }
+
+    doFocus() {
+        if (this.focusId) {
+            $('#' + this.focusId).trigger('focus');
+            this.focusId = "";
+        }
+    }
+
+    getAllDateFieldsOfRskRecord(): string[] {
+        return [ 'rskDateCreat', 'dateModified', 'dueDate', 'rskExtension', 'dateRiskCompleted',
+            'processDateWp', 'processDateAppr', 'processDateWcl', 'processDateCls', 'nextEscDate' ];
+    }
+
+    
+    /** formate Date field to save the record */
+    formatDatesToString (rskRecord): void {
+        if (rskRecord) {
+            let allDateFields = this.getAllDateFieldsOfRskRecord();
+            allDateFields.forEach(dateField => {
+                rskRecord[dateField] = rskRecord[dateField] ? dateToFrmtDateDetailed(rskRecord[dateField]) : null;
+            });
+        }
+    }
+
+    /** formate Date fields for UI */
+    formatStringToDate (rskRecord): void {
+        if (rskRecord) {
+            let allDateFields = this.getAllDateFieldsOfRskRecord();
+            allDateFields.forEach(dateField => {
+                rskRecord[dateField] = rskRecord[dateField] ? frmtDateToDate(rskRecord[dateField]) : null;
+            });
+        }
+    }
+
+    resetRskRecordTextAttachmentEditFlags(rskRecord): void {
+        let textAttachmentEditFlags = [ "isApprovalTextRevised", "isClosureTextRevised", "isProcessingTextRevised", "isRiskTextRevised",
+            "isApprovalAttachmentRevised", "isClosureAttachmentRevised", "isProcessingAttachRevised", "isRiskAttachmentRevised" ];
+        textAttachmentEditFlags.forEach(flagName => rskRecord[flagName] = 'F');
+    }
+
+    dataModified(lockRecord = true): void {
+        this.domain.setIsRskUpdating(true);
+        if (lockRecord && !this.domain.isRskCreating) {
+            this.lockRsk(this.domain.getRskRecord().rsksn);
+        }
+    }
+
+    isWebAdminAndFromUiConfig(): boolean {
+        return (this.userData.isWebAdmin && this.isFromUIConfig);
+    }
+
+    
+    lockRsk ( lockSn ) {
+        if (lockSn && this.getRecordLockedInCurrentSession() != lockSn) { // not need to lock record which is already locked in current session
+            if (this.getRecordLockedInCurrentSession() > 0 ) { // if current session already locked some record and tries to lock anther one then will unlock the previous one
+                this.unlockRsk(this.getRecordLockedInCurrentSession(), true);
+            }
+            let params = {
+                "businessUnit": this.userData.businessUnit,
+                "loginId":      this.userData.loginId,
+                "lockSN":       lockSn,
+                "moduleCode":   "RSK",
+            };
+
+            return this.dataService.lockRecord(params)
+                .then( result => result.data)
+                .then(data => {
+                    this.handleRecordLockStatusResponse(data.lockStatus, lockSn, false);
+                });
+        } else {
+            return Promise.resolve(false);
+        }
+    }
+
+    unlockRsk ( lockSn, cleanup? ) {
+        if (lockSn != 0 && lockSn == this.getRecordLockedInCurrentSession()) {
+            let params = {
+                "businessUnit": this.userData.businessUnit,
+                "loginId":      this.userData.loginId,
+                "lockSN":       lockSn,
+                "moduleCode":   "RSK"
+            };
+            this.dataService.unLockRecord( params, cleanup );
+            this.resetRecordLockInformation();
+        }
+    }
+
+    getRecordLockedInCurrentSession(): number {
+        return this.domain.lockedSnInCurrentSession;
+    }
+
+    isCurrentRecordLockedByOther(): boolean {
+        return this.domain.currentRecordLockedByOther;
+    }
+
+    isCurrentRecordLockedByCurrentSession(): boolean {
+        return this.getRecordLockedInCurrentSession() > 0;
+    }
+
+    getRecordLockStatusMessage(): string {
+        return this.domain.recordLockStatusMessage;
+    }
+
+    isCurrentRecordLocked(): boolean {
+        return this.isCurrentRecordLockedByCurrentSession() || this.isCurrentRecordLockedByOther();
+    }
+
+    setRecordLockedByOther(recordLockStatus): void {
+        this.domain.lockedSnInCurrentSession = 0;
+        this.domain.currentRecordLockedByOther = true;
+        if (!this.objectIsEmpty(recordLockStatus)) {
+            this.domain.recordLockStatusMessage = generateRecordLockInfoMessage(this.vari, recordLockStatus);
+        }
+        this.makeScreenViewOnly();
+    }
+
+    resetRecordLockInformation(): void {
+        this.domain.lockedSnInCurrentSession = 0;
+        this.domain.currentRecordLockedByOther = false;
+        this.domain.recordLockStatusMessage = "";
+    }
+
+    setRecordLockedInCurrentSession(sn: number, recordLockStatus: any): void {
+        this.domain.lockedSnInCurrentSession = sn;
+        this.domain.currentRecordLockedByOther = false;
+        this.domain.recordLockStatusMessage = generateRecordLockInfoMessage(this.vari, recordLockStatus);
+    }
+
+    checkRecordLockStatus(lockSn: number, showInfoMessageIfLockedByOther) {
+        this.resetRecordLockInformation();
+        let params = {
+            "businessUnit": this.userData.businessUnit,
+            "loginId":      this.userData.loginId,
+            "lockSN":       lockSn,
+            "moduleCode":   "RSK"
+        };
+        return this.dataService.recordLockStatus(params)
+            .then( result => result.data)
+            .then(data => {
+                this.handleRecordLockStatusResponse(data, lockSn, showInfoMessageIfLockedByOther);
+            });
+    }
+
+    handleRecordLockStatusResponse(data, lockSn, showInfoMessageIfLockedByOther) {
+        if ( data.isLocked && data.lockedBy != this.userData.loginId) {
+            this.setRecordLockedByOther(data);
+            if (showInfoMessageIfLockedByOther) {
+                this.showWarningMessage(this.getRecordLockStatusMessage());
+            }
+        } else if ( data.isLocked && data.lockedBy == this.userData.loginId) {
+            return this.handleRecordLockedByLoggedInUser(lockSn, data.lockedInOtherSession, data);
+        } else {
+            this.resetRecordLockInformation();
+        }
+    }
+
+    handleRecordLockedByLoggedInUser(lockSn, lockedInOtherSession, recordLockStatus) {
+        if (lockedInOtherSession === 'T') {
+            return this.showMessageBox("LOCKED_BY_SAME_USER_IN_OTHER_SESSION_DO_YOU_WANT_TO_CONTINUE", this.enums.MESSAGE_DIALOG_BOX.YESNO)
+                .then(response => {
+                    if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                        return this.updateRecordLockWithNewSession("RSK", lockSn);
+                    } else {
+                        this.setRecordLockedByOther(recordLockStatus);
+                    }
+                });
+        } else {
+            this.setRecordLockedInCurrentSession(lockSn, recordLockStatus);
+        }
+        return Promise.resolve();
+    }
+
+    onNotificationArrived(data) {
+        if ( data.isLocked && data.lockedBy != this.userData.loginId) {
+            this.setRecordLockedByOther(data);
+            this.showWarningMessage(this.getRecordLockStatusMessage());
+        } else {
+            this.handleRecordLockForSameUserOnNotificationArrived(data, "RSK", {
+                "showPromptIfLockedInOtherSession": true,
+                "messageDialogBoxService":          this.messageDialogBoxService,
+                "handleLockInSameSession":          () => {
+                    this.setRecordLockedInCurrentSession(data.lockSn, data);
+                },
+                "handleLockInOtherSession": () => {
+                    this.setRecordLockedByOther(data);
+                },
+                "onClickOkInPrompt": () => this.resetEditFlags()
+            });
+        }
+    }
+
+    updateRecordLockWithNewSession(moduleCode, lockSn) {
+        let params = {
+            "businessUnit": this.userData.businessUnit,
+            "loginId":      this.userData.loginId,
+            "lockSN":       lockSn,
+            "moduleCode":   moduleCode
+        };
+        return this.dataService.updateRecordLockWithNewSession(params)
+            .then(result => result.data)
+            .then(data => {
+                if (data) {
+                    if (data.message) {
+                        this.showWarningMessage(data.message);
+                        this.setRecordLockedByOther(data.lockStatus);
+                    } else if (data.recordLock) {
+                        this.setRecordLockedInCurrentSession(data.recordLock.lockSn, data.lockStatus);
+                    } else {
+                        this.setRecordLockedByOther(data.lockStatus);
+                    }
+                }
+            });
+    }
+
+    showWarningMessage(msgKey: string) {
+        return this.showMessageBox(msgKey, this.enums.MESSAGE_DIALOG_BOX.OK);
+    }
+
+    showMessageBox(message: string, option: any) {
+        return this.messageDialogBoxService.show(this.getVariMessage(message), option);
+    }
+
+    makeScreenViewOnly(): void {
+        this.resetEditFlags();
+        this.domain.setIsRskRecordViewOnly(true);
+        this.domain.dispatchEvent(this.BROADCAST_MESSAGES.MAKE_SCREEN_VIEW_ONLY);
+    }
+
+    resetEditFlags(): void {
+        this.domain.setIsRskCreating(false);
+        this.domain.setIsRskUpdating(false);
+    }
+
+    /**Called when user click on Add Data segment from RSK Type setup*/
+    addDataSegment(): void {
+        this.dataSegmentFindForm.loadComponent()
+            .then(element => {
+                let findFormParams = {
+                    "appliesTo": "RSK"
+                };
+                element.showFindForm(findFormParams, false, false, false, true);
+            });
+    }
+
+    dataSegmentFindFormGridClickOK(selectedRows: DataSegmentFindFormEvent): void {
+        let selectedElements = !listNullOrEmpty(selectedRows) ? selectedRows : null;
+        if (selectedElements) {
+            for (let i = 0; i < selectedElements.length; i++) {
+                let duplicateElement = this.lookUpUIElementById.get(selectedElements[i].elementId);
+                if (duplicateElement) {
+                    this.showWarningMessage("DUPLICATE_DATA_SEGMENT_IN_TAB");
+                } else {
+                    let newElementToAdd = lodash.cloneDeep(selectedElements[i]) as any;
+                    this.prepareElementToDisplay(newElementToAdd, true);
+                    this.adminDrawerView.push(newElementToAdd);
+                    this.lookUpUIElementById.set(newElementToAdd.id, newElementToAdd);
+                    this.hasCustomElement = true;
+                    this.isCustomElementUpdated = true;
+                    this.updateRskType();
+                }
+            }
+        }
+    }
+
+    updateRskType (scope?: any) {
+        //
+    }
+
+    updateCustomElementsValidations(): void {
+        if (this.lookUpUIElementById) {
+            for (let value of this.lookUpUIElementById.values()) {
+                if (value.isCustomElement) {
+                    if (value.isRequired != value.forceRequired) {
+                        value.isRequired = value.forceRequired;
+                        this.isCustomElementUpdated = true;
+                    }
+                }
+            }
+        }
+    }
+
+    /**Call this function for each custom element */
+    prepareElementToDisplay(customElement: CustomElementDTO, isReadOnly) {
+        const elementToView: TipQaUiElement = customElement as unknown as TipQaUiElement;
+        elementToView.id = elementToView.elementId;
+        elementToView.isRequired = customElement.isRequired === "T" ? true : false;
+        elementToView.mruCapable = customElement.mruCapable === "T" ? true : false;
+        elementToView.isReadOnly = isReadOnly;
+        elementToView.isVisible = true;
+        elementToView.isCustomElement = true;
+        elementToView.canDelete = false;
+        if (this.isFromUIConfig) {
+            elementToView.isRequiredIconVisible = true;
+            elementToView.forceRequired = elementToView.isRequired;
+            elementToView.typeCodeSetup = true;
+            elementToView.typeCodeChangeEvent = () => {
+                this.updateRskType();
+            };
+        }
+        if (elementToView.elementType === 'timeControlled') {
+            elementToView.width = "col-xs-12 col-sm-8 col-md-8"; //default is 'col-xs-12 col-sm-6 col-md-4'
+        }
+        //Convert String to JSON object
+        if (elementToView.attributes) {
+            let lData = JSON.parse(elementToView.attributes);
+            for (let key in lData) {
+                if (key == 'dropdownselection') {
+                    elementToView[key] = lData[key].map(element => {
+                        return element.trim().length > 0 ? element.trim() : element;
+                    });
+                } else {
+                    elementToView[key] = lData[key];
+                }
+            }
+        }
+        elementToView.dataSource = this.customElementData;
+        elementToView.ngChangeEvent = this.tipUiDataModified.bind(this);
+        elementToView.zoomMemoEvent = this.openZoomMemoForm.bind(this);
+        elementToView.bindValue = customElement.elementId;
+        elementToView.bindValue2 = elementToView.elementId + 'ev2';
+        elementToView.bindValue3 = elementToView.elementId + 'ev3';
+        if (elementToView.defaultSelectedOption) {
+            this.customElementData[elementToView.bindValue] = elementToView.defaultSelectedOption;
+        } else {
+            this.customElementData[elementToView.bindValue] = null;
+        }
+        if ((elementToView as any).maxLimitTc) {
+            (elementToView as any).minLimitTc = (elementToView as any).minLimitTc ? (elementToView as any).minLimitTc : 0;
+        }
+        if (elementToView.elementType === 'attachmentbarWithTextarea') {
+            elementToView.attachmentSettings = this.getAttachmentSettings(isReadOnly);
+            elementToView.attachmentSaveEvent = this.tipUiDataModified.bind(this);
+        }
+    }
+
+    openZoomMemoForm: TipQaUiEvent = (e, element) => {
+        this.zoomElement = element;
+        this.zoomMemoForm.openZoomMemoForm(element)
+    }
+
+    tipUiDataModified(): void {
+        // separate method because dataModified expect a boolean as first param and current tipui will always send an event in that place
+        this.dataModified();
+    }
+
+    getAttachmentSettings(isReadOnly) {
+        let attachmentSetting = {
+            "isViewOnly":          isReadOnly,
+            "moduleType":          "RSK",
+            "canInsertAttachment": isReadOnly,
+            "maxAttachmentSize":   0,
+            "allowProprietary":    false,
+            "canShowProprietary":  false,
+            "businessUnit":        "",
+            "attachmentGrp":       0,
+            "viewingDoc":          false
+        };
+        this.setupAttachBars(attachmentSetting);
+        return attachmentSetting;
+    }
+
+    /**Load custom element in screen */
+    loadCustomElements() {
+        let moduleFk = this.domain.getRskType() ? this.domain.getRskType().rskTypePk : 0;
+        let moduleRev = this.domain.getRskType() ? this.domain.getRskType().typeRev : 0;
+        let moduleSn = 0;
+        let params : CustomElementGetRequestDTO = {
+            "moduleFk":     moduleFk,
+            "moduleRev":    moduleRev,
+            "moduleSn":     moduleSn,
+            "businessUnit": this.userData.businessUnit,
+            "moduleName":   "RSK",
+            "screenName":   this.name
+        };
+        this.customElementData = {};
+        if (params.moduleFk && params.moduleFk != 0 && params.moduleRev && params.moduleRev != 0) {
+            return firstValueFrom(this.riskManagementService.getAllCustomElements(params)).then(data => {
+                let message = data.message;
+                if (message) {
+                    this.showWarningMessage(message);
+                } else {
+                    if (data.elements && data.elements.length > 0) {
+                        this.hasCustomElement = true;
+                        this.isCustomElementUpdated = false;
+                        for (let i = 0; i < data.elements.length; i++) {
+                            data.elements[i].isCustomElement = true;
+                            this.prepareElementToDisplay(data.elements[i], false);
+                            this.adminDrawerView.push(data.elements[i]);
+                        }
+                    }
+                }
+            });
+        } else {
+            return Promise.resolve([]);
+        }
+    }
+
+    /**Get custom element data from DB */
+
+    loadCustomElementsData(rskRecord) {
+        let elementIdList: number[] = [];
+        if (this.lookUpUIElementById) {
+            for (let value of this.lookUpUIElementById.values()) {
+                if (value && value.isCustomElement) {
+                    elementIdList.push(value.elementId as number);
+                }
+            }
+        }
+
+        if (rskRecord && rskRecord.rsksn && elementIdList.length > 0) {
+            let params : RskCustomDataGetRequestDTO = {
+                "elementIdList": elementIdList,
+                "rsksn":         rskRecord.rsksn,
+                "screenName":    this.name,
+                "businessUnit":  rskRecord.businessUnit
+            };
+            return firstValueFrom(this.riskManagementService.getSavedCustomElementDataForRsk( params )).then( data => {
+                let message = data.message;
+                if ( message ) {
+                    this.showWarningMessage(message);
+                } else {
+                    if ( data.customElementsData ) {
+                        this.assignCustomDataToElement( data.customElementsData );
+                    }
+                }
+            } );
+        }
+    }
+
+    /**Assign database data to element to display on screen */
+    assignCustomDataToElement ( dataFromDb ) {
+        if ( dataFromDb && dataFromDb.length > 0 ) {
+            for ( let i = 0; i < dataFromDb.length; i++ ) {
+                for ( let value of this.lookUpUIElementById.values() ) {
+                    if ( dataFromDb[i].elementId == value.elementId ) {
+                        switch ( value.elementType ) {
+                            case 'input':
+                            case 'checkbox':
+                            case 'dropdown':
+                            case 'radiogroup':
+                                this.customElementData[ dataFromDb[i].elementId ] = dataFromDb[i].textValue;
+                                break;
+                            case 'textarea':
+                            case 'attachmentbarWithTextarea':
+                                if ( dataFromDb[i].textMtsn ) {
+                                    this.getMemoTextByMtsn( dataFromDb[i].textMtsn ).then( data => {
+                                        this.customElementData[ dataFromDb[i].elementId ] = data.text;
+                                        value.memoTextOriginal = lodash.cloneDeep(this.customElementData[ dataFromDb[i].elementId ]);
+                                    });
+                                } else {
+                                    this.customElementData[ dataFromDb[i].elementId ] = "";
+                                }
+                                if ( dataFromDb[i].attachmentGrp ) {
+                                    value.attachmentSettings.attachmentGrp = dataFromDb[i].attachmentGrp;
+                                }
+                                break;
+                            case 'number':
+                                this.customElementData[ dataFromDb[i].elementId ] = dataFromDb[i].numberValue;
+                                break;
+                            case 'date':
+                            case 'datetime':
+                                this.customElementData[ dataFromDb[i].elementId ] = frmtDateToDate( dataFromDb[i].dateValue );
+                                break;
+                            case 'timeControlled':
+                                this.customElementData[ dataFromDb[i].elementId] = dataFromDb[i].elapsedTime;
+                                this.customElementData[ dataFromDb[i].elementId + 'ev2'] = frmtDateToDate( dataFromDb[i].startTime, true );
+                                this.customElementData[ dataFromDb[i].elementId + 'ev3'] = frmtDateToDate( dataFromDb[i].endTime, true );
+                                break;
+                            default:
+                                break;
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    getMemoTextByMtsn(mtsn: number): Promise<any> {
+        let params: MemoRequestDTO = {
+            "businessUnit": this.userData.businessUnit,
+            "moduleType":   'RSK',
+            "rStatus":      'A',
+            "mtsn":         mtsn
+        };
+        return firstValueFrom(this.riskManagementService.getMemoText(params)).then(data => {
+            if (data) {
+                return data;
+            }
+        });
+    }
+
+     /**Save custom element data in DB*/
+     saveCustomElementsData (rskRecord) {
+        let dataToSave: CustomElementDataDTO[] = this.createCustomElementDataDto();
+        if (rskRecord && rskRecord.cmsn) {
+            let params: RskCustomDataSaveRequestDTO = {
+                "customElementsData": dataToSave,
+                "loginId":            this.userData.loginId,
+                "businessUnit":       this.userData.businessUnit,
+                "rsksn":              rskRecord.rsksn,
+                "screenName":         this.name
+            };
+            firstValueFrom(this.riskManagementService.saveCustomElementDataForRsk(params)).then(data => {
+                let message = data.message;
+                if (message) {
+                    this.showWarningMessage(message);
+                }
+                return [];
+            });
+        }
+        return Promise.resolve([]);
+    }
+
+    /**Creat custom element data dto for save request*/
+    createCustomElementDataDto(): CustomElementDataDTO[] {
+        let customElementDataDTO: CustomElementDataDTO[] = [];
+        if (this.customElementData) {
+            for (let key in this.customElementData) {
+                if (key.includes('ev2') && !this.customElementData[key.replace('ev2', '')]) {
+                    let newKey = key.replace('ev2', '');
+                    this.customElementData[newKey] = "";
+                }
+                if (key.includes('ev3') && !this.customElementData[key.replace('ev3', '')]) {
+                    let newKey = key.replace('ev3', '');
+                    this.customElementData[newKey] = "";
+                }
+            }
+            for (let key in this.customElementData) {
+                if (!key.includes('ev2') && !key.includes('ev3')) {
+                    let data: CustomElementDataDTO = {};
+                    data.elementId =  parseInt(key);
+                    const element = this.lookUpUIElementById.get(data.elementId);
+                    data.guiElementsFk = element.guiElementsPk;
+                    switch (element.elementType) {
+                        case 'input':
+                        case 'checkbox':
+                        case 'dropdown':
+                        case 'radiogroup':
+                            data.textValue = this.customElementData[key];
+                            break;
+                        case 'textarea':
+                        case 'attachmentbarWithTextarea':
+                            data.memoText = this.customElementData[key];
+                            if (data.memoText != element.memoTextOriginal) {
+                                data.isMemoTextChanged = true;
+                            }
+                            if (element.attachmentSettings && element.attachmentSettings.attachmentGrp) {
+                                data.attachmentGrp = element.attachmentSettings.attachmentGrp;
+                            }
+                            break;
+                        case 'number':
+                            data.numberValue = Number(this.customElementData[key]);
+                            break;
+                        case 'date':
+                        case 'datetime':
+                            data.dateValue = this.customElementData[key] ? dateToFrmtDateDetailedWithoutAmPm(this.customElementData[key], true) : null;
+                            break;
+                        case 'timeControlled':
+                            break;
+                        default:
+                            break;
+                    }
+                    customElementDataDTO.push(data);
+                }
+            }
+        }
+        return customElementDataDTO;
+    }
+
+    updateRecordsToElementsRelation(): void {
+        let elementSpecData: ElementSpecificDataDTO[] = [];
+        for (let element of this.lookUpUIElementById.keys()) {
+            if (this.lookUpUIElementById.get(element).isCustomElement) {
+                let spec: ElementSpecificDataDTO = {};
+                spec.elementId = Number.parseInt(this.lookUpUIElementById.get(element).elementId + "");
+                spec.isRequired = this.lookUpUIElementById.get(element).isRequired ? "T" : "F";
+                elementSpecData.push(spec);
+            }
+        }
+        let moduleFk = this.domain.getRskType() ? this.domain.getRskType().rskTypePk : 0;
+        let moduleRev = this.domain.getRskType() ? this.domain.getRskType().typeRev : 0;
+        if (this.hasCustomElement && this.isCustomElementUpdated) {
+            let params: EnableCustomDataCaptureRequestDTO = {
+                "enableDataCapture": true,
+                "moduleFk":          moduleFk,
+                "moduleRev":         moduleRev,
+                "moduleName":        "RSK",
+                "loginId":           this.userData.loginId,
+                "elementSpecData":   elementSpecData,
+                "screenName":        this.name,
+                "businessUnit":      this.userData.businessUnit
+            };
+            this.riskManagementService.updateRecordsToElementsRelation(params).subscribe(data => {
+                let message = data.message;
+                if (message) {
+                    this.showWarningMessage(message);
+                } else {
+                    this.isCustomElementUpdated = false;
+                }
+            });
+        }
+    }
+    // #Record Lock
+
+    shouldCheckRecordLockInThisScreen() {
+        return this.name != 'riskmanagement' && this.getCurrentRecordSn() > 0;
+    }
+
+    shouldSubscribeToRecordLockForCurrentRecord() {
+        return this.isCurrentRecordLockedByCurrentSession() || !this.isCurrentRecordLocked();
+    }
+
+    subscribeForRecordLockNotification() {
+        if (this.shouldCheckRecordLockInThisScreen()) {
+            //Check the lock status, Subscribe to lock status update if record is unlock, make screen ready only if locked
+            this.checkRecordLockStatus(this.getCurrentRecordSn(), true)
+                .then( () => {
+                    if ( this.shouldSubscribeToRecordLockForCurrentRecord() ) {
+                        this.subscribeRskRecord();
+                    }
+                });
+        }
+    }
+   
+    getSubscriptionTokenForCurrentRskRecord(rsksn: number): string {
+        if (!rsksn) {
+            rsksn = this.getCurrentRecordSn();
+        }
+        return "RSK" + rsksn + this.userData.businessUnit;
+    }
+
+    getCurrentRecordSn(): number {
+        return lodash.get(this, "domain.selectedRskListRow.rsksn", 0);
+    }
+
+    isScreenReadOnly(): boolean {
+        return !this.doesUserHasEditMenuAccessOnScreen() || this.objectIsEmpty(this.domain.rskData) || this.domain.isRskRecordViewOnly();
+    }
+
+    unsubscribeRskRecord(): void {
+        if (this.notificationService) {
+            this.domain.subscribedRecords.forEach(rsksn => {
+                this.notificationService.unsubscribe(this.getSubscriptionTokenForCurrentRskRecord(rsksn), this);
+            });
+        }
+    }
+
+    subscribeRskRecord() {
+        // if (this.notificationService) {
+        //     this.unsubscribeRskRecord(); // to make sure only one subscription at a time
+        //     this.notificationService.subscribe(this.getSubscriptionTokenForCurrentRskRecord(), this);
+        //     this.subscribedRecords.push(this.getCurrentRecordSn());
+        // } TO-Do 
+    }
+    
+    updateTaskPlanData () {
+        let params = {
+            "businessUnit": this.userData.businessUnit,
+            "rsksn":        this.domain.headerInfo.rsksn
+        };
+        let self = this;
+        this.riskManagementService.getRskTaskPlanList( params )
+            .subscribe( data => {
+                $log.info( 'Received: ', data );
+                if (data.message) {
+                    self.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    self.domain.headerInfo.taskPlanData = data.rskTaskPlanList ? data.rskTaskPlanList.sort((a, b) => (a.taskSequence > b.taskSequence) ? 1 : -1 ) : [];
+                    self.domain.headerInfo.hasTaskPlan = self.domain.headerInfo.taskPlanData.length > 0;
+                }
+            } );
+    }
+
+    isGoingToIdentificationToCreate(goingToState: string) {
+        return goingToState.includes( "app.riskmanagement.rskidentification") && this.domain.isRskCreating;
+    }
+
+    cleanup ( eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo ): boolean {
+        $log.info( "cleanup eventType =" + eventType );
+        var doLogout = true;
+        switch ( eventType ) {
+            case "stateChange":
+                const goingToState = transitionInfo.goingToState
+                if (transitionInfo) {
+                    if (!this.isFromUIConfig && this.isEditingRecord() && !this.isGoingToIdentificationToCreate(goingToState)) {
+                        this.goingToStateWithoutSaving = goingToState;
+                        doLogout = false;
+                        if (this.name != "riskmanagement") {
+                            this.showWarningMessage("PLEASE_SAVE_OR_CANCEL_YOUR_CHANGES_BEFORE_CONTINUING");
+                        }
+                        return false;
+                    }
+                }
+                super.cleanup();
+                $log.info( "goingtostate=", goingToState);
+                if ( ( this.name == 'rskTaskPlan' || !goingToState.includes( "app.riskmanagement" ) || goingToState.includes( "app.riskmanagement.rsklist" ) )
+                    && this.getRecordLockedInCurrentSession() ) {
+                    this.unlockRsk( this.getRecordLockedInCurrentSession() );
+                }
+                if (this.getRecordLockedInCurrentSession() && this.notificationService) {
+                    this.unsubscribeRskRecord();
+                }
+                doLogout = false;
+                break;
+            case "unloadHandler":
+                break;
+            case "tip:logout":
+                super.cleanup();
+                if ( this.getCurrentRecordSn() ) {
+                    this.unlockRsk( this.getCurrentRecordSn() );
+                }
+                if (this.getCurrentRecordSn() && this.notificationService) {
+                    this.unsubscribeRskRecord();
+                }
+                doLogout = false;
+                break;
+        }
+        return true;
+    }
+    
+    isEditingRecord(): boolean {
+        return (this.domain.isRskCreating || this.domain.isRskUpdating);
+    }
+
+    processToNextStatus(approvalOrLoginId) {
+        this.requireGroupForProcess = false;
+        let rsksn = this.domain.getRskRecord().rsksn;
+        this.lockRsk(rsksn);
+        let params = {
+            "rsksn":             rsksn,
+            "businessUnit":      this.userData.businessUnit,
+            "conditions":        this.getListQueryConditions(),
+            "approvalOrLoginId": approvalOrLoginId
+        };
+        this.riskManagementService.processToNextStatus(params).subscribe(data => {
+            if (data.validationFailed) {
+                this.handleProcessValidationErrors(data.message);
+            } else if (data.approvalOrLoginIdRequired) {
+                this.nextTaskAfterApprovalGroupFindFormClickOk = "PROCESS";
+                let supplierRestObj = this.getRestrictSupplierParamInfoObj(this.domain.getRskRecord().cmSupplier, this.domain.getRskRecord().siteCode, true, true, true);
+                //To-do Add openPersonApprovalGroupModal( this, "SINGLE_LOGIN_OR_APPROVAL_GROUP", false, false, supplierRestObj);
+            } else if (data.message) {
+                this.showWarningMessage(data.message);
+            } else {
+                this.saveDataCompleted(data.rskData, data.rskListRow, false);
+                this.domain.dispatchEvent( this.BROADCAST_MESSAGES.RSK_RECORD_CHANGED );
+                this.navigateToTabBasedOnStatus();
+            }
+            this.unlockRsk(rsksn);
+        });
+    }
+
+    saveDataCompleted(rskData, rskListRow, insertNewRecord, unlock = true) {
+        this.resetEditFlags();
+        if (!this.objectIsEmpty(rskData)) {
+            this.setRskDataInScreen(rskData);
+        }
+        if (!this.objectIsEmpty(rskListRow)) {
+            if (insertNewRecord) {
+                this.insertRecordIntoGrid(rskListRow);
+            }
+            this.updateSelectedListRow(rskListRow);
+        }
+        if (unlock) {
+            this.unlockRsk(this.domain.getRskRecord().rsksn, true);
+        }
+    }
+
+    setRskDataInScreen(rskData): void {
+        if (rskData) {
+            this.domain.setRskData(rskData);
+            this.domain.setRskRecord({ ...this.domain.getRskRecord(), ...this.domain.getRskRecordAdditionalInfo() });
+            this.formatStringToDate(this.domain.getRskRecord());
+            this.resetRskRecordTextAttachmentEditFlags(this.domain.getRskRecord());
+            this.domain.setHeaderInfo(this.domain.getRskRecord());
+            if (rskData.isRskViewOnly) {
+                this.makeScreenViewOnly();
+            }
+        } else {
+            this.setRskDataInScreen(this.getEmptyRskData());
+        }
+    }
+
+    getEmptyRskData(): RiskManagementResponseDTO {
+        return {
+            "rskRecord":      {},
+            "rskType":        {},
+            "additionalInfo": {
+                "partDescription": null
+            },
+            "isRskViewOnly": true
+        };
+    }
+
+    
+    updateSelectedListRow(rskListRow) {
+        let selectedListRow = this.domain.getSelectedListRow();
+        if (this.objectIsEmpty(selectedListRow)) {
+            selectedListRow = {};
+        }
+        lodash.merge(selectedListRow, rskListRow);
+        let matchFunction = (rskRec1, rskRec2) =>  rskRec1.rsksn == rskRec2.rsksn && rskRec1.businessUnit == rskRec2.businessUnit;
+        this.findAndMergeRecordOnList(this.getOriginalGridRecords(), rskListRow, matchFunction);
+        this.findAndMergeRecordOnList(this.getCurrentGridRecords(), rskListRow, matchFunction);
+        this.domain.setSelectedListRow(selectedListRow);
+        this.domain.setOriginalCurrentSelectedRow(selectedListRow);
+    }
+
+    findAndMergeRecordOnList(list, record, match = (a, b) => false ) {
+        let item = list.find(element =>  match(element, record));
+        if (item) {
+            lodash.merge(item, record);
+        }
+    }
+
+    insertRecordIntoGrid(listRow): void {
+        let originalGridList = this.getOriginalGridRecords();
+        let gridListResult = this.getCurrentGridRecords();
+
+        gridListResult.push(listRow);
+        originalGridList.push(listRow);
+        this.domain.currentRskRecordIndex = gridListResult.length - 1;
+        this.domain.setSelectedListRow(listRow);
+    }
+
+    getCurrentGridRecords() {
+        if (!this.domain.currentGridResults) {
+            this.domain.currentGridResults = [];
+        }
+        return this.domain.currentGridResults;
+    }
+
+    getOriginalGridRecords() {
+        if (!this.domain.originalRskGridData) {
+            this.domain.originalRskGridData = [];
+        }
+        return this.domain.originalRskGridData;
+    }
+
+    setCurrentGridRecords(recordList) {
+        this.domain.currentGridResults = recordList;
+    }
+
+    isViewOnlyUIConfig() {
+        return lodash.get(this, 'userData.menuAccessMap.RSKfrmRskType1124.accessType', null) != 'E';
+    }
+
+    getListQueryConditions() {
+        return lodash.get(this, "domain.query.conditions", null);
+    }
+
+    handleProcessValidationErrors(message) {
+        let errorAndWarningMessageObj = this.handleValidationErrors(message, true);
+        let errorMessage = errorAndWarningMessageObj['errorMessage'];
+
+        this.isUserAcceptedWarning(errorMessage, null); // only show prevent messages
+    }
+
+    handleValidationErrors(message, ignoreUiElements) {
+        let notFoundFields = [];
+        let invalidFields = [];
+        let errors = JSON.parse(message);
+
+        Object.keys(errors).forEach(key => {
+            if (errors[key] == 'V' || errors[key] == 'N') {
+                if (!ignoreUiElements && this.lookUpUIElementById[key]) {
+                    this.lookUpUIElementById[key].drawRedBorder = true;
+                }
+                invalidFields.push(key);
+            } else {
+                notFoundFields.push(key);
+            }
+        });
+        return this.getPreventOrWarningMessages(invalidFields, notFoundFields);
+    }
+
+    isUserAcceptedWarning(errorMessage, warningMessage, doNotFocus?) {
+        if (!isNullOrEmpty(errorMessage)) {
+            this.showErrorMessageForInvalidFields(errorMessage);
+            return Promise.resolve(false);
+        } else if (!isNullOrEmpty(warningMessage)) {
+            return this.showMessageBox(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(res => {
+                if (res == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    return Promise.resolve(true);
+                } else {
+                    if (!doNotFocus) {
+                        this.doFocus();
+                    }
+                    return Promise.resolve(false);
+                }
+            });
+        }
+    }
+
+    getPreventOrWarningMessages(invalidFields, notFoundFields) {
+        let errorAndWarningMessageObj = {};
+        if (invalidFields && invalidFields.length > 0) {
+            errorAndWarningMessageObj["errorMessage"] = this.prepareErrorMessage(invalidFields);
+        } else if (notFoundFields && notFoundFields.length > 0) {
+            errorAndWarningMessageObj["warningMessage"] = this.prepareWarningMessage(notFoundFields);
+        }
+        return errorAndWarningMessageObj;
+    }
+
+    prepareWarningMessage(notFoundFields) {
+        let warningMessage = '';
+        this.focusId = notFoundFields[0];
+        notFoundFields.forEach(key => {
+            if (key == 'rskPo') {
+                warningMessage += this.getVariMessage("DO_YOU_WISH_TO_CONTINUE_PO_NUMBER_AND_LINE_AND_RELEASE_NOT_ON_FILE") + '\n';
+            } else {
+                let str = this.getVariMessage("DO_YOU_WISH_TO_CONTINUE_VALUE_IS_NOT_ON_FILE");
+                warningMessage += str.replace("%1%", this.getVariMessage(this.getDisplayLabel(key))) + '\n';
+            }
+        });
+        return warningMessage;
+    }
+
+    
+    validateRequiredCustomFields(viewList = []) {
+        let isValid = true;
+        let invalidCustomElements = [];
+        viewList.forEach(viewName => {
+            this.getInvalidCustomElements(viewName, invalidCustomElements);
+        });
+        if (invalidCustomElements && invalidCustomElements.length > 0) {
+            isValid = false;
+            let errorMessage = this.prepareErrorMessageForCustomElements(invalidCustomElements);
+            this.showErrorMessageForInvalidFields(errorMessage);
+        }
+        return isValid;
+    }
+
+    getInvalidCustomElements(viewName, invalidCustomElements) {
+        this[viewName].forEach(element => {
+            if (!this.isElementValid(element)) {
+                invalidCustomElements.push(element.label);
+            }
+        });
+    }
+
+    isElementValid(element) {
+        let isValid = true;
+        if (element.isCustomElement && element.isRequired  && this.isNullOrEmpty(this.customElementData[element.bindValue])) {
+            this.lookUpUIElementById[element.id].drawRedBorder = true;
+            this.focusId = element.id;
+            isValid = false;
+        }
+        return isValid;
+    }
+
+    prepareErrorMessageForCustomElements(invalidCustomElements) {
+        let errorMessage = '';
+        invalidCustomElements.forEach(key => {
+            let str = this.getVariMessage("ENTER_VALUE_FOR_REQUIRED_CUSTOM_DATA_FIELD");
+            errorMessage += str.replace("%1%", this.getVariMessage(key)) + '\n';
+        });
+        return errorMessage;
+    }
+
+    showErrorMessageForInvalidFields(errorMessage) {
+        this.showWarningMessage(errorMessage)
+            .then(() => this.doFocus());
+    }
+    
+    getDisplayLabel(key) {
+        let displayLabelOfAllValidationRequiredField = this.getAllValidationRequiredFieldWithDisplayLabel();
+        return displayLabelOfAllValidationRequiredField[key];
+    }
+
+    getAllValidationRequiredFieldWithDisplayLabel() {
+        return {
+            'rskSummary':           'RSK_SUMMARY',
+            'rskPo':                'PO_NUMBER',
+            'rskSupplier':          'SUPPLIER',
+            'siteCode':             'SITE_CODE',
+            'rskPn':                'PART_NUMBER',
+            'rskProgramcode':       'PROGRAM_CODE',
+            'rskProject':           'PROJECT',
+            'rskContract':          'CONTRACT',
+            'customerNumber':       'CUSTOMER',
+            'owner':                'OWNER',
+            'dueDate':              'DATE_DUE',
+            'category':             'CATEGORY_CODE',
+            'riskAssessmentLevel':  'RISK_ASSESSMENT_LEVEL',
+            'rskDocumentCompleted': 'RSKP_DOCUMENT_COMPLETE'
+        };
+    }
+
+    approvalGroupFindFormGridClickOK(approvalOrLoginId) {
+        if (this.nextTaskAfterApprovalGroupFindFormClickOk == "PROCESS") {
+            this.processToNextStatus(approvalOrLoginId);
+            this.nextTaskAfterApprovalGroupFindFormClickOk = "";
+        }
+    }
+
+    prepareErrorMessage(invalidFields) {
+        let errorMessage = '';
+        this.focusId = invalidFields[0];
+        invalidFields.forEach(key => {
+            let str = this.getVariMessage("ENTER_VALID_VARIABLE");
+            if (key == 'rskPo') {
+                errorMessage += this.getVariMessage("PLEASE_ENTER_VALID_PO_NUMBER_AND_LINE_AND_RELEASE_COMBINATION") + '\n';
+            } else {
+                errorMessage += str.replace("%1%", this.getVariMessage(this.getDisplayLabel(key))) + '\n';
+            }
+        });
+        return errorMessage;
+    }
+
+    navigateToTabBasedOnStatus() {
+        if (this.getRskRecordToRead().rskStatus == "WA") {
+            this.navigateToApproval();
+        } else if (this.getRskRecordToRead().rskStatus == "WCL") {
+            this.navigateToClosure();
+        }
+    }
+
+    
+    getRskRecordToRead(): any {
+        return lodash.cloneDeep(this.domain.getRskRecord());
+    }
+
+    navigateToIdentification (stateParams = {}, alternateBroadcastMessage: RskDomainEvents = null): void {
+        if (this.objectIsEmpty(stateParams) && this.uiRouter.globals.current.name.includes('app.riskmanagement.rskidentification')) {
+            if (alternateBroadcastMessage) {
+                this.domain.dispatchEvent( alternateBroadcastMessage );
+            }
+        } else {
+            this.uiRouter.stateService.go( 'app.riskmanagement.rskidentification', stateParams );
+        }
+    }
+
+    navigateToProcessing(): void {
+        this.uiRouter.stateService.go('app.riskmanagement.rskprocessing');
+    }
+
+    navigateToApproval(): void {
+        this.uiRouter.stateService.go('app.riskmanagement.rskapprovals');
+    }
+
+    navigateToClosure(): void {
+        this.uiRouter.stateService.go('app.riskmanagement.rskclosure');
+    }
+
 }

@@ -15,6 +15,7 @@ import { RskDeleteRequestDTO } from "../../common/dataservice/dto/rskDeleteReque
 import { RskProcessStatusRequestDTO } from "../../common/dataservice/dto/rskProcessStatusRequestDTO.model";
 import { RskReverseRequestDTO } from "../../common/dataservice/dto/rskReverseRequestDTO.model";
 import { RskTaskPlanListRequestDTO } from "../../common/dataservice/dto/rskTaskPlanListRequestDTO.model";
+import { SupplierDefaultContactRequestDTO } from "../../common/dataservice/dto/supplierDefaultContactRequestDTO.model";
 import { TipGridColumn } from "../tipBasicComponents/grid/grid.types";
 
 @Injectable({
@@ -122,4 +123,7 @@ export class RiskManagementService {
         return this.angularDataService.deleteRsk( params ).pipe(map(result => result.body));
     }
     
+    getSupplierDefaultContacts(request: SupplierDefaultContactRequestDTO) {
+        return this.angularDataService.getSupplierDefaultContacts(request).pipe(map(result => result.body));
+    }
 }
