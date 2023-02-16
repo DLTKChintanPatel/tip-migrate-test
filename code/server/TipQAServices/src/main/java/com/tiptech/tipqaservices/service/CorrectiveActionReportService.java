@@ -757,13 +757,22 @@ public class CorrectiveActionReportService {
                 correct.getCaLotQty() != null ? correct.getCaLotQty().stripTrailingZeros().toPlainString() : null));
         headerContents.add(new LabelValuePairDTO("Status", correct.getCaStatus()));
         headerContents.add(new LabelValuePairDTO("barcode", correct.getCanumber()));
-        headerContents.add(new LabelValuePairDTO("Assigned To", correct.getCaWhoResp()));
+        headerContents.add(new LabelValuePairDTO("Assigned To", ""));
+        if(!StringHelper.isNullorEmpty(correct.getCaWhoResp())) {
+            headerContents.add(new LabelValuePairDTO("Assigned To", correct.getCaWhoResp()));
+        } else {
+            headerContents.add(new LabelValuePairDTO("Assigned To", ""));
+        }
         if(author != null) {
             headerContents.add(new LabelValuePairDTO("Assigned Name", author.getFirstname() + " " + author.getLastname()));
         } else {
             headerContents.add(new LabelValuePairDTO("Assigned Name", ""));
         }
-        headerContents.add(new LabelValuePairDTO("Initiated By", correct.getCaInspector()));
+        if(!StringHelper.isNullorEmpty(correct.getCaWhoResp())) {
+            headerContents.add(new LabelValuePairDTO("Initiated By", correct.getCaInspector()));
+        } else {
+            headerContents.add(new LabelValuePairDTO("Initiated By", ""));
+        }
         if(inspector != null) {
             headerContents.add(new LabelValuePairDTO("Init. Name", inspector.getFirstname() + " " + inspector.getLastname()));
         } else {
