@@ -1824,11 +1824,11 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
     updateRecordsToElementsRelation() {
         let elementSpecData = [];
         for (let element in this.lookUpUIElementById) {
-            if (this.lookUpUIElementById[element].isCustomElement) {
+            if (this.lookUpUIElementById.get(element).isCustomElement) {
                 let spec: any = {};
-                spec.elementId = this.lookUpUIElementById[element].elementId;
-                spec.isRequired = this.lookUpUIElementById[element].isRequired ? "T" : "F";
-                spec.canFlowOver = this.lookUpUIElementById[element].canFlowOver ? "T" : "F";
+                spec.elementId = this.lookUpUIElementById.get(element).elementId;
+                spec.isRequired = this.lookUpUIElementById.get(element).isRequired ? "T" : "F";
+                spec.canFlowOver = this.lookUpUIElementById.get(element).canFlowOver ? "T" : "F";
                 elementSpecData.push(spec);
             }
         }
@@ -1898,11 +1898,11 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
                 }
             }
             for ( let key in this.customElementData ) {
-                if (!key.includes('ev2') && !key.includes('ev3') && this.lookUpUIElementById[key]) {
+                if (!key.includes('ev2') && !key.includes('ev3') && this.lookUpUIElementById.get(key)) {
                     let data: NcCustomElementDataDTO = {};
                     data.elementId = parseInt(key);
-                    data.guiElementsFk = this.lookUpUIElementById[key].guiElementsPk;
-                    switch ( this.lookUpUIElementById[key].elementType ) {
+                    data.guiElementsFk = this.lookUpUIElementById.get(key).guiElementsPk;
+                    switch ( this.lookUpUIElementById.get(key).elementType ) {
                         case 'input':
                         case 'dropdown':
                         case 'radiogroup':
@@ -1914,11 +1914,11 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
                         case 'textarea':
                         case 'attachmentbarWithTextarea':
                             data.memoText = this.customElementData[key];
-                            if (data.memoText != this.lookUpUIElementById[key].memoTextOriginal) {
+                            if (data.memoText != this.lookUpUIElementById.get(key).memoTextOriginal) {
                                 data.isMemoTextChanged = true;
                             }
-                            if ( this.lookUpUIElementById[key].attachmentSettings && this.lookUpUIElementById[key].attachmentSettings.attachmentGrp ) {
-                                data.attachmentGrp = this.lookUpUIElementById[key].attachmentSettings.attachmentGrp;
+                            if ( this.lookUpUIElementById.get(key).attachmentSettings && this.lookUpUIElementById.get(key).attachmentSettings.attachmentGrp ) {
+                                data.attachmentGrp = this.lookUpUIElementById.get(key).attachmentSettings.attachmentGrp;
                             }
                             break;
                         case 'number':

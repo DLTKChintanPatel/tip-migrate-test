@@ -515,8 +515,8 @@ export class IpInspectCommonController extends BaseComponentController {
         let elementIdList = [];
         if ( this.lookUpUIElementById ) {
             for ( var key in this.lookUpUIElementById ) {
-                if ( this.lookUpUIElementById[key] && this.lookUpUIElementById[key].isCustomElement ) {
-                    elementIdList.push( this.lookUpUIElementById[key].elementId );
+                if ( this.lookUpUIElementById.get(key) && this.lookUpUIElementById.get(key).isCustomElement ) {
+                    elementIdList.push( this.lookUpUIElementById.get(key).elementId );
                 }
             }
         }
@@ -556,8 +556,8 @@ export class IpInspectCommonController extends BaseComponentController {
         if ( dataFromDb && dataFromDb.length > 0 ) {
             for ( let i = 0; i < dataFromDb.length; i++ ) {
                 for ( let key in this.lookUpUIElementById ) {
-                    if ( dataFromDb[i].elementId == this.lookUpUIElementById[key].elementId ) {
-                        switch ( this.lookUpUIElementById[key].elementType ) {
+                    if ( dataFromDb[i].elementId == this.lookUpUIElementById.get(key).elementId ) {
+                        switch ( this.lookUpUIElementById.get(key).elementType ) {
                             case 'input':
                             case 'checkbox':
                             case 'dropdown':
@@ -570,7 +570,7 @@ export class IpInspectCommonController extends BaseComponentController {
                                     this.getMemoText(dataFromDb[i].textMtsn, isFromOtherModule ? moduleName : "IP").then(data => {
                                         let previousMemoText = this.customElementData[ dataFromDb[i].elementId ];
                                         this.customElementData[ dataFromDb[i].elementId ] = data.text;
-                                        this.lookUpUIElementById[key].memoTextOriginal = isFromOtherModule ? lodash.cloneDeep(previousMemoText) : lodash.cloneDeep(this.customElementData[ dataFromDb[i].elementId ]);
+                                        this.lookUpUIElementById.get(key).memoTextOriginal = isFromOtherModule ? lodash.cloneDeep(previousMemoText) : lodash.cloneDeep(this.customElementData[ dataFromDb[i].elementId ]);
                                     });
                                 } else {
                                     this.customElementData[ dataFromDb[i].elementId ] = "";
@@ -579,10 +579,10 @@ export class IpInspectCommonController extends BaseComponentController {
                                     if (isFromOtherModule) {
                                         this.copyAttachmentFromSourceModuleToDestModule(moduleName, dataFromDb[i].businessUnit, dataFromDb[i].attachmentGrp,
                                             "IP", this.userData.businessUnit).then(data => {
-                                            this.lookUpUIElementById[key].attachmentSettings.attachmentGrp = data;
+                                            this.lookUpUIElementById.get(key).attachmentSettings.attachmentGrp = data;
                                         });
                                     } else {
-                                        this.lookUpUIElementById[key].attachmentSettings.attachmentGrp = dataFromDb[i].attachmentGrp;
+                                        this.lookUpUIElementById.get(key).attachmentSettings.attachmentGrp = dataFromDb[i].attachmentGrp;
                                     }
                                 }
                                 break;
@@ -645,11 +645,11 @@ export class IpInspectCommonController extends BaseComponentController {
     updateRecordsToElementsRelation() {
         let elementSpecData = [];
         for (let element in this.lookUpUIElementById) {
-            if (this.lookUpUIElementById[element].isCustomElement) {
+            if (this.lookUpUIElementById.get(element).isCustomElement) {
                 let spec: any = {};
-                spec.elementId = this.lookUpUIElementById[element].elementId;
-                spec.isRequired = this.lookUpUIElementById[element].isRequired ? "T" : "F";
-                spec.canFlowOver = this.lookUpUIElementById[element].canFlowOver ? "T" : "F";
+                spec.elementId = this.lookUpUIElementById.get(element).elementId;
+                spec.isRequired = this.lookUpUIElementById.get(element).isRequired ? "T" : "F";
+                spec.canFlowOver = this.lookUpUIElementById.get(element).canFlowOver ? "T" : "F";
                 elementSpecData.push(spec);
             }
         }
@@ -1030,11 +1030,11 @@ export class IpInspectCommonController extends BaseComponentController {
                 }
             }
             for ( let key in this.customElementData ) {
-                if (!key.includes('ev2') && !key.includes('ev3') && this.lookUpUIElementById[key]) {
+                if (!key.includes('ev2') && !key.includes('ev3') && this.lookUpUIElementById.get(key)) {
                     let data: any = {};
                     data.elementId = key;
-                    data.guiElementsFk = this.lookUpUIElementById[key].guiElementsPk;
-                    switch ( this.lookUpUIElementById[key].elementType ) {
+                    data.guiElementsFk = this.lookUpUIElementById.get(key).guiElementsPk;
+                    switch ( this.lookUpUIElementById.get(key).elementType ) {
                         case 'input':
                         case 'dropdown':
                         case 'radiogroup':
@@ -1046,11 +1046,11 @@ export class IpInspectCommonController extends BaseComponentController {
                         case 'textarea':
                         case 'attachmentbarWithTextarea':
                             data.memoText = this.customElementData[key];
-                            if (data.memoText != this.lookUpUIElementById[key].memoTextOriginal) {
+                            if (data.memoText != this.lookUpUIElementById.get(key).memoTextOriginal) {
                                 data.isMemoTextChanged = true;
                             }
-                            if ( this.lookUpUIElementById[key].attachmentSettings && this.lookUpUIElementById[key].attachmentSettings.attachmentGrp ) {
-                                data.attachmentGrp = this.lookUpUIElementById[key].attachmentSettings.attachmentGrp;
+                            if ( this.lookUpUIElementById.get(key).attachmentSettings && this.lookUpUIElementById.get(key).attachmentSettings.attachmentGrp ) {
+                                data.attachmentGrp = this.lookUpUIElementById.get(key).attachmentSettings.attachmentGrp;
                             }
                             break;
                         case 'number':
@@ -1874,10 +1874,10 @@ export class IpInspectCommonController extends BaseComponentController {
     updateCustomElementValidations(self) {
         if (self.lookUpUIElementById) {
             for (var key in self.lookUpUIElementById) {
-                if (self.lookUpUIElementById[key].isCustomElement) {
+                if (self.lookUpUIElementById.get(key).isCustomElement) {
                     if ( self.name == "ipInspectIdent") {
-                        if (self.lookUpUIElementById[key].orignalCanFlowOver != self.lookUpUIElementById[key].canFlowOver) {
-                            self.lookUpUIElementById[key].orignalCanFlowOver = self.lookUpUIElementById[key].canFlowOver;
+                        if (self.lookUpUIElementById.get(key).orignalCanFlowOver != self.lookUpUIElementById.get(key).canFlowOver) {
+                            self.lookUpUIElementById.get(key).orignalCanFlowOver = self.lookUpUIElementById.get(key).canFlowOver;
                             self.isCustomElementUpdated = true;
                         }
                     }

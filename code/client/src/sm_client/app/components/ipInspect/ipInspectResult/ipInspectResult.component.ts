@@ -60,7 +60,12 @@ export interface ExtendedInspectionCriteriaDTO extends InspectionCriteriaDTO {
     marked?: boolean,
 }
 export interface ExtendedSerialDTO extends SerialDTO {
-    traceCode?: string;
+    traceCode?: string,
+    serialNum?: string,
+    lotCode?: string,
+    heatCode?: string,
+    dateCode?: string,
+    quantity?: number,
 }
 export interface NonconformanceListDto  {
     ncsn?:                number,

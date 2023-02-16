@@ -877,7 +877,7 @@
 
 <tip-zoom-memo-form [lang]='vari[0]' ></tip-zoom-memo-form>
 
-<tip-audit-trail [vari]="vari"></tip-audit-trail>
+<tip-audit-trail [vari]="vari" *ngIf="auditTrailComponent.componentLoaded"></tip-audit-trail>
 
 <tip-download-file [vari]="vari"></tip-download-file>
 

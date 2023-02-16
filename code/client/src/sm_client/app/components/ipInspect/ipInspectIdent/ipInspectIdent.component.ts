@@ -8,7 +8,7 @@ import { openFactoryFindForm } from '../../common/factoryFindForm/factoryFindFor
 import { openWarehouseFindForm } from '../../common/warehouseFindForm/warehouseFindForm.controller';
 import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.controller';
 import { saveAttachmentBars, cancelAttachmentBars } from '../../attachmentBar/attachmentBar';
-import lodash from 'lodash';
+import lodash, { isNull } from 'lodash';
 
 import GridController from '../../grid/grid.controller';
 import {AfterViewInit, Component, ElementRef, OnDestroy, OnInit, ViewChild} from "@angular/core";
@@ -501,13 +501,13 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
 
     //**Draw red borders around required fields. */
     drawRedBorders () {
-        //this.lookUpUIElementById["??"].drawRedBorder = true;
+        //this.lookUpUIElementById.get("??"].drawRedBorder = true;
     }
 
     /**Draw red asterisk after field label */
     drawAsterisks () {
 
-        // this.lookUpUIElementById["??"].isRequired = ipType.workSupervisorValidate == 'V' ? true : false;
+        // this.lookUpUIElementById.get("??"].isRequired = ipType.workSupervisorValidate == 'V' ? true : false;
 
     }
 
@@ -1350,9 +1350,9 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
             this.setElementState("stepOrder", "F", "O", this.myType.requireStepOrder);
             this.setElementState("stepOrderSub", "F", "O", this.myType.requireStepOrderSub);
             // r nmbr validate
-            // this.lookUpUIElementById["contract"].isLocked = this.myType.editContract == "T"? true: false;
-            // this.lookUpUIElementById["dateInsp"].isReadOnly = this.myType.alwDtEntOnLot == "T" ? true : false;
-            // this.lookUpUIElementById["dateInsp"].isLocked = this.myType.alwDtEntOnLot == "T" ? true : false;
+            // this.lookUpUIElementById.get("contract"].isLocked = this.myType.editContract == "T"? true: false;
+            // this.lookUpUIElementById.get("dateInsp"].isReadOnly = this.myType.alwDtEntOnLot == "T" ? true : false;
+            // this.lookUpUIElementById.get("dateInsp"].isLocked = this.myType.alwDtEntOnLot == "T" ? true : false;
             // r nmbr validate
 
             // sn validate
@@ -1383,7 +1383,7 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
         }
     }
 
-    addDisableElementToAdminDrawer(validateValue, element) {
+    addDisableElementToAdminDrawer(validateValue: string, element: string) {
         //If field is disabled then move that field to side drawer instead of hiding it completely
         if (validateValue == 'D') {
             let alreadyHidden = false;
@@ -1398,13 +1398,13 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
             if (!alreadyHidden) {
                 //Field is on screen, then move field to side drawer
                 let elmentToMove = lodash.cloneDeep(this.lookUpUIElementById.get(element));
-                delete this.lookUpUIElementById[element];
+                this.lookUpUIElementById.delete(element);
                 elmentToMove.isVisible = true;
                 this.criticalView = this.criticalView.filter(function (el) {
                     return el.id != element;
                 });
                 this.adminDrawerView.push(elmentToMove);
-                this.lookUpUIElementById[elmentToMove.id] = elmentToMove;
+                this.lookUpUIElementById.set(elmentToMove.id, elmentToMove);
             }
         }
     }
@@ -2206,7 +2206,7 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
                     // newElementToAdd.isRequired = 'T';
                     this.prepareElementToDisplay( newElementToAdd, true );
                     this.adminDrawerView.push( newElementToAdd );
-                    this.lookUpUIElementById[newElementToAdd.id] = newElementToAdd;
+                    this.lookUpUIElementById.set(newElementToAdd.id, newElementToAdd);
                     this.hasCustomElement = true;
                     this.isCustomElementUpdated = true;
                     this.ipTypeParamsDomain.saveDataDisable = false;
