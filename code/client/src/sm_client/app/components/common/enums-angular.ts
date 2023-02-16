@@ -3,9 +3,6 @@
 
 import { BasicDropdownElement } from "../../types/tipBasicTypes";
 
-
-
-
 export enum GRID_CONTAINERS_GENERIC_NAMES {
     // AC > Country Code
     COUNTRY_CODE_GRID_CONTAINER = "countryCodeGridContainer",
@@ -1146,7 +1143,29 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
     CH_APPROVALS_GRID_CONTAINER = 'chApprovalsGridContainer',
     CH_APPROVALS_GRID_GENERIC_NAME = 'chApprovalsGridGenericName',
 
-    //SFE Grids
+  MFG_PLAN_REPORT_OP_STEP_GRID_CONTAINER = "mfgPlanReportOpStepGridContainer",
+  MFG_PLAN_REPORT_OP_STEP_GRID_GENERIC_NAME = "mfgPlanReportOpStepGridGenericName",
+
+   //MD MANUFACTURING PLAN LIST
+   MD_MANUFACTURING_PLAN_GRID_LIST_CONTAINER = "mdManufacturingPlanGridListContainer",
+   MD_MANUFACTURING_PLAN_GRID_LIST_GENERIC_NAME = "mdManufacturingPlanGridListGenericName",
+   MD_MANUFACTURING_PLAN_AUDIT_TRAIL_CONTAINER = "mdManufacturingPlanAuditTrailContainer",
+   MD_MANUFACTURING_PLAN_AUDIT_TRAIL_GENERIC_NAME = "mdManufacturingPlanFormView",
+   MD_SUMMARY_CHANGE_GRID_CONTAINER = "mdSummaryChangeGridContainer",
+   MD_SUMMARY_CHANGE_GRID_GENERIC_NAME = "mdSummaryChangeGridGenericName",
+ WO_LIST_GRID_CONTAINER = 'woListGridContainer',
+  WO_LIST_GRID_GENERIC_NAME = 'woListGridGenericName',
+
+  //Work Order Maintenance
+  WO_OPERATION_STEP_GRID_CONTAINER = "woOperationStepGridContainer",
+  WO_OPERATION_STEP_GRID_GENERIC_NAME = "woOperationStepList",
+
+   // Generic Approvals
+   GENERIC_APPROVALS_GRID_CONTAINER = "gaApprovalsGridContainer",
+   GENERIC_APPROVALS_GRID_GENERIC_NAME = "gaApprovalsGridGenericName",
+
+
+  //SFE Grids
     SFE_REQUIRED_TOOL_LISTING_GRID_CONTAINER = "sfeRequiredToolListingGridContainer",
     SFE_LIST_GENERIC_NAME_WO = "shopfloorexecutionlistwo",
     SFE_LIST_GENERIC_NAME_TI = "shopfloorexecutionlistti",
@@ -1212,6 +1231,9 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
     DUPLICATE_INVENTORY_FOR_TC_LOWER_GRID_GENERIC_NAME = "duplicateInventoryForTcLowerGridGenericName",
 
     
+
+
+
 }
 
 export enum FIND_FORM_USE_CASES {
@@ -1339,4 +1361,9 @@ export enum MODULE_NAME {
   FME = 'FME',
   RSK = 'RSK',
   CM = 'CM',
+}
+
+export enum LOCAL_STORAGE_KEYS {
+  MFG_PLAN_REPORT_INCLUDE_ATTACHMENTS = "",
+  MFG_PLAN_REPORT_INCLUDE_HEADER_IMAGE = "",
 }

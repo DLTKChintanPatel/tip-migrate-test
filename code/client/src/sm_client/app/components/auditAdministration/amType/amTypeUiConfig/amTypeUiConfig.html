@@ -1,18 +1,24 @@
+<!-- --ignore-html-conversion -->
 <div class="Header-drawable-wrapper">
     <ul class="nav nav-tabs" role="tablist" style="padding-top:10px;">            
-        <li id="generalUiConfig" role="presentation" ui-sref-active="active" ><!-- style="max-width:10em"-->
-            <a id="tab_0" ng-attr-title="generalUiConfig" class="inner_tab wrap-lablel" ui-sref="app.amtype.amtypeuiconfig.identification"
+        <li id="generalUiConfig" role="presentation" uiSrefActive="active">
+            <a id="tab_0" [attr.title]="generalUiConfig" class="inner_tab wrap-lablel" uiSref="app.amtype.amtypeuiconfig.identification"
                 aria-controls="" role="tab">
-                {{vm.vari[0].AUDIT_IDENTIFICATION}}
+                {{vari[0].AUDIT_IDENTIFICATION}}
             </a>
         </li>
-        <li id="autoAssign" role="presentation" ui-sref-active="active" ><!-- style="max-width:10em"-->
-            <a id="tab_0" ng-attr-title="autoAssign" class="inner_tab wrap-lablel" ui-sref="app.amtype.amtypeuiconfig.result"
+        <li id="autoAssign" role="presentation" uiSrefActive="active">
+            <a id="tab_0" [attr.title]="autoAssign" class="inner_tab wrap-lablel" uiSref="app.amtype.amtypeuiconfig.result"
                 aria-controls="" role="tab">
-                {{vm.vari[0].AUDIT_RESULTS}}
+                {{vari[0].AUDIT_RESULTS}}
             </a>
         </li>
-        <tip-language-options localization-service="vm.domain.localizationService" lang="vm.vari[0]" is-visible="true" class-name="pull-right form-inline"></tip-language-options>
+        <tip-language-options 
+            [localizationService]="domain.localizationService" 
+            [lang]="vari[0]" 
+            [isVisible]="true"
+            [className]="languageOptionClassName">
+        </tip-language-options>
     </ul>
 </div>
 <ui-view></ui-view>
