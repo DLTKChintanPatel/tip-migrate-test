@@ -13,6 +13,12 @@ import lodash from 'lodash';
 import { dateToFrmtDate } from '../../utils/dateUtils';
 import { isNullOrEmptyString } from '../../utils/objectUtils';
 import { GCharMangMentQueryDTO } from '../../common/dataservice/dto/gCharMangMentQueryDTO.model';
+import { CustomerFindFormEvent } from '../common/findFormAngular/customerFindForm/customerFindForm.component';
+import { ManufacturerFindFormEvent } from '../common/findFormAngular/manufacturerFindForm/manufacturerFindForm.component';
+import { OperationFindFormEvent } from '../common/findFormAngular/operationFindForm/operationFindForm.component';
+import { PartNumberFindFormEvent } from '../common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
+import { ProcessFindFormEvent } from '../common/findFormAngular/processFindForm/processFindForm.component';
+import { SupplierFindFormEvent } from '../common/findFormAngular/supplierFindForm/supplierFindForm.component';
 
 
 
@@ -31,6 +37,7 @@ export class CharManagementCommonController extends BaseComponentController {
     fromModule: any;
     stateParams: StateParams;
     activeBubbleColor: any;
+    findFormParams: {};
 
     constructor(name: string,charManagementService: any, uiRouter : UIRouter, charManagementDomain: CharManagementDomain, tipSharedService: TipSharedService) {
         super(name, tipSharedService.dataService, uiRouter, null, tipSharedService);
@@ -118,7 +125,7 @@ export class CharManagementCommonController extends BaseComponentController {
 
     saveDataCompleted(charManagementRecord, partNumberRelList) {
         this.resetEditFlags();
-        if (!this.objectIsEmpty(charManagementRecord)) {
+        if (!this.objectIsNullOrEmpty(charManagementRecord)) {
             if (this.domain.isDeletingOrReactivating) {
                 this.domain.isDeletingOrReactivating = false;
             } else {
@@ -136,7 +143,7 @@ export class CharManagementCommonController extends BaseComponentController {
 
     updateSelectedListRow(charManagementRecord) {
         let selectedListRow = this.domain.currentSelectedRecord;
-        if (this.objectIsEmpty(selectedListRow)) {
+        if (this.objectIsNullOrEmpty(selectedListRow)) {
             selectedListRow = {};
         }
         lodash.merge(selectedListRow, charManagementRecord);
@@ -198,7 +205,7 @@ export class CharManagementCommonController extends BaseComponentController {
     }
 
     canDeleteRecord() {
-        return !this.domain.recordEdited && this.domain.userHasEditAccess && !this.objectIsEmpty(this.domain.currentSelectedRecord);
+        return !this.domain.recordEdited && this.domain.userHasEditAccess && !this.objectIsNullOrEmpty(this.domain.currentSelectedRecord);
     }
 
     prevRecord() {
@@ -445,10 +452,10 @@ export class CharManagementCommonController extends BaseComponentController {
     }
 
     getIpRiSetup() {
-        if (this.objectIsEmpty(this.domain.ipSetup)) {
+        if (this.objectIsNullOrEmpty(this.domain.ipSetup)) {
             this.getIpSetup();
         }
-        if (this.objectIsEmpty(this.domain.riSetup)) {
+        if (this.objectIsNullOrEmpty(this.domain.riSetup)) {
             this.getRiSetup();
         }
     }
@@ -709,6 +716,98 @@ export class CharManagementCommonController extends BaseComponentController {
             "gCharMngmntPartNumRelPk": gCharMngmntPartNumRelPk,
             "rStatus":                 rStatus
         };
+    }
+
+    openPartNumberFindForm() {
+        this.domain.partNumberFindForm.loadComponent()
+        .then(component => {
+            component.showFindForm();
+        });
+    }
+
+    partNumberFindFormGridClickOK(rowData: PartNumberFindFormEvent) {
+        if (rowData && rowData[0].partNumber) {
+            this.domain.queryData.partNumber = rowData[0].partNumber;
+            this.domain.queryData.partRevision = rowData[0].partRevision;
+        }
+    }
+
+    openSupplierFindForm() {
+        this.domain.supplierFindForm.loadComponent()
+        .then(component => {
+            component.showFindForm();
+        });
+    }
+
+    supplierFindFormGridClickOK(supplierRowData: SupplierFindFormEvent) {
+        this.supplierUpdated();
+        this.domain.queryData.supplier = supplierRowData[0].supplierNumber;
+    }
+
+    supplierUpdated() {
+        this.domain.queryData.siteCodeList = [];
+        if (this.userData.restrictSupplier) {
+            this.domain.queryData.siteCodeList = this.domain.queryData.supplier ? [this.domain.queryData.supplier] : [];
+            this.domain.queryData.siteCodeList.sort();
+        }
+    }
+
+    openCustomerFindForm() {
+        this.domain.customerFindForm.loadComponent()
+        .then(component => {
+            component.showFindForm();
+        });
+    }
+
+    customerFindFormGridClickOK(selectedRow: CustomerFindFormEvent) {
+        this.domain.queryData.customerNumber = selectedRow[0].customer;
+    }
+
+    openManufacturerFindForm() {
+        this.domain.manufacturerFindForm.loadComponent()
+        .then(component => {
+            component.showFindForm();
+        });
+    }
+
+    manufacturerFindFormGridClickOK(selectedRow: ManufacturerFindFormEvent) {
+        this.domain.queryData.manufacturer = selectedRow[0].manufacturer;
+    }
+
+    insertPoNumber() {
+        this.domain.poNumberFindForm.loadComponent()
+        .then(component => {
+            component.showFindForm();
+        });
+    }
+
+    poNumberFindFormGridClickOK(selectedRow) {
+        this.domain.queryData.poNumber = selectedRow[0].poNumber;
+    }
+
+    openOperationFindForm() {
+        this.findFormParams = {};
+        this.domain.operationFindForm.loadComponent()
+        .then(component => {
+            component.showFindForm();
+        });
+    }
+
+    selectOperationFind(selectedRow: OperationFindFormEvent) {
+        if (selectedRow && selectedRow[0]) {
+            this.domain.queryData.operationCode = selectedRow[0].operationCode;
+        }
+    }
+
+    openProcessCodeFindForm() {
+        this.domain.processFindForm.loadComponent()
+        .then(component => {
+            component.showFindForm();
+        });
+    }
+
+    processFindFormGridClickOK(selectedRow: ProcessFindFormEvent) {
+        this.domain.queryData.processCode = selectedRow[0].processCode;
     }
 }
 

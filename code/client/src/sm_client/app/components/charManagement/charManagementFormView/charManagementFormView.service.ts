@@ -1,18 +1,27 @@
-// LINT_TAG 844590BE7C5BC94E76731EB79338BE855FAB0BBAE377F4C511398A90EF9789BE
-'use strict';
-import { Injectable } from '@angular/core';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+
+// 'use strict';
+// import { Injectable } from '@angular/core';
+// import { map } from 'rxjs/operators';
+// import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+// import { CharManagementDataRequestDTO } from 'src/sm_client/app/common/dataservice/dto/charManagementDataRequestDTO.model';
 
 
-@Injectable({
-    providedIn: 'root',
-})
+// @Injectable({
+//     providedIn: 'root',
+// })
   
-export class CharManagementFormViewService {
-    angularDataService: AngularDataService;
+// export class CharManagementFormViewService {
 
-    constructor(angularDataService: AngularDataService) {
-        this.angularDataService = angularDataService;
-    }
-}
+//     angularDataService: AngularDataService;
+
+//     constructor(angularDataService: AngularDataService) {
+//         this.angularDataService = angularDataService;
+//     }
+
+//     getCharManagementPartNumbers(params: CharManagementDataRequestDTO) {
+//         return this.angularDataService.getCharManagementPartNumbers(params).pipe(
+//           map(response => response.body)
+//         );
+//     }
+// }
 

@@ -1692,6 +1692,9 @@ import { CharManagementBubblesDTO } from './dto/charManagementBubblesDTO.model';
 import { CharManagementAllBubblesRequestDTO } from './dto/charManagementAllBubblesRequestDTO.model';
 import { CharManagementQueryResponseDTO } from './dto/charManagementQueryResponseDTO.model';
 import { CharManagementQueryRequestDTO } from './dto/charManagementQueryRequestDTO.model';
+import { ServerIpResponseDTO } from './dto/serverIpResponseDTO.model';
+import { CharManagementDataRequestDTO } from './dto/charManagementDataRequestDTO.model';
+import { CharManagementPartNumbersDTO } from './dto/charManagementPartNumbersDTO.model';
 
 
 const HTTP = new WeakMap();
@@ -7135,4 +7138,11 @@ getExportLicenseAuditTrailData(params: ExportLicenseGetRequestDTO) {
         return this.doPut<CharManagementQueryResponseDTO>("queryCharManagement", params);
     }
 
+    getServerIpInfo(params : BaseRequestDTO = { "businessUnit": this.getUser().getUserData().businessUnit }) {
+        return this.doPut<ServerIpResponseDTO>("getServerIp", params);
+    }
+
+    getCharManagementPartNumbers(params : CharManagementDataRequestDTO) {
+        return this.doPut<CharManagementPartNumbersDTO>("getCharManagementPartNumbers", params);
+    }
 }

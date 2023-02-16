@@ -3,6 +3,7 @@
 import { Injectable } from '@angular/core';
 import { map } from 'rxjs/operators';
 import { AngularDataService } from '../../common/dataservice/angularDataService.service';
+import { BaseRequestDTO } from '../../common/dataservice/dto/baseRequestDTO.model';
 import { CharManagementActivePartNumRelListRequestDTO } from '../../common/dataservice/dto/charManagementActivePartNumRelListRequestDTO.model';
 import { CharManagementAllBubblesRequestDTO } from '../../common/dataservice/dto/charManagementAllBubblesRequestDTO.model';
 import { CharManagementSaveRequestDTO } from '../../common/dataservice/dto/charManagementSaveRequestDTO.model';
@@ -32,6 +33,12 @@ export class CharManagementService {
 
   getCharManagementAllBubbles(params: CharManagementAllBubblesRequestDTO) {
     return this.angularDataService.getCharManagementAllBubbles(params).pipe(
+      map(response => response.body)
+    );
+  }
+
+  getServerIpAddress() {
+    return this.angularDataService.getServerIpInfo().pipe(
       map(response => response.body)
     );
   }

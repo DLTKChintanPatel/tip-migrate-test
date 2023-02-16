@@ -35,7 +35,7 @@ export class CharManagementQuery extends CharManagementCommonController implemen
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
     queryDropDown: any;
-    findFormParams: {};
+    
 
     constructor(charManagementQueryService: CharManagementQueryService, 
             charManagementDomain: CharManagementDomain, tipSharedService: TipSharedService) {
@@ -61,7 +61,7 @@ export class CharManagementQuery extends CharManagementCommonController implemen
 
     queryData() {
         let params : CharManagementQueryRequestDTO = {
-            "rStatus":        this.domain.active == true ? "A" : "I",
+            "rStatus":        this.domain.queryData.active == true ? "A" : "I",
             "businessUnit":   this.userData.businessUnit,
             "drawingNo":      this.domain.queryData.drawingNo,
             "drawingRev":     this.domain.queryData.drawingRev,
@@ -96,98 +96,6 @@ export class CharManagementQuery extends CharManagementCommonController implemen
                 this.queryComponent.navToTab(CODE_MAINTENANCE_TABS.LIST);
             }
         });
-    }
-
-    openPartNumberFindForm() {
-        this.domain.partNumberFindForm.loadComponent()
-        .then(component => {
-            component.showFindForm();
-        });
-    }
-
-    partNumberFindFormGridClickOK(rowData: PartNumberFindFormEvent) {
-        if (rowData && rowData[0].partNumber) {
-            this.domain.queryData.partNumber = rowData[0].partNumber;
-            this.domain.queryData.partRevision = rowData[0].partRevision;
-        }
-    }
-
-    openSupplierFindForm() {
-        this.domain.supplierFindForm.loadComponent()
-        .then(component => {
-            component.showFindForm();
-        });
-    }
-
-    supplierFindFormGridClickOK(supplierRowData: SupplierFindFormEvent) {
-        this.supplierUpdated();
-        this.domain.queryData.supplier = supplierRowData[0].supplierNumber;
-    }
-
-    supplierUpdated() {
-        this.domain.queryData.siteCodeList = [];
-        if (this.userData.restrictSupplier) {
-            this.domain.queryData.siteCodeList = this.domain.queryData.supplier ? [this.domain.queryData.supplier] : [];
-            this.domain.queryData.siteCodeList.sort();
-        }
-    }
-
-    openCustomerFindForm() {
-        this.domain.customerFindForm.loadComponent()
-        .then(component => {
-            component.showFindForm();
-        });
-    }
-
-    customerFindFormGridClickOK(selectedRow: CustomerFindFormEvent) {
-        this.domain.queryData.customerNumber = selectedRow[0].customer;
-    }
-
-    openManufacturerFindForm() {
-        this.domain.manufacturerFindForm.loadComponent()
-        .then(component => {
-            component.showFindForm();
-        });
-    }
-
-    manufacturerFindFormGridClickOK(selectedRow: ManufacturerFindFormEvent) {
-        this.domain.queryData.manufacturer = selectedRow[0].manufacturer;
-    }
-
-    insertPoNumber() {
-        this.domain.poNumberFindForm.loadComponent()
-        .then(component => {
-            component.showFindForm();
-        });
-    }
-
-    poNumberFindFormGridClickOK(selectedRow) {
-        this.domain.queryData.poNumber = selectedRow[0].poNumber;
-    }
-
-    openOperationFindForm() {
-        this.findFormParams = {};
-        this.domain.operationFindForm.loadComponent()
-        .then(component => {
-            component.showFindForm();
-        });
-    }
-
-    selectOperationFind(selectedRow: OperationFindFormEvent) {
-        if (selectedRow && selectedRow[0]) {
-            this.domain.queryData.operationCode = selectedRow[0].operationCode;
-        }
-    }
-
-    openProcessCodeFindForm() {
-        this.domain.processFindForm.loadComponent()
-        .then(component => {
-            component.showFindForm();
-        });
-    }
-
-    processCodeFindFormGridClickOK(selectedRow: ProcessFindFormEvent) {
-        this.domain.queryData.processCode = selectedRow[0].processCode;
     }
 
     initDropdownList() {

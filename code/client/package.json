@@ -22,7 +22,7 @@
   },
   "browser": {
     "net": false,
-	"fs": false
+    "fs": false
   },
   "dependencies": {
     "@angular-builders/custom-webpack": "^13.1.0",
@@ -40,6 +40,7 @@
     "@types/devexpress-web": "^202.5.1",
     "@types/jquery": "^3.5.14",
     "@types/jspdf": "^1.3.0",
+    "@types/tesseract.js": "^2.0.0",
     "@uirouter/angular": "9.1.0",
     "@uirouter/angular-hybrid": "^13.0.0",
     "@uirouter/angularjs": "1.0.30",
@@ -59,14 +60,15 @@
     "babel-plugin-transform-typescript-metadata": "^0.3.2",
     "base64-js": "^1.5.1",
     "body-parser": "^1.14.2",
-    "devextreme": "22.1.5",
     "bootstrap": "^3.3.7",
     "concurrently": "^7.2.0",
     "copy-webpack-plugin": "^10.2.4",
     "core-js": "^3.22.5",
+    "createjs-module": "^0.8.3",
     "crypto-js": "^4.1.1",
     "css-loader": "^6.7.1",
     "devexpress-gantt": "^4.0.21",
+    "devextreme": "22.1.5",
     "devextreme-angular": "22.1.5",
     "exceljs": "^4.3.0",
     "express": "^4.13.3",
@@ -79,6 +81,7 @@
     "jquery-ui-dist": "^1.12.1",
     "jsbarcode": "^3.11.5",
     "jspdf": "^2.3.1",
+    "marvinj-angular": "^1.0.3",
     "moment": "^2.29.1",
     "morgan": "^1.10.0",
     "ng-multiselect-dropdown": "^0.3.8",
@@ -97,6 +100,7 @@
     "stompjs": "^2.3.3",
     "style-loader": "^3.3.1",
     "summernote": "^0.8.20",
+    "tesseract.js": "^4.0.2",
     "toastr": "^2.1.2",
     "zone.js": "^0.11.5"
   },

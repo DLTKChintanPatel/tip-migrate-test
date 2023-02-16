@@ -40,7 +40,6 @@ export class CharManagementDomain extends EventQueueService<CharManagementDomain
     tabInfoList: TabInfo[];
     viewOnly: boolean;
     mapSource: any[];
-    active: boolean;
     fileRef: any;
     charManagementRecord: any;
     originalSelectedRecord: any;
@@ -72,7 +71,7 @@ export class CharManagementDomain extends EventQueueService<CharManagementDomain
     constructor () {
         super();
         // Country code is bu Independent, if your module is not bu independent set false here;
-        this.buIndependent = true;
+        this.buIndependent = false;
         
         // Set your menu access param key here
         this.menuAccessKey = 'IPfrmIpCharacteristicManagement4';
@@ -82,7 +81,6 @@ export class CharManagementDomain extends EventQueueService<CharManagementDomain
         this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("app.charmanagement", "CHARECTERISTICS");
         this.clear();
         this.mapSource = [];
-        this.active = true;
         this.queryData = {};
         this.originalGridData = [];
         this.gridSettings = {};

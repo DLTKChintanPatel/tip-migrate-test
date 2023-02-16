@@ -17,6 +17,7 @@ import { GenericCodeMaintenanceHeaderButtonRowComponent } from '../codeMaintenan
 import { MESSAGE_DIALOG_BOX } from '../common/enums-angular';
 import MessageDialogBoxService from '../messageDialogBox/messageDialogBox.service';
 import { CharManagementCommonController } from './charManagementCommon.controller';
+import * as Tesseract from 'tesseract.js'
 
 @Component({
 	selector: 'char-management',
@@ -81,7 +82,7 @@ export class CharManagement extends CharManagementCommonController implements On
         this.activate();
 
         if (!this.domain.tesseractWorker) {
-            //this.createTesseractWorker();
+            this.createTesseractWorker();
         }
     }
 
@@ -109,24 +110,24 @@ export class CharManagement extends CharManagementCommonController implements On
         super.activate();
     }
 
-    // createTesseractWorker() {
-    //     let self = this;
-    //     this.getServerIpAddress().then(data => {
-    //         self.domain.tesseractWorker = Tesseract.createWorker({
-    //             "workerPath": data + '/TipQAWeb/views/scripts/worker.min.js',
-    //             "corePath":   data + '/TipQAWeb/views/scripts/tesseract-core.wasm.js',
-    //             "langPath":   data + '/TipQAWeb/views/scripts',
-    //             "gzip":       false,
-    //             "logger":     m => console.log(m)
-    //         });
+    createTesseractWorker() {
+        let self = this;
+        this.charManagementService.getServerIpAddress().subscribe(data => {
+            self.domain.tesseractWorker = Tesseract.createWorker({
+                "workerPath": data + '/TipQAWeb/views/scripts/worker.min.js',
+                "corePath":   data + '/TipQAWeb/views/scripts/tesseract-core.wasm.js',
+                "langPath":   data + '/TipQAWeb/views/scripts',
+                "gzip":       false,
+                "logger":     m => console.log(m)
+            });
 
-    //         (async () => {
-    //             this.showLoadPanel();
-    //             await self.domain.tesseractWorker.load();
-    //             await self.domain.tesseractWorker.loadLanguage('gdt_model_17');
-    //             await self.domain.tesseractWorker.initialize('gdt_model_17');
-    //             this.hideLoadPanel();
-    //         })();
-    //     });
-    // }
+            (async () => {
+                this.showLoadPanel();
+                await self.domain.tesseractWorker.load();
+                await self.domain.tesseractWorker.loadLanguage('gdt_model_17');
+                await self.domain.tesseractWorker.initialize('gdt_model_17');
+                this.hideLoadPanel();
+            })();
+        });
+    }
 }
