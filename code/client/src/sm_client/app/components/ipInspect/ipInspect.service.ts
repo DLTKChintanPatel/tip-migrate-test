@@ -31,6 +31,12 @@ import { FindFormProjectListRequestDTO } from '../../common/dataservice/dto/find
 import { MemoRequestDTO } from '../../common/dataservice/dto/memoRequestDTO.model';
 import { TraceableElementDTO } from '../../common/dataservice/dto/traceableElementDTO.model';
 import { DefectDTO } from '../../common/dataservice/dto/defectDTO.model';
+import { pwAdminRequestDTO } from '../../common/dataservice/dto/pwAdminRequestDTO.model';
+import { IpTypeSaveDeleteRequestDTO } from '../../common/dataservice/dto/ipTypeSaveDeleteRequestDTO.model';
+import { IpReverseRequestDTO } from '../../common/dataservice/dto/ipReverseRequestDTO.model';
+import { IpModifyKeyDataRequestDTO } from '../../common/dataservice/dto/ipModifyKeyDataRequestDTO.model';
+import { IPInspectDetailRequestDTO } from '../../common/dataservice/dto/iPInspectDetailRequestDTO.model';
+import { IPInspectionResponseDTO } from '../../common/dataservice/dto/iPInspectionResponseDTO.model';
 
 
 @Injectable({
@@ -212,6 +218,39 @@ export class IpInspectService {
             map(response => response.body));
     }
 
+    getNcPwAdmin(params: pwAdminRequestDTO) {
+        return this.angularDataService.getNcPwAdmin(params).pipe(map(response => response.body));
+    }
+
+    getIPTypeList() {
+        return this.angularDataService.getIPTypeList().pipe(map(response => response.body));
+    }
+
+    saveIpdateDeleteIpType(params: IpTypeSaveDeleteRequestDTO) {
+        return this.angularDataService.saveIpdateDeleteIpType(params).pipe(map(response => response.body));
+    }
+
+    reverseInspectionRecord(params: IpReverseRequestDTO) {
+        return this.angularDataService.reverseInspectionRecord(params).pipe(map(response => response.body));
+    }
+
+    updateIpKeyData(params: IpModifyKeyDataRequestDTO) {
+        return this.angularDataService.updateIpKeyData(params).pipe(map(response => response.body));
+    }
+
+    getIpSetup() {
+        return this.angularDataService.getIpSetup().pipe(map(response => response.body));
+    }
+
+    getIpInspectionDetails(params: IPInspectDetailRequestDTO) {
+        return this.angularDataService.getIpInspectionDetails(params).pipe(map(response => response.body));
+    }
+
+    createIpRecord(params: IPInspectionResponseDTO) {
+        return this.angularDataService.createIpRecord(params).pipe(map(response => response.body));
+    }
+
+    
     getModifyKeyDataColumns(lang: any) {
         let columns: TipGridColumn[] = [ {
             "alignment":    "center",

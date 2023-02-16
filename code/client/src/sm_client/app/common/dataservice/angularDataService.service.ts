@@ -1975,6 +1975,8 @@ import { SupplierMonthlyResultRequestDTO } from './dto/supplierMonthlyResultRequ
 import { SupplierMonthlyResultResponseDTO } from './dto/supplierMonthlyResultResponseDTO.model';
 import { snSetupResponseDTO } from './dto/snSetupResponseDTO.model';
 import { InspectionMemoRequestDTO } from './dto/inspectionMemoRequestDTO.model';
+import { IpReverseRequestDTO } from './dto/ipReverseRequestDTO.model';
+import { IpModifyKeyDataRequestDTO } from './dto/ipModifyKeyDataRequestDTO.model';
 
 
 const HTTP = new WeakMap();
@@ -8501,4 +8503,17 @@ export class AngularDataService {
     uploadIpCriteriaResults(params: QIFUploadDTO) {
         return this.doPut<SaveInspectionRowRequestDTO>("ip/uploadIpCriteriaResults", params);
     }
+
+    reverseInspectionRecord(params: IpReverseRequestDTO) {
+        return this.doPut<BaseDTO>("ip/reverseInspectionRecord", params);
+    }
+
+    updateIpKeyData(params: IpModifyKeyDataRequestDTO) {
+        return this.doPut<SuccessDTO>('ip/modifyKeyData', params);
+    }
+
+    createIpRecord(params: IPInspectionResponseDTO) {
+        return this.doPut<IPInspectionResponseDTO>('ip/create', params);
+    }
+
 }

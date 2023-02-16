@@ -54,6 +54,9 @@ import { ItemMasterControlFindFormComponent } from '../common/findFormAngular/it
 import { TipSfeClockComponent } from '../common/tipSfeClockAngular/tipSfeClock.component';
 import { CustomElementGetRequestDTO } from '../../common/dataservice/dto/customElementGetRequestDTO.model';
 import { IpCustomDataGetRequestDTO } from '../../common/dataservice/dto/ipCustomDataGetRequestDTO.model';
+import { pwAdminRequestDTO } from '../../common/dataservice/dto/pwAdminRequestDTO.model';
+import { IpReverseRequestDTO } from '../../common/dataservice/dto/ipReverseRequestDTO.model';
+import { IpModifyKeyDataRequestDTO } from '../../common/dataservice/dto/ipModifyKeyDataRequestDTO.model';
 @Component({
 	selector: 'ip-inspect',
 	templateUrl: './ipInspect.html'
@@ -361,18 +364,18 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
 
 
     getNcPwAdmin () {
-        let params = {
+        let params: pwAdminRequestDTO = {
             "loginId":      this.userData.loginId,
             "businessUnit": this.userData.businessUnit
         };
 
-        this.dataService.getNcPwAdmin( params )
-            .then( data => {
+        this.ipInspectService.getNcPwAdmin(params)
+            .subscribe( data => {
                 $log.info( 'get pwadmin: ', data );
                 if ( data.message ) {
                     this.uiRouter.stateService.go( 'error', { "data": data.message } );
                 } else {
-                    this.domain.ncPwAdmin = data.data.ncPwAdmin;
+                    this.domain.ncPwAdmin = data.ncPwAdmin;
                 }
             } );
     }
@@ -383,19 +386,19 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
             "businessUnit": this.userData.businessUnit
         };
 
-        this.dataService.getIpSetup( params )
-            .then( data => {
+        this.ipInspectService.getIpSetup(  )
+            .subscribe( data => {
                 $log.info( 'Get Ip Setup: ', data );
                 if ( data.message ) {
                     this.uiRouter.stateService.go( 'error', { "data": data.message } );
                 } else {
-                    this.domain.ipSetup = data.data.ipSetup;
+                    this.domain.ipSetup = data.ipSetup;
                 }
             } );
     }
 
     getIPTypeList () {
-        return this.dataService.getIPTypeList().then( result => result.data );
+       return firstValueFrom(this.ipInspectService.getIPTypeList()).then( result => result );
     }
 
     activate () {
@@ -1479,17 +1482,18 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
 
     saveIpType() {
         let params = this.ipTypeParamsDomain.getSaveIpTypeReqDto();
-        return this.dataService.saveIpdateDeleteIpType(params).then(data =>{
-            if (data.data.message) {
-                this.domain.ipInspectMessage = data.data.message;
+    
+        return firstValueFrom(this.ipInspectService.saveIpdateDeleteIpType(params)).then(data =>{
+            if (data.message) {
+                this.domain.ipInspectMessage = data.message;
                 this.messageDialogBoxService.show(this.domain.ipInspectMessage, this.enums.MESSAGE_DIALOG_BOX.OK)
                 .then(()=> {
                     this.warningClickOk();
                 });
                 return false;
             } else {
-                if (data.data.ipTypeRecord) {
-                    this.ipTypeParamsDomain.saveIpTypeCallback( data.data.ipTypeRecord, params.isCreating );
+                if (data.ipTypeRecord) {
+                    this.ipTypeParamsDomain.saveIpTypeCallback( data.ipTypeRecord, params.isCreating );
                     // this.domain.setNcType( data.data.ncType );
                     // this.ncType = this.ncData.ncTypeObject ? this.ncData.ncTypeObject : this.domain.getNcType();
                 }
@@ -1530,14 +1534,15 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
 
     statusChange(ipStatusChange) {
         if (this.domain.inspectDetails.ipRec && this.domain.inspectDetails.ipRec.ipRecordPk) {
-            let params = {
+            let params: IpReverseRequestDTO= {
                 "ipRecordNewStatus": ipStatusChange,
                 "ipsn":              this.domain.inspectDetails.ipRec.ipsn,
                 "businessUnit":      this.domain.inspectDetails.ipRec.businessUnit
             };
-            this.dataService.reverseInspectionRecord(params).then(data =>{
-                if (data.data.message) {
-                    this.domain.ipInspectMessage = data.data.message;
+        
+            this.ipInspectService.reverseInspectionRecord(params).subscribe(data =>{
+                if (data.message) {
+                    this.domain.ipInspectMessage = data.message;
                     this.messageDialogBoxService.show(this.domain.ipInspectMessage, this.enums.MESSAGE_DIALOG_BOX.OK)
                 .then(()=> {
                     this.warningClickOk();
@@ -2474,11 +2479,11 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
         hideModal(this.modifyKeyDataModal.nativeElement);
         let dataGrid = getGridInstance( this.keyDataGridContainer );
         dataGrid.saveEditData().then( () => {
-            let params = {
+            let params: IpModifyKeyDataRequestDTO = {
                 "serialNums": this.keyDataList
             };
-            this.dataService.updateIpKeyData(params).then( result => {
-                let data = result.data;
+            this.ipInspectService.updateIpKeyData(params).subscribe( result => {  
+                let data = result;
                 if (data.message) {
                     this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
@@ -2554,8 +2559,8 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
         if (element.elementType == 'datetimewithstamp') {
             if (!element.dataSource[element.bindValue]) {
                 //Stamp
-                this.dataService.getCurrentDBTime().then(result => {
-                    element.dataSource[element.bindValue] = frmtDateToDate(result.data.currentDate, true);
+                this.angularDataService.getCurrentDBTime().subscribe(result => {
+                    element.dataSource[element.bindValue] = frmtDateToDate(result.currentDate, true);
                     this.domain.dispatchEvent('CUSTOM_DATE_TIME_MODIFIED');
                 });
             } else {

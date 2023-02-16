@@ -687,8 +687,8 @@ export class IpInspectCommonController extends BaseComponentController {
                 "screenName":        this.name,
                 "businessUnit":      this.userData.businessUnit
             };
-            this.dataService.updateRecordsToElementsRelation(params).then(data => {
-                let data1 = data.data;
+            this.ipInspectService.updateRecordsToElementsRelation(params).subscribe(data => {
+                let data1 = data;
                 let message = data1.message;
                 if (message) {
                     //this.tipSharedService.messageDialogBoxService.show(this.vari[0][message] ? this.vari[0][message] : message, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -873,13 +873,13 @@ export class IpInspectCommonController extends BaseComponentController {
             "moduleCode":   moduleCode
         };
 
-        return this.dataService.updateRecordLockWithNewSession(params).then(data => {
-            if (data && data.data) {
-                if (data.data.message) {
-                    this.warningMessage = this.vari[0][data.data.message] ? this.vari[0][data.data.message] : data.data.message;
+        return firstValueFrom(this.ipInspectService.updateRecordLockWithNewSession(params)).then(data => {
+            if (data && data) {
+                if (data.message) {
+                    this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(this.warningMessage), this.enums.MESSAGE_DIALOG_BOX.OK);
-                } else if (data.data.recordLock) {
-                    this.updateLockStatus(data.data.recordLock.lockSn, false);
+                } else if (data.recordLock) {
+                    this.updateLockStatus(data.recordLock.lockSn, false);
                 }
             }
         });
@@ -947,7 +947,7 @@ export class IpInspectCommonController extends BaseComponentController {
     }
 
     getIPInspectDTO ( params ) {
-        return this.dataService.getIpInspectionDetails( params ).then( data => data.data );
+        return firstValueFrom(this.ipInspectService.getIpInspectionDetails( params )).then( data => data );
     }
 
     cleanup ( eventType?, transitionInfo? ) {
@@ -1025,8 +1025,8 @@ export class IpInspectCommonController extends BaseComponentController {
                     "ipsn":               ipsn ? ipsn : this.domain.inspectDetails.ipRec.ipsn,
                     "screenName":         'ipInspectIdent'
                 };
-                this.dataService.saveCustomElementDataForIp(params).then(data => {
-                    data = data.data;
+                this.ipInspectService.saveCustomElementDataForIp(params).subscribe(data => {
+                    data = data;
                     let message = data.message;
                     if (message) {
                         this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
@@ -1577,17 +1577,17 @@ export class IpInspectCommonController extends BaseComponentController {
                                 this.domain.ipSelectRow = data.ipRec;
                                 this.navigateToTab();
                             } else if ( data.message == "DUPLICATE_WARNING" ) {
-                                if ( data.duplicateWarning.duplicateWarning == "NO_REMAINING_QTY_TO_INSPECT" ) {
+                                if ( data.duplicateWarning.DuplicateWarning == "NO_REMAINING_QTY_TO_INSPECT" ) {
                                     this.ipInspectMessage = this.vari[0].NO_REMAINING_QTY_TO_INSPECT.replace( "%1%", this.newRec.operationCode );
                                     this.tipSharedService.messageDialogBoxService.show(this.ipInspectMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                                } else if ( data.duplicateWarning.duplicateWarning == "SINGLE_INSPECT_CAN_NOT_HAVE_ORIG_AND_REINSPECTION" ) {
+                                } else if ( data.duplicateWarning.DuplicateWarning == "SINGLE_INSPECT_CAN_NOT_HAVE_ORIG_AND_REINSPECTION" ) {
                                     this.ipInspectMessage = this.vari[0].SINGLE_INSPECT_CAN_NOT_HAVE_ORIG_AND_REINSPECTION.replace( "%1%", data.duplicateWarning.reinspectionWarnData );
                                     this.tipSharedService.messageDialogBoxService.show(this.ipInspectMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                                } else if ( data.duplicateWarning.duplicateWarning == "IP_DUPLICATE_NON_REINSPECT" ) {
+                                } else if ( data.duplicateWarning.DuplicateWarning == "IP_DUPLICATE_NON_REINSPECT" ) {
                                     this.ipInspectMessage = this.vari[0].IP_DUPLICATE_NON_REINSPECT.replace( "%1%", data.duplicateWarning.reinspectionWarnData );
                                     this.tipSharedService.messageDialogBoxService.show(this.ipInspectMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                                 } else {
-                                    let warningMessage = this.getVariMessage(data.duplicateWarning.duplicateWarning);
+                                    let warningMessage = this.getVariMessage(data.duplicateWarning.DuplicateWarning);
                                     this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                                 }
                             } else if (data.message == "TRACEABLE_WARNING") {
@@ -1823,7 +1823,7 @@ export class IpInspectCommonController extends BaseComponentController {
     }
 
     createIpRecord ( params ) {
-        return this.dataService.createIpRecord( params ).then( result => result.data );
+        return firstValueFrom(this.ipInspectService.createIpRecord( params )).then( result => result );
     }
     setConditionalValues () {
         this.myType = this.getIPType( this.newRec.typeCode );
@@ -3862,7 +3862,7 @@ export class IpInspectCommonController extends BaseComponentController {
     updateNC ( defects, traceableElements, nonconformanceListDto, ncStatus, ncNumber, businessUnit, loginId, ipsn, inspectionData, selectedNcType ) {
         if ( ncStatus == "NEW" ) {
             //if we are updating a status NEW NC, there is no need to reverse, just add the new defects and serials and open the NC Create screen
-            this.dataService.appendToNonconformance( ncNumber, businessUnit, loginId, ipsn, defects, traceableElements, inspectionData.ipRec.operationCode, inspectionData.ipRec.stepOrder, inspectionData.ipRec.stepOrderSub ).then( response =>{
+            this.ipInspectService.appendToNonconformance( ncNumber, businessUnit, loginId, ipsn, defects, traceableElements, inspectionData.ipRec.operationCode, inspectionData.ipRec.stepOrder, inspectionData.ipRec.stepOrderSub ).subscribe( response =>{
                 if ( response ) {
                     this.getNcRecordInfoAndNavigate( ncNumber, businessUnit, loginId, nonconformanceListDto.ncsn );
                     // this.navigateToCreate(null, nonconformanceListDto, null, inspectionData, selectedNcType);
@@ -3870,9 +3870,9 @@ export class IpInspectCommonController extends BaseComponentController {
             } );
         } else {
             //if we are updating a non-NEW NC, we need to reverse the NC to status NEW, then add the new defects and serial, then opent the NC Create screen
-            this.dataService.reverseNonconformance( ncNumber, businessUnit, loginId ).then( response =>{
+            this.ipInspectService.reverseNonconformance( ncNumber, businessUnit, loginId ).subscribe( response =>{
                 if ( response ) {
-                    this.dataService.appendToNonconformance( ncNumber, businessUnit, loginId, ipsn, defects, traceableElements, inspectionData.ipRec.operationCode, inspectionData.ipRec.stepOrder, inspectionData.ipRec.stepOrderSub ).then( response2 =>{
+                    this.ipInspectService.appendToNonconformance( ncNumber, businessUnit, loginId, ipsn, defects, traceableElements, inspectionData.ipRec.operationCode, inspectionData.ipRec.stepOrder, inspectionData.ipRec.stepOrderSub ).subscribe( response2 =>{
                         this.getNcRecordInfoAndNavigate( ncNumber, businessUnit, loginId, nonconformanceListDto.ncsn );
                         // this.navigateToCreate(null, nonconformanceListDto, null, inspectionData, selectedNcType);
                     } );
