@@ -11,7 +11,8 @@ export type TipUiSortableEvent = {
   moved?: any,
   cancel: () => void,
   isCanceled: () => boolean,
-  _isCanceled: false
+  _isCanceled: false,
+  received: boolean
 }
 
 type CommonCallback = (event: TipUiSortableEvent) => void

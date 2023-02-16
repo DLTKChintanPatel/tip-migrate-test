@@ -8,7 +8,7 @@ import * as Globalize from 'jquery/globalize';
 import * as dx from 'devextreme/dist/js/dx.all';
 import Grid from '../../grid/grid';
 import ipInspectListComponent from './ipInspectList.component';
-import ipInspectListService from './ipInspectList.svc';
+import ipInspectListService from './ipInspectList.service';
 import itemMasterControlForm from '../../common/itemMasterControlForm/itemMasterControlForm';
 import queryBuilder from "../../common/queryBuilder/queryBuilder";
 // import SFEQueryPopup from '../../../common/sfeQueryPopup/sfeQueryPopup';  , 'sfequerypopup'

@@ -7,7 +7,7 @@ import * as Globalize from 'jquery/globalize';
 import * as dx from 'devextreme/dist/js/dx.all';
 import Grid from '../../../grid/grid';
 
-import ipTypeListComponent from '../../../ipInspect/ipTypeList/ipTypeList.component';
+import ipTypeListComponent from '../../../ipInspect/ipTypeList/ipTypeList.component.js';
 import ipTypeListService from '../../../ipInspect/ipTypeList/ipTypeList.svc';
 
 import controller from '../../../ipInspect/ipInspectResult/ipInspectResult.controller';
