@@ -29,7 +29,7 @@ export class CustomerMasterList extends CustomerMasterCommonController implement
     gridConfig: TipGridConfig<GCustomer>;
     gridDataSource: TipGridDataSource<GCustomer>;
     @ViewChild(GridComponent) dataGrid: GridComponent;
-    clickTimer: number;
+    clickTimer: any;
     lastRowCLickedId: number;
 
     constructor(customerMasterListService: CustomerMasterListService,

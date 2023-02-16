@@ -1148,7 +1148,7 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
 
 // RSK Process
   SELECT_RSK_TYPE_LIST_GRID_CONTAINER = 'rskTypeGridContainer',
-  SELECT_RSK_TYPE_LIST_GRID_GENERIC_NAME = 'rskTypeGridGenericName'
+  SELECT_RSK_TYPE_LIST_GRID_GENERIC_NAME = 'rskTypeGridGenericName',
   
   MFG_PLAN_REPORT_OP_STEP_GRID_CONTAINER = "mfgPlanReportOpStepGridContainer",
   MFG_PLAN_REPORT_OP_STEP_GRID_GENERIC_NAME = "mfgPlanReportOpStepGridGenericName",
