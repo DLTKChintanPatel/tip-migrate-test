@@ -8687,7 +8687,8 @@ export class AngularDataService {
         return this.doPut<CharManagementPartNumbersDTO>("getCharManagementPartNumbers", params);
     }
 
-
-
+    getNextDateInRange(params: DateRequestDTO) {
+        return this.doPut<DateResponseDTO>('getNextDateInRange', params);
+    }
 }
 
