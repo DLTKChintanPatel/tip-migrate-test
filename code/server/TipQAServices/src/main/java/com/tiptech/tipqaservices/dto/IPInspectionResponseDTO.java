@@ -1,4 +1,4 @@
-// LINT_TAG 8076888DBF01D54A844B3CD711659AEC7741DE3CA4D1DD2A9089F146694520CA
+// LINT_TAG 204A6B2F5F5B6F112234525999C311533B1AE6B276B557A1FEC623FA30B2303
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -38,7 +38,7 @@ public class IPInspectionResponseDTO extends BaseDTO {
     private List<GOperationStatus> gOperationStatusList;
     private IpType ipTypeObj;
     private IpPwadmin ipPwadmin;
-    private List defectCodeList;
+    private List<DefectCodeSubsetDTO> defectCodeList;
     private List<IpToolUsageDTO> ipToolUsageData;
     private IpSetup ipSetup;
     private List<GSkillsToEmp> gSkillsToEmpList;
@@ -154,11 +154,11 @@ public class IPInspectionResponseDTO extends BaseDTO {
         this.ipPwadmin = ipPwadmin;
     }
 
-    public List getDefectCodeList () {
+    public List<DefectCodeSubsetDTO> getDefectCodeList() {
         return defectCodeList;
     }
 
-    public void setDefectCodeList ( List defectCodeList ) {
+    public void setDefectCodeList(List<DefectCodeSubsetDTO> defectCodeList) {
         this.defectCodeList = defectCodeList;
     }
 
