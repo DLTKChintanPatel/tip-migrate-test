@@ -5,8 +5,9 @@ import { TipGridConfig } from "../tipBasicComponents/grid/grid.types";
 import lodash from "lodash";
 import $log from 'hlog';
 import { SfeClock } from "../../common/dataservice/domain/sfeClock.model";
+import { TipQaUiElement } from "../tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
 
-export type DmDomainEvents = "PROCESS_DM";
+export type DmDomainEvents = "PROCESS_DM" | "BATCH_LOCKED" | "OP_STEP_READONLY_LOGIC_CHANGED";
 
 export type SfeListInfo<T> = {
     "queryType"?: string,
@@ -119,7 +120,21 @@ export class ShopFloorExecutionDomain extends EventQueueService<DmDomainEvents,a
     refreshData: boolean;
     showGroupManagementFooter: boolean;
     fromSfeInstruction: boolean;
+    refreshOpGridOnHoldStepChanged: boolean;
+    batchRecordLockNotificationReceived: boolean;
     currentGroupManagementModalState: string;
+    batchRecordLockStatusMessage: string;
+    selectedWoRows: any;
+    currentSelectedBatch: any;
+    readonlyOpSteps: boolean;
+    readonlyGroupOpStep: boolean;
+    batchLockedByOther: boolean;
+    customDataCaptureView: TipQaUiElement[];
+    customDataCaptureInstView: TipQaUiElement[];
+    clockMode: string;
+    stateChangeGoingState: string;
+    stateChangeParam: any;
+    allowGroupManagementOperation: boolean;
     
     constructor() {
         super();

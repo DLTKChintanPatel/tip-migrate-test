@@ -2033,22 +2033,16 @@ import { SaveWorkOrderResponseDTO } from './dto/saveWorkOrderResponseDTO.model';
 import { WorkOrderPreQueryResponseDTO } from './dto/workOrderPreQueryResponseDTO.model';
 import { WorkOrderAssociatedPlanRequestDTO } from './dto/workOrderAssociatedPlanRequestDTO.model';
 import { WorkOrderAssociatedPlanResponseDTO } from './dto/workOrderAssociatedPlanResponseDTO.model';
-import { WorkOrderCompleteRequest } from './dto/workOrderCompleteRequest.model';
-import { WorkOrderCompleteResponse } from './dto/workOrderCompleteResponse.model';
 import { MassUpdateOrSaveSfePriorityRequsetDTO } from './dto/massUpdateOrSaveSfePriorityRequsetDTO.model';
 import { MassUpdateOrSaveSfePriorityResponseDTO } from './dto/massUpdateOrSaveSfePriorityResponseDTO.model';
 import { WoPickListRequestDTO } from './dto/woPickListRequestDTO.model';
 import { WoPickListResponseDTO } from './dto/woPickListResponseDTO.model';
-import { WoBOMRequestDTO } from './dto/woBOMRequestDTO.model';
-import { WoBOMResponseDTO } from './dto/woBOMResponseDTO.model';
 import { UpdateOrSaveSfePriorityRequestDTO } from './dto/updateOrSaveSfePriorityRequestDTO.model';
 import { SfePriorityResponseDTO } from './dto/sfePriorityResponseDTO.model';
 import { WorkOrderApprovalValidationRequestDTO } from './dto/workOrderApprovalValidationRequestDTO.model';
 import { WorkOrderApprovalValidationResponseDTO } from './dto/workOrderApprovalValidationResponseDTO.model';
 import { WorkOrderNotesRequestDTO } from './dto/workOrderNotesRequestDTO.model';
 import { WorkOrderNotesResponseDTO } from './dto/workOrderNotesResponseDTO.model';
-import { SFEOperationNotesRequestDTO } from './dto/sFEOperationNotesRequestDTO.model';
-import { SFEOperationNotesResponseDTO } from './dto/sFEOperationNotesResponseDTO.model';
 import { WoOpStepRelRequestDTO } from './dto/woOpStepRelRequestDTO.model';
 import { WoOpStepRelResponseDTO } from './dto/woOpStepRelResponseDTO.model';
 import { validatePartNumAndPopulateRequestDTO } from './dto/validatePartNumAndPopulateRequestDTO.model';
@@ -8386,11 +8380,7 @@ export class AngularDataService {
         return this.doPut<WorkOrderAssociatedPlanResponseDTO>('wo/getWorkOrderAssociatedPlan', params);
     }
 
-    woCloseValidation(params: WorkOrderCompleteRequest) {
-        return this.doPut<WorkOrderCompleteResponse>('wo/integration/WOComplete', params);
-    }
-
-     massUpdateWorkOrderSfePriority(params: MassUpdateOrSaveSfePriorityRequsetDTO) {
+    massUpdateWorkOrderSfePriority(params: MassUpdateOrSaveSfePriorityRequsetDTO) {
         return this.doPut<MassUpdateOrSaveSfePriorityResponseDTO>('wo/massUpdateSaveSfePriority', params);
     }
 
@@ -8402,7 +8392,7 @@ export class AngularDataService {
         return this.doPut<WoBOMResponseDTO>('wo/getWoBOM', params);
     }
 
-     updateSaveSfePriority(params: UpdateOrSaveSfePriorityRequestDTO) {
+    updateSaveSfePriority(params: UpdateOrSaveSfePriorityRequestDTO) {
         return this.doPut<SfePriorityResponseDTO>("updateSaveSfePriority", params);
     }
 
@@ -8598,10 +8588,6 @@ export class AngularDataService {
         return this.doPut<DataSegmentOverrideResponseDTO>('sf/getDataSegmentOverride', params);
     }
 
-    getWoBOM(params: WoBOMRequestDTO) {
-        return this.doPut<WoBOMResponseDTO>('wo/getWoBOM', params);
-    }
-
     getAllCustomElementsInBatch(params: GetCustomElementsInBatchRequestDTO) {
         return this.doPut<GetCustomElementsInBatchResponseDTO>('dataCapture/getAllElementsForABatch', params);
     }
@@ -8722,10 +8708,6 @@ export class AngularDataService {
 
     sfeCureMaterialAllocationRecord(params: CureMaterialAllocationRecordRequestDTO) {
         return this.doPut<BaseDTO>('im/sfeCureMaterialAllocationRecord', params);
-    }
-
-    getOperationNotes(params: SFEOperationNotesRequestDTO) {
-        return this.doPut<SFEOperationNotesResponseDTO>('sf/getOperationNotes', params);
     }
 
     getUserPref(params: UserSettingsRequestDTO) {
