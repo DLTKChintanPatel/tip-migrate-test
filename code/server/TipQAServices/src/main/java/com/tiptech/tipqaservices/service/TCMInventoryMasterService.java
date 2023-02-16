@@ -806,7 +806,7 @@ public class TCMInventoryMasterService {
         if(!isNullorEmpty(tcmInventory.getReceiverNumber())){
             RiRecord riRecord = riRecordDAO.getRiRecordByReceiver(session, tcmInventory.getReceiverNumber(), tcmInventory.getBusinessUnit(), "A");
             if(!isNull(riRecord)){
-                if("C".equals(riRecord.getInspStatus())){
+                if(isNew && "C".equals(riRecord.getInspStatus())){
                     response.setMessage("ASSOCIATED_CURRENTLY_CLOSED_AND_CANNOT_BE_UPDATED");
                     response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
                 }
@@ -2922,6 +2922,9 @@ public class TCMInventoryMasterService {
         // TWJ-8744 Issue with old configurations with bad data getting reopened
         if(isNullorEmpty(transactionRecord.getInventoryItemNumber())) {
             transactionRecord.setInventoryItemNumber(inventory.getInventoryItemNumber());
+        }
+        if(isNullorEmpty(transactionRecord.getBusinessUnit())) {
+            transactionRecord.setBusinessUnit((userInfo != null && userInfo.getBusinessUnit() != null) ? userInfo.getBusinessUnit() : inventory.getBusinessUnit());
         }
 
         transactionRecord.setRevisedBy(userInfo.getLoginId());
