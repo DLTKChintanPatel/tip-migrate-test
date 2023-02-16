@@ -4,81 +4,91 @@ import $log from 'hlog';
 import ComponentController from '../components.controller';
 import { openSourceCreateModal } from '../sourceInspection/sourceCreate/sourceCreate.controller';
 import lodash from 'lodash';
+import { riMaintenanceCommonController } from './riMaintenanceCommon.controller';
+import { ReceivingInspectionService } from './riMaintenance.service';
+import { RiMaintenanceDomain } from './riMaintenance.domain';
+import { TipSharedService } from '../../sharedTools/tipSharedService.service';
+import { OnDestroy, OnInit } from '@angular/core';
 
-class RiMaintenanceController extends ComponentController {
-    constructor(name, riMaintenanceService, dataService, $state, riMaintenanceDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
-        super(name, dataService, $state, $q, $scope);
+export class RiMaintenance extends riMaintenanceCommonController implements OnInit,OnDestroy {
+
+    domain:RiMaintenanceDomain;
+    riMaintenanceService: ReceivingInspectionService;
+    findFormLoaded:any;
+    createInspOrigin:string;
+    canCreateSiModule:boolean;
+    userAcceptedWarnings:string[];
+    validData:boolean;
+    confirmMessage:string;
+    constructor (public receivingInspectionService: ReceivingInspectionService, public riMaintenanceDomain: RiMaintenanceDomain, public tipSharedService: TipSharedService  ) {
+        super("riMaintenance", receivingInspectionService, riMaintenanceDomain, tipSharedService);
         this.domain = riMaintenanceDomain;
-        if (!this.domain.startMs) {
-            this.domain.startMs = this.dataService.getStartMs();
-        }
-        this.Scope = $scope.vm;
-        this.segmentScope = $scope;
-        this.dataService = dataService;
-        this.userData = this.dataService.getUser().getUserData();
-        this.riMaintenanceService = riMaintenanceService;
-        this.vari = this.dataService.returnLanguage();
-        this.timeout = $timeout;
+        this.riMaintenanceService = receivingInspectionService;
+    }
+    ngOnInit(): void {
+        super.onInit();
         this.findFormLoaded = {};
-        if (!this.vari) {
-            this.initLanguage($timeout);
-        }
-        this.messageDialogBoxService = messageDialogBoxService;
-        this.createInspOrigin = 'R';
-        let self = this;
-        $scope.$on('UPDATE_LANG', function (event, arg) {
-            self.vari = self.dataService.returnLanguage();
-        });
-
-        $scope.$on('tip:logout', (event) => {
-            this.removeOrAddListeners(false);
-            var doLogout = this.cleanup("tip:logout");
-            if (angular.isUndefined(doLogout)) {
-                doLogout = true;
-            }
-            if (doLogout) {
-                this.logout(true);
-            } else {
-                this.springlogout();
-            }
-        });
-
         this.domain.isScreenReadOnly = true;
+        this.createInspOrigin = 'R';
+
+        if (!this.domain.startMs) {
+            this.domain.startMs = this.tipSharedService.angularDataService.getStartMs();
+        }
+
+        if (!this.vari) {
+        this.initLanguage();
+        }
+
+
+      
+        
         if (this.userData && this.userData.menuAccessMap["RIfrmRiRecord70"] && this.userData.menuAccessMap["RIfrmRiRecord70"].accessType == 'E') {
             this.domain.isScreenReadOnly = false;
         }
 
-        if (!this.$state.previousState.name.includes('rimaintenance')) {
+        if (!this.tipSharedService.stateInfoService.stateInfo.previousState.includes('rimaintenance')) {
             this.clearSourceInspQueryCheckBox();
         }
-        if ($state.current.name.includes('rimaintenancelist') || this.objectIsEmpty(this.domain.riSetup)) {
+        if (this.tipSharedService.stateInfoService.stateInfo.currentState.includes('rimaintenancelist') || this.objectIsEmpty(this.domain.riSetup)) {
             this.riSetupData();
         }
 
-        if ($state.current.name.includes('rimaintenancelist') || this.objectIsEmpty(this.domain.riPwAdmin)) {
+        if (this.tipSharedService.stateInfoService.stateInfo.currentState.includes('rimaintenancelist') || this.objectIsEmpty(this.domain.riPwAdmin)) {
             this.getPwAdmin();
         } else {
             this.canCreateSiModule = (this.domain.riPwAdmin && this.domain.riPwAdmin.recordSourceInsp == 'T');
         }
 
+        this.subscribeToEventQueueService(this.domain, "UPDATE_LANG", (event) => {
+            this.vari = this.dataService.returnLanguage();
+        });
+
+
+
         this.domain.allAttachmentBarSettings = [];
 
         super.activate();
-        this.validateUnAuthorizedMBUAccess("RIfrmRiRecord70");
+        //TODO: have to fix what will be the error message.
+        this.validateUnAuthorizedMBUAccess("RIfrmRiRecord70","");
+    
+    }
+    ngOnDestroy(): void {
+        super.onDestroy();
+        
     }
 
     riSetupData() {
         let params = {
             "businessUnit": this.userData.businessUnit
         };
-        this.dataService.getSIConfig(params)
-            .then(result => {
-                if (result.data.message) {
-                    this.$state.go('error', {
-                        "data": result.data.message
+        this.riMaintenanceService.getSIConfig(params)
+            .subscribe(result => {
+                if (result.message) {
+                    this.tipSharedService.uiRouter.stateService.go('error', {
+                        "data": result.message
                     });
                 } else {
-                    this.domain.setRiSetup(result.data.riSetup);
+                    this.domain.setRiSetup(result.riSetup);
                 }
             });
     }
@@ -93,7 +103,7 @@ class RiMaintenanceController extends ComponentController {
             .then(data => {
                 $log.info('get pwadmin: ', data);
                 if (data.message) {
-                    this.$state.go('error', {
+                    this.tipSharedService.uiRouter.stateService.go('error', {
                         "data": data.message
                     });
                 } else {
@@ -115,7 +125,7 @@ class RiMaintenanceController extends ComponentController {
 
     openSaveCancelWarningModal() {
         this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
-        this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+        this.tipSharedService.messageDialogBoxAngularService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
     }
 
     valueChanged() {
@@ -153,7 +163,7 @@ class RiMaintenanceController extends ComponentController {
 
     doFocus() {
         if (this.domain.focusId) { //set focus for validation.
-            this.timeout(() => {
+            this.timeOut(() => {
                 $('#' + this.domain.focusId + this.domain.suffixFocusId).focus();
                 this.domain.focusId = "";
             }, 300);
@@ -193,7 +203,7 @@ class RiMaintenanceController extends ComponentController {
 
     doCreateRecord() {
         if (this.createInspOrigin != 'S') {
-            this.$state.go('app.rimaintenance.rimaintenanceidentification', { "createNewRecord": true, "createInspOrigin": this.createInspOrigin }, { "reload": true });
+            this.tipSharedService.uiRouter.stateService.go('app.rimaintenance.rimaintenanceidentification', { "createNewRecord": true, "createInspOrigin": this.createInspOrigin }, { "reload": true });
         } else {
             this.findFormLoaded.tipsourcecreate = true;
             this.timeout(() => {
@@ -206,7 +216,7 @@ class RiMaintenanceController extends ComponentController {
         this.findFormLoaded.tipsourcecreate = false;
         this.domain.currentSelectedRI = { "risn": data.risn };
         this.initializeRiRecord().then(() => {
-            this.$state.go('app.rimaintenance.rimaintenanceidentification', {});
+            this.tipSharedService.uiRouter.stateService.go('app.rimaintenance.rimaintenanceidentification', {});
         });
     }
 
@@ -215,7 +225,7 @@ class RiMaintenanceController extends ComponentController {
     }
 
     saveRITransactList(serialOnly = false, deleteMissing = true) {
-        return this.$q((resolve, reject) => {
+        return new Promise((resolve, reject) => {
             let params = {
                 "serialOnly":           !!serialOnly,
                 "businessUnit":         this.domain.modifiedRiIdentRec.riRecord.businessUnit,
@@ -224,7 +234,7 @@ class RiMaintenanceController extends ComponentController {
                 "userAcceptedWarnings": this.userAcceptedWarnings ? this.userAcceptedWarnings : [],
                 "deleteMissing":        deleteMissing
             };
-            this.riMaintenanceService.saveRITransactList(params).then(data => {
+            this.riMaintenanceService.saveRITransactList(params).subscribe(data => {
                 if (data.message) {
                     return this.handleTransactListValidation(data.message, serialOnly).then(res => {
                         res.yes = true;
@@ -244,7 +254,6 @@ class RiMaintenanceController extends ComponentController {
         return new Promise((resolve, reject) => {
             let errors;
             let isJson = true;
-            let self = this;
             try {
                 errors = JSON.parse(message);
             } catch (e) {
@@ -256,7 +265,7 @@ class RiMaintenanceController extends ComponentController {
                 } else {
                     this.warningMessage = message;
                 }
-                this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(response => {
+                this.tipSharedService.messageDialogBoxAngularService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(response => {
                     if (response == this.enums.MESSAGE_DIALOG_BOX.OK) {
                         reject(response);
                     }
@@ -274,15 +283,15 @@ class RiMaintenanceController extends ComponentController {
                 Object.keys(errors).forEach(key => {
                     let valType = errors[key][0];
                     if (valType == 'V' || valType == 'N') {
-                        self.validData = false;
+                        this.validData = false;
                         ekey = errors[key][1];
-                        str = self.vari[0][ekey];
+                        str = this.vari[0][ekey];
                         dkey = key;
-                        errorMsg += (str.replace("%1%", self.vari[0][dkey]) + '\n');
+                        errorMsg += (str.replace("%1%", this.vari[0][dkey]) + '\n');
                     } else {
                         ekey = errors[key][1];
                         let pair = [ key, ekey ];
-                        self.domain.savedDataConfirmMsgs.push(pair);
+                        this.domain.savedDataConfirmMsgs.push(pair);
                     }
                 });
 
@@ -290,17 +299,18 @@ class RiMaintenanceController extends ComponentController {
                     // If there are Errors, user cannot continue.
                     this.domain.savedDataConfirmMsgs = [];
                     this.warningMessage = errorMsg;
-                    this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(response => {
+                    this.tipSharedService.messageDialogBoxAngularService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(response => {
                         if (response == this.enums.MESSAGE_DIALOG_BOX.OK) {
                             reject(response);
                         }
                     });
                 } else {
                     // If there are Warnings, user must accept them to continue
-                    if (this.domain.savedDataConfirmMsgs != []) {
+                    if (this.domain.savedDataConfirmMsgs.length != 0) {
                         this.showNextTransactionWarningMessage(serialOnly).then(res => resolve(res)).catch(err => reject(err));
                     } else {
-                        resolve();
+                        //have to check.
+                        resolve("");
                     }
                 }
             }
@@ -318,7 +328,7 @@ class RiMaintenanceController extends ComponentController {
                 let createWarningMessage = this.vari[0][ekey];
                 createWarningMessage = createWarningMessage.replace("%1%", this.vari[0][dkey]);
                 this.confirmMessage = createWarningMessage;
-                this.messageDialogBoxService.show(this.confirmMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+                this.tipSharedService.messageDialogBoxAngularService.show(this.confirmMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                     if (response == this.enums.MESSAGE_DIALOG_BOX.NO) {
                         reject(response);
                     } else {
@@ -448,5 +458,3 @@ class RiMaintenanceController extends ComponentController {
         }
     }
 }
-
-export default RiMaintenanceController;

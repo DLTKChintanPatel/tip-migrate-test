@@ -5,6 +5,7 @@ import { Injectable } from "@angular/core";
 import { map } from "rxjs/operators";
 import { AngularDataService } from "../../common/dataservice/angularDataService.service";
 import { MemoRequestDTO } from "../../common/dataservice/dto/memoRequestDTO.model";
+import { pwAdminRequestDTO } from "../../common/dataservice/dto/pwAdminRequestDTO.model";
 import { RICriteriaAuxRequestDTO } from "../../common/dataservice/dto/rICriteriaAuxRequestDTO.model";
 import { RICriteriaRequestDTO } from "../../common/dataservice/dto/rICriteriaRequestDTO.model";
 import { RIFirstArticleRequestDTO } from "../../common/dataservice/dto/rIFirstArticleRequestDTO.model";
@@ -13,6 +14,7 @@ import { RIIdentificationRequestDTO } from "../../common/dataservice/dto/rIIdent
 import { RiRecordDeleteRequestDTO } from "../../common/dataservice/dto/riRecordDeleteRequestDTO.model";
 import { RiResultSaveRequestDTO } from "../../common/dataservice/dto/riResultSaveRequestDTO.model";
 import { RITransactListRequestDTO } from "../../common/dataservice/dto/rITransactListRequestDTO.model";
+import { SiCreateBeginRequestDTO } from "../../common/dataservice/dto/siCreateBeginRequestDTO.model";
 import { TipGridColumn } from "../tipBasicComponents/grid/grid.types";
 
 @Injectable({
@@ -67,6 +69,14 @@ export class ReceivingInspectionService {
 
     riReverseRiRecord(params: RIIdentificationRequestDTO) {
         return this.angularDataService.riReverseRiRecord(params).pipe(map(response => response.body));
+    }
+
+    getSIConfig(params: SiCreateBeginRequestDTO) {
+        return this.angularDataService.getSIConfig(params).pipe(map(response => response.body));
+    }
+
+    getSiPwAdmin(params: pwAdminRequestDTO) {
+        return this.angularDataService.getSiPwAdmin(params).pipe(map(response => response.body));
     }
 
     getPurchasingDetailsColumns(lang: Map<string, string>,) {

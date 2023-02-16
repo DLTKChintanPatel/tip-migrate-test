@@ -1914,6 +1914,8 @@ import { RIFirstArticleRequestDTO } from './dto/rIFirstArticleRequestDTO.model';
 import { RiResultSaveRequestDTO } from './dto/riResultSaveRequestDTO.model';
 import { RiResultSaveResponseDTO } from './dto/riResultSaveResponseDTO.model';
 import { RIPurchaseDetailResponseDTO } from './dto/rIPurchaseDetailResponseDTO.model';
+import { SiCreateBeginRequestDTO } from './dto/siCreateBeginRequestDTO.model';
+import { SiCreateBeginResponseDTO } from './dto/siCreateBeginResponseDTO.model';
 
 
 const HTTP = new WeakMap();
@@ -8241,6 +8243,7 @@ getExportLicenseAuditTrailData(params: ExportLicenseGetRequestDTO) {
         return this.doPut<RiResultSaveResponseDTO>('ri/saveRiResult', params);
     }
 
-
-
+    getSIConfig(params: SiCreateBeginRequestDTO) {
+        return this.doPut<SiCreateBeginResponseDTO>('Si/createBegin', params);
+    }
 }

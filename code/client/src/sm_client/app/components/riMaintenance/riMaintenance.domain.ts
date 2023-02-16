@@ -6,11 +6,13 @@ import lodash from 'lodash';
 import { EventQueueService } from '../../appEvent/event.queue.service';
 import { SerialNumberRangeRequestDTO } from '../../common/dataservice/dto/serialNumberRangeRequestDTO.model';
 import { ByPartNumber } from '../supplierManagement/viewMonthlyResults/byPartNumber/byPartNumber.component';
-export type RiMaintenanceDomainEventTypes = "";
+export type RiMaintenanceDomainEventTypes = "UPDATE_LANG";
 export class RiMaintenanceDomain extends EventQueueService<RiMaintenanceDomainEventTypes, any> implements DomainInterface{
     isScreenReadOnly: boolean;
     riSetup:any;
     riPwAdmin:any;
+    focusId:string;
+    savedDataConfirmMsgs:string[];
     allowViewEditInspections:boolean;
     gridSettings:any;
     queryCheckBoxData:any;
@@ -56,6 +58,7 @@ export class RiMaintenanceDomain extends EventQueueService<RiMaintenanceDomainEv
     initiationData:any;
     recordNew:boolean;
     isFieldsReadOnly:boolean;
+    startMs:any;
     constructor() {
         super();
         this.isScreenReadOnly = true;
