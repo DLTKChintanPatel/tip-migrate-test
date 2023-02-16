@@ -116,6 +116,10 @@ export class ShopFloorExecutionDomain extends EventQueueService<DmDomainEvents,a
     sfeClockWarningShownOnStateChange: boolean;
     completionMemoTextCache: any;
     isMultipleOperationStepSelected: boolean;
+    refreshData: boolean;
+    showGroupManagementFooter: boolean;
+    fromSfeInstruction: boolean;
+    currentGroupManagementModalState: string;
     
     constructor() {
         super();
