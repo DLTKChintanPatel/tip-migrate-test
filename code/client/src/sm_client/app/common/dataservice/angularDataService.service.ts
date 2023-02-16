@@ -1906,6 +1906,22 @@ import { TraceableElementDTO } from './dto/traceableElementDTO.model';
 import { DefectDTO } from './dto/defectDTO.model';
 import { UserSettingsRequestDTO } from './dto/userSettingsRequestDTO.model';
 import { UserSettingsResponseDTO } from './dto/userSettingsResponseDTO.model';
+import { RiskManagementRequestDTO } from './dto/riskManagementRequestDTO.model';
+import { RiskManagementResponseDTO } from './dto/riskManagementResponseDTO.model';
+import { RskAuxiliaryDataResponseDTO } from './dto/rskAuxiliaryDataResponseDTO.model';
+import { RskCustomDataGetRequestDTO } from './dto/rskCustomDataGetRequestDTO.model';
+import { RskCustomDataGetResponseDTO } from './dto/rskCustomDataGetResponseDTO.model';
+import { RskCustomDataSaveRequestDTO } from './dto/rskCustomDataSaveRequestDTO.model';
+import { RskTypeResponseDTO } from './dto/rskTypeResponseDTO.model';
+import { RskProcessStatusRequestDTO } from './dto/rskProcessStatusRequestDTO.model';
+import { RskCreateOrUpdateResponseDTO } from './dto/rskCreateOrUpdateResponseDTO.model';
+import { RskCreateOrUpdateRequestDTO } from './dto/rskCreateOrUpdateRequestDTO.model';
+import { RskReverseRequestDTO } from './dto/rskReverseRequestDTO.model';
+import { RskTypeToRptTypeRelListResponseDTO } from './dto/rskTypeToRptTypeRelListResponseDTO.model';
+import { ReassignRskRequestDTO } from './dto/reassignRskRequestDTO.model';
+import { RskTaskPlanListRequestDTO } from './dto/rskTaskPlanListRequestDTO.model';
+import { RskTaskPlanListResponseDTO } from './dto/rskTaskPlanListResponseDTO.model';
+import { RskDeleteRequestDTO } from './dto/rskDeleteRequestDTO.model';
 import { SFQuerySetupResponseDTO } from './dto/sFQuerySetupResponseDTO.model';
 import { SFQueryGetSavedResponseDTO } from './dto/sFQueryGetSavedResponseDTO.model';
 import { SFQuerySaveMachineRequestDTO } from './dto/sFQuerySaveMachineRequestDTO.model';
@@ -7922,6 +7938,54 @@ export class AngularDataService {
 
     getRiTransactList(params: GetRiTransactListRequestDTO) {
         return this.doPut<GetRiTransactListResponseDTO>('ri/getRiTransactList', params);
+    }
+
+    getRskData(params: RiskManagementRequestDTO) {
+        return this.doPut<RiskManagementResponseDTO>('rsk/getRiskManagementData', params);
+    }
+
+    getRskAuxiliaryData(params: BaseRequestDTO) {
+        return this.doPut<RskAuxiliaryDataResponseDTO>('rsk/getRskAuxiliaryData', params);
+    }
+
+    getSavedCustomElementDataForRsk(params: RskCustomDataGetRequestDTO) {
+        return this.doPut<RskCustomDataGetResponseDTO>('rsk/dataCapture/getSavedData', params);
+    }
+
+    saveCustomElementDataForRsk(params: RskCustomDataSaveRequestDTO) {
+        return this.doPut<CustomElementSaveResponseDTO>('rsk/dataCapture/saveData', params);
+    }
+
+    saveOrUpdateRskRecord(params: RskCreateOrUpdateRequestDTO) {
+        return this.doPut<RskCreateOrUpdateResponseDTO>('rsk/createOrUpdate', params);
+    }
+
+    reverseRskRecord(params: RskReverseRequestDTO) {
+        return this.doPut<RskCreateOrUpdateResponseDTO>('rsk/reverseRskRecord', params);
+    }
+
+    getRskTypeToRptTypeRelList(params: BaseRequestDTO) {
+        return this.doPut<RskTypeToRptTypeRelListResponseDTO>('rsk/getRskTypeToRptTypeRelList', params);
+    }
+
+    reassignRskRecord (params: ReassignRskRequestDTO) {
+        return this.doPut<RskCreateOrUpdateResponseDTO>('rsk/reassignRskRecord', params);
+    }
+
+    getRskTaskPlanList(params: RskTaskPlanListRequestDTO) {
+        return this.doPut<RskTaskPlanListResponseDTO>('rsk/getRskTaskPlanList', params);
+    }
+
+    deleteRsk(params: RskDeleteRequestDTO) {
+        return this.doPut<BaseDTO>('rsk/delete', params);
+    }
+
+    getRskTypesToCreate(params: BaseRequestDTO) {
+        return this.doPut<RskTypeResponseDTO>('rsk/getRskTypesToCreate', params);
+    }
+
+    processToNextRSKStatus(params: RskProcessStatusRequestDTO) {
+        return this.doPut<RskCreateOrUpdateResponseDTO>('rsk/processToNextStatus', params);
     }
 
     getMRUList(mapname: string): string[] {

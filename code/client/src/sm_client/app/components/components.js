@@ -138,14 +138,12 @@ import temperatureControlledMaterial from './temperatureControlledMaterial/tempe
 // import amNotificationTemplate from './auditAdministration/amNotificationTemplate1/amNotificationTemplate';
 // import './codeMaintenance/gtAssetHistory/gtAssetHistory';
 // import './advProductQuality/advProductQuality';
-import './riskManagement/riskManagement';
 // import apqNotificationTemplate from './advProductQuality/apqAdministration/apqNotificationTemplate1/apqNotificationTemplate';
 // import apqType from './advProductQuality/apqAdministration/moduleSetup/apqType/apqType';
 //import aqpReports from './advProductQuality/apqReports/apqReports';
 import apqEscalation from './advProductQuality/apqAdministration/apqGeneral/apqEscalation/apqEscalation';
 // import ipSkipLot from './ipInspectAdministration/ipSkipLot/ipSkipLot';
 import './sfeDashboard/sfeDashboard';
-import './riskManagement/riskManagement';
 import rskType from './riskManagement/rskAdministration/rskModuleSetup/rskType/rskType';
 //import rskReports from './riskManagement/rskReports/rskReports';
 import failureModeEffects from './failureModeEffects/failureModeEffects';
@@ -218,7 +216,6 @@ export default angular.module('app.components', [
     'angularjs-dropdown-multiselect',
     'app.accessControl',
     'app.receivinginspection',
-    'app.riskmanagement',
     // 'app.amaudittypetocommonrelation',
     'app.amcommoditytocommonrelation',
     //'app.assetstatus',
@@ -314,7 +311,6 @@ export default angular.module('app.components', [
     //aqpReports.name,
     // apqEscalation.name,
     // ipSkipLot.name,
-    'app.riskmanagement',
     rskType.name,
     //rskReports.name,
     // ipSkipLot.name,
