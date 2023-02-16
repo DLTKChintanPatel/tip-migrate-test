@@ -2010,6 +2010,16 @@ import { snSetupResponseDTO } from './dto/snSetupResponseDTO.model';
 import { InspectionMemoRequestDTO } from './dto/inspectionMemoRequestDTO.model';
 import { IpReverseRequestDTO } from './dto/ipReverseRequestDTO.model';
 import { IpModifyKeyDataRequestDTO } from './dto/ipModifyKeyDataRequestDTO.model';
+import { CharManagementSaveRequestDTO } from './dto/charManagementSaveRequestDTO.model';
+import { CharManagementActivePartNumRelListRequestDTO } from './dto/charManagementActivePartNumRelListRequestDTO.model';
+import { CharManagementActivePartNumRelListResponseDTO } from './dto/charManagementActivePartNumRelListResponseDTO.model';
+import { CharManagementBubblesDTO } from './dto/charManagementBubblesDTO.model';
+import { CharManagementAllBubblesRequestDTO } from './dto/charManagementAllBubblesRequestDTO.model';
+import { CharManagementQueryResponseDTO } from './dto/charManagementQueryResponseDTO.model';
+import { CharManagementQueryRequestDTO } from './dto/charManagementQueryRequestDTO.model';
+import { ServerIpResponseDTO } from './dto/serverIpResponseDTO.model';
+import { CharManagementDataRequestDTO } from './dto/charManagementDataRequestDTO.model';
+import { CharManagementPartNumbersDTO } from './dto/charManagementPartNumbersDTO.model';
 
 
 const HTTP = new WeakMap();
@@ -7622,9 +7632,8 @@ export class AngularDataService {
     getRiCriteriaUsageList(params: RiCriteriaUsageListRequestDTO) {
         return this.doPut<RiCriteriaUsageListResponseDTO>('ri/getRiSpecUsage', params);
     }
-
-    getNextDateInRange(params: DateRequestDTO) {
-        return this.doPut<DateResponseDTO>('getNextDateInRange', params);
+    saveOrUpdateCharManagement(params: CharManagementSaveRequestDTO) {
+        return this.doPut<CharManagementSaveRequestDTO>("saveUpdateCharManagement", params);
     }
 
     getDmDocument(params: DmDocumentRequestDTO) {
@@ -8658,8 +8667,28 @@ export class AngularDataService {
             return this.doPut<RecordLockingResponseDTO>('Inspection/Unlock', params);
         }
     }
+    getCharManagementActivePartNumRelList(params: CharManagementActivePartNumRelListRequestDTO) {
+        return this.doPut<CharManagementActivePartNumRelListResponseDTO>("getCharManagementActivePartNumRelList", params);
+    }
 
+    getCharManagementAllBubbles(params: CharManagementAllBubblesRequestDTO) {
+        return this.doPut<CharManagementBubblesDTO>("getCharManagementAllBubbles", params);
+    }
 
+    queryCharManagement(params: CharManagementQueryRequestDTO) {
+        return this.doPut<CharManagementQueryResponseDTO>("queryCharManagement", params);
+    }
 
+    getServerIpInfo(params : BaseRequestDTO = { "businessUnit": this.getUser().getUserData().businessUnit }) {
+        return this.doPut<ServerIpResponseDTO>("getServerIp", params);
+    }
+
+    getCharManagementPartNumbers(params : CharManagementDataRequestDTO) {
+        return this.doPut<CharManagementPartNumbersDTO>("getCharManagementPartNumbers", params);
+    }
+
+    getNextDateInRange(params: DateRequestDTO) {
+        return this.doPut<DateResponseDTO>('getNextDateInRange', params);
+    }
 }
 

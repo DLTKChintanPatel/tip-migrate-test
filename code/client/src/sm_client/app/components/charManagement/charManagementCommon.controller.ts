@@ -1,53 +1,65 @@
-// LINT_TAG 627B3E7FFB0E251121C372D28F102D74FFEFA83693AB13067B370CBB4B278CF4
+// LINT_TAG 1B6D4FABD525FDD847D2564C228297CB21D298A2B0D16345F977231F75F1989A
 'use strict';
-import ComponentController from '../components.controller';
+
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import {UIRouter} from '@uirouter/angular';
+import { StateParams } from "@uirouter/core";
+import { CharManagementDomain } from './charManagement.domain';
+import BaseComponentController from '../baseComponent.controller';
+import MessageDialogBoxService from '../messageDialogBox/messageDialogBox.service';
+import Enums from '../common/enums';
+import { GRID_CONTAINERS_GENERIC_NAMES } from '../common/enums-angular';
 import lodash from 'lodash';
-import { getGridInstance } from '../grid/grid.controller';
+import { dateToFrmtDate } from '../../utils/dateUtils';
+import { isNullOrEmptyString } from '../../utils/objectUtils';
+import { GCharMangMentQueryDTO } from '../../common/dataservice/dto/gCharMangMentQueryDTO.model';
+import { CustomerFindFormEvent } from '../common/findFormAngular/customerFindForm/customerFindForm.component';
+import { ManufacturerFindFormEvent } from '../common/findFormAngular/manufacturerFindForm/manufacturerFindForm.component';
+import { OperationFindFormEvent } from '../common/findFormAngular/operationFindForm/operationFindForm.component';
+import { PartNumberFindFormEvent } from '../common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
+import { ProcessFindFormEvent } from '../common/findFormAngular/processFindForm/processFindForm.component';
+import { SupplierFindFormEvent } from '../common/findFormAngular/supplierFindForm/supplierFindForm.component';
 
-class CharManagementController extends ComponentController {
-    constructor(name, charManagementService, dataService, $state, charManagementDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
-        super(name, dataService, $state, $q, $scope);
+
+
+
+
+export class CharManagementCommonController extends BaseComponentController {
+    messageDialogBoxService: MessageDialogBoxService;
+    charManagementService: any;
+    domain: CharManagementDomain;
+    supplierRestricted: any;
+    gridListContainer: string;
+    completedDrawingDeleteOrReactivate: boolean;
+    attachedDocuments: any[];
+    documentNames: any[];
+    inputElem: any;
+    fromModule: any;
+    stateParams: StateParams;
+    activeBubbleColor: any;
+    findFormParams: {};
+
+    constructor(name: string,charManagementService: any, uiRouter : UIRouter, charManagementDomain: CharManagementDomain, tipSharedService: TipSharedService) {
+        super(name, tipSharedService.dataService, uiRouter, null, tipSharedService);
         this.charManagementService = charManagementService;
-        this.dataService = dataService;
+        this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.domain = charManagementDomain;
-        this.scope = $scope;
-        this.timeout = $timeout;
-        this.messageDialogBoxService = messageDialogBoxService;
-        this.userData = this.dataService.getUser().getUserData();
-        this.vari = this.dataService.returnLanguage();
-        this.gridListContainer = this.enums.CHAR_MANAGEMENT_LIST_CONTAINER;
-        if (!this.vari) {
-            this.initLanguage(this.timeout);
-        }
+    }
 
-        if ( $stateParams) {
-            this.domain.userHasEditAccess = $stateParams.accessType == 'E';
-            this.fromModule = $stateParams.module ? $stateParams.module : "IP";
+    onInit(): void {
+        this.stateParams = this.tipSharedService.uiRouter.globals.params;
+        this.gridListContainer = GRID_CONTAINERS_GENERIC_NAMES.CHAR_MANAGEMENT_LIST_CONTAINER;
+
+        if ( this.stateParams) {
+            this.domain.userHasEditAccess = this.stateParams.accessType == 'E';
+            this.fromModule = this.stateParams.module ? this.stateParams.module : "IP";
         } else {
             this.domain.userHasEditAccess = this.userData.menuAccessMap.IPfrmIpCharacteristicManagement4.accessType == 'E';
             this.validateUnAuthorizedAccess("IPfrmIpCharacteristicManagement4");
             this.fromModule = "IP";
         }
-
+        
         this.getIpRiSetup();
-
-        let self = this;
-        this.scope.$on('UPDATE_LANG', function (event, arg) {
-            self.vari = self.dataService.returnLanguage();
-        });
-
-        this.scope.$on('tip:logout', (event) => {
-            this.removeOrAddListeners(false);
-            var doLogout = this.cleanup("tip:logout");
-            if (angular.isUndefined(doLogout)) {
-                doLogout = true;
-            }
-            if (doLogout) {
-                this.logout(true);
-            } else {
-                this.springlogout();
-            }
-        });
         this.completedDrawingDeleteOrReactivate = false;
     }
 
@@ -99,21 +111,21 @@ class CharManagementController extends ComponentController {
         };
 
         self.setOriginalSelectedRecord(self.domain.currentSelectedRecord);
-        self.domain.currentSelectedRecord = angular.copy(self.charManagementRecord);
+        self.domain.currentSelectedRecord = lodash.cloneDeep(self.charManagementRecord);
         self.domain.newRecord = true;
         self.domain.recordEdited = true;
         self.domain.segmentsDetected = false;
         self.navigateToFormView({}, 'CREATE_NEW');
-        self.scope.$broadcast('CREATE_NEW');
+        self.domain.dispatchEvent('CREATE_NEW');
     }
 
     saveChanges() {
-        this.scope.$broadcast('SAVE_RECORD');
+        this.domain.dispatchEvent('SAVE_RECORD');
     }
 
     saveDataCompleted(charManagementRecord, partNumberRelList) {
         this.resetEditFlags();
-        if (!this.objectIsEmpty(charManagementRecord)) {
+        if (!this.objectIsNullOrEmpty(charManagementRecord)) {
             if (this.domain.isDeletingOrReactivating) {
                 this.domain.isDeletingOrReactivating = false;
             } else {
@@ -131,7 +143,7 @@ class CharManagementController extends ComponentController {
 
     updateSelectedListRow(charManagementRecord) {
         let selectedListRow = this.domain.currentSelectedRecord;
-        if (this.objectIsEmpty(selectedListRow)) {
+        if (this.objectIsNullOrEmpty(selectedListRow)) {
             selectedListRow = {};
         }
         lodash.merge(selectedListRow, charManagementRecord);
@@ -163,21 +175,21 @@ class CharManagementController extends ComponentController {
     }
 
     navigateToFormView (alternateBroadcastMessage = null) {
-        if (this.$state.current.name.includes('app.charmanagement.charmanagementformview')) {
+        if (this.tipSharedService.stateInfoService.getCurrentState().includes('app.charmanagement.charmanagementformview')) {
             if (alternateBroadcastMessage) {
-                this.scope.$broadcast(alternateBroadcastMessage);
+                this.domain.dispatchEvent(alternateBroadcastMessage);
             }
         } else {
-            this.$state.go('app.charmanagement.charmanagementformview');
+            this.uiRouter.stateService.go('app.charmanagement.charmanagementformview');
         }
     }
 
     navigateToList () {
-        this.$state.go('app.charmanagement.charmanagementlist');
+        this.uiRouter.stateService.go('app.charmanagement.charmanagementlist');
     }
 
     navigateToQuery () {
-        this.$state.go('app.charmanagement.charmanagementquery');
+        this.uiRouter.stateService.go('app.charmanagement.charmanagementquery');
     }
 
     allowPrev() {
@@ -193,7 +205,7 @@ class CharManagementController extends ComponentController {
     }
 
     canDeleteRecord() {
-        return !this.domain.recordEdited && this.domain.userHasEditAccess && !this.objectIsEmpty(this.domain.currentSelectedRecord);
+        return !this.domain.recordEdited && this.domain.userHasEditAccess && !this.objectIsNullOrEmpty(this.domain.currentSelectedRecord);
     }
 
     prevRecord() {
@@ -228,18 +240,18 @@ class CharManagementController extends ComponentController {
         if (index > -1) {
             this.domain.currentRecordIndex = index;
             this.domain.currentSelectedRecord = this.domain.charManagementListGridData[this.domain.currentRecordIndex];
-            this.scope.$broadcast('RECORD_CHANGED');
+            this.domain.dispatchEvent('RECORD_CHANGED');
         }
     }
 
-    saveRecord(record, { savePartNumberRelList, partNumberRelList, partNumberListUpdateCallback } = {}) {
+    saveRecord(record, { savePartNumberRelList, partNumberRelList, partNumberListUpdateCallback } = {"savePartNumberRelList": null, "partNumberRelList": null,"partNumberListUpdateCallback": null},compareDrawings?: Function) {
         let self = this;
         if (this.validateHeader(record)) {
             if (savePartNumberRelList && partNumberRelList && partNumberRelList.length > 0) {
                 this.updatePartRevBeforeSave(record.inspectionType, partNumberRelList);
             }
             this.updateActivePartNumRelListBeforeSave(partNumberRelList, record);
-            record.dateExpires = this.dateToFrmtDate(record.inspectionType, record.dateExpires);
+            record.dateExpires = dateToFrmtDate(record.dateExpires);
             let params = {
                 "charManagement":                     record,
                 "newRecord":                          this.domain.newRecord,
@@ -259,7 +271,9 @@ class CharManagementController extends ComponentController {
                             self.messageDialogBoxService.show(message, self.enums.MESSAGE_DIALOG_BOX.YESNOCANCEL)
                                 .then(response => {
                                     if (response == self.enums.MESSAGE_DIALOG_BOX.YES) {
-                                        self.compareDrawings(data.bubbles);
+                                        if (compareDrawings) {
+                                            compareDrawings(data.bubbles);
+                                        }
                                     } else {
                                         self.showWarningMessage("PLEASE_UPDATE_THE_DRAWING_REV_BEFORE_SAVING");
                                     }
@@ -304,7 +318,7 @@ class CharManagementController extends ComponentController {
     }
 
     setOriginalSelectedRecord(record) {
-        this.domain.originalSelectedRecord = angular.copy(record);
+        this.domain.originalSelectedRecord = lodash.cloneDeep(record);
     }
 
     cancelChanges() {
@@ -315,9 +329,9 @@ class CharManagementController extends ComponentController {
             this.navigateToQuery();
         } else {
             this.resetEditFlags();
-            this.domain.currentSelectedRecord =  angular.copy(this.domain.originalSelectedRecord);
+            this.domain.currentSelectedRecord =  lodash.cloneDeep(this.domain.originalSelectedRecord);
             this.domain.charManagementListGridData[this.domain.currentRecordIndex] = this.domain.currentSelectedRecord;
-            this.scope.$broadcast('RECORD_CHANGED');
+            this.domain.dispatchEvent('RECORD_CHANGED');
         }
     }
 
@@ -357,7 +371,8 @@ class CharManagementController extends ComponentController {
                     }
                     self.saveRecord(self.domain.currentSelectedRecord, {
                         "savePartNumberRelList": true,
-                        "partNumberRelList":     partNumberRelList
+                        "partNumberRelList":     partNumberRelList,
+                        "partNumberListUpdateCallback": null
                     });
                 });
             }
@@ -367,20 +382,20 @@ class CharManagementController extends ComponentController {
     updateListGrid(charManagementRecord, partNumberRelList) {
         if (this.domain.isReactivating) {
             lodash.forEach(partNumberRelList, rec => {
-                lodash.remove(lodash.get(this, "domain.originalGridData", []),
-                    a => (a.gCharManagementPk == rec.gCharManagementPk
+                lodash.remove(lodash.get(this, "domain.originalGridData", []) as GCharMangMentQueryDTO[],
+                    (a) => (a.gCharManagementPk == rec.gCharManagementPk
                 && a.partNumber === rec.partNumber
                 && a.partRevision === rec.partRevision));
-                lodash.remove(lodash.get(this, "domain.charManagementListGridData", []),
+                lodash.remove(lodash.get(this, "domain.charManagementListGridData", []) as GCharMangMentQueryDTO[],
                     a => (a.gCharManagementPk == rec.gCharManagementPk
                 && a.partNumber === rec.partNumber
                 && a.partRevision === rec.partRevision));
             });
         } else {
             lodash.remove(lodash.get(this, "domain.originalGridData", []),
-                a => a.gCharManagementPk == charManagementRecord.gCharManagementPk);
+                a => a.gCharManagementPk == charManagementRecord.gCharManagementPk) as GCharMangMentQueryDTO[];
             lodash.remove(lodash.get(this, "domain.charManagementListGridData", []),
-                a => a.gCharManagementPk == charManagementRecord.gCharManagementPk);
+                a => a.gCharManagementPk == charManagementRecord.gCharManagementPk) as GCharMangMentQueryDTO[];
             lodash.forEach(partNumberRelList, rec => {
                 let clonedRecord = lodash.cloneDeep(charManagementRecord);
                 clonedRecord.partNumber = rec.partNumber;
@@ -403,7 +418,7 @@ class CharManagementController extends ComponentController {
         if (lodash.size(this.domain.charManagementListGridData) == 0) {
             this.domain.currentSelectedRecord = null;
             this.domain.currentRecordIndex = -1;
-            if (this.$state.current.name.includes("charmanagementformview")) {
+            if (this.tipSharedService.stateInfoService.getCurrentState().includes("charmanagementformview")) {
                 this.navigateToQuery();
             }
         } else {
@@ -415,7 +430,7 @@ class CharManagementController extends ComponentController {
             }
             this.selectGridRow(this.domain.currentRecordIndex);
         }
-        let dataGrid = getGridInstance(this.gridListContainer);
+        let dataGrid = this.domain.dataGrid.getGridInstance();
         if (dataGrid) {
             dataGrid.refresh();
         }
@@ -426,7 +441,7 @@ class CharManagementController extends ComponentController {
         let fields = [ "drawingNo", "drawingRev" ];
         let displayKey = [ "DRAWING_NO", "DRAWING_REV" ];
         for (let i = 0; i < fields.length; i++) {
-            if (this.isNullOrEmptyString(record[fields[i]])) {
+            if (isNullOrEmptyString(record[fields[i]])) {
                 let message = this.getVariMessage("CAN_NOT_BE_BLANK_WARNING");
                 message = message.replace("%1%", this.getVariMessage(displayKey[i]));
                 this.showWarningMessage(message);
@@ -437,10 +452,10 @@ class CharManagementController extends ComponentController {
     }
 
     getIpRiSetup() {
-        if (this.objectIsEmpty(this.domain.ipSetup)) {
+        if (this.objectIsNullOrEmpty(this.domain.ipSetup)) {
             this.getIpSetup();
         }
-        if (this.objectIsEmpty(this.domain.riSetup)) {
+        if (this.objectIsNullOrEmpty(this.domain.riSetup)) {
             this.getRiSetup();
         }
     }
@@ -482,7 +497,7 @@ class CharManagementController extends ComponentController {
 
     convertBubbleAdditionalPropertiesToObj() {
         lodash.forEach(this.domain.bubbleList, (bubble) => {
-            bubble.bubbleAdditionalProperties = this.isNullOrEmptyString(bubble.bubbleAdditionalProperties) ? this.getDefaultBubbleAdditionalProperties() : JSON.parse(bubble.bubbleAdditionalProperties);
+            bubble.bubbleAdditionalProperties = isNullOrEmptyString(bubble.bubbleAdditionalProperties) ? this.getDefaultBubbleAdditionalProperties() : JSON.parse(bubble.bubbleAdditionalProperties);
             if (!bubble.bubbleAdditionalProperties.selectedPartNumberPkList) {
                 bubble.bubbleAdditionalProperties.selectedPartNumberPkList = [];
             }
@@ -505,7 +520,7 @@ class CharManagementController extends ComponentController {
     }
 
     canExport() {
-        return this.domain.userHasEditAccess && this.domain.currentSelectedRecord && !this.$state.current.name.includes("charmanagementquery");
+        return this.domain.userHasEditAccess && this.domain.currentSelectedRecord && !this.tipSharedService.stateInfoService.getCurrentState().includes("charmanagementquery");
     }
 
     updatePartRevBeforeSave(inspectionType, partNumberRelList) {
@@ -646,6 +661,7 @@ class CharManagementController extends ComponentController {
                 formViewScope.bubbleUpdated(bubble.bubbleNo);
             });
     }
+
     getBubbleIndex(id, list) {
         return list.findIndex(b => b.bubbleNo == id && b.rStatus == 'A');
     }
@@ -701,6 +717,97 @@ class CharManagementController extends ComponentController {
             "rStatus":                 rStatus
         };
     }
+
+    openPartNumberFindForm() {
+        this.domain.partNumberFindForm.loadComponent()
+        .then(component => {
+            component.showFindForm();
+        });
+    }
+
+    partNumberFindFormGridClickOK(rowData: PartNumberFindFormEvent) {
+        if (rowData && rowData[0].partNumber) {
+            this.domain.queryData.partNumber = rowData[0].partNumber;
+            this.domain.queryData.partRevision = rowData[0].partRevision;
+        }
+    }
+
+    openSupplierFindForm() {
+        this.domain.supplierFindForm.loadComponent()
+        .then(component => {
+            component.showFindForm();
+        });
+    }
+
+    supplierFindFormGridClickOK(supplierRowData: SupplierFindFormEvent) {
+        this.supplierUpdated();
+        this.domain.queryData.supplier = supplierRowData[0].supplierNumber;
+    }
+
+    supplierUpdated() {
+        this.domain.queryData.siteCodeList = [];
+        if (this.userData.restrictSupplier) {
+            this.domain.queryData.siteCodeList = this.domain.queryData.supplier ? [this.domain.queryData.supplier] : [];
+            this.domain.queryData.siteCodeList.sort();
+        }
+    }
+
+    openCustomerFindForm() {
+        this.domain.customerFindForm.loadComponent()
+        .then(component => {
+            component.showFindForm();
+        });
+    }
+
+    customerFindFormGridClickOK(selectedRow: CustomerFindFormEvent) {
+        this.domain.queryData.customerNumber = selectedRow[0].customer;
+    }
+
+    openManufacturerFindForm() {
+        this.domain.manufacturerFindForm.loadComponent()
+        .then(component => {
+            component.showFindForm();
+        });
+    }
+
+    manufacturerFindFormGridClickOK(selectedRow: ManufacturerFindFormEvent) {
+        this.domain.queryData.manufacturer = selectedRow[0].manufacturer;
+    }
+
+    insertPoNumber() {
+        this.domain.poNumberFindForm.loadComponent()
+        .then(component => {
+            component.showFindForm();
+        });
+    }
+
+    poNumberFindFormGridClickOK(selectedRow) {
+        this.domain.queryData.poNumber = selectedRow[0].poNumber;
+    }
+
+    openOperationFindForm() {
+        this.findFormParams = {};
+        this.domain.operationFindForm.loadComponent()
+        .then(component => {
+            component.showFindForm();
+        });
+    }
+
+    selectOperationFind(selectedRow: OperationFindFormEvent) {
+        if (selectedRow && selectedRow[0]) {
+            this.domain.queryData.operationCode = selectedRow[0].operationCode;
+        }
+    }
+
+    openProcessCodeFindForm() {
+        this.domain.processFindForm.loadComponent()
+        .then(component => {
+            component.showFindForm();
+        });
+    }
+
+    processFindFormGridClickOK(selectedRow: ProcessFindFormEvent) {
+        this.domain.queryData.processCode = selectedRow[0].processCode;
+    }
 }
 
-export default CharManagementController;

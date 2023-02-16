@@ -1138,6 +1138,9 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   RI_SPECIFIC_CRITERIA_HISTORY_LIST_GENERIC_NAME = "riSpecificCriteriaHistoryListGridGenericName",
   RI_SPECIFIC_CRITERIA_CUSTOM_DATA_GRID_CONTAINER = "riSpecificCritCustomDataGridContainer",
   RI_SPECIFIC_CRITERIA_CUSTOM_DATA_GRID_GENERIC_NAME = "riSpecificCritCustomDataGridGenericName",
+    //IP/RI Charecteristic Management
+    CHAR_MANAGEMENT_LIST_CONTAINER = "charManagementGridContainer",
+    CHAR_MANAGEMENT_LIST_GENERIC_NAME = "charManagementGridGenericName",
 
   // CH -> Approvals
     CH_APPROVALS_GRID_CONTAINER = 'chApprovalsGridContainer',

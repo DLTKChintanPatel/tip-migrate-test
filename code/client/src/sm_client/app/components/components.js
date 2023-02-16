@@ -163,7 +163,7 @@ import consumableTransaction from './gageAndTool/process/transactions/consumable
 //import reorderPoint from './codeMaintenance/reorderPoint/reorderPoint';
 
 // import './dataSegmentExport/dataSegmentExport';
-import './charManagement/charManagement';
+
 import dmViewer from './unAuthorized/dmViewer/dmViewer';
 import ipLotCertificationLetter from './ipInspect/ipReport/ipLotCertificationLetter/ipLotCertificationLetter';
 import stepOrderFindFormModule from './common/stepOrderFindForm/stepOrderFindForm';
@@ -319,7 +319,6 @@ export default angular.module('app.components', [
     //rskReports.name,
     // ipSkipLot.name,
     // "app.datasegmentexport",
-    'app.charmanagement',
     failureModeEffects.name,
     fmeType.name,
     //fmeReports.name,

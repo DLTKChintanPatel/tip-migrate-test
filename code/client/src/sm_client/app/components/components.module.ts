@@ -117,6 +117,7 @@ import { ChTypeModule } from "./complaintHandling/chAdministration/chModuleSetup
 import { AuditProcessModule } from "./auditProcess/auditProcess.module";
 import { CommonCalibrationModule } from "./codeMaintenance/commonCalibrationAngular/commonCalibration.module";
 import { IpInspectModule } from "./ipInspect/ipInspect.module";
+import { CharManagementModule } from "./charManagement/charManagement.module";
 
 @NgModule({
   imports: [
@@ -239,6 +240,7 @@ import { IpInspectModule } from "./ipInspect/ipInspect.module";
     AuditProcessModule,
     CommonCalibrationModule,
     IpInspectModule,
+CharManagementModule,
   ],
   entryComponents: []
 })
