@@ -13,7 +13,6 @@ import {
     frmtDateToDateWithoutTime
 } from "../../utils/dateUtils";
 import {cancelAttachmentBars, saveAttachmentBars} from "../attachmentBar/attachmentBar";
-import {openNcWorkflowHoldStatusPrompt} from "../common/ncWorkFlowHoldStatusPrompt/ncWorkflowHoldStatusPrompt.controller";
 import {TipAttachmentBarComponent, TipAttachmentSettings} from "../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import {IpTypeParamsDomain} from "../ipInspectAdministration/ipTypeParams/ipTypeParams.domain";
 import {
@@ -22,40 +21,19 @@ import {
     isNullOrEmptyZeroAsNotNull,
     isNullOrUndefined, isObjectNullOrEmpty
 } from "../../utils/objectUtils";
-import {resolve} from "@angular/compiler-cli";
 import {hideModal, showModal} from "../../utils/htmlComponentUtils";
-import {Component, ElementRef, ViewChild} from "@angular/core";
 import {getGridInstance, GridComponent} from "../tipBasicComponents/grid/grid.component";
 import {TipGridConfig} from "../tipBasicComponents/grid/grid.types";
 import {firstValueFrom} from "../../utils/observableUtils";
 import {IpFirstReceipt} from "../../common/dataservice/domain/ipFirstReceipt.model";
 import {IpSkipLot} from "../../common/dataservice/domain/ipSkipLot.model";
-import { MemoRequestDTO } from "../../common/dataservice/dto/memoRequestDTO.model";
 import {uiLayoutUtils} from "../../utils/uiLayoutUtils";
 import {CustomElementGetRequestDTO} from "../../common/dataservice/dto/customElementGetRequestDTO.model";
-import {LazyLoadedChildHelper} from "../../sharedTools/LazyLoadedChildHelper";
-import {ProcessFindFormComponent} from "../common/findFormAngular/processFindForm/processFindForm.component";
-import {PartNumberFindFormComponent} from "../common/findFormAngular/partNumberFindForm/partNumberFindForm.component";
-import {FactoryFindFormComponent} from "../common/findFormAngular/factoryFindForm/factoryFindForm.component";
-import {LocationFindFormComponent} from "../common/findFormAngular/locationFindForm/locationFindForm.component";
-import {WarehouseFindFormComponent} from "../common/findFormAngular/warehouseFindForm/warehouseFindForm.component";
-import {PartGroupFindFormComponent} from "../common/findFormAngular/partGroupFindForm/partGroupFindForm.component";
-import {CommodityFindFormComponent} from "../common/findFormAngular/commodityFindForm/commodityFindForm.component";
-import {ProjectFindFormComponent} from "../common/findFormAngular/projectFindForm/projectFindForm.component";
-import {WorkOrderFindFormComponent} from "../common/findFormAngular/workOrderFindForm/workOrderFindForm.component";
-import {OperationFindFormComponent} from "../common/findFormAngular/operationFindForm/operationFindForm.component";
-import {WorkCenterFindFormComponent} from "../common/findFormAngular/workCenterFindForm/workCenterFindForm.component";
-import {ProgramFindFormComponent} from "../common/findFormAngular/programFindForm/programFindForm.component";
-import {ContractFindFormComponent} from "../common/findFormAngular/contractFindForm/contractFindForm.component";
-import {NcWorkFlowHoldStatusPromptComponent} from "../tipCommonComponents/nc-work-flow-hold-status-prompt/nc-work-flow-hold-status-prompt.component";
-import {StepOrderFindFormComponent} from "../common/findFormAngular/stepOrderFindForm/stepOrderFindForm.component";
-import {ItemMasterControlFindFormComponent} from "../common/findFormAngular/itemMasterControlForm/itemMasterControlForm.component";
-import {TipSfeClockComponent} from "../common/tipSfeClockAngular/tipSfeClock.component";
-import { BasicDropdownElement } from 'src/sm_client/app/types/tipBasicTypes';
 import { IpCustomDataGetRequestDTO } from "../../common/dataservice/dto/ipCustomDataGetRequestDTO.model";
 import { IpCustomData } from "../../common/dataservice/domain/ipCustomData.model";
 import { AttachmentCopyRequestDTO } from "../../common/dataservice/dto/attachmentCopyRequestDTO.model";
 import { NcWorkflowHoldStatusRequestDTO } from "../../common/dataservice/dto/ncWorkflowHoldStatusRequestDTO.model";
+import { SaveInspectionRowRequestDTO } from "../../common/dataservice/dto/saveInspectionRowRequestDTO.model";
 
 export class IpInspectCommonController extends BaseComponentController {
 
@@ -147,13 +125,12 @@ export class IpInspectCommonController extends BaseComponentController {
 
     unlockIP ( cleanup ) {
         if ( this.domain.inspectDetails && this.domain.inspectDetails.ipRec && this.domain.inspectDetails.ipRec.ipsn ) {
-            let params = {
+            let params: SaveInspectionRowRequestDTO = {
                 "businessUnit": this.domain.inspectDetails.ipRec.businessUnit,
                 "loginId":      this.userData.loginId,
-                "lockSN":       this.domain.inspectDetails.ipRec.ipsn,
-                "moduleCode":   "IP"
+                "ipsn":       this.domain.inspectDetails.ipRec.ipsn
             };
-            this.dataService.unlockIP( params, cleanup );
+            this.tipSharedService.angularDataService.unlockIP( params, cleanup ).subscribe();
             this.updateLockStatus(0, false);
         }
     }
@@ -691,8 +668,7 @@ export class IpInspectCommonController extends BaseComponentController {
                 let data1 = data;
                 let message = data1.message;
                 if (message) {
-                    //this.tipSharedService.messageDialogBoxService.show(this.vari[0][message] ? this.vari[0][message] : message, this.enums.MESSAGE_DIALOG_BOX.OK);
-
+                    this.tipSharedService.messageDialogBoxService.show(this.vari[0][message] ? this.vari[0][message] : message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     //
                     this.isCustomElementUpdated = false;
@@ -778,12 +754,12 @@ export class IpInspectCommonController extends BaseComponentController {
         if ( this.createFail ) {
             cancelAttachmentBars(this.allCreateAttachmentBarSettings).then(() => {
                // angular.element( "#ipCreateModal" ).modal( "hide" );
+               hideModal(this.domain.ipCreateModal.nativeElement); // todo: Ask Arman
             });
         }
     }
     doFocus () {
         if ( this.domain.focusId ) { //set focus for validation.
-            //this.scope.$broadcast('IP_FOCUS',this.domain.focusId);
             $( '#' + this.domain.focusId ).focus();
             this.domain.focusId = "";
         }
@@ -809,8 +785,8 @@ export class IpInspectCommonController extends BaseComponentController {
             return false;
         } else {
             $log.info( "showNextWarn-save: ", this.domain.ipDto );
-            // to do(arman)
-            //this.saveFunc();
+            // todo: (arman)
+            this.saveFunc();
             return true;
         }
     }
@@ -911,9 +887,7 @@ export class IpInspectCommonController extends BaseComponentController {
                     this.domain.ipDto = this.domain.inspectDetails;
                     this.domain.ipDtoOrig = this.domain.origDetails;
                     this.domain.setFlagChange( false );
-                    // setTimeout(() => {
-                    //     this.scope.$apply();
-                    // });
+
                 }
                 return Promise.resolve([]);
             } );
@@ -1668,9 +1642,6 @@ export class IpInspectCommonController extends BaseComponentController {
                                     }
                                 });
                             }
-                            //TODO
-                            //this.ipDataWasSaved();
-                            //this.navigateToListTab();
                         }
                     } );
                 } else {
@@ -1808,15 +1779,6 @@ export class IpInspectCommonController extends BaseComponentController {
         }
         this.ynSelect = "";
     }
-
-    // warningClickOk () {
-    //     this.doFocus();
-    //     if ( this.createFail ) {
-    //         cancelAttachmentBars(this.allCreateAttachmentBarSettings).then(() => {
-    //             hideModal(this.ipCreateModal.nativeElement);
-    //         });
-    //     }
-    // }
 
     getIpInspectYesNoMessage () {
         return this.domain.ipInspectYesNoMessage;
@@ -2613,9 +2575,6 @@ export class IpInspectCommonController extends BaseComponentController {
         $log.info( "faiCheckAdjust" );
         let ipType = this.getIPType( this.newRec.typeCode );
         if ( ipType && ipType.firstReceipt && ipType.firstReceipt == 'T' && (this.domain.operation ? this.domain.operation.useForFaiProcessing === 'T' : true )) {
-            //if ( ipType && ipType.activateFaiButton && ipType.activateFaiButton == 'T' && this.domain.operation && this.domain.operation.useForFaiProcessing === 'T' ) {
-            // get ipType
-            //let ipType = this.getIPType( this.newRec.typeCode );
             if ( !ipType ) {
                 return;
             }
@@ -2731,7 +2690,6 @@ export class IpInspectCommonController extends BaseComponentController {
         }
         if ( elementToView.maxLimitTc ) {
             elementToView.minLimitTc = elementToView.minLimitTc ? elementToView.minLimitTc : 0;
-            //this.customElementData[elementToView.bindValue4] = elementToView.maxLimitTc;
         }
         if (elementToView.elementType === 'attachmentbarWithTextarea') {
             elementToView.attachmentSettings = this.getAttachmentSettings();
@@ -3014,7 +2972,6 @@ export class IpInspectCommonController extends BaseComponentController {
 
                 if ( !this.domain.ipInspectListGridData || this.domain.ipInspectListGridData.length < 1 ) {
                     this.setTpTrans ( "ipCreate" );
-                    // this.serialNum();
                 }
             } else {
                 this.domain.ipDto.serialList = [];
@@ -3341,7 +3298,7 @@ export class IpInspectCommonController extends BaseComponentController {
                         let warningMessage = this.getVariMessage(data.message);
                         this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else if (data.processCode) {
-                        // params.processCode = data.processCode.processCode;
+                        // params.processCode = data.processCode.processCode; //TODO: check use
                         this.domain.processCodeByOperationStep = params;
                         this.domain.processCodeByOperationStep.processCode = data.processCode.processCode;
                         this.addProcessCodesToInspectionProcessCode([ data.processCode ]);
@@ -3429,7 +3386,6 @@ export class IpInspectCommonController extends BaseComponentController {
                 });
             }
         }
-        //$('#operationCode').focus();
     }
 
     async partSubLoad() {
@@ -3595,9 +3551,9 @@ export class IpInspectCommonController extends BaseComponentController {
             } );
     }
 
- clearRecordChanged() {
+    clearRecordChanged() {
         this.isInitiating = false;
-}
+    }
 
     navigateToCreate ( ncData ) {
         let params = {

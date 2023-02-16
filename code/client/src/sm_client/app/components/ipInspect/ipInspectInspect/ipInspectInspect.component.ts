@@ -397,7 +397,6 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
                     //Need to show warning when user wants to navigate to different screen without saving
                     if ( this.domain.getFlagChange() ) {
                         this.goingToStateWithoutSaving = transitionInfo.goingToState;
-                        transitionInfo.preventDefault();
                         doLogout = false;
                         let rows = [];
                         for (var i = 0; i < this.domain.ipInspectInspectionGridData.length; i++) {
@@ -434,7 +433,7 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
                     this.domain.lockedByOther = false;
                     this.notificationService.unsubscribe("IP" + this.inspectionData.ipRec.ipsn + this.userData.businessUnit, this);
                 }
-                doLogout = false;
+                doLogout = false; //TODO: check
                 break;
             }
             case "tip:download":
@@ -542,10 +541,6 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
                     e.cancel = true;
                     return;
                 }
-                // if (e.dataField == 'operationStatus' && e.parentType == 'dataRow' && !(e.row.data.attribute || (e.row.data.measure !== null && e.row.data.measure !== undefined))) {
-                //     e.cancel = true;
-                //     return;
-                // }
                 if (e.dataField == 'passQty' && e.parentType == 'dataRow' && !(e.row.data.sampleSize > 1
                     && (e.row.data.measurementType == 'A' || (e.row.data.measurementType == 'V' && e.row.data.measurementRequired))
                     && this.countResultRows(e.row.data.pk) == 1)) {
@@ -879,7 +874,7 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
         dataGrid.selectRows([this.domain.selectedCriteria], false );
     }
 
-    countResultRows(pk) {
+    countResultRows(pk: number) {
         let count = 0;
         let self = this;
         for (let i = 0; i < this.domain.ipInspectInspectionGridData.length; i++) {
@@ -1761,7 +1756,7 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
         this.domain.ipInspectInspectionGridData[this.domain.selectedRowIndex].isTextRevised = true;
         this.processResultsRemarks( this.domain.ipInspectInspectionGridData[this.domain.selectedRowIndex] );
     }
- //  TODO:  doesnot use anywhere.
+ //  TODO:  doesnot use anywhere. check from SFE
     addRemainingMeasurement () {
         //get critlist to tell amount of current rows;
        // this.domain.ipInspectInspectionGridData.filter( c =>{
@@ -2096,7 +2091,6 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
                             this.domain.setFlagChange(false);
                             this.unlockIP( false );
                             this.resetSaveChecks();
-                            //super.ipDataWasSaved();
                             this.isInAutoAcceptMode = false;
                         }
                     }
@@ -2904,10 +2898,10 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
         gridConfig.columns = this.getCustomDataCalcGridColumns(this.vari ? this.vari[0] : {});
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
-        gridConfig['bindingOptions'] = {
-            "dataSource":            'vm.results',
-            'editing.allowUpdating': 'vm.gridcanedit'
-        };
+        // gridConfig['bindingOptions'] = {
+        //     "dataSource":            'vm.results',
+        //     'editing.allowUpdating': 'vm.gridcanedit'
+        // };
         gridConfig['selection'] = { "mode": 'single' };
         gridConfig['editing'] =  { "mode": 'cell' };
         gridConfig.onContentReady = ( e ) => {
@@ -2932,11 +2926,6 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
             this.editCustomDataRow = true;
             this.evaluateFormula();
         };
-
-        // gridConfig.stateStoring = initGridStateStoring(self, this.gridListContainer, this.gridListGenericName);
-        // gridConfig.onToolbarPreparing = (e) => {
-        //     getToolBarConfig(e, self, this.gridListContainer, this.gridListGenericName, this.gridConfigList, this.vari[0]);
-        // };
 
         return gridConfig;
     }
@@ -3353,7 +3342,7 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
             }
         }
 
-        this.dataService.getInspectMachineFuncResponse(url, params).then(data=>{
+        this.tipSharedService.angularDataService.getInspectMachineFuncResponse(url, params).then(data=>{
             if (data.message) {
                 this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {

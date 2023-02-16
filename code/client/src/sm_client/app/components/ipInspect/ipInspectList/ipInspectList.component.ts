@@ -159,9 +159,9 @@ export class IpInspectListComponent extends IpInspectCommonController implements
             this.changeSelectedRow();
         });
 
-        this.subscribeToEventQueueService(this.domain, 'SEND_QB_PREP', () => {
-            this.domain.dispatchEvent('PREP_QUERYBUILDER', this.queryArg);
-        });
+        // this.subscribeToEventQueueService(this.domain, 'SEND_QB_PREP', () => {
+        //     this.domain.dispatchEvent('PREP_QUERYBUILDER', this.queryArg);
+        // });
     }
 
     ngAfterViewInit(): void {

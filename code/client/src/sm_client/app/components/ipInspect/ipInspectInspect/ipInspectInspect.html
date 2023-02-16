@@ -31,6 +31,7 @@
                         {templateName: 'reviewedByViewTemplate', template: reviewedByViewTemplate},
                         {templateName: 'revisedByViewTemplate', template: revisedByViewTemplate},
                         {templateName: 'variableActualViewTemplate', template: variableActualViewTemplate},
+                        {templateName: 'gdtPrimaryTemplate', template: gdtPrimaryTemplate},
                     ]"
                     >
                 </tip-grid-angular>
@@ -49,7 +50,6 @@
                     <button class="btn btn-md btn-sm btn-default" (click)="zoomOut()" [disabled]="zoom <= 1 || inspectionImage == transparentImage"><i class="fa fa-search-minus noMargin"></i></button>
                     <button class="btn btn-md btn-sm btn-default" (click)="zoomIn()" [disabled]="inspectionImage == transparentImage"><i class="fa fa-search-plus noMargin"></i></button>
                     <!--image-->
-                    <!-- TODO -->
                      <div #ipImageDiv id="ipImageDiv" [ngStyle]="{'height':'390px','overflow': 'hidden', 'width':'100%'}">
                         <div #ipInspectionImageDiv id='ipInspectionImageDiv'  style='display:inline-block;width:100%; height:inherit' >
                             <img [src]="image" id="ipInspectionImage" style="height:inherit;display: block; margin-left: auto;margin-right: auto; height: 300px;" />
@@ -91,7 +91,6 @@
                     <div class="col-sm-12" id="resultInstructionsContainer">
                          <div #instructionsMemoContainer
                          (focus)="helpModalListener(vari[0].INSTRUCTIONS, 'Instructions', '269d8c44ef89422445b21fb9a4851806bcdbb760e1b94290af186cb8ce565200:0')" >
-                            <!-- TODO     -->
                              <dx-html-editor #InstructionsCommentsTextEditor
                                              [(value)]="domain.selectedCriteria.instructions"
                                              [disabled]="false">
@@ -138,7 +137,6 @@
 
                                             [disabled]="false">
                             </dx-html-editor>
-                            <!--                                            [readOnly]="getResultTextEditingState()"-->
                         </div>
                     </div>
                 </div>
@@ -489,6 +487,12 @@
             class="glyphicon glyphicon-info-sign show-pointer"
             (click)="drilldownCompletedBy(options.rowIndex)">
         </i>
+    </div>
+</ng-template>
+
+<ng-template #gdtPrimaryTemplate let-options="options">
+    <div class="cell-findform-editbox" style="font-family: verisurfgdt">
+        {{options.value}}
     </div>
 </ng-template>
 

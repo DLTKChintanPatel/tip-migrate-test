@@ -338,7 +338,7 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
         super.onDestroy();
     }
 
-    // Need Check back before migration delivery
+    // TODO: Need Check back before migration delivery
     checkAndInitiateCreation() {
         // let url = new URL(window.location.href);
         // if (url && url.searchParams && url.searchParams.get("state"))  {
@@ -751,15 +751,6 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
                 let priorOpCompleted = this.priorStepOrdersIncomplete( this.domain.externalDomain.currentOperationInfo.woOperationStepRecord, this.domain.externalDomain.originalOperationGridData );
                 if ( priorOpCompleted ) {
                     this.setIpInspectMessage( this.vari[0].WARN_COMPLETE_PRIOR_OPERATION_SIMPLE );
-                    // this.getOpCodeFailiedDataGridConfig("incompOpGridContainerIpInspect");
-                    // $("#incompOpGridContainerIpInspect").dxDataGrid({
-                    //     "dataSource": {
-                    //         "store": {
-                    //             "data": this.failedOpCodeList
-                    //         }
-                    //     }
-                    // });
-                    // angular.element( '#ipInspectWarnWithGrid' ).modal( 'show' );
                     showModal(this.ipInspectWarnWithGrid.nativeElement);
                     return;
                 }
@@ -847,11 +838,7 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
             this.newRec.partNumber = woInfo.partNumber;
             this.newRec.warehouse = woInfo.warehouse;
             this.newRec.project = woInfo.project;
-            // if (woInfo.businessUnit) {
-            //     this.newRec.businessUnit = woInfo.businessUnit;
-            // } else {
             this.newRec.businessUnit = this.userData.businessUnit;
-            // }
             this.newRec.lotQty = 0;
             this.newRec.reinspect = 'F';
             this.newRec.qtyAccepted = 0;
@@ -1449,6 +1436,7 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
                 //     }
                 // });
                 // angular.element( '#ipInspectWarnWithGrid' ).modal( 'show' );
+                showModal(this.ipInspectWarnWithGrid.nativeElement);
                 return;
             }
         }
@@ -1494,8 +1482,6 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
             } else {
                 if (data.ipTypeRecord) {
                     this.ipTypeParamsDomain.saveIpTypeCallback( data.ipTypeRecord, params.isCreating );
-                    // this.domain.setNcType( data.data.ncType );
-                    // this.ncType = this.ncData.ncTypeObject ? this.ncData.ncTypeObject : this.domain.getNcType();
                 }
                 return true;
             }
@@ -1614,8 +1600,6 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
     }
 
     generateSerialNums() {
-        // this.traceBySerialGridData = [];
-        // let serialsList = lodash.cloneDeep(this.traceBySerialGridData);
         let params = {
             "serialPattern":  this.serialPattern,
             "startingSerial": this.startSerialNum,
@@ -1661,7 +1645,6 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
                         this.traceBySerialGridData.push(serialNumObj);
                         this.disOkRemoveSerialBtn = false;
                     }
-                    // this.traceBySerialGridData = lodash.cloneDeep(serialsList);
                     this.numberOfSn = this.traceBySerialGridData.length;
                 } else {
                     this.invalidSerialRange = true;
@@ -2345,7 +2328,6 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
                 }
             });
         } else {
-            //this.domain.newNcFromIP = [ncNumber, inspectionData, nonconformanceListDto, selectedNcType];
             this.createNewNCFromIP ( this.domain.newNcFromIP[0], this.domain.newNcFromIP[1], this.domain.newNcFromIP[2], this.domain.newNcFromIP[3], true );
         }
     }

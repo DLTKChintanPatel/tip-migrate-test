@@ -152,29 +152,29 @@
                 </div>
             </div> -->
             <div class="tipitem margin-betn-divs" style="border:0px; clear: both;">
-                <div class="{'form-group  col-xs-12 col-sm-6 col-md-4}" *ngFor="let element of nonTraceableView2">
+                <div class="{'form-group col-xs-12 col-sm-4 col-md-4}" *ngFor="let element of nonTraceableView2">
                     <tip-qa-ui [element]="element" [lang]="vari[0]"></tip-qa-ui>
                 </div>
             </div>
         </div>
         <div class="row margin-btn-rows">
             <div class='col-md-4'>
-                <div class="col-md-6 col-xs-12" style="padding-top:10px" style="width: 125px;">
+                <div class="col-md-6 col-sm-6 col-xs-12" style="padding-top:10px">
                     <button (click)="addStandardRemarks()" [disabled]="!canEditIP() || domain?.inspectDetails?.ipRec?.inspStatus == 'C'" type="button" class="btn btn-primary" attr.title="{{vari[0].STANDARD_REMARKS}}"><div class="fixed-length" >{{vari[0].STANDARD_REMARKS}}</div></button>
                 </div>
-                <div class="col-md-6 col-xs-12" style="padding-top:10px" style="width: 135px">
+                <div class="col-md-6 col-sm-6 col-xs-12" style="padding-top:10px">
                     <button type="button" class="btn btn-primary " (click)="completionsClick()" attr.title="{{vari[0].INSP_COMPLETE}}" [disabled]="!canEditIP() || (domain.woInfo.partIsOnHold =='T' && domain.step.opControlInspection=='T' && domain.preventIPInspectionCompletion) || domain?.inspectDetails?.ipRec?.inspStatus == 'C' || domain.inspectDetails?.ipPwadmin?.allowCompleteInspection == 'F' || disableIpCompletionButtons"><div class="fixed-length">{{vari[0].INSP_COMPLETE}}</div></button>
                 </div>
-                <div class="col-md-6 col-xs-12" style="padding-top:10px" style="width: 125px;">
+                <div class="col-md-6 col-sm-6 col-xs-12" style="padding-top:10px">
                     <button type="button" class="btn btn-primary " attr.title="{{vari[0].PRINT_LABEL}}" (click)="printLabel()" *ngIf="!(userData.consolidatedSecurityGroup.allowAcLabelPrint === 'F')" [disabled]="!canEditIP() || !allowPrintLabel || inspectionViewOnly"><div class="fixed-length">{{vari[0].PRINT_LABEL}}</div></button>
                 </div>
-                <div class="col-md-6 col-xs-12" style="padding-top:10px" style="width: 135px;">
+                <div class="col-md-6 col-sm-6 col-xs-12" style="padding-top:10px">
                     <button type="button" class="btn btn-primary " (click)="openIpNcHistory(self)" attr.title="{{vari[0].IP_NC_HISTORY}}"><div class="fixed-length">{{vari[0].IP_NC_HISTORY}}</div></button>
                 </div>
-                <div class="col-md-6 col-xs-12" style="padding-top:10px" style="width: 135px;">
+                <div class="col-md-6 col-sm-6 col-xs-12" style="padding-top:10px">
                     <button type="button" class="btn btn-primary " (click)="showIpAuditTrails()" attr.title="{{vari[0].AUDIT_TRAIL}}" *ngIf="!(userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F')"><div class="fixed-length">{{vari[0].AUDIT_TRAIL}}</div></button>
                 </div>
-                <div class="col-md-6 col-xs-12" style="padding-top:10px" style="width: 135px;">
+                <div class="col-md-6 col-sm-6 col-xs-12" style="padding-top:10px">
                     <button type="button" class="btn btn-primary" attr.title="{{vari[0].TRACEABLE_CONFIGURATION}}" [disabled]="!canEditIP() || !canCreateConfig" (click)="clickOnNonTraceableConfiguration()">{{vari[0].CONFIGURATION}}</button>
                 </div>
                 <div class="col-xs-12">

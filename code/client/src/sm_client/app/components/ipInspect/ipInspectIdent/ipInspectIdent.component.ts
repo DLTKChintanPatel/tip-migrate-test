@@ -1228,7 +1228,6 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
             ]
                 .forEach(element => {
                     if (element) {
-                        // to do(arman)
                         element.localizationService = this.ipTypeParamsDomain.localizationService;
                         element.labelEditEnabled = this.userData.isWebAdmin;
                     }
@@ -1244,7 +1243,6 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
             "displayLabelID": displayLabelID
         };
         if (this.isFromIpUiConfig && this.ipTypeParamsDomain) {
-            // to do(arman)
             element.localizationService = this.ipTypeParamsDomain.localizationService;
             element.labelEditEnabled = this.userData.isWebAdmin;
         }
@@ -1510,10 +1508,10 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
                         let allSavedElements = uiLayoutUtils.createAndLoadLookUpMap([ uiLayoutObj.criticalView, uiLayoutObj.adminDrawerView ]);
                         let allDefaultElements = uiLayoutUtils.createAndLoadLookUpMap([ this.criticalView, this.adminDrawerView ]);
                         if (uiLayoutObj.criticalView && uiLayoutObj.criticalView.length > 0) {
-                            criticalView = uiLayoutUtils.mergeUiLayout(uiLayoutObj.criticalView, this.criticalView, allDefaultElements, allDefaultElements);
+                            criticalView = uiLayoutUtils.mergeUiLayout(uiLayoutObj.criticalView, this.criticalView, allSavedElements, allDefaultElements);
                         }
                         if (uiLayoutObj.adminDrawerView && uiLayoutObj.adminDrawerView.length > 0) {
-                            adminDrawerView = uiLayoutUtils.mergeUiLayout(uiLayoutObj.adminDrawerView, this.adminDrawerView, allDefaultElements, allDefaultElements);
+                            adminDrawerView = uiLayoutUtils.mergeUiLayout(uiLayoutObj.adminDrawerView, this.adminDrawerView, allSavedElements, allDefaultElements);
                         }
                         this.updateCreateElements(identAdminDrawerView, identCriticalView, criticalView, adminDrawerView);
                     }
@@ -1711,8 +1709,6 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
             this.domain.inspectDetails.ipRec.programCode = rowData[0].programCode;
             this.valChanged();
         }
-        // angular.element("#ipCreateModal").modal("hide");
-        // angular.element("#ipCreateModal").modal("show");
     }
 
     openCommodityFind () {
@@ -2277,7 +2273,6 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
         }
         if ( elementToView.maxLimitTc ) {
             elementToView.minLimitTc = elementToView.minLimitTc ? elementToView.minLimitTc : 0;
-            //this.customElementData[elementToView.bindValue4] = elementToView.maxLimitTc;
         }
         if (elementToView.elementType === 'attachmentbarWithTextarea') {
             elementToView.attachmentSettings = this.getAttachmentSetting(isFieldReadOnly);

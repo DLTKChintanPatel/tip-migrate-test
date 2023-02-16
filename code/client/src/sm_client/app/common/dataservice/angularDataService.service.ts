@@ -8516,4 +8516,12 @@ export class AngularDataService {
         return this.doPut<IPInspectionResponseDTO>('ip/create', params);
     }
 
+    unlockIP(params: SaveInspectionRowRequestDTO, cleanup) {
+        if (cleanup) {
+            return this.doSyncPut<RecordLockingResponseDTO>('ip/unlockLogout', params);
+        } else {
+            return this.doPut<RecordLockingResponseDTO>('Inspection/Unlock', params);
+        }
+    }
+
 }

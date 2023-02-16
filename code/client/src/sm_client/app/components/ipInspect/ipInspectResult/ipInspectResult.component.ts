@@ -3859,9 +3859,9 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
 
     memoTextFindFormGridClickOK ( data: MemoTextFindFormResponse) {
         if (data.textAction == 'P' && this.currentInspectorRemarks ) {
-            this.currentInspectorRemarks = data + "\n" + this.currentInspectorRemarks;
+            this.currentInspectorRemarks = data.memoText + "\n" + this.currentInspectorRemarks;
         } else if (data.textAction == 'A' && this.currentInspectorRemarks ) {
-            this.currentInspectorRemarks = this.currentInspectorRemarks + "\n" + data;
+            this.currentInspectorRemarks = this.currentInspectorRemarks + "\n" + data.memoText;
         } else {
             this.currentInspectorRemarks = data.memoText;
         }
@@ -3989,8 +3989,8 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
         };
         editorConfig.readOnly = !this.canEditIP() || (this.domain.inspectDetails.ipRec.inspStatus == "C" && this.domain.inspectDetails.ipPwadmin.editClosedInsp !== "T");
         editorConfig.bindingOptions = {
-            "readOnly": '!canEditIP() || (domain.inspectDetails.ipRec.inspStatus == "C" && domain.inspectDetails.ipPwadmin.editClosedInsp == "F") || domain.lockedByOther',
-            "disabled": 'false'
+            "readOnly": !this.canEditIP() || (this.domain.inspectDetails.ipRec.inspStatus == "C" && this.domain.inspectDetails.ipPwadmin.editClosedInsp == "F") || this.domain.lockedByOther,
+            "disabled": false
         }
         setHtmlConfigToComponent(this.inspectorRemarksEditor, editorConfig);
     }

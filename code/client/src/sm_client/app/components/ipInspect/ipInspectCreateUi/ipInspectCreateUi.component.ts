@@ -16,6 +16,8 @@ import {TipQaUiElement} from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types
 import {TipZoomMemoFormComponent} from "../../common/tipZoomMemoForm/tipZoomMemoForm.component";
 import {LazyLoadedChildHelper} from "../../../sharedTools/LazyLoadedChildHelper";
 import {TipAdminUiDrawerComponent} from "../../tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.component";
+import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
+import { CustomElementGetRequestDTO } from 'src/sm_client/app/common/dataservice/dto/customElementGetRequestDTO.model';
 @Component({
     selector: 'ip-inspect-create-ui',
     templateUrl: './ipInspectCreateUi.html'
@@ -810,10 +812,10 @@ export class IpInspectCreateUi extends IpInspectCommonController implements OnIn
 
     /**Load custom element in screen */
     loadCustomElements ( ) {
-        let params = {
+        let params: CustomElementGetRequestDTO = {
             "moduleFk":     this.myType.ipTypeKey,
             "moduleRev":    this.myType.typeRev,
-            "moduleSn":     this.domain.inspectDetails.ipRec ? this.domain.inspectDetails.ipRec.ipsn : "",
+            "moduleSn":     this.domain.inspectDetails.ipRec ? this.domain.inspectDetails.ipRec.ipsn : null,
             "businessUnit": this.myType ? this.myType.businessUnit : "",
             "moduleName":   "IP",
             "screenName":   'ipInspectIdent'
@@ -821,19 +823,19 @@ export class IpInspectCreateUi extends IpInspectCommonController implements OnIn
         // this.customDataCaptureView = [];
         this.customElementData = {};
         if (params.moduleFk && params.moduleFk != 0 && params.moduleRev && params.moduleRev != 0) {
-            return this.dataService.getAllCustomElements(params).then(data => {
-                let message = data.data.message;
+            return firstValueFrom(this.ipIdentService.getAllCustomElements(params)).then(data => {
+                let message = data.message;
                 if (message) {
                     this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
                     this.showMessageBox( this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    if (data.data.elements && data.data.elements.length > 0) {
+                    if (data.elements && data.elements.length > 0) {
                         this.hasCustomElement = true;
                         this.isCustomElementUpdated = false;
-                        for (let i = 0; i < data.data.elements.length; i++) {
-                            data.data.elements[i].isCustomElement = true;
-                            this.prepareElementToDisplay(data.data.elements[i]);
-                            this.adminDrawerView.push(data.data.elements[i]);
+                        for (let i = 0; i < data.elements.length; i++) {
+                            data.elements[i].isCustomElement = true;
+                            this.prepareElementToDisplay(data.elements[i]);
+                            this.adminDrawerView.push(data.elements[i]);
                         }
                     }
                 }
@@ -879,7 +881,6 @@ export class IpInspectCreateUi extends IpInspectCommonController implements OnIn
         }
         if ( elementToView.maxLimitTc ) {
             elementToView.minLimitTc = elementToView.minLimitTc ? elementToView.minLimitTc : 0;
-            //this.customElementData[elementToView.bindValue4] = elementToView.maxLimitTc;
         }
         if (elementToView.elementType === 'attachmentbarWithTextarea') {
             elementToView.attachmentSettings = this.getAttachmentSettings();
