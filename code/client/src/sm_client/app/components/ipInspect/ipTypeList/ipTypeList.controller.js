@@ -3,7 +3,6 @@
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
 import GridController from '../../grid/grid.controller';
-import { gridGetSelectedRowKeys, getGridInstance } from '../../grid/grid.controller';
 
 class IpTypeListController extends IpInspectController {
     constructor ( ipTypeListService, dataService, $state, ipinspectdomain, $stateParams, $q, $scope ) {

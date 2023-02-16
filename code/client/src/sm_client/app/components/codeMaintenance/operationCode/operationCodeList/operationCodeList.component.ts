@@ -6,14 +6,12 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import DataService from '../../../../common/dataservice/dataService';
 import lodash from 'lodash';
 import {UIRouter} from '@uirouter/angular';
-
 import { OperationCodeListService } from './operationCodeList.service';
 import { OperationCodeDomain } from '../operationCode.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { OperationCodeQueryService } from '../operationCodeQuery/operationCodeQuery.service';
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../common/enums-angular';
-
-import {MdManufacturingPlanDomain} from '../../../masterData/mdManufacturingPlan/mdManufacturingPlantemp.domain';
+import {MdManufacturingPlanDomain} from '../../../masterData/mdManufacturingPlan/mdManufacturingPlan.domain';
 import { showModal } from '../../../../utils/htmlComponentUtils';
 import { OperationCodeQueryRequestDTO } from '../../../../common/dataservice/dto/operationCodeQueryRequestDTO.model';
 import { getGridInstance, GridComponent, gridDoubleClick } from '../../../tipBasicComponents/grid/grid.component';
@@ -23,7 +21,6 @@ import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import DataSource from 'devextreme/data/data_source';
 import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
-
 
 @Component({
 	selector: 'operation-code-list',
@@ -81,10 +78,10 @@ export class OperationCodeListComponent extends BaseComponentController implemen
             self1.loadData();
         });
         //uncomment the following line after migration of the mdManufacturingPlan Module
-        // this.subscribeToEventQueueService(this.mdManufacturingPlanDomain, 'MANUFACTURING_PLAN_RECORD_CHANGED', () => {
-        //     self1.domain.clearDomain();
-        //     self1.loadData();
-        // });
+        this.subscribeToEventQueueService(this.mdManufacturingPlanDomain, 'MANUFACTURING_PLAN_RECORD_CHANGED', () => {
+            self1.domain.clearDomain();
+            self1.loadData();
+        });
         this.subscribeToEventQueueService(this.domain, 'REFRESH_OPERATION_CODE_LIST', () => {
             self1.domain.clearDomain();
             self1.getOperationCodeForPlan();

@@ -1,4 +1,4 @@
-// LINT_TAG C88F2B5D5875E67984E1302952047010175F5C1A43C90ED4D1DC5822AF1E6221
+// LINT_TAG E1DE8994BD6687E947BBB5F1D48B83E30D7E976031EF5A3FA231EC7981A681D7
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
 
@@ -19,10 +19,10 @@ import './serializedTestInspection/snProcess/viewDpmResults/viewDpmResults';
 import './serializedTestInspection/snModuleSetup/snParams/snParams';
 // import './serializedTestInspection/snModuleSetup/snNotificationTemplate1/snNotificationTemplate';
 // import './nonconformance/ncAdministration/ncTypeSetup/ncTypeSetup';
-import './complaintHandling/complaintHandling';
+// import './complaintHandling/complaintHandling';
 import './transfer/transfer';
 import './dashboard/dashboard';
-import './auditProcess/auditProcess';
+// import './auditProcess/auditProcess';
 import './supplierCategory/supplierCategory';
 import './codeMaintenance/codeMaintenance';
 //import './codeMaintenance/operationCodeOld/operationCode';
@@ -38,7 +38,6 @@ import './shopFloorExecution/shopFloorExecution';
 import './supplierManagement/supplierManagement';
 import './dashboard/dataManager/dataManager';
 import './dashboard/chartWizard/chartWizard';
-import './ipInspect/ipInspect';
 import './fai/fai';
 import './snTestInspectionTracebleConfigMaintenance/snTestInspTcMaintenance';
 import './documentViewer/documentViewer';
@@ -75,7 +74,6 @@ import './auditAdministration/amCommonCriteria/amCommonCriteria';
 // import './auditAdministration/amPassFailCode/amPassFailCode';
 // import './auditAdministration/amEscalation/amEscalation';
 import './codeMaintenance/specificCalibration/specificCalibration';
-import './codeMaintenance/commonCalibration/commonCalibration';
 // import riPriorityByPoLineNumber from './receivingInspection/riProcess/riPriorityByPoLineNumber/riPriorityByPoLineNumber';
 // import riSkipLotGeneral from './riAdministration/riSkipLotGeneral/riSkipLotGeneral';
 // import './ipInspectAdministration/ipGlobalParams1/ipGlobalParams';
@@ -85,7 +83,6 @@ import './ipInspectAdministration/ipMaintenance/ipMaintenance';
 import './ipInspectAdministration/ipMain/ipMain';
 import './statisticalProcessControl/statisticalProcessControl';
 //import './codeMaintenance/assetStatus/assetStatus';
-import './codeMaintenance/commonCalibration/commonCalibration';
 import './codeMaintenance/defaultCalibration/defaultCalibration';
 //import './codeMaintenance/assetInventory/assetInventory';
 //import './codeMaintenance/assetRepair/assetRepair';
@@ -118,7 +115,7 @@ import checkOutTransaction from './gageAndTool/process/transactions/checkOutTran
 import './codeMaintenance/assetTransaction/assetTransaction';
 //import './codeMaintenance/issuetoUpdate/issuetoUpdate';
 // import './complaintHandling/chAdministration/chModuleSetup/chLetterType/chLetterType';
-import chEscalation from './complaintHandling/chAdministration/chGeneral/chEscalation/chEscalation';
+// import chEscalation from './complaintHandling/chAdministration/chGeneral/chEscalation/chEscalation';
 // import './complaintHandling/chAdministration/chReports/chReports';
 import './codeMaintenance/dmHeaderPage/dmHeaderPage';
 import './gtProcess/gtProcess';
@@ -158,8 +155,7 @@ import fmeEscalation from './failureModeEffects/fmeAdministration/fmeGeneral/fme
 // import detectionControl from './codeMaintenance/detectionControl/detectionControl';
 // import preventionControl from './codeMaintenance/preventionControl/preventionControl';
 // import failureMode from './codeMaintenance/failureMode/failureMode';
-import cmType from './changeManagement/cmAdministration/cmModuleSetup/cmType/cmType';
-import changeManagement from './changeManagement/changeManagement';
+//import changeManagement from './changeManagement/changeManagement';
 //import cmReports from './changeManagement/cmReports/cmReports';
 import events from './codeMaintenance/events/events';
 import logEvents from './logEvents/logEvents';
@@ -173,7 +169,7 @@ import ipLotCertificationLetter from './ipInspect/ipReport/ipLotCertificationLet
 import stepOrderFindFormModule from './common/stepOrderFindForm/stepOrderFindForm';
 
 export default angular.module('app.components', [
-    'app.complainthandling',
+    // 'app.complainthandling',
     // 'app.nctypesetup',
     //'app.contracttoprogramrelation',
     //'app.defectlocationtodefectrelation',
@@ -183,7 +179,7 @@ export default angular.module('app.components', [
     'app.projecttoncrapprovalrelation',
     // 'dayofweek',
     'app.traceableelementtransactions',
-    'app.auditprocess',
+    // 'app.auditprocess',
     // 'app.auditscheduling',
     //'app.operationcode',
     'dashboard',
@@ -201,7 +197,6 @@ export default angular.module('app.components', [
     'chartWizard',
     'app.shopfloorexecution',
     'app.sfedashboard',
-    'app.ipinspect',
     stepOrderFindFormModule.name, // added to ignore stepOrderFindFormModule not found in ipInspect
     'app.fai',
     serialAssign.name,
@@ -250,7 +245,6 @@ export default angular.module('app.components', [
     //'app.approvalgroup',
     //'app.dmtype',
     'app.specificcalibration',
-    'app.commoncalibration',
     //'app.assetfamily',
     //'app.dmtypeescalation'
     //'app.assetinventory',
@@ -333,8 +327,7 @@ export default angular.module('app.components', [
     // detectionControl.name,
     // preventionControl.name,
     // failureMode.name,
-    cmType.name,
-    changeManagement.name,
+    //changeManagement.name,
     events.name,
     dmViewer.name,
     logEvents.name,

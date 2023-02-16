@@ -20,7 +20,7 @@ export interface CmType extends DomainBase {
     loginApprWclPriInterCont?: string;
     businessUnit?: string;
     whoModified?: string;
-    dateModified?: string;
+    dateModified?: string | Date;
     escNotifyNew?: number;
     escOverdueNew?: number;
     escNotifyWp?: number;

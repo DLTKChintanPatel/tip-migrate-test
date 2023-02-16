@@ -1,4 +1,4 @@
-// LINT_TAG DA68C997521FC2FD4EFEFB81B052396A715556813129592FA39BFC03E4616DA8
+// LINT_TAG 5E0D5C4996197000854306BDF2A1D9B7911E227191ECF839D0BED18CD745B562
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -4958,6 +4958,13 @@ class AppController extends ComponentController {
                                         "name":       lang.MENU_ITEM_ACCESS,
                                         "url":        "app.accesscontrol.menuitemaccess.securitygrouplist",
                                         "parentName": "app.accesscontrol.menuitemaccess",
+                                        "accessType": this.userData && this.userData.menuAccessMap.ACfrmAcAccessSetup318 ? this.userData.menuAccessMap.ACfrmAcAccessSetup318.accessType : "N"
+                                    },
+                                    {
+                                        "isVisible":  this.userCanViewPage('ACfrmAcAccessSetup318'),
+                                        "name":       "Menu Item Access Angular",
+                                        "url":        "app.accesscontrol.menuitemaccessangular.securitygrouplist",
+                                        "parentName": "app.accesscontrol.menuitemaccessangular",
                                         "accessType": this.userData && this.userData.menuAccessMap.ACfrmAcAccessSetup318 ? this.userData.menuAccessMap.ACfrmAcAccessSetup318.accessType : "N"
                                     },
                                     // {

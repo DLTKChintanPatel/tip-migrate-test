@@ -1,125 +1,154 @@
+<!-- --ignore-html-conversion -->
 <div role="tabpanel" class="tab-pane active" id="tab_ipInspectInspect">
     <div id="IPInspectInspect" class="white-bk" style="margin-bottom: 40px">
-        <div class="row" ng-hide="vm.instructionsExpanded || vm.resultRemarksExpanded">
-            <div style='display:inline-block; margin-left:15px;'> 
-                <button class="btn btn-md btn-sm btn-primary" ng-disabled="!vm.canEditIP() || !vm.selectedCriteria || vm.selectedCriteria.measurementType == 'A' || (vm.domain.inspectDetails.ipRec.inspStatus == 'C' && vm.domain.inspectDetails.ipPwadmin.editClosedInsp == 'F')" ng-click="vm.manageRows()"> {{ vm.vari[0].MANAGE_ROWS }}</button>
-                <button class="btn btn-md btn-sm btn-primary" ng-disabled="!vm.canEditIP() || vm.inspectionData.ipPwadmin.inspectionData == 'F' || (vm.domain.inspectDetails.ipRec.inspStatus == 'C' && vm.domain.inspectDetails.ipPwadmin.editClosedInsp == 'F') || vm.restrictCriteriaOpForNotWaitingInsp" ng-click="vm.openInsertCriteria()"> {{ vm.vari[0].INSERT_CRITERIA }}</button>
-                <button class="btn btn-md btn-sm btn-primary" ng-disabled="!vm.canEditIP() || (vm.domain.inspectDetails.ipRec.inspStatus == 'C' && vm.domain.inspectDetails.ipPwadmin.editClosedInsp == 'F')" ng-click="vm.openStandardRemarks()"> {{ vm.vari[0].STANDARD_REMARK }}</button>
-                <button class="btn btn-md btn-sm btn-primary" ng-disabled="!vm.canEditIP() || !vm.selectedCriteria || (vm.domain.inspectDetails.ipRec.inspStatus == 'C' && vm.domain.inspectDetails.ipPwadmin.editClosedInsp == 'F')" ng-click="vm.createTimeStamp()"> {{ vm.vari[0].TIMESTAMP }}</button>
-                <button class="btn btn-md btn-sm btn-primary" ng-disabled="!vm.canEditIP() || (vm.domain.inspectDetails.ipRec.inspStatus == 'C' && vm.domain.inspectDetails.ipPwadmin.editClosedInsp == 'F')" ng-click="vm.openAssetUsageEntryModal()"> {{ vm.vari[0].RECORD_TOOLS }}</button>
-                <button class="btn btn-md btn-sm btn-primary" ng-hide="vm.ipType.activateFaiButton == 'F'" ng-disabled="!vm.canEditIP() || vm.ipType.activateFaiButton == 'F' || (vm.domain.inspectDetails.ipRec.inspStatus == 'C' && vm.domain.inspectDetails.ipPwadmin.editClosedInsp == 'F')" ng-click="vm.faiDetailOpen()"> {{ vm.vari[0].FAI_DETAIL }}</button>
-                <button class="btn btn-md btn-sm btn-primary" ng-hide="vm.domain.ipSetup.enableIpCriteriaImport === 'F' || vm.inspectionData.ipPwadmin.allowIpResultsImport === 'F'" ng-disabled="!vm.ipInspectInspectiongridCanEdit || vm.restrictCriteriaOpForNotWaitingInsp || vm.domain.inspectDetails.ipRec.inspStatus === 'W'" ng-click="vm.importIpCriteriaResults()">{{vm.vari[0].IMPORT_CRITERIA_RESULTS}}</button>
-               <button class="btn btn-md btn-sm btn-primary" ng-disabled="!vm.canEditIP() || vm.disableCustomButton()" ng-click="vm.customDataCalc()"> {{ vm.vari[0].CUSTOM }}</button>
-               <button class="btn btn-md btn-sm btn-primary" ng-disabled="!vm.canEditIP() || vm.disableMachineButton('inspCriteria')" ng-click="vm.machine('inspCriteria')" ng-hide = !vm.hideAcceptForMachine()> {{ vm.vari[0].MACHINE }}</button>
-               <button class="btn btn-md btn-sm btn-primary" ng-hide = "vm.hideAcceptForMachine()" ng-click="vm.acceptPolingValueForMachineFunction()"> {{ vm.vari[0].ACCEPT }}</button>
-               <button class="btn btn-md btn-sm btn-primary" ng-attr-title="{{vm.vari[0].VIEW_OVERRIDE}}" ng-click="vm.openSkillLevelOverride()" ng-disabled="!vm.selectedCriteria">{{vm.vari[0].VIEW_OVERRIDE}}</button>
+        <div class="row" [hidden]="instructionsExpanded || resultRemarksExpanded">
+            <div style='display:inline-block; margin-left:15px;'>
+                <button class="btn btn-md btn-sm btn-primary" [disabled]="!canEditIP() || !domain.selectedCriteria || domain.selectedCriteria.measurementType == 'A' || (domain.inspectDetails.ipRec.inspStatus == 'C' && domain.inspectDetails.ipPwadmin.editClosedInsp == 'F')" (click)="manageRows()"> {{ vari[0].MANAGE_ROWS }}</button>
+                <button class="btn btn-md btn-sm btn-primary" [disabled]="!canEditIP() || inspectionData.ipPwadmin.inspectionData == 'F' || (domain.inspectDetails.ipRec.inspStatus == 'C' && domain.inspectDetails.ipPwadmin.editClosedInsp == 'F') || restrictCriteriaOpForNotWaitingInsp" (click)="openInsertCriteria()"> {{ vari[0].INSERT_CRITERIA }}</button>
+                <button class="btn btn-md btn-sm btn-primary" [disabled]="!canEditIP() || (domain.inspectDetails.ipRec.inspStatus == 'C' && domain.inspectDetails.ipPwadmin.editClosedInsp == 'F')" (click)="openStandardRemarks()"> {{ vari[0].STANDARD_REMARK }}</button>
+                <button class="btn btn-md btn-sm btn-primary" [disabled]="!canEditIP() || !domain.selectedCriteria || (domain.inspectDetails.ipRec.inspStatus == 'C' && domain.inspectDetails.ipPwadmin.editClosedInsp == 'F')" (click)="createTimeStamp()"> {{ vari[0].TIMESTAMP }}</button>
+                <button class="btn btn-md btn-sm btn-primary" [disabled]="!canEditIP() || (domain.inspectDetails.ipRec.inspStatus == 'C' && domain.inspectDetails.ipPwadmin.editClosedInsp == 'F')" (click)="openAssetUsageEntryModal()"> {{ vari[0].RECORD_TOOLS }}</button>
+                <button class="btn btn-md btn-sm btn-primary" [hidden]="ipType?.activateFaiButton == 'F'" [disabled]="!canEditIP() || ipType?.activateFaiButton == 'F' || (domain.inspectDetails.ipRec.inspStatus == 'C' && domain.inspectDetails.ipPwadmin.editClosedInsp == 'F')" (click)="faiDetailOpen()"> {{ vari[0].FAI_DETAIL }}</button>
+                <button class="btn btn-md btn-sm btn-primary" [hidden]="domain.ipSetup.enableIpCriteriaImport === 'F' || inspectionData.ipPwadmin.allowIpResultsImport === 'F'" [disabled]="!ipInspectInspectiongridCanEdit || restrictCriteriaOpForNotWaitingInsp || domain.inspectDetails.ipRec.inspStatus === 'W'" (click)="importIpCriteriaResults()">{{vari[0].IMPORT_CRITERIA_RESULTS}}</button>
+               <button class="btn btn-md btn-sm btn-primary"  [disabled]="!canEditIP() || disableCustomButton()" (click)="customDataCalc()"> {{ vari[0].CUSTOM }}</button>
+               <button class="btn btn-md btn-sm btn-primary"  [disabled]="!canEditIP() || disableMachineButton('inspCriteria')" (click)="machine('inspCriteria')" [hidden] = !hideAcceptForMachine()> {{ vari[0].MACHINE }}</button>
+               <button class="btn btn-md btn-sm btn-primary" [hidden] = "hideAcceptForMachine()" (click)="acceptPolingValueForMachineFunction()"> {{ vari[0].ACCEPT }}</button>
+               <button class="btn btn-md btn-sm btn-primary" attr.title="{{vari[0].VIEW_OVERRIDE}}" (click)="openSkillLevelOverride()" [disabled]="!domain.selectedCriteria">{{vari[0].VIEW_OVERRIDE}}</button>
             </div>
         </div>
-        <div class="row" ng-hide="vm.instructionsExpanded || vm.resultRemarksExpanded">
+        <div class="row" [hidden]="instructionsExpanded || resultRemarksExpanded">
             <div class="col-xs-12">
-                <tipgrid 
-                    gridcontainer= "vm.ipInspectInspectionGridContainer" 
-                    gridconfig= "vm.ipInspectInspectionGridConfig" 
-                    stategenericname= "vm.ipInspectInspectionGridGenericName"
-                    selectedgridlayoutconfig= "vm.selectedGridLayoutConfig[vm.ipInspectInspectionGridContainer]"
-                    results= "vm.ipInspectInspectionGridData" 
-                    gridcanedit= "vm.ipInspectInspectiongridCanEdit"
-                    securitygroups= "vm.securityGroups"
-                    savestate= "vm.saveGridConfigOkClick"
-                    deletestate= "vm.onGridConfigDeleteClick"
-                    lang= "vm.vari[0]"
-                    pagescope= "vm">
-                </tipgrid>
+                <tip-grid-angular
+                    #ipInspectInspectionGrid
+                    [gridContainer]= "ipInspectInspectionGridContainer"
+                    [gridConfig]= "ipInspectInspectionGridConfig"
+                    [stateGenericName]= "ipInspectInspectionGridGenericName"
+                    [results]= "domain.ipInspectInspectionGridData"
+                    [gridHelper]="ipInspectInspectionGridHelper"
+                    [lang]= "vari[0]"
+                    [templates]="[
+                        {templateName: 'completedByViewTemplate', template: completedByViewTemplate},
+                        {templateName: 'reviewedByViewTemplate', template: reviewedByViewTemplate},
+                        {templateName: 'revisedByViewTemplate', template: revisedByViewTemplate},
+                        {templateName: 'variableActualViewTemplate', template: variableActualViewTemplate},
+                        {templateName: 'gdtPrimaryTemplate', template: gdtPrimaryTemplate},
+                    ]"
+                    >
+                </tip-grid-angular>
             </div>
         </div>
-        <div style="display: flex; justify-content: center;" ng-hide="vm.instructionsExpanded || vm.resultRemarksExpanded">
+        <div style="display: flex; justify-content: center;" [hidden]="instructionsExpanded || resultRemarksExpanded">
             <div>
-                <button class="btn" title="{{vm.vari[0].EXPAND}}" ng-click="vm.expandIPInspectGrid()"><span class="glyphicon glyphicon-arrow-up"></span></button>
-                <button class="btn" title="{{vm.vari[0].SHOW_ALL}}" ng-click="vm.shrinkIPInspectGrid()"><span class="glyphicon glyphicon-arrow-down"></span></button>
+                <button class="btn" title="{{vari[0].EXPAND}}" (click)="expandIPInspectGrid()"><span class="glyphicon glyphicon-arrow-up"></span></button>
+                <button class="btn" title="{{vari[0].SHOW_ALL}}" (click)="shrinkIPInspectGrid()"><span class="glyphicon glyphicon-arrow-down"></span></button>
             </div>
         </div>
-        <div class="row" ng-hide="!vm.showInspectionText">
+        <div class="row" [hidden]="!showInspectionText">
             <!-- left column-->
-            <div class="col-xs-12 col-sm-12 col-md-6" ng-if="vm.selectedCriteria.attachment">
-                <div style="height:400px;"> 
-                    <button class="btn btn-md btn-sm btn-default" ng-click="vm.zoomOut()" ng-disabled="vm.zoom <= 1 || vm.inspectionImage == vm.transparentImage"><i class="fa fa-search-minus noMargin"></i></button> 
-                    <button class="btn btn-md btn-sm btn-default" ng-click="vm.zoomIn()" ng-disabled="vm.inspectionImage == vm.transparentImage"><i class="fa fa-search-plus noMargin"></i></button>
+            <div class="col-xs-12 col-sm-12 col-md-6" *ngIf="domain.selectedCriteria.attachment">
+                <div style="height:400px;">
+                    <button class="btn btn-md btn-sm btn-default" (click)="zoomOut()" [disabled]="zoom <= 1 || inspectionImage == transparentImage"><i class="fa fa-search-minus noMargin"></i></button>
+                    <button class="btn btn-md btn-sm btn-default" (click)="zoomIn()" [disabled]="inspectionImage == transparentImage"><i class="fa fa-search-plus noMargin"></i></button>
                     <!--image-->
-                    <div id="ipImageDiv" style='height:390px; overflow: hidden; width:100%'>
-                        <div id='ipInspectionImageDiv' style='display:inline-block;width:100%; height:inherit' > 
-                            <img ng-src="data:image/*;base64,{{vm.inspectionImage}}" id="ipInspectionImage" style="height:inherit;display: block; margin-left: auto;margin-right: auto; height: 300px;" />
+                     <div #ipImageDiv id="ipImageDiv" [ngStyle]="{'height':'390px','overflow': 'hidden', 'width':'100%'}">
+                        <div #ipInspectionImageDiv id='ipInspectionImageDiv'  style='display:inline-block;width:100%; height:inherit' >
+                            <img [src]="image" id="ipInspectionImage" style="height:inherit;display: block; margin-left: auto;margin-right: auto; height: 300px;" />
                         </div>
                     </div>
                 </div>
             </div>
             <!-- right column-->
-            <div class="col-xs-12 col-sm-12 col-md-12" ng-class="{'col-md-6': vm.selectedCriteria.attachment }">
-                <div class="row pull-right" ng-hide="vm.resultRemarksExpanded">
-                    <button type="button" class="btn btn-default" ng-hide="vm.instructionsExpanded" ng-click="vm.expandInstructions();" style="pointer-events: auto;cursor:pointer"><i class="glyphicon glyphicon-fullscreen noMargin"></i></button>
-                    <button type="button" class="btn btn-primary" ng-hide="!vm.instructionsExpanded" ng-click="vm.contractInstructions();" style="pointer-events: auto;cursor:pointer"><i class="glyphicon glyphicon-fullscreen noMargin"></i></button>
+            <div class="col-xs-12 col-sm-12 col-md-12" [ngClass]="{'col-md-6': domain.selectedCriteria.attachment }">
+                <div class="row pull-right" [hidden]="resultRemarksExpanded">
+                    <button type="button" class="btn btn-default" [hidden]="instructionsExpanded" (click)="expandInstructions()" style="pointer-events: auto;cursor:pointer"><i class="glyphicon glyphicon-fullscreen noMargin"></i></button>
+                    <button type="button" class="btn btn-primary" [hidden]="!instructionsExpanded" (click)="contractInstructions()" style="pointer-events: auto;cursor:pointer"><i class="glyphicon glyphicon-fullscreen noMargin"></i></button>
                 </div>
                 <!-- Result/Traceability No. -->
-                <div ng-hide="vm.ipType.activateFaiRslt == 'F' || vm.instructionsExpanded || vm.resultRemarksExpanded">
+                <div [hidden]="ipType?.activateFaiRslt == 'F' || instructionsExpanded || resultRemarksExpanded">
                     <div class="row">
-                        <div ng-if = "vm.criteriaAccountabilityType == 'P'" class="col-sm-12">
-                            <label>{{vm.vari[0].FAI_CERT_CONFORMANCE_NO}}</label>
+                        <div *ngIf = "criteriaAccountabilityType == 'P'" class="col-sm-12">
+                            <label>{{vari[0].FAI_CERT_CONFORMANCE_NO}}</label>
                         </div>
-                        <div ng-if = "vm.criteriaAccountabilityType != 'P'" class="col-sm-12">
-                            <label>{{vm.vari[0].FAI_RESULTS}}</label>
+                        <div *ngIf = "criteriaAccountabilityType != 'P'" class="col-sm-12">
+                            <label>{{vari[0].FAI_RESULTS}}</label>
                         </div>
                     </div>
                     <div class="row">
                         <div class="col-sm-12" id="traceabilityContainer">
-                            <input type="text" ng-disabled="!vm.canEditIP() || (vm.domain.inspectDetails.ipRec.inspStatus == 'C' && vm.domain.inspectDetails.ipPwadmin.editClosedInsp == 'F')"
-                                ng-change="vm.dataModified()" ng-model="vm.selectedCriteria.faiResultTrace" class="form-control" id="resultTraceability"
-                                ng-focus="vm.helpModalListener(vm.vari[0].RESULT_TRACEABILITY_NO, 'Result_Traceability_No', '269d8c44ef89422445b21fb9a4851806bcdbb760e1b94290af186cb8ce565200:4')"></input>
+                            <input type="text" [disabled]="!canEditIP() || (domain.inspectDetails.ipRec.inspStatus == 'C' && domain.inspectDetails.ipPwadmin.editClosedInsp == 'F')"
+                                (change)="dataModified()" [(ngModel)]="domain.selectedCriteria.faiResultTrace" class="form-control" id="resultTraceability"
+                                (focus)="helpModalListener(vari[0].RESULT_TRACEABILITY_NO, 'Result_Traceability_No', '269d8c44ef89422445b21fb9a4851806bcdbb760e1b94290af186cb8ce565200:4')"/>
                         </div>
                     </div>
                 </div>
                 <!-- Instructions -->
-                <div class="row" ng-hide="vm.resultRemarksExpanded">
+                <div class="row" [hidden]="resultRemarksExpanded">
                     <div class="col-sm-12">
-                        <label>{{vm.vari[0].INSTRUCTIONS}}</label>
+                        <label>{{vari[0].INSTRUCTIONS}}</label>
                     </div>
                 </div>
-                <div class="row" ng-hide="vm.resultRemarksExpanded">
+                <div class="row" [hidden]="resultRemarksExpanded">
                     <div class="col-sm-12" id="resultInstructionsContainer">
-                         <div id="instructionsMemoContainer" dx-html-editor="vm.getEditorConfigForIns()"
-                         ng-focus="vm.helpModalListener(vm.vari[0].INSTRUCTIONS, 'Instructions', '269d8c44ef89422445b21fb9a4851806bcdbb760e1b94290af186cb8ce565200:0')" ></div>
+                         <div #instructionsMemoContainer
+                         (focus)="helpModalListener(vari[0].INSTRUCTIONS, 'Instructions', '269d8c44ef89422445b21fb9a4851806bcdbb760e1b94290af186cb8ce565200:0')" >
+                             <dx-html-editor #InstructionsCommentsTextEditor
+                                             [(value)]="domain.selectedCriteria.instructions"
+                                             [disabled]="false">
+                             </dx-html-editor>
+                             <!--                                             [readOnly]="true"-->
+                         </div>
                     </div>
                 </div>
-                <div class="row" ng-hide="vm.resultRemarksExpanded">
+                <div class="row" [hidden]="resultRemarksExpanded">
                     <div class="col-sm-12">
-                        <attachmentbar  settings="vm.instructionAttachSettings"
-                        ng-focus="vm.helpModalListener(vm.vari[0].INSTRUCTIONS, 'Instructions', '269d8c44ef89422445b21fb9a4851806bcdbb760e1b94290af186cb8ce565200:1')" ></attachmentbar>
+<!--                        <attachmentbar  settings="instructionAttachSettings"-->
+<!--                        (focus)="helpModalListener(vari[0].INSTRUCTIONS, 'Instructions', '269d8c44ef89422445b21fb9a4851806bcdbb760e1b94290af186cb8ce565200:1')" ></attachmentbar>-->
+                        <tip-attachment-bar #InstructionsCommentsAttachment
+                                            [vari]="vari"
+                                            [(settings)]="instructionAttachSettings"
+                                            (saveAttachmentGrp)="saveEditInstructionsAttachments($event)">
+                        </tip-attachment-bar>
+
                     </div>
                 </div>
                 <!-- Result Remarks -->
-                <div class="row" ng-hide="vm.instructionsExpanded">
+                <div class="row" [hidden]="instructionsExpanded">
                     <div class="col-sm-12">
                         <div class="row pull-right">
-                            <button type="button" class="btn btn-default" ng-hide="vm.resultRemarksExpanded" 
-                                ng-click="vm.expandResultRemarks();" style="pointer-events: auto;cursor:pointer">
+                            <button type="button" class="btn btn-default" [hidden]="resultRemarksExpanded"
+                                (click)="expandResultRemarks()" style="pointer-events: auto;cursor:pointer">
                                 <i class="glyphicon glyphicon-fullscreen noMargin"></i>
                             </button>
-                            <button type="button" class="btn btn-primary" ng-hide="!vm.resultRemarksExpanded" 
-                                ng-click="vm.contractResultRemarks();" style="pointer-events: auto;cursor:pointer">
+                            <button type="button" class="btn btn-primary" [hidden]="!resultRemarksExpanded"
+                                (click)="contractResultRemarks()" style="pointer-events: auto;cursor:pointer">
                                 <i class="glyphicon glyphicon-fullscreen noMargin"></i>
                             </button>
                         </div>
-                        <label>{{vm.vari[0].RESULT_REMARKS}}</label>
+                        <label>{{vari[0].RESULT_REMARKS}}</label>
                     </div>
                 </div>
-                <div class="row" ng-hide="vm.instructionsExpanded">
+                <div class="row" [hidden]="instructionsExpanded">
                     <div class="col-sm-12" id="resultRemarksContainer">
-                        <div id="resultRemarks" dx-html-editor="vm.getEditorConfigForResult()"
-                        ng-focus="vm.helpModalListener(vm.vari[0].RESULT_REMARKS, 'Results', '269d8c44ef89422445b21fb9a4851806bcdbb760e1b94290af186cb8ce565200:2')" ></div>
+                        <div id="resultRemarks"
+                        (focus)="helpModalListener(vari[0].RESULT_REMARKS, 'Results', '269d8c44ef89422445b21fb9a4851806bcdbb760e1b94290af186cb8ce565200:2')" >
+                        <!-- TODO     -->
+                           <dx-html-editor #ResultsCommentsTextEditor
+                                            [(value)]="domain.selectedCriteria.result"
+
+                                            [disabled]="false">
+                            </dx-html-editor>
+                        </div>
                     </div>
                 </div>
-                <div class="row" ng-hide="vm.instructionsExpanded">
+                <div class="row" [hidden]="instructionsExpanded">
                     <div class="col-sm-12">
-                        <attachmentbar  settings="vm.resultRemarksAttachSettings" save-parent="vm.saveResultRemarksAttachments(attachmentGrp)"
-                        ng-focus="vm.helpModalListener(vm.vari[0].RESULT_REMARKS, 'Results', '269d8c44ef89422445b21fb9a4851806bcdbb760e1b94290af186cb8ce565200:3')" ></attachmentbar>
+<!--                        <attachmentbar  settings="resultRemarksAttachSettings" save-parent="saveResultRemarksAttachments(attachmentGrp)"-->
+<!--                        (focus)="helpModalListener(vari[0].RESULT_REMARKS, 'Results', '269d8c44ef89422445b21fb9a4851806bcdbb760e1b94290af186cb8ce565200:3')" ></attachmentbar>-->
+                        <tip-attachment-bar #ResultsCommentsAttachment
+                                            [vari]="vari"
+                                            [(settings)]="resultRemarksAttachSettings"
+                                            (saveAttachmentGrp)="saveResultRemarksAttachments($event)">
+                        </tip-attachment-bar>
                     </div>
                 </div>
             </div>
@@ -128,145 +157,157 @@
 </div>
 
 <!-- FAI DETAIL -->
-<div class="modal" id="ipFaiDetail" tabindex="-1" role="dialog" data-backdrop="static">
+<div class="modal" #ipFaiDetail tabindex="-1" role="dialog" data-backdrop="static">
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title">{{vm.vari[0].FAI_DETAIL}}</h5>
+                <h5 class="modal-title">{{vari[0].FAI_DETAIL}}</h5>
             </div>
             <div class="modal-body">
                 <div class="row margin-btn-rows">
-                    <tipgrid 
-                        gridcontainer= "vm.ipFaiDetailGridContainer" 
-                        gridconfig= "vm.ipFaiDetailGridConfig" 
-                        results= "vm.ipFaiDetailGridData" 
-                        gridcanedit= "vm.ipFaiDetailgridCanEdit"
-                        lang= "vm.vari[0]"
-                        pagescope= "vm">
-                    </tipgrid>
+                    <!-- TODO -->
+                     <tip-grid-angular
+                         #ipFaiDetailGrid
+                        [gridContainer]= "ipFaiDetailGridContainer"
+                        [gridConfig]= "ipFaiDetailGridConfig"
+                        [results]= "ipFaiDetailGridData"
+                        [lang]= "vari[0]"
+                        >
+                    </tip-grid-angular>
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="slimAttachmentBar col-md-12 col-sm-12" id="faiTextArea" >
-                        <textarea  class="form-control" rows="5" ng-model="vm.faiTextArea" ng-disabled="true" ></textarea>
-                        <attachmentbar class="dropdown" settings="vm.faiAttachSettings"></attachmentbar>
+                        <textarea  class="form-control" rows="5" [(ngModel)]="faiTextArea" [disabled]="true" ></textarea>
+<!--                        <attachmentbar class="dropdown" settings="faiAttachSettings"></attachmentbar>-->
+                        <tip-attachment-bar #FaiCommentsAttachment
+                                            [vari]="vari"
+                                            [(settings)]="faiAttachSettings"
+                                            >
+                        </tip-attachment-bar>
                     </div>
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK }}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK }}</div></button>
+                <button type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK }}"><div class="fixed-length" style="width: 30px;">{{vari[0].OK }}</div></button>
             </div>
         </div>
     </div>
 </div>
 
 <!-- Insert Criteria -->
-<div class="modal" id="ipInsertCriteria" tabindex="-1" role="dialog" data-backdrop="static">
+<div class="modal" #ipInsertCriteria tabindex="-1" role="dialog" data-backdrop="static">
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title">{{vm.vari[0].MAINTAIN_UNPLANNED_INSERTION_OF_ADDITIONAL_CRITERIA}}</h5>
+                <h5 class="modal-title">{{vari[0].MAINTAIN_UNPLANNED_INSERTION_OF_ADDITIONAL_CRITERIA}}</h5>
             </div>
             <div class="modal-body">
                 <div class="row margin-btn-rows" style="text-align: center">
-                    <button type="button" class="btn btn-primary" ng-click="vm.insertCriteriaType(false)" ng-attr-title="{{vm.vari[0].INSERT_BLANK }}"><div class="fixed-length" >{{vm.vari[0].INSERT_BLANK }}</div></button>
-                    <button type="button" class="btn btn-primary" ng-click="vm.insertCriteriaType(true)" ng-attr-title="{{vm.vari[0].INSERT_COMMON }}"><div class="fixed-length" >{{vm.vari[0].INSERT_COMMON }}</div></button>
-                    <button type="button" data-dismiss="modal" class="btn btn-primary" ng-click="vm.deleteCriteria()" ng-hide="vm.selectedCriteria.critType != 'X' && vm.selectedCriteria.critType != 'I'" ng-attr-title="{{vm.vari[0].DELETE_INSERTED }}"><div class="fixed-length" >{{vm.vari[0].DELETE_INSERTED }}</div></button>
+                    <button type="button" class="btn btn-primary" (click)="insertCriteriaType(false)" attr.title="{{vari[0].INSERT_BLANK }}"><div class="fixed-length" >{{vari[0].INSERT_BLANK }}</div></button>
+                    <button type="button" class="btn btn-primary" (click)="insertCriteriaType(true)" attr.title="{{vari[0].INSERT_COMMON }}"><div class="fixed-length" >{{vari[0].INSERT_COMMON }}</div></button>
+                    <button type="button" data-dismiss="modal" class="btn btn-primary" (click)="deleteCriteria()" [hidden]="domain.selectedCriteria.critType != 'X' && domain.selectedCriteria.critType != 'I'" attr.title="{{vari[0].DELETE_INSERTED }}"><div class="fixed-length" >{{vari[0].DELETE_INSERTED }}</div></button>
                     <div style="margin-top: 5px; margin-bottom: 5px">
-                        <button type="button"  class="btn btn-primary" ng-click="vm.editCriteria(true)" ng-hide="vm.selectedCriteria.critType != 'X'" ng-attr-title="{{vm.vari[0].EDIT_INSERTED }}"><div class="fixed-length" >{{vm.vari[0].EDIT_INSERTED }}</div></button>
-                        <button type="button"  class="btn btn-primary" ng-click="vm.editCriteria(false)" ng-hide="vm.selectedCriteria.critType != 'X'" ng-attr-title="{{vm.vari[0].INSERTED_CRITERIA_INSTRUCTION }}"><div class="fixed-length" >{{vm.vari[0].INSERTED_CRITERIA_INSTRUCTION }}</div></button>
+                        <button type="button"  class="btn btn-primary" (click)="editCriteria(true)" [hidden]="domain.selectedCriteria.critType != 'X'" attr.title="{{vari[0].EDIT_INSERTED }}"><div class="fixed-length" >{{vari[0].EDIT_INSERTED }}</div></button>
+                        <button type="button"  class="btn btn-primary" (click)="editCriteria(false)" [hidden]="domain.selectedCriteria.critType != 'X'" attr.title="{{vari[0].INSERTED_CRITERIA_INSTRUCTION }}"><div class="fixed-length" >{{vari[0].INSERTED_CRITERIA_INSTRUCTION }}</div></button>
                     </div>
                 </div>
-                <div ng-hide="vm.insertCriteriaObj.insertCommon != true">  
+                <div [hidden]="insertCriteriaObj?.insertCommon != true">
                     <div class="row">
                         <div class="col-sm-12 has-feedback">
-                            <label>{{vm.vari[0].COMMON_CRITERIA }}</label>
-                            <input type="text" ng-model="vm.insertCriteriaObj.commonCriteria" class="form-control" name="none" autocomplete="off"
-                            ng-focus="vm.helpModalListener(vm.vari[0].COMMON_CRITERIA, 'Common_Criteria_Code', '269d8c44ef89422445b21fb9a4851806bcdbb760e1b94290af186cb8ce565200:5')"/>
-                            <span ng-click="vm.findFormCommonCrit()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"/></span>
+                            <label>{{vari[0].COMMON_CRITERIA }}</label>
+                            <input type="text" [(ngModel)]="insertCriteriaObj.commonCriteria" class="form-control" name="none" autocomplete="off"
+                            (focus)="helpModalListener(vari[0].COMMON_CRITERIA, 'Common_Criteria_Code', '269d8c44ef89422445b21fb9a4851806bcdbb760e1b94290af186cb8ce565200:5')"/>
+                            <span (click)="findFormCommonCrit()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i>i></span>
                         </div>
                     </div>
                 </div>
-                <div ng-hide="vm.insertCriteriaObj.insertBlank != true">
+                <div [hidden]="insertCriteriaObj?.insertBlank != true">
                     <div class="row">
                         <div class="col-sm-12">
-                            <label>{{vm.vari[0].DESCRIPTION}}</label>
-                            <input type="text" ng-model="vm.insertCriteriaObj.blankCriteria" class="form-control"  name="none" autocomplete="off"
-                            ng-focus="vm.helpModalListener(vm.vari[0].DESCRIPTION, 'Description', '269d8c44ef89422445b21fb9a4851806bcdbb760e1b94290af186cb8ce565200:6')" />
-                        </div> 
+                            <label>{{vari[0].DESCRIPTION}}</label>
+                            <input type="text" [(ngModel)]="insertCriteriaObj.blankCriteria" class="form-control"  name="none" autocomplete="off"
+                            (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', '269d8c44ef89422445b21fb9a4851806bcdbb760e1b94290af186cb8ce565200:6')" />
+                        </div>
                     </div>
                 </div>
                 <!-- Blank Criteria -->
-                <div ng-hide="vm.insertCriteriaObj.editBlank != true">
+                <div [hidden]="insertCriteriaObj.editBlank != true">
                     <div class="row">
                         <div class="col-sm-12">
-                            <label>{{vm.vari[0].DESCRIPTION}}</label>
-                            <input type="text" ng-model="vm.insertCriteriaObj.blankDescription" class="form-control"  name="none" autocomplete="off"
-                            ng-focus="vm.helpModalListener(vm.vari[0].DESCRIPTION, 'Description', '269d8c44ef89422445b21fb9a4851806bcdbb760e1b94290af186cb8ce565200:7')" />
-                        </div> 
+                            <label>{{vari[0].DESCRIPTION}}</label>
+                            <input type="text" [(ngModel)]="insertCriteriaObj.blankDescription" class="form-control"  name="none" autocomplete="off"
+                            (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', '269d8c44ef89422445b21fb9a4851806bcdbb760e1b94290af186cb8ce565200:7')" />
+                        </div>
                     </div>
                 </div>
-                <div ng-hide="vm.insertCriteriaObj.editInstructions != true">
+                <div [hidden]="insertCriteriaObj.editInstructions != true">
                     <div class="row">
                         <div class="col-sm-12">
-                            <label>{{vm.vari[0].INSTRUCTIONS}}</label>
+                            <label>{{vari[0].INSTRUCTIONS}}</label>
                         </div>
                     </div>
                     <div class="row">
-                        <div class="col-sm-12" id="resultInstructionsContainer">
-                            <textarea id="instructionsMemo" ng-change="vm.changedBlankInstText()" ng-readonly='false' ng-model="vm.instructionsEditMemo" class="form-control textarea-smaller"
-                            rows="5"  ng-focus="vm.helpModalListener(vm.vari[0].INSTRUCTIONS, 'Instructions', '269d8c44ef89422445b21fb9a4851806bcdbb760e1b94290af186cb8ce565200:8')" ></textarea>
+<!--                        <div class="col-sm-12"> id="resultInstructionsContainer">-->
+                            <div class="col-sm-12">
+                            <textarea id="instructionsMemo" (change)="changedBlankInstText()" [readOnly]='false' [(ngModel)]="instructionsEditMemo" class="form-control textarea-smaller"
+                            rows="5"  (focus)="helpModalListener(vari[0].INSTRUCTIONS, 'Instructions', '269d8c44ef89422445b21fb9a4851806bcdbb760e1b94290af186cb8ce565200:8')" ></textarea>
                         </div>
                     </div>
                     <div class="row">
                         <div class="col-sm-12">
-                            <attachmentbar  settings="vm.instructionEditAttachSettings" save-parent="vm.saveEditInstructionsAttachments(attachmentGrp)"
-                            ng-focus="vm.helpModalListener(vm.vari[0].INSTRUCTIONS, 'Instructions', '269d8c44ef89422445b21fb9a4851806bcdbb760e1b94290af186cb8ce565200:9')" ></attachmentbar>
+                            <!-- <attachmentbar  settings="instructionEditAttachSettings" save-parent="saveEditInstructionsAttachments(attachmentGrp)"
+                            (focus)="helpModalListener(vari[0].INSTRUCTIONS, 'Instructions', '269d8c44ef89422445b21fb9a4851806bcdbb760e1b94290af186cb8ce565200:9')" ></attachmentbar> -->
+                            <tip-attachment-bar #InstructionEditAttachment
+                                                [vari]="vari"
+                                                [(settings)]="instructionEditAttachSettings"
+                                                (saveAttachmentGrp)="saveEditInstructionsAttachments($event)">
+                            </tip-attachment-bar>
                         </div>
                     </div>
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].CANCEL }}"><div class="fixed-length" >{{vm.vari[0].CANCEL }}</div></button>
-                <button type="button" class="btn btn-primary" ng-click="vm.insertCriteriaDone()" 
-                    ng-disabled="!vm.insertCriteriaObj.commonCriteria && !vm.insertCriteriaObj.blankCriteria 
-                    && !vm.insertCriteriaObj.blankDescription && !vm.updateBlankCriteria" data-dismiss="modal" ng-attr-title="{{vm.vari[0].DONE }}"><div class="fixed-length" >{{vm.vari[0].DONE }}</div></button>
+                <button type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].CANCEL }}"><div class="fixed-length" >{{vari[0].CANCEL }}</div></button>
+                <button type="button" class="btn btn-primary" (click)="insertCriteriaDone()"
+                    [disabled]="!insertCriteriaObj.commonCriteria && !insertCriteriaObj.blankCriteria
+                    && !insertCriteriaObj.blankDescription && !updateBlankCriteria" data-dismiss="modal" attr.title="{{vari[0].DONE }}"><div class="fixed-length" >{{vari[0].DONE }}</div></button>
             </div>
         </div>
     </div>
 </div>
 
 <!-- Manage Row Modal -->
-<div class="modal" style="margin-top: 160px" id="ipInspectManageRows" tabindex="-1" role="dialog">
+<div class="modal" style="margin-top: 160px" #ipInspectManageRows tabindex="-1" role="dialog">
     <div class="modal-dialog modal-sm" role="document">
         <div class="modal-content">
             <div class="modal-header">
 
-                <h4 class="modal-title text-center" ng-attr-title="{{vm.vari[0].MANAGE_ROWS_TO_RECORD }}"><div class="fixed-length">{{ vm.vari[0].MANAGE_ROWS_TO_RECORD }}</div> </h4>
+                <h4 class="modal-title text-center" attr.title="{{vari[0].MANAGE_ROWS_TO_RECORD }}"><div class="fixed-length">{{ vari[0].MANAGE_ROWS_TO_RECORD }}</div> </h4>
 
-                <h4 class="modal-title text-center" ng-attr-title="{{vm.vari[0].VARIABLE_DATA }}"><div class="fixed-length">{{ vm.vari[0].VARIABLE_DATA }}</div></h4>
+                <h4 class="modal-title text-center" attr.title="{{vari[0].VARIABLE_DATA }}"><div class="fixed-length">{{ vari[0].VARIABLE_DATA }}</div></h4>
 
             </div>
             <div class="modal-body">
                 <div class="row">
                     <div class="col-sm-12">
-                        <button type="button" class="btn btn-primary center-block" type="submit" ng-click="vm.addMeasurement()" data-dismiss="modal" ng-attr-title="{{vm.vari[0].ADD_ADDITIONAL_ROW }}"><div class="fixed-length" style="width: 140px;">{{ vm.vari[0].ADD_ADDITIONAL_ROW}}</div></button>
+                        <button type="button" class="btn btn-primary center-block" type="submit" (click)="addMeasurement()" data-dismiss="modal" attr.title="{{vari[0].ADD_ADDITIONAL_ROW }}"><div class="fixed-length" style="width: 140px;">{{ vari[0].ADD_ADDITIONAL_ROW}}</div></button>
                     </div>
                 </div>
-                </br>
+                <br>
                 <div class="row">
                     <div class="col-sm-12">
-                        <button type="button" class="btn btn-primary center-block" type="submit" ng-click="vm.addRemainingMeasureRows()" data-dismiss="modal" ng-attr-title="{{vm.vari[0].ADD_ALL_ADDITIONAL }}"><div class="fixed-length" style="width: 140px;">{{ vm.vari[0].ADD_ALL_ADDITIONAL }}</div></button>
+                        <button type="button" class="btn btn-primary center-block" type="submit" (click)="addRemainingMeasureRows()" data-dismiss="modal" attr.title="{{vari[0].ADD_ALL_ADDITIONAL }}"><div class="fixed-length" style="width: 140px;">{{ vari[0].ADD_ALL_ADDITIONAL }}</div></button>
                     </div>
                 </div>
-                </br>
+                <br>
                 <div class="row">
                     <div class="col-sm-12">
-                        <button type="button" class="btn btn-primary center-block" type="submit" ng-click="vm.deleteMeasurement()" data-dismiss="modal" ng-attr-title="{{vm.vari[0].REMOVE_ADDED_ROW }}"><div class="fixed-length" style="width: 140px;">{{ vm.vari[0].REMOVE_ADDED_ROW }}</div></button>
+                        <button type="button" class="btn btn-primary center-block" type="submit" (click)="deleteMeasurement()" data-dismiss="modal" attr.title="{{vari[0].REMOVE_ADDED_ROW }}"><div class="fixed-length" style="width: 140px;">{{ vari[0].REMOVE_ADDED_ROW }}</div></button>
                     </div>
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary center-block" data-dismiss="modal" ng-attr-title="{{vm.vari[0].CANCEL }}"><div class="fixed-length" style="width: 60px;">{{ vm.vari[0].CANCEL }}</div></button>
+                <button type="button" class="btn btn-primary center-block" data-dismiss="modal" attr.title="{{vari[0].CANCEL }}"><div class="fixed-length" style="width: 60px;">{{ vari[0].CANCEL }}</div></button>
             </div>
         </div>
     </div>
@@ -274,55 +315,57 @@
 
 
 <!-- Custom Modal -->
-<div class="modal" id="ipCustomModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<div class="modal" #ipCustomModal tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="margin-top: 5px; margin-bottom: 5px">
         <div class="modal-content" style="width: 1000px;">
             <div class="modal-header">
                 <div class="row">
                     <div class = "col-md-3">
-                        <h4 class="modal-title text-center" ng-attr-title="{{vm.vari[0].CUSTOM_DATA_CALCULATION }}"><div class="fixed-length">{{ vm.vari[0].CUSTOM_DATA_CALCULATION }}</div></h4>
+                        <h4 class="modal-title text-center" attr.title="{{vari[0].CUSTOM_DATA_CALCULATION }}"><div class="fixed-length">{{ vari[0].CUSTOM_DATA_CALCULATION }}</div></h4>
                     </div>
                     <div class = "col-md-2">
-                        <label>{{vm.vari[0].CHARACTERISTIC_DESCRIPTION}}</label>
+                        <label>{{vari[0].CHARACTERISTIC_DESCRIPTION}}</label>
                         <div class="row">
                             <div class="col-sm-12">
-                                <input type="text" class="form-control" readonly ng-model="vm.critCodeDesc"  name="none" autocomplete="off"
-                                ng-focus="vm.helpModalListener(vm.vari[0].CHARACTERISTIC_DESCRIPTION, 'Description', '269d8c44ef89422445b21fb9a4851806bcdbb760e1b94290af186cb8ce565200:11')"/>
+                                <input type="text" class="form-control" readonly [(ngModel)]="critCodeDesc"  name="none" autocomplete="off"
+                                (focus)="helpModalListener(vari[0].CHARACTERISTIC_DESCRIPTION, 'Description', '269d8c44ef89422445b21fb9a4851806bcdbb760e1b94290af186cb8ce565200:11')"/>
                             </div>
                         </div>
                     </div>
                     <div class = "col-md-2">
-                        <button class="btn btn-md btn-sm btn-primary" ng-disabled="!vm.canEditIP() || vm.disableMachineButton('customDataCalc')" ng-click="vm.machine('customDataCalc')" ng-hide = !vm.hideAcceptForMachine()> {{ vm.vari[0].MACHINE_DATA }}</button>
-                        <button class="btn btn-md btn-sm btn-primary" ng-hide = "vm.hideAcceptForMachine()" ng-click="vm.acceptPolingValueForMachineFunction()"> {{ vm.vari[0].ACCEPT }}</button>
+                        <button class="btn btn-md btn-sm btn-primary" [disabled]="!canEditIP() || disableMachineButton('customDataCalc')" (click)="machine('customDataCalc')" [hidden] = !hideAcceptForMachine()> {{ vari[0].MACHINE_DATA }}</button>
+                        <button class="btn btn-md btn-sm btn-primary" [hidden] = "hideAcceptForMachine()" (click)="acceptPolingValueForMachineFunction()"> {{ vari[0].ACCEPT }}</button>
                     </div>
                     <div class = "col-mid-5">
-                        <button class="btn" ng-attr-title="{{vm.vari[0].BEGINNING}}" ng-disabled="vm.disableBackCustom()" ng-click="vm.goFirstCustom()">
+                        <button class="btn" attr.title="{{vari[0].BEGINNING}}" [disabled]="disableBackCustom()" (click)="goFirstCustom()">
                             <i class="glyphicon glyphicon-step-backward noMargin"></i>
                         </button>
-                        <button class="btn" ng-attr-title="{{vm.vari[0].BACK}}" ng-disabled="vm.disableBackCustom()" ng-click="vm.goBackCustom()">
+                        <button class="btn" attr.title="{{vari[0].BACK}}" [disabled]="disableBackCustom()" (click)="goBackCustom()">
                             <i class="glyphicon glyphicon-backward noMargin"></i>
                         </button>
-                        <button class="btn" ng-attr-title="{{vm.vari[0].FORWARD}}" ng-disabled="vm.disableForwardCustom()" ng-click="vm.goForwardCustom()">
+                        <button class="btn" attr.title="{{vari[0].FORWARD}}" [disabled]="disableForwardCustom()" (click)="goForwardCustom()">
                             <i class="glyphicon glyphicon-forward noMargin"></i>
                         </button>
-                        <button class="btn" ng-attr-title="{{vm.vari[0].END}}" ng-disabled="vm.disableForwardCustom()" ng-click="vm.goLastCustom()">
+                        <button class="btn" attr.title="{{vari[0].END}}" [disabled]="disableForwardCustom()" (click)="goLastCustom()">
                             <i class="glyphicon glyphicon-step-forward noMargin"></i>
                         </button>
-                        <button class="btn" title="Save" ng-disabled="!vm.editCustomDataRow" ng-click="vm.saveCustomDataChanges()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
-                        <button class="btn" title="Cancel" ng-disabled="!vm.editCustomDataRow" ng-mousedown="vm.cancelCustomDataChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
-                        <button type="button" class="btn btn-primary center-block" ng-attr-title="{{vm.vari[0].OK }}" ng-click = "vm.customModalClickOk()"><div class="fixed-length" style="width: 60px;">{{ vm.vari[0].OK }}</div></button>
+                        <button class="btn" title="Save" [disabled]="!editCustomDataRow" (click)="saveCustomDataChanges()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+                        <button class="btn" title="Cancel" [disabled]="!editCustomDataRow" (mousedown)="cancelCustomDataChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
+                        <button type="button" class="btn btn-primary center-block" data-dismiss="modal" attr.title="{{vari[0].OK }}" (click) = "customModalClickOk()"><div class="fixed-length" style="width: 60px;">{{ vari[0].OK }}</div></button>
                     </div>
-                    
+
                 </div>
 
             </div>
             <div class="modal-body">
-                <tipgrid gridcontainer="vm.customDataCalcGridContainer"
-                gridconfig="vm.customDataCalcGridConfig"
-                results="vm.customDataCalcGridData"
-                lang= "vm.vari[0]"
-                gridcanedit="vm.ipInspectInspectiongridCanEdit"
-                pagescope= "vm"></tipgrid>
+                <!-- TODO -->
+                 <tip-grid-angular
+                     #customDataCalcGrid
+                     [gridContainer]="customDataCalcGridContainer"
+                     [gridConfig]="customDataCalcGridConfig"
+                     [results]="customDataCalcGridData"
+                     [lang]= "vari[0]"
+                 ></tip-grid-angular>
             </div>
             <div class="modal-footer">
             </div>
@@ -331,48 +374,48 @@
 </div>
 
 <!-- Machine Data Modal -->
-<div class="modal" id="ipMachineModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel" width="20%">
+<div class="modal" #ipMachineModal id="ipMachineModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel" width="20%">
     <div class="modal-dialog" role="document" style="margin-top: 5px; margin-bottom: 5px">
         <div class="modal-content" >
             <div class="modal-header">
                 <div class="row">
-                    <h4 class="modal-title text-center" ng-attr-title="{{vm.vari[0].MACHINE_DATA_CAPTURE }}"><div class="fixed-length">{{ vm.vari[0].MACHINE_DATA_CAPTURE }}</div></h4>
+                    <h4 class="modal-title text-center" attr.title="{{vari[0].MACHINE_DATA_CAPTURE }}"><div class="fixed-length">{{ vari[0].MACHINE_DATA_CAPTURE }}</div></h4>
                 </div>
 
             </div>
             <div class="modal-body">
-                <label>{{ vm.vari[0].RETRIEVAL_METHOD }}</label>
+                <label>{{ vari[0].RETRIEVAL_METHOD }}</label>
                 <div class="tipitem margin-betn-divs">
                     <div class="col-sm-4" >
                         <label class="fixed-length">
-                            <input type="radio" ng-disabled="true" ng-model="vm.currentCritCodeMachineDataRetrievalMethod" value="S" > {{ vm.vari[0].STATIC }}
-                        </label>                
+                            <input type="radio" [disabled]="true" [(ngModel)]="currentCritCodeMachineDataRetrievalMethod" value="S" > {{ vari[0].STATIC }}
+                        </label>
                     </div>
                     <div class="col-sm-4" >
                         <label class="fixed-length">
-                            <input type="radio" ng-disabled="true" ng-model="vm.currentCritCodeMachineDataRetrievalMethod" value="P"> {{ vm.vari[0].POLLING }}
-                        </label>                
+                            <input type="radio" [disabled]="true" [(ngModel)]="currentCritCodeMachineDataRetrievalMethod" value="P"> {{ vari[0].POLLING }}
+                        </label>
                     </div>
                     <div class="col-sm-4" >
                         <label class="fixed-length">
-                            <input type="radio" ng-disabled="true" ng-model="vm.currentCritCodeMachineDataRetrievalMethod" value="A"> {{ vm.vari[0].AUTO_ACCEPT }}
-                        </label>                
+                            <input type="radio" [disabled]="true" [(ngModel)]="currentCritCodeMachineDataRetrievalMethod" value="A"> {{ vari[0].AUTO_ACCEPT }}
+                        </label>
                     </div>
                 </div>
                 <div>
-                    <label class="wrap-lablel">{{ vm.vari[0].DEVICE_ID }}</label>
-                    <input type="text" ng-model="vm.currentCritCodeDeviceId" ng-change="vm.dataChanged()" class="form-control" capitalize = "true"/>
+                    <label class="wrap-lablel">{{ vari[0].DEVICE_ID }}</label>
+                    <input type="text" [(ngModel)]="currentCritCodeDeviceId" (change)="setHasChanged()" class="form-control" capitalize = "true"/>
                 </div>
-                <div ng-if="vm.customDataMachineFunctioning">
-                    <label class="wrap-lablel">{{ vm.vari[0].VARIABLE_ACTUAL }}</label>
-                    <input id ="machineVariableActual" type="number" ng-model="vm.machineVariableActual" class="form-control" readonly/>
+                <div *ngIf="customDataMachineFunctioning">
+                    <label class="wrap-lablel">{{ vari[0].VARIABLE_ACTUAL }}</label>
+                    <input id ="machineVariableActual" type="number" [(ngModel)]="machineVariableActual" class="form-control" readonly/>
                 </div>
-                <div ng-if="vm.customDataMachineFunctioning">
+                <div *ngIf="customDataMachineFunctioning">
                     <div class="col-md-4">
                     </div>
                     <div class="col-md-4 text-center">
-                        <button type="button" class="btn btn-primary center-block" ng-attr-title="{{vm.vari[0].OBTAIN}}" ng-click="vm.initiateMachineFunction()"
-                        ng-disabled="(vm.currentCritCodeDeviceId == null || vm.currentCritCodeDeviceId.length == 0)"><div class="fixed-length" style="width: 60px;">{{ vm.vari[0].OBTAIN }}</div></button>
+                        <button type="button" class="btn btn-primary center-block" attr.title="{{vari[0].OBTAIN}}" (click)="initiateMachineFunction()"
+                        [disabled]="(currentCritCodeDeviceId == null || currentCritCodeDeviceId.length == 0)"><div class="fixed-length" style="width: 60px;">{{ vari[0].OBTAIN }}</div></button>
                     </div>
                     <div class="col-md-4">
                     </div>
@@ -383,11 +426,11 @@
                     <div class = "col-md-3">
                     </div>
                     <div class="col-md-2">
-                        <button type="button" class="btn btn-primary center-block" ng-attr-title="{{vm.vari[0].OK }}" ng-click = "vm.machineDataPromptClickOk()" ng-disabled = "vm.disableMachineDataPromptOk()"><div class="fixed-length" style="width: 60px;">{{ vm.vari[0].OK }}</div></button>
+                        <button type="button" class="btn btn-primary center-block" data-dismiss="modal" attr.title="{{vari[0].OK }}" (click) = "machineDataPromptClickOk()" [disabled] = "disableMachineDataPromptOk()"><div class="fixed-length" style="width: 60px;">{{ vari[0].OK }}</div></button>
                     </div>
                     <div class="col-md-2"></div>
                     <div class ="col-md-2">
-                        <button type="button" class="btn btn-primary center-block" ng-attr-title="{{vm.vari[0].CANCEL}}" ng-click = "vm.machineModalClickCancel()" data-dismiss="modal"><div class="fixed-length" style="width: 60px;">{{ vm.vari[0].CANCEL }}</div></button>
+                        <button type="button" class="btn btn-primary center-block" attr.title="{{vari[0].CANCEL}}" (click) = "machineModalClickCancel()" data-dismiss="modal"><div class="fixed-length" style="width: 60px;">{{ vari[0].CANCEL }}</div></button>
                     </div>
                     <div class = "col-md-3">
                     </div>
@@ -398,15 +441,91 @@
 </div>
 
 
-<!-- Common Criteria Find Form -->
-<tipcommoncriteriafindform lang='vm.vari[0]' ng-if="vm.findFormLoaded.commonCriteriaFindForm" pagescope='vm'></tipcommoncriteriafindform>
+<ng-template #variableActualViewTemplate let-options="options">
+    <div class="cell-findform-editbox"
+         [ngClass]="{
+         'readonly': options.data.measurementType == 'A',
+         'tip-green-background': options.data.measure !== null && options.data.measure !== undefined && !options.data.isMeasurementFailed,
+         'tip-red-background': options.data.measure !== null && options.data.measure !== undefined  && options.data.isMeasurementFailed}">
+        {{options.value}}
+        <i
+            *ngIf="options.data.measurementType == 'V'
+            && options.data.toleranceType == 'P'
+            && (options.data.charDimProperties != null && options.data.charDimProperties != '')"
+            class="fa fa-ellipsis-v pull-right cell-findform"
+            (click)="openRecordMeasurementPopUp(options.rowIndex)">
+        </i>
+    </div>
+</ng-template>
 
-<!-- MemoText Find Form -->
-<tipmemotextfindform lang='vm.vari[0]' pagescope='vm'></tipmemotextfindform>
 
-<tipinfodrilldownform lang='vm.vari[0]' pagescope='vm'></tipinfodrilldownform>
-<tipskillvalidation lang='vm.vari[0]' ng-if="vm.findFormLoaded.skillValidation" pagescope='vm'></tipskillvalidation>
-<tipassetnumberfindform lang="vm.vari[0]" ng-if="vm.findFormLoaded.assetNumberFindForm" pagescope="vm"></tipassetnumberfindform>
-<tipskillleveloverridemodal lang='vm.vari[0]' ng-if="vm.findFormLoaded.skillLevelOverrideModal" pagescope='vm'></tipskillleveloverridemodal>
-<tipcritrecmeasurementspopup lang='vm.vari[0]' ng-if="vm.findFormLoaded.critRecordMeasurement" pagescope='vm'></tipcritrecmeasurementspopup>
-<tipcritassetusageentry lang='vm.vari[0]' pagescope='vm'></tipcritassetusageentry>
+<ng-template #revisedByViewTemplate let-options="options">
+    <div class="cell-findform-editbox">
+        {{options.value}}
+        <i  *ngIf="options.data.whoModified != null"
+            class="glyphicon glyphicon-info-sign show-pointer"
+            (click)="drilldownRevisedBy(options.rowIndex)">
+        </i>
+    </div>
+</ng-template>
+
+
+<ng-template #reviewedByViewTemplate let-options="options">
+    <div class="cell-findform-editbox">
+        {{options.value}}
+        <i  *ngIf="options.data.reviewedBy != null"
+            class="glyphicon glyphicon-info-sign show-pointer"
+            (click)="drilldownReviewedBy(options.rowIndex)">
+        </i>
+    </div>
+</ng-template>
+
+<ng-template #completedByViewTemplate let-options="options">
+    <div class="cell-findform-editbox">
+        {{options.value}}
+        <i  *ngIf="options.data.reviewedBy != null"
+            class="glyphicon glyphicon-info-sign show-pointer"
+            (click)="drilldownCompletedBy(options.rowIndex)">
+        </i>
+    </div>
+</ng-template>
+
+<ng-template #gdtPrimaryTemplate let-options="options">
+    <div class="cell-findform-editbox" style="font-family: verisurfgdt">
+        {{options.value}}
+    </div>
+</ng-template>
+
+
+<tip-common-criteria-find-form [lang]="vari[0]" *ngIf="commonCriteriaFindForm.componentLoaded" (onOkClicked)="commonCriteriaFindFormGridClickOK($event)">
+
+</tip-common-criteria-find-form>
+
+<tip-memo-text-find-form [lang]="vari[0]" [moduleType]="moduleType" [isStandardText]="true" (onOkClicked)="memoTextFindFormGridClickOK($event)">
+
+</tip-memo-text-find-form>
+
+
+<tip-info-drill-down [lang]="vari[0]"  *ngIf = "infoDrillDown.componentLoaded">
+
+</tip-info-drill-down>
+
+
+<tip-skill-validation [lang]="vari[0]" *ngIf="skillValidationFindForm.componentLoaded" (onOkClicked) = "skillValidationDone($event)">
+
+</tip-skill-validation>
+
+
+<tip-asset-number-find-form [lang]="vari[0]" *ngIf="assetNumberFindForm.componentLoaded" (onOkClicked) = "assetNumberFindFormGridClickOK($event)">
+
+</tip-asset-number-find-form>
+
+<tip-skill-level-override [lang]="vari[0]" (onOkClicked) = "skillValidationDone($event)">
+
+</tip-skill-level-override>
+<tip-crit-rec-measurements-pop-up-angular [lang]="vari[0]" *ngIf="critRecMeasurementPopUp.componentLoaded" (onOkClicked) = "recordMeasurementPopUpOkClicked($event)"></tip-crit-rec-measurements-pop-up-angular>
+
+<!-- TODO: Will be migrated under TWJ-9508 -->
+<!--<tipcritassetusageentry lang='vari[0]' pagescope='vm'></tipcritassetusageentry>-->
+
+

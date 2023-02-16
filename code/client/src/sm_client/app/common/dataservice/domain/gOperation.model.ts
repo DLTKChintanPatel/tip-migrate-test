@@ -39,8 +39,8 @@ export interface GOperation extends BaseInterface {
      reworkStep?: string;
      useForFaiProcessing?: string;
      reqSfeWitness?: string;
-     planNumber?: number;
-     planRevision?: number;
+     planNumber?: any;
+     planRevision?: any;
      planApprovalStatus?: string;
      commonOperation?: string;
      approvalMtsn?: number;

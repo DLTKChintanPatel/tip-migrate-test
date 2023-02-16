@@ -1,7 +1,14 @@
 <div id="woPickListGrid" class="white-bk margin-betn-divs">
     <div style="margin-top: 5px;">
-        <tipgrid gridcontainer="vm.woPickListGridContainer" gridconfig="vm.woPickListGridConfig" results="vm.woPickListGridData" gridcanedit="vm.woPickListGridCanEdit"
-            lang="vm.vari[0]" pagescope="vm">
-        </tipgrid>
+
+        <tip-grid-angular
+        [gridContainer]="woPickListGridContainer"
+        [gridConfig]="woPickListGridConfig"
+        [results]="woPickListGridData"
+        [stateGenericName]="woPickListGridGenericName"
+        [gridHelper]="woPickListGridHelper"
+        [lang]="vari[0]"
+        >
+        </tip-grid-angular>
     </div>
 </div>
