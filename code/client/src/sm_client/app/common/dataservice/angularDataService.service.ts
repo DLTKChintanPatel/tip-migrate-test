@@ -1905,6 +1905,10 @@ import { ReassignAuditResponseDTO } from './dto/reassignAuditResponseDTO.model';
 import { SavedCriteriaListResponseDTO } from './dto/savedCriteriaListResponseDTO.model';
 import { SupplierMonthlyResultRequestDTO } from './dto/supplierMonthlyResultRequestDTO.model';
 import { SupplierMonthlyResultResponseDTO } from './dto/supplierMonthlyResultResponseDTO.model';
+import { ReassignCaRequestDTO } from './dto/reassignCaRequestDTO.model';
+import { ReassignCaResponseDTO } from './dto/reassignCaResponseDTO.model';
+import { CaTaskPlanUpdateDTO } from './dto/caTaskPlanUpdateDTO.model';
+import { CalineCaCoListDTO } from './dto/calineCaCoListDTO.model';
 
 
 const HTTP = new WeakMap();
@@ -5009,18 +5013,6 @@ export class AngularDataService {
         return this.doPut<BaseDTO>('nc/updateKeyData', params);
     }
 
-    getCaTypesListForSpc(params: BaseRequestDTO) {
-        return this.doPut<CaTypesResponseDTO>('ca/getCATypesToGenerateCAFromSPC', params);
-    }
-
-    saveCaIdentification(params: CaCreateOrUpdateRequestDTO) {
-        return this.doPut<CaCreateOrUpdateResponseDTO>('ca/createOrUpdate', params);
-    }
-
-    saveCaDiscrepancy(params: CalineDListDTO) {
-        return this.doPut<CalineDListDTO>('ca/saveDiscrepancy', params);
-    }
-
     saveNcDiscrepancy(params: NclineListDTO) {
         return this.doPut<NclineListDTO>('nc/saveDiscrepancy', params);
     }
@@ -5382,13 +5374,6 @@ export class AngularDataService {
         return this.doPut<NcTaskPlanTemplateNameResponseDTO>('ncGeneral/saveNcTaskPlanTaskCodeTemplate', params);
     }
 
-    getCaLetterList(params: CaLetterRequestDTO) {
-        return this.doPut<CaLetterListResponseDTO>('ca/getCaLetterList', params);
-    }
-
-    updateSaveCaLetterRecord(params: CaLetterUpdateSaveRequestDTO) {
-        return this.doPut<CaLetterUpdateSaveResponseDTO>('ca/updateSaveCaLetterRecord', params);
-    }
     getFmeTypesForReport(params: BaseRequestDTO) {
         return this.doPut<FmeTypesForReportResponseDTO>('fme/getFmeTypesForReport', params);
     }
@@ -5590,6 +5575,42 @@ export class AngularDataService {
 
     deleteCaTypeCorrectCdRelRecord(params: CaTypeCorrectCdRelRequestDTO) {
         return this.doPut<BaseDTO>('ca/deleteCaTypeCorrectCdRelRecord', params);
+    }
+
+    getCaTypesListForSpc(params: BaseRequestDTO) {
+        return this.doPut<CaTypesResponseDTO>('ca/getCATypesToGenerateCAFromSPC', params);
+    }
+
+    saveCaIdentification(params: CaCreateOrUpdateRequestDTO) {
+        return this.doPut<CaCreateOrUpdateResponseDTO>('ca/createOrUpdate', params);
+    }
+
+    saveCaDiscrepancy(params: CalineDListDTO) {
+        return this.doPut<CalineDListDTO>('ca/saveDiscrepancy', params);
+    }
+
+    reassignCa(params: ReassignCaRequestDTO) {
+        return this.doPut<ReassignCaResponseDTO>('ca/reassigCorrectiveAction', params);
+    }
+
+    getCaLetterList(params: CaLetterRequestDTO) {
+        return this.doPut<CaLetterListResponseDTO>('ca/getCaLetterList', params);
+    }
+
+    updateSaveCaLetterRecord(params: CaLetterUpdateSaveRequestDTO) {
+        return this.doPut<CaLetterUpdateSaveResponseDTO>('ca/updateSaveCaLetterRecord', params);
+    }
+    
+    saveCauseCorrectiveAction(params: CalineCaCoListDTO) {
+        return this.doPut<CalineCaCoListDTO>('ca/saveCauseCorrectiveAction', params);
+    }
+    
+    saveTaskPlans(params: CaTaskPlanUpdateDTO, hideLoadPanel?: boolean, sync?: boolean) {
+        if (sync) {
+            return this.doSyncPut<CaTaskPlanListDTO>('ca/saveTaskPlans', params, hideLoadPanel);
+        } else {
+            return this.doPut<CaTaskPlanListDTO>('ca/saveTaskPlans',  params, hideLoadPanel);
+        }
     }
 
     getDefectCodeBasedOnType(params: SimpleCodeRequestDTO) {
