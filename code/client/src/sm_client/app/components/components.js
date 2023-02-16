@@ -1,4 +1,4 @@
-// LINT_TAG C88F2B5D5875E67984E1302952047010175F5C1A43C90ED4D1DC5822AF1E6221
+// LINT_TAG E1DE8994BD6687E947BBB5F1D48B83E30D7E976031EF5A3FA231EC7981A681D7
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
 
@@ -22,7 +22,7 @@ import './serializedTestInspection/snModuleSetup/snParams/snParams';
 // import './complaintHandling/complaintHandling';
 import './transfer/transfer';
 import './dashboard/dashboard';
-import './auditProcess/auditProcess';
+// import './auditProcess/auditProcess';
 import './supplierCategory/supplierCategory';
 import './codeMaintenance/codeMaintenance';
 //import './codeMaintenance/operationCodeOld/operationCode';
@@ -75,7 +75,6 @@ import './auditAdministration/amCommonCriteria/amCommonCriteria';
 // import './auditAdministration/amPassFailCode/amPassFailCode';
 // import './auditAdministration/amEscalation/amEscalation';
 import './codeMaintenance/specificCalibration/specificCalibration';
-import './codeMaintenance/commonCalibration/commonCalibration';
 // import riPriorityByPoLineNumber from './receivingInspection/riProcess/riPriorityByPoLineNumber/riPriorityByPoLineNumber';
 // import riSkipLotGeneral from './riAdministration/riSkipLotGeneral/riSkipLotGeneral';
 // import './ipInspectAdministration/ipGlobalParams1/ipGlobalParams';
@@ -85,7 +84,6 @@ import './ipInspectAdministration/ipMaintenance/ipMaintenance';
 import './ipInspectAdministration/ipMain/ipMain';
 import './statisticalProcessControl/statisticalProcessControl';
 //import './codeMaintenance/assetStatus/assetStatus';
-import './codeMaintenance/commonCalibration/commonCalibration';
 import './codeMaintenance/defaultCalibration/defaultCalibration';
 //import './codeMaintenance/assetInventory/assetInventory';
 //import './codeMaintenance/assetRepair/assetRepair';
@@ -182,7 +180,7 @@ export default angular.module('app.components', [
     'app.projecttoncrapprovalrelation',
     // 'dayofweek',
     'app.traceableelementtransactions',
-    'app.auditprocess',
+    // 'app.auditprocess',
     // 'app.auditscheduling',
     //'app.operationcode',
     'dashboard',
@@ -249,7 +247,6 @@ export default angular.module('app.components', [
     //'app.approvalgroup',
     //'app.dmtype',
     'app.specificcalibration',
-    'app.commoncalibration',
     //'app.assetfamily',
     //'app.dmtypeescalation'
     //'app.assetinventory',

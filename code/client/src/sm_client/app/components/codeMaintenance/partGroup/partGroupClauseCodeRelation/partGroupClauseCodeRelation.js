@@ -1,4 +1,4 @@
-// LINT_TAG B3CC2F963437C6C7F0C9F704794222F5B18507E423A776DCBDEB540362A709B1
+// LINT_TAG AE3305E84FE0B9B5325E60DC69BD272F3060E9137A250C22090A9FBF00D59E5C
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -16,7 +16,7 @@ import PivotGrid from '../../../pivotGrid/pivotGrid';
 // import TipqaUi from '../../common/tipqaui/tipqaUi';
 
 let partgroupclauseCoderelation = angular.module('partgroupclausecoderelation', [
-    'ui.router','dx','ngSanitize','app.common','attachmentBar', 'ui.sortable', 'grid', 'pivotgrid'
+    'ui.router', 'dx', 'ngSanitize', 'app.common', 'attachmentBar', 'ui.sortable', 'grid', PivotGrid.name
     // 'adminuidrawer','tipqauicomponent'
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
@@ -24,11 +24,11 @@ let partgroupclauseCoderelation = angular.module('partgroupclausecoderelation', 
 
         $stateProvider
             .state('app.codemaintenance.partgroup.partgroupclausecoderelation', {
-                url: '/partgroupclausecoderelation',
-                template: '<partgroupclausecoderelation></partgroupclausecoderelation>'
+                "url":      '/partgroupclausecoderelation',
+                "template": '<partgroupclausecoderelation></partgroupclausecoderelation>'
             });
     })
-.directive('partgroupclausecoderelation', partGroupClauseCodeRelationComponent)
-.factory('partGroupClauseCodeRelationService', partGroupClauseCodeRelationService.factory);
+    .directive('partgroupclausecoderelation', partGroupClauseCodeRelationComponent)
+    .factory('partGroupClauseCodeRelationService', partGroupClauseCodeRelationService.factory);
 
 export default partgroupclauseCoderelation;

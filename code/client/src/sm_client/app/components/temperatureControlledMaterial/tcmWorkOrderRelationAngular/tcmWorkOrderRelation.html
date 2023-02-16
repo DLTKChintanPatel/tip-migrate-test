@@ -21,7 +21,7 @@
                     class="form-control ng-pristine ng-valid ng-not-empty ng-touched" [disabled]="isScreenReadOnly"
                     (keydown)="handleKeypressOnParentWorkOrder($event)" capitalize="true" name="tcmWorkOrderParentInput" autocomplete="off" (focus)="helpModalListener(vari[0].PARENT_WORK_ORDER, 'Parent_Work_Order')"/>
                 <span
-                    (click)="(isCreatingNew || domain.currentBuffer.length <= 0) && !isScreenReadOnly && parentWorkOrderFindForm()"
+                    (click)="(isCreatingNew || domain.currentBuffer.length <= 0) && !isScreenReadOnly && openWorkOrderFindForm('parent')"
                     style="pointer-events: auto;cursor:pointer;left: calc(100% + 0px); border: 1px solid #ccc; border-radius: 4px;"
                     class="form-control-feedback" [ngClass]="{'spanDisabled': isScreenReadOnly}">
                     <i class="fa fa-ellipsis-v">
@@ -48,7 +48,7 @@
                     class="form-control ng-pristine ng-valid ng-not-empty ng-touched" [disabled]="isScreenReadOnly"
                     (ngModelChange)="childWorkOrderChanged()" capitalize="true" name="tcmWorkOrderChildInput" autocomplete="off" (focus)="helpModalListener(vari[0].CHILD_WORK_ORDER, 'Child_Work_Order')"/>
                 <span
-                    (click)="!isScreenReadOnly && childWorkOrderFindForm()"
+                    (click)="!isScreenReadOnly && openWorkOrderFindForm('child')"
                     style="pointer-events: auto;cursor:pointer;left: calc(100% + 0px); border: 1px solid #ccc; border-radius: 4px;"
                     class="form-control-feedback" [ngClass]="{'spanDisabled': isScreenReadOnly}">
                     <i class="fa fa-ellipsis-v">
@@ -97,5 +97,10 @@
     </div>
     <ui-view></ui-view>
 </div>
-<!-- <tip-work-order-find-form [lang]="vari[0]" *ngIf="workOrderFindForm.componentLoaded"></tip-work-order-find-form> -->
+<tip-work-order-find-form 
+    [lang]="vari[0]" 
+    *ngIf="workOrderFindForm.componentLoaded"
+    (onOkClicked)="selectParentWorkOrderFind($event)"
+    (onChildOkClicked)="selectChildWorkOrderFind($event)">
+</tip-work-order-find-form>
 <tip-download-file [vari]="vari[0]"></tip-download-file>

@@ -3,6 +3,7 @@ import { NgModule } from "@angular/core";
 import { TransactionLogModule } from "./acAdministration/acGeneral/transactionLog/transactionLog.module";
 import { AcWorkDayModule } from "./acAdministration/acProductSetup/acWorkDay/acWorkDay.module";
 import { LoginIdModule } from "./loginId/loginId.module";
+import { MenuItemAccessModule } from "./menuItemAccessAngular/menuItemAccess.module";
 
 @NgModule({
     imports:[
@@ -10,6 +11,7 @@ import { LoginIdModule } from "./loginId/loginId.module";
         TransactionLogModule,
         AcWorkDayModule,
         LoginIdModule,
+        MenuItemAccessModule
     ],
     declarations: [],
 })

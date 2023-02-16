@@ -1,5 +1,6 @@
+import { BaseDTO } from "./baseDTO.model";
 
-export interface WorkOrderCompleteResponse {
+export interface WorkOrderCompleteResponse extends BaseDTO {
     canClose?: string;
     results?: string[];
     changeOperationStatusToS?: boolean;

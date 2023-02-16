@@ -1,4 +1,4 @@
-// LINT_TAG 710EE8265AF7BAD078EBEADEC0591F0DC2C053DE4DC120474FBA25F695BF2AB
+// LINT_TAG FC676434E5553543DE2A9FFA3178788F05AB2622A067666A73EC5C4CE6A94629
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -15,7 +15,7 @@ import workCenterFind from '../../../../common/workCenterFind/workCenterFind';
 import reassigneeFindForm from '../../../../common/reassigneeFindForm/reassigneeFindForm';
 import routeCodeFindForm from '../../../../common/routeCodeFindForm/routeCodeFindForm';
 import supplierFindForm from '../../../../common/supplierFindForm/supplierFindForm';
-import defectCodeFindForm from '../../../../common/defectCodeFindForm/defectCodeFindForm';
+import DefectcodefindformModule from '../../../../common/defectCodeFindForm/defectCodeFindForm';
 import nonconformanceFindForm from '../../../../common/nonconformanceFindForm/nonconformanceFindForm';
 import projectFindForm from '../../../../common/projectFindForm/projectFindForm';
 import workShiftFindFormModule from '../../../../common/workShiftFindForm/workShiftFindForm';
@@ -26,7 +26,7 @@ let traceableelementtransactionsquery = angular.module( 'traceableelementtransac
     'ui.bootstrap',
     'partnumberfindform', 'operationfindform', 'workorderfindform',
     'factoryfindform', 'workcenterfind', 'locationfindform', 'reassigneefindform',
-    'routecodefindform', 'supplierfindform', 'defectcodefindform', 'nonconformancefindform', 'projectfindform',
+    'routecodefindform', 'supplierfindform', DefectcodefindformModule.name, 'nonconformancefindform', 'projectfindform',
     workShiftFindFormModule.name, assetNumberFindForm.name
 ] )
     .config( ( $stateProvider, $urlRouterProvider )=>{

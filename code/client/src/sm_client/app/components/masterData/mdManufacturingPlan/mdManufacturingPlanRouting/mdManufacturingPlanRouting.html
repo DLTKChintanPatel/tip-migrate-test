@@ -1,37 +1,38 @@
+<!-- --ignore-html-conversion -->
 <div class="white-bk">
     <div class="row">
         <div class="col-md-2">
-            <label class="sr-cat-header-fontsize wrap-lablel" style="width:160px" ng-attr-title="{{vm.vari[0].ROUTING}}">{{vm.vari[0].ROUTING}}</label>
+            <label class="sr-cat-header-fontsize wrap-lablel" style="width:160px" attr.title="{{vari[0].ROUTING}}">{{vari[0].ROUTING}}</label>
         </div>
         <div class="col-md-8">
-            <button class="btn btn-md btn-primary" ng-attr-title="{{vm.vari[0].FIND_ROUTING}}" ng-disabled="!vm.canFindRouting()" ng-click="vm.findRouting()">
-                {{vm.vari[0].FIND_ROUTING}}
+            <button class="btn btn-md btn-primary" attr.title="{{vari[0].FIND_ROUTING}}" [disabled]="!canFindRouting()" (click)="findRouting()">
+                {{vari[0].FIND_ROUTING}}
             </button>
-            <button class="btn btn-md btn-primary" ng-attr-title="{{vm.vari[0].ADD_TO_PLAN}}" ng-disabled="!vm.canAddToPlan()" ng-click="vm.addToPlanClick()">
-                {{vm.vari[0].ADD_TO_PLAN}}
+            <button class="btn btn-md btn-primary" attr.title="{{vari[0].ADD_TO_PLAN}}" [disabled]="!canAddToPlan()" (click)="addToPlanClick()">
+                {{vari[0].ADD_TO_PLAN}}
             </button>
-            <button class="btn btn-md btn-primary" ng-attr-title="{{vm.vari[0].COPY_STEPS}}" ng-disabled="!vm.canCopyPlan()" ng-click="vm.copyPlanClick()">
-                {{vm.vari[0].COPY_STEPS}}
+            <button class="btn btn-md btn-primary" attr.title="{{vari[0].COPY_STEPS}}" [disabled]="!canCopyPlan()" (click)="copyPlanClick()">
+                {{vari[0].COPY_STEPS}}
             </button>
-            <button class="btn btn-md btn-primary" ng-attr-title="{{vm.vari[0].REMOVE_ROUTING}}" ng-disabled="!vm.canRemoveRouting()" ng-click="vm.removeRoutingClick()">
-                {{vm.vari[0].REMOVE_ROUTING}}
+            <button class="btn btn-md btn-primary" attr.title="{{vari[0].REMOVE_ROUTING}}" [disabled]="!canRemoveRouting()" (click)="removeRoutingClick()">
+                {{vari[0].REMOVE_ROUTING}}
             </button>
-            <button class="btn btn-md btn-primary" ng-attr-title="{{vm.vari[0].SPECIFIC_INSTRUCTIONS}}" ng-click="vm.goToMfgSpecificCriteria()" ng-disabled="vm.disableSpecificInstructionFunc()">
-                {{vm.vari[0].SPECIFIC_INSTRUCTIONS}}
+            <button class="btn btn-md btn-primary" attr.title="{{vari[0].SPECIFIC_INSTRUCTIONS}}" (click)="goToMfgSpecificCriteria()" [disabled]="disableSpecificInstructionFunc()">
+                {{vari[0].SPECIFIC_INSTRUCTIONS}}
             </button>
         </div>
         <div class="col-md-2">
             <div class="pull-right">
-                <button class="btn" ng-attr-title="{{vm.vari[0].NEW}}" ng-disabled="!vm.allowCreate()" ng-click="vm.createRouting()" >
+                <button class="btn" attr.title="{{vari[0].NEW}}" [disabled]="!allowCreate()" (click)="createRouting()" >
                     <i class="glyphicon glyphicon-plus noMargin"></i>
                 </button>
-                <button class="btn" ng-attr-title="{{vm.vari[0].SAVE}}" ng-disabled="!vm.canSaveOrCancel()" ng-click="vm.requestSave()">
+                <button class="btn" attr.title="{{vari[0].SAVE}}" [disabled]="!canSaveOrCancel()" (click)="requestSave()">
                     <i class="glyphicon glyphicon-ok noMargin"></i>
                 </button>
-                <button class="btn" ng-attr-title="{{vm.vari[0].CANCEL}}" ng-disabled="!vm.canSaveOrCancel()" ng-mousedown="vm.cancelRouting()">
+                <button class="btn" attr.title="{{vari[0].CANCEL}}" [disabled]="!canSaveOrCancel()" (mousedown)="cancelRouting()">
                     <i class="glyphicon glyphicon-remove noMargin"></i>
                 </button>
-                <button class="btn" ng-attr-title="{{vm.vari[0].AUDIT_TRAIL}}" ng-disabled="!vm.canAudit()" ng-click="vm.openAuditHistory()" ng-hide="vm.userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'">
+                <button class="btn" attr.title="{{vari[0].AUDIT_TRAIL}}" [disabled]="!canAudit()" (click)="openAuditHistory()" [hidden]="userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'">
                     <i class="fa fa-history noMargin"></i>
                 </button>
             </div>
@@ -42,22 +43,22 @@
     <div class="row"> 
         <div class="col-md-12">  
             <ul class="nav nav-tabs" role="tablist">
-                <li id="routing" role="presentation" ui-sref-active="active" style="max-width:18em">
-                    <a id="tab_2" ng-attr-title="{{vm.vari[0].ROUTING}}" class="inner_tab wrap-lablel" ui-sref="app.masterdata.mdmanufacturingplan.mdmanufacturingplanrouting.mdmanufacturingplanroutingroute"
+                <li id="routing" role="presentation" uiSrefActive="active" style="max-width:18em">
+                    <a id="tab_2" attr.title="{{vari[0].ROUTING}}" class="inner_tab wrap-lablel" uiSref="app.masterdata.mdmanufacturingplan.mdmanufacturingplanrouting.mdmanufacturingplanroutingroute"
                         aria-controls="" role="tab">
-                            {{vm.vari[0].ROUTING}}
+                            {{vari[0].ROUTING}}
                         </a>
                 </li>
-                <li id="stepRelation" role="presentation" ui-sref-active="active" style="max-width:18em">
-                    <a id="tab_3" ng-attr-title="{{vm.vari[0].OPERATION_STEP_RELATION}}" class="inner_tab wrap-lablel" ui-sref="app.masterdata.mdmanufacturingplan.mdmanufacturingplanrouting.mdmanufacturingplanroutingopstep"
+                <li id="stepRelation" role="presentation" uiSrefActive="active" style="max-width:18em">
+                    <a id="tab_3" attr.title="{{vari[0].OPERATION_STEP_RELATION}}" class="inner_tab wrap-lablel" uiSref="app.masterdata.mdmanufacturingplan.mdmanufacturingplanrouting.mdmanufacturingplanroutingopstep"
                         aria-controls="" role="tab">
-                            {{vm.vari[0].OPERATION_STEP_RELATION}}
+                            {{vari[0].OPERATION_STEP_RELATION}}
                         </a>
                 </li>
-                <li id="approvals" role="presentation" ui-sref-active="active" style="max-width:18em">
-                    <a id="tab_3" ng-attr-title="{{vm.vari[0].APPROVALS}}" class="inner_tab wrap-lablel" ui-sref="app.masterdata.mdmanufacturingplan.mdmanufacturingplanrouting.mdmanufacturingplanroutingapprovals"
+                <li id="approvals" role="presentation" uiSrefActive="active" style="max-width:18em">
+                    <a id="tab_3" attr.title="{{vari[0].APPROVALS}}" class="inner_tab wrap-lablel" uiSref="app.masterdata.mdmanufacturingplan.mdmanufacturingplanrouting.mdmanufacturingplanroutingapprovals"
                         aria-controls="" role="tab">
-                            {{vm.vari[0].APPROVALS}}
+                            {{vari[0].APPROVALS}}
                         </a>
                 </li>
             </ul>
@@ -72,10 +73,10 @@
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
         <div class="modal-content">
             <div class="modal-body">
-                {{vm.warningMessage}}
+                {{warningMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vm.vari[0].OK}}</button>
+                <button type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vari[0].OK}}</button>
             </div>
         </div>
     </div>
@@ -86,11 +87,11 @@
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
         <div class="modal-content">
             <div class="modal-body">
-                {{vm.warningMessage}}
+                {{warningMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vm.vari[0].NO}}</button>
-                <button type="button" class="btn-sm btn-primary" ng-click="vm.modelYes()" data-dismiss="modal">{{vm.vari[0].YES}}</button>
+                <button type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vari[0].NO}}</button>
+                <button type="button" class="btn-sm btn-primary" (click)="modelYes()" data-dismiss="modal">{{vari[0].YES}}</button>
             </div>
         </div>
     </div>
@@ -101,18 +102,18 @@
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title text-center">{{vm.vari[0].ROUTING_HISTORY}}</h5>
+                <h5 class="modal-title text-center">{{vari[0].ROUTING_HISTORY}}</h5>
             </div>
             <div class="modal-body">
                 <ul class="nav nav-tabs" role="tablist">
-                    <li role="presentation" class="active"  ui-sref-active="active" style="max-width:14em">
-                        <a ng-attr-title="{{vm.vari[0].ROUTE_CODE_HISTORY}}" href="#historyRouteCode" data-toggle="tab" class="inner_tab wrap-lablel" aria-controls="tab_disposition" role="tab">
-                            {{vm.vari[0].ROUTE_CODE_HISTORY}}
+                    <li role="presentation" class="active"  uiSrefActive="active" style="max-width:14em">
+                        <a attr.title="{{vari[0].ROUTE_CODE_HISTORY}}" href="#historyRouteCode" data-toggle="tab" class="inner_tab wrap-lablel" aria-controls="tab_disposition" role="tab">
+                            {{vari[0].ROUTE_CODE_HISTORY}}
                         </a>
                     </li>
-                    <li role="presentation"  ui-sref-active="active" style="max-width:14em">
-                        <a ng-attr-title="{{vm.vari[0].OPERATION_STEP_RELATION}}" href="#historyOpSteps" data-toggle="tab" class="inner_tab wrap-lablel" aria-controls="tab_disposition" role="tab">
-                            {{vm.vari[0].OPERATION_STEP_RELATION}}
+                    <li role="presentation"  uiSrefActive="active" style="max-width:14em">
+                        <a attr.title="{{vari[0].OPERATION_STEP_RELATION}}" href="#historyOpSteps" data-toggle="tab" class="inner_tab wrap-lablel" aria-controls="tab_disposition" role="tab">
+                            {{vari[0].OPERATION_STEP_RELATION}}
                         </a>
                     </li>
                 </ul>
@@ -121,31 +122,33 @@
                     <div id="historyRouteCode" class="tab-pane fade in active">
                         <div class="row">
                             <div class="col-sm-12">
-                                <tipgrid
-                                    gridcontainer="vm.historyRouteCodeGridContainer"
-                                    gridconfig="vm.historyRouteCodeGridConfig"
-                                    results="vm.historyRouteCodeGridData"
-                                    gridcanedit="false">
-                                </tipgrid>
+                                <tip-grid-angular #historyRouteCodeGrid
+                                    [gridContainer]="historyRouteCodeGridContainer"
+                                    [gridConfig]="historyRouteCodeGridConfig"
+                                    [results]="historyRouteCodeGridData"
+                                    >
+                                </tip-grid-angular>
                             </div>
                         </div>
                     </div>
+                    <!-- [stateGenericName]="historyRouteCodeGridGenericName"
+                    [stateGenericName]="historyOpStepsGridGenericName" -->
                     <div id="historyOpSteps" class="tab-pane">
                         <div class="row">
                             <div class="col-sm-12">
-                                <tipgrid
-                                    gridcontainer="vm.historyOpStepsGridContainer"
-                                    gridconfig="vm.historyOpStepsGridConfig"
-                                    results="vm.historyOpStepsGridData"
-                                    gridcanedit="false">
-                                </tipgrid>
+                                <tip-grid-angular #historyOpStepGrid
+                                    [gridContainer]="historyOpStepsGridContainer"
+                                    [gridConfig]="historyOpStepsGridConfig"
+                                    [results]="historyOpStepsGridData"
+                                    >
+                                </tip-grid-angular>
                             </div>
                         </div>
                     </div>
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vm.vari[0].OK}}</button>
+                <button type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vari[0].OK}}</button>
             </div>
         </div>
     </div>
@@ -156,38 +159,42 @@
     <div class="modal-dialog" role="document">
         <div class="modal-content" style="min-width: 750px;">
             <div class="modal-header">
-                <h5 class="modal-title text-center">{{vm.vari[0].SELECT_ROUTING_STEPS}}</h5>
+                <h5 class="modal-title text-center">{{vari[0].SELECT_ROUTING_STEPS}}</h5>
             </div>
             <div class="modal-header">
                 <div class="row">
                     <div class="col-sm-12">
                         <div class="pull-left">
-                            <h5 class="text-center">{{vm.vari[0].STEP_ORDER_AND_SUB_STEP_ORDER_CAN_BE_EDITED}}</h5>
+                            <h5 class="text-center">{{vari[0].STEP_ORDER_AND_SUB_STEP_ORDER_CAN_BE_EDITED}}</h5>
                         </div>
                         <div class="pull-right">
-                            <button class="btn btn-md btn-sm btn-primary" ng-disabled = "!vm.enableEditOption" ng-click="vm.saveTempCopySteps()">{{vm.vari[0].SAVE}}</button>
-                            <button class="btn btn-md btn-sm btn-primary" ng-disabled = "!vm.enableEditOption" ng-click="vm.cancelTempCopySteps()">{{vm.vari[0].CANCEL}}</button>
+                            <button class="btn btn-md btn-sm btn-primary" [disabled] = "!enableEditOption" (click)="saveTempCopySteps()">{{vari[0].SAVE}}</button>
+                            <button class="btn btn-md btn-sm btn-primary" [disabled] = "!enableEditOption" (click)="cancelTempCopySteps()">{{vari[0].CANCEL}}</button>
                         </div>
                     </div>
                 </div>
             </div>
             <div class="modal-body">
-                <tipgrid
-                    gridcontainer="vm.selectRouteStepsGridContainer"
-                    gridconfig="vm.selectRouteStepsGridConfig"
-                    results="vm.selectRouteStepsGridData"
-                    gridcanedit="true">
-                </tipgrid>
+                <tip-grid-angular #selectRouteStepGrid
+                    [gridContainer]="selectRouteStepsGridContainer"
+                    [gridConfig]="selectRouteStepsGridConfig"
+                    [stateGenericName]="selectRouteStepsGridGenericName"
+                    [results]="selectRouteStepsGridData"
+                    >
+                </tip-grid-angular>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-disabled = "vm.enableEditOption">{{vm.vari[0].CANCEL}}</button>
-                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-click="vm.continueCopyRoute()" ng-disabled = "vm.enableEditOption">{{vm.vari[0].OK}}</button>
+                <button type="button" class="btn btn-primary" data-dismiss="modal" [disabled] = "enableEditOption">{{vari[0].CANCEL}}</button>
+                <button type="button" class="btn btn-primary" data-dismiss="modal" (click)="continueCopyRoute()" [disabled] = "enableEditOption">{{vari[0].OK}}</button>
             </div>
         </div>
     </div>
 </div>
 
-<tiproutecodefindform lang='vm.vari[0]' pagescope='vm'></tiproutecodefindform>
-<sferoutingmassupdateworkorder lang="vm.vari[0]" pagescope="vm"></sferoutingmassupdateworkorder>
+<tip-route-code-find-form [lang]='vari[0]' (onOkClicked)="routeCodeFindFormGridClickOK($event)"></tip-route-code-find-form>
+<!-- Not migrated yet 
+<sferoutingmassupdateworkorder lang="vari[0]"></sferoutingmassupdateworkorder> -->
 <!--Operation find form-->
-<tipoperationfindform lang="vm.vari[0]" pagescope="vm"></tipoperationfindform>
+
+
+<tip-operation-find-form [lang]="vari[0]" style="z-index: 1070;"></tip-operation-find-form>
