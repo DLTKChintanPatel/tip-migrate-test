@@ -1060,7 +1060,7 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
             this.validatingSkillLevelValueSn = params.valueSn;
             params.screenIsViewOnly = this.domain.IPAccess != 'E';
             this.findFormLoaded.skillValidation = true;
-            this.skillValidationFindForm.loadComponent().then((element)=>{
+            this.skillValidationFindForm.loadComponent().then((element) => {
                 element.checkSkillValidation(params);
             });
 

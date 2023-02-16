@@ -507,7 +507,7 @@
 </tip-info-drill-down>
 
 
-<tip-skill-validation [lang]="vari[0]" *ngIf="skillLevelValidation.componentLoaded">
+<tip-skill-validation [lang]="vari[0]" *ngIf="skillValidationFindForm.componentLoaded" (onOkClicked) = "skillValidationDone($event)">
 
 </tip-skill-validation>
 
