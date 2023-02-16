@@ -1456,8 +1456,6 @@ import { TcmExcludedLocationCodeRequestDTO } from "./dto/tcmExcludedLocationCode
 import { TcmExcludedLocationCodeResponseDTO } from "./dto/tcmExcludedLocationCodeResponseDTO.model";
 import { SpcSetupSaveResponseDTO } from "./dto/spcSetupSaveResponseDTO.model";
 import { SpcSetupSaveRequestDTO } from "./dto/spcSetupSaveRequestDTO.model";
-import { SpcSetupListRequestDTO } from "./dto/spcSetupListRequestDTO.model";
-import { SpcSetupListResponseDTO } from "./dto/spcSetupListResponseDTO.model";
 import { SaveOrUpdateSrLetterDistributionRequestDTO } from './dto/saveOrUpdateSrLetterDistributionRequestDTO.model';
 import { SaveOrUpdateSrLetterDistributionResponseDTO } from './dto/saveOrUpdateSrLetterDistributionResponseDTO.model';
 import { SrLetterDistributionListRequestDTO } from './dto/srLetterDistributionListRequestDTO.model';
@@ -1836,6 +1834,76 @@ import { GetRiTransactListRequestDTO } from './dto/getRiTransactListRequestDTO.m
 import { GetRiTransactListResponseDTO } from './dto/getRiTransactListResponseDTO.model';
 import { CaClsLetterRequestDTO } from './dto/caClsLetterRequestDTO.model';
 import { CaClsLetterResponseDTO } from './dto/caClsLetterResponseDTO.model';
+import { GProcessCodeByOperationRequestDTO } from './dto/gProcessCodeByOperationRequestDTO.model';
+import { GProcessCodeResponseDTO } from './dto/gProcessCodeResponseDTO.model';
+import { IpCheckSkipLotRecordRequestDTO } from './dto/ipCheckSkipLotRecordRequestDTO.model';
+import { IpRecordDeleteRequestDTO } from './dto/ipRecordDeleteRequestDTO.model';
+import {IPInspectionResponseDTO} from "./dto/iPInspectionResponseDTO.model";
+import {IpFaiDetaillistRequestDTO} from "./dto/ipFaiDetaillistRequestDTO.model";
+import {IpFaiDetaillistResponseDTO} from "./dto/ipFaiDetaillistResponseDTO.model";
+import {InsertCommonCriteriaRequestDTO} from "./dto/insertCommonCriteriaRequestDTO.model";
+import {InsertCommonCriteriaResponseDTO} from "./dto/insertCommonCriteriaResponseDTO.model";
+import {DeleteInspectionRowRequestDTO} from "./dto/deleteInspectionRowRequestDTO.model";
+import {ToolNumberEnteredValidateResponseDTO} from "./dto/toolNumberEnteredValidateResponseDTO.model";
+import {ToolNumberEnteredValidateRequestDTO} from "./dto/toolNumberEnteredValidateRequestDTO.model";
+import {IpToolUsageDTO} from "./dto/ipToolUsageDTO.model";
+import {IpToolUsageSaveResponseDTO} from "./dto/ipToolUsageSaveResponseDTO.model";
+import {SaveInspectionRowRequestDTO} from "./dto/saveInspectionRowRequestDTO.model";
+import {SingleCommonCriteriaLookupRequestDTO} from "./dto/singleCommonCriteriaLookupRequestDTO.model";
+import {SingleCommonCriteriaLookupResponseDTO} from "./dto/singleCommonCriteriaLookupResponseDTO.model";
+import {AddCommonCriteriaRequestDTO} from "./dto/addCommonCriteriaRequestDTO.model";
+import {GetCustomDataCalcRunTimeDataRequestDTO} from "./dto/getCustomDataCalcRunTimeDataRequestDTO.model";
+import {GetCustomDataCalcRunTimeDataResponseDTO} from "./dto/getCustomDataCalcRunTimeDataResponseDTO.model";
+import {SaveIpNumCustDataCalcHistRequestDTO} from "./dto/saveIpNumCustDataCalcHistRequestDTO.model";
+import {SaveIpNumCustDataCalcHistResponseDTO} from "./dto/saveIpNumCustDataCalcHistResponseDTO.model";
+import {IpBlankCritRequestDTO} from "./dto/ipBlankCritRequestDTO.model";
+import {IpCriteriaListResponseDTO} from "./dto/ipCriteriaListResponseDTO.model";
+import {InspectListRequestDTO} from "./dto/inspectListRequestDTO.model";
+import {InspectListResponseDTO} from "./dto/inspectListResponseDTO.model";
+import {GetTotalNcQtyForLinkedNCRequestDTO} from "./dto/getTotalNcQtyForLinkedNCRequestDTO.model";
+import {GetTotalNcQtyForLinkedNCResponseDTO} from "./dto/getTotalNcQtyForLinkedNCResponseDTO.model";
+import {IpNcHistoryRequestDTO} from "./dto/ipNcHistoryRequestDTO.model";
+import {IpNcHistoryResponseDTO} from "./dto/ipNcHistoryResponseDTO.model";
+import {NonconformListByWorkorderRequestDTO} from "./dto/nonconformListByWorkorderRequestDTO.model";
+import {NonconformListRequestDTO} from "./dto/nonconformListRequestDTO.model";
+import {UpperLowerPartRevRequestDTO} from "./dto/upperLowerPartRevRequestDTO.model";
+import {NonconformListByWorkorderResponseDTO} from "./dto/nonconformListByWorkorderResponseDTO.model";
+import {UpperLowerPartRevResponseDTO} from "./dto/upperLowerPartRevResponseDTO.model";
+import {TcGetResponseDTO} from "./dto/tcGetResponseDTO.model";
+import {TcGetLowerRequestDTO} from "./dto/tcGetLowerRequestDTO.model";
+import NonconformanceListRequestDto from "./dataTransferObject/nonconformanceListRequestDto";
+import {NonconformanceListRequestDTO} from "./dto/nonconformanceListRequestDTO.model";
+import {NonconformanceListResponseDTO} from "./dto/nonconformanceListResponseDTO.model";
+import {SpcSetupListRequestDTO} from "./dto/spcSetupListRequestDTO.model";
+import {SpcSetupListResponseDTO} from "./dto/spcSetupListResponseDTO.model";
+import {SpcNumResultsRegisterResponseDTO} from "./dto/spcNumResultsRegisterResponseDTO.model";
+import {IPInspectionTraceHistListResponseDTO} from "./dto/iPInspectionTraceHistListResponseDTO.model";
+import {SpcNumResultsRegisterRequestDTO} from "./dto/spcNumResultsRegisterRequestDTO.model";
+import {IPInspectionTraceHistRequestDTO} from "./dto/iPInspectionTraceHistRequestDTO.model";
+import {SpcSessionUpdateResponseDTO} from "./dto/spcSessionUpdateResponseDTO.model";
+import {TcCreateResponseDTO} from "./dto/tcCreateResponseDTO.model";
+import {SpcSessionUpdateRequestDTO} from "./dto/spcSessionUpdateRequestDTO.model";
+import {TcCreateRequestDTO} from "./dto/tcCreateRequestDTO.model";
+import { InspectListRequestForPartNumberDTO } from './dto/inspectListRequestForPartNumberDTO.model';
+import { IPFaiRecordRequestDTO } from './dto/iPFaiRecordRequestDTO.model';
+import { IPWorkOrderSerialListRequestDTO } from './dto/iPWorkOrderSerialListRequestDTO.model';
+import { SerialMapDTO } from './dto/serialMapDTO.model';
+import { WorkOrderSnOperationsListRequestDTO } from './dto/workOrderSnOperationsListRequestDTO.model';
+import { WorkOrderSnOperationsListResponseDTO } from './dto/workOrderSnOperationsListResponseDTO.model';
+import { SerialDispositionRequestDTO } from './dto/serialDispositionRequestDTO.model';
+import { SerialListResponseDTO } from './dto/serialListResponseDTO.model';
+import { IpCustomDataGetRequestDTO } from './dto/ipCustomDataGetRequestDTO.model';
+import { IpCustomDataGetResponseDTO } from './dto/ipCustomDataGetResponseDTO.model';
+import { IpCustomDataSaveRequestDTO } from './dto/ipCustomDataSaveRequestDTO.model';
+import { AutoFillInspectionProcessCodeRequestDTO } from './dto/autoFillInspectionProcessCodeRequestDTO.model';
+import { ItemMasterHoldListResponseDTO } from './dto/itemMasterHoldListResponseDTO.model';
+import {firstValueFrom} from "../../utils/observableUtils";
+import { IPInspectDetailRequestDTO } from './dto/iPInspectDetailRequestDTO.model';
+import { IPInstructionsListRequestDTO } from './dto/iPInstructionsListRequestDTO.model';
+import { IPInstructionsListResponseDTO } from './dto/iPInstructionsListResponseDTO.model';
+import { NonconformanceLinkedCreateRequestDTO } from './dto/nonconformanceLinkedCreateRequestDTO.model';
+import { TraceableElementDTO } from './dto/traceableElementDTO.model';
+import { DefectDTO } from './dto/defectDTO.model';
 import { UserSettingsRequestDTO } from './dto/userSettingsRequestDTO.model';
 import { UserSettingsResponseDTO } from './dto/userSettingsResponseDTO.model';
 import { SFQuerySetupResponseDTO } from './dto/sFQuerySetupResponseDTO.model';
@@ -1938,6 +2006,10 @@ import { validatePartNumAndPopulateRequestDTO } from './dto/validatePartNumAndPo
 import { validatePartNumAndPopulateResponseDTO } from './dto/validatePartNumAndPopulateResponseDTO.model';
 import { GetSfePriorityRequestDTO } from './dto/getSfePriorityRequestDTO.model';
 
+import { snSetupResponseDTO } from './dto/snSetupResponseDTO.model';
+import { InspectionMemoRequestDTO } from './dto/inspectionMemoRequestDTO.model';
+import { IpReverseRequestDTO } from './dto/ipReverseRequestDTO.model';
+import { IpModifyKeyDataRequestDTO } from './dto/ipModifyKeyDataRequestDTO.model';
 
 
 const HTTP = new WeakMap();
@@ -6109,7 +6181,7 @@ export class AngularDataService {
         return this.doPut<ExportLicenseGetResponseDTO>('exportLicense/get', params);
     }
 
-getExportLicenseAuditTrailData(params: ExportLicenseGetRequestDTO) {
+    getExportLicenseAuditTrailData(params: ExportLicenseGetRequestDTO) {
         return this.doPut<ExportLicenseAuditTrailListResponseDTO>('exportLicense/auditTrailList', params);
     }
 
@@ -8325,6 +8397,266 @@ getExportLicenseAuditTrailData(params: ExportLicenseGetRequestDTO) {
 
     deleteSfePriority(params: UpdateOrSaveSfePriorityRequestDTO) {
         return this.doPut<BaseDTO>("deleteSfePriority", params);
+    }
+
+    deleteIpRecord(params: IpRecordDeleteRequestDTO) {
+        return this.doPut<BaseDTO>("IPInspection/deleteIpRecord", params);
+    }
+
+    getProcessCodeByOperationStep(params: GProcessCodeByOperationRequestDTO) {
+        return this.doPut<GProcessCodeResponseDTO>('ip/getProcessCodeByOperationStep', params);
+    }
+
+    ipCheckSkipLotRecord(params: IpCheckSkipLotRecordRequestDTO) {
+        return this.doPut<IpSkipLotSaveUpdateRequestResponseDTO>('ip/ipCheckSkipLotRecord', params);
+    }
+
+    updateIpRecord(params: IPInspectionResponseDTO) {
+        return this.doPut<IPInspectionResponseDTO>('ip/update', params);
+    }
+
+    getIpFaiDetailList(params: IpFaiDetaillistRequestDTO) {
+        return this.doPut<IpFaiDetaillistResponseDTO>('IPInspection/getIpFaiDetailList', params);
+    }
+
+    getAttachment(params: AttachmentRequestDTO ) {
+        return this.doPut<AttachmentResponseDTO>('getAttachment', params);
+    }
+
+    ipInsertCommonCriteria(params: InsertCommonCriteriaRequestDTO) {
+        return this.doPut<InsertCommonCriteriaResponseDTO>('IPInspection/insertcommoncriteria', params);
+    }
+
+    ipDeleteCriteria(params: DeleteInspectionRowRequestDTO) {
+        return this.doPut<DeleteInspectionRowRequestDTO>('IPInspection/delete', params);
+    }
+
+    validateToolNumber(toolNum : string, gageValidate: string) {
+        const params: ToolNumberEnteredValidateRequestDTO = {
+            "toolNum":            toolNum,
+            "gageValidate":       gageValidate,
+            "businessUnit":       this.getUser().getUserData().businessUnit,
+            "masterBusinessUnit": this.getUser().getUserData().masterBusinessUnit
+        };
+        return this.doPut<ToolNumberEnteredValidateResponseDTO>('tools/validateToolNumberEntered', params, false);
+    }
+    ipSaveTool(params: IpToolUsageDTO) {
+        return this.doPut<IpToolUsageSaveResponseDTO>('IPInspection/saveTool', params, true);
+    }
+
+    ipDeleteTool(params: IpToolUsageDTO) {
+        return this.doPut<BaseDTO>('IPInspection/deleteTool', params, true);
+    }
+
+    ipInspectionSave(params: SaveInspectionRowRequestDTO) {
+        return this.doPut<SaveInspectionRowRequestDTO>('IPInspection/save', params);
+    }
+
+    getSingleCommonCriteriaLookup(qryParms : SingleCommonCriteriaLookupRequestDTO) {
+        return this.doPut<SingleCommonCriteriaLookupResponseDTO>('singleCommonCriteriaLookup', qryParms);
+    }
+
+    setInsertCommonCriteria(qryParms: InsertCommonCriteriaRequestDTO) {
+        return this.doPut<InsertCommonCriteriaResponseDTO>('IPInspection/insertcommoncriteria', qryParms);
+    }
+
+    addIpCommonCriteria(params: AddCommonCriteriaRequestDTO) {
+        return this.doPut<InsertCommonCriteriaResponseDTO>('ipInspection/addCommonCriteria', params);
+    }
+    getCustomDataCalcRunTimeData(params: GetCustomDataCalcRunTimeDataRequestDTO) {
+        return this.doPut<GetCustomDataCalcRunTimeDataResponseDTO>('ip/getCustomDataCalcRunTimeData', params);
+    }
+
+    saveIpNumCustomDataCalcHist(params: SaveIpNumCustDataCalcHistRequestDTO) {
+        return this.doPut<SaveIpNumCustDataCalcHistResponseDTO>('ip/saveIpNumCustomDataCalcHist', params);
+    }
+
+    modifyBlankIpCriteria(params: IpBlankCritRequestDTO) {
+        return this.doPut<IpCriteriaListResponseDTO>('ip/modifyBlankIpCrit', params);
+    }
+    getIpInspectList(params: InspectListRequestDTO) {
+        return this.doPut<InspectListResponseDTO>('IPInspectList', params);
+    }
+    queryIPInspectList(params: QueryRequestDTO) {
+        return this.doPut<InspectListResponseDTO>('ip/queryIPInspectList', params);
+    }
+    getTotalNcQtyForLinkedNC(params: GetTotalNcQtyForLinkedNCRequestDTO) {
+        return this.doPut<GetTotalNcQtyForLinkedNCResponseDTO>('nc/getTotalNcQtyForLinkedNC', params);
+    }
+
+    getIpNcHistory(params: IpNcHistoryRequestDTO) {
+        return this.doPut<IpNcHistoryResponseDTO>('IPInspection/getIpNcHistory', params);
+    }
+
+    getNonconformListByWorkorder(params: NonconformListByWorkorderRequestDTO) {
+        return this.doPut<NonconformListByWorkorderResponseDTO>('nc/getNonconformListByWorkorder', params);
+    }
+
+    getNonconformList(params: NonconformListRequestDTO) {
+        return this.doPut<NonconformListResponseDTO>('nc/getNonconformList', params);
+    }
+
+    getConfigurationPartRev(params: UpperLowerPartRevRequestDTO) {
+        return this.doPut<UpperLowerPartRevResponseDTO>('tc/getConfigurationPartRev', params);
+    }
+
+    getConfigurationForNonTraceableIP(params: TcGetLowerRequestDTO) {
+        return this.doPut<TcGetResponseDTO>('tc/getConfigurationForNonTraceableIP', params);
+    }
+
+    getOpenNcData(params: NonconformanceListRequestDTO) {
+       // request: NonconformanceListRequestDto;
+        //request = new NonconformanceListRequestDto();
+        // request.orderNum = orderNum;
+        // request.serialNumber = serialNumber;
+        // request.businessUnit = businessUnit;
+        // request.masterBusinessUnit = this.getUser().getUserData().masterBusinessUnit;
+
+        return this.doPut<NonconformanceListResponseDTO>('getOpenNcData', params, true);
+    }
+
+    saveOrUpdateSpcSession(params : SpcSessionUpdateRequestDTO) {
+        return this.doPut<SpcSessionUpdateResponseDTO>('spc/updateSaveSession', params);
+    }
+
+    registerSpcNumResults(params: SpcNumResultsRegisterRequestDTO) {
+        return this.doPut<SpcNumResultsRegisterResponseDTO>('spc/registerNumResults', params);
+    }
+
+    getSpcSetup(params: SpcSetupListRequestDTO) {
+        return this.doPut<SpcSetupListResponseDTO>('spc/getSpcSetup', params);
+    }
+
+    getTraceHistoryList(params: IPInspectionTraceHistRequestDTO) {
+        return this.doPut<IPInspectionTraceHistListResponseDTO>('ip/getTraceHistoryList', params);
+    }
+    checkSerialsForNcHoldStatus(params: NcWorkflowHoldStatusRequestDTO) {
+        return this.doPut<NcWorkflowHoldStatusResponseDTO>('nc/checkSerialsForNcHoldStatus', params);
+    }
+
+    createTc(params: TcCreateRequestDTO) {
+        return this.doPut<TcCreateResponseDTO>('tc/create', params);
+    }
+
+    findFaiIpRecords(params: IPFaiRecordRequestDTO) {
+        return this.doPut<IpFaiDetaillistResponseDTO>('ip/findFaiRecord', params);
+    }
+
+
+    getIPInspectListForPartNumber(partNumber: string) {
+        const params: InspectListRequestForPartNumberDTO = {
+            "partNumber": partNumber
+        };
+        return this.doPut<InspectListResponseDTO>('ip/getIPInspectListForPartNumber', params, true);
+    }
+
+    getNCListForPartNumber(partNumber: string, isShowLimitedRecord?: boolean, ncStatus?: string) {
+        const params: NonconformanceListRequestDTO = {
+            "partNum":            partNumber,
+            "businessUnit":       this.getUser().getUserData().businessUnit,
+            "masterBusinessUnit": this.getUser().getUserData().masterBusinessUnit,
+            "showLimitedRecord":  isShowLimitedRecord,
+            "ncStatus":           ncStatus
+        };
+        return this.doPut<NonconformanceListResponseDTO>('getNonconformanceList', params, true);
+    }
+
+    getWorkOrderSerialList(params: IPWorkOrderSerialListRequestDTO) {
+        return this.doPut<SerialMapDTO>('ip/woSerialList', params);
+    }
+
+    getNotCompleteSnOperations(params: WorkOrderSnOperationsListRequestDTO) {
+        return this.doPut<WorkOrderSnOperationsListResponseDTO>('sf/getNoncompleteSnOperations', params);
+    }
+
+    getSerialDispositionFail(params: SerialDispositionRequestDTO) {
+        return this.doPut<SerialListResponseDTO>('serial/dispositionFail', params);
+    }
+
+    getSavedCustomElementDataForIp(params: IpCustomDataGetRequestDTO) {
+        return this.doPut<IpCustomDataGetResponseDTO>('ip/dataCapture/getSavedData', params);
+    }
+
+    saveCustomElementDataForIp(params: IpCustomDataSaveRequestDTO) {
+        return this.doPut<CustomElementSaveResponseDTO>('ip/dataCapture/saveData', params);
+    }
+
+    getAutoFillingInspectionProcessCodes(params: AutoFillInspectionProcessCodeRequestDTO) {
+        return this.doPut<GetProcessCodesResponseDTO>('ip/getAutoFillingInspectionProcessCodes', params);
+    }
+
+    getItemMasterHoldList(params: ItemMasterHoldRequestDTO) {
+        return this.doPut<ItemMasterHoldListResponseDTO>('itemMaster/getItemMasterHoldList', params);
+    }
+
+    getIpInspectionDetails(qryParms: IPInspectDetailRequestDTO) {
+        return this.doPut<IPInspectionResponseDTO>('ip/inspectDetail', qryParms);
+    }
+
+    getIPInstructionsTextList(qryParms: IPInstructionsListRequestDTO) {
+        return this.doPut<IPInstructionsListResponseDTO>('IPInspection/instructionslist', qryParms);
+    }
+
+    appendToNonconformance(ncNumber: string, businessUnit: string, loginId: string, ipsn: number, defects: DefectDTO[],
+        traceableElements: TraceableElementDTO[], operationCode: string, stepOrder: number, stepOrderSub: number) {
+        const params: NonconformanceLinkedCreateRequestDTO = {
+            "ncnumber":          ncNumber,
+            "businessUnit":      businessUnit,
+            "loginId":           loginId,
+            "modLinkSn":         ipsn,
+            "defects":           defects,
+            "traceableElements": traceableElements,
+            "operationCode":     operationCode,
+            "stepOrder":         stepOrder,
+            "stepOrderSub":      stepOrderSub,
+            "isFromSFE":         true
+        };
+        return this.doPut<boolean>('appendToNonconformance', params, true);
+    }
+
+    reverseNonconformance(ncNumber: string, businessUnit: string, loginId: string) {
+        const params: NonconformanceGetRequestDTO = {
+            "ncnumber":     ncNumber,
+            "businessUnit": businessUnit,
+            "loginId":      loginId
+        };
+        return this.doPut<boolean>('reverseNonconformance', params, true);
+    }
+
+    getUserPref(params: UserSettingsRequestDTO) {
+        return this.doPut<UserSettingsResponseDTO>('web/getUserPreferences', params);
+    }
+
+    getSnSetup() {
+        return this.doPut<snSetupResponseDTO>('sf/snSetup');
+    }
+
+    getIpInspectionDetailsMemo(qryParms: InspectionMemoRequestDTO) {
+        return this.doPut<MemoResponseDTO>('IPInspection/memotext', qryParms, true);
+    }
+
+    uploadIpCriteriaResults(params: QIFUploadDTO) {
+        return this.doPut<SaveInspectionRowRequestDTO>("ip/uploadIpCriteriaResults", params);
+    }
+
+    reverseInspectionRecord(params: IpReverseRequestDTO) {
+        return this.doPut<BaseDTO>("ip/reverseInspectionRecord", params);
+    }
+
+    updateIpKeyData(params: IpModifyKeyDataRequestDTO) {
+        return this.doPut<SuccessDTO>('ip/modifyKeyData', params);
+    }
+
+    createIpRecord(params: IPInspectionResponseDTO) {
+        return this.doPut<IPInspectionResponseDTO>('ip/create', params);
+    }
+
+    unlockIP(params: SaveInspectionRowRequestDTO, cleanup) {
+        if (cleanup) {
+            return this.doSyncPut<RecordLockingResponseDTO>('ip/unlockLogout', params);
+        } else {
+            return this.doPut<RecordLockingResponseDTO>('Inspection/Unlock', params);
+        }
     }
 
 

@@ -38,7 +38,6 @@ import './shopFloorExecution/shopFloorExecution';
 import './supplierManagement/supplierManagement';
 import './dashboard/dataManager/dataManager';
 import './dashboard/chartWizard/chartWizard';
-import './ipInspect/ipInspect';
 import './fai/fai';
 import './snTestInspectionTracebleConfigMaintenance/snTestInspTcMaintenance';
 import './documentViewer/documentViewer';
@@ -198,7 +197,6 @@ export default angular.module('app.components', [
     'chartWizard',
     'app.shopfloorexecution',
     'app.sfedashboard',
-    'app.ipinspect',
     stepOrderFindFormModule.name, // added to ignore stepOrderFindFormModule not found in ipInspect
     'app.fai',
     serialAssign.name,

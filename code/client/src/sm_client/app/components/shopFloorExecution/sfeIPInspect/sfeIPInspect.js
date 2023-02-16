@@ -29,7 +29,7 @@ import sfeIpInspectIdent from './sfeIpInspectIdent/sfeIpInspectIdent';
 import sfeIpInspectInspect from './sfeIpInspectInspect/sfeIpInspectInspect';
 import sfeIpInspectResult from './sfeIpInspectResult/sfeIpInspectResult';
 
-import ipInspectDomain from '../../ipInspect/ipInspect.domain';
+import ipInspectDomain from '../../ipInspect/ipInspect.domain.js';
 import ipInspectService from '../../ipInspect/ipInspect.svc';
 
 import emailReport from '../../common/emailReport/emailReport';
