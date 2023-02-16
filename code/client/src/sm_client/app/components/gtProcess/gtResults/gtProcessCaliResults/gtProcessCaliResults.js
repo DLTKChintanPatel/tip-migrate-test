@@ -1,4 +1,4 @@
-// LINT_TAG 78F1140421923DC412FC5C80D2FACB380106562886508B88759056B177364BB1
+// LINT_TAG 5230115D849A55FBBDD11C3783A156ACE0C937735FFD33CB2290FAC62F0EE3DB
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -7,13 +7,13 @@ import gtProcessCaliResultsComponent from './gtProcessCaliResults.component';
 import gtProcessCaliResultsService from './gtProcessCaliResults.svc';
 import infoDrilldownForm from '../../../common/infoDrilldownForm/infoDrilldownForm';
 import LinkedNcCreationPrompt from '../../../common/linkedNcCreationPrompt/linkedNcCreationPrompt';
-import standardTextFindForm from '../../../common/standardTextFindForm/standardTextFindForm';
+import StandardTextFindFormModule from '../../../common/standardTextFindForm/standardTextFindForm';
 import assetNumberFindForm from '../../../common/assetNumberFindForm/assetNumberFindForm';
 import locationFindForm from '../../../common/locationFindForm/locationFindForm';
 import SupplierFindForm from '../../../common/supplierFindForm/supplierFindForm';
 
 let GtProcessCaliResults = angular.module('gtProcessCaliResults', [
-    'ui.router', 'dx', 'ngSanitize', 'app.common', 'grid', 'standardtextfindform', 'assetnumberfindform', 'locationfindform',
+    'ui.router', 'dx', 'ngSanitize', 'app.common', 'grid', StandardTextFindFormModule.name, 'assetnumberfindform', 'locationfindform',
     infoDrilldownForm.name,
     LinkedNcCreationPrompt.name,
     SupplierFindForm.name

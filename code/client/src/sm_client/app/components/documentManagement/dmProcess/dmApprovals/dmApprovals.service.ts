@@ -42,37 +42,37 @@ export class DmApprovalsService {
         return this.angularDataService.saveOrUpdateDmDocument(params).pipe(map(result => result.body));
     }
 
-    getApprovalsGridColumns(lang: { REVISION: any; RESP_FOR_APPROVAL: any; TRANSACTION_COMPLETED: any; TRANSACTED_BY: any; APPROVAL_STATUS: any; }): TipGridColumn[] {
+    getApprovalsGridColumns(lang: Map<string, string>): TipGridColumn[] {
         let columns: TipGridColumn[] = [
             {
                 "alignment": 'center',
                 "dataField": 'docRev',
                 "dataType":  'string',
-                "caption":   lang.REVISION
+                "caption":   lang["REVISION"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'presp',
                 "dataType":  'string',
-                "caption":   lang.RESP_FOR_APPROVAL
+                "caption":   lang["RESP_FOR_APPROVAL"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'datetimeAppr',
                 "dataType":  'datetime',
-                "caption":   lang.TRANSACTION_COMPLETED
+                "caption":   lang["TRANSACTION_COMPLETED"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'approvedBy',
                 "dataType":  'string',
-                "caption":   lang.TRANSACTED_BY,
+                "caption":   lang["TRANSACTED_BY"],
             },
             {
                 "alignment": 'center',
                 "dataField": 'approvalStatus',
                 "dataType":  'string',
-                "caption":   lang.APPROVAL_STATUS,
+                "caption":   lang["APPROVAL_STATUS"],
             },
 
         ];

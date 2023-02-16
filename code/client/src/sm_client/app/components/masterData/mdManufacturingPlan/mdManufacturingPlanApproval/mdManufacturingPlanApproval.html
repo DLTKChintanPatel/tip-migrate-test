@@ -1,34 +1,35 @@
+<!-- --ignore-html-conversion -->
 <div class="white-bk">
   <div class="row">
     <div class="col-md-3"></div>
     <div class="col-md-3">
-      <label for="{{vm.vari[0].DATE_COMPLETED}}">{{vm.vari[0].DATE_COMPLETED}}</label>
+      <label for="{{vari[0].DATE_COMPLETED}}">{{vari[0].DATE_COMPLETED}}</label>
     </div>
     <div class="col-md-3">
-      <label for="{{vm.vari[0].COMPLETED_BY}}">{{vm.vari[0].COMPLETED_BY}}</label>
+      <label for="{{vari[0].COMPLETED_BY}}">{{vari[0].COMPLETED_BY}}</label>
     </div>
   </div>
   
   <div class="row">
     <div class="col-md-3">
         <div class="row">
-            <button class="btn btn-md btn-primary ng-binding" ng-click="vm.readyForApproval()"
-                ng-disabled="vm.isReadyForApprovalDisabled()"
-                ng-attr-title="{{vm.vari[0].READY_FOR_APPROVAL}}">{{vm.vari[0].READY_FOR_APPROVAL}}</button>
+            <button class="btn btn-md btn-primary ng-binding" (click)="readyForApproval()"
+                [disabled]="isReadyForApprovalDisabled()"
+                attr.title="{{vari[0].READY_FOR_APPROVAL}}">{{vari[0].READY_FOR_APPROVAL}}</button>
         </div>
         <div class="row">
-            <button class="btn btn-md btn-primary ng-binding" ng-mousedown="vm.cancelPlanApproval()"
-                ng-disabled="vm.isCancelPlanApprovalDisabled()"
-                ng-attr-title="{{vm.vari[0].CANCEL_PLAN_APPROVAL}}">{{vm.vari[0].CANCEL_PLAN_APPROVAL}}</button>
+            <button class="btn btn-md btn-primary ng-binding" (mousedown)="cancelPlanApproval()"
+                [disabled]="isCancelPlanApprovalDisabled()"
+                attr.title="{{vari[0].CANCEL_PLAN_APPROVAL}}">{{vari[0].CANCEL_PLAN_APPROVAL}}</button>
         </div>
     </div>
     <div class="col-md-3">
-        <input type="text" class="form-control" ng-model="vm.dateCompleted" readonly
-        ng-focus="vm.helpModalListener(vm.vari[0].DATE_COMPLETED, 'Date_Completed', 'bde448b6653976ae93688ee7cfec392b35c9af2c04d69bc98e5274db2f5f78f1:0')" >
+        <input type="text" class="form-control" [(ngModel)]="dateCompleted" readonly
+        (focus)="helpModalListener(vari[0].DATE_COMPLETED, 'Date_Completed', 'bde448b6653976ae93688ee7cfec392b35c9af2c04d69bc98e5274db2f5f78f1:0')" >
     </div>
     <div class="col-md-3">
-        <input type="text" class="form-control" ng-model="vm.whoModified" readonly
-        ng-focus="vm.helpModalListener(vm.vari[0].COMPLETED_BY, 'Completed_By', 'bde448b6653976ae93688ee7cfec392b35c9af2c04d69bc98e5274db2f5f78f1:1')" >
+        <input type="text" class="form-control" [(ngModel)]="whoModified" readonly
+        (focus)="helpModalListener(vari[0].COMPLETED_BY, 'Completed_By', 'bde448b6653976ae93688ee7cfec392b35c9af2c04d69bc98e5274db2f5f78f1:1')" >
     </div>
   </div>
   <br>
@@ -36,55 +37,54 @@
     <div class="col-md-12">
       <div class="pull-right">
         <!-- To Do: checkbox should be toggle-switch button -->
-        <label>
-          <span dx-check-box="{ value: true, text: vm.vari[0].AUTHORITY_TO_APPROVE, disabled: true }" 
-                id="authToApprove" ng-model="vm.authorizedOnly" ng-change="vm.changeAuthority()" 
-                class="dx-check-box-font-fix"></span>
-        </label>
+       <dx-check-box  [disabled]="true" 
+            id="authToApprove" [(value)]="authorizedOnly" (onValueChanged)="changeAuthority()" [disabled]="isViewOnly()" 
+            [text]="vari[0].AUTHORITY_TO_APPROVE"
+            class="dx-check-box-font-fix">
+        </dx-check-box>
+        <!-- <label>{{vari[0].AUTHORITY_TO_APPROVE}}</label> -->
         <button class="btn btn-primary" type="button" name="button"
-            ng-disabled=" vm.sfeSetup.alwAddRequirement != 'T' || vm.isViewOnly() || vm.planApprovalStatus != 'WAITING'"
-            ng-click="vm.addRequirement()">{{vm.vari[0].ADD_REQUIREMENT}}</button>
+            [disabled]=" sfeSetup.alwAddRequirement != 'T' || isViewOnly() || planApprovalStatus != 'WAITING'"
+            (click)="addRequirement()">{{vari[0].ADD_REQUIREMENT}}</button>
         <button class="btn btn-primary" type="button" name="button"
-            ng-disabled=" vm.sfeSetup.allowApprovalOverride != 'T' || vm.isViewOnly() || vm.planApprovalStatus != 'WAITING' || (vm.planApprovalStatus == 'WAITING' && !vm.isAllApproved && !vm.isAllNotPlanItemSelected)"
-            ng-click="vm.markApprovalAs('N/A')">{{vm.vari[0].MARK_NOT_APPLICABLE}}</button>
+            [disabled]=" sfeSetup.allowApprovalOverride != 'T' || isViewOnly() || planApprovalStatus != 'WAITING' || (planApprovalStatus == 'WAITING' && !isAllApproved && !isAllNotPlanItemSelected)"
+            (click)="markApprovalAs('N/A')">{{vari[0].MARK_NOT_APPLICABLE}}</button>
         <button class="btn btn-primary" type="button" name="button"
-            ng-disabled=" vm.isViewOnly() || vm.planApprovalStatus != 'WAITING' || (vm.planApprovalStatus == 'WAITING' && !vm.isAllApproved && !vm.isAllNotPlanItemSelected)"
-            ng-click="vm.validateApproval('ACC')">{{vm.vari[0].MARK_AS_APPROVED}}</button>
+            [disabled]=" isViewOnly() || planApprovalStatus != 'WAITING' || (planApprovalStatus == 'WAITING' && !isAllApproved && !isAllNotPlanItemSelected)"
+            (click)="validateApproval('ACC')">{{vari[0].MARK_AS_APPROVED}}</button>
         <button class="btn btn-primary" type="button" name="button"
-            ng-disabled=" vm.isViewOnly() || vm.planApprovalStatus != 'WAITING'"
-            ng-click="vm.markApprovalAs('REJ')">{{vm.vari[0].MARK_AS_REJECT}}</button>
+            [disabled]=" isViewOnly() || planApprovalStatus != 'WAITING'"
+            (click)="markApprovalAs('REJ')">{{vari[0].MARK_AS_REJECT}}</button>
         <button class="btn btn-primary" type="button" name="button"
-            ng-disabled=" vm.isViewOnly() || vm.planApprovalStatus != 'WAITING'"
-            ng-click="vm.addMemoText()">{{vm.vari[0].COMMENTS}}</button>
+            [disabled]=" isViewOnly() || planApprovalStatus != 'WAITING'"
+            (click)="addMemoText()">{{vari[0].COMMENTS}}</button>
         </div>
     </div>
   </div>
   
   <div role="tabpanel" class="tab-pane active white-bk" id="tab_identification">
-    <tipgrid 
-        gridcontainer= "vm.gaApprovalsGridContainer"
-        gridconfig= "vm.gaApprovalsGridConfig"
-        results= "vm.gaApprovalsGridData"
-        gridcanedit= "vm.gaApprovalsgridCanEdit"
-        stategenericname= "vm.gaListConfigGenericName"
-        selectedgridlayoutconfig="vm.selectedGridLayoutConfig[vm.gaApprovalsGridContainer]"
-        lang="vm.vari[0]"
-        securitygroups= "vm.securityGroups"
-        savestate= "vm.saveGridConfigOkClick"
-        deletestate= "vm.onGridConfigDeleteClick"
-        pagescope= "vm">
-    </tipgrid>
+    <tip-grid-angular #gaApprovalsGridComponent
+        [gridContainer]= "gaApprovalsGridContainer"
+        [gridConfig]= "gaApprovalsGridConfig"
+        [results]= "gaApprovalsGridData"
+        [stateGenericName]= "gaListConfigGenericName"
+        [lang]="vari[0]">
+    </tip-grid-angular>
   </div>
   
   <div>
       <div class="row">
           <div class="col-sm-12" id="approvalsContainer">
-                <div id="instructionsMemoContainer" dx-html-editor="vm.getEditorConfigIns()"></div>
+                <dx-html-editor #instructionsMemoContainer [(value)]="memoText" [readOnly]="true" [disabled]="false">
+                </dx-html-editor>
           </div>
       </div>
       <div class="row">
           <div class="col-sm-12">
-              <attachmentbar settings="vm.commentsAttachSettings"></attachmentbar>
+              <tip-attachment-bar
+              [vari]="vari"
+              [(settings)]="commentsAttachSettings">
+              </tip-attachment-bar>
           </div>
       </div>
   </div>
@@ -98,36 +98,36 @@
         <div style="margin-top:50px;" class="mainbox col-md-6 col-md-offset-3 col-sm-8 col-sm-offset-2">
             <div class="panel panel-info">
                 <div class="modal-header">
-                    <div class="modal-title text-center">{{vm.vari[0].CHANGE_APPR}}</div>
+                    <div class="modal-title text-center">{{vari[0].CHANGE_APPR}}</div>
                 </div>
                 <div style="padding-top:30px" class="panel-body">
                     <div style="display:none" class="alert alert-danger col-sm-12"></div>
                     <div>
-                        <label>{{vm.vari[0].YOU_HAVE_NOT_BEEN_AUTHORIZED_TO_MARK_APPROVALS_FOR_THIS_LOGIN_ID}} ( {{vm.selectedRowDataList[vm.currentSelectedIndex].approvedBy}} )</label>
+                        <label>{{vari[0].YOU_HAVE_NOT_BEEN_AUTHORIZED_TO_MARK_APPROVALS_FOR_THIS_LOGIN_ID}} ( {{selectedRowDataList[currentSelectedIndex]?.approvedBy}} )</label>
                     </div>
                     <form class="form-horizontal" role="form">
                         <div style="margin-bottom: 25px" class="input-group">
                             <span class="input-group-addon"><i class="glyphicon glyphicon-user"></i></span>
                             <div>
-                                <input type="text" class="form-control" ng-model="vm.ApprUserName" name="username"
+                                <input type="text" class="form-control" [(ngModel)]="ApprUserName" name="username"
                                     placeholder="username"
-                                    ng-focus="vm.helpModalListener(vm.vari[0].YOU_HAVE_NOT_BEEN_AUTHORIZED_TO_MARK_APPROVALS_FOR_THIS_LOGIN_ID, 'YOU_HAVE_NOT_BEEN_AUTHORIZED_TO_MARK_APPROVALS_FOR_THIS_LOGIN_ID', 'bde448b6653976ae93688ee7cfec392b35c9af2c04d69bc98e5274db2f5f78f1:2')" >
+                                    (focus)="helpModalListener(vari[0].YOU_HAVE_NOT_BEEN_AUTHORIZED_TO_MARK_APPROVALS_FOR_THIS_LOGIN_ID, 'YOU_HAVE_NOT_BEEN_AUTHORIZED_TO_MARK_APPROVALS_FOR_THIS_LOGIN_ID', 'bde448b6653976ae93688ee7cfec392b35c9af2c04d69bc98e5274db2f5f78f1:2')" >
                             </div>
                         </div>
                         <div style="margin-bottom: 25px" class="input-group">
                             <span class="input-group-addon"><i class="glyphicon glyphicon-lock"></i></span>
-                            <input type="password" class="form-control" ng-model="vm.ApprPassword" name="password"
+                            <input type="password" class="form-control" [(ngModel)]="ApprPassword" name="password"
                                 placeholder="password"
-                                ng-focus="vm.helpModalListener(vm.vari[0].YOU_HAVE_NOT_BEEN_AUTHORIZED_TO_MARK_APPROVALS_FOR_THIS_LOGIN_ID, 'YOU_HAVE_NOT_BEEN_AUTHORIZED_TO_MARK_APPROVALS_FOR_THIS_LOGIN_ID', 'bde448b6653976ae93688ee7cfec392b35c9af2c04d69bc98e5274db2f5f78f1:3')" >
+                                (focus)="helpModalListener(vari[0].YOU_HAVE_NOT_BEEN_AUTHORIZED_TO_MARK_APPROVALS_FOR_THIS_LOGIN_ID, 'YOU_HAVE_NOT_BEEN_AUTHORIZED_TO_MARK_APPROVALS_FOR_THIS_LOGIN_ID', 'bde448b6653976ae93688ee7cfec392b35c9af2c04d69bc98e5274db2f5f78f1:3')" >
                         </div>
                         <div style="margin-top:10px" class="form-group">
                             <!-- Button -->
                             <div class="col-sm-12 controls">
-                                <button type="submit" class="btn btn-success" ng-click="vm.changeAppr()"
-                                    ng-attr-title="{{vm.vari[0].OK }}">{{vm.vari[0].OK}}</button>
-                                <button type="button" class="btn btn-primary" ng-click="vm.apprModelClear()"
+                                <button type="submit" class="btn btn-success" (click)="changeAppr()"
+                                    attr.title="{{vari[0].OK }}">{{vari[0].OK}}</button>
+                                <button type="button" class="btn btn-primary" (click)="apprModelClear()"
                                     data-dismiss="modal"
-                                    ng-attr-title="{{vm.vari[0].CANCEL}}">{{vm.vari[0].CANCEL}}</button>
+                                    attr.title="{{vari[0].CANCEL}}">{{vari[0].CANCEL}}</button>
                             </div>
                         </div>
                     </form>
@@ -150,22 +150,26 @@
                     <form class="form-horizontal" role="form">
                         <div class="row">
                             <div class="col-sm-12">
-                                <div id="memoTextModalContainer" dx-html-editor="vm.getEditorConfigModal()"></div>
+                                <dx-html-editor #memoTextModalContainer [(value)]="memoTextModal" [readOnly]="false" [disabled]="false">
+                                </dx-html-editor>
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-sm-12">
-                                <attachmentbar settings="vm.updatecommentsAttachSettings"
-                                    save-parent="vm.saveCommentAttachments(attachmentGrp)"></attachmentbar>
+                                <tip-attachment-bar
+                                    [vari]="vari"
+                                    [(settings)]="updatecommentsAttachSettings"
+                                    (saveAttachmentGrp)="saveCommentAttachments($event)">
+                                </tip-attachment-bar>
                             </div>
                         </div>
                         <div style="margin-top:10px" class="form-group">
                             <!-- Button -->
                             <div class="col-sm-12 controls">
-                                <a   class="btn btn-primary" ng-click="vm.clearComments()" data-dismiss="modal"
-                                    ng-attr-title="{{vm.vari[0].CANCEL}}">{{vm.vari[0].CANCEL}}</a>
-                                <a   class="btn btn-success" ng-click="vm.saveComments()"
-                                    ng-attr-title="{{vm.vari[0].OK }}">{{vm.vari[0].OK}}</a>
+                                <a   class="btn btn-primary" (click)="clearComments()" data-dismiss="modal"
+                                    attr.title="{{vari[0].CANCEL}}">{{vari[0].CANCEL}}</a>
+                                <a   class="btn btn-success" (click)="saveComments()"
+                                    attr.title="{{vari[0].OK }}">{{vari[0].OK}}</a>
                             </div>
                         </div>
                     </form>
@@ -175,4 +179,6 @@
     </div>
 </div>
 <!-- Reassign and Find Assignee model -->
-<tipreassigneefindform lang='vm.vari[0]' pagescope='vm'></tipreassigneefindform>
+<tip-reassignee-find-form fromModuleScreen="fromModuleScreen"
+    [lang]="vari[0]">
+</tip-reassignee-find-form>

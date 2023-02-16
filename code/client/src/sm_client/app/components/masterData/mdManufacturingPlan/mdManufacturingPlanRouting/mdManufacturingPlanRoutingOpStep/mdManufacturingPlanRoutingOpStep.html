@@ -1,19 +1,20 @@
+<!-- --ignore-html-conversion -->
 <div class="white-bk">
     <div class="row">
         <div class="col-md-12">
             <div style="padding-bottom: 10px" class="pull-right">
-                <button class="btn btn-md btn-primary" ng-attr-title="{{vm.vari[0].APPLY_CHANGES_AS_REVISION}}" ng-disabled="!vm.allowUpdatingRoute() || !vm.opStepListGridData || !vm.recordEdited" ng-mousedown="vm.cancelRequest()">{{vm.vari[0].CANCEL}}</button>
-                <button class="btn btn-md btn-primary" ng-disabled="!vm.allowUpdatingRoute() || !vm.selectedStep || !vm.opStepListGridData  || vm.domain.routeScreenReadOnly ||!vm.recordEdited" ng-click="vm.applyRequest()">{{vm.vari[0].APPLY}}</button>
-                <button class="btn" ng-attr-title="{{vm.vari[0].NEW}}" ng-disabled="(!vm.allowUpdatingRoute() || !vm.domain.routingData || vm.opRecordedEdited == true  || vm.domain.routeScreenReadOnly)" ng-click="vm.addStepRelation()">
+                <button class="btn btn-md btn-primary" attr.title="{{vari[0].APPLY_CHANGES_AS_REVISION}}" [disabled]="!allowUpdatingPlanRouting() || !opStepListGridData || !recordEdited" (mousedown)="cancelRequest()">{{vari[0].CANCEL}}</button>
+                <button class="btn btn-md btn-primary" [disabled]="!allowUpdatingPlanRouting() || !selectedStep || !opStepListGridData  || domain.routeScreenReadOnly ||!recordEdited" (click)="applyRequest()">{{vari[0].APPLY}}</button>
+                <button class="btn" attr.title="{{vari[0].NEW}}" [disabled]="!allowUpdatingPlanRouting() || !domain.routingData || opRecordedEdited == true  || domain.routeScreenReadOnly" (click)="addStepRelation()">
                     <i class="glyphicon glyphicon-plus noMargin"></i>
                 </button>
-                <button class="btn" ng-attr-title="{{vm.vari[0].DELETE}}" ng-disabled="(!vm.allowUpdatingRoute() || !vm.selectedStep || (!vm.domain.routingData) || vm.opRecordedEdited == true  || vm.domain.routeScreenReadOnly) || !vm.canEditOpStep(vm, vm.domain.currentSelectedRoutingOperationStep)" ng-click="vm.deleteStepRelation()">
+                <button class="btn" attr.title="{{vari[0].DELETE}}" [disabled]="(!allowUpdatingPlanRouting() || !selectedStep || (!domain.routingData) || opRecordedEdited == true  || domain.routeScreenReadOnly) || !canEditOpStep(domain.currentSelectedRoutingOperationStep)" (click)="deleteStepRelation()">
                     <i class="glyphicon glyphicon-minus noMargin"></i>
                 </button>
-                <button class="btn" ng-attr-title="{{vm.vari[0].SAVE}}" ng-disabled="!vm.allowUpdatingRoute() || !vm.selectedStep || vm.opRecordedEdited == false  || vm.domain.routeScreenReadOnly" ng-click="vm.saveStepRelation()">
+                <button class="btn" attr.title="{{vari[0].SAVE}}" [disabled]="!allowUpdatingPlanRouting() || !selectedStep || opRecordedEdited == false  || domain.routeScreenReadOnly" (click)="saveStepRelation()">
                     <i class="glyphicon glyphicon-ok noMargin"></i>
                 </button>
-                <button class="btn" ng-attr-title="{{vm.vari[0].CANCEL}}" ng-disabled="!vm.allowUpdatingRoute() || !vm.selectedStep || vm.opRecordedEdited == false  || vm.domain.routeScreenReadOnly" ng-click="vm.rowCancelChanges()">
+                <button class="btn" attr.title="{{vari[0].CANCEL}}" [disabled]="!allowUpdatingPlanRouting() || !selectedStep || opRecordedEdited == false  || domain.routeScreenReadOnly" (click)="rowCancelChanges()">
                     <i class="glyphicon glyphicon-remove noMargin"></i>
                 </button>
             </div>
@@ -21,31 +22,91 @@
     </div>
     <div class="row">
         <div class='col-xs-12'>
-            <tipgrid 
-            gridcontainer="vm.gridListContainer" 
-            gridconfig="vm.gridListConfig" 
-            results="vm.opStepListGridData"
-            stategenericname= "vm.opStepListGenericName"
-            selectedgridlayoutconfig= "vm.selectedGridLayoutConfig[vm.gridListContainer]"
-            gridcanedit="vm.allowUpdatingRoute()"
-            lang= "vm.vari[0]"
-            securitygroups= "vm.securityGroups"
-            savestate= "vm.saveGridConfigOkClick"
-            deletestate= "vm.onGridConfigDeleteClick"
-            pagescope= "vm"></tipgrid>     
+            <tip-grid-angular #opStepListGridComponent
+            [gridContainer]="gridListContainer" 
+            [gridConfig]="gridListConfig" 
+            [results]="opStepListGridData"
+            [stateGenericName]= "opStepListGenericName"
+            [lang]= "vari[0]"
+            [templates]="[
+                        {templateName: 'viewOperationCode', template: viewOperationCode},
+                        {templateName: 'editOperationCode', template: editOperationCode},
+                        {templateName: 'viewDeptCode', template: viewDeptCode},
+                        {templateName: 'editDeptCode', template: editDeptCode},
+                        {templateName: 'viewWorkCenter', template: viewWorkCenter},
+                        {templateName: 'editWorkCenter', template: editWorkCenter},
+                    ]"></tip-grid-angular>     
         </div>
     </div>
 </div>
+
+<ng-template #viewOperationCode let-options="options">
+    <div class="cell-findform-editbox">
+        {{options.value}}
+        <i class="fa fa-ellipsis-v pull-right form-control-feedback" 
+            style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" (click)="openOperationFindForm(options.data.grouteOperationStepsPk)">
+        </i>
+    </div>
+</ng-template>
+<ng-template #editOperationCode let-options="options">
+    <div class="cell-findform-editbox">
+        {{options.value}}
+        <i class="fa fa-ellipsis-v pull-right form-control-feedback" 
+            style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" (click)="openOperationFindForm(options.data.grouteOperationStepsPk)">
+        </i>
+    </div>
+</ng-template>
+
+
+<ng-template #viewDeptCode let-options="options">
+    <div class="cell-findform-editbox" [readOnly]="!this.canEditOpStep(this, options.data) || this.additionalCondition">
+        {{options.value}}
+        <i class="fa fa-ellipsis-v pull-right form-control-feedback"
+            style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" (click)="openDepartmentFind(options.data.grouteOperationStepsPk)">
+        </i>
+    </div>
+    
+</ng-template>
+<ng-template #editDeptCode let-options="options">
+    <div class="cell-findform-editbox">
+        <dx-text-box [value]="options.data.deptCode" (onValueChanged)="onDeptCodeValueChanged($event, options)" 
+            [readOnly]="!this.canEditOpStep(this, options.data)" [inputAttr]="{'style': 'text-transform: uppercase'}">
+        </dx-text-box>
+        <i class="fa fa-ellipsis-v pull-right form-control-feedback"
+            style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" (click)="openDepartmentFind(options.data.grouteOperationStepsPk)">
+        </i>
+    </div>
+</ng-template>
+
+<ng-template #viewWorkCenter let-options="options">
+    <div class="cell-findform-editbox" [readOnly]="!this.canEditOpStep(this, options.data) || this.additionalCondition">
+        {{options.value}}
+        <i class="fa fa-ellipsis-v pull-right form-control-feedback"
+            style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" (click)="workCenterFind(options.data.grouteOperationStepsPk)">
+        </i>
+    </div>
+</ng-template>
+<ng-template #editWorkCenter let-options="options">
+    <div class="cell-findform-editbox">
+        <dx-text-box [value]="options.data.workCenter"   (onValueChanged)="onWorkCenterValueChanged($event, options)" 
+            [inputAttr]="{'style': 'text-transform: uppercase'}">
+        </dx-text-box>
+        <i class="fa fa-ellipsis-v pull-right form-control-feedback"
+            style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" (click)="workCenterFind(options.data.grouteOperationStepsPk)">
+        </i>
+    </div>
+</ng-template>
+
 
 <!-- General routing Warning -->
 <div class="modal" id="generalRoutingOpWarningModal" tabindex="-1" role="dialog" data-backdrop="static">
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
         <div class="modal-content">
             <div class="modal-body">
-                {{vm.warningMessage}}
+                {{warningMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vm.vari[0].OK}}</button>
+                <button type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vari[0].OK}}</button>
             </div>
         </div>
     </div>
@@ -56,15 +117,18 @@
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
         <div class="modal-content">
             <div class="modal-body">
-                {{vm.warningMessage}}
+                {{warningMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vm.vari[0].NO}}</button>
-                <button type="button" class="btn-sm btn-primary" ng-click="vm.modelClickYes()" data-dismiss="modal">{{vm.vari[0].YES}}</button>
+                <button type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vari[0].NO}}</button>
+                <button type="button" class="btn-sm btn-primary" (click)="modelClickYes()" data-dismiss="modal">{{vari[0].YES}}</button>
             </div>
         </div>
     </div>
 </div>
 <!--Operation find form-->
-<tipworkcenterfind lang="vm.lang" pagescope="vm" ng-if="vm.findFormLoaded.workCenterFindForm"></tipworkcenterfind>
-<tipdepartmentfindform lang="vm.lang" pagescope="vm" ng-if="vm.findFormLoaded.departmentFindForm"></tipdepartmentfindform>
+<tip-operation-find-form [lang]="vari[0]" (onOkClicked)="operationCodeFindFormClickOK($event)"></tip-operation-find-form>
+
+<tip-work-center-find-form [lang]="vari[0]" (onOkClicked)="workCenterFindFormGridClickOK($event)"></tip-work-center-find-form>
+
+<tip-department-find-form [lang]="vari[0]" (onOkClicked)="departmentFindFormGridClickOK($event)"></tip-department-find-form>
