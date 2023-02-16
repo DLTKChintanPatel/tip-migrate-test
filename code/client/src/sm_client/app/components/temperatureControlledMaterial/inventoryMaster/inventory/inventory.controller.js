@@ -464,12 +464,12 @@ class inventoryController extends InventoryMasterController {
         };
 
         self.queryCurrentReceiverNumber(receiverData => {
-            if (receiverData && receiverData.inspStatus.toUpperCase() == "C") {
+            if (self.domain.newRecord && receiverData && receiverData.inspStatus.toUpperCase() == "C") {
                 self.completedReceiverWarning();
             } else {
                 self.formateBeforeSaving(params);
 
-                self.validateBeforeSave(this.record).then(validationData => {
+                self.validateBeforeSave(self.record).then(validationData => {
                     if (validationData.data === true) {
                         self.validateStockRoomLocation().then(result => {
                             if (result) {
@@ -489,8 +489,8 @@ class inventoryController extends InventoryMasterController {
                                         });
                                     } else if (data.data.message === "WARN_DAYS_PAST_MANUFACTURE_EXCEEDED") {
                                         self.messageDialogBoxService.show(data.data.message, self.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
-                                            if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                                                this.saveData(true, true);
+                                            if (response == self.enums.MESSAGE_DIALOG_BOX.YES) {
+                                                self.saveData(true, true);
                                             } else {
                                                 self.clearRecordMultipleCopyChanges();
                                                 angular.element('#manufactureDate').focus();
@@ -505,7 +505,7 @@ class inventoryController extends InventoryMasterController {
                                         angular.element('#containerInput').focus();
                                     } else if (data.data.inventory) {
                                         self.handleLastSavedInventory(self, data.data);
-                                        this.domain.partNumberOnly = this.isPartNumberOnly(this);
+                                        self.domain.partNumberOnly = self.isPartNumberOnly(self);
                                     } else if (data.data.inventoryList && data.data.inventoryList.length > 1) {
                                         self.inventoryList = angular.copy(data.data.inventoryList);
                                         for ( let inventoryItem = 0 ; inventoryItem <  self.inventoryList.length; inventoryItem++) {
@@ -516,9 +516,9 @@ class inventoryController extends InventoryMasterController {
                                             self.domain.inventoryMasterListGridData.push(...self.inventoryList);
                                         }
                                         data.data.inventory = self.inventoryList.slice(-1)[0];
-                                        this.domain.numberOfCopies = 1;
+                                        self.domain.numberOfCopies = 1;
                                         self.handleLastSavedInventory(self, data.data);
-                                        this.domain.partNumberOnly = this.isPartNumberOnly(this);
+                                        self.domain.partNumberOnly = self.isPartNumberOnly(self);
                                     }
                                 });
                             }
