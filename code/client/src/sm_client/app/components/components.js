@@ -1,4 +1,4 @@
-// LINT_TAG 29574522CF30FFDCCCB9B4B46977863BDD10E717022A564F2ACC8F7D76704E00
+// LINT_TAG E1DE8994BD6687E947BBB5F1D48B83E30D7E976031EF5A3FA231EC7981A681D7
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
 
@@ -61,7 +61,7 @@ import './receivingInspection/riReports/riWarning/riWarning.state';
 // import './auditAdministration/auditTypeToCommonCrit/amAuditTypeToCommonRelation';
 import './auditAdministration/commodityToCommonCrit/amCommodityToCommonRelation';
 import './riAdministration/riFai/riFai.js';
-// import './riAdministration/riCommonCriteria/riCommonCriteria.state';
+import './riAdministration/riCommonCriteria/riCommonCriteria';
 
 import './riMaintenance/riMaintenance';
 // import './codeMaintenance/approvalGroup1/approvalGroup';
@@ -75,7 +75,6 @@ import './auditAdministration/amCommonCriteria/amCommonCriteria';
 // import './auditAdministration/amPassFailCode/amPassFailCode';
 // import './auditAdministration/amEscalation/amEscalation';
 import './codeMaintenance/specificCalibration/specificCalibration';
-import './codeMaintenance/commonCalibration/commonCalibration';
 // import riPriorityByPoLineNumber from './receivingInspection/riProcess/riPriorityByPoLineNumber/riPriorityByPoLineNumber';
 // import riSkipLotGeneral from './riAdministration/riSkipLotGeneral/riSkipLotGeneral';
 // import './ipInspectAdministration/ipGlobalParams1/ipGlobalParams';
@@ -85,7 +84,6 @@ import './ipInspectAdministration/ipMaintenance/ipMaintenance';
 import './ipInspectAdministration/ipMain/ipMain';
 import './statisticalProcessControl/statisticalProcessControl';
 //import './codeMaintenance/assetStatus/assetStatus';
-import './codeMaintenance/commonCalibration/commonCalibration';
 import './codeMaintenance/defaultCalibration/defaultCalibration';
 //import './codeMaintenance/assetInventory/assetInventory';
 //import './codeMaintenance/assetRepair/assetRepair';
@@ -249,7 +247,6 @@ export default angular.module('app.components', [
     //'app.approvalgroup',
     //'app.dmtype',
     'app.specificcalibration',
-    'app.commoncalibration',
     //'app.assetfamily',
     //'app.dmtypeescalation'
     //'app.assetinventory',

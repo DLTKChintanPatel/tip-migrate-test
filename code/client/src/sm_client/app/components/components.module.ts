@@ -116,6 +116,7 @@ import { DmProcessModule } from "./documentManagement/dmProcess/dmProcess.module
 
 import { ChTypeModule } from "./complaintHandling/chAdministration/chModuleSetup/chType/chType.module";
 import { AuditProcessModule } from "./auditProcess/auditProcess.module";
+import { CommonCalibrationModule } from "./codeMaintenance/commonCalibrationAngular/commonCalibration.module";
 import { RiCommonCriteriaModule } from "./riAdministration/riCommonCriteria/riCommonCriteria.module";
 
 
@@ -238,6 +239,7 @@ import { RiCommonCriteriaModule } from "./riAdministration/riCommonCriteria/riCo
     RiSpecificCriteriaModule,
     DmProcessModule,
     AuditProcessModule,
+    CommonCalibrationModule,
     RiCommonCriteriaModule,
   ],
   entryComponents: []
