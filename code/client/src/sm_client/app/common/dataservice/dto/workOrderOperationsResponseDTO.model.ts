@@ -1,3 +1,4 @@
+import { OperationCustomElement } from "./operationCustomElement.model";
 
 export interface WorkOrderOperationsResponseDTO {
     gworkOrderPk?: number;
@@ -54,7 +55,7 @@ export interface WorkOrderOperationsResponseDTO {
     ncClosedFlagCount?: number;
     reqSfeWitness?: string;
     goperationPk?: number;
-    customDataSegments?: Map<String,;
+    customDataSegments?: Map<String, OperationCustomElement>;
     minStepSn?: number;
     preventIfPriorIncomplete?: string;
     reqToolUsage?: string;

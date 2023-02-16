@@ -14,5 +14,5 @@ export interface OutboundRecordCreationNonTcmDTO {
     transactionQuantity?: number;
     expirationDate?: Date;
     hostOrganization?: string;
-    too?: but;
+    invAbbr?: string;
 }

@@ -1,6 +1,6 @@
 import { BaseRequestDTO } from '../dto/baseRequestDTO.model';
-import { SFEWorkOrderDTO } from '../dto/sFEWorkOrderDTO.model';
+import { SfeWorkOrderDTO } from '../dto/sfeWorkOrderDTO.model';
 export interface BatchInformationForWorkOrdersRequestDTO extends BaseRequestDTO {
-    workOrders?: SFEWorkOrderDTO[];
+    workOrders?: SfeWorkOrderDTO[];
     showGroupOp?: string;
 }

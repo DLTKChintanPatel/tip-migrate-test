@@ -1,10 +1,11 @@
 import { BaseDTO } from '../dto/baseDTO.model';
-import { SFEWorkOrderDTO } from '../dto/sFEWorkOrderDTO.model';
+import { SfeWorkOrderDTO } from '../dto/sfeWorkOrderDTO.model';
 import { WorkOrderOperationStepBatchDTO } from '../dto/workOrderOperationStepBatchDTO.model';
 import { SfeMaterialAllocationDTO } from '../dto/sfeMaterialAllocationDTO.model';
+import { CustomDataFieldDTO } from './customDataFieldDTO.model';
 export interface SFEWorkOrderListResponseDTO extends BaseDTO {
-    list?: SFEWorkOrderDTO[];
-    customDataFields?: Map<String,;
+    list?: SfeWorkOrderDTO[];
+    customDataFields?: Map<String, CustomDataFieldDTO>;
     workOrderBatchs?: WorkOrderOperationStepBatchDTO[];
     sfeMaterialAllocationList?: SfeMaterialAllocationDTO[];
 }
