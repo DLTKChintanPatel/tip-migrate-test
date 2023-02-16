@@ -30,6 +30,7 @@ export class RiCommonCriteria extends RiCommonCriteriaCommonController implement
     }
 	ngOnInit(): void {
 		super.onInit();
+        this.domain.selectedListRow = {};
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
         if (!this.vari) {
@@ -368,18 +369,6 @@ export class RiCommonCriteria extends RiCommonCriteriaCommonController implement
 
     checkSaveDataFlag(): boolean {
         return this.domain.saveDataDisable;
-    }
-
-    fixDecimalPrecision(data: RiCommCrit): RiCommCrit {
-        if (data.minimumDecimalPrecision != null) {
-            data.target = data.target ? parseFloat(data.target.toFixed(data.minimumDecimalPrecision)) : data.target;
-            data.specMin = data.specMin ? parseFloat(data.specMin.toFixed(data.minimumDecimalPrecision)) : data.specMin;
-            data.specMax = data.specMax ? parseFloat(data.specMax.toFixed(data.minimumDecimalPrecision)) : data.specMax;
-            data.positiveTolerance = data.positiveTolerance ? parseFloat(data.positiveTolerance.toFixed(data.minimumDecimalPrecision)) : data.positiveTolerance;
-            data.negativeTolerance = data.negativeTolerance ? parseFloat(data.negativeTolerance.toFixed(data.minimumDecimalPrecision)) : data.negativeTolerance;
-            data.bilateralTolerance = data.bilateralTolerance ? parseFloat(data.bilateralTolerance.toFixed(data.minimumDecimalPrecision)) : data.bilateralTolerance;
-        }
-        return data;
     }
 
     checkCustomTolerance(saveToDb: boolean): void {

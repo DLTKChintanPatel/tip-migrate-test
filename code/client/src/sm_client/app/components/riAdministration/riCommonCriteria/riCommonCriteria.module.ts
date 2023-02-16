@@ -5,12 +5,14 @@ import { UIRouterModule } from "@uirouter/angular";
 import { RiCommonCriteria } from "./riCommonCriteria.component";
 import { riCommonCriteriaState } from "./riCommonCriteria.state";
 import { RiCommonCriteriaUsageModule } from "./riCommonCriteriaUsage/riCommonCriteriaUsage.module";
+import { RiCommonCriteriaQueryModule } from "./riCommonCriteriaQuery/riCommonCriteriaQuery.module";
 
 @NgModule({
     imports: [
       FormsModule,
       CommonModule,
       RiCommonCriteriaUsageModule,
+      RiCommonCriteriaQueryModule,
       UIRouterModule.forChild({
           states: [
             riCommonCriteriaState

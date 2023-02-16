@@ -5,6 +5,7 @@ import { EventQueueService } from 'src/sm_client/app/appEvent/event.queue.servic
 import { RiCommCrit } from 'src/sm_client/app/common/dataservice/domain/riCommCrit.model';
 import { RiCritRequiredTools } from 'src/sm_client/app/common/dataservice/domain/riCritRequiredTools.model';
 import { RiSetup } from 'src/sm_client/app/common/dataservice/domain/riSetup.model';
+import { RiCommonCritQueryRequestDTO } from 'src/sm_client/app/common/dataservice/dto/riCommonCritQueryRequestDTO.model';
 
 export type RiCommonCriteriaDomainEvents = "CRIT_RECORD_CHANGED_OR_SAVED_OR_CANCELED" | "DATA_DELETED";
 
@@ -27,7 +28,7 @@ export class RiCommonCriteriaDomain extends EventQueueService<RiCommonCriteriaDo
     modifiedCritRecord: any;
     riSetup: RiSetup;
     headerData: {};
-    queryObject: {};
+    queryObject: RiCommonCritQueryRequestDTO;
     allAttachmentBarComponents: TipAttachmentBarComponent[];
     recordModified: boolean;
     newQueryExecuted: boolean;
@@ -49,6 +50,7 @@ export class RiCommonCriteriaDomain extends EventQueueService<RiCommonCriteriaDo
 	recordModfied: boolean;
 	accessType: string;
 	headerDisable: boolean;
+	includeChildBu: boolean;
 
     constructor () {
         super();
@@ -61,9 +63,9 @@ export class RiCommonCriteriaDomain extends EventQueueService<RiCommonCriteriaDo
         return false;
     }
 
-    clear () {
+    clear(): void {
         this.modifiedCritRecord = null;
-        this.riSetup = null;
+        this.riSetup = {};
         this.headerData = {};
         this.queryObject = {};
         this.allAttachmentBarComponents = [];
@@ -74,8 +76,8 @@ export class RiCommonCriteriaDomain extends EventQueueService<RiCommonCriteriaDo
         this.saveDataDisable = false;
         this.recordCreationInProcess = false;
         this.criteriaGridData = [];
-        this.selectedListRow = null;
-        this.originalRecord = null;
+        this.selectedListRow = {};
+        this.originalRecord = {};
         this.currentCritRecordIndex = 0;
         this.currentRecordIndex = 0;
         this.currentGridResults = [];
@@ -84,20 +86,20 @@ export class RiCommonCriteriaDomain extends EventQueueService<RiCommonCriteriaDo
         this.gridSettings = {};
     }
 
-    getSelectedListRow() {
+    getSelectedListRow(): RiCommCrit {
         return this.selectedListRow;
     }
 
-    setSelectedListRow(selectedListRow) {
+    setSelectedListRow(selectedListRow: RiCommCrit): void {
         this.originalRecord = lodash.cloneDeep(selectedListRow);
         this.selectedListRow = selectedListRow;
     }
 
-    getCurrentGridResults() {
+    getCurrentGridResults(): RiCommCrit[] {
         return this.currentGridResults;
     }
 
-    setCurrentGridResults(data) {
+    setCurrentGridResults(data: RiCommCrit[]): void {
         this.currentGridResults = data;
     }
 }

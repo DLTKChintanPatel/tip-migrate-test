@@ -17,6 +17,7 @@ import { GridModule } from "../../../tipBasicComponents/grid/grid.module";
     ],
     declarations: [ RiCommonCriteriaUsage ],
   })
-  class RiCommonCriteriaUsageModule { }
-  
-  export { RiCommonCriteriaUsageModule };
+
+class RiCommonCriteriaUsageModule { }
+
+export { RiCommonCriteriaUsageModule };
