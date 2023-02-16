@@ -15,23 +15,28 @@ import { Transition, UIRouter } from '@uirouter/core';
 import { hideModal, makeAllTipUsedModalResizableAndDraggable, showModal, unhideBackgroundTab } from '../utils/htmlComponentUtils';
 import { fillUpFromToDatesIfNull } from '../utils/tipElementUtils';
 import {environment} from "../../../environments/environment";
-import { Subscription} from "rxjs";
+import { Observable, Subscription} from "rxjs";
 import {EventQueueService} from "../appEvent/event.queue.service";
 import { AppEvent } from '../appEvent/event.class';
 import { TipAttachmentSettings } from './tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
-import { isNullOrEmptyZeroAsNotNull, isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
+import { isNullOrEmpty, isNullOrEmptyZeroAsNotNull, isNullOrUndefined, objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { getRestrictSupplierParamInfoObj, getVariMessage } from '../utils/tipUtils';
 import { firstValueFrom } from '../utils/observableUtils';
 import { LoadLayoutRequestDTO } from '../common/dataservice/dto/loadLayoutRequestDTO.model';
 import { SaveLayoutRequestDTO } from '../common/dataservice/dto/saveLayoutRequestDTO.model';
 import { SupplierRestrictionObj } from '../types/tipBasicTypes';
+import { map } from 'rxjs/operators';
+import { InterfaceProfileRequestDTO } from '../common/dataservice/dto/interfaceProfileRequestDTO.model';
+import { InterfaceProfileListResponseDTO } from '../common/dataservice/dto/interfaceProfileListResponseDTO.model';
+import { dateToFrmtDateDetailed, dateToFrmtDateDetailedCorrectHours, frmtDateToDate } from '../utils/dateUtils';
+
 
 export type StateTransitionInfo = {
     leavingState: string,
     goingToState: string,
     goingToStateParams: any
 }
-export type CleanUpEvents = "stateChange"|"tip:download"|"tip:logout"|"unloadHandler";
+export type CleanUpEvents = "stateChange"|"tip:download"|"tip:logout"|"unloadHandler"|"messageHandler";
 export type AttachmentModuleName = "AC"|"AM"|"CA"|"CH"|"DM"|"G"|"GT"|"IP"|"NC"|"RI"|"SN"|"SPC"|"SR"|"TM"|"TCM"|"APQ"|"FME"|"RSK"|"CM"
 export type MemoModuleName = "AC"|"AM"|"CA"|"CH"|"DM"|"G"|"GT"|"IP"|"NC"|"RI"|"SN"|"SPC"|"SR"|"TM"|"TCM"|"APQ"|"FME"|"RSK"|"CM";
 /** Contains the USER information */
@@ -173,6 +178,10 @@ class BaseComponentController {
             .forEach(subscription => subscription.unsubscribe());
 
         this.cleanUpHelpModal();
+    }
+
+    checkWorkOrderCancelled(workOrder) {
+        return objectIsEmpty(workOrder) || workOrder.workOrderStatus == "CLS";
     }
 
     cleanUpHelpModal() {
@@ -1354,6 +1363,109 @@ class BaseComponentController {
             }
         } else {
             return true;
+        }
+    }
+
+    validateOperationStepsList(opStepsList) {
+        opStepsList.sort((a, b)=> {
+            if (a.stepOrder < b.stepOrder) {
+                return -1;
+            } else if (a.stepOrder > b.stepOrder) {
+                return 1;
+            } else {
+                return a.stepOrderSub - b.stepOrderSub;
+            }
+        });
+        let warningMessages = [];
+        for (let opStepIndex = 0; opStepIndex < opStepsList.length; opStepIndex++) {
+            if (opStepsList[opStepIndex].stepOrderSub === 1 && opStepsList[opStepIndex].launchExternalType === 'P') {
+                let currentStepOrder = opStepsList[opStepIndex].stepOrder;
+                opStepIndex++;
+                while (opStepIndex < opStepsList.length && currentStepOrder === opStepsList[opStepIndex].stepOrder) {
+                    if (opStepsList[opStepIndex].stepOrderSub > 1 && opStepsList[opStepIndex].fromHost === 'T') {
+                        let warningMessage = this.vari[0].VALIDATE_OPERATION_STEP_RELATION_FOR_PARENT_OPERATION;
+                        warningMessage = warningMessage.replace(/%1%/g, currentStepOrder)
+                            .replace(/%2%/g, opStepsList[opStepIndex].stepOrderSub);
+                        warningMessages.push(warningMessage);
+                    }
+                    opStepIndex++;
+                }
+                opStepIndex--;
+            }
+        }
+        if (warningMessages.length) {
+            this.showWarningForOpStepList(warningMessages);
+            return false;
+        }
+        return true;
+    }
+
+    showWarningForOpStepList(warningMessages: string[]) {
+        let warningMessage = warningMessages[0];
+        for (let warningMessageIndex = 1; warningMessageIndex < warningMessages.length; warningMessageIndex++) {
+            warningMessage = warningMessage.concat("\n" + warningMessages[warningMessageIndex]);
+        }
+        this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(warningMessage), this.enums.MESSAGE_DIALOG_BOX.OK);
+    }
+
+    checkWorkOrderNotOpen(workOrder) {
+        return objectIsEmpty(workOrder) || this.checkWorkOrderStatusNotOpen(workOrder.workOrderStatus);
+    }
+
+    checkWorkOrderStatusNotOpen(workOrderStatus: string) {
+        let notEmptyStates = [ "CLS", "CMP" ];
+        return isNullOrEmpty(workOrderStatus) || notEmptyStates.includes(workOrderStatus);
+    }
+
+    getBUIntegratedInterfaceInfoFromDBPromise(): Observable<InterfaceProfileListResponseDTO> {
+        let params: InterfaceProfileRequestDTO = {
+            "businessUnit": this.userData.businessUnit
+        };
+        return  this.tipSharedService.angularDataService.getInterFaceProfile(params).pipe(
+            map(response => response.body)
+        );
+    }
+
+    getBUIntegratedInterfaceInfo(mrpType: string): Promise<boolean> {
+     
+        if (!this.userData.interfaceProfileListForCurrentBU) {
+            let response = this.getBUIntegratedInterfaceInfoFromDBPromise();
+            return  firstValueFrom(response).then(data => {
+                if (data) {
+                    this.userData.interfaceProfileListForCurrentBU = lodash.cloneDeep(data.interfaceProfileToBuDTO);
+                    return  this.userData.interfaceProfileListForCurrentBU.find(x => x.mrpType == mrpType) ? true : false;
+                }
+            });
+        } else {
+            return Promise.resolve(this.userData.interfaceProfileListForCurrentBU.find(x => x.mrpType == mrpType) ? true : false);
+
+        }
+    }
+
+    generateRecordLockInfoMessage(recordLockInfoObj) {
+        let message = !this.isNullOrEmpty(recordLockInfoObj.recordLockMessage) ? this.getVariMessage(recordLockInfoObj.recordLockMessage) : this.vari[0].RECORD_LOCK_INFO_MESSAGE;
+        message = message.replace('%1%', recordLockInfoObj.lockedBy);
+        message = message.replace('%2%', recordLockInfoObj.lockedByName);
+        message = message.replace('%3%', dateToFrmtDateDetailed(frmtDateToDate(recordLockInfoObj.dateLocked)));
+
+        return message;
+    }
+
+    /** Set the screen in view only mode */
+    setScreenViewOnly(allSections) {
+        let tempLayoutArray = allSections;
+        for (let j = 0; j < tempLayoutArray.length; j++) {
+            if (tempLayoutArray[j]) {
+                for (let i = 0, temp = tempLayoutArray[j], len = temp.length; i < len; i++) {
+                    if (temp[i]) {
+                        temp[i].savedReadOnly = temp[i].isReadOnly ? true : false;
+                        temp[i].isReadOnly = true;
+                        if (temp[i].attachmentSettings) {
+                            temp[i].attachmentSettings.isViewOnly = true;
+                        }
+                    }
+                }
+            }
         }
     }
 }

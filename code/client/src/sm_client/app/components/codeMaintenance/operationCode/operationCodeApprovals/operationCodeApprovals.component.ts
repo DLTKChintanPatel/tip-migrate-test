@@ -29,12 +29,13 @@ export class OperationCodeApprovalsComponent extends OperationCodeCommonControll
     angularDataService: AngularDataService;
     screenIsViewOnly: boolean;
 
-    constructor(operationCodeApprovalsService : OperationCodeApprovalsService, dataService : DataService, operationcodedomain : OperationCodeDomain, messageDialogBoxService : MessageDialogBoxService, uiRouter: UIRouter, tipSharedService : TipSharedService ) {
+    constructor(operationCodeApprovalsService : OperationCodeApprovalsService, dataService : DataService, operationcodedomain : OperationCodeDomain, messageDialogBoxService : MessageDialogBoxService, uiRouter: UIRouter, tipSharedService : TipSharedService, angularDataService: AngularDataService ) {
         super("operationCodeApprovals", dataService, uiRouter, operationcodedomain, tipSharedService);  
         super.activate();
         //this.parentScope = $scope.$parent.$parent.vm;
         this.operationCodeApprovalsService = operationCodeApprovalsService;
         this.domain = operationcodedomain;
+        this.angularDataService = angularDataService;
         this.vari = this.angularDataService.returnLanguage();
        // this.$scope = $scope;
         this.subscribeToEventQueueService(this.domain, 'OPERATION_RECORD_CHANGED', () => {

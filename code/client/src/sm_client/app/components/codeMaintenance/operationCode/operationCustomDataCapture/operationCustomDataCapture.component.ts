@@ -15,7 +15,7 @@ import { OperationCodeDomain } from '../operationCode.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
 import { hideModal, showModal } from '../../../../utils/htmlComponentUtils';
-import { MdManufacturingPlanDomain } from '../../../masterData/mdManufacturingPlan/mdManufacturingPlantemp.domain';
+import { MdManufacturingPlanDomain } from '../../../masterData/mdManufacturingPlan/mdManufacturingPlan.domain';
 import { getGridInstance, GridComponent } from '../../../tipBasicComponents/grid/grid.component';
 import { OperationCodeCommonController } from '../operationCodeCommon.controller';
 import { TipGridColumn } from '../../../tipBasicComponents/grid/grid.types';
@@ -1464,10 +1464,10 @@ export class OperationCustomDataCaptureComponent extends OperationCodeCommonCont
 }
 
     getOperationCodes() {
-        let params = {
+        let params: any = {
             "businessUnit": this.userData.businessUnit,
              "planNumber" : "",
-             "planRevision": ""
+             "planRevision": "",
         };
 
         // get plan related op codes

@@ -9,7 +9,7 @@ import * as Globalize from 'jquery/globalize';
 import * as dx from 'devextreme/dist/js/dx.all';
 import Grid from '../../grid/grid';
 import ipInspectIdentComponent from './ipInspectIdent.component';
-import ipInspectIdentService from './ipInspectIdent.svc';
+import ipInspectIdentService from './ipInspectIdent.service';
 import TipqaUi from '../../common/tipqaui/tipqaUi';
 import TipAdminUIDrawer from '../../common/adminUiDrawer/adminUiDrawer';
 import PartNumberFindForm from '../../common/partNumberFindForm/partNumberFindForm';

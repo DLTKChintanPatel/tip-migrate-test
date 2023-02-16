@@ -84,7 +84,7 @@ import { IpGlobalParamsModule } from "./ipInspectAdministration/ipGlobalParams/i
 import {IpSkipLotModule} from "./ipInspectAdministration/ipSkipLot/ipSkipLot.module";
 import { ProcedureToCommonRelationModule } from "./codeMaintenance/procedureToCommonRelation/procedureToCommonRelation.module";
 import { RiDefaultCriteriaModule } from "./riAdministration/riDefaultCriteria/riDefaultCriteria.module";
-import { IpTypeParamsModule } from "./ipInspectAdministration/IpTypeParams/IpTypeParams.module";
+import { IpTypeParamsModule } from "./ipInspectAdministration/ipTypeParams/ipTypeParams.module";
 import {OperationToCommonRelationModule} from "./operationToCommonRelation/operationToCommonRelation.module";
 import { MotdModule } from "./accessControl/acAdministration/acGeneral/motd/motd.module";
 import { WorkOrderTravellerModule } from "./workOrderTraveller/workOrderTraveller.module";
@@ -113,9 +113,11 @@ import { RiParametersModule } from "./riAdministration/riParameters/riParameters
 import { RiSpecificCriteriaModule } from "./riAdministration/riSpecificCriteria/riSpecificCriteria.module";
 import { ChangeManagementModule } from "./changeManagement/changeManagement.module";
 import { DmProcessModule } from "./documentManagement/dmProcess/dmProcess.module";
-
 import { ChTypeModule } from "./complaintHandling/chAdministration/chModuleSetup/chType/chType.module";
-
+import { AuditProcessModule } from "./auditProcess/auditProcess.module";
+import { CommonCalibrationModule } from "./codeMaintenance/commonCalibrationAngular/commonCalibration.module";
+import { IpInspectModule } from "./ipInspect/ipInspect.module";
+import { CharManagementModule } from "./charManagement/charManagement.module";
 
 @NgModule({
   imports: [
@@ -235,6 +237,10 @@ import { ChTypeModule } from "./complaintHandling/chAdministration/chModuleSetup
     RiParametersModule,
     RiSpecificCriteriaModule,
     DmProcessModule,
+    AuditProcessModule,
+    CommonCalibrationModule,
+    IpInspectModule,
+CharManagementModule,
   ],
   entryComponents: []
 })
