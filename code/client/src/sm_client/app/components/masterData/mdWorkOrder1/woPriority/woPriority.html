@@ -1,0 +1,171 @@
+<div role="tabpanel" class="tab-pane active white-bk" >
+    <div class="row margin-btn-rows">
+        <div class="col-sm-12">
+            <div class="pull-right">
+                <button class="btn" title="New" ng-disabled="vm.isEditable() || vm.recordEdited || !vm.getCurrentSelectedWorkOrder() || vm.isSfePriorityExist()" ng-click="vm.addNewSfeWoPriority()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
+                <button class="btn" title="Delete" ng-disabled="vm.isEditable() || vm.recordEdited || !vm.getCurrentSelectedWorkOrder() || !vm.isSfePriorityExist()" ng-click="vm.openDeleteConfirmModal()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
+                <button class="btn" title="Save" ng-disabled="vm.isEditable() || !vm.getCurrentSelectedWorkOrder() || !vm.recordEdited" ng-click="vm.saveSfePriorityRecord()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+                <button class="btn" title="Cancel" ng-disabled="vm.isEditable() || !vm.getCurrentSelectedWorkOrder() || !vm.recordEdited" ng-mousedown="vm.cancelChange()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-sm-12 col-md-4 col-lg-4">
+            <div class="equal-margin has-feedback">
+                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SFE_WORK_ORDER_PRIORITY}}"> {{vm.vari[0].SFE_WORK_ORDER_PRIORITY}} </label>
+                <select class="form-control input-sm" ng-disabled="vm.isEditable() || !vm.getCurrentSelectedWorkOrder() || (!vm.isSfePriorityExist() && !vm.recordEdited )"
+                ng-model="vm.sfePriority.priority" ng-change="vm.dataChanged()" ng-options="sfeWOPriority for sfeWOPriority in vm.domain.sfeWorkOrderPriorityList"
+                ng-focus="vm.helpModalListener(vm.vari[0].SFE_WORK_ORDER_PRIORITY, 'Work_Order_Priority', '61755f2dfa98e927ad1c5aea0ff45be777043c8974eb28455e75be0e2bf82d05:0')" ></select>
+            </div>
+        </div>
+        <div class="col-sm-12 col-md-4 col-lg-4">
+            <label class="wrap-lablel">{{vm.vari[0].HOST_WORK_ORDER_PRIORITY}}</label>
+            <input type="text" validate-number readonly class="form-control input-sm"  ng-model="vm.workOrderData.hostWorkOrderPriority"
+            ng-focus="vm.helpModalListener(vm.vari[0].HOST_WORK_ORDER_PRIORITY, 'Work_Order_Priority', '61755f2dfa98e927ad1c5aea0ff45be777043c8974eb28455e75be0e2bf82d05:1')" >
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-sm-12 col-md-4 col-lg-4">
+            <div class="equal-margin has-feedback">
+                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PRIORITY_SEQ}}" >{{vm.vari[0].PRIORITY_SEQ}}</label>
+                <input type="text" validate-number readonly class="form-control" ng-model="vm.sfePriority.prioritySequence"
+                ng-focus="vm.helpModalListener(vm.vari[0].PRIORITY_SEQ, 'PRIORITY_SEQUENCE', '61755f2dfa98e927ad1c5aea0ff45be777043c8974eb28455e75be0e2bf82d05:2')">
+            </div>
+        </div>
+        <div class="col-sm-12 col-md-4 col-lg-4">
+            <label class="wrap-lablel" >{{vm.vari[0].PROJECT_PRIORITY_RATING}}</label>
+            <input type="text" readonly class="form-control input-sm"  ng-model="vm.workOrderData.projectPriorityRating"
+            ng-focus="vm.helpModalListener(vm.vari[0].PROJECT_PRIORITY_RATING, 'PROJECT_PRIORITY_RATING', '61755f2dfa98e927ad1c5aea0ff45be777043c8974eb28455e75be0e2bf82d05:3')">
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-sm-12 col-md-4 col-lg-4">
+            <div class="equal-margin has-feedback">
+                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_ADDED_TO_SYSTEM}}">{{vm.vari[0].DATE_ADDED_TO_SYSTEM}}</label>
+                <input type="text" class="form-control" ng-value="vm.dateToFrmtDateDetailedWithoutAmPm(vm.sfePriority.dateAdded)" readonly
+                ng-focus="vm.helpModalListener(vm.vari[0].DATE_ADDED_TO_SYSTEM, 'Date_Added_to_System', '61755f2dfa98e927ad1c5aea0ff45be777043c8974eb28455e75be0e2bf82d05:4')" >
+            </div>
+        </div>
+        <div class="col-sm-12 col-md-4 col-lg-4">
+            <div class="equal-margin has-feedback">
+                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].WORK_ORDER_PRIORITY}}">{{vm.vari[0].WORK_ORDER_PRIORITY}}</label>
+                <input type="text"  maxlength="20" class="form-control" ng-disabled="!vm.getCurrentSelectedWorkOrder() || vm.isEditable()" ng-change="vm.dataChangedForWO()" ng-model="vm.workOrderData.woPriority" capitalize="true"/>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-sm-12 col-md-4 col-lg-4">
+            <div class="row">
+                <div class="col-sm-12 col-md-12 col-lg-12">
+                    <div class="equal-margin has-feedback">
+                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ADDED_BY}}">{{vm.vari[0].ADDED_BY}}</label>
+                        <input type="text" readonly class="form-control" ng-model="vm.sfePriority.addedBy" capitalize="true"
+                               ng-focus="vm.helpModalListener(vm.vari[0].ADDED_BY, 'Added_By', '61755f2dfa98e927ad1c5aea0ff45be777043c8974eb28455e75be0e2bf82d05:5')" >
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-sm-12 col-md-12 col-lg-12">
+                    <div class="equal-margin has-feedback">
+                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REVISED_BY}}">{{vm.vari[0].REVISED_BY}}</label>
+                        <input type="text" readonly maxlength="20" class="form-control" ng-model="vm.sfePriority.whoModified" capitalize="true"
+                               ng-focus="vm.helpModalListener(vm.vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', '61755f2dfa98e927ad1c5aea0ff45be777043c8974eb28455e75be0e2bf82d05:7')" >
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-sm-12 col-md-12 col-lg-12">
+                    <div class="equal-margin has-feedback">
+                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_REVISED}}">{{vm.vari[0].DATE_REVISED}}</label>
+                        <input type="text" class="form-control" ng-value="vm.dateToFrmtDateDetailedWithoutAmPm(vm.sfePriority.dateModified)" readonly name="none"
+                               ng-focus="vm.helpModalListener(vm.vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', '61755f2dfa98e927ad1c5aea0ff45be777043c8974eb28455e75be0e2bf82d05:6')" >
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-sm-12 col-md-8 col-lg-8">
+            <fieldset class="scheduler-border">
+                <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].PROJECT_INFORMATION}}">{{vm.vari[0].PROJECT_INFORMATION}}</legend>
+                <div class="col-sm-12 col-md-6 col-lg-6">
+                    <div class="row">
+                        <div class="col-sm-12 col-md-12 col-lg-12 has-feedback">
+                            <label for="project">{{vm.vari[0].PROJECT}}</label>
+                            <input class="form-control input-sm" maxlength="50" ng-change="vm.dataChangedForWO()"
+                                   ng-disabled="!vm.getCurrentSelectedWorkOrder() || vm.domain.screenIsViewOnly || vm.checkWorkOrderCancelled(vm.domain.selectedListRow)  || vm.checkIfWorkOrderIsNotApproved()" ng-blur="vm.getProjectData(true)" ng-model="vm.workOrderData.project"/>
+                            <span ng-hide="!vm.getCurrentSelectedWorkOrder() && !vm.domain.screenIsViewOnly || vm.checkWorkOrderCancelled(vm.domain.selectedListRow)" ng-click="vm.openProjectFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback">
+                                <i class="fa fa-ellipsis-v"></i>
+                            </span>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-12 col-md-12 col-lg-12">
+                            <div class="equal-margin has-feedback">
+                                <label for="projectDesc">{{vm.vari[0].PROJECT_DESC}}</label>
+                                <input type="text" readonly maxlength="50" class="form-control input-sm" ng-disabled="true" ng-model="vm.workOrderData.projectDesc"/>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-12 col-md-12 col-lg-12 has-feedback">
+                            <label for="contract">{{vm.vari[0].CONTRACT}}</label>
+                            <input class="form-control  input-sm" maxlength="130" ng-change="vm.dataChangedForWO()"
+                                   ng-disabled="!vm.getCurrentSelectedWorkOrder() || vm.domain.screenIsViewOnly || vm.checkWorkOrderCancelled(vm.domain.selectedListRow)  || vm.checkIfWorkOrderIsNotApproved()" ng-model="vm.workOrderData.contract" capitalize="true"/>
+                            <span ng-hide="!vm.getCurrentSelectedWorkOrder() || vm.domain.screenIsViewOnly || vm.checkWorkOrderCancelled(vm.domain.selectedListRow)" ng-click="vm.openContractFindForm()"  style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback">
+                                <i class="fa fa-ellipsis-v"></i>
+                            </span>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-12 col-md-12 col-lg-12">
+                            <div class="equal-margin has-feedback">
+                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PROJECT_ABBREV}}">{{vm.vari[0].PROJECT_ABBREV}}</label>
+                                <input type="text" readonly class="form-control" ng-model="vm.workOrderData.bldProjAbbvr" capitalize="true"/>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-12 col-md-6 col-lg-6">
+                    <fieldset class="scheduler-border">
+                        <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].INVENTORY_ABBREVIATIONS}}">{{vm.vari[0].INVENTORY_ABBREVIATIONS}}</legend>
+                        <div class="row">
+                            <div class="col-sm-12 col-md-12 col-lg-12">
+                                <div class="equal-margin has-feedback">
+                                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DEFAULT_BUILD}}">{{vm.vari[0].DEFAULT_BUILD}}</label>
+                                    <input type="text" readonly class="form-control" ng-model="vm.workOrderData.bldInvtAbbrv" capitalize="true"/>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-12 col-md-12 col-lg-12">
+                                <div class="equal-margin has-feedback">
+                                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SUBASSEMBLY}}">{{vm.vari[0].SUBASSEMBLY}}</label>
+                                    <input type="text" readonly class="form-control" ng-model="vm.workOrderData.sasyInvtAbbrv" capitalize="true"/>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-12 col-md-12 col-lg-12">
+                                <div class="equal-margin has-feedback">
+                                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].RAW_MATERIAL}}">{{vm.vari[0].RAW_MATERIAL}}</label>
+                                    <input type="text" readonly class="form-control" ng-model="vm.workOrderData.rmInvtAbbrv" capitalize="true"/>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-12 col-md-12 col-lg-12">
+                                <div class="equal-margin has-feedback">
+                                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].COMMON_STOCK}}">{{vm.vari[0].COMMON_STOCK}}</label>
+                                    <input type="text" readonly class="form-control" ng-model="vm.workOrderData.csInvtAbbrv" capitalize="true"/>
+                                </div>
+                            </div>
+                        </div>
+                    </fieldset>
+                </div>
+            </fieldset>
+        </div>
+    </div>
+</div>
+
+<tipprojectfindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.findFormLoaded.tipProjectFindForm"></tipprojectfindform>
+<tipcontractfindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.findFormLoaded.tipContractFindForm"></tipcontractfindform>

@@ -199,19 +199,19 @@ export class SupplierStatusFormView extends BaseComponentController implements O
             && !this.domain.isNewRecord() && this.record.businessUnit != this.userData.businessUnit)
     }
 
-    getBUIntegratedInterfaceInfo(mrpType) {
-        let params = {
-            "businessUnit": this.userData.businessUnit
-        };
+    // getBUIntegratedInterfaceInfo(mrpType) {
+    //     let params = {
+    //         "businessUnit": this.userData.businessUnit
+    //     };
 
-        return this.supplierStatusFormViewService.getIntegratedInterfaceInformation(params)
-            .subscribe(data => {
-                if (data.message) {
-                    this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
-                    return false;
-                } else {
-                    return data.interfaceProfileToBuDTO.find(x => x.mrpType == mrpType) ? true : false;
-                }
-        });
-    }
+    //     return this.supplierStatusFormViewService.getIntegratedInterfaceInformation(params)
+    //         .subscribe(data => {
+    //             if (data.message) {
+    //                 this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
+    //                 return false;
+    //             } else {
+    //                 return data.interfaceProfileToBuDTO.find(x => x.mrpType == mrpType) ? true : false;
+    //             }
+    //     });
+    // }
 }

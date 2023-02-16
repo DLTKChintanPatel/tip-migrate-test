@@ -1153,6 +1153,18 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
    MD_MANUFACTURING_PLAN_AUDIT_TRAIL_GENERIC_NAME = "mdManufacturingPlanFormView",
    MD_SUMMARY_CHANGE_GRID_CONTAINER = "mdSummaryChangeGridContainer",
    MD_SUMMARY_CHANGE_GRID_GENERIC_NAME = "mdSummaryChangeGridGenericName",
+ WO_LIST_GRID_CONTAINER = 'woListGridContainer',
+  WO_LIST_GRID_GENERIC_NAME = 'woListGridGenericName',
+
+  //Work Order Maintenance
+  WO_OPERATION_STEP_GRID_CONTAINER = "woOperationStepGridContainer",
+  WO_OPERATION_STEP_GRID_GENERIC_NAME = "woOperationStepList",
+
+   // Generic Approvals
+   GENERIC_APPROVALS_GRID_CONTAINER = "gaApprovalsGridContainer",
+   GENERIC_APPROVALS_GRID_GENERIC_NAME = "gaApprovalsGridGenericName",
+
+
 
 }
 

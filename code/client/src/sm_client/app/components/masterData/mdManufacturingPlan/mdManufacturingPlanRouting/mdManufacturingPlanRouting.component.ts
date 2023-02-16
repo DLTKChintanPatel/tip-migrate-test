@@ -24,6 +24,7 @@ import { RouteCodeFindFormComponent } from '../../../common/findFormAngular/rout
 import { OperationFindFormComponent } from '../../../common/findFormAngular/operationFindForm/operationFindForm.component';
 import { GRouteCode } from '../../../../common/dataservice/domain/gRouteCode.model';
 import { firstValueFrom } from '../../../../utils/observableUtils';
+import { Observable } from 'rxjs';
 
 @Component({
 	selector: 'md-manufacturing-plan-routing',
@@ -111,7 +112,9 @@ export class MdManufacturingPlanRoutingComponent extends BaseComponentController
             this.domain.routeScreenReadOnly = true;
         }
 
-        this.isBUOracleERPIntegrated = this.getBUIntegratedInterfaceInfo("ORACLE");
+        this.getBUIntegratedInterfaceInfo("ORACLE").then(data => {
+            this.isBUOracleERPIntegrated = data;
+        });
         //marker
         if (this.tipSharedService.stateInfoService.getPreviousState() != "app.masterdata.mdmanufacturingplan.mdmanufacturingplanrouting") {
             this.getSfeSetup();
@@ -1107,25 +1110,27 @@ export class MdManufacturingPlanRoutingComponent extends BaseComponentController
         this.clearSelectedStep();
     }
 
-    getBUIntegratedInterfaceInfoFromDBPromise() {
+    getBUIntegratedInterfaceInfoFromDBPromise(): Observable<InterfaceProfileListResponseDTO> {
         let params = {
             "businessUnit": this.userData.businessUnit
         };
-        return this.angularDataservice.getInterFaceProfile(params);
+        return this.angularDataservice.getInterFaceProfile(params).pipe(
+            map(response => response.body)
+        );
     }
 
-    getBUIntegratedInterfaceInfo(mrpType) {
+    getBUIntegratedInterfaceInfo(mrpType: string): Promise<boolean> {
         let self = this;
         if (!self.userData.interfaceProfileListForCurrentBU) {
             let response = self.getBUIntegratedInterfaceInfoFromDBPromise();
-            return response.subscribe(result => {
+            return firstValueFrom(response).then(result => {
                 if (result) {
                     this.userData.interfaceProfileListForCurrentBU = lodash.cloneDeep((result as InterfaceProfileListResponseDTO).interfaceProfileToBuDTO);
                     return self.userData.interfaceProfileListForCurrentBU.find(x => x.mrpType == mrpType) ? true : false;
                 }
             });
         } else {
-            return self.userData.interfaceProfileListForCurrentBU.find(x => x.mrpType == mrpType) ? true : false;
+            return Promise.resolve(self.userData.interfaceProfileListForCurrentBU.find(x => x.mrpType == mrpType) ? true : false);
         }
     }
 

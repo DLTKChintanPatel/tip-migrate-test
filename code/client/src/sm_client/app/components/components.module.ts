@@ -113,10 +113,9 @@ import { RiParametersModule } from "./riAdministration/riParameters/riParameters
 import { RiSpecificCriteriaModule } from "./riAdministration/riSpecificCriteria/riSpecificCriteria.module";
 import { ChangeManagementModule } from "./changeManagement/changeManagement.module";
 import { DmProcessModule } from "./documentManagement/dmProcess/dmProcess.module";
-
 import { ChTypeModule } from "./complaintHandling/chAdministration/chModuleSetup/chType/chType.module";
 import { AuditProcessModule } from "./auditProcess/auditProcess.module";
-
+import { CommonCalibrationModule } from "./codeMaintenance/commonCalibrationAngular/commonCalibration.module";
 import { IpInspectModule } from "./ipInspect/ipInspect.module";
 
 @NgModule({
@@ -238,6 +237,7 @@ import { IpInspectModule } from "./ipInspect/ipInspect.module";
     RiSpecificCriteriaModule,
     DmProcessModule,
     AuditProcessModule,
+    CommonCalibrationModule,
     IpInspectModule,
   ],
   entryComponents: []

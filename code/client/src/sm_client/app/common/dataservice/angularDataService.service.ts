@@ -1973,6 +1973,39 @@ import { ReassignAuditResponseDTO } from './dto/reassignAuditResponseDTO.model';
 import { SavedCriteriaListResponseDTO } from './dto/savedCriteriaListResponseDTO.model';
 import { SupplierMonthlyResultRequestDTO } from './dto/supplierMonthlyResultRequestDTO.model';
 import { SupplierMonthlyResultResponseDTO } from './dto/supplierMonthlyResultResponseDTO.model';
+import { GtCommCritHistRequestDTO } from './dto/gtCommCritHistRequestDTO.model';
+import { GtCommCritHistResponseListDTO } from './dto/gtCommCritHistResponseListDTO.model';
+import { GtCriteriaReqToolListRequestDTO } from './dto/gtCriteriaReqToolListRequestDTO.model';
+import { GtCriteriaReqToolListResponseDTO } from './dto/gtCriteriaReqToolListResponseDTO.model';
+import { WorkOrderQueryResponseDTO } from './dto/workOrderQueryResponseDTO.model';
+import { GetSfeWorkOrderPriorityListResponseDTO } from './dto/getSfeWorkOrderPriorityListResponseDTO.model';
+import { SaveWorkOrderDataRequestDTO } from './dto/saveWorkOrderDataRequestDTO.model';
+import { SaveWorkOrderResponseDTO } from './dto/saveWorkOrderResponseDTO.model';
+import { WorkOrderPreQueryResponseDTO } from './dto/workOrderPreQueryResponseDTO.model';
+import { WorkOrderAssociatedPlanRequestDTO } from './dto/workOrderAssociatedPlanRequestDTO.model';
+import { WorkOrderAssociatedPlanResponseDTO } from './dto/workOrderAssociatedPlanResponseDTO.model';
+import { WorkOrderCompleteRequest } from './dto/workOrderCompleteRequest.model';
+import { WorkOrderCompleteResponse } from './dto/workOrderCompleteResponse.model';
+import { MassUpdateOrSaveSfePriorityRequsetDTO } from './dto/massUpdateOrSaveSfePriorityRequsetDTO.model';
+import { MassUpdateOrSaveSfePriorityResponseDTO } from './dto/massUpdateOrSaveSfePriorityResponseDTO.model';
+import { WoPickListRequestDTO } from './dto/woPickListRequestDTO.model';
+import { WoPickListResponseDTO } from './dto/woPickListResponseDTO.model';
+import { WoBOMRequestDTO } from './dto/woBOMRequestDTO.model';
+import { WoBOMResponseDTO } from './dto/woBOMResponseDTO.model';
+import { UpdateOrSaveSfePriorityRequestDTO } from './dto/updateOrSaveSfePriorityRequestDTO.model';
+import { SfePriorityResponseDTO } from './dto/sfePriorityResponseDTO.model';
+import { WorkOrderApprovalValidationRequestDTO } from './dto/workOrderApprovalValidationRequestDTO.model';
+import { WorkOrderApprovalValidationResponseDTO } from './dto/workOrderApprovalValidationResponseDTO.model';
+import { WorkOrderNotesRequestDTO } from './dto/workOrderNotesRequestDTO.model';
+import { WorkOrderNotesResponseDTO } from './dto/workOrderNotesResponseDTO.model';
+import { SFEOperationNotesRequestDTO } from './dto/sFEOperationNotesRequestDTO.model';
+import { SFEOperationNotesResponseDTO } from './dto/sFEOperationNotesResponseDTO.model';
+import { WoOpStepRelRequestDTO } from './dto/woOpStepRelRequestDTO.model';
+import { WoOpStepRelResponseDTO } from './dto/woOpStepRelResponseDTO.model';
+import { validatePartNumAndPopulateRequestDTO } from './dto/validatePartNumAndPopulateRequestDTO.model';
+import { validatePartNumAndPopulateResponseDTO } from './dto/validatePartNumAndPopulateResponseDTO.model';
+import { GetSfePriorityRequestDTO } from './dto/getSfePriorityRequestDTO.model';
+
 import { snSetupResponseDTO } from './dto/snSetupResponseDTO.model';
 import { InspectionMemoRequestDTO } from './dto/inspectionMemoRequestDTO.model';
 import { IpReverseRequestDTO } from './dto/ipReverseRequestDTO.model';
@@ -7495,7 +7528,7 @@ export class AngularDataService {
         return this.doPut<ApprGroupsOverviewResponseDTO>("ac/getApprGrpRelationOverview", params);
     }
 
-    inactivateOrActiveCustomer(params: CustomerMasterInactivateCustomerRequestDTO) {
+  inactivateOrActiveCustomer(params: CustomerMasterInactivateCustomerRequestDTO) {
         return this.doPut<BaseDTO>('cm/inactivateOrActiveCustomer', params);
     }
 
@@ -8264,6 +8297,108 @@ export class AngularDataService {
         return this.doPut<SupplierMonthlyResultResponseDTO>('SupplierPerformance/getMonthlyResultsByCalcType', params);
     }
 
+    saveOrUpdateCommonCalibration(params: GtCommCritRequestDTO) {
+        return this.doPut<GtCommCritResponseDTO>("cm/saveOrUpdateCommonCalibration", params);
+    }
+
+    deleteCommonCalibration(params: GtCommCritRequestDTO) {
+        return this.doPut<GtCommCritResponseDTO>("cm/deleteGtCommCrit", params);
+    }
+
+    getGtCriteriaReqToolList(params: GtCriteriaReqToolListRequestDTO) {
+        return this.doPut<GtCriteriaReqToolListResponseDTO>("gt/getGtCriteriaReqToolList", params);
+    }
+
+    getCommonCalibrationHist(params: GtCommCritHistRequestDTO) {
+        return this.doPut<GtCommCritHistResponseListDTO>("cm/getCommonCalibrationHist", params);
+    }
+
+ deleteWorkOrderData(params: WorkOrderQueryRequestDTO) {
+        return this.doPut<BaseDTO>('deleteWorkOrderData', params);
+    }
+
+    getWOQueryResult(params: WorkOrderQueryRequestDTO) {
+        return this.doPut<WorkOrderQueryResponseDTO>('getWOQueryResult', params);
+    }
+
+    getSfeWorkOrderPriorityList(params: BaseRequestDTO) {
+        return this.doPut<GetSfeWorkOrderPriorityListResponseDTO>("getSfeWorkOrderPriorityList", params);
+    }
+
+    saveOrUpdateWorkOrderData(params: SaveWorkOrderDataRequestDTO) {
+        return this.doPut<SaveWorkOrderResponseDTO>('saveOrUpdateWorkOrderData', params);
+    }
+
+    getPreWOQueryData(params: WorkOrderQueryRequestDTO) {
+        return this.doPut<WorkOrderPreQueryResponseDTO>('getPreWOQueryData', params);
+    }
+
+    getWorkOrderAssociatedPlan(params: WorkOrderAssociatedPlanRequestDTO) {
+        return this.doPut<WorkOrderAssociatedPlanResponseDTO>('wo/getWorkOrderAssociatedPlan', params);
+    }
+
+    woCloseValidation(params: WorkOrderCompleteRequest) {
+        return this.doPut<WorkOrderCompleteResponse>('wo/integration/WOComplete', params);
+    }
+
+     massUpdateWorkOrderSfePriority(params: MassUpdateOrSaveSfePriorityRequsetDTO) {
+        return this.doPut<MassUpdateOrSaveSfePriorityResponseDTO>('wo/massUpdateSaveSfePriority', params);
+    }
+
+    getWoPickList(params: WoPickListRequestDTO) {
+        return this.doPut<WoPickListResponseDTO>('wo/getWoPickList', params);
+    }
+
+    getWoBOM(params: WoBOMRequestDTO) {
+        return this.doPut<WoBOMResponseDTO>('wo/getWoBOM', params);
+    }
+
+     updateSaveSfePriority(params: UpdateOrSaveSfePriorityRequestDTO) {
+        return this.doPut<SfePriorityResponseDTO>("updateSaveSfePriority", params);
+    }
+
+   
+    updateWorkOrder(params: SaveWorkOrderDataRequestDTO) {
+        return this.doPut<SaveWorkOrderResponseDTO>('updateWorkOrder', params);
+    }
+
+    getWoApprovalValidationResult(params: WorkOrderApprovalValidationRequestDTO) {
+        return this.doPut<WorkOrderApprovalValidationResponseDTO>("wo/workOrderApprovalValidate", params);
+    }
+
+
+    getWorkOrderNotes(params: WorkOrderNotesRequestDTO) {
+        return this.doPut<WorkOrderNotesResponseDTO>('wo/getWorkOrderNotes', params);
+    }
+
+    updateWorkOrderNotes(params: WorkOrderNotesRequestDTO) {
+        return this.doPut<WorkOrderNotesResponseDTO>('wo/updateWorkOrderNotes', params);
+    }
+
+    getOperationNotes(params: SFEOperationNotesRequestDTO) {
+        return this.doPut<SFEOperationNotesResponseDTO>('sf/getOperationNotes', params);
+    }
+
+    getAllRoutingOpCodes(params: BaseRequestDTO) {
+        return this.doPut<RoutingOpResponseDTO>('getAllRoutingOpCodes', params);
+    }
+
+    getWoOpStepRel(params: WoOpStepRelRequestDTO) {
+        return this.doPut<WoOpStepRelResponseDTO>('wo/getWoOpStepRel', params);
+    }
+
+    validatePartNumAndPopulateData(params: validatePartNumAndPopulateRequestDTO) {
+        return this.doPut<validatePartNumAndPopulateResponseDTO>('wo/validatePartNumAndPopulate', params);
+    }
+
+    getSfePriority(params: GetSfePriorityRequestDTO) {
+        return this.doPut<SfePriorityResponseDTO>("getSfePriority", params);
+    }
+
+    deleteSfePriority(params: UpdateOrSaveSfePriorityRequestDTO) {
+        return this.doPut<BaseDTO>("deleteSfePriority", params);
+    }
+
     deleteIpRecord(params: IpRecordDeleteRequestDTO) {
         return this.doPut<BaseDTO>("IPInspection/deleteIpRecord", params);
     }
@@ -8524,4 +8659,7 @@ export class AngularDataService {
         }
     }
 
+
+
 }
+
