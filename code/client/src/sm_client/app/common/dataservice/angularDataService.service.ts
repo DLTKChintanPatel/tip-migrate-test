@@ -2193,6 +2193,10 @@ import {GetIntervalControlRequestDTO} from "./dto/getIntervalControlRequestDTO.m
 import {GetIntervalControlResponseDTO} from "./dto/getIntervalControlResponseDTO.model";
 import {SaveUpdateIntervalControlRequestDTO} from "./dto/saveUpdateIntervalControlRequestDTO.model";
 import {SaveItemMasterRequestDTO} from "./dto/saveItemMasterRequestDTO.model";
+import { CriteriaBaseRequestDTO } from './dto/criteriaBaseRequestDTO.model';
+import { RiCommonCritUsageListResponseDTO } from './dto/riCommonCritUsageListResponseDTO.model';
+import { SaveDeleteRiCommonCritRequestDTO } from './dto/saveDeleteRiCommonCritRequestDTO.model';
+
 
 const HTTP = new WeakMap();
 const Q = new WeakMap();
@@ -9491,6 +9495,18 @@ export class AngularDataService {
 
     getItemMasterUiConfig (params: GetItemMasterUiConfigRequestDTO) {
         return this.doPut<GetItemMasterUiConfigResponseDTO>('securityGroup/getItemMasterUiConfig', params);
+    }
+
+    getRiCommonCriteriaUsageList(params: CriteriaBaseRequestDTO) {
+        return this.doPut<RiCommonCritUsageListResponseDTO>("ri/getRiCommonCriteriaUsageList", params);
+    }
+
+    getRiCommCritHistory(params: CriteriaBaseRequestDTO) {
+        return this.doPut<RiCommonCritListResponseDTO>("ri/getRiCommCritHistory", params);
+    }
+
+    saveUpdateDeleteRiCommonCriteriaRecord(params: SaveDeleteRiCommonCritRequestDTO) {
+        return this.doPut<SaveDeleteRiCommonCritRequestDTO>("ri/saveDeleteRiCommonCriteria", params);
     }
 }
 

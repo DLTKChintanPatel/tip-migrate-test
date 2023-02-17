@@ -1,0 +1,33 @@
+import { RiCommonCriteriaQuery } from './riCommonCriteriaQuery.component';
+import { CommonModule } from "@angular/common";
+import { NgModule } from "@angular/core";
+import { UIRouterModule } from "@uirouter/angular";
+import { GridModule } from "../../../tipBasicComponents/grid/grid.module";
+import { riCommonCriteriaQueryState } from "./riCommonCriteriaQuery.state";
+import { CommonCriteriaFindFormModule } from "../../../common/findFormAngular/commonCriteriaFindForm/commonCriteriaFindForm.module";
+import { LoginIdFindFormModule } from "../../../common/findFormAngular/loginIdFindForm/loginIdFindForm.module";
+import { SkillLevelFindFormModule } from "../../../common/findFormAngular/skillLevelFindForm/skillLevelFindForm.module";
+import { CriteriaClassCodeFindFormModule } from "../../../common/findFormAngular/criteriaClassCodeFindForm/criteriaClassCodeFindForm.module";
+import { FormsModule } from '@angular/forms';
+
+@NgModule({
+    imports: [
+    FormsModule,
+    CommonModule,
+    GridModule,
+    CommonCriteriaFindFormModule,
+    LoginIdFindFormModule,
+    SkillLevelFindFormModule,
+    CriteriaClassCodeFindFormModule,
+    UIRouterModule.forChild({
+        states: [
+        riCommonCriteriaQueryState
+        ]
+    }),
+    ],
+    declarations: [ RiCommonCriteriaQuery ],
+  })
+
+class RiCommonCriteriaQueryModule { }
+
+export { RiCommonCriteriaQueryModule };
