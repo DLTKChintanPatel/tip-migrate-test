@@ -2198,6 +2198,7 @@ import { WorkOrderOperationRequestDTO } from './dto/workOrderOperationRequestDTO
 import { WorkOrderOperationsListResponseDTO } from './dto/workOrderOperationsListResponseDTO.model';
 import { WorkOrderSnOperationsListRequestDTO } from './dto/workOrderSnOperationsListRequestDTO.model';
 import { WorkOrderSnOperationsListResponseDTO } from './dto/workOrderSnOperationsListResponseDTO.model';
+import { GWorkOrders } from './domain/gWorkOrders.model';
 
 
 const HTTP = new WeakMap();
@@ -2214,6 +2215,12 @@ export class AngularDataService {
     chData: ComplaintHandlingDTO = {};
     mruMapLoaded: boolean = false;
     mruMap: Map<string, string[]>;
+
+    //TODO: migration: Check the type
+    selectedWorkOrderData: GWorkOrders;
+    currentOperationInfo: any;
+    originalOperationGridData: any[];
+    sfeOperationQuickGridData: any[];
 
     customElementIdCache: any;
     constructor(private http: HttpClient, dataService: DataService) {
@@ -9379,7 +9386,7 @@ getExportLicenseAuditTrailData(params: ExportLicenseGetRequestDTO) {
         return this.doPut<SaveDeleteRiCommonCritRequestDTO>("ri/saveDeleteRiCommonCriteria", params);
     }
 
- //Business Unit 
+   //Business Unit 
     saveOrUpdateBusinessUnit(params: SaveOrUpdateBusinessUnitRequestDTO) {
         return this.doPut<SaveOrUpdateBusinessUnitRequestDTO>("saveOrUpdateBusinessUnit", params);
     }

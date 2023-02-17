@@ -1,4 +1,4 @@
-// LINT_TAG 1B45AFD0D5FFA274D3D4E27EE073AAC97642411BA853021E1737016DA5035A7
+// LINT_TAG 6CADF8758C346A95B870AB869C6A67E09325BAD1FD3B611668951D6B883DC3F6
 'use strict';
 import WorkInstructionSpecificInstructionsController from '../workInstructionSpecificInstructions.controller';
 import GridController from '../../../grid/grid.controller';
@@ -1323,7 +1323,9 @@ class WorkInstructionSpecificInstructionsDataController extends WorkInstructionS
                 "moduleType":   "SN",
                 "rStatus":      "A",
                 "mtsn":         this.specificInstructionAuditTrailSelectedRecord.specInstMtsn,
-                "businessUnit": this.userData.businessUnit
+                "businessUnit": this.specificInstructionAuditTrailSelectedRecord.businessUnit ? 
+                    this.specificInstructionAuditTrailSelectedRecord.businessUnit :
+                    this.userData.businessUnit
             };
             if ( specificInstrucionRequestDto.mtsn != null && specificInstrucionRequestDto.mtsn != 0 ) {
                 this.dataService.getMemoText( specificInstrucionRequestDto )
