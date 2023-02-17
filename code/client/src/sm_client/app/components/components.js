@@ -146,7 +146,7 @@ import apqEscalation from './advProductQuality/apqAdministration/apqGeneral/apqE
 import './sfeDashboard/sfeDashboard';
 import rskType from './riskManagement/rskAdministration/rskModuleSetup/rskType/rskType';
 //import rskReports from './riskManagement/rskReports/rskReports';
-import failureModeEffects from './failureModeEffects/failureModeEffects';
+// import failureModeEffects from './failureModeEffects/failureModeEffects';
 import fmeType from './failureModeEffects/fmeAdministration/moduleSetup/fmeType/fmeType';
 //import fmeReports from './failureModeEffects/fmeReports/fmeReports';
 import fmeEscalation from './failureModeEffects/fmeAdministration/fmeGeneral/fmeEscalation/fmeEscalation';
@@ -315,7 +315,7 @@ export default angular.module('app.components', [
     //rskReports.name,
     // ipSkipLot.name,
     // "app.datasegmentexport",
-    failureModeEffects.name,
+    // failureModeEffects.name,
     fmeType.name,
     //fmeReports.name,
     // fmeVoid.name,

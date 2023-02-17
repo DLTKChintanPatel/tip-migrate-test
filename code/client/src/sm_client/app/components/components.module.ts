@@ -240,7 +240,8 @@ import { CharManagementModule } from "./charManagement/charManagement.module";
     AuditProcessModule,
     CommonCalibrationModule,
     IpInspectModule,
-CharManagementModule,
+    CharManagementModule,
+    FailureModeEffectsModule,
   ],
   entryComponents: []
 })
