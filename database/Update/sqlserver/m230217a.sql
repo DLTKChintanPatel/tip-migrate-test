@@ -11,7 +11,7 @@
 
 DECLARE @filename varchar(10)
 DECLARE @res int
-select @filename = 'm220217a'
+select @filename = 'm230217a'
 
 execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.0.0.17';
 if @res = 1
@@ -26,10 +26,13 @@ Begin
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
 	IF COL_LENGTH('SN_TRANS_HIST','MFG_PCT_COMPLETE') IS NULL
+	BEGIN
 		ALTER TABLE SN_TRANS_HIST
 		ADD MFG_PCT_COMPLETE NUMERIC(3,0) DEFAULT 0
 	END
+	
 	IF COL_LENGTH('SN_TRANS_HIST_AUDIT','MFG_PCT_COMPLETE') IS NULL
+	BEGIN
 		ALTER TABLE SN_TRANS_HIST_AUDIT
 		ADD MFG_PCT_COMPLETE NUMERIC(3,0) DEFAULT 0
 	END

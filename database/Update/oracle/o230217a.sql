@@ -17,8 +17,8 @@ DECLARE
   column_exists EXCEPTION;
   PRAGMA EXCEPTION_INIT(column_exists, -1430);
 BEGIN
-  filename := 'o220217a';
-  res := update_begin_step(filename, '7.10.9');
+  filename := 'o230217a';
+  res := update_begin_step(filename, '10.0.0.17');
   if res = 1 then
     Begin
       dbms_output.put_line(concat('skipped ', filename));
@@ -36,8 +36,10 @@ BEGIN
         EXCEPTION
         WHEN column_exists THEN
           NULL;
-		  
-		Execute Immediate
+		END;  
+		
+        BEGIN		
+		  Execute Immediate
 		  'alter table SN_TRANS_HIST_AUDIT add MFG_PCT_COMPLETE number(3,0) default 0'; 
         EXCEPTION
         WHEN column_exists THEN
