@@ -1,91 +1,100 @@
 // LINT_TAG C257FDF375594D8F74C0113A2BF33C569346E85CB8E18D74AD56449E0354B2A4
 'use strict';
+import { Injectable } from '@angular/core';
 import $log from 'hlog';
+import { map } from 'rxjs/operators';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { TipGridColumn } from '../../../tipBasicComponents/grid/grid.types';
 
-class SpecificInstructionListService {
-    constructor(dataService) {
-        this.dataService = dataService;
+@Injectable({
+    providedIn: 'root',
+})
+export class SpecificInstructionListService {
+    angularDataService: AngularDataService;
+
+    constructor(angularDataService: AngularDataService) {
+        this.angularDataService = angularDataService;
     }
 
-    getListGridColumns(lang) {
+    getListGridColumns(lang : Map<string, string>) {
         let self = this;
-        let columns = [
+        let columns: Array<TipGridColumn> = [
             {
                 "alignment": 'center',
                 "dataField": 'operationCode',
-                "caption":   lang.OPERATION_CODE
+                "caption":   lang["OPERATION_CODE"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'partNumber',
-                "caption":   lang.PART_NUMBER
+                "caption":   lang["PART_NUMBER"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'partRevision',
-                "caption":   lang.PART_REVISION
+                "caption":   lang["PART_REVISION"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'workOrder',
-                "caption":   lang.WORK_ORDER
+                "caption":   lang["WORK_ORDER"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'specInstOrder',
-                "caption":   lang.DISPLAY_ORDER
+                "caption":   lang["DISPLAY_ORDER"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'stepOrder',
-                "caption":   lang.STEP_ORDER
+                "caption":   lang["STEP_ORDER"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'stepOrderSub',
-                "caption":   lang.SUB_STEP_ORDER
+                "caption":   lang["SUB_STEP_ORDER"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'specInstRev',
-                "caption":   lang.REVISION
+                "caption":   lang["REVISION"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'routeCode',
-                "caption":   lang.ROUTE_CODE
+                "caption":   lang["ROUTE_CODE"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'routeNumber',
-                "caption":   lang.ROUTING_NUMBER
+                "caption":   lang["ROUTING_NUMBER"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'dateModified',
                 "dataType":  'date',
                 "format":    'MM/dd/yyyy hh:mm',
-                "caption":   lang.DATE_REVISED
+                "caption":   lang["DATE_REVISED"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'whoModified',
-                "caption":   lang.REVISED_BY
+                "caption":   lang["REVISED_BY"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'businessUnit',
-                "caption":   lang.BUSINESS_UNIT
+                "caption":   lang["BUSINESS_UNIT"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'planNumber',
-                "caption":   lang.PLAN_NUMBER
+                "caption":   lang["PLAN_NUMBER"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'planRevision',
-                "caption":   lang.PLAN_REVISION
+                "caption":   lang["PLAN_REVISION"]
             }
         ];
         return columns;
@@ -106,25 +115,20 @@ class SpecificInstructionListService {
     }
 
     getSnSetup () {
-        return this.dataService.getSnSetup().then( result => result.data );
+        return this.angularDataService.getSnSetup().pipe(map(response => response.body ));
     }
 
     getSpecificInstructiosForPlan(params) {
-        return this.dataService.getSpecificInstructiosForPlan(params).then(result => result.data);
+        return this.angularDataService.getSpecificInstructiosForPlan(params).pipe(map(response => response.body ));
     }
 
     getSpecificInstructionQueryResult(params) {
-        return this.dataService.getSpecificInstructionQueryResult(params).then(result => result.data);
-    }
-
-    static factory(dataService) {
-        return new SpecificInstructionListService(dataService);
+        return this.angularDataService.getSpecificInstructionQueryResult(params).pipe(map(response => response.body ));
     }
 
     saveOrUpdateSpecificInstructionData(params) {
-        return this.dataService.saveOrUpdateSpecificInstructionData(params).then(result => result.data);
+        return this.angularDataService.saveOrUpdateSpecificInstructionData(params).pipe(map(response => response.body ));
     }
 }
 
-SpecificInstructionListService.factory.$inject = [ 'dataService' ];
-export default SpecificInstructionListService;
+

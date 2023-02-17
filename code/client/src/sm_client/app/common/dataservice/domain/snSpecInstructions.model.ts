@@ -31,4 +31,5 @@ export interface SnSpecInstructions extends DomainBase {
     planningApprovalType?: string;
     goperationPk?: number;
     launchExternalType?: string;
+    specificInstruction?:any;
 }

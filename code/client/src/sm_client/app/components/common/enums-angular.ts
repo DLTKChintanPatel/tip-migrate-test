@@ -1164,7 +1164,11 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
    GENERIC_APPROVALS_GRID_CONTAINER = "gaApprovalsGridContainer",
    GENERIC_APPROVALS_GRID_GENERIC_NAME = "gaApprovalsGridGenericName",
 
-
+   //Specific Instruction
+   SPECIFIC_INSTRUCTION_LIST_GRID_CONTAINER = "specificInstructionListGridContainer",
+   SPECIFIC_INSTRUCTION_LIST_GENERIC_NAME = "specificInstructionList",
+   SPECIFIC_INSTRUCTION_AUDIT_TRAIL_CONTAINER = "specificInstructionAuditTrailContainer",
+   SPECIFIC_INSTRUCTION_AUDIT_TRAIL_GENERIC_NAME = "specificInstructionDetails",
 
 }
 

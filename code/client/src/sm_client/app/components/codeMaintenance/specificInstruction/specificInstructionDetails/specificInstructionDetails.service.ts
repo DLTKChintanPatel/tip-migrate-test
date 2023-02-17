@@ -1,108 +1,115 @@
 // LINT_TAG 4466A78A8BCC0262CE155C23126946283AC88698C662F446C86C77E213A0B466
 'use strict';
+import { Injectable } from '@angular/core';
 import $log from 'hlog';
+import { map } from 'rxjs/operators';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { TipGridColumn } from '../../../tipBasicComponents/grid/grid.types';
+@Injectable({
+    providedIn: 'root',
+})
+export class SpecificInstructionDetailsService {
+    angularDataService: AngularDataService;
 
-class SpecificInstructionDetailsService {
-    constructor(dataService) {
-        this.dataService = dataService;
+    constructor(angularDataService: AngularDataService) {
+        this.angularDataService = angularDataService;
     }
-
     getMemoText ( request ) {
-        return this.dataService.getMemo( request ).then( result => result.data );
+        return this.angularDataService.getMemo( request ).pipe(map(response => response.body ));
     }
 
     updateRecordsToElementsRelation ( params ) {
-        return this.dataService.updateRecordsToElementsRelation( params ).then( result => result.data );
+        return this.angularDataService.updateRecordsToElementsRelation( params ).pipe(map(response => response.body ));
     }
 
     getAllCustomElements ( params ) {
-        return this.dataService.getAllCustomElements( params ).then( result => result.data );
+        return this.angularDataService.getAllCustomElements( params ).pipe(map(response => response.body ));
     }
 
-    getAuditTrailListGridColumns(lang) {
+    getAuditTrailListGridColumns(lang : Map<string, string>) {
         let self = this;
-        let columns = [
+        let columns: Array<TipGridColumn> = [
             {
                 "alignment": 'center',
                 "dataField": 'operationCode',
-                "caption":   lang.OPERATION_CODE
+                "caption":   lang["OPERATION_CODE"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'partNumber',
-                "caption":   lang.PART_NUMBER
+                "caption":   lang["PART_NUMBER"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'partRevision',
-                "caption":   lang.PART_REVISION
+                "caption":   lang["PART_REVISION"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'workOrder',
-                "caption":   lang.WORK_ORDER
+                "caption":   lang["WORK_ORDER"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'specInstOrder',
-                "caption":   lang.DISPLAY_ORDER
+                "caption":   lang["DISPLAY_ORDER"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'stepOrder',
-                "caption":   lang.STEP_ORDER
+                "caption":   lang["STEP_ORDER"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'subStepOrder',
-                "caption":   lang.SUB_STEP_ORDER
+                "caption":   lang["SUB_STEP_ORDER"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'specInstRev',
-                "caption":   lang.REVISION
+                "caption":   lang["REVISION"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'dateModified',
                 "dataType":  'date',
-                "caption":   lang.DATE_REVISED
+                "caption":   lang["DATE_REVISED"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'whoModified',
-                "caption":   lang.REVISED_BY
+                "caption":   lang["REVISED_BY"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'businessUnit',
-                "caption":   lang.BUSINESS_UNIT
+                "caption":   lang["BUSINESS_UNIT"]
             },
         ];
         return columns;
     }
 
-    getTimeLapseEventListColumns(lang, screenIsViewOnly) {
-        let columns = [
+    getTimeLapseEventListColumns(lang: Map<string, string>, screenIsViewOnly: boolean) {
+        let columns: Array<TipGridColumn> = [
             {
                 "alignment":    'center',
                 "dataField":    'label',
                 "cssClass":     'readonly',
                 "allowEditing": false,
-                "caption":      lang.SEGMENT_NAME,
+                "caption":      lang["SEGMENT_NAME"],
             },
             {
                 "alignment":          'center',
                 "dataField":          'elementType',
                 "allowEditing":       false,
                 "cssClass":           'readonly',
-                "caption":            lang.SEGMENT_TYPE,
+                "caption":            lang["SEGMENT_TYPE"],
                 "calculateCellValue": function (data) {
                     let cellvalue = null;
                     if (data.elementType == 'datetime')
-                        cellvalue = lang.DATE_AND_TIME;
+                        cellvalue = lang["DATE_AND_TIME"];
                     else if (data.elementType == 'timeLapseEvent')
-                        cellvalue = lang.TIME_LAPSE_EVENT;
+                        cellvalue = lang["TIME_LAPSE_EVENT"];
 
                     return cellvalue;
                 }
@@ -110,7 +117,7 @@ class SpecificInstructionDetailsService {
             {
                 "alignment":          'center',
                 "dataField":          'warnPriorToFailure',
-                "caption":            lang.WARN_PRIOR_TO_FAILURE,
+                "caption":            lang["WARN_PRIOR_TO_FAILURE"],
                 "cssClass":           'readonly',
                 "allowEditing":       false,
                 "dataType":           'boolean',
@@ -124,7 +131,7 @@ class SpecificInstructionDetailsService {
                 "dataField":          'warnMinutes',
                 "dataType":           'number',
                 "cssClass":           'readonly',
-                "caption":            lang.WARN_MINUTES,
+                "caption":            lang["WARN_MINUTES"],
                 "allowEditing":       false,
                 "calculateCellValue": function (data) {
                     let cellvalue = data.warnMinutes ? data.warnMinutes : null;
@@ -136,7 +143,7 @@ class SpecificInstructionDetailsService {
                 "dataField":          'minDuration',
                 "dataType":           'number',
                 "cssClass":           'readonly',
-                "caption":            lang.MINIMUM_DURATION,
+                "caption":            lang["MINIMUM_DURATION"],
                 "allowEditing":       false,
                 "calculateCellValue": function (data) {
                     let cellvalue = data.minDuration ? data.minDuration : null;
@@ -148,7 +155,7 @@ class SpecificInstructionDetailsService {
                 "dataField":          'maxDuration',
                 "dataType":           'number',
                 "cssClass":           'readonly',
-                "caption":            lang.MAXIMUM_DURATION,
+                "caption":            lang["MAXIMUM_DURATION"],
                 "allowEditing":       false,
                 "calculateCellValue": function (data) {
                     let cellvalue = data.maxDuration ? data.maxDuration : null;
@@ -158,30 +165,30 @@ class SpecificInstructionDetailsService {
             {
                 "alignment":    'center',
                 "dataField":    'operationCodeCollectionPk',
-                "dataType":     'text',
+                "dataType":     'string',
                 "allowEditing": !screenIsViewOnly,
-                "caption":      lang.OPERATION_CODE_COLLECTION,
+                "caption":      lang["OPERATION_CODE_COLLECTION"],
             },
             {
                 "alignment":    'center',
                 "dataField":    'stepOrder',
                 "dataType":     'number',
                 "allowEditing": !screenIsViewOnly,
-                "caption":      lang.STEP_ORDER
+                "caption":      lang["STEP_ORDER"]
             },
             {
                 "alignment":    'center',
                 "dataField":    'subStepOrder',
                 "dataType":     'number',
                 "allowEditing": !screenIsViewOnly,
-                "caption":      lang.SUB_STEP_ORDER
+                "caption":      lang["SUB_STEP_ORDER"]
             },
             {
                 "alignment":    'center',
                 "dataField":    'operationCodeEvaluated',
-                "dataType":     'text',
+                "dataType":     'string',
                 "cssClass":     'readonly',
-                "caption":      lang.OPERATION_CODE_EVALUATED,
+                "caption":      lang["OPERATION_CODE_EVALUATED"],
                 "allowEditing": false
             }
         ];
@@ -203,25 +210,20 @@ class SpecificInstructionDetailsService {
     }
 
     getSpecificInstructionAuditTrail(params) {
-        return this.dataService.getSpecificInstructionQueryResult(params).then(result => result.data);
+        return this.angularDataService.getSpecificInstructionQueryResult(params).pipe(map(response => response.body ));
     }
 
     saveOrUpdateSpecificInstructionData(params) {
-        return this.dataService.saveOrUpdateSpecificInstructionData(params).then(result => result.data);
+        return this.angularDataService.saveOrUpdateSpecificInstructionData(params).pipe(map(response => response.body ));
     }
 
     getSnSetup () {
-        return this.dataService.getSnSetup().then( result => result.data );
+        return this.angularDataService.getSnSetup().pipe(map(response => response.body ));
     }
 
     validateAssetNumberOrFamily(params) {
-        return this.dataService.validateAssetNumberOrFamily(params).then(result => result.data);
+        return this.angularDataService.validateAssetNumberOrFamily(params).pipe(map(response => response.body ));
     }
 
-    static factory(dataService) {
-        return new SpecificInstructionDetailsService(dataService);
-    }
 }
 
-SpecificInstructionDetailsService.factory.$inject = [ 'dataService' ];
-export default SpecificInstructionDetailsService;

@@ -72,6 +72,7 @@ export class MdManufacturingPlanDomain extends EventQueueService<MdManufacturing
     isNew: boolean;
     selectedRouting: GRouteCode | undefined;
     selectedRoutingIndex: number;
+    currentSelectedSpecificInstructionRecord: any;
 
     constructor() {
         super();

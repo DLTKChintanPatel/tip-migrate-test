@@ -1937,6 +1937,18 @@ import { WoOpStepRelResponseDTO } from './dto/woOpStepRelResponseDTO.model';
 import { validatePartNumAndPopulateRequestDTO } from './dto/validatePartNumAndPopulateRequestDTO.model';
 import { validatePartNumAndPopulateResponseDTO } from './dto/validatePartNumAndPopulateResponseDTO.model';
 import { GetSfePriorityRequestDTO } from './dto/getSfePriorityRequestDTO.model';
+import { SaveSpecificInstructionRequestDTO } from './dto/saveSpecificInstructionRequestDTO.model';
+import { SaveSpecificInstructionResponseDTO } from './dto/saveSpecificInstructionResponseDTO.model';
+import { SFEInstructionDataRequestDTO } from './dto/sFEInstructionDataRequestDTO.model';
+import { SpecificInstructionQueryResponseDTO } from './dto/specificInstructionQueryResponseDTO.model';
+import { GetSpecificInstructiosForPlanRequestDTO } from './dto/getSpecificInstructiosForPlanRequestDTO.model';
+import { GetSpecificInstructiosForPlanResponseDTO } from './dto/getSpecificInstructiosForPlanResponseDTO.model';
+import { snSetupResponseDTO } from './dto/snSetupResponseDTO.model';
+import { DeleteSpecificInstructionRequestDTO } from './dto/deleteSpecificInstructionRequestDTO.model';
+import { GetSpecInstOperationInfoResponseDTO } from './dto/getSpecInstOperationInfoResponseDTO.model';
+import { GetSpecInstOperationInfoRequestDTO } from './dto/getSpecInstOperationInfoRequestDTO.model';
+import { GetCustomElementRequestDTO } from './dto/getCustomElementRequestDTO.model';
+import { GetCustomElementsResponseDTO } from './dto/getCustomElementsResponseDTO.model';
 
 
 
@@ -8327,7 +8339,33 @@ getExportLicenseAuditTrailData(params: ExportLicenseGetRequestDTO) {
         return this.doPut<BaseDTO>("deleteSfePriority", params);
     }
 
+    saveOrUpdateSpecificInstructionData(params: SaveSpecificInstructionRequestDTO) {
+        return this.doPut<SaveSpecificInstructionResponseDTO>('saveorupdatespecificinstructiondata', params);
+    }
 
+    getSpecificInstructionQueryResult(params: SFEInstructionDataRequestDTO) {
+        return this.doPut<SpecificInstructionQueryResponseDTO>('getspecificinstructionqueryresult', params);
+    }
+
+    getSpecificInstructiosForPlan(params: GetSpecificInstructiosForPlanRequestDTO) {
+        return this.doPut<GetSpecificInstructiosForPlanResponseDTO>("gd/getSpecificInstructiosForPlan", params);
+    }
+
+    getSnSetup() {
+        return this.doPut<snSetupResponseDTO>("sf/snSetup");
+    }
+
+    deletespecificinstructiondata(params: DeleteSpecificInstructionRequestDTO) {
+        return this.doPut<SuccessDTO>('deletespecificinstructiondata', params);
+    }
+
+    getSpecInstOperationInfo(params: GetSpecInstOperationInfoRequestDTO) {
+        return this.doPut<GetSpecInstOperationInfoResponseDTO>('getSpecInstOperationInfo', params);
+    }
+
+    getCustomElementsByPkList(params: GetCustomElementRequestDTO) {
+        return this.doPut<GetCustomElementsResponseDTO>('dataCapture/getCustomElementsByPkList', params);
+    }
 
 }
 

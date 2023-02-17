@@ -1,11 +1,12 @@
-<div class="page-bar" ng-if="vm.urlNavigateToQuery == 'app.codemaintenance.specificinstruction.specificinstructionquery'">
+<!-- --ignore-html-conversion -->
+<div class="page-bar" *ngIf="urlNavigateToQuery == 'app.codemaintenance.specificinstruction.specificinstructionquery'">
     <ul class="page-breadcrumb">
         <li>
-            <a ui-sref="app.dashboard">{{vm.vari[0].HOME}}</a>
+            <a uiSref="app.dashboard">{{vari[0].HOME}}</a>
             <i class="fa fa-circle"></i>
         </li>
         <li>
-            <a ui-sref="{{vm.urlNavigateToQuery}}">{{vm.vari[0].SPECIFIC_INSTRUCTIONS}}</a>
+            <a uiSref="{{urlNavigateToQuery}}">{{vari[0].SPECIFIC_INSTRUCTIONS}}</a>
         </li>
     </ul>
 </div>
@@ -14,135 +15,133 @@
 <div class="white-bk">
     <div class="row margin-btn-rows">
         <div class="col-md-2 col-sm-2">
-            <h4>{{ vm.vari[0].SPECIFIC_INSTRUCTIONS}}</h4>
+            <h4>{{ vari[0].SPECIFIC_INSTRUCTIONS}}</h4>
         </div>
 
         <div class="col-md-6 col-sm-6">
-            <button class="btn btn-md" ng-if="vm.isInMfgPlanSpecificInstruction()" ng-class="{'btn-default': vm.displayDetail == false, 'btn-primary': vm.displayDetail == true}" ng-click="vm.toggleHeader()">{{vm.vari[0].HEADER}}</button>
-            <button class="btn btn-md btn-primary" ng-disabled = "vm.disableAddToPlan()"  ng-click="vm.addSpecificInstructionToPlan()" ng-hide = "vm.hideAddToPlan">{{vm.vari[0].ADD_TO_PLAN}}</button>
-            <button class="btn btn-md btn-primary" ng-disabled="vm.domain.isCopyHeaderDisable || vm.domain.accessType != 'E' || !vm.domain.currentSelectedSpecificInstructionRecord.operationCode || vm.screenIsViewOnly" ng-click="vm.copyHeader()">{{vm.vari[0].COPY_HEADER}}</button>
-            <button class="btn btn-md btn-primary" ng-hide="vm.domain.reactivateDisable || !vm.domain.currentSelectedSpecificInstructionRecord || vm.domain.currentSelectedSpecificInstructionRecord.RStatus != 'I'" ng-click="vm.reactivateSpecificInstruction()">{{vm.vari[0].REACTIVATE}}</button>
-            <button class="btn btn-md btn-primary" ng-hide="vm.userData.menuAccessMap.MDfrmOperation953.accessType == 'N'" ng-click="vm.openOperationCodeDetails()" ng-disabled="vm.domain.selectedStep && vm.domain.selectedStep.commonOperation == 'T'">{{vm.vari[0].OPERATION_CODE}}</button>
-            <button class="btn btn-md btn-primary" ng-hide="!vm.isFromMfgPlan" ng-click="vm.goToRoutingOperationSteps()">{{vm.vari[0].ROUTING}}</button>
-            <!-- <div ng-hide = "vm.hideCurrentOpFilter"> -->
-                <label ng-hide = "vm.hideCurrentOpFilter">{{vm.vari[0].CURRENT_OPERATION}}</label>
-                <label class="switch" ng-hide = "vm.hideCurrentOpFilter">
-                    <input id="showCurrentOp" type="checkbox" ng-click="vm.toggleShowCurrentOperation()" ng-checked="vm.domain.showCurrentOperationSelected"
-                    ng-focus="vm.helpModalListener(vm.vari[0].CURRENT_OPERATION, 'Current_Operation', 'b6aa305ce27c15473111a5cc50b8f79238b220c069fc2d7a4d14be1d924c9a98:0')" />
+            <button class="btn btn-md" *ngIf="isInMfgPlanSpecificInstruction()" [ngClass]="{'btn-default': displayDetail == false, 'btn-primary': displayDetail == true}" (click)="toggleHeader()">{{vari[0].HEADER}}</button>
+            <button class="btn btn-md btn-primary" [disabled]="disableAddToPlan()"  (click)="addSpecificInstructionToPlan()" [hidden] = "hideAddToPlan">{{vari[0].ADD_TO_PLAN}}</button>
+            <button class="btn btn-md btn-primary" [disabled]="domain.isCopyHeaderDisable || domain.accessType != 'E' || !domain.currentSelectedSpecificInstructionRecord.operationCode || domain.screenIsViewOnly" (click)="copyHeader()">{{vari[0].COPY_HEADER}}</button>
+            <button class="btn btn-md btn-primary" [hidden]="domain.reactivateDisable || !domain.currentSelectedSpecificInstructionRecord || domain.currentSelectedSpecificInstructionRecord.RStatus != 'I'" (click)="reactivateSpecificInstruction()">{{vari[0].REACTIVATE}}</button>
+            <button class="btn btn-md btn-primary" [hidden]="userData.menuAccessMap.MDfrmOperation953.accessType == 'N'" (click)="openOperationCodeDetails()" [disabled]="domain.selectedStep && domain.selectedStep.commonOperation == 'T'">{{vari[0].OPERATION_CODE}}</button>
+            <button class="btn btn-md btn-primary" [hidden]="!isFromMfgPlan" (click)="goToRoutingOperationSteps()">{{vari[0].ROUTING}}</button>
+            <!-- <div [hidden] = "hideCurrentOpFilter"> -->
+                <label [hidden] = "hideCurrentOpFilter">{{vari[0].CURRENT_OPERATION}}</label>
+                <label class="switch" [hidden] = "hideCurrentOpFilter">
+                    <input id="showCurrentOp" type="checkbox" (click)="toggleShowCurrentOperation()" [(ngModel)]="domain.showCurrentOperationSelected"
+                    (focus)="helpModalListener(vari[0].CURRENT_OPERATION, 'Current_Operation', 'b6aa305ce27c15473111a5cc50b8f79238b220c069fc2d7a4d14be1d924c9a98:0')" />
                     <span class="slider round"></span>
                 </label>
             <!-- </div> -->
         </div>
         <div class="col-md-4 col-sm-4">
-            <button class="btn" title="Refresh" ng-click="vm.refreshSpecificInstructionsList()" ng-disabled="vm.domain.isDataModified" ng-hide="{{vm.hideRefreshBtn}}"><i class="glyphicon glyphicon-refresh noMargin"></i></button>
-            <button class="btn" title="Beginning" ng-click="vm.firstRecord()" ng-disabled="!vm.prevEnabled()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
-            <button class="btn" title="Back" ng-click="vm.prevRecord()" ng-disabled="!vm.prevEnabled()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
-            <button class="btn" title="Forward" ng-click="vm.nextRecord()"  ng-disabled="!vm.nextEnabled()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
-            <button class="btn" title="End"  ng-click="vm.lastRecord()" ng-disabled="!vm.nextEnabled()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
-            <button class="btn" title="New" ng-hide="!vm.domain.activeRecords" ng-disabled="vm.isCreateButtonDisabled()" ng-click="vm.createNewSpecificInstruction()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
-            <button class="btn" title="Delete" ng-hide="!vm.domain.activeRecords" ng-disabled="vm.isDeleteButtonDisabled() || vm.domain.currentSelectedSpecificInstructionRecord.businessUnit != vm.userData.businessUnit" ng-click="vm.triggerDelete()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
-            <!-- <button class="btn" title="Reactivate" ng-hide="vm.domain.activeRecords" ng-disabled="vm.domain.accessType != 'E'|| vm.domain.deleteDisable  || (vm.isFromMfgPlan && (vm.mdManufacturingPlanDomain.currentSelectedRecord.planApprovalStatus != 'NEW'
-            || vm.mdManufacturingPlanDomain.currentSelectedRecord.rStatus == 'I'))" ng-click="vm.reactivateSpecificInstruction()">{{vm.vari[0].REACTIVATE}}</button> -->
-            <button class="btn" title="Save" ng-hide="!vm.domain.activeRecords" ng-disabled="vm.domain.accessType != 'E' || vm.domain.saveDataDisable" ng-click="vm.saveData()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
-            <button class="btn" title="Cancel" ng-hide="!vm.domain.activeRecords" ng-disabled="vm.domain.accessType != 'E' || vm.domain.saveDataDisable" ng-mousedown="vm.cancelData()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
-            <button class="btn" title="Audit Trail" ng-disabled="vm.domain.auditTrailDisable || !vm.domain.currentSelectedSpecificInstructionRecord" ng-click="vm.auditTrail()" ng-hide="vm.userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'"><i class="fa fa-history noMargin"></i></button>                      
+            <button class="btn" title="Refresh" (click)="refreshSpecificInstructionsList()" [disabled]="domain.isDataModified" [hidden]="hideRefreshBtn"><i class="glyphicon glyphicon-refresh noMargin"></i></button>
+            <button class="btn" title="Beginning" (click)="firstRecord()" [disabled]="!prevEnabled()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
+            <button class="btn" title="Back" (click)="prevRecord()" [disabled]="!prevEnabled()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
+            <button class="btn" title="Forward" (click)="nextRecord()"  [disabled]="!nextEnabled()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
+            <button class="btn" title="End"  (click)="lastRecord()" [disabled]="!nextEnabled()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
+            <button class="btn" title="New" [hidden]="!domain.activeRecords" [disabled]="isCreateButtonDisabled()" (click)="createNewSpecificInstruction()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
+            <button class="btn" title="Delete" [hidden]="!domain.activeRecords" [disabled]="isDeleteButtonDisabled() || domain.currentSelectedSpecificInstructionRecord.businessUnit != userData.businessUnit" (click)="triggerDelete()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
+            <!-- <button class="btn" title="Reactivate" [hidden]="domain.activeRecords" [disabled]="domain.accessType != 'E'|| domain.deleteDisable  || (isFromMfgPlan && (mdManufacturingPlanDomain.currentSelectedRecord.planApprovalStatus != 'NEW'
+            || mdManufacturingPlanDomain.currentSelectedRecord.rStatus == 'I'))" (click)="reactivateSpecificInstruction()">{{vari[0].REACTIVATE}}</button> -->
+            <button class="btn" title="Save" [hidden]="!domain.activeRecords" [disabled]="domain.accessType != 'E' || domain.saveDataDisable" (click)="saveData()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+            <button class="btn" title="Cancel" [hidden]="!domain.activeRecords" [disabled]="domain.accessType != 'E' || domain.saveDataDisable" (mousedown)="cancelData()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
+            <button class="btn" title="Audit Trail" [disabled]="domain.auditTrailDisable || !domain.currentSelectedSpecificInstructionRecord" (click)="auditTrail()" [hidden]="userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'"><i class="fa fa-history noMargin"></i></button>                      
         </div>
     </div>
-    <div ng-if="vm.displayDetail">
+    <div *ngIf="displayDetail">
         <div class="row margin-btn-rows">
             <div class="col-md-4 col-sm-4">
                 <div class="equal-margin has-feedback">
-                    <label>{{ vm.vari[0].OPERATION_CODE}}</label>
-                    <span class="required" ng-show="vm.domain.isCreatingNewSpecificInstruction">*</span>
-                    <input id="operationCodeField" type="text" maxlength="15" ng-change="vm.domain.dataModified()" ng-class="{'input-white-bk': vm.domain.isCreatingNewSpecificInstruction}"
-                    ng-model="vm.domain.currentSelectedSpecificInstructionRecord.operationCode" capitalize="true" class="form-control  uppercase" readonly name="operationCodeField" autocomplete="off"
-                    ng-focus="vm.helpModalListener(vm.vari[0].OPERATION_CODE, 'Operation_Code', 'b6aa305ce27c15473111a5cc50b8f79238b220c069fc2d7a4d14be1d924c9a98:1')" >
-                    <span ng-click="vm.openOperationFindForm()" ng-hide="!vm.domain.isCreatingNewSpecificInstruction" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                    <label>{{ vari[0].OPERATION_CODE}}</label>
+                    <span class="required" [hidden]="!domain.isCreatingNewSpecificInstruction">*</span>
+                    <input id="operationCodeField" type="text" maxlength="15" (ngModelChange)="domain.dataModified()" [ngClass]="{'input-white-bk': domain.isCreatingNewSpecificInstruction}"
+                    [(ngModel)]="domain.currentSelectedSpecificInstructionRecord.operationCode" capitalize="true" class="form-control  uppercase" readonly name="operationCodeField" autocomplete="off"
+                    (focus)="helpModalListener(vari[0].OPERATION_CODE, 'Operation_Code', 'b6aa305ce27c15473111a5cc50b8f79238b220c069fc2d7a4d14be1d924c9a98:1')" >
+                    <span (click)="openOperationFindForm()" [hidden]="!domain.isCreatingNewSpecificInstruction" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
                 <div class="equal-margin has-feedback" >
-                    <label>{{ vm.vari[0].PART_NUMBER}}</label>
-                    <input type="text" id="partNumberInput" list="partNumberMRUList" ng-change="vm.domain.dataModified()" maxlength="50" ng-model="vm.domain.currentSelectedSpecificInstructionRecord.partNumber" class="form-control"
-                    ng-readonly="!vm.domain.isCreatingNewSpecificInstruction"
-                    ng-focus="vm.helpModalListener(vm.vari[0].PART_NUMBER, 'Part_Number', 'b6aa305ce27c15473111a5cc50b8f79238b220c069fc2d7a4d14be1d924c9a98:2')" >
-                    <datalist id="partNumberMRUList" ng-disabled="!vm.domain.isCreatingNewSpecificInstruction">
-                        <option ng-repeat="partNumberMRUData in vm.partNumberMRUValues" value="{{partNumberMRUData}}"></option>
+                    <label>{{ vari[0].PART_NUMBER}}</label>
+                    <input type="text" id="partNumberInput" list="partNumberMRUList" (ngModelChange)="domain.dataModified()" maxlength="50" [(ngModel)]="domain.currentSelectedSpecificInstructionRecord.partNumber" class="form-control"
+                    [readonly]="!domain.isCreatingNewSpecificInstruction"
+                    (focus)="helpModalListener(vari[0].PART_NUMBER, 'Part_Number', 'b6aa305ce27c15473111a5cc50b8f79238b220c069fc2d7a4d14be1d924c9a98:2')" >
+                    <datalist id="partNumberMRUList" [disabled]="!domain.isCreatingNewSpecificInstruction">
+                        <option *ngFor="let partNumberMRUData of partNumberMRUValues" [value]="partNumberMRUData">{{partNumberMRUData}}</option>
                     </datalist>
-                    <span ng-click="vm.openPartNumber()" ng-hide="!vm.domain.isCreatingNewSpecificInstruction" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                    <span (click)="openPartNumber()" [hidden]="!domain.isCreatingNewSpecificInstruction" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
-                <div ng-hide="vm.domain.hideField.planNumber" class="equal-margin has-feedback" >
-                    <label>{{ vm.vari[0].PLAN_NUMBER}}</label>
-                    <input type="text" validate-number max="999999999" min="0" class="form-control" ng-model="vm.domain.currentSelectedSpecificInstructionRecord.planNumber" readonly
-                    ng-focus="vm.helpModalListener(vm.vari[0].PLAN_NUMBER, 'PLAN_NUMBER', 'b6aa305ce27c15473111a5cc50b8f79238b220c069fc2d7a4d14be1d924c9a98:4')" >
+                <div [hidden]="domain.hideField.planNumber" class="equal-margin has-feedback" >
+                    <label>{{ vari[0].PLAN_NUMBER}}</label>
+                    <input type="text" validate-number max="999999999" min="0" class="form-control" [(ngModel)]="domain.currentSelectedSpecificInstructionRecord.planNumber" readonly
+                    (focus)="helpModalListener(vari[0].PLAN_NUMBER, 'PLAN_NUMBER', 'b6aa305ce27c15473111a5cc50b8f79238b220c069fc2d7a4d14be1d924c9a98:4')" >
                 </div>
                 <div class="equal-margin margin-btn-rows" >
-                    <label>{{ vm.vari[0].RECORD_CHANGED}}</label>
-                    <input type="checkbox" ng-model="vm.domain.currentSelectedSpecificInstructionRecord.recordChanged" 
-                        ng-true-value="'T'"
-                        ng-false-value="'F'" disabled
-                        ng-focus="vm.helpModalListener(vm.vari[0].RECORD_CHANGED, 'RECORD_CHANGED', 'b6aa305ce27c15473111a5cc50b8f79238b220c069fc2d7a4d14be1d924c9a98:5')" >
+                    <label>{{ vari[0].RECORD_CHANGED}}</label>
+                    <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" [(ngModel)]="domain.currentSelectedSpecificInstructionRecord.recordChanged" 
+                        disabled (focus)="helpModalListener(vari[0].RECORD_CHANGED, 'RECORD_CHANGED', 'b6aa305ce27c15473111a5cc50b8f79238b220c069fc2d7a4d14be1d924c9a98:5')" >
                 </div>
             </div>
 
             <div class="col-md-4 col-sm-4">
                 <div class="equal-margin has-feedback">
-                    <label>{{ vm.vari[0].STEP_ORDER}}</label>
-                    <input type="text" validate-number max="999999999" min="0" ng-change="vm.domain.dataModified()" ng-model="vm.domain.currentSelectedSpecificInstructionRecord.stepOrder"
-                    class="form-control" ng-readonly="!vm.domain.isCreatingNewSpecificInstruction" ng-focus="vm.helpModalListener(vm.vari[0].STEP_ORDER, 'Step_Order_Sub_Step_Order', 'b6aa305ce27c15473111a5cc50b8f79238b220c069fc2d7a4d14be1d924c9a98:6')" >
+                    <label>{{ vari[0].STEP_ORDER}}</label>
+                    <input type="text" validate-number max="999999999" min="0" (ngModelChange)="domain.dataModified()" [(ngModel)]="domain.currentSelectedSpecificInstructionRecord.stepOrder"
+                    class="form-control" [readonly]="!domain.isCreatingNewSpecificInstruction" (focus)="helpModalListener(vari[0].STEP_ORDER, 'Step_Order_Sub_Step_Order', 'b6aa305ce27c15473111a5cc50b8f79238b220c069fc2d7a4d14be1d924c9a98:6')" >
                 </div>
                 <div class="equal-margin has-feedback">
-                    <label>{{ vm.vari[0].PART_REVISION}}</label>
-                    <input type="text" maxlength="20" ng-change="vm.domain.dataModified()" ng-model="vm.domain.currentSelectedSpecificInstructionRecord.partRevision" class="form-control"
-                    ng-readonly="!vm.domain.isCreatingNewSpecificInstruction || vm.domain.snSetupObj.turnOffPartRevSpecInst == 'T'"
-                    capitalize="true" ng-focus="vm.helpModalListener(vm.vari[0].PART_REVISION, 'Part_Revision', 'b6aa305ce27c15473111a5cc50b8f79238b220c069fc2d7a4d14be1d924c9a98:7')" >
+                    <label>{{ vari[0].PART_REVISION}}</label>
+                    <input type="text" maxlength="20" (ngModelChange)="domain.dataModified()" [(ngModel)]="domain.currentSelectedSpecificInstructionRecord.partRevision" class="form-control"
+                    [readonly]="!domain.isCreatingNewSpecificInstruction || domain.snSetupObj.turnOffPartRevSpecInst == 'T'"
+                    capitalize="true" (focus)="helpModalListener(vari[0].PART_REVISION, 'Part_Revision', 'b6aa305ce27c15473111a5cc50b8f79238b220c069fc2d7a4d14be1d924c9a98:7')" >
                 </div>
                 <div class="equal-margin has-feedback">
-                    <label>{{vm.vari[0].ROUTING_NUMBER}}</label>
-                    <input type="text" validate-number max="999999999" min="0" ng-change="vm.domain.dataModified()"
-                    ng-model="vm.domain.currentSelectedSpecificInstructionRecord.routeNumber" class="form-control"
-                    ng-readonly="!vm.domain.isCreatingNewSpecificInstruction || vm.isFromMfgPlan"
-                    ng-focus="vm.helpModalListener(vm.vari[0].ROUTING_NUMBER, 'Routing_Number', 'b6aa305ce27c15473111a5cc50b8f79238b220c069fc2d7a4d14be1d924c9a98:8')" >
+                    <label>{{vari[0].ROUTING_NUMBER}}</label>
+                    <input type="text" validate-number max="999999999" min="0" (ngModelChange)="domain.dataModified()"
+                    [(ngModel)]="domain.currentSelectedSpecificInstructionRecord.routeNumber" class="form-control"
+                    [readonly]="!domain.isCreatingNewSpecificInstruction || isFromMfgPlan"
+                    (focus)="helpModalListener(vari[0].ROUTING_NUMBER, 'Routing_Number', 'b6aa305ce27c15473111a5cc50b8f79238b220c069fc2d7a4d14be1d924c9a98:8')" >
                 </div>
-                <div ng-hide="vm.domain.hideField.approvalStatus" class="equal-margin has-feedback" >
-                    <label>{{ vm.vari[0].APPROVAL_STATUS}}</label>
-                    <input type="text" class="form-control" ng-model="vm.domain.currentSelectedSpecificInstructionRecord.planApprovalStatus" readonly
-                    ng-focus="vm.helpModalListener(vm.vari[0].APPROVAL_STATUS, 'APPROVAL_STATUS', 'b6aa305ce27c15473111a5cc50b8f79238b220c069fc2d7a4d14be1d924c9a98:9')" >
+                <div [hidden]="domain.hideField.approvalStatus" class="equal-margin has-feedback" >
+                    <label>{{ vari[0].APPROVAL_STATUS}}</label>
+                    <input type="text" class="form-control" [(ngModel)]="domain.currentSelectedSpecificInstructionRecord.planApprovalStatus" readonly
+                    (focus)="helpModalListener(vari[0].APPROVAL_STATUS, 'APPROVAL_STATUS', 'b6aa305ce27c15473111a5cc50b8f79238b220c069fc2d7a4d14be1d924c9a98:9')" >
                 </div>
-                <div ng-hide="vm.domain.hideField.approvalType" class="equal-margin has-feedback" >
-                    <label>{{ vm.vari[0].APPROVAL_TYPE}}</label>
-                    <input type="text" class="form-control" ng-model="vm.domain.currentSelectedSpecificInstructionRecord.planningApprovalType" readonly
-                    ng-focus="vm.helpModalListener(vm.vari[0].APPROVAL_TYPE, 'APPROVAL_TYPE', 'b6aa305ce27c15473111a5cc50b8f79238b220c069fc2d7a4d14be1d924c9a98:10')" >
+                <div [hidden]="domain.hideField.approvalType" class="equal-margin has-feedback" >
+                    <label>{{ vari[0].APPROVAL_TYPE}}</label>
+                    <input type="text" class="form-control" [(ngModel)]="domain.currentSelectedSpecificInstructionRecord.planningApprovalType" readonly
+                    (focus)="helpModalListener(vari[0].APPROVAL_TYPE, 'APPROVAL_TYPE', 'b6aa305ce27c15473111a5cc50b8f79238b220c069fc2d7a4d14be1d924c9a98:10')" >
                 </div> 
             </div>
 
             <div class="col-md-4 col-sm-4">
                 <div class="equal-margin has-feedback">
-                    <label>{{ vm.vari[0].SUB_STEP_ORDER}}</label>
-                    <input type="text" validate-number max="999999999" min="0" ng-change="vm.domain.dataModified()"
-                    ng-model="vm.domain.currentSelectedSpecificInstructionRecord.stepOrderSub" class="form-control" ng-readonly="!vm.domain.isCreatingNewSpecificInstruction"
-                    ng-focus="vm.helpModalListener(vm.vari[0].SUB_STEP_ORDER, 'Step_Order_Sub_Step_Order', 'b6aa305ce27c15473111a5cc50b8f79238b220c069fc2d7a4d14be1d924c9a98:11')" >
+                    <label>{{ vari[0].SUB_STEP_ORDER}}</label>
+                    <input type="text" validate-number max="999999999" min="0" (ngModelChange)="domain.dataModified()"
+                    [(ngModel)]="domain.currentSelectedSpecificInstructionRecord.stepOrderSub" class="form-control" [readonly]="!domain.isCreatingNewSpecificInstruction"
+                    (focus)="helpModalListener(vari[0].SUB_STEP_ORDER, 'Step_Order_Sub_Step_Order', 'b6aa305ce27c15473111a5cc50b8f79238b220c069fc2d7a4d14be1d924c9a98:11')" >
                 </div>
                 <div class="equal-margin has-feedback" >
-                    <label>{{ vm.vari[0].ROUTE_CODE}}</label>
-                    <input type="text" id="specificInstructionRouteCodeTextField" maxlength="32" ng-change="vm.domain.dataModified()" capitalize="true"
-                    ng-model="vm.domain.currentSelectedSpecificInstructionRecord.routeCode" class="form-control"
-                    ng-readonly="!vm.domain.isCreatingNewSpecificInstruction || vm.isFromMfgPlan" name="specificInstructionRouteCodeTextField" autocomplete="off"
-                    ng-focus="vm.helpModalListener(vm.vari[0].ROUTE_CODE, 'Route_Code', 'b6aa305ce27c15473111a5cc50b8f79238b220c069fc2d7a4d14be1d924c9a98:12')" >
-                    <span ng-click="vm.openRouteCodeFindForm()" ng-hide="!vm.domain.isCreatingNewSpecificInstruction || vm.isFromMfgPlan" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                    <label>{{ vari[0].ROUTE_CODE}}</label>
+                    <input type="text" id="specificInstructionRouteCodeTextField" maxlength="32" (ngModelChange)="domain.dataModified()" capitalize="true"
+                    [(ngModel)]="domain.currentSelectedSpecificInstructionRecord.routeCode" class="form-control"
+                    [readonly]="!domain.isCreatingNewSpecificInstruction || isFromMfgPlan" name="specificInstructionRouteCodeTextField" autocomplete="off"
+                    (focus)="helpModalListener(vari[0].ROUTE_CODE, 'Route_Code', 'b6aa305ce27c15473111a5cc50b8f79238b220c069fc2d7a4d14be1d924c9a98:12')" >
+                    <span (click)="openRouteCodeFindForm()" [hidden]="!domain.isCreatingNewSpecificInstruction || isFromMfgPlan" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
                 <div class="equal-margin has-feedback">
-                    <label>{{ vm.vari[0].WORK_ORDER}}</label>
-                    <input type="text" list="workOrderMRUList" maxlength="50" ng-change="vm.domain.dataModified()" ng-model="vm.domain.currentSelectedSpecificInstructionRecord.workOrder" class="form-control"
-                    ng-readonly="!vm.domain.isCreatingNewSpecificInstruction || vm.isFromMfgPlan == true"
-                    ng-focus="vm.helpModalListener(vm.vari[0].WORK_ORDER, 'Work_Order', 'b6aa305ce27c15473111a5cc50b8f79238b220c069fc2d7a4d14be1d924c9a98:13')" >
-                    <datalist id="workOrderMRUList" ng-disabled="!vm.domain.isCreatingNewSpecificInstruction || vm.isFromMfgPlan == true">
-                        <option ng-repeat="mruData in vm.workOrderMRUValues" value="{{mruData}}"></option>
+                    <label>{{ vari[0].WORK_ORDER}}</label>
+                    <input type="text" list="workOrderMRUList" maxlength="50" (ngModelChange)="domain.dataModified()" [(ngModel)]="domain.currentSelectedSpecificInstructionRecord.workOrder" class="form-control"
+                    [readonly]="!domain.isCreatingNewSpecificInstruction || isFromMfgPlan == true"
+                    (focus)="helpModalListener(vari[0].WORK_ORDER, 'Work_Order', 'b6aa305ce27c15473111a5cc50b8f79238b220c069fc2d7a4d14be1d924c9a98:13')" >
+                    <datalist id="workOrderMRUList" [disabled]="!domain.isCreatingNewSpecificInstruction || isFromMfgPlan == true">
+                        <option *ngFor="let mruData of workOrderMRUValues" [value]="mruData">{{mruData}}</option>
                     </datalist>
-                    <span ng-click="vm.openWorkOrderFindForm()" ng-hide="!vm.domain.isCreatingNewSpecificInstruction" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                    <span (click)="openWorkOrderFindForm()" [hidden]="!domain.isCreatingNewSpecificInstruction" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
-                <div ng-hide="vm.domain.hideField.planRevision" class="equal-margin has-feedback" >
-                    <label>{{ vm.vari[0].PLAN_REVISION}}</label>
-                    <input type="text" class="form-control" ng-model="vm.domain.currentSelectedSpecificInstructionRecord.planRevision" readonly
-                    ng-focus="vm.helpModalListener(vm.vari[0].PLAN_REVISION, 'PLAN_REVISION', 'b6aa305ce27c15473111a5cc50b8f79238b220c069fc2d7a4d14be1d924c9a98:14')" >
+                <div [hidden]="domain.hideField.planRevision" class="equal-margin has-feedback" >
+                    <label>{{ vari[0].PLAN_REVISION}}</label>
+                    <input type="text" class="form-control" [(ngModel)]="domain.currentSelectedSpecificInstructionRecord.planRevision" readonly
+                    (focus)="helpModalListener(vari[0].PLAN_REVISION, 'PLAN_REVISION', 'b6aa305ce27c15473111a5cc50b8f79238b220c069fc2d7a4d14be1d924c9a98:14')" >
                 </div>
             </div>
         </div>
@@ -150,79 +149,77 @@
     
 </div>
 
-<tip-splitter orientation="horizontal" pagescope="vm" id="specificInstructionSplitter" after-drag="vm.afterSplitterDrag()">
-    <tip-pane min-size="0">
+<as-split direction="horizontal"  id="specificInstructionSplitter" after-drag="afterSplitterDrag()">
+    <as-split-area [visible]="showSpecificInstruction">
         <div id="operationStepsView" style="height:100%;z-index: 1;overflow-x: hidden;transition: 0.5s;">
             <div class="col-sm-12" style="padding-right: 0px; padding-left: 0px">
-                <tipgrid
-                    gridcontainer="vm.operationStepsGridContainer"
-                    gridconfig="vm.operationStepsGridConfig"
-                    results="vm.domain.operationStepsGridData"
-                    stategenericname="vm.operationStepsGridGenericName"
-                    selectedgridlayoutconfig="vm.selectedGridLayoutConfig[vm.operationStepsGridContainer]"
-                    lang="vm.vari[0]"
-                    securitygroups= "vm.securityGroups"
-                    pagescope="vm">
-                </tipgrid>
+                <tip-grid-angular #operationStepsGridComponent
+                    [gridContainer]="operationStepsGridContainer"
+                    [gridConfig]="operationStepsGridConfig"
+                    [results]="domain.operationStepsGridData"
+                    [stateGenericName]="operationStepsGridGenericName"
+                    [lang]="vari[0]"
+                    >
+                </tip-grid-angular>
             </div>
         </div>
-    </tip-pane>
-    <tip-pane min-size="10">
+    </as-split-area>
+    <as-split-area min-size="10">
         <div class="Header-drawable-wrapper">
             <ul class="nav nav-tabs" role="tablist">
-                <li id="query" role="presentation" ui-sref-active="active" style="max-width:6em">
-                    <a id="tab_0" ng-attr-title="{{vm.vari[0].QUERY}}" class="inner_tab wrap-lablel" ui-sref="{{vm.urlNavigateToQuery}}" 
+                <li id="query" role="presentation" uiSrefActive="active" style="max-width:6em">
+                    <a id="tab_0" attr.title="{{vari[0].QUERY}}" class="inner_tab wrap-lablel" uiSref="{{urlNavigateToQuery}}" 
                         aria-controls="" role="tab">
-                            {{vm.vari[0].QUERY}}
+                            {{vari[0].QUERY}}
                         </a>
                 </li>
-                <li id="list" role="presentation" ui-sref-active="active" style="max-width:6em">
-                    <a id="tab_1" ng-attr-title="{{vm.vari[0].LIST}}" class="inner_tab wrap-lablel" ui-sref="{{vm.urlNavigateToList}}" 
+                <li id="list" role="presentation" uiSrefActive="active" style="max-width:6em">
+                    <a id="tab_1" attr.title="{{vari[0].LIST}}" class="inner_tab wrap-lablel" uiSref="{{urlNavigateToList}}" 
                         aria-controls="" role="tab">
-                            {{vm.vari[0].LIST}}
+                            {{vari[0].LIST}}
                         </a>
                 </li>
-                <li id="specificinstruction" role="presentation" ui-sref-active="active" style="max-width:12em">
-                    <a id="tab_2_spec" ng-attr-title="{{vm.vari[0].SPECIFIC_INSTRUCTIONS}}" class="inner_tab wrap-lablel" ui-sref="{{vm.urlNavigateToDetails}}" 
+                <li id="specificinstruction" role="presentation" uiSrefActive="active" style="max-width:12em">
+                    <a id="tab_2_spec" attr.title="{{vari[0].SPECIFIC_INSTRUCTIONS}}" class="inner_tab wrap-lablel" uiSref="{{urlNavigateToDetails}}" 
                         aria-controls="" role="tab">
-                            {{vm.vari[0].SPECIFIC_INSTRUCTIONS}}
+                            {{vari[0].SPECIFIC_INSTRUCTIONS}}
                         </a>
                 </li>
-                <li id="approval" role="presentation" ui-sref-active="active"  style="max-width:19em">
-                    <a id="tab_5" ng-attr-title="{{vm.vari[0].APPROVALS}}" class="inner_tab wrap-lablel" ui-sref="{{vm.approvalStateUrl}}"
-                        aria-controls="" ng-hide="!vm.isFromMfgPlan" role="tab">
-                            {{vm.vari[0].APPROVALS}}
+                <li id="approval" role="presentation" uiSrefActive="active"  style="max-width:19em">
+                    <a id="tab_5" attr.title="{{vari[0].APPROVALS}}" class="inner_tab wrap-lablel" uiSref="{{approvalStateUrl}}"
+                        aria-controls="" [hidden]="!isFromMfgPlan" role="tab">
+                            {{vari[0].APPROVALS}}
                         </a>
                 </li>
             </ul>
             <ui-view></ui-view>
         </div>
-    </tip-pane>
-</tip-splitter>
+    </as-split-area>
+</as-split> 
 
 <!-- Tabs -->
 
 <!-- Part Number -->
-<tippartnumberfindform lang='vm.vari[0]' pagescope='vm'></tippartnumberfindform>
+<tip-part-number-find-form [lang]='vari[0]' (onOkClicked)="partNumberFindFormGridClickOK($event)"></tip-part-number-find-form>
 
 <!-- Operation Code -->
-<tipoperationfindform lang="vm.vari[0]" pagescope="vm"></tipoperationfindform>
+<tip-operation-find-form [lang]="vari[0]" ></tip-operation-find-form>
 
 <!-- Work Order -->
-<tipworkorderfindform lang="vm.vari[0]" pagescope="vm"></tipworkorderfindform>
+<tip-work-order-find-form [lang]="vari[0]" ></tip-work-order-find-form>
 
 <!-- Route Code -->
-<tiproutecodefindform lang="vm.vari[0]" pagescope="vm"></tiproutecodefindform>
+<tip-route-code-find-form [lang]="vari[0]" ></tip-route-code-find-form>
 
 <!-- Warning Modal -->
 <div class="modal" id="specificInstructionWarningModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-body" >
-                {{vm.warningMessage}}
+                {{warningMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK}}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK}}</div></button>
+                <button type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK}}"><div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div></button>
             </div>
         </div>
     </div>

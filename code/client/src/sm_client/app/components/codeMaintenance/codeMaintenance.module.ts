@@ -124,8 +124,7 @@ import { SampleMethodToSampleSizeModule } from "./sampleMethodToSampleSize/sampl
 import { ProgramToNotificationRelationModule } from "./programToNotificationRelation/programToNotificationRelation.module";
 import { AssetRepairModule } from './assetRepair/assetRepair.module';
 import { CustomerMasterModule } from "./customerMaster/customerMaster.module";
-
-
+import { SpecificInstructionModule } from "./specificInstruction/specificInstruction.module";
 
 @NgModule({
   imports: [
@@ -253,6 +252,7 @@ import { CustomerMasterModule } from "./customerMaster/customerMaster.module";
     ProgramToNotificationRelationModule,
     AssetRepairModule,
     CustomerMasterModule,
+    SpecificInstructionModule
   ],
   entryComponents: []
 })

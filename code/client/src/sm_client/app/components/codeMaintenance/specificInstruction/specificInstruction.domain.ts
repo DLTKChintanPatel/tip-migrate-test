@@ -1,0 +1,136 @@
+// // LINT_TAG 939C8D449A25FE1F566D81905F0D8FC2EFC765DE1ECF06B4D65C9F19DAA7D8BA
+import { Injectable } from '@angular/core';
+import $log from 'hlog';
+import { EventQueueService } from '../../../appEvent/event.queue.service';
+import { SfePwadmin } from '../../../common/dataservice/domain/sfePwadmin.model';
+
+export type SpecificInstructionEventTypes = 'HIDE_HEADER' | 'MANUFACTURING_PLAN_RECORD_CHANGED' | 'SPECIFIC_INSTRUCTION_RECORD_CHANGED' | 'AUDIT_TRAIL' | 'COPY_HEADER' | 'CREATE_SPECIFIC_INSTRUCTION' | 'DELETE_SPECIFIC_INSTRUCTION' | 'REACTIVATE_SPECIFIC_INSTRUCTION' | 'SAVE_DATA' | 'CANCEL_CHANGES' | 'OPERATION_STEP_SELECTION_CHANGED' | 'CURRENT_OPERATION_SWITCH_TOGGLED' | 'SPECIFIC_INSTRUCTION_RECORD_UPDATED' | 'ESCAPE_PRESSED_MODAL_CLOSED';
+const OC = new WeakMap();
+
+@Injectable({
+    providedIn: 'root',
+})
+export class SpecificInstructionDomain extends EventQueueService<SpecificInstructionEventTypes, any> implements DomainInterface{
+    specificInstructionGridData: any[];
+    firstLoad: boolean;
+    currentRecordIndex: number;
+    currentSelectedSpecificInstructionRecord: any;
+    currentSpecificInstructionGridResults: any[];
+    saveDataDisable: boolean;
+    isDataModified: boolean;
+    deleteDisable: boolean;
+    createNewDisable: boolean;
+    isCopyHeaderDisable: boolean;
+    reactivateDisable: boolean;
+    auditTrailDisable: boolean;
+    isCreatingNewSpecificInstruction: boolean;
+    snSetupObj: any;
+    selectedStep: any;
+    showCurrentOperationSelected: boolean;
+    reloadOpSteps: boolean;
+    syncOperationStepSelection: boolean;
+    goToFormViewWithSingleInst: boolean;
+    activeRecords: boolean;
+    syncSpecificInstructionSelection: boolean;
+    isListCreatedOutsideOfPlan: boolean;
+    operationStepsLoaded: boolean;
+    allAttachmentBarSettings: any[];
+    alwEditRouteInspStepOnly: boolean;
+    allowedOpMethods: string[];
+    usingChildren: boolean;
+    accessType: string;
+    isNew: boolean;
+    hideField: any;
+    sfeSetup: SfePwadmin ;
+    isSpecficInstructionAddToPlan: boolean;
+    operationStepsGridData: any;
+    userData: any;
+    screenIsViewOnly: boolean;
+    operationCodeToUse: any;
+    createNewRecord: boolean;
+    specificInstructionListRefresh: boolean;
+    recreateDisable: any;
+    recordAssetGroupsGridData: any;
+
+    constructor() {
+        super();
+        OC.set(this, {});
+        this.initializeDomain();
+    }
+
+    initializeDomain() {
+        this.specificInstructionGridData = [];
+        this.firstLoad = true;
+        this.currentRecordIndex = 0;
+        this.currentSelectedSpecificInstructionRecord = {};
+        this.currentSelectedSpecificInstructionRecord.RStatus = 'A';
+        this.currentSpecificInstructionGridResults = [];
+        this.saveDataDisable = true;
+        this.isDataModified = false;
+        this.deleteDisable = true;
+        this.createNewDisable = true;
+        this.isCopyHeaderDisable = true;
+        this.reactivateDisable = true;
+        this.auditTrailDisable = true;
+        this.isCreatingNewSpecificInstruction = false;
+        this.snSetupObj = {};
+        this.selectedStep = {};
+        this.showCurrentOperationSelected = true;
+        this.reloadOpSteps = true;
+        this.goToFormViewWithSingleInst = true;
+        this.activeRecords = true;
+        this.syncSpecificInstructionSelection = false;
+        this.syncOperationStepSelection = false;
+        this.operationStepsLoaded = false;
+        this.isListCreatedOutsideOfPlan = false;
+        this.allAttachmentBarSettings = [];
+        this.alwEditRouteInspStepOnly = false;
+        this.allowedOpMethods = [ "I", "S" ];
+        this.usingChildren = false;
+    }
+
+    clearDomain() {
+        this.initializeDomain();
+    }
+
+    dumpToLog() {
+        $log.info('specificInstruction', OC.get(this));
+    }
+
+    dataModified() {
+        this.isDataModified = true;
+        this.createNewDisable = true;
+        this.deleteDisable = true;
+        this.saveDataDisable = false;
+        // WR-2019-MFG-PLAN-0031.07
+        if (this.currentSelectedSpecificInstructionRecord.planNumber && this.currentSelectedSpecificInstructionRecord.planApprovalStatus == null || this.currentSelectedSpecificInstructionRecord.planApprovalStatus == undefined) {
+            this.currentSelectedSpecificInstructionRecord.planApprovalStatus = "NEW";
+        }
+    }
+
+    cancelDataModified(self) {
+        this.isDataModified = false;
+        this.createNewDisable = !self.specificInstructionComponent.canCreateSpecificInstruction();
+        this.deleteDisable = !self.specificInstructionComponent.canEditSpecInst();
+        this.saveDataDisable = true;
+    }
+
+    onBusinessUnitUpdated(userData: any) {
+        this.setUserData(userData)
+    }
+
+    setUserData(userData: any) {
+        this.userData = userData;
+    }
+
+    shouldClear(userData: any): boolean {
+        return (userData && this.userData && this.userData.businessUnit !== userData.businessUnit)
+    }
+
+    clear(){
+        this.clearDomain()
+    }
+
+}
+
+

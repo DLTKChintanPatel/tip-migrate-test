@@ -1,6 +1,14 @@
 import { BaseDTO } from "./baseDTO.model";
 
 export interface CustomElementDTO extends BaseDTO {
+    attachmentSettings?: any;
+    isRequiredCheckboxDisabled?: boolean;
+    isViewOnlyUser?: boolean;
+    id?: number | undefined;
+    updateElement?: boolean;
+    isReadOnly?: boolean;
+    isVisible?: boolean;
+    embeddedHtml?: boolean;
     isDataModified?: boolean;
     customGrid?: any;
     recordAssetGroupsGrid?: any;
@@ -18,7 +26,7 @@ export interface CustomElementDTO extends BaseDTO {
     elementType?: string;
     attributes?: string;
     mruCapable?: string;
-    isRequired?: string;
+    isRequired?: any;
     isLocked?: string;
     canFlowOver?: string;
     screenName?: string;

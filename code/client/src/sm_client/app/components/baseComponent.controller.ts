@@ -1439,6 +1439,21 @@ class BaseComponentController {
 
         }
     }
+
+    removeDeleteButtonFromSpecInst(memoText) {
+        if (!this.isNullOrEmpty(memoText)) {
+            while (memoText.includes("glyphicon-remove")) {
+                let idx = memoText.indexOf("glyphicon-remove");
+                let firstPart = memoText.substring(0, idx);
+                let secondPart = memoText.substring(idx + 1);
+                //Remove the whole placeholder row span
+                let startingIndex = firstPart.lastIndexOf('<span class="row">');
+                let endingIdx = firstPart.length + secondPart.indexOf('<span class="row">') + 1;
+                memoText = memoText.replace(memoText.substring(startingIndex, endingIdx), "");
+            }
+        }
+        return memoText;
+    }
 }
 
 export default BaseComponentController;

@@ -1,70 +1,175 @@
 // LINT_TAG 7DD95730B84715445B042AF002DEB20B113B4F80441990B7ADD2892361D0402C
 'use strict';
 import $log from 'hlog';
-import SpecificInstructionController from '../specificInstruction.controller';
-import GridController from '../../../grid/grid.controller';
-import { openDataSegmentFindForm } from './../../../common/dataSegmentFindForm/dataSegmentFindForm.controller';
-import { gridGetSelectedRowKeys, getGridInstance, gridDoubleClick, getQueryConfig, getToolBarConfig, initGridStateStoring } from '../../../grid/grid.controller';
 import lodash from 'lodash';
-import { openAssetFamilyFindForm } from "../../../common/assetFamilyFindForm/assetFamilyFindForm.controller";
-import { openAssetNumberFindForm } from "../../../common/assetNumberFindForm/assetNumberFindForm.controller";
-import { openOperationUpdateForm } from '../../../common/operationUpdateForm/operationUpdateForm.controller';
+import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import BaseComponentController from '../../../baseComponent.controller';
+import { SpecificInstructionDetailsService } from './specificInstructionDetails.service';
+import DataService from '../../../../common/dataservice/dataService';
+import { SpecificInstructionDomain } from '../specificInstruction.domain';
+import { MdManufacturingPlanDomain } from '../../../masterData/mdManufacturingPlan/mdManufacturingPlan.domain';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { SpecificInstructionComponent } from '../specificInstruction.component';
+import { StateOrName, UIRouter } from '@uirouter/core';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { GRID_CONTAINERS_GENERIC_NAMES, LOCAL_STORAGE_KEYS } from '../../../common/enums-angular';
+import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
+import { isNullOrEmpty } from '../../../../utils/objectUtils';
+import DevExpress from 'devextreme';
+import { hideModal, showModal } from '../../../../utils/htmlComponentUtils';
+import { map } from 'rxjs/operators';
+import { uiLayoutUtils } from '../../../../utils/uiLayoutUtils';
+import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
+import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
+import { firstValueFrom } from '../../../../utils/observableUtils';
+import { TipOperationUpdateFormComponent } from '../../../common/tipOperationUpdateForm/tipOperationUpdateForm.component';
+import { DataSegmentFindFormComponent } from '../../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component';
+import { AssetFamilyFindFormComponent } from '../../../common/findFormAngular/assetFamilyFindForm/assetFamilyFindForm.component';
+import { AssetNumberFindFormComponent } from '../../../common/findFormAngular/assetNumberFindForm/assetNumberFindForm.component';
+import { TipGridColumn } from '../../../tipBasicComponents/grid/grid.types';
+import { CustomElementDTO } from '../../../../common/dataservice/dto/customElementDTO.model';
+import DataSource from 'devextreme/data/data_source';
 
-class SpecificInstructionDetailsController extends SpecificInstructionController {
-    constructor ( specificInstructionDetailsService, dataService, $state, specificInstructionDomain, $stateParams, $q, $scope, $location, $timeout, mdManufacturingPlanDomain, messageDialogBoxService, $compile ) {
-        super( 'specificinstructiondetails', dataService, specificInstructionDomain, specificInstructionDetailsService, $state, $stateParams, $q, $scope, mdManufacturingPlanDomain, messageDialogBoxService );
+@Component({
+	selector: 'specific-instruction-details',
+    templateUrl: './specificInstructionDetails.html'
+})
+export class SpecificInstructionDetailsComponent extends BaseComponentController implements OnInit, OnDestroy {
+    specificInstructionDetailsService: SpecificInstructionDetailsService;
+    dataService: DataService;
+    domain: SpecificInstructionDomain;
+    mdManufacturingPlanDomain: MdManufacturingPlanDomain;
+    angularDataService: AngularDataService;
+    customDataCaptureView: any[];
+    customElementData: any;
+    buildElementsList: any;
+    originalTimeLapseEvents: any[];
+    summerNoteConfig: any;
+    summerNoteFonts: string[];
+    displaySpecInstHeader: boolean;
+    specificInstructionComponent: SpecificInstructionComponent;
+    stateParams: any;
+    uiRouter: UIRouter;
+    recordAssetGroupsGridContainer: string;
+    recordAssetGroupsGridConfig: any;
+    expanded: boolean;
+    htmlEditor: any;
+    messageDialogBoxService: MessageDialogBoxService;
+    specificInstructionRecord: any;
+    originalSpecificInstruction: any;
+    dateModified: any;
+    isSpecificInstructionCommentUpdated: boolean;
+    originalRStatus: string;
+    visibleAttachmentSettings: any;
+    specificInstructionAttachmentSettings: any;
+    specificInstructionAuditTrailListGridContainer: string;
+    specificInstructionAuditTrailListGenericName: string;
+    specificInstructionAuditTrailListGridData: any[];
+    specificInstructionAuditTrailListGridCanEdit: boolean;
+    specificInstructionAuditTrailSelectedRecord: any;
+    currentSpecificInstructionAuditTrailGridResults: any[];
+    qyeryButton: boolean;
+    auditTrailFirstLoad: boolean;
+    mapSource: DataSource;
+    specificInstructionAuditTrailListGridConfig: any;
+    currentRecordIndex: number;
+    auditTrailVisibleAttachmentSettings: any;
+    specificInstructionAuditTrailAttachmentSettings: any;
+    customDataCalcGridData: any;
+    auditTrailCustomDataCaptureView: CustomElementDTO[];
+    segmentRecord: any;
+    currentInstOpPk: any;
+    isDataModified: boolean;
+    customRecordRev: any;
+    enableCustomDataCaptureOriginal: boolean;
+    enableCustomDataCapture: boolean;
+    whoModified: string | undefined;
+    urlNavigateToList: StateOrName;
+    assetTypePromtLabel: any;
+    assetTypePromtHeader: any;
+    assetTypeLabel: string;
+    assetSegmentRecordToAdd: any;
+    customDataCalcGridContainer: string;
+    customDataCalcGridGenericName: string;
+    customDataCalcGridConfig: any;
+    retrievalMethods: { method: string; }[];
+    operationCodeCollections: any;
+    currentInstOperation: any;
+    selectedRecordAssetRowIndex: any;
+    specificInstructionAuditListHelper: GridHelper;
+    opCodeCustomDataCalcGridHelper: GridHelper;
+    @ViewChild('specificInstructionAuditListComponent') specificInstructionAuditListComponent: GridComponent;
+    @ViewChild('customDataCalcGridComponent') customDataCalcGridComponent: GridComponent;
+    @ViewChild(TipOperationUpdateFormComponent) operationUpdateFormComponent: TipOperationUpdateFormComponent;
+    @ViewChild(DataSegmentFindFormComponent) dataSegmentFindFormComponent: DataSegmentFindFormComponent;
+    @ViewChild(AssetFamilyFindFormComponent) assetFamilyFindFormComponent: AssetFamilyFindFormComponent;
+    @ViewChild(AssetNumberFindFormComponent) assetNumberFindFormComponent: AssetNumberFindFormComponent;
+    @ViewChild('timeLapseEventListGridComponent') timeLapseEventListGridComponent: GridComponent;
+    @ViewChild('recordAssetGroupsGridComponent') recordAssetGroupsGridComponent: GridComponent;
+    customDataCalcGridInstance: any;
+    timeLapseEventListData: any[];
+    operationCodes: any[];
+    summernoteDisabled: boolean;
+
+    constructor(specificInstructionDetailsService: SpecificInstructionDetailsService, dataService: DataService , specificInstructionDomain: SpecificInstructionDomain, mdManufacturingPlanDomain: MdManufacturingPlanDomain, tipSharedService: TipSharedService, uiRouter: UIRouter, angularDataService: AngularDataService, specificInstructionComponent: SpecificInstructionComponent) {
+        super("specificinstructiondetails", dataService, uiRouter, specificInstructionDomain,  tipSharedService);
+    
         super.activate();
         this.specificInstructionDetailsService = specificInstructionDetailsService;
         this.domain = specificInstructionDomain;
         this.dataService = dataService;
         this.domain.reactivateDisable = false;
         this.mdManufacturingPlanDomain = mdManufacturingPlanDomain;
+        this.uiRouter = uiRouter;
+        this.angularDataService = angularDataService;
+        this.specificInstructionComponent = specificInstructionComponent;
+        this.messageDialogBoxService = this.tipSharedService.messageDialogBoxService;
         this.initAttachmentBars();
 
         this.getSnSetUp ();
         let self = this;
-        this.timeout = $timeout;
-        this.$scope = $scope;
-        this.$compile = $compile;
         this.customDataCaptureView = [];
         this.summerNoteConfig = this.getSummerNoteConfig();
 
         this.customElementData = {};
         this.buildElementsList = {};
         this.originalTimeLapseEvents = [];
-        this.stateParams = $stateParams;
+        this.specificInstructionAuditTrailSelectedRecord = {};
+        this.stateParams = this.uiRouter.globals.params;
 
-        this.initializeCustomVariable();
+        
 
         this.summerNoteFonts = [ "Arial", "Courier New", "Georgia", "Impact", "Lucida Console", "Open Sans", "Tahoma", "Times New Roman", "Verdana", "sans-serif" ];
-
+        this.customDataCalcGridContainer = "opCodeCustomDataCalcGridContainer";
+        this.customDataCalcGridGenericName = "opCodeCustomDataCalcGridGenericName";
+        this.summernoteDisabled = true;
         // $('#summernote').summernote('disable');
 
-        $scope.$on( 'tip:logout', () => {
-            $log.info( "specificInstructionDetail tip:logout" );
-            self.removeOrAddListeners( false );
-            var doLogout = self.cleanup( "tip:logout" );
-            if ( angular.isUndefined( doLogout ) ) {
-                doLogout = true;
-            }
-            if ( doLogout ) {
-                self.logout( true );
-            } else {
-                self.springlogout();
-            }
-        } );
+        // $scope.$on( 'tip:logout', () => {
+        //     $log.info( "specificInstructionDetail tip:logout" );
+        //     self.removeOrAddListeners( false );
+        //     var doLogout = self.cleanup( "tip:logout" );
+        //     if ( angular.isUndefined( doLogout ) ) {
+        //         doLogout = true;
+        //     }
+        //     if ( doLogout ) {
+        //         self.logout( true );
+        //     } else {
+        //         self.springlogout();
+        //     }
+        // } );
 
         if (this.displaySpecInstHeader == null) {
             this.displaySpecInstHeader = true;
         }
 
-        if (this.isInMfgPlanSpecificInstruction()) {
-            if (!this.$state.previousState.name.includes("app.masterdata.mdmanufacturingplan.mdmanufacturingplanspecificinstructions")) {
+        if (this.specificInstructionComponent.isInMfgPlanSpecificInstruction()) {
+            if (!this.tipSharedService.stateInfoService.getPreviousState().includes("app.masterdata.mdmanufacturingplan.mdmanufacturingplanspecificinstructions")) {
                 this.domain.clearDomain();
             } else {
                 this.domain.goToFormViewWithSingleInst = false;
             }
-        } else if (!this.$state.previousState.name.includes("app.codemaintenance.specificinstruction")) {
+        } else if (!this.tipSharedService.stateInfoService.getPreviousState().includes("app.codemaintenance.specificinstruction")) {
             this.domain.clearDomain();
             this.displaySpecInstHeader = false;
         }
@@ -73,58 +178,80 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
             self.createNewSpecificInstruction(false, this.stateParams.initialValues ? this.stateParams.initialValues : {});
         }
 
-        $scope.$on( 'SAVE_DATA', function ( event, arg ) {
+        this.subscribeToEventQueueService(this.domain, "SAVE_DATA", () => {
             self.saveData();
-        } );
-        $scope.$on( 'CREATE_SPECIFIC_INSTRUCTION', function ( event, args ) {
+        });
+
+        this.subscribeToEventQueueService(this.domain, "CREATE_SPECIFIC_INSTRUCTION", () => {
             self.createNewSpecificInstruction();
-        } );
-        $scope.$on( 'DELETE_SPECIFIC_INSTRUCTION', function ( event, args ) {
+        });
+
+        this.subscribeToEventQueueService(this.domain, "DELETE_SPECIFIC_INSTRUCTION", () => {
             self.deleteSpecificInstruction();
-        } );
-        $scope.$on( 'REACTIVATE_SPECIFIC_INSTRUCTION', function ( event, args ) {
+        });
+
+        this.subscribeToEventQueueService(this.domain, "REACTIVATE_SPECIFIC_INSTRUCTION", () => {
             self.openReactivateConfirmModal();
-        } );
-        $scope.$on( 'CANCEL_CHANGES', function ( event, args ) {
+        });
+        
+        this.subscribeToEventQueueService(this.domain, "CANCEL_CHANGES", () => {
             self.cancelChanges();
-        } );
-        $scope.$on( 'COPY_HEADER', function ( event, args ) {
+        });
+       
+        this.subscribeToEventQueueService(this.domain, "COPY_HEADER", () => {
             self.createNewSpecificInstruction( true );
-        } );
-        $scope.$on( 'SPECIFIC_INSTRUCTION_RECORD_CHANGED', function ( event, arg ) {
+        });
+
+        this.subscribeToEventQueueService(this.domain, "SPECIFIC_INSTRUCTION_RECORD_CHANGED", () => {
             self.initializeVariables();
-        } );
-        $scope.$on( 'AUDIT_TRAIL', function ( event, args ) {
+        });
+        
+        this.subscribeToEventQueueService(this.domain, "AUDIT_TRAIL", () => {
             self.openAuditTrailModal();
-        } );
-        $scope.$on( 'ESCAPE_PRESSED_MODAL_CLOSED', function ( event, arg ) {
-            self.dataSegmentFindFormClickCancel();
-        } );
+        });
+
+        this.subscribeToEventQueueService(this.domain, "ESCAPE_PRESSED_MODAL_CLOSED", () => {
+           // self.dataSegmentFindFormClickCancel();
+        });
+      
         if (this.domain.createNewRecord) {
-            this.timeout(() => {
                 this.domain.createNewRecord = false;
                 this.createNewSpecificInstruction();
-            }, 0);
         } else {
             this.initializeVariables();
         }
-        $scope.$on( 'OPERATION_STEP_SELECTION_CHANGED', function ( event, args ) {
-            self.broadCastToRefreshSpecList();
+
+        this.subscribeToEventQueueService(this.domain, "OPERATION_STEP_SELECTION_CHANGED", () => {
+            self.specificInstructionComponent.broadCastToRefreshSpecList();
         });
 
-        $scope.$on( 'CURRENT_OPERATION_SWITCH_TOGGLED', function ( event, args ) {
+        this.subscribeToEventQueueService(this.domain, "CURRENT_OPERATION_SWITCH_TOGGLED", () => {
             if (self.domain.showCurrentOperationSelected == false) {
-                self.$state.go("app.masterdata.mdmanufacturingplan.mdmanufacturingplanspecificinstructions.mfgspecificinstructionlist");
+                this.uiRouter.stateService.go("app.masterdata.mdmanufacturingplan.mdmanufacturingplanspecificinstructions.mfgspecificinstructionlist");
             }
         });
-
-        $scope.$on( 'MANUFACTURING_PLAN_RECORD_CHANGED', function ( event, args ) {
+       
+        this.subscribeToEventQueueService(this.domain, "MANUFACTURING_PLAN_RECORD_CHANGED", () => {
             self.domain.clearDomain();
-            self.getOperationStepsOfRoutingUnderMFGPlan();
+            self.specificInstructionComponent.getOperationStepsOfRoutingUnderMFGPlan();
         });
 
-        this.recordAssetGroupsGridContainer = this.enums.DATA_SEGMENT_RECORD_ASSET_GROUPS_GRID_CONTAINER;
+        this.recordAssetGroupsGridContainer = GRID_CONTAINERS_GENERIC_NAMES.DATA_SEGMENT_RECORD_ASSET_GROUPS_GRID_CONTAINER;
         this.recordAssetGroupsGridConfig = this.getRecordAssetGroupsGridConfig(this);
+    }
+
+    ngOnDestroy(): void {
+        super.onDestroy();
+    }
+  
+    ngOnInit(): void {
+          super.onInit();
+    }
+
+    ngAfterViewInit(): void{
+        this.specificInstructionAuditListHelper = new GridHelper(this.dataService, this.specificInstructionAuditTrailListGridContainer, this.specificInstructionAuditTrailListGenericName, this.specificInstructionAuditListComponent.getGridInstance());
+        this.opCodeCustomDataCalcGridHelper = new GridHelper(this.dataService, this.customDataCalcGridContainer, this.customDataCalcGridGenericName, this.customDataCalcGridComponent.getGridInstance());
+        this.initializeCustomVariable();
     }
 
     getSummerNoteConfig() {
@@ -174,31 +301,6 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
         return config;
     }
 
-    getEditorConfig() {
-        let self = this;
-        let editorConfig = this.getDefaultHtmlEditorConfig();
-        editorConfig.height = 350;
-        editorConfig.width = '100%';
-        // editorConfig.readOnly = 'vm.screenIsViewOnly';
-        editorConfig.onContentReady = (e) => {
-            $log.info('onContentReady');
-            let instance = e.component;
-            self.htmlEditor = instance;
-            let quillInstance = instance.getQuillInstance();
-            quillInstance.on('text-change', function(delta, oldDelta, source) {
-                if (source == 'user') {
-                    self.updateSpecificInstructionText();
-                }
-            });
-        };
-        editorConfig.readOnly = 'vm.screenIsViewOnly';
-        editorConfig.bindingOptions = {
-            // "value":    'vm.specificInstructionRecord.specificInstruction',
-            "readOnly": 'vm.screenIsViewOnly',
-            "disabled": 'false'
-        };
-        return editorConfig;
-    }
 
     changeExpand() {
         this.expanded = this.expanded ? false : true;
@@ -221,14 +323,14 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
     }
 
     reactivateSpecificInstruction () {
-        this.specificInstructionRecord = angular.copy( this.specificInstructionRecord );
+        this.specificInstructionRecord = lodash.cloneDeep( this.specificInstructionRecord );
         this.specificInstructionRecord.RStatus = "A";
         this.domain.isDataModified = true;
         this.saveData();
     }
 
-    createNewSpecificInstruction ( isForCopyHeader, initialValues ) {
-        if (this.isInMfgPlanSpecificInstruction()) {
+    createNewSpecificInstruction ( isForCopyHeader?, initialValues? ) {
+        if (this.specificInstructionComponent.isInMfgPlanSpecificInstruction()) {
             this.displaySpecInstHeader = true;
         }
         this.domain.isNew = true;
@@ -236,9 +338,9 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
         this.domain.currentSelectedSpecificInstructionRecord = {};
         this.specificInstructionRecord = this.domain.currentSelectedSpecificInstructionRecord;
         this.customDataCaptureView = [];
-        if (this.isFromMfgPlan
-            && !this.isNullOrEmpty(this.mdManufacturingPlanDomain)
-            && !this.isNullOrEmpty(this.mdManufacturingPlanDomain.currentSelectedRecord)
+        if (this.specificInstructionComponent.isFromMfgPlan
+            && !isNullOrEmpty(this.mdManufacturingPlanDomain)
+            && !isNullOrEmpty(this.mdManufacturingPlanDomain.currentSelectedRecord)
             && this.mdManufacturingPlanDomain.currentSelectedRecord.planNumber != null) {
             this.specificInstructionRecord.planApprovalStatus = "NEW";
         } else {
@@ -250,18 +352,18 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
         this.specificInstructionRecord.RStatus = "A";
         this.specificInstructionRecord.businessUnit = this.userData.businessUnit;
         this.specificInstructionRecord.routeCode = null;
-        this.specificInstructionRecord.workOrder = isForCopyHeader ? this.originalSpecificInstruction.workOrder : ((initialValues && initialValues.workOrder) ? initialValues.workOrder : this.isFromMfgPlan ? this.domain.snSetupObj.substWorkOrder : "");
+        this.specificInstructionRecord.workOrder = isForCopyHeader ? this.originalSpecificInstruction.workOrder : ((initialValues && initialValues.workOrder) ? initialValues.workOrder : this.specificInstructionComponent.isFromMfgPlan ? this.domain.snSetupObj.substWorkOrder : "");
         this.specificInstructionRecord.partRevision = isForCopyHeader ? this.originalSpecificInstruction.partRevision : ((initialValues && initialValues.partRevision) ? initialValues.partRevision : this.domain.snSetupObj.substPartRevSpecInst);
         this.specificInstructionRecord.specInstRev = 1;
         this.specificInstructionRecord.whoModified = this.userData.loginId;
         this.specificInstructionRecord.routeCode = null;
         this.specificInstructionRecord.routeNumber = null;
         this.domain.isDataModified = false;
-        if (this.isFromMfgPlan
-            && !this.isNullOrEmpty(this.mdManufacturingPlanDomain)
-            && !this.isNullOrEmpty(this.mdManufacturingPlanDomain.currentSelectedRecord)) {
-            if (!this.isNullOrEmpty(this.domain.isSpecficInstructionAddToPlan) && this.domain.isSpecficInstructionAddToPlan == true) {
-                this.domain.currentSelectedSpecificInstructionRecord = angular.copy(this.originalSpecificInstruction);
+        if (this.specificInstructionComponent.isFromMfgPlan
+            && !isNullOrEmpty(this.mdManufacturingPlanDomain)
+            && !isNullOrEmpty(this.mdManufacturingPlanDomain.currentSelectedRecord)) {
+            if (!isNullOrEmpty(this.domain.isSpecficInstructionAddToPlan) && this.domain.isSpecficInstructionAddToPlan == true) {
+                this.domain.currentSelectedSpecificInstructionRecord = lodash.cloneDeep(this.originalSpecificInstruction);
                 this.specificInstructionRecord = this.domain.currentSelectedSpecificInstructionRecord;
                 this.loadSpecificInstrucion();
                 this.specificInstructionRecord.planApprovalStatus = "NEW";
@@ -296,7 +398,7 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
         } else if (initialValues) {
             this.specificInstructionRecord.stepOrder = (initialValues && initialValues.stepOrder) ? initialValues.stepOrder : null;
             this.specificInstructionRecord.stepOrderSub = (initialValues && initialValues.stepOrderSub) ? initialValues.stepOrderSub : null;
-        } else if (this.isNullOrEmpty(this.domain.isSpecficInstructionAddToPlan) || this.domain.isSpecficInstructionAddToPlan == false) {
+        } else if (isNullOrEmpty(this.domain.isSpecficInstructionAddToPlan) || this.domain.isSpecficInstructionAddToPlan == false) {
             this.specificInstructionRecord.stepOrder = this.specificInstructionRecord.stepOrder ? this.specificInstructionRecord.stepOrder : null;
             this.specificInstructionRecord.stepOrderSub = this.specificInstructionRecord.stepOrderSub ?
                 this.specificInstructionRecord.stepOrderSub : null;
@@ -307,15 +409,15 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
         this.domain.createNewDisable = true;
         this.isSpecificInstructionCommentUpdated = false;
         this.domain.isCreatingNewSpecificInstruction = true;
-        this.screenIsViewOnly = false;
+        this.domain.screenIsViewOnly = false;
         this.domain.isCopyHeaderDisable = true;
         this.originalRStatus = 'A';
 
-        if (!this.isNullOrEmpty(this.domain.isSpecficInstructionAddToPlan) && this.domain.isSpecficInstructionAddToPlan == true) {
+        if (!isNullOrEmpty(this.domain.isSpecficInstructionAddToPlan) && this.domain.isSpecficInstructionAddToPlan == true) {
             this.domain.isDataModified = true;
             this.visibleAttachmentSettings.attachmentGrp = this.specificInstructionRecord.attachmentGrpViewable;
             this.visibleAttachmentSettings.businessUnit = this.specificInstructionRecord.businessUnit;
-            if (!this.isInMfgPlanSpecificInstruction()) {
+            if (!this.specificInstructionComponent.isInMfgPlanSpecificInstruction()) {
                 // if adding to plan save instruction right away
                 this.saveData();
             } else {
@@ -325,24 +427,25 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
             this.specificInstructionRecord.specificInstruction = '';
             this.isSpecificInstructionCommentUpdated = true;
             this.specificInstructionRecord.recordChanged = "F";
-            this.timeout( function () {
-                $('.note-editable').attr('contenteditable', true);
-                $('.note-editable').on('drop', (event) => {
-                    event.preventDefault();
-                });
-                $('#summernote').summernote('enable');
-            }, 500 );
+            
+                // $('.note-editable').attr('contenteditable', true);
+                // $('.note-editable').on('drop', (event) => {
+                //     event.preventDefault();
+                // });
+                // $('#summernote').summernote('enable');
+               // this.summernoteDisabled = false;
+            
         }
     }
 
     cancelChanges () {
-        this.domain.currentSelectedSpecificInstructionRecord = angular.copy( this.originalSpecificInstruction );
+        this.domain.currentSelectedSpecificInstructionRecord = lodash.cloneDeep( this.originalSpecificInstruction );
         this.initializeVariables();
         //this.domain.isDataModified = false;
         this.domain.isCreatingNewSpecificInstruction = false;
         this.domain.isSpecficInstructionAddToPlan = false;
         this.domain.isNew = false;
-        if (this.isInMfgPlanSpecificInstruction()) {
+        if (this.specificInstructionComponent.isInMfgPlanSpecificInstruction()) {
             this.displaySpecInstHeader = false;
         }
     }
@@ -352,7 +455,7 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
     }
 
     deleteSpecificInstruction () {
-        this.specificInstructionRecord = angular.copy( this.specificInstructionRecord );
+        this.specificInstructionRecord = lodash.cloneDeep( this.specificInstructionRecord );
         this.specificInstructionRecord.RStatus = "I";
         this.domain.isDataModified = true;
         this.saveData();
@@ -372,15 +475,15 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
 
     initializeVariables () {
         this.domain.saveDataDisable = true;
-        this.domain.createNewDisable = !this.canCreateSpecificInstruction();
-        this.domain.deleteDisable = !this.canEditSpecInst();
+        this.domain.createNewDisable = !this.specificInstructionComponent.canCreateSpecificInstruction();
+        this.domain.deleteDisable = !this.specificInstructionComponent.canEditSpecInst();
         this.domain.isCopyHeaderDisable = false;
-        this.domain.reactivateDisable = !this.canEditSpecInst() || this.domain.accessType != 'E';
+        this.domain.reactivateDisable = !this.specificInstructionComponent.canEditSpecInst() || this.domain.accessType != 'E';
         this.domain.auditTrailDisable = false;
         this.domain.isCreatingNewSpecificInstruction = false;
         this.specificInstructionRecord = this.domain.currentSelectedSpecificInstructionRecord ? this.domain.currentSelectedSpecificInstructionRecord : {};
-        this.originalSpecificInstruction = angular.copy( this.specificInstructionRecord );
-        this.dateModified = this.specificInstructionRecord.dateModified ? this.dateToFrmtDateDetailedWithoutAmPm( this.specificInstructionRecord.dateModified ) : null;
+        this.originalSpecificInstruction = lodash.cloneDeep( this.specificInstructionRecord );
+        this.dateModified = this.specificInstructionRecord.dateModified ? this.angularDataService.dateToFrmtDateDetailedWithoutAmPm( this.specificInstructionRecord.dateModified ) : null;
         this.visibleAttachmentSettings.attachmentGrp = this.specificInstructionRecord.attachmentGrpViewable;
         this.visibleAttachmentSettings.businessUnit = this.specificInstructionRecord.businessUnit;
         this.specificInstructionAttachmentSettings.attachmentGrp = this.specificInstructionRecord.attachmentGrp;
@@ -391,27 +494,27 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
     }
 
     checkForEditable () {
-        this.screenIsViewOnly = false;
+        this.domain.screenIsViewOnly = false;
         if ( !this.userData.menuAccessMap.SNfrmSnSpecInstruct218 && !this.userData.menuAccessMap.SFEfrmSnSpecInstruct828 ) {
             this.warningMessage = this.vari[0].NOT_AUTHORIZED_SPECIFIC_INSTRUCTIONS;
-            this.$state.go( 'error', { "data": this.warningMessage } );
+            this.uiRouter.stateService.go( 'error', { "data": this.warningMessage } );
         } else {
-            this.screenIsViewOnly = this.specificInstructionRecord.RStatus == "I"
+            this.domain.screenIsViewOnly = this.specificInstructionRecord.RStatus == "I"
                 || this.domain.accessType != 'E'
                 || this.objectIsEmpty(this.domain.currentSelectedSpecificInstructionRecord)
-                || this.isNullOrEmpty(this.domain.currentSelectedSpecificInstructionRecord.operationCode)
-                || (this.domain.currentSelectedSpecificInstructionRecord.planNumber != null && !this.isFromMfgPlan && this.domain.currentSelectedSpecificInstructionRecord.planNumber > 0)
-                || (this.isFromMfgPlan && this.domain.currentSelectedSpecificInstructionRecord.planNumber != this.mdManufacturingPlanDomain.currentSelectedRecord.planNumber)
-                || (this.isFromMfgPlan && this.userData.menuAccessMap.SFEfrmManufacturingPlan822 && this.userData.menuAccessMap.SFEfrmManufacturingPlan822.accessType != 'E')
-                || (this.isFromMfgPlan && !this.mdManufacturingPlanDomain.ifMfgPlanLatest())
-                || !this.canEditSpecInst();
-            $('#specificInstructionsText').attr('contenteditable', !this.screenIsViewOnly);
-            this.domain.deleteDisable = this.screenIsViewOnly;
-            this.domain.recreateDisable = this.domain.accessType != 'E' || this.screenIsViewOnly;
-            this.domain.createNewDisable = !this.canCreateSpecificInstruction();
-            this.domain.isCopyHeaderDisable = this.domain.accessType != 'E' || !this.specificInstructionRecord.operationCode || this.screenIsViewOnly;
+                || isNullOrEmpty(this.domain.currentSelectedSpecificInstructionRecord.operationCode)
+                || (this.domain.currentSelectedSpecificInstructionRecord.planNumber != null && !this.specificInstructionComponent.isFromMfgPlan && this.domain.currentSelectedSpecificInstructionRecord.planNumber > 0)
+                || (this.specificInstructionComponent.isFromMfgPlan && this.domain.currentSelectedSpecificInstructionRecord.planNumber != this.mdManufacturingPlanDomain.currentSelectedRecord.planNumber)
+                || (this.specificInstructionComponent.isFromMfgPlan && this.userData.menuAccessMap.SFEfrmManufacturingPlan822 && this.userData.menuAccessMap.SFEfrmManufacturingPlan822.accessType != 'E')
+                || (this.specificInstructionComponent.isFromMfgPlan && !this.mdManufacturingPlanDomain.ifMfgPlanLatest())
+                || !this.specificInstructionComponent.canEditSpecInst();
+           // $('#specificInstructionsText').attr('contenteditable', !this.domain.screenIsViewOnly);
+            this.domain.deleteDisable = this.domain.screenIsViewOnly;
+            this.domain.recreateDisable = this.domain.accessType != 'E' || this.domain.screenIsViewOnly;
+            this.domain.createNewDisable = !this.specificInstructionComponent.canCreateSpecificInstruction();
+            this.domain.isCopyHeaderDisable = this.domain.accessType != 'E' || !this.specificInstructionRecord.operationCode || this.domain.screenIsViewOnly;
         }
-        if (this.isInMfgPlanSpecificInstruction()) {
+        if (this.specificInstructionComponent.isInMfgPlanSpecificInstruction()) {
             let planApprovalStatus;
             let specificInstructionsPlanNumber;
             if (!this.objectIsEmpty(this.domain.currentSelectedSpecificInstructionRecord)) {
@@ -422,52 +525,53 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
             let condition = planApprovalStatus != 'NEW'
             || manufacturingPlansPlanNumber != specificInstructionsPlanNumber
             || this.mdManufacturingPlanDomain.currentSelectedRecord.rStatus != 'A';
-            this.screenIsViewOnly |= condition;
+            this.domain.screenIsViewOnly = this.domain.screenIsViewOnly || condition;
         }
-        this.visibleAttachmentSettings.isViewOnly = this.screenIsViewOnly || this.domain.isSpecficInstructionAddToPlan || (this.specificInstructionRecord.businessUnit && this.specificInstructionRecord.businessUnit != this.userData.businessUnit);
-        this.specificInstructionAttachmentSettings.isViewOnly = this.screenIsViewOnly || this.domain.isSpecficInstructionAddToPlan || this.specificInstructionRecord.businessUnit != this.userData.businessUnit;
-        this.timeout(() => {
-            if (this.screenIsViewOnly || (this.specificInstructionRecord.businessUnit && this.specificInstructionRecord.businessUnit != this.userData.businessUnit)) {
-                $('.note-editable').attr('contenteditable', false);
-                $('#summernote').summernote('disable');
-                this.enableSummerNoteFullScreenButton();
-            } else {
-                $('.note-editable').attr('contenteditable', true);
-                $('.note-editable').on('drop', (event) => {
-                    event.preventDefault();
-                });
-                $('#summernote').summernote('enable');
-            }
-            this.domain.isDataModified = false;
-        }, 500);
+        this.visibleAttachmentSettings.isViewOnly = this.domain.screenIsViewOnly || this.domain.isSpecficInstructionAddToPlan || (this.specificInstructionRecord.businessUnit && this.specificInstructionRecord.businessUnit != this.userData.businessUnit);
+        this.specificInstructionAttachmentSettings.isViewOnly = this.domain.screenIsViewOnly || this.domain.isSpecficInstructionAddToPlan || this.specificInstructionRecord.businessUnit != this.userData.businessUnit;
+        // this.timeout(() => {
+        //     if (this.domain.screenIsViewOnly || (this.specificInstructionRecord.businessUnit && this.specificInstructionRecord.businessUnit != this.userData.businessUnit)) {
+        //         $('.note-editable').attr('contenteditable', false);
+        //         $('#summernote').summernote('disable');
+                 //   this.summernoteDisabled = true;
+        //         this.enableSummerNoteFullScreenButton();
+        //     } else {
+        //         $('.note-editable').attr('contenteditable', true);
+        //         $('.note-editable').on('drop', (event) => {
+        //             event.preventDefault();
+        //         });
+                   // this.summernoteDisabled = false;
+        //         $('#summernote').summernote('enable');
+        //     }
+        //     this.domain.isDataModified = false;
+        // }, 500);
     }
 
     openAuditTrailModal () {
         if ( this.domain.currentSelectedSpecificInstructionRecord.specInstSn && this.domain.currentSelectedSpecificInstructionRecord.specInstSn > 0 ) {
             let self = this;
-            this.specificInstructionAuditTrailListGridContainer = this.enums.SPECIFIC_INSTRUCTION_AUDIT_TRAIL_CONTAINER;
-            this.specificInstructionAuditTrailListGenericName = this.enums.SPECIFIC_INSTRUCTION_AUDIT_TRAIL_GENERIC_NAME;
+            this.specificInstructionAuditTrailListGridContainer = GRID_CONTAINERS_GENERIC_NAMES.SPECIFIC_INSTRUCTION_AUDIT_TRAIL_CONTAINER;
+            this.specificInstructionAuditTrailListGenericName = GRID_CONTAINERS_GENERIC_NAMES.SPECIFIC_INSTRUCTION_AUDIT_TRAIL_GENERIC_NAME;
             this.specificInstructionAuditTrailListGridData = [];
             this.specificInstructionAuditTrailListGridCanEdit = false;
             this.specificInstructionAuditTrailSelectedRecord = {};
             this.currentSpecificInstructionAuditTrailGridResults = [];
             this.qyeryButton = false;
             this.auditTrailFirstLoad = true;
-            this.mapSource = new DevExpress.data.DataSource( {
+            this.mapSource = new DataSource( {
                 "store":    this.specificInstructionAuditTrailListGridData,
                 "paginate": false
             } );
-
-            angular.element( "#specificInstructionAuditTrailWarningModal" ).modal( "show" );
+            showModal("#specificInstructionAuditTrailWarningModal");
             let params = {
                 "businessUnit":       this.domain.currentSelectedSpecificInstructionRecord.businessUnit,
                 "specInstSn":         this.domain.currentSelectedSpecificInstructionRecord.specInstSn,
                 "includeAllRevision": true
             };
-            this.specificInstructionDetailsService.getSpecificInstructionAuditTrail( params ).then( data =>{
+            this.specificInstructionDetailsService.getSpecificInstructionAuditTrail( params ).subscribe( data =>{
                 if ( data.message ) {
                     self.warningMessage = data.message;
-                    angular.element( "#specificInstructionAuditTrailWarningModal" ).modal( "show" );
+                    showModal("#specificInstructionAuditTrailWarningModal");
                 } else {
                     self.specificInstructionAuditTrailListGridConfig = self.listAuditTrailGetGridConfig( self );
                     if ( data.specificInstructionList ) {
@@ -481,11 +585,8 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
     }
 
     listAuditTrailGetGridConfig ( self ) {
-        let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
+        let gridConfig = GridComponent.getGridDefaultConfig(this.specificInstructionAuditTrailListGridContainer); //Load default config from Grid Component
         gridConfig.columns = self.specificInstructionDetailsService.getAuditTrailListGridColumns( self.vari[0] );
-        gridConfig.bindingOptions = {
-            "dataSource": 'vm.results',
-        };
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.export = {
@@ -495,16 +596,14 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
             "mode": 'virtual'
         };
         gridConfig.height = 300;
-        gridConfig.stateStoring = initGridStateStoring( self, self.specificInstructionAuditTrailListGridContainer, self.specificInstructionAuditTrailListGenericName );
-        gridConfig.onToolbarPreparing = ( e ) => {
-            getToolBarConfig( e, self, self.specificInstructionAuditTrailListGridContainer, self.specificInstructionAuditTrailListGenericName, self.specificInstructionAuditTrailListGridConfig, self.vari[0], self.qyeryButton );
-        };
-
+        gridConfig.stateStoring = this.specificInstructionAuditListHelper.initGridStateStoring();
+        gridConfig.toolbar = this.specificInstructionAuditListHelper.getToolBarConfig(gridConfig.columns);
+       
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady' );
             superOnContentReady( e );
-            let dataGrid = getGridInstance( self.specificInstructionAuditTrailListGridContainer );
+            let dataGrid = this.specificInstructionAuditListComponent.getGridInstance();
 
             if ( self.specificInstructionAuditTrailListGridData.length > 0 ) {
                 let filter = dataGrid.getCombinedFilter();
@@ -513,9 +612,9 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
 
                 let lastSelectedRow = self.specificInstructionAuditTrailSelectedRecord;
                 let keys = dataGrid.getSelectedRowKeys();
-                if ( keys.length == 0 && ( lastSelectedRow == null || angular.equals( lastSelectedRow, {} ) ) ) {
-                    e.component.selectRowsByIndexes( 0 );
-                    self.specificInstructionAuditTrailRowData = e.component.getSelectedRowsData( 0 )[0];
+                if ( keys.length == 0 && ( lastSelectedRow == null || lodash.isEqual( lastSelectedRow, {} ) ) ) {
+                    e.component.selectRowsByIndexes( [0] );
+                    self.specificInstructionAuditTrailRowData = e.component.getSelectedRowsData()[0];
                     if ( self.specificInstructionAuditTrailRowData ) {
                         this.specificInstructionAuditTrailSelectedRecord = self.specificInstructionAuditTrailRowData;
                     }
@@ -571,15 +670,15 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
             };
             if (params.moduleFk && params.moduleFk != 0 && params.moduleRev && params.moduleRev != 0) {
                 $log.info("params: ", params);
-                this.specificInstructionDetailsService.getAllCustomElements(params).then(data => {
+                this.specificInstructionDetailsService.getAllCustomElements(params).subscribe(data => {
                     $log.info("getAllCustomElements: ", data);
                     let message = data.message;
                     if (message) {
                         this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
-                        angular.element('#operationCustomDataCaptureWarningModal').modal('show');
+                        showModal("#operationCustomDataCaptureWarningModal");
                     } else {
                         if (data.elements && data.elements.length > 0) {
-                            data.elements.forEach( (element, index) => {
+                            data.elements.forEach( (element:any, index) => {
                                 if (!isNaN(element.elementId)) {
                                     element.elementId = -1 * element.elementId;
                                 }  else {
@@ -604,8 +703,8 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
                                 }
                                 if (element.attributes && element.elementType != 'timeLapseEvent') {
                                     let lData = JSON.parse(element.attributes);
-                                    lData.tempNumMaxValue = angular.copy(lData.numMaxValue);
-                                    lData.tempNumMinValue = angular.copy(lData.numMinValue);
+                                    lData.tempNumMaxValue = lodash.cloneDeep(lData.numMaxValue);
+                                    lData.tempNumMinValue = lodash.cloneDeep(lData.numMinValue);
                                     lData.numMaxValue = null;
                                     lData.numMinValue = null;
                                     for (let key in lData) {
@@ -654,7 +753,7 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
             };
             if ( specificInstrucionRequestDto.mtsn != null && specificInstrucionRequestDto.mtsn != 0 ) {
                 this.specificInstructionDetailsService.getMemoText( specificInstrucionRequestDto )
-                    .then( data => {
+                    .subscribe( data => {
                         let numberPattern = /id="\d+"/g;
                         let ids = data.memoHtml.match(numberPattern) || [];
                         for (let i = 0; i < ids.length; i++) {
@@ -671,7 +770,7 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
     }
 
     changeAuditTrailSelectedRow () {
-        let dataGrid = getGridInstance( this.specificInstructionAuditTrailListGridContainer );
+        let dataGrid = this.specificInstructionAuditListComponent.getGridInstance();
         dataGrid.selectRows( this.specificInstructionAuditTrailSelectedRecord, false );
     }
     initAttachmentBars () {
@@ -758,10 +857,10 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
             };
             if ( specificInstrucionRequestDto.mtsn != null && specificInstrucionRequestDto.mtsn != 0 ) {
                 this.specificInstructionDetailsService.getMemoText( specificInstrucionRequestDto )
-                    .then( data => {
+                    .subscribe( data => {
                         self.isSpecificInstructionCommentUpdated = false;
                         data.memoHtml = this.removeDeleteButtonFromSpecInst(data.memoHtml);
-                        self.specificInstructionRecord.specificInstruction = angular.copy(data.memoHtml);
+                        self.specificInstructionRecord.specificInstruction = lodash.cloneDeep(data.memoHtml);
                         self.loadElements();
                         self.domain.cancelDataModified(self);
                     } );
@@ -769,25 +868,27 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
                 self.specificInstructionRecord.specificInstruction = '';
                 self.domain.cancelDataModified(self);
             }
-            this.timeout(() => {
-                if (this.screenIsViewOnly || (this.specificInstructionRecord.businessUnit && this.specificInstructionRecord.businessUnit != this.userData.businessUnit)) {
-                    $('.note-editable').attr('contenteditable', false);
-                    $('#summernote').summernote('disable');
-                    this.enableSummerNoteFullScreenButton();
-                } else {
-                    $('.note-editable').attr('contenteditable', true);
-                    $('.note-editable').on('drop', (event) => {
-                        event.preventDefault();
-                    });
-                    $('#summernote').summernote('enable');
-                }
-                this.domain.isDataModified = false;
-            }, 500);
+            // this.timeout(() => {
+            //     if (this.domain.screenIsViewOnly || (this.specificInstructionRecord.businessUnit && this.specificInstructionRecord.businessUnit != this.userData.businessUnit)) {
+            //         $('.note-editable').attr('contenteditable', false);
+                   //     this.summernoteDisabled = true;
+            //         $('#summernote').summernote('disable');
+            //         this.enableSummerNoteFullScreenButton();
+            //     } else {
+            //         $('.note-editable').attr('contenteditable', true);
+            //         $('.note-editable').on('drop', (event) => {
+            //             event.preventDefault();
+            //         });
+                     //   this.summernoteDisabled = false;
+            //         $('#summernote').summernote('enable');
+            //     }
+            //     this.domain.isDataModified = false;
+            // }, 500);
         }
     }
 
     updateSpecificInstructionText () {
-        if (!this.screenIsViewOnly) {
+        if (!this.domain.screenIsViewOnly) {
             this.domain.dataModified();
             this.isSpecificInstructionCommentUpdated = true;
         }
@@ -798,7 +899,7 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
             if ( this.domain.isDataModified || this.domain.isNew ) {
                 let elementSpecs = this.updateRecordsToElementsRelation();
                 let params = {};
-                if (!this.isNullOrEmpty(this.domain.isSpecficInstructionAddToPlan) && this.domain.isSpecficInstructionAddToPlan == true) {
+                if (!isNullOrEmpty(this.domain.isSpecficInstructionAddToPlan) && this.domain.isSpecficInstructionAddToPlan == true) {
                     params =  {
                         "snSpecificInstruction":              this.domain.currentSelectedSpecificInstructionRecord,
                         "isSpecificInstructionDetailUpdated": true,
@@ -818,15 +919,15 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
                     };
                 }
                 if (this.specificInstructionRecord.workOrder && this.specificInstructionRecord.workOrder != 'N/A' && this.specificInstructionRecord.snSpecInstructionsPk == 0) {
-                    this.dataService.addMRUEntry('workOrderMRU', this.specificInstructionRecord.workOrder);
+                    this.angularDataService.addMRUEntry('workOrderMRU', this.specificInstructionRecord.workOrder);
                 }
                 if (this.specificInstructionRecord.partNumber && this.specificInstructionRecord.snSpecInstructionsPk == 0) {
-                    this.dataService.addMRUEntry('partNumberMRU', this.specificInstructionRecord.partNumber);
+                    this.angularDataService.addMRUEntry('partNumberMRU', this.specificInstructionRecord.partNumber);
                 }
-                this.specificInstructionDetailsService.saveOrUpdateSpecificInstructionData( params ).then( data =>{
+                this.specificInstructionDetailsService.saveOrUpdateSpecificInstructionData( params ).subscribe( data =>{
                     if ( data.message == "DUPLICATE_ACTIVE_SPECIFIC_INSTRUCTION" ) {
                         this.warningMessage = this.vari[0][data.message];
-                        angular.element( "#specificInstructionDetailsWarningModal" ).modal( "show" );
+                        showModal("#specificInstructionDetailsWarningModal");
                     } else if ( data.message == "NO_DATA_CHANGES" ) {
                         this.domain.isDataModified = false;
                         this.domain.isNew = false;
@@ -834,10 +935,10 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
                         console.log( "NO DATA CHANGES" );
                     } else if ( data.message ) {
                         this.warningMessage = this.getVariMessage(data.message);
-                        angular.element( "#specificInstructionDetailsWarningModal" ).modal( "show" );
+                        showModal("#specificInstructionDetailsWarningModal");
                     } else {
-                        if (this.isInMfgPlanSpecificInstruction() && (this.domain.isCreatingNewSpecificInstruction == true || this.domain.isSpecficInstructionAddToPlan == true)) {
-                            this.$scope.$emit("HIDE_HEADER", "HIDE_HEADER");
+                        if (this.specificInstructionComponent.isInMfgPlanSpecificInstruction() && (this.domain.isCreatingNewSpecificInstruction == true || this.domain.isSpecficInstructionAddToPlan == true)) {
+                            this.domain.dispatchEvent("HIDE_HEADER");
                         }
                         this.domain.isCreatingNewSpecificInstruction = false;
                         this.domain.isDataModified = false;
@@ -845,16 +946,16 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
                         this.domain.saveDataDisable = true;
                         this.domain.auditTrailDisable = false;
                         this.domain.isCopyHeaderDisable = true;
-                        data.snSpecificInstruction.specificInstruction = angular.copy(this.specificInstructionRecord.specificInstruction);
+                        data.snSpecificInstruction.specificInstruction = lodash.cloneDeep(this.specificInstructionRecord.specificInstruction);
                         this.specificInstructionRecord = data.snSpecificInstruction;
                         if (this.currentInstOpPk) {
                             this.specificInstructionRecord.goperationPk = this.currentInstOpPk;
                         }
-                        this.dateModified = this.specificInstructionRecord.dateModified ? this.dateToFrmtDateDetailedWithoutAmPm( this.specificInstructionRecord.dateModified ) : null;
+                        this.dateModified = this.specificInstructionRecord.dateModified ? this.angularDataService.dateToFrmtDateDetailedWithoutAmPm( this.specificInstructionRecord.dateModified ) : null;
                         this.saveUpdateElementsRelation(elementSpecs);
                         this.updateSpecificInstructionGridData ();
                         this.domain.currentSelectedSpecificInstructionRecord = this.specificInstructionRecord;
-                        this.originalSpecificInstruction = angular.copy( this.specificInstructionRecord );
+                        this.originalSpecificInstruction = lodash.cloneDeep( this.specificInstructionRecord );
                         //this.loadSpecificInstrucion();
                         this.checkForEditable();
                         this.domain.isSpecficInstructionAddToPlan = false;
@@ -864,21 +965,21 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
             }
         } else {
             this.warningMessage = this.vari[0].ENTER_OPERATION_CODE;
-            angular.element( "#specificInstructionDetailsWarningModal" ).modal( "show" );
+            showModal("#specificInstructionDetailsWarningModal");
         }
     }
 
     updateRecordsToElementsRelation() {
         var elements = document.getElementsByClassName("customElement");
-        let elementIds = [];
-        let elementList = [];
+        let elementIds:any[] = [];
+        let elementList:any[] = [];
         for (var i = 0; i < elements.length; i++) {
             let elementId = Number(this.getElementIdFromID(elements[i].id));
             if (elementIds.indexOf(elementId) === -1 && elementId != 0) {
                 elementIds.push(elementId);
                 var elts = this.customDataCaptureView.filter(x => x.elementId  == elementId);
                 elts.forEach(element => {
-                    let elementSpecData = {};
+                    let elementSpecData:any = {};
                     elementSpecData.elementId = elementId;
                     elementSpecData.isRequired = element.isRequired ? "T" : "F";
                     if (element.elementType == "recordAsset" && this.segmentRecord.assetInputType != "undefined" &&  element.assetInputType != "undefined") {
@@ -900,43 +1001,43 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
     }
 
     updateHtml5ToSave() {
-        let saveHtml = "";
-        //saveHtml = angular.copy(this.specificInstructionRecord.specificInstruction);
-        saveHtml = $('#summernote').summernote('code');
-        var elements = document.getElementsByClassName("customElement");
-        for (var i = 0; i < elements.length; i++) {
-            if (this.getElementIdFromID(elements[i].id) != 0) {
-                saveHtml = saveHtml.replace( elements[i].innerHTML, "" );
-                // remove all divs that is outside of the element span
-                let wrapped = $("<div>" + saveHtml + "</div>");
-                wrapped.find('div.atchbar').remove();
-                wrapped.find('div#cdc-' + elements[i].id).remove();
-                wrapped.find('div#tle-' + elements[i].id).remove();
-                saveHtml  = wrapped.html();
-            }
-        }
-        // remove comment tags from the html string
-        saveHtml = saveHtml.replace(/<!--.*?-->/g, "");
-        // remove unnecesary white spaces between the tags
-        saveHtml = saveHtml.replace(/>[\s]*(&|<)/g, ">$1");
-        saveHtml = this.removeDeleteButtonFromSpecInst(saveHtml);
+    //     let saveHtml = "";
+    //     //saveHtml = angular.copy(this.specificInstructionRecord.specificInstruction);
+    //     saveHtml = $('#summernote').summernote('code');
+    //     var elements = document.getElementsByClassName("customElement");
+    //     for (var i = 0; i < elements.length; i++) {
+    //         if (this.getElementIdFromID(elements[i].id) != 0) {
+    //             saveHtml = saveHtml.replace( elements[i].innerHTML, "" );
+    //             // remove all divs that is outside of the element span
+    //             let wrapped = $("<div>" + saveHtml + "</div>");
+    //             wrapped.find('div.atchbar').remove();
+    //             wrapped.find('div#cdc-' + elements[i].id).remove();
+    //             wrapped.find('div#tle-' + elements[i].id).remove();
+    //             saveHtml  = wrapped.html();
+    //         }
+    //     }
+    //     // remove comment tags from the html string
+    //     saveHtml = saveHtml.replace(/<!--.*?-->/g, "");
+    //     // remove unnecesary white spaces between the tags
+    //     saveHtml = saveHtml.replace(/>[\s]*(&|<)/g, ">$1");
+    //     saveHtml = this.removeDeleteButtonFromSpecInst(saveHtml);
 
-        // Remove invalid dotted border space holder
-        while (saveHtml.includes('<span style="padding-top:12px"')) {
-            //only a single span with the custom element id will be saved in db
-            // all other html elements need to be cleared before saving, they will be added on runtime while rendering the instructon
-            let startIdx = saveHtml.indexOf('<span style="padding-top:12px"');
-            //closing tags of tipquai
-            let closingString = "</tipqaui></span></span></span></span>";
-            let endIdx = saveHtml.substring(startIdx).indexOf(closingString);
-            saveHtml = saveHtml.replace(saveHtml.substring(startIdx, startIdx + endIdx + closingString.length), "");
-        }
+    //     // Remove invalid dotted border space holder
+    //     while (saveHtml.includes('<span style="padding-top:12px"')) {
+    //         //only a single span with the custom element id will be saved in db
+    //         // all other html elements need to be cleared before saving, they will be added on runtime while rendering the instructon
+    //         let startIdx = saveHtml.indexOf('<span style="padding-top:12px"');
+    //         //closing tags of tipquai
+    //         let closingString = "</tipqaui></span></span></span></span>";
+    //         let endIdx = saveHtml.substring(startIdx).indexOf(closingString);
+    //         saveHtml = saveHtml.replace(saveHtml.substring(startIdx, startIdx + endIdx + closingString.length), "");
+    //     }
 
-        return saveHtml;
-    }
+    //     return saveHtml;
+     }
 
     saveUpdateElementsRelation(elementSpecs) {
-        let operationTimeLapseDataList = [];
+        let operationTimeLapseDataList:any[] = [];
         let params = {
             "enableDataCapture": true,
             "moduleFk":          this.specificInstructionRecord.snSpecInstructionsPk,
@@ -947,15 +1048,15 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
             "screenName":        "specificInstructions",
             "businessUnit":      this.userData.businessUnit
         };
-        this.specificInstructionDetailsService.updateRecordsToElementsRelation( params ).then( data => {
+        this.specificInstructionDetailsService.updateRecordsToElementsRelation( params ).subscribe( data => {
             let message = data.message;
             if ( message ) {
                 this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
-                angular.element( '#specificInstructionDetailsWarningModal' ).modal( 'show' );
+                showModal("#specificInstructionDetailsWarningModal");
             } else {
                 for ( let i = 0; i < this.customDataCaptureView.length; i++ ) {
                     if ( this.customDataCaptureView[i].elementType === 'timeLapseEvent' ) {
-                        let operationTimeLapseData = [];
+                        let operationTimeLapseData:any[] = [];
                         operationTimeLapseData = this.getOperationTimeLapseDataList(this.customDataCaptureView[i]);
                         if ( operationTimeLapseData && operationTimeLapseData.length > 0 ) {
                             operationTimeLapseDataList = operationTimeLapseDataList.concat(operationTimeLapseData);
@@ -968,10 +1069,10 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
                     "planRevision":  this.specificInstructionRecord.planRevision,
                     "businessUnit":  this.userData.businessUnit
                 };
-                this.dataService.getOperationCodeByPlanAndOperation(params).then(result1 => result1.data).then(data1 => {
+                this.angularDataService.getOperationCodeByPlanAndOperation(params).pipe(map(response => response.body )).subscribe(data1 => {
                     if (data1.message) {
                         this.warningMessage = this.getVariMessage(data1.message);
-                        angular.element( '#specificInstructionDetailsWarningModal' ).modal( 'show' );
+                        showModal("#specificInstructionDetailsWarningModal");
                     } else {
                         if ( operationTimeLapseDataList && operationTimeLapseDataList.length > 0 ) {
                             this.saveTimeLapseEventChanges(operationTimeLapseDataList).then( timLapseData => {
@@ -1002,12 +1103,12 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
         let params = {
             "timeLapseEventData": operationTimeLapseDataList
         };
-
-        return this.dataService.saveOperationTimeLapseData(params).then(data => {
+        
+        return firstValueFrom(this.angularDataService.saveOperationTimeLapseData(params).pipe(map(response => response.body ))).then(data => {
             $log.info('routingList: ', data);
-            if (data.data.message) {
-                this.warningMessage = this.getVariMessage(data.data.message);
-                angular.element('#generalRoutingOpWarningModal').modal('show');
+            if (data.message) {
+                this.warningMessage = this.getVariMessage(data.message);
+                showModal("#generalRoutingOpWarningModal");
             } else {
                 return data;
             }
@@ -1025,25 +1126,26 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
     }
 
     updateOperationRevisionForTemplates(operationRecord) {
-        if (this.isFromMfgPlan && this.mdManufacturingPlanDomain.currentSelectedRecord.planNumber == operationRecord.planNumber
+        if (this.specificInstructionComponent.isFromMfgPlan && this.mdManufacturingPlanDomain.currentSelectedRecord.planNumber == operationRecord.planNumber
             && this.mdManufacturingPlanDomain.currentSelectedRecord.planRevision == operationRecord.planRevision) {
             if (this.mdManufacturingPlanDomain.currentSelectedRecord.routeCode) {
                 let params = {
                     "routeCodeTemplateList": [ this.convertToRouteTemplateFromPlan(this.mdManufacturingPlanDomain.currentSelectedRecord) ],
                     "operationRecord":       operationRecord
                 };
-                this.dataService.updateRouteCodeTemplateList( params ).then( data =>{
-                    if ( data.data.message ) {
-                        this.messageDialogBoxService.show(this.getVariMessage(data.data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.angularDataService.updateRouteCodeTemplateList( params ).pipe(map(response => response.body )).subscribe( data =>{
+                    if ( data.message ) {
+                        this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                     }
                 } );
             }
         } else if (!operationRecord.planNumber && !operationRecord.planRevision) { // checking both null and 0
             let formParams = {
-                "isFromMfgPlan":   this.isFromMfgPlan,
+                "isFromMfgPlan":   this.specificInstructionComponent.isFromMfgPlan,
                 "operationRecord": operationRecord
             };
-            openOperationUpdateForm(this, formParams);
+            this.operationUpdateFormComponent.showOperationUpdateFormWarningModal();
+           // openOperationUpdateForm(this, formParams);
         }
     }
 
@@ -1051,7 +1153,7 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
         if ( customDataCaptureView.isDataModified ) {
             this.isDataModified = true;
         }
-        let operationTimeLapseDataList = [];
+        let operationTimeLapseDataList:any[] = [];
         let attributes = customDataCaptureView.attributes;
         for (let i = 0; i < attributes.length; i++) {
             let operationTimeLapseObj = {
@@ -1081,12 +1183,12 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
         };
         if (params.moduleFk && params.moduleFk != 0 && params.moduleRev && params.moduleRev != 0) {
             $log.info("params: ", params);
-            this.specificInstructionDetailsService.getAllCustomElements(params).then(data => {
+            this.specificInstructionDetailsService.getAllCustomElements(params).subscribe(data => {
                 $log.info("getAllCustomElements: ", data);
                 let message = data.message;
                 if (message) {
                     this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
-                    angular.element('#operationCustomDataCaptureWarningModal').modal('show');
+                    showModal("#operationCustomDataCaptureWarningModal");
                 } else {
                     if (data.customRecordDetail) {
                         this.enableCustomDataCaptureOriginal = data.customRecordDetail.enableCustomDataCapture === 'T' ? true : false;
@@ -1103,14 +1205,14 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
                             element.updateElement = true;
                             element.isRequired = element.isRequired == 'T' ? true : false;
                             element.id = element.elementId;
-                            element.isViewOnlyUser = this.screenIsViewOnly;
-                            element.isRequiredCheckboxDisabled = this.screenIsViewOnly;
+                            element.isViewOnlyUser = this.domain.screenIsViewOnly;
+                            element.isRequiredCheckboxDisabled = this.domain.screenIsViewOnly;
                             if (element.elementType === 'attachmentbarWithTextarea') {
                                 if (element.attachmentSettings && element.attachmentSettings.isViewOnly) {
-                                    element.attachmentSettings.isViewOnly |= this.screenIsViewOnly;
+                                    element.attachmentSettings.isViewOnly = this.domain.screenIsViewOnly || element.attachmentSettings.isViewOnly;
                                 } else {
                                     element.attachmentSettings = {
-                                        "isViewOnly": this.screenIsViewOnly
+                                        "isViewOnly": this.domain.screenIsViewOnly
                                     };
                                 }
                             }
@@ -1120,8 +1222,8 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
                             //Convert String to JSON object
                             if (element.attributes && element.elementType != 'timeLapseEvent') {
                                 let lData = JSON.parse(element.attributes);
-                                lData.tempNumMaxValue = angular.copy(lData.numMaxValue);
-                                lData.tempNumMinValue = angular.copy(lData.numMinValue);
+                                lData.tempNumMaxValue = lodash.cloneDeep(lData.numMaxValue);
+                                lData.tempNumMinValue = lodash.cloneDeep(lData.numMinValue);
                                 lData.numMaxValue = null;
                                 lData.numMinValue = null;
                                 for (let key in lData) {
@@ -1150,7 +1252,7 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
                             this.setAssetRecordTypeElementLabel(item);
                         });
                         this.customDataCaptureView = data.elements;
-                        this.assignUILayoutDataSources(this.customDataCaptureView);
+                        uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(this.customDataCaptureView);
                         this.buildCustomDataElements(false);
                     }
                     this.domain.cancelDataModified(this);
@@ -1160,7 +1262,7 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
     }
 
     getFillElements(isAuditTrail) {
-        let fillElements = [];
+        let fillElements:any = [];
         if (!isAuditTrail) {
             if (document.getElementsByClassName("form-control input-md summernote")[0]) {
                 document.getElementsByClassName("form-control input-md summernote")[0].innerHTML = "";
@@ -1178,15 +1280,15 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
     getDataSegmentHtml(isAuditTrail, fillElementId) {
         let html = "";
         if (isAuditTrail) {
-            html = angular.element(`<span style="padding-top:12px"><span ng-repeat="element in vm.auditTrailCustomDataCaptureView | filter:{elementId:${fillElementId}}"><span class="row"><span class="col-md-1"></span><span class="col-md-2"><span class="form-control-feedback glyphicon glyphicon-remove pull-left" ng-hide="true" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" ng-click="vm.deleteElement(element)"></span></span><span class="col-md-9"></span></span><span class ="row"><span class="col-md-12"><tipqaui element="element" lang="vm.vari[0]"></tipqaui>${this.extraElementArguments()}</span></span></span></span><br>`);
-            if (isNaN(fillElementId)) {
-                html = angular.element(`<span style="padding-top:12px"><span ng-repeat="element in vm.auditTrailCustomDataCaptureView | filter:{id:'${fillElementId}'}:true"><span class="row"><span class="col-md-1"></span><span class="col-md-2"><span class="form-control-feedback glyphicon glyphicon-remove pull-left" ng-hide="true" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" ng-click="vm.deleteElement(element)"></span></span><span class="col-md-9"></span></span><span class ="row"><span class="col-md-12"><tipqaui element="element" lang="vm.vari[0]"></tipqaui>${this.extraElementArguments()}</span></span></span></span><br>`);
-            }
+            // html = angular.element(`<span style="padding-top:12px"><span ng-repeat="element in vm.auditTrailCustomDataCaptureView | filter:{elementId:${fillElementId}}"><span class="row"><span class="col-md-1"></span><span class="col-md-2"><span class="form-control-feedback glyphicon glyphicon-remove pull-left" ng-hide="true" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" ng-click="vm.deleteElement(element)"></span></span><span class="col-md-9"></span></span><span class ="row"><span class="col-md-12"><tipqaui element="element" lang="vm.vari[0]"></tipqaui>${this.extraElementArguments()}</span></span></span></span><br>`);
+            // if (isNaN(fillElementId)) {
+            //     html = angular.element(`<span style="padding-top:12px"><span ng-repeat="element in vm.auditTrailCustomDataCaptureView | filter:{id:'${fillElementId}'}:true"><span class="row"><span class="col-md-1"></span><span class="col-md-2"><span class="form-control-feedback glyphicon glyphicon-remove pull-left" ng-hide="true" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" ng-click="vm.deleteElement(element)"></span></span><span class="col-md-9"></span></span><span class ="row"><span class="col-md-12"><tipqaui element="element" lang="vm.vari[0]"></tipqaui>${this.extraElementArguments()}</span></span></span></span><br>`);
+            // }
         } else {
-            html = angular.element(`<span style="padding-top:12px"><span ng-repeat="element in vm.customDataCaptureView | filter:{elementId:${fillElementId}}"><span class="row"><span class="col-md-1"></span><span class="col-md-2"><span class="form-control-feedback glyphicon glyphicon-remove pull-left" ng-hide="vm.screenIsViewOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" ng-click="vm.deleteElement(element)"></span></span><span class="col-md-9"></span></span><span class ="row"><span class="col-md-12"><tipqaui element="element" lang="vm.vari[0]"></tipqaui>${this.extraElementArguments()}</span></span></span></span><br>`);
-            if (isNaN(fillElementId)) {
-                html = angular.element(`<span style="padding-top:12px"><span ng-repeat="element in vm.customDataCaptureView | filter:{id:'${fillElementId}'}:true"><span class="row"><span class="col-md-1"></span><span class="col-md-2"><span class="form-control-feedback glyphicon glyphicon-remove pull-left" ng-hide="vm.screenIsViewOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" ng-click="vm.deleteElement(element)"></span></span><span class="col-md-9"></span></span><span class ="row"><span class="col-md-12"><tipqaui element="element" lang="vm.vari[0]"></tipqaui>${this.extraElementArguments()}</span></span></span></span><br>`);
-            }
+            // html = angular.element(`<span style="padding-top:12px"><span ng-repeat="element in vm.customDataCaptureView | filter:{elementId:${fillElementId}}"><span class="row"><span class="col-md-1"></span><span class="col-md-2"><span class="form-control-feedback glyphicon glyphicon-remove pull-left" ng-hide="vm.screenIsViewOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" ng-click="vm.deleteElement(element)"></span></span><span class="col-md-9"></span></span><span class ="row"><span class="col-md-12"><tipqaui element="element" lang="vm.vari[0]"></tipqaui>${this.extraElementArguments()}</span></span></span></span><br>`);
+            // if (isNaN(fillElementId)) {
+            //     html = angular.element(`<span style="padding-top:12px"><span ng-repeat="element in vm.customDataCaptureView | filter:{id:'${fillElementId}'}:true"><span class="row"><span class="col-md-1"></span><span class="col-md-2"><span class="form-control-feedback glyphicon glyphicon-remove pull-left" ng-hide="vm.screenIsViewOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" ng-click="vm.deleteElement(element)"></span></span><span class="col-md-9"></span></span><span class ="row"><span class="col-md-12"><tipqaui element="element" lang="vm.vari[0]"></tipqaui>${this.extraElementArguments()}</span></span></span></span><br>`);
+            // }
         }
         return html;
     }
@@ -1199,9 +1301,9 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
             if (elemId != 0) {
                 let html = this.getDataSegmentHtml(isAuditTrail, fillElements[n].id);
                 let element = document.getElementById(fillElements[n].id);
-                element = angular.element(element);
-                element.append(html);
-                html = self.$compile(html)(self.$scope);
+                // element = angular.element(element);
+                // element.append(html);
+                // html = self.$compile(html)(self.$scope);
             }
             self.domain.cancelDataModified(self);
         }
@@ -1242,32 +1344,33 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
             if ( this.specificInstructionRecord.RStatus == 'I' && this.originalRStatus == 'A') {
                 this.domain.currentSelectedSpecificInstructionRecord = {};
                 this.specificInstructionRecord = {};
-                if (this.isInMfgPlanSpecificInstruction()) {
-                    this.state.go('app.masterdata.mdmanufacturingplan.mdmanufacturingplanspecificinstructions.mfgspecificinstructionlist');
+                if (this.specificInstructionComponent.isInMfgPlanSpecificInstruction()) {
+                    this.uiRouter.stateService.go('app.masterdata.mdmanufacturingplan.mdmanufacturingplanspecificinstructions.mfgspecificinstructionlist');
                 } else {
-                    this.state.go('app.codemaintenance.specificinstruction.specificinstructionlist');
+                    this.uiRouter.stateService.go('app.codemaintenance.specificinstruction.specificinstructionlist');
                 }
             } else if ( this.specificInstructionRecord.RStatus == 'A' && this.originalRStatus == 'I') {
                 this.domain.currentSelectedSpecificInstructionRecord = {};
                 this.specificInstructionRecord = {};
-                this.$state.go( this.urlNavigateToList );
+                this.uiRouter.stateService.go( this.urlNavigateToList );
             }
         } else {
             if ( this.specificInstructionRecord.RStatus == this.originalRStatus ) {
                 this.domain.specificInstructionGridData.push(this.specificInstructionRecord);
                 this.domain.currentSpecificInstructionGridResults.push(this.specificInstructionRecord);
-            } else if (!this.isNullOrEmpty(this.domain.isSpecficInstructionAddToPlan) && this.domain.isSpecficInstructionAddToPlan == true) {
+            } else if (!isNullOrEmpty(this.domain.isSpecficInstructionAddToPlan) && this.domain.isSpecficInstructionAddToPlan == true) {
                 this.domain.specificInstructionGridData.push(this.specificInstructionRecord);
                 this.domain.currentSpecificInstructionGridResults.push(this.specificInstructionRecord);
             }
         }
     }
+    
 
     getSnSetUp () {
-        this.specificInstructionDetailsService.getSnSetup().then( data =>{
+        this.specificInstructionDetailsService.getSnSetup().subscribe( data =>{
             if ( data.message ) {
                 this.warningMessage = data.message;
-                angular.element( "#specificInstructionDetailsWarningModal" ).modal( 'show' );
+                showModal("#specificInstructionDetailsWarningModal");
             } else {
                 this.domain.snSetupObj = data.snSetup;
             }
@@ -1276,14 +1379,10 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
 
     warningModalClickOk () {
         if ( this.domain.isCreatingNewSpecificInstruction && this.vari[0].ENTER_OPERATION_CODE == this.warningMessage ) {
-            this.timeout( function () {
-                $( "#operationCodeField" ).focus();
-            }, 250 );
+            $( "#operationCodeField" ).focus();
         }
         if (this.domain.isCreatingNewSpecificInstruction && this.vari[0].PLEASE_ENTER_A_VALID_ROUTE_CODE_ROUTING_NUMBER_COMBINATION_BEFORE_CONTINUING == this.warningMessage) {
-            this.timeout(function () {
-                $("#specificInstructionRouteCodeTextField").focus();
-            }, 250);
+            $("#specificInstructionRouteCodeTextField").focus();
         }
     }
 
@@ -1291,28 +1390,28 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
         let findFormParams = {
             "appliesTo": "OPERATION"
         };
-        openDataSegmentFindForm(this, true, findFormParams, this.timeout, true, true);
+        this.dataSegmentFindFormComponent.showFindForm(findFormParams, false, true, true, false);
     }
 
     openAssetFamilyFindForm () {
-        angular.element( '#assetFamilyQuery' ).modal( 'show' );
-        openAssetFamilyFindForm(this);
+        //marker
+        this.assetFamilyFindFormComponent.showFindForm();
     }
 
     assetFamilyFindFormGridClickOK(selectedRows) {
-        angular.element( '#assetFamilyQuery' ).modal( 'hide' );
+       // angular.element( '#assetFamilyQuery' ).modal( 'hide' );
         if (selectedRows && selectedRows.length > 0) {
             this.updateAssetValueInGrid(selectedRows[0].toolFamily);
         }
     }
 
     openAssetNumberFindForm() {
-        angular.element( '#assetNumberQuery' ).modal( 'show' );
-        openAssetNumberFindForm(this);
+        //angular.element( '#assetNumberQuery' ).modal( 'show' );
+        this.assetNumberFindFormComponent.showFindForm();
     }
 
     assetNumberFindFormGridClickOK(rows) {
-        angular.element( '#assetNumberQuery' ).modal( 'hide' );
+        //angular.element( '#assetNumberQuery' ).modal( 'hide' );
         if (rows && rows.length > 0) {
             this.updateAssetValueInGrid(rows[0].toolNum);
         }
@@ -1332,17 +1431,17 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
     }
 
     assetPromptClickOk() {
-        if (this.domain.recordAssetGroupsGridData.some(item => this.isNullOrEmpty(item.assetValue))) {
+        if (this.domain.recordAssetGroupsGridData.some(item => isNullOrEmpty(item.assetValue))) {
             this.messageDialogBoxService.show(this.getVariMessage("PLEASE_ADD_MISSING_ASSET_INFO"), this.enums.MESSAGE_DIALOG_BOX.OK);
             return;
         }
-        angular.element('#assetTypeDataSegmentModal').modal('hide');
-        let newElementToAdd = angular.copy(this.assetSegmentRecordToAdd);
+        hideModal("#assetTypeDataSegmentModal");
+       
+        let newElementToAdd = lodash.cloneDeep(this.assetSegmentRecordToAdd);
         newElementToAdd.attributes = JSON.stringify(this.segmentRecord);
         this.prepareElementToDisplay(newElementToAdd);
-        this.timeout(()=> {
-            this.createHtml(newElementToAdd);
-        }, 100);
+        this.createHtml(newElementToAdd);
+       
     }
 
     setAssetRecordTypeElementLabel(elementToView) {
@@ -1385,14 +1484,14 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
         }
         let self = this;
         this.setFocusAtCursorPosition();
-        let newElementToAdd = angular.copy( row[0] );
+        let newElementToAdd = lodash.cloneDeep( row[0] );
         if (newElementToAdd.elementType === 'recordAsset') {
             this.processRecordAssetGroupInfo(newElementToAdd);
             if (this.segmentRecord != "undefined") {
-                let showAssetTypeDataSegmentModal = this.domain.recordAssetGroupsGridData.some(item => this.isNullOrEmpty(item.assetValue));
+                let showAssetTypeDataSegmentModal = this.domain.recordAssetGroupsGridData.some(item => isNullOrEmpty(item.assetValue));
                 if (showAssetTypeDataSegmentModal) {
                     this.setAssetSegmentPromptInputLabel();
-                    angular.element('#assetTypeDataSegmentModal').modal('show');
+                    showModal("#assetTypeDataSegmentModal");
                     return;
                 }
             }
@@ -1416,13 +1515,8 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
         elementToView.embeddedHtml = true;
         elementToView.updateElement = true;
         elementToView.isReadOnly = true;
-        elementToView.isViewOnlyUser = this.screenIsViewOnly;
-        elementToView.isRequiredCheckboxDisabled = this.screenIsViewOnly;
-        // if (elementToView.elementType === 'timeControlled') {
-        //     elementToView.width = "col-xs-12 col-sm-8 col-md-8"; //default is 'col-xs-12 col-sm-6 col-md-4'
-        // } else if (elementToView.elementType === 'timeLapseEvent') {
-        //     elementToView.width = "col-xs-12 col-sm-12 col-md-12";
-        // }
+        elementToView.isViewOnlyUser = this.domain.screenIsViewOnly;
+        elementToView.isRequiredCheckboxDisabled = this.domain.screenIsViewOnly;
         //Convert String to JSON object
         if (elementToView.attributes && elementToView.elementType !== 'timeLapseEvent') {
             let lData = JSON.parse(elementToView.attributes);
@@ -1460,8 +1554,8 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
                     allowAdd = false;
                 } else {
                     let htmlElem = document.getElementById(elementToView.id);
-                    htmlElem = angular.element(htmlElem);
-                    htmlElem.remove();
+                    // htmlElem = angular.element(htmlElem);
+                     htmlElem?.remove();
                 }
             }
         }
@@ -1476,67 +1570,65 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
                 this.customDataCaptureView.push(elementToView);
             }
             let htmlCode = '&nbsp<br><span id="' + elementToView.id + '" class="customElement" contenteditable="false" ng-model="input"></span><br>&nbsp';
-            $('#summernote').summernote('pasteHTML', htmlCode);
-            this.timeout(() => {
-                let html = angular.element(`<span style="padding-top:12px"><span ng-repeat="element in vm.customDataCaptureView | filter:{elementId:${elementToView.elementId}}"><span class="row"><span class="col-md-1"></span><span class="col-md-2"><span class="form-control-feedback glyphicon glyphicon-remove pull-left" ng-hide="vm.screenIsViewOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" ng-click="vm.deleteElement(element)"></span></span><span class="col-md-9"></span></span><span class ="row"><span class="col-md-12"><tipqaui element="element" lang="vm.vari[0]"></tipqaui>${this.extraElementArguments()}</span></span></span></span><br>`);
-                if (elementToView.elementType === 'recordAsset' && isNaN(elementToView.id)) {
-                    html = angular.element(`<span style="padding-top:12px"><span ng-repeat="element in vm.customDataCaptureView | filter:{id:'${elementToView.id}'}:true"><span class="row"><span class="col-md-1"></span><span class="col-md-2"><span class="form-control-feedback glyphicon glyphicon-remove pull-left" ng-hide="vm.screenIsViewOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" ng-click="vm.deleteElement(element)"></span></span><span class="col-md-9"></span></span><span class ="row"><span class="col-md-12"><tipqaui element="element" lang="vm.vari[0]"></tipqaui>${this.extraElementArguments()}</span></span></span></span><br>`);
-                }
-                let element = document.getElementById(elementToView.id);
-                element = angular.element(element);
-                element.append(html);
-                html = self.$compile(html)(self.$scope);
-                self.$scope.$digest();
-            }, 500);
+            // $('#summernote').summernote('pasteHTML', htmlCode);
+            // this.timeout(() => {
+            //     let html = angular.element(`<span style="padding-top:12px"><span ng-repeat="element in vm.customDataCaptureView | filter:{elementId:${elementToView.elementId}}"><span class="row"><span class="col-md-1"></span><span class="col-md-2"><span class="form-control-feedback glyphicon glyphicon-remove pull-left" ng-hide="vm.screenIsViewOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" ng-click="vm.deleteElement(element)"></span></span><span class="col-md-9"></span></span><span class ="row"><span class="col-md-12"><tipqaui element="element" lang="vm.vari[0]"></tipqaui>${this.extraElementArguments()}</span></span></span></span><br>`);
+            //     if (elementToView.elementType === 'recordAsset' && isNaN(elementToView.id)) {
+            //         html = angular.element(`<span style="padding-top:12px"><span ng-repeat="element in vm.customDataCaptureView | filter:{id:'${elementToView.id}'}:true"><span class="row"><span class="col-md-1"></span><span class="col-md-2"><span class="form-control-feedback glyphicon glyphicon-remove pull-left" ng-hide="vm.screenIsViewOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" ng-click="vm.deleteElement(element)"></span></span><span class="col-md-9"></span></span><span class ="row"><span class="col-md-12"><tipqaui element="element" lang="vm.vari[0]"></tipqaui>${this.extraElementArguments()}</span></span></span></span><br>`);
+            //     }
+            //     let element = document.getElementById(elementToView.id);
+            //     element = angular.element(element);
+            //     element.append(html);
+            //     html = self.$compile(html)(self.$scope);
+            //     self.$scope.$digest();
+            // }, 500);
         } else {
             this.warningMessage = this.vari[0].DUPLICATE_CUSTOM_ELEMENT_ADDED;
-            angular.element( '#specificInstructionDetailsWarningModal' ).modal( 'show' );
+            showModal("#specificInstructionDetailsWarningModal");
         }
     }
 
     extraElementArguments() {
         let string = `
-        <div id="cdc-{{element.id}}" class="equal-margin" ng-if="element.elementType == 'customDataCalculation' && element.updateElement">
-            <div class="scheduler-border"  ng-show="true">
-                <div class="row margin-btn-rows" ng-show="true">
+        <div id="cdc-{{element.id}}" class="equal-margin" *ngIf="element.elementType == 'customDataCalculation' && element.updateElement">
+            <div class="scheduler-border"  [hidden]="false">
+                <div class="row margin-btn-rows" [hidden]="false">
                     <div class = "col-md-6">
-                        <label > {{vm.vari[0].CUSTOM_DATA_CALCULATION}} </label>
+                        <label > {{vari[0].CUSTOM_DATA_CALCULATION}} </label>
                     </div>
                     <div class = "col-md-3">
-                        <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-model="element.isRequired" />
-		                <label>{{vm.vari[0].REQUIRED}}</label>
+                        <input type="checkbox" [disabled]="screenIsViewOnly" [(ngModel)]="element.isRequired" />
+		                <label>{{vari[0].REQUIRED}}</label>
                     </div>
                     <div class='col-xs-12' >
-                        <tipgrid
-                            gridcontainer="vm.customDataCalcGridContainer"
-                            gridconfig="vm.customDataCalcGridConfig"
-                            results="vm.customDataCalcGridData[element.elementId]"
-                            lang= "vm.vari[0]"
-                            pagescope= "vm">
-                        </tipgrid>
+                        <tip-grid-angular #customDataCalcGridComponent
+                            [gridContainer]="customDataCalcGridContainer"
+                            [gridconfig]="customDataCalcGridConfig"
+                            [stateGenericName]="customDataCalcGridGenericName"
+                            [results]="vm.customDataCalcGridData[element.elementId]"
+                            [lang]= "vari[0]"
+                            >
+                        </tip-grid-angular>
                     </div>
                 </div>
             </div>
         </div>
-        <div id="tle-{{element.id}}" class="equal-margin" ng-if="element.elementType == 'timeLapseEvent' && element.updateElement">
-            <div class="scheduler-border"  ng-show="true">
-                <div class="row margin-btn-rows" ng-show="true">
+        <div id="tle-{{element.id}}" class="equal-margin" *ngIf="element.elementType == 'timeLapseEvent' && element.updateElement">
+            <div class="scheduler-border"  [hidden]="false">
+                <div class="row margin-btn-rows" [hidden]="false">
                     <div class='col-xs-6 text-left'>
-                        <div class="col-sm-4 col-xs-4"><label style="font-size: large;">{{vm.vari[0].TIME_LAPSE_EVENT}}</label></div>
-                        <div class="col-sm-8 col-xs-8"><input type="text" class="form-control" ng-model="element.label" readonly/></div>
+                        <div class="col-sm-4 col-xs-4"><label style="font-size: large;">{{vari[0].TIME_LAPSE_EVENT}}</label></div>
+                        <div class="col-sm-8 col-xs-8"><input type="text" class="form-control" [(ngModel)]="element.label" readonly/></div>
                     </div>
                     <div class='col-xs-12 margin-btn-rows'>
-                        <tipgrid
-                            gridcontainer= "element.timeLapseEventListGridConainer" 
-                            gridconfig= "element.timeLapseEventListGridConfig" 
-                            results= "element.attributes" 
-                            gridcanedit= "true"
-                            stategenericname= "element.timeLapseEventListGenericName"
-                            lang= "vm.vari[0]"
-                            savestate= "vm.saveGridConfigOkClick"
-                            deletestate= "vm.onGridConfigDeleteClick"
-                            pagescope= "vm">
-                        </tipgrid>
+                        <tip-grid-angular #timeLapseEventListGridComponent
+                            [gridContainer]= "element.timeLapseEventListGridConainer" 
+                            [gridConfig]= "element.timeLapseEventListGridConfig" 
+                            [results]= "element.attributes" 
+                            [stateGenericName]= "element.timeLapseEventListGenericName"
+                            [lang]= "vari[0]"
+                            >
+                        </tip-grid-angular>
                     </div>
                 </div>
             </div>
@@ -1560,17 +1652,15 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
             }
         ];
         this.customDataCalcGridData = {};
-        this.customDataCalcGridContainer = "opCodeCustomDataCalcGridContainer";
         this.customDataCalcGridConfig = this.getCustomDataCalcGridConfig(this);
     }
 
     getCustomDataCalcGridConfig(self) {
-        let gridConfig = new GridController().getGridDefaultConfig();
+        let gridConfig = GridComponent.getGridDefaultConfig(this.customDataCalcGridContainer);
         gridConfig.columns = this.getCustomDataCalcGridColumns(this.vari ? this.vari[0] : {});
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig['bindingOptions'] = {
-            "dataSource":            'vm.results',
             'editing.allowUpdating': 'false'
         };
 
@@ -1601,7 +1691,7 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
 
         gridConfig['onEditorPreparing'] = (e) => {
             if (e.row && e.row.data) {
-                e.component.selectRowsByIndexes([ e.row.dataIndex ]);
+                e.component.selectRowsByIndexes([ e.row.rowIndex ]);
                 if (e.row.data.finalChekbox == "F") {
                     if (e.dataField == "retrievalMethod") {
                         e.editorOptions.readOnly = false;
@@ -1635,11 +1725,9 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
 
         };
 
-        gridConfig.stateStoring = initGridStateStoring(self, self.gridListContainer, self.gridListGenericName);
-        gridConfig.onToolbarPreparing = (e) => {
-            getToolBarConfig(e, self, self.gridListContainer, self.gridListGenericName, self.gridConfigList, self.vari[0]);
-        };
-
+        gridConfig.stateStoring = this.opCodeCustomDataCalcGridHelper.initGridStateStoring();
+        gridConfig.toolbar = this.opCodeCustomDataCalcGridHelper.getToolBarConfig(gridConfig.columns);
+        
         return gridConfig;
     }
 
@@ -1648,7 +1736,7 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
 
         for ( var i = 0;i < this.customDataCaptureView.length;i++ ) {
             if (this.customDataCaptureView[i].guiElementsPk === timeLapseDataSegmentPK) {
-                this.customDataCaptureView[i].attributes = angular.copy(originalTimeLapseDataSegment.attributes);
+                this.customDataCaptureView[i].attributes = lodash.cloneDeep(originalTimeLapseDataSegment.attributes);
                 this.customDataCaptureView[i].isDataModified = false;
             }
         }
@@ -1665,20 +1753,20 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
         this.isDataModified = isModified || this.isDataModified;
     }
 
-    getCustomDataCalcGridColumns(lang) {
-        let columns = [
+    getCustomDataCalcGridColumns(lang : Map<string, string>) {
+        let columns: Array<TipGridColumn>  = [
             {
                 "alignment":    'center',
                 "dataField":    'identifier',
                 "cssClass":     'readonly',
                 "allowEditing": false,
-                "caption":      lang.IDENTIFIER
+                "caption":      lang["IDENTIFIER"]
             },
             {
                 "alignment":    'center',
                 "dataField":    'displayOrder',
                 "allowEditing": true,
-                "caption":      lang.DISPLAY_ORDER
+                "caption":      lang["DISPLAY_ORDER"]
             },
             {
                 "alignment":          'center',
@@ -1686,7 +1774,7 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
                 "dataType":           "boolean",
                 "cssClass":           'readonly',
                 "allowEditing":       false,
-                "caption":            lang.FINAL,
+                "caption":            lang["FINAL"],
                 "calculateCellValue": function (data) {
                     let cellvalue = data.finalChekbox == 'T' ? true : false;
                     return cellvalue;
@@ -1699,12 +1787,12 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
             {
                 "alignment": 'center',
                 "dataField": 'valueDesc',
-                "caption":   lang.VALUE_DESCRIPTION
+                "caption":   lang["VALUE_DESCRIPTION"]
             },
             {
                 "alignment": 'center',
                 "dataField": "retrievalMethod",
-                "caption":   lang.RETRIEVAL_METHOD,
+                "caption":   lang["RETRIEVAL_METHOD"],
                 "lookup":    {
                     "dataSource":  this.retrievalMethods,
                     "valueExpr":   "method",
@@ -1714,42 +1802,41 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
             {
                 "alignment": 'center',
                 "dataField": 'deviceId',
-                "caption":   lang.DEVICE_ID
+                "caption":   lang["DEVICE_ID"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'toleranceMin',
-                "caption":   lang.TOLERANCE_MIN
+                "caption":   lang["TOLERANCE_MIN"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'toleranceMax',
-                "caption":   lang.TOLERANCE_MAX
+                "caption":   lang["TOLERANCE_MAX"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'formula',
-                "caption":   lang.FORMULA,
+                "caption":   lang["FORMULA"],
                 "minWidth":  300
             }
         ];
         return columns;
     }
-
+    //marker
     getDataSegments(gUiElementsPkList) {
         if (gUiElementsPkList && gUiElementsPkList.length > 0) {
             let params = {
                 "businessUnit":        this.userData.businessUnit,
                 "customElementPkList": gUiElementsPkList
             };
-
-            return this.dataService.getCustomElementsByPkList(params).then(data =>{
-                let dataSegmentListGridData = [];
-                if (data.data.message) {
-                    this.warningMessage = data.data.message;
-                    angular.element('#specificInstructionDetailsWarningModal').modal('show');
+            return firstValueFrom(this.angularDataService.getCustomElementsByPkList(params).pipe(map(response => response.body ))).then(data =>{
+                let dataSegmentListGridData: any[] = [];
+                if (data.message) {
+                    this.warningMessage = data.message;
+                    showModal("#specificInstructionDetailsWarningModal");
                 } else {
-                    dataSegmentListGridData = data.data.elements;
+                    dataSegmentListGridData = data.elements;
                 }
                 return dataSegmentListGridData;
             });
@@ -1759,7 +1846,7 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
     }
 
     getOperationCodes() {
-        let params = {
+        let params:any = {
             "businessUnit":  this.userData.businessUnit,
             "operationCode": this.specificInstructionRecord.operationCode
         };
@@ -1770,21 +1857,21 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
             params.planNumber = this.mdManufacturingPlanDomain.currentSelectedRecord.planNumber;
             params.planRevision = this.mdManufacturingPlanDomain.currentSelectedRecord.planRevision;
         }
-
-        return this.dataService.getSpecInstOperationInfo(params).then(data => {
+        //marker
+        return firstValueFrom(this.angularDataService.getSpecInstOperationInfo(params).pipe(map(response => response.body ))).then(data => {
             $log.info('routingList: ', data);
-            let temp = [];
-            if (data.data.message) {
-                this.warningMessage = this.getVariMessage(data.data.message);
-                angular.element('#specificInstructionDetailsWarningModal').modal('show');
+            let temp:any[] = [];
+            if (data.message) {
+                this.warningMessage = this.getVariMessage(data.message);
+                showModal("#specificInstructionDetailsWarningModal");
             } else {
-                temp = data.data.routingOpList.map(item => {
+                temp = data.routingOpList.map(item => {
                     item.operationCodeCollectionPk = item.goperationPk;
                     delete item.goperationPk;
                     return item;
                 });
-                if (data.data.specInstOperation) {
-                    this.currentInstOperation = data.data.specInstOperation;
+                if (data.specInstOperation) {
+                    this.currentInstOperation = data.specInstOperation;
                 } else {
                     this.currentInstOperation = null;
                 }
@@ -1793,9 +1880,9 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
         });
     }
 
-    prepareTimeLapseEvent (timeLapseEvent, isNew, index) {
+    prepareTimeLapseEvent (timeLapseEvent, isNew, index?) {
         timeLapseEvent.attributes = JSON.parse(timeLapseEvent.attributes);
-        let dataSegments = [];
+        let dataSegments:any[] = [];
         this.timeLapseEventListData = [];
         this.operationCodes = [];
 
@@ -1810,7 +1897,7 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
                 let element = timeLapseEvent.attributes[i];
                 let segment = data.find(x => x.guiElementsPk === element.elementsPk);
                 if ( segment ) {
-                    segment = angular.copy(segment);
+                    segment = lodash.cloneDeep(segment);
                     if ( element.warnMinutes )
                         segment.warnMinutes = element.warnMinutes;
                     if ( element.warnPriorToFailure )
@@ -1866,7 +1953,7 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
                             data.sort((a, b) => a.operationTimeLapseDataPk > b.operationTimeLapseDataPk ? -1 : 1);
 
                             for (let i = 0; i < attributes.length; i++) {
-                                let segment = data.find(x => x.dataSegmentPk === attributes[i].guiElementsPk && (this.isNullOrEmpty(x.modulePk) || x.modulePk == this.specificInstructionRecord.snSpecInstructionsPk));
+                                let segment = data.find(x => x.dataSegmentPk === attributes[i].guiElementsPk && (isNullOrEmpty(x.modulePk) || x.modulePk == this.specificInstructionRecord.snSpecInstructionsPk));
                                 if (segment) {
                                     attributes[i].stepOrder = segment.stepOrder;
                                     attributes[i].subStepOrder = segment.subStepOrder;
@@ -1891,9 +1978,9 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
             }
         });
     }
-
+    //marker
     getOperationTimeLapseData(gOperationPk, gUiElementPk, specInstPk) {
-        let params = {
+        let params:any = {
             "gOperationPk": gOperationPk,
             "gUiElementPk": gUiElementPk,
             "modulePk":     specInstPk,
@@ -1906,27 +1993,27 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
             params.planNumber = this.mdManufacturingPlanDomain.currentSelectedRecord.planNumber;
             params.planRevision = this.mdManufacturingPlanDomain.currentSelectedRecord.planRevision;
         }
-
-        return this.dataService.getOperationTimeLapseData(params).then(data => {
-            if (data.data.message) {
-                this.warningMessage = this.getVariMessage(data.data.message);
-                angular.element('#generalRoutingOpWarningModal').modal('show');
+        //marker
+        return firstValueFrom(this.angularDataService.getOperationTimeLapseData(params).pipe(map(response => response.body ))).then(data => {
+            if (data.message) {
+                this.warningMessage = this.getVariMessage(data.message);
+                showModal("#generalRoutingOpWarningModal");
             } else {
-                return data.data.timeLapseEventData;
+                return data.timeLapseEventData;
             }
         });
     }
 
     prepareTimeLapseGridConfig(timeLapseEvent) {
-        this.originalTimeLapseEvents.push( angular.copy(timeLapseEvent) );
-        timeLapseEvent.timeLapseEventListGridConainer = this.enums.TIME_LAPSE_EVENT_LIST_GRID_CONTAINER;
-        timeLapseEvent.timeLapseEventListGenericName = this.enums.TIME_LAPSE_EVENT_LIST_GENERIC_NAME;
+        this.originalTimeLapseEvents.push( lodash.cloneDeep(timeLapseEvent) );
+        timeLapseEvent.timeLapseEventListGridConainer = GRID_CONTAINERS_GENERIC_NAMES.TIME_LAPSE_EVENT_LIST_GRID_CONTAINER;
+        timeLapseEvent.timeLapseEventListGenericName = GRID_CONTAINERS_GENERIC_NAMES.TIME_LAPSE_EVENT_LIST_GENERIC_NAME;
         timeLapseEvent.timeLapseEventListGridConfig = this.getTimeLapseEventListGridConfig(timeLapseEvent);
     }
 
     getTimeLapseEventListGridConfig(selectedRow) {
-        let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
-        gridConfig['columns'] = this.specificInstructionDetailsService.getTimeLapseEventListColumns(this.vari[0], this.screenIsViewOnly);
+        let gridConfig = GridComponent.getGridDefaultConfig(selectedRow.timeLapseEventListGridConainer);   //Load default config from Grid Component
+        gridConfig['columns'] = this.specificInstructionDetailsService.getTimeLapseEventListColumns(this.vari[0], this.domain.screenIsViewOnly);
         gridConfig['filterRow'] = {
             "visible": false
         };
@@ -1935,7 +2022,6 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
         };
         gridConfig.editing = {
             "mode":          'cell',
-            'allowUpdating': '!vm.screenIsViewOnly',
         };
         gridConfig.sorting = {
             "mode": "none"
@@ -1993,33 +2079,17 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
                             }
                         });
                         valueChangedSuper(args);
-                        $('#summernote').summernote('insertText', '');
+                      //  $('#summernote').summernote('insertText', '');
                     };
                 }
             }
-            // if (e.parentType === "dataRow" && (e.dataField === "subStepOrder" || e.dataField === "stepOrder")) {
-            //     if (e.row.data.elementType == 'timeLapseEvent') {
-            //         if (e.dataField === "subStepOrder") {
-            //             e.editorOptions.onValueChanged = (args) => {
-            //                 e.row.data.subStepOrder = args.value;
-            //                 $('summernote').summernote('insertText', 'aaa');
-            //             };
-            //         }
-            //         if (e.dataField === "stepOrder") {
-            //             e.editorOptions.onValueChanged = (args) => {
-            //                 e.row.data.stepOrder = args.value;
-            //                 $('summernote').summernote('insertText', 'aaa');
-            //             };
-            //         }
-            //     }
-            // }
         };
 
         gridConfig.onCellPrepared = (e) => {
             if (e.row && e.column.dataField == 'label' && e.data.elementType == 'timeLapseEvent') {
-                e.cellElement.addClass('readonly');
+                e.cellElement.classList.add('readonly');
                 let fieldHtml = "<div>" + (e.displayValue || "") + "</div>";
-                e.cellElement.html(fieldHtml);
+                e.cellElement.innerHTML = fieldHtml;
             }
         };
 
@@ -2033,62 +2103,70 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
         return gridConfig;
     }
 
-    cleanup ( eventType, event ) {
-        $log.info( "cleanup eventType =" + eventType );
-        var doLogout = true;
-        switch ( eventType ) {
+    cleanup(eventType, transitionInfo?) {
+        $log.info("cleanup eventType =" + eventType);
+        switch (eventType) {
             case "stateChange":
-                super.cleanup();
-                $log.info( "goingtostate=", super.getGoingToState() );
-                if (this.checkGoingToStateToSaveModifiedData() && (this.domain.isDataModified || this.domain.isCreatingNewSpecificInstruction)) {
-                    event.preventDefault();
+                super.cleanup()
+                $log.info("goingtostate=", transitionInfo.goingToState);
+                if (this.specificInstructionComponent.checkGoingToStateToSaveModifiedData(transitionInfo) && (this.domain.isDataModified || this.domain.isCreatingNewSpecificInstruction)) {
                     this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
-                    angular.element( '#specificInstructionDetailsWarningModal' ).modal( 'show' );
+                    showModal('#specificInstructionDetailsWarningModal');
                 }
-                doLogout = false;
-
-                break;
-            case "tip:download":
-                doLogout = false;
                 break;
             case "unloadHandler":
-                super.cleanup("unloadHandler");
-                break;
             case "tip:logout":
-                $log.info( "unloadHandler" );
-                doLogout = false;
+                super.cleanup(eventType);
                 break;
         }
-        return doLogout;
+        return true;
     }
 
-    getRecordAssetGroupsGridColumns(lang) {
-        let columns = [
+    getRecordAssetGroupsGridColumns(lang : Map<string, string>) {
+        let columns: Array<TipGridColumn>  =  [
             {
                 "alignment":    'center',
                 "dataField":    'groupName',
                 "allowEditing": false,
-                "caption":      lang.GROUP_NAME
+                "caption":      lang["GROUP_NAME"]
             },
             {
                 "alignment":    'center',
                 "dataField":    'groupNo',
                 "allowEditing": false,
-                "caption":      lang.GROUP
+                "caption":      lang["GROUP"]
             },
             {
 
                 "alignment":    'center',
                 "dataField":    'assetValue',
-                "allowEditing": !this.screenIsViewOnly,
-                "caption":      lang.ASSET_NUMBER_TO_CAPTURE
+                "allowEditing": !this.domain.screenIsViewOnly,
+                "caption":      lang["ASSET_NUMBER_TO_CAPTURE"],
+                "cellTemplate": function(){
+                        if (!this.screenIsViewOnly) {
+                            if (this.segmentRecord && this.segmentRecord.assetInputType === 'assetNumber') {
+                                return 'assetNumberViewTemplate';
+                            } else if (this.segmentRecord && this.segmentRecord.assetInputType === 'assetFamily') {
+                                return 'assetFamilyViewTemplate';
+                            }
+                        }
+                    },
+                    "editCellTemplate": function() {
+                        if (!this.screenIsViewOnly) {
+                            if (this.segmentRecord && this.segmentRecord.assetInputType === 'assetNumber') {
+                              return 'assetNumberEditTemplate';    
+                            } else if (this.segmentRecord && this.segmentRecord.assetInputType === 'assetFamily') {
+                                return 'assetFamilyEditTemplate';
+                            }
+                        }
+                    },
             },
             {
                 "alignment":          'center',
                 "dataField":          'isRequired',
                 "dataType":           "boolean",
                 "allowEditing":       false,
-                "caption":            lang.REQUIRED,
+                "caption":            lang["REQUIRED"],
                 "calculateCellValue": function (data) {
                     let cellvalue = data.isRequired == 'T' ? true : false;
                     return cellvalue;
@@ -2101,17 +2179,17 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
         ];
         return columns;
     }
-
+    //latest marker
     getRecordAssetGroupsGridConfig(self) {
-        let gridConfig = new GridController().getGridDefaultConfig();
+        let gridConfig = GridComponent.getGridDefaultConfig(this.recordAssetGroupsGridContainer);
         gridConfig.columns = this.getRecordAssetGroupsGridColumns(this.vari[0]);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig['bindingOptions'] = {
-            "dataSource":            'vm.results',
-            'editing.allowUpdating': '!vm.screenIsViewOnly'
+            "dataSource":            'results',
+            'editing.allowUpdating': '!screenIsViewOnly'
         };
-        gridConfig['editing'] =  { "mode": 'cell' };
+        gridConfig['editing'] =  { "mode": 'cell',  };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             superOnContentReady(e);
@@ -2123,61 +2201,19 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
             if (refreshColumnOnly) {
                 return;
             }
-            $.each(columns, function (index, col) {
-                if (col.dataField === 'assetValue') {
-                    col.cellTemplate = (container, options) => {
-                        if (options.data.assetValue) {
-                            container.append(`${options.data.assetValue} `);
-                        } else {
-                            container.append(` `);
-                        }
-                        if (!self.screenIsViewOnly) {
-                            if (self.segmentRecord && self.segmentRecord.assetInputType === 'assetNumber') {
-                                container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openAssetNumberFindForm()"></i>`)(self.$scope));
-                            } else if (self.segmentRecord && self.segmentRecord.assetInputType === 'assetFamily') {
-                                container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openAssetFamilyFindForm()"></i>`)(self.$scope));
-                            }
-                        }
-                    };
-                    col.editCellTemplate = (cellElement, options) => {
-                        $('<div>')
-                            .appendTo(cellElement)
-                            .dxTextBox({
-                                "value":          options.data.assetValue,
-                                "onValueChanged": (e) => {
-                                    options.setValue(e.value ? e.value : '');
-                                }
-                            });
-                        if (!self.screenIsViewOnly) {
-                            if (self.segmentRecord && self.segmentRecord.assetInputType === 'assetNumber') {
-                                let template = "";
-                                template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
-                                style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openAssetNumberFindForm()">`;
-                                template += `</i>`;
-                                cellElement.append(self.$compile(template)(self.$scope));
-                            } else if (self.segmentRecord && self.segmentRecord.assetInputType === 'assetFamily') {
-                                let template = "";
-                                template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
-                                style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openAssetFamilyFindForm()">`;
-                                template += `</i>`;
-                                cellElement.append(self.$compile(template)(self.$scope));
-                            }
-                        }
-                    };
-                }
-            });
+            
         };
 
         gridConfig.onCellClick = (e) => {
             if (e.rowIndex != null) {
                 this.selectedRecordAssetRowIndex = e.rowIndex;
-                e.component.selectRowsByIndexes(e.rowIndex);
+                e.component.selectRowsByIndexes([e.rowIndex]);
             }
         };
 
         gridConfig.onRowClick = (e) => {
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter' && e.rowIndex != null) {
-                e.component.selectRowsByIndexes(e.rowIndex);
+                e.component.selectRowsByIndexes([e.rowIndex]);
             }
         };
 
@@ -2194,7 +2230,7 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
     }
 
     validateAssetValue(assetValue) {
-        let params = {
+        let params:any = {
             "businessUnit": this.userData.businessUnit,
             "elementType":  "recordAsset"
         };
@@ -2203,7 +2239,8 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
         } else if (this.segmentRecord.assetInputType === 'assetFamily') {
             params.assetFamily = assetValue;
         }
-        this.dataService.validateAssetNumberOrFamily(params).then(result => result.data).then(data => {
+        //marker
+        this.angularDataService.validateAssetNumberOrFamily(params).pipe(map(response => response.body )).subscribe(data => {
             if (data.message) {
                 this.warningMessage = this.getVariMessage(data.message);
                 this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -2220,10 +2257,10 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
     }
 
     prepareSubElementsForRecordAsset(elementToView) {
-        let subElements = [];
+        let subElements:any[] = [];
         if (this.domain.recordAssetGroupsGridData && this.domain.recordAssetGroupsGridData.length > 0) {
-            let groupNames = [];
-            let groupsToShow = [];
+            let groupNames:any[] = [];
+            let groupsToShow:any[] = [];
             this.domain.recordAssetGroupsGridData.forEach(record => {
                 if (!groupNames.includes(record.groupName)) {
                     groupNames.push(record.groupName);
@@ -2231,7 +2268,7 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
                 }
             });
             for (let i = 0; i < groupsToShow.length; i++) {
-                let elem = angular.copy(elementToView);
+                let elem = lodash.cloneDeep(elementToView);
                 elem.required = groupsToShow[i].isRequired == 'T';
                 elem.drawRedBorder = elem.required;
                 let label;
@@ -2245,7 +2282,7 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
                 subElements.push(elem);
             }
         } else if (this.segmentRecord.assetInputType == 'undefined') {
-            let elem = angular.copy(elementToView);
+            let elem = lodash.cloneDeep(elementToView);
             elem.required = this.segmentRecord.required == 'T';
             subElements.push(elem);
         }
@@ -2268,7 +2305,7 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
     }
 
     updateAssetValueInGrid(value) {
-        let datagrid = getGridInstance(this.recordAssetGroupsGridContainer);
+        let datagrid = this.recordAssetGroupsGridComponent.getGridInstance();
         let currentSelectedRecordInGrid = datagrid.getSelectedRowsData()[0];
         let actualIndex = this.domain.recordAssetGroupsGridData.findIndex(item => item.rowId == currentSelectedRecordInGrid.rowId);
         if (actualIndex != -1) {
@@ -2285,8 +2322,8 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
                     toBeDeletedElems.forEach(elem => {
                         this.customDataCaptureView.splice(this.customDataCaptureView.indexOf(elem), 1);
                         let htmlElem = document.getElementById(elem.id);
-                        htmlElem = angular.element(htmlElem);
-                        htmlElem.remove();
+                        // htmlElem = angular.element(htmlElem);
+                        // htmlElem.remove();
                     });
                     let tempTimeLapseEvents = this.originalTimeLapseEvents.filter(x => x.elementId === element.elementId);
                     tempTimeLapseEvents.forEach(tempTimeLapseEvent => {
@@ -2298,15 +2335,15 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
     }
 
     setFocusAtCursorPosition() {
-        $('#summernote').summernote('editor.saveRange');
-        $('#summernote').summernote('editor.restoreRange');
-        $('#summernote').summernote('editor.focus');
+        // $('#summernote').summernote('editor.saveRange');
+        // $('#summernote').summernote('editor.restoreRange');
+        // $('#summernote').summernote('editor.focus');
     }
 
     enableSummerNoteFullScreenButton() {
-        $('.btn-fullscreen').attr('disabled', false);
-        $('.btn-fullscreen').removeClass('disabled');
+        // $('.btn-fullscreen').attr('disabled', false);
+        // $('.btn-fullscreen').removeClass('disabled');
     }
 }
 
-export default SpecificInstructionDetailsController;
+

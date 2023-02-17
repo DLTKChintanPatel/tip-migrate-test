@@ -15,7 +15,7 @@ import capabilityCode from './capabilityCode/capabilityCode';
 import qualitativeIndicator from './qualitativeIndicator/qualitativeIndicator';
 import supplierType from './supplierType/supplierType';
 import surveyApproval from './surveyApproval/surveyApproval';
-import specificInstruction from './specificInstruction/specificInstruction';
+// import specificInstruction from './specificInstruction/specificInstruction';
 // import binLocation from './binLocation/binLocation';
 // import taskCode from './taskCode/taskCode';
 import processCode from './processCode/processCode';
@@ -56,7 +56,7 @@ let codemaintenance = angular.module('app.codemaintenance', [
     'ui.router',
     'ui.bootstrap',
     messageDialogBox.name,
-    specificInstruction.name,
+    //specificInstruction.name,
     // taskCode.name,
     //customerMaster.name,
     // processCode.name,
