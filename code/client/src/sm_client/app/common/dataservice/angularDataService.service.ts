@@ -2184,7 +2184,6 @@ import { RIFirstArticleRequestDTO } from './dto/rIFirstArticleRequestDTO.model';
 import { RiResultSaveRequestDTO } from './dto/riResultSaveRequestDTO.model';
 import { RiResultSaveResponseDTO } from './dto/riResultSaveResponseDTO.model';
 import { RIPurchaseDetailResponseDTO } from './dto/rIPurchaseDetailResponseDTO.model';
-import { SiCreateBeginRequestDTO } from './dto/siCreateBeginRequestDTO.model';
 import { SiCreateBeginResponseDTO } from './dto/siCreateBeginResponseDTO.model';
 import { RIListResponseDTO } from './dto/rIListResponseDTO.model';
 import { FmeTypeSaveOrUpdateResponseDTO } from './dto/fmeTypeSaveOrUpdateResponseDTO.model';
@@ -2213,6 +2212,38 @@ import {SaveItemMasterRequestDTO} from "./dto/saveItemMasterRequestDTO.model";
 import { CriteriaBaseRequestDTO } from './dto/criteriaBaseRequestDTO.model';
 import { RiCommonCritUsageListResponseDTO } from './dto/riCommonCritUsageListResponseDTO.model';
 import { SaveDeleteRiCommonCritRequestDTO } from './dto/saveDeleteRiCommonCritRequestDTO.model';
+import { SiCreateBeginRequestDTO } from './dto/siCreateBeginRequestDTO.model';
+import { PurchasingDetailListRequestDTO } from './dto/purchasingDetailListRequestDTO.model';
+import { PurchasingDetailListResponseDTO } from './dto/purchasingDetailListResponseDTO.model';
+import { PurchasingDetailClauseListRequestDTO } from './dto/purchasingDetailClauseListRequestDTO.model';
+import { PurchasingDetailMassUpdateResponseDTO } from './dto/purchasingDetailMassUpdateResponseDTO.model';
+import { PurchasingDetailMassUpdateRequestDTO } from './dto/purchasingDetailMassUpdateRequestDTO.model';
+import { GRouteCodeResponseDTO } from './dto/gRouteCodeResponseDTO.model';
+import { MenuItemAccessMapRequestDTO } from './dto/menuItemAccessMapRequestDTO.model';
+import { MenuItemAccessMapResponseDTO } from './dto/menuItemAccessMapResponseDTO.model'
+import { PartGroupUpdateRequestDTO } from './dto/partGroupUpdateRequestDTO.model';
+import { PartGroupUpdateResponseDTO } from './dto/partGroupUpdateResponseDTO.model';
+import { PurchasingDetailClauseListResponseDTO } from './dto/purchasingDetailClauseListResponseDTO.model';
+import { RskCaTypeRelListRequestDTO } from './dto/rskCaTypeRelListRequestDTO.model';
+import { RskCaTypeRelListResponseDTO } from './dto/rskCaTypeRelListResponseDTO.model';
+import { RskCaTypeRelSaveUpdateRequestDTO } from './dto/rskCaTypeRelSaveUpdateRequestDTO.model';
+import { RskCaTypeRelSaveUpdateResponseDTO } from './dto/rskCaTypeRelSaveUpdateResponseDTO.model';
+import { RskProcessReportTypeRelListRequestDTO } from './dto/rskProcessReportTypeRelListRequestDTO.model';
+import { RskProcessReportTypeRelListResponseDTO } from './dto/rskProcessReportTypeRelListResponseDTO.model';
+import { RskTypeApprGroupRelListResponseDTO } from './dto/rskTypeApprGroupRelListResponseDTO.model';
+import { RskTypeApprGroupRelUpdateSaveRequestDTO } from './dto/rskTypeApprGroupRelUpdateSaveRequestDTO.model';
+import { RskTypeApprGroupRelUpdateSaveResponseDTO } from './dto/rskTypeApprGroupRelUpdateSaveResponseDTO.model';
+import { RskTypeDeleteRequestDTO } from './dto/rskTypeDeleteRequestDTO.model';
+import { RskTypeHistListResponseDTO } from './dto/rskTypeHistListResponseDTO.model';
+import { RskTypePotAreaOfImpactResponseDTO } from './dto/rskTypePotAreaOfImpactResponseDTO.model';
+import { RskTypePotAreaOfImpactUpdateSaveRequestDTO } from './dto/rskTypePotAreaOfImpactUpdateSaveRequestDTO.model';
+import { RskTypePotAreaOfImpactUpdateSaveResponseDTO } from './dto/rskTypePotAreaOfImpactUpdateSaveResponseDTO.model';
+import { RskTypeRelProcessReportTypeDeleteRequestDTO } from './dto/rskTypeRelProcessReportTypeDeleteRequestDTO.model';
+import { RskTypeRelProcessReportTypeSaveUpdateRequestDTO } from './dto/rskTypeRelProcessReportTypeSaveUpdateRequestDTO.model';
+import { RskTypeRelProcessReportTypeSaveUpdateResponseDTO } from './dto/rskTypeRelProcessReportTypeSaveUpdateResponseDTO.model';
+import { RskTypeRequestDTO } from './dto/rskTypeRequestDTO.model';
+import { RskTypeSaveOrUpdateRequestDTO } from './dto/rskTypeSaveOrUpdateRequestDTO.model';
+import { RskTypeSaveOrUpdateResponseDTO } from './dto/rskTypeSaveOrUpdateResponseDTO.model';
 
 
 const HTTP = new WeakMap();
@@ -6776,6 +6807,7 @@ export class AngularDataService {
     deletePartGroupToCommonCriteria(params : PartGroupToCommonCriteriaRequestDTO) {
         return this.doPut<BaseDTO>('deletePartGroupToCommonCriteria', params);
     }
+    
     getSiPwAdmin(params: pwAdminRequestDTO) {
         return this.doPut<SiPwAdminResponseDTO>('si/pwAdmin', params);
     }
@@ -7847,6 +7879,7 @@ export class AngularDataService {
     getRiCriteriaUsageList(params: RiCriteriaUsageListRequestDTO) {
         return this.doPut<RiCriteriaUsageListResponseDTO>('ri/getRiSpecUsage', params);
     }
+
     saveOrUpdateCharManagement(params: CharManagementSaveRequestDTO) {
         return this.doPut<CharManagementSaveRequestDTO>("saveUpdateCharManagement", params);
     }
@@ -9454,9 +9487,11 @@ export class AngularDataService {
     queryRIList(params: QueryRequestDTO) {
         return this.doPut<RIListResponseDTO>("ri/queryRIList", params);
     }
+
     getIntervalControl(params: GetIntervalControlRequestDTO) {
         return this.doPut<GetIntervalControlResponseDTO>('itemMaster/getIntervalControl', params);
     }
+
 
     saveUpdateIntervalControl(params: SaveUpdateIntervalControlRequestDTO) {
         return this.doPut<GetIntervalControlResponseDTO>('itemMaster/saveUpdateIntervalControl', params);
@@ -9560,6 +9595,101 @@ export class AngularDataService {
 
     getgtMasterPreventiveMaintenance(params: GtPreventMaintenanceRequestDTO) {
         return this.doPut<GtPreventMaintenanceResponseListDTO>("gt/getGtPreventMaintenance", params);
+    }
+
+    getPurchasingDetailList(params: PurchasingDetailListRequestDTO) {
+        const userData = this.getUser().getUserData();
+        let internalUser = (userData.restrictSupplier == null ? true : false);
+        params.internalUser = internalUser;
+        return this.doPut<PurchasingDetailListResponseDTO[]>('SupplierManagement/getPurchasingDetailList', params);
+    }
+
+    getPurchasingDetail(params: PurchasingDetailRequestDTO) {
+        return this.doPut<PurchasingDetailResponseDTO>('SupplierManagement/getPurchasingDetail', params);
+    }
+
+    processMassUpdate(params: PurchasingDetailMassUpdateRequestDTO) {
+        return this.doPut<PurchasingDetailMassUpdateResponseDTO>('SupplierManagement/purchasingDetailMassUpdate', params);
+    }
+
+    getRouteCodeList(params: BaseRequestDTO) {
+        return this.doPut<GRouteCodeResponseDTO[]>('SupplierManagement/getRouteCodeList', params);
+    }
+
+    getMenuItemAccessMap(params: MenuItemAccessMapRequestDTO) {
+        return this.doPut<MenuItemAccessMapResponseDTO>('getMenuItemAccessMap', params);
+    } 
+
+    saveUpdatePartGroup(params: PartGroupUpdateRequestDTO) {
+        return this.doPut<PartGroupUpdateResponseDTO>('cm/updateSavePartGroup', params);
+    }
+
+    getPurchasingDetailClauseList(params: PurchasingDetailClauseListRequestDTO) {
+        return this.doPut<PurchasingDetailClauseListResponseDTO[]>('SupplierManagement/getPurchasingDetailClauseCodeList', params);
+    }
+
+    getRskTypeCurrentList(params: RskTypeRequestDTO) {
+        return this.doPut<RskTypeResponseDTO>('rsk/getRskTypeList', params);
+    }
+
+    getRskTypeHistList(params: RskTypeRequestDTO) {
+        return this.doPut<RskTypeHistListResponseDTO>('rsk/getRskTypeHistList', params);
+    }
+
+    saveOrUpdateRskType(params: RskTypeSaveOrUpdateRequestDTO) {
+        return this.doPut<RskTypeSaveOrUpdateResponseDTO>('rsk/saveOrUpdateRskType', params);
+    }
+
+    deleteRskType(params: RskTypeDeleteRequestDTO) {
+        return this.doPut<BaseDTO>('rsk/deleteRskType', params);
+    }
+
+    getRskTypeApprGroupRelList(params: RskTypeRequestDTO) {
+        return this.doPut<RskTypeApprGroupRelListResponseDTO>('rsk/getRskTypeApprGroupRelList', params);
+    }
+
+    updateSaveRskApprGroupRelRecord(params: RskTypeApprGroupRelUpdateSaveRequestDTO) {
+        return this.doPut<RskTypeApprGroupRelUpdateSaveResponseDTO>('rsk/updateSaveRskApprGroupRelRecord', params);
+    }
+
+    deleteRskTypeApprGroupRelRecord(params: RskTypeApprGroupRelUpdateSaveRequestDTO) {
+        return this.doPut<BaseDTO>('rsk/deleteRskTypeApprGroupRelRecord', params);
+    }
+
+    getRskTypeCaTypeRelList(params: RskCaTypeRelListRequestDTO) {
+        return this.doPut<RskCaTypeRelListResponseDTO>('rsk/getRskTypeCaTypeRelList', params);
+    }
+
+    updateSaveRskTypeRelCaTypeRecord(params: RskCaTypeRelSaveUpdateRequestDTO) {
+        return this.doPut<RskCaTypeRelSaveUpdateResponseDTO>('rsk/updateSaveRskTypeRelCaTypeRecord', params);
+    }
+
+    deleteRskTypeCaTypeRelRecord(params: RskCaTypeRelSaveUpdateRequestDTO) {
+        return this.doPut<BaseDTO>('rsk/deleteRskTypeCaTypeRelRecord', params);
+    }
+
+    getRskTypePotentialAreasOfImpactList(params: RskTypeRequestDTO) {
+        return this.doPut<RskTypePotAreaOfImpactResponseDTO>('rsk/getRskTypePotAreaOfImpactList', params);
+    }
+
+    updateSaveRskTypePotAreaOfImpactRecord(params: RskTypePotAreaOfImpactUpdateSaveRequestDTO) {
+        return this.doPut<RskTypePotAreaOfImpactUpdateSaveResponseDTO>('rsk/updateSaveRskTypePotAreaOfImpactRecord', params);
+    }
+
+    deleteRskTypePotAreaOfImpactRecord(params: RskTypePotAreaOfImpactUpdateSaveRequestDTO) {
+        return this.doPut<BaseDTO>('rsk/deleteRskTypePotAreaOfImpactRecord', params);
+    }
+
+    getRskTypeRelProcessReportList(params: RskProcessReportTypeRelListRequestDTO) {
+        return this.doPut<RskProcessReportTypeRelListResponseDTO>('rsk/getRskTypeRelProcessReportList', params);
+    }
+
+    updateSaveRskTypeRelProcessReportRecord(params: RskTypeRelProcessReportTypeSaveUpdateRequestDTO) {
+        return this.doPut<RskTypeRelProcessReportTypeSaveUpdateResponseDTO>('rsk/updateSaveRskTypeRelProcessReportRecord', params);
+    }
+
+    deleteRskTypeRelProcessReportType(params: RskTypeRelProcessReportTypeDeleteRequestDTO) {
+        return this.doPut<BaseDTO>('rsk/deleteRskTypeRelProcessReportType', params);
     }
 }
 
