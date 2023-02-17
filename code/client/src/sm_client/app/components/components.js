@@ -1,4 +1,4 @@
-// LINT_TAG E1DE8994BD6687E947BBB5F1D48B83E30D7E976031EF5A3FA231EC7981A681D7
+// LINT_TAG 4AC515F00B20F471F4ACD2B23575ECD709094F314FC48988F0D79352C53384C8
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
 
@@ -28,7 +28,7 @@ import './codeMaintenance/codeMaintenance';
 //import './codeMaintenance/operationCodeOld/operationCode';
 import './codeMaintenance/specificInstruction/specificInstruction';
 // import './codeMaintenance/ipCommonCriteria1/ipCommonCriteria';
-import './codeMaintenance/itemMaster/itemMaster';
+//import './codeMaintenance/itemMaster/itemMaster';
 import './auditAdministration/auditAdministration';
 // import './correctiveAction/correctiveAction';
 import './sourceInspection/sourceInspection';
@@ -60,7 +60,7 @@ import './receivingInspection/riReports/riWarning/riWarning.state';
 // import './auditAdministration/auditTypeToCommonCrit/amAuditTypeToCommonRelation';
 import './auditAdministration/commodityToCommonCrit/amCommodityToCommonRelation';
 import './riAdministration/riFai/riFai.js';
-import './riAdministration/riCommonCriteria/riCommonCriteria';
+// import './riAdministration/riCommonCriteria/riCommonCriteria';
 
 import './riMaintenance/riMaintenance';
 // import './codeMaintenance/approvalGroup1/approvalGroup';
@@ -110,7 +110,7 @@ import './codeMaintenance/gtMaster/gtMaster';
 //import './codeMaintenance/assetRepair/assetRepair';
 import './codeMaintenance/gtTransaction/gtTransaction';
 import './codeMaintenance/gtInTransaction/gtInTransaction';
-import checkInTransaction from './gageAndTool/process/transactions/checkInTransaction/checkInTransaction';
+// import checkInTransaction from './gageAndTool/process/transactions/checkInTransaction/checkInTransaction';
 import checkOutTransaction from './gageAndTool/process/transactions/checkOutTransaction/checkOutTransaction';
 import './codeMaintenance/assetTransaction/assetTransaction';
 //import './codeMaintenance/issuetoUpdate/issuetoUpdate';
@@ -211,7 +211,7 @@ export default angular.module('app.components', [
     'app.datasegment',
     //'app.approvalgroup',
     //'app.workinstruction',
-    'app.itemmaster',
+    //'app.itemmaster',
     // error.name,
     'angularjs-dropdown-multiselect',
     'app.accessControl',
@@ -224,7 +224,7 @@ export default angular.module('app.components', [
     // 'app.ampassfailcode',
     // 'app.amescalation',
     //'app.rifai.rifaiquery',
-    'app.ricommoncriteria',
+    // 'app.ricommoncriteria',
     // 'app.riprioritybyinspection',
     // 'app.riwarning',
     //riPriorityByPartNumber.name,
@@ -264,7 +264,7 @@ export default angular.module('app.components', [
     //'app.assetinventory',
     'app.gttransaction',
     'app.gtintransaction',
-    checkInTransaction.name,
+    // checkInTransaction.name,
     checkOutTransaction.name,
     'app.assettransaction',
     //'app.issuetoupdate',

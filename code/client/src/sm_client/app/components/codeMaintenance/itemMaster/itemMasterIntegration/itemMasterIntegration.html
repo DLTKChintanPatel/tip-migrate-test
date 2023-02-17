@@ -1,64 +1,71 @@
+<!-- --ignore-html-conversion -->
 <div id="itemMasterIntegration" class="white-bk" style="padding:20px">
     <div class="row margin-btn-rows">
         <div class="col-md-10 col-sm-12">
             <div class="margin-betn-divs">
-                <span style="padding:0 !important">{{vm.vari[0].EXPORT_CONTROL}}</span>
+                <span style="padding:0 !important">{{vari[0].EXPORT_CONTROL}}</span>
                 <div class="row margin-btn-rows">
                     <div class="col-md-6 col-sm-12">
                         <div class="margin-btn-rows" style="margin-top:2px;margin-bottom: 30px;margin-left:-18px"> 
                             <label>
                                 <span>
-                                    <input type="checkbox" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly" ng-model="vm.itemMasterRecord.proprietary"
-                                    ng-true-value="'T'" ng-false-value="'F'" ng-focus="vm.helpModalListener(vm.vari[0].PROPRITERY_EXPORT_RESTRICTED, 'Proprietary_Export_Restricted', 'c20731b8c78fa64a1ca3fec4b9ea5d9fa8197eb5df4fe9f93c03f88056e04584:0')" >
-                                    {{vm.vari[0].PROPRITERY_EXPORT_RESTRICTED}}
+                                    <input type="checkbox" (ngModelChange)="dataChanged()" [disabled]="isScreenReadOnly"
+                                           [(ngModel)]="itemMasterRecord.proprietary" tipTrueFalseValue trueValue="T" falseValue="F"
+                                           (focus)="helpModalListener(vari[0].PROPRITERY_EXPORT_RESTRICTED, 'Proprietary_Export_Restricted', 'c20731b8c78fa64a1ca3fec4b9ea5d9fa8197eb5df4fe9f93c03f88056e04584:0')" >
+                                    {{vari[0].PROPRITERY_EXPORT_RESTRICTED}}
                                 </span>
                             </label>
                         </div>
                         <div class="margin-btn-rows has-feedback">
-                            <label>{{vm.vari[0].COUNTRY_CODE}}</label>
+                            <label>{{vari[0].COUNTRY_CODE}}</label>
                             <span>
-                                <input type="text" maxlength="3" class="form-control" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly"
-                                ng-model="vm.itemMasterRecord.countryCode" capitalize="true" name="none" autocomplete="off"
-                                ng-focus="vm.helpModalListener(vm.vari[0].COUNTRY_CODE, 'Country', 'c20731b8c78fa64a1ca3fec4b9ea5d9fa8197eb5df4fe9f93c03f88056e04584:1')">
-                                <span ng-hide="vm.isScreenReadOnly" ng-click="vm.openCountryCodeFind()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
+                                <input type="text" maxlength="3" class="form-control" (ngModelChange)="dataChanged()" [disabled]="isScreenReadOnly"
+                                [(ngModel)]="itemMasterRecord.countryCode" capitalize="true" name="none" autocomplete="off"
+                                (focus)="helpModalListener(vari[0].COUNTRY_CODE, 'Country', 'c20731b8c78fa64a1ca3fec4b9ea5d9fa8197eb5df4fe9f93c03f88056e04584:1')">
+                                <span *ngIf="!isScreenReadOnly" (click)="openCountryCodeFind()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
                                 class="form-control-feedback">
                                     <i class="fa fa-ellipsis-v"></i>
                                 </span>
                             </span>
                         </div>
                         <div class="margin-btn-rows has-feedback">
-                            <label>{{vm.vari[0].TCM_OVER_CONSUMPTION_VALIDATION }} </label> 
+                            <label>{{vari[0].TCM_OVER_CONSUMPTION_VALIDATION }} </label>
                             <span>
-                                <select class="form-control" ng-model="vm.itemMasterRecord.tcmOverConsumptionVld" ng-change="vm.dataChanged()" ng-options="x.id as x.name for x in vm.tcmOverConsumptionValidationArray" ng-disabled="vm.isScreenReadOnly">
-                                    <!-- <option ng-repeat="select in vm.tcmOverConsumptionValidationArray" value="{{select}}">{{select}}</option> -->
+                                <select class="form-control" [(ngModel)]="itemMasterRecord.tcmOverConsumptionVld" (ngModelChange)="dataChanged()" [disabled]="isScreenReadOnly">
+                                     <option *ngFor="let select of tcmOverConsumptionValidationArray" value="{{select}}">{{select}}</option>
                                 </select> 
                             </span>                    
                         </div>
                     </div>
                     <div class="col-md-6 col-sm-12">
                         <div class="margin-btn-rows">
-                            <label>{{vm.vari[0].TARIFF_CODE}}</label>
+                            <label>{{vari[0].TARIFF_CODE}}</label>
                             <span>
-                                <input type="text" maxlength="20" class="form-control" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly"
-                                ng-model="vm.itemMasterRecord.tariffCode" name="none" autocomplete="off"
-                                ng-focus="vm.helpModalListener(vm.vari[0].TARIFF_CODE, 'Tariff_Code', 'c20731b8c78fa64a1ca3fec4b9ea5d9fa8197eb5df4fe9f93c03f88056e04584:2')" >
+                                <input type="text" maxlength="20" class="form-control" (ngModelChange)="dataChanged()" [disabled]="isScreenReadOnly"
+                                [(ngModel)]="itemMasterRecord.tariffCode" name="none" autocomplete="off"
+                                (focus)="helpModalListener(vari[0].TARIFF_CODE, 'Tariff_Code', 'c20731b8c78fa64a1ca3fec4b9ea5d9fa8197eb5df4fe9f93c03f88056e04584:2')" >
                             </span>
                         </div>
                         <div class="margin-btn-rows has-feedback">
-                            <label>{{vm.vari[0].DESIGN_AUTHORITY}}</label>
+                            <label>{{vari[0].DESIGN_AUTHORITY}}</label>
                             <span>
-                                <input type="text" maxlength="10" class="form-control" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly"
-                                ng-model="vm.itemMasterRecord.designAuthority" capitalize="true" name="none" autocomplete="off"
-                                ng-focus="vm.helpModalListener(vm.vari[0].DESIGN_AUTHORITY, 'Design_Authority', 'c20731b8c78fa64a1ca3fec4b9ea5d9fa8197eb5df4fe9f93c03f88056e04584:3')" >
-                                <span ng-hide = "vm.isScreenReadOnly" ng-click="vm.openDesignAuthFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
+                                <input type="text" maxlength="10" class="form-control" (ngModelChange)="dataChanged()" [disabled]="isScreenReadOnly"
+                                [(ngModel)]="itemMasterRecord.designAuthority" capitalize="true" name="none" autocomplete="off"
+                                (focus)="helpModalListener(vari[0].DESIGN_AUTHORITY, 'Design_Authority', 'c20731b8c78fa64a1ca3fec4b9ea5d9fa8197eb5df4fe9f93c03f88056e04584:3')" >
+                                <span *ngIf = "!isScreenReadOnly" (click)="openDesignAuthFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
                                 class="form-control-feedback">
                                     <i class="fa fa-ellipsis-v"></i>
                                 </span>
                             </span>
                         </div>
                         <div class="margin-btn-rows has-feedback" style="margin-left:-18px">
-                            <div ng-hide="vm.itemMasterRecord.tcmOverConsumptionVld == 'N'">
-                                <label><span> <input type="checkbox" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly" ng-model="vm.itemMasterRecord.sendBuyerMatOverConsNotif" ng-true-value="'T'" ng-false-value="'F'" >{{vm.vari[0].SEND_PLANNER_MATERIAL_OVER_CONSUMPTION_NOTIFICATION}}</span></label>
+                            <div *ngIf="itemMasterRecord.tcmOverConsumptionVld != 'N'">
+                                <label>
+                                    <span>
+                                        <input type="checkbox" (ngModelChange)="dataChanged()" [disabled]="isScreenReadOnly"
+                                                     [(ngModel)]="itemMasterRecord.sendBuyerMatOverConsNotif" tipTrueFalseValue trueValue="T" falseValue="F" >{{vari[0].SEND_PLANNER_MATERIAL_OVER_CONSUMPTION_NOTIFICATION}}
+                                    </span>
+                                </label>
                             </div>
                         </div>
                     </div>
@@ -69,60 +76,65 @@
     <div class="row margin-btn-rows">
         <div class="col-md-10 col-sm-12">
             <div class="margin-betn-divs">
-                <span style="padding:0 !important">{{vm.vari[0].PREVENT_ASSOCIATED_WORK_ORDER_FROM_BEING_CLOSED_IF}}</span>
+                <span style="padding:0 !important">{{vari[0].PREVENT_ASSOCIATED_WORK_ORDER_FROM_BEING_CLOSED_IF}}</span>
                 <div class="row margin-btn-rows">
                     <div class="col-md-12 col-sm-12">
                         <label>
                             <span>
-                                <input type="checkbox" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly" ng-model="vm.itemMasterRecord.prvntWoCloseOpenIp" ng-true-value="'T'"
-                                ng-false-value="'F'" ng-focus="vm.helpModalListener(vm.vari[0].OPEN_IP_TRANSACTION_EXIST, 'Prevent_Associated_WO_from', 'c20731b8c78fa64a1ca3fec4b9ea5d9fa8197eb5df4fe9f93c03f88056e04584:4')" >
-                                {{vm.vari[0].OPEN_IP_TRANSACTION_EXIST}}
+                                <input type="checkbox" (ngModelChange)="dataChanged()" [disabled]="isScreenReadOnly"
+                                       [(ngModel)]="itemMasterRecord.prvntWoCloseOpenIp" tipTrueFalseValue trueValue="T" falseValue="F"
+                                       (focus)="helpModalListener(vari[0].OPEN_IP_TRANSACTION_EXIST, 'Prevent_Associated_WO_from', 'c20731b8c78fa64a1ca3fec4b9ea5d9fa8197eb5df4fe9f93c03f88056e04584:4')" >
+                                {{vari[0].OPEN_IP_TRANSACTION_EXIST}}
                             </span>
                         </label>
                     </div>
                     <div class="col-md-12 col-sm-12">
                         <label>
                             <span>
-                                <input type="checkbox" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly" ng-model="vm.itemMasterRecord.prvntWoCloseOpenNc"
-                                ng-true-value="'T'" ng-false-value="'F'" ng-focus="vm.helpModalListener(vm.vari[0].OPEN_NCS_EXIST, 'Prevent_Associated_WO_from', 'c20731b8c78fa64a1ca3fec4b9ea5d9fa8197eb5df4fe9f93c03f88056e04584:5')" >
-                                {{vm.vari[0].OPEN_NCS_EXIST}}
+                                <input type="checkbox" (ngModelChange)="dataChanged()" [disabled]="isScreenReadOnly"
+                                       [(ngModel)]="itemMasterRecord.prvntWoCloseOpenNc" tipTrueFalseValue trueValue="T" falseValue="F"
+                                       (focus)="helpModalListener(vari[0].OPEN_NCS_EXIST, 'Prevent_Associated_WO_from', 'c20731b8c78fa64a1ca3fec4b9ea5d9fa8197eb5df4fe9f93c03f88056e04584:5')" >
+                                {{vari[0].OPEN_NCS_EXIST}}
                             </span>
                         </label>
                     </div>
                     <div class="col-md-12 col-sm-12">
                         <label>
                             <span>
-                                <input type="checkbox" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly" ng-model="vm.itemMasterRecord.prvntWoCloseMissingConfig"
-                                ng-true-value="'T'" ng-false-value="'F'" ng-focus="vm.helpModalListener(vm.vari[0].PART_REQUIRES_A_CONFIGURATION_AND_NONE_EXIST, 'Prevent_Associated_WO_from', 'c20731b8c78fa64a1ca3fec4b9ea5d9fa8197eb5df4fe9f93c03f88056e04584:6')" >
-                                {{vm.vari[0].PART_REQUIRES_A_CONFIGURATION_AND_NONE_EXIST}}
+                                <input type="checkbox" (ngModelChange)="dataChanged()" [disabled]="isScreenReadOnly"
+                                       [(ngModel)]="itemMasterRecord.prvntWoCloseMissingConfig" tipTrueFalseValue trueValue="T" falseValue="F"
+                                       (focus)="helpModalListener(vari[0].PART_REQUIRES_A_CONFIGURATION_AND_NONE_EXIST, 'Prevent_Associated_WO_from', 'c20731b8c78fa64a1ca3fec4b9ea5d9fa8197eb5df4fe9f93c03f88056e04584:6')" >
+                                {{vari[0].PART_REQUIRES_A_CONFIGURATION_AND_NONE_EXIST}}
                             </span>
                         </label>
                     </div>
                     <div class="col-md-12 col-sm-12">
                         <label>
                             <span>
-                                <input type="checkbox" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly" ng-model="vm.itemMasterRecord.prvntWoCloseIncompConfig"
-                                ng-true-value="'T'" ng-false-value="'F'" ng-focus="vm.helpModalListener(vm.vari[0].INCOMPLETE_CONFIGURATIONS_EXIST, 'Prevent_Associated_WO_from', 'c20731b8c78fa64a1ca3fec4b9ea5d9fa8197eb5df4fe9f93c03f88056e04584:7')" >
-                                {{vm.vari[0].INCOMPLETE_CONFIGURATIONS_EXIST}}
+                                <input type="checkbox" (ngModelChange)="dataChanged()" [disabled]="isScreenReadOnly"
+                                       [(ngModel)]="itemMasterRecord.prvntWoCloseIncompConfig" tipTrueFalseValue trueValue="T" falseValue="F"
+                                       (focus)="helpModalListener(vari[0].INCOMPLETE_CONFIGURATIONS_EXIST, 'Prevent_Associated_WO_from', 'c20731b8c78fa64a1ca3fec4b9ea5d9fa8197eb5df4fe9f93c03f88056e04584:7')" >
+                                {{vari[0].INCOMPLETE_CONFIGURATIONS_EXIST}}
                             </span>
                         </label>
                     </div>
                     <div class="col-md-12 col-sm-12">
                         <label>
                             <span>
-                                <input type="checkbox" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly" ng-model="vm.itemMasterRecord.prvntWoCloseDeviceConfig"
-                                ng-true-value="'T'" ng-false-value="'F'" ng-focus="vm.helpModalListener(vm.vari[0].DEVICE_APPROVAL_IS_NOT_COMPLETED, 'Prevent_Associated_WO_from', 'c20731b8c78fa64a1ca3fec4b9ea5d9fa8197eb5df4fe9f93c03f88056e04584:8')" >
-                                {{vm.vari[0].DEVICE_APPROVAL_IS_NOT_COMPLETED}}
+                                <input type="checkbox" (ngModelChange)="dataChanged()" [disabled]="isScreenReadOnly"
+                                       [(ngModel)]="itemMasterRecord.prvntWoCloseDeviceConfig" tipTrueFalseValue trueValue="T" falseValue="F"
+                                       (focus)="helpModalListener(vari[0].DEVICE_APPROVAL_IS_NOT_COMPLETED, 'Prevent_Associated_WO_from', 'c20731b8c78fa64a1ca3fec4b9ea5d9fa8197eb5df4fe9f93c03f88056e04584:8')" >
+                                {{vari[0].DEVICE_APPROVAL_IS_NOT_COMPLETED}}
                             </span>
                         </label>
                     </div>
                     <div class="col-md-12 col-sm-12">
                         <label>
                             <span>
-                                <input type="checkbox" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly" ng-model="vm.itemMasterRecord.prvntWoCloseRoutedQty"
-                                ng-true-value="'T'" ng-false-value="'F'"
-                                ng-focus="vm.helpModalListener(vm.vari[0].EACH_ROUTED_OPERATION_CODE_DOES_NOT_HAVE_FULL_ORDER_QUANTITY_COMPLETE, 'Prevent_Associated_WO_from', 'c20731b8c78fa64a1ca3fec4b9ea5d9fa8197eb5df4fe9f93c03f88056e04584:9')" >
-                                {{vm.vari[0].EACH_ROUTED_OPERATION_CODE_DOES_NOT_HAVE_FULL_ORDER_QUANTITY_COMPLETE}}
+                                <input type="checkbox" (ngModelChange)="dataChanged()" [disabled]="isScreenReadOnly"
+                                       [(ngModel)]="itemMasterRecord.prvntWoCloseRoutedQty" tipTrueFalseValue trueValue="T" falseValue="F"
+                                       (focus)="helpModalListener(vari[0].EACH_ROUTED_OPERATION_CODE_DOES_NOT_HAVE_FULL_ORDER_QUANTITY_COMPLETE, 'Prevent_Associated_WO_from', 'c20731b8c78fa64a1ca3fec4b9ea5d9fa8197eb5df4fe9f93c03f88056e04584:9')" >
+                                {{vari[0].EACH_ROUTED_OPERATION_CODE_DOES_NOT_HAVE_FULL_ORDER_QUANTITY_COMPLETE}}
                             </span>
                         </label>
                     </div>
@@ -133,91 +145,102 @@
     <div class="row margin-btn-rows" id="itemMasterTestInspection">
         <div class="col-md-6 col-sm-12">
             <div class="margin-betn-divs">
-                <span style="padding:0 !important">{{vm.vari[0].TEST_AND_INSPECT_CONTROL}}</span>
+                <span style="padding:0 !important">{{vari[0].TEST_AND_INSPECT_CONTROL}}</span>
                 <div class="row">
                     <div class="col-md-6 col-sm-12">
-                        <label >{{vm.vari[0].CLASS_K_DEFECT_LIMIT }} </label>
+                        <label >{{vari[0].CLASS_K_DEFECT_LIMIT }} </label>
                     </div>
                     <div class="col-md-6 col-sm-12">
-                        <select class="form-control" ng-model="vm.itemMasterRecord.classKDefectLimit" ng-options="value for value in vm.kDefectLimitArray"
-                                ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly"></select>
+                        <select class="form-control" [(ngModel)]="itemMasterRecord.classKDefectLimit"
+                                (ngModelChange)="dataChanged()" [disabled]="isScreenReadOnly">
+                            <option *ngFor="let value of kDefectLimitArray" value="{{value}}">{{value}}</option>
+                        </select>
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-md-6 col-sm-12">
-                        <label>{{vm.vari[0].EXCESSIVE_REWORK_LIMIT }} </label>
+                        <label>{{vari[0].EXCESSIVE_REWORK_LIMIT }} </label>
                     </div>
                     <div class="col-md-6 col-sm-12">
-                        <select class="form-control" ng-model="vm.itemMasterRecord.excessiveReworkLimit"  ng-options="value for value in vm.reworkLimitArray"
-                                ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly"></select>
+                        <select class="form-control" [(ngModel)]="itemMasterRecord.excessiveReworkLimit"
+                                (ngModelChange)="dataChanged()" [disabled]="isScreenReadOnly">
+                            <option *ngFor="let value of reworkLimitArray" value="{{value}}">{{value}}</option>
+                        </select>
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-md-6 col-sm-12">
-                        <label>{{vm.vari[0].EXCESSIVE_DELIDDING_LIMIT }} </label>
+                        <label>{{vari[0].EXCESSIVE_DELIDDING_LIMIT }} </label>
                     </div>
                     <div class="col-md-6 col-sm-12" style="vertical-align: middle">
-                        <select class="form-control" ng-model="vm.itemMasterRecord.excessiveDeliddingLimit" ng-options="value for value in vm.dellidingLimitArray"
-                                ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly"></select>
+                        <select class="form-control" [(ngModel)]="itemMasterRecord.excessiveDeliddingLimit"
+                                (ngModelChange)="dataChanged()" [disabled]="isScreenReadOnly">
+                            <option *ngFor="let value of dellidingLimitArray" value="{{value}}">{{value}}</option>
+                        </select>
                     </div>
                 </div>
             </div>
         </div>
         <div class="col-md-4 col-sm-12">
             <div class="margin-betn-divs">
-                <span style="padding:0 !important">{{vm.vari[0].RI_PLANNING}}</span>
+                <span style="padding:0 !important">{{vari[0].RI_PLANNING}}</span>
                 <div class="row margin-btn-rows">
                     <div class="col-md-6 col-sm-6">
                         <label>
                             <span>
-                                <input type="checkbox" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly" ng-model="vm.itemMasterRecord.itemMake" ng-true-value="'T'"
-                                       ng-false-value="'F'" ng-focus="vm.helpModalListener(vm.vari[0].MAKE, 'RI_Planning_GB', 'c20731b8c78fa64a1ca3fec4b9ea5d9fa8197eb5df4fe9f93c03f88056e04584:10')">
-                                {{vm.vari[0].MAKE}}
+                                <input type="checkbox" (ngModelChange)="dataChanged()" [disabled]="isScreenReadOnly"
+                                       [(ngModel)]="itemMasterRecord.itemMake" tipTrueFalseValue trueValue="T" falseValue="F"
+                                       (focus)="helpModalListener(vari[0].MAKE, 'RI_Planning_GB', 'c20731b8c78fa64a1ca3fec4b9ea5d9fa8197eb5df4fe9f93c03f88056e04584:10')">
+                                {{vari[0].MAKE}}
                             </span>
                         </label>
                     </div>
                     <div class="col-md-6 col-sm-6">
                         <label>
                             <span>
-                                <input type="checkbox" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly" ng-model="vm.itemMasterRecord.itemBuy" ng-true-value="'T'"
-                                       ng-false-value="'F'" ng-focus="vm.helpModalListener(vm.vari[0].BUY, 'RI_Planning_GB', 'c20731b8c78fa64a1ca3fec4b9ea5d9fa8197eb5df4fe9f93c03f88056e04584:11')">
-                                {{vm.vari[0].BUY}}
+                                <input type="checkbox" (ngModelChange)="dataChanged()" [disabled]="isScreenReadOnly"
+                                       [(ngModel)]="itemMasterRecord.itemBuy" tipTrueFalseValue trueValue="T" falseValue="F"
+                                       (focus)="helpModalListener(vari[0].BUY, 'RI_Planning_GB', 'c20731b8c78fa64a1ca3fec4b9ea5d9fa8197eb5df4fe9f93c03f88056e04584:11')">
+                                {{vari[0].BUY}}
                             </span>
                         </label>
                     </div>
                     <div class="col-md-12 col-sm-12">
                         <label>
                             <span>
-                                <input type="checkbox" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly" ng-model="vm.itemMasterRecord.itemCfeGfe" ng-true-value="'T'"
-                                       ng-false-value="'F'" ng-focus="vm.helpModalListener(vm.vari[0].CFE_GFE, 'RI_Planning_GB', 'c20731b8c78fa64a1ca3fec4b9ea5d9fa8197eb5df4fe9f93c03f88056e04584:12')">
-                                {{vm.vari[0].CFE_GFE}}
+                                <input type="checkbox" (ngModelChange)="dataChanged()" [disabled]="isScreenReadOnly"
+                                       [(ngModel)]="itemMasterRecord.itemCfeGfe" tipTrueFalseValue trueValue="T" falseValue="F"
+                                       (focus)="helpModalListener(vari[0].CFE_GFE, 'RI_Planning_GB', 'c20731b8c78fa64a1ca3fec4b9ea5d9fa8197eb5df4fe9f93c03f88056e04584:12')">
+                                {{vari[0].CFE_GFE}}
                             </span>
                         </label>
                     </div>
                     <div class="col-md-12 col-sm-12">
                         <label>
                             <span>
-                                <input type="checkbox" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly" ng-model="vm.itemMasterRecord.inspRequired" ng-true-value="'T'"
-                                       ng-false-value="'F'" ng-focus="vm.helpModalListener(vm.vari[0].INSPECTION_REQUIRED, 'RI_Planning_GB', 'c20731b8c78fa64a1ca3fec4b9ea5d9fa8197eb5df4fe9f93c03f88056e04584:13')">
-                                {{vm.vari[0].INSPECTION_REQUIRED}}
+                                <input type="checkbox" (ngModelChange)="dataChanged()" [disabled]="isScreenReadOnly"
+                                       [(ngModel)]="itemMasterRecord.inspRequired" tipTrueFalseValue trueValue="T" falseValue="F"
+                                       (focus)="helpModalListener(vari[0].INSPECTION_REQUIRED, 'RI_Planning_GB', 'c20731b8c78fa64a1ca3fec4b9ea5d9fa8197eb5df4fe9f93c03f88056e04584:13')">
+                                {{vari[0].INSPECTION_REQUIRED}}
                             </span>
                         </label>
                     </div>
                     <div class="col-md-12 col-sm-12">
                         <label>
                             <span>
-                                <input type="checkbox" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly" ng-model="vm.itemMasterRecord.riPlanningRequired"
-                                       ng-true-value="'T'" ng-false-value="'F'" ng-focus="vm.helpModalListener(vm.vari[0].RI_PLANNING_REQUIRED, 'RI_Planning_GB', 'c20731b8c78fa64a1ca3fec4b9ea5d9fa8197eb5df4fe9f93c03f88056e04584:14')">
-                                {{vm.vari[0].RI_PLANNING_REQUIRED}}
+                                <input type="checkbox" (ngModelChange)="dataChanged()" [disabled]="isScreenReadOnly"
+                                       [(ngModel)]="itemMasterRecord.riPlanningRequired" tipTrueFalseValue trueValue="T" falseValue="F"
+                                       (focus)="helpModalListener(vari[0].RI_PLANNING_REQUIRED, 'RI_Planning_GB', 'c20731b8c78fa64a1ca3fec4b9ea5d9fa8197eb5df4fe9f93c03f88056e04584:14')">
+                                {{vari[0].RI_PLANNING_REQUIRED}}
                             </span>
                         </label>
                     </div>
                     <div class="col-md-12 col-sm-12">
-                            <label>{{vm.vari[0].DEFAULT_ACCEPTANCE_LOCATION}}</label>
+                            <label>{{vari[0].DEFAULT_ACCEPTANCE_LOCATION}}</label>
                             <span>
-                                <input type="text" maxlength="60" class="form-control" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly"
-                                ng-model="vm.itemMasterRecord.dfltLocationAccept" name="none" autocomplete="off">
-                                <span ng-hide="vm.isScreenReadOnly" ng-click="vm.openLocationCodeFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 56px)"
+                                <input type="text" maxlength="60" class="form-control" (ngModelChange)="dataChanged()" [disabled]="isScreenReadOnly"
+                                [(ngModel)]="itemMasterRecord.dfltLocationAccept" name="none" autocomplete="off">
+                                <span *ngIf="!isScreenReadOnly" (click)="openLocationCodeFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 56px)"
                                 class="form-control-feedback">
                                     <i class="fa fa-ellipsis-v"></i>
                                 </span>
@@ -229,21 +252,8 @@
     </div>
 </div>
 
-<tipcountrycodefindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.findFormLoaded.countryCodeFindForm" style="z-index: 1070;"></tipcountrycodefindform>
-<tiplocationfindform lang="vm.vari[0]" pagescope="vm"></tiplocationfindform>
+<tip-country-code-find-form [lang]="vari[0]" *ngIf="countryCodeFindForm.componentLoaded" (onOkClicked)="countryCodeFindFormGridClickOK($event)"></tip-country-code-find-form>
+<tip-location-find-form [lang]="vari[0]" *ngIf="locationFindForm.componentLoaded" (onOkClicked)="locationFindFormGridClickOK($event)"></tip-location-find-form>
+<tip-design-authority-find-form [lang]="vari[0]" *ngIf="designAuthorityFindForm.componentLoaded" (onOkClicked)="designAuthorityFindFormGridClickOK($event)"></tip-design-authority-find-form>
 
-<tipdesignauthorityfindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.findFormLoaded.designAuthorityFindForm" style="z-index: 1070;"></tipdesignauthorityfindform>
 
-<!-- Warning Modal -->
-<div class="modal" id="warningMess" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
-    <div class="modal-dialog" role="document" style="margin-top: 160px;">
-        <div class="modal-content">
-            <div class="modal-body" style="white-space:pre-line;">
-                {{vm.warningMessage}}
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK}}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK}}</div></button>
-            </div>
-        </div>
-    </div>
-</div>

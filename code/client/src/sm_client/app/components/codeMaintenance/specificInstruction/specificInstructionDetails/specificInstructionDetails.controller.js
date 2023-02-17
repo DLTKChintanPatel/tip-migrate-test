@@ -1,4 +1,4 @@
-// LINT_TAG 7DD95730B84715445B042AF002DEB20B113B4F80441990B7ADD2892361D0402C
+// LINT_TAG 38129B1EFE197E691469B8DF3ACF3E0D34117664A30C88D0D3A9C3F82C60628B
 'use strict';
 import $log from 'hlog';
 import SpecificInstructionController from '../specificInstruction.controller';
@@ -36,7 +36,7 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
 
         this.initializeCustomVariable();
 
-        this.summerNoteFonts = [ "Arial", "Courier New", "Georgia", "Impact", "Lucida Console", "Open Sans", "Tahoma", "Times New Roman", "Verdana", "sans-serif" ];
+        this.summerNoteFonts = [ "Arial", "Courier New", "Georgia", "Impact", "Lucida Console", "Open Sans", "Tahoma", "Times New Roman", "Verdana" ];
 
         // $('#summernote').summernote('disable');
 
@@ -158,7 +158,7 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
                             let font = span.style.fontFamily;
                             font = font ? font.replace("\"", "").replace("'", "") : null;
                             if (font && !self.summerNoteFonts.includes(font)) {
-                                span.style.fontFamily = "sans-serif";
+                                span.style.fontFamily = "Open Sans";
                             }
                         });
                     }

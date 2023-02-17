@@ -2129,6 +2129,23 @@ import { GetWorkOrderOperationStepsForMassUpdateRequestDTO } from './dto/getWork
 import { SFETraceableItemListResponseDTO } from './dto/sFETraceableItemListResponseDTO.model';
 import { WOStatusRequestDTO } from './dto/wOStatusRequestDTO.model';
 import { WOStatusResponseDTO } from './dto/wOStatusResponseDTO.model';
+import { GetTransactionInFromSupplierListRequestDTO } from './dto/getTransactionInFromSupplierListRequestDTO.model';
+import { GetTransactionInFromSupplierListResponseDTO } from './dto/getTransactionInFromSupplierListResponseDTO.model';
+import { GetTransactionInFromTransferListRequestDTO } from './dto/getTransactionInFromTransferListRequestDTO.model';
+import { GetTransactionInFromTransferListResponseDTO } from './dto/getTransactionInFromTransferListResponseDTO.model';
+import { GetTransactionInByEmployeeListRequestDTO } from './dto/getTransactionInByEmployeeListRequestDTO.model';
+import { GetTransactionInByEmployeeListResponseDTO } from './dto/getTransactionInByEmployeeListResponseDTO.model';
+import { GetTransactionInFromCustomerListRequestDTO } from './dto/getTransactionInFromCustomerListRequestDTO.model';
+import { GetTransactionInFromCustomerListResponseDTO } from './dto/getTransactionInFromCustomerListResponseDTO.model';
+import { SaveGtTransactionInFromSupplierRequestDTO } from './dto/saveGtTransactionInFromSupplierRequestDTO.model';
+import { SaveGtTransactionInFromSupplierResponseDTO } from './dto/saveGtTransactionInFromSupplierResponseDTO.model';
+import { SaveGtTransactionInFromCustomerRequestDTO } from './dto/saveGtTransactionInFromCustomerRequestDTO.model';
+import { SaveGtTransactionInFromCustomerResponseDTO } from './dto/saveGtTransactionInFromCustomerResponseDTO.model';
+import { GtTransactionInByEmployeeResponseDTO } from './dto/gtTransactionInByEmployeeResponseDTO.model';
+import { SaveGtTransactionInByEmployeeRequestDTO } from './dto/saveGtTransactionInByEmployeeRequestDTO.model';
+import { SaveGtTransactionInTransferInResponseDTO } from './dto/saveGtTransactionInTransferInResponseDTO.model';
+import { SaveGtTransactionInTransferInRequestDTO } from './service/saveGtTransactionInTransferInRequestDTO.model';
+
 import { InspectionMemoRequestDTO } from './dto/inspectionMemoRequestDTO.model';
 import { IpReverseRequestDTO } from './dto/ipReverseRequestDTO.model';
 import { IpModifyKeyDataRequestDTO } from './dto/ipModifyKeyDataRequestDTO.model';
@@ -2173,6 +2190,28 @@ import { FmeTypeSaveOrUpdateResponseDTO } from './dto/fmeTypeSaveOrUpdateRespons
 import { FmeTypeSaveOrUpdateRequestDTO } from './dto/fmeTypeSaveOrUpdateRequestDTO.model';
 import { FmeTypeHistListResponseDTO } from './dto/fmeTypeHistListResponseDTO.model';
 import { FmeTypeDeleteRequestDTO } from './dto/fmeTypeDeleteRequestDTO.model';
+import {GetAlternatePartListRequestDTO} from "./dto/getAlternatePartListRequestDTO.model";
+import {GetAlternatePartListResponseDTO} from "./dto/getAlternatePartListResponseDTO.model";
+import { CreateOrUpdateOpportunityCountRequestDTO } from './dto/createOrUpdateOpportunityCountRequestDTO.model';
+import {SaveItemMasterMassUpdateRequestDTO} from "./dto/saveItemMasterMassUpdateRequestDTO.model";
+import {CreateOrUpdateItemMasterHoldRequestDTO} from "./dto/createOrUpdateItemMasterHoldRequestDTO.model";
+import {SaveItemMasterMassUpdateResponseDTO} from "./dto/saveItemMasterMassUpdateResponseDTO.model";
+import {GetPnToOpeationRelListRequestDTO} from "./dto/getPnToOpeationRelListRequestDTO.model";
+import {GetPnToOpeationRelListResponseDTO} from "./dto/getPnToOpeationRelListResponseDTO.model";
+import { GetRelatedSegmentListResponseDTO } from './dto/getRelatedSegmentListResponseDTO.model';
+import { SaveUpdateRelatedSegmentRequestDTO } from './dto/saveUpdateRelatedSegmentRequestDTO.model';
+import {GetRelatedSegmentListRequestDTO} from "./dto/getRelatedSegmentListRequestDTO.model";
+import {getBUObjectRequestDTO} from "./dto/getBUObjectRequestDTO.model";
+import {BusinessUnitDTO} from "./dto/businessUnitDTO.model";
+import { GetItemMasterUiConfigRequestDTO } from './dto/getItemMasterUiConfigRequestDTO.model';
+import {GetItemMasterUiConfigResponseDTO} from "./dto/getItemMasterUiConfigResponseDTO.model";
+import {GetIntervalControlRequestDTO} from "./dto/getIntervalControlRequestDTO.model";
+import {GetIntervalControlResponseDTO} from "./dto/getIntervalControlResponseDTO.model";
+import {SaveUpdateIntervalControlRequestDTO} from "./dto/saveUpdateIntervalControlRequestDTO.model";
+import {SaveItemMasterRequestDTO} from "./dto/saveItemMasterRequestDTO.model";
+import { CriteriaBaseRequestDTO } from './dto/criteriaBaseRequestDTO.model';
+import { RiCommonCritUsageListResponseDTO } from './dto/riCommonCritUsageListResponseDTO.model';
+import { SaveDeleteRiCommonCritRequestDTO } from './dto/saveDeleteRiCommonCritRequestDTO.model';
 import { SiCreateBeginRequestDTO } from './dto/siCreateBeginRequestDTO.model';
 import { PurchasingDetailListRequestDTO } from './dto/purchasingDetailListRequestDTO.model';
 import { PurchasingDetailListResponseDTO } from './dto/purchasingDetailListResponseDTO.model';
@@ -9447,6 +9486,115 @@ export class AngularDataService {
 
     queryRIList(params: QueryRequestDTO) {
         return this.doPut<RIListResponseDTO>("ri/queryRIList", params);
+    }
+
+    getIntervalControl(params: GetIntervalControlRequestDTO) {
+        return this.doPut<GetIntervalControlResponseDTO>('itemMaster/getIntervalControl', params);
+    }
+
+
+    saveUpdateIntervalControl(params: SaveUpdateIntervalControlRequestDTO) {
+        return this.doPut<GetIntervalControlResponseDTO>('itemMaster/saveUpdateIntervalControl', params);
+    }
+
+    getOpportunityCountDataForItemMaster(params: GetPnToOpeationRelListRequestDTO) {
+        return this.doPut<GetPnToOpeationRelListResponseDTO>('itemMaster/getOpportunityCountList', params);
+    }
+
+    getAlternatePartListForItemMaster(params: GetAlternatePartListRequestDTO) {
+        return this.doPut<GetAlternatePartListResponseDTO>('itemMaster/getAlernatePartList', params);
+    }
+
+    getItemMasterAuditTrail(params: ItemMasterHoldRequestDTO) {
+        return this.doPut<ItemMasterHoldListResponseDTO>('itemMaster/getItemMasterHoldAuditList', params);
+    }
+
+    createOrUpdateItemMaster(params: SaveItemMasterRequestDTO) {
+        return this.doPut<SaveItemMasterRequestDTO>('itemMaster/createOrUpdateItemMaster', params);
+    }
+
+    massUpdateItemMaster(params: SaveItemMasterMassUpdateRequestDTO) {
+        return this.doPut<SaveItemMasterMassUpdateResponseDTO>('itemMaster/massUpdateItemMaster', params);
+    }
+
+    activateDeactivateItemMasterRecord(params: SaveItemMasterRequestDTO) {
+        return this.doPut<SaveItemMasterRequestDTO>('itemMaster/deactivateActivateItemMasterRecord', params);
+    }
+
+    saveOrUpdateOpportunityCount(params: CreateOrUpdateOpportunityCountRequestDTO) {
+        return this.doPut<BaseDTO>('itemMaster/createOrUpdateOpportunityCount', params);
+    }
+
+    deleteOpportunityCount(params: CreateOrUpdateOpportunityCountRequestDTO) {
+        return this.doPut<BaseDTO>('itemMaster/deleteOpportunityCount', params);
+    }
+
+    saveOrUpdateItemMasterHold(params: CreateOrUpdateItemMasterHoldRequestDTO) {
+        return this.doPut<CreateOrUpdateItemMasterHoldRequestDTO>('itemMaster/holdOrReleasePart', params);
+    }
+
+    saveUpdateRelatedSegment (params: SaveUpdateRelatedSegmentRequestDTO) {
+        return this.doPut<GetRelatedSegmentListResponseDTO>('itemMaster/saveUpdateRelatedSegment', params);
+    }
+
+    getRelatedSegmentList (params: GetRelatedSegmentListRequestDTO) {
+        return this.doPut<GetRelatedSegmentListResponseDTO>('itemMaster/getRelatedSegmentList', params);
+    }
+
+    getBUObject (params: getBUObjectRequestDTO) {
+        return this.doPut<BusinessUnitDTO>('getBUObj', params);
+    }
+
+    getItemMasterUiConfig (params: GetItemMasterUiConfigRequestDTO) {
+        return this.doPut<GetItemMasterUiConfigResponseDTO>('securityGroup/getItemMasterUiConfig', params);
+    }
+
+    getRiCommonCriteriaUsageList(params: CriteriaBaseRequestDTO) {
+        return this.doPut<RiCommonCritUsageListResponseDTO>("ri/getRiCommonCriteriaUsageList", params);
+    }
+
+    getRiCommCritHistory(params: CriteriaBaseRequestDTO) {
+        return this.doPut<RiCommonCritListResponseDTO>("ri/getRiCommCritHistory", params);
+    }
+
+    saveUpdateDeleteRiCommonCriteriaRecord(params: SaveDeleteRiCommonCritRequestDTO) {
+        return this.doPut<SaveDeleteRiCommonCritRequestDTO>("ri/saveDeleteRiCommonCriteria", params);
+    }
+
+    getTransactionInFromSupplierList(params: GetTransactionInFromSupplierListRequestDTO) {
+        return this.doPut<GetTransactionInFromSupplierListResponseDTO>('gt/getTransactionInFromSupplierList', params);
+    }
+
+    getTransactionInFromTransferList(params: GetTransactionInFromTransferListRequestDTO) {
+        return this.doPut<GetTransactionInFromTransferListResponseDTO>('gt/getTransactionInFromTransferList', params);
+    }
+
+    getTransactionInByEmployeeList(params: GetTransactionInByEmployeeListRequestDTO) {
+        return this.doPut<GetTransactionInByEmployeeListResponseDTO>('gt/getTransactionInByEmployeeList', params);
+    }
+
+    getTransactionInFromCustomerList(params: GetTransactionInFromCustomerListRequestDTO) {
+        return this.doPut<GetTransactionInFromCustomerListResponseDTO>('gt/getTransactionInFromCustomerList', params);
+    }
+
+    saveGtTransactionInFromSupplier(params: SaveGtTransactionInFromSupplierRequestDTO) {
+        return this.doPut<SaveGtTransactionInFromSupplierResponseDTO>('gt/saveGtTransactionInFromSupplier', params);
+    }
+
+    saveGtTransactionInFromCustomer(params: SaveGtTransactionInFromCustomerRequestDTO) {
+        return this.doPut<SaveGtTransactionInFromCustomerResponseDTO>('gt/saveGtTransactionInFromCustomer', params);
+    }
+
+    checkInTransactionInByEmployee(params: SaveGtTransactionInByEmployeeRequestDTO) {
+        return this.doPut<GtTransactionInByEmployeeResponseDTO>('gt/checkInTransactionInByEmployee', params);
+    }
+
+    saveGtTransactionInTransferIn(params: SaveGtTransactionInTransferInRequestDTO) {
+        return this.doPut<SaveGtTransactionInTransferInResponseDTO>('gt/saveGtTransactionInTransferIn', params);
+    }
+
+    getgtMasterPreventiveMaintenance(params: GtPreventMaintenanceRequestDTO) {
+        return this.doPut<GtPreventMaintenanceResponseListDTO>("gt/getGtPreventMaintenance", params);
     }
 
     getPurchasingDetailList(params: PurchasingDetailListRequestDTO) {

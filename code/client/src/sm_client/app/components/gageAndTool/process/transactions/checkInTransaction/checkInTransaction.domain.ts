@@ -1,0 +1,186 @@
+// LINT_TAG 27607C7358757E7232398A77E740664DE70F7C892E2DB4E3DDECA56E56875BD0
+'use strict';
+import { Injectable } from '@angular/core';
+import $log from 'hlog';
+import { EventQueueService } from 'src/sm_client/app/appEvent/event.queue.service';
+import { GtPreventMaintenance } from 'src/sm_client/app/common/dataservice/domain/gtPreventMaintenance.model';
+import { GtPwadmin } from 'src/sm_client/app/common/dataservice/domain/gtPwadmin.model';
+import { GtType } from 'src/sm_client/app/common/dataservice/domain/gtType.model';
+import { FindFormLoginIdDTO } from 'src/sm_client/app/common/dataservice/dto/findFormLoginIdDTO.model';
+import { GetTransactionInByEmployeeListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/getTransactionInByEmployeeListRequestDTO.model';
+import { GetTransactionInByEmployeeListResponseDTO } from 'src/sm_client/app/common/dataservice/dto/getTransactionInByEmployeeListResponseDTO.model';
+import { GetTransactionInFromCustomerListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/getTransactionInFromCustomerListRequestDTO.model';
+import { GetTransactionInFromCustomerListResponseDTO } from 'src/sm_client/app/common/dataservice/dto/getTransactionInFromCustomerListResponseDTO.model';
+import { GetTransactionInFromSupplierListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/getTransactionInFromSupplierListRequestDTO.model';
+import { GetTransactionInFromSupplierListResponseDTO } from 'src/sm_client/app/common/dataservice/dto/getTransactionInFromSupplierListResponseDTO.model';
+import { GetTransactionInFromTransferListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/getTransactionInFromTransferListRequestDTO.model';
+import { GetTransactionInFromTransferListResponseDTO } from 'src/sm_client/app/common/dataservice/dto/getTransactionInFromTransferListResponseDTO.model';
+import { GtAssetToStockRoomSaveUpdateDeleteRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtAssetToStockRoomSaveUpdateDeleteRequestDTO.model';
+import { GtLocationResponseDTO } from 'src/sm_client/app/common/dataservice/dto/gtLocationResponseDTO.model';
+import { GtLocationResponseListDTO } from 'src/sm_client/app/common/dataservice/dto/gtLocationResponseListDTO.model';
+import { GtTransactionInByEmployeeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtTransactionInByEmployeeRequestDTO.model';
+import { GtTransactionInByEmployeeResponseDTO } from 'src/sm_client/app/common/dataservice/dto/gtTransactionInByEmployeeResponseDTO.model';
+import { GtTransactionInFromCustomerDTO } from 'src/sm_client/app/common/dataservice/dto/gtTransactionInFromCustomerDTO.model';
+import { GtTransactionInFromSupplierDTO } from 'src/sm_client/app/common/dataservice/dto/gtTransactionInFromSupplierDTO.model';
+import { GtTransactionInFromTransferDTO } from 'src/sm_client/app/common/dataservice/dto/gtTransactionInFromTransferDTO.model';
+import { SaveGtTransactionInByEmployeeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/saveGtTransactionInByEmployeeRequestDTO.model';
+import { SaveGtTransactionInFromCustomerRequestDTO } from 'src/sm_client/app/common/dataservice/dto/saveGtTransactionInFromCustomerRequestDTO.model';
+import { SaveGtTransactionInFromCustomerResponseDTO } from 'src/sm_client/app/common/dataservice/dto/saveGtTransactionInFromCustomerResponseDTO.model';
+import { SaveGtTransactionInFromSupplierRequestDTO } from 'src/sm_client/app/common/dataservice/dto/saveGtTransactionInFromSupplierRequestDTO.model';
+import { SaveGtTransactionInFromSupplierResponseDTO } from 'src/sm_client/app/common/dataservice/dto/saveGtTransactionInFromSupplierResponseDTO.model';
+import { SaveGtTransactionInTransferInResponseDTO } from 'src/sm_client/app/common/dataservice/dto/saveGtTransactionInTransferInResponseDTO.model';
+import { SaveGtTransactionInTransferInRequestDTO } from 'src/sm_client/app/common/dataservice/service/saveGtTransactionInTransferInRequestDTO.model';
+
+const AP = new WeakMap();
+
+export type CheckInTransactionDomainEventTypes = 
+    'UPDATE_LANG' |
+    'GT_TRANSACTION_DATA_FETCHED' |
+    'GT_CANCEL_TRANSACTION_CHECK_IN' |
+    'GT_TRANSACTION_DATA_FETCHED'|
+    'CLEAR_IN_FROM_SUPPLIER_ITEM_SPECIFIC_DATA' |
+    'GT_TRANSACTION_DATA_FETCHED'
+    ;
+
+export type ListRequestDTO = 
+    GetTransactionInFromCustomerListRequestDTO |
+    GetTransactionInFromSupplierListRequestDTO |
+    GetTransactionInFromTransferListRequestDTO |
+    GetTransactionInByEmployeeListRequestDTO;
+
+export type ListResponseDTO = 
+    GetTransactionInFromSupplierListResponseDTO |
+    GetTransactionInFromTransferListResponseDTO |
+    GetTransactionInByEmployeeListResponseDTO |
+    GetTransactionInFromCustomerListResponseDTO;
+
+export type TransactionListDTO = 
+    GtTransactionInFromSupplierDTO[] |
+    GtTransactionInFromTransferDTO[] |
+    GtTransactionInByEmployeeRequestDTO[] |
+    GtTransactionInFromCustomerDTO[]
+;
+
+
+export type TransactionListDTOExt = 
+    TransactionListDTO & {
+    gtLocationList?: GtLocationResponseDTO[]
+};
+
+export type TransactionInRequestDTO = 
+    SaveGtTransactionInFromSupplierRequestDTO |
+    SaveGtTransactionInTransferInRequestDTO |
+    SaveGtTransactionInByEmployeeRequestDTO |
+    SaveGtTransactionInFromCustomerRequestDTO
+;
+
+export type TransactionInResponseDTO = 
+    SaveGtTransactionInFromSupplierResponseDTO |
+    SaveGtTransactionInTransferInResponseDTO |
+    GtTransactionInByEmployeeResponseDTO |
+    SaveGtTransactionInFromCustomerResponseDTO
+;
+
+export type FailsAndAdvisoryList = 
+{
+    failsList?: Map<String, Map<String, String>>,
+    advisoryList?: Map<String, Map<String, String>>,
+};
+
+export type GtAssetToStockRoomSaveUpdateDeleteRequestDTOExt = 
+    GtAssetToStockRoomSaveUpdateDeleteRequestDTO & {
+        locations?: GtLocationResponseDTO[]
+};
+
+export interface FieldLabels 
+{
+    location: string,
+    calDueDate: string,
+    certificateNum: string,
+    customerNumber: string,
+    owningContract: string,
+}
+
+export interface MapObject 
+{
+    [index: string]: Map<string, string>,
+}
+
+export interface ArrayObject 
+{
+    [index: string]: Array<string>,
+}
+
+@Injectable({
+    providedIn: 'root'
+})
+export class CheckInTransactionDomain extends EventQueueService<CheckInTransactionDomainEventTypes, any> implements DomainInterface {
+    screenName: string;
+    statusList: any[];
+    recordEdited: boolean;
+    originalGridData: any[];
+    currentRecordIndex: number;
+    currentSelectedRecord: {};
+    preventDefaultGridData: GtPreventMaintenance[];
+    gtSetup: GtType;
+    gtPwAdmin: GtPwadmin;
+    requestingEmployee: FindFormLoginIdDTO;
+    invalidHeader: boolean;
+    currentUserData: FindFormLoginIdDTO;
+    transactionTreeData: TransactionListDTOExt;
+    originalTreeListData: GtType[];
+    selectedRows: GtType[];
+    header: FindFormLoginIdDTO;
+    treeListContainer: string;
+    businessUnit: string;
+    stateChanging: boolean;
+    invalidPassword: boolean;
+    gtLocationList: GtLocationResponseDTO[];
+
+    constructor() {
+        super();
+        this.screenName = "";
+        this.statusList = [];
+        this.clear();
+    }
+
+    onBusinessUnitUpdated(userData: any) {
+        this.businessUnit = userData.businessUnit;
+    }
+
+    shouldClear(userData: any): boolean {
+        return !userData || !this.businessUnit || this.businessUnit !== userData.businessUnit;
+    }
+
+    clear () {
+        AP.set(this, {});
+        this.recordEdited = false;
+        this.originalGridData = [];
+        this.currentRecordIndex = 0;
+        this.currentSelectedRecord = {};
+        this.preventDefaultGridData = [];
+        this.gtSetup = {};
+        this.gtPwAdmin = {};
+        this.requestingEmployee = {};
+        this.invalidHeader = true;
+        this.currentUserData = {};
+        this.transactionTreeData = [];
+        this.originalTreeListData = [];
+        this.selectedRows = [];
+        this.header = {};
+        this.treeListContainer = '';
+        this.gtLocationList = [];
+    }
+
+    clearTab() {
+        this.recordEdited = false;
+        this.originalGridData = [];
+        this.currentRecordIndex = 0;
+        this.currentSelectedRecord = 0;
+        this.invalidHeader = true;
+    }
+
+    dumpToLog () {
+        $log.info( 'checkInTransactionDomain ', AP.get( this ) );
+    }
+}
