@@ -1,143 +1,222 @@
+<!-- --ignore-html-conversion -->
 <div id="tab_identification" class="white-bk" style="padding:20px">
     <div id="ItemMasterQueryParentId" class="white-bk">
         <div class="row margin-btn-rows">
             <div class="col-sm-12 col-md-12">
                 <div class="pull-right">
-                    <span ng-if="vm.showChildBUCheckBox()"><div dx-check-box='{value: false, text: vm.vari[0].INCLUDE_CHILD_BU}' ng-model="vm.itemmasterdomain.queryObj.usingChildren" class="dx-check-box-font-fix"></div></span>
-                    <div dx-check-box="{ value: true, text: vm.vari[0].ACTIVE, bindingOptions: { disabled: 'vm.isFromUIConfig' } }" ng-model="vm.itemmasterdomain.queryObj.activeDeactive"></div>
-                    <button class="btn btn-md  btn-default" ng-disabled="vm.isFromUIConfig" ng-click="vm.clear()">{{ vm.vari[0].CLEAR }}</button>
-                    <button class="btn btn-md  btn-primary" ng-disabled="vm.isFromUIConfig" ng-click="vm.performQuery()">{{ vm.vari[0].OK }}</button>
+                    <span *ngIf="!domain.isBuIndependent() && showChildBUCheckBox()">
+                        <dx-check-box [(value)]="domain.queryData.usingChildren" text={{vari[0].INCLUDE_CHILD_BU}}
+                                      class="dx-check-box-font-fix"></dx-check-box>
+                    </span>
+                    <dx-check-box [(value)]="domain.queryData.activeDeactive" [text]="vari[0]['ACTIVE']"
+                                  [disabled]="isFromUIConfig"></dx-check-box>
+
+                    <button class="btn btn-md  btn-default" [disabled]="isFromUIConfig"
+                            (click)="clear()">{{ vari[0].CLEAR }}</button>
+                    <button class="btn btn-md  btn-primary" [disabled]="isFromUIConfig"
+                            (click)="performQuery()">{{ vari[0].OK }}</button>
                 </div>
             </div>
         </div>
-        <tipadminuidrawer ng-show="vm.isFromUIConfig && vm.userData.isWebAdmin" sortable-obptions="vm.sortableOptionsAdminDrawer"
-            elements-array="vm.adminDrawerView" lang="vm.vari[0]" is-visible="true"></tipadminuidrawer>
-        
+        <tip-admin-ui-drawer
+                connectWith="#ItemMasterQueryParentId .tipitem"
+                [elementsArray]="adminDrawerView"
+                [isVisible]="true"
+                [lang]="vari[0]"
+                *ngIf="isFromUIConfig && userData.isWebAdmin"
+                [sortableOptions]="sortableOptionsAdminDrawer">
+        </tip-admin-ui-drawer>
 
-        <div class="row" ng-keyup="$event.keyCode == 13 && vm.performQuery()">
-            <div class="col-md-4" ng-if="vm.isFromUIConfig || (vm.generalView && vm.generalView.length > 0)">
-                <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsGeneralView" ng-model="vm.generalView" ng-if="vm.isFromUIConfig || (vm.generalView && vm.generalView.length > 0)">
-                    <div ng-class="{'form-group col-md-12': element.width == null && element.isVisible,'form-group {{element.width}}': element.width != null && element.isVisible}"
-                        ng-if="element.isVisible" ng-repeat="element in vm.generalView">
-                        <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
+
+        <div class="row" ng-keyup="$event.keyCode == 13 && performQuery()">
+            <div class="col-md-4">
+                <tip-ui-sortable
+                        connectWith="#ItemMasterQueryParentId .tipitem"
+                        className="row tipitem margin-betn-divs"
+                        [(list)]="generalView"
+                        [options]="sortableOptionsGeneralView"
+                        *ngIf="isFromUIConfig || (generalView && generalView.length > 0)">
+                    <div *ngFor="let element of generalView"
+                         class="tip-ui-sortable-item {{element.width}}"
+                         [ngClass]="{'form-group col-md-12': element.width == null && element.isVisible,'form-group {{element.width}}': element.width != null && element.isVisible}">
+                        <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
                     </div>
                     <div style="clear: both;"></div>
-                </div>
+                </tip-ui-sortable>
             </div>
-            <div class="col-md-4" ng-if="vm.isFromUIConfig || (vm.revisionView && vm.revisionView.length > 0) || (vm.durationView && vm.durationView.length > 0) || (vm.temperatureControlView && vm.temperatureControlView.length > 0) || (vm.traceView && vm.traceView.length > 0) || (vm.extraView && vm.extraView.length > 0) || (vm.exportView && vm.exportView.length > 0)" >
-                <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsRevisionView" ng-model="vm.revisionView" ng-if="vm.isFromUIConfig || (vm.revisionView && vm.revisionView.length > 0)">
-                    <div ng-class="{'form-group col-md-12': element.width == null && element.isVisible,'form-group {{element.width}}': element.width != null && element.isVisible}"
-                        ng-if="element.isVisible" ng-repeat="element in vm.revisionView">
-                        <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
+            <div class="col-md-4"
+                 *ngIf="isFromUIConfig || (revisionView && revisionView.length > 0) || (durationView && durationView.length > 0)
+                 || (temperatureControlView && temperatureControlView.length > 0) || (traceView && traceView.length > 0)
+                 || (extraView && extraView.length > 0) || (exportView && exportView.length > 0)">
+
+                <tip-ui-sortable
+                        connectWith="#ItemMasterQueryParentId .tipitem"
+                        className="row tipitem margin-betn-divs"
+                        [(list)]="revisionView"
+                        [options]="sortableOptionsRevisionView"
+                        *ngIf="isFromUIConfig || (revisionView && revisionView.length > 0)">
+                    <div *ngFor="let element of revisionView"
+                         class="tip-ui-sortable-item {{element.width}}"
+                         [ngClass]="{'form-group col-md-12': element.width == null && element.isVisible,'form-group {{element.width}}': element.width != null && element.isVisible}">
+                        <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
                     </div>
                     <div style="clear: both;"></div>
-                </div>
-                <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsDurationView" ng-model="vm.durationView" ng-if="vm.isFromUIConfig || (vm.durationView && vm.durationView.length > 0)">
-                    <div ng-class="{'form-group col-md-12': element.width == null && element.isVisible,'form-group {{element.width}}': element.width != null && element.isVisible}"
-                        ng-if="element.isVisible" ng-repeat="element in vm.durationView">
-                        <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
+                </tip-ui-sortable>
+                <tip-ui-sortable
+                        connectWith="#ItemMasterQueryParentId .tipitem"
+                        className="row tipitem margin-betn-divs"
+                        [(list)]="durationView"
+                        [options]="sortableOptionsDurationView"
+                        *ngIf="isFromUIConfig || (durationView && durationView.length > 0)">
+                    <div *ngFor="let element of durationView"
+                         class="tip-ui-sortable-item {{element.width}}"
+                         [ngClass]="{'form-group col-md-12': element.width == null && element.isVisible,'form-group {{element.width}}': element.width != null && element.isVisible}">
+                        <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
                     </div>
                     <div style="clear: both;"></div>
-                </div>
-                <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsTemperatureControlView" ng-model="vm.temperatureControlView" ng-if="vm.isFromUIConfig || (vm.temperatureControlView && vm.temperatureControlView.length > 0)">
-                    <div ng-class="{'form-group col-md-12': element.width == null && element.isVisible,'form-group {{element.width}}': element.width != null && element.isVisible}"
-                        ng-if="element.isVisible" ng-repeat="element in vm.temperatureControlView">
-                        <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
+                </tip-ui-sortable>
+                <tip-ui-sortable
+                        connectWith="#ItemMasterQueryParentId .tipitem"
+                        className="row tipitem margin-betn-divs"
+                        [(list)]="temperatureControlView"
+                        [options]="sortableOptionsTemperatureControlView"
+                        *ngIf="isFromUIConfig || (temperatureControlView && temperatureControlView.length > 0)">
+                    <div *ngFor="let element of temperatureControlView"
+                         class="tip-ui-sortable-item {{element.width}}"
+                         [ngClass]="{'form-group col-md-12': element.width == null && element.isVisible,'form-group {{element.width}}': element.width != null && element.isVisible}">
+                        <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
                     </div>
                     <div style="clear: both;"></div>
-                </div>
-                <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsTraceView" ng-model="vm.traceView" ng-if="vm.isFromUIConfig || (vm.traceView && vm.traceView.length > 0)">
-                    <div ng-class="{'form-group col-md-12': element.width == null && element.isVisible,'form-group {{element.width}}': element.width != null && element.isVisible}"
-                        ng-if="element.isVisible" ng-repeat="element in vm.traceView">
-                        <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
+                </tip-ui-sortable>
+                <tip-ui-sortable
+                        connectWith="#ItemMasterQueryParentId .tipitem"
+                        className="row tipitem margin-betn-divs"
+                        [(list)]="traceView"
+                        [options]="sortableOptionsTraceView"
+                        *ngIf="isFromUIConfig || (traceView && traceView.length > 0)">
+                    <div *ngFor="let element of traceView"
+                         class="tip-ui-sortable-item {{element.width}}"
+                         [ngClass]="{'form-group col-md-12': element.width == null && element.isVisible,'form-group {{element.width}}': element.width != null && element.isVisible}">
+                        <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
                     </div>
                     <div style="clear: both;"></div>
-                </div>
-                <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsExtraView" ng-model="vm.extraView" ng-if="vm.isFromUIConfig || (vm.extraView && vm.extraView.length > 0)">
-                    <div ng-class="{'form-group col-md-12': element.width == null && element.isVisible,'form-group {{element.width}}': element.width != null && element.isVisible}"
-                        ng-if="element.isVisible" ng-repeat="element in vm.extraView">
-                        <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
+                </tip-ui-sortable>
+                <tip-ui-sortable
+                        connectWith="#ItemMasterQueryParentId .tipitem"
+                        className="row tipitem margin-betn-divs"
+                        [(list)]="extraView"
+                        [options]="sortableOptionsExtraView"
+                        *ngIf="isFromUIConfig || (extraView && extraView.length > 0)">
+                    <div *ngFor="let element of extraView"
+                         class="tip-ui-sortable-item {{element.width}}"
+                         [ngClass]="{'form-group col-md-12': element.width == null && element.isVisible,'form-group {{element.width}}': element.width != null && element.isVisible}">
+                        <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
                     </div>
                     <div style="clear: both;"></div>
-                </div>
-                <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsExportView" ng-model="vm.exportView" ng-if="vm.isFromUIConfig || (vm.exportView && vm.exportView.length > 0)">
-                    <div ng-class="{'form-group col-md-12': element.width == null && element.isVisible,'form-group {{element.width}}': element.width != null && element.isVisible}"
-                        ng-if="element.isVisible" ng-repeat="element in vm.exportView">
-                        <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
+                </tip-ui-sortable>
+                <tip-ui-sortable
+                        connectWith="#ItemMasterQueryParentId .tipitem"
+                        className="row tipitem margin-betn-divs"
+                        [(list)]="exportView"
+                        [options]="sortableOptionsExportView"
+                        *ngIf="isFromUIConfig || (exportView && exportView.length > 0)">
+                    <div *ngFor="let element of exportView"
+                         class="tip-ui-sortable-item {{element.width}}"
+                         [ngClass]="{'form-group col-md-12': element.width == null && element.isVisible,'form-group {{element.width}}': element.width != null && element.isVisible}">
+                        <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
                     </div>
                     <div style="clear: both;"></div>
-                </div>
+                </tip-ui-sortable>
             </div>
-            <div class="col-md-4" ng-if="vm.isFromUIConfig || (vm.riPlanningView && vm.riPlanningView.length > 0) || (vm.softwareTypeView && vm.softwareTypeView.length > 0) || (vm.itemTypeVieww && vm.itemTypeView.length > 0) || (vm.prvntWoCloseView && vm.prvntWoCloseView.length > 0) || (vm.snControlView && vm.snControlView.length > 0)">
-                <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsRiPlanningView" ng-model="vm.riPlanningView" ng-if="vm.isFromUIConfig || (vm.riPlanningView && vm.riPlanningView.length > 0)">
-                    <div ng-class="{'form-group col-md-12': element.width == null && element.isVisible,'form-group {{element.width}}': element.width != null && element.isVisible}"
-                        ng-if="element.isVisible" ng-repeat="element in vm.riPlanningView">
-                        <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
+            <div class="col-md-4"
+                 *ngIf="isFromUIConfig || (riPlanningView && riPlanningView.length > 0) || (softwareTypeView && softwareTypeView.length > 0) || (itemTypeView && itemTypeView.length > 0) || (prvntWoCloseView && prvntWoCloseView.length > 0) || (snControlView && snControlView.length > 0)">
+
+                <tip-ui-sortable
+                        connectWith="#ItemMasterQueryParentId .tipitem"
+                        className="row tipitem margin-betn-divs"
+                        [(list)]="riPlanningView"
+                        [options]="sortableOptionsRiPlanningView"
+                        *ngIf="isFromUIConfig || (riPlanningView && riPlanningView.length > 0)">
+                    <div *ngFor="let element of riPlanningView"
+                         class="tip-ui-sortable-item {{element.width}}"
+                         [ngClass]="{'form-group col-md-12': element.width == null && element.isVisible,'form-group {{element.width}}': element.width != null && element.isVisible}">
+                        <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
                     </div>
                     <div style="clear: both;"></div>
-                </div>
-                <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsSoftwareTypeView" ng-model="vm.softwareTypeView" ng-if="vm.isFromUIConfig || (vm.softwareTypeView && vm.softwareTypeView.length > 0)">
-                    <div ng-class="{'form-group col-md-12': element.width == null && element.isVisible,'form-group {{element.width}}': element.width != null && element.isVisible}"
-                        ng-if="element.isVisible" ng-repeat="element in vm.softwareTypeView">
-                        <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
+                </tip-ui-sortable>
+                <tip-ui-sortable
+                        connectWith="#ItemMasterQueryParentId .tipitem"
+                        className="row tipitem margin-betn-divs"
+                        [(list)]="softwareTypeView"
+                        [options]="sortableOptionsSoftwareTypeView"
+                        *ngIf="isFromUIConfig || (softwareTypeView && softwareTypeView.length > 0)">
+                    <div *ngFor="let element of softwareTypeView"
+                         class="tip-ui-sortable-item {{element.width}}"
+                         [ngClass]="{'form-group col-md-12': element.width == null && element.isVisible,'form-group {{element.width}}': element.width != null && element.isVisible}">
+                        <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
                     </div>
                     <div style="clear: both;"></div>
-                </div>
-                <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsItemTypeView" ng-model="vm.itemTypeView" ng-if="vm.isFromUIConfig || (vm.itemTypeView && vm.itemTypeView.length > 0)">
-                    <div ng-class="{'form-group col-md-12': element.width == null && element.isVisible,'form-group {{element.width}}': element.width != null && element.isVisible}"
-                        ng-if="element.isVisible" ng-repeat="element in vm.itemTypeView">
-                        <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
+                </tip-ui-sortable>
+                <tip-ui-sortable
+                        connectWith="#ItemMasterQueryParentId .tipitem"
+                        className="row tipitem margin-betn-divs"
+                        [(list)]="itemTypeView"
+                        [options]="sortableOptionsItemTypeView"
+                        *ngIf="isFromUIConfig || (itemTypeView && itemTypeView.length > 0)">
+                    <div *ngFor="let element of itemTypeView"
+                         class="tip-ui-sortable-item {{element.width}}"
+                         [ngClass]="{'form-group col-md-12': element.width == null && element.isVisible,'form-group {{element.width}}': element.width != null && element.isVisible}">
+                        <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
                     </div>
                     <div style="clear: both;"></div>
-                </div>
-                <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsPrvntWoCloseView" ng-model="vm.prvntWoCloseView" ng-if="vm.isFromUIConfig || (vm.prvntWoCloseView && vm.prvntWoCloseView.length > 0)">
-                    <div ng-class="{'form-group col-md-12': element.width == null && element.isVisible,'form-group {{element.width}}': element.width != null && element.isVisible}"
-                        ng-if="element.isVisible" ng-repeat="element in vm.prvntWoCloseView">
-                        <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
+                </tip-ui-sortable>
+                <tip-ui-sortable
+                        connectWith="#ItemMasterQueryParentId .tipitem"
+                        className="row tipitem margin-betn-divs"
+                        [(list)]="prvntWoCloseView"
+                        [options]="sortableOptionsPrvntWoCloseView"
+                        *ngIf="isFromUIConfig || (prvntWoCloseView && prvntWoCloseView.length > 0)">
+                    <div *ngFor="let element of prvntWoCloseView"
+                         class="tip-ui-sortable-item {{element.width}}"
+                         [ngClass]="{'form-group col-md-12': element.width == null && element.isVisible,'form-group {{element.width}}': element.width != null && element.isVisible}">
+                        <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
                     </div>
                     <div style="clear: both;"></div>
-                </div>
-                <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsSnControlView" ng-model="vm.snControlView" ng-if="vm.isFromUIConfig || (vm.snControlView && vm.snControlView.length > 0)">
-                    <div ng-class="{'form-group col-md-12': element.width == null && element.isVisible,'form-group {{element.width}}': element.width != null && element.isVisible}"
-                        ng-if="element.isVisible" ng-repeat="element in vm.snControlView">
-                        <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
+                </tip-ui-sortable>
+
+                <tip-ui-sortable
+                        connectWith="#ItemMasterQueryParentId .tipitem"
+                        className="row tipitem margin-betn-divs"
+                        [(list)]="snControlView"
+                        [options]="sortableOptionsSnControlView"
+                        *ngIf="isFromUIConfig || (snControlView && snControlView.length > 0)">
+                    <div *ngFor="let element of snControlView"
+                         class="tip-ui-sortable-item {{element.width}}"
+                         [ngClass]="{'form-group col-md-12': element.width == null && element.isVisible,'form-group {{element.width}}': element.width != null && element.isVisible}">
+                        <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
                     </div>
                     <div style="clear: both;"></div>
-                </div>
+                </tip-ui-sortable>
             </div>
         </div>
     </div>
 </div>
 
-
-<!-- Warning Modal -->
-<div class="modal" id="warningMess" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
-    <div class="modal-dialog" role="document" style="margin-top: 160px;">
-        <div class="modal-content">
-            <div class="modal-body" style="white-space:pre-line;">
-                {{vm.warningMessage}}
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-primary" ng-click="vm.closeWarning()" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK}}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK}}</div></button>
-            </div>
-        </div>
-    </div>
-</div>
-
-<tippartnumberfindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.findFormLoaded.partNumberFindForm" style="z-index: 1070;"></tippartnumberfindform>
-
-<tipproductgroupfindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.findFormLoaded.productGroupFindForm" style="z-index: 1070;"></tipproductgroupfindform>
-
-<tipproductsubgroupfindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.findFormLoaded.productSubGroupFindForm" style="z-index: 1070;"></tipproductsubgroupfindform>
-
-<tiproutecodefindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.findFormLoaded.routeCodeFindForm" style="z-index: 1070;"></tiproutecodefindform>
-
-<tippartgroupfindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.findFormLoaded.partGroupFindForm" style="z-index: 1070;"></tippartgroupfindform>
-
-<tipfactoryfindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.findFormLoaded.factoryFindForm" style="z-index: 1070;"></tipfactoryfindform>
-
-<tipcommodityfindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.findFormLoaded.commodityFindForm" style="z-index: 1070;"></tipcommodityfindform>
-
-<tippartcriticalityfindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.findFormLoaded.partCriticalityFindForm" style="z-index: 1070;"></tippartcriticalityfindform>
-
-<tipdatasegmentfindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.findFormLoaded.dataSegment" style="z-index: 1070;"></tipdatasegmentfindform>
+<tip-part-number-find-form [lang]="vari[0]" *ngIf="partNumberFindForm.componentLoaded"
+                           (onOkClicked)="partNumberFindFormGridClickOK($event)"></tip-part-number-find-form>
+<tip-product-group-find-form [lang]="vari[0]" *ngIf="productGroupFindForm.componentLoaded"
+                             (onOkClicked)="productGroupFindFormGridClickOK($event)"></tip-product-group-find-form>
+<tip-product-sub-group-find-form [lang]="vari[0]" *ngIf="productSubGroupFindForm.componentLoaded"
+                                 (onOkClicked)="productSubGroupFindFormGridClickOK($event)"></tip-product-sub-group-find-form>
+<tip-route-code-find-form [lang]="vari[0]" *ngIf="routeCodeFindForm.componentLoaded"
+                          (onOkClicked)="routeCodeFindFormGridClickOK($event)"></tip-route-code-find-form>
+<tip-part-group-find-form [lang]="vari[0]" *ngIf="partGroupFindForm.componentLoaded"
+                          (onOkClicked)="partGroupFindFormGridClickOK($event)"></tip-part-group-find-form>
+<tip-factory-find-form [lang]="vari[0]" *ngIf="factoryFindForm.componentLoaded"
+                       (onOkClicked)="factoryFindFormGridClickOK($event)"></tip-factory-find-form>
+<tip-commodity-find-form [lang]="vari[0]" *ngIf="commodityFindForm.componentLoaded"
+                         (onOkClicked)="commodityFindFormGridClickOK($event)"></tip-commodity-find-form>
+<tip-part-criticality-find-form [lang]="vari[0]" *ngIf="partCriticalityFindForm.componentLoaded"
+                                (onOkClicked)="partCriticalityFindFormGridClickOK($event)"></tip-part-criticality-find-form>
+<tip-data-segment-find-form [lang]="vari[0]" *ngIf="dataSegmentFindForm.componentLoaded"
+                            (onOkClicked)="dataSegmentFindFormGridClickOK($event)"></tip-data-segment-find-form>

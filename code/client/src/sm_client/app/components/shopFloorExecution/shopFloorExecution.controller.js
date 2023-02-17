@@ -1,4 +1,4 @@
-// LINT_TAG 12C4A8DDAFB9ADA1AACCD3F50CEAEF82A80E9F6491AE306CE9F77BA9A298642B
+// LINT_TAG C5556CF561593637683AAD40219331847D16079871E209703DABEAE97EFE88A7
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -14854,7 +14854,9 @@ class ShopFloorExecutionController extends ComponentController {
         this.updateBatchLockStatus(0, false);
         this.setCurrentBatchSerialNumbers();
         let orderQty = !this.objectIsEmpty(groupManagementInfo) ? groupManagementInfo.workOrderQty : this.domain.orderQty;
-        if (!this.domain.workOrderSerializable) {
+        if (orderQty === 1) {
+            this.domain.currentSelectedBatch.quantity = 1;
+        } else if (!this.domain.workOrderSerializable) {
             this.domain.currentSelectedBatch.quantity = this.domain.nonSerializedWorkingQty === null ? orderQty - this.domain.totalBatchQty : this.domain.nonSerializedWorkingQty;
         }
 

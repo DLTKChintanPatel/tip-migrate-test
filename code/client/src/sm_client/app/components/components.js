@@ -28,7 +28,7 @@ import './codeMaintenance/codeMaintenance';
 //import './codeMaintenance/operationCodeOld/operationCode';
 import './codeMaintenance/specificInstruction/specificInstruction';
 // import './codeMaintenance/ipCommonCriteria1/ipCommonCriteria';
-import './codeMaintenance/itemMaster/itemMaster';
+//import './codeMaintenance/itemMaster/itemMaster';
 import './auditAdministration/auditAdministration';
 // import './correctiveAction/correctiveAction';
 import './sourceInspection/sourceInspection';
@@ -211,7 +211,7 @@ export default angular.module('app.components', [
     'app.datasegment',
     //'app.approvalgroup',
     //'app.workinstruction',
-    'app.itemmaster',
+    //'app.itemmaster',
     // error.name,
     'angularjs-dropdown-multiselect',
     'app.accessControl',

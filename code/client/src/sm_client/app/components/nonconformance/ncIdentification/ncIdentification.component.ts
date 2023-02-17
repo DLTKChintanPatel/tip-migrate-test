@@ -2835,7 +2835,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
     workOrderModified(): void {
         if (!this.dataLoading && !this.getIsStatusViewOnly()) {
             if (this.ncRecord.workOrder) {
-                let params = {
+                let params: WorkOrderRequestDTO = {
                     "workOrder":    this.ncRecord.workOrder,
                     "businessUnit": this.userData.businessUnit
                 };
@@ -2857,7 +2857,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                             this.dataModified();
                         }, 600);
                         this.loadPartNumberDetails(workOrder.partNumber);
-                        this.tipSharedService.dataService.changeWorkOrderStatusToWIPIfRel(params).then(response => {
+                        this.ncIdentificationService.changeWorkOrderStatusToWIPIfRel(params).subscribe(response => {
                             if (!response.message) {
                                 if (this.workOrder.workOrderStatus == 'REL') {
                                     this.workOrder.workOrderStatus = 'WIP';

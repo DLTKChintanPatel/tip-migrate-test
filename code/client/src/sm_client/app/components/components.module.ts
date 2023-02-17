@@ -119,6 +119,7 @@ import { AuditProcessModule } from "./auditProcess/auditProcess.module";
 import { CommonCalibrationModule } from "./codeMaintenance/commonCalibrationAngular/commonCalibration.module";
 import { IpInspectModule } from "./ipInspect/ipInspect.module";
 import { CharManagementModule } from "./charManagement/charManagement.module";
+import {ItemMasterModule} from "./codeMaintenance/itemMaster/itemMaster.module";
 import { RiCommonCriteriaModule } from "./riAdministration/riCommonCriteria/riCommonCriteria.module";
 
 
@@ -246,6 +247,7 @@ import { RiCommonCriteriaModule } from "./riAdministration/riCommonCriteria/riCo
     IpInspectModule,
     CharManagementModule,
     FailureModeEffectsModule,
+    ItemMasterModule,
     RiCommonCriteriaModule,
   ],
   entryComponents: []
