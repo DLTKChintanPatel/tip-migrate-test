@@ -735,7 +735,10 @@ export class NcClosureComponent extends NonconformanceCommonController implement
         for (let i = 0; i < this.ncData.nclinesCls.length; i++) {
             physicalQty = physicalQty + this.ncData.nclinesCls[i].physicalQty;
         }
-        if (this.compareDecimalGreater(physicalQty, this.ncRecord.ncQtyNc)) {
+        //TWJ-9488 - removed changes from TWJ-8783 and changed to use parseFloat.
+        //The commented out EPSILON line was part of the original code
+        // physicalQty = Math.round((physicalQty + Number.EPSILON) * 100) / 100;
+        if (parseFloat(physicalQty.toFixed(6)) > parseFloat(this.ncRecord.ncQtyNc.toFixed(6))) {
             return true;
         } else {
             return false;
