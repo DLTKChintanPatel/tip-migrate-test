@@ -7,7 +7,7 @@ import * as Globalize from 'jquery/globalize';
 import * as dx from 'devextreme/dist/js/dx.all';
 import Grid from '../../grid/grid';
 import ipTypeListComponent from './ipTypeList.component';
-import ipTypeListService from './ipTypeList.svc';
+import ipTypeListService from './ipTypeList.service';
 
 let ipTypeList = angular.module('ipTypeList', [
 	'ui.router','dx','ngSanitize','app.common', 'grid'

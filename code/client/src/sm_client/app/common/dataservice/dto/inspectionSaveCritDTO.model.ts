@@ -10,4 +10,5 @@ export interface InspectionSaveCritDTO extends InspectionCriteriaDTO {
     overrideComments?: string;
     overrideAttachmentGrp?: number;
     whoApprovedOverride?: string;
+    riResultPk?:number;
 }

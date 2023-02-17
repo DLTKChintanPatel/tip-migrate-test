@@ -1,10 +1,16 @@
+<!-- --ignore-html-conversion -->
 <!--traceable record view -->
-<div role="tabpanel" class="tab-pane active" ng-if="vm.traceableRecord" id="tab_ipInspectResult">
+<div role="tabpanel" class="tab-pane active" *ngIf="traceableRecord" id="tab_ipInspectResult">
     <div id="IPInspectResult" class="white-bk">
         <div class="col-xs-12 col-md-4" style="padding-top:10px">
-            <div class="tipitem margin-betn-divs" style="border:0px" ng-model="vm.traceableView1">
-                <div class="form-group col-xs-12" ng-repeat="element in vm.traceableView1">
-                    <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
+            <!-- <div class="tipitem margin-betn-divs" style="border:0px" [(ngModel)]="traceableView1">
+                <div class="form-group col-xs-12" *ngFor="let element of traceableView1">
+                    <tipqaui element="element" lang="vari[0]"></tipqaui>
+                </div>
+            </div> -->
+            <div class="tipitem margin-betn-divs" style="border:0px">
+                <div class="{'form-group  col-xs-12 }" *ngFor="let element of traceableView1">
+                    <tip-qa-ui [element]="element" [lang]="vari[0]"></tip-qa-ui>
                 </div>
             </div>
         </div>
@@ -13,26 +19,37 @@
                     <div class="col-xs-12" style="padding-top:10px">
                         <div class="row pull-right" style="margin-right: 0px">
                             <button type="button" class="btn btn-default"
-                                ng-click="vm.openZoomMemo('inspRemMemoTraceable');" style="pointer-events: auto; cursor:pointer">
+                                (click)="openZoomMemo('inspRemMemoTraceable');" style="pointer-events: auto; cursor:pointer">
                                 <i class="glyphicon glyphicon-fullscreen noMargin"></i>
                             </button>
                         </div>
-                        <label>{{vm.vari[0].INSPECTOR_REMARKS}}</label>
+                        <label>{{vari[0].INSPECTOR_REMARKS}}</label>
                     </div>
                 </div>
             <div class="col-xs-12">
                 <div class="col-xs-12" id="resultInstructionsContainer">
-                    <!-- <textarea ng-change="vm.updateInstructionRemarks()" id="instructionsMemo" ng-readonly="!vm.canEditIP() || (vm.domain.inspectDetails.ipRec.inspStatus == 'C' && this.domain.inspectDetails.ipPwadmin.editClosedInsp == 'F')" ng-model="vm.currentInspectorRemarks" class="form-control textarea-smaller" rows="5"></textarea> -->
-                    <div id="inspRemMemoContainer" dx-html-editor="vm.getEditorConfigForInspRem()"
-                    ng-focus="vm.helpModalListener(vm.vari[0].INSPECTOR_REMARKS, 'Inspectors_Remarks', 'a1c309474a6f028812068e8e9b90a1e3082b9016b803f60cf51ab2bec36a6201:0')" ></div>
-                    <attachmentbar  settings="vm.inspectorRemarksAttachSettings" save-parent="vm.saveinspectorRemarksAttachments(attachmentGrp)"></attachmentbar>
+                    <div (focus)="helpModalListener(vari[0].INSPECTOR_REMARKS, 'Inspectors_Remarks', 'a1c309474a6f028812068e8e9b90a1e3082b9016b803f60cf51ab2bec36a6201:0')">
+                        <dx-html-editor #inspectorRemarksEditor
+                            [(value)]="currentInspectorRemarks"
+                        ></dx-html-editor>
+                    </div>
+                    <tip-attachment-bar 
+                        [vari]="vari"
+                        [(settings)]="inspectorRemarksAttachSettings"
+                        (saveAttachmentGrp)="saveinspectorRemarksAttachments($event)">
+                    </tip-attachment-bar>
                 </div>
             </div>
         </div>
         <div class="col-xs-12 col-md-4" style="padding-top:10px">
-            <div class="tipitem margin-betn-divs" style="border:0px" ng-model="vm.traceableView2">
-                <div class="form-group col-xs-12" ng-repeat="element in vm.traceableView2">
-                    <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
+            <!-- <div class="tipitem margin-betn-divs" style="border:0px" [(ngModel)]="traceableView2">
+                <div class="form-group col-xs-12" *ngFor="let element of traceableView2">
+                    <tipqaui element="element" lang="vari[0]"></tipqaui>
+                </div>
+            </div> -->
+            <div class="tipitem margin-betn-divs" style="border:0px">
+                <div class="{'form-group  col-xs-12 }" *ngFor="let element of traceableView2">
+                    <tip-qa-ui [element]="element" [lang]="vari[0]"></tip-qa-ui>
                 </div>
             </div>
         </div>
@@ -40,171 +57,187 @@
         <div class="row margin-btn-rows">
             <div class="col-md-4">
                 <div class="col-md-6" style="padding-top:10px" >
-                    <button type="button" ng-click="vm.addStandardRemarks()" ng-disabled="!vm.canEditIP() || (vm.domain.inspectDetails.ipRec.inspStatus == 'C' && this.domain.inspectDetails.ipPwadmin.editClosedInsp == 'F')" class="btn btn-primary " ng-attr-title="{{vm.vari[0].STANDARD_REMARKS}}"><div class="fixed-length" style="width: 125px; font-size:12px" >{{vm.vari[0].STANDARD_REMARKS}}</div></button>
+                    <button type="button" (click)="addStandardRemarks()" [disabled]="!canEditIP() || (domain?.inspectDetails?.ipRec?.inspStatus == 'C' && this.domain.inspectDetails?.ipPwadmin?.editClosedInsp == 'F')" class="btn btn-primary " attr.title="{{vari[0].STANDARD_REMARKS}}"><div class="fixed-length" style="width: 125px; font-size:12px" >{{vari[0].STANDARD_REMARKS}}</div></button>
                 </div>
                 <div class="col-md-6" style="padding-top:10px">
-                    <button type="button" class="btn btn-primary " ng-attr-title="{{vm.vari[0].AUDIT_TRAIL}}" ng-click="vm.showAuditTrail('IP', vm.domain.inspectDetails.ipRec.ipsn)" ng-hide="vm.userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'"><div class="fixed-length" style="width: 135px; font-size:12px">{{vm.vari[0].AUDIT_TRAIL}}</div></button>
+                    <button type="button" class="btn btn-primary " attr.title="{{vari[0].AUDIT_TRAIL}}" (click)="showIpAuditTrails()" *ngIf="!(userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F')"><div class="fixed-length" style="width: 135px; font-size:12px">{{vari[0].AUDIT_TRAIL}}</div></button>
                 </div>
                 <div class="col-md-6" style="padding-top:10px">
-                    <button type="button" class="btn btn-primary " ng-attr-title="{{vm.vari[0].PRINT_LABEL}}" ng-click="vm.printLabel()" ng-hide="vm.userData.consolidatedSecurityGroup.allowAcLabelPrint === 'F'" ng-disabled="!vm.allowPrintLabel || vm.inspectionViewOnly"><div class="fixed-length" style="width: 125px; font-size:12px">{{vm.vari[0].PRINT_LABEL}}</div></button>
+                    <button type="button" class="btn btn-primary " attr.title="{{vari[0].PRINT_LABEL}}" (click)="printLabel()" *ngIf="!(userData?.consolidatedSecurityGroup?.allowAcLabelPrint === 'F')" [disabled]="!allowPrintLabel || inspectionViewOnly"><div class="fixed-length" style="width: 125px; font-size:12px">{{vari[0].PRINT_LABEL}}</div></button>
                 </div>
                 <div class="col-md-6" style="padding-top:10px">
-                    <button type="button" class="btn btn-primary " ng-attr-title="{{vm.vari[0].IP_NC_HISTORY}}" ng-click="vm.openIpNcHist()"><div class="fixed-length" style="width: 135px;" style="font-size:12px">{{vm.vari[0].IP_NC_HISTORY}}</div></button>
+                    <button type="button" class="btn btn-primary " attr.title="{{vari[0].IP_NC_HISTORY}}" (click)="openIpNcHist()"><div class="fixed-length" style="width: 135px;" style="font-size:12px">{{vari[0].IP_NC_HISTORY}}</div></button>
                 </div>
             </div>
             <div class="col-md-4">
                 <div class="col-md-8" style="padding-top:10px">
-                    <button type="button" class="btn btn-primary btn-block" ng-click="vm.AcceptAllTraceable()" ng-attr-title="{{vm.vari[0].ACCEPT_ALL_OPEN_AND_COMPLETE}}" ng-disabled="!vm.canEditIP() || (vm.domain.woInfo.partIsOnHold =='T' && vm.domain.step.opControlInspection=='T' && vm.domain.preventIPInspectionCompletion ) || vm.domain.inspectDetails.ipRec.inspStatus == 'C' || vm.domain.inspectDetails.ipPwadmin.allowCompleteInspection == 'F' || vm.disableIpCompletionButtons"><div class="fixed-length" style="width: 100%; font-size:12px" >{{vm.vari[0].ACCEPT_ALL_OPEN_AND_COMPLETE}}</div></button>
+                    <button type="button" class="btn btn-primary btn-block" (click)="AcceptAllTraceable()" attr.title="{{vari[0].ACCEPT_ALL_OPEN_AND_COMPLETE}}" [disabled]="!canEditIP() || (domain.woInfo?.partIsOnHold =='T' && domain.step?.opControlInspection=='T' && domain.preventIPInspectionCompletion ) || domain?.inspectDetails?.ipRec?.inspStatus == 'C' || domain.inspectDetails?.ipPwadmin?.allowCompleteInspection == 'F' || disableIpCompletionButtons"><div class="fixed-length" style="width: 100%; font-size:12px" >{{vari[0].ACCEPT_ALL_OPEN_AND_COMPLETE}}</div></button>
                 </div>
-                <!-- ng-disabled="vm.isCreateNcDisable" -->
                 <div class="col-md-4" style="padding-top:10px">
-                    <button type="button" class="btn btn-primary btn-block" ng-attr-title="{{vm.vari[0].CREATE_NC}}" ng-click="vm.createNCFromIP()"  ng-disabled="vm.isCreateNcDisabled() || !vm.canEditIP() || (vm.domain.inspectDetails.ipRec.inspStatus == 'C' && this.domain.inspectDetails.ipPwadmin.editClosedInsp == 'F')"><div class="fixed-length" style="width: 100%;"div style="font-size:12px">{{vm.vari[0].CREATE_NC}}</div></button>
+                    <button type="button" class="btn btn-primary btn-block" attr.title="{{vari[0].CREATE_NC}}" (click)="createNCFromIP()"  [disabled]="isCreateNcDisabled() || !canEditIP() || (domain?.inspectDetails?.ipRec?.inspStatus == 'C' && this.domain.inspectDetails?.ipPwadmin?.editClosedInsp == 'F')"><div class="fixed-length" style="width: 100%;"div style="font-size:12px">{{vari[0].CREATE_NC}}</div></button>
                 </div>
                 <div class="col-md-8" style="padding-top:10px">
-                    <button type="button" class="btn btn-primary btn-block" ng-disabled="!vm.canEditIP() || vm.domain.inspectDetails.ipRec.inspStatus == 'C' || vm.domain.inspectDetails.ipPwadmin.allowCompleteInspection == 'F' || vm.disableIpCompletionButtons" ng-click="vm.completionsClick()" ng-attr-title="{{vm.vari[0].INSP_COMPLETE}}"><div class="fixed-length" style="width: 100%;" style="font-size:12px">{{vm.vari[0].INSP_COMPLETE}}</div></button>
+                    <button type="button" class="btn btn-primary btn-block" [disabled]="!canEditIP() || domain?.inspectDetails?.ipRec?.inspStatus == 'C' || domain.inspectDetails?.ipPwadmin?.allowCompleteInspection == 'F' || disableIpCompletionButtons" (click)="completionsClick()" attr.title="{{vari[0].INSP_COMPLETE}}"><div class="fixed-length" style="width: 100%;" style="font-size:12px">{{vari[0].INSP_COMPLETE}}</div></button>
                 </div>
                 <div class="col-md-4" style="padding-top:10px">
-                    <button type="button" class="btn btn-primary btn-block" ng-attr-title="{{vm.vari[0].SPLIT}}" ng-disabled="!vm.canEditIP() || vm.serializedRecord || !vm.canSplitRecord()" ng-click="vm.splitRecord()"><div class="fixed-length" style="width: 100%; font-size:12px">{{vm.vari[0].SPLIT}}</div></button>
+                    <button type="button" class="btn btn-primary btn-block" attr.title="{{vari[0].SPLIT}}" [disabled]="!canEditIP() || serializedRecord || !canSplitRecord()" (click)="splitRecord()"><div class="fixed-length" style="width: 100%; font-size:12px">{{vari[0].SPLIT}}</div></button>
                 </div>
             </div>
             <div class="col-md-4">
                 <div class="row col-md-12">
                     <div class="col-md-4" style="padding-top:10px">
-                        <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].TRACEABLE_CONFIGURATION}}" ng-disabled="!vm.canEditIP() || !vm.canCreateConfig" ng-click="vm.clickConfiguration()">{{vm.vari[0].CONFIGURATION}}</button>
+                        <button type="button" class="btn btn-primary" attr.title="{{vari[0].TRACEABLE_CONFIGURATION}}" [disabled]="!canEditIP() || !canCreateConfig" (click)="clickConfiguration()">{{vari[0].CONFIGURATION}}</button>
                     </div>
                     <div class="col-md-6" style="padding-top:10px">
-                        <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].VIEW_SPC_PAST_RESULTS}}" ng-click="vm.viewSpcPastResults()">{{vm.vari[0].VIEW_SPC_PAST_RESULTS}}</button>
+                        <button type="button" class="btn btn-primary" attr.title="{{vari[0].VIEW_SPC_PAST_RESULTS}}" (click)="viewSpcPastResults()">{{vari[0].VIEW_SPC_PAST_RESULTS}}</button>
                     </div>
                     <div class="col-md-2" style="padding-top:10px">
-                        <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].HISTORY}}" ng-disabled="vm.multipleSelected != 1" ng-click="vm.openTraceableHistory()">
-                            {{vm.vari[0].HISTORY}}
+                        <button type="button" class="btn btn-primary" attr.title="{{vari[0].HISTORY}}" [disabled]="multipleSelected != 1" (click)="openTraceableHistory()">
+                            {{vari[0].HISTORY}}
                         </button>
                     </div>
                     <div class="col-md-4" style="padding-top:10px">
-                        <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].UID}}" ng-disabled="!vm.uidEnabled || !vm.canEditIP() || vm.domain.inspectDetails.ipRec.inspStatus == 'C'" ng-click="vm.openUidForm()">{{vm.vari[0].UID}}</button>
+                        <button type="button" class="btn btn-primary" attr.title="{{vari[0].UID}}" [disabled]="!uidEnabled || !canEditIP() || domain?.inspectDetails?.ipRec?.inspStatus == 'C'" (click)="openUidForm()">{{vari[0].UID}}</button>
                     </div>
                 </div>
                 <!-- <div class="col-md-6" style="padding-top:10px">
-                    <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].REVERSE}}"><div class="fixed-length" style="width: 60px;" style="font-size:12px">{{vm.vari[0].REVERSE}}</div></button>
+                    <button type="button" class="btn btn-primary" attr.title="{{vari[0].REVERSE}}"><div class="fixed-length" style="width: 60px;" style="font-size:12px">{{vari[0].REVERSE}}</div></button>
                 </div>
                 <div class="col-md-6" style="padding-top:10px">
-                    <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].MODIFY_KEY_DATA}}"><div class="fixed-length" style="width: 120px;" style="font-size:12px">{{vm.vari[0].MODIFY_KEY_DATA}}</div></button>
+                    <button type="button" class="btn btn-primary" attr.title="{{vari[0].MODIFY_KEY_DATA}}"><div class="fixed-length" style="width: 120px;" style="font-size:12px">{{vari[0].MODIFY_KEY_DATA}}</div></button>
                 </div> -->
                 <div class="col-md-3" style="padding-top:10px">
-                    <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].ACCEPT}}" ng-disabled="!vm.canEditIP() || !vm.nonOpenAllowed() || !vm.canEditIP() || (vm.domain.inspectDetails.ipRec.inspStatus == 'C' && (vm.domain.inspectDetails.ipPwadmin.editClosedQty == 'F' || vm.domain.inspectDetails.ipPwadmin.editClosedInsp == 'F'))" ng-click="vm.actionOnTraceable('A','qtyAccepted')"><div class="fixed-length" style="width: 60px; font-size:12px">{{vm.vari[0].ACCEPT}}</div></button>
+                    <button type="button" class="btn btn-primary" attr.title="{{vari[0].ACCEPT}}" [disabled]="!canEditIP() || !nonOpenAllowed() || !canEditIP() || (domain?.inspectDetails?.ipRec?.inspStatus == 'C' && (domain.inspectDetails?.ipPwadmin?.editClosedQty == 'F' || domain.inspectDetails?.ipPwadmin?.editClosedInsp == 'F'))" (click)="actionOnTraceable('A','qtyAccepted')"><div class="fixed-length" style="width: 60px; font-size:12px">{{vari[0].ACCEPT}}</div></button>
                 </div>
                 <div class="col-md-3" style="padding-top:10px">
-                    <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].NCR}}" ng-disabled="!vm.canEditIP() || !vm.nonOpenAllowed() || (vm.domain.inspectDetails.ipRec.inspStatus == 'C' && (vm.domain.inspectDetails.ipPwadmin.editClosedQty == 'F' || vm.domain.inspectDetails.ipPwadmin.editClosedInsp == 'F'))" ng-click="vm.actionOnTraceable('N','qtyMrb')"><div class="fixed-length" style="width: 50px; font-size:12px">{{vm.vari[0].NCR}}</div></button>
+                    <button type="button" class="btn btn-primary" attr.title="{{vari[0].NCR}}" [disabled]="!canEditIP() || !nonOpenAllowed() || (domain?.inspectDetails?.ipRec?.inspStatus == 'C' && (domain.inspectDetails?.ipPwadmin?.editClosedQty == 'F' || domain.inspectDetails?.ipPwadmin?.editClosedInsp == 'F'))" (click)="actionOnTraceable('N','qtyMrb')"><div class="fixed-length" style="width: 50px; font-size:12px">{{vari[0].NCR}}</div></button>
                 </div>
                 <div class="col-md-3" style="padding-top:10px">
-                    <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].SCRAP}}" ng-disabled="!vm.canEditIP() || !vm.nonOpenAllowed() || (vm.domain.inspectDetails.ipRec.inspStatus == 'C' && (vm.domain.inspectDetails.ipPwadmin.editClosedQty == 'F' || vm.domain.inspectDetails.ipPwadmin.editClosedInsp == 'F'))" ng-click="vm.actionOnTraceable('S','qtyScrap')"><div class="fixed-length" style="width: 50px; font-size:12px">{{vm.vari[0].SCRAP}}</div></button>
+                    <button type="button" class="btn btn-primary" attr.title="{{vari[0].SCRAP}}" [disabled]="!canEditIP() || !nonOpenAllowed() || (domain?.inspectDetails?.ipRec?.inspStatus == 'C' && (domain.inspectDetails?.ipPwadmin?.editClosedQty == 'F' || domain.inspectDetails?.ipPwadmin?.editClosedInsp == 'F'))" (click)="actionOnTraceable('S','qtyScrap')"><div class="fixed-length" style="width: 50px; font-size:12px">{{vari[0].SCRAP}}</div></button>
                 </div>                
                 <div class="col-md-3" style="padding-top:10px">
-                    <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].OPEN}}" ng-disabled="!vm.canEditIP() || !vm.openAllowed() || (vm.domain.inspectDetails.ipRec.inspStatus == 'C' && (vm.domain.inspectDetails.ipPwadmin.editClosedQty == 'F' || vm.domain.inspectDetails.ipPwadmin.editClosedInsp == 'F'))" ng-click="vm.openTraceable()"><div class="fixed-length" style="width: 50px; font-size:12px">{{vm.vari[0].OPEN}}</div></button>    
+                    <button type="button" class="btn btn-primary" attr.title="{{vari[0].OPEN}}" [disabled]="!canEditIP() || !openAllowed() || (domain?.inspectDetails?.ipRec?.inspStatus == 'C' && (domain.inspectDetails?.ipPwadmin?.editClosedQty == 'F' || domain.inspectDetails?.ipPwadmin?.editClosedInsp == 'F'))" (click)="openTraceable()"><div class="fixed-length" style="width: 50px; font-size:12px">{{vari[0].OPEN}}</div></button>    
                 </div>
             </div>
         </div>
         <div class="row margin-btn-rows">
             <div class="col-xs-12">
-                <tipgrid 
-                    gridcontainer= "vm.ipInspectResultGridContainer" 
-                    gridconfig= "vm.ipInspectResultGridConfig" 
-                    results= "vm.ipInspectResultGridData" 
-                    gridcanedit= "vm.ipInspectResultgridCanEdit"
-                    lang= "vm.vari[0]"
-                    pagescope= "vm">
-                </tipgrid>
+                <tip-grid-angular #ipInspectResultGrid
+                    [gridContainer]= "ipInspectResultGridContainer" 
+                    [gridConfig]= "ipInspectResultGridConfig" 
+                    [results]= "ipInspectResultGridData"
+                    [lang]= "vari[0]">
+                </tip-grid-angular>
             </div>
         </div>
     </div>
 </div>
 <!--nonTraceable record view -->
-<div role="tabpanel" class="tab-pane active" ng-if="!vm.traceableRecord" id="tab_ipInspectResult">
+<div role="tabpanel" class="tab-pane active" *ngIf="!traceableRecord" id="tab_ipInspectResult">
     <div id="IPInspectResult" class="white-bk">
-            <div class="tipitem margin-betn-divs" style="border:0px; clear: both;" ng-model="vm.nonTraceableView1">
-                <div class="form-group col-xs-12 col-sm-6 col-md-4" ng-repeat="element in vm.nonTraceableView1">
-                    <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
+            <!-- <div class="tipitem margin-betn-divs" style="border:0px; clear: both;" [(ngModel)]="nonTraceableView1">
+                <div class="form-group col-xs-12 col-sm-6 col-md-4" *ngFor="let element of nonTraceableView1">
+                    <tipqaui element="element" lang="vari[0]"></tipqaui>
+                </div>
+            </div> -->
+            <div class="tipitem margin-betn-divs" style="border:0px; clear: both;">
+                <div class="{'form-group  col-xs-12 col-sm-6 col-md-4}" *ngFor="let element of nonTraceableView1">
+                    <tip-qa-ui [element]="element" [lang]="vari[0]"></tip-qa-ui>
                 </div>
             </div>
         <div style="padding-top:10px">               
-            <div class="tipitem margin-betn-divs" style="border:0px" ng-model="vm.nonTraceableView2">                    
-                <div class="form-group col-xs-12 col-md-4" ng-repeat="element in vm.nonTraceableView2">
-                    <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
+            <!-- <div class="tipitem margin-betn-divs" style="border:0px" [(ngModel)]="nonTraceableView2">                    
+                <div class="form-group col-xs-12 col-md-4" *ngFor="let element of nonTraceableView2">
+                    <tipqaui element="element" lang="vari[0]"></tipqaui>
+                </div>
+            </div> -->
+            <div class="tipitem margin-betn-divs" style="border:0px; clear: both;">
+                <div class="{'form-group col-xs-12 col-sm-4 col-md-4}" *ngFor="let element of nonTraceableView2">
+                    <tip-qa-ui [element]="element" [lang]="vari[0]"></tip-qa-ui>
                 </div>
             </div>
         </div>
         <div class="row margin-btn-rows">
             <div class='col-md-4'>
-                <div class="col-md-6 col-xs-12" style="padding-top:10px" style="width: 125px;">
-                    <button ng-click="vm.addStandardRemarks()" ng-disabled="!vm.canEditIP() || vm.domain.inspectDetails.ipRec.inspStatus == 'C'" type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].STANDARD_REMARKS}}"><div class="fixed-length" >{{vm.vari[0].STANDARD_REMARKS}}</div></button>
+                <div class="col-md-6 col-sm-6 col-xs-12" style="padding-top:10px">
+                    <button (click)="addStandardRemarks()" [disabled]="!canEditIP() || domain?.inspectDetails?.ipRec?.inspStatus == 'C'" type="button" class="btn btn-primary" attr.title="{{vari[0].STANDARD_REMARKS}}"><div class="fixed-length" >{{vari[0].STANDARD_REMARKS}}</div></button>
                 </div>
-                <div class="col-md-6 col-xs-12" style="padding-top:10px" style="width: 135px">
-                    <button type="button" class="btn btn-primary " ng-click="vm.completionsClick()" ng-attr-title="{{vm.vari[0].INSP_COMPLETE}}"ng-disabled="!vm.canEditIP() || (vm.domain.woInfo.partIsOnHold =='T' && vm.domain.step.opControlInspection=='T' && vm.domain.preventIPInspectionCompletion) || vm.domain.inspectDetails.ipRec.inspStatus == 'C' || vm.domain.inspectDetails.ipPwadmin.allowCompleteInspection == 'F' || vm.disableIpCompletionButtons"><div class="fixed-length">{{vm.vari[0].INSP_COMPLETE}}</div></button>
+                <div class="col-md-6 col-sm-6 col-xs-12" style="padding-top:10px">
+                    <button type="button" class="btn btn-primary " (click)="completionsClick()" attr.title="{{vari[0].INSP_COMPLETE}}" [disabled]="!canEditIP() || (domain.woInfo.partIsOnHold =='T' && domain.step.opControlInspection=='T' && domain.preventIPInspectionCompletion) || domain?.inspectDetails?.ipRec?.inspStatus == 'C' || domain.inspectDetails?.ipPwadmin?.allowCompleteInspection == 'F' || disableIpCompletionButtons"><div class="fixed-length">{{vari[0].INSP_COMPLETE}}</div></button>
                 </div>
-                <div class="col-md-6 col-xs-12" style="padding-top:10px" style="width: 125px;">
-                    <button type="button" class="btn btn-primary " ng-attr-title="{{vm.vari[0].PRINT_LABEL}}" ng-click="vm.printLabel()" ng-hide="vm.userData.consolidatedSecurityGroup.allowAcLabelPrint === 'F'" ng-disabled="!vm.canEditIP() || !vm.allowPrintLabel || vm.inspectionViewOnly"><div class="fixed-length">{{vm.vari[0].PRINT_LABEL}}</div></button>
+                <div class="col-md-6 col-sm-6 col-xs-12" style="padding-top:10px">
+                    <button type="button" class="btn btn-primary " attr.title="{{vari[0].PRINT_LABEL}}" (click)="printLabel()" *ngIf="!(userData.consolidatedSecurityGroup.allowAcLabelPrint === 'F')" [disabled]="!canEditIP() || !allowPrintLabel || inspectionViewOnly"><div class="fixed-length">{{vari[0].PRINT_LABEL}}</div></button>
                 </div>
-                <div class="col-md-6 col-xs-12" style="padding-top:10px" style="width: 135px;">
-                    <button type="button" class="btn btn-primary " ng-click="vm.openIpNcHistory(vm)" ng-attr-title="{{vm.vari[0].IP_NC_HISTORY}}"><div class="fixed-length">{{vm.vari[0].IP_NC_HISTORY}}</div></button>
+                <div class="col-md-6 col-sm-6 col-xs-12" style="padding-top:10px">
+                    <button type="button" class="btn btn-primary " (click)="openIpNcHistory(self)" attr.title="{{vari[0].IP_NC_HISTORY}}"><div class="fixed-length">{{vari[0].IP_NC_HISTORY}}</div></button>
                 </div>
-                <div class="col-md-6 col-xs-12" style="padding-top:10px" style="width: 135px;">
-                    <button type="button" class="btn btn-primary " ng-click="vm.showAuditTrail('IP', vm.domain.inspectDetails.ipRec.ipsn)" ng-attr-title="{{vm.vari[0].AUDIT_TRAIL}}" ng-hide="vm.userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'"><div class="fixed-length">{{vm.vari[0].AUDIT_TRAIL}}</div></button>
+                <div class="col-md-6 col-sm-6 col-xs-12" style="padding-top:10px">
+                    <button type="button" class="btn btn-primary " (click)="showIpAuditTrails()" attr.title="{{vari[0].AUDIT_TRAIL}}" *ngIf="!(userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F')"><div class="fixed-length">{{vari[0].AUDIT_TRAIL}}</div></button>
                 </div>
-                <div class="col-md-6 col-xs-12" style="padding-top:10px" style="width: 135px;">
-                    <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].TRACEABLE_CONFIGURATION}}" ng-disabled="!vm.canEditIP() || !vm.canCreateConfig" ng-click="vm.clickOnNonTraceableConfiguration()">{{vm.vari[0].CONFIGURATION}}</button>
+                <div class="col-md-6 col-sm-6 col-xs-12" style="padding-top:10px">
+                    <button type="button" class="btn btn-primary" attr.title="{{vari[0].TRACEABLE_CONFIGURATION}}" [disabled]="!canEditIP() || !canCreateConfig" (click)="clickOnNonTraceableConfiguration()">{{vari[0].CONFIGURATION}}</button>
                 </div>
                 <div class="col-xs-12">
                         <div class="col-xs-12" style="padding-top:10px">
                             <div class="row pull-right" style="margin-right: 0px">
                                 <button type="button" class="btn btn-default"
-                                    ng-click="vm.openZoomMemo('inspRemMemoNonTrace');" style="pointer-events: auto; cursor:pointer">
+                                    (click)="openZoomMemo('inspRemMemoNonTrace');" style="pointer-events: auto; cursor:pointer">
                                     <i class="glyphicon glyphicon-fullscreen noMargin"></i>
                                 </button>
                             </div>
-                            <label>{{vm.vari[0].INSPECTOR_REMARKS}}</label>
+                            <label>{{vari[0].INSPECTOR_REMARKS}}</label>
                         </div>
                     </div>
                 <div class="col-xs-12">
                     <div class="col-xs-12" id="resultInstructionsContainer">
-                        <!-- <textarea ng-change="vm.updateInstructionRemarks()" id="instructionsMemo" ng-readonly="!vm.canEditIP() || vm.domain.inspectDetails.ipRec.inspStatus == 'C'" ng-model="vm.currentInspectorRemarks" class="form-control textarea-smaller" rows="5"></textarea> -->
-                        <div id="inspRemMemoNonTraceContainer" dx-html-editor="vm.getEditorConfigForInspRem()"
-                        ng-focus="vm.helpModalListener(vm.vari[0].INSPECTOR_REMARKS, 'Inspectors_Remarks', 'a1c309474a6f028812068e8e9b90a1e3082b9016b803f60cf51ab2bec36a6201:1')" ></div>
-                        <attachmentbar  settings="vm.inspectorRemarksAttachSettings" save-parent="vm.saveinspectorRemarksAttachments(attachmentGrp)"></attachmentbar>
+                        <div (focus)="helpModalListener(vari[0].INSPECTOR_REMARKS, 'Inspectors_Remarks', 'a1c309474a6f028812068e8e9b90a1e3082b9016b803f60cf51ab2bec36a6201:1')">
+                            <dx-html-editor #inspectorRemarksEditor
+                                [(value)]="currentInspectorRemarks"
+                            ></dx-html-editor>
+                        </div>
+                        <tip-attachment-bar #inspectorRemarks
+                            [vari]="vari"
+                            [(settings)]="inspectorRemarksAttachSettings"
+                            (saveAttachmentGrp)="saveinspectorRemarksAttachments($event)">
+                        </tip-attachment-bar>
                     </div>
                 </div>
             </div>
             <div class='col-md-4'>
                 <div class="col-md-12" style="padding-top:10px;">
-                    <button type="button" class="btn btn-primary" ng-click="vm.AcceptAllNonTraceable()" ng-attr-title="{{vm.vari[0].ACCEPT_ALL_OPEN_AND_COMPLETE}}" ng-disabled="!vm.canEditIP() || (vm.domain.woInfo.partIsOnHold =='T' && vm.domain.step.opControlInspection=='T' && vm.domain.preventIPInspectionCompletion) || vm.domain.inspectDetails.ipRec.inspStatus == 'C'|| vm.domain.inspectDetails.ipPwadmin.allowCompleteInspection == 'F' || vm.disableIpCompletionButtons"><div class="fixed-length" style="width:200px;">{{vm.vari[0].ACCEPT_ALL_OPEN_AND_COMPLETE}}</div></button>
+                    <button type="button" class="btn btn-primary" (click)="AcceptAllNonTraceable()" attr.title="{{vari[0].ACCEPT_ALL_OPEN_AND_COMPLETE}}" [disabled]="!canEditIP() || (domain.woInfo.partIsOnHold =='T' && domain.step.opControlInspection=='T' && domain.preventIPInspectionCompletion) || domain?.inspectDetails?.ipRec?.inspStatus == 'C'|| domain.inspectDetails?.ipPwadmin?.allowCompleteInspection == 'F' || disableIpCompletionButtons"><div class="fixed-length" style="width:200px;">{{vari[0].ACCEPT_ALL_OPEN_AND_COMPLETE}}</div></button>
                 </div>
                 <div class="col-md-12" style="padding-top:10px;">
-                    <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].CREATE_NC}}" ng-click="vm.createNCFromIP()" ng-disabled="vm.isCreateNcDisable" ><div class="fixed-length" style="width:200px;">{{vm.vari[0].CREATE_NC}}</div></button>
+                    <button type="button" class="btn btn-primary" attr.title="{{vari[0].CREATE_NC}}" (click)="createNCFromIP()" [disabled]="isCreateNcDisable" ><div class="fixed-length" style="width:200px;">{{vari[0].CREATE_NC}}</div></button>
                 </div>
                 <!-- <div class="col-md-12" style="padding-top:10px;">
-                    <button type="button" class="btn btn-primary" ng-disabled="true" ng-attr-title="{{vm.vari[0].REVERSE}}"><div class="fixed-length" style="width:200px;">{{vm.vari[0].REVERSE}}</div></button>
+                    <button type="button" class="btn btn-primary" [disabled]="true" attr.title="{{vari[0].REVERSE}}"><div class="fixed-length" style="width:200px;">{{vari[0].REVERSE}}</div></button>
                 </div>
                 <div class="col-md-12" style="padding-top:10px;">
-                    <button type="button" class="btn btn-primary" ng-disabled="true" ng-attr-title="{{vm.vari[0].MODIFY_KEY_DATA}}"><div class="fixed-length" style="width:200px;">{{vm.vari[0].MODIFY_KEY_DATA}}</div></button>
+                    <button type="button" class="btn btn-primary" [disabled]="true" attr.title="{{vari[0].MODIFY_KEY_DATA}}"><div class="fixed-length" style="width:200px;">{{vari[0].MODIFY_KEY_DATA}}</div></button>
                 </div> -->
             </div>
             <div class='col-md-4'>
-                <div class="tipitem margin-betn-divs" style="border:0px" ng-model="vm.nonTraceableView3">
-                    <div class="form-group col-xs-12" ng-repeat="element in vm.nonTraceableView3">
-                        <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
+                <!-- <div class="tipitem margin-betn-divs" style="border:0px" [(ngModel)]="nonTraceableView3">
+                    <div class="form-group col-xs-12" *ngFor="let element of nonTraceableView3">
+                        <tipqaui element="element" lang="vari[0]"></tipqaui>
+                    </div>
+                </div> -->
+                <div class="tipitem margin-betn-divs" style="border:0px;">
+                    <div class="{'form-group  col-xs-12}" *ngFor="let element of nonTraceableView3">
+                        <tip-qa-ui [element]="element" [lang]="vari[0]"></tip-qa-ui>
                     </div>
                 </div>
             </div>
         </div>
         <div class="row margin-btn-rows">
             <div class="col-xs-12">
-                <tipgrid 
-                    gridcontainer= "vm.ipInspectResultNonTraceGridContainer" 
-                    gridconfig= "vm.ipInspectResultNonTraceGridConfig" 
-                    results= "vm.ipInspectResultNonTraceGridData" 
-                    gridcanedit= "vm.ipInspectResultNonTracegridCanEdit"
-                    lang= "vm.vari[0]"
-                    pagescope= "vm">
-                </tipgrid>
+                <tip-grid-angular 
+                    [gridContainer]="ipInspectResultNonTraceGridContainer" 
+                    [gridConfig]="ipInspectResultNonTraceGridConfig" 
+                    [results]="ipInspectResultNonTraceGridData" 
+                    [lang]="vari[0]">
+                </tip-grid-angular>
             </div>
         </div>
     </div>
@@ -215,10 +248,10 @@
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;">
-                {{vm.warningMessage}}
+                {{warningMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK }}"><div class="fixed-length" style="width: 30px;">Ok</div></button>
+                <button type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK }}"><div class="fixed-length" style="width: 30px;">Ok</div></button>
             </div>
         </div>
     </div>
@@ -226,45 +259,45 @@
 
 
 <!-- Create Nc Prompt Modal -->
-<div class="modal" id="createNcPrompt" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<div class="modal" #createNcPrompt id="createNcPrompt" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog modal-lg" role="document">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title text-center">{{ vm.vari[0].EXISTING_NONCOFORMANCES }}</h5>
+                <h5 class="modal-title text-center">{{ vari[0].EXISTING_NONCOFORMANCES }}</h5>
             </div>
             <div class="modal-body">
                 <div class="row margin-btn-rows">
                     <div class="col-sm-12">
-                        <tipgrid gridcontainer="vm.createNcPromptGridContainer" gridconfig="vm.createNcPromptGridConfiguration" results="vm.openNcList"></tipgrid> 
+                        <tip-grid-angular #createNcPromptGrid [gridContainer]="createNcPromptGridContainer" [gridConfig]="createNcPromptGridConfiguration" [results]="openNcList"></tip-grid-angular> 
                     </div>
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn-sm btn-primary" data-dismiss="modal" >{{ vm.vari[0].CANCEL }}</button>
-                <button type="button" class="btn-sm" ng-click="vm.addToExistingNc()">{{ vm.vari[0].ADD_TO_EXISTING }}</button>
-                <button type="button" class="btn-sm" data-dismiss="modal" ng-click="vm.createNewNC()">{{ vm.vari[0].CREATE_NEW_NC }}</button> 
+                <button type="button" class="btn-sm btn-primary" data-dismiss="modal" >{{ vari[0].CANCEL }}</button>
+                <button type="button" class="btn-sm" (click)="addToExistingNc()">{{ vari[0].ADD_TO_EXISTING }}</button>
+                <button type="button" class="btn-sm" data-dismiss="modal" (click)="createNewNC()">{{ vari[0].CREATE_NEW_NC }}</button> 
             </div>
         </div>
     </div>
 </div>
 
 <!-- IP Criteria Select Modal -->
-<div class="modal" id="ipCriteriaSelectModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<div class="modal" #ipCriteriaSelectModal id="ipCriteriaSelectModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog modal-lg" role="document">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title ">{{ vm.vari[0].SELECT_CRITERIA_TO_CREATE_NC }}</h5>
+                <h5 class="modal-title ">{{ vari[0].SELECT_CRITERIA_TO_CREATE_NC }}</h5>
             </div>
             <div class="modal-body">
                 <div class="row margin-btn-rows">
                     <div class="col-sm-12">
-                        <tipgrid gridcontainer="vm.selectCriteriaGridContainer" gridconfig="vm.selectCriteriaGridConfig" results="vm.criteriaSelectGridData"></tipgrid> 
+                        <tip-grid-angular #selectCriteriaGridContainer [gridContainer]="selectCriteriaGridContainer" [gridConfig]="selectCriteriaGridConfig" [results]="criteriaSelectGridData"></tip-grid-angular> 
                     </div>
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn-sm btn-primary" data-dismiss="modal" >{{ vm.vari[0].CANCEL }}</button>
-                <button type="button" class="btn-sm" data-dismiss="modal" ng-click="vm.addToExistingNcOrCreateNC()" ng-disabled="!vm.hasSelected">{{ vm.vari[0].CREATE_NC }}</button> 
+                <button type="button" class="btn-sm btn-primary" data-dismiss="modal" >{{ vari[0].CANCEL }}</button>
+                <button type="button" class="btn-sm" data-dismiss="modal" (click)="addToExistingNcOrCreateNC()" [disabled]="!hasSelected">{{ vari[0].CREATE_NC }}</button> 
             </div>
         </div>
     </div>
@@ -272,29 +305,29 @@
 
 
 <!-- NC Type Select -->
-<div class="modal" id="ncTypeSelectModal" tabindex="-1" role="dialog" data-backdrop="static">
+<div class="modal" #ncTypeSelectModal id="ncTypeSelectModal" tabindex="-1" role="dialog" data-backdrop="static">
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title text-center">{{vm.vari[0].PLEASE_SELECT_AN_NC_TYPE}}</h5>
+                <h5 class="modal-title text-center">{{vari[0].PLEASE_SELECT_AN_NC_TYPE}}</h5>
             </div>
             <div class="modal-body">
                 <div class="row">
                     <div class="col-sm-12">
-                        <tipgrid gridcontainer="vm.ncTypeListGridContainer" gridconfig="vm.ncTypeListGridConfig" results="vm.ncTypeListGridData"></tipgrid>
+                        <tip-grid-angular [gridContainer]="ncTypeListGridContainer" [gridConfig]="ncTypeListGridConfig" [results]="ncTypeListGridData"></tip-grid-angular>
                     </div>
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn-sm" data-dismiss="modal" >{{vm.vari[0].CANCEL}}</button>
-                <button type="button" class="btn-sm btn-primary" data-dismiss="modal" ng-disable="false" ng-click="vm.ncTypeSelectClickOk()">{{vm.vari[0].OK}}</button>
+                <button type="button" class="btn-sm" data-dismiss="modal" >{{vari[0].CANCEL}}</button>
+                <button type="button" class="btn-sm btn-primary" data-dismiss="modal" [disabled]="false" (click)="ncTypeSelectClickOk()">{{vari[0].OK}}</button>
             </div>
         </div>
     </div>
 </div>
 
 <!-- NC Qty Select for Non-Serialized WO -->
-<div class="modal" id="ncQtySelect" tabindex="-1" role="dialog" data-backdrop="static">
+<div class="modal" #ncQtySelect id="ncQtySelect" tabindex="-1" role="dialog" data-backdrop="static">
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
         <div class="modal-content">
             <div class="modal-header">
@@ -310,8 +343,8 @@
                     <div class="col-sm-12 form-group">
                         <label class="control-label col-sm-5 text-right">Lot Quantity</label>
                         <div class="col-sm-2">
-                            <input class="form-control input-sm" style="" ng-model="vm.lotQty" readonly
-                            ng-focus="vm.helpModalListener('Lot Quantity', 'Lot_Quantity', 'a1c309474a6f028812068e8e9b90a1e3082b9016b803f60cf51ab2bec36a6201:4')" ></input>
+                            <input type="text" class="form-control input-sm" [(ngModel)]="lotQty" readonly
+                            (focus)="helpModalListener('Lot Quantity', 'Lot_Quantity', 'a1c309474a6f028812068e8e9b90a1e3082b9016b803f60cf51ab2bec36a6201:4')" >
                         </div>
                     </div>    
                 </div>
@@ -319,8 +352,8 @@
                     <div class="col-sm-12 form-group">
                         <label class="control-label col-sm-5 text-right">Inspected Quantity</label>
                         <div class="col-sm-2">
-                            <input type="text" validate-number min="0" class="form-control input-sm" style="" ng-model="vm.inspectionQty" readonly
-                            ng-focus="vm.helpModalListener('Inspected Quantity', 'Inspection_Quantity', 'a1c309474a6f028812068e8e9b90a1e3082b9016b803f60cf51ab2bec36a6201:5')" ></input>
+                            <input type="text" validate-number min="0" class="form-control input-sm" [(ngModel)]="inspectionQty" readonly
+                            (focus)="helpModalListener('Inspected Quantity', 'Inspection_Quantity', 'a1c309474a6f028812068e8e9b90a1e3082b9016b803f60cf51ab2bec36a6201:5')" >
                         </div>
                     </div>
                 </div>       
@@ -328,15 +361,15 @@
                     <div class="col-sm-12 form-group">
                         <label class="control-label col-sm-5 text-right">Nonconforming Quantity</label>
                         <div class="col-sm-2">
-                            <input type="text" validate-number min="0" class="form-control input-sm" style="" ng-model="vm.ncQty"
-                            ng-focus="vm.helpModalListener('Nonconforming Quantity', 'Quantity_Nonconforming', 'a1c309474a6f028812068e8e9b90a1e3082b9016b803f60cf51ab2bec36a6201:6')" ></input>
+                            <input type="text" validate-number min="0" class="form-control input-sm" [(ngModel)]="ncQty"
+                            (focus)="helpModalListener('Nonconforming Quantity', 'Quantity_Nonconforming', 'a1c309474a6f028812068e8e9b90a1e3082b9016b803f60cf51ab2bec36a6201:6')" >
                         </div>
                     </div>
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-default" data-dismiss="modal" ng-click="vm.onClickCancel()">Cancel</button>
-                <button id="createOrUpdateNc" type="button" class="btn btn-default" ng-click="vm.createNonSNNCFromIP()">Create NC</button>            
+                <button type="button" class="btn btn-default" data-dismiss="modal" >Cancel</button>
+                <button id="createOrUpdateNc" type="button" class="btn btn-default" (click)="createNonSNNCFromIP()">Create NC</button>            
             </div>
         </div>
     </div>
@@ -344,195 +377,219 @@
 
 
 <!-- Split OK/Cancel Modal -->
-<div class="modal" id="splitCountForm" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<div class="modal" #splitCountForm id="splitCountForm" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-header">
-                {{vm.vari[0].TRACEABLE_SPLIT_QTY}}
+                {{vari[0].TRACEABLE_SPLIT_QTY}}
             </div>
             <div class="modal-body" style="white-space:pre-line;">
-                <label>{{vm.vari[0].QUANTITY}}</label>
-                <input type="text" validate-number id="splitCountInput" class="form-control" ng-model="vm.splitCount"
-                ng-focus="vm.helpModalListener(vm.vari[0].QUANTITY, 'Quantity', 'a1c309474a6f028812068e8e9b90a1e3082b9016b803f60cf51ab2bec36a6201:7')">
+                <label>{{vari[0].QUANTITY}}</label>
+                <input type="text" validate-number id="splitCountInput" class="form-control" [(ngModel)]="splitCount"
+                (focus)="helpModalListener(vari[0].QUANTITY, 'Quantity', 'a1c309474a6f028812068e8e9b90a1e3082b9016b803f60cf51ab2bec36a6201:7')">
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-md btn-sm btn-primary" ng-click="vm.executeSplit()">{{vm.vari[0].OK}}</button>
-                <button type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal">{{vm.vari[0].CANCEL}}</button>
+                <button type="button" class="btn btn-md btn-sm btn-primary" (click)="executeSplit()">{{vari[0].OK}}</button>
+                <button type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal">{{vari[0].CANCEL}}</button>
             </div>
         </div>
     </div>
 </div>
 
 <!-- Warning Yes/No Modal -->
-<div class="modal" id="warningMessageYesNo" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<div class="modal" #warningMessageYesNo id="warningMessageYesNo" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;">
-                {{vm.warningMessage}}
+                {{warningMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal" ng-click="vm.modalContinue()">{{vm.vari[0].YES}}</button>
-                <button type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal" ng-click="vm.modalNo()">{{vm.vari[0].NO}}</button>
+                <button type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal" (click)="modalContinue()">{{vari[0].YES}}</button>
+                <button type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal" (click)="modalNo()">{{vari[0].NO}}</button>
             </div>
         </div>
     </div>
 </div>
 
-<div class="modal2" id="ipWarningMessageResult" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<div class="modal2" #ipWarningMessageResult id="ipWarningMessageResult" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;">
-                {{vm.warningMessage}}
+                {{warningMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal" ng-click="vm.warnClick()">{{vm.vari[0].OK}}</button>
+                <button type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal" (click)="warnClick()">{{vari[0].OK}}</button>
             </div>
         </div>
     </div>
 </div>
 
 <!-- Traceable History -->
-<div class="modal" id="traceableHistoryModal" tabindex="-1" role="dialog" data-backdrop="static">
+<div class="modal" #traceableHistoryModal id="traceableHistoryModal" tabindex="-1" role="dialog" data-backdrop="static">
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title text-center">{{vm.vari[0].TRACEABLE_HISTORY}}</h5>
+                <h5 class="modal-title text-center">{{vari[0].TRACEABLE_HISTORY}}</h5>
             </div>
             <div class="modal-body">
                 <div class="row">
                     <div class="col-sm-6 form-group">
-                        <label>{{vm.vari[0].SERIAL_NUMBER}}</label>
-                        <input type="text" class="form-control" ng-model="vm.ipResultTransRow.serialNum" readonly name="none" autocomplete="off"
-                        ng-focus="vm.helpModalListener(vm.vari[0].SERIAL_NUMBER, 'Serial_Number_Global', 'a1c309474a6f028812068e8e9b90a1e3082b9016b803f60cf51ab2bec36a6201:8')" >
+                        <label>{{vari[0].SERIAL_NUMBER}}</label>
+                        <input type="text" class="form-control" [ngModel]="ipResultTransRow.serialNum" readonly name="none" autocomplete="off"
+                        (focus)="helpModalListener(vari[0].SERIAL_NUMBER, 'Serial_Number_Global', 'a1c309474a6f028812068e8e9b90a1e3082b9016b803f60cf51ab2bec36a6201:8')" >
                     </div>
                     <div class="col-sm-6 form-group">
-                        <label>{{vm.vari[0].PART_NUMBER}}</label>
-                        <input type="text" class="form-control" ng-model="vm.ipResultTransRow.partNumber" readonly name="none" autocomplete="off"
-                        ng-focus="vm.helpModalListener(vm.vari[0].PART_NUMBER, 'Part_Number', 'a1c309474a6f028812068e8e9b90a1e3082b9016b803f60cf51ab2bec36a6201:9')">
+                        <label>{{vari[0].PART_NUMBER}}</label>
+                        <input type="text" class="form-control" [ngModel]="ipResultTransRow.partNumber" readonly name="none" autocomplete="off"
+                        (focus)="helpModalListener(vari[0].PART_NUMBER, 'Part_Number', 'a1c309474a6f028812068e8e9b90a1e3082b9016b803f60cf51ab2bec36a6201:9')">
                     </div>
                     <div class="col-sm-6 form-group">
-                        <label>{{vm.vari[0].WORK_ORDER}}</label>
-                        <input type="text" class="form-control" ng-model="vm.inspectionData.ipRec.workOrder" readonly name="none" autocomplete="off"
-                        ng-focus="vm.helpModalListener(vm.vari[0].WORK_ORDER, 'Work_Order', 'a1c309474a6f028812068e8e9b90a1e3082b9016b803f60cf51ab2bec36a6201:10')" >
+                        <label>{{vari[0].WORK_ORDER}}</label>
+                        <input type="text" class="form-control" [ngModel]="inspectionData.ipRec.workOrder" readonly name="none" autocomplete="off"
+                        (focus)="helpModalListener(vari[0].WORK_ORDER, 'Work_Order', 'a1c309474a6f028812068e8e9b90a1e3082b9016b803f60cf51ab2bec36a6201:10')" >
                     </div>    
                 </div>
                 <div class="row">
                     <div class="col-sm-12">
-                        <tipgrid
-                            gridcontainer="vm.traceableHistoryListGridContainer"
-                            gridconfig="vm.traceableHistoryListGridConfig"
-                            results="vm.traceableHistoryListGridData">
-                        </tipgrid>
+                        <tip-grid-angular #traceableHistoryListGrid
+                            [gridContainer]="traceableHistoryListGridContainer"
+                            [gridConfig]="traceableHistoryListGridConfig"
+                            [results]="traceableHistoryListGridData">
+                        </tip-grid-angular>
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-sm-12">
                         <div class="col-sm-12">
-                            <textarea id="traceHistoryMemo" ng-model="vm.traceHistoryMemoText" class="form-control textssarea-smaller" readonly></textarea>
-                            <attachmentbar settings="vm.traceHistoryAttachSettings"></attachmentbar>
+                            <textarea id="traceHistoryMemo" [(ngModel)]="traceHistoryMemoText" class="form-control textssarea-smaller" readonly></textarea>
+                            <!-- <attachmentbar settings="traceHistoryAttachSettings"></attachmentbar> -->
+                            <tip-attachment-bar #traceHistoryAttach
+                                [vari]="vari"
+                                [(settings)]="traceHistoryAttachSettings">
+                            </tip-attachment-bar>
                         </div>
                     </div>
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn-sm btn-primary" data-dismiss="modal" ng-disable="false">{{vm.vari[0].OK}}</button>
+                <button type="button" class="btn-sm btn-primary" data-dismiss="modal" [disabled]="false">{{vari[0].OK}}</button>
             </div>
         </div>
     </div>
 </div>
 
 <!-- IP Audit Trail -->
-<div class="modal" id="ipAuditModal" tabindex="-1" role="dialog" data-backdrop="static">
+<!-- <div class="modal" id="ipAuditModal" tabindex="-1" role="dialog" data-backdrop="static">
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title text-center">{{vm.vari[0].IP_AUDIT_TRAIL}}</h5>
+                <h5 class="modal-title text-center">{{vari[0].IP_AUDIT_TRAIL}}</h5>
             </div>
             <div class="modal-body">
                 <div class="row">
                     <div class="col-sm-12">
-                        <tipgrid
-                             gridcontainer="vm.ipAuditListGridContainer" 
-                             gridconfig="vm.ipAuditListGridConfig" 
-                             results="vm.ipAuditListGridData">
-                        </tipgrid>
+                        <tip-grid-angular
+                             [gridContainer]="ipAuditListGridContainer" 
+                             [gridConfig]="ipAuditListGridConfig" 
+                             [results]="ipAuditListGridData">
+                        </tip-grid-angular>
                     </div>
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn-sm btn-primary" data-dismiss="modal" ng-disable="false">{{vm.vari[0].OK}}</button>
+                <button type="button" class="btn-sm btn-primary" data-dismiss="modal" [disabled]="false">{{vari[0].OK}}</button>
             </div>
         </div>
     </div>
-</div>
+</div> -->
 
 <!-- validateToolsWarnModal -->
-<div class="modal3" id="validateToolsWarnModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<div class="modal3" #validateToolsWarnModal id="validateToolsWarnModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document">
         <div class="modal-content">
-            <div class="modal-body" style="white-space:pre-line;"ng-trim="false">
+            <div class="modal-body" style="white-space:pre-line;" > 
+                <!-- ng-trim="false" -->
                 <div>
-                    {{vm.warningMessage}}
+                    {{warningMessage}}
                 </div>
                 <div>
-                    <textarea id="additionalToolsWarnInfo" class="form-control" ng-readonly="true" ng-model="vm.critListMessage"></textarea>
+                    <textarea id="additionalToolsWarnInfo" class="form-control" [readonly]="true" [(ngModel)]="critListMessage"></textarea>
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal" ng-click="vm.validateRequiredTools(true)">{{vm.vari[0].YES}}</button>
-                <button type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal">{{vm.vari[0].NO}}</button>
+                <button type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal" (click)="validateRequiredTools(true)">{{vari[0].YES}}</button>
+                <button type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal">{{vari[0].NO}}</button>
             </div>
         </div>
     </div>
 </div>
 <!-- validateToolsPreventModal-->
-<div class="modal3" id="validateToolsPreventModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<div class="modal3" #validateToolsPreventModal id="validateToolsPreventModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document">
         <div class="modal-content">
-            <div class="modal-body" style="white-space:pre-line;"ng-trim="false">
+            <div class="modal-body" style="white-space:pre-line;" >
+                <!-- ng-trim="false" -->
                 <div>
-                    {{vm.warningMessage}}
+                    {{warningMessage}}
                 </div>
                 <div>
-                    <textarea id="additionalToolsPrevInfo" class="form-control" ng-readonly="true" ng-model="vm.critListMessage"></textarea>
+                    <textarea id="additionalToolsPrevInfo" class="form-control" [readonly]="true" [(ngModel)]="critListMessage"></textarea>
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal">{{vm.vari[0].OK}}</button>
+                <button type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal">{{vari[0].OK}}</button>
             </div>
         </div>
     </div>
 </div>
 
-<div class="modal" id="sfeSnCreateConfigModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel" style="margin-top: -80px;">
+<div class="modal" #sfeSnCreateConfigModal id="sfeSnCreateConfigModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel" style="margin-top: -80px;">
     <div class="modal-dialog" role="document">
         <div class="modal-content">
             <div class="modal-header" >
-                <span style="font-size:170%">{{vm.vari[0].TRACE_CONFIG_CREATE}}</span>
+                <span style="font-size:170%">{{vari[0].TRACE_CONFIG_CREATE}}</span>
             </div>
             <div class="modal-body">
                 <div class="row">
                 <div class="col-sm-12">
-                    <div class="tipitem margin-betn-divs" ng-model="vm.tccTopView">
-                        <div class="form-group col-xs-12 col-sm-6" ng-repeat="element in vm.tccTopView">
-                            <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
+                    <!-- <div class="tipitem margin-betn-divs" [(ngModel)]="tccTopView">
+                        <div class="form-group col-xs-12 col-sm-6" *ngFor="let element of tccTopView">
+                            <tipqaui element="element" lang="vari[0]"></tipqaui>
+                        </div>
+                        <div style="clear: both;"></div>
+                    </div> -->
+                    <div class="tipitem margin-betn-divs">
+                        <div class="{'form-group  col-xs-12 col-sm-6}" *ngFor="let element of tccTopView">
+                            <tip-qa-ui [element]="element" [lang]="vari[0]"></tip-qa-ui>
                         </div>
                         <div style="clear: both;"></div>
                     </div>
                 </div>
-                <div class="col-sm-12">{{vm.vari[0].NONSER_TRACE_MSG1}}</div>
+                <div class="col-sm-12">{{vari[0].NONSER_TRACE_MSG1}}</div>
                 <div class="col-sm-12">
-                    <div class="tipitem margin-betn-divs" ng-model="vm.tccMiddleView">
-                        <div class="form-group col-xs-12 col-sm-6" ng-repeat="element in vm.tccMiddleView">
-                            <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
+                    <!-- <div class="tipitem margin-betn-divs" [(ngModel)]="tccMiddleView">
+                        <div class="form-group col-xs-12 col-sm-6" *ngFor="let element of tccMiddleView">
+                            <tipqaui element="element" lang="vari[0]"></tipqaui>
+                        </div>
+                        <div style="clear: both;"></div>
+                    </div> -->
+                    <div class="tipitem margin-betn-divs">
+                        <div class="{'form-group  col-xs-12 col-sm-6}" *ngFor="let element of tccMiddleView">
+                            <tip-qa-ui [element]="element" [lang]="vari[0]"></tip-qa-ui>
                         </div>
                         <div style="clear: both;"></div>
                     </div>
                 </div>
                 <div class="col-sm-12">
-                    <div class="tipitem margin-betn-divs" ng-model="vm.tccBottomView">
-                        <div class="form-group col-xs-12" ng-repeat="element in vm.tccBottomView">
-                            <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
+                    <!-- <div class="tipitem margin-betn-divs" [(ngModel)]="tccBottomView">
+                        <div class="form-group col-xs-12" *ngFor="let element of tccBottomView">
+                            <tipqaui element="element" lang="vari[0]"></tipqaui>
+                        </div>
+                        <div style="clear: both;"></div>
+                    </div> -->
+                    <div class="tipitem margin-betn-divs">
+                        <div class="{'form-group  col-xs-12 col-sm-6}" *ngFor="let element of tccBottomView">
+                            <tip-qa-ui [element]="element" [lang]="vari[0]"></tip-qa-ui>
                         </div>
                         <div style="clear: both;"></div>
                     </div>
@@ -540,340 +597,287 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-default" data-dismiss="modal" ng-attr-title="{{vm.vari[0].CANCEL}}">{{ vm.vari[0].CANCEL }}</button>
-                <button type="button" class="btn btn-primary" ng-click="vm.retrivePartRev()" ng-attr-title="{{vm.vari[0].OK}}">{{ vm.vari[0].APPLY }}</button>
+                <button type="button" class="btn btn-default" data-dismiss="modal" attr.title="{{vari[0].CANCEL}}">{{ vari[0].CANCEL }}</button>
+                <button type="button" class="btn btn-primary" (click)="retrivePartRev()" attr.title="{{vari[0].OK}}">{{ vari[0].APPLY }}</button>
             </div>
         </div>
     </div>
 </div>
 
 <!-- Yes/No Use default operation code -->
-<div class="modal" id="warningMessYesNoUseDefaultOperation" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel" style="margin-top: 40px;">
+<div class="modal" #warningMessYesNoUseDefaultOperation id="warningMessYesNoUseDefaultOperation" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel" style="margin-top: 40px;">
     <div class="modal-dialog" role="document">
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;">
-                {{vm.defaultOperationWarningMessage}}
+                {{defaultOperationWarningMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-default"  ng-attr-title="{{vm.vari[0].YES}}" ng-click="vm.useDefaultOpCode(true)"><div class="fixed-length" style="width: 55px;">{{ vm.vari[0].YES}}</div></button>
-                <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].NO}}" ng-click="vm.useDefaultOpCode(false)"><div class="fixed-length" style="width: 30px;" >{{vm.vari[0].NO}}</div></button>
+                <button type="button" class="btn btn-default"  attr.title="{{vari[0].YES}}" (click)="useDefaultOpCode(true)"><div class="fixed-length" style="width: 55px;">{{ vari[0].YES}}</div></button>
+                <button type="button" class="btn btn-primary" attr.title="{{vari[0].NO}}" (click)="useDefaultOpCode(false)"><div class="fixed-length" style="width: 30px;" >{{vari[0].NO}}</div></button>
             </div>
         </div>
     </div>
 </div>
 
 <!-- Yes/No Use Traceable BOM -->
-<div class="modal" id="warningMessYesNoUseTraceableBom" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel" style="margin-top: 40px;">
+<div class="modal" #warningMessYesNoUseTraceableBom id="warningMessYesNoUseTraceableBom" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel" style="margin-top: 40px;">
     <div class="modal-dialog" role="document">
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;">
-                {{vm.warningMessage}}
+                {{warningMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-default"  ng-attr-title="{{vm.vari[0].YES}}" ng-click="vm.useTraceableBOM(true)"><div class="fixed-length" style="width: 55px;">{{ vm.vari[0].YES}}</div></button>
-                <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].NO}}" ng-click="vm.useTraceableBOM(false)"><div class="fixed-length" style="width: 30px;" >{{vm.vari[0].NO}}</div></button>
+                <button type="button" class="btn btn-default"  attr.title="{{vari[0].YES}}" (click)="useTraceableBOM(true)"><div class="fixed-length" style="width: 55px;">{{ vari[0].YES}}</div></button>
+                <button type="button" class="btn btn-primary" attr.title="{{vari[0].NO}}" (click)="useTraceableBOM(false)"><div class="fixed-length" style="width: 30px;" >{{vari[0].NO}}</div></button>
             </div>
         </div>
     </div>
 </div>
 
 <!-- Validation warring message model -->
-<div class="modal3" id="validationWarningMess" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<div class="modal3" #validationWarningMess id="validationWarningMess" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document">
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;">
-                {{vm.validationWarningMessage}}
+                {{validationWarningMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal" ng-click="vm.warningResponse()">{{vm.vari[0].OK}}</button>
+                <button type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal" (click)="warningResponse()">{{vari[0].OK}}</button>
             </div>
         </div>
     </div>
 </div>
-<div class="modal" id="validationWarningMessYesNo" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<div class="modal" #validationWarningMessYesNo id="validationWarningMessYesNo" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document">
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;">
-                {{vm.validationWarningMessage}}
+                {{validationWarningMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal" ng-click="vm.modalResponseYes()">{{vm.vari[0].YES}}</button>
-                <button type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal" ng-click="vm.warningResponse()">{{vm.vari[0].NO}}</button>
+                <button type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal" (click)="modalResponseYes()">{{vari[0].YES}}</button>
+                <button type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal" (click)="warningResponse()">{{vari[0].NO}}</button>
             </div>
         </div>
     </div>
 </div>
 
 <!-- Select BOM Part Revision Modal -->
-<div class="modal" id="bomPartRevisionModal" tabindex="-1" role="dialog" data-backdrop="static">
+<div class="modal" #bomPartRevisionModal id="bomPartRevisionModal" tabindex="-1" role="dialog" data-backdrop="static">
     <div class="modal-dialog" role="document" style="margin-top: 5px; margin-bottom: 5px">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title text-center">{{vm.vari[0].BOM_PART_REV}}</h5>
+                <h5 class="modal-title text-center">{{vari[0].BOM_PART_REV}}</h5>
             </div>
             <div class="modal-body">
                 <div class="row">
                     <div class="col-sm-4"> 
-                        <label>{{vm.vari[0].UPPER_LEVEL_PART_REVISION}}</label>
+                        <label>{{vari[0].UPPER_LEVEL_PART_REVISION}}</label>
                     </div>
                     <div class="col-sm-3"> 
-                        <input type="text" class="form-control" ng-model="vm.configurationPartRev" name="none" autocomplete="off"
-                        ng-focus="vm.helpModalListener(vm.vari[0].UPPER_LEVEL_PART_REVISION, 'UPPER_LEVEL_PART_REVISION', 'a1c309474a6f028812068e8e9b90a1e3082b9016b803f60cf51ab2bec36a6201:11')">
+                        <input type="text" class="form-control" [(ngModel)]="configurationPartRev" name="none" autocomplete="off"
+                        (focus)="helpModalListener(vari[0].UPPER_LEVEL_PART_REVISION, 'UPPER_LEVEL_PART_REVISION', 'a1c309474a6f028812068e8e9b90a1e3082b9016b803f60cf51ab2bec36a6201:11')">
                     </div>
                 </div>
                 <br/>
                 <div class="row">
                     <div class="col-sm-12"> 
-                        <label>{{vm.vari[0].INFO_SELECT_PART_REV_FROM_LIST}}</label>
+                        <label>{{vari[0].INFO_SELECT_PART_REV_FROM_LIST}}</label>
                     </div>
                 </div>
                 <br/>
                 <div class="row">
                     <div class="col-sm-12"> 
-                        <tipgrid
-                            gridcontainer="vm.selectBOMPartRevContainer"
-                            gridconfig="vm.bomPartRevGridConfig"
-                            results= "vm.snBOMUpperList"
-                            lang="vm.vari[0]"
-                            pagescope="vm">
-                        </tipgrid>
+                        <tip-grid-angular #selectBOMPartRevGrid
+                            [gridContainer]="selectBOMPartRevContainer"
+                            [gridConfig]="bomPartRevGridConfig"
+                            [results]="snBOMUpperList"
+                            [lang]="vari[0]">
+                        </tip-grid-angular>
                     </div>
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-md btn-sm btn-primary" ng-mousedown="vm.cancelPartRevSelect()">{{vm.vari[0].CANCEL}}</button>
-                <button type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal" ng-click="vm.partRevFromModal()">{{vm.vari[0].OK}}</button>
+                <button type="button" class="btn btn-md btn-sm btn-primary" (mousedown)="cancelPartRevSelect()">{{vari[0].CANCEL}}</button>
+                <button type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal" (click)="partRevFromModal()">{{vari[0].OK}}</button>
             </div>
         </div>
     </div>
 </div>
 
 <!-- noTCBomWarningMessYesNo -->
-<div class="modal" id="noTcBomWarningMessYesNo" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<div class="modal"#noTcBomWarningMessYesNo id="noTcBomWarningMessYesNo" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document">
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;">
-                {{vm.partRevWarningMessage}}
+                {{partRevWarningMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal" ng-click="vm.noTcBomModalResponseYes()">{{vm.vari[0].YES}}</button>
-                <button type="button" class="btn btn-md btn-sm btn-primary" ng-click="vm.noTcBomWarningResponse()">{{vm.vari[0].NO}}</button>
+                <button type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal" (click)="noTcBomModalResponseYes()">{{vari[0].YES}}</button>
+                <button type="button" class="btn btn-md btn-sm btn-primary" (click)="noTcBomWarningResponse()">{{vari[0].NO}}</button>
             </div>
         </div>
     </div>
 </div>
 
 <!-- singleTCBomWarningMessYesNo -->
-<div class="modal" id="singleTcBomWarningMessYesNo" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<div class="modal" #singleTcBomWarningMessYesNo id="singleTcBomWarningMessYesNo" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document">
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;">
-                {{vm.partRevWarningMessage}}
+                {{partRevWarningMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal" ng-click="vm.singleTcBomModalResponseYes()">{{vm.vari[0].YES}}</button>
-                <button type="button" class="btn btn-md btn-sm btn-primary" ng-click="vm.singleTcBomWarningResponse()">{{vm.vari[0].NO}}</button>
+                <button type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal" (click)="singleTcBomModalResponseYes()">{{vari[0].YES}}</button>
+                <button type="button" class="btn btn-md btn-sm btn-primary" (click)="singleTcBomWarningResponse()">{{vari[0].NO}}</button>
             </div>
         </div>
     </div>
 </div>
 
 <!-- FAI Completion Information-->
-<div class="modal" id="faiCompletionModal" tabindex="-1" role="dialog" data-backdrop="static">
+<div class="modal" #faiCompletionModal id="faiCompletionModal" tabindex="-1" role="dialog" data-backdrop="static">
     <div class="modal-dialog" role="document" style="margin-top: 5px; margin-bottom: 5px">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title text-center">{{vm.vari[0].FAI_COMPLETE_INFO}}</h5>
+                <h5 class="modal-title text-center">{{vari[0].FAI_COMPLETE_INFO}}</h5>
             </div>
             <div class="modal-body">
                 <div class="row">
-                    <div class="col-sm-4" align="right"> 
-                        <label>{{vm.vari[0].FAI_COMPLETE}}</label>
+                    <div class="col-sm-4 pull-right"> 
+                        <label>{{vari[0].FAI_COMPLETE}}</label>
                     </div>
                     <div class="col-sm-3"> 
-                        <input type="checkbox" ng-model="vm.faiComplete"
-                        ng-focus="vm.helpModalListener(vm.vari[0].FAI_COMPLETE, 'FAI_COMPLETE', 'a1c309474a6f028812068e8e9b90a1e3082b9016b803f60cf51ab2bec36a6201:12')" />
+                        <input type="checkbox" [(ngModel)]="faiComplete"
+                        (focus)="helpModalListener(vari[0].FAI_COMPLETE, 'FAI_COMPLETE', 'a1c309474a6f028812068e8e9b90a1e3082b9016b803f60cf51ab2bec36a6201:12')" />
                     </div>
                 </div>
                 <br/>
                 <div class="row">
-                    <div class="col-sm-4" align="right"> 
-                        <label>{{vm.vari[0].PART_TYPE}}</label>
+                    <div class="col-sm-4 pull-right"> 
+                        <label>{{vari[0].PART_TYPE}}</label>
                     </div>
                     <div class="col-sm-3"> 
-                        <select  ng-model="vm.faiPartType" class="form-control"  ng-options="temp.id as temp.name for temp in vm.faiPartTypes"
-                        ng-focus="vm.helpModalListener(vm.vari[0].PART_TYPE, 'Part_Type', 'a1c309474a6f028812068e8e9b90a1e3082b9016b803f60cf51ab2bec36a6201:13')" ></select>
+                        <select  [(ngModel)]="faiPartType" class="form-control" 
+                        (focus)="helpModalListener(vari[0].PART_TYPE, 'Part_Type', 'a1c309474a6f028812068e8e9b90a1e3082b9016b803f60cf51ab2bec36a6201:13')" >
+                            <option *ngFor="let temp of faiPartTypes" [value]="temp.id">{{temp.name}}</option>
+                        </select>
                     </div>
                 </div>
                 <br/>
                 <div class="row">
-                    <div class="col-sm-4" align="right"> 
-                        <label>{{vm.vari[0].FAI_TYPE}}</label>
+                    <div class="col-sm-4 pull-right"> 
+                        <label>{{vari[0].FAI_TYPE}}</label>
                     </div>
                     <div class="col-sm-3"> 
-                        <select  ng-model="vm.faiFaiType" class="form-control"  ng-options="temp.id as temp.name for temp in vm.faiFaiTypes"
-                        ng-focus="vm.helpModalListener(vm.vari[0].FAI_TYPE, 'FAI_Type', 'a1c309474a6f028812068e8e9b90a1e3082b9016b803f60cf51ab2bec36a6201:14')" ></select>
+                        <select  [(ngModel)]="faiFaiType" class="form-control"
+                        (focus)="helpModalListener(vari[0].FAI_TYPE, 'FAI_Type', 'a1c309474a6f028812068e8e9b90a1e3082b9016b803f60cf51ab2bec36a6201:14')" >
+                            <option *ngFor="let temp of faiFaiTypes" [value]="temp.id">{{temp.name}}</option>
+                        </select>
                     </div>
                 </div>
                 <br/>
                 <div class="row">
-                    <div class="col-sm-4" align="right"> 
-                        <label>{{vm.vari[0].SERIAL_NUMBER}}</label>
+                    <div class="col-sm-4 pull-right"> 
+                        <label>{{vari[0].SERIAL_NUMBER}}</label>
                     </div>
                     <div class="col-sm-8"> 
-                        <input id="faiSerialNumber" type="text" class="form-control" ng-model="vm.faiSerialNumber" maxlength="40" name="faiSerialNumber" autocomplete="off"
-                        ng-focus="vm.helpModalListener(vm.vari[0].SERIAL_NUMBER, 'Serial_Number_Global', 'a1c309474a6f028812068e8e9b90a1e3082b9016b803f60cf51ab2bec36a6201:15')" >
+                        <input id="faiSerialNumber" type="text" class="form-control" [(ngModel)]="faiSerialNumber" maxlength="40" name="faiSerialNumber" autocomplete="off"
+                        (focus)="helpModalListener(vari[0].SERIAL_NUMBER, 'Serial_Number_Global', 'a1c309474a6f028812068e8e9b90a1e3082b9016b803f60cf51ab2bec36a6201:15')" >
                     </div>
                 </div>
                 <br/>
                 <div class="row">
-                    <div class="col-sm-4" align="right"> 
-                        <label>{{vm.vari[0].FAI_SUPPLIER}}</label>
+                    <div class="col-sm-4 pull-right"> 
+                        <label>{{vari[0].FAI_SUPPLIER}}</label>
                     </div>
                     <div class="col-sm-8"> 
-                        <input type="text" class="form-control" ng-model="vm.faiSupplierCode" maxlength="30" name="none" autocomplete="off"
-                        ng-focus="vm.helpModalListener(vm.vari[0].FAI_SUPPLIER, 'FAI_SUPPLIER', 'a1c309474a6f028812068e8e9b90a1e3082b9016b803f60cf51ab2bec36a6201:16')" >
+                        <input type="text" class="form-control" [(ngModel)]="faiSupplierCode" maxlength="30" name="none" autocomplete="off"
+                        (focus)="helpModalListener(vari[0].FAI_SUPPLIER, 'FAI_SUPPLIER', 'a1c309474a6f028812068e8e9b90a1e3082b9016b803f60cf51ab2bec36a6201:16')" >
                     </div>
                 </div>
                 <br/>
                 <div class="row">
-                    <div class="col-sm-4" align="right"> 
-                        <label>{{vm.vari[0].PO_NUMBER}}</label>
+                    <div class="col-sm-4 pull-right"> 
+                        <label>{{vari[0].PO_NUMBER}}</label>
                     </div>
                     <div class="col-sm-8"> 
-                        <input type="text" class="form-control" ng-model="vm.faiPONumber" maxlength="20" name="none" autocomplete="off"
-                        ng-focus="vm.helpModalListener(vm.vari[0].PO_NUMBER, 'PO_Number', 'a1c309474a6f028812068e8e9b90a1e3082b9016b803f60cf51ab2bec36a6201:17')" >
+                        <input type="text" class="form-control" [(ngModel)]="faiPONumber" maxlength="20" name="none" autocomplete="off"
+                        (focus)="helpModalListener(vari[0].PO_NUMBER, 'PO_Number', 'a1c309474a6f028812068e8e9b90a1e3082b9016b803f60cf51ab2bec36a6201:17')" >
                     </div>
                 </div>
                 <br/>
                 <div class="row">
-                    <div class="col-sm-4" align="right"> 
-                        <label>{{vm.vari[0].FAI_PARTIAL_REASON}}</label>
+                    <div class="col-sm-4 pull-right"> 
+                        <label>{{vari[0].FAI_PARTIAL_REASON}}</label>
                     </div>
                     <div class="col-sm-8"> 
-                        <input id="faiPartialReason" ng-class="{'required-field': vm.faiFaiType == 'P'}" type="text" class="form-control" ng-model="vm.faiPartialReason" maxlength="30" name="faiPartialReason" autocomplete="off"
-                        ng-focus="vm.helpModalListener(vm.vari[0].FAI_PARTIAL_REASON, 'Reason_for_Partial_FAI', 'a1c309474a6f028812068e8e9b90a1e3082b9016b803f60cf51ab2bec36a6201:18')" >
+                        <input id="faiPartialReason" [ngClass]="{'required-field': faiFaiType == 'P'}" type="text" class="form-control" [(ngModel)]="faiPartialReason" maxlength="30" name="faiPartialReason" autocomplete="off"
+                        (focus)="helpModalListener(vari[0].FAI_PARTIAL_REASON, 'Reason_for_Partial_FAI', 'a1c309474a6f028812068e8e9b90a1e3082b9016b803f60cf51ab2bec36a6201:18')" >
                     </div>
                 </div>
                 <br/>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal">{{vm.vari[0].CANCEL}}</button>
-                <button type="button" class="btn btn-md btn-sm btn-primary" ng-click="vm.faiCompletionOK()">{{vm.vari[0].OK}}</button>
+                <button type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal">{{vari[0].CANCEL}}</button>
+                <button type="button" class="btn btn-md btn-sm btn-primary" (click)="faiCompletionOK()">{{vari[0].OK}}</button>
             </div>
         </div>
     </div>
 </div>
 
-<!--Warn on leaving screen-->
-<div class="modal" id="warnOnUnSavedData" tabindex="-1" role="dialog"  aria-labelledby="myModalLabel">
-    <div class="modal-dialog"  style="margin-top: 200px;width:700px;height:500px;" role="document">
-        <div class="modal-content">
-            <div class="modal-body" style="font-size:16px;" ng-attr-title="{{vm.vari[0].WARN_ON_NAVIGATION }}">
-                {{vm.warningMessage}}
-                <br/>
-            </div>
-            <div class="modal-footer">
-                <button class="btn btn-primary" type="button" data-dismiss="modal" ng-click="vm.changeState()" ng-attr-title="{{vm.vari[0].YES}}"><div class="fixed-length" style="width: 35px;">{{vm.vari[0].YES}}</div></button>
-                <button class="btn btn-primary" type="button" data-dismiss="modal" ng-click="" ng-attr-title="{{vm.vari[0].NO}}"><div class="fixed-length" style="width: 35px;">{{vm.vari[0].NO}}</div></button>
-            </div>
-        </div>
-    </div>
-</div>
-
-<tipinfodrilldownform lang='vm.vari[0]' pagescope='vm'></tipinfodrilldownform>
+<tip-info-drill-down [lang]='vari[0]'></tip-info-drill-down>
 <!-- MemoText Find Form -->
-<tipmemotextfindform lang='vm.vari[0]' pagescope='vm'></tipmemotextfindform>
+<tip-memo-text-find-form *ngIf="memoTextFindForm.componentLoaded" [lang]='vari[0]' [isStandardText]="true" 
+[moduleType]="moduleTypeForStandardRemark" (onOkClicked)="memoTextFindFormGridClickOK($event)"></tip-memo-text-find-form>
 
-<tipspcpastresultsdetails lang='vm.vari[0]' ng-if="vm.findFormLoaded.spcPastResultsDetails" pagescope='vm'></tipspcpastresultsdetails>
+<!-- TODO: Nasif: Imntegrate after TWJ-9112 is completed  -->
+<!-- <tipspcpastresultsdetails lang='vari[0]' *ngIf="findFormLoaded.spcPastResultsDetails"></tipspcpastresultsdetails> -->
 
-<tipuidform lang="vm.vari[0]" ng-if="vm.findFormLoaded.uidForm" parentscope="vm"></tipuidform>
-
-<!-- Audit trail grid model -->
-<div class="modal" id="auditTrailGrid" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
-    <div class="modal-dialog" role="document" style="margin-top: 160px; width:65%;">
-        <div class="modal-content">
-            <div class="modal-header">
-                <button type="button" class="close" data-dismiss="modal">&times;</button> 
-                <h4 class="modal-title">{{vm.vari[0].AUDIT_TRAIL}}</h4>   
-            </div>
-            <div class="modal-body">
-                {{vm.auditTrailWarningMessage}}
-                <div class="row">
-                    <div class="col-md-12" ng-repeat="item in vm.allAuditTrails">
-                        <div class="panel panel-default panel-border" id="panel1{{$index}}">
-                            <div class="panel-heading">
-                                <h4 class="panel-title">
-                                    <a data-toggle="collapse" data-target="#auditTrailCollapse{{$index}}" class="collapsed">{{vm.getVariMessage(vm.auditTrailGridHeaders[$index])}}</a>
-                                </h4>
-                            </div>
-                            <div id="auditTrailCollapse{{$index}}" class="panel-collapse collapse">
-                                <div class="panel-body">
-                                    <tipgrid 
-                                        gridcontainer= "vm.auditTrailGridContainers[$index]" 
-                                        gridconfig= "vm.auditTrailGridConfigs[$index]" 
-                                        results= "vm.auditTrailGridData[$index]" 
-                                        gridcanedit= "false">
-                                    </tipgrid>
-                                </div>
-                                <div ng-if="item.tableName == 'IpResultAudit'">
-                                    <div class="row">
-                                        <div class="col-sm-12">
-                                            <label ng-focus="vm.helpModalListener(vm.vari[0].RESULT_REMARKS, 'Results', 'a1c309474a6f028812068e8e9b90a1e3082b9016b803f60cf51ab2bec36a6201:19')" >{{vm.vari[0].RESULT_REMARKS}}</label>
-                                        </div>
-                                    </div>
-                                    <div class="row">
-                                        <div class="col-sm-12" id="resultRemarksContainer">
-                                            <div ng-model="vm.currentResultRemarkMemoText" class="form-control" style="height:83px" contenteditable="false"></div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    </br>
-                </div>
-            </div>
-        </div>
-    </div>
-</div>
+<!-- TODO: Nasif: Imntegrate after TWJ-8925 is completed  -->
+<!-- <tipuidform lang="vari[0]" *ngIf="findFormLoaded.uidForm"></tipuidform> -->
 
 <!-- IP/NC History -->
-<div class="modal" ng-if="vm.findFormLoaded.ipNcHistory" id="historyModal" tabindex="-1" role="dialog" data-backdrop="static" style = "z-index: 2000;">
+<div class="modal" *ngIf="findFormLoaded.ipNcHistory" #historyModal id="historyModal" tabindex="-1" role="dialog" data-backdrop="static" style = "z-index: 2000;">
     <div class="modal-dialog" role="document" style="margin-top: 100px; margin-bottom: 5px; width: 80%;">
         <div class="modal-content">
             <div class="modal-header">
                 <div class="row">
-                    <h5 class="modal-title text-center">{{vm.vari[0].IP_NC_HISTORY}}</h5>
+                    <h5 class="modal-title text-center">{{vari[0].IP_NC_HISTORY}}</h5>
                 </div>
-                <div ng-if="vm.showLimitedRecord" class="row">
+                <div *ngIf="showLimitedRecord" class="row">
                     <div class="col-xs-9 col-md-9 col-lg-9">
-                        <label>{{vm.vari[0].OPEN_CLOSED_HISTORY_RECORDS}} </label>
+                        <label>{{vari[0].OPEN_CLOSED_HISTORY_RECORDS}} </label>
                     </div>
                     <div class="col-xs-3 col-md-3 col-lg-3">
-                        <button type="button" class="btn-sm btn-primary pull-right" ng-click="vm.getAllHistory(vm)" data-dismiss="modal" ng-disable="false">{{vm.vari[0].ALL_HISTORY}}</button>
+                        <button type="button" class="btn-sm btn-primary pull-right" (click)="getAllHistory(self)" data-dismiss="modal" [disabled]="false">{{vari[0].ALL_HISTORY}}</button>
                     </div>
                 </div>
-                <div ng-if="!vm.showLimitedRecord" style="display: inline-block" class="pull-right">
-                    <button type="button" class="btn-sm btn-primary" ng-click="vm.getLimitedHistory(vm)" data-dismiss="modal" ng-disable="false">{{vm.vari[0].LIMIT_HISTORY}}</button>
+                <div *ngIf="!showLimitedRecord" style="display: inline-block" class="pull-right">
+                    <button type="button" class="btn-sm btn-primary" (click)="getLimitedHistory(self)" data-dismiss="modal" [disabled]="false">{{vari[0].LIMIT_HISTORY}}</button>
                 </div>
             </div>
             <div class="modal-body">
-                <div class="row" ng-if="vm.displayIPInspectList">
+                <div class="row" *ngIf="displayIPInspectList">
                     <div class="col-sm-12">
-                        <tipgrid gridcontainer="vm.ipInspectGridContainer" gridconfig="vm.ipInspectGridConfig" results="vm.ipInspectGridData" gridcanedit="false"></tipgrid>
+                        <tip-grid-angular [gridContainer]="ipInspectGridContainer" [gridConfig]="ipInspectGridConfig" [results]="ipInspectGridData" gridcanedit="false"></tip-grid-angular>
                     </div>
                 </div>
-                <div class="row" ng-if="vm.displayNCList">
+                <div class="row" *ngIf="displayNCList">
                     <div class="col-sm-12">
-                        <tipgrid gridcontainer="vm.ncGridContainer" gridconfig="vm.ncGridConfig" results="vm.ncGridData" gridcanedit="false"></tipgrid>
+                        <tip-grid-angular [gridContainer]="ncGridContainer" [gridConfig]="ncGridConfig" [results]="ncGridData" gridcanedit="false"></tip-grid-angular>
                     </div>
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn-sm btn-primary" ng-click="vm.closeHistoryModal()" data-dismiss="modal" ng-disable="false" style="margin-right: 15px;">{{vm.vari[0].OK}}</button>
+                <button type="button" class="btn-sm btn-primary" (click)="closeHistoryModal()" data-dismiss="modal" [disabled]="false" style="margin-right: 15px;">{{vari[0].OK}}</button>
             </div>
         </div>
     </div>
 </div>
-<tipzoommemoform lang='vm.vari[0]' pagescope='vm'></tipzoommemoform>
+
+<tip-zoom-memo-form [lang]='vari[0]' ></tip-zoom-memo-form>
+
+<tip-audit-trail [vari]="vari" *ngIf="auditTrailComponent.componentLoaded"></tip-audit-trail>
+
+<tip-download-file [vari]="vari"></tip-download-file>
+

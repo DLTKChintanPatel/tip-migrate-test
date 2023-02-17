@@ -1,33 +1,34 @@
+<!-- --ignore-html-conversion -->
 <div id="reporting" class="white-bk">
     <div class="row">
         <div class="col-sm-6">
             <fieldset class="scheduler-border">
-                <legend class="scheduler-border">{{vm.vari[0].CORRECTIVE_ACTION}}</legend>
+                <legend class="scheduler-border">{{vari[0].CORRECTIVE_ACTION}}</legend>
                 <div class="row equal-margin">
                     <div class="col-sm-12">
-                        <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-disabled="vm.domain.isScreenReadOnly" ng-change="vm.dataModified()"
-                            ng-model="vm.domain.currentSelectedRecord.usingCaTrace" >
-                        <label ng-attr-title="{{vm.vari[0].ALLOW_GENERATION_OF_LINKED_CORRECTIVE_ACTIONS}}">{{vm.vari[0].ALLOW_GENERATION_OF_LINKED_CORRECTIVE_ACTIONS}}</label>
+                        <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="domain.isScreenReadOnly" (ngModelChange)="dataModified()"
+                            [(ngModel)]="domain.currentSelectedRecord.usingCaTrace" >
+                        <label [attr.title]="vari[0].ALLOW_GENERATION_OF_LINKED_CORRECTIVE_ACTIONS">{{vari[0].ALLOW_GENERATION_OF_LINKED_CORRECTIVE_ACTIONS}}</label>
                     </div>
                 </div>
                 <div class="row equal-margin">
                     <div class="col-sm-12">
-                        <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-disabled="vm.domain.isScreenReadOnly" ng-change="vm.dataModified()"
-                            ng-model="vm.domain.currentSelectedRecord.reqAllLinkedCaCls" >
-                        <label ng-attr-title="{{vm.vari[0].REQUIRE_ALL_LINKED_CA_TO_BE_CLOSED_BEFORE_COMPLETING_AN_FME_RECORD}}">{{vm.vari[0].REQUIRE_ALL_LINKED_CA_TO_BE_CLOSED_BEFORE_COMPLETING_AN_FME_RECORD}}</label>
+                        <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="domain.isScreenReadOnly" (ngModelChange)="dataModified()"
+                            [(ngModel)]="domain.currentSelectedRecord.reqAllLinkedCaCls" >
+                        <label [attr.title]="vari[0].REQUIRE_ALL_LINKED_CA_TO_BE_CLOSED_BEFORE_COMPLETING_AN_FME_RECORD">{{vari[0].REQUIRE_ALL_LINKED_CA_TO_BE_CLOSED_BEFORE_COMPLETING_AN_FME_RECORD}}</label>
                     </div>
                 </div>
                 <div class="row equal-margin">
                     <div class="col-sm-12">
                         <div class="row equal-margin">
                             <div class="col-sm-12">
-                                <label ng-attr-title="{{vm.vari[0].ALLOW_INDIVIDUAL_FME_TASK_PLAN_RECORDS_TO_BE_COMPLETED_WHEN_A_RECORD_REQUIRES_A_CA_AND_NO_CA_HAS_BEEN_CREATED}}">{{vm.vari[0].ALLOW_INDIVIDUAL_FME_TASK_PLAN_RECORDS_TO_BE_COMPLETED_WHEN_A_RECORD_REQUIRES_A_CA_AND_NO_CA_HAS_BEEN_CREATED}}</label>
+                                <label [attr.title]="vari[0].ALLOW_INDIVIDUAL_FME_TASK_PLAN_RECORDS_TO_BE_COMPLETED_WHEN_A_RECORD_REQUIRES_A_CA_AND_NO_CA_HAS_BEEN_CREATED">{{vari[0].ALLOW_INDIVIDUAL_FME_TASK_PLAN_RECORDS_TO_BE_COMPLETED_WHEN_A_RECORD_REQUIRES_A_CA_AND_NO_CA_HAS_BEEN_CREATED}}</label>
                             </div>
                         </div>
                         <div class="row equal-margin">
                             <div class="col-sm-6">
-                                <select class="form-control" ng-model="vm.domain.currentSelectedRecord.alwTaskPlanCompleteWoCa" ng-change="vm.dataModified()" ng-disabled="vm.domain.isScreenReadOnly"
-                                    ng-options="item.id as item.name for item in vm.nmpOptions">
+                                <select class="form-control" [(ngModel)]="domain.currentSelectedRecord.alwTaskPlanCompleteWoCa" (ngModelChange)="dataModified()" [disabled]="domain.isScreenReadOnly">
+                                    <option *ngFor="let item of nmpOptions" [value]="item.id">{{item.name}}</option>
                                 </select>
                             </div>
                         </div>
@@ -37,13 +38,13 @@
                     <div class="col-sm-12">
                         <div class="row equal-margin">
                             <div class="col-sm-12">
-                                <label ng-attr-title="{{vm.vari[0].REQUIRE_A_LINKED_CA_TO_BE_CLOSED_WHEN_COMPLETING_AN_INDIVIDUAL_TASK_PLAN_RECORD}}">{{vm.vari[0].REQUIRE_A_LINKED_CA_TO_BE_CLOSED_WHEN_COMPLETING_AN_INDIVIDUAL_TASK_PLAN_RECORD}}</label>
+                                <label [attr.title]="vari[0].REQUIRE_A_LINKED_CA_TO_BE_CLOSED_WHEN_COMPLETING_AN_INDIVIDUAL_TASK_PLAN_RECORD">{{vari[0].REQUIRE_A_LINKED_CA_TO_BE_CLOSED_WHEN_COMPLETING_AN_INDIVIDUAL_TASK_PLAN_RECORD}}</label>
                             </div>
                         </div>
                         <div class="row equal-margin">
                             <div class="col-sm-6">
-                                <select class="form-control" ng-model="vm.domain.currentSelectedRecord.reqClsCaForTaskPlanComp" ng-change="vm.dataModified()" ng-disabled="vm.domain.isScreenReadOnly"
-                                    ng-options="item.id as item.name for item in vm.nmpOptions">
+                                <select class="form-control" [(ngModel)]="domain.currentSelectedRecord.reqClsCaForTaskPlanComp" (ngModelChange)="dataModified()" [disabled]="domain.isScreenReadOnly">
+                                    <option *ngFor="let item of nmpOptions" [value]="item.id">{{item.name}}</option>
                                 </select>
                             </div>
                         </div>
@@ -51,16 +52,16 @@
                 </div>
                 <div class="row equal-margin">
                     <div class="col-sm-12">
-                        <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-disabled="vm.domain.isScreenReadOnly" ng-change="vm.dataModified()"
-                            ng-model="vm.domain.currentSelectedRecord.transferTextForCa" >
-                        <label ng-attr-title="{{vm.vari[0].TRANSFER_TEXT_WHEN_GENERATING_A_CORRECTIVE_ACTION}}" >{{vm.vari[0].TRANSFER_TEXT_WHEN_GENERATING_A_CORRECTIVE_ACTION}}</label>
+                        <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="domain.isScreenReadOnly" (ngModelChange)="dataModified()"
+                            [(ngModel)]="domain.currentSelectedRecord.transferTextForCa" >
+                        <label [attr.title]="vari[0].TRANSFER_TEXT_WHEN_GENERATING_A_CORRECTIVE_ACTION" >{{vari[0].TRANSFER_TEXT_WHEN_GENERATING_A_CORRECTIVE_ACTION}}</label>
                     </div>
                 </div>
                 <div class="row equal-margin">
                     <div class="col-sm-12">
-                        <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-disabled="vm.domain.isScreenReadOnly" ng-change="vm.dataModified()"
-                            ng-model="vm.domain.currentSelectedRecord.useFmeTypeToCaTypeRel" >
-                        <label ng-attr-title="{{vm.vari[0].USE_FME_TYPE_TO_CA_TYPE_RELATION}}" >{{vm.vari[0].USE_FME_TYPE_TO_CA_TYPE_RELATION}}</label>
+                        <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="domain.isScreenReadOnly" (ngModelChange)="dataModified()"
+                            [(ngModel)]="domain.currentSelectedRecord.useFmeTypeToCaTypeRel" >
+                        <label [attr.title]="vari[0].USE_FME_TYPE_TO_CA_TYPE_RELATION" >{{vari[0].USE_FME_TYPE_TO_CA_TYPE_RELATION}}</label>
                     </div>
                 </div>
             </fieldset>

@@ -47,6 +47,11 @@ import { GDefectLocation } from "../../common/dataservice/domain/gDefectLocation
 import { GCategory } from "../../common/dataservice/domain/GCategory.model";
 import { GRiskAssessmentLevel } from "../../common/dataservice/domain/gRiskAssessmentLevel.model";
 import { AcIds } from "../../common/dataservice/domain/AcIds.model";
+import { ReassignFindFormReassignEvent } from "../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component";
+import { GCauseCodes } from "../../common/dataservice/domain/gCauseCodes.model";
+import { GCaCode } from "../../common/dataservice/domain/gCaCode.model";
+import { CaHumanFactorCategory } from "../../common/dataservice/domain/caHumanFactorCategory.model";
+import { SupplierRestrictionObj } from "../../types/tipBasicTypes";
 
 export type CaLineAny = CalineD & CalineCaCo & CalineCls;
 
@@ -54,12 +59,18 @@ export type CaLineItem = CalineD & CalineCaCo & CalineCls & {
     caProcessCode?: GProcessCodes[];
     caLocationCode?: GDefectLocation[];
     caCategoryCode?: GCategory[];
+    causeCodeList?: GCauseCodes[];
+    correctCodeList?: GCaCode[];
     riskAssessmentList?: any[];
+    subtierSupplierList?: string[];
+    humanFactorCategoryList?: CaHumanFactorCategory[];
     riskInitiated?: boolean;
     discrepModuleType?: string;
     closureComments?: string;
     closureCommentsEdited?: boolean;
     clsAttachmentGrp?: number;
+    caShowCaDesc?: string;
+    correctCodeDescription?: string;
 };
 
 
@@ -99,6 +110,15 @@ export class CorrectiveActionCommonController extends BaseComponentController {
     loginIdGridData: AcIds[] = [];
     loginIdGridConfig: TipGridConfig<AcIds>;
     assignToTemp: any;
+    internalUser: boolean;
+    reassignFindFormSettings: {
+        fromModule?: string,
+        approvalOnly?:boolean,
+        selectionModeMultiple?: boolean,
+        supplierRestObj?: SupplierRestrictionObj,
+        showCCLoginFld?: boolean,
+        parentType?: any;
+    } = {}
 
     constructor(public name: string,
         public domain: CorrectiveActionDomain, public tipSharedService: TipSharedService,
@@ -1050,9 +1070,9 @@ export class CorrectiveActionCommonController extends BaseComponentController {
         }
     }
 
-    reassignCa ( newWhoResp, reassignComntText, ccLoginId) {
+    reassignCa (event: ReassignFindFormReassignEvent) {
         let caRecord = this.domain.getCaRecord();
-        if (!isNullOrEmpty(caRecord.caWhoResp) && caRecord.caWhoResp == newWhoResp) {
+        if (!isNullOrEmpty(caRecord.caWhoResp) && caRecord.caWhoResp == event.newWhoResp) {
             this.warningMessage = this.vari[0].SAME_WHO_RESP_REASSIGN_WARN;
             this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             this.unlockCa(this.domain.selectedListRow.casn);
@@ -1061,18 +1081,18 @@ export class CorrectiveActionCommonController extends BaseComponentController {
                 "businessUnit":      this.userData.businessUnit,
                 "supplierNumber":    caRecord.caSupplier,
                 "casn":              caRecord.casn,
-                "reassignComntText": reassignComntText ? reassignComntText : null,
-                "newCaWhoResp":      newWhoResp,
+                "reassignComntText": event.reassignComntText ? event.reassignComntText : null,
+                "newCaWhoResp":      event.newWhoResp,
                 "isSupplier":        this.userData.restrictSupplier ? true : false,
-                "ccLoginId":         ccLoginId ? ccLoginId : ""
+                "ccLoginId":         event.ccLoginId ? event.ccLoginId : ""
             };
-            this.dataService.reassignCa( params ).then( data =>{
-                if ( data.data.message ) {
-                    this.warningMessage = data.data.message;
+            this.correctiveActionService.reassignCa( params ).subscribe( data =>{
+                if ( data.message ) {
+                    this.warningMessage = data.message;
                     this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    this.updateCaRecordFieldAfterReassign(data.data.caRecord );
-                    this.warningMessage = this.vari[0].CA_REASSIGNED_TO + " " + data.data.caRecord.caWhoResp;
+                    this.updateCaRecordFieldAfterReassign(data.caRecord );
+                    this.warningMessage = this.vari[0].CA_REASSIGNED_TO + " " + data.caRecord.caWhoResp;
                     this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     this.domain.dispatchEvent('CA_REASSIGNED');
                 }
@@ -1137,6 +1157,27 @@ export class CorrectiveActionCommonController extends BaseComponentController {
         });
     }
 
+    isCustomElementValid(element, chLetter): void {
+        $log.info("isElementValid --> " + element);
+        let customElementData = this.customElementDataByLetter[chLetter];
+        if (element.isRequired && element.isCustomElement && customElementData && ((element.elementType == 'checkbox' && customElementData[element.bindValue] == 'F') || this.isNullOrEmpty(customElementData[element.bindValue]))) {
+            this.lookUpUIElementById.get(element.id).drawRedBorder = true;
+            this.validData = false;
+            if (element.elementType == 'number') {
+                this.warningMessage = this.vari[0].ENTER_VALID_QUANTITY;
+            } else {
+                this.warningMessage = this.vari[0].ENTER_VALID_VARIABLE;
+            }
+            if (element.isCustomElement) {
+                this.warningMessage = this.warningMessage.replace("%1%", element.label);
+            } else {
+                this.warningMessage = this.warningMessage.replace("%1%", this.vari[0][element.displayLabelID]);
+            }
+        } else {
+            this.lookUpUIElementById.get(element.id).drawRedBorder = false;
+        }
+    }
+
     checkRecordLockStatus(lockSn: number): Promise<RecordLockStatusDTO> {
         this.domain.lockedByOther = false;
         this.domain.recordLockStatusMessage = "";
@@ -1198,6 +1239,109 @@ export class CorrectiveActionCommonController extends BaseComponentController {
                 "onClickOkInPrompt": () => this.resetEditFlags()
             });
         }
+    }
+
+    getNumberFromLetter(letter?: any): number {
+        if ( letter.length > 1 ) {
+            return ( letter.charCodeAt( 0 ) - 64 ) * 26 + letter.charCodeAt( 1 ) - 65;
+        } else {
+            return letter.charCodeAt( 0 ) - 65;
+        }
+    }
+
+    getLetterFromNumber(currentNumber: number): string {
+        if ( currentNumber < 0 ) {
+            return '';
+        }
+        let firstLetter = '';
+        let secondLetter = '';
+        if ( currentNumber / 26 < 1 ) {
+            firstLetter = '';
+        } else {
+            firstLetter = String.fromCharCode( ( currentNumber / 26 ) + 64 );
+        }
+        secondLetter = String.fromCharCode( ( currentNumber % 26 ) + 65 );
+        return firstLetter + secondLetter;
+    }
+
+    getHighestCALine ( lines: CaLineAny[]) {
+        if ( lines && lines.length > 0 ) {
+            let largestCALineIndex = 0;
+            for ( let i = 0; i < lines.length; i++ ) {
+                if ( this.getNumberFromLetter( lines[i].caLetter ) > this.getNumberFromLetter( lines[largestCALineIndex].caLetter ) ) {
+                    largestCALineIndex = i;
+                }
+            }
+            return lines[largestCALineIndex];
+        }
+        return {};
+    }
+
+    getLowestCALine( lines: CaLineAny[]) {
+        if ( lines && lines.length > 0 ) {
+            let lowestCALineIndex = 0;
+            for ( let i = 0; i < lines.length; i++ ) {
+                if ( this.getNumberFromLetter( lines[i].caLetter ) < this.getNumberFromLetter( lines[lowestCALineIndex].caLetter ) ) {
+                    lowestCALineIndex = i;
+                }
+            }
+            return lines[lowestCALineIndex];
+        }
+        return {};
+    }
+
+    getNextCaLine( lines: CaLineAny[], currentLetter: string ) {
+        if ( lines && lines.length > 0 ) {
+            let newCALineIndex = 99999;
+            let newLine = {};
+            for ( let i = 0; i < lines.length; i++ ) {
+                if ( this.getNumberFromLetter( lines[i].caLetter ) > this.getNumberFromLetter( currentLetter ) && this.getNumberFromLetter( lines[i].caLetter ) < newCALineIndex ) {
+                    newCALineIndex = this.getNumberFromLetter( lines[i].caLetter );
+                    newLine = lines[i];
+                }
+            }
+            return newLine;
+        }
+        return {};
+    }
+
+    getPrevCaLine( lines?: CaLineAny[], currentLetter?: string ) {
+        if ( lines && lines.length > 0 ) {
+            let newCALineIndex = -1;
+            let newLine = {};
+            for ( let i = 0; i < lines.length; i++ ) {
+                if ( this.getNumberFromLetter( lines[i].caLetter ) < this.getNumberFromLetter( currentLetter ) && this.getNumberFromLetter( lines[i].caLetter ) > newCALineIndex ) {
+                    newCALineIndex = this.getNumberFromLetter( lines[i].caLetter );
+                    newLine = lines[i];
+                }
+            }
+            return newLine;
+        }
+        return {};
+    }
+
+    getCALine ( lines?: CaLineAny[], currentLetter?: string ) {
+        if ( currentLetter != '' ) {
+            if ( lines && lines.length > 0 ) {
+                for ( let i = 0; i < lines.length; i++ ) {
+                    if ( lines[i].caLetter === currentLetter ) {
+                        return lines[i];
+                    }
+                }
+            }
+        }
+        return {};
+    }
+
+    getCALineIndex ( lines?: CaLineAny[], currentLetter?: string ) {
+        if ( lines && lines.length > 0 ) {
+            for ( let i = 0; i < lines.length; i++ ) {
+                if ( lines[i].caLetter === currentLetter ) {
+                    return i;
+                }
+            }
+        }
+        return -1; //Line doesn't exist
     }
 
     /**Called when user click on Add Data segment from CA Type setup */
