@@ -1,0 +1,34 @@
+import { StgMasterBase } from '../domain/stgMasterBase.model';
+export interface STGInventoryTransaction extends StgMasterBase {
+    stgInvTransactionId?: number;
+    organizationId?: string;
+    warehouse?: string;
+    partNumber?: string;
+    unitOfMeasure?: string;
+    inventoryItemId?: string;
+    partDescription?: string;
+    partRevision?: string;
+    subinventoryCode?: string;
+    locatorId?: string;
+    locationDescription?: string;
+    rowOrShelf?: string;
+    rack?: string;
+    bin?: string;
+    projectId?: number;
+    taskId?: number;
+    serialNumber?: string;
+    snProvidedLotNumber?: string;
+    snCurrentStatusDescription?: string;
+    lotNumber?: string;
+    lotExpirationDate?: Date;
+    planningGroup?: string;
+    transactionQuantity?: number;
+    createTransactionId?: number;
+    lastUpdateTransactionId?: number;
+    invAbbr?: string;
+    rawInv?: string;
+    subInv?: string;
+    comStockInv?: string;
+    commonStockFl?: string;
+    mrpOp?: string;
+}
