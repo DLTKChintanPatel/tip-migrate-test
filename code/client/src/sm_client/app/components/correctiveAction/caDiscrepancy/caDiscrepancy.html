@@ -325,7 +325,14 @@
 <tip-zoom-memo-form [lang]="vari[0]"></tip-zoom-memo-form>
 <tip-data-segment-find-form [lang]="vari[0]" *ngIf="dataSegmentFindForm.componentLoaded" (onOkClicked)="dataSegmentFindFormGridClickOK($event)"></tip-data-segment-find-form>
 
-
+<tip-reassignee-find-form *ngIf="reassignFindForm.componentLoaded" [lang]="vari[0]"
+    [fromModuleScreen]="reassignFindFormSettings.fromModule"
+    [approvalOnly]="reassignFindFormSettings.approvalOnly"
+    [supplierRestObj]="reassignFindFormSettings.supplierRestObj"
+    [parentType]="reassignFindFormSettings.parentType"
+    [showCCLoginFld]="reassignFindFormSettings.showCCLoginFld"
+    (onReassign)="reassignCa($event)"
+    [parentScope]="thisContext"></tip-reassignee-find-form>
 
 <!-- <tipca6mpopup lang='vari[0]' pagescope='vm' *ngIf="ca6mPopUpLoaded"></tipca6mpopup>
 <tipcasupplierrecoverypopup lang='vari[0]' pagescope='vm' *ngIf="caSupplierRecoveryPopUpLoaded"></tipcasupplierrecoverypopup>
