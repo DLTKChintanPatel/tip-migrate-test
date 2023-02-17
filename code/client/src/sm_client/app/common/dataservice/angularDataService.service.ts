@@ -2129,6 +2129,23 @@ import { GetWorkOrderOperationStepsForMassUpdateRequestDTO } from './dto/getWork
 import { SFETraceableItemListResponseDTO } from './dto/sFETraceableItemListResponseDTO.model';
 import { WOStatusRequestDTO } from './dto/wOStatusRequestDTO.model';
 import { WOStatusResponseDTO } from './dto/wOStatusResponseDTO.model';
+import { GetTransactionInFromSupplierListRequestDTO } from './dto/getTransactionInFromSupplierListRequestDTO.model';
+import { GetTransactionInFromSupplierListResponseDTO } from './dto/getTransactionInFromSupplierListResponseDTO.model';
+import { GetTransactionInFromTransferListRequestDTO } from './dto/getTransactionInFromTransferListRequestDTO.model';
+import { GetTransactionInFromTransferListResponseDTO } from './dto/getTransactionInFromTransferListResponseDTO.model';
+import { GetTransactionInByEmployeeListRequestDTO } from './dto/getTransactionInByEmployeeListRequestDTO.model';
+import { GetTransactionInByEmployeeListResponseDTO } from './dto/getTransactionInByEmployeeListResponseDTO.model';
+import { GetTransactionInFromCustomerListRequestDTO } from './dto/getTransactionInFromCustomerListRequestDTO.model';
+import { GetTransactionInFromCustomerListResponseDTO } from './dto/getTransactionInFromCustomerListResponseDTO.model';
+import { SaveGtTransactionInFromSupplierRequestDTO } from './dto/saveGtTransactionInFromSupplierRequestDTO.model';
+import { SaveGtTransactionInFromSupplierResponseDTO } from './dto/saveGtTransactionInFromSupplierResponseDTO.model';
+import { SaveGtTransactionInFromCustomerRequestDTO } from './dto/saveGtTransactionInFromCustomerRequestDTO.model';
+import { SaveGtTransactionInFromCustomerResponseDTO } from './dto/saveGtTransactionInFromCustomerResponseDTO.model';
+import { GtTransactionInByEmployeeResponseDTO } from './dto/gtTransactionInByEmployeeResponseDTO.model';
+import { SaveGtTransactionInByEmployeeRequestDTO } from './dto/saveGtTransactionInByEmployeeRequestDTO.model';
+import { SaveGtTransactionInTransferInResponseDTO } from './dto/saveGtTransactionInTransferInResponseDTO.model';
+import { SaveGtTransactionInTransferInRequestDTO } from './service/saveGtTransactionInTransferInRequestDTO.model';
+
 import { InspectionMemoRequestDTO } from './dto/inspectionMemoRequestDTO.model';
 import { IpReverseRequestDTO } from './dto/ipReverseRequestDTO.model';
 import { IpModifyKeyDataRequestDTO } from './dto/ipModifyKeyDataRequestDTO.model';
@@ -9507,6 +9524,42 @@ export class AngularDataService {
 
     saveUpdateDeleteRiCommonCriteriaRecord(params: SaveDeleteRiCommonCritRequestDTO) {
         return this.doPut<SaveDeleteRiCommonCritRequestDTO>("ri/saveDeleteRiCommonCriteria", params);
+    }
+
+    getTransactionInFromSupplierList(params: GetTransactionInFromSupplierListRequestDTO) {
+        return this.doPut<GetTransactionInFromSupplierListResponseDTO>('gt/getTransactionInFromSupplierList', params);
+    }
+
+    getTransactionInFromTransferList(params: GetTransactionInFromTransferListRequestDTO) {
+        return this.doPut<GetTransactionInFromTransferListResponseDTO>('gt/getTransactionInFromTransferList', params);
+    }
+
+    getTransactionInByEmployeeList(params: GetTransactionInByEmployeeListRequestDTO) {
+        return this.doPut<GetTransactionInByEmployeeListResponseDTO>('gt/getTransactionInByEmployeeList', params);
+    }
+
+    getTransactionInFromCustomerList(params: GetTransactionInFromCustomerListRequestDTO) {
+        return this.doPut<GetTransactionInFromCustomerListResponseDTO>('gt/getTransactionInFromCustomerList', params);
+    }
+
+    saveGtTransactionInFromSupplier(params: SaveGtTransactionInFromSupplierRequestDTO) {
+        return this.doPut<SaveGtTransactionInFromSupplierResponseDTO>('gt/saveGtTransactionInFromSupplier', params);
+    }
+
+    saveGtTransactionInFromCustomer(params: SaveGtTransactionInFromCustomerRequestDTO) {
+        return this.doPut<SaveGtTransactionInFromCustomerResponseDTO>('gt/saveGtTransactionInFromCustomer', params);
+    }
+
+    checkInTransactionInByEmployee(params: SaveGtTransactionInByEmployeeRequestDTO) {
+        return this.doPut<GtTransactionInByEmployeeResponseDTO>('gt/checkInTransactionInByEmployee', params);
+    }
+
+    saveGtTransactionInTransferIn(params: SaveGtTransactionInTransferInRequestDTO) {
+        return this.doPut<SaveGtTransactionInTransferInResponseDTO>('gt/saveGtTransactionInTransferIn', params);
+    }
+
+    getgtMasterPreventiveMaintenance(params: GtPreventMaintenanceRequestDTO) {
+        return this.doPut<GtPreventMaintenanceResponseListDTO>("gt/getGtPreventMaintenance", params);
     }
 }
 
