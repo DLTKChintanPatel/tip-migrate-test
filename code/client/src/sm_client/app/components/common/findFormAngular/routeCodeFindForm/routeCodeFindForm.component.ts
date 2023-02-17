@@ -11,6 +11,7 @@ import { FindFormGridComponent } from '../findForm/findFormGrid/findFormGrid.com
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { FindFormRouteCodeRequestDTO } from '../../../../common/dataservice/dto/findFormRouteCodeRequestDTO.model';
 import { GetRouteOperationStepsForMassUpdateRequestDTO } from '../../../../common/dataservice/dto/getRouteOperationStepsForMassupdateRequestDTO.model';
+import { RouteCodeDTO } from 'src/sm_client/app/common/dataservice/dto/routeCodeDTO.model';
 
 @Component({
   selector: 'tip-route-code-find-form',
@@ -21,6 +22,7 @@ export class RouteCodeFindFormComponent implements OnInit {
 	@Input() lang: any;
     @Input() previousState: string;
     @Input() launchExternalTypeList : string[] = [];
+    @Input() planApprovalStatus: string;
     @Output() onOkClicked= new EventEmitter<any[]>();
     multiSelect: boolean = false;
     findFormData: FindFormDataType;
@@ -39,7 +41,6 @@ export class RouteCodeFindFormComponent implements OnInit {
     ncNumberMRUValues: string[];
     routeCodeRowData: FindFormDataType;
     parentPlanNumber: number;
-    planApprovalStatus: string;
     currentBusinessUnitOnly?: boolean;
 	constructor(dataService: DataService, messageDialogBoxService: MessageDialogBoxService, angularDataService: AngularDataService) {
 		this.findFormData = {}
@@ -344,12 +345,13 @@ export class RouteCodeFindFormComponent implements OnInit {
     }
 
     isPlanNumberDisabled() {
-        if (this.previousState.includes('app.masterdata.mdmanufacturingplan.mdmanufacturingplanrouting')) {
-            // return true;
-            return false;
-        } else {
-            return false;
-        }
+        // if (this.previousState.includes('app.masterdata.mdmanufacturingplan.mdmanufacturingplanrouting')) {
+        //     // return true;
+        //     return false;
+        // } else {
+        //     return false;
+        // }
+        return false;
     }
 
     loadRouteCodeStepOperations() {
@@ -410,6 +412,7 @@ export class RouteCodeFindFormComponent implements OnInit {
     }
 }
 
+
 type FindFormDataType = {
     routeCode?: string;
     originalRouteCode?: string;
@@ -432,3 +435,5 @@ type FindFormDataType = {
     routingSequenceId?: number;
     mrpRouteRev?: string;
 }
+
+export type RouteCodeFindFormEvent = RouteCodeDTO[];

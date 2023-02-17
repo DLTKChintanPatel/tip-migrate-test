@@ -1,7 +1,4 @@
 import { BaseInterface } from "./baseInterface.model";
-
-
-
 export interface GOperation extends BaseInterface {
      GOperationPk?: number;
      operationCode?: string;
@@ -42,8 +39,8 @@ export interface GOperation extends BaseInterface {
      reworkStep?: string;
      useForFaiProcessing?: string;
      reqSfeWitness?: string;
-     planNumber?: number;
-     planRevision?: number;
+     planNumber?: any;
+     planRevision?: any;
      planApprovalStatus?: string;
      commonOperation?: string;
      approvalMtsn?: number;
@@ -54,14 +51,14 @@ export interface GOperation extends BaseInterface {
      appliesToTc?: string;
      cloneAssociatedSpecInst?: string;
      approvalGroup?: string;
-     allowEditPieceLevelData?: string;
+     allowEditPieceLevelData?: string | boolean;
      witnessEmailTemplt?: string;
      inspectApprovalGrp?: string;
      actionItemEmailTemplt?: string;
      alwProcOpenActionItem?: string;
 
-     isAttachmentGrpTemplateRevised;
-     customDataCaptureEnabled;
-     planningApprovalType;
-     GOperationHistPk;
+     isAttachmentGrpTemplateRevised? : string;
+     customDataCaptureEnabled? : string;
+     planningApprovalType? : string;
+     GOperationHistPk? : number;
 }

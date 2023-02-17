@@ -1,4 +1,4 @@
-// LINT_TAG 7AAEC33A4D9F7EB0778B322C890B1497FE9BBADA4D35882C74F201B53E7554D2
+// LINT_TAG 5FE7C10288AEFE5C5B241554F713605032349F8A64E877104D774CFDFD4BE1A9
 'use strict';
 import $log from 'hlog';
 import SpcPastResultsDetailsNonStandaloneController from '../spcPastResults.controller';
@@ -87,22 +87,57 @@ class SpcPastResultsDetailsController extends SpcPastResultsDetailsNonStandalone
     loadChartData() {
         this.subgroupData = [];
         this.pointData = [];
-        for (let i = 0; i < this.domain.originalData.length; i++) {
-            if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.critSn) {
-                if (this.domain.originalData[i].critSn === this.domain.currentSelectedRecord.critSn) {
+        this.populateSubgroupData();
+        this.populatePointData();
+    }
+
+    populateSubgroupData() {
+        // TWJ-9463 filter out subgroups by workcenter
+        if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.workCenter) {
+            for (let i = 0; i < this.domain.originalData.length; i++) {
+                if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.critSn) {
+                    if (this.domain.originalData[i].critSn === this.domain.currentSelectedRecord.critSn &&
+                        this.domain.originalData[i].workCenter === this.domain.currentSelectedRecord.workCenter) {
+                        this.subgroupData.push(this.domain.originalData[i]);
+                    }
+                } else {
                     this.subgroupData.push(this.domain.originalData[i]);
                 }
-            } else {
-                this.subgroupData.push(this.domain.originalData[i]);
+            }
+        } else {
+            for (let i = 0; i < this.domain.originalData.length; i++) {
+                if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.critSn) {
+                    if (this.domain.originalData[i].critSn === this.domain.currentSelectedRecord.critSn) {
+                        this.subgroupData.push(this.domain.originalData[i]);
+                    }
+                } else {
+                    this.subgroupData.push(this.domain.originalData[i]);
+                }
             }
         }
-        for (let i = 0; i < this.domain.points.length; i++) {
-            if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.critSn) {
-                if (this.domain.points[i].critSn === this.domain.currentSelectedRecord.critSn) {
+    }
+
+    populatePointData() {
+        if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.workCenter) {
+            for (let i = 0; i < this.domain.points.length; i++) {
+                if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.critSn) {
+                    if (this.domain.points[i].critSn === this.domain.currentSelectedRecord.critSn &&
+                        this.domain.points[i].workCenter === this.domain.currentSelectedRecord.workCenter) {
+                        this.pointData.push(this.domain.points[i]);
+                    }
+                } else {
                     this.pointData.push(this.domain.points[i]);
                 }
-            } else {
-                this.pointData.push(this.domain.points[i]);
+            }
+        } else {
+            for (let i = 0; i < this.domain.points.length; i++) {
+                if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.critSn) {
+                    if (this.domain.points[i].critSn === this.domain.currentSelectedRecord.critSn) {
+                        this.pointData.push(this.domain.points[i]);
+                    }
+                } else {
+                    this.pointData.push(this.domain.points[i]);
+                }
             }
         }
     }

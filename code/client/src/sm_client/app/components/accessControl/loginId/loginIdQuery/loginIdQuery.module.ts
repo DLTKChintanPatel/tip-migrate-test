@@ -1,0 +1,41 @@
+import { CommonModule } from "@angular/common";
+import { NgModule } from "@angular/core";
+import { FormsModule } from "@angular/forms";
+import { UIRouterModule } from "@uirouter/angular";
+import { DxCheckBoxModule } from "devextreme-angular";
+import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
+import { CountryCodeFindFormModule } from "../../../common/findFormAngular/countryCodeFindForm/countryCodeFindForm.module";
+import { CustomerFindFormModule } from "../../../common/findFormAngular/customerFindForm/customerFindForm.module";
+import { DepartmentFindFormModule } from "../../../common/findFormAngular/departmentFindForm/departmentFindForm.module";
+import { ProjectFindFormModule } from "../../../common/findFormAngular/projectFindForm/projectFindForm.module";
+import { SecurityGroupFindFormModule } from "../../../common/findFormAngular/securityGroupFindForm/securityGroupFindForm.module";
+import { SupplierFindFormModule } from "../../../common/findFormAngular/supplierFindForm/supplierFindForm.module";
+import { LoginIdQueryComponent } from "./loginIdQuery.component";
+import { loginIdQueryState } from "./loginIdQuery.state";
+
+@NgModule({
+    imports: [
+        CommonModule,
+        FormsModule,
+        TipAttributeDirectivesModule,
+        SupplierFindFormModule,
+        SecurityGroupFindFormModule,
+        DepartmentFindFormModule,
+        CountryCodeFindFormModule,
+        ProjectFindFormModule,
+        SupplierFindFormModule,
+        CustomerFindFormModule,
+        DxCheckBoxModule,
+        UIRouterModule.forChild({
+            states: [
+                loginIdQueryState
+            ]
+          }),
+    ],
+    declarations: [
+        LoginIdQueryComponent
+    ]
+})
+class LoginIdQueryModule {};
+
+export { LoginIdQueryModule };

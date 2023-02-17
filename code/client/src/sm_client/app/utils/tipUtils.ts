@@ -1,4 +1,4 @@
-import { TipTriStateCheckbox } from "../types/tipBasicTypes";
+import { BasicDropdownElement, TipTriStateCheckbox } from "../types/tipBasicTypes";
 
 export function getVariMessage(vari, keyFori18nTranslation) {
     /** Trim the key first and then
@@ -116,4 +116,33 @@ export function getStringValueForTriStateCheckbox(value: TipTriStateCheckbox): s
         checkboxValue = null;
     }
     return checkboxValue;
+}
+
+export function getAllowTypeList(lang: Map<string, string>): BasicDropdownElement[] {
+      
+    return  [ {
+        "id":   '',
+        "name": ''
+    }, {
+        "id":   'N',
+        "name": lang["NMP_NO_MESSAGE"]
+    }, {
+        "id":   'M',
+        "name": lang['NMP_MESSAGE']
+    }, {
+        "id":   'P',
+        "name": lang["NMP_PREVENT"]
+    } ];
+}
+
+export function sortSerialNum(snOpList) {
+    snOpList.sort((a, b) => {
+        if (a.serialNum < b.serialNum) {
+            return -1;
+        }
+        if (a.serialNum > b.serialNum) {
+            return 1;
+        }
+    });
+    return snOpList;
 }

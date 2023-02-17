@@ -10,7 +10,7 @@ import { FindFormGridComponent } from '../findForm/findFormGrid/findFormGrid.com
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { PartNumberFindFormComponent } from "../partNumberFindForm/partNumberFindForm.component";
 import { PoNumberFindFormComponent } from "../poNumberFindForm/poNumberFindForm.component";
-import { WorkOrderFindFormComponent } from "../workOrderFindForm/workOrderFindForm.component";
+import { WorkOrderFindFormComponent, WorkOrderFindFormEvent } from "../workOrderFindForm/workOrderFindForm.component";
 import { ReceiverFindFormComponent } from "../receiverFindForm/receiverFindForm.component";
 import { TCMInventoryFindFormQueryRequestDTO } from "../../../../common/dataservice/dto/tcmInventoryFindFormQueryRequestDTO.model";
 import { TcmInventoryStatusByStatusTypeRequestDTO } from "../../../../common/dataservice/dto/tcmInventoryStatusByStatusTypeRequestDTO.model";
@@ -226,7 +226,7 @@ export class InventoryItemNumberFindFormComponent implements OnInit {
         this.findFormData.receiverNumber = selectedRow.receiverNum;
     }
 
-    workOrderFindFormGridClickOK ( selectedRow ) {
+    workOrderFindFormGridClickOK (selectedRow: WorkOrderFindFormEvent) {
         this.findFormData.workOrder = selectedRow.workOrder;
     }
 

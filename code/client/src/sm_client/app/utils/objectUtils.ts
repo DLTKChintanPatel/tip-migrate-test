@@ -1,3 +1,5 @@
+import { listNullOrEmpty } from "./listUtils";
+
 export function isNullOrEmpty(field: any) {
     return (field == null || field == '' || (field == 0 && typeof field !== "string"));
 }
@@ -14,10 +16,18 @@ export function isNullOrEmptyZeroAsNotNull(field: any) {
     return field == undefined || field == null || field === "";
 }
 
- export function isNullOrUndefined(field) {
+export function isNullOrUndefined(field) {
     return (field == null || field == undefined);
 }
 
 export function isObjectNullOrEmpty(obj: any) {
     return objectIsEmpty(obj) || obj == null
+}
+
+export function copyProperties(fromItem: any, toItem: any, propertiesToIgnore?: string[]): any {
+  if (!listNullOrEmpty(propertiesToIgnore)) {
+    propertiesToIgnore.forEach(property => delete fromItem[property]);
+  }
+  toItem = Object.assign(toItem, fromItem)
+  return toItem;
 }

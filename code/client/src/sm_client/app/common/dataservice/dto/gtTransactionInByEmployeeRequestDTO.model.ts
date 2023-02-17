@@ -1,0 +1,46 @@
+
+export interface GtTransactionInByEmployeeRequestDTO {
+    toolNum?: string;
+    toolNumDesc?: string;
+    testStationNum?: string;
+    outDate?: Date;
+    dueDate?: Date;
+    locationCode?: string;
+    workOrder?: string;
+    project?: string;
+    partNumber?: string;
+    partDesc?: string;
+    partRevision?: string;
+    outEmployee?: string;
+    inEmployee?: string;
+    firstName?: string;
+    lastName?: string;
+    deptNum?: string;
+    outLocation?: string;
+    outStockRoom?: string;
+    inLocation?: string;
+    outQty?: number;
+    unitOfMeasure?: string;
+    recalcCalDue?: string;
+    gtStatusCode?: string;
+    issuedToLocation?: string;
+    toolNumStatus?: string;
+    whoModified?: string;
+    toolCriticalityCode?: string;
+    priority?: number;
+    calDueDate?: Date;
+    location?: string;
+    gtMasterPk?: number;
+    gtToolUsePk?: number;
+    inStockRoom?: string;
+    gtype?: string;
+    businessUnit?: string;
+    frequency?: number;
+    frequencyType?: string;
+    intervalCount?: number;
+    toolUseInText?: string;
+    toolUseInUpdated?: boolean;
+    outMtsn?: number;
+    commentInText?: string;
+    inDate?: Date;
+}

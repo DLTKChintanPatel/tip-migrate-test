@@ -8,6 +8,7 @@ import { FindFormGridInfo } from '../findForm/findForm.types';
 import { FindFormComponent } from '../findForm/findForm.component';
 import { FindFormGridComponent } from '../findForm/findFormGrid/findFormGrid.component';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { FindFormDmNumberRecordDTO } from 'src/sm_client/app/common/dataservice/dto/findFormDmNumberRecordDTO.model';
 
 @Component({
   selector: 'tip-dm-number-find-form',
@@ -17,7 +18,7 @@ import { AngularDataService } from '../../../../common/dataservice/angularDataSe
 export class DmNumberFindFormComponent implements OnInit {
 	@Input() lang: any;
     @Input() customQueryParams: any;
-    @Output() onOkClicked= new EventEmitter<any[]>();
+    @Output() onOkClicked= new EventEmitter<DmNumberFindFormEvent>();
     multiSelect: boolean = false;
     findForm: DMNumberFindFormDataType;
     dataService: DataService;
@@ -25,7 +26,7 @@ export class DmNumberFindFormComponent implements OnInit {
     userData: any;
     messageDialogBoxService: MessageDialogBoxService;
     dmNumberMRUValues: string[];
-    gridInfo: FindFormGridInfo<any> = {};
+    gridInfo: FindFormGridInfo<FindFormDmNumberRecordDTO> = {};
     @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
     @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;
     
@@ -169,3 +170,5 @@ type DMNumberFindFormDataType = {
     location?: string;
     keyword?: string;
 }
+
+export type DmNumberFindFormEvent = FindFormDmNumberRecordDTO[];

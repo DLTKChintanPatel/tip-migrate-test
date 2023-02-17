@@ -13,7 +13,7 @@ import { TipAttachmentBarComponent } from "../tipBasicComponents/tip-attachment-
 import { dateToFrmtDate, dateToFrmtDateDetailedWithoutAmPm, frmtDateToDate } from "../../utils/dateUtils";
 import { TipGridConfig } from "../tipBasicComponents/grid/grid.types";
 import { CorrectiveActionDomain, ExtendedCaRecord } from "./correctiveAction.domain";
-import { CorrectiveActionService } from "./correctiveAction.svc";
+import { CorrectiveActionService } from "./correctiveAction.service";
 import { CorrectiveActionCommonController } from "./correctiveActionCommon.controller";
 import { CaReverseRequestDTO } from "../../common/dataservice/dto/caReverseRequestDTO.model";
 import { CaType } from "../../common/dataservice/domain/caType.model";
@@ -35,6 +35,7 @@ import { getRestrictSupplierParamInfoObj, getVariMessage } from "src/sm_client/a
 import { ColumnEditCellTemplateData } from "devextreme/ui/data_grid";
 import { ValueChangedEvent } from "devextreme/ui/text_box";
 import { FindFormLoginIdRequestDTO } from "../../common/dataservice/dto/findFormLoginIdRequestDTO.model";
+import { isNullOrEmpty } from "../../utils/objectUtils";
 
 type ProcessReportOption = {
 	reportType?: any;
@@ -57,7 +58,6 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
 	nextTaskAfterApprovalGroupFindFormClickOk: string;
 	findFormLoaded = { infoDrillDown: false, };
 	infoDrillDownAfterInit: Function;
-	caTypeSelect: CaType;
 	processReport: ProcessReportOption;
 	reportTypeList: CaTypeRptTypeRel[];
     caProcessReport: CaProcessReport;
@@ -85,15 +85,11 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
     currentCaSubIndex: any;
     addCaSubTemplate: boolean;
     subscriptionIdentifiers: GSubscriptionIdent[];
-    caTypeListGridContainer: string;
-	caTypeListConfigGenericName: string;
-	caTypeListGridConfig: TipGridConfig<CaType>;
-	caTypeListGridData?: CaType[];
-	caTypeListGridHelper: GridHelper;
     auditTrailComponent = new LazyLoadedChildHelper<TipAuditTrailComponent>();
     thisContext: any;
     loginIdRowIndex: any;
     loginIdRecords: any[];
+
 	@ViewChild(TipInfoDrilldownComponent) set infoDrillDownInit(element: TipInfoDrilldownComponent) {
 		this.infoDrillDown = element;
 		if (this.infoDrillDownAfterInit) {
@@ -129,7 +125,7 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
 		public domain: CorrectiveActionDomain, public tipSharedService: TipSharedService,
 		public notificationService: NotificationService,
 		public correctiveActionService: CorrectiveActionService) {
-		super('correctiveaction', dataService, uiRouter, domain, tipSharedService, notificationService, correctiveActionService);
+		super('correctiveaction', domain, tipSharedService, notificationService, correctiveActionService);
 		this.thisContext = this;
 		this.domain.setUserData(this.userData);
 		this.nextTaskAfterApprovalGroupFindFormClickOk = ""; // this property defines the next task to be done after createApqApprovalGroup method called in this class
@@ -151,6 +147,7 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
 	ngOnInit(): void {
         super.onInit();
 		this.domain.pwadminLoaded = this.getPwadmin();
+        this.setCaTypeAllowEdit();
         this.getSubscriptionIdentifiers();
     }
 
@@ -159,9 +156,8 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
     }
 
     ngAfterViewInit(): void {
-        this.caTypeListGridHelper = new GridHelper(this.dataService, this.caTypeListGridContainer, this.caTypeListConfigGenericName, this.caTypeGrid.getGridInstance())
-        this.caTypeListGridConfig = this.getCaTypeListGrid();
         this.caSubscriptionListGridHelper = new GridHelper(this.dataService, this.caSubscriptionGridContainer, this.caSubscriptionGridGenericName, this.caSubscriptionGrid.getGridInstance())
+        this.caTypeListGridHelper = new GridHelper(this.dataService, this.caTypeListGridContainer, this.caTypeListConfigGenericName, this.caTypeGrid.getGridInstance())
         this.caSubscriptionListGridConfig = this.getCaSubscriptionGridConfig();
     }
 
@@ -201,7 +197,7 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
 
 	canReassign() {
         return this.domain.userHasEditAccess &&
-        this.domain.sName.indexOf( 'calist' ) == -1 &&
+        this.domain.sName?.indexOf( 'calist' ) == -1 &&
         this.domain.getCaRecord() &&
         this.domain.getCaRecord()?.casn > 0 &&
         (!this.domain.getCaRecord()?.isCaViewOnly || this.domain.getCaRecord()?.isCaViewOnly == false ) &&
@@ -474,19 +470,20 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
     }
 
 	saveChanges () {
-        TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+        TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
 			this.domain.dispatchEvent("CA_RECORD_SAVE")
         });
     }
 
     process () {
-        TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+        TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
 			this.domain.dispatchEvent("CA_RECORD_PROCESS")
         });
     }
 
-    createCorrectiveAction () {
+    createCorrectiveAction (): void {
         //Clear domain data
+        this.caTypeListGridConfig = this.getCaTypeListGrid(this.caTypeListGridContainer, this.caTypeGrid, this.caTypeListGridHelper);
         this.correctiveActionService.getCaTypeList()
             .subscribe( data => {
                 $log.info( 'Received: ', data );
@@ -494,7 +491,7 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
                     this.uiRouter.stateService.go( 'error', { "data": data.message } );
 
                 } else {
-                    this.caTypeListGridData = data?.caTypes;
+                    this.caTypeListGridData = data.caTypes;
                     // this.domain.setCAList(this.caListGridData);
                 }
             } );
@@ -503,114 +500,34 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
         // this.navigateToIdentificationTab();
     }
 
-	getCaTypeListGrid () {
-        let gridConfig = GridComponent.getGridDefaultConfig(this.caTypeListGridContainer);
-        gridConfig.columns = this.correctiveActionService.getCaTypeListGridColumns( this.vari[0] );
-        gridConfig.editing = {
-            "mode": 'row'
-        };
-        let superOnContentReady = gridConfig.onContentReady;
-        gridConfig.onContentReady = ( e ) => {
-            $log.info( 'onContentReady' );
-            superOnContentReady( e );
-            var dataGrid = e.component;
-            var keys = dataGrid.getSelectedRowKeys();
-            if ( keys.length == 0 ) {
-                if (this.caTypeListGridData && this.caTypeListGridData.length > 0) {
-                    e.component.selectRowsByIndexes( [0]);
-                    // this.caTypeSelect = this.caTypeListGridData[0];
-                }
-            // this.caType = e.component.getSelectedRowsData(0)[0];
-            // if(this.caType){
-            //     this.getCA(this.caType);
-            // }
-            }
-        };
-        gridConfig.onSelectionChanged = ( e ) => {
-            $log.info( 'onSelectionChanged', e );
-            if (e.currentSelectedRowKeys.length > 0) {
-                this.caTypeSelect = e.currentSelectedRowKeys[0];
-            }
-        };
-        gridConfig.onRowClick = ( e ) => {
-            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
-                if ( gridDoubleClick( e ) ) {
-                    this.caTypeSelectOKClick();
-                }
-            }
-        };
-        gridConfig.onKeyDown = ( e ) => {
-            $log.info( 'onKeyDown', e.event.key );
-            switch ( e.event.key ) {
-                case "Enter":
-                    e.handled = true;
-                    this.caTypeSelectOKClick();
-                    break;
-                case "Escape":
-                    e.handled = true;
-					hideModal('#CaTypeSelect');
-                    break;
-            }
-        };
-        gridConfig.stateStoring = this.caTypeListGridHelper.initGridStateStoring();
-        gridConfig.toolbar = this.caTypeListGridHelper.getToolBarConfig(gridConfig.columns);
-
-        return gridConfig;
+    cancelReassignModal(): void {
+        this.unlockCa(this.domain.selectedListRow.casn);
     }
 
-	
-    caTypeSelectOKClick () {
-        $log.info( 'Submit CA type' );
-        // let dataGrid = getGridInstance( this.caTypeListGridContainer );
-        // let selectedRows = dataGrid.getSelectedRowsData( 0 );
-        let selectedRows: any = [];
-        selectedRows.push(this.caTypeSelect);
-        let newCaRecord: ExtendedCaRecord = {
-            "revision":     1,
-            "caStatus":     'NA',
-            "whoModified":  'NA',
-            "caWhoResp":    this.userData.loginId,
-            "caDeptResp":   this.userData.deptResp,
-            "caSupplier":   this.userData.restrictSupplier,
-            "siteCode":     this.userData.restrictSupplierSite,
-            "businessUnit": this.userData.businessUnit,
-            "modLinkFrom":  '',
-            "canumber":     selectedRows[0] ? selectedRows[0].type + '-NEW' : 'CA-NEW'
-        };
-        this.domain.setHeaderInfo( newCaRecord );
-        let self = this;
-		hideModal('#CaTypeSelect');
-
-        if ( selectedRows.length > 0 ) {
-            let caType = selectedRows[0];
-            this.domain.clear();
-            this.domain.setCaData( {} );
-
-            let params = {
-                "casn":         0,
-                "caType":       caType.type,
-                "typeRev":      caType.typeRev,
-                "isCaViewOnly": true,
-                "siteCode":     ""
-            };
-
-            this.getCaData( params )
-                .then( data => {
-                    if ( !data?.message || data.messageType === 'INFO' ) {
-                        self.domain.setCaData( data );
-                        newCaRecord.caDateReq = dateToFrmtDate(data?.caResults?.caDateReq);
-                        self.domain.setCaRecord( newCaRecord );
-                        self.domain.setSelectedListRow( null );
-                        self.domain.setIsCaCreating( true );
-                        self.domain.setIsCaUpdating( false );
-                        self.domain.setCaType( caType );
-                        self.domain.clearPreviousStateData();
-                        self.navigateToIdentificationCreate();
+    reassignCaPrompt (): void {
+        this.caRecord = this.domain.getCaRecord();
+        this.caType = this.domain.getCaType();
+        if (!isNullOrEmpty(this.domain.selectedListRow.casn)) {
+            this.lockCa(this.domain.selectedListRow.casn).then(data => {
+                if (this.domain.lockedSn == this.domain.selectedListRow.casn) {
+                    this.reassignFindFormSettings = {
+                        fromModule: "CA",
+                        parentType: this.caType,
+                        showCCLoginFld: this.domain.getCaPwadmin().allowReassignEmailCc == 'T'
                     }
-                } );
+                    let supplierRestObj = this.getRestrictSupplierParamInfoObj(this.caRecord.caSupplier, this.caRecord.siteCode, true, true, true);
+                    this.reassignFindForm.loadComponent()
+                    .then(element => {
+                        element.openReassignModal(false, supplierRestObj);
+                    })
+                } else if (this.objectIsEmpty(data) || (data.isLocked && data.lockedBy != this.userData.loginId)) {
+                    this.tipSharedService.messageDialogBoxService.show("UNABLE_TO_GET_LOCK", this.enums.MESSAGE_DIALOG_BOX.OK);
+                }
+            });
+        } else {
+            this.tipSharedService.messageDialogBoxService.show(this.getVariMessage("SAVE_CA_FIRST"), this.enums.MESSAGE_DIALOG_BOX.OK);
         }
     }
-
 
 	drilldownAssignedTo() {
         this.findFormLoaded.infoDrillDown = true;
@@ -656,7 +573,7 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
         let clipboardLink = "%http%//%url%/TipQAWeb/views/home.html?state=app.correctiveaction.caidentification&casn=%casn%&businessUnit=%bu%";
         clipboardLink = clipboardLink.replace("%http%", split[0]);
         clipboardLink = clipboardLink.replace("%url%", split[2]);
-        clipboardLink = clipboardLink.replace("%casn%", this.domain.getCaRecord()?.casn);
+        clipboardLink = clipboardLink.replace("%casn%", this.domain.getCaRecord()?.casn.toString());
         clipboardLink = clipboardLink.replace("%bu%", this.domain.getCaRecord()?.businessUnit);
         var textArea = document.createElement("textarea");
         document.body.appendChild(textArea);

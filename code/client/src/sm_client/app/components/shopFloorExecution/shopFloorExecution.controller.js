@@ -1,4 +1,4 @@
-// LINT_TAG 5FA7A61ED2D5D1C3B9C635266D814EF57B3C57C20B7A6A726204F14A2DB12DD
+// LINT_TAG 226068ACF50DF82F3D7676E9FBB285D385639BBD434C5CD0EC44E00D87D25830
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -345,7 +345,7 @@ class ShopFloorExecutionController extends ComponentController {
         angular.element('#qeInput').focus();
 
         this.domain.operationNotes = null;
-        this.operationAttachSettings = {
+        this.domain.operationAttachSettings = {
             "isViewOnly":          false,
             "moduleType":          "G",
             "canInsertAttachment": false,
@@ -386,7 +386,7 @@ class ShopFloorExecutionController extends ComponentController {
             'Entry':       'E'
         };
         this.setupAttachBars(this.workOrderAttachSettings);
-        this.setupAttachBars(this.operationAttachSettings);
+        this.setupAttachBars(this.domain.operationAttachSettings);
         this.setupAttachBars(this.lowerLevelAttachSettings);
 
         // $scope.$on( 'SFE_SPLITTER_LOAD', function () {
@@ -3086,6 +3086,7 @@ class ShopFloorExecutionController extends ComponentController {
         }, 1);
         this.showActiveCustomElementValue = true;
         this.setFocusToBarcodeInput("barCodeInputShopDataModal");
+        this.getOperationNotesData();
         this.loadPartNumberRecord(groupManagementInfo);
         this.customCalcNeedToBeSaved = false;
         this.domain.currentSelectedBatchIndex = 0;
@@ -3130,7 +3131,7 @@ class ShopFloorExecutionController extends ComponentController {
     updateShopDataViewOnlyFlag(viewOnly = false) {
         this.recordIsViewOnly = viewOnly || this.domain.currentOperationInfo.isOperationReadOnly || this.domain.sfeViewOnly || this.domain.readonlyOpSteps
             || this.domain.readonlyGroupOpStep || !this.doesUserHaveSkill();
-        this.operationAttachSettings.isViewOnly = this.recordIsViewOnly;
+        this.domain.operationAttachSettings.isViewOnly = this.recordIsViewOnly;
         this.lowerLevelAttachSettings.isViewOnly = this.recordIsViewOnly;
     }
 
@@ -8525,6 +8526,7 @@ class ShopFloorExecutionController extends ComponentController {
             this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
             angular.element('#sfeWarningMess').modal('show');
         } else {
+            this.domain.customElementsUpdated = false;
             if (this.pieceLevelDataToDelete && this.pieceLevelDataToDelete.length > 0) {
                 this.deactivatePieceLevelData(this.pieceLevelDataToDelete);
             }
@@ -8604,6 +8606,7 @@ class ShopFloorExecutionController extends ComponentController {
                 this.domain.isBatchRecordEdited = false;
                 this.editCustomDataRow = {};
                 this.pieceLevelDataToDelete = [];
+                this.domain.customElementsUpdated = false;
                 let promise1 = this.loadCustomElements(groupManagementInfo, customDTO);
                 let promise2 = this.getBatchInfo(groupManagementInfo);
                 Promise.all([ promise1, promise2 ]).then(data => {
@@ -9958,8 +9961,8 @@ class ShopFloorExecutionController extends ComponentController {
     getOperationNotesData(groupManagementInfo) {
         let operationStepObj = !this.objectIsEmpty(groupManagementInfo) ? groupManagementInfo : this.domain.currentOperationInfo.woOperationStepRecord;
         if (operationStepObj) {
-            this.operationAttachSettings.attachmentGrp = operationStepObj.stepOrderAttachmentGrp;
-            this.domain.savedAttachmentGroupForCurrentOpStep = this.operationAttachSettings.attachmentGrp;
+            this.domain.operationAttachSettings.attachmentGrp = operationStepObj.stepOrderAttachmentGrp;
+            this.domain.savedAttachmentGroupForCurrentOpStep = this.domain.operationAttachSettings.attachmentGrp;
             let request = {
                 "stepSn":       operationStepObj.stepSn,
                 "businessUnit": this.domain.currentOperationInfo.woOperationStepRecord.businessUnit
@@ -9982,7 +9985,7 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     cancelOperationData () {
-        cancelAttachmentBars([ this.operationAttachSettings ]).then(() => {
+        cancelAttachmentBars([ this.domain.operationAttachSettings ]).then(() => {
             this.timeout(() => {
                 this.restorePreviousAttachMentsOnOperationNoteChangeCancel();
                 let groupManagementInfo = this.domain.shopDataOpenedFromGroupManagement ? this.domain.selectedGroupManagementWoTabListingRow : null;
@@ -10001,7 +10004,7 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     saveOperationData() {
-        saveAttachmentBars([ this.operationAttachSettings ]).then(() => {
+        saveAttachmentBars([ this.domain.operationAttachSettings ]).then(() => {
             let operationStepObj = this.domain.shopDataOpenedFromGroupManagement ? this.domain.selectedGroupManagementWoTabListingRow : this.domain.currentOperationInfo.woOperationStepRecord;
             let request = {
                 "stepSn":                 operationStepObj.stepSn,
@@ -14852,7 +14855,9 @@ class ShopFloorExecutionController extends ComponentController {
         this.updateBatchLockStatus(0, false);
         this.setCurrentBatchSerialNumbers();
         let orderQty = !this.objectIsEmpty(groupManagementInfo) ? groupManagementInfo.workOrderQty : this.domain.orderQty;
-        if (!this.domain.workOrderSerializable) {
+        if (orderQty === 1) {
+            this.domain.currentSelectedBatch.quantity = 1;
+        } else if (!this.domain.workOrderSerializable) {
             this.domain.currentSelectedBatch.quantity = this.domain.nonSerializedWorkingQty === null ? orderQty - this.domain.totalBatchQty : this.domain.nonSerializedWorkingQty;
         }
 
@@ -22181,7 +22186,7 @@ class ShopFloorExecutionController extends ComponentController {
         let groupManagementInfo = this.domain.shopDataOpenedFromGroupManagement ? this.domain.selectedGroupManagementWoTabListingRow : null;
         let isOperationNotesReadOnly = this.domain.currentOperationInfo.isOperationNotesReadOnly || this.isSfeViewOnlyConsideringGroupManagement(groupManagementInfo)
             || this.domain.readonlyOpSteps || this.domain.readonlyGroupOpStep || !this.doesUserHaveSkill() || this.readOnlyShopDataOperationNotes;
-        this.operationAttachSettings.isViewOnly = isOperationNotesReadOnly;
+        this.domain.operationAttachSettings.isViewOnly = isOperationNotesReadOnly;
         return isOperationNotesReadOnly;
     }
     openWoBomModal() {

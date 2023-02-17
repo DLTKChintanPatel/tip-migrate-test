@@ -1,4 +1,4 @@
-// LINT_TAG CD9A38B1917CB456A448F26132969EA976FED34614DF6356778DAF36FD3AD7AC
+// LINT_TAG 21BE08993B23D2D80E89EB82CEF22CA6830BB29D32215D858E5D5B9F16821EF8
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -21,7 +21,7 @@ import supplierCategoryUiConfig from "./supplierCategoryUiConfig/supplierCategor
 import dataSegmentFindForm from '../common/dataSegmentFindForm/dataSegmentFindForm';
 
 let supplierCategory = angular.module('app.suppliercategory', [
-    'ui.router', 'ui.bootstrap', 'app.common', 'grid', 'dx', 'ui.bootstrap', 'ui.sortable', 'adminuidrawer',
+    'ui.router', 'ui.bootstrap', 'app.common', 'grid', 'dx', 'ui.bootstrap', 'ui.sortable', TipAdminUIDrawer.name,
     'tipqauicomponent', 'zoommemoform', 'infodrilldownform', messageDialogBoxService.name,
     supplierCategoryUiConfig.name,
     dataSegmentFindForm.name

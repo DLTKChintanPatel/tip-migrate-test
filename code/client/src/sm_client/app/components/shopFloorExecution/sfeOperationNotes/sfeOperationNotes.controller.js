@@ -1,4 +1,4 @@
-// LINT_TAG DE79F79543E807BEC00A77E3E540108BBAFD632C1D6FDFD1C4FD84A8E7AB48E5
+// LINT_TAG 7CEC76CA9AD314146E7425B8691434236177C95EDD67F4EA85D56E2FDBDF49A9
 'use strict';
 import $log from 'hlog';
 import ShopFloorExecutionController from '../shopFloorExecution.controller';
@@ -12,7 +12,7 @@ class SfeOperationNotesController extends ShopFloorExecutionController {
 
         this.domain.operationNotes = null;
 
-        this.operationAttachSettings = {
+        this.domain.operationAttachSettings = {
             "isViewOnly":          true,
             "moduleType":          "SN",
             "canInsertAttachment": false,

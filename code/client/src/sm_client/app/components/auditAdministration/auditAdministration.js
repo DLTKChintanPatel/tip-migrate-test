@@ -1,4 +1,4 @@
-// LINT_TAG 12E6871FBD1D9F117D6F9EAF7134B687DC40AADAD1CDD8FB71E4313C83BA8DF5
+// LINT_TAG E3893D40596644ECB4C2E314108386E4F65F7EF86527D84ECBACC088064EB104
 
 'use strict';
 import angular from 'angular';
@@ -15,7 +15,7 @@ import auditAdministrationDomain from './auditAdministration.domain';
 // import auditScheduleReport from './auditScheduleReport/auditScheduleReport';
 // import auditScheduleCalendarReport from './auditScheduleCalendarReport/auditScheduleCalendarReport';
 // import auditObjectiveComments from './auditObjectiveComments/auditObjectiveComments';
-import amType from './amType/amType';
+// import amType from './amType/amType';
 // import amEscalation from './amEscalation/amEscalation';
 // import amPassFailCode from './amPassFailCode/amPassFailCode';
 import 'angular-ui-sortable';
@@ -27,7 +27,7 @@ let auditadministration = angular.module('app.auditadministration', [
     // auditCompletionReport.name,
     // auditScheduleReport.name,
     // auditScheduleCalendarReport.name,
-    amType.name,
+    // amType.name,
     // auditObjectiveComments.name,
     // amEscalation.name,
     // amPassFailCode.name

@@ -11,7 +11,7 @@ import { AngularDataService } from '../../../../common/dataservice/angularDataSe
 
 import { PartNumberFindFormComponent } from '../partNumberFindForm/partNumberFindForm.component';
 import { ReceiverFindFormComponent } from '../receiverFindForm/receiverFindForm.component';
-import { WorkOrderFindFormComponent } from '../workOrderFindForm/workOrderFindForm.component';
+import { WorkOrderFindFormComponent, WorkOrderFindFormEvent } from '../workOrderFindForm/workOrderFindForm.component';
 import { SupplierFindFormComponent } from '../supplierFindForm/supplierFindForm.component';
 import { CommodityFindFormComponent } from '../commodityFindForm/commodityFindForm.component';
 import { FactoryFindFormComponent } from '../factoryFindForm/factoryFindForm.component'; //
@@ -24,6 +24,7 @@ import { ProgramFindFormComponent } from '../programFindForm/programFindForm.com
 import { PartCriticalityFindFormComponent } from '../partCriticalityFindForm/partCriticalityFindForm.component';
 import { ProductGroupFindFormComponent } from '../productGroupFindForm/productGroupFindForm.component';
 import { FindFormNCRequestDTO } from '../../../../common/dataservice/dto/findFormNcRequestDTO.model';
+import { Nonconform } from 'src/sm_client/app/common/dataservice/domain/nonconform.model';
 
 @Component({
   selector: 'tip-nonconformance-find-form',
@@ -397,8 +398,8 @@ export class NonconformanceFindFormComponent implements OnInit {
         this.findFormComponent.showFindForm();
     }
 
-    workOrderFindFormClickOk(data) : void {
-        this.findFormData.workOrder = data[0].workOrder;
+    workOrderFindFormClickOk(data: WorkOrderFindFormEvent) : void {
+        this.findFormData.workOrder = data.workOrder;
         this.findFormComponent.showFindForm();
     }
 
@@ -469,6 +470,8 @@ export class NonconformanceFindFormComponent implements OnInit {
         return !(this.gridInfo?.gridData?.length > 0);
     }
 }
+
+export type NonconformanceFindFormEvent = Nonconform[];
 
 type FindFormDataType = {
     ncNumber?: string;

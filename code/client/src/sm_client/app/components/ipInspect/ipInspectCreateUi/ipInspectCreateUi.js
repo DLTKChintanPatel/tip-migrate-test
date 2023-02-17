@@ -1,4 +1,4 @@
-// LINT_TAG 6A8B9627AF85C3E3498CC218DB5C338C8042B8B1C117CCA4098D42DA7397BC00
+// LINT_TAG 5CB97CED1D037D0484EE2E369EEBBD977C15464269876B8B9439D85C8B14375
 'use strict';
 import 'angular-ui';
 import angular from 'angular';
@@ -9,7 +9,7 @@ import * as Globalize from 'jquery/globalize';
 import * as dx from 'devextreme/dist/js/dx.all';
 import Grid from '../../grid/grid';
 import ipInspectCreateUiComponent from './ipInspectCreateUi.component';
-import ipInspectCreateUiService from './ipInspectCreateUi.svc';
+import ipInspectCreateUiService from './ipInspectCreateUi.service';
 import TipqaUi from '../../common/tipqaui/tipqaUi';
 import TipAdminUIDrawer from '../../common/adminUiDrawer/adminUiDrawer';
 

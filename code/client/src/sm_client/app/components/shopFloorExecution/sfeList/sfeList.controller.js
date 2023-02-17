@@ -1,4 +1,4 @@
-// LINT_TAG E40AFCFAEA067C24F5DCAFD167F2AC4D9771606C51E31AFA6FC5572E16BD0674
+// LINT_TAG 674C2749FEBB25019FF91D45CF4C1B2797568DE292C071975CAD999E3E1F95A1
 'use strict';
 import $log from 'hlog';
 import ShopFloorExecutionController from '../shopFloorExecution.controller';
@@ -105,15 +105,15 @@ class SfeListController extends ShopFloorExecutionController {
             let runDefault = 'F';
             //TODO
             if (self.domain.current.gridData.length > 0) {
-                self.parentScope.sfSessionVarsPromise.then(function () {
-                    self.clockStatePromise.then(function () {
+                self.domain.sfSessionVarsPromise.then(function () {
+                    self.domain.clockStatePromise.then(function () {
                         self.domain.setQueryType("SFE_WO");
                         defaultSFEQueryPopup(self, runDefault);
                     });
                 });
             } else {
-                self.parentScope.sfSessionVarsPromise.then(function () {
-                    self.clockStatePromise.then(function () {
+                self.domain.sfSessionVarsPromise.then(function () {
+                    self.domain.clockStatePromise.then(function () {
                         $log.info("QUERYPOP_READY: inside thens");
                         let clock = self.domain.sfeClockState;
                         if (clock && clock.transactType === "O") {

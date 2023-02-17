@@ -1,4 +1,4 @@
-// LINT_TAG CD90BA0695597579210570C50D38F2407C235991754D97C23C65388B9803F33
+// LINT_TAG EA17F44EDDADC5211C78646EDC7937311BD55D3D027B17B4E5768A219FD453F6
 'use strict';
 import 'angular-ui';
 import angular from 'angular';
@@ -9,7 +9,7 @@ import * as Globalize from 'jquery/globalize';
 import * as dx from 'devextreme/dist/js/dx.all';
 import Grid from '../../grid/grid';
 import ipInspectIdentComponent from './ipInspectIdent.component';
-import ipInspectIdentService from './ipInspectIdent.svc';
+import ipInspectIdentService from './ipInspectIdent.service';
 import TipqaUi from '../../common/tipqaui/tipqaUi';
 import TipAdminUIDrawer from '../../common/adminUiDrawer/adminUiDrawer';
 import PartNumberFindForm from '../../common/partNumberFindForm/partNumberFindForm';

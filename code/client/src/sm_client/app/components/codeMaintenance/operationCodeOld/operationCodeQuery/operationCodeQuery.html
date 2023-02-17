@@ -1,0 +1,217 @@
+<div id="reporting" class=" white-bk" style="padding:20px">
+    <div class="row" ng-keyup="$event.keyCode == 13 && vm.performQuery()">   
+        <div class="col-md-4 col-sm-4">
+            <label class="sr-cat-header-fontsize wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].GENERAL}}">{{vm.vari[0].GENERAL}}</label>
+            <hr class="sqm-hr">
+            <div class="equal-margin has-feedback">
+                <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].OPERATION_CODE}}">
+                    {{vm.vari[0].OPERATION_CODE}}
+                </label>
+                <input type="text" class="form-control uppercase" ng-model="vm.operationCode" maxlength="15" capitalize="true" name="none" autocomplete="off"
+                ng-focus="vm.helpModalListener(vm.vari[0].OPERATION_CODE, 'Operation_Code', '987a7e25286c83e498e2d7a0c80d633007295a4b2c4687d8a1b3139c74f85b68:0')" >
+                <span ng-click="vm.openOperationFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+            </div>
+            <div class="equal-margin">
+                <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">
+                    {{vm.vari[0].DESCRIPTION}}
+                </label>
+                <input type="text" class="form-control" ng-model="vm.operationDesc" maxlength="60" ng-readonly="vm.isSrSetupReadOnly" ng-change="vm.updateField()" name="none"
+                autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].DESCRIPTION, 'Description', '987a7e25286c83e498e2d7a0c80d633007295a4b2c4687d8a1b3139c74f85b68:1')">
+            </div>
+            <div class=" equal-margin has-feedback">
+                <label>{{vm.vari[0].ROUTE_CODE }}</label>
+                <input type="text" ng-model="vm.routeCode" maxlength="32" class="form-control" ng-class="{'required-field': vm.element.drawRedBorder}" capitalize="true" name="none"
+                autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].ROUTE_CODE, 'Route_Code', '987a7e25286c83e498e2d7a0c80d633007295a4b2c4687d8a1b3139c74f85b68:2')" />
+                <span ng-click="vm.openRouteCode()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+            </div>
+            <div class="equal-margin">
+                <label>{{vm.vari[0].OPERATION_METHOD }}</label>
+                <select ng-model="vm.launchExternalType" class="form-control" ng-options="key as value for (key, value) in vm.operationMethodList" ng-disabled="vm.element.isReadOnly"
+                ng-change="vm.operationMethodSet()" ng-focus="vm.helpModalListener(vm.vari[0].OPERATION_METHOD, 'Operation_Method', '987a7e25286c83e498e2d7a0c80d633007295a4b2c4687d8a1b3139c74f85b68:3')" ></select>
+            </div>
+            <div >
+                <div id="reworkStepChkBox" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.reworkStep" ng-focus="vm.helpModalListener(vm.vari[0].REWORK_STEP, 'Rework', '987a7e25286c83e498e2d7a0c80d633007295a4b2c4687d8a1b3139c74f85b68:4')"></div>
+                <label>{{vm.vari[0].REWORK_STEP}}</label>
+            </div>
+            <div>
+                <div id="useForFaiChkBox" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.useForFaiProcessing" ng-focus="vm.helpModalListener(vm.vari[0].USE_FOR_FAI_PROCESSING, 'Use_for_FAI_Processing', '987a7e25286c83e498e2d7a0c80d633007295a4b2c4687d8a1b3139c74f85b68:5')"></div>
+                <label>{{vm.vari[0].USE_FOR_FAI_PROCESSING}}</label>
+            </div>
+            <div class="equal-margin">
+                <label class="sr-cat-header-fontsize wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].OPERATION_CONTROL}}">{{vm.vari[0].OPERATION_CONTROL}}</label>
+                <hr class="sqm-hr">
+            </div>
+            <div>
+                <div id="opControlFromHostChkBox" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.opControlFromHost" ng-focus="vm.helpModalListener(vm.vari[0].FROM_HOST, 'Operation_Control_GB', '987a7e25286c83e498e2d7a0c80d633007295a4b2c4687d8a1b3139c74f85b68:6')"></div>
+                <label>{{vm.vari[0].FROM_HOST}}</label>
+            </div>
+            <div >
+                <div id="opControlMftrChkBox" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.opControlManufacturing" ng-focus="vm.helpModalListener(vm.vari[0].MANUFACTURING, 'Operation_Control_GB', '987a7e25286c83e498e2d7a0c80d633007295a4b2c4687d8a1b3139c74f85b68:7')"></div>
+                <label> {{vm.vari[0].MANUFACTURING}}</label>
+            </div>
+            <div >
+                <div id="opControlInspChkBox" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.opControlInspection" ng-focus="vm.helpModalListener(vm.vari[0].INSPECTION, 'Operation_Control_GB', '987a7e25286c83e498e2d7a0c80d633007295a4b2c4687d8a1b3139c74f85b68:8')" ></div>
+                <label>{{vm.vari[0].INSPECTION}}</label>
+            </div>
+            <div>
+                <div id="opControlOspChkBox" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.opControlOsp" ng-focus="vm.helpModalListener(vm.vari[0].OSP, 'Operation_Control_GB', '987a7e25286c83e498e2d7a0c80d633007295a4b2c4687d8a1b3139c74f85b68:9')"></div>
+                <label>{{vm.vari[0].OSP}}</label>
+            </div>
+            <fieldset class="scheduler-border">
+                <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].OPERATION_WITNESS}}">{{vm.vari[0].OPERATION_WITNESS}}</legend>
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div>
+                                <label>{{vm.vari[0].SFE_OP_WITNESS_REQUIRED}}</label>
+                            </div>
+                            <div>
+                                <select class="form-control" ng-model="vm.reqSfeWitness" ng-focus="vm.helpModalListener(vm.vari[0].SFE_OP_WITNESS_REQUIRED, 'SFE_Op_Witness_Required', '987a7e25286c83e498e2d7a0c80d633007295a4b2c4687d8a1b3139c74f85b68:10')">
+                                    <option ng-repeat="select in vm.reqSfeWitnessList" value="{{select.value}}">{{select.name}}</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-12">
+                            <label>{{vm.vari[0].APPROVAL_GROUP }}</label>
+                            <input type="text" maxlength="8" ng-model="vm.approvalGroup" capitalize="true" class="form-control" ng-focus="vm.helpModalListener(vm.vari[0].APPROVAL_GROUP, 'Approval_Group', '987a7e25286c83e498e2d7a0c80d633007295a4b2c4687d8a1b3139c74f85b68:11')"/>
+                            <span ng-click="vm.openApprovalGroupFindForm('approvalGroup')" style="pointer-events: auto; cursor: pointer; left: calc(100% - 46px); top: 25px" class="form-control-feedback">
+                                <i class="fa fa-ellipsis-v"></i>
+                            </span>
+                        </div>
+                    </div>
+            </fieldset>
+            <fieldset class="scheduler-border">
+                <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].ACTION_ITEM_ASSIGNMENT_NOTIFICATION}}">{{vm.vari[0].ACTION_ITEM_ASSIGNMENT_NOTIFICATION}}</legend>
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div>
+                                <label>{{vm.vari[0].ALLOW_PROCESS_WITH_OPEN_ACTION_ITEM}}</label>
+                            </div>
+                            <div>
+                                <select class="form-control" ng-model="vm.alwProcOpenActionItem"  ng-options="x.id as x.name for x in vm.nmpOptions" >
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-12">
+                            <label>{{vm.vari[0].APPROVAL_GROUP }}</label>
+                            <input type="text" maxlength="8" ng-model="vm.inspectApprovalGrp" capitalize="true" class="form-control" />
+                            <span ng-click="vm.openApprovalGroupFindForm('inspectApprovalGrp')" style="pointer-events: auto; cursor: pointer; left: calc(100% - 46px); top: 25px" class="form-control-feedback">
+                                <i class="fa fa-ellipsis-v"></i>
+                            </span>
+                        </div>
+                    </div>
+            </fieldset>
+        </div>
+        <div class="col-md-4 col-sm-4">  
+            <label class="sr-cat-header-fontsize wrap-lablel" style="width:270px;" ng-attr-title="{{vm.vari[0].OPERATION_CONTROL}}">{{vm.vari[0].OPERATION_CONTROL}}</label>
+            <hr class="sqm-hr">
+            <div >
+                <div id="allowProcessPreReleaseTcmChkBox" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.allowProcessPreReleaseTcm" ng-focus="vm.helpModalListener(vm.vari[0].ALLOW_PROCESS_WITH_PRERELEASE_TCM_MATERIAL_ALLOCATION, 'Allow_Process_With_Prerelease_TCM_Material_Allocation', '987a7e25286c83e498e2d7a0c80d633007295a4b2c4687d8a1b3139c74f85b68:12')"></div>
+                <label>{{vm.vari[0].ALLOW_PROCESS_WITH_PRERELEASE_TCM_MATERIAL_ALLOCATION}}</label>
+            </div>
+            <div >
+                <div id="allowGroupOpCompletionChkBox" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.allowGroupOpCompletion" ng-focus="vm.helpModalListener(vm.vari[0].ALLOW_GROUP_OPERATION_COMPLETION, 'Completion', 'adcc9c2555f2cd743e918896203de1f35ac7a1e8548f26f9836a93cd37368f0b:19')"></div>
+                <label>{{vm.vari[0].ALLOW_GROUP_OPERATION_COMPLETION}}</label>
+            </div>
+            <label class="sr-cat-header-fontsize wrap-lablel" style="width:270px;" ng-attr-title="{{vm.vari[0].APPLIES_TO_MODULE_OR_SCREEN}}">{{vm.vari[0].APPLIES_TO_MODULE_OR_SCREEN}}</label>
+            <hr class="sqm-hr">
+            <div >
+                <div id="appliesToIPChkBox" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.appliesToIp" ng-focus="vm.helpModalListener(vm.vari[0].IP_MODULE, 'Applies_to', '987a7e25286c83e498e2d7a0c80d633007295a4b2c4687d8a1b3139c74f85b68:13')"></div>
+                <label>{{vm.vari[0].IP_MODULE}}</label>
+            </div>
+            <div >
+                <div id="appliesToRoutingChkBox" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.appliesToRouting" ng-focus="vm.helpModalListener(vm.vari[0].SERIALIZED_TEST_INSPECTION, 'Applies_to', '987a7e25286c83e498e2d7a0c80d633007295a4b2c4687d8a1b3139c74f85b68:14')"></div>
+                <label>{{vm.vari[0].SERIALIZED_TEST_INSPECTION}}</label>
+            </div>
+            <div >
+                <div id="appliesToTcChkBox" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.appliesToTc" ng-focus="vm.helpModalListener(vm.vari[0].TRACEABLE_CONFIGURATION, 'Applies_to', '987a7e25286c83e498e2d7a0c80d633007295a4b2c4687d8a1b3139c74f85b68:15')"></div>
+                <label>{{vm.vari[0].TRACEABLE_CONFIGURATION}}</label>
+            </div>
+            <div >
+                <div id="appliesToNcChkBox" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.appliesToNc" ng-focus="vm.helpModalListener(vm.vari[0].NC_IDENTIFICATION_TAB, 'Applies_to', '987a7e25286c83e498e2d7a0c80d633007295a4b2c4687d8a1b3139c74f85b68:16')"></div>
+                <label>{{vm.vari[0].NC_IDENTIFICATION_TAB}}</label>
+            </div>
+            <div >
+                <div id="useAsDevhistRecChkBox" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.useAsDevhistRec" ng-focus="vm.helpModalListener(vm.vari[0].USE_AS_DEVICE_HISTORY_RECORD_FOR_IP_AND_SN, 'Use_Device_History_for_IP___SN', '987a7e25286c83e498e2d7a0c80d633007295a4b2c4687d8a1b3139c74f85b68:17')"></div>
+                <label>{{vm.vari[0].USE_AS_DEVICE_HISTORY_RECORD_FOR_IP_AND_SN}}</label>
+            </div>
+            <div >
+                <div id="appliesToMfgChkBox" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.appliesToMfg" ng-focus="vm.helpModalListener(vm.vari[0].MANUFACTURING_PLAN, 'Applies_to', '987a7e25286c83e498e2d7a0c80d633007295a4b2c4687d8a1b3139c74f85b68:18')"></div>
+                <label>{{vm.vari[0].MANUFACTURING_PLAN}}</label>
+            </div>
+            <div class="equal-margin">
+                <label class="sr-cat-header-fontsize wrap-lablel" style="width:270px;" ng-attr-title="{{vm.vari[0].DATA_CAPTURE}}">{{vm.vari[0].DATA_CAPTURE}}</label>
+                <hr class="sqm-hr">
+            </div>
+            <div>
+                <div id="customDataCaptureChkBox" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.customDataCaptureEnabled" ng-focus="vm.helpModalListener(vm.vari[0].CUSTOM_DATA_CAPTURE, 'Custom_Data_Capture', '987a7e25286c83e498e2d7a0c80d633007295a4b2c4687d8a1b3139c74f85b68:19')"></div>
+                <label>{{vm.vari[0].CUSTOM_DATA_CAPTURE}}</label>
+            </div>
+            <div class="equal-margin">
+                <label>{{vm.vari[0].SEGMENT_TYPE }}</label>
+                <select ng-model="vm.segmentType" class="form-control" ng-options="option.name for option in vm.segmentTypeList track by option.id" ng-focus="vm.helpModalListener(vm.vari[0].SEGMENT_TYPE, 'Segment_Type', '987a7e25286c83e498e2d7a0c80d633007295a4b2c4687d8a1b3139c74f85b68:20')"></select>
+            </div>
+            <div class="equal-margin">
+                <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].SEGMENT_NAME}}">{{vm.vari[0].SEGMENT_NAME}}</label>
+                <input type="text" maxlength="40" class="form-control" ng-model="vm.segmentName" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].SEGMENT_NAME, 'Segment_Name', '987a7e25286c83e498e2d7a0c80d633007295a4b2c4687d8a1b3139c74f85b68:21')">
+            </div>
+            <div class="equal-margin">
+                <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].PLAN_NUMBER}}">{{vm.vari[0].PLAN_NUMBER}}</label>
+                <input type="text" validate-number class="form-control" ng-model="vm.planNumber" ng-focus="vm.helpModalListener(vm.vari[0].PLAN_NUMBER, 'Plan_Number', '987a7e25286c83e498e2d7a0c80d633007295a4b2c4687d8a1b3139c74f85b68:22')">
+           </div>    
+            <div>
+                <fieldset class="scheduler-border">
+                    <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].MANUFACTURING_PLAN}}">
+                        {{vm.vari[0].MANUFACTURING_PLAN}}</legend>
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div id="commonOperationChkBox" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'
+                                ng-model="vm.commonOperation" ng-focus="vm.helpModalListener(vm.vari[0].COMMON_OPERATION, 'Common_Operation', '987a7e25286c83e498e2d7a0c80d633007295a4b2c4687d8a1b3139c74f85b68:23')"></div>
+                            <label>{{vm.vari[0].COMMON_OPERATION}}</label>
+                        </div>
+                        <div class="col-md-12">
+                            <div id="cloneAssociatedSpecInstChkBox" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'
+                                ng-model="vm.cloneAssociatedSpecInst" ng-focus="vm.helpModalListener(vm.vari[0].CLONE_ASSOCIATED_SPECIFIC_INSTRUCTIONS, 'Instructions', '987a7e25286c83e498e2d7a0c80d633007295a4b2c4687d8a1b3139c74f85b68:24')"></div>
+                            <label>{{vm.vari[0].CLONE_ASSOCIATED_SPECIFIC_INSTRUCTIONS}}</label>
+                        </div>
+                    </div>
+                </fieldset>
+            </div>
+        </div>
+        <div class="col-md-4 col-sm-4">
+            <div class="pull-right">
+                <span ng-if="vm.showChildBUCheckBox()"><div dx-check-box='{value: false, text: vm.vari[0].INCLUDE_CHILD_BU}' ng-model="vm.usingChildren" class="dx-check-box-font-fix"></div></span>
+                <div dx-check-box='{value: true}' ng-model="vm.activeRecords" ></div>
+                <label ng-focus="vm.helpModalListener(vm.vari[0].ACTIVE, 'Active_Status', '987a7e25286c83e498e2d7a0c80d633007295a4b2c4687d8a1b3139c74f85b68:25')" >{{vm.vari[0].ACTIVE}}</label>
+                <button class="btn btn-md  btn-primary" ng-click="vm.clear()">{{ vm.vari[0].CLEAR }}</button>
+                <button class="btn btn-md  btn-primary" ng-click="vm.performQuery()">{{ vm.vari[0].OK }}</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Route Code Level model -->
+<tiproutecodefindform lang='vm.vari[0]' pagescope='vm'></tiproutecodefindform>
+
+<!-- Operation Code -->
+<tipoperationfindform lang="vm.vari[0]" pagescope="vm"></tipoperationfindform>
+
+<!-- Approval Group find form -->
+<tipreassigneefindform lang='vm.vari[0]' pagescope='vm'></tipreassigneefindform>
+
+<!-- Warning Modal -->
+<div class="modal" id="operationCodeQueryWarningModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;">
+                {{vm.warningMessage}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK}}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK}}</div></button>
+            </div>
+        </div>
+    </div>
+</div>

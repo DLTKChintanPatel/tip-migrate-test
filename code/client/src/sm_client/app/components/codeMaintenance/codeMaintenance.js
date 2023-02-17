@@ -1,4 +1,4 @@
-// LINT_TAG 674C2652E9443BEC923B15377EDCE29C3A81ACFF324470B6EE131AF69D114E36
+// LINT_TAG A52E362A9620573AE53A02BC2550B38C924A9E1371C74C4A3981A8A70FC4AE7E
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -22,11 +22,11 @@ import processCode from './processCode/processCode';
 import programCode from './programCode/programCode';
 // import workShift from './workShift/workShift';
 // import recordLock from './recordLock/recordLock';
-import customerMaster from './customerMaster/customerMaster';
+//import customerMaster from './customerMaster/customerMaster';
 // import warehouse from './warehouse/warehouse';
 // import factoryCode from './factoryCode/factoryCode';
 import locationCode from './locationCode1/locationCode';
-import partGroup from './partGroup/partGroup';
+//import partGroup from './partGroup/partGroup';
 // import mdTaskCode from './mdTaskCode/mdTaskCode';
 
 //import assetStatus from './assetStatus/assetStatus';
@@ -58,7 +58,7 @@ let codemaintenance = angular.module('app.codemaintenance', [
     messageDialogBox.name,
     specificInstruction.name,
     // taskCode.name,
-    customerMaster.name,
+    //customerMaster.name,
     // processCode.name,
     // workShift.name,
     // recordLock.name,
@@ -66,7 +66,7 @@ let codemaintenance = angular.module('app.codemaintenance', [
     // factoryCode.name,
     // commodityCode.name,
     // locationCode.name,
-    partGroup.name,
+    //partGroup.name,
     // stockRoom.name,
     // stockRoomLocation.name,
     // partCriticalityCode.name,

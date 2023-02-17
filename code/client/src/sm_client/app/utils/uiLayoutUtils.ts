@@ -124,7 +124,7 @@ class UiLayoutUtils {
 
     /**Merge default and saved layout into one. In saved layout we only care about order of element so we need need only id.**/
     mergeUiLayout(savedLayout: TipQaUiElement[], defaultLayout: TipQaUiElement[], allSavedElements: Map<string|number, TipQaUiElement>, 
-            allDefaultElements: Map<string|number, TipQaUiElement>) {
+            allDefaultElements: Map<string|number, TipQaUiElement>): TipQaUiElement[] {
         /**Need to handle following cases:
         1) User should be able to see newly added element in default layout which is not present in saved layout
         2) If we remove element from default layout, we don't need to display it in screen even though saved layout has that element

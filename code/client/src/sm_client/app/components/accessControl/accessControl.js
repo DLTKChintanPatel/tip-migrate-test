@@ -1,4 +1,4 @@
-// LINT_TAG 89448DCFA9B1F888E83D53C7CDD615E6703778EA081F66D8B636583624A8143D
+// LINT_TAG 782360E7147EE03C91C31D7B60EAA2397D64EC9FF367DE8572459BDF45DE42CB
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -9,9 +9,9 @@ import * as Globalize from 'jquery/globalize';
 import * as dx from 'devextreme/dist/js/dx.all';
 import accessControlComponent from './accessControl.component';
 import accessControlDomain from './accessControl.domain';
-import loginId from './loginId/loginId';
+import loginId from './loginId1/loginId';
 import menuItemAccess from './menuItemAccess/menuItemAccess';
-import businessUnitSetup from './businessUnitSetup/businessUnitSetup';
+// import businessUnitSetup from './businessUnitSetup1/businessUnitSetup';
 import acSecurityGroup from './acAdministration/acGeneral/acSecurityGroup/acSecurityGroup';
 // import transactionLog from './acAdministration/acGeneral/transactionLog/transactionLog';
 import cloneData from './acAdministration/acGeneral/cloneData/cloneData';
@@ -24,9 +24,9 @@ import 'angular-ui-sortable';
 let accessControl = angular.module('app.accessControl', [
     'ui.router',
     'ui.bootstrap',
-    loginId.name,
+    // loginId.name,
     menuItemAccess.name,
-    businessUnitSetup.name,
+    // businessUnitSetup.name,
     acSecurityGroup.name,
     globalProductParameters.name,
     // transactionLog.name,

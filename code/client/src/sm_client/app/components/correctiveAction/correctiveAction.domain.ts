@@ -8,6 +8,22 @@ import { CAListResultDTO } from "../../common/dataservice/dto/cAListResultDTO.mo
 import { CaPwadmin } from "../../common/dataservice/domain/caPwadmin.model";
 import { CaProcessQueryParams } from "./caList/caList.component";
 import { CaTypeRptTypeRel } from "../../common/dataservice/domain/caTypeRptTypeRel.model";
+import { GFracasIdentifier } from "../../common/dataservice/domain/gFracasIdentifier.model";
+import { GPartCriticality } from "../../common/dataservice/domain/gPartCriticality.model";
+import { TipInfoDrilldownComponent } from "../common/tipInfoDrilldown/tipInfoDrilldown.component";
+import { LazyLoadedChildHelper } from "../../sharedTools/LazyLoadedChildHelper";
+import { GProcessCodes } from "../../common/dataservice/domain/gProcessCodes.model";
+import { GCategory } from "../../common/dataservice/domain/GCategory.model";
+import { GRiskAssessmentLevel } from "../../common/dataservice/domain/gRiskAssessmentLevel.model";
+import { GCauseCodes } from "../../common/dataservice/domain/gCauseCodes.model";
+import { GCaCode } from "../../common/dataservice/domain/gCaCode.model";
+import { GDefectLocation } from "../../common/dataservice/domain/gDefectLocation.model";
+import { CaCategory } from "../../common/dataservice/domain/caCategory.model";
+import { CalineCaCo } from "../../common/dataservice/domain/calineCaCo.model";
+import { SupplierContactDTO } from "../../common/dataservice/dto/supplierContactDTO.model";
+import { CalineD } from "../../common/dataservice/domain/calineD.model";
+import { CalineCls } from "../../common/dataservice/domain/calineCls.model";
+import { CaHumanFactorCategory } from "../../common/dataservice/domain/caHumanFactorCategory.model";
 
 export type CADomainEvents = "CA_RECORD_CREATE" | "CA_RECORD_SAVE" | "CA_RECORD_PROCESS" | "CA_REASSIGNED" | "CA_RECORD_CHANGED" | "CANCEL_DATA_ACTION_HISTORY"| "CUSTOM_DATE_TIME_MODIFIED";
 
@@ -25,11 +41,26 @@ export type CaProcessHeaderInfo = {
     businessUnit?: string,
     modLinkFrom?: string,
     modLinkSn?: number,
-    caSubscriptionCasn?: string
+    caSubscriptionCasn?: number
 }
 
 export interface CaData extends Omit<CorrectiveActionResponseDTO, "caResults"> {
+	caCategories?: CaCategory[];
+	GCategories?: GCategory[];
+	subtierSuppliers?: string[];
+	riskAssessmentLevels?: GRiskAssessmentLevel[];
+	caCauseCodes?: GCauseCodes[];
+	caCode?: GCaCode[];
+	caDefectLocation?: GDefectLocation[];
+	caProcessCodes?: GProcessCodes[];
     caResults?: ExtendedCaRecord,
+    calineCaCo?: CalineCaCo[];
+    caPwadmin?: CaPwadmin,
+    calineD?: CalineD[];
+    caClosure?: CalineCls[];
+    gpartCriticalityList?: GPartCriticality[];
+	gfracasIdentifierList?: GFracasIdentifier[];
+    caHumanFactorCategoryList?: CaHumanFactorCategory[];
     isCaUpdating?: boolean;
     isCaCreating?: boolean;
     isCaViewOnly?: boolean;
@@ -40,26 +71,7 @@ export type CaDateTypeKeys = 'caDateCreat'| 'caDateReq' | 'caDateEff'| 'caFlwDat
 'processDateAppr'|'processDateFlw'|'processDateCls'|'nextEscDate' |
 'datePcaVerified'|'dateEffectVerified'|'firstPassApprovalDate'|'dateEffectivenessDue'
 
-export interface ExtendedCaRecord extends Omit<Correct, CaDateTypeKeys> {
-    'caDateCreat'?: Date | string;
-    'caDateReq'?: Date | string | undefined;
-    'caDateEff'?: Date | string;
-    'caFlwDate'?: Date | string;
-    'dateModified'?: Date | string;
-    'flwDateModified'?: Date | string;
-    'dueDate'?: Date | string;
-    'dateIdentified'?: Date | string;
-    'dateResponseReceived'?: Date | string;
-    'processDateDis'?: Date | string;
-    'processDateCca'?: Date | string;
-    'processDateAppr'?: Date | string;
-    'processDateFlw'?: Date | string;
-    'processDateCls'?: Date | string;
-    'nextEscDate'?: Date | string;
-    'datePcaVerified'?: Date | string;
-    'dateEffectVerified'?: Date | string;
-    'firstPassApprovalDate'?: Date | string;
-    'dateEffectivenessDue'?: Date | string;
+export interface ExtendedCaRecord extends Correct {
 }
 
 @Injectable({
@@ -83,6 +95,7 @@ export class CorrectiveActionDomain extends EventQueueService<CADomainEvents,any
     processEnabled: boolean;
     userHasEditAccess: boolean;
     subscribedRecords: number[];
+    userHasViewAccessCaType: boolean;
     // caTaskPlanGridData: ApqTaskPlan[];
     caProcessTypeList: CaTypeRptTypeRel[];
     caTypeToCaProcessReportList:  CaTypeRptTypeRel[];
@@ -104,6 +117,12 @@ export class CorrectiveActionDomain extends EventQueueService<CADomainEvents,any
     qfQuery: any;
     query: CaProcessQueryParams;
     startMs: number;
+    updateCaType: () => void;
+	caReturnStateCasn: any;
+	factoryListCache: any;
+	locationCodeList: string[];
+    defaultContacts: SupplierContactDTO[] = [];
+    infoDrillDown = new LazyLoadedChildHelper<TipInfoDrilldownComponent>();
    
     
     constructor () {
@@ -142,6 +161,7 @@ export class CorrectiveActionDomain extends EventQueueService<CADomainEvents,any
         this.caData = {};
         this.userHasEditAccess = false;
         this.allAttachmentBarSettings = [];
+        this.allAttachmentBarComponents = [];
         this.clearMemoText();
         this.showDetailed = false;
     }
@@ -258,7 +278,7 @@ export class CorrectiveActionDomain extends EventQueueService<CADomainEvents,any
         }
     }
 
-    setMemoText ( keyString, keyValue ) {
+    setMemoText(keyString: string|number, keyValue: string): void {
         this.memoMap.set( keyString, keyValue );
     }
 

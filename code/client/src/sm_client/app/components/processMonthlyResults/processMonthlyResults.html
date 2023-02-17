@@ -1,17 +1,18 @@
+<!-- --ignore-html-conversion -->
 <div class="page-bar" >
     <ul class="page-breadcrumb">
         <li>
-            <a ui-sref="app.dashboard">{{vm.vari[0].HOME}}</a>
+            <a uiSref="app.dashboard">{{vari[0].HOME}}</a>
             <i class="fa fa-circle"></i>
         </li>
         <li>
-            <a ui-sref="app.processmonthlyresults.receivingDelivery">{{vm.vari[0].PROCESS_MONTHLY_RESULTS}}</a>
+            <a uiSref="app.processmonthlyresults.receivingDelivery">{{vari[0].PROCESS_MONTHLY_RESULTS}}</a>
         </li>
     </ul>
 </div>
 <h4 class="page-title">
     <span class="page-title"><i class="fa fa-search-plus"></i></span>
-    {{vm.vari[0].PROCESS_MONTHLY_RESULTS}}
+    {{vari[0].PROCESS_MONTHLY_RESULTS}}
     <span id="headerCANumber" class="blue-text"></span>
 </h4>
 <div class="white-bk">
@@ -19,220 +20,124 @@
         <div class="col-sm-4">
             <div class="col-sm-12">
                 <label class="radio-inline">
-                    <input type="radio" name="processType" ng-model="vm.domain.resultType" ng-change="vm.selectResultType()"  id="bySupplier" value="bySupplier" checked="checked" 
-                    ng-focus="vm.helpModalListener(vm.vari[0].BY_SUPPLIER, 'By_Supplier', 'c0fdacb0cee8c437424ea1bd990366ab3d82e9720eadcd8cc8f0f6d5d16a58c6:0')"> 
-                    {{vm.vari[0].BY_SUPPLIER}}
+                    <input type="radio" name="processType" [(ngModel)]="domain.resultType" (ngModelChange)="selectResultType()"  id="bySupplier" value="bySupplier" checked="checked"
+                    (focus)="helpModalListener(vari[0].BY_SUPPLIER, 'By_Supplier', 'c0fdacb0cee8c437424ea1bd990366ab3d82e9720eadcd8cc8f0f6d5d16a58c6:0')">
+                    {{vari[0].BY_SUPPLIER}}
                 </label>
             </div>
             <div class="col-sm-12">
                 <label class="radio-inline">
-                    <input type="radio" name="processType" ng-model="vm.domain.resultType" ng-change="vm.selectResultType()" id="byPartNumber" value="byPartNumber"
-                    ng-focus="vm.helpModalListener(vm.vari[0].BY_PART_NUMBER, 'By_Part_Number', 'c0fdacb0cee8c437424ea1bd990366ab3d82e9720eadcd8cc8f0f6d5d16a58c6:1')"> 
-                    {{vm.vari[0].BY_PART_NUMBER}}
+                    <input type="radio" name="processType" [(ngModel)]="domain.resultType" (ngModelChange)="selectResultType()" id="byPartNumber" value="byPartNumber"
+                    (focus)="helpModalListener(vari[0].BY_PART_NUMBER, 'By_Part_Number', 'c0fdacb0cee8c437424ea1bd990366ab3d82e9720eadcd8cc8f0f6d5d16a58c6:1')">
+                    {{vari[0].BY_PART_NUMBER}}
                 </label>
             </div>
             <div class="col-sm-12">
                 <label class="radio-inline">
-                    <input type="radio" name="processType" ng-model="vm.domain.resultType" ng-change="vm.selectResultType()" id="byCommodityCode" value="byCommodityCode"
-                    ng-focus="vm.helpModalListener(vm.vari[0].BY_COMMODITY_CODE, 'By_Commodity_Code', 'c0fdacb0cee8c437424ea1bd990366ab3d82e9720eadcd8cc8f0f6d5d16a58c6:2')">
-                    {{vm.vari[0].BY_COMMODITY_CODE}}
+                    <input type="radio" name="processType" [(ngModel)]="domain.resultType" (ngModelChange)="selectResultType()" id="byCommodityCode" value="byCommodityCode"
+                    (focus)="helpModalListener(vari[0].BY_COMMODITY_CODE, 'By_Commodity_Code', 'c0fdacb0cee8c437424ea1bd990366ab3d82e9720eadcd8cc8f0f6d5d16a58c6:2')">
+                    {{vari[0].BY_COMMODITY_CODE}}
                 </label>
             </div>
         </div>
-        <div class="col-sm-8 " ng-show="vm.domain.resultType == 'bySupplier'">
-            <label for="supplier">{{vm.vari[0].SUPPLIER}}</label>
+        <div class="col-sm-8 " *ngIf="domain.resultType == 'bySupplier'">
+            <label>{{vari[0].SUPPLIER}}</label>
             <div class="input-group add-on" style="width: 17%;">
-                <input type="text" placeholder="{{vm.vari[0].SUPPLIER}}" ng-disabled="vm.userData.restrictSupplier" ng-change="vm.findSupplier()" size="15" class="form-control input-sm"
-                id="supplierBySupp" list="supplierMRUList" ng-model="vm.supplier" name="supplierBySupp" autocomplete="off"
-                ng-focus="vm.helpModalListener(vm.vari[0].SUPPLIER, 'Supplier', 'c0fdacb0cee8c437424ea1bd990366ab3d82e9720eadcd8cc8f0f6d5d16a58c6:3')" />
+                <input type="text" placeholder="{{vari[0].SUPPLIER}}" [(ngModel)]="domain.supplier" [disabled]="userData.restrictSupplier"
+                (ngModelChange)="findSupplier(this.domain.supplier)" size="15" class="form-control input-sm" id="supplierBySupp" list="supplierMRUList"  name="supplierBySupp" autocomplete="off"
+                (focus)="helpModalListener(vari[0].SUPPLIER, 'Supplier', 'c0fdacb0cee8c437424ea1bd990366ab3d82e9720eadcd8cc8f0f6d5d16a58c6:3')" />
                 <datalist id="supplierMRUList">
-                    <option ng-repeat="supplierMRUData in vm.supplierMRUValues" value="{{supplierMRUData}}"></option>
+                    <option *ngFor="let supplierMRUData of supplierMRUValues" value="{{supplierMRUData}}"></option>
                 </datalist>
-                <span ng-click="vm.userData.restrictSupplier || vm.openAmSupplierFindForm()" style="pointer-events: auto;cursor:pointer" class="form-control-feedback"><i class="fa fa-ellipsis-v"/></span>
+                <span (click)="userData.restrictSupplier || openAmSupplierFindForm()" style="pointer-events: auto;cursor:pointer" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
             </div>
-            <input type="text" size="30" class="form-control input-sm" id="supplierDescriptionBySupplier" readonly ng-model="vm.supplierDescription" name="supplierDescriptionBySupplier" name="supplierDescriptionBySupplier" autocomplete="off">
+            <input type="text" size="30" class="form-control input-sm" id="supplierDescriptionBySupplier" readonly [value]="domain.supplierDescription"
+                   name="supplierDescriptionBySupplier" autocomplete="off">
         </div>
-        <div class="col-sm-8" ng-show="vm.domain.resultType == 'byPartNumber'">
-            <label for="supplier">{{vm.vari[0].SUPPLIER}}</label>
+        <div class="col-sm-8" *ngIf="domain.resultType == 'byPartNumber'">
+            <label>{{vari[0].SUPPLIER}}</label>
             <div class="input-group add-on" style="width: 17%;">
-                <input type="text" placeholder="{{vm.vari[0].SUPPLIER}}" ng-disabled="vm.userData.restrictSupplier" ng-change="vm.findSupplier()" size="15" class="form-control input-sm"
-                id="supplierByPartNum" list="supplierByPartMRUList" ng-model="vm.supplier" name="supplierByPartNum" autocomplete="off"
-                ng-focus="vm.helpModalListener(vm.vari[0].SUPPLIER, 'Supplier', 'c0fdacb0cee8c437424ea1bd990366ab3d82e9720eadcd8cc8f0f6d5d16a58c6:4')" >
+                <input type="text" placeholder="{{vari[0].SUPPLIER}}" [(ngModel)]="domain.supplier" [disabled]="userData.restrictSupplier" (ngModelChange)="findSupplier(this.domain.supplier)" size="15" class="form-control input-sm"
+                id="supplierByPartNum" list="supplierByPartMRUList" name="supplierByPartNum" autocomplete="off"
+                (focus)="helpModalListener(vari[0].SUPPLIER, 'Supplier', 'c0fdacb0cee8c437424ea1bd990366ab3d82e9720eadcd8cc8f0f6d5d16a58c6:4')" >
                 <datalist id="supplierByPartMRUList">
-                    <option ng-repeat="supplierMRUData in vm.supplierMRUValues" value="{{supplierMRUData}}"></option>
+                    <option *ngFor="let supplierMRUData of supplierMRUValues" value="{{supplierMRUData}}"></option>
                 </datalist>
-                <span ng-click="vm.userData.restrictSupplier || vm.openAmSupplierFindForm()" style="pointer-events: auto;cursor:pointer" class="form-control-feedback"><i class="fa fa-ellipsis-v"/></span>
+                <span (click)="userData.restrictSupplier || openAmSupplierFindForm()" style="pointer-events: auto;cursor:pointer" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
             </div>
-            <input type="text" size="30" class="form-control input-sm" id="supplierDescriptionByPartNum" readonly ng-model="vm.supplierDescription" name="supplierDescriptionByPartNum" name="supplierDescriptionByPartNum" autocomplete="off">
-            <label for="partNumber">{{vm.vari[0].PART_NUMBER}}</label>
+            <input type="text" size="30" class="form-control input-sm" id="supplierDescriptionByPartNum" readonly [value]="domain.supplierDescription"
+                   name="supplierDescriptionByPartNum" autocomplete="off">
+            <label for="partNumber">{{vari[0].PART_NUMBER}}</label>
             <div class="input-group add-on" style="width: 25%;">
-                <input type="text" size="30" class="form-control input-sm" id="partNumber" list="partNumberMRUList" placeholder="{{vm.vari[0].PART_NUMBER}}" ng-model="vm.partNumber" name="partNumber"
-                autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].PART_NUMBER, 'Part_Number', 'c0fdacb0cee8c437424ea1bd990366ab3d82e9720eadcd8cc8f0f6d5d16a58c6:5')" capitalize="true">
+                <input type="text" size="30" class="form-control input-sm" id="partNumber" list="partNumberMRUList" placeholder="{{vari[0].PART_NUMBER}}" [(ngModel)]="domain.partNumber" name="partNumber"
+                autocomplete="off" (focus)="helpModalListener(vari[0].PART_NUMBER, 'Part_Number', 'c0fdacb0cee8c437424ea1bd990366ab3d82e9720eadcd8cc8f0f6d5d16a58c6:5')" capitalize="true">
                 <datalist id="partNumberMRUList">
-                    <option ng-repeat="partNumberMRUData in vm.partNumberMRUValues" value="{{partNumberMRUData}}"></option>
+                    <option *ngFor="let partNumberMRUData of partNumberMRUValues" value="{{partNumberMRUData}}"></option>
                 </datalist>
-                <span ng-click="vm.openPartNumberFindForm()" style="pointer-events: auto;cursor:pointer" class="form-control-feedback"><i class="fa fa-ellipsis-v"/></span>
+                <span (click)="openPartNumberFindForm()" style="pointer-events: auto;cursor:pointer" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
             </div>
         </div>
-        <div class="col-sm-8" ng-show="vm.domain.resultType == 'byCommodityCode'">
-            <label for="supplier">{{vm.vari[0].SUPPLIER}}</label>
+        <div class="col-sm-8" *ngIf="domain.resultType == 'byCommodityCode'">
+            <label>{{vari[0].SUPPLIER}}</label>
             <div class="input-group add-on" style="width: 17%;">
-                <input type="text" placeholder="{{vm.vari[0].SUPPLIER}}" ng-disabled="vm.userData.restrictSupplier" ng-change="vm.findSupplier()" size="15" class="form-control input-sm"
-                id="supplierByCommodityCode" list="supplierByCommMRUList" ng-model="vm.supplier" name="supplierByCommodityCode" autocomplete="off"
-                ng-focus="vm.helpModalListener(vm.vari[0].SUPPLIER, 'Supplier', 'c0fdacb0cee8c437424ea1bd990366ab3d82e9720eadcd8cc8f0f6d5d16a58c6:6')" >
+                <input type="text" placeholder="{{vari[0].SUPPLIER}}" [(ngModel)]="domain.supplier" [disabled]="userData.restrictSupplier" (ngModelChange)="findSupplier(this.domain.supplier)" size="15" class="form-control input-sm"
+                id="supplierByCommodityCode" list="supplierByCommMRUList" name="supplierByCommodityCode" autocomplete="off"
+                (focus)="helpModalListener(vari[0].SUPPLIER, 'Supplier', 'c0fdacb0cee8c437424ea1bd990366ab3d82e9720eadcd8cc8f0f6d5d16a58c6:6')" >
                 <datalist id="supplierByCommMRUList">
-                    <option ng-repeat="supplierMRUData in vm.supplierMRUValues" value="{{supplierMRUData}}"></option>
+                    <option *ngFor="let supplierMRUData of supplierMRUValues" value="{{supplierMRUData}}"></option>
                 </datalist>
-                <span ng-click="vm.userData.restrictSupplier || vm.openAmSupplierFindForm()" style="pointer-events: auto;cursor:pointer" class="form-control-feedback"><i class="fa fa-ellipsis-v"/></span>
+                <span (click)="userData.restrictSupplier || openAmSupplierFindForm()" style="pointer-events: auto;cursor:pointer" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
             </div>
-            <input type="text" size="30" class="form-control input-sm" id="supplierDescriptionByCommodityCode" readonly ng-model="vm.supplierDescription" name="supplierDescriptionByCommodityCode" name="supplierDescriptionByCommodityCode" autocomplete="off">
-            <label for="commodityCode">{{vm.vari[0].COMMODITY_CODE}}</label>
+            <input type="text" size="30" class="form-control input-sm" id="supplierDescriptionByCommodityCode" readonly [value]="domain.supplierDescription"
+                   name="supplierDescriptionByCommodityCode" autocomplete="off">
+            <label for="commodityCode">{{vari[0].COMMODITY_CODE}}</label>
             <div class="input-group add-on" style="width: 25%;">
-                <input type="text" size="30" class="form-control input-sm" id="commodityCode" placeholder="{{vm.vari[0].COMMODITY_CODE}}" ng-model="vm.commodityCode" name="commodityCode"
-                autocomplete="off" list="commodityCodeMRUList" ng-focus="vm.helpModalListener(vm.vari[0].COMMODITY_CODE, 'Commodity_Code', 'c0fdacb0cee8c437424ea1bd990366ab3d82e9720eadcd8cc8f0f6d5d16a58c6:7')" capitalize="true">
+                <input type="text" size="30" class="form-control input-sm" id="commodityCode" placeholder="{{vari[0].COMMODITY_CODE}}" [(ngModel)]="domain.commodityCode" name="commodityCode"
+                autocomplete="off" list="commodityCodeMRUList" (focus)="helpModalListener(vari[0].COMMODITY_CODE, 'Commodity_Code', 'c0fdacb0cee8c437424ea1bd990366ab3d82e9720eadcd8cc8f0f6d5d16a58c6:7')" capitalize="true">
                 <datalist id="commodityCodeMRUList">
-                    <option ng-repeat="commodityCodeMRUData in vm.commodityCodeMRUValues" value="{{commodityCodeMRUData}}"></option>
+                    <option *ngFor="let commodityCodeMRUData of commodityCodeMRUValues" value="{{commodityCodeMRUData}}"></option>
                 </datalist>
-                <span ng-click="vm.openCommodityCodeFindForm()" style="pointer-events: auto;cursor:pointer" class="form-control-feedback"><i class="fa fa-ellipsis-v"/></span>
+                <span (click)="openCommodityCodeFindForm()" style="pointer-events: auto;cursor:pointer" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
             </div>
         </div>
         <div class="col-sm-6">
-            <label for="printGroup">{{vm.vari[0].PRINT_GROUP}}</label>
-            <input type="text" size="3" class="form-control input-sm" id="printGroup" ng-model="vm.printGroup" name="printGroup" autocomplete="off"
-            ng-focus="vm.helpModalListener(vm.vari[0].PRINT_GROUP, 'Print_Group')">
+            <label for="printGroup">{{vari[0].PRINT_GROUP}}</label>
+            <input type="text" size="3" class="form-control input-sm" id="printGroup" [(ngModel)]="printGroup" name="printGroup" autocomplete="off"
+            (focus)="helpModalListener(vari[0].PRINT_GROUP, 'Print_Group')">
         </div>
         <div class="col-sm-10">
             <div class="col-sm-5">
-                <label for="ratingMonth">{{vm.vari[0].MONTH}}</label>
-                <input type="text" validate-number size="2" min="1" max="12" class="form-control input-sm" ng-change="vm.dateChange()" id="ratingMonth" ng-model="vm.ratingMonth"
-                ng-focus="vm.helpModalListener(vm.vari[0].MONTH, 'Month', 'c0fdacb0cee8c437424ea1bd990366ab3d82e9720eadcd8cc8f0f6d5d16a58c6:8')">
-                <label for="ratingYear">{{vm.vari[0].YEAR}}</label>
-                <input type="text" validate-number size="4" min="1899" max="2100" class="form-control input-sm" ng-change="vm.dateChange()" id="ratingYear" ng-model="vm.ratingYear"
-                ng-focus="vm.helpModalListener(vm.vari[0].YEAR, 'Year', 'c0fdacb0cee8c437424ea1bd990366ab3d82e9720eadcd8cc8f0f6d5d16a58c6:9')" >
+                <label for="ratingMonth">{{vari[0].MONTH}}</label>
+                <input type="text" validateNumber size="2" min="1" max="12" class="form-control input-sm" [(ngModel)]="domain.ratingMonth" (ngModelChange)="dateChange()" id="ratingMonth"
+                (focus)="helpModalListener(vari[0].MONTH, 'Month', 'c0fdacb0cee8c437424ea1bd990366ab3d82e9720eadcd8cc8f0f6d5d16a58c6:8')">
+                <label for="ratingYear">{{vari[0].YEAR}}</label>
+                <input type="text" validateNumber size="4" min="1899" max="2100" class="form-control input-sm" [(ngModel)]="domain.ratingYear" (ngModelChange)="dateChange()" id="ratingYear"
+                (focus)="helpModalListener(vari[0].YEAR, 'Year', 'c0fdacb0cee8c437424ea1bd990366ab3d82e9720eadcd8cc8f0f6d5d16a58c6:9')" >
             </div>
             <div class="col-sm-7">
-                <label for="">{{vm.vari[0].DATE}}</label>
-                <input type="text" size="10" class="form-control input-sm" id="fromDate" readonly ng-model="vm.fromDateFormat" name="fromDate" name="fromDate" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].DATE_FROM, 'Date_From', 'c0fdacb0cee8c437424ea1bd990366ab3d82e9720eadcd8cc8f0f6d5d16a58c6:10')">
-                <label for="">&lt;</label>
-                <input type="text" size="10" class="form-control input-sm" id="toDate" readonly ng-model="vm.toDateFormat" name="toDate" name="toDate" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].DATE_TO, 'Date_To', 'c0fdacb0cee8c437424ea1bd990366ab3d82e9720eadcd8cc8f0f6d5d16a58c6:11')">
+                <label >{{vari[0].DATE}}</label>
+                <input type="text" size="10" class="form-control input-sm" id="fromDate" readonly [value]="fromDateData | date: 'MM//dd/yyyy'" name="fromDate" autocomplete="off" (focus)="helpModalListener(vari[0].DATE_FROM, 'Date_From', 'c0fdacb0cee8c437424ea1bd990366ab3d82e9720eadcd8cc8f0f6d5d16a58c6:10')">
+                <label >&lt;</label>
+                <input type="text" size="10" class="form-control input-sm" id="toDate" readonly [value]="toDateData | date:'MM/dd/yyyy'" name="toDate" autocomplete="off" (focus)="helpModalListener(vari[0].DATE_TO, 'Date_To', 'c0fdacb0cee8c437424ea1bd990366ab3d82e9720eadcd8cc8f0f6d5d16a58c6:11')">
             </div>
         </div>
         <div class="col-sm-2">               
-            <button class="btn" ng-disabled="(!vm.userData.menuAccessMap.SRfrmCalcRating3 || vm.userData.menuAccessMap.SRfrmCalcRating3.accessType === 'V')" ng-click="vm.clickCalculate()">{{vm.vari[0].CALCULATE}}</button>
+            <button class="btn" [disabled]="(!userData.menuAccessMap.SRfrmCalcRating3 || userData.menuAccessMap.SRfrmCalcRating3.accessType === 'V')" (click)="clickCalculate(null)">{{vari[0].CALCULATE}}</button>
         </div>
     </div>
 </div>
-<div class="Header-drawable-wrapper">
-    <ul class="nav nav-tabs" role="tablist">
-        <li id="receivingDelivery" role="presentation" ui-sref-active="active">
-            <a id="receivingDeliveryTab" ng-attr-title="{{vm.vari[0].RECEIVING_DELIVERY}}" class="inner_tab wrap-lablel" style="width:160px;height:40px;"
-                ui-sref="app.processmonthlyresults.receivingdelivery" aria-controls="tab_disposition" role="tab">
-                    {{vm.vari[0].RECEIVING_DELIVERY}}
-                </a>
-        </li>
-        <li id="receivingQuality" role="presentation" ui-sref-active="active">
-            <a id="receivingQualityTab" ng-attr-title="{{vm.vari[0].RECEIVING_QUALITY}}" class="inner_tab wrap-lablel" style="width:160px;height:40px;"
-                ui-sref="app.processmonthlyresults.receivingquality" aria-controls="tab_disposition" role="tab">
-                    {{vm.vari[0].RECEIVING_QUALITY}}
-                </a>
-        </li>
-        <li id="poDelivery" role="presentation" ui-sref-active="active">
-            <a id="poDeliveryTab" ng-attr-title="{{vm.vari[0].PO_DELIVERY}}" class="inner_tab wrap-lablel" style="width:160px;height:40px;"
-                ui-sref="app.processmonthlyresults.podelivery" aria-controls="tab_disposition" role="tab">
-                    {{vm.vari[0].PO_DELIVERY}}
-                </a>
-        </li>
-        <li id="correctiveAction" role="presentation" ui-sref-active="active">
-            <a id="correctiveActionTab" ng-attr-title="{{vm.vari[0].CORRECTIVE_ACTION}}" class="inner_tab wrap-lablel" style="width:160px;height:40px;"
-                ui-sref="app.processmonthlyresults.pmrcorrectiveaction" aria-controls="tab_disposition" role="tab">
-                    {{vm.vari[0].CORRECTIVE_ACTION}}
-                </a>
-        </li>
-        <li id="nonconformance" role="presentation" ui-sref-active="active">
-            <a id="nonconformanceTab" ng-attr-title="{{vm.vari[0].NONCONFORMANCE}}" class="inner_tab wrap-lablel" style="width:160px;height:40px;"
-                ui-sref="app.processmonthlyresults.pmrnonconformance" aria-controls="tab_disposition" role="tab">
-                    {{vm.vari[0].NONCONFORMANCE}}
-                </a>
-        </li>
-        <li id="qualitative" role="presentation" ui-sref-active="active">
-            <a id="qualitativeTab" ng-attr-title="{{vm.vari[0].QUALITATIVE}}" class="inner_tab wrap-lablel" style="width:160px;height:40px;"
-                ui-sref="app.processmonthlyresults.qualitative" aria-controls="tab_disposition" role="tab">
-                    {{vm.vari[0].QUALITATIVE}}
-                </a>
-        </li>
-        <li id="oneMonth" role="presentation" ui-sref-active="active">
-            <a id="oneMonthTab" ng-attr-title="{{vm.vari[0].ONE_MONTH}}" class="inner_tab wrap-lablel" style="width:160px;height:40px;"
-                ui-sref="app.processmonthlyresults.onemonth" aria-controls="tab_disposition" role="tab">
-                    {{vm.vari[0].ONE_MONTH}}
-                </a>
-        </li>
-        <li id="threeMonth" role="presentation" ui-sref-active="active">
-            <a id="threeMonthTab" ng-attr-title="{{vm.vari[0].THREE_MONTH}}" class="inner_tab wrap-lablel" style="width:160px;height:40px;"
-                ui-sref="app.processmonthlyresults.threemonth" aria-controls="tab_disposition" role="tab">
-                    {{vm.vari[0].THREE_MONTH}}
-                </a>
-        </li>
-        <li id="sixMonth" role="presentation" ui-sref-active="active">
-            <a id="sixMonthTab" ng-attr-title="{{vm.vari[0].SIX_MONTH}}" class="inner_tab wrap-lablel" style="width:160px;height:40px;"
-                ui-sref="app.processmonthlyresults.sixmonth" aria-controls="tab_disposition" role="tab">
-                    {{vm.vari[0].SIX_MONTH}}
-                </a>
-        </li>
-        <li id="twelveMonth" role="presentation" ui-sref-active="active">
-            <a id="twelveMonthTab" ng-attr-title="{{vm.vari[0].TWELVE_MONTH}}" class="inner_tab wrap-lablel" style="width:160px;height:40px;"
-                ui-sref="app.processmonthlyresults.twelvemonth" aria-controls="tab_disposition" role="tab">
-                    {{vm.vari[0].TWELVE_MONTH}}
-                </a>
-        </li>
-    </ul>
-    <ui-view></ui-view>
-</div>
-<!-- General warning model -->
-<div class="modal" id="warningMess" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
-    <div class="modal-dialog" role="document" style="margin-top: 160px;">
-        <div class="modal-content">
-            <div class="modal-body" style="white-space:pre-line;">
-                {{vm.warningMessage}}
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK}}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK}}</div></button>
-            </div>
-        </div>
-    </div>
-</div>
+<tip-code-maintenance-tabs [lang]="vari[0]" [tabInfoList]="domain.getTabInfoList()">
+</tip-code-maintenance-tabs>
 
-<div class="modal" id="warnCalcMassSupplierPerform" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
-    <div class="modal-dialog" role="document" style="margin-top: 160px;">
-        <div class="modal-content">
-            <div class="modal-body" style="white-space:pre-line;" ng-trim="false">
-                <div>
-                    {{vm.warningMessage}}
-                </div>
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK}}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK}}</div></button>
-            </div>
-        </div>
-    </div>
-</div
->
-
-<!-- Formula modal -->
-<div class="modal" id="formulaModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
-    <div class="modal-dialog" role="document" style="margin-top: 160px;">
-        <div class="modal-content">
-            <div class="modal-body" style="white-space:pre-wrap;">
-                {{vm.domain.formulaMessage}}
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK}}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK}}</div></button>
-            </div>
-        </div>
-    </div>
-</div>
 <!-- Supplier Find Form -->
-<tipsupplierfindform lang='vm.vari[0]' pagescope='vm'></tipsupplierfindform>
+<tip-supplier-find-form
+        [lang]="vari[0]" *ngIf="supplierFindForm.componentLoaded" (onOkClicked)="supplierFindFormGridClickOK($event)">
+</tip-supplier-find-form>
 <!-- PartNumber Find Form -->
-<tippartnumberfindform lang="vm.vari[0]" pagescope="vm" style="z-index: 1070;"></tippartnumberfindform>
+<tip-part-number-find-form
+        [lang]="vari[0]" *ngIf="partNumberFindForm.componentLoaded" (onOkClicked)="partNumberFindFormGridClickOK($event)">
+</tip-part-number-find-form>
 <!-- CommodityCode Find Form -->
-<tipcommodityfindform lang="vm.vari[0]" pagescope="vm" style="z-index: 1070;"></tipcommodityfindform>
+<tip-commodity-find-form
+        [lang]="vari[0]" *ngIf="commodityFindForm.componentLoaded" (onOkClicked)="commodityFindFormGridClickOK($event)">
+</tip-commodity-find-form>

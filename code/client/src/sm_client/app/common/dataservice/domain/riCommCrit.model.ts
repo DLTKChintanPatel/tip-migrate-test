@@ -1,11 +1,12 @@
-export class RiCommCrit {
+import { DomainBase } from '../domain/domainBase.model';
+export interface RiCommCrit extends DomainBase {
     riCommCritPk?: number;
     critCode?: string;
     critRev?: number;
     critDesc?: string;
     aql?: number;
     measurementReq?: string;
-    critDate?: Date;
+    critDate?: string;
     whoModified?: string;
     specMin?: number;
     specMax?: number;
@@ -28,7 +29,7 @@ export class RiCommCrit {
     attachmentGrp?: number;
     businessUnit?: string;
     approvedBy?: string;
-    dateApproved?: Date;
+    dateApproved?: string;
     critStatus?: string;
     accountability?: string;
     referenceLocation?: string;
@@ -48,7 +49,6 @@ export class RiCommCrit {
     allowAttributeSpecs?: string;
     defectLocation?: string;
     minimumDecimalPrecision?: number;
-    /// non- db fields
     isApprovedByModified?: string;
     isInstTextRevised?: string;
     instText?: string;
