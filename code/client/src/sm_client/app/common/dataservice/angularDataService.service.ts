@@ -2025,7 +2025,6 @@ import { WoOpStepRelResponseDTO } from './dto/woOpStepRelResponseDTO.model';
 import { validatePartNumAndPopulateRequestDTO } from './dto/validatePartNumAndPopulateRequestDTO.model';
 import { validatePartNumAndPopulateResponseDTO } from './dto/validatePartNumAndPopulateResponseDTO.model';
 import { GetSfePriorityRequestDTO } from './dto/getSfePriorityRequestDTO.model';
-
 import { snSetupResponseDTO } from './dto/snSetupResponseDTO.model';
 import { InspectionMemoRequestDTO } from './dto/inspectionMemoRequestDTO.model';
 import { IpReverseRequestDTO } from './dto/ipReverseRequestDTO.model';
@@ -2068,6 +2067,10 @@ import { RIPurchaseDetailResponseDTO } from './dto/rIPurchaseDetailResponseDTO.m
 import { SiCreateBeginRequestDTO } from './dto/siCreateBeginRequestDTO.model';
 import { SiCreateBeginResponseDTO } from './dto/siCreateBeginResponseDTO.model';
 import { RIListResponseDTO } from './dto/rIListResponseDTO.model';
+import { FmeTypeSaveOrUpdateResponseDTO } from './dto/fmeTypeSaveOrUpdateResponseDTO.model';
+import { FmeTypeSaveOrUpdateRequestDTO } from './dto/fmeTypeSaveOrUpdateRequestDTO.model';
+import { FmeTypeHistListResponseDTO } from './dto/fmeTypeHistListResponseDTO.model';
+import { FmeTypeDeleteRequestDTO } from './dto/fmeTypeDeleteRequestDTO.model';
 
 
 const HTTP = new WeakMap();
@@ -8035,6 +8038,22 @@ export class AngularDataService {
 
     processToNextRSKStatus(params: RskProcessStatusRequestDTO) {
         return this.doPut<RskCreateOrUpdateResponseDTO>('rsk/processToNextStatus', params);
+    }
+
+    saveOrUpdateFmeType(params: FmeTypeSaveOrUpdateRequestDTO) {
+        return this.doPut<FmeTypeSaveOrUpdateResponseDTO>('fme/saveOrUpdateFmeType', params);
+    }
+
+    getFmeTypeHistList(params: FmeTypeRequestDTO) {
+        return this.doPut<FmeTypeHistListResponseDTO>('fme/getFmeTypeHistList', params);
+    }
+
+    deleteFmeType(params: FmeTypeDeleteRequestDTO) {
+        return this.doPut<BaseDTO>('fme/deleteFmeType', params);
+    }
+
+    getFmeTypeList(params: BaseRequestDTO) {
+        return this.doPut<FmeTypeResponseDTO>('fme/getFmeTypeList', params);
     }
 
     getMRUList(mapname: string): string[] {
