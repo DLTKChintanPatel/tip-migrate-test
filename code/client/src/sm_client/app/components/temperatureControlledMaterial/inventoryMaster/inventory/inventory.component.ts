@@ -535,7 +535,7 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
         };
 
         this.queryCurrentReceiverNumber(receiverData => {
-            if (receiverData && receiverData.inspStatus.toUpperCase() == "C") {
+            if (this.domain.newRecord && receiverData && receiverData.inspStatus.toUpperCase() == "C") {
                 this.completedReceiverWarning();
             } else {
                 this.formateBeforeSaving(params);
