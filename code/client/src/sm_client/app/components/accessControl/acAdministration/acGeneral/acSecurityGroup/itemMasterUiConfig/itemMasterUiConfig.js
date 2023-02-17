@@ -27,8 +27,8 @@ let itemMasterUiConfigComponent = function() {
 let itemmasteruiconfig = angular.module( 'itemmasteruiconfig', [
     'ui.router',
     'ui.bootstrap',
-    itemMasterUiConfigQuery.name,
-    itemMasterUiConfigPartNumber.name,
+    // itemMasterUiConfigQuery.name,
+    // itemMasterUiConfigPartNumber.name,
 ] )
     .config( ( $stateProvider, $urlRouterProvider )=>{
         $urlRouterProvider.otherwise( '/' );
