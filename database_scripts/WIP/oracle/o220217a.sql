@@ -36,6 +36,12 @@ BEGIN
         EXCEPTION
         WHEN column_exists THEN
           NULL;
+		  
+		Execute Immediate
+		  'alter table SN_TRANS_HIST_AUDIT add MFG_PCT_COMPLETE number(3,0) default 0'; 
+        EXCEPTION
+        WHEN column_exists THEN
+          NULL;
         END;
 	  
 	  -- ----------------------------------------------------------------------
