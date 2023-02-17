@@ -74,9 +74,10 @@ class ipInspectResultService {
         return this.dataService.getSpcSetup(request).then(result => result.data);
     }
 
-    listSpcCriteria(request) {
-        return this.dataService.listCriteria(request).then(result => result.data);
-    }
+    // TODO: need to veridy use
+    // listSpcCriteria(request) {
+    //     return this.dataService.listCriteria(request).then(result => result.data);
+    // }
 
     saveLabelData(request) {
         return this.dataService.saveLabelData(request).then(result => result.data);
