@@ -1,4 +1,4 @@
-// LINT_TAG A6FEC6966D80DA159C7ECB37C8FB5DB469F5BAD140A4A6B25FE7DD0B400B0336
+// LINT_TAG 2267341E932A175221F28C35A14BD3FBD1352E70082A10C438C8EF8B58F40CE2
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -29,7 +29,7 @@ import sfeIpInspectIdent from './sfeIpInspectIdent/sfeIpInspectIdent';
 import sfeIpInspectInspect from './sfeIpInspectInspect/sfeIpInspectInspect';
 import sfeIpInspectResult from './sfeIpInspectResult/sfeIpInspectResult';
 
-import ipInspectDomain from '../../ipInspect/ipInspect.domain';
+import ipInspectDomain from '../../ipInspect/ipInspect.domain.js';
 import ipInspectService from '../../ipInspect/ipInspect.svc';
 
 import emailReport from '../../common/emailReport/emailReport';

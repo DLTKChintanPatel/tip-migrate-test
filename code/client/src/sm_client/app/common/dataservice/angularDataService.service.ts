@@ -1937,6 +1937,55 @@ import { WoOpStepRelResponseDTO } from './dto/woOpStepRelResponseDTO.model';
 import { validatePartNumAndPopulateRequestDTO } from './dto/validatePartNumAndPopulateRequestDTO.model';
 import { validatePartNumAndPopulateResponseDTO } from './dto/validatePartNumAndPopulateResponseDTO.model';
 import { GetSfePriorityRequestDTO } from './dto/getSfePriorityRequestDTO.model';
+import { GetWorkOrderOperationStepsForMassUpdateRequestDTO } from './dto/getWorkOrderOperationStepsForMassUpdateRequestDTO.model';
+import { SFETraceableItemListResponseDTO } from './dto/sFETraceableItemListResponseDTO.model';
+import { WOStatusRequestDTO } from './dto/wOStatusRequestDTO.model';
+import { WOStatusResponseDTO } from './dto/wOStatusResponseDTO.model';
+import { InspectionMemoRequestDTO } from './dto/inspectionMemoRequestDTO.model';
+import { IpReverseRequestDTO } from './dto/ipReverseRequestDTO.model';
+import { IpModifyKeyDataRequestDTO } from './dto/ipModifyKeyDataRequestDTO.model';
+import { CharManagementSaveRequestDTO } from './dto/charManagementSaveRequestDTO.model';
+import { CharManagementActivePartNumRelListRequestDTO } from './dto/charManagementActivePartNumRelListRequestDTO.model';
+import { CharManagementActivePartNumRelListResponseDTO } from './dto/charManagementActivePartNumRelListResponseDTO.model';
+import { CharManagementBubblesDTO } from './dto/charManagementBubblesDTO.model';
+import { CharManagementAllBubblesRequestDTO } from './dto/charManagementAllBubblesRequestDTO.model';
+import { CharManagementQueryResponseDTO } from './dto/charManagementQueryResponseDTO.model';
+import { CharManagementQueryRequestDTO } from './dto/charManagementQueryRequestDTO.model';
+import { ServerIpResponseDTO } from './dto/serverIpResponseDTO.model';
+import { CharManagementDataRequestDTO } from './dto/charManagementDataRequestDTO.model';
+import { CharManagementPartNumbersDTO } from './dto/charManagementPartNumbersDTO.model';
+import { FailureModeEffectsRequestDTO } from './dto/failureModeEffectsRequestDTO.model';
+import { FailureModeEffectsResponseDTO } from './dto/failureModeEffectsResponseDTO.model';
+import { FmeAuxiliaryDataResponseDTO } from './dto/fmeAuxiliaryDataResponseDTO.model';
+import { FmeCreateOrUpdateRequestDTO } from './dto/fmeCreateOrUpdateRequestDTO.model';
+import { FmeCreateOrUpdateResponseDTO } from './dto/fmeCreateOrUpdateResponseDTO.model';
+import { FmeCustomDataGetRequestDTO } from './dto/fmeCustomDataGetRequestDTO.model';
+import { FmeCustomDataGetResponseDTO } from './dto/fmeCustomDataGetResponseDTO.model';
+import { FmeCustomDataSaveRequestDTO } from './dto/fmeCustomDataSaveRequestDTO.model';
+import { FmeDeleteRequestDTO } from './dto/fmeDeleteRequestDTO.model';
+import { FmeProcessStatusRequestDTO } from './dto/fmeProcessStatusRequestDTO.model';
+import { FmeReverseRequestDTO } from './dto/fmeReverseRequestDTO.model';
+import { FmeTypeHistResponseDTO } from './dto/fmeTypeHistResponseDTO.model';
+import { FmeTypeRequestDTO } from './dto/fmeTypeRequestDTO.model';
+import { FmeTypeResponseDTO } from './dto/fmeTypeResponseDTO.model';
+import { ReassignFmeRequestDTO } from './dto/reassignFmeRequestDTO.model';
+import { FmeTypeToRptTypeRelListResponseDTO } from './dto/fmeTypeToRptTypeRelListResponseDTO.model';
+import { RITransactListResponseDTO } from './dto/rITransactListResponseDTO.model';
+import { RICriteriaRequestDTO } from './dto/rICriteriaRequestDTO.model';
+import { RiRecordDeleteRequestDTO } from './dto/riRecordDeleteRequestDTO.model';
+import { RIFirstArticleResponseDTO } from './dto/rIFirstArticleResponseDTO.model';
+import { RICriteriaAuxRequestDTO } from './dto/rICriteriaAuxRequestDTO.model';
+import { RIFirstArticleRequestDTO } from './dto/rIFirstArticleRequestDTO.model';
+import { RiResultSaveRequestDTO } from './dto/riResultSaveRequestDTO.model';
+import { RiResultSaveResponseDTO } from './dto/riResultSaveResponseDTO.model';
+import { RIPurchaseDetailResponseDTO } from './dto/rIPurchaseDetailResponseDTO.model';
+import { SiCreateBeginRequestDTO } from './dto/siCreateBeginRequestDTO.model';
+import { SiCreateBeginResponseDTO } from './dto/siCreateBeginResponseDTO.model';
+import { RIListResponseDTO } from './dto/rIListResponseDTO.model';
+import { FmeTypeSaveOrUpdateResponseDTO } from './dto/fmeTypeSaveOrUpdateResponseDTO.model';
+import { FmeTypeSaveOrUpdateRequestDTO } from './dto/fmeTypeSaveOrUpdateRequestDTO.model';
+import { FmeTypeHistListResponseDTO } from './dto/fmeTypeHistListResponseDTO.model';
+import { FmeTypeDeleteRequestDTO } from './dto/fmeTypeDeleteRequestDTO.model';
 import { SaveOrUpdateBusinessUnitRequestDTO } from './dto/saveOrUpdateBusinessUnitRequestDTO.model';
 import { getToolForBuCreateRequestDTO } from './dto/getToolForBuCreateRequestDTO.model';
 import { BusinessUnitListResponseDTO } from './dto/businessUnitListResponseDTO.model';
@@ -1962,7 +2011,6 @@ import { VersionInfoResponse } from './dto/versionInfoResponse.model';
 import { RefreshSendAndCompleteResponseAndBUDTO } from './dto/refreshSendAndCompleteResponseAndBUDTO.model';
 import { AgentsAdministrationResponseDTO } from './dto/agentsAdministrationResponseDTO.model';
 import { AgentLogListResponseDTO } from './dto/agentLogListResponseDTO.model';
-
 
 
 const HTTP = new WeakMap();
@@ -8352,7 +8400,735 @@ getExportLicenseAuditTrailData(params: ExportLicenseGetRequestDTO) {
         return this.doPut<BaseDTO>("deleteSfePriority", params);
     }
 
-    //Business Unit 
+  deleteIpRecord(params: IpRecordDeleteRequestDTO) {
+        return this.doPut<BaseDTO>("IPInspection/deleteIpRecord", params);
+    }
+
+    getProcessCodeByOperationStep(params: GProcessCodeByOperationRequestDTO) {
+        return this.doPut<GProcessCodeResponseDTO>('ip/getProcessCodeByOperationStep', params);
+    }
+
+    listSpcCriteria(params: SpcCriteriaListRequestDTO) {
+        return this.doPut<SpcCriteriaListResponseDTO>('spc/listCriteria', params);
+    }
+
+    validateUserSkillLevelForOperation(params: TestInspectListRequestDTO) {
+        return this.doPut<ValidateUserSkillsResponseDTO>('validateUserSkillLevelForOperation', params);
+    }
+
+    getWitnessTransList(params: SFEWitnessTransRequestDTO) {//not used, for later witness work.
+        return this.doPut<SFEWitnessTransResponseDTO>('sf/witnessTransList', params);
+    }
+
+    saveSFEWitnessData(params: SFEWitnessTransSaveRequestDTO) {
+        return this.doPut<WitnessCompletionResponseDTO>('sf/saveWitnessTrans', params);
+    }
+
+    getOpNonWitnessedAsssignedSN(params: SFEWitnessTransRequestDTO) {
+        return this.doPut<SerialListResponseDTO>('sf/OperationNotWitnessedAssignedSNList', params);
+    }
+
+    getOpWitnessedComplete(params: SFEWitnessTransRequestDTO) {
+        return this.doPut<SuccessDTO>('sf/checkOpWitnessedComplete', params);
+    }
+
+    getOpNonWitnessedSn(params: SFEWitnessTransRequestDTO) {
+        return this.doPut<SerialListResponseDTO>('sf/OperationNotWitnessedSNList', params);
+    }
+
+    getOpWitnessTransList(params: SFEWitnessTransRequestDTO) {
+        return this.doPut<SFEWitnessTransResponseDTO>('sf/getOpWitnessTransList', params);
+    }
+
+    getOpWitnessTransListWithLoginIdDetails(params: SFEWitnessTransRequestDTO) {
+        return this.doPut<SFEWitnessTransResponseDTO>('sf/getOpWitnessTransListWithLoginIdDetails', params);
+    }
+
+    updateOperationNotes(params: SFEUpdateOperationNotesRequestDTO) {
+        return this.doPut<SFEUpdateOperationNotesRequestDTO>('sf/updateOperationNotes', params);
+    }
+
+    getSavedCustomElementDataForSn(params: CustomElementGetSaveDataRequestDTO) {
+        return this.doPut<CustomElementGetSaveDataResponseDTO>('sn/dataCapture/getSavedData', params);
+    }
+
+    saveCustomElementDataForSn(params: CustomElementSaveRequestDto) {
+        return this.doPut<CustomElementSaveResponseDTO>('sn/dataCapture/saveData', params);
+    }
+
+    getSavedCustomElementDataForSnAll(params: CustomElementGetSaveDataRequestDTO) {
+        return this.doPut<CustomElementGetSaveDataResponseDTO>('sn/dataCapture/getSavedDataAll', params);
+    }
+
+    getMinStepSn(params: MinStepSnRequestDTO) {
+        return this.doPut<MinStepSnResponseDTO>('sf/getMinStepSn', params);
+    }
+
+    getWorkOrderOperationStep(params: MinStepSnRequestDTO) {
+        return this.doPut<GWorkOrderOperationSteps>('sf/getWorkOrderOperationStep', params);
+    }
+
+    startWorkOrderOperation(qryParms: UpdateWorkOrderOperationStepsRequestDTO) {
+        return this.doPut<BaseDTO>('sf/startWorkOrderOperation ', qryParms);
+    }
+
+    reverseOperationStatus(params: UpdateWorkOrderOperationStepsRequestDTO) {
+        return this.doPut<ReverseOpStatusResponseDTO>('sf/reverseWorkOrderOperation', params);
+    }
+
+    getSFEInstructionData(params: SFEInstructionDataRequestDTO) {
+        return this.doPut<SFEInstructionDataResponseDTO>('sf/getInstructionData', params);
+    }
+
+    getTraceableConfigList(params: TcListRequestDTO) {
+        return this.doPut<TcConfigListResponseDTO>('tc/list', params);
+    }
+
+    deletePieceData(params: DeletePieceDataRequestDTO) {
+        return this.doPut<DeletePieceDataResponseDTO>('sn/dataCapture/deletePieceData', params);
+    }
+
+    getSavedCustomDataForAllRevision(params: CustomElementGetSaveDataRequestDTO) {
+        return this.doPut<CustomElementGetSaveDataResponseDTO>('sn/dataCapture/getSavedCustomDataForAllRevision', params);
+    }
+
+    saveOrUpdateActionItem(params: ActionItemSaveUpdateRequestDTO) {
+        return this.doPut<ActionItemSaveUpdateResponseDTO>('sf/saveOrUpdateActionItem', params);
+    }
+
+    getActionItemHistory(params: ActionItemHistoryRequestDTO) {
+        return this.doPut<ActionItemHistoryResponseDTO>('sf/getActionItemHistory', params);
+    }
+
+    getTimeLapseOperationData(params: TimeLapseOperationDataRequestDTO) {
+        return this.doPut<TimeLapseOperationDataForAllBatchesResponseDTO>('sf/getTimeLapseOperationData', params);
+    }
+
+    getTimeLapseWarningData(params: TimeLapseWarningDataRequestDTO) {
+        return this.doPut<TimeLapseWarningDataRequestDTO>('sf/getTimeLapseWarningData', params);
+    }
+
+    getLowerLevelTransactionTypeList(params: BaseRequestDTO) {
+        return this.doPut<TCMAllocationStatusListResponseDTO>("sf/getTransactionTypeList", params);
+    }
+
+    getLowerLevelTransactMaterialGridData(params: SFELowerLevelTransactMaterialGridDataRequestDTO) {
+        return this.doPut<SFELowerLevelTransactMaterialGridDataResponseDTO>("sf/getLowerLevelTransactMaterialGridData", params);
+    }
+
+    updateLotTransactionRecord(params: UpdateLotTransactionRecordRequestDTO) {
+        return this.doPut<BaseDTO>("sf/updateLotTransactionRecord", params);
+    }
+
+    updateSnTransactionRecord(params: UpdateSnTransactionRecordRequestDTO) {
+        return this.doPut<BaseDTO>("sf/updateSnTransactionRecord", params);
+    }
+
+    createOutboundRecordNonTcm(params: OutboundRecordCreationNonTcmReqDTO) {
+        return this.doPut<BaseDTO>("sfe/outboundRecordCreationNonTcm", params);
+    }
+
+    createOrUpdateGWorkOrdersPickListRecord(params: UpdateGWorkOrdersPickListRequestDTO) {
+        return this.doPut<BaseDTO>("sf/updateGWorkOrdersPickList", params);
+    }
+
+    getSfeBatchRecords(params: GetSfeBatchRecordsRequestDTO) {
+        return this.doPut<GetSfeBatchRecordsResponseDTO>('sf/getSfeBatchRecords', params);
+    }
+
+    overrideDataSegment(params: DataSegmentOverrideRequestDTO) {
+        return this.doPut<BaseDTO>('sf/dataSegmentOverride', params);
+    }
+
+    getDataSegmentOverrideList(params: DataSegmentOverrideRequestDTO) {
+        return this.doPut<DataSegmentOverrideResponseDTO>('sf/getDataSegmentOverride', params);
+    }
+
+    getAllCustomElementsInBatch(params: GetCustomElementsInBatchRequestDTO) {
+        return this.doPut<GetCustomElementsInBatchResponseDTO>('dataCapture/getAllElementsForABatch', params);
+    }
+
+    validateLowerTcForSingleUseItemNumber(params: ValidateInventoryForSingleUseItemNumberRequestDTO) {
+        return this.doPut<ValidateInventoryForSingleUseItemNumberResponseDTO>('tc/validateLowerTcForSingleUseItemNumber', params);
+    }
+
+    setSelectedWorkOrderData(data) {
+        this.selectedWorkOrderData = data;
+    }
+
+    getSelectedWorkOrderData() {
+        return this.selectedWorkOrderData;
+    }
+
+    setCurrentOperationInfo(data) {
+        this.currentOperationInfo = data;
+    }
+
+    getCurrentOperationInfo() {
+        return this.currentOperationInfo;
+    }
+
+    saveSFSessionVars(params: UserSettingsRequestDTO) {
+        return this.doPut<UserSettingsResponseDTO>('sf/setSessionVars', params);
+    }
+
+    getOperationsList(params: WorkOrderOperationRequestDTO) {
+        return this.doPut<WorkOrderOperationsListResponseDTO>('getWorkOrderOperationsList', params);
+    }
+
+    saveSkillOverride(params: SkillLevelOverrideDTO) {
+        return this.doPut<BaseDTO>('saveSkillOverride', params);
+    }
+
+    getAssignedSerialNumbersForWorkOrder(params: WorkOrderRequestDTO) {
+        return this.doPut<AssignedSerialNumberForWorkOrderResponseDTO>('sf/getAssignedSerialNumbersForWO', params);
+    }
+
+    getSnTransHistForWoStep(params: GetGSerialAssignRecordsRequestDTO) {
+        return this.doPut<SnTransHistReponseDTO>('getSnTransHistForWoStep', params);
+    }
+
+    getShopRecordToolsData(params: SFEToolUsageRequestDTO) {
+        return this.doPut<SFEToolUsageResponseDTO>('sf/shopRecordTools', params);
+    }
+
+    validateToolNumber(toolNum: string, gageValidate: string) {
+        const params: ToolNumberEnteredValidateRequestDTO = {
+            "toolNum":            toolNum,
+            "gageValidate":       gageValidate,
+            "businessUnit":       this.getUser().getUserData().businessUnit,
+            "masterBusinessUnit": this.getUser().getUserData().masterBusinessUnit
+        };
+        return this.doPut<ToolNumberEnteredValidateResponseDTO>('tools/validateToolNumberEntered', params, false);
+    }
+
+    sfeSaveTool(params: SFEToolUsageDTO) {
+        return this.doPut<SFEToolUsageSaveResponseDTO>('sf/saveTool', params, true);
+    }
+
+    sfeDeleteTool(params: SFEToolUsageDTO) {
+        return this.doPut<BaseDTO>('sf/deleteTool', params, true);
+    }
+
+    getCustomDataCalcRunTimeDataForSn(params: GetCustomDataCalcRunTimeDataForSnRequestDTO) {
+        return this.doPut<GetCustomDataCalcRunTimeDataForSnResponseDTO>('sn/dataCapture/getCustDataCalcRunTimeForSn', params);
+    }
+
+    getTraceabilityValidationResult(params: SFETraceabilityValidationRequestDTO) {
+        return this.doPut<SFETraceabilityValidationResponseDTO>('sfe/getTraceabilityValidationResult', params);
+    }
+    
+    updateWoOperationStepMfgPctUpdate(params: WoOperationStepUpdateRequestDTO) {
+        return this.doPut<WorkOrderOperationsListResponseDTO>("sf/updateWoOperationStepMfgPctUpdate", params);
+    }
+
+    updateCompletionQuantities(params: WoOperationStepCompletionQtyUpdateRequestDTO) {
+        return this.doPut<WoOperationStepCompletionQtyUpdateResponseDTO>('sf/woOperationStepCompletionQtyUpdate', params);
+    }
+
+    woCloseValidation(params: WorkOrderCompleteRequest) {
+        return this.doPut<WorkOrderCompleteResponse>('wo/integration/WOComplete', params);
+    }
+
+    completeWorkOrderAfterCompeteAllWoSteps(params: WoOperationStepCompletionQtyUpdateRequestDTO) {
+        return this.doPut<WoOperationStepCompletionQtyUpdateResponseDTO>('sf/completeWorkOrderAfterCompeteAllWoSteps', params);
+    }
+
+    getGUiAssetSpecData(params: GetGUiAssetSpecDataRequestDTO) {
+        return this.doPut<GetGUiAssetSpecDataResponseDTO>('sn/dataCapture/getGUiAssetSpecData', params);
+    }
+
+    saveCustomElementsInBatches(params: CustomElementsSaveInBatchRequestDTO) {
+        return this.doPut<CustomElementsSaveInBatchResponseDTO>('sn/dataCapture/saveDataInBatches', params);
+    }
+
+    getBatchRecordsByPks(params: GetSfeBatchesByPksRequestDTO) {
+        return this.doPut<GetSfeBatchRecordsByPksResponseDTO>('sf/getBatchRecordsByPks', params);
+    }
+
+    applyCustomDataChangesFromShopDataToAllBatchesInAGroup(params: ApplyCustomElementChangesToAllBatchInAGroupRequestDTO) {
+        return this.doPut<CustomElementSaveResponseDTO>('sn/dataCapture/applyCustomChangesToAllBatchInGroupFromShopData', params);
+    }
+
+    getMaterialAllocationListWithBlankDataSegment(params: GetMaterialAllocationListRequestDTO) {
+        return this.doPut<GetMaterialAllocationListResponseDTO>('im/getMaterialAllocationListWithBlankDataSegment', params);
+    }
+
+    saveMaterialAllocationListForDataSegment(params: CureMaterialAllocationRecordRequestDTO) {
+        return this.doPut<BaseDTO>("im/saveMaterialAllocationListForDataSegment", params);
+    }
+
+    sfeCureMaterialAllocationRecord(params: CureMaterialAllocationRecordRequestDTO) {
+        return this.doPut<BaseDTO>('im/sfeCureMaterialAllocationRecord', params);
+    }
+
+    getUserPref(params: UserSettingsRequestDTO) {
+        return this.doPut<UserSettingsResponseDTO>('web/getUserPreferences', params);
+    }
+
+    getConfigurationPartRev(params: UpperLowerPartRevRequestDTO) {
+        return this.doPut<UpperLowerPartRevResponseDTO>('tc/getConfigurationPartRev', params);
+    }
+
+    saveCustomDataCalcRunTimeDataForSn(params: SaveCustomDataCalcRunTimeForSnRequestDTO) {
+        return this.doPut<SaveCustomDataCalcRunTimeForSnResponseDTO>('sn/dataCapture/saveCustDataCalcRunTimeForSn', params);
+    }
+
+    getInventoryList(params: TCMInventoryFindFormQueryRequestDTO) {
+        return this.doPut<TCMInventoryListDTO>('tcm/getInventoryList', params);
+    }
+
+    lookupLotCode (params: TraceableConfigurationLotCodeRequestDTO, hideLoadPanel: boolean = false) {
+        return this.doPut<TraceableConfigurationLotCodeResponseDTO>('traceableConfiguration/lookupLotCode', params, hideLoadPanel);
+    }
+
+    validateRecordAssetNumber(params: RecordAssetNumberValidationRequestDTO) {
+        return this.doPut<BaseDTO>('sf/validateRecordAssetInput', params);
+    }
+
+    validateAllRecordAssetElementData(params: ValidateAllRecordAssetElementDataRequestDTO) {
+        return this.doPut<BaseDTO>('sf/validateAllRecordAssetElementData', params);
+    }
+
+    checkEligibilityToShowRevisionChangeWarning(params: SFEInstructionDataRequestDTO) {
+        return this.doPut<CommonBooleanResponseDTO>('sf/checkEligibilityToShowRevisionChangeWarning', params);
+    }
+
+    saveRevisionWarningAcknowledgment(params: SFEInstructionDataRequestDTO) {
+        return this.doPut<CommonBooleanResponseDTO>('sf/saveRevisionWarningAcknowledgment', params);
+    }
+
+    materialAllocationCureValidate(params: WoOperationStepCompletionQtyUpdateRequestDTO) {
+        return this.doPut<MatAllocCureValidationForWoResponseDTO>('sf/validateMaterialCureForWorkOrder', params);
+    }
+
+    getAllOpenGroupsByBusinessUnit(params: BaseRequestDTO) {
+        return this.doPut<GetAllOpenGroupsResponseDTO>('sf/getAllOpenGroupsByBu', params);
+    }
+
+    getSfeGroupManagemenWoListing(params: GetGroupManagementWoListRequestDTO) {
+        return this.doPut<GetGroupManagementWoListResponseDTO>('sf/getGroupManagementWoListing', params);
+    }
+
+    getSfeInstructionDataForGroupManagement(params: SfeInstructionDataForGroupManagementRequestDTO) {
+        return this.doPut<SfeInstructinoDataForGroupManagementResponseDTO>('sf/getInstructionDataForGroupManagement', params);
+    }
+
+    groupManagementSetWorkingQuantity(params: SfeSetWorkingQuantityRequestDTO) {
+        return this.doPut<SfeSetWorkingQuantityResponseDTO>('sf/setWorkingQuantity', params);
+    }
+
+    deleteSfeWorkOrderGroupRow(params: SfeWorkOrderGroupDeleteRequestDTO) {
+        return this.doPut<BaseDTO>('sf/deleteSfeWorkOrderGroupRow', params);
+    }
+
+    createSfeWorkOrderGroups(params: SfeWorkOrderGroupsCreateRequestDTO) {
+        return this.doPut<SfeWorkOrderGroupsCreateResponseDTO>('sf/createSfeWorkOrderGroups', params);
+    }
+
+    getSavedElementDataForMultipleSn(params: CustomElementGetSaveDataForMultipleStepsRequestDTO) {
+        return this.doPut<CustomElementGetSaveDataForMultipleStepsRequestDTO>('sn/dataCapture/getSavedDataForMultipleSteps', params);
+    }
+
+    saveSfeGroupNotes(params: SaveSfeGroupNotesRequestDTO) {
+        return this.doPut<SfeWorkOrderGroupsCreateResponseDTO>('sf/saveSfeGroupNotes', params);
+    }
+
+    getCustomElementsFromBothOpAndSpecInst(params: SFEInstructionDataRequestDTO) {
+        return this.doPut<GetCustomElementsFromBothOpAndSpecInstResponseDTO>('sf/getCustomElementsFromBothOpAndSpecInst', params);
+    }
+
+    verifyOpAndGetStepsListForGroupCreation(params: GetOpStepsInfoListForGroupCreationRequestDTO) {
+        return this.doPut<GetOpStepsInfoListForGroupCreationResponseDTO>('sf/verifyOpAndGetStepsListForGroupCreation', params, true);
+    }
+
+    getOriginalOperationGridData() {
+        return this.originalOperationGridData;
+    }
+
+    setOriginalOperationGridData(data) {
+        this.originalOperationGridData = data;
+    }
+
+    unlockBatchRecord(params: SfeBatchLockRequestDTO, cleanup: boolean = false, hideLoadPanel?: boolean) {
+        if (cleanup) {
+            return this.doSyncPut<RecordLockingResponseDTO>('sf/unlockBatchRecord', params, hideLoadPanel);
+        } else {
+            return this.doPut<RecordLockingResponseDTO>('sf/unlockBatchRecord', params, hideLoadPanel);
+        }
+    }
+
+    lockBatchRecord(params: SfeBatchLockRequestDTO) {
+        return this.doPut<RecordLockingResponseDTO>('sf/lockBatchRecord', params, true);
+    }
+
+    getSfeMultipleOperationClockOnWarningData(params: SFEClockRequestDTO) {
+        return this.doPut<GetSfeMultipleOperarionClockWarningDataResponseDTO>('sf/getMultipleOperationClockWarningData', params);
+    }
+
+    getBatchInformationForWorkOrders(params: BatchInformationForWorkOrdersRequestDTO) {
+        return this.doPut<SFEWorkOrderListResponseDTO>('sf/getBatchInformationForWorkOrders', params);
+    }
+
+    validateOperationCodeForGroupCreation(params: OperationCodeRequestDTO) {
+        return this.doPut<GetOperationRecordResponseDTO>('sf/validateOperationCodeForGroupCreation', params);
+    }
+
+    getOpAndWoSpecificStepsListForGroupCreation(params: GetOpStepsInfoListForGroupCreationRequestDTO) {
+        return this.doPut<GetOpStepsInfoListForGroupCreationResponseDTO>('sf/getOpAndWoSpecificStepsListForGroupCreation', params);
+    }
+
+    getSfeOperationQuickGridData() {
+        return this.sfeOperationQuickGridData;
+    }
+
+    setSfeOperationQuickGridData(data) {
+        this.sfeOperationQuickGridData = data;
+    }
+
+    getSFSessionVars(params: UserSettingsRequestDTO) {
+        return this.doPut<UserSettingsResponseDTO>('sf/getSessionVars', params);
+    }
+
+    changeWorkOrderStatusToWIPIfRel(params: GetWorkOrderOperationStepsForMassUpdateRequestDTO) {
+        return this.doPut<BaseDTO>('sf/changeWorkOrderStatusToWIPIfRel', params);
+    }
+
+    getSFEWorkOrderList(params: QueryRequestDTO) {
+        return this.doPut<SFEWorkOrderListResponseDTO>('sf/getWorkOrderList', params);
+    }
+
+    getSFETraceableItemList(params: QueryRequestDTO) {
+        return this.doPut<SFETraceableItemListResponseDTO>('sf/getTraceableItemList', params);
+    }
+
+    getSpecificWOStatus(workOrder: string, operationCode: string, stepOrder: string, subStepOrder: string, serials: string[], partNum: string, isSerialized: boolean) {
+        const userData = this.getUser().getUserData();
+        const request: WOStatusRequestDTO = {
+            "businessUnit":       userData.businessUnit,
+            "masterBusinessUnit": userData.masterBusinessUnit,
+            "orderNum":           workOrder,
+            "operation":          operationCode,
+            "stepOrder":          stepOrder,
+            "subStepOrder":       subStepOrder,
+            "serials":            serials,
+            "partNum":            partNum,
+            "isSerialized":       isSerialized
+        };
+        return this.doPut<WOStatusResponseDTO>('getWOStatus', request);
+    }
+
+    ipCheckSkipLotRecord(params: IpCheckSkipLotRecordRequestDTO) {
+        return this.doPut<IpSkipLotSaveUpdateRequestResponseDTO>('ip/ipCheckSkipLotRecord', params);
+    }
+
+    updateIpRecord(params: IPInspectionResponseDTO) {
+        return this.doPut<IPInspectionResponseDTO>('ip/update', params);
+    }
+
+    getIpFaiDetailList(params: IpFaiDetaillistRequestDTO) {
+        return this.doPut<IpFaiDetaillistResponseDTO>('IPInspection/getIpFaiDetailList', params);
+    }
+
+    getAttachment(params: AttachmentRequestDTO ) {
+        return this.doPut<AttachmentResponseDTO>('getAttachment', params);
+    }
+
+    ipInsertCommonCriteria(params: InsertCommonCriteriaRequestDTO) {
+        return this.doPut<InsertCommonCriteriaResponseDTO>('IPInspection/insertcommoncriteria', params);
+    }
+
+    ipDeleteCriteria(params: DeleteInspectionRowRequestDTO) {
+        return this.doPut<DeleteInspectionRowRequestDTO>('IPInspection/delete', params);
+    }
+
+    ipSaveTool(params: IpToolUsageDTO) {
+        return this.doPut<IpToolUsageSaveResponseDTO>('IPInspection/saveTool', params, true);
+    }
+
+    ipDeleteTool(params: IpToolUsageDTO) {
+        return this.doPut<BaseDTO>('IPInspection/deleteTool', params, true);
+    }
+
+    ipInspectionSave(params: SaveInspectionRowRequestDTO) {
+        return this.doPut<SaveInspectionRowRequestDTO>('IPInspection/save', params);
+    }
+
+    getSingleCommonCriteriaLookup(qryParms : SingleCommonCriteriaLookupRequestDTO) {
+        return this.doPut<SingleCommonCriteriaLookupResponseDTO>('singleCommonCriteriaLookup', qryParms);
+    }
+
+    setInsertCommonCriteria(qryParms: InsertCommonCriteriaRequestDTO) {
+        return this.doPut<InsertCommonCriteriaResponseDTO>('IPInspection/insertcommoncriteria', qryParms);
+    }
+
+    addIpCommonCriteria(params: AddCommonCriteriaRequestDTO) {
+        return this.doPut<InsertCommonCriteriaResponseDTO>('ipInspection/addCommonCriteria', params);
+    }
+    getCustomDataCalcRunTimeData(params: GetCustomDataCalcRunTimeDataRequestDTO) {
+        return this.doPut<GetCustomDataCalcRunTimeDataResponseDTO>('ip/getCustomDataCalcRunTimeData', params);
+    }
+
+    saveIpNumCustomDataCalcHist(params: SaveIpNumCustDataCalcHistRequestDTO) {
+        return this.doPut<SaveIpNumCustDataCalcHistResponseDTO>('ip/saveIpNumCustomDataCalcHist', params);
+    }
+
+    modifyBlankIpCriteria(params: IpBlankCritRequestDTO) {
+        return this.doPut<IpCriteriaListResponseDTO>('ip/modifyBlankIpCrit', params);
+    }
+    getIpInspectList(params: InspectListRequestDTO) {
+        return this.doPut<InspectListResponseDTO>('IPInspectList', params);
+    }
+    queryIPInspectList(params: QueryRequestDTO) {
+        return this.doPut<InspectListResponseDTO>('ip/queryIPInspectList', params);
+    }
+    getTotalNcQtyForLinkedNC(params: GetTotalNcQtyForLinkedNCRequestDTO) {
+        return this.doPut<GetTotalNcQtyForLinkedNCResponseDTO>('nc/getTotalNcQtyForLinkedNC', params);
+    }
+
+    getIpNcHistory(params: IpNcHistoryRequestDTO) {
+        return this.doPut<IpNcHistoryResponseDTO>('IPInspection/getIpNcHistory', params);
+    }
+
+    getNonconformListByWorkorder(params: NonconformListByWorkorderRequestDTO) {
+        return this.doPut<NonconformListByWorkorderResponseDTO>('nc/getNonconformListByWorkorder', params);
+    }
+
+    getNonconformList(params: NonconformListRequestDTO) {
+        return this.doPut<NonconformListResponseDTO>('nc/getNonconformList', params);
+    }
+
+    getConfigurationForNonTraceableIP(params: TcGetLowerRequestDTO) {
+        return this.doPut<TcGetResponseDTO>('tc/getConfigurationForNonTraceableIP', params);
+    }
+
+    getOpenNcData(params: NonconformanceListRequestDTO) {
+       // request: NonconformanceListRequestDto;
+        //request = new NonconformanceListRequestDto();
+        // request.orderNum = orderNum;
+        // request.serialNumber = serialNumber;
+        // request.businessUnit = businessUnit;
+        // request.masterBusinessUnit = this.getUser().getUserData().masterBusinessUnit;
+
+        return this.doPut<NonconformanceListResponseDTO>('getOpenNcData', params, true);
+    }
+
+    saveOrUpdateSpcSession(params : SpcSessionUpdateRequestDTO) {
+        return this.doPut<SpcSessionUpdateResponseDTO>('spc/updateSaveSession', params);
+    }
+
+    registerSpcNumResults(params: SpcNumResultsRegisterRequestDTO) {
+        return this.doPut<SpcNumResultsRegisterResponseDTO>('spc/registerNumResults', params);
+    }
+
+    getSpcSetup(params: SpcSetupListRequestDTO) {
+        return this.doPut<SpcSetupListResponseDTO>('spc/getSpcSetup', params);
+    }
+
+    getTraceHistoryList(params: IPInspectionTraceHistRequestDTO) {
+        return this.doPut<IPInspectionTraceHistListResponseDTO>('ip/getTraceHistoryList', params);
+    }
+    checkSerialsForNcHoldStatus(params: NcWorkflowHoldStatusRequestDTO) {
+        return this.doPut<NcWorkflowHoldStatusResponseDTO>('nc/checkSerialsForNcHoldStatus', params);
+    }
+
+    createTc(params: TcCreateRequestDTO) {
+        return this.doPut<TcCreateResponseDTO>('tc/create', params);
+    }
+
+    findFaiIpRecords(params: IPFaiRecordRequestDTO) {
+        return this.doPut<IpFaiDetaillistResponseDTO>('ip/findFaiRecord', params);
+    }
+
+
+    getIPInspectListForPartNumber(partNumber: string) {
+        const params: InspectListRequestForPartNumberDTO = {
+            "partNumber": partNumber
+        };
+        return this.doPut<InspectListResponseDTO>('ip/getIPInspectListForPartNumber', params, true);
+    }
+
+    getNCListForPartNumber(partNumber: string, isShowLimitedRecord?: boolean, ncStatus?: string) {
+        const params: NonconformanceListRequestDTO = {
+            "partNum":            partNumber,
+            "businessUnit":       this.getUser().getUserData().businessUnit,
+            "masterBusinessUnit": this.getUser().getUserData().masterBusinessUnit,
+            "showLimitedRecord":  isShowLimitedRecord,
+            "ncStatus":           ncStatus
+        };
+        return this.doPut<NonconformanceListResponseDTO>('getNonconformanceList', params, true);
+    }
+
+    getWorkOrderSerialList(params: IPWorkOrderSerialListRequestDTO) {
+        return this.doPut<SerialMapDTO>('ip/woSerialList', params);
+    }
+
+    getNotCompleteSnOperations(params: WorkOrderSnOperationsListRequestDTO) {
+        return this.doPut<WorkOrderSnOperationsListResponseDTO>('sf/getNoncompleteSnOperations', params);
+    }
+
+    getSerialDispositionFail(params: SerialDispositionRequestDTO) {
+        return this.doPut<SerialListResponseDTO>('serial/dispositionFail', params);
+    }
+
+    getSavedCustomElementDataForIp(params: IpCustomDataGetRequestDTO) {
+        return this.doPut<IpCustomDataGetResponseDTO>('ip/dataCapture/getSavedData', params);
+    }
+
+    saveCustomElementDataForIp(params: IpCustomDataSaveRequestDTO) {
+        return this.doPut<CustomElementSaveResponseDTO>('ip/dataCapture/saveData', params);
+    }
+
+    getAutoFillingInspectionProcessCodes(params: AutoFillInspectionProcessCodeRequestDTO) {
+        return this.doPut<GetProcessCodesResponseDTO>('ip/getAutoFillingInspectionProcessCodes', params);
+    }
+
+    getItemMasterHoldList(params: ItemMasterHoldRequestDTO) {
+        return this.doPut<ItemMasterHoldListResponseDTO>('itemMaster/getItemMasterHoldList', params);
+    }
+
+    getIpInspectionDetails(qryParms: IPInspectDetailRequestDTO) {
+        return this.doPut<IPInspectionResponseDTO>('ip/inspectDetail', qryParms);
+    }
+
+    getIPInstructionsTextList(qryParms: IPInstructionsListRequestDTO) {
+        return this.doPut<IPInstructionsListResponseDTO>('IPInspection/instructionslist', qryParms);
+    }
+
+    appendToNonconformance(ncNumber: string, businessUnit: string, loginId: string, ipsn: number, defects: DefectDTO[],
+        traceableElements: TraceableElementDTO[], operationCode: string, stepOrder: number, stepOrderSub: number) {
+        const params: NonconformanceLinkedCreateRequestDTO = {
+            "ncnumber":          ncNumber,
+            "businessUnit":      businessUnit,
+            "loginId":           loginId,
+            "modLinkSn":         ipsn,
+            "defects":           defects,
+            "traceableElements": traceableElements,
+            "operationCode":     operationCode,
+            "stepOrder":         stepOrder,
+            "stepOrderSub":      stepOrderSub,
+            "isFromSFE":         true
+        };
+        return this.doPut<boolean>('appendToNonconformance', params, true);
+    }
+
+    reverseNonconformance(ncNumber: string, businessUnit: string, loginId: string) {
+        const params: NonconformanceGetRequestDTO = {
+            "ncnumber":     ncNumber,
+            "businessUnit": businessUnit,
+            "loginId":      loginId
+        };
+        return this.doPut<boolean>('reverseNonconformance', params, true);
+    }
+
+    getSnSetup() {
+        return this.doPut<snSetupResponseDTO>('sf/snSetup');
+    }
+
+    getIpInspectionDetailsMemo(qryParms: InspectionMemoRequestDTO) {
+        return this.doPut<MemoResponseDTO>('IPInspection/memotext', qryParms, true);
+    }
+
+    uploadIpCriteriaResults(params: QIFUploadDTO) {
+        return this.doPut<SaveInspectionRowRequestDTO>("ip/uploadIpCriteriaResults", params);
+    }
+
+    reverseInspectionRecord(params: IpReverseRequestDTO) {
+        return this.doPut<BaseDTO>("ip/reverseInspectionRecord", params);
+    }
+
+    updateIpKeyData(params: IpModifyKeyDataRequestDTO) {
+        return this.doPut<SuccessDTO>('ip/modifyKeyData', params);
+    }
+
+    createIpRecord(params: IPInspectionResponseDTO) {
+        return this.doPut<IPInspectionResponseDTO>('ip/create', params);
+    }
+
+    unlockIP(params: SaveInspectionRowRequestDTO, cleanup) {
+        if (cleanup) {
+            return this.doSyncPut<RecordLockingResponseDTO>('ip/unlockLogout', params);
+        } else {
+            return this.doPut<RecordLockingResponseDTO>('Inspection/Unlock', params);
+        }
+    }
+    getCharManagementActivePartNumRelList(params: CharManagementActivePartNumRelListRequestDTO) {
+        return this.doPut<CharManagementActivePartNumRelListResponseDTO>("getCharManagementActivePartNumRelList", params);
+    }
+
+    getCharManagementAllBubbles(params: CharManagementAllBubblesRequestDTO) {
+        return this.doPut<CharManagementBubblesDTO>("getCharManagementAllBubbles", params);
+    }
+
+    queryCharManagement(params: CharManagementQueryRequestDTO) {
+        return this.doPut<CharManagementQueryResponseDTO>("queryCharManagement", params);
+    }
+
+    getServerIpInfo(params : BaseRequestDTO = { "businessUnit": this.getUser().getUserData().businessUnit }) {
+        return this.doPut<ServerIpResponseDTO>("getServerIp", params);
+    }
+
+    getCharManagementPartNumbers(params : CharManagementDataRequestDTO) {
+        return this.doPut<CharManagementPartNumbersDTO>("getCharManagementPartNumbers", params);
+    }
+
+    getNextDateInRange(params: DateRequestDTO) {
+        return this.doPut<DateResponseDTO>('getNextDateInRange', params);
+    }
+
+    getFmeData(params: FailureModeEffectsRequestDTO) {
+        return this.doPut<FailureModeEffectsResponseDTO>('fme/getFmeData', params);
+    }
+
+    getFmeAuxiliaryData(params: BaseRequestDTO) {
+        return this.doPut<FmeAuxiliaryDataResponseDTO>('fme/getFmeAuxiliaryData', params);
+    }
+
+    getSavedCustomElementDataForFme(params: FmeCustomDataGetRequestDTO) {
+        return this.doPut<FmeCustomDataGetResponseDTO>('fme/dataCapture/getSavedData', params);
+    }
+
+    saveCustomElementDataForFme(params: FmeCustomDataSaveRequestDTO) {
+        return this.doPut<CustomElementSaveResponseDTO>('fme/dataCapture/saveData', params);
+    }
+
+    getFmeTypesToCreate(params: BaseRequestDTO) {
+        return this.doPut<FmeTypeResponseDTO>('fme/getFmeTypesToCreate', params);
+    }
+
+    processToNextFMEStatus(params: FmeProcessStatusRequestDTO) {
+        return this.doPut<FmeCreateOrUpdateResponseDTO>('fme/processToNextStatus', params);
+    }
+
+    getFmeTypeHist(params: FmeTypeRequestDTO) {
+        return this.doPut<FmeTypeHistResponseDTO>('fme/getFmeTypeHist', params);
+    }
+
+    saveOrUpdateFmeRecord(params: FmeCreateOrUpdateRequestDTO) {
+        return this.doPut<FmeCreateOrUpdateResponseDTO>('fme/createOrUpdate', params);
+    }
+
+    reverseFmeRecord(params: FmeReverseRequestDTO) {
+        return this.doPut<FmeCreateOrUpdateResponseDTO>('fme/reverseFmeRecord', params);
+    }
+
+    getFmeTypeToRptTypeRelList(params: BaseRequestDTO) {
+        return this.doPut<FmeTypeToRptTypeRelListResponseDTO>('fme/getFmeTypeToRptTypeRelList', params);
+    }
+
+    reassignFmeRecord(params: ReassignFmeRequestDTO) {
+        return this.doPut<FmeCreateOrUpdateResponseDTO>('fme/reassignFmeRecord', params);
+    }
+
+    deleteFme(params: FmeDeleteRequestDTO) {
+        return this.doPut<BaseDTO>('fme/delete', params);
+    }
+
+    queryRIList(params: QueryRequestDTO) {
+        return this.doPut<RIListResponseDTO>("ri/queryRIList", params);
+    }
+
+ //Business Unit 
     saveOrUpdateBusinessUnit(params: SaveOrUpdateBusinessUnitRequestDTO) {
         return this.doPut<SaveOrUpdateBusinessUnitRequestDTO>("saveOrUpdateBusinessUnit", params);
     }
@@ -8461,6 +9237,10 @@ getExportLicenseAuditTrailData(params: ExportLicenseGetRequestDTO) {
         return this.doPut<AgentServersResponseDTO>('interface/removeAgentServers', params);
     }
 
-  
+
+
+
+
+
 }
 

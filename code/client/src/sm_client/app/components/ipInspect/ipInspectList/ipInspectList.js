@@ -1,4 +1,4 @@
-// LINT_TAG 5898FC3AC15D3159C9F2E032EDB3457C9FC07F3960FE32799C1B330DC3164DF4
+// LINT_TAG 6451B87216CBEBF162EE1F70C0135C28F2FCE4E10C2254E5572E0376B28D1CEF
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -8,7 +8,7 @@ import * as Globalize from 'jquery/globalize';
 import * as dx from 'devextreme/dist/js/dx.all';
 import Grid from '../../grid/grid';
 import ipInspectListComponent from './ipInspectList.component';
-import ipInspectListService from './ipInspectList.svc';
+import ipInspectListService from './ipInspectList.service';
 import itemMasterControlForm from '../../common/itemMasterControlForm/itemMasterControlForm';
 import queryBuilder from "../../common/queryBuilder/queryBuilder";
 // import SFEQueryPopup from '../../../common/sfeQueryPopup/sfeQueryPopup';  , 'sfequerypopup'

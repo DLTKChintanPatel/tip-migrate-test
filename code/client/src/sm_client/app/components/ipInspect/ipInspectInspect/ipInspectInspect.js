@@ -1,4 +1,4 @@
-// LINT_TAG 774A67EBA7B02FF8B27D37B077443C30F51894EF1B1A3502AE77119F8C31157
+// LINT_TAG 492ECB08CA85A4E0CE560A4627EAC5E3938719F2EFAABF1294DBBC49D09270BC
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -8,7 +8,7 @@ import * as Globalize from 'jquery/globalize';
 import * as dx from 'devextreme/dist/js/dx.all';
 import Grid from '../../grid/grid';
 import ipInspectInspectComponent from './ipInspectInspect.component';
-import ipInspectInspectService from './ipInspectInspect.svc';
+import ipInspectInspectService from './ipInspectInspect.service';
 import CommonCriteriaFindForm from '../../common/commonCriteriaFindForm/commonCriteriaFindForm';
 import MemoTextFindForm from '../../common/memoTextFindForm/memoTextFindForm';
 import infoDrilldownForm from '../../common/infoDrilldownForm/infoDrilldownForm';

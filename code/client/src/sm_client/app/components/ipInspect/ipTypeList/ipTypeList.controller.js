@@ -1,9 +1,8 @@
-// LINT_TAG 1BEF52B77F601A7895C6A9B859DC1038ECFB51BF029C8E97AE003381A790D69C
+// LINT_TAG A43C4D7244A650BFF3F0653BB4E2C188518A74B2D5DB0C2FAAA9DAC1871AE758
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
 import GridController from '../../grid/grid.controller';
-import { gridGetSelectedRowKeys, getGridInstance } from '../../grid/grid.controller';
 
 class IpTypeListController extends IpInspectController {
     constructor ( ipTypeListService, dataService, $state, ipinspectdomain, $stateParams, $q, $scope ) {

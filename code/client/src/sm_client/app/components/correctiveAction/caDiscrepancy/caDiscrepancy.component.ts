@@ -37,6 +37,8 @@ import { DxHtmlEditorComponent } from "devextreme-angular";
 import { TipQaUiComponent } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.component";
 import { CaProcessRequestDTO } from "src/sm_client/app/common/dataservice/dto/caProcessRequestDTO.model";
 import {getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from "src/sm_client/app/utils/dxUtils/dxHtmlUtils";
+import { ReassigneeFindFormComponent } from "../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component";
+import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
 
 
 @Component({
@@ -89,6 +91,8 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 	continueWithoutSaving: boolean;
 	closureCommentsModel: string;
 	ca6mPopUpLoaded: boolean;
+	reassignFindForm = new LazyLoadedChildHelper<ReassigneeFindFormComponent>();
+
 
     @ViewChildren(TipQaUiComponent) elementComponentList!: QueryList<TipQaUiComponent>;
 	@ViewChild('forceLoginIdListGrid') forceLoginIdListGrid: GridComponent;
@@ -98,6 +102,9 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 	@ViewChild(DataSegmentFindFormComponent) set dataSegmentFindFormInit(element: DataSegmentFindFormComponent) {
 		this.dataSegmentFindForm.componentSetter(element)
 	}
+	@ViewChild(ReassigneeFindFormComponent) set reassignFindFormInit(element: ReassigneeFindFormComponent) {
+        this.reassignFindForm.componentSetter(element);
+    }
 	@ViewChild("standardTextAttachment") standardTextAttachment: TipAttachmentBarComponent;
     @ViewChild("standardTextComments") standardTextComments: DxHtmlEditorComponent;
 	@ViewChild("closureComments") closureComments: DxHtmlEditorComponent;
@@ -754,7 +761,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 				"attachmentSettings": this.eraAttachSettings,
 				"attachmentSaveEvent": this.saveEraAttachments.bind(this),
 				"ngChangeEvent": this.updateEraText.bind(this),
-				"zoomMemoEvent": this.openZoomMemoForm.bind(this),
+				"zoomMemoEvent": this.openZoomMemoFormCaDiscripancy.bind(this),
 				"disableResize": this.isFromCaUIConfig || this.isViewOnlyUIConfig(),
 				"isLockIconVisible": false,
 				"isRequiredIconVisible": false,
@@ -825,7 +832,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 				"attachmentSettings": this.containmentAttachSettings,
 				"attachmentSaveEvent": this.saveContainmentAttachments.bind(this),
 				"ngChangeEvent": this.updateContainmentText.bind(this),
-				"zoomMemoEvent": this.openZoomMemoForm.bind(this),
+				"zoomMemoEvent": this.openZoomMemoFormCaDiscripancy.bind(this),
 				"disableResize": this.isFromCaUIConfig || this.isViewOnlyUIConfig(),
 				"isLockIconVisible": false,
 				"isRequiredIconVisible": false,
@@ -917,7 +924,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 				"attachmentSettings": this.riskAssessmentAttachSettings,
 				"attachmentSaveEvent": this.saveRiskAssessmentAttachments.bind(this),
 				"ngChangeEvent": this.updateRiskAssessmentText.bind(this),
-				"zoomMemoEvent": this.openZoomMemoForm.bind(this),
+				"zoomMemoEvent": this.openZoomMemoFormCaDiscripancy.bind(this),
 				"disableResize": this.isFromCaUIConfig || this.isViewOnlyUIConfig(),
 				"isLockIconVisible": false,
 				"isRequiredIconVisible": false,
@@ -1891,14 +1898,6 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 		}
 		secondLetter = String.fromCharCode((currentNumber % 26) + 65);
 		return firstLetter + secondLetter;
-	}
-
-	getNumberFromLetter(letter: string): number {
-		if (letter.length > 1) {
-			return (letter.charCodeAt(0) - 64) * 26 + letter.charCodeAt(1) - 65;
-		} else {
-			return letter.charCodeAt(0) - 65;
-		}
 	}
 
 	allowPrevious() {

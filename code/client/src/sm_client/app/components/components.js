@@ -1,4 +1,4 @@
-// LINT_TAG E1DE8994BD6687E947BBB5F1D48B83E30D7E976031EF5A3FA231EC7981A681D7
+// LINT_TAG 8857DF90065C5596670DEF7F5ABBC2FD59E69230149C76A509725CE152496B6C
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
 
@@ -38,7 +38,6 @@ import './shopFloorExecution/shopFloorExecution';
 import './supplierManagement/supplierManagement';
 import './dashboard/dataManager/dataManager';
 import './dashboard/chartWizard/chartWizard';
-import './ipInspect/ipInspect';
 import './fai/fai';
 import './snTestInspectionTracebleConfigMaintenance/snTestInspTcMaintenance';
 import './documentViewer/documentViewer';
@@ -98,7 +97,7 @@ import './codeMaintenance/defaultCalibration/defaultCalibration';
 //import './codeMaintenance/gtAssetsCurrentlyInUse/gtAssetsCurrentlyInUse';
 //import './codeMaintenance/assetFamily/assetFamily';
 //import './codeMaintenance/sessionVariables/sessionVariables';
-import './codeMaintenance/gtType/gtType';
+// import './codeMaintenance/gtType/gtType';
 //import './codeMaintenance/assetStatus/assetStatus';
 //import './codeMaintenance/dmTypeEscalation/dmTypeEscalation';
 //import DataService from '../common/dataservice/dataService';
@@ -139,18 +138,16 @@ import temperatureControlledMaterial from './temperatureControlledMaterial/tempe
 // import amNotificationTemplate from './auditAdministration/amNotificationTemplate1/amNotificationTemplate';
 // import './codeMaintenance/gtAssetHistory/gtAssetHistory';
 // import './advProductQuality/advProductQuality';
-import './riskManagement/riskManagement';
 // import apqNotificationTemplate from './advProductQuality/apqAdministration/apqNotificationTemplate1/apqNotificationTemplate';
 // import apqType from './advProductQuality/apqAdministration/moduleSetup/apqType/apqType';
 //import aqpReports from './advProductQuality/apqReports/apqReports';
 import apqEscalation from './advProductQuality/apqAdministration/apqGeneral/apqEscalation/apqEscalation';
 // import ipSkipLot from './ipInspectAdministration/ipSkipLot/ipSkipLot';
 import './sfeDashboard/sfeDashboard';
-import './riskManagement/riskManagement';
 import rskType from './riskManagement/rskAdministration/rskModuleSetup/rskType/rskType';
 //import rskReports from './riskManagement/rskReports/rskReports';
-import failureModeEffects from './failureModeEffects/failureModeEffects';
-import fmeType from './failureModeEffects/fmeAdministration/moduleSetup/fmeType/fmeType';
+// import failureModeEffects from './failureModeEffects/failureModeEffects';
+// import fmeType from './failureModeEffects/fmeAdministration/moduleSetup/fmeType/fmeType';
 //import fmeReports from './failureModeEffects/fmeReports/fmeReports';
 import fmeEscalation from './failureModeEffects/fmeAdministration/fmeGeneral/fmeEscalation/fmeEscalation';
 // import detectionControl from './codeMaintenance/detectionControl/detectionControl';
@@ -164,7 +161,7 @@ import consumableTransaction from './gageAndTool/process/transactions/consumable
 //import reorderPoint from './codeMaintenance/reorderPoint/reorderPoint';
 
 // import './dataSegmentExport/dataSegmentExport';
-import './charManagement/charManagement';
+
 import dmViewer from './unAuthorized/dmViewer/dmViewer';
 import ipLotCertificationLetter from './ipInspect/ipReport/ipLotCertificationLetter/ipLotCertificationLetter';
 import stepOrderFindFormModule from './common/stepOrderFindForm/stepOrderFindForm';
@@ -198,7 +195,6 @@ export default angular.module('app.components', [
     'chartWizard',
     'app.shopfloorexecution',
     'app.sfedashboard',
-    'app.ipinspect',
     stepOrderFindFormModule.name, // added to ignore stepOrderFindFormModule not found in ipInspect
     'app.fai',
     serialAssign.name,
@@ -220,7 +216,6 @@ export default angular.module('app.components', [
     'angularjs-dropdown-multiselect',
     'app.accessControl',
     'app.receivinginspection',
-    'app.riskmanagement',
     // 'app.amaudittypetocommonrelation',
     'app.amcommoditytocommonrelation',
     //'app.assetstatus',
@@ -262,7 +257,7 @@ export default angular.module('app.components', [
     //'app.gtassetscurrentlyinuse',
     // 'app.gtassethistory',
     'app.defaultcalibration',
-    'app.gttype',
+    // 'app.gttype',
     // 'app.documentmanagement',
     'app.gtmaster',
     //'app.assetrepair',
@@ -316,14 +311,12 @@ export default angular.module('app.components', [
     //aqpReports.name,
     // apqEscalation.name,
     // ipSkipLot.name,
-    'app.riskmanagement',
     rskType.name,
     //rskReports.name,
     // ipSkipLot.name,
     // "app.datasegmentexport",
-    'app.charmanagement',
-    failureModeEffects.name,
-    fmeType.name,
+    // failureModeEffects.name,
+    // fmeType.name,
     //fmeReports.name,
     // fmeVoid.name,
     // fmeEscalation.name,
