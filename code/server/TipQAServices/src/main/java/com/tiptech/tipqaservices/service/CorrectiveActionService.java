@@ -3630,7 +3630,7 @@ public class CorrectiveActionService extends BaseDAO {
         List<String> businessUnitList = businessUnitService.getChildParentBusinessUnitList(caTaskPlanTemplateUpper.getBusinessUnit());
         caTypeDAO.deleteCaTypeRelations(businessUnitList, caTaskPlanTemplateUpper.getTemplateName(), "templateName", CaTypeTaskPlanTemplate.class);
         correctiveActionDAO.deleteCaTaskPlanUpperData(request.getCaTaskPlanTemplateUppPk());
-        correctiveActionDAO.deleteAllCaTaskUpperDataFromLower(request.getTemplateUlsn());
+        correctiveActionDAO.deleteAllCaTaskUpperDataFromLower(request.getTemplateUlsn(), caTaskPlanTemplateUpper.getBusinessUnit());
     }
 
     private void buildQuery(CaVoidDataRequestDTO req, BetterQueryOptionsDTO qOptions) {
