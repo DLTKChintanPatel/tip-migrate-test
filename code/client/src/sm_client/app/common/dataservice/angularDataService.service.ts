@@ -2174,6 +2174,17 @@ import { FmeTypeSaveOrUpdateResponseDTO } from './dto/fmeTypeSaveOrUpdateRespons
 import { FmeTypeSaveOrUpdateRequestDTO } from './dto/fmeTypeSaveOrUpdateRequestDTO.model';
 import { FmeTypeHistListResponseDTO } from './dto/fmeTypeHistListResponseDTO.model';
 import { FmeTypeDeleteRequestDTO } from './dto/fmeTypeDeleteRequestDTO.model';
+import { SiCreateBeginRequestDTO } from './dto/siCreateBeginRequestDTO.model';
+import { SiCreateBeginResponseDTO } from './dto/siCreateBeginResponseDTO.model';
+import { PurchasingDetailListRequestDTO } from './dto/purchasingDetailListRequestDTO.model';
+import { PurchasingDetailListResponseDTO } from './dto/purchasingDetailListResponseDTO.model';
+import { PurchasingDetailClauseListRequestDTO } from './dto/purchasingDetailClauseListRequestDTO.model';
+import { PurchasingDetailClauseListResponseDTO } from './dto/purchasingDetailClauseListResponseDTO.model';
+import { PurchasingDetailMassUpdateResponseDTO } from './dto/purchasingDetailMassUpdateResponseDTO.model';
+import { PurchasingDetailMassUpdateRequestDTO } from './dto/purchasingDetailMassUpdateRequestDTO.model';
+import { GRouteCodeResponseDTO } from './dto/gRouteCodeResponseDTO.model';
+import { MenuItemAccessMapRequestDTO } from './dto/menuItemAccessMapRequestDTO.model';
+import { MenuItemAccessMapResponseDTO } from './dto/menuItemAccessMapResponseDTO.model'
 import { PartGroupUpdateRequestDTO } from './dto/partGroupUpdateRequestDTO.model';
 import { PartGroupUpdateResponseDTO } from './dto/partGroupUpdateResponseDTO.model';
 import { PurchasingDetailClauseListRequestDTO } from './dto/purchasingDetailClauseListRequestDTO.model';
@@ -6741,6 +6752,7 @@ export class AngularDataService {
     deletePartGroupToCommonCriteria(params : PartGroupToCommonCriteriaRequestDTO) {
         return this.doPut<BaseDTO>('deletePartGroupToCommonCriteria', params);
     }
+    
     getSiPwAdmin(params: pwAdminRequestDTO) {
         return this.doPut<SiPwAdminResponseDTO>('si/pwAdmin', params);
     }
@@ -9419,6 +9431,37 @@ export class AngularDataService {
 
     queryRIList(params: QueryRequestDTO) {
         return this.doPut<RIListResponseDTO>("ri/queryRIList", params);
+    }
+
+    getSIConfig(params: SiCreateBeginRequestDTO) {
+        return this.doPut<SiCreateBeginResponseDTO>('Si/createBegin', params);
+    }
+
+    getPurchasingDetailList(params: PurchasingDetailListRequestDTO) {
+        const userData = this.getUser().getUserData();
+        let internalUser = (userData.restrictSupplier == null ? true : false);
+        params.internalUser = internalUser;
+        return this.doPut<PurchasingDetailListResponseDTO[]>('SupplierManagement/getPurchasingDetailList', params);
+    }
+
+    getPurchasingDetailClauseList(params: PurchasingDetailClauseListRequestDTO) {
+        return this.doPut<PurchasingDetailClauseListResponseDTO[]>('SupplierManagement/getPurchasingDetailClauseCodeList', params);
+    }
+
+    getPurchasingDetail(params: PurchasingDetailRequestDTO) {
+        return this.doPut<PurchasingDetailResponseDTO>('SupplierManagement/getPurchasingDetail', params);
+    }
+
+    processMassUpdate(params: PurchasingDetailMassUpdateRequestDTO) {
+        return this.doPut<PurchasingDetailMassUpdateResponseDTO>('SupplierManagement/purchasingDetailMassUpdate', params);
+    }
+
+    getRouteCodeList(params: BaseRequestDTO) {
+        return this.doPut<GRouteCodeResponseDTO[]>('SupplierManagement/getRouteCodeList', params);
+    }
+
+    getMenuItemAccessMap(params: MenuItemAccessMapRequestDTO) {
+        return this.doPut<MenuItemAccessMapResponseDTO>('getMenuItemAccessMap', params);
     } 
 
     saveUpdatePartGroup(params: PartGroupUpdateRequestDTO) {
