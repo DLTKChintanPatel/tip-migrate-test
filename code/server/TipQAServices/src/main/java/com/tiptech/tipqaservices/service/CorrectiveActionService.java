@@ -3630,7 +3630,7 @@ public class CorrectiveActionService extends BaseDAO {
         List<String> businessUnitList = businessUnitService.getChildParentBusinessUnitList(caTaskPlanTemplateUpper.getBusinessUnit());
         caTypeDAO.deleteCaTypeRelations(businessUnitList, caTaskPlanTemplateUpper.getTemplateName(), "templateName", CaTypeTaskPlanTemplate.class);
         correctiveActionDAO.deleteCaTaskPlanUpperData(request.getCaTaskPlanTemplateUppPk());
-        correctiveActionDAO.deleteAllCaTaskUpperDataFromLower(request.getTemplateUlsn());
+        correctiveActionDAO.deleteAllCaTaskUpperDataFromLower(request.getTemplateUlsn(), caTaskPlanTemplateUpper.getBusinessUnit());
     }
 
     private void buildQuery(CaVoidDataRequestDTO req, BetterQueryOptionsDTO qOptions) {
@@ -3967,7 +3967,8 @@ public class CorrectiveActionService extends BaseDAO {
     
     public CaLinkedDocumentListResponseDTO getCaLinkedDocumentList(CaLinkedDocumentListRequestDTO request) {
         CaLinkedDocumentListResponseDTO response = new CaLinkedDocumentListResponseDTO();
-        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        List<String> businessUnitList = new ArrayList<>();
+        businessUnitList.add(request.getBusinessUnit());
         List<CaLinkedDocuments> linkedDocumentList = correctiveActionDAO.getCaLinkedDocumentList(request.getCasn(), request.getModLinkFrom(), request.getModLinkSn(), businessUnitList);
         response.setLinkedDocumentList(linkedDocumentList);
         return response;

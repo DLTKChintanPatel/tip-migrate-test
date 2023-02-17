@@ -1,4 +1,4 @@
-// LINT_TAG 687750CB45FDF61958DB3CF0A61765FC80E608667B720D05EE617F2B1641B2D7
+// LINT_TAG 4A8BD2D822A24D372D987C107855EE10D58A343C0A317ED7708552C50BED2EC5
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -923,7 +923,7 @@ public class DMDocumentController {
     }
     @RequestMapping(value = "dm/ApprovalsList", method = RequestMethod.PUT)
     public @ResponseBody
-    BaseDTO getDmApprovalsList(@RequestBody DmApprovalsListRequestDTO req) throws Throwable {
+    DmApprovalsListResponseDTO getDmApprovalsList(@RequestBody DmApprovalsListRequestDTO req) throws Throwable {
         DmApprovalsListResponseDTO response = null;
         try {
             if (req != null && req.validate()) {

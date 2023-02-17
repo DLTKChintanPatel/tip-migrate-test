@@ -2748,7 +2748,7 @@ public class InterfaceToTipQaDataService {
                         String[] defaultProperties = {"traceByHeatCode", "traceByTraceCode", "autoGenSerialNumber"
                                 , "itemCfeGfe", "proprietary", "traceByUid", "traceByWorkOrder", "configurationRequired",
                                 "timeControlledItem", "softwareRequired", "hazmatControlled",
-                                "itemType", "softwareType", "setLineReplaceableUnit", "mslLevel", "cotsItem",
+                               "softwareType", "setLineReplaceableUnit", "mslLevel", "cotsItem",
                                 "externallyManaged"};
 
                         propertiesToSkip = defaultProperties;
@@ -2762,6 +2762,12 @@ public class InterfaceToTipQaDataService {
                     applyOverwriteSettings(logId, agentInfo, stgItemMasterToBeUsedForCopy, itemMaster, newRecord, new HashMap<>(),
                             propertiesToSkip);
 
+                    String itemType = itemMaster.getItemType();
+                    if ( itemType == null ||
+                            (!("E".equals(itemType) || "M".equals(itemType) || "P".equals(itemType) || "R".equals(itemType)))) {
+                        itemType = "E";
+                        itemMaster.setItemType("E");
+                    }
                     itemMaster.setWhoModified(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
                     itemMaster.setDateModified(dateUtils.getCurrentUTCDate());
                     itemMaster.setDesignAuthority("F");
@@ -3300,7 +3306,7 @@ public class InterfaceToTipQaDataService {
     }
 
     private void populateGWorkOrderOperationStepsDefaultValues(
-            GWorkOrderOperationSteps gWoOpSteps) throws SQLException {
+        GWorkOrderOperationSteps gWoOpSteps) throws SQLException {
         gWoOpSteps.setStepSn(0L);
         gWoOpSteps.setGroupId(0L);
         gWoOpSteps.setOperationStatus("");

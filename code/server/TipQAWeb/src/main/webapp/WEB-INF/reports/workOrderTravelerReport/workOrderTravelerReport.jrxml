@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Created with Jaspersoft Studio version 6.19.1.final using JasperReports Library version 6.19.1-867c00bf88cd4d784d404379d6c05e1b419e8a4c  -->
+<!-- Created with Jaspersoft Studio version 6.12.2.final using JasperReports Library version 6.12.2-75c5e90a222ab406e416cbf590a5397028a52de3  -->
 <jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="ncDailyActivityLog" pageWidth="792" pageHeight="595" orientation="Landscape" whenNoDataType="AllSectionsNoDetail" columnWidth="752" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="3a2d19d1-8c22-4eb3-a2d0-8ddff71bdb55">
 	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
 	<property name="ireport.zoom" value="1.4641000000000006"/>
@@ -48,8 +48,43 @@
 	<field name="shopDataBatchList" class="java.util.ArrayList"/>
 	<field name="operationNotesList" class="java.util.ArrayList"/>
 	<field name="sfeClockData" class="java.util.ArrayList"/>
-	<group name="Group1" isStartNewPage="true">
+	<group name="Group1" isReprintHeaderOnEachPage="true">
 		<groupExpression><![CDATA[$F{stepOrder}*17+$F{stepOrderSub}*13+$F{operationCode}]]></groupExpression>
+		<groupHeader>
+			<band height="19">
+				<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				<textField isBlankWhenNull="true">
+					<reportElement x="3" y="0" width="95" height="19" uuid="595c1c72-06af-404e-8ea6-c60f3b3bf6d6"/>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font size="11" isBold="false"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$F{stepOrder} + " . " + $F{stepOrderSub}]]></textFieldExpression>
+				</textField>
+				<textField isBlankWhenNull="true">
+					<reportElement x="577" y="0" width="99" height="19" uuid="e64d0397-46eb-4f26-9734-4824cf721dc8">
+						<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					</reportElement>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font size="10" isBold="false"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$F{operationStatus}]]></textFieldExpression>
+				</textField>
+				<textField isBlankWhenNull="true">
+					<reportElement x="98" y="0" width="278" height="19" uuid="8690b3fd-325a-4637-b97c-a8d7bc080aa5"/>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font size="10" isBold="false"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$F{stepOrderDesc}]]></textFieldExpression>
+				</textField>
+				<textField isBlankWhenNull="true">
+					<reportElement x="378" y="0" width="199" height="19" uuid="f31e98d9-ac8a-414f-95e5-1ae536d67a9a"/>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font size="10" isBold="false"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$F{operationCode}+ " - " + $F{operationDesc}]]></textFieldExpression>
+				</textField>
+			</band>
+		</groupHeader>
 	</group>
 	<title>
 		<band height="211" splitType="Stretch">
@@ -335,7 +370,7 @@
 		</band>
 	</title>
 	<columnHeader>
-		<band height="43" splitType="Stretch">
+		<band height="24" splitType="Stretch">
 			<textField>
 				<reportElement style="BoldFont" positionType="Float" x="0" y="2" width="100" height="15" uuid="a9d44b3d-07fd-4794-a590-7b2c718661e1">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
@@ -387,36 +422,6 @@
 					<font size="11" isBold="true"/>
 				</textElement>
 				<textFieldExpression><![CDATA["Signoff"]]></textFieldExpression>
-			</textField>
-			<textField isBlankWhenNull="true">
-				<reportElement x="380" y="21" width="199" height="19" uuid="cf999519-9899-4ba6-a4bc-257cf9a6ef97"/>
-				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font size="10" isBold="false"/>
-				</textElement>
-				<textFieldExpression><![CDATA[$F{operationCode}+ " - " + $F{operationDesc}]]></textFieldExpression>
-			</textField>
-			<textField isBlankWhenNull="true">
-				<reportElement x="100" y="21" width="278" height="19" uuid="9c274fb1-d942-4dbb-a0b3-bb7cd6b86934"/>
-				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font size="10" isBold="false"/>
-				</textElement>
-				<textFieldExpression><![CDATA[$F{stepOrderDesc}]]></textFieldExpression>
-			</textField>
-			<textField isBlankWhenNull="true">
-				<reportElement x="579" y="21" width="99" height="19" uuid="70bb4d32-e42d-4660-b61f-7f30a3927036">
-					<property name="com.jaspersoft.studio.unit.width" value="px"/>
-				</reportElement>
-				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font size="10" isBold="false"/>
-				</textElement>
-				<textFieldExpression><![CDATA[$F{operationStatus}]]></textFieldExpression>
-			</textField>
-			<textField isBlankWhenNull="true">
-				<reportElement x="5" y="21" width="95" height="19" uuid="e89cbc59-7fba-4e9b-beb2-8e5653d56a74"/>
-				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font size="11" isBold="false"/>
-				</textElement>
-				<textFieldExpression><![CDATA[$F{stepOrder} + " . " + $F{stepOrderSub}]]></textFieldExpression>
 			</textField>
 		</band>
 	</columnHeader>
@@ -474,7 +479,7 @@
 	<pageFooter>
 		<band height="58">
 			<textField>
-				<reportElement x="641" y="33" width="57" height="17" uuid="2f366461-4ef3-470c-a0c7-681585624ed3">
+				<reportElement x="641" y="31" width="57" height="17" uuid="2f366461-4ef3-470c-a0c7-681585624ed3">
 					<property name="com.jaspersoft.studio.unit.y" value="px"/>
 				</reportElement>
 				<textElement textAlignment="Right">

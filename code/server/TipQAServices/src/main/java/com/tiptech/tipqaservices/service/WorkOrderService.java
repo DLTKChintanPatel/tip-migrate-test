@@ -1714,7 +1714,6 @@ public class WorkOrderService {
                 }
                 MemoRequestDTO memoReq = new MemoRequestDTO();
                 memoReq.setModuleType("SN");
-                memoReq.setBusinessUnit(req.getBusinessUnit());
                 memoReq.setrStatus("A");
                 SnSpecInstructionsDTO iDto = new SnSpecInstructionsDTO();
 
@@ -1725,7 +1724,7 @@ public class WorkOrderService {
                     }
                     if(instruction.getSpecInstMtsn() != null) {
                         memoReq.setMtsn(instruction.getSpecInstMtsn());
-                        MemoResponseDTO memo = memoService.getMemoText(memoReq, req.getBusinessUnit());
+                        MemoResponseDTO memo = memoService.getMemoText(memoReq, instruction.getBusinessUnit());
                         List<MemoTextForReportDTO> memoTextForReportDTOList = utilService.getMemoTextForReportDTO(memo.getMemoHtml());
                         CustomElementGetRequestDTO customElementGetRequest = new CustomElementGetRequestDTO(instruction.getSnSpecInstructionsPk(),
                                 instruction.getSpecInstRev(), instruction.getBusinessUnit(), "SNS", "specificInstructions");
