@@ -338,6 +338,7 @@ class OutByEmployeeController extends CheckOutTransactionController {
     prepParamsForReportCvs (rows) {
         return {
             "toolNum": rows[0].toolNum,
+            "labelType": "v7",
             "cvsList": rows.map( entry => {
                 return {
                     "toolNum":      entry.toolNum,

@@ -9,7 +9,7 @@ import * as Globalize from 'jquery/globalize';
 import * as dx from 'devextreme/dist/js/dx.all';
 import Grid from '../../grid/grid';
 import ipInspectCreateUiComponent from './ipInspectCreateUi.component';
-import ipInspectCreateUiService from './ipInspectCreateUi.svc';
+import ipInspectCreateUiService from './ipInspectCreateUi.service';
 import TipqaUi from '../../common/tipqaui/tipqaUi';
 import TipAdminUIDrawer from '../../common/adminUiDrawer/adminUiDrawer';
 

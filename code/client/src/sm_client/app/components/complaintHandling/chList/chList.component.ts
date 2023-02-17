@@ -42,7 +42,7 @@ export class ChListComponent extends ComplaintHandlingCommonController implement
     internalUserOrAdmin: boolean;
     selectedCheckedStatus: string;
     repaintGrid: boolean;
-    clickTimer: number;
+    clickTimer: any;
     lastRowCLickedId: number;
     chPwAdmin: ChPwadmin;
     pivotGridConfig: TipPivotGridConfig = {};

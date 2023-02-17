@@ -54,7 +54,7 @@ export class NcListComponent extends NonconformanceCommonController implements O
     @ViewChild(TipPivotGridComponent) pivotGridComponent: TipPivotGridComponent;
     ncPwAdmin: NcPwadmin;
     selectedCheckedStatus: string = null;
-    clickTimer: number = null;
+    clickTimer: any = null;
     lastRowCLickedId: number = null;
     loadPivotGrid: boolean;
     pivotGridContainer: string;

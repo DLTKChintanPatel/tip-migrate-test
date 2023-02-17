@@ -1,13 +1,29 @@
 import {NgModule} from "@angular/core";
 import {CommonModule} from "@angular/common";
 import {RskReportsModule} from "./rskReports/rskReports.module";
+import { TipInfoDrilldownModule } from "../common/tipInfoDrilldown/tipInfoDrilldown.module";
+import { DataSegmentFindFormModule } from "../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.module";
+import { TipDownloadFileModule } from "../tipBasicComponents/tip-download-file/tip-download-file.module";
+import { riskManagementState } from "./riskManagement.state";
+import { UIRouterModule } from "@uirouter/angular";
+import { RiskManagementComponent } from "./riskManagement.component";
+import { GridModule } from "../tipBasicComponents/grid/grid.module";
 
 @NgModule({
     imports: [
         CommonModule,
         RskReportsModule,
+        GridModule,
+        TipInfoDrilldownModule,
+        TipDownloadFileModule,
+        DataSegmentFindFormModule,
+        UIRouterModule.forChild({
+            states: [
+              riskManagementState
+            ]
+          }),
     ],
-    declarations: [],
+    declarations: [RiskManagementComponent],
 })
 
 export class RiskManagementModule {};

@@ -77,7 +77,8 @@
     <dxo-scrolling *ngIf="gridConfig.scrolling" [mode]="gridConfig.scrolling.mode"
         [showScrollbar]="gridConfig.scrolling.showScrollbar" [useNative]="gridConfig.scrolling.useNative"
         [scrollByContent]="gridConfig.scrolling.scrollByContent" [scrollByThumb]="gridConfig.scrolling.scrollByThumb"
-        [columnRenderingMode]="gridConfig.scrolling.columnRenderingMode">
+        [columnRenderingMode]="gridConfig.scrolling.columnRenderingMode" [rowRenderingMode]="gridConfig.scrolling.rowRenderingMode"
+        [preloadEnabled]="gridConfig.scrolling.preloadEnabled" [renderAsync]="gridConfig.scrolling.renderAsync">
     </dxo-scrolling>
     <dxo-state-storing *ngIf="gridConfig.stateStoring" [enabled]="gridConfig.stateStoring.enabled"
         [savingTimeout]="gridConfig.stateStoring.savingTimeout" [type]="gridConfig.stateStoring.type"
