@@ -237,6 +237,7 @@ import { AuditProcessModule } from "./auditProcess/auditProcess.module";
     RiSpecificCriteriaModule,
     DmProcessModule,
     AuditProcessModule,
+    FailureModeEffectsModule,
   ],
   entryComponents: []
 })

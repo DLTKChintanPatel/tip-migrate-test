@@ -1154,6 +1154,10 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
    MD_SUMMARY_CHANGE_GRID_CONTAINER = "mdSummaryChangeGridContainer",
    MD_SUMMARY_CHANGE_GRID_GENERIC_NAME = "mdSummaryChangeGridGenericName",
 
+  // FME Grid List
+  FME_TYPE_LIST_GRID_CONTAINER = "fmeTypeListGridContainer",
+  FME_TYPE_LIST_GRID_GENERIC_NAME = "fmeTypeListGridGenericName",
+
 }
 
 export enum FIND_FORM_USE_CASES {

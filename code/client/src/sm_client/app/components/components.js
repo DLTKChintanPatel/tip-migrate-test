@@ -151,7 +151,7 @@ import './sfeDashboard/sfeDashboard';
 import './riskManagement/riskManagement';
 import rskType from './riskManagement/rskAdministration/rskModuleSetup/rskType/rskType';
 //import rskReports from './riskManagement/rskReports/rskReports';
-import failureModeEffects from './failureModeEffects/failureModeEffects';
+// import failureModeEffects from './failureModeEffects/failureModeEffects';
 import fmeType from './failureModeEffects/fmeAdministration/moduleSetup/fmeType/fmeType';
 //import fmeReports from './failureModeEffects/fmeReports/fmeReports';
 import fmeEscalation from './failureModeEffects/fmeAdministration/fmeGeneral/fmeEscalation/fmeEscalation';
@@ -325,7 +325,7 @@ export default angular.module('app.components', [
     // ipSkipLot.name,
     // "app.datasegmentexport",
     'app.charmanagement',
-    failureModeEffects.name,
+    // failureModeEffects.name,
     fmeType.name,
     //fmeReports.name,
     // fmeVoid.name,

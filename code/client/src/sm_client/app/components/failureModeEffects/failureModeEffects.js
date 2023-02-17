@@ -9,7 +9,7 @@ import messageDialogBox from '../messageDialogBox/messageDialogBox';
 import tipAdminUIDrawer from '../common/adminUiDrawer/adminUiDrawer';
 import tipqaUi from '../common/tipqaui/tipqaUi';
 import failureModeEffectsComponent from './failureModeEffects.component';
-import failureModeEffectsDomain from './failureModeEffects.domain';
+import failureModeEffectsDomain from './failureModeEffects.domainJS';
 import failureModeEffectsService from './failureModeEffects.svc';
 import fmeList from './fmeList/fmeList';
 import fmeIdentification from './fmeIdentification/fmeIdentification';
