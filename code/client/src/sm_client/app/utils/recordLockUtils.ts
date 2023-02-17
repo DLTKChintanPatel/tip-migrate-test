@@ -12,3 +12,7 @@ export function generateRecordLockInfoMessage<T extends RecordLockInfo>(vari: an
 
     return message;
 }
+
+export function createRecordLockSubscriptionTopic(moduleName: string, uniqueIdentifier: number, busienssUnit: string): string {
+    return moduleName + uniqueIdentifier + busienssUnit;
+}

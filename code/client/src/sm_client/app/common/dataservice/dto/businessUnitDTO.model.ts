@@ -1,6 +1,7 @@
 import { GBusinessUnitExt } from "../domain/gBusinessUnitExt.model";
+import {BaseDTO} from "./baseDTO.model";
 
-export interface BusinessUnitDTO {
+export interface BusinessUnitDTO extends BaseDTO{
     gbusinessUnitPk?: number;
     businessUnit?: string;
     businessUnitRev?: number;

@@ -48,6 +48,7 @@ import { IpFaiModule } from "./ipInspect/ipReport/ipFai/ipFai.module";
 import { AmSpecificCriteriaModule } from "./auditAdministration/amSpecificCriteria/amSpecificCriteria.module";
 import { AmCommonCriteriaModule } from "./codeMaintenance/amCommonCriteria/amCommonCriteria.module";
 import { FmeProcessReportTypeModule } from "./failureModeEffects/fmeAdministration/moduleSetup/fmeProcessReportType/fmeProcessReportType.module";
+import { FmeTypeModule } from "./failureModeEffects/fmeAdministration/moduleSetup/fmeType/fmeType.module";
 import { RskProcessReportTypeModule } from "./riskManagement/rskAdministration/rskModuleSetup/rskProcessReportType/rskProcessReportType.module";
 import { SnProcessReportTypeModule } from "./serializedTestInspection/snModuleSetup/snProcessReportType/snProcessReportType.module";
 import { ChProcessReportTypeModule } from "./complaintHandling/chAdministration/chModuleSetup/chProcessReportType/chProcessReportType.module";
@@ -118,6 +119,7 @@ import { AuditProcessModule } from "./auditProcess/auditProcess.module";
 import { CommonCalibrationModule } from "./codeMaintenance/commonCalibrationAngular/commonCalibration.module";
 import { IpInspectModule } from "./ipInspect/ipInspect.module";
 import { CharManagementModule } from "./charManagement/charManagement.module";
+import {ItemMasterModule} from "./codeMaintenance/itemMaster/itemMaster.module";
 
 @NgModule({
   imports: [
@@ -171,6 +173,7 @@ import { CharManagementModule } from "./charManagement/charManagement.module";
     AmSpecificCriteriaModule,
     AmCommonCriteriaModule,
     FmeProcessReportTypeModule,
+    FmeTypeModule,
     RskProcessReportTypeModule,
     SnProcessReportTypeModule,
     ChProcessReportTypeModule,
@@ -240,7 +243,9 @@ import { CharManagementModule } from "./charManagement/charManagement.module";
     AuditProcessModule,
     CommonCalibrationModule,
     IpInspectModule,
-CharManagementModule,
+    CharManagementModule,
+    FailureModeEffectsModule,
+    ItemMasterModule,
   ],
   entryComponents: []
 })

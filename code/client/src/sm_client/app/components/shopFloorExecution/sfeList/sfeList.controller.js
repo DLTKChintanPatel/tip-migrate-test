@@ -105,15 +105,15 @@ class SfeListController extends ShopFloorExecutionController {
             let runDefault = 'F';
             //TODO
             if (self.domain.current.gridData.length > 0) {
-                self.parentScope.sfSessionVarsPromise.then(function () {
-                    self.clockStatePromise.then(function () {
+                self.domain.sfSessionVarsPromise.then(function () {
+                    self.domain.clockStatePromise.then(function () {
                         self.domain.setQueryType("SFE_WO");
                         defaultSFEQueryPopup(self, runDefault);
                     });
                 });
             } else {
-                self.parentScope.sfSessionVarsPromise.then(function () {
-                    self.clockStatePromise.then(function () {
+                self.domain.sfSessionVarsPromise.then(function () {
+                    self.domain.clockStatePromise.then(function () {
                         $log.info("QUERYPOP_READY: inside thens");
                         let clock = self.domain.sfeClockState;
                         if (clock && clock.transactType === "O") {
