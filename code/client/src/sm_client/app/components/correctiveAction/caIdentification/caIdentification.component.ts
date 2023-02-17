@@ -741,6 +741,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 
 	enableDisableFields() {
 		if (this.caType) {
+			let lotQtyReadonly = ((this.caType.lockCaLotQty == 'T') ? 'T' : 'F');
 			let caRevsStat = this.caRecord && this.caRecord.caStatus ? this.caRecord.caStatus.match(/^(WA|WCL|CLS)$/) : false;
 			this.setElementState("caBuyer", this.caType.lockBuyerFld, this.caType.buyerValidate, "F");
 			this.setElementState("caContract", this.caType.lockContractFld, this.caType.contractValidate, "F", this.caType.editProjContWoReverse);
@@ -762,7 +763,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 			this.setElementState("customerDueDate", "F", this.caType.custDueDateValidate == "P" ? "V" : this.caType.custDueDateValidate, "F", this.caType.editCustDueDateWoReverse);
 			this.setElementState("customerNumber", !this.userData.restrictCustomer ? this.caType.lockCustomerNumber : "T", this.caType.customerNumberValidate, "F");
 			this.setElementState("dateSubmitToCust", "F", this.caType.dateSubmitToCustValidate == "P" ? "V" : this.caType.dateSubmitToCustValidate, 'F', this.caType.editDateSubCustWoReverse);
-			this.setElementState("fracasIdentifier", "F'", this.caPwadmin.allowFracasReporting == 'T' ? this.caType.validateFracasIdentifier : "D", "F", this.caType.editFracasWoReverse);
+			this.setElementState("fracasIdentifier", "F'", this.domain.getCaPwadmin().allowFracasReporting == 'T' ? this.caType.validateFracasIdentifier : "D", "F", this.caType.editFracasWoReverse);
 			this.setElementState("lotNumber", "F", this.caType.lotNumValidate, "F");
 			this.setElementState("mfgPartNumber", "F", this.caType.manPartNumValidate, "F");
 			this.setElementState("mslLevel", "T", this.caType.mslLevelIdentifier, "F");
@@ -785,7 +786,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 			this.setElementState("workOrderCost", "F", canViewCost, "F");
 
 			// Quantity related fields use the same Validate rule
-			this.setElementState("caLotQty", this.caType.lockCaLotQty, this.caType.quantityValidate, this.caType.forceLotQty);
+			this.setElementState("caLotQty", lotQtyReadonly, this.caType.quantityValidate, this.caType.forceLotQty);
 			this.setElementState("caQtyInsp", this.caType.lockCaQtyInsp, this.caType.quantityValidate, this.caType.forceInspectQty);
 			this.setElementState("caQtyNc", this.caType.lockCaQtyNc, this.caType.quantityValidate, this.caType.forceNcQty);
 
@@ -969,23 +970,23 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 				let elmentToMove = lodash.cloneDeep(this.lookUpUIElementById.get(element));
 				this.lookUpUIElementById.delete(element)
 				elmentToMove.isVisible = true;
-				this.criticalView = this.criticalView.filter(function (el) {
+				this.criticalView = this.criticalView.filter((el) => {
 					return el.id != element;
 				});
-				this.quantityView = this.quantityView.filter(function (el) {
+				this.quantityView = this.quantityView.filter((el) => {
 					return el.id != element;
 				});
-				this.standardView = this.standardView.filter(function (el) {
+				this.standardView = this.standardView.filter((el) => {
 					return el.id != element;
 				});
-				this.partView = this.partView.filter(function (el) {
+				this.partView = this.partView.filter((el) => {
 					return el.id != element;
 				});
-				this.popupView = this.popupView.filter(function (el) {
+				this.popupView = this.popupView.filter((el) => {
 					return el.id != element;
 				});
 				this.adminDrawerView.push(elmentToMove);
-				this.lookUpUIElementById[elmentToMove.id] = elmentToMove;
+				this.lookUpUIElementById.set(elmentToMove.id, elmentToMove);
 			}
 		}
 	}
