@@ -1,3 +1,4 @@
+// LINT_TAG E12554CCF429DFB750EE65309F1DC95E1105C49753018807BA610D5B6BE7DEEF
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -18,19 +19,19 @@ import messageDialogBox from '../../../messageDialogBox/messageDialogBox';
 import controller from '../../../ipInspect/ipInspectInspect/ipInspectInspect.controller';
 import template from '../../../ipInspect/ipInspectInspect/ipInspectInspect.html-modified.js';
 
-let ipInspectInspectComponent = function(){
-	return {
-		template,
-		controller,
-		restrict: 'E',
-		controllerAs: 'vm',
-		scope: {},
-		bindToController: true
-	};
+let ipInspectInspectComponent = function() {
+    return {
+        template,
+        controller,
+        "restrict":         'E',
+        "controllerAs":     'vm',
+        "scope":            {},
+        "bindToController": true
+    };
 };
 
 let ipInspectInspect = angular.module('sfeipinspectinspect', [
-	'ui.router','dx','ngSanitize','app.common', 'grid', 'commoncriteriafindform', 'memotextfindform', 'infodrilldownform', skillValidation.name, assetNumberFindForm.name,
+    'ui.router', 'dx', 'ngSanitize', 'app.common', 'grid', 'commoncriteriafindform', 'memotextfindform', 'infodrilldownform', skillValidation.name, assetNumberFindForm.name,
     messageDialogBox.name, skillLevelOverride.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
@@ -38,14 +39,14 @@ let ipInspectInspect = angular.module('sfeipinspectinspect', [
 
         $stateProvider
             .state('app.shopfloorexecution.sfeipinspect.sfeipinspectinspect', {
-                url: '/sfeipinspectinspect',
-                template: '<sfeipinspectinspect></sfeipinspectinspect>',
-				params: {
-                    ipSelectRow: null
+                "url":      '/sfeipinspectinspect',
+                "template": '<sfeipinspectinspect></sfeipinspectinspect>',
+                "params":   {
+                    "ipSelectRow": null
                 }
             });
     })
-.directive('sfeipinspectinspect', ipInspectInspectComponent)
-.factory('ipInspectInspectService', ipInspectInspectService.factory);
+    .directive('sfeipinspectinspect', ipInspectInspectComponent)
+    .factory('ipInspectInspectService', ipInspectInspectService.factory);
 
 export default ipInspectInspect;

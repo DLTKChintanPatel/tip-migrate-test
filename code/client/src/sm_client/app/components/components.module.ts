@@ -122,6 +122,7 @@ import { CharManagementModule } from "./charManagement/charManagement.module";
 import {ItemMasterModule} from "./codeMaintenance/itemMaster/itemMaster.module";
 import { RiCommonCriteriaModule } from "./riAdministration/riCommonCriteria/riCommonCriteria.module";
 
+import { CheckInTransactionModule } from "./gageAndTool/process/transactions/checkInTransaction/checkInTransaction.module";
 
 @NgModule({
   imports: [
@@ -245,10 +246,11 @@ import { RiCommonCriteriaModule } from "./riAdministration/riCommonCriteria/riCo
     AuditProcessModule,
     CommonCalibrationModule,
     IpInspectModule,
-    CharManagementModule,
+CharManagementModule,
     FailureModeEffectsModule,
     ItemMasterModule,
     RiCommonCriteriaModule,
+    CheckInTransactionModule,
   ],
   entryComponents: []
 })

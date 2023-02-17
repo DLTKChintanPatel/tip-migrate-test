@@ -1,4 +1,4 @@
-// LINT_TAG 8DD76D5E548955976BA1E01AABFC859275AB8895F5EE815B3B7DC0BDDB61CF29
+// LINT_TAG DD5578EED6DF75723B06EC1179A6D0B25D7EFB88A998CDFBA248223646D799CE
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -10,7 +10,7 @@ import tipqauicomponent from '../../common/tipqaui/tipqaUi';
 import riMaintenanceSerialNumber from '../riMaintenanceSerialNumber/riMaintenanceSerialNumber';
 
 let riMaintenanceTraceableCodes = angular.module('riMaintenanceTraceableCodes', [
-    'ui.router','dx','ngSanitize','app.common', 'grid',
+    'ui.router', 'dx', 'ngSanitize', 'app.common', 'grid',
     tipqauicomponent.name,
     manufacturerFindForm.name,
     riMaintenanceSerialNumber.name
@@ -20,14 +20,14 @@ let riMaintenanceTraceableCodes = angular.module('riMaintenanceTraceableCodes', 
 
         $stateProvider
             .state('app.rimaintenance.rimaintenancetraceablecodes', {
-                url: '/rimaintenancetraceablecodes',
-                template: '<rimaintenancetraceablecodes></rimaintenancetraceablecodes>',
-                params: {
-                    focusId: null
+                "url":      '/rimaintenancetraceablecodes',
+                "template": '<rimaintenancetraceablecodes></rimaintenancetraceablecodes>',
+                "params":   {
+                    "focusId": null
                 }
             });
     })
-.directive('rimaintenancetraceablecodes', riMaintenanceTraceableCodesComponent)
-.factory('riMaintenanceTraceableCodesService', riMaintenanceTraceableCodesService.factory);
+    .directive('rimaintenancetraceablecodes', riMaintenanceTraceableCodesComponent)
+    .factory('riMaintenanceTraceableCodesService', riMaintenanceTraceableCodesService.factory);
 
 export default riMaintenanceTraceableCodes;

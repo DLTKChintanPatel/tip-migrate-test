@@ -1,4 +1,4 @@
-// LINT_TAG 90F423A152C2E5DB8826C9768D9126CF0823FA30BA883EA8849366AA6E491462
+// LINT_TAG 782360E7147EE03C91C31D7B60EAA2397D64EC9FF367DE8572459BDF45DE42CB
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -11,7 +11,7 @@ import accessControlComponent from './accessControl.component';
 import accessControlDomain from './accessControl.domain';
 import loginId from './loginId1/loginId';
 import menuItemAccess from './menuItemAccess/menuItemAccess';
-import businessUnitSetup from './businessUnitSetup/businessUnitSetup';
+// import businessUnitSetup from './businessUnitSetup1/businessUnitSetup';
 import acSecurityGroup from './acAdministration/acGeneral/acSecurityGroup/acSecurityGroup';
 // import transactionLog from './acAdministration/acGeneral/transactionLog/transactionLog';
 import cloneData from './acAdministration/acGeneral/cloneData/cloneData';
@@ -26,7 +26,7 @@ let accessControl = angular.module('app.accessControl', [
     'ui.bootstrap',
     // loginId.name,
     menuItemAccess.name,
-    businessUnitSetup.name,
+    // businessUnitSetup.name,
     acSecurityGroup.name,
     globalProductParameters.name,
     // transactionLog.name,

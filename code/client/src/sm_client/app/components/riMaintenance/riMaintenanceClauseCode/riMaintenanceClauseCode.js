@@ -16,7 +16,7 @@ import PivotGrid from '../../pivotGrid/pivotGrid';
 // import TipqaUi from '../../common/tipqaui/tipqaUi';
 
 let rimaintenanceclauseCode = angular.module('riMaintenanceClauseCode', [
-    'ui.router','dx','ngSanitize','app.common','attachmentBar', 'ui.sortable', 'grid', 'pivotgrid'
+    'ui.router','dx','ngSanitize','app.common','attachmentBar', 'ui.sortable', 'grid', PivotGrid.name
     // 'adminuidrawer','tipqauicomponent'
 ])
     .config(($stateProvider, $urlRouterProvider)=>{

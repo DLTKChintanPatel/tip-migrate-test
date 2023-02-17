@@ -1171,6 +1171,10 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
    GENERIC_APPROVALS_GRID_CONTAINER = "gaApprovalsGridContainer",
    GENERIC_APPROVALS_GRID_GENERIC_NAME = "gaApprovalsGridGenericName",
 
+  // Maintenance Details
+  PREVENT_DEFAULT_GRID_CONTAINER = 'preventDefaultGridContainer',
+  PREVENT_DEFAULT_GRID_GENERIC_NAME = 'preventDefaultGridGenericName',
+
 
   //SFE Grids
     SFE_REQUIRED_TOOL_LISTING_GRID_CONTAINER = "sfeRequiredToolListingGridContainer",
@@ -1269,6 +1273,26 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
     RI_COMMON_CLAUSE_REL_LIST_GENERIC_NAME = "riCommonClauseRelListGenericName",
     RI_COMMON_CRIT_LIST_GRID_CONTAINER = "riCommonCriteriaListGridContainer",
     RI_COMMON_CRIT_LIST_GENERIC_NAME = "riCommonCriteriaListGenericName",
+
+  // RSK Type List
+  RSK_TYPE_LIST_GRID_CONTAINER = "rskTypeListGridContainer",
+  RSK_TYPE_LIST_GRID_GENERIC_NAME = "rskTypeListGridGenericName",
+
+  // RSK Type Relation Approval Group
+  RSK_TYPE_REL_APPROVAL_GROUP_LIST_GRID_CONTAINER = "rskTypeRelApprovalGroupGridContainer",
+  RSK_TYPE_REL_APPROVAL_GROUP_LIST_GRID_GENERIC_NAME = "rskTypeRelApprovalGroupGridGenericName",
+
+  // RSK Type Relation Process Report
+  RSK_TYPE_REL_PROCESS_REPORT_LIST_GRID_CONTAINER = "rskTypeRelProcessReportGridContainer",
+  RSK_TYPE_REL_PROCESS_REPORT_LIST_GENERIC_NAME = "rskTypeRelProcessReportGridGenericName",
+
+  // RSK Type Relation Potential Areas of Impact
+  RSK_TYPE_REL_POTENTIAL_AREAS_OF_IMPACT_GRID_CONTAINER = "rskTypeRelPotentialAreasOfImpactGridContainer",
+  RSK_TYPE_REL_POTENTIAL_AREAS_OF_IMPACT_GRID_GENERIC_NAME = "rskTypeRelPotentialAreasOfImpactGridGenericName",
+
+  // RSK Type Relation CA Type
+  RSK_TYPE_REL_CA_TYPE_LIST_GRID_CONTAINER = "rskTypeRelCaTypeGridContainer",
+  RSK_TYPE_REL_CA_TYPE_LIST_GENERIC_NAME = "rskTypeRelCaTypeGridGenericName",
 }
 
 export enum FIND_FORM_USE_CASES {
@@ -1421,3 +1445,11 @@ export enum ITEM_MASTER_HOLD {
   BEGINRIINSPECTION =     13,
   BEGINSFEOPERATION =     14
 };
+
+export enum VALIDATION_TYPE {
+  'OFF' =        'O',
+  'LOOKUP' =     'L',
+  'VALIDATION' = 'V',
+  'NULL_ALLOW' = 'N',
+  'DISABLED' =   'D',
+}

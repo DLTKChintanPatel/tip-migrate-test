@@ -1,4 +1,4 @@
-// LINT_TAG A88CB3F627F399F2D260A12E9AF595E7C083CEFCEAA70617010FD526714C6E66
+// LINT_TAG F385EBBBC270A3CAB6840C109A06BB42A74E171E148359AC30AFEB6EC85E94A6
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -16,7 +16,7 @@ import PivotGrid from '../../pivotGrid/pivotGrid';
 // import TipqaUi from '../../common/tipqaui/tipqaUi';
 
 let rimaintenanceclauseCode = angular.module('riMaintenanceClauseCode', [
-    'ui.router','dx','ngSanitize','app.common','attachmentBar', 'ui.sortable', 'grid', 'pivotgrid'
+    'ui.router', 'dx', 'ngSanitize', 'app.common', 'attachmentBar', 'ui.sortable', 'grid', 'pivotgrid'
     // 'adminuidrawer','tipqauicomponent'
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
@@ -24,11 +24,11 @@ let rimaintenanceclauseCode = angular.module('riMaintenanceClauseCode', [
 
         $stateProvider
             .state('app.rimaintenance.rimaintenanceclausecode', {
-                url: '/rimaintenanceclausecode',
-                template: '<rimaintenanceclausecode></rimaintenanceclausecode>'
+                "url":      '/rimaintenanceclausecode',
+                "template": '<rimaintenanceclausecode></rimaintenanceclausecode>'
             });
     })
-.directive('rimaintenanceclausecode', riMaintenanceClauseCodeComponent)
-.factory('riMaintenanceClauseCodeService', riMaintenanceClauseCodeService.factory);
+    .directive('rimaintenanceclausecode', riMaintenanceClauseCodeComponent)
+    .factory('riMaintenanceClauseCodeService', riMaintenanceClauseCodeService.factory);
 
 export default rimaintenanceclauseCode;
