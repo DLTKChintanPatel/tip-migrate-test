@@ -1,26 +1,26 @@
-import { NgModule } from "@angular/core";
-import { CommonModule } from "@angular/common";
 import { FormsModule } from '@angular/forms';
+import { NgModule } from "@angular/core";
 import { UIRouterModule } from "@uirouter/angular";
-
-import { PartGroupFormView } from './partGroupFormView.component';
 import { partGroupFormViewState } from './partGroupFormView.state';
+import { PartGroupFormView } from './partGroupFormView.component';
 import { TipAttributeDirectivesModule } from '../../../../common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { GenericCodeMaintenanceFormViewModule } from "../../genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.module";
+import { CommonModule } from '@angular/common';
 
 @NgModule({
-    imports: [
-        FormsModule,
-        CommonModule,
-        TipAttributeDirectivesModule,
-        UIRouterModule.forChild({
-            states: [
-                partGroupFormViewState
-            ],
-        }),
-    ],
-    declarations: [PartGroupFormView],
+  imports: [
+    CommonModule,
+    FormsModule,
+    TipAttributeDirectivesModule,
+    GenericCodeMaintenanceFormViewModule,
+    UIRouterModule.forChild({
+      states: [
+        partGroupFormViewState
+      ]
+    }),
+  ],
+  declarations: [PartGroupFormView]
 })
-
 class PartGroupFormViewModule { }
 
-export { PartGroupFormViewModule }; 
+export { PartGroupFormViewModule };

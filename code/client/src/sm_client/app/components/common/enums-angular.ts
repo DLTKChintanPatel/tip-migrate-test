@@ -1172,6 +1172,72 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
    GENERIC_APPROVALS_GRID_GENERIC_NAME = "gaApprovalsGridGenericName",
 
 
+  //SFE Grids
+    SFE_REQUIRED_TOOL_LISTING_GRID_CONTAINER = "sfeRequiredToolListingGridContainer",
+    SFE_LIST_GENERIC_NAME_WO = "shopfloorexecutionlistwo",
+    SFE_LIST_GENERIC_NAME_TI = "shopfloorexecutionlistti",
+    SFE_LIST_GENERIC_NAME_WO_ROUTE = "shopfloorexecutionlistworoute",
+    
+    SFE_OPERATIONS_LIST_GENERIC_NAME = "shopfloorexecutionoperationslist",
+
+    SNASSIGN_GENERIC_NAME = "serialassignlist",
+    SNASSIGN_GRID_CONTAINER = "serialassigngrid",
+
+    SFE_SNONLY_GENERIC_NAME = "sfeserialonlylist",
+    SFE_SNONLY_GRID_CONTAINER = "sfeserialonlygrid",
+    SFE_SNREASSIGN_GENERIC_NAME = "sfeserialreassignlist",
+    SFE_SNREASSIGN_GRID_CONTAINER = "sfeserialreassigngrid",
+    SFE_SNRANGE_GENERIC_NAME = "sfeserialrangelist",
+    SFE_SNRANGE_GRID_CONTAINER = "sfeserialrangegrid",
+    SFE_OPERATION_MIN_GRID_CONTAINER = 'sfeOperationQuickGridContainer',
+    SFE_OPERATION_MIN_GENERIC_NAME = 'sfeOperationMinimizedView',
+    SFE_INTCUSTDATA_GENERIC_NAME = 'sfeinternalcustdatalist',
+    SFE_INTCUSTDATA_GRID_CONTAINER = 'sfeinternalcustomergrid',
+    SFE_TRANSACTIONS_GENERIC_NAME = 'sfetransactions',
+    SFE_TRANSACTIONS_GRID_CONTAINER = 'transGridContainer',
+    SFE_TIME_LAPSE_INFO_GRID_CONTAINER = 'sfetimelapseinfogridcontainer',
+    SFE_TIME_LAPSE_INFO_GRID_GENERIC_NAME = 'sfetimelapseinfogridgenericname',
+    SFE_TIME_LAPSE_COMPLETION_GRID_CONTAINER = 'sfetimelapsecompeltiongridcontainer',
+    SFE_TIME_LAPSE_COMMENCEMENT_GRID_CONTAINER = 'sfetimelapsecommencementgridcontainer',
+    SFE_TRANSACTION_MATERIAL_GRID_CONTAINER = 'sfeTransactMaterialGridContainer',
+    SFE_TRANSACTION_MATERIAL_GRID_GENERIC_NAME = 'sfeTransactMaterialGridGenericName',
+    SFE_DATA_SEGMENT_INVENTORY_GRID_CONTAINER = 'sfeDataSegmentInvItemNumberGridContainer',
+    SFE_DATA_SEGMENT_INVENTORY_GRID_GENERIC_NAME = 'sfeDataSegmentTcmTransactionInGenericName',
+    SFE_PROMPT_DATA_SEGMENT_INVENTORY_GRID_CONTAINER = 'sfePromptDataSegmentInvItemNumberGridContainer',
+    SFE_PROMPT_DATA_SEGMENT_INVENTORY_GRID_GENERIC_NAME = 'sfePromptDataSegmentTcmTransactionInGenericName',
+    SFE_MATERIAL_EXPIR_VIEW_OVERRIDE_GRID_CONTAINER = 'sfeMaterialExpirViewOverrideGridContainer',
+    SFE_MATERIAL_EXPIR_VIEW_OVERRIDE_GRID_GENERIC_NAME = 'sfeMaterialExpirViewOverrideGridGenericName',
+    DATA_SEGMENT_SUP_OVERRIDE_GENERIC_NAME = 'dataSegmentSupOverrideGenericName',
+    DATA_SEGMENT_SUP_OVERRIDE_GRID_CONTAINER = 'dataSegmentSupOverrideGridContainer',
+
+    // SFE Time Lapse Non Serialized Batch Select Grid
+    TIME_LAPSE_NON_SERIALIZED_BATCH_SELECT_GRID_CONTAINER = "timeLapseNonSerializedBatchSelectGridContainer",
+    TIME_LAPSE_NON_SERIALIZED_BATCH_SELECT_GRID_GENERIC_NAME = "timeLapseNonSerializedBatchSelectGenericName",
+    
+    // SFE Time Lapse Serialized Batch Select Grid
+    TIME_LAPSE_SERIALIZED_BATCH_SELECT_GRID_CONTAINER = "timeLapseSerializedBatchSelectGridContainer",
+    TIME_LAPSE_SERIALIZED_BATCH_SELECT_GRID_GENERIC_NAME = "timeLapseSerializedBatchSelectGenericName",
+    
+    //SFE_BATCH_PARTIAL_COMPLETE
+    SFE_BATCH_PARTIAL_COMPLETION_GRID_CONTAINER = "sfeBatchPartialCompletionGridContainer",
+    SFE_BATCH_PARTIAL_COMPLETION_GRID_GENERIC_NAME = "sfeBatchPartialCompletionGridGenericName",
+
+    //SFE batch mangement grids
+    SFE_GROUP_LISTING_GRID_GENERIC_NAME = "sfeGroupListingGridGenericName",
+    SFE_GROUP_LISTING_GRID_CONTAINER = "sfeGroupListingGridContainer",
+    SFE_GROUP_MANAGEMENT_WO_GRID_GENERIC_NAME = "sfeGroupManagementWoGridGenericName",
+    SFE_GROUP_MANAGEMENT_WO_GRID_CONTAINER = "sfeGroupManagementWoGridContainer",
+
+    //SFE Group Creation For serial number grid
+    SFE_SERIAL_LISTING_FOR_GROUP_CREATION_GRID_CONTAINER = "sfeSerialListingForGroupCreationGridContainer",
+    SFE_SERIAL_LISTING_FOR_GROUP_CREATION_GRID_GENERIC_NAME = "sfeSerialListingForGroupCreationGridGenericName",
+    SFE_WITNESS_HISTORY_GRID_CONTAINER = "sfeWitnessHistoryGridContainer",
+    DUPLICATE_INVENTORY_FOR_TC_LOWER_GRID_CONTAINER = "duplicateInventoryForTcLowerGridContainer",
+    DUPLICATE_INVENTORY_FOR_TC_LOWER_GRID_GENERIC_NAME = "duplicateInventoryForTcLowerGridGenericName",
+
+    
+
+
 
   // FME Grid List
   FME_TYPE_LIST_GRID_CONTAINER = "fmeTypeListGridContainer",
@@ -1330,3 +1396,22 @@ export enum LOCAL_STORAGE_KEYS {
   MFG_PLAN_REPORT_INCLUDE_ATTACHMENTS = "",
   MFG_PLAN_REPORT_INCLUDE_HEADER_IMAGE = "",
 }
+
+
+export enum ITEM_MASTER_HOLD {
+  CLOSEWORKORDER =        0,
+  ASSIGNSERIALS =         1,
+  COMPLETECONFIGURATION = 2,
+  DEVICEAPPROVAL =        3,
+  ADDLOWERCONFIGURATION = 4,
+  INTERNALSERIALS =       5,
+  SCANTOSTOCK =           6,
+  TESTINSPECTION =        7,
+  COMPLETEIPINSPECTION =  8,
+  COMPLETERIINSPECTION =  9,
+  GIVEWARNING =           10,
+  COMPLETESFEOPERATION =  11,
+  BEGINIPINSPECTION =     12,
+  BEGINRIINSPECTION =     13,
+  BEGINSFEOPERATION =     14
+};
