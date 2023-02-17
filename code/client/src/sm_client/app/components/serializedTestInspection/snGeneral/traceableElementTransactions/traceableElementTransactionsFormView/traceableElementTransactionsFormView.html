@@ -88,6 +88,10 @@
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].INSPECTION_PART_REV}}" >{{vm.vari[0].INSPECTION_PART_REV}}</label>
                     <input type="text" maxlength="20" class="form-control" ng-model="vm.record.inspectPartRevision" ng-disabled ="vm.isSfeReadOnly || vm.isTraceElemTransactionsViewOnly()" ng-change="vm.dataModified()" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].INSPECTION_PART_REV, 'Part_Revision', '1c5fe66ed56fbe1221ca055dec2d0f3b56d74cbec6dfefb8fcb4aea68dedb7d6:14')">
                 </div>
+                <div class="col-md-4 col-sm-12">
+                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].MFG_PERCENT_COMPLETE }}" >{{vm.vari[0].MFG_PERCENT_COMPLETE}}</label>
+                    <input type="text" maxlength="6" class="form-control" ng-model="vm.tempPercent" ng-disabled ="true" name="none" autocomplete="off">
+                </div>
             </div>
             <div class="row">
                 <div class="col-md-4 col-sm-12 has-feedback">

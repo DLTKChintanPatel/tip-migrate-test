@@ -121,6 +121,7 @@ import { IpInspectModule } from "./ipInspect/ipInspect.module";
 import { CharManagementModule } from "./charManagement/charManagement.module";
 import {ItemMasterModule} from "./codeMaintenance/itemMaster/itemMaster.module";
 import { RiCommonCriteriaModule } from "./riAdministration/riCommonCriteria/riCommonCriteria.module";
+import { ConsumableTransactionModule } from "./gageAndTool/process/transactions/consumableTransaction/consumableTransaction.module";
 
 import { CheckInTransactionModule } from "./gageAndTool/process/transactions/checkInTransaction/checkInTransaction.module";
 
@@ -251,6 +252,7 @@ CharManagementModule,
     ItemMasterModule,
     RiCommonCriteriaModule,
     CheckInTransactionModule,
+    ConsumableTransactionModule
   ],
   entryComponents: []
 })

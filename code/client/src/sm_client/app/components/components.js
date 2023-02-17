@@ -157,7 +157,7 @@ import fmeEscalation from './failureModeEffects/fmeAdministration/fmeGeneral/fme
 //import cmReports from './changeManagement/cmReports/cmReports';
 import events from './codeMaintenance/events/events';
 import logEvents from './logEvents/logEvents';
-import consumableTransaction from './gageAndTool/process/transactions/consumableTransaction/consumableTransaction';
+//import consumableTransaction from './gageAndTool/process/transactions/consumableTransaction/consumableTransaction';
 //import reorderPoint from './codeMaintenance/reorderPoint/reorderPoint';
 
 // import './dataSegmentExport/dataSegmentExport';
@@ -328,7 +328,7 @@ export default angular.module('app.components', [
     dmViewer.name,
     logEvents.name,
     //cmReports.name,
-    consumableTransaction.name,
+    //consumableTransaction.name,
     //reorderPoint.name,
     ipLotCertificationLetter.name,
 ])

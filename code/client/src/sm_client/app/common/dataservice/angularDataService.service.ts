@@ -2145,6 +2145,8 @@ import { GtTransactionInByEmployeeResponseDTO } from './dto/gtTransactionInByEmp
 import { SaveGtTransactionInByEmployeeRequestDTO } from './dto/saveGtTransactionInByEmployeeRequestDTO.model';
 import { SaveGtTransactionInTransferInResponseDTO } from './dto/saveGtTransactionInTransferInResponseDTO.model';
 import { SaveGtTransactionInTransferInRequestDTO } from './service/saveGtTransactionInTransferInRequestDTO.model';
+import { ConsumableTransactionRequestDTO } from './dto/consumableTransactionRequestDTO.model';
+import { ConsumableTransactionResponsetDTO } from './dto/consumableTransactionResponseDTO.model';
 
 import { InspectionMemoRequestDTO } from './dto/inspectionMemoRequestDTO.model';
 import { IpReverseRequestDTO } from './dto/ipReverseRequestDTO.model';
@@ -9818,5 +9820,13 @@ export class AngularDataService {
     removeAgentServers(params: AgentServersResponseDTO) {
         return this.doPut<AgentServersResponseDTO>('interface/removeAgentServers', params);
     }
+    checkInConsumableTransaction(params: ConsumableTransactionRequestDTO) {
+        return this.doPut<ConsumableTransactionResponsetDTO>('gt/checkInConsumableTransaction', params);
+    }
+
+    checkOutConsumableTransaction(params: ConsumableTransactionRequestDTO) {
+        return this.doPut<ConsumableTransactionResponsetDTO>('gt/checkOutConsumableTransaction', params);
+    }
+
 }
 

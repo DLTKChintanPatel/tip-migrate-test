@@ -1293,6 +1293,14 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   // RSK Type Relation CA Type
   RSK_TYPE_REL_CA_TYPE_LIST_GRID_CONTAINER = "rskTypeRelCaTypeGridContainer",
   RSK_TYPE_REL_CA_TYPE_LIST_GENERIC_NAME = "rskTypeRelCaTypeGridGenericName",
+  // Consumable Transaction Out Grid
+  CONSUMABLE_TRANSACTION_OUT_GRID_CONTAINER = "consumableTransactionOutListGridContainer",
+  CONSUMABLE_TRANSACTION_OUT_GENERIC_NAME = "consumableTransactionOutListGenericName",
+
+  // Consumable Transaction In Grid
+  CONSUMABLE_TRANSACTION_IN_GRID_CONTAINER = "consumableTransactionInListGridContainer",
+  CONSUMABLE_TRANSACTION_IN_GENERIC_NAME = "consumableTransactionInListGenericName",
+
 }
 
 export enum FIND_FORM_USE_CASES {
