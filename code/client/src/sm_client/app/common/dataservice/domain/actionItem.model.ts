@@ -1,0 +1,30 @@
+import { DomainBase } from '../domain/domainBase.model';
+export interface ActionItem extends DomainBase {
+    actionItemPk?: number;
+    actionItemNumber?: number;
+    operationCode?: string;
+    stepOrderSub?: number;
+    stepOrder?: number;
+    workOrder?: string;
+    businessUnit?: string;
+    status?: string;
+    revision?: number;
+    revisedBy?: string;
+    dateCreated?: string;
+    dateRevised?: string;
+    author?: string;
+    actionItemMtsn?: number;
+    actionItemAttachmentGrp?: number;
+    resolutionMtsn?: number;
+    resolutionAttachmentGrp?: number;
+    dateResolved?: string;
+    resolvedBy?: string;
+    project?: string;
+    contract?: string;
+    category?: string;
+    assignedTo?: string;
+    rstatus?: string;
+    summaryText?: string;
+    actionItemText?: string;
+    resolutionText?: string;
+}

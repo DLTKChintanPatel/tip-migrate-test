@@ -1,11 +1,12 @@
-export class IpCommCrit {
+import { DomainBase } from '../domain/domainBase.model';
+export interface IpCommCrit extends DomainBase {
     ipCommCritPk?: number;
     critCode?: string;
     critRev?: number;
     critDesc?: string;
     aql?: number;
     measurementReq?: string;
-    critDate?: Date;
+    critDate?: string;
     whoModified?: string;
     specMin?: number;
     specMax?: number;
@@ -28,7 +29,7 @@ export class IpCommCrit {
     referenceLocation?: string;
     accountability?: string;
     approvedBy?: string;
-    dateApproved?: Date;
+    dateApproved?: string;
     critStatus?: string;
     attachmentGrpTemplate?: number;
     negativeTolerance?: number;
@@ -48,7 +49,7 @@ export class IpCommCrit {
     reviewCommentsMtsn?: number;
     isReviewTextRevised?: string;
     completedBy?: string;
-    dateCompleted?: Date;
+    dateCompleted?: string;
     prvntIfPriorCritIncmp?: string;
     critCodeOrder?: number;
     minimumDecimalPrecision?: number;

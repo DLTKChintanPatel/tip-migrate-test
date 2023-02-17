@@ -837,3 +837,5 @@ export type AssetNumberFindFormResponseType = {
     selectedRows: GtMaster[] | GtTransUseInfoObj[],
     multiSelect: boolean,
 }
+
+

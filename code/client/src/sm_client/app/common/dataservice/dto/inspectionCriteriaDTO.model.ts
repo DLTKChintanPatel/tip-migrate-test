@@ -96,4 +96,7 @@ export interface InspectionCriteriaDTO {
     minMeasure?: number;
     maxMeasure?: number;
     avgMeasure?: number;
+    machineDataChanged?: boolean;
+    isTextRevised?:boolean;
+    isMeasurementFailed?: boolean;
 }

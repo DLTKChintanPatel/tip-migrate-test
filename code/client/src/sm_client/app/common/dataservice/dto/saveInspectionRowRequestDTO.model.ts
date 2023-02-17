@@ -38,4 +38,5 @@ export interface SaveInspectionRowRequestDTO extends UserLoginResponseDTO {
     operationStepComplete?: boolean;
     fromSFE?: boolean;
     allOpStepsCompleted?: boolean;
+    riResultPk?: number;
 }

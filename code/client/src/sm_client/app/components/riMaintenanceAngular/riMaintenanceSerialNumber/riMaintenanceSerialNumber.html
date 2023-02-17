@@ -1,0 +1,169 @@
+<!--Trace by Serial model -->
+<div class="modal" id="rimaintenanceserialnumber" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title text-center">{{vm.vari[0].ADD_SERIALS_TO_AN_INSPECTION}}</h4>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-md-8 col-sm-8">
+                        <div class="row form-group">
+                            <div class="col-md-4 text-right">
+                                <label ng-attr-title="{{vm.vari[0].PART_NUMBER}}">{{vm.vari[0].PART_NUMBER}}</label>
+                            </div>
+                            <div class="col-md-8">
+                                <input type="text" class="form-control input-width" ng-model="vm.serialNumberParams.partNumber" readonly name="none" autocomplete="off"
+                                ng-focus="vm.helpModalListener(vm.vari[0].PART_NUMBER, 'Part_Number', 'd5178a63518944de43ebbc490f0b2cd149bb0c028dd3ccecb6daadc9f0a55088:0')" >
+                            </div>
+                        </div>
+                        <div class="row form-group">
+                            <div class="col-md-4 text-right">
+                                <label ng-attr-title="{{vm.vari[0].LOT_QTY}}">{{vm.vari[0].LOT_QTY}}</label>
+                            </div>
+                            <div class="col-md-3">
+                                <input type="text" class="form-control input-width" readonly ng-model="vm.serialNumberParams.lotQty" name="none" autocomplete="off"
+                                ng-focus="vm.helpModalListener(vm.vari[0].LOT_QTY, 'Lot_Quantity', 'd5178a63518944de43ebbc490f0b2cd149bb0c028dd3ccecb6daadc9f0a55088:1')" >
+                            </div>
+                            <div class="col-md-2 text-right">
+                                <label ng-attr-title="{{vm.vari[0].TOTAL_SNS}}">{{vm.vari[0].TOTAL_SNS}}</label>
+                            </div>
+                            <div class="col-md-3">
+                                <input type="text" class="form-control input-width" readonly ng-model="vm.serialNumberParams.numberOfSn" name="none" autocomplete="off"
+                                ng-focus="vm.helpModalListener(vm.vari[0].TOTAL_SNS, 'TOTAL_SNS', 'd5178a63518944de43ebbc490f0b2cd149bb0c028dd3ccecb6daadc9f0a55088:2')" >
+                            </div>
+                        </div>
+                        <div class="row form-group">
+                            <div class="col-md-4 text-right">
+                                <label ng-attr-title="{{vm.vari[0].SN_PATTERN_FORMAT}}">{{vm.vari[0].SN_PATTERN_FORMAT}}</label>
+                            </div>
+                            <div class="col-md-8">
+                                <input type="text" ng-disabled="vm.domain.isScreenReadOnly" class="form-control input-width" ng-model="vm.serialNumberParams.serialPattern"
+                                    capitalize="true" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].SN_PATTERN_FORMAT, 'SN_Pattern_Format', 'd5178a63518944de43ebbc490f0b2cd149bb0c028dd3ccecb6daadc9f0a55088:3')" >
+                            </div>
+                        </div>
+                        <div class="row form-group">
+                            <div class="col-md-4 text-right">
+                                <label ng-attr-title="{{vm.vari[0].STARTING_SERIAL_NUMBER}}">{{vm.vari[0].STARTING_SERIAL_NUMBER}}</label>
+                            </div>
+                            <div class="col-md-8">
+                                <input type="text" ng-disabled="vm.domain.isScreenReadOnly" class="form-control input-width" ng-model="vm.serialNumberParams.startSerialNum"
+                                    capitalize="true" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].STARTING_SERIAL_NUMBER, 'Starting_Serial_Number', 'd5178a63518944de43ebbc490f0b2cd149bb0c028dd3ccecb6daadc9f0a55088:4')" >
+                            </div>
+                        </div>
+                        <div class="row form-group">
+                            <div class="col-md-4 text-right">
+                                <label ng-attr-title="{{vm.vari[0].ENDING_SERIAL_NUMBER}}">{{vm.vari[0].ENDING_SERIAL_NUMBER}}</label>
+                            </div>
+                            <div class="col-md-8">
+                                <input type="text" ng-disabled="vm.domain.isScreenReadOnly" class="form-control input-width" ng-model="vm.serialNumberParams.endSerialNum"
+                                    capitalize="true" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].ENDING_SERIAL_NUMBER, 'Ending_Serial_Number', 'd5178a63518944de43ebbc490f0b2cd149bb0c028dd3ccecb6daadc9f0a55088:5')" >
+                            </div>
+                        </div>
+                        <div ng-show="vm.invalidSerialRange" class="alert alert-danger">
+                            <strong>{{vm.invalidSerialRangeMessage}}</strong>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-sm-3">
+                                <button type="button" ng-disabled="vm.domain.isScreenReadOnly" class="btn btn-default" ng-attr-title="{{vm.vari[0].CLEAR }}"
+                                    ng-click="vm.clearSerialFields()">
+                                    <div class="fixed-length" style="width: 40px;">{{ vm.vari[0].CLEAR }}</div>
+                                </button>
+                            </div>
+                            <div class="col-sm-3">
+                                <button type="button" ng-disabled="vm.domain.isScreenReadOnly" class="btn btn-default" ng-attr-title="{{vm.vari[0].ADD }}"
+                                    ng-click="vm.generateSerialNums()">
+                                    <div class="fixed-length" style="width: 40px;">{{ vm.vari[0].ADD }}</div>
+                                </button>
+                            </div>
+                            <div class="col-sm-3">
+                                <button type="button" ng-disabled="vm.domain.isScreenReadOnly" class="btn btn-default" 
+                                    ng-attr-title="{{vm.vari[0].REMOVE }}" ng-click="vm.removeSerialNum()">{{
+                                    vm.vari[0].REMOVE }} </button>
+                            </div>
+                        </div>
+                        <div class="row" style="margin-top: 5px;">
+                            <div class="col-sm-6">
+                                <button type="button" ng-disabled="vm.domain.isScreenReadOnly" class="btn btn-default" ng-attr-title="{{vm.vari[0].ADD_SERIALS_FROM_FILE}}" ng-click="vm.addSerialsFromFile()">
+                                    <div class="fixed-length" style="width: 160px;">{{vm.vari[0].ADD_SERIALS_FROM_FILE}}</div>
+                                </button>
+                                <label class="smallText" ng-attr-title="{{vm.vari[0].TXT_FILES_ONLY}}">{{vm.vari[0].TXT_FILES_ONLY}}</label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4 col-sm-4">
+                        <tipgrid gridcontainer="vm.RISerialGridContainer" gridconfig="vm.serialGridConfig"
+                            results="vm.RISerialData"></tipgrid>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default" data-dismiss="modal" ng-attr-title="{{vm.vari[0].CANCEL}}">
+                    <div class="fixed-length" style="width: 50px;">{{ vm.vari[0].CANCEL }}</div>
+                </button>
+                <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].OK }}"
+                    ng-click="vm.clickOK()">
+                    <div class="fixed-length" style="width: 30px;">{{ vm.vari[0].OK }}</div>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal dialogs-->
+<div class="modal3" id="warningMessRiSerial" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel"
+    style="margin-top: 40px;">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;">
+                {{vm.warningMessage}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK }}"
+                    ng-click="vm.warningClickOk()">
+                    <div class="fixed-length" style="width: 30px;">{{ vm.vari[0].OK }}</div>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal dialogs-->
+<div class="modal3" id="warningModalRiSerial" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel"
+    style="margin-top: 40px;">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;">
+                {{vm.warningMessage}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK }}">
+                    <div class="fixed-length" style="width: 30px;">{{ vm.vari[0].OK }}</div>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Confirm Modal -->
+<div class="modal3" id="confirmModalRiSerial" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel"
+    style="margin-top: 40px;">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;">
+                {{vm.infoMessage}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].YES }}"
+                    ng-click="vm.confirmModalClickYes()">
+                    <div class="fixed-length" style="width: 30px;">{{ vm.vari[0].YES }}</div>
+                </button>
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].NO }}"
+                    ng-click="vm.confirmModalClickNo()">
+                    <div class="fixed-length" style="width: 30px;">{{ vm.vari[0].NO }}</div>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>

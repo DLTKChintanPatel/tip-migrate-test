@@ -12,6 +12,7 @@ import { Properties } from "devextreme/ui/html_editor";
 import { map } from 'rxjs/operators';
 import log from 'hlog';
 import { TipInfoDrilldownComponent } from '../../tipInfoDrilldown/tipInfoDrilldown.component';
+import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 
 @Component({
   selector: 'tip-item-master-control-find-form',
@@ -134,10 +135,10 @@ export class ItemMasterControlFindFormComponent implements OnInit {
     showFindForm(passedPartNumber: string, holdCheckEnums: number[], showItemHoldWarning: boolean) {
         this.clearFields();
         showModal(this.formElement.nativeElement);
-        this.getItemMasterHold(passedPartNumber, holdCheckEnums, showItemHoldWarning);
+        return this.getItemMasterHold(passedPartNumber, holdCheckEnums, showItemHoldWarning);
     }
 
-    getItemMasterHold(passedPartNumber: string, holdCheckEnums: number[], showItemHoldWarning: boolean): void {
+    getItemMasterHold(passedPartNumber: string, holdCheckEnums: number[], showItemHoldWarning: boolean) {
         let holdCheckEnum = null;
         if ( holdCheckEnums && holdCheckEnums.length > 0 ) {
             holdCheckEnum = holdCheckEnums[0];
@@ -148,8 +149,8 @@ export class ItemMasterControlFindFormComponent implements OnInit {
             "businessUnit": this.businessUnit,
             "partNumber":   passedPartNumber
         };
-        this.angularDataService.getItemMasterHold( params )
-            .subscribe( data => {
+        return firstValueFrom(this.angularDataService.getItemMasterHold( params ))
+            .then( data => {
                 let result = [];
                 if ( data.message ) {
                     let warningMessage = this.lang[data.message] ? this.lang[data.message] : data.message;
@@ -173,6 +174,7 @@ export class ItemMasterControlFindFormComponent implements OnInit {
                     if (this.itemMasterHoldData == null) {
                         this.itemMasterHoldData = {};
                     }
+                    return result;
                 }
             });
     }
