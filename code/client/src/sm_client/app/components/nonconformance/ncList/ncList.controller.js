@@ -386,7 +386,7 @@ class NcListController extends NonconformanceController {
                     }
                 }
             }
-            if (self.userData.showPartCost === "T") {
+            if (self.userData && self.userData.showPartCost === "T") {
                 e.component.columnOption("ncPnCost", "visible", true);
                 e.component.columnOption("partExtendedCost", "visible", true);
             } else {
