@@ -17,7 +17,6 @@ import { ProductGroupModule} from "./productGroup/productGroup.module"
 import { WorkCenterModule } from "./workCenter/workCenter.module";
 import { DefectLocationModule} from "./defectLocation/defectLocation.module";
 import { ProductSubgroupModule } from "./productSubgroup/productSubgroup.module";
-import { PartGroupModule } from "./partGroup/partGroup.module";
 import { PlanningTypeModule } from '../masterData/General/planningType/planningType.module'
 import { EndUsePartModelModule } from "./endUsePartModel/endUsePartModel.module";
 import { RiskAssessmentLevelModule } from "./riskAssessmentLevel/riskAssessmentLevel.module";
@@ -124,6 +123,7 @@ import { SampleMethodToSampleSizeModule } from "./sampleMethodToSampleSize/sampl
 import { ProgramToNotificationRelationModule } from "./programToNotificationRelation/programToNotificationRelation.module";
 import { AssetRepairModule } from './assetRepair/assetRepair.module';
 import { CustomerMasterModule } from "./customerMaster/customerMaster.module";
+import { PartGroupModule } from "./partGroup/partGroup.module";
 
 
 
@@ -149,7 +149,6 @@ import { CustomerMasterModule } from "./customerMaster/customerMaster.module";
     WorkCenterModule,
     DefectLocationModule,
     ProductSubgroupModule,
-    PartGroupModule,
     PlanningTypeModule,
     EndUsePartModelModule,
     RiskAssessmentLevelModule,
@@ -253,6 +252,7 @@ import { CustomerMasterModule } from "./customerMaster/customerMaster.module";
     ProgramToNotificationRelationModule,
     AssetRepairModule,
     CustomerMasterModule,
+    PartGroupModule
   ],
   entryComponents: []
 })

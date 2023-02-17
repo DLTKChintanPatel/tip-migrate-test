@@ -2174,6 +2174,10 @@ import { FmeTypeSaveOrUpdateResponseDTO } from './dto/fmeTypeSaveOrUpdateRespons
 import { FmeTypeSaveOrUpdateRequestDTO } from './dto/fmeTypeSaveOrUpdateRequestDTO.model';
 import { FmeTypeHistListResponseDTO } from './dto/fmeTypeHistListResponseDTO.model';
 import { FmeTypeDeleteRequestDTO } from './dto/fmeTypeDeleteRequestDTO.model';
+import { PartGroupUpdateRequestDTO } from './dto/partGroupUpdateRequestDTO.model';
+import { PartGroupUpdateResponseDTO } from './dto/partGroupUpdateResponseDTO.model';
+import { PurchasingDetailClauseListRequestDTO } from './dto/purchasingDetailClauseListRequestDTO.model';
+import { PurchasingDetailClauseListResponseDTO } from './dto/purchasingDetailClauseListResponseDTO.model';
 
 
 const HTTP = new WeakMap();
@@ -7808,6 +7812,7 @@ export class AngularDataService {
     getRiCriteriaUsageList(params: RiCriteriaUsageListRequestDTO) {
         return this.doPut<RiCriteriaUsageListResponseDTO>('ri/getRiSpecUsage', params);
     }
+
     saveOrUpdateCharManagement(params: CharManagementSaveRequestDTO) {
         return this.doPut<CharManagementSaveRequestDTO>("saveUpdateCharManagement", params);
     }
@@ -9414,6 +9419,14 @@ export class AngularDataService {
 
     queryRIList(params: QueryRequestDTO) {
         return this.doPut<RIListResponseDTO>("ri/queryRIList", params);
+    } 
+
+    saveUpdatePartGroup(params: PartGroupUpdateRequestDTO) {
+        return this.doPut<PartGroupUpdateResponseDTO>('cm/updateSavePartGroup', params);
+    }
+
+    getPurchasingDetailClauseList(params: PurchasingDetailClauseListRequestDTO) {
+        return this.doPut<PurchasingDetailClauseListResponseDTO[]>('SupplierManagement/getPurchasingDetailClauseCodeList', params);
     }
 }
 

@@ -1,69 +1,77 @@
-// LINT_TAG 6E0BE7B0B98E9144F3BB063C5A5AA8B73DD011C0B2D5CFEA290984970F688C07
-'use strict';
-import $log from 'hlog';
-import { Component, OnInit, OnDestroy, Inject } from "@angular/core";
-import { UIRouter } from "@uirouter/angular";
+// LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
+import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from "../../../../common/dataservice/dataService";
-import MessageDialogBoxService from "../../../messageDialogBox/messageDialogBox.service";
-import PartGroupDomain from "../partGroup.domain";
-import { PartGroupCommonController } from "../partGroupCommon.controller";
-import lodash from 'lodash'
-import { PartGroupFormViewService } from "./partGroupFormView.service";
-import { MESSAGE_DIALOG_BOX } from "../../../common/enums-angular";
+import DataService from '../../../../common/dataservice/dataService';
+import { UIRouter } from '@uirouter/angular';
+import { PartGroupFormViewService } from './partGroupFormView.service';
+import { PartGroupDomain } from '../partGroup.domain';
+import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
+import { GenericCodeMaintenanceFormViewComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
+import BaseComponentController, { CleanUpEvents, StateTransitionInfo } from '../../../baseComponent.controller';
+import $log from 'hlog';
+import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { DOMAIN_EVENT_TYPES, MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
+import { PartGroup } from 'src/sm_client/app/common/dataservice/domain/partGroup.model';
+import { PartGroupUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/partGroupUpdateRequestDTO.model';
+import lodash from 'lodash';
+import { PartGroupDTO } from 'src/sm_client/app/common/dataservice/dto/partGroupDTO.model';
 
 @Component({
     selector: 'part-group-form-view',
-    templateUrl: './partGroupFormView.html',
+    templateUrl: './partGroupFormView.html'
 })
-
-export class PartGroupFormView extends PartGroupCommonController implements OnInit, OnDestroy {
+export class PartGroupFormView extends BaseComponentController implements OnInit, OnDestroy {
     partGroupFormViewService: PartGroupFormViewService;
     dataService: DataService;
     domain: PartGroupDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
+    newPartGroupRecord: any;
+    record: PartGroupDTO;
     vari: any[];
-    record: any;
+    readOnly: boolean;
     warningMessOkClickAction: any;
-    constructor(partGroupFormViewService: PartGroupFormViewService, dataService: DataService,
-        partGroupDomain: PartGroupDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, tipSharedService: TipSharedService) {
-            super('partGroupFormView', dataService, uiRouter, partGroupDomain, tipSharedService);
+    test: any;
 
-            this.partGroupFormViewService = partGroupFormViewService;
-            this.dataService = dataService;
-            this.domain = partGroupDomain;
-            this.messageDialogBoxService = messageDialogBoxService;
-            this.uiRouter = uiRouter;
-            this.vari = this.dataService.languageObject;
+    @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
 
-            this.record = {};
-            if (this.domain.currentSelectedRecord && this.domain.recordEdited == false) {
-                this.record = lodash.cloneDeep(this.domain.currentSelectedRecord);
-            }
+    constructor(partGroupFormViewService: PartGroupFormViewService,
+            partGroupDomain: PartGroupDomain, tipSharedService: TipSharedService) {
+        super("partGroupFormView", tipSharedService.dataService, tipSharedService.uiRouter, partGroupDomain, tipSharedService);
 
-            if (this.domain.newRecord) {
-                this.domain.recordEdited = true;
-            }
-
-            if (this.domain.recordEdited) {
-                this.record = {
-                    "businessUnit": this.userData.businessUnit
-                };
-            }
-        }
+        this.partGroupFormViewService = partGroupFormViewService;
+        this.domain = partGroupDomain;
+        this.dataService = tipSharedService.dataService;
+        this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
+        this.record = {};
+        this.warningMessOkClickAction = null;
+    }
 
     ngOnInit(): void {
         super.onInit();
 
-        this.subscribeToEventQueueService(this.domain, 'RECORD_CHANGED', () => {
+        if (this.domain && this.domain.currentSelectedRecord && this.domain.recordEdited == false) {
             this.record = lodash.cloneDeep(this.domain.currentSelectedRecord);
-        });
+        }
+
+        if (this.domain.newRecord) {
+            this.domain.recordEdited = true;
+        }
+
+        if (this.domain.recordEdited) {
+            this.record = {
+                "businessUnit": this.userData.businessUnit
+            };
+        }
         
+        this.subscribeToEventQueueService( this.domain, DOMAIN_EVENT_TYPES.RECORD_CHANGED, () => {
+            if(this.domain && this.domain.currentSelectedRecord) {
+                this.record = lodash.cloneDeep(this.domain.currentSelectedRecord);
+            }
+        } );
         this.subscribeToEventQueueService(this.domain, 'SAVE_DATA', () => {
             if (this.record.partGroup && this.record.partGroup != "") {
-                // this.saveData(this.record); //IN PARENT
+                this.saveData(); 
             } else {
                 this.warningMessage = this.vari[0].ENTER_PART_GROUP;
                 this.warningMessOkClickAction = () => {
@@ -74,21 +82,21 @@ export class PartGroupFormView extends PartGroupCommonController implements OnIn
                 this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
             }
         });
-        
         this.subscribeToEventQueueService(this.domain, 'CANCEL_DATA', () => {
-            this.record = lodash.cloneDeep(this.domain.currentSelectedRecord);
+            if(this.domain && this.domain.currentSelectedRecord) {
+                this.record = lodash.cloneDeep(this.domain.currentSelectedRecord);
+            }
         });
-        
         this.subscribeToEventQueueService(this.domain, 'CREATE_DATA', () => {
-            this.record = [];
             this.record = {
                 "businessUnit": this.userData.businessUnit
             };
             this.domain.recordEdited = true;
         });
-        
         this.subscribeToEventQueueService(this.domain, 'DELETE_DATA', () => {
-            this.record = lodash.cloneDeep(this.domain.currentSelectedRecord);
+            if(this.domain.currentSelectedRecord && this.domain.currentSelectedRecord) {
+                this.record = lodash.cloneDeep(this.domain.currentSelectedRecord);
+            }
         });
     }
 
@@ -96,15 +104,41 @@ export class PartGroupFormView extends PartGroupCommonController implements OnIn
         super.onDestroy();
     }
 
-    warningMessOkClick() {
-        let action = this.warningMessOkClickAction;
-        this.warningMessOkClickAction = null;
-        if (action) {
-            action();
-        }
+    saveData(): void {
+        let params: PartGroupUpdateRequestDTO = {
+            "isNew":           this.domain.newRecord,
+            "partGroupRecord": this.record,
+            "businessUnit":    this.userData.businessUnit,
+            "reactivating":    false
+        };
+
+        this.partGroupFormViewService.saveUpdatePartGroup( params )
+            .subscribe( data => {
+                $log.info( 'saveUpdatePartGroup: ', data );
+                if ( data.message ) {
+                    let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    warningMessage = warningMessage.replace("%1%", this.vari[0].PART_GROUP);
+                    this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    let partGroup = data.partGroup;
+                    if (this.domain.newRecord) {
+             
+                        this.codeMaintenanceFormViewComponent.updateRecordInGrid(partGroup, this.filterBy.bind(this));
+                        this.codeMaintenanceFormViewComponent.changeRecordTo(partGroup);
+                        this.domain.clearFlags();
+                    }
+                    this.domain.currentSelectedRecord = partGroup;
+                    this.domain.saveCancel();
+                    this.domain.dispatchEvent(DOMAIN_EVENT_TYPES.RECORD_CHANGED);
+                }
+            } );
     }
 
-    cleanup(eventType, transitionInfo?) {
+    filterBy(record: PartGroup, item: PartGroup): boolean {
+        return item.partGroup == record.partGroup;
+    }
+
+    cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean  {
         $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
@@ -112,7 +146,7 @@ export class PartGroupFormView extends PartGroupCommonController implements OnIn
                 $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
-                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }
                 break;
@@ -122,5 +156,10 @@ export class PartGroupFormView extends PartGroupCommonController implements OnIn
                 break;
         }
         return true;
+    }
+
+    recordChanged(record: any) {
+        this.record = record;
+        this.readOnly = this.domain.isViewOnly() || (objectIsEmpty(record) && !this.domain.isNewRecord());
     }
 }
