@@ -1,4 +1,4 @@
-// LINT_TAG 63E159811C6810D9906762CA0FA3E66146C1901516EDC0856A62B6B93C731E88
+// LINT_TAG 359C433DC5457F2FE8D054BA31428582FFF86C58127571DDDE36AD3FD665F12
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -7,9 +7,9 @@ import riMaintenanceSerialNumberComponent from './riMaintenanceSerialNumber.comp
 import riMaintenanceSerialNumberService from './riMaintenanceSerialNumber.svc';
 
 let riMaintenanceSerialNumber = angular.module('riMaintenanceSerialNumberModal', [
-	'ui.router','dx','ngSanitize','app.common','grid'
+    'ui.router', 'dx', 'ngSanitize', 'app.common', 'grid'
 ])
-.directive('rimaintenanceserialnumbermodal', riMaintenanceSerialNumberComponent)
-.factory('riMaintenanceSerialNumberService', riMaintenanceSerialNumberService.factory);
+    .directive('rimaintenanceserialnumbermodal', riMaintenanceSerialNumberComponent)
+    .factory('riMaintenanceSerialNumberService', riMaintenanceSerialNumberService.factory);
 
 export default riMaintenanceSerialNumber;

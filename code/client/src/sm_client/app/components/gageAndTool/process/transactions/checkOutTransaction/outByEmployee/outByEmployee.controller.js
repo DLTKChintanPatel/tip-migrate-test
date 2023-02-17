@@ -1,4 +1,4 @@
-// LINT_TAG F85C90F9A3DD57D3CEA1AD617D3B6B0EC0FD55655372CC5CCBACE432AB14878C
+// LINT_TAG 9A7F6C2C3862F62A0363D75279D3089F29F8BC57155F825F701C431BAB59C43E
 'use strict';
 import CheckOutTransactionController from '../checkOutTransaction.controller';
 import { getTreeListInstance } from "../../../../../treeList/treeList.controller";
@@ -337,9 +337,9 @@ class OutByEmployeeController extends CheckOutTransactionController {
 
     prepParamsForReportCvs (rows) {
         return {
-            "toolNum": rows[0].toolNum,
+            "toolNum":   rows[0].toolNum,
             "labelType": "v7",
-            "cvsList": rows.map( entry => {
+            "cvsList":   rows.map( entry => {
                 return {
                     "toolNum":      entry.toolNum,
                     "calDueDate":   entry.calDueDate,

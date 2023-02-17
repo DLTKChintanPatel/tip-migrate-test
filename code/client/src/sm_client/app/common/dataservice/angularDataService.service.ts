@@ -2244,6 +2244,31 @@ import { RskTypeRelProcessReportTypeSaveUpdateResponseDTO } from './dto/rskTypeR
 import { RskTypeRequestDTO } from './dto/rskTypeRequestDTO.model';
 import { RskTypeSaveOrUpdateRequestDTO } from './dto/rskTypeSaveOrUpdateRequestDTO.model';
 import { RskTypeSaveOrUpdateResponseDTO } from './dto/rskTypeSaveOrUpdateResponseDTO.model';
+import { AgentLogListResponseDTO } from './dto/agentLogListResponseDTO.model';
+import { AgentsAdministrationRequestDTO } from './dto/agentsAdministrationRequestDTO.model';
+import { AgentsAdministrationResponseDTO } from './dto/agentsAdministrationResponseDTO.model';
+import { BusinessUnitListResponseDTO } from './dto/businessUnitListResponseDTO.model';
+import { CpwwsgenericmoduleServiceClientBaseResponseDTO } from './dto/cpwwsgenericmoduleServiceClientBaseResponseDTO.model';
+import { D365RestConnectionRequestDTO } from './dto/d365RestConnectionRequestDTO.model';
+import { DbConnectionRequestDTO } from './dto/dbConnectionRequestDTO.model';
+import { GetAgentMaintenanceGridColumnsRequestDTO } from './dto/getAgentMaintenanceGridColumnsRequestDTO.model';
+import { GetAgentMaintenanceGridColumnsresponseDTO } from './dto/getAgentMaintenanceGridColumnsresponseDTO.model';
+import { GetAgentMaintenanceGridDataRequestDTO } from './dto/getAgentMaintenanceGridDataRequestDTO.model';
+import { GetAgentMaintenanceGridDataResponseDTO } from './dto/getAgentMaintenanceGridDataResponseDTO.model';
+import { getToolForBuCreateRequestDTO } from './dto/getToolForBuCreateRequestDTO.model';
+import { GSetupDTO } from './dto/gSetupDTO.model';
+import { MrpTypesResponseDTO } from './dto/mrpTypesResponseDTO.model';
+import { MrpVersionsRequestDTO } from './dto/mrpVersionsRequestDTO.model';
+import { MrpVersionsResponseDTO } from './dto/mrpVersionsResponseDTO.model';
+import { RefreshSendAndCompleteResponseAndBUDTO } from './dto/refreshSendAndCompleteResponseAndBUDTO.model';
+import { ResponseDTO } from './dto/responseDTO.model';
+import { RestConnectionRequestDTO } from './dto/restConnectionRequestDTO.model';
+import { SaveAgentGridMaintenanceDataRequestDTO } from './dto/saveAgentGridMaintenanceDataRequestDTO.model';
+import { SaveOrUpdateBusinessUnitRequestDTO } from './dto/saveOrUpdateBusinessUnitRequestDTO.model';
+import { SmtpConnectionTestRequestDTO } from './dto/smtpConnectionTestRequestDTO.model';
+import { SoapConnectionRequestDTO } from './dto/soapConnectionRequestDTO.model';
+import { TimeZoneListDTO } from './dto/timeZoneListDTO.model';
+import { VersionInfoResponse } from './dto/versionInfoResponse.model';
 
 
 const HTTP = new WeakMap();
@@ -9690,6 +9715,108 @@ export class AngularDataService {
 
     deleteRskTypeRelProcessReportType(params: RskTypeRelProcessReportTypeDeleteRequestDTO) {
         return this.doPut<BaseDTO>('rsk/deleteRskTypeRelProcessReportType', params);
+    }
+    
+    //Business Unit 
+    saveOrUpdateBusinessUnit(params: SaveOrUpdateBusinessUnitRequestDTO) {
+        return this.doPut<SaveOrUpdateBusinessUnitRequestDTO>("saveOrUpdateBusinessUnit", params);
+    }
+    
+    getToolForBuCreate(params: BaseRequestDTO) {
+        return this.doPut<getToolForBuCreateRequestDTO>("getToolForBuCreate", params);
+    }
+
+    getBusinessUnitHistory(params: BaseRequestDTO) {
+        return this.doPut<BusinessUnitListResponseDTO>("getBusinessUnitHistory", params);
+    }
+
+    getAllBusinessUnitList() {
+        return this.doPut<BusinessUnitListResponseDTO>("getAllBusinessUnitObjList");
+    }
+
+    getAllTimeZoneList() {
+        return this.doPut<TimeZoneListDTO>('getAllTimeZoneList', {});
+    }
+
+    runOnceAgentBackgroundProcessHostToStg(params: AgentProcessRequestDTO) {
+        return this.doPut<BaseDTO>("interface/processAgent", params, true);
+    }
+    
+    testSMTPConnection(params: SmtpConnectionTestRequestDTO) {
+        return this.doPut<BaseDTO>("interface/testSMTPConnection", params);
+    }
+
+    getAgentMaintenanceGridColumns(params: GetAgentMaintenanceGridColumnsRequestDTO ) {
+        return this.doPut<GetAgentMaintenanceGridColumnsresponseDTO>('interface/getAgentMaintenanceGridColumns', params);
+    }
+
+    getAgentMaintenanceGridData(params: GetAgentMaintenanceGridDataRequestDTO) {
+        return this.doPut<GetAgentMaintenanceGridDataResponseDTO>('interface/getAgentMaintenanceGridData', params);
+    }
+
+    saveAgentMaintenanceGridData(params: SaveAgentGridMaintenanceDataRequestDTO) {
+        return this.doPut<BaseDTO>('interface/saveOrUpdateAgentGridMaintenanceData', params);
+    }
+
+    testDbConnection(params: DbConnectionRequestDTO) {
+        return this.doPut<BaseDTO>('interface/testDbConnection', params);
+    }
+
+    getMrpTypes() {
+        return this.doPut<MrpTypesResponseDTO>('interface/getMrpTypes');
+    }
+
+    geMrpVersions(params: MrpVersionsRequestDTO) {
+        return this.doPut<MrpVersionsResponseDTO>('interface/getMrpVersions', params);
+    }
+
+    saveInterFaceProfile(params: InterfaceProfileRequestDTO) {
+        return this.doPut<ResponseDTO>('interface/saveProfile', params);
+    }
+    
+    deleteInterFaceProfile(params: InterfaceProfileRequestDTO) {
+        return this.doPut<ResponseDTO>('interface/deleteProfile', params);
+    }
+    testSoapMethod(params: SoapConnectionRequestDTO) {
+        return this.doPut<CpwwsgenericmoduleServiceClientBaseResponseDTO>('interface/testSoapMethod', params);
+    }
+    
+    getAgentLog(params: AgentsInfoRequestDTO) {
+        return this.doPut<AgentLogListResponseDTO>('interface/getAgentLog', params, true);
+    }
+    
+    testRestConnection(params: RestConnectionRequestDTO) {
+        return this.doPut<BaseDTO>('interface/testRestConnection', params);
+    }
+
+    testD365RestConnection(params: D365RestConnectionRequestDTO) {
+        return this.doPut<BaseDTO>('interface/testD365RestConnection', params);
+    }
+
+   //Global product Parameters
+    getGSetup(params) {
+            return this.doPut<GSetupDTO>("gSetup/get", params);
+    }
+   
+   
+    getAgentsAdministrationInfo(params: AgentsAdministrationRequestDTO) {
+        return this.doPut<AgentsAdministrationResponseDTO>('interface/getAgentsAdministrationInfo', params);
+    }
+
+    getVersionInfo() {
+        return this.doPut<VersionInfoResponse>('getBuildVersionDetails', {});
+    }
+
+    getSendCompleteInspectionEnabled(params: BaseRequestDTO) {
+        return this.doPut<RefreshSendAndCompleteResponseAndBUDTO>('interface/getSendCompleteInspectionEnabled', params);
+    }
+    
+    refreshAgentServers() {
+        return this.doPut<AgentServersResponseDTO>('interface/refreshAgentServers');
+    }
+
+    removeAgentServers(params: AgentServersResponseDTO) {
+        return this.doPut<AgentServersResponseDTO>('interface/removeAgentServers', params);
     }
 }
 

@@ -1,4 +1,4 @@
-// LINT_TAG 80DA01CD15D9EBB2B688C5A3DE8061A7B1AE21705CCA0610BC6C9E8010390774
+// LINT_TAG B2E8C250D84D79FC15BDAF594CCD40427EAA872C9859BFAD452F5C4F85D10D9E
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -16,7 +16,7 @@ import infoDrilldownForm from '../../common/infoDrilldownForm/infoDrilldownForm'
 import tipqauicomponent from '../../common/tipqaui/tipqaUi';
 
 let riMaintenanceDateDetail = angular.module('riMaintenanceDateDetail', [
-    'ui.router','dx','ngSanitize','app.common', 'grid',
+    'ui.router', 'dx', 'ngSanitize', 'app.common', 'grid',
     partCriticalityFindForm.name,
     projectFindForm.name,
     contractFindForm.name,
@@ -32,14 +32,14 @@ let riMaintenanceDateDetail = angular.module('riMaintenanceDateDetail', [
 
         $stateProvider
             .state('app.rimaintenance.rimaintenancedatedetail', {
-                url: '/rimaintenancedatedetail',
-                template: '<rimaintenancedatedetail></rimaintenancedatedetail>',
-                params: {
-                    focusId: null
+                "url":      '/rimaintenancedatedetail',
+                "template": '<rimaintenancedatedetail></rimaintenancedatedetail>',
+                "params":   {
+                    "focusId": null
                 }
             });
     })
-.directive('rimaintenancedatedetail', riMaintenanceDateDetailComponent)
-.factory('riMaintenanceDateDetailService', riMaintenanceDateDetailService.factory);
+    .directive('rimaintenancedatedetail', riMaintenanceDateDetailComponent)
+    .factory('riMaintenanceDateDetailService', riMaintenanceDateDetailService.factory);
 
 export default riMaintenanceDateDetail;

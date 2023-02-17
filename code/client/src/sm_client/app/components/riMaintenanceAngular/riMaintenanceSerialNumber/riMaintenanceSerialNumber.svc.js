@@ -1,4 +1,4 @@
-// LINT_TAG B0152B65622EC6BF39953F2EB9F60C4918A48AFEE4336FB67DB7AF36660B242D
+// LINT_TAG EC019E5E27415C4EC1BACF9F59B9164EC73D529B62F75E55B483A16E11CA5275
 'use strict';
 
 class RiMaintenanceSerialNumberService {
@@ -7,12 +7,12 @@ class RiMaintenanceSerialNumberService {
     }
 
     getSerialGridColumns(lang) {
-        let columns = [{
-            "alignment": 'center',
-            "dataField": 'beginningSn',
-            "caption": lang.SERIAL_NUMBER,
+        let columns = [ {
+            "alignment":    'center',
+            "dataField":    'beginningSn',
+            "caption":      lang.SERIAL_NUMBER,
             "allowEditing": false
-        }];
+        } ];
         return columns;
     }
 
@@ -21,5 +21,5 @@ class RiMaintenanceSerialNumberService {
     }
 }
 
-RiMaintenanceSerialNumberService.factory.$inject = ['dataService'];
+RiMaintenanceSerialNumberService.factory.$inject = [ 'dataService' ];
 export default RiMaintenanceSerialNumberService;
