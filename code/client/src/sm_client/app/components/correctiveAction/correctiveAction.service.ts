@@ -22,6 +22,7 @@ import { CustomElementGetRequestDTO } from "../../common/dataservice/dto/customE
 import { CaCustomDataGetRequestDTO } from "../../common/dataservice/dto/caCustomDataGetRequestDTO.model";
 import { MemoRequestDTO } from "../../common/dataservice/dto/memoRequestDTO.model";
 import { EnableCustomDataCaptureRequestDTO } from "../../common/dataservice/dto/enableCustomDataCaptureRequestDTO.model";
+import { ReassignCaRequestDTO } from "../../common/dataservice/dto/reassignCaRequestDTO.model";
 
 @Injectable({
     providedIn: "root"
@@ -122,6 +123,10 @@ export class CorrectiveActionService {
 
     saveCustomElementDataForCa(request: CaCustomDataSaveRequestDTO) {
         return this.angularDataService.saveCustomElementDataForCa(request).pipe(map(result => result.body));
+    }
+
+    reassignCa(request: ReassignCaRequestDTO) {
+        return this.angularDataService.reassignCa(request).pipe(map(result => result.body));
     }
 
     getCaTypeListGridColumns ( lang ) {
