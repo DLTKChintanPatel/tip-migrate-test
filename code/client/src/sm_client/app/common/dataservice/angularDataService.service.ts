@@ -2056,6 +2056,18 @@ import { FmeTypeRequestDTO } from './dto/fmeTypeRequestDTO.model';
 import { FmeTypeResponseDTO } from './dto/fmeTypeResponseDTO.model';
 import { ReassignFmeRequestDTO } from './dto/reassignFmeRequestDTO.model';
 import { FmeTypeToRptTypeRelListResponseDTO } from './dto/fmeTypeToRptTypeRelListResponseDTO.model';
+import { RITransactListResponseDTO } from './dto/rITransactListResponseDTO.model';
+import { RICriteriaRequestDTO } from './dto/rICriteriaRequestDTO.model';
+import { RiRecordDeleteRequestDTO } from './dto/riRecordDeleteRequestDTO.model';
+import { RIFirstArticleResponseDTO } from './dto/rIFirstArticleResponseDTO.model';
+import { RICriteriaAuxRequestDTO } from './dto/rICriteriaAuxRequestDTO.model';
+import { RIFirstArticleRequestDTO } from './dto/rIFirstArticleRequestDTO.model';
+import { RiResultSaveRequestDTO } from './dto/riResultSaveRequestDTO.model';
+import { RiResultSaveResponseDTO } from './dto/riResultSaveResponseDTO.model';
+import { RIPurchaseDetailResponseDTO } from './dto/rIPurchaseDetailResponseDTO.model';
+import { SiCreateBeginRequestDTO } from './dto/siCreateBeginRequestDTO.model';
+import { SiCreateBeginResponseDTO } from './dto/siCreateBeginResponseDTO.model';
+import { RIListResponseDTO } from './dto/rIListResponseDTO.model';
 
 
 const HTTP = new WeakMap();
@@ -8476,6 +8488,50 @@ export class AngularDataService {
         return this.doPut<WorkOrderApprovalValidationResponseDTO>("wo/workOrderApprovalValidate", params);
     }
 
+    updateRiIdentificationRecord(params: RIIdentificationRecordDTO) {
+        return this.doPut<RIIdentificationRecordDTO>("ri/updateRiIdentRecord", params);
+    }
+
+    createRiIdentificationRecord(params: RIIdentificationRecordDTO) {
+        return this.doPut<RIIdentificationRecordDTO>('ri/createRiIdentRecord', params);
+    }
+
+    saveRITransactList(params: RITransactListRequestDTO) {
+        return this.doPut<RITransactListResponseDTO>("ri/saveRiTransactList", params);
+    }
+
+    getRiCriteriaList(params: RICriteriaRequestDTO) {
+        return this.doPut<RICriteriaListResponseDTO>("ri/getRiCriteriaList", params);
+    }
+
+    deleteOrReactivateRiRecord(params: RiRecordDeleteRequestDTO) {
+        return this.doPut<BaseDTO>("ri/deleteOrReactivateRiRecord", params);
+    }
+
+    riGetRiFirstArticle(params: RICriteriaAuxRequestDTO) {
+        return this.doPut<RIFirstArticleResponseDTO>("ri/getRiFirstArticle", params);
+    }
+
+    riSaveRiFirstArticle(params: RIFirstArticleRequestDTO) {
+        return this.doPut<RIFirstArticleResponseDTO>("ri/saveRiFirstArticle", params);
+    }
+
+    riGetPurchasingDetail(params: RICriteriaAuxRequestDTO) {
+        return this.doPut<RIPurchaseDetailResponseDTO>('ri/getPurchasingDetail', params);
+    }
+
+    riReverseRiRecord(params: RIIdentificationRequestDTO) {
+        return this.doPut<RIIdentificationRecordDTO>('ri/reverseRiRecord', params);
+    }
+
+    saveRiResult(params: RiResultSaveRequestDTO) {
+        return this.doPut<RiResultSaveResponseDTO>('ri/saveRiResult', params);
+    }
+
+    getSIConfig(params: SiCreateBeginRequestDTO) {
+        return this.doPut<SiCreateBeginResponseDTO>('Si/createBegin', params);
+    }
+
 
     getWorkOrderNotes(params: WorkOrderNotesRequestDTO) {
         return this.doPut<WorkOrderNotesResponseDTO>('wo/getWorkOrderNotes', params);
@@ -8838,6 +8894,10 @@ export class AngularDataService {
 
     deleteFme(params: FmeDeleteRequestDTO) {
         return this.doPut<BaseDTO>('fme/delete', params);
+    }
+
+    queryRIList(params: QueryRequestDTO) {
+        return this.doPut<RIListResponseDTO>("ri/queryRIList", params);
     }
 }
 
