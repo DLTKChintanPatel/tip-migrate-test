@@ -297,7 +297,7 @@ export class ShopFloorExecutionService {
         return this.angularDataService.getSfeClockState(params);
     }
 
-    saveSFSessionVars(params: UserSettingsResponseDTO) {
+    saveSFSessionVars(params: UserSettingsRequestDTO) {
         return this.angularDataService.saveSFSessionVars(params).pipe(map(response => response.body));
     }
 
@@ -554,6 +554,10 @@ export class ShopFloorExecutionService {
         return this.angularDataService.getTcmImSetup(params).pipe(map(response => response.body));
     }
 
+    getSFSessionVars(params: UserSettingsRequestDTO) {
+        return this.angularDataService.getSFSessionVars(params).pipe(map(response => response.body));
+    }
+
 
     getWitnessHistListGridColumns(lang: Map<string, string>): TipGridColumn[] {
         let columns: TipGridColumn[] = [
@@ -591,7 +595,7 @@ export class ShopFloorExecutionService {
         return columns;
     }
 
-    getOpListGridColumns(lang: Map<string, string>) {
+    getOpListGridColumns(lang: Map<string, string>): TipGridColumn[] {
         let columns: TipGridColumn[] = [
             {
                 "alignment": 'center',

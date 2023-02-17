@@ -6,21 +6,14 @@ import lodash from "lodash";
 import $log from 'hlog';
 import { SfeClock } from "../../common/dataservice/domain/sfeClock.model";
 import { TipQaUiElement } from "../tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
+import { SfeListInfo, ListQueryType, ShopFloorWorkOrderStep, ShopFloorOperationInfo, ShopFloorWorkOrderItem } from "./shopFloorExecution.types";
+import { BasicDropdownElement } from "../../types/tipBasicTypes";
+import { TipGridDataSource } from "../tipBasicComponents/grid/gridDataSource.util";
+import { GridHelper } from "../tipBasicComponents/grid/gridHelper.util";
+import { WORK_ORDER_FIND_FORM_CONTEXT } from "./shopFloorExecution.enums";
+import { ShopFloorExecutionComponent } from "./shopFloorExecution.component";
 
 export type DmDomainEvents = "PROCESS_DM" | "BATCH_LOCKED" | "OP_STEP_READONLY_LOGIC_CHANGED";
-
-export type SfeListInfo<T> = {
-    "queryType"?: string,
-    "query"?: string,
-    "recordIndex"?: number
-    "gridController"?: string,
-    "gridConfig"?: TipGridConfig<T>,    
-    "gridData"?: T[],   
-    "gridContainer"?: string,
-    "gridResults"?: T[],    
-    "selectedListRow"?: T,
-    "genericName"?: GRID_CONTAINERS_GENERIC_NAMES
-}
 
 const TIC: WeakMap<any, any> = new WeakMap();
 
@@ -43,33 +36,35 @@ export class ShopFloorExecutionDomain extends EventQueueService<DmDomainEvents,a
     showSfeHeader: boolean;
     isOperationAccesible: boolean;
     fullScreenDisable: boolean;
-    currentOperationInfo: any;
-    selectedWorkOrderData: any;
+    currentOperationInfo: ShopFloorOperationInfo;
+    selectedWorkOrderData: ShopFloorWorkOrderItem;
     currentTestInspection: any;
     failedOpSerialNumbers: any;
     openNcSerialNumbers: any;
     failedPreReleaseMaterialSerialNumbers: any;
     snPwadmin: any;
     tcmSetup: any;
-    infoTI: SfeListInfo<any>;
-    infoWORoute: SfeListInfo<any>;
-    current: SfeListInfo<any>;
-    infoWO: SfeListInfo<any>;
+    infoTI: SfeListInfo<ShopFloorWorkOrderItem>;
+    infoWORoute: SfeListInfo<ShopFloorWorkOrderItem>;
+    current: SfeListInfo<ShopFloorWorkOrderItem>;
+    infoWO: SfeListInfo<ShopFloorWorkOrderItem>;
+    listQuery: ListQueryType;
     snSetup: any;
     sfePwAdmin: any;
     sfeList: any;
     sfeInstructionData: any;
     sfeOperationNotesData: any;
-    originalOperationGridData: any[];
-    opGridResults: any[];
+    originalOperationGridData: ShopFloorWorkOrderStep[];
+    opGridResults: ShopFloorWorkOrderStep[];
     opGridController: string;
     sfeOperationsListGenericName: string;
-    opResIndex: any;
+    QEChoice: string;
+    opResIndex: number;
     ipInspectionRecordGridData: any[];
     testInspectRecordGridData: any[];
     nonconformanceGridData: any[];
     traceableConfigGridData: any[];
-    QEChoices: any[];
+    QEChoices: BasicDropdownElement[];
     quickQueryEntry: boolean;
     opGridContainer: string;
     travelerReportGridConfig: TipGridConfig<any>;
@@ -135,6 +130,33 @@ export class ShopFloorExecutionDomain extends EventQueueService<DmDomainEvents,a
     stateChangeGoingState: string;
     stateChangeParam: any;
     allowGroupManagementOperation: boolean;
+    canInitiateOp: boolean;
+    woIsActive: boolean;
+    completionDisabled: boolean;
+    shopDataDisabled: boolean;
+    clockOnDisable: boolean;
+    viewTimeDisabled: boolean;
+    serialNumbersDisabled: boolean;
+    customElementsUpdated: boolean;
+    selectedWoHasLessSerialThanOrderQty: boolean;
+    isBatchRecordEdited: boolean;
+    headerWorkOrder: string;
+    headerOrderQuantity: number;
+    headerPartNumber: string;
+    clockStatePromise: Promise<void>;
+    assignedSerialNumbers: any[];
+    stepsToDisable: any[];
+    opGridDataSource: TipGridDataSource<ShopFloorWorkOrderStep>;
+    opGridHelper: GridHelper;
+    opGridConfig: TipGridConfig<ShopFloorWorkOrderStep>;
+    stepsToColor: {stepOrder: number, stepOrderSub: number}[];
+    stepsToColorGroups: {stepOrder: number, stepOrderSub: number}[];
+    workOrderFindFormContext: WORK_ORDER_FIND_FORM_CONTEXT;
+    opCodeForGroup: string;
+    sfSessionVarsPromise: Promise<void>;
+    prevWo: string;
+    parentScope: ShopFloorExecutionComponent;
+    orderQty: number;
     
     constructor() {
         super();
@@ -288,27 +310,27 @@ export class ShopFloorExecutionDomain extends EventQueueService<DmDomainEvents,a
         this.sfeOperationNotesData = null;
     }
 
-    setCurrentGridResults(results: any[]): void{
+    setCurrentGridResults(results: ShopFloorWorkOrderItem[]): void{
         this.current.gridResults = results;
     }
 
-    getCurrentGridResults(): any[] {
+    getCurrentGridResults(): ShopFloorWorkOrderItem[] {
         return this.current.gridResults;
     }
 
-    setOpCurrentGridResults(results: any[]): void {
+    setOpCurrentGridResults(results: ShopFloorWorkOrderStep[]): void {
         this.opGridResults = results;
     }
 
-    getOpCurrentGridResults(): any[] {
+    getOpCurrentGridResults(): ShopFloorWorkOrderStep[] {
         return this.opGridResults;
     }
 
-    getSelectedListRow(): any {
+    getSelectedListRow(): ShopFloorWorkOrderItem {
         return this.current.selectedListRow;
     }
 
-    setSelectedListRow(selectedListRow: any): void {
+    setSelectedListRow(selectedListRow: ShopFloorWorkOrderItem): void {
         this.current.selectedListRow = selectedListRow;
     }
 
@@ -316,7 +338,7 @@ export class ShopFloorExecutionDomain extends EventQueueService<DmDomainEvents,a
         return this.current.queryType;
     }
 
-    setQueryType (qt) {
+    setQueryType(qt: string) {
         if (qt == "SFE_WO" && this.current != this.infoWO) {
             this.current = this.infoWO;
         }
@@ -438,6 +460,26 @@ export class ShopFloorExecutionDomain extends EventQueueService<DmDomainEvents,a
         let message = this.preventionMessageForLessSerialInWoThenRequired.replace("%1%", numberOfAssignedSerials.toString());
         message = message.replace("%2%", workOrderQty.toString());
         return message;
+    }
+
+    getOriginalOperationGridData(): ShopFloorWorkOrderStep[] {
+        return this.originalOperationGridData;
+    }
+
+    getCurrentSelectedOp(): ShopFloorWorkOrderStep {
+        return this.currentOperationInfo.woOperationStepRecord;
+    }
+
+    getCurrentOpIndex(): number {
+        return this.opResIndex;
+    }
+
+    setCurrentSelectedOp(currentOp: ShopFloorWorkOrderStep): void {
+        this.currentOperationInfo.woOperationStepRecord = currentOp;
+    }
+
+    setCurrentOpIndex(index: number): void {
+        this.opResIndex = index;
     }
 
     clearInfoWo(): void {

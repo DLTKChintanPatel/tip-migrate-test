@@ -2048,6 +2048,8 @@ import { WoOpStepRelResponseDTO } from './dto/woOpStepRelResponseDTO.model';
 import { validatePartNumAndPopulateRequestDTO } from './dto/validatePartNumAndPopulateRequestDTO.model';
 import { validatePartNumAndPopulateResponseDTO } from './dto/validatePartNumAndPopulateResponseDTO.model';
 import { GetSfePriorityRequestDTO } from './dto/getSfePriorityRequestDTO.model';
+import { GetWorkOrderOperationStepsForMassUpdateRequestDTO } from './dto/getWorkOrderOperationStepsForMassUpdateRequestDTO.model';
+import { SFETraceableItemListResponseDTO } from './dto/sFETraceableItemListResponseDTO.model';
 
 
 const HTTP = new WeakMap();
@@ -8612,7 +8614,7 @@ export class AngularDataService {
         return this.currentOperationInfo;
     }
 
-    saveSFSessionVars(params: UserSettingsResponseDTO) {
+    saveSFSessionVars(params: UserSettingsRequestDTO) {
         return this.doPut<UserSettingsResponseDTO>('sf/setSessionVars', params);
     }
 
@@ -8836,6 +8838,22 @@ export class AngularDataService {
 
     setSfeOperationQuickGridData(data) {
         this.sfeOperationQuickGridData = data;
+    }
+
+    getSFSessionVars(params: UserSettingsRequestDTO) {
+        return this.doPut<UserSettingsResponseDTO>('sf/getSessionVars', params);
+    }
+
+    changeWorkOrderStatusToWIPIfRel(params: GetWorkOrderOperationStepsForMassUpdateRequestDTO) {
+        return this.doPut<BaseDTO>('sf/changeWorkOrderStatusToWIPIfRel', params);
+    }
+
+    getSFEWorkOrderList(params: QueryRequestDTO) {
+        return this.doPut<SFEWorkOrderListResponseDTO>('sf/getWorkOrderList', params);
+    }
+
+    getSFETraceableItemList(params: QueryRequestDTO) {
+        return this.doPut<SFETraceableItemListResponseDTO>('sf/getTraceableItemList', params);
     }
 
 

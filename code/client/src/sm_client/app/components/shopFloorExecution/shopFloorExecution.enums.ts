@@ -1,4 +1,4 @@
-import { TipBooleanType } from "../../types/tipBasicTypes";
+import { TipBooleanType, TipLanguageElementType } from "../../types/tipBasicTypes";
 
 export enum WORK_ORDER_FIND_FORM_CONTEXT {
     TRACEABILITY_MULTIPLE_WORK_ORDER = "TRACEABILITY_MULTIPLE_WORK_ORDER"
@@ -17,3 +17,36 @@ export const softwareTypes: {ID: string, Name: string, SOFTREQ: TipBooleanType}[
     { "ID": 'C', "Name": "CSC", "SOFTREQ": 'T' },
     { "ID": 'I', "Name": "CSCI", "SOFTREQ": 'T' }
 ];
+
+
+export const QEBase: TipLanguageElementType[] = [
+    {
+        "key":     "WO",
+        "display": "WORK_ORDER"
+    },
+    {
+        "key":     "SN",
+        "display": "SERIAL_NUMBER"
+    },
+    {
+        "key":     "PN",
+        "display": "PART_NUMBER"
+    },
+    {
+        "key":     "LO",
+        "display": "LAST_OP_CODE"
+    },
+    {
+        "key":     "NO",
+        "display": "NEXT_OP_CODE"
+    }, {
+        "key":     "PLN",
+        "display": "PLAN_NUMBER"
+    }, {
+        "key":     "PLR",
+        "display": "PLAN_REVISION"
+    }, {
+        "key":     "LC",
+        "display": "LOT_CODE"
+    }
+  ];

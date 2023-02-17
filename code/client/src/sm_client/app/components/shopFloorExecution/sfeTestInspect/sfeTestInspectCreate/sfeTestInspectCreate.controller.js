@@ -1431,7 +1431,7 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
 
     getFinalClockState() {
         let self = this;
-        this.clockStatePromise = this.dataService.getSfeClockState().then(data => {
+        this.domain.clockStatePromise = this.dataService.getSfeClockState().then(data => {
             $log.info('getClockState: ', data);
             if (data.data.message) {
                 self.warningMessage = self.getVariMessage(data.data.message);

@@ -24,6 +24,7 @@ import { SfeWorkOrderDTO } from 'src/sm_client/app/common/dataservice/dto/sfeWor
 export class WorkOrderFindFormComponent implements OnInit {
 	@Input() lang: any;
     @Output() onOkClicked= new EventEmitter<WorkOrderFindFormEvent>();
+    @Output() onOkClickedMultiple= new EventEmitter<WorkOrderFindFormListEvent>();
     @Output() onChildOkClicked= new EventEmitter<any>();
     @Output() onCancelClicked= new EventEmitter<any>();
     multiSelect: boolean = false;
@@ -322,8 +323,10 @@ export class WorkOrderFindFormComponent implements OnInit {
         let selectedRecord = this.multiSelect? this.findFormGridComponent.getSelectedRows() : this.findFormGridComponent.getSelectedRows()[0];
         if (this.context === 'child') {
             this.onChildOkClicked.emit(selectedRecord);
-        } else {
+        } else if (this.context === 'parent') {
             this.onOkClicked.emit(selectedRecord);
+        } else {
+            this.onOkClickedMultiple.emit(selectedRecord);
         }
         
         this.findFormComponent.hideFindForm();
