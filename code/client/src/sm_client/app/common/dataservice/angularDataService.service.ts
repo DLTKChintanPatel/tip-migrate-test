@@ -2050,6 +2050,8 @@ import { validatePartNumAndPopulateResponseDTO } from './dto/validatePartNumAndP
 import { GetSfePriorityRequestDTO } from './dto/getSfePriorityRequestDTO.model';
 import { GetWorkOrderOperationStepsForMassUpdateRequestDTO } from './dto/getWorkOrderOperationStepsForMassUpdateRequestDTO.model';
 import { SFETraceableItemListResponseDTO } from './dto/sFETraceableItemListResponseDTO.model';
+import { WOStatusRequestDTO } from './dto/wOStatusRequestDTO.model';
+import { WOStatusResponseDTO } from './dto/wOStatusResponseDTO.model';
 
 
 const HTTP = new WeakMap();
@@ -8854,6 +8856,22 @@ export class AngularDataService {
 
     getSFETraceableItemList(params: QueryRequestDTO) {
         return this.doPut<SFETraceableItemListResponseDTO>('sf/getTraceableItemList', params);
+    }
+
+    getSpecificWOStatus(workOrder: string, operationCode: string, stepOrder: string, subStepOrder: string, serials: string[], partNum: string, isSerialized: boolean) {
+        const userData = this.getUser().getUserData();
+        const request: WOStatusRequestDTO = {
+            "businessUnit":       userData.businessUnit,
+            "masterBusinessUnit": userData.masterBusinessUnit,
+            "orderNum":           workOrder,
+            "operation":          operationCode,
+            "stepOrder":          stepOrder,
+            "subStepOrder":       subStepOrder,
+            "serials":            serials,
+            "partNum":            partNum,
+            "isSerialized":       isSerialized
+        };
+        return this.doPut<WOStatusResponseDTO>('getWOStatus', request);
     }
 
 

@@ -1,4 +1,5 @@
 import { Injectable } from "@angular/core";
+import { map } from "rxjs/operators";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { TipGridColumn } from "../../tipBasicComponents/grid/grid.types";
 
@@ -8,6 +9,10 @@ import { TipGridColumn } from "../../tipBasicComponents/grid/grid.types";
 export class SfeOrderStatusService {
     constructor(private angularDataService: AngularDataService) {
 
+    }
+
+    getSpecificWOStatus(workOrder: string, operationCode: string, stepOrder: string, subStepOrder: string, serials: string[], partNum: string, isSerialized: boolean) {
+        return this.angularDataService.getSpecificWOStatus(workOrder, operationCode, stepOrder, subStepOrder, serials, partNum, isSerialized).pipe(map(response => response.body));
     }
 
     getIPInspectRecordDetailColumns(lang: Map<string, string>): TipGridColumn[]{

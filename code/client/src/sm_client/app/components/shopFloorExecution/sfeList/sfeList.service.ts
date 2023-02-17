@@ -2,6 +2,7 @@ import { Injectable } from "@angular/core";
 import { map } from "rxjs/operators";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { CustomElementSaveRequestDto } from "src/sm_client/app/common/dataservice/dto/customElementSaveRequestDto.model";
+import { ModuleSetupRequestDTO } from "src/sm_client/app/common/dataservice/dto/moduleSetupRequestDTO.model";
 import { TestInspectListRequestDTO } from "src/sm_client/app/common/dataservice/dto/testInspectListRequestDTO.model";
 import { UpdateWorkOrderOperationStepsRequestDTO } from "src/sm_client/app/common/dataservice/dto/updateWorkOrderOperationStepsRequestDTO.model";
 import { TipGridColumn } from "../../tipBasicComponents/grid/grid.types";
@@ -12,6 +13,10 @@ import { TipGridColumn } from "../../tipBasicComponents/grid/grid.types";
 export class SfeListService {
     constructor(private angularDataService: AngularDataService) {
 
+    }
+
+    getModuleSetupData(params: ModuleSetupRequestDTO) {
+        return this.angularDataService.getModuleSetupData(params).pipe(map(response => response.body));
     }
 
     getListGridColumnsTI(lang: Map<string, string>): TipGridColumn[] {

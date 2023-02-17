@@ -2,7 +2,6 @@ import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular
 import { ShopFloorExecutionCommonController, TRANSPARENT_IMAGE } from './shopFloorExecutionCommon.controller';
 import { NotificationService } from '../../common/notification/notification.svc';
 import tcDetailService from '../traceableConfiguration/tcDetail/tcDetail.svc';
-import { ShopFloorExecutionDomain } from './shopFloorExecution.domain';
 import { ShopFloorExecutionService } from "./shopFloorExecution.service";
 import { TipSharedService } from '../../sharedTools/tipSharedService.service';
 import MessageDialogBoxService from '../messageDialogBox/messageDialogBox.service';
@@ -11,7 +10,7 @@ import $log from 'hlog';
 import { showModal } from '../../utils/htmlComponentUtils';
 import { AngularDataService } from '../../common/dataservice/angularDataService.service';
 import { TipQaUiElement } from '../tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
-import { TipAttachmentSettings } from '../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { TipAttachmentBarComponent, TipAttachmentSettings } from '../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import lodash from 'lodash';
 import { generateRecordLockInfoMessage, createRecordLockSubscriptionTopic } from "../../utils/recordLockUtils";
 import { CleanUpEvents, StateTransitionInfo } from "../baseComponent.controller";
@@ -35,6 +34,12 @@ import { UserSettingsResponseDTO } from '../../common/dataservice/dto/userSettin
 import { UserSettingsRequestDTO } from '../../common/dataservice/dto/userSettingsRequestDTO.model';
 import { pwAdminRequestDTO } from '../../common/dataservice/dto/pwAdminRequestDTO.model';
 import { SfePwadmin } from '../../common/dataservice/domain/sfePwadmin.model';
+import { DxHtmlEditorComponent } from 'devextreme-angular';
+import { GridComponent } from '../tipBasicComponents/grid/grid.component';
+import ItemMasterControl from '../codeMaintenance/itemMaster/itemMasterControl/itemMasterControl.controller';
+import { ItemMasterControlFindFormComponent } from '../common/findFormAngular/itemMasterControlForm/itemMasterControlForm.component';
+import { GridHelper } from '../tipBasicComponents/grid/gridHelper.util';
+
 
 @Component({
     selector: 'shop-floor-execution',
@@ -48,7 +53,9 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     completionsVisible: boolean = false;
     viewTimeGridContainer: string = "viewTimeGridContainer";
     skillLevelInfoGridContainer: string = "skillLevelInfoGridContainer";
+    skillLevelInfoGridGenericName: string = "skillLevelInfoGridGenericName";
     serialNumbersGridContainer: string = "serialNumbersGridContainer";
+    serialNumberGridGenericName: string = "serialNumbersGridGenericName";
     shopToolsGridContainer: string = "shopToolsGridContainer";
     sfeRequiredToolListingGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
     invItemNumberGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
@@ -185,6 +192,38 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     alternate: string;
     dateCompletionScheduled: string;
     routeRevision: number;
+
+    skillLevelInfoGridHelper: GridHelper;
+    serialNumberGridHelper: GridHelper;
+
+    @ViewChild('sfHeaderTextId') sfeHeaderTextContainerComponet: DxHtmlEditorComponent;
+
+    @ViewChild('workOrderAttachment') workOrderAttachmentComponent: TipAttachmentBarComponent;
+    @ViewChild('skillLevelResultAttachment') skillLevelResultAttachmentComponent: TipAttachmentBarComponent;
+    @ViewChild('dataSegmentResultAttachment') dataSegmentResultAttachmentComponent: TipAttachmentBarComponent;
+    @ViewChild('operationNoteAttachment') operationNoteAttachmentComponent: TipAttachmentBarComponent;
+    @ViewChild('actionItemAttachment') actionItemAttachmentComponent: TipAttachmentBarComponent;
+    @ViewChild('resolutionAttachment') resolutionAttachmentComponent: TipAttachmentBarComponent;
+    @ViewChild('actionItemHistAttachment') actionItemHistAttachmentComponent: TipAttachmentBarComponent;
+    @ViewChild('resolutionHistAttachment') resolutionHistAttachmentComponent: TipAttachmentBarComponent;
+    @ViewChild('witnessCommentAttachment') witnessCommentAttachmentComponent: TipAttachmentBarComponent;
+    @ViewChild('witnessHistAttachment')   witnessHistAttachmentComponent: TipAttachmentBarComponent;
+    @ViewChild('viewOverrideAttachment')  viewOverrideAttachmentComponent: TipAttachmentBarComponent;
+    @ViewChild('lowerLevelAttachment')   lowerLevelAttachmentComponent: TipAttachmentBarComponent;
+    @ViewChild('instructionAttachment')   instructionAttachmentComponent: TipAttachmentBarComponent;
+
+    @ViewChild('sfeOperationQuickGrid') sfeOperationQuickDataGrid: GridComponent;
+    @ViewChild('skillLevelInfoGrid') skillLevelInfoDataGrid: GridComponent;
+    @ViewChild('serialNumberGrid') serialNumbersDataGrid: GridComponent;
+    
+
+
+    @ViewChild(ItemMasterControlFindFormComponent) set itemMasterControlFindFormInit(element: ItemMasterControlFindFormComponent) {
+        this.domain.itemMasterControlFindFormComponent.componentSetter(element);
+    }
+
+
+
 
     constructor(shopfloorexecutiondomain: ShopFloorExecutionDomain, shopFloorExecutionService: ShopFloorExecutionService, 
             tipSharedService: TipSharedService, private tcDetailService: tcDetailService, notificationService: NotificationService) {
@@ -461,6 +500,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             this.domain.setCurrentSelectedOp.bind(this.domain),
             this.domain.setCurrentOpIndex.bind(this.domain),
         );
+        this.domain.sfeOperationQuickDataGrid = this.sfeOperationQuickDataGrid;
     }
 
     activate(): void {

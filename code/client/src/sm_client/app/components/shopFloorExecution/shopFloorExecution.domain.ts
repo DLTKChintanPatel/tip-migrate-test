@@ -12,6 +12,11 @@ import { TipGridDataSource } from "../tipBasicComponents/grid/gridDataSource.uti
 import { GridHelper } from "../tipBasicComponents/grid/gridHelper.util";
 import { WORK_ORDER_FIND_FORM_CONTEXT } from "./shopFloorExecution.enums";
 import { ShopFloorExecutionComponent } from "./shopFloorExecution.component";
+import { GridHelper } from "../tipBasicComponents/grid/gridHelper.util";
+import { GridComponent } from "../tipBasicComponents/grid/grid.component";
+import { LazyLoadedChildHelper } from "../../sharedTools/LazyLoadedChildHelper";
+import { ItemMasterControlFindFormComponent } from "../common/findFormAngular/itemMasterControlForm/itemMasterControlForm.component";
+
 
 export type DmDomainEvents = "PROCESS_DM" | "BATCH_LOCKED" | "OP_STEP_READONLY_LOGIC_CHANGED";
 
@@ -158,6 +163,12 @@ export class ShopFloorExecutionDomain extends EventQueueService<DmDomainEvents,a
     parentScope: ShopFloorExecutionComponent;
     orderQty: number;
     
+    sfeOperationQuickGridHelper: GridHelper;
+    sfeOperationQuickDataGrid: GridComponent;
+
+    itemMasterControlFindFormComponent = new LazyLoadedChildHelper<ItemMasterControlFindFormComponent>();
+
+
     constructor() {
         super();
         this.clear();
