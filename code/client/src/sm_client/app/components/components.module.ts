@@ -120,6 +120,8 @@ import { CommonCalibrationModule } from "./codeMaintenance/commonCalibrationAngu
 import { IpInspectModule } from "./ipInspect/ipInspect.module";
 import { CharManagementModule } from "./charManagement/charManagement.module";
 import {ItemMasterModule} from "./codeMaintenance/itemMaster/itemMaster.module";
+import { RiCommonCriteriaModule } from "./riAdministration/riCommonCriteria/riCommonCriteria.module";
+
 
 @NgModule({
   imports: [
@@ -246,6 +248,7 @@ import {ItemMasterModule} from "./codeMaintenance/itemMaster/itemMaster.module";
     CharManagementModule,
     FailureModeEffectsModule,
     ItemMasterModule,
+    RiCommonCriteriaModule,
   ],
   entryComponents: []
 })
