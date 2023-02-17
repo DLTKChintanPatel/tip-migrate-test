@@ -1922,7 +1922,6 @@ import { MinStepSnResponseDTO } from './dto/minStepSnResponseDTO.model';
 import { GWorkOrderOperationSteps } from './domain/gWorkOrderOperationSteps.model';
 import { UpdateWorkOrderOperationStepsRequestDTO } from './dto/updateWorkOrderOperationStepsRequestDTO.model';
 import { ReverseOpStatusResponseDTO } from './dto/reverseOpStatusResponseDTO.model';
-import { SFEInstructionDataRequestDTO } from './dto/sFEInstructionDataRequestDTO.model';
 import { SFEInstructionDataResponseDTO } from './dto/sFEInstructionDataResponseDTO.model';
 import { TcConfigListResponseDTO } from './dto/tcConfigListResponseDTO.model';
 import { TcListRequestDTO } from './dto/tcListRequestDTO.model';
@@ -1952,7 +1951,6 @@ import { GetCustomElementsInBatchResponseDTO } from './dto/getCustomElementsInBa
 import { ValidateInventoryForSingleUseItemNumberRequestDTO } from './dto/validateInventoryForSingleUseItemNumberRequestDTO.model';
 import { ValidateInventoryForSingleUseItemNumberResponseDTO } from './dto/validateInventoryForSingleUseItemNumberResponseDTO.model';
 import { GWorkOrders } from './domain/gWorkOrders.model';
-import { snSetupResponseDTO } from './dto/snSetupResponseDTO.model';
 import { WorkOrderOperationRequestDTO } from './dto/workOrderOperationRequestDTO.model';
 import { WorkOrderOperationsListResponseDTO } from './dto/workOrderOperationsListResponseDTO.model';
 import { AssignedSerialNumberForWorkOrderResponseDTO } from './dto/assignedSerialNumberForWorkOrderResponseDTO.model';
@@ -9418,10 +9416,6 @@ export class AngularDataService {
             "loginId":      loginId
         };
         return this.doPut<boolean>('reverseNonconformance', params, true);
-    }
-
-    getSnSetup() {
-        return this.doPut<snSetupResponseDTO>('sf/snSetup');
     }
 
     getIpInspectionDetailsMemo(qryParms: InspectionMemoRequestDTO) {
