@@ -52,6 +52,7 @@ import { GCauseCodes } from "../../common/dataservice/domain/gCauseCodes.model";
 import { GCaCode } from "../../common/dataservice/domain/gCaCode.model";
 import { CaHumanFactorCategory } from "../../common/dataservice/domain/caHumanFactorCategory.model";
 import { SupplierRestrictionObj } from "../../types/tipBasicTypes";
+import { uiLayoutUtils } from "../../utils/uiLayoutUtils";
 
 export type CaLineAny = CalineD & CalineCaCo & CalineCls;
 
@@ -912,6 +913,14 @@ export class CorrectiveActionCommonController extends BaseComponentController {
         return Promise.all(promiseList).then(() => {
             return;
         });
+    }
+
+    disableIconsForViewOnlyUsers(allElements: TipQaUiElement[][]) {
+        if (this.isFromCaUIConfig && this.userData.menuAccessMap.NCfrmNcType372.accessType != "E") {
+            allElements.forEach(elements => {
+                uiLayoutUtils.disableValidationIcons(elements);
+            });
+        }
     }
 
 	loadCustomElementDataForLine (lineIndex?: number, elementIdList?: number[], caLines?: CaLineAny[], caLetter?: string): Promise<void> {

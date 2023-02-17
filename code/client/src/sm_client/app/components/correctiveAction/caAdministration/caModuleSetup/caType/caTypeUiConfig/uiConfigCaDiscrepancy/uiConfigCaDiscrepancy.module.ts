@@ -9,11 +9,11 @@
 //     FormsModule,
 //     UIRouterModule.forChild({
 //       states: [
-//         caTypeUiConfigCaIdentificationState
+//         caTypeUiConfigCaDiscrepancyState
 //       ]
 //     }),
 //   ],
 // })
-// class caTypeUiConfigCaIdentificationModule { }
+// class caTypeUiConfigCaDiscrepancyModule { }
 
-// export { caTypeUiConfigCaIdentificationModule };
+// export { caTypeUiConfigCaDiscrepancyModule };
