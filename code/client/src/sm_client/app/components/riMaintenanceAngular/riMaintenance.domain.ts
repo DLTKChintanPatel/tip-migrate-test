@@ -6,7 +6,8 @@ import lodash from 'lodash';
 import { EventQueueService } from '../../appEvent/event.queue.service';
 import { SerialNumberRangeRequestDTO } from '../../common/dataservice/dto/serialNumberRangeRequestDTO.model';
 import { ByPartNumber } from '../supplierManagement/viewMonthlyResults/byPartNumber/byPartNumber.component';
-export type RiMaintenanceDomainEventTypes = "UPDATE_LANG";
+export type RiMaintenanceDomainEventTypes = "UPDATE_LANG" | "RI_MAINTENANCE_RECORD_CHANGED" | "CANCEL_RI_MAINTENANCE_CHANGES" | "RI_MAINTENANCE_RECORD_DELETED" | "RI_MAINTENANCE_INITIALIZE_LAYOUT"
+                                              |"RELOAD_CRITERIA_TAB" | "RI_MAINTENANCE_RECORD_CHANGED";
 export class RiMaintenanceDomain extends EventQueueService<RiMaintenanceDomainEventTypes, any> implements DomainInterface{
     isScreenReadOnly: boolean;
     riSetup:any;
@@ -26,7 +27,6 @@ export class RiMaintenanceDomain extends EventQueueService<RiMaintenanceDomainEv
     displayLabelID:any;
     suffixFocusId:string;
     uiLayout:any;
-    savedDataConfirmMsgs:any;
     isDateDetailTabEdited:boolean;
     initiationCriteria:boolean;
     previewCriteria:boolean;

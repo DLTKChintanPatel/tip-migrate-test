@@ -1,16 +1,27 @@
 // LINT_TAG B59D9DF2C958A68AAFA16B94032678EDA318FA645115A2426681938C9997B8E0
 'use strict';
 import $log from 'hlog';
-import ComponentController from '../components.controller';
 import { openSourceCreateModal } from '../sourceInspection/sourceCreate/sourceCreate.controller';
 import lodash from 'lodash';
 import { riMaintenanceCommonController } from './riMaintenanceCommon.controller';
 import { ReceivingInspectionService } from './riMaintenance.service';
 import { RiMaintenanceDomain } from './riMaintenance.domain';
 import { TipSharedService } from '../../sharedTools/tipSharedService.service';
-import { OnDestroy, OnInit } from '@angular/core';
-
-export class RiMaintenance extends riMaintenanceCommonController implements OnInit,OnDestroy {
+import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { LazyLoadedChildHelper } from '../../sharedTools/LazyLoadedChildHelper';
+import { WarehouseFindFormComponent } from '../common/findFormAngular/warehouseFindForm/warehouseFindForm.component';
+import { PartNumberFindFormComponent } from '../common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
+import { PartGroupFindFormComponent } from '../common/findFormAngular/partGroupFindForm/partGroupFindForm.component';
+import { CommodityFindFormComponent } from '../common/findFormAngular/commodityFindForm/commodityFindForm.component';
+import { SupplierFindFormComponent } from '../common/findFormAngular/supplierFindForm/supplierFindForm.component';
+import { ManufacturerFindFormComponent } from '../common/findFormAngular/manufacturerFindForm/manufacturerFindForm.component';
+import { CustomerFindFormComponent } from '../common/findFormAngular/customerFindForm/customerFindForm.component';
+import { PartFamilyFindFormComponent } from '../common/findFormAngular/partFamilyFindForm/partFamilyFindForm.component';
+@Component({
+	selector: 'ri-Maintenance-Component',
+	templateUrl: './riMaintenance.html'
+  })
+export class RiMaintenanceComponent extends riMaintenanceCommonController implements OnInit,OnDestroy {
 
     domain:RiMaintenanceDomain;
     riMaintenanceService: ReceivingInspectionService;
@@ -20,6 +31,42 @@ export class RiMaintenance extends riMaintenanceCommonController implements OnIn
     userAcceptedWarnings:string[];
     validData:boolean;
     confirmMessage:string;
+    transactList:any[];
+    warehouseFindForm = new LazyLoadedChildHelper<WarehouseFindFormComponent>();
+    @ViewChild(WarehouseFindFormComponent) set WarehouseFindFormInit(e: WarehouseFindFormComponent) {
+        this.warehouseFindForm.componentSetter(e);
+    }
+
+    partNumberFindForm = new LazyLoadedChildHelper<PartNumberFindFormComponent>();
+    @ViewChild(PartNumberFindFormComponent) set PartNumberFindFormInit(e: PartNumberFindFormComponent) {
+        this.partNumberFindForm.componentSetter(e);
+    }
+
+    CommodityFindForm = new LazyLoadedChildHelper<CommodityFindFormComponent>();
+    @ViewChild(CommodityFindFormComponent) set PartGroupFindFormInit(e: CommodityFindFormComponent) {
+        this.CommodityFindForm.componentSetter(e);
+    }
+
+    supplierFindForm = new LazyLoadedChildHelper<SupplierFindFormComponent>();
+    @ViewChild(SupplierFindFormComponent) set SupplierFindFormInit(e: SupplierFindFormComponent) {
+        this.supplierFindForm.componentSetter(e);
+    }
+
+    manufacturerFindForm = new LazyLoadedChildHelper<ManufacturerFindFormComponent>();
+    @ViewChild(ManufacturerFindFormComponent) set ManufacturerFindFormInit(e: ManufacturerFindFormComponent) {
+        this.manufacturerFindForm.componentSetter(e);
+    }
+
+    customerFindForm = new LazyLoadedChildHelper<CustomerFindFormComponent>();
+    @ViewChild(CustomerFindFormComponent) set CustomerFindFormInit(e: CustomerFindFormComponent) {
+        this.customerFindForm.componentSetter(e);
+    }
+
+    partFamilyFindForm = new LazyLoadedChildHelper<PartFamilyFindFormComponent>();
+    @ViewChild(PartFamilyFindFormComponent) set PartFamilyFindFormInit(e: PartFamilyFindFormComponent) {
+        this.partFamilyFindForm.componentSetter(e);
+    }
+
     constructor (public receivingInspectionService: ReceivingInspectionService, public riMaintenanceDomain: RiMaintenanceDomain, public tipSharedService: TipSharedService  ) {
         super("riMaintenance", receivingInspectionService, riMaintenanceDomain, tipSharedService);
         this.domain = riMaintenanceDomain;
@@ -77,6 +124,77 @@ export class RiMaintenance extends riMaintenanceCommonController implements OnIn
         
     }
 
+    prevRecord() {
+        if (this.domain.recordIsEdited || this.domain.subrecordIsEdited) {
+            this.openSaveCancelWarningModal(); return;
+        }
+
+        if (this.domain.currentRiMaintenanceGridResults && this.domain.currentRiMaintenanceGridResults.length > 1 && this.domain.currentRIIndex > 0) {
+            this.domain.currentRIIndex--;
+            this.setRecord(this.domain.currentRiMaintenanceGridResults[this.domain.currentRIIndex]);
+        }
+    }
+
+    nextRecord() {
+        if (this.domain.recordIsEdited || this.domain.subrecordIsEdited) {
+            this.openSaveCancelWarningModal(); return;
+        }
+
+        if (this.domain.currentRiMaintenanceGridResults && this.domain.currentRiMaintenanceGridResults.length > 1 && this.domain.currentRIIndex < this.domain.currentRiMaintenanceGridResults.length - 1) {
+            this.domain.currentRIIndex++;
+            this.setRecord(this.domain.currentRiMaintenanceGridResults[this.domain.currentRIIndex]);
+        }
+    }
+
+    firstRecord() {
+        if (this.domain.recordIsEdited || this.domain.subrecordIsEdited) {
+            this.openSaveCancelWarningModal(); return;
+        }
+
+        if (this.domain.currentRiMaintenanceGridResults && this.domain.currentRiMaintenanceGridResults.length > 1) {
+            this.domain.currentRIIndex = 0;
+            this.setRecord(this.domain.currentRiMaintenanceGridResults[this.domain.currentRIIndex]);
+        }
+    }
+
+    lastRecord() {
+        if (this.domain.recordIsEdited || this.domain.subrecordIsEdited) {
+            this.openSaveCancelWarningModal(); return;
+        }
+
+        if (this.domain.currentRiMaintenanceGridResults && this.domain.currentRiMaintenanceGridResults.length > 1) {
+            this.domain.currentRIIndex = this.domain.currentRiMaintenanceGridResults.length - 1;
+            this.setRecord(this.domain.currentRiMaintenanceGridResults[this.domain.currentRIIndex]);
+        }
+    }
+
+   
+
+    allowFirst() {
+        return !this.domain.recordIsEdited && this.domain.currentRIIndex != 0 && this.domain.currentRiMaintenanceGridResults.length;
+    }
+
+    allowPrev() {
+        return !this.domain.recordIsEdited && this.domain.currentRIIndex != 0 && this.domain.currentRiMaintenanceGridResults.length;
+    }
+
+    allowNext() {
+        return !this.domain.recordIsEdited && this.domain.currentRIIndex != this.domain.currentRiMaintenanceGridResults.length - 1 && this.domain.currentRiMaintenanceGridResults.length;
+    }
+
+    allowLast() {
+        return !this.domain.recordIsEdited && this.domain.currentRIIndex != this.domain.currentRiMaintenanceGridResults.length - 1 && this.domain.currentRiMaintenanceGridResults.length;
+    }
+
+    canSave() {
+        return !this.domain.isScreenReadOnly && this.domain.recordIsEdited;
+    }
+
+    canCancel() {
+        return !this.domain.isScreenReadOnly && this.domain.recordIsEdited;
+    }
+
+
     riSetupData() {
         let params = {
             "businessUnit": this.userData.businessUnit
@@ -116,9 +234,10 @@ export class RiMaintenance extends riMaintenanceCommonController implements OnIn
     checkNavigationValidity() {
         let tabs = [ "rimaintenanceidentification", "rimaintenancedatedetail", "rimaintenanceclausecode", "rimaintenancetraceablecodes" ];
         for (let tab of tabs) {
-            if (super.getGoingToState().includes(tab)) {
-                return true;
-            }
+            //TODO: have to fix going to state
+            // if (super.getGoingToState().includes(tab)) {
+            //     return true;
+            // }
         }
         return !this.domain.recordIsEdited;
     }
@@ -132,15 +251,15 @@ export class RiMaintenance extends riMaintenanceCommonController implements OnIn
         this.domain.recordIsEdited = true;
     }
 
-    cleanup(eventType, event) {
+    cleanup(eventType, transitionInfo) {
         $log.info("cleanup eventType =" + eventType);
         var doLogout = true;
         switch (eventType) {
             case "stateChange":
                 super.cleanup();
-                $log.info("goingtostate=", super.getGoingToState());
+               // $log.info("goingtostate=", super.getGoingToState());
                 if (!this.checkNavigationValidity() || this.domain.subrecordIsEdited) {
-                    event.preventDefault();
+                    transitionInfo.preventDefault();
                     this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.openSaveCancelWarningModal();
                 }
@@ -161,14 +280,7 @@ export class RiMaintenance extends riMaintenanceCommonController implements OnIn
         return doLogout;
     }
 
-    doFocus() {
-        if (this.domain.focusId) { //set focus for validation.
-            this.timeOut(() => {
-                $('#' + this.domain.focusId + this.domain.suffixFocusId).focus();
-                this.domain.focusId = "";
-            }, 300);
-        }
-    }
+    
 
     getSiteCode(supplier) {
         if (this.userData.restrictSupplier) {
@@ -194,7 +306,9 @@ export class RiMaintenance extends riMaintenanceCommonController implements OnIn
         if (!this.domain.isIdentificationTabEdited) {
             this.createInspOrigin = 'R';
             if (this.domain.riSetup.activateSrcInsp == 'T') {
-                angular.element('#createRiModal').modal('show');
+                //TODO: should migrate 
+                //angular.element('#createRiModal').modal('show');
+
             } else {
                 this.doCreateRecord();
             }
@@ -206,7 +320,7 @@ export class RiMaintenance extends riMaintenanceCommonController implements OnIn
             this.tipSharedService.uiRouter.stateService.go('app.rimaintenance.rimaintenanceidentification', { "createNewRecord": true, "createInspOrigin": this.createInspOrigin }, { "reload": true });
         } else {
             this.findFormLoaded.tipsourcecreate = true;
-            this.timeout(() => {
+            setTimeout(() => {
                 openSourceCreateModal(this);
             }, 0);
         }
@@ -237,7 +351,8 @@ export class RiMaintenance extends riMaintenanceCommonController implements OnIn
             this.riMaintenanceService.saveRITransactList(params).subscribe(data => {
                 if (data.message) {
                     return this.handleTransactListValidation(data.message, serialOnly).then(res => {
-                        res.yes = true;
+                        //TODO have to migrate
+                        //res.yes = true;
                         resolve(res);
                     }).catch(err => reject(err));
                 } else {
@@ -291,7 +406,8 @@ export class RiMaintenance extends riMaintenanceCommonController implements OnIn
                     } else {
                         ekey = errors[key][1];
                         let pair = [ key, ekey ];
-                        this.domain.savedDataConfirmMsgs.push(pair);
+                        //TODO: have to fix pair
+                        //this.domain.savedDataConfirmMsgs.push(pair);
                     }
                 });
 
@@ -337,7 +453,8 @@ export class RiMaintenance extends riMaintenanceCommonController implements OnIn
                     }
                 });
             } else {
-                this.saveFunction(serialOnly).then(res => resolve(res)).catch(err => reject(err));
+                //TODO: this function is not available
+                //this.saveFunction(serialOnly).then(res => resolve(res)).catch(err => reject(err));
             }
         });
     }
@@ -347,100 +464,11 @@ export class RiMaintenance extends riMaintenanceCommonController implements OnIn
         return this.domain.currentSelectedRI.isSerialized == 'T' || this.domain.currentSelectedRI.isLotControlled == 'T';
     }
 
-    initializeRiRecord() {
-        this.domain.isFieldsReadOnly = !this.domain.recordNew && (this.domain.isScreenReadOnly || (this.objectIsEmpty(this.domain.riIdentRec) && this.objectIsEmpty(this.domain.riIdentRec.riRecord)));
-        this.domain.recordNew = false;
-        let params = {};
-        if (this.domain.currentSelectedRI && this.domain.currentSelectedRI.risn) {
-            params.risn = this.domain.currentSelectedRI.risn;
-            params.businessUnit = this.userData.businessUnit;
-            return this.$q((resolve, reject) => {
-                this.riMaintenanceService.getRIIdent(params).then(data => {
-                    $log.info("getRIIdent results: ", data);
-                    if (data.message) {
-                        this.warningMessage = this.getVariMessage(data.message);
-                        angular.element('#warningMessRiIdent').modal('show');
-                        reject([]);
-                    } else {
-                        this.initializeRiRecordWithData(data);
-                        resolve([]);
-                    }
-                });
-            });
-        }
-    }
+    
 
-    initializeRiRecordWithData(data) {
-        if (this.domain.riMaintenanceListData) {
-            let index = this.domain.riMaintenanceListData.findIndex(element => element.risn === data.riRecord.risn);
-            if (index >= 0) {
-                lodash.merge(this.domain.riMaintenanceListData[index], data.riRecord);
-                this.domain.currentSelectedRI = this.domain.riMaintenanceListData[index];
-            }
-        }
-        data.riRecord.dateRec = data.riRecord.dateRec ? new Date(data.riRecord.dateRec) : null;
-        data.riRecord.dateInsp = data.riRecord.dateInsp ? new Date(data.riRecord.dateInsp) : null;
-        data.riRecord.dateCompleted = data.riRecord.dateCompleted ? new Date(data.riRecord.dateCompleted) : null;
-        data.riRecord.dueDate = data.riRecord.dueDate ? new Date(data.riRecord.dueDate) : null;
-        data.riRecord.srcDateInserted = data.riRecord.srcDateInserted ? new Date(data.riRecord.srcDateInserted) : null;
-        data.riRecord.dateSourceInspDue = data.riRecord.dateSourceInspDue ? new Date(data.riRecord.dateSourceInspDue) : null;
-        data.riRecord.dateCreated = data.riRecord.dateCreated ? new Date(data.riRecord.dateCreated) : null;
+   
 
-        data.trace = {
-            "serialFromHost":    false,
-            "lotFromHost":       false,
-            "dateFromHost":      false,
-            "heatFromHost":      false,
-            "traceFromHost":     false,
-            "systemLotFromHost": false,
-            "defaultDateCode":   null,
-            "defaultLotCode":    null,
-            "defaultHeatCode":   null
-        };
-
-        if (data.riRecord.traceFromHost) {
-            for (let part of data.riRecord.traceFromHost.split(',')) {
-                if (part == 'SERIAL') {
-                    data.trace.serialFromHost = true;
-                } else if (part == 'LOT') {
-                    data.trace.lotFromHost = true;
-                } else if (part == 'DATE') {
-                    data.trace.dateFromHost = true;
-                } else if (part == 'HEAT') {
-                    data.trace.heatFromHost = true;
-                } else if (part == 'TRACE') {
-                    data.trace.traceFromHost = true;
-                } else if (part == 'SYSTEM') {
-                    data.trace.systemLotFromHost = true;
-                }
-            }
-        }
-        this.domain.riIdentRec = data;
-        if (this.domain.riIdentRec.calculatedShelfLifeExpirationDate) {
-            this.domain.riIdentRec.calculatedShelfLifeExpirationDate = new Date(this.domain.riIdentRec.calculatedShelfLifeExpirationDate);
-        }
-        this.domain.modifiedRiIdentRec = angular.copy(this.domain.riIdentRec);
-        this.loadRiComment();
-        this.scope.$broadcast('RI_MAINTENANCE_RECORD_CHANGED');
-    }
-
-    loadRiComment() {
-        let memoTextReqDto = {
-            "moduleType":   "RI",
-            "rStatus":      "A",
-            "mtsn":         this.domain.modifiedRiIdentRec.riRecord.auditCommentsMtsn,
-            "businessUnit": this.userData.businessUnit
-        };
-        if (memoTextReqDto.mtsn != null && memoTextReqDto.mtsn != 0) {
-            this.dataService.getMemoText(memoTextReqDto)
-                .then(data => {
-                    if (data.data && data.data.text !== null && data.data.text !== "") {
-                        this.domain.modifiedRiIdentRec.riRecord.riComment = data.data.text;
-                        this.domain.riCommentOld = data.data.text;
-                    }
-                });
-        }
-    }
+    
 
     clearSourceInspQueryCheckBox() {
         this.domain.queryCheckBoxData.waitingSourceInspection = false;
@@ -448,13 +476,7 @@ export class RiMaintenance extends riMaintenanceCommonController implements OnIn
         this.domain.queryCheckBoxData.completedSourceInspection = false;
     }
 
-    getInspStatus() {
-        if (this.domain.modifiedRiIdentRec && this.domain.modifiedRiIdentRec.riRecord) {
-            return this.domain.modifiedRiIdentRec.riRecord.inspStatus;
-        } else if (this.domain.currentSelectedRI) {
-            return this.domain.currentSelectedRI.inspStatus;
-        } else {
-            return null;
-        }
-    }
+   
 }
+
+
