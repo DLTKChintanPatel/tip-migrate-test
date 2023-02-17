@@ -97,7 +97,7 @@ import './codeMaintenance/defaultCalibration/defaultCalibration';
 //import './codeMaintenance/gtAssetsCurrentlyInUse/gtAssetsCurrentlyInUse';
 //import './codeMaintenance/assetFamily/assetFamily';
 //import './codeMaintenance/sessionVariables/sessionVariables';
-import './codeMaintenance/gtType/gtType';
+// import './codeMaintenance/gtType/gtType';
 //import './codeMaintenance/assetStatus/assetStatus';
 //import './codeMaintenance/dmTypeEscalation/dmTypeEscalation';
 //import DataService from '../common/dataservice/dataService';
@@ -257,7 +257,7 @@ export default angular.module('app.components', [
     //'app.gtassetscurrentlyinuse',
     // 'app.gtassethistory',
     'app.defaultcalibration',
-    'app.gttype',
+    // 'app.gttype',
     // 'app.documentmanagement',
     'app.gtmaster',
     //'app.assetrepair',
