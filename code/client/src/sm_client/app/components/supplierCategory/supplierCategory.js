@@ -21,7 +21,7 @@ import supplierCategoryUiConfig from "./supplierCategoryUiConfig/supplierCategor
 import dataSegmentFindForm from '../common/dataSegmentFindForm/dataSegmentFindForm';
 
 let supplierCategory = angular.module('app.suppliercategory', [
-    'ui.router', 'ui.bootstrap', 'app.common', 'grid', 'dx', 'ui.bootstrap', 'ui.sortable', 'adminuidrawer',
+    'ui.router', 'ui.bootstrap', 'app.common', 'grid', 'dx', 'ui.bootstrap', 'ui.sortable', TipAdminUIDrawer.name,
     'tipqauicomponent', 'zoommemoform', 'infodrilldownform', messageDialogBoxService.name,
     supplierCategoryUiConfig.name,
     dataSegmentFindForm.name
