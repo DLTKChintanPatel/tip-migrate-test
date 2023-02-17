@@ -1201,8 +1201,6 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
     SFE_TIME_LAPSE_COMMENCEMENT_GRID_CONTAINER = 'sfetimelapsecommencementgridcontainer',
     SFE_TRANSACTION_MATERIAL_GRID_CONTAINER = 'sfeTransactMaterialGridContainer',
     SFE_TRANSACTION_MATERIAL_GRID_GENERIC_NAME = 'sfeTransactMaterialGridGenericName',
-    MFG_PLAN_REPORT_OP_STEP_GRID_CONTAINER = 'mfgPlanReportOpStepGridContainer',
-    MFG_PLAN_REPORT_OP_STEP_GRID_GENERIC_NAME = 'mfgPlanReportOpStepGridGenericName',
     SFE_DATA_SEGMENT_INVENTORY_GRID_CONTAINER = 'sfeDataSegmentInvItemNumberGridContainer',
     SFE_DATA_SEGMENT_INVENTORY_GRID_GENERIC_NAME = 'sfeDataSegmentTcmTransactionInGenericName',
     SFE_PROMPT_DATA_SEGMENT_INVENTORY_GRID_CONTAINER = 'sfePromptDataSegmentInvItemNumberGridContainer',

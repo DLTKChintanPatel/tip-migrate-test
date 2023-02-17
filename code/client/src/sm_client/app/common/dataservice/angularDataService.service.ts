@@ -1844,7 +1844,6 @@ import {IpFaiDetaillistResponseDTO} from "./dto/ipFaiDetaillistResponseDTO.model
 import {InsertCommonCriteriaRequestDTO} from "./dto/insertCommonCriteriaRequestDTO.model";
 import {InsertCommonCriteriaResponseDTO} from "./dto/insertCommonCriteriaResponseDTO.model";
 import {DeleteInspectionRowRequestDTO} from "./dto/deleteInspectionRowRequestDTO.model";
-import {ToolNumberEnteredValidateResponseDTO} from "./dto/toolNumberEnteredValidateResponseDTO.model";
 import {ToolNumberEnteredValidateRequestDTO} from "./dto/toolNumberEnteredValidateRequestDTO.model";
 import {IpToolUsageDTO} from "./dto/ipToolUsageDTO.model";
 import {IpToolUsageSaveResponseDTO} from "./dto/ipToolUsageSaveResponseDTO.model";
@@ -1882,7 +1881,6 @@ import {SpcNumResultsRegisterRequestDTO} from "./dto/spcNumResultsRegisterReques
 import {IPInspectionTraceHistRequestDTO} from "./dto/iPInspectionTraceHistRequestDTO.model";
 import {SpcSessionUpdateResponseDTO} from "./dto/spcSessionUpdateResponseDTO.model";
 import {TcCreateResponseDTO} from "./dto/tcCreateResponseDTO.model";
-import {SpcSessionUpdateRequestDTO} from "./dto/spcSessionUpdateRequestDTO.model";
 import {TcCreateRequestDTO} from "./dto/tcCreateRequestDTO.model";
 import { InspectListRequestForPartNumberDTO } from './dto/inspectListRequestForPartNumberDTO.model';
 import { IPFaiRecordRequestDTO } from './dto/iPFaiRecordRequestDTO.model';
@@ -1907,9 +1905,6 @@ import { DefectDTO } from './dto/defectDTO.model';
 import { UserSettingsRequestDTO } from './dto/userSettingsRequestDTO.model';
 import { UserSettingsResponseDTO } from './dto/userSettingsResponseDTO.model';
 import { SpcSessionUpdateRequestDTO } from './dto/spcSessionUpdateRequestDTO.model';
-import { SpcSessionUpdateResponseDTO } from './dto/spcSessionUpdateResponseDTO.model';
-import { SpcNumResultsRegisterRequestDTO } from './dto/spcNumResultsRegisterRequestDTO.model';
-import { SpcNumResultsRegisterResponseDTO } from './dto/spcNumResultsRegisterResponseDTO.model';
 import { SpcCriteriaListRequestDTO } from './dto/spcCriteriaListRequestDTO.model';
 import { SpcCriteriaListResponseDTO } from './dto/spcCriteriaListResponseDTO.model';
 import { ValidateUserSkillsResponseDTO } from './dto/validateUserSkillsResponseDTO.model';
@@ -1918,7 +1913,6 @@ import { SFEWitnessTransRequestDTO } from './dto/sFEWitnessTransRequestDTO.model
 import { SFEWitnessTransResponseDTO } from './dto/sFEWitnessTransResponseDTO.model';
 import { SFEWitnessTransSaveRequestDTO } from './dto/sFEWitnessTransSaveRequestDTO.model';
 import { WitnessCompletionResponseDTO } from './dto/witnessCompletionResponseDTO.model';
-import { SerialListResponseDTO } from './dto/serialListResponseDTO.model';
 import { SFEUpdateOperationNotesRequestDTO } from './dto/sFEUpdateOperationNotesRequestDTO.model';
 import { CustomElementGetSaveDataRequestDTO } from './dto/customElementGetSaveDataRequestDTO.model';
 import { CustomElementGetSaveDataResponseDTO } from './dto/customElementGetSaveDataResponseDTO.model';
@@ -1965,7 +1959,6 @@ import { AssignedSerialNumberForWorkOrderResponseDTO } from './dto/assignedSeria
 import { SnTransHistReponseDTO } from './dto/snTransHistReponseDTO.model';
 import { SFEToolUsageResponseDTO } from './dto/sFEToolUsageResponseDTO.model';
 import { SFEToolUsageRequestDTO } from './dto/sFEToolUsageRequestDTO.model';
-import { ToolNumberEnteredValidateRequestDTO } from './dto/toolNumberEnteredValidateRequestDTO.model';
 import { ToolNumberEnteredValidateResponseDTO } from './dto/toolNumberEnteredValidateResponseDTO.model';
 import { SFEToolUsageSaveResponseDTO } from './dto/sFEToolUsageSaveResponseDTO.model';
 import { SFEToolUsageDTO } from './dto/sFEToolUsageDTO.model';
@@ -1990,10 +1983,6 @@ import { GetMaterialAllocationListResponseDTO } from './dto/getMaterialAllocatio
 import { CureMaterialAllocationRecordRequestDTO } from './dto/cureMaterialAllocationRecordRequestDTO.model';
 import { SFEOperationNotesResponseDTO } from './dto/sFEOperationNotesResponseDTO.model';
 import { SFEOperationNotesRequestDTO } from './dto/sFEOperationNotesRequestDTO.model';
-import { UpperLowerPartRevResponseDTO } from './dto/upperLowerPartRevResponseDTO.model';
-import { UpperLowerPartRevRequestDTO } from './dto/upperLowerPartRevRequestDTO.model';
-import { TcCreateRequestDTO } from './dto/tcCreateRequestDTO.model';
-import { TcCreateResponseDTO } from './dto/tcCreateResponseDTO.model';
 import { SaveCustomDataCalcRunTimeForSnRequestDTO } from './dto/saveCustomDataCalcRunTimeForSnRequestDTO.model';
 import { SaveCustomDataCalcRunTimeForSnResponseDTO } from './dto/saveCustomDataCalcRunTimeForSnResponseDTO.model';
 import { TCMInventoryListDTO } from './dto/tCMInventoryListDTO.model';
@@ -2140,8 +2129,6 @@ import { GetWorkOrderOperationStepsForMassUpdateRequestDTO } from './dto/getWork
 import { SFETraceableItemListResponseDTO } from './dto/sFETraceableItemListResponseDTO.model';
 import { WOStatusRequestDTO } from './dto/wOStatusRequestDTO.model';
 import { WOStatusResponseDTO } from './dto/wOStatusResponseDTO.model';
-
-import { snSetupResponseDTO } from './dto/snSetupResponseDTO.model';
 import { InspectionMemoRequestDTO } from './dto/inspectionMemoRequestDTO.model';
 import { IpReverseRequestDTO } from './dto/ipReverseRequestDTO.model';
 import { IpModifyKeyDataRequestDTO } from './dto/ipModifyKeyDataRequestDTO.model';
@@ -8617,18 +8604,6 @@ export class AngularDataService {
         return this.doPut<GProcessCodeResponseDTO>('ip/getProcessCodeByOperationStep', params);
     }
 
-    saveOrUpdateSpcSession(params: SpcSessionUpdateRequestDTO) {
-        return this.doPut<SpcSessionUpdateResponseDTO>('spc/updateSaveSession', params);
-    }
-
-    registerSpcNumResults(params: SpcNumResultsRegisterRequestDTO) {
-        return this.doPut<SpcNumResultsRegisterResponseDTO>('spc/registerNumResults', params);
-    }
-
-    getSpcSetup(params: SpcSetupListRequestDTO) {
-        return this.doPut<SpcSetupListResponseDTO>('spc/getSpcSetup', params);
-    }
-
     listSpcCriteria(params: SpcCriteriaListRequestDTO) {
         return this.doPut<SpcCriteriaListResponseDTO>('spc/listCriteria', params);
     }
@@ -8793,10 +8768,6 @@ export class AngularDataService {
         return this.doPut<UserSettingsResponseDTO>('sf/setSessionVars', params);
     }
 
-    getSnSetup() {
-        return this.doPut<snSetupResponseDTO>('sf/snSetup');
-    }
-
     getOperationsList(params: WorkOrderOperationRequestDTO) {
         return this.doPut<WorkOrderOperationsListResponseDTO>('getWorkOrderOperationsList', params);
     }
@@ -8893,10 +8864,6 @@ export class AngularDataService {
 
     getConfigurationPartRev(params: UpperLowerPartRevRequestDTO) {
         return this.doPut<UpperLowerPartRevResponseDTO>('tc/getConfigurationPartRev', params);
-    }
-
-    createTc(params: TcCreateRequestDTO) {
-        return this.doPut<TcCreateResponseDTO>('tc/create', params);
     }
 
     saveCustomDataCalcRunTimeDataForSn(params: SaveCustomDataCalcRunTimeForSnRequestDTO) {
@@ -9071,15 +9038,6 @@ export class AngularDataService {
         return this.doPut<DeleteInspectionRowRequestDTO>('IPInspection/delete', params);
     }
 
-    validateToolNumber(toolNum : string, gageValidate: string) {
-        const params: ToolNumberEnteredValidateRequestDTO = {
-            "toolNum":            toolNum,
-            "gageValidate":       gageValidate,
-            "businessUnit":       this.getUser().getUserData().businessUnit,
-            "masterBusinessUnit": this.getUser().getUserData().masterBusinessUnit
-        };
-        return this.doPut<ToolNumberEnteredValidateResponseDTO>('tools/validateToolNumberEntered', params, false);
-    }
     ipSaveTool(params: IpToolUsageDTO) {
         return this.doPut<IpToolUsageSaveResponseDTO>('IPInspection/saveTool', params, true);
     }
@@ -9134,10 +9092,6 @@ export class AngularDataService {
 
     getNonconformList(params: NonconformListRequestDTO) {
         return this.doPut<NonconformListResponseDTO>('nc/getNonconformList', params);
-    }
-
-    getConfigurationPartRev(params: UpperLowerPartRevRequestDTO) {
-        return this.doPut<UpperLowerPartRevResponseDTO>('tc/getConfigurationPartRev', params);
     }
 
     getConfigurationForNonTraceableIP(params: TcGetLowerRequestDTO) {
@@ -9261,10 +9215,6 @@ export class AngularDataService {
             "loginId":      loginId
         };
         return this.doPut<boolean>('reverseNonconformance', params, true);
-    }
-
-    getUserPref(params: UserSettingsRequestDTO) {
-        return this.doPut<UserSettingsResponseDTO>('web/getUserPreferences', params);
     }
 
     getSnSetup() {
