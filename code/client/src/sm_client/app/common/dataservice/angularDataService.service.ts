@@ -2025,7 +2025,6 @@ import { WoOpStepRelResponseDTO } from './dto/woOpStepRelResponseDTO.model';
 import { validatePartNumAndPopulateRequestDTO } from './dto/validatePartNumAndPopulateRequestDTO.model';
 import { validatePartNumAndPopulateResponseDTO } from './dto/validatePartNumAndPopulateResponseDTO.model';
 import { GetSfePriorityRequestDTO } from './dto/getSfePriorityRequestDTO.model';
-
 import { snSetupResponseDTO } from './dto/snSetupResponseDTO.model';
 import { InspectionMemoRequestDTO } from './dto/inspectionMemoRequestDTO.model';
 import { IpReverseRequestDTO } from './dto/ipReverseRequestDTO.model';
@@ -2040,6 +2039,38 @@ import { CharManagementQueryRequestDTO } from './dto/charManagementQueryRequestD
 import { ServerIpResponseDTO } from './dto/serverIpResponseDTO.model';
 import { CharManagementDataRequestDTO } from './dto/charManagementDataRequestDTO.model';
 import { CharManagementPartNumbersDTO } from './dto/charManagementPartNumbersDTO.model';
+import { FailureModeEffectsRequestDTO } from './dto/failureModeEffectsRequestDTO.model';
+import { FailureModeEffectsResponseDTO } from './dto/failureModeEffectsResponseDTO.model';
+import { FmeAuxiliaryDataResponseDTO } from './dto/fmeAuxiliaryDataResponseDTO.model';
+import { FmeCreateOrUpdateRequestDTO } from './dto/fmeCreateOrUpdateRequestDTO.model';
+import { FmeCreateOrUpdateResponseDTO } from './dto/fmeCreateOrUpdateResponseDTO.model';
+import { FmeCustomDataGetRequestDTO } from './dto/fmeCustomDataGetRequestDTO.model';
+import { FmeCustomDataGetResponseDTO } from './dto/fmeCustomDataGetResponseDTO.model';
+import { FmeCustomDataSaveRequestDTO } from './dto/fmeCustomDataSaveRequestDTO.model';
+import { FmeDeleteRequestDTO } from './dto/fmeDeleteRequestDTO.model';
+import { FmeProcessStatusRequestDTO } from './dto/fmeProcessStatusRequestDTO.model';
+import { FmeReverseRequestDTO } from './dto/fmeReverseRequestDTO.model';
+import { FmeTypeHistResponseDTO } from './dto/fmeTypeHistResponseDTO.model';
+import { FmeTypeRequestDTO } from './dto/fmeTypeRequestDTO.model';
+import { FmeTypeResponseDTO } from './dto/fmeTypeResponseDTO.model';
+import { ReassignFmeRequestDTO } from './dto/reassignFmeRequestDTO.model';
+import { FmeTypeToRptTypeRelListResponseDTO } from './dto/fmeTypeToRptTypeRelListResponseDTO.model';
+import { RITransactListResponseDTO } from './dto/rITransactListResponseDTO.model';
+import { RICriteriaRequestDTO } from './dto/rICriteriaRequestDTO.model';
+import { RiRecordDeleteRequestDTO } from './dto/riRecordDeleteRequestDTO.model';
+import { RIFirstArticleResponseDTO } from './dto/rIFirstArticleResponseDTO.model';
+import { RICriteriaAuxRequestDTO } from './dto/rICriteriaAuxRequestDTO.model';
+import { RIFirstArticleRequestDTO } from './dto/rIFirstArticleRequestDTO.model';
+import { RiResultSaveRequestDTO } from './dto/riResultSaveRequestDTO.model';
+import { RiResultSaveResponseDTO } from './dto/riResultSaveResponseDTO.model';
+import { RIPurchaseDetailResponseDTO } from './dto/rIPurchaseDetailResponseDTO.model';
+import { SiCreateBeginRequestDTO } from './dto/siCreateBeginRequestDTO.model';
+import { SiCreateBeginResponseDTO } from './dto/siCreateBeginResponseDTO.model';
+import { RIListResponseDTO } from './dto/rIListResponseDTO.model';
+import { FmeTypeSaveOrUpdateResponseDTO } from './dto/fmeTypeSaveOrUpdateResponseDTO.model';
+import { FmeTypeSaveOrUpdateRequestDTO } from './dto/fmeTypeSaveOrUpdateRequestDTO.model';
+import { FmeTypeHistListResponseDTO } from './dto/fmeTypeHistListResponseDTO.model';
+import { FmeTypeDeleteRequestDTO } from './dto/fmeTypeDeleteRequestDTO.model';
 import { CriteriaBaseRequestDTO } from './dto/criteriaBaseRequestDTO.model';
 import { RiCommonCritUsageListResponseDTO } from './dto/riCommonCritUsageListResponseDTO.model';
 import { SaveDeleteRiCommonCritRequestDTO } from './dto/saveDeleteRiCommonCritRequestDTO.model';
@@ -8012,6 +8043,22 @@ export class AngularDataService {
         return this.doPut<RskCreateOrUpdateResponseDTO>('rsk/processToNextStatus', params);
     }
 
+    saveOrUpdateFmeType(params: FmeTypeSaveOrUpdateRequestDTO) {
+        return this.doPut<FmeTypeSaveOrUpdateResponseDTO>('fme/saveOrUpdateFmeType', params);
+    }
+
+    getFmeTypeHistList(params: FmeTypeRequestDTO) {
+        return this.doPut<FmeTypeHistListResponseDTO>('fme/getFmeTypeHistList', params);
+    }
+
+    deleteFmeType(params: FmeTypeDeleteRequestDTO) {
+        return this.doPut<BaseDTO>('fme/deleteFmeType', params);
+    }
+
+    getFmeTypeList(params: BaseRequestDTO) {
+        return this.doPut<FmeTypeResponseDTO>('fme/getFmeTypeList', params);
+    }
+
     getMRUList(mapname: string): string[] {
         if (!this.mruMapLoaded) {
             this.readMRUItems();
@@ -8463,6 +8510,50 @@ export class AngularDataService {
         return this.doPut<WorkOrderApprovalValidationResponseDTO>("wo/workOrderApprovalValidate", params);
     }
 
+    updateRiIdentificationRecord(params: RIIdentificationRecordDTO) {
+        return this.doPut<RIIdentificationRecordDTO>("ri/updateRiIdentRecord", params);
+    }
+
+    createRiIdentificationRecord(params: RIIdentificationRecordDTO) {
+        return this.doPut<RIIdentificationRecordDTO>('ri/createRiIdentRecord', params);
+    }
+
+    saveRITransactList(params: RITransactListRequestDTO) {
+        return this.doPut<RITransactListResponseDTO>("ri/saveRiTransactList", params);
+    }
+
+    getRiCriteriaList(params: RICriteriaRequestDTO) {
+        return this.doPut<RICriteriaListResponseDTO>("ri/getRiCriteriaList", params);
+    }
+
+    deleteOrReactivateRiRecord(params: RiRecordDeleteRequestDTO) {
+        return this.doPut<BaseDTO>("ri/deleteOrReactivateRiRecord", params);
+    }
+
+    riGetRiFirstArticle(params: RICriteriaAuxRequestDTO) {
+        return this.doPut<RIFirstArticleResponseDTO>("ri/getRiFirstArticle", params);
+    }
+
+    riSaveRiFirstArticle(params: RIFirstArticleRequestDTO) {
+        return this.doPut<RIFirstArticleResponseDTO>("ri/saveRiFirstArticle", params);
+    }
+
+    riGetPurchasingDetail(params: RICriteriaAuxRequestDTO) {
+        return this.doPut<RIPurchaseDetailResponseDTO>('ri/getPurchasingDetail', params);
+    }
+
+    riReverseRiRecord(params: RIIdentificationRequestDTO) {
+        return this.doPut<RIIdentificationRecordDTO>('ri/reverseRiRecord', params);
+    }
+
+    saveRiResult(params: RiResultSaveRequestDTO) {
+        return this.doPut<RiResultSaveResponseDTO>('ri/saveRiResult', params);
+    }
+
+    getSIConfig(params: SiCreateBeginRequestDTO) {
+        return this.doPut<SiCreateBeginResponseDTO>('Si/createBegin', params);
+    }
+
 
     getWorkOrderNotes(params: WorkOrderNotesRequestDTO) {
         return this.doPut<WorkOrderNotesResponseDTO>('wo/getWorkOrderNotes', params);
@@ -8777,6 +8868,58 @@ export class AngularDataService {
 
     getNextDateInRange(params: DateRequestDTO) {
         return this.doPut<DateResponseDTO>('getNextDateInRange', params);
+    }
+
+    getFmeData(params: FailureModeEffectsRequestDTO) {
+        return this.doPut<FailureModeEffectsResponseDTO>('fme/getFmeData', params);
+    }
+
+    getFmeAuxiliaryData(params: BaseRequestDTO) {
+        return this.doPut<FmeAuxiliaryDataResponseDTO>('fme/getFmeAuxiliaryData', params);
+    }
+
+    getSavedCustomElementDataForFme(params: FmeCustomDataGetRequestDTO) {
+        return this.doPut<FmeCustomDataGetResponseDTO>('fme/dataCapture/getSavedData', params);
+    }
+
+    saveCustomElementDataForFme(params: FmeCustomDataSaveRequestDTO) {
+        return this.doPut<CustomElementSaveResponseDTO>('fme/dataCapture/saveData', params);
+    }
+
+    getFmeTypesToCreate(params: BaseRequestDTO) {
+        return this.doPut<FmeTypeResponseDTO>('fme/getFmeTypesToCreate', params);
+    }
+
+    processToNextFMEStatus(params: FmeProcessStatusRequestDTO) {
+        return this.doPut<FmeCreateOrUpdateResponseDTO>('fme/processToNextStatus', params);
+    }
+
+    getFmeTypeHist(params: FmeTypeRequestDTO) {
+        return this.doPut<FmeTypeHistResponseDTO>('fme/getFmeTypeHist', params);
+    }
+
+    saveOrUpdateFmeRecord(params: FmeCreateOrUpdateRequestDTO) {
+        return this.doPut<FmeCreateOrUpdateResponseDTO>('fme/createOrUpdate', params);
+    }
+
+    reverseFmeRecord(params: FmeReverseRequestDTO) {
+        return this.doPut<FmeCreateOrUpdateResponseDTO>('fme/reverseFmeRecord', params);
+    }
+
+    getFmeTypeToRptTypeRelList(params: BaseRequestDTO) {
+        return this.doPut<FmeTypeToRptTypeRelListResponseDTO>('fme/getFmeTypeToRptTypeRelList', params);
+    }
+
+    reassignFmeRecord(params: ReassignFmeRequestDTO) {
+        return this.doPut<FmeCreateOrUpdateResponseDTO>('fme/reassignFmeRecord', params);
+    }
+
+    deleteFme(params: FmeDeleteRequestDTO) {
+        return this.doPut<BaseDTO>('fme/delete', params);
+    }
+
+    queryRIList(params: QueryRequestDTO) {
+        return this.doPut<RIListResponseDTO>("ri/queryRIList", params);
     }
 
     getRiCommonCriteriaUsageList(params: CriteriaBaseRequestDTO) {

@@ -1,0 +1,195 @@
+<div role="tabpanel" class="tab-pane active" id="tab_traceablecodes" style="margin-bottom: 100px">
+    <div id="RITraceableCodesParentId" class="white-bk">
+        <div class="row">
+            <div class="col-md-4">
+                <div class="row">
+                    <div class="col-md-5">
+                        <label>{{vm.vari[0].SERIALIZED_INSP}}</label>
+                    </div>
+                    <div class="col-md-1">
+                        <input type="checkbox" id="serializedReceipt" ng-disabled="vm.domain.isFieldsReadOnly" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.modifiedRiIdentRec.riRecord.isSerialized"
+                            ng-change="vm.valueChanged()" ng-focus="vm.helpModalListener(vm.vari[0].SERIALIZED_INSP, 'Serialized_Receipt_Inspection', 'c2924ddba5587bd4fbbe258568a243280ce336b1c81bb14284ce95123a50f35d:0')" />
+                    </div>
+                    <div class="col-md-5">
+                        <label>{{vm.vari[0].SERIALIZED_NUMBERS_FROM_HOST}}</label>
+                    </div>
+                    <div class="col-md-1">
+                        <input type="checkbox" id="serialFromHost" ng-disabled="true" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.modifiedRiIdentRec.trace.serialFromHost"
+                            ng-change="vm.valueChanged()" ng-focus="vm.helpModalListener(vm.vari[0].SERIALIZED_NUMBERS_FROM_HOST, 'Serial_Number_from_Host', 'c2924ddba5587bd4fbbe258568a243280ce336b1c81bb14284ce95123a50f35d:1')" />
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-6">
+                        <label>{{vm.vari[0].SN_PATTERN_FORMAT}}</label>
+                    </div>
+                    <div class="col-md-6">
+                        <input type="text" id="snPattern" style="width: 200px;" ng-disabled="vm.domain.isFieldsReadOnly" ng-model="vm.domain.modifiedRiIdentRec.riRecord.snPattern"
+                        ng-change="vm.valueChanged()" name="snPattern" autocomplete="off"
+                        ng-focus="vm.helpModalListener(vm.vari[0].SN_PATTERN_FORMAT, 'SN_Pattern_Format', 'c2924ddba5587bd4fbbe258568a243280ce336b1c81bb14284ce95123a50f35d:2')"/>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="row">
+                    <div class="col-md-6">
+                        <label>{{vm.vari[0].TRACEABLE_INSP}}</label>
+                    </div>
+                    <div class="col-md-6">
+                        <input type="checkbox" id="lotControlled" ng-disabled="vm.domain.riIdentRec.trace.traceFromHost || vm.domain.isFieldsReadOnly" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.modifiedRiIdentRec.riRecord.isLotControlled"
+                            ng-change="vm.valueChanged()"
+                            ng-focus="vm.helpModalListener(vm.vari[0].TRACEABLE_INSP, 'TRACEABLE_ELEMENT_BUTTON', 'c2924ddba5587bd4fbbe258568a243280ce336b1c81bb14284ce95123a50f35d:3')"/>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-5">
+                        <label>{{vm.vari[0].LOT_CODES_FROM_HOST}}</label>
+                    </div>
+                    <div class="col-md-1">
+                        <input type="checkbox" id="lotFromHost" ng-disabled="vm.domain.isFieldsReadOnly" ng-model="vm.domain.modifiedRiIdentRec.trace.lotFromHost"
+                        ng-change="vm.valueChanged()" ng-focus="vm.helpModalListener(vm.vari[0].LOT_CODES_FROM_HOST, 'Lot_Controlled_From_Host', 'c2924ddba5587bd4fbbe258568a243280ce336b1c81bb14284ce95123a50f35d:4')" />
+                    </div>
+                    <div class="col-md-5">
+                        <label>{{vm.vari[0].DATE_CODES_FROM_HOST}}</label>
+                    </div>
+                    <div class="col-md-1">
+                        <input type="checkbox" id="dateFromHost" ng-disabled="vm.domain.isFieldsReadOnly" ng-model="vm.domain.modifiedRiIdentRec.trace.dateFromHost"
+                        ng-change="vm.valueChanged()" ng-focus="vm.helpModalListener(vm.vari[0].DATE_CODES_FROM_HOST, 'DATE_CODES_FROM_HOST', 'c2924ddba5587bd4fbbe258568a243280ce336b1c81bb14284ce95123a50f35d:5')" />
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-5">
+                        <label>{{vm.vari[0].HEAT_CODES_FROM_HOST}}</label>
+                    </div>
+                    <div class="col-md-1">
+                        <input type="checkbox" id="heatFromHost" ng-disabled="vm.domain.isFieldsReadOnly" ng-model="vm.domain.modifiedRiIdentRec.trace.heatFromHost"
+                        ng-change="vm.valueChanged()" ng-focus="vm.helpModalListener(vm.vari[0].HEAT_CODES_FROM_HOST, 'HEAT_CODES_FROM_HOST', 'c2924ddba5587bd4fbbe258568a243280ce336b1c81bb14284ce95123a50f35d:6')" />
+                    </div>
+                    <div class="col-md-5">
+                        <label>{{vm.vari[0].TRACE_CODES_FROM_HOST}}</label>
+                    </div>
+                    <div class="col-md-1">
+                        <input type="checkbox" id="traceFromHost" ng-disabled="vm.domain.isFieldsReadOnly" ng-model="vm.domain.modifiedRiIdentRec.trace.traceFromHost"
+                        ng-change="vm.valueChanged()" ng-focus="vm.helpModalListener(vm.vari[0].TRACE_CODES_FROM_HOST, 'TRACE_CODES_FROM_HOST', 'c2924ddba5587bd4fbbe258568a243280ce336b1c81bb14284ce95123a50f35d:7')" />
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-5">
+                        <label>{{vm.vari[0].SYSTEM_LOTS_FROM_HOST}}</label>
+                    </div>
+                    <div class="col-md-1">
+                        <input type="checkbox" id="systemLotFromHost" ng-disabled="vm.domain.isFieldsReadOnly" ng-model="vm.domain.modifiedRiIdentRec.trace.systemLotFromHost"
+                        ng-change="vm.valueChanged()" ng-focus="vm.helpModalListener(vm.vari[0].SYSTEM_LOTS_FROM_HOST, 'SYSTEM_LOTS_FROM_HOST', 'c2924ddba5587bd4fbbe258568a243280ce336b1c81bb14284ce95123a50f35d:8')" />
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="col-md-5">
+                    <button class="btn btn-primary" ng-disabled="vm.editedTraceableCode || vm.domain.isFieldsReadOnly" ng-click="vm.defaultAll();">{{vm.vari[0].DEFAULT_ALL}}</button>
+                </div>
+                <div class="col-md-7">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <label>{{vm.vari[0].DATE_CODE}}</label>
+                        </div>
+                        <div class="col-md-6">
+                            <input type="text" id="defaultDateCode" style="width: 100px;" capitalize="true"
+                            ng-disabled="vm.domain.riIdentRec.trace.dateFromHost || vm.domain.isFieldsReadOnly" ng-model="vm.domain.modifiedRiIdentRec.trace.defaultDateCode"
+                            name="defaultDateCode" autocomplete="off"
+                            ng-focus="vm.helpModalListener(vm.vari[0].DATE_CODE, 'Date_Code', 'c2924ddba5587bd4fbbe258568a243280ce336b1c81bb14284ce95123a50f35d:9')" />
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <label>{{vm.vari[0].LOT_CODE}}</label>
+                        </div>
+                        <div class="col-md-6">
+                            <input type="text" id="defaultLotCode" style="width: 100px;" capitalize="true"
+                            ng-disabled="vm.domain.riIdentRec.trace.lotFromHost || vm.domain.isFieldsReadOnly" ng-model="vm.domain.modifiedRiIdentRec.trace.defaultLotCode"
+                            name="defaultLotCode" autocomplete="off"
+                            ng-focus="vm.helpModalListener(vm.vari[0].LOT_CODE, 'Lot_Code', 'c2924ddba5587bd4fbbe258568a243280ce336b1c81bb14284ce95123a50f35d:10')" />
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <label>{{vm.vari[0].HEAT_CODE}}</label>
+                        </div>
+                        <div class="col-md-6">
+                            <input type="text" id="defaultHeatCode" style="width: 100px;" capitalize="true"
+                            ng-disabled="vm.domain.riIdentRec.trace.heatFromHost || vm.domain.isFieldsReadOnly" ng-model="vm.domain.modifiedRiIdentRec.trace.defaultHeatCode"
+                            name="defaultHeatCode" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].HEAT_CODE, 'Heat_Code', 'c2924ddba5587bd4fbbe258568a243280ce336b1c81bb14284ce95123a50f35d:11')" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-12">
+                <button class="btn" title="Beginning" ng-disabled="!vm.allowFirstTraceableCode()" ng-click="vm.firstTraceableCode()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
+                <button class="btn" title="Back" ng-disabled="!vm.allowPrevTraceableCode()" ng-click="vm.prevTraceableCode()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
+                <button class="btn" title="Forward" ng-disabled="!vm.allowNextTraceableCode()" ng-click="vm.nextTraceableCode()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
+                <button class="btn" title="End" ng-disabled="!vm.allowLastTraceableCode()" ng-click="vm.lastTraceableCode()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
+                <button class="btn" title="Delete" ng-disabled="vm.domain.isFieldsReadOnly || !vm.canDeleteTraceableCode()" ng-click="vm.deleteTraceableCode()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
+                <button class="btn" title="Save" ng-disabled="vm.domain.isFieldsReadOnly || !vm.canSaveTraceableCode()" ng-click="vm.saveTraceableCodeChanges()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+                <button class="btn" title="Cancel" ng-disabled="vm.domain.isFieldsReadOnly || !vm.canCancelTraceableCode()" ng-mousedown="vm.cancelTraceableCodeChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
+                <button class="btn" title="{{vm.vari[0].ADDREMOVE_SN}}" ng-disabled="vm.domain.isFieldsReadOnly || vm.domain.riIdentRec.riRecord.isSerialized === 'F'" ng-click="vm.openRiMaintenanceSerialNumberModal()">{{vm.vari[0].ADDREMOVE_SN}}</button>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-12">
+                <tipgrid gridcontainer="vm.riMaintenanceTraceableCodesListGridContainer" gridconfig="vm.riMaintenanceTraceableCodesListGridConfig"
+                    results="vm.riMaintenanceTraceableCodesListData" stategenericname="vm.riMaintenanceTraceableCodesListGenericName" selectedgridlayoutconfig="vm.selectedGridLayoutConfig[vm.riMaintenanceTraceableCodesListGridContainer]"
+                    lang="vm.vari[0]" securitygroups="vm.securityGroups" savestate="vm.saveGridConfigOkClick" deletestate="vm.onGridConfigDeleteClick" gridcanedit="!vm.domain.isFieldsReadOnly"
+                    pagescope="vm">
+                </tipgrid>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- riComments model on Save function-->
+<div class="modal" id="saveCommentsModel" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog modal-lg" role="document" style="margin-top: 160px;">
+        <div class="modal-content" >
+            <div class="modal-header" >
+                <div class="modal-title text-center">{{vm.vari[0].PLEASE_ENTER_A_COMMENT_BEFORE_CONTINUING}}</div>
+            </div>
+            <div class="modal-body" style="overflow-y: visible;">
+                <div class="row">
+                    <div class="col-sm-12">
+                        <textarea id="riModalComment" ng-readonly='false' ng-model="vm.domain.modifiedRiIdentRec.riRecord.riComment" class="form-control textarea-smaller" rows="5" ></textarea>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default"  data-dismiss="modal" ng-attr-title="{{vm.vari[0].CANCEL}}"><div class="fixed-length" style="width: 60px;">{{vm.vari[0].CANCEL}}</div></button>
+                <button type="button" class="btn btn-primary" ng-click="vm.saveComments('save')" data-dismiss="modal" ng-attr-title="{{vm.vari[0].SAVE}}"><div class="fixed-length" style="width: 60px;">{{vm.vari[0].SAVE}}</div></button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- riComments model on Delete function-->
+<div class="modal" id="deleteCommentsModel" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog modal-lg" role="document" style="margin-top: 160px;">
+        <div class="modal-content" >
+            <div class="modal-header" >
+                <div class="modal-title text-center">{{vm.vari[0].PLEASE_ENTER_A_COMMENT_BEFORE_CONTINUING}}</div>
+            </div>
+            <div class="modal-body" style="overflow-y: visible;">
+                <div class="row">
+                    <div class="col-sm-12">
+                        <textarea id="riModalComment" ng-readonly='false' ng-model="vm.domain.modifiedRiIdentRec.riRecord.riComment" class="form-control textarea-smaller" rows="5" ></textarea>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default"  data-dismiss="modal" ng-attr-title="{{vm.vari[0].CANCEL}}"><div class="fixed-length" style="width: 60px;">{{vm.vari[0].CANCEL}}</div></button>
+                <button type="button" class="btn btn-primary" ng-click="vm.saveComments('delete')" data-dismiss="modal" ng-attr-title="{{vm.vari[0].SAVE}}"><div class="fixed-length" style="width: 60px;">{{vm.vari[0].SAVE}}</div></button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<tipmanufacturerfindform lang='vm.vari[0]' pagescope='vm' ng-if="vm.findFormLoaded.manufacturer"></tipmanufacturerfindform>
+<rimaintenanceserialnumbermodal parentscope="vm" saveevent="updateSerialList" confirmModalYesEvent="reinspectRecord"
+    confirmModalNoEvent="" warningModalOkEvent="reinspectRecord"></rimaintenanceserialnumbermodal>

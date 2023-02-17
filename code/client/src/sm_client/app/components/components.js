@@ -97,7 +97,7 @@ import './codeMaintenance/defaultCalibration/defaultCalibration';
 //import './codeMaintenance/gtAssetsCurrentlyInUse/gtAssetsCurrentlyInUse';
 //import './codeMaintenance/assetFamily/assetFamily';
 //import './codeMaintenance/sessionVariables/sessionVariables';
-import './codeMaintenance/gtType/gtType';
+// import './codeMaintenance/gtType/gtType';
 //import './codeMaintenance/assetStatus/assetStatus';
 //import './codeMaintenance/dmTypeEscalation/dmTypeEscalation';
 //import DataService from '../common/dataservice/dataService';
@@ -146,8 +146,8 @@ import apqEscalation from './advProductQuality/apqAdministration/apqGeneral/apqE
 import './sfeDashboard/sfeDashboard';
 import rskType from './riskManagement/rskAdministration/rskModuleSetup/rskType/rskType';
 //import rskReports from './riskManagement/rskReports/rskReports';
-import failureModeEffects from './failureModeEffects/failureModeEffects';
-import fmeType from './failureModeEffects/fmeAdministration/moduleSetup/fmeType/fmeType';
+// import failureModeEffects from './failureModeEffects/failureModeEffects';
+// import fmeType from './failureModeEffects/fmeAdministration/moduleSetup/fmeType/fmeType';
 //import fmeReports from './failureModeEffects/fmeReports/fmeReports';
 import fmeEscalation from './failureModeEffects/fmeAdministration/fmeGeneral/fmeEscalation/fmeEscalation';
 // import detectionControl from './codeMaintenance/detectionControl/detectionControl';
@@ -257,7 +257,7 @@ export default angular.module('app.components', [
     //'app.gtassetscurrentlyinuse',
     // 'app.gtassethistory',
     'app.defaultcalibration',
-    'app.gttype',
+    // 'app.gttype',
     // 'app.documentmanagement',
     'app.gtmaster',
     //'app.assetrepair',
@@ -315,8 +315,8 @@ export default angular.module('app.components', [
     //rskReports.name,
     // ipSkipLot.name,
     // "app.datasegmentexport",
-    failureModeEffects.name,
-    fmeType.name,
+    // failureModeEffects.name,
+    // fmeType.name,
     //fmeReports.name,
     // fmeVoid.name,
     // fmeEscalation.name,

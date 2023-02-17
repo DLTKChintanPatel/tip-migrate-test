@@ -1173,6 +1173,10 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
 
 
 
+  // FME Grid List
+  FME_TYPE_LIST_GRID_CONTAINER = "fmeTypeListGridContainer",
+  FME_TYPE_LIST_GRID_GENERIC_NAME = "fmeTypeListGridGenericName",
+
   // RI -> Common Criteria
     RI_COMMON_COMMODITY_REL_LIST_GRID_CONTAINER = "riCommonCommodityRelListGridContainer",
     RI_COMMON_COMMODITY_REL_LIST_GENERIC_NAME = "riCommonCommodityRelListGenericName",
