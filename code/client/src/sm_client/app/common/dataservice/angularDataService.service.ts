@@ -1937,7 +1937,12 @@ import { WoOpStepRelResponseDTO } from './dto/woOpStepRelResponseDTO.model';
 import { validatePartNumAndPopulateRequestDTO } from './dto/validatePartNumAndPopulateRequestDTO.model';
 import { validatePartNumAndPopulateResponseDTO } from './dto/validatePartNumAndPopulateResponseDTO.model';
 import { GetSfePriorityRequestDTO } from './dto/getSfePriorityRequestDTO.model';
-
+import { FmeTypeSaveOrUpdateResponseDTO } from './dto/fmeTypeSaveOrUpdateResponseDTO.model';
+import { FmeTypeSaveOrUpdateRequestDTO } from './dto/fmeTypeSaveOrUpdateRequestDTO.model';
+import { FmeTypeRequestDTO } from './dto/fmeTypeRequestDTO.model';
+import { FmeTypeHistListResponseDTO } from './dto/fmeTypeHistListResponseDTO.model';
+import { FmeTypeDeleteRequestDTO } from './dto/fmeTypeDeleteRequestDTO.model';
+import { FmeTypeResponseDTO } from './dto/fmeTypeResponseDTO.model';
 
 
 const HTTP = new WeakMap();
@@ -7841,6 +7846,22 @@ getExportLicenseAuditTrailData(params: ExportLicenseGetRequestDTO) {
 
     getRiTransactList(params: GetRiTransactListRequestDTO) {
         return this.doPut<GetRiTransactListResponseDTO>('ri/getRiTransactList', params);
+    }
+
+    saveOrUpdateFmeType(params: FmeTypeSaveOrUpdateRequestDTO) {
+        return this.doPut<FmeTypeSaveOrUpdateResponseDTO>('fme/saveOrUpdateFmeType', params);
+    }
+
+    getFmeTypeHistList(params: FmeTypeRequestDTO) {
+        return this.doPut<FmeTypeHistListResponseDTO>('fme/getFmeTypeHistList', params);
+    }
+
+    deleteFmeType(params: FmeTypeDeleteRequestDTO) {
+        return this.doPut<BaseDTO>('fme/deleteFmeType', params);
+    }
+
+    getFmeTypeList(params: BaseRequestDTO) {
+        return this.doPut<FmeTypeResponseDTO>('fme/getFmeTypeList', params);
     }
 
     getMRUList(mapname: string): string[] {
