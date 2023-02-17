@@ -1,4 +1,4 @@
-// LINT_TAG 2789AE1DFB5A3CE21A555FD78F18859A1947C563BA23754EE66675CAF04F008C
+// LINT_TAG A296BC98CE2DDE03A9DAF3E9E7C12FEC71BF889B2B22A42CF16BF286AE8F35FE
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -7,14 +7,14 @@ import gtProcessPmResultsComponent from './gtProcessPmResults.component';
 import gtProcessPmResultsService from './gtProcessPmResults.svc';
 import infoDrilldownForm from '../../../common/infoDrilldownForm/infoDrilldownForm';
 import LinkedNcCreationPrompt from '../../../common/linkedNcCreationPrompt/linkedNcCreationPrompt';
-import standardTextFindForm from '../../../common/standardTextFindForm/standardTextFindForm';
+import StandardTextFindFormModule from '../../../common/standardTextFindForm/standardTextFindForm';
 import assetNumberFindForm from '../../../common/assetNumberFindForm/assetNumberFindForm';
 import locationFindForm from '../../../common/locationFindForm/locationFindForm';
 import SupplierFindForm from '../../../common/supplierFindForm/supplierFindForm';
 import maintenanceDetailsModule from '../../../gageAndTool/common/maintenanceDetails/maintenanceDetails';
 
 let GtProcessPmResults = angular.module('gtProcessPmResults', [
-    'ui.router', 'dx', 'ngSanitize', 'app.common', 'grid', 'standardtextfindform', 'assetnumberfindform', 'locationfindform', maintenanceDetailsModule.name,
+    'ui.router', 'dx', 'ngSanitize', 'app.common', 'grid', StandardTextFindFormModule.name, 'assetnumberfindform', 'locationfindform', maintenanceDetailsModule.name,
     infoDrilldownForm.name,
     LinkedNcCreationPrompt.name,
     SupplierFindForm.name

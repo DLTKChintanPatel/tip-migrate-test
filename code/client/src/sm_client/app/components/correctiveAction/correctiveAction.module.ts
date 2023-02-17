@@ -15,7 +15,9 @@ import { CorrectiveActionComponent } from "./correctiveAction.component";
 import { CaListModule } from "./caList/caList.module";
 import { LoginIdFindFormModule } from "../common/findFormAngular/loginIdFindForm/loginIdFindForm.module";
 import { CaIdentificationModule } from "./caIdentification/caIdentification.module";
-
+import { CaDiscrepancyModule } from "./caDiscrepancy/caDiscrepancy.module";
+import { TipAttachmentBarModule } from "../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
+import { CaCauseCorrectiveActionModule } from "./caCauseCorrectiveAction/caCauseCorrectiveAction.module";
 
 @NgModule({
     imports: [
@@ -25,6 +27,7 @@ import { CaIdentificationModule } from "./caIdentification/caIdentification.modu
         GridModule,
         TipAuditTrailModule,
         TipDownloadFileModule,
+        TipAttachmentBarModule,
         DxHtmlEditorModule,
         ReassigneeFindFormModule,
         LoginIdFindFormModule,
@@ -33,6 +36,8 @@ import { CaIdentificationModule } from "./caIdentification/caIdentification.modu
         CaProcessReportTypeModule,
         CaListModule,
         CaIdentificationModule,
+        CaDiscrepancyModule,
+        CaCauseCorrectiveActionModule,
         UIRouterModule.forChild({
             states: [
                 correctiveActionState

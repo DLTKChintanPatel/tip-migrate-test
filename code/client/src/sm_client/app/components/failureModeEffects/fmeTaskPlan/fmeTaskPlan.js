@@ -1,4 +1,4 @@
-// LINT_TAG FBC1A56707234D0E5FB8C72253D408F987DF96AE57A51A56E4032FFD2F6EBB69
+// LINT_TAG 4F6BCB47586A698F8BF8292ECF73BA8EE469B82B5A123708360B92C8C7B02F4F
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -13,13 +13,14 @@ import LoginIdFindForm from '../../common/loginIdFindForm/loginIdFindForm';
 import DetectionControlFindForm from '../../common/detectionControlFindForm/detectionControlFindForm';
 import PreventionControlFindForm from '../../common/preventionControlFindForm/preventionControlFindForm';
 import FailureModeFindForm from '../../common/failureModeFindForm/failureModeFindForm';
+import linkedCaCreationPromptModule from '../../common/linkedCaCreationPrompt/linkedCaCreationPrompt';
 
 let fmeTaskPlan = angular.module('fmeTaskPlan', [
     'dx',
     'ui.router',
     'ui.bootstrap',
     'ngSanitize',
-    'linkedcacreationprompt',
+    linkedCaCreationPromptModule.name,
     ZoomMemoForm.name,
     Grid.name,
     LoginIdFindForm.name,

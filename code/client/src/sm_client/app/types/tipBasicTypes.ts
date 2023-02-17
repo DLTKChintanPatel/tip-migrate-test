@@ -15,7 +15,17 @@ export type SupplierRestrictionObj = {
 
 export type TipTriStateCheckbox = true | false | undefined;
 
+export type TipPair<T, K> = {
+    left: T;
+    right: K;
+}
+
 export type BasicDropdownElement = {
     id: string;
     name: string;
+}
+
+export type TipLanguageElementType = {
+    key: string;
+    display: string;
 }

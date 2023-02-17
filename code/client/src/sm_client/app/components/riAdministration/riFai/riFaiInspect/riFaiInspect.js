@@ -1,4 +1,4 @@
-// LINT_TAG B61E3626E4F5DA769E880502AB5E9B424361A49F722E0DB4F67B34DA0975C6BE
+// LINT_TAG A68D391E590C0B2EB3B748977531EBCFBA0424A66579C857400C12ABFF3D147F
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -13,7 +13,7 @@ import WorkOrderFindForm from '../../../common/workOrderFindForm/workOrderFindFo
 import OperationFindForm from '../../../common/operationFindForm/operationFindForm';
 import LoginIdFindForm from '../../../common/loginIdFindForm/loginIdFindForm';
 import ZoomMemoForm from '../../../common/zoomMemoForm/zoomMemoForm';
-import StandardTextFindForm from '../../../common/standardTextFindForm/standardTextFindForm';
+import StandardTextFindFormModule from '../../../common/standardTextFindForm/standardTextFindForm';
 
 import riFaiInspectComponent from './riFaiInspect.component';
 import riFaiInspectService from './riFaiInspect.svc';
@@ -21,7 +21,7 @@ import riFaiInspectService from './riFaiInspect.svc';
 let riFaiInspect = angular.module( 'rifaiinspect', [
     'ui.router', 'dx', 'ngSanitize', 'app.common', 'grid', 'loginidfindform',
     'partnumberfindform', 'factoryfindform', 'workorderfindform', 'operationfindform',
-    'zoommemoform', 'standardtextfindform'
+    'zoommemoform', StandardTextFindFormModule.name
 ] )
     .config( ( $stateProvider, $urlRouterProvider )=>{
         $urlRouterProvider.otherwise( '/' );

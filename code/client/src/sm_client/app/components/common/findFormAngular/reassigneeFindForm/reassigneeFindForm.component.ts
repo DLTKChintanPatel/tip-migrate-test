@@ -554,7 +554,7 @@ export class ReassigneeFindFormComponent implements OnInit {
         }
     }
     commentTextChanged() {
-        if ((this.fromModuleScreen == "NC" && this.parentScope.ncType.reasCmntPrmpt == 'T') || (this.fromModuleScreen == "CH" && this.parentScope.chType.reasCmntPrmpt == 'T') || (this.fromModuleScreen == "CA" && this.parentScope.caType.reasCmntPrmpt == 'T')) {
+        if ((this.fromModuleScreen == "NC" && this.parentScope.ncType.reasCmntPrmpt == 'T') || (this.fromModuleScreen == "CH" && this.parentScope.chTypeObject.reasCmntPrmpt == 'T') || (this.fromModuleScreen == "CA" && this.parentScope.caType.reasCmntPrmpt == 'T')) {
             if (this.userData.restrictSupplier) {
                 if (this.reassignComntText) {
                     this.isNewAssigneeValid = true;
@@ -598,7 +598,7 @@ export class ReassigneeFindFormComponent implements OnInit {
                 $("#reassignCmntTextArea").css("border-color", "red");
                 return;
             }
-        } else if (this.fromModuleScreen == "CH" && this.parentScope.chType.forceReassignComment == 'T') {
+        } else if (this.fromModuleScreen == "CH" && this.parentScope.chTypeObject.forceReassignComment == 'T') {
             if (!this.reassignComntText || this.reassignComntText.length == 0) {
                 $("#reassignCmntTextArea").css("border-color", "red");
                 return;
@@ -1013,7 +1013,7 @@ export class ReassigneeFindFormComponent implements OnInit {
                 }
                 break;
             case "CH":
-                if (this.parentScope.chType.reasCmntPrmpt != 'T') {
+                if (this.parentScope.chTypeObject.reasCmntPrmpt != 'T') {
                     $('#commentSection').hide();
                 } else {
                     $('#commentSection').show();

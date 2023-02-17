@@ -3,6 +3,7 @@ import MessageDialogBoxService from '../components/messageDialogBox/messageDialo
 
 //import PartGroupDomain from '../components/codeMaintenance/partGroup/partGroup.domain';
 import { NotificationService } from './notification/notification.svc';
+import tcDetailService from '../components/traceableConfiguration/tcDetail/tcDetail.svc';
 export const rootScopeProvider = {
   provide: '$rootScope',
   useFactory: ($injector: any) => $injector.get('$rootScope'),
@@ -21,7 +22,7 @@ export const dataServiceProvider = getService('dataService', DataService);
 export const messageDialogBoxServiceProvider = getService('messageDialogBoxService', MessageDialogBoxService);
 export const notificationServiceProvider = getService('notificationService', NotificationService);
 
-//export const partGroupDomainServiceProvider = getService('partgroupdomain', PartGroupDomain);
+export const tcDetailServiceProvider = getService('tcDetailService', tcDetailService);
 
 // this list will contain all the angular js services that are not screen-specific but used by all as global service
 // Please remove once migration done.
@@ -35,5 +36,5 @@ export const commonAJSProviders = [dataServiceProvider, messageDialogBoxServiceP
 // Please remove once migration done.
 // Also it is recommended to put a comment besides each provider added into list to explain the reason and dependents
 export const sharedAJSProviders = [ 
-
+  tcDetailServiceProvider
 ];

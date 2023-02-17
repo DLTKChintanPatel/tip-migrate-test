@@ -1,0 +1,28 @@
+import { CommonModule } from "@angular/common";
+import { NgModule } from "@angular/core";
+import { UIRouterModule } from "@uirouter/angular";
+import { FormsModule } from "@angular/forms";
+
+import { MenuItemAccessDetails }  from './menuItemAccessDetails.component';
+import { menuItemAccessDetailsState } from './menuItemAccessDetails.state';
+import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
+import { TipDownloadFileModule } from "../../../tipBasicComponents/tip-download-file/tip-download-file.module";
+
+@NgModule({
+  imports: [
+    CommonModule,
+    FormsModule,
+    GridModule,
+    TipDownloadFileModule,
+    UIRouterModule.forChild({
+      states: [
+        menuItemAccessDetailsState
+      ]
+    }),
+  ],
+  declarations: [ MenuItemAccessDetails ],
+  entryComponents: []
+})
+class MenuItemAccessDetailsModule { }
+
+export { MenuItemAccessDetailsModule };

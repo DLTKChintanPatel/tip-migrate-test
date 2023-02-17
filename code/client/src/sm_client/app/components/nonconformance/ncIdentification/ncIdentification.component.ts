@@ -556,8 +556,6 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             this.ncsn = this.ncData.ncsn;
             this.ncType = this.ncData.ncTypeObject ? this.ncData.ncTypeObject : this.domain.getNcType();
             this.setHoldRelData();
-            this.initUISortingOptions();
-            this.loadNcIdentificationData();
             this.serialsAlreadyAssigned = false;
             if (this.tipSharedService.dataService.nonconformSavedData.childNcCreating) {
                 // Creating new Child NC from Disposition and Discrepancy
@@ -644,6 +642,8 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             } else if (this.stateParams.isCreateFromOtherMod) {
                 this.assignDataFromOtherModToNc();
             }
+            this.initUISortingOptions();
+            this.loadNcIdentificationData();
             this.getAssociatedWo();
         }
         this.loadTraceBySerialGridData();
@@ -2835,7 +2835,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
     workOrderModified(): void {
         if (!this.dataLoading && !this.getIsStatusViewOnly()) {
             if (this.ncRecord.workOrder) {
-                let params = {
+                let params: WorkOrderRequestDTO = {
                     "workOrder":    this.ncRecord.workOrder,
                     "businessUnit": this.userData.businessUnit
                 };
@@ -2857,7 +2857,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                             this.dataModified();
                         }, 600);
                         this.loadPartNumberDetails(workOrder.partNumber);
-                        this.tipSharedService.dataService.changeWorkOrderStatusToWIPIfRel(params).then(response => {
+                        this.ncIdentificationService.changeWorkOrderStatusToWIPIfRel(params).subscribe(response => {
                             if (!response.message) {
                                 if (this.workOrder.workOrderStatus == 'REL') {
                                     this.workOrder.workOrderStatus = 'WIP';

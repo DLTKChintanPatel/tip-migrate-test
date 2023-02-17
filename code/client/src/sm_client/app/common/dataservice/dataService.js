@@ -1,4 +1,4 @@
-// LINT_TAG 7F4DF5BD18B076B0A42CAA0BEC9886B3585805F2B7646CA25763097704E176AE
+// LINT_TAG 349A3970389290A15AA99F863A23659BF5EFB4AB3B7D022A298207423530BCE5
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -3068,9 +3068,9 @@ class DataService {
         return this.doPut('ch/saveUpdateChTypeToComplaint', params);
     }
 
-    deleteChTypeToComplaintCode(params) {
-        return this.doPut('ch/deleteChTypeToComplaint', params);
-    }
+    // getChTypeToComplaintCodeList(params) {
+    //     return this.doPut('ch/deleteChTypeToComplaint', params);
+    // }
 
     getChTypeToProcessReportTypeList(params) {
         return this.doPut('ch/getChTypeToProcessReportTypeList', params);

@@ -29,20 +29,56 @@ import { Correct } from "../../common/dataservice/domain/correct.model";
 import { CustomElementGetRequestDTO } from "../../common/dataservice/dto/customElementGetRequestDTO.model";
 import { InfoDrilldownRequestDTO } from "../../common/dataservice/dto/infoDrilldownRequestDTO.model";
 import { GridComponent } from "../tipBasicComponents/grid/grid.component";
-import { TipGridConfig } from "../tipBasicComponents/grid/grid.types";
+import { TipGridColumn, TipGridConfig } from "../tipBasicComponents/grid/grid.types";
 import { CaType } from "../../common/dataservice/domain/caType.model";
 import { GridHelper } from "../tipBasicComponents/grid/gridHelper.util";
-import { hideModal } from "../../utils/htmlComponentUtils";
+import { hideModal, showModal } from "../../utils/htmlComponentUtils";
 import { gridDoubleClick } from "../grid/grid.controller";
 import { tfToBoolean } from "../../utils/tipUtils";
 import { listNullOrEmpty } from "../../utils/listUtils";
 import { RecordLockStatusDTO } from "../../common/dataservice/dto/recordLockStatusDTO.model";
 import { MemoResponseDTO } from "../../common/dataservice/dto/memoResponseDTO.model";
+import { CalineD } from "../../common/dataservice/domain/calineD.model";
+import { CalineCaCo } from "../../common/dataservice/domain/calineCaCo.model";
+import { CalineCls } from "../../common/dataservice/domain/calineCls.model";
+import { CaCategory } from "../../common/dataservice/domain/caCategory.model";
+import { GProcessCodes } from "../../common/dataservice/domain/gProcessCodes.model";
+import { GDefectLocation } from "../../common/dataservice/domain/gDefectLocation.model";
+import { GCategory } from "../../common/dataservice/domain/GCategory.model";
+import { GRiskAssessmentLevel } from "../../common/dataservice/domain/gRiskAssessmentLevel.model";
+import { AcIds } from "../../common/dataservice/domain/AcIds.model";
+import { ReassignFindFormReassignEvent } from "../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component";
+import { GCauseCodes } from "../../common/dataservice/domain/gCauseCodes.model";
+import { GCaCode } from "../../common/dataservice/domain/gCaCode.model";
+import { CaHumanFactorCategory } from "../../common/dataservice/domain/caHumanFactorCategory.model";
+import { SupplierRestrictionObj } from "../../types/tipBasicTypes";
+
+export type CaLineAny = CalineD & CalineCaCo & CalineCls;
+
+export type CaLineItem = CalineD & CalineCaCo & CalineCls & {
+    caProcessCode?: GProcessCodes[];
+    caLocationCode?: GDefectLocation[];
+    caCategoryCode?: GCategory[];
+    causeCodeList?: GCauseCodes[];
+    correctCodeList?: GCaCode[];
+    riskAssessmentList?: any[];
+    subtierSupplierList?: string[];
+    humanFactorCategoryList?: CaHumanFactorCategory[];
+    riskInitiated?: boolean;
+    discrepModuleType?: string;
+    closureComments?: string;
+    closureCommentsEdited?: boolean;
+    clsAttachmentGrp?: number;
+    caShowCaDesc?: string;
+    correctCodeDescription?: string;
+};
+
 
 export class CorrectiveActionCommonController extends BaseComponentController {
     focusId: string;
     caRecord: ExtendedCaRecord;
     caType: CaTypeHist;
+    caLineItem: CaLineItem;
     isFromCaUIConfig: boolean;
     lookUpUIElementById: Map<TipQaUiElementId, TipQaUiElement>;
     hasCustomElement: boolean;
@@ -67,7 +103,22 @@ export class CorrectiveActionCommonController extends BaseComponentController {
 	caTypeListGridConfig: TipGridConfig<CaType>;
 	caTypeListGridData?: CaType[] = [];
 	caTypeListGridHelper: GridHelper;
+    customElementDataByLetter: Map<string, any>;
     dataSegmentFindForm = new LazyLoadedChildHelper<DataSegmentFindFormComponent>();
+    validData: boolean;
+    loginIdContainer: string;
+    loginIdGridData: AcIds[] = [];
+    loginIdGridConfig: TipGridConfig<AcIds>;
+    assignToTemp: any;
+    internalUser: boolean;
+    reassignFindFormSettings: {
+        fromModule?: string,
+        approvalOnly?:boolean,
+        selectionModeMultiple?: boolean,
+        supplierRestObj?: SupplierRestrictionObj,
+        showCCLoginFld?: boolean,
+        parentType?: any;
+    } = {}
 
     constructor(public name: string,
         public domain: CorrectiveActionDomain, public tipSharedService: TipSharedService,
@@ -79,6 +130,7 @@ export class CorrectiveActionCommonController extends BaseComponentController {
 
     onInit(): void {
         super.onInit();
+        this.domain.allAttachmentBarComponents = [];
     }
 
     // makeScreenViewOnly() {
@@ -284,7 +336,7 @@ export class CorrectiveActionCommonController extends BaseComponentController {
         gridConfig.onRowClick = ( e ) => {
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if ( gridDoubleClick( e ) ) {
-                    this.caTypeSelectOKClick();
+                    this.caTypeSelectOKClick(gridComponent);
                 }
             }
         };
@@ -293,7 +345,7 @@ export class CorrectiveActionCommonController extends BaseComponentController {
             switch ( e.event.key ) {
                 case "Enter":
                     e.handled = true;
-                    this.caTypeSelectOKClick();
+                    this.caTypeSelectOKClick(gridComponent);
                     break;
                 case "Escape":
                     e.handled = true;
@@ -307,9 +359,9 @@ export class CorrectiveActionCommonController extends BaseComponentController {
         return gridConfig;
     }
 
-    caTypeSelectOKClick () {
+    caTypeSelectOKClick (gridComponent: GridComponent): void {
         $log.info( 'Submit CA type' );
-        // let dataGrid = getGridInstance( this.caTypeListGridContainer );
+        // let dataGrid = gridComponent.getGridInstance();
         // let selectedRows = dataGrid.getSelectedRowsData( 0 );
         let selectedRows: any = [];
         selectedRows.push(this.caTypeSelect);
@@ -841,6 +893,61 @@ export class CorrectiveActionCommonController extends BaseComponentController {
         }
     }
 
+    loadCustomElementsDataForValidation ( caLines: CaLineAny[]): Promise<void> {
+        var promiseList = [];
+        let elementIdList = [];
+        if (this.lookUpUIElementById) {
+            for (var key in this.lookUpUIElementById) {
+                if (this.lookUpUIElementById[key] && this.lookUpUIElementById[key].isCustomElement) {
+                    elementIdList.push(this.lookUpUIElementById[key].elementId);
+                }
+            }
+        }
+        this.customElementDataByLetter =  new Map();
+        for ( let i = 0; i < caLines.length;i++ ) {
+            let promise = this.loadCustomElementDataForLine( i, elementIdList, caLines, caLines[i].caLetter );
+            promiseList.push( promise );
+        }
+
+        return Promise.all(promiseList).then(() => {
+            return;
+        });
+    }
+
+	loadCustomElementDataForLine (lineIndex?: number, elementIdList?: number[], caLines?: CaLineAny[], caLetter?: string): Promise<void> {
+        if ( lineIndex > -1 && caLines.length > lineIndex && elementIdList.length > 0 ) {
+            return this.getCustomElementsDataByLetterForValidation( elementIdList, caLetter );
+        } else {
+            return Promise.resolve();
+        }
+    }
+
+    /**Get custom element data from DB */
+	getCustomElementsDataByLetterForValidation(elementIdList: number[], caLetter: string) {
+        //No need to call if there are no custom elements in screen
+        if (this.domain.getCaRecord() && this.domain.getCaRecord().casn && elementIdList.length > 0) {
+            let params = {
+                "elementId":    elementIdList,
+                "casn":         this.domain.getCaRecord().casn,
+                "screenName":   this.name,
+                "caLetter":     caLetter,
+                "businessUnit": this.domain.getCaRecord().businessUnit
+            };
+            return firstValueFrom(this.correctiveActionService.getSavedCustomElementDataForCa(params)).then(data => {
+                let message = data?.message;
+                if (message) {
+                    this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
+					this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    if (data.customElementsData) {
+                        let customElementData = this.assignCustomDataToElement(data.customElementsData, true);
+                        this.customElementDataByLetter[caLetter] = lodash.cloneDeep(customElementData);
+                    }
+                }
+            });
+        }
+    }
+
     canEditThisRecord(record: ExtendedCaRecord): boolean{
         let setup = this.domain.getCaType();
         let currentLoginId = this.userData.loginId;
@@ -963,9 +1070,9 @@ export class CorrectiveActionCommonController extends BaseComponentController {
         }
     }
 
-    reassignCa ( newWhoResp, reassignComntText, ccLoginId) {
+    reassignCa (event: ReassignFindFormReassignEvent) {
         let caRecord = this.domain.getCaRecord();
-        if (!isNullOrEmpty(caRecord.caWhoResp) && caRecord.caWhoResp == newWhoResp) {
+        if (!isNullOrEmpty(caRecord.caWhoResp) && caRecord.caWhoResp == event.newWhoResp) {
             this.warningMessage = this.vari[0].SAME_WHO_RESP_REASSIGN_WARN;
             this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             this.unlockCa(this.domain.selectedListRow.casn);
@@ -974,18 +1081,18 @@ export class CorrectiveActionCommonController extends BaseComponentController {
                 "businessUnit":      this.userData.businessUnit,
                 "supplierNumber":    caRecord.caSupplier,
                 "casn":              caRecord.casn,
-                "reassignComntText": reassignComntText ? reassignComntText : null,
-                "newCaWhoResp":      newWhoResp,
+                "reassignComntText": event.reassignComntText ? event.reassignComntText : null,
+                "newCaWhoResp":      event.newWhoResp,
                 "isSupplier":        this.userData.restrictSupplier ? true : false,
-                "ccLoginId":         ccLoginId ? ccLoginId : ""
+                "ccLoginId":         event.ccLoginId ? event.ccLoginId : ""
             };
-            this.dataService.reassignCa( params ).then( data =>{
-                if ( data.data.message ) {
-                    this.warningMessage = data.data.message;
+            this.correctiveActionService.reassignCa( params ).subscribe( data =>{
+                if ( data.message ) {
+                    this.warningMessage = data.message;
                     this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    this.updateCaRecordFieldAfterReassign(data.data.caRecord );
-                    this.warningMessage = this.vari[0].CA_REASSIGNED_TO + " " + data.data.caRecord.caWhoResp;
+                    this.updateCaRecordFieldAfterReassign(data.caRecord );
+                    this.warningMessage = this.vari[0].CA_REASSIGNED_TO + " " + data.caRecord.caWhoResp;
                     this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     this.domain.dispatchEvent('CA_REASSIGNED');
                 }
@@ -1050,6 +1157,27 @@ export class CorrectiveActionCommonController extends BaseComponentController {
         });
     }
 
+    isCustomElementValid(element, chLetter): void {
+        $log.info("isElementValid --> " + element);
+        let customElementData = this.customElementDataByLetter[chLetter];
+        if (element.isRequired && element.isCustomElement && customElementData && ((element.elementType == 'checkbox' && customElementData[element.bindValue] == 'F') || this.isNullOrEmpty(customElementData[element.bindValue]))) {
+            this.lookUpUIElementById.get(element.id).drawRedBorder = true;
+            this.validData = false;
+            if (element.elementType == 'number') {
+                this.warningMessage = this.vari[0].ENTER_VALID_QUANTITY;
+            } else {
+                this.warningMessage = this.vari[0].ENTER_VALID_VARIABLE;
+            }
+            if (element.isCustomElement) {
+                this.warningMessage = this.warningMessage.replace("%1%", element.label);
+            } else {
+                this.warningMessage = this.warningMessage.replace("%1%", this.vari[0][element.displayLabelID]);
+            }
+        } else {
+            this.lookUpUIElementById.get(element.id).drawRedBorder = false;
+        }
+    }
+
     checkRecordLockStatus(lockSn: number): Promise<RecordLockStatusDTO> {
         this.domain.lockedByOther = false;
         this.domain.recordLockStatusMessage = "";
@@ -1111,6 +1239,109 @@ export class CorrectiveActionCommonController extends BaseComponentController {
                 "onClickOkInPrompt": () => this.resetEditFlags()
             });
         }
+    }
+
+    getNumberFromLetter(letter?: any): number {
+        if ( letter.length > 1 ) {
+            return ( letter.charCodeAt( 0 ) - 64 ) * 26 + letter.charCodeAt( 1 ) - 65;
+        } else {
+            return letter.charCodeAt( 0 ) - 65;
+        }
+    }
+
+    getLetterFromNumber(currentNumber: number): string {
+        if ( currentNumber < 0 ) {
+            return '';
+        }
+        let firstLetter = '';
+        let secondLetter = '';
+        if ( currentNumber / 26 < 1 ) {
+            firstLetter = '';
+        } else {
+            firstLetter = String.fromCharCode( ( currentNumber / 26 ) + 64 );
+        }
+        secondLetter = String.fromCharCode( ( currentNumber % 26 ) + 65 );
+        return firstLetter + secondLetter;
+    }
+
+    getHighestCALine ( lines: CaLineAny[]) {
+        if ( lines && lines.length > 0 ) {
+            let largestCALineIndex = 0;
+            for ( let i = 0; i < lines.length; i++ ) {
+                if ( this.getNumberFromLetter( lines[i].caLetter ) > this.getNumberFromLetter( lines[largestCALineIndex].caLetter ) ) {
+                    largestCALineIndex = i;
+                }
+            }
+            return lines[largestCALineIndex];
+        }
+        return {};
+    }
+
+    getLowestCALine( lines: CaLineAny[]) {
+        if ( lines && lines.length > 0 ) {
+            let lowestCALineIndex = 0;
+            for ( let i = 0; i < lines.length; i++ ) {
+                if ( this.getNumberFromLetter( lines[i].caLetter ) < this.getNumberFromLetter( lines[lowestCALineIndex].caLetter ) ) {
+                    lowestCALineIndex = i;
+                }
+            }
+            return lines[lowestCALineIndex];
+        }
+        return {};
+    }
+
+    getNextCaLine( lines: CaLineAny[], currentLetter: string ) {
+        if ( lines && lines.length > 0 ) {
+            let newCALineIndex = 99999;
+            let newLine = {};
+            for ( let i = 0; i < lines.length; i++ ) {
+                if ( this.getNumberFromLetter( lines[i].caLetter ) > this.getNumberFromLetter( currentLetter ) && this.getNumberFromLetter( lines[i].caLetter ) < newCALineIndex ) {
+                    newCALineIndex = this.getNumberFromLetter( lines[i].caLetter );
+                    newLine = lines[i];
+                }
+            }
+            return newLine;
+        }
+        return {};
+    }
+
+    getPrevCaLine( lines?: CaLineAny[], currentLetter?: string ) {
+        if ( lines && lines.length > 0 ) {
+            let newCALineIndex = -1;
+            let newLine = {};
+            for ( let i = 0; i < lines.length; i++ ) {
+                if ( this.getNumberFromLetter( lines[i].caLetter ) < this.getNumberFromLetter( currentLetter ) && this.getNumberFromLetter( lines[i].caLetter ) > newCALineIndex ) {
+                    newCALineIndex = this.getNumberFromLetter( lines[i].caLetter );
+                    newLine = lines[i];
+                }
+            }
+            return newLine;
+        }
+        return {};
+    }
+
+    getCALine ( lines?: CaLineAny[], currentLetter?: string ) {
+        if ( currentLetter != '' ) {
+            if ( lines && lines.length > 0 ) {
+                for ( let i = 0; i < lines.length; i++ ) {
+                    if ( lines[i].caLetter === currentLetter ) {
+                        return lines[i];
+                    }
+                }
+            }
+        }
+        return {};
+    }
+
+    getCALineIndex ( lines?: CaLineAny[], currentLetter?: string ) {
+        if ( lines && lines.length > 0 ) {
+            for ( let i = 0; i < lines.length; i++ ) {
+                if ( lines[i].caLetter === currentLetter ) {
+                    return i;
+                }
+            }
+        }
+        return -1; //Line doesn't exist
     }
 
     /**Called when user click on Add Data segment from CA Type setup */
@@ -1181,6 +1412,123 @@ export class CorrectiveActionCommonController extends BaseComponentController {
             .then(element => {
                 element.showInfoDrilldown(caption, params);
             })
+    }
+
+    isCustomElementValidReturn(element, chLetter) {
+        $log.info("isElementValid --> " + element);
+        let warningMess = "";
+        let customElementData = this.customElementDataByLetter[chLetter];
+        if (element.isRequired && element.isCustomElement && customElementData && (this.isNullOrEmpty(customElementData[element.bindValue]) ||  (element.elementType == "checkbox" && customElementData[element.bindValue] == "F"))) {
+            this.lookUpUIElementById.get(element.id).drawRedBorder = true;
+            this.validData = false;
+            if (element.elementType == 'number') {
+                warningMess = this.vari[0].ENTER_VALID_QUANTITY;
+            } else {
+                warningMess = this.vari[0].ENTER_VALID_VARIABLE;
+            }
+            if (element.isCustomElement) {
+                warningMess = warningMess.replace("%1%", element.label) + " for letter:" + chLetter;
+            } else {
+                warningMess = warningMess.replace("%1%", this.vari[0][element.displayLabelID]);
+            }
+        } else {
+            this.lookUpUIElementById.get(element.id).drawRedBorder = false;
+        }
+        return warningMess;
+    }
+    
+    getLoginIdGridConfig(container: string, gridComponent: GridComponent): TipGridConfig<AcIds> {
+        let gridConfig = GridComponent.getGridDefaultConfig(container);//Load default config from Grid Component
+        gridConfig.columns = this.getLoginIdGridColumns( this.vari[0] );
+        gridConfig.columnAutoWidth = true;
+        gridConfig.wordWrapEnabled = true;
+        let superOnContentReady = gridConfig.onContentReady;
+        gridConfig.onContentReady = ( e ) => {
+            if (this.loginIdGridData.length > 0) {
+                $log.info( 'onContentReady', e );
+                superOnContentReady(e);
+                var dataGrid = e.component;
+                let keys = dataGrid.getSelectedRowKeys();
+                if ( keys.length == 0 ) {
+                    e.component.selectRowsByIndexes( [0]);
+                    this.setData( e.component.getSelectedRowsData()[0] );
+                } else {
+                    this.setData( e.component.getSelectedRowsData()[0] );
+                }
+            }
+        };
+        gridConfig.paging = {
+            "pageSize": 10
+        };
+        gridConfig.onRowClick = ( e ) => {
+            $log.info( 'onRowClick getLoginIdGridConfig', e );
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                this.setData( e.data );
+            }
+        };
+        gridConfig.onSelectionChanged = ( e ) => {
+            $log.info( 'onSelectionChanged', e );
+        };
+        gridConfig.export = {
+            "enabled": false
+        };
+        return gridConfig;
+    }
+
+    getLoginIdGridColumns(lang) {
+       let columns: TipGridColumn[] = [
+            {
+                "alignment": 'center',
+                "dataField": 'approvalGroup',
+                "caption":   lang.APPROVAL_GROUP
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'loginid',
+                "caption":   lang.LOGIN_ID
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'firstName',
+                "caption":   lang.FIRST_NAME
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'lastName',
+                "caption":   lang.LAST_NAME
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "caption":   lang.BUSINESS_UNIT
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'dateModified',
+                "dataType":  'date',
+                "caption":   lang.DATE_MODIFIED
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'whoModified',
+                "caption":   lang.WHO_MODIFIED
+            }
+
+        ];
+        return columns;
+    }
+
+    setData ( data ) {
+        if ( data ) {
+            this.assignToTemp = data.loginid;
+        }
+    }
+    
+    isZeroNullOrEmpty ( field ) {
+        if ( !field || field == '' || field == null || field == 0 ) {
+            return true;
+        }
+        return false;
     }
 
     // cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo) {

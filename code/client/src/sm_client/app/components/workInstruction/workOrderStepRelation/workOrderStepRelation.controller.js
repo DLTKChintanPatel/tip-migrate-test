@@ -1,4 +1,4 @@
-// LINT_TAG 70FFE4E8451A2C1F4FAFBCFCF447F1018ED6950EEFFDA7F41FC03568A25BCC59
+// LINT_TAG 6C9E165386EB2DF2AAAF6205F97078316659D040B6F4D0DAB065122632E5CD50
 'use strict';
 import $log from 'hlog';
 //import MDWorkOrderController from '../mdWorkOrder.controller';
@@ -13,7 +13,7 @@ import { openWorkOrderFindForm } from '../../common/workOrderFindForm/workOrderF
 import lodash from 'lodash';
 import { hideFirstPane, showFirstPane, hideSecondPane, showSecondPane } from '../../splitter/splitter';
 import { saveAttachmentBars, cancelAttachmentBars } from '../../attachmentBar/attachmentBar';
-import { getUserDecisionOnFromHostValue } from '../../../components/masterData/mdManufacturingPlan/mdManufacturingPlanRouting/mdManufacturingPlanRouting.svc';
+import { getUserDecisionOnFromHostValue } from '../../../components/masterData/mdManufacturingPlan/mdManufacturingPlanRouting/mdManufacturingPlanRouting.service';
 
 class WOOpStepRelController extends WorkInstructionController {
     constructor(dataService, workinstructiondomain, workOrderStepRelationService, $state, $stateParams, $q, $scope, $timeout, $compile, messageDialogBoxService) {

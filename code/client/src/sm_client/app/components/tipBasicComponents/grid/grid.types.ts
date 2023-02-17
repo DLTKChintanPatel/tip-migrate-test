@@ -66,6 +66,9 @@ export type ScrollingConfig = {
     scrollByContent?: DxoScrollingComponent["scrollByContent"];
     scrollByThumb?: DxoScrollingComponent["scrollByThumb"];
     columnRenderingMode?: DxoScrollingComponent["columnRenderingMode"];
+    rowRenderingMode?: DxoScrollingComponent["rowRenderingMode"];
+    preloadEnabled?: DxoScrollingComponent["preloadEnabled"];
+    renderAsync?: DxoScrollingComponent["renderAsync"];
 }
 export type StateStoringConfig = CommonStateStoringConfig;
 
@@ -89,6 +92,7 @@ export type TipGridConfig<TRowData> = {
 	focusedRowEnabled?: DxDataGridComponent["focusedRowEnabled"];
     hoverStateEnabled?: DxDataGridComponent["hoverStateEnabled"];
     height?: DxDataGridComponent["height"];
+    width?: DxDataGridComponent['width'];
     rowAlternationEnabled?: DxDataGridComponent["rowAlternationEnabled"];
     wordWrapEnabled?: DxDataGridComponent["wordWrapEnabled"];
     showBorders?: DxDataGridComponent["showBorders"];
@@ -128,6 +132,7 @@ export type TipGridConfig<TRowData> = {
     stateStoring?: StateStoringConfig,
     toolbar?: ToolbarConfig,
     rowDragging?: RowDraggingConfig,
+    // preLoadEnabled?: PreLoadEnabled
 }
 
 export type TipGridDropdownDTO = {
