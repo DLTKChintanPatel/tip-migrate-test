@@ -1914,6 +1914,8 @@ import { PurchasingDetailClauseListResponseDTO } from './dto/purchasingDetailCla
 import { PurchasingDetailMassUpdateResponseDTO } from './dto/purchasingDetailMassUpdateResponseDTO.model';
 import { PurchasingDetailMassUpdateRequestDTO } from './dto/purchasingDetailMassUpdateRequestDTO.model';
 import { GRouteCodeResponseDTO } from './dto/gRouteCodeResponseDTO.model';
+import { MenuItemAccessMapRequestDTO } from './dto/menuItemAccessMapRequestDTO.model';
+import { MenuItemAccessMapResponseDTO } from './dto/menuItemAccessMapResponseDTO.model'
 
 
 const HTTP = new WeakMap();
@@ -8227,5 +8229,9 @@ getExportLicenseAuditTrailData(params: ExportLicenseGetRequestDTO) {
 
     getRouteCodeList(params: BaseRequestDTO) {
         return this.doPut<GRouteCodeResponseDTO[]>('SupplierManagement/getRouteCodeList', params);
+    }
+
+    getMenuItemAccessMap(params: MenuItemAccessMapRequestDTO) {
+        return this.doPut<MenuItemAccessMapResponseDTO>('getMenuItemAccessMap', params);
     }
 }

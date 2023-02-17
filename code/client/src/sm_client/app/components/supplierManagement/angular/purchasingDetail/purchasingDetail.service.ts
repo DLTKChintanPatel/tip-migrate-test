@@ -172,8 +172,9 @@ export class PurchasingDetailService {
                 "loginId":      userData.loginId,
                 "businessUnit": userData.businessUnit
             };
-
-            return this.getSiPwAdmin(params)
+            
+            //return this.dataService.getSiPwAdmin(params)
+            this.getSiPwAdmin(params)
                 .subscribe(data => {
                     $log.info('get pwadmin: ', data);
                     if (data.message) {
@@ -316,7 +317,8 @@ export class PurchasingDetailService {
 
     getPurchaseLineClauseList() {
         let params: PurchasingDetailClauseListRequestDTO = this.getParamBase();
-        return this.getPurchasingDetailClauseList(params).subscribe(data => {
+        // return this.dataService.getPurchasingDetailClauseList(params).then(data => {
+        this.getPurchasingDetailClauseList(params).subscribe(data => {
             let message = data[0].message;
             if (message) {
                 if (message.indexOf("exception") >= 0) {
@@ -348,7 +350,8 @@ export class PurchasingDetailService {
         this.canEditAndIsActivePO = this.userCanEdit && this.activeStatusToggle;
 
         $log.info('currentPOLine params', params);
-        return this.getPurchasingDetail(params).subscribe(data => {
+        //return this.dataService.getPurchasingDetail(params).then(data => {
+        return this.getPurchasingDetail(params).pipe(map (data => {
             let message = data.message;
             if (message) {
                 if (message.indexOf("exception") >= 0) {
@@ -377,24 +380,26 @@ export class PurchasingDetailService {
 
                 //TODO
                 let promises = [];
-
+                //TODO
                 if (this.currentPOLine.purchaseNotesMtsn && this.currentPOLine.purchaseNotesMtsn != 0) {
-                    promises.push(this.getSpecificRemarks(this.currentPOLine.purchaseNotesMtsn).subscribe(dataRemarks => {
+                    promises.push(this.getSpecificRemarks(this.currentPOLine.purchaseNotesMtsn).pipe(map(dataRemarks => {
                         $log.info('current purchase notes data', dataRemarks);
                         this.currentPOLine.poLineNotes = dataRemarks.text;
                         this.origPoLineNotes = dataRemarks.text;
-                    }));
+                    })));
                 }
+                //TODO
                 if (this.currentPOLine.purchaseHeaderNotesMtsn && this.currentPOLine.purchaseHeaderNotesMtsn != 0) {
-                    promises.push(this.getSpecificRemarks(this.currentPOLine.purchaseHeaderNotesMtsn).subscribe(dataRemarks => {
+                    promises.push(this.getSpecificRemarks(this.currentPOLine.purchaseHeaderNotesMtsn).pipe(map(dataRemarks => {
                         $log.info('current purchase header notes data', dataRemarks);
                         this.currentPOLine.poHeaderNotes = dataRemarks.text;
-                    }));
+                    })));
                 }
                 this.currentPOLine.isAttachmentRevised = 'F';
-                return Promise.all(promises);
+                //return Promise.all(promises);
+                return promises;
             }
-        });
+        }));
     }
 
     resetPurchaseDataFilters() {
@@ -562,7 +567,7 @@ export class PurchasingDetailService {
     processMassUpdate(params) {
         this.unprocessedMassUpdateMessage = "";
         //this.MassUpdateData = this.dataService.processMassUpdate(params).then(data => {
-        this.processMassUpdateResponse(params).subscribe(data => {
+        return this.processMassUpdateResponse(params).pipe(map(data => {
             let message = data.message;
             if (message) {
                 if (message.indexOf("exception") >= 0) {
@@ -581,13 +586,13 @@ export class PurchasingDetailService {
                     this.messageDialogBoxAngularService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
                 }
             }
-        });
+        }));
         //return this.MassUpdateData;
     }
 
    //TODO
     getRouteCodeList(params) {
-        return this.getRouteCodeListResponse(params).subscribe(data => {
+        return this.getRouteCodeListResponse(params).pipe(map(data => {
             let message = data[0].message;
             if (message) {
                 if (message.indexOf("exception") >= 0) {
@@ -599,7 +604,7 @@ export class PurchasingDetailService {
             } else {
                 this.routeCodeList = data;
             }
-        });
+        }));
     }
 
     // deleteClause(params) {
@@ -666,7 +671,8 @@ export class PurchasingDetailService {
     //     return this.UpdatePDData;
     // }
 
-    // getMenuItemAccessMap(params) {
-    //     return this.dataService.getMenuItemAccessMap(params).then(result => result.data);
-    // }
+    getMenuItemAccessMap(params) {
+        return this.angularDataService.getMenuItemAccessMap(params).pipe(
+            map(response => response.body));
+    }
 }

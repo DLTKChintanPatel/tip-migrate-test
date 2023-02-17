@@ -76,7 +76,7 @@ export class QueryBuild extends PurchasingDetailCommonController implements OnIn
     constructor(queryBuildService: QueryBuildService, dataService: DataService, purchasingDetailDomain: PurchasingDetailDomain,
         messageDialogBoxAngularService: MessageDialogBoxAngularService, uiRouter: UIRouter, tipSharedService: TipSharedService,
                 purchasingDetailService: PurchasingDetailService) {
-        super("queryBuild", dataService, uiRouter, purchasingDetailDomain, tipSharedService);
+        super("queryBuild", dataService, uiRouter, purchasingDetailDomain, tipSharedService, purchasingDetailService);
         this.queryBuildService = queryBuildService;
         this.dataService = dataService;
         this.domain = purchasingDetailDomain;

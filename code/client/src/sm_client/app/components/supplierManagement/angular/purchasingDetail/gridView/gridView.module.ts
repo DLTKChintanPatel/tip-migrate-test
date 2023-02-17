@@ -3,6 +3,8 @@ import { CommonModule } from "@angular/common";
 import { UIRouterModule } from "@uirouter/angular";
 import { gridViewState } from "./gridView.state";
 import { GridView } from "./gridView.component";
+import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
+import { FormsModule } from "@angular/forms";
 
 
 @NgModule({
@@ -12,7 +14,9 @@ import { GridView } from "./gridView.component";
             states: [
                 gridViewState
             ]
-        })
+        }),
+        GridModule,
+        FormsModule
     ],
     declarations: [ GridView ]
 })

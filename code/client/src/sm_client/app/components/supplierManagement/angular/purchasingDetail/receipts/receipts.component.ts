@@ -7,6 +7,7 @@ import $log from 'hlog';
 import { PurchasingDetailCommonController } from "../purchasingDetailCommon.controller";
 import { PurchasingDetailDomain } from "../purchasingDetail.domain";
 import { ReceiptsService } from "./receipts.service";
+import { PurchasingDetailService } from "../purchasingDetail.service";
 
 @Component({
     selector: 'receipts',
@@ -20,10 +21,12 @@ export class Receipts extends PurchasingDetailCommonController implements OnInit
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
     vari: any[];
+    purchasingDetailService: PurchasingDetailService;
 
     constructor(receiptsService: ReceiptsService, dataService: DataService, purchasingDetailDomain: PurchasingDetailDomain,
-                messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("receipts", dataService, uiRouter, purchasingDetailDomain, tipSharedService);
+                messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService,
+                purchasingDetailService: PurchasingDetailService) {
+        super("receipts", dataService, uiRouter, purchasingDetailDomain, tipSharedService, purchasingDetailService);
         this.receiptsService = receiptsService;
         this.dataService = dataService;
         this.domain = purchasingDetailDomain;

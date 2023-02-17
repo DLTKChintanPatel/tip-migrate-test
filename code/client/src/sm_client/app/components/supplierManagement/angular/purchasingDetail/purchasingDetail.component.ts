@@ -26,7 +26,7 @@ export class PurchasingDetail extends PurchasingDetailCommonController implement
 
     constructor(purchasingDetailService: PurchasingDetailService, dataService: DataService, purchasingDetailDomain: PurchasingDetailDomain,
                 messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("purchasingDetail", dataService, uiRouter, purchasingDetailDomain, tipSharedService);
+        super("purchasingDetail", dataService, uiRouter, purchasingDetailDomain, tipSharedService, purchasingDetailService);
         
         this.purchasingDetailService = purchasingDetailService;
         this.dataService = dataService;

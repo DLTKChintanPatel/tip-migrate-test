@@ -7,6 +7,7 @@ import $log from 'hlog';
 import { PurchasingDetailCommonController } from "../purchasingDetailCommon.controller";
 import { PurchasingDetailDomain } from "../purchasingDetail.domain";
 import { PoLineService } from "./poLine.service";
+import { PurchasingDetailService } from "../purchasingDetail.service";
 
 @Component({
     selector: 'po-line',
@@ -20,10 +21,12 @@ export class PoLine extends PurchasingDetailCommonController implements OnInit, 
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
     vari: any[];
+    purchasingDetailService: PurchasingDetailService;
 
     constructor(poLineService: PoLineService, dataService: DataService, purchasingDetailDomain: PurchasingDetailDomain,
-                messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("poLine", dataService, uiRouter, purchasingDetailDomain, tipSharedService);
+                messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService,
+                purchasingDetailService: PurchasingDetailService) {
+        super("poLine", dataService, uiRouter, purchasingDetailDomain, tipSharedService, purchasingDetailService);
         this.poLineService = poLineService;
         this.dataService = dataService;
         this.domain = purchasingDetailDomain;

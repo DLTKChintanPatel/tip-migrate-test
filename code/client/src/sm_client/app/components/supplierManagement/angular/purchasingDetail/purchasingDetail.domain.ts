@@ -3,7 +3,7 @@ import { EventQueueService } from "src/sm_client/app/appEvent/event.queue.servic
 import { TabInfo } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types";
 import { CustomTabInfoListSettings, GenericCodeMaintenanceUtils } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils";
 
-export type PurchasingDetailDomainEventTypes = "";
+export type PurchasingDetailDomainEventTypes = 'PO_RECORD_CHANGED';
 
 const AP = new WeakMap();
 
@@ -16,6 +16,8 @@ export class PurchasingDetailDomain extends EventQueueService<PurchasingDetailDo
     tabInfoList: TabInfo[];
     readOnly: boolean;
     recordEdited: boolean;
+
+    businessUnitToMenuItemAcessMap: any;
     
     constructor() {
         super();
