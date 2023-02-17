@@ -355,6 +355,11 @@ class traceableElementTransactionsListService {
                 "alignment": 'center',
                 "dataField": 'groupNumber',
                 "caption":   lang.GROUP_NUMBER
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'tempPercent',
+                "caption": lang.MFG_PERCENT_COMPLETE
             }
         ];
 
