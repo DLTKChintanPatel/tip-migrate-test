@@ -51,6 +51,7 @@ export class RiCommonCriteriaDomain extends EventQueueService<RiCommonCriteriaDo
 	accessType: string;
 	headerDisable: boolean;
 	includeChildBu: boolean;
+	mapSource: any;
 
     constructor () {
         super();
@@ -101,5 +102,17 @@ export class RiCommonCriteriaDomain extends EventQueueService<RiCommonCriteriaDo
 
     setCurrentGridResults(data: RiCommCrit[]): void {
         this.currentGridResults = data;
+    }
+
+    setCurrentRecordIndex(index: number): void {
+        this.currentCritRecordIndex = index;
+    }
+
+    getCurrentRecordIndex(): number {
+        return this.currentCritRecordIndex;
+    }
+
+    getOriginalGridData(): RiCommCrit[] {
+        return this.criteriaGridData;
     }
 }

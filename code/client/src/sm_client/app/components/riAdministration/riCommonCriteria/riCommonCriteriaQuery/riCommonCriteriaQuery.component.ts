@@ -13,6 +13,7 @@ import { LoginIdFindFormComponent, LoginIdFindFormEvent } from '../../../common/
 import { SkillLevelFindFormComponent, SkillLevelFindFormEvent } from '../../../common/findFormAngular/skillLevelFindForm/skillLevelFindForm.component';
 import { CriteriaClassCodeFindFormComponent } from '../../../common/findFormAngular/criteriaClassCodeFindForm/criteriaClassCodeFindForm.component';
 import { GClassCode } from 'src/sm_client/app/common/dataservice/domain/gClassCode.model';
+import { RiCommonCriteriaService } from '../riCommonCriteria.service';
 
 @Component({
 	selector: 'ri-common-criteria-query',
@@ -43,8 +44,8 @@ export class RiCommonCriteriaQuery extends RiCommonCriteriaCommonController impl
     }
 	
 	constructor(domain: RiCommonCriteriaDomain, tipSharedService: TipSharedService, 
-		public riCommonCriteriaQueryService: RiCommonCriteriaQueryService) {
-		super("riCommonCriteriaQuery", domain, tipSharedService);
+		public riCommonCriteriaQueryService: RiCommonCriteriaQueryService, public riCommonCriteriaService: RiCommonCriteriaService) {
+		super("riCommonCriteriaQuery", domain, tipSharedService, riCommonCriteriaService);
 
     }
 

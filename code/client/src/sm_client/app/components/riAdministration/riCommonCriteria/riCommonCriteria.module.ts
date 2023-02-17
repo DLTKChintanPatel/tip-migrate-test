@@ -6,6 +6,7 @@ import { RiCommonCriteria } from "./riCommonCriteria.component";
 import { riCommonCriteriaState } from "./riCommonCriteria.state";
 import { RiCommonCriteriaUsageModule } from "./riCommonCriteriaUsage/riCommonCriteriaUsage.module";
 import { RiCommonCriteriaQueryModule } from "./riCommonCriteriaQuery/riCommonCriteriaQuery.module";
+import { RiCommonCriteriaListModule } from "./riCommonCriteriaList/riCommonCriteriaList.module";
 
 @NgModule({
     imports: [
@@ -13,6 +14,7 @@ import { RiCommonCriteriaQueryModule } from "./riCommonCriteriaQuery/riCommonCri
       CommonModule,
       RiCommonCriteriaUsageModule,
       RiCommonCriteriaQueryModule,
+      RiCommonCriteriaListModule,
       UIRouterModule.forChild({
           states: [
             riCommonCriteriaState

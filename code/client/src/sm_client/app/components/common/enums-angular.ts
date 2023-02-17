@@ -1180,6 +1180,8 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
     RI_COMMON_PART_GROUP_REL_LIST_GENERIC_NAME = "riCommonPartGroupRelListGenericName",
     RI_COMMON_CLAUSE_REL_LIST_GRID_CONTAINER = "riCommonClauseRelListGridContainer",
     RI_COMMON_CLAUSE_REL_LIST_GENERIC_NAME = "riCommonClauseRelListGenericName",
+    RI_COMMON_CRIT_LIST_GRID_CONTAINER = "riCommonCriteriaListGridContainer",
+    RI_COMMON_CRIT_LIST_GENERIC_NAME = "riCommonCriteriaListGenericName",
 }
 
 export enum FIND_FORM_USE_CASES {

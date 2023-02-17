@@ -12,6 +12,7 @@ import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
 import { RiCommCrit } from 'src/sm_client/app/common/dataservice/domain/riCommCrit.model';
 import { RiCommonCritUsageResponse } from 'src/sm_client/app/common/dataservice/dto/riCommonCritUsageResponse.model';
 import lodash from 'lodash';
+import { RiCommonCriteriaService } from '../riCommonCriteria.service';
 
 @Component({
 	selector: 'ri-common-criteria-usage',
@@ -44,8 +45,8 @@ export class RiCommonCriteriaUsage extends RiCommonCriteriaCommonController impl
     @ViewChild(GridComponent) riCommonClauseUsageGrid: GridComponent;
 
 	constructor(domain: RiCommonCriteriaDomain, tipSharedService: TipSharedService, 
-			public riCommonCriteriaUsageService: RiCommonCriteriaUsageService) {
-			super("riCommonCriteriaUsage", domain, tipSharedService);
+			public riCommonCriteriaUsageService: RiCommonCriteriaUsageService,  public riCommonCriteriaService: RiCommonCriteriaService) {
+			super("riCommonCriteriaUsage", domain, tipSharedService, riCommonCriteriaService);
     }
 
     ngOnInit(): void {
