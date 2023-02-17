@@ -37,6 +37,7 @@ import { WorkCenterListRequestDTO } from "src/sm_client/app/common/dataservice/d
 import { WorkOrderRequestDTO } from "src/sm_client/app/common/dataservice/dto/workOrderRequestDTO.model";
 import { WoSerialNumbersRequestDTO } from "src/sm_client/app/common/dataservice/dto/woSerialNumbersRequestDTO.model";
 import { TipGridColumn } from "../../tipBasicComponents/grid/grid.types";
+import { GetWorkOrderOperationStepsForMassUpdateRequestDTO } from "src/sm_client/app/common/dataservice/dto/getWorkOrderOperationStepsForMassUpdateRequestDTO.model";
 
 @Injectable({
     providedIn: "root"
@@ -71,6 +72,10 @@ export class NcIdentificationService {
 
     getWorkOrder(params: WorkOrderRequestDTO) {
         return this.angularDataService.getWorkOrder(params).pipe(map(result => result.body));
+    }
+
+    changeWorkOrderStatusToWIPIfRel(params: GetWorkOrderOperationStepsForMassUpdateRequestDTO) {
+        return this.angularDataService.changeWorkOrderStatusToWIPIfRel(params).pipe(map(result => result.body));
     }
 
     getItemMasterList(params: GetItemMasterQueryRequestDTO) {

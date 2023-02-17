@@ -1,3 +1,4 @@
+
 import { BaseDTO } from '../dto/baseDTO.model';
 export interface ToolNumberEnteredValidateResponseDTO extends BaseDTO {
     toolNum?: string;
