@@ -134,3 +134,15 @@ export function getAllowTypeList(lang: Map<string, string>): BasicDropdownElemen
         "name": lang["NMP_PREVENT"]
     } ];
 }
+
+export function sortSerialNum(snOpList) {
+    snOpList.sort((a, b) => {
+        if (a.serialNum < b.serialNum) {
+            return -1;
+        }
+        if (a.serialNum > b.serialNum) {
+            return 1;
+        }
+    });
+    return snOpList;
+}

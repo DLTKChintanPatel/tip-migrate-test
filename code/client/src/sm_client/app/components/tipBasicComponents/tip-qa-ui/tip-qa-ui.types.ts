@@ -183,6 +183,7 @@ export type TipQaUiElement = {
     isHidden?: boolean;
     dataSourceName?: string;
     isDisabled?: boolean;
+    immovable?: boolean
 }
 
 export type TipQaDropDownSelectOptions = {

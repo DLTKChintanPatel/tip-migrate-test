@@ -1,5 +1,5 @@
-import { Component, EventEmitter, Input, OnInit, Output, ViewChild, AfterViewInit } from '@angular/core';
-import { TipGridColumn, TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
+import { Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
+import { TipGridColumn } from '../../../tipBasicComponents/grid/grid.types';
 import { FindFormGridUtils } from '../findForm/findFormGrid/findFormGrid.utils';
 import DataService from '../../../../common/dataservice/dataService';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
@@ -14,16 +14,22 @@ import { TipAttachmentSettings } from '../../../tipBasicComponents/tip-attachmen
 import { MemoRequestDTO } from '../../../../common/dataservice/dto/memoRequestDTO.model';
 import { map } from 'rxjs/operators';
 
+export interface MemoTextFindFormResponse {
+    memoText?: string,
+    textAction?: string,
+    attachmentGrp?: number,
+    attachmentSettings?: TipAttachmentSettings
+}
+
 @Component({
   selector: 'tip-memo-text-find-form',
   templateUrl: './memoTextFindForm.html'
 })
-
 export class MemoTextFindFormComponent implements OnInit {
 	@Input() lang: any;
     @Input() isStandardText: boolean = false;
     @Input() moduleType: string | undefined;
-    @Output() onOkClicked= new EventEmitter<any[]>();
+    @Output() onOkClicked= new EventEmitter<MemoTextFindFormResponse>();
     multiSelect: boolean = false;
     findFormData: FindFormDataType;
     dataService: DataService;
@@ -40,6 +46,8 @@ export class MemoTextFindFormComponent implements OnInit {
     editorConfig: any;
     memoText: string | undefined;
     memoResponseObj: MemoRequestDTO | null;
+    textAction: string;
+    addCheckBoxForTextAction: boolean;
 	constructor(dataService: DataService, messageDialogBoxService: MessageDialogBoxService, angularDataService: AngularDataService) {
 		this.findFormData = {}
         this.dataService = dataService;
@@ -55,6 +63,9 @@ export class MemoTextFindFormComponent implements OnInit {
 
         if(this.isStandardText) this.modalTitle = this.lang.SELECT_STANDARD_TEXT;
         else this.modalTitle = this.lang.FIND_AUDIT_OBJECTIVE_COMMENT;
+
+        this.textAction = 'P';
+        this.addCheckBoxForTextAction = false;
     }
 
     prepareAttachmentSettings() {
@@ -151,7 +162,14 @@ export class MemoTextFindFormComponent implements OnInit {
     }
 
     memoTextGridClickOK() {
-        this.onOkClicked.emit([this.memoResponseObj])
+        let response: MemoTextFindFormResponse = {
+            memoText: this.memoText,
+            attachmentGrp: this.attachmentSettings.attachmentGrp,
+            attachmentSettings: this.attachmentSettings,
+            textAction: this.textAction,
+        }
+
+        this.onOkClicked.emit(response);
         this.findFormComponent.hideFindForm();
     }
 
@@ -168,8 +186,12 @@ export class MemoTextFindFormComponent implements OnInit {
         this.gridInfo.gridData = [];
     }
 
-    showFindForm(multiSelect?: boolean) {
+    showFindForm(multiSelect?: boolean, addCheckBoxForText?: boolean) {
         this.clearFields();
+        if (addCheckBoxForText) {
+            this.addCheckBoxForTextAction = addCheckBoxForText;
+            this.textAction = 'P';
+        }
         this.findFormComponent.showFindForm();
         this.multiSelect = multiSelect ? multiSelect : false;
     }
