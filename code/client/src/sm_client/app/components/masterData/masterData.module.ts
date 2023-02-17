@@ -4,6 +4,7 @@ import { PlanningApprovalTypeModule } from './General/planningApprovalType/plann
 import { ProjectToPlanApprovalRelationModule } from './General/projectToPlanApprovalRelation/projectToPlanApprovalRelation.module';
 import { ProgramToPlanApprovalRelationModule } from './General/programToPlanApprovalRelation/programToPlanApprovalRelation.module';
 import { MdManufacturingPlanModule } from './mdManufacturingPlan/mdManufacturingPlan.module';
+import { MdWorkOrderModule } from './mdWorkOrder/mdWorkOrder.module';
 
 @NgModule({
   declarations: [],
@@ -12,7 +13,8 @@ import { MdManufacturingPlanModule } from './mdManufacturingPlan/mdManufacturing
     PlanningApprovalTypeModule,
     ProjectToPlanApprovalRelationModule,
     ProgramToPlanApprovalRelationModule,
-    MdManufacturingPlanModule
+MdManufacturingPlanModule,
+    MdWorkOrderModule,
   ]
 })
 export class MasterDataModule { }

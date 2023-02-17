@@ -31,7 +31,7 @@ export class DmList extends  DmProcessCommonController implements OnInit, OnDest
     stateParams: StateParams;
     passedQuery: any;
     autoload: boolean;
-    clickTimer: number = null;
+    clickTimer: any = null;
     lastRowCLickedId: number = null;
     goingToStateWithoutSaving: string;
     

@@ -1,10 +1,11 @@
-export class AmCommCrit {
+import { DomainBase } from '../domain/domainBase.model';
+export interface AmCommCrit extends DomainBase {
     amCommCritPk?: number;
     critSn?: number;
     critCode?: string;
     critDesc?: string;
     critRev?: number;
-    critDate?: Date;
+    critDate?: string;
     critCodeOrder?: number;
     whoModified?: string;
     skillLevel?: string;
@@ -17,4 +18,7 @@ export class AmCommCrit {
     attachmentGrp?: number;
     businessUnit?: string;
     attachmentGrpTemplate?: number;
+    processCode?: string;
+    commRefNum?: string;
+    partGroup?: string;
 }

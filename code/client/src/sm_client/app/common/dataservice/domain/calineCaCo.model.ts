@@ -33,10 +33,10 @@ export interface CalineCaCo extends DomainBase {
     detailTaskPlanReq?: string;
     preventiveAction?: string;
     correctiveAction?: string;
-    actionDueDate?: string;
+    actionDueDate?: string|Date;
     isLetterDeleted?: string;
     firstPassYield?: string;
-    firstPassApprovalDate?: string;
+    firstPassApprovalDate?: string|Date;
     costOfQuality?: number;
     humanFactorCategory?: string;
     humanFactorContribution?: string;
