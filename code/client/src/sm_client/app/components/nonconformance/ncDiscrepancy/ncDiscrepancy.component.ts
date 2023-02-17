@@ -1831,7 +1831,15 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                 for (let i = 0; i < this.ncData.nclines.length;i++) {
                     nclinesQtyTotal = nclinesQtyTotal + this.ncData.nclines[i].lineQty;
                 }
-                if (nclinesQtyTotal < this.ncRecord.ncQtyNc) {
+                //TWJ-8783 issue: NC qty with more than two decimal points are not processing
+                //NP: changed the way quantities were being compared
+                //reference taken from https://randomascii.wordpress.com/2012/02/25/comparing-floating-point-numbers-2012-edition/
+                //similar code change in ncClosure.controller.js
+
+                //TWJ-9488 removed changes made for TWJ-8783 and updated the original code to use parseFloat.
+                //The commented out EPSILON line was part of the original code as well.
+                // nclinesQtyTotal = Math.round((nclinesQtyTotal + Number.EPSILON) * 100) / 100;
+                if ( parseFloat(nclinesQtyTotal.toFixed(6)) < parseFloat(this.ncRecord.ncQtyNc.toFixed(6)) ) {
                     this.tipSharedService.messageDialogBoxService.show("QTY_DO_NOT_MATCH", this.enums.MESSAGE_DIALOG_BOX.OK);
                     reject("qty not valid");
                 } else {

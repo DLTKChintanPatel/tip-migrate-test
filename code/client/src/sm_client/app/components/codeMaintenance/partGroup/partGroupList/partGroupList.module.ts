@@ -1,24 +1,21 @@
 import { NgModule } from "@angular/core";
 import { UIRouterModule } from "@uirouter/angular";
-import { GridModule } from '../../../tipBasicComponents/grid/grid.module';
-import { CommonModule } from "@angular/common";
 
 import { partGroupListState } from './partGroupList.state';
 import { PartGroupList } from './partGroupList.component';
+import { GenericCodeMaintenanceListModule } from "../../genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.module";
 
 @NgModule({
-    imports:[
-        GridModule,
-        CommonModule,
-        UIRouterModule.forChild({
-            states: [
-                partGroupListState
-            ],
-        }),
-    ],
-    declarations: [PartGroupList],
+  imports: [
+    GenericCodeMaintenanceListModule,
+    UIRouterModule.forChild({
+      states: [
+        partGroupListState
+      ]
+    }),
+  ],
+  declarations: [PartGroupList]
 })
-
 class PartGroupListModule { }
 
 export { PartGroupListModule };
