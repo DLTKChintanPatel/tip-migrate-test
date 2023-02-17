@@ -5,7 +5,7 @@
        date: 02/17/2023
    versions: 10.0.0.17
       issue: TWJ-9471
-       desc: Add column MFG_PCT_COMPLETE to SN_TRANS_HIST table NUMERIC max length 3, decimal precision 0.
+       desc: Add column MFG_PCT_COMPLETE to SN_TRANS_HIST and SN_TRANS_HIST_AUDIT table NUMERIC max length 3, decimal precision 0.
 			 This field is to have a default value of 0.
 */
 
@@ -27,6 +27,10 @@ Begin
 	-- ----------------------------------------------------------------------
 	IF COL_LENGTH('SN_TRANS_HIST','MFG_PCT_COMPLETE') IS NULL
 		ALTER TABLE SN_TRANS_HIST
+		ADD MFG_PCT_COMPLETE NUMERIC(3,0) DEFAULT 0
+	END
+	IF COL_LENGTH('SN_TRANS_HIST_AUDIT','MFG_PCT_COMPLETE') IS NULL
+		ALTER TABLE SN_TRANS_HIST_AUDIT
 		ADD MFG_PCT_COMPLETE NUMERIC(3,0) DEFAULT 0
 	END
 
