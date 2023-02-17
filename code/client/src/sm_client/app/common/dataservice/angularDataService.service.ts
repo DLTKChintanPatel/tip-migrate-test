@@ -2174,7 +2174,25 @@ import { FmeTypeSaveOrUpdateResponseDTO } from './dto/fmeTypeSaveOrUpdateRespons
 import { FmeTypeSaveOrUpdateRequestDTO } from './dto/fmeTypeSaveOrUpdateRequestDTO.model';
 import { FmeTypeHistListResponseDTO } from './dto/fmeTypeHistListResponseDTO.model';
 import { FmeTypeDeleteRequestDTO } from './dto/fmeTypeDeleteRequestDTO.model';
-
+import {GetAlternatePartListRequestDTO} from "./dto/getAlternatePartListRequestDTO.model";
+import {GetAlternatePartListResponseDTO} from "./dto/getAlternatePartListResponseDTO.model";
+import { CreateOrUpdateOpportunityCountRequestDTO } from './dto/createOrUpdateOpportunityCountRequestDTO.model';
+import {SaveItemMasterMassUpdateRequestDTO} from "./dto/saveItemMasterMassUpdateRequestDTO.model";
+import {CreateOrUpdateItemMasterHoldRequestDTO} from "./dto/createOrUpdateItemMasterHoldRequestDTO.model";
+import {SaveItemMasterMassUpdateResponseDTO} from "./dto/saveItemMasterMassUpdateResponseDTO.model";
+import {GetPnToOpeationRelListRequestDTO} from "./dto/getPnToOpeationRelListRequestDTO.model";
+import {GetPnToOpeationRelListResponseDTO} from "./dto/getPnToOpeationRelListResponseDTO.model";
+import { GetRelatedSegmentListResponseDTO } from './dto/getRelatedSegmentListResponseDTO.model';
+import { SaveUpdateRelatedSegmentRequestDTO } from './dto/saveUpdateRelatedSegmentRequestDTO.model';
+import {GetRelatedSegmentListRequestDTO} from "./dto/getRelatedSegmentListRequestDTO.model";
+import {getBUObjectRequestDTO} from "./dto/getBUObjectRequestDTO.model";
+import {BusinessUnitDTO} from "./dto/businessUnitDTO.model";
+import { GetItemMasterUiConfigRequestDTO } from './dto/getItemMasterUiConfigRequestDTO.model';
+import {GetItemMasterUiConfigResponseDTO} from "./dto/getItemMasterUiConfigResponseDTO.model";
+import {GetIntervalControlRequestDTO} from "./dto/getIntervalControlRequestDTO.model";
+import {GetIntervalControlResponseDTO} from "./dto/getIntervalControlResponseDTO.model";
+import {SaveUpdateIntervalControlRequestDTO} from "./dto/saveUpdateIntervalControlRequestDTO.model";
+import {SaveItemMasterRequestDTO} from "./dto/saveItemMasterRequestDTO.model";
 
 const HTTP = new WeakMap();
 const Q = new WeakMap();
@@ -9414,6 +9432,65 @@ export class AngularDataService {
 
     queryRIList(params: QueryRequestDTO) {
         return this.doPut<RIListResponseDTO>("ri/queryRIList", params);
+    }
+    getIntervalControl(params: GetIntervalControlRequestDTO) {
+        return this.doPut<GetIntervalControlResponseDTO>('itemMaster/getIntervalControl', params);
+    }
+
+    saveUpdateIntervalControl(params: SaveUpdateIntervalControlRequestDTO) {
+        return this.doPut<GetIntervalControlResponseDTO>('itemMaster/saveUpdateIntervalControl', params);
+    }
+
+    getOpportunityCountDataForItemMaster(params: GetPnToOpeationRelListRequestDTO) {
+        return this.doPut<GetPnToOpeationRelListResponseDTO>('itemMaster/getOpportunityCountList', params);
+    }
+
+    getAlternatePartListForItemMaster(params: GetAlternatePartListRequestDTO) {
+        return this.doPut<GetAlternatePartListResponseDTO>('itemMaster/getAlernatePartList', params);
+    }
+
+    getItemMasterAuditTrail(params: ItemMasterHoldRequestDTO) {
+        return this.doPut<ItemMasterHoldListResponseDTO>('itemMaster/getItemMasterHoldAuditList', params);
+    }
+
+    createOrUpdateItemMaster(params: SaveItemMasterRequestDTO) {
+        return this.doPut<SaveItemMasterRequestDTO>('itemMaster/createOrUpdateItemMaster', params);
+    }
+
+    massUpdateItemMaster(params: SaveItemMasterMassUpdateRequestDTO) {
+        return this.doPut<SaveItemMasterMassUpdateResponseDTO>('itemMaster/massUpdateItemMaster', params);
+    }
+
+    activateDeactivateItemMasterRecord(params: SaveItemMasterRequestDTO) {
+        return this.doPut<SaveItemMasterRequestDTO>('itemMaster/deactivateActivateItemMasterRecord', params);
+    }
+
+    saveOrUpdateOpportunityCount(params: CreateOrUpdateOpportunityCountRequestDTO) {
+        return this.doPut<BaseDTO>('itemMaster/createOrUpdateOpportunityCount', params);
+    }
+
+    deleteOpportunityCount(params: CreateOrUpdateOpportunityCountRequestDTO) {
+        return this.doPut<BaseDTO>('itemMaster/deleteOpportunityCount', params);
+    }
+
+    saveOrUpdateItemMasterHold(params: CreateOrUpdateItemMasterHoldRequestDTO) {
+        return this.doPut<CreateOrUpdateItemMasterHoldRequestDTO>('itemMaster/holdOrReleasePart', params);
+    }
+
+    saveUpdateRelatedSegment (params: SaveUpdateRelatedSegmentRequestDTO) {
+        return this.doPut<GetRelatedSegmentListResponseDTO>('itemMaster/saveUpdateRelatedSegment', params);
+    }
+
+    getRelatedSegmentList (params: GetRelatedSegmentListRequestDTO) {
+        return this.doPut<GetRelatedSegmentListResponseDTO>('itemMaster/getRelatedSegmentList', params);
+    }
+
+    getBUObject (params: getBUObjectRequestDTO) {
+        return this.doPut<BusinessUnitDTO>('getBUObj', params);
+    }
+
+    getItemMasterUiConfig (params: GetItemMasterUiConfigRequestDTO) {
+        return this.doPut<GetItemMasterUiConfigResponseDTO>('securityGroup/getItemMasterUiConfig', params);
     }
 }
 
