@@ -605,7 +605,7 @@ public class NonconformanceGeneralService extends BaseDAO {
         List<String> businessUnitList = businessUnitService.getChildParentBusinessUnitList(ncTaskPlanTemplateUpper.getBusinessUnit());
         ncTypeDAO.deleteNcTypeRelations(businessUnitList, ncTaskPlanTemplateUpper.getTemplateName(), "templateName", NcTypeTaskPlanTemplate.class);
         nonconformanceGeneralDAO.deleteNcTaskPlanUpperData(request.getNcTaskPlanTemplateUppPk());
-        nonconformanceGeneralDAO.deleteAllNcTaskUpperDataFromLower(request.getTemplateUlsn());
+        nonconformanceGeneralDAO.deleteAllNcTaskUpperDataFromLower(request.getTemplateUlsn(), ncTaskPlanTemplateUpper.getBusinessUnit());
     }
 
     public DefectListResponseDTO getDefectList(DefectListRequestDTO request) {
