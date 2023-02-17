@@ -9449,19 +9449,11 @@ export class AngularDataService {
         return this.doPut<RIListResponseDTO>("ri/queryRIList", params);
     }
 
-    getSIConfig(params: SiCreateBeginRequestDTO) {
-        return this.doPut<SiCreateBeginResponseDTO>('Si/createBegin', params);
-    }
-
     getPurchasingDetailList(params: PurchasingDetailListRequestDTO) {
         const userData = this.getUser().getUserData();
         let internalUser = (userData.restrictSupplier == null ? true : false);
         params.internalUser = internalUser;
         return this.doPut<PurchasingDetailListResponseDTO[]>('SupplierManagement/getPurchasingDetailList', params);
-    }
-
-    getPurchasingDetailClauseList(params: PurchasingDetailClauseListRequestDTO) {
-        return this.doPut<PurchasingDetailClauseListResponseDTO[]>('SupplierManagement/getPurchasingDetailClauseCodeList', params);
     }
 
     getPurchasingDetail(params: PurchasingDetailRequestDTO) {
