@@ -9072,10 +9072,6 @@ getExportLicenseAuditTrailData(params: ExportLicenseGetRequestDTO) {
         return this.doPut<CharManagementPartNumbersDTO>("getCharManagementPartNumbers", params);
     }
 
-    getNextDateInRange(params: DateRequestDTO) {
-        return this.doPut<DateResponseDTO>('getNextDateInRange', params);
-    }
-
     getFmeData(params: FailureModeEffectsRequestDTO) {
         return this.doPut<FailureModeEffectsResponseDTO>('fme/getFmeData', params);
     }
