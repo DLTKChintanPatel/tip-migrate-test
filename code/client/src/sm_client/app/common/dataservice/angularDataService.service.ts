@@ -2071,6 +2071,26 @@ import { FmeTypeSaveOrUpdateResponseDTO } from './dto/fmeTypeSaveOrUpdateRespons
 import { FmeTypeSaveOrUpdateRequestDTO } from './dto/fmeTypeSaveOrUpdateRequestDTO.model';
 import { FmeTypeHistListResponseDTO } from './dto/fmeTypeHistListResponseDTO.model';
 import { FmeTypeDeleteRequestDTO } from './dto/fmeTypeDeleteRequestDTO.model';
+import { RskCaTypeRelListRequestDTO } from './dto/rskCaTypeRelListRequestDTO.model';
+import { RskCaTypeRelListResponseDTO } from './dto/rskCaTypeRelListResponseDTO.model';
+import { RskCaTypeRelSaveUpdateRequestDTO } from './dto/rskCaTypeRelSaveUpdateRequestDTO.model';
+import { RskCaTypeRelSaveUpdateResponseDTO } from './dto/rskCaTypeRelSaveUpdateResponseDTO.model';
+import { RskProcessReportTypeRelListRequestDTO } from './dto/rskProcessReportTypeRelListRequestDTO.model';
+import { RskProcessReportTypeRelListResponseDTO } from './dto/rskProcessReportTypeRelListResponseDTO.model';
+import { RskTypeApprGroupRelListResponseDTO } from './dto/rskTypeApprGroupRelListResponseDTO.model';
+import { RskTypeApprGroupRelUpdateSaveRequestDTO } from './dto/rskTypeApprGroupRelUpdateSaveRequestDTO.model';
+import { RskTypeApprGroupRelUpdateSaveResponseDTO } from './dto/rskTypeApprGroupRelUpdateSaveResponseDTO.model';
+import { RskTypeDeleteRequestDTO } from './dto/rskTypeDeleteRequestDTO.model';
+import { RskTypeHistListResponseDTO } from './dto/rskTypeHistListResponseDTO.model';
+import { RskTypePotAreaOfImpactResponseDTO } from './dto/rskTypePotAreaOfImpactResponseDTO.model';
+import { RskTypePotAreaOfImpactUpdateSaveRequestDTO } from './dto/rskTypePotAreaOfImpactUpdateSaveRequestDTO.model';
+import { RskTypePotAreaOfImpactUpdateSaveResponseDTO } from './dto/rskTypePotAreaOfImpactUpdateSaveResponseDTO.model';
+import { RskTypeRelProcessReportTypeDeleteRequestDTO } from './dto/rskTypeRelProcessReportTypeDeleteRequestDTO.model';
+import { RskTypeRelProcessReportTypeSaveUpdateRequestDTO } from './dto/rskTypeRelProcessReportTypeSaveUpdateRequestDTO.model';
+import { RskTypeRelProcessReportTypeSaveUpdateResponseDTO } from './dto/rskTypeRelProcessReportTypeSaveUpdateResponseDTO.model';
+import { RskTypeRequestDTO } from './dto/rskTypeRequestDTO.model';
+import { RskTypeSaveOrUpdateRequestDTO } from './dto/rskTypeSaveOrUpdateRequestDTO.model';
+import { RskTypeSaveOrUpdateResponseDTO } from './dto/rskTypeSaveOrUpdateResponseDTO.model';
 
 
 const HTTP = new WeakMap();
@@ -8917,6 +8937,70 @@ export class AngularDataService {
 
     queryRIList(params: QueryRequestDTO) {
         return this.doPut<RIListResponseDTO>("ri/queryRIList", params);
+    }
+
+    getRskTypeCurrentList(params: RskTypeRequestDTO) {
+        return this.doPut<RskTypeResponseDTO>('rsk/getRskTypeList', params);
+    }
+
+    getRskTypeHistList(params: RskTypeRequestDTO) {
+        return this.doPut<RskTypeHistListResponseDTO>('rsk/getRskTypeHistList', params);
+    }
+
+    saveOrUpdateRskType(params: RskTypeSaveOrUpdateRequestDTO) {
+        return this.doPut<RskTypeSaveOrUpdateResponseDTO>('rsk/saveOrUpdateRskType', params);
+    }
+
+    deleteRskType(params: RskTypeDeleteRequestDTO) {
+        return this.doPut<BaseDTO>('rsk/deleteRskType', params);
+    }
+
+    getRskTypeApprGroupRelList(params: RskTypeRequestDTO) {
+        return this.doPut<RskTypeApprGroupRelListResponseDTO>('rsk/getRskTypeApprGroupRelList', params);
+    }
+
+    updateSaveRskApprGroupRelRecord(params: RskTypeApprGroupRelUpdateSaveRequestDTO) {
+        return this.doPut<RskTypeApprGroupRelUpdateSaveResponseDTO>('rsk/updateSaveRskApprGroupRelRecord', params);
+    }
+
+    deleteRskTypeApprGroupRelRecord(params: RskTypeApprGroupRelUpdateSaveRequestDTO) {
+        return this.doPut<BaseDTO>('rsk/deleteRskTypeApprGroupRelRecord', params);
+    }
+
+    getRskTypeCaTypeRelList(params: RskCaTypeRelListRequestDTO) {
+        return this.doPut<RskCaTypeRelListResponseDTO>('rsk/getRskTypeCaTypeRelList', params);
+    }
+
+    updateSaveRskTypeRelCaTypeRecord(params: RskCaTypeRelSaveUpdateRequestDTO) {
+        return this.doPut<RskCaTypeRelSaveUpdateResponseDTO>('rsk/updateSaveRskTypeRelCaTypeRecord', params);
+    }
+
+    deleteRskTypeCaTypeRelRecord(params: RskCaTypeRelSaveUpdateRequestDTO) {
+        return this.doPut<BaseDTO>('rsk/deleteRskTypeCaTypeRelRecord', params);
+    }
+
+    getRskTypePotentialAreasOfImpactList(params: RskTypeRequestDTO) {
+        return this.doPut<RskTypePotAreaOfImpactResponseDTO>('rsk/getRskTypePotAreaOfImpactList', params);
+    }
+
+    updateSaveRskTypePotAreaOfImpactRecord(params: RskTypePotAreaOfImpactUpdateSaveRequestDTO) {
+        return this.doPut<RskTypePotAreaOfImpactUpdateSaveResponseDTO>('rsk/updateSaveRskTypePotAreaOfImpactRecord', params);
+    }
+
+    deleteRskTypePotAreaOfImpactRecord(params: RskTypePotAreaOfImpactUpdateSaveRequestDTO) {
+        return this.doPut<BaseDTO>('rsk/deleteRskTypePotAreaOfImpactRecord', params);
+    }
+
+    getRskTypeRelProcessReportList(params: RskProcessReportTypeRelListRequestDTO) {
+        return this.doPut<RskProcessReportTypeRelListResponseDTO>('rsk/getRskTypeRelProcessReportList', params);
+    }
+
+    updateSaveRskTypeRelProcessReportRecord(params: RskTypeRelProcessReportTypeSaveUpdateRequestDTO) {
+        return this.doPut<RskTypeRelProcessReportTypeSaveUpdateResponseDTO>('rsk/updateSaveRskTypeRelProcessReportRecord', params);
+    }
+
+    deleteRskTypeRelProcessReportType(params: RskTypeRelProcessReportTypeDeleteRequestDTO) {
+        return this.doPut<BaseDTO>('rsk/deleteRskTypeRelProcessReportType', params);
     }
 }
 
