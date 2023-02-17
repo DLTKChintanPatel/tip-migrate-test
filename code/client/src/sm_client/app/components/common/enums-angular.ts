@@ -1171,6 +1171,10 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
    GENERIC_APPROVALS_GRID_CONTAINER = "gaApprovalsGridContainer",
    GENERIC_APPROVALS_GRID_GENERIC_NAME = "gaApprovalsGridGenericName",
 
+  // Maintenance Details
+  PREVENT_DEFAULT_GRID_CONTAINER = 'preventDefaultGridContainer',
+  PREVENT_DEFAULT_GRID_GENERIC_NAME = 'preventDefaultGridGenericName',
+
 
   //SFE Grids
     SFE_REQUIRED_TOOL_LISTING_GRID_CONTAINER = "sfeRequiredToolListingGridContainer",
@@ -1412,3 +1416,11 @@ export enum ITEM_MASTER_HOLD {
   BEGINRIINSPECTION =     13,
   BEGINSFEOPERATION =     14
 };
+
+export enum VALIDATION_TYPE {
+  'OFF' =        'O',
+  'LOOKUP' =     'L',
+  'VALIDATION' = 'V',
+  'NULL_ALLOW' = 'N',
+  'DISABLED' =   'D',
+}

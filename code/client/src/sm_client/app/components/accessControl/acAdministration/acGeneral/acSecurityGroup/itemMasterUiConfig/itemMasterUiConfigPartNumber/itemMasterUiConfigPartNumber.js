@@ -4,7 +4,7 @@ import angular from 'angular';
 import 'angular-ui';
 import 'angular-ui-router';
 import 'angular-sanitize';
-import itemMasterPartNumberService from '../../../../../../codeMaintenance/itemMaster/itemMasterPartNumber/itemMasterPartNumber.svc';
+import itemMasterPartNumberService from '../../../../../../codeMaintenance/itemMaster/itemMasterPartNumber/itemMasterPartNumber.service';
 import controller from '../../../../../../codeMaintenance/itemMaster/itemMasterPartNumber/itemMasterPartNumber.controller';
 import template from '../../../../../../codeMaintenance/itemMaster/itemMasterPartNumber/itemMasterPartNumber.html-modified.js';
 
