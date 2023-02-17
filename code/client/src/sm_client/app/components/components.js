@@ -1,4 +1,4 @@
-// LINT_TAG 8857DF90065C5596670DEF7F5ABBC2FD59E69230149C76A509725CE152496B6C
+// LINT_TAG 61A4D75668885E92748E9877B2624A756C1D3467FB9A7BF19F6D26358ED3FF5F
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
 
@@ -28,7 +28,7 @@ import './codeMaintenance/codeMaintenance';
 //import './codeMaintenance/operationCodeOld/operationCode';
 import './codeMaintenance/specificInstruction/specificInstruction';
 // import './codeMaintenance/ipCommonCriteria1/ipCommonCriteria';
-import './codeMaintenance/itemMaster/itemMaster';
+//import './codeMaintenance/itemMaster/itemMaster';
 import './auditAdministration/auditAdministration';
 // import './correctiveAction/correctiveAction';
 import './sourceInspection/sourceInspection';
@@ -60,7 +60,7 @@ import './receivingInspection/riReports/riWarning/riWarning.state';
 // import './auditAdministration/auditTypeToCommonCrit/amAuditTypeToCommonRelation';
 import './auditAdministration/commodityToCommonCrit/amCommodityToCommonRelation';
 import './riAdministration/riFai/riFai.js';
-import './riAdministration/riCommonCriteria/riCommonCriteria';
+// import './riAdministration/riCommonCriteria/riCommonCriteria';
 
 import './riMaintenance/riMaintenance';
 // import './codeMaintenance/approvalGroup1/approvalGroup';
@@ -211,7 +211,7 @@ export default angular.module('app.components', [
     'app.datasegment',
     //'app.approvalgroup',
     //'app.workinstruction',
-    'app.itemmaster',
+    //'app.itemmaster',
     // error.name,
     'angularjs-dropdown-multiselect',
     'app.accessControl',
@@ -224,7 +224,7 @@ export default angular.module('app.components', [
     // 'app.ampassfailcode',
     // 'app.amescalation',
     //'app.rifai.rifaiquery',
-    'app.ricommoncriteria',
+    // 'app.ricommoncriteria',
     // 'app.riprioritybyinspection',
     // 'app.riwarning',
     //riPriorityByPartNumber.name,

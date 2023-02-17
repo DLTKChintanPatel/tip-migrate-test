@@ -1,33 +1,15 @@
+<!-- --ignore-html-conversion -->
 <div class="white-bk" style="padding:20px">
     <div class="row">   
         <div class="col-md-12 col-sm-12 col-xs-12">
-            <tipgrid 
-                gridcontainer= "vm.alternatePartsListGridContainer" 
-                gridconfig= "vm.alternatePartsListGridConfig" 
-                results= "vm.alternatePartsList" 
-                gridcanedit= "vm.gridCanEdit"
-                stategenericname= "vm.alternatePartsListGenericName"
-                selectedgridlayoutconfig= "vm.selectedGridLayoutConfig[vm.alternatePartsListGridContainer]" 
-                lang= "vm.vari[0]"
-                securitygroups= "vm.securityGroups"
-                savestate= "vm.saveGridConfigOkClick"
-                deletestate= "vm.onGridConfigDeleteClick"
-                pagescope= "vm">
-            </tipgrid>
-        </div>
-    </div>
-</div>
-    
-<!-- Warning Modal -->
-<div class="modal" id="alternatePartsListWarningModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
-    <div class="modal-dialog" role="document" style="margin-top: 160px;">
-        <div class="modal-content">
-            <div class="modal-body" style="white-space:pre-line;">
-                {{vm.warningMessage}}
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK}}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK}}</div></button>
-            </div>
+            <tip-grid-angular
+                    [gridContainer]="alternatePartsListGridContainer"
+                    [gridConfig]="alternatePartsListGridConfig"
+                    [results]="alternatePartsList"
+                    [lang]="vari[0]"
+                    [stateGenericName]="alternatePartsListGenericName"
+                    [gridHelper]="gridHelper">
+            </tip-grid-angular>
         </div>
     </div>
 </div>
