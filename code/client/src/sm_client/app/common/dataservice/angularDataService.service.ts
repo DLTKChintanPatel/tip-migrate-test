@@ -2051,6 +2051,7 @@ import { RiResultSaveResponseDTO } from './dto/riResultSaveResponseDTO.model';
 import { RIPurchaseDetailResponseDTO } from './dto/rIPurchaseDetailResponseDTO.model';
 import { SiCreateBeginRequestDTO } from './dto/siCreateBeginRequestDTO.model';
 import { SiCreateBeginResponseDTO } from './dto/siCreateBeginResponseDTO.model';
+import { RIListResponseDTO } from './dto/rIListResponseDTO.model';
 
 
 const HTTP = new WeakMap();
@@ -8829,6 +8830,10 @@ export class AngularDataService {
 
     getNextDateInRange(params: DateRequestDTO) {
         return this.doPut<DateResponseDTO>('getNextDateInRange', params);
+    }
+
+    queryRIList(params: QueryRequestDTO) {
+        return this.doPut<RIListResponseDTO>("ri/queryRIList", params);
     }
 }
 
