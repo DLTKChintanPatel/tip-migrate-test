@@ -133,7 +133,8 @@ class WorkOrderController extends MasterDataController {
         this.workOrderStatusList = [
             { "id": "REL", "name": this.vari[0].RELEASED },
             { "id": "WIP", "name": this.vari[0].STARTED },
-            { "id": "CLS", "name": this.vari[0].CANCELLED, "disabled": true },
+            //{ "id": "CLS", "name": this.vari[0].CANCELLED, "disabled": true },
+            { "id": "CLS", "name": this.vari[0].CANCELLED },
             { "id": "CMP", "name": this.vari[0].COMPLETE }
         ];
         let params = {
