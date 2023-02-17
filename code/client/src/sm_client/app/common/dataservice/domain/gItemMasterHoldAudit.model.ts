@@ -1,0 +1,33 @@
+import { DomainBase } from '../domain/domainBase.model';
+export interface GItemMasterHoldAudit extends DomainBase {
+    gitemMasterHoldAuditPk?: number;
+    holdsn?: number;
+    partNumber?: string;
+    businessUnit?: string;
+    revision?: number;
+    activeHold?: string;
+    partIsOnHold?: string;
+    holdWoClose?: string;
+    holdSnAssign?: string;
+    holdCompleteConfig?: string;
+    holdDeviceApproval?: string;
+    holdConfigLower?: string;
+    holdInternalSn?: string;
+    holdScanStock?: string;
+    holdTestInspect?: string;
+    holdCompleteInspect?: string;
+    holdRiInspect?: string;
+    reasonForHoldMtsn?: number;
+    attachGrpReason?: number;
+    whoHeld?: string;
+    dateHeld?: string;
+    whoReleased?: string;
+    dateReleased?: string;
+    whoModified?: string;
+    dateModified?: string;
+    gitemMasterHoldPk?: number;
+    holdCompleteSfeOperation?: string;
+    holdBeginInspect?: string;
+    holdBeginRiInspect?: string;
+    holdBeginSfeOperation?: string;
+}

@@ -357,7 +357,9 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 	ngAfterViewInit(): void {
 		this.caTypeListGridHelper = new GridHelper(this.tipSharedService.dataService, this.caTypeListGridContainer, this.caTypeListConfigGenericName, this.caTypeUpdateListGrid.getGridInstance());
 		this.associatedPartNumbersGridHelper = new GridHelper(this.tipSharedService.dataService, this.associatedPartNumbersListContainer, this.associatedPartNumbersListConfigGenericName, this.associatedPartListGrid.getGridInstance());
-		this.caLinkedDocumentGridHelper = new GridHelper(this.tipSharedService.dataService, this.caLinkedDocumentGridContainer, this.caLinkedDocumentGridGenericName, this.caLinkedDocumentGrid.getGridInstance());
+		if (!this.tipSharedService.stateInfoService.getCurrentState().includes('catypeuiconfig')) {
+			this.caLinkedDocumentGridHelper = new GridHelper(this.tipSharedService.dataService, this.caLinkedDocumentGridContainer, this.caLinkedDocumentGridGenericName, this.caLinkedDocumentGrid.getGridInstance());
+		}
 		this.associatedNcLetterListGridHelper = new GridHelper(this.tipSharedService.dataService, this.associatedNcLetterListGridContainer, this.associatedNcLetterListConfigGenericName, this.associatedNcLetterListGrid.getGridInstance());
 		this.activate();
 		if (this.isFromCaUIConfig && this.userData.isWebAdmin) {
@@ -642,6 +644,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 				this.assignViewDataSources();
 				let combinedArrayOfAllSection = [this.criticalView, this.quantityView, this.standardView, this.partView, this.adminDrawerView, this.popupView];
 				this.lookUpUIElementById = uiLayoutUtils.createAndLoadLookUpMap(combinedArrayOfAllSection);
+				this.disableIconsForViewOnlyUsers(combinedArrayOfAllSection);
 				if (this.isFromCaUIConfig) {
 					// this.setScreenViewOnly();
 					this.setIsStatusViewOnly(true);
@@ -2734,7 +2737,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
             ]
                 .forEach(element => {
                     if (element) {
-                        element.localizationService = "caTypeDomain.localizationService";
+                        element.localizationService = this.caTypeDomain.localizationService;
                         element.labelEditEnabled = this.userData.isWebAdmin;
                     }
                 });

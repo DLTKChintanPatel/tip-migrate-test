@@ -26,7 +26,7 @@ import programCode from './programCode/programCode';
 // import warehouse from './warehouse/warehouse';
 // import factoryCode from './factoryCode/factoryCode';
 import locationCode from './locationCode1/locationCode';
-import partGroup from './partGroup/partGroup';
+//import partGroup from './partGroup/partGroup';
 // import mdTaskCode from './mdTaskCode/mdTaskCode';
 
 //import assetStatus from './assetStatus/assetStatus';
@@ -66,7 +66,7 @@ let codemaintenance = angular.module('app.codemaintenance', [
     // factoryCode.name,
     // commodityCode.name,
     // locationCode.name,
-    partGroup.name,
+    //partGroup.name,
     // stockRoom.name,
     // stockRoomLocation.name,
     // partCriticalityCode.name,

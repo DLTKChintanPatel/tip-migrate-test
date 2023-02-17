@@ -40,6 +40,7 @@ class traceableElementTransactionsFormViewController extends traceableElementTra
         this.historyList = [];
         this.shopToolsGridData = [];
         this.toolNumEntry = this.getToolNumEntry();
+        this.tempPercent = 100.00
 
         if (!this.vari) {
             this.initLanguage($timeout);

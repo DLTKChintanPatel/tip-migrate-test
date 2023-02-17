@@ -1,8 +1,8 @@
 import { BaseDTO } from "./baseDTO.model";
-import { PartGroup } from '../domain/partGroup.model';
+import { PartGroupDTO } from "./partGroupDTO.model";
 
 export interface PartGroupListResponseDTO extends BaseDTO {
-    partGroupList?: (PartGroup) [];
+    partGroupList?: (PartGroupDTO) [];
     message?: string;
     messageType?: string;
 }

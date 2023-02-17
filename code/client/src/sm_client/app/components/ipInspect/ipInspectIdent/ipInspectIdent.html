@@ -1,207 +1,193 @@
+<!-- --ignore-html-conversion -->
 <div role="tabpanel" class="tab-pane active" id="tab_identification" style="margin-bottom: 100px">
-    <div class="white-bk" id="ipInspectIdentId">
+    <div id="ipInspectIdentId" class="white-bk">
         <div class="row col-sm-12">
             <div class="form-group col-xs-12 col-sm-6 col-md-4">
-                <tipqa-ui-label element="vm.dateRevisedLabelElement" lang="vm.vari[0]" parent-selector=".form-group" class="tipui-label"></tipqa-ui-label>
-                <input type="text" class="form-control" readonly ng-model="vm.domain.inspectDetails.ipRec.dateModified"  name="none" autocomplete="off"
-                ng-focus="vm.helpModalListener(vm.vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', 'bf50699aff433c125f78704c7d3e099b19265526699f545a8239a9d6b95ac267:0')" />
+                <tip-qa-ui-label *ngIf="dateRevisedLabelElement" [element]="dateRevisedLabelElement" [lang]="vari[0]" parentSelector=".form-group" class="tipui-label"></tip-qa-ui-label>
+                <input type="text" class="form-control" readonly [(ngModel)]="domain.inspectDetails.ipRec.dateModified"  name="none" autocomplete="off"
+                (focus)="helpModalListener(vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', 'bf50699aff433c125f78704c7d3e099b19265526699f545a8239a9d6b95ac267:0')" />
             </div>
             <div class="form-group col-xs-12 col-sm-6 col-md-4">
-                <tipqa-ui-label element="vm.revisedByLabelElement" lang="vm.vari[0]" parent-selector=".form-group" class="tipui-label"></tipqa-ui-label>
+                <tip-qa-ui-label *ngIf="dateRevisedLabelElement" [element]="revisedByLabelElement" [lang]="vari[0]" parentSelector=".form-group" class="tipui-label"></tip-qa-ui-label>
                 <div class="row">
                     <div class="col-sm-12">
-                        <input type="text" class="form-control" readonly ng-model="vm.domain.inspectDetails.ipRec.whoModified"  name="none" autocomplete="off"
-                        ng-focus="vm.helpModalListener(vm.vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', 'bf50699aff433c125f78704c7d3e099b19265526699f545a8239a9d6b95ac267:1')" />
-                        <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" ng-click="vm.viewInfoDrilldown(vm.domain.inspectDetails.ipRec.whoModified, vm.vari[0].REVISED_BY, vm.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO)"><i class="glyphicon glyphicon-info-sign"></i></span>
+                        <input type="text" class="form-control" readonly [(ngModel)]="domain.inspectDetails.ipRec.whoModified"  name="none" autocomplete="off"
+                        (focus)="helpModalListener(vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', 'bf50699aff433c125f78704c7d3e099b19265526699f545a8239a9d6b95ac267:1')" />
+                        <!-- TODO info drilldown -->
+                        <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" (click)="viewInfoDrilldown()"><i class="glyphicon glyphicon-info-sign"></i></span>
                     </div>
                 </div>
             </div>
             <div class="form-group col-xs-6 col-sm-2 col-md-2">
-                <tipqa-ui-label element="vm.revisionLabelElement" lang="vm.vari[0]" parent-selector=".form-group" class="tipui-label"></tipqa-ui-label>
-                <input type="text" validate-number class="form-control" readonly ng-model="vm.domain.inspectDetails.ipRec.revision"
-                ng-focus="vm.helpModalListener(vm.vari[0].REVISION, 'Revision', 'bf50699aff433c125f78704c7d3e099b19265526699f545a8239a9d6b95ac267:2')" />
+                <tip-qa-ui-label *ngIf="dateRevisedLabelElement" [element]="revisionLabelElement" [lang]="vari[0]" parentSelector=".form-group" class="tipui-label"></tip-qa-ui-label>
+                <input type="text" validate-number class="form-control" readonly [(ngModel)]="domain.inspectDetails.ipRec.revision"
+                (focus)="helpModalListener(vari[0].REVISION, 'Revision', 'bf50699aff433c125f78704c7d3e099b19265526699f545a8239a9d6b95ac267:2')" />
             </div>
             <div class="form-group col-xs-6 col-sm-2 col-md-2">
-                <button class="btn btn-md btn-primary" ng-disabled="vm.isFromIpUiConfig" ng-attr-title="{{vm.vari[0].AUDIT_TRAIL}}" ng-click="vm.showAuditTrail('IP', vm.domain.inspectDetails.ipRec.ipsn)" style="margin-top:25px" ng-hide="vm.userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'">{{vm.vari[0].AUDIT_TRAIL}}</button>
+                <button class="btn btn-md btn-primary" [disabled]="isFromIpUiConfig" attr.title="{{vari[0].AUDIT_TRAIL}}" (click)="showAuditTrail()" style="margin-top:25px" [hidden]="userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'">{{vari[0].AUDIT_TRAIL}}</button>
             </div>
         </div>
-        <div>
+        <div class="row col-sm-12">
             <div class="div-display-inline">
-                <button class="btn btn-md btn-primary" ng-disabled="vm.isFromIpUiConfig || !vm.canAddOrRemoveSerial()" ng-click="vm.inpspectionIdentSerialModal()">{{vm.vari[0].SERIAL_NUMBERS}}</button>
+                <button class="btn btn-md btn-primary" [disabled]="isFromIpUiConfig || !canAddOrRemoveSerial()" (click)="inpspectionIdentSerialModal()">{{vari[0].SERIAL_NUMBERS}}</button>
             </div>
             <div class="div-display-inline">
-                <button class="btn btn-md btn-primary" ng-disabled="vm.isFromIpUiConfig || !vm.canAddOrRemoveTraceability()" ng-click="vm.traceability()">{{vm.vari[0].TRACEABILITY}}</button>
+                <button class="btn btn-md btn-primary" [disabled]="isFromIpUiConfig || !canAddOrRemoveTraceability()" (click)="traceability()">{{vari[0].TRACEABILITY}}</button>
             </div>
             <div class="div-display-inline">
-                <button class="btn btn-md btn-primary" ng-disabled="vm.isFromIpUiConfig" ng-click="vm.inpspectionIdentProcessCodeModal()">{{vm.vari[0].PROCESS_CODES}}</button>
+                <button class="btn btn-md btn-primary" [disabled]="isFromIpUiConfig" (click)="inpspectionIdentProcessCodeModal()">{{vari[0].PROCESS_CODES}}</button>
             </div>
             <div class="div-display-inline">
-                <button class="btn btn-sm btn-primary" type="button" name="button" ng-show="vm.isFromIpUiConfig && vm.userData.isWebAdmin"
-                ng-disabled="!vm.canEditIpUiConfig || vm.historyRecord" ng-click="vm.addDataSegment()">{{vm.vari[0].ADD_DATA_SEGMENT}}</button>
+                <button class="btn btn-sm btn-primary" type="button" name="button" *ngIf="isFromIpUiConfig && userData.isWebAdmin"
+                [disabled]="!canEditIpUiConfig || historyRecord" (click)="addDataSegment()">{{vari[0].ADD_DATA_SEGMENT}}</button>
             </div>
         </div>
-        <div id="ipInspectIdentParentId" class="white-bk">
-            <tipadminuidrawer ng-show="vm.isFromIpUiConfig && vm.userData.isWebAdmin" sortable-obptions="vm.sortableOptionsAdminDrawer" elements-array="vm.adminDrawerView" lang="vm.vari[0]"  is-visible="true"></tipadminuidrawer>
-            <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsCriticalView" ng-model="vm.criticalView">
-                <div ng-class="{'col-xs-12 col-sm-6 col-md-4': element.width == null && element.isVisible}" ng-if="element.isVisible" ng-repeat="element in vm.criticalView">
-                    <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
-                </div>
-                <div style="clear: both;"></div>
-            </div>
-        </div>
-        <div ng-include="'./app/common/html/global/validationTypeInfo.html'" ng-show="vm.isFromIpUiConfig && vm.userData.isWebAdmin"></div>
-        <!-- <div class="fixed-footer-button" ng-show="vm.isFromIpUiConfig && vm.userData.isWebAdmin">
-            <div class="div-display-inline">
-                <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.saveConfiguration()" >{{vm.vari[0].SAVE_CONFIGURATION}}</button>
-            </div>
-        </div> -->
-    </div>
-</div>
-
-<!-- General warning model -->
-<div class="modal" id="warningMess" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
-    <div class="modal-dialog" role="document" style="margin-top: 160px;">
-        <div class="modal-content">
-            <div class="modal-body" style="white-space:pre-line;">
-                {{vm.warningMessage}}
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK }}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK }}</div></button>
-            </div>
-        </div>
-    </div>
-</div>
-
-<!--Warn on leaving screen-->
-<div class="modal" id="warnOnUnSavedData" tabindex="-1" role="dialog"  aria-labelledby="myModalLabel">
-    <div class="modal-dialog"  style="margin-top: 200px;width:700px;height:500px;" role="document">
-        <div class="modal-content">
-            <div class="modal-body" style="font-size:16px;" ng-attr-title="{{vm.vari[0].WARN_ON_NAVIGATION }}">
-                {{vm.warningMessage}}
-                <br/>
-            </div>
-            <div class="modal-footer">
-                <button class="btn btn-primary" type="button" data-dismiss="modal" ng-click="vm.changeState()" ng-attr-title="{{vm.vari[0].YES}}"><div class="fixed-length" style="width: 35px;">{{vm.vari[0].YES}}</div></button>
-                <button class="btn btn-primary" type="button" data-dismiss="modal" ng-click="" ng-attr-title="{{vm.vari[0].NO}}"><div class="fixed-length" style="width: 35px;">{{vm.vari[0].NO}}</div></button>
-            </div>
-        </div>
-    </div>
-</div>
-
-
-<tipinfodrilldownform lang='vm.vari[0]' pagescope='vm'></tipinfodrilldownform>
-
-<tipprogramfindform lang="vm.vari[0]" ng-if="vm.findFormLoaded.programFindForm" pagescope="vm"></tipprogramfindform>
-
-<tiploginidfindform lang="vm.vari[0]" ng-if="vm.findFormLoaded.loginIdFindForm" pagescope="vm"></tiploginidfindform>
-
-<tippartnumberfindform lang="vm.vari[0]" ng-if="vm.findFormLoaded.partNumberFindForm" pagescope="vm"></tippartnumberfindform>
-
-<tipcommodityfindform lang="vm.vari[0]" ng-if="vm.findFormLoaded.commodityFindForm" pagescope="vm"></tipcommodityfindform>
-
-<tippartgroupfindform lang="vm.vari[0]" ng-if="vm.findFormLoaded.partGroupFindForm" pagescope="vm"></tippartgroupfindform>
-
-<tipproductgroupfindform lang="vm.vari[0]" ng-if="vm.findFormLoaded.productGroupFindForm" pagescope="vm"></tipproductgroupfindform>
-
-<tipproductsubgroupfindform lang="vm.vari[0]" ng-if="vm.findFormLoaded.productSubGroupFindForm" pagescope="vm"></tipproductsubgroupfindform>
-
-<tipprojectfindform lang="vm.vari[0]" ng-if="vm.findFormLoaded.projectFindForm" pagescope="vm"></tipprojectfindform>
-
-<tipworkcenterfind lang="vm.vari[0]" ng-if="vm.findFormLoaded.workCenterFindForm" pagescope="vm"></tipworkcenterfind>
-
-<tipcontractfindform lang="vm.vari[0]" ng-if="vm.findFormLoaded.contractFindForm" pagescope="vm"></tipcontractfindform>
-
-<tipworkcenterfindform lang="vm.vari[0]" ng-if="vm.findFormLoaded.workCenterFindForm" pagescope="vm"></tipworkcenterfindform>
-
-<tipcustomerfindform lang="vm.vari[0]" ng-if="vm.findFormLoaded.customerFindForm" pagescope="vm"></tipcustomerfindform>
-
-<tipalternatepartfindform lang="vm.vari[0]" ng-if="vm.findFormLoaded.alternatePartFindForm" pagescope="vm"></tipalternatepartfindform>
-
-<tippartcriticalityfindform lang="vm.vari[0]" ng-if="vm.findFormLoaded.partCriticalityFindForm" pagescope="vm"></tippartcriticalityfindform>
-
-<tipfracasidentifierfindform lang="vm.vari[0]" ng-if="vm.findFormLoaded.fracasIdentifierFindForm" pagescope="vm"></tipfracasidentifierfindform>
-
-<!-- <tipzoommemoform lang='vm.vari[0]' pagescope='vm'></tipzoommemoform> -->
-
-<!-- Audit trail grid model -->
-<div class="modal" id="auditTrailGrid" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
-    <div class="modal-dialog" role="document" style="margin-top: 160px; width:65%;">
-        <div class="modal-content">
-            <div class="modal-header">
-                <button type="button" class="close" data-dismiss="modal">&times;</button> 
-                <h4 class="modal-title">{{vm.vari[0].AUDIT_TRAIL}}</h4>   
-            </div>
-            <div class="modal-body">
-                {{vm.auditTrailWarningMessage}}
-                <div class="row">
-                    <div class="col-md-12" ng-repeat="item in vm.allAuditTrails">
-                        <div class="panel panel-default panel-border" id="panel1{{$index}}">
-                            <div class="panel-heading">
-                                <h4 class="panel-title">
-                                    <a data-toggle="collapse" data-target="#auditTrailCollapse{{$index}}" class="collapsed">{{vm.getVariMessage(vm.auditTrailGridHeaders[$index])}}</a>
-                                </h4>
-                            </div>
-                            <div id="auditTrailCollapse{{$index}}" class="panel-collapse collapse">
-                                <div class="panel-body">
-                                    <tipgrid 
-                                        gridcontainer= "vm.auditTrailGridContainers[$index]" 
-                                        gridconfig= "vm.auditTrailGridConfigs[$index]" 
-                                        results= "vm.auditTrailGridData[$index]" 
-                                        gridcanedit= "false">
-                                    </tipgrid>
-                                </div>
-                            </div>
-                        </div>
+        <!-- <div id="ipInspectIdentParentId" class="white-bk"> -->
+            <tip-admin-ui-drawer
+                connectWith="#ipInspectIdentId .tipitem"
+                [elementsArray]="adminDrawerView"
+                [isVisible]="true"
+                [lang]="vari[0]"
+                *ngIf="isFromIpUiConfig && userData.isWebAdmin"
+                [sortableOptions]="sortableOptionsAdminDrawer">
+            </tip-admin-ui-drawer>
+            <div>
+                <tip-ui-sortable
+                    connectWith="#ipInspectIdentId .tipitem"
+                    className="row tipitem margin-betn-divs"
+                    [(list)]="criticalView"
+                    [options]="sortableOptionsCriticalView"
+                    *ngIf="isFromIpUiConfig || (criticalView && criticalView.length > 0)">
+                    <div *ngFor="let element of criticalView"
+                         class="tip-ui-sortable-item"
+                         [ngClass]="{'col-xs-12 col-sm-6 col-md-4': element.width == null && element.isVisible}"
+                         >
+                        <tip-qa-ui [lang]="vari[0]" [element]="element" *ngIf="element.isVisible && element.dataSource"></tip-qa-ui>
                     </div>
-                    </br>
-                </div>
+                    <div style="clear: both;"></div>
+                </tip-ui-sortable>
             </div>
-        </div>
+        <tip-validation-type-info [vari]="vari" *ngIf="userData.isWebAdmin && isFromIpUiConfig"></tip-validation-type-info>
     </div>
 </div>
+
+<tip-audit-trail [vari]="vari" *ngIf="auditTrailComponent.componentLoaded"></tip-audit-trail>
+<tip-info-drill-down *ngIf="infoDrillDown.componentLoaded" [lang]="vari[0]">
+</tip-info-drill-down>
+
+<tip-program-find-form [lang]="vari[0]" *ngIf="programCodeFindForm.componentLoaded" (onOkClicked)="programFindFormGridClickOK($event)" >
+</tip-program-find-form>
+
+<tip-login-id-find-form [lang]="vari[0]" *ngIf="loginIdFindForm.componentLoaded" (onOkClicked)="loginIdFindFormGridClickOK($event)" >
+</tip-login-id-find-form>
+
+<tip-part-number-find-form [lang]="vari[0]" *ngIf="partNumberFindForm.componentLoaded" (onOkClicked)="partNumberFindFormGridClickOK($event)" >
+</tip-part-number-find-form>
+
+<tip-commodity-find-form [lang]="vari[0]"  *ngIf="commodityCodeFindForm.componentLoaded" (onOkClicked)="commodityFindFormGridClickOK($event)" >
+</tip-commodity-find-form>
+
+<tip-part-group-find-form [lang]="vari[0]" *ngIf="partGroupFindForm.componentLoaded" (onOkClicked)="partGroupFindFormGridClickOK($event)">
+</tip-part-group-find-form>
+
+
+<tip-product-group-find-form [lang]="vari[0]" *ngIf="productGroupFindForm.componentLoaded" (onOkClicked)="productGroupFindFormGridClickOK($event)">
+</tip-product-group-find-form>
+
+
+<tip-product-sub-group-find-form [lang]="vari[0]" *ngIf="productSubGroupFindForm.componentLoaded" (onOkClicked)="productSubGroupFindFormGridClickOK($event)">
+</tip-product-sub-group-find-form>
+
+
+<tip-project-find-form [lang]="vari[0]" *ngIf="projectFindForm.componentLoaded" (onOkClicked)="projectFindFormGridClickOK($event)">
+</tip-project-find-form>
+
+<tip-contract-find-form [lang]="vari[0]" *ngIf="contractFindForm.componentLoaded" (onOkClicked)="contractFindFormGridClickOK($event)">
+</tip-contract-find-form>
+
+<tip-work-center-find-form [lang]="vari[0]" *ngIf="workCenterFindForm.componentLoaded" (onOkClicked)="workCenterFindFormGridClickOK($event)">
+</tip-work-center-find-form>
+
+
+<tip-customer-find-form [lang]="vari[0]" *ngIf="customerFindForm.componentLoaded" (onOkClicked)="customerFindFormGridClickOK($event)">
+</tip-customer-find-form>
+
+<tip-alternate-part-find-form [lang]="vari[0]" *ngIf="alternatePartFindForm.componentLoaded" (onOkClicked)="alternatePartGridClickOK($event)">
+</tip-alternate-part-find-form>
+
+<tip-part-criticality-find-form [lang]="vari[0]" *ngIf="partCriticalityCodeFindForm.componentLoaded" (onOkClicked)="partCriticalityFindFormGridClickOK($event)">
+</tip-part-criticality-find-form>
+
+<tip-fracas-identifier-find-form [lang]="vari[0]" *ngIf="fracasIndentifierFindForm.componentLoaded" (onOkClicked)="fracasIdentifierFindFormGridClickOK($event)">
+</tip-fracas-identifier-find-form>
+
+<tip-warehouse-find-form [lang]="vari[0]" *ngIf="warehouseFindForm.componentLoaded" (onOkClicked)="warehouseFindFormGridClickOK($event)">
+</tip-warehouse-find-form>
+
+
+<tip-work-order-find-form  [lang]="vari[0]" *ngIf="workOrderFindForm.componentLoaded" (onOkClicked)="selectWorkOrderFind($event)">
+</tip-work-order-find-form>
+
+<tip-factory-find-form [lang]="vari[0]" *ngIf="factoryFindForm.componentLoaded" (onOkClicked)="factoryFindFormGridClickOK($event)">
+</tip-factory-find-form>
+
+<tip-location-find-form [lang]="vari[0]" *ngIf="locationFindForm.componentLoaded" style="z-index: 1090;" (onOkClicked)="locationFindFormGridClickOK($event)">
+</tip-location-find-form>
+
+<tip-zoom-memo-form [lang]='vari[0]'></tip-zoom-memo-form>
+
+<!-- Data segment find form -->
+<tip-data-segment-find-form #identDataSegment [lang]="vari[0]" *ngIf="dataSegmentFindForm.componentLoaded" (onOkClicked)="dataSegmentFindFormGridClickOK($event)">
+</tip-data-segment-find-form>
 
 <!-- Process Code -->
-<div class="modal" id="inspectionIdentProcessCodeModal" tabindex="-1" role="dialog" data-backdrop="static">
+<div class="modal" #inspectionIdentProcessCodeModal tabindex="-1" role="dialog" data-backdrop="static">
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title">{{vm.vari[0].INSPECTION_PROCESS_CODE}}</h5>
+                <h5 class="modal-title">{{vari[0].INSPECTION_PROCESS_CODE}}</h5>
             </div>
             <div class="modal-body">
                 <div class="row margin-btn-rows">
                     <div class="col-sm-12">
-                        <tipgrid gridcontainer="vm.inspectionIdentProcessCodeGridContainer" gridconfig="vm.inspectionIdentProcessCodeGridConfig" results="vm.inspectionIdentProcessCodeGridData"></tipgrid>
+                         <tip-grid-angular
+                            [gridContainer]="inspectionIdentProcessCodeGridContainer"
+                            [gridConfig]="inspectionIdentProcessCodeGridConfig"
+                            [results]="inspectionIdentProcessCodeGridData">
+                        </tip-grid-angular>
                     </div>
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" >{{vm.vari[0].OK}}</button>
+                <button type="button" class="btn btn-primary" data-dismiss="modal" >{{vari[0].OK}}</button>
             </div>
         </div>
     </div>
 </div>
 
 <!-- Serial -->
-<div class="modal" id="inspectionIdentSerialModal" tabindex="-1" role="dialog" data-backdrop="static">
+<div class="modal" #inspectionIdentSerialModal tabindex="-1" role="dialog" data-backdrop="static">
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title">{{vm.vari[0].SERIAL_NUMBERS}}</h5>
+                <h5 class="modal-title">{{vari[0].SERIAL_NUMBERS}}</h5>
             </div>
             <div class="modal-body">
                 <div class="row margin-btn-rows">
                     <div class="col-sm-12">
-                        <tipgrid gridcontainer="vm.inspectionIdentSerialGridContainer" gridconfig="vm.inspectionIdentSerialGridConfig" results="vm.inspectionIdentSerialGridData"></tipgrid>
+                         <tip-grid-angular
+                            [gridContainer]="inspectionIdentSerialGridContainer"
+                            [gridConfig]="inspectionIdentSerialGridConfig"
+                            [results]="inspectionIdentSerialGridData">
+                        </tip-grid-angular>
                     </div>
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" >{{vm.vari[0].OK}}</button>
+                <button type="button" class="btn btn-primary" data-dismiss="modal" >{{vari[0].OK}}</button>
             </div>
         </div>
     </div>
 </div>
 
 
-<!-- Data segment find form -->
-<tipdatasegmentfindform lang='vm.vari[0]' ng-if="vm.findFormLoaded.dataSegmentFindForm" pagescope='vm'></tipdatasegmentfindform>

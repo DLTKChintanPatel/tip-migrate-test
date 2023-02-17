@@ -1,4 +1,4 @@
-// LINT_TAG E64CE1093635557F6BDF7B5DAECA452E7019491AA2D64D82C454265EBC14F811
+// LINT_TAG D0EF2846D1AD0144B5968244BE7ECCBDEFBAC3D9F60756A5FA36C2BCE63B86B1
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1431,7 +1431,7 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
 
     getFinalClockState() {
         let self = this;
-        this.clockStatePromise = this.dataService.getSfeClockState().then(data => {
+        this.domain.clockStatePromise = this.dataService.getSfeClockState().then(data => {
             $log.info('getClockState: ', data);
             if (data.data.message) {
                 self.warningMessage = self.getVariMessage(data.data.message);

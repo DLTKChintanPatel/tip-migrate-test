@@ -48,6 +48,7 @@ import { IpFaiModule } from "./ipInspect/ipReport/ipFai/ipFai.module";
 import { AmSpecificCriteriaModule } from "./auditAdministration/amSpecificCriteria/amSpecificCriteria.module";
 import { AmCommonCriteriaModule } from "./codeMaintenance/amCommonCriteria/amCommonCriteria.module";
 import { FmeProcessReportTypeModule } from "./failureModeEffects/fmeAdministration/moduleSetup/fmeProcessReportType/fmeProcessReportType.module";
+import { FmeTypeModule } from "./failureModeEffects/fmeAdministration/moduleSetup/fmeType/fmeType.module";
 import { RskProcessReportTypeModule } from "./riskManagement/rskAdministration/rskModuleSetup/rskProcessReportType/rskProcessReportType.module";
 import { SnProcessReportTypeModule } from "./serializedTestInspection/snModuleSetup/snProcessReportType/snProcessReportType.module";
 import { ChProcessReportTypeModule } from "./complaintHandling/chAdministration/chModuleSetup/chProcessReportType/chProcessReportType.module";
@@ -84,7 +85,7 @@ import { IpGlobalParamsModule } from "./ipInspectAdministration/ipGlobalParams/i
 import {IpSkipLotModule} from "./ipInspectAdministration/ipSkipLot/ipSkipLot.module";
 import { ProcedureToCommonRelationModule } from "./codeMaintenance/procedureToCommonRelation/procedureToCommonRelation.module";
 import { RiDefaultCriteriaModule } from "./riAdministration/riDefaultCriteria/riDefaultCriteria.module";
-import { IpTypeParamsModule } from "./ipInspectAdministration/IpTypeParams/IpTypeParams.module";
+import { IpTypeParamsModule } from "./ipInspectAdministration/ipTypeParams/ipTypeParams.module";
 import {OperationToCommonRelationModule} from "./operationToCommonRelation/operationToCommonRelation.module";
 import { MotdModule } from "./accessControl/acAdministration/acGeneral/motd/motd.module";
 import { WorkOrderTravellerModule } from "./workOrderTraveller/workOrderTraveller.module";
@@ -113,11 +114,16 @@ import { RiParametersModule } from "./riAdministration/riParameters/riParameters
 import { RiSpecificCriteriaModule } from "./riAdministration/riSpecificCriteria/riSpecificCriteria.module";
 import { ChangeManagementModule } from "./changeManagement/changeManagement.module";
 import { DmProcessModule } from "./documentManagement/dmProcess/dmProcess.module";
-
 import { ChTypeModule } from "./complaintHandling/chAdministration/chModuleSetup/chType/chType.module";
 import { AuditProcessModule } from "./auditProcess/auditProcess.module";
 import { CommonCalibrationModule } from "./codeMaintenance/commonCalibrationAngular/commonCalibration.module";
+import { IpInspectModule } from "./ipInspect/ipInspect.module";
+import { CharManagementModule } from "./charManagement/charManagement.module";
+import {ItemMasterModule} from "./codeMaintenance/itemMaster/itemMaster.module";
+import { RiCommonCriteriaModule } from "./riAdministration/riCommonCriteria/riCommonCriteria.module";
+import { ConsumableTransactionModule } from "./gageAndTool/process/transactions/consumableTransaction/consumableTransaction.module";
 
+import { CheckInTransactionModule } from "./gageAndTool/process/transactions/checkInTransaction/checkInTransaction.module";
 
 @NgModule({
   imports: [
@@ -171,6 +177,7 @@ import { CommonCalibrationModule } from "./codeMaintenance/commonCalibrationAngu
     AmSpecificCriteriaModule,
     AmCommonCriteriaModule,
     FmeProcessReportTypeModule,
+    FmeTypeModule,
     RskProcessReportTypeModule,
     SnProcessReportTypeModule,
     ChProcessReportTypeModule,
@@ -239,6 +246,13 @@ import { CommonCalibrationModule } from "./codeMaintenance/commonCalibrationAngu
     DmProcessModule,
     AuditProcessModule,
     CommonCalibrationModule,
+    IpInspectModule,
+CharManagementModule,
+    FailureModeEffectsModule,
+    ItemMasterModule,
+    RiCommonCriteriaModule,
+    CheckInTransactionModule,
+    ConsumableTransactionModule
   ],
   entryComponents: []
 })

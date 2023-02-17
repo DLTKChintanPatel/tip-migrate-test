@@ -24,3 +24,8 @@ export type BasicDropdownElement = {
     id: string;
     name: string;
 }
+
+export type TipLanguageElementType = {
+    key: string;
+    display: string;
+}

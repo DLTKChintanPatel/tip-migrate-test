@@ -1,0 +1,73 @@
+diff --git a/src/sm_client/app/common/dataservice/angularDataService.service.ts b/src/sm_client/app/common/dataservice/angularDataService.service.ts
+index 615858eb93..82d7fb7f05 100644
+--- a/src/sm_client/app/common/dataservice/angularDataService.service.ts
++++ b/src/sm_client/app/common/dataservice/angularDataService.service.ts
+@@ -2025,7 +2025,6 @@ import { WoOpStepRelResponseDTO } from './dto/woOpStepRelResponseDTO.model';
+ import { validatePartNumAndPopulateRequestDTO } from './dto/validatePartNumAndPopulateRequestDTO.model';
+ import { validatePartNumAndPopulateResponseDTO } from './dto/validatePartNumAndPopulateResponseDTO.model';
+ import { GetSfePriorityRequestDTO } from './dto/getSfePriorityRequestDTO.model';
+-
+ import { snSetupResponseDTO } from './dto/snSetupResponseDTO.model';
+ import { InspectionMemoRequestDTO } from './dto/inspectionMemoRequestDTO.model';
+ import { IpReverseRequestDTO } from './dto/ipReverseRequestDTO.model';
+@@ -2040,6 +2039,7 @@ import { CharManagementQueryRequestDTO } from './dto/charManagementQueryRequestD
+ import { ServerIpResponseDTO } from './dto/serverIpResponseDTO.model';
+ import { CharManagementDataRequestDTO } from './dto/charManagementDataRequestDTO.model';
+ import { CharManagementPartNumbersDTO } from './dto/charManagementPartNumbersDTO.model';
++import { GtToolFamilyListResponseDTO } from './dto/gtToolFamilyListResponseDTO.model';
+ 
+ 
+ const HTTP = new WeakMap();
+@@ -8775,5 +8775,17 @@ export class AngularDataService {
+     getNextDateInRange(params: DateRequestDTO) {
+         return this.doPut<DateResponseDTO>('getNextDateInRange', params);
+     }
++
++    getToolFamilyList(params: GtToolFamilyRequestDTO) {
++        return this.doPut<GtToolFamilyListResponseDTO>('gt/getToolFamilyList', params);
++    }
++
++    saveOrUpdateGtType(params: GtTypeRequestDTO) {
++        return this.doPut<GtTypeResponseDTO>('cm/updateSaveGtType', params);
++    }
++
++    deleteGtType(params: GtTypeRequestDTO) {
++        return this.doPut<BaseDTO>('cm/deleteGtTypeRecord', params);
++    }
+ }
+ 
+diff --git a/src/sm_client/app/components/common/enums-angular.ts b/src/sm_client/app/components/common/enums-angular.ts
+index 2c0533f9a1..ee91ede089 100644
+--- a/src/sm_client/app/components/common/enums-angular.ts
++++ b/src/sm_client/app/components/common/enums-angular.ts
+@@ -1173,6 +1173,10 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
+ 
+ 
+ 
++   // GT Type
++   GT_TYPE_LIST_GRID_CONTAINER = 'gtTypeListGridContainer',
++   GT_TYPE_LIST_GRID_GENERIC_NAME = 'gtTypeListGridGenericName',
++
+ }
+ 
+ export enum FIND_FORM_USE_CASES {
+diff --git a/src/sm_client/app/components/components.js b/src/sm_client/app/components/components.js
+index d064febadc..abe79ad438 100644
+--- a/src/sm_client/app/components/components.js
++++ b/src/sm_client/app/components/components.js
+@@ -97,7 +97,6 @@ import './codeMaintenance/defaultCalibration/defaultCalibration';
+ //import './codeMaintenance/gtAssetsCurrentlyInUse/gtAssetsCurrentlyInUse';
+ //import './codeMaintenance/assetFamily/assetFamily';
+ //import './codeMaintenance/sessionVariables/sessionVariables';
+-import './codeMaintenance/gtType/gtType';
+ //import './codeMaintenance/assetStatus/assetStatus';
+ //import './codeMaintenance/dmTypeEscalation/dmTypeEscalation';
+ //import DataService from '../common/dataservice/dataService';
+@@ -257,7 +256,6 @@ export default angular.module('app.components', [
+     //'app.gtassetscurrentlyinuse',
+     // 'app.gtassethistory',
+     'app.defaultcalibration',
+-    'app.gttype',
+     // 'app.documentmanagement',
+     'app.gtmaster',
+     //'app.assetrepair',

@@ -1,4 +1,4 @@
-// LINT_TAG 9F8C2F13E54ED86909D934F39BF6AB6D3C141C8C2310053B7092D18F116B1439
+// LINT_TAG 3DC1EC23C85C6674145B712E6962E014B7C3D0CD21610C4519C24E7029707E5
 'use strict';
 import $log from 'hlog';
 
@@ -74,9 +74,10 @@ class ipInspectResultService {
         return this.dataService.getSpcSetup(request).then(result => result.data);
     }
 
-    listSpcCriteria(request) {
-        return this.dataService.listCriteria(request).then(result => result.data);
-    }
+    // TODO: need to veridy use
+    // listSpcCriteria(request) {
+    //     return this.dataService.listCriteria(request).then(result => result.data);
+    // }
 
     saveLabelData(request) {
         return this.dataService.saveLabelData(request).then(result => result.data);

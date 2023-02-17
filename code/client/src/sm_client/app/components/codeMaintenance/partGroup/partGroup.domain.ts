@@ -1,68 +1,76 @@
-// LINT_TAG 546107E748EB972C1EAA0ABAE25F8E34B5925E78BF61D3CECBCB1B43D5038D49
+// LINT_TAG AD297A7B188754B1AB745D053DBD1008B51CF0468BD9115AFBF4BC075B97CCDB
 'use strict';
-import $log from 'hlog';
-import { EventQueueService } from '../../../appEvent/event.queue.service';
+
+import { Injectable } from '@angular/core';
 import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
+import { EventQueueService } from '../../../appEvent/event.queue.service';
+import { GenericCodeMaintenanceUtils } from '../genericCodeMaintenance/genericCodeMaintenance.utils';
+import { DomainEventTypes, TabInfo } from '../genericCodeMaintenance/genericCodeMaintenance.types';
+import { CodeMaintenanceDomainInterface } from '../../../interfaces/codeMaintenanceDomain.interface';
+import { PartGroupDTO } from 'src/sm_client/app/common/dataservice/dto/partGroupDTO.model';
 
-const AP = new WeakMap();
+export type PartGroupDomainEventTypes = DomainEventTypes | 'SAVE_DATA' | 'DELETE_DATA' | 'CREATE_DATA' | 'CANCEL_DATA';
 
-export type PartGroupDomainEventTypes = 'RECORD_CHANGED' | 'SAVE_DATA' | 'DELETE_DATA' | 'CREATE_DATA' | 'CANCEL_DATA' | 'LANGUAGE_READY' | 'UPDATE_LANG';
-
-class PartGroupDomain extends EventQueueService<PartGroupDomainEventTypes, any> implements DomainInterface {
-    mapSource: any[];
-    active: boolean;
-    queryData: {
-        usingChildren: boolean,
+@Injectable({
+  providedIn: 'root',
+})
+export class PartGroupDomain extends EventQueueService<PartGroupDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<PartGroupDTO, PartGroupDomainEventTypes> {
+    currentRecordIndex: number;
+    currentGridResults: (PartGroupDTO) [];
+    recordEdited: boolean;
+    currentSelectedRecord: PartGroupDTO;
+    originalGridData: (PartGroupDTO) [];
+    newRecord: boolean;
+    queryData: { 
+        active: boolean;
+        usingChildren: boolean;
         partGroup: string,
         partGroupDesc: string,
         clauseCode: string,
     };
-    newRecord: boolean;
-    saveDataDisable: boolean;
-    recordEdited: boolean;
-    originalGridData: any[];
-    gridSettings: any;
-    gridDataResults: any[];
-    currentRecordIndex: number;
-    currentSelectedRecord: any;
     businessUnit: string;
-    viewOnly: boolean;
     dataGrid: GridComponent;
+    gridSettings: any;
+    buIndependent: boolean;
+    menuAccessKey: string;
+    tabInfoList: TabInfo[];
+    viewOnly: boolean;
+
+    saveDataDisable: boolean;
+    recordEditing: boolean;
     deleteDisable: boolean;
+
     constructor () {
         super();
+        // Country code is bu Independent, if your module is not bu independent set false here;
+        this.buIndependent = true;
+        
+        // Set your menu access param key here
+        this.menuAccessKey = 'MDfrmPartGroup953';
+
+        // Returns tab list of 3 tabs - Query, List, Form View - Check method info
+        // In case your tabs are different add to the default list or prepare your own list.
+        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("app.codemaintenance.partgroup", "PART_GROUP");
+        let additionalTab = {
+            "name":   "clauseIdRelation",
+            "url":    "app.codemaintenance.partgroup.partgroupclausecoderelation",
+            "title":  "CLAUSE_ID_RELATION"
+        };
+        this.tabInfoList.push(additionalTab);
         this.clear();
     }
 
     onBusinessUnitUpdated(userData: any) {
-        this.businessUnit = userData.businessUnit;
+        this.businessUnit = userData.businessUnit
     }
 
     shouldClear(userData: any): boolean {
-        return false;
-    }
-    
-    createRecord() {
-        this.newRecord = true;
-        this.saveDataDisable = false;
-    }
-
-    recordIsEdited() {
-        this.recordEdited = true;
-        this.saveDataDisable = false;
-    }
-
-    saveCancel() {
-        this.recordEdited = false;
-        this.newRecord = false;
-        this.saveDataDisable = true;
+        return !this.isBuIndependent() && (!userData || !this.businessUnit || this.businessUnit !== userData.businessUnit);
     }
 
     clear () {
-        AP.set( this, {} );
-        this.mapSource = [];
-        this.active = true;
         this.queryData = {
+            active: true,
             usingChildren: false,
             partGroup: null,
             partGroupDesc: null,
@@ -70,19 +78,21 @@ class PartGroupDomain extends EventQueueService<PartGroupDomainEventTypes, any> 
         };
         this.recordEdited = false;
         this.newRecord = false;
-        this.saveDataDisable = true;
         this.originalGridData = [];
+        this.currentGridResults = [];
+        this.currentSelectedRecord = {};
+        this.saveDataDisable = true;
         this.gridSettings = {};
-        this.gridDataResults = [];
         this.currentRecordIndex = -1;
-        this.currentSelectedRecord = null;
+        this.viewOnly = false
     }
+
     getOriginalGridData() {
         return this.originalGridData;
     }
 
-    getCurrentCodeGridResults() {
-        return this.gridDataResults;
+    getCurrentGridResults() {
+        return this.currentGridResults;
     }
 
     getCurrentSelectedRecord() {
@@ -97,15 +107,15 @@ class PartGroupDomain extends EventQueueService<PartGroupDomainEventTypes, any> 
         return this.gridSettings;
     }
 
-    setOriginalGridData(originalGridData: any[]) {
+    setOriginalGridData(originalGridData: PartGroupDTO[]) {
         this.originalGridData = originalGridData;
     }
 
-    setCurrentCodeGridResults(currentFactoryCodeGridResults: any[]) {
-        this.gridDataResults = currentFactoryCodeGridResults;
+    setCurrentGridResults(currentGridResults: PartGroupDTO[]) {
+        this.currentGridResults = currentGridResults;
     }
 
-    setCurrentSelectedRecord(currentSelectedRecord: any) {
+    setCurrentSelectedRecord(currentSelectedRecord: PartGroupDTO) {
         this.currentSelectedRecord = currentSelectedRecord;
     }
 
@@ -116,13 +126,87 @@ class PartGroupDomain extends EventQueueService<PartGroupDomainEventTypes, any> 
     setGridSetting(gridSetting) {
         this.gridSettings = gridSetting;
     }
-    dumpToLog () {
-        $log.info( 'PartGroupDomain ', AP.get( this ) );
+
+    isBuIndependent() {
+        return this.buIndependent;
     }
 
-    static factory () {
-        return new PartGroupDomain();
+    getMenuAccessKey() {
+        return this.menuAccessKey;
+    }
+
+    getTabInfoList() {
+        return this.tabInfoList;
+    }
+
+    clearFlags() {
+        this.recordEdited = false;
+        this.newRecord = false;
+    }
+
+    getNewRecord(userData: any) {
+        return {
+            "whoModified": userData.loginId,
+            "businessUnit": userData.businessUnit
+        };
+    }
+
+    setDataGrid(dataGrid: GridComponent) {
+        this.dataGrid = dataGrid;
+    }
+
+    getDataGrid() {
+        return this.dataGrid;
+    }
+
+    setViewOnly(viewOnly: boolean) {
+        this.viewOnly = viewOnly;
+    }
+
+    isViewOnly() {
+        return this.viewOnly;
+    }
+
+    setRecordEdited(recordEdited: boolean) {
+        this.recordEdited = recordEdited;
+    }
+
+    isRecordEdited() {
+        return this.recordEdited;
+    }
+
+    setNewRecord(newRecord: boolean) {
+        this.newRecord = newRecord;
+    }
+
+    isNewRecord() {
+        return this.newRecord;
+    }
+
+    clearQueryData(){
+        this.queryData = {
+            active: true,
+            usingChildren : false,
+            partGroup: null,
+            partGroupDesc: null,
+            clauseCode: null,
+        };
+    }
+
+    createRecord() {
+        this.recordEdited = true;
+        this.newRecord = true;
+        this.saveDataDisable = false;
+    }
+
+    recordIsEdited() {
+        this.recordEdited = true;
+        this.saveDataDisable = false;
+    }
+
+    saveCancel() {
+        this.recordEdited = false;
+        this.newRecord = false;
+        this.saveDataDisable = true;
     }
 }
-
-export default PartGroupDomain;

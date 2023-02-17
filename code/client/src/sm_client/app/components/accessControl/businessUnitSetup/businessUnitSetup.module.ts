@@ -1,0 +1,35 @@
+import { CommonModule } from "@angular/common";
+import { NgModule } from "@angular/core";
+import { FormsModule } from "@angular/forms";
+import { UIRouterModule } from "@uirouter/angular";
+import { GridModule } from "../../tipBasicComponents/grid/grid.module";
+import { TipAttachmentBarModule } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
+import { BusinessUnitActivationModule } from "./businessUnitActivation/businessUnitActivation.module";
+import { BusinessUnitIntegrationModule } from "./businessUnitIntegration/businessUnitIntegration.module";
+import { BusinessUnitListModule } from "./businessUnitList/businessUnitList.module";
+import { BusinessUnitSetupComponent } from "./businessUnitSetup.component";
+import { businessUnitSetupState } from "./businessUnitSetup.state";
+import { BusinessUnitSetupDetailsModule } from "./businessUnitSetupDetails/businessUnitSetupDetails.module";
+
+
+
+@NgModule({
+    imports: [
+        CommonModule,
+        FormsModule,
+        GridModule,
+        TipAttachmentBarModule,
+        BusinessUnitActivationModule,
+        BusinessUnitIntegrationModule,
+        BusinessUnitListModule,
+        BusinessUnitSetupDetailsModule,
+        UIRouterModule.forChild({
+            states: [
+                businessUnitSetupState
+            ]
+        }),
+    ],
+    declarations: [ BusinessUnitSetupComponent ]
+})
+
+export class BusinessUnitSetupModule {};

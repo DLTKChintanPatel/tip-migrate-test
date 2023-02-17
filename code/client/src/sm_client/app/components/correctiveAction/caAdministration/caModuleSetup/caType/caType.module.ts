@@ -14,6 +14,7 @@ import { CaTypeValidationModule } from "./validation/validation.module";
 import { CaTypeVoidRevisionReassignmentModule } from "./voidRevisionReassignment/voidRevisionReassignment.module";
 import { CaTypeCommentsModule } from "./caTypeComments/caTypeComments.module";
 import { CaTypeRelationsModule } from "./caTypeRelations/caTypeRelations.module";
+import { CaTypeUiConfigModule } from "./caTypeUiConfig/caTypeUiConfig.module";
 
 @NgModule({
   imports: [
@@ -33,7 +34,8 @@ import { CaTypeRelationsModule } from "./caTypeRelations/caTypeRelations.module"
     CaTypeValidationModule,
     CaTypeVoidRevisionReassignmentModule,
     CaTypeRelationsModule,
-    CaTypeCommentsModule
+    CaTypeCommentsModule,
+    CaTypeUiConfigModule
   ],
   declarations: [ CaType ],
   entryComponents: []
