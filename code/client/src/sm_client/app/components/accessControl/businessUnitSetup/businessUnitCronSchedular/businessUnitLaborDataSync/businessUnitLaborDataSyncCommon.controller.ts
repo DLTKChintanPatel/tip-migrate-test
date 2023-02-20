@@ -19,7 +19,7 @@ export class BusinessUnitLaborDataSyncCommonController extends BaseComponentCont
     
     screenIsViewOnly: boolean;
 
-    constructor(name: string,private  businessUnitLaborDataSyncService: BusinessUnitLaborDataSyncService,
+    constructor(name: string,public  businessUnitLaborDataSyncService: BusinessUnitLaborDataSyncService,
         public domain: BusinessUnitLaborDataSyncDomain,public businessSetupDomain: BusinessUnitSetupDomain,
         tipSharedService: TipSharedService) {
         super(name, tipSharedService.dataService, tipSharedService.uiRouter, domain, tipSharedService);
