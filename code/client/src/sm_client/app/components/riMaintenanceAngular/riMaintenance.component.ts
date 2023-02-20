@@ -3,8 +3,8 @@
 import $log from 'hlog';
 import { openSourceCreateModal } from '../sourceInspection/sourceCreate/sourceCreate.controller';
 import lodash from 'lodash';
-import { riMaintenanceCommonController } from './riMaintenanceCommon.controller';
-import { ReceivingInspectionService } from './riMaintenance.service';
+import { RiMaintenanceCommonController } from './riMaintenanceCommon.controller';
+import { ReceivingMaintenanceService } from './riMaintenance.service';
 import { RiMaintenanceDomain } from './riMaintenance.domain';
 import { TipSharedService } from '../../sharedTools/tipSharedService.service';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
@@ -21,10 +21,9 @@ import { PartFamilyFindFormComponent } from '../common/findFormAngular/partFamil
 	selector: 'ri-Maintenance-Component',
 	templateUrl: './riMaintenance.html'
   })
-export class RiMaintenanceComponent extends riMaintenanceCommonController implements OnInit,OnDestroy {
+export class RiMaintenanceComponent extends RiMaintenanceCommonController implements OnInit,OnDestroy {
 
-    domain:RiMaintenanceDomain;
-    riMaintenanceService: ReceivingInspectionService;
+    riMaintenanceService: ReceivingMaintenanceService;
     findFormLoaded:any;
     createInspOrigin:string;
     canCreateSiModule:boolean;
@@ -67,10 +66,9 @@ export class RiMaintenanceComponent extends riMaintenanceCommonController implem
         this.partFamilyFindForm.componentSetter(e);
     }
 
-    constructor (public receivingInspectionService: ReceivingInspectionService, public riMaintenanceDomain: RiMaintenanceDomain, public tipSharedService: TipSharedService  ) {
-        super("riMaintenance", receivingInspectionService, riMaintenanceDomain, tipSharedService);
-        this.domain = riMaintenanceDomain;
-        this.riMaintenanceService = receivingInspectionService;
+    constructor (public receivingMaintenanceService: ReceivingMaintenanceService, public domain: RiMaintenanceDomain, public tipSharedService: TipSharedService  ) {
+        super("riMaintenance", receivingMaintenanceService, domain, tipSharedService);
+        this.riMaintenanceService = receivingMaintenanceService;
     }
     ngOnInit(): void {
         super.onInit();
@@ -93,14 +91,14 @@ export class RiMaintenanceComponent extends riMaintenanceCommonController implem
             this.domain.isScreenReadOnly = false;
         }
 
-        if (!this.tipSharedService.stateInfoService.stateInfo.previousState.includes('rimaintenance')) {
+        if (!this.tipSharedService.stateInfoService.stateInfo?.previousState.includes('rimaintenance')) {
             this.clearSourceInspQueryCheckBox();
         }
-        if (this.tipSharedService.stateInfoService.stateInfo.currentState.includes('rimaintenancelist') || this.objectIsEmpty(this.domain.riSetup)) {
+        if (this.tipSharedService.uiRouter.globals.current.name.includes('rimaintenancelist') || this.objectIsEmpty(this.domain.riSetup)) {
             this.riSetupData();
         }
 
-        if (this.tipSharedService.stateInfoService.stateInfo.currentState.includes('rimaintenancelist') || this.objectIsEmpty(this.domain.riPwAdmin)) {
+        if (this.tipSharedService.uiRouter.globals.current.name.includes('rimaintenancelist') || this.objectIsEmpty(this.domain.riPwAdmin)) {
             this.getPwAdmin();
         } else {
             this.canCreateSiModule = (this.domain.riPwAdmin && this.domain.riPwAdmin.recordSourceInsp == 'T');

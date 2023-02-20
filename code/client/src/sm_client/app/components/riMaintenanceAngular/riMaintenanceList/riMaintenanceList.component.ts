@@ -16,8 +16,8 @@ import { QueryBuilderConfig, QueryBuilderField, QueryBuilderQueryType, QueryPara
 import { TipGridDataSource } from '../../tipBasicComponents/grid/gridDataSource.util';
 import { RiMaintenanceDomain } from '../riMaintenance.domain';
 import { RiMaintenanceListService } from './riMaintenanceList.service';
-import { ReceivingInspectionService } from '../riMaintenance.service';
-import { riMaintenanceCommonController } from '../riMaintenanceCommon.controller';
+import { ReceivingMaintenanceService } from '../riMaintenance.service';
+import { RiMaintenanceCommonController } from '../riMaintenanceCommon.controller';
 import { triStateCheckBoxToggled } from 'src/sm_client/app/utils/dxUtils/dxCheckboxUtils';
 import { UIRouter } from '@uirouter/core';
 
@@ -25,7 +25,7 @@ import { UIRouter } from '@uirouter/core';
     templateUrl: './riMaintenanceList.html',
     selector: 'ri-maintenance-list'
 })
-export class RiMaintenanceList extends riMaintenanceCommonController implements OnInit, OnDestroy, AfterViewInit {
+export class RiMaintenanceList extends RiMaintenanceCommonController implements OnInit, OnDestroy, AfterViewInit {
     angularDataService: AngularDataService;
     messageDialogBoxService: MessageDialogBoxService;
     stateInfoService: StateInfoService;
@@ -42,9 +42,9 @@ export class RiMaintenanceList extends riMaintenanceCommonController implements 
     riMaintenanceListGridHelper: GridHelper;
     doubleClickDelay: boolean;
 
-    constructor(public domain: RiMaintenanceDomain, receivingInspectionService: ReceivingInspectionService, 
+    constructor(public domain: RiMaintenanceDomain, receivingMaintenanceService: ReceivingMaintenanceService, 
         public riMaintenanceListService: RiMaintenanceListService, public tipSharedService: TipSharedService) {
-		super('riMaintenanceList', receivingInspectionService, domain, tipSharedService);
+		super('riMaintenanceList', receivingMaintenanceService, domain, tipSharedService);
 
         this.angularDataService = tipSharedService.angularDataService;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;

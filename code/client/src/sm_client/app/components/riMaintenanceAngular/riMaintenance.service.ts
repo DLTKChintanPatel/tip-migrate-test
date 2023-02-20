@@ -20,7 +20,7 @@ import { TipGridColumn } from "../tipBasicComponents/grid/grid.types";
 @Injectable({
     providedIn: 'root',
   })
-export class ReceivingInspectionService {
+export class ReceivingMaintenanceService {
     constructor(public angularDataService: AngularDataService) {}
 
     updateRiIdentificationRecord(params: RIIdentificationRecordDTO) {

@@ -5,15 +5,15 @@ import { openSourceCreateModal } from '../sourceInspection/sourceCreate/sourceCr
 import lodash from 'lodash';
 import BaseComponentController from '../baseComponent.controller';
 import { TipSharedService } from '../../sharedTools/tipSharedService.service';
-import { ReceivingInspectionService } from './riMaintenance.service';
+import { ReceivingMaintenanceService } from './riMaintenance.service';
 import { RiMaintenanceDomain } from './riMaintenance.domain';
 import { dateToFrmtDate, dateToFrmtDateDetailed } from '../../utils/dateUtils';
 import { TipGridConfig } from '../tipBasicComponents/grid/grid.types';
 
-export class riMaintenanceCommonController extends BaseComponentController {
+export class RiMaintenanceCommonController extends BaseComponentController {
     domain: RiMaintenanceDomain;
     saveFunction:Function;
-    riMaintenanceService: ReceivingInspectionService;
+    riMaintenanceService: ReceivingMaintenanceService;
     validData:boolean;
     confirmMessage:string;
     previewCriteriaFields:any;
@@ -36,11 +36,11 @@ export class riMaintenanceCommonController extends BaseComponentController {
     clauseList:any[];
     fromKeyData:boolean;
     purchasingDetailsConfig:any;
-    constructor(name, receivingInspectionService: ReceivingInspectionService,
+    constructor(name, receivingMaintenanceService: ReceivingMaintenanceService,
         riMaintenanceDomain: RiMaintenanceDomain, tipSharedService: TipSharedService) {
         super(name, tipSharedService.dataService, tipSharedService.uiRouter, riMaintenanceDomain, tipSharedService);
         this.domain= riMaintenanceDomain;
-        riMaintenanceService: receivingInspectionService;
+        riMaintenanceService: receivingMaintenanceService;
     }
 
     activate() {
