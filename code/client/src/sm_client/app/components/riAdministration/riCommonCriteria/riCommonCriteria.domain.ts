@@ -7,7 +7,7 @@ import { RiCritRequiredTools } from 'src/sm_client/app/common/dataservice/domain
 import { RiSetup } from 'src/sm_client/app/common/dataservice/domain/riSetup.model';
 import { RiCommonCritQueryRequestDTO } from 'src/sm_client/app/common/dataservice/dto/riCommonCritQueryRequestDTO.model';
 
-export type RiCommonCriteriaDomainEvents = "CRIT_RECORD_CHANGED_OR_SAVED_OR_CANCELED" | "DATA_DELETED";
+export type RiCommonCriteriaDomainEvents = "CRIT_RECORD_CHANGED_OR_SAVED_OR_CANCELED" | "DATA_DELETED" | "CREATE_NEW_CRIT";
 
 export type RiCommCritMultiTypeKeys = "target" | "specMin" | "specMax" | "positiveTolerance" | "negativeTolerance" | "bilateralTolerance"
 

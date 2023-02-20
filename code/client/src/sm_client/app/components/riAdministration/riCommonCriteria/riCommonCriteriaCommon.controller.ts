@@ -14,6 +14,9 @@ import { TipAttachmentBarComponent } from '../../tipBasicComponents/tip-attachme
 import $log from 'hlog';
 
 export class RiCommonCriteriaCommonController extends BaseComponentController {
+	getGoingToState(): any {
+		throw new Error('Method not implemented.');
+	}
     messageDialogBoxService: MessageDialogBoxAngularService
     displayToleranceWarning: boolean;
 
