@@ -42,9 +42,7 @@ import {getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from "src/sm_clie
 export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonController implements OnInit, OnDestroy, AfterViewInit {
 	stateName: string;
 	stateParams: StateParams;
-	caData: CaData;
 	caRecord: ExtendedCaRecord;
-	caPwadmin: CaPwadmin;
 	currentLetterScope: { currentNumber?: number; letterHighest?: string; } = { "currentNumber": 0, "letterHighest": "A" };
 	canEditWithoutReverse: boolean = false;
 	canEditThisStatus: boolean = false;
@@ -88,6 +86,7 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
 	savedDataWarningMsgs: any[];
 	continueWithoutSaving: boolean;
 	standardTextModalValue: string;
+    thisContext: any;
 
 	@ViewChildren(TipQaUiComponent) elementComponentList!: QueryList<TipQaUiComponent>;
 	@ViewChild(TipAdminUiDrawerComponent) adminUiDrawer: TipAdminUiDrawerComponent;
@@ -116,6 +115,7 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
 		this.internalUser = (this.userData.restrictSupplier == null ? true : false);
 		this.caLineItem = {};
 		this.currentLetterScope.letterHighest = 'A';
+        this.thisContext = this;
 		this.caType = this.caData.caTypes ? this.caData.caTypes : this.domain.getCaType();
 	}
 

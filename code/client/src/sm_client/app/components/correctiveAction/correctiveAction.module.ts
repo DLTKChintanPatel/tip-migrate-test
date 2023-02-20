@@ -18,6 +18,7 @@ import { CaIdentificationModule } from "./caIdentification/caIdentification.modu
 import { CaDiscrepancyModule } from "./caDiscrepancy/caDiscrepancy.module";
 import { TipAttachmentBarModule } from "../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
 import { CaCauseCorrectiveActionModule } from "./caCauseCorrectiveAction/caCauseCorrectiveAction.module";
+import { CaApprovalsModule } from "./caApprovals/caApprovals.module";
 
 @NgModule({
     imports: [
@@ -38,6 +39,7 @@ import { CaCauseCorrectiveActionModule } from "./caCauseCorrectiveAction/caCause
         CaIdentificationModule,
         CaDiscrepancyModule,
         CaCauseCorrectiveActionModule,
+        CaApprovalsModule,
         UIRouterModule.forChild({
             states: [
                 correctiveActionState

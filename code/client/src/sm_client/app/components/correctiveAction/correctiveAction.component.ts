@@ -138,6 +138,7 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
             businessUnit: this.userData.businessUnit
         };
 	    this.domain.allAttachmentBarSettings = [];
+        this.thisContext = this;
 		this.domain.supplierRestrictionObj = this.getSupplierRestrictionInformation();
 		this.okAction = () => {
 			hideModal('#warningMessCa');
