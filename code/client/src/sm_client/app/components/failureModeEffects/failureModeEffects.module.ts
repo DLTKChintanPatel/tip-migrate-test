@@ -9,6 +9,7 @@ import { FormsModule } from "@angular/forms";
 import { DxHtmlEditorModule } from "devextreme-angular";
 import { GridModule } from "../tipBasicComponents/grid/grid.module";
 import { FailureModeEffectsComponent } from "./failureModeEffects.component";
+import { FmeListModule } from "./fmeList/fmeList.module";
 
 @NgModule({
     imports: [
@@ -22,6 +23,7 @@ import { FailureModeEffectsComponent } from "./failureModeEffects.component";
         GridModule,
         TipAttributeDirectivesModule,
         DxHtmlEditorModule,
+        FmeListModule,
     ],
     declarations: [FailureModeEffectsComponent],
 })

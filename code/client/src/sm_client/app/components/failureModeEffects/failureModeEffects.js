@@ -11,7 +11,7 @@ import tipqaUi from '../common/tipqaui/tipqaUi';
 import failureModeEffectsComponent from './failureModeEffects.component';
 import failureModeEffectsDomain from './failureModeEffects.domainJS';
 import failureModeEffectsService from './failureModeEffects.svc';
-import fmeList from './fmeList/fmeList';
+// import fmeList from './fmeList/fmeList';
 import fmeIdentification from './fmeIdentification/fmeIdentification';
 import fmeClosure from './fmeClosure/fmeClosure';
 import fmeProcessing from './fmeProcessing/fmeProcessing';
@@ -27,7 +27,7 @@ let failureModeEffects = angular.module('app.failuremodeeffects', [
     messageDialogBox.name,
     tipAdminUIDrawer.name,
     tipqaUi.name,
-    fmeList.name,
+    // fmeList.name,
     fmeIdentification.name,
     fmeClosure.name,
     fmeProcessing.name,

@@ -2281,6 +2281,7 @@ import { SmtpConnectionTestRequestDTO } from './dto/smtpConnectionTestRequestDTO
 import { SoapConnectionRequestDTO } from './dto/soapConnectionRequestDTO.model';
 import { TimeZoneListDTO } from './dto/timeZoneListDTO.model';
 import { VersionInfoResponse } from './dto/versionInfoResponse.model';
+import { FmeListResponseDTO } from './dto/fmeListResponseDTO.model';
 
 
 const HTTP = new WeakMap();
@@ -9862,5 +9863,8 @@ export class AngularDataService {
         return this.doPut<GetCustomElementsResponseDTO>('dataCapture/getCustomElementsByPkList', params);
     }
 
+    queryFmeList(params: QueryRequestDTO) {
+        return this.doPut<FmeListResponseDTO>('fme/queryFmeList', params);
+    }
 }
 

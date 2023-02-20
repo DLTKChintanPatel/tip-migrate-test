@@ -43,6 +43,7 @@ export class FailureModeEffectsDomain extends EventQueueService<FailureModeEffec
     supplierRestrictionObj: SupplierRestrictionObj;
     fmeProcessReportTypeList: any[];
     fmeTypeToFmeProcessReportList: any;
+    showDetailed: boolean;
     infoDrillDown = new LazyLoadedChildHelper<TipInfoDrilldownComponent>();
 
     constructor() {
