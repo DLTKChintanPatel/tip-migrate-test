@@ -124,6 +124,7 @@ import { RiCommonCriteriaModule } from "./riAdministration/riCommonCriteria/riCo
 import { ConsumableTransactionModule } from "./gageAndTool/process/transactions/consumableTransaction/consumableTransaction.module";
 
 import { CheckInTransactionModule } from "./gageAndTool/process/transactions/checkInTransaction/checkInTransaction.module";
+import { RiMaintenanceModule } from "./riMaintenanceAngular/riMaintenance.module";
 
 @NgModule({
   imports: [
@@ -252,7 +253,8 @@ CharManagementModule,
     ItemMasterModule,
     RiCommonCriteriaModule,
     CheckInTransactionModule,
-    ConsumableTransactionModule
+    ConsumableTransactionModule,
+    RiMaintenanceModule
   ],
   entryComponents: []
 })

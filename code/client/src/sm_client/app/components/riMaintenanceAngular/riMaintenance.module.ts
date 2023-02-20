@@ -14,6 +14,7 @@ import warehouseFindFormModule from "../common/warehouseFindForm/warehouseFindFo
 
 import { RiMaintenanceComponent } from "./riMaintenance.component";
 import { RiMaintenanceState } from "./riMaintenance.state";
+import { RiMaintenanceListModule } from "./riMaintenanceList/riMaintenanceList.module";
 
 
 @NgModule({
@@ -26,7 +27,7 @@ import { RiMaintenanceState } from "./riMaintenance.state";
         RiMaintenanceState
       ]
     }),
- 
+    RiMaintenanceListModule
  
   ],
   declarations: [ RiMaintenanceComponent ]

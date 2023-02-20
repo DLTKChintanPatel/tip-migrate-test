@@ -6,8 +6,14 @@ import lodash from 'lodash';
 import { EventQueueService } from '../../appEvent/event.queue.service';
 import { SerialNumberRangeRequestDTO } from '../../common/dataservice/dto/serialNumberRangeRequestDTO.model';
 import { ByPartNumber } from '../supplierManagement/viewMonthlyResults/byPartNumber/byPartNumber.component';
+import { GridComponent } from '../tipBasicComponents/grid/grid.component';
+import { TipGridDataSource } from '../tipBasicComponents/grid/gridDataSource.util';
+import { Injectable } from '@angular/core';
 export type RiMaintenanceDomainEventTypes = "UPDATE_LANG" | "RI_MAINTENANCE_RECORD_CHANGED" | "CANCEL_RI_MAINTENANCE_CHANGES" | "RI_MAINTENANCE_RECORD_DELETED" | "RI_MAINTENANCE_INITIALIZE_LAYOUT"
                                               |"RELOAD_CRITERIA_TAB" | "RI_MAINTENANCE_RECORD_CHANGED";
+@Injectable({
+    providedIn: "root"
+})
 export class RiMaintenanceDomain extends EventQueueService<RiMaintenanceDomainEventTypes, any> implements DomainInterface{
     isScreenReadOnly: boolean;
     riSetup:any;
@@ -59,6 +65,10 @@ export class RiMaintenanceDomain extends EventQueueService<RiMaintenanceDomainEv
     recordNew:boolean;
     isFieldsReadOnly:boolean;
     startMs:any;
+    dataGrid: GridComponent;
+    riMaintenanceListGridDataSource: TipGridDataSource<any>;
+    userData: any;
+
     constructor() {
         super();
         this.isScreenReadOnly = true;
@@ -73,11 +83,17 @@ export class RiMaintenanceDomain extends EventQueueService<RiMaintenanceDomainEv
 
         this.clear();
     }
-    onBusinessUnitUpdated(userData: any) {
-        throw new Error('Method not implemented.');
+
+    onBusinessUnitUpdated(userData: any): void {
+        this.setUserData(userData)
     }
+
+    setUserData(userData: any): void {
+        this.userData = userData;
+    }
+
     shouldClear(userData: any): boolean {
-        throw new Error('Method not implemented.');
+        return (userData && this.userData && this.userData.businessUnit !== userData.businessUnit)
     }
 
     clear() {
@@ -216,5 +232,53 @@ export class RiMaintenanceDomain extends EventQueueService<RiMaintenanceDomainEv
         return this.objectIsEmpty(this.currentSelectedRI) || this.currentSelectedRI.rStatus == "I";
     }
 
+
+    // Ri Maintenance List Grid Datasource functions start
+
+    createMapSource() {
+        this.riMaintenanceListGridDataSource.refreshMapSource();
+    }
+
+    getOriginalGridData() {
+        return this.riMaintenanceListData;
+    }
+
+    getCurrentGridResults() {
+        return this.currentRiMaintenanceGridResults;
+    }
+
+    getCurrentSelectedRecord() {
+        return this.currentSelectedRI;
+    }
+
+    getCurrentRecordIndex() {
+        return this.currentRIIndex;
+    }
+
+    getGridSetting() {
+        return this.gridSettings;
+    }
+
+    setOriginalGridData(originalGridData: any[]) {
+        this.riMaintenanceListData = originalGridData;
+    }
+
+    setCurrentGridResults(currentGridResults: any[]) {
+        this.currentRiMaintenanceGridResults = currentGridResults;
+    }
+
+    setCurrentSelectedRecord(currentSelectedRecord: any) {
+        this.currentSelectedRI = currentSelectedRecord;
+    }
+
+    setCurrentRecordIndex(currentRecordIndex: number) {
+        this.currentRIIndex = currentRecordIndex;
+    }
+
+    setGridSetting(gridSetting) {
+        this.gridSettings = gridSetting;
+    }
+
+    // Ri Maintenance List Grid Datasource functions end
 
 }
