@@ -31,10 +31,6 @@ export class RskTypeActivationComponent extends RskTypeCommonController implemen
                 "name": this.vari[0].NMP_PREVENT
             }
         ];
-        if (this.domain.timeOfDayWarn) {
-            this.domain.timeOfDayWarn = false;
-            this.doFocus("nextRunDate");
-        }
     }
 
     ngOnDestroy(): void {

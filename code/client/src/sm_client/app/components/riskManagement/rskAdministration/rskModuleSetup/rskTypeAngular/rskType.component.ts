@@ -1,7 +1,7 @@
 'use strict';
 import lodash from "lodash";
 import { Component, OnInit, OnDestroy } from "@angular/core";
-import { RskType } from "src/sm_client/app/common/dataservice/domain/rskType.model";
+import { RskTypeHist } from "src/sm_client/app/common/dataservice/domain/rskTypeHist.model";
 import { RskTypeRequestDTO } from "src/sm_client/app/common/dataservice/dto/rskTypeRequestDTO.model";
 import { RskTypeSaveOrUpdateRequestDTO } from "src/sm_client/app/common/dataservice/dto/rskTypeSaveOrUpdateRequestDTO.model";
 import { LocalizationService } from "src/sm_client/app/common/localizationServiceAngular/localizationService";
@@ -9,11 +9,11 @@ import { LocalizationServiceType } from "src/sm_client/app/common/localizationSe
 import { MESSAGE_DIALOG_BOX } from "src/sm_client/app/components/common/enums-angular";
 import { TipAttachmentBarComponent } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import { dateToFrmtDateDetailed } from "src/sm_client/app/utils/dateUtils";
-import { copyProperties, isNullOrEmpty } from "src/sm_client/app/utils/objectUtils";
+import { isNullOrEmpty, isNullOrEmptyString, isNullOrEmptyZeroAsNotNull } from "src/sm_client/app/utils/objectUtils";
 import { RskTypeDomain } from "./rskType.domain";
 import { RskTypeService } from "./rskType.svc";
 import { RskTypeCommonController } from "./rskTypeCommon.controller";
+import { RskTypeDeleteRequestDTO } from "src/sm_client/app/common/dataservice/dto/rskTypeDeleteRequestDTO.model";
 
 @Component({
     selector: 'rsk-type',
@@ -30,12 +30,7 @@ export class RskTypeComponent extends RskTypeCommonController implements OnInit,
         super.onInit();
         this.activate();
         this.setAccess();
-        this.domain.isStyleEngineering = false;
         this.useHistory = null;
-        
-        // this.subscribeToEventQueueService(this.domain, "RSK_TYPE_RECORD_CHANGED", () => {
-        //     this.setAccess();
-        // });
     }
 
     ngOnDestroy(): void {
@@ -44,7 +39,7 @@ export class RskTypeComponent extends RskTypeCommonController implements OnInit,
     
     activate(): void {
         super.activate();
-        if (!this.tipSharedService.stateInfoService.getCurrentState().includes('app.cmtype.cmtypeuiconfig')) {
+        if (!this.tipSharedService.stateInfoService.getCurrentState().includes('app.rsktype.rsktypeuiconfig')) {
             this.domain.localizationService = this.createLocalizationService();
             this.domain.localizationService.initialize(true);
         }
@@ -74,10 +69,6 @@ export class RskTypeComponent extends RskTypeCommonController implements OnInit,
 
     isUiLabelEditEnabled(): boolean {
         return this.userData.isWebAdmin;
-    }
-
-    isLanguageEdited(): boolean {
-        return this.domain.localizationService?.edited;
     }
 
     disablePrevRecord(): boolean {
@@ -118,18 +109,25 @@ export class RskTypeComponent extends RskTypeCommonController implements OnInit,
     openDeleteConfirmModal(): void {
         this.showMessage("DELETE_TYPE_WITH_RELATIONS_CONFIRM", MESSAGE_DIALOG_BOX.YESNO).then(response => {
             if (response == MESSAGE_DIALOG_BOX.YES) {
-                this.deleteSelectedRecord();
+                this.deleteSelectedRecord(false);
             }
         });
     }
 
-    deleteSelectedRecord(): void {
-        let params: RskTypeRequestDTO = {
+    deleteSelectedRecord(override: boolean): void {
+        let params: RskTypeDeleteRequestDTO = {
             "type":         this.domain.currentSelectedRecord.type,
-            "businessUnit": this.domain.currentSelectedRecord.businessUnit
+            "businessUnit": this.domain.currentSelectedRecord.businessUnit,
+            "override":     override
         };
         this.rskTypeService.deleteRskType(params).subscribe(data => {
-            if (data.message) {
+            if (data.message == 'NON_CLS_NON_VD_RSK_RECORDS_BELONG_TO_RSK_TYPE') {
+                this.showMessage('NON_CLS_NON_VD_RSK_RECORDS_BELONG_TO_RSK_TYPE', MESSAGE_DIALOG_BOX.YESNO).then(choice => {
+                    if (choice == MESSAGE_DIALOG_BOX.YES) {
+                        this.deleteSelectedRecord(true);
+                    }
+                });
+            } else if (data.message) {
                 this.showMessage(data.message, MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.removeFromGrid();
@@ -138,7 +136,7 @@ export class RskTypeComponent extends RskTypeCommonController implements OnInit,
     }
 
     removeFromGrid(): void {
-        let index = this.domain.rskTypeGridData.findIndex(row => row.type == this.domain.currentSelectedRecord.type && row.businessUnit == this.domain.currentSelectedRecord.businessUnit);
+        let index: number = this.domain.rskTypeGridData.findIndex(row => row.type == this.domain.currentSelectedRecord.type && row.businessUnit == this.domain.currentSelectedRecord.businessUnit);
         if (index != -1) {
             this.domain.rskTypeGridData.splice(index, 1);
         }
@@ -156,7 +154,7 @@ export class RskTypeComponent extends RskTypeCommonController implements OnInit,
     }
 
     saveAllChanges(): void {
-        let languageUpdatePromise = Promise.resolve(!this.domain.saveDataDisable);
+        let languageUpdatePromise: Promise<boolean> = Promise.resolve(!this.domain.saveDataDisable);
         if (this.isLanguageEdited()) {
             languageUpdatePromise = this.domain.localizationService.saveChanges();
         }
@@ -177,7 +175,7 @@ export class RskTypeComponent extends RskTypeCommonController implements OnInit,
         if (this.validateRskType(params.rskType)) {
             TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBars).then(() => {
                 this.rskTypeService.saveOrUpdateRskType(params).subscribe(data => {
-                    if (data.message == "DUPLICATE_RSK_TYPE_USE_HISTORY") {
+                    if (data.message == "RSK_TYPE_ALREADY_EXISTS_IN_HISTORY") {
                         this.showMessage(data.message, MESSAGE_DIALOG_BOX.YESNO).then(response => {
                             if (response == MESSAGE_DIALOG_BOX.YES) {
                                 this.useHistory = true;
@@ -188,9 +186,9 @@ export class RskTypeComponent extends RskTypeCommonController implements OnInit,
                         });
                     } else if (data.message) {
                         this.showMessage(data.message, MESSAGE_DIALOG_BOX.OK);
+                        this.useHistory = null;
                     } else {
                         this.useHistory = null;
-                        data.rskType.dateModified = dateToFrmtDateDetailed(data.rskType.dateModified);
                         this.updateRskTypeGridData(data.rskType, true);
                     }
                 });
@@ -198,21 +196,62 @@ export class RskTypeComponent extends RskTypeCommonController implements OnInit,
         }
     }
 
-    validateRskType(rskType: RskType): boolean {
+    validateRskType(rskType: RskTypeHist): boolean {
         if (isNullOrEmpty(rskType.type)) {
             this.showMessage("ENTER_RSK_TYPE", MESSAGE_DIALOG_BOX.OK);
             return false;
         }
+
+        let riskImpactThresFields: string[] = [ "riskPriorityMedThres", "riskPriorityHighThres", "riskPriorityExtrThres" ];
+        let emptyRiskImpactThresField: string = null;
+
+        riskImpactThresFields.some(field => {
+            if (isNullOrEmptyString(emptyRiskImpactThresField) && isNullOrEmptyZeroAsNotNull(rskType[field])) {
+                emptyRiskImpactThresField = field;
+                return true;
+            }
+            return false;
+        });
+
+        if (!isNullOrEmpty(emptyRiskImpactThresField)) {
+            this.showMessage("SET_NUMERIC_VALUE_FOR_RISK_IMPACT_THRESHOLD", MESSAGE_DIALOG_BOX.OK).then(()=>{
+                this.doFocus(emptyRiskImpactThresField);
+            });
+            return false;
+        }
+        return this.validateEvaluationIndicators();
+    }
+
+    validateEvaluationIndicators(): boolean{
+        let evaluationIndicatorFields: string[] = [
+            "riskEvalAcceptable",
+            "riskEvalRare",
+            "riskEvalTolerable",
+            "riskEvalImprobable",
+            "riskEvalUndesirable",
+            "riskEvalPossible",
+            "riskEvalIntolerable",
+            "riskEvalProbable"
+        ];
+
+        for (let indicator of evaluationIndicatorFields) {
+            if (this.domain.currentSelectedRecord && isNullOrEmpty(this.domain.currentSelectedRecord[indicator])) {
+                this.showMessage("RISK_EVALUATION_INDICATOR_WARNING", MESSAGE_DIALOG_BOX.OK).then(() => {
+                    this.doFocus(indicator);
+                });
+                return false;
+            }
+        }
         return true;
     }
 
-    updateRskTypeGridData(rskTypeRecord: RskType, afterRecordSaved: boolean): void {
+    updateRskTypeGridData(rskTypeRecord: RskTypeHist, afterRecordSaved: boolean): void {
         if (this.domain.newRecord == true) {
             this.domain.rskTypeGridData.push(rskTypeRecord);
             this.domain.rskTypeGridResults.push(rskTypeRecord);
             this.domain.currentRecordIndex = this.domain.rskTypeGridResults.length - 1;
         } else {
-            let index = this.domain.rskTypeGridData.findIndex(row => row.type == rskTypeRecord.type && row.businessUnit == rskTypeRecord.businessUnit);
+            let index: number = this.domain.rskTypeGridData.findIndex(row => row.type == rskTypeRecord.type && row.businessUnit == rskTypeRecord.businessUnit);
             if (index != -1) {
                 this.domain.rskTypeGridData[index] = rskTypeRecord;
             }
@@ -243,24 +282,14 @@ export class RskTypeComponent extends RskTypeCommonController implements OnInit,
                         this.showMessage(data.message, MESSAGE_DIALOG_BOX.OK);
                     } else {
                         this.domain.showHistory = true;
-
                         this.domain.savedCurrentRecordIndex = this.domain.currentRecordIndex;
                         this.domain.savedCurrentSelectedRecord = lodash.cloneDeep(this.domain.currentSelectedRecord);
                         this.domain.savedRskTypeGridData = lodash.cloneDeep(this.domain.rskTypeGridData);
                         this.domain.savedRskTypeGridResults = lodash.cloneDeep(this.domain.rskTypeGridResults);
                         this.domain.savedIsScreenReadOnly = lodash.cloneDeep(this.domain.isScreenReadOnly);
                         this.domain.savedGridSettings = lodash.cloneDeep(this.domain.gridSettings);
-
-                        let rskTypeList: RskType[] = [];
-                        data.rskTypeHistList.forEach(rskTypeHist => {
-                            let rskType = this.domain.getNewRecord(this.userData);
-                            copyProperties(rskTypeHist, rskType);
-                            dateToFrmtDateDetailed(rskType.dateModified);
-                            rskTypeList.push(rskType);
-                        });
-                        
-                        this.domain.rskTypeGridData = lodash.cloneDeep(rskTypeList);
-                        this.domain.rskTypeGridResults = lodash.cloneDeep(rskTypeList);
+                        this.domain.rskTypeGridData = lodash.cloneDeep(data.rskTypeHistList);
+                        this.domain.rskTypeGridResults = lodash.cloneDeep(data.rskTypeHistList);
                         this.domain.currentRecordIndex = 0;
                         this.domain.currentSelectedRecord = this.domain.rskTypeGridResults[0];
                         this.domain.isScreenReadOnly = true;

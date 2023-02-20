@@ -34,6 +34,7 @@ export class RskTypeCommonController extends BaseComponentController {
         this.domain.currentSelectedRecord = lodash.cloneDeep(record);
         this.domain.currentSelectedRecordOriginalData = lodash.cloneDeep(record);
         this.domain.dispatchEvent('RSK_TYPE_RECORD_CHANGED', afterRecordSaved);
+        this.setAccess();
     }
 
     dataModified(): void {
@@ -93,16 +94,21 @@ export class RskTypeCommonController extends BaseComponentController {
         dataGrid.editCell(index, cellName);
     }
 
+    isLanguageEdited(): boolean {
+        return this.domain.localizationService?.edited;
+    }
+
     checkShouldPreventStateChange(transitionInfo?: StateTransitionInfo): boolean {
-        let shouldPreventStateChange = false;
-        let notificationTabList = [ 'rskTypeNotification', 'rskTypeEscalation' ];
-        let relationTabList = [ 'rskTypeRelApprovalGroup', 'rskTypeRelCaType', 'rskTypeRelProcessReport', 'rskTypeRelTaskPlanTemplate' ];
-        let rskTypeTabListWithoutListAndUiConfigTab = [ 'rskTypeActivation', 'rskTypeIntegration', 'rskTypeValidation', 'rskTypeVoidRevisionReassign', 'rskTypeComments' ];
-        if (notificationTabList.indexOf(this.name) != -1 || relationTabList.indexOf(this.name) != -1 || this.name == "rskTypeUiConfig") {
-            shouldPreventStateChange = this.domain.recordEdited;
+         let shouldPreventStateChange = false;
+        let relationTabList = [ 'rskTypeRelApprovalGroup', 'rskTypeRelProcessReport', 'rskTypeRelPotentialAreasOfImpact', 'rskTypeRelCaType' ];
+        let rskTypeTabListWithoutListAndUiConfigTab = [ 'rskTypeActivation', 'rskTypeComments', 'rskEscalation', 'rskTypeVoidRevisionReassignment' ];
+        let allowedState = [ 'app.rsktype.rsktypeactivation', 'app.rsktype.rsktypenotifications.rsktypeescalation', 'app.rsktype.rsktypevoidrevisionreassignment', 'app.rsktype.rsktypecomments' ];
+        if (relationTabList.indexOf(this.name) != -1) {
+            shouldPreventStateChange = this.domain.relationDataEdited;
         } else if (rskTypeTabListWithoutListAndUiConfigTab.indexOf(this.name) != -1) {
-            let allowedState = [ 'app.rsktype.rsktypeactivation', 'app.rsktype.rsktypeintegration.rsktypeintegrationintegration', 'app.rsktype.rsktypeintegration.rsktypemoduleintegration', 'app.rsktype.rsktypevalidation', 'app.rsktype.rsktypevoidrevisionreassign', 'app.rsktype.rsktypecomments' ];
             shouldPreventStateChange = this.domain.recordEdited && !allowedState.includes(transitionInfo.goingToState);
+        } else if (this.isLanguageEdited() && (!transitionInfo.goingToState.startsWith('app.rsktype.rsktypeuiconfig') && !allowedState.includes(transitionInfo.goingToState))) {
+            shouldPreventStateChange = true;
         }
         return shouldPreventStateChange;
     }

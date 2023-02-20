@@ -35,10 +35,6 @@ export class CmTypeComponent extends CmTypeCommonController implements OnInit, O
         this.activate();
         this.setAccess();
         this.useHistory = null;
-        
-        // this.subscribeToEventQueueService(this.domain, "CM_TYPE_RECORD_CHANGED", () => {
-        //     this.setAccess();
-        // });
     }
 
     ngOnDestroy(): void {

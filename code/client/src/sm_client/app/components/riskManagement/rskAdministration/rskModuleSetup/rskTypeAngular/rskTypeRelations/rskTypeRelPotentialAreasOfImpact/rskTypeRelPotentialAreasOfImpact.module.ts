@@ -6,6 +6,7 @@ import { DevExtremeModule } from "devextreme-angular";
 import { RskTypeRelPotentialAreasOfImpact } from './rskTypeRelPotentialAreasOfImpact.component';
 import { rskTypeRelPotentialAreasOfImpactState } from './rskTypeRelPotentialAreasOfImpact.state';
 import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.module';
+import { PotentialAreasOfImpactFindFormModule } from "src/sm_client/app/components/common/findFormAngular/potentialAreasOfImpactFindForm/potentialAreasOfImpactFindForm.module";
 
 @NgModule({
   imports: [
@@ -13,6 +14,7 @@ import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid
     FormsModule,
     DevExtremeModule,
     GridModule,
+    PotentialAreasOfImpactFindFormModule,
     UIRouterModule.forChild({
       states: [ rskTypeRelPotentialAreasOfImpactState ]
     }),

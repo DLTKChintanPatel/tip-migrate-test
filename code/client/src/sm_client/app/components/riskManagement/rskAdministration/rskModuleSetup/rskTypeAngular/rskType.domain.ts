@@ -34,12 +34,8 @@ export class RskTypeDomain extends EventQueueService<RskTypeDomainEventTypes, an
     relationDataEdited: boolean;
     isCommentsUpdated: boolean;
     comments: string;
-    isStyleEngineering: boolean;
     localizationService: LocalizationService;
     allAttachmentBars: TipAttachmentBarComponent[];
-
-    //
-    timeOfDayWarn: boolean;
 
     constructor() {
         super();
@@ -70,7 +66,6 @@ export class RskTypeDomain extends EventQueueService<RskTypeDomainEventTypes, an
         this.showHistory = false;
         this.isScreenReadOnly = false;
         this.savedIsScreenReadOnly = false;
-        this.isStyleEngineering = false;
         this.allAttachmentBars = [];
     }
 

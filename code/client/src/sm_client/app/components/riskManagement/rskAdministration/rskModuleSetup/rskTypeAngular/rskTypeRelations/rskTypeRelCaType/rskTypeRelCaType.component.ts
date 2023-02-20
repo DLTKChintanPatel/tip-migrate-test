@@ -226,7 +226,7 @@ export class RskTypeRelCaType extends RskTypeCommonController implements OnInit,
                         this.showMessage(data.message, MESSAGE_DIALOG_BOX.OK);
                     } else {
                         this.showMessage(data.message, MESSAGE_DIALOG_BOX.OK).then(() => {
-                            this.focusOnGridCell(this.dataGrid.getGridInstance(), this.selectedRelationIndex, "groupId");
+                            this.focusOnGridCell(this.dataGrid.getGridInstance(), this.selectedRelationIndex, "caType");
                         });
                     }
                 } else {
@@ -243,7 +243,7 @@ export class RskTypeRelCaType extends RskTypeCommonController implements OnInit,
             });
         } else {
             this.showMessage("INVALID_CA_TYPE_RISK_IMPACT_COMBINATION", MESSAGE_DIALOG_BOX.OK).then(() => {
-                this.focusOnGridCell(this.dataGrid.getGridInstance(), this.selectedRelationIndex, "groupId");
+                this.focusOnGridCell(this.dataGrid.getGridInstance(), this.selectedRelationIndex, "caType");
             });
         }
     }
