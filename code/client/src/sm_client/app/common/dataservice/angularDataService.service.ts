@@ -2281,6 +2281,7 @@ import { SmtpConnectionTestRequestDTO } from './dto/smtpConnectionTestRequestDTO
 import { SoapConnectionRequestDTO } from './dto/soapConnectionRequestDTO.model';
 import { TimeZoneListDTO } from './dto/timeZoneListDTO.model';
 import { VersionInfoResponse } from './dto/versionInfoResponse.model';
+import { TimeLapseWarningDataResponseDTO } from './dto/timeLapseWarningDataResponseDTO.model';
 
 
 const HTTP = new WeakMap();
@@ -8902,7 +8903,7 @@ export class AngularDataService {
     }
 
     getTimeLapseWarningData(params: TimeLapseWarningDataRequestDTO) {
-        return this.doPut<TimeLapseWarningDataRequestDTO>('sf/getTimeLapseWarningData', params);
+        return this.doPut<TimeLapseWarningDataResponseDTO>('sf/getTimeLapseWarningData', params);
     }
 
     getLowerLevelTransactionTypeList(params: BaseRequestDTO) {

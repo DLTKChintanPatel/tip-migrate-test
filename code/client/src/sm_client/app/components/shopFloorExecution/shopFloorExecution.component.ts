@@ -32,13 +32,14 @@ import { PartNumberFindFormEvent } from '../common/findFormAngular/partNumberFin
 import { TcCreateRequestDTO } from '../../common/dataservice/dto/tcCreateRequestDTO.model';
 import { UserSettingsResponseDTO } from '../../common/dataservice/dto/userSettingsResponseDTO.model';
 import { UserSettingsRequestDTO } from '../../common/dataservice/dto/userSettingsRequestDTO.model';
+import { SFEToolUsageDTO } from '../../common/dataservice/dto/sFEToolUsageDTO.model';
+import { OpCritRequiredTools } from '../../common/dataservice/dto/opCritRequiredTools.model';
 import { pwAdminRequestDTO } from '../../common/dataservice/dto/pwAdminRequestDTO.model';
 import { SfePwadmin } from '../../common/dataservice/domain/sfePwadmin.model';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
-import { GridComponent } from '../tipBasicComponents/grid/grid.component';
-import ItemMasterControl from '../codeMaintenance/itemMaster/itemMasterControl/itemMasterControl.controller';
 import { ItemMasterControlFindFormComponent } from '../common/findFormAngular/itemMasterControlForm/itemMasterControlForm.component';
 import { GridHelper } from '../tipBasicComponents/grid/gridHelper.util';
+import { ShopFloorExecutionDomain } from './shopFloorExecution.domain';
 
 
 @Component({
@@ -192,6 +193,9 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     alternate: string;
     dateCompletionScheduled: string;
     routeRevision: number;
+    opListResPromise: Promise<void>;
+    allShopToolsGridData: SFEToolUsageDTO[];
+    critReqToolListingData: OpCritRequiredTools[];
 
     skillLevelInfoGridHelper: GridHelper;
     serialNumberGridHelper: GridHelper;
@@ -627,25 +631,6 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         this.updateBatchLockStatus(0, true);
     }
 
-    generateChangeEventRelatedMessage(workOrder: string, holdStepOrder: number, holdStepOrderSub: number, 
-            forApprStatus: boolean, previousPlanApprovalStatus: string): {message: string, workOrderHoldStepInfoNeedToDisplay: boolean}  {
-        let message = forApprStatus ? this.vari[0].WORK_INST_HAS_BEED_UPDATED
-            : (previousPlanApprovalStatus == 'APPROVED' && !this.isNullOrEmpty(holdStepOrder) && !this.isNullOrEmpty(holdStepOrderSub))
-                ? "<b>" + this.vari[0].WORK_ORDER_IS_TO_BE_HELD_AT_STEP_ORDER_SUB_STEP_ORDER + "</b>\n\n" + this.vari[0].WORK_INST_IS_BEING_CHANGED
-                : previousPlanApprovalStatus == 'NEW' ?  "" : this.vari[0].WORK_INST_IS_BEING_CHANGED;
-
-        let workOrderHoldStepInfoNeedToDisplay = message.includes(this.getVariMessage("WORK_ORDER_IS_TO_BE_HELD_AT_STEP_ORDER_SUB_STEP_ORDER"));
-
-        message = message.replace('%wo%', workOrder);
-        message = message.replace('%so%', holdStepOrder);
-        message = message.replace('%sso%', holdStepOrderSub);
-
-        return {
-            message,
-            workOrderHoldStepInfoNeedToDisplay
-        };
-    }
-
     onNotificationArrived(data: any, topic: any): void {
         if (!this.objectIsEmpty(this.domain.currentSelectedBatch) && topic == createRecordLockSubscriptionTopic("SNB", this.domain.currentSelectedBatch.sfeBatchRecordsPk, this.userData.businessUnit)) {
             if ( data.isLocked && data.lockedBy != this.userData.loginId) {
@@ -818,8 +803,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     }
 
     afterSplitterDrag() {
-        // TODO Migration: use grid instance
-        gridRefresh(this.domain.sfeOperationQuickGridContainer);
+        this.sfeOperationQuickDataGrid.getGridInstance().refresh();
     }
 
     getQuickQueryEntry(): boolean {
@@ -1624,17 +1608,6 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         }
     }
 
-    refreshSfeOperationQuickGrid() {
-        let dataGrid = getGridInstance(this.domain.sfeOperationQuickGridContainer);
-        if (dataGrid) {
-            dataGrid.refresh();
-        }
-        dataGrid = getGridInstance(this.domain.opGridController);
-        if (dataGrid) {
-            dataGrid.refresh();
-        }
-    }
-
     isCurrentSelectedWorkOrderInProcessOfChangeEvent(workOrderData?) {
         if (this.objectIsEmpty(workOrderData)) {
             workOrderData = lodash.get(this, "domain.selectedWorkOrderData", null);
@@ -1648,39 +1621,6 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         }
         let changeEventNum = lodash.get(workOrderData, "changeEventNum", 0);
         return this.isCurrentSelectedWorkOrderInProcessOfChangeEvent(workOrderData) ? changeEventNum - 1 : changeEventNum;
-    }
-
-    getWoOpStepListParams(selectedWorkOrderData) {
-        return {
-            "workOrder":              selectedWorkOrderData.workOrder,
-            "routeRev":               selectedWorkOrderData.routeRev,
-            "businessUnit":           selectedWorkOrderData.businessUnit,
-            "allowQueryLbu":          this.userData.consolidatedSecurityGroup.allowQueryLbuCodeMaint == 'T' && this.userData.businessUnitObj.buIsMasterBu == 'T' ? 'T' : 'F',
-            "partNumber":             selectedWorkOrderData.partNumber,
-            "planNumber":             selectedWorkOrderData.planNumber,
-            "planRevision":           selectedWorkOrderData.planRevision,
-            "checkChangeEventNumber": selectedWorkOrderData.planApprovalStatus != "APPROVED",
-            "changeEventNumber":      ((selectedWorkOrderData.changeEventNum && selectedWorkOrderData.changeEventNum > 0) ? (selectedWorkOrderData.changeEventNum - 1) : 0)
-        };
-    }
-
-    loadWoOperationsList(selectedWorkOrderData: ShopFloorWorkOrderItem, thisScope, fromNotification = false, reselect = true, afterCompletion = false) {
-        var deferred = this.$q.defer();
-        $log.info("loadWoOperationsList");
-        let self = thisScope;
-        if (selectedWorkOrderData && selectedWorkOrderData.workOrder && selectedWorkOrderData.routeRev) {
-            let params = this.getWoOpStepListParams(selectedWorkOrderData);
-            self.opListResPromise = self.dataService.getOperationsList(params).then(data => {
-                this.performOpStepListUpdate(self, data, selectedWorkOrderData, fromNotification, reselect, afterCompletion, deferred);
-            });
-        } else {
-            this.setOriginalOperationGridData();
-            this.domain.opGridResults = [];
-            this.setSfeOperationQuickGridData();
-            $log.info("loadWoOperationsList resolved else");
-            deferred.resolve();
-        }
-        return deferred.promise;
     }
 
     performOpStepListUpdate(self, data, selectedWorkOrderData: ShopFloorWorkOrderItem, fromNotification,  reselect, afterCompletion, deferred) {
@@ -1750,34 +1690,6 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             deferred.resolve();
         }
         $log.info("loadWoOperationsList resolved");
-    }
-
-    processWorkOrderChangeEventInformationForWorkOrder(workOrderData, stepsThatAreChangedInApprovedChangeEvent, fromNotification) {
-        this.populateStepsToColor(stepsThatAreChangedInApprovedChangeEvent);
-        if (workOrderData.planApprovalStatus != 'APPROVED') {
-            if (fromNotification) {
-                this.refreshSfeOperationQuickGrid();
-            } else {
-                let { message, workOrderHoldStepInfoNeedToDisplay } = this.generateChangeEventRelatedMessage(workOrderData.workOrder, workOrderData.holdStepOrder, workOrderData.holdStepOrderSub, false, "APPROVED");
-                this.showSingleWarningMessage(message, this.enums.MESSAGE_DIALOG_BOX.OK, null, {
-                    "isHtmlMessage": workOrderHoldStepInfoNeedToDisplay
-                }).then(() => {
-                    if (!workOrderHoldStepInfoNeedToDisplay) {
-                        this.domain.sfeViewOnly = true;
-                        this.domain.disableWOButtons = true;
-                    }
-                });
-            }
-        }
-    }
-
-    populateStepsToColor(stepsThatAreChangedInApprovedChangeEvent) {
-        this.domain.stepsToColor = [];
-
-        if (stepsThatAreChangedInApprovedChangeEvent && stepsThatAreChangedInApprovedChangeEvent.length > 0) {
-            let mappedOpListModifiedNotApproved = stepsThatAreChangedInApprovedChangeEvent.map(row => ({ "stepOrder": row.operationStep, "stepOrderSub": row.operationStepSub }));
-            this.domain.stepsToColor.push(...mappedOpListModifiedNotApproved);
-        }
     }
 
     populateStepsToColorForGroups() {
@@ -2514,40 +2426,6 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     // Allow user to click & view current Part Hold details
     viewItemMasterControl() {
         checkItemMasterControl(this, this.partNumber, null, true);
-    }
-
-    // Perform check to see if user is allowed to continue processing
-    //  The enum will need to change and be passed in from caller, there are 2 that apply
-    //  to SFE - BEGINSFEOPERATION & COMPLETESFEOPERATION
-    doCheckItemMasterControl(thisScope, showItemHoldWarning) {
-        var deferred = this.$q.defer();
-        $log.info("doCheckItemMasterControl");
-        let self = thisScope;
-        self.domain.canInitiateOp = true;
-        self.canCompleteOp = true;
-
-        let promise1 = checkItemMasterControl(self, self.partNumber, self.partHoldChecks, showItemHoldWarning);
-
-        promise1.then(function (result) {
-            let showedWarning = false;
-            if (!result || result.length == 0) {
-                self.partIsOnHold = false;
-            } else {
-                for (let i = 0; i < result.length; i++) {
-                    if (result[i] == self.enums.ITEM_MASTER_HOLD.BEGINSFEOPERATION) {
-                        self.domain.canInitiateOp = false;
-                        showedWarning = true;
-                    }
-                    if (result[i] == self.enums.ITEM_MASTER_HOLD.COMPLETESFEOPERATION) {
-                        self.canCompleteOp = false;
-                        showedWarning = true;
-                    }
-                }
-                self.partIsOnHold = true;
-            }
-            deferred.resolve(showedWarning);
-        });
-        return deferred.promise;
     }
 
     getSerialNumbersGridConfigs() {
@@ -11896,83 +11774,6 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         return gridConfig;
     }
 
-    checkForTimeLapseWarning(isCompletion, fromClockOn, completeAll, groupManagementInfo) {
-        var deferred = this.$q.defer();
-        let self = this;
-        let currentStepPk = this.objectIsEmpty(groupManagementInfo) ? this.domain.currentOperationInfo.woOperationStepRecord ? this.domain.currentOperationInfo.woOperationStepRecord.gworkOrderOperStepsPk : 0 : groupManagementInfo.gworkOrderOperStepsPk;
-
-        if (this.objectIsEmpty(groupManagementInfo) && (this.domain.timeLapsePrevCheck == null || this.domain.timeLapsePrevCheck == undefined || this.domain.timeLapsePrevCheck != this.domain.selectedWorkOrderData.workOrder)) {
-            //clear out work order if data segments exist below -- attempting to improve performance by not calling timelapse warning
-            //if call was already made and no time lapse data segments on work order
-            this.domain.timeLapsePrevCheck = this.domain.selectedWorkOrderData.workOrder;
-        } else if (this.objectIsEmpty(groupManagementInfo) && this.domain.timeLapsePrevCheck == this.domain.selectedWorkOrderData.workOrder) {
-            deferred.resolve();
-            return deferred.promise;
-        }
-        var params = {
-            "businessUnit":    this.userData.businessUnit,
-            "workOrder":       this.objectIsEmpty(groupManagementInfo) ? this.domain.selectedWorkOrderData.workOrder : groupManagementInfo.workOrder,
-            "routeRev":        this.objectIsEmpty(groupManagementInfo) ? this.domain.selectedWorkOrderData.routeRev : groupManagementInfo.routeRev,
-            "moduleName":      "SN",
-            "operationStepPk": isCompletion ? currentStepPk : 0
-        };
-
-        self.dataService.getTimeLapseWarningData(params).then(data => { //is not a function - Badri
-            data = data.data;
-            if (data.message) {
-                self.domain.timeLapsePrevCheck = null;
-                self.warningMessage = self.vari[0][data.message] ? self.vari[0][data.message] : data.message;
-                angular.element('#sfeWarningMess').modal('show');
-                this.resolveSingleStepCompletionPromise(false);
-                deferred.reject();
-            } else if (isCompletion && data.nonCompletableTimeLapseOpStepKeys) {
-                self.domain.timeLapsePrevCheck = null;
-                let index;
-                if (fromClockOn) {
-                    index = data.nonCompletableTimeLapseOpStepKeys.findIndex(x => x.gworkOrderOperStepsPk === currentStepPk);
-                } else {
-                    if (completeAll) {
-                        index = data.nonCompletableTimeLapseOpStepKeys.findIndex(x =>
-                            self.domain.batchList.findIndex(batch => batch.batchNumber === x.batchNumber) > -1 && x.gworkOrderOperStepsPk === currentStepPk);
-                    } else {
-                        index = data.nonCompletableTimeLapseOpStepKeys.findIndex(x =>
-                            x.batchNumber === self.domain.currentSelectedBatch.batchNumber && x.gworkOrderOperStepsPk === currentStepPk);
-                    }
-                }
-                if (index > -1) {
-                    self.warningMessage = self.vari[0].NO_TIME_LAPSE_END_TIME;
-                    if (!self.objectIsEmpty(groupManagementInfo)) {
-                        self.checkForGroupCompletionDeferResolve(groupManagementInfo, this.enums.GROUP_MANAGEMENT_VALIDATION_FAILED, self.warningMessage, true);
-                    } else {
-                        angular.element('#sfeWarningMess').modal('show');
-                    }
-                    this.resolveSingleStepCompletionPromise(false);
-                    deferred.reject();
-                } else {
-                    deferred.resolve();
-                }
-            } else if (!isCompletion && data.showTimeLapseWarning) {
-                self.domain.timeLapsePrevCheck = null;
-                self.timeLapseWarningResponseData = data;
-                self.currentTimeLapseWarneBatchIndex = 0;
-                self.isSerialized = self.domain.workOrderSerializable;
-                // this.isSerialized = (this.domain.selectedWorkOrderData.woSerialCount && this.domain.selectedWorkOrderData.woSerialCount > 0) ? true : false;
-                if (self.isSerialized) {
-                    self.domain.timeLapseSerializedBatchSelectGridConfig = self.getTimeLapseSerializedBatchSelectGridConfig();
-                } else {
-                    self.domain.timeLapseNonSerializedBatchSelectGridConfig = self.getTimeLapseNonSerializedBatchSelectGridConfig();
-                }
-                self.initiateTimeLapseWarning().then(() => {
-                    deferred.resolve();
-                });
-            } else {
-                deferred.resolve();
-            }
-        });
-
-        return deferred.promise;
-    }
-
     prevalidatePreReleaseMaterial( completeAll, groupManagementInfo ) {
         // Per discussion with Jim, TCM pre-release materials check is out of scope for this ticket. -tab 9/24/2020
 
@@ -20964,16 +20765,6 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
 
     //////////////////////////// ACTION ITEM CODE
 
-    addRedBorderToShopDataButton() {
-        let foundOpNote = this.isOperationNotesNotBlank();
-        let found = this.getAnyOpenActionItem();
-        if (found || foundOpNote) {
-            angular.element('#shopDataButton').addClass("red-border-for-button");
-        } else {
-            angular.element('#shopDataButton').removeClass("red-border-for-button");
-        }
-    }
-
     activateActionItemsTab() {
         this.actionItemsGridContainer = this.enums.ACTION_ITEMS_GRID_CONTAINER;
         this.actionItemsListGridGenericName = this.enums.ACTION_ITEMS_GRID_GENERIC_NAME;
@@ -21550,15 +21341,6 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         this.setupAttachBars(this.resolutionHistAttachSettings);
     }
 
-    getAnyOpenActionItem() {
-        return lodash.find(this.domain.workOrderActionItemList, (record) => {
-            return record.status !== 'CLS' &&
-                record.stepOrder === this.domain.currentOperationInfo.woOperationStepRecord.stepOrder &&
-                record.stepOrderSub === this.domain.currentOperationInfo.woOperationStepRecord.stepOrderSub &&
-                record.operationCode === this.domain.currentOperationInfo.woOperationStepRecord.operationCode;
-        });
-    }
-
     openPersonApprovalGroupModal() {
         openPersonApprovalGroupModal(this, "SINGLE_LOGIN_OR_APPROVAL_GROUP", false, false);
     }
@@ -21695,15 +21477,6 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         } else {
             this.updateActionItemLockStatus(0, false);
         }
-    }
-
-    isOperationNotesNotBlank() {
-        // if(this.isNullOrEmpty(this.domain.currentOperationInfo) || this.isNullOrEmpty(this.domain.currentOperationInfo.woOperationStepRecord)) {
-        //     return false;;
-        // }
-        // let opRecord = this.domain.opGridResults[this.domain.opResIndex];
-        // return opRecord.operationStatus != 'C' && !this.isNullOrEmpty(this.operationNotes) && !this.isNullOrEmpty(this.operationNotes.text)
-        return  !this.isNullOrEmpty(this.domain.currentOperationInfo) && !this.isNullOrEmpty(this.domain.currentOperationInfo.woOperationStepRecord) && this.domain.currentOperationInfo.woOperationStepRecord.operationStatus != 'C' && !this.isNullOrEmpty(this.domain.operationNotes) && !this.isNullOrEmpty(this.domain.operationNotes.text);
     }
 
     clearLocalStorage () {
@@ -21960,16 +21733,6 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         return this.objectIsEmpty(groupManagementInfo) ? this.domain.sfeViewOnly : !this.domain.allowGroupManagementOperation;
     }
 
-    setOriginalOperationGridData(data?: any): void {
-        this.domain.originalOperationGridData = data ? data : [];
-        this.dataService.setOriginalOperationGridData(this.domain.originalOperationGridData);
-    }
-
-    setSfeOperationQuickGridData(data) {
-        this.domain.sfeOperationQuickGridData = data ? data : [];
-        this.dataService.setSfeOperationQuickGridData(this.domain.sfeOperationQuickGridData);
-    }
-
     triggerAutomaticBatchCreationForSingleQtyWO(customDataCapture, isFromSfeInstruction) {
         let groupManagementInfo = this.domain.shopDataOpenedFromGroupManagement ? this.domain.selectedGroupManagementWoTabListingRow : null;
         let orderQty = !this.objectIsEmpty(groupManagementInfo) ? groupManagementInfo.workOrderQty : this.domain.orderQty;
@@ -22131,12 +21894,6 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     async completeSingleStep() {
         this.completions(true);
         return new Promise(resolve => this.singleStepCompletionPromise = resolve);
-    }
-
-    resolveSingleStepCompletionPromise(success) {
-        if (this.singleStepCompletionPromise) {
-            this.singleStepCompletionPromise(success);
-        }
     }
 
     getWarningMessageForInvalidStepSelection(selectedRows) {

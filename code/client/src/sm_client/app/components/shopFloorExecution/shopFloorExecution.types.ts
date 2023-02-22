@@ -31,10 +31,17 @@ export interface ShopFloorWorkOrderStep extends WorkOrderOperationsResponseDTO {
 
 export interface ShopFloorOperationInfo {
     "woOperationStepRecord"?: ShopFloorWorkOrderStep;
+    "isOperationReadOnly"?: boolean;
 }
-
-
 
 export type ShopFloorWorkOrderItem = SfeWorkOrderDTO & SFETraceableItemDTO & {
 
+}
+
+export type groupManagementCompletionStatus = {
+    stepSn: number,
+    status: string,
+    warningMsg: string,
+    failureMsg: string,
+    sfeWorkOrderGroupsPk: number,
 }

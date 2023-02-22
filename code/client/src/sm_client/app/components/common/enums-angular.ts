@@ -1465,3 +1465,10 @@ export enum VALIDATION_TYPE {
   'NULL_ALLOW' = 'N',
   'DISABLED' =   'D',
 }
+
+export enum GROUP_MANAGEMENT_VALIDATION {
+  NOT_STARTED = "not started",
+  COMPLETED = "completed",
+  FAILED = "failed",
+  DATA_SEGMENT_VALIDATION_FAILED = "failedWithDataSegment"
+}

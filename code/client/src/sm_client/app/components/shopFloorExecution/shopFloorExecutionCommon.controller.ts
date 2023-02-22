@@ -5,7 +5,7 @@ import { ShopFloorExecutionService } from "./shopFloorExecution.service";
 import { AngularDataService } from "../../common/dataservice/angularDataService.service";
 import MessageDialogBoxService from "../messageDialogBox/messageDialogBox.service";
 import $log from 'hlog';
-import { ShopFloorWorkOrderItem } from "./shopFloorExecution.types";
+import { ShopFloorWorkOrderItem, ShopFloorWorkOrderStep } from "./shopFloorExecution.types";
 import { isNullOrEmpty } from "../../utils/objectUtils";
 import lodash from "lodash";
 import { Observable } from "rxjs";
@@ -14,6 +14,12 @@ import { AttachmentRequestDTO } from "../../common/dataservice/dto/attachmentReq
 import { firstValueFrom } from "../../utils/observableUtils";
 import { MemoRequestDTO } from "../../common/dataservice/dto/memoRequestDTO.model";
 import { MemoResponseDTO } from "../../common/dataservice/dto/memoResponseDTO.model";
+import { WorkOrderOperationRequestDTO } from "../../common/dataservice/dto/workOrderOperationRequestDTO.model";
+import { ShopFloorExecutionComponent } from "./shopFloorExecution.component";
+import { WorkOrderOperationsListResponseDTO } from "../../common/dataservice/dto/workOrderOperationsListResponseDTO.model";
+import { WorkOrderOperationStepModifiedResponseDTO } from "../../common/dataservice/dto/workOrderOperationStepModifiedResponseDTO.model";
+import { ITEM_MASTER_HOLD, MESSAGE_DIALOG_BOX } from "../common/enums-angular";
+import { ActionItem } from "../../common/dataservice/domain/actionItem.model";
 
 export const TRANSPARENT_IMAGE = "R0lGODlhAQABAPAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw==";
 export class ShopFloorExecutionCommonController extends BaseComponentController {
@@ -100,8 +106,8 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                 (this.domain.selectedWorkOrderData && (this.checkWorkOrderNotOpen(this.domain.selectedWorkOrderData) || this.woIsViewOnly()));
         this.domain.disableWOButtons = (this.hasViewOnlyAccess() || this.disableTraceabilityAndShopData);
         if (rowData) {
-            let promise1 = this.doCheckItemMasterControl(this, showItemHoldWarning);
-            let promise2 = this.loadWoOperationsList(this.domain.selectedWorkOrderData, this, fromNotification);
+            let promise1 = this.doCheckItemMasterControl(showItemHoldWarning);
+            let promise2 = this.loadWoOperationsList(this.domain.selectedWorkOrderData, fromNotification);
             let timeLapseWarningPromise = this.checkForTimeLapseWarning();
 
             // rjw: we need the record changed broadcast to fire after Operations are loaded,
@@ -256,6 +262,322 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
             return firstValueFrom(this.shopFloorExecutionService.getMemoText(params)).then(data => {
                 return data ? data : null;
             });
+        }
+    }
+
+    // Perform check to see if user is allowed to continue processing
+    //  The enum will need to change and be passed in from caller, there are 2 that apply
+    //  to SFE - BEGINSFEOPERATION & COMPLETESFEOPERATION
+    doCheckItemMasterControl(showItemHoldWarning: boolean): Promise<boolean> {
+        $log.info("doCheckItemMasterControl");
+        let self = this.domain.parentScope;
+        this.domain.canInitiateOp = true;
+        self.canCompleteOp = true;
+        let promise = this.domain.itemMasterControlFindFormComponent.loadComponent().then(element => {
+            return element.showFindForm(self.partNumber, self.partHoldChecks, showItemHoldWarning);
+        });
+
+        return promise.then((result) => {
+            let showedWarning = false;
+            if (!result || result.length == 0) {
+                self.partIsOnHold = false;
+            } else {
+                for (let i = 0; i < result.length; i++) {
+                    if (result[i] == ITEM_MASTER_HOLD.BEGINSFEOPERATION) {
+                        this.domain.canInitiateOp = false;
+                        showedWarning = true;
+                    }
+                    if (result[i] == ITEM_MASTER_HOLD.COMPLETESFEOPERATION) {
+                        self.canCompleteOp = false;
+                        showedWarning = true;
+                    }
+                }
+                self.partIsOnHold = true;
+            }
+            return showedWarning;
+        });
+    }
+
+    loadWoOperationsList(selectedWorkOrderData: ShopFloorWorkOrderItem, fromNotification = false, reselect = true, afterCompletion = false): Promise<void> {
+        $log.info("loadWoOperationsList");
+        let self = this.domain.parentScope;
+        return new Promise<void>((resolve) => {
+            if (selectedWorkOrderData && selectedWorkOrderData.workOrder && selectedWorkOrderData.routeRev) {
+                let params = this.getWoOpStepListParams(selectedWorkOrderData);
+                self.opListResPromise = firstValueFrom(self.shopFloorExecutionService.getOperationsList(params)).then(data => {
+                    this.performOpStepListUpdate(self, data, selectedWorkOrderData, fromNotification, reselect, afterCompletion, resolve);
+                });
+            } else {
+                this.setOriginalOperationGridData();
+                this.domain.opGridResults = [];
+                this.setSfeOperationQuickGridData();
+                $log.info("loadWoOperationsList resolved else");
+                resolve();
+            }
+        });
+    }
+
+    getWoOpStepListParams(selectedWorkOrderData: ShopFloorWorkOrderItem): WorkOrderOperationRequestDTO {
+        return {
+            "workOrder":              selectedWorkOrderData.workOrder,
+            "routeRev":               selectedWorkOrderData.routeRev,
+            "businessUnit":           selectedWorkOrderData.businessUnit,
+            "allowQueryLbu":          this.userData.consolidatedSecurityGroup.allowQueryLbuCodeMaint == 'T' && this.userData.businessUnitObj.buIsMasterBu == 'T' ? 'T' : 'F',
+            "partNumber":             selectedWorkOrderData.partNumber,
+            "planNumber":             selectedWorkOrderData.planNumber,
+            "planRevision":           selectedWorkOrderData.planRevision,
+            "checkChangeEventNumber": selectedWorkOrderData.planApprovalStatus != "APPROVED",
+            "changeEventNumber":      ((selectedWorkOrderData.changeEventNum && selectedWorkOrderData.changeEventNum > 0) ? (selectedWorkOrderData.changeEventNum - 1) : 0)
+        };
+    }
+    
+    performOpStepListUpdate(self: ShopFloorExecutionComponent, data: WorkOrderOperationsListResponseDTO, selectedWorkOrderData: ShopFloorWorkOrderItem, 
+            fromNotification: boolean,  reselect: boolean, afterCompletion: boolean, resolve: ()=>void): void {
+        let selectedOperationStepsn = ( this.domain.currentOperationInfo && this.domain.currentOperationInfo.woOperationStepRecord && this.domain.currentOperationInfo.woOperationStepRecord.stepSn ) ? this.domain.currentOperationInfo.woOperationStepRecord.stepSn : null;
+        $log.info("loadWoOperationsList: ", data);
+        self.setOriginalOperationGridData();
+        this.domain.opGridResults = [];
+        self.setSfeOperationQuickGridData();
+        if (data.message) {
+            self.warningMessage = data.message;
+            self.openWarningModel();
+        } else {
+            self.setOriginalOperationGridData(data.workOrderOperationsList);
+            this.domain.opGridResults = data.workOrderOperationsList;
+            self.allShopToolsGridData = data.sfeToolUsage ? data.sfeToolUsage : [];
+            self.critReqToolListingData = data.requiredToolsList ? data.requiredToolsList : [];
+            self.setSfeOperationQuickGridData(this.domain.originalOperationGridData ? this.domain.originalOperationGridData : []);
+            if (reselect) {
+                let alreadySelectedOperation = this.domain.originalOperationGridData.find(x => (x.stepSn == selectedOperationStepsn && x.operationStatus != 'C'));
+                if (alreadySelectedOperation) {
+                    self.setCurrentOperation(alreadySelectedOperation, self);
+                } else {
+                    self.setLowestWoOpSelected(this.domain.originalOperationGridData, self);
+                }
+            }
+            if (reselect) {
+                this.domain.opResIndex = this.domain.opGridResults.indexOf(this.domain.currentOperationInfo.woOperationStepRecord);
+                $log.info("opResIndex: " + this.domain.opResIndex);
+            }
+            if (!this.domain.opGridConfig) {
+                this.domain.opGridConfig = self.opListGetGridConfig();
+            }
+            if (!afterCompletion) {
+                this.domain.dispatchEvent('LOAD_OPERATIONS');
+            }
+            $log.info("broadcast LOAD_OPERATIONS");
+
+            let workOrderRefreshed = false;
+            // if (this.domain.prevWo && this.domain.prevWo == selectedWorkOrderData.workOrder) {
+            //     workOrderRefreshed = true;
+            // } else {
+            //     this.domain.prevWo = selectedWorkOrderData.workOrder;
+            // }
+
+            if (this.domain.prevWo && selectedWorkOrderData && this.domain.prevWo == selectedWorkOrderData.workOrder) {
+                workOrderRefreshed = true;
+            } else {
+                this.domain.prevWo = selectedWorkOrderData ? selectedWorkOrderData.workOrder : null;
+            }
+
+            if (self.stepOrderChangeNotification) {
+                this.refreshSfeOperationQuickGrid();
+            }
+            // operationListModifiedNotApproved is only populated when work order in change event and only usage was to show warning
+            // But as per current requirement only change event warning needs to be shown when in change event mode
+            // So the usage of operationListModifiedNotApproved is now obsolete and thats why commenting all the codes
+            // edge case that user is refreshing screen waiting for wo to be approved if this is the case keep rows highlighted so they know what was changed
+            this.processWorkOrderChangeEventInformationForWorkOrder(selectedWorkOrderData, data.stepsThatAreChangedInApprovedChangeEvent, fromNotification);
+            this.domain.workOrderActionItemList = data.actionItemList;
+            this.addRedBorderToShopDataButton();
+        }
+        if (resolve) {
+            resolve();
+        }
+        $log.info("loadWoOperationsList resolved");
+    }
+
+    setSfeOperationQuickGridData(data: ShopFloorWorkOrderStep[] = []): void {
+        this.domain.sfeOperationQuickGridData = data;
+        this.angularDataService.setSfeOperationQuickGridData(this.domain.sfeOperationQuickGridData);
+    }
+
+    refreshSfeOperationQuickGrid(): void {
+        // TODO Migration, need to use grid instance once all instances are done
+        let dataGrid = getGridInstance(this.domain.sfeOperationQuickGridContainer);
+        if (dataGrid) {
+            dataGrid.refresh();
+        }
+        dataGrid = getGridInstance(this.domain.opGridController);
+        if (dataGrid) {
+            dataGrid.refresh();
+        }
+    }
+
+    processWorkOrderChangeEventInformationForWorkOrder(workOrderData: ShopFloorWorkOrderItem, 
+            stepsThatAreChangedInApprovedChangeEvent: WorkOrderOperationStepModifiedResponseDTO[], fromNotification: boolean = false) {
+        this.populateStepsToColor(stepsThatAreChangedInApprovedChangeEvent);
+        if (workOrderData.planApprovalStatus != 'APPROVED') {
+            if (fromNotification) {
+                this.refreshSfeOperationQuickGrid();
+            } else {
+                let { message, workOrderHoldStepInfoNeedToDisplay } = this.generateChangeEventRelatedMessage(workOrderData.workOrder, workOrderData.holdStepOrder, workOrderData.holdStepOrderSub, false, "APPROVED");
+                this.showSingleWarningMessage(message, MESSAGE_DIALOG_BOX.OK, null, {
+                    "isHtmlMessage": workOrderHoldStepInfoNeedToDisplay,
+                    "onModalReady": null
+                }).then(() => {
+                    if (!workOrderHoldStepInfoNeedToDisplay) {
+                        this.domain.sfeViewOnly = true;
+                        this.domain.disableWOButtons = true;
+                    }
+                });
+            }
+        }
+    }
+
+    populateStepsToColor(stepsThatAreChangedInApprovedChangeEvent: WorkOrderOperationStepModifiedResponseDTO[]): void {
+        this.domain.stepsToColor = [];
+
+        if (stepsThatAreChangedInApprovedChangeEvent && stepsThatAreChangedInApprovedChangeEvent.length > 0) {
+            let mappedOpListModifiedNotApproved = stepsThatAreChangedInApprovedChangeEvent.map(row => ({ "stepOrder": row.operationStep, "stepOrderSub": row.operationStepSub }));
+            this.domain.stepsToColor.push(...mappedOpListModifiedNotApproved);
+        }
+    }
+
+    generateChangeEventRelatedMessage(workOrder: string, holdStepOrder: number, holdStepOrderSub: number, 
+            forApprStatus: boolean, previousPlanApprovalStatus: string): {message: string, workOrderHoldStepInfoNeedToDisplay: boolean}  {
+        let message = forApprStatus ? this.vari[0].WORK_INST_HAS_BEED_UPDATED
+            : (previousPlanApprovalStatus == 'APPROVED' && !isNullOrEmpty(holdStepOrder) && !isNullOrEmpty(holdStepOrderSub))
+                ? "<b>" + this.vari[0].WORK_ORDER_IS_TO_BE_HELD_AT_STEP_ORDER_SUB_STEP_ORDER + "</b>\n\n" + this.vari[0].WORK_INST_IS_BEING_CHANGED
+                : previousPlanApprovalStatus == 'NEW' ?  "" : this.vari[0].WORK_INST_IS_BEING_CHANGED;
+
+        let workOrderHoldStepInfoNeedToDisplay = message.includes(this.getVariMessage("WORK_ORDER_IS_TO_BE_HELD_AT_STEP_ORDER_SUB_STEP_ORDER"));
+
+        message = message.replace('%wo%', workOrder);
+        message = message.replace('%so%', holdStepOrder);
+        message = message.replace('%sso%', holdStepOrderSub);
+
+        return {
+            message,
+            workOrderHoldStepInfoNeedToDisplay
+        };
+    }
+
+    showSingleWarningMessage(key: string, modalMode: MESSAGE_DIALOG_BOX, modalHeader?: string, additionalConfigs?: {isHtmlMessage: boolean, onModalReady: Function}): Promise<MESSAGE_DIALOG_BOX> {
+        if (this.domain.singleModalDialogInstance) {
+            this.domain.singleModalDialogInstance.dismiss();
+        }
+        const additionalConfigsForSingleWarning = {
+            "onModalReady": (instance) => {
+                this.domain.singleModalDialogInstance = instance;
+            }
+        };
+        return this.messageDialogBoxService.show(key, modalMode, modalHeader, lodash.merge(additionalConfigsForSingleWarning, additionalConfigs));
+    }
+
+    addRedBorderToShopDataButton(): void {
+        let foundOpNote = this.isOperationNotesNotBlank();
+        let found = this.getAnyOpenActionItem();
+        if (found || foundOpNote) {
+            $('#shopDataButton').addClass("red-border-for-button");
+        } else {
+            $('#shopDataButton').removeClass("red-border-for-button");
+        }
+    }
+
+    isOperationNotesNotBlank(): boolean {
+        return  !isNullOrEmpty(this.domain.currentOperationInfo) && !isNullOrEmpty(this.domain.currentOperationInfo.woOperationStepRecord) && this.domain.currentOperationInfo.woOperationStepRecord.operationStatus != 'C' && !this.isNullOrEmpty(this.domain.operationNotes) && !this.isNullOrEmpty(this.domain.operationNotes.text);
+    }
+
+    getAnyOpenActionItem(): ActionItem {
+        return lodash.find(this.domain.workOrderActionItemList, (record) => {
+            return record.status !== 'CLS' &&
+                record.stepOrder === this.domain.currentOperationInfo.woOperationStepRecord.stepOrder &&
+                record.stepOrderSub === this.domain.currentOperationInfo.woOperationStepRecord.stepOrderSub &&
+                record.operationCode === this.domain.currentOperationInfo.woOperationStepRecord.operationCode;
+        });
+    }
+
+    setOriginalOperationGridData(data?: any): void {
+        this.domain.originalOperationGridData = data ? data : [];
+        this.dataService.setOriginalOperationGridData(this.domain.originalOperationGridData);
+    }
+
+    checkForTimeLapseWarning(isCompletion: boolean = false, fromClockOn: boolean = false, completeAll: boolean = false, groupManagementInfo?: any): Promise<void> {
+        let currentStepPk = this.objectIsEmpty(groupManagementInfo) ? this.domain.currentOperationInfo.woOperationStepRecord ? this.domain.currentOperationInfo.woOperationStepRecord.gworkOrderOperStepsPk : 0 : groupManagementInfo.gworkOrderOperStepsPk;
+
+        if (this.objectIsEmpty(groupManagementInfo) && (this.domain.timeLapsePrevCheck == null || this.domain.timeLapsePrevCheck == undefined || this.domain.timeLapsePrevCheck != this.domain.selectedWorkOrderData.workOrder)) {
+            //clear out work order if data segments exist below -- attempting to improve performance by not calling timelapse warning
+            //if call was already made and no time lapse data segments on work order
+            this.domain.timeLapsePrevCheck = this.domain.selectedWorkOrderData.workOrder;
+        } else if (this.objectIsEmpty(groupManagementInfo) && this.domain.timeLapsePrevCheck == this.domain.selectedWorkOrderData.workOrder) {
+            return Promise.resolve();
+        }
+        var params = {
+            "businessUnit":    this.userData.businessUnit,
+            "workOrder":       this.objectIsEmpty(groupManagementInfo) ? this.domain.selectedWorkOrderData.workOrder : groupManagementInfo.workOrder,
+            "routeRev":        this.objectIsEmpty(groupManagementInfo) ? this.domain.selectedWorkOrderData.routeRev : groupManagementInfo.routeRev,
+            "moduleName":      "SN",
+            "operationStepPk": isCompletion ? currentStepPk : 0
+        };
+        return new Promise<void>((resolve, reject) => {
+            this.shopFloorExecutionService.checkForTimeLapseWarning(params).subscribe(data => { 
+                if (data.message) {
+                    this.domain.timeLapsePrevCheck = null;
+                    this.showWarningMessageOk(data.message);
+                    this.resolveSingleStepCompletionPromise(false);
+                    reject();
+                } else if (isCompletion && data.nonCompletableTimeLapseOpStepKeys) {
+                    this.domain.timeLapsePrevCheck = null;
+                    let index;
+                    if (fromClockOn) {
+                        index = data.nonCompletableTimeLapseOpStepKeys.findIndex(x => x.gworkOrderOperStepsPk === currentStepPk);
+                    } else {
+                        if (completeAll) {
+                            index = data.nonCompletableTimeLapseOpStepKeys.findIndex(x =>
+                                this.domain.batchList.findIndex(batch => batch.batchNumber === x.batchNumber) > -1 && x.gworkOrderOperStepsPk === currentStepPk);
+                        } else {
+                            index = data.nonCompletableTimeLapseOpStepKeys.findIndex(x =>
+                                x.batchNumber === this.domain.currentSelectedBatch.batchNumber && x.gworkOrderOperStepsPk === currentStepPk);
+                        }
+                    }
+                    if (index > -1) {
+                        this.warningMessage = this.vari[0].NO_TIME_LAPSE_END_TIME;
+                        if (!this.objectIsEmpty(groupManagementInfo)) {
+                            this.checkForGroupCompletionDeferResolve(groupManagementInfo, this.enums.GROUP_MANAGEMENT_VALIDATION_FAILED, this.warningMessage, true);
+                        } else {
+                            this.showWarningMessageOk(this.warningMessage);
+                        }
+                        this.resolveSingleStepCompletionPromise(false);
+                        reject();
+                    } else {
+                        resolve();
+                    }
+                } else if (!isCompletion && data.showTimeLapseWarning) {
+                    this.domain.timeLapsePrevCheck = null;
+                    this.domain.parentScope.timeLapseWarningResponseData = data;
+                    this.domain.parentScope.currentTimeLapseWarneBatchIndex = 0;
+                    this.domain.parentScope.isSerialized = this.domain.workOrderSerializable;
+                    // this.isSerialized = (this.domain.selectedWorkOrderData.woSerialCount && this.domain.selectedWorkOrderData.woSerialCount > 0) ? true : false;
+                    if (this.isSerialized) {
+                        this.domain.timeLapseSerializedBatchSelectGridConfig = this.getTimeLapseSerializedBatchSelectGridConfig();
+                    } else {
+                        this.domain.timeLapseNonSerializedBatchSelectGridConfig = this.getTimeLapseNonSerializedBatchSelectGridConfig();
+                    }
+                    this.initiateTimeLapseWarning().then(() => {
+                        resolve();
+                    });
+                } else {
+                    resolve();
+                }
+            });
+        })
+    }
+
+    resolveSingleStepCompletionPromise(success: boolean): void {
+        if (this.domain.singleStepCompletionPromise) {
+            this.domain.
+            (success);
         }
     }
 
