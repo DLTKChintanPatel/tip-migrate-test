@@ -4689,6 +4689,10 @@ export class AngularDataService {
         return this.doPut<CaTaskPlanListDTO>('ca/getCaTaskPlan', params);
     }
 
+    isTaskPlansCompleted(params: Correct ) {
+        return this.doPut<ResponseDTO>('ca/isTaskPlansCompleted', params);
+    }
+
     getContractLocationData(params: ContractListRequestDTO) {
         return this.doPut<ContractLocationDataResponseDTO>('ncGeneral/getContractLocationData', params);
     }

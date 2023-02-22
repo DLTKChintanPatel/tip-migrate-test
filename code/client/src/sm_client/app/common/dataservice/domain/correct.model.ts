@@ -45,7 +45,7 @@ export interface Correct extends BaseInterface {
     caReinAcc?: number;
     caReinDiscr?: number;
     caFlwOk?: string;
-    caFlwDate?: string;
+    caFlwDate?: string|Date;
     caFlwWho?: string;
     followupMtsn?: number;
     caExtension?: string;
@@ -95,7 +95,7 @@ export interface Correct extends BaseInterface {
     isApprovalTextRevised?: string;
     isApprovalAttachmentRevised?: string;
     pcaVerifiedBy?: string;
-    datePcaVerified?: string;
+    datePcaVerified?: string|Date;
     effectVerified?: string;
     effectVerifiedBy?: string;
     dateEffectVerified?: string;
