@@ -81,6 +81,10 @@ export class RskListComponent extends RiskManagementCommonController implements 
 
     ngOnInit(): void {
         super.onInit();
+        if (this.tipSharedService.uiRouter.globals.params.data) {
+            this.passedQuery = this.tipSharedService.uiRouter.globals.params.data.params;
+            $log.info("passedQuery: ", this.passedQuery);
+        }
         this.subscribeToEventQueueService(this.domain, this.BROADCAST_MESSAGES.RSK_RECORD_CHANGED, () => {
             this.changeSelectedRow(false);
             this.subscribeForRecordLockNotification();
@@ -92,7 +96,27 @@ export class RskListComponent extends RiskManagementCommonController implements 
     }
     
     ngAfterViewInit(): void {
-        
+        this.rskListGridHelper = new GridHelper(this.tipSharedService.dataService, this.rskListGridContainer, this.rskListGenericName, this.rskListGrid.getGridInstance());
+        if (this.vari) {
+            this.rskListGridConfig = this.getListGridConfig(this.vari);
+        } else {
+            this.tipSharedService.rootScope.$on('LANGUAGE_READY', () => {
+                this.vari = this.tipSharedService.dataService.returnLanguage();
+                this.rskListGridConfig = this.getListGridConfig(this.vari);
+            });
+        }
+        this.pivotGridHelper = new TipPivotGridHelper(this.tipSharedService.dataService, this.pivotGridContainer, this.pivotGridGenericName, this.pivotGridComponent.getPivotInstance());
+        if (this.passedQuery) {
+            this.loadRskList(this.passedQuery);
+            this.passedQuery = null;
+        } else if (this.domain.currentGridResults && this.domain.currentGridResults.length > 0) {
+            this.createMapSource();
+            setTimeout(() => {
+                this.buildAdditionalGridColumns(this);
+            }, 0);
+        } else {
+            this.refreshData();
+        }
     }
 
     queryData(queryParams: QueryParamsType) {
@@ -279,7 +303,7 @@ export class RskListComponent extends RiskManagementCommonController implements 
             } );
     }
 
-    createMapSource() {
+    createMapSource(): void {
         this.rskMapSource = new DataSource( {
             "store":    this.domain.originalRskGridData,
             "paginate": false,
@@ -287,7 +311,7 @@ export class RskListComponent extends RiskManagementCommonController implements 
         } );
     }
 
-    updateColumns(showDetailed, vari) {
+    updateColumns(showDetailed: boolean, vari: any): void {
         this.domain.showDetailed = showDetailed;
         let dataGrid = this.rskListGrid.getGridInstance();
         let detailedColumns = this.rskListService.getDetailedPartListGridColumns(vari[0], this);
@@ -303,7 +327,7 @@ export class RskListComponent extends RiskManagementCommonController implements 
         }    
     }
 
-    refreshData () {
+    refreshData (): void {
         if ( this.domain.query ) {
             this.queryArg.autoLoad = false;
             var params = this.domain.query;
@@ -311,7 +335,7 @@ export class RskListComponent extends RiskManagementCommonController implements 
         }
     }
 
-    changeSelectedRow (preserve) {
+    changeSelectedRow (preserve: boolean): void {
         let dataGrid = this.rskListGrid.getGridInstance();
         if (dataGrid) {
             if (this.domain.allSelectedRskListRows && this.domain.allSelectedRskListRows.length > 1) {
@@ -323,7 +347,7 @@ export class RskListComponent extends RiskManagementCommonController implements 
         }
     }
 
-    buildAdditionalGridColumns(self) {
+    buildAdditionalGridColumns(self): void {
         let dataGrid = this.rskListGrid.getGridInstance();;
         let addon = [];
         if (self.rskListGridData && self.rskListGridData[0] && self.rskListGridData[0].additionalFields) {
