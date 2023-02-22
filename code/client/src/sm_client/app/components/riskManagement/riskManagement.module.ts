@@ -9,6 +9,8 @@ import { UIRouterModule } from "@uirouter/angular";
 import { RiskManagementComponent } from "./riskManagement.component";
 import { GridModule } from "../tipBasicComponents/grid/grid.module";
 import { RskListModule } from "./rsklist/rskList.module";
+import { DxHtmlEditorModule } from "devextreme-angular";
+import { TipAuditTrailModule } from "../tipProcessComponents/tip-audit-trail/tip-audit-trail.module";
 
 @NgModule({
     imports: [
@@ -17,7 +19,9 @@ import { RskListModule } from "./rsklist/rskList.module";
         GridModule,
         TipInfoDrilldownModule,
         TipDownloadFileModule,
+        TipAuditTrailModule,
         DataSegmentFindFormModule,
+        DxHtmlEditorModule,
         RskListModule,
         UIRouterModule.forChild({
             states: [

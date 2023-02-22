@@ -29,6 +29,9 @@ import { PotentialAreasOfImpactRequestDTO } from "../../common/dataservice/dto/p
 import { DxHtmlEditorComponent } from "devextreme-angular";
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from "../../utils/dxUtils/dxHtmlUtils";
 import { SupplierDefaultContactRequestDTO } from "../../common/dataservice/dto/supplierDefaultContactRequestDTO.model";
+import { LazyLoadedChildHelper } from "../../sharedTools/LazyLoadedChildHelper";
+import { TipAuditTrailComponent } from "../tipProcessComponents/tip-audit-trail/tip-audit-trail.component";
+import { dateToFrmtDateDetailed } from "../../utils/dateUtils";
 
 type ProcessReportOption = {
     reportType?: any;
@@ -64,7 +67,10 @@ export class RiskManagementComponent extends RiskManagementCommonController impl
     documentReversalRskStatus: string;
     documentReversalComment: string;
     documentReversalAskComments: boolean;
-    
+    auditTrailComponent = new LazyLoadedChildHelper<TipAuditTrailComponent>();
+    @ViewChild(TipAuditTrailComponent) set auditTrailComponentInit(element: TipAuditTrailComponent) {
+        this.auditTrailComponent.componentSetter(element);
+    }
     @ViewChild(TipDownloadFileComponent) tipDownloadFileComponent: TipDownloadFileComponent;
     @ViewChild('documentReversalCommentsContainer') documentReversalCommentsContainer: DxHtmlEditorComponent;
     @ViewChild(TipInfoDrilldownComponent) set infoDrillDownInit(element: TipInfoDrilldownComponent) {
@@ -87,6 +93,13 @@ export class RiskManagementComponent extends RiskManagementCommonController impl
 
     ngAfterViewInit(): void {
         this.setEditorConfigDocRev();
+    }
+
+    showRskAuditTrails(): void {
+        this.auditTrailComponent.loadComponent()
+            .then(element => {
+                element.showAuditTrail("RSK", this.domain.headerInfo.ncsn, this.domain.headerInfo.businessUnit)
+            })
     }
 
     drilldownAssignedTo(): void {

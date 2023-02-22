@@ -261,7 +261,7 @@ export class RiskManagementCommonController extends BaseComponentController {
         let params: PotentialAreasOfImpactRequestDTO = {
             "businessUnit": this.userData.businessUnit,
             "rStatus":      "A",
-            "rskType":      this.domain.rskData.rskType.type
+            "rskType":      lodash.get(this.domain,"rskData.rskType.type", "")
         };
         this.angularDataService.getPotentialAreasOfImpactList( params )
             .subscribe( data => {
@@ -303,7 +303,7 @@ export class RiskManagementCommonController extends BaseComponentController {
                         if (data.contactList[1]) {
                             this.domain.defaultContacts[1] = data.contactList[1];
                         }
-                    }
+                    } 
                 }
             });
         }
