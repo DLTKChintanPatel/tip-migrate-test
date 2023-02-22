@@ -7,7 +7,7 @@ import { RiMaintenanceCommonController } from './riMaintenanceCommon.controller'
 import { ReceivingMaintenanceService } from './riMaintenance.service';
 import { RiMaintenanceDomain } from './riMaintenance.domain';
 import { TipSharedService } from '../../sharedTools/tipSharedService.service';
-import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { AfterViewInit, Component, ElementRef, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { LazyLoadedChildHelper } from '../../sharedTools/LazyLoadedChildHelper';
 import { WarehouseFindFormComponent } from '../common/findFormAngular/warehouseFindForm/warehouseFindForm.component';
 import { PartNumberFindFormComponent } from '../common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
@@ -17,11 +17,14 @@ import { SupplierFindFormComponent } from '../common/findFormAngular/supplierFin
 import { ManufacturerFindFormComponent } from '../common/findFormAngular/manufacturerFindForm/manufacturerFindForm.component';
 import { CustomerFindFormComponent } from '../common/findFormAngular/customerFindForm/customerFindForm.component';
 import { PartFamilyFindFormComponent } from '../common/findFormAngular/partFamilyFindForm/partFamilyFindForm.component';
+import { GridComponent } from '../tipBasicComponents/grid/grid.component';
+import { TipAttachmentBarComponent } from '../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { DxHtmlEditorComponent } from 'devextreme-angular';
 @Component({
 	selector: 'ri-Maintenance-Component',
 	templateUrl: './riMaintenance.html'
   })
-export class RiMaintenanceComponent extends RiMaintenanceCommonController implements OnInit,OnDestroy {
+export class RiMaintenanceComponent extends RiMaintenanceCommonController implements OnInit,OnDestroy, AfterViewInit  {
 
     riMaintenanceService: ReceivingMaintenanceService;
     findFormLoaded:any;
@@ -31,44 +34,74 @@ export class RiMaintenanceComponent extends RiMaintenanceCommonController implem
     validData:boolean;
     confirmMessage:string;
     transactList:any[];
-    warehouseFindForm = new LazyLoadedChildHelper<WarehouseFindFormComponent>();
+  
     @ViewChild(WarehouseFindFormComponent) set WarehouseFindFormInit(e: WarehouseFindFormComponent) {
-        this.warehouseFindForm.componentSetter(e);
+        this.domain.warehouseFindForm.componentSetter(e);
     }
 
-    partNumberFindForm = new LazyLoadedChildHelper<PartNumberFindFormComponent>();
+
     @ViewChild(PartNumberFindFormComponent) set PartNumberFindFormInit(e: PartNumberFindFormComponent) {
-        this.partNumberFindForm.componentSetter(e);
+        this.domain.partNumberFindForm.componentSetter(e);
     }
 
-    CommodityFindForm = new LazyLoadedChildHelper<CommodityFindFormComponent>();
-    @ViewChild(CommodityFindFormComponent) set PartGroupFindFormInit(e: CommodityFindFormComponent) {
-        this.CommodityFindForm.componentSetter(e);
+
+    @ViewChild(CommodityFindFormComponent) set CommodityFindFormInit(e: CommodityFindFormComponent) {
+        this.domain.commodityFindForm.componentSetter(e);
     }
 
-    supplierFindForm = new LazyLoadedChildHelper<SupplierFindFormComponent>();
+   
     @ViewChild(SupplierFindFormComponent) set SupplierFindFormInit(e: SupplierFindFormComponent) {
-        this.supplierFindForm.componentSetter(e);
+        this.domain.supplierFindForm.componentSetter(e);
     }
 
-    manufacturerFindForm = new LazyLoadedChildHelper<ManufacturerFindFormComponent>();
+
     @ViewChild(ManufacturerFindFormComponent) set ManufacturerFindFormInit(e: ManufacturerFindFormComponent) {
-        this.manufacturerFindForm.componentSetter(e);
+        this.domain.manufacturerFindForm.componentSetter(e);
     }
 
-    customerFindForm = new LazyLoadedChildHelper<CustomerFindFormComponent>();
+     
     @ViewChild(CustomerFindFormComponent) set CustomerFindFormInit(e: CustomerFindFormComponent) {
-        this.customerFindForm.componentSetter(e);
+        this.domain.customerFindForm.componentSetter(e);
     }
 
-    partFamilyFindForm = new LazyLoadedChildHelper<PartFamilyFindFormComponent>();
+
     @ViewChild(PartFamilyFindFormComponent) set PartFamilyFindFormInit(e: PartFamilyFindFormComponent) {
-        this.partFamilyFindForm.componentSetter(e);
+        this.domain.partFamilyFindForm.componentSetter(e);
+    }
+   
+    @ViewChild(PartGroupFindFormComponent) set PartGroupFindFormInit(e: PartGroupFindFormComponent) {
+        this.domain.partGroupFindForm.componentSetter(e);
     }
 
+    @ViewChild('createRiModal', { static: false }) createRiModal: ElementRef;
+    @ViewChild('keyDataGrid') keyDataGrid: GridComponent;
+    @ViewChild('RIPurchasingDetailsGrid') RIPurchasingDetailsGrid: GridComponent;
+    @ViewChild('riconfirmmodal', { static: false }) riconfirmmodal: ElementRef;
+    @ViewChild('riinspwarningmodal', { static: false }) riinspwarningmodal: ElementRef;
+    @ViewChild('previewCriteria', { static: false }) previewCriteriamodal: ElementRef;
+    @ViewChild('modifyKeyDataModal', { static: false }) modifyKeyDataModal: ElementRef;
+    @ViewChild('purchasingDetails', { static: false }) purchasingDetails: ElementRef;
+    @ViewChild("poLineTextAttachment") poLineTextAttachment: TipAttachmentBarComponent;
+    @ViewChild("poLineTextHtmlEditor") poLineTextHtmlEditorComponent: DxHtmlEditorComponent;
+    @ViewChild("poLineHeaderAttachment") poLineHeaderTextAttachment: TipAttachmentBarComponent;
+    @ViewChild("poLineHeaderTextHtmlEditor") poLineHeaderTextHtmlEditorComponent: DxHtmlEditorComponent;
+    @ViewChild("clauseIdNotesTextAttachment") clauseIdNotesTextAttachment: TipAttachmentBarComponent;
+    @ViewChild("clauseIdNotesTextHtmlEditor") clauseIdNotesTextHtmlEditorComponent: DxHtmlEditorComponent;
     constructor (public receivingMaintenanceService: ReceivingMaintenanceService, public domain: RiMaintenanceDomain, public tipSharedService: TipSharedService  ) {
         super("riMaintenance", receivingMaintenanceService, domain, tipSharedService);
         this.riMaintenanceService = receivingMaintenanceService;
+    }
+    ngAfterViewInit(): void {
+        this.domain.riconfirmmodal = this.riconfirmmodal;
+        this.domain.previewCriteriamodal = this.previewCriteriamodal;
+        this.domain.modifyKeyDataModal = this.modifyKeyDataModal;
+        this.domain.purchasingDetails = this.purchasingDetails;
+        this.domain.poLineTextAttachment = this.poLineTextAttachment;
+        this.domain.poLineTextHtmlEditorComponent = this.poLineTextHtmlEditorComponent;
+        this.domain.poLineHeaderTextAttachment = this.poLineHeaderTextAttachment;
+        this.domain.poLineHeaderTextHtmlEditorComponent = this.poLineHeaderTextHtmlEditorComponent;
+        this.domain.clauseIdNotesTextAttachment = this.clauseIdNotesTextAttachment;
+        this.domain.clauseIdNotesTextHtmlEditorComponent = this.clauseIdNotesTextHtmlEditorComponent;
     }
     ngOnInit(): void {
         super.onInit();
@@ -229,13 +262,13 @@ export class RiMaintenanceComponent extends RiMaintenanceCommonController implem
             });
     }
 
-    checkNavigationValidity() {
+    checkNavigationValidity(transitionInfo) {
         let tabs = [ "rimaintenanceidentification", "rimaintenancedatedetail", "rimaintenanceclausecode", "rimaintenancetraceablecodes" ];
         for (let tab of tabs) {
-            //TODO: have to fix going to state
-            // if (super.getGoingToState().includes(tab)) {
-            //     return true;
-            // }
+            
+         if (transitionInfo.getGoingToState().includes(tab)) {
+                 return true;
+            }
         }
         return !this.domain.recordIsEdited;
     }
@@ -256,7 +289,7 @@ export class RiMaintenanceComponent extends RiMaintenanceCommonController implem
             case "stateChange":
                 super.cleanup();
                // $log.info("goingtostate=", super.getGoingToState());
-                if (!this.checkNavigationValidity() || this.domain.subrecordIsEdited) {
+                if (!this.checkNavigationValidity(transitionInfo) || this.domain.subrecordIsEdited) {
                     transitionInfo.preventDefault();
                     this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.openSaveCancelWarningModal();
@@ -304,8 +337,7 @@ export class RiMaintenanceComponent extends RiMaintenanceCommonController implem
         if (!this.domain.isIdentificationTabEdited) {
             this.createInspOrigin = 'R';
             if (this.domain.riSetup.activateSrcInsp == 'T') {
-                //TODO: should migrate 
-                //angular.element('#createRiModal').modal('show');
+                ($(this.createRiModal.nativeElement) as any).modal('show');
 
             } else {
                 this.doCreateRecord();
@@ -348,9 +380,8 @@ export class RiMaintenanceComponent extends RiMaintenanceCommonController implem
             };
             this.riMaintenanceService.saveRITransactList(params).subscribe(data => {
                 if (data.message) {
-                    return this.handleTransactListValidation(data.message, serialOnly).then(res => {
-                        //TODO have to migrate
-                        //res.yes = true;
+                    return this.handleTransactListValidation(data.message, serialOnly).then((res:any) => {
+                        res.yes = true;
                         resolve(res);
                     }).catch(err => reject(err));
                 } else {
@@ -404,8 +435,8 @@ export class RiMaintenanceComponent extends RiMaintenanceCommonController implem
                     } else {
                         ekey = errors[key][1];
                         let pair = [ key, ekey ];
-                        //TODO: have to fix pair
-                        //this.domain.savedDataConfirmMsgs.push(pair);
+                        
+                        this.domain.savedDataConfirmMsgs.push(pair);
                     }
                 });
 
@@ -476,5 +507,6 @@ export class RiMaintenanceComponent extends RiMaintenanceCommonController implem
 
    
 }
+
 
 

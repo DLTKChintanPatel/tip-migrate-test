@@ -5,10 +5,21 @@ import $log from 'hlog';
 import lodash from 'lodash';
 import { EventQueueService } from '../../appEvent/event.queue.service';
 import { SerialNumberRangeRequestDTO } from '../../common/dataservice/dto/serialNumberRangeRequestDTO.model';
+import { LazyLoadedChildHelper } from '../../sharedTools/LazyLoadedChildHelper';
+import { CommodityFindFormComponent } from '../common/findFormAngular/commodityFindForm/commodityFindForm.component';
+import { CustomerFindFormComponent } from '../common/findFormAngular/customerFindForm/customerFindForm.component';
+import { ManufacturerFindFormComponent } from '../common/findFormAngular/manufacturerFindForm/manufacturerFindForm.component';
+import { PartFamilyFindFormComponent } from '../common/findFormAngular/partFamilyFindForm/partFamilyFindForm.component';
+import { PartGroupFindFormComponent } from '../common/findFormAngular/partGroupFindForm/partGroupFindForm.component';
+import { PartNumberFindFormComponent } from '../common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
+import { SupplierFindFormComponent } from '../common/findFormAngular/supplierFindForm/supplierFindForm.component';
+import { WarehouseFindFormComponent } from '../common/findFormAngular/warehouseFindForm/warehouseFindForm.component';
 import { ByPartNumber } from '../supplierManagement/viewMonthlyResults/byPartNumber/byPartNumber.component';
 import { GridComponent } from '../tipBasicComponents/grid/grid.component';
 import { TipGridDataSource } from '../tipBasicComponents/grid/gridDataSource.util';
-import { Injectable } from '@angular/core';
+import { ElementRef, Injectable } from '@angular/core';
+import { TipAttachmentBarComponent } from '../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { DxHtmlEditorComponent } from 'devextreme-angular';
 export type RiMaintenanceDomainEventTypes = "UPDATE_LANG" | "RI_MAINTENANCE_RECORD_CHANGED" | "CANCEL_RI_MAINTENANCE_CHANGES" | "RI_MAINTENANCE_RECORD_DELETED" | "RI_MAINTENANCE_INITIALIZE_LAYOUT"
                                               |"RELOAD_CRITERIA_TAB" | "RI_MAINTENANCE_RECORD_CHANGED";
 @Injectable({
@@ -19,7 +30,7 @@ export class RiMaintenanceDomain extends EventQueueService<RiMaintenanceDomainEv
     riSetup:any;
     riPwAdmin:any;
     focusId:string;
-    savedDataConfirmMsgs:string[];
+    savedDataConfirmMsgs:Array<string>[];;
     allowViewEditInspections:boolean;
     gridSettings:any;
     queryCheckBoxData:any;
@@ -68,7 +79,28 @@ export class RiMaintenanceDomain extends EventQueueService<RiMaintenanceDomainEv
     dataGrid: GridComponent;
     riMaintenanceListGridDataSource: TipGridDataSource<any>;
     userData: any;
-
+    keyDataGrid: GridComponent;
+    RIPurchasingDetailsGrid: GridComponent;
+    riconfirmmodal: ElementRef;
+    riinspwarningmodal: ElementRef;
+    previewCriteriamodal: ElementRef;
+    modifyKeyDataModal: ElementRef;
+    purchasingDetails: ElementRef;
+    poLineTextAttachment: TipAttachmentBarComponent;
+    poLineTextHtmlEditorComponent: DxHtmlEditorComponent;
+    poLineHeaderTextAttachment: TipAttachmentBarComponent;
+    poLineHeaderTextHtmlEditorComponent: DxHtmlEditorComponent;
+    clauseIdNotesTextAttachment: TipAttachmentBarComponent;
+    clauseIdNotesTextHtmlEditorComponent: DxHtmlEditorComponent;
+    warehouseFindForm = new LazyLoadedChildHelper<WarehouseFindFormComponent>();
+    partNumberFindForm = new LazyLoadedChildHelper<PartNumberFindFormComponent>();
+    commodityFindForm = new LazyLoadedChildHelper<CommodityFindFormComponent>();
+    supplierFindForm = new LazyLoadedChildHelper<SupplierFindFormComponent>();
+    manufacturerFindForm = new LazyLoadedChildHelper<ManufacturerFindFormComponent>();
+    customerFindForm = new LazyLoadedChildHelper<CustomerFindFormComponent>();
+    partFamilyFindForm = new LazyLoadedChildHelper<PartFamilyFindFormComponent>();
+    partGroupFindForm = new LazyLoadedChildHelper<PartGroupFindFormComponent>();
+    //keyDataManufacturerFindForm = new LazyLoadedChildHelper<KeyDataManu>();
     constructor() {
         super();
         this.isScreenReadOnly = true;
@@ -112,7 +144,9 @@ export class RiMaintenanceDomain extends EventQueueService<RiMaintenanceDomainEv
         // Identification tab
         this.RIIdentDeliveryDateDetailListData = [];
         this.riIdentRec = {};
-        this.modifiedRiIdentRec = {};
+        this.modifiedRiIdentRec = {
+            "riRecord": {}
+        };
         this.isIdentificationTabEdited = false;
         this.isDateDetailTabEdtied = false;
         this.isTraceableCodesTabEdited = false;

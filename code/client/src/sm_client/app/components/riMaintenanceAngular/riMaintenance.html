@@ -307,11 +307,12 @@
                 <div class="row">
                     <div class="col-xs-12">
                         <!-- TODO -->
-                        <!-- <tipgrid
-                            gridcontainer="RIPurchasingDetailsGridContainer"
-                            gridconfig="purchasingDetailsConfig"
-                            results="clauseList">
-                        </tipgrid> -->
+                        <tip-grid-angular
+                        #RIPurchasingDetailsGrid
+                            [gridContainer]="RIPurchasingDetailsGridContainer"
+                            [gridConfig]="purchasingDetailsConfig"
+                            [results]="clauseList">
+                        </tip-grid-angular>
                     </div>
                 </div>
                 <div class="row">
@@ -319,16 +320,26 @@
                         <div class="row">
                             <div class="col-sm-12">
                                 <label>{{ vari[0].CLAUSE_ID_NOTES }}</label>
-                                <div id="clauseIdNotesContainer" dx-html-editor="getEditorConfigClauseNote()"
-                                (focus)="helpModalListener(vari[0].CLAUSE_ID_NOTES, 'Clause_ID_Notes', '8e6763cb7f9005dedd17b403e27bcaf085727aa6973f26262a53a502b7e09b97:2')" ></div>
+                                <div id="clauseIdNotesContainer" >                               
+                                <dx-html-editor 
+                                #clauseIdNotesTextHtmlEditor
+                                [(value)]="clauseIdNotesText"
+                                [readOnly]="true"
+                                (onFocusIn)="helpModalListener(vari[0].CLAUSE_ID_NOTES, 'Clause_ID_Notes', '8e6763cb7f9005dedd17b403e27bcaf085727aa6973f26262a53a502b7e09b97:2')"  
+                                ></dx-html-editor>
+                                </div>
                             </div>
                         </div>
                         <div class="row">
                             <!-- TODO -->
-                            <!-- <div class="col-sm-12" style="height:24px;">
-                                <attachmentbar class="dropdown" settings="disableAttachSettings"
-                                (focus)="helpModalListener(vari[0].CLAUSE_ID_NOTES, 'Clause_ID_Notes', '8e6763cb7f9005dedd17b403e27bcaf085727aa6973f26262a53a502b7e09b97:3')" ></attachmentbar>
-                            </div> -->
+                            <div class="col-sm-12" style="height:24px;">
+                                <tip-attachment-bar
+                                #clauseIdNotesTextAttachment
+                                class="dropdown" 
+                                [(settings)]="disableAttachSettings"
+                                (focus)="helpModalListener(vari[0].CLAUSE_ID_NOTES, 'Clause_ID_Notes', '8e6763cb7f9005dedd17b403e27bcaf085727aa6973f26262a53a502b7e09b97:3')" >
+                                </tip-attachment-bar>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -337,16 +348,27 @@
                         <div class="row">
                             <div class="col-sm-12">
                                 <label>{{ vari[0].PURCHASE_ORDER_LINE_NOTES }}</label>
-                                <div id="poLineNotesContainer" dx-html-editor="getEditorConfigLineNotes()"
-                                (focus)="helpModalListener(vari[0].PURCHASE_ORDER_LINE_NOTES, 'Notes', '8e6763cb7f9005dedd17b403e27bcaf085727aa6973f26262a53a502b7e09b97:4')" ></div>
+                                <div id="poLineNotesContainer" >
+                                    <dx-html-editor 
+                                    #poLineTextHtmlEditor
+                                    [(value)]="poLineText"
+                                    [readOnly]="true"
+                                    (onFocusIn)="helpModalListener(vari[0].PURCHASE_ORDER_LINE_NOTES, 'Notes', '8e6763cb7f9005dedd17b403e27bcaf085727aa6973f26262a53a502b7e09b97:4')"
+                                ></dx-html-editor>
+                            </div>
                             </div>
                         </div>
                         <div class="row">
                             <!-- TODO -->
-                            <!-- <div class="col-sm-12" style="height:24px;">
-                                <attachmentbar class="dropdown" settings="disableAttachSettings"
-                                (focus)="helpModalListener(vari[0].PURCHASE_ORDER_LINE_NOTES, 'Notes', '8e6763cb7f9005dedd17b403e27bcaf085727aa6973f26262a53a502b7e09b97:5')" ></attachmentbar>
-                            </div> -->
+                            <div class="col-sm-12" style="height:24px;">
+                                <tip-attachment-bar
+                                #poLineTextAttachment
+                                class="dropdown" 
+                                [vari]="vari"
+                                [(settings)]="disableAttachSettings"
+                                (focus)="helpModalListener(vari[0].PURCHASE_ORDER_LINE_NOTES, 'Notes', '8e6763cb7f9005dedd17b403e27bcaf085727aa6973f26262a53a502b7e09b97:5')" >
+                                </tip-attachment-bar>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -355,16 +377,28 @@
                         <div class="row">
                             <div class="col-sm-12">
                                 <label>{{ vari[0].PURCHASE_ORDER_HEADER_NOTES }}</label>
-                                <div id="poLineHeaderNotesContainer" dx-html-editor="getEditorConfigHeaderNotes()"
-                                (focus)="helpModalListener(vari[0].PURCHASE_ORDER_HEADER_NOTES, 'Notes', '8e6763cb7f9005dedd17b403e27bcaf085727aa6973f26262a53a502b7e09b97:6')" ></div>
+                                <div id="poLineHeaderNotesContainer" >
+                                    <dx-html-editor
+                                        #poLineHeaderTextHtmlEditor
+                                        [(value)]="poLineHeaderText"
+                                        [readOnly]="true"
+                                        (onFocusIn)="helpModalListener(vari[0].PURCHASE_ORDER_HEADER_NOTES, 'Notes', '8e6763cb7f9005dedd17b403e27bcaf085727aa6973f26262a53a502b7e09b97:6')"
+                                    ></dx-html-editor>
+
+                                </div>
                             </div>
                         </div>
                         <div class="row">
                             <!-- TODO -->
-                            <!-- <div class="col-sm-12" style="height:24px;">
-                                <attachmentbar class="dropdown" settings="disableAttachSettings"
-                                (focus)="helpModalListener(vari[0].PURCHASE_ORDER_HEADER_NOTES, 'Notes', '8e6763cb7f9005dedd17b403e27bcaf085727aa6973f26262a53a502b7e09b97:7')" ></attachmentbar>
-                            </div> -->
+                            <div class="col-sm-12" style="height:24px;">
+                                 <tip-attachment-bar
+                                 #poLineHeaderTextAttachment 
+                                 class="dropdown" 
+                                 [vari]="vari"
+                                 [(settings)]="disableAttachSettings"
+                                 (focus)="helpModalListener(vari[0].PURCHASE_ORDER_HEADER_NOTES, 'Notes', '8e6763cb7f9005dedd17b403e27bcaf085727aa6973f26262a53a502b7e09b97:7')" >
+                                 </tip-attachment-bar>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -439,9 +473,13 @@
                 </div>
                 <div class="row">
                     <!-- TODO -->
-                    <!-- <tipgrid gridcontainer="keyDataGridContainer" gridconfig="keyDataGridConfig" results="keyDataCurrentData"
-                        gridcanedit="true">
-                    </tipgrid> -->
+                    <tip-grid-angular
+                    #keyDataGrid
+                     [gridContainer]="keyDataGridContainer" 
+                     [gridConfig]="keyDataGridConfig" 
+                     [results]="keyDataCurrentData"
+                     >
+                    </tip-grid-angular>
                 </div>
             </div>
             <div class="modal-footer">
@@ -452,40 +490,64 @@
     </div>
 </div>
 
+<ng-template #manufacturerViewTemplate let-options="options">
+    <div class="cell-findform-editbox">
+        {{options.value}}
+        <i  
+            class="fa fa-ellipsis-v pull-right"
+           (click)="openKeyDataManufacturerFindForm(options.rowIndex)">
+        </i>
+    </div>
+</ng-template>
+
+<ng-template #manufacturerEditTemplate let-options="options">
+    <div class="cell-findform-editbox">
+        <dx-text-box [value]="currentSelectedKeyData.manufacturer" [maxLength]="20"
+                     [inputAttr]="{'style': 'text-transform: uppercase'}"
+                     (onValueChanged)="manufacturerValueChanged($event, options)"
+                     >
+        </dx-text-box>
+        <i  
+           class="fa fa-ellipsis-v pull-right form-control-feedback"
+           style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px"
+           (click)="openKeyDataManufacturerFindForm(options.rowIndex)">
+        </i>
+    </div>
+</ng-template>
 
 
 
-<!-- <tip-warehouse-find-form 
-    [lang]="vari[0]"  *ngIf="warehouseFindForm.componentLoaded" (onOkClicked)="">
+<tip-warehouse-find-form 
+    [lang]="vari[0]"  *ngIf="domain.warehouseFindForm.componentLoaded" (onOkClicked)="warehouseFindFormGridClickOK">
 </tip-warehouse-find-form>
 
 <tip-part-number-find-form 
-    [lang]="vari[0]" *ngIf="partNumberFindForm.componentLoaded" (onOkClicked)="">
+    [lang]="vari[0]" *ngIf="domain.partNumberFindForm.componentLoaded" (onOkClicked)="partNumberFindFormGridClickOK">
 </tip-part-number-find-form>
 
 <tip-part-group-find-form 
-    [lang]='vari[0]' *ngIf="partGroupFindForm.componentLoaded" (onOkClicked)="">
+    [lang]='vari[0]' *ngIf="domain.partGroupFindForm.componentLoaded" (onOkClicked)="partGroupFindFormGridClickOK">
 </tip-part-group-find-form>
 
 <tip-commodity-find-form
-        [lang]="vari[0]" *ngIf="commodityFindForm.componentLoaded" (onOkClicked)="">
+        [lang]="vari[0]" *ngIf="domain.commodityFindForm.componentLoaded" (onOkClicked)="commodityFindFormGridClickOK">
 </tip-commodity-find-form>
 
 <tip-supplier-find-form
-        [lang]="vari[0]" *ngIf="supplierFindForm.componentLoaded" (onOkClicked)="">
+        [lang]="vari[0]" *ngIf="domain.supplierFindForm.componentLoaded" (onOkClicked)="supplierFindFormGridClickOK">
 </tip-supplier-find-form>
 
 <tip-manufacturer-find-form 
-    [lang]="lang" *ngIf="manufacturerFindForm.componentLoaded" (onOkClicked)="">
+    [lang]="lang" *ngIf="domain.manufacturerFindForm.componentLoaded" (onOkClicked)="manufacturerFindFormGridClickOK">
 </tip-manufacturer-find-form>
 
 <tip-customer-find-form 
-    [lang]="vari[0]" *ngIf="customerFindForm.componentLoaded" (onOkClicked)="">
+    [lang]="vari[0]" *ngIf="domain.customerFindForm.componentLoaded" (onOkClicked)="customerFindFormGridClickOK">
 </tip-customer-find-form>
 
 <tip-part-family-find-form 
-    [lang]="vari[0]" *ngIf="partFamilyFindForm.componentLoaded" (onOkClicked)="">
-</tip-part-family-find-form> -->
+    [lang]="vari[0]" *ngIf="domain.partFamilyFindForm.componentLoaded" (onOkClicked)="partFamilyFindFormGridClickOK">
+</tip-part-family-find-form>
 <!-- TODO: tipsourcecreate is not  migrated to angular-->
 <!-- <tipsourcecreate lang="vari[0]" pagescope="vm" *ngIf="findFormLoaded.tipsourcecreate"></tipsourcecreate> -->
 <!-- Initiation Modal -->

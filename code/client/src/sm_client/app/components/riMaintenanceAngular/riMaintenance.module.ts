@@ -3,19 +3,25 @@ import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
 import { BrowserModule } from "@angular/platform-browser";
 import { UIRouterModule } from "@uirouter/angular";
-import commodityFindFormModule from "../common/commodityFindForm/commodityFindForm";
-import customerFindFormModule from "../common/customerFindForm/customerFindForm";
-import manufacturerFindFormModule from "../common/manufacturerFindForm/manufacturerFindForm";
-import partFamilyFindFormModule from "../common/partFamilyFindForm/partFamilyFindForm";
-import partGroupFindFormModule from "../common/partGroupFindForm/partGroupFindForm";
-import partNumberFindFormModule from "../common/partNumberFindForm/partNumberFindForm";
-import supplierFindFormModule from "../common/supplierFindForm/supplierFindForm";
-import warehouseFindFormModule from "../common/warehouseFindForm/warehouseFindForm";
+import { DxHtmlEditorModule } from "devextreme-angular";
+import { PartFamilyFindFormModule } from "../common/findFormAngular/partFamilyFindForm/partFamilyFindForm.module";
+import { PartNumberFindFormModule } from "../common/findFormAngular/partNumberFindForm/partNumberFindForm.module";
+import { WarehouseFindFormModule } from "../common/findFormAngular/warehouseFindForm/warehouseFindForm.module";
+
+import { GridModule } from "../tipBasicComponents/grid/grid.module";
+import { TipAttachmentBarModule } from "../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
 
 import { RiMaintenanceComponent } from "./riMaintenance.component";
 import { RiMaintenanceState } from "./riMaintenance.state";
 import { RiMaintenanceListModule } from "./riMaintenanceList/riMaintenanceList.module";
+import { SupplierFindFormModule } from "../common/findFormAngular/supplierFindForm/supplierFindForm.module";
+import { ManufacturerFindFormModule } from "../common/findFormAngular/manufacturerFindForm/manufacturerFindForm.module";
+import { CommodityFindFormComponent } from "../common/findFormAngular/commodityFindForm/commodityFindForm.component";
 
+import { PartGroupFindFormModule } from "../common/findFormAngular/partGroupFindForm/partGroupFindForm.module";
+import { CommodityFindFormModule } from "../common/findFormAngular/commodityFindForm/commodityFindForm.module";
+import { CustomerFindFormModule } from "../common/findFormAngular/customerFindForm/customerFindForm.module";
+//import { CustomerFindFormModule } from "../common/findFormAngular/customerFindForm/customerFindForm.module";
 
 @NgModule({
   imports: [
@@ -27,7 +33,19 @@ import { RiMaintenanceListModule } from "./riMaintenanceList/riMaintenanceList.m
         RiMaintenanceState
       ]
     }),
-    RiMaintenanceListModule
+    RiMaintenanceListModule,
+    GridModule,
+    DxHtmlEditorModule,
+    TipAttachmentBarModule,
+    WarehouseFindFormModule,
+    PartNumberFindFormModule,
+    PartGroupFindFormModule,
+    PartFamilyFindFormModule,
+    ManufacturerFindFormModule,
+    SupplierFindFormModule,
+    CommodityFindFormModule,
+    CustomerFindFormModule,
+
  
   ],
   declarations: [ RiMaintenanceComponent ]

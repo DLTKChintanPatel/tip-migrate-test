@@ -9,10 +9,17 @@ import { ReceivingMaintenanceService } from './riMaintenance.service';
 import { RiMaintenanceDomain } from './riMaintenance.domain';
 import { dateToFrmtDate, dateToFrmtDateDetailed } from '../../utils/dateUtils';
 import { TipGridConfig } from '../tipBasicComponents/grid/grid.types';
-
+import { TipAttachmentBarComponent } from '../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { ElementRef, ViewChild } from '@angular/core';
+import { GridComponent } from '../tipBasicComponents/grid/grid.component';
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from '../../utils/dxUtils/dxHtmlUtils';
+import { DxHtmlEditorComponent } from 'devextreme-angular/ui/html-editor';
+import ValueChangedEvent = DevExpress.ui.dxAutocomplete.ValueChangedEvent;
+import DevExpress from 'devextreme';
 export class RiMaintenanceCommonController extends BaseComponentController {
     domain: RiMaintenanceDomain;
     saveFunction:Function;
+    keyDataGridContainer:string;
     riMaintenanceService: ReceivingMaintenanceService;
     validData:boolean;
     confirmMessage:string;
@@ -36,11 +43,14 @@ export class RiMaintenanceCommonController extends BaseComponentController {
     clauseList:any[];
     fromKeyData:boolean;
     purchasingDetailsConfig:any;
-    constructor(name, receivingMaintenanceService: ReceivingMaintenanceService,
+    RIPurchasingDetailsGridContainer:string;
+   
+    constructor(name, receivingInspectionService: ReceivingMaintenanceService,
         riMaintenanceDomain: RiMaintenanceDomain, tipSharedService: TipSharedService) {
         super(name, tipSharedService.dataService, tipSharedService.uiRouter, riMaintenanceDomain, tipSharedService);
         this.domain= riMaintenanceDomain;
-        riMaintenanceService: receivingMaintenanceService;
+        riMaintenanceService: ReceivingMaintenanceService;
+        this.currentKeyDataResults =  [];
     }
 
     activate() {
@@ -53,16 +63,16 @@ export class RiMaintenanceCommonController extends BaseComponentController {
     }
 
     cancelChanges() {
-        //TODO
-        // cancelAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
-        //     this.domain.cancelChanges();
-        //     this.domain.dispatchEvent('CANCEL_RI_MAINTENANCE_CHANGES');
-        // });
+        //TODO should be return attachmentbar component
+        TipAttachmentBarComponent.cancelAttachmentBars([this.domain.allAttachmentBarSettings]).then(() => {
+            this.domain.cancelChanges();
+            this.domain.dispatchEvent('CANCEL_RI_MAINTENANCE_CHANGES');
+        });
     }
 
     saveChanges() {
-        //TODO
-        //saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+        //TODO shuld be return  attachmentbar component
+        TipAttachmentBarComponent.saveAttachmentBars([this.domain.allAttachmentBarSettings]).then(() => {
             let Promises = [];
             if (this.domain.isIdentificationTabEdited || this.domain.isDateDetailTabEdited || this.domain.isTraceableCodesTabEdited) {
                 let params =lodash.cloneDeep(this.domain.modifiedRiIdentRec);
@@ -75,8 +85,8 @@ export class RiMaintenanceCommonController extends BaseComponentController {
                 if (this.domain.riSetup.forceRiMaintCmnts == "T" && (!params.riRecord.riComment || (params.riRecord.riComment == this.domain.riCommentOld))) {
                     this.tipSharedService.messageDialogBoxAngularService.show(this.vari[0].PLEASE_ENTER_A_COMMENT_BEFORE_CONTINUING, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                         setTimeout(() => {
-                            //TODO
-                           // this.focusIdentificationField('riComment');
+        
+                           this.focusIdentificationField('riComment');
                         }, 100);
                     });
                     return;
@@ -159,7 +169,7 @@ export class RiMaintenanceCommonController extends BaseComponentController {
             // });
             // this.segmentScope.$broadcast('SAVE_RI_MAINTENANCE_CHANGES');
        //TODO     
-       // });
+        });
         }
     
 
@@ -237,7 +247,7 @@ export class RiMaintenanceCommonController extends BaseComponentController {
                     $log.info("getRIIdent results: ", data);
                     if (data.message) {
                         this.warningMessage = this.getVariMessage(data.message);
-                        //angular.element('#warningMessRiIdent').modal('show');
+                    
                         this.tipSharedService.messageDialogBoxAngularService.show(this.warningMessage,this.enums.MESSAGE_DIALOG_BOX.OK )
                         reject([]);
                     } else {
@@ -414,8 +424,8 @@ export class RiMaintenanceCommonController extends BaseComponentController {
                 } else {
                     ekey = errors[key][1];
                     let pair = [ key, ekey ];
-                    //TODO
-                   // self.domain.savedDataConfirmMsgs.push(pair);
+                    
+                    self.domain.savedDataConfirmMsgs.push(pair);
                 }
             });
 
@@ -423,13 +433,14 @@ export class RiMaintenanceCommonController extends BaseComponentController {
                 // If there are Errors, user cannot continue.
                 this.domain.savedDataConfirmMsgs = [];
                 this.warningMessage = errorMsg;
-                //angular.element('#riinspwarningmodal').modal('show');
+                
+                ($(this.domain.riinspwarningmodal.nativeElement) as any).modal('show');
                 this.tipSharedService.messageDialogBoxAngularService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 // If there are Warnings, user must accept them to continue
                 if (this.domain.savedDataConfirmMsgs.length !=0) {
-                    //TODO
-                    //angular.element('#riconfirmmodal').modal('show');
+                
+                    ($(this.domain.riconfirmmodal.nativeElement) as any).modal('show');
                     this.showNextWarningMessage();
                 }
             }
@@ -448,8 +459,7 @@ export class RiMaintenanceCommonController extends BaseComponentController {
             createWarningMessage = createWarningMessage.replace("%1%", this.vari[0][dkey]);
             this.confirmMessage = createWarningMessage;
         } else {
-            //TODO
-            //angular.element('#riconfirmmodal').modal('hide');
+        
             this.domain.focusId = "";
             this.saveFunction();
         }
@@ -488,8 +498,8 @@ export class RiMaintenanceCommonController extends BaseComponentController {
     // Preview Criteria
 
     openPreviewCriteriaModal() {
-        //TODO
-        //angular.element('#previewCriteria').modal('show');
+        
+        ($(this.domain.previewCriteriamodal.nativeElement) as any).modal('show');
         this.clearPreviewCriteriaFields();
         this.previewCriteriaFields.receiverNum = this.domain.currentSelectedRI.receiverNum;
     }
@@ -509,7 +519,7 @@ export class RiMaintenanceCommonController extends BaseComponentController {
             $log.info("previewCriteria results: ", data);
             if (data.message) {
                 this.warningMessage = this.getVariMessage(data.message);
-                //angular.element('#riinspwarningmodal').modal('show');
+            
                 this.tipSharedService.messageDialogBoxAngularService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 if (data.riCriteriaRecords && data.riCriteriaRecords.length > 0) {
@@ -523,7 +533,7 @@ export class RiMaintenanceCommonController extends BaseComponentController {
                     }
                 } else {
                     this.warningMessage = this.vari[0].NO_CRIT_FOUND;
-                    //angular.element('#riinspwarningmodal').modal('show');
+                   
                     this.tipSharedService.messageDialogBoxAngularService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 }
             }
@@ -569,9 +579,11 @@ export class RiMaintenanceCommonController extends BaseComponentController {
         // });
         //
         //TODO
-        //this.keyDataGridConfig = this.getKeyDataGridConfig();
+        this.keyDataGridConfig = this.getKeyDataGridConfig();
         
-        //angular.element('#modifyKeyDataModal').modal('show');
+     
+        ($(this.domain.modifyKeyDataModal.nativeElement) as any).modal('show');
+
     }
 
     modifyKeyDataClickOk() {
@@ -588,8 +600,7 @@ export class RiMaintenanceCommonController extends BaseComponentController {
                     this.tipSharedService.messageDialogBoxAngularService.show(this.vari[0].PLEASE_REVIEW_ANY_ADDITIONAL_RECORDS, this.enums.MESSAGE_DIALOG_BOX.OK).then(res2 => {
                         if (res2 == this.enums.MESSAGE_DIALOG_BOX.OK) {
                             this.saveKeyDataToDb();
-                            //TODO
-                            //angular.element('#modifyKeyDataModal').modal('hide');
+                            
                         }
                     });
                 }
@@ -598,70 +609,69 @@ export class RiMaintenanceCommonController extends BaseComponentController {
             this.tipSharedService.messageDialogBoxAngularService.show(this.vari[0].PLEASE_REVIEW_ANY_ADDITIONAL_RECORDS, this.enums.MESSAGE_DIALOG_BOX.OK).then(res => {
                 if (res == this.enums.MESSAGE_DIALOG_BOX.OK) {
                     this.saveKeyDataToDb();
-                    //TODO
-                    //angular.element('#modifyKeyDataModal').modal('hide');
+                    
                 }
             });
         }
     }
 
     getKeyDataGridConfig() {
-        // let gridConfig = this.getGridDefaultConfig(); //Load default config from Grid Component
-        // let self = this;
-        // gridConfig.columns = this.riMaintenanceService.getModifyKeyDataColumns(this.vari[0]);
-        // gridConfig.columnAutoWidth = true;
-        // gridConfig.wordWrapEnabled = true;
-        // gridConfig.editing = {
-        //     "mode":          'cell',
-        //     "allowUpdating": true
-        // };
-        // let superOnContentReady = gridConfig.onContentReady;
-        // gridConfig.onContentReady = (e) => {
-        //     $log.info('onContentReady');
-        //     superOnContentReady(e);
-        //     //TODO
-        //     let dataGrid = getGridInstance(self.keyDataGridContainer);
+        let gridConfig = GridComponent.getGridDefaultConfig(this.keyDataGridContainer); //Load default config from Grid Component
+        let self = this;
+        gridConfig.columns = this.riMaintenanceService.getModifyKeyDataColumns(this.vari[0]);
+        gridConfig.columnAutoWidth = true;
+        gridConfig.wordWrapEnabled = true;
+        gridConfig.editing = {
+            "mode":          'cell',
+            "allowUpdating": true
+        };
+        let superOnContentReady = gridConfig.onContentReady;
+        gridConfig.onContentReady = (e) => {
+            $log.info('onContentReady');
+            superOnContentReady(e);
+            
+            let dataGrid = this.domain.keyDataGrid.getGridInstance();
 
-        //     if (this.keyDataCurrentData.length > 0) {
-        //         let filter = dataGrid.getCombinedFilter();
-        //         $log.info('filter', filter);
-        //         let sortOptions = dataGrid.getDataSource().sort();
+            // if (this.keyDataCurrentData.length > 0) {
+            //     let filter = dataGrid.getCombinedFilter();
+            //     $log.info('filter', filter);
+            //     let sortOptions = dataGrid.getDataSource().sort();
 
-        //         let lastSelectedRow = self.currentSelectedKeyData;
-        //         let keys = dataGrid.getSelectedRowKeys();
-        //         if (keys.length == 0 && (lastSelectedRow == null || angular.equals(lastSelectedRow, {}))) {
-        //             e.component.selectRowsByIndexes(0);
-        //             self.riMaintenanceModifyKeyResultRowData = e.component.getSelectedRowsData(0)[0];
-        //             if (self.riMaintenanceModifyKeyResultRowData) {
-        //                 this.currentSelectedKeyData = self.riMaintenanceModifyKeyResultRowData;
-        //             }
-        //         } else if (lastSelectedRow) {
-        //             this.changeSelectedKeyData();
-        //         }
+            //     let lastSelectedRow = self.currentSelectedKeyData;
+            //     let keys = dataGrid.getSelectedRowKeys();
+            //     if (keys.length == 0 && (lastSelectedRow == null || angular.equals(lastSelectedRow, {}))) {
+            //         e.component.selectRowsByIndexes(0);
+            //         self.riMaintenanceModifyKeyResultRowData = e.component.getSelectedRowsData(0)[0];
+            //         if (self.riMaintenanceModifyKeyResultRowData) {
+            //             this.currentSelectedKeyData = self.riMaintenanceModifyKeyResultRowData;
+            //         }
+            //     } else if (lastSelectedRow) {
+            //         this.changeSelectedKeyData();
+            //     }
 
-        //         self.keyDataMapSource.filter(filter ? filter : null);
-        //         self.keyDataMapSource.sort(sortOptions ? sortOptions : null);
+            //     self.keyDataMapSource.filter(filter ? filter : null);
+            //     self.keyDataMapSource.sort(sortOptions ? sortOptions : null);
 
-        //         self.currentKeyDataResults = self.keyDataMapSource.store()._array;
+            //     self.currentKeyDataResults = self.keyDataMapSource.store()._array;
 
-        //         if (filter || sortOptions) {
-        //             self.keyDataMapSource.load()
-        //                 .done(function (items) {
-        //                     $log.info('My filtered datasource', items);
-        //                     self.currentKeyDataResults = items;
-        //                     if (!self.firstRITraceableResultLoad) {
-        //                         self.currentSelectedKeyDataIndex = 0;
-        //                         self.currentSelectedKeyData = self.currentKeyDataResults[self.currentSelectedKeyDataIndex];
-        //                         self.changeSelectedKeyData();
-        //                     } else {
-        //                         self.firstRITraceableResultLoad = false;
-        //                     }
-        //                 });
-        //         }
-        //     }
-        // };
+            //     if (filter || sortOptions) {
+            //         self.keyDataMapSource.load()
+            //             .done(function (items) {
+            //                 $log.info('My filtered datasource', items);
+            //                 self.currentKeyDataResults = items;
+            //                 if (!self.firstRITraceableResultLoad) {
+            //                     self.currentSelectedKeyDataIndex = 0;
+            //                     self.currentSelectedKeyData = self.currentKeyDataResults[self.currentSelectedKeyDataIndex];
+            //                     self.changeSelectedKeyData();
+            //                 } else {
+            //                     self.firstRITraceableResultLoad = false;
+            //                 }
+            //             });
+            //     }
+            // }
+        };
         // let superCustomizeColumns = gridConfig.customizeColumns;
-        // //TODO
+        // TODO
         // gridConfig.customizeColumns = (columns, refreshColumnOnly) => {
         //     superCustomizeColumns(columns);
         //     if (refreshColumnOnly) {
@@ -698,28 +708,29 @@ export class RiMaintenanceCommonController extends BaseComponentController {
         //         }
         //     });
         // };
-        // gridConfig.onRowClick = (e) => {
-        //     if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
-        //         this.currentSelectedKeyData = e.data;
-        //         this.currentSelectedKeyDataIndex = this.currentKeyDataResults.findIndex(row => row.riTransactPk == e.data.riTransactPk);
-        //         this.changeSelectedKeyData();
-        //     }
-        // };
-        // gridConfig.onRowUpdated = (e) => {
-        //     this.keyDataModified = true;
-        // };
-        // gridConfig.onEditorPreparing = (e) => {
-        //     this.currentSelectedKeyData = e.row.data;
-        //     this.currentSelectedKeyDataIndex = this.currentKeyDataResults.findIndex(row => row.riTransactPk == e.row.data.riTransactPk);
-        //     this.changeSelectedKeyData();
-        // };
-        // return gridConfig;
+        gridConfig.onRowClick = (e) => {
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                this.currentSelectedKeyData = e.data;
+                this.currentSelectedKeyDataIndex = this.currentKeyDataResults.findIndex(row => row.riTransactPk == e.data.riTransactPk);
+                this.changeSelectedKeyData();
+            }
+        };
+        gridConfig.onRowUpdated = (e) => {
+            this.keyDataModified = true;
+        };
+        gridConfig.onEditorPreparing = (e) => {
+            this.currentSelectedKeyData = e.row.data;
+            this.currentSelectedKeyDataIndex = this.currentKeyDataResults.findIndex(row => row.riTransactPk == e.row.data.riTransactPk);
+            this.changeSelectedKeyData();
+        };
+        return gridConfig;
     }
-
+    manufacturerValueChanged(e: ValueChangedEvent, options:any){
+        options.setValue(e.value ? e.value.toUpperCase() : '');
+    }    
     changeSelectedKeyData() {
-        //TODO
-        // let dataGrid = getGridInstance(this.keyDataGridContainer);
-        // dataGrid.selectRows(this.currentSelectedKeyData, false);
+        let dataGrid = this.domain.keyDataGrid.getGridInstance();
+        dataGrid.selectRows([this.currentSelectedKeyData], false);
     }
 
     allowKeyDataFirst() {
@@ -796,87 +807,105 @@ export class RiMaintenanceCommonController extends BaseComponentController {
 
     // find forms
 
-    // openPartNumberFindForm() {
-    //     //TODO
-    //     //openPartNumberFindForm(this);
-    // }
-    // partNumberFindFormGridClickOK(data) {
-    //     this.previewCriteriaFields.partNumber = data[0].partNumber;
-    //     //TODO
-    //     //angular.element('#partNumberQuery').modal('hide');
-    // }
+    openPartNumberFindForm() {
+        this.domain.partNumberFindForm.loadComponent()
+        .then( component => {
+            component.showFindForm(false);
+        });
+    }
+    partNumberFindFormGridClickOK(data) {
+        this.previewCriteriaFields.partNumber = data[0].partNumber;
+        
+    }
 
-    // openPartGroupFindForm() {
-    //     angular.element('#partGroupQuery').modal('show');
-    //     openPartGroupFindForm(this);
-    // }
-    // partGroupFindFormGridClickOK(data) {
-    //     this.previewCriteriaFields.partGroup = data[0].partGroup;
-    //     angular.element('#partGroupQuery').modal('hide');
-    // }
+    openPartGroupFindForm() {
+        this.domain.partGroupFindForm.loadComponent()
+        .then( component => {
+            component.showFindForm(false);
+        });
+    }
+    partGroupFindFormGridClickOK(data) {
+        this.previewCriteriaFields.partGroup = data[0].partGroup;
+       
+    }
 
-    // openCommodityFindForm() {
-    //     angular.element('#commodityQuery').modal('show');
-    //     openCommodityFindForm(this);
-    // }
-    // commodityFindFormGridClickOK(data) {
-    //     this.previewCriteriaFields.commRefNum = data[0].commRefNum;
-    //     angular.element('#commodityQuery').modal('hide');
-    // }
+    openCommodityFindForm() {
+        this.domain.commodityFindForm.loadComponent()
+        .then( component => {
+            component.showFindForm(false);
+        });
+    }
+    commodityFindFormGridClickOK(data) {
+        this.previewCriteriaFields.commRefNum = data[0].commRefNum;
+       
+    }
 
-    // openSupplierFindForm() {
-    //     angular.element('#supplierQuery').modal('show');
-    //     openSupplierFindForm(this);
-    // }
-    // supplierFindFormGridClickOK(data) {
-    //     this.previewCriteriaFields.supplier = data.supplierNumber;
-    //     angular.element('#supplierQuery').modal('hide');
-    // }
-    // validateSupplierAndGetSiteCodes() {
+    openSupplierFindForm() {
+        this.domain.supplierFindForm.loadComponent()
+        .then( component => {
+            component.showFindForm(false);
+        });
 
-    // }
+    }
+    supplierFindFormGridClickOK(data) {
+        this.previewCriteriaFields.supplier = data.supplierNumber;
+       
+    }
+    validateSupplierAndGetSiteCodes() {
 
-    // openManufacturerFindForm() {
-    //     this.fromKeyData = false;
-    //     angular.element('#manufacturerQuery').modal('show');
-    //     openManufacturerFindForm(this);
-    // }
-    // manufacturerFindFormGridClickOK(data) {
-    //     if (this.fromKeyData == true) {
-    //         this.currentSelectedKeyData.manufacturer = data[0].manufacturer;
-    //         this.currentSelectedKeyData.manufacturerDesc = data[0].manufacturerDesc;
-    //     } else {
-    //         this.previewCriteriaFields.manufacturer = data[0].manufacturer;
-    //     }
-    //     angular.element('#manufacturerQuery').modal('hide');
-    // }
+    }
 
-    // openCustomerFindForm() {
-    //     angular.element('#customerQuery').modal('show');
-    //     openCustomerFindForm(this);
-    // }
-    // customerFindFormGridClickOK(data) {
-    //     this.previewCriteriaFields.customer = data[0].customer;
-    //     angular.element('#customerQuery').modal('hide');
-    // }
+    openManufacturerFindForm() {
+        this.fromKeyData = false;
+       
+        this.domain.manufacturerFindForm.loadComponent()
+        .then( component => {
+            component.showFindForm(false);
+        });
+    }
+    manufacturerFindFormGridClickOK(data) {
+        if (this.fromKeyData == true) {
+            this.currentSelectedKeyData.manufacturer = data[0].manufacturer;
+            this.currentSelectedKeyData.manufacturerDesc = data[0].manufacturerDesc;
+        } else {
+            this.previewCriteriaFields.manufacturer = data[0].manufacturer;
+        }
+        
+    }
 
-    // openWarehouseFindForm() {
-    //     angular.element('#warehouseQuery').modal('show');
-    //     openWarehouseFindForm(this);
-    // }
-    // warehouseFindFormGridClickOK(data) {
-    //     this.previewCriteriaFields.warehouse = data.warehouse;
-    //     angular.element('#warehouseQuery').modal('hide');
-    // }
+    openCustomerFindForm() {
+        this.domain.customerFindForm.loadComponent()
+        .then( component => {
+            //todo
+            component.showFindForm("IP", false);
+        });
+    }
+    customerFindFormGridClickOK(data) {
+        this.previewCriteriaFields.customer = data[0].customer;
+       
+    }
 
-    // openPartFamilyFindForm() {
-    //     angular.element('#partFamilyQuery').modal('show');
-    //     openPartFamilyFindForm(this);
-    // }
-    // partFamilyFindFormGridClickOK(data) {
-    //     this.previewCriteriaFields.partFamily = data[0].partFamily;
-    //     angular.element('#partFamilyQuery').modal('hide');
-    // }
+    openWarehouseFindForm() {
+        this.domain.warehouseFindForm.loadComponent()
+        .then( component => {
+            component.showFindForm(false);
+        });
+    }
+    warehouseFindFormGridClickOK(data) {
+        this.previewCriteriaFields.warehouse = data.warehouse;
+       
+    }
+
+    openPartFamilyFindForm() {
+        this.domain.partFamilyFindForm.loadComponent()
+        .then( component => {
+            component.showFindForm(false);
+        });
+    }
+    partFamilyFindFormGridClickOK(data) {
+        this.previewCriteriaFields.partFamily = data[0].partFamily;
+      
+    }
 
     openKeyDataManufacturerFindForm(index) {
         let data = this.currentKeyDataResults[index];
@@ -884,9 +913,11 @@ export class RiMaintenanceCommonController extends BaseComponentController {
         this.currentSelectedKeyData = data;
         this.currentSelectedKeyDataIndex = index;
         this.changeSelectedKeyData();
-        //TODO
-        // openManufacturerFindForm(this);
-        // angular.element('#manufacturerQuery').modal('show');
+        //todo
+        // this.KeyDataManufacturerFindForm.loadComponent()
+        // .then( component => {
+        //     component.showFindForm(false);
+        // });
     }
 
     // Purchasing Details
@@ -906,9 +937,9 @@ export class RiMaintenanceCommonController extends BaseComponentController {
             } else {
                 this.clauseList = data.clauseList ? data.clauseList : [];
                 this.riPoLineItem = data.riPoLineItem;
-                //TODO
-               // this.purchasingDetailsConfig = this.getPurchasingDetailGridConfig();
-                //angular.element('#purchasingDetails').modal('show');
+               
+               this.purchasingDetailsConfig = this.getPurchasingDetailGridConfig();
+                ($(this.domain.purchasingDetails.nativeElement) as any).modal('show');
                 this.loadPoLineNotes();
                 this.loadPoHeaderNotes();
                 if (this.clauseList[0]) {
@@ -931,25 +962,25 @@ export class RiMaintenanceCommonController extends BaseComponentController {
     }
 
     getPurchasingDetailGridConfig() {
-        //TODO
-        // let gridConfig = new GridController().getGridDefaultConfig();
-        // gridConfig.columns = this.riMaintenanceService.getPurchasingDetailsColumns(this.vari[0]);
-        // gridConfig.columnAutoWidth = true;
-        // gridConfig.onContentReady = (e) => {
-        //     //TODO
-        //     // let dataGrid = getGridInstance(this.RIPurchasingDetailsGridContainer);
-        //     // let keys = dataGrid.getSelectedRowKeys();
-        //     // if (keys.length == 0) {
-        //     //     e.component.selectRowsByIndexes(0);
-        //     // }
-        // };
-        // gridConfig.onRowClick = (e) => {
-        //     if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
-        //         this.loadClauseIdNotes(e.data);
-        //     }
-        // };
-        // gridConfig.height = 200;
-        // return gridConfig;
+        
+        let gridConfig = GridComponent.getGridDefaultConfig(this.RIPurchasingDetailsGridContainer); ;
+        gridConfig.columns = this.riMaintenanceService.getPurchasingDetailsColumns(this.vari[0]);
+        gridConfig.columnAutoWidth = true;
+        gridConfig.onContentReady = (e) => {
+          
+            let dataGrid = this.domain.RIPurchasingDetailsGrid.getGridInstance();
+            let keys = dataGrid.getSelectedRowKeys();
+            if (keys.length == 0) {
+                e.component.selectRowsByIndexes([0]);
+            }
+        };
+        gridConfig.onRowClick = (e) => {
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                this.loadClauseIdNotes(e.data);
+            }
+        };
+        gridConfig.height = 200;
+        return gridConfig;
     }
 
     loadClauseIdNotes(clause) {
@@ -1065,44 +1096,45 @@ export class RiMaintenanceCommonController extends BaseComponentController {
 
     getEditorConfigClauseNote() {
         //TODO
-        // let self = this;
-        // let editorConfig = this.getDefaultHtmlEditorConfig();
-        // editorConfig.height = 250;
+       
+        let editorConfig = getDefaultHtmlEditorConfig();
+        editorConfig.height = 250;
         // editorConfig.readOnly = 'true';
         // editorConfig.bindingOptions = {
         //     "value":    'vm.clauseIdNotesText',
         //     "readOnly": 'true',
         //     "disabled": 'false'
         // };
-        // return editorConfig;
+        setHtmlConfigToComponent(this.domain.clauseIdNotesTextHtmlEditorComponent, editorConfig);
     }
 
     getEditorConfigLineNotes() {
         //TODO
-        // let self = this;
-        // let editorConfig = this.getDefaultHtmlEditorConfig();
-        // editorConfig.height = 250;
-        // editorConfig.readOnly = 'true';
+        let self = this;
+        let editorConfig = getDefaultHtmlEditorConfig();
+        editorConfig.height = 250;
+        //editorConfig.readOnly = 'true';
         // editorConfig.bindingOptions = {
         //     "value":    'vm.poLineText',
         //     "readOnly": 'true',
         //     "disabled": 'false'
         // };
-        // return editorConfig;
+        setHtmlConfigToComponent(this.domain.poLineTextHtmlEditorComponent, editorConfig);
     }
 
     getEditorConfigHeaderNotes() {
         //TODO
-        // let self = this;
-        // let editorConfig = this.getDefaultHtmlEditorConfig();
-        // editorConfig.height = 250;
+     
+        let editorConfig = getDefaultHtmlEditorConfig();
+        editorConfig.height = 250;
         // editorConfig.readOnly = 'true';
         // editorConfig.bindingOptions = {
         //     "value":    'vm.poLineHeaderText',
         //     "readOnly": 'true',
         //     "disabled": 'false'
         // };
-        // return editorConfig;
+        //return editorConfig;
+        setHtmlConfigToComponent(this.domain.poLineHeaderTextHtmlEditorComponent, editorConfig);
     }
 }
 
