@@ -19,7 +19,7 @@ export class BusinessUnitPoDetailCommonController extends BaseComponentControlle
     
     screenIsViewOnly: boolean;
 
-    constructor(name: string,private  businessUnitPoDetailService: BusinessUnitPoDetailService,
+    constructor(name: string,public  businessUnitPoDetailService: BusinessUnitPoDetailService,
         public domain: BusinessUnitPoDetailDomain,public businessSetupDomain: BusinessUnitSetupDomain,
         tipSharedService: TipSharedService) {
         super(name, tipSharedService.dataService, tipSharedService.uiRouter, domain, tipSharedService);

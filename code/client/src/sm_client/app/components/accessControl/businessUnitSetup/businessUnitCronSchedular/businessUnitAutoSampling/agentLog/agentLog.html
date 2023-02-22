@@ -1,7 +1,7 @@
 <div class=" white-bk" style="padding:20px">
     <div class="row margin-btn-rows">
       <div class="col-md-9" style="text-align:right; padding-top:8px">
-          <label class="wrap-lablel" attr.title="{{vari[0].AGENT_STATUS}}">{{vari[0].AGENT_STATUS}}</label>
+          <!-- <label class="wrap-lablel" attr.title="{{vari[0].AGENT_STATUS}}">{{vari[0].AGENT_STATUS}}</label> -->
       </div>
       <div class="col-md-2">
           <input class="form-control" [disabled]="true" [(ngModel)]="domain.agentData.agentStatus"/>    
@@ -11,14 +11,18 @@
       </div>
     </div>
     <div class="row">
-      <div class="col-xs-12">
-        <tipgrid
-            gridcontainer="gridAgentLogContainer"
-            gridconfig="gridAgentLogConfig"
-            lang="vari[0]">
-        </tipgrid>
+     
+        <tip-grid-angular
+        [gridContainer]="gridAgentLogContainer"
+        [gridConfig]="gridAgentLogConfig"
+        [stateGenericName]="gridAgentLogGenericName"
+        [gridHelper]="agentLogGridHelper"
+        [lang]="vari[0]"
+        [results]="data"
+        >
+        </tip-grid-angular>
       </div>
-    </div>
+
     <div class="row">
       <div class="col-md-12 text-left">
         <button class="btn btn-default"
@@ -33,5 +37,6 @@
         >{{vari[0].RUN_ONCE}}</button>
       </div>
     </div>
-  </div>
+    </div>
+
   

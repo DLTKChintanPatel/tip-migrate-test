@@ -19,7 +19,7 @@ export class BusinessUnitRiRoutingsCommonController extends BaseComponentControl
     
     screenIsViewOnly: boolean;
 
-    constructor(name: string,private  businessUnitRiRoutingsService: BusinessUnitRiRoutingsService,
+    constructor(name: string,public  businessUnitRiRoutingsService: BusinessUnitRiRoutingsService,
         public domain: BusinessUnitRiRoutingsDomain,public businessSetupDomain: BusinessUnitSetupDomain,
         tipSharedService: TipSharedService) {
         super(name, tipSharedService.dataService, tipSharedService.uiRouter, domain, tipSharedService);

@@ -2,6 +2,7 @@ import { CommonModule } from "@angular/common";
 import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
 import { UIRouterModule } from "@uirouter/angular";
+import { AgentLogModule } from "./agentLog/agentLog.module";
 import { BusinessUnitAutoSamplingComponent } from "./businessUnitAutoSampling.component";
 import { businessUnitAutoSamplingState } from "./businessUnitAutoSampling.state";
 
@@ -11,6 +12,7 @@ import { businessUnitAutoSamplingState } from "./businessUnitAutoSampling.state"
     imports: [
         CommonModule,
         FormsModule,
+        AgentLogModule,
         UIRouterModule.forChild({
             states: [
                 businessUnitAutoSamplingState
@@ -20,4 +22,4 @@ import { businessUnitAutoSamplingState } from "./businessUnitAutoSampling.state"
     declarations: [ BusinessUnitAutoSamplingComponent ]
 })
 
-export class BusinessUnitAutoSamplingModule {};
+export class BusienssUnitAutoSamplingModule {};

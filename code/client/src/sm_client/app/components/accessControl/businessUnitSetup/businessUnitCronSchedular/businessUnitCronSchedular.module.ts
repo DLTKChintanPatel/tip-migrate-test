@@ -5,8 +5,12 @@ import { CommonModule } from "@angular/common";
 import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
 import { UIRouterModule } from "@uirouter/angular";
+import { BusinessUnitSrMonthlyResultModule } from "./businessUnitSrMonthlyResult/businessUnitSrMonthlyResult.module";
+import { BusienssUnitAutoSamplingModule } from "./businessUnitAutoSampling/businessUnitAutoSampling.module";
 import { BusinessUnitCronSchedularComponent } from "./businessUnitCronSchedular.component";
 import { businessUnitCronSchedularState } from "./businessUnitCronSchedular.state";
+import { BusinessUnitDpmResultsModule } from "./BusinessUnitDpmResults/businessUnitDpmResults.module";
+import { BusinessUnitRiRoutingsModule } from "./businessUnitRiRoutings/businessUnitRiRoutings.module";
 
 
 
@@ -15,6 +19,10 @@ import { businessUnitCronSchedularState } from "./businessUnitCronSchedular.stat
     imports: [
         CommonModule,
         FormsModule,
+        BusienssUnitAutoSamplingModule,
+        BusinessUnitDpmResultsModule,
+        BusinessUnitRiRoutingsModule,
+        BusinessUnitSrMonthlyResultModule,
         UIRouterModule.forChild({
             states: [
                 businessUnitCronSchedularState

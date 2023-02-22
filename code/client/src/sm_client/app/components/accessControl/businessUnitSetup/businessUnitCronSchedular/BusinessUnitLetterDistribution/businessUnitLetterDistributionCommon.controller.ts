@@ -2,7 +2,7 @@ import BaseComponentController, { CleanUpEvents, StateTransitionInfo } from "src
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { BusinessUnitSetupDomain } from "../../businessUnitSetup.domain";
 import { BusinessUnitLetterDistributionDomain } from "./businessUnitLetterDistribution.domain";
-import { BusinessUnitLetterDistributionServiceService } from "./businessUnitLetterDistribution.service";
+import { BusinessUnitLetterDistributionService } from "./businessUnitLetterDistribution.service";
 import $log from 'hlog';
 import { AgentsInfoRequestDTO } from "src/sm_client/app/common/dataservice/dto/agentsInfoRequestDTO.model";
 import { ChangeAgentStatusRequestDTO } from "src/sm_client/app/common/dataservice/dto/changeAgentStatusRequestDTO.model";
@@ -17,7 +17,7 @@ export class BusinessUnitLetterDistributionCommonController extends BaseComponen
     
     screenIsViewOnly: boolean;
 
-    constructor(name: string,private businessUnitLetterDistributionService: BusinessUnitLetterDistributionServiceService,
+    constructor(name: string,public businessUnitLetterDistributionService: BusinessUnitLetterDistributionService,
         public domain: BusinessUnitLetterDistributionDomain,public businessSetupDomain: BusinessUnitSetupDomain,
         tipSharedService: TipSharedService) {
         super(name, tipSharedService.dataService, tipSharedService.uiRouter, domain, tipSharedService);
