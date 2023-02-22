@@ -4,6 +4,10 @@ import { QueryRequestDTO } from '../../common/dataservice/dto/queryRequestDTO.mo
 import { WorkOrderOperationsResponseDTO } from "../../common/dataservice/dto/workOrderOperationsResponseDTO.model";
 import { SFETraceableItemDTO } from "../../common/dataservice/dto/sFETraceableItemDTO.model";
 import { SfeWorkOrderDTO } from "../../common/dataservice/dto/sfeWorkOrderDTO.model";
+import { GOperation } from "../../common/dataservice/domain/gOperation.model";
+import { OpCritRequiredTools } from "../../common/dataservice/domain/opCritRequiredTools.model";
+import { TimeLapseOperationDataRequestDTO } from "../../common/dataservice/dto/timeLapseOperationDataRequestDTO.model";
+import { TipQaUiElement } from "../tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
 
 export type SfeListInfo<T> = {
     "queryType"?: string,
@@ -32,16 +36,33 @@ export interface ShopFloorWorkOrderStep extends WorkOrderOperationsResponseDTO {
 export interface ShopFloorOperationInfo {
     "woOperationStepRecord"?: ShopFloorWorkOrderStep;
     "isOperationReadOnly"?: boolean;
+    "operation"?: GOperation;
 }
 
 export type ShopFloorWorkOrderItem = SfeWorkOrderDTO & SFETraceableItemDTO & {
 
 }
 
-export type groupManagementCompletionStatus = {
-    stepSn: number,
-    status: string,
-    warningMsg: string,
-    failureMsg: string,
-    sfeWorkOrderGroupsPk: number,
+export type GroupManagementCompletionStatus = {
+    stepSn?: number,
+    status?: string,
+    warningMsg?: string,
+    failureMsg?: string,
+    sfeWorkOrderGroupsPk?: number,
+    skipWorkOrderSpecificInfoFromFailMsg?: boolean
+}
+
+export interface OpCritRequiredToolsExtended extends OpCritRequiredTools {
+    req_satisfied?: boolean;
+}
+
+export type CustomDataLevel = "P" | "O";
+
+export interface TimeLapseGridFetchInfo extends TimeLapseOperationDataRequestDTO {
+    timeLapseElemIdx: number;
+}
+
+export type SfeTipQaUiElement = TipQaUiElement & {
+    addedToCustomDTO: boolean;
+    isReadOnlyOrig: boolean;
 }
