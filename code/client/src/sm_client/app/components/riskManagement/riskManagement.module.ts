@@ -8,6 +8,7 @@ import { riskManagementState } from "./riskManagement.state";
 import { UIRouterModule } from "@uirouter/angular";
 import { RiskManagementComponent } from "./riskManagement.component";
 import { GridModule } from "../tipBasicComponents/grid/grid.module";
+import { RskListModule } from "./rsklist/rskList.module";
 
 @NgModule({
     imports: [
@@ -17,6 +18,7 @@ import { GridModule } from "../tipBasicComponents/grid/grid.module";
         TipInfoDrilldownModule,
         TipDownloadFileModule,
         DataSegmentFindFormModule,
+        RskListModule,
         UIRouterModule.forChild({
             states: [
               riskManagementState
