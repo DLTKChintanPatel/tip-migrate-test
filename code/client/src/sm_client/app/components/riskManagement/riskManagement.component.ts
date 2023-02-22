@@ -268,11 +268,6 @@ export class RiskManagementComponent extends RiskManagementCommonController impl
         this.domain.setIsRskUpdating(false);
     }
 
-    setOriginalCurrentRskRecord(): void {
-        let currentSelectedRow = lodash.cloneDeep(this.domain.selectedRskListRow);
-        this.domain.setOriginalCurrentSelectedRow(currentSelectedRow);
-    }
-
     deleteRskRecord(): void {
         this.messageDialogBoxService.show(this.vari[0].DELETE_RECORD_CONFIRM, this.enums.MESSAGE_DIALOG_BOX.YESNO).then((result) => {
             if (result == this.enums.MESSAGE_DIALOG_BOX.YES) {
@@ -478,65 +473,6 @@ export class RiskManagementComponent extends RiskManagementCommonController impl
         // To-do this.unsubscribeRskRecord();
     }
 
-    setCurrentRecord ( record ): Promise<any> {
-        this.cleanUpForPreviousRecord();
-        this.domain.selectedRskListRow = record;
-        this.setOriginalCurrentRskRecord();
-        this.domain.currentRskRecordIndex = this.domain.currentGridResults.indexOf(record);
-        this.domain.setRskData({});
-        return firstValueFrom(this.getRskData( record ))
-            .then( data => {
-                if ( data.message ) {
-                    this.showWarningMessage(data.message);
-                } else if ( data.rskRecord ) {
-                    this.setRskDataInScreen(data);
-                    this.getPotentialAreasOfImpactList();
-                    this.domain.dispatchEvent( this.BROADCAST_MESSAGES.RSK_RECORD_CHANGED );
-                }
-            } );
-    }
-
-    getRskData(record) {
-        let params: RiskManagementRequestDTO = {
-            "businessUnit": this.userData.businessUnit,
-            "rsksn":        record.rsksn,
-        };
-        return this.riskManagementService.getRskData( params );
-    }
-
-    getRskAuxiliaryData (): void {
-        let params: BaseRequestDTO = {
-            "businessUnit": this.userData.businessUnit
-        };
-        this.riskManagementService.getRskAuxiliaryData(params).subscribe(data => {
-            if (data.message) {
-                this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
-            } else {
-                this.domain.categoryList = data.categoryList ? data.categoryList : [];
-                if (data.rskPwadmin) {
-                    this.domain.rskPwadmin = data.rskPwadmin;
-                }
-            }
-        });
-    }
-
-    getPotentialAreasOfImpactList(): void {
-        let params: PotentialAreasOfImpactRequestDTO = {
-            "businessUnit": this.userData.businessUnit,
-            "rStatus":      "A",
-            "rskType":      this.domain.rskData.rskType.type
-        };
-        this.angularDataService.getPotentialAreasOfImpactList( params )
-            .subscribe( data => {
-                $log.info( 'getPotentialAreasOfImpactList: ', data );
-                if ( data.message ) {
-                    this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
-                } else {
-                    this.domain.potentialAreasOfImpactList = lodash.sortBy(data.potentialAreasOfImpactList, [ 'potAreaOfImpactName' ]);
-                }
-            } );
-    }
-
     subscriptionEnabled (): boolean {
         return this.domain.getRskRecord() && this.domain.getRskRecord().rsksn && this.domain.rskPwadmin 
                     && (this.domain.rskPwadmin.allowSubscribeOwnLogin === 'T' || this.domain.rskPwadmin.allowSubscribeAllLogin === 'T');
@@ -560,9 +496,6 @@ export class RiskManagementComponent extends RiskManagementCommonController impl
     }
 
     /**Called when user click on Ok button in data segment find form*/
-
-
-
     allowReverse() {
         let row = this.domain.getRskRecord();
         if (!row) {
@@ -681,29 +614,6 @@ export class RiskManagementComponent extends RiskManagementCommonController impl
             this.domain.rskPwadmin && this.domain.rskPwadmin.alwReassign == 'T' &&
             this.domain.selectedRskListRow && this.domain.selectedRskListRow.rsksn > 0
         );
-    }
-
-    getDefaultContacts( rskRecord): void {
-        if ( rskRecord && rskRecord.rskSupplier ) {
-            let params: SupplierDefaultContactRequestDTO = {
-                "supplier":     rskRecord.rskSupplier,
-                "siteCode":     isNullOrEmpty( rskRecord.siteCode ) ? this.userData.businessUnitObj.defaultSiteCode : rskRecord.siteCode,
-                "businessUnit": rskRecord.businessUnit
-            };
-            this.riskManagementService.getSupplierDefaultContacts(params).subscribe(data => {
-                if (data.message) {
-                    this.warningMessage = data.message;
-                    showModal('#warningMessRsk');
-                } else {
-                    if (data.contactList.length > 0) {
-                        this.domain.defaultContacts[0] = data.contactList[0];
-                        if (data.contactList[1]) {
-                            this.domain.defaultContacts[1] = data.contactList[1];
-                        }
-                    }
-                }
-            });
-        }
     }
 
     reassignRskPrompt() {

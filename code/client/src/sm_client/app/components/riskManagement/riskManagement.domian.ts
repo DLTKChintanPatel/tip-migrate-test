@@ -70,6 +70,7 @@ export class RiskManagementDomain extends EventQueueService<RskDomainEvents,any>
     rskTaskPlanGridData: any[];
     potentialAreasOfImpactList: RskPotAreaOfImpact[];
     infoDrillDown = new LazyLoadedChildHelper<TipInfoDrilldownComponent>();
+    showDetailed: boolean;
     constructor () {
         super();
         this.userData = {};
@@ -113,6 +114,7 @@ export class RiskManagementDomain extends EventQueueService<RskDomainEvents,any>
         this.showDetail = false;
         this.allAttachmentBarSettings = [];
         this.processingGridDataEdited = false;
+        this.showDetailed = false;
     }
 
     getProcessEnabled () {
