@@ -25,6 +25,11 @@ export class RskTypeVoidRevisionReassignmentComponent extends RskTypeCommonContr
         super.onDestroy();
     }
 
+    rvrsCmntPrmptValueModified(): void {
+        this.domain.currentSelectedRecord.forceReverseComment = "F";
+        this.dataModified();
+    }
+
     reasCmntPrmptValueModified(): void {
         this.domain.currentSelectedRecord.forceReassignComment = "F";
         this.dataModified();

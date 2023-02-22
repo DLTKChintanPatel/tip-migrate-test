@@ -71,7 +71,7 @@
                             <div class="col-sm-12 text-right">
                                 <label>{{vari[0].WHEN_REVERSING_THIS_DOCUMENT_TYPE_PROMPT_USER_FOR_COMMENT_INPUT}}</label>
                                 <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]= "domain.isScreenReadOnly" 
-                                    (ngModelChange)="dataModified()" [(ngModel)]="domain.currentSelectedRecord.rvrsCmntPrmpt" 
+                                    (ngModelChange)="rvrsCmntPrmptValueModified()" [(ngModel)]="domain.currentSelectedRecord.rvrsCmntPrmpt" 
                                     (focus)="helpModalListener(vari[0].WHEN_REVERSING_THIS_DOCUMENT_TYPE_PROMPT_USER_FOR_COMMENT_INPUT, 'When_Reversing_or_Reassigning', '8dfd9847dd26c120ae63c77f3908751d3b1ee8af800c889563d39b472977af5d:8')"/>
                             </div>
                         </div>

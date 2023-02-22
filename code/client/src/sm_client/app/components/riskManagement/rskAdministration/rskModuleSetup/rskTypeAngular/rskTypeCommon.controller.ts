@@ -22,8 +22,8 @@ export class RskTypeCommonController extends BaseComponentController {
     }
 
     setAccess(): void {
-        if (this.userData.menuAccessMap.RSKfrmRskType1124 && this.userData.menuAccessMap.RSKfrmRskType1124.accessType == 'E' &&
-            this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.businessUnit == this.userData.businessUnit) {
+        if (this.userData?.menuAccessMap?.RSKfrmRskType1124?.accessType == 'E' &&
+            this.domain.currentSelectedRecord?.businessUnit == this.userData?.businessUnit) {
             this.domain.isScreenReadOnly = this.domain.showHistory;
         } else {
             this.domain.isScreenReadOnly = true;
@@ -101,7 +101,7 @@ export class RskTypeCommonController extends BaseComponentController {
     checkShouldPreventStateChange(transitionInfo?: StateTransitionInfo): boolean {
          let shouldPreventStateChange = false;
         let relationTabList = [ 'rskTypeRelApprovalGroup', 'rskTypeRelProcessReport', 'rskTypeRelPotentialAreasOfImpact', 'rskTypeRelCaType' ];
-        let rskTypeTabListWithoutListAndUiConfigTab = [ 'rskTypeActivation', 'rskTypeComments', 'rskEscalation', 'rskTypeVoidRevisionReassignment' ];
+        let rskTypeTabListWithoutListAndUiConfigTab = [ 'rskTypeActivation', 'rskTypeComments', 'rskTypeEscalation', 'rskTypeVoidRevisionReassignment' ];
         let allowedState = [ 'app.rsktype.rsktypeactivation', 'app.rsktype.rsktypenotifications.rsktypeescalation', 'app.rsktype.rsktypevoidrevisionreassignment', 'app.rsktype.rsktypecomments' ];
         if (relationTabList.indexOf(this.name) != -1) {
             shouldPreventStateChange = this.domain.relationDataEdited;

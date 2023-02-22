@@ -41,11 +41,15 @@
                 <div class="row">
                     <div class="col-sm-4" attr.title="{{ vari[0].ADD_AUTHOR_AS_APPROVAL_ROW }}">
                         <label>{{vari[0].WAITING_APPROVAL}}</label>
-                        <div dx-check-box="{bindingOptions: {disabled: 'domain.isScreenReadOnly'}}" (ngModelChange)="dataModified()" [(ngModel)]="domain.currentSelectedRecord.autoAssignAuthorWa" (focus)="helpModalListener(vari[0].WAITING_APPROVAL, 'Waiting_Approval')" ></div>
+                        <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]= "domain.isScreenReadOnly" 
+                            (ngModelChange)="dataModified()" [(ngModel)]="domain.currentSelectedRecord.autoAssignAuthorWa" 
+                            (focus)="helpModalListener(vari[0].WAITING_APPROVAL, 'Waiting_Approval')"/>
                     </div>
                     <div class="col-sm-4">
                         <label>{{vari[0].WAITING_CLOSE}}</label>
-                        <div dx-check-box="{bindingOptions: {disabled: 'domain.isScreenReadOnly'}}" (ngModelChange)="dataModified()" [(ngModel)]="domain.currentSelectedRecord.autoAssignAuthorWcl" (focus)="helpModalListener(vari[0].WAITING_CLOSE, 'Waiting_Close')" ></div>
+                        <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]= "domain.isScreenReadOnly" 
+                            (ngModelChange)="dataModified()" [(ngModel)]="domain.currentSelectedRecord.autoAssignAuthorWcl" 
+                            (focus)="helpModalListener(vari[0].WAITING_CLOSE, 'WAITING_CLOSE')"/>
                     </div>
                 </div>
             </fieldset>
@@ -54,13 +58,17 @@
                 <div class="row equal-margin">
                     <div class="col-sm-12">
                         <label>{{vari[0].RESTRICT_TASK_COMPLETION_TO_THE_ASSIGNED_TO_LOGIN_ID_OR_APPROVAL_GROUP}}</label>
-                        <div dx-check-box="{bindingOptions: {disabled: 'domain.isScreenReadOnly'}}" (ngModelChange)="dataModified()" [(ngModel)]="domain.currentSelectedRecord.restrictTaskCompletion" (focus)="helpModalListener(vari[0].RESTRICT_TASK_COMPLETION_TO_THE_ASSIGNED_TO_LOGIN_ID_OR_APPROVAL_GROUP, 'Restrict_Task_Comlpetion_To')" ></div>
+                        <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]= "domain.isScreenReadOnly" 
+                            (ngModelChange)="dataModified()" [(ngModel)]="domain.currentSelectedRecord.restrictTaskCompletion" 
+                            (focus)="helpModalListener(vari[0].RESTRICT_TASK_COMPLETION_TO_THE_ASSIGNED_TO_LOGIN_ID_OR_APPROVAL_GROUP, 'Restrict_Task_Comlpetion_To')"/>
                     </div>
                 </div>
                 <div class="row equal-margin">
                     <div class="col-sm-12">
                         <label>{{vari[0].ALLOW_EDITING_OF_DETAIL_TASK_PLANNING_DATE_COMPLETED}}</label>
-                        <div dx-check-box="{bindingOptions: {disabled: 'domain.isScreenReadOnly'}}" (ngModelChange)="dataModified()" [(ngModel)]="domain.currentSelectedRecord.editTaskPlanDateComplete" (focus)="helpModalListener(vari[0].ALLOW_EDITING_OF_DETAIL_TASK_PLANNING_DATE_COMPLETED, 'Allow_Editing_Of_Detail_Task_Planning')" ></div>
+                        <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]= "domain.isScreenReadOnly" 
+                            (ngModelChange)="dataModified()" [(ngModel)]="domain.currentSelectedRecord.editTaskPlanDateComplete" 
+                            (focus)="helpModalListener(vari[0].ALLOW_EDITING_OF_DETAIL_TASK_PLANNING_DATE_COMPLETED, 'Allow_Editing_Of_Detail_Task_Planning')"/>
                     </div>
                 </div>
             </fieldset>
@@ -69,8 +77,10 @@
                 <div class="row equal-margin">
                     <div class="col-sm-12">
                         <label>{{vari[0].ACTIVATE_PARALLEL_EMAIL_APPROVAL_NOTIFICATION}}</label>
-                        <div dx-check-box="{bindingOptions: {disabled: 'domain.isScreenReadOnly'}}" (ngModelChange)="dataModified()" [(ngModel)]="domain.currentSelectedRecord.activateParallelEmails"  (focus)="helpModalListener(vari[0].ACTIVATE_PARALLEL_EMAIL_APPROVAL_NOTIFICATION, 'Activate_Parallel_Email_Approval_Not')"></div>
-                     </div>
+                        <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]= "domain.isScreenReadOnly" 
+                            (ngModelChange)="dataModified()" [(ngModel)]="domain.currentSelectedRecord.activateParallelEmails" 
+                            (focus)="helpModalListener(vari[0].ACTIVATE_PARALLEL_EMAIL_APPROVAL_NOTIFICATION, 'Activate_Parallel_Email_Approval_Not')"/>
+                    </div>
                 </div>
             </fieldset>
             <div class="row">

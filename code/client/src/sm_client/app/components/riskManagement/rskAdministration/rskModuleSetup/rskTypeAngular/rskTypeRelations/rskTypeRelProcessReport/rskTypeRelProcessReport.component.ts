@@ -2,7 +2,6 @@
 import $log from 'hlog';
 import lodash from 'lodash';
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
-import { UIRouter } from '@uirouter/angular';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { RskTypeRelProcessReportService } from './rskTypeRelProcessReport.service';
 import { RskTypeService } from '../../rskType.svc';
@@ -10,7 +9,6 @@ import { RskTypeDomain } from '../../rskType.domain';
 import { RskTypeCommonController } from '../../rskTypeCommon.controller';
 import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
-import { ValueChangedEvent } from 'devextreme/ui/text_box';
 import { RskTypeRptTypeRel } from 'src/sm_client/app/common/dataservice/domain/RskTypeRptTypeRel.model';
 import { RelationTabInterface } from 'src/sm_client/app/interfaces/relationTabInterfaces/relationTab.interface';
 import { GenericRelationTabUtils } from 'src/sm_client/app/components/common/genericRelationTabUtils/genericRelationTab.utils';
@@ -156,10 +154,10 @@ export class RskTypeRelProcessReport extends RskTypeCommonController implements 
         };
 
         gridConfig.onEditorPreparing = (e) => {
-            if (e.parentType == 'dataRow' && e.dataField == 'rskRptType') {
+            if (e.parentType == 'dataRow' && e.dataField == 'reportSetupType') {
                 e.editorOptions.onValueChanged = (args) => {
                     $log.info('onValueChanged', args);
-                    e.row.data.rskRptType = args.value;
+                    e.row.data.reportSetupType = args.value;
                     this.domain.relationDataEdited = true;
                 };
             }
@@ -235,7 +233,7 @@ export class RskTypeRelProcessReport extends RskTypeCommonController implements 
 
     openDeleteRelationConfirmation(): void {
         this.showMessage("DELETE_RECORD_CONFIRM", MESSAGE_DIALOG_BOX.YESNO).then(response => {
-            if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+            if (response == MESSAGE_DIALOG_BOX.YES) {
                 this.deleteRelation();
             }
         });

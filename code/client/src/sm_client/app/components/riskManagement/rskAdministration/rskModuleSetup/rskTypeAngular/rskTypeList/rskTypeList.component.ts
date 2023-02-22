@@ -42,7 +42,6 @@ export class RskTypeListComponent extends RskTypeCommonController implements OnI
         });
 
         this.subscribeToEventQueueService(this.domain, "RSK_SHOW_HISTORY_CHANGED", () => {
-            this.clearSortAndFilter();
             this.rskTypeListGridDataSource.refreshMapSource();
             this.handleGridColumnOnRskShowHistoryChanged();
             this.changeSelectedRow();
@@ -87,7 +86,6 @@ export class RskTypeListComponent extends RskTypeCommonController implements OnI
                 if (data.rskTypeList) {
                     this.domain.rskTypeGridData = lodash.cloneDeep(data.rskTypeList);
                     this.domain.rskTypeGridResults = lodash.cloneDeep(data.rskTypeList);
-
                 } else {
                     this.domain.rskTypeGridData = [];
                     this.domain.rskTypeGridResults = [];
@@ -165,14 +163,5 @@ export class RskTypeListComponent extends RskTypeCommonController implements OnI
                 GridHelper.scrollToSelectedListRowAndPage(dataGrid,  this.domain.currentRecordIndex, this.domain.currentSelectedRecord);
             }, 0);
         });
-    }
-
-    clearSortAndFilter(): void {
-        let dataGrid = this.dataGrid.getGridInstance();
-        if (dataGrid) {
-            dataGrid.clearSorting();
-            dataGrid.clearFilter();
-            this.rskTypeListGridHelper.flashSelectedGridConfig();
-        }
     }
 }

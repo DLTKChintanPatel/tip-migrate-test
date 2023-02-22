@@ -60,6 +60,12 @@ export class RskTypeRelCaType extends RskTypeCommonController implements OnInit,
         this.selectedRelationIndex = 0;
         this.isCreatingNewRelation = false;
         this.domain.relationDataEdited = false;
+        this.riskImpactList = [
+            this.getVariMessage('RISK_IMPACT_LOW'),
+            this.getVariMessage('RISK_IMPACT_MEDIUM'),
+            this.getVariMessage('RISK_IMPACT_HIGH'),
+            this.getVariMessage('RISK_IMPACT_EXTREME')
+        ]
         this.setEditingAccess();
 
         this.subscribeToEventQueueService(this.domain, "LANGUAGE_READY", () => {
@@ -250,7 +256,7 @@ export class RskTypeRelCaType extends RskTypeCommonController implements OnInit,
 
     openDeleteRelationConfirmation(): void {
         this.showMessage("DELETE_RECORD_CONFIRM", MESSAGE_DIALOG_BOX.YESNO).then(response => {
-            if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+            if (response == MESSAGE_DIALOG_BOX.YES) {
                 this.deleteRelation();
             }
         });

@@ -9,7 +9,7 @@ import { LocalizationServiceType } from "src/sm_client/app/common/localizationSe
 import { MESSAGE_DIALOG_BOX } from "src/sm_client/app/components/common/enums-angular";
 import { TipAttachmentBarComponent } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import { isNullOrEmpty, isNullOrEmptyString, isNullOrEmptyZeroAsNotNull } from "src/sm_client/app/utils/objectUtils";
+import { isNullOrEmpty, isNullOrEmptyString, isNullOrEmptyZeroAsNotNull, isObjectNullOrEmpty } from "src/sm_client/app/utils/objectUtils";
 import { RskTypeDomain } from "./rskType.domain";
 import { RskTypeService } from "./rskType.svc";
 import { RskTypeCommonController } from "./rskTypeCommon.controller";
@@ -102,6 +102,7 @@ export class RskTypeComponent extends RskTypeCommonController implements OnInit,
     createNewRskType(): void {
         this.domain.newRecord = true;
         this.domain.currentSelectedRecord = this.domain.getNewRecord(this.userData);
+        this.setAccess();
         this.navigateToActivationTab();
         this.dataModified();
     }
@@ -136,20 +137,24 @@ export class RskTypeComponent extends RskTypeCommonController implements OnInit,
     }
 
     removeFromGrid(): void {
-        let index: number = this.domain.rskTypeGridData.findIndex(row => row.type == this.domain.currentSelectedRecord.type && row.businessUnit == this.domain.currentSelectedRecord.businessUnit);
-        if (index != -1) {
-            this.domain.rskTypeGridData.splice(index, 1);
-        }
-        if (this.domain.rskTypeGridResults.length > 0) {
-            this.domain.rskTypeGridResults.splice(this.domain.currentRecordIndex, 1);
-            if (this.domain.currentRecordIndex > 0) {
-                this.domain.currentRecordIndex--;
+        if (this.domain.rskTypeGridData.length > 0) {
+            let index = this.domain.rskTypeGridData.findIndex(item => item.type === this.domain.currentSelectedRecord.type);
+            if (index != -1) {
+                this.domain.rskTypeGridData.splice(index, 1);
+                index = this.domain.rskTypeGridResults.findIndex(item => item.type === this.domain.currentSelectedRecord.type);
+                this.domain.rskTypeGridResults.splice(index, 1);
+                if (this.domain.rskTypeGridResults.length > 0) {
+                    if (this.domain.rskTypeGridResults.length == index) {
+                        index--;
+                    }
+                    this.domain.currentRecordIndex = index;
+                    this.domain.currentSelectedRecord = this.domain.rskTypeGridResults[this.domain.currentRecordIndex];
+                    this.domain.dispatchEvent('RSK_TYPE_RECORD_DELETED');
+                } else {
+                    this.domain.currentRecordIndex = -1;
+                    this.domain.currentSelectedRecord = {};
+                }
             }
-            this.domain.currentSelectedRecord = lodash.cloneDeep(this.domain.rskTypeGridResults[this.domain.currentRecordIndex]);
-            this.domain.currentSelectedRecordOriginalData = lodash.cloneDeep(this.domain.currentSelectedRecord);
-
-            this.domain.clearFlags();
-            this.domain.dispatchEvent('RSK_TYPE_RECORD_DELETED');
         }
     }
 
@@ -272,7 +277,7 @@ export class RskTypeComponent extends RskTypeCommonController implements OnInit,
 
     toggleHistory(): void {
         if (!this.domain.showHistory) {
-            if (this.domain.currentSelectedRecord) {
+            if (!isObjectNullOrEmpty(this.domain.currentSelectedRecord)) {
                 let params: RskTypeRequestDTO = {
                     "type":         this.domain.currentSelectedRecord.type,
                     "businessUnit": this.domain.currentSelectedRecord.businessUnit

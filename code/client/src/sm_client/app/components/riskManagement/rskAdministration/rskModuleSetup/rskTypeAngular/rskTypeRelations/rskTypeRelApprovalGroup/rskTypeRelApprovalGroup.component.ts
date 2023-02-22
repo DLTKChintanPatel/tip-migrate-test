@@ -42,6 +42,7 @@ export class RskTypeRelApprovalGroup extends RskTypeCommonController implements 
     gridContainer: string;
     gridContainerGenericName: string;
     thisContext = this;
+    isAddingApprovalGroupRelation: boolean;
     reassigneeFindForm = new LazyLoadedChildHelper<ReassigneeFindFormComponent>();
     @ViewChild(ReassigneeFindFormComponent) set reassigneeFindFormInit(element: ReassigneeFindFormComponent) {
         this.reassigneeFindForm.componentSetter(element);
@@ -61,6 +62,7 @@ export class RskTypeRelApprovalGroup extends RskTypeCommonController implements 
         this.selectedRelationIndex = 0;
         this.isCreatingNewRelation = false;
         this.domain.relationDataEdited = false;
+        this.isAddingApprovalGroupRelation = true;
         this.setEditingAccess();
 
         this.subscribeToEventQueueService(this.domain, "LANGUAGE_READY", () => {
@@ -279,7 +281,6 @@ export class RskTypeRelApprovalGroup extends RskTypeCommonController implements 
                             this.focusOnGridCell(this.dataGrid.getGridInstance(), this.selectedRelationIndex, "groupId");
                         });
                     }
-                    this.showMessage(data.message, MESSAGE_DIALOG_BOX.OK);
                 } else {
                     let index: number = this.gridData.indexOf(this.selectedRelation);
                     if (index != -1) {
@@ -298,7 +299,7 @@ export class RskTypeRelApprovalGroup extends RskTypeCommonController implements 
 
     openDeleteRelationConfirmation(): void {
         this.showMessage("DELETE_RECORD_CONFIRM", MESSAGE_DIALOG_BOX.YESNO).then(response => {
-            if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+            if (response == MESSAGE_DIALOG_BOX.YES) {
                 this.deleteRelation();
             }
         });

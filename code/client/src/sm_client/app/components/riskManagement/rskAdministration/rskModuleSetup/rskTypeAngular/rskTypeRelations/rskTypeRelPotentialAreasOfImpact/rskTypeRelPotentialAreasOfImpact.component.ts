@@ -40,7 +40,7 @@ export class RskTypeRelPotentialAreasOfImpact extends RskTypeCommonController im
     gridConfig: TipGridConfig<RskTypePotAreaOfImpactRelDTO>;
     gridContainer: string;
     gridContainerGenericName: string;
-    rskTypeAreaOfImpactData: any[];
+    rskTypeAreaOfImpactData: string[];
     potentialAreasOfImpactFindForm = new LazyLoadedChildHelper<PotentialAreasOfImpactFindFormComponent>();
     @ViewChild(PotentialAreasOfImpactFindFormComponent) set reassigneeFindFormInit(element: PotentialAreasOfImpactFindFormComponent) {
         this.potentialAreasOfImpactFindForm.componentSetter(element);

@@ -11,7 +11,7 @@ import { RskTypeIntegrationService } from "./rskTypeIntegration.svc";
 	templateUrl: './rskTypeIntegration.html'
 })
 export class RskTypeIntegrationComponent extends RskTypeCommonController implements OnInit, OnDestroy {
-    nmpOptions: { id: string; name: any; }[];
+    nmpOptions: { id: string; name: string; }[];
     
     constructor(public rskTypeIntegrationService: RskTypeIntegrationService, domain: RskTypeDomain, rskTypeService: RskTypeService, tipSharedService: TipSharedService) {
         super("rskTypeIntegration", domain, rskTypeService, tipSharedService);
