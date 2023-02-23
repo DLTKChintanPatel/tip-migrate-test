@@ -14,7 +14,7 @@ DECLARE @res int
 
 select @filename = 'm230223a'
 
-execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.0.0.13';
+execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.0.0.17';
 if @res = 1
 Begin
   PRINT 'skipped ' + @filename 
@@ -32,7 +32,6 @@ Begin
 	WHERE BEFORE_STAT = '-'
 	AND AFTER_STAT = 'NEW'
 	AND PREV_ACTION_DATE IS NULL;
-
 
 	-- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again
