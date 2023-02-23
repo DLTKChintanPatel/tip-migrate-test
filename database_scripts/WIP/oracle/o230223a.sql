@@ -13,10 +13,6 @@ DECLARE
   filename varchar(10);
   res NUMBER;
   
-  ncAgingPk NUMBER(10,0);
-  actionDate DATE;
-  CURSOR curs IS SELECT NC_AGING_PK, ACTION_DATE FROM NC_AGING WHERE BEFORE_STAT = '-' AND AFTER_STAT = 'NEW' AND PREV_ACTION_DATE IS NULL;
-  
 BEGIN
   filename := 'o230223a';
   res := update_begin_step(filename, '10.0.0.16');
@@ -34,17 +30,11 @@ BEGIN
 		
 	  
 	  BEGIN
-	  OPEN curs;
-		LOOP
-			FETCH curs INTO ncAgingPk, actionDate;
-			EXIT WHEN curs%notFound;
-		
-			UPDATE NC_AGING
-			SET PREV_ACTION_DATE = actionDate
-			WHERE NC_AGING_PK = ncAgingPk;
-			
-		END LOOP;
-	  CLOSE curs;
+		UPDATE NC_AGING
+		SET PREV_ACTION_DATE = ACTION_DATE
+		WHERE BEFORE_STAT = '-'
+		AND AFTER_STAT = 'NEW'
+		AND PREV_ACTION_DATE IS NULL;
 	  END;
       
 	  -- ----------------------------------------------------------------------
