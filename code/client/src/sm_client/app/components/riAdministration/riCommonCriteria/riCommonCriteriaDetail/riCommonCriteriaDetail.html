@@ -1,941 +1,878 @@
+<!-- --ignore-html-conversion -->
 <div id="specificCritDetailScreen" class=" white-bk" style="padding:20px">
-        <div class="row margin-btn-rows">   
-            <div class="col-md-3">
-                <label class="wrap-lablel" style="width:160px;"  ng-attr-title="{{vm.vari[0].SPECIFIC_CRIT_CODE}}">{{vm.vari[0].COMMON_CRITERIA_CODE }}</label>
-                <input type="text" id="critCode" ng-disabled="!vm.domain.recordCreationInProcess" ng-model="vm.domain.selectedListRow.critCode" class="form-control"
-                ng-change="vm.dataChanged()" ng-class="{'required-field': vm.element.drawRedBorder}" capitalize="true" name="critCode" autocomplete="off" maxlength="20"
-                ng-focus="vm.helpModalListener(vm.vari[0].COMMON_CRITERIA_CODE, 'Common_Criteria_Code', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:0')" />
-            </div>
-            <div class="col-md-3">
-                <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION }}</label>
-                <input type="text" ng-model="vm.domain.selectedListRow.critDesc" ng-disabled="vm.isScreenReadOnly" class="form-control" ng-change="vm.dataChanged()"
-                ng-class="{'required-field': vm.element.drawRedBorder}" name="none" autocomplete="off" maxlength="30"
-                ng-focus="vm.helpModalListener(vm.vari[0].DESCRIPTION, 'Description', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:1')" />
-            </div>
-            <div class="col-md-3">
-                <label>{{ vm.vari[0].CLASSIFICATION_CODE }}</label>
-                <span ng-show="vm.isRequired" class="required">*</span>
-                <div class="row no-gutters">
-                    <div class="col-xs-12 col-sm-12 col-lg-12 col-md-12">
-                        <select id="classification" ng-model="vm.domain.selectedListRow.classification" ng-disabled="vm.isScreenReadOnly" ng-change="vm.classCodeChanged()"
-                        class="form-control" ng-class="{'required-field': vm.element.drawRedBorder}" ng-options="temp.value as temp.label for temp in vm.classCodeElementArrayList"
-                        ng-focus="vm.helpModalListener(vm.vari[0].CLASSIFICATION_CODE, 'Classification_Code', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:2')" >
-                            <option value=""></option>
-                        </select>
-                    </div>
-                </div>
-            </div>
-            <div class="col-md-3">
-                <label>{{ vm.vari[0].SKILL_LEVEL }}</label>
-                <span ng-show="vm.isRequired" class="required">*</span>
-                <div class="row no-gutters">
-                    <div class="col-xs-12 col-sm-12 col-lg-12 col-md-12">
-                        <select ng-change="vm.skillLevelChanged()" ng-model="vm.domain.selectedListRow.skillLevel" class="form-control"
-                        ng-class="{'required-field': vm.element.drawRedBorder}" ng-options="temp.value as temp.label for temp in vm.skillLevelElementArrayList"
-                        ng-disabled="vm.isScreenReadOnly" ng-focus="vm.helpModalListener(vm.vari[0].SKILL_LEVEL, 'Skill_Level', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:3')" ></select>
-                        <option value=""></option>
-                    </div>
+    <div class="row margin-btn-rows">   
+        <div class="col-md-3">
+            <label class="wrap-lablel" style="width:160px;"  [attr.title]="vari[0].SPECIFIC_CRIT_CODE">{{vari[0].COMMON_CRITERIA_CODE }}</label>
+            <input type="text" id="critCode" [disabled]="!domain.recordCreationInProcess" [(ngModel)]="domain.selectedListRow.critCode" class="form-control"
+            (ngModelChange)="dataChanged()"  capitalize="true" name="critCode" autocomplete="off" maxlength="20"
+            (focus)="helpModalListener(vari[0].COMMON_CRITERIA_CODE, 'Common_Criteria_Code', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:0')" />
+        </div>
+        <div class="col-md-3">
+            <label class="wrap-lablel" style="width:160px;" [attr.title]="vari[0].DESCRIPTION">{{vari[0].DESCRIPTION }}</label>
+            <input type="text" [(ngModel)]="domain.selectedListRow.critDesc" [disabled]="isScreenReadOnly" class="form-control" (ngModelChange)="dataChanged()"
+             name="none" autocomplete="off" maxlength="30"
+            (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:1')" />
+        </div>
+        <div class="col-md-3">
+            <label>{{ vari[0].CLASSIFICATION_CODE }}</label>
+            <span class="required">*</span>
+            <div class="row no-gutters">
+                <div class="col-xs-12 col-sm-12 col-lg-12 col-md-12">
+                    <select id="classification" [(ngModel)]="domain.selectedListRow.classification" [disabled]="isScreenReadOnly" (ngModelChange)="classCodeChanged()"
+                    class="form-control" 
+                    (focus)="helpModalListener(vari[0].CLASSIFICATION_CODE, 'Classification_Code', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:2')" >
+                        <option *ngFor="let temp of classCodeElementArrayList" [value]="temp.value">{{temp.label}}</option>
+                    </select>
                 </div>
             </div>
         </div>
-        <div class="row margin-btn-rows">   
-            <div class="col-md-3">
-                <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].DEFECT_LOCATION}}">{{vm.vari[0].DEFECT_LOCATION }}</label>
-                <select class="form-control" ng-model="vm.domain.selectedListRow.defectLocation" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly"
-                ng-options="temp.value as temp.label for temp in vm.defectLocationElementArrayList"
-                ng-focus="vm.helpModalListener(vm.vari[0].DEFECT_LOCATION, 'Defect_Location', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:4')">
-                </select> 
-            </div>
-            <div class="col-md-3">
-                <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].REFERENCE_LOCATION}}">{{vm.vari[0].REFERENCE_LOCATION }}</label>
-                <input type="text" ng-model="vm.domain.selectedListRow.referenceLocation" ng-disabled="vm.isScreenReadOnly" class="form-control" ng-change="vm.dataChanged()"
-                name="none" autocomplete="off" maxlength="20"  ng-focus="vm.helpModalListener(vm.vari[0].REFERENCE_LOCATION, 'Reference_Location', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:5')"/>
+        <div class="col-md-3">
+            <label>{{ vari[0].SKILL_LEVEL }}</label>
+            <span class="required">*</span>
+            <div class="row no-gutters">
+                <div class="col-xs-12 col-sm-12 col-lg-12 col-md-12">
+                    <select (ngModelChange)="skillLevelChanged()" [(ngModel)]="domain.selectedListRow.skillLevel" class="form-control"
+                    [disabled]="isScreenReadOnly" (focus)="helpModalListener(vari[0].SKILL_LEVEL, 'Skill_Level', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:3')" >
+                    <option *ngFor="let temp of skillLevelElementArrayList" [value]="temp.value">{{temp.label}}</option>
+                </select>
+                </div>
             </div>
         </div>
-        <div class="row margin-btn-rows">   
-            <div class="col-md-3">
-                <label class="fixed-length" style="width:160px;" ng-attr-title="{{vm.vari[0].ACCOUNTABILITY_TYPE}}">{{vm.vari[0].ACCOUNTABILITY_TYPE }}</label>
-                <select class="form-control" ng-model="vm.domain.selectedListRow.accountability" ng-disabled="vm.isScreenReadOnly" ng-change="vm.dataChanged()"
-                    ng-options="type.value as type.label for type in vm.accountabilityValues" ng-focus="vm.helpModalListener(vm.vari[0].ACCOUNTABILITY_TYPE, 'Accountablitity_Type', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:6')" ></select>             
-            </div>
-            <div class="col-md-3">
-                <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].BUSINESS_UNIT}}">{{vm.vari[0].BUSINESS_UNIT }}</label>
-                <input type="text" ng-model="vm.domain.selectedListRow.businessUnit" class="form-control" readonly  name="none" autocomplete="off"
-                ng-focus="vm.helpModalListener(vm.vari[0].BUSINESS_UNIT, 'Business_Unit', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:7')" />
-            </div>
-            <!-- <div class="col-md-3">
-                <div style="margin-top:14px">
-                    
-                    <label><input type="checkbox" ng-disabled="vm.isScreenReadOnly" ng-model="vm.domain.selectedListRow.requireRevision" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataChanged()"> {{vm.vari[0].REVISION_REQUIRED}}</label>
-                </div>
-            </div>
-            <div class="col-md-3">
-                <div style="margin-top:14px">
-                   
-                    <label><input type="checkbox" ng-disabled="vm.isScreenReadOnly" ng-model="vm.domain.selectedListRow.prvntIfPriorCritIncmp" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataChanged()"> {{vm.vari[0].PREVENT_PROCESSING_PRIOR_CRIT_CODE_INCOMP}}</label>
-                </div>
-            </div> -->
+    </div>
+    <div class="row margin-btn-rows">   
+        <div class="col-md-3">
+            <label class="wrap-lablel" style="width:160px;" [attr.title]="vari[0].DEFECT_LOCATION">{{vari[0].DEFECT_LOCATION }}</label>
+            <select class="form-control" [(ngModel)]="domain.selectedListRow.defectLocation" (ngModelChange)="dataChanged()" [disabled]="isScreenReadOnly"
+            (focus)="helpModalListener(vari[0].DEFECT_LOCATION, 'Defect_Location', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:4')">
+            <option *ngFor="let temp of defectLocationElementArrayList" [value]="temp.value">{{temp.label}}</option>
+            </select> 
         </div>
-        <div class="row margin-btn-rows">   
-            <div class="col-md-6">
-                <div class="tipitem margin-betn-divs">
-                    <label class="section-font-size-header" ng-focus="vm.helpModalListener(vm.vari[0].CRITERIA_APPLIES_TO_INSPECTION_TYPE, 'Criteria_Applies_to_GB', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:8')" >{{ vm.vari[0].CRITERIA_APPLIES_TO_INSPECTION_TYPE }}</label>
-                    <div class="row margin-btn-rows">
-                        <div class="col-md-6 col-sm-6 col-xs-12">
-                            <div>
-                                <label>
-                                    <input type="checkbox" ng-disabled="vm.isScreenReadOnly" ng-model="vm.domain.selectedListRow.firstarticle" ng-true-value="'T'" ng-false-value="'F'"
-                                    ng-change="vm.dataChanged()" ng-focus="vm.helpModalListener(vm.vari[0].FIRST_ARTICLE, 'First_Article', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:9')" >
-                                    {{vm.vari[0].FIRST_ARTICLE}}
-                                </label>
-                            </div>
-                        </div>
-                        <div class="col-md-6 col-sm-6 col-xs-12">
-                            <div>
-                                <label>
-                                    <input type="checkbox" ng-disabled="vm.isScreenReadOnly" ng-model="vm.domain.selectedListRow.lotByLot" ng-true-value="'T'" ng-false-value="'F'"
-                                    ng-change="vm.dataChanged()" ng-focus="vm.helpModalListener(vm.vari[0].STANDARD_LOT, 'Standard_Lot', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:10')" >
-                                    {{vm.vari[0].STANDARD_LOT}}
-                                </label>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="row margin-btn-rows">
-                        <div class="col-md-6 col-sm-6 col-xs-12">
-                            <div>
-                                <label>
-                                    <input type="checkbox" ng-disabled="vm.isScreenReadOnly" ng-model="vm.domain.selectedListRow.periodicInsp" ng-true-value="'T'" ng-false-value="'F'"
-                                    ng-change="vm.dataChanged()" ng-focus="vm.helpModalListener(vm.vari[0].PERIODIC_INSP, 'Periodic', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:11')" >
-                                    {{vm.vari[0].PERIODIC_INSP}}
-                                </label>
-                            </div>
-                        </div>
-                        <div class="col-md-6 col-sm-6 col-xs-12">
-                            <div>
-                                <label>
-                                    <input type="checkbox" ng-disabled="vm.isScreenReadOnly" ng-model="vm.domain.selectedListRow.engineering" ng-true-value="'T'" ng-false-value="'F'"
-                                    ng-change="vm.dataChanged()" ng-focus="vm.helpModalListener(vm.vari[0].ENGINEERING, 'Engineering', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:12')" >
-                                    {{vm.vari[0].ENGINEERING}}
-                                </label>
-                            </div>
-                        </div>
-                    </div>   
-                    <div class="row margin-btn-rows">
-                        <div class="col-md-6 col-sm-6 col-xs-12">
-                            <div>
-                                <label>
-                                    <input type="checkbox" ng-disabled="vm.isScreenReadOnly" ng-model="vm.domain.selectedListRow.sourceInsp" ng-true-value="'T'" ng-false-value="'F'"
-                                    ng-change="vm.dataChanged()" ng-focus="vm.helpModalListener(vm.vari[0].SOURCE_INSPECTION, 'Source_Inspection', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:13')" >
-                                    {{vm.vari[0].SOURCE_INSPECTION}}
-                                </label>
-                            </div>
-                        </div>
-                        <div class="col-md-6 col-sm-6 col-xs-12">
-                            <div>
-                                <label>
-                                    <input type="checkbox" ng-disabled="vm.isScreenReadOnly" ng-model="vm.domain.selectedListRow.appliesToCertify" ng-true-value="'T'"
-                                    ng-false-value="'F'" ng-change="vm.dataChanged()" ng-focus="vm.helpModalListener(vm.vari[0].CERTIFIED, 'Certified', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:14')" >
-                                    {{vm.vari[0].CERTIFIED}}
-                                </label>
-                            </div>
-                        </div>
-                    </div>          
-                </div>
-            </div>
-            <div class="col-md-6">
+        <div class="col-md-3">
+            <label class="wrap-lablel" style="width:160px;" [attr.title]="vari[0].REFERENCE_LOCATION">{{vari[0].REFERENCE_LOCATION }}</label>
+            <input type="text" [(ngModel)]="domain.selectedListRow.referenceLocation" [disabled]="isScreenReadOnly" class="form-control" (ngModelChange)="dataChanged()"
+            name="none" autocomplete="off" maxlength="20"  (focus)="helpModalListener(vari[0].REFERENCE_LOCATION, 'Reference_Location', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:5')"/>
+        </div>
+    </div>
+    <div class="row margin-btn-rows">   
+        <div class="col-md-3">
+            <label class="fixed-length" style="width:160px;" [attr.title]="vari[0].ACCOUNTABILITY_TYPE">{{vari[0].ACCOUNTABILITY_TYPE }}</label>
+            <select class="form-control" [(ngModel)]="domain.selectedListRow.accountability" [disabled]="isScreenReadOnly" (ngModelChange)="dataChanged()"
+                (focus)="helpModalListener(vari[0].ACCOUNTABILITY_TYPE, 'Accountablitity_Type', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:6')" >
+                <option *ngFor="let temp of accountabilityValues" [value]="temp.value">{{temp.label}}</option>
+            </select>             
+        </div>
+        <div class="col-md-3">
+            <label class="wrap-lablel" style="width:160px;" [attr.title]="vari[0].BUSINESS_UNIT">{{vari[0].BUSINESS_UNIT }}</label>
+            <input type="text" [(ngModel)]="domain.selectedListRow.businessUnit" class="form-control" readonly  name="none" autocomplete="off"
+            (focus)="helpModalListener(vari[0].BUSINESS_UNIT, 'Business_Unit', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:7')" />
+        </div>
+    </div>
+    <div class="row margin-btn-rows">   
+        <div class="col-md-6">
+            <div class="tipitem margin-betn-divs">
+                <label class="section-font-size-header" (focus)="helpModalListener(vari[0].CRITERIA_APPLIES_TO_INSPECTION_TYPE, 'Criteria_Applies_to_GB', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:8')" >{{ vari[0].CRITERIA_APPLIES_TO_INSPECTION_TYPE }}</label>
                 <div class="row margin-btn-rows">
-                    <div class="col-sm-6" style="height:58px;">
-                        <label>{{ vm.vari[0].DM_TEMPLATE_TOOLBAR }}</label>
-                        <span ng-show="vm.isRequired" class="required">*</span>
-                        <attachmentbar id="dmTemplateToolbar" class="dropdown" settings="vm.dmTemplateAttachmentSettings" save-parent="vm.dmTemplateAttachmentSaveEvent(attachmentGrp)"
-                        ng-disabled="vm.isScreenReadOnly" ng-focus="vm.helpModalListener(vm.vari[0].DM_TEMPLATE_TOOLBAR, 'DM_Template_Toolbar', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:15')" ></attachmentbar>
-                    </div>
-                    <div class="col-sm-6" style="height:58px;">
-                        <label>{{ vm.vari[0].VISIBLE_ATTACHMENT }}</label>
-                        <span ng-show="vm.isRequired" class="required">*</span>
-                        <attachmentbar id="visibleAttachment" class="dropdown" settings="vm.visibleAttachmentSettings" save-parent="vm.visibleAttachmentSaveEvent(attachmentGrp)"
-                        ng-disabled="vm.isScreenReadOnly" ng-focus="vm.helpModalListener(vm.vari[0].VISIBLE_ATTACHMENT, 'Visible_Attachment', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:16')" ></attachmentbar>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <div class="row margin-btn-rows">
-            <div class="col-md-6">
-                <div class="tipitem margin-betn-divs">
-                    <label class="section-font-size-header">{{ vm.vari[0].SAMPLING }}</label>
-                    <div class="row margin-btn-rows">
-                        <div class="col-md-6 col-sm-6 col-xs-12">
-                            <label>{{ vm.vari[0].METHOD }}</label>
-                            <span ng-show="vm.isRequired" class="required">*</span>
-                            <div class="row no-gutters">
-                                <div class="col-xs-12 col-sm-12 col-lg-12 col-md-12">
-                                    <select   ng-change="vm.methodChanged()" ng-model="vm.domain.selectedListRow.planCode" class="form-control"
-                                    ng-class="{'required-field': vm.element.drawRedBorder}" ng-options="temp.value as temp.label for temp in vm.methodElementArrayList"
-                                    ng-disabled="vm.isScreenReadOnly" ng-focus="vm.helpModalListener(vm.vari[0].METHOD, 'Sample_Method', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:17')" ></select>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="col-md-6 col-sm-6 col-xs-12">
-                            <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].QUANTITY_OR_PERCENTAGE}}">{{vm.vari[0].QUANTITY_OR_PERCENTAGE }}</label>
-                            <input max="9999999999" min="0" onkeypress="if(this.value.length == 10) return false;" type="text" validate-number ng-model="vm.domain.selectedListRow.percentQty"
-                            ng-disabled="vm.isScreenReadOnly || vm.percentQtyDisable" ng-change="vm.dataChanged()" class="form-control"
-                             ng-focus="vm.helpModalListener(vm.vari[0].QUANTITY_OR_PERCENTAGE, 'Quantity_Percent', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:18')"/>    
-                        </div>
-                    </div>
-                    <div class="row margin-btn-rows">
-                        <div class="col-md-6 col-sm-6 col-xs-12">
-                            <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].AQL}}">{{vm.vari[0].AQL }}</label>
-                            <select class="form-control" ng-model="vm.domain.selectedListRow.aql" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly || vm.aqlDisable"
-                            ng-options="temp.aql as temp.aql for temp in vm.aqlArrayList | orderBy: 'order'"
-                            ng-focus="vm.helpModalListener(vm.vari[0].AQL, 'AQL', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:19')" ></select>
-                            <!-- <option ng-repeat="select in vm.aqlArrayList" >{{select}}</option> -->
-                        </div>
-                        <div class="col-md-6 col-sm-6 col-xs-12">
-                            <label>{{ vm.vari[0].INSPECTION_LEVEL }}</label>
-                            <span ng-show="vm.isRequired" class="required">*</span>
-                            <div class="row no-gutters">
-                                <div class="col-xs-12 col-sm-12 col-lg-12 col-md-12">
-                                    <select id="inspectionLevel" ng-change="vm.inspectLevelChanged()" ng-model="vm.domain.selectedListRow.inspectionLevel" class="form-control"
-                                    ng-class="{'required-field': vm.element.drawRedBorder}" ng-options="temp.value as temp.label for temp in vm.levelElementArrayList"
-                                    ng-disabled="vm.isScreenReadOnly || vm.inspectionLevelDisable"
-                                    ng-focus="vm.helpModalListener(vm.vari[0].INSPECTION_LEVEL, 'Inspection_Level', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:20')" ></select>
-                                </div>
-                            </div>
-                        </div>
-                    </div>          
-                </div>
-                <div class="tipitem margin-betn-divs">
-                        <label class="section-font-size-header" ng-focus="vm.helpModalListener(vm.vari[0].TOOL_USAGE_CONTROL, 'Tool_Usage_Control_GB', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:21')" >{{vm.vari[0].TOOL_USAGE_CONTROL}}</label>
-                        <div class="row margin-btn-rows">
-                            <div class="col-sm-6">
-                                <div>
-                                    <!-- <label><div dx-check-box="vm.checkBoxState" ng-change="vm.dataChanged()" ng-model="vm.toolNumbersRequired" ></div> {{vm.vari[0].REQUIRE_TOOL_NUMBER_ENTRY}}</label> -->
-                                    <label>
-                                        <input ng-disabled="vm.isScreenReadOnly" type="checkbox" ng-model="vm.domain.selectedListRow.toolNumbersRequired" ng-true-value="'T'" ng-false-value="'F'"
-                                        ng-change="vm.handleRequiredToolChanged()" ng-focus="vm.helpModalListener(vm.vari[0].REQUIRE_TOOL_NUMBER_ENTRY, 'Tool_Usage_Control_GB', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:22')" >
-                                        {{vm.vari[0].REQUIRE_TOOL_NUMBER_ENTRY}}</label>
-                                </div>
-                                <div class="col-sm-12" >
-                                    <label class="fixed-length" ng-attr-title="{{vm.vari[0].MINIMUM_NUMBER_OF_TOOL_REQUIRED}}">{{vm.vari[0].MINIMUM_NUMBER_OF_TOOL_REQUIRED }}</label>
-                                    <input max="9999999999" min="0" maxlength="10"
-                                    onkeypress="return (event.charCode == 8 || event.charCode == 0 || event.charCode == 13) ? null : event.charCode >= 48 && event.charCode <= 57 && this.value.length < 10"
-                                    type="text" validate-number ng-model="vm.domain.selectedListRow.minimumNumberToolsRequired" ng-disabled="vm.isScreenReadOnly || vm.isToolNumberDisable"
-                                    class="form-control" ng-change="vm.dataChanged()" ng-class="{'required-field': vm.drawRedBorder}"
-                                    ng-focus="vm.helpModalListener(vm.vari[0].MINIMUM_NUMBER_OF_TOOL_REQUIRED, 'Unit_of_Measure', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:23')" />                     
-                                </div>
-                            </div>
-                        </div>
-                        <div class="row">
-                            <div class="col-sm-12">
-                                <fieldset class="scheduler-border">
-                                <legend> {{vm.vari[0].REQUIRED_TOOLS}}</legend>
-                                    <div class="row">
-                                        <div id="navBar"class="col-sm-12">
-                                            <button class="btn" title="New" ng-click="vm.addNewRequiredTool()"
-                                                ng-disabled=" vm.isScreenReadOnly || vm.isToolNumberDisable || vm.toolNumberBtnDisable.add"><i class=" glyphicon glyphicon-plus
-                                                noMargin"></i></button>
-                                            <button class="btn" title="Delete" ng-click="vm.deleteRequiredTool()"
-                                                ng-disabled=" vm.isScreenReadOnly || vm.isToolNumberDisable || vm.toolNumberBtnDisable.delete"><i
-                                                    class="glyphicon glyphicon-minus noMargin"></i></button>
-                                            <button class="btn" title="Save" ng-click="vm.saveRequiredToolRecord()"
-                                                ng-disabled=" vm.isToolNumberDisable || vm.toolNumberBtnDisable.save" ><i class=" glyphicon glyphicon-ok
-                                                noMargin"></i></button>
-                                            <button class="btn" title="Cancel" ng-mousedown="vm.cancelEdit()"
-                                                ng-disabled="vm.isToolNumberDisable || vm.toolNumberBtnDisable.cancel" ><i class=" glyphicon glyphicon-remove
-                                                noMargin"></i></button>
-                                        </div>
-                                    </div>
-                                    <div class="row">
-                                        <div class="col-md-12 col-sm-12 col-xs-12">
-                                            <tipgrid gridcontainer="vm.requiredToolsGridContainer" gridconfig="vm.requiredToolsGridConfig"
-                                                results="vm.domain.requiredToolsList" stategenericname="vm.requiredToolsGenericName"
-                                                selectedgridlayoutconfig="vm.selectedGridLayoutConfig[vm.requiredToolsGridContainer]" lang="vm.vari[0]"
-                                                securitygroups="vm.securityGroups" pagescope="vm">
-                                            </tipgrid>
-                                            
-                                        </div>
-                                    </div>
-                                    
-                                </fieldset>
-                            </div>
-                           
-                        </div>
-                    </div>
-            </div>
-            <div class="col-md-6">
-                <div class="tipitem margin-betn-divs">
-                    <label class="section-font-size-header" ng-focus="vm.helpModalListener(vm.vari[0].SPECIFICATION, 'Specification', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:24')" >{{vm.vari[0].SPECIFICATION}}</label>
-                    <div class="row margin-btn-rows">
-                        <div class="col-sm-6">
-                            <label ng-attr-title="{{vm.vari[0].ATTRIBUTE }}" class="fixed-length">
-                                <input type="radio"  ng-change="vm.enableDisableMeasurmentReq()" ng-disabled="vm.isScreenReadOnly || vm.isToleranceTypeCustom"
-                                ng-model="vm.domain.selectedListRow.measurementType" value="A"
-                                ng-focus="vm.helpModalListener(vm.vari[0].ATTRIBUTE, 'Attribute_Variable', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:25')" >
-                                {{ vm.vari[0].ATTRIBUTE }}
-                            </label>              
-                        </div>
-                        <div class="col-sm-6" >
-                            <div>
-                                <!-- <label><div dx-check-box="vm.checkBoxState" ng-change="vm.dataChanged()" ng-model="vm.measurementReq" ></div> {{vm.vari[0].MEASUREMENT_REQUIRED_FIELD}}</label> -->
-                                <label>
-                                    <input type="checkbox" ng-model="vm.domain.selectedListRow.measurementReq" ng-disabled="vm.isScreenReadOnly || vm.measurementReqDisable || vm.isToleranceTypeCustom"
-                                    ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.changeMeasurementReq()"
-                                    ng-focus="vm.helpModalListener(vm.vari[0].MEASUREMENT_REQUIRED_FIELD, 'Measurements_Required', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:26')">
-                                    {{vm.vari[0].MEASUREMENT_REQUIRED_FIELD}}</label>
-                            </div>                 
-                        </div>
-                    </div>
-                    <div class="row margin-btn-rows">
-                        <div class="col-sm-6" >
-                            <label ng-attr-title="{{vm.vari[0].VARIABLE }}" class="fixed-length">
-                                <input type="radio"  ng-change="vm.enableDisableMeasurmentReq()" ng-disabled="vm.isScreenReadOnly || vm.isToleranceTypeCustom"
-                                ng-model="vm.domain.selectedListRow.measurementType" value="V" ng-focus="vm.helpModalListener(vm.vari[0].VARIABLE, 'Attribute_Variable', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:27')" >
-                                {{ vm.vari[0].VARIABLE }}
-                            </label>                
-                        </div>
-                        <div class="col-sm-6" >
-                            <div>
-                                <!-- <label><div dx-check-box="vm.checkBoxState" ng-change="vm.dataChanged()" ng-model="vm.allowAttributeSpecs" ></div> {{vm.vari[0].SHOW_MEASUREMENT_LIMITS}}</label> -->
-                                <label>
-                                    <input type="checkbox" ng-disabled="vm.isScreenReadOnly"
-                                    ng-model="vm.domain.selectedListRow.allowAttributeSpecs" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.changeMeasurementReq()"
-                                    ng-focus="vm.helpModalListener(vm.vari[0].SHOW_MEASUREMENT_LIMITS, 'Show_Measurement_Limits', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:28')" >
-                                    {{vm.vari[0].SHOW_MEASUREMENT_LIMITS}}</label>
-                            </div>                 
-                        </div>
-                    </div>
-                    <label class="section-font-size-header">{{ vm.vari[0].MACHINE_DATA }}</label>
-                    <div class="tipitem margin-betn-divs">
-                        <div class="row">
-                            <div class="col-sm-6">
-                                <label><input type="checkbox" ng-disabled="vm.isScreenReadOnly || vm.toleranceControlDisable" ng-model="vm.domain.selectedListRow.machineCapable" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.enableDisableMeasurmentReq()" ng-focus="vm.helpModalListener(vm.vari[0].MACHINE_CAPABLE, 'Capability', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:29')"> {{ vm.vari[0].MACHINE_CAPABLE }}</label><br>
-                            </div>
-                            <div class="col-sm-6">
-                                <label class="wrap-lablel">{{ vm.vari[0].TEST_NAME }}</label>
-                                <input type="text" ng-model="vm.domain.selectedListRow.machineDataTestName" ng-focus="vm.helpModalListener(vm.vari[0].TEST_NAME, 'Test_Name')" ng-disabled="vm.isScreenReadOnly || vm.domain.selectedListRow.machineCapable != 'T'" ng-change="vm.dataChanged()" capitalize="true" class="form-control" maxlength="40"/>
-                            </div>
-                        </div>
-                        <label>{{ vm.vari[0].RETRIEVAL_METHOD }}</label>
-                        <div class="tipitem margin-betn-divs">
-                            <div class="col-sm-4" >
-                                <label class="fixed-length">
-                                    <input type="radio" ng-disabled="vm.isScreenReadOnly || vm.domain.selectedListRow.machineCapable != 'T'" ng-model="vm.domain.selectedListRow.machineDataRetrievalMethod" value="S" ng-change="vm.enableDisableMeasurmentReq()" ng-focus="vm.helpModalListener(vm.vari[0].STATIC, 'Static_Retrieval_Method', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:30')"> {{ vm.vari[0].STATIC }}
-                                </label>                
-                            </div>
-                            <div class="col-sm-4" >
-                                <label class="fixed-length">
-                                    <input type="radio" ng-disabled="vm.isScreenReadOnly || vm.domain.selectedListRow.machineCapable != 'T'" ng-model="vm.domain.selectedListRow.machineDataRetrievalMethod" value="P" ng-change="vm.enableDisableMeasurmentReq()" ng-focus="vm.helpModalListener(vm.vari[0].POLLING, 'Polling_Retrieval_Method', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:31')"> {{ vm.vari[0].POLLING }}
-                                </label>                
-                            </div>
-                            <div class="col-sm-4" >
-                                <label class="fixed-length">
-                                    <input type="radio" ng-disabled="vm.isScreenReadOnly || vm.domain.selectedListRow.machineCapable != 'T'" ng-model="vm.domain.selectedListRow.machineDataRetrievalMethod" value="A" ng-change="vm.enableDisableMeasurmentReq()" ng-focus="vm.helpModalListener(vm.vari[0].AUTO_ACCEPT, Auto_Accept_Retrieval_Method, '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:32')"> {{ vm.vari[0].AUTO_ACCEPT }}
-                                </label>                
-                            </div>
-                        </div>
+                    <div class="col-md-6 col-sm-6 col-xs-12">
                         <div>
-                            <label class="wrap-lablel">{{ vm.vari[0].DEVICE_ID }}</label>
-                            <input type="text" ng-model="vm.domain.selectedListRow.machineDataDeviceId" ng-focus="vm.helpModalListener(vm.vari[0].DEVICE_ID, 'Device_ID', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:33')" ng-disabled="vm.isScreenReadOnly || vm.domain.selectedListRow.machineCapable != 'T'" ng-change="vm.enableDisableMeasurmentReq()" class="form-control" maxlength="40"/>
+                            <label>
+                                <input type="checkbox" [disabled]="isScreenReadOnly" [(ngModel)]="domain.selectedListRow.firstarticle" tipTrueFalseValue trueValue="T" falseValue="F"
+                                (ngModelChange)="dataChanged()" (focus)="helpModalListener(vari[0].FIRST_ARTICLE, 'First_Article', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:9')" >
+                                {{vari[0].FIRST_ARTICLE}}
+                            </label>
                         </div>
                     </div>
+                    <div class="col-md-6 col-sm-6 col-xs-12">
+                        <div>
+                            <label>
+                                <input type="checkbox" [disabled]="isScreenReadOnly" [(ngModel)]="domain.selectedListRow.lotByLot" tipTrueFalseValue trueValue="T" falseValue="F"
+                                (ngModelChange)="dataChanged()" (focus)="helpModalListener(vari[0].STANDARD_LOT, 'Standard_Lot', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:10')" >
+                                {{vari[0].STANDARD_LOT}}
+                            </label>
+                        </div>
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-6 col-sm-6 col-xs-12">
+                        <div>
+                            <label>
+                                <input type="checkbox" [disabled]="isScreenReadOnly" [(ngModel)]="domain.selectedListRow.periodicInsp" tipTrueFalseValue trueValue="T" falseValue="F"
+                                (ngModelChange)="dataChanged()" (focus)="helpModalListener(vari[0].PERIODIC_INSP, 'Periodic', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:11')" >
+                                {{vari[0].PERIODIC_INSP}}
+                            </label>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-sm-6 col-xs-12">
+                        <div>
+                            <label>
+                                <input type="checkbox" [disabled]="isScreenReadOnly" [(ngModel)]="domain.selectedListRow.engineering" tipTrueFalseValue trueValue="T" falseValue="F"
+                                (ngModelChange)="dataChanged()" (focus)="helpModalListener(vari[0].ENGINEERING, 'Engineering', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:12')" >
+                                {{vari[0].ENGINEERING}}
+                            </label>
+                        </div>
+                    </div>
+                </div>   
+                <div class="row margin-btn-rows">
+                    <div class="col-md-6 col-sm-6 col-xs-12">
+                        <div>
+                            <label>
+                                <input type="checkbox" [disabled]="isScreenReadOnly" [(ngModel)]="domain.selectedListRow.sourceInsp" tipTrueFalseValue trueValue="T" falseValue="F"
+                                (ngModelChange)="dataChanged()" (focus)="helpModalListener(vari[0].SOURCE_INSPECTION, 'Source_Inspection', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:13')" >
+                                {{vari[0].SOURCE_INSPECTION}}
+                            </label>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-sm-6 col-xs-12">
+                        <div>
+                            <label>
+                                <input type="checkbox" [disabled]="isScreenReadOnly" [(ngModel)]="domain.selectedListRow.appliesToCertify" tipTrueFalseValue trueValue="T" falseValue="F"
+                                (ngModelChange)="dataChanged()" (focus)="helpModalListener(vari[0].CERTIFIED, 'Certified', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:14')" >
+                                {{vari[0].CERTIFIED}}
+                            </label>
+                        </div>
+                    </div>
+                </div>          
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="row margin-btn-rows">
+                <div class="col-sm-6" style="height:58px;">
+                    <label>{{ vari[0].DM_TEMPLATE_TOOLBAR }}</label>
+                    <span class="required">*</span>
+                    <tip-attachment-bar #dmTemplateAttachment
+                        [vari]="vari"
+                        [(settings)]="dmTemplateAttachmentSettings"
+                        (saveAttachmentGrp)="dmTemplateAttachmentSaveEvent($event)"
+                        (focus)="helpModalListener(vari[0].DM_TEMPLATE_TOOLBAR, 'DM_Template_Toolbar', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:14')" 
+                    ></tip-attachment-bar>
+                </div>
+                <div class="col-sm-6" style="height:58px;">
+                    <label>{{ vari[0].VISIBLE_ATTACHMENT }}</label>
+                    <span class="required">*</span>
+                    <tip-attachment-bar #visibleAttachment
+                        [vari]="vari"
+                        [(settings)]="visibleAttachmentSettings"
+                        (saveAttachmentGrp)="visibleAttachmentSaveEvent($event)"
+                        (focus)="helpModalListener(vari[0].VISIBLE_ATTACHMENT, 'Visible_Attachment', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:15')" 
+                    ></tip-attachment-bar>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row margin-btn-rows">
+        <div class="col-md-6">
+            <div class="tipitem margin-betn-divs">
+                <label class="section-font-size-header">{{ vari[0].SAMPLING }}</label>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-6 col-sm-6 col-xs-12">
+                        <label>{{ vari[0].METHOD }}</label>
+                        <span class="required">*</span>
+                        <div class="row no-gutters">
+                            <div class="col-xs-12 col-sm-12 col-lg-12 col-md-12">
+                                <select   (ngModelChange)="methodChanged()" [(ngModel)]="domain.selectedListRow.planCode" class="form-control"
+                                
+                                [disabled]="isScreenReadOnly" (focus)="helpModalListener(vari[0].METHOD, 'Sample_Method', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:17')" >
+                                <option *ngFor="let temp of methodElementArrayList" [value]="temp.value">{{temp.label}}</option>
+                            </select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-sm-6 col-xs-12">
+                        <label class="wrap-lablel" style="width:160px;" [attr.title]="vari[0].QUANTITY_OR_PERCENTAGE">{{vari[0].QUANTITY_OR_PERCENTAGE }}</label>
+                        <input max="9999999999" min="0" onkeypress="if(this.value.length == 10) return false;" type="text" validateNumber [(ngModel)]="domain.selectedListRow.percentQty"
+                        [disabled]="isScreenReadOnly || percentQtyDisable" (ngModelChange)="dataChanged()" class="form-control"
+                         (focus)="helpModalListener(vari[0].QUANTITY_OR_PERCENTAGE, 'Quantity_Percent', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:18')"/>    
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-6 col-sm-6 col-xs-12">
+                        <label class="wrap-lablel" style="width:160px;" [attr.title]="vari[0].AQL">{{vari[0].AQL }}</label>
+                        <select class="form-control" [(ngModel)]="domain.selectedListRow.aql" (ngModelChange)="dataChanged()" [disabled]="isScreenReadOnly || aqlDisable"
+                        ng-options="temp.aql as temp.aql for temp in aqlArrayList | orderBy: 'order'"
+                        (focus)="helpModalListener(vari[0].AQL, 'AQL', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:19')" ></select>
+                    </div>
+                    <div class="col-md-6 col-sm-6 col-xs-12">
+                        <label>{{ vari[0].INSPECTION_LEVEL }}</label>
+                        <span class="required">*</span>
+                        <div class="row no-gutters">
+                            <div class="col-xs-12 col-sm-12 col-lg-12 col-md-12">
+                                <select id="inspectionLevel" (ngModelChange)="inspectLevelChanged()" [(ngModel)]="domain.selectedListRow.inspectionLevel" class="form-control"
+                                
+                                [disabled]="isScreenReadOnly || inspectionLevelDisable"
+                                (focus)="helpModalListener(vari[0].INSPECTION_LEVEL, 'Inspection_Level', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:20')" >
+                                <option *ngFor="let temp of levelElementArrayList" [value]="temp.value">{{temp.label}}</option>
+                            </select>
+                            </div>
+                        </div>
+                    </div>
+                </div>          
+            </div>
+            <div class="tipitem margin-betn-divs">
+                    <label class="section-font-size-header" (focus)="helpModalListener(vari[0].TOOL_USAGE_CONTROL, 'Tool_Usage_Control_GB', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:21')" >{{vari[0].TOOL_USAGE_CONTROL}}</label>
                     <div class="row margin-btn-rows">
                         <div class="col-sm-6">
-                            <button class="btn btn-md btn-primary" ng-disabled="vm.isScreenReadOnly || vm.disableCustomFunction()" ng-click="vm.loadCustomElements()">
-                                {{vm.vari[0].CUSTOM}}
-                            </button>
-                        </div>
-                        <div class="col-md-3" style="padding-left: 0">
-                            <button type="button" class="btn btn-primary" ng-disabled="vm.isScreenReadOnly || vm.domain.selectedListRow.machineCapable != 'T'" ng-click="vm.testConnection()" ng-attr-title="{{vm.vari[0].TEST_CONNECTION}}">
-                                {{vm.vari[0].TEST_CONNECTION}}
-                            </button>
-                        </div>
-                    </div>
-                </div>
-                <div class="tipitem margin-betn-divs">
-                        <div class="row margin-btn-rows">
-                            <div class="col-sm-12">
-                                <div class="row margin-btn-rows">
-                                    <div class="col-sm-6">
-                                        <label class="section-font-size-header" ng-focus="vm.helpModalListener(vm.vari[0].GD_AND_T, 'GD_T', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:29')" >{{ vm.vari[0].GD_AND_T }}</label>
-                                    </div>
-                                    <div class="col-sm-6">
-                                        <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].POS_TOLERANCE}}">{{vm.vari[0].UNIT_OF_MEASURE }}</label>
-                                        <input type="text" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly || vm.toleranceControlDisable"
-                                        ng-model="vm.domain.selectedListRow.units2" class="form-control"  name="none" autocomplete="off" maxlength="4"
-                                        ng-focus="vm.helpModalListener(vm.vari[0].UNIT_OF_MEASURE, 'Unit_of_Measure', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:34')" /> 
-                                    </div>
-                                </div>
-                                <div class="row margin-btn-rows">
-                                    <div class="col-sm-6">
-                                        <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].GD_AND_T}}">{{vm.vari[0].GD_AND_T }}</label>
-                                        <select class="form-control" style="font-family: verisurfgdt;" ng-model="vm.domain.selectedListRow.gdtPrimary" ng-change="vm.dataChanged()"
-                                        ng-disabled="vm.isScreenReadOnly || vm.toleranceControlDisable" ng-options="temp for temp in vm.gdtPrimaryList"
-                                        ng-focus="vm.helpModalListener(vm.vari[0].GD_AND_T, 'GD_T', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:35')" ></select>
-                                    </div>
-                                    <div class="col-sm-6">
-                                        <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION }}</label>
-                                        <input type="text" ng-model="vm.domain.selectedListRow.gdtDescription" ng-change="vm.dataChanged()" style="font-family: verisurfgdt;"
-                                        ng-disabled="vm.isScreenReadOnly || vm.toleranceControlDisable" class="form-control" name="none" autocomplete="off" maxlength="30"
-                                        ng-focus="vm.helpModalListener(vm.vari[0].DESCRIPTION, 'Description', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:36')" /> 
-                                    </div>
-                                </div>
+                            <div>
+                                <label>
+                                    <input [disabled]="isScreenReadOnly" type="checkbox" [(ngModel)]="domain.selectedListRow.toolNumbersRequired" tipTrueFalseValue trueValue="T" falseValue="F"
+                                    (ngModelChange)="handleRequiredToolChanged()" (focus)="helpModalListener(vari[0].REQUIRE_TOOL_NUMBER_ENTRY, 'Tool_Usage_Control_GB', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:22')" >
+                                    {{vari[0].REQUIRE_TOOL_NUMBER_ENTRY}}</label>
                             </div>
-                        </div>
-                    </div>
-                    <div class="tipitem margin-betn-divs">
-                        <label class="section-font-size-header">{{vm.vari[0].FLOW_RESULTS_TO_SPC}}</label>
-                        <div class="row margin-btn-rows">
-                            <div class="col-sm-6">
-                                <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].SPC_CRITERIA_SN }}</label>
-                                <input type="text" validate-number ng-model="vm.domain.selectedListRow.spcCritSn" class="form-control" ng-disabled="true"  ng-change="vm.dataChanged()"
-                                ng-focus="vm.helpModalListener(vm.vari[0].SPC_CRITERIA_SN, 'SPC_Criteria_SN', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:37')" />            
-                                <span 
-                                    ng-click="vm.showInfoDrilldownFrom(vm.domain.selectedListRow.spcCritSn, vm.vari[0].SPC_CRITERIA, vm.enums.INFO_DRILLDOWN_TYPE.SPCCRITERIA)" 
-                                    ng-show="vm.domain.selectedListRow.spcCritSn != null && vm.domain.selectedListRow.spcCritSn > 0" 
-                                    style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" 
-                                    class="form-control-feedback"
-                                    >
-                                    <i class="glyphicon glyphicon-info-sign" />
-                                </span>
+                            <div class="col-sm-12" >
+                                <label class="fixed-length" [attr.title]="vari[0].MINIMUM_NUMBER_OF_TOOL_REQUIRED">{{vari[0].MINIMUM_NUMBER_OF_TOOL_REQUIRED }}</label>
+                                <input max="9999999999" min="0" maxlength="10"
+                                onkeypress="return (event.charCode == 8 || event.charCode == 0 || event.charCode == 13) ? null : event.charCode >= 48 && event.charCode <= 57 && this.value.length < 10"
+                                type="text" validateNumber [(ngModel)]="domain.selectedListRow.minimumNumberToolsRequired" [disabled]="isScreenReadOnly"
+                                class="form-control" (ngModelChange)="dataChanged()"
+                                (focus)="helpModalListener(vari[0].MINIMUM_NUMBER_OF_TOOL_REQUIRED, 'Unit_of_Measure', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:23')" />                     
                             </div>
-                            <div class="col-sm-6" >
-                                <button class="btn btn-md btn-primary" ng-click="vm.toggleSpcCriteria()" ng-disabled="vm.isScreenReadOnly || vm.toleranceControlDisable || vm.domain.selectedListRow.spcCritSn != null ">{{ vm.vari[0].CREATE_SPC_CRITERIA }}</button>              
-                            </div>
-                        </div>
-                        
-                        <!-- <div class="row margin-btn-rows">
-                            <div class="col-sm-12">
-                                <fieldset class="scheduler-border" ng-disabled="vm.critRecord.measurementType !== 'V' || vm.isScreenReadOnly">
-                                    <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].CHART_UCL_LCL}}">{{vm.vari[0].CHART_UCL_LCL}}</legend>
-                                    <div class="row">
-                                        <div class="col-md-4">
-                                            <input type="radio" ng-model="" value="" ng-change="vm.dataChanged()"/>
-                                            <label>{{vm.vari[0].EXCLUDE_UCL_LCL}}</label>
-                                        </div>
-                                        <div class="col-md-4">
-                                            <input type="radio" ng-model="" value="" ng-change="vm.dataChanged()"/>
-                                            <label>{{vm.vari[0].CHART_SPECIFIED_LIMITS}}</label>
-                                        </div>
-                                        <div class="col-md-4">
-                                            <input type="radio" ng-model="" value="" ng-change="vm.dataChanged()"/>
-                                            <label>{{vm.vari[0].CHART_CALCULATED_LIMITS}}</label>
-                                        </div>
-                                        <div class="col-md-4">
-                                            <input type="radio" ng-model="" value="" ng-change="vm.dataChanged()"/>
-                                            <label>{{vm.vari[0].CHART_CALCULATED_FIXED}}</label>
-                                        </div>
-                                    </div>
-                                </fieldset>
-                            </div>
-                        </div> -->
-                        <!-- <div class="row margin-btn-rows">
-                            <div class="col-sm-12">
-                                <fieldset class="scheduler-border" ng-disabled="vm.critRecord.measurementType !== 'V'">
-                                    <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].X_BAR_CHART_CONTROL_LIMITS}}">{{vm.vari[0].X_BAR_CHART_CONTROL_LIMITS}}</legend>
-                                    <div class="row">
-                                        <div class="col-md-4">
-                                            <label>{{vm.vari[0].LOWER_LIMIT}}</label>
-                                            <input type="text" validate-number capitalize="true" class="form-control"
-                                                ng-class="{'required-field': vm.element.drawRedBorder}"
-                                                ng-disabled="vm.isScreenReadOnly" 
-                                                ng-model="" 
-                                                ng-change="vm.dataChanged()"
-                                            />
-                                        </div>
-                                        <div class="col-md-4">
-                                            <label>{{vm.vari[0].UPPER_LIMIT}}</label>
-                                            <input type="text" validate-number capitalize="true" class="form-control"
-                                                ng-class="{'required-field': vm.element.drawRedBorder}"
-                                                ng-disabled="vm.isScreenReadOnly" 
-                                                ng-model="" 
-                                                ng-change="vm.dataChanged()"
-                                            />
-                                        </div>
-                                    </div>
-                                </fieldset>
-                            </div>
-                        </div> -->
-                        <!-- <div class="row margin-btn-rows">
-                            <div class="col-sm-12">
-                                <fieldset class="scheduler-border" ng-disabled="vm.critRecord.measurementType !== 'V'">
-                                    <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].X_BAR_CHART_CONTROL_LIMITS}}">{{vm.vari[0].RANGE_CHART_CONTROL_LIMITS}}</legend>
-                                    <div class="row">
-                                        <div class="col-md-4">
-                                            <label>{{vm.vari[0].LOWER_LIMIT}}</label>
-                                            <input type="text" validate-number capitalize="true" class="form-control"
-                                                ng-class="{'required-field': vm.element.drawRedBorder}"
-                                                ng-disabled="vm.isScreenReadOnly" 
-                                                ng-model="" 
-                                                ng-change="vm.dataChanged()"
-                                            />
-                                        </div>
-                                        <div class="col-md-4">
-                                            <label>{{vm.vari[0].UPPER_LIMIT}}</label>
-                                            <input type="text" validate-number capitalize="true" class="form-control"
-                                                ng-class="{'required-field': vm.element.drawRedBorder}"
-                                                ng-disabled="vm.isScreenReadOnly" 
-                                                ng-model="" 
-                                                ng-change="vm.dataChanged()"
-                                            />
-                                        </div>
-                                    </div>
-                                </fieldset>
-                            </div>
-                        </div> -->
-                    </div>
-            </div>
-        </div>
-        <div class="row margin-btn-rows">
-            <div class="col-md-12">
-                <div class="tipitem margin-betn-divs">
-                    <label class="section-font-size-header" ng-focus="vm.helpModalListener(vm.vari[0].PRELOAD_DATA_CAPTURE_GRID, 'Preload_Data_Capture_Grid', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:38')" >{{ vm.vari[0].PRELOAD_DATA_CAPTURE_GRID }}</label>
-                    <div class="row margin-btn-rows">
-                        <div class="col-md-6 col-sm-6 col-xs-12">
-                            <label ng-attr-title="{{vm.vari[0].ONE_ROW_PER_CRITERIA }}" class="fixed-length">
-                                <input type="radio"  ng-change="vm.dataChanged()"  ng-disabled="vm.isScreenReadOnly" ng-model="vm.domain.selectedListRow.preloadQtyType" value="1"
-                                ng-focus="vm.helpModalListener(vm.vari[0].ONE_ROW_PER_CRITERIA, 'Preload_Data_Capture_Grid', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:39')">
-                                {{ vm.vari[0].ONE_ROW_PER_CRITERIA }}
-                            </label>  
-                        </div>
-                        <div class="col-md-6 col-sm-6 col-xs-12"> 
-                            <label ng-attr-title="{{vm.vari[0].MINIMUM_SMAPLE_QUANTITY }}" class="fixed-length">
-                                <input type="radio"  ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly" ng-model="vm.domain.selectedListRow.preloadQtyType" value="M"
-                                ng-focus="vm.helpModalListener(vm.vari[0].MINIMUM_SMAPLE_QUANTITY, 'Preload_Data_Capture_Grid', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:40')">
-                                {{ vm.vari[0].MINIMUM_SMAPLE_QUANTITY }}
-                            </label>                     
-                        </div>
-                    </div>
-                    <div class="row margin-btn-rows">
-                        <div class="col-md-6 col-sm-6 col-xs-12">
-                            <label ng-attr-title="{{vm.vari[0].SPECIFIC_NUMBER_OF_ROWS_PER_PIECE }}" class="fixed-length">
-                                <input type="radio"  ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly" ng-model="vm.domain.selectedListRow.preloadQtyType" value="S"
-                                ng-focus="vm.helpModalListener(vm.vari[0].SPECIFIC_NUMBER_OF_ROWS_PER_PIECE, 'Preload_Data_Capture_Grid', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:41')">
-                                {{ vm.vari[0].SPECIFIC_NUMBER_OF_ROWS_PER_PIECE }}
-                            </label> 
-                        </div>
-                        <div class="col-md-6 col-sm-6 col-xs-12">
-                            <input type="text" validate-number id="numberRowsPerPiece" max="9999999999" min="1" step="1" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly || vm.domain.selectedListRow.preloadQtyType != 'S'" ng-model="vm.domain.selectedListRow.numberRowsPerPiece" class="form-control"  name="none" autocomplete="off" maxlength="10"/>
-                        </div>
-                    </div>          
-                </div>
-            </div>
-        </div>
-        <div class="row margin-btn-rows">
-            <div class="col-md-12">
-                <div class="tipitem margin-betn-divs">
-                    <div class="row margin-btn-rows">
-                        <div class="col-md-3 col-sm-3 col-xs-6">
-                            <label class="section-font-size-header" ng-focus="vm.helpModalListener(vm.vari[0].TOLERANCE_CONTROL, 'Tolerance_Control_GB', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:42')" >{{vm.vari[0].TOLERANCE_CONTROL}}</label>
-                        </div>
-                        <div class="col-md-3 col-sm-3 col-xs-6">
-                            <label ng-attr-title="{{vm.vari[0].BI_LATETERAL }}">
-                                <input type="radio"  ng-change="vm.handleTolearenceTypeSelection()"
-                                ng-disabled="vm.isScreenReadOnly || vm.toleranceControlDisable || vm.isToleranceTypeCustom" ng-model="vm.domain.selectedListRow.toleranceType"
-                                value="B" ng-focus="vm.helpModalListener(vm.vari[0].BI_LATETERAL, 'Tolerance_Control_GB', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:43')" >
-                                {{ vm.vari[0].BI_LATETERAL }}
-                            </label>                      
-                        </div>
-                        <div class="col-md-3 col-sm-3 col-xs-6">
-                            <label ng-attr-title="{{vm.vari[0].UNILATERAL }}">
-                                <input type="radio"  ng-change="vm.handleTolearenceTypeSelection()"
-                                ng-disabled="vm.isScreenReadOnly || vm.toleranceControlDisable || vm.isToleranceTypeCustom" ng-model="vm.domain.selectedListRow.toleranceType"
-                                value="U"  ng-focus="vm.helpModalListener(vm.vari[0].UNILATERAL, 'Tolerance_Control_GB', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:44')" >
-                                {{ vm.vari[0].UNILATERAL }}
-                            </label> 
-    
-                        </div>
-                        <div class="col-md-3 col-sm-3 col-xs-6">  
-                            <label ng-attr-title="{{vm.vari[0].UNILATERAL_MAX_ONLY }}">
-                                <input type="radio"  ng-change="vm.handleTolearenceTypeSelection()"
-                                ng-disabled="vm.isScreenReadOnly || vm.toleranceControlDisable || vm.isToleranceTypeCustom" ng-model="vm.domain.selectedListRow.toleranceType"
-                                value="X" ng-focus="vm.helpModalListener(vm.vari[0].UNILATERAL_MAX_ONLY, 'Tolerance_Control_GB', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:45')">
-                                {{ vm.vari[0].UNILATERAL_MAX_ONLY }}
-                            </label>                   
-                        </div>
-                    </div>
-                    <div class="row margin-btn-rows">
-                        <div class="col-md-3 col-sm-3 col-xs-6">
-                            <label ng-attr-title="{{vm.vari[0].UNILATERAL_MIN_ONLY }}">
-                                <input type="radio"  ng-change="vm.handleTolearenceTypeSelection()"
-                                ng-disabled="vm.isScreenReadOnly || vm.toleranceControlDisable || vm.isToleranceTypeCustom" ng-model="vm.domain.selectedListRow.toleranceType"
-                                value="N" ng-focus="vm.helpModalListener(vm.vari[0].UNILATERAL_MIN_ONLY, 'Tolerance_Control_GB', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:46')">
-                                {{ vm.vari[0].UNILATERAL_MIN_ONLY }}
-                            </label> 
-                        </div>
-                        <div class="col-md-3 col-sm-3 col-xs-6">  
-                            <label ng-attr-title="{{vm.vari[0].UNILATERAL_MIN_MAX }}">
-                                <input type="radio"  ng-change="vm.handleTolearenceTypeSelection()"
-                                ng-disabled="vm.isScreenReadOnly || vm.toleranceControlDisable || vm.isToleranceTypeCustom" ng-model="vm.domain.selectedListRow.toleranceType"
-                                value="M"  ng-focus="vm.helpModalListener(vm.vari[0].UNILATERAL_MIN_MAX, 'Tolerance_Control_GB', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:47')">
-                                {{ vm.vari[0].UNILATERAL_MIN_MAX }}
-                            </label>                   
-                        </div>
-                        <div class="col-md-3 col-sm-3 col-xs-6">
-                            <label ng-attr-title="{{vm.vari[0].TARGET_ONLY }}">
-                                <input type="radio"  ng-change="vm.handleTolearenceTypeSelection()"
-                                ng-disabled="vm.isScreenReadOnly || vm.toleranceControlDisable || vm.isToleranceTypeCustom" ng-model="vm.domain.selectedListRow.toleranceType"
-                                value="T" ng-focus="vm.helpModalListener(vm.vari[0].TARGET_ONLY, 'Tolerance_Control_GB', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:48')">
-                                {{ vm.vari[0].TARGET_ONLY }}
-                            </label> 
-                        </div>
-                        <div class="col-md-3 col-sm-3 col-xs-6">  
-                            <label ng-attr-title="{{vm.vari[0].DATA_COLLECTION }}">
-                                <input type="radio"  ng-change="vm.handleTolearenceTypeSelection()"
-                                ng-disabled="vm.isScreenReadOnly || vm.toleranceControlDisable || vm.isToleranceTypeCustom" ng-model="vm.domain.selectedListRow.toleranceType"
-                                value="D" ng-focus="vm.helpModalListener(vm.vari[0].DATA_COLLECTION, 'Tolerance_Control_GB', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:49')">
-                                {{ vm.vari[0].DATA_COLLECTION }}
-                            </label>                   
-                        </div>
-                    </div>
-                    <div class="row margin-btn-rows">
-                        <div class="col-md-3 col-sm-3 col-xs-6">  
-                            <label ng-attr-title="{{vm.vari[0].CUSTOM }}">
-                                <input type="radio"  ng-change="vm.handleTolearenceTypeSelection()"
-                                ng-disabled="vm.isScreenReadOnly || vm.toleranceControlDisable || vm.isToleranceTypeCustom" ng-model="vm.domain.selectedListRow.toleranceType"
-                                value="C" ng-focus="vm.helpModalListener(vm.vari[0].CUSTOM, 'Tolerance_Control_GB', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:50')" >
-                                {{ vm.vari[0].CUSTOM }}
-                            </label>                   
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <div class="row margin-btn-rows">
-            <div class="col-md-12">
-                <div class="tipitem margin-betn-divs">
-                    <div class="row margin-btn-rows">
-                        <div class="col-md-6 col-sm-6 col-xs-12">
-                            <label class="section-font-size-header" ng-focus="vm.helpModalListener(vm.vari[0].CHARECTERISTIC, 'Characteristic', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:51')" >{{ vm.vari[0].CHARECTERISTIC }}</label>
-                        </div>
-                        <div class="col-md-6 col-sm-6 col-xs-12">
-                            <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].MINIMUM_NUMBER_OF_TOOL_REQUIRED}}">{{vm.vari[0].MINIMUM_DECIMAL_PRECISION }}</label>
-                            <input type="text" validate-number ng-change="vm.dataChanged()" id="minDecimalPrecision"
-                            ng-disabled="vm.isScreenReadOnly || vm.toleranceControlDisable" ng-model="vm.domain.selectedListRow.minimumDecimalPrecision"
-                            class="form-control" ng-focus="vm.helpModalListener(vm.vari[0].MINIMUM_DECIMAL_PRECISION, 'Minimum_Decimal_Precision', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:52')" />                      
-                        </div>
-                    </div>
-                    <div class="row margin-btn-rows">
-                        <div class="col-md-6 col-sm-6 col-xs-12">
-                            <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].MINIMUM}}">{{vm.vari[0].MINIMUM }}</label>
-                            <input type="text" oninput = "makeValidFloatingPointData(this,7,6)" ng-change="vm.validateNumberValue('specMin')"
-                            ng-disabled="vm.isScreenReadOnly ||vm.specMinDisable || vm.toleranceControlDisable" ng-model="vm.domain.selectedListRow.specMin"
-                            class="form-control"  name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].MINIMUM, 'Minimum_Measurement', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:53')"/>                      
-                        </div>
-                        <div class="col-md-6 col-sm-6 col-xs-12">
-                            <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].NEGATIVE_TOLERANCE}}">{{vm.vari[0].NEGATIVE_TOLERANCE }}</label>
-                            <input type="text" oninput = "makeValidFloatingPointData(this,7,6)" ng-change="vm.validateNumberValue('negativeTolerance')"
-                            ng-blur="vm.calculateToleranceFieldValues()" ng-disabled="vm.isScreenReadOnly || vm.negativeToleranceDisable || vm.toleranceControlDisable"
-                            ng-model="vm.domain.selectedListRow.negativeTolerance" class="form-control"  name="none" autocomplete="off"
-                            ng-focus="vm.helpModalListener(vm.vari[0].NEGATIVE_TOLERANCE, 'Tolerance', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:54')" />                      
-                        </div>
-                    </div>    
-                    <div class="row margin-btn-rows">
-                        <div class="col-md-6 col-sm-6 col-xs-12">
-                            <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].TARGET}}">{{vm.vari[0].TARGET }}</label>
-                            <input type="text" oninput = "makeValidFloatingPointData(this,7,6)" ng-change="vm.validateNumberValue('target')"
-                            ng-blur="vm.calculateToleranceFieldValues()" ng-disabled="vm.isScreenReadOnly ||vm.targetDisable || vm.toleranceControlDisable"
-                            ng-model="vm.domain.selectedListRow.target" class="form-control"  name="none" autocomplete="off"
-                            ng-focus="vm.helpModalListener(vm.vari[0].TARGET, 'Target', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:55')" />                      
-                        </div>
-                        <div class="col-md-6 col-sm-6 col-xs-12">
-                            <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].BILETERAL_TOLERANCE}}">{{vm.vari[0].BILETERAL_TOLERANCE }}</label>
-                            <input type="text" oninput = "makeValidFloatingPointData(this,7,6)" ng-change="vm.validateNumberValue('bilateralTolerance')"
-                            ng-blur="vm.calculateToleranceFieldValues()" ng-disabled="vm.isScreenReadOnly ||vm.bilateralToleranceDisable || vm.toleranceControlDisable"
-                            ng-model="vm.domain.selectedListRow.bilateralTolerance" class="form-control"  name="none" autocomplete="off"
-                            ng-focus="vm.helpModalListener(vm.vari[0].BILETERAL_TOLERANCE, 'Tolerance', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:56')" />                      
-                        </div>
-                    </div>      
-                    <div class="row margin-btn-rows">
-                        <div class="col-md-6 col-sm-6 col-xs-12">
-                            <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].MAXIMUM}}">{{vm.vari[0].MAXIMUM }}</label>
-                            <input type="text" oninput = "makeValidFloatingPointData(this,7,6)" ng-change="vm.validateNumberValue('specMax')"
-                            ng-disabled="vm.isScreenReadOnly ||vm.specMaxDisable || vm.toleranceControlDisable" ng-model="vm.domain.selectedListRow.specMax"
-                            class="form-control"  name="none" autocomplete="off"  ng-focus="vm.helpModalListener(vm.vari[0].MAXIMUM, 'Maximum_Measurement', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:57')" />                      
-                        </div>
-                        <div class="col-md-6 col-sm-6 col-xs-12">
-                            <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].POSITIVE_TOLERANCE}}">{{vm.vari[0].POSITIVE_TOLERANCE }}</label>
-                            <input type="text" oninput = "makeValidFloatingPointData(this,7,6)" ng-change="vm.validateNumberValue('positiveTolerance')"
-                            ng-blur="vm.calculateToleranceFieldValues()" ng-disabled="vm.isScreenReadOnly ||vm.positiveToleranceDisable || vm.toleranceControlDisable"
-                            ng-model="vm.domain.selectedListRow.positiveTolerance" class="form-control"  name="none" autocomplete="off"
-                            ng-focus="vm.helpModalListener(vm.vari[0].POSITIVE_TOLERANCE, 'Tolerance', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:58')" />                      
-                        </div>
-                    </div>  
-                </div>
-            </div>
-        </div>
-        <div class="margin-btn-rows">
-            <div class="row">
-                <div class="col-sm-12">
-                    <label>{{ vm.vari[0].INSTRUCTIONS }}</label>
-                    <span ng-show="vm.element.isRequired" class="required">*</span>
-                    <span class="pull-right">
-                        <button class="btn btn-md btn-sm btn-default" title="" ng-click="vm.changeExpand()">
-                            <span ng-if="!vm.expanded"><i class="fa fa-expand noMargin"></i></span>
-                            <span ng-if="vm.expanded"><i class="fa fa-compress noMargin"></i></span>
-                        </button>
-                    </span>
-                    <div id="instructionsMemoContainer" dx-html-editor="vm.getEditorConfig()"
-                    ng-focus="vm.helpModalListener(vm.vari[0].INSTRUCTIONS, 'Instructions', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:59')" ></div>
-                </div>
-            </div>
-            <div class="row">
-                <div class="col-sm-12" style="height:24px;">
-                    <attachmentbar class="dropdown" settings="vm.instructionAttachSettings" save-parent="vm.instAttachmentSaveEvent(attachmentGrp)"
-                    ng-focus="vm.helpModalListener(vm.vari[0].INSTRUCTIONS, 'Instructions', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:60')" ></attachmentbar>
-                </div>
-            </div>
-        </div>
-        <div class="row margin-btn-rows">
-            <div class="col-sm-3">
-                <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].DATE_REVISED}}">{{vm.vari[0].DATE_REVISED }}</label>
-                <input type="date" ng-model="vm.critDate" ng-disabled="vm.isScreenReadOnly" class="form-control"  readonly
-                ng-focus="vm.helpModalListener(vm.vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:61')" />                
-            </div>
-            <div class="col-sm-3">
-                <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].REVISED_BY}}">{{vm.vari[0].REVISED_BY }}</label>
-                <input type="text" ng-model="vm.domain.selectedListRow.whoModified" ng-disabled="vm.isScreenReadOnly" class="form-control"  readonly name="none" autocomplete="off"
-                ng-focus="vm.helpModalListener(vm.vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:62')" />                
-            </div>
-            <div class="col-sm-3">
-                <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].REVISION}}">{{vm.vari[0].REVISION }}</label>
-                <input type="text" ng-model="vm.domain.selectedListRow.critRev" ng-disabled="vm.isScreenReadOnly"  class="form-control"  readonly name="none" autocomplete="off"
-                ng-focus="vm.helpModalListener(vm.vari[0].REVISION, 'Revision', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:63')" />                
-            </div>
-            <div class="col-sm-3">
-                <button class="btn btn-primary" ng-hide="vm.userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'" ng-click="vm.openRiCommonCriteriaHistory()">{{ vm.vari[0].AUDIT_TRAIL }}</button>
-            </div>
-        </div>
-    </div>
-    
-    <!-- Warning Modal -->
-    <div class="modal2" id="riCommonCriteriaDetailWarningModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
-        <div class="modal-dialog" role="document" style="margin-top: 160px;">
-            <div class="modal-content">
-                <div class="modal-body" style="white-space:pre-line;">
-                    {{vm.warningMessage}}
-                </div>
-                <div class="modal-footer">
-                    <button type="button" ng-click="vm.warnClickOK()" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK}}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK}}</div></button>
-                </div>
-            </div>
-        </div>
-    </div>
-    
-<!-- Audit Trail Modal -->
-<div class="modal" id="riCommonCriteriaAuditTrailModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
-    <div class="modal-dialog" role="document" style="margin-top: 40px; width: 80%;">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h5 class="modal-title text-center">{{vm.vari[0].RI_COMMON_CRITERIA_HISTORY}}</h5>
-            </div>
-            <div class="modal-body" >
-                    <div class="row">   
-                        <div class="col-md-12 col-sm-12 col-xs-12">
-                            <tipgrid 
-                                gridcontainer= "vm.riCommonCriteriaHistoryListGridContainer" 
-                                gridconfig= "vm.riCommonCriteriaHistoryListGridConfig" 
-                                results= "vm.riCommonCriteriaHistoryList" 
-                                gridcanedit= "false"
-                                stategenericname= "vm.riCommonCriteriaHistoryListGenericName"
-                                selectedgridlayoutconfig= "vm.selectedGridLayoutConfig[vm.riCommonCriteriaHistoryListGridContainer]" 
-                                lang= "vm.vari[0]"
-                                securitygroups= "vm.securityGroups"
-                                savestate= "vm.saveGridConfigOkClick"
-                                deletestate= "vm.onGridConfigDeleteClick"
-                                pagescope= "vm">
-                            </tipgrid>
                         </div>
                     </div>
                     <div class="row">
                         <div class="col-sm-12">
-                            <div id="memoTextContainer" dx-html-editor="vm.getAuditEditorConfig()"></div>
+                            <fieldset class="scheduler-border">
+                            <legend> {{vari[0].REQUIRED_TOOLS}}</legend>
+                                <div class="row">
+                                    <div id="navBar"class="col-sm-12">
+                                        <button class="btn" title="New" (click)="addNewRequiredTool()"
+                                            [disabled]=" isScreenReadOnly || toolNumberBtnDisable.add"><i class=" glyphicon glyphicon-plus
+                                            noMargin"></i></button>
+                                        <button class="btn" title="Delete" (click)="deleteRequiredTool()"
+                                            [disabled]=" isScreenReadOnly || toolNumberBtnDisable.delete"><i
+                                                class="glyphicon glyphicon-minus noMargin"></i></button>
+                                        <button class="btn" title="Save" (click)="saveRequiredToolRecord()"
+                                            [disabled]="toolNumberBtnDisable.save" ><i class=" glyphicon glyphicon-ok
+                                            noMargin"></i></button>
+                                        <button class="btn" title="Cancel" (mousedown)="cancelEdit()"
+                                            [disabled]="toolNumberBtnDisable.cancel" ><i class=" glyphicon glyphicon-remove
+                                            noMargin"></i></button>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-12 col-sm-12 col-xs-12">
+                                        <tip-grid-angular
+                                            [gridContainer]="requiredToolsGridContainer"
+                                            [gridConfig]="requiredToolsGridConfig"
+                                            [results]="domain.requiredToolsList"
+                                            [stateGenericName]="requiredToolsGenericName"
+                                            [templates]="[{templateName: 'assetNameEditTemplate', template: assetNameEditTemplate}]"
+                                            [lang]="vari[0]">
+                                        </tip-grid-angular>    
+                                        
+                                    </div>
+                                </div>
+                                
+                            </fieldset>
                         </div>
-                        <div class="col-sm-12">
-                            <attachmentbar settings="vm.auditTextAttachSettings"></attachmentbar>
+                       
+                    </div>
+                </div>
+        </div>
+        <div class="col-md-6">
+            <div class="tipitem margin-betn-divs">
+                <label class="section-font-size-header" (focus)="helpModalListener(vari[0].SPECIFICATION, 'Specification', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:24')" >{{vari[0].SPECIFICATION}}</label>
+                <div class="row margin-btn-rows">
+                    <div class="col-sm-6">
+                        <label [attr.title]="vari[0].ATTRIBUTE " class="fixed-length">
+                            <input type="radio"  (ngModelChange)="enableDisableMeasurmentReq()" [disabled]="isScreenReadOnly || isToleranceTypeCustom"
+                            [(ngModel)]="domain.selectedListRow.measurementType" value="A"
+                            (focus)="helpModalListener(vari[0].ATTRIBUTE, 'Attribute_Variable', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:25')" >
+                            {{ vari[0].ATTRIBUTE }}
+                        </label>              
+                    </div>
+                    <div class="col-sm-6" >
+                        <div>
+                            <label>
+                                <input type="checkbox" [(ngModel)]="domain.selectedListRow.measurementReq" [disabled]="isScreenReadOnly || measurementReqDisable || isToleranceTypeCustom"
+                                tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="changeMeasurementReq()"
+                                (focus)="helpModalListener(vari[0].MEASUREMENT_REQUIRED_FIELD, 'Measurements_Required', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:26')">
+                                {{vari[0].MEASUREMENT_REQUIRED_FIELD}}</label>
+                        </div>                 
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-sm-6" >
+                        <label [attr.title]="vari[0].VARIABLE " class="fixed-length">
+                            <input type="radio"  (ngModelChange)="enableDisableMeasurmentReq()" [disabled]="isScreenReadOnly || isToleranceTypeCustom"
+                            [(ngModel)]="domain.selectedListRow.measurementType" value="V" (focus)="helpModalListener(vari[0].VARIABLE, 'Attribute_Variable', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:27')" >
+                            {{ vari[0].VARIABLE }}
+                        </label>                
+                    </div>
+                    <div class="col-sm-6" >
+                        <div>
+                            <label>
+                                <input type="checkbox" [disabled]="isScreenReadOnly"
+                                [(ngModel)]="domain.selectedListRow.allowAttributeSpecs" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="changeMeasurementReq()"
+                                (focus)="helpModalListener(vari[0].SHOW_MEASUREMENT_LIMITS, 'Show_Measurement_Limits', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:28')" >
+                                {{vari[0].SHOW_MEASUREMENT_LIMITS}}</label>
+                        </div>                 
+                    </div>
+                </div>
+                <label class="section-font-size-header">{{ vari[0].MACHINE_DATA }}</label>
+                <div class="tipitem margin-betn-divs">
+                    <div class="row">
+                        <div class="col-sm-6">
+                            <label><input type="checkbox" [disabled]="isScreenReadOnly || toleranceControlDisable" [(ngModel)]="domain.selectedListRow.machineCapable" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="enableDisableMeasurmentReq()" (focus)="helpModalListener(vari[0].MACHINE_CAPABLE, 'Capability', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:29')"> {{ vari[0].MACHINE_CAPABLE }}</label><br>
+                        </div>
+                        <div class="col-sm-6">
+                            <label class="wrap-lablel">{{ vari[0].TEST_NAME }}</label>
+                            <input type="text" [(ngModel)]="domain.selectedListRow.machineDataTestName" (focus)="helpModalListener(vari[0].TEST_NAME, 'Test_Name')" [disabled]="isScreenReadOnly || domain.selectedListRow.machineCapable != 'T'" (ngModelChange)="dataChanged()" capitalize="true" class="form-control" maxlength="40"/>
                         </div>
                     </div>
+                    <label>{{ vari[0].RETRIEVAL_METHOD }}</label>
+                    <div class="tipitem margin-betn-divs">
+                        <div class="col-sm-4" >
+                            <label class="fixed-length">
+                                <input type="radio" [disabled]="isScreenReadOnly || domain.selectedListRow.machineCapable != 'T'" [(ngModel)]="domain.selectedListRow.machineDataRetrievalMethod" value="S" (ngModelChange)="enableDisableMeasurmentReq()" (focus)="helpModalListener(vari[0].STATIC, 'Static_Retrieval_Method', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:30')"> {{ vari[0].STATIC }}
+                            </label>                
+                        </div>
+                        <div class="col-sm-4" >
+                            <label class="fixed-length">
+                                <input type="radio" [disabled]="isScreenReadOnly || domain.selectedListRow.machineCapable != 'T'" [(ngModel)]="domain.selectedListRow.machineDataRetrievalMethod" value="P" (ngModelChange)="enableDisableMeasurmentReq()" (focus)="helpModalListener(vari[0].POLLING, 'Polling_Retrieval_Method', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:31')"> {{ vari[0].POLLING }}
+                            </label>                
+                        </div>
+                        <div class="col-sm-4" >
+                            <label class="fixed-length">
+                                <input type="radio" [disabled]="isScreenReadOnly || domain.selectedListRow.machineCapable != 'T'" [(ngModel)]="domain.selectedListRow.machineDataRetrievalMethod" value="A" (ngModelChange)="enableDisableMeasurmentReq()" (focus)="helpModalListener(vari[0].AUTO_ACCEPT, 'Auto_Accept_Retrieval_Method', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:32')"> {{ vari[0].AUTO_ACCEPT }}
+                            </label>                
+                        </div>
+                    </div>
+                    <div>
+                        <label class="wrap-lablel">{{ vari[0].DEVICE_ID }}</label>
+                        <input type="text" [(ngModel)]="domain.selectedListRow.machineDataDeviceId" (focus)="helpModalListener(vari[0].DEVICE_ID, 'Device_ID', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:33')" [disabled]="isScreenReadOnly || domain.selectedListRow.machineCapable != 'T'" (ngModelChange)="enableDisableMeasurmentReq()" class="form-control" maxlength="40"/>
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-sm-6">
+                        <button class="btn btn-md btn-primary" [disabled]="isScreenReadOnly || disableCustomFunction()" (click)="loadCustomElements()">
+                            {{vari[0].CUSTOM}}
+                        </button>
+                    </div>
+                    <div class="col-md-3" style="padding-left: 0">
+                        <button type="button" class="btn btn-primary" [disabled]="isScreenReadOnly || domain.selectedListRow.machineCapable != 'T'" (click)="testConnection()" [attr.title]="vari[0].TEST_CONNECTION">
+                            {{vari[0].TEST_CONNECTION}}
+                        </button>
+                    </div>
+                </div>
             </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK}}" ng-click="vm.closeRiCommonCriteriaHistory()"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK}}</div></button>
+            <div class="tipitem margin-betn-divs">
+                    <div class="row margin-btn-rows">
+                        <div class="col-sm-12">
+                            <div class="row margin-btn-rows">
+                                <div class="col-sm-6">
+                                    <label class="section-font-size-header" (focus)="helpModalListener(vari[0].GD_AND_T, 'GD_T', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:29')" >{{ vari[0].GD_AND_T }}</label>
+                                </div>
+                                <div class="col-sm-6">
+                                    <label class="wrap-lablel" style="width:160px;" [attr.title]="vari[0].POS_TOLERANCE">{{vari[0].UNIT_OF_MEASURE }}</label>
+                                    <input type="text" (ngModelChange)="dataChanged()" [disabled]="isScreenReadOnly || toleranceControlDisable"
+                                    [(ngModel)]="domain.selectedListRow.units2" class="form-control"  name="none" autocomplete="off" maxlength="4"
+                                    (focus)="helpModalListener(vari[0].UNIT_OF_MEASURE, 'Unit_of_Measure', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:34')" /> 
+                                </div>
+                            </div>
+                            <div class="row margin-btn-rows">
+                                <div class="col-sm-6">
+                                    <label class="wrap-lablel" style="width:160px;" [attr.title]="vari[0].GD_AND_T">{{vari[0].GD_AND_T }}</label>
+                                    <select class="form-control" style="font-family: verisurfgdt;" [(ngModel)]="domain.selectedListRow.gdtPrimary" (ngModelChange)="dataChanged()"
+                                    [disabled]="isScreenReadOnly || toleranceControlDisable"
+                                    (focus)="helpModalListener(vari[0].GD_AND_T, 'GD_T', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:35')" >
+                                    <option *ngFor="let temp of gdtPrimaryList" [value]="temp">{{temp}}</option>
+                                </select>
+                                </div>
+                                <div class="col-sm-6">
+                                    <label class="wrap-lablel" style="width:160px;" [attr.title]="vari[0].DESCRIPTION">{{vari[0].DESCRIPTION }}</label>
+                                    <input type="text" [(ngModel)]="domain.selectedListRow.gdtDescription" (ngModelChange)="dataChanged()" style="font-family: verisurfgdt;"
+                                    [disabled]="isScreenReadOnly || toleranceControlDisable" class="form-control" name="none" autocomplete="off" maxlength="30"
+                                    (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:36')" /> 
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="tipitem margin-betn-divs">
+                    <label class="section-font-size-header">{{vari[0].FLOW_RESULTS_TO_SPC}}</label>
+                    <div class="row margin-btn-rows">
+                        <div class="col-sm-6">
+                            <label class="wrap-lablel" style="width:160px;" [attr.title]="vari[0].DESCRIPTION">{{vari[0].SPC_CRITERIA_SN }}</label>
+                            <input type="text" validateNumber [(ngModel)]="domain.selectedListRow.spcCritSn" class="form-control" [disabled]="true"  (ngModelChange)="dataChanged()"
+                            (focus)="helpModalListener(vari[0].SPC_CRITERIA_SN, 'SPC_Criteria_SN', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:37')" />            
+                            <span 
+                                (click)="showInfoDrilldownFrom(domain.selectedListRow.spcCritSn, vari[0].SPC_CRITERIA, enums.INFO_DRILLDOWN_TYPE.SPCCRITERIA)" 
+                                [hidden]="!(domain.selectedListRow.spcCritSn != null && domain.selectedListRow.spcCritSn > 0)" 
+                                style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" 
+                                class="form-control-feedback">
+                                <i class="glyphicon glyphicon-info-sign"></i>
+                            </span>
+                        </div>
+                        <div class="col-sm-6" >
+                            <button class="btn btn-md btn-primary" (click)="toggleSpcCriteria()" [disabled]="isScreenReadOnly || toleranceControlDisable || domain.selectedListRow.spcCritSn != null ">{{ vari[0].CREATE_SPC_CRITERIA }}</button>              
+                        </div>
+                    </div>
+                </div>
+        </div>
+    </div>
+    <div class="row margin-btn-rows">
+        <div class="col-md-12">
+            <div class="tipitem margin-betn-divs">
+                <label class="section-font-size-header" (focus)="helpModalListener(vari[0].PRELOAD_DATA_CAPTURE_GRID, 'Preload_Data_Capture_Grid', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:38')" >{{ vari[0].PRELOAD_DATA_CAPTURE_GRID }}</label>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-6 col-sm-6 col-xs-12">
+                        <label [attr.title]="vari[0].ONE_ROW_PER_CRITERIA " class="fixed-length">
+                            <input type="radio"  (ngModelChange)="dataChanged()"  [disabled]="isScreenReadOnly" [(ngModel)]="domain.selectedListRow.preloadQtyType" value="1"
+                            (focus)="helpModalListener(vari[0].ONE_ROW_PER_CRITERIA, 'Preload_Data_Capture_Grid', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:39')">
+                            {{ vari[0].ONE_ROW_PER_CRITERIA }}
+                        </label>  
+                    </div>
+                    <div class="col-md-6 col-sm-6 col-xs-12"> 
+                        <label [attr.title]="vari[0].MINIMUM_SMAPLE_QUANTITY " class="fixed-length">
+                            <input type="radio"  (ngModelChange)="dataChanged()" [disabled]="isScreenReadOnly" [(ngModel)]="domain.selectedListRow.preloadQtyType" value="M"
+                            (focus)="helpModalListener(vari[0].MINIMUM_SMAPLE_QUANTITY, 'Preload_Data_Capture_Grid', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:40')">
+                            {{ vari[0].MINIMUM_SMAPLE_QUANTITY }}
+                        </label>                     
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-6 col-sm-6 col-xs-12">
+                        <label [attr.title]="vari[0].SPECIFIC_NUMBER_OF_ROWS_PER_PIECE " class="fixed-length">
+                            <input type="radio"  (ngModelChange)="dataChanged()" [disabled]="isScreenReadOnly" [(ngModel)]="domain.selectedListRow.preloadQtyType" value="S"
+                            (focus)="helpModalListener(vari[0].SPECIFIC_NUMBER_OF_ROWS_PER_PIECE, 'Preload_Data_Capture_Grid', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:41')">
+                            {{ vari[0].SPECIFIC_NUMBER_OF_ROWS_PER_PIECE }}
+                        </label> 
+                    </div>
+                    <div class="col-md-6 col-sm-6 col-xs-12">
+                        <input type="text" validateNumber id="numberRowsPerPiece" max="9999999999" min="1" step="1" (ngModelChange)="dataChanged()" [disabled]="isScreenReadOnly || domain.selectedListRow.preloadQtyType != 'S'" [(ngModel)]="domain.selectedListRow.numberRowsPerPiece" class="form-control"  name="none" autocomplete="off" maxlength="10"/>
+                    </div>
+                </div>          
             </div>
         </div>
     </div>
+    <div class="row margin-btn-rows">
+        <div class="col-md-12">
+            <div class="tipitem margin-betn-divs">
+                <div class="row margin-btn-rows">
+                    <div class="col-md-3 col-sm-3 col-xs-6">
+                        <label class="section-font-size-header" (focus)="helpModalListener(vari[0].TOLERANCE_CONTROL, 'Tolerance_Control_GB', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:42')" >{{vari[0].TOLERANCE_CONTROL}}</label>
+                    </div>
+                    <div class="col-md-3 col-sm-3 col-xs-6">
+                        <label [attr.title]="vari[0].BI_LATETERAL ">
+                            <input type="radio"  (ngModelChange)="handleTolearenceTypeSelection()"
+                            [disabled]="isScreenReadOnly || toleranceControlDisable || isToleranceTypeCustom" [(ngModel)]="domain.selectedListRow.toleranceType"
+                            value="B" (focus)="helpModalListener(vari[0].BI_LATETERAL, 'Tolerance_Control_GB', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:43')" >
+                            {{ vari[0].BI_LATETERAL }}
+                        </label>                      
+                    </div>
+                    <div class="col-md-3 col-sm-3 col-xs-6">
+                        <label [attr.title]="vari[0].UNILATERAL ">
+                            <input type="radio"  (ngModelChange)="handleTolearenceTypeSelection()"
+                            [disabled]="isScreenReadOnly || toleranceControlDisable || isToleranceTypeCustom" [(ngModel)]="domain.selectedListRow.toleranceType"
+                            value="U"  (focus)="helpModalListener(vari[0].UNILATERAL, 'Tolerance_Control_GB', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:44')" >
+                            {{ vari[0].UNILATERAL }}
+                        </label> 
+
+                    </div>
+                    <div class="col-md-3 col-sm-3 col-xs-6">  
+                        <label [attr.title]="vari[0].UNILATERAL_MAX_ONLY ">
+                            <input type="radio"  (ngModelChange)="handleTolearenceTypeSelection()"
+                            [disabled]="isScreenReadOnly || toleranceControlDisable || isToleranceTypeCustom" [(ngModel)]="domain.selectedListRow.toleranceType"
+                            value="X" (focus)="helpModalListener(vari[0].UNILATERAL_MAX_ONLY, 'Tolerance_Control_GB', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:45')">
+                            {{ vari[0].UNILATERAL_MAX_ONLY }}
+                        </label>                   
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-3 col-sm-3 col-xs-6">
+                        <label [attr.title]="vari[0].UNILATERAL_MIN_ONLY ">
+                            <input type="radio"  (ngModelChange)="handleTolearenceTypeSelection()"
+                            [disabled]="isScreenReadOnly || toleranceControlDisable || isToleranceTypeCustom" [(ngModel)]="domain.selectedListRow.toleranceType"
+                            value="N" (focus)="helpModalListener(vari[0].UNILATERAL_MIN_ONLY, 'Tolerance_Control_GB', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:46')">
+                            {{ vari[0].UNILATERAL_MIN_ONLY }}
+                        </label> 
+                    </div>
+                    <div class="col-md-3 col-sm-3 col-xs-6">  
+                        <label [attr.title]="vari[0].UNILATERAL_MIN_MAX ">
+                            <input type="radio"  (ngModelChange)="handleTolearenceTypeSelection()"
+                            [disabled]="isScreenReadOnly || toleranceControlDisable || isToleranceTypeCustom" [(ngModel)]="domain.selectedListRow.toleranceType"
+                            value="M"  (focus)="helpModalListener(vari[0].UNILATERAL_MIN_MAX, 'Tolerance_Control_GB', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:47')">
+                            {{ vari[0].UNILATERAL_MIN_MAX }}
+                        </label>                   
+                    </div>
+                    <div class="col-md-3 col-sm-3 col-xs-6">
+                        <label [attr.title]="vari[0].TARGET_ONLY ">
+                            <input type="radio"  (ngModelChange)="handleTolearenceTypeSelection()"
+                            [disabled]="isScreenReadOnly || toleranceControlDisable || isToleranceTypeCustom" [(ngModel)]="domain.selectedListRow.toleranceType"
+                            value="T" (focus)="helpModalListener(vari[0].TARGET_ONLY, 'Tolerance_Control_GB', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:48')">
+                            {{ vari[0].TARGET_ONLY }}
+                        </label> 
+                    </div>
+                    <div class="col-md-3 col-sm-3 col-xs-6">  
+                        <label [attr.title]="vari[0].DATA_COLLECTION ">
+                            <input type="radio"  (ngModelChange)="handleTolearenceTypeSelection()"
+                            [disabled]="isScreenReadOnly || toleranceControlDisable || isToleranceTypeCustom" [(ngModel)]="domain.selectedListRow.toleranceType"
+                            value="D" (focus)="helpModalListener(vari[0].DATA_COLLECTION, 'Tolerance_Control_GB', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:49')">
+                            {{ vari[0].DATA_COLLECTION }}
+                        </label>                   
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-3 col-sm-3 col-xs-6">  
+                        <label [attr.title]="vari[0].CUSTOM ">
+                            <input type="radio"  (ngModelChange)="handleTolearenceTypeSelection()"
+                            [disabled]="isScreenReadOnly || toleranceControlDisable || isToleranceTypeCustom" [(ngModel)]="domain.selectedListRow.toleranceType"
+                            value="C" (focus)="helpModalListener(vari[0].CUSTOM, 'Tolerance_Control_GB', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:50')" >
+                            {{ vari[0].CUSTOM }}
+                        </label>                   
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row margin-btn-rows">
+        <div class="col-md-12">
+            <div class="tipitem margin-betn-divs">
+                <div class="row margin-btn-rows">
+                    <div class="col-md-6 col-sm-6 col-xs-12">
+                        <label class="section-font-size-header" (focus)="helpModalListener(vari[0].CHARECTERISTIC, 'Characteristic', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:51')" >{{ vari[0].CHARECTERISTIC }}</label>
+                    </div>
+                    <div class="col-md-6 col-sm-6 col-xs-12">
+                        <label class="wrap-lablel" style="width:160px;" [attr.title]="vari[0].MINIMUM_NUMBER_OF_TOOL_REQUIRED">{{vari[0].MINIMUM_DECIMAL_PRECISION }}</label>
+                        <input type="text" validateNumber (ngModelChange)="dataChanged()" id="minDecimalPrecision"
+                        [disabled]="isScreenReadOnly || toleranceControlDisable" [(ngModel)]="domain.selectedListRow.minimumDecimalPrecision"
+                        class="form-control" (focus)="helpModalListener(vari[0].MINIMUM_DECIMAL_PRECISION, 'Minimum_Decimal_Precision', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:52')" />                      
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-6 col-sm-6 col-xs-12">
+                        <label class="wrap-lablel" style="width:160px;" [attr.title]="vari[0].MINIMUM">{{vari[0].MINIMUM }}</label>
+                        <input type="text" oninput = "makeValidFloatingPointData(this,7,6)" (ngModelChange)="validateNumberValue('specMin')"
+                        [disabled]="isScreenReadOnly ||specMinDisable || toleranceControlDisable" [(ngModel)]="domain.selectedListRow.specMin"
+                        class="form-control"  name="none" autocomplete="off" (focus)="helpModalListener(vari[0].MINIMUM, 'Minimum_Measurement', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:53')"/>                      
+                    </div>
+                    <div class="col-md-6 col-sm-6 col-xs-12">
+                        <label class="wrap-lablel" style="width:160px;" [attr.title]="vari[0].NEGATIVE_TOLERANCE">{{vari[0].NEGATIVE_TOLERANCE }}</label>
+                        <input type="text" oninput = "makeValidFloatingPointData(this,7,6)" (ngModelChange)="validateNumberValue('negativeTolerance')"
+                        (blur)="calculateToleranceFieldValues()" [disabled]="isScreenReadOnly || negativeToleranceDisable || toleranceControlDisable"
+                        [(ngModel)]="domain.selectedListRow.negativeTolerance" class="form-control"  name="none" autocomplete="off"
+                        (focus)="helpModalListener(vari[0].NEGATIVE_TOLERANCE, 'Tolerance', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:54')" />                      
+                    </div>
+                </div>    
+                <div class="row margin-btn-rows">
+                    <div class="col-md-6 col-sm-6 col-xs-12">
+                        <label class="wrap-lablel" style="width:160px;" [attr.title]="vari[0].TARGET">{{vari[0].TARGET }}</label>
+                        <input type="text" oninput = "makeValidFloatingPointData(this,7,6)" (ngModelChange)="validateNumberValue('target')"
+                        (blur)="calculateToleranceFieldValues()" [disabled]="isScreenReadOnly ||targetDisable || toleranceControlDisable"
+                        [(ngModel)]="domain.selectedListRow.target" class="form-control"  name="none" autocomplete="off"
+                        (focus)="helpModalListener(vari[0].TARGET, 'Target', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:55')" />                      
+                    </div>
+                    <div class="col-md-6 col-sm-6 col-xs-12">
+                        <label class="wrap-lablel" style="width:160px;" [attr.title]="vari[0].BILETERAL_TOLERANCE">{{vari[0].BILETERAL_TOLERANCE }}</label>
+                        <input type="text" oninput = "makeValidFloatingPointData(this,7,6)" (ngModelChange)="validateNumberValue('bilateralTolerance')"
+                        (blur)="calculateToleranceFieldValues()" [disabled]="isScreenReadOnly ||bilateralToleranceDisable || toleranceControlDisable"
+                        [(ngModel)]="domain.selectedListRow.bilateralTolerance" class="form-control"  name="none" autocomplete="off"
+                        (focus)="helpModalListener(vari[0].BILETERAL_TOLERANCE, 'Tolerance', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:56')" />                      
+                    </div>
+                </div>      
+                <div class="row margin-btn-rows">
+                    <div class="col-md-6 col-sm-6 col-xs-12">
+                        <label class="wrap-lablel" style="width:160px;" [attr.title]="vari[0].MAXIMUM">{{vari[0].MAXIMUM }}</label>
+                        <input type="text" oninput = "makeValidFloatingPointData(this,7,6)" (ngModelChange)="validateNumberValue('specMax')"
+                        [disabled]="isScreenReadOnly ||specMaxDisable || toleranceControlDisable" [(ngModel)]="domain.selectedListRow.specMax"
+                        class="form-control"  name="none" autocomplete="off"  (focus)="helpModalListener(vari[0].MAXIMUM, 'Maximum_Measurement', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:57')" />                      
+                    </div>
+                    <div class="col-md-6 col-sm-6 col-xs-12">
+                        <label class="wrap-lablel" style="width:160px;" [attr.title]="vari[0].POSITIVE_TOLERANCE">{{vari[0].POSITIVE_TOLERANCE }}</label>
+                        <input type="text" oninput = "makeValidFloatingPointData(this,7,6)" (ngModelChange)="validateNumberValue('positiveTolerance')"
+                        (blur)="calculateToleranceFieldValues()" [disabled]="isScreenReadOnly ||positiveToleranceDisable || toleranceControlDisable"
+                        [(ngModel)]="domain.selectedListRow.positiveTolerance" class="form-control"  name="none" autocomplete="off"
+                        (focus)="helpModalListener(vari[0].POSITIVE_TOLERANCE, 'Tolerance', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:58')" />                      
+                    </div>
+                </div>  
+            </div>
+        </div>
+    </div>
+    <div class="margin-btn-rows">
+        <div class="row">
+            <div class="col-sm-12">
+                <label>{{ vari[0].INSTRUCTIONS }}</label>
+                <span  class="required">*</span>
+                <span class="pull-right">
+                    <button class="btn btn-md btn-sm btn-default" (click)="changeExpand()">
+                        <span *ngIf="!expanded"><i class="fa fa-expand noMargin"></i></span>
+                        <span *ngIf="expanded"><i class="fa fa-compress noMargin"></i></span>
+                    </button>
+                </span>
+                    <dx-html-editor #instructionsMemoContainer
+                    [(value)]="instructionMemoText"
+                    [readOnly]="isScreenReadOnly"
+                    [disabled]="false"
+                    [height]="250"
+                    (onFocusIn)="helpModalListener(vari[0].INSTRUCTIONS, 'Instructions', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:60')"
+                ></dx-html-editor>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-sm-12" style="height:24px;">
+                <tip-attachment-bar #instructionAttachment
+                [vari]="vari"
+                [(settings)]="instructionAttachSettings"
+                (saveAttachmentGrp)="instAttachmentSaveEvent($event)"
+                (focus)="helpModalListener(vari[0].INSTRUCTIONS, 'Instructions', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:60')" 
+             ></tip-attachment-bar>
+            </div>
+        </div>
+    </div>
+    <div class="row margin-btn-rows">
+        <div class="col-sm-3">
+            <label class="wrap-lablel" style="width:160px;" [attr.title]="vari[0].DATE_REVISED">{{vari[0].DATE_REVISED }}</label>
+            <input type="date" [(ngModel)]="critDate" [disabled]="isScreenReadOnly" class="form-control"  readonly
+            (focus)="helpModalListener(vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:61')" />                
+        </div>
+        <div class="col-sm-3">
+            <label class="wrap-lablel" style="width:160px;" [attr.title]="vari[0].REVISED_BY">{{vari[0].REVISED_BY }}</label>
+            <input type="text" [(ngModel)]="domain.selectedListRow.whoModified" [disabled]="isScreenReadOnly" class="form-control"  readonly name="none" autocomplete="off"
+            (focus)="helpModalListener(vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:62')" />                
+        </div>
+        <div class="col-sm-3">
+            <label class="wrap-lablel" style="width:160px;" [attr.title]="vari[0].REVISION">{{vari[0].REVISION }}</label>
+            <input type="text" [(ngModel)]="domain.selectedListRow.critRev" [disabled]="isScreenReadOnly"  class="form-control"  readonly name="none" autocomplete="off"
+            (focus)="helpModalListener(vari[0].REVISION, 'Revision', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:63')" />                
+        </div>
+        <div class="col-sm-3">
+            <button class="btn btn-primary" [hidden]="userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'" (click)="openRiCommonCriteriaHistory()">{{ vari[0].AUDIT_TRAIL }}</button>
+        </div>
+    </div>
+</div>
+
+
+<!-- Audit Trail Modal -->
+<div class="modal" id="riCommonCriteriaAuditTrailModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<div class="modal-dialog" role="document" style="margin-top: 40px; width: 80%;">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h5 class="modal-title text-center">{{vari[0].RI_COMMON_CRITERIA_HISTORY}}</h5>
+        </div>
+        <div class="modal-body" >
+                <div class="row">   
+                    <div class="col-md-12 col-sm-12 col-xs-12">
+                        <tip-grid-angular
+                            [gridContainer]="riCommonCriteriaHistoryListGridContainer"
+                            [gridConfig]="riCommonCriteriaHistoryListGridConfig"
+                            [results]="riCommonCriteriaHistoryList"
+                            [gridHelper]="riCommonCritHistGridHelper"
+                            [stateGenericName]="riCommonCriteriaHistoryListGenericName"
+                            [lang]="vari[0]">
+                        </tip-grid-angular>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <dx-html-editor #memoTextContainer
+                            [(value)]="auditMemoText"
+                            [readOnly]="true"
+                            [disabled]="false"
+                            [height]="200"
+                        ></dx-html-editor>
+                    </div>
+                    <div class="col-sm-12">
+                        <tip-attachment-bar #auditTrailAttachment
+                        [vari]="vari"
+                        [(settings)]="auditTextAttachSettings"
+                     ></tip-attachment-bar>
+                    </div>
+                </div>
+        </div>
+        <div class="modal-footer">
+            <button type="button" class="btn btn-primary" data-dismiss="modal" [attr.title]="vari[0].OK" (click)="closeRiCommonCriteriaHistory()"><div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div></button>
+        </div>
+    </div>
+</div>
 </div>
 
 <!-- Search Asset Type Modal -->
 <div class="modal2" id="assetTypeModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
-    <div class="modal-dialog" role="document" style="margin-top: 160px;">
-        <div class="modal-content">
-            <div class="modal-header" style="white-space:pre-line;">
-                {{vm.vari[0].SELECT_FIND_FORM}}
-            </div>
-            <div class="modal-body">
-                <div class="col-md-6">
-                    {{vm.vari[0].SEARCH_ON}}:
-                </div>
-            </div>
-            <div class="modal-body">
-                <div class="col-md-6">
-                    <label ng-attr-title="{{vm.vari[0].ASSET_NUMBER }}">
-                        <input type="radio"  ng-change="vm.handleAssetType()" ng-model="vm.searchOnAssetType" ng-checked="vm.searchOnAssetType" value="assetNumber"
-                        ng-focus="vm.helpModalListener(vm.vari[0].ASSET_NUMBER, 'Asset_Number', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:64')">
-                        {{ vm.vari[0].ASSET_NUMBER }}
-                    </label>                      
-                </div>
-                <div class="col-md-6">
-                    <label ng-attr-title="{{vm.vari[0].ASSET_FAMILY }}" >
-                        <input type="radio"  ng-change="vm.handleAssetType()" ng-model="vm.searchOnAssetType" ng-checked="vm.searchOnAssetType" value="assetFamily"
-                        ng-focus="vm.helpModalListener(vm.vari[0].ASSET_FAMILY, 'ASSET_FAMILY', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:65')">
-                        {{ vm.vari[0].ASSET_FAMILY }}
-                    </label>                      
-                </div>
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-default" data-dismiss="modal" ng-attr-title="{{vm.vari[0].CANCEL}}" ng-click="vm.openSearchOnTypeFindForm('hide')"><div class="fixed-length" style="width: 90px;">{{vm.vari[0].CANCEL}}</div></button>
-                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK}}" ng-click="vm.openSearchOnTypeFindForm('hideOkay')"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK}}</div></button>
+<div class="modal-dialog" role="document" style="margin-top: 160px;">
+    <div class="modal-content">
+        <div class="modal-header" style="white-space:pre-line;">
+            {{vari[0].SELECT_FIND_FORM}}
+        </div>
+        <div class="modal-body">
+            <div class="col-md-6">
+                {{vari[0].SEARCH_ON}}:
             </div>
         </div>
+        <div class="modal-body">
+            <div class="col-md-6">
+                <label [attr.title]="vari[0].ASSET_NUMBER ">
+                    <input type="radio"  (ngModelChange)="handleAssetType()" [(ngModel)]="searchOnAssetType" ng-checked="searchOnAssetType" value="assetNumber"
+                    (focus)="helpModalListener(vari[0].ASSET_NUMBER, 'Asset_Number', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:64')">
+                    {{ vari[0].ASSET_NUMBER }}
+                </label>                      
+            </div>
+            <div class="col-md-6">
+                <label [attr.title]="vari[0].ASSET_FAMILY " >
+                    <input type="radio"  (ngModelChange)="handleAssetType()" [(ngModel)]="searchOnAssetType" ng-checked="searchOnAssetType" value="assetFamily"
+                    (focus)="helpModalListener(vari[0].ASSET_FAMILY, 'ASSET_FAMILY', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:65')">
+                    {{ vari[0].ASSET_FAMILY }}
+                </label>                      
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button type="button" class="btn btn-default" data-dismiss="modal" [attr.title]="vari[0].CANCEL" (click)="openSearchOnTypeFindForm('hide')"><div class="fixed-length" style="width: 90px;">{{vari[0].CANCEL}}</div></button>
+            <button type="button" class="btn btn-primary" data-dismiss="modal" [attr.title]="vari[0].OK" (click)="openSearchOnTypeFindForm('hideOkay')"><div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div></button>
+        </div>
     </div>
+</div>
 </div>
 
 <!-- SPC Criteria -->
 <div class="modal2" id="commonCriteriaSpcCritModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
-    <div class="modal-dialog modal-md" role="document" style="margin-top: 50px;">
-        <div class="modal-content" ng-disabled="vm.getDisabled()">
-            <div class="modal-header">
-                <h5 class="modal-title text-center">{{vm.vari[0].NEW_SPC_CRITERIA_CREATION}}</h5>
-            </div>
-            <div class="modal-body">
-                <table class="table table-borderless">
-                    <tr>
-                        <th scope="row">{{vm.vari[0].CRITERIA_SN}}</th>
-                        <td ng-bind="vm.domain.selectedListRow.spcCritSn"></td>
-                    </tr>
-                    <tr>
-                        <th scope="row">{{vm.vari[0].PART_NUMBER}}</th>
-                        <td ng-bind="vm.domain.selectedListRow.partNumber"></td>
-                    </tr>
-                    <tr>
-                        <th scope="row">{{vm.vari[0].PART_REVISION}}</th>
-                        <td ng-bind="vm.domain.selectedListRow.partRevision"></td>
-                    </tr>
-                    <tr>
-                        <th scope="row">{{vm.vari[0].OPERATION_CODE}}</th>
-                        <td ng-bind="vm.domain.selectedListRow.operationCode"></td>
-                    </tr>
-                    <tr>
-                        <th scope="row">{{vm.vari[0].CRITERIA}}</th>
-                        <td ng-bind="vm.domain.selectedListRow.critCode"></td>
-                    </tr>
-                    <tr>
-                        <th scope="row">{{vm.vari[0].CRITERIA_DESCRIPTION}}</th>
-                        <td ng-bind="vm.domain.selectedListRow.critDesc"></td>
-                    </tr>
-                    <tr>
-                        <th scope="row">{{vm.vari[0].CRITERIA_REVISION}}</th>
-                        <td ng-bind="vm.domain.selectedListRow.critRev"></td>
-                    </tr>
-                    <tr>
-                        <th scope="row">{{vm.vari[0].AQL}}</th>
-                        <td ng-bind="vm.domain.selectedListRow.aql"></td>
-                    </tr>
-                    <tr>
-                        <th scope="row">{{vm.vari[0].MEASUREMENT_REQUIRED_FIELD}}</th>
-                        <td ng-bind="vm.domain.selectedListRow.measurementReq"></td>
-                    </tr>
-                    <tr>
-                        <th scope="row">{{vm.vari[0].DATE_REVISED}}</th>
-                        <td ng-bind="vm.domain.selectedListRow.critDate"></td>
-                    </tr>
-                    <tr>
-                        <th scope="row">{{vm.vari[0].LOGIN_ID}}</th>
-                        <td ng-bind="vm.domain.selectedListRow.whoModified"></td>
-                    </tr>
-                    <tr>
-                        <th scope="row">{{vm.vari[0].MINIMUM}}</th>
-                        <td ng-bind="vm.domain.selectedListRow.specMin"></td>
-                    </tr>
-                    <tr>
-                        <th scope="row">{{vm.vari[0].TARGET}}</th>
-                        <td ng-bind="vm.domain.selectedListRow.target"></td>
-                    </tr>
-                    <tr>
-                        <th scope="row">{{vm.vari[0].MAXIMUM}}</th>
-                        <td ng-bind="vm.domain.selectedListRow.specMax"></td>
-                    </tr>
-                    <tr>
-                        <th scope="row">{{vm.vari[0].UNIT_OF_MEASURE}}</th>
-                        <td ng-bind="vm.domain.selectedListRow.units2"></td>
-                    </tr>
-                    <tr>
-                        <th scope="row">{{vm.vari[0].CHART_UCL_LCL}}</th>
-                        <td>N</td>
-                    </tr>
-                    <tr>
-                        <th scope="row">{{vm.vari[0].CHART_TYPE}}</th>
-                        <td>X</td>
-                    </tr>
-                    <tr>
-                        <th scope="row">{{vm.vari[0].CHART_SUBTYPE}}</th>
-                        <td>V</td>
-                    </tr>
-                    <tr>
-                        <th scope="row">{{vm.vari[0].MODULE_LINK}}</th>
-                        <td ng-attr-title="{{vm.vari[0].RECEIVING_INSPECTION}}" >RI</td>
-                    </tr>
-                </table>
-            </div>
-            <div class="modal-footer">
-                <div class="row">
-                    <div class="col-sm-11">
-                        <button type="button" class="btn btn-primary btn-md" data-dismiss="modal" ng-attr-title="{{vm.lang.OK}}">{{vm.vari[0].CANCEL}}</button>
-                        <button type="button" class="btn btn-primary btn-md" ng-click="vm.createSpcCriteria()" data-dismiss="modal" ng-attr-title="{{vm.lang.OK}}">{{vm.vari[0].OK}}</button>
-                    </div>
+<div class="modal-dialog modal-md" role="document" style="margin-top: 50px;">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h5 class="modal-title text-center">{{vari[0].NEW_SPC_CRITERIA_CREATION}}</h5>
+        </div>
+        <div class="modal-body">
+            <table class="table table-borderless">
+                <tr>
+                    <th scope="row">{{vari[0].CRITERIA_SN}}</th>
+                    <td >{{domain.selectedListRow.spcCritSn}}</td>
+                </tr>
+                <tr>
+                    <th scope="row">{{vari[0].PART_NUMBER}}</th>
+                    <td >{{domain.selectedListRow.partNumber}}</td>
+                </tr>
+                <tr>
+                    <th scope="row">{{vari[0].PART_REVISION}}</th>
+                    <td>{{domain.selectedListRow.partRevision}}</td>
+                </tr>
+                <tr>
+                    <th scope="row">{{vari[0].OPERATION_CODE}}</th>
+                    <td>{{domain.selectedListRow.operationCode}}</td>
+                </tr>
+                <tr>
+                    <th scope="row">{{vari[0].CRITERIA}}</th>
+                    <td>{{domain.selectedListRow.critCode}}</td>
+                </tr>
+                <tr>
+                    <th scope="row">{{vari[0].CRITERIA_DESCRIPTION}}</th>
+                    <td >{{domain.selectedListRow.critDesc}}</td>
+                </tr>
+                <tr>
+                    <th scope="row">{{vari[0].CRITERIA_REVISION}}</th>
+                    <td >{{domain.selectedListRow.critRev}}</td>
+                </tr>
+                <tr>
+                    <th scope="row">{{vari[0].AQL}}</th>
+                    <td >{{domain.selectedListRow.aql}}</td>
+                </tr>
+                <tr>
+                    <th scope="row">{{vari[0].MEASUREMENT_REQUIRED_FIELD}}</th>
+                    <td >{{domain.selectedListRow.measurementReq}}</td>
+                </tr>
+                <tr>
+                    <th scope="row">{{vari[0].DATE_REVISED}}</th>
+                    <td >{{domain.selectedListRow.critDate}}</td>
+                </tr>
+                <tr>
+                    <th scope="row">{{vari[0].LOGIN_ID}}</th>
+                    <td >{{domain.selectedListRow.whoModified}}</td>
+                </tr>
+                <tr>
+                    <th scope="row">{{vari[0].MINIMUM}}</th>
+                    <td >{{domain.selectedListRow.specMin}}</td>
+                </tr>
+                <tr>
+                    <th scope="row">{{vari[0].TARGET}}</th>
+                    <td >{{domain.selectedListRow.target}}</td>
+                </tr>
+                <tr>
+                    <th scope="row">{{vari[0].MAXIMUM}}</th>
+                    <td >{{domain.selectedListRow.specMax}}</td>
+                </tr>
+                <tr>
+                    <th scope="row">{{vari[0].UNIT_OF_MEASURE}}</th>
+                    <td >{{domain.selectedListRow.units2}}</td>
+                </tr>
+                <tr>
+                    <th scope="row">{{vari[0].CHART_UCL_LCL}}</th>
+                    <td>N</td>
+                </tr>
+                <tr>
+                    <th scope="row">{{vari[0].CHART_TYPE}}</th>
+                    <td>X</td>
+                </tr>
+                <tr>
+                    <th scope="row">{{vari[0].CHART_SUBTYPE}}</th>
+                    <td>V</td>
+                </tr>
+                <tr>
+                    <th scope="row">{{vari[0].MODULE_LINK}}</th>
+                    <td [attr.title]="vari[0].RECEIVING_INSPECTION" >RI</td>
+                </tr>
+            </table>
+        </div>
+        <div class="modal-footer">
+            <div class="row">
+                <div class="col-sm-11">
+                    <button type="button" class="btn btn-primary btn-md" data-dismiss="modal" [attr.title]="vari[0].OK">{{vari[0].CANCEL}}</button>
+                    <button type="button" class="btn btn-primary btn-md" (click)="createSpcCriteria()" data-dismiss="modal" [attr.title]="vari[0].OK">{{vari[0].OK}}</button>
                 </div>
             </div>
         </div>
     </div>
+</div>
 </div>
 
 <!-- Custom Data Calculation Modal-->
 <div class="modal" id="customDataCalcModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
-    <div class="modal-dialog modal-md" role="document" style="margin-top: 50px !important; margin-bottom: 5px; width:60%;">
-        <div class="modal-content">
-            <div class="modal-header">
-                <div class = "row">
-                    <div class = "col-md-6">
-                        <label > {{vm.vari[0].CUSTOM_DATA_CALCULATION}} </label>
-                    </div>
-                    <div class = "col-md-2"></div>
-                    <div class = "col-mid-4">
-                        <button class="btn" title="New" ng-click="vm.addNewRowToCustomDataCalc()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
-                        <button class="btn" title="Delete"  ng-click="vm.clickDelete()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
-                        <button class="btn" title="Save" ng-disabled="!vm.editCustomDataRow" ng-click="vm.saveCustomDataChanges()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
-                        <button class="btn" title="Cancel" ng-disabled=" !vm.editCustomDataRow" ng-mousedown="vm.cancelCustomDataChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
-                        <button type="button" class="btn btn-primary center-block" ng-attr-title="{{vm.vari[0].OK }}" ng-click = "vm.customModalClickOk()"><div class="fixed-length" style="width: 60px;">{{ vm.vari[0].OK }}</div></button>
-                    </div>
+<div class="modal-dialog modal-md" role="document" style="margin-top: 50px !important; margin-bottom: 5px; width:60%;">
+    <div class="modal-content">
+        <div class="modal-header">
+            <div class = "row">
+                <div class = "col-md-6">
+                    <label > {{vari[0].CUSTOM_DATA_CALCULATION}} </label>
+                </div>
+                <div class = "col-md-2"></div>
+                <div class = "col-mid-4">
+                    <button class="btn" title="New" (click)="addNewRowToCustomDataCalc()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
+                    <button class="btn" title="Delete"  (click)="clickDelete()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
+                    <button class="btn" title="Save" [disabled]="!editCustomDataRow" (click)="saveCustomDataChanges()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+                    <button class="btn" title="Cancel" [disabled]=" !editCustomDataRow" (mousedown)="cancelCustomDataChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
+                    <button type="button" class="btn btn-primary center-block" [attr.title]="vari[0].OK " (click) = "customModalClickOk()"><div class="fixed-length" style="width: 60px;">{{ vari[0].OK }}</div></button>
                 </div>
             </div>
-            <div class="modal-body">
-                <div class="row">
-                        <div class='col-xs-12'>
-                            <tipgrid
-                                gridcontainer="vm.customDataCalcGridContainer"
-                                gridconfig="vm.customDataCalcGridConfig"
-                                results="vm.customDataCalcGridData"
-                                lang= "vm.vari[0]"
-                                pagescope= "vm">
-                            </tipgrid>
-                        </div>
+        </div>
+        <div class="modal-body">
+            <div class="row">
+                    <div class='col-xs-12'>
+                        <tip-grid-angular
+                            [gridContainer]="customDataCalcGridContainer"
+                            [gridConfig]="customDataCalcGridConfig"
+                            [results]="customDataCalcGridData"
+                            [lang]="vari[0]">
+                        </tip-grid-angular>
                     </div>
-            </div>
-            <div class="modal-footer">
-            </div>
+                </div>
+        </div>
+        <div class="modal-footer">
         </div>
     </div>
 </div>
+</div>
 
-<tipinfodrilldownform lang="vm.vari[0]" pagescope="vm"></tipinfodrilldownform>
-<tipassetnumberfindform lang='vm.vari[0]' pagescope='vm'></tipassetnumberfindform>
-<tipassetfamilyfindform lang='vm.vari[0]' pagescope='vm'></tipassetfamilyfindform>
-<tipdatasegmentfindform lang='vm.vari[0]' pagescope='vm'></tipdatasegmentfindform>
+<ng-template #assetNameEditTemplate let-options="options">
+<div class="cell-findform-editbox">
+    <dx-text-box [value]="assetName" disabled="true"></dx-text-box>
+    <i class="fa fa-ellipsis-v absolute-icon-middle-right" (click)="openSearchOnTypeFindForm('show')"></i>
+</div>
+</ng-template>
+
+<tip-asset-number-find-form  [lang]="vari[0]"
+(onOkClicked)="assetNumberFindFormGridClickOK($event)"
+*ngIf="assetNumberFindForm.componentLoaded"
+></tip-asset-number-find-form>
+
+<tip-asset-family-find-form  [lang]="vari[0]"
+(onOkClicked)="assetFamilyFindFormGridClickOK($event)"
+*ngIf="assetFamilyFindForm.componentLoaded">
+</tip-asset-family-find-form>
+
+<tip-info-drill-down [lang]="vari[0]"
+*ngIf="infoDrillDown.componentLoaded">
+</tip-info-drill-down>

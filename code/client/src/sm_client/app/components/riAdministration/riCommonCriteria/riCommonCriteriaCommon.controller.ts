@@ -14,16 +14,16 @@ import { TipAttachmentBarComponent } from '../../tipBasicComponents/tip-attachme
 import $log from 'hlog';
 
 export class RiCommonCriteriaCommonController extends BaseComponentController {
-	getGoingToState(): any {
-		throw new Error('Method not implemented.');
-	}
+
     messageDialogBoxService: MessageDialogBoxAngularService
     displayToleranceWarning: boolean;
 
     constructor(public name: string, public domain: RiCommonCriteriaDomain, 
         public tipSharedService: TipSharedService, public riCommonCriteriaService: RiCommonCriteriaService) {
 		
-			super(name, tipSharedService.dataService, tipSharedService.uiRouter, domain, tipSharedService);
+        super(name, tipSharedService.dataService, tipSharedService.uiRouter, domain, tipSharedService);
+
+        this.messageDialogBoxService = tipSharedService.messageDialogBoxAngularService;
 
 	}
 

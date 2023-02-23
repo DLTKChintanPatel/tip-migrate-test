@@ -1,6 +1,6 @@
 import { TipAttachmentBarComponent } from './../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { Component, OnDestroy, OnInit } from '@angular/core';
-import { RiCommonCriteriaDomain } from './riCommonCriteria.domain';
+import { RiCommonCriteriaDomain, ExtendedRiCommCrit } from './riCommonCriteria.domain';
 import { RiCommonCriteriaCommonController } from './riCommonCriteriaCommon.controller';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { RiCommonCriteriaService } from './riCommonCriteria.service';
@@ -30,7 +30,7 @@ export class RiCommonCriteria extends RiCommonCriteriaCommonController implement
     }
 	ngOnInit(): void {
 		super.onInit();
-        this.domain.selectedListRow = {};
+        this.domain.selectedListRow = {} as ExtendedRiCommCrit;
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
         if (!this.vari) {
@@ -43,7 +43,6 @@ export class RiCommonCriteria extends RiCommonCriteriaCommonController implement
         this.getRiSetup();
         this.gridCanEdit = false;
         this.isCritCreated = false;
-        this.domain.allAttachmentBarSettings = [];
         super.activate();
         this.validateUnAuthorizedAccess("RIfrmRICommCrit70");
 	}
@@ -143,7 +142,7 @@ export class RiCommonCriteria extends RiCommonCriteriaCommonController implement
 
     createNewCrit(): void {
         this.domain.originalRecord = lodash.cloneDeep(this.domain.selectedListRow);
-        this.domain.selectedListRow = null;
+        this.domain.selectedListRow = {};
         this.domain.recordCreationInProcess = true;
         this.uiRouter.stateService.go("app.ricommoncriteria.ricommoncriteriadetail", {}, { "reload": 'app.ricommoncriteria.ricommoncriteriadetail' });
     }
