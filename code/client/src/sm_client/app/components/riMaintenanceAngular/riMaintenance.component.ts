@@ -279,10 +279,6 @@ export class RiMaintenanceComponent extends RiMaintenanceCommonController implem
         this.tipSharedService.messageDialogBoxAngularService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
     }
 
-    valueChanged() {
-        this.domain.recordIsEdited = true;
-    }
-
     cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
         $log.info("cleanup eventType =" + eventType);
         let doLogout = true;

@@ -1273,6 +1273,7 @@ export class RiMaintenanceCommonController extends BaseComponentController {
         //return editorConfig;
         setHtmlConfigToComponent(this.domain.poLineHeaderTextHtmlEditorComponent, editorConfig);
     }
+
 }
 
 

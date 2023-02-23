@@ -1,7 +1,7 @@
 // LINT_TAG C05B9298DCF26227ABA029C4D95BFAB12CED05DBEDF932EC742B785419397AD4
 'use strict';
 import $log from 'hlog';
-import RiMaintenanceController from '../riMaintenance.controller';
+// import RiMaintenanceController from '../riMaintenance.controller';
 import GridController from '../../grid/grid.controller';
 import {
     getGridInstance,
@@ -37,22 +37,83 @@ import {
     showInfoDrilldown
 } from '../../common/infoDrilldownForm/infoDrilldownForm.controller';
 
-import { openRISerialNumberModal } from '../../receivingInspection/receivingInspectionModals/RISerialNumber/RISerialNumber.controller';
-import { openRITraceabilityModal } from '../../receivingInspection/receivingInspectionModals/RITraceability/RITraceability.controller';
-
 import lodash from 'lodash';
-class ReceivingInspectionDateDetailController extends RiMaintenanceController {
-    constructor(riMaintenanceDateDetailService, dataService, $state, riMaintenanceDomain, $stateParams, $q, $scope, $location, $timeout, riMaintenanceService, messageDialogBoxService, riParametersDomain) {
-        super("riMaintenanceDateDetail", riMaintenanceDateDetailService, dataService, $state, riMaintenanceDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
-        this.scope = $scope;
-        this.location = $location;
-        this.$state = $state;
-        this.timeout = $timeout;
-        this.fromState = $stateParams.fromState;
-        this.riMaintenanceDateDetailService = riMaintenanceDateDetailService;
-        this.parentScope = $scope.$parent.$parent.vm;
-        this.riMaintenanceService = riMaintenanceService;
-        this.messageDialogBoxService = messageDialogBoxService;
+import { AfterViewInit, Component, ElementRef, OnDestroy, OnInit, ViewChild } from '@angular/core';
+
+import { TipGridColumn, TipGridConfig } from '../../tipBasicComponents/grid/grid.types';
+import { GridHelper } from '../../tipBasicComponents/grid/gridHelper.util';
+import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import messageDialogBoxAngularService from '../../messageDialogBox/messageDialogBox.service';
+import { StateInfoService } from 'src/sm_client/app/common/stateInfoService/stateInfoService.service';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { QueryBuilderConfig, QueryBuilderField, QueryBuilderQueryType, QueryParamsType, QuerySourceType } from '../../tipBasicComponents/query-builder/query-builder.types';
+import { TipGridDataSource } from '../../tipBasicComponents/grid/gridDataSource.util';
+import { RiMaintenanceDomain } from '../riMaintenance.domain';
+import { RiMaintenanceDateDetailService } from './riMaintenanceDateDetail.service';
+import { ReceivingMaintenanceService } from '../riMaintenance.service';
+import { RiMaintenanceCommonController } from '../riMaintenanceCommon.controller';
+import { triStateCheckBoxToggled } from 'src/sm_client/app/utils/dxUtils/dxCheckboxUtils';
+import { UIRouter } from '@uirouter/core';
+import { ReceivingInspectionRecordDTO } from 'src/sm_client/app/common/dataservice/dto/receivingInspectionRecordDTO.model';
+import { RiParametersDomain } from '../../riAdministration/riParameters/riParameters.domain';
+import DataSource from 'devextreme/data/data_source';
+import { TipQaUiElement } from '../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
+import { uiLayoutUtils } from 'src/sm_client/app/utils/uiLayoutUtils';
+import { dateToFrmtDateDetailed} from 'src/sm_client/app/utils/dateUtils';
+import { TipUiSortableOptions } from '../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component';
+import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
+import { MessageDialogBoxAngularService } from '../../messageDialogBoxAngular/messageDialogBoxAngular.service';
+
+@Component({
+    templateUrl: './riMaintenanceDateDetail.html',
+    selector: 'ri-maintenance-date-detail'
+})
+export class RiMaintenanceDateDetail extends RiMaintenanceCommonController implements OnInit, OnDestroy, AfterViewInit {
+    angularDataService: AngularDataService;
+    messageDialogBoxAngularService: MessageDialogBoxAngularService;
+    stateInfoService: StateInfoService;
+    uiRouter: UIRouter;
+    @ViewChild(GridComponent) dataGrid: GridComponent;
+    riMaintenanceDateDetailGridHelper: GridHelper;
+    riMaintenanceDateDetailListGridContainer: string;
+    riMaintenanceDateDetailListGenericName: string;
+    riMaintenanceDateDetailListGridConfig: TipGridConfig<any>;
+    riMaintenanceDateDetailListData: any[] = [];
+    currentDateDetailGridResults: any[] = [];
+    currentSelectedDateDetail: any = {};
+    currentDateDetailIndex: number;
+    editedDateDetail: any;
+    isRecordCreating: boolean;
+    commentsSaved: boolean;
+    origDateDetail: any;
+    usedLotQty: number;
+    isFromRiUIConfig: boolean;
+    editAccessBasedOnModuleSetup: boolean;
+    mapSource: DataSource;
+    RIDrawerView: TipQaUiElement[] = [];
+    criticalView: TipQaUiElement[] = [];
+    lotQty: number;
+    lookUpUIElementById: Map<string|number, TipQaUiElement>;
+    firstLoad: boolean;
+    sortableOptionsRIDrawer: TipUiSortableOptions;
+    sortableOptionsRevisionView: TipUiSortableOptions;
+    receiving: boolean;
+    updating: boolean;
+    @ViewChild('deleteCommentsModal') deleteCommentsModal: ElementRef;
+    @ViewChild('commentsModal') commentsModal: ElementRef;
+
+    constructor(public domain: RiMaintenanceDomain, receivingMaintenanceService: ReceivingMaintenanceService, 
+        public riMaintenanceDateDetailService: RiMaintenanceDateDetailService, public riParametersDomain: RiParametersDomain, public tipSharedService: TipSharedService) {
+		super('riMaintenanceDateDetail', receivingMaintenanceService, domain, tipSharedService);
+
+        this.angularDataService = tipSharedService.angularDataService;
+        this.messageDialogBoxAngularService = tipSharedService.messageDialogBoxAngularService;
+        this.uiRouter = tipSharedService.uiRouter;
+        this.stateInfoService = tipSharedService.stateInfoService;
+    }
+
+    ngOnInit(): void {
         this.riMaintenanceDateDetailListGridContainer = this.enums.RI_MAINTENANCE_DATE_DETAIL_LIST_GRID_CONTAINER;
         this.riMaintenanceDateDetailListGenericName = this.enums.RI_MAINTENANCE_DATE_DETAIL_LIST_GENERIC_NAME;
         this.riMaintenanceDateDetailListGridConfig = {};
@@ -67,61 +128,67 @@ class ReceivingInspectionDateDetailController extends RiMaintenanceController {
         this.origDateDetail = null;
         this.usedLotQty = null;
         this.isFromRiUIConfig = false;
-        if (this.$state.current.name.includes('uiconfiguration')) {
+        if (this.uiRouter.globals.current.name.includes('uiconfiguration')) {
             this.isFromRiUIConfig = true;
             this.domain.clear();
-            this.riParametersDomain = riParametersDomain;
             this.domain.setRiSetup(this.riParametersDomain.currentSelectedRevision);
         }
         this.editAccessBasedOnModuleSetup = this.domain.allowViewEditInspections || (!this.objectIsEmpty(this.domain.currentSelectedRI)  && this.domain.currentSelectedRI.startedBy == this.userData.loginId);
         let self = this;
 
-        $scope.$on('RI_MAINTENANCE_RECORD_CHANGED', (event, arg) => {
+        this.subscribeToEventQueueService(this.domain, 'RI_MAINTENANCE_RECORD_CHANGED', () => {
             this.initializeRiDateDetailFields();
         });
-        $scope.$on('RI_MAINTENANCE_INITIALIZE_LAYOUT', (event, arg) => {
+        this.subscribeToEventQueueService(this.domain, 'RI_MAINTENANCE_INITIALIZE_LAYOUT', () => {
             this.initializeUILayout();
         });
-        $scope.$on('CANCEL_RI_MAINTENANCE_CHANGES', (event, arg) => {
+        this.subscribeToEventQueueService(this.domain, 'CANCEL_RI_MAINTENANCE_CHANGES', () => {
             this.initializeUILayout();
             this.loadRiComment();
         });
-        $scope.$on('RI_SETUP_LOADED', () => {
+        this.subscribeToEventQueueService(this.domain, 'RI_SETUP_LOADED', () => {
             this.initializeUILayout();
         });
-        $scope.$on('CANCEL_RI_PARAMETERS_CHANGES', () => {
+        this.subscribeToEventQueueService(this.domain, 'CANCEL_RI_PARAMETERS_CHANGES', () => {
             this.initializeUILayout();
             this.domain.clear();
             this.domain.setRiSetup(this.riParametersDomain.currentSelectedRevision);
         });
-        $scope.$on('CREATE_RI_PARAMETER_REVISION', () => {
+        this.subscribeToEventQueueService(this.domain, 'CREATE_RI_PARAMETER_REVISION', () => {
             this.initializeUILayout();
         });
-        $scope.$on('SAVE_RI_MAINTENANCE_CHANGES', () => {
+        this.subscribeToEventQueueService(this.domain, 'SAVE_RI_MAINTENANCE_CHANGES', () => {
             this.initializeUILayout();
         });
-        if (this.vari) {
-            this.activate(this);
-        } else {
-            $scope.$on('LANGUAGE_READY', (event, arg) => {
-                this.vari = this.dataService.returnLanguage();
-                this.activate(this);
-            });
-        }
+        this.subscribeToEventQueueService(this.domain, 'LANGUAGE_READY', () => {
+            this.vari = this.dataService.returnLanguage();
+            this.activate();
+        });
 
-        var displayAdminPane = false;
+        let displayAdminPane = false;
         this.handleAdminUIPaneOpenClose("RIDateDetailParentId", displayAdminPane);
 
-        if ($stateParams.focusId) {
-            this.timeout(() => {
-                $(`#${$stateParams.focusId}`).focus();
+        if (this.uiRouter.globals.params.focusId) {
+            setTimeout(() => {
+                $(`#${this.uiRouter.globals.params.focusId}`).focus();
             }, 500);
         }
+        
+    }
+
+    ngAfterViewInit(): void {
+        this.riMaintenanceDateDetailGridHelper = new GridHelper(this.tipSharedService.dataService, 
+            this.riMaintenanceDateDetailListGridContainer, this.riMaintenanceDateDetailListGenericName, this.dataGrid.getGridInstance());
+        this.activate();
         this.createMapSource();
     }
 
+    ngOnDestroy(): void {
+        super.onDestroy();
+    }
+
     createMapSource () {
-        this.mapSource = new DevExpress.data.DataSource({
+        this.mapSource = new DataSource({
             "store":    this.riMaintenanceDateDetailListData.slice(),
             "paginate": false
         });
@@ -163,14 +230,15 @@ class ReceivingInspectionDateDetailController extends RiMaintenanceController {
     }
 
     initializeUILayout() {
-        this.loadUILayout().then(()=>{
+        this.loadRiMaintenanceDateDetailUILayout().then(()=>{
             this.initUISortingOptions();
-            this.assignUILayoutDataSources(this.RIDrawerView);
-            this.assignUILayoutDataSources(this.criticalView);
+            uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(this.RIDrawerView);
+            uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(this.criticalView);
             let combinedArrayOfAllSection = [ this.RIDrawerView,  this.criticalView ];
-            this.lookUpUIElementById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
+            this.lookUpUIElementById = uiLayoutUtils.createAndLoadLookUpMap(combinedArrayOfAllSection);
             if (this.isFromRiUIConfig) {
-                this.uiConfigSetup(); //Only for Ri Setup
+                // TODO: Mahbub - Find usage
+                // this.uiConfigSetup(); //Only for Ri Setup
             } else {
                 this.enableDisableFields();
             }
@@ -180,14 +248,14 @@ class ReceivingInspectionDateDetailController extends RiMaintenanceController {
     enableDisableFields() {
     }
 
-    loadUILayout() {
+    loadRiMaintenanceDateDetailUILayout() {
         let self = this;
         this.getDefaultUIConfig();
         if (self.isFromRiUIConfig && self.riParametersDomain.datedetailUILayoutChanged) {
-            let uiLayoutObj = angular.fromJson(self.riParametersDomain.datedetailUILayout);
+            let uiLayoutObj = JSON.parse(self.riParametersDomain.datedetailUILayout);
             self.processUILayoutString(uiLayoutObj);
             return new Promise((resolve, reject) => {
-                resolve();
+                resolve([]);
             });
         }
         let params = {
@@ -198,8 +266,8 @@ class ReceivingInspectionDateDetailController extends RiMaintenanceController {
             "businessUnit": this.userData.businessUnit
         };
         return super.loadUILayout(params).then(result => {
-            if (result && angular.isString(result.layoutObject)) {
-                let uiLayoutObj = angular.fromJson(result.layoutObject);
+            if (result && lodash.isString(result.layoutObject)) {
+                let uiLayoutObj = JSON.parse(result.layoutObject);
                 this.domain.uiLayout = result;
                 if (uiLayoutObj) {
                     $log.info("Loading custom layout from server");
@@ -214,22 +282,19 @@ class ReceivingInspectionDateDetailController extends RiMaintenanceController {
     }
 
     processUILayoutString(uiLayoutObj) {
-        let allSavedElements = super.createAndLoadLookUpMap([ uiLayoutObj.RIDrawerView, uiLayoutObj.criticalView, uiLayoutObj.criticalView ]);
-        let allDefaultElements = super.createAndLoadLookUpMap([ this.RIDrawerView, this.criticalView, this.criticalView ]);
+        let allSavedElements = uiLayoutUtils.createAndLoadLookUpMap([ uiLayoutObj.RIDrawerView, uiLayoutObj.criticalView, uiLayoutObj.criticalView ]);
+        let allDefaultElements = uiLayoutUtils.createAndLoadLookUpMap([ this.RIDrawerView, this.criticalView, this.criticalView ]);
         if (uiLayoutObj.RIDrawerView) {
-            this.RIDrawerView = this.mergeUiLayout(uiLayoutObj.RIDrawerView, this.RIDrawerView, allSavedElements, allDefaultElements);
+            this.RIDrawerView = uiLayoutUtils.mergeUiLayout(uiLayoutObj.RIDrawerView, this.RIDrawerView, allSavedElements, allDefaultElements);
         }
         if (uiLayoutObj.criticalView) {
-            this.criticalView = this.mergeUiLayout(uiLayoutObj.criticalView, this.criticalView, allSavedElements, allDefaultElements);
+            this.criticalView = uiLayoutUtils.mergeUiLayout(uiLayoutObj.criticalView, this.criticalView, allSavedElements, allDefaultElements);
         }
     }
 
     initUISortingOptions() {
         let self = this;
         this.sortableOptionsRIDrawer = {
-            "connectWith": '#RIDateDetailParentId .tipitem',
-            'ui-floating': true,
-            "helper":      'clone',
             "receive":     () => {
                 this.receiving = true;
             },
@@ -250,9 +315,6 @@ class ReceivingInspectionDateDetailController extends RiMaintenanceController {
             }
         };
         this.sortableOptionsRevisionView = {
-            "connectWith": '#RIDateDetailParentId .tipitem',
-            'ui-floating': true,
-            "helper":      'clone',
             "receive":     () => {
                 this.receiving = true;
             },
@@ -287,21 +349,21 @@ class ReceivingInspectionDateDetailController extends RiMaintenanceController {
 
     updateRIDateDetail(self) {
         console.log('updateRiIdentifciation');
-        let RIDrawerView = this.getViewWithoutDataSources(this.RIDrawerView);
-        let criticalView = this.getViewWithoutDataSources(this.criticalView);
+        let RIDrawerView = uiLayoutUtils.getViewWithoutDataSources(this.RIDrawerView);
+        let criticalView = uiLayoutUtils.getViewWithoutDataSources(this.criticalView);
 
         let uiLayout = {
             "RIDrawerView": RIDrawerView,
             "criticalView": criticalView,
         };
-        let uiLayoutString = angular.toJson(uiLayout);
+        let uiLayoutString = JSON.stringify(uiLayout);
         self.riParametersDomain.datedetailUILayout = uiLayoutString;
         self.riParametersDomain.datedetailUILayoutChanged = true;
     }
 
     listGetDeliveryDateDetailGridConfig(self) {
         //Load default config from Grid Component
-        let gridConfig = new GridController().getGridDefaultConfig();
+        let gridConfig = GridComponent.getGridDefaultConfig(this.riMaintenanceDateDetailListGridContainer);
         gridConfig.columns = this.getListGridColumns(self.vari[0]);
         // gridConfig['selection'] = { mode: "multiple" };
         gridConfig.columnAutoWidth = true;
@@ -316,10 +378,6 @@ class ReceivingInspectionDateDetailController extends RiMaintenanceController {
             "mode": 'infinite'
         };
         gridConfig.height = 300;
-        gridConfig.bindingOptions = {
-            "dataSource":            'vm.results',
-            'editing.allowUpdating': 'vm.gridcanedit',
-        };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
             $log.info('onContentReady');
@@ -333,24 +391,24 @@ class ReceivingInspectionDateDetailController extends RiMaintenanceController {
 
                 let lastSelectedRow = this.currentSelectedDateDetail;
                 let keys = dataGrid.getSelectedRowKeys();
-                if (keys.length == 0 && (lastSelectedRow == null || angular.equals(lastSelectedRow, {}))) {
-                    e.component.selectRowsByIndexes(0);
-                    let dateDetail = e.component.getSelectedRowsData(0)[0];
+                if (keys.length == 0 && (lastSelectedRow == null || lodash.isEqual(lastSelectedRow, {}))) {
+                    e.component.selectRowsByIndexes([0]);
+                    let dateDetail = e.component.getSelectedRowsData()[0];
                     if (dateDetail) {
                         this.currentSelectedDateDetail = lodash.cloneDeep(dateDetail);
                     }
                 } else if (lastSelectedRow) {
-                    e.component.selectRowsByIndexes(this.currentDateDetailIndex);
+                    e.component.selectRowsByIndexes([this.currentDateDetailIndex]);
                 }
 
                 this.mapSource.filter(filter ? filter : null);
                 this.mapSource.sort(sortOptions ? sortOptions : null);
 
-                this.currentDateDetailGridResults = this.mapSource.store()._array;
+                this.currentDateDetailGridResults = (this.mapSource.store() as any)._array;
 
                 if (filter || sortOptions) {
                     this.mapSource.load()
-                        .done((items) => {
+                        .then((items) => {
                             $log.info('My filtered datasource', items);
                             this.currentDateDetailGridResults = items;
                             if (!this.firstLoad) {
@@ -361,7 +419,7 @@ class ReceivingInspectionDateDetailController extends RiMaintenanceController {
                                         this.currentDateDetailIndex = 0;
                                     }
                                     this.currentDateDetailIndex = (this.currentDateDetailIndex === -1) ? 0 : this.currentDateDetailIndex;
-                                    e.component.selectRowsByIndexes(this.currentDateDetailIndex);
+                                    e.component.selectRowsByIndexes([this.currentDateDetailIndex]);
                                 }
                             } else {
                                 this.firstLoad = false;
@@ -381,7 +439,7 @@ class ReceivingInspectionDateDetailController extends RiMaintenanceController {
                     this.setDateDetail(this.currentDateDetailGridResults[index]);
                 }
             }
-            e.component.selectRowsByIndexes(this.currentDateDetailIndex);
+            e.component.selectRowsByIndexes([this.currentDateDetailIndex]);
         };
         gridConfig.onRowClick = (e) => {
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter' && !this.editedDateDetail) {
@@ -403,18 +461,13 @@ class ReceivingInspectionDateDetailController extends RiMaintenanceController {
                 };
             }
         };
-        gridConfig.onSelectionChanged = ( e ) => {
-            $log.info( 'onSelectionChanged', e );
-        };
         gridConfig.stateStoring = initGridStateStoring( this, this.riMaintenanceDateDetailListGridContainer, this.riMaintenanceDateDetailListGenericName );
-        gridConfig.onToolbarPreparing = ( e ) => {
-            getToolBarConfig( e, this, this.riMaintenanceDateDetailListGridContainer, this.riMaintenanceDateDetailListGenericName, this.gridConfigList, this.vari[0], this.qyeryButton );
-        };
+        gridConfig.toolbar = this.riMaintenanceDateDetailGridHelper.getToolBarConfig(gridConfig.columns);
         return gridConfig;
     }
 
     getListGridColumns(lang) {
-        let columns = [
+        let columns: TipGridColumn[] = [
             {
                 "allowEditing": this.domain.riPwAdmin ? (this.domain.riPwAdmin.editQtysOnMaint != 'T' ? false : true) : false,
                 "alignment":    'center',
@@ -545,20 +598,20 @@ class ReceivingInspectionDateDetailController extends RiMaintenanceController {
     deleteDateDetail() {
         if (this.canDeleteDateDetail()) {
             if (this.domain.riSetup.forceRiMaintCmnts == "T" && (!this.commentsSaved || !this.domain.modifiedRiIdentRec.riRecord.riComment)) {
-                angular.element('#deleteCommentsModel').modal('show');
+                showModal(this.deleteCommentsModal.nativeElement);
                 return;
             }
-            this.messageDialogBoxService.show(this.vari[0].DELETE_RECORD_CONFIRM, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+            this.messageDialogBoxAngularService.show(this.vari[0].DELETE_RECORD_CONFIRM, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     let params = {
                         "srReceiverRecord": this.currentSelectedDateDetail,
                         "isNew":            false,
                         "businessUnit":     this.userData.businessUnit
                     };
-                    params.srReceiverRecord.scheduleDate = params.srReceiverRecord.scheduleDate ? this.dateToFrmtDateDetailed(params.srReceiverRecord.scheduleDate) : null;
-                    params.srReceiverRecord.dateOrgPromised = params.srReceiverRecord.dateOrgPromised ? this.dateToFrmtDateDetailed(params.srReceiverRecord.dateOrgPromised) : null;
+                    params.srReceiverRecord.scheduleDate = params.srReceiverRecord.scheduleDate ? dateToFrmtDateDetailed(params.srReceiverRecord.scheduleDate) : null;
+                    params.srReceiverRecord.dateOrgPromised = params.srReceiverRecord.dateOrgPromised ? dateToFrmtDateDetailed(params.srReceiverRecord.dateOrgPromised) : null;
                     params.srReceiverRecord.rstatus = 'I';
-                    this.riMaintenanceDateDetailService.updateSaveSrReceiver(params).then(data => {
+                    this.riMaintenanceDateDetailService.updateSaveSrReceiver(params).subscribe(data => {
                         if (data.message) {
                             this.handleSaveError(data.message);
                         } else {
@@ -568,7 +621,7 @@ class ReceivingInspectionDateDetailController extends RiMaintenanceController {
                                 }
                             }
                             this.getUsedLotQty();
-                            this.timeout(() => {
+                            setTimeout(() => {
                                 if (this.currentDateDetailIndex > 0) {
                                     this.currentDateDetailIndex--;
                                 }
@@ -595,27 +648,27 @@ class ReceivingInspectionDateDetailController extends RiMaintenanceController {
         gridSaveEditData(this.riMaintenanceDateDetailListGridContainer).then(() => {
             if (this.canSaveDateDetail()) {
                 if (this.domain.riSetup.forceRiMaintCmnts == "T" && (!this.commentsSaved || !this.domain.modifiedRiIdentRec.riRecord.riComment )) {
-                    angular.element( '#commentsModel' ).modal( 'show' );
+                    showModal(this.commentsModal.nativeElement);
                     return;
                 }
                 let rowIndex = this.riMaintenanceDateDetailListData.indexOf(this.editedDateDetail);
                 let params = {
-                    "srReceiverRecord": angular.copy(this.editedDateDetail),
+                    "srReceiverRecord": lodash.cloneDeep(this.editedDateDetail),
                     "isNew":            !this.editedDateDetail.srReceiverPk,
                     "businessUnit":     this.userData.businessUnit
                 };
-                params.srReceiverRecord.scheduleDate = params.srReceiverRecord.scheduleDate ? this.dateToFrmtDateDetailed(params.srReceiverRecord.scheduleDate) : null;
-                params.srReceiverRecord.dateOrgPromised = params.srReceiverRecord.dateOrgPromised ? this.dateToFrmtDateDetailed(params.srReceiverRecord.dateOrgPromised) : null;
+                params.srReceiverRecord.scheduleDate = params.srReceiverRecord.scheduleDate ? dateToFrmtDateDetailed(params.srReceiverRecord.scheduleDate) : null;
+                params.srReceiverRecord.dateOrgPromised = params.srReceiverRecord.dateOrgPromised ? dateToFrmtDateDetailed(params.srReceiverRecord.dateOrgPromised) : null;
                 if (!this.validateLotQty()) {
-                    this.riMaintenanceDateDetailService.updateSaveSrReceiver(params).then(data => {
+                    this.riMaintenanceDateDetailService.updateSaveSrReceiver(params).subscribe(data => {
                         if (data.message) {
                             this.handleSaveError(data.message);
                         } else if (data.srReceiverRecord) {
                             if (Object.prototype.toString.call(data.srReceiverRecord.scheduleDate) !== "[object Date]") {
-                                data.srReceiverRecord.scheduleDate = new Date(data.srReceiverRecord.scheduleDate);
+                                data.srReceiverRecord.scheduleDate = new Date(data.srReceiverRecord.scheduleDate).toString();
                             }
                             if (Object.prototype.toString.call(data.srReceiverRecord.dateOrgPromised) !== "[object Date]") {
-                                data.srReceiverRecord.dateOrgPromised = new Date(data.srReceiverRecord.dateOrgPromised);
+                                data.srReceiverRecord.dateOrgPromised = new Date(data.srReceiverRecord.dateOrgPromised).toString();
                             }
                             // if(params.isNew){
                             this.riMaintenanceDateDetailListData[rowIndex] = data.srReceiverRecord;
@@ -628,7 +681,7 @@ class ReceivingInspectionDateDetailController extends RiMaintenanceController {
                             //     }
                             // }
                             this.getUsedLotQty();
-                            this.timeout(() => {
+                            setTimeout(() => {
                                 this.createMapSource();
                                 this.setDateDetail(this.currentDateDetailGridResults[this.currentDateDetailIndex]);
                                 this.editedDateDetail = null;
@@ -652,19 +705,21 @@ class ReceivingInspectionDateDetailController extends RiMaintenanceController {
                 "auditCommentsMtsn": this.domain.modifiedRiIdentRec.riRecord.auditCommentsMtsn,
                 "businessUnit":      this.domain.modifiedRiIdentRec.riRecord.businessUnit,
             };
-            this.riMaintenanceDateDetailService.saveRiComment(params).then(data => {
+            this.riMaintenanceDateDetailService.saveRiComment(params).subscribe(data => {
                 if (data.message) {
-                    this.messageDialogBoxService.show(this.vari[0][data.message] ? this.vari[0][data.message] : data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.messageDialogBoxAngularService.show(this.vari[0][data.message] ? this.vari[0][data.message] : data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.domain.riCommentOld = this.domain.modifiedRiIdentRec.riRecord.riComment;
                     this.domain.modifiedRiIdentRec.riRecord.auditCommentsMtsn = data.auditCommentsMtsn;
                     this.domain.riIdentRec.riRecord.auditCommentsMtsn =  data.auditCommentsMtsn;
                     this.commentsSaved = true;
                     if (eventName == 'save') {
-                        angular.element('#saveCommentsModel').modal('hide');
+                        // TODO: Mahbub - Use ElementRef - available in traceable code. validate usage
+                        // angular.element('#saveCommentsModel').modal('hide');
+                        // hideModal(this.saveCommentsModal.nativeElement);
                         this.saveDateDetailChanges();
                     } else if (eventName == 'delete') {
-                        angular.element('#deleteCommentsModel').modal('hide');
+                        hideModal(this.deleteCommentsModal.nativeElement);
                         this.deleteDateDetail();
                     }
                 }
@@ -676,7 +731,7 @@ class ReceivingInspectionDateDetailController extends RiMaintenanceController {
         this.getUsedLotQty();
         if (this.usedLotQty > this.domain.modifiedRiIdentRec.riRecord.lotQty) {
             this.warningMessage = this.vari[0].LOT_QUANTITY_SUM_WARNING;
-            angular.element('#RIDateDetailWarningModal').modal('show');
+            this.messageDialogBoxAngularService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             return true;
         }
     }
@@ -691,7 +746,7 @@ class ReceivingInspectionDateDetailController extends RiMaintenanceController {
     }
 
     handleSaveError(message) {
-        this.messageDialogBoxService.show(this.vari[0][message] ? this.vari[0][message] : message, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+        this.messageDialogBoxAngularService.show(this.vari[0][message] ? this.vari[0][message] : message, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
             if (message == 'PLEASE_ENTER_A_DATE_SCHEDULED_BEFORE_CONTINUING') {
                 this.editCellInCurrentRow('scheduleDate');
             } else if (message == 'PLEASE_ENTER_A_DATE_ORIGINALLY_PROMISED_BEFORE_CONTINUING') {
@@ -731,7 +786,7 @@ class ReceivingInspectionDateDetailController extends RiMaintenanceController {
                 this.getUsedLotQty();
                 this.currentDateDetailIndex = index;
             }
-            this.timeout(() => {
+            setTimeout(() => {
                 this.createMapSource();
                 this.editedDateDetail = null;
                 this.isRecordCreating = false;
@@ -757,9 +812,9 @@ class ReceivingInspectionDateDetailController extends RiMaintenanceController {
                 "isReadOnly":              this.domain.isFieldsReadOnly,
                 "isRequired":              true,
                 "drawRedBorder":           true,
-                "dataSourceName":          "domain.modifiedRiIdentRec.riRecord",
+                "dataSource":              this.domain.modifiedRiIdentRec.riRecord,
                 "bindValue":               "dateRec",
-                "ngChangeEventName":       "valueChanged",
+                "ngChangeEvent":           this.valueChanged.bind(this),
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
@@ -776,9 +831,9 @@ class ReceivingInspectionDateDetailController extends RiMaintenanceController {
                 "isReadOnly":              true,
                 "isRequired":              false,
                 "drawRedBorder":           false,
-                "dataSourceName":          "domain.modifiedRiIdentRec.riRecord",
+                "dataSource":              this.domain.modifiedRiIdentRec.riRecord,
                 "bindValue":               "dateInsp",
-                "ngChangeEventName":       "valueChanged",
+                "ngChangeEvent":           this.valueChanged.bind(this),
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
@@ -795,9 +850,9 @@ class ReceivingInspectionDateDetailController extends RiMaintenanceController {
                 "isReadOnly":              this.domain.isFieldsReadOnly,
                 "isRequired":              true,
                 "drawRedBorder":           true,
-                "dataSourceName":          "domain.modifiedRiIdentRec.riRecord",
+                "dataSource":              this.domain.modifiedRiIdentRec.riRecord,
                 "bindValue":               "dueDate",
-                "ngChangeEventName":       "valueChanged",
+                "ngChangeEvent":           this.valueChanged.bind(this),
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
@@ -814,9 +869,9 @@ class ReceivingInspectionDateDetailController extends RiMaintenanceController {
                 "isReadOnly":              true,
                 "isRequired":              false,
                 "drawRedBorder":           false,
-                "dataSourceName":          "domain.modifiedRiIdentRec.riRecord",
+                "dataSource":              this.domain.modifiedRiIdentRec.riRecord,
                 "bindValue":               "dateCompleted",
-                "ngChangeEventName":       "valueChanged",
+                "ngChangeEvent":           this.valueChanged.bind(this),
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
@@ -833,9 +888,9 @@ class ReceivingInspectionDateDetailController extends RiMaintenanceController {
                 "isReadOnly":              true,
                 "isRequired":              false,
                 "drawRedBorder":           false,
-                "dataSourceName":          "domain.modifiedRiIdentRec.riRecord",
+                "dataSource":              this.domain.modifiedRiIdentRec.riRecord,
                 "bindValue":               "srcDateInserted",
-                "ngChangeEventName":       "valueChanged",
+                "ngChangeEvent":           this.valueChanged.bind(this),
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
@@ -852,9 +907,9 @@ class ReceivingInspectionDateDetailController extends RiMaintenanceController {
                 "isReadOnly":              this.domain.isFieldsReadOnly || (this.domain.modifiedRiIdentRec && this.domain.modifiedRiIdentRec.riRecord && this.domain.modifiedRiIdentRec.riRecord.inspOrigin !== 'S'),
                 "isRequired":              false,
                 "drawRedBorder":           false,
-                "dataSourceName":          "domain.modifiedRiIdentRec.riRecord",
+                "dataSource":              this.domain.modifiedRiIdentRec.riRecord,
                 "bindValue":               "dateSourceInspDue",
-                "ngChangeEventName":       "valueChanged",
+                "ngChangeEvent":           this.valueChanged.bind(this),
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
@@ -887,35 +942,4 @@ class ReceivingInspectionDateDetailController extends RiMaintenanceController {
         this.getUsedLotQty();
     }
 
-    // cleanup(eventType, event) {
-    //     $log.info("cleanup eventType =" + eventType);
-    //     var doLogout = true;
-    //     switch (eventType) {
-    //         case "stateChange":
-    //             $log.info("goingtostate=", super.getGoingToState());
-    //             if (this.editedDateDetail) {
-    //                 this.removeOrAddListeners(false);
-    //                 event.preventDefault();
-    //                 this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
-    //                 this.openSaveCancelWarningModal();
-    //             } else {
-    //                 super.cleanup(eventType, event);
-    //             }
-    //             doLogout = false;
-    //             break;
-    //         case "tip:download":
-    //             super.cleanup(eventType, event);
-    //             doLogout = false;
-    //             break;
-    //         case "unloadHandler":
-    //             super.cleanup(eventType, event);
-    //         case "tip:logout":
-    //             super.cleanup(eventType, event);
-    //             $log.info("unloadHandler");
-    //             doLogout = false;
-    //             break;
-    //     }
-    // }
-}
-
-export default ReceivingInspectionDateDetailController;
+    }

@@ -2289,6 +2289,10 @@ import { CASortApprovalRequestDTO } from './dto/cASortApprovalRequestDTO.model';
 import { CASortApprovalResponseDTO } from './dto/cASortApprovalResponseDTO.model';
 import { CAApprovalCommentsRequestDTO } from './dto/cAApprovalCommentsRequestDTO.model';
 import { CAApprovalCommentsResponseDTO } from './dto/cAApprovalCommentsResponseDTO.model';
+import { SaveRiCommentRequestDTO } from './dto/saveRiCommentRequestDTO.model';
+import { SaveRiCommentResponseDTO } from './dto/saveRiCommentResponseDTO.model';
+import { SrReceiverUpdateRequestDTO } from './dto/srReceiverUpdateRequestDTO.model';
+import { SrReceiverUpdateResponseDTO } from './dto/srReceiverUpdateResponseDTO.model';
 
 
 const HTTP = new WeakMap();
@@ -9892,6 +9896,14 @@ export class AngularDataService {
 
     getCustomElementsByPkList(params: GetCustomElementRequestDTO) {
         return this.doPut<GetCustomElementsResponseDTO>('dataCapture/getCustomElementsByPkList', params);
+    }
+
+    updateSaveSrReceiver(params: SrReceiverUpdateRequestDTO) {
+        return this.doPut<SrReceiverUpdateResponseDTO>('sr/updateSaveSrReceiver', params);
+    }
+
+    saveRiComment(params: SaveRiCommentRequestDTO) {
+        return this.doPut<SaveRiCommentResponseDTO>('ri/saveRiComment', params);
     }
 
 }
