@@ -7200,6 +7200,7 @@ public class ShopFloorService {
                                 batchDto.setReworkStep(operationStep.getReworkStep());
                                 batchDto.setStepOrderAttachmentGrp(operationStep.getStepOrderAttachmentGrp());
                                 batchDto.setGOperationHistPk(operationData.getGOperationHistPk());
+                                batchDto.setOpCodeBusinessUnit(operationData.getBusinessUnit());
                             }
                             List<String> businessUnitList = new ArrayList<>();
                             businessUnitList.add(record.getBusinessUnit());
