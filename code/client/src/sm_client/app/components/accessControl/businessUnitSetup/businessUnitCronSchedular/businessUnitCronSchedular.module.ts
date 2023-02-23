@@ -11,6 +11,8 @@ import { BusinessUnitCronSchedularComponent } from "./businessUnitCronSchedular.
 import { businessUnitCronSchedularState } from "./businessUnitCronSchedular.state";
 import { BusinessUnitDpmResultsModule } from "./BusinessUnitDpmResults/businessUnitDpmResults.module";
 import { BusinessUnitRiRoutingsModule } from "./businessUnitRiRoutings/businessUnitRiRoutings.module";
+import { BusinessUnitPoDetailModule } from "./businessUnitPoDetail/businessUnitPoDetail.module";
+import { BusinessUnitLaborDataSyncModule } from "./businessUnitLaborDataSync/BusinessUnitLaborDataSync.module";
 
 
 
@@ -23,6 +25,8 @@ import { BusinessUnitRiRoutingsModule } from "./businessUnitRiRoutings/businessU
         BusinessUnitDpmResultsModule,
         BusinessUnitRiRoutingsModule,
         BusinessUnitSrMonthlyResultModule,
+        BusinessUnitPoDetailModule,
+        BusinessUnitLaborDataSyncModule,
         UIRouterModule.forChild({
             states: [
                 businessUnitCronSchedularState
