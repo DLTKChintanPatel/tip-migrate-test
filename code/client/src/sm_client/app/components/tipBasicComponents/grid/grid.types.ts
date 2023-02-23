@@ -97,6 +97,8 @@ export type TipGridConfig<TRowData> = {
     wordWrapEnabled?: DxDataGridComponent["wordWrapEnabled"];
     showBorders?: DxDataGridComponent["showBorders"];
     keyExpr?: DxDataGridComponent["keyExpr"];
+    pager?: DxDataGridComponent["pager"];
+    remoteOperations?: DxDataGridComponent["remoteOperations"];
     onCellClick?: ($event: CellClickEvent) => any; 
 	onContentReady?: ($event: ContentReadyEvent) => any;
     onContextMenuPreparing?: ($event: ContextMenuPreparingEvent) => void; 

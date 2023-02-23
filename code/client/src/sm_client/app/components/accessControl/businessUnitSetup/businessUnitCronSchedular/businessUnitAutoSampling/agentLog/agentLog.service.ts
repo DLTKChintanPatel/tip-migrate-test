@@ -4,6 +4,7 @@ import { AngularDataService } from "src/sm_client/app/common/dataservice/angular
 import { AgentProcessRequestDTO } from "src/sm_client/app/common/dataservice/dto/agentProcessRequestDTO.model";
 import { AgentsInfoRequestDTO } from "src/sm_client/app/common/dataservice/dto/agentsInfoRequestDTO.model";
 import { ChangeAgentStatusRequestDTO } from "src/sm_client/app/common/dataservice/dto/changeAgentStatusRequestDTO.model";
+import { UpdateAgentStatusViewRequestDTO } from "src/sm_client/app/common/dataservice/dto/updateAgentStatusViewRequestDTO.model";
 import { TipGridColumn } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 
 
@@ -53,6 +54,12 @@ export class AgentLogService {
 
     runOnceAgentBackgroundProcessHostToStg(params: AgentProcessRequestDTO) {
         return this.angularDataService.runOnceAgentBackgroundProcessHostToStg(params).pipe(
+            map(response => response.body)
+        )
+    }
+
+    getAgentInfo(params: UpdateAgentStatusViewRequestDTO) {
+        return this.angularDataService.getAgentInfo(params).pipe(
             map(response => response.body)
         )
     }

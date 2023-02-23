@@ -9862,5 +9862,9 @@ export class AngularDataService {
         return this.doPut<GetCustomElementsResponseDTO>('dataCapture/getCustomElementsByPkList', params);
     }
 
+    getAgentInfo(params: UpdateAgentStatusViewRequestDTO) {
+        return this.doPut<AgentInfoListResponseDTO>("interface/getAgentInfo", params);
+    }
+
 }
 

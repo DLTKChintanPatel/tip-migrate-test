@@ -34,7 +34,9 @@
     (onRowPrepared)="gridConfig.onRowPrepared && gridConfig.onRowPrepared($event)"
     (onCellPrepared)="gridConfig.onCellPrepared && gridConfig.onCellPrepared($event)"
     (onRowValidating)="gridConfig.onRowValidating && gridConfig.onRowValidating($event)"
-    (onDisposing)="gridConfig.onDisposing && gridConfig.onDisposing($event)">
+    (onDisposing)="gridConfig.onDisposing && gridConfig.onDisposing($event)"
+    [remoteOperations]="gridConfig.remoteOperations"
+    >
 
     <dxo-column-chooser *ngIf="gridConfig.columnChooser" [enabled]="gridConfig.columnChooser.enabled"
         [height]="gridConfig.columnChooser.height" [width]="gridConfig.columnChooser.width"
@@ -86,6 +88,15 @@
     </dxo-state-storing>
     <dxo-toolbar *ngIf="gridConfig.toolbar" [items]="gridConfig.toolbar.items"></dxo-toolbar>
     <dxo-row-dragging *ngIf="gridConfig.rowDragging" [allowReordering]="gridConfig.rowDragging.allowReordering" [onReorder]="gridConfig.rowDragging.onReorder" [showDragIcons]="gridConfig.rowDragging.showDragIcons"></dxo-row-dragging>
+    <dxo-pager *ngIf="gridConfig.pager"
+    [visible]="gridConfig.pager.visibled"
+    [allowedPageSizes]="gridConfig.pager.allowedPageSizes"
+    [displayMode]="gridConfig.pager.displayMode"
+    [showPageSizeSelector]="gridConfig.pager.showPageSizeSelector"
+    [showInfo]="gridConfig.pager.showInfo"
+    [showNavigationButtons]="gridConfig.pager.showNavButtons"
+  >
+  </dxo-pager>
     <!-- <dxi-column *ngFor="let item of gridColumns" [alignment]="item.alignment"
                 [dataType]="item.dataType" [dataField]="item.dataField"></dxi-column> -->
     <ng-content></ng-content>

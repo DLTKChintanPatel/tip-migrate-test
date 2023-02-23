@@ -5,6 +5,7 @@ import { UIRouterModule } from "@uirouter/angular";
 import { AgentLogModule } from "./agentLog/agentLog.module";
 import { BusinessUnitAutoSamplingComponent } from "./businessUnitAutoSampling.component";
 import { businessUnitAutoSamplingState } from "./businessUnitAutoSampling.state";
+import { ScheduleModule } from "./schedule/schedule.module";
 
 
 
@@ -13,6 +14,7 @@ import { businessUnitAutoSamplingState } from "./businessUnitAutoSampling.state"
         CommonModule,
         FormsModule,
         AgentLogModule,
+        ScheduleModule,
         UIRouterModule.forChild({
             states: [
                 businessUnitAutoSamplingState

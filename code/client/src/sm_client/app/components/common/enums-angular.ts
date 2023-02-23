@@ -1305,6 +1305,10 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   CONSUMABLE_TRANSACTION_IN_GRID_CONTAINER = "consumableTransactionInListGridContainer",
   CONSUMABLE_TRANSACTION_IN_GENERIC_NAME = "consumableTransactionInListGenericName",
 
+  //Agent log
+  AGENT_LOG_GRID_CONTAINER = "agentLogGridContainer",
+  AGENT_LOG_GRID_GENERIC_NAME = "agentLogGridGenericName2",
+
 }
 
 export enum FIND_FORM_USE_CASES {

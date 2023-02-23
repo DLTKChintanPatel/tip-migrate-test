@@ -14,6 +14,10 @@ import $log from 'hlog';
 import lodash from "lodash";
 import { BusinessUnitAutoSamplingCommonController } from "../businessUnitAutoSamplingCommon.controller";
 import { ChangeAgentStatusRequestDTO } from "src/sm_client/app/common/dataservice/dto/changeAgentStatusRequestDTO.model";
+import { AgentsInfoRequestDTO } from "src/sm_client/app/common/dataservice/dto/agentsInfoRequestDTO.model";
+import { UpdateAgentStatusViewRequestDTO } from "src/sm_client/app/common/dataservice/dto/updateAgentStatusViewRequestDTO.model";
+import { AgentProcessRequestDTO } from "src/sm_client/app/common/dataservice/dto/agentProcessRequestDTO.model";
+import { AgentLogDTO } from "src/sm_client/app/common/dataservice/dto/agentLogDTO.model";
 
 
 const SERVICE_TYPE = 'CRONS';
@@ -29,13 +33,12 @@ const AGENT_STATUS_OPTIONS = {
 })
 export class AgentLogComponent extends BusinessUnitAutoSamplingCommonController implements OnInit, AfterViewInit, OnDestroy {
 
-    agentLogList: any;
+    agentLogList: AgentLogDTO[];
     gridAgentLogContainer: string;
     gridAgentLogGenericName: string;
-    customStore: any;
+    customStore: CustomStore;
     agentLogGridHelper: GridHelper;
-    gridAgentLogConfig: TipGridConfig<any>;
-    data: any = [];
+    gridAgentLogConfig: TipGridConfig<AgentLogDTO>;
 
     @ViewChild(GridComponent) agentLogGridComponent: GridComponent;
 
@@ -56,7 +59,8 @@ export class AgentLogComponent extends BusinessUnitAutoSamplingCommonController 
     ngAfterViewInit(): void {
         this.agentLogGridHelper = new GridHelper(this.tipSharedService.dataService, this.gridAgentLogContainer, 
         this.gridAgentLogGenericName, this.agentLogGridComponent.getGridInstance());
-        this.configAgentGrid();
+        this.gridAgentLogConfig = this.getGridConfigs();
+
     }
 
     ngOnDestroy(): void {
@@ -69,7 +73,7 @@ export class AgentLogComponent extends BusinessUnitAutoSamplingCommonController 
         this.userData = this.dataService.getUser().getUserData();
         this.gridAgentLogContainer = this.enums.AGENT_LOG_GRID_CONTAINER;
         this.gridAgentLogGenericName = this.enums.AGENT_LOG_GRID_GENERIC_NAME;
-
+        this.configAgentGrid();
        
     }
 
@@ -77,7 +81,7 @@ export class AgentLogComponent extends BusinessUnitAutoSamplingCommonController 
         this.customStore = new CustomStore({
             "key":  "logId",
             "load": (loadOptions) => {
-                let params: any = {};
+                let params: AgentsInfoRequestDTO = {};
                 if (loadOptions.skip) {
                     params.skipRows = loadOptions.skip;
                 }
@@ -108,10 +112,11 @@ export class AgentLogComponent extends BusinessUnitAutoSamplingCommonController 
                                     "totalCount": 0
                                 });
                             }
-                            return {
+                            this.agentLogList = lodash.cloneDeep(data.agentLogList);
+                            return Promise.resolve( {
                                 "data":       data.agentLogList,
                                 "totalCount": data.totalCount
-                            };
+                            })
                         })
                         .catch(err => {
                             console.log(err);
@@ -125,18 +130,17 @@ export class AgentLogComponent extends BusinessUnitAutoSamplingCommonController 
                 }
             }
         });
-        this.gridAgentLogConfig = this.getGridConfigs();
 
     }
 
 
-    getGridConfigs(): TipGridConfig<any> {
+    getGridConfigs(): TipGridConfig<AgentLogDTO> {
         let gridConfig = GridComponent.getGridDefaultConfig(this.gridAgentLogContainer); //Load default config from Grid Component
         gridConfig.columns = this.agentLogService.getAgentLogGridColumns(this.vari[0]);
         gridConfig.dataSource = this.customStore;
-        // gridConfig.remoteOperations = {
-        //     "paging": true
-        // }; // to do
+        gridConfig.remoteOperations = {
+            "paging": true
+        }; 
         gridConfig.scrolling = {
             "mode": 'none'
         };
@@ -145,11 +149,11 @@ export class AgentLogComponent extends BusinessUnitAutoSamplingCommonController 
             "enabled":  true,
             "pageSize": 100
         };
-        // gridConfig.pager = {
-        //     "showPageSizeSelector": true,
-        //     "allowedPageSizes":     [ 100, 300, 500, 1000, 3000 ],
-        //     "showInfo":             true
-        // }; // to do
+        gridConfig.pager = {
+            "showPageSizeSelector": true,
+            "allowedPageSizes":     [ 100, 300, 500, 1000, 3000 ],
+            "showInfo":             true
+        }; 
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
             $log.info('onContentReady');
@@ -182,7 +186,7 @@ export class AgentLogComponent extends BusinessUnitAutoSamplingCommonController 
     }
     triggerRunOnce(): void {
         if (this.domain.agentData && this.domain.agentData.agentType) {
-            let params = {
+            let params: AgentProcessRequestDTO = {
                 "mrpType":       this.domain.agentData.mrpType,
                 "agentType":     this.domain.agentData.agentType,
                 "businessUnit":  this.domain.agentData.businessUnit,
@@ -206,17 +210,17 @@ export class AgentLogComponent extends BusinessUnitAutoSamplingCommonController 
     }
 
     refreshDataFields(): void {
-        let params = {
+        let params: UpdateAgentStatusViewRequestDTO = {
             "agentStatusPk": this.domain.agentData.agentStatusPk,
             "businessUnit":  this.businessSetupDomain.currentBuRecord.businessUnit
         };
-        this.dataService.getAgentInfo(params)
-            .then(data => {
+        this.agentLogService.getAgentInfo(params)
+            .subscribe(data => {
                 if (data.message) {
                     this.showWarningMessage(data.message);
                 } else if (data.agentInfoList && data.agentInfoList.length) {
                     lodash.merge(this.domain.agentData, data.agentInfoList[0]);
                 }
             });
-    }zz
+    }
 }

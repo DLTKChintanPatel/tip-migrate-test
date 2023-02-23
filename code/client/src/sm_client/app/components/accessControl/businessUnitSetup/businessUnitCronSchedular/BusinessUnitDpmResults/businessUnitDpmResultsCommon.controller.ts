@@ -10,12 +10,13 @@ import $log from 'hlog';
 
 
 const SERVICE_TYPE = 'CRONS';
-const AGENT_TYPE = 'AUTOSAMP';
+const AGENT_TYPE = 'DPM';
 const AGENT_STATUS_OPTIONS = {
     "ACTIVE":  'Active',
     "STOPPED": 'Stopped'
 };
-export class BusienssUnitDpmResultsCommonController extends BaseComponentController {
+
+export class BusinessUnitDpmResultsCommonController extends BaseComponentController {
 
     screenIsViewOnly: boolean;
 
