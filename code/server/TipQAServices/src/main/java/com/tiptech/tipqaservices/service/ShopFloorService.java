@@ -775,6 +775,7 @@ public class ShopFloorService {
                 List<WorkOrderOperationsResponseDTO> filteredList = getFilteredSfeWorkOrderOperationForDashboardQuery(stepSnSet, operationListByWoTemp);
                 if (!isNull(filteredList)) {
                     operationListByWo.addAll(filteredList);
+                    stepSnSet.removeIf(s -> filteredList.stream().anyMatch(o -> s == o.getStepSn()));
                 }
             } else {
                 operationListByWo.addAll(operationListByWoTemp);
