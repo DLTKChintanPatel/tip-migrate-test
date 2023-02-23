@@ -1,4 +1,4 @@
-// LINT_TAG 5092202B19B622206082ADF0E8579E6272FDA3604F0F2C05932BC526DC2432FD
+// LINT_TAG B880D58486D4E092A3724DE1EF2B367755A95ED09CCE0E4F51FE8946F7A3BAA3
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -774,6 +774,8 @@ class QueryBuilderController extends ComponentController {
             } else if ( qbc.qbContext.addCol && qbc.qbContext.addCol.active && qbc.qbContext.addCol.active.display ) {
                 params.rStatus = qbc.qbContext.addCol.active.val ? 'A' : 'I';
             } else if (params.queryType == "CH") {
+                params.radioChoice = qbc.qbContext.addCol.radio.model;
+            } else if (params.queryType == "MANUFAC_PLAN") {
                 params.radioChoice = qbc.qbContext.addCol.radio.model;
             }
             params.previewQuery = true;
