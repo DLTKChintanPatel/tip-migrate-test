@@ -775,6 +775,7 @@ public class ShopFloorService {
                 List<WorkOrderOperationsResponseDTO> filteredList = getFilteredSfeWorkOrderOperationForDashboardQuery(stepSnSet, operationListByWoTemp);
                 if (!isNull(filteredList)) {
                     operationListByWo.addAll(filteredList);
+                    stepSnSet.removeIf(s -> filteredList.stream().anyMatch(o -> s == o.getStepSn()));
                 }
             } else {
                 operationListByWo.addAll(operationListByWoTemp);
@@ -7199,6 +7200,7 @@ public class ShopFloorService {
                                 batchDto.setReworkStep(operationStep.getReworkStep());
                                 batchDto.setStepOrderAttachmentGrp(operationStep.getStepOrderAttachmentGrp());
                                 batchDto.setGOperationHistPk(operationData.getGOperationHistPk());
+                                batchDto.setOpCodeBusinessUnit(operationData.getBusinessUnit());
                             }
                             List<String> businessUnitList = new ArrayList<>();
                             businessUnitList.add(record.getBusinessUnit());
