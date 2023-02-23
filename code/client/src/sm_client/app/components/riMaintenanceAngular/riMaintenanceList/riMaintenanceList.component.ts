@@ -20,6 +20,7 @@ import { ReceivingMaintenanceService } from '../riMaintenance.service';
 import { RiMaintenanceCommonController } from '../riMaintenanceCommon.controller';
 import { triStateCheckBoxToggled } from 'src/sm_client/app/utils/dxUtils/dxCheckboxUtils';
 import { UIRouter } from '@uirouter/core';
+import { ReceivingInspectionRecordDTO } from 'src/sm_client/app/common/dataservice/dto/receivingInspectionRecordDTO.model';
 
 @Component({
     templateUrl: './riMaintenanceList.html',
@@ -36,8 +37,7 @@ export class RiMaintenanceList extends RiMaintenanceCommonController implements 
     riMaintenanceGenericName: string;
     savedQuery: QueryBuilderQueryType;
     qfQuery: QueryBuilderQueryType;
-    riMaintenanceGridConfig: TipGridConfig<any>;
-    riMaintenanceListGridDataSource: TipGridDataSource<any>;
+    riMaintenanceGridConfig: TipGridConfig<ReceivingInspectionRecordDTO>;
     @ViewChild(GridComponent) dataGrid: GridComponent;
     riMaintenanceListGridHelper: GridHelper;
     doubleClickDelay: boolean;
@@ -157,7 +157,6 @@ export class RiMaintenanceList extends RiMaintenanceCommonController implements 
     changeSelectedRow() {
         let dataGrid = this.dataGrid.getGridInstance();
         dataGrid.selectRows([this.domain.currentSelectedRI], false);
-        // this.scrollToSelectedListRow(dataGrid, this.domain.currentRIIndex);
         GridHelper.scrollToSelectedListRowAndPage(dataGrid,  this.domain.getCurrentRecordIndex(), this.domain.getCurrentSelectedRecord());
     }
 
@@ -177,60 +176,7 @@ export class RiMaintenanceList extends RiMaintenanceCommonController implements 
             "pageSize": 10
         };
         gridConfig.scrolling.columnRenderingMode = 'virtual';
-        // gridConfig.scrolling.rowRenderingMode = 'virtual';
         gridConfig.height = 500;
-        // let superOnContentReady = gridConfig.onContentReady;
-        // gridConfig.onContentReady = (e) => {
-        //     $log.info(`onContentReady start: ${new Date().getTime() - this.domain.startMs}`);
-        //     e.component.beginUpdate();
-        //     $log.info('onContentReady');
-        //     superOnContentReady(e, true);
-
-        //     if (self.domain.riMaintenanceListData.length > 0) {
-        //         if (self.domain.firstRILoad) {
-        //             self.domain.firstRILoad = false;
-        //             self.domain.currentRiMaintenanceGridResults = self.mapSource.store()._array.slice();
-
-        //             if (!angular.equals(self.domain.gridSettings, {})) {
-        //                 self.domain.gridSettings.selectedRowKeys = [];
-        //                 e.component.state(self.domain.gridSettings);
-        //             }
-
-        //             let keys = e.component.getSelectedRowKeys();
-        //             if (keys.length == 0 && (self.domain.currentSelectedRI == null || angular.equals(self.domain.currentSelectedRI, {}))) {
-        //                 self.domain.currentSelectedRI = self.domain.currentRiMaintenanceGridResults[0];
-        //             }
-        //             self.domain.currentRIIndex = self.domain.currentRiMaintenanceGridResults.indexOf(self.domain.currentSelectedRI);
-        //             if (self.domain.currentRIIndex >= 0) {
-        //                 self.changeSelectedRow();
-        //                 super.initializeRiRecord();
-        //             }
-        //         }
-
-        //         let newFilter = e.component.getCombinedFilter();
-        //         let newSortOptions = getAllSortOptions(e.component);
-
-        //         let isFilterOrSortChanged = self.isNewFilterOrSortApplied(self.filter, newFilter, self.sortOptions, newSortOptions);
-
-        //         if (isFilterOrSortChanged) {
-        //             self.filter = newFilter;
-        //             self.sortOptions = newSortOptions;
-        //             self.mapSource.filter(self.filter ? self.filter : null);
-        //             self.mapSource.sort(self.sortOptions ? self.sortOptions : null);
-
-        //             self.domain.currentRiMaintenanceGridResults = self.mapSource.store()._array.slice();
-
-        //             self.mapSource.load().done((items) => {
-        //                 $log.info('My filtered datasource', items);
-        //                 self.domain.currentRiMaintenanceGridResults = items;
-        //                 self.setRecordAfterSortOrFilterChanged();
-        //             });
-        //         }
-        //     }
-        //     self.domain.gridSettings = e.component.state();
-        //     e.component.endUpdate();
-        //     $log.info(`onContentReady end: ${new Date().getTime() - this.domain.startMs}`);
-        // };
 
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
@@ -244,7 +190,7 @@ export class RiMaintenanceList extends RiMaintenanceCommonController implements 
                 changeRecordSelection: this.changeSelectedRow.bind(this)
             });
             this.domain.riMaintenanceListGridDataSource.applyFilterAndSortingChanges(e.component, {
-                changeRecordSelection: this.changeSelectedRow.bind(this)
+                changeRecordSelection: this.changeSelectedRowAfterSortOrFilterChanged.bind(this)
             });
             e.component.endUpdate();
             this.domain.riMaintenanceListGridDataSource.storeState(e.component, this.domain.setGridSetting.bind(this.domain))
@@ -253,23 +199,6 @@ export class RiMaintenanceList extends RiMaintenanceCommonController implements 
         gridConfig.toolbar = this.riMaintenanceListGridHelper.getToolBarConfig(gridConfig.columns);
         gridConfig.toolbar.items.push(GridHelper.getRefreshConfig(this.vari[0], this.refreshList.bind(this)));
 
-        // gridConfig.stateStoring = initGridStateStoring(self, self.riMaintenanceGridContainer, self.riMaintenanceGenericName);
-        // gridConfig.onToolbarPreparing = (e) => {
-        //     getToolBarConfig(e, self, self.riMaintenanceGridContainer, self.riMaintenanceGenericName, self.gridConfigList, self.vari[0]);
-        //     let mr = {
-        //         "location": "before",
-        //         "widget":   "dxButton",
-        //         "options":  {
-        //             "hint":    self.vari[0].REFRESH,
-        //             "icon":    "refresh",
-        //             "onClick": function () {
-        //                 self.refreshList();
-        //             },
-        //         },
-        //         "style": "padding-bottom: 6px"
-        //     };
-        //     e.toolbarOptions.items.unshift(mr);
-        // };
         gridConfig.onRowClick = (e) => {
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter' && e.key) {
                 if (this.doubleClickDelay) {
@@ -322,16 +251,7 @@ export class RiMaintenanceList extends RiMaintenanceCommonController implements 
         }
     }
 
-    setRecordAfterSortOrFilterChanged() {
-        this.domain.currentRIIndex = this.domain.currentRiMaintenanceGridResults.indexOf(this.domain.currentSelectedRI);
-        if (this.domain.currentRIIndex == -1) {
-            if (this.domain.currentRiMaintenanceGridResults.length > 0) {
-                this.domain.currentRIIndex = 0;
-                this.domain.currentSelectedRI = this.domain.currentRiMaintenanceGridResults[0];
-            } else {
-                this.clearGridSelection();
-            }
-        }
+    changeSelectedRowAfterSortOrFilterChanged() {
         super.initializeRiRecord();
         this.changeSelectedRow();
     }

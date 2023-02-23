@@ -20,6 +20,7 @@ import { PartFamilyFindFormComponent } from '../common/findFormAngular/partFamil
 import { GridComponent } from '../tipBasicComponents/grid/grid.component';
 import { TipAttachmentBarComponent } from '../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
+import { CleanUpEvents, StateTransitionInfo } from '../baseComponent.controller';
 @Component({
 	selector: 'ri-Maintenance-Component',
 	templateUrl: './riMaintenance.html'
@@ -262,11 +263,11 @@ export class RiMaintenanceComponent extends RiMaintenanceCommonController implem
             });
     }
 
-    checkNavigationValidity(transitionInfo) {
+    checkNavigationValidity(transitionInfo?: StateTransitionInfo) {
         let tabs = [ "rimaintenanceidentification", "rimaintenancedatedetail", "rimaintenanceclausecode", "rimaintenancetraceablecodes" ];
         for (let tab of tabs) {
             
-         if (transitionInfo.getGoingToState().includes(tab)) {
+         if (transitionInfo.goingToState.includes(tab)) {
                  return true;
             }
         }
@@ -282,19 +283,17 @@ export class RiMaintenanceComponent extends RiMaintenanceCommonController implem
         this.domain.recordIsEdited = true;
     }
 
-    cleanup(eventType, transitionInfo) {
+    cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
         $log.info("cleanup eventType =" + eventType);
-        var doLogout = true;
+        let doLogout = true;
         switch (eventType) {
             case "stateChange":
                 super.cleanup();
-               // $log.info("goingtostate=", super.getGoingToState());
                 if (!this.checkNavigationValidity(transitionInfo) || this.domain.subrecordIsEdited) {
-                    transitionInfo.preventDefault();
+                    doLogout = false;
                     this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.openSaveCancelWarningModal();
                 }
-                doLogout = false;
                 break;
             case "tip:download":
                 doLogout = false;

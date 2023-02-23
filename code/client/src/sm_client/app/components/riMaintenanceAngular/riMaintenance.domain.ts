@@ -20,6 +20,7 @@ import { TipGridDataSource } from '../tipBasicComponents/grid/gridDataSource.uti
 import { ElementRef, Injectable } from '@angular/core';
 import { TipAttachmentBarComponent } from '../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
+import { ReceivingInspectionRecordDTO } from '../../common/dataservice/dto/receivingInspectionRecordDTO.model';
 export type RiMaintenanceDomainEventTypes = "UPDATE_LANG" | "RI_MAINTENANCE_RECORD_CHANGED" | "CANCEL_RI_MAINTENANCE_CHANGES" | "RI_MAINTENANCE_RECORD_DELETED" | "RI_MAINTENANCE_INITIALIZE_LAYOUT"
                                               |"RELOAD_CRITERIA_TAB" | "RI_MAINTENANCE_RECORD_CHANGED";
 @Injectable({
@@ -48,9 +49,9 @@ export class RiMaintenanceDomain extends EventQueueService<RiMaintenanceDomainEv
     initiationCriteria:boolean;
     previewCriteria:boolean;
     firstRICriteriaLoad:boolean;
-    riMaintenanceListData:any;
-    currentRiMaintenanceGridResults:any;
-    currentSelectedRI:any;
+    riMaintenanceListData:ReceivingInspectionRecordDTO[];
+    currentRiMaintenanceGridResults:ReceivingInspectionRecordDTO[];
+    currentSelectedRI:ReceivingInspectionRecordDTO;
     RIIdentDeliveryDateDetailListData:any;
     riIdentRec:any;
     modifiedRiIdentRec:any;
@@ -77,7 +78,7 @@ export class RiMaintenanceDomain extends EventQueueService<RiMaintenanceDomainEv
     isFieldsReadOnly:boolean;
     startMs:any;
     dataGrid: GridComponent;
-    riMaintenanceListGridDataSource: TipGridDataSource<any>;
+    riMaintenanceListGridDataSource: TipGridDataSource<ReceivingInspectionRecordDTO>;
     userData: any;
     keyDataGrid: GridComponent;
     RIPurchasingDetailsGrid: GridComponent;

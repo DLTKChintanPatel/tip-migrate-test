@@ -4,31 +4,25 @@
         <div style="border: 1px solid #e2e0e1; padding: 10px;">
             <div class="row">
                 <div class="col-md-4">
-                    <label>{{vari[0].WAITING_INSPECTION}}</label>
-                    <dx-check-box [(value)]="domain.queryCheckBoxData.waitingInspection" (focus)="helpModalListener(vari[0].WAITING_INSPECTION, 'Waiting_Inspection')"></dx-check-box>
+                    <dx-check-box [(value)]="domain.queryCheckBoxData.waitingInspection" text="{{vari[0].WAITING_INSPECTION}}" (focus)="helpModalListener(vari[0].WAITING_INSPECTION, 'Waiting_Inspection')"></dx-check-box>
                 </div>
                 <div class="col-md-4">
-                    <label>{{vari[0].STARTED_INSPECTION}}</label>
-                    <dx-check-box [(value)]="domain.queryCheckBoxData.startedInspection" (focus)="helpModalListener(vari[0].STARTED_INSPECTION, 'Started_Inspection')"></dx-check-box>
+                    <dx-check-box [(value)]="domain.queryCheckBoxData.startedInspection" text="{{vari[0].STARTED_INSPECTION}}"(focus)="helpModalListener(vari[0].STARTED_INSPECTION, 'Started_Inspection')"></dx-check-box>
                 </div>
                 <div class="col-md-4">
-                    <label>{{vari[0].COMPLETED_INSPECTION}}</label>
-                    <dx-check-box [(value)]="domain.queryCheckBoxData.completedInspection" (focus)="helpModalListener(vari[0].COMPLETED_INSPECTION, 'Completed_Inspection')"></dx-check-box>
-                <div class="col-md-4" [hidden]="!isSourceInspActive()">
-                    <label>{{vari[0].WAITING_SOURCE_INSPECTION}}</label>
-                    <dx-check-box [(value)]="domain.queryCheckBoxData.waitingSourceInspection"  (focus)="helpModalListener(vari[0].WAITING_SOURCE_INSPECTION, 'Waiting_Source_Inspection')"></dx-check-box>
+                    <dx-check-box [(value)]="domain.queryCheckBoxData.completedInspection" text="{{vari[0].COMPLETED_INSPECTION}}" (focus)="helpModalListener(vari[0].COMPLETED_INSPECTION, 'Completed_Inspection')"></dx-check-box>
                 </div>
                 <div class="col-md-4" [hidden]="!isSourceInspActive()">
-                    <label>{{vari[0].STARTED_SOURCE_INSPECTION}}</label>
-                    <dx-check-box [(value)]="domain.queryCheckBoxData.startedSourceInspection"  (focus)="helpModalListener(vari[0].STARTED_SOURCE_INSPECTION, 'Started_Source_Inspection')"></dx-check-box>
+                    <dx-check-box [(value)]="domain.queryCheckBoxData.waitingSourceInspection" text="{{vari[0].WAITING_SOURCE_INSPECTION}}" (focus)="helpModalListener(vari[0].WAITING_SOURCE_INSPECTION, 'Waiting_Source_Inspection')"></dx-check-box>
                 </div>
                 <div class="col-md-4" [hidden]="!isSourceInspActive()">
-                    <label>{{vari[0].COMPLETED_SOURCE_INSPECTION}}</label>
-                    <dx-check-box [(value)]="domain.queryCheckBoxData.completedSourceInspection"  (focus)="helpModalListener(vari[0].COMPLETED_SOURCE_INSPECTION, 'Completed_Source_Inspection')"></dx-check-box>
+                    <dx-check-box [(value)]="domain.queryCheckBoxData.startedSourceInspection" text="{{vari[0].STARTED_SOURCE_INSPECTION}}" (focus)="helpModalListener(vari[0].STARTED_SOURCE_INSPECTION, 'Started_Source_Inspection')"></dx-check-box>
+                </div>
+                <div class="col-md-4" [hidden]="!isSourceInspActive()">
+                    <dx-check-box [(value)]="domain.queryCheckBoxData.completedSourceInspection" text="{{vari[0].COMPLETED_SOURCE_INSPECTION}}" (focus)="helpModalListener(vari[0].COMPLETED_SOURCE_INSPECTION, 'Completed_Source_Inspection')"></dx-check-box>
                 </div>
                 <div class="col-md-4">
-                    <label style="width: 30px"  attr.title="{{vari[0].SKIPPABLE}}">{{vari[0].SKIPPABLE}}</label>
-                    <dx-check-box
+                    <dx-check-box text="{{vari[0].SKIPPABLE}}" id="riListQuerySkippable"
                         [(value)]="domain.queryCheckBoxData.skippable" (onValueChanged)="checkBoxToggled($event)"
                         (focus)="helpModalListener(vari[0].SKIPPABLE, 'Skippable', 'ba5b7a9261c5a09a45ccb4cfd40d79373276fdbd684165ea32c01c1ecc6b558c:3')" >
                     </dx-check-box>
@@ -50,12 +44,12 @@
     </div>
     <div class="row">
         <div class='col-xs-12'>
-            <tip-grid-angular>
+            <tip-grid-angular
                 [gridContainer]="riMaintenanceGridContainer" 
                 [gridConfig]="riMaintenanceGridConfig" 
                 [results]="domain.riMaintenanceListData" 
                 [stateGenericName]="riMaintenanceGenericName"
-                [lang]="vari[0]"
+                [lang]="vari[0]">
             </tip-grid-angular>
         </div>
     </div>
