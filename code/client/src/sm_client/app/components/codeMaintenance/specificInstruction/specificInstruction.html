@@ -23,7 +23,7 @@
             <button class="btn btn-md btn-primary" [disabled]="disableAddToPlan()"  (click)="addSpecificInstructionToPlan()" [hidden] = "hideAddToPlan">{{vari[0].ADD_TO_PLAN}}</button>
             <button class="btn btn-md btn-primary" [disabled]="domain.isCopyHeaderDisable || domain.accessType != 'E' || !domain.currentSelectedSpecificInstructionRecord.operationCode || domain.screenIsViewOnly" (click)="copyHeader()">{{vari[0].COPY_HEADER}}</button>
             <button class="btn btn-md btn-primary" [hidden]="domain.reactivateDisable || !domain.currentSelectedSpecificInstructionRecord || domain.currentSelectedSpecificInstructionRecord.RStatus != 'I'" (click)="reactivateSpecificInstruction()">{{vari[0].REACTIVATE}}</button>
-            <button class="btn btn-md btn-primary" [hidden]="userData.menuAccessMap.MDfrmOperation953.accessType == 'N'" (click)="openOperationCodeDetails()" [disabled]="domain.selectedStep && domain.selectedStep.commonOperation == 'T'">{{vari[0].OPERATION_CODE}}</button>
+            <button class="btn btn-md btn-primary" [hidden]="userData?.menuAccessMap?.MDfrmOperation953?.accessType == 'N'" (click)="openOperationCodeDetails()" [disabled]="domain.selectedStep && domain.selectedStep.commonOperation == 'T'">{{vari[0].OPERATION_CODE}}</button>
             <button class="btn btn-md btn-primary" [hidden]="!isFromMfgPlan" (click)="goToRoutingOperationSteps()">{{vari[0].ROUTING}}</button>
             <!-- <div [hidden] = "hideCurrentOpFilter"> -->
                 <label [hidden] = "hideCurrentOpFilter">{{vari[0].CURRENT_OPERATION}}</label>
@@ -203,13 +203,13 @@
 <tip-part-number-find-form [lang]='vari[0]' (onOkClicked)="partNumberFindFormGridClickOK($event)"></tip-part-number-find-form>
 
 <!-- Operation Code -->
-<tip-operation-find-form [lang]="vari[0]" ></tip-operation-find-form>
+<tip-operation-find-form [lang]="vari[0]" (onOkClicked)="selectOperationFind($event)"></tip-operation-find-form>
 
 <!-- Work Order -->
-<tip-work-order-find-form [lang]="vari[0]" ></tip-work-order-find-form>
+<tip-work-order-find-form [lang]="vari[0]" (onOkClicked)="selectWorkOrderFind($event)"></tip-work-order-find-form>
 
 <!-- Route Code -->
-<tip-route-code-find-form [lang]="vari[0]" ></tip-route-code-find-form>
+<tip-route-code-find-form [lang]="vari[0]" (onOkClicked)="routeCodeFindFormGridClickOK($event)"></tip-route-code-find-form>
 
 <!-- Warning Modal -->
 <div class="modal" id="specificInstructionWarningModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
