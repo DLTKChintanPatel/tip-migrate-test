@@ -21,6 +21,7 @@ import { CommodityFindFormComponent } from "../common/findFormAngular/commodityF
 import { PartGroupFindFormModule } from "../common/findFormAngular/partGroupFindForm/partGroupFindForm.module";
 import { CommodityFindFormModule } from "../common/findFormAngular/commodityFindForm/commodityFindForm.module";
 import { CustomerFindFormModule } from "../common/findFormAngular/customerFindForm/customerFindForm.module";
+import { RiMaintenanceIdentModule } from "./riMaintenanceIdentification/riMaintenanceIdentification.module";
 //import { CustomerFindFormModule } from "../common/findFormAngular/customerFindForm/customerFindForm.module";
 
 @NgModule({
@@ -34,6 +35,7 @@ import { CustomerFindFormModule } from "../common/findFormAngular/customerFindFo
       ]
     }),
     RiMaintenanceListModule,
+    RiMaintenanceIdentModule,
     GridModule,
     DxHtmlEditorModule,
     TipAttachmentBarModule,

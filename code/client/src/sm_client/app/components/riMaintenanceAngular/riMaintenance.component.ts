@@ -312,17 +312,7 @@ export class RiMaintenanceComponent extends RiMaintenanceCommonController implem
 
     
 
-    getSiteCode(supplier) {
-        if (this.userData.restrictSupplier) {
-            let siteCodeList = [];
-            for (var i in this.userData.supplierSiteCodeMap[supplier]) {
-                siteCodeList.push(this.userData.supplierSiteCodeMap[supplier][i]);
-            }
-            siteCodeList.sort();
-            return siteCodeList;
-        }
-        return [];
-    }
+   
 
     isSerialized() {
         return this.domain.modifiedRiIdentRec.riRecord && (this.domain.modifiedRiIdentRec.riRecord.isSerialized == 'T' || this.domain.modifiedRiIdentRec.riRecord.isLotSerial == 'T');
@@ -363,129 +353,14 @@ export class RiMaintenanceComponent extends RiMaintenanceCommonController implem
         });
     }
 
-    fillArray(src, dest) {
-        dest.splice(0, dest.length, ...src);
-    }
+   
 
-    saveRITransactList(serialOnly = false, deleteMissing = true) {
-        return new Promise((resolve, reject) => {
-            let params = {
-                "serialOnly":           !!serialOnly,
-                "businessUnit":         this.domain.modifiedRiIdentRec.riRecord.businessUnit,
-                "risn":                 this.domain.modifiedRiIdentRec.riRecord.risn,
-                "transactList":         this.transactList,
-                "userAcceptedWarnings": this.userAcceptedWarnings ? this.userAcceptedWarnings : [],
-                "deleteMissing":        deleteMissing
-            };
-            this.riMaintenanceService.saveRITransactList(params).subscribe(data => {
-                if (data.message) {
-                    return this.handleTransactListValidation(data.message, serialOnly).then((res:any) => {
-                        res.yes = true;
-                        resolve(res);
-                    }).catch(err => reject(err));
-                } else {
-                    this.fillArray(data.transactList, this.domain.modifiedRiIdentRec.transactList);
-                    resolve(data);
-                }
-            });
-        });
-    }
+   
 
     // Transaction Validation part
 
-    handleTransactListValidation(message, serialOnly) {
-        return new Promise((resolve, reject) => {
-            let errors;
-            let isJson = true;
-            try {
-                errors = JSON.parse(message);
-            } catch (e) {
-                isJson = false;
-            }
-            if (message.indexOf("exception") >= 0 || !isJson) {
-                if (this.vari[0][message]) {
-                    this.warningMessage = this.vari[0][message];
-                } else {
-                    this.warningMessage = message;
-                }
-                this.tipSharedService.messageDialogBoxAngularService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(response => {
-                    if (response == this.enums.MESSAGE_DIALOG_BOX.OK) {
-                        reject(response);
-                    }
-                });
-            } else {
-                this.validData = true;
-                this.domain.savedDataConfirmMsgs = [];
-                this.userAcceptedWarnings = [];
+  
 
-                let str = "";
-                let errorMsg = "";
-                let ekey = "";
-                let dkey = "";
-
-                Object.keys(errors).forEach(key => {
-                    let valType = errors[key][0];
-                    if (valType == 'V' || valType == 'N') {
-                        this.validData = false;
-                        ekey = errors[key][1];
-                        str = this.vari[0][ekey];
-                        dkey = key;
-                        errorMsg += (str.replace("%1%", this.vari[0][dkey]) + '\n');
-                    } else {
-                        ekey = errors[key][1];
-                        let pair = [ key, ekey ];
-                        
-                        this.domain.savedDataConfirmMsgs.push(pair);
-                    }
-                });
-
-                if (!this.validData) {
-                    // If there are Errors, user cannot continue.
-                    this.domain.savedDataConfirmMsgs = [];
-                    this.warningMessage = errorMsg;
-                    this.tipSharedService.messageDialogBoxAngularService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(response => {
-                        if (response == this.enums.MESSAGE_DIALOG_BOX.OK) {
-                            reject(response);
-                        }
-                    });
-                } else {
-                    // If there are Warnings, user must accept them to continue
-                    if (this.domain.savedDataConfirmMsgs.length != 0) {
-                        this.showNextTransactionWarningMessage(serialOnly).then(res => resolve(res)).catch(err => reject(err));
-                    } else {
-                        //have to check.
-                        resolve("");
-                    }
-                }
-            }
-        });
-    }
-
-    showNextTransactionWarningMessage(serialOnly) {
-        return new Promise((resolve, reject) => {
-            if (this.domain.savedDataConfirmMsgs.length) {
-                let key = this.domain.savedDataConfirmMsgs[0][0];
-                let ekey = this.domain.savedDataConfirmMsgs[0][1];
-                let dkey = key;
-
-                this.domain.focusId = key;
-                let createWarningMessage = this.vari[0][ekey];
-                createWarningMessage = createWarningMessage.replace("%1%", this.vari[0][dkey]);
-                this.confirmMessage = createWarningMessage;
-                this.tipSharedService.messageDialogBoxAngularService.show(this.confirmMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
-                    if (response == this.enums.MESSAGE_DIALOG_BOX.NO) {
-                        reject(response);
-                    } else {
-                        this.userAcceptedWarnings.push(this.domain.focusId);
-                        this.showNextTransactionWarningMessage(serialOnly).then(res => resolve(res)).catch(err => reject(err));
-                    }
-                });
-            } else {
-                //TODO: this function is not available
-                //this.saveFunction(serialOnly).then(res => resolve(res)).catch(err => reject(err));
-            }
-        });
-    }
 
     isTraceControlled() {
         if (!this.domain.currentSelectedRI) return false;
