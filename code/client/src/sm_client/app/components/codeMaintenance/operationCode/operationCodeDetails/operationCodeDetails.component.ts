@@ -104,7 +104,7 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
     parentScope: OperationCodeDetailsComponent;
     moduleType: string;
 
-    constructor(operationCodeDetailsService : OperationCodeDetailsService, dataService : DataService, operationcodedomain : OperationCodeDomain, messageDialogBoxService : MessageDialogBoxService, uiRouter: UIRouter, tipSharedService : TipSharedService, angularDataService : AngularDataService ) {
+    constructor(operationCodeDetailsService : OperationCodeDetailsService, dataService : DataService, operationcodedomain : OperationCodeDomain, messageDialogBoxService : MessageDialogBoxService, uiRouter: UIRouter, tipSharedService : TipSharedService, angularDataService : AngularDataService, mdManufacturingPlanDomain : MdManufacturingPlanDomain ) {
         super("operationCodeDetails", dataService, uiRouter, operationcodedomain, tipSharedService);   
    
         super.activate();
@@ -118,6 +118,7 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
         this.findFormLoaded = {};
         this.angularDataService = angularDataService;
         this.messageDialogBoxService = messageDialogBoxService;
+        this.mdManufacturingPlanDomain = mdManufacturingPlanDomain;
         // this.openWorkOrderListGridConfig ={}
         // this.routeCodeTemplateListGridConfig ={}
 

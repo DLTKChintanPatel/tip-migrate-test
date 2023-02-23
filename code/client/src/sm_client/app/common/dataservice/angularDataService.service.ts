@@ -2281,6 +2281,14 @@ import { SmtpConnectionTestRequestDTO } from './dto/smtpConnectionTestRequestDTO
 import { SoapConnectionRequestDTO } from './dto/soapConnectionRequestDTO.model';
 import { TimeZoneListDTO } from './dto/timeZoneListDTO.model';
 import { VersionInfoResponse } from './dto/versionInfoResponse.model';
+import { CorrectHistListRequestDTO } from './dto/correctHistListRequestDTO.model';
+import { CorrectHistListResponseDTO } from './dto/correctHistListResponseDTO.model';
+import { CaApprovalsListRequestDTO } from './dto/caApprovalsListRequestDTO.model';
+import { CaApprovalsListResponseDTO } from './dto/caApprovalsListResponseDTO.model';
+import { CASortApprovalRequestDTO } from './dto/cASortApprovalRequestDTO.model';
+import { CASortApprovalResponseDTO } from './dto/cASortApprovalResponseDTO.model';
+import { CAApprovalCommentsRequestDTO } from './dto/cAApprovalCommentsRequestDTO.model';
+import { CAApprovalCommentsResponseDTO } from './dto/cAApprovalCommentsResponseDTO.model';
 
 
 const HTTP = new WeakMap();
@@ -4681,6 +4689,10 @@ export class AngularDataService {
         return this.doPut<CaTaskPlanListDTO>('ca/getCaTaskPlan', params);
     }
 
+    isTaskPlansCompleted(params: Correct ) {
+        return this.doPut<ResponseDTO>('ca/isTaskPlansCompleted', params);
+    }
+
     getContractLocationData(params: ContractListRequestDTO) {
         return this.doPut<ContractLocationDataResponseDTO>('ncGeneral/getContractLocationData', params);
     }
@@ -5988,6 +6000,26 @@ export class AngularDataService {
         } else {
             return this.doPut<CaTaskPlanListDTO>('ca/saveTaskPlans',  params, hideLoadPanel);
         }
+    }
+
+    getCorrectHistList(params: CorrectHistListRequestDTO) {
+        return this.doPut<CorrectHistListResponseDTO>('ca/getCorrectHistList', params);
+    }
+
+    getCAApprovals(params: CaApprovalsListRequestDTO) {
+        return this.doPut<CaApprovalsListResponseDTO>('ca/ApprovalsList', params);
+    }
+
+    sortCaApprovals(params: CASortApprovalRequestDTO) {
+        return this.doPut<CASortApprovalResponseDTO>('ca/sortApprovals', params);
+    }
+
+    createOrUpdateCaApproval(params: CaProcessRequestDTO) {
+        return this.doPut<CaProcessResponseDTO>('ca/createOrUpdateApproval', params);
+    }
+
+    updateCAApprovalComment(params: CAApprovalCommentsRequestDTO) {
+        return this.doPut<CAApprovalCommentsResponseDTO>('ca/saveUpdateApprovalComments', params);
     }
 
     getDefectCodeBasedOnType(params: SimpleCodeRequestDTO) {
