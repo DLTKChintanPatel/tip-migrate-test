@@ -33,7 +33,7 @@ import { openPartGroupFindForm } from '../../common/partGroupFindForm/partGroupF
 
 import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.controller';
 import { openRiAuditTrailModal } from '../../receivingInspection/receivingInspectionModals/RiAuditTrail/RiAuditTrail.controller';
-import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { RiMaintenanceCommonController } from '../riMaintenanceCommon.controller';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { ReceivingMaintenanceService } from '../riMaintenance.service';
@@ -69,11 +69,12 @@ import { TipTrueFalseValueDirective } from 'src/sm_client/app/common/tipAttribut
 import { InfoDrilldownRequestDTO } from 'src/sm_client/app/common/dataservice/dto/infoDrilldownRequestDTO.model';
 import { TipAuditTrailComponent } from '../../tipProcessComponents/tip-audit-trail/tip-audit-trail.component';
 import { TipAdminUiDrawerComponent } from '../../tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.component';
+//import ReceivingInspectionIdentificationService from '../../receivingInspection/receivingInspectionIdentification/receivingInspectionIdentification.svc';
 @Component({
 	selector: 'ri-maintenance-identification',
 	templateUrl: './riMaintenanceIdentification.html'
   })
-export class RiMaintenanceIdentification extends RiMaintenanceCommonController implements OnInit, OnDestroy {
+export class RiMaintenanceIdentification extends RiMaintenanceCommonController implements OnInit, OnDestroy, AfterViewInit {
     riMaintenanceIdentificationService: ReceivingInspectionIdentificationService;
     isFromRiUIConfig:boolean;
     domain: RiMaintenanceDomain;
@@ -207,6 +208,7 @@ export class RiMaintenanceIdentification extends RiMaintenanceCommonController i
         this.riParametersDomain = riParametersDomain;
        
     }
+   
     ngOnInit(): void {
         super.onInit();
         this.isFromRiUIConfig = false;
@@ -260,7 +262,7 @@ export class RiMaintenanceIdentification extends RiMaintenanceCommonController i
         });
         this.initializeUILayout();
 
-        if (this.tipSharedService.stateInfoService.stateInfo.currentStateParams.createNewRecord && this.tipSharedService.stateInfoService.stateInfo.currentStateParams.createInspOrigin) {
+        if (this.tipSharedService.stateInfoService.stateInfo.currentStateParams?.createNewRecord && this.tipSharedService.stateInfoService.stateInfo.currentStateParams?.createInspOrigin) {
             this.actuallyCreateNewRecord(this.tipSharedService.stateInfoService.stateInfo.currentStateParams.createInspOrigin);
         }
 
@@ -268,11 +270,11 @@ export class RiMaintenanceIdentification extends RiMaintenanceCommonController i
             this.initializeRiIdentificationFields();
         }
 
-        var displayAdminPane = false;
+        // displayAdminPane = false;
         //this.handleAdminUIPaneOpenClose("RIIdentificationParentId", displayAdminPane);
-        this.adminUiDrawer.handleAdminUIPaneOpenClose("RIIdentificationParentId", displayAdminPane);
+        
 
-        if (this.tipSharedService.stateInfoService.stateInfo.currentStateParams.focusId) {
+        if (this.tipSharedService.stateInfoService.stateInfo.currentStateParams?.focusId) {
             setTimeout(() => {
                 $(`#${this.tipSharedService.stateInfoService.stateInfo.currentStateParams.focusId}`).focus();
             }, 500);
@@ -284,6 +286,9 @@ export class RiMaintenanceIdentification extends RiMaintenanceCommonController i
     }
     ngOnDestroy(): void {
        super.onDestroy();
+    }
+    ngAfterViewInit(): void {
+        //this.adminUiDrawer.handleAdminUIPaneOpenClose("RIIdentificationParentId", false);
     }
 
     initializeRiIdentificationFields() {
@@ -391,7 +396,7 @@ export class RiMaintenanceIdentification extends RiMaintenanceCommonController i
         */
 
         //TWJ-5875 -- inspection required needs to be set to read only on status C
-        this.lookUpUIElementById['inspRequired'].isReadOnly = this.domain.isFieldsReadOnly || this.domain.modifiedRiIdentRec.riRecord.inspStatus == "C";
+        this.lookUpUIElementById.get('inspRequired').isReadOnly = this.domain.isFieldsReadOnly || this.domain.modifiedRiIdentRec.riRecord.inspStatus == "C";
     }
 
     activateTypeCodeSetup() {
