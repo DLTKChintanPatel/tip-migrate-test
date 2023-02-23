@@ -4765,6 +4765,7 @@ class ncDispositionController extends NonconformanceController {
                                 this.moveData[0].ncLetter = this.ncLineItem.ncLetter;
                                 this.autoAssignSerial = true;
                                 self.ncRecord.notUpdateViews = false;
+                                self.ncLineItem.lineQty = 1;
                                 this.insertNcSerialDisp( this.moveData );
                                 self.ncSerialMasterListBasedOnLetterForAssign = self.ncSerialMasterListBasedOnLetterForTrace;
                                 self.ncSerialMasterListBasedOnLetterForTrace = [];
