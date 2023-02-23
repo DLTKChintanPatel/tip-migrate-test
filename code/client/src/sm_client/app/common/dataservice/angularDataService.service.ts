@@ -2289,6 +2289,11 @@ import { CASortApprovalRequestDTO } from './dto/cASortApprovalRequestDTO.model';
 import { CASortApprovalResponseDTO } from './dto/cASortApprovalResponseDTO.model';
 import { CAApprovalCommentsRequestDTO } from './dto/cAApprovalCommentsRequestDTO.model';
 import { CAApprovalCommentsResponseDTO } from './dto/cAApprovalCommentsResponseDTO.model';
+import { GtTransSaveRequestDTO } from './dto/gtTransSaveRequestDTO.model';
+import { GtTransSaveResponseDTO } from './dto/gtTransSaveResponseDTO.model';
+import { GtAssetTransactionsResponseDTO } from './dto/gtAssetTransactionsResponseDTO.model';
+import { GtCustTransRequestDTO } from './dto/gtCustTransRequestDTO.model';
+import { GtCustTransResposesListDTO } from './dto/gtCustTransResposesListDTO.model';
 
 
 const HTTP = new WeakMap();
@@ -9892,6 +9897,18 @@ export class AngularDataService {
 
     getCustomElementsByPkList(params: GetCustomElementRequestDTO) {
         return this.doPut<GetCustomElementsResponseDTO>('dataCapture/getCustomElementsByPkList', params);
+    }
+
+    saveUpdateAssetTransaction(params: GtTransSaveRequestDTO) {
+        return this.doPut<GtTransSaveResponseDTO>("cm/saveOrUpdateAssetTransaction", params);
+    }
+
+    queryGtAssetTrans(params: QueryRequestDTO) {
+        return this.doPut<GtAssetTransactionsResponseDTO>("gt/queryAssetTrans", params);
+    }
+
+    listAssetTransaction(params: GtCustTransRequestDTO) {
+        return this.doPut<GtCustTransResposesListDTO>("cm/getGtCustTransList", params);
     }
 
 }
