@@ -3,6 +3,7 @@ import { EventQueueService } from "../../appEvent/event.queue.service";
 import { SupplierRestrictionObj } from "../../types/tipBasicTypes";
 import { TipInfoDrilldownComponent } from "../common/tipInfoDrilldown/tipInfoDrilldown.component";
 import { LazyLoadedChildHelper } from "../../sharedTools/LazyLoadedChildHelper";
+import { LoadLayoutResponseDTO } from "../../common/dataservice/dto/loadLayoutResponseDTO.model";
 
 
 export type FailureModeEffectsDomainEventType = "FME_RECORD_CREATE" |"FME_RECORD_SAVE" | "FME_RECORD_CHANGED" |
@@ -13,8 +14,9 @@ export type FailureModeEffectsDomainEventType = "FME_RECORD_CREATE" |"FME_RECORD
     providedIn: 'root'
 })
 export class FailureModeEffectsDomain extends EventQueueService<FailureModeEffectsDomainEventType, any> implements DomainInterface {
-    businessUnit: any;
-    isBuIndependent: boolean;
+    // businessUnit: any;
+    // isBuIndependent: boolean;
+    userData: any;
     currentGridResults: any[];
     originalFmeGridData: any[];
     selectedFmeListRow: any;
@@ -45,9 +47,11 @@ export class FailureModeEffectsDomain extends EventQueueService<FailureModeEffec
     fmeTypeToFmeProcessReportList: any;
     showDetailed: boolean;
     infoDrillDown = new LazyLoadedChildHelper<TipInfoDrilldownComponent>();
+    uiLayout: LoadLayoutResponseDTO;
 
     constructor() {
         super();
+        this.userData = {};
         this.currentGridResults = [];
         this.originalFmeGridData = [];
         this.selectedFmeListRow = null;
@@ -71,12 +75,24 @@ export class FailureModeEffectsDomain extends EventQueueService<FailureModeEffec
     }
 
     onBusinessUnitUpdated(userData: any) {
-        this.businessUnit = userData.businessUnit;
+        this.setUserData(userData)
     }
 
-    shouldClear(userData: any): boolean {
-        return !this.isBuIndependent && (!userData || !this.businessUnit || this.businessUnit !== userData.businessUnit);
+    setUserData(userData: any) {
+        this.userData = userData;
     }
+        
+    shouldClear(userData: any): boolean {
+        return (userData && this.userData && this.userData.businessUnit !== userData.businessUnit)
+    }
+
+    // onBusinessUnitUpdated(userData: any) {
+    //     this.businessUnit = userData.businessUnit;
+    // }
+
+    // shouldClear(userData: any): boolean {
+    //     return !this.isBuIndependent && (!userData || !this.businessUnit || this.businessUnit !== userData.businessUnit);
+    // }
 
     clear() {
         this.fmePwadmin = {};

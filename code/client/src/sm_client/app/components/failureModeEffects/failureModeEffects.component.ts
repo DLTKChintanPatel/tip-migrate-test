@@ -21,7 +21,7 @@ import { FmeCustomDataSaveRequestDTO } from '../../common/dataservice/dto/fmeCus
 import { EnableCustomDataCaptureRequestDTO } from '../../common/dataservice/dto/enableCustomDataCaptureRequestDTO.model';
 import { RecordLockingRequestDTO } from '../../common/dataservice/dto/recordLockingRequestDTO.model';
 import { CleanUpEvents, StateTransitionInfo } from '../baseComponent.controller';
-import { isNullOrEmpty } from '../../utils/objectUtils';
+import { isNullOrEmpty, objectIsEmpty } from '../../utils/objectUtils';
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from '../../utils/dxUtils/dxHtmlUtils';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
 import dxHtmlEditor from 'devextreme/ui/html_editor';
@@ -50,13 +50,6 @@ export class FailureModeEffectsComponent extends FailureModeEffectsCommonControl
     taskPlanningDisable: boolean;
     fmeProcessReport: any;
     fmesn: any;
-    focusId: string;
-    lookUpUIElementById: any;
-    adminDrawerView: any;
-    hasCustomElement: boolean;
-    isCustomElementUpdated: boolean;
-    customElementData: any;
-    $q: any;
     goingToStateWithoutSaving: any;
     notificationServic: any;
     requireGroupForProcess: boolean;
@@ -82,27 +75,10 @@ export class FailureModeEffectsComponent extends FailureModeEffectsCommonControl
         super.onInit();
         this.vari = this.tipSharedService.dataService.returnLanguage();
         this.userData = this.tipSharedService.dataService.getUser().getUserData();
+        this.domain.setUserData(this.userData);
         this.fmeTypeListGridContainer = GRID_CONTAINERS_GENERIC_NAMES.FME_TYPE_LIST_GRID_CONTAINER;
         this.fmeTypeListConfigGenericName = GRID_CONTAINERS_GENERIC_NAMES.FME_TYPE_LIST_GRID_GENERIC_NAME;
         this.domain.allAttachmentBarSettings = [];
-        this.BROADCAST_MESSAGES = {
-            "CREATE_FME":                       'FME_RECORD_CREATE',
-            "SAVE_FME":                         'FME_RECORD_SAVE',
-            "FME_RECORD_CHANGED":               'FME_RECORD_CHANGED',
-            "MAKE_SCREEN_VIEW_ONLY":            'MAKE_SCREEN_VIEW_ONLY',
-            "HANDLE_PROCESS_VALIDATION_ERRORS": 'HANDLE_PROCESS_VALIDATION_ERRORS',
-            "PROCESS_TO_NEXT_STATUS":           'PROCESS_TO_NEXT_STATUS',
-            "VALIDATE_REQUIRED_CUSTOM_FIELDS":  'VALIDATE_REQUIRED_CUSTOM_FIELDS',
-            "CUSTOM_FIELDS_VALIDATION_SUCCESS": 'CUSTOM_FIELDS_VALIDATION_SUCCESS'
-        };
-        let menuAccess = this.getMenuAccess('FMEfrmFmeProcess');
-        if (menuAccess != 'N') {
-            this.domain.userHasEditAccess = menuAccess.accessType == 'E';
-        } else {
-            // access state error, you shouldn't have gotten here
-            this.domain.userHasEditAccess = false;
-            this.tipSharedService.uiRouter.stateService.go('error', { "data": this.getVariMessage('NOT_AUTHORIZED') });
-        }
         this.findFormLoaded = {};
         this.getFmeAuxiliaryData();
         this.subscribeForRecordLockNotification();
@@ -137,27 +113,6 @@ export class FailureModeEffectsComponent extends FailureModeEffectsCommonControl
             this.fmeTypeListConfigGenericName, this.fmeTypeListGridComponent.getGridInstance());
         this.fmeTypeListGridConfig = this.getFmeTypeListGrid();
         this.getEditorConfigDocRev();
-    }
-
-    doesUserHasEditMenuAccessOnScreen() {
-        return true && this.domain.userHasEditAccess; // TODO: tab wise access might be different
-    }
-
-    drilldownAssignedTo() {
-        this.findFormLoaded.infoDrillDown = true;
-        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
-            this.viewInfoDrilldown(this.domain.getFmeRecord().fmeWhoResp, this.vari[0].ASSIGNED_TO, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
-        }, 0);
-    }
-
-    drilldownRevisedBy() {
-        if (this.isFromUIConfig) {
-            return;
-        }
-        this.findFormLoaded.infoDrillDown = true;
-        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
-            this.viewInfoDrilldown(this.domain.getFmeRecord().whoModified, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
-        }, 0);
     }
 
     isEditingRecord() {
@@ -316,10 +271,6 @@ export class FailureModeEffectsComponent extends FailureModeEffectsCommonControl
         return newFmeRecord;
     }
 
-    navigateToProcessing() {
-        this.tipSharedService.uiRouter.stateService.go('app.failuremodeeffects.fmeprocessing');
-    }
-
     navigateToApproval() {
         this.tipSharedService.uiRouter.stateService.go('app.failuremodeeffects.fmeapprovals');
     }
@@ -388,7 +339,7 @@ export class FailureModeEffectsComponent extends FailureModeEffectsCommonControl
         // cancelAttachmentBars(this.domain.allAttachmentBarSettings).then(() => { TODO:
             this.domain.setIsFmeCreating(false);
             this.domain.setIsFmeUpdating(false);
-            if (!this.objectIsEmpty(this.domain.originalCurrentSelectedRow)) {
+            if (!objectIsEmpty(this.domain.originalCurrentSelectedRow)) {
                 this.setCurrentRecord(this.domain.originalCurrentSelectedRow);
             } else {
                 this.setFmeDataInScreen(this.getEmptyFmeData());
@@ -592,56 +543,6 @@ export class FailureModeEffectsComponent extends FailureModeEffectsCommonControl
         return lodash.cloneDeep(this.domain.getFmeRecord());
     }
 
-    doFocus() {
-        let focusId = this.focusId;
-        this.focusId = "";
-        if (focusId) {
-            setTimeout(() => {
-                $('#' + focusId).focus();
-            }, 0);
-        }
-    }
-
-    dataModified(lockRecord: boolean = true) {
-        this.domain.setIsFmeUpdating(true);
-        if (lockRecord && !this.domain.isFmeCreating) {
-            this.lockFme(this.domain.getFmeRecord().fmesn);
-        }
-    }
-
-    isWebAdminAndFromUiConfig() {
-        return (this.userData.isWebAdmin && this.isFromUIConfig);
-    }
-
-    /**Called when user click on Add Data segment from FME Type setup*/
-    addDataSegment() {
-        // let findFormParams = {
-        //     "appliesTo": "FME"
-        // };
-        // openDataSegmentFindForm(this, false, findFormParams);
-    }
-
-    /**Called when user click on Ok button in data segment find form*/
-    dataSegmentFindFormGridClickOK(selectedRow) {
-        let selectedElements = selectedRow.length > 0 ? selectedRow : null;
-        if (selectedElements) {
-            for (let i = 0; i < selectedElements.length; i++) {
-                let duplicateElement = this.lookUpUIElementById[selectedElements[i].elementId];
-                if (duplicateElement) {
-                    this.showWarningMessage("DUPLICATE_DATA_SEGMENT_IN_TAB");
-                } else {
-                    let newElementToAdd = lodash.cloneDeep(selectedElements[i]);
-                    this.prepareElementToDisplay(newElementToAdd, true);
-                    this.adminDrawerView.push(newElementToAdd);
-                    this.lookUpUIElementById[newElementToAdd.id] = newElementToAdd;
-                    this.hasCustomElement = true;
-                    this.isCustomElementUpdated = true;
-                    // this.updateFmeType(this);
-                }
-            }
-        }
-    }
-
     updateCustomElementsValidations(self) {
         if (self.lookUpUIElementById) {
             for (let key in self.lookUpUIElementById) {
@@ -655,386 +556,8 @@ export class FailureModeEffectsComponent extends FailureModeEffectsCommonControl
         }
     }
 
-    /**Call this function for each custom element */
-    prepareElementToDisplay(elementToView, isReadOnly) {
-        elementToView.id = elementToView.elementId;
-        elementToView.isRequired = elementToView.isRequired === "T" ? true : false;
-        elementToView.mruCapable = elementToView.mruCapable === "T" ? true : false;
-        elementToView.isReadOnly = isReadOnly;
-        elementToView.isVisible = true;
-        elementToView.isCustomElement = true;
-        elementToView.canDelete = false;
-        if (this.isFromUIConfig) {
-            elementToView.isRequiredIconVisible = true;
-            elementToView.forceRequired = elementToView.isRequired;
-            elementToView.typeCodeSetup = true;
-            elementToView.typeCodeChangeEvent = () => {
-                // this.updateFmeType(this);
-            };
-        }
-        if (elementToView.elementType === 'timeControlled') {
-            elementToView.width = "col-xs-12 col-sm-8 col-md-8"; //default is 'col-xs-12 col-sm-6 col-md-4'
-        }
-        //Convert String to JSON object
-        if (elementToView.attributes) {
-            let lData = JSON.parse(elementToView.attributes);
-            for (var key in lData) {
-                if (key == 'dropdownselection') {
-                    elementToView[key] = lData[key].map(element => {
-                        return element.trim().length > 0 ? element.trim() : element;
-                    });
-                } else {
-                    elementToView[key] = lData[key];
-                }
-            }
-        }
-        elementToView.dataSourceName = 'customElementData';
-        elementToView.ngChangeEventName = "dataModified";
-        elementToView.zoomMemoEventName = "openZoomMemoForm";
-        elementToView.bindValue = elementToView.elementId;
-        elementToView.bindValue2 = elementToView.elementId + 'ev2';
-        elementToView.bindValue3 = elementToView.elementId + 'ev3';
-        if (elementToView.defaultSelectedOption) {
-            this.customElementData[elementToView.bindValue] = elementToView.defaultSelectedOption;
-        } else {
-            this.customElementData[elementToView.bindValue] = null;
-        }
-        if (elementToView.maxLimitTc) {
-            elementToView.minLimitTc = elementToView.minLimitTc ? elementToView.minLimitTc : 0;
-        }
-        if (elementToView.elementType === 'attachmentbarWithTextarea') {
-            elementToView.attachmentSettings = this.getAttachmentSettings(isReadOnly);
-            elementToView.attachmentSaveEvent = () => {
-                this[elementToView.ngChangeEventName]();
-            };
-        }
-    }
-
-    getAttachmentSettings(isReadOnly: boolean) {
-        let attachmentSetting = {
-            "isViewOnly":          isReadOnly,
-            "moduleType":          "FME",
-            "canInsertAttachment": isReadOnly,
-            "maxAttachmentSize":   0,
-            "allowProprietary":    false,
-            "canShowProprietary":  false,
-            "businessUnit":        "",
-            "attachmentGrp":       0,
-            "viewingDoc":          false
-        };
-        this.setupAttachBars(attachmentSetting);
-        return attachmentSetting;
-    }
-
-    /**Load custom element in screen */
-    loadCustomElements() {
-        let moduleFk = this.domain.getFmeType() ? this.domain.getFmeType().fmeTypePk : 0;
-        let moduleRev = this.domain.getFmeType() ? this.domain.getFmeType().typeRev : 0;
-        let moduleSn = 0;
-        let params = {
-            "moduleFk":     moduleFk,
-            "moduleRev":    moduleRev,
-            "moduleSn":     moduleSn,
-            "businessUnit": this.userData.businessUnit,
-            "moduleName":   "FME",
-            "screenName":   this.name
-        };
-        this.customElementData = {};
-        if (params.moduleFk && params.moduleFk != 0 && params.moduleRev && params.moduleRev != 0) {
-            return this.failureModeEffectsService.getAllCustomElements(params).subscribe(data => {
-                let message = data.message;
-                if (message) {
-                    this.showWarningMessage(message);
-                } else {
-                    if (data.elements && data.elements.length > 0) {
-                        this.hasCustomElement = true;
-                        this.isCustomElementUpdated = false;
-                        for (let i = 0; i < data.elements.length; i++) {
-                            data.elements[i].isCustomElement = true;
-                            this.prepareElementToDisplay(data.elements[i], false);
-                            this.adminDrawerView.push(data.elements[i]);
-                        }
-                    }
-                }
-            });
-        } else {
-            return this.$q.resolve([]);
-        }
-    }
-
-    /**Get custom element data from DB */
-    loadCustomElementsData(fmeRecord) {
-        let elementIdList = [];
-        if ( this.lookUpUIElementById ) {
-            for ( let key in this.lookUpUIElementById ) {
-                if ( this.lookUpUIElementById[key] && this.lookUpUIElementById[key].isCustomElement ) {
-                    elementIdList.push( this.lookUpUIElementById[key].elementId );
-                }
-            }
-        }
-
-        if (fmeRecord && fmeRecord.fmesn && elementIdList.length > 0) {
-            let params: FmeCustomDataGetRequestDTO = {
-                "elementIdList": elementIdList,
-                "fmesn":         fmeRecord.fmesn,
-                "screenName":    this.name,
-                "businessUnit":  fmeRecord.businessUnit
-            };
-            return firstValueFrom(this.failureModeEffectsService.getSavedCustomElementDataForFme( params )).then( data => {
-                let message = data.message;
-                if ( message ) {
-                    this.showWarningMessage(message);
-                } else {
-                    if ( data.customElementsData ) {
-                        this.assignCustomDataToElement( data.customElementsData );
-                    }
-                }
-            } );
-        }
-    }
-
-    /**Assign database data to element to display on screen */
-    assignCustomDataToElement ( dataFromDb ) {
-        if ( dataFromDb && dataFromDb.length > 0 ) {
-            for ( let i = 0; i < dataFromDb.length; i++ ) {
-                for ( let key in this.lookUpUIElementById ) {
-                    if ( dataFromDb[i].elementId == this.lookUpUIElementById[key].elementId ) {
-                        switch ( this.lookUpUIElementById[key].elementType ) {
-                            case 'input':
-                            case 'checkbox':
-                            case 'dropdown':
-                            case 'radiogroup':
-                                this.customElementData[ dataFromDb[i].elementId ] = dataFromDb[i].textValue;
-                                break;
-                            case 'textarea':
-                            case 'attachmentbarWithTextarea':
-                                if ( dataFromDb[i].textMtsn ) {
-                                    this.getMemoTextByMtsn( dataFromDb[i].textMtsn ).then( data => {
-                                        this.customElementData[ dataFromDb[i].elementId ] = data.text;
-                                        this.lookUpUIElementById[key].memoTextOriginal = lodash.cloneDeep(this.customElementData[ dataFromDb[i].elementId ]);
-                                    });
-                                } else {
-                                    this.customElementData[ dataFromDb[i].elementId ] = "";
-                                }
-                                if ( dataFromDb[i].attachmentGrp ) {
-                                    this.lookUpUIElementById[key].attachmentSettings.attachmentGrp = dataFromDb[i].attachmentGrp;
-                                }
-                                break;
-                            case 'number':
-                                this.customElementData[ dataFromDb[i].elementId ] = dataFromDb[i].numberValue;
-                                break;
-                            case 'date':
-                            case 'datetime':
-                                this.customElementData[ dataFromDb[i].elementId ] = frmtDateToDate( dataFromDb[i].dateValue );
-                                break;
-                            case 'timeControlled':
-                                this.customElementData[ dataFromDb[i].elementId] = dataFromDb[i].elapsedTime;
-                                this.customElementData[ dataFromDb[i].elementId + 'ev2'] = frmtDateToDate( dataFromDb[i].startTime, true );
-                                this.customElementData[ dataFromDb[i].elementId + 'ev3'] = frmtDateToDate( dataFromDb[i].endTime, true );
-                                break;
-                            default:
-                                break;
-                        }
-                    }
-                }
-            }
-        }
-    }
-
-    getMemoTextByMtsn( mtsn: number ) {
-        let params: MemoRequestDTO = {
-            "businessUnit": this.userData.businessUnit,
-            "moduleType":   'FME',
-            "rStatus":      'A',
-            "mtsn":         mtsn
-        };
-        return firstValueFrom(this.failureModeEffectsService.getMemoText( params )).then( data => {
-            if ( data ) {
-                return data;
-            }
-        } );
-    }
-
-    /**Save custom element data in DB*/
-    saveCustomElementsData (fmeRecord) {
-        let dataToSave = this.createCustomElemenetDataDto();
-        return this.$q((resolve, reject) => {
-            if (fmeRecord && fmeRecord.fmesn) {
-                let params: FmeCustomDataSaveRequestDTO = {
-                    "customElementsData": dataToSave,
-                    "loginId":            this.userData.loginId,
-                    "businessUnit":       this.userData.businessUnit,
-                    "fmesn":              fmeRecord.fmesn,
-                    "screenName":         this.name
-                };
-                this.failureModeEffectsService.saveCustomElementDataForFme(params).subscribe(data => {
-                    let message = data.message;
-                    if (message) {
-                        this.showWarningMessage(message);
-                    }
-                    resolve([]);
-                });
-            } else {
-                resolve([]);
-            }
-        });
-    }
-
-    /**Creat custom element data dto for save request*/
-    createCustomElemenetDataDto () {
-        let customElementDataDTO = [];
-        if ( this.customElementData ) {
-            for ( let key in this.customElementData ) {
-                if ( key.includes('ev2') && !this.customElementData[key.replace('ev2', '')]) {
-                    let newKey = key.replace('ev2', '');
-                    this.customElementData[newKey] = "";
-                }
-                if ( key.includes('ev3') && !this.customElementData[key.replace('ev3', '')]) {
-                    let newKey = key.replace('ev3', '');
-                    this.customElementData[newKey] = "";
-                }
-            }
-            for ( let key in this.customElementData ) {
-                if (!key.includes('ev2') && !key.includes('ev3')) {
-                    let data = {} as any;
-                    data.elementId = key;
-                    data.guiElementsFk = this.lookUpUIElementById[key].guiElementsPk;
-                    switch ( this.lookUpUIElementById[key].elementType ) {
-                        case 'input':
-                        case 'checkbox':
-                        case 'dropdown':
-                        case 'radiogroup':
-                            data.textValue = this.customElementData[key];
-                            break;
-                        case 'textarea':
-                        case 'attachmentbarWithTextarea':
-                            data.memoText = this.customElementData[key];
-                            if (data.memoText != this.lookUpUIElementById[key].memoTextOriginal) {
-                                data.isMemoTextChanged = true;
-                            }
-                            if ( this.lookUpUIElementById[key].attachmentSettings && this.lookUpUIElementById[key].attachmentSettings.attachmentGrp ) {
-                                data.attachmentGrp = this.lookUpUIElementById[key].attachmentSettings.attachmentGrp;
-                            }
-                            break;
-                        case 'number':
-                            data.numberValue = Number( this.customElementData[key] );
-                            break;
-                        case 'date':
-                        case 'datetime':
-                            data.dateValue = this.customElementData[key] ? frmtDateDetailedToDate( this.customElementData[key], true ) : null;
-                            break;
-                        case 'timeControlled':
-                            break;
-                        default:
-                            break;
-                    }
-                    customElementDataDTO.push( data );
-                }
-            }
-        }
-        return customElementDataDTO;
-    }
-
-    updateRecordsToElementsRelation() {
-        let elementSpecData = [];
-        for (let element in this.lookUpUIElementById) {
-            if (this.lookUpUIElementById[element].isCustomElement) {
-                let spec = {} as any;
-                spec.elementId = this.lookUpUIElementById[element].elementId;
-                spec.isRequired = this.lookUpUIElementById[element].isRequired ? "T" : "F";
-                elementSpecData.push(spec);
-            }
-        }
-        let moduleFk = this.domain.getFmeType() ? this.domain.getFmeType().fmeTypePk : 0;
-        let moduleRev = this.domain.getFmeType() ? this.domain.getFmeType().typeRev : 0;
-        if (this.hasCustomElement && this.isCustomElementUpdated) {
-            let params: EnableCustomDataCaptureRequestDTO = {
-                "enableDataCapture": true,
-                "moduleFk":          moduleFk,
-                "moduleRev":         moduleRev,
-                "moduleName":        "FME",
-                "loginId":           this.userData.loginId,
-                "elementSpecData":   elementSpecData,
-                "screenName":        this.name,
-                "businessUnit":      this.userData.businessUnit
-            };
-            this.failureModeEffectsService.updateRecordsToElementsRelation(params).subscribe(data => {
-                let message = data.message;
-                if (message) {
-                    this.showWarningMessage(message);
-                } else {
-                    this.isCustomElementUpdated = false;
-                }
-            });
-        }
-    }
-
-    insertRecordIntoGrid(listRow) {
-        let originalGridList = this.getOriginalGridRecords();
-        let gridListResult = this.getCurrentGridRecords();
-
-        gridListResult.push(listRow);
-        originalGridList.push(listRow);
-        this.domain.currentFmeRecordIndex = gridListResult.length - 1;
-        this.domain.setSelectedListRow(listRow);
-    }
-
-    updateSelectedListRow(fmeListRow) {
-        let selectedListRow = this.domain.getSelectedListRow();
-        if (this.objectIsEmpty(selectedListRow)) {
-            selectedListRow = {};
-        }
-        lodash.merge(selectedListRow, fmeListRow);
-        let matchFunction = (fmeRec1, fmeRec2) =>  fmeRec1.fmesn == fmeRec2.fmesn && fmeRec1.businessUnit == fmeRec2.businessUnit;
-        this.findAndMergeRecordOnList(this.getOriginalGridRecords(), fmeListRow, matchFunction);
-        this.findAndMergeRecordOnList(this.getCurrentGridRecords(), fmeListRow, matchFunction);
-        this.domain.setSelectedListRow(selectedListRow);
-        this.domain.setOriginalCurrentSelectedRow(selectedListRow);
-    }
-
-    findAndMergeRecordOnList(list, record, match = (a, b) => false ) {
-        let item = list.find(element =>  match(element, record));
-        if (item) {
-            lodash.merge(item, record);
-        }
-    }
-
-    saveDataCompleted(fmeData, fmeListRow, insertNewRecord, unlock = true) {
-        this.resetEditFlags();
-        if (!this.objectIsEmpty(fmeData)) {
-            this.setFmeDataInScreen(fmeData);
-        }
-        if (!this.objectIsEmpty(fmeListRow)) {
-            if (insertNewRecord) {
-                this.insertRecordIntoGrid(fmeListRow);
-            }
-            this.updateSelectedListRow(fmeListRow);
-        }
-        if (unlock) {
-            this.unlockFme(this.domain.getFmeRecord().fmesn, true);
-        }
-    }
-
-    getCurrentGridRecords() {
-        if (!this.domain.currentGridResults) {
-            this.domain.currentGridResults = [];
-        }
-        return this.domain.currentGridResults;
-    }
-
-    getOriginalGridRecords() {
-        if (!this.domain.originalFmeGridData) {
-            this.domain.originalFmeGridData = [];
-        }
-        return this.domain.originalFmeGridData;
-    }
-
     setCurrentGridRecords(recordList) {
         this.domain.currentGridResults = recordList;
-    }
-
-    getListQueryConditions() {
-        return lodash.get(this, "domain.query.conditions", null);
     }
 
     onNotificationArrived(data) {
@@ -1054,10 +577,6 @@ export class FailureModeEffectsComponent extends FailureModeEffectsCommonControl
                 "onClickOkInPrompt": () => this.resetEditFlags()
             });
         }
-    }
-
-    isScreenReadOnly() {
-        return !this.doesUserHasEditMenuAccessOnScreen() || this.objectIsEmpty(this.domain.fmeData) || this.objectIsEmpty(this.domain.getFmeRecord()) || this.domain.isFmeRecordViewOnly();
     }
 
     isGoingToIdentificationToCreate(transitionInfo: StateTransitionInfo) {
@@ -1177,156 +696,6 @@ export class FailureModeEffectsComponent extends FailureModeEffectsCommonControl
                 });
             }
         });
-    }
-
-    isViewOnlyUIConfig() {
-        let menuAccess = this.getMenuAccess('FMEfrmFmeType');
-        if (menuAccess && menuAccess != 'N') {
-            return menuAccess.accessType != 'E';
-        } else {
-            return true;
-        }
-    }
-
-    validateRequiredCustomFields(viewList = []) {
-        let isValid = true;
-        let invalidCustomElements = [];
-        viewList.forEach(viewName => {
-            this.getInvalidCustomElements(viewName, invalidCustomElements);
-        });
-        if (invalidCustomElements && invalidCustomElements.length > 0) {
-            isValid = false;
-            let errorMessage = this.prepareErrorMessageForCustomElements(invalidCustomElements);
-            this.showErrorMessageForInvalidFields(errorMessage);
-        }
-        return isValid;
-    }
-
-    getInvalidCustomElements(viewName, invalidCustomElements) {
-        this[viewName].forEach(element => {
-            if (!this.isElementValid(element)) {
-                invalidCustomElements.push(element.label);
-            }
-        });
-    }
-
-    isElementValid(element) {
-        let isValid = true;
-        if (element.isCustomElement && element.isRequired  && isNullOrEmpty(this.customElementData[element.bindValue])) {
-            this.lookUpUIElementById[element.id].drawRedBorder = true;
-            this.focusId = element.id;
-            isValid = false;
-        }
-        return isValid;
-    }
-
-    prepareErrorMessageForCustomElements(invalidCustomElements) {
-        let errorMessage = '';
-        invalidCustomElements.forEach(key => {
-            let str = this.getVariMessage("ENTER_VALUE_FOR_REQUIRED_CUSTOM_DATA_FIELD");
-            errorMessage += str.replace("%1%", this.getVariMessage(key)) + '\n';
-        });
-        return errorMessage;
-    }
-
-    showErrorMessageForInvalidFields(errorMessage) {
-        this.showWarningMessage(errorMessage)
-            .then(() => this.doFocus());
-    }
-
-    handleValidationErrors(message, ignoreUiElements) {
-        let notFoundFields = [];
-        let invalidFields = [];
-        let errors = JSON.parse(message);
-
-        Object.keys(errors).forEach(key => {
-            if (errors[key] == 'V' || errors[key] == 'N') {
-                if (!ignoreUiElements && this.lookUpUIElementById[key]) {
-                    this.lookUpUIElementById[key].drawRedBorder = true;
-                }
-                invalidFields.push(key);
-            } else {
-                notFoundFields.push(key);
-            }
-        });
-        return this.getPreventOrWarningMessages(invalidFields, notFoundFields);
-    }
-
-    getPreventOrWarningMessages(invalidFields, notFoundFields) {
-        let errorAndWarningMessageObj = {};
-        if (invalidFields && invalidFields.length > 0) {
-            errorAndWarningMessageObj["errorMessage"] = this.prepareErrorMessage(invalidFields);
-        } else if (notFoundFields && notFoundFields.length > 0) {
-            errorAndWarningMessageObj["warningMessage"] = this.prepareWarningMessage(notFoundFields);
-        }
-        return errorAndWarningMessageObj;
-    }
-
-    prepareErrorMessage(invalidFields) {
-        let errorMessage = '';
-        this.focusId = invalidFields[0];
-        invalidFields.forEach(key => {
-            let str = this.getVariMessage("ENTER_VALID_VARIABLE");
-            if (key == 'fmePo') {
-                errorMessage += this.getVariMessage("PLEASE_ENTER_VALID_PO_NUMBER_AND_LINE_AND_RELEASE_COMBINATION") + '\n';
-            } else {
-                errorMessage += str.replace("%1%", this.getVariMessage(this.getDisplayLabel(key))) + '\n';
-            }
-        });
-        return errorMessage;
-    }
-
-    prepareWarningMessage(notFoundFields) {
-        let warningMessage = '';
-        this.focusId = notFoundFields[0];
-        notFoundFields.forEach(key => {
-            if (key == 'fmePo') {
-                warningMessage += this.getVariMessage("DO_YOU_WISH_TO_CONTINUE_PO_NUMBER_AND_LINE_AND_RELEASE_NOT_ON_FILE") + '\n';
-            } else {
-                let str = this.getVariMessage("DO_YOU_WISH_TO_CONTINUE_VALUE_IS_NOT_ON_FILE");
-                warningMessage += str.replace("%1%", this.getVariMessage(this.getDisplayLabel(key))) + '\n';
-            }
-        });
-        return warningMessage;
-    }
-
-    isUserAcceptedWarning(errorMessage, warningMessage) {
-        if (!isNullOrEmpty(errorMessage)) {
-            this.showErrorMessageForInvalidFields(errorMessage);
-            return Promise.resolve(false);
-        } else if (!isNullOrEmpty(warningMessage)) {
-            return this.showMessageBox(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(res => {
-                if (res == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                    return Promise.resolve(true);
-                } else {
-                    this.doFocus();
-                    return Promise.resolve(false);
-                }
-            });
-        }
-    }
-
-    getDisplayLabel(key) {
-        let displayLabelOfAllValidationRequiredField = this.getAllValidationRequiredFieldWithDisplayLabel();
-        return displayLabelOfAllValidationRequiredField[key];
-    }
-
-    getAllValidationRequiredFieldWithDisplayLabel() {
-        return {
-            'fmeSummary':           'FME_SUMMARY',
-            'fmePo':                'PO_NUMBER',
-            'fmeSupplier':          'SUPPLIER',
-            'siteCode':             'SITE_CODE',
-            'fmePn':                'PART_NUMBER',
-            'fmeProgramcode':       'PROGRAM_CODE',
-            'fmeProject':           'PROJECT',
-            'fmeContract':          'CONTRACT',
-            'customerNumber':       'CUSTOMER',
-            'owner':                'OWNER',
-            'dueDate':              'DATE_DUE',
-            'category':             'CATEGORY_CODE',
-            'fmeDocumentCompleted': 'FMEA_DOCUMENT_COMPLETE'
-        };
     }
 
     allowReverse() {
@@ -1539,17 +908,4 @@ export class FailureModeEffectsComponent extends FailureModeEffectsCommonControl
     dateToFrmtDateDetailedCorrectHoursWrapper(date) {
         return dateToFrmtDateDetailedCorrectHours(date);
     }
-
-    viewInfoDrilldown(drilldownValue: any, caption: string, drilldownType: InfoDrillDownType, drilldownValue2?: string) {
-        this.domain.infoDrillDown.loadComponent()
-            .then(component => {
-                component.showInfoDrilldown(caption, {
-                    drilldownType,
-                    drilldownValue: drilldownValue,
-                    drilldownValue2: drilldownValue2,
-                    businessUnit: this.userData.businessUnit
-                });
-            });
-    }
-
 }

@@ -10,6 +10,7 @@ import { DxHtmlEditorModule } from "devextreme-angular";
 import { GridModule } from "../tipBasicComponents/grid/grid.module";
 import { FailureModeEffectsComponent } from "./failureModeEffects.component";
 import { FmeListModule } from "./fmeList/fmeList.module";
+import { FmeIdentificationModule } from "./fmeIdentification/fmeIdentification.module";
 
 @NgModule({
     imports: [
@@ -24,6 +25,7 @@ import { FmeListModule } from "./fmeList/fmeList.module";
         TipAttributeDirectivesModule,
         DxHtmlEditorModule,
         FmeListModule,
+        FmeIdentificationModule,
     ],
     declarations: [FailureModeEffectsComponent],
 })
