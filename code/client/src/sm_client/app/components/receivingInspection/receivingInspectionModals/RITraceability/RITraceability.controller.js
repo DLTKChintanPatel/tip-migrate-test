@@ -1,4 +1,4 @@
-// LINT_TAG 6ED6427879F478618090EF9559D4203ADCF25C9A3FEB97B5A383E1262D755458
+// LINT_TAG 479A0F6106A3A90015D423EF20FFDAE721AC2E4CB33A9058BC796F8D7B7C07DA
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../../receivingInspection.controller';
@@ -38,7 +38,17 @@ class RITraceabilityController extends ReceivingInspectionController {
         if (this.domain.modifiedRiIdentRec.deliveryDateDetail && this.domain.modifiedRiIdentRec.deliveryDateDetail.length > 0 && !this.riTraceGridData.length) {
             for (let shipment of this.domain.modifiedRiIdentRec.deliveryDateDetail) {
                 if (shipment.hostOrderNumber) {
-                    let hostOrderNumber = !this.isNullOrEmpty(this.domain.modifiedRiIdentRec.riRecord.traceFromHost) ? shipment.hostOrderNumber : null;
+
+                    // CBP -  After discussion with Jim and Alex, added condition to populate host order number for Oracle interface to fix issue with outbound agentfor BAE
+                    let hostOrderNumber = null;
+                    let isTraceFromHostNotEmpty = !this.isNullOrEmpty(this.domain.modifiedRiIdentRec.riRecord.traceFromHost);
+                    let isOracleMrpType = this.domain.modifiedRiIdentRec.riRecord.hostMrpType === 'ORACLE';
+                    let sendLotOrSerialToOracle = this.userData && this.userData.businessUnitObj &&
+                        (this.userData.businessUnitObj.oraMaterialLotTransaction == 'T' || this.userData.businessUnitObj.oraRiSerialTrans == 'T');
+
+                    if (isTraceFromHostNotEmpty || (isOracleMrpType && sendLotOrSerialToOracle)) {
+                        hostOrderNumber = shipment.hostOrderNumber;
+                    }
                     let newTrace = {
                         "tempKey":         this.RiTraceCount++,
                         "isNew":           true,
