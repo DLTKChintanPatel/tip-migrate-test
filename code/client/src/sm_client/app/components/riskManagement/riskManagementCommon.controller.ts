@@ -30,6 +30,8 @@ import { RiskManagementRequestDTO } from "../../common/dataservice/dto/riskManag
 import { BaseRequestDTO } from "../../common/dataservice/dto/baseRequestDTO.model";
 import { PotentialAreasOfImpactRequestDTO } from "../../common/dataservice/dto/potentialAreasOfImpactRequestDTO.model";
 import { SupplierDefaultContactRequestDTO } from "../../common/dataservice/dto/supplierDefaultContactRequestDTO.model";
+import { TipInfoDrilldownComponent } from "../common/tipInfoDrilldown/tipInfoDrilldown.component";
+import { INFO_DRILLDOWN_TYPE, MESSAGE_DIALOG_BOX } from "../common/enums-angular";
 
 export class RiskManagementCommonController extends BaseComponentController {
     rsksn: number;
@@ -54,6 +56,8 @@ export class RiskManagementCommonController extends BaseComponentController {
         "MAKE_SCREEN_VIEW_ONLY": "MAKE_SCREEN_VIEW_ONLY"
     };
     dataSegmentFindForm = new LazyLoadedChildHelper<DataSegmentFindFormComponent>();
+    infoDrillDown = new LazyLoadedChildHelper<TipInfoDrilldownComponent>();
+    
     constructor(public name: string, public domain: RiskManagementDomain, public tipSharedService: TipSharedService,
         public notificationService: NotificationService, public riskManagementService: RiskManagementService) {
         super(name, tipSharedService.dataService, tipSharedService.uiRouter, domain, tipSharedService);
@@ -247,7 +251,7 @@ export class RiskManagementCommonController extends BaseComponentController {
         };
         this.riskManagementService.getRskAuxiliaryData(params).subscribe(data => {
             if (data.message) {
-                this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.showMessageBox(data.message, MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.domain.categoryList = data.categoryList ? data.categoryList : [];
                 if (data.rskPwadmin) {
@@ -267,7 +271,7 @@ export class RiskManagementCommonController extends BaseComponentController {
             .subscribe( data => {
                 $log.info( 'getPotentialAreasOfImpactList: ', data );
                 if ( data.message ) {
-                    this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.domain.potentialAreasOfImpactList = lodash.sortBy(data.potentialAreasOfImpactList, [ 'potAreaOfImpactName' ]);
                 }
@@ -339,9 +343,9 @@ export class RiskManagementCommonController extends BaseComponentController {
 
     handleRecordLockedByLoggedInUser(lockSn, lockedInOtherSession, recordLockStatus) {
         if (lockedInOtherSession === 'T') {
-            return this.showMessageBox("LOCKED_BY_SAME_USER_IN_OTHER_SESSION_DO_YOU_WANT_TO_CONTINUE", this.enums.MESSAGE_DIALOG_BOX.YESNO)
+            return this.showMessageBox("LOCKED_BY_SAME_USER_IN_OTHER_SESSION_DO_YOU_WANT_TO_CONTINUE", MESSAGE_DIALOG_BOX.YESNO)
                 .then(response => {
-                    if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    if (response == MESSAGE_DIALOG_BOX.YES) {
                         return this.updateRecordLockWithNewSession("RSK", lockSn);
                     } else {
                         this.setRecordLockedByOther(recordLockStatus);
@@ -396,7 +400,7 @@ export class RiskManagementCommonController extends BaseComponentController {
     }
 
     showWarningMessage(msgKey: string) {
-        return this.showMessageBox(msgKey, this.enums.MESSAGE_DIALOG_BOX.OK);
+        return this.showMessageBox(msgKey, MESSAGE_DIALOG_BOX.OK);
     }
 
     showMessageBox(message: string, option: any) {
@@ -846,7 +850,7 @@ export class RiskManagementCommonController extends BaseComponentController {
             .subscribe( data => {
                 $log.info( 'Received: ', data );
                 if (data.message) {
-                    self.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    self.showMessageBox(data.message, MESSAGE_DIALOG_BOX.OK);
                 } else {
                     self.domain.headerInfo.taskPlanData = data.rskTaskPlanList ? data.rskTaskPlanList.sort((a, b) => (a.taskSequence > b.taskSequence) ? 1 : -1 ) : [];
                     self.domain.headerInfo.hasTaskPlan = self.domain.headerInfo.taskPlanData.length > 0;
@@ -1039,9 +1043,9 @@ export class RiskManagementCommonController extends BaseComponentController {
         this.isUserAcceptedWarning(errorMessage, null); // only show prevent messages
     }
 
-    handleValidationErrors(message, ignoreUiElements) {
-        let notFoundFields = [];
-        let invalidFields = [];
+    handleValidationErrors(message: string, ignoreUiElements?: boolean): any {
+        let notFoundFields: string[] = [];
+        let invalidFields: string[] = [];
         let errors = JSON.parse(message);
 
         Object.keys(errors).forEach(key => {
@@ -1057,13 +1061,13 @@ export class RiskManagementCommonController extends BaseComponentController {
         return this.getPreventOrWarningMessages(invalidFields, notFoundFields);
     }
 
-    isUserAcceptedWarning(errorMessage, warningMessage, doNotFocus?) {
+    isUserAcceptedWarning(errorMessage: string, warningMessage: string, doNotFocus?: boolean): Promise<boolean> {
         if (!isNullOrEmpty(errorMessage)) {
             this.showErrorMessageForInvalidFields(errorMessage);
             return Promise.resolve(false);
         } else if (!isNullOrEmpty(warningMessage)) {
-            return this.showMessageBox(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(res => {
-                if (res == this.enums.MESSAGE_DIALOG_BOX.YES) {
+            return this.showMessageBox(warningMessage, MESSAGE_DIALOG_BOX.YESNO).then(res => {
+                if (res == MESSAGE_DIALOG_BOX.YES) {
                     return Promise.resolve(true);
                 } else {
                     if (!doNotFocus) {
@@ -1075,7 +1079,7 @@ export class RiskManagementCommonController extends BaseComponentController {
         }
     }
 
-    getPreventOrWarningMessages(invalidFields, notFoundFields) {
+    getPreventOrWarningMessages(invalidFields: string[], notFoundFields: string[]): any {
         let errorAndWarningMessageObj = {};
         if (invalidFields && invalidFields.length > 0) {
             errorAndWarningMessageObj["errorMessage"] = this.prepareErrorMessage(invalidFields);
@@ -1085,8 +1089,8 @@ export class RiskManagementCommonController extends BaseComponentController {
         return errorAndWarningMessageObj;
     }
 
-    prepareWarningMessage(notFoundFields) {
-        let warningMessage = '';
+    prepareWarningMessage(notFoundFields: string[]): string {
+        let warningMessage: string = '';
         this.focusId = notFoundFields[0];
         notFoundFields.forEach(key => {
             if (key == 'rskPo') {
@@ -1224,6 +1228,19 @@ export class RiskManagementCommonController extends BaseComponentController {
 
     navigateToClosure(): void {
         this.uiRouter.stateService.go('app.riskmanagement.rskclosure');
+    }
+
+    drilldownRevisedBy(): void {
+        if (this.isFromUIConfig) {
+            return;
+        }
+        this.infoDrillDown.loadComponent().then(element => {
+            element.showInfoDrilldown(this.vari[0].REVISED_BY, {
+                drilldownType: INFO_DRILLDOWN_TYPE.ASSIGNTO,
+                drilldownValue: this.domain.getRskRecord().whoModified,
+                businessUnit: this.userData.businessUnit
+            });
+        })
     }
 
 }
