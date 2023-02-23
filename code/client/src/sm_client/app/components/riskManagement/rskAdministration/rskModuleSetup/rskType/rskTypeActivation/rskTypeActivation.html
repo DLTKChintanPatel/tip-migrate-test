@@ -1,32 +1,33 @@
+<!-- --ignore-html-conversion -->
 <div id="reporting" class="white-bk">
     <div class="row">
         <div class="col-sm-6">
             <fieldset class="scheduler-border">
-                <legend class="scheduler-border">{{vm.vari[0].GENERAL}}</legend>
+                <legend class="scheduler-border">{{vari[0].GENERAL}}</legend>
                 <div class="row equal-margin">
                     <div class="col-sm-3 text-right">
-                        <label>{{vm.vari[0].RSK_TYPE}}</label>
+                        <label>{{vari[0].RSK_TYPE}}</label>
                     </div>
                     <div class="col-sm-2">
-                        <input type="text" maxlength="2" class="form-control" ng-change="vm.dataModified()" ng-disabled="!vm.domain.newRecord" ng-model="vm.domain.currentSelectedRecord.type" capitalize="true" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].RSK_TYPE, 'RSK_Type')" />
+                        <input type="text" maxlength="2" class="form-control" (ngModelChange)="dataModified()" [disabled]="!domain.newRecord" [(ngModel)]="domain.currentSelectedRecord.type" capitalize="true" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].RSK_TYPE, 'RSK_Type')" />
                     </div>
                 </div>
                 <div class="row equal-margin">
                     <div class="col-sm-3 text-right">
-                        <label>{{vm.vari[0].DESCRIPTION}}</label>
+                        <label>{{vari[0].DESCRIPTION}}</label>
                     </div>
                     <div class="col-sm-5">
-                        <input type="text" maxlength="30" ng-disabled="vm.domain.isFieldReadOnly" class="form-control" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.typeDesc" name="none" autocomplete="off"
-                        ng-focus="vm.helpModalListener(vm.vari[0].DESCRIPTION, 'Description')" />
+                        <input type="text" maxlength="30" [disabled]="domain.isScreenReadOnly" class="form-control" (ngModelChange)="dataModified()" [(ngModel)]="domain.currentSelectedRecord.typeDesc" name="none" autocomplete="off"
+                        (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description')" />
                     </div>
                 </div>
                 <div class="row equal-margin">
                     <div class="col-sm-3 text-right">
-                        <label>{{vm.vari[0].DISPLAY_ORDER}}</label>
+                        <label>{{vari[0].DISPLAY_ORDER}}</label>
                     </div>
                     <div class="col-sm-5">
-                        <input type="text" validate-number maxlength="10" ng-disabled="vm.domain.isFieldReadOnly" class="form-control" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.typeOrder"
-                        ng-focus="vm.helpModalListener(vm.vari[0].DISPLAY_ORDER, 'Display_Order_Global')" />
+                        <input type="text" validateNumber maxlength="10" [disabled]="domain.isScreenReadOnly" class="form-control" (ngModelChange)="dataModified()" [(ngModel)]="domain.currentSelectedRecord.typeOrder"
+                        (focus)="helpModalListener(vari[0].DISPLAY_ORDER, 'Display_Order_Global')" />
                     </div>
                 </div>
             </fieldset>
@@ -36,155 +37,165 @@
     <div class="row">
         <div class="col-sm-6">
             <fieldset class="scheduler-border">
-                <legend class="scheduler-border">{{vm.vari[0].AUTOMATICALLY_REASSIGN_TO_AUTHOR_WHEN_STATUS_EQUALS}}</legend>
+                <legend class="scheduler-border">{{vari[0].AUTOMATICALLY_REASSIGN_TO_AUTHOR_WHEN_STATUS_EQUALS}}</legend>
                 <div class="row">
-                    <div class="col-sm-4" ng-attr-title="{{ vm.vari[0].ADD_AUTHOR_AS_APPROVAL_ROW }}">
-                        <label>{{vm.vari[0].WAITING_APPROVAL}}</label>
-                        <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isFieldReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.autoAssignAuthorWa" ng-focus="vm.helpModalListener(vm.vari[0].WAITING_APPROVAL, 'Waiting_Approval')" ></div>
+                    <div class="col-sm-4" attr.title="{{ vari[0].ADD_AUTHOR_AS_APPROVAL_ROW }}">
+                        <label>{{vari[0].WAITING_APPROVAL}}</label>
+                        <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]= "domain.isScreenReadOnly" 
+                            (ngModelChange)="dataModified()" [(ngModel)]="domain.currentSelectedRecord.autoAssignAuthorWa" 
+                            (focus)="helpModalListener(vari[0].WAITING_APPROVAL, 'Waiting_Approval')"/>
                     </div>
                     <div class="col-sm-4">
-                        <label>{{vm.vari[0].WAITING_CLOSE}}</label>
-                        <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isFieldReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.autoAssignAuthorWcl" ng-focus="vm.helpModalListener(vm.vari[0].WAITING_CLOSE, 'Waiting_Close')" ></div>
+                        <label>{{vari[0].WAITING_CLOSE}}</label>
+                        <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]= "domain.isScreenReadOnly" 
+                            (ngModelChange)="dataModified()" [(ngModel)]="domain.currentSelectedRecord.autoAssignAuthorWcl" 
+                            (focus)="helpModalListener(vari[0].WAITING_CLOSE, 'WAITING_CLOSE')"/>
                     </div>
                 </div>
             </fieldset>
             <fieldset class="scheduler-border">
-                <legend class="scheduler-border">{{vm.vari[0].TASK_PLANNING}}</legend>
+                <legend class="scheduler-border">{{vari[0].TASK_PLANNING}}</legend>
                 <div class="row equal-margin">
                     <div class="col-sm-12">
-                        <label>{{vm.vari[0].RESTRICT_TASK_COMPLETION_TO_THE_ASSIGNED_TO_LOGIN_ID_OR_APPROVAL_GROUP}}</label>
-                        <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isFieldReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.restrictTaskCompletion" ng-focus="vm.helpModalListener(vm.vari[0].RESTRICT_TASK_COMPLETION_TO_THE_ASSIGNED_TO_LOGIN_ID_OR_APPROVAL_GROUP, 'Restrict_Task_Comlpetion_To')" ></div>
+                        <label>{{vari[0].RESTRICT_TASK_COMPLETION_TO_THE_ASSIGNED_TO_LOGIN_ID_OR_APPROVAL_GROUP}}</label>
+                        <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]= "domain.isScreenReadOnly" 
+                            (ngModelChange)="dataModified()" [(ngModel)]="domain.currentSelectedRecord.restrictTaskCompletion" 
+                            (focus)="helpModalListener(vari[0].RESTRICT_TASK_COMPLETION_TO_THE_ASSIGNED_TO_LOGIN_ID_OR_APPROVAL_GROUP, 'Restrict_Task_Comlpetion_To')"/>
                     </div>
                 </div>
                 <div class="row equal-margin">
                     <div class="col-sm-12">
-                        <label>{{vm.vari[0].ALLOW_EDITING_OF_DETAIL_TASK_PLANNING_DATE_COMPLETED}}</label>
-                        <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isFieldReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.editTaskPlanDateComplete" ng-focus="vm.helpModalListener(vm.vari[0].ALLOW_EDITING_OF_DETAIL_TASK_PLANNING_DATE_COMPLETED, 'Allow_Editing_Of_Detail_Task_Planning')" ></div>
+                        <label>{{vari[0].ALLOW_EDITING_OF_DETAIL_TASK_PLANNING_DATE_COMPLETED}}</label>
+                        <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]= "domain.isScreenReadOnly" 
+                            (ngModelChange)="dataModified()" [(ngModel)]="domain.currentSelectedRecord.editTaskPlanDateComplete" 
+                            (focus)="helpModalListener(vari[0].ALLOW_EDITING_OF_DETAIL_TASK_PLANNING_DATE_COMPLETED, 'Allow_Editing_Of_Detail_Task_Planning')"/>
                     </div>
                 </div>
             </fieldset>
             <fieldset class="scheduler-border">
-                <legend class="scheduler-border">{{vm.vari[0].DOCUMENT_REVIEW}}</legend>
+                <legend class="scheduler-border">{{vari[0].DOCUMENT_REVIEW}}</legend>
                 <div class="row equal-margin">
                     <div class="col-sm-12">
-                        <label>{{vm.vari[0].ACTIVATE_PARALLEL_EMAIL_APPROVAL_NOTIFICATION}}</label>
-                        <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isFieldReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.activateParallelEmails"  ng-focus="vm.helpModalListener(vm.vari[0].ACTIVATE_PARALLEL_EMAIL_APPROVAL_NOTIFICATION, 'Activate_Parallel_Email_Approval_Not')"></div>
-                     </div>
+                        <label>{{vari[0].ACTIVATE_PARALLEL_EMAIL_APPROVAL_NOTIFICATION}}</label>
+                        <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]= "domain.isScreenReadOnly" 
+                            (ngModelChange)="dataModified()" [(ngModel)]="domain.currentSelectedRecord.activateParallelEmails" 
+                            (focus)="helpModalListener(vari[0].ACTIVATE_PARALLEL_EMAIL_APPROVAL_NOTIFICATION, 'Activate_Parallel_Email_Approval_Not')"/>
+                    </div>
                 </div>
             </fieldset>
             <div class="row">
                 <div class="col-sm-12">
                     <fieldset class="scheduler-border">
-                        <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].RISK_IMPACT}}">{{vm.vari[0].RISK_IMPACT}}</legend>
+                        <legend class="scheduler-border" attr.title="{{vari[0].RISK_IMPACT}}">{{vari[0].RISK_IMPACT}}</legend>
                         <div class="row equal-margin">
                             <div class="col-sm-2">
-                                <label ng-attr-title="{{vm.vari[0].LEVEL}}">{{vm.vari[0].LEVEL}}</label>
+                                <label attr.title="{{vari[0].LEVEL}}">{{vari[0].LEVEL}}</label>
                             </div>
                             <div class="col-sm-3">
-                                <label ng-attr-title="{{vm.vari[0].THRESHOLD}}">{{vm.vari[0].THRESHOLD}}</label>
+                                <label attr.title="{{vari[0].THRESHOLD}}">{{vari[0].THRESHOLD}}</label>
                             </div>
                             <div class="col-sm-3">
-                                <label ng-attr-title="{{vm.vari[0].VALUE_COLOR}}">{{vm.vari[0].VALUE_COLOR}}</label>
+                                <label attr.title="{{vari[0].VALUE_COLOR}}">{{vari[0].VALUE_COLOR}}</label>
                             </div>
                             <div class="col-sm-2">
-                                <label ng-attr-title="{{vm.vari[0].CA_REQUIRED}}">{{vm.vari[0].CA_REQUIRED}}</label>
+                                <label attr.title="{{vari[0].CA_REQUIRED}}">{{vari[0].CA_REQUIRED}}</label>
                             </div>
                             <div class="col-sm-2">
-                                <label ng-attr-title="{{vm.vari[0].RE_EVALUATION_REQUIRED}}">{{vm.vari[0].RE_EVALUATION_REQUIRED}}</label>
+                                <label attr.title="{{vari[0].RE_EVALUATION_REQUIRED}}">{{vari[0].RE_EVALUATION_REQUIRED}}</label>
                             </div>
                         </div>
                         <hr>
                         <div class="row equal-margin">
                             <div class="col-sm-2">
-                                <label ng-attr-title="{{vm.vari[0].LOW}}">{{vm.vari[0].LOW}}</label>
+                                <label attr.title="{{vari[0].LOW}}">{{vari[0].LOW}}</label>
                             </div>
                             <div class="col-sm-3">
                             </div>
                             <div class="col-sm-3">
-                                <input type="color" class="form-control" ng-change="vm.dataModified()" ng-disabled="vm.domain.isFieldReadOnly"  ng-model="vm.domain.currentSelectedRecord.riskPriorityLowColor">
+                                <input type="color" class="form-control" (ngModelChange)="dataModified()" [disabled]="domain.isScreenReadOnly"  [(ngModel)]="domain.currentSelectedRecord.riskPriorityLowColor">
                             </div>
                             <div class="col-sm-2">
-                                <input type="checkbox" class="center" ng-true-value="'T'" ng-false-value="'F'" ng-disabled="vm.domain.isFieldReadOnly" ng-change="vm.dataModified()"
-                                    ng-model="vm.domain.currentSelectedRecord.riskPriorityLowCaReq" >
+                                <input type="checkbox" class="center" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="domain.isScreenReadOnly" (ngModelChange)="dataModified()"
+                                    [(ngModel)]="domain.currentSelectedRecord.riskPriorityLowCaReq" >
                             </div>
                             <div class="col-sm-2">
-                                <input type="checkbox" class="center" ng-true-value="'T'" ng-false-value="'F'" ng-disabled="vm.domain.isFieldReadOnly" ng-change="vm.dataModified()"
-                                    ng-model="vm.domain.currentSelectedRecord.riskPriorityLowReEvalReq" >
+                                <input type="checkbox" class="center" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="domain.isScreenReadOnly" (ngModelChange)="dataModified()"
+                                    [(ngModel)]="domain.currentSelectedRecord.riskPriorityLowReEvalReq" >
                             </div>
                         </div>
                         <div class="row equal-margin">
                             <div class="col-sm-2">
-                                <label ng-attr-title="{{vm.vari[0].MEDIUM}}">{{vm.vari[0].MEDIUM}}</label>
+                                <label attr.title="{{vari[0].MEDIUM}}">{{vari[0].MEDIUM}}</label>
                             </div>
                             <div class="col-sm-3">
-                                <input type="text" id="riskPriorityMedThres" class="form-control" validate-number min="0" max="9999999999" ng-change="vm.dataModified()" ng-disabled="vm.domain.isFieldReadOnly"  ng-model="vm.domain.currentSelectedRecord.riskPriorityMedThres">
+                                <input type="text" id="riskPriorityMedThres" class="form-control" validateNumber min="0" max="9999999999" (ngModelChange)="dataModified()" [disabled]="domain.isScreenReadOnly"  [(ngModel)]="domain.currentSelectedRecord.riskPriorityMedThres">
                             </div>
                             <div class="col-sm-3">
-                                <input type="color" class="form-control" ng-change="vm.dataModified()" ng-disabled="vm.domain.isFieldReadOnly"  ng-model="vm.domain.currentSelectedRecord.riskPriorityMedColor">
+                                <input type="color" class="form-control" (ngModelChange)="dataModified()" [disabled]="domain.isScreenReadOnly"  [(ngModel)]="domain.currentSelectedRecord.riskPriorityMedColor">
                             </div>
                             <div class="col-sm-2">
-                                <input type="checkbox" class="center" ng-true-value="'T'" ng-false-value="'F'" ng-disabled="vm.domain.isFieldReadOnly" ng-change="vm.dataModified()"
-                                    ng-model="vm.domain.currentSelectedRecord.riskPriorityMedCaReq" >
+                                <input type="checkbox" class="center" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="domain.isScreenReadOnly" (ngModelChange)="dataModified()"
+                                    [(ngModel)]="domain.currentSelectedRecord.riskPriorityMedCaReq" >
                             </div>
                             <div class="col-sm-2">
-                                <input type="checkbox" class="center" ng-true-value="'T'" ng-false-value="'F'" ng-disabled="vm.domain.isFieldReadOnly" ng-change="vm.dataModified()"
-                                    ng-model="vm.domain.currentSelectedRecord.riskPriorityMedReEvalReq" >
+                                <input type="checkbox" class="center" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="domain.isScreenReadOnly" (ngModelChange)="dataModified()"
+                                    [(ngModel)]="domain.currentSelectedRecord.riskPriorityMedReEvalReq" >
                             </div>
                         </div>
                         <div class="row equal-margin">
                             <div class="col-sm-2">
-                                <label ng-attr-title="{{vm.vari[0].HIGH}}">{{vm.vari[0].HIGH}}</label>
+                                <label attr.title="{{vari[0].HIGH}}">{{vari[0].HIGH}}</label>
                             </div>
                             <div class="col-sm-3">
-                                <input type="text" id="riskPriorityHighThres" class="form-control" validate-number min="0" max="9999999999" ng-change="vm.dataModified()" ng-disabled="vm.domain.isFieldReadOnly"  ng-model="vm.domain.currentSelectedRecord.riskPriorityHighThres">
+                                <input type="text" id="riskPriorityHighThres" class="form-control" validateNumber min="0" max="9999999999" (ngModelChange)="dataModified()" [disabled]="domain.isScreenReadOnly"  [(ngModel)]="domain.currentSelectedRecord.riskPriorityHighThres">
                             </div>
                             <div class="col-sm-3">
-                                <input type="color" class="form-control" ng-change="vm.dataModified()" ng-disabled="vm.domain.isFieldReadOnly"  ng-model="vm.domain.currentSelectedRecord.riskPriorityHighColor">
+                                <input type="color" class="form-control" (ngModelChange)="dataModified()" [disabled]="domain.isScreenReadOnly"  [(ngModel)]="domain.currentSelectedRecord.riskPriorityHighColor">
                             </div>
                             <div class="col-sm-2">
-                                <input type="checkbox" class="center" ng-true-value="'T'" ng-false-value="'F'" ng-disabled="vm.domain.isFieldReadOnly" ng-change="vm.dataModified()"
-                                    ng-model="vm.domain.currentSelectedRecord.riskPriorityHighCaReq" >
+                                <input type="checkbox" class="center" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="domain.isScreenReadOnly" (ngModelChange)="dataModified()"
+                                    [(ngModel)]="domain.currentSelectedRecord.riskPriorityHighCaReq" >
                             </div>
                             <div class="col-sm-2">
-                                <input type="checkbox" class="center" ng-true-value="'T'" ng-false-value="'F'" ng-disabled="vm.domain.isFieldReadOnly" ng-change="vm.dataModified()"
-                                    ng-model="vm.domain.currentSelectedRecord.riskPriorityHighReEvalReq" >
+                                <input type="checkbox" class="center" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="domain.isScreenReadOnly" (ngModelChange)="dataModified()"
+                                    [(ngModel)]="domain.currentSelectedRecord.riskPriorityHighReEvalReq" >
                             </div>
                         </div>
                         <div class="row equal-margin">
                             <div class="col-sm-2">
-                                <label ng-attr-title="{{vm.vari[0].EXTREME}}">{{vm.vari[0].EXTREME}}</label>
+                                <label attr.title="{{vari[0].EXTREME}}">{{vari[0].EXTREME}}</label>
                             </div>
                             <div class="col-sm-3">
-                                <input type="text" id="riskPriorityExtrThres" class="form-control" validate-number min="0" max="9999999999" ng-change="vm.dataModified()" ng-disabled="vm.domain.isFieldReadOnly"  ng-model="vm.domain.currentSelectedRecord.riskPriorityExtrThres">
+                                <input type="text" id="riskPriorityExtrThres" class="form-control" validateNumber min="0" max="9999999999" (ngModelChange)="dataModified()" [disabled]="domain.isScreenReadOnly"  [(ngModel)]="domain.currentSelectedRecord.riskPriorityExtrThres">
                             </div>
                             <div class="col-sm-3">
-                                <input type="color" class="form-control" ng-change="vm.dataModified()" ng-disabled="vm.domain.isFieldReadOnly"  ng-model="vm.domain.currentSelectedRecord.riskPriorityExtrColor">
+                                <input type="color" class="form-control" (ngModelChange)="dataModified()" [disabled]="domain.isScreenReadOnly"  [(ngModel)]="domain.currentSelectedRecord.riskPriorityExtrColor">
                             </div>
                             <div class="col-sm-2">
-                                <input type="checkbox" class="center" ng-true-value="'T'" ng-false-value="'F'" ng-disabled="vm.domain.isFieldReadOnly" ng-change="vm.dataModified()"
-                                    ng-model="vm.domain.currentSelectedRecord.riskPriorityExtrCaReq" >
+                                <input type="checkbox" class="center" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="domain.isScreenReadOnly" (ngModelChange)="dataModified()"
+                                    [(ngModel)]="domain.currentSelectedRecord.riskPriorityExtrCaReq" >
                             </div>
                             <div class="col-sm-2">
-                                <input type="checkbox" class="center" ng-true-value="'T'" ng-false-value="'F'" ng-disabled="vm.domain.isFieldReadOnly" ng-change="vm.dataModified()"
-                                    ng-model="vm.domain.currentSelectedRecord.riskPriorityExtrReEvalReq" >
+                                <input type="checkbox" class="center" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="domain.isScreenReadOnly" (ngModelChange)="dataModified()"
+                                    [(ngModel)]="domain.currentSelectedRecord.riskPriorityExtrReEvalReq" >
                             </div>
                         </div>
                         <div class="row equal-margin">
                             <div class="col-sm-9 text-right">
-                                <label ng-attr-title="{{vm.vari[0].PREVENT_TASK_PLAN_ROW_COMPLETION_WHEN_THE_REEVALUATION_RISK_RATIO_VALUE_IS_GREATER_THAN_SPECIFIED}}">{{vm.vari[0].PREVENT_TASK_PLAN_ROW_COMPLETION_WHEN_THE_REEVALUATION_RISK_RATIO_VALUE_IS_GREATER_THAN_SPECIFIED}}</label>
+                                <label attr.title="{{vari[0].PREVENT_TASK_PLAN_ROW_COMPLETION_WHEN_THE_REEVALUATION_RISK_RATIO_VALUE_IS_GREATER_THAN_SPECIFIED}}">{{vari[0].PREVENT_TASK_PLAN_ROW_COMPLETION_WHEN_THE_REEVALUATION_RISK_RATIO_VALUE_IS_GREATER_THAN_SPECIFIED}}</label>
                             </div>
                             <div class="col-sm-3">
-                                <select class="form-control" ng-model="vm.domain.currentSelectedRecord.limitTaskPlanComplete" ng-change="vm.dataModified()" ng-disabled="vm.domain.isFieldReadOnly"
-                                    ng-options="item.id as item.name for item in vm.nmpOptions">
+                                <select class="form-control" [(ngModel)]="domain.currentSelectedRecord.limitTaskPlanComplete" (ngModelChange)="dataModified()" [disabled]="domain.isScreenReadOnly">
+                                    <option *ngFor="let option of nmpOptions" [ngValue]="option.id">{{option.name}}</option>
                                 </select>
                             </div>
                         </div>
                         <div class="row equal-margin">
                             <div class="col-sm-9 text-right">
-                                <label ng-attr-title="{{vm.vari[0].SPECIFIED_RATIO}}">{{vm.vari[0].SPECIFIED_RATIO}}</label>
+                                <label attr.title="{{vari[0].SPECIFIED_RATIO}}">{{vari[0].SPECIFIED_RATIO}}</label>
                             </div>
                             <div class="col-sm-3">
-                                <input type="text" class="form-control" validate-number min="0" max="9999999999" ng-change="vm.dataModified()" ng-blur="vm.validateSpecifiedRatio" ng-disabled="vm.domain.isFieldReadOnly"  ng-model="vm.domain.currentSelectedRecord.riskPrioritySpecRatio">
+                                <input type="text" class="form-control" validateNumber min="0" max="9999999999" (ngModelChange)="dataModified()"(blur)="validateSpecifiedRatio" [disabled]="domain.isScreenReadOnly"  [(ngModel)]="domain.currentSelectedRecord.riskPrioritySpecRatio">
                             </div>
                         </div>
                     </fieldset>
@@ -194,70 +205,70 @@
             <div class="row">
                 <div class="col-sm-12">
                     <fieldset class="scheduler-border">
-                        <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].RISK_EVALUATION_INDICATORS}}">{{vm.vari[0].RISK_EVALUATION_INDICATORS}}</legend>
+                        <legend class="scheduler-border" attr.title="{{vari[0].RISK_EVALUATION_INDICATORS}}">{{vari[0].RISK_EVALUATION_INDICATORS}}</legend>
                         <div class="row equal-margin">
                             <div class="col-sm-6">
-                                <label ng-attr-title="{{vm.vari[0].LEVEL}}">{{vm.vari[0].SEVERITY}}</label>
+                                <label attr.title="{{vari[0].LEVEL}}">{{vari[0].SEVERITY}}</label>
                             </div>
                             <div class="col-sm-6">
-                                <label ng-attr-title="{{vm.vari[0].THRESHOLD}}">{{vm.vari[0].LIKELIHOOD}}</label>
+                                <label attr.title="{{vari[0].THRESHOLD}}">{{vari[0].LIKELIHOOD}}</label>
                             </div>
                         </div>
                         <hr>
                         <div class="row equal-margin">
                             <div class="col-sm-3">
-                                <label ng-attr-title="{{vm.vari[0].ACCEPTABLE}}">{{vm.vari[0].ACCEPTABLE}}</label>
+                                <label attr.title="{{vari[0].ACCEPTABLE}}">{{vari[0].ACCEPTABLE}}</label>
                             </div>
                             <div class="col-sm-3">
-                                <input id = "riskEvalAcceptable" type="text" class="form-control" validate-number min="1" max="10" ng-change="vm.dataModified()" ng-disabled="vm.domain.isFieldReadOnly"  ng-model="vm.domain.currentSelectedRecord.riskEvalAcceptable">
+                                <input id = "riskEvalAcceptable" type="text" class="form-control" validateNumber min="1" max="10" (ngModelChange)="dataModified()" [disabled]="domain.isScreenReadOnly"  [(ngModel)]="domain.currentSelectedRecord.riskEvalAcceptable">
                             </div>
                             <div class="col-sm-3">
-                                <label ng-attr-title="{{vm.vari[0].RARE}}">{{vm.vari[0].RARE}}</label>
+                                <label attr.title="{{vari[0].RARE}}">{{vari[0].RARE}}</label>
                             </div>
                             <div class="col-sm-3">
-                                <input id = "riskEvalRare" type="text" class="form-control" validate-number min="1" max="10" ng-change="vm.dataModified()" ng-disabled="vm.domain.isFieldReadOnly"  ng-model="vm.domain.currentSelectedRecord.riskEvalRare">
-                            </div>
-                        </div>
-                        <div class="row equal-margin">
-                            <div class="col-sm-3">
-                                <label ng-attr-title="{{vm.vari[0].TOLERABLE}}">{{vm.vari[0].TOLERABLE}}</label>
-                            </div>
-                            <div class="col-sm-3">
-                                <input id = "riskEvalTolerable" type="text" class="form-control" validate-number min="1" max="10" ng-change="vm.dataModified()" ng-disabled="vm.domain.isFieldReadOnly"  ng-model="vm.domain.currentSelectedRecord.riskEvalTolerable">
-                            </div>
-                            <div class="col-sm-3">
-                                <label ng-attr-title="{{vm.vari[0].IMPROBABLE}}">{{vm.vari[0].IMPROBABLE}}</label>
-                            </div>
-                            <div class="col-sm-3">
-                                <input id = "riskEvalImprobable" type="text" class="form-control" validate-number min="1" max="10" ng-change="vm.dataModified()" ng-disabled="vm.domain.isFieldReadOnly"  ng-model="vm.domain.currentSelectedRecord.riskEvalImprobable">
+                                <input id = "riskEvalRare" type="text" class="form-control" validateNumber min="1" max="10" (ngModelChange)="dataModified()" [disabled]="domain.isScreenReadOnly"  [(ngModel)]="domain.currentSelectedRecord.riskEvalRare">
                             </div>
                         </div>
                         <div class="row equal-margin">
                             <div class="col-sm-3">
-                                <label ng-attr-title="{{vm.vari[0].UNDESIRABLE}}">{{vm.vari[0].UNDESIRABLE}}</label>
+                                <label attr.title="{{vari[0].TOLERABLE}}">{{vari[0].TOLERABLE}}</label>
                             </div>
                             <div class="col-sm-3">
-                                <input id = "riskEvalUndesirable" type="text" class="form-control" validate-number min="1" max="10" ng-change="vm.dataModified()" ng-disabled="vm.domain.isFieldReadOnly"  ng-model="vm.domain.currentSelectedRecord.riskEvalUndesirable">
+                                <input id = "riskEvalTolerable" type="text" class="form-control" validateNumber min="1" max="10" (ngModelChange)="dataModified()" [disabled]="domain.isScreenReadOnly"  [(ngModel)]="domain.currentSelectedRecord.riskEvalTolerable">
                             </div>
                             <div class="col-sm-3">
-                                <label ng-attr-title="{{vm.vari[0].POSSIBLE}}">{{vm.vari[0].POSSIBLE}}</label>
+                                <label attr.title="{{vari[0].IMPROBABLE}}">{{vari[0].IMPROBABLE}}</label>
                             </div>
                             <div class="col-sm-3">
-                                <input id = "riskEvalPossible" type="text" class="form-control" validate-number min="1" max="10" ng-change="vm.dataModified()" ng-disabled="vm.domain.isFieldReadOnly"  ng-model="vm.domain.currentSelectedRecord.riskEvalPossible">
+                                <input id = "riskEvalImprobable" type="text" class="form-control" validateNumber min="1" max="10" (ngModelChange)="dataModified()" [disabled]="domain.isScreenReadOnly"  [(ngModel)]="domain.currentSelectedRecord.riskEvalImprobable">
                             </div>
                         </div>
                         <div class="row equal-margin">
                             <div class="col-sm-3">
-                                <label ng-attr-title="{{vm.vari[0].INTOLERABLE}}">{{vm.vari[0].INTOLERABLE}}</label>
+                                <label attr.title="{{vari[0].UNDESIRABLE}}">{{vari[0].UNDESIRABLE}}</label>
                             </div>
                             <div class="col-sm-3">
-                                <input id = "riskEvalIntolerable" type="text" class="form-control" validate-number min="1" max="10" ng-change="vm.dataModified()" ng-disabled="vm.domain.isFieldReadOnly"  ng-model="vm.domain.currentSelectedRecord.riskEvalIntolerable">
+                                <input id = "riskEvalUndesirable" type="text" class="form-control" validateNumber min="1" max="10" (ngModelChange)="dataModified()" [disabled]="domain.isScreenReadOnly"  [(ngModel)]="domain.currentSelectedRecord.riskEvalUndesirable">
                             </div>
                             <div class="col-sm-3">
-                                <label ng-attr-title="{{vm.vari[0].PROBABLE}}">{{vm.vari[0].PROBABLE}}</label>
+                                <label attr.title="{{vari[0].POSSIBLE}}">{{vari[0].POSSIBLE}}</label>
                             </div>
                             <div class="col-sm-3">
-                                <input id = "riskEvalProbable" type="text" class="form-control" validate-number min="1" max="10" ng-change="vm.dataModified()" ng-disabled="vm.domain.isFieldReadOnly"  ng-model="vm.domain.currentSelectedRecord.riskEvalProbable">
+                                <input id = "riskEvalPossible" type="text" class="form-control" validateNumber min="1" max="10" (ngModelChange)="dataModified()" [disabled]="domain.isScreenReadOnly"  [(ngModel)]="domain.currentSelectedRecord.riskEvalPossible">
+                            </div>
+                        </div>
+                        <div class="row equal-margin">
+                            <div class="col-sm-3">
+                                <label attr.title="{{vari[0].INTOLERABLE}}">{{vari[0].INTOLERABLE}}</label>
+                            </div>
+                            <div class="col-sm-3">
+                                <input id = "riskEvalIntolerable" type="text" class="form-control" validateNumber min="1" max="10" (ngModelChange)="dataModified()" [disabled]="domain.isScreenReadOnly"  [(ngModel)]="domain.currentSelectedRecord.riskEvalIntolerable">
+                            </div>
+                            <div class="col-sm-3">
+                                <label attr.title="{{vari[0].PROBABLE}}">{{vari[0].PROBABLE}}</label>
+                            </div>
+                            <div class="col-sm-3">
+                                <input id = "riskEvalProbable" type="text" class="form-control" validateNumber min="1" max="10" (ngModelChange)="dataModified()" [disabled]="domain.isScreenReadOnly"  [(ngModel)]="domain.currentSelectedRecord.riskEvalProbable">
                             </div>
                         </div>
                     </fieldset>
@@ -266,7 +277,3 @@
         </div>
     </div>
 </div>
-
-<tipnotificationtemplatefindform lang="vm.vari[0]" pagescope="vm"></tipnotificationtemplatefindform>
-<tiploginidfindform lang="vm.vari[0]" pagescope="vm"></tiploginidfindform>
-<!-- <tipreassigneefindform lang="vm.vari[0]" pagescope="vm"></tipreassigneefindform> -->
