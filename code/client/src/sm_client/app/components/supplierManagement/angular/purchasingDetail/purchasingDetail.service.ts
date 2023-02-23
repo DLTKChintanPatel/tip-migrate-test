@@ -20,6 +20,8 @@ import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoReq
 import { PurchasingDetailMassUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/purchasingDetailMassUpdateRequestDTO.model';
 import { PurchasingDetailMassUpdateResponseDTO } from 'src/sm_client/app/common/dataservice/dto/purchasingDetailMassUpdateResponseDTO.model';
 import { BaseRequestDTO } from 'src/sm_client/app/common/dataservice/dto/baseRequestDTO.model';
+import { PurchasingDetailClauseDeleteRequestDTO } from 'src/sm_client/app/common/dataservice/dto/purchasingDetailClauseDeleteRequestDTO.model';
+import { PurchasingDetailClauseCreateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/purchasingDetailClauseCreateRequestDTO.model';
 
 @Injectable({
     providedIn: 'root',
@@ -66,12 +68,19 @@ export class PurchasingDetailService {
     newInspRequired: any; 
     currentPoActiveStatus: any;
     activeStatusToggle: any;
-    canEditAndIsActivePO: any;
+    canEditAndIsActivePO: boolean;
     userCanEdit: boolean;
     shipIndex: number;
     shipLastIdx: number;
 
     origPoLineNotes: any;
+
+    canSave: boolean;
+    activeNew: boolean;
+    activeDelete: boolean;
+    activeCancel: boolean;
+    activeSave: boolean;
+    canDelete: boolean;
 
     constructor(angularDataService: AngularDataService, dataService: DataService, messageDialogBoxAngularService: MessageDialogBoxAngularService, uiRouter: UIRouter) {
         this.angularDataService = angularDataService;
@@ -513,12 +522,13 @@ export class PurchasingDetailService {
             activeStatus = 'I';
         }
         this.currentlyActive = this.purchaseData.activeStatus;
-        return {
+        let params: any = {
             "loginId":            userData.loginId,
             "businessUnit":       userData.businessUnit,
             "masterBusinessUnit": userData.masterBusinessUnit,
             "rStatus":            activeStatus
         };
+        return params;
     }
 
     getSpecificRemarks(mtsn: number) {
@@ -607,41 +617,56 @@ export class PurchasingDetailService {
         }));
     }
 
-    // deleteClause(params) {
-    //     this.DeleteClauseData = this.dataService.processClauseDelete(params).then(data => {
-    //         let message = data.message;
-    //         if (message) {
-    //             if (message.indexOf("exception") >= 0) {
-    //                 this.warningMessage = message;
-    //             } else {
-    //                 this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
-    //             }
-    //             angular.element('#purchasingDetailWarningMess').modal('show');
-    //             return null;
-    //         } else {
-    //             return data.data;
-    //         }
-    //     });
-    //     return this.DeleteClauseData;
-    // }
+       //PurchasingDetailClauseDeleteResponseDTO
+    processClauseDelete(params: PurchasingDetailClauseDeleteRequestDTO){
+        return this.angularDataService.processClauseDelete(params).pipe(
+            map(response => response.body)
+        );
+    }
 
-    // createClause(params) {
-    //     this.CreateClauseData = this.dataService.processClauseInsert(params).then(data => {
-    //         let message = data.message;
-    //         if (message) {
-    //             if (message.indexOf("exception") >= 0) {
-    //                 this.warningMessage = message;
-    //             } else {
-    //                 this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
-    //             }
-    //             angular.element('#purchasingDetailWarningMess').modal('show');
-    //             return null;
-    //         } else {
-    //             return data.data;
-    //         }
-    //     });
-    //     return this.CreateClauseData;
-    // }
+    deleteClause(params) {
+        let deleteClauseData = this.processClauseDelete(params).pipe(map(data => {
+            let message = data.message;
+            if (message) {
+                if (message.indexOf("exception") >= 0) {
+                    this.warningMessage = message;
+                } else {
+                    this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
+                }
+                this.messageDialogBoxAngularService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
+                return null;
+            } else {
+                return data;
+            }
+        }));
+        return deleteClauseData;
+    }
+    
+    //PurchasingDetailClauseCreateResponseDTO>
+    processClauseInsert(params: PurchasingDetailClauseCreateRequestDTO){
+        return this.angularDataService.processClauseInsert(params).pipe(
+            map(response => response.body)
+        );
+    }
+    
+
+    createClause(params) {
+        let createClauseData = this.processClauseInsert(params).pipe(map(data => {
+            let message = data.message;
+            if (message) {
+                if (message.indexOf("exception") >= 0) {
+                    this.warningMessage = message;
+                } else {
+                    this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
+                }
+                this.messageDialogBoxAngularService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
+                return null;
+            } else {
+                return data;
+            }
+        }));
+        return createClauseData;
+    }
 
     // updatePD(params) {
     //     if ( this.userCanEdit ) {

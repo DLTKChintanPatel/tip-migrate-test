@@ -1,5 +1,5 @@
 import DataService from "src/sm_client/app/common/dataservice/dataService";
-
+import $log from 'hlog';
 import { UIRouter } from "@uirouter/core";
 import BaseComponentController from "src/sm_client/app/components/baseComponent.controller";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
@@ -66,5 +66,15 @@ export class PurchasingDetailCommonController extends BaseComponentController {
     setUserCanEditWithCBUMenuAccess(rowData) {
         let menuAccessMap = this.domain.businessUnitToMenuItemAcessMap[rowData.businessUnit];
         this.purchasingDetailService.userCanEdit = this.userData.menuAccessMap.RIfrmRiPoLineItem2.accessType == "E" && lodash.get(menuAccessMap, "RIfrmRiPoLineItem2.accessType", "N") == "E";
+    }
+
+    needUpdate(source) {
+        $log.info('needUpdate: ' + source);
+        if ( this.purchasingDetailService.userCanEdit ) {
+            this.purchasingDetailService.canSave = true;
+        } else {
+            this.purchasingDetailService.canSave = false;
+        }
+        $log.info("canSave: " + this.purchasingDetailService.canSave);
     }
 }

@@ -3,6 +3,12 @@ import { CommonModule } from "@angular/common";
 import { UIRouterModule } from "@uirouter/angular";
 import { poLineState } from "./poLine.state";
 import { PoLine } from "./poLine.component";
+import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
+import { FormsModule } from "@angular/forms";
+import { TipQaUiLabelModule } from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui-label/tip-qa-ui-label.module";
+import { TipQaUiModule } from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.module";
+import { TipZoomMemoFormModule } from "src/sm_client/app/components/common/tipZoomMemoForm/tipZoomMemoForm.module";
+import { DxCheckBoxModule } from "devextreme-angular";
 
 
 @NgModule({
@@ -12,7 +18,13 @@ import { PoLine } from "./poLine.component";
             states: [
                 poLineState
             ]
-        })
+        }),
+        GridModule,
+        FormsModule,
+        TipQaUiLabelModule,
+        TipQaUiModule,
+        TipZoomMemoFormModule,
+        DxCheckBoxModule
     ],
     declarations: [ PoLine ]
 })

@@ -2289,6 +2289,10 @@ import { CASortApprovalRequestDTO } from './dto/cASortApprovalRequestDTO.model';
 import { CASortApprovalResponseDTO } from './dto/cASortApprovalResponseDTO.model';
 import { CAApprovalCommentsRequestDTO } from './dto/cAApprovalCommentsRequestDTO.model';
 import { CAApprovalCommentsResponseDTO } from './dto/cAApprovalCommentsResponseDTO.model';
+import { PurchasingDetailClauseDeleteResponseDTO } from './dto/purchasingDetailClauseDeleteResponseDTO.model';
+import { PurchasingDetailClauseDeleteRequestDTO } from './dto/purchasingDetailClauseDeleteRequestDTO.model';
+import { PurchasingDetailClauseCreateResponseDTO } from './dto/purchasingDetailClauseCreateResponseDTO.model';
+import { PurchasingDetailClauseCreateRequestDTO } from './dto/purchasingDetailClauseCreateRequestDTO.model';
 
 
 const HTTP = new WeakMap();
@@ -9894,5 +9898,12 @@ export class AngularDataService {
         return this.doPut<GetCustomElementsResponseDTO>('dataCapture/getCustomElementsByPkList', params);
     }
 
+    processClauseDelete(params: PurchasingDetailClauseDeleteRequestDTO) {
+        return this.doPut<PurchasingDetailClauseDeleteResponseDTO>('SupplierManagement/deletePurchasingDetailClause', params);
+    }
+
+    processClauseInsert(params: PurchasingDetailClauseCreateRequestDTO) {
+        return this.doPut<PurchasingDetailClauseCreateResponseDTO>('SupplierManagement/createPurchasingDetailClause', params);
+    }
 }
 
