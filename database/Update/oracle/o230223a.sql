@@ -15,7 +15,7 @@ DECLARE
   
 BEGIN
   filename := 'o230223a';
-  res := update_begin_step(filename, '10.0.0.16');
+  res := update_begin_step(filename, '10.0.0.17');
   if res = 1 then
     Begin
       dbms_output.put_line(concat('skipped ', filename));
@@ -27,8 +27,7 @@ BEGIN
 	  -- ----------------------------------------------------------------------
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
-		
-	  
+		  
 	  BEGIN
 		UPDATE NC_AGING
 		SET PREV_ACTION_DATE = ACTION_DATE
