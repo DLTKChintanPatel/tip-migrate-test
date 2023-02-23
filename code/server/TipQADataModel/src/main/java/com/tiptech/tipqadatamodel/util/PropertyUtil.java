@@ -114,7 +114,7 @@ public final class PropertyUtil {
                 while (sysPropIter.hasNext()) {
                     Map.Entry<String, String> pair = (Map.Entry<String, String>) sysPropIter.next();
                     if (pair.getKey().startsWith("JR_PROPERTY_")) {
-                        String key = pair.getKey().substring(0,12);
+                        String key = pair.getKey().substring("JR_PROPERTY_".length());
                         jrPropertiesUtil.setProperty(key, pair.getValue());
                     }
                     System.setProperty(pair.getKey(), pair.getValue());
