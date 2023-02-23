@@ -924,7 +924,7 @@ export class RiskManagementCommonController extends BaseComponentController {
                 this.handleProcessValidationErrors(data.message);
             } else if (data.approvalOrLoginIdRequired) {
                 this.nextTaskAfterApprovalGroupFindFormClickOk = "PROCESS";
-                let supplierRestObj = this.getRestrictSupplierParamInfoObj(this.domain.getRskRecord().cmSupplier, this.domain.getRskRecord().siteCode, true, true, true);
+                let supplierRestObj = this.getRestrictSupplierParamInfoObj(this.domain.getRskRecord().rskSupplier, this.domain.getRskRecord().siteCode, true, true, true);
                 //To-do Add openPersonApprovalGroupModal( this, "SINGLE_LOGIN_OR_APPROVAL_GROUP", false, false, supplierRestObj);
             } else if (data.message) {
                 this.showWarningMessage(data.message);

@@ -9,7 +9,7 @@
                         [hidden]="isFromUIConfig">{{vari[0].TASK_PLANNING}}</button>
                     <button class="btn btn-sm btn-primary" type="button" name="button" 
                         [hidden]="!isFromUIConfig || !userData.isWebAdmin || !rskTypeDomain || rskTypeDomain.isFieldReadOnly"
-                        (click)="openAddDataSegment()">{{vari[0].ADD_DATA_SEGMENT}}</button>
+                        (click)="addDataSegment()">{{vari[0].ADD_DATA_SEGMENT}}</button>
                 </div>
             </div>
         </div>

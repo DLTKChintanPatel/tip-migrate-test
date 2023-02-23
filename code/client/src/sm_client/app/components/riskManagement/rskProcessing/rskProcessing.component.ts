@@ -18,7 +18,7 @@ import { TipUiSortableOptions } from "../../tipBasicComponents/tip-ui-sortable/t
 import { ExtendedRskRecord, RiskManagementDomain } from "../riskManagement.domian";
 import { RiskManagementService } from "../riskManagement.svc";
 import { RiskManagementCommonController } from "../riskManagementCommon.controller";
-import { RskProcessingService } from "./rskProcessing.svc";
+import { RskProcessingService } from "./rskProcessing.service";
 import { LoadLayoutResponseDTO } from 'src/sm_client/app/common/dataservice/dto/loadLayoutResponseDTO.model';
 import { LoadLayoutRequestDTO } from 'src/sm_client/app/common/dataservice/dto/loadLayoutRequestDTO.model';
 import { RskCreateOrUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/rskCreateOrUpdateRequestDTO.model';
@@ -28,6 +28,7 @@ import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { NcBaseDTO } from 'src/sm_client/app/common/dataservice/dto/ncBaseDTO.model';
 import { MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
 import { SaveLayoutRequestDTO } from 'src/sm_client/app/common/dataservice/dto/saveLayoutRequestDTO.model';
+import { TempEmptyModel } from 'src/sm_client/app/common/dataservice/domain/tempEmptyModel.model';
 
 interface RskProcessingRecord extends ExtendedRskRecord {
     categoryList?: TipQaDropDownSelectOptions[],
@@ -49,6 +50,7 @@ export class RskProcessingComponent extends RiskManagementCommonController imple
     validationWarningMessage: string;
     thisContext: RskProcessingComponent = this;
     dmNumberFindFormParams: {};
+    rskTypeDomain: TempEmptyModel;
     reassignFindForm = new LazyLoadedChildHelper<ReassigneeFindFormComponent>();
     @ViewChild(ReassigneeFindFormComponent) set reassignFindFormInit(element: ReassigneeFindFormComponent) {
         this.reassignFindForm.componentSetter(element);
@@ -67,7 +69,8 @@ export class RskProcessingComponent extends RiskManagementCommonController imple
     @ViewChild(TipZoomMemoFormComponent) zoomMemoForm: TipZoomMemoFormComponent;
     @ViewChildren(TipQaUiComponent) elementComponentList: QueryList<TipQaUiComponent>;
     
-    constructor(public rskProcessingService: RskProcessingService, public rskTypeDomain: any, domain: RiskManagementDomain,
+    // constructor(public rskProcessingService: RskProcessingService, public rskTypeDomain: RskTypeDomain, domain: RiskManagementDomain,
+    constructor(public rskProcessingService: RskProcessingService, domain: RiskManagementDomain,
         riskManagementService: RiskManagementService, tipSharedService: TipSharedService, notificationService: NotificationService) {
         super("rskProcessing", domain, tipSharedService, notificationService, riskManagementService);
     }
@@ -680,6 +683,7 @@ export class RskProcessingComponent extends RiskManagementCommonController imple
         }
         return false;
     }
+
     disableAllValidationIcons(): void {
         if (!this.isWebAdminAndFromUiConfig() || this.isViewOnlyUIConfig() || (this.rskTypeDomain && this.rskTypeDomain.isFieldReadOnly)) {
             uiLayoutUtils.disableValidationIcons(this.adminDrawerView);

@@ -259,7 +259,6 @@ export class RiskManagementComponent extends RiskManagementCommonController impl
             "rskSupplier":  this.userData.restrictSupplier,
             "siteCode":     this.userData.restrictSupplierSite,
             "businessUnit": this.userData.businessUnit,
-            "modLinkFrom":  '',
             "rsknumber":    rskType ? rskType.type + '-NEW' : 'RSK-NEW',
             "rskRev":       'A',
             "rskType":      rskType ? rskType.type : null,
