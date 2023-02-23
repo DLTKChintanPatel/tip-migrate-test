@@ -785,15 +785,15 @@ export class RiskManagementCommonController extends BaseComponentController {
     }
     // #Record Lock
 
-    shouldCheckRecordLockInThisScreen() {
+    shouldCheckRecordLockInThisScreen(): boolean {
         return this.name != 'riskmanagement' && this.getCurrentRecordSn() > 0;
     }
 
-    shouldSubscribeToRecordLockForCurrentRecord() {
+    shouldSubscribeToRecordLockForCurrentRecord(): boolean {
         return this.isCurrentRecordLockedByCurrentSession() || !this.isCurrentRecordLocked();
     }
 
-    subscribeForRecordLockNotification() {
+    subscribeForRecordLockNotification(): void {
         if (this.shouldCheckRecordLockInThisScreen()) {
             //Check the lock status, Subscribe to lock status update if record is unlock, make screen ready only if locked
             this.checkRecordLockStatus(this.getCurrentRecordSn(), true)
@@ -854,7 +854,7 @@ export class RiskManagementCommonController extends BaseComponentController {
             } );
     }
 
-    isGoingToIdentificationToCreate(goingToState: string) {
+    isGoingToIdentificationToCreate(goingToState: string): boolean {
         return goingToState.includes( "app.riskmanagement.rskidentification") && this.domain.isRskCreating;
     }
 
