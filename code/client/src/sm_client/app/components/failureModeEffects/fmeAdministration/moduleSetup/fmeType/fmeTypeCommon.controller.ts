@@ -113,7 +113,7 @@ export class FmeTypeCommonController extends BaseComponentController {
             this.dataModified();
             this.tipSharedService.messageDialogBoxAngularService.show(this.getVariMessage('INVALID_NOTIFICATION_TEMPLATE'), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                 setTimeout(() => {
-                    $(`#${field}`).focus();     // TODO:
+                    $(`#${field}`).trigger("focus");     
                 }, 0);
             });
         }

@@ -6,7 +6,7 @@ import { Component, OnDestroy, OnInit } from "@angular/core";
 import { FmeTypeCommonController } from './../fmeTypeCommon.controller';
 
 @Component({
-    selector: 'am-type-integration',
+    selector: 'fme-type-integration',
     templateUrl: './fmeTypeIntegration.html' 
 })
 export class FmeTypeIntegrationComponent extends FmeTypeCommonController implements OnInit, OnDestroy {
