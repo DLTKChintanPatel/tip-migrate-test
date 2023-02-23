@@ -51,6 +51,7 @@ public class OperationStepBatchDTO {
     private String workCenter;
     private String deptCode;
     private String fromHost;
+    private String opCodeBusinessUnit;
 
     //Group related fields
     private long sfeWorkOrderGroupsPk;
@@ -639,5 +640,13 @@ public class OperationStepBatchDTO {
 
     public void setHostOrganization(String hostOrganization) {
         this.hostOrganization = hostOrganization;
+    }
+
+    public String getOpCodeBusinessUnit() {
+        return opCodeBusinessUnit;
+    }
+
+    public void setOpCodeBusinessUnit(String opCodeBusinessUnit) {
+        this.opCodeBusinessUnit = opCodeBusinessUnit;
     }
 }
