@@ -31,7 +31,7 @@
             <div class="col-md-4">
                 <label>{{vari[0].DELIVERY_DATE_DETAILS}}</label>
             </div>
-            <div c;ass="col-md-8 pull-right">
+            <div class="col-md-8 pull-right">
                 <div class="row">
             <div class="col-md-12">
                 <button class="btn" title="Beginning" [disabled]="!allowFirstDateDetail()" (click)="firstDateDetail()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
@@ -53,6 +53,7 @@
                     [gridConfig]="riMaintenanceDateDetailListGridConfig" 
                     [results]="riMaintenanceDateDetailListData" 
                     [stateGenericName]="riMaintenanceDateDetailListGenericName"
+                    [gridHelper] = "riMaintenanceDateDetailGridHelper"
                     [lang]="vari[0]">
                 </tip-grid-angular>
             </div>

@@ -79,6 +79,7 @@ export class RiMaintenanceDomain extends EventQueueService<RiMaintenanceDomainEv
     startMs:any;
     dataGrid: GridComponent;
     riMaintenanceListGridDataSource: TipGridDataSource<ReceivingInspectionRecordDTO>;
+    riMaintenanceDateDetailDataSource:TipGridDataSource<any>;
     userData: any;
     keyDataGrid: GridComponent;
     RIPurchasingDetailsGrid: GridComponent;
@@ -102,7 +103,11 @@ export class RiMaintenanceDomain extends EventQueueService<RiMaintenanceDomainEv
     partFamilyFindForm = new LazyLoadedChildHelper<PartFamilyFindFormComponent>();
     partGroupFindForm = new LazyLoadedChildHelper<PartGroupFindFormComponent>();
     //keyDataManufacturerFindForm = new LazyLoadedChildHelper<KeyDataManu>();
-
+    //DateDetails
+    riMaintenanceDateDetailListData: any[];
+    currentDateDetailGridResults:any[];
+    currentSelectedDateDetail: any;
+    currentDateDetailIndex: number;
     allAttachmentBarComponent: TipAttachmentBarComponent[];
     constructor() {
         super();
@@ -317,6 +322,27 @@ export class RiMaintenanceDomain extends EventQueueService<RiMaintenanceDomainEv
         this.gridSettings = gridSetting;
     }
 
+    getOriginalDateDetailGridData(){
+        return this.riMaintenanceDateDetailListData;
+    }
+    getCurrentGridDateDetailResults(){
+        return this.currentDateDetailGridResults;
+    }
+    getCurrentDateDetailSelectedRecord(){
+        return this.currentSelectedDateDetail; 
+    }
+    getCurrentDateDetailRecordIndex(){
+        return this.currentDateDetailIndex;
+    }
+    setCurrentDateDetailGridResults(data){
+        this.currentDateDetailGridResults= data;
+    }
+    setCurrentDateDetailSelectedRecord(data){
+        this.currentSelectedDateDetail= data;
+    }
+    setCurrentDateDetailRecordIndex(index){
+        this.currentDateDetailIndex = index;
+    }
     // Ri Maintenance List Grid Datasource functions end
 
 }
