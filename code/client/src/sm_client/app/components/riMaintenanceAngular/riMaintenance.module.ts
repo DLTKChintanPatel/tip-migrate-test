@@ -23,6 +23,7 @@ import { CommodityFindFormModule } from "../common/findFormAngular/commodityFind
 import { CustomerFindFormModule } from "../common/findFormAngular/customerFindForm/customerFindForm.module";
 import { RiMaintenanceIdentModule } from "./riMaintenanceIdentification/riMaintenanceIdentification.module";
 import { RiMaintenanceDateDetailModule } from "./riMaintenanceDateDetail/riMaintenanceDateDetail.module";
+import { RiMaintenanceClauseCodeModule } from "./riMaintenanceClauseCode/riMaintenanceClauseCode.module";
 //import { CustomerFindFormModule } from "../common/findFormAngular/customerFindForm/customerFindForm.module";
 
 @NgModule({
@@ -38,6 +39,7 @@ import { RiMaintenanceDateDetailModule } from "./riMaintenanceDateDetail/riMaint
     RiMaintenanceListModule,
     RiMaintenanceIdentModule,
     RiMaintenanceDateDetailModule,
+    RiMaintenanceClauseCodeModule,
     GridModule,
     DxHtmlEditorModule,
     TipAttachmentBarModule,

@@ -1100,7 +1100,7 @@ export class RiMaintenanceCommonController extends BaseComponentController {
 
     getPurchasingDetailGridConfig() {
         
-        let gridConfig = GridComponent.getGridDefaultConfig(this.RIPurchasingDetailsGridContainer); ;
+        let gridConfig = GridComponent.getGridDefaultConfig(this.RIPurchasingDetailsGridContainer); 
         gridConfig.columns = this.riMaintenanceService.getPurchasingDetailsColumns(this.vari[0]);
         gridConfig.columnAutoWidth = true;
         gridConfig.onContentReady = (e) => {

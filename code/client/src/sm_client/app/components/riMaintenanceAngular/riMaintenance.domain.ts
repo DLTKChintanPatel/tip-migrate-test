@@ -109,6 +109,12 @@ export class RiMaintenanceDomain extends EventQueueService<RiMaintenanceDomainEv
     currentSelectedDateDetail: any;
     currentDateDetailIndex: number;
     allAttachmentBarComponent: TipAttachmentBarComponent[];
+
+    //Clause Code
+    currentClauseCodeIndex:number;
+    currentSelectedClauseCode:any;
+    riMaintenanceClauseCodeListData:any;
+    currentClauseCodeGridResults:any;
     constructor() {
         super();
         this.isScreenReadOnly = true;
@@ -322,6 +328,30 @@ export class RiMaintenanceDomain extends EventQueueService<RiMaintenanceDomainEv
         this.gridSettings = gridSetting;
     }
 
+    getOriginalClauseCodeGridData(){
+        this.riMaintenanceClauseCodeListData;
+    }
+
+    getCurrentClauseCodeGridResults(){
+        this.currentClauseCodeGridResults
+    }
+
+    getCurrentClauseCodeRecord(){
+        this.currentSelectedClauseCode;
+    }
+
+    getCurrentClauseCodeRecordIndex(){
+        this.currentClauseCodeIndex;
+    }
+    setCurrentClauseCodeGridResults(data){
+        this.currentClauseCodeGridResults = data;
+    }
+    setCurrentClauseCodeRecord(data){
+        this.currentSelectedClauseCode = data;
+    }
+    setCurrentClauseCodeRecordIndex(data){
+        this.currentClauseCodeIndex= data
+    }
     getOriginalDateDetailGridData(){
         return this.riMaintenanceDateDetailListData;
     }
