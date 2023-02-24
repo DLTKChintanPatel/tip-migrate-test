@@ -5,6 +5,7 @@ public class SnTransHistParamsFromSfeDTO {
     private String batchNumber;
     private long groupNoteMtsn;
     private long groupNoteAttachGrp;
+    private Long mfgPercentageCmplt;
 
     public SnTransHistParamsFromSfeDTO(String batchNumber, long groupNoteMtsn, long groupNoteAttachGrp) {
         this.batchNumber = batchNumber;
@@ -34,5 +35,13 @@ public class SnTransHistParamsFromSfeDTO {
 
     public void setGroupNoteAttachGrp(long groupNoteAttachGrp) {
         this.groupNoteAttachGrp = groupNoteAttachGrp;
+    }
+
+    public Long getMfgPercentageCmplt() {
+        return mfgPercentageCmplt;
+    }
+
+    public void setMfgPercentageCmplt(Long mfgPercentageCmplt) {
+        this.mfgPercentageCmplt = mfgPercentageCmplt;
     }
 }

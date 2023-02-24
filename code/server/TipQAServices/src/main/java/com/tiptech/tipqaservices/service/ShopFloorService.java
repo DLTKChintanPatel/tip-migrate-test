@@ -2789,6 +2789,7 @@ public class ShopFloorService {
         String nextOp = "";
         long nextStepOrder = 0L;
         long nextStepOrderSub = 0L;
+        long mfgPercentageCmplt = 0L;
 
         if ( assignStep != null ) {
             op = assignStep.getOperationCode();
@@ -2798,6 +2799,7 @@ public class ShopFloorService {
             opRev = assignStep.getOpcodeRevision();
             stepOrder = assignStep.getStepOrder();
             stepOrderSub = assignStep.getStepOrderSub();
+            mfgPercentageCmplt = assignStep.getMfgPercentageCmplt();
         } else if (!isNullorEmpty(assignName)){
             GOperation operation = operationDAO.getOperation(assignName, buList);
             if (!isNull(operation)) {
@@ -2865,6 +2867,7 @@ public class ShopFloorService {
             snTransHist.setPartRev( transCurr.getPartRevision() );
             snTransHist.setRetestInsp( transCurr.getReworkStep() );
             snTransHist.setDefectPopupSn(0L);
+            snTransHist.setMfgPercentageCmplt(mfgPercentageCmplt);
             snProcDAO.saveSnTransHist( snTransHist, session );
 
             if ( "T".equals( busUnit.getActivateOutSnAssignments()) ) {
@@ -4164,6 +4167,7 @@ public class ShopFloorService {
             }
             SnTransHistParamsFromSfeDTO sfeParams = new SnTransHistParamsFromSfeDTO(batchNumber,
                     groupNoteMtsn, groupNoteAttachGrp);
+            sfeParams.setMfgPercentageCmplt(request.getWorkOrderOperationStep().getMfgPercentageCmplt());
             SnTransSnDTO transactionRecord = session != null ?
                     snProcDAO.saveSnTransCurrWithBatch(session, snTransCurrRecord, null, sfeParams)
                     : snProcDAO.saveSnTransCurrWithBatch(snTransCurrRecord, null, sfeParams);
@@ -4774,6 +4778,7 @@ public class ShopFloorService {
         snTransHistRecord.setConcatenatedUid(request.getWorkOrderOperationStep().getConcatenatedUID());
         snTransHistRecord.setCustomPopRevision(new Long(0));
         snTransHistRecord.setDateCode(request.getWorkOrderOperationStep().getDateCode());
+        snTransHistRecord.setMfgPercentageCmplt(request.getWorkOrderOperationStep().getMfgPercentageCmplt());
         if(!request.isSerializedWorkOrder()){
             snTransHistRecord.setDateCodeQuantity(request.getWorkOrderOperationStep().getDateCodeQuantity());
         }

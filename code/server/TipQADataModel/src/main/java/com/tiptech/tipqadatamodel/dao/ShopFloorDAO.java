@@ -1970,7 +1970,8 @@ public class ShopFloorDAO extends BaseDAO {
                 + "                 AND (SFE_PRIORITY.BUSINESS_UNIT IN (:businessUnitList)))\n"
                 + "             AS PRIORITY,\n"
                 +"           SN_TRANS_HIST.BATCH_NUMBER,\n"
-                +"           SFE_WORK_ORDER_GROUPS.GROUP_NUMBER\n"
+                +"           SFE_WORK_ORDER_GROUPS.GROUP_NUMBER, \n"
+                +"           SN_TRANS_HIST.MFG_PCT_COMPLETE \n"
                 + "    FROM SN_TRANS_HIST SN_TRANS_HIST\n"
                 + "         LEFT JOIN G_WORK_ORDERS G_WORK_ORDERS\n"
                 + "             ON     (SN_TRANS_HIST.WORK_ORDER = G_WORK_ORDERS.WORK_ORDER)\n"
@@ -2000,7 +2001,8 @@ public class ShopFloorDAO extends BaseDAO {
                 + "         AND (SN_TRANS_HIST.WORK_ORDER = :workOrder)\n"
                 + "         AND (SN_TRANS_HIST.BUSINESS_UNIT = :businessUnit)\n"
                 + "         AND (SN_TRANS_HIST.R_STATUS = 'A')\n"
-                + "         AND (SN_TRANS_HIST.DATE_CODE_QUANTITY > 0) \n"
+                + "         AND (SN_TRANS_HIST.DATE_CODE_QUANTITY > 0 OR "
+                + "             (SN_TRANS_HIST.MFG_PCT_COMPLETE IS NOT NULL AND SN_TRANS_HIST.MFG_PCT_COMPLETE > 0)) \n"
                 + "ORDER BY SN_TRANS_HIST.SERIALNUM,\n"
                 + "         SN_TRANS_HIST.PART_NUMBER,\n"
                 + "         SN_TRANS_HIST.OPDATETIME \n" );
@@ -2117,7 +2119,11 @@ public class ShopFloorDAO extends BaseDAO {
             temp.setPriority( (String) item[89] );
             temp.setBatchNumber((String) item[90]);
             temp.setGroupNumber((String) item[91]);
-
+            if ( item[92] != null ) {
+                temp.setMfgPercentageCmplt( ( (Number) item[92] ).longValue() );
+            } else {
+                temp.setMfgPercentageCmplt(0L);
+            }
             response.add( temp );
         }
 
