@@ -120,7 +120,11 @@
                 </div>
                 <div class="col-sm-12">
                     <div class="form-group {{element.width}}" [ngClass]="{'col-xs-12 col-sm-12 col-md-12': element.width == null}" *ngFor="let element of purchaseOrderLineNotes">
-                        <tipqaui element="element" lang="vari[0]"></tipqaui>
+                        <!-- <tipqaui element="element" lang="vari[0]"></tipqaui> -->
+                        <tip-qa-ui
+                            [element]="element" 
+                            [lang]="vari[0]">
+                        </tip-qa-ui>
                     </div>
                 </div>
                 <div class="col-sm-5" style="min-width:190px">
@@ -157,13 +161,19 @@
                             (click)="inspReqClick()" 
                             [(ngModel)]="purchasingDetailService.newInspRequired" (focus)="helpModalListener(vari[0].INSPECTION_REQUIRED, 'Inspection_Required', '091c0a7eac24a4d3681d3d288c69bf3470d34c8496dbb3bd90c635e95ffc7f5c:21')"
                          > -->
-                         <dx-check-box id="inspectionRequired" 
+                         <!-- <dx-check-box id="inspectionRequired" 
                             [disabled]="!purchasingDetailService.userCanEdit || !purchasingDetailService.currentPoActiveStatus || purchasingDetailService.riSetupData.poInspRequiredValidate=='P' || purchasingDetailService.riSetupData.lockInspectionRequired=='T' " 
                             [(value)]="purchasingDetailService.newInspRequired" 
                             (onValueChanged)="checkBoxToggled($event)"
                             (ngModelChange)="needUpdate('newInspRequired')" 
                         >
-                        </dx-check-box>
+                        </dx-check-box> -->
+                        <input type="checkbox" 
+                            id="inspectionRequired" 
+                            [disabled]="!purchasingDetailService.userCanEdit || !purchasingDetailService.currentPoActiveStatus || purchasingDetailService.riSetupData.poInspRequiredValidate=='P' || purchasingDetailService.riSetupData.lockInspectionRequired=='T' " 
+                            (ngModelChange)="needUpdate('newInspRequired')"
+                            [(ngModel)]="purchasingDetailService.newInspRequired" (focus)="helpModalListener(vari[0].INSPECTION_REQUIRED, 'Inspection_Required', '091c0a7eac24a4d3681d3d288c69bf3470d34c8496dbb3bd90c635e95ffc7f5c:21')"
+                        >
                     </label>
                 </div>
                 <div class="col-sm-5">
@@ -222,11 +232,26 @@
                         savestate= "saveGridConfigOkClick"
                         deletestate= "onGridConfigDeleteClick"
                         pagescope= "vm"></tipgrid> -->
+
+                        <tip-grid-angular 
+                            [gridContainer]="gridContainer"
+                            [stateGenericName]="purchasePOLineGenericName"
+                            [gridConfig]="gridConfig"
+                            [results]="purchasingDetailService.currentPOLine.clauses"
+                            [lang]="vari[0]"
+                            [gridHelper]="gridHelper">
+                        </tip-grid-angular>
                 </div>
             </div>
             <div class="col-sm-12">
                 <div class="form-group {{element.width}}" [ngClass]="{'col-xs-12 col-sm-12 col-md-12': element.width == null}" *ngFor="let element of clauseNotes">
-                    <tipqaui element="element" lang="vari[0]"></tipqaui>
+                    <!-- <tipqaui element="element" lang="vari[0]"></tipqaui> -->
+                    <tip-qa-ui-label 
+                        [element]="element" 
+                        [lang]="vari[0]" 
+                        parentSelector=".col-sm-12" 
+                        class="tipui-label">
+                    </tip-qa-ui-label>
                 </div>
             </div>
         </div>

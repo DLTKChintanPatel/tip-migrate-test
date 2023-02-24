@@ -52,6 +52,10 @@ export class PoLine extends PurchasingDetailCommonController implements OnInit, 
     gridHelper: any;
 
     zoomMemoFormComponent = new LazyLoadedChildHelper<TipZoomMemoFormComponent>();
+    @ViewChild(TipZoomMemoFormComponent) set zoomMemoFormInit(element: TipZoomMemoFormComponent) {
+        this.zoomMemoFormComponent.componentSetter(element);
+    }
+
     zoomElement: ZoomElementDataType;
 
     constructor(poLineService: PoLineService, dataService: DataService, purchasingDetailDomain: PurchasingDetailDomain,
@@ -601,8 +605,8 @@ export class PoLine extends PurchasingDetailCommonController implements OnInit, 
         });
     }
 
-    checkBoxToggled(event: any): void { 
-        triStateCheckBoxToggled(event);
-    }
+    // checkBoxToggled(event: any): void { 
+    //     triStateCheckBoxToggled(event);
+    // }
 
 }

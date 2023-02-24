@@ -3,6 +3,7 @@ import { CommonModule } from "@angular/common";
 import { UIRouterModule } from "@uirouter/angular";
 import { shipmentsState } from "./shipments.state";
 import { Shipments } from "./shipments.component";
+import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
 
 
 @NgModule({
@@ -12,7 +13,8 @@ import { Shipments } from "./shipments.component";
             states: [
                 shipmentsState
             ]
-        })
+        }),
+        GridModule
     ],
     declarations: [ Shipments ]
 })
