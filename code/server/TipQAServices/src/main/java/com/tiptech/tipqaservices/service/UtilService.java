@@ -560,7 +560,13 @@ public class UtilService {
             }
             switch (crit) {
                 case "SHAND_INSTRUCTION_MEMO":
-                    sql.append("SN_MEMO_TEXT.MEMO_TEXT LIKE " + StringHelper.stringToSQLString("%" + curr.getValues().get(0).toString() + "%"));
+                    if ("WHICH_IS_NOT_BLANK".equals(curr.getOp().getDisplayKey())) {
+                        sql.append("SN_MEMO_TEXT.MEMO_TEXT IS NOT NULL AND SN_MEMO_TEXT.MEMO_TEXT != '' ");
+                    } else if ("WHICH_IS_BLANK".equals(curr.getOp().getDisplayKey())) {
+                        sql.append("SN_MEMO_TEXT.MEMO_TEXT IS NULL OR SN_MEMO_TEXT.MEMO_TEXT = '' ");
+                    } else {
+                        sql.append("SN_MEMO_TEXT.MEMO_TEXT LIKE " + StringHelper.stringToSQLString("%" + curr.getValues().get(0).toString() + "%"));
+                    }
                     criteria.set(critIdx, sql.toString());
                     break;
                 default:
