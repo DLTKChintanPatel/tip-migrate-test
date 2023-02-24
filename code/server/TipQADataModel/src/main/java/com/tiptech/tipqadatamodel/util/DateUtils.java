@@ -164,7 +164,9 @@ public class DateUtils {
         GAgeHoursEnum startedHourMinus = GAgeHoursEnum.values()[prevToStartedHour];
         int statrtedHourInWorkDay = gWorkDaysDAO.checkCurrentHourInWorkDay(truncate(cal.getTime()), cal.get(Calendar.DAY_OF_WEEK), businessUnit,  startedHourMinus.getHourOfTheDayIndicator());
         if(statrtedHourInWorkDay == 1 && (startDateWithoutTime.compareTo(endDateWithoutTime) < 0 || (startDateWithoutTime.compareTo(endDateWithoutTime) == 0 && startDate.getHours() != endDate.getHours()))) {
-            workingTimeInMins += (59 - startedMin);
+            if(startedMin > 0) {
+                workingTimeInMins += (59 - startedMin);
+            }
         }
 
         /**
@@ -185,9 +187,6 @@ public class DateUtils {
                     cal.get(Calendar.DAY_OF_WEEK),
                     businessUnit,
                     EnumSet.range(startedHourValue, endedHourValue).toArray()) * 60);
-                if(startedHourValue.getHourOfTheDayIndicator() == endedHourValue.getHourOfTheDayIndicator()){
-                    workingTimeInMins -= 60;
-                }
         } else if( startDateWithoutTime.compareTo(endDateWithoutTime) < 0 ){
             /**
             * IF END HOUR IS BY MIDNIGHT, IGNORE CALCULATING FOR THE DAY SINCE WE
