@@ -1,4 +1,4 @@
-// LINT_TAG 85794C45228F3DAD17441D3DA8C44822877810940DEF3E359C5BDC31F659755
+// LINT_TAG 85794C45228F3DAD17441D3DA8C44822877810940DEF3E3RSK59C5BDC31F659755
 'use strict';
 
 import { BasicDropdownElement } from "../../types/tipBasicTypes";
@@ -1309,6 +1309,14 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   // Consumable Transaction In Grid
   CONSUMABLE_TRANSACTION_IN_GRID_CONTAINER = "consumableTransactionInListGridContainer",
   CONSUMABLE_TRANSACTION_IN_GENERIC_NAME = "consumableTransactionInListGenericName",
+
+  //RSK Task Plan Grid
+  RSK_TASK_PLAN_GRID_CONTAINER = "rskTaskPlanGridContainer",
+  RSK_TASK_PLAN_GRID_GENERIC_NAME = "rskTaskPlanGridGenericName",
+
+  //RSK Task Plan Records for CA Grid
+  RSK_TASK_PLAN_RECORDS_FOR_CA_GRID_CONTAINER = "rskTaskPlanRecordsForCaGridContainer",
+  RSK_TASK_PLAN_RECORDS_FOR_CA_GRID_GENERIC_NAME = "rskTaskPlanRecordsForCaGridGenericName",
 
 }
 

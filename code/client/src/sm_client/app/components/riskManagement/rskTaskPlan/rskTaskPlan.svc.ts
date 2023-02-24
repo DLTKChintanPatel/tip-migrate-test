@@ -15,6 +15,7 @@ import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoReq
 import { MemoResponseDTO } from 'src/sm_client/app/common/dataservice/dto/memoResponseDTO.model';
 import { RskTaskPlanSaveRequestDTO } from 'src/sm_client/app/common/dataservice/dto/rskTaskPlanSaveRequestDTO.model';
 import { TipGridColumn } from '../../tipBasicComponents/grid/grid.types';
+import { RskTaskPlanComponent } from './rskTaskPlan.component';
 
 @Injectable({
     providedIn: 'root',
@@ -46,7 +47,7 @@ export class RskTaskPlanService {
         return this.angularDataService.getRskTaskPlanList(params).pipe(map(response => response.body));
     }
 
-    getTaskPlanRecordsForCaColumns(lang: Map<string, string>, self): TipGridColumn[] {
+    getTaskPlanRecordsForCaColumns(lang: Map<string, string>, self: RskTaskPlanComponent): TipGridColumn[] {
         let columns: TipGridColumn[] = [
             {
                 "alignment": 'center',
@@ -84,7 +85,7 @@ export class RskTaskPlanService {
         return columns;
     }
 
-    getRskTaskPlanGridColumns (lang: Map<string, string>, self): TipGridColumn[] {
+    getRskTaskPlanGridColumns (lang: Map<string, string>, self: RskTaskPlanComponent): TipGridColumn[] {
         let severityList = [
             { "value": 'Acceptable', "label": lang['ACCEPTABLE'] },
             { "value": 'Tolerable', "label": lang['TOLERABLE'] },
@@ -99,7 +100,6 @@ export class RskTaskPlanService {
             { "value": 'Probable', "label": lang['PROBABLE'] },
             { "value": '', "label": '' }
         ];
-        let potentialAreasOfImpactList = self.domain.potentialAreasOfImpactList;
         let columns: TipGridColumn[] = [
             {
                 "alignment":    'center',
@@ -128,7 +128,7 @@ export class RskTaskPlanService {
                     columnHeader.append(`${lang['POTENTIAL_AREAS_OF_IMPACT']} *`);
                 },
                 "lookup": {
-                    "dataSource":  potentialAreasOfImpactList,
+                    "dataSource":  self.domain.potentialAreasOfImpactList,
                     "valueExpr":   "potAreaOfImpactName",
                     "displayExpr": "potAreaOfImpactName"
                 }
@@ -199,35 +199,11 @@ export class RskTaskPlanService {
                 },
             },
             {
-                "alignment":    'center',
-                "dataField":    'owner',
-                "caption":      lang['OWNER'],
-                // "cellTemplate": (container, options) => {
-                //     if (options.data.owner) {
-                //         container.append(`${options.data.owner} `);
-                //     }
-                //     if (!self.isScreenViewOnly) {
-                //         container.append($compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openPersonApprovalGroupModal(${options.rowIndex}, 'owner')"></i>`)($scope));
-                //     }
-                // },
-                // "editCellTemplate": (cellElement, options) => {
-                //     $('<div>')
-                //         .appendTo(cellElement)
-                //         .dxTextBox({
-                //             "value":          options.data.owner,
-                //             "maxLength":      8,
-                //             "onValueChanged": (e) => {
-                //                 self.validateAndSetLoginIdData(e.value, options.rowIndex, cellElement, 'owner', self);
-                //             }
-                //         });
-                //     if (!self.isScreenReadOnly()) {
-                //         let template = "";
-                //         template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback"
-                //             style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openPersonApprovalGroupModal(${options.rowIndex}, 'owner')">`;
-                //         template += `</i>`;
-                //         cellElement.append($compile(template)($scope));
-                //     }
-                // }
+                "alignment":        'center',
+                "dataField":        'owner',
+                "caption":          lang['OWNER'],
+                "cellTemplate":     'ownerViewTemplate',
+                "editCellTemplate": 'ownerEditTemplate',
             },
             {
                 "alignment": 'center',
@@ -244,7 +220,7 @@ export class RskTaskPlanService {
                             return cellvalue;
                         },
                         "setCellValue": function(rowData, value) {
-                            var newValue = (value == true ? 'T' : 'F');
+                            let newValue = (value == true ? 'T' : 'F');
                             this.defaultSetCellValue(rowData, newValue);
                         }
                     },
@@ -269,36 +245,11 @@ export class RskTaskPlanService {
                         "allowEditing": true
                     },
                     {
-                        "alignment":    'center',
-                        "dataField":    'assignTo',
-                        "caption":      lang['ASSIGNED_TO'],
-                        // "cellTemplate": (container, options) => {
-                        //     if (options.data.assignTo) {
-                        //         container.append(`${options.data.assignTo} `);
-                        //         container.append($compile(`<i class="glyphicon glyphicon-info-sign show-pointer" ng-click="vm.drillDownInfoForAssignTo(${options.rowIndex}, 'assignTo')"></i>`)($scope));
-                        //     }
-                        //     if (!self.isScreenViewOnly) {
-                        //         container.append($compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openPersonApprovalGroupModal(${options.rowIndex}, 'assignTo')"></i>`)($scope));
-                        //     }
-                        // },
-                        // "editCellTemplate": (cellElement, options) => {
-                        //     $('<div>')
-                        //         .appendTo(cellElement)
-                        //         .dxTextBox({
-                        //             "value":          options.data.assignTo,
-                        //             "maxLength":      8,
-                        //             "onValueChanged": (e) => {
-                        //                 self.validateAndSetLoginIdData(e.value, options.rowIndex, cellElement, 'assignTo', self);
-                        //             }
-                        //         });
-                        //     if (!self.isScreenReadOnly()) {
-                        //         let template = "";
-                        //         template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback"
-                        //                     style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openPersonApprovalGroupModal(${options.rowIndex}, 'assignTo')">`;
-                        //         template += `</i>`;
-                        //         cellElement.append($compile(template)($scope));
-                        //     }
-                        // }
+                        "alignment":        'center',
+                        "dataField":        'assignTo',
+                        "caption":          lang['ASSIGNED_TO'],
+                        "cellTemplate":     'assignToViewTemplate',
+                        "editCellTemplate": 'assignToEditTemplate',
                     },
                     {
                         "alignment": 'center',

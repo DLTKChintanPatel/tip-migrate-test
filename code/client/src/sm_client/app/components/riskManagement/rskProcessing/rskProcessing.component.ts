@@ -50,7 +50,7 @@ export class RskProcessingComponent extends RiskManagementCommonController imple
     validationWarningMessage: string;
     thisContext: RskProcessingComponent = this;
     dmNumberFindFormParams: {};
-    rskTypeDomain: TempEmptyModel;
+    rskTypeDomain: TempEmptyModel; // TODO: Remove
     reassignFindForm = new LazyLoadedChildHelper<ReassigneeFindFormComponent>();
     @ViewChild(ReassigneeFindFormComponent) set reassignFindFormInit(element: ReassigneeFindFormComponent) {
         this.reassignFindForm.componentSetter(element);
@@ -80,11 +80,6 @@ export class RskProcessingComponent extends RiskManagementCommonController imple
         super.onInit();
         this.isFromUIConfig = false;
         this.domain.currentTab = this.name;
-
-        // if (this.domain.editAfterNavigation) {
-        //     this.domain.editAfterNavigation = false;
-        //     this.dataModified();
-        // }
 
         if (this.uiRouter.globals.current.name?.includes('rsktypeuiconfig')) {
             this.isFromUIConfig = true;
@@ -150,7 +145,7 @@ export class RskProcessingComponent extends RiskManagementCommonController imple
         // this.initAttachmentBars();
         this.loadUILayout().then(()=> {
             this.disableAllValidationIcons();
-            this.initAttachmentBars();
+            this.initAttachmentBars(); // TODO: may need to call this method before loadUILayout() method
             this.initUISortingOptions();
             uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(this.adminDrawerView);
             uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(this.standardView);
@@ -245,7 +240,7 @@ export class RskProcessingComponent extends RiskManagementCommonController imple
     }
 
     assignTypeCodeChangeEvent(): void {
-        uiLayoutUtils.assignTypeCodeChangeEvent(this.getCombinedArrayOfAllSection(), this.updateRskType);
+        uiLayoutUtils.assignTypeCodeChangeEvent(this.getCombinedArrayOfAllSection(), this.updateRskType.bind(this));
     }
 
     updateRskType(): void {
@@ -288,7 +283,7 @@ export class RskProcessingComponent extends RiskManagementCommonController imple
         return Promise.resolve({} as LoadLayoutResponseDTO);
     }
 
-    processUILayoutString(uiLayoutObj) {
+    processUILayoutString(uiLayoutObj: any): void {
         let allSavedElements: Map<string|number, TipQaUiElement> = uiLayoutUtils.createAndLoadLookUpMap([ uiLayoutObj.adminDrawerView, uiLayoutObj.standardView ]);
         let allDefaultElements: Map<string|number, TipQaUiElement> = uiLayoutUtils.createAndLoadLookUpMap([ this.adminDrawerView, this.standardView ]);
         let viewList: string[] = [ 'adminDrawerView', 'standardView' ];
@@ -309,7 +304,7 @@ export class RskProcessingComponent extends RiskManagementCommonController imple
         let adminDrawerView: TipQaUiElement[] = uiLayoutUtils.getViewWithoutDataSources(this.adminDrawerView);
         let standardView: TipQaUiElement[] = uiLayoutUtils.getViewWithoutDataSources(this.standardView);
         let uiLayout = { "adminDrawerView": adminDrawerView, "standardView": standardView };
-        let uiLayoutString = JSON.stringify(uiLayout);
+        let uiLayoutString: string = JSON.stringify(uiLayout);
 
         let params: SaveLayoutRequestDTO = {
             "loginId":      this.userData.loginId,
@@ -323,7 +318,7 @@ export class RskProcessingComponent extends RiskManagementCommonController imple
         super.saveUILayout(params).then(result => {
             if (result.message) {
                 let warningMessage: string = this.getVariMessage("ERROR_SAVING_UI_LAYOUT") + result.message;
-                this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
+                this.showMessageBox(warningMessage, MESSAGE_DIALOG_BOX.OK);
             }
         });
     }
@@ -393,7 +388,7 @@ export class RskProcessingComponent extends RiskManagementCommonController imple
     loadMemoTextOfProcessingTab(): void {
         this.rskRecord.processingComment = null;
         this.getMemoTextByMtsn(this.rskRecord.processingMtsn).then(data => {
-            this.rskRecord.processingComment = data.text;
+            this.rskRecord.processingComment = data?.text;
         });
     }
 
@@ -424,15 +419,15 @@ export class RskProcessingComponent extends RiskManagementCommonController imple
 
         this.riskManagementService.saveOrUpdateRskRecord(rskRecordParams).subscribe(data => {
             $log.info('Received: ', data);
-            let message: string = data.message;
+            let message: string = data?.message;
             if (message) {
-                if (data.validationFailed) {
+                if (data?.validationFailed) {
                     this.handleValidationErrors(message);
                 } else {
                     this.showWarningMessage(message);
                 }
             } else {
-                this.saveDataCompleted(data.rskData, data.rskListRow, rskRecordParams.isCreating);
+                this.saveDataCompleted(data?.rskData, data?.rskListRow, rskRecordParams.isCreating);
                 this.subscribeForRecordLockNotification();
                 this.rskRecord = lodash.cloneDeep(this.domain.getRskRecord());
                 this.saveCustomElementsData(this.domain.getRskRecord())
@@ -662,7 +657,7 @@ export class RskProcessingComponent extends RiskManagementCommonController imple
             this.rskProcessingService.validateAssignToData(params).subscribe(data =>{
                 if (data.message) {
                     if (data.message.includes("INVALID")) {
-                        this.messageDialogBoxService.show(this.getVariMessage('THE_LOGIN_ID_OR_APPROVAL_GROUP_ENTERED_IS_NOT_VALID'), MESSAGE_DIALOG_BOX.OK).then(() => {
+                        this.showMessageBox(this.getVariMessage('THE_LOGIN_ID_OR_APPROVAL_GROUP_ENTERED_IS_NOT_VALID'), MESSAGE_DIALOG_BOX.OK).then(() => {
                             setTimeout(() => {
                                 $("#owner").trigger('focus');
                             }, 100);

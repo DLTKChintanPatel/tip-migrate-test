@@ -3,12 +3,11 @@ import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
 import { UIRouterModule } from "@uirouter/angular";
 import { DxHtmlEditorModule, DxTextBoxModule } from "devextreme-angular";
-import { DmTaskCodeFindFormModule } from "../../common/findFormAngular/dmTaskCodeFindForm/dmTaskCodeFindForm.module";
 import { ReassigneeFindFormModule } from "../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.module";
 import { TipInfoDrilldownModule } from "../../common/tipInfoDrilldown/tipInfoDrilldown.module";
 import { TipZoomMemoFormModule } from "../../common/tipZoomMemoForm/tipZoomMemoForm.module";
 import { GridModule } from "../../tipBasicComponents/grid/grid.module";
-import { TipAttachmentBarModule } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
+import { TipLinkedCaCreationPromptModule } from "../../tipProcessComponents/tip-linked-ca-creation-prompt/tip-linked-ca-creation-prompt.module";
 import { RskTaskPlanComponent } from "./rskTaskPlan.component";
 import { rskTaskPlanState } from "./rskTaskPlan.state";
 
@@ -17,13 +16,12 @@ import { rskTaskPlanState } from "./rskTaskPlan.state";
         CommonModule,
         FormsModule,
         GridModule,
+        DxHtmlEditorModule,
+        DxTextBoxModule,
         TipZoomMemoFormModule,
         TipInfoDrilldownModule,
         ReassigneeFindFormModule,
-        DmTaskCodeFindFormModule,
-        DxHtmlEditorModule,
-        DxTextBoxModule,
-        TipAttachmentBarModule,
+        TipLinkedCaCreationPromptModule,
         UIRouterModule.forChild({
           states: [ rskTaskPlanState ]
         }),
