@@ -1,4 +1,4 @@
-// LINT_TAG AD4B22A212EA85968328E57C8E85DBF2AFE364087E188279319C411C74CF4C1C
+// LINT_TAG A02B3DC4B99BA82F29D46972C1F147142345CF690B4B699A3064424216C95F95
 'use strict';
 import $log from 'hlog';
 import AuditProcessController from '../auditProcess.controller';
@@ -2865,7 +2865,7 @@ class AuditResultController extends AuditProcessController {
 
     deleteCriteria() {
         $log.info("deleteCriteria");
-        if (!this.objectIsEmpty(this.selRowData) && this.selRowData.amResult && this.selRowData.amResult.amResultPk && (this.selRowData.amResult.critType == 'X' || this.selRowData.amResult.critType == 'Inserted')) {
+        if (!this.objectIsEmpty(this.selRowData) && this.selRowData.amResult && this.selRowData.amResult.amResultPk && (this.selRowData.amResult.critType == 'X' || this.selRowData.amResult.critType == 'I')) {
             this.messageDialogBoxService.show("DELETE_RECORD_CONFIRM", this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     let params = {

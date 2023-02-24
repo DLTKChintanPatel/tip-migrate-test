@@ -7,7 +7,7 @@
                 <button class="btn btn-default" ng-disabled="vm.addressEdited || !vm.hasNext()" ng-click="vm.next()"><i class="glyphicon glyphicon-chevron-right noMargin"></i></button>
                 <button class="btn btn-default" ng-disabled="vm.addressEdited || !vm.hasNext()" ng-click="vm.last()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
                 <button class="btn btn-default" ng-disabled="vm.addressEdited || vm.isSmAddressViewOnly" ng-click="vm.createAddress()"><span class="glyphicon glyphicon-plus"></span></button>
-                <button class="btn btn-default" ng-disabled="vm.isSmAddressViewOnly || vm.addressEdited || vm.smRecord.useForReports == 'T'" ng-click="vm.clickDeleteAddress()"><span class="glyphicon glyphicon-minus"></span></button>
+                <button class="btn btn-default" ng-disabled="!vm.canDelete() || vm.disableDelete " ng-click="vm.clickDeleteAddress()"><span class="glyphicon glyphicon-minus"></span></button>
             </span>
         </div>
         <div class="row" ng-if="vm.activateBySiteCode && !vm.isFromSupplierCategoryUIConfig">
@@ -15,7 +15,7 @@
                 <!-- <button class="btn btn-default" ng-disabled="vm.isSmAddressViewOnly || vm.addressEdited" ng-click="vm.createAddress()"><span class="glyphicon glyphicon-plus"></span></button> -->
                 <!-- <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.createAddress()" ng-hide="vm.isSmAddressViewOnly">{{vm.vari[0].NEW}}</button> -->
                 <button class="btn btn-default" ng-disabled="vm.isSmAddressViewOnly || vm.addressEdited" ng-click="vm.createAddress()"><span class="glyphicon glyphicon-plus"></span></button>
-                <button class="btn btn-default" ng-disabled="vm.isSmAddressViewOnly || vm.addressEdited || vm.smRecord.useForReports == 'T'" ng-click="vm.clickDeleteAddress()"><span class="glyphicon glyphicon-minus"></span></button>
+                <button class="btn btn-default" ng-disabled="vm.isSmAddressViewOnly || vm.addressEdited || vm.smRecord.useForReports == 'T'" ng-click="vm.clickDeleteAddressActivateBySiteCode()"><span class="glyphicon glyphicon-minus"></span></button>
             </span>
         </div>
         <div class="row" ng-hide="!vm.isFromSupplierCategoryUIConfig">
