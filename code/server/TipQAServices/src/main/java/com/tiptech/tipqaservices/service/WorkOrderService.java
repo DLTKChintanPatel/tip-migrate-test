@@ -3282,31 +3282,7 @@ public class WorkOrderService {
         if ((instructions == null || instructions.isEmpty()) && stepIsAlreadyRelatedToTheToWorkOrder) {
             return false;
         }
-        boolean cloneOnlyGenericInstructions = false; // instructions with PN = N/A or NULL
-        boolean cloneOnyInstructionsMatchedWithTargetPlan = false;
-        if(step.getPlanNumber() == 0L) { // if plan 0 operation code, ref: TQ-2534
-            for(SnSpecInstructions inst : instructions) {
-                if(inst.getPartNumber() != null
-                        && workOrder.getPartNumber() != null // should not be a case; might happen if the toPlan is a mock object
-                        && inst.getPartNumber().equals(workOrder.getPartNumber())) {
-                    cloneOnyInstructionsMatchedWithTargetPlan = true;
-                    break;
-                }
-            }
-            cloneOnlyGenericInstructions = !cloneOnyInstructionsMatchedWithTargetPlan;
-        }
         for(SnSpecInstructions instruction:instructions) {
-
-            if (cloneOnlyGenericInstructions && manufacturingPlanService.isGenericSpecificInstruction(instruction)) {
-                continue;
-            }
-            if (cloneOnyInstructionsMatchedWithTargetPlan
-                    && (instruction.getPartNumber() == null || snSetup.getSubstPartNumber().equals(instruction.getPartNumber())
-                    || (!instruction.getPartNumber().equals(workOrder.getPartNumber())))
-            ) {
-                continue;
-            }
-
             ZNextId zNextIdStepSN = workOrderDAO.getNext("SN_SPEC_INSTRUCTIONS", instruction.getBusinessUnit(), "SPEC_INST_SN");
             SnSpecInstructions instCopy = new SnSpecInstructions();
             BeanUtils.copyProperties(instruction, instCopy);
