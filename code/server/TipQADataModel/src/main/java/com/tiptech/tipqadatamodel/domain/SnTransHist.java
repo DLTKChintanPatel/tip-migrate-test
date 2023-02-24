@@ -105,6 +105,7 @@ public class SnTransHist  extends DomainBase {
      protected String supervisor;
      protected Long commentsMtsn; 
      protected String batchNumber;
+     private Long mfgPercentageCmplt;
      
      // Non Db fields
      protected String commentText;
@@ -881,6 +882,14 @@ public class SnTransHist  extends DomainBase {
 
     public void setBatchNumber(String batchNumber) {
         this.batchNumber = batchNumber;
+    }
+
+    public Long getMfgPercentageCmplt() {
+        return mfgPercentageCmplt;
+    }
+
+    public void setMfgPercentageCmplt(Long mfgPercentageCmplt) {
+        this.mfgPercentageCmplt = mfgPercentageCmplt;
     }
 
     @Override
