@@ -25,6 +25,8 @@ import { WorkOrderFindFormModule } from "../../common/findFormAngular/workOrderF
 import { TipInfoDrilldownModule } from "../../common/tipInfoDrilldown/tipInfoDrilldown.module";
 import { TipZoomMemoFormModule } from "../../common/tipZoomMemoForm/tipZoomMemoForm.module";
 import { TipAttachmentBarModule } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
+import { TipQaUiModule } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.module";
+import { TipUiSortableModule } from "../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.module";
 import { TipValidationTypeInfoModule } from "../../tipBasicComponents/tip-validation-type-info/tip-validation-type-info.module";
 import { TipAuditTrailModule } from "../../tipProcessComponents/tip-audit-trail/tip-audit-trail.module";
 import { RiMaintenanceIdentification } from "./riMaintenanceIdentification.component";
@@ -67,6 +69,8 @@ import { RiMaintenanceIdentificationState } from "./riMaintenanceIdentification.
     PartCriticalityFindFormModule,
     TipAuditTrailModule,
     TipValidationTypeInfoModule,
+    TipUiSortableModule,
+    TipQaUiModule
 
 
 

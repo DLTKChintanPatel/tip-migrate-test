@@ -332,7 +332,11 @@ export class RiMaintenanceComponent extends RiMaintenanceCommonController implem
 
     doCreateRecord() {
         if (this.createInspOrigin != 'S') {
-            this.tipSharedService.uiRouter.stateService.go('app.rimaintenance.rimaintenanceidentification', { "createNewRecord": true, "createInspOrigin": this.createInspOrigin }, { "reload": true });
+            let params: any ={
+                "createNewRecord": true,
+                "createInspOrigin": this.createInspOrigin
+            };
+            this.tipSharedService.uiRouter.stateService.go('app.rimaintenance.rimaintenanceidentification', params, { "reload": true });
         } else {
             this.findFormLoaded.tipsourcecreate = true;
             setTimeout(() => {

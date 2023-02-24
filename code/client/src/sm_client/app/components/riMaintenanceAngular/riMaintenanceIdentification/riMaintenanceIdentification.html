@@ -22,8 +22,7 @@
                             connectWith="#RIIdentificationParentId .tipitem" 
                             className="row tipitem margin-betn-divs"
                             [(list)]="revisionView"
-                            [options]="sortableOptionsRevisionView"
-                            *ngIf="isFromRiUIConfig || (revisionView && revisionView.length > 0)">
+                            [options]="sortableOptionsRevisionView">
                             <div *ngFor="let element of revisionView"
                                 class="tip-ui-sortable-item"
                                 [ngClass]="{'form-group  col-xs-12 col-sm-6 col-md-4 col-lg-4': element.isVisible}" >
@@ -35,6 +34,7 @@
                 </fieldset>
             </div>
         </div>
+          <!-- *ngIf="isFromRiUIConfig || (revisionView && revisionView.length > 0)"> -->
         <!-- <tipadminuidrawer ng-show="isFromRiUIConfig && userData.isWebAdmin" sortable-obptions="sortableOptionsRIDrawer"
             elements-array="RIDrawerView" lang="vari[0]" is-visible="true"></tipadminuidrawer> -->
             <tip-admin-ui-drawer 
@@ -65,6 +65,7 @@
             <div style="clear: both;"></div>
         </tip-ui-sortable>
         </div>
+            <!-- *ngIf="isFromRiUIConfig || (criticalView && criticalView.length > 0)"> -->
         <!-- <div ng-include="'./app/common/html/global/validationTypeInfo.html'" ng-show="isFromRiUIConfig && userData.isWebAdmin"></div> -->
         <tip-validation-type-info [vari]="vari" *ngIf="isFromRiUIConfig && userData.isWebAdmin"></tip-validation-type-info>
     </div>
@@ -109,7 +110,7 @@
 <tip-customer-find-form [lang]="vari[0]" *ngIf="customerFindForm.componentLoaded" (onOkClicked)="customerFindFormGridClickOK($event)"></tip-customer-find-form>
 <tip-alternate-part-find-form [lang]="vari[0]" *ngIf="alternateFindForm.componentLoaded" (onOkClicked)="alternatePartGridClickOK($event)"></tip-alternate-part-find-form>
 <tip-login-id-find-form [lang]="vari[0]" (onOkClicked)="loginIdFindFormGridClickOK($event)"></tip-login-id-find-form>
-<tip-manufacturer-find-form [lang]="lang" *ngIf="manufacturerFindForm.componentLoaded" (onOkClicked)="manufacturerFindFormGridClickOK($event)"></tip-manufacturer-find-form>
+<tip-manufacturer-find-form [lang]="vari[0]" *ngIf="manufacturerFindForm.componentLoaded" (onOkClicked)="manufacturerFindFormGridClickOK($event)"></tip-manufacturer-find-form>
 <tip-work-order-find-form [lang]="vari[0]" *ngIf="workOrderFindForm.componentLoaded" (onOkClicked)="selectWorkOrderFind($event)"></tip-work-order-find-form>
 <tip-commodity-find-form [lang]="vari[0]" *ngIf="commodityFindForm.componentLoaded" (onOkClicked)="commodityFindFormGridClickOK($event)"></tip-commodity-find-form>
 <tip-factory-find-form [lang]="vari[0]" *ngIf="factoryFindForm.componentLoaded" (onOkClicked)="factoryFindFormGridClickOK($event)"></tip-factory-find-form>
