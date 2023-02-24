@@ -10,12 +10,10 @@ import { TipSharedService } from './../../../../../sharedTools/tipSharedService.
 import { dateToFrmtDateDetailed } from 'src/sm_client/app/utils/dateUtils';
 import { FmeTypeDomain } from './fmeType.domain';
 import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
-import { GetNotificationTemplateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/getNotificationTemplateRequestDTO.model';
 import { FmeTypeSaveOrUpdateRequestDTO } from './../../../../../common/dataservice/dto/fmeTypeSaveOrUpdateRequestDTO.model';
 import { FmeTypeCommonController } from './fmeTypeCommon.controller';
 import { TipAttachmentBarComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
-import { GNotificationTemplate } from 'src/sm_client/app/common/dataservice/domain/gNotificationTemplate.model';
 import { FmeType } from 'src/sm_client/app/common/dataservice/domain/fmeType.model';
 
 @Component({
@@ -221,9 +219,7 @@ export class FmeTypeComponent extends FmeTypeCommonController implements OnInit,
                         }
                     } else {
                         this.record = lodash.cloneDeep(data.fmeType);
-                        // data.fmeType.dateModified = dateToFrmtDateDetailed(data.fmeType.dateModified);
                         this.record.dateModified = dateToFrmtDateDetailed(data.fmeType.dateModified);
-                        // this.domain.currentSelectedRecordOriginalData = data.fmeType;
                         this.domain.currentSelectedRecordOriginalData = this.record;
                         this.convertDataForUi(this.domain.currentSelectedRecordOriginalData);
                         this.domain.currentSelectedRecord = lodash.cloneDeep(this.domain.currentSelectedRecordOriginalData);
@@ -332,8 +328,6 @@ export class FmeTypeComponent extends FmeTypeCommonController implements OnInit,
             "typeOrder":                 null,
             "autoAssignAuthorWa":        false,
             "autoAssignAuthorWcl":       false,
-            // "approveAssignmnt":          null,
-            // "waitClsAssignmnt":          null,
             "alwVdFromNew":              true,
             "alwVdFromWp":               true,
             "alwVdFromWa":               true,
@@ -446,7 +440,7 @@ export class FmeTypeComponent extends FmeTypeCommonController implements OnInit,
                             .then(() => this.domain.saveDataWarningModalActive = false);
                     }
                     doLogout = false; 
-                } else if (this.tipSharedService.uiRouter.globals.current.name.includes('fmetypecomments')) {          //TODO: it was: this.$state.current.name.includes('fmetypecomments')
+                } else if (this.tipSharedService.stateInfoService.getCurrentState().includes('fmetypecomments')) {      
                     if (!this.hasSavedAttachmentBars) {
                         let goingToState = transitionInfo.goingToState;
                         let goingToStateParams = transitionInfo.goingToStateParams;
@@ -459,7 +453,6 @@ export class FmeTypeComponent extends FmeTypeCommonController implements OnInit,
                 if (!transitionInfo.goingToState.includes("app.fmetype")) {
                     this.domain.fmeTypeGridData = [];
                 }
-                // doLogout = false; 
                 break;
         }
         return doLogout;
