@@ -102,6 +102,8 @@ export class RiMaintenanceDomain extends EventQueueService<RiMaintenanceDomainEv
     partFamilyFindForm = new LazyLoadedChildHelper<PartFamilyFindFormComponent>();
     partGroupFindForm = new LazyLoadedChildHelper<PartGroupFindFormComponent>();
     //keyDataManufacturerFindForm = new LazyLoadedChildHelper<KeyDataManu>();
+
+    allAttachmentBarComponent: TipAttachmentBarComponent[];
     constructor() {
         super();
         this.isScreenReadOnly = true;
@@ -113,6 +115,7 @@ export class RiMaintenanceDomain extends EventQueueService<RiMaintenanceDomainEv
         // Query Check boxes
         this.queryCheckBoxData = {};
         this.clearQueryCheckBoxData();
+        this.allAttachmentBarComponent =[];
 
         this.clear();
     }

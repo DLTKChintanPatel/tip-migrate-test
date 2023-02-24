@@ -196,7 +196,7 @@ export class RiMaintenanceIdentification extends RiMaintenanceCommonController i
     zoomElement: TipQaUiElement;
     @ViewChild(TipAdminUiDrawerComponent) adminUiDrawer: TipAdminUiDrawerComponent;
 
-
+    stateParams:any;
 
 
     constructor(riMaintenanceIdentificationService: ReceivingInspectionIdentificationService, riMaintenanceDomain:RiMaintenanceDomain, riMaintenanceService: ReceivingMaintenanceService, riParametersDomain: RiParametersDomain, tipSharedService:TipSharedService) {
@@ -212,6 +212,7 @@ export class RiMaintenanceIdentification extends RiMaintenanceCommonController i
     ngOnInit(): void {
         super.onInit();
         this.isFromRiUIConfig = false;
+        this.stateParams = this.tipSharedService.uiRouter.globals.params;
         if (this.tipSharedService.stateInfoService.stateInfo.currentState.includes('uiconfiguration')) {
             this.isFromRiUIConfig = true;
             this.domain.clear();
@@ -262,8 +263,8 @@ export class RiMaintenanceIdentification extends RiMaintenanceCommonController i
         });
         this.initializeUILayout();
 
-        if (this.tipSharedService.stateInfoService.stateInfo.currentStateParams?.createNewRecord && this.tipSharedService.stateInfoService.stateInfo.currentStateParams?.createInspOrigin) {
-            this.actuallyCreateNewRecord(this.tipSharedService.stateInfoService.stateInfo.currentStateParams.createInspOrigin);
+        if (this.stateParams?.createNewRecord && this.stateParams?.createInspOrigin) {
+            this.actuallyCreateNewRecord(this.stateParams.createInspOrigin);
         }
 
         if (this.domain.recordNew || !this.objectIsEmpty(this.domain.currentSelectedRI)) {
@@ -274,7 +275,7 @@ export class RiMaintenanceIdentification extends RiMaintenanceCommonController i
         //this.handleAdminUIPaneOpenClose("RIIdentificationParentId", displayAdminPane);
         
 
-        if (this.tipSharedService.stateInfoService.stateInfo.currentStateParams?.focusId) {
+        if (this.stateParams?.focusId) {
             setTimeout(() => {
                 $(`#${this.tipSharedService.stateInfoService.stateInfo.currentStateParams.focusId}`).focus();
             }, 500);
@@ -2611,9 +2612,8 @@ export class RiMaintenanceIdentification extends RiMaintenanceCommonController i
         }, 0);
     }
 
-    selectWorkOrderFind(rowData) {
-       
-        if (rowData && rowData[0].workOrder) {
+    workOrderFindFormGridClickOK(rowData) {
+       if (rowData && rowData[0].workOrder) {
             this.domain.modifiedRiIdentRec.riRecord.workOrder = rowData[0].workOrder;
             this.valueChanged();
         }
@@ -2676,7 +2676,7 @@ export class RiMaintenanceIdentification extends RiMaintenanceCommonController i
             this.focusId = 'supplierPartNumber';
             // angular.element('#alternatePartQuery').modal('show');
             // openAlternatePartFindForm(this, this.domain.modifiedRiIdentRec.riRecord.partNumber);
-            this.alternatePartFindForm.loadComponent().then(element => {
+            this.alternateFindForm.loadComponent().then(element => {
                 element.showFindForm(true, this.domain.modifiedRiIdentRec.riRecord.partNumber);
             })
         }, 0);
@@ -2688,7 +2688,7 @@ export class RiMaintenanceIdentification extends RiMaintenanceCommonController i
             this.focusId = 'mfgPartNumber';
             // angular.element('#alternatePartQuery').modal('show');
             // openAlternatePartFindForm(this, this.domain.modifiedRiIdentRec.riRecord.partNumber);
-            this.alternatePartFindForm.loadComponent().then(element => {
+            this.alternateFindForm.loadComponent().then(element => {
                 element.showFindForm(true, this.domain.modifiedRiIdentRec.riRecord.partNumber);
             })
         }, 0);

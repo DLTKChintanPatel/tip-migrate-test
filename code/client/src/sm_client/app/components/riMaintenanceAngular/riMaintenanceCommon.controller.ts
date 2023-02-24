@@ -51,7 +51,7 @@ export class RiMaintenanceCommonController extends BaseComponentController {
         riMaintenanceDomain: RiMaintenanceDomain, tipSharedService: TipSharedService) {
         super(name, tipSharedService.dataService, tipSharedService.uiRouter, riMaintenanceDomain, tipSharedService);
         this.domain= riMaintenanceDomain;
-        riMaintenanceService: ReceivingMaintenanceService;
+        this.riMaintenanceService= receivingInspectionService;
         this.currentKeyDataResults =  [];
     }
 
@@ -66,7 +66,7 @@ export class RiMaintenanceCommonController extends BaseComponentController {
 
     cancelChanges() {
         //TODO should be return attachmentbar component
-        TipAttachmentBarComponent.cancelAttachmentBars([this.domain.allAttachmentBarSettings]).then(() => {
+        TipAttachmentBarComponent.cancelAttachmentBars(this.domain.allAttachmentBarComponent).then(() => {
             this.domain.cancelChanges();
             this.domain.dispatchEvent('CANCEL_RI_MAINTENANCE_CHANGES');
         });
@@ -74,7 +74,7 @@ export class RiMaintenanceCommonController extends BaseComponentController {
 
     saveChanges() {
         //TODO shuld be return  attachmentbar component
-        TipAttachmentBarComponent.saveAttachmentBars([this.domain.allAttachmentBarSettings]).then(() => {
+        TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBarComponent).then(() => {
             let Promises = [];
             if (this.domain.isIdentificationTabEdited || this.domain.isDateDetailTabEdited || this.domain.isTraceableCodesTabEdited) {
                 let params =lodash.cloneDeep(this.domain.modifiedRiIdentRec);
