@@ -277,7 +277,7 @@ public class MainWindowController {
         costpointViewsVersionLabel.setMinWidth(290);
         costpointViewsVersionLabel.setPrefSize(165 * scaleValue, 35 * scaleValue);
         costpointViewsVersionLabel.setVisible(false);
-        costpointViewsVersionLabel.setText("Costpoint Views Compatibility Version:   1.2");
+        costpointViewsVersionLabel.setText("Costpoint Views Compatibility Version:   1.3");
 
         costpointCloudLabel = new Label();
         costpointCloudLabel.setAlignment(Pos.CENTER_RIGHT);
