@@ -1,4 +1,4 @@
-// LINT_TAG FBECBAE493A8B311D65C11D0895DC7AEC13E08671EB9EB1B7EF9C57266412F4D
+// LINT_TAG 6312904104A360A331919D45A92438193A58A8E6F187A62387CC3CBF78CC88D9
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -5779,7 +5779,7 @@ class ShopFloorExecutionController extends ComponentController {
             "routeRev":                   operationStepObj.routeRev,
             "partNumber":                 workOrderObj.partNumber,
             "partRevision":               workOrderObj.partRevision,
-            "dateCodeQuantity":           this.completionQty,
+            "dateCodeQuantity":           this.completionQty == null ? 0 : this.completionQty,
             "hostOrganization":           workOrderObj.hostOrganization,
             "storedUID":                  workOrderObj.storedUID ? workOrderObj.storedUID : "",
             "concatenatedUID":            workOrderObj.concatenatedUid ? workOrderObj.concatenatedUid : "",
@@ -6062,7 +6062,7 @@ class ShopFloorExecutionController extends ComponentController {
         let launchExternalType = this.objectIsEmpty(groupManagementInfo) ? this.domain.currentOperationInfo.operation.launchExternalType : groupManagementInfo.launchExternalType;
         let reqSfeWitness = this.objectIsEmpty(groupManagementInfo) ? this.domain.currentOperationInfo.woOperationStepRecord.reqSfeWitness : groupManagementInfo.reqSfeWitness;
         if (this.isFromPartialComplete && (!completionQty || completionQty <= 0)) {
-            deferred.reject(true);
+            deferred.resolve();
         } else if (!completionQty || completionQty <= 0) {
             angular.element("#sfeCompletePartialBatchSelctionPrompt").modal("hide");
             this.warningMessage = this.vari[0].QTY_TO_COMPLETE_CANNOT_BE_BLANK_ZERO;
@@ -14742,7 +14742,7 @@ class ShopFloorExecutionController extends ComponentController {
                         this.domain.serialNumbers = this.domain.notCompletedSerials;
                     }
                 }
-                if (this.domain.serialNumbers && this.domain.serialNumbers.length == 1 && this.getOrderQtyOfGroupOrWorkOrder() == 1) {
+                if (this.domain.serialNumbers && this.domain.serialNumbers.length == 1 && this.getOrderQtyOfGroupOrWorkOrder() == 1 && !isFromPartialComplete) {
                     this.snCompletionRightAllBeforeLoadingModal();
                 }
                 this.storeTempSNsForPartialCompleteModal();
@@ -15681,7 +15681,7 @@ class ShopFloorExecutionController extends ComponentController {
         let isStepAlreadyReversedFromComplete = this.getIsStepAlreadyReversedFromComplete(this.domain.selectedGroupManagementWoTabListingRow);
         return ((this.enableCustomDataCapture || (this.domain.fromSfeInstruction && this.domain.sfeInstEnableCustomDataCapture))
             && (this.objectIsEmpty(this.domain.currentSelectedBatch) || this.domain.currentSelectedBatch.status == 'C')
-            || this.domain.batchLockedByOther) || groupManagementAdditionalCond || orderQuantity == 1 || isStepAlreadyReversedFromComplete;
+            || this.domain.batchLockedByOther) || groupManagementAdditionalCond || (!this.isFromPartialComplete && orderQuantity == 1) || isStepAlreadyReversedFromComplete;
     }
 
     setEditInfoInSpcDataGrid(element, index) {
