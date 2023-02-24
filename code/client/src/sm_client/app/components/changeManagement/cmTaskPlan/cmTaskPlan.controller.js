@@ -709,7 +709,7 @@ class CmTaskPlanController extends ChangeManagementController {
 
         let nullFields = [
             "parentTpsn", "dateCompleted", "completedBy", "dateInspected", "inspectedBy", "dateModified",
-            "assignTo", "dateActionDue", "dateExtended", "extendedBy", "nextEscDate", "lastEscLoginid",  "organization"
+             "dateActionDue", "dateExtended", "extendedBy", "nextEscDate", "lastEscLoginid",  "organization"
         ];
 
         for (let i = 0; i < selectedRows.length; i++) {
@@ -721,6 +721,7 @@ class CmTaskPlanController extends ChangeManagementController {
                 "whoModified":           this.userData.loginId,
                 "taskSequence":          ++lastSequence,
                 "taskPlanMtsn":          selectedRows[i].taskPlanMtsn,
+                "assignTo":              selectedRows[i].assignTo,
                 "attachGrpTaskPlan":     selectedRows[i].attachGrpTaskPlan,
                 "isTaskPlanTextRevised": this.isNullOrEmpty(selectedRows[i].taskPlanMtsn) ? "F" : "T",
                 "taskPlanText":          null,
