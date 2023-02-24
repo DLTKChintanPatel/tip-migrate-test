@@ -20,7 +20,7 @@ import { ActionCodeDeleteOrReactivateRequestDTO } from './dto/actionCodeDeleteOr
 import { ActionCodeListRequestDTO } from './dto/actionCodeListRequestDTO.model';
 import { ActionCodeListResponseDTO } from './dto/actionCodeListResponseDTO.model';
 import { BaseDTO } from './dto/baseDTO.model';
-import lodash from "lodash";
+import lodash, { List } from "lodash";
 import { MemoRequestDTO } from './dto/memoRequestDTO.model';
 import { MemoResponseDTO } from './dto/memoResponseDTO.model';
 import { ActionCodeUpdateResponseDTO } from './dto/actionCodeUpdateResponseDTO.model';
@@ -2294,6 +2294,9 @@ import { GtTransSaveResponseDTO } from './dto/gtTransSaveResponseDTO.model';
 import { GtAssetTransactionsResponseDTO } from './dto/gtAssetTransactionsResponseDTO.model';
 import { GtCustTransRequestDTO } from './dto/gtCustTransRequestDTO.model';
 import { GtCustTransResposesListDTO } from './dto/gtCustTransResposesListDTO.model';
+import { SupplierRecoveryRequestDTO } from './dto/supplierRecoveryRequestDTO.model';
+import { SupplierRecoveryList } from './dto/supplierRecoveryList.model';
+import { SupplierRecoveryDocTypeResponseDTO } from './dto/supplierRecoveryDocTypeResponseDTO.model';
 
 
 const HTTP = new WeakMap();
@@ -2317,10 +2320,12 @@ export class AngularDataService {
     sfeOperationQuickGridData: any[];
 
     customElementIdCache: any;
+    systemDelimiter: string;
     constructor(private http: HttpClient, dataService: DataService) {
         this.dataService = dataService;
         this.http = http;
         this.customElementIdCache = {};
+        this.systemDelimiter = '';
     }
 
     getBaseApiUrl() {
@@ -9909,6 +9914,22 @@ export class AngularDataService {
 
     listAssetTransaction(params: GtCustTransRequestDTO) {
         return this.doPut<GtCustTransResposesListDTO>("cm/getGtCustTransList", params);
+    }
+
+    getSystemDelimiter() {
+        if (this.systemDelimiter && this.systemDelimiter.length == 0) {
+            // TODO eventually get this from db settings
+            this.systemDelimiter = ",";
+        }
+        return this.systemDelimiter;
+    }
+
+    getSupplierRecovery(params: SupplierRecoveryRequestDTO) {
+        return this.doPut<SupplierRecoveryList>('supplierMaster/supplierRecoveryList', params);
+    }
+
+    getSupplierRecoveryDocumentTypeList(params: BaseRequestDTO) {
+        return this.doPut<List<SupplierRecoveryDocTypeResponseDTO>>('supplierMaster/getSupplierRecoveryDocumentTypeList', params);
     }
 
 }
