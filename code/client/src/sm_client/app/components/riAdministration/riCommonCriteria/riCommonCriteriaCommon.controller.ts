@@ -2,7 +2,7 @@ import { MessageDialogBoxAngularService } from './../../messageDialogBoxAngular/
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import BaseComponentController from "../../baseComponent.controller"
 import { MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
-import { RiCommonCriteriaDomain } from './riCommonCriteria.domain';
+import { ExtendedRiCommCrit, RiCommonCriteriaDomain } from './riCommonCriteria.domain';
 import { RiCommCrit } from 'src/sm_client/app/common/dataservice/domain/riCommCrit.model';
 import { RiCommonCriteriaService } from './riCommonCriteria.service';
 import { RiCriteriaReqToolListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/riCriteriaReqToolListRequestDTO.model';
@@ -43,7 +43,7 @@ export class RiCommonCriteriaCommonController extends BaseComponentController {
         return data;
     }
 
-    getRequiredToolsGridList(record): void {
+    getRequiredToolsGridList(record: ExtendedRiCommCrit): void {
         let params: RiCriteriaReqToolListRequestDTO = {
             "critSn":       record.critSn,
             "critCode":     record.critCode,

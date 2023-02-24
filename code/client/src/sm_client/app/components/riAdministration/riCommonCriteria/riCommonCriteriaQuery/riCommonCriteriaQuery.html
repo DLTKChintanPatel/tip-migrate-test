@@ -4,7 +4,7 @@
         <div class="col-sm-12 col-md-12">
             <div class="pull-right">
                 <div>
-                    <div dx-check-box='{value: false, text: vari[0].INCLUDE_CHILD_BU}' class="dx-check-box-font-fix" [hidden]="!(userData.consolidatedSecurityGroup.allowQueryLbuCodeMaint == 'T' && userData.businessUnitObj.buIsMasterBu == 'T')" [(ngModel)]="domain.includeChildBu"></div>
+                    <div dx-check-box='{value: false, text: vari[0].INCLUDE_CHILD_BU}' class="dx-check-box-font-fix" name="none" [hidden]="!(userData.consolidatedSecurityGroup.allowQueryLbuCodeMaint == 'T' && userData.businessUnitObj.buIsMasterBu == 'T')" [(ngModel)]="domain.includeChildBu"></div>
                 </div>
                 <button class="btn btn-default" (click)="initializeVariables()">{{ vari[0].CLEAR }}</button>
                 <button class="btn btn-primary" (click)="performQuery()">{{ vari[0].OK }}</button>
@@ -47,7 +47,7 @@
                     <label class="wrap-lablel" style="float: right;" [attr.title]="vari[0].DATE_REVISED_FROM">{{vari[0].DATE_REVISED_FROM}}</label>
                 </div>
                 <div class="col-md-7 col-sm-6">
-                    <input type="date" max="9999-12-31" class="form-control" [(ngModel)]="domain.queryObject.revisedDateFrom"
+                    <input type="date" max="9999-12-31" class="form-control" [(ngModel)]="domain.queryObject.revisedDateFrom" name="none"
                     (focus)="helpModalListener(vari[0].DATE_REVISED_FROM, 'Date_Revised_or_Date_Reviewed', '5e129b86ca881ae90c3d6c0b87b63c8e1d43f1d51afb538dd98691a0a0c542e7:3')" >
                 </div>
             </div>
@@ -56,7 +56,7 @@
                     <label class="wrap-lablel" style="float: right;" [attr.title]="vari[0].DATE_REVISED_TO">{{vari[0].DATE_REVISED_TO}}</label>
                 </div>
                 <div class="col-md-7 col-sm-6">
-                    <input type="date" max="9999-12-31" class="form-control" [(ngModel)]="domain.queryObject.revisedDateTo"
+                    <input type="date" max="9999-12-31" class="form-control" [(ngModel)]="domain.queryObject.revisedDateTo" name="none"
                     (focus)="helpModalListener(vari[0].DATE_REVISED_TO, 'Date_Revised_or_Date_Reviewed', '5e129b86ca881ae90c3d6c0b87b63c8e1d43f1d51afb538dd98691a0a0c542e7:4')" >
                 </div>
             </div>
@@ -86,7 +86,7 @@
                 </div>
                 <div class="col-md-2 col-sm-4">
                     <span>
-                        <select class="form-control" [(ngModel)]="domain.queryObject.accountabilityType"
+                        <select class="form-control" [(ngModel)]="domain.queryObject.accountabilityType" name="none"
                         (focus)="helpModalListener(vari[0].ACCOUNTABILITY_TYPE, 'Accountablitity_Type', '5e129b86ca881ae90c3d6c0b87b63c8e1d43f1d51afb538dd98691a0a0c542e7:7')" >
                             <option *ngFor="let select of accountabilityArray" [value]="select">{{select}}</option>
                         </select> 

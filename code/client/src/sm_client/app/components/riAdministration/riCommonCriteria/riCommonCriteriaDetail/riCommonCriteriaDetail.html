@@ -187,8 +187,9 @@
                     <div class="col-md-6 col-sm-6 col-xs-12">
                         <label class="wrap-lablel" style="width:160px;" [attr.title]="vari[0].AQL">{{vari[0].AQL }}</label>
                         <select class="form-control" [(ngModel)]="domain.selectedListRow.aql" (ngModelChange)="dataChanged()" [disabled]="isScreenReadOnly || aqlDisable"
-                        ng-options="temp.aql as temp.aql for temp in aqlArrayList | orderBy: 'order'"
-                        (focus)="helpModalListener(vari[0].AQL, 'AQL', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:19')" ></select>
+                        (focus)="helpModalListener(vari[0].AQL, 'AQL', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:19')" >
+                        <option *ngFor="let temp of levelElementArrayList" [value]="temp.aql">{{temp.aql}}</option>
+                    </select>
                     </div>
                     <div class="col-md-6 col-sm-6 col-xs-12">
                         <label>{{ vari[0].INSPECTION_LEVEL }}</label>
@@ -532,7 +533,7 @@
                     </div>
                     <div class="col-md-6 col-sm-6 col-xs-12">
                         <label class="wrap-lablel" style="width:160px;" [attr.title]="vari[0].MINIMUM_NUMBER_OF_TOOL_REQUIRED">{{vari[0].MINIMUM_DECIMAL_PRECISION }}</label>
-                        <input type="text" validateNumber (ngModelChange)="dataChanged()" id="minDecimalPrecision"
+                        <input type="text" validateNumber (keyup)="precisionDataChanged()" id="minDecimalPrecision"
                         [disabled]="isScreenReadOnly || toleranceControlDisable" [(ngModel)]="domain.selectedListRow.minimumDecimalPrecision"
                         class="form-control" (focus)="helpModalListener(vari[0].MINIMUM_DECIMAL_PRECISION, 'Minimum_Decimal_Precision', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:52')" />                      
                     </div>
@@ -699,14 +700,14 @@
         <div class="modal-body">
             <div class="col-md-6">
                 <label [attr.title]="vari[0].ASSET_NUMBER ">
-                    <input type="radio"  (ngModelChange)="handleAssetType()" [(ngModel)]="searchOnAssetType" ng-checked="searchOnAssetType" value="assetNumber"
+                    <input type="radio"  (ngModelChange)="handleAssetType()" [(ngModel)]="searchOnAssetType" (checked)="searchOnAssetType" value="assetNumber"
                     (focus)="helpModalListener(vari[0].ASSET_NUMBER, 'Asset_Number', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:64')">
                     {{ vari[0].ASSET_NUMBER }}
                 </label>                      
             </div>
             <div class="col-md-6">
                 <label [attr.title]="vari[0].ASSET_FAMILY " >
-                    <input type="radio"  (ngModelChange)="handleAssetType()" [(ngModel)]="searchOnAssetType" ng-checked="searchOnAssetType" value="assetFamily"
+                    <input type="radio"  (ngModelChange)="handleAssetType()" [(ngModel)]="searchOnAssetType" (checked)="searchOnAssetType" value="assetFamily"
                     (focus)="helpModalListener(vari[0].ASSET_FAMILY, 'ASSET_FAMILY', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:65')">
                     {{ vari[0].ASSET_FAMILY }}
                 </label>                      

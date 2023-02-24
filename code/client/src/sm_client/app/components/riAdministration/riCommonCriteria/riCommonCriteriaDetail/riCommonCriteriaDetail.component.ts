@@ -205,13 +205,6 @@ export class RiCommonCriteriaDetail extends RiCommonCriteriaCommonController imp
             this.domain.deleteDisable = false;
         }
 
-        $('#minDecimalPrecision').on('input',  () => {
-            var value = $(this).val();
-            if ((value !== '') && (value.toString().indexOf('.') === -1)) {
-                $(this).val(Math.max(Math.min(Number(value), 6), 1));
-                this.dataChanged();
-            }
-        });
 
 		
         this.riCommonCriteriaHistoryListGridContainer = this.enums.RI_COMMON_CRITERIA_HISTORY_LIST_GRID_CONTAINER;
@@ -306,6 +299,16 @@ export class RiCommonCriteriaDetail extends RiCommonCriteriaCommonController imp
             this.visibleAttachmentBar,
             this.insturctionAttachmentBar,
         ];
+    }
+
+    precisionDataChanged() {
+        if(this.domain.selectedListRow.minimumDecimalPrecision < 1) {
+            this.domain.selectedListRow.minimumDecimalPrecision = 1;
+        }
+        if(this.domain.selectedListRow.minimumDecimalPrecision > 6) {
+            this.domain.selectedListRow.minimumDecimalPrecision = 6;
+        }
+        this.dataChanged();
     }
 
     loadDataOnScreen(): void {
