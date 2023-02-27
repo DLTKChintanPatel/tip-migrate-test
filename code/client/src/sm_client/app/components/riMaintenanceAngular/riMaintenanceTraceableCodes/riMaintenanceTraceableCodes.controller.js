@@ -642,7 +642,7 @@ class ReceivingInspectionTraceableCodesController extends RiMaintenanceControlle
     }
 
     openRiMaintenanceSerialNumberModal() {
-        openRiMaintenanceSerialNumberModal();
+       // openRiMaintenanceSerialNumberModal();
     }
 
     valueChanged() {

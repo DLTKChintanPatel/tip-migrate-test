@@ -52,6 +52,7 @@ export class RiMaintenanceClauseCodeComponent extends RiMaintenanceCommonControl
     gridHelper: GridHelper;
     gridDataSource: TipGridDataSource<any>;
     riMaintenanceClauseCodeListGridConfig: TipGridConfig<any>;
+    
     constructor(public riMaintenanceClauseCodeService: RiMaintenanceClauseCodeService, public receivingInspectionService: ReceivingMaintenanceService,public riMaintenanceDomain:RiMaintenanceDomain,public  tipSharedService:TipSharedService) {
         super("riMaintenanceClauseCode", receivingInspectionService, riMaintenanceDomain, tipSharedService);
         this.domain = riMaintenanceDomain;

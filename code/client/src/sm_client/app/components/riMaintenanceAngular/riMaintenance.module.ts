@@ -24,6 +24,7 @@ import { CustomerFindFormModule } from "../common/findFormAngular/customerFindFo
 import { RiMaintenanceIdentModule } from "./riMaintenanceIdentification/riMaintenanceIdentification.module";
 import { RiMaintenanceDateDetailModule } from "./riMaintenanceDateDetail/riMaintenanceDateDetail.module";
 import { RiMaintenanceClauseCodeModule } from "./riMaintenanceClauseCode/riMaintenanceClauseCode.module";
+import { ReceivingInspectionTraceableCodesModule } from "./riMaintenanceTraceableCodes/riMaintenanceTraceableCodes.module";
 //import { CustomerFindFormModule } from "../common/findFormAngular/customerFindForm/customerFindForm.module";
 
 @NgModule({
@@ -40,6 +41,7 @@ import { RiMaintenanceClauseCodeModule } from "./riMaintenanceClauseCode/riMaint
     RiMaintenanceIdentModule,
     RiMaintenanceDateDetailModule,
     RiMaintenanceClauseCodeModule,
+    ReceivingInspectionTraceableCodesModule,
     GridModule,
     DxHtmlEditorModule,
     TipAttachmentBarModule,
@@ -51,6 +53,7 @@ import { RiMaintenanceClauseCodeModule } from "./riMaintenanceClauseCode/riMaint
     SupplierFindFormModule,
     CommodityFindFormModule,
     CustomerFindFormModule,
+   
  
   ],
   declarations: [ RiMaintenanceComponent ]

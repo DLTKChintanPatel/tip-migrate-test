@@ -450,33 +450,33 @@ export class RiMaintenanceDateDetail extends RiMaintenanceCommonController imple
                 "alignment":    'center',
                 "dataField":    'lotQty',
                 "dataType":     'number',
-                "caption":      lang.LOT_QUANTITY,
+                "caption":      lang["LOT_QUANTITY"],
             },
             {
                 "allowEditing": true,
                 "alignment":    'center',
                 "dataField":    'scheduleDate',
                 "dataType":     'date',
-                "caption":      lang.DATE_SCHEDULED
+                "caption":      lang["DATE_SCHEDULED"]
             },
             {
                 "allowEditing": true,
                 "alignment":    'center',
                 "dataField":    'dateOrgPromised',
                 "dataType":     'date',
-                "caption":      lang.DATE_ORIGINALLY_PROMISED
+                "caption":      lang["DATE_ORIGINALLY_PROMISED"]
             },
             {
                 "allowEditing": true,
                 "alignment":    'center',
                 "dataField":    'hostOrderNumber',
-                "caption":      lang.HOST_ORDER_NUMBER
+                "caption":      lang["HOST_ORDER_NUMBER"]
             },
             {
                 "allowEditing": true,
                 "alignment":    'center',
                 "dataField":    'shipmentNum',
-                "caption":      lang.SHIPMENT_NUMBER
+                "caption":      lang["SHIPMENT_NUMBER"]
             },
         ];
         return columns;

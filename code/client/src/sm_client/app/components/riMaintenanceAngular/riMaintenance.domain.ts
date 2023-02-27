@@ -115,6 +115,12 @@ export class RiMaintenanceDomain extends EventQueueService<RiMaintenanceDomainEv
     currentSelectedClauseCode:any;
     riMaintenanceClauseCodeListData:any;
     currentClauseCodeGridResults:any;
+
+    //Traceable Code
+    currentSelectedTraceableCode:any;
+    currentTraceableCodesGridResults:any;
+    riMaintenanceTraceableCodesListData:any;
+    currentTraceableCodesIndex : number;
     constructor() {
         super();
         this.isScreenReadOnly = true;
@@ -160,7 +166,8 @@ export class RiMaintenanceDomain extends EventQueueService<RiMaintenanceDomainEv
         this.RIIdentDeliveryDateDetailListData = [];
         this.riIdentRec = {};
         this.modifiedRiIdentRec = {
-            "riRecord": {}
+            "riRecord": {},
+            "trace":{}
         };
         this.isIdentificationTabEdited = false;
         this.isDateDetailTabEdtied = false;
@@ -372,6 +379,30 @@ export class RiMaintenanceDomain extends EventQueueService<RiMaintenanceDomainEv
     }
     setCurrentDateDetailRecordIndex(index){
         this.currentDateDetailIndex = index;
+    }
+
+    getOriginalTraceableGridData(){
+        return this.riMaintenanceTraceableCodesListData;
+    }
+
+    getCurrentTraceableGridResults(){
+        return this.currentTraceableCodesGridResults;
+    }
+
+    getCurrentTraceableRecord(){
+         return   this.currentSelectedTraceableCode;
+    }
+    getCurrentTraceableRecordIndex(){
+        return this.currentTraceableCodesIndex;
+    }
+    setCurrentTraceableGridResults(data){
+        this.currentTraceableCodesGridResults=data;
+    }
+    setCurrentTraceableRecord(data){
+        this.currentSelectedTraceableCode=data;
+    }
+    setCurrentTraceableRecordIndex(index){
+        this.currentTraceableCodesIndex= index;
     }
     // Ri Maintenance List Grid Datasource functions end
 
