@@ -138,6 +138,7 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
             businessUnit: this.userData.businessUnit
         };
 	    this.domain.allAttachmentBarSettings = [];
+        this.thisContext = this;
 		this.domain.supplierRestrictionObj = this.getSupplierRestrictionInformation();
 		this.okAction = () => {
 			hideModal('#warningMessCa');
@@ -444,7 +445,7 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
     }
 
     cancelChanges () {
-		TipAttachmentBarComponent.cancelAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+		TipAttachmentBarComponent.cancelAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
             if (this.domain.getIsCaCreating()) {
                 this.showMessageBox(this.getVariMessage('WARN_ON_NAVIGATION'), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(choice => {
                     if (choice == this.enums.MESSAGE_DIALOG_BOX.YES) {

@@ -3,13 +3,15 @@ import {SupplierCommAdminModule} from "./supplierCommAdmin/supplierCommAdmin.mod
 import { LetterDistributionModule } from "./letterDistribution/letterDistribution.module";
 import { ViewMonthlyResultsModule } from "./viewMonthlyResults/viewMonthlyResults.module";
 import { PurchasingDetailModule } from "./angular/purchasingDetail/purchasingDetail.module";
+import { SupplierRecoveryModule } from "./supplierRecovery/supplierRecovery.module";
 
 @NgModule({
     imports: [
         SupplierCommAdminModule,
         LetterDistributionModule,
         ViewMonthlyResultsModule,
-        PurchasingDetailModule
+        PurchasingDetailModule,
+        SupplierRecoveryModule
     ],
     entryComponents: []
 })

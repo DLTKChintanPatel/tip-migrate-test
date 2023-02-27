@@ -64,6 +64,8 @@ export interface CaData extends Omit<CorrectiveActionResponseDTO, "caResults"> {
     isCaUpdating?: boolean;
     isCaCreating?: boolean;
     isCaViewOnly?: boolean;
+    descriptionText?: string;
+    currentDescriptionText?: string;
 }
 
 export type CaDateTypeKeys = 'caDateCreat'| 'caDateReq' | 'caDateEff'| 'caFlwDate'| 'dateModified' | 'flwDateModified'
@@ -123,6 +125,7 @@ export class CorrectiveActionDomain extends EventQueueService<CADomainEvents,any
 	locationCodeList: string[];
     defaultContacts: SupplierContactDTO[] = [];
     infoDrillDown = new LazyLoadedChildHelper<TipInfoDrilldownComponent>();
+	canLoadFollowUpCommentData: boolean;
    
     
     constructor () {

@@ -9,12 +9,12 @@ import 'angular-sanitize';
 import ServerLogMaintenanceService from './ServerLogMaintenance.svc';
 import ServerLogMaintenanceDomain from './ServerLogMaintenance.domain';
 import ServerLogMaintenanceComponent from './ServerLogMaintenance.component';
-import messageDialogBox from '../../../../messageDialogBox/MessageDialogBox';
+import MessageDialogBox from '../../../../messageDialogBox/messageDialogBox';
 
 let ServerLogMaintenance = angular.module('app.serverlogmaintenance', [
     'ui.router',
     'ui.bootstrap',
-    messageDialogBox.name
+    MessageDialogBox.name
 ])
     .config(($stateProvider, $urlRouterProvider) => {
         $urlRouterProvider.otherwise('/');

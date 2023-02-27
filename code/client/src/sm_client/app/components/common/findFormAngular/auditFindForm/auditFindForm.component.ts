@@ -11,7 +11,7 @@ import { FindFormComponent } from '../findForm/findForm.component';
 import { FindFormGridComponent } from '../findForm/findFormGrid/findFormGrid.component';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 
-import { LocationFindFormComponent } from '../locationFindForm/LocationFindForm.component';
+import { LocationFindFormComponent } from '../locationFindForm/locationFindForm.component';
 import { FactoryFindFormComponent } from '../factoryFindForm/factoryFindForm.component';
 import { CustomerFindFormComponent } from '../customerFindForm/customerFindForm.component';
 import { ProgramFindFormComponent } from '../programFindForm/programFindForm.component';
