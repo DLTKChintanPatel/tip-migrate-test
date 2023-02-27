@@ -51,14 +51,14 @@ export class RiCommonCriteriaDetailService {
             {
                 "alignment": 'center',
                 "dataField": 'assetName',
-                "caption":   lang['ASSET_NUMBER_ASSET_FAMILY']
+                "caption":   lang['ASSET_NUMBER_ASSET_FAMILY'],
+                "editCellTemplate": "assetNameEditTemplate",
             },
             {
                 "alignment":    'center',
                 "dataField":    'assetType',
                 "allowEditing": false,
                 "caption":      lang['ASSET_TYPE'],
-                "editCellTemplate": "assetNameEditTemplate",
             } ];
         return columns;
     }

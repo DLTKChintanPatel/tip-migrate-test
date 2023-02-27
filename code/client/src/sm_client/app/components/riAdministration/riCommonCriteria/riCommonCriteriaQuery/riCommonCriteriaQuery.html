@@ -3,8 +3,11 @@
     <div class="row margin-btn-rows">
         <div class="col-sm-12 col-md-12">
             <div class="pull-right">
-                <div>
-                    <div dx-check-box='{value: false, text: vari[0].INCLUDE_CHILD_BU}' class="dx-check-box-font-fix" name="none" [hidden]="!(userData.consolidatedSecurityGroup.allowQueryLbuCodeMaint == 'T' && userData.businessUnitObj.buIsMasterBu == 'T')" [(ngModel)]="domain.includeChildBu"></div>
+                <div [hidden]="!(userData.consolidatedSecurityGroup.allowQueryLbuCodeMaint == 'T' && userData.businessUnitObj.buIsMasterBu == 'T')">
+                    <label>{{vari[0].INCLUDE_CHILD_BU}}</label>
+                    <dx-check-box
+                        [(value)]="domain.includeChildBu">
+                    </dx-check-box>
                 </div>
                 <button class="btn btn-default" (click)="initializeVariables()">{{ vari[0].CLEAR }}</button>
                 <button class="btn btn-primary" (click)="performQuery()">{{ vari[0].OK }}</button>

@@ -302,13 +302,15 @@ export class RiCommonCriteriaDetail extends RiCommonCriteriaCommonController imp
     }
 
     precisionDataChanged() {
-        if(this.domain.selectedListRow.minimumDecimalPrecision < 1) {
-            this.domain.selectedListRow.minimumDecimalPrecision = 1;
+        if(this.domain.selectedListRow.minimumDecimalPrecision) {
+            if(this.domain.selectedListRow.minimumDecimalPrecision < 1) {
+                this.domain.selectedListRow.minimumDecimalPrecision = 1;
+            }
+            if(this.domain.selectedListRow.minimumDecimalPrecision > 6) {
+                this.domain.selectedListRow.minimumDecimalPrecision = 6;
+            }
+            this.dataChanged();
         }
-        if(this.domain.selectedListRow.minimumDecimalPrecision > 6) {
-            this.domain.selectedListRow.minimumDecimalPrecision = 6;
-        }
-        this.dataChanged();
     }
 
     loadDataOnScreen(): void {
@@ -321,7 +323,7 @@ export class RiCommonCriteriaDetail extends RiCommonCriteriaCommonController imp
             { "label": "F - Functional Test", "value": "F" },
             { "label": "P - Product", "value": "P" }
         ];
-        if ( this.domain.selectedListRow ) {
+        if ( this.domain.selectedListRow.critCode ) {
             this.oldMethod = this.domain.selectedListRow.planCode;
             this.oldClassification = this.domain.selectedListRow.classification;
             this.critDate = frmtDateToDate( this.domain.selectedListRow.critDate );
@@ -350,7 +352,7 @@ export class RiCommonCriteriaDetail extends RiCommonCriteriaCommonController imp
         }
         if (!this.domain.recordCreationInProcess) {
             this.manageScreenAccess();
-            setTimeout( function () {
+            setTimeout( () => {
                 this.dataLoading = false;
             }, 300 );
         } else {
