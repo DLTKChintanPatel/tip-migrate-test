@@ -1852,8 +1852,13 @@ public class ShopFloorService {
                     : shopFloorDAO.getSpecificInstructionsInstRel(transHist.get( 0 ), req.getBusinessUnit() , isNull(gWorkOrders) ? req.getPlanNumber() : null, isNull(gWorkOrders) ? req.getPlanRevision() : null);
         }
         String reqWorkOrder = req.getWorkOrder();
+        boolean checkChangeEventNumber = (!isNull(gWorkOrders)) && req.isCheckChangeEventNumber() && req.getChangeEventNumber() != null;
+        GWorkOrderOperationSteps opStep = new GWorkOrderOperationSteps();
         if(instructions.isEmpty()) {
-            boolean checkChangeEventNumber = (!isNull(gWorkOrders)) && req.isCheckChangeEventNumber() && req.getChangeEventNumber() != null;
+            opStep = workOrderDAO.getGWorkOrderOperationStep(req.getWorkOrder(), req.getOperationCode(),
+                    String.valueOf(req.getStepOrder()), String.valueOf(req.getSubStepOrder()),req.getBusinessUnit(), "");
+        }
+        if(instructions.isEmpty()  && (checkChangeEventNumber || req.isIgnoreTransHistRelation() || (!isNull(opStep) && "W".equals(opStep.getOperationStatus())))) {
             if(checkChangeEventNumber) {
                 req.setWorkOrder(snSetup.getSubstWorkOrder()); // to handle work order's change event separately, will reset again after the block
             }
