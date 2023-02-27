@@ -60,12 +60,7 @@ export class RskApprovalsService {
                 "dataField":    'presp',
                 "dataType":     'string',
                 "caption":      lang['RESPONSIBLE_FOR_APPROVAL'],
-                // "cellTemplate": (container, options) => {
-                //     if (options.data.presp) {
-                //         container.append(`${options.data.presp} `);
-                //         container.append($compile(`<i class="glyphicon glyphicon-info-sign show-pointer" ng-click="vm.drilldownRespFor(${options.rowIndex})"></i>`)($scope));
-                //     }
-                // }
+                "cellTemplate": 'prespViewTemplate'
             },
             {
                 "alignment": 'center',
@@ -78,12 +73,7 @@ export class RskApprovalsService {
                 "dataField":    'approvedby',
                 "dataType":     'string',
                 "caption":      lang['TRANSACTED_BY'],
-                // "cellTemplate": (container, options) => {
-                //     if (options.data.approvedby) {
-                //         container.append(`${options.data.approvedby} `);
-                //         container.append($compile(`<i class="glyphicon glyphicon-info-sign show-pointer" ng-click="vm.drilldownApprovedBy(${options.rowIndex})"></i>`)($scope));
-                //     }
-                // }
+                "cellTemplate": 'approvedByViewTemplate'
             },
             {
                 "alignment": 'center',

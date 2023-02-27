@@ -21,6 +21,7 @@ import { ExtendedRskRecord, RiskManagementDomain } from '../riskManagement.domia
 import { RiskManagementService } from '../riskManagement.svc';
 import { RiskManagementCommonController } from '../riskManagementCommon.controller';
 import { RskTaskPlanService } from './rskTaskPlan.svc';
+import dxDataGrid from 'devextreme/ui/data_grid';
 import dxHtmlEditor, { Properties } from 'devextreme/ui/html_editor';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 import { isNullOrEmpty, isNullOrEmptyString } from 'src/sm_client/app/utils/objectUtils';
@@ -30,7 +31,6 @@ import { AssigneeRecordDataDTO } from 'src/sm_client/app/common/dataservice/dto/
 import { showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { FmeSaveMemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/fmeSaveMemoRequestDTO.model';
 import { NcBaseDTO } from 'src/sm_client/app/common/dataservice/dto/ncBaseDTO.model';
-import dxDataGrid from 'devextreme/ui/data_grid';
 import { RskTaskPlanSaveRequestDTO } from 'src/sm_client/app/common/dataservice/dto/rskTaskPlanSaveRequestDTO.model';
 import { RskTaskPlanListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/rskTaskPlanListRequestDTO.model';
 import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
@@ -224,22 +224,22 @@ export class RskTaskPlanComponent extends RiskManagementCommonController impleme
                 }
 
                 if (e.dataField == "severity") {
-                    e.editorOptions.onValueChanged = function (args) {
+                    e.editorOptions.onValueChanged = (args) => {
                         e.row.data.severity = args.value;
                         this.updateRiskRatio(e.row.data);
                     };
                 } else if (e.dataField == "likelihood") {
-                    e.editorOptions.onValueChanged = function (args) {
+                    e.editorOptions.onValueChanged = (args) => {
                         e.row.data.likelihood = args.value;
                         this.updateRiskRatio(e.row.data);
                     };
                 } else if (e.dataField == "reEvalSeverity") {
-                    e.editorOptions.onValueChanged = function (args) {
+                    e.editorOptions.onValueChanged = (args) => {
                         e.row.data.reEvalSeverity = args.value;
                         this.updateReEvalRiskRatio(e.row.data);
                     };
                 } else if (e.dataField == "reEvalLikelihood") {
-                    e.editorOptions.onValueChanged = function (args) {
+                    e.editorOptions.onValueChanged = (args) => {
                         e.row.data.reEvalLikelihood = args.value;
                         this.updateReEvalRiskRatio(e.row.data);
                     };

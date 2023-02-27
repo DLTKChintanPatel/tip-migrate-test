@@ -909,7 +909,7 @@ export class RiskManagementCommonController extends BaseComponentController {
         return (this.domain.isRskCreating || this.domain.isRskUpdating);
     }
 
-    processToNextStatus(approvalOrLoginId) {
+    processToNextStatus(approvalOrLoginId?: string): void {
         this.requireGroupForProcess = false;
         let rsksn = this.domain.getRskRecord().rsksn;
         this.lockRsk(rsksn);

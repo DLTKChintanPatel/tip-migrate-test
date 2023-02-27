@@ -1318,6 +1318,9 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   RSK_TASK_PLAN_RECORDS_FOR_CA_GRID_CONTAINER = "rskTaskPlanRecordsForCaGridContainer",
   RSK_TASK_PLAN_RECORDS_FOR_CA_GRID_GENERIC_NAME = "rskTaskPlanRecordsForCaGridGenericName",
 
+  // RSK Approvals
+  RSK_APPROVALS_GRID_CONTAINER = "rskApprovalsGridContainer",
+  RSK_APPROVALS_GRID_GENERIC_NAME = "rskApprovalsGridGenericName",
 }
 
 export enum FIND_FORM_USE_CASES {
