@@ -1,6 +1,6 @@
 import BaseComponentController from "src/sm_client/app/components/baseComponent.controller";
 import { TipSharedService } from "../../sharedTools/tipSharedService.service";
-import { ShopFloorExecutionDomain } from "./shopFloorExecution.domain";
+import { ShopFloorExecutionDomain, ShopFloorInternalOpenTabId } from "./shopFloorExecution.domain";
 import { ShopFloorExecutionService } from "./shopFloorExecution.service";
 import { AngularDataService } from "../../common/dataservice/angularDataService.service";
 import MessageDialogBoxService from "../messageDialogBox/messageDialogBox.service";
@@ -31,6 +31,8 @@ import { SfeBatchLockRequestDTO } from "../../common/dataservice/dto/sfeBatchLoc
 import { RecordLockingResponseDTO } from "../../common/dataservice/dto/recordLockingResponseDTO.model";
 import { RecordLockStatusDTO } from "../../common/dataservice/dto/recordLockStatusDTO.model";
 import { RecordLockInfo, generateRecordLockInfoMessage } from "../../utils/recordLockUtils";
+import { ValueChangedEvent } from "devextreme/ui/html_editor";
+import { openTabFunction } from "../../utils/htmlComponentUtils";
 
 export const TRANSPARENT_IMAGE = "R0lGODlhAQABAPAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw==";
 export class ShopFloorExecutionCommonController extends BaseComponentController {
@@ -1557,6 +1559,10 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
         }
         element.drawRedBackGround = !this.validateToleranceLevel(element.dataSource[element.bindValue], element.minDuration, element.maxDuration);
     } 
+
+    openTab(event: ValueChangedEvent, id: ShopFloorInternalOpenTabId, specificTab: string, specificTabLinks: string): void {
+        openTabFunction(event, id, specificTab, specificTabLinks);
+    }
 
 
 }

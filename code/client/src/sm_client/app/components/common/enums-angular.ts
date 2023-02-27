@@ -1182,6 +1182,7 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
 
   //SFE Grids
     SFE_REQUIRED_TOOL_LISTING_GRID_CONTAINER = "sfeRequiredToolListingGridContainer",
+    SFE_REQUIRED_TOOL_LISTING_GRID_GENERIC_NAME = "sfeRequiredToolListingGridGenericName",
     SFE_LIST_GENERIC_NAME_WO = "shopfloorexecutionlistwo",
     SFE_LIST_GENERIC_NAME_TI = "shopfloorexecutionlistti",
     SFE_LIST_GENERIC_NAME_WO_ROUTE = "shopfloorexecutionlistworoute",
@@ -1206,7 +1207,9 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
     SFE_TIME_LAPSE_INFO_GRID_CONTAINER = 'sfetimelapseinfogridcontainer',
     SFE_TIME_LAPSE_INFO_GRID_GENERIC_NAME = 'sfetimelapseinfogridgenericname',
     SFE_TIME_LAPSE_COMPLETION_GRID_CONTAINER = 'sfetimelapsecompeltiongridcontainer',
+    SFE_TIME_LAPSE_COMPLETION_GRID_GENERIC_NAME = 'sfeTimeLapseCompletionGridGenericName',
     SFE_TIME_LAPSE_COMMENCEMENT_GRID_CONTAINER = 'sfetimelapsecommencementgridcontainer',
+    SFE_TIME_LAPSE_COMMENCEMENT_GRID_GENERIC_NAME = 'sfeTimeLapseCommencementGridGenericName',
     SFE_TRANSACTION_MATERIAL_GRID_CONTAINER = 'sfeTransactMaterialGridContainer',
     SFE_TRANSACTION_MATERIAL_GRID_GENERIC_NAME = 'sfeTransactMaterialGridGenericName',
     SFE_DATA_SEGMENT_INVENTORY_GRID_CONTAINER = 'sfeDataSegmentInvItemNumberGridContainer',
@@ -1240,11 +1243,13 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
     SFE_SERIAL_LISTING_FOR_GROUP_CREATION_GRID_CONTAINER = "sfeSerialListingForGroupCreationGridContainer",
     SFE_SERIAL_LISTING_FOR_GROUP_CREATION_GRID_GENERIC_NAME = "sfeSerialListingForGroupCreationGridGenericName",
     SFE_WITNESS_HISTORY_GRID_CONTAINER = "sfeWitnessHistoryGridContainer",
+    SFE_WITNESS_HISTORY_GRID_GENERIC_NAME = "sfeWitnessHistoryGridGenericName",
     DUPLICATE_INVENTORY_FOR_TC_LOWER_GRID_CONTAINER = "duplicateInventoryForTcLowerGridContainer",
     DUPLICATE_INVENTORY_FOR_TC_LOWER_GRID_GENERIC_NAME = "duplicateInventoryForTcLowerGridGenericName",
 
-    
-
+    // Select BOM part revision container
+    SELECT_BOM_PART_REVISION_CONTAINER = 'selectBomPartRevisionContainer',
+    SELECT_BOM_PART_REVISION_GRID_GENERIC_NAME = "selectBomPartRevisionGridGenericName",
 
 
   // FME Grid List

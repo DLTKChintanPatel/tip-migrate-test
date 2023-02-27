@@ -18,11 +18,22 @@ import { ItemMasterControlFindFormComponent } from "../common/findFormAngular/it
 import { ActionItem } from "../../common/dataservice/domain/actionItem.model";
 import { OperationStepBatchDTO } from "../../common/dataservice/dto/operationStepBatchDTO.model";
 import { TipAttachmentBarComponent } from "../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
+import { WorkOrderFindFormComponent } from "../common/findFormAngular/workOrderFindForm/workOrderFindForm.component";
+import { PartNumberFindFormComponent } from "../common/findFormAngular/partNumberFindForm/partNumberFindForm.component";
+import { OperationFindFormComponent } from "../common/findFormAngular/operationFindForm/operationFindForm.component";
+import { TipInfoDrilldownComponent } from "../common/tipInfoDrilldown/tipInfoDrilldown.component";
+import { InventoryItemNumberFindFormComponent } from "../common/findFormAngular/inventoryItemNumberFindForm/inventoryItemNumberFindForm.component";
+import { MaterialExpirationWarningMessagesComponent } from "../common/materialExpirationWarningMessagesAngular/materialExpirationWarningMessages.component";
+import { AssetNumberFindFormComponent } from "../common/findFormAngular/assetNumberFindForm/assetNumberFindForm.component";
+import { NcWorkFlowHoldStatusPromptComponent } from "../tipCommonComponents/nc-work-flow-hold-status-prompt/nc-work-flow-hold-status-prompt.component";
+import { ReassigneeFindFormComponent } from "../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component";
 
 
 export type DmDomainEvents = "PROCESS_DM" | "BATCH_LOCKED" | "OP_STEP_READONLY_LOGIC_CHANGED" | "LOAD_OPERATIONS" | "LAUNCH_GROUP_MANAGEMENT";
 
 const TIC: WeakMap<any, any> = new WeakMap();
+
+export type ShopFloorInternalOpenTabId = 'operationNotes' | 'actionItems' | 'customElements' | 'actionItemList' | 'actionItemFormView';
 
 @Injectable({
     providedIn: "root"
@@ -183,8 +194,29 @@ export class ShopFloorExecutionDomain extends EventQueueService<DmDomainEvents,a
     
     sfeOperationQuickGridHelper: GridHelper;
     sfeOperationQuickDataGrid: GridComponent;
+    traverReportGridHelper: GridHelper;
+    timeLapseNonSerializedSelectGridHelper: GridHelper;
+    timeLapseNonSerializedBatchSelectGridHelper: GridHelper;
+    timeLapseSerializedBatchSelectGridHelper: GridHelper;
+    sfeSerialListingForGroupCreationGridHelper: GridHelper;
+    sfeGroupListingGridHelper: GridHelper;
+    sfeGroupManagementWoGridHelper: GridHelper;
+    woBOMGridHelper: GridHelper;
 
     itemMasterControlFindFormComponent = new LazyLoadedChildHelper<ItemMasterControlFindFormComponent>();
+    workOrderFindFormComponent = new LazyLoadedChildHelper<WorkOrderFindFormComponent>();
+    partNumberFindFormComponent = new LazyLoadedChildHelper<PartNumberFindFormComponent>();
+    operationFindFormComponent = new LazyLoadedChildHelper<OperationFindFormComponent>();
+    infoDrillDownComponent = new LazyLoadedChildHelper<TipInfoDrilldownComponent>();
+    inventoryItemNumberFindFormComponent = new LazyLoadedChildHelper<InventoryItemNumberFindFormComponent>();
+    materialExpirationWarningMessageComponent = new LazyLoadedChildHelper<MaterialExpirationWarningMessagesComponent>();
+    assetNumberFindFormComponent = new LazyLoadedChildHelper<AssetNumberFindFormComponent>();
+    ncWorkFlowHoldStatusComponent = new LazyLoadedChildHelper<NcWorkFlowHoldStatusPromptComponent>();
+    reassignFindFormComponent = new LazyLoadedChildHelper<ReassigneeFindFormComponent>();
+
+    operationFindFormParams: any;
+    reassignFindFormSettings: any;
+
     allAttachmentBarComponents: TipAttachmentBarComponent[];
 
     constructor() {

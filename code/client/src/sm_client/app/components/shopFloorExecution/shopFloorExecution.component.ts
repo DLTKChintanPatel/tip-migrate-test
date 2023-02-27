@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from '@angular/core';
 import { ShopFloorExecutionCommonController, TRANSPARENT_IMAGE } from './shopFloorExecutionCommon.controller';
 import { NotificationService } from '../../common/notification/notification.svc';
 import tcDetailService from '../traceableConfiguration/tcDetail/tcDetail.svc';
@@ -7,7 +7,7 @@ import { TipSharedService } from '../../sharedTools/tipSharedService.service';
 import MessageDialogBoxService from '../messageDialogBox/messageDialogBox.service';
 import { GRID_CONTAINERS_GENERIC_NAMES, ITEM_MASTER_HOLD, MESSAGE_DIALOG_BOX } from "../common/enums-angular";
 import $log from 'hlog';
-import { showModal } from '../../utils/htmlComponentUtils';
+import { openTabFunction, showModal } from '../../utils/htmlComponentUtils';
 import { AngularDataService } from '../../common/dataservice/angularDataService.service';
 import { TipQaUiElement } from '../tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
 import { TipAttachmentBarComponent, TipAttachmentSettings } from '../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
@@ -22,13 +22,12 @@ import { GetWorkOrderOperationStepsForMassUpdateRequestDTO } from '../../common/
 import { QueryConditionType } from '../tipBasicComponents/query-builder/query-builder.types';
 import { BasicDropdownElement } from "../../types/tipBasicTypes";
 import { QEBase, WORK_ORDER_FIND_FORM_CONTEXT } from "./shopFloorExecution.enums"
-import { GridComponent } from '../tipBasicComponents/grid/grid.component';
 import { TipGridDataSource } from '../tipBasicComponents/grid/gridDataSource.util';
 import { ShopFloorWorkOrderItem, ShopFloorWorkOrderStep } from './shopFloorExecution.types';
 import { TipGridConfig } from '../tipBasicComponents/grid/grid.types';
-import { WorkOrderFindFormEvent } from '../common/findFormAngular/workOrderFindForm/workOrderFindForm.component';
-import { OperationFindFormEvent } from '../common/findFormAngular/operationFindForm/operationFindForm.component';
-import { PartNumberFindFormEvent } from '../common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
+import { WorkOrderFindFormComponent, WorkOrderFindFormEvent } from '../common/findFormAngular/workOrderFindForm/workOrderFindForm.component';
+import { OperationFindFormComponent, OperationFindFormEvent } from '../common/findFormAngular/operationFindForm/operationFindForm.component';
+import { PartNumberFindFormComponent, PartNumberFindFormEvent } from '../common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
 import { TcCreateRequestDTO } from '../../common/dataservice/dto/tcCreateRequestDTO.model';
 import { UserSettingsResponseDTO } from '../../common/dataservice/dto/userSettingsResponseDTO.model';
 import { UserSettingsRequestDTO } from '../../common/dataservice/dto/userSettingsRequestDTO.model';
@@ -36,9 +35,18 @@ import { pwAdminRequestDTO } from '../../common/dataservice/dto/pwAdminRequestDT
 import { TimeLapseWarningDataResponseDTO } from '../../common/dataservice/dto/timeLapseWarningDataResponseDTO.model';
 import { SfePwadmin } from '../../common/dataservice/domain/sfePwadmin.model';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
+import { GridComponent } from '../tipBasicComponents/grid/grid.component';
+import ItemMasterControl from '../codeMaintenance/itemMaster/itemMasterControl/itemMasterControl.controller';
 import { ItemMasterControlFindFormComponent } from '../common/findFormAngular/itemMasterControlForm/itemMasterControlForm.component';
 import { GridHelper } from '../tipBasicComponents/grid/gridHelper.util';
-import { ShopFloorExecutionDomain } from './shopFloorExecution.domain';
+import { ShopFloorExecutionDomain, ShopFloorInternalOpenTabId } from './shopFloorExecution.domain';
+import { TipInfoDrilldownComponent } from '../common/tipInfoDrilldown/tipInfoDrilldown.component';
+import { InventoryItemNumberFindFormComponent } from '../common/findFormAngular/inventoryItemNumberFindForm/inventoryItemNumberFindForm.component';
+import { MaterialExpirationWarningMessagesComponent } from '../common/materialExpirationWarningMessagesAngular/materialExpirationWarningMessages.component';
+import { AssetNumberFindFormComponent } from '../common/findFormAngular/assetNumberFindForm/assetNumberFindForm.component';
+import { NcWorkFlowHoldStatusPromptComponent } from '../tipCommonComponents/nc-work-flow-hold-status-prompt/nc-work-flow-hold-status-prompt.component';
+import { ReassigneeFindFormComponent } from '../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
+import { TipQaUiComponent } from '../tipBasicComponents/tip-qa-ui/tip-qa-ui.component';
 
 
 @Component({
@@ -46,18 +54,24 @@ import { ShopFloorExecutionDomain } from './shopFloorExecution.domain';
     templateUrl: './shopFloorExecution.html'
 })
 export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonController implements OnInit, OnDestroy, AfterViewInit {
+    domain: ShopFloorExecutionDomain;
     clockOnActive: boolean;
     customDataLoadStatus: Map<string, boolean> = new Map();
     pieceLevelDataCaptureGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
     sendWoMaterialTransactToOracle: boolean;
     completionsVisible: boolean = false;
     viewTimeGridContainer: string = "viewTimeGridContainer";
+    viewTimeGridGenericName: string ="viewTimeGridGenericName";
     skillLevelInfoGridContainer: string = "skillLevelInfoGridContainer";
     skillLevelInfoGridGenericName: string = "skillLevelInfoGridGenericName";
     serialNumbersGridContainer: string = "serialNumbersGridContainer";
     serialNumberGridGenericName: string = "serialNumbersGridGenericName";
     shopToolsGridContainer: string = "shopToolsGridContainer";
+    shopToolGridGenericName: string = "shopToolsGridGenericName";
+    serialGroupStepSelectGridGenericName: string;
+    serialGroupStepSelectGridContainer: string;
     sfeRequiredToolListingGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
+    sfeRequiredToolListingGridGenericName: GRID_CONTAINERS_GENERIC_NAMES;
     invItemNumberGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
     invItemNumberGridGenericName: GRID_CONTAINERS_GENERIC_NAMES;
     promptInvItemNumberGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
@@ -67,15 +81,20 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     sfeTimeLapseInfoGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
     sfeTimeLapseInfoGridGenericName: GRID_CONTAINERS_GENERIC_NAMES;
     sfeTimeLapseCommencementGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
+    sfeTimeLapseCommencementGridGenericName: GRID_CONTAINERS_GENERIC_NAMES;
     sfeTimeLapseCompletionGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
+    timeLpaseCompletionGridGenericName: GRID_CONTAINERS_GENERIC_NAMES;
     sfeTransactMaterialGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
     sfeTransactMaterialGridGenericName: GRID_CONTAINERS_GENERIC_NAMES;
     timeLapseSerializedBatchSelectGenericName: GRID_CONTAINERS_GENERIC_NAMES;
     sfeBatchPartialCompletionGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
     sfeBatchPartialCompletionGridGenericName: GRID_CONTAINERS_GENERIC_NAMES;
     witnessHistContainer: GRID_CONTAINERS_GENERIC_NAMES;
+    witnessHistGridGenericName: GRID_CONTAINERS_GENERIC_NAMES;
     duplicateInventoryForTcLowerGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
     duplicateInventoryForTcLowerGridGenericName: GRID_CONTAINERS_GENERIC_NAMES;
+    selectBOMPartRevContainer: GRID_CONTAINERS_GENERIC_NAMES;
+    selectBOMPartRevGridGenericName: GRID_CONTAINERS_GENERIC_NAMES;
     duplicateInventoryModalGridData: any[] = [];
     skillLevelInfoGridData: any[] = [];
     serialNumbersGridData: any[] = [];
@@ -194,12 +213,39 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     currentTimeLapseWarneBatchIndex: number;
     isSerialized: boolean;
     disableTraceabilityAndShopData: boolean
+    customDataCalcGridContainer: string;
+    customDataCalcGridGenericName: string;
 
     skillLevelInfoGridHelper: GridHelper;
     serialNumberGridHelper: GridHelper;
+    viewTimeGridHelper: GridHelper;
+    pieceLevelDataCaptureGridHelper: GridHelper;
+    actionItemGridHelper: GridHelper;
+    actionItemHistoryListGridHelper: GridHelper;
+    promptInvItemNumberGridHelper: GridHelper;
+    witnessHistGridHelper: GridHelper;
+    materialExpirationViewOverrideGridHelper: GridHelper;
+    selectBOMPartRevGridHelper: GridHelper;
+    sfeTimeLapseCommencementGridHelper: GridHelper;
+    timeLapseCompletionGridHelper: GridHelper;
+    sfeTransactMaterialGridHelper: GridHelper;
+    sfeBatchPartialCompletionGridHelper: GridHelper;
+    shopToolGridHelper: GridHelper;
+    sfeRequiredToolListingGridHelper: GridHelper;
+    tcLowerLevelGridHelper: GridHelper;
+    serialGroupStepSelectGridHelper: GridHelper;
+    duplicateInventoryTcLowerGridHelper: GridHelper;
+    customDataCalcGridHelper: Map<number, GridHelper>;
+    invItemNumberGridHelper: Map<number, GridHelper>;
+    sfeTimeLapseInfoGridHelper: Map<number, GridHelper>;
+
     @ViewChildren(TipQaUiComponent) elementComponentList!: QueryList<TipQaUiComponent>;
 
     @ViewChild('sfHeaderTextId') sfeHeaderTextContainerComponet: DxHtmlEditorComponent;
+    @ViewChild('actionItemHtmlEditor') actionItemTextEditorComponent: DxHtmlEditorComponent;
+    @ViewChild('resolutionTextHtmlEditor') resolutionTextEditorComponent: DxHtmlEditorComponent;
+    @ViewChild('actionItemHistTextHtmlEditor') actionItemHistTextEditorComponent: DxHtmlEditorComponent;
+    @ViewChild('resolutionHistTextHtmlEditor') resolutionHistTextEditorComponent: DxHtmlEditorComponent;
 
     @ViewChild('workOrderAttachment') workOrderAttachmentComponent: TipAttachmentBarComponent;
     @ViewChild('skillLevelResultAttachment') skillLevelResultAttachmentComponent: TipAttachmentBarComponent;
@@ -214,15 +260,78 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     @ViewChild('viewOverrideAttachment')  viewOverrideAttachmentComponent: TipAttachmentBarComponent;
     @ViewChild('lowerLevelAttachment')   lowerLevelAttachmentComponent: TipAttachmentBarComponent;
     @ViewChild('instructionAttachment')   instructionAttachmentComponent: TipAttachmentBarComponent;
-
     @ViewChild('sfeOperationQuickGrid') sfeOperationQuickDataGrid: GridComponent;
     @ViewChild('skillLevelInfoGrid') skillLevelInfoDataGrid: GridComponent;
     @ViewChild('serialNumberGrid') serialNumbersDataGrid: GridComponent;
+    @ViewChild('viewTimeGrid') viewTimeDataGrid: GridComponent;
+    @ViewChild('pieceLevelDataCaptureGrid') pieceLevelDataCaptureDataGrid: GridComponent;
+    @ViewChild('actionItemGrid') actionItemDataGrid: GridComponent;
+    @ViewChild('actionItemHistoryGrid') actionItemHistoryDataGrid: GridComponent;
+    @ViewChild('promptInvItemNumberGrid') promptInvItemNumberDataGrid: GridComponent;
+    @ViewChild('incompOpGridContainer') incompleteOpDataGrid: GridComponent;
+    @ViewChild('witnessHistGrid') witnessHistDataGrid: GridComponent;
+    @ViewChild('travelerReportGrid') traverReportDataGrid: GridComponent;
+    @ViewChild('materialExpirationViewOverrideGrid') materialExpirationViewOverrideDataGrid: GridComponent;
+    @ViewChild('bomPartRevGrid') selectBOMPartRevDataGrid: GridComponent;
+    @ViewChild('sfeTimeLapseCommencementGrid') sfeTimeLapseCommencementDataGrid: GridComponent;
+    @ViewChild('timeLapseCompletionGrid') timeLapseCompletionDataGrid: GridComponent;
+    @ViewChild('sfeTransactMaterialGrid') sfeTransactMaterialDataGrid: GridComponent;
+    @ViewChild('timeLapseNonSerializedBatchSelectGrid') timeLapseNonSerializedBatchSelectDataGrid: GridComponent;
+    @ViewChild('sfeBatchPartialCompletionGrid') sfeBatchPartialCompletionDataGrid: GridComponent;
+    @ViewChild('sfeTimeLapseNonSerializedBatchSelectGrid') sfeTimeLapseNonSerializedBatchSelectDataGrid: GridComponent;
+    @ViewChild('timeLapseSerializedBatchSelectGrid') timeLapseSerializedBatchSelectDataGrid: GridComponent;
+    @ViewChild('shopToolGrid') shopToolDataGrid: GridComponent;
+    @ViewChild('sfeRequiredToolListingGrid') sfeRequiredToolListingDataGrid: GridComponent;
+    @ViewChild('tcLowerLevelGrid') tcLowerLevelDataGrid: GridComponent;
+    @ViewChild('sfeSerialListingForGroupCreationGrid') sfeSerialListingForGroupCreationDataGrid: GridComponent;
+    @ViewChild('sfeGroupListingGrid') sfeGroupListingDataGrid: GridComponent;
+    @ViewChild('sfeGroupManagementWoGrid') sfeGroupManagementWoDataGrid: GridComponent;
+    @ViewChild('duplicateInventoryTcLowerGrid') duplicateInventoryTcLowerDataGrid: GridComponent;
+    @ViewChild('serialGroupStepSelectGrid') serialGroupSelectDataGrid: GridComponent;
+    @ViewChild('woBOMGrid') woBOMDataGrid: GridComponent;
     
-
+    @ViewChildren('customDataCalcGridOnShopData') customDatCalcDataGridsOnShopData!: QueryList<GridComponent>;
+    @ViewChildren('invItemNumberGridOnShopData') invItemNumberDataGridsOnShopData!: QueryList<GridComponent>;
+    @ViewChildren('sfeTimeLapseInfoGridOnShopData') sfeTimeLapseDataGridsOnShopData!: QueryList<GridComponent>;
 
     @ViewChild(ItemMasterControlFindFormComponent) set itemMasterControlFindFormInit(element: ItemMasterControlFindFormComponent) {
         this.domain.itemMasterControlFindFormComponent.componentSetter(element);
+    }
+
+    @ViewChild(WorkOrderFindFormComponent) set workOrderFindFormInit(element: WorkOrderFindFormComponent) {
+        this.domain.workOrderFindFormComponent.componentSetter(element);
+    }
+
+    @ViewChild(PartNumberFindFormComponent) set partNumberFindFormInit(element: PartNumberFindFormComponent) {
+        this.domain.partNumberFindFormComponent.componentSetter(element);
+    }
+
+    @ViewChild(OperationFindFormComponent) set operationFindFormInit(element: OperationFindFormComponent) {
+        this.domain.operationFindFormComponent.componentSetter(element);
+    }
+
+    @ViewChild(TipInfoDrilldownComponent) set infoDrillDownInit(element: TipInfoDrilldownComponent) {
+        this.domain.infoDrillDownComponent.componentSetter(element);
+    }
+
+    @ViewChild(InventoryItemNumberFindFormComponent) set inventoryItemNumberFindFormInit(element: InventoryItemNumberFindFormComponent) {
+        this.domain.inventoryItemNumberFindFormComponent.componentSetter(element);
+    }
+
+    @ViewChild(MaterialExpirationWarningMessagesComponent) set materialExpirationWarningMessageInit(element: MaterialExpirationWarningMessagesComponent) {
+        this.domain.materialExpirationWarningMessageComponent.componentSetter(element);
+    }
+
+    @ViewChild(AssetNumberFindFormComponent) set assetNumberFindFormInit(element: AssetNumberFindFormComponent) {
+        this.domain.assetNumberFindFormComponent.componentSetter(element);
+    }
+
+    @ViewChild(NcWorkFlowHoldStatusPromptComponent) set ncWorkFlowHoldStatusInit(element: NcWorkFlowHoldStatusPromptComponent) {
+        this.domain.ncWorkFlowHoldStatusComponent.componentSetter(element);
+    }
+
+    @ViewChild(ReassigneeFindFormComponent) set reassigneeFindFromInit(element: ReassigneeFindFormComponent) {
+        this.domain.reassignFindFormComponent.componentSetter(element);
     }
 
 
@@ -240,6 +349,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         this.dataService = tipSharedService.dataService;
         this.notificationService = notificationService;
         this.sfeRequiredToolListingGridContainer = GRID_CONTAINERS_GENERIC_NAMES.SFE_REQUIRED_TOOL_LISTING_GRID_CONTAINER;
+        this.sfeRequiredToolListingGridGenericName = GRID_CONTAINERS_GENERIC_NAMES.SFE_REQUIRED_TOOL_LISTING_GRID_GENERIC_NAME;
         this.domain.sfeOperationQuickGridContainer = GRID_CONTAINERS_GENERIC_NAMES.SFE_OPERATION_MIN_GRID_CONTAINER;
         this.domain.sfeOperationQuickListGenericName = GRID_CONTAINERS_GENERIC_NAMES.SFE_OPERATION_MIN_GENERIC_NAME;
         this.invItemNumberGridContainer = GRID_CONTAINERS_GENERIC_NAMES.SFE_DATA_SEGMENT_INVENTORY_GRID_CONTAINER;
@@ -251,7 +361,9 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         this.sfeTimeLapseInfoGridContainer = GRID_CONTAINERS_GENERIC_NAMES.SFE_TIME_LAPSE_INFO_GRID_CONTAINER;
         this.sfeTimeLapseInfoGridGenericName = GRID_CONTAINERS_GENERIC_NAMES.SFE_TIME_LAPSE_INFO_GRID_GENERIC_NAME;
         this.sfeTimeLapseCommencementGridContainer = GRID_CONTAINERS_GENERIC_NAMES.SFE_TIME_LAPSE_COMMENCEMENT_GRID_CONTAINER;
+        this.sfeTimeLapseCommencementGridGenericName = GRID_CONTAINERS_GENERIC_NAMES.SFE_TIME_LAPSE_COMMENCEMENT_GRID_GENERIC_NAME;
         this.sfeTimeLapseCompletionGridContainer = GRID_CONTAINERS_GENERIC_NAMES.SFE_TIME_LAPSE_COMPLETION_GRID_CONTAINER;
+        this.timeLpaseCompletionGridGenericName = GRID_CONTAINERS_GENERIC_NAMES.SFE_TIME_LAPSE_COMPLETION_GRID_GENERIC_NAME;
         this.sfeTransactMaterialGridContainer = GRID_CONTAINERS_GENERIC_NAMES.SFE_TRANSACTION_MATERIAL_GRID_CONTAINER;
         this.sfeTransactMaterialGridGenericName = GRID_CONTAINERS_GENERIC_NAMES.SFE_TRANSACTION_MATERIAL_GRID_GENERIC_NAME;
         this.domain.timeLapseNonSerializedBatchSelectGridContainer = GRID_CONTAINERS_GENERIC_NAMES.TIME_LAPSE_NON_SERIALIZED_BATCH_SELECT_GRID_CONTAINER;
@@ -267,6 +379,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         this.domain.sfeSerialListingForGroupCreationGridContainer = GRID_CONTAINERS_GENERIC_NAMES.SFE_SERIAL_LISTING_FOR_GROUP_CREATION_GRID_CONTAINER;
         this.domain.sfeSerialListingForGroupCreationGenericName = GRID_CONTAINERS_GENERIC_NAMES.SFE_SERIAL_LISTING_FOR_GROUP_CREATION_GRID_GENERIC_NAME;
         this.witnessHistContainer = GRID_CONTAINERS_GENERIC_NAMES.SFE_WITNESS_HISTORY_GRID_CONTAINER;
+        this.witnessHistGridGenericName = GRID_CONTAINERS_GENERIC_NAMES.SFE_WITNESS_HISTORY_GRID_GENERIC_NAME;
         this.duplicateInventoryForTcLowerGridContainer = GRID_CONTAINERS_GENERIC_NAMES.DUPLICATE_INVENTORY_FOR_TC_LOWER_GRID_CONTAINER;
         this.duplicateInventoryForTcLowerGridGenericName = GRID_CONTAINERS_GENERIC_NAMES.DUPLICATE_INVENTORY_FOR_TC_LOWER_GRID_GENERIC_NAME;
         this.domain.sfeOperationsListGenericName = GRID_CONTAINERS_GENERIC_NAMES.SFE_OPERATIONS_LIST_GENERIC_NAME;
@@ -10130,7 +10243,8 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     }
 
     initGrids () {
-        this.selectBOMPartRevContainer = this.enums.SELECT_BOM_PART_REVISION_CONTAINER;
+        this.selectBOMPartRevContainer = GRID_CONTAINERS_GENERIC_NAMES.SELECT_BOM_PART_REVISION_CONTAINER;
+        this.selectBOMPartRevGridGenericName = GRID_CONTAINERS_GENERIC_NAMES.SELECT_BOM_PART_REVISION_GRID_GENERIC_NAME
         this.selectBOMPartRev = this.enums.SELECT_BOM_PART_REVISION;
         this.bomPartRevGridConfig = this.getBomPartRevisionGrid( this.vari[0] );
     }
@@ -11127,6 +11241,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         this.customDataCalculationElements = [];
         this.elementIdtoCustomElement = {};
         this.customDataCalcGridContainer = "sfeCustomDataCalcGridContainer";
+        this.customDataCalcGridGenericName = "sfeCustomDataCalcGridGenericName";
         this.customDataCalcGridConfig = this.getCustomDataCalcGridConfig(this);
         this.customDataCalcGridData = {};
         this.currentCustomGrid = {};
@@ -17907,6 +18022,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                 currentSelectedRow.operationDesc = this.domain.selectedOperationRecordForGroupCreation.operationDesc;
             } else if (recordFound && recordFound.length > 1) {
                 this.serialGroupStepSelectGridContainer = 'serialGroupStepSelectGridContainer';
+                this.serialGroupStepSelectGridGenericName = 'serialGroupSelectGridGenericName';
                 this.serialGroupStepSelectGridConfig = this.getSerialGroupStepSelectGridConfig();
                 this.serialGroupStepSelectGridData = angular.copy(recordFound);
                 angular.element('#serialGroupStepSelectModal').modal('show');
@@ -20976,6 +21092,66 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         return this.isNullOrEmpty(this.updatePctCmplt) && this.isNullOrEmpty(this.completionQty);
     }
 
-    
+    //TODO: Migration: this method needs to be called when shop data function is clicked
+    setEditorConfigForActionItemText(): void {
+        let editorConfig = getDefaultHtmlEditorConfig();
+        editorConfig.height = 83;
+        editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            quillInstane.on('text-change', (delta, oldDelta, source) => {
+                if (source == 'user') {
+                    this.actionItemEdited('actionItemUpdated');
+                }
+            });
+        };
+        editorConfig.readOnly = !this.canEditActionItem();
+        
+        setHtmlConfigToComponent(this.actionItemTextEditorComponent, editorConfig);
+    }
+
+    //TODO: Migration: this method needs to be called when shop data function is clicked
+    setEditorConfigForResolutionText(): void {
+        let editorConfig = getDefaultHtmlEditorConfig();
+        editorConfig.height = 83;
+        editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            quillInstane.on('text-change', (delta, oldDelta, source) => {
+                if (source == 'user') {
+                    this.actionItemEdited('resolutionUpdated');
+                }
+            });
+        };
+        editorConfig.readOnly = !this.canEditActionItem();
+        
+        setHtmlConfigToComponent(this.resolutionTextEditorComponent, editorConfig);
+    }
+
+    //TODO: Migration: this method needs to be called when shop data function is clicked
+    setEditorConfigForActionItemHistText(): void {
+        let editorConfig = getDefaultHtmlEditorConfig();
+        editorConfig.height = 83;
+        editorConfig.onContentReady = (e) => {
+        };
+        editorConfig.readOnly = true;
+        
+        setHtmlConfigToComponent(this.actionItemHistTextEditorComponent, editorConfig);
+    }
+
+    //TODO: Migration: this method needs to be called when shop data function is clicked
+    setEditorConfigForResolutionHistText(): void {
+        let editorConfig = getDefaultHtmlEditorConfig();
+        editorConfig.height = 83;
+        editorConfig.onContentReady = (e) => {
+        };
+        editorConfig.readOnly = true;
+        
+        setHtmlConfigToComponent(this.resolutionHistTextHtmlEditor, editorConfig);
+    }
+
+    customElementInit(elementId: number) {
+        this.customDataLoadStatus['shopData_' + elementId] = false;
+    }
 
 }
