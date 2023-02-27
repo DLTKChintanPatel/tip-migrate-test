@@ -273,8 +273,11 @@ public class LoginController {
                 HttpSession currentSession = request.getSession();
                 if(currentSession != null){
                     currentSession.setAttribute("passphrase", passphrase);
+                    currentSession.setAttribute("menuAccessMap", response.getMenuAccessMap());
+                    currentSession.setAttribute("userLogin", response.getLoginId());
                     response.setPassPhrase(passphrase);
                 }
+
             setSessionTimeout(response, request);
             } else { 
                 SecurityContextHolder.getContext().setAuthentication(null);
