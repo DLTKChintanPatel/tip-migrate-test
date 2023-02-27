@@ -1,3 +1,4 @@
+'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
@@ -13,6 +14,7 @@ import DataSource from 'devextreme/data/data_source';
 import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
 import { GridHelper } from '../../tipBasicComponents/grid/gridHelper.util';
 import { Column } from 'devextreme/ui/data_grid';
+import { FmeListResultDTO } from 'src/sm_client/app/common/dataservice/dto/fmeListResultDTO.model';
 
 @Component({
     selector: 'fme-list',
@@ -24,17 +26,16 @@ export class FmeListComponent extends FailureModeEffectsCommonController impleme
     fmeListGenericName: string;
     fmeListgridCanEdit: boolean;
     firstLoad: boolean;
-    fmeListGridData: any[];
+    fmeListGridData: FmeListResultDTO[];
     fmeMapSource: DataSource;
     filter: any;
     sortOptions: any;
     autoload: boolean;
     addCol:  {[key: string]: QueryBuilderField;};
     queryArg: QueryBuilderConfig;
-    BROADCAST_MESSAGES: any;
-    fmeListGridConfig: TipGridConfig<any>;
+    fmeListGridConfig: TipGridConfig<FmeListResultDTO>;
     clickTimer: any;
-    lastRowCLickedId: any;
+    lastRowCLickedId: number;
     fmeListGridHelper: GridHelper;
     @ViewChild(GridComponent) fmeListGridComponent: GridComponent;
 
@@ -225,7 +226,7 @@ export class FmeListComponent extends FailureModeEffectsCommonController impleme
         return gridConfig;
     }
 
-    getDataAndGo(source) {
+    getDataAndGo(source: FmeListResultDTO) {
         this.getFmeData( source ).subscribe( data => {
             $log.info( 'Received Selected Row Data: ', data );
             if ( data.message ) {
@@ -275,7 +276,7 @@ export class FmeListComponent extends FailureModeEffectsCommonController impleme
             } );
     }
 
-    updateColumns(showDetailed, vari) {
+    updateColumns(showDetailed: boolean, vari) {
         this.domain.showDetailed = showDetailed;
         let dataGrid = this.fmeListGridComponent.getGridInstance();
         dataGrid.beginUpdate();
@@ -297,7 +298,7 @@ export class FmeListComponent extends FailureModeEffectsCommonController impleme
         }
     }
 
-    changeSelectedRow(preserve) {
+    changeSelectedRow(preserve: boolean) {
         let dataGrid = this.fmeListGridComponent.getGridInstance();
         if (dataGrid) {
             if (dataGrid.pageSize() != 8) {
@@ -306,8 +307,9 @@ export class FmeListComponent extends FailureModeEffectsCommonController impleme
             if (this.domain.allSelectedFmeListRows && this.domain.allSelectedFmeListRows.length > 1) {
                 dataGrid.selectRows( this.domain.allSelectedFmeListRows, preserve );
             } else {
-                dataGrid.selectRows( this.domain.selectedFmeListRow, preserve );
+                dataGrid.selectRows( [this.domain.selectedFmeListRow], preserve );
             }
+            //TODO: 
             this.scrollToSelectedListRow(dataGrid, this.domain.currentFmeRecordIndex);
         }
     }

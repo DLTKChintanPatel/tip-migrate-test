@@ -1,3 +1,4 @@
+'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
@@ -32,7 +33,7 @@ import { WorkOrderFindFormComponent } from "../../common/findFormAngular/workOrd
 import { ProductSubGroupFindFormComponent } from "../../common/findFormAngular/productSubGroupFindForm/productSubGroupFindForm.component";
 import { TipAdminUiDrawerComponent } from '../../tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.component';
 import { uiLayoutUtils } from 'src/sm_client/app/utils/uiLayoutUtils';
-import { TipQaUiElement, TipQaUiEvent } from '../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
+import { TipQaUiElement } from '../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
 import { TipUiSortableOptions } from '../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component';
 import { isNullOrEmpty, isNullOrEmptyZeroAsNotNull } from 'src/sm_client/app/utils/objectUtils';
 import { LoadLayoutRequestDTO } from 'src/sm_client/app/common/dataservice/dto/loadLayoutRequestDTO.model';
@@ -45,6 +46,9 @@ import { ProductSubGroupFindFormEvent } from '../../common/findFormAngular/produ
 import { LoginIdFindFormEvent } from '../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
 import { ItemMasterRequestDTO } from 'src/sm_client/app/common/dataservice/dto/itemMasterRequestDTO.model';
 import { FindFormProjectListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/findFormProjectListRequestDTO.model';
+import { FmeTypeDomain } from '../fmeAdministration/moduleSetup/fmeType/fmeType.domain';
+import { SupplierNameRequestDTO } from 'src/sm_client/app/common/dataservice/dto/supplierNameRequestDTO.model';
+import { FmeRecord } from 'src/sm_client/app/common/dataservice/domain/fmeRecord.model';
 
 @Component({
     selector: 'fme-identification',
@@ -55,10 +59,8 @@ export class FmeIdentificationComponent extends FailureModeEffectsCommonControll
         "workSupervisor"?: boolean,
         "owner"?: boolean 
     };
-    stateName: any;
     isFromUIConfig: boolean;
-    fmeRecord: any;
-    fmeTypeDomain: any;
+    fmeRecord: FmeRecord;
     receiving: boolean;
     updating: boolean;
     criticalView: TipQaUiElement[];
@@ -197,13 +199,12 @@ export class FmeIdentificationComponent extends FailureModeEffectsCommonControll
         this.loginIdFindForm.componentSetter(element);
     }
 
-
-
     constructor(public fmeIdentificationService: FmeIdentificationService, 
         public domain: FailureModeEffectsDomain, 
         public failureModeEffectsService: FailureModeEffectsService,
         public tipSharedService: TipSharedService,
-        public notificationService: NotificationService) {
+        public notificationService: NotificationService,
+        public fmeTypeDomain: FmeTypeDomain) {
         super('fmeIdentification', failureModeEffectsService, domain, tipSharedService, notificationService);
     }
 
@@ -211,17 +212,15 @@ export class FmeIdentificationComponent extends FailureModeEffectsCommonControll
         super.onInit();
         this.messageDialogBoxService = this.tipSharedService.messageDialogBoxAngularService;
         this.findFormLoaded = {};
-        this.stateName = this.tipSharedService.stateInfoService.getCurrentState();
         this.isFromUIConfig = false;
-        if (this.stateName.includes('fmetypeuiconfig')) {
+        if (this.tipSharedService.stateInfoService.getCurrentState().includes('fmetypeuiconfig')) {
             this.isFromUIConfig = true;
             this.domain.clear();
             this.fmeRecord = {};
-            this.fmeTypeDomain = {}; // TODO:
             this.domain.setFmeType(this.fmeTypeDomain.currentSelectedRecord);
         }
 
-        this.subscribeToEventQueueService(this.domain, 'FME_TYPE_RECORD_CHANGED', (recordSaved) => {
+        this.subscribeToEventQueueService(this.fmeTypeDomain, 'FME_TYPE_RECORD_CHANGED', (recordSaved) => {
             this.domain.setFmeType(this.fmeTypeDomain.currentSelectedRecord);
             if (recordSaved) {
                 this.saveConfiguration();
@@ -230,7 +229,7 @@ export class FmeIdentificationComponent extends FailureModeEffectsCommonControll
             }
         });
 
-        this.subscribeToEventQueueService(this.domain, 'CANCEL_FME_TYPE_CHANGES', () => {
+        this.subscribeToEventQueueService(this.fmeTypeDomain, 'CANCEL_FME_TYPE_CHANGES', () => {
             this.domain.setFmeType(this.fmeTypeDomain.currentSelectedRecord);
             this.initializeUILayout();
         });
@@ -252,7 +251,7 @@ export class FmeIdentificationComponent extends FailureModeEffectsCommonControll
             this.initializeFmeIdentificationFields();
         });
 
-        this.subscribeToEventQueueService(this.domain, 'UI_CONFIG_LANGUAGE_CHANGED', () => {
+        this.subscribeToEventQueueService(this.fmeTypeDomain, 'UI_CONFIG_LANGUAGE_CHANGED', () => {
             this.setLanguageFromUiConfiguration();
         });
 
@@ -264,7 +263,6 @@ export class FmeIdentificationComponent extends FailureModeEffectsCommonControll
     }
 
     ngAfterViewInit(): void {
-        //TODO:
         if (this.isFromUIConfig) {
             this.setLanguageFromUiConfiguration();
             this.adminUiDrawer.handleAdminUIPaneOpenClose("auditIdentificationParentId", false);
@@ -280,13 +278,13 @@ export class FmeIdentificationComponent extends FailureModeEffectsCommonControll
     }
 
     initializeUILayout() {
-        this.loadUILayout().then(() => {
+        this.loadUILayoutIdentification().then(() => {
             this.disableAllValidationIcons();
             this.initUISortingOptions();
-            // this.assignUILayoutDataSources(this.adminDrawerView);
-            // this.assignUILayoutDataSources(this.criticalView);
-            // this.assignUILayoutDataSources(this.partView);
-            // this.assignUILayoutDataSources(this.standardView);
+            uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(this.adminDrawerView);
+            uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(this.criticalView);
+            uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(this.partView);
+            uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(this.standardView);
             this.lookUpUIElementById = uiLayoutUtils.createAndLoadLookUpMap(this.getCombinedArrayOfAllSection());
             this.enableDisableField();
             if (this.isFromUIConfig) {
@@ -344,7 +342,7 @@ export class FmeIdentificationComponent extends FailureModeEffectsCommonControll
         }
     }
 
-    isTrueValue(value) {
+    isTrueValue(value: string) {
         if (value == 'T') {
             return true;
         }
@@ -354,7 +352,7 @@ export class FmeIdentificationComponent extends FailureModeEffectsCommonControll
         return value;
     }
 
-    setElementState(element, readOnlyValue, validateValue, isRequired, forceRequired) {
+    setElementState(element: string, readOnlyValue: string, validateValue: string, isRequired: string, forceRequired: string) {
         let uiElement = this.lookUpUIElementById[element];
         if (!uiElement) {
             return;
@@ -365,7 +363,8 @@ export class FmeIdentificationComponent extends FailureModeEffectsCommonControll
         uiElement.isLocked = this.isTrueValue(readOnlyValue);
         uiElement.forceRequired = this.isTrueValue(forceRequired);
     }
-    readOnlyBasedOnSupplier(element) {
+
+    readOnlyBasedOnSupplier(element: string): boolean {
         if (!this.domain.supplierRestrictionObj.supplierRestricted) {
             return false;
         }
@@ -388,45 +387,44 @@ export class FmeIdentificationComponent extends FailureModeEffectsCommonControll
     }
 
     assignTypeCodeChangeEvent() {
-        uiLayoutUtils.assignTypeCodeChangeEvent(this.getCombinedArrayOfAllSection(), this.updateFmeType);
+        uiLayoutUtils.assignTypeCodeChangeEvent(this.getCombinedArrayOfAllSection(), this.updateFmeType.bind(this));
     }
 
-    updateFmeType(scope) {
-        let self = scope;
-        if (self.isWebAdminAndFromUiConfig()) {
-            self.updateCustomElementsValidations(self);
-            self.fmeTypeDomain.recordEdited = true;
-            self.fmeTypeDomain.saveDataDisable = false;
-            self.setValidationTypeBasedOnPoNumber(self);
-            let uiElementsToFmeTypeValidationFields = self.getUiElementsToFmeTypeValidationFields();
+    updateFmeType() {
+        if (this.isWebAdminAndFromUiConfig()) {
+            this.updateCustomElementsValidations();
+            this.fmeTypeDomain.recordEdited = true;
+            this.fmeTypeDomain.saveDataDisable = false;
+            this.setValidationTypeBasedOnPoNumber();
+            let uiElementsToFmeTypeValidationFields = this.getUiElementsToFmeTypeValidationFields();
             let uiElementsForValidation = Object.keys(uiElementsToFmeTypeValidationFields);
             uiElementsForValidation.forEach(elementId => {
                 let validationFields = uiElementsToFmeTypeValidationFields[elementId];
                 if (validationFields.lockField) {
-                    self.domain.getFmeType()[validationFields.lockField] = self.lookUpUIElementById[elementId].isLocked ? "T" : "F";
+                    this.domain.getFmeType()[validationFields.lockField] = this.lookUpUIElementById[elementId].isLocked ? "T" : "F";
                 }
                 if (validationFields.validationField) {
-                    self.domain.getFmeType()[validationFields.validationField] = self.lookUpUIElementById[elementId].validationType;
+                    this.domain.getFmeType()[validationFields.validationField] = this.lookUpUIElementById[elementId].validationType;
                 }
                 if (validationFields.forceRequiredField) {
-                    self.domain.getFmeType()[validationFields.forceRequiredField] = self.lookUpUIElementById[elementId].forceRequired;
+                    this.domain.getFmeType()[validationFields.forceRequiredField] = this.lookUpUIElementById[elementId].forceRequired;
                 }
             });
-            self.setIsRequiredBasedOnPoNumber(self);
+            this.setIsRequiredBasedOnPoNumber();
         }
     }
 
-    setValidationTypeBasedOnPoNumber (self) {
-        self.lookUpUIElementById['fmeLn'].validationType = self.lookUpUIElementById['fmePo'].validationType;
+    setValidationTypeBasedOnPoNumber() {
+        this.lookUpUIElementById['fmeLn'].validationType = this.lookUpUIElementById['fmePo'].validationType;
     }
 
-    setIsRequiredBasedOnPoNumber(self) {
-        self.lookUpUIElementById.fmePo.isRequired = self.domain.getFmeType().poNumberValidate == 'V';
-        self.lookUpUIElementById.fmeLn.isRequired = self.domain.getFmeType().poNumberValidate == 'V';
-        self.lookUpUIElementById.releaseNum.isRequired = self.domain.getFmeType().poNumberValidate == 'V';
+    setIsRequiredBasedOnPoNumber() {
+        this.lookUpUIElementById['fmePo'].isRequired = this.domain.getFmeType().poNumberValidate == 'V';
+        this.lookUpUIElementById['fmeLn'].isRequired = this.domain.getFmeType().poNumberValidate == 'V';
+        this.lookUpUIElementById['releaseNum'].isRequired = this.domain.getFmeType().poNumberValidate == 'V';
     }
 
-    loadUILayout() {
+    loadUILayoutIdentification() {
         this.defaultUiFields();
         if (!this.objectIsEmpty(this.domain.getFmeType()) && this.domain.getFmeType().typeRev) {
             return this.loadCustomElements().then(() => {
@@ -465,7 +463,7 @@ export class FmeIdentificationComponent extends FailureModeEffectsCommonControll
         });
     }
 
-    mergeUiLayout(viewName, uiLayoutObj, allSavedElements, allDefaultElements) {
+    mergeUiLayout(viewName: string, uiLayoutObj, allSavedElements: Map<string | number, TipQaUiElement>, allDefaultElements: Map<string | number, TipQaUiElement>) {
         if (uiLayoutObj[viewName]) {
             this[viewName] = uiLayoutUtils.mergeUiLayout(uiLayoutObj[viewName], this[viewName], allSavedElements, allDefaultElements);
         }
@@ -496,17 +494,14 @@ export class FmeIdentificationComponent extends FailureModeEffectsCommonControll
         });
     }
 
-    getSortableOptionsProperties(viewName) {
+    getSortableOptionsProperties(viewName: string): TipUiSortableOptions {
         return {
-            "connectWith": '#FMEIdentificationParentId .tipitem',
-            'ui-floating': true,
-            "helper":      'clone',
             "receive":     () => {
                 this.receiving = true;
             },
             "update": () => {
                 if (this.receiving) {
-                    this[viewName].map(function (i) {
+                    this[viewName].map((i) => {
                         if (i.validationType == 'D') {
                             i.validationType = 'O';
                         }
@@ -518,7 +513,7 @@ export class FmeIdentificationComponent extends FailureModeEffectsCommonControll
             },
             "stop": () => {
                 if (this.updating) {
-                    this.updateFmeType(this);
+                    this.updateFmeType();
                 }
                 this.updating = false;
             }
@@ -581,7 +576,7 @@ export class FmeIdentificationComponent extends FailureModeEffectsCommonControll
         return lodash.cloneDeep(this.fmeRecord);
     }
 
-    saveData(userAcceptedAllWarnings?) {
+    saveData(userAcceptedAllWarnings?: boolean) {
         if (!this.validateRequiredCustomFields()) {
             return;
         }
@@ -629,7 +624,7 @@ export class FmeIdentificationComponent extends FailureModeEffectsCommonControll
         return super.validateRequiredCustomFields(viewList);
     }
 
-    handleValidationErrorsForIdentification(message) {
+    handleValidationErrorsForIdentification(message: string) {
         let errorAndWarningMessageObj = super.handleValidationErrors(message);
         let errorMessage = errorAndWarningMessageObj['errorMessage'];
         let warningMessage = errorAndWarningMessageObj['warningMessage'];
@@ -641,11 +636,11 @@ export class FmeIdentificationComponent extends FailureModeEffectsCommonControll
         });
     }
 
-    populateSupplierSiteCodes(supplierIsReadOnly) {
+    populateSupplierSiteCodes(supplierIsReadOnly: boolean) {
         if (this.fmeRecord) {
             this.fmeRecord.supplierList = [];
             this.fmeRecord.siteCodeList = [];
-            if (this.userData.suppliers ) {
+            if (this.userData.suppliers) {
                 this.fmeRecord.supplierList = lodash.cloneDeep(this.userData.suppliers);
                 if (supplierIsReadOnly) {
                     //Auto select the supplier if there is only one to select and then lock the field
@@ -666,7 +661,7 @@ export class FmeIdentificationComponent extends FailureModeEffectsCommonControll
         this.updateSiteCode(lodash.get(this, "lookUpUIElementById.siteCode.isReadOnly", false));
     }
 
-    updateSiteCode(siteCodeReadOnly) {
+    updateSiteCode(siteCodeReadOnly: boolean) {
         if (this.fmeRecord) {
             if (this.userData.restrictSupplier && isNullOrEmptyZeroAsNotNull(this.fmeRecord.siteCode)) {
                 this.fmeRecord.siteCodeList = [];
@@ -694,7 +689,7 @@ export class FmeIdentificationComponent extends FailureModeEffectsCommonControll
 
     validateSupplierAndGetSiteCodes() {
         if (this.fmeRecord && this.fmeRecord.fmeSupplier) {
-            let params = {
+            let params: SupplierNameRequestDTO = {
                 "businessUnit": this.userData.businessUnit,
                 "supplier":     this.fmeRecord.fmeSupplier
             };
@@ -758,7 +753,7 @@ export class FmeIdentificationComponent extends FailureModeEffectsCommonControll
 
     openPartNumberFindForm() {
         this.partNumberFindForm.loadComponent().then(component => {
-            component.showFindForm(true)
+            component.showFindForm()
         });
     }
 
@@ -789,7 +784,7 @@ export class FmeIdentificationComponent extends FailureModeEffectsCommonControll
         }
     }
 
-    isPrevDrawNumSameToCurDrawNum(prevFmeDrawNum, curFmeDrawNum) {
+    isPrevDrawNumSameToCurDrawNum(prevFmeDrawNum: string, curFmeDrawNum: string) {
         if (prevFmeDrawNum !== curFmeDrawNum) {
             this.fmeRecord.fmeDrawRev = "";
         }
@@ -922,7 +917,7 @@ export class FmeIdentificationComponent extends FailureModeEffectsCommonControll
         this.dataModified();
     }
 
-    loadPartNumberDetails(partNumber) {
+    loadPartNumberDetails(partNumber: string) {
         if (partNumber) {
             let params: ItemMasterRequestDTO = {
                 "partNumber":   partNumber,
@@ -1025,7 +1020,7 @@ export class FmeIdentificationComponent extends FailureModeEffectsCommonControll
         }
     }
 
-    makeFmeTypeValidationFieldsObject(lockField, validationField, requiredField, forceRequiredField?) {
+    makeFmeTypeValidationFieldsObject(lockField: string, validationField: string, requiredField: string, forceRequiredField?: string) {
         return { lockField, validationField, requiredField, forceRequiredField };
     }
 
@@ -1738,10 +1733,10 @@ export class FmeIdentificationComponent extends FailureModeEffectsCommonControll
                 "businessUnit": this.userData.businessUnit
             };
             this.tipSharedService.angularDataService.getProjectList(params).subscribe(data => {
-                if (data.data.message) {
-                    this.messageDialogBoxService.show(this.getVariMessage(data.data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                if (data.message) {
+                    this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    let projectList = data.data.projectList;
+                    let projectList = data.projectList;
                     if (projectList && projectList.length > 0) {
                         if (projectList[0].contract) {
                             this.fmeRecord.fmeContract = projectList[0].contract;
@@ -1765,10 +1760,10 @@ export class FmeIdentificationComponent extends FailureModeEffectsCommonControll
                 "businessUnit": this.userData.businessUnit
             };
             this.tipSharedService.angularDataService.getProjectList(params).subscribe(data => {
-                if (data.data.message) {
-                    this.messageDialogBoxService.show(this.getVariMessage(data.data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                if (data.message) {
+                    this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    let projectList = data.data.projectList;
+                    let projectList = data.projectList;
                     if (projectList && projectList.length > 0) {
                         if (projectList[0].project) {
                             this.fmeRecord.fmeProject = projectList[0].project;

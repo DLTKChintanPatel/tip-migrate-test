@@ -1,3 +1,4 @@
+'use strict';
 import lodash from 'lodash';
 import { RecordLockingRequestDTO } from "../../common/dataservice/dto/recordLockingRequestDTO.model";
 import { NotificationService } from "../../common/notification/notification.svc";
@@ -18,22 +19,26 @@ import { FmeCustomDataSaveRequestDTO } from '../../common/dataservice/dto/fmeCus
 import { TipQaUiElement, TipQaUiElementId, TipQaUiEvent } from '../tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
 import { TipZoomMemoFormComponent } from '../common/tipZoomMemoForm/tipZoomMemoForm.component';
 import { InfoDrillDownType } from '../../common/dataservice/dto/infoDrilldownRequestDTO.model';
+import { CustomElementGetRequestDTO } from '../../common/dataservice/dto/customElementGetRequestDTO.model';
+import { FailureModeEffectsResponseDTO } from '../../common/dataservice/dto/failureModeEffectsResponseDTO.model';
+import { FmeListResultDTO } from '../../common/dataservice/dto/fmeListResultDTO.model';
+import { RecordLockStatusDTO } from '../../common/dataservice/dto/recordLockStatusDTO.model';
+import { FmeRecord } from '../../common/dataservice/domain/fmeRecord.model';
+import { DataSegmentFindFormEvent } from '../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component';
+import { CustomElementDTO } from '../../common/dataservice/dto/customElementDTO.model';
 
 export class FailureModeEffectsCommonController extends BaseComponentController {
     BROADCAST_MESSAGES: any;
     messageDialogBoxService: MessageDialogBoxAngularService;
-    subscribedRecords: any;
     customElementData: any;
     adminDrawerView: TipQaUiElement[];
     hasCustomElement: boolean;
     isCustomElementUpdated: boolean;
-    isFromUIConfig: any;
-    $q: any;
+    isFromUIConfig: boolean;
     lookUpUIElementById: Map<TipQaUiElementId, TipQaUiElement>;;
-    focusId: any;
+    focusId: string;
     zoomMemoForm: TipZoomMemoFormComponent;
     zoomElement: TipQaUiElement;
-
     // changeSelectedRow: any;
 
 
@@ -81,6 +86,25 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
         }, 0);
     }
 
+    onNotificationArrived(data) {
+        if (data.isLocked && data.lockedBy != this.userData.loginId) {
+            this.setRecordLockedByOther(data);
+            this.showWarningMessage(this.getRecordLockStatusMessage());
+        } else {
+            this.handleRecordLockForSameUserOnNotificationArrived(data, "FME", {
+                "showPromptIfLockedInOtherSession": true,
+                "messageDialogBoxService":          this.messageDialogBoxService,
+                "handleLockInSameSession":          () => {
+                    this.setRecordLockedInCurrentSession(data.lockSn, data);
+                },
+                "handleLockInOtherSession": () => {
+                    this.setRecordLockedByOther(data);
+                },
+                "onClickOkInPrompt": () => this.resetEditFlags()
+            });
+        }
+    }
+
     // #Record Lock
     shouldCheckRecordLockInThisScreen() {
         return this.name != 'failuremodeeffects' && this.getCurrentRecordSn() > 0;
@@ -100,7 +124,7 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
             });
     }
 
-    handleRecordLockStatusResponse(data, lockSn: number, showInfoMessageIfLockedByOther: boolean) {
+    handleRecordLockStatusResponse(data: RecordLockStatusDTO, lockSn: number, showInfoMessageIfLockedByOther: boolean) {
         if ( data.isLocked && data.lockedBy != this.userData.loginId) {
             this.setRecordLockedByOther(data);
             if (showInfoMessageIfLockedByOther) {
@@ -139,7 +163,7 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
         return this.isCurrentRecordLockedByCurrentSession() || !this.isCurrentRecordLocked();
     }
 
-    setRecordLockedByOther(recordLockStatus) {
+    setRecordLockedByOther(recordLockStatus: RecordLockStatusDTO) {
         this.domain.lockedSnInCurrentSession = 0;
         this.domain.currentRecordLockedByOther = true;
         if (!this.objectIsEmpty(recordLockStatus)) {
@@ -206,7 +230,7 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
         if (this.notificationService) {
             this.unsubscribeFmeRecord(); // to make sure only one subscription at a time
             this.notificationService.subscribe(this.getSubscriptionTokenForCurrentFmeRecord(), this);
-            this.subscribedRecords.push(this.getCurrentRecordSn());
+            this.domain.subscribedRecords.push(this.getCurrentRecordSn());
         }
     }
 
@@ -234,7 +258,7 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
         return this.messageDialogBoxService.show(this.getVariMessage(message), option);
     }
 
-    getSubscriptionTokenForCurrentFmeRecord(fmesn?) {
+    getSubscriptionTokenForCurrentFmeRecord(fmesn?: number) {
         if (!fmesn) {
             fmesn = this.getCurrentRecordSn();
         }
@@ -254,7 +278,7 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
         this.domain.setIsFmeUpdating(false);
     }
 
-    setCurrentRecord ( record ) {
+    setCurrentRecord ( record: FmeListResultDTO ) {
         this.cleanUpForPreviousRecord();
         this.domain.selectedFmeListRow = record;
         this.setOriginalCurrentFmeRecord();
@@ -282,7 +306,7 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
         this.unsubscribeFmeRecord();
     }
 
-    getFmeData(record) {
+    getFmeData(record: FmeListResultDTO) {
         let params: FailureModeEffectsRequestDTO = {
             "businessUnit": this.userData.businessUnit,
             "fmesn":        record.fmesn,
@@ -295,7 +319,7 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
         this.domain.setOriginalCurrentSelectedRow(currentSelectedRow);
     }
 
-    setFmeDataInScreen(fmeData) {
+    setFmeDataInScreen(fmeData: FailureModeEffectsResponseDTO) {
         if (fmeData) {
             this.domain.setFmeData(fmeData);
             this.domain.setFmeRecord({ ...this.domain.getFmeRecord(), ...this.domain.getFmeRecordAdditionalInfo() });
@@ -310,7 +334,7 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
         }
     }
 
-    lockFme ( lockSn ) {
+    lockFme ( lockSn: number ) {
         if (lockSn && this.getRecordLockedInCurrentSession() != lockSn) { // not need to lock record which is already locked in current session
             if (this.getRecordLockedInCurrentSession() > 0 ) { // if current session already locked some record and tries to lock anther one then will unlock the previous one
                 // cleanUpPromise = this.unlockFme(this.getRecordLockedInCurrentSession(), true);
@@ -370,7 +394,7 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
         }
     }
 
-    resetFmeRecordTextAttachmentEditFlags(fmeRecord) {
+    resetFmeRecordTextAttachmentEditFlags(fmeRecord: FmeRecord) {
         let textAttachmentEditFlags = [ "isApprovalTextRevised", "isClosureTextRevised", "isProcessingTextRevised", "isRiskTextRevised",
             "isApprovalAttachmentRevised", "isClosureAttachmentRevised", "isProcessingAttachRevised", "isRiskAttachmentRevised" ];
         textAttachmentEditFlags.forEach(flagName => fmeRecord[flagName] = 'F');
@@ -435,7 +459,7 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
         return lodash.get(this, "domain.query.conditions", null);
     }
 
-    saveDataCompleted(fmeData, fmeListRow, insertNewRecord, unlock = true) {
+    saveDataCompleted(fmeData: FailureModeEffectsResponseDTO, fmeListRow: FmeListResultDTO, insertNewRecord: boolean, unlock: boolean = true) {
         this.resetEditFlags();
         if (!this.objectIsEmpty(fmeData)) {
             this.setFmeDataInScreen(fmeData);
@@ -451,7 +475,7 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
         }
     }
 
-    insertRecordIntoGrid(listRow) {
+    insertRecordIntoGrid(listRow: FmeListResultDTO) {
         let originalGridList = this.getOriginalGridRecords();
         let gridListResult = this.getCurrentGridRecords();
 
@@ -461,7 +485,7 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
         this.domain.setSelectedListRow(listRow);
     }
 
-    updateSelectedListRow(fmeListRow) {
+    updateSelectedListRow(fmeListRow: FmeListResultDTO) {
         let selectedListRow = this.domain.getSelectedListRow();
         if (this.objectIsEmpty(selectedListRow)) {
             selectedListRow = {};
@@ -474,7 +498,7 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
         this.domain.setOriginalCurrentSelectedRow(selectedListRow);
     }
 
-    findAndMergeRecordOnList(list, record, match = (a, b) => false ) {
+    findAndMergeRecordOnList(list: FmeListResultDTO[], record: FmeListResultDTO, match = (a, b) => false ) {
         let item = list.find(element =>  match(element, record));
         if (item) {
             lodash.merge(item, record);
@@ -516,7 +540,7 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
         this.tipSharedService.uiRouter.stateService.go('app.failuremodeeffects.fmeprocessing');
     }
 
-    validateRequiredCustomFields(viewList = []) {
+    validateRequiredCustomFields(viewList: string[] = []) {
         let isValid = true;
         let invalidCustomElements = [];
         viewList.forEach(viewName => {
@@ -530,7 +554,7 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
         return isValid;
     }
 
-    getInvalidCustomElements(viewName, invalidCustomElements) {
+    getInvalidCustomElements(viewName: string, invalidCustomElements) {
         this[viewName].forEach(element => {
             if (!this.isElementValid(element)) {
                 invalidCustomElements.push(element.label);
@@ -548,7 +572,7 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
         return isValid;
     }
 
-    prepareErrorMessageForCustomElements(invalidCustomElements) {
+    prepareErrorMessageForCustomElements(invalidCustomElements: TipQaUiElement[]) {
         let errorMessage = '';
         invalidCustomElements.forEach(key => {
             let str = this.getVariMessage("ENTER_VALUE_FOR_REQUIRED_CUSTOM_DATA_FIELD");
@@ -557,7 +581,7 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
         return errorMessage;
     }
 
-    showErrorMessageForInvalidFields(errorMessage) {
+    showErrorMessageForInvalidFields(errorMessage: string) {
         this.showWarningMessage(errorMessage)
             .then(() => this.doFocus());
     }
@@ -572,11 +596,9 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
         }
     }
 
-    
-
-    handleValidationErrors(message, ignoreUiElements?) {
-        let notFoundFields = [];
-        let invalidFields = [];
+    handleValidationErrors(message: string, ignoreUiElements?) {
+        let notFoundFields: string[] = [];
+        let invalidFields: string[] = [];
         let errors = JSON.parse(message);
 
         Object.keys(errors).forEach(key => {
@@ -592,7 +614,7 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
         return this.getPreventOrWarningMessages(invalidFields, notFoundFields);
     }
 
-    getPreventOrWarningMessages(invalidFields, notFoundFields) {
+    getPreventOrWarningMessages(invalidFields: string[], notFoundFields: string[]) {
         let errorAndWarningMessageObj = {};
         if (invalidFields && invalidFields.length > 0) {
             errorAndWarningMessageObj["errorMessage"] = this.prepareErrorMessage(invalidFields);
@@ -602,7 +624,7 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
         return errorAndWarningMessageObj;
     }
 
-    prepareErrorMessage(invalidFields) {
+    prepareErrorMessage(invalidFields: string[]) {
         let errorMessage = '';
         this.focusId = invalidFields[0];
         invalidFields.forEach(key => {
@@ -616,7 +638,7 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
         return errorMessage;
     }
 
-    prepareWarningMessage(notFoundFields) {
+    prepareWarningMessage(notFoundFields: string[]) {
         let warningMessage = '';
         this.focusId = notFoundFields[0];
         notFoundFields.forEach(key => {
@@ -630,12 +652,12 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
         return warningMessage;
     }
     
-    getDisplayLabel(key) {
+    getDisplayLabel(key: string) {
         let displayLabelOfAllValidationRequiredField = this.getAllValidationRequiredFieldWithDisplayLabel();
         return displayLabelOfAllValidationRequiredField[key];
     }
 
-    isUserAcceptedWarning(errorMessage, warningMessage) {
+    isUserAcceptedWarning(errorMessage: string, warningMessage: string) {
         if (!isNullOrEmpty(errorMessage)) {
             this.showErrorMessageForInvalidFields(errorMessage);
             return Promise.resolve(false);
@@ -674,6 +696,19 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
         this.zoomMemoForm.openZoomMemoForm(element)
     }
 
+    updateCustomElementsValidations() {
+        if (this.lookUpUIElementById) {
+            for (let key in this.lookUpUIElementById) {
+                if (this.lookUpUIElementById[key].isCustomElement) {
+                    if (this.lookUpUIElementById[key].isRequired != this.lookUpUIElementById[key].forceRequired) {
+                        this.lookUpUIElementById[key].isRequired = this.lookUpUIElementById[key].forceRequired;
+                        this.isCustomElementUpdated = true;
+                    }
+                }
+            }
+        }
+    }
+
     /**Called when user click on Add Data segment from FME Type setup*/
     addDataSegment() {
         // let findFormParams = {
@@ -683,7 +718,7 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
     }
 
     /**Called when user click on Ok button in data segment find form*/
-    dataSegmentFindFormGridClickOK(selectedRow) {
+    dataSegmentFindFormGridClickOK(selectedRow: DataSegmentFindFormEvent) {
         let selectedElements = selectedRow.length > 0 ? selectedRow : null;
         if (selectedElements) {
             for (let i = 0; i < selectedElements.length; i++) {
@@ -697,7 +732,7 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
                     this.lookUpUIElementById[newElementToAdd.id] = newElementToAdd;
                     this.hasCustomElement = true;
                     this.isCustomElementUpdated = true;
-                    // this.updateFmeType(this);
+                    this.updateFmeType(this);
                 }
             }
         }
@@ -708,7 +743,7 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
         let moduleFk = this.domain.getFmeType() ? this.domain.getFmeType().fmeTypePk : 0;
         let moduleRev = this.domain.getFmeType() ? this.domain.getFmeType().typeRev : 0;
         let moduleSn = 0;
-        let params = {
+        let params: CustomElementGetRequestDTO = {
             "moduleFk":     moduleFk,
             "moduleRev":    moduleRev,
             "moduleSn":     moduleSn,
@@ -718,7 +753,7 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
         };
         this.customElementData = {};
         if (params.moduleFk && params.moduleFk != 0 && params.moduleRev && params.moduleRev != 0) {
-            return this.failureModeEffectsService.getAllCustomElements(params).subscribe(data => {
+            return firstValueFrom(this.failureModeEffectsService.getAllCustomElements(params)).then(data => {
                 let message = data.message;
                 if (message) {
                     this.showWarningMessage(message);
@@ -735,12 +770,13 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
                 }
             });
         } else {
-            return this.$q.resolve([]);
+            return Promise.resolve([]);
         }
     }
 
     /**Call this function for each custom element */
-    prepareElementToDisplay(elementToView, isReadOnly) {
+    prepareElementToDisplay(customElement: CustomElementDTO, isReadOnly: boolean) {
+        const elementToView: TipQaUiElement = customElement as unknown as TipQaUiElement;
         elementToView.id = elementToView.elementId;
         elementToView.isRequired = elementToView.isRequired === "T" ? true : false;
         elementToView.mruCapable = elementToView.mruCapable === "T" ? true : false;
@@ -753,7 +789,7 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
             elementToView.forceRequired = elementToView.isRequired;
             elementToView.typeCodeSetup = true;
             elementToView.typeCodeChangeEvent = () => {
-                // this.updateFmeType(this);
+                this.updateFmeType(this);
             };
         }
         if (elementToView.elementType === 'timeControlled') {
@@ -772,9 +808,9 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
                 }
             }
         }
-        elementToView.dataSourceName = 'customElementData';
-        elementToView.ngChangeEventName = "dataModified";
-        elementToView.zoomMemoEventName = "openZoomMemoForm";
+        elementToView.dataSource = this.customElementData;
+        elementToView.ngChangeEvent = this.dataModified.bind(this);
+        elementToView.zoomMemoEvent = this.openZoomMemoForm.bind(this);
         elementToView.bindValue = elementToView.elementId;
         elementToView.bindValue2 = elementToView.elementId + 'ev2';
         elementToView.bindValue3 = elementToView.elementId + 'ev3';
@@ -788,9 +824,7 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
         }
         if (elementToView.elementType === 'attachmentbarWithTextarea') {
             elementToView.attachmentSettings = this.getAttachmentSettings(isReadOnly);
-            elementToView.attachmentSaveEvent = () => {
-                this[elementToView.ngChangeEventName]();
-            };
+            elementToView.attachmentSaveEvent = this.dataModified.bind(this);
         }
     }
 
@@ -940,26 +974,24 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
     /**Save custom element data in DB*/
     saveCustomElementsData (fmeRecord) {
         let dataToSave = this.createCustomElemenetDataDto();
-        return this.$q((resolve, reject) => {
-            if (fmeRecord && fmeRecord.fmesn) {
-                let params: FmeCustomDataSaveRequestDTO = {
-                    "customElementsData": dataToSave,
-                    "loginId":            this.userData.loginId,
-                    "businessUnit":       this.userData.businessUnit,
-                    "fmesn":              fmeRecord.fmesn,
-                    "screenName":         this.name
-                };
-                this.failureModeEffectsService.saveCustomElementDataForFme(params).subscribe(data => {
-                    let message = data.message;
-                    if (message) {
-                        this.showWarningMessage(message);
-                    }
-                    resolve([]);
-                });
-            } else {
-                resolve([]);
-            }
-        });
+        if (fmeRecord && fmeRecord.fmesn) {
+            let params: FmeCustomDataSaveRequestDTO = {
+                "customElementsData": dataToSave,
+                "loginId":            this.userData.loginId,
+                "businessUnit":       this.userData.businessUnit,
+                "fmesn":              fmeRecord.fmesn,
+                "screenName":         this.name
+            };
+            return firstValueFrom(this.failureModeEffectsService.saveCustomElementDataForFme(params)).then(data => {
+                let message = data.message;
+                if (message) {
+                    this.showWarningMessage(message);
+                }
+            });
+        } else {
+            return Promise.resolve([]);
+        }
+        
     }
 
     /**Creat custom element data dto for save request*/
@@ -1027,5 +1059,9 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
                     businessUnit: this.userData.businessUnit
                 });
             });
+    }
+
+    updateFmeType(self: any) {
+        // this is a placeholder method, the child class should implement this method
     }
 }

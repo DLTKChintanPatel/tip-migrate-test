@@ -1,3 +1,4 @@
+'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
@@ -29,6 +30,19 @@ import { FmeReverseRequestDTO } from '../../common/dataservice/dto/fmeReverseReq
 import { SupplierDefaultContactRequestDTO } from '../../common/dataservice/dto/supplierDefaultContactRequestDTO.model';
 import { InfoDrillDownType } from '../../common/dataservice/dto/infoDrilldownRequestDTO.model';
 import { TipInfoDrilldownComponent } from '../common/tipInfoDrilldown/tipInfoDrilldown.component';
+import { FmeType } from '../../common/dataservice/domain/fmeType.model';
+import { FmeProcessReport } from '../../common/dataservice/domain/fmeProcessReport.model';
+import { FmeProcessStatusRequestDTO } from '../../common/dataservice/dto/fmeProcessStatusRequestDTO.model';
+import { ReassignFmeRequestDTO } from '../../common/dataservice/dto/reassignFmeRequestDTO.model';
+
+type ProcessReportOption = {
+    reportType?: any;
+    reportOption?: string;
+    printRelatedAttachments?: boolean;
+    headerImage?: boolean;
+    includeTaskPlanning?: boolean;
+    businessUnit?: string;
+}
 
 @Component({
     selector: 'failure-mode-effects',
@@ -37,21 +51,19 @@ import { TipInfoDrilldownComponent } from '../common/tipInfoDrilldown/tipInfoDri
 export class FailureModeEffectsComponent extends FailureModeEffectsCommonController implements OnInit, OnDestroy, AfterViewInit {
     fmeTypeListGridContainer: string;
     fmeTypeListConfigGenericName: string;
-    fmeTypeListGridConfig: TipGridConfig<any>;
+    fmeTypeListGridConfig: TipGridConfig<FmeType>;
     findFormLoaded: any;
     nextTaskAfterApprovalGroupFindFormClickOk: string;
     isFromUIConfig: boolean;
-    fmeTypeListGridData: any;
-    fmeTypeSelect: any;
-    processReport: any = {};
-    reportTypeList: any[];
+    fmeTypeListGridData: FmeType[];
+    fmeTypeSelect: FmeType;
+    processReport: ProcessReportOption = {};
+    reportTypeList: string[];
     reportTypeDisable: boolean;
     printRelAttachDisable: boolean;
     taskPlanningDisable: boolean;
-    fmeProcessReport: any;
-    fmesn: any;
-    goingToStateWithoutSaving: any;
-    notificationServic: any;
+    fmeProcessReport: FmeProcessReport;
+    fmesn: number;
     requireGroupForProcess: boolean;
     documentReversalFmeStatus: string;
     documentReversalComment: string;
@@ -179,7 +191,7 @@ export class FailureModeEffectsComponent extends FailureModeEffectsCommonControl
     }
 
     createFmeRecord() {
-        let params = {
+        let params: BaseRequestDTO = {
             "businessUnit": this.userData.businessUnit
         };
 
@@ -253,7 +265,7 @@ export class FailureModeEffectsComponent extends FailureModeEffectsCommonControl
         this.navigateToIdentification({}, this.BROADCAST_MESSAGES.CREATE_FME);
     }
 
-    getNewFmeRecord(fmeType) {
+    getNewFmeRecord(fmeType: FmeType) {
         let newFmeRecord = {
             "revision":     1,
             "fmeStatus":    'NEW',
@@ -305,7 +317,7 @@ export class FailureModeEffectsComponent extends FailureModeEffectsCommonControl
             "fmesn":        this.domain.selectedFmeListRow.fmesn,
             "businessUnit": this.domain.selectedFmeListRow.businessUnit ? this.domain.selectedFmeListRow.businessUnit : this.userData.businessUnit,
         };
-        this.dataService.deleteFme(params).then(result => result.data).then(data => {
+        this.failureModeEffectsService.deleteFme(params).subscribe(data => {
             if (data.message) {
                 this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
@@ -384,7 +396,7 @@ export class FailureModeEffectsComponent extends FailureModeEffectsCommonControl
     }
 
     setFmeTypeToFmeProcessReportType() {
-        let params = {
+        let params: BaseRequestDTO = {
             "businessUnit": this.userData.businessUnit
         };
         this.failureModeEffectsService.getFmeProcessReportTypeList(params).subscribe(data => {
@@ -543,40 +555,8 @@ export class FailureModeEffectsComponent extends FailureModeEffectsCommonControl
         return lodash.cloneDeep(this.domain.getFmeRecord());
     }
 
-    updateCustomElementsValidations(self) {
-        if (self.lookUpUIElementById) {
-            for (let key in self.lookUpUIElementById) {
-                if (self.lookUpUIElementById[key].isCustomElement) {
-                    if (self.lookUpUIElementById[key].isRequired != self.lookUpUIElementById[key].forceRequired) {
-                        self.lookUpUIElementById[key].isRequired = self.lookUpUIElementById[key].forceRequired;
-                        self.isCustomElementUpdated = true;
-                    }
-                }
-            }
-        }
-    }
-
     setCurrentGridRecords(recordList) {
         this.domain.currentGridResults = recordList;
-    }
-
-    onNotificationArrived(data) {
-        if ( data.isLocked && data.lockedBy != this.userData.loginId) {
-            this.setRecordLockedByOther(data);
-            this.showWarningMessage(this.getRecordLockStatusMessage());
-        } else {
-            this.handleRecordLockForSameUserOnNotificationArrived(data, "FME", {
-                "showPromptIfLockedInOtherSession": true,
-                "messageDialogBoxService":          this.messageDialogBoxService,
-                "handleLockInSameSession":          () => {
-                    this.setRecordLockedInCurrentSession(data.lockSn, data);
-                },
-                "handleLockInOtherSession": () => {
-                    this.setRecordLockedByOther(data);
-                },
-                "onClickOkInPrompt": () => this.resetEditFlags()
-            });
-        }
     }
 
     isGoingToIdentificationToCreate(transitionInfo: StateTransitionInfo) {
@@ -590,7 +570,7 @@ export class FailureModeEffectsComponent extends FailureModeEffectsCommonControl
             case "stateChange":
                 if (transitionInfo) {
                     if (!this.isFromUIConfig && this.isEditingRecord() && !this.isGoingToIdentificationToCreate(transitionInfo)) {
-                        this.goingToStateWithoutSaving = transitionInfo.goingToState;
+                        // this.goingToStateWithoutSaving = transitionInfo.goingToState;
                         doLogout = false;
                         if (this.name != "failuremodeeffects") {
                             this.showWarningMessage("PLEASE_SAVE_OR_CANCEL_YOUR_CHANGES_BEFORE_CONTINUING");
@@ -615,7 +595,7 @@ export class FailureModeEffectsComponent extends FailureModeEffectsCommonControl
                 if ( this.getCurrentRecordSn() ) {
                     this.unlockFme( this.getCurrentRecordSn() );
                 }
-                if (this.getCurrentRecordSn() && this.notificationServic) {
+                if (this.getCurrentRecordSn() && this.notificationService) {
                     this.unsubscribeFmeRecord();
                 }
                 doLogout = false;
@@ -624,7 +604,7 @@ export class FailureModeEffectsComponent extends FailureModeEffectsCommonControl
         return doLogout;
     }
 
-    processToNextStatus(approvalOrLoginId, userAcceptedAllWarnings?) {
+    processToNextStatus(approvalOrLoginId: string, userAcceptedAllWarnings?: boolean) {
         if (userAcceptedAllWarnings) {
             this.actuallyProcessToNextStatus(approvalOrLoginId, userAcceptedAllWarnings);
         } else {
@@ -634,12 +614,12 @@ export class FailureModeEffectsComponent extends FailureModeEffectsCommonControl
         }
     }
 
-    actuallyProcessToNextStatus(approvalOrLoginId, userAcceptedAllWarnings) {
+    actuallyProcessToNextStatus(approvalOrLoginId: string, userAcceptedAllWarnings: boolean) {
         // saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => { TODO:
             this.requireGroupForProcess = false;
             let fmesn = this.domain.getFmeRecord().fmesn;
             this.lockFme(fmesn);
-            let params = {
+            let params: FmeProcessStatusRequestDTO = {
                 "fmesn":                   fmesn,
                 "businessUnit":            this.userData.businessUnit,
                 "conditions":              this.getListQueryConditions(),
@@ -734,7 +714,7 @@ export class FailureModeEffectsComponent extends FailureModeEffectsCommonControl
         return false;
     }
 
-    checkCurrentPage(list) {
+    checkCurrentPage(list: string[]) {
         let response = false;
         list.forEach(pageName => {
             if (this.tipSharedService.stateInfoService.getCurrentState().includes(pageName)) {
@@ -846,7 +826,7 @@ export class FailureModeEffectsComponent extends FailureModeEffectsCommonControl
             showModal('#warningMessFme');
             this.cancelReassignModal();
         } else if (!isNullOrEmpty(fmeRecord.fmesn)) {
-            let params = {
+            let params: ReassignFmeRequestDTO = {
                 "fmesn":               fmeRecord.fmesn,
                 "businessUnit":        fmeRecord.businessUnit,
                 "newFmeWhoResp":       newWhoResp,
