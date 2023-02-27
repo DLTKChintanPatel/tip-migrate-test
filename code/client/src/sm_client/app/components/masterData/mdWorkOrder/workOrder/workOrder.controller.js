@@ -1,4 +1,4 @@
-// LINT_TAG 17CB13640DDA2F6F2BC6B80537635C3F5CCEDCB5F9BB40BBEE50FAF2A02CBF9C
+// LINT_TAG DAD2F938709922105B0A92C3D8FB394E06CED8207E97D637FDA19CD0488A4DE2
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -291,6 +291,7 @@ class WorkOrderController extends MasterDataController {
                             self.domain.recordEdited = false;
                             self.skipSpecificRouting = true;
                             self.specificRoutingInit = false;
+                            self.checkViewOnlyState();
                             setTimeout(() => {
                                 this.isDataLoading = false;
                             }, 600);
@@ -308,11 +309,18 @@ class WorkOrderController extends MasterDataController {
             this.workOrderData.businessUnit != this.userData.businessUnit) ||
             this.checkWorkOrderCancelled(this.workOrderData);
 
+        this.woStatusReadOnly = this.domain.screenIsViewOnly ||
+            (this.objectIsEmpty(this.workOrderData) &&
+                this.workOrderData.businessUnit &&
+                this.workOrderData.businessUnit != this.userData.businessUnit);
+
         if (!this.domain.active && !this.domain.newRecord) {
             this.viewOnlyState = true;
+            this.woStatusReadOnly = true;
         }
         if (this.workOrderData.changeEventNum > 0 && this.workOrderData.planApprovalStatus != 'APPROVED') {
             this.viewOnlyState = true;
+            this.woStatusReadOnly = true;
         }
     }
 
