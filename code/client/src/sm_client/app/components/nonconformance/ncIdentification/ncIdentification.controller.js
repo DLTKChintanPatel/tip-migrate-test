@@ -2937,7 +2937,7 @@ class NcIdentificationController extends NonconformanceController {
 
     workOrderModified() {
         if (!this.dataLoading && !this.getIsStatusViewOnly()) {
-            if (this.ncRecord.workOrder) {
+            if (this.ncRecord.workOrder && this.ncRecord.modLinkFrom != "IP") {
                 let params = {
                     "workOrder":    this.ncRecord.workOrder,
                     "businessUnit": this.userData.businessUnit
@@ -2947,7 +2947,6 @@ class NcIdentificationController extends NonconformanceController {
                         //Do not display message otherwise it will bother the user while typing the workorder manually
                         // this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                         // angular.element('#warningMessNcIdent').modal('show');
-                        this.dataModified();
                     } else if (data.workOrder) {
                         let workOrder = data.workOrder;
                         this.workOrder = workOrder;
@@ -3150,7 +3149,8 @@ class NcIdentificationController extends NonconformanceController {
             "bindValue":               "workOrder",
             "ngClickEventName":        "openWorkOrderFindForm",
             "ngClickEvent2Name":       "openAssociatedWorkOrdersForm",
-            "ngChangeEventName":       "workOrderModified",
+            "ngBlurEventName":         "workOrderModified",
+            "ngChangeEventName":       "dataModified",
             "maxlength":               50,
             "isAddButtonEnable":       false,
             "isLockIconVisible":       false,
