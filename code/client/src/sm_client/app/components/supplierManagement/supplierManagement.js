@@ -18,7 +18,7 @@ import purchasingDetail from './purchasingDetail/purchasingDetail';
 let supplierManagement = angular.module('app.suppliermanagement', [
     'ui.router',
     'ui.bootstrap',
-    supplierRecovery.name,
+   // supplierRecovery.name,
     bidCalculator.name,
     purchasingDetail.name,
     //viewMonthlyResults.name

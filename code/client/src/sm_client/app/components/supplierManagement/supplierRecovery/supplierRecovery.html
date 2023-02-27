@@ -1,40 +1,41 @@
-<div class="page-bar" ng-hide="vm.isFromSupplierMaster">
+<!-- --ignore-html-conversion -->
+<div class="page-bar" [hidden]="isFromSupplierMaster">
     <ul class="page-breadcrumb">
         <li>
-            <a ui-sref="app.dashboard">{{vm.vari[0].HOME}}</a>
+            <a uiSref="app.dashboard">{{vari[0].HOME}}</a>
             <i class="fa fa-circle"></i>
         </li>
         <li>
-            <a ui-sref="app.suppliermanagement.supplierrecovery">{{vm.vari[0].SM_SUPPLIER_RECOVERY}}</a>
+            <a uiSref="app.suppliermanagement.supplierrecovery">{{vari[0].SM_SUPPLIER_RECOVERY}}</a>
         </li>
     </ul>
 </div>
-<h4 class="page-title" ng-hide="vm.isFromSupplierMaster">
+<h4 class="page-title" [hidden]="isFromSupplierMaster">
     <div>
-        </i> {{vm.vari[0].SM_SUPPLIER_RECOVERY}} : <span id="headerSupplierRecovery" class="blue-text"></span>
+         {{vari[0].SM_SUPPLIER_RECOVERY}} : <span id="headerSupplierRecovery" class="blue-text"></span>
     </div>
 </h4>
 <div class="white-bk">
     <div class="row">
         <div class="col-sm-3">
-            <button class="btn btn-default" ng-disabled = "!vm.allowPrev()" ng-click="vm.firstRecord()">
+            <button class="btn btn-default" [disabled] = "!allowPrev()" (click)="firstRecord()">
                 <span class="glyphicon glyphicon-step-backward "></span>
             </button>
-            <button class="btn btn-default" ng-disabled = "!vm.allowPrev()" ng-click="vm.prevRecord()">
+            <button class="btn btn-default" [disabled] = "!allowPrev()" (click)="prevRecord()">
                 <span class="glyphicon glyphicon-backward "></span>
             </button>
-            <button class="btn btn-default" ng-disabled = "!vm.allowNext()" ng-click="vm.nextRecord()">
+            <button class="btn btn-default" [disabled] = "!allowNext()" (click)="nextRecord()">
                 <span class="glyphicon glyphicon-forward "></span>
             </button>
-            <button class="btn btn-default" ng-disabled = "!vm.allowNext()" ng-click="vm.lastRecord()">
+            <button class="btn btn-default" [disabled] = "!allowNext()" (click)="lastRecord()">
                 <span class="glyphicon glyphicon-step-forward "></span>
             </button>
         </div>
-        <div ng-hide="vm.isFromSupplierMaster" class="col-sm-9">
+        <div [hidden]="isFromSupplierMaster" class="col-sm-9">
             <div class="panel panel-default panel-border" id="panel1">
                 <div class="panel-heading">
                     <h4 class="panel-title">
-                        <a data-toggle="collapse" data-target="#collapseOne" class="collapsed">{{vm.vari[0].QUERY}}</a>
+                        <a data-toggle="collapse" data-target="#collapseOne" class="collapsed">{{vari[0].QUERY}}</a>
                     </h4>
                 </div>
                 <div id="collapseOne" class="panel-collapse collapse">
@@ -42,50 +43,52 @@
                         <div class="col-sm-6">
                             <div class="row">
                                 <div class="col-sm-12">
-                                    <label for="supplier" >{{vm.vari[0].SUPPLIER}}</label>
+                                    <label for="supplier" >{{vari[0].SUPPLIER}}</label>
                                 </div>
                             </div>
                             <div class="row">
                                 <div class="col-sm-12">
-                                    <input type="text" size="25" class="form-control input-sm" id="supplier" placeholder="" list="supplierMRUList" ng-model="vm.supplier" name="supplier" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].SUPPLIER, 'Supplier', 'd39176aa3a0eef536cd229a01e841c5ce16c3d6e6839f28374cab022b2424154:0')">
+                                    <input type="text" size="25" class="form-control input-sm" id="supplier" placeholder="" list="supplierMRUList" [(ngModel)]="supplier" name="supplier" autocomplete="off" (focus)="helpModalListener(vari[0].SUPPLIER, 'Supplier', 'd39176aa3a0eef536cd229a01e841c5ce16c3d6e6839f28374cab022b2424154:0')">
                                     <datalist id="supplierMRUList">
-                                        <option ng-repeat="supplierMRUData in vm.supplierMRUValues" value="{{supplierMRUData}}"></option>
+                                        <option *ngFor="let supplierMRUData of supplierMRUValues" [value]="supplierMRUData">{{supplierMRUData}}</option>
                                     </datalist>
-                                    <span ng-click="vm.openSupplierFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                                    <span (click)="openSupplierFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                                 </div>
                             </div>    
                         </div>
                         <div class="col-sm-6">
                             <div class="row">
                                 <div class="col-sm-12">
-                                    <label for="canum" >{{vm.vari[0].CA_NUMBER}}</label>
+                                    <label for="canum" >{{vari[0].CA_NUMBER}}</label>
                                 </div>
                             </div>    
                             <div class="row">
                                 <div class="col-sm-12">
-                                    <input type="text" size="25" class="form-control input-sm" id="canum" placeholder="" list="caNumberMRUList" ng-model="vm.canumber" name="canum" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].CA_NUMBER, 'CA_Number', 'd39176aa3a0eef536cd229a01e841c5ce16c3d6e6839f28374cab022b2424154:1')">
+                                    <input type="text" size="25" class="form-control input-sm" id="canum" placeholder="" list="caNumberMRUList" [(ngModel)]="canumber" name="canum" autocomplete="off" (focus)="helpModalListener(vari[0].CA_NUMBER, 'CA_Number', 'd39176aa3a0eef536cd229a01e841c5ce16c3d6e6839f28374cab022b2424154:1')">
                                     <datalist id="caNumberMRUList">
-                                        <option ng-repeat="caNumberMRUData in vm.caNumberMRUValues" value="{{caNumberMRUData}}"></option>
+                                        <option *ngFor="let caNumberMRUData of caNumberMRUValues" [value]="caNumberMRUData">{{caNumberMRUData}}</option>
                                     </datalist>
-                                    <span ng-click="vm.openCaNumberFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                                    <span (click)="openCaNumberFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                                 </div>
                             </div>   
                         </div>
                     </div>
                     <div class="col-sm-12">
                         <div class="col-sm-6">
-                            <label for="" >{{vm.vari[0].REFERENCE_NUMBER}}</label>
-                            <input type="text" size="40" class="form-control input-sm" id="" placeholder="" ng-model="vm.refNumber" name="" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].REFERENCE_NUMBER, 'Reference_Document', 'd39176aa3a0eef536cd229a01e841c5ce16c3d6e6839f28374cab022b2424154:2')">
+                            <label for="" >{{vari[0].REFERENCE_NUMBER}}</label>
+                            <input type="text" size="40" class="form-control input-sm" id="" placeholder="" [(ngModel)]="refNumber" name="" autocomplete="off" (focus)="helpModalListener(vari[0].REFERENCE_NUMBER, 'Reference_Document', 'd39176aa3a0eef536cd229a01e841c5ce16c3d6e6839f28374cab022b2424154:2')">
                         </div>
                         <div class="col-sm-6 ">
-                            <label for="" >{{vm.vari[0].DOCUMENT_TYPE}}</label>
-                            <select ng-model="vm.docTypes" class="form-control" id="docType" ng-options="codeId for codeId in vm.availableDocTypes" ng-focus="vm.helpModalListener(vm.vari[0].DOCUMENT_TYPE, 'Document_Type', 'd39176aa3a0eef536cd229a01e841c5ce16c3d6e6839f28374cab022b2424154:3')"></select>
+                            <label for="" >{{vari[0].DOCUMENT_TYPE}}</label>
+                            <select [(ngModel)]="docTypes" class="form-control" id="docType"  (focus)="helpModalListener(vari[0].DOCUMENT_TYPE, 'Document_Type', 'd39176aa3a0eef536cd229a01e841c5ce16c3d6e6839f28374cab022b2424154:3')">
+                                <option *ngFor="let codeId of availableDocTypes" [value]="codeId">{{codeId}}</option>
+                            </select>
                         </div>
                     </div>
                     <div class="col-sm-12">
                         <div class="col-sm-2" style="padding: 5px 5px 5px 15px;">
-                            <button class="btn btn-primary btn-md ng-binding" ng-click="vm.clearFilters()">{{vm.vari[0].CLEAR_FILTERS}}</button>
-                            <button class="btn btn-primary btn-md ng-binding" ng-click="vm.applyFilters()">{{vm.vari[0].APPLY}}</button>
+                            <button class="btn btn-primary btn-md ng-binding" (click)="clearFilters()">{{vari[0].CLEAR_FILTERS}}</button>
+                            <button class="btn btn-primary btn-md ng-binding" (click)="applyFilters()">{{vari[0].APPLY}}</button>
                         </div>
                         <div class="col-sm-10"></div>
                     </div>
@@ -96,36 +99,63 @@
 
     <div class="row">
         <div class="col-sm-12">
-            <tipgrid 
-                gridcontainer="vm.gridListContainer" 
-                gridconfig="vm.gridListConfig" 
-                stategenericname="vm.gridListGenericName"
-                results="vm.originalGridData"
-                selectedgridlayoutconfig="vm.selectedGridLayoutConfig[vm.gridListContainer]"
-                securitygroups= "vm.securityGroups"
-                savestate="vm.saveGridConfigOkClick"
-                deletestate="vm.onGridConfigDeleteClick"
-                lang= "vm.vari[0]"
-                pagescope= "vm">
-            </tipgrid> 
+            <tip-grid-angular #gridDataComponent
+                [gridContainer]="gridListContainer" 
+                [gridConfig]="gridListConfig" 
+                [stateGenericName]="gridListGenericName"
+                [results]="originalGridData"
+                [lang]= "vari[0]"
+                [templates]="[
+                                {
+                                    templateName: 'enteredByViewTemplate',
+                                    template: enteredByViewTemplate
+                                },
+                                {
+                                    templateName: 'procesedByViewTemplate',
+                                    template: procesedByViewTemplate
+                                }]"
+                >
+            </tip-grid-angular> 
         </div>
     </div>
     <hr>
     <div>
         <div class="row">
             <div class="col-sm-12">
-                {{vm.vari[0].ITEM_SPECIFIC_REMARKS}}
+                {{vari[0].ITEM_SPECIFIC_REMARKS}}
             </div>
         </div>
         <div class="row">
             <div class="col-sm-12">
-                <div id="specRemarkTextContainer" dx-html-editor="vm.getEditorConfig()"></div>
-                <attachmentbar class="dropdown" settings="vm.specificRemarksAttachSettings"></attachmentbar>
+                <dx-html-editor #specRemarkTextContainer
+                [(value)]="lineRemarks"
+                [readOnly]="true"
+                [disabled]="false">
+                </dx-html-editor>
+                <tip-attachment-bar #specRemarkTextAttachments
+                [vari]="vari"
+                [(settings)]="specificRemarksAttachSettings">
+                </tip-attachment-bar>
             </div>
         </div>
     </div>
 </div>
 
-<tipinfodrilldownform lang='vm.vari[0]' pagescope='vm'></tipinfodrilldownform>
-<tipsupplierfindform lang='vm.vari[0]' pagescope='vm'></tipsupplierfindform>
-<tipcorrectiveactionfindform lang="vm.vari[0]" pagescope="vm"></tipcorrectiveactionfindform>
+<ng-template #enteredByViewTemplate let-options="options">
+    <div class="cell-findform-editbox">
+        {{options.data.enteredBy}}
+        <i *ngIf="options.data.enteredBy" 
+            class="glyphicon glyphicon-info-sign show-pointert" (click)="drilldownEnteredBy(options.rowIndex)"></i>
+    </div>
+</ng-template>
+<ng-template #procesedByViewTemplate let-options="options">
+    <div class="cell-findform-editbox">
+        {{options.data.processedBy}}
+        <i *ngIf="options.data.processedBy" 
+            class="glyphicon glyphicon-info-sign show-pointert" (click)="drilldownProcessedBy(options.rowIndex)"></i>
+    </div>
+</ng-template>
+
+<tip-info-drill-down [lang]='vari[0]'></tip-info-drill-down>
+<tip-supplier-find-form [lang]='vari[0]' (onOkClicked)="supplierFindFormGridClickOK($event)"></tip-supplier-find-form>
+<tip-corrective-action-find-form [lang]="vari[0]" (onOkClicked)="correctiveActionFindFormGridClickOK($event)"></tip-corrective-action-find-form>
