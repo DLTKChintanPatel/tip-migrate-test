@@ -3,7 +3,7 @@ import lodash from 'lodash';
 import { OnInit, OnDestroy, AfterViewInit, ViewChild, Component } from '@angular/core';
 import { NotificationService } from 'src/sm_client/app/common/notification/notification.svc';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
+import { GRID_CONTAINERS_GENERIC_NAMES, INFO_DRILLDOWN_TYPE, MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
 import { ChangeManagementDomain, CmData, ExtendedCmRecord } from '../changeManagement.domain';
 import { ChangeManagementService } from '../changeManagement.svc';
 import { ChangemanagementCommonController } from '../changeManagementCommon.controller';
@@ -474,7 +474,7 @@ export class CmApprovalsComponent extends ChangemanagementCommonController imple
     }
 
     getApprovalsGridConfig(): TipGridConfig<CmAppr> {
-        let gridConfig = GridComponent.getGridDefaultConfig(this.cmApprovalsGridContainer)
+        let gridConfig = GridComponent.getGridDefaultConfig(this.cmApprovalsGridContainer);
         gridConfig.columns = this.cmApprovalsService.getApprovalsGridColumns(this.vari[0]);
         gridConfig.columnAutoWidth = true;
         gridConfig.sorting = {
@@ -561,10 +561,9 @@ export class CmApprovalsComponent extends ChangemanagementCommonController imple
         });
     }
 
-    // May Move to Common Controller
-    viewInfoDrillDown(drilldownValue: any, caption: string, drilldownType: InfoDrillDownType): void {
+    drillDownAssignedTo(drilldownValue: string, caption: string): void {
         this.infoDrillDown.loadComponent().then(element => {
-            element.viewInfoDrilldown(drilldownValue, caption, drilldownType);
+            element.viewInfoDrilldown(drilldownValue, caption, INFO_DRILLDOWN_TYPE.ASSIGNTO);
         });
     }
 }
