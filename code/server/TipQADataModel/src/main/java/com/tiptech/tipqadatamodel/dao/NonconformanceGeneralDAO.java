@@ -499,14 +499,16 @@ public class NonconformanceGeneralDAO extends BaseDAO {
         return true;
     }
 
-    public Boolean deleteAllNcTaskUpperDataFromLower(Long templateUlsn) {
+    public Boolean deleteAllNcTaskUpperDataFromLower(Long templateUlsn, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
 
         StringBuilder sb = new StringBuilder(2000);
         sb.append("DELETE FROM NC_TASK_PLAN_TEMPLATE_LOWER \n"
-                + "WHERE TEMPLATE_ULSN = :TEMPLATE_ULSN");
+                + "WHERE TEMPLATE_ULSN = :TEMPLATE_ULSN \n"
+                + "AND BUSINESS_UNIT = :businessUnit");
         SQLQuery query = session.createSQLQuery(sb.toString());
         query.setParameter("TEMPLATE_ULSN", templateUlsn);
+        query.setParameter("businessUnit", businessUnit);
         query.executeUpdate();
         return true;
     }

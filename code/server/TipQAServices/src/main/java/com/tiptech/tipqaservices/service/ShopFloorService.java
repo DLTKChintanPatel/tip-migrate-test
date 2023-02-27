@@ -682,13 +682,7 @@ public class ShopFloorService {
         // TODO handle project control here??
 
         if(req.isShowRouteOperations() || "T".equals(req.getShowGroupOp())) {
-            this.updateRouteOperation(pass, response, req.getShowGroupOp(), qOptions);
-
-            // Filtering sfe records with route operation for dashboard queries
-            if (req.isShowRouteOperations() && req.getIsFromDashboard()) {
-                List<SFEWorkOrderDTO> filteredList = getFilteredSfeListForDashboardQuery(stepSnSet, response.getList());
-                response.setList(filteredList);
-            }
+            this.updateRouteOperation(pass, response, req.getShowGroupOp(), qOptions, stepSnSet, req.getIsFromDashboard(), req.isShowRouteOperations());
         } else {
             // Done, send the result
             response.setList( pass );
@@ -704,15 +698,15 @@ public class ShopFloorService {
         return response;
     }
 
-    private List<SFEWorkOrderDTO> getFilteredSfeListForDashboardQuery(Set<Long> stepSnSet, List<SFEWorkOrderDTO> listWithRouteInfo) {
-        List<SFEWorkOrderDTO> filteredList = new ArrayList<>();
+    private List<WorkOrderOperationsResponseDTO> getFilteredSfeWorkOrderOperationForDashboardQuery(Set<Long> stepSnSet, List<WorkOrderOperationsResponseDTO> woOperationList) {
+        List<WorkOrderOperationsResponseDTO> filteredList = new ArrayList<>();
         for (long stepSn: stepSnSet) {
-            SFEWorkOrderDTO sfeWorkOrderDTO = listWithRouteInfo.stream()
+            WorkOrderOperationsResponseDTO workOrderOperationsResponseDTO = woOperationList.stream()
                     .filter(item -> item.getStepSn() == stepSn)
                     .findFirst()
                     .orElse(null);
-            if (!isNull(sfeWorkOrderDTO)) {
-                filteredList.add(sfeWorkOrderDTO);
+            if (!isNull(workOrderOperationsResponseDTO)) {
+                filteredList.add(workOrderOperationsResponseDTO);
             }
         }
         return filteredList;
@@ -765,7 +759,7 @@ public class ShopFloorService {
         return response;
     }
 
-    private void updateRouteOperation (List<SFEWorkOrderDTO> pass, SFEWorkOrderListResponseDTO response, String showBatchOp, QueryOptionsDTO qOptions) throws SQLException, IOException, ParseException {
+    private void updateRouteOperation (List<SFEWorkOrderDTO> pass, SFEWorkOrderListResponseDTO response, String showBatchOp, QueryOptionsDTO qOptions, Set<Long> stepSnSet, boolean isFromDashboard, boolean isShowRouteOperations) throws SQLException, IOException, ParseException {
         List<SFEWorkOrderDTO> newResponse = new ArrayList<>();
         Map<String, CustomDataFieldDTO> customDataFields = new LinkedHashMap<>();
         List<Long> timeControlledElements = new ArrayList<>();
@@ -773,8 +767,19 @@ public class ShopFloorService {
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit());
         List<WorkOrderOperationStepBatchDTO> woBatchRecords = new ArrayList<>();
         for(SFEWorkOrderDTO workOrderData : pass) {
-            List<WorkOrderOperationsResponseDTO> operationListByWo = workOrderDAO.getWorkOrderOperationsItems(
+            List<WorkOrderOperationsResponseDTO> operationListByWoTemp = workOrderDAO.getWorkOrderOperationsItems(
                     workOrderData.getWorkOrder(), userInfo.getBusinessUnit(), businessUnitList, workOrderData.getRouteRev(), false, 0, showBatchOp, null, qOptions);
+            List<WorkOrderOperationsResponseDTO> operationListByWo = new ArrayList<>();
+            // Filtering operation list for dashboard queries
+            if (isFromDashboard && isShowRouteOperations) {
+                List<WorkOrderOperationsResponseDTO> filteredList = getFilteredSfeWorkOrderOperationForDashboardQuery(stepSnSet, operationListByWoTemp);
+                if (!isNull(filteredList)) {
+                    operationListByWo.addAll(filteredList);
+                }
+            } else {
+                operationListByWo.addAll(operationListByWoTemp);
+            }
+
             WorkOrderOperationStepBatchDTO woBatchDto = new WorkOrderOperationStepBatchDTO();
             woBatchDto.setWorkOrder(workOrderData.getWorkOrder());
             woBatchDto.setBusinessUnit(workOrderData.getBusinessUnit());
@@ -2303,7 +2308,7 @@ public class ShopFloorService {
             SfeClock newClock = request.getSfeClock();
             String loginId = newClock.getLoginid() != null ? newClock.getLoginid() : userInfo.getLoginId();
             String busUnit = newClock.getBusinessUnit() != null ? newClock.getBusinessUnit() : userInfo.getBusinessUnit();
-            newClock.setRevisedBy(isNullorEmpty(request.getLoginAuthenticated()) ? newClock.getLoginid() : request.getLoginAuthenticated());
+            newClock.setRevisedBy(isNullorEmpty(request.getLoginAuthenticated()) ? userInfo.getLoginId() : request.getLoginAuthenticated());
             SfeClock lastClock = sfeClockDAO.getClockState( loginId, busUnit );
             GBusinessUnit gBusinessUnit = businessUnitDAO.getGBusinessUnit( busUnit, session );
             if ( lastClock != null ) {
@@ -2442,7 +2447,7 @@ public class ShopFloorService {
                     newSfeClock.setClockSn(0);
                     newSfeClock.setTransactType("O");
                     newSfeClock.setClockInOutTime(dateUtils.getCurrentUTCDate());
-                    newSfeClock.setRevisedBy(isNullorEmpty(request.getLoginAuthenticated()) ? sfeClock.getLoginid() : request.getLoginAuthenticated());
+                    newSfeClock.setRevisedBy(isNullorEmpty(request.getLoginAuthenticated()) ? userInfo.getLoginId() : request.getLoginAuthenticated());
                 }
 
                 String clockBusinessUnit = !isNullorEmpty(sfeClock.getBusinessUnit()) ? sfeClock.getBusinessUnit() : userInfo.getBusinessUnit();
@@ -4829,7 +4834,7 @@ public class ShopFloorService {
         snTransHistRecord.setPrevWorkOrder(null);
         snTransHistRecord.setQueTimeHrs(new Long(0));
         snTransHistRecord.setRawUid(null);
-        snTransHistRecord.setRetestInsp(null);
+        snTransHistRecord.setRetestInsp("F");
         snTransHistRecord.setRevision(1);
         snTransHistRecord.setReworkStep("F");
         snTransHistRecord.setRStatus("A");

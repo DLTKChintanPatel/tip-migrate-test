@@ -1,4 +1,4 @@
-// LINT_TAG 2C41A677A39DD0606552CE96D9F572EDCF1514998351BC97740C28DB978127BD
+// LINT_TAG D6D7B9B472B132AC18D9EFD6CFEE4B39104C6DA92A2C3B2DA52D2AC52BCBAEEB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1346,7 +1346,7 @@ public class NonconformanceController {
 
         //Save discrepancy data
         try {
-            if (aRequest != null && aRequest.validate() && aRequest.getNcLineList() != null) {
+            if (aRequest != null && aRequest.validate() && aRequest.getNcLineList() != null && aRequest.getNcLineList().size() > 0) {
                 NclineListDTO saveDiscripanyRequest = new NclineListDTO();
                 BeanUtils.copyProperties(aRequest, saveDiscripanyRequest);
                 nonconformanceService.saveDiscrepancyForNc(saveDiscripanyRequest);
@@ -1359,7 +1359,7 @@ public class NonconformanceController {
 
         //Save cause/corrective action data
         try {
-            if (aRequest != null && aRequest.validate() && aRequest.getNcLineCList() != null) {
+            if (aRequest != null && aRequest.validate() && aRequest.getNcLineCList() != null && aRequest.getNcLineCList().size() > 0) {
                 NclineCListDTO saveCauseCaRequest = new NclineCListDTO();
                 BeanUtils.copyProperties(aRequest, saveCauseCaRequest);
                 nonconformanceService.saveCaCoForNc(saveCauseCaRequest);
@@ -1372,7 +1372,7 @@ public class NonconformanceController {
 
         //Save Disposition action data
         try {
-            if (aRequest != null && aRequest.validate() && aRequest.getNcLineDList() != null) {
+            if (aRequest != null && aRequest.validate() && aRequest.getNcLineDList() != null && aRequest.getNcLineDList().size() > 0) {
                 NclineDListDTO saveDispositionRequest = new NclineDListDTO();
                 BeanUtils.copyProperties(aRequest, saveDispositionRequest);
                 nonconformanceService.saveNclineDForNc(saveDispositionRequest);
@@ -1385,7 +1385,7 @@ public class NonconformanceController {
 
         //Save Closure data
         try {
-            if (aRequest != null && aRequest.validate() && aRequest.getNcLineClsList() != null) {
+            if (aRequest != null && aRequest.validate() && aRequest.getNcLineClsList() != null && aRequest.getNcLineClsList().size() > 0) {
                 NclineClsListDTO saveClosureRequest = new NclineClsListDTO();
                 BeanUtils.copyProperties(aRequest, saveClosureRequest);
                 nonconformanceService.saveNclinesClsForNc(saveClosureRequest);

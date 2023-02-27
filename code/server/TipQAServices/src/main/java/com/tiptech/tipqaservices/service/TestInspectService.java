@@ -1072,7 +1072,7 @@ public class TestInspectService {
         long SnTransHistPk = 0;
         if(requestData != null) {
             if(request.isIsDeleting() || request.isIsReactivating()) {
-                snTransHistRec = snProcDAO.getSnTransHistRecord(requestData.getSnsn(), request.getBusinessUnit());
+                snTransHistRec = snProcDAO.getSnTransHistRecord(requestData.getSnsn(), request.getBusinessUnit(), null);
                 if(request.isIsReactivating()) {
                     snTransHistRec.setRStatus("A");
                     snProcDAO.updateSnTransHistRecord(snTransHistRec, false, userInfo.getLoginId(), false);
@@ -1080,7 +1080,7 @@ public class TestInspectService {
                     snProcDAO.updateSnTransHistRecord(snTransHistRec, true, userInfo.getLoginId(), false);
                 }
             } else if(request.isIsUpdating()) {
-                snTransHistRec = snProcDAO.getSnTransHistRecord(requestData.getSnsn(), request.getBusinessUnit());
+                snTransHistRec = snProcDAO.getSnTransHistRecord(requestData.getSnsn(), request.getBusinessUnit(), null);
                 if(!isNull(snTransHistRec)) {
                     SnTransHistPk = snTransHistRec.getSnTransHistPk();
                 } else {
