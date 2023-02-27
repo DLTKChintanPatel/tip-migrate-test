@@ -77,7 +77,6 @@ export class RskProcessingComponent extends RiskManagementCommonController imple
 
     ngOnInit(): void {
         super.onInit();
-        super.onInit();
         this.isFromUIConfig = false;
         this.domain.currentTab = this.name;
 
@@ -142,10 +141,9 @@ export class RskProcessingComponent extends RiskManagementCommonController imple
     }
 
     initializeUILayout(): void {
-        // this.initAttachmentBars();
+        this.initAttachmentBars();
         this.loadUILayout().then(()=> {
             this.disableAllValidationIcons();
-            this.initAttachmentBars(); // TODO: may need to call this method before loadUILayout() method
             this.initUISortingOptions();
             uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(this.adminDrawerView);
             uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(this.standardView);
@@ -303,7 +301,7 @@ export class RskProcessingComponent extends RiskManagementCommonController imple
 
         let adminDrawerView: TipQaUiElement[] = uiLayoutUtils.getViewWithoutDataSources(this.adminDrawerView);
         let standardView: TipQaUiElement[] = uiLayoutUtils.getViewWithoutDataSources(this.standardView);
-        let uiLayout = { "adminDrawerView": adminDrawerView, "standardView": standardView };
+        let uiLayout: any = { "adminDrawerView": adminDrawerView, "standardView": standardView };
         let uiLayoutString: string = JSON.stringify(uiLayout);
 
         let params: SaveLayoutRequestDTO = {

@@ -14,6 +14,7 @@ import { TipAuditTrailModule } from "../tipProcessComponents/tip-audit-trail/tip
 import { RskProcessingModule } from "./rskProcessing/rskProcessing.module";
 import { RskTaskPlanModule } from "./rskTaskPlan/rskTaskPlan.module";
 import { RskApprovalsModule } from "./rskApprovals/rskApprovals.module";
+import { RskClosureModule } from "./rskClosure/rskClosure.module";
 
 @NgModule({
     imports: [
@@ -29,6 +30,7 @@ import { RskApprovalsModule } from "./rskApprovals/rskApprovals.module";
         RskProcessingModule,
         RskTaskPlanModule,
         RskApprovalsModule,
+        RskClosureModule,
         UIRouterModule.forChild({
             states: [
               riskManagementState
