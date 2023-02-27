@@ -26,12 +26,14 @@ export class PurchasingDetailCommonController extends BaseComponentController {
     }
 
     selectPOLine(rowData) {
-        this.purchasingDetailService.origPoLine = lodash.cloneDeep(rowData);
-        this.purchasingDetailService.purchaseData.poNumber = rowData.poNumber;
-        this.purchasingDetailService.purchaseData.releaseNumber = rowData.releaseNumber;
-        this.purchasingDetailService.purchaseData.poLine = rowData.poLine;
-        this.purchasingDetailService.purchaseData.businessUnit = rowData.businessUnit;
-        this.getPurchaseLineData(rowData);
+        if(rowData) {
+            this.purchasingDetailService.origPoLine = lodash.cloneDeep(rowData);
+            this.purchasingDetailService.purchaseData.poNumber = rowData.poNumber;
+            this.purchasingDetailService.purchaseData.releaseNumber = rowData.releaseNumber;
+            this.purchasingDetailService.purchaseData.poLine = rowData.poLine;
+            this.purchasingDetailService.purchaseData.businessUnit = rowData.businessUnit;
+            this.getPurchaseLineData(rowData);
+        }
     }
 
     getPurchaseLineData(rowData) {
@@ -77,4 +79,11 @@ export class PurchasingDetailCommonController extends BaseComponentController {
         }
         $log.info("canSave: " + this.purchasingDetailService.canSave);
     }
+
+    // inspReqClick() {
+    //     if (this.pdService.riSetupData.poInspRequiredValidate == 'M') {
+    //         this.warningMessage = this.vari[0].CONFIRM_INSP_REQUIRED;
+    //         angular.element("#warnPoInspRequired").modal("show");
+    //     }
+    // }
 }

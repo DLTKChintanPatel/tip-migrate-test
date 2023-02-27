@@ -22,6 +22,8 @@ import { PurchasingDetailMassUpdateResponseDTO } from 'src/sm_client/app/common/
 import { BaseRequestDTO } from 'src/sm_client/app/common/dataservice/dto/baseRequestDTO.model';
 import { PurchasingDetailClauseDeleteRequestDTO } from 'src/sm_client/app/common/dataservice/dto/purchasingDetailClauseDeleteRequestDTO.model';
 import { PurchasingDetailClauseCreateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/purchasingDetailClauseCreateRequestDTO.model';
+import { TipGridColumn } from '../../../tipBasicComponents/grid/grid.types';
+import { InspectionPlanRequestDTO } from 'src/sm_client/app/common/dataservice/dto/inspectionPlanRequestDTO.model';
 
 @Injectable({
     providedIn: 'root',
@@ -81,6 +83,8 @@ export class PurchasingDetailService {
     activeCancel: boolean;
     activeSave: boolean;
     canDelete: boolean;
+
+    UpdatePDData: any;
 
     constructor(angularDataService: AngularDataService, dataService: DataService, messageDialogBoxAngularService: MessageDialogBoxAngularService, uiRouter: UIRouter) {
         this.angularDataService = angularDataService;
@@ -654,11 +658,11 @@ export class PurchasingDetailService {
         let createClauseData = this.processClauseInsert(params).pipe(map(data => {
             let message = data.message;
             if (message) {
-                if (message.indexOf("exception") >= 0) {
-                    this.warningMessage = message;
-                } else {
+                // if (message.indexOf("exception") >= 0) {
+                //     this.warningMessage = message;
+                // } else {
                     this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
-                }
+                // }
                 this.messageDialogBoxAngularService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
                 return null;
             } else {
@@ -668,36 +672,110 @@ export class PurchasingDetailService {
         return createClauseData;
     }
 
-    // updatePD(params) {
-    //     if ( this.userCanEdit ) {
-    //         this.dataService.updatePurchaseDetail(params).then(data => {
-    //             let message = data.data.message;
-    //             if (message) {
-    //                 if (message.indexOf("exception") >= 0) {
-    //                     this.warningMessage = message;
-    //                 } else {
-    //                     this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
-    //                 }
-    //                 angular.element('#purchasingDetailWarningMess').modal('show');
-    //             } else {
-    //                 this.UpdatePDData = data.data;
-    //                 this.currentPOLine.purchaseNotesMtsn = this.UpdatePDData.riPoLineItem.purchNotesMtsn;
-    //                 this.currentPOLine.routeCode = this.newRouteCode;
-    //                 this.currentPOLine.planningStatus = this.newPlanningStatus;
-    //                 this.currentPOLine.inspRequired = this.BooleanToTF(this.newInspRequired);
-    //                 this.currentPOLine.activeStatus = this.BooleanToAStatus(this.activeStatusToggle);
-    //                 this.currentPOLine.rStatus = this.BooleanToAStatus(this.activeStatusToggle);
-    //                 this.currentPOLine.revision = this.UpdatePDData.riPoLineItem.revision;
-    //                 this.origPoLineNotes = this.currentPOLine.poLineNotes;
-    //                 this.origPoLine = angular.copy(this.currentPOLine);
-    //             }
-    //         });
-    //     }
-    //     return this.UpdatePDData;
-    // }
+    //PurchasingDetailUpdateResponseDTO
+    updatePurchaseDetail(params: PurchasingDetailClauseCreateRequestDTO){
+        return this.angularDataService.updatePurchaseDetail(params).pipe(
+            map(response => response.body)
+        );
+    }
+
+    updatePD(params) {
+        if ( this.userCanEdit ) {
+            this.updatePurchaseDetail(params).subscribe(data => {
+                let message = data.message;
+                if (message) {
+                    if (message.indexOf("exception") >= 0) {
+                        this.warningMessage = message;
+                    } else {
+                        this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
+                    }
+                    this.messageDialogBoxAngularService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    this.UpdatePDData = data;
+                    this.currentPOLine.purchaseNotesMtsn = this.UpdatePDData.riPoLineItem.purchNotesMtsn;
+                    this.currentPOLine.routeCode = this.newRouteCode;
+                    this.currentPOLine.planningStatus = this.newPlanningStatus;
+                    this.currentPOLine.inspRequired = this.BooleanToTF(this.newInspRequired);
+                    this.currentPOLine.activeStatus = this.BooleanToAStatus(this.activeStatusToggle);
+                    this.currentPOLine.rStatus = this.BooleanToAStatus(this.activeStatusToggle);
+                    this.currentPOLine.revision = this.UpdatePDData.riPoLineItem.revision;
+                    this.origPoLineNotes = this.currentPOLine.poLineNotes;
+                    this.origPoLine = lodash.cloneDeep(this.currentPOLine);
+                }
+            });
+        }
+        // return this.UpdatePDData; //No use
+    }
 
     getMenuItemAccessMap(params) {
         return this.angularDataService.getMenuItemAccessMap(params).pipe(
             map(response => response.body));
     }
+
+    //BaseDTO
+    deletePO(params: PurchasingDetailRequestDTO) {
+        return this.angularDataService.deletePO(params).pipe(
+            map(response => response.body));
+    }
+
+   //PurchasingDetailAuditTrailResponseDTO
+    getPoAuditTrail(params: PurchasingDetailRequestDTO) {
+        return this.angularDataService.getPoAuditTrail(params).pipe(
+            map(response => response.body));
+    }
+
+    //PurchasingDetailMassUpdateResponseDTO>
+    reprocessPoLineItemRecords(params: PurchasingDetailMassUpdateRequestDTO) {
+        return this.angularDataService.reprocessPoLineItemRecords(params).pipe(
+            map(response => response.body));
+    }
+
+    //BaseDTO>
+    reactivatePO(params: PurchasingDetailRequestDTO) {
+        return this.angularDataService.reactivatePO(params).pipe(
+            map(response => response.body));
+    }
+
+    //InspectionPlanResponseDTO
+    getInspectionPlans(params: InspectionPlanRequestDTO) {
+        return this.angularDataService.getInspectionPlans(params).pipe(
+            map(response => response.body));
+    }
+
+
+    getPoAuditTrailListGridColumns(lang) {
+        let columns: Array<TipGridColumn> = [{
+                "alignment": 'center',
+                "dataField": 'routeCode',
+                "caption":   lang.ROUTE_CODE
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'planningStatus',
+                "caption":   lang.PLANNING_STATUS
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'inspRequired',
+                "caption":   lang.INSPECTION_REQUIRED
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'revision',
+                "caption":   lang.REVISION
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'revisedBy',
+                "caption":   lang.REVISED_BY
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'dateRevised',
+                "caption":   lang.DATE_REVISED
+            },
+        ];
+        return columns;
+    }
+
 }

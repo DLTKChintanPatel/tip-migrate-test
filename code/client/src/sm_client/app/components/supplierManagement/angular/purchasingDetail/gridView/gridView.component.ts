@@ -284,12 +284,14 @@ export class GridView extends PurchasingDetailCommonController implements OnInit
     }
 
     updateHeaderSection(rowData) {
-        this.purchasingDetailService.opLineIndex = this.purchasingDetailService.sortedFilteredGpoLineList.findIndex((row) => rowData && row.riPoLineItemPk == rowData.riPoLineItemPk);
-        this.purchasingDetailService.purchaseData.poNumber = rowData.poNumber;
-        this.purchasingDetailService.purchaseData.releaseNumber = rowData.releaseNumber;
-        this.purchasingDetailService.purchaseData.poLine = rowData.poLine;
-        //this.gridViewService.purchaseData.shipmentNumber = rowData.shipmentNumber;
-        this.purchasingDetailService.purchaseData.businessUnit = rowData.businessUnit;
+        if(rowData) {
+            this.purchasingDetailService.opLineIndex = this.purchasingDetailService.sortedFilteredGpoLineList.findIndex((row) => rowData && row.riPoLineItemPk == rowData.riPoLineItemPk);
+            this.purchasingDetailService.purchaseData.poNumber = rowData.poNumber;
+            this.purchasingDetailService.purchaseData.releaseNumber = rowData.releaseNumber;
+            this.purchasingDetailService.purchaseData.poLine = rowData.poLine;
+            //this.gridViewService.purchaseData.shipmentNumber = rowData.shipmentNumber;
+            this.purchasingDetailService.purchaseData.businessUnit = rowData.businessUnit;
+        }
     }
 
     // scrollToSelectedListRow(a, beginUpdate) {
@@ -345,6 +347,7 @@ export class GridView extends PurchasingDetailCommonController implements OnInit
             }
         }
         //angular.element('#massUpdate').modal('hide');
+        ($(this.massUpdate.nativeElement) as any).modal('hide');
     }
     
     massUpdatePopup() {

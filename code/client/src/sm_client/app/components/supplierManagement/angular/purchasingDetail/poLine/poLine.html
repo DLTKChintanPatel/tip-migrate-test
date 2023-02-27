@@ -246,12 +246,10 @@
             <div class="col-sm-12">
                 <div class="form-group {{element.width}}" [ngClass]="{'col-xs-12 col-sm-12 col-md-12': element.width == null}" *ngFor="let element of clauseNotes">
                     <!-- <tipqaui element="element" lang="vari[0]"></tipqaui> -->
-                    <tip-qa-ui-label 
+                    <tip-qa-ui 
                         [element]="element" 
-                        [lang]="vari[0]" 
-                        parentSelector=".col-sm-12" 
-                        class="tipui-label">
-                    </tip-qa-ui-label>
+                        [lang]="vari[0]">
+                    </tip-qa-ui>
                 </div>
             </div>
         </div>
@@ -278,4 +276,4 @@
 
 <!-- Modal textarea zoon -->
 <!-- <tipzoommemoform lang='vari[0]' pagescope='vm'></tipzoommemoform> -->
-<tip-zoom-memo-form [lang]='vari[0]' ></tip-zoom-memo-form>
+<tip-zoom-memo-form [lang]='vari[0]' *ngIf="zoomMemoFormComponent.componentLoaded"></tip-zoom-memo-form>

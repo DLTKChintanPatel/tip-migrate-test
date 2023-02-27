@@ -3,7 +3,7 @@ import { EventQueueService } from "src/sm_client/app/appEvent/event.queue.servic
 import { TabInfo } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types";
 import { CustomTabInfoListSettings, GenericCodeMaintenanceUtils } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils";
 
-export type PurchasingDetailDomainEventTypes = 'PO_RECORD_CHANGED';
+export type PurchasingDetailDomainEventTypes = 'PO_RECORD_CHANGED' | 'RECORD_DELETED';
 
 const AP = new WeakMap();
 

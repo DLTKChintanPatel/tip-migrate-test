@@ -1,4 +1,37 @@
 <!-- --ignore-html-conversion -->
+<div class="page-bar">
+    <ul class="page-breadcrumb">
+        <li>
+            <a uiSref="app.dashboard">{{vari[0].HOME}}</a>
+            <i class="fa fa-circle"></i>
+        </li>
+        <li>
+            <a uiSref="app.suppliermanagement.angularpurchasingdetail.querybuild">{{vari[0].PURCHASING_DETAIL}}</a>
+        </li>
+    </ul>
+</div>
+<h4 class="header-contents">
+    <div style="display: inline-block;">{{vari[0].PURCHASING_DETAIL}}</div>
+    <div class="pull-right">
+        <button *ngIf="dataGrid" class="btn btn-primary" title="{{vari[0].REPROCESS_LINE_ITEM}}"
+            attr.title="{{vari[0].REPROCESS_LINE_ITEM}}"
+            [disabled]="!reprocessPoLineAllowed() || !purchasingDetailService.userCanEdit || purchasingDetailService.canSave"
+            (click)="reprocessPoLine()">{{vari[0].REPROCESS_LINE_ITEM}}
+        </button>
+        <button class="btn" title="{{vari[0].REACTIVATE}}" attr.title="{{vari[0].REACTIVATE}}" [disabled] = "!purchasingDetailService.userCanEdit" [hidden]="purchasingDetailService.currentlyActive" (click)="openReactivateConfirmModal()"><div class="fixed-length" style="width: 86px;">{{vari[0].REACTIVATE}}</div></button>
+        <button class="btn" [disabled]="!purchasingDetailService.anyPurchaseOrders || !allowPrev()" title="First" (click)="moveToFirst()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
+        <button class="btn" [disabled]="!purchasingDetailService.anyPurchaseOrders || !allowPrev()" title="Previous" (click)="movePrev()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
+        <button class="btn" [disabled]="!purchasingDetailService.anyPurchaseOrders || !allowNext()" title="Next" (click)="moveNext()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
+        <button class="btn" [disabled]="!purchasingDetailService.anyPurchaseOrders || !allowNext()" title="Last" (click)="moveToLast()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>  
+        <button class="btn" [disabled]="!purchasingDetailService.canDelete || purchasingDetailService.canSave || !purchasingDetailService.userCanEdit" [hidden]="!purchasingDetailService.currentlyActive" title="Delete" (click)="openDeleteConfirmModal()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
+        <button class="btn" [disabled]="!purchasingDetailService.canSave" title="Save" (click)="savePO()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+        <button class="btn" [disabled]="!purchasingDetailService.canSave" title="Save" (mousedown)="cancelPO()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
+        <button class="btn" [hidden]="userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'" [disabled]="!purchasingDetailService.currentPOLine" attr.title="{{vari[0].AUDIT_TRAIL}}" (click)="displayAuditTrail()"><i class="fa fa-history"></i></button>
+        <!-- <button class="btn" title="Download" ng-click="vm.downloadReport()"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>                     -->
+        <button class="btn btn-primary btn-xs" type="button" name="button" [hidden]="!viewReactivateButton()" (click)="reactivatePO()">{{vari[0].REACTIVATE}}</button>
+    </div>
+</h4> 
+
 <div class="white-bk">
     <div id="print-view-container">
         <div class="Header-drawable-wrapper">
@@ -14,3 +47,69 @@
         </div>
     </div>
 </div>
+
+<div class="modal" #poAuditTrailModal tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 40px; width: 80%; height: 700px;">
+        <div class="modal-content">
+            <div class="modal-header text-center">
+                <div class="center-text">
+                    <h5 class="modal-title " attr.title="{{vari[0].AUDIT_TRAIL}}">
+                        {{vari[0].AUDIT_TRAIL}}
+                    </h5>
+                </div>
+                <div class="pull-right">
+                    <button type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK }}">
+                        {{ vari[0].OK }}
+                    </button>
+                </div>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-md-12">
+                        <tip-grid-angular
+                            [gridContainer]="poAuditGridContainer"
+                            [gridConfig]="poAuditGridConfig"
+                            [results]="poAuditGridData"
+                            [stateGenericName]="poAuditGenericName"
+                            [lang]="vari[0]"
+                            [gridHelper]="gridHelper"
+                        >
+                        </tip-grid-angular>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<!-- Documents warning model -->
+<div class="modal" id="warningMess" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;">
+                {{purchasingDetailService.warningMessage}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK }}"><div class="fixed-length" style="width: 30px;">Ok</div></button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal" id="warnPoInspRequiredPreviewCrit" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;"ng-trim="false">
+                <div>
+                    {{warningMessage}}
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK }}" (click)="clickInspPlanWarningYes()"><div class="fixed-length" style="width: 30px;">Ok</div></button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- <tipinfodrilldownform lang='vari[0]' pagescope='vm'></tipinfodrilldownform> -->

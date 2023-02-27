@@ -15,7 +15,7 @@ import { GridHelper } from "src/sm_client/app/components/tipBasicComponents/grid
 import { uiLayoutUtils } from "src/sm_client/app/utils/uiLayoutUtils";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
 import { TipZoomMemoFormComponent, ZoomElementDataType } from "src/sm_client/app/components/common/tipZoomMemoForm/tipZoomMemoForm.component";
-import { TipQaUiElement } from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
+import { TipQaUiElement, TipQaUiEvent } from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
 import { triStateCheckBoxToggled } from "src/sm_client/app/utils/dxUtils/dxCheckboxUtils";
 
 @Component({
@@ -92,6 +92,12 @@ export class PoLine extends PurchasingDetailCommonController implements OnInit, 
         let self = this;
         this.MIN_MEASUREMENT = 0;
         this.MAX_MEASUREMENT = 9999999999;
+       
+    }
+
+    ngOnInit(): void {
+        super.onInit();
+        let self = this;
         this.subscribeToEventQueueService(this.domain, 'UPDATE_LANG', () => {
             self.vari = self.dataService.returnLanguage();
         });
@@ -141,7 +147,7 @@ export class PoLine extends PurchasingDetailCommonController implements OnInit, 
                 "attachmentSettingsName":  "poLineNoteAttachSettings",
                 "attachmentSaveEventName": "savePOLineNoteAttachments",
                 "ngChangeEventName":       "needUpdateForPurchaseOrderLineNotes",
-                "zoomMemoEventName":       "openZoomMemoForm"
+                "zoomMemoEventName":       this.openZoomMemoForm.bind(this)
             }
         ];
 
@@ -157,7 +163,7 @@ export class PoLine extends PurchasingDetailCommonController implements OnInit, 
                 "attachmentSettingsName":  "clauseNotesAttachSettings",
                 "attachmentSaveEventName": "",
                 "ngChangeEventName":       "",
-                "zoomMemoEventName":       "openZoomMemoForm"
+                "zoomMemoEventName":       this.openZoomMemoForm.bind(this)
             }
         ];
 
@@ -189,10 +195,6 @@ export class PoLine extends PurchasingDetailCommonController implements OnInit, 
         this.purchasingDetailService.activeDelete = false;
         this.purchasingDetailService.activeSave = false;
         this.purchasingDetailService.activeCancel = false;
-    }
-
-    ngOnInit(): void {
-        super.onInit();
     }
 
     ngOnDestroy(): void {
@@ -593,11 +595,19 @@ export class PoLine extends PurchasingDetailCommonController implements OnInit, 
         this.purchasingDetailService.activeCancel = false
     }
 
-    openZoomMemoForm(element: TipQaUiElement) {
-        // this.zoomElement = element;
-        // angular.element("#zoomMemo").modal("show");
-        // openZoomMemoForm(this);
+    // openZoomMemoForm(element: TipQaUiElement) {
+    //     // this.zoomElement = element;
+    //     // angular.element("#zoomMemo").modal("show");
+    //     // openZoomMemoForm(this);
 
+    //     this.zoomElement = element;
+    //     this.zoomElement.textValue = element.dataSource[element.bindValue];
+    //     this.zoomMemoFormComponent.loadComponent().then(zoomMemoForm => {
+    //         zoomMemoForm.openZoomMemoForm(this.zoomElement);
+    //     });
+    // }
+
+    openZoomMemoForm: TipQaUiEvent = (e, element) => {
         this.zoomElement = element;
         this.zoomElement.textValue = element.dataSource[element.bindValue];
         this.zoomMemoFormComponent.loadComponent().then(zoomMemoForm => {
