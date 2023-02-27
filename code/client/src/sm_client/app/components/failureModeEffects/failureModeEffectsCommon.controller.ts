@@ -24,8 +24,9 @@ import { FailureModeEffectsResponseDTO } from '../../common/dataservice/dto/fail
 import { FmeListResultDTO } from '../../common/dataservice/dto/fmeListResultDTO.model';
 import { RecordLockStatusDTO } from '../../common/dataservice/dto/recordLockStatusDTO.model';
 import { FmeRecord } from '../../common/dataservice/domain/fmeRecord.model';
-import { DataSegmentFindFormEvent } from '../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component';
+import { DataSegmentFindFormComponent, DataSegmentFindFormEvent } from '../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component';
 import { CustomElementDTO } from '../../common/dataservice/dto/customElementDTO.model';
+import { LazyLoadedChildHelper } from '../../sharedTools/LazyLoadedChildHelper';
 
 export class FailureModeEffectsCommonController extends BaseComponentController {
     BROADCAST_MESSAGES: any;
@@ -40,7 +41,7 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
     zoomMemoForm: TipZoomMemoFormComponent;
     zoomElement: TipQaUiElement;
     // changeSelectedRow: any;
-
+    dataSegmentFindForm = new LazyLoadedChildHelper<DataSegmentFindFormComponent>();
 
     constructor(public name: string, 
         public failureModeEffectsService: FailureModeEffectsService,
@@ -709,12 +710,14 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
         }
     }
 
-    /**Called when user click on Add Data segment from FME Type setup*/
     addDataSegment() {
-        // let findFormParams = {
-        //     "appliesTo": "FME"
-        // };
-        // openDataSegmentFindForm(this, false, findFormParams);
+        this.dataSegmentFindForm.loadComponent()
+            .then(element => {
+                let findFormParams = {
+                    "appliesTo": "FME"
+                };
+                element.showFindForm(findFormParams, false, false, false, true);
+            });
     }
 
     /**Called when user click on Ok button in data segment find form*/
