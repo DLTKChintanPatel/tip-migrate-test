@@ -38,6 +38,7 @@ export class ItemMasterRelatedSegments extends ItemMasterCommonController implem
     deleteReactivateEnabled: boolean;
     isDataModified: boolean;
     dataLoading: boolean;
+    itemMasterRelatedSegmentsGridSetting: any;
 
     messageDialogBoxService: MessageDialogBoxAngularService;
 
@@ -269,9 +270,13 @@ export class ItemMasterRelatedSegments extends ItemMasterCommonController implem
         gridConfig.onSelectionChanged = (e) => {
             this.deleteReactivateEnabled = e.selectedRowsData && e.selectedRowsData.length > 0;
         };
-        gridConfig.stateStoring = this.gridHelper.initGridStateStoring(this.domain.getGridSetting());
+        gridConfig.stateStoring = this.gridHelper.initGridStateStoring(this.getItemMasterRelatedSegmentsGridSetting());
         gridConfig.toolbar = this.gridHelper.getToolBarConfig(gridConfig.columns);
         return gridConfig;
+    }
+
+    getItemMasterRelatedSegmentsGridSetting() {
+        return this.itemMasterRelatedSegmentsGridSetting;
     }
 
     lookUpElementType(lang, elementType) {

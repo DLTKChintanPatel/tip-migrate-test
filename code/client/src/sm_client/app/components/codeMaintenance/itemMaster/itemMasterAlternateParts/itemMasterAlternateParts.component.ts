@@ -31,6 +31,7 @@ export class ItemMasterAlternateParts extends ItemMasterCommonController impleme
     isDataModified: boolean;
     dataLoading: boolean;
     isScreenReadOnly: boolean;
+    alternatePartGridSetting: any;
 
     @ViewChild(GridComponent) alternatePartsDataGrid: GridComponent;
 
@@ -121,9 +122,13 @@ export class ItemMasterAlternateParts extends ItemMasterCommonController impleme
                 e.component.selectRowsByIndexes([0]);
             }
         };
-        gridConfig.stateStoring = this.gridHelper.initGridStateStoring(this.domain.getGridSetting());
+        gridConfig.stateStoring = this.gridHelper.initGridStateStoring(this.getAlternatePartGridSetting());
         gridConfig.toolbar = this.gridHelper.getToolBarConfig(gridConfig.columns);
         return gridConfig;
+    }
+
+    getAlternatePartGridSetting() {
+        return this.alternatePartGridSetting;
     }
 
     manageScreenAccess(): void {

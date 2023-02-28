@@ -174,23 +174,23 @@ export class ItemMasterSnControl extends ItemMasterCommonController implements O
         if (arg) {
             if (arg.includes("PART_FAMILY")) {
                 setTimeout(function () {
-                    $("#partFamily").focus();
+                    this.doFocus("partFamily");
                 }, 300);
             } else if (arg.includes("SERIAL_NUMBER_PATTERN")) {
                 setTimeout(function () {
-                    $("#snPattern").focus();
+                    this.doFocus("snPattern");
                 }, 300);
             } else if (arg.includes("PATTERN_FIRST_SN") || arg.includes("START_SN") || arg == "ENTER_VALID_SERIAL_NUMBER" || arg == "ENTER_VALID_STARTING_SERIAL_NUMBER") {
                 setTimeout(function () {
-                    $("#startSn").focus();
+                    this.doFocus("startSn");
                 }, 300);
             } else if (arg.includes("PATTERN_LAST_SN") || arg.includes("LAST_SN")) {
                 setTimeout(function () {
-                    $("#lastSn").focus();
+                    this.doFocus("lastSn");
                 }, 300);
             } else if (arg.includes("PATTERN_END_SN") || arg.includes("END_SN")) {
                 setTimeout(function () {
-                    $("#endSn").focus();
+                    this.doFocus("endSn");
                 }, 300);
             }
         }

@@ -43,7 +43,7 @@
 <div class="modal" #itemMasterControlAuditModal tabindex="-1" role="dialog" data-backdrop="static"
      aria-labelledby="myModalLabel">
     <div class="modal-dialog modal-lg" role="document" style="margin-top: 50px;">
-        <div class="modal-content" [disabled]="true">
+        <div class="modal-content" readonly>
             <div class="modal-header">
                 <h5 class="modal-title text-center">{{vari[0].ITEM_MASTER_CONTROL}}</h5>
             </div>
@@ -332,7 +332,7 @@
             <div class="modal-footer">
                 <div class="row">
                     <div class="col-sm-11">
-                        <button type="button" class="btn btn-primary btn-md" data-dismiss="modal" (click)="btnOkClick()"
+                        <button type="button" class="btn btn-primary btn-md" data-dismiss="modal"
                                 [attr.title]="vari[0].OK">{{vari[0].OK}}</button>
                     </div>
                 </div>

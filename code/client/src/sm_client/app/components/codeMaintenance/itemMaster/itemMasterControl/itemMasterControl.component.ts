@@ -24,6 +24,7 @@ import {getDefaultHtmlEditorConfig, setHtmlConfigToComponent} from "../../../../
 import {DxHtmlEditorComponent} from "devextreme-angular";
 import {showModal} from "../../../../utils/htmlComponentUtils";
 import {GetItemMasterQueryResponseObject} from "../../../../common/dataservice/dto/getItemMasterQueryResponseObject.model";
+import {TipInfoDrilldownComponent} from "../../../common/tipInfoDrilldown/tipInfoDrilldown.component";
 
 @Component({
     selector: 'item-master-control',
@@ -62,6 +63,9 @@ export class ItemMasterControl extends ItemMasterCommonController implements OnI
     itemMasterControlList: GItemMasterHold[];
     itemMasterControlAuditList: GItemMasterHoldAudit[];
     customerFindForm = new LazyLoadedChildHelper<CustomerFindFormComponent>();
+    auditTrailGridSetting: any;
+    itemMasterControlGridSetting: any;
+
 
 
     @ViewChild('itemMasterControlAuditModal', {static: false}) itemMasterControlAuditModal: ElementRef;
@@ -73,6 +77,7 @@ export class ItemMasterControl extends ItemMasterCommonController implements OnI
 
     @ViewChild("itemMasterControlGrid") itemMasterControlDataGrid: GridComponent;
     @ViewChild("auditTrailGrid") auditTrailDataGrid: GridComponent;
+    @ViewChild(TipInfoDrilldownComponent) infoDrilldown: TipInfoDrilldownComponent;
 
     constructor(itemMasterControlService: ItemMasterControlService, itemMasterDomain: ItemMasterDomain, tipSharedService: TipSharedService) {
         super("itemMasterControl", itemMasterDomain, tipSharedService);
@@ -255,9 +260,13 @@ export class ItemMasterControl extends ItemMasterCommonController implements OnI
         gridConfig.onInitNewRow = (e) => {
             $log.info('onInitNewRow', e);
         };
-        gridConfig.stateStoring = this.gridHelper.initGridStateStoring(this.domain.getGridSetting());
+        gridConfig.stateStoring = this.gridHelper.initGridStateStoring(this.getItemMasterControlGridSetting());
         gridConfig.toolbar = this.gridHelper.getToolBarConfig(gridConfig.columns);
         return gridConfig;
+    }
+
+    getItemMasterControlGridSetting() {
+        return this.itemMasterControlGridSetting;
     }
 
     loadMemoText(currentSelectedRowKeys): void {
@@ -317,9 +326,13 @@ export class ItemMasterControl extends ItemMasterCommonController implements OnI
             }
             this.formatDates(this.currentAuditRecord);
         };
-        gridConfig.stateStoring = this.auditTrailGridHelper.initGridStateStoring(this.domain.getGridSetting());
+        gridConfig.stateStoring = this.auditTrailGridHelper.initGridStateStoring(this.getAuditTrailGridSetting());
         gridConfig.toolbar = this.auditTrailGridHelper.getToolBarConfig(gridConfig.columns);
         return gridConfig;
+    }
+
+    getAuditTrailGridSetting() {
+        return this.auditTrailGridSetting;
     }
 
     loadAuditMemoText(currentSelectedRowKeys) {
@@ -439,6 +452,18 @@ export class ItemMasterControl extends ItemMasterCommonController implements OnI
             },
         ];
         return columns;
+    }
+
+    drilldownRevisedBy() {
+        this.infoDrilldown.viewInfoDrilldown(this.currentAuditRecord.whoModified, this.lang.REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+    }
+
+    drilldownHeldBy() {
+        this.infoDrilldown.viewInfoDrilldown(this.currentAuditRecord.whoHeld, this.lang.HELD_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+    }
+
+    drilldownReleasedBy() {
+        this.infoDrilldown.viewInfoDrilldown(this.currentAuditRecord.whoReleased, this.lang.RELEASED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
     }
 
     cleanup(eventType, transitionInfo?): boolean {

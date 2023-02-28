@@ -46,6 +46,8 @@ export class ItemMasterOpportunityCount extends ItemMasterCommonController imple
     dataLoading: boolean;
     gridCanEdit: boolean;
     focusId: string;
+    oppertunityCountGridSetting: any
+
 
     locationCodeParams = {
         appliesTo: [],
@@ -403,9 +405,13 @@ export class ItemMasterOpportunityCount extends ItemMasterCommonController imple
             this.deleteRow(e.data, defer, e);
             //e.cancel = defer.promise();
         };
-        gridConfig.stateStoring = this.gridHelper.initGridStateStoring(this.domain.getGridSetting());
+        gridConfig.stateStoring = this.gridHelper.initGridStateStoring(this.getOppertunityCountGridSetting());
         gridConfig.toolbar = this.gridHelper.getToolBarConfig(gridConfig.columns);
         return gridConfig;
+    }
+
+    getOppertunityCountGridSetting() {
+        return this.oppertunityCountGridSetting;
     }
 
     columnValueChanged(e, fieldName) {

@@ -137,6 +137,7 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
 
     focusId: string;
     validData: boolean;
+    intervalControlGridSetting: any;
 
     itemmasteruiconfigdomain: any; /// this need to update after migrate AC > Security Group
     acsecuritygroupdomain: any; /// this need to update after migrate AC > Security Group
@@ -239,7 +240,7 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
         this.subscribeToEventQueueService(this.domain, "CREATE_NEW_RECORD", () => {
             this.createNewRecord();
             setTimeout(function () {
-                $("#partNumber").focus();
+                this.doFocus("partNumber");
             }, 300);
         });
         this.subscribeToEventQueueService(this.domain, "RECORD_CHANGED_OR_SAVED_OR_CANCELED", () => {
@@ -375,28 +376,6 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
         gridConfig.onContentReady = (e) => {
             $log.info('onContentReady', e);
             superOnContentReady(e);
-            // if (self.domain.intervalControlListGridData.length > 0) {
-            //     if (self.firstLoad) {
-            //         self.firstLoad = false;
-            //         let selectedKeys = e.component.getSelectedRowKeys();
-            //         if (selectedKeys.length == 0) {
-            //             e.component.selectRowsByIndexes(0);
-            //         }
-            //     }
-            //     let newFilter = e.component.getCombinedFilter();
-            //     let newSortOptions = getAllSortOptions(e.component);
-            //     let isFilterOrSortChanged = self.isNewFilterOrSortApplied(self.intervalControlFilter, newFilter, self.intervalControlSortOptions, newSortOptions);
-            //     if (isFilterOrSortChanged) {
-            //         self.intervalControlFilter = newFilter;
-            //         self.intervalControlSortOptions = newSortOptions;
-            //         self.intervalControlMapSource.filter(self.filter ? self.filter : null);
-            //         self.intervalControlMapSource.sort(self.sortOptions ? self.sortOptions : null);
-            //         self.intervalControlMapSource.load().done((items) => {
-            //             $log.info('My filtered datasource', items);
-            //             self.intervalControlListGridResults = items;
-            //         });
-            //     }
-            // }
             if (this.domain.intervalControlListGridData.length > 0) {
                 this.gridDataSource.initializeSelectionOnContentReady(e.component, {
                     forceSelection: true,
@@ -407,7 +386,7 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
                 });
             }
             e.component.endUpdate();
-            this.gridDataSource.storeState(e.component, this.domain.setGridSetting.bind(this.domain));
+            this.gridDataSource.storeState(e.component, this.setIntervalControlGridSetting.bind(this.domain));
         };
         gridConfig.onSelectionChanged = (e) => {
             self.updateIntervalControlEnabled();
@@ -433,9 +412,17 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
                 };
             }
         };
-        gridConfig.stateStoring = this.gridHelper.initGridStateStoring(this.domain.getGridSetting());
+        gridConfig.stateStoring = this.gridHelper.initGridStateStoring(this.getIntervalControlGridSetting());
         gridConfig.toolbar = this.gridHelper.getToolBarConfig(gridConfig.columns);
         return gridConfig;
+    }
+
+    getIntervalControlGridSetting() {
+        return this.intervalControlGridSetting;
+    }
+
+    setIntervalControlGridSetting(gridSetting) {
+        this.intervalControlGridSetting = gridSetting;
     }
 
     changeSelectedRow(): void {

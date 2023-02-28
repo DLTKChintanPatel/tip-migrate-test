@@ -39,6 +39,7 @@ import {GPlanningApprovalTypeListRequestDTO} from "../../../common/dataservice/d
 import {SnLowerLevelByPnDTO} from "../../../common/dataservice/dto/snLowerLevelByPnDTO.model";
 import {GItemMaster} from "../../../common/dataservice/domain/gItemMaster.model";
 import {GetItemMasterQueryResponseObject} from "../../../common/dataservice/dto/getItemMasterQueryResponseObject.model";
+import {TipInfoDrilldownComponent} from "../../common/tipInfoDrilldown/tipInfoDrilldown.component";
 
 interface ExtendedGItemMaster extends Omit<GItemMaster, "dateModified" | "hostLastImportDate"> {
     dateModified?: string,
@@ -82,6 +83,7 @@ export class ItemMaster extends ItemMasterCommonController implements OnInit, On
     @ViewChild(GridComponent) tcBomDataGrid: GridComponent;
     @ViewChild("itemHoldAttachment") itemHoldAttachment: TipAttachmentBarComponent;
     @ViewChild("itemHoldHtmlEditor") itemHoldHtmlEditorComponent: DxHtmlEditorComponent;
+    @ViewChild(TipInfoDrilldownComponent) infoDrilldown: TipInfoDrilldownComponent;
 
     constructor(itemMasterService: ItemMasterService, itemMasterDomain: ItemMasterDomain,
                 tipSharedService: TipSharedService) {
@@ -343,6 +345,9 @@ export class ItemMaster extends ItemMasterCommonController implements OnInit, On
                         } else if (data.message.includes("ENTER_VALID_WO_DASH_NUMBER")) {
                             this.showWarningMessage(this.vari[0][data.message]).then(() => {
                                 this.domain.dispatchEvent('ERROR_ON_SAVE', data.message);
+                                setTimeout( function () {
+                                    this.doFocus("dashNumSuff");
+                                }, 0);
                             });
                         } else if (data.message.includes("A_DUPLICATE_PART_NUMBER_RECORD_ALREADY_EXISTS")) {
                             let key = data.message.substr(0, 45);
@@ -561,7 +566,7 @@ export class ItemMaster extends ItemMasterCommonController implements OnInit, On
         } else if (record.routeCodeSn && !(record.routeNumber > 0)) {
             this.messageDialogBoxService.show(this.getVariMessage("ROUTE_CODE_MUST_BE_GREATER_THAN_ZERO"), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                 setTimeout(function () {
-                    $("#routeNumber").focus();
+                    this.doFocus("routeNumber");
                 }, 0);
             });
             error = true;
@@ -684,6 +689,18 @@ export class ItemMaster extends ItemMasterCommonController implements OnInit, On
         }
     }
 
+    drilldownRevisedBy() {
+        this.infoDrilldown.viewInfoDrilldown(this.currentHoldRecord.whoModified, this.lang.REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+    }
+
+    drilldownHeldBy() {
+        this.infoDrilldown.viewInfoDrilldown(this.currentHoldRecord.whoHeld, this.lang.HELD_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+    }
+
+    drilldownReleasedBy() {
+        this.infoDrilldown.viewInfoDrilldown(this.currentHoldRecord.whoReleased, this.lang.RELEASED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+    }
+
     holdOrReleasePartSaveData() {
         if (this.currentHoldRecord && this.currentHoldRecord.gItemMasterHoldPk > 0) {
             this.saveItemControlData(this.currentHoldRecord, "");
@@ -787,12 +804,18 @@ export class ItemMaster extends ItemMasterCommonController implements OnInit, On
             error = true;
             let message = this.getVariMessage("MAXIMUM_NUMBER_ALLOWED_PER_SERIAL_NUMBER_NEEDS_TO_BE_GREATER_THAN_ZERO");
             this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                setTimeout( function () {
+                    this.doFocus("maxAllowedSn");
+                }, 0);
             });
         }
         if (record.autoGenSnWorkOrder == 'T' && isNullOrEmpty(record.woSnSuffPattern)) {
             error = true;
             let message = this.getVariMessage("ENTER_VALID_WO_DASH_NUMBER");
             this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                setTimeout( function () {
+                    this.doFocus("dashNumSuff");
+                }, 0);
             });
         }
         return error;
