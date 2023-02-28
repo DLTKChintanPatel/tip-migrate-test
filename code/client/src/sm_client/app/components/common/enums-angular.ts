@@ -1,4 +1,4 @@
-// LINT_TAG 85794C45228F3DAD17441D3DA8C44822877810940DEF3E359C5BDC31F659755
+// LINT_TAG 85794C45228F3DAD17441D3DA8C44822877810940DEF3E3RSK59C5BDC31F659755
 'use strict';
 
 import { BasicDropdownElement } from "../../types/tipBasicTypes";
@@ -1278,6 +1278,11 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
     RI_COMMON_CRIT_LIST_GRID_CONTAINER = "riCommonCriteriaListGridContainer",
     RI_COMMON_CRIT_LIST_GENERIC_NAME = "riCommonCriteriaListGenericName",
 
+  // RSK Process
+  RISK_MANAGEMENT_LIST_GRID_CONTAINER = "rskListGridContainer",
+  RISK_MANAGEMENT_LIST_GRID_GENERIC_NAME = "rskListGridGenericName",
+  RISK_MANAGEMENT_PIVOT_CONTAINER = "riskManagementPivotContainer",
+  RISK_MANAGEMENT_PIVOT_GENERIC_NAME = "riskManagementPivotGenName",
   // RSK Type List
   RSK_TYPE_LIST_GRID_CONTAINER = "rskTypeListGridContainer",
   RSK_TYPE_LIST_GRID_GENERIC_NAME = "rskTypeListGridGenericName",
@@ -1311,6 +1316,18 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
 
   SUPPLIER_RECOVERY_GRID_CONTAINER = 'gridContainer',
   SUPPLIER_RECOVERY_GRID_GENERIC_NAME = 'supplierrecovery',
+
+  //RSK Task Plan Grid
+  RSK_TASK_PLAN_GRID_CONTAINER = "rskTaskPlanGridContainer",
+  RSK_TASK_PLAN_GRID_GENERIC_NAME = "rskTaskPlanGridGenericName",
+
+  //RSK Task Plan Records for CA Grid
+  RSK_TASK_PLAN_RECORDS_FOR_CA_GRID_CONTAINER = "rskTaskPlanRecordsForCaGridContainer",
+  RSK_TASK_PLAN_RECORDS_FOR_CA_GRID_GENERIC_NAME = "rskTaskPlanRecordsForCaGridGenericName",
+
+  // RSK Approvals
+  RSK_APPROVALS_GRID_CONTAINER = "rskApprovalsGridContainer",
+  RSK_APPROVALS_GRID_GENERIC_NAME = "rskApprovalsGridGenericName",
 }
 
 export enum FIND_FORM_USE_CASES {

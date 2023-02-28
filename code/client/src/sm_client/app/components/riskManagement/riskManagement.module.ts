@@ -8,6 +8,13 @@ import { riskManagementState } from "./riskManagement.state";
 import { UIRouterModule } from "@uirouter/angular";
 import { RiskManagementComponent } from "./riskManagement.component";
 import { GridModule } from "../tipBasicComponents/grid/grid.module";
+import { RskListModule } from "./rsklist/rskList.module";
+import { DxHtmlEditorModule } from "devextreme-angular";
+import { TipAuditTrailModule } from "../tipProcessComponents/tip-audit-trail/tip-audit-trail.module";
+import { RskProcessingModule } from "./rskProcessing/rskProcessing.module";
+import { RskTaskPlanModule } from "./rskTaskPlan/rskTaskPlan.module";
+import { RskApprovalsModule } from "./rskApprovals/rskApprovals.module";
+import { RskClosureModule } from "./rskClosure/rskClosure.module";
 
 @NgModule({
     imports: [
@@ -16,7 +23,14 @@ import { GridModule } from "../tipBasicComponents/grid/grid.module";
         GridModule,
         TipInfoDrilldownModule,
         TipDownloadFileModule,
+        TipAuditTrailModule,
         DataSegmentFindFormModule,
+        DxHtmlEditorModule,
+        RskListModule,
+        RskProcessingModule,
+        RskTaskPlanModule,
+        RskApprovalsModule,
+        RskClosureModule,
         UIRouterModule.forChild({
             states: [
               riskManagementState
