@@ -2289,6 +2289,7 @@ import { CASortApprovalRequestDTO } from './dto/cASortApprovalRequestDTO.model';
 import { CASortApprovalResponseDTO } from './dto/cASortApprovalResponseDTO.model';
 import { CAApprovalCommentsRequestDTO } from './dto/cAApprovalCommentsRequestDTO.model';
 import { CAApprovalCommentsResponseDTO } from './dto/cAApprovalCommentsResponseDTO.model';
+import { CharManagementCompleteResponseDTO } from './dto/charManagementCompleteResponseDTO.model';
 
 
 const HTTP = new WeakMap();
@@ -9893,6 +9894,21 @@ export class AngularDataService {
     getCustomElementsByPkList(params: GetCustomElementRequestDTO) {
         return this.doPut<GetCustomElementsResponseDTO>('dataCapture/getCustomElementsByPkList', params);
     }
+
+    
+    getCharManagementBubbles(params: CharManagementDataRequestDTO) {
+        return this.doPut<CharManagementBubblesDTO>('getCharManagementBubbles', params);
+    }
+
+    
+    completeCharManagement(params: CharManagementSaveRequestDTO) {
+        return this.doPut<CharManagementCompleteResponseDTO>('completeCharManagement', params);
+    }
+
+    
+    // updateCriteriaListAttachments(params: GetCustomElementRequestDTO) {
+    //     return this.doPut<GetCustomElementsResponseDTO>('updateCriteriaListAttachments', params);
+    // }
 
 }
 

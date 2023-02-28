@@ -42,7 +42,8 @@
       "ES2017",
       "ES2016",
       "ES2015",
-      "dom"
+      "dom",
+      "dom.iterable"
     ],
     "allowSyntheticDefaultImports": true,
     "forceConsistentCasingInFileNames": false,

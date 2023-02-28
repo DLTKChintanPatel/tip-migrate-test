@@ -1,5 +1,5 @@
 <!-- --ignore-html-conversion -->
-<!-- <tip-code-maintenance-form-view [lang]="vari[0]" [domain]="domain" [record]="record" (recordChange)="recordChanged($event)" (onSave)="saveData()">
+<tip-code-maintenance-form-view [lang]="vari[0]" [domain]="domain" [record]="record" (recordChange)="recordChanged($event)" (onSave)="saveData()">
     <div class="white-bk" style="padding:20px">
         <div class="row">
             <div class="col-sm-12 pull-right">
@@ -84,15 +84,15 @@
                 <div id="canvasDiv" class="row" style="overflow: hidden; border: 2px solid black; margin-right: 5px; height: 900px;">
                     
                     <div style="position: absolute;">
-                        <div id="miniMap" class="fixed-footer-button" ng-show="!charDimensionPaneVisible">
+                        <div id="miniMap" class="fixed-footer-button" [hidden]="charDimensionPaneVisible">
                             <canvas id="cornerPan"></canvas>
                         </div>
                     </div>
     
-                    <div style="position: absolute; z-index:100; top:200px; right: 5px" ng-show="!charDimensionPaneVisible">
+                    <div style="position: absolute; z-index:100; top:200px; right: 5px" [hidden]="charDimensionPaneVisible">
                         <button class="btn btn-default" *ngIf="allowNextPage()" (click)="nextPage()"><i class="glyphicon glyphicon-chevron-right noMargin"></i></button>
                     </div>
-                    <div style="position: absolute; z-index:100; top:200px; left: 3px" ng-show="!charDimensionPaneVisible">
+                    <div style="position: absolute; z-index:100; top:200px; left: 3px" [hidden]="charDimensionPaneVisible">
                         <button class="btn btn-default" *ngIf="allowPrevPage()" (click)="prevPage()"><i class="glyphicon glyphicon-chevron-left noMargin"></i></button>
                     </div>
                     <canvas class="pan" id="demoCanvas" style="overflow: hidden;"></canvas>
@@ -108,7 +108,7 @@
                 <div>
                     <canvas id="namePlate" style="visibility: hidden;display:none;"></canvas>
                 </div>
-                <tipadminuidrawer class="characteristic_admin_panel" ng-show="!charDimensionPaneVisible" elements-array="charManageDrawerView" on-handle-clicked="headerPanelClicked(showPanel)"
+                <tipadminuidrawer class="characteristic_admin_panel" [hidden]="charDimensionPaneVisible" elements-array="charManageDrawerView" on-handle-clicked="headerPanelClicked(showPanel)"
                     sortable-obptions="sortableOptionsHeaderDrawer" lang="vari[0]" is-visible="true"></tipadminuidrawer>
             </div>
             <div id="charDimensionPane" class="char-dimension-pane">
@@ -142,7 +142,7 @@
                     </select>
                     </div>
                     <div class="col-sm-2">
-                        <label class="gdtSymbolSpan" ng-show="currentBubbleRow.characteristic != 'Other'" style="background-color: white; font-size:20px;margin-top:2.5px; border:1px solid black;"> {{currentBubbleRow.characteristic}}</label>
+                        <label class="gdtSymbolSpan" [hidden]="currentBubbleRow.characteristic == 'Other'" style="background-color: white; font-size:20px;margin-top:2.5px; border:1px solid black;"> {{currentBubbleRow.characteristic}}</label>
                     </div>
                 </div>
                 <div class="row margin-btn-rows" *ngIf="currentBubbleRow.characteristic == ''">
@@ -575,10 +575,10 @@
                 </div>
             </div>
         </div>
-    </div> -->
+    </div> 
     
     <!-- Mapping bubble to header modal -->
-    <!-- <div class="modal" id="mapHeaderModal" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal" id="mapHeaderModal" tabindex="-1" role="dialog" data-backdrop="static">
         <div class="modal-dialog" role="document">
             <div class="modal-content">
                 <div class="modal-header">
@@ -603,10 +603,10 @@
                 </div>
             </div>
         </div>
-    </div> -->
+    </div> 
     
     <!-- Created Criteria List modal -->
-    <!-- <div class="modal" id="criteriaListModal" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal" id="criteriaListModal" tabindex="-1" role="dialog" data-backdrop="static">
         <div class="modal-dialog" role="document" style="width: 70%;">
             <div class="modal-content">
                 <div class="modal-header">
@@ -636,9 +636,9 @@
             </div>
         </div>
     </div>
-     -->
+     
     <!-- Global Tolerances modal -->
-    <!-- <div class="modal" id="globalTolerancesModal" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal" id="globalTolerancesModal" tabindex="-1" role="dialog" data-backdrop="static">
         <div class="modal-dialog" role="document" style="width: 40%;">
             <div class="modal-content">
                 <div class="modal-header">
@@ -711,10 +711,10 @@
                 </div>
             </div>
         </div>
-    </div> -->
+    </div> 
     
     <!-- Drawing Segment modal -->
-    <!-- <div class="modal" id="drawingSegmentsModal" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal" id="drawingSegmentsModal" tabindex="-1" role="dialog" data-backdrop="static">
         <div class="modal-dialog" role="document">
             <div class="modal-content">
                 <div class="modal-header">
@@ -760,10 +760,10 @@
                 </div>
             </div>
         </div>
-    </div> -->
+    </div> 
     
     <!-- Open Criteria modal -->
-    <!-- <div class="modal2" id="openCriteriaModal" tabindex="-1" role="dialog" data-backdrop="static" style="overflow-y: auto">
+    <div class="modal2" id="openCriteriaModal" tabindex="-1" role="dialog" data-backdrop="static" style="overflow-y: auto">
         <div class="modal-dialog" role="document" style="margin-top: 60px; width: 80%;">
             <div class="modal-content">
                 <div class="modal-header">
@@ -778,9 +778,9 @@
                                 (click)="criteriaClickCancel()" data-dismiss="modal" >{{vari[0].CANCEL}}</button>
                         </div>
                     </div>
-                    <rispecificcriteriadetail ng-show="criteriaModalOpened && charManagementRecord.inspectionType == 'RI'" 
+                    <rispecificcriteriadetail [hidden]="!criteriaModalOpened || charManagementRecord.inspectionType !== 'RI'" 
                         on-content-ready="getRiCriteriaScope(childScope)"></rispecificcriteriadetail>
-                    <specificcriteriadetail ng-show="criteriaModalOpened && charManagementRecord.inspectionType == 'IP'" 
+                    <specificcriteriadetail [hidden]="!criteriaModalOpened || charManagementRecord.inspectionType !== 'IP'" 
                         on-content-ready="getIpCriteriaScope(childScope)"></specificcriteriadetail>
                 </div>
             </div>
@@ -847,9 +847,9 @@
                 </div>
             </div>
         </div>
-    </div> -->
+    </div>
     <!-- Part number / Part Revision Grid-->
-    <!-- <div class="modal" id="partNumPartRevGridModal" tabindex="-1" role="dialog">
+     <div class="modal" id="partNumPartRevGridModal" tabindex="-1" role="dialog">
         <div class="modal-dialog" role="document" style="width: 20%;">
             <div class="modal-content">
                 <div class="modal-header">
@@ -876,4 +876,4 @@
     
     <tipzoommemoform lang="vari[0]" pagescope="vm"></tipzoommemoform>
     
-</tip-code-maintenance-form-view> -->
+</tip-code-maintenance-form-view> 

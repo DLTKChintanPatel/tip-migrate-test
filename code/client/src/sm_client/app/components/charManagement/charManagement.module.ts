@@ -3,7 +3,7 @@ import { NgModule } from "@angular/core";
 import { UIRouterModule } from "@uirouter/angular";
 import { CharManagementQueryModule } from './charManagementQuery/charManagementQuery.module';
 import { CharManagementListModule } from './charManagementList/charManagementList.module';
-//import { CharManagementFormViewModule } from './charManagementFormView/charManagementFormView.module';
+import { CharManagementFormViewModule } from './charManagementFormView/charManagementFormView.module';
 import { CharManagement }  from './charManagement.component';
 import { charManagementState } from './charManagement.state';
 import { GenericCodeMaintenanceModule } from "../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.module";
@@ -36,7 +36,7 @@ import { ManufacturerFindFormModule } from "../common/findFormAngular/manufactur
     ManufacturerFindFormModule,
     CharManagementQueryModule,
     CharManagementListModule,
-    //CharManagementFormViewModule,
+    CharManagementFormViewModule,
     GenericCodeMaintenanceModule,
     GenericCodeMaintenanceHeaderButtonRowModule,
     GenericCodeMaintenanceTabsModule
