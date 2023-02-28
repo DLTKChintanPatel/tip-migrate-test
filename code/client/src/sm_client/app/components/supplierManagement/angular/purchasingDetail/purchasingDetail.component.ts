@@ -15,12 +15,13 @@ import { GridHelper } from "../../../tipBasicComponents/grid/gridHelper.util";
 import { MESSAGE_DIALOG_BOX } from "../../../common/enums-angular";
 import { TipInfoDrilldownComponent } from "../../../common/tipInfoDrilldown/tipInfoDrilldown.component";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
+import { PurchasingDetailAuditTrailDTO } from "src/sm_client/app/common/dataservice/dto/purchasingDetailAuditTrailDTO.model";
+import { TipGridConfig } from "../../../tipBasicComponents/grid/grid.types";
 
 @Component({
     selector: 'purchasing-detail',
     templateUrl: './purchasingDetail.html',
 })
-
 export class PurchasingDetail extends PurchasingDetailCommonController implements OnInit, OnDestroy, AfterViewInit{
     purchasingDetailService: PurchasingDetailService;
     dataService: DataService;
@@ -28,24 +29,15 @@ export class PurchasingDetail extends PurchasingDetailCommonController implement
     messageDialogBoxAngularService: MessageDialogBoxAngularService;
     uiRouter: UIRouter;
     vari: any[];
-
     hasOracleInterface: boolean;
-
     poAuditGridContainer: string;
     poAuditGenericName: string;
-    poAuditGridData: any[];
-    poAuditGridConfig: any;
+    poAuditGridData: PurchasingDetailAuditTrailDTO[];
+    poAuditGridConfig: TipGridConfig<PurchasingDetailAuditTrailDTO>;
     currentShipmentIndex: number;
     purchaseData: any;
-    gridViewDataGrid: any;
     @ViewChild(GridComponent) dataGrid: GridComponent;
-
-    @ViewChild('warnPoInspRequired', { static: false }) warnPoInspRequired: ElementRef;
-
-    @ViewChild('warnPoInspRequiredPreviewCrit', { static: false }) warnPoInspRequiredPreviewCrit: ElementRef;
-
     @ViewChild('poAuditTrailModal', { static: false }) poAuditTrailModal: ElementRef;
-
     gridHelper: GridHelper;
 
     infoDrillDown: LazyLoadedChildHelper<TipInfoDrilldownComponent> = new LazyLoadedChildHelper();
@@ -56,34 +48,24 @@ export class PurchasingDetail extends PurchasingDetailCommonController implement
     constructor(purchasingDetailService: PurchasingDetailService, dataService: DataService, purchasingDetailDomain: PurchasingDetailDomain,
                 messageDialogBoxAngularService: MessageDialogBoxAngularService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
         super("purchasingDetail", dataService, uiRouter, purchasingDetailDomain, tipSharedService, purchasingDetailService);
-        
         this.purchasingDetailService = purchasingDetailService;
         this.dataService = dataService;
         this.domain = purchasingDetailDomain;
         this.messageDialogBoxAngularService = messageDialogBoxAngularService;
         this.uiRouter = uiRouter;
         this.vari = this.dataService.languageObject;
-
         //this.hasOracleInterface = true;
-
         this.poAuditGridContainer = this.enums.PO_AUDIT_GRID_CONTAINER;
         this.poAuditGenericName = this.enums.PO_AUDIT_GENERIC_NAME;
         this.poAuditGridData = [];
-      
-
         this.currentShipmentIndex = 0;
         this.purchaseData = this.purchasingDetailService.purchaseData;
-
-        //this.gridViewDataGrid = this.purchasingDetailService.gridViewDataGrid; //No use
-
         this.purchasingDetailService.allAttachmentBarSettings = [];
-
         let self = this;
         this.subscribeToEventQueueService(this.domain, 'UPDATE_LANG', function() {
             self.vari = self.dataService.returnLanguage();
             self.purchasingDetailService.vari = self.vari;
         });
-
         this.purchasingDetailService.shipFirst = false;
         this.purchasingDetailService.shipPrev = false;
         this.purchasingDetailService.shipNext = false;
@@ -100,19 +82,15 @@ export class PurchasingDetail extends PurchasingDetailCommonController implement
         if (this.hasOracleInterface == null || this.hasOracleInterface == undefined) {
             this.hasOracleInterface = false;
         }
-        
     }
 
     ngAfterViewInit(): void {
         this.gridHelper = new GridHelper(this.dataService, this.poAuditGridContainer, this.poAuditGenericName, this.dataGrid.getGridInstance());
         this.poAuditGridConfig = this.getPoAuditGridConfig();
-
-        
     }
 
     ngOnInit(): void {
         super.onInit();
-
         if (!this.userData.menuAccessMap.RIfrmRiPoLineItem2) {
             this.purchasingDetailService.userCanEdit = false;
             this.warningMessage = "You are not authorized to access Purchasing Detail";
@@ -132,11 +110,8 @@ export class PurchasingDetail extends PurchasingDetailCommonController implement
                     this.moveToFirstShipment();
                 }
             }
-
             this.purchasingDetailService.canDelete = this.purchasingDetailService.userCanEdit;
-        }
-        
-        console.log('test: ',this.purchasingDetailService.canDelete, this.purchasingDetailService.canSave, this.purchasingDetailService.userCanEdit);
+        }    
     }
 
     ngOnDestroy(): void {
@@ -210,11 +185,6 @@ export class PurchasingDetail extends PurchasingDetailCommonController implement
     }
     
     cancelPO() {
-        // cancelAttachmentBars(this.purchasingDetailService.allAttachmentBarSettings).then(() => {
-        //     this.purchasingDetailService.canSave = false;
-        //     angular.merge(this.purchasingDetailService.currentPOLine, this.purchasingDetailService.origPoLine);
-        //     this.selectPOLine(this.purchasingDetailService.currentPOLine);
-        // });
         TipAttachmentBarComponent.cancelAttachmentBars(this.purchasingDetailService.allAttachmentBarSettings).then(() => {
             this.purchasingDetailService.canSave = false;
             lodash.merge(this.purchasingDetailService.currentPOLine, this.purchasingDetailService.origPoLine);
@@ -280,43 +250,6 @@ export class PurchasingDetail extends PurchasingDetailCommonController implement
             }
             self.purchasingDetailService.canSave = false;
         });
-    }
-
-
-    // needUpdate(source) {
-    //     $log.info('needUpdate: ' + source);
-    //     if ( this.purchasingDetailService.userCanEdit ) {
-    //         this.purchasingDetailService.canSave = true;
-    //     } else {
-    //         this.purchasingDetailService.canSave = false;
-    //     }
-    //     $log.info("canSave: " + this.purchasingDetailService.canSave);
-    // }
-    
-    showWarnPoInspRequired() {
-        ($(this.warnPoInspRequired.nativeElement) as any).modal('show');
-    }
-
-    hideWarnPoInspRequired() {
-        ($(this.warnPoInspRequired.nativeElement) as any).modal('hide');
-    }
-
-    inspReqClick() {
-        if (this.purchasingDetailService.riSetupData.poInspRequiredValidate == 'M') {
-            this.warningMessage = this.vari[0].CONFIRM_INSP_REQUIRED;
-            this.showWarnPoInspRequired();
-            
-        }
-    }
-
-    clickWarningYes () {
-        this.purchasingDetailService.newInspRequired = true;
-        this.hideWarnPoInspRequired();
-    }
-
-    clickWarningNo () {
-        //this.purchasingDetailService.newInspRequired = false;
-        this.hideWarnPoInspRequired();
     }
 
     openDeleteConfirmModal() {
@@ -395,7 +328,6 @@ export class PurchasingDetail extends PurchasingDetailCommonController implement
             if (this.purchasingDetailService.opLineIndex > 0) {
                 this.purchasingDetailService.opLineIndex -= 1;
             } else {
-                //if (this.$state.current.name.indexOf('gridview') == -1) {
                 if(this.tipSharedService.rootScope.currentState.indexOf('gridview') == -1) {
                     this.purchasingDetailService.sortedFilteredGpoLineList.splice(0, 1);
                 }
@@ -411,9 +343,8 @@ export class PurchasingDetail extends PurchasingDetailCommonController implement
             this.getPurchaseLineData(rowData);
             this.purchasingDetailService.origPoLine = lodash.cloneDeep(rowData);
             this.purchasingDetailService.currentPOLine = rowData;
-            //if (this.$state.current.name.indexOf('gridview') != -1) {
             if(this.tipSharedService.rootScope.currentState.indexOf('gridview') == -1) {
-                this.gridViewDataGrid.getGridInstance('gridViewContainer').selectRows(rowData, false);
+                this.dataGrid.getGridInstance().selectRows(rowData, false);
             }
         } else {
             this.purchasingDetailService.opLineIndex = 0;
@@ -427,24 +358,15 @@ export class PurchasingDetail extends PurchasingDetailCommonController implement
         }
     }
     
-
     downloadReport () {
         $log.info( "downloadReport" );
-    }
-
-    showWarnPoInspRequiredPreviewCrit() {
-        ($(this.warnPoInspRequiredPreviewCrit.nativeElement) as any).modal('show');
-    }
-
-    hideWarnPoInspRequiredPreviewCrit() {
-        ($(this.warnPoInspRequiredPreviewCrit.nativeElement) as any).modal('hide');
     }
 
     //Inspection plan is a report
     getInspectionPlan() {
         if (this.purchasingDetailService.currentPOLine.inspRequired == 'F') {
             this.warningMessage = this.vari[0].NO_PO_PREVIEW_CRITERIA;
-            this.showWarnPoInspRequiredPreviewCrit();
+            this.messageDialogBoxAngularService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
         } else {
             let params = {
                 "businessUnit": this.purchasingDetailService.currentPOLine.businessUnit,
@@ -490,10 +412,6 @@ export class PurchasingDetail extends PurchasingDetailCommonController implement
 
             $log.info( "downloadReport" );
         }
-    }
-
-    clickInspPlanWarningYes () {
-        this.hideWarnPoInspRequiredPreviewCrit();
     }
 
     showPoAuditTrailModal() {
@@ -548,9 +466,6 @@ export class PurchasingDetail extends PurchasingDetailCommonController implement
         };
         gridConfig.height = 250;
         gridConfig.width = "100%";
-        // gridConfig.bindingOptions = {
-        //     "dataSource": 'vm.results',
-        // };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
             $log.info('onContentReady');
@@ -558,40 +473,15 @@ export class PurchasingDetail extends PurchasingDetailCommonController implement
             let dataGrid = this.dataGrid.getGridInstance();
             let selectedRows = dataGrid.getSelectedRowsData();
             if (!selectedRows || selectedRows.length == 0) {
-                dataGrid.selectRows(this.poAuditGridData[0], false);
+                dataGrid.selectRows([this.poAuditGridData[0]], false);
             }
         };
-        // gridConfig.stateStoring = initGridStateStoring( this, this.poAuditGridContainer, this.poAuditGenericName );
-        // gridConfig.onToolbarPreparing = (e) => getToolBarConfig(e,
-        //     this,
-        //     this.poAuditGridContainer,
-        //     this.poAuditGenericName,
-        //     this.gridConfigList,
-        //     this.vari[0]);
-
+    
         gridConfig.stateStoring = this.gridHelper.initGridStateStoring();
         gridConfig.toolbar = this.gridHelper.getToolBarConfig(gridConfig.columns);
 
         return gridConfig;
     }
-
-    // cleanup ( eventType, event ) {
-    //     $log.info( "cleanup eventType =" + eventType );
-    //     var doLogout = true;
-    //     switch ( eventType ) {
-    //         case "stateChange":
-    //             super.cleanup();
-    //             $log.info( "goingtostate=", super.getGoingToState() );
-    //             if (this.purchasingDetailService.canSave) {
-    //                 event.preventDefault();
-    //                 let warningMessage = this.vari[0].SAVE_DATA_WARNING;
-    //                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-    //             }
-    //             doLogout = false;
-    //             break;
-    //     }
-    //     return doLogout;
-    // }
 
     getCurrentSelectedPoLineRecords() {
         let dataGrid = this.dataGrid.getGridInstance();
@@ -644,11 +534,8 @@ export class PurchasingDetail extends PurchasingDetailCommonController implement
             && poLine1.businessUnit == poLine2.businessUnit;
     }
 
-  
-
     reprocessPoLine() {
         const poLineList = this.getCurrentSelectedPoLineRecords();
-
         if (poLineList && poLineList.length) {
             let params = {
                 "purchasingDetailRecords": poLineList,
@@ -701,59 +588,7 @@ export class PurchasingDetail extends PurchasingDetailCommonController implement
         }
     }
 
-    // getPurchaseLineData(rowData) {
-    //     this.purchasingDetailService.getPurchaseLineData(rowData).subscribe(() => {
-    //         if (rowData.businessUnit != this.userData.businessUnit) {
-    //             this.getMenuItemAccessMap(rowData).subscribe(() => {
-    //                 this.setUserCanEditWithCBUMenuAccess(rowData);
-    //                 this.domain.dispatchEvent('PO_RECORD_CHANGED');
-    //             });
-    //         } else {
-    //             this.purchasingDetailService.userCanEdit = this.userData.menuAccessMap.RIfrmRiPoLineItem2.accessType == "E";
-    //             this.domain.dispatchEvent('PO_RECORD_CHANGED');
-    //         }
-    //     });
-    // }
-
-    // getMenuItemAccessMap(rowData) {
-    //     let params = {
-    //         "loginId":      this.userData.loginId,
-    //         "businessUnit": rowData.businessUnit
-    //     };
-    //     return this.purchasingDetailService.getMenuItemAccessMap(params).subscribe(data => {
-    //         this.domain.businessUnitToMenuItemAcessMap[rowData.businessUnit] = data.menuAccessMap;
-    //         this.setUserCanEditWithCBUMenuAccess(rowData);
-    //         this.domain.dispatchEvent('PO_RECORD_CHANGED');
-    //     });
-    // }
-
-    // setUserCanEditWithCBUMenuAccess(rowData) {
-    //     let menuAccessMap = this.domain.businessUnitToMenuItemAcessMap[rowData.businessUnit];
-    //     this.purchasingDetailService.userCanEdit = this.userData.menuAccessMap.RIfrmRiPoLineItem2.accessType == "E" && lodash.get(menuAccessMap, "RIfrmRiPoLineItem2.accessType", "N") == "E";
-    // }
-
-
     trackTabBy(index: number, item: TabInfo) {
 		return item.url;
 	}
-
-    cleanup(eventType, transitionInfo?) {
-        $log.info("cleanup eventType =" + eventType);
-        switch (eventType) {
-            case "stateChange":
-                super.cleanup()
-                $log.info("goingtostate=", transitionInfo.goingToState);
-                if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
-                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
-                    this.messageDialogBoxAngularService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                    return false;
-                }
-                break;
-            case "unloadHandler":
-            case "tip:logout":
-                super.cleanup(eventType);
-                break;
-        }
-        return true;
-    }
 }

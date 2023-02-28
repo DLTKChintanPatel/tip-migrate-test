@@ -3,7 +3,6 @@ import { UIRouter } from "@uirouter/core";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import MessageDialogBoxService from "src/sm_client/app/components/messageDialogBox/messageDialogBox.service";
 import DataService from "src/sm_client/app/common/dataservice/dataService";
-import $log from 'hlog';
 import { PurchasingDetailCommonController } from "../purchasingDetailCommon.controller";
 import { PurchasingDetailDomain } from "../purchasingDetail.domain";
 import { ReceiptsService } from "./receipts.service";
@@ -25,7 +24,6 @@ export class Receipts extends PurchasingDetailCommonController implements OnInit
     uiRouter: UIRouter;
     vari: any[];
     purchasingDetailService: PurchasingDetailService;
-
     receiptsList: any[];
     gridContainer: string;
     purchaseReceiptsGenericName: string;
@@ -43,7 +41,6 @@ export class Receipts extends PurchasingDetailCommonController implements OnInit
         this.messageDialogBoxService = messageDialogBoxService;
         this.uiRouter = uiRouter;
         this.vari = this.dataService.languageObject;
-
         this.receiptsList = this.purchasingDetailService.currentPOLine ? this.purchasingDetailService.currentPOLine.receipts : [];
         this.gridContainer = 'gridContainer';
         this.purchaseReceiptsGenericName = this.enums.SUPPLIER_PURCHASE_RECEIPT_GENERIC_NAME;
@@ -52,15 +49,12 @@ export class Receipts extends PurchasingDetailCommonController implements OnInit
         this.subscribeToEventQueueService(this.domain, 'UPDATE_LANG', () => {
             self.vari = self.dataService.returnLanguage();
         });
-
         this.subscribeToEventQueueService(this.domain, 'PO_RECORD_CHANGED', () => {
-            // $scope.$apply(() => {
-                this.receiptsList = this.purchasingDetailService.currentPOLine.receipts;
-                let dataGrid = this.dataGrid.getGridInstance();
-                if (dataGrid) {
-                    dataGrid.refresh();
-                }
-            // });
+            this.receiptsList = this.purchasingDetailService.currentPOLine.receipts;
+            let dataGrid = this.dataGrid.getGridInstance();
+            if (dataGrid) {
+                dataGrid.refresh();
+            }
         });
     }
 

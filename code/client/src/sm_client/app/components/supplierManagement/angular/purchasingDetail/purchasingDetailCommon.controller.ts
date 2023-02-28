@@ -41,13 +41,11 @@ export class PurchasingDetailCommonController extends BaseComponentController {
             if (rowData.businessUnit != this.userData.businessUnit) {
                 this.getMenuItemAccessMap(rowData).subscribe(() => {
                     this.setUserCanEditWithCBUMenuAccess(rowData);
-                    //this.pdService.scope.$broadcast('PO_RECORD_CHANGED');
                     this.domain.dispatchEvent('PO_RECORD_CHANGED');
                 });
             } else {
                 this.purchasingDetailService.userCanEdit = this.userData.menuAccessMap.RIfrmRiPoLineItem2.accessType == "E";
-                this.purchasingDetailService.canDelete = this.purchasingDetailService.userCanEdit; //TODO
-                //this.pdService.scope.$broadcast('PO_RECORD_CHANGED');
+                this.purchasingDetailService.canDelete = this.purchasingDetailService.userCanEdit; //TODO 
                 this.domain.dispatchEvent('PO_RECORD_CHANGED');
             }
         });
@@ -61,7 +59,6 @@ export class PurchasingDetailCommonController extends BaseComponentController {
         return this.purchasingDetailService.getMenuItemAccessMap(params).pipe(map(data => {
             this.domain.businessUnitToMenuItemAcessMap[rowData.businessUnit] = data.menuAccessMap; //TODO
             this.setUserCanEditWithCBUMenuAccess(rowData);
-            //this.pdService.scope.$broadcast('PO_RECORD_CHANGED');
             this.domain.dispatchEvent('PO_RECORD_CHANGED');
         }));
     }

@@ -37,7 +37,6 @@ export class PurchasingDetailService {
     dataService: DataService
     shipFirst: boolean;
     shipPrev: boolean;
-    shipPref: boolean; //TODO
     shipNext: boolean;
     shipLast: boolean;
     firstLoad: boolean;
@@ -73,23 +72,21 @@ export class PurchasingDetailService {
     origPoLineNotes: string;
     UpdatePDData: PurchasingDetailUpdateResponseDTO;
     routeCodeList: GRouteCodeResponseDTO[];
+    allAttachmentBarSettings: TipAttachmentBarComponent[];
     purchaseData: any;
     origPoLine: any;
     clauseValues: any[];
     sortedFilteredGpoLineList: any[];
     currentPOLine: any;
-    allAttachmentBarSettings: TipAttachmentBarComponent[];
     newRouteCode: any;
     newPlanningStatus: any; 
   
-
     constructor(angularDataService: AngularDataService, dataService: DataService, messageDialogBoxAngularService: MessageDialogBoxAngularService, uiRouter: UIRouter) {
         this.angularDataService = angularDataService;
         this.dataService = dataService;
         this.vari = this.dataService.languageObject;
         this.messageDialogBoxAngularService = messageDialogBoxAngularService;
         this.uiRouter = uiRouter;
-
         this.purchaseData = {};
         this.origPoLine = {};
         this.resetPurchaseDataFilters();
@@ -103,7 +100,6 @@ export class PurchasingDetailService {
         this.anyPurchaseOrders = false;
         this.anyCurrentShipments = false;
         this.massUpdateData = {};
-
         this.routeCodeList = [];
         this.unprocessedMassUpdateMessage = "";
         this.listLoaded = false;
@@ -115,56 +111,48 @@ export class PurchasingDetailService {
         this.getRiSetupData();
     }
    
-   //response SiPwAdminResponseDTO
     getSiPwAdmin(params: pwAdminRequestDTO){
         return this.angularDataService.getSiPwAdmin(params).pipe(
             map(response => response.body)
         );
     }
     
-    //response SiCreateBeginResponseDTO
     getSIConfig(params: SiCreateBeginRequestDTO){
         return this.angularDataService.getSIConfig(params).pipe(
             map(response => response.body)
         );
     }
 
-    //response PurchasingDetailListResponseDTO[]
     getPurchasingDetailList(params: PurchasingDetailListRequestDTO){
         return this.angularDataService.getPurchasingDetailList(params).pipe(
             map(response => response.body)
         );
     }
     
-    //response PurchasingDetailClauseListResponseDTO[]
     getPurchasingDetailClauseList(params: PurchasingDetailClauseListRequestDTO){
         return this.angularDataService.getPurchasingDetailClauseList(params).pipe(
             map(response => response.body)
         );
     }
 
-    //response PurchasingDetailResponseDTO
     getPurchasingDetail(params: PurchasingDetailRequestDTO) {
         return this.angularDataService.getPurchasingDetail(params).pipe(
             map(response => response.body)
         );
     }
 
-    //response MemoResponseDTO
     getMemo(params: MemoRequestDTO) {
         return this.angularDataService.getMemo(params).pipe(
             map(response => response.body)
         );
     }
 
-    //response PurchasingDetailMassUpdateResponseDTO
     processMassUpdateResponse(params: PurchasingDetailMassUpdateRequestDTO) {
         return this.angularDataService.processMassUpdate(params).pipe(
             map(response => response.body)
         );
     }
 
-    //response GRouteCodeResponseDTO[]
     getRouteCodeListResponse(params: BaseRequestDTO) {
         return this.angularDataService.getRouteCodeList(params).pipe(
             map(response => response.body)
@@ -183,17 +171,11 @@ export class PurchasingDetailService {
                 "businessUnit": userData.businessUnit
             };
             
-            //return this.dataService.getSiPwAdmin(params)
             this.getSiPwAdmin(params)
                 .subscribe(data => {
                     $log.info('get pwadmin: ', data);
                     if (data.message) {
-                        // if (this.vari) {
-                        //     this.vari = this.dataService.returnLanguage();
-                        // }
-                        // this.$state.go('error', {
-                        //     "data": this.vari[0][data.message]
-                        // });
+                        
                         let message = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                         this.uiRouter.stateService.go('error', { "data": message });
                     } else {
@@ -213,7 +195,6 @@ export class PurchasingDetailService {
             .subscribe(result => {
                 $log.info('Received: ', result);
                 if (result.message) {
-                    //this.$state.go('error', { "data": result.data.message });
                     this.uiRouter.stateService.go('error', { "data": result.message });
                 } else {
                     this.riSetupData = result.riSetup;
@@ -275,7 +256,7 @@ export class PurchasingDetailService {
             params.supplierSiteCodeMap = userData.supplierSiteCodeMap;
             params.manageSupplierBySiteCode = userData.businessUnitObj.activateSupplierBySiteCode == 'T' ? true : false;
         }
-        //this.poLineList = this.dataService.getPurchasingDetailList(params).then(data => {
+
         this.getPurchasingDetailList(params).subscribe(data => {
             let response = data;
             let message = response[0] ? response[0].message : null;
@@ -294,7 +275,6 @@ export class PurchasingDetailService {
                 }
                 this.poLineList = data;
                 this.listLoaded = true;
-                //angular.element('#tabGridView').trigger('click');
                 let element:HTMLElement = document.getElementById('tabGridView') as HTMLElement;
                 element.click();
                 // this.anyPurchaseOrders =  this.sortedFilteredGpoLineList.length > 1;
@@ -327,7 +307,6 @@ export class PurchasingDetailService {
 
     getPurchaseLineClauseList() {
         let params: PurchasingDetailClauseListRequestDTO = this.getParamBase();
-        // return this.dataService.getPurchasingDetailClauseList(params).then(data => {
         this.getPurchasingDetailClauseList(params).subscribe(data => {
             let message = data[0].message;
             if (message) {
@@ -350,7 +329,6 @@ export class PurchasingDetailService {
         params.poLine = rowData.poLine;
         params.releaseNumber = rowData.releaseNumber;
         //params.shipmentNumber = rowData.shipmentNumber
-
         this.currentPOLine = rowData;
         this.newRouteCode = rowData.routeCode;
         this.newPlanningStatus = rowData.planningStatus;
@@ -358,9 +336,7 @@ export class PurchasingDetailService {
         this.currentPoActiveStatus = this.AStatusToBoolean(rowData.rStatus);
         this.activeStatusToggle = (this.currentPoActiveStatus);
         this.canEditAndIsActivePO = this.userCanEdit && this.activeStatusToggle;
-
         $log.info('currentPOLine params', params);
-        //return this.dataService.getPurchasingDetail(params).then(data => {
         return this.getPurchasingDetail(params).pipe(map (data => {
             let message = data.message;
             if (message) {
@@ -378,7 +354,6 @@ export class PurchasingDetailService {
                     $log.info("shipLastIdx: " + this.shipLastIdx);
                     this.shipIndex = 0;
                     this.shipFirst = false;
-                    this.shipPref = false; //TODO
                     if (this.shipLastIdx > 0) {
                         this.shipNext = true;
                         this.shipLast = true;
@@ -388,9 +363,8 @@ export class PurchasingDetailService {
                     }
                 }
 
-                //TODO
                 let promises = [];
-                //TODO
+
                 if (this.currentPOLine.purchaseNotesMtsn && this.currentPOLine.purchaseNotesMtsn != 0) {
                     promises.push(this.getSpecificRemarks(this.currentPOLine.purchaseNotesMtsn).pipe(map(dataRemarks => {
                         $log.info('current purchase notes data', dataRemarks);
@@ -398,7 +372,7 @@ export class PurchasingDetailService {
                         this.origPoLineNotes = dataRemarks.text;
                     })));
                 }
-                //TODO
+
                 if (this.currentPOLine.purchaseHeaderNotesMtsn && this.currentPOLine.purchaseHeaderNotesMtsn != 0) {
                     promises.push(this.getSpecificRemarks(this.currentPOLine.purchaseHeaderNotesMtsn).pipe(map(dataRemarks => {
                         $log.info('current purchase header notes data', dataRemarks);
@@ -406,7 +380,7 @@ export class PurchasingDetailService {
                     })));
                 }
                 this.currentPOLine.isAttachmentRevised = 'F';
-                //return Promise.all(promises);
+
                 return promises;
             }
         }));
@@ -421,7 +395,6 @@ export class PurchasingDetailService {
         this.purchaseData.poLine = "";
         //this.purchaseData.shipmentNumber = "";
         this.purchaseData.businessUnit = "";
-
         // Search Parameters
         this.purchaseData.poNumberSearch = "";
         this.purchaseData.poLineNumSearch = "";
@@ -471,8 +444,7 @@ export class PurchasingDetailService {
             let minutes = pad.substring( 0, pad.length - str.length ) + str;
             str = "" + date.getSeconds();
             let seconds = pad.substring( 0, pad.length - str.length ) + str;
-            let amOrPm = Number(hours) >= 12 ? ' pm' : ' am'; //TODO
-
+            let amOrPm = Number(hours) >= 12 ? ' pm' : ' am'; 
             let frmtDate = ( month + '/' + day + '/' + year + " " + hours + ":" + minutes + ":" + seconds + amOrPm);
             return frmtDate;
         } else {
@@ -482,7 +454,6 @@ export class PurchasingDetailService {
 
     mapToQueryFields() {
         let params: any = this.getParamBase();
-
         params.poNumber = this.purchaseData.poNumberSearch;
         params.poLine = this.purchaseData.poLineNumSearch;
         params.partNumber = this.purchaseData.partNumSearch;
@@ -512,7 +483,6 @@ export class PurchasingDetailService {
         params.releaseNumber = this.purchaseData.releaseNumSearch;
         //params.shipmentNumber = this.purchaseData.shipNumSearch;
         params.dateMrpNeeded = this.purchaseData.dateMrpNeeded ? this.dateToFrmtDate(this.purchaseData.dateMrpNeeded) : null;
-
         return params;
     }
 
@@ -543,7 +513,6 @@ export class PurchasingDetailService {
         params.moduleType = "RI";
         params.mtsn = mtsn;
         $log.info('getSpecificRemarks', params);
-
         return this.getMemo(params); //TODO
     }
 
@@ -558,8 +527,7 @@ export class PurchasingDetailService {
         params.moduleType = "RI";
         params.mtsn = mtsn;
         $log.info('getClauseIDNotes', params);
-
-        return this.getMemo(params); //TODO
+        return this.getMemo(params); 
     }
 
     getRIMemoText(mtsn: number) {
@@ -574,10 +542,9 @@ export class PurchasingDetailService {
         params.mtsn = mtsn;
         return this.getMemo(params);
     }
-
+    
     processMassUpdate(params) {
         this.unprocessedMassUpdateMessage = "";
-        //this.MassUpdateData = this.dataService.processMassUpdate(params).then(data => {
         return this.processMassUpdateResponse(params).pipe(map(data => {
             let message = data.message;
             if (message) {
@@ -598,10 +565,8 @@ export class PurchasingDetailService {
                 }
             }
         }));
-        //return this.MassUpdateData;
     }
 
-   //TODO
     getRouteCodeList(params) {
         return this.getRouteCodeListResponse(params).pipe(map(data => {
             let message = data[0].message;
@@ -618,7 +583,7 @@ export class PurchasingDetailService {
         }));
     }
 
-       //PurchasingDetailClauseDeleteResponseDTO
+
     processClauseDelete(params: PurchasingDetailClauseDeleteRequestDTO){
         return this.angularDataService.processClauseDelete(params).pipe(
             map(response => response.body)
@@ -629,12 +594,8 @@ export class PurchasingDetailService {
         let deleteClauseData = this.processClauseDelete(params).pipe(map(data => {
             let message = data.message;
             if (message) {
-                if (message.indexOf("exception") >= 0) {
-                    this.warningMessage = message;
-                } else {
-                    this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
-                }
-                this.messageDialogBoxAngularService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
+                this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
+                this.messageDialogBoxAngularService.show(message, MESSAGE_DIALOG_BOX.OK);
                 return null;
             } else {
                 return data;
@@ -643,23 +604,17 @@ export class PurchasingDetailService {
         return deleteClauseData;
     }
     
-    //PurchasingDetailClauseCreateResponseDTO>
     processClauseInsert(params: PurchasingDetailClauseCreateRequestDTO){
         return this.angularDataService.processClauseInsert(params).pipe(
             map(response => response.body)
         );
     }
     
-
     createClause(params) {
         let createClauseData = this.processClauseInsert(params).pipe(map(data => {
             let message = data.message;
             if (message) {
-                // if (message.indexOf("exception") >= 0) {
-                //     this.warningMessage = message;
-                // } else {
-                    this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
-                // }
+                this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
                 this.messageDialogBoxAngularService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
                 return null;
             } else {
@@ -669,7 +624,6 @@ export class PurchasingDetailService {
         return createClauseData;
     }
 
-    //PurchasingDetailUpdateResponseDTO
     updatePurchaseDetail(params: PurchasingDetailClauseCreateRequestDTO){
         return this.angularDataService.updatePurchaseDetail(params).pipe(
             map(response => response.body)
@@ -677,7 +631,7 @@ export class PurchasingDetailService {
     }
 
     updatePD(params) {
-        if ( this.userCanEdit ) {
+        if (this.userCanEdit ) {
             this.updatePurchaseDetail(params).subscribe(data => {
                 let message = data.message;
                 if (message) {
@@ -701,7 +655,6 @@ export class PurchasingDetailService {
                 }
             });
         }
-        // return this.UpdatePDData; //No use
     }
 
     getMenuItemAccessMap(params) {
@@ -709,36 +662,30 @@ export class PurchasingDetailService {
             map(response => response.body));
     }
 
-    //BaseDTO
     deletePO(params: PurchasingDetailRequestDTO) {
         return this.angularDataService.deletePO(params).pipe(
             map(response => response.body));
     }
 
-   //PurchasingDetailAuditTrailResponseDTO
     getPoAuditTrail(params: PurchasingDetailRequestDTO) {
         return this.angularDataService.getPoAuditTrail(params).pipe(
             map(response => response.body));
     }
 
-    //PurchasingDetailMassUpdateResponseDTO>
     reprocessPoLineItemRecords(params: PurchasingDetailMassUpdateRequestDTO) {
         return this.angularDataService.reprocessPoLineItemRecords(params).pipe(
             map(response => response.body));
     }
 
-    //BaseDTO>
     reactivatePO(params: PurchasingDetailRequestDTO) {
         return this.angularDataService.reactivatePO(params).pipe(
             map(response => response.body));
     }
 
-    //InspectionPlanResponseDTO
     getInspectionPlans(params: InspectionPlanRequestDTO) {
         return this.angularDataService.getInspectionPlans(params).pipe(
             map(response => response.body));
     }
-
 
     getPoAuditTrailListGridColumns(lang) {
         let columns: Array<TipGridColumn> = [{
@@ -774,5 +721,4 @@ export class PurchasingDetailService {
         ];
         return columns;
     }
-
 }

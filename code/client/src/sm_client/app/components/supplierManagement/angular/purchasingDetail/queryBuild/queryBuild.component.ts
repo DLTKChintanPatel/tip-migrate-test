@@ -31,7 +31,6 @@ export class QueryBuild extends PurchasingDetailCommonController implements OnIn
     uiRouter: UIRouter;
     vari: any[];
     purchasingDetailService: PurchasingDetailService
-
     siteCodeArray: string[];
     purchaseData: any;
     partNumberMRUValues: any;
@@ -83,17 +82,12 @@ export class QueryBuild extends PurchasingDetailCommonController implements OnIn
         this.uiRouter = uiRouter;
         this.vari = this.dataService.languageObject;
         this.purchasingDetailService = purchasingDetailService;
-
-        //this.domain = suppliermanagementdomain;
         this.siteCodeArray = [];
         this.purchaseData = this.purchasingDetailService.purchaseData;
-
         this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
         this.supplierMRUValues = this.dataService.getMRUList("supplierMRU");
         this.commodityCodeMRUValues = this.dataService.getMRUList("commodityCodeMRU");
         let self = this;
-        //this.domain.supplierRestrictionObj = this.getSupplierRestrictionInformation(self);
-
         if (this.vari) {
             this.setLanguageAfterInit();
         } else {
@@ -102,28 +96,23 @@ export class QueryBuild extends PurchasingDetailCommonController implements OnIn
                 self.setLanguageAfterInit();
             });
         }
-
         this.purchasingDetailService.shipFirst = false;
         this.purchasingDetailService.shipPrev = false;
         this.purchasingDetailService.shipNext = false;
         this.purchasingDetailService.shipLast = false;
-
         // if ( !this.queryBuildService.userCanEdit ) {
         //     if ( this.userData.suppliers ) {
         //         this.queryBuildService.getDefaultPurchaseData(this.userData);
         //     }
         // }
         this.supplierChanged();
-
         if (!tipSharedService.rootScope.previousState.includes("app.suppliermanagement.angularpurchasingdetail")) {
             this.purchasingDetailService.routeCodeList = [];
             this.purchasingDetailService.clauseList = [];
         }
-
         if (this.purchasingDetailService.routeCodeList == null || this.purchasingDetailService.routeCodeList.length < 1) {
             this.purchasingDetailService.getRouteCodeList({ "businessUnit": this.userData.businessUnit });
         }
-
         if (this.purchasingDetailService.clauseList == null || this.purchasingDetailService.clauseList.length < 1) {
             this.purchasingDetailService.getPurchaseLineClauseList();
         }
@@ -185,7 +174,7 @@ export class QueryBuild extends PurchasingDetailCommonController implements OnIn
         return {
             "loginId":      userData.loginId,
             "businessUnit": userData.businessUnit,
-            "partNumber":   this.partNumber //TODO
+            "partNumber":   this.partNumber
         };
     }
 
@@ -207,7 +196,6 @@ export class QueryBuild extends PurchasingDetailCommonController implements OnIn
     }
 
     openPartNumberFindForm () {
-        //openPartNumberFindForm( this, true );
         this.partNumberFindForm.loadComponent().then(component => {
             component.showFindForm();
         })
@@ -221,12 +209,9 @@ export class QueryBuild extends PurchasingDetailCommonController implements OnIn
     }
 
     openSupplierFindForm() {
-       // if (!this.domain.isFieldsReadOnly) {
-            //openSupplierFindForm(this);
-            this.supplierFindForm.loadComponent().then(component => {
-                component.showFindForm();
-            })
-      //  }
+        this.supplierFindForm.loadComponent().then(component => {
+            component.showFindForm();
+        })
     }
 
     supplierFindFormGridClickOK(supplierRowData: SupplierFindFormEvent) {
@@ -237,7 +222,6 @@ export class QueryBuild extends PurchasingDetailCommonController implements OnIn
     }
 
     openCommodityFindForm() {
-        // openCommodityFindForm(this, false);
         this.commodityFindForm.loadComponent().then(component => {
             component.showFindForm(false)
         })
@@ -250,37 +234,30 @@ export class QueryBuild extends PurchasingDetailCommonController implements OnIn
     }
 
     openPartFamilyFindForm() {
-        //angular.element('#partFamilyQuery').modal('show');
-        //openPartFamilyFindForm(this);
         this.partFamilyFindForm.loadComponent().then(component => {
             component.showFindForm();
         });
     }
 
     partFamilyFindFormGridClickOK(data) {
-       // angular.element('#partFamilyQuery').modal('hide');
         if (data && data.length > 0 && data[0] && data[0].partFamily) {
             this.purchaseData.partFamily = data[0].partFamily;
         }
     }
 
     openPartGroupFindForm() {
-        //angular.element('#partGroupQuery').modal('show');
-       // openPartGroupFindForm(this);
         this.partGroupFindFormComponent.loadComponent().then(component => {
             component.showFindForm();
         });
     }
 
     partGroupFindFormGridClickOK(selectedRow: PartGroupFindFormEvent) {
-        //angular.element('#partGroupQuery').modal('hide');
         if (selectedRow && selectedRow[0] && selectedRow[0].partGroup) {
             this.purchaseData.partGroup = selectedRow[0].partGroup;
         }
     }
 
     openPartCriticalityFindForm() {
-       // openPartCriticalityFindForm(this);
        this.partCriticalityFindForm.loadComponent().then(element => {
             element.showFindForm();
        })

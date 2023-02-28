@@ -113,14 +113,13 @@
                     <label for="poHeaderNotes" (focus)="helpModalListener(vari[0].PURCHASE_ORDER_HEADER_NOTES, 'Notes', '091c0a7eac24a4d3681d3d288c69bf3470d34c8496dbb3bd90c635e95ffc7f5c:17')" >&nbsp;&nbsp;&nbsp;&nbsp;{{vari[0].PURCHASE_ORDER_HEADER_NOTES}}</label>
                 </div>
                 <div class="col-sm-12">
-                        <div class="form-group {{element.width}}" [ngClass]="{'col-xs-12 col-sm-12 col-md-12': element.width == null}" *ngFor="let element of purchaseOrderLineNotes">
-                                <!-- It was textarea and readonly before. Changing it to contenteditable div so that we can show html. setting editable to false as it was readonly before -->
-                                <div contenteditable="false" class="form-control input-md" style="overflow:auto;height:100px" readonly id="poHeaderNotes" [disabled]="!purchasingDetailService.currentPoActiveStatus" readonly [(ngModel)]="purchasingDetailService.currentPOLine.poHeaderNotes" rows="4" cols="55"></div>
-                        </div>
+                    <div class="form-group {{element.width}}" [ngClass]="{'col-xs-12 col-sm-12 col-md-12': element.width == null}" *ngFor="let element of purchaseOrderLineNotes">
+                            <!-- It was textarea and readonly before. Changing it to contenteditable div so that we can show html. setting editable to false as it was readonly before -->
+                            <div contenteditable="false" class="form-control input-md" style="overflow:auto;height:100px" readonly id="poHeaderNotes" [disabled]="!purchasingDetailService.currentPoActiveStatus" readonly [(ngModel)]="purchasingDetailService.currentPOLine.poHeaderNotes" rows="4" cols="55"></div>
+                    </div>
                 </div>
                 <div class="col-sm-12">
                     <div class="form-group {{element.width}}" [ngClass]="{'col-xs-12 col-sm-12 col-md-12': element.width == null}" *ngFor="let element of purchaseOrderLineNotes">
-                        <!-- <tipqaui element="element" lang="vari[0]"></tipqaui> -->
                         <tip-qa-ui
                             [element]="element" 
                             [lang]="vari[0]">
@@ -134,7 +133,6 @@
                     <!-- <div ng-show="purchasingDetailService.userCanEdit"> -->
                     <div [hidden]="!purchasingDetailService.userCanEdit">
                         <select [disabled]="!purchasingDetailService.currentPoActiveStatus" class="form-control input-sm" id="routeCode" (ngModelChange)="needUpdate('newRouteCode')" [(ngModel)]="purchasingDetailService.newRouteCode" (focus)="helpModalListener(vari[0].ROUTE_CODE, 'Route_Code', '091c0a7eac24a4d3681d3d288c69bf3470d34c8496dbb3bd90c635e95ffc7f5c:18')">
-                            <!-- ng-options="x for x in purchasingDetailService.routeCodeList"  -->
                             <option *ngFor="let x of purchasingDetailService.routeCodeList" [value]="x">{{x}}</option>
                         </select>
                     </div>
@@ -161,13 +159,6 @@
                             (click)="inspReqClick()" 
                             [(ngModel)]="purchasingDetailService.newInspRequired" (focus)="helpModalListener(vari[0].INSPECTION_REQUIRED, 'Inspection_Required', '091c0a7eac24a4d3681d3d288c69bf3470d34c8496dbb3bd90c635e95ffc7f5c:21')"
                          > -->
-                         <!-- <dx-check-box id="inspectionRequired" 
-                            [disabled]="!purchasingDetailService.userCanEdit || !purchasingDetailService.currentPoActiveStatus || purchasingDetailService.riSetupData.poInspRequiredValidate=='P' || purchasingDetailService.riSetupData.lockInspectionRequired=='T' " 
-                            [(value)]="purchasingDetailService.newInspRequired" 
-                            (onValueChanged)="checkBoxToggled($event)"
-                            (ngModelChange)="needUpdate('newInspRequired')" 
-                        >
-                        </dx-check-box> -->
                         <input type="checkbox" 
                             id="inspectionRequired" 
                             [disabled]="!purchasingDetailService.userCanEdit || !purchasingDetailService.currentPoActiveStatus || purchasingDetailService.riSetupData.poInspRequiredValidate=='P' || purchasingDetailService.riSetupData.lockInspectionRequired=='T' " 
@@ -220,32 +211,18 @@
             </div>
             <div class="col-sm-12">
                 <div class="col-sm-12">
-                    <!-- <tipgrid 
-                        gridcontainer="gridContainer" 
-                        gridconfig="gridConfig" 
-                        results="purchasingDetailService.currentPOLine.clauses"
-                        gridcanedit= "gridcanedit"
-                        stategenericname= "purchasePOLineGenericName"
-                        selectedgridlayoutconfig= "selectedGridLayoutConfig[gridContainer]" 
-                        lang= "vari[0]"
-                        securitygroups= "securityGroups"
-                        savestate= "saveGridConfigOkClick"
-                        deletestate= "onGridConfigDeleteClick"
-                        pagescope= "vm"></tipgrid> -->
-
-                        <tip-grid-angular 
-                            [gridContainer]="gridContainer"
-                            [stateGenericName]="purchasePOLineGenericName"
-                            [gridConfig]="gridConfig"
-                            [results]="purchasingDetailService.currentPOLine.clauses"
-                            [lang]="vari[0]"
-                            [gridHelper]="gridHelper">
-                        </tip-grid-angular>
+                    <tip-grid-angular 
+                        [gridContainer]="gridContainer"
+                        [stateGenericName]="purchasePOLineGenericName"
+                        [gridConfig]="gridConfig"
+                        [results]="purchasingDetailService.currentPOLine.clauses"
+                        [lang]="vari[0]"
+                        [gridHelper]="gridHelper">
+                    </tip-grid-angular>
                 </div>
             </div>
             <div class="col-sm-12">
                 <div class="form-group {{element.width}}" [ngClass]="{'col-xs-12 col-sm-12 col-md-12': element.width == null}" *ngFor="let element of clauseNotes">
-                    <!-- <tipqaui element="element" lang="vari[0]"></tipqaui> -->
                     <tip-qa-ui 
                         [element]="element" 
                         [lang]="vari[0]">
@@ -255,25 +232,6 @@
         </div>
         <div class="col-sm-12">&nbsp;</div>
     </div>
-
-    <!-- <div class="modal" id="warnPoInspRequired" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
-        <div class="modal-dialog" role="document">
-            <div class="modal-content">
-                <div class="modal-body" style="white-space:pre-line;"ng-trim="false">
-                    <div>
-                        {{warningMessage}}
-                    </div>
-                </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-primary" attr.title="{{vari[0].NO}}" (click)="clickWarningNo()"><div class="fixed-length" style="width: 30px;" >{{vari[0].NO}}</div></button>
-                    <button type="button" class="btn btn-default"  attr.title="{{vari[0].YES}}" (click)="clickWarningYes()"><div class="fixed-length" style="width: 55px;">{{ vari[0].YES}}</div></button>
-                </div>
-            </div>
-        </div>
-    </div> -->
-    
 </div>
 
-<!-- Modal textarea zoon -->
-<!-- <tipzoommemoform lang='vari[0]' pagescope='vm'></tipzoommemoform> -->
 <tip-zoom-memo-form [lang]='vari[0]' *ngIf="zoomMemoFormComponent.componentLoaded"></tip-zoom-memo-form>

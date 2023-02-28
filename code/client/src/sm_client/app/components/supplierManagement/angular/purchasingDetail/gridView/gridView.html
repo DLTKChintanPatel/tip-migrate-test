@@ -35,13 +35,6 @@
                 </div>
                 <div class="col-sm-12">
                     <label >
-                        <!-- <input type="checkbox" 
-                            id="inspectionRequired" 
-                            [disabled]="!pdService.userCanEdit || pdService.riSetupData.poInspRequiredValidate=='P' || pdService.riSetupData.lockInspectionRequired=='T' " 
-                            placeholder="" 
-                            (click)="inspReqClick()" 
-                            [(ngModel)]="inspectionRequired" (focus)="helpModalListener(vari[0].INSPECTION_REQUIRED, 'Inspection_Required', 'a642e00ff28b95c09e35fe1f0fb93e4d872a87ae1732602c35da4d782996abcc:1')"
-                        > -->
                         <input type="checkbox" 
                             id="inspectionRequired" 
                             [disabled]="!purchasingDetailService.userCanEdit || purchasingDetailService.riSetupData.poInspRequiredValidate=='P' || purchasingDetailService.riSetupData.lockInspectionRequired=='T' " 
@@ -59,18 +52,4 @@
         </div>
     </div>
 </div>
-<!-- <div class="modal" id="warnPoInspRequired" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
-    <div class="modal-dialog" role="document">
-        <div class="modal-content">
-            <div class="modal-body" style="white-space:pre-line;"ng-trim="false">
-                <div>
-                    {{warningMessage}}
-                </div>
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-primary" attr.title="{{vari[0].NO}}" (click)="clickWarningNo()"><div class="fixed-length" style="width: 30px;" >{{vari[0].NO}}</div></button>
-                <button type="button" class="btn btn-default"  attr.title="{{vari[0].YES}}" (click)="clickWarningYes()"><div class="fixed-length" style="width: 55px;">{{ vari[0].YES}}</div></button>
-            </div>
-        </div>
-    </div>
-</div> -->
+

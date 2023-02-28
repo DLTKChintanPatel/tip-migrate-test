@@ -66,7 +66,6 @@
         <div class="Header-drawable-wrapper">
             <ul class="nav nav-tabs" role="tablist">
                 <li role="presentation" uiSrefActive="active" *ngFor="let tabInfo of domain.tabInfoList; trackBy: trackTabBy">
-                    <!-- TODO -->
                     <a id="{{tabInfo.name}}" class="inner_tab wrap-lablel" aria-controls="tab_disposition" uiSref="{{tabInfo.url}}" role="tab" [hidden]="tabInfo.name=='tabReceipts' && !hasOracleInterface">
                         {{vari[0][tabInfo.title]}}
                     </a>
@@ -110,22 +109,3 @@
         </div>
     </div>
 </div>
-
-<div class="modal" #warnPoInspRequiredPreviewCrit tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
-    <div class="modal-dialog" role="document">
-        <div class="modal-content">
-            <div class="modal-body" style="white-space:pre-line;"ng-trim="false">
-                <div>
-                    {{warningMessage}}
-                </div>
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK }}" (click)="clickInspPlanWarningYes()"><div class="fixed-length" style="width: 30px;">Ok</div></button>
-            </div>
-        </div>
-    </div>
-</div>
-
-<!-- <tipinfodrilldownform lang='vari[0]' pagescope='vm'></tipinfodrilldownform> -->
-<!-- 
-<tip-info-drill-down *ngIf="infoDrillDown.componentLoaded" [lang]="vari[0]"></tip-info-drill-down> -->
