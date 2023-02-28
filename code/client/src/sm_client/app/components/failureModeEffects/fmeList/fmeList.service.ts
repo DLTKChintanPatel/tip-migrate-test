@@ -290,12 +290,13 @@ export class FmeListService {
                 "dataField":    'scheduleStatus',
                 "dataType":     'string',
                 "caption":      lang.SCHEDULE_STATUS,
-                "cellTemplate": (container, options) => {
-                    if (options.data.scheduleStatus) {
-                        container.addClass(self.setBackgroundColorForScheduleStatus(options.data.scheduleStatus));
-                        container.append(options.data.scheduleStatus);
-                    }
-                }
+                // "cellTemplate": (container, options) => {
+                //     if (options.data.scheduleStatus) {
+                //         container.addClass(self.setBackgroundColorForScheduleStatus(options.data.scheduleStatus));
+                //         container.append(options.data.scheduleStatus);
+                //     }
+                // }
+                "cellTemplate": 'scheduleStatusViewTemplate'
             },
             {
                 "alignment": 'center',

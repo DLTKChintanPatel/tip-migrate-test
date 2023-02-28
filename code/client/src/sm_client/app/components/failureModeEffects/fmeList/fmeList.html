@@ -22,9 +22,21 @@
                     [results]="fmeListGridData" 
                     [stateGenericName]="fmeListGenericName"
                     [gridHelper]="fmeListGridHelper"
-                    [lang]="vari[0]">
+                    [lang]="vari[0]"
+                    [templates]="[
+                        {
+                            templateName: 'scheduleStatusViewTemplate',
+                            template: scheduleStatusViewTemplate
+                        }
+                    ]">
                 </tip-grid-angular>
             </div>
         </div>
     </div>
 </div>
+
+<ng-template #scheduleStatusViewTemplate let-options="options">
+    <div class="cell-findform-editbox" [ngClass]="setBackgroundColorForScheduleStatus(options.value)">
+        {{options.value}}
+    </div>
+</ng-template>
