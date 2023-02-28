@@ -59,7 +59,7 @@ class inventoryController extends InventoryMasterController {
             self.record.mslLevel = '1';
             self.record.dateOfInventory = new Date();
             self.record.dateOfInventory.setSeconds(0, 0);
-            self.record.stockRoomLocation = self.domain.imSetup.stockRoomLocation;
+            self.record.stockRoomLocation = lodash.get(self, "domain.imSetup.stockRoomLocation", null);
             self.gtLocationList = angular.copy(self.domain.gtLocationList);
             this.initContainerQtyFromModal = 1;
             this.prevInitialContainerQty = 0;

@@ -121,7 +121,7 @@
                     <input type="text" id="tcm-workorder" ng-model="vm.currentRecord.workOrder"
                         class="form-control"
                         capitalize="true"
-                        ng-keyup="vm.keydown($event, 'workOrder')"
+                        ng-keydown="vm.keydown($event, 'workOrder')"
                         ng-disabled="vm.screenReadOnly" list="workOrderMRUList" name="tcm-workorder" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].WORK_ORDER, 'Work_Order', '9b0f2ab50775816a86bafb4dc0905450fa925b0a83bd0a302de215b85e9f11a0:6')">
                         <datalist id="workOrderMRUList" ng-disabled="vm.screenReadOnly">
                             <option ng-repeat="mruData in vm.workOrderMRUValues" value="{{mruData}}"></option>
