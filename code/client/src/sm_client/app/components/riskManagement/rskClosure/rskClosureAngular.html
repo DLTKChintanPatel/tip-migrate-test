@@ -3,8 +3,11 @@
     <div id="RSKClosureParentId" class="white-bk">
         <div class="row margin-btn-rows" style="margin-left: 0px;margin-right: 0px">
             <div class="pull-right">
-                <button class="btn btn-sm btn-primary" type="button" name="button" ng-hide="!isFromUIConfig || !userData.isWebAdmin || !rskTypeDomain || rskTypeDomain.isFieldReadOnly"
-                        ng-click="addDataSegment()">{{vari[0].ADD_DATA_SEGMENT}}</button>
+                <button class="btn btn-sm btn-primary" type="button" name="button" 
+                    [hidden]="!isFromUIConfig || !userData.isWebAdmin || !rskTypeDomain || rskTypeDomain.isFieldReadOnly"
+                    (click)="openAddDataSegment()">
+                    {{vari[0].ADD_DATA_SEGMENT}}
+                </button>
             </div>
         </div>
 

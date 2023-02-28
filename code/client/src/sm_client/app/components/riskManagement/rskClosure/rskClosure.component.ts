@@ -17,11 +17,13 @@ import { isNullOrEmpty, objectIsEmpty } from "src/sm_client/app/utils/objectUtil
 import { TipInfoDrilldownComponent } from "../../common/tipInfoDrilldown/tipInfoDrilldown.component";
 import { DataSegmentFindFormComponent } from "../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component";
 import { RskRecord } from "src/sm_client/app/common/dataservice/domain/rskRecord.model";
-import { TempEmptyModel } from "src/sm_client/app/common/dataservice/domain/tempEmptyModel.model";
 import { RskCreateOrUpdateRequestDTO } from "src/sm_client/app/common/dataservice/dto/rskCreateOrUpdateRequestDTO.model";
 import { SaveLayoutRequestDTO } from "src/sm_client/app/common/dataservice/dto/saveLayoutRequestDTO.model";
 import { LoadLayoutRequestDTO } from "src/sm_client/app/common/dataservice/dto/loadLayoutRequestDTO.model";
 import { MESSAGE_DIALOG_BOX } from "../../common/enums-angular";
+import { RskTypeDomain } from '../rskAdministration/rskModuleSetup/rskType/rskType.domain';
+import { TipAdminUiDrawerComponent } from '../../tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.component';
+import { TipZoomMemoFormComponent } from '../../common/tipZoomMemoForm/tipZoomMemoForm.component';
 
 interface RskClosureApqRecord extends ExtendedRskRecord {
     closureComment?: string,
@@ -39,7 +41,6 @@ export class RskClosureComponent extends RiskManagementCommonController implemen
     closureAttachSettings: TipAttachmentSettings;
     receiving: boolean;
     updating: boolean;
-    rskTypeDomain: TempEmptyModel; // TODO: Remove
     
     @ViewChild(TipInfoDrilldownComponent) set infoDrillDownComponentInit(element: TipInfoDrilldownComponent) {
         this.infoDrillDown.componentSetter(element);
@@ -47,10 +48,15 @@ export class RskClosureComponent extends RiskManagementCommonController implemen
     @ViewChild(DataSegmentFindFormComponent) set dataSegmentFindFormInit(element: DataSegmentFindFormComponent) {
         this.dataSegmentFindForm.componentSetter(element);
     }
+    @ViewChild(TipAdminUiDrawerComponent) set adminUiDrawerInit(element: TipAdminUiDrawerComponent) {
+        if(element) {
+            element.handleAdminUIPaneOpenClose('RSKClosureParentId', false);
+        }
+    }
+    @ViewChild(TipZoomMemoFormComponent) zoomMemoForm: TipZoomMemoFormComponent;
     @ViewChildren(TipQaUiComponent) elementComponentList: QueryList<TipQaUiComponent>;
 
-    // constructor(public rskClosureService: RskClosureService, public rskTypeDomain: RskTypeDomain, domain: RiskManagementDomain,
-    constructor(public rskClosureService: RskClosureService, domain: RiskManagementDomain,
+    constructor(public rskClosureService: RskClosureService, public rskTypeDomain: RskTypeDomain, domain: RiskManagementDomain,
         riskManagementService: RiskManagementService, tipSharedService: TipSharedService, notificationService: NotificationService) {
         super("rskClosure", domain, tipSharedService, notificationService, riskManagementService);
     }
@@ -81,28 +87,28 @@ export class RskClosureComponent extends RiskManagementCommonController implemen
             this.initializeRskClosureFields();
         });
 
-        // this.subscribeToEventQueueService(this.rskTypeDomain, "RSK_TYPE_RECORD_CHANGED", (recordSaved) => {
-        //     this.domain.setRskType(this.rskTypeDomain.currentSelectedRecord);
-        //     if (recordSaved.payload) {
-        //         this.saveConfiguration();
-        //     } else {
-        //         this.initializeUILayout();
-        //     }
-        // });
+        this.subscribeToEventQueueService(this.rskTypeDomain, "RSK_TYPE_RECORD_CHANGED", (recordSaved) => {
+            this.domain.setRskType(this.rskTypeDomain.currentSelectedRecord);
+            if (recordSaved.payload) {
+                this.saveConfiguration();
+            } else {
+                this.initializeUILayout();
+            }
+        });
 
-        // this.subscribeToEventQueueService(this.rskTypeDomain, "CANCEL_RSK_TYPE_CHANGES", () => {
-        //     this.domain.setRskType(this.rskTypeDomain.currentSelectedRecord);
-        //     this.initializeUILayout();
-        // });
+        this.subscribeToEventQueueService(this.rskTypeDomain, "CANCEL_RSK_TYPE_CHANGES", () => {
+            this.domain.setRskType(this.rskTypeDomain.currentSelectedRecord);
+            this.initializeUILayout();
+        });
 
-        // this.subscribeToEventQueueService(this.rskTypeDomain, "UI_CONFIG_LANGUAGE_CHANGED", () => {
-        //     this.setLanguageFromUiConfiguration();
-        // });
+        this.subscribeToEventQueueService(this.rskTypeDomain, "UI_CONFIG_LANGUAGE_CHANGED", () => {
+            this.setLanguageFromUiConfiguration();
+        });
 
-        // this.subscribeToEventQueueService(this.rskTypeDomain, "RSK_SHOW_HISTORY_CHANGED", () => {
-        //     this.domain.setRskType(this.rskTypeDomain.currentSelectedRecord);
-        //     this.initializeUILayout();
-        // });
+        this.subscribeToEventQueueService(this.rskTypeDomain, "RSK_SHOW_HISTORY_CHANGED", () => {
+            this.domain.setRskType(this.rskTypeDomain.currentSelectedRecord);
+            this.initializeUILayout();
+        });
     }
 
     ngOnDestroy(): void {
@@ -214,7 +220,7 @@ export class RskClosureComponent extends RiskManagementCommonController implemen
     initUISortingOptions (): void {
         this.sortableOptionsAdminDrawer = this.getSortableOptionsProperties('adminDrawerView');
         this.sortableOptionsGeneralView = this.getSortableOptionsProperties('generalView');
-        if (!this.isWebAdminAndFromUiConfig() || this.isViewOnlyUIConfig() || (this.rskTypeDomain && this.rskTypeDomain.isFieldReadOnly)) {
+        if (!this.isWebAdminAndFromUiConfig() || this.isViewOnlyUIConfig() || (this.rskTypeDomain && this.rskTypeDomain.isScreenReadOnly)) {
             this.disableSortableOptions();
         }
     }
@@ -488,9 +494,14 @@ export class RskClosureComponent extends RiskManagementCommonController implemen
     }
 
     disableAllValidationIcons(): void {
-        if (!this.isWebAdminAndFromUiConfig() || this.isViewOnlyUIConfig() || (this.rskTypeDomain && this.rskTypeDomain.isFieldReadOnly)) {
+        if (!this.isWebAdminAndFromUiConfig() || this.isViewOnlyUIConfig() || (this.rskTypeDomain && this.rskTypeDomain.isScreenReadOnly)) {
             uiLayoutUtils.disableValidationIcons(this.adminDrawerView);
             uiLayoutUtils.disableValidationIcons(this.generalView);
         }
+    }
+
+    openAddDataSegment(): void {
+        this.dataSegmentFindForm.loadComponent()
+            .then(element => super.addDataSegment(element))
     }
 }

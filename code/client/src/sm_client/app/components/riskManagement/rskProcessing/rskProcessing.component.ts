@@ -28,7 +28,7 @@ import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { NcBaseDTO } from 'src/sm_client/app/common/dataservice/dto/ncBaseDTO.model';
 import { MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
 import { SaveLayoutRequestDTO } from 'src/sm_client/app/common/dataservice/dto/saveLayoutRequestDTO.model';
-import { TempEmptyModel } from 'src/sm_client/app/common/dataservice/domain/tempEmptyModel.model';
+import { RskTypeDomain } from '../rskAdministration/rskModuleSetup/rskType/rskType.domain';
 
 interface RskProcessingRecord extends ExtendedRskRecord {
     categoryList?: TipQaDropDownSelectOptions[],
@@ -50,7 +50,6 @@ export class RskProcessingComponent extends RiskManagementCommonController imple
     validationWarningMessage: string;
     thisContext: RskProcessingComponent = this;
     dmNumberFindFormParams: {};
-    rskTypeDomain: TempEmptyModel; // TODO: Remove
     reassignFindForm = new LazyLoadedChildHelper<ReassigneeFindFormComponent>();
     @ViewChild(ReassigneeFindFormComponent) set reassignFindFormInit(element: ReassigneeFindFormComponent) {
         this.reassignFindForm.componentSetter(element);
@@ -69,8 +68,7 @@ export class RskProcessingComponent extends RiskManagementCommonController imple
     @ViewChild(TipZoomMemoFormComponent) zoomMemoForm: TipZoomMemoFormComponent;
     @ViewChildren(TipQaUiComponent) elementComponentList: QueryList<TipQaUiComponent>;
     
-    // constructor(public rskProcessingService: RskProcessingService, public rskTypeDomain: RskTypeDomain, domain: RiskManagementDomain,
-    constructor(public rskProcessingService: RskProcessingService, domain: RiskManagementDomain,
+    constructor(public rskProcessingService: RskProcessingService, public rskTypeDomain: RskTypeDomain, domain: RiskManagementDomain,
         riskManagementService: RiskManagementService, tipSharedService: TipSharedService, notificationService: NotificationService) {
         super("rskProcessing", domain, tipSharedService, notificationService, riskManagementService);
     }
@@ -101,28 +99,28 @@ export class RskProcessingComponent extends RiskManagementCommonController imple
             this.saveData();
         });
 
-        // this.subscribeToEventQueueService(this.rskTypeDomain, "RSK_TYPE_RECORD_CHANGED", (recordSaved) => {
-        //     this.domain.setRskType(this.rskTypeDomain.currentSelectedRecord);
-        //     if (recordSaved.payload) {
-        //         this.saveConfiguration();
-        //     } else {
-        //         this.initializeUILayout();
-        //     }
-        // });
+        this.subscribeToEventQueueService(this.rskTypeDomain, "RSK_TYPE_RECORD_CHANGED", (recordSaved) => {
+            this.domain.setRskType(this.rskTypeDomain.currentSelectedRecord);
+            if (recordSaved.payload) {
+                this.saveConfiguration();
+            } else {
+                this.initializeUILayout();
+            }
+        });
 
-        // this.subscribeToEventQueueService(this.rskTypeDomain, "CANCEL_RSK_TYPE_CHANGES", () => {
-        //     this.domain.setRskType(this.rskTypeDomain.currentSelectedRecord);
-        //     this.initializeUILayout();
-        // });
+        this.subscribeToEventQueueService(this.rskTypeDomain, "CANCEL_RSK_TYPE_CHANGES", () => {
+            this.domain.setRskType(this.rskTypeDomain.currentSelectedRecord);
+            this.initializeUILayout();
+        });
 
-        // this.subscribeToEventQueueService(this.rskTypeDomain, "UI_CONFIG_LANGUAGE_CHANGED", () => {
-        //     this.setLanguageFromUiConfiguration();
-        // });
+        this.subscribeToEventQueueService(this.rskTypeDomain, "UI_CONFIG_LANGUAGE_CHANGED", () => {
+            this.setLanguageFromUiConfiguration();
+        });
 
-        // this.subscribeToEventQueueService(this.rskTypeDomain, "RSK_SHOW_HISTORY_CHANGED", () => {
-        //     this.domain.setRskType(this.rskTypeDomain.currentSelectedRecord);
-        //     this.initializeUILayout();
-        // });
+        this.subscribeToEventQueueService(this.rskTypeDomain, "RSK_SHOW_HISTORY_CHANGED", () => {
+            this.domain.setRskType(this.rskTypeDomain.currentSelectedRecord);
+            this.initializeUILayout();
+        });
     }
 
     ngOnDestroy(): void {
@@ -242,7 +240,7 @@ export class RskProcessingComponent extends RiskManagementCommonController imple
     }
 
     updateRskType(): void {
-        if (this.isWebAdminAndFromUiConfig() && (this.rskTypeDomain && !this.rskTypeDomain.isFieldReadOnly)) {
+        if (this.isWebAdminAndFromUiConfig() && (this.rskTypeDomain && !this.rskTypeDomain.isScreenReadOnly)) {
             this.removeFieldsFromAdminDrawerView();
             this.updateCustomElementsValidations();
             this.rskTypeDomain.recordEdited = true;
@@ -359,7 +357,7 @@ export class RskProcessingComponent extends RiskManagementCommonController imple
     initUISortingOptions(): void {
         this.sortableOptionsAdminDrawer = this.getSortableOptionsProperties('adminDrawerView');
         this.sortableOptionsStandardView = this.getSortableOptionsProperties('standardView');
-        if (!this.isWebAdminAndFromUiConfig() || this.isViewOnlyUIConfig() || (this.rskTypeDomain && this.rskTypeDomain.isFieldReadOnly)) {
+        if (!this.isWebAdminAndFromUiConfig() || this.isViewOnlyUIConfig() || (this.rskTypeDomain && this.rskTypeDomain.isScreenReadOnly)) {
             this.disableSortableOptions();
         }
     }
@@ -678,7 +676,7 @@ export class RskProcessingComponent extends RiskManagementCommonController imple
     }
 
     disableAllValidationIcons(): void {
-        if (!this.isWebAdminAndFromUiConfig() || this.isViewOnlyUIConfig() || (this.rskTypeDomain && this.rskTypeDomain.isFieldReadOnly)) {
+        if (!this.isWebAdminAndFromUiConfig() || this.isViewOnlyUIConfig() || (this.rskTypeDomain && this.rskTypeDomain.isScreenReadOnly)) {
             uiLayoutUtils.disableValidationIcons(this.adminDrawerView);
             uiLayoutUtils.disableValidationIcons(this.standardView);
         }
