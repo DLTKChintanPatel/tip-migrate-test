@@ -44,7 +44,7 @@ public class SFEDashboardDAO extends BaseDAO {
           sql.append("SELECT Z.LOGINID, AI.FIRSTNAME || ' ' || AI.LASTNAME as OPERATOR_NAME, \n");
         }
         sql.append("Z.OPERATION_CODE,Z.WORK_ORDER,GWO.PART_NUMBER, \n");
-        sql.append("Z.MAX_CLOCKIN,  \n");
+        sql.append("Z.MAX_CLOCKIN AS MAX_CLOCK_IN,  \n");
         sql.append("Z.STEP_ORDER,Z.STEP_ORDER_SUB,Z.DURATION , \n");
         if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
             sql.append("ISNULL(W.OPERATION_HOURS,0) * 60 AS STANDARD, \n");
@@ -87,7 +87,7 @@ public class SFEDashboardDAO extends BaseDAO {
         sql.append("INNER join AC_IDS_BUM AIB on AIB.LOGINID = Z.LOGINID \n");
         sql.append("WHERE AIB.SUPERVISOR=:loginId ) P \n");
         sql.append("WHERE RN=1 \n");
-        sql.append("ORDER BY LOGINID, OPERATOR_NAME, MAX_CLOCKIN \n");
+        sql.append("ORDER BY LOGINID, OPERATOR_NAME, MAX_CLOCK_IN \n");
 
         NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("loginId", loginId);
