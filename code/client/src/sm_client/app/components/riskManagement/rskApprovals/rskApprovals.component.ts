@@ -19,7 +19,7 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
-import { GRID_CONTAINERS_GENERIC_NAMES, INFO_DRILLDOWN_TYPE, MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
+import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
 import { ReassigneeFindFormComponent } from '../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
 import { TipInfoDrilldownComponent } from '../../common/tipInfoDrilldown/tipInfoDrilldown.component';
 import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
@@ -576,11 +576,5 @@ export class RskApprovalsComponent extends RiskManagementCommonController implem
         if (approvalRecord && dataGrid) {
             dataGrid.selectRows([approvalRecord], false);
         }
-    }
-
-    drillDownAssignedTo(drilldownValue: string, caption: string): void {
-        this.infoDrillDown.loadComponent().then(element => {
-            element.viewInfoDrilldown(drilldownValue, caption, INFO_DRILLDOWN_TYPE.ASSIGNTO);
-        });
     }
 }

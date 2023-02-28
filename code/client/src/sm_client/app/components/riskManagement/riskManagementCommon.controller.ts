@@ -1240,6 +1240,10 @@ export class RiskManagementCommonController extends BaseComponentController {
             });
         })
     }
-    
 
+    viewInfoDrilldown(drilldownValue: string, caption: string, drilldownType?: INFO_DRILLDOWN_TYPE): void {
+        this.infoDrillDown.loadComponent().then(element => {
+            element.viewInfoDrilldown(drilldownValue, caption, drilldownType ?? INFO_DRILLDOWN_TYPE.ASSIGNTO);
+        });
+    }
 }

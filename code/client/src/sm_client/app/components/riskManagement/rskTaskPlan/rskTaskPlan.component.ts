@@ -8,7 +8,7 @@ import { NotificationService } from 'src/sm_client/app/common/notification/notif
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
-import { GRID_CONTAINERS_GENERIC_NAMES, INFO_DRILLDOWN_TYPE, MESSAGE_DIALOG_BOX, MODULE_NAME } from '../../common/enums-angular';
+import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX, MODULE_NAME } from '../../common/enums-angular';
 import { ReassigneeFindFormComponent } from '../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
 import { TipInfoDrilldownComponent } from '../../common/tipInfoDrilldown/tipInfoDrilldown.component';
 import { TipZoomMemoFormComponent } from '../../common/tipZoomMemoForm/tipZoomMemoForm.component';
@@ -25,7 +25,6 @@ import dxDataGrid from 'devextreme/ui/data_grid';
 import dxHtmlEditor, { Properties } from 'devextreme/ui/html_editor';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 import { isNullOrEmpty, isNullOrEmptyString } from 'src/sm_client/app/utils/objectUtils';
-import { InfoDrilldownRequestDTO } from 'src/sm_client/app/common/dataservice/dto/infoDrilldownRequestDTO.model';
 import { RskTypeHist } from 'src/sm_client/app/common/dataservice/domain/rskTypeHist.model';
 import { AssigneeRecordDataDTO } from 'src/sm_client/app/common/dataservice/dto/assigneeRecordDataDTO.model';
 import { showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
@@ -351,17 +350,6 @@ export class RskTaskPlanComponent extends RiskManagementCommonController impleme
             this.rskTaskPlanGridData[index][field] = loginId;
             this.isModified = true;
         }
-    }
-
-    drillDownInfoForAssignTo(value: string): void {
-        let params: InfoDrilldownRequestDTO = {
-            "drilldownType":  INFO_DRILLDOWN_TYPE.ASSIGNTO,
-            "drilldownValue": value,
-            "businessUnit":   this.userData.businessUnit
-        }
-        this.infoDrillDown.loadComponent().then(element => {
-            element.showInfoDrilldown(this.vari[0].ASSIGNED_TO, params);
-        });
     }
 
     getRskTaskPlanRecordsForCaGridConfig(): TipGridConfig<RskTaskPlanDTO> {

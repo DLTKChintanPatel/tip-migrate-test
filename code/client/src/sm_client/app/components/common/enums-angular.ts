@@ -1328,6 +1328,11 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   // RSK Approvals
   RSK_APPROVALS_GRID_CONTAINER = "rskApprovalsGridContainer",
   RSK_APPROVALS_GRID_GENERIC_NAME = "rskApprovalsGridGenericName",
+  
+  // RSK Action History
+  RSK_ACTION_HISTORY_GRID_CONTAINER = "rskActionHistoryGridContainer",
+  RSK_ACTION_HISTORY_GENERIC_NAME = "rskActionHistoryGenericName",
+
 }
 
 export enum FIND_FORM_USE_CASES {

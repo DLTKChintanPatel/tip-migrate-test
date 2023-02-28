@@ -96,7 +96,7 @@
         {{options.value}}
         <i *ngIf="options.value" 
             class="glyphicon glyphicon-info-sign show-pointer" 
-            (click)="drillDownInfoForAssignTo(options.value)">
+            (click)="viewInfoDrilldown(options.value, vari[0].ASSIGNED_TO)">
         </i>
         <i *ngIf="!isScreenReadOnly()" 
             class="fa fa-ellipsis-v pull-right cell-findform" 

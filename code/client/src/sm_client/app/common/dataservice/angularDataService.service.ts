@@ -2307,6 +2307,8 @@ import { RskApprovalsListRequestDTO } from './dto/rskApprovalsListRequestDTO.mod
 import { RskApprovalsListResponseDTO } from './dto/rskApprovalsListResponseDTO.model';
 import { RskTaskPlanSaveRequestDTO } from './dto/rskTaskPlanSaveRequestDTO.model';
 import { RskApprovalListSaveRequestDTO } from './dto/rskApprovalListSaveRequestDTO.model';
+import { RskActionHistoryListRequestDTO } from './dto/rskActionHistoryListRequestDTO.model';
+import { RskActionHistoryListResponseDTO } from './dto/rskActionHistoryListResponseDTO.model';
 
 
 const HTTP = new WeakMap();
@@ -9964,6 +9966,10 @@ export class AngularDataService {
 
     saveRskApprovalList(params: RskApprovalListSaveRequestDTO) {
         return this.doPut<RskApprovalsListResponseDTO>('rsk/saveRskApprovalList', params);
+    }
+
+    getRskActionHistoryList(params: RskActionHistoryListRequestDTO) {
+        return this.doPut<RskActionHistoryListResponseDTO>('rsk/getRskActionHistoryList', params);
     }
 
 }

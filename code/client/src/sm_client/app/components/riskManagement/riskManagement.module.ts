@@ -15,6 +15,7 @@ import { RskProcessingModule } from "./rskProcessing/rskProcessing.module";
 import { RskTaskPlanModule } from "./rskTaskPlan/rskTaskPlan.module";
 import { RskApprovalsModule } from "./rskApprovals/rskApprovals.module";
 import { RskClosureModule } from "./rskClosure/rskClosure.module";
+import { RskActionHistoryModule } from "./rskActionHistory/rskActionHistory.module";
 
 @NgModule({
     imports: [
@@ -31,6 +32,7 @@ import { RskClosureModule } from "./rskClosure/rskClosure.module";
         RskTaskPlanModule,
         RskApprovalsModule,
         RskClosureModule,
+        RskActionHistoryModule,
         UIRouterModule.forChild({
             states: [
               riskManagementState
