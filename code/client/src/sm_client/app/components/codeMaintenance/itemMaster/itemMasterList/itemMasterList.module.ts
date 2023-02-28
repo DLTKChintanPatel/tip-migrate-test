@@ -10,9 +10,11 @@ import {RouteCodeFindFormModule} from "../../../common/findFormAngular/routeCode
 import {PartFamilyFindFormModule} from "../../../common/findFormAngular/partFamilyFindForm/partFamilyFindForm.module";
 import {PartGroupFindFormModule} from "../../../common/findFormAngular/partGroupFindForm/partGroupFindForm.module";
 import {TipAttributeDirectivesModule} from "../../../../common/tipAttributeDirectives/tipAttributeDirectives.module";
+import {FormsModule} from "@angular/forms";
 
 @NgModule({
     imports: [
+        FormsModule,
         GridModule,
         UIRouterModule.forChild({
             states: [

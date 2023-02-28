@@ -2297,6 +2297,11 @@ import { GtCustTransResposesListDTO } from './dto/gtCustTransResposesListDTO.mod
 import { SupplierRecoveryRequestDTO } from './dto/supplierRecoveryRequestDTO.model';
 import { SupplierRecoveryList } from './dto/supplierRecoveryList.model';
 import { SupplierRecoveryDocTypeResponseDTO } from './dto/supplierRecoveryDocTypeResponseDTO.model';
+import { CustomDataGetRequestDTO } from "./dto/customDataGetRequestDTO.model";
+import { ItemMasterCustomDataGetResponseDTO } from "./dto/itemMasterCustomDataGetResponseDTO.model";
+import { GetTcBomRecordsRequestDTO } from "./dto/getTcBomRecordsRequestDTO.model";
+import { LowerLevelListResponseDTO } from "./dto/lowerLevelListResponseDTO.model";
+import { UpdateTcBomRecordsRequestDTO } from "./dto/updateTcBomRecordsRequestDTO.model";
 
 
 const HTTP = new WeakMap();
@@ -9930,6 +9935,22 @@ export class AngularDataService {
 
     getSupplierRecoveryDocumentTypeList(params: BaseRequestDTO) {
         return this.doPut<List<SupplierRecoveryDocTypeResponseDTO>>('supplierMaster/getSupplierRecoveryDocumentTypeList', params);
+    }
+
+    saveImCustomElementData(params: CustomDataSaveRequestDTO) {
+        return this.doPut<CustomElementSaveResponseDTO>("im/dataCapture/saveData", params);
+    }
+
+    getSavedCustomElementDataForItemMaster(params: CustomDataGetRequestDTO) {
+        return this.doPut<ItemMasterCustomDataGetResponseDTO>("im/dataCapture/getSavedData", params);
+    }
+
+    getLowerLevelListByPartNumber(params: GetTcBomRecordsRequestDTO) {
+        return this.doPut<LowerLevelListResponseDTO>('tc/getLowerLevelListByPartNumber', params);
+    }
+
+    updateTcBomRecordsForItemMasterTcReqChange(params: UpdateTcBomRecordsRequestDTO) {
+        return this.doPut<BaseDTO>('tc/updateTcBomRecordsForItemMasterTcReqChange', params);
     }
 
 }

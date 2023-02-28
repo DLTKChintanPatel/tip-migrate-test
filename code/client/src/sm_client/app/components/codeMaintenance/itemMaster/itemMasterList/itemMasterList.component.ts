@@ -3,7 +3,7 @@
 import {AfterViewInit, Component, ElementRef, OnDestroy, OnInit, ViewChild} from "@angular/core";
 import {CodeMaintenanceGridInfo} from "../../genericCodeMaintenance/genericCodeMaintenance.types";
 import {TipSharedService} from "../../../../sharedTools/tipSharedService.service";
-import {DOMAIN_EVENT_TYPES, GRID_CONTAINERS_GENERIC_NAMES} from "../../../common/enums-angular";
+import {GRID_CONTAINERS_GENERIC_NAMES} from "../../../common/enums-angular";
 import {ItemMasterDomain} from "../itemMaster.domain";
 import {ItemMasterListService} from "./itemMasterList.service";
 import {ItemMasterCommonController} from "../itemMasterCommon.controller";
@@ -69,28 +69,37 @@ export class ItemMasterList extends ItemMasterCommonController implements OnInit
 
     clickTimer: number;
     lastRowCLickedId: number;
-    cotsItemArray = [ "", "T", "F" ];
+    cotsItemArray = ["", "T", "F"];
 
-    @ViewChild('massUpdateModal', { static: false }) massUpdateModal: ElementRef;
-    @ViewChild('routeNumberModal', { static: false }) routeNumberModal: ElementRef;
+    @ViewChild('massUpdateModal', {static: false}) massUpdateModal: ElementRef;
+    @ViewChild('routeNumberModal', {static: false}) routeNumberModal: ElementRef;
 
     partNumberFindForm = new LazyLoadedChildHelper<PartNumberFindFormComponent>();
+
     @ViewChild(PartNumberFindFormComponent) set partNumberFindFormInit(e: PartNumberFindFormComponent) {
         this.partNumberFindForm.componentSetter(e);
     }
+
     countryCodeFindForm = new LazyLoadedChildHelper<CountryCodeFindFormComponent>();
+
     @ViewChild(CountryCodeFindFormComponent) set countryCodeFindFormInit(e: CountryCodeFindFormComponent) {
         this.countryCodeFindForm.componentSetter(e);
     }
+
     partFamilyFindForm = new LazyLoadedChildHelper<PartFamilyFindFormComponent>();
+
     @ViewChild(PartFamilyFindFormComponent) set partFamilyFindFormInit(e: PartFamilyFindFormComponent) {
         this.partFamilyFindForm.componentSetter(e);
     }
+
     partGroupFindForm = new LazyLoadedChildHelper<PartGroupFindFormComponent>();
+
     @ViewChild(PartGroupFindFormComponent) set partGroupFindFormInit(e: PartGroupFindFormComponent) {
         this.partGroupFindForm.componentSetter(e);
     }
+
     routeCodeFindForm = new LazyLoadedChildHelper<RouteCodeFindFormComponent>();
+
     @ViewChild(RouteCodeFindFormComponent) set routeCodeFindFormInit(e: RouteCodeFindFormComponent) {
         this.routeCodeFindForm.componentSetter(e);
     }
@@ -122,7 +131,7 @@ export class ItemMasterList extends ItemMasterCommonController implements OnInit
         super.onDestroy();
     }
 
-    ngAfterViewInit() : void {
+    ngAfterViewInit(): void {
         this.setupGrid();
         this.pivotGridHelper = new TipPivotGridHelper(this.dataService, this.pivotContainer, this.pivotGenericName, this.pivotGridComponent.getPivotInstance());
         this.pivotGridConfig = this.getPivotGridConfig();
@@ -134,7 +143,7 @@ export class ItemMasterList extends ItemMasterCommonController implements OnInit
         return pivotGridConfig
     }
 
-    setupGrid() : void {
+    setupGrid(): void {
         this.domain.dataGrid = this.dataGrid;
         this.gridHelper = new GridHelper(this.dataService, this.gridContainer, this.gridGenericName, this.dataGrid.getGridInstance());
         this.gridDataSource = new TipGridDataSource(
@@ -149,7 +158,7 @@ export class ItemMasterList extends ItemMasterCommonController implements OnInit
         this.loadGridData();
     }
 
-    loadGridData() : void {
+    loadGridData(): void {
         if (this.domain.originalGridData.length == 0) {
             this.domain.originalGridData = [];
         }
@@ -193,12 +202,12 @@ export class ItemMasterList extends ItemMasterCommonController implements OnInit
         };
         gridConfig.grouping = {
             "autoExpandAll": true,
-            "expandMode":    "rowClick"
+            "expandMode": "rowClick"
         };
         gridConfig.groupPanel = {
             "visible": true
         };
-        gridConfig.selection = { "mode": 'multiple' };
+        gridConfig.selection = {"mode": 'multiple'};
         gridConfig.scrolling.columnRenderingMode = 'virtual';
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
@@ -223,8 +232,8 @@ export class ItemMasterList extends ItemMasterCommonController implements OnInit
         gridConfig.toolbar = this.gridHelper.getToolBarConfig(gridConfig.columns);
         gridConfig.toolbar.items.push(GridHelper.activatePivotGrid(this.vari[0], this.pivotGridComponent));
 
-        gridConfig.onSelectionChanged = ( e ) => {
-            $log.info( 'onSelectionChanged', e );
+        gridConfig.onSelectionChanged = (e) => {
+            $log.info('onSelectionChanged', e);
             if (e.selectedRowsData.length > 0) {
                 this.domain.currentSelectedRecord = e.selectedRowsData[0];
                 this.domain.currentRecordIndex = this.domain.currentGridResults.indexOf(e.selectedRowsData[0]);
@@ -232,7 +241,7 @@ export class ItemMasterList extends ItemMasterCommonController implements OnInit
         };
 
         gridConfig.onRowClick = (e) => {
-            $log.info( 'onRowClick', e );
+            $log.info('onRowClick', e);
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (gridDoubleClick(e)) {
                     this.navigateToDetailPage();
@@ -247,7 +256,7 @@ export class ItemMasterList extends ItemMasterCommonController implements OnInit
         return gridConfig;
     }
 
-    changeSelectedRow() : void {
+    changeSelectedRow(): void {
         let dataGrid = this.domain.dataGrid.getGridInstance();
         dataGrid.selectRows([this.domain.currentSelectedRecord], false);
         this.updateHeaderInfo(this.domain.currentSelectedRecord);
@@ -256,18 +265,18 @@ export class ItemMasterList extends ItemMasterCommonController implements OnInit
     }
 
     navigateToDetailPage() {
-        this.navToTab( 'app.itemmaster.itemmasterpartnumber' );
+        this.navToTab('app.itemmaster.itemmasterpartnumber');
     }
 
-    loadParentBuObject(record : BusinessUnitDTO ) : void {
+    loadParentBuObject(record: BusinessUnitDTO): void {
         if (!record.parentBu || record.parentBu == record.businessUnit || record.parentBu == "") {
             this.domain.parentBuObject = record;
             return;
         }
-        let params : getBUObjectRequestDTO = {
+        let params: getBUObjectRequestDTO = {
             "businessUnit": record.parentBu
         };
-        this.itemMasterListService.getBUObject(params).subscribe(data =>{
+        this.itemMasterListService.getBUObject(params).subscribe(data => {
             if (data.message) {
                 this.showWarningMessage(data.message);
             } else {
@@ -276,12 +285,12 @@ export class ItemMasterList extends ItemMasterCommonController implements OnInit
         });
     }
 
-    storeCurrentBuDataInDomain(record) : void {
+    storeCurrentBuDataInDomain(record): void {
         if (record && record.businessUnit) {
-            let params : getBUObjectRequestDTO = {
+            let params: getBUObjectRequestDTO = {
                 "businessUnit": record.businessUnit
             };
-            this.itemMasterListService.getBUObject(params).subscribe(data =>{
+            this.itemMasterListService.getBUObject(params).subscribe(data => {
                 if (data.message) {
                     this.showWarningMessage(data.message);
                 } else {
@@ -293,7 +302,7 @@ export class ItemMasterList extends ItemMasterCommonController implements OnInit
     }
 
     //Mass Update Code
-    massUpdateButtonClicked() : void {
+    massUpdateButtonClicked(): void {
         if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.RStatus == 'A') {
             let dataGrid = this.domain.dataGrid.getGridInstance();
             let keys = dataGrid.getSelectedRowKeys();
@@ -307,7 +316,7 @@ export class ItemMasterList extends ItemMasterCommonController implements OnInit
         }
     }
 
-    initializeMassUpdatePrompt() : void {
+    initializeMassUpdatePrompt(): void {
         this.partFamily = "";
         this.serialPattern = "";
         this.partGroup = "";
@@ -333,7 +342,7 @@ export class ItemMasterList extends ItemMasterCommonController implements OnInit
         if (this.routeNumber > 0) {
             showModal(this.massUpdateModal.nativeElement);
         } else {
-            this.messageDialogBoxService.show(this.vari[0].ROUTE_CODE_MUST_BE_GREATER_THAN_ZERO, this.enums.MESSAGE_DIALOG_BOX.OK).then( () => {
+            this.messageDialogBoxService.show(this.vari[0].ROUTE_CODE_MUST_BE_GREATER_THAN_ZERO, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                 showModal(this.routeNumberModal.nativeElement);
             });
         }
@@ -352,22 +361,22 @@ export class ItemMasterList extends ItemMasterCommonController implements OnInit
 
         if (keys && keys.length > 0) {
             keys = this.convertToDataToSaveForMassUpdate(keys);
-            let params : SaveItemMasterMassUpdateRequestDTO = {
-                "partFamily":       this.partFamily,
-                "serialPattern":    this.serialPattern,
-                "partGroup":        this.partGroup,
-                "routeCode":        this.routeCode,
-                "routeNumber":      this.routeNumber,
-                "countryCode":      this.countryCode,
-                "cotsItem":         this.cotsItem,
-                "clearPartFamily":  this.clearPartFamily,
-                "clearRouteCode":   this.clearRouteCode,
-                "clearPartGroup":   this.clearPartGroup,
+            let params: SaveItemMasterMassUpdateRequestDTO = {
+                "partFamily": this.partFamily,
+                "serialPattern": this.serialPattern,
+                "partGroup": this.partGroup,
+                "routeCode": this.routeCode,
+                "routeNumber": this.routeNumber,
+                "countryCode": this.countryCode,
+                "cotsItem": this.cotsItem,
+                "clearPartFamily": this.clearPartFamily,
+                "clearRouteCode": this.clearRouteCode,
+                "clearPartGroup": this.clearPartGroup,
                 "clearCountryCode": this.clearCountryCode,
-                "itemMasterList":   keys
+                "itemMasterList": keys
 
             };
-            this.itemMasterListService.massUpdateItemMaster(params).subscribe(data =>{
+            this.itemMasterListService.massUpdateItemMaster(params).subscribe(data => {
                 if (data.message) {
                     if (data.message.includes("_")) {
                         this.warningMessage = this.vari[0][data.message];
@@ -377,11 +386,11 @@ export class ItemMasterList extends ItemMasterCommonController implements OnInit
                     this.showWarningMessage(this.warningMessage);
                 } else {
                     if (data.itemMasterList && data.itemMasterList.length > 0) {
-                        for (let i = 0;i < data.itemMasterList.length;i++) {
-                            //this.domain.currentGridResults[dataGrid.getRowIndexByKey(keys[i])] = data.itemMasterList[i];
+                        for (let i = 0; i < data.itemMasterList.length; i++) {
+                            this.domain.currentGridResults[dataGrid.getRowIndexByKey(keys[i])] = data.itemMasterList[i] as unknown as GetItemMasterQueryResponseObject;
                             this.updatePivotDataSource();
                         }
-                        this.domain.currentSelectedRecord =  this.domain.currentGridResults[this.domain.currentRecordIndex];
+                        this.domain.currentSelectedRecord = this.domain.currentGridResults[this.domain.currentRecordIndex];
                     }
                 }
             });
@@ -403,7 +412,7 @@ export class ItemMasterList extends ItemMasterCommonController implements OnInit
     }
 
     //Find Forms
-    openPartFind () {
+    openPartFind() {
         if (this.userData.consolidatedSecurityGroup.itarAllowFindPartForm == "T" || this.clearPartFamily == "F") {
             this.partNumberFindForm.loadComponent().then(component => {
                 component.showFindForm();
@@ -411,14 +420,14 @@ export class ItemMasterList extends ItemMasterCommonController implements OnInit
         }
     }
 
-    partNumberFindFormGridClickOK ( rowData ) {
+    partNumberFindFormGridClickOK(rowData) {
         if (rowData && rowData[0].partNumber) {
             this.partFamily = rowData[0].partNumber;
             this.serialPattern = rowData[0].patternNumber;
         }
     }
 
-    openPartFamilyFind () {
+    openPartFamilyFind() {
         $('#partFamilyQuery').attr('style', 'z-index: 1070');
         if (this.userData.consolidatedSecurityGroup.itarAllowFindPartForm == "T" || this.clearPartFamily == "F") {
             this.partFamilyFindForm.loadComponent().then(component => {
@@ -427,7 +436,7 @@ export class ItemMasterList extends ItemMasterCommonController implements OnInit
         }
     }
 
-    partFamilyFindFormGridClickOK ( rowData ) {
+    partFamilyFindFormGridClickOK(rowData) {
         if (rowData && rowData[0].partNumber) {
             this.partFamily = rowData[0].partNumber;
             this.serialPattern = rowData[0].patternNumber;
@@ -442,7 +451,7 @@ export class ItemMasterList extends ItemMasterCommonController implements OnInit
         }
     }
 
-    partGroupFindFormGridClickOK( selectedRow ) {
+    partGroupFindFormGridClickOK(selectedRow) {
         if (selectedRow && selectedRow[0].partGroup) {
             this.partGroup = selectedRow[0].partGroup;
         }
@@ -456,7 +465,7 @@ export class ItemMasterList extends ItemMasterCommonController implements OnInit
         }
     }
 
-    routeCodeFindFormGridClickOK( selectedRow ) {
+    routeCodeFindFormGridClickOK(selectedRow) {
         if (selectedRow) {
             this.routeCode = selectedRow.routeCode;
             this.routeNumber = selectedRow.routeNumber;
@@ -471,7 +480,7 @@ export class ItemMasterList extends ItemMasterCommonController implements OnInit
         }
     }
 
-    countryCodeFindFormGridClickOK ( selectedRow ) {
+    countryCodeFindFormGridClickOK(selectedRow) {
         if (selectedRow && selectedRow[0].countryCode) {
             this.countryCode = selectedRow[0].countryCode;
         }

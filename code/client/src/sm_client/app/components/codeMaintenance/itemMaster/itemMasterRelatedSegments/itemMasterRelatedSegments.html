@@ -2,26 +2,33 @@
 <div class="white-bk" style="padding:20px">
     <div class="row">
         <div class="col-sm-8">
-            <input type="checkbox" [(ngModel)]="active" [attr.title]="vari[0].ACTIVE" [disabled]="isDataModified" (ngModelChange)="activeUpdated()"><label [attr.title]="vari[0].ACTIVE">{{vari[0].ACTIVE}}</label>
+            <input type="checkbox" [(ngModel)]="active" [attr.title]="vari[0].ACTIVE" [disabled]="isDataModified"
+                   (ngModelChange)="activeUpdated()"><label [attr.title]="vari[0].ACTIVE">{{vari[0].ACTIVE}}</label>
         </div>
         <div class="col-sm-4">
-            <button class="btn btn-primary pull-right" [attr.title]="vari[0].REACTIVATE" [disabled]="isScreenReadOnly || !deleteReactivateEnabled" *ngIf="!active" (click)="reactivateClick()">{{vari[0].REACTIVATE}}</button>
-            <button class="btn pull-right" [attr.title]="vari[0].DELETE" [disabled]="isScreenReadOnly || !deleteReactivateEnabled" *ngIf="active" (click)="deleteClick()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
-            <button class="btn pull-right" [attr.title]="vari[0].NEW" [disabled]="isScreenReadOnly || !active" (click)="addClick()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
+            <button class="btn btn-primary pull-right" [attr.title]="vari[0].REACTIVATE"
+                    [disabled]="isScreenReadOnly || !deleteReactivateEnabled" *ngIf="!active"
+                    (click)="reactivateClick()">{{vari[0].REACTIVATE}}</button>
+            <button class="btn pull-right" [attr.title]="vari[0].DELETE"
+                    [disabled]="isScreenReadOnly || !deleteReactivateEnabled" *ngIf="active" (click)="deleteClick()"><i
+                class="glyphicon glyphicon-minus noMargin"></i></button>
+            <button class="btn pull-right" [attr.title]="vari[0].NEW" [disabled]="isScreenReadOnly || !active"
+                    (click)="addClick()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
         </div>
     </div>
-    <div class="row">   
+    <div class="row">
         <div class="col-md-12 col-sm-12 col-xs-12">
             <tip-grid-angular
-                    [gridContainer]="relatedSegmentListGridContainer"
-                    [gridConfig]="relatedSegmentListGridConfig"
-                    [results]="relatedSegmentList"
-                    [lang]="vari[0]"
-                    [stateGenericName]="relatedSegmentListGenericName"
-                    [gridHelper]="gridHelper">
+                [gridContainer]="relatedSegmentListGridContainer"
+                [gridConfig]="relatedSegmentListGridConfig"
+                [results]="relatedSegmentList"
+                [lang]="vari[0]"
+                [stateGenericName]="relatedSegmentListGenericName"
+                [gridHelper]="gridHelper">
             </tip-grid-angular>
         </div>
     </div>
 </div>
-<tip-data-segment-find-form [lang]="vari[0]" *ngIf="dataSegmentFindForm.componentLoaded" (onOkClicked)="dataSegmentFindFormGridClickOK($event)"></tip-data-segment-find-form>
+<tip-data-segment-find-form [lang]="vari[0]" *ngIf="dataSegmentFindForm.componentLoaded"
+                            (onOkClicked)="dataSegmentFindFormGridClickOK($event)"></tip-data-segment-find-form>
 

@@ -1,14 +1,36 @@
 'use strict';
 
-import { Injectable } from '@angular/core';
-import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
-import { EventQueueService } from '../../../appEvent/event.queue.service';
-import { DomainEventTypes, TabInfo } from '../genericCodeMaintenance/genericCodeMaintenance.types';
-import { CodeMaintenanceDomainInterface } from '../../../interfaces/codeMaintenanceDomain.interface';
+import {Injectable, ViewChild} from '@angular/core';
+import {GridComponent} from '../../tipBasicComponents/grid/grid.component';
+import {EventQueueService} from '../../../appEvent/event.queue.service';
+import {DomainEventTypes, TabInfo} from '../genericCodeMaintenance/genericCodeMaintenance.types';
+import {CodeMaintenanceDomainInterface} from '../../../interfaces/codeMaintenanceDomain.interface';
 import {BusinessUnitDTO} from "../../../common/dataservice/dto/businessUnitDTO.model";
 import {GetItemMasterQueryResponseObject} from "../../../common/dataservice/dto/getItemMasterQueryResponseObject.model";
+import {GItemMasterIntControl} from "../../../common/dataservice/domain/gItemMasterIntControl.model";
+import {AcItemMasterUiConfig} from "../../../common/dataservice/domain/acItemMasterUiConfig.model";
+import {TipAttachmentSettings} from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
+import {SnSetupDTO} from "../../../common/dataservice/dto/snSetupDTO.model";
+import {SnLowerLevelByPnDTO} from "../../../common/dataservice/dto/snLowerLevelByPnDTO.model";
 
-export type CustomerMasterDomainEventTypes = DomainEventTypes | "SET_CURRENT_SCREEN";
+export type CustomerMasterDomainEventTypes = DomainEventTypes
+    | "SET_CURRENT_SCREEN"
+    | 'ITEM_MASTER_UI_CONFIG_EDITED'
+    | 'UPDATE_DOMAIN_OBJ'
+    | 'SAVE_CUSTOM_ELEMENT_DATA'
+    | 'SAVE_RELATED_SEGMENTS'
+    | 'SAVE_INTERVAL_CONTROL'
+    | 'ERROR_ON_SAVE'
+    | 'LOAD_ITEM_MASTER_HOLD_DATA'
+    | 'RECORD_CHANGED_OR_SAVED_OR_CANCELED';
+
+type HeaderDataType = {
+    partNumber?: string,
+    partDesc?: string,
+    manufacturingPlanRequired?: string,
+    planningApprovalType?: string,
+    planningApprovalTypeList?: string[],
+}
 
 @Injectable({
     providedIn: 'root',
@@ -31,38 +53,47 @@ export class ItemMasterDomain extends EventQueueService<CustomerMasterDomainEven
     viewOnly: boolean;
 
     newQueryExecuted: boolean;
-    saveDataDisable : boolean;
-    createNewDisable : boolean;
-    deleteDisable : boolean;
-    recordCreationInProcess : boolean;
+    saveDataDisable: boolean;
+    createNewDisable: boolean;
+    deleteDisable: boolean;
+    recordCreationInProcess: boolean;
     accessType: string;
-
 
 
     buObject: BusinessUnitDTO;
     parentBuObject: BusinessUnitDTO;
 
-    firstLoad : boolean;
+    firstLoad: boolean;
     /// need to check
-    uiConfig: any;
-    allAttachmentBarSettings: any;
-    snSetupObj: any;
-    headerData: any;
+    uiConfig: AcItemMasterUiConfig;
+    uiConfigObject: AcItemMasterUiConfig;
+    allAttachmentBarSettings: TipAttachmentSettings[];
+    snSetupObj: SnSetupDTO;
+    headerData: HeaderDataType;
     headerDisable: boolean;
-    updateTcBomLowerList : any[];
-    isTraceByRecordChanged : boolean;
-    updateTcBomListGridDataResult : any[];
-    currentSelectedUpdateTcBomRecordList :any [];
-    currentSelectedUpdateTcBomRecordIndex : number;
-    currentSelectedUpdateTcBomRecord :any;
+
+    updateTcBomLowerList: SnLowerLevelByPnDTO[];
+    isTraceByRecordChanged: boolean;
+    updateTcBomListGridDataResult: SnLowerLevelByPnDTO[];
+    currentSelectedUpdateTcBomRecordList: SnLowerLevelByPnDTO [];
+    currentSelectedUpdateTcBomRecordIndex: number;
+    currentSelectedUpdateTcBomRecord: SnLowerLevelByPnDTO;
+    disableItemControlFields: boolean;
 
     ///after
     itemMasterGridData = [];
     currentItemMasterRecordIndex = -1;
     itemMasterList = [];
-    intervalControlListGridData = [];
 
-    constructor () {
+    intervalControlListGridData: GItemMasterIntControl[];
+    intervalControlRecord: GItemMasterIntControl;
+    intervalControlRecordIndex: number;
+    intervalControlListGridContainer: string;
+    intervalControlListGridGenericName: string;
+    intervalControlDataFail: any;
+    @ViewChild(GridComponent) intervalControlDataGrid: GridComponent;
+
+    constructor() {
         super();
         this.buIndependent = false;
         this.menuAccessKey = 'MDfrmItemMaster953';
@@ -114,7 +145,7 @@ export class ItemMasterDomain extends EventQueueService<CustomerMasterDomainEven
         return !this.isBuIndependent() && (!userData || !this.businessUnit || this.businessUnit !== userData.businessUnit);
     }
 
-    clear () {
+    clear() {
         this.queryData = {
             active: true,
             usingChildren: false,
@@ -181,7 +212,68 @@ export class ItemMasterDomain extends EventQueueService<CustomerMasterDomainEven
     //     ]
     // }
 
-    recordChanged() : void {
+
+    getUpdateTcBomLowerList(): SnLowerLevelByPnDTO[] {
+        return this.updateTcBomLowerList;
+    }
+
+    setUpdateTcBomLowerList(value: SnLowerLevelByPnDTO[]) {
+        this.updateTcBomLowerList = value;
+    }
+
+    getUpdateTcBomListGridDataResult(): SnLowerLevelByPnDTO[] {
+        return this.updateTcBomListGridDataResult;
+    }
+
+    setUpdateTcBomListGridDataResult(value: SnLowerLevelByPnDTO[]) {
+        this.updateTcBomListGridDataResult = value;
+    }
+
+    getCurrentSelectedUpdateTcBomRecordIndex(): number {
+        return this.currentSelectedUpdateTcBomRecordIndex;
+    }
+
+    setCurrentSelectedUpdateTcBomRecordIndex(value: number) {
+        this.currentSelectedUpdateTcBomRecordIndex = value;
+    }
+
+    getCurrentSelectedUpdateTcBomRecord(): SnLowerLevelByPnDTO {
+        return this.currentSelectedUpdateTcBomRecord;
+    }
+
+    setCurrentSelectedUpdateTcBomRecord(value: SnLowerLevelByPnDTO) {
+        this.currentSelectedUpdateTcBomRecord = value;
+    }
+
+    getIntervalControlListGridData(): GItemMasterIntControl[] {
+        return this.intervalControlListGridData;
+    }
+
+    setIntervalControlListGridData(value: GItemMasterIntControl[]) {
+        this.intervalControlListGridData = value;
+    }
+
+    getIntervalControlRecord(): GItemMasterIntControl {
+        return this.intervalControlRecord;
+    }
+
+    setIntervalControlRecord(value: GItemMasterIntControl) {
+        this.intervalControlRecord = value;
+    }
+
+    getIntervalControlRecordIndex(): number {
+        return this.intervalControlRecordIndex;
+    }
+
+    setIntervalControlRecordIndex(value: number) {
+        this.intervalControlRecordIndex = value;
+    }
+
+    setUiConfig(type) {
+        this.uiConfig = type;
+    }
+
+    recordChanged(): void {
         this.saveDataDisable = false;
         this.createNewDisable = true;
         this.deleteDisable = true;
@@ -282,10 +374,10 @@ export class ItemMasterDomain extends EventQueueService<CustomerMasterDomainEven
         return this.newRecord;
     }
 
-    clearQueryData(){
+    clearQueryData() {
         this.queryData = {
             active: true,
-            usingChildren : false
+            usingChildren: false
         };
     }
 

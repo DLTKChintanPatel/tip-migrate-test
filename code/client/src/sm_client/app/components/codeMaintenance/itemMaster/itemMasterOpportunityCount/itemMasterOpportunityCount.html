@@ -3,39 +3,47 @@
     <div class="row margin-btn-rows">
         <div class="col-md-12">
             <div class="pull-right">
-                <button class="btn btn-default" [attr.title]="vari[0].NEW" [disabled]="((!itemMasterRecord) || isDataModified || isScreenReadOnly)"
-                    (click)="addRow()">
+                <button class="btn btn-default" [attr.title]="vari[0].NEW"
+                        [disabled]="((!itemMasterRecord) || isDataModified || isScreenReadOnly)"
+                        (click)="addRow()">
                     <i class="glyphicon glyphicon-plus noMargin"></i>
                 </button>
-                <button class="btn btn-default" [attr.title]="vari[0].DELETE" [disabled]="((!itemMasterRecord) || isDataModified  || isScreenReadOnly || !disableDeleteButton)"
-                    (click)="deleteData()">
+                <button class="btn btn-default" [attr.title]="vari[0].DELETE"
+                        [disabled]="((!itemMasterRecord) || isDataModified  || isScreenReadOnly || !disableDeleteButton)"
+                        (click)="deleteData()">
                     <i class="glyphicon glyphicon-minus noMargin"></i>
                 </button>
-                <button class="btn btn-default" [attr.title]="vari[0].SAVE" [disabled]="!isDataModified || isScreenReadOnly"
-                    (click)="saveData()">
+                <button class="btn btn-default" [attr.title]="vari[0].SAVE"
+                        [disabled]="!isDataModified || isScreenReadOnly"
+                        (click)="saveData()">
                     <i class="glyphicon glyphicon-ok noMargin"></i>
                 </button>
-                <button class="btn btn-default" [attr.title]="vari[0].CANCEL" [disabled]="!isDataModified || isScreenReadOnly"
-                    (mousedown)="cancelChange()">
+                <button class="btn btn-default" [attr.title]="vari[0].CANCEL"
+                        [disabled]="!isDataModified || isScreenReadOnly"
+                        (mousedown)="cancelChange()">
                     <i class="glyphicon glyphicon-remove noMargin"></i>
                 </button>
             </div>
         </div>
     </div>
-    <div class="row">   
+    <div class="row">
         <div class="col-md-12 col-sm-12 col-xs-12">
             <tip-grid-angular
-                    [gridContainer]="opportunityCountListGridContainer"
-                    [gridConfig]="opportunityCountListGridConfig"
-                    [results]="opportunityCountList"
-                    [lang]="vari[0]"
-                    [stateGenericName]="opportunityCountListGenericName"
-                    [gridHelper]="gridHelper">
+                [gridContainer]="opportunityCountListGridContainer"
+                [gridConfig]="opportunityCountListGridConfig"
+                [results]="opportunityCountList"
+                [lang]="vari[0]"
+                [stateGenericName]="opportunityCountListGenericName"
+                [gridHelper]="gridHelper">
             </tip-grid-angular>
         </div>
     </div>
 </div>
 
-<tip-operation-find-form [lang]="vari[0]" *ngIf="operationCodeFindForm.componentLoaded" (onOkClicked)="selectOperationFind($event)" [lookupParams]="locationCodeParams"></tip-operation-find-form>
-<tip-process-find-form [lang]="vari[0]" *ngIf="processCodeFindForm.componentLoaded" (onOkClicked)="processCodeFindFormGridClickOK($event)"></tip-process-find-form>
-<tip-login-id-find-form [lang]="vari[0]" *ngIf="loginIdFindForm.componentLoaded" (onOkClicked)="loginIdFindFormGridClickOK($event)"></tip-login-id-find-form>
+<tip-operation-find-form [lang]="vari[0]" *ngIf="operationCodeFindForm.componentLoaded"
+                         (onOkClicked)="selectOperationFind($event)"
+                         [lookupParams]="locationCodeParams"></tip-operation-find-form>
+<tip-process-find-form [lang]="vari[0]" *ngIf="processCodeFindForm.componentLoaded"
+                       (onOkClicked)="processCodeFindFormGridClickOK($event)"></tip-process-find-form>
+<tip-login-id-find-form [lang]="vari[0]" *ngIf="loginIdFindForm.componentLoaded"
+                        (onOkClicked)="loginIdFindFormGridClickOK($event)"></tip-login-id-find-form>

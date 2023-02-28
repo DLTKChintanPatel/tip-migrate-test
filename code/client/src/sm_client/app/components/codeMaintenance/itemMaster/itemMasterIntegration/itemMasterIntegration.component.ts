@@ -2,7 +2,7 @@ import {Component, OnDestroy, OnInit, ViewChild} from "@angular/core";
 import {ItemMasterDomain} from "../itemMaster.domain";
 import {TipSharedService} from "../../../../sharedTools/tipSharedService.service";
 import {ItemMasterCommonController} from "../itemMasterCommon.controller";
-import { ItemMasterIntegrationService } from "./itemMasterIntegration.service";
+import {ItemMasterIntegrationService} from "./itemMasterIntegration.service";
 import $log from "hlog";
 import lodash from "lodash";
 import {LazyLoadedChildHelper} from "../../../../sharedTools/LazyLoadedChildHelper";
@@ -29,24 +29,29 @@ export class ItemMasterIntegration extends ItemMasterCommonController implements
     isScreenReadOnly: boolean;
     itemMasterRecord: GetItemMasterQueryResponseObject;
 
-    kDefectLimitArray = [ 0, 1, 2, 3, 4, 5, 6, 7, 8, 9 ];
-    reworkLimitArray = [ 0, 1, 2, 3, 4, 5, 6, 7, 8, 9 ];
-    dellidingLimitArray = [ 0, 1, 2, 3, 4, 5, 6, 7, 8, 9 ];
+    kDefectLimitArray = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9];
+    reworkLimitArray = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9];
+    dellidingLimitArray = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9];
     tcmOverConsumptionValidationArray: tcmOverConsumptionValidationType[];
 
     countryCodeFindForm = new LazyLoadedChildHelper<CountryCodeFindFormComponent>();
+
     @ViewChild(CountryCodeFindFormComponent) set countryCodeFindFormInit(element: CountryCodeFindFormComponent) {
         this.countryCodeFindForm.componentSetter(element);
     }
+
     locationFindForm = new LazyLoadedChildHelper<LocationFindFormComponent>();
+
     @ViewChild(LocationFindFormComponent) set locationFindFormInit(element: LocationFindFormComponent) {
         this.locationFindForm.componentSetter(element);
     }
+
     designAuthorityFindForm = new LazyLoadedChildHelper<DesignAuthorityFindFormComponent>();
+
     @ViewChild(DesignAuthorityFindFormComponent) set designAuthorityFindFormInit(element: DesignAuthorityFindFormComponent) {
         this.designAuthorityFindForm.componentSetter(element);
     }
-    
+
     constructor(itemMasterIntegrationService: ItemMasterIntegrationService,
                 domain: ItemMasterDomain, tipSharedService: TipSharedService) {
         super("itemMasterIntegration", domain, tipSharedService);
@@ -61,16 +66,16 @@ export class ItemMasterIntegration extends ItemMasterCommonController implements
         this.domain.createNewDisable = false;
         this.domain.deleteDisable = false;
 
-        this.tcmOverConsumptionValidationArray = [ {
-            "id":   'N',
+        this.tcmOverConsumptionValidationArray = [{
+            "id": 'N',
             "name": this.vari[0].NMP_NO_MESSAGE
         }, {
-            "id":   'M',
+            "id": 'M',
             "name": this.vari[0].NMP_MESSAGE
         }, {
-            "id":   'P',
+            "id": 'P',
             "name": this.vari[0].NMP_PREVENT
-        } ];
+        }];
         this.loadDataOnScreen();
 
         this.subscribeToEventQueueService(this.domain, "RECORD_CHANGED_OR_SAVED_OR_CANCELED", () => {
@@ -89,20 +94,20 @@ export class ItemMasterIntegration extends ItemMasterCommonController implements
     ngOnDestroy(): void {
         super.onDestroy();
     }
-    
-    loadDataOnScreen () : void {
+
+    loadDataOnScreen(): void {
         this.dataLoading = true;
-        this.itemMasterRecord = this.domain.modifiedItemMasterRecord ? lodash.cloneDeep( this.domain.modifiedItemMasterRecord ) : lodash.cloneDeep( this.domain.currentSelectedRecord );
+        this.itemMasterRecord = this.domain.modifiedItemMasterRecord ? lodash.cloneDeep(this.domain.modifiedItemMasterRecord) : lodash.cloneDeep(this.domain.currentSelectedRecord);
         this.manageScreenAccess();
-        setTimeout( function () {
+        setTimeout(function () {
             this.dataLoading = false;
-        }, 300 );
+        }, 300);
     }
 
-    manageScreenAccess () : void {
+    manageScreenAccess(): void {
         this.isScreenReadOnly = false;
         this.domain.saveDataDisable = this.domain.modifiedItemMasterRecord ? false : true;
-        if ( this.domain.accessType != "E" || (this.itemMasterRecord && (this.itemMasterRecord.businessUnit != this.userData.businessUnit || this.itemMasterRecord.RStatus != "A"))) {
+        if (this.domain.accessType != "E" || (this.itemMasterRecord && (this.itemMasterRecord.businessUnit != this.userData.businessUnit || this.itemMasterRecord.RStatus != "A"))) {
             this.isScreenReadOnly = true;
             this.domain.deleteDisable = true;
             if (this.domain.accessType != "E") {
@@ -115,17 +120,17 @@ export class ItemMasterIntegration extends ItemMasterCommonController implements
         }
     }
 
-    convertStringToBoolean ( property ) : boolean {
+    convertStringToBoolean(property): boolean {
         return property == "T";
     }
 
-    convertBooleanPropertiesToString ( property ) : string {
+    convertBooleanPropertiesToString(property): string {
         return property == true ? "T" : "F";
     }
 
-    updateDomainItemMasterObjectOnTabChange () : void {
-        if ( this.itemMasterRecord ) {
-            if ( this.isDataModified && !this.isScreenReadOnly ) {
+    updateDomainItemMasterObjectOnTabChange(): void {
+        if (this.itemMasterRecord) {
+            if (this.isDataModified && !this.isScreenReadOnly) {
                 this.domain.modifiedItemMasterRecord = this.itemMasterRecord;
             } else {
                 this.domain.modifiedItemMasterRecord = this.domain.modifiedItemMasterRecord ? this.domain.modifiedItemMasterRecord : null;
@@ -133,15 +138,15 @@ export class ItemMasterIntegration extends ItemMasterCommonController implements
         }
     }
 
-    dataChanged () : void {
-        if ( !this.dataLoading && !this.isScreenReadOnly ) {
+    dataChanged(): void {
+        if (!this.dataLoading && !this.isScreenReadOnly) {
             this.isDataModified = true;
             this.domain.recordChanged();
         }
     }
 
-    openCountryCodeFind() : void {
-        if(!this.isScreenReadOnly) {
+    openCountryCodeFind(): void {
+        if (!this.isScreenReadOnly) {
             setTimeout(() => {
                 this.countryCodeFindForm.loadComponent().then(component => {
                     component.showFindForm();
@@ -150,15 +155,15 @@ export class ItemMasterIntegration extends ItemMasterCommonController implements
         }
     }
 
-    countryCodeFindFormGridClickOK ( selectedRow ) : void {
+    countryCodeFindFormGridClickOK(selectedRow): void {
         if (selectedRow && selectedRow[0].countryCode) {
             this.itemMasterRecord.countryCode = selectedRow[0].countryCode;
             this.dataChanged();
         }
     }
 
-    openLocationCodeFindForm() : void {
-        if(!this.isScreenReadOnly) {
+    openLocationCodeFindForm(): void {
+        if (!this.isScreenReadOnly) {
             setTimeout(() => {
                 let findFormParams = {
                     moduleType: "RI"
@@ -170,15 +175,15 @@ export class ItemMasterIntegration extends ItemMasterCommonController implements
         }
     }
 
-    locationFindFormGridClickOK(selectedRows) : void {
+    locationFindFormGridClickOK(selectedRows): void {
         if (selectedRows && selectedRows.length > 0 && selectedRows[0] && selectedRows[0].locateCode) {
             this.itemMasterRecord.dfltLocationAccept = selectedRows[0].locateCode;
             this.dataChanged();
         }
     }
 
-    openDesignAuthFindForm() : void {
-        if(!this.isScreenReadOnly) {
+    openDesignAuthFindForm(): void {
+        if (!this.isScreenReadOnly) {
             setTimeout(() => {
                 this.designAuthorityFindForm.loadComponent().then(component => {
                     component.showFindForm();
@@ -187,14 +192,14 @@ export class ItemMasterIntegration extends ItemMasterCommonController implements
         }
     }
 
-    designAuthorityFindFormGridClickOK ( selectedRow ) : void {
+    designAuthorityFindFormGridClickOK(selectedRow): void {
         if (selectedRow && selectedRow[0].designAuthority) {
             this.itemMasterRecord.designAuthority = selectedRow[0].designAuthority;
             this.dataChanged();
         }
     }
 
-    cleanup(eventType, transitionInfo?) : boolean {
+    cleanup(eventType, transitionInfo?): boolean {
         $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
@@ -202,7 +207,7 @@ export class ItemMasterIntegration extends ItemMasterCommonController implements
                 $log.info("goingtostate=", transitionInfo.goingToState);
                 if ((this.isDataModified || this.domain.modifiedItemMasterRecord) && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
-                    this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.tipSharedService.messageDialogBoxAngularService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     return false;
                 } else {
                     this.updateDomainItemMasterObjectOnTabChange();

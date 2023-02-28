@@ -11,6 +11,8 @@ import {ItemMasterControlModule} from "./itemMasterControl/itemMasterControl.mod
 import {ItemMasterSnControlModule} from "./itemMasterSnControl/itemMasterSnControl.module";
 import {TipAttributeDirectivesModule} from "../../../common/tipAttributeDirectives/tipAttributeDirectives.module";
 import {GridModule} from "../../tipBasicComponents/grid/grid.module";
+import {TipAttachmentBarModule} from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
+import {DxHtmlEditorModule} from "devextreme-angular";
 
 @NgModule({
     imports: [
@@ -27,6 +29,8 @@ import {GridModule} from "../../tipBasicComponents/grid/grid.module";
         ItemMasterSnControlModule,
         TipAttributeDirectivesModule,
         GridModule,
+        TipAttachmentBarModule,
+        DxHtmlEditorModule,
     ],
     declarations: [ItemMaster],
     entryComponents: [],

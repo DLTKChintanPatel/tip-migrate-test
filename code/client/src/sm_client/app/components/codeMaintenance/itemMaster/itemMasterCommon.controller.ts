@@ -1,16 +1,16 @@
 import BaseComponentController from "src/sm_client/app/components/baseComponent.controller";
 import {TipSharedService} from "src/sm_client/app/sharedTools/tipSharedService.service";
-import {
-    TabInfo
-} from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types";
 import {ItemMasterDomain} from "./itemMaster.domain";
-import {CustomerSitesRequestDTO} from "../../../common/dataservice/dto/customerSitesRequestDTO.model";
 import {map} from "rxjs/operators";
 import {DOMAIN_EVENT_TYPES} from "../../common/enums-angular";
-import lodash from "lodash";
+import {TipQaUiElement, TipQaUiElementId} from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
+import {TipUiSortableOptions} from "../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component";
+import {GetItemMasterQueryResponseObject} from "../../../common/dataservice/dto/getItemMasterQueryResponseObject.model";
 
 export class ItemMasterCommonController extends BaseComponentController {
     domain: ItemMasterDomain;
+    receiving: boolean;
+    lookUpUIElementById: Map<TipQaUiElementId, TipQaUiElement>;
 
     constructor(name: string, customerMasterDomain: ItemMasterDomain, tipSharedService: TipSharedService) {
         super(name, tipSharedService.dataService, tipSharedService.uiRouter, customerMasterDomain, tipSharedService);
@@ -27,14 +27,14 @@ export class ItemMasterCommonController extends BaseComponentController {
             (this.domain.newRecord == false &&
                 (this.objectIsNullOrEmpty(this.domain.currentSelectedRecord) ||
                     this.domain.currentSelectedRecord.businessUnit != this.userData.businessUnit ||
-                        this.domain.currentSelectedRecord.RStatus == "I"
+                    this.domain.currentSelectedRecord.RStatus == "I"
                 )
             );
     }
 
-    setAccess() : void {
+    setAccess(): void {
         this.validateUnAuthorizedAccess(this.domain.getMenuAccessKey(), "NOT_AUTHORIZED");
-        this.domain.accessType = lodash.get(this.userData.menuAccessKey[this.domain.getMenuAccessKey()],"accessKey", null);
+        this.domain.accessType = this.userData.menuAccessMap.MDfrmItemMaster953 ? this.userData.menuAccessMap.MDfrmItemMaster953.accessType : 'V';
         if (this.domain.accessType && this.domain.accessType == 'E') {
             this.domain.setViewOnly(false);
         } else {
@@ -50,7 +50,7 @@ export class ItemMasterCommonController extends BaseComponentController {
         return this.domain.newRecord || this.domain.recordEdited;
     }
 
-    setRecord(record) : void {
+    setRecord(record): void {
         this.domain.currentSelectedRecord = record;
         this.domain.dispatchEvent(DOMAIN_EVENT_TYPES.RECORD_CHANGED);
     }
@@ -78,7 +78,7 @@ export class ItemMasterCommonController extends BaseComponentController {
         }
     }
 
-    updateHeaderInfo(data) {
+    updateHeaderInfo(data: GetItemMasterQueryResponseObject): void {
         this.domain.headerData.partNumber = data ? data.partNumber : "";
         this.domain.headerData.partDesc = data ? data.partDesc : "";
 
@@ -89,6 +89,45 @@ export class ItemMasterCommonController extends BaseComponentController {
             this.domain.headerData.manufacturingPlanRequired = 'F';
             this.domain.headerData.planningApprovalType = data ? data.planningApprovalType : null;
         }
+    }
+
+    getSortableOptionsProperties(view: TipQaUiElement[], updateTypeFunc: Function): TipUiSortableOptions {
+        return {
+            "receive": () => {
+                this.receiving = true;
+            },
+            "update": () => {
+                if (this.receiving) {
+                    view.forEach((element) => {
+                        if (element.validationType == 'D') {
+                            element.validationType = 'O';
+                            updateTypeFunc();
+                        }
+                        return element.id;
+                    });
+                    this.receiving = false;
+                }
+            },
+            "stop": () => {
+                updateTypeFunc();
+            }
+        };
+    }
+
+    getSnSetUp(): void {
+        this.tipSharedService.angularDataService.getSnSetup().pipe(map(response => response.body)).subscribe(data => {
+            if (data.message) {
+                this.showWarningMessage(data.message);
+            } else {
+                this.domain.snSetupObj = data.snSetup;
+            }
+        });
+    }
+
+    disableValidationIcons(elements) {
+        elements.forEach(element => {
+            element.isValidationIconDisabled = true;
+        });
     }
 
 }
