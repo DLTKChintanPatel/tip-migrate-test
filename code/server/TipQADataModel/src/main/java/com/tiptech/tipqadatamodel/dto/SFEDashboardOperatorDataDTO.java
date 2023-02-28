@@ -47,7 +47,7 @@ public class SFEDashboardOperatorDataDTO extends BaseDTO implements Serializable
         this.standard = ( element[9] != null ) ? (BigDecimal) element[9] : BigDecimal.ZERO;
         this.timeSpentPercentage =( element[10] != null ) ? (BigDecimal) element[10] : BigDecimal.ZERO;
         this.clockOff = element[11] != null ? (Date) element[11] : null;
-        this.operationHours = element[12] != null ? (BigDecimal) element[12] : null;
+        this.operationHours = element[13] != null ? (BigDecimal) element[13] : null;
     }
 
     public String getOperator() {
