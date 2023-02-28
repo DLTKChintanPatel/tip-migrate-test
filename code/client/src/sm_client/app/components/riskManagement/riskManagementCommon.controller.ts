@@ -42,7 +42,6 @@ export class RiskManagementCommonController extends BaseComponentController {
     goingToStateWithoutSaving: string;
     customElementData: any;
     requireGroupForProcess: boolean;
-    nextTaskAfterApprovalGroupFindFormClickOk: string;
     hasCustomElement: boolean;
     isCustomElementUpdated: boolean;
     lookUpUIElementById: Map<string|number, TipQaUiElement>;
@@ -907,34 +906,6 @@ export class RiskManagementCommonController extends BaseComponentController {
         return (this.domain.isRskCreating || this.domain.isRskUpdating);
     }
 
-    processToNextStatus(approvalOrLoginId?: string): void {
-        this.requireGroupForProcess = false;
-        let rsksn = this.domain.getRskRecord().rsksn;
-        this.lockRsk(rsksn);
-        let params = {
-            "rsksn":             rsksn,
-            "businessUnit":      this.userData.businessUnit,
-            "conditions":        this.getListQueryConditions(),
-            "approvalOrLoginId": approvalOrLoginId
-        };
-        this.riskManagementService.processToNextStatus(params).subscribe(data => {
-            if (data.validationFailed) {
-                this.handleProcessValidationErrors(data.message);
-            } else if (data.approvalOrLoginIdRequired) {
-                this.nextTaskAfterApprovalGroupFindFormClickOk = "PROCESS";
-                let supplierRestObj = this.getRestrictSupplierParamInfoObj(this.domain.getRskRecord().rskSupplier, this.domain.getRskRecord().siteCode, true, true, true);
-                //To-do Add openPersonApprovalGroupModal( this, "SINGLE_LOGIN_OR_APPROVAL_GROUP", false, false, supplierRestObj);
-            } else if (data.message) {
-                this.showWarningMessage(data.message);
-            } else {
-                this.saveDataCompleted(data.rskData, data.rskListRow, false);
-                this.domain.dispatchEvent( this.BROADCAST_MESSAGES.RSK_RECORD_CHANGED );
-                this.navigateToTabBasedOnStatus();
-            }
-            this.unlockRsk(rsksn);
-        });
-    }
-
     saveDataCompleted(rskData, rskListRow, insertNewRecord, unlock = true) {
         this.resetEditFlags();
         if (!this.objectIsEmpty(rskData)) {
@@ -1170,13 +1141,6 @@ export class RiskManagementCommonController extends BaseComponentController {
             'riskAssessmentLevel':  'RISK_ASSESSMENT_LEVEL',
             'rskDocumentCompleted': 'RSKP_DOCUMENT_COMPLETE'
         };
-    }
-
-    approvalGroupFindFormGridClickOK(approvalOrLoginId) {
-        if (this.nextTaskAfterApprovalGroupFindFormClickOk == "PROCESS") {
-            this.processToNextStatus(approvalOrLoginId);
-            this.nextTaskAfterApprovalGroupFindFormClickOk = "";
-        }
     }
 
     prepareErrorMessage(invalidFields) {

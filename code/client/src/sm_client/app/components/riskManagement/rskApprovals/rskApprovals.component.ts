@@ -398,6 +398,10 @@ export class RskApprovalsComponent extends RiskManagementCommonController implem
         }
     }
 
+    processToNextStatus(): void {
+        this.domain.dispatchEvent("PROCESS_TO_NEXT_STATUS");
+    }
+
     markAsApproved(userConfirmed?: boolean): void {
         if (this.selectedRowData.datetimeAppr) {
             this.showMessageBox("APPROVAL_HAS_ALREADY_BEEN_MARKED", MESSAGE_DIALOG_BOX.OK);

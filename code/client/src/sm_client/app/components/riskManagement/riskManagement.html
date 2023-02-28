@@ -270,25 +270,17 @@
     </div>
 </div> -->
 
-<!-- General warning model -->
-<!-- <div class="modal2" id="warningMessRsk" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel" style="margin-top: 40px;">
-    <div class="modal-dialog" role="document">
-        <div class="modal-content">
-            <div class="modal-body" style="white-space:pre-line;">
-                {{warningMessage}}
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-primary" attr.title="{{vari[0].OK }}" (click)="warningClickOk()"><div class="fixed-length" style="width: 30px;">{{ vari[0].OK }}</div></button>
-            </div>
-        </div>
-    </div>
-</div> -->
-
-<!-- <tipinfodrilldownform lang='vari[0]' pagescope='vm' *ngIf="findFormLoaded.infoDrillDown"></tipinfodrilldownform>
-<tiprsksubscription lang='vari[0]' pagescope='vm' *ngIf="findFormLoaded.subscriptionPrompt"></tiprsksubscription>
-<tipreassigneefindform lang="vari[0]" pagescope="vm" ></tipreassigneefindform> -->
+<!-- <tiprsksubscription lang='vari[0]' pagescope='vm' *ngIf="findFormLoaded.subscriptionPrompt"></tiprsksubscription> -->
 <!-- <rsk-status-presentation-modal lang="vari[0]"></rsk-status-presentation-modal> -->
 
+<tip-reassignee-find-form *ngIf="reassignFindForm.componentLoaded" 
+    [lang]="vari[0]"
+    [fromModuleScreen]="reassignFindFormSettings.fromModule"
+    [parentType]="reassignFindFormSettings.parentType"
+    [showCCLoginFld]="reassignFindFormSettings.showCCLoginFld"
+    (onReassign)="reassignApq($event)"
+    [parentScope]="thisContext">
+</tip-reassignee-find-form>
 <tip-info-drill-down *ngIf="domain.infoDrillDown.componentLoaded" [lang]="vari[0]"></tip-info-drill-down>
 <tip-download-file [vari]="vari"></tip-download-file>
 <!-- Audit Trail modal -->
