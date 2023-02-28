@@ -9,10 +9,12 @@ import { PurchasingDetailDomain } from "../purchasingDetail.domain";
 import { GridViewService } from "./gridView.service";
 import { GridComponent, gridDoubleClick } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
 import { PurchasingDetailService } from "../purchasingDetail.service";
-import DevExpress from "devextreme";
 import DataSource from "devextreme/data/data_source";
 import lodash from "lodash";
 import { GridHelper } from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
+import { TipGridConfig } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
+import { GRouteCodeResponseDTO } from "src/sm_client/app/common/dataservice/dto/gRouteCodeResponseDTO.model";
+import { PurchasingDetailListResponseDTO } from "src/sm_client/app/common/dataservice/dto/purchasingDetailListResponseDTO.model";
 
 @Component({
     selector: 'grid-view',
@@ -36,14 +38,12 @@ export class GridView extends PurchasingDetailCommonController implements OnInit
     purchaseGridGenericName: string;
 
     massUpdateRecords: any[];
-    gridConfig: any;
-    routeCodeList: any[];
-
+    gridConfig: TipGridConfig<PurchasingDetailListResponseDTO>;
+    routeCodeList: GRouteCodeResponseDTO[];
     mapSource: any;
     filter: any;
     sortOptions: any;
-
-    gridHelper: any;
+    gridHelper: GridHelper;
     @ViewChild(GridComponent) dataGrid: GridComponent;
     @ViewChild('massUpdate', { static: false }) massUpdate: ElementRef;
     planningStatus: string;
@@ -61,18 +61,14 @@ export class GridView extends PurchasingDetailCommonController implements OnInit
         this.purchasingDetailService = purchasingDetailService;
 
         this.fromName = tipSharedService.rootScope.previousState;
-        //this.timeout = $timeout;
         $log.info("previous state: " + this.fromName);
         this.selectMode = 'single';
 
         this.routeCode = "";
         this.inspectionRequired = null;
-
         this.gridContainer = 'gridViewContainer';
         this.purchaseGridGenericName = this.enums.SUPPLIER_PURCHASE_GRID_GENERIC_NAME;
         let self = this;
-       
-        //this.gridcanedit = false;
         this.massUpdateRecords = [];
         this.routeCodeList = this.purchasingDetailService.routeCodeList;
         this.purchasingDetailService.multipleSelection = false;
@@ -102,6 +98,7 @@ export class GridView extends PurchasingDetailCommonController implements OnInit
 
     ngOnInit(): void {
         super.onInit();
+        console.log('test: ',this.purchasingDetailService.canDelete, this.purchasingDetailService.canSave, this.purchasingDetailService.userCanEdit);
     }
 
     ngOnDestroy(): void {
@@ -274,13 +271,20 @@ export class GridView extends PurchasingDetailCommonController implements OnInit
     }
 
     toggleSelection() {
+        let multipleSelectCheckBox = "always";
+
         if (this.purchasingDetailService.multipleSelection) {
             this.selectMode = 'multiple';
+            multipleSelectCheckBox = "always";
         } else {
             this.selectMode = 'single';
+            multipleSelectCheckBox = "none";
         }
+        
         //$('#gridViewContainer').dxDataGrid('instance').option('selection.mode', this.selectMode);
         this.dataGrid.getGridInstance().option('selection.mode', this.selectMode);
+        this.dataGrid.getGridInstance().option('selection.showCheckBoxesMode', multipleSelectCheckBox);
+        
     }
 
     updateHeaderSection(rowData) {

@@ -9,6 +9,7 @@ import { ReceiptsModule } from "./receipts/receipts.module";
 import { PoLineModule } from "./poLine/poLine.module";
 import { GridModule } from "../../../tipBasicComponents/grid/grid.module";
 import { GridViewModule } from "./gridView/gridView.module";
+import { FormsModule } from "@angular/forms";
 
 @NgModule({
     imports: [
@@ -23,7 +24,8 @@ import { GridViewModule } from "./gridView/gridView.module";
         ReceiptsModule,
         PoLineModule,
         GridViewModule,
-        GridModule
+        GridModule,
+        FormsModule
     ],
     declarations: [ PurchasingDetail ]
 })

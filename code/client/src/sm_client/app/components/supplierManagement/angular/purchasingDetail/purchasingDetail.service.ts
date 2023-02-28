@@ -24,6 +24,9 @@ import { PurchasingDetailClauseDeleteRequestDTO } from 'src/sm_client/app/common
 import { PurchasingDetailClauseCreateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/purchasingDetailClauseCreateRequestDTO.model';
 import { TipGridColumn } from '../../../tipBasicComponents/grid/grid.types';
 import { InspectionPlanRequestDTO } from 'src/sm_client/app/common/dataservice/dto/inspectionPlanRequestDTO.model';
+import { GRouteCodeResponseDTO } from 'src/sm_client/app/common/dataservice/dto/gRouteCodeResponseDTO.model';
+import { PurchasingDetailUpdateResponseDTO } from 'src/sm_client/app/common/dataservice/dto/purchasingDetailUpdateResponseDTO.model';
+import { TipAttachmentBarComponent } from '../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 
 @Injectable({
     providedIn: 'root',
@@ -32,7 +35,6 @@ import { InspectionPlanRequestDTO } from 'src/sm_client/app/common/dataservice/d
 export class PurchasingDetailService {
     angularDataService: AngularDataService;
     dataService: DataService
-    purchaseData: any;
     shipFirst: boolean;
     shipPrev: boolean;
     shipPref: boolean; //TODO
@@ -40,14 +42,8 @@ export class PurchasingDetailService {
     shipLast: boolean;
     firstLoad: boolean;
     opLineIndex: number;
-    origPoLine: any;
-
-    routeCodeList: any[];
     clauseList: PurchasingDetailClauseListResponseDTO[];
     poLineList: PurchasingDetailListResponseDTO[];
-    clauseValues: any[];
-    sortedFilteredGpoLineList: any[];
-    currentPOLine: any;
     anyPurchaseOrders: boolean;
     anyCurrentShipments: boolean;
     massUpdateData: PurchasingDetailMassUpdateResponseDTO;
@@ -56,35 +52,36 @@ export class PurchasingDetailService {
     currentlyActive: boolean;
     multipleSelection: boolean;
     riPwAdmin: RiPwadmin;
-    allAttachmentBarSettings: any[];
-
     warningMessage: string;
     vari: any[];
     messageDialogBoxAngularService: MessageDialogBoxAngularService;
-    uiRouter: UIRouter
-
+    uiRouter: UIRouter;
     riSetupData : RiSetup;
-
-    newRouteCode: any;
-    newPlanningStatus: any; 
-    newInspRequired: any; 
-    currentPoActiveStatus: any;
-    activeStatusToggle: any;
     canEditAndIsActivePO: boolean;
     userCanEdit: boolean;
     shipIndex: number;
     shipLastIdx: number;
-
-    origPoLineNotes: any;
-
     canSave: boolean;
     activeNew: boolean;
     activeDelete: boolean;
     activeCancel: boolean;
     activeSave: boolean;
     canDelete: boolean;
-
-    UpdatePDData: any;
+    newInspRequired: boolean; 
+    currentPoActiveStatus: boolean;
+    activeStatusToggle: boolean;
+    origPoLineNotes: string;
+    UpdatePDData: PurchasingDetailUpdateResponseDTO;
+    routeCodeList: GRouteCodeResponseDTO[];
+    purchaseData: any;
+    origPoLine: any;
+    clauseValues: any[];
+    sortedFilteredGpoLineList: any[];
+    currentPOLine: any;
+    allAttachmentBarSettings: TipAttachmentBarComponent[];
+    newRouteCode: any;
+    newPlanningStatus: any; 
+  
 
     constructor(angularDataService: AngularDataService, dataService: DataService, messageDialogBoxAngularService: MessageDialogBoxAngularService, uiRouter: UIRouter) {
         this.angularDataService = angularDataService;
@@ -105,7 +102,7 @@ export class PurchasingDetailService {
         this.currentPOLine = {};
         this.anyPurchaseOrders = false;
         this.anyCurrentShipments = false;
-        this.massUpdateData = {}; //TODO
+        this.massUpdateData = {};
 
         this.routeCodeList = [];
         this.unprocessedMassUpdateMessage = "";

@@ -2,7 +2,6 @@ import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { UIRouter } from "@uirouter/core";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import DataService from "src/sm_client/app/common/dataservice/dataService";
-import $log from 'hlog';
 import { PurchasingDetailCommonController } from "../purchasingDetailCommon.controller";
 import { PurchasingDetailDomain } from "../purchasingDetail.domain";
 import { QueryBuildService } from "./queryBuild.service";

@@ -1,8 +1,8 @@
 import { AfterViewInit, Component, ElementRef, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { UIRouter } from "@uirouter/core";
+import $log from 'hlog';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import DataService from "src/sm_client/app/common/dataservice/dataService";
-import $log from 'hlog';
 import { PurchasingDetailCommonController } from "./purchasingDetailCommon.controller";
 import { PurchasingDetailDomain } from "./purchasingDetail.domain";
 import { PurchasingDetailService } from "./purchasingDetail.service";
@@ -13,6 +13,8 @@ import lodash from "lodash";
 import { GridComponent } from "../../../tipBasicComponents/grid/grid.component";
 import { GridHelper } from "../../../tipBasicComponents/grid/gridHelper.util";
 import { MESSAGE_DIALOG_BOX } from "../../../common/enums-angular";
+import { TipInfoDrilldownComponent } from "../../../common/tipInfoDrilldown/tipInfoDrilldown.component";
+import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
 
 @Component({
     selector: 'purchasing-detail',
@@ -44,8 +46,12 @@ export class PurchasingDetail extends PurchasingDetailCommonController implement
 
     @ViewChild('poAuditTrailModal', { static: false }) poAuditTrailModal: ElementRef;
 
-    gridHelper: any;
+    gridHelper: GridHelper;
 
+    infoDrillDown: LazyLoadedChildHelper<TipInfoDrilldownComponent> = new LazyLoadedChildHelper();
+    @ViewChild(TipInfoDrilldownComponent) set infoDrillDownInit(element: TipInfoDrilldownComponent) {
+        this.infoDrillDown.componentSetter(element);
+    }
 
     constructor(purchasingDetailService: PurchasingDetailService, dataService: DataService, purchasingDetailDomain: PurchasingDetailDomain,
                 messageDialogBoxAngularService: MessageDialogBoxAngularService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
@@ -94,12 +100,18 @@ export class PurchasingDetail extends PurchasingDetailCommonController implement
         if (this.hasOracleInterface == null || this.hasOracleInterface == undefined) {
             this.hasOracleInterface = false;
         }
-
         
     }
+
     ngAfterViewInit(): void {
         this.gridHelper = new GridHelper(this.dataService, this.poAuditGridContainer, this.poAuditGenericName, this.dataGrid.getGridInstance());
         this.poAuditGridConfig = this.getPoAuditGridConfig();
+
+        
+    }
+
+    ngOnInit(): void {
+        super.onInit();
 
         if (!this.userData.menuAccessMap.RIfrmRiPoLineItem2) {
             this.purchasingDetailService.userCanEdit = false;
@@ -123,10 +135,8 @@ export class PurchasingDetail extends PurchasingDetailCommonController implement
 
             this.purchasingDetailService.canDelete = this.purchasingDetailService.userCanEdit;
         }
-    }
-
-    ngOnInit(): void {
-        super.onInit();
+        
+        console.log('test: ',this.purchasingDetailService.canDelete, this.purchasingDetailService.canSave, this.purchasingDetailService.userCanEdit);
     }
 
     ngOnDestroy(): void {
@@ -273,15 +283,15 @@ export class PurchasingDetail extends PurchasingDetailCommonController implement
     }
 
 
-    needUpdate(source) {
-        $log.info('needUpdate: ' + source);
-        if ( this.purchasingDetailService.userCanEdit ) {
-            this.purchasingDetailService.canSave = true;
-        } else {
-            this.purchasingDetailService.canSave = false;
-        }
-        $log.info("canSave: " + this.purchasingDetailService.canSave);
-    }
+    // needUpdate(source) {
+    //     $log.info('needUpdate: ' + source);
+    //     if ( this.purchasingDetailService.userCanEdit ) {
+    //         this.purchasingDetailService.canSave = true;
+    //     } else {
+    //         this.purchasingDetailService.canSave = false;
+    //     }
+    //     $log.info("canSave: " + this.purchasingDetailService.canSave);
+    // }
     
     showWarnPoInspRequired() {
         ($(this.warnPoInspRequired.nativeElement) as any).modal('show');
@@ -691,19 +701,19 @@ export class PurchasingDetail extends PurchasingDetailCommonController implement
         }
     }
 
-    getPurchaseLineData(rowData) {
-        this.purchasingDetailService.getPurchaseLineData(rowData).subscribe(() => {
-            if (rowData.businessUnit != this.userData.businessUnit) {
-                this.getMenuItemAccessMap(rowData).subscribe(() => {
-                    this.setUserCanEditWithCBUMenuAccess(rowData);
-                    this.domain.dispatchEvent('PO_RECORD_CHANGED');
-                });
-            } else {
-                this.purchasingDetailService.userCanEdit = this.userData.menuAccessMap.RIfrmRiPoLineItem2.accessType == "E";
-                this.domain.dispatchEvent('PO_RECORD_CHANGED');
-            }
-        });
-    }
+    // getPurchaseLineData(rowData) {
+    //     this.purchasingDetailService.getPurchaseLineData(rowData).subscribe(() => {
+    //         if (rowData.businessUnit != this.userData.businessUnit) {
+    //             this.getMenuItemAccessMap(rowData).subscribe(() => {
+    //                 this.setUserCanEditWithCBUMenuAccess(rowData);
+    //                 this.domain.dispatchEvent('PO_RECORD_CHANGED');
+    //             });
+    //         } else {
+    //             this.purchasingDetailService.userCanEdit = this.userData.menuAccessMap.RIfrmRiPoLineItem2.accessType == "E";
+    //             this.domain.dispatchEvent('PO_RECORD_CHANGED');
+    //         }
+    //     });
+    // }
 
     // getMenuItemAccessMap(rowData) {
     //     let params = {
@@ -717,10 +727,15 @@ export class PurchasingDetail extends PurchasingDetailCommonController implement
     //     });
     // }
 
-    setUserCanEditWithCBUMenuAccess(rowData) {
-        let menuAccessMap = this.domain.businessUnitToMenuItemAcessMap[rowData.businessUnit];
-        this.purchasingDetailService.userCanEdit = this.userData.menuAccessMap.RIfrmRiPoLineItem2.accessType == "E" && lodash.get(menuAccessMap, "RIfrmRiPoLineItem2.accessType", "N") == "E";
-    }
+    // setUserCanEditWithCBUMenuAccess(rowData) {
+    //     let menuAccessMap = this.domain.businessUnitToMenuItemAcessMap[rowData.businessUnit];
+    //     this.purchasingDetailService.userCanEdit = this.userData.menuAccessMap.RIfrmRiPoLineItem2.accessType == "E" && lodash.get(menuAccessMap, "RIfrmRiPoLineItem2.accessType", "N") == "E";
+    // }
+
+
+    trackTabBy(index: number, item: TabInfo) {
+		return item.url;
+	}
 
     cleanup(eventType, transitionInfo?) {
         $log.info("cleanup eventType =" + eventType);
@@ -741,8 +756,4 @@ export class PurchasingDetail extends PurchasingDetailCommonController implement
         }
         return true;
     }
-
-    trackTabBy(index: number, item: TabInfo) {
-		return item.url;
-	}
 }

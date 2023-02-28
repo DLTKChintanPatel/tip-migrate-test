@@ -46,6 +46,7 @@ export class PurchasingDetailCommonController extends BaseComponentController {
                 });
             } else {
                 this.purchasingDetailService.userCanEdit = this.userData.menuAccessMap.RIfrmRiPoLineItem2.accessType == "E";
+                this.purchasingDetailService.canDelete = this.purchasingDetailService.userCanEdit; //TODO
                 //this.pdService.scope.$broadcast('PO_RECORD_CHANGED');
                 this.domain.dispatchEvent('PO_RECORD_CHANGED');
             }

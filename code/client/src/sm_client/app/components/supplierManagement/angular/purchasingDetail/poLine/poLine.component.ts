@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
+import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from "@angular/core";
 import { UIRouter } from "@uirouter/core";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import MessageDialogBoxService from "src/sm_client/app/components/messageDialogBox/messageDialogBox.service";
@@ -17,6 +17,9 @@ import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedC
 import { TipZoomMemoFormComponent, ZoomElementDataType } from "src/sm_client/app/components/common/tipZoomMemoForm/tipZoomMemoForm.component";
 import { TipQaUiElement, TipQaUiEvent } from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
 import { triStateCheckBoxToggled } from "src/sm_client/app/utils/dxUtils/dxCheckboxUtils";
+import { TipAttachmentBarComponent, TipAttachmentSettings } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
+import { TipQaUiComponent } from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.component";
+import { MessageDialogBoxAngularService } from "src/sm_client/app/components/messageDialogBoxAngular/messageDialogBoxAngular.service";
 
 @Component({
     selector: 'po-line',
@@ -27,13 +30,13 @@ export class PoLine extends PurchasingDetailCommonController implements OnInit, 
     poLineService: PoLineService;
     dataService: DataService;
     domain: PurchasingDetailDomain;
-    messageDialogBoxService: MessageDialogBoxService;
+    messageDialogBoxAngularService: MessageDialogBoxAngularService;
     uiRouter: UIRouter;
     vari: any[];
     purchasingDetailService: PurchasingDetailService;
 
-    poLineNoteAttachSettings: any;
-    clauseNotesAttachSettings: any;
+    poLineNoteAttachSettings: TipAttachmentSettings;
+    clauseNotesAttachSettings: TipAttachmentSettings;
     selectedClauseNote: any;
     canEditAndIsActivePO: boolean;
     purchaseType: any;
@@ -57,20 +60,21 @@ export class PoLine extends PurchasingDetailCommonController implements OnInit, 
     }
 
     zoomElement: ZoomElementDataType;
+    @ViewChildren(TipQaUiComponent) elementComponentList!: QueryList<TipQaUiComponent>;
 
     constructor(poLineService: PoLineService, dataService: DataService, purchasingDetailDomain: PurchasingDetailDomain,
-                messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService,
+                messageDialogBoxAngularService: MessageDialogBoxAngularService, uiRouter: UIRouter, tipSharedService: TipSharedService,
                 purchasingDetailService: PurchasingDetailService) {
         super("poLine", dataService, uiRouter, purchasingDetailDomain, tipSharedService, purchasingDetailService);
         this.poLineService = poLineService;
         this.dataService = dataService;
         this.domain = purchasingDetailDomain;
-        this.messageDialogBoxService = messageDialogBoxService;
+        this.messageDialogBoxAngularService = messageDialogBoxAngularService;
         this.uiRouter = uiRouter;
         this.vari = this.dataService.languageObject;
 
-        this.poLineNoteAttachSettings = {};
-        this.clauseNotesAttachSettings = {};
+        // this.poLineNoteAttachSettings = {};currentPOLine
+        // this.clauseNotesAttachSettings = {};
         this.selectedClauseNote = {};
         this.canEditAndIsActivePO = this.purchasingDetailService.userCanEdit && this.purchasingDetailService.activeStatusToggle;
         this.purchaseType = {
@@ -101,6 +105,43 @@ export class PoLine extends PurchasingDetailCommonController implements OnInit, 
         this.subscribeToEventQueueService(this.domain, 'UPDATE_LANG', () => {
             self.vari = self.dataService.returnLanguage();
         });
+
+        
+
+        this.subscribeToEventQueueService(this.domain, 'tip:logout', () => {
+            $log.info("poLine tip:logout");
+            self.removeOrAddListeners(false);
+            var doLogout = self.cleanup("tip:logout");
+            if (lodash.isUndefined(doLogout)) {
+                doLogout = true;
+            }
+            if (doLogout) {
+                self.logout(true);
+            } else {
+                self.springlogout();
+            }
+        });
+
+        if ( this.purchasingDetailService.userCanEdit ) {
+            this.purchasingDetailService.activeNew = true;
+        } else {
+            this.purchasingDetailService.activeNew = false;
+        }
+        this.purchasingDetailService.activeDelete = false;
+        this.purchasingDetailService.activeSave = false;
+        this.purchasingDetailService.activeCancel = false;
+
+        console.log('test: ',this.purchasingDetailService.canDelete, this.purchasingDetailService.canSave, this.purchasingDetailService.userCanEdit);
+    }
+
+    ngOnDestroy(): void {
+        super.onDestroy();
+    }
+    
+    ngAfterViewInit(): void {
+        this.gridHelper = new GridHelper(this.dataService, this.gridContainer, this.purchasePOLineGenericName, this.dataGrid.getGridInstance());
+        let self = this;
+        this.gridConfig = this.listGridConfig();
 
         this.subscribeToEventQueueService(this.domain, 'PO_RECORD_CHANGED', () => {
             setTimeout(() => {
@@ -142,12 +183,12 @@ export class PoLine extends PurchasingDetailCommonController implements OnInit, 
                 "displayLabelID":          "PURCHASE_ORDER_LINE_NOTES",
                 "isVisible":               true,
                 "isReadOnly":              !this.purchasingDetailService.canEditAndIsActivePO,
-                "dataSourceName":          "poLineService.currentPOLine",
+                "dataSource":              this.purchasingDetailService.currentPOLine,
                 "bindValue":               "poLineNotes",
-                "attachmentSettingsName":  "poLineNoteAttachSettings",
-                "attachmentSaveEventName": "savePOLineNoteAttachments",
-                "ngChangeEventName":       "needUpdateForPurchaseOrderLineNotes",
-                "zoomMemoEventName":       this.openZoomMemoForm.bind(this)
+                "attachmentSettings":      this.poLineNoteAttachSettings,
+                "attachmentSaveEvent":     this.savePOLineNoteAttachments.bind(this),
+                "ngChangeEvent":           this.needUpdateForPurchaseOrderLineNotes.bind(this),
+                "zoomMemoEvent":           this.openZoomMemoForm.bind(this)
             }
         ];
 
@@ -158,12 +199,12 @@ export class PoLine extends PurchasingDetailCommonController implements OnInit, 
                 "displayLabelID":          "CLAUSE_ID_NOTES",
                 "isVisible":               true,
                 "isReadOnly":              true,
-                "dataSourceName":          "selectedClauseNote",
+                "dataSourceName":          this.selectedClauseNote,
                 "bindValue":               "descriptionText",
-                "attachmentSettingsName":  "clauseNotesAttachSettings",
-                "attachmentSaveEventName": "",
-                "ngChangeEventName":       "",
-                "zoomMemoEventName":       this.openZoomMemoForm.bind(this)
+                "attachmentSettings":      this.clauseNotesAttachSettings,
+                "attachmentSaveEvent":     "",
+                "ngChangeEvent":           "",
+                "zoomMemoEvent":           this.openZoomMemoForm.bind(this)
             }
         ];
 
@@ -172,39 +213,6 @@ export class PoLine extends PurchasingDetailCommonController implements OnInit, 
 
         uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(this.purchaseOrderLineNotes);
         uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(this.clauseNotes);
-
-        this.subscribeToEventQueueService(this.domain, 'tip:logout', () => {
-            $log.info("poLine tip:logout");
-            self.removeOrAddListeners(false);
-            var doLogout = self.cleanup("tip:logout");
-            if (lodash.isUndefined(doLogout)) {
-                doLogout = true;
-            }
-            if (doLogout) {
-                self.logout(true);
-            } else {
-                self.springlogout();
-            }
-        });
-
-        if ( this.purchasingDetailService.userCanEdit ) {
-            this.purchasingDetailService.activeNew = true;
-        } else {
-            this.purchasingDetailService.activeNew = false;
-        }
-        this.purchasingDetailService.activeDelete = false;
-        this.purchasingDetailService.activeSave = false;
-        this.purchasingDetailService.activeCancel = false;
-    }
-
-    ngOnDestroy(): void {
-        super.onDestroy();
-    }
-    
-    ngAfterViewInit(): void {
-        this.gridHelper = new GridHelper(this.dataService, this.gridContainer, this.purchasePOLineGenericName, this.dataGrid.getGridInstance());
-        let self = this;
-        this.gridConfig = this.listGridConfig();
     }
 
     needUpdateForPurchaseOrderLineNotes () {
@@ -231,7 +239,7 @@ export class PoLine extends PurchasingDetailCommonController implements OnInit, 
             "attachmentGrp":       this.purchasingDetailService.currentPOLine ? this.purchasingDetailService.currentPOLine.attachmentGrp : 0,
             "viewingDoc":          false
         };
-
+        
         this.clauseNotesAttachSettings = {
             "isViewOnly":          true,
             "moduleType":          "RI",
@@ -246,7 +254,8 @@ export class PoLine extends PurchasingDetailCommonController implements OnInit, 
 
         this.setupAttachBars(this.poLineNoteAttachSettings);
         this.setupAttachBars(this.clauseNotesAttachSettings);
-        this.purchasingDetailService.allAttachmentBarSettings = [ this.poLineNoteAttachSettings, this.clauseNotesAttachSettings ];
+        //this.purchasingDetailService.allAttachmentBarSettings = [this.poLineNoteAttachSettings, this.clauseNotesAttachSettings ];
+        this.purchasingDetailService.allAttachmentBarSettings = uiLayoutUtils.getAllAttachmentBarComponents(this.elementComponentList);
     }
 
     savePOLineNoteAttachments(attachmentGrp) {
@@ -555,14 +564,14 @@ export class PoLine extends PurchasingDetailCommonController implements OnInit, 
             let found = this.purchasingDetailService.currentPOLine.shipments.find(element => element.shipmentNumber === params.shipmentNum);
             if (!found) {
                 let warningMessage = this.vari[0].PLEASE_ENTER_A_VALID_SHIPMENT_NUMBER;
-                this.messageDialogBoxService.show(this.getVariMessage(warningMessage), this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.messageDialogBoxAngularService.show(this.getVariMessage(warningMessage), this.enums.MESSAGE_DIALOG_BOX.OK);
                 return ;
             }
         }
         self.purchasingDetailService.createClause(params).subscribe(response => {
             if (response != null) {
                 if (response.message) {
-                    this.messageDialogBoxService.show(this.getVariMessage(response.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.messageDialogBoxAngularService.show(this.getVariMessage(response.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     // save to model
                     dataGrid.saveEditData();
@@ -618,5 +627,25 @@ export class PoLine extends PurchasingDetailCommonController implements OnInit, 
     // checkBoxToggled(event: any): void { 
     //     triStateCheckBoxToggled(event);
     // }
+
+    cleanup(eventType, transitionInfo?) {
+        $log.info("cleanup eventType =" + eventType);
+        switch (eventType) {
+            case "stateChange":
+                super.cleanup()
+                $log.info("goingtostate=", transitionInfo.goingToState);
+                if (this.purchasingDetailService.canSave && transitionInfo.goingToState != transitionInfo.leavingState) {
+                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    this.messageDialogBoxAngularService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    return false;
+                }
+                break;
+            case "unloadHandler":
+            case "tip:logout":
+                super.cleanup(eventType);
+                break;
+        }
+        return true;
+    }
 
 }

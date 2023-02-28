@@ -10,6 +10,7 @@ import { ReceiptsService } from "./receipts.service";
 import { PurchasingDetailService } from "../purchasingDetail.service";
 import { GridComponent } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
 import { GridHelper } from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
+import { TipGridConfig } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 
 @Component({
     selector: 'receipts',
@@ -28,10 +29,9 @@ export class Receipts extends PurchasingDetailCommonController implements OnInit
     receiptsList: any[];
     gridContainer: string;
     purchaseReceiptsGenericName: string;
-
-    gridConfig: any;
+    gridConfig: TipGridConfig<any>;
     @ViewChild(GridComponent) dataGrid: GridComponent;
-    gridHelper: any;
+    gridHelper: GridHelper;
 
     constructor(receiptsService: ReceiptsService, dataService: DataService, purchasingDetailDomain: PurchasingDetailDomain,
                 messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService,
@@ -45,15 +45,14 @@ export class Receipts extends PurchasingDetailCommonController implements OnInit
         this.vari = this.dataService.languageObject;
 
         this.receiptsList = this.purchasingDetailService.currentPOLine ? this.purchasingDetailService.currentPOLine.receipts : [];
-
         this.gridContainer = 'gridContainer';
         this.purchaseReceiptsGenericName = this.enums.SUPPLIER_PURCHASE_RECEIPT_GENERIC_NAME;
         let self = this;
-       
-        //this.gridcanedit = false;
+
         this.subscribeToEventQueueService(this.domain, 'UPDATE_LANG', () => {
             self.vari = self.dataService.returnLanguage();
         });
+
         this.subscribeToEventQueueService(this.domain, 'PO_RECORD_CHANGED', () => {
             // $scope.$apply(() => {
                 this.receiptsList = this.purchasingDetailService.currentPOLine.receipts;
@@ -76,7 +75,6 @@ export class Receipts extends PurchasingDetailCommonController implements OnInit
     ngAfterViewInit() {
         this.gridHelper = new GridHelper(this.dataService, this.gridContainer, this.purchaseReceiptsGenericName, this.dataGrid.getGridInstance());
         let self = this;
-
         if (this.vari) {
             this.gridConfig = this.listGridConfig();
         } else {
@@ -88,29 +86,12 @@ export class Receipts extends PurchasingDetailCommonController implements OnInit
     }
 
     listGridConfig() {
-        let self = this;
-        let gridConfig = 
-        
-        GridComponent.getGridDefaultConfig(this.gridContainer);
-
+        let gridConfig = GridComponent.getGridDefaultConfig(this.gridContainer);
         gridConfig['columns'] = this.receiptsService.getReceiptsGridColumns(this.vari[0]);
         gridConfig['columnAutoWidth'] = true;
         gridConfig['wordWrapEnabled'] = true;
-
-        // gridConfig['stateStoring'] = initGridStateStoring(this, this.gridContainer, this.purchaseReceiptsGenericName);
-        // gridConfig['onToolbarPreparing'] = (e) => getToolBarConfig(e, this, this.gridContainer, this.purchaseReceiptsGenericName, this.gridConfigList, this.vari[0]);
-        
         gridConfig.stateStoring = this.gridHelper.initGridStateStoring();
         gridConfig.toolbar = this.gridHelper.getToolBarConfig(gridConfig.columns);
         return gridConfig;
     }
-
-    // getParamBase() {
-    //     let userData = this.dataService.getUser().getUserData();
-    //     return {
-    //         "loginId":      userData.loginId,
-    //         "businessUnit": userData.businessUnit,
-    //         "partNumber":   this.partNumber
-    //     };
-    // }
 }
