@@ -1,4 +1,4 @@
-// LINT_TAG 6312904104A360A331919D45A92438193A58A8E6F187A62387CC3CBF78CC88D9
+// LINT_TAG 1C285A2BF1D0076C096E590523023D555AF98932D90939D724FB0BB3D3D2B185
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -684,6 +684,7 @@ class ShopFloorExecutionController extends ComponentController {
                 const goingToState = super.getGoingToState();
                 const goingToStateParams = super.getGoingToStateParams();
                 if (!goingToState.startsWith('app.shopfloorexecution')) {
+                    this.domain.isFromDashboard = false;
                     this.domain.clockMode = null;
                     this.domain.reloadExistingGridData = false;
                     if (!this.domain.sfeClockWarningShownOnStateChange
@@ -1789,6 +1790,9 @@ class ShopFloorExecutionController extends ComponentController {
 
     performOpStepListUpdate(self, data, selectedWorkOrderData, fromNotification,  reselect, afterCompletion, deferred) {
         let selectedOperationStepsn = ( self.domain.currentOperationInfo && self.domain.currentOperationInfo.woOperationStepRecord && self.domain.currentOperationInfo.woOperationStepRecord.stepSn ) ? self.domain.currentOperationInfo.woOperationStepRecord.stepSn : null;
+        if (!selectedOperationStepsn) {
+            selectedOperationStepsn = self.domain.selectedWorkOrderData.stepSn;
+        }
         $log.info("loadWoOperationsList: ", data);
         self.setOriginalOperationGridData();
         self.domain.opGridResults = [];
