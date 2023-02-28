@@ -74,7 +74,7 @@ export class GridView extends PurchasingDetailCommonController implements OnInit
             self.createMapSource();
         });
         $log.info('gvc:poLineList-' + this.purchasingDetailService.poLineList.length);
-        if ( !this.purchasingDetailService.listLoaded || !this.fromName.startsWith("app.suppliermanagement.angularpurchasingdetail") ) {
+        if ( !this.purchasingDetailService.listLoaded || !this.fromName.startsWith("app.suppliermanagement.purchasingdetail") ) {
             $log.info("suppliers: " + this.dataService.getUser().getUserData().suppliers.length);
             this.purchasingDetailService.getDefaultPurchaseData(this.dataService.getUser().getUserData());
         }
@@ -188,7 +188,7 @@ export class GridView extends PurchasingDetailCommonController implements OnInit
                         return rec.riPoLineItemPk == e.data.riPoLineItemPk;
                     });
                     this.getPurchaseLineData(e.data);
-                    this.uiRouter.stateService.go('app.suppliermanagement.angularpurchasingdetail.poline', {});
+                    this.uiRouter.stateService.go('app.suppliermanagement.purchasingdetail.poline', {});
                 } else {
                     setTimeout(() => {
                         this.getPurchaseLineData(e.data);

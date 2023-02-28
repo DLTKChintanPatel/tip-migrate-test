@@ -1,7 +1,6 @@
 import { Injectable } from "@angular/core";
 import { EventQueueService } from "src/sm_client/app/appEvent/event.queue.service";
 import { TabInfo } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types";
-import { CustomTabInfoListSettings, GenericCodeMaintenanceUtils } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils";
 
 export type PurchasingDetailDomainEventTypes = 'PO_RECORD_CHANGED' | 'RECORD_DELETED';
 
@@ -29,27 +28,27 @@ export class PurchasingDetailDomain extends EventQueueService<PurchasingDetailDo
         return [
             {
                 title:'QUERY',
-                url:'app.suppliermanagement.angularpurchasingdetail.querybuild',
+                url:'app.suppliermanagement.purchasingdetail.querybuild',
                 name:'tabQuery'
             },
             {
                 title:'LIST',
-                url:'app.suppliermanagement.angularpurchasingdetail.gridview',
+                url:'app.suppliermanagement.purchasingdetail.gridview',
                 name:'tabGridView',
             },
             {
                 title:'PO_LINE',
-                url:'app.suppliermanagement.angularpurchasingdetail.poline',
+                url:'app.suppliermanagement.purchasingdetail.poline',
                 name:'tabPOLine',
             },
             {
                 title:'SHIPMENTS',
-                url:'app.suppliermanagement.angularpurchasingdetail.shipments',
+                url:'app.suppliermanagement.purchasingdetail.shipments',
                 name:'tabShipments',
             },
             {
                 title:'RECEIPTS',
-                url:'app.suppliermanagement.angularpurchasingdetail.receipts',
+                url:'app.suppliermanagement.purchasingdetail.receipts',
                 name:'tabReceipts',
             },
         ]

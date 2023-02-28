@@ -45,7 +45,7 @@ export class PurchasingDetailCommonController extends BaseComponentController {
                 });
             } else {
                 this.purchasingDetailService.userCanEdit = this.userData.menuAccessMap.RIfrmRiPoLineItem2.accessType == "E";
-                this.purchasingDetailService.canDelete = this.purchasingDetailService.userCanEdit; //TODO 
+                this.purchasingDetailService.canDelete = this.purchasingDetailService.userCanEdit;
                 this.domain.dispatchEvent('PO_RECORD_CHANGED');
             }
         });
@@ -77,11 +77,4 @@ export class PurchasingDetailCommonController extends BaseComponentController {
         }
         $log.info("canSave: " + this.purchasingDetailService.canSave);
     }
-
-    // inspReqClick() {
-    //     if (this.pdService.riSetupData.poInspRequiredValidate == 'M') {
-    //         this.warningMessage = this.vari[0].CONFIRM_INSP_REQUIRED;
-    //         angular.element("#warnPoInspRequired").modal("show");
-    //     }
-    // }
 }

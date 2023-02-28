@@ -6,17 +6,15 @@ import DataService from "src/sm_client/app/common/dataservice/dataService";
 import { PurchasingDetailCommonController } from "./purchasingDetailCommon.controller";
 import { PurchasingDetailDomain } from "./purchasingDetail.domain";
 import { PurchasingDetailService } from "./purchasingDetail.service";
-import { TabInfo } from "../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types";
-import { MessageDialogBoxAngularService } from "../../../messageDialogBoxAngular/messageDialogBoxAngular.service";
-import { TipAttachmentBarComponent } from "../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
+import { TabInfo } from "../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types";
+import { MessageDialogBoxAngularService } from "../../messageDialogBoxAngular/messageDialogBoxAngular.service";
+import { TipAttachmentBarComponent } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import lodash from "lodash";
-import { GridComponent } from "../../../tipBasicComponents/grid/grid.component";
-import { GridHelper } from "../../../tipBasicComponents/grid/gridHelper.util";
-import { MESSAGE_DIALOG_BOX } from "../../../common/enums-angular";
-import { TipInfoDrilldownComponent } from "../../../common/tipInfoDrilldown/tipInfoDrilldown.component";
-import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
+import { GridComponent } from "../../tipBasicComponents/grid/grid.component";
+import { GridHelper } from "../../tipBasicComponents/grid/gridHelper.util";
+import { MESSAGE_DIALOG_BOX } from "../../common/enums-angular";
 import { PurchasingDetailAuditTrailDTO } from "src/sm_client/app/common/dataservice/dto/purchasingDetailAuditTrailDTO.model";
-import { TipGridConfig } from "../../../tipBasicComponents/grid/grid.types";
+import { TipGridConfig } from "../../tipBasicComponents/grid/grid.types";
 
 @Component({
     selector: 'purchasing-detail',
@@ -40,11 +38,6 @@ export class PurchasingDetail extends PurchasingDetailCommonController implement
     @ViewChild('poAuditTrailModal', { static: false }) poAuditTrailModal: ElementRef;
     gridHelper: GridHelper;
 
-    infoDrillDown: LazyLoadedChildHelper<TipInfoDrilldownComponent> = new LazyLoadedChildHelper();
-    @ViewChild(TipInfoDrilldownComponent) set infoDrillDownInit(element: TipInfoDrilldownComponent) {
-        this.infoDrillDown.componentSetter(element);
-    }
-
     constructor(purchasingDetailService: PurchasingDetailService, dataService: DataService, purchasingDetailDomain: PurchasingDetailDomain,
                 messageDialogBoxAngularService: MessageDialogBoxAngularService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
         super("purchasingDetail", dataService, uiRouter, purchasingDetailDomain, tipSharedService, purchasingDetailService);
@@ -54,7 +47,6 @@ export class PurchasingDetail extends PurchasingDetailCommonController implement
         this.messageDialogBoxAngularService = messageDialogBoxAngularService;
         this.uiRouter = uiRouter;
         this.vari = this.dataService.languageObject;
-        //this.hasOracleInterface = true;
         this.poAuditGridContainer = this.enums.PO_AUDIT_GRID_CONTAINER;
         this.poAuditGenericName = this.enums.PO_AUDIT_GENERIC_NAME;
         this.poAuditGridData = [];
