@@ -299,7 +299,8 @@ export class FmeIdentificationComponent extends FailureModeEffectsCommonControll
             if (this.userData.restrictSupplier && !this.isFromUIConfig) {
                 this.getDefaultContacts(this.fmeRecord);
             }
-            this.populateSupplierSiteCodes(lodash.get(this, "lookUpUIElementById.fmeSupplier.isReadOnly", false));
+            this.populateSupplierSiteCodes(this.lookUpUIElementById.has("fmeSupplier")
+                ? this.lookUpUIElementById.get("fmeSupplier").isReadOnly : false);
             this.domain.allAttachmentBarSettings = this.getAllAttachmentBarSettings();
         });
     }
@@ -349,11 +350,11 @@ export class FmeIdentificationComponent extends FailureModeEffectsCommonControll
         if (value == 'F') {
             return false;
         }
-        return value;
+        return Boolean(value);
     }
 
     setElementState(element: string, readOnlyValue: string, validateValue: string, isRequired: string, forceRequired: string) {
-        let uiElement = this.lookUpUIElementById[element];
+        let uiElement = this.lookUpUIElementById.get(element);
         if (!uiElement) {
             return;
         }
@@ -401,13 +402,13 @@ export class FmeIdentificationComponent extends FailureModeEffectsCommonControll
             uiElementsForValidation.forEach(elementId => {
                 let validationFields = uiElementsToFmeTypeValidationFields[elementId];
                 if (validationFields.lockField) {
-                    this.domain.getFmeType()[validationFields.lockField] = this.lookUpUIElementById[elementId].isLocked ? "T" : "F";
+                    this.domain.getFmeType()[validationFields.lockField] = this.lookUpUIElementById.get(elementId).isLocked ? "T" : "F";
                 }
                 if (validationFields.validationField) {
-                    this.domain.getFmeType()[validationFields.validationField] = this.lookUpUIElementById[elementId].validationType;
+                    this.domain.getFmeType()[validationFields.validationField] = this.lookUpUIElementById.get(elementId).validationType;
                 }
                 if (validationFields.forceRequiredField) {
-                    this.domain.getFmeType()[validationFields.forceRequiredField] = this.lookUpUIElementById[elementId].forceRequired;
+                    this.domain.getFmeType()[validationFields.forceRequiredField] = this.lookUpUIElementById.get(elementId).forceRequired;
                 }
             });
             this.setIsRequiredBasedOnPoNumber();
@@ -415,13 +416,13 @@ export class FmeIdentificationComponent extends FailureModeEffectsCommonControll
     }
 
     setValidationTypeBasedOnPoNumber() {
-        this.lookUpUIElementById['fmeLn'].validationType = this.lookUpUIElementById['fmePo'].validationType;
+        this.lookUpUIElementById.get('fmeLn').validationType = this.lookUpUIElementById.get('fmePo').validationType;
     }
 
     setIsRequiredBasedOnPoNumber() {
-        this.lookUpUIElementById['fmePo'].isRequired = this.domain.getFmeType().poNumberValidate == 'V';
-        this.lookUpUIElementById['fmeLn'].isRequired = this.domain.getFmeType().poNumberValidate == 'V';
-        this.lookUpUIElementById['releaseNum'].isRequired = this.domain.getFmeType().poNumberValidate == 'V';
+        this.lookUpUIElementById.get('fmePo').isRequired = this.domain.getFmeType().poNumberValidate == 'V';
+        this.lookUpUIElementById.get('fmeLn').isRequired = this.domain.getFmeType().poNumberValidate == 'V';
+        this.lookUpUIElementById.get('releaseNum').isRequired = this.domain.getFmeType().poNumberValidate == 'V';
     }
 
     loadUILayoutIdentification() {
@@ -653,12 +654,12 @@ export class FmeIdentificationComponent extends FailureModeEffectsCommonControll
                 }
             }
             this.fmeRecord.supplierList.sort();
-            this.updateSiteCode(lodash.get(this, "lookUpUIElementById.siteCode.isReadOnly", false));
+            this.updateSiteCode(this.lookUpUIElementById.has('siteCode') ? this.lookUpUIElementById.get('siteCode').isReadOnly: false);
         }
     }
 
     supplierBlurred () {
-        this.updateSiteCode(lodash.get(this, "lookUpUIElementById.siteCode.isReadOnly", false));
+        this.updateSiteCode(this.lookUpUIElementById.has('siteCode') ? this.lookUpUIElementById.get('siteCode').isReadOnly: false);
     }
 
     updateSiteCode(siteCodeReadOnly: boolean) {

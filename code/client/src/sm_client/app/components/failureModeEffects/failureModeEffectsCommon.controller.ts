@@ -566,7 +566,7 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
     isElementValid(element) {
         let isValid = true;
         if (element.isCustomElement && element.isRequired  && isNullOrEmpty(this.customElementData[element.bindValue])) {
-            this.lookUpUIElementById[element.id].drawRedBorder = true;
+            this.lookUpUIElementById.get(element.id).drawRedBorder = true;
             this.focusId = element.id;
             isValid = false;
         }
@@ -604,8 +604,8 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
 
         Object.keys(errors).forEach(key => {
             if (errors[key] == 'V' || errors[key] == 'N') {
-                if (!ignoreUiElements && this.lookUpUIElementById[key]) {
-                    this.lookUpUIElementById[key].drawRedBorder = true;
+                if (!ignoreUiElements && this.lookUpUIElementById.get(key)) {
+                    this.lookUpUIElementById.get(key).drawRedBorder = true;
                 }
                 invalidFields.push(key);
             } else {
@@ -699,10 +699,11 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
 
     updateCustomElementsValidations() {
         if (this.lookUpUIElementById) {
-            for (let key in this.lookUpUIElementById) {
-                if (this.lookUpUIElementById[key].isCustomElement) {
-                    if (this.lookUpUIElementById[key].isRequired != this.lookUpUIElementById[key].forceRequired) {
-                        this.lookUpUIElementById[key].isRequired = this.lookUpUIElementById[key].forceRequired;
+            for (let key of this.lookUpUIElementById.keys()) {
+                const element = this.lookUpUIElementById.get(key);
+                if (element.isCustomElement) {
+                    if (element.isRequired != element.forceRequired) {
+                        element.isRequired = element.forceRequired;
                         this.isCustomElementUpdated = true;
                     }
                 }
@@ -725,14 +726,14 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
         let selectedElements = selectedRow.length > 0 ? selectedRow : null;
         if (selectedElements) {
             for (let i = 0; i < selectedElements.length; i++) {
-                let duplicateElement = this.lookUpUIElementById[selectedElements[i].elementId];
+                let duplicateElement = this.lookUpUIElementById.get(selectedElements[i].elementId);
                 if (duplicateElement) {
                     this.showWarningMessage("DUPLICATE_DATA_SEGMENT_IN_TAB");
                 } else {
                     let newElementToAdd = lodash.cloneDeep(selectedElements[i]);
                     this.prepareElementToDisplay(newElementToAdd, true);
                     this.adminDrawerView.push(newElementToAdd);
-                    this.lookUpUIElementById[newElementToAdd.id] = newElementToAdd;
+                    this.lookUpUIElementById.set(newElementToAdd.id, newElementToAdd);
                     this.hasCustomElement = true;
                     this.isCustomElementUpdated = true;
                     this.updateFmeType(this);
@@ -851,9 +852,9 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
     loadCustomElementsData(fmeRecord) {
         let elementIdList = [];
         if ( this.lookUpUIElementById ) {
-            for ( let key in this.lookUpUIElementById ) {
-                if ( this.lookUpUIElementById[key] && this.lookUpUIElementById[key].isCustomElement ) {
-                    elementIdList.push( this.lookUpUIElementById[key].elementId );
+            for (let key of this.lookUpUIElementById.keys()) {
+                if (this.lookUpUIElementById.get(key).isCustomElement) {
+                    elementIdList.push(this.lookUpUIElementById.get(key).elementId);
                 }
             }
         }
@@ -882,9 +883,10 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
     assignCustomDataToElement ( dataFromDb ) {
         if ( dataFromDb && dataFromDb.length > 0 ) {
             for ( let i = 0; i < dataFromDb.length; i++ ) {
-                for ( let key in this.lookUpUIElementById ) {
-                    if ( dataFromDb[i].elementId == this.lookUpUIElementById[key].elementId ) {
-                        switch ( this.lookUpUIElementById[key].elementType ) {
+                for ( let key of this.lookUpUIElementById.keys() ) {
+                    const element = this.lookUpUIElementById.get(key);
+                    if ( dataFromDb[i].elementId == element.elementId ) {
+                        switch ( element.elementType ) {
                             case 'input':
                             case 'checkbox':
                             case 'dropdown':
@@ -896,13 +898,13 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
                                 if ( dataFromDb[i].textMtsn ) {
                                     this.getMemoTextByMtsn( dataFromDb[i].textMtsn ).then( data => {
                                         this.customElementData[ dataFromDb[i].elementId ] = data.text;
-                                        this.lookUpUIElementById[key].memoTextOriginal = lodash.cloneDeep(this.customElementData[ dataFromDb[i].elementId ]);
+                                        element.memoTextOriginal = lodash.cloneDeep(this.customElementData[ dataFromDb[i].elementId ]);
                                     });
                                 } else {
                                     this.customElementData[ dataFromDb[i].elementId ] = "";
                                 }
                                 if ( dataFromDb[i].attachmentGrp ) {
-                                    this.lookUpUIElementById[key].attachmentSettings.attachmentGrp = dataFromDb[i].attachmentGrp;
+                                    element.attachmentSettings.attachmentGrp = dataFromDb[i].attachmentGrp;
                                 }
                                 break;
                             case 'number':
@@ -942,11 +944,11 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
 
     updateRecordsToElementsRelation() {
         let elementSpecData = [];
-        for (let element in this.lookUpUIElementById) {
-            if (this.lookUpUIElementById[element].isCustomElement) {
+        for (let element of this.lookUpUIElementById.keys()) {
+            if (this.lookUpUIElementById.get(element).isCustomElement) {
                 let spec = {} as any;
-                spec.elementId = this.lookUpUIElementById[element].elementId;
-                spec.isRequired = this.lookUpUIElementById[element].isRequired ? "T" : "F";
+                spec.elementId = this.lookUpUIElementById.get(element).elementId;
+                spec.isRequired = this.lookUpUIElementById.get(element).isRequired ? "T" : "F";
                 elementSpecData.push(spec);
             }
         }
@@ -1015,8 +1017,8 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
                 if (!key.includes('ev2') && !key.includes('ev3')) {
                     let data = {} as any;
                     data.elementId = key;
-                    data.guiElementsFk = this.lookUpUIElementById[key].guiElementsPk;
-                    switch ( this.lookUpUIElementById[key].elementType ) {
+                    data.guiElementsFk = this.lookUpUIElementById.get(key).guiElementsPk;
+                    switch ( this.lookUpUIElementById.get(key).elementType ) {
                         case 'input':
                         case 'checkbox':
                         case 'dropdown':
@@ -1026,11 +1028,11 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
                         case 'textarea':
                         case 'attachmentbarWithTextarea':
                             data.memoText = this.customElementData[key];
-                            if (data.memoText != this.lookUpUIElementById[key].memoTextOriginal) {
+                            if (data.memoText != this.lookUpUIElementById.get(key).memoTextOriginal) {
                                 data.isMemoTextChanged = true;
                             }
-                            if ( this.lookUpUIElementById[key].attachmentSettings && this.lookUpUIElementById[key].attachmentSettings.attachmentGrp ) {
-                                data.attachmentGrp = this.lookUpUIElementById[key].attachmentSettings.attachmentGrp;
+                            if ( this.lookUpUIElementById.get(key).attachmentSettings && this.lookUpUIElementById.get(key).attachmentSettings.attachmentGrp ) {
+                                data.attachmentGrp = this.lookUpUIElementById.get(key).attachmentSettings.attachmentGrp;
                             }
                             break;
                         case 'number':
