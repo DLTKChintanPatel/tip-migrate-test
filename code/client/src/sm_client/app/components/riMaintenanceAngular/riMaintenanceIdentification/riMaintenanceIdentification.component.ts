@@ -41,7 +41,7 @@ import { ReceivingInspectionIdentificationService } from './riMaintenanceIdentif
 import { RiMaintenanceDomain } from '../riMaintenance.domain';
 import { RiParametersDomain } from '../../riAdministration/riParameters/riParameters.domain';
 import { uiLayoutUtils } from 'src/sm_client/app/utils/uiLayoutUtils';
-import { TipQaUiElement } from '../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
+import { TipQaUiElement, TipQaUiEvent } from '../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
 import { TipUiSortableOptions } from '../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component';
 import { PoNumberFindFormComponent } from '../../common/findFormAngular/poNumberFindForm/poNumberFindForm.component';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
@@ -2810,11 +2810,9 @@ export class RiMaintenanceIdentification extends RiMaintenanceCommonController i
         }
     }
 
-    openZoomMemoForm(element) {
+    openZoomMemoForm: TipQaUiEvent = (e, element) => {
         this.zoomElement = element;
-        // angular.element("#zoomMemo").modal("show");
-        this.zoomMemoForm.openZoomMemoForm(element)
-
+        this.zoomMemoForm.openZoomMemoForm(element);
     }
 
     updateSerialList(data) {

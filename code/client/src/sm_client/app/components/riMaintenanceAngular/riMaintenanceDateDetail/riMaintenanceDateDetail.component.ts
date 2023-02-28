@@ -63,6 +63,7 @@ import { dateToFrmtDateDetailed} from 'src/sm_client/app/utils/dateUtils';
 import { TipUiSortableOptions } from '../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component';
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { MessageDialogBoxAngularService } from '../../messageDialogBoxAngular/messageDialogBoxAngular.service';
+import { SrReceiver } from 'src/sm_client/app/common/dataservice/domain/srReceiver.model';
 
 @Component({
     templateUrl: './riMaintenanceDateDetail.html',
@@ -78,14 +79,14 @@ export class RiMaintenanceDateDetail extends RiMaintenanceCommonController imple
     riMaintenanceDateDetailListGridContainer: string;
     riMaintenanceDateDetailListGenericName: string;
     riMaintenanceDateDetailListGridConfig: TipGridConfig<any>;
-    riMaintenanceDateDetailListData: any[] = [];
-    currentDateDetailGridResults: any[] = [];
-    currentSelectedDateDetail: any = {};
+    riMaintenanceDateDetailListData:  SrReceiver[] = [];
+    currentDateDetailGridResults:  SrReceiver[] = [];
+    currentSelectedDateDetail:  SrReceiver = {};
     currentDateDetailIndex: number;
-    editedDateDetail: any;
+    editedDateDetail: SrReceiver;
     isRecordCreating: boolean;
     commentsSaved: boolean;
-    origDateDetail: any;
+    origDateDetail: SrReceiver;
     usedLotQty: number;
     isFromRiUIConfig: boolean;
     editAccessBasedOnModuleSetup: boolean;

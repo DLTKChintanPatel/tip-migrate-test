@@ -4,7 +4,7 @@ import { FormsModule } from "@angular/forms";
 import { CommonModule } from '@angular/common';
 import { GridModule } from "../../tipBasicComponents/grid/grid.module";
 import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
-import { DxCheckBoxModule } from "devextreme-angular";
+import { DxCheckBoxModule, DxNumberBoxModule, DxTextBoxModule } from "devextreme-angular";
 
 import { RiMaintenanceTraceableCodesState } from "./riMaintenanceTraceableCodes.state";
 import { ReceivingInspectionTraceableCodes } from "./riMaintenanceTraceableCodes.component";
@@ -26,7 +26,9 @@ import { RiMaintenanceSerialNumberModule } from "../riMaintenanceSerialNumber/ri
         TipAttributeDirectivesModule,
         DxCheckBoxModule,
         ManufacturerFindFormModule,
-        RiMaintenanceSerialNumberModule
+        RiMaintenanceSerialNumberModule,
+        DxTextBoxModule,
+        DxNumberBoxModule,
        
     ],
     declarations: [ReceivingInspectionTraceableCodes]

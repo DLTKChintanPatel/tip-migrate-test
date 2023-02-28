@@ -32,12 +32,23 @@
         </div>
     </div>
     <div class="row">
-        <!-- <div class="col-sm-12">
-            <div id="clauseCodeNotesContainer" dx-html-editor="getEditorConfig()"
-            (focus)="helpModalListener(vari[0].CLAUSE_ID_NOTES, 'Clause_ID_Notes', '2fb81a222fa11e14408017722a5e13bc0f7188e26bd6082a6600723de422e780:0')"></div>
-            <attachmentbar id="clauseCodeToolbar" class="dropdown" settings="clauseCodeAttachmentSettings" save-parent="dmTemplateAttachmentSaveEvent(attachmentGrp)"
-            [disabled]="!domain.currentSelectedRecord" (focus)="helpModalListener(vari[0].CLAUSE_ID_NOTES, 'Clause_ID_Notes', '2fb81a222fa11e14408017722a5e13bc0f7188e26bd6082a6600723de422e780:1')"></attachmentbar>
-        </div> -->
+        <div class="col-sm-12">
+            <div id="clauseCodeNotesContainer">
+                <dx-html-editor
+                    #clauseCodeNotes
+                    [(value)]="clauseCodeCommentsModel"
+                    [readOnly] = "true"
+                    (onFocusIn)="helpModalListener(vari[0].CLAUSE_ID_NOTES, 'Clause_ID_Notes')">
+                </dx-html-editor>
+            </div>
+            <tip-attachment-bar 
+            #clauseCodeToolbar 
+            [vari]="vari"
+            [(settings)]="clauseCodeAttachmentSettings" 
+           
+            (onFocusIn)="helpModalListener(vari[0].CLAUSE_ID_NOTES, 'Clause_ID_Notes')">
+            </tip-attachment-bar>
+        </div>
     </div>
 </div>
 

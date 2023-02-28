@@ -233,6 +233,7 @@ export class RiMaintenanceList extends RiMaintenanceCommonController implements 
             if (e.selectedRowsData.length > 0) {
                 this.domain.currentSelectedRI = e.selectedRowsData[0];
                 this.domain.currentRIIndex = this.domain.currentRiMaintenanceGridResults.indexOf(e.selectedRowsData[0]);
+                super.initializeRiRecord();
             } else {
                 this.clearGridSelection();
             }

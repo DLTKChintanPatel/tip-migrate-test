@@ -48,7 +48,7 @@ export class RiMaintenanceClauseCodeComponent extends RiMaintenanceCommonControl
     originalClauseCodeData:any;
     @ViewChild(GridComponent) dataGrid: GridComponent;
     @ViewChild("clauseCodeToolbar") clauseCodeAttachmentComponent: TipAttachmentBarComponent;
-    @ViewChild("clauseCodeNotesContainer") clauseCodeHtmlEditor: DxHtmlEditorComponent;
+    @ViewChild("clauseCodeNotes") clauseCodeHtmlEditor: DxHtmlEditorComponent;
     gridHelper: GridHelper;
     gridDataSource: TipGridDataSource<any>;
     riMaintenanceClauseCodeListGridConfig: TipGridConfig<any>;
@@ -90,8 +90,8 @@ export class RiMaintenanceClauseCodeComponent extends RiMaintenanceCommonControl
         super.onDestroy();
     }
     ngAfterViewInit(): void {
-        //this.initializeAttachment();
-       // this.getEditorConfig();
+        this.initializeAttachment();
+        this.getEditorConfig();
         this.gridHelper = new GridHelper(this.dataService, this.riMaintenanceClauseCodeListGridContainer, this.riMaintenanceClauseCodeListGenericName, this.dataGrid.getGridInstance());
         this.gridDataSource = new TipGridDataSource(
             this.domain.getOriginalClauseCodeGridData.bind(this.domain),
@@ -157,42 +157,7 @@ export class RiMaintenanceClauseCodeComponent extends RiMaintenanceCommonControl
                 changeRecordSelection: this.setClauseCodeAfterSorting.bind(this),
             });
         }
-        //     if (this.riMaintenanceClauseCodeListData.length > 0) {
-        //         let filter = dataGrid.getCombinedFilter();
-        //         $log.info('filter', filter);
-        //         let sortOptions = dataGrid.getDataSource().sort();
-
-        //         let lastSelectedRow = this.currentSelectedClauseCode;
-        //         let keys = dataGrid.getSelectedRowKeys();
-        //         if (keys.length == 0 && (lastSelectedRow == null || angular.equals(lastSelectedRow, {}))) {
-        //             e.component.selectRowsByIndexes(0);
-        //             this.riMaintenanceClauseCodeData = e.component.getSelectedRowsData()[0];
-        //             if (this.riMaintenanceClauseCodeData) {
-        //                 this.currentSelectedClauseCode = this.riMaintenanceClauseCodeData;
-        //             }
-        //         } else if (lastSelectedRow) {
-        //             this.changeSelectedRow();
-        //         }
-
-        //         this.mapSource.filter(filter ? filter : null);
-        //         this.mapSource.sort(sortOptions ? sortOptions : null);
-
-        //         this.currentClauseCodeGridResults = this.mapSource.store()._array;
-
-        //         if (filter || sortOptions) {
-        //             this.mapSource.load()
-        //                 .done((items) => {
-        //                     $log.info('My filtered datasource', items);
-        //                     this.currentClauseCodeGridResults = items;
-        //                     if (!this.firstLoad) {
-        //                         this.setClauseCode(this.currentClauseCodeGridResults[0]);
-        //                     } else {
-        //                         this.firstLoad = false;
-        //                     }
-        //                 });
-        //         }
-        //     }
-         };
+        };
         gridConfig.onRowClick = (e) => {
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 this.setClauseCode(e.data);
@@ -211,10 +176,7 @@ export class RiMaintenanceClauseCodeComponent extends RiMaintenanceCommonControl
                 this.setupAttachBars(this.clauseCodeAttachmentSettings);
             }
         };
-        // gridConfig.stateStoring = initGridStateStoring( self, self.riMaintenanceClauseCodeListGridContainer, self.riMaintenanceClauseCodeListGenericName );
-        // gridConfig.onToolbarPreparing = ( e ) => {
-        //     getToolBarConfig( e, self, self.riMaintenanceClauseCodeListGridContainer, self.riMaintenanceClauseCodeListGenericName, self.gridConfigList, self.vari[0]);
-        // };
+    
         gridConfig.stateStoring = this.gridHelper.initGridStateStoring();
         gridConfig.toolbar = this.gridHelper.getToolBarConfig(gridConfig.columns);
         return gridConfig;

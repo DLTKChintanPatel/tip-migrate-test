@@ -21,6 +21,8 @@ import { ElementRef, Injectable } from '@angular/core';
 import { TipAttachmentBarComponent } from '../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
 import { ReceivingInspectionRecordDTO } from '../../common/dataservice/dto/receivingInspectionRecordDTO.model';
+import { RiTransact } from '../../common/dataservice/domain/riTransact.model';
+import { RIIdentificationRecordDTO } from '../../common/dataservice/dto/rIIdentificationRecordDTO.model';
 export type RiMaintenanceDomainEventTypes = "UPDATE_LANG" | "RI_MAINTENANCE_RECORD_CHANGED" | "CANCEL_RI_MAINTENANCE_CHANGES" | "RI_MAINTENANCE_RECORD_DELETED" | "RI_MAINTENANCE_INITIALIZE_LAYOUT"
                                               |"RELOAD_CRITERIA_TAB" | "RI_MAINTENANCE_RECORD_CHANGED";
 @Injectable({
@@ -54,7 +56,7 @@ export class RiMaintenanceDomain extends EventQueueService<RiMaintenanceDomainEv
     currentSelectedRI:ReceivingInspectionRecordDTO;
     RIIdentDeliveryDateDetailListData:any;
     riIdentRec:any;
-    modifiedRiIdentRec:any;
+    modifiedRiIdentRec:RIIdentificationRecordDTO;
     drawRedBorderRiIdent:any;
     actualCriteriaGridData:any;
     RICriteriaListData:any;
@@ -117,9 +119,9 @@ export class RiMaintenanceDomain extends EventQueueService<RiMaintenanceDomainEv
     currentClauseCodeGridResults:any;
 
     //Traceable Code
-    currentSelectedTraceableCode:any;
-    currentTraceableCodesGridResults:any;
-    riMaintenanceTraceableCodesListData:any;
+    currentSelectedTraceableCode:RiTransact;
+    currentTraceableCodesGridResults:RiTransact[];
+    riMaintenanceTraceableCodesListData:RiTransact[];
     currentTraceableCodesIndex : number;
     constructor() {
         super();
@@ -395,10 +397,10 @@ export class RiMaintenanceDomain extends EventQueueService<RiMaintenanceDomainEv
     getCurrentTraceableRecordIndex(){
         return this.currentTraceableCodesIndex;
     }
-    setCurrentTraceableGridResults(data){
+    setCurrentTraceableGridResults(data: RiTransact[]){
         this.currentTraceableCodesGridResults=data;
     }
-    setCurrentTraceableRecord(data){
+    setCurrentTraceableRecord(data: RiTransact){
         this.currentSelectedTraceableCode=data;
     }
     setCurrentTraceableRecordIndex(index){

@@ -13,6 +13,7 @@ import { TipGridConfig } from '../../tipBasicComponents/grid/grid.types';
 import lodash from 'lodash';
 import { getSerialsFromFile } from 'src/sm_client/app/utils/fileReadUtils';
 import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
+import { RiTransact } from 'src/sm_client/app/common/dataservice/domain/riTransact.model';
 let childScope;
 @Component({
     selector: 'tip-ri-maintenance-serial-number',
@@ -26,11 +27,11 @@ export class RiMaintenanceSerialNumber extends  RiMaintenanceCommonController im
     @Output() confirmModalNoEvent = new EventEmitter<any>();
     @Output() warningModalOkEvent = new EventEmitter<any>();
     serialNumberParams:any;
-    currentSelectedSNRecord:any;
+    currentSelectedSNRecord:RiTransact;
     RISerialGridContainer:string;
     fromState:string;
     stateParams:any;
-    RISerialData:any;
+    RISerialData:RiTransact[];
     serialGridConfig:TipGridConfig<any>;
     invalidSerialRange:boolean;
     invalidInput:boolean;
@@ -85,7 +86,7 @@ export class RiMaintenanceSerialNumber extends  RiMaintenanceCommonController im
     clickOK() {
         if (this.validateSerialList()) {
            // this.parentscope[this.saveevent](lodash.cloneDeep(this.RISerialData));
-           this.saveEvent.emit(lodash.cloneDeep(this.RISerialData));
+           this.saveEvent.emit(this.RISerialData);
         }
     }
 

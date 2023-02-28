@@ -1,5 +1,5 @@
 <!--Trace by Serial model -->
-<div class="modal" id="rimaintenanceserialnumber" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<div class="modal" #rimaintenanceserialnumber id="rimaintenanceserialnumber" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-header">
@@ -107,7 +107,7 @@
                 </button>
                 <button type="button" class="btn btn-primary" attr.title="{{vari[0].OK }}"
                     (click)="clickOK()">
-                    <div class="fixed-length" style="width: 30px;">{{ vari[0].OK }}</div>
+                    <div class="fixed-length" data-dismiss="modal" style="width: 30px;">{{ vari[0].OK }}</div>
                 </button>
             </div>
         </div>

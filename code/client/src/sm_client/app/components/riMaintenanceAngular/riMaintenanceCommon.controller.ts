@@ -16,10 +16,14 @@ import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from '../../util
 import { DxHtmlEditorComponent } from 'devextreme-angular/ui/html-editor';
 import ValueChangedEvent = DevExpress.ui.dxAutocomplete.ValueChangedEvent;
 import DevExpress from 'devextreme';
+import { RiTransact } from '../../common/dataservice/domain/riTransact.model';
+import { RiPoLineItem } from '../../common/dataservice/domain/riPoLineItem.model';
+import { RiClauseDTO } from '../../common/dataservice/dto/riClauseDTO.model';
+import { RiTransactDTO } from '../../common/dataservice/dto/riTransactDTO.model';
 export class RiMaintenanceCommonController extends BaseComponentController {
     domain: RiMaintenanceDomain;
     saveFunction:Function;
-    transactList:any[];
+    transactList:RiTransactDTO[];
     userAcceptedWarnings:string[];
     keyDataGridContainer:string;
     riMaintenanceService: ReceivingMaintenanceService;
@@ -38,13 +42,13 @@ export class RiMaintenanceCommonController extends BaseComponentController {
     riMaintenanceModifyKeyResultRowData:any;
     currentKeyDataResults:any[];
     clauseIdNotesText:any;
-    riPoLineItem:any;
+    riPoLineItem:RiPoLineItem;
     poLineHeaderText:any;
     poLineText:any;
     disableAttachSettings:any;
-    clauseList:any[];
+    clauseList:RiClauseDTO[];
     fromKeyData:boolean;
-    purchasingDetailsConfig:any;
+    purchasingDetailsConfig:TipGridConfig<any>;
     RIPurchasingDetailsGridContainer:string;
    
     constructor(name, receivingInspectionService: ReceivingMaintenanceService,
