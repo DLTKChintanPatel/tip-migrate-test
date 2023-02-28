@@ -683,4 +683,9 @@ export class RskProcessingComponent extends RiskManagementCommonController imple
             uiLayoutUtils.disableValidationIcons(this.standardView);
         }
     }
+
+    openAddDataSegment(): void {
+        this.dataSegmentFindForm.loadComponent()
+            .then(element => super.addDataSegment(element))
+    }
 }

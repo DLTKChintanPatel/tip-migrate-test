@@ -4,12 +4,32 @@
 
 import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from "@angular/core";
 import lodash from "lodash";
+import { CaVoidDataRequestDTO } from "src/sm_client/app/common/dataservice/dto/caVoidDataRequestDTO.model";
+import { FindFormProjectListRequestDTO } from "src/sm_client/app/common/dataservice/dto/findFormProjectListRequestDTO.model";
+import { InfoDrilldownRequestDTO } from "src/sm_client/app/common/dataservice/dto/infoDrilldownRequestDTO.model";
+import { RskCreateOrUpdateRequestDTO } from "src/sm_client/app/common/dataservice/dto/rskCreateOrUpdateRequestDTO.model";
+import { SaveLayoutRequestDTO } from "src/sm_client/app/common/dataservice/dto/saveLayoutRequestDTO.model";
 import { NotificationService } from "src/sm_client/app/common/notification/notification.svc";
+import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import { objectIsEmpty } from "src/sm_client/app/utils/objectUtils";
+import { frmtDateToDate } from "src/sm_client/app/utils/dateUtils";
+import { isNullOrEmpty, isNullOrEmptyZeroAsNotNull, objectIsEmpty } from "src/sm_client/app/utils/objectUtils";
 import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
 import { uiLayoutUtils } from "src/sm_client/app/utils/uiLayoutUtils";
+import { AlternatePartFindFormComponent, AlternatePartFindFormEvent } from "../../common/findFormAngular/alternatePartFindForm/alternatePartFindForm.component";
+import { ContractFindFormComponent, ContractFindFormEvent } from "../../common/findFormAngular/contractFindForm/contractFindForm.component";
+import { CustomerFindFormComponent, CustomerFindFormEvent } from "../../common/findFormAngular/customerFindForm/customerFindForm.component";
+import { DataSegmentFindFormComponent } from "../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component";
+import { LoginIdFindFormComponent, LoginIdFindFormEvent } from "../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component";
+import { PartNumberFindFormComponent, PartNumberFindFormEvent } from "../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component";
+import { PoNumberFindFormComponent, PoNumberFindFormEvent } from "../../common/findFormAngular/poNumberFindForm/poNumberFindForm.component";
+import { ProductGroupFindFormComponent, ProductGroupFindFormEvent } from "../../common/findFormAngular/productGroupFindForm/productGroupFindForm.component";
+import { ProductSubGroupFindFormComponent, ProductSubGroupFindFormEvent } from "../../common/findFormAngular/productSubGroupFindForm/productSubGroupFindForm.component";
+import { ProgramFindFormComponent, ProgramFindFormEvent } from "../../common/findFormAngular/programFindForm/programFindForm.component";
+import { ProjectFindFormComponent, ProjectFindFormEvent } from "../../common/findFormAngular/projectFindForm/projectFindForm.component";
+import { SupplierFindFormComponent, SupplierFindFormEvent } from "../../common/findFormAngular/supplierFindForm/supplierFindForm.component";
 import { TipInfoDrilldownComponent } from "../../common/tipInfoDrilldown/tipInfoDrilldown.component";
+import { TipAdminUiDrawerComponent } from "../../tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.component";
 import { TipQaUiComponent } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.component";
 import { TipQaUiElement } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
 import { TipUiSortableOptions } from "../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component";
@@ -17,6 +37,7 @@ import { RiskManagementDomain } from "../riskManagement.domian";
 import { RiskManagementService } from "../riskManagement.svc";
 import { RiskManagementCommonController } from "../riskManagementCommon.controller";
 import {  RskIdentificationService1 } from "./rskIdentification1.svc";
+import $log from 'hlog';
 
 // }
 type RskTypeValidationField = { lockField: string; validationField: string; requiredField: string; forceRequiredField: string; }
@@ -36,10 +57,65 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
     receiving: boolean;
     updating: boolean;
     rskRecord: any;
+    rskTypeDomain: any;
+    isOwnerValid: boolean;
     @ViewChild(TipInfoDrilldownComponent) set infoDrillDownFormInit(element: TipInfoDrilldownComponent) {
         this.domain.infoDrillDown.componentSetter(element);
     }
     @ViewChildren(TipQaUiComponent) elementComponentList: QueryList<TipQaUiComponent>;
+    poNumberFindForm = new LazyLoadedChildHelper<PoNumberFindFormComponent>();
+    @ViewChild(PoNumberFindFormComponent) set poNumberFindFormInit(element: PoNumberFindFormComponent) {
+        this.poNumberFindForm.componentSetter(element);
+    }
+    alternateFindForm = new LazyLoadedChildHelper<AlternatePartFindFormComponent>();
+    @ViewChild(AlternatePartFindFormComponent) set alternateFindFormInit(element: AlternatePartFindFormComponent) {
+        this.alternateFindForm.componentSetter(element);
+    }
+    partNumberFindForm = new LazyLoadedChildHelper<PartNumberFindFormComponent>();
+    @ViewChild(PartNumberFindFormComponent) set partNumberFindFormInit(element: PartNumberFindFormComponent) {
+        this.partNumberFindForm.componentSetter(element);
+    }
+    productGroupFindForm = new LazyLoadedChildHelper<ProductGroupFindFormComponent>();
+    @ViewChild(ProductGroupFindFormComponent) set productGroupFindFormInit(element: ProductGroupFindFormComponent) {
+        this.productGroupFindForm.componentSetter(element);
+    }
+    productSubGroupFindForm = new LazyLoadedChildHelper<ProductSubGroupFindFormComponent>();
+    @ViewChild(ProductSubGroupFindFormComponent) set productSubGroupFindFormInit(element: ProductSubGroupFindFormComponent) {
+        this.productSubGroupFindForm.componentSetter(element);
+    }
+    contractFindForm = new LazyLoadedChildHelper<ContractFindFormComponent>();
+    @ViewChild(ContractFindFormComponent) set contractFindFormInit(element: ContractFindFormComponent) {
+        this.contractFindForm.componentSetter(element);
+    }
+    projectFindFormComponent = new LazyLoadedChildHelper<ProjectFindFormComponent>();
+    @ViewChild(ProjectFindFormComponent) set projectFindFormInit(element: ProjectFindFormComponent) {
+        this.projectFindFormComponent.componentSetter(element);
+    }
+    programFindForm = new LazyLoadedChildHelper<ProgramFindFormComponent>();
+    @ViewChild(ProgramFindFormComponent) set programFindFormInit(element: ProgramFindFormComponent) {
+        this.programFindForm.componentSetter(element);
+    }
+    customerFindForm = new LazyLoadedChildHelper<CustomerFindFormComponent>();
+    @ViewChild(CustomerFindFormComponent) set customerFindFormInit(element: CustomerFindFormComponent) {
+        this.customerFindForm.componentSetter(element);
+    }
+    loginIdFindForm = new LazyLoadedChildHelper<LoginIdFindFormComponent>();
+    @ViewChild(LoginIdFindFormComponent) set loginIdFindFormInit(element: LoginIdFindFormComponent) {
+        this.loginIdFindForm.componentSetter(element);
+    }
+    supplierFindForm = new LazyLoadedChildHelper<SupplierFindFormComponent>();
+    @ViewChild(SupplierFindFormComponent) set supplierFindFormInit(element: SupplierFindFormComponent) {
+        this.supplierFindForm.componentSetter(element);
+    }
+    dataSegmentFindForm = new LazyLoadedChildHelper<DataSegmentFindFormComponent>();
+    @ViewChild(DataSegmentFindFormComponent) set dataSegmentFindFormInit(element: DataSegmentFindFormComponent) {
+        this.dataSegmentFindForm.componentSetter(element);
+    }
+    @ViewChild(TipAdminUiDrawerComponent) set adminUiDrawerInit(element: TipAdminUiDrawerComponent) {
+        if(element) {
+            element.handleAdminUIPaneOpenClose('RSKIdentificationParentId', false);
+        }
+    }
 
     constructor( public domain: RiskManagementDomain, public tipSharedService: TipSharedService, public rskIdentificationService: RskIdentificationService1,
         public notificationService: NotificationService, public changeManagementService: RiskManagementService) { //public rskTypeDomain: any) {
@@ -57,6 +133,53 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
 
     ngOnInit(): void {
         super.onInit();
+        if (this.uiRouter.globals.current.name?.includes('rsktypeuiconfig')) {
+            this.isFromUIConfig = true;
+            this.domain.clear();
+            this.rskRecord = {};
+            this.domain.setRskType(this.rskTypeDomain.currentSelectedRecord);
+            this.setLanguageFromUiConfiguration();
+        }
+
+        this.subscribeToEventQueueService(this.domain, "CREATE_RSK", () => {
+            this.initializeRskIdentificationFields();
+        });
+
+        this.subscribeToEventQueueService(this.domain, "MAKE_SCREEN_VIEW_ONLY", () => {
+            this.setScreenViewOnly();
+        });
+
+        this.subscribeToEventQueueService(this.domain, "SAVE_RSK", () => {
+            this.saveData(false);
+        });
+
+        this.subscribeToEventQueueService(this.domain, "RSK_RECORD_CHANGED", () => {
+            this.subscribeForRecordLockNotification();
+            this.initializeRskIdentificationFields();
+        });
+
+        this.subscribeToEventQueueService(this.rskTypeDomain, "RSK_TYPE_RECORD_CHANGED", (recordSaved) => {
+            this.domain.setRskType(this.rskTypeDomain.currentSelectedRecord);
+            if (recordSaved.payload) {
+                this.saveConfiguration();
+            } else {
+                this.initializeUILayout();
+            }
+        });
+
+        this.subscribeToEventQueueService(this.rskTypeDomain, "CANCEL_RSK_TYPE_CHANGES", () => {
+            this.domain.setRskType(this.rskTypeDomain.currentSelectedRecord);
+            this.initializeUILayout();
+        });
+
+        this.subscribeToEventQueueService(this.rskTypeDomain, "UI_CONFIG_LANGUAGE_CHANGED", () => {
+            this.setLanguageFromUiConfiguration();
+        });
+
+        this.subscribeToEventQueueService(this.rskTypeDomain, "RSK_SHOW_HISTORY_CHANGED", () => {
+            this.domain.setRskType(this.rskTypeDomain.currentSelectedRecord);
+            this.initializeUILayout();
+        });
     }
 
     ngOnDestroy(): void {
@@ -64,9 +187,9 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
     }
 
     ngAfterViewInit(): void {
-        
+        this.initializeRskIdentificationFields();
     }
-/*
+
     initializeUILayout(): void {
         this.loadUILayoutIdentification().then(() => {
             this.initUISortingOptions();
@@ -112,37 +235,11 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
         return this.isFromUIConfig || this.isScreenReadOnly() || this.rskRecord.rskStatus != 'NEW';
     }
 
-    getRskRecordForIdentification() {
-        let promise = Promise.resolve();
-        if (this.rsksn) {
-            let params = {
-                "rsksn":        this.rsksn,
-                "businessUnit": this.userData.businessUnit
-            };
-            promise = firstValueFrom(this.getRskData(params)).then(data => {
-                if ( data.message ) {
-                    this.showWarningMessage(data.message);
-                } else if ( data.rskRecord ) {
-                    this.domain.setRskRecord(data.rskRecord);
-                    this.domain.setRskType(data.rskType);
-                    this.domain.getRskRecordAdditionalInfo();
-                    this.setRskDataInScreen(data);
-                    this.getPotentialAreasOfImpactList();
-                    this.rskRecord = lodash.cloneDeep(this.domain.getRskRecord());
-                }
-            });
-        } else {
-            this.rskRecord = lodash.cloneDeep(this.domain.getRskRecord() ? this.domain.getRskRecord() : {});
-        }
-        return promise;
-    }
-
     getCombinedArrayOfAllSection(): any {
         return [ this.adminDrawerView, this.criticalView, this.partView, this.standardView ];
     }
-*/
+
     /** Disable and enable field based on RSK type */
-    /*
     enableDisableField(): void {
         if (this.domain.getRskType()) {
             let uiElementsToEnableDisableFields = this.getUiElementsToRskTypeValidationFields();
@@ -207,8 +304,8 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
 
     assignTypeCodeChangeEvent(): void {
         uiLayoutUtils.assignTypeCodeChangeEvent(this.getCombinedArrayOfAllSection(), this.updateRskType);
-    } */
-/*
+    } 
+
     updateRskType(scope) {
         let self = scope;
         if (self.isWebAdminAndFromUiConfig() && (self.rskTypeDomain && !self.rskTypeDomain.isFieldReadOnly)) {
@@ -234,17 +331,17 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
         }
     }
 
-    setValidationTypeBasedOnPoNumber (self) {
-        self.lookUpUIElementById['rskLn'].validationType = self.lookUpUIElementById['rskPo'].validationType;
+    setValidationTypeBasedOnPoNumber (self): void {
+        self.lookUpUIElementById.get('rskLn').validationType = self.lookUpUIElementById['rskPo'].validationType;
     }
 
-    setIsRequiredBasedOnPoNumber(self) {
-        self.lookUpUIElementById.rskPo.isRequired = self.domain.getRskType().poNumberValidate == 'V';
-        self.lookUpUIElementById.rskLn.isRequired = self.domain.getRskType().poNumberValidate == 'V';
-        self.lookUpUIElementById.releaseNum.isRequired = self.domain.getRskType().poNumberValidate == 'V';
+    setIsRequiredBasedOnPoNumber(self): void {
+        self.lookUpUIElementById.get("rskPo").isRequired = self.domain.getRskType().poNumberValidate == 'V';
+        self.lookUpUIElementById.get("rskLn").isRequired = self.domain.getRskType().poNumberValidate == 'V';
+        self.lookUpUIElementById.get("releaseNum").isRequired = self.domain.getRskType().poNumberValidate == 'V';
     }
 
-    loadUILayoutIdentification() {
+    loadUILayoutIdentification(): Promise<any> {
         this.defaultUiFields();
         if (!objectIsEmpty(this.domain.getRskType()) && this.domain.getRskType().typeRev) {
             return this.loadCustomElements().then(() => {
@@ -271,31 +368,31 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
         return Promise.resolve();
     }
 
-    processUILayoutString(uiLayoutObj) {
-        let allSavedElements = super.createAndLoadLookUpMap([ uiLayoutObj.adminDrawerView, uiLayoutObj.partView, uiLayoutObj.criticalView, uiLayoutObj.standardView ]);
-        let allDefaultElements = super.createAndLoadLookUpMap([ this.adminDrawerView, this.partView, this.criticalView, this.standardView ]);
+    processUILayoutString(uiLayoutObj): void {
+        let allSavedElements = uiLayoutUtils.createAndLoadLookUpMap([ uiLayoutObj.adminDrawerView, uiLayoutObj.partView, uiLayoutObj.criticalView, uiLayoutObj.standardView ]);
+        let allDefaultElements = uiLayoutUtils.createAndLoadLookUpMap([ this.adminDrawerView, this.partView, this.criticalView, this.standardView ]);
         let viewList = [ 'adminDrawerView', 'partView', 'criticalView', 'standardView' ];
         viewList.forEach(item => {
             this.mergeUiLayout(item, uiLayoutObj, allSavedElements, allDefaultElements);
         });
     }
 
-    mergeUiLayout(viewName, uiLayoutObj, allSavedElements, allDefaultElements) {
+    mergeUiLayout(viewName: string, uiLayoutObj, allSavedElements: Map<string|number, TipQaUiElement>, allDefaultElements: Map<string|number, TipQaUiElement>) {
         if (uiLayoutObj[viewName]) {
-            this[viewName] = super.mergeUiLayout(uiLayoutObj[viewName], this[viewName], allSavedElements, allDefaultElements);
+            this[viewName] = uiLayoutUtils.mergeUiLayout(uiLayoutObj[viewName], this[viewName], allSavedElements, allDefaultElements);
         }
     }
 
-    saveConfiguration() {
+    saveConfiguration(): void {
         this.updateRecordsToElementsRelation();
-        let adminDrawerView = this.getViewWithoutDataSources(this.adminDrawerView);
-        let partView = this.getViewWithoutDataSources(this.partView);
-        let criticalView = this.getViewWithoutDataSources(this.criticalView);
-        let standardView = this.getViewWithoutDataSources(this.standardView);
+        let adminDrawerView = uiLayoutUtils.getViewWithoutDataSources(this.adminDrawerView);
+        let partView = uiLayoutUtils.getViewWithoutDataSources(this.partView);
+        let criticalView = uiLayoutUtils.getViewWithoutDataSources(this.criticalView);
+        let standardView = uiLayoutUtils.getViewWithoutDataSources(this.standardView);
         let uiLayout = { "adminDrawerView": adminDrawerView, "partView": partView, "criticalView": criticalView, "standardView": standardView };
-        let uiLayoutString = angular.toJson(uiLayout);
+        let uiLayoutString = JSON.stringify(uiLayout);
 
-        let params = {
+        let params: SaveLayoutRequestDTO = {
             "loginId":      this.userData.loginId,
             "screenName":   this.name,
             "typeCode":     this.domain.getRskType().type,
@@ -311,11 +408,8 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
         });
     }
 
-    getSortableOptionsProperties(viewName) {
+    getSortableOptionsProperties(viewName: string): TipUiSortableOptions {
         return {
-            "connectWith": '#RSKIdentificationParentId .tipitem',
-            'ui-floating': true,
-            "helper":      'clone',
             "receive":     () => {
                 this.receiving = true;
             },
@@ -340,7 +434,7 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
         };
     }
 
-    disableSortableOptions() {
+    disableSortableOptions(): void {
         this.sortableOptionsAdminDrawer = {
             "disabled": true
         };
@@ -355,7 +449,7 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
         };
     }
 
-    initUISortingOptions() {
+    initUISortingOptions(): void {
         this.sortableOptionsAdminDrawer = this.getSortableOptionsProperties('adminDrawerView');
         this.sortableOptionsCriticalView = this.getSortableOptionsProperties('criticalView');
         this.sortableOptionsPartView = this.getSortableOptionsProperties('partView');
@@ -363,30 +457,48 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
         if (!this.isWebAdminAndFromUiConfig() || this.isViewOnlyUIConfig() || (this.rskTypeDomain && this.rskTypeDomain.isFieldReadOnly)) {
             this.disableSortableOptions();
         }
-    } */
+    } 
 
     /* Set all fields of the scrren in view only mode */
-    /*
-    setScreenViewOnly() {
+    setScreenViewOnly(): void {
         super.setScreenViewOnly(this.getCombinedArrayOfAllSection());
     }
 
-    initializeRskIdentificationFields() {
-        this.getRskRecordForIdentification().then(()=>{
+    initializeRskIdentificationFields(): void {
+        if (this.rsksn) {
+            let params = {
+                "rsksn":        this.rsksn,
+                "businessUnit": this.userData.businessUnit
+            };
+            this.getRskData(params).subscribe(data => {
+                if ( data.message ) {
+                    this.showWarningMessage(data.message);
+                } else if ( data.rskRecord ) {
+                    this.domain.setRskRecord(data.rskRecord);
+                    this.domain.setRskType(data.rskType);
+                    this.domain.getRskRecordAdditionalInfo();
+                    this.setRskDataInScreen(data);
+                    this.getPotentialAreasOfImpactList();
+                    this.rskRecord = lodash.cloneDeep(this.domain.getRskRecord());
+                    this.initializeUILayout();
+                }
+            });
+        } 
+        else {
             if (this.domain.isRskCreating) {
                 this.setDefaultValues();
             }
             this.initializeUILayout();
-        });
+        };
     }
 
-    setDefaultValues() {
+    setDefaultValues(): void {
         if (this.domain.isRskCreating) {
             this.dataService.getCurrentDBTime()
                 .then(result => result.data)
                 .then(data => {
                     if (data.currentDate) {
-                        this.rskRecord.rskDateCreat = this.frmtDateToDate(data.currentDate);
+                        this.rskRecord.rskDateCreat = frmtDateToDate(data.currentDate);
                     }
                 });
             this.rskRecord.rskInspector = this.userData.loginId;
@@ -395,15 +507,15 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
     }
 
     getReadOnlyRskRecordOnThisScreen() {
-        return angular.copy(this.rskRecord);
+        return lodash.cloneDeep(this.rskRecord);
     }
 
-    saveData(userAcceptedAllWarnings) {
+    saveData(userAcceptedAllWarnings: boolean): void {
         if (!this.validateRequiredCustomFields()) {
             return;
         }
 
-        let rskRecordParams = {
+        let rskRecordParams: RskCreateOrUpdateRequestDTO = {
             "rskRecord":               this.getReadOnlyRskRecordOnThisScreen(),
             "isCreating":              this.domain.isRskCreating,
             "isUpdating":              this.domain.isRskUpdating,
@@ -415,7 +527,7 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
         };
         this.formatDatesToString(rskRecordParams.rskRecord);
 
-        this.riskManagementService.saveOrUpdateRskRecord(rskRecordParams).then(data => {
+        this.riskManagementService.saveOrUpdateRskRecord(rskRecordParams).subscribe(data => {
             $log.info('Received: ', data);
             let message = data.message;
             if (message) {
@@ -427,7 +539,7 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
             } else {
                 this.saveDataCompleted(data.rskData, data.rskListRow, rskRecordParams.isCreating);
                 this.subscribeForRecordLockNotification();
-                this.rskRecord = angular.copy(this.domain.getRskRecord());
+                this.rskRecord = lodash.cloneDeep(this.domain.getRskRecord());
                 this.saveCustomElementsData(this.domain.getRskRecord())
                     .then(() => {
                         if (rskRecordParams.isCreating) {
@@ -440,12 +552,12 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
         });
     }
 
-    validateRequiredCustomFields() {
-        let viewList = [ 'criticalView', 'partView', 'standardView' ];
+    validateRequiredCustomFields(): boolean {
+        let viewList: string[] = [ 'criticalView', 'partView', 'standardView' ];
         return super.validateRequiredCustomFields(viewList);
     }
 
-    handleValidationErrors(message) {
+    handleValidationErrors(message: string): void {
         let errorAndWarningMessageObj = super.handleValidationErrors(message);
         let errorMessage = errorAndWarningMessageObj['errorMessage'];
         let warningMessage = errorAndWarningMessageObj['warningMessage'];
@@ -459,116 +571,116 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
         });
     }
 
-    populateSupplierSiteCodes(supplierIsReadOnly) {
+    populateSupplierSiteCodes(supplierIsReadOnly: boolean): void {
         if (this.rskRecord) {
             this.rskRecord.supplierList = [];
             this.rskRecord.siteCodeList = [];
-            if (this.userData.suppliers ) {
-                this.rskRecord.supplierList = lodash.cloneDeep(this.userData.suppliers);
+            let supplierList: string[] = [];
+            if (this.userData.suppliers) {
+                supplierList = lodash.cloneDeep(this.userData.suppliers);
                 if (supplierIsReadOnly) {
                     //Auto select the supplier if there is only one to select and then lock the field
-                    if (this.rskRecord.supplierList.length == 1 && this.isNullOrEmptyZeroAsNotNull(this.rskRecord.rskSupplier)) {
-                        this.rskRecord.rskSupplier = this.rskRecord.supplierList[0];
-                        this.lookUpUIElementById.rskSupplier.isReadOnly = true;
-                    } else if (this.rskRecord.supplierList.indexOf(this.userData.restrictSupplier) > -1 && this.isNullOrEmptyZeroAsNotNull(this.rskRecord.rskSupplier)) {
+                    if (supplierList.length == 1 && isNullOrEmptyZeroAsNotNull(this.rskRecord.rskSupplier)) {
+                        this.rskRecord.rskSupplier = supplierList[0];
+                        this.lookUpUIElementById.get('rskSupplier').isReadOnly = true;
+                    } else if (supplierList.indexOf(this.userData.restrictSupplier) > -1  && isNullOrEmptyZeroAsNotNull(this.rskRecord.rskSupplier)) {
                         this.rskRecord.rskSupplier = this.userData.restrictSupplier;
                     }
                 }
             }
-            this.rskRecord.supplierList.sort();
-            this.updateSiteCode(lodash.get(this, "lookUpUIElementById.siteCode.isReadOnly", false));
+            supplierList.sort();
+            this.rskRecord.supplierList = supplierList.map(r => ({id: r, name: r}));
+            this.updateSiteCode(this.lookUpUIElementById.has('siteCode') ? this.lookUpUIElementById.get('siteCode').isReadOnly: false);
         }
     }
 
-    supplierBlurred () {
+    supplierBlurred (): void {
         this.updateSiteCode(lodash.get(this, "lookUpUIElementById.siteCode.isReadOnly", false));
     }
 
-    updateSiteCode(siteCodeReadOnly) {
+    updateSiteCode(siteCodeReadOnly: boolean): void {
         if (this.rskRecord) {
-            if (this.userData.restrictSupplier && this.isNullOrEmptyZeroAsNotNull(this.rskRecord.siteCode)) {
-                this.rskRecord.siteCodeList = [];
+            if (this.userData.restrictSupplier && isNullOrEmptyZeroAsNotNull(this.rskRecord.siteCode)) {
+                let siteCodeList: string[] = [];
                 let rskSupplier = this.rskRecord.rskSupplier;
-                this.rskRecord.siteCodeList = angular.copy(this.userData.supplierSiteCodeMap[rskSupplier]);
+                siteCodeList = lodash.cloneDeep(this.userData.supplierSiteCodeMap[rskSupplier]);
                 if (siteCodeReadOnly) {
                     //Auto select the supplier if there is only one to select and then lock the field
-                    if (this.rskRecord.supplierList.length == 1 && this.rskRecord.siteCodeList.length == 1) {
-                        this.rskRecord.siteCode = this.rskRecord.siteCodeList[0];
-                        this.lookUpUIElementById.siteCode.isReadOnly = true;
+                    if (this.rskRecord.supplierList.length == 1 && siteCodeList.length == 1) {
+                        this.rskRecord.siteCode = siteCodeList[0];
+                        this.lookUpUIElementById.get("siteCode").isReadOnly = true;
                     } else if (this.userData.businessUnitObj.activateSupplierBySiteCode == 'T') {
                         //Auto select default site code if there is multiple available in list
                         this.rskRecord.siteCode = this.userData.restrictSupplierSite;
                     }
                 }
                 //Clear the sitecode on supplier number change
-                if (this.rskRecord.siteCodeList && this.rskRecord.siteCode && this.rskRecord.siteCodeList.indexOf(this.rskRecord.siteCode) < 0) {
+                if (siteCodeList && this.rskRecord.siteCode && siteCodeList.indexOf(this.rskRecord.siteCode) < 0) {
                     this.rskRecord.siteCode = "";
                 }
+                this.rskRecord.siteCodeList = siteCodeList.map(r => ({name: r, id: r}));
             } else {
                 this.validateSupplierAndGetSiteCodes();
             }
         }
     }
 
-    validateSupplierAndGetSiteCodes() {
+    validateSupplierAndGetSiteCodes(): void {
         if (this.rskRecord && this.rskRecord.rskSupplier) {
             let params = {
                 "businessUnit": this.userData.businessUnit,
                 "supplier":     this.rskRecord.rskSupplier
             };
-            this.dataService.getSupplierName(params)
-                .then(result => result.data)
+            firstValueFrom(this.tipSharedService.angularDataService.getSupplierName(params))
+                .then(result => result.body)
                 .then(data => {
-                    this.rskRecord.siteCodeList = data.siteCodeList ? data.siteCodeList : [];
-                    if (this.rskRecord.siteCodeList && this.rskRecord.siteCode && this.rskRecord.siteCodeList.indexOf(this.rskRecord.siteCode) < 0) {
+                    const siteCodeList = data.siteCodeList ? data.siteCodeList : [];
+                    if (siteCodeList && this.rskRecord.siteCode && siteCodeList.indexOf(this.rskRecord.siteCode) < 0) {
                         this.rskRecord.siteCode = "";
                     }
+                    this.rskRecord.siteCodeList = siteCodeList.map(r => ({name: r, id: r}));
                 });
         }
     }
 
-    openPoNumberFindForm() {
-        this.findFormLoaded.poNumber = true;
-        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
-            angular.element('#poNumberQuery').modal('show');
-            openPoNumberFindForm(this, true);
-        }, 0);
+    openPoNumberFindForm(): void {
+        this.poNumberFindForm.loadComponent()
+            .then(element => {
+                element.showFindForm(this, false);
+            })
     }
 
-    poNumberFindFormGridClickOK(selectedRow) {
-        angular.element('#poNumberQuery').modal('hide');
+    poNumberFindFormGridClickOK(selectedRow: PoNumberFindFormEvent): void {
         if (this.rskRecord) {
             this.rskRecord.rskPo = selectedRow[0].poNumber;
             this.rskRecord.rskLn = selectedRow[0].poLine;
             this.rskRecord.releaseNum = selectedRow[0].releaseNum;
             this.rskRecord.rskPn = selectedRow[0].partNumber;
             this.loadPartNumberDetails(this.rskRecord.rskPn);
-            // this.updateSiteCode();
             this.dataModified();
             this.focusId = "rskPo";
             this.doFocus();
         }
     }
-    openSupPartFindForm() {
-        this.findFormLoaded.alternatePart = true;
-        setTimeout(() => {
-            this.focusId = 'rskSupPn';
-            angular.element('#alternatePartQuery').modal('show');
-            openAlternatePartFindForm(this, this.rskRecord.rskPn, this.identScope);
-        }, 0);
+
+    openSupPartFindForm(): void {
+        this.focusId = 'rskSupPn';
+        this.alternateFindForm.loadComponent()
+            .then(element => {
+                element.showFindForm(false, this.rskRecord.rskPn);
+            })
     }
 
-    openMfgPartFindForm() {
-        this.findFormLoaded.alternatePart = true;
-        setTimeout(() => {
-            this.focusId = 'mfgPartNumber';
-            angular.element('#alternatePartQuery').modal('show');
-            openAlternatePartFindForm(this, this.rskRecord.rskPn);
-        }, 0);
+    openMfgPartFindForm(): void {
+        this.focusId = 'mfgPartNumber';
+        this.alternateFindForm.loadComponent()
+            .then(element => {
+                element.showFindForm(false, this.rskRecord.rskPn);
+            })
     }
 
-    alternatePartGridClickOK(selectedRow) {
-        angular.element('#alternatePartQuery').modal('hide');
+    alternatePartGridClickOK(selectedRows: AlternatePartFindFormEvent): void {
+        const selectedRow = selectedRows[0];
         if (this.rskRecord) {
             if (this.focusId == 'rskSupPn') {
                 this.rskRecord.rskSupPn = selectedRow.supplierPartNumber;
@@ -584,15 +696,14 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
         }
     }
 
-    openPartNumberFindForm() {
-        this.findFormLoaded.partNumber = true;
-        setTimeout(() => {
-            openPartNumberFindForm(this, true);
-        }, 0);
+    openPartNumberFindForm(): void {
+        this.partNumberFindForm.loadComponent()
+            .then(element => {
+                element.showFindForm(false);
+            })
     }
 
-    partNumberFindFormGridClickOK(selectedRow) {
-        angular.element('#partNumberQuery').modal('hide');
+    partNumberFindFormGridClickOK(selectedRow: PartNumberFindFormEvent): void {
         if (selectedRow && selectedRow.length > 0 && selectedRow[0]) {
             this.partInfoFromItemMaster(selectedRow[0]);
         }
@@ -601,7 +712,7 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
         this.doFocus();
     }
 
-    partInfoFromItemMaster(rec) {
+    partInfoFromItemMaster(rec): void {
         if (this.rskRecord) {
             this.rskRecord.rskPn = rec.partNumber;
             this.rskRecord.partDescription = rec.partDesc;
@@ -618,16 +729,15 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
         }
     }
 
-    openProductGroupFindForm() {
-        this.findFormLoaded.productGroup = true;
-        setTimeout(() => {
-            angular.element('#productGroupQuery').modal('show');
-            openProductGroupFindForm(this);
-        }, 0);
+    
+    openProductGroupFindForm(): void {
+        this.productGroupFindForm.loadComponent()
+            .then(element => {
+                element.showFindForm(false);
+            })
     }
 
-    productGroupFindFormGridClickOK(selectedRow) {
-        angular.element('#productGroupQuery').modal('hide');
+    productGroupFindFormGridClickOK(selectedRow: ProductGroupFindFormEvent): void {
         if (this.rskRecord) {
             this.rskRecord.productGroup = selectedRow[0].productGroup;
             this.dataModified();
@@ -636,16 +746,14 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
         }
     }
 
-    openProductSubGroupFindForm() {
-        this.findFormLoaded.productSubGroup = true;
-        setTimeout(() => {
-            angular.element('#productSubGroupQuery').modal('show');
-            openProductSubGroupFindForm(this);
-        }, 0);
+    openProductSubGroupFindForm(): void {
+        this.productSubGroupFindForm.loadComponent()
+            .then(element => {
+                element.showFindForm(false);
+            })
     }
 
-    productSubGroupFindFormGridClickOK(selectedRow) {
-        angular.element('#productSubGroupQuery').modal('hide');
+    productSubGroupFindFormGridClickOK(selectedRow: ProductSubGroupFindFormEvent): void {
         if (this.rskRecord) {
             this.rskRecord.productSubgroup = selectedRow[0].productSubgroup;
             this.dataModified();
@@ -653,16 +761,15 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
             this.doFocus();
         }
     }
-    openContractFindForm() {
-        this.findFormLoaded.contract = true;
-        setTimeout(() => {
-            angular.element('#contractQuery').modal('show');
-            openContractFindForm(this);
-        }, 0);
+    
+    openContractFindForm(): void {
+        this.contractFindForm.loadComponent()
+            .then(element => {
+                element.showFindForm(false);
+            })
     }
 
-    contractFindFormGridClickOK(selectedRow) {
-        angular.element('#contractQuery').modal('hide');
+    contractFindFormGridClickOK(selectedRow: ContractFindFormEvent): void {
         if (this.rskRecord) {
             this.rskRecord.rskContract = selectedRow[0].contract;
             if (selectedRow[0].project) {
@@ -674,16 +781,14 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
         }
     }
 
-    projectFindForm() {
-        this.findFormLoaded.project = true;
-        setTimeout(() => {
-            angular.element('#projectQuery').modal('show');
-            openProjectFindForm(this);
-        }, 0);
+    projectFindForm(): void {
+        this.projectFindFormComponent.loadComponent()
+            .then(element => {
+                element.showFindForm(false);
+            })
     }
 
-    projectFindFormGridClickOK(projectRowData) {
-        angular.element('#projectQuery').modal('hide');
+    projectFindFormGridClickOK(projectRowData: ProjectFindFormEvent) {
         if (this.rskRecord) {
             this.rskRecord.rskProject = projectRowData[0].project;
             this.rskRecord.rskProjectDesc = projectRowData[0].projectDesc;
@@ -697,17 +802,17 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
         }
     }
 
-    getProjectData() {
-        if (!this.isNullOrEmpty(this.rskRecord.rskProject)) {
-            let params = {
+    getProjectData(): void {
+        if (!isNullOrEmpty(this.rskRecord.rskProject)) {
+            let params: FindFormProjectListRequestDTO = {
                 "project":      this.rskRecord.rskProject,
                 "businessUnit": this.userData.businessUnit
             };
-            this.dataService.getProjectList(params).then(data => {
-                if (data.data.message) {
+            this.rskIdentificationService.getProjectList(params).subscribe(data => {
+                if (data.message) {
                     this.messageDialogBoxService.show(this.getVariMessage(data.data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    let projectList = data.data.projectList;
+                    let projectList = data.projectList;
                     if (projectList && projectList.length > 0) {
                         if (projectList[0].contract) {
                             this.rskRecord.rskContract = projectList[0].contract;
@@ -724,22 +829,20 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
         }
     }
 
-    openProgramFindForm() {
-        let findFormParams = {};
+    openProgramFindForm(): void {
+        let findFormParams: any = {};
         findFormParams.moduleType = "RSK";
         findFormParams.useContractToProgram = "F";
         findFormParams.contract = "";
         findFormParams.useProjectToProgram = "F";
         findFormParams.project = this.rskRecord.rskProject ? this.rskRecord.rskProject : '';
-        this.findFormLoaded.program = true;
-        setTimeout(() => {
-            angular.element('#programQuery').modal('show');
-            openProgramFindForm(this, findFormParams);
-        }, 0);
+        this.programFindForm.loadComponent()
+            .then(element => {
+                element.showFindForm(findFormParams, false);
+            })
     }
 
-    programFindFormGridClickOK(programRowData) {
-        angular.element('#programQuery').modal('hide');
+    programFindFormGridClickOK(programRowData: ProgramFindFormEvent): void {
         if (this.rskRecord) {
             this.rskRecord.rskProgramcode = programRowData[0].programCode;
             this.dataModified();
@@ -748,16 +851,14 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
         }
     }
 
-    openCustomerFindForm() {
-        this.findFormLoaded.customer = true;
-        setTimeout(() => {
-            angular.element('#customerQuery').modal('show');
-            openCustomerFindForm(this);
-        }, 0);
+    openCustomerFindForm(): void {
+        this.customerFindForm.loadComponent()
+            .then(element => {
+                element.showFindForm();
+            })
     }
 
-    customerFindFormGridClickOK(selectedRow) {
-        angular.element('#customerQuery').modal('hide');
+    customerFindFormGridClickOK(selectedRow: CustomerFindFormEvent): void {
         if (this.rskRecord) {
             this.rskRecord.customerNumber = selectedRow[0].customer;
             this.dataModified();
@@ -766,54 +867,43 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
         }
     }
 
-    openZoomMemoForm(element) {
-        this.zoomElement = element;
-        angular.element("#zoomMemo").modal("show");
-        openZoomMemoForm(this);
+    openLoginIdFindForm(): void {
+        this.loginIdFindForm.loadComponent()
+            .then(element => {
+                element.showFindForm();
+            })
     }
 
-    openLoginIdFindForm() {
-        this.findFormLoaded.workSupervisor = true;
-        angular.element('#loginIdQuery').modal('show');
-        openLoginIdFindForm(this);
-    }
-
-    loginIdFindFormGridClickOK(rows) {
-        angular.element('#loginIdQuery').modal('hide');
-        if (this.findFormLoaded.workSupervisor) {
-            this.rskRecord.workSupervisor = rows[0].loginId;
-            this.findFormLoaded.workSupervisor = false;
-        } else if (this.findFormLoaded.owner) {
-            this.rskRecord.owner = rows[0].loginId;
-            this.findFormLoaded.owner = false;
-            this.isOwnerValid = true;
-        }
+    loginIdFindFormGridClickOK(rows: LoginIdFindFormEvent): void {
+        this.rskRecord.owner = rows[0].loginId;
+        this.isOwnerValid = true;
         this.dataModified();
     }
 
-    loadPartNumberDetails(partNumber) {
+    loadPartNumberDetails(partNumber: string) {
         if (partNumber) {
             let params = {
                 "partNumber":   partNumber,
                 "businessUnit": this.userData.businessUnit
             };
-            this.dataService.getItemMaster(params).then(data => {
-                if (data.data.itemMaster) {
-                    this.partInfoFromItemMaster(data.data.itemMaster);
+            return firstValueFrom(this.tipSharedService.angularDataService.getItemMaster(params)).then(data => {
+                if (data.body.itemMaster) {
+                    this.partInfoFromItemMaster(data.body.itemMaster);
                 }
             });
         }
+        return Promise.resolve();
     }
 
-    openSupplierFindForm() {
-        this.findFormLoaded.supplier = true;
-        setTimeout(() => {
-            angular.element('#supplierQuery').modal('show');
-            openSupplierFindForm(this);
-        }, 0);
+    openSupplierFindForm(): void {
+        this.supplierFindForm.loadComponent()
+            .then(element => {
+                element.showFindForm();
+            })
     }
 
-    supplierFindFormGridClickOK(supplierRowData) {
+    supplierFindFormGridClickOK(supplierRowsData: SupplierFindFormEvent): void {
+        const supplierRowData = supplierRowsData[0];
         if (this.rskRecord) {
             this.rskRecord.rskSupplier = supplierRowData.supplierNumber;
             this.rskRecord.siteCode = supplierRowData.siteCode;
@@ -824,96 +914,88 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
         }
     }
 
-    lookupPartNumber () {
+    lookupPartNumber (): void {
         if (this.rskRecord && this.rskRecord.rskPn) {
-            let params = {
-                "partNumber":   this.rskRecord.rskPn,
-                "businessUnit": this.userData.businessUnit
-            };
-            this.dataService.getItemMaster(params)
-                .then(result =>  result.data)
-                .then(data => {
-                    if (data.message) {
-                        this.showWarningMessage(data.message);
-                    } else  if (data.itemMaster) {
-                        this.partInfoFromItemMaster(data.itemMaster);
-                    }
-                    this.dataModified();
-                });
+            this.loadPartNumberDetails(this.rskRecord.rskPn)
+                .then(() => this.dataModified());
         } else {
             this.partInfoFromItemMaster({});
         }
     }
 
-    drilldownSupervisor() {
+    openAddDataSegment(): void {
+        this.dataSegmentFindForm.loadComponent()
+            .then(element => super.addDataSegment(element))
+    }
+
+    drilldownSupervisor(): void {
         if (this.rskRecord) {
-            this.viewInfoDrilldown(this.rskRecord.workSupervisor, this.vari[0].WORK_SUPERVISOR, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+            this.showInfoDrilldownFrom(this.rskRecord.workSupervisor, this.vari[0].WORK_SUPERVISOR, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
         }
     }
 
-    drilldownBuyer() {
-        this.viewInfoDrilldown(this.rskRecord.rskBuyer, this.vari[0].PART_BUYER, this.enums.INFO_DRILLDOWN_TYPE.BUYER);
+    drilldownBuyer(): void {
+        this.showInfoDrilldownFrom(this.rskRecord.rskBuyer, this.vari[0].PART_BUYER, this.enums.INFO_DRILLDOWN_TYPE.BUYER);
     }
 
-    drilldownPlanner() {
-        this.viewInfoDrilldown(this.rskRecord.planner, this.vari[0].PART_PLANNER, this.enums.INFO_DRILLDOWN_TYPE.PLANNER);
+    drilldownPlanner(): void {
+        this.showInfoDrilldownFrom(this.rskRecord.planner, this.vari[0].PART_PLANNER, this.enums.INFO_DRILLDOWN_TYPE.PLANNER);
     }
 
-    supplierDrillDownOpen() {
+    supplierDrillDownOpen(): void {
         this.showInfoDrilldownFrom(this.rskRecord.rskSupplier, this.vari[0].SUPPLIER, this.enums.INFO_DRILLDOWN_TYPE.SUPPLIER, this.rskRecord.siteCode);
     }
 
-    partNumberDrillDownOpen() {
-        this.viewInfoDrilldown(this.rskRecord.rskPn, this.vari[0].PART_NUMBER, this.enums.INFO_DRILLDOWN_TYPE.PARTNUMBER);
+    partNumberDrillDownOpen(): void {
+        this.showInfoDrilldownFrom(this.rskRecord.rskPn, this.vari[0].PART_NUMBER, this.enums.INFO_DRILLDOWN_TYPE.PARTNUMBER);
     }
 
-    ownerDrillDownOpen() {
-        this.viewInfoDrilldown(this.rskRecord.owner, this.vari[0].OWNER, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+    ownerDrillDownOpen(): void {
+        this.showInfoDrilldownFrom(this.rskRecord.owner, this.vari[0].OWNER, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
     }
 
     //Author
-    drilldownRskInspector() {
-        this.findFormLoaded.infoDrillDown = true;
-        this.viewInfoDrilldown(this.rskRecord.rskInspector, this.vari[0].AUTHOR, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+    drilldownRskInspector(): void {
+        this.showInfoDrilldownFrom(this.rskRecord.rskInspector, this.vari[0].AUTHOR, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
     }
 
-    showInfoDrilldownFrom(fieldData, caption, type, fieldData2) {
-        if (!this.isNullOrEmpty(fieldData) && type != null) {
-            let params = {
-                "drilldownValue":  fieldData,
-                "drilldownValue2": fieldData2,
-                "businessUnit":    this.userData.businessUnit,
-                "drilldownType":   type
-            };
-            this.findFormLoaded.infoDrillDown = true;
-            this.timeout(() => {
-                showInfoDrilldown(this, caption, params);
-            }, 0);
+    showInfoDrilldownFrom(fieldData: string, caption: string, type: number, fieldData2?: string): void {
+        if (!isNullOrEmpty(fieldData) && type != null) {
+            this.domain.infoDrillDown.loadComponent()
+                .then(element => {
+                    let params: InfoDrilldownRequestDTO = {
+                        "drilldownValue":  fieldData,
+                        "drilldownValue2": fieldData2,
+                        "businessUnit":    this.userData.businessUnit,
+                        "drilldownType":   type
+                    };
+                    element.showInfoDrilldown(caption, params);
+                });
         }
     }
 
-    makeRskTypeValidationFieldsObject(lockField, validationField, requiredField, forceRequiredField) {
+    makeRskTypeValidationFieldsObject(lockField: string, validationField: string, requiredField: string, forceRequiredField: string): RskTypeValidationField {
         return { lockField, validationField, requiredField, forceRequiredField };
     }
 
-    getUiElementsToRskTypeValidationFields() {
+    getUiElementsToRskTypeValidationFields(): {[key: string]: RskTypeValidationField} {
         return {
             "rskSummary":     this.makeRskTypeValidationFieldsObject(null, null, null, "forceRskSummary"),
-            "rskPo":          this.makeRskTypeValidationFieldsObject("lockPoFld", "poNumberValidate", null),
-            "rskLn":          this.makeRskTypeValidationFieldsObject("lockPoLineFld", "poNumberValidate", null),
-            "rskSupplier":    this.makeRskTypeValidationFieldsObject("lockSupplierFld", "snValidate", null),
-            "siteCode":       this.makeRskTypeValidationFieldsObject("lockSiteCode", null, null),
-            "rskPn":          this.makeRskTypeValidationFieldsObject("lockPnFld", "pnValidate", null),
-            "rskContract":    this.makeRskTypeValidationFieldsObject("lockContractFld", "contractValidate", null),
-            "rskProject":     this.makeRskTypeValidationFieldsObject("lockProjectFld", "projectValidate", null),
-            "rskProgramcode": this.makeRskTypeValidationFieldsObject("lockProgramFld", "programValidate", null),
-            "planner":        this.makeRskTypeValidationFieldsObject("lockPlannerFld", null, null),
-            "rskBuyer":       this.makeRskTypeValidationFieldsObject("lockBuyerFld", null, null),
-            "customerNumber": this.makeRskTypeValidationFieldsObject("lockCustomerNumber", "customerNumberValidate", null)
+            "rskPo":          this.makeRskTypeValidationFieldsObject("lockPoFld", "poNumberValidate", null, null),
+            "rskLn":          this.makeRskTypeValidationFieldsObject("lockPoLineFld", "poNumberValidate", null, null),
+            "rskSupplier":    this.makeRskTypeValidationFieldsObject("lockSupplierFld", "snValidate", null, null),
+            "siteCode":       this.makeRskTypeValidationFieldsObject("lockSiteCode", null, null, null),
+            "rskPn":          this.makeRskTypeValidationFieldsObject("lockPnFld", "pnValidate", null, null),
+            "rskContract":    this.makeRskTypeValidationFieldsObject("lockContractFld", "contractValidate", null, null),
+            "rskProject":     this.makeRskTypeValidationFieldsObject("lockProjectFld", "projectValidate", null, null),
+            "rskProgramcode": this.makeRskTypeValidationFieldsObject("lockProgramFld", "programValidate", null, null),
+            "planner":        this.makeRskTypeValidationFieldsObject("lockPlannerFld", null, null, null),
+            "rskBuyer":       this.makeRskTypeValidationFieldsObject("lockBuyerFld", null, null, null),
+            "customerNumber": this.makeRskTypeValidationFieldsObject("lockCustomerNumber", "customerNumberValidate", null, null)
         };
     }
 
-    defaultUiFields() {
+    defaultUiFields(): void {
         this.adminDrawerView = [
             {
                 "id":                      "rskProjectDesc",
@@ -923,7 +1005,7 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
                 "isReadOnly":              true,
                 "isRequired":              false,
                 "drawRedBorder":           false,
-                "dataSourceName":          "rskRecord",
+                "dataSource":              this.rskRecord,
                 "bindValue":               "rskProjectDesc",
                 "maxlength":               60,
                 "isLockIconVisible":       false,
@@ -931,7 +1013,8 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "PROJECT_DESC"
+                "helpdoc_key":             "PROJECT_DESC",
+                "ngChangeEvent":           this.dataModified.bind(this),
             }
         ];
         this.criticalView = [
@@ -943,11 +1026,11 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
                 "isReadOnly":              false,
                 "isRequired":              true,
                 "drawRedBorder":           false,
-                "maxlength":               '255',
-                "dataSourceName":          "rskRecord",
+                "maxlength":               255,
+                "dataSource":              this.rskRecord,
                 "bindValue":               "rskSummary",
-                "ngChangeEventName":       "dataModified",
-                "zoomMemoEventName":       "openZoomMemoForm",
+                "ngChangeEvent":           this.dataModified.bind(this),
+                "zoomMemoEvent":           this.openZoomMemoForm.bind(this),
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   true,
                 "isLookupIconVisible":     false,
@@ -964,10 +1047,10 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
                 "isReadOnly":              false,
                 "isRequired":              false,
                 "drawRedBorder":           false,
-                "dataSourceName":          "rskRecord",
+                "dataSource":              this.rskRecord,
                 "bindValue":               "rskPo",
-                "ngChangeEventName":       "dataModified",
-                "ngClickEventName":        "openPoNumberFindForm",
+                "ngChangeEvent":           this.dataModified.bind(this),
+                "ngClickEvent":            this.openPoNumberFindForm.bind(this),
                 "maxlength":               20,
                 "isLockIconVisible":       true,
                 "isRequiredIconVisible":   false,
@@ -984,9 +1067,9 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
                 "isReadOnly":              false,
                 "isRequired":              false,
                 "drawRedBorder":           false,
-                "dataSourceName":          "rskRecord",
+                "dataSource":              this.rskRecord,
                 "bindValue":               "rskLn",
-                "ngChangeEventName":       "dataModified",
+                "ngChangeEvent":           this.dataModified.bind(this),
                 "isLockIconVisible":       true,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
@@ -1003,9 +1086,9 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
                 "isVisible":               true,
                 "drawRedBorder":           false,
                 "isReadOnly":              false,
-                "dataSourceName":          "rskRecord",
+                "dataSource":              this.rskRecord,
                 "bindValue":               "releaseNum",
-                "ngChangeEventName":       "dataModified",
+                "ngChangeEvent":           this.dataModified.bind(this),
                 "minimum":                 0,
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
@@ -1022,10 +1105,10 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
                 "isReadOnly":              false,
                 "isRequired":              false,
                 "drawRedBorder":           false,
-                "dataSourceName":          "rskRecord",
+                "dataSource":              this.rskRecord,
                 "bindValue":               "rskSupPn",
-                "ngChangeEventName":       "dataModified",
-                "ngClickEventName":        "openSupPartFindForm",
+                "ngChangeEvent":           this.dataModified.bind(this),
+                "ngClickEvent":            this.openSupPartFindForm.bind(this),
                 "maxlength":               50,
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
@@ -1041,12 +1124,12 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
                 "isVisible":               true,
                 "isRequired":              true,
                 "isReadOnly":              false,
-                "dataSourceName":          "rskRecord",
+                "dataSource":              this.rskRecord,
                 "bindValue":               "rskSupplier",
                 "dropdownselection":       "supplierList",
-                "ngChangeEventName":       "dataModified",
-                "ngBlurEventName":         "supplierBlurred",
-                "ngClickEventName":        "openSupplierFindForm",
+                "ngChangeEvent":           this.dataModified.bind(this),
+                "ngBlurEvent":             this.supplierBlurred.bind(this),
+                "ngClickEvent":            this.openSupplierFindForm.bind(this),
                 "maxlength":               30,
                 "isLockIconVisible":       true,
                 "isRequiredIconVisible":   false,
@@ -1054,7 +1137,7 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
                 "isNullIconVisible":       true,
                 "isValidationIconVisible": true,
                 "isDrilldown":             true,
-                "drilldownClickEventName": "supplierDrillDownOpen",
+                "drilldownClickEvent":     this.supplierDrillDownOpen.bind(this),
                 "helpdoc_key":             "SUPPLIER"
             },
             {
@@ -1064,10 +1147,10 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
                 "isVisible":               true,
                 "isRequired":              true,
                 "isReadOnly":              false,
-                "dataSourceName":          "rskRecord",
+                "dataSource":              this.rskRecord,
                 "bindValue":               "siteCode",
                 "dropdownselection":       "siteCodeList",
-                "ngChangeEventName":       "dataModified",
+                "ngChangeEvent":           this.dataModified.bind(this),
                 "isLockIconVisible":       true,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
@@ -1083,9 +1166,9 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
                 "isReadOnly":              false,
                 "isRequired":              false,
                 "drawRedBorder":           false,
-                "dataSourceName":          "rskRecord",
+                "dataSource":              this.rskRecord,
                 "bindValue":               "rskDateCreat",
-                "ngChangeEventName":       "dataModified",
+                "ngChangeEvent":           this.dataModified.bind(this),
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
@@ -1101,10 +1184,10 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
                 "isReadOnly":              false,
                 "isRequired":              false,
                 "drawRedBorder":           false,
-                "dataSourceName":          "rskRecord",
+                "dataSource":              this.rskRecord,
                 "bindValue":               "mfgPartNumber",
-                "ngChangeEventName":       "dataModified",
-                "ngClickEventName":        "openMfgPartFindForm",
+                "ngChangeEvent":           this.dataModified.bind(this),
+                "ngClickEvent":            this.openMfgPartFindForm.bind(this),
                 "maxlength":               50,
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
@@ -1123,11 +1206,11 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
                 "isReadOnly":              false,
                 "isRequired":              false,
                 "drawRedBorder":           false,
-                "dataSourceName":          "rskRecord",
+                "dataSource":              this.rskRecord,
                 "bindValue":               "rskPn",
-                "ngClickEventName":        "openPartNumberFindForm",
-                "ngChangeEventName":       "dataModified",
-                "ngBlurEventName":         "lookupPartNumber",
+                "ngClickEvent":            this.openPartNumberFindForm.bind(this),
+                "ngChangeEvent":           this.dataModified.bind(this),
+                "ngBlurEvent":              this.lookupPartNumber.bind(this),
                 "maxlength":               50,
                 "isLockIconVisible":       true,
                 "isRequiredIconVisible":   false,
@@ -1135,7 +1218,7 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
                 "isNullIconVisible":       true,
                 "isValidationIconVisible": true,
                 "isDrilldown":             true,
-                "drilldownClickEventName": "partNumberDrillDownOpen",
+                "drilldownClickEvent":     this.partNumberDrillDownOpen.bind(this),
                 "helpdoc_key":             "PART_NUMBER"
             },
             {
@@ -1146,7 +1229,7 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
                 "isReadOnly":              true, //WR-TWJ-783JMW0007.38
                 "isRequired":              false,
                 "drawRedBorder":           false,
-                "dataSourceName":          "rskRecord",
+                "dataSource":              this.rskRecord,
                 "bindValue":               "partDescription",
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
@@ -1163,7 +1246,7 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
                 "isReadOnly":              false,
                 "isRequired":              false,
                 "drawRedBorder":           false,
-                "dataSourceName":          "rskRecord",
+                "dataSource":              this.rskRecord,
                 "bindValue":               "rskPnRev",
                 "maxlength":               20,
                 "isLockIconVisible":       false,
@@ -1181,7 +1264,7 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
                 "isReadOnly":              true, //WR-TWJ-783JMW0007.44
                 "isRequired":              false,
                 "drawRedBorder":           false,
-                "dataSourceName":          "rskRecord",
+                "dataSource":              this.rskRecord,
                 "bindValue":               "rskCommodity",
                 "maxlength":               81,
                 "isLockIconVisible":       false,
@@ -1199,7 +1282,7 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
                 "isReadOnly":              true, //WR-TWJ-783JMW0007.47
                 "isRequired":              false,
                 "drawRedBorder":           false,
-                "dataSourceName":          "rskRecord",
+                "dataSource":              this.rskRecord,
                 "bindValue":               "rskModelNumber",
                 "maxlength":               50,
                 "isLockIconVisible":       false,
@@ -1217,7 +1300,7 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
                 "isReadOnly":              true, //WR-TWJ-783JMW0007.50
                 "isRequired":              false,
                 "drawRedBorder":           false,
-                "dataSourceName":          "rskRecord",
+                "dataSource":              this.rskRecord,
                 "bindValue":               "rskPartCriticality",
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
@@ -1234,7 +1317,7 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
                 "isReadOnly":              true, //WR-TWJ-783JMW0007.53
                 "isRequired":              false,
                 "drawRedBorder":           false,
-                "dataSourceName":          "rskRecord",
+                "dataSource":              this.rskRecord,
                 "bindValue":               "rskMslLevel",
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
@@ -1250,10 +1333,10 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
                 "isVisible":               true,
                 "drawRedBorder":           false,
                 "isReadOnly":              false,
-                "dataSourceName":          "rskRecord",
+                "dataSource":              this.rskRecord,
                 "bindValue":               "productGroup",
-                "ngChangeEventName":       "dataModified",
-                "ngClickEventName":        "openProductGroupFindForm",
+                "ngChangeEvent":           this.dataModified.bind(this),
+                "ngClickEvent":            this.openProductGroupFindForm.bind(this),
                 "maxlength":               16,
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
@@ -1269,10 +1352,10 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
                 "isVisible":               true,
                 "drawRedBorder":           false,
                 "isReadOnly":              false,
-                "dataSourceName":          "rskRecord",
+                "dataSource":              this.rskRecord,
                 "bindValue":               "productSubgroup",
-                "ngChangeEventName":       "dataModified",
-                "ngClickEventName":        "openProductSubGroupFindForm",
+                "ngChangeEvent":           this.dataModified.bind(this),
+                "ngClickEvent":             this.openProductSubGroupFindForm.bind(this),
                 "maxlength":               10,
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
@@ -1288,9 +1371,9 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
                 "isVisible":               true,
                 "drawRedBorder":           false,
                 "isReadOnly":              false,
-                "dataSourceName":          "rskRecord",
+                "dataSource":              this.rskRecord,
                 "bindValue":               "alternate",
-                "ngChangeEventName":       "dataModified",
+                "ngChangeEvent":           this.dataModified.bind(this),
                 "maxlength":               50,
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
@@ -1308,10 +1391,10 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
                 "isVisible":               true,
                 "drawRedBorder":           false,
                 "isReadOnly":              false,
-                "dataSourceName":          "rskRecord",
+                "dataSource":              this.rskRecord,
                 "bindValue":               "rskContract",
-                "ngChangeEventName":       "dataModified",
-                "ngClickEventName":        "openContractFindForm",
+                "ngChangeEvent":           this.dataModified.bind(this),
+                "ngClickEvent":            this.openContractFindForm.bind(this),
                 "maxlength":               130,
                 "isLockIconVisible":       true,
                 "isRequiredIconVisible":   false,
@@ -1328,11 +1411,11 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
                 "isReadOnly":              false,
                 "isRequired":              false,
                 "drawRedBorder":           false,
-                "dataSourceName":          "rskRecord",
+                "dataSource":              this.rskRecord,
                 "bindValue":               "rskProject",
-                "ngClickEventName":        "projectFindForm",
-                "ngChangeEventName":       "dataModified",
-                "ngBlurEventName":         "getProjectData",
+                "ngClickEvent":            this.projectFindForm.bind(this),
+                "ngChangeEvent":           this.dataModified.bind(this),
+                "ngBlurEvent":             this.getProjectData.bind(this),
                 "maxlength":               50,
                 "isLockIconVisible":       true,
                 "isRequiredIconVisible":   false,
@@ -1348,9 +1431,9 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
                 "isVisible":               true,
                 "drawRedBorder":           false,
                 "isReadOnly":              false,
-                "dataSourceName":          "rskRecord",
+                "dataSource":              this.rskRecord,
                 "bindValue":               "rskPriority",
-                "ngChangeEventName":       "dataModified",
+                "ngChangeEvent":           this.dataModified.bind(this),
                 "maxlength":               30,
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
@@ -1367,10 +1450,10 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
                 "isReadOnly":              false,
                 "isRequired":              false,
                 "drawRedBorder":           false,
-                "dataSourceName":          "rskRecord",
+                "dataSource":              this.rskRecord,
                 "bindValue":               "rskProgramcode",
-                "ngChangeEventName":       "dataModified",
-                "ngClickEventName":        "openProgramFindForm",
+                "ngChangeEvent":           this.dataModified.bind(this),
+                "ngClickEvent":            this.openProgramFindForm.bind(this),
                 "maxlength":               20,
                 "isLockIconVisible":       true,
                 "isRequiredIconVisible":   false,
@@ -1387,9 +1470,9 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
                 "isReadOnly":              true, //WR-TWJ-783JMW0007.63
                 "isRequired":              false,
                 "drawRedBorder":           false,
-                "dataSourceName":          "rskRecord",
+                "dataSource":              this.rskRecord,
                 "bindValue":               "rskDrawNum",
-                "ngChangeEventName":       "dataModified",
+                "ngChangeEvent":           this.dataModified.bind(this),
                 "maxlength":               30,
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
@@ -1406,9 +1489,9 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
                 "isReadOnly":              false,
                 "isRequired":              false,
                 "drawRedBorder":           false,
-                "dataSourceName":          "rskRecord",
+                "dataSource":              this.rskRecord,
                 "bindValue":               "rskDrawRev",
-                "ngChangeEventName":       "dataModified",
+                "ngChangeEvent":           this.dataModified.bind(this),
                 "maxlength":               10,
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
@@ -1425,11 +1508,11 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
                 "isReadOnly":              false,
                 "isRequired":              false,
                 "drawRedBorder":           false,
-                "dataSourceName":          "rskRecord",
+                "dataSource":              this.rskRecord,
                 "bindValue":               "planner",
-                "ngChangeEventName":       "dataModified",
+                "ngChangeEvent":           this.dataModified.bind(this),
                 "isDrilldown":             true,
-                "drilldownClickEventName": "drilldownPlanner",
+                "drilldownClickEvent":     this.drilldownPlanner.bind(this),
                 "maxlength":               12,
                 "isLockIconVisible":       true,
                 "isRequiredIconVisible":   false,
@@ -1446,11 +1529,11 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
                 "isReadOnly":              false,
                 "isRequired":              false,
                 "drawRedBorder":           false,
-                "dataSourceName":          "rskRecord",
+                "dataSource":              this.rskRecord,
                 "bindValue":               "rskBuyer",
-                "ngChangeEventName":       "dataModified",
+                "ngChangeEvent":           this.dataModified.bind(this),
                 "isDrilldown":             true,
-                "drilldownClickEventName": "drilldownBuyer",
+                "drilldownClickEvent":     this.drilldownBuyer.bind(this),
                 "maxlength":               12,
                 "isLockIconVisible":       true,
                 "isRequiredIconVisible":   false,
@@ -1467,11 +1550,11 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
                 "isReadOnly":              true, //WR-TWJ-783JMW0006.07
                 "isRequired":              false,
                 "drawRedBorder":           false,
-                "dataSourceName":          "rskRecord",
+                "dataSource":              this.rskRecord,
                 "bindValue":               "rskInspector",
                 "isDrilldown":             true,
-                "drilldownClickEventName": "drilldownRskInspector",
-                "ngChangeEventName":       "dataModified",
+                "drilldownClickEvent":     this.drilldownRskInspector.bind(this),
+                "ngChangeEvent":           this.dataModified.bind(this),
                 "maxlength":               8,
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
@@ -1488,10 +1571,10 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
                 "isReadOnly":              true,
                 "isRequired":              false,
                 "drawRedBorder":           false,
-                "dataSourceName":          "rskRecord",
+                "dataSource":              this.rskRecord,
                 "bindValue":               "whoModified",
                 "isDrilldown":             true,
-                "drilldownClickEventName": "drilldownRevisedBy",
+                "drilldownClickEvent":     this.drilldownRevisedBy.bind(this),
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
@@ -1507,7 +1590,7 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
                 "isReadOnly":              true,
                 "isRequired":              false,
                 "drawRedBorder":           false,
-                "dataSourceName":          "rskRecord",
+                "dataSource":              this.rskRecord,
                 "bindValue":               "dateModified",
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
@@ -1523,10 +1606,10 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
                 "isVisible":               true,
                 "drawRedBorder":           false,
                 "isReadOnly":              false,
-                "dataSourceName":          "rskRecord",
+                "dataSource":              this.rskRecord,
                 "bindValue":               "customerNumber",
-                "ngClickEventName":        "openCustomerFindForm",
-                "ngChangeEventName":       "dataModified",
+                "ngClickEvent":            this.openCustomerFindForm.bind(this),
+                "ngChangeEvent":           this.dataModified.bind(this),
                 "maxlength":               30,
                 "isLockIconVisible":       true,
                 "isRequiredIconVisible":   false,
@@ -1543,9 +1626,9 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
                 "isReadOnly":              false,
                 "isRequired":              false,
                 "drawRedBorder":           false,
-                "dataSourceName":          "rskRecord",
+                "dataSource":              this.rskRecord,
                 "bindValue":               "salesOrderNumber",
-                "ngChangeEventName":       "dataModified",
+                "ngChangeEvent":           this.dataModified.bind(this),
                 "maxlength":               20,
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
@@ -1562,9 +1645,9 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
                 "isReadOnly":              false,
                 "isRequired":              false,
                 "drawRedBorder":           false,
-                "dataSourceName":          "rskRecord",
+                "dataSource":              this.rskRecord,
                 "bindValue":               "salesOrderLineNumber",
-                "ngChangeEventName":       "dataModified",
+                "ngChangeEvent":           this.dataModified.bind(this),
                 "maxlength":               10,
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
@@ -1581,18 +1664,10 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
             ]
                 .forEach(element => {
                     if (element) {
-                        element.localizationServiceName = "rskTypeDomain.localizationService";
+                        element.localizationService = this.rskTypeDomain.localizationService;
                         element.labelEditEnabled = this.userData.isWebAdmin;
                     }
                 });
         }
     }
-    disableAllValidationIcons() {
-        if (!this.isWebAdminAndFromUiConfig() || this.isViewOnlyUIConfig() || (this.rskTypeDomain && this.rskTypeDomain.isFieldReadOnly)) {
-            this.disableValidationIcons(this.adminDrawerView);
-            this.disableValidationIcons(this.criticalView);
-            this.disableValidationIcons(this.partView);
-            this.disableValidationIcons(this.standardView);
-        }
-    }*/
 }

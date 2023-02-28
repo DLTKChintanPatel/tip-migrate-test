@@ -419,14 +419,12 @@ export class RiskManagementCommonController extends BaseComponentController {
     }
 
     /**Called when user click on Add Data segment from RSK Type setup*/
-    addDataSegment(): void {
-        this.dataSegmentFindForm.loadComponent()
-            .then(element => {
-                let findFormParams = {
-                    "appliesTo": "RSK"
-                };
-                element.showFindForm(findFormParams, false, false, false, true);
-            });
+    addDataSegment(findFormComponent: DataSegmentFindFormComponent, fromEng?: boolean): void {
+        let findFormParams = {
+            "appliesTo": "CM",
+            "fromEngr": fromEng
+        };
+        findFormComponent.showFindForm(findFormParams);
     }
 
     dataSegmentFindFormGridClickOK(selectedRows: DataSegmentFindFormEvent): void {
@@ -1242,5 +1240,6 @@ export class RiskManagementCommonController extends BaseComponentController {
             });
         })
     }
+    
 
 }
