@@ -4,7 +4,7 @@
         <div class="row margin-btn-rows" style="margin-left: 0px;margin-right: 0px">
             <div class="pull-right">
                 <button class="btn btn-sm btn-primary" type="button" name="button" 
-                    [hidden]="!isFromUIConfig || !userData.isWebAdmin || !rskTypeDomain || rskTypeDomain.isFieldReadOnly"
+                    [hidden]="!isFromUIConfig || !userData.isWebAdmin || !rskTypeDomain || rskTypeDomain.isScreenReadOnly"
                     (click)="openAddDataSegment()">
                     {{vari[0].ADD_DATA_SEGMENT}}
                 </button>
