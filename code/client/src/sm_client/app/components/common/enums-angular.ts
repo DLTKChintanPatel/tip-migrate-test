@@ -405,6 +405,10 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
     FME_VOID_LIST_GRID_CONTAINER = "fmeVoidListGridContainer",
     FME_VOID_LIST_GENERIC_NAME = "fmeVoidListGenericName",
 
+    //FME Subscription grid
+    FME_SUBSCRIPTION_GRID_CONTAINER = "fmeSubscriptionGridContainer",
+    FME_SUBSCRIPTION_GRID_GENERIC_NAME = "fmeSubscriptionGridGenericName",
+
     //DM > DM Escalation
     DM_ESCALATION_GRID_CONTAINER = "dmEscalationListGridContainer",
     DM_ESCALATION_GRID_GENERIC_NAME = "dmEscalationListGenericName",

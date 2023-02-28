@@ -2293,6 +2293,11 @@ import { FmeProcessReportTypeRelSaveUpdateRequestDTO } from './dto/fmeProcessRep
 import { FmeProcessReportTypeRelListResponseDTO } from './dto/fmeProcessReportTypeRelListResponseDTO.model';
 import { FmeProcessReportTypeRelListRequestDTO } from './dto/fmeProcessReportTypeRelListRequestDTO.model';
 import { FmeListResponseDTO } from './dto/fmeListResponseDTO.model';
+import { FmeSubscriptionListRequestDTO } from './dto/fmeSubscriptionListRequestDTO.model';
+import { FmeSubscriptionListResponseDTO } from './dto/fmeSubscriptionListResponseDTO.model';
+import { FmeSubscriptionSaveUpdateRequestDTO } from './dto/fmeSubscriptionSaveUpdateRequestDTO.model';
+import { FmeSubscriptionSaveUpdateResponseDTO } from './dto/fmeSubscriptionSaveUpdateResponseDTO.model';
+import { FmeSubscriptionDeleteRequestDTO } from './dto/fmeSubscriptionDeleteRequestDTO.model';
 
 
 const HTTP = new WeakMap();
@@ -9912,5 +9917,17 @@ export class AngularDataService {
 
     deleteFmeTypeReportTypeRelRecord(params: FmeProcessReportTypeRelSaveUpdateRequestDTO) {
         return this.doPut<BaseDTO>('fme/deleteFmeTypeReportTypeRelRecord', params);
+    }
+    
+    getFmeSubscriptionList(params: FmeSubscriptionListRequestDTO) {
+        return this.doPut<FmeSubscriptionListResponseDTO>('subscription/getFmeSubscriptionList', params);
+    }
+
+    updateSaveFmeSubscriptionRelation(params: FmeSubscriptionSaveUpdateRequestDTO) {
+        return this.doPut<FmeSubscriptionSaveUpdateResponseDTO>('subscription/updateSaveFmeSubscriptionRelation', params);
+    }
+
+    deleteFmeSubscriptionRelation(params: FmeSubscriptionDeleteRequestDTO) {
+        return this.doPut<BaseDTO>('subscription/deleteFmeSubscriptionRelation', params);
     }
 }

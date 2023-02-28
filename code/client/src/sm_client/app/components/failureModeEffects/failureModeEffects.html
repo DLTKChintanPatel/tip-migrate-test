@@ -331,5 +331,16 @@
 
 <!-- <tipfmesubscription lang='vari[0]' pagescope='' *ngIf="findFormLoaded.subscriptionPrompt"></tipfmesubscription>
 <tipreassigneefindform lang="vari[0]" pagescope="" ></tipreassigneefindform> -->
+<tip-reassignee-find-form *ngIf="reassignFindForm.componentLoaded" [lang]="vari[0]"
+    [fromModuleScreen]="reassignFindFormSettings.fromModule"
+    [supplierRestObj]="reassignFindFormSettings.supplierRestObj"
+    [parentType]="reassignFindFormSettings.parentType"
+    [showCCLoginFld]="reassignFindFormSettings.showCCLoginFld"
+    (onReassign)="reassignFme($event)"
+    [parentScope]="thisContext">
+</tip-reassignee-find-form>
+<tip-audit-trail [vari]="vari"></tip-audit-trail>
 
 <tip-info-drill-down *ngIf="domain.infoDrillDown.componentLoaded" [lang]="vari[0]"></tip-info-drill-down>
+<tip-download-file [vari]="vari"></tip-download-file>
+<tip-fme-subscription [vari]="vari" *ngIf="fmeSubscriptionComponent.componentLoaded"></tip-fme-subscription>

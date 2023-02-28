@@ -1,3 +1,4 @@
+import { FmeSubscriptionComponent } from './fmeSubscription/fme-subscription.component';
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -34,6 +35,10 @@ import { FmeType } from '../../common/dataservice/domain/fmeType.model';
 import { FmeProcessReport } from '../../common/dataservice/domain/fmeProcessReport.model';
 import { FmeProcessStatusRequestDTO } from '../../common/dataservice/dto/fmeProcessStatusRequestDTO.model';
 import { ReassignFmeRequestDTO } from '../../common/dataservice/dto/reassignFmeRequestDTO.model';
+import { LazyLoadedChildHelper } from '../../sharedTools/LazyLoadedChildHelper';
+import { ReassignFindFormReassignEvent, ReassigneeFindFormComponent } from '../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
+import { TipDownloadFileComponent } from '../tipBasicComponents/tip-download-file/tip-download-file.component';
+import { TipAuditTrailComponent } from '../tipProcessComponents/tip-audit-trail/tip-audit-trail.component';
 
 type ProcessReportOption = {
     reportType?: any;
@@ -70,10 +75,34 @@ export class FailureModeEffectsComponent extends FailureModeEffectsCommonControl
     documentReversalAskComments: boolean;
     reverseCommentEditorInstance: dxHtmlEditor;
     fmeTypeListGridHelper: GridHelper;
+    thisContext: any;
+
     @ViewChild(GridComponent) fmeTypeListGridComponent: GridComponent;
     @ViewChild("documentReversalCommentsEditor") documentReversalCommentsEditorComponent: DxHtmlEditorComponent;
     @ViewChild(TipInfoDrilldownComponent) set infoDrillDownInit(element: TipInfoDrilldownComponent) {
         this.domain.infoDrillDown.componentSetter(element);
+    }
+    auditTrailComponent = new LazyLoadedChildHelper<TipAuditTrailComponent>();
+    @ViewChild(TipAuditTrailComponent) set auditTrailComponentInit(element: TipAuditTrailComponent) {
+        this.auditTrailComponent.componentSetter(element);
+    }
+
+    reassignFindFormSettings: {
+        fromModule?: string,
+        showCCLoginFld?: boolean,
+        parentType?: any;
+    } = {};
+
+    reassignFindForm = new LazyLoadedChildHelper<ReassigneeFindFormComponent>();
+    @ViewChild(ReassigneeFindFormComponent) set reassignFindFormInit(element: ReassigneeFindFormComponent) {
+        this.reassignFindForm.componentSetter(element);
+    }
+
+    @ViewChild(TipDownloadFileComponent) tipDownloadFileComponent: TipDownloadFileComponent;
+
+    fmeSubscriptionComponent = new LazyLoadedChildHelper<FmeSubscriptionComponent>();
+    @ViewChild(FmeSubscriptionComponent) set fmeSubscriptionComponentInit(element: FmeSubscriptionComponent) {
+        this.fmeSubscriptionComponent.componentSetter(element);
     }
     
     constructor(public failureModeEffectsService: FailureModeEffectsService, 
@@ -81,6 +110,7 @@ export class FailureModeEffectsComponent extends FailureModeEffectsCommonControl
             public notificationService: NotificationService,
             public tipSharedService: TipSharedService) {
         super('failuremodeeffects', failureModeEffectsService, domain, tipSharedService, notificationService);
+        this.thisContext = this;
     }
 
     ngOnInit(): void {
@@ -362,7 +392,8 @@ export class FailureModeEffectsComponent extends FailureModeEffectsCommonControl
 
     allowPrintReport() {
         //ToDo
-        return true;
+        // return true;
+        return this.domain.allSelectedFmeListRows && this.domain.allSelectedFmeListRows.length > 0;
     }
 
     openReportModal() {
@@ -467,6 +498,8 @@ export class FailureModeEffectsComponent extends FailureModeEffectsCommonControl
     downloadReport (reportType) {
         hideModal('#processReport');
         // downloadFileFromServer('PUT', 'fme/fmeProcessReport', this.prepParamsForReport());
+        this.tipDownloadFileComponent
+            .downloadFileFromServer({method: "PUT", name: 'fme/fmeProcessReport', fields: this.prepParamsForReport()});
     }
 
     prepParamsForReport() {
@@ -537,18 +570,27 @@ export class FailureModeEffectsComponent extends FailureModeEffectsCommonControl
     }
 
     openSubscriptionPromp() {
-        this.findFormLoaded.subscriptionPrompt = true;
-        let params = {
-            "fmesn":                  this.domain.getFmeRecord().fmesn,
-            "allowSubscribeOwnLogin": this.domain.fmePwadmin.allowSubscribeOwnLogin,
-            "allowSubscribeAllLogin": this.domain.fmePwadmin.allowSubscribeAllLogin,
-            "supplier":               this.domain.getFmeRecord().fmeSupplier,
-            "siteCode":               this.domain.getFmeRecord().siteCode,
-            "supplierRestricted":     this.domain.supplierRestrictionObj.supplierRestricted
-        };
-        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
-            // openFmeSubscriptionPrompt(params);
-        }, 0);
+        // this.findFormLoaded.subscriptionPrompt = true;
+        // let params = {
+        //     "fmesn":                  this.domain.getFmeRecord().fmesn,
+        //     "allowSubscribeOwnLogin": this.domain.fmePwadmin.allowSubscribeOwnLogin,
+        //     "allowSubscribeAllLogin": this.domain.fmePwadmin.allowSubscribeAllLogin,
+        //     "supplier":               this.domain.getFmeRecord().fmeSupplier,
+        //     "siteCode":               this.domain.getFmeRecord().siteCode,
+        //     "supplierRestricted":     this.domain.supplierRestrictionObj.supplierRestricted
+        // };
+        // setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+        //     // openFmeSubscriptionPrompt(params);
+        // }, 0);
+
+        this.fmeSubscriptionComponent.loadComponent()
+            .then(element => {
+                element.openFmeSubscriptionPrompt(
+                    this.domain.getFmeRecord(),
+                    this.domain.fmePwadmin,
+                    this.domain.supplierRestrictionObj.supplierRestricted
+                );
+            });
     }
 
     getFmeRecordToRead() {
@@ -810,16 +852,28 @@ export class FailureModeEffectsComponent extends FailureModeEffectsCommonControl
             this.lockFme(fmeRecord.fmesn).then(() => {
                 if (this.getRecordLockedInCurrentSession() == fmeRecord.fmesn) {
                     let supplierRestObj = this.getRestrictSupplierParamInfoObj(fmeRecord.fmeSupplier, fmeRecord.siteCode, true, true, true);
-                    setTimeout(() => {
+                    // setTimeout(() => {
                         // showModal('#reassignModel');
                         // openReassignModal(fmeType, this, "FME", this.domain.fmePwadmin.allowReassignEmailCc == 'T', supplierRestObj);
-                    }, 0);
+                    // }, 0);
+
+                    this.reassignFindFormSettings = {
+                        fromModule: "FME",
+                        parentType: fmeType,
+                        showCCLoginFld: false
+                    }
+
+                    this.reassignFindForm.loadComponent()
+                        .then(element => {
+                            element.openReassignModal(false, supplierRestObj);
+                        })
                 }
             });
         }
     }
 
-    reassignFme(newWhoResp: string, reassignComntText: string, ccLoginId: string) {
+    reassignFme(event: ReassignFindFormReassignEvent) {
+        const { newWhoResp, reassignComntText, ccLoginId } = event;
         let fmeRecord = this.domain.getFmeRecord();
         if (!isNullOrEmpty(fmeRecord.fmeWhoResp) && fmeRecord.fmeWhoResp == newWhoResp) {
             this.warningMessage = this.vari[0].SAME_WHO_RESP_REASSIGN_WARN;
@@ -882,7 +936,10 @@ export class FailureModeEffectsComponent extends FailureModeEffectsCommonControl
     }
 
     showAuditTrail(a, b) {
-
+        this.auditTrailComponent.loadComponent()
+            .then(element => {
+                element.showAuditTrail("FME", this.domain.fmeData.fmeRecord.fmesn, this.domain.fmeData.fmeRecord.businessUnit)
+            })
     }
 
     dateToFrmtDateDetailedCorrectHoursWrapper(date) {

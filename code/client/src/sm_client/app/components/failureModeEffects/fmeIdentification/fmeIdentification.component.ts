@@ -60,7 +60,8 @@ export class FmeIdentificationComponent extends FailureModeEffectsCommonControll
         "owner"?: boolean 
     };
     isFromUIConfig: boolean;
-    fmeRecord: FmeRecord;
+    // fmeRecord: FmeRecord;
+    fmeRecord: any;
     receiving: boolean;
     updating: boolean;
     criticalView: TipQaUiElement[];

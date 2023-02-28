@@ -37,6 +37,26 @@ export type FailureModeEffectsDomainEventType = "FME_RECORD_CREATE" |"FME_RECORD
     "MAKE_SCREEN_VIEW_ONLY" | "HANDLE_PROCESS_VALIDATION_ERRORS" | "PROCESS_TO_NEXT_STATUS" |
     "VALIDATE_REQUIRED_CUSTOM_FIELDS" | "CUSTOM_FIELDS_VALIDATION_SUCCESS" | "FME_RECORD_CHANGED";
 
+export interface FmeData extends Omit<FailureModeEffectsResponseDTO, "fmeRecord"> {
+    fmeRecord?: ExtendedFmeRecord,
+    isViewOnly?: boolean
+}
+
+export type FmeDateTypeKeys = 'cfmeDateCreat'|'dateModified'|'dueDate'|'cfmeExtension'|'dateRiskCompleted'|'processDateWp'|'processDateAppr'|'processDateWcl'|'processDateCls'|'nextEscDate'
+
+export interface ExtendedFmeRecord extends Omit<FmeRecord, FmeDateTypeKeys>, FmeAdditionalInfoDTO {
+    'fmeDateCreat'?: Date | string;
+    'dateModified'?: Date | string;
+    'dueDate'?: Date | string;
+    'fmeExtension'?: Date | string;
+    'dateRiskCompleted'?: Date | string;
+    'processDateWp'?: Date | string;
+    'processDateAppr'?: Date | string;
+    'processDateWcl'?: Date | string;
+    'processDateCls'?: Date | string;
+    'nextEscDate'?: Date | string;
+}
+
 @Injectable({
     providedIn: 'root'
 })
@@ -56,7 +76,7 @@ export class FailureModeEffectsDomain extends EventQueueService<FailureModeEffec
     lockedSnInCurrentSession: number;
     currentRecordLockedByOther: boolean;
     recordLockStatusMessage: string;
-    fmeData: FailureModeEffectsResponseDTO;
+    fmeData: FmeData;
     categoryList: GCategory[];
     riskAssessmentLevelList: any[];
     defaultContacts: SupplierContactDTO[];
@@ -130,7 +150,7 @@ export class FailureModeEffectsDomain extends EventQueueService<FailureModeEffec
         this.processEnabled = processEnabled;
     }
 
-    setFmeRecord ( fmeRecord: FmeRecord ) {
+    setFmeRecord ( fmeRecord: ExtendedFmeRecord ) {
         this.fmeData.fmeRecord = fmeRecord;
     }
 
@@ -138,7 +158,7 @@ export class FailureModeEffectsDomain extends EventQueueService<FailureModeEffec
         return this.fmeData.fmeRecord;
     }
 
-    setFmeData ( result: FailureModeEffectsResponseDTO ) {
+    setFmeData ( result: FmeData ) {
         this.fmeData = result;
     }
 
@@ -186,7 +206,8 @@ export class FailureModeEffectsDomain extends EventQueueService<FailureModeEffec
         return this.selectedFmeListRow;
     }
 
-    setHeaderInfo(rowData: FmeListResultDTO) {
+    // setHeaderInfo(rowData: FmeListResultDTO) {
+    setHeaderInfo(rowData: ExtendedFmeRecord | FmeHeaderProcessInfo) {
         if ( rowData ) {
             this.headerInfo.fmenumber = rowData.fmenumber;
             this.headerInfo.fmeStatus = rowData.fmeStatus;

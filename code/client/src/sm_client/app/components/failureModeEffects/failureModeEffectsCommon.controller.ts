@@ -5,7 +5,7 @@ import { NotificationService } from "../../common/notification/notification.svc"
 import { TipSharedService } from "../../sharedTools/tipSharedService.service";
 import { firstValueFrom } from "../../utils/observableUtils";
 import BaseComponentController from "../baseComponent.controller";
-import { FailureModeEffectsDomain } from "./failureModeEffects.domain";
+import { ExtendedFmeRecord, FailureModeEffectsDomain, FmeData } from "./failureModeEffects.domain";
 import { FailureModeEffectsService } from "./failureModeEffects.service";
 import { MessageDialogBoxAngularService } from '../messageDialogBoxAngular/messageDialogBoxAngular.service';
 import { FailureModeEffectsRequestDTO } from '../../common/dataservice/dto/failureModeEffectsRequestDTO.model';
@@ -320,7 +320,7 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
         this.domain.setOriginalCurrentSelectedRow(currentSelectedRow);
     }
 
-    setFmeDataInScreen(fmeData: FailureModeEffectsResponseDTO) {
+    setFmeDataInScreen(fmeData: FmeData) {
         if (fmeData) {
             this.domain.setFmeData(fmeData);
             this.domain.setFmeRecord({ ...this.domain.getFmeRecord(), ...this.domain.getFmeRecordAdditionalInfo() });
@@ -395,7 +395,7 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
         }
     }
 
-    resetFmeRecordTextAttachmentEditFlags(fmeRecord: FmeRecord) {
+    resetFmeRecordTextAttachmentEditFlags(fmeRecord: ExtendedFmeRecord) {
         let textAttachmentEditFlags = [ "isApprovalTextRevised", "isClosureTextRevised", "isProcessingTextRevised", "isRiskTextRevised",
             "isApprovalAttachmentRevised", "isClosureAttachmentRevised", "isProcessingAttachRevised", "isRiskAttachmentRevised" ];
         textAttachmentEditFlags.forEach(flagName => fmeRecord[flagName] = 'F');
@@ -460,7 +460,7 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
         return lodash.get(this, "domain.query.conditions", null);
     }
 
-    saveDataCompleted(fmeData: FailureModeEffectsResponseDTO, fmeListRow: FmeListResultDTO, insertNewRecord: boolean, unlock: boolean = true) {
+    saveDataCompleted(fmeData: FmeData, fmeListRow: FmeListResultDTO, insertNewRecord: boolean, unlock: boolean = true) {
         this.resetEditFlags();
         if (!this.objectIsEmpty(fmeData)) {
             this.setFmeDataInScreen(fmeData);

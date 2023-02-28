@@ -11,6 +11,10 @@ import { GridModule } from "../tipBasicComponents/grid/grid.module";
 import { FailureModeEffectsComponent } from "./failureModeEffects.component";
 import { FmeListModule } from "./fmeList/fmeList.module";
 import { FmeIdentificationModule } from "./fmeIdentification/fmeIdentification.module";
+import { TipDownloadFileModule } from "../tipBasicComponents/tip-download-file/tip-download-file.module";
+import { ReassigneeFindFormModule } from "../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.module";
+import { TipAuditTrailModule } from "../tipProcessComponents/tip-audit-trail/tip-audit-trail.module";
+import { FmeSubscriptionModule } from "./fmeSubscription/fme-subscription.module";
 
 @NgModule({
     imports: [
@@ -21,10 +25,14 @@ import { FmeIdentificationModule } from "./fmeIdentification/fmeIdentification.m
             states: [failureModeEffectsState]
         }),
         TipInfoDrilldownModule,
+        TipAuditTrailModule,
+        ReassigneeFindFormModule,
         GridModule,
+        TipDownloadFileModule ,
         TipAttributeDirectivesModule,
         DxHtmlEditorModule,
         FmeListModule,
+        FmeSubscriptionModule,
         FmeIdentificationModule,
     ],
     declarations: [FailureModeEffectsComponent],
