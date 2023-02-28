@@ -1,25 +1,58 @@
 // LINT_TAG A8134E30DB1874ECF43728F23CECEB655F57572EEA27463765F02D76B778B257
 'use strict';
+import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { StateParams, UIRouter } from '@uirouter/core';
+import DataSource from 'devextreme/data/data_source';
 import $log from 'hlog';
-import AssetTransactionController from '../assetTransaction.controller';
-import GridController from './../../../grid/grid.controller';
-import { getGridInstance, initGridStateStoring, getToolBarConfig, gridDoubleClick } from './../../../grid/grid.controller';
+import lodash from 'lodash';
+import { map } from 'rxjs/operators';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import DataService from '../../../../common/dataservice/dataService';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
+import { frmtDateToDate } from '../../../../utils/dateUtils';
+import { showModal, hideModal } from '../../../../utils/htmlComponentUtils';
+import BaseComponentController from '../../../baseComponent.controller';
+import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../common/enums-angular';
+import { GridComponent, gridDoubleClick } from '../../../tipBasicComponents/grid/grid.component';
+import { TipGridColumn, TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
+import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
+import { QueryParamsType } from '../../../tipBasicComponents/query-builder/query-builder.types';
+import { AssetTransactionComponent } from '../assetTransaction.component';
+import { AssetTransactionDomain } from '../assetTransaction.domain';
+import { AssetTransactionService } from '../assetTransaction.service';
+import { AssetTransactionGridviewService } from './assetTransactionGridview.service';
 
-class AssetTransactionGridViewController extends AssetTransactionController {
-    constructor(assetTransactionGridViewService, dataService, $state, assettransactiondomain, $stateParams, $q, $scope, $location, $timeout, assettransactionservice) {
-        super(assetTransactionGridViewService, dataService, $state, assettransactiondomain, $stateParams, $q, $scope);
-        this.scope = $scope;
-        this.location = $location;
-        this.$state = $state;
-        this.fromState = $stateParams.fromState;
-        this.assetTransactionGridViewService = assetTransactionGridViewService;
-        this.parentScope = $scope.$parent.$parent.vm;
-        this.assetTransactionService = assettransactionservice;
-        this.domain = assettransactiondomain;
+@Component({
+	selector: 'asset-transaction-grid-view',
+    templateUrl: './assetTransactionGridview.html'
+})
+export class AssetTransactionGridviewComponent extends BaseComponentController implements OnInit, OnDestroy {
+    fromState: StateParams;
+    assetTransactionGridViewService: AssetTransactionGridviewService;
+    assetTransactionservice: AssetTransactionService;
+    domain: AssetTransactionDomain;
+    gridListContainer: string;
+    gridListGenericName: string;
+    gridListConfig: TipGridConfig<any>;
+    queryArg: any;
+    routingListGridData: any[];
+    angularDataService: AngularDataService;
+    assetTransactionComponent: AssetTransactionComponent;
+    routingListGridHelper: GridHelper;
+    @ViewChild('routingListGridComponent') routingListGridComponent: GridComponent;
+   
+    constructor(assetTransactionGridviewService: AssetTransactionGridviewService, dataService: DataService, assetTransactionDomain: AssetTransactionDomain, uiRouter: UIRouter, tipSharedService: TipSharedService, angularDataService: AngularDataService, assetTransactionService: AssetTransactionService, assetTransactionComponent: AssetTransactionComponent){
+        super("assetTransactiongridview", dataService, uiRouter, assetTransactionDomain,  tipSharedService);
+        this.fromState = this.uiRouter.globals.params.fromState;
+        this.assetTransactionGridViewService = assetTransactionGridviewService;
+        this.assetTransactionservice = assetTransactionService;
+        this.domain = assetTransactionDomain;
+        this.angularDataService = angularDataService;
+        this.assetTransactionComponent = assetTransactionComponent;
 
-        this.gridListContainer = this.enums.GT_ASSET_TRANS_GRID_CONTAINER;
-        this.gridListGenericName = this.enums.GT_ASSET_TRANS_GENERIC_NAME;
-        this.gridListConfig = this.getListGridConfigs(this);
+        this.gridListContainer = GRID_CONTAINERS_GENERIC_NAMES.GT_ASSET_TRANS_GRID_CONTAINER;
+        this.gridListGenericName = GRID_CONTAINERS_GENERIC_NAMES.GT_ASSET_TRANS_GENERIC_NAME;
+        
 
         this.queryArg = {
             "queryType":    'GT_AT',
@@ -37,50 +70,66 @@ class AssetTransactionGridViewController extends AssetTransactionController {
             this.routingListGridData = this.domain.originalGridData;
         }
 
-        this.domain.mapSource = new DevExpress.data.DataSource({
+        this.domain.mapSource = new DataSource({
             "store":    this.domain.originalGridData,
             "paginate": false
         });
 
-        $scope.$on('RECORD_CHANGED', function () {
-            self.updateGridRow();
-        });
-        $scope.$on('DELETE_DATA', function () {
+        this.subscribeToEventQueueService(this.domain, 'RECORD_CHANGED', () => {
             self.updateGridRow();
         });
 
-        $scope.$on('SEND_QB_PREP', function (event, arg) {
-            $log.info("Broadcast for prep_querybuilder");
-            $scope.$broadcast("PREP_QUERYBUILDER", self.queryArg);
+        this.subscribeToEventQueueService(this.domain, 'DELETE_DATA', () => {
+            self.updateGridRow();
         });
+
+        this.subscribeToEventQueueService(this.domain, 'SEND_QB_PREP', () => {
+            $log.info("Broadcast for prep_querybuilder");
+            this.domain.dispatchEvent('PREP_QUERYBUILDER', self.queryArg);
+        });
+
+    }
+
+    ngOnDestroy(): void {
+        super.onDestroy();
+      }
+  
+    ngOnInit(): void {
+        super.onInit();
+    
+    }
+  
+    ngAfterViewInit(): void{
+        this.routingListGridHelper = new GridHelper(this.dataService, this.gridListContainer, this.gridListGenericName, this.routingListGridComponent.getGridInstance());
+        this.gridListConfig = this.getListGridConfigs(this);
     }
 
     updateGridRow() {
-        let dataGrid = getGridInstance(this.gridListContainer);
+        let dataGrid = this.routingListGridComponent.getGridInstance();
         dataGrid.selectRows(this.domain.currentSelectedRecord, false);
     }
 
     getListGridConfigs(self) {
-        let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
+        let gridConfig = GridComponent.getGridDefaultConfig(this.gridListContainer); //Load default config from Grid Component
         gridConfig.columns = this.getListGridColumns(this.vari[0]);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
             "mode": 'row'
         };
-        gridConfig.scrolling.columnRenderingMode = 'virtual';
-        gridConfig.scrolling.rowRenderingMode = 'virtual';
+        // gridConfig.scrolling.columnRenderingMode = 'virtual';
+        // gridConfig.scrolling.rowRenderingMode = 'virtual';
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
             $log.info('onContentReady', e);
-            superOnContentReady( e, true );
+            superOnContentReady( e );
             var keys = e.component.getSelectedRowKeys();
             if (self.domain.originalGridData.length > 0) {
                 let filter = e.component.getCombinedFilter();
                 $log.info('filter', e.component);
                 let sortOptions = e.component.getDataSource() ? e.component.getDataSource().sort() : null;
                 if (keys.length == 0 && self.domain.currentSelectedRecord == null) {
-                    e.component.selectRowsByIndexes(0);
+                    e.component.selectRowsByIndexes([0]);
                     self.domain.currentSelectedRecord = e.component.getSelectedRowsData()[0];
                 }
 
@@ -114,44 +163,43 @@ class AssetTransactionGridViewController extends AssetTransactionController {
                 }
             }
         };
-        gridConfig.stateStoring = initGridStateStoring(self, self.gridListContainer, self.gridListGenericName);
-        gridConfig.onToolbarPreparing = (e) => {
-            getToolBarConfig(e, self, self.gridListContainer, self.gridListGenericName, self.gridConfigList, self.vari[0]);
-        };
+        gridConfig.stateStoring = this.routingListGridHelper.initGridStateStoring();
+        gridConfig.toolbar = this.routingListGridHelper.getToolBarConfig(gridConfig.columns);
+    
         return gridConfig;
     }
 
-    loadGTAssetTransData(params, qsource) {
+    loadGTAssetTransData(params?: any, qsource?: any) {
         if (qsource == 'QF') {
-            this.domain.qfQuery = angular.copy(params);
+            this.domain.qfQuery = lodash.cloneDeep(params);
         }
         if (params && this.userData && this.userData.gtData) {
             params.type = this.userData.gtData.gtype;
             params.skippable = this.userData.gtData.stockRoom;
             //this.assetTransactionGridViewService.queryGtAssetTrans(params).then(data => {
-            this.dataService.queryGtAssetTrans(params).then(result => {
+            this.angularDataService.queryGtAssetTrans(params).pipe(map(response => response.body )).subscribe(result => {
                 $log.info("queryGtAssetTrans result: ", result);
-                let data = result.data;
+                let data = result;
                 if (data.message && data.messageType != "INFO") {
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                    angular.element('#warningAssetTransList').modal('show');
+                    showModal('#warningAssetTransList');
                 } else {
                     if (data.message) {
                         this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                        angular.element('#warningAssetTransList').modal('show');
+                        showModal('#warningAssetTransList');
                     }
                     this.domain.originalGridData = data.records;
                     for (let item of this.domain.originalGridData) {
-                        item.outDate = this.frmtDateToDate(item.outDate);
-                        item.inDate = this.frmtDateToDate(item.inDate);
-                        item.dueDate = this.frmtDateToDate(item.dueDate);
-                        item.contractAuthDate = this.frmtDateToDate(item.contractAuthDate);
-                        item.contractDate = this.frmtDateToDate(item.contractDate);
+                        item.outDate = frmtDateToDate(item.outDate);
+                        item.inDate = frmtDateToDate(item.inDate);
+                        item.dueDate = frmtDateToDate(item.dueDate);
+                        item.contractAuthDate = frmtDateToDate(item.contractAuthDate);
+                        item.contractDate = frmtDateToDate(item.contractDate);
                     }
                     this.domain.currentRecordIndex = null;
-                    this.domain.currentSelectedRecord = null;
+                    this.domain.currentSelectedRecord = {};
                     this.routingListGridData = this.domain.originalGridData;
-                    this.domain.mapSource = new DevExpress.data.DataSource({
+                    this.domain.mapSource = new DataSource({
                         "store":    this.domain.originalGridData,
                         "paginate": false
                     });
@@ -160,286 +208,294 @@ class AssetTransactionGridViewController extends AssetTransactionController {
         }
     }
 
-    getListGridColumns(lang) {
-        let columns = [
+    getListGridColumns(lang : Map<string, string>) {
+        let columns: Array<TipGridColumn>  = [
             {
                 "alignment": 'center',
                 "dataField": 'toolNum',
-                "caption":   lang.ASSET_NUMBER
+                "caption":   lang["ASSET_NUMBER"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'toolNumDesc',
-                "caption":   lang.DESCRIPTION
+                "caption":   lang["DESCRIPTION"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'gtype',
-                "caption":   lang.ASSET_TYPE
+                "caption":   lang["ASSET_TYPE"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'gtStatusCode',
-                "caption":   lang.ASSET_STATUS
+                "caption":   lang["ASSET_STATUS"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'inToolType',
-                "caption":   lang.IN_ASSET_TYPE
+                "caption":   lang["IN_ASSET_TYPE"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'outToolType',
-                "caption":   lang.OUT_ASSET_TYPE
+                "caption":   lang["OUT_ASSET_TYPE"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'toolNumStatus',
-                "caption":   lang.TRANSACTION_STATUS
+                "caption":   lang["TRANSACTION_STATUS"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'outDate',
                 "dataType":  'datetime',
-                "caption":   lang.DATE_CHECKED_OUT
+                "caption":   lang["DATE_CHECKED_OUT"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'inDate',
                 "dataType":  'datetime',
-                "caption":   lang.DATE_CHECKED_IN
+                "caption":   lang["DATE_CHECKED_IN"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'custodian',
-                "caption":   lang.CUSTODIAN
+                "caption":   lang["CUSTODIAN"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'inEmployee',
-                "caption":   lang.IN_EMP
+                "caption":   lang["IN_EMP"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'inEmployeeWorkShift',
-                "caption":   lang.IN_EMP_WORK_SHIFT
+                "caption":   lang["IN_EMP_WORK_SHIFT"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'outEmployee',
-                "caption":   lang.OUT_EMP
+                "caption":   lang["OUT_EMP"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'outEmployeeWorkShift',
-                "caption":   lang.OUT_EMP_WORK_SHIFT
+                "caption":   lang["OUT_EMP_WORK_SHIFT"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'outEmployeeSupervisor',
-                "caption":   lang.OUT_EMP_SUPERVISOR
+                "caption":   lang["OUT_EMP_SUPERVISOR"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'lastname',
-                "caption":   lang.LAST_NAME
+                "caption":   lang["LAST_NAME"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'outStockRoom',
-                "caption":   lang.OUT_STOCK_ROOM
+                "caption":   lang["OUT_STOCK_ROOM"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'inStockRoom',
-                "caption":   lang.IN_STOCK_ROOM
+                "caption":   lang["IN_STOCK_ROOM"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'outLocation',
-                "caption":   lang.OUT_STOCK_ROOM_LOCATION
+                "caption":   lang["OUT_STOCK_ROOM_LOCATION"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'inLocation',
-                "caption":   lang.IN_STOCK_ROOM_LOCATION
+                "caption":   lang["IN_STOCK_ROOM_LOCATION"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'dueDate',
                 "dataType":  'date',
-                "caption":   lang.DATE_OF_EXPECTED_RETURN
+                "caption":   lang["DATE_OF_EXPECTED_RETURN"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'manufacturer',
-                "caption":   lang.MANUFACTURER
+                "caption":   lang["MANUFACTURER"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'workOrder',
-                "caption":   lang.WORK_ORDER
+                "caption":   lang["WORK_ORDER"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'project',
-                "caption":   lang.PROJECT
+                "caption":   lang["PROJECT"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'contract',
-                "caption":   lang.CONTRACT
+                "caption":   lang["CONTRACT"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'factoryCode',
-                "caption":   lang.FACTORY_CODE
+                "caption":   lang["FACTORY_CODE"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'workCenter',
-                "caption":   lang.WORK_CENTER
+                "caption":   lang["WORK_CENTER"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'location',
-                "caption":   lang.LOCATION
+                "caption":   lang["LOCATION"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'parentToolNum',
-                "caption":   lang.PARENT_TOOL_NUMBER
+                "caption":   lang["PARENT_TOOL_NUMBER"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'vNumber',
-                "caption":   lang.SUPPLIER
+                "caption":   lang["SUPPLIER"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'vName',
-                "caption":   lang.SUPPLIER_NAME
+                "caption":   lang["SUPPLIER_NAME"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'siteCode',
-                "caption":   lang.SITE_CODE
+                "caption":   lang["SITE_CODE"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'poNumber',
-                "caption":   lang.PO_NUMBER
+                "caption":   lang["PO_NUMBER"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'lineNumber',
-                "caption":   lang.PO_LINE_NUMBER
+                "caption":   lang["PO_LINE_NUMBER"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'releaseNum',
-                "caption":   lang.PO_RELEASE_NUMBER
+                "caption":   lang["PO_RELEASE_NUMBER"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'programCode',
-                "caption":   lang.PROGRAM_CODE
+                "caption":   lang["PROGRAM_CODE"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'inPrimaryLocContact',
-                "caption":   lang.IN_PRIMARY_LOC_CONTACT
+                "caption":   lang["IN_PRIMARY_LOC_CONTACT"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'inSecondaryLocContact',
-                "caption":   lang.IN_SECONDARY_LOC_CONTACT
+                "caption":   lang["IN_SECONDARY_LOC_CONTACT"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'inAlternateLocContact',
-                "caption":   lang.IN_ALTERNATE_LOC_CONTACT
+                "caption":   lang["IN_ALTERNATE_LOC_CONTACT"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'inPrimaryGtLocContact',
-                "caption":   lang.IN_PRIMARY_STOCK_ROOM_LOC_CONTACT
+                "caption":   lang["IN_PRIMARY_STOCK_ROOM_LOC_CONTACT"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'inSecondaryGtLocContact',
-                "caption":   lang.IN_SECONDARY_STOCK_ROOM_LOC_CONTACT
+                "caption":   lang["IN_SECONDARY_STOCK_ROOM_LOC_CONTACT"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'inAlternateGtLocContact',
-                "caption":   lang.IN_ALTERNATE_STOCK_ROOM_LOC_CONTACT
+                "caption":   lang["IN_ALTERNATE_STOCK_ROOM_LOC_CONTACT"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'outPrimaryLocContact',
-                "caption":   lang.OUT_PRIMARY_LOC_CONTACT
+                "caption":   lang["OUT_PRIMARY_LOC_CONTACT"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'outSecondaryLocContact',
-                "caption":   lang.OUT_SECONDARY_LOC_CONTACT
+                "caption":   lang["OUT_SECONDARY_LOC_CONTACT"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'outAlternateLocContact',
-                "caption":   lang.OUT_ALTERNATE_LOC_CONTACT
+                "caption":   lang["OUT_ALTERNATE_LOC_CONTACT"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'outPrimaryGtLocContact',
-                "caption":   lang.OUT_PRIMARY_STOCK_ROOM_LOC_CONTACT
+                "caption":   lang["OUT_PRIMARY_STOCK_ROOM_LOC_CONTACT"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'outSecondaryGtLocContact',
-                "caption":   lang.OUT_SECONDARY_STOCK_ROOM_LOC_CONTACT
+                "caption":   lang["OUT_SECONDARY_STOCK_ROOM_LOC_CONTACT"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'outAlternateGtLocContact',
-                "caption":   lang.OUT_ALTERNATE_STOCK_ROOM_LOC_CONTACT
+                "caption":   lang["OUT_ALTERNATE_STOCK_ROOM_LOC_CONTACT"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'customerName',
-                "caption":   lang.CUSTOMER_NAME
+                "caption":   lang["CUSTOMER_NAME"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'owningContract',
-                "caption":   lang.OWNING_CONTRACT
+                "caption":   lang["OWNING_CONTRACT"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'contractAuthDoc',
-                "caption":   lang.AUTHORIZING_DOCUMENT_NO
+                "caption":   lang["AUTHORIZING_DOCUMENT_NO"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'contractAuthDate',
                 "dataType":  'date',
-                "caption":   lang.DATE_OF_AUTHORIZING_DOCUMENT
+                "caption":   lang["DATE_OF_AUTHORIZING_DOCUMENT"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'contractDate',
                 "dataType":  'date',
-                "caption":   lang.DATE_CONTRACT_POSTED
+                "caption":   lang["DATE_CONTRACT_POSTED"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'receivingDocument',
-                "caption":   lang.RECEIVING_DOCUMENT
+                "caption":   lang["RECEIVING_DOCUMENT"]
             }
         ];
         return columns;
     }
+
+    queryData(queryParams: QueryParamsType) {
+        this.loadGTAssetTransData(queryParams.params);
+    }
+
+    listAssetTransaction( params ) {
+        return this.angularDataService.listAssetTransaction(params).pipe(map(response => response.body ));
+    }
 }
 
-export default AssetTransactionGridViewController;
+

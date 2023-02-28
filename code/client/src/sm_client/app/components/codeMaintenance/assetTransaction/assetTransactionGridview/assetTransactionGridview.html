@@ -1,24 +1,25 @@
+<!-- --ignore-html-conversion -->
 <div class="white-bk" style="padding:20px">
     <div class="white-bk">
         <div id="QueryParentId" class="white-bk">
-            <tipquery lang='vm.vari[0]' pagescope='vm'></tipquery>
+            <tip-query-builder 
+                        [queryBuilderConfig]="queryArg" 
+                        [lang]='vari[0]'
+                        (query)="queryData($event)"
+                        >
+                        <!--  -->
+            </tip-query-builder>
         </div>
         <div style="clear: both;"></div>
     </div>
     <div class="row">
         <div class='col-xs-12'>
-            <tipgrid 
-            gridcontainer="vm.gridListContainer" 
-            gridconfig="vm.gridListConfig"
-            stategenericname="vm.gridListGenericName"
-            selectedgridlayoutconfig="vm.selectedGridLayoutConfig[vm.gridListContainer]"
-            results="vm.routingListGridData"
-            stategenericname= "vm.gridListGenericName"
-            securitygroups= "vm.securityGroups"
-            savestate="vm.saveGridConfigOkClick"
-            deletestate="vm.onGridConfigDeleteClick"
-            lang= "vm.vari[0]"
-            pagescope= "vm"></tipgrid>     
+            <tip-grid-angular #routingListGridComponent
+            [gridContainer]="gridListContainer" 
+            [gridConfig]="gridListConfig"
+            [stateGenericName]="gridListGenericName"
+            [results]="routingListGridData"
+            [lang]= "vari[0]"></tip-grid-angular>     
         </div>
     </div>
 </div>
@@ -27,10 +28,10 @@
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
         <div class="modal-content">
             <div class="modal-body">
-                {{vm.warningMessage}}
+                {{warningMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vm.vari[0].OK}}</button>
+                <button type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vari[0].OK}}</button>
             </div>
         </div>
     </div>

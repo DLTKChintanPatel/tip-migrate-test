@@ -120,6 +120,7 @@ import {ItemMasterModule} from "./codeMaintenance/itemMaster/itemMaster.module";
 import { RiCommonCriteriaModule } from "./riAdministration/riCommonCriteria/riCommonCriteria.module";
 import { ConsumableTransactionModule } from "./gageAndTool/process/transactions/consumableTransaction/consumableTransaction.module";
 import { CheckInTransactionModule } from "./gageAndTool/process/transactions/checkInTransaction/checkInTransaction.module";
+import { AssetTransactionModule } from "./codeMaintenance/assetTransaction/assetTransaction.module";
 import { RskTypeModule } from "./riskManagement/rskAdministration/rskModuleSetup/rskType/rskType.module";
 
 @NgModule({
@@ -250,6 +251,7 @@ CharManagementModule,
     RiCommonCriteriaModule,
     CheckInTransactionModule,
     ConsumableTransactionModule,
+    AssetTransactionModule,
     RskTypeModule,
   ],
   entryComponents: []

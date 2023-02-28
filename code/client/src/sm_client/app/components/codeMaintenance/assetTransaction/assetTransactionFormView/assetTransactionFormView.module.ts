@@ -1,0 +1,39 @@
+// LINT_TAG 7C34847EE5B947640EC72DB428EFD82358BAB20FF61A1A1062DA00BD93016A99
+
+import { CommonModule } from "@angular/common";
+import { NgModule } from "@angular/core";
+import { FormsModule } from "@angular/forms";
+import { UIRouterModule } from "@uirouter/angular";
+import { DxHtmlEditorModule } from "devextreme-angular";
+import { CustomerFindFormModule } from "../../../common/findFormAngular/customerFindForm/customerFindForm.module";
+import { FindFormModule } from "../../../common/findFormAngular/findForm/findForm.module";
+import { TipInfoDrilldownModule } from "../../../common/tipInfoDrilldown/tipInfoDrilldown.module";
+import { GridModule } from "../../../tipBasicComponents/grid/grid.module";
+import { QueryBuilderModule } from "../../../tipBasicComponents/query-builder/query-builder.module";
+import { AssetTransactionFormViewComponent } from "./assetTransactionFormView.component";
+import { assetTransactionFromViewState } from "./assetTransactionFormView.state";
+
+@NgModule({
+    imports: [
+      CommonModule,
+      FormsModule,
+      GridModule,
+      FindFormModule,
+      QueryBuilderModule,
+      TipInfoDrilldownModule,
+      CustomerFindFormModule,
+      DxHtmlEditorModule,
+      UIRouterModule.forChild({
+        states: [
+            assetTransactionFromViewState
+        ]
+      }),
+    ],
+    declarations: [AssetTransactionFormViewComponent]
+  })
+
+class AssetTransactionFormViewModule { }
+
+export { AssetTransactionFormViewModule };
+
+
