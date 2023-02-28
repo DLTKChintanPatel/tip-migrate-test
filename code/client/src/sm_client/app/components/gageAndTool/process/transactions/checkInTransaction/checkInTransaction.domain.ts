@@ -30,6 +30,10 @@ import { SaveGtTransactionInFromSupplierRequestDTO } from 'src/sm_client/app/com
 import { SaveGtTransactionInFromSupplierResponseDTO } from 'src/sm_client/app/common/dataservice/dto/saveGtTransactionInFromSupplierResponseDTO.model';
 import { SaveGtTransactionInTransferInResponseDTO } from 'src/sm_client/app/common/dataservice/dto/saveGtTransactionInTransferInResponseDTO.model';
 import { SaveGtTransactionInTransferInRequestDTO } from 'src/sm_client/app/common/dataservice/service/saveGtTransactionInTransferInRequestDTO.model';
+import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/common/enums-angular';
+import { TipAttachmentBarComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { TipTreeListComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-tree-list/tip-tree-list.component';
+import { TipTreeListConfig } from 'src/sm_client/app/components/tipBasicComponents/tip-tree-list/tip-tree-list.types';
 
 const AP = new WeakMap();
 
@@ -37,9 +41,7 @@ export type CheckInTransactionDomainEventTypes =
     'UPDATE_LANG' |
     'GT_TRANSACTION_DATA_FETCHED' |
     'GT_CANCEL_TRANSACTION_CHECK_IN' |
-    'GT_TRANSACTION_DATA_FETCHED'|
-    'CLEAR_IN_FROM_SUPPLIER_ITEM_SPECIFIC_DATA' |
-    'GT_TRANSACTION_DATA_FETCHED'
+    'CLEAR_IN_FROM_SUPPLIER_ITEM_SPECIFIC_DATA'
     ;
 
 export type ListRequestDTO = 
@@ -116,11 +118,11 @@ export interface ArrayObject
 })
 export class CheckInTransactionDomain extends EventQueueService<CheckInTransactionDomainEventTypes, any> implements DomainInterface {
     screenName: string;
-    statusList: any[];
+    statusList: string[];
     recordEdited: boolean;
-    originalGridData: any[];
+    originalGridData: GtType[];
     currentRecordIndex: number;
-    currentSelectedRecord: {};
+    currentSelectedRecord: GtType;
     preventDefaultGridData: GtPreventMaintenance[];
     gtSetup: GtType;
     gtPwAdmin: GtPwadmin;
@@ -131,11 +133,24 @@ export class CheckInTransactionDomain extends EventQueueService<CheckInTransacti
     originalTreeListData: GtType[];
     selectedRows: GtType[];
     header: FindFormLoginIdDTO;
-    treeListContainer: string;
+    treeListContainer: GRID_CONTAINERS_GENERIC_NAMES;
     businessUnit: string;
     stateChanging: boolean;
     invalidPassword: boolean;
     gtLocationList: GtLocationResponseDTO[];
+    allAttachmentBarComponents: TipAttachmentBarComponent[];
+    commentsOutMemoText: string;
+    commentsInMemoText: string;
+    treeListComponent: TipTreeListComponent;
+    selectAll: boolean
+    treeNodesByToolNum: Map<string, GtType>;
+    childList: Map<string, any[]>;
+    parentIdExpr: string;
+    treeListConfig: TipTreeListConfig<GtType>;
+    visited: Map<string, boolean>;
+    currentSelectedKey: string;
+    currentCustomerFindFormField: string;
+    currentName: string;
 
     constructor() {
         super();
@@ -168,15 +183,24 @@ export class CheckInTransactionDomain extends EventQueueService<CheckInTransacti
         this.originalTreeListData = [];
         this.selectedRows = [];
         this.header = {};
-        this.treeListContainer = '';
+        // this.treeListContainer = "";
         this.gtLocationList = [];
+        this.allAttachmentBarComponents = [];
+        this.selectAll = false;
+        this.treeNodesByToolNum = new Map<string, GtType>();
+        this.childList = new Map<string, any[]>();
+        this.parentIdExpr = "";
+        this.visited = new Map<string, boolean>();
+        this.currentSelectedKey = null;
+        this.currentCustomerFindFormField = "";
+        this.currentName = "";
     }
 
     clearTab() {
         this.recordEdited = false;
         this.originalGridData = [];
         this.currentRecordIndex = 0;
-        this.currentSelectedRecord = 0;
+        this.currentSelectedRecord = {};
         this.invalidHeader = true;
     }
 

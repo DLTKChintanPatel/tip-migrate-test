@@ -107,9 +107,13 @@
                 attr.title="{{vari[0].COMMENTS_CHECK_OUT}}">{{vari[0].COMMENTS_CHECK_OUT}}</label>
             <!-- <div id="checkOutTransactionMemoContainer" dx-html-editor="getEditorConfigCheckOut()"></div> -->
             <dx-html-editor #checkOutTransactionMemoContainer
-                [(value)]="commentsOutMemoText"
+                [(value)]="domain.commentsOutMemoText"
                 [readOnly]=true>
             </dx-html-editor>
+            <tip-attachment-bar class="dropup" #checkOutTransactionMemoAttachment
+                [vari]="vari"
+                [(settings)]="checkOutTransactionMemoAttachmentSettings">
+            </tip-attachment-bar>
         </div>
         <div class="col-md-6">
             <!-- TODO: -->
@@ -117,9 +121,14 @@
                 attr.title="{{vari[0].COMMENTS_CHECK_IN}}">{{vari[0].COMMENTS_CHECK_IN}}</label>
             <!-- <div id="checkInTransactionMemoContainer" dx-html-editor="getEditorConfigCheckIn()"></div> -->
             <dx-html-editor #checkInTransactionMemoContainer
-                [(value)]="commentsInMemoText"
+                [(value)]="domain.commentsInMemoText"
                 [readOnly]=false>
             </dx-html-editor>
+            <tip-attachment-bar class="dropup" #checkInTransactionMemoAttachment
+                [vari]="vari"
+                [(settings)]="checkInTransactionMemoAttachmentSettings"
+                (saveAttachmentGrp)="saveCheckInTransactionAttachment($event)">
+            </tip-attachment-bar>
         </div>
     </div>
     <div class="row margin-btn-rows">
@@ -230,5 +239,5 @@
 </div>
 
 <tip-login-id-find-form [lang]="vari[0]" *ngIf="loginIdFindFormComponent.componentLoaded" (onOkClicked)="loginIdFindFormGridClickOK($event)"> </tip-login-id-find-form>
-<tip-asset-number-find-form lang="vari[0]" pagescope="vm"> </tip-asset-number-find-form>
+<tip-asset-number-find-form [lang]="vari[0]" *ngIf="assetNumberFindFormComponent.componentLoaded" (onOkClicked)="assetNumberFindFormGridClickOK($event)"> </tip-asset-number-find-form>
 <!-- <maintenancedetails lang="vari[0]" pagescope="vm"></maintenancedetails> -->

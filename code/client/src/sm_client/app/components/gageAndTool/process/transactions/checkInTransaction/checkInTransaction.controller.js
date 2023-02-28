@@ -350,7 +350,7 @@ class CheckInTransactionController extends ComponentController {
         treeListConfig.onSelectionChanged = (event) => {
             let selectedRowKeys = event.selectedRowKeys;
             let selectedRows = [];
-            if (this.canCheckInPartialTransaction() && (event.currentDeselectedRowKeys.length && event.currentSelectedRowKeys.length == 0)) {
+            if (this.canCheckInPartialTransacftion() && (event.currentDeselectedRowKeys.length && event.currentSelectedRowKeys.length == 0)) {
                 this.domain.selectedRows = event.selectedRowsData;
                 return;
             }
@@ -382,7 +382,7 @@ class CheckInTransactionController extends ComponentController {
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter' && !this.domain.recordEdited) {
                 this.currentSelectedKey = row.data.toolNum;
                 this.currentSelectedRecord = angular.copy(row.data);
-                this.parentScope.scope.vm.commentsOutMemoText = "";
+                this.parentScope.scope.vm.domain.commentsOutMemoText = "";
                 if (this.currentSelectedRecord && this.currentSelectedRecord.outMtsn) {
                     this.loadCheckOutComment(this.currentSelectedRecord);
                 }
@@ -392,7 +392,7 @@ class CheckInTransactionController extends ComponentController {
     }
 
     loadCheckOutComment(record) {
-        this.parentScope.scope.vm.commentsOutMemoText = "";
+        this.parentScope.scope.vm.domain.commentsOutMemoText = "";
         if (record && record.outMtsn) {
             let getOutMtsnParams = {
                 "moduleType":   "GT",
@@ -406,7 +406,7 @@ class CheckInTransactionController extends ComponentController {
                     let warningMessage = this.getVariMessage(data.message);
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    this.parentScope.scope.vm.commentsOutMemoText = data.memoHtml;
+                    this.parentScope.scope.vm.domain.commentsOutMemoText = data.memoHtml;
                 }
             });
         }
@@ -748,7 +748,7 @@ class CheckInTransactionController extends ComponentController {
 
     resetScreenData() {
         this.commentsInMemoText = "";
-        this.commentsOutMemoText = "";
+        this.domain.commentsOutMemoText = "";
         this.$scope.$broadcast('CLEAR_IN_FROM_SUPPLIER_ITEM_SPECIFIC_DATA');
         // this.domain.header = {};
     }
@@ -1001,7 +1001,7 @@ class CheckInTransactionController extends ComponentController {
         editorConfig.height = 200;
         editorConfig.readOnly = 'true';
         editorConfig.bindingOptions = {
-            "value":    'vm.commentsOutMemoText',
+            "value":    'vm.domain.commentsOutMemoText',
             "readOnly": 'true',
             "disabled": 'false'
         };

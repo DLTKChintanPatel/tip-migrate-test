@@ -2,28 +2,28 @@
 
     <div class="row" style="margin-bottom: 5px">
         <fieldset class="scheduler-border">
-            <legend class="scheduler-border"> {{vm.vari[0].ITEM_SPECIFIC}} </legend>
+            <legend class="scheduler-border"> {{vari[0].ITEM_SPECIFIC}} </legend>
             <div class="col-md-4">
                 <div>
-                    <button class="btn" title="Beginning" ng-disabled="!vm.allowPrev()" ng-click="vm.firstRecord()"><i
+                    <button class="btn" title="Beginning" [disabled]="!allowPrev()" (click)="firstRecord()"><i
                             class="glyphicon glyphicon-step-backward noMargin"></i></button>
-                    <button class="btn" title="Back" ng-disabled="!vm.allowPrev()" ng-click="vm.prevRecord()"><i
+                    <button class="btn" title="Back" [disabled]="!allowPrev()" (click)="prevRecord()"><i
                             class="glyphicon glyphicon-backward noMargin"></i></button>
-                    <button class="btn" title="Forward" ng-disabled="!vm.allowNext()" ng-click="vm.nextRecord()"><i
+                    <button class="btn" title="Forward" [disabled]="!allowNext()" (click)="nextRecord()"><i
                             class="glyphicon glyphicon-forward noMargin"></i></button>
-                    <button class="btn" title="End" ng-disabled="!vm.allowNext()" ng-click="vm.lastRecord()"><i
+                    <button class="btn" title="End" [disabled]="!allowNext()" (click)="lastRecord()"><i
                             class="glyphicon glyphicon-step-forward noMargin"></i></button>
-                    <button class="btn" title="Delete" ng-disabled="!vm.canDeleteTransaction()"
-                        ng-click="vm.removeTransaction()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
-                    <button class="btn" title="Save" ng-disabled="!vm.allowSaveOrCancel()"
-                        ng-click="vm.saveChanges()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
-                    <button class="btn" title="Cancel" ng-disabled="!vm.allowSaveOrCancel()"
-                        ng-mousedown="vm.cancelChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
+                    <button class="btn" title="Delete" [disabled]="!canDeleteTransaction()"
+                        (click)="removeTransaction()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
+                    <button class="btn" title="Save" [disabled]="!allowSaveOrCancel()"
+                        (click)="saveChanges()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+                    <button class="btn" title="Cancel" [disabled]="!allowSaveOrCancel()"
+                        (mousedown)="cancelChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
                 </div>
                 <div style="margin-top: 5px">
-                    <button class="btn btn-primary" title="{{vm.vari[0].MAINTENANCE_DETAILS}}"
-                        ng-disabled="!vm.allowMaintenanceDetails()"
-                        ng-click="vm.maintenanceDetails()">{{vm.vari[0].MAINTENANCE_DETAILS}}</button>
+                    <button class="btn btn-primary" title="{{vari[0].MAINTENANCE_DETAILS}}"
+                        [disabled]="!allowMaintenanceDetails()"
+                        (click)="maintenanceDetails()">{{vari[0].MAINTENANCE_DETAILS}}</button>
                 </div>
             </div>
             <div class="col-md-8">
@@ -31,60 +31,64 @@
                     <div class="row">
                         <div class="col-md-4">
                             <div class="col-sm-12 has-feedback">
-                                <label>{{vm.vari[0].DATE_NEXT_CALIBRATION_DUE}}</label>
-                                <input ng-change="vm.valueChanged()" class="form-control" type="date"
-                                    id="calDueDatebyEmployee" ng-model="vm.currentSelectedRecord.calDueDate"
-                                    ng-disabled="true"
-                                    ng-focus="vm.helpModalListener(vm.vari[0].DATE_NEXT_CALIBRATION_DUE, 'Date_Next_Calibration_Due', '04c58100e71c8d757e1b998dcc4e6e6bf5411470f3003e39d2e7ee56c3c2d280:0')" />
+                                <label>{{vari[0].DATE_NEXT_CALIBRATION_DUE}}</label>
+                                <input (ngModelChange)="valueChanged()" class="form-control" type="date"
+                                    id="calDueDatebyEmployee" [(ngModel)]="domain.currentSelectedRecord.calDueDate" [disabled]="true"
+                                    (focus)="helpModalListener(vari[0].DATE_NEXT_CALIBRATION_DUE, 'Date_Next_Calibration_Due', '04c58100e71c8d757e1b998dcc4e6e6bf5411470f3003e39d2e7ee56c3c2d280:0')" />
                             </div>
                         </div>
                         <div class="col-md-8">
                             <div class="col-sm-12 has-feedback">
-                                <label>{{vm.vari[0].STOCK_ROOM_LOCATION}}</label>
-                                <span ng-show="vm.gtSetup.locValidate == 'V'" class="required">*</span>
-                                <select id="locationbyEmployee" ng-model="vm.currentSelectedRecord.location"
-                                        class="form-control" ng-disabled="vm.fieldReadOnly()"  ng-change="vm.valueChanged()"
-                                        ng-class="{'required-field': vm.gtSetup.locValidate == 'V'}"
-                                        ng-focus="vm.helpModalListener(vm.vari[0].STOCK_ROOM_LOCATION, 'Stock_Room_Location', '04c58100e71c8d757e1b998dcc4e6e6bf5411470f3003e39d2e7ee56c3c2d280:1')"
-                                        ng-options="temp.location as (temp.location  + (temp.locationDesc ?  ' - '  + temp.locationDesc : '')) for temp in vm.currentSelectedRecord.gtLocationList"></select>
+                                <label>{{vari[0].STOCK_ROOM_LOCATION}}</label>
+                                <span [hidden]="domain.gtSetup.locValidate != 'V'" class="required">*</span>
+                                <select id="locationbyEmployee" [(ngModel)]="domain.currentSelectedRecord.location"
+                                    class="form-control" [disabled]="fieldReadOnly()"  (ngModelChange)="valueChanged()"
+                                    [ngClass]="{'required-field': domain.gtSetup.locValidate == 'V'}"
+                                    (focus)="helpModalListener(vari[0].STOCK_ROOM_LOCATION, 'Stock_Room_Location', '04c58100e71c8d757e1b998dcc4e6e6bf5411470f3003e39d2e7ee56c3c2d280:1')">
+                                    <option *ngFor="let temp of domain.currentSelectedRecord.gtLocationList" [value]="temp.location ? temp.location : temp">
+                                        {{(temp.location  + (temp.locationDesc ?  ' - '  + temp.locationDesc : ''))}}
+                                    </option>
+                                </select>
                             </div>
                         </div>
                     </div>
                     <div class="row">
                         <div class="col-md-4">
                             <div class="col-md-4">
-                                <label>{{vm.vari[0].ASSET_STATUS}}</label>
+                                <label>{{vari[0].ASSET_STATUS}}</label>
                             </div>
                             <div class="col-md-8">
-                                <select class="form-control" ng-model="vm.currentSelectedRecord.gtStatusCode"
-                                    ng-change="vm.valueChanged()"
-                                    ng-options="assetStatus for assetStatus in vm.assetStatusList"
-                                    ng-focus="vm.helpModalListener(vm.vari[0].ASSET_STATUS, 'ASSET_STATUS', '04c58100e71c8d757e1b998dcc4e6e6bf5411470f3003e39d2e7ee56c3c2d280:2')" ></select>
+                                <select class="form-control" [(ngModel)]="domain.currentSelectedRecord.gtStatusCode"
+                                    (ngModelChange)="valueChanged()"
+                                    (focus)="helpModalListener(vari[0].ASSET_STATUS, 'ASSET_STATUS', '04c58100e71c8d757e1b998dcc4e6e6bf5411470f3003e39d2e7ee56c3c2d280:2')" >
+                                    <options *ngFor = 'let assetStatus of assetStatusList' [value]="assetStatus">
+                                        {{assetStatus}}
+                                    </options>
+                                </select>
                             </div>
                         </div>
                         <div class="col-md-4">
                             <div class="col-sm-12 has-feedback">
-                                <label>{{vm.vari[0].ASSET_CRITICALITY_CODE}}</label>
-                                <input ng-change="vm.valueChanged()" class="form-control" type="text" capitalize="true"
-                                    id="assetCriticalityCodeByEmployee"
-                                    ng-model="vm.currentSelectedRecord.toolCriticalityCode"
-                                    ng-disabled="vm.fieldReadOnly()"  name="assetCriticalityCodeByEmployee" autocomplete="off"
-                                    ng-focus="vm.helpModalListener(vm.vari[0].ASSET_CRITICALITY_CODE, 'ASSET_CRITICALITY_CODE', '04c58100e71c8d757e1b998dcc4e6e6bf5411470f3003e39d2e7ee56c3c2d280:3')" />
-                                <span ng-hide="vm.fieldReadOnly()" ng-click="vm.openAssetCriticalityFind()"
-                                    style="pointer-events: auto;cursor:pointer; padding-right:20px;"
-                                    class="form-control-feedback">
+                                <label>{{vari[0].ASSET_CRITICALITY_CODE}}</label>
+                                <input (ngModelChange)="valueChanged()" class="form-control" type="text" capitalize="true"
+                                    id="assetCriticalityCodeByEmployee" [(ngModel)]="domain.currentSelectedRecord.toolCriticalityCode"
+                                    [disabled]="fieldReadOnly()"  name="assetCriticalityCodeByEmployee" autocomplete="off"
+                                    (focus)="helpModalListener(vari[0].ASSET_CRITICALITY_CODE, 'ASSET_CRITICALITY_CODE', '04c58100e71c8d757e1b998dcc4e6e6bf5411470f3003e39d2e7ee56c3c2d280:3')" />
+                                <span [hidden]="fieldReadOnly()" (click)="openAssetCriticalityFind()"
+                                    style="pointer-events: auto;cursor:pointer; padding-right:20px;" class="form-control-feedback">
                                     <i class="fa fa-ellipsis-v"></i>
                                 </span>
                             </div>
                         </div>
                         <div class="col-md-4">
                             <div class="col-md-4">
-                                <label>{{vm.vari[0].PRIORITY}}</label>
+                                <label>{{vari[0].PRIORITY}}</label>
                             </div>
                             <div class="col-md-8">
-                                <select class="form-control" ng-model="vm.currentSelectedRecord.priority"
-                                    ng-options="priority for priority in vm.priorityList"
-                                    ng-focus="vm.helpModalListener(vm.vari[0].PRIORITY, 'Priority', '04c58100e71c8d757e1b998dcc4e6e6bf5411470f3003e39d2e7ee56c3c2d280:4')"></select>
+                                <select class="form-control" [(ngModel)]="domain.currentSelectedRecord.priority"
+                                    (focus)="helpModalListener(vari[0].PRIORITY, 'Priority', '04c58100e71c8d757e1b998dcc4e6e6bf5411470f3003e39d2e7ee56c3c2d280:4')">
+                                    <options *ngFor="let priority of priorityList" [ngValue]="priority">{{priority}}</options>
+                                </select>
                             </div>
                         </div>
                     </div>
@@ -95,12 +99,15 @@
     </div>
     <div class="row">
         <div class="col-md-12 gt-transaction-in hide-options-checkbox-in-multiple-mode-tree-list ">
-            <tiptreelist treelistcontainer="vm.domain.treeListContainer" treelistconfig="vm.treeListConfig"
-                results="vm.domain.originalTreeListData">
-            </tiptreelist>
+            <tip-tree-list
+                [treeListContainer]="domain.treeListContainer"
+                [treeListConfig]="domain.treeListConfig"
+                [results]="domain.originalTreeListData"
+                [lang]="vari[0]">
+            </tip-tree-list>
         </div>
     </div>
 </div>
-<!-- <tipfactoryfindform pagescope="vm" lang="vm.vari[0]"></tipfactoryfindform> -->
-<tipassetcriticalityfindform pagescope="vm" lang="vm.vari[0]"></tipassetcriticalityfindform>
-<tipstockroomlocfindform pagescope="vm" lang="vm.vari[0]"></tipstockroomlocfindform>
+<!-- <tipfactoryfindform pagescope="vm" lang="vari[0]"></tipfactoryfindform> -->
+<tip-asset-criticality-find-form lang="vari[0]" *ngIf="assetCriticalityFindFormComponent.componentLoaded" onOkClicked="assetCriticalityFindFormGridClickOK($event)"></tip-asset-criticality-find-form>
+<tip-stock-room-find-form lang="vari[0]" *ngIf="stockRoomFindFormComponent.componentLoaded" onOkClicked="stockRoomLocFindFormGridClickOK($event)"></tip-stock-room-find-form>

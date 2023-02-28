@@ -1311,6 +1311,16 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
 
   SUPPLIER_RECOVERY_GRID_CONTAINER = 'gridContainer',
   SUPPLIER_RECOVERY_GRID_GENERIC_NAME = 'supplierrecovery',
+  
+   // GT -> Transaction In (Tree List)
+  GT_IN_FROM_CUSTOMER_TREE_LIST_CONTAINER = "gtInFromCustomerTreeListContainer",
+  GT_IN_FROM_SUPPLIER_TREE_LIST_CONTAINER = "gtInFromSupplierTreeListContainer",
+  GT_IN_TRANSFER_IN_TREE_LIST_CONTAINER = "gtInTransferInTreeListContainer",
+  GT_IN_BY_EMPLOYEE_TREE_LIST_CONTAINER = "gtInByEmployeeTreeListContainer",
+  GT_OUT_BY_EMPLOYEE_TREE_LIST_CONTAINER = "gtOutByEmployeeTreeListContainer",
+  GT_OUT_TO_SUPPLIER_TREE_LIST_CONTAINER = "gtOutToSupplierTreeListContainer",
+  GT_OUT_TO_CUSTOMER_TREE_LIST_CONTAINER = "gtOutToCustomerTreeListContainer",
+
 }
 
 export enum FIND_FORM_USE_CASES {
