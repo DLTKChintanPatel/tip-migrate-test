@@ -6,7 +6,7 @@ import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular
 import { CheckInTransactionCommonController } from './checkInTransactionCommon.controller';
 import { CheckInTransactionService } from './checkInTransaction.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { ArrayObject, CheckInTransactionDomain, FieldLabels, GtAssetToStockRoomSaveUpdateDeleteRequestDTOExt, ListRequestDTO, ListResponseDTO, MapObject, TransactionInRequestDTO, TransactionInResponseDTO } from './checkInTransaction.domain';
+import { ArrayObject, CheckInTransactionDomain, FieldLabels, GtAssetToStockRoomSaveUpdateDeleteRequestDTOExt, ListRequestDTO, ListResponseDTO, MapObject, TransactionInRequestDTO, TransactionInResponseDTO, TransactionListDTO } from './checkInTransaction.domain';
 import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
 import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX, VALIDATION_TYPE } from 'src/sm_client/app/components/common/enums-angular';
 import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
@@ -479,7 +479,7 @@ export class CheckInTransactionComponent extends CheckInTransactionCommonControl
                 return item;
             });
             let params: TransactionInRequestDTO = {
-                "transactionList": [ ...this.domain.selectedRows ],
+                "transactionList": [ ...this.domain.selectedRows as TransactionListDTO ],
                 "gtType":          this.userData.gtData.gtype,
                 "stockRoom":       this.userData.gtData.stockRoom,
                 "employee":        this.domain.header.loginId,
@@ -603,16 +603,28 @@ export class CheckInTransactionComponent extends CheckInTransactionCommonControl
 
     checkInTransactionDataResponse(params: TransactionInRequestDTO): Observable<TransactionInResponseDTO> {
         if (this.domain.screenName == "FromSupplier") {
+            let dateFields: string[] = ["shipperDate", "lastCalDate", "dueDate", "outDate", "contractAuthDate", "supplierAuthDate", "calDueDate", "inDateCompleted","inDate"];
+            params.transactionList.forEach(transactRecord => {
+                this.convertStringToDateFieldForSpecificFields(transactRecord, dateFields);
+            });
             return this.checkInTransactionService.saveGtTransactionInFromSupplier(params as SaveGtTransactionInFromSupplierRequestDTO);
         } else if (this.domain.screenName == "TransferIn") {
+            let dateFields: string[] = ["calDueDate", "inDate"];
+            params.transactionList.forEach(transactRecord => {
+                this.convertStringToDateFieldForSpecificFields(transactRecord, dateFields);
+            });
             return this.checkInTransactionService.saveGtTransactionInTransferIn(params as SaveGtTransactionInTransferInRequestDTO);
         } else if (this.domain.screenName == "ByEmployee") {
-            let dateFields: string[] = ["outDate", "dueDate", "calDueDate"];
+            let dateFields: string[] = ["outDate", "dueDate", "calDueDate", "inDate"];
             params.transactionList.forEach(transactRecord => {
                 this.convertStringToDateFieldForSpecificFields(transactRecord, dateFields);
             })
             return this.checkInTransactionService.checkInTransactionInByEmployee(params as SaveGtTransactionInByEmployeeRequestDTO);
         } else if (this.domain.screenName == "FromCustomer") {
+            let dateFields: string[] = ["statusCodeDate", "recalcCalStatusDate", "contractAuthDate", "contractPostDate", "calDueDate", "inDate"];
+            params.transactionList.forEach(transactRecord => {
+                this.convertStringToDateFieldForSpecificFields(transactRecord, dateFields);
+            });
             return this.checkInTransactionService.saveGtTransactionInFromCustomer(params as SaveGtTransactionInFromCustomerRequestDTO);
         }
         return null;

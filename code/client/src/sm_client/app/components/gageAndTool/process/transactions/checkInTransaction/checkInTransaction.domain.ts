@@ -75,7 +75,7 @@ type modifiedProperties = "parentIdExpr"
 export interface SelectedRowsInterface extends
     GtTransactionInFromSupplierDTO, GtTransactionInFromTransferDTO,
     GtTransactionInByEmployeeRequestDTO, GtTransactionInFromCustomerDTO,
-    Omit<GtTransUseInfoObj, modifiedProperties> {
+    Omit<GtTransUseInfoObj, modifiedProperties>, GtType {
         parentIdExpr: string;
     };
 
@@ -145,7 +145,7 @@ export class CheckInTransactionDomain extends EventQueueService<CheckInTransacti
     currentUserData: FindFormLoginIdDTO;
     transactionTreeData: TransactionListDTOExt;
     originalTreeListData: GtType[];
-    selectedRows: GtType[];
+    selectedRows: SelectedRowsInterface[];
     header: FindFormLoginIdDTO;
     treeListContainer: GRID_CONTAINERS_GENERIC_NAMES;
     businessUnit: string;
