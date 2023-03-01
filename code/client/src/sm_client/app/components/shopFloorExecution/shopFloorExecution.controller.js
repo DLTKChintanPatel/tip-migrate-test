@@ -11176,6 +11176,7 @@ class ShopFloorExecutionController extends ComponentController {
         params.printOneReportForEachSerial = this.printOneReportForEachSerial ? this.printOneReportForEachSerial : false;
         params.woRoutingTemplate = this.domain.selectedWorkOrderData.woRoutingTemplate ? this.domain.selectedWorkOrderData.woRoutingTemplate : "";
         params.selectedWorkOrderSteps = this.getSelectedWorkOrderSteps();
+        params.selectedWorkOrderStepsSnList = this.getSelectedWorkOrderStepsSnList();
         params.includeBatchData = this.includeBatchData;
         params.includeInstructions = this.includeInstructions;
         params.includeTimeCharges = this.userData.businessUnitObj.activateTimeCharging == 'T' ? this.includeTimeCharges : false;
@@ -11195,6 +11196,10 @@ class ShopFloorExecutionController extends ComponentController {
             workOrderStepsString += this.domain.travelerReportSelectedSteps[i].stepOrder + " ";
         }
         return workOrderStepsString;
+    }
+
+    getSelectedWorkOrderStepsSnList() {
+        return this.domain.travelerReportSelectedSteps.map(step => step.stepSn);
     }
 
     isRecordSelected() {
