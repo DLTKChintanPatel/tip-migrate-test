@@ -1,6 +1,4 @@
 import { Injectable, ViewChild } from "@angular/core";
-import angular from "angular";
-import { DxHtmlEditorComponent } from "devextreme-angular";
 import dxTreeList from "devextreme/ui/tree_list";
 import lodash from "lodash";
 import { GtType } from "src/sm_client/app/common/dataservice/domain/gtType.model";
@@ -9,13 +7,11 @@ import { MemoRequestDTO } from "src/sm_client/app/common/dataservice/dto/memoReq
 import BaseComponentController from "src/sm_client/app/components/baseComponent.controller"
 import { MESSAGE_DIALOG_BOX } from "src/sm_client/app/components/common/enums-angular";
 import { MessageDialogBoxAngularService } from "src/sm_client/app/components/messageDialogBoxAngular/messageDialogBoxAngular.service";
-import { TipAttachmentBarComponent, TipAttachmentSettings } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import { TipTreeListComponent } from "src/sm_client/app/components/tipBasicComponents/tip-tree-list/tip-tree-list.component";
 import { TipTreeListColumn, TipTreeListConfig } from "src/sm_client/app/components/tipBasicComponents/tip-tree-list/tip-tree-list.types";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service"
-import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from "src/sm_client/app/utils/dxUtils/dxHtmlUtils";
 import { showModal } from "src/sm_client/app/utils/htmlComponentUtils";
-import { objectIsEmpty } from "src/sm_client/app/utils/objectUtils";
+import { isNullOrUndefined, objectIsEmpty } from "src/sm_client/app/utils/objectUtils";
 import { openMaintenanceDetails } from "../../../common/maintenanceDetails/maintenanceDetails.controller";
 import { CheckInTransactionDomain } from "./checkInTransaction.domain"
 import { CheckInTransactionService } from "./checkInTransaction.service";
@@ -140,7 +136,7 @@ export class CheckInTransactionCommonController extends BaseComponentController 
         }
     }
 
-    sanitizeSelectedList(nodeList: GtType[]): GtType[] {
+    sanitizeSelectedList(nodeList: GtType[]): any[] {
         let visited: Map<string, boolean> = new Map<string, boolean>(); // TODO: check if this variable needs to be declared or not. update: no need, already declared in domain.
         let selectedList: GtType[] = [];
         nodeList.forEach(node => {
@@ -339,13 +335,12 @@ export class CheckInTransactionCommonController extends BaseComponentController 
     resetScreenData(): void {
         this.domain.commentsInMemoText = "";
         this.domain.commentsOutMemoText = "";
-        // this.$scope.$broadcast('CLEAR_IN_FROM_SUPPLIER_ITEM_SPECIFIC_DATA');
         this.domain.dispatchEvent('CLEAR_IN_FROM_SUPPLIER_ITEM_SPECIFIC_DATA');
         // this.domain.header = {};
     }
 
     allowMaintenanceDetails(): boolean {
-        return !lodash.isNull(this.domain.currentSelectedRecord) && !lodash.isUndefined(this.domain.currentSelectedRecord) && !lodash.isNull(this.domain.currentSelectedRecord.toolNum) && !lodash.isUndefined(this.domain.currentSelectedRecord.toolNum) && !lodash.isUndefined(this.domain.currentSelectedRecord.intervalCount) && !lodash.isNull(this.domain.currentSelectedRecord.intervalCount);
+        return !isNullOrUndefined(this.domain.currentSelectedRecord) && !isNullOrUndefined(this.domain.currentSelectedRecord.toolNum) && !isNullOrUndefined(this.domain.currentSelectedRecord.intervalCount);
     }
 
     maintenanceDetails(): void {
@@ -359,7 +354,7 @@ export class CheckInTransactionCommonController extends BaseComponentController 
             } else {
                 this.domain.preventDefaultGridData = data.gtPreventMaintenanceList.filter(item => item.pmType == 'Interval');
                 if (this.domain.preventDefaultGridData.length == 1) {
-                    openMaintenanceDetails(this, this.domain.preventDefaultGridData[0]); // TODO: this function is from a js controller. not migrated yet.
+                    openMaintenanceDetails(this, this.domain.preventDefaultGridData[0]); // TODO: this function is from the js controller. not migrated yet.
                 } else {
                     showModal('preventDefaultModal');
                 }
@@ -374,6 +369,6 @@ export class CheckInTransactionCommonController extends BaseComponentController 
     }
 
     fieldReadOnly(): boolean {
-        return /* this.domain.currentSelectedKey == null ||  */objectIsEmpty(this.domain.currentSelectedKey);
+        return objectIsEmpty(this.domain.currentSelectedKey);
     }
 }

@@ -1,11 +1,5 @@
 // LINT_TAG 56E6EE9DE01BD513FA891DB677A021D423F62232B03638F02EB83375F273A30A
 'use strict';
-import CheckInTransactionController from '../checkInTransaction.controller';
-import TreeListController from "../../../../../treeList/treeList.controller";
-import { getTreeListInstance } from "../../../../../treeList/treeList.controller";
-import { openCustomerFindForm } from '../../../../../common/customerFindForm/customerFindForm.controller';
-import { openContractFindForm } from '../../../../../common/contractFindForm/contractFindForm.controller';
-import { openStockRoomLocFindForm } from '../../../../../common/stockRoomLocFindForm/stockRoomLocFindForm.controller';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { CheckInTransactionCommonController } from '../checkInTransactionCommon.controller';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';

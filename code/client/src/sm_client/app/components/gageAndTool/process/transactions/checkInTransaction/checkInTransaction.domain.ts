@@ -3,8 +3,10 @@
 import { Injectable } from '@angular/core';
 import $log from 'hlog';
 import { EventQueueService } from 'src/sm_client/app/appEvent/event.queue.service';
+import { GtMaster } from 'src/sm_client/app/common/dataservice/domain/gtMaster.model';
 import { GtPreventMaintenance } from 'src/sm_client/app/common/dataservice/domain/gtPreventMaintenance.model';
 import { GtPwadmin } from 'src/sm_client/app/common/dataservice/domain/gtPwadmin.model';
+import { GtTransUseInfoObj } from 'src/sm_client/app/common/dataservice/domain/gtTransUseInfoObj.model';
 import { GtType } from 'src/sm_client/app/common/dataservice/domain/gtType.model';
 import { FindFormLoginIdDTO } from 'src/sm_client/app/common/dataservice/dto/findFormLoginIdDTO.model';
 import { GetTransactionInByEmployeeListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/getTransactionInByEmployeeListRequestDTO.model';
@@ -69,6 +71,14 @@ export type TransactionListDTOExt =
     gtLocationList?: GtLocationResponseDTO[]
 };
 
+type modifiedProperties = "parentIdExpr"
+export interface SelectedRowsInterface extends
+    GtTransactionInFromSupplierDTO, GtTransactionInFromTransferDTO,
+    GtTransactionInByEmployeeRequestDTO, GtTransactionInFromCustomerDTO,
+    Omit<GtTransUseInfoObj, modifiedProperties> {
+        parentIdExpr: string;
+    };
+
 export type TransactionInRequestDTO = 
     SaveGtTransactionInFromSupplierRequestDTO |
     SaveGtTransactionInTransferInRequestDTO |
@@ -113,6 +123,10 @@ export interface ArrayObject
     [index: string]: Array<string>,
 }
 
+export interface CurrentSelectedRecordType extends Omit<GtType, null>, Omit<GtMaster, null>, Omit<GtLocationResponseListDTO, null> {
+    inDateCompleted?: string,
+};
+
 @Injectable({
     providedIn: 'root'
 })
@@ -122,7 +136,7 @@ export class CheckInTransactionDomain extends EventQueueService<CheckInTransacti
     recordEdited: boolean;
     originalGridData: GtType[];
     currentRecordIndex: number;
-    currentSelectedRecord: GtType;
+    currentSelectedRecord: CurrentSelectedRecordType;
     preventDefaultGridData: GtPreventMaintenance[];
     gtSetup: GtType;
     gtPwAdmin: GtPwadmin;
@@ -131,7 +145,7 @@ export class CheckInTransactionDomain extends EventQueueService<CheckInTransacti
     currentUserData: FindFormLoginIdDTO;
     transactionTreeData: TransactionListDTOExt;
     originalTreeListData: GtType[];
-    selectedRows: GtType[];
+    selectedRows: SelectedRowsInterface[];
     header: FindFormLoginIdDTO;
     treeListContainer: GRID_CONTAINERS_GENERIC_NAMES;
     businessUnit: string;

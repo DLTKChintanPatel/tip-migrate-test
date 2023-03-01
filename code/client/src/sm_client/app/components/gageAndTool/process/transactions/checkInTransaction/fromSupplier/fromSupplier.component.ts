@@ -1,11 +1,6 @@
 // LINT_TAG 90D67FF72FE2A910CE16027EEED93D4C4101AB38C36B7CFA633E82BA7D4566C6
 // LINT_TAG A84462B9AE645824D9279361D5DEFF11482A9C268053A6738CCE40298FBC36E2
 'use strict';
-import moment from 'moment';
-import CheckInTransactionController from '../checkInTransaction.controller';
-import TreeListController from "../../../../../treeList/treeList.controller";
-import { getTreeListInstance } from "../../../../../treeList/treeList.controller";
-import { openStockRoomLocFindForm } from '../../../../../common/stockRoomLocFindForm/stockRoomLocFindForm.controller';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { CheckInTransactionCommonController } from '../checkInTransactionCommon.controller';
 import { CheckInTransactionService } from '../checkInTransaction.service';
@@ -15,7 +10,6 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
 import { GtType } from 'src/sm_client/app/common/dataservice/domain/gtType.model';
 import dxTreeList from 'devextreme/ui/tree_list';
-import { GtTransactionInFromSupplierDTO } from 'src/sm_client/app/common/dataservice/dto/gtTransactionInFromSupplierDTO.model';
 import { MessageDialogBoxAngularService } from 'src/sm_client/app/components/messageDialogBoxAngular/messageDialogBoxAngular.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import lodash from 'lodash';
@@ -23,6 +17,7 @@ import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils
 import { StockRoomFindFormComponent, StockRoomFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/stockRoomFindForm/stockRoomFindForm.component';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { TipTreeListComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-tree-list/tip-tree-list.component';
+import moment, { DurationInputArg2 } from 'moment';
 
 @Component({
     selector: 'check-in-transaction-from-supplier',
@@ -77,7 +72,7 @@ export class CheckInTransactionFromSupplierComponent extends CheckInTransactionC
 
     saveChanges(): void {
         let treeList: dxTreeList = this.domain.treeListComponent.getTreeListInstance();
-        let gridRow/* : GtTransactionInFromSupplierDTO */ = treeList.getNodeByKey(this.domain.currentSelectedKey).data;
+        let gridRow: any = treeList.getNodeByKey(this.domain.currentSelectedKey).data;
         gridRow.certificateNum = this.domain.currentSelectedRecord.certificateNum;
         gridRow.calibrationCost = this.domain.currentSelectedRecord.calibrationCost;
         gridRow.supplierAuthDoc = this.domain.currentSelectedRecord.supplierAuthDoc;
@@ -91,7 +86,7 @@ export class CheckInTransactionFromSupplierComponent extends CheckInTransactionC
         if (this.domain.currentSelectedRecord && !lodash.isEqual(this.domain.currentSelectedRecord.frequencyType, 'Uses') && this.domain.currentSelectedRecord.frequency) {
             if (this.domain.gtSetup.calculateToolUsage && lodash.isEqual(this.domain.gtSetup.calDueConfig, 'D')) {
                 if (this.domain.currentSelectedRecord.inDateCompleted) {
-                    gridRow.calDueDate = moment(this.domain.currentSelectedRecord.inDateCompleted).add(this.domain.currentSelectedRecord.frequency, this.domain.currentSelectedRecord.frequencyType).toDate();
+                    gridRow.calDueDate = moment(this.domain.currentSelectedRecord.inDateCompleted).add(this.domain.currentSelectedRecord.frequency, this.domain.currentSelectedRecord.frequencyType as DurationInputArg2).toDate();
                 }
             } else if (this.domain.gtSetup.calDueConfig && lodash.isEqual(this.domain.gtSetup.calDueConfig, 'T')) {
                 this.angularDataService.getCurrentDBTime().subscribe(result => {
@@ -99,13 +94,13 @@ export class CheckInTransactionFromSupplierComponent extends CheckInTransactionC
                         this.messageDialogBoxAngularService.show(result.message, MESSAGE_DIALOG_BOX.OK);
                     } else {
                         let currentDate = new Date(result.currentDate);
-                        gridRow.calDueDate = moment(currentDate).add(this.domain.currentSelectedRecord.frequency, this.domain.currentSelectedRecord.frequencyType).toDate();
+                        gridRow.calDueDate = moment(currentDate).add(this.domain.currentSelectedRecord.frequency, this.domain.currentSelectedRecord.frequencyType as DurationInputArg2).toDate();
                         this.domain.currentSelectedRecord.calDueDate = gridRow.calDueDate;
                     }
                 });
             } else if (this.domain.gtSetup.calDueConfig && lodash.isEqual(this.domain.gtSetup.calDueConfig, 'C')) {
                 if (this.domain.currentSelectedRecord.calDueDate) {
-                    gridRow.calDueDate = moment(this.domain.currentSelectedRecord.calDueDate).add(this.domain.currentSelectedRecord.frequency, this.domain.currentSelectedRecord.frequencyType).toDate();
+                    gridRow.calDueDate = moment(this.domain.currentSelectedRecord.calDueDate).add(this.domain.currentSelectedRecord.frequency, this.domain.currentSelectedRecord.frequencyType as DurationInputArg2).toDate();
                 }
             }
         }
@@ -121,7 +116,7 @@ export class CheckInTransactionFromSupplierComponent extends CheckInTransactionC
     }
 
     stockRoomLocFindFormGridClickOK(data: StockRoomFindFormEvent): void {
-        this.domain.currentSelectedRecord.location = /* data[0].location */ data[0].stockRoom;
+        this.domain.currentSelectedRecord.location = data[0].stockRoom;
         this.valueChanged();
         hideModal('stockRoomFamilyQuery');
     }

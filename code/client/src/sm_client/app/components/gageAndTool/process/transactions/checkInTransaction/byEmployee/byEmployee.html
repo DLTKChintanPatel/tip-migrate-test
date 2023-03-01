@@ -46,7 +46,7 @@
                                     [ngClass]="{'required-field': domain.gtSetup.locValidate == 'V'}"
                                     (focus)="helpModalListener(vari[0].STOCK_ROOM_LOCATION, 'Stock_Room_Location', '04c58100e71c8d757e1b998dcc4e6e6bf5411470f3003e39d2e7ee56c3c2d280:1')">
                                     <option *ngFor="let temp of domain.currentSelectedRecord.gtLocationList" [value]="temp.location ? temp.location : temp">
-                                        {{(temp.location  + (temp.locationDesc ?  ' - '  + temp.locationDesc : ''))}}
+                                        {{(temp.location + (temp.locationDesc ? ' - ' + temp.locationDesc : ''))}}
                                     </option>
                                 </select>
                             </div>
@@ -61,9 +61,9 @@
                                 <select class="form-control" [(ngModel)]="domain.currentSelectedRecord.gtStatusCode"
                                     (ngModelChange)="valueChanged()"
                                     (focus)="helpModalListener(vari[0].ASSET_STATUS, 'ASSET_STATUS', '04c58100e71c8d757e1b998dcc4e6e6bf5411470f3003e39d2e7ee56c3c2d280:2')" >
-                                    <options *ngFor = 'let assetStatus of assetStatusList' [value]="assetStatus">
-                                        {{assetStatus}}
-                                    </options>
+                                    <option *ngFor = 'let assetStatus of assetStatusList' [ngValue]="assetStatus">
+                                        {{assetStatus.gtStatusCode}}
+                                    </option>
                                 </select>
                             </div>
                         </div>
@@ -87,7 +87,7 @@
                             <div class="col-md-8">
                                 <select class="form-control" [(ngModel)]="domain.currentSelectedRecord.priority"
                                     (focus)="helpModalListener(vari[0].PRIORITY, 'Priority', '04c58100e71c8d757e1b998dcc4e6e6bf5411470f3003e39d2e7ee56c3c2d280:4')">
-                                    <options *ngFor="let priority of priorityList" [ngValue]="priority">{{priority}}</options>
+                                    <option *ngFor="let priority of priorityList" [value]="priority">{{priority}}</option>
                                 </select>
                             </div>
                         </div>
@@ -109,5 +109,5 @@
     </div>
 </div>
 <!-- <tipfactoryfindform pagescope="vm" lang="vari[0]"></tipfactoryfindform> -->
-<tip-asset-criticality-find-form lang="vari[0]" *ngIf="assetCriticalityFindFormComponent.componentLoaded" onOkClicked="assetCriticalityFindFormGridClickOK($event)"></tip-asset-criticality-find-form>
-<tip-stock-room-find-form lang="vari[0]" *ngIf="stockRoomFindFormComponent.componentLoaded" onOkClicked="stockRoomLocFindFormGridClickOK($event)"></tip-stock-room-find-form>
+<tip-asset-criticality-find-form [lang]="vari[0]" *ngIf="assetCriticalityFindFormComponent.componentLoaded" (onOkClicked)="assetCriticalityFindFormGridClickOK($event)"></tip-asset-criticality-find-form>
+<tip-stock-room-find-form [lang]="vari[0]" *ngIf="stockRoomFindFormComponent.componentLoaded" (onOkClicked)="stockRoomLocFindFormGridClickOK($event)"></tip-stock-room-find-form>

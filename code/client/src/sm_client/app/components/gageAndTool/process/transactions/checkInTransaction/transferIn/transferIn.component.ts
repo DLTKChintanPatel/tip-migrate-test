@@ -1,9 +1,6 @@
 // LINT_TAG 490BA516F998592F015A124FDB7605063948D12DD654DC101C94D83506AA9D20
 'use strict';
-import CheckInTransactionController from '../checkInTransaction.controller';
-import TreeListController from "../../../../../treeList/treeList.controller";
 import {getTreeListInstance} from "../../../../../treeList/treeList.controller";
-import {openStockRoomLocFindForm} from '../../../../../common/stockRoomLocFindForm/stockRoomLocFindForm.controller';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { CheckInTransactionCommonController } from '../checkInTransactionCommon.controller';
 import { CheckInTransactionTransferInService } from './transferIn.service';
@@ -84,7 +81,7 @@ export class CheckInTranssactionTransferInComponent extends CheckInTransactionCo
     }
     
     stockRoomLocFindFormGridClickOK(data: StockRoomFindFormEvent): void {
-        this.domain.currentSelectedRecord.location = /* data[0].location */ data[0].stockRoom;
+        this.domain.currentSelectedRecord.location = data[0].stockRoom;
         this.valueChanged();
         hideModal('stockRoomFamilyQuery');
     }

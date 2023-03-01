@@ -28,7 +28,7 @@
                                 list="customerNumberMRUList" [(ngModel)]="domain.currentSelectedRecord.customerNumber" [disabled]="fieldReadOnly()" name="customerNumberFromCustomer" autocomplete="off"
                                 (focus)="helpModalListener(vari[0].CUSTOMER, 'Customer', '70db2e4bdb5387a9d53ef9baa0db026875cbfcf3191b337e8d98ef5f9ccfc019:0')" />
                                 <datalist id="customerNumberMRUList">
-                                    <option *ngFor="let customerNumberMRUData of customerNumberMRUValues" value="{{customerNumberMRUData}}"></option>
+                                    <option *ngFor="let customerNumberMRUData of customerNumberMRUValues" [value]="customerNumberMRUData"></option>
                                 </datalist>
                                 <span [hidden]="fieldReadOnly()" (click)="openCustomerFindForm()" style="pointer-events: auto;cursor:pointer; padding-right:20px;"
                                     class="form-control-feedback">

@@ -15,8 +15,6 @@ import { StockRoomLocFindFormEvent } from 'src/sm_client/app/components/common/f
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { AssetCriticalityFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/assetCriticalityFindForm/assetCriticalityFindForm.component';
 import { StockRoomFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/stockRoomFindForm/stockRoomFindForm.component';
-import { GtTransactionInByEmployeeResponseDTO } from 'src/sm_client/app/common/dataservice/dto/gtTransactionInByEmployeeResponseDTO.model';
-import { GtTransactionInByEmployeeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtTransactionInByEmployeeRequestDTO.model';
 import { GtType } from 'src/sm_client/app/common/dataservice/domain/gtType.model';
 import { TipTreeListComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-tree-list/tip-tree-list.component';
 
@@ -99,7 +97,7 @@ export class CheckInTransactionByEmployeeComponent extends CheckInTransactionCom
 
     saveChanges(): void {
         let treeList: dxTreeList = this.domain.treeListComponent.getTreeListInstance();
-        let gridRow: any /* TODO: type check */ = treeList.getNodeByKey(this.domain.currentSelectedKey).data; // TODO: type check
+        let gridRow: any = treeList.getNodeByKey(this.domain.currentSelectedKey).data;
 
         gridRow.calDueDate = this.domain.currentSelectedRecord.calDueDate;
         gridRow.location = this.domain.currentSelectedRecord.location;
@@ -113,10 +111,6 @@ export class CheckInTransactionByEmployeeComponent extends CheckInTransactionCom
         treeList.refresh();
         super.cancelChanges();
     }
-
-    // openFactoryFindForm() {
-    //     openFactoryFindForm(this);
-    // }
 
     openAssetCriticalityFind(): void {
         showModal('assetCriticalityFindFormQuery');
@@ -134,17 +128,6 @@ export class CheckInTransactionByEmployeeComponent extends CheckInTransactionCom
             hideModal('assetCriticalityFindFormQuery');
         }
     }
-
-    /* factoryFindFormGridClickOK(data: FactoryFindFormEvent): void { // NOTE: factory find form is not used in code. commented by raihan
-        this.domain.currentSelectedRecord.assetCriticalityCode = data[0].factoryCode;
-        this.domain.currentSelectedRecord.factoryDesc = data[0].factoryDesc;
-        this.valueChanged();
-        hideModal('factoryQuery');
-    } */
-
-    // factoryFindFormClickCancel() {
-    //     this.hideModal('factoryQuery');
-    // }
 
     openStockRoomLocFindForm(): void {
         showModal('stockRoomFamilyQuery');
