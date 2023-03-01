@@ -33,10 +33,11 @@ import { RecordLockStatusDTO } from "../../common/dataservice/dto/recordLockStat
 import { RecordLockInfo, generateRecordLockInfoMessage } from "../../utils/recordLockUtils";
 import { ValueChangedEvent } from "devextreme/ui/html_editor";
 import { openTabFunction } from "../../utils/htmlComponentUtils";
+import { MessageDialogBoxAngularService } from "../messageDialogBoxAngular/messageDialogBoxAngular.service";
 
 export const TRANSPARENT_IMAGE = "R0lGODlhAQABAPAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw==";
 export class ShopFloorExecutionCommonController extends BaseComponentController {
-    messageDialogBoxService: MessageDialogBoxService;
+    messageDialogBoxService: MessageDialogBoxAngularService;
     angularDataService: AngularDataService;
     disableTraceabilityAndShopData: boolean;
     completeOperationStartTime: Date;
@@ -58,8 +59,11 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
     constructor(public name: string, public domain: ShopFloorExecutionDomain, public tipSharedService: TipSharedService, 
         public shopFloorExecutionService: ShopFloorExecutionService) {
         super(name, tipSharedService.dataService, tipSharedService.uiRouter, domain, tipSharedService);
-            this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
+            this.messageDialogBoxService = tipSharedService.messageDialogBoxAngularService;
             this.angularDataService = tipSharedService.angularDataService;
+    }
+    onInit() {
+        super.onInit();
     }
 
     showWarningMessageOk(message: string): void {

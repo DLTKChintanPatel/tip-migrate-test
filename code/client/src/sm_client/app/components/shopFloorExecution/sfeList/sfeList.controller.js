@@ -105,6 +105,7 @@ class SfeListController extends ShopFloorExecutionController {
 
         super.subMenuDisableAll(this.parentScope);
 
+        //TODO: CHinmoy: move it to onquerypopup ready function
         $scope.$on('QUERYPOP_READY', function (event, val) {
             $log.info("QUERYPOP_READY: ", event, val);
             let runDefault = 'F';

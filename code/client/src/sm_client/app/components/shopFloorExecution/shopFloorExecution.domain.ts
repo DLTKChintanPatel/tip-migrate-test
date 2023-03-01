@@ -47,6 +47,7 @@ export class ShopFloorExecutionDomain extends EventQueueService<DmDomainEvents,a
     spcModalLoaded: boolean;
     ncSerailMasterList: any;
     ncType: any;
+    tab: string;
     highestLetter: string;
     woNotificationSet: any;
     customElementAttachmentBarSettings: any;
@@ -54,6 +55,7 @@ export class ShopFloorExecutionDomain extends EventQueueService<DmDomainEvents,a
     showSfeHeader: boolean;
     isOperationAccesible: boolean;
     fullScreenDisable: boolean;
+    isFromDashboard: boolean;
     currentOperationInfo: ShopFloorOperationInfo;
     selectedWorkOrderData: ShopFloorWorkOrderItem;
     currentTestInspection: any;
@@ -551,9 +553,9 @@ export class ShopFloorExecutionDomain extends EventQueueService<DmDomainEvents,a
             "gridController": "sfeListGridContainerWO",
             "gridConfig":     {},
             "gridData":       [],
-            "gridContainer":  'gridContainerWO',
+            "gridContainer":  GRID_CONTAINERS_GENERIC_NAMES.SFE_LIST_GRID_CONTAINER_WO,
             "gridResults":    [],
-            "genericName":    GRID_CONTAINERS_GENERIC_NAMES.SFE_LIST_GENERIC_NAME_WO
+            "genericName":    GRID_CONTAINERS_GENERIC_NAMES.SFE_LIST_GENERIC_NAME_WO,
         };
     }
     

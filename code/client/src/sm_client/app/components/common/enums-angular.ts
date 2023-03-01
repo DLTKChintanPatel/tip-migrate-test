@@ -1183,6 +1183,7 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   //SFE Grids
     SFE_REQUIRED_TOOL_LISTING_GRID_CONTAINER = "sfeRequiredToolListingGridContainer",
     SFE_REQUIRED_TOOL_LISTING_GRID_GENERIC_NAME = "sfeRequiredToolListingGridGenericName",
+    SFE_LIST_GRID_CONTAINER_WO = "gridContainerWO",
     SFE_LIST_GENERIC_NAME_WO = "shopfloorexecutionlistwo",
     SFE_LIST_GENERIC_NAME_TI = "shopfloorexecutionlistti",
     SFE_LIST_GENERIC_NAME_WO_ROUTE = "shopfloorexecutionlistworoute",

@@ -141,6 +141,7 @@ export class GridHelper extends TipDxListHelper{
                 "onClick":  () => {
                     openConditionFormat();
                 },
+                //TODO: Chinmoy: OnInitialzied function
             }
         };
     }

@@ -8,12 +8,13 @@ import { GOperation } from "../../common/dataservice/domain/gOperation.model";
 import { OpCritRequiredTools } from "../../common/dataservice/domain/opCritRequiredTools.model";
 import { TimeLapseOperationDataRequestDTO } from "../../common/dataservice/dto/timeLapseOperationDataRequestDTO.model";
 import { TipQaUiElement } from "../tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
+import { GridHelper } from "../tipBasicComponents/grid/gridHelper.util";
 
 export type SfeListInfo<T> = {
     "queryType"?: string,
     "query"?: string,
     "recordIndex"?: number
-    "gridController"?: string,
+    "gridController"?: GRID_CONTAINERS_GENERIC_NAMES | string,
     "gridConfig"?: TipGridConfig<T>,    
     "gridData"?: T[],   
     "gridContainer"?: string,
@@ -21,12 +22,14 @@ export type SfeListInfo<T> = {
     "selectedListRow"?: T,
     "genericName"?: GRID_CONTAINERS_GENERIC_NAMES,
     "showRouteOperations"?: boolean,
-    "lastQuery"?: QueryRequestDTO
+    "lastQuery"?: QueryRequestDTO,
+    "gridHelper"?: GridHelper;
 }
 
 export type ListQueryType = {
     "loadFunction": Function,
-    "refreshFunction": Function
+    "refreshFunction": Function,
+    "context": any
 }
 
 export interface ShopFloorWorkOrderStep extends WorkOrderOperationsResponseDTO {
