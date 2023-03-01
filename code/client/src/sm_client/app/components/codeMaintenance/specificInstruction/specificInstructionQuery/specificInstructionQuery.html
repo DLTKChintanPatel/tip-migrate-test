@@ -79,13 +79,13 @@
 <tip-part-number-find-form [lang]='vari[0]' (onOkClicked)="partNumberFindFormGridClickOK($event)"></tip-part-number-find-form>
 
 <!-- Operation Code -->
-<tip-operation-find-form [lang]="vari[0]" ></tip-operation-find-form>
+<tip-operation-find-form [lang]="vari[0]" (onOkClicked)="operationFindFormGridClickOK($event)"></tip-operation-find-form>
 
 <!-- Work Order -->
-<tip-work-order-find-form [lang]="vari[0]" ></tip-work-order-find-form>
+<tip-work-order-find-form [lang]="vari[0]" (onOkClicked)="selectWorkOrderFind($event)"></tip-work-order-find-form>
 
 <!-- Route Code -->
-<tip-route-code-find-form [lang]="vari[0]" ></tip-route-code-find-form>
+<tip-route-code-find-form [lang]="vari[0]" (onOkClicked)="routeCodeFindFormGridClickOK($event)"></tip-route-code-find-form>
 
 <!-- Warning Modal -->
 <div class="modal" id="specificInstructionQueryWarningModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">

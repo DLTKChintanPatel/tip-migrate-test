@@ -8,7 +8,7 @@ import { ChTypeRelProductSubgroupComponent } from './ChTypeRelProductSubgroup.co
 import { chTypeRelProductSubgroupState } from './ChTypeRelProductSubGroup.state';
 import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.module';
 import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
-import { ProductSubGroupFindFormModule } from "src/sm_client/app/components/common/findFormAngular/productSubgroupFindForm/productSubgroupFindForm.module";
+import { ProductSubGroupFindFormModule } from "src/sm_client/app/components/common/findFormAngular/productSubGroupFindForm/productSubGroupFindForm.module";
 
 @NgModule({
   imports: [

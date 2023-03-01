@@ -1,24 +1,45 @@
 // LINT_TAG 65490C023054B3B6A0B245AD7D16ECD2AF4480A4742DFFC168D48AC36C902830
 'use strict';
+import { Component, OnDestroy, OnInit } from '@angular/core';
+import { UIRouter } from '@uirouter/core';
 import $log from 'hlog';
-import CodeMaintenanceController from '../codeMaintenance.controller';
+import { map } from 'rxjs/operators';
+import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
+import DataService from '../../../common/dataservice/dataService';
+import { TipSharedService } from '../../../sharedTools/tipSharedService.service';
+import { frmtDateToDate } from '../../../utils/dateUtils';
+import { showModal } from '../../../utils/htmlComponentUtils';
+import BaseComponentController from '../../baseComponent.controller';
+import { AssetTransactionDomain } from './assetTransaction.domain';
+import { AssetTransactionService } from './assetTransaction.service';
 
-class AssetTransactionController extends CodeMaintenanceController {
-    constructor(assettransactionservice, dataService, $state, assettransactiondomain, $stateParams, $q, $scope) {
-        super('assetTransaction', dataService, assettransactiondomain, $state, $stateParams, $q, $scope);
-        this.domain = assettransactiondomain;
-        this.Scope = $scope.vm;
-        this.segmentScope = $scope;
+@Component({
+	selector: 'asset-transaction',
+    templateUrl: './assetTransaction.html'
+})
+export class AssetTransactionComponent extends BaseComponentController implements OnInit, OnDestroy {
+    domain: AssetTransactionDomain;
+    dataService: DataService;
+    angularDataService: AngularDataService;
+    assetTransactionService: AssetTransactionService;
+    uiRouter: UIRouter;
+
+    constructor(assetTransactionService: AssetTransactionService, dataService: DataService, assetTransactionDomain: AssetTransactionDomain, uiRouter: UIRouter, tipSharedService: TipSharedService, angularDataService: AngularDataService){
+        super("assetTransaction", dataService, uiRouter, assetTransactionDomain,  tipSharedService);
+        
+        this.domain = assetTransactionDomain;
         this.dataService = dataService;
-        this.userData = this.dataService.getUser().getUserData();
-        this.assetTransactionService = assettransactionservice;
-        this.vari = this.dataService.returnLanguage();
+        this.angularDataService = angularDataService;
+        this.userData = this.angularDataService.getUser().getUserData();
+        this.assetTransactionService = assetTransactionService;
+        this.vari = this.angularDataService.returnLanguage();
+        this.uiRouter = uiRouter;
 
         if (!this.vari) {
-            this.initLanguage($timeout);
+            this.initLanguage();
         }
 
-        if ($stateParams && $stateParams.accessType && $stateParams.accessType == "E") {
+        if (this.uiRouter.globals.params && this.uiRouter.globals.params.accessType && this.uiRouter.globals.params.accessType == "E") {
             this.domain.viewOnly = false;
         } else {
             this.domain.viewOnly = true;
@@ -27,61 +48,71 @@ class AssetTransactionController extends CodeMaintenanceController {
         super.activate();
 
         let self = this;
-        $scope.$on('UPDATE_LANG', function () {
-            self.vari = self.dataService.returnLanguage();
+
+        this.subscribeToEventQueueService(this.domain, 'UPDATE_LANG', () => {
+            self.vari = self.angularDataService.returnLanguage();
         });
-        $scope.$on('tip:logout', () => {
-            $log.info("OperationCodeController tip:logout");
-            this.removeOrAddListeners(false);
-            var doLogout = this.cleanup("tip:logout");
-            if (angular.isUndefined(doLogout)) {
-                doLogout = true;
-            }
-            if (doLogout) {
-                this.logout(true);
-            } else {
-                this.springlogout();
-            }
-        });
+
+        // $scope.$on('tip:logout', () => {
+        //     $log.info("OperationCodeController tip:logout");
+        //     this.removeOrAddListeners(false);
+        //     var doLogout = this.cleanup("tip:logout");
+        //     if (angular.isUndefined(doLogout)) {
+        //         doLogout = true;
+        //     }
+        //     if (doLogout) {
+        //         this.logout(true);
+        //     } else {
+        //         this.springlogout();
+        //     }
+        // });
+    }
+
+    ngOnDestroy(): void {
+        super.onDestroy();
+    }
+
+    ngOnInit(): void {
+        super.onInit();
     }
 
     triggerSave() {
-        this.segmentScope.$broadcast('SAVE_DATA');
+        this.domain.dispatchEvent('SAVE_DATA');
     }
 
     saveData(params) {
         if (params.gtTransRecordDTO.workOrder) {
-            this.dataService.addMRUEntry('workOrderMRU', params.gtTransRecordDTO.workOrder);
+            this.angularDataService.addMRUEntry('workOrderMRU', params.gtTransRecordDTO.workOrder);
         }
         if (params.gtTransRecordDTO.workCenter) {
-            this.dataService.addMRUEntry('workCenterMRU', params.gtTransRecordDTO.workCenter);
+            this.angularDataService.addMRUEntry('workCenterMRU', params.gtTransRecordDTO.workCenter);
         }
         if (params.gtTransRecordDTO.customerName) {
-            this.dataService.addMRUEntry('customerNumberMRU', params.gtTransRecordDTO.customerName);
+            this.angularDataService.addMRUEntry('customerNumberMRU', params.gtTransRecordDTO.customerName);
         }
         this.saveUpdateAssetTransaction(params)
-            .then(data => {
+            .subscribe(data => {
                 $log.info('saveUpdateAssetTransaction: ', data);
                 if (data) {
                     if (data.message) {
                         this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                        angular.element('#warningMessAssetTransactionFormView').modal('show');
+                        showModal('#warningMessAssetTransactionFormView');
                     } else {
                         let index = this.domain.originalGridData.indexOf(this.domain.currentSelectedRecord);
                         if (index != -1) {
                             this.domain.originalGridData.splice(index, 1, data.gtTransRecord);
                         }
                         this.domain.originalGridData.push(data.gtTransRecord);
-                        data.gtTransRecord.outDate = this.frmtDateToDate(data.gtTransRecord.outDate);
-                        data.gtTransRecord.inDate = this.frmtDateToDate(data.gtTransRecord.inDate);
-                        data.gtTransRecord.dueDate = this.frmtDateToDate(data.gtTransRecord.dueDate);
-                        data.gtTransRecord.contractAuthDate = this.frmtDateToDate(data.gtTransRecord.contractAuthDate);
-                        data.gtTransRecord.contractDate = this.frmtDateToDate(data.gtTransRecord.contractDate);
+                        data.gtTransRecord.outDate = frmtDateToDate(data.gtTransRecord.outDate);
+                        data.gtTransRecord.inDate = frmtDateToDate(data.gtTransRecord.inDate);
+                        data.gtTransRecord.dueDate = frmtDateToDate(data.gtTransRecord.dueDate);
+                        data.gtTransRecord.contractAuthDate = frmtDateToDate(data.gtTransRecord.contractAuthDate);
+                        data.gtTransRecord.contractDate = frmtDateToDate(data.gtTransRecord.contractDate);
                         this.domain.currentGridResults[this.domain.currentRecordIndex] = data.gtTransRecord;
                         this.domain.currentSelectedRecord = data.gtTransRecord;
                         //this.domain.viewOnly = true;
                         this.domain.saveCancel();
-                        this.segmentScope.$broadcast('RECORD_CHANGED');
+                        this.domain.dispatchEvent('RECORD_CHANGED');
                     }
                 }
             });
@@ -91,26 +122,26 @@ class AssetTransactionController extends CodeMaintenanceController {
         if (this.domain.newRecord) {
             if (this.domain.currentSelectedRecord) {
                 this.domain.saveCancel();
-                this.segmentScope.$broadcast('CANCEL_DATA');
+                this.domain.dispatchEvent('CANCEL_DATA');
             } else {
                 this.domain.saveCancel();
                 this.navToQueryTab();
             }
         } else {
             this.domain.saveCancel();
-            this.segmentScope.$broadcast('CANCEL_DATA');
+            this.domain.dispatchEvent('CANCEL_DATA');
         }
     }
 
     createNewSegment() {
         this.domain.createRecord();
         this.navToFormViewTab();
-        this.segmentScope.$broadcast('CREATE_DATA');
+        this.domain.dispatchEvent('CREATE_DATA');
     }
 
     triggerDelete() {
         this.warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
-        angular.element('#cmWarningDelete').modal('show');
+        showModal('#cmWarningDelete');
     }
 
     deleteSegment() {
@@ -128,7 +159,7 @@ class AssetTransactionController extends CodeMaintenanceController {
                 if (data) {
                     if (data.message) {
                         this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                        angular.element('#warningMessAssetTransactionFormView').modal('show');
+                        showModal('#warningMessAssetTransactionFormView');
                     } else {
                         let index = this.domain.originalGridData.indexOf(this.domain.currentSelectedRecord);
                         if (index != -1) {
@@ -143,9 +174,9 @@ class AssetTransactionController extends CodeMaintenanceController {
                                 this.domain.currentSelectedRecord = this.domain.currentGridResults[this.domain.currentRecordIndex];
                             }
                             this.domain.saveCancel();
-                            this.segmentScope.$broadcast('DELETE_DATA');
+                            this.domain.dispatchEvent('DELETE_DATA');
                         } else {
-                            this.domain.currentSelectedRecord = null;
+                            this.domain.currentSelectedRecord = {};
                             this.domain.saveCancel();
                             this.navToQueryTab();
                         }
@@ -167,7 +198,7 @@ class AssetTransactionController extends CodeMaintenanceController {
                 $log.info('deleteAssetTransaction: ', data);
                 if (data.message) {
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                    angular.element('#warningMessAssetTransaction').modal('show');
+                    showModal('#warningMessAssetTransaction');
                 } else {
                     let index = this.domain.originalGridData.indexOf(this.domain.currentSelectedRecord);
                     if (index != -1) {
@@ -182,9 +213,9 @@ class AssetTransactionController extends CodeMaintenanceController {
                             this.domain.currentSelectedRecord = this.domain.currentGridResults[this.domain.currentRecordIndex];
                         }
                         this.domain.saveCancel();
-                        this.segmentScope.$broadcast('DELETE_DATA');
+                        this.domain.dispatchEvent('DELETE_DATA');
                     } else {
-                        this.domain.currentSelectedRecord = null;
+                        this.domain.currentSelectedRecord = {};
                         this.domain.saveCancel();
                         this.navToQueryTab();
                     }
@@ -222,7 +253,7 @@ class AssetTransactionController extends CodeMaintenanceController {
 
     setRecord(record) {
         this.domain.currentSelectedRecord = record;
-        this.segmentScope.$broadcast('RECORD_CHANGED');
+        this.domain.dispatchEvent('RECORD_CHANGED');
     }
 
     allowPrev() {
@@ -234,15 +265,15 @@ class AssetTransactionController extends CodeMaintenanceController {
     }
 
     navToListTab() {
-        this.$state.go('app.assettransaction.assettransactiongridview');
+        this.uiRouter.stateService.go('app.assettransaction.assettransactiongridview');
     }
 
     navToQueryTab() {
-        this.$state.go('app.assettransaction.assettransactionquery');
+        this.uiRouter.stateService.go('app.assettransaction.assettransactionquery');
     }
 
     navToFormViewTab() {
-        this.$state.go('app.assettransaction.assettransactionformview');
+        this.uiRouter.stateService.go('app.assettransaction.assettransactionformview');
     }
 
     convertCheckbox(value) {
@@ -256,12 +287,16 @@ class AssetTransactionController extends CodeMaintenanceController {
     }
 
     saveUpdateAssetTransaction(params) {
-        return this.dataService.saveUpdateAssetTransaction(params).then(result => result.data);
+        return this.angularDataService.saveUpdateAssetTransaction(params).pipe(map(response => response.body ));
     }
 
     deleteAssetTransaction(params) {
-        return this.dataService.deleteAssetTransaction(params).then(result => result.data);
+            let d = $.Deferred();
+            d.resolve([]);
+            return d.promise();
+        
+       // return this.dataService.deleteAssetTransaction(params).then(result => result.data);
     }
 }
 
-export default AssetTransactionController;
+

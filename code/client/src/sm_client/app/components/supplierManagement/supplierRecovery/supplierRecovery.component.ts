@@ -1,23 +1,89 @@
 // LINT_TAG 96E5190860FC0FE408D9D30BB88271429981BFFE1F1AD04E6646BAB6DCC2FF54
 'use strict';
+import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { UIRouter } from '@uirouter/core';
+import { DxHtmlEditorComponent } from 'devextreme-angular';
+import DataSource from 'devextreme/data/data_source';
+import dxDataGrid from 'devextreme/ui/data_grid';
 import $log from 'hlog';
+import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
+import DataService from '../../../common/dataservice/dataService';
+import { InfoDrillDownType } from '../../../common/dataservice/dto/infoDrilldownRequestDTO.model';
+import { LazyLoadedChildHelper } from '../../../sharedTools/LazyLoadedChildHelper';
+import { TipSharedService } from '../../../sharedTools/tipSharedService.service';
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from '../../../utils/dxUtils/dxHtmlUtils';
+import BaseComponentController from '../../baseComponent.controller';
+import { GRID_CONTAINERS_GENERIC_NAMES } from '../../common/enums-angular';
+import { CorrectiveActionFindFormComponent } from '../../common/findFormAngular/correctiveActionFindForm/correctiveActionFindForm.component';
+import { SupplierFindFormComponent } from '../../common/findFormAngular/supplierFindForm/supplierFindForm.component';
+import { TipInfoDrilldownComponent } from '../../common/tipInfoDrilldown/tipInfoDrilldown.component';
+import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
+import {SupplierMasterDomainNew} from '../../supplierMaster/supplierMasterNew.domain';
+import { getAllSortOptions, GridComponent } from '../../tipBasicComponents/grid/grid.component';
+import { TipGridConfig } from '../../tipBasicComponents/grid/grid.types';
+import { GridHelper } from '../../tipBasicComponents/grid/gridHelper.util';
 import SupplierManagementController from '../supplierManagement.controller';
-import GridController from '../../grid/grid.controller';
-import { getGridInstance, getToolBarConfig, initGridStateStoring, getAllSortOptions, activatePivotGrid, updatePivotGridConfig, gridDoubleClick } from '../../grid/grid.controller';
-import { openCorrectiveActionFindForm } from '../../common/correctiveActionFindForm/correctiveActionFindForm.controller';
-import { openSupplierFindForm } from '../../common/supplierFindForm/supplierFindForm.controller';
+import SupplierManagementDomain from '../supplierManagement.domain';
+import { SupplierRecoveryDomain } from './supplierRecovery.domain';
+import { SupplierRecoveryService } from './supplierRecovery.service';
 
-class SupplierRecoveryController extends SupplierManagementController {
-    constructor(supplierRecoveryService, dataService, $state, suppliermanagementdomain, suppliermasterdomain, $stateParams, $q, $scope, $compile, $location, $timeout, messageDialogBoxService) {
-        super('supplierRecovery', dataService, suppliermanagementdomain, $state, $stateParams, $q, $scope, $timeout, $location);
-        this.domain = suppliermanagementdomain;
-        this.supplierMasterDomain = suppliermasterdomain;
-        this.currentState = $state.current.name;
+@Component({
+	selector: 'supplier-recovery',
+    templateUrl: './supplierRecovery.html'
+})
+export class SupplierRecoveryComponent extends BaseComponentController implements OnInit, OnDestroy {
+    domain: SupplierRecoveryDomain;
+    supplierMasterDomain: SupplierMasterDomainNew;
+    supplierRecoveryService: SupplierRecoveryService;
+    messageDialogBoxService: MessageDialogBoxService;
+    tipSharedService: TipSharedService;
+    supplier: string;
+    canumber: string;
+    refNumber: string;
+    docTypes: string;
+    sqmData: any[];
+    lineRemarks: string;
+    availableDocTypes: any[];
+    gridListContainer: string;
+    gridListGenericName: string;
+    supplierMRUValues: any;
+    caNumberMRUValues: any;
+    angularDataService: AngularDataService;
+    gridListConfig: TipGridConfig<any>;
+    gridcanedit: boolean;
+    delimiter: any;
+    specificRemarksAttachSettings: any;
+    userCanEdit: boolean;
+    isFromSupplierMaster: boolean;
+    firstLoad: boolean;
+    originalGridData: any[];
+    gridSettings: {};
+    mapSourceGridData: any[];
+    currentRecordIndex: number;
+    currentSelectedRecord: any;
+    mapSource: DataSource<any, any>;
+    uiRouter: UIRouter;
+    gridListHelper: GridHelper;
+    @ViewChild('gridDataComponent') gridDataComponent: GridComponent;
+    @ViewChild(CorrectiveActionFindFormComponent) correctiveActionFindFormComponent: CorrectiveActionFindFormComponent;
+    @ViewChild(SupplierFindFormComponent) supplierFindFormComponent: SupplierFindFormComponent;
+    infoDrillDownComponent = new LazyLoadedChildHelper<TipInfoDrilldownComponent>();
+    @ViewChild(TipInfoDrilldownComponent) set infoDrillDownComponentInit(element: TipInfoDrilldownComponent) {
+        this.infoDrillDownComponent.componentSetter(element);
+    }
+    @ViewChild('specRemarkTextContainer') specRemarkTextContainer: DxHtmlEditorComponent;
+
+    constructor(supplierRecoveryService: SupplierRecoveryService, dataService: DataService, supplierRecoveryDomain: SupplierRecoveryDomain, uiRouter: UIRouter, tipSharedService: TipSharedService, angularDataService: AngularDataService, supplierMasterDomain: SupplierMasterDomainNew){
+        super("supplierRecovery", dataService, uiRouter, supplierRecoveryDomain,  tipSharedService);
+        this.domain = supplierRecoveryDomain;
+        this.supplierMasterDomain = supplierMasterDomain;
         this.dataService = dataService;
-        this.parent = SupplierManagementController;
+        this.tipSharedService = tipSharedService;
         this.supplierRecoveryService = supplierRecoveryService;
-        this.messageDialogBoxService = messageDialogBoxService;
-        this.vari = this.dataService.returnLanguage();
+        this.angularDataService = angularDataService;
+        this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
+        this.uiRouter = uiRouter;
+        this.vari = this.angularDataService.returnLanguage();
         this.supplier = "";
         this.canumber = "";
         this.refNumber = "";
@@ -25,24 +91,15 @@ class SupplierRecoveryController extends SupplierManagementController {
         this.sqmData = [];
         this.lineRemarks = "";
         this.availableDocTypes = [];
-        this.gridListContainer = this.enums.SUPPLIER_RECOVERY_GRID_CONTAINER;
-        this.gridListGenericName = this.enums.SUPPLIER_RECOVERY_GRID_GENERIC_NAME;
-        this.$scope = $scope;
-        this.$compile = $compile;
+        this.gridListContainer = GRID_CONTAINERS_GENERIC_NAMES.SUPPLIER_RECOVERY_GRID_CONTAINER;
+        this.gridListGenericName = GRID_CONTAINERS_GENERIC_NAMES.SUPPLIER_RECOVERY_GRID_GENERIC_NAME;
+    
         this.supplierMRUValues = this.dataService.getMRUList("supplierMRU");
         this.caNumberMRUValues = this.dataService.getMRUList("caNumberMRU");
         this.initializeGridData();
         this.activate();
 
-        if (this.vari) {
-            this.gridListConfig = this.getListGridConfigs(this);
-        } else {
-            let self = this;
-            $scope.$on('LANGUAGE_READY', function (event, arg) {
-                self.vari = self.dataService.returnLanguage();
-                self.gridListConfig = self.getListGridConfigs(self);
-            });
-        }
+        
         this.gridcanedit = false;
         this.delimiter = this.supplierRecoveryService.getDelimiter();
         this.specificRemarksAttachSettings = {};
@@ -51,7 +108,7 @@ class SupplierRecoveryController extends SupplierManagementController {
         if (!this.userData.menuAccessMap.SRfrmSrSupplierRecovery3) {
             this.userCanEdit = false;
             this.warningMessage = "You are not authorized to access Supplier Recovery";
-            this.$state.go('error', { "data": this.warningMessage });
+            this.uiRouter.stateService.go('error', { "data": this.warningMessage });
         } else if (this.userData.menuAccessMap.SRfrmSrSupplierRecovery3.accessType == "E") {
             this.userCanEdit = true;
         } else {
@@ -64,26 +121,25 @@ class SupplierRecoveryController extends SupplierManagementController {
         }
 
         //If user open screen from supplier master then hide header and query fields
-        if (this.currentState === "app.suppliermaster.smsupplierrecovery") {
+        if (this.uiRouter.globals.current.name === "app.suppliermaster.smsupplierrecovery") {
             let self = this;
             this.isFromSupplierMaster = true;
             this.createParamsAndLoadData();
-            $scope.$on('SITE_CODE_CHANGED', function(event, arg) {
-                self.createParamsAndLoadData();
-            });
-
-            $scope.$on('SUPPLIER_CHANGED', function(event, arg) {
-                self.createParamsAndLoadData();
-            });
+            // this.subscribeToEventQueueService(this.domain, 'SITE_CODE_CHANGED', () => {
+            //     self.createParamsAndLoadData();
+            // });
+            // this.subscribeToEventQueueService(this.domain, 'SUPPLIER_CHANGED', () => {
+            //     self.createParamsAndLoadData();
+            // });
         } else {
             this.isFromSupplierMaster = false;
             var params = {
                 "businessUnit": this.userData.businessUnit
             };
-            this.supplierRecoveryService.getSupplierRecoveryDocumentTypeList(params).then(data => {
+            this.supplierRecoveryService.getSupplierRecoveryDocumentTypeList(params).subscribe(data => {
                 $log.info('Received: ', data);
-                if (data.message) {
-                    this.$state.go('error', { "data": data.message });
+                if (data && data.length > 0 && data[0].message) {
+                    this.uiRouter.stateService.go('error', { "data": data[0].message });
                 }
                 this.availableDocTypes.push("");
                 for (var i = 0; i < data.length; i++) {
@@ -95,6 +151,28 @@ class SupplierRecoveryController extends SupplierManagementController {
                 this.createDefaultDataLoad();
             }
         }
+    }
+
+    ngOnDestroy(): void {
+        super.onDestroy();
+      }
+  
+    ngOnInit(): void {
+        super.onInit();
+    
+    }
+  
+    ngAfterViewInit(): void{
+        this.gridListHelper = new GridHelper(this.dataService, this.gridListContainer, this.gridListGenericName, this.gridDataComponent.getGridInstance());
+        if (this.vari) {
+            this.gridListConfig = this.getListGridConfigs(this);
+        } else {
+            let self = this;
+            self.vari = self.angularDataService.returnLanguage();
+            self.gridListConfig = self.getListGridConfigs(self);
+           
+        }
+        this.setEditorConfigForComments(this.specRemarkTextContainer);
     }
 
     initAttachmentBar() {
@@ -124,27 +202,37 @@ class SupplierRecoveryController extends SupplierManagementController {
         this.gridSettings = {};
         this.mapSourceGridData = [];
         this.currentRecordIndex = -1;
-        this.currentSelectedRecord = null;
+        this.currentSelectedRecord = {};
     }
 
     createMapSource() {
-        this.mapSource = new DevExpress.data.DataSource({
+        this.mapSource = new DataSource({
             "store":    this.originalGridData.slice(),
             "paginate": false
         });
-        this.mapSourceGridData = this.mapSource.store()._array.slice();
+        this.mapSourceGridData = (this.mapSource.store() as any)._array.slice();
     }
 
     updateGridRow() {
-        let dataGrid = getGridInstance( this.gridListContainer );
+        let dataGrid = this.gridDataComponent.getGridInstance();
         dataGrid.selectRows(this.currentSelectedRecord, false).then(() => {
             this.scrollToSelectedListRow(dataGrid, this.currentRecordIndex);
         });
     }
 
+    scrollToSelectedListRow(dataGrid: dxDataGrid, rowIndex: number) {
+        if (rowIndex >= 0) {
+            let pgSize = dataGrid.pageSize();
+            let pageIndex = Math.floor(rowIndex / pgSize);
+            if (pageIndex !== dataGrid.pageIndex()) {
+                dataGrid.pageIndex(pageIndex);
+            }
+        }
+    }
+
     getListGridConfigs (self) {
-        let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
-        gridConfig['columns'] = this.supplierRecoveryService.getGridColumns(this.vari[0], this.$scope, this.$compile);
+        let gridConfig = GridComponent.getGridDefaultConfig(this.gridListContainer); //Load default config from Grid Component
+        gridConfig['columns'] = this.supplierRecoveryService.getGridColumns(this.vari[0]);
         gridConfig.editing = {
             "mode": 'row'
         };
@@ -211,17 +299,16 @@ class SupplierRecoveryController extends SupplierManagementController {
                 self.currentRecordIndex = self.mapSourceGridData.indexOf(e.data);
             }
         };
-        gridConfig.stateStoring = initGridStateStoring(self, self.gridListContainer, self.gridListGenericName);
-        gridConfig.onToolbarPreparing = (e) => {
-            getToolBarConfig(e, self, self.gridListContainer, self.gridListGenericName, self.gridConfigList, self.vari[0]);
-        };
+        gridConfig.stateStoring = this.gridListHelper.initGridStateStoring();
+        gridConfig.toolbar = this.gridListHelper.getToolBarConfig(gridConfig.columns);
+   
         return gridConfig;
     }
 
     clearGridSelection() {
         this.currentRecordIndex = -1;
         this.currentSelectedRecord = null;
-        let dataGrid = getGridInstance(this.gridListContainer);
+        let dataGrid = this.gridDataComponent.getGridInstance();
         if (dataGrid) {
             let selectedKeys = dataGrid.getSelectedRowKeys();
             dataGrid.deselectRows(selectedKeys);
@@ -246,10 +333,10 @@ class SupplierRecoveryController extends SupplierManagementController {
         params.mtsn = mtsn;
         this.lineRemarks = '';
         this.supplierRecoveryService.getSpecificRemarks(params)
-            .then(data => {
+            .subscribe(data => {
                 $log.info('Received: ', data);
                 if (data.message) {
-                    this.$state.go('error', { "data": data.message });
+                    this.uiRouter.stateService.go('error', { "data": data.message });
                 }
                 this.lineRemarks = data.text;
                 $log.info('RESULTS: ', this.lineRemarks);
@@ -274,10 +361,10 @@ class SupplierRecoveryController extends SupplierManagementController {
         }
 
         this.supplierRecoveryService.getSQMData(params)
-            .then(data => {
+            .subscribe(data => {
                 $log.info('Received: ', data);
-                if (data.message && !this.isMessageTypeInfo(data.message, data.messageType, this.messageDialogBoxService)) {
-                    this.$state.go('error', { "data": data.message });
+                if (data.message && !this.isMessageTypeInfo(data.message, data.messageType)) {
+                    this.uiRouter.stateService.go('error', { "data": data.message });
                 } else {
                     this.sqmData = data.supplierRecovery;
                     this.originalGridData = data.supplierRecovery;
@@ -323,10 +410,10 @@ class SupplierRecoveryController extends SupplierManagementController {
 
     loadData(params) {
         this.supplierRecoveryService.getSQMData(params)
-            .then(data => {
+            .subscribe(data => {
                 $log.info('Received: ', data);
                 if (data.message) {
-                    this.$state.go('error', { "data": data.message });
+                    this.uiRouter.stateService.go('error', { "data": data.message });
                 }
                 this.sqmData = data.supplierRecovery;
                 this.originalGridData = data.supplierRecovery;
@@ -348,15 +435,15 @@ class SupplierRecoveryController extends SupplierManagementController {
 
     getParamBase() {
         let userData = this.dataService.getUser().getUserData();
-        return {
-            "loginId":               userData.loginId,
-            "businessUnit":          userData.businessUnit,
-            "masterBusinessUnit":    userData.masterBusinessUnit,
-            "supplierList":          [],
-            "caNumberList":          [],
-            "referenceDocumentList": [],
-            "docTypeList":           []
-        };
+        let paramBaseObject:paramBase = {};
+        paramBaseObject.loginId = userData.loginId;
+        paramBaseObject.businessUnit = userData.businessUnit;
+        paramBaseObject.masterBusinessUnit = userData.masterBusinessUnit;
+        paramBaseObject.supplierList = [];
+        paramBaseObject.caNumberList = [];
+        paramBaseObject.referenceDocumentList = [];
+        paramBaseObject.docTypeList = [];
+        return paramBaseObject;
     }
 
     prevRecord() {
@@ -393,59 +480,78 @@ class SupplierRecoveryController extends SupplierManagementController {
     }
 
     drilldownEnteredBy(index) {
-        let datagrid = getGridInstance(this.gridListContainer);
+        let datagrid = this.gridDataComponent.getGridInstance();
         let key = datagrid.getKeyByRowIndex(index);
         if (key) {
             datagrid.byKey(key).then(data => {
-                this.viewInfoDrilldown(data.enteredBy, this.vari[0].ENTERED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+                this.viewInfoDrillDown(data.enteredBy, this.vari[0].ENTERED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
             });
         }
     }
 
     drilldownProcessedBy(index) {
-        let datagrid = getGridInstance(this.gridListContainer);
+        let datagrid = this.gridDataComponent.getGridInstance();
         let key = datagrid.getKeyByRowIndex(index);
         if (key) {
             datagrid.byKey(key).then(data => {
-                this.viewInfoDrilldown(data.processedBy, this.vari[0].PROCESSED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+                this.viewInfoDrillDown(data.processedBy, this.vari[0].PROCESSED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
             });
         }
     }
 
-    getEditorConfig() {
-        let self = this;
-        let editorConfig = this.getDefaultHtmlEditorConfig();
+    viewInfoDrillDown(drilldownValue: any, caption: string, drilldownType: InfoDrillDownType) {
+        this.infoDrillDownComponent
+            .loadComponent()
+            .then(element => {
+                element.showInfoDrilldown(caption, {
+                    drilldownType,
+                    drilldownValue: drilldownValue,
+                    businessUnit: this.userData.businessUnit
+                });
+            });
+    }
+
+    setEditorConfigForComments(component: DxHtmlEditorComponent): void {
+        let editorConfig = getDefaultHtmlEditorConfig();
         editorConfig.height = 250;
-        editorConfig.readOnly = 'true';
-        editorConfig.bindingOptions = {
-            "value":    'vm.lineRemarks',
-            "readOnly": 'true',
-            "disabled": 'false'
-        };
-        return editorConfig;
+        editorConfig.readOnly = true;
+        setHtmlConfigToComponent(component, editorConfig);
     }
 
     openCaNumberFindForm () {
-        angular.element( '#correctiveActionQuery' ).modal( 'show' );
-        openCorrectiveActionFindForm( this, 'CA', null );
+        //angular.element( '#correctiveActionQuery' ).modal( 'show' );
+        this.correctiveActionFindFormComponent.showFindForm("CA");
     }
 
     correctiveActionFindFormGridClickOK ( row ) {
-        if ( row && row.canumber) {
-            this.canumber = row.canumber;
-            angular.element( '#correctiveActionQuery' ).modal( 'hide' );
+        if ( row ) {
+            this.canumber = row[0].canumber;
+          //  angular.element( '#correctiveActionQuery' ).modal( 'hide' );
         }
     }
 
     openSupplierFindForm () {
-        angular.element( '#supplierQuery' ).modal( 'show' );
-        openSupplierFindForm(this);
+        //angular.element( '#supplierQuery' ).modal( 'show' );
+        this.supplierFindFormComponent.showFindForm();
+        //openSupplierFindForm(this);
     }
 
     supplierFindFormGridClickOK ( selectedRow ) {
-        angular.element( '#supplierQuery' ).modal( 'hide' );
-        this.supplier = selectedRow.supplierNumber;
+       // angular.element( '#supplierQuery' ).modal( 'hide' );
+       if(selectedRow){
+        this.supplier = selectedRow[0].supplierNumber;
+       }
+        
     }
 }
 
-export default SupplierRecoveryController;
+export type  paramBase = {
+    mtsn?: any;
+    loginId?: any,
+    businessUnit?: any,
+    masterBusinessUnit?: any,
+    supplierList?: any[],
+    caNumberList?: any[],
+    referenceDocumentList?: any[],
+    docTypeList?: any[]
+}

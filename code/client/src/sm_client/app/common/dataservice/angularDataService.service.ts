@@ -20,7 +20,7 @@ import { ActionCodeDeleteOrReactivateRequestDTO } from './dto/actionCodeDeleteOr
 import { ActionCodeListRequestDTO } from './dto/actionCodeListRequestDTO.model';
 import { ActionCodeListResponseDTO } from './dto/actionCodeListResponseDTO.model';
 import { BaseDTO } from './dto/baseDTO.model';
-import lodash from "lodash";
+import lodash, { List } from "lodash";
 import { MemoRequestDTO } from './dto/memoRequestDTO.model';
 import { MemoResponseDTO } from './dto/memoResponseDTO.model';
 import { ActionCodeUpdateResponseDTO } from './dto/actionCodeUpdateResponseDTO.model';
@@ -2289,6 +2289,14 @@ import { CASortApprovalRequestDTO } from './dto/cASortApprovalRequestDTO.model';
 import { CASortApprovalResponseDTO } from './dto/cASortApprovalResponseDTO.model';
 import { CAApprovalCommentsRequestDTO } from './dto/cAApprovalCommentsRequestDTO.model';
 import { CAApprovalCommentsResponseDTO } from './dto/cAApprovalCommentsResponseDTO.model';
+import { GtTransSaveRequestDTO } from './dto/gtTransSaveRequestDTO.model';
+import { GtTransSaveResponseDTO } from './dto/gtTransSaveResponseDTO.model';
+import { GtAssetTransactionsResponseDTO } from './dto/gtAssetTransactionsResponseDTO.model';
+import { GtCustTransRequestDTO } from './dto/gtCustTransRequestDTO.model';
+import { GtCustTransResposesListDTO } from './dto/gtCustTransResposesListDTO.model';
+import { SupplierRecoveryRequestDTO } from './dto/supplierRecoveryRequestDTO.model';
+import { SupplierRecoveryList } from './dto/supplierRecoveryList.model';
+import { SupplierRecoveryDocTypeResponseDTO } from './dto/supplierRecoveryDocTypeResponseDTO.model';
 import { PurchasingDetailClauseDeleteResponseDTO } from './dto/purchasingDetailClauseDeleteResponseDTO.model';
 import { PurchasingDetailClauseDeleteRequestDTO } from './dto/purchasingDetailClauseDeleteRequestDTO.model';
 import { PurchasingDetailClauseCreateResponseDTO } from './dto/purchasingDetailClauseCreateResponseDTO.model';
@@ -2321,10 +2329,12 @@ export class AngularDataService {
     sfeOperationQuickGridData: any[];
 
     customElementIdCache: any;
+    systemDelimiter: string;
     constructor(private http: HttpClient, dataService: DataService) {
         this.dataService = dataService;
         this.http = http;
         this.customElementIdCache = {};
+        this.systemDelimiter = '';
     }
 
     getBaseApiUrl() {
@@ -9903,6 +9913,34 @@ export class AngularDataService {
         return this.doPut<GetCustomElementsResponseDTO>('dataCapture/getCustomElementsByPkList', params);
     }
 
+    saveUpdateAssetTransaction(params: GtTransSaveRequestDTO) {
+        return this.doPut<GtTransSaveResponseDTO>("cm/saveOrUpdateAssetTransaction", params);
+    }
+
+    queryGtAssetTrans(params: QueryRequestDTO) {
+        return this.doPut<GtAssetTransactionsResponseDTO>("gt/queryAssetTrans", params);
+    }
+
+    listAssetTransaction(params: GtCustTransRequestDTO) {
+        return this.doPut<GtCustTransResposesListDTO>("cm/getGtCustTransList", params);
+    }
+
+    getSystemDelimiter() {
+        if (this.systemDelimiter && this.systemDelimiter.length == 0) {
+            // TODO eventually get this from db settings
+            this.systemDelimiter = ",";
+        }
+        return this.systemDelimiter;
+    }
+
+    getSupplierRecovery(params: SupplierRecoveryRequestDTO) {
+        return this.doPut<SupplierRecoveryList>('supplierMaster/supplierRecoveryList', params);
+    }
+
+    getSupplierRecoveryDocumentTypeList(params: BaseRequestDTO) {
+        return this.doPut<List<SupplierRecoveryDocTypeResponseDTO>>('supplierMaster/getSupplierRecoveryDocumentTypeList', params);
+    }
+
     processClauseDelete(params: PurchasingDetailClauseDeleteRequestDTO) {
         return this.doPut<PurchasingDetailClauseDeleteResponseDTO>('SupplierManagement/deletePurchasingDetailClause', params);
     }
@@ -9934,5 +9972,6 @@ export class AngularDataService {
     getInspectionPlans(params: InspectionPlanRequestDTO) {
         return this.doPut<InspectionPlanResponseDTO>('SupplierManagement/getInspectionPlans', params);
     }
+
 }
 
