@@ -273,7 +273,7 @@
                 <div class="row margin-btn-rows">
                     <div class="col-sm-6">
                         <label [attr.title]="vari[0].ATTRIBUTE " class="fixed-length">
-                            <input type="radio"  (change)="enableDisableMeasurmentReq()" [disabled]="isScreenReadOnly || isToleranceTypeCustom"
+                            <input type="radio"  (change)="enableDisableMeasurmentReq()" [disabled]="isScreenReadOnly || isToleranceTypeCustom" name="specification"
                             [(ngModel)]="domain.selectedListRow.measurementType" value="A"
                             (focus)="helpModalListener(vari[0].ATTRIBUTE, 'Attribute_Variable', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:25')" >
                             {{ vari[0].ATTRIBUTE }}
@@ -292,7 +292,7 @@
                 <div class="row margin-btn-rows">
                     <div class="col-sm-6" >
                         <label [attr.title]="vari[0].VARIABLE " class="fixed-length">
-                            <input type="radio"  (change)="enableDisableMeasurmentReq()" [disabled]="isScreenReadOnly || isToleranceTypeCustom"
+                            <input type="radio"  name="specification" (change)="enableDisableMeasurmentReq()" [disabled]="isScreenReadOnly || isToleranceTypeCustom"
                             [(ngModel)]="domain.selectedListRow.measurementType" value="V" (focus)="helpModalListener(vari[0].VARIABLE, 'Attribute_Variable', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:27')" >
                             {{ vari[0].VARIABLE }}
                         </label>                
@@ -322,17 +322,17 @@
                     <div class="tipitem margin-betn-divs">
                         <div class="col-sm-4" >
                             <label class="fixed-length">
-                                <input type="radio" [disabled]="isScreenReadOnly || domain.selectedListRow.machineCapable != 'T'" [(ngModel)]="domain.selectedListRow.machineDataRetrievalMethod" value="S" (change)="enableDisableMeasurmentReq()" (focus)="helpModalListener(vari[0].STATIC, 'Static_Retrieval_Method', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:30')"> {{ vari[0].STATIC }}
+                                <input type="radio" name="retrievalMethod" [disabled]="isScreenReadOnly || domain.selectedListRow.machineCapable != 'T'" [(ngModel)]="domain.selectedListRow.machineDataRetrievalMethod" value="S" (change)="enableDisableMeasurmentReq()" (focus)="helpModalListener(vari[0].STATIC, 'Static_Retrieval_Method', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:30')"> {{ vari[0].STATIC }}
                             </label>                
                         </div>
                         <div class="col-sm-4" >
                             <label class="fixed-length">
-                                <input type="radio" [disabled]="isScreenReadOnly || domain.selectedListRow.machineCapable != 'T'" [(ngModel)]="domain.selectedListRow.machineDataRetrievalMethod" value="P" (change)="enableDisableMeasurmentReq()" (focus)="helpModalListener(vari[0].POLLING, 'Polling_Retrieval_Method', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:31')"> {{ vari[0].POLLING }}
+                                <input type="radio" name="retrievalMethod" [disabled]="isScreenReadOnly || domain.selectedListRow.machineCapable != 'T'" [(ngModel)]="domain.selectedListRow.machineDataRetrievalMethod" value="P" (change)="enableDisableMeasurmentReq()" (focus)="helpModalListener(vari[0].POLLING, 'Polling_Retrieval_Method', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:31')"> {{ vari[0].POLLING }}
                             </label>                
                         </div>
                         <div class="col-sm-4" >
                             <label class="fixed-length">
-                                <input type="radio" [disabled]="isScreenReadOnly || domain.selectedListRow.machineCapable != 'T'" [(ngModel)]="domain.selectedListRow.machineDataRetrievalMethod" value="A" (change)="enableDisableMeasurmentReq()" (focus)="helpModalListener(vari[0].AUTO_ACCEPT, 'Auto_Accept_Retrieval_Method', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:32')"> {{ vari[0].AUTO_ACCEPT }}
+                                <input type="radio" name="retrievalMethod" [disabled]="isScreenReadOnly || domain.selectedListRow.machineCapable != 'T'" [(ngModel)]="domain.selectedListRow.machineDataRetrievalMethod" value="A" (change)="enableDisableMeasurmentReq()" (focus)="helpModalListener(vari[0].AUTO_ACCEPT, 'Auto_Accept_Retrieval_Method', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:32')"> {{ vari[0].AUTO_ACCEPT }}
                             </label>                
                         </div>
                     </div>
@@ -416,14 +416,14 @@
                 <div class="row margin-btn-rows">
                     <div class="col-md-6 col-sm-6 col-xs-12">
                         <label [attr.title]="vari[0].ONE_ROW_PER_CRITERIA " class="fixed-length">
-                            <input type="radio"  (change)="dataChanged()"  [disabled]="isScreenReadOnly" [(ngModel)]="domain.selectedListRow.preloadQtyType" value="1"
+                            <input type="radio" name="preLoadData" (change)="dataChanged()"  [disabled]="isScreenReadOnly" [(ngModel)]="domain.selectedListRow.preloadQtyType" value="1"
                             (focus)="helpModalListener(vari[0].ONE_ROW_PER_CRITERIA, 'Preload_Data_Capture_Grid', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:39')">
                             {{ vari[0].ONE_ROW_PER_CRITERIA }}
                         </label>  
                     </div>
                     <div class="col-md-6 col-sm-6 col-xs-12"> 
                         <label [attr.title]="vari[0].MINIMUM_SMAPLE_QUANTITY " class="fixed-length">
-                            <input type="radio"  (change)="dataChanged()" [disabled]="isScreenReadOnly" [(ngModel)]="domain.selectedListRow.preloadQtyType" value="M"
+                            <input type="radio" name="preLoadData" (change)="dataChanged()" [disabled]="isScreenReadOnly" [(ngModel)]="domain.selectedListRow.preloadQtyType" value="M"
                             (focus)="helpModalListener(vari[0].MINIMUM_SMAPLE_QUANTITY, 'Preload_Data_Capture_Grid', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:40')">
                             {{ vari[0].MINIMUM_SMAPLE_QUANTITY }}
                         </label>                     
@@ -432,7 +432,7 @@
                 <div class="row margin-btn-rows">
                     <div class="col-md-6 col-sm-6 col-xs-12">
                         <label [attr.title]="vari[0].SPECIFIC_NUMBER_OF_ROWS_PER_PIECE " class="fixed-length">
-                            <input type="radio"  (change)="dataChanged()" [disabled]="isScreenReadOnly" [(ngModel)]="domain.selectedListRow.preloadQtyType" value="S"
+                            <input type="radio" name="preLoadData" (change)="dataChanged()" [disabled]="isScreenReadOnly" [(ngModel)]="domain.selectedListRow.preloadQtyType" value="S"
                             (focus)="helpModalListener(vari[0].SPECIFIC_NUMBER_OF_ROWS_PER_PIECE, 'Preload_Data_Capture_Grid', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:41')">
                             {{ vari[0].SPECIFIC_NUMBER_OF_ROWS_PER_PIECE }}
                         </label> 
@@ -453,7 +453,7 @@
                     </div>
                     <div class="col-md-3 col-sm-3 col-xs-6">
                         <label [attr.title]="vari[0].BI_LATETERAL ">
-                            <input type="radio"  (change)="handleTolearenceTypeSelection()"
+                            <input type="radio" name="toleranceControl" (change)="handleTolearenceTypeSelection()"
                             [disabled]="isScreenReadOnly || toleranceControlDisable || isToleranceTypeCustom" [(ngModel)]="domain.selectedListRow.toleranceType"
                             value="B" (focus)="helpModalListener(vari[0].BI_LATETERAL, 'Tolerance_Control_GB', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:43')" >
                             {{ vari[0].BI_LATETERAL }}
@@ -461,7 +461,7 @@
                     </div>
                     <div class="col-md-3 col-sm-3 col-xs-6">
                         <label [attr.title]="vari[0].UNILATERAL ">
-                            <input type="radio"  (change)="handleTolearenceTypeSelection()"
+                            <input type="radio" name="toleranceControl" (change)="handleTolearenceTypeSelection()"
                             [disabled]="isScreenReadOnly || toleranceControlDisable || isToleranceTypeCustom" [(ngModel)]="domain.selectedListRow.toleranceType"
                             value="U"  (focus)="helpModalListener(vari[0].UNILATERAL, 'Tolerance_Control_GB', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:44')" >
                             {{ vari[0].UNILATERAL }}
@@ -470,7 +470,7 @@
                     </div>
                     <div class="col-md-3 col-sm-3 col-xs-6">  
                         <label [attr.title]="vari[0].UNILATERAL_MAX_ONLY ">
-                            <input type="radio"  (change)="handleTolearenceTypeSelection()"
+                            <input type="radio" name="toleranceControl" (change)="handleTolearenceTypeSelection()"
                             [disabled]="isScreenReadOnly || toleranceControlDisable || isToleranceTypeCustom" [(ngModel)]="domain.selectedListRow.toleranceType"
                             value="X" (focus)="helpModalListener(vari[0].UNILATERAL_MAX_ONLY, 'Tolerance_Control_GB', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:45')">
                             {{ vari[0].UNILATERAL_MAX_ONLY }}
@@ -480,7 +480,7 @@
                 <div class="row margin-btn-rows">
                     <div class="col-md-3 col-sm-3 col-xs-6">
                         <label [attr.title]="vari[0].UNILATERAL_MIN_ONLY ">
-                            <input type="radio"  (change)="handleTolearenceTypeSelection()"
+                            <input type="radio" name="toleranceControl" (change)="handleTolearenceTypeSelection()"
                             [disabled]="isScreenReadOnly || toleranceControlDisable || isToleranceTypeCustom" [(ngModel)]="domain.selectedListRow.toleranceType"
                             value="N" (focus)="helpModalListener(vari[0].UNILATERAL_MIN_ONLY, 'Tolerance_Control_GB', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:46')">
                             {{ vari[0].UNILATERAL_MIN_ONLY }}
@@ -488,7 +488,7 @@
                     </div>
                     <div class="col-md-3 col-sm-3 col-xs-6">  
                         <label [attr.title]="vari[0].UNILATERAL_MIN_MAX ">
-                            <input type="radio"  (change)="handleTolearenceTypeSelection()"
+                            <input type="radio" name="toleranceControl" (change)="handleTolearenceTypeSelection()"
                             [disabled]="isScreenReadOnly || toleranceControlDisable || isToleranceTypeCustom" [(ngModel)]="domain.selectedListRow.toleranceType"
                             value="M"  (focus)="helpModalListener(vari[0].UNILATERAL_MIN_MAX, 'Tolerance_Control_GB', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:47')">
                             {{ vari[0].UNILATERAL_MIN_MAX }}
@@ -496,7 +496,7 @@
                     </div>
                     <div class="col-md-3 col-sm-3 col-xs-6">
                         <label [attr.title]="vari[0].TARGET_ONLY ">
-                            <input type="radio"  (change)="handleTolearenceTypeSelection()"
+                            <input type="radio" name="toleranceControl" (change)="handleTolearenceTypeSelection()"
                             [disabled]="isScreenReadOnly || toleranceControlDisable || isToleranceTypeCustom" [(ngModel)]="domain.selectedListRow.toleranceType"
                             value="T" (focus)="helpModalListener(vari[0].TARGET_ONLY, 'Tolerance_Control_GB', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:48')">
                             {{ vari[0].TARGET_ONLY }}
@@ -504,7 +504,7 @@
                     </div>
                     <div class="col-md-3 col-sm-3 col-xs-6">  
                         <label [attr.title]="vari[0].DATA_COLLECTION ">
-                            <input type="radio"  (change)="handleTolearenceTypeSelection()"
+                            <input type="radio" name="toleranceControl" (change)="handleTolearenceTypeSelection()"
                             [disabled]="isScreenReadOnly || toleranceControlDisable || isToleranceTypeCustom" [(ngModel)]="domain.selectedListRow.toleranceType"
                             value="D" (focus)="helpModalListener(vari[0].DATA_COLLECTION, 'Tolerance_Control_GB', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:49')">
                             {{ vari[0].DATA_COLLECTION }}
@@ -514,7 +514,7 @@
                 <div class="row margin-btn-rows">
                     <div class="col-md-3 col-sm-3 col-xs-6">  
                         <label [attr.title]="vari[0].CUSTOM ">
-                            <input type="radio"  (change)="handleTolearenceTypeSelection()"
+                            <input type="radio"name="toleranceControl"  (change)="handleTolearenceTypeSelection()"
                             [disabled]="isScreenReadOnly || toleranceControlDisable || isToleranceTypeCustom" [(ngModel)]="domain.selectedListRow.toleranceType"
                             value="C" (focus)="helpModalListener(vari[0].CUSTOM, 'Tolerance_Control_GB', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:50')" >
                             {{ vari[0].CUSTOM }}
@@ -700,14 +700,14 @@
         <div class="modal-body">
             <div class="col-md-6">
                 <label [attr.title]="vari[0].ASSET_NUMBER ">
-                    <input type="radio"  (change)="handleAssetType()" [(ngModel)]="searchOnAssetType" (checked)="searchOnAssetType" value="assetNumber"
+                    <input type="radio" name="assentModal" (change)="handleAssetType()" [(ngModel)]="searchOnAssetType" (checked)="searchOnAssetType" value="assetNumber"
                     (focus)="helpModalListener(vari[0].ASSET_NUMBER, 'Asset_Number', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:64')">
                     {{ vari[0].ASSET_NUMBER }}
                 </label>                      
             </div>
             <div class="col-md-6">
                 <label [attr.title]="vari[0].ASSET_FAMILY " >
-                    <input type="radio"  (change)="handleAssetType()" [(ngModel)]="searchOnAssetType" (checked)="searchOnAssetType" value="assetFamily"
+                    <input type="radio" name="assentModal" (change)="handleAssetType()" [(ngModel)]="searchOnAssetType" (checked)="searchOnAssetType" value="assetFamily"
                     (focus)="helpModalListener(vari[0].ASSET_FAMILY, 'ASSET_FAMILY', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:65')">
                     {{ vari[0].ASSET_FAMILY }}
                 </label>                      
@@ -859,7 +859,7 @@
 
 <ng-template #assetNameEditTemplate let-options="options">
     <div class="cell-findform-editbox">
-        <dx-text-box [value]="assetName" disabled="true"></dx-text-box>
+        <dx-text-box [value]="customEditField.assetName" disabled="true"></dx-text-box>
         <i class="fa fa-ellipsis-v absolute-icon-middle-right" (click)="openSearchOnTypeFindForm('show')"></i>
     </div>
 </ng-template>

@@ -1168,7 +1168,7 @@ export class RiCommonCriteriaDetail extends RiCommonCriteriaCommonController imp
 
     saveRequiredToolRecord(): void {
         if (!this.requiredToolsEdit) {
-            let NewRecord: { assetName: string; assetType: string; };
+            let NewRecord: { assetName?: string; assetType?: string; } = {};
             NewRecord.assetName = this.customEditField.assetName;
             NewRecord.assetType = this.assetRecordType;
             this.domain.requiredToolsList.push(lodash.cloneDeep(NewRecord));
