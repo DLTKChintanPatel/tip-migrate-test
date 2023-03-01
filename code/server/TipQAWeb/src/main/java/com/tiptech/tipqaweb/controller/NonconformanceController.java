@@ -662,7 +662,7 @@ public class NonconformanceController {
         try {
             if (req != null && req.validate() && menuAccessMap != null) {
                 // Unsure if this is the correct Menu Access Item key to use, am unable to view request and response objects for some reason in Chrome in TipWeb branch.
-                if( menuAccessMap.get("NCfrmNcProcess65").getAccessType().equals("E") ) {
+                if( menuAccessMap.get("NCfrmNcProcess65") != null && menuAccessMap.get("NCfrmNcProcess65").getAccessType().equals("E") ) {
                     response = nonconformanceService.createOrUpdateNc(req, false);
                 }
             }
