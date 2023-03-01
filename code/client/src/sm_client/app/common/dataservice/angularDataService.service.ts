@@ -2297,6 +2297,7 @@ import { GtCustTransResposesListDTO } from './dto/gtCustTransResposesListDTO.mod
 import { SupplierRecoveryRequestDTO } from './dto/supplierRecoveryRequestDTO.model';
 import { SupplierRecoveryList } from './dto/supplierRecoveryList.model';
 import { SupplierRecoveryDocTypeResponseDTO } from './dto/supplierRecoveryDocTypeResponseDTO.model';
+import { GtToolFamilyListResponseDTO } from './dto/gtToolFamilyListResponseDTO.model';
 
 
 const HTTP = new WeakMap();
@@ -9930,6 +9931,22 @@ export class AngularDataService {
 
     getSupplierRecoveryDocumentTypeList(params: BaseRequestDTO) {
         return this.doPut<List<SupplierRecoveryDocTypeResponseDTO>>('supplierMaster/getSupplierRecoveryDocumentTypeList', params);
+    }
+
+    getToolFamilyList(params: GtToolFamilyRequestDTO) {
+        return this.doPut<GtToolFamilyListResponseDTO>('gt/getToolFamilyList', params);
+    }
+
+    saveOrUpdateGtType(params: GtTypeRequestDTO) {
+        return this.doPut<GtTypeResponseDTO>('cm/updateSaveGtType', params);
+    }
+
+    deleteGtType(params: GtTypeRequestDTO) {
+        return this.doPut<BaseDTO>('cm/deleteGtTypeRecord', params);
+    }
+
+    gtTypeHistoryList(params: GtTypeRequestDTO) {
+        return this.doPut<GtTypeResponseDTO>('cm/getGtTypeHist', params);
     }
 
 }
