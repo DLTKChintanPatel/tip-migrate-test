@@ -8,12 +8,11 @@ import { GRID_CONTAINERS_GENERIC_NAMES, INFO_DRILLDOWN_TYPE, MESSAGE_DIALOG_BOX 
 import { TipInfoDrilldownComponent } from "../common/tipInfoDrilldown/tipInfoDrilldown.component";
 import { GridComponent } from "../tipBasicComponents/grid/grid.component";
 import { TipGridConfig } from "../tipBasicComponents/grid/grid.types";
-import { ExtendedRskRecord, RiskManagementDomain, RskDomainEvents } from "./riskManagement.domian";
+import { ExtendedRskRecord, RiskManagementDomain, RskData, RskDomainEvents } from "./riskManagement.domian";
 import { RiskManagementService } from "./riskManagement.svc";
-
 import { RiskManagementCommonController } from "./riskManagementCommon.controller";
 import { GridHelper } from "../tipBasicComponents/grid/gridHelper.util";
-import { isNullOrEmpty } from "../../utils/objectUtils";
+import { isNullOrEmpty, objectIsEmpty } from "../../utils/objectUtils";
 import { RiskManagementResponseDTO } from "../../common/dataservice/dto/riskManagementResponseDTO.model";
 import { RskRecord } from "../../common/dataservice/domain/rskRecord.model";
 import { hideModal, showModal } from "../../utils/htmlComponentUtils";
@@ -56,7 +55,7 @@ export class RiskManagementComponent extends RiskManagementCommonController impl
     rskTypeListConfigGenericName : GRID_CONTAINERS_GENERIC_NAMES;
     rskTypeListGridConfig: TipGridConfig<RskType>;
     @ViewChild('rskTypeGrid') rskTypeGrid: GridComponent;
-    rskTypeGridHelper: GridHelper;
+    rskTypeListGridHelper: GridHelper;
     rskTypeListGridData: RskType[];
     rskTypeSelect: RskType;
     lastRowCLickedId: number;
@@ -110,6 +109,8 @@ export class RiskManagementComponent extends RiskManagementCommonController impl
         this.rskProcessReportTypeList = null;
         this.domain.allAttachmentBarSettings = [];
         this.domain.supplierRestrictionObj = this.getSupplierRestrictionInformation();
+        this.rskTypeListGridContainer = GRID_CONTAINERS_GENERIC_NAMES.SELECT_RSK_TYPE_LIST_GRID_CONTAINER;
+        this.rskTypeListConfigGenericName = GRID_CONTAINERS_GENERIC_NAMES.SELECT_RSK_TYPE_LIST_GRID_GENERIC_NAME;
 
         this.subscribeToEventQueueService(this.domain, this.BROADCAST_MESSAGES.RSK_RECORD_CHANGED, () => {
             this.updateTaskPlanData();
@@ -125,6 +126,8 @@ export class RiskManagementComponent extends RiskManagementCommonController impl
     }
 
     ngAfterViewInit(): void {
+        this.rskTypeListGridHelper = new GridHelper(this.dataService, this.rskTypeListGridContainer, this.rskTypeListConfigGenericName, this.rskTypeGrid.getGridInstance());
+        this.rskTypeListGridConfig = this.getRskTypeListGrid();
         this.setEditorConfigDocRev();
     }
 
@@ -207,9 +210,6 @@ export class RiskManagementComponent extends RiskManagementCommonController impl
     }
 
     createRskRecord(): void {
-        this.rskTypeListGridContainer = GRID_CONTAINERS_GENERIC_NAMES.SELECT_RSK_TYPE_LIST_GRID_CONTAINER;
-        this.rskTypeListConfigGenericName = GRID_CONTAINERS_GENERIC_NAMES.SELECT_RSK_TYPE_LIST_GRID_GENERIC_NAME;
-        this.rskTypeListGridConfig = this.getRskTypeListGrid();
         this.riskManagementService.getRskTypesToCreate().subscribe( data => {
             if (data.message) {
                 this.showWarningMessage(data.message);
@@ -262,8 +262,8 @@ export class RiskManagementComponent extends RiskManagementCommonController impl
                 this.rskTypeSelectOKClick();
             }
         };
-        gridConfig.stateStoring = this.rskTypeGridHelper.initGridStateStoring();
-        gridConfig.toolbar = this.rskTypeGridHelper.getToolBarConfig(gridConfig.columns);
+        gridConfig.stateStoring = this.rskTypeListGridHelper.initGridStateStoring();
+        gridConfig.toolbar = this.rskTypeListGridHelper.getToolBarConfig(gridConfig.columns);
         return gridConfig;
     }
 
@@ -271,8 +271,8 @@ export class RiskManagementComponent extends RiskManagementCommonController impl
         if (isNullOrEmpty(this.rskTypeSelect)) {
             return;
         }
-        let rskType = this.rskTypeSelect;
-        let rskData = this.getEmptyRskData();
+        let rskType: RskType = this.rskTypeSelect;
+        let rskData: RskData = this.getEmptyRskData();
         rskData.rskRecord = this.getNewRskRecord(rskType);
         rskData.rskType = rskType;
         rskData.isRskViewOnly = false;
@@ -360,7 +360,7 @@ export class RiskManagementComponent extends RiskManagementCommonController impl
         //cancelAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
             this.domain.setIsRskCreating(false);
             this.domain.setIsRskUpdating(false);
-            if (!this.objectIsEmpty(this.domain.originalCurrentSelectedRow)) {
+            if (!objectIsEmpty(this.domain.originalCurrentSelectedRow)) {
                 this.setCurrentRecord(this.domain.originalCurrentSelectedRow);
             } else {
                 this.setRskDataInScreen(this.getEmptyRskData());

@@ -18,7 +18,7 @@ import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedC
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
-import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { isNullOrEmpty, objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
 import { ReassigneeFindFormComponent } from '../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
 import { TipInfoDrilldownComponent } from '../../common/tipInfoDrilldown/tipInfoDrilldown.component';
@@ -119,7 +119,7 @@ export class RskApprovalsComponent extends RiskManagementCommonController implem
 
             // TODO: Check locked by properly
             this.checkRecordLockStatus(this.rskRecord.rsksn, false).then(data => {
-                if (!this.objectIsEmpty(data)) {
+                if (!objectIsEmpty(data)) {
                     if (data.message) {
                         // TODO: Check proper validation
                         this.showMessageBox(data.message, MESSAGE_DIALOG_BOX.OK).then(() => {

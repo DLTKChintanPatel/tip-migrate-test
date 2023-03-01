@@ -14,7 +14,7 @@ import { LazyLoadedChildHelper } from "../../sharedTools/LazyLoadedChildHelper";
 import { TipSharedService } from "../../sharedTools/tipSharedService.service";
 import { dateToFrmtDateDetailed, dateToFrmtDateDetailedCorrectHours, dateToFrmtDateDetailedWithoutAmPm, frmtDateToDate } from "../../utils/dateUtils";
 import { listNullOrEmpty } from "../../utils/listUtils";
-import { isNullOrEmpty } from "../../utils/objectUtils";
+import { isNullOrEmpty, objectIsEmpty } from "../../utils/objectUtils";
 import { firstValueFrom } from "../../utils/observableUtils";
 import { generateRecordLockInfoMessage } from "../../utils/recordLockUtils";
 import BaseComponentController, { CleanUpEvents, StateTransitionInfo } from "../baseComponent.controller";
@@ -22,7 +22,7 @@ import { DataSegmentFindFormComponent, DataSegmentFindFormEvent } from "../commo
 import { TipZoomMemoFormComponent } from "../common/tipZoomMemoForm/tipZoomMemoForm.component";
 import { MessageDialogBoxAngularService } from "../messageDialogBoxAngular/messageDialogBoxAngular.service";
 import { TipQaUiElement, TipQaUiEvent } from "../tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
-import { RiskManagementDomain, RskDomainEvents } from "./riskManagement.domian";
+import { ExtendedRskRecord, RiskManagementDomain, RskData, RskDomainEvents } from "./riskManagement.domian";
 import { RiskManagementService } from "./riskManagement.svc";
 import $log from 'hlog'
 import { RiskManagementResponseDTO } from "../../common/dataservice/dto/riskManagementResponseDTO.model";
@@ -124,8 +124,8 @@ export class RiskManagementCommonController extends BaseComponentController {
         }
     }
 
-    resetRskRecordTextAttachmentEditFlags(rskRecord): void {
-        let textAttachmentEditFlags = [ "isApprovalTextRevised", "isClosureTextRevised", "isProcessingTextRevised", "isRiskTextRevised",
+    resetRskRecordTextAttachmentEditFlags(rskRecord: ExtendedRskRecord): void {
+        let textAttachmentEditFlags: string[] = [ "isApprovalTextRevised", "isClosureTextRevised", "isProcessingTextRevised", "isRiskTextRevised",
             "isApprovalAttachmentRevised", "isClosureAttachmentRevised", "isProcessingAttachRevised", "isRiskAttachmentRevised" ];
         textAttachmentEditFlags.forEach(flagName => rskRecord[flagName] = 'F');
     }
@@ -200,7 +200,7 @@ export class RiskManagementCommonController extends BaseComponentController {
     setRecordLockedByOther(recordLockStatus): void {
         this.domain.lockedSnInCurrentSession = 0;
         this.domain.currentRecordLockedByOther = true;
-        if (!this.objectIsEmpty(recordLockStatus)) {
+        if (!objectIsEmpty(recordLockStatus)) {
             this.domain.recordLockStatusMessage = generateRecordLockInfoMessage(this.vari, recordLockStatus);
         }
         this.makeScreenViewOnly();
@@ -818,7 +818,7 @@ export class RiskManagementCommonController extends BaseComponentController {
     }
 
     isScreenReadOnly(): boolean {
-        return !this.doesUserHasEditMenuAccessOnScreen() || this.objectIsEmpty(this.domain.rskData) || this.domain.isRskRecordViewOnly();
+        return !this.doesUserHasEditMenuAccessOnScreen() || objectIsEmpty(this.domain.rskData) || this.domain.isRskRecordViewOnly();
     }
 
     unsubscribeRskRecord(): void {
@@ -908,10 +908,10 @@ export class RiskManagementCommonController extends BaseComponentController {
 
     saveDataCompleted(rskData, rskListRow, insertNewRecord, unlock = true) {
         this.resetEditFlags();
-        if (!this.objectIsEmpty(rskData)) {
+        if (!objectIsEmpty(rskData)) {
             this.setRskDataInScreen(rskData);
         }
-        if (!this.objectIsEmpty(rskListRow)) {
+        if (!objectIsEmpty(rskListRow)) {
             if (insertNewRecord) {
                 this.insertRecordIntoGrid(rskListRow);
             }
@@ -922,7 +922,7 @@ export class RiskManagementCommonController extends BaseComponentController {
         }
     }
 
-    setRskDataInScreen(rskData): void {
+    setRskDataInScreen(rskData: RskData): void {
         if (rskData) {
             this.domain.setRskData(rskData);
             this.domain.setRskRecord({ ...this.domain.getRskRecord(), ...this.domain.getRskRecordAdditionalInfo() });
@@ -937,7 +937,7 @@ export class RiskManagementCommonController extends BaseComponentController {
         }
     }
 
-    getEmptyRskData(): RiskManagementResponseDTO {
+    getEmptyRskData(): RskData {
         return {
             "rskRecord":      {},
             "rskType":        {},
@@ -951,7 +951,7 @@ export class RiskManagementCommonController extends BaseComponentController {
     
     updateSelectedListRow(rskListRow) {
         let selectedListRow = this.domain.getSelectedListRow();
-        if (this.objectIsEmpty(selectedListRow)) {
+        if (objectIsEmpty(selectedListRow)) {
             selectedListRow = {};
         }
         lodash.merge(selectedListRow, rskListRow);
@@ -1171,7 +1171,7 @@ export class RiskManagementCommonController extends BaseComponentController {
     }
 
     navigateToIdentification (stateParams = {}, alternateBroadcastMessage: RskDomainEvents = null): void {
-        if (this.objectIsEmpty(stateParams) && this.uiRouter.globals.current.name.includes('app.riskmanagement.rskidentification')) {
+        if (objectIsEmpty(stateParams) && this.uiRouter.globals.current.name.includes('app.riskmanagement.rskidentification')) {
             if (alternateBroadcastMessage) {
                 this.domain.dispatchEvent( alternateBroadcastMessage );
             }

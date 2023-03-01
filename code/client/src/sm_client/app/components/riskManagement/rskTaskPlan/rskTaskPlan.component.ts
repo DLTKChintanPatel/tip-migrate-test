@@ -24,7 +24,7 @@ import { RskTaskPlanService } from './rskTaskPlan.svc';
 import dxDataGrid from 'devextreme/ui/data_grid';
 import dxHtmlEditor, { Properties } from 'devextreme/ui/html_editor';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
-import { isNullOrEmpty, isNullOrEmptyString } from 'src/sm_client/app/utils/objectUtils';
+import { isNullOrEmpty, isNullOrEmptyString, objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { RskTypeHist } from 'src/sm_client/app/common/dataservice/domain/rskTypeHist.model';
 import { AssigneeRecordDataDTO } from 'src/sm_client/app/common/dataservice/dto/assigneeRecordDataDTO.model';
 import { showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
@@ -562,7 +562,7 @@ export class RskTaskPlanComponent extends RiskManagementCommonController impleme
                         this.linkedCaCreationPrompt.loadComponent().then(element => {
                             element.openLinkedCaCreationPrompt(params)
                         });
-                    } else if (this.objectIsEmpty(data) || (data.isLocked && data.lockedBy != this.userData.loginId)) {
+                    } else if (objectIsEmpty(data) || (data.isLocked && data.lockedBy != this.userData.loginId)) {
                         this.showMessageBox("UNABLE_TO_GET_LOCK", MESSAGE_DIALOG_BOX.OK);
                     }
                 }, 0);

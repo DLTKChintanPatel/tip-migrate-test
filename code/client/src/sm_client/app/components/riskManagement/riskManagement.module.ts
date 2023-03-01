@@ -16,6 +16,7 @@ import { RskTaskPlanModule } from "./rskTaskPlan/rskTaskPlan.module";
 import { RskApprovalsModule } from "./rskApprovals/rskApprovals.module";
 import { RskClosureModule } from "./rskClosure/rskClosure.module";
 import { RskActionHistoryModule } from "./rskActionHistory/rskActionHistory.module";
+import { RskIdentificationModule } from "./rskIdentification/rskIdentification.module";
 
 @NgModule({
     imports: [
@@ -28,6 +29,7 @@ import { RskActionHistoryModule } from "./rskActionHistory/rskActionHistory.modu
         DataSegmentFindFormModule,
         DxHtmlEditorModule,
         RskListModule,
+        RskIdentificationModule,
         RskProcessingModule,
         RskTaskPlanModule,
         RskApprovalsModule,
