@@ -1305,6 +1305,16 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   CONSUMABLE_TRANSACTION_IN_GRID_CONTAINER = "consumableTransactionInListGridContainer",
   CONSUMABLE_TRANSACTION_IN_GENERIC_NAME = "consumableTransactionInListGenericName",
 
+
+    //IP/RI Charecteristic Management Criteria List
+    CHAR_MANAGEMENT_CRIT_LIST_CONTAINER = "charManagementCritListContainer",
+    CHAR_MANAGEMENT_CRIT_LIST_GENERIC_NAME = "charManagementCritListGenericName",
+    CHAR_MNG_PART_NUMBER_HEADER_GRID_CONTAINER = "charMngPartNumberHeaderGridContainer",
+    CHAR_MNG_PART_NUMBER_HEADER_TO_MAP_GRID_CONTAINER = "charMngPartNumberHeaderToMapGridContainer",
+
+    // char management part num/part rev grid
+    PART_NUM_PART_REV_CONTAINER = "charMangCritPartNumPartRevGridContainer",
+
 }
 
 export enum FIND_FORM_USE_CASES {

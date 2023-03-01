@@ -9905,10 +9905,8 @@ export class AngularDataService {
         return this.doPut<CharManagementCompleteResponseDTO>('completeCharManagement', params);
     }
 
-    
-    // updateCriteriaListAttachments(params: GetCustomElementRequestDTO) {
-    //     return this.doPut<GetCustomElementsResponseDTO>('updateCriteriaListAttachments', params);
+    // getCharManagementDrawingFile(params: CharManagementSaveRequestDTO) {
+    //     return this.doPut<CharManagementCompleteResponseDTO>('getCharManagementDrawingFile', params, undefined, { "responseType": "arraybuffer" });
     // }
-
 }
 

@@ -6,14 +6,32 @@ import { CharManagementFormView } from './charManagementFormView.component';
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 import { GenericCodeMaintenanceFormViewModule } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.module';
 import { CommonModule } from '@angular/common';
+import { GridModule } from '../../tipBasicComponents/grid/grid.module';
+import { TipZoomMemoFormModule } from '../../common/tipZoomMemoForm/tipZoomMemoForm.module';
+import { CustomerFindFormModule } from '../../common/findFormAngular/customerFindForm/customerFindForm.module';
+import { SupplierFindFormModule } from '../../common/findFormAngular/supplierFindForm/supplierFindForm.module';
+import { PartNumberFindFormModule } from '../../common/findFormAngular/partNumberFindForm/partNumberFindForm.module';
+import { PoNumberFindFormModule } from '../../common/findFormAngular/poNumberFindForm/poNumberFindForm.module';
+import { ManufacturerFindFormModule } from '../../common/findFormAngular/manufacturerFindForm/manufacturerFindForm.module';
+import { OperationFindFormModule } from '../../common/findFormAngular/operationFindForm/operationFindForm.module';
+import { ProcessFindFormModule } from '../../common/findFormAngular/processFindForm/processFindForm.module';
 
 
 @NgModule({
   imports: [
     FormsModule,
     CommonModule,
+    GridModule,
     TipAttributeDirectivesModule,
+    TipZoomMemoFormModule,
     GenericCodeMaintenanceFormViewModule,
+    CustomerFindFormModule,
+    SupplierFindFormModule,
+    PartNumberFindFormModule,
+    PoNumberFindFormModule,
+    ProcessFindFormModule,
+    ManufacturerFindFormModule,
+    OperationFindFormModule,
     UIRouterModule.forChild({
       states: [
         charManagementFormViewState
