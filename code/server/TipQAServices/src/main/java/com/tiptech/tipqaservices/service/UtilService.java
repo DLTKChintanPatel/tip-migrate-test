@@ -21,10 +21,7 @@ import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.QuerySpecificDTO;
 import com.tiptech.tipqadatamodel.dto.TimeZoneInfo;
 import com.tiptech.tipqadatamodel.dto.TimeZoneListDTO;
-import com.tiptech.tipqadatamodel.util.DateUtils;
-import com.tiptech.tipqadatamodel.util.EnumTypes;
-import com.tiptech.tipqadatamodel.util.PropertyUtil;
-import com.tiptech.tipqadatamodel.util.StringHelper;
+import com.tiptech.tipqadatamodel.util.*;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.apache.maven.shared.utils.StringUtils;
@@ -561,9 +558,17 @@ public class UtilService {
             switch (crit) {
                 case "SHAND_INSTRUCTION_MEMO":
                     if ("WHICH_IS_NOT_BLANK".equals(curr.getOp().getDisplayKey())) {
-                        sql.append("SN_MEMO_TEXT.MEMO_TEXT IS NOT NULL AND SN_MEMO_TEXT.MEMO_TEXT != '' ");
+                        if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
+                            sql.append("SN_MEMO_TEXT.MEMO_TEXT IS NOT NULL AND dbms_lob.getlength(SN_MEMO_TEXT.MEMO_TEXT) != 0 ");
+                        } else {
+                            sql.append("SN_MEMO_TEXT.MEMO_TEXT IS NOT NULL AND SN_MEMO_TEXT.MEMO_TEXT != '' ");
+                        }
                     } else if ("WHICH_IS_BLANK".equals(curr.getOp().getDisplayKey())) {
-                        sql.append("SN_MEMO_TEXT.MEMO_TEXT IS NULL OR SN_MEMO_TEXT.MEMO_TEXT = '' ");
+                        if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
+                            sql.append("SN_MEMO_TEXT.MEMO_TEXT IS NULL OR dbms_lob.getlength(SN_MEMO_TEXT.MEMO_TEXT) = 0 ");
+                        } else {
+                            sql.append("SN_MEMO_TEXT.MEMO_TEXT IS NULL OR SN_MEMO_TEXT.MEMO_TEXT = '' ");
+                        }
                     } else {
                         sql.append("SN_MEMO_TEXT.MEMO_TEXT LIKE " + StringHelper.stringToSQLString("%" + curr.getValues().get(0).toString() + "%"));
                     }
