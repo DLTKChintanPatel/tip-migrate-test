@@ -5714,7 +5714,7 @@ class ShopFloorExecutionController extends ComponentController {
 
         this.setCurrentBatchSerialNumbers(groupManagementInfo);
         this.validatePreReleaseMaterial(null, completeAll, groupManagementInfo).then(() => {
-            this.isFromPartialComplete = isFromPartialComplete;
+            this.isFromPartialComplete = isFromPartialComplete || !this.isNullOrEmpty(this.updatePctCmplt);
             this.validateCompletionQty(this.completionQty, groupManagementInfo).then(() => {
                 //success
                 if (this.objectIsEmpty(groupManagementInfo)) {
@@ -5725,7 +5725,7 @@ class ShopFloorExecutionController extends ComponentController {
                     && this.domain.currentBatchSerialNumbers.length > 0) {
                     serialNumbers = this.domain.currentBatchSerialNumbers.map(x => x.serialnum);
                     this.completionSerialNumbersValidation(serialNumbers, completeAll, groupManagementInfo);
-                } else if (!this.domain.workOrderSerializable) {
+                } else if (!this.domain.workOrderSerializable || this.isBatchOrSerialNumberEmpty()) {
                     this.updateCompletionQuantities(serialNumbers, completeAll, groupManagementInfo);
                 } else if (this.domain.workOrderSerializable) {
                     this.selectSerialModalClickOk(null, this.selectedOps);
@@ -5748,6 +5748,11 @@ class ShopFloorExecutionController extends ComponentController {
                 }
             });
         });
+    }
+
+    isBatchOrSerialNumberEmpty() {
+        return this.domain.batchList.length > 0 && (this.isNullOrEmpty(this.domain.currentSelectedBatch.batchNumber) || 
+            this.domain.currentBatchSerialNumbers == null || this.domain.currentBatchSerialNumbers.length == 0);
     }
 
     hideCompletePartialModal() {
