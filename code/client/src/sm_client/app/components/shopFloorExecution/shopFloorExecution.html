@@ -2837,7 +2837,7 @@
                 </div>
                 <div class="modal-footer">
                     <button type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal" ng-click="vm.completePartialModalClickCancel()" >{{vm.vari[0].CANCEL}}</button>
-                    <button type="button" class="btn btn-primary" ng-disabled = "vm.isNullOrEmpty(vm.domain.currentSelectedBatch.batchNumber)" ng-click="vm.completePartialModalClickOK(false)" >{{vm.vari[0].OK}}</button>
+                    <button type="button" class="btn btn-primary" ng-disabled="vm.isNullOrEmpty(vm.domain.currentSelectedBatch.batchNumber) && vm.isNullOrEmpty(vm.updatePctCmplt)" ng-click="vm.completePartialModalClickOK(false)" >{{vm.vari[0].OK}}</button>
                 </div>
             </div>
         </div>
