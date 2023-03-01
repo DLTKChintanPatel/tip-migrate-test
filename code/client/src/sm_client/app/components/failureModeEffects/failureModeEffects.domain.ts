@@ -42,7 +42,7 @@ export interface FmeData extends Omit<FailureModeEffectsResponseDTO, "fmeRecord"
     isViewOnly?: boolean
 }
 
-export type FmeDateTypeKeys = 'cfmeDateCreat'|'dateModified'|'dueDate'|'cfmeExtension'|'dateRiskCompleted'|'processDateWp'|'processDateAppr'|'processDateWcl'|'processDateCls'|'nextEscDate'
+export type FmeDateTypeKeys = 'fmeDateCreat'|'dateModified'|'dueDate'|'fmeExtension'|'dateRiskCompleted'|'processDateWp'|'processDateAppr'|'processDateWcl'|'processDateCls'|'nextEscDate'
 
 export interface ExtendedFmeRecord extends Omit<FmeRecord, FmeDateTypeKeys>, FmeAdditionalInfoDTO {
     'fmeDateCreat'?: Date | string;

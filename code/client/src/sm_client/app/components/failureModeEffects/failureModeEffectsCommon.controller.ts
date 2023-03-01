@@ -20,10 +20,8 @@ import { TipQaUiElement, TipQaUiElementId, TipQaUiEvent } from '../tipBasicCompo
 import { TipZoomMemoFormComponent } from '../common/tipZoomMemoForm/tipZoomMemoForm.component';
 import { InfoDrillDownType } from '../../common/dataservice/dto/infoDrilldownRequestDTO.model';
 import { CustomElementGetRequestDTO } from '../../common/dataservice/dto/customElementGetRequestDTO.model';
-import { FailureModeEffectsResponseDTO } from '../../common/dataservice/dto/failureModeEffectsResponseDTO.model';
 import { FmeListResultDTO } from '../../common/dataservice/dto/fmeListResultDTO.model';
 import { RecordLockStatusDTO } from '../../common/dataservice/dto/recordLockStatusDTO.model';
-import { FmeRecord } from '../../common/dataservice/domain/fmeRecord.model';
 import { DataSegmentFindFormComponent, DataSegmentFindFormEvent } from '../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component';
 import { CustomElementDTO } from '../../common/dataservice/dto/customElementDTO.model';
 import { LazyLoadedChildHelper } from '../../sharedTools/LazyLoadedChildHelper';

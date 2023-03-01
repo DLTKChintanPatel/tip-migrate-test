@@ -60,7 +60,7 @@ export class FmeTypeListComponent extends FmeTypeCommonController implements OnI
         this.gridListConfig = this.getFmeTypeListCurrentGridConfig();
     }
 
-    compareNumericIgnoringNull(value1: number, value2: number) {    // TODO: verify
+    compareNumericIgnoringNull(value1: number, value2: number) {   
         if (value1 === null) {
             return 1;
         }

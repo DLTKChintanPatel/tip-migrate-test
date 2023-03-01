@@ -3,7 +3,7 @@ import $log from 'hlog';
 import lodash from 'lodash';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { FailureModeEffectsCommonController } from "../failureModeEffectsCommon.controller";
-import { FailureModeEffectsDomain } from "../failureModeEffects.domain";
+import { ExtendedFmeRecord, FailureModeEffectsDomain } from "../failureModeEffects.domain";
 import { FailureModeEffectsService } from "../failureModeEffects.service";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { NotificationService } from "src/sm_client/app/common/notification/notification.svc";
@@ -60,8 +60,7 @@ export class FmeIdentificationComponent extends FailureModeEffectsCommonControll
         "owner"?: boolean 
     };
     isFromUIConfig: boolean;
-    // fmeRecord: FmeRecord;
-    fmeRecord: any;
+    fmeRecord: ExtendedFmeRecord;
     receiving: boolean;
     updating: boolean;
     criticalView: TipQaUiElement[];
@@ -584,7 +583,7 @@ export class FmeIdentificationComponent extends FailureModeEffectsCommonControll
         }
 
         let fmeRecordParams: FmeCreateOrUpdateRequestDTO = {
-            "fmeRecord":               this.getReadOnlyFmeRecordOnThisScreen(),
+            "fmeRecord":               this.getReadOnlyFmeRecordOnThisScreen() as FmeRecord,
             "isCreating":              this.domain.isFmeCreating,
             "isUpdating":              this.domain.isFmeUpdating,
             "isDeleting":              false,

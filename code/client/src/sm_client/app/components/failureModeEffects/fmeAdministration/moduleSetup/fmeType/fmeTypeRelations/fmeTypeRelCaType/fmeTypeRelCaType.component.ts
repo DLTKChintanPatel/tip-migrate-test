@@ -1,6 +1,3 @@
-import { FmeCaTypeRelSaveUpdateRequestDTO } from './../../../../../../../common/dataservice/dto/fmeCaTypeRelSaveUpdateRequestDTO.model';
-import { FmeCaTypeRelListRequestDTO } from './../../../../../../../common/dataservice/dto/fmeCaTypeRelListRequestDTO.model';
-import { FmeTypeCommonController } from './../../fmeTypeCommon.controller';
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -17,6 +14,13 @@ import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/g
 import { FmeTypeCaTypeRel } from 'src/sm_client/app/common/dataservice/domain/fmeTypeCaTypeRel.model';
 import { CaTypeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/caTypeRequestDTO.model';
 import { CaType } from 'src/sm_client/app/common/dataservice/domain/caType.model';
+import { FmeCaTypeRelSaveUpdateRequestDTO } from './../../../../../../../common/dataservice/dto/fmeCaTypeRelSaveUpdateRequestDTO.model';
+import { FmeCaTypeRelListRequestDTO } from './../../../../../../../common/dataservice/dto/fmeCaTypeRelListRequestDTO.model';
+import { FmeTypeCommonController } from './../../fmeTypeCommon.controller';
+
+interface ExtendedFmeTypeCaTypeRel extends FmeTypeCaTypeRel {
+    description?: string
+}
 
 @Component({
     selector: 'fme-type-rel-ca-type',
@@ -33,7 +37,7 @@ export class FmeTypeRelCaTypeComponent extends FmeTypeCommonController implement
     relationIsScreenReadOnly: boolean;
     isCreatingNewRelation: boolean;
     disableDeleteButton: boolean;
-    gridData: FmeTypeCaTypeRel[];
+    gridData: ExtendedFmeTypeCaTypeRel[];
     gridHelper: GridHelper;
     gridConfig: TipGridConfig<FmeTypeCaTypeRel>;
     gridContainer: string;
@@ -122,6 +126,14 @@ export class FmeTypeRelCaTypeComponent extends FmeTypeCommonController implement
                     } else {
                         this.gridData = [];
                     }
+                    for (let data of this.gridData) {
+                        let caType = this.caTypeList.find(item => item.type == data.caType);
+                        if (caType) {
+                            data.description = caType.typeDesc;
+                        } else {
+                            data.description = null;
+                        }
+                    }
                 }
             });
         }
@@ -163,7 +175,7 @@ export class FmeTypeRelCaTypeComponent extends FmeTypeCommonController implement
     addRelation() {
         this.isCreatingNewRelation = true;
         this.domain.relationDataEdited = true;
-        let newRelation: FmeTypeCaTypeRel = {
+        let newRelation: ExtendedFmeTypeCaTypeRel = {
             "fmeType":      this.domain.currentSelectedRecord.type,
             "caType":       "",
             "businessUnit": this.userData.businessUnit
@@ -199,24 +211,19 @@ export class FmeTypeRelCaTypeComponent extends FmeTypeCommonController implement
         };
         if (params.fmeTypeCaTypeRelRecord.caType) {
             this.relationService.updateSaveRelationRecord(params).subscribe(data => {
-                // verify duplicate check
                 if (data.message) {
                     this.tipSharedService.messageDialogBoxAngularService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     let index = this.gridData.indexOf(this.selectedRelation);
                     if (index != -1) {
                         this.gridData[index] = data.fmeTypeCaTypeRelRecord;
+                        let caType = this.caTypeList.find(item => item.type == this.gridData[index].caType);
+                        if (caType) {
+                            this.gridData[index].description = caType.typeDesc;
+                        } else {
+                            this.gridData[index].description = null;
+                        }
                     }
-                    // else {
-                    //     this.gridData.push(data.fmeTypeCaTypeRelRecord);
-                    //     index = this.gridData.length - 1;
-                    // }
-                    // let caType = this.caTypeList.find(item => item.type == this.gridData[index].caType);
-                    // if (caType) {
-                    //     this.gridData[index].description = caType.typeDesc;
-                    // } else {
-                    //     this.gridData[index].description = null;
-                    // }
                     this.isCreatingNewRelation = false;
                     this.domain.relationDataEdited = false;
                 }
