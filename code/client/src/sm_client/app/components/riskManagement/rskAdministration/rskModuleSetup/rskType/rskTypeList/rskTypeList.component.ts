@@ -13,7 +13,7 @@ import { TipGridDataSource } from 'src/sm_client/app/components/tipBasicComponen
 import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
 import { GridComponent, gridDoubleClick } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { TipGridColumn, TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
-import { RskType } from 'src/sm_client/app/common/dataservice/domain/rskType.model';
+import { RskTypeHist } from 'src/sm_client/app/common/dataservice/domain/rskTypeHist.model';
 import dxDataGrid, { Column } from 'devextreme/ui/data_grid';
 
 @Component({
@@ -24,8 +24,8 @@ export class RskTypeListComponent extends RskTypeCommonController implements OnI
     rskTypeListGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
     rskTypeListGenericName: GRID_CONTAINERS_GENERIC_NAMES;
     rskTypeListGridHelper: GridHelper;
-    rskTypeListGridDataSource: TipGridDataSource<RskType>;
-    rskTypeListGridConfig: TipGridConfig<RskType>;
+    rskTypeListGridDataSource: TipGridDataSource<RskTypeHist>;
+    rskTypeListGridConfig: TipGridConfig<RskTypeHist>;
     @ViewChild(GridComponent) dataGrid: GridComponent;
 
     constructor(public rskTypeListService: RskTypeListService, domain: RskTypeDomain, rskTypeService: RskTypeService, tipSharedService: TipSharedService) {
@@ -108,8 +108,8 @@ export class RskTypeListComponent extends RskTypeCommonController implements OnI
         gridInstance.state(state);
     }
 
-    getRskTypeListGridConfig(): TipGridConfig<RskType> {
-        let gridConfig = GridComponent.getGridDefaultConfig(this.rskTypeListGridContainer);
+    getRskTypeListGridConfig(): TipGridConfig<RskTypeHist> {
+        let gridConfig: TipGridConfig<RskTypeHist> = GridComponent.getGridDefaultConfig(this.rskTypeListGridContainer);
         gridConfig.columns = this.rskTypeListService.getRskTypeListCurrentGridColumns(this.vari[0]);
         if (this.domain.showHistory) {
             let additionalColumns: TipGridColumn[] = this.rskTypeListService.getAdditionalGridColumnsForHistory(this.vari[0]);
@@ -157,10 +157,10 @@ export class RskTypeListComponent extends RskTypeCommonController implements OnI
     changeSelectedRow(): void {
         this.setAccess();
         this.domain.currentSelectedRecordOriginalData = lodash.cloneDeep(this.domain.currentSelectedRecord);
-        let dataGrid = this.dataGrid.getGridInstance();
+        let dataGrid: dxDataGrid = this.dataGrid.getGridInstance();
         dataGrid.selectRows([ this.domain.currentSelectedRecord ], false).then(() => {
             setTimeout(() => {
-                GridHelper.scrollToSelectedListRowAndPage(dataGrid,  this.domain.currentRecordIndex, this.domain.currentSelectedRecord);
+                GridHelper.scrollToSelectedListRowAndPage(dataGrid, this.domain.currentRecordIndex, this.domain.currentSelectedRecord);
             }, 0);
         });
     }

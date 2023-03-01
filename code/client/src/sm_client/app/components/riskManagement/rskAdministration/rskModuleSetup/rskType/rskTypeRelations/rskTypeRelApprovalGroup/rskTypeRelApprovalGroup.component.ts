@@ -180,7 +180,7 @@ export class RskTypeRelApprovalGroup extends RskTypeCommonController implements 
     approvalGroupFindFormGridClickOK(selectedRows: AssigneeRecordDataDTO[]): void {
         if (this.selectMultipleRelation) {
             if (selectedRows && selectedRows.length > 0) {
-                let exist = selectedRows.some(item => this.gridData.some(item2 => item2.groupId == item.apprGrp));
+                let exist: boolean = selectedRows.some(item => this.gridData.some(item2 => item2.groupId == item.apprGrp));
                 if (exist) {
                     this.showMessage("DUPLICATE", MESSAGE_DIALOG_BOX.OK);
                 } else {
@@ -268,8 +268,7 @@ export class RskTypeRelApprovalGroup extends RskTypeCommonController implements 
             }).indexOf(this.selectedRelation.groupId) != this.gridData.map(item => {
                 return item.groupId;
             }).lastIndexOf(this.selectedRelation.groupId)) {
-                let warningMessage = this.vari[0].DUPLICATE_RSK_TYPE_TO_APPR_GROUP_REL;
-                this.showMessage(warningMessage, MESSAGE_DIALOG_BOX.OK);
+                this.showMessage("DUPLICATE_RSK_TYPE_TO_APPR_GROUP_REL", MESSAGE_DIALOG_BOX.OK);
                 return;
             }
             this.relationService.updateSaveRelationRecord(params).subscribe(data => {

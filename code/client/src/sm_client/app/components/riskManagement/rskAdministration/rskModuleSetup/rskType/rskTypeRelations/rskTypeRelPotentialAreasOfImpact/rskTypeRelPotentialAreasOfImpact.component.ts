@@ -177,7 +177,7 @@ export class RskTypeRelPotentialAreasOfImpact extends RskTypeCommonController im
 
     potentialAreasOfImpactFindFormGridClickOK(selectedRows: RskPotAreaOfImpact[]) {
         if (selectedRows && selectedRows.length > 0) {
-            let exist = selectedRows.some(item => this.gridData.some(item2 => item2.potentialAreasOfImpactName == item.potAreaOfImpactName));
+            let exist: boolean = selectedRows.some(item => this.gridData.some(item2 => item2.potentialAreasOfImpactName == item.potAreaOfImpactName));
             if (exist) {
                 this.showMessage('DUPLICATE_RSK_TYPE_TO_POTENTIAL_AREA_OF_IMPACT_REL', MESSAGE_DIALOG_BOX.OK).then (() => {
                     this.focusOnGridCell(this.dataGrid.getGridInstance(), this.selectedRelationIndex, "potentialAreasOfImpactName");

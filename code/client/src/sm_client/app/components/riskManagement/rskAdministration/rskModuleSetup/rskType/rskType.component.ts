@@ -138,7 +138,7 @@ export class RskTypeComponent extends RskTypeCommonController implements OnInit,
 
     removeFromGrid(): void {
         if (this.domain.rskTypeGridData.length > 0) {
-            let index = this.domain.rskTypeGridData.findIndex(item => item.type === this.domain.currentSelectedRecord.type);
+            let index: number = this.domain.rskTypeGridData.findIndex(item => item.type === this.domain.currentSelectedRecord.type);
             if (index != -1) {
                 this.domain.rskTypeGridData.splice(index, 1);
                 index = this.domain.rskTypeGridResults.findIndex(item => item.type === this.domain.currentSelectedRecord.type);
@@ -307,8 +307,12 @@ export class RskTypeComponent extends RskTypeCommonController implements OnInit,
         } else {
             this.domain.showHistory = false;
             this.domain.currentRecordIndex = this.domain.savedCurrentRecordIndex;
-            this.domain.currentSelectedRecord = this.domain.savedCurrentSelectedRecord;
             this.domain.rskTypeGridData = this.domain.savedRskTypeGridData;
+            this.domain.currentSelectedRecord = this.domain.rskTypeGridData.find(row => {
+                return row.type == this.domain.savedCurrentSelectedRecord.type && 
+                    row.typeRev == this.domain.savedCurrentSelectedRecord.typeRev && 
+                    row.businessUnit == this.domain.savedCurrentSelectedRecord.businessUnit;
+            });
             this.domain.rskTypeGridResults = this.domain.savedRskTypeGridResults;
             this.domain.isScreenReadOnly = this.domain.savedIsScreenReadOnly;
             this.domain.gridSettings = this.domain.savedGridSettings;

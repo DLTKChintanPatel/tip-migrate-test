@@ -4,7 +4,7 @@ import BaseComponentController, { CleanUpEvents, StateTransitionInfo } from '../
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { RskTypeDomain } from './rskType.domain';
 import { RskTypeService } from './rskType.svc';
-import { RskType } from 'src/sm_client/app/common/dataservice/domain/rskType.model';
+import { RskTypeHist } from 'src/sm_client/app/common/dataservice/domain/rskTypeHist.model';
 import { MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
 import dxDataGrid from 'devextreme/ui/data_grid';
 import { GNotificationTemplate } from 'src/sm_client/app/common/dataservice/domain/gNotificationTemplate.model';
@@ -30,7 +30,7 @@ export class RskTypeCommonController extends BaseComponentController {
         }
     }
 
-    setRecord(record: RskType, afterRecordSaved?: boolean): void {
+    setRecord(record: RskTypeHist, afterRecordSaved?: boolean): void {
         this.domain.currentSelectedRecord = lodash.cloneDeep(record);
         this.domain.currentSelectedRecordOriginalData = lodash.cloneDeep(record);
         this.domain.dispatchEvent('RSK_TYPE_RECORD_CHANGED', afterRecordSaved);
@@ -99,10 +99,10 @@ export class RskTypeCommonController extends BaseComponentController {
     }
 
     checkShouldPreventStateChange(transitionInfo?: StateTransitionInfo): boolean {
-         let shouldPreventStateChange = false;
-        let relationTabList = [ 'rskTypeRelApprovalGroup', 'rskTypeRelProcessReport', 'rskTypeRelPotentialAreasOfImpact', 'rskTypeRelCaType' ];
-        let rskTypeTabListWithoutListAndUiConfigTab = [ 'rskTypeActivation', 'rskTypeComments', 'rskTypeEscalation', 'rskTypeVoidRevisionReassignment' ];
-        let allowedState = [ 'app.rsktype.rsktypeactivation', 'app.rsktype.rsktypenotifications.rsktypeescalation', 'app.rsktype.rsktypevoidrevisionreassignment', 'app.rsktype.rsktypecomments' ];
+        let shouldPreventStateChange: boolean = false;
+        let relationTabList: string[] = [ 'rskTypeRelApprovalGroup', 'rskTypeRelProcessReport', 'rskTypeRelPotentialAreasOfImpact', 'rskTypeRelCaType' ];
+        let rskTypeTabListWithoutListAndUiConfigTab: string[] = [ 'rskTypeActivation', 'rskTypeComments', 'rskTypeEscalation', 'rskTypeVoidRevisionReassignment' ];
+        let allowedState: string[] = [ 'app.rsktype.rsktypeactivation', 'app.rsktype.rsktypenotifications.rsktypeescalation', 'app.rsktype.rsktypevoidrevisionreassignment', 'app.rsktype.rsktypecomments' ];
         if (relationTabList.indexOf(this.name) != -1) {
             shouldPreventStateChange = this.domain.relationDataEdited;
         } else if (rskTypeTabListWithoutListAndUiConfigTab.indexOf(this.name) != -1) {

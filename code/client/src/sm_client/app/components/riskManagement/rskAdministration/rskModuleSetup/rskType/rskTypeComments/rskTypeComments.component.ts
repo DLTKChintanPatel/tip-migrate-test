@@ -1,6 +1,7 @@
 'use strict';
 import { Component, OnInit, OnDestroy, AfterViewInit, ViewChild } from "@angular/core";
 import { DxHtmlEditorComponent } from "devextreme-angular";
+import dxHtmlEditor, { Properties } from "devextreme/ui/html_editor";
 import { MemoRequestDTO } from "src/sm_client/app/common/dataservice/dto/memoRequestDTO.model";
 import { MESSAGE_DIALOG_BOX } from "src/sm_client/app/components/common/enums-angular";
 import { TipAttachmentBarComponent, TipAttachmentSettings } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
@@ -94,10 +95,10 @@ export class RskTypeCommentsComponent extends RskTypeCommonController implements
     }
 
     setEditorConfig(): void {
-        let editorConfig = getDefaultHtmlEditorConfig();
+        let editorConfig: Properties = getDefaultHtmlEditorConfig();
         editorConfig.height = 250;
         editorConfig.onContentReady = (e) => {
-            let instance = e.component;
+            let instance: dxHtmlEditor = e.component;
             let quillInstane = instance.getQuillInstance();
             quillInstane.on('text-change', (delta, oldDelta, source) => {
                 if (source == 'user') {

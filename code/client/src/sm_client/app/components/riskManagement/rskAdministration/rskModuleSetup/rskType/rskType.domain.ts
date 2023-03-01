@@ -22,7 +22,7 @@ export class RskTypeDomain extends EventQueueService<RskTypeDomainEventTypes, an
     savedRskTypeGridData: RskTypeHist[];
     savedRskTypeGridResults: RskTypeHist[];
     savedCurrentRecordIndex: number;
-    savedCurrentSelectedRecord: {};
+    savedCurrentSelectedRecord: RskTypeHist;
     savedGridSettings: {};
     currentSelectedRecordOriginalData: RskTypeHist;
     showHistory: boolean;
