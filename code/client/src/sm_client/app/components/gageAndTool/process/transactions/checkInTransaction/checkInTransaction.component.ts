@@ -23,7 +23,7 @@ import { LoginIdFindFormComponent, LoginIdFindFormEvent } from 'src/sm_client/ap
 import { CleanUpEvents, StateTransitionInfo } from 'src/sm_client/app/components/baseComponent.controller';
 import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { Observable } from 'rxjs';
-import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
+import { dateToFrmtDate, frmtDateToDate } from 'src/sm_client/app/utils/dateUtils';
 import { FindFormAssetNumberRequestDTO } from 'src/sm_client/app/common/dataservice/dto/findFormAssetNumberRequestDTO.model';
 import { GtPreventMaintenanceRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtPreventMaintenanceRequestDTO.model';
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
@@ -607,13 +607,23 @@ export class CheckInTransactionComponent extends CheckInTransactionCommonControl
         } else if (this.domain.screenName == "TransferIn") {
             return this.checkInTransactionService.saveGtTransactionInTransferIn(params as SaveGtTransactionInTransferInRequestDTO);
         } else if (this.domain.screenName == "ByEmployee") {
-            let transactionList: GtTransactionInByEmployeeRequestDTO[] = lodash.cloneDeep(params.transactionList);
-            params.transactionList = transactionList as GtTransactionInByEmployeeRequestDTO[];
+            let dateFields: string[] = ["outDate", "dueDate", "calDueDate"];
+            params.transactionList.forEach(transactRecord => {
+                this.convertStringToDateFieldForSpecificFields(transactRecord, dateFields);
+            })
             return this.checkInTransactionService.checkInTransactionInByEmployee(params as SaveGtTransactionInByEmployeeRequestDTO);
         } else if (this.domain.screenName == "FromCustomer") {
             return this.checkInTransactionService.saveGtTransactionInFromCustomer(params as SaveGtTransactionInFromCustomerRequestDTO);
         }
         return null;
+    }
+
+    convertStringToDateFieldForSpecificFields(object: any, dateFieldList: string[]) {
+        dateFieldList.forEach(dateFieldKey => {
+            if(!lodash.isUndefined(object[dateFieldKey])) {
+                object[dateFieldKey] = frmtDateToDate(object[dateFieldKey]); 
+            }
+        })
     }
 
     getGtData(): GtType {

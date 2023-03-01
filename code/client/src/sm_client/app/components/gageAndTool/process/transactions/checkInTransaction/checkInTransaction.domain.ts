@@ -145,7 +145,7 @@ export class CheckInTransactionDomain extends EventQueueService<CheckInTransacti
     currentUserData: FindFormLoginIdDTO;
     transactionTreeData: TransactionListDTOExt;
     originalTreeListData: GtType[];
-    selectedRows: SelectedRowsInterface[];
+    selectedRows: GtType[];
     header: FindFormLoginIdDTO;
     treeListContainer: GRID_CONTAINERS_GENERIC_NAMES;
     businessUnit: string;
