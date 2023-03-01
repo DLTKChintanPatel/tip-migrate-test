@@ -38,6 +38,7 @@ import { RiskManagementService } from "../riskManagement.svc";
 import { RiskManagementCommonController } from "../riskManagementCommon.controller";
 import {  RskIdentificationService1 } from "./rskIdentification1.svc";
 import $log from 'hlog';
+import { RskTypeDomain } from "../rskAdministration/rskModuleSetup/rskType/rskType.domain";
 
 // }
 type RskTypeValidationField = { lockField: string; validationField: string; requiredField: string; forceRequiredField: string; }
@@ -57,7 +58,6 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
     receiving: boolean;
     updating: boolean;
     rskRecord: any;
-    rskTypeDomain: any;
     isOwnerValid: boolean;
     @ViewChild(TipInfoDrilldownComponent) set infoDrillDownFormInit(element: TipInfoDrilldownComponent) {
         this.domain.infoDrillDown.componentSetter(element);
@@ -118,7 +118,7 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
     }
 
     constructor( public domain: RiskManagementDomain, public tipSharedService: TipSharedService, public rskIdentificationService: RskIdentificationService1,
-        public notificationService: NotificationService, public changeManagementService: RiskManagementService) { //public rskTypeDomain: any) {
+        public notificationService: NotificationService, public changeManagementService: RiskManagementService, public rskTypeDomain: RskTypeDomain) {
         super('rskIdentification', domain, tipSharedService, notificationService, changeManagementService);
         this.isFromUIConfig = false;
         this.domain.currentTab = this.name;
@@ -141,19 +141,19 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
             this.setLanguageFromUiConfiguration();
         }
 
-        this.subscribeToEventQueueService(this.domain, "CREATE_RSK", () => {
+        this.subscribeToEventQueueService(this.domain, this.BROADCAST_MESSAGES.CREATE_RSK, () => {
             this.initializeRskIdentificationFields();
         });
 
-        this.subscribeToEventQueueService(this.domain, "MAKE_SCREEN_VIEW_ONLY", () => {
+        this.subscribeToEventQueueService(this.domain, this.BROADCAST_MESSAGES.MAKE_SCREEN_VIEW_ONLY, () => {
             this.setScreenViewOnly();
         });
 
-        this.subscribeToEventQueueService(this.domain, "SAVE_RSK", () => {
+        this.subscribeToEventQueueService(this.domain, this.BROADCAST_MESSAGES.SAVE_RSK, () => {
             this.saveData(false);
         });
 
-        this.subscribeToEventQueueService(this.domain, "RSK_RECORD_CHANGED", () => {
+        this.subscribeToEventQueueService(this.domain, this.BROADCAST_MESSAGES.RSK_RECORD_CHANGED, () => {
             this.subscribeForRecordLockNotification();
             this.initializeRskIdentificationFields();
         });
@@ -454,7 +454,7 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
         this.sortableOptionsCriticalView = this.getSortableOptionsProperties('criticalView');
         this.sortableOptionsPartView = this.getSortableOptionsProperties('partView');
         this.sortableOptionsStandardView = this.getSortableOptionsProperties('standardView');
-        if (!this.isWebAdminAndFromUiConfig() || this.isViewOnlyUIConfig() || (this.rskTypeDomain && this.rskTypeDomain.isFieldReadOnly)) {
+        if (!this.isWebAdminAndFromUiConfig() || this.isViewOnlyUIConfig() || (this.rskTypeDomain && this.rskTypeDomain.isScreenReadOnly)) {
             this.disableSortableOptions();
         }
     } 
@@ -479,17 +479,22 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
                     this.domain.getRskRecordAdditionalInfo();
                     this.setRskDataInScreen(data);
                     this.getPotentialAreasOfImpactList();
-                    this.rskRecord = lodash.cloneDeep(this.domain.getRskRecord());
+                    this.getRskRecordForIdentification();
                     this.initializeUILayout();
                 }
             });
         } 
         else {
+            this.getRskRecordForIdentification();
             if (this.domain.isRskCreating) {
                 this.setDefaultValues();
             }
             this.initializeUILayout();
         };
+    }
+
+    getRskRecordForIdentification() {
+        this.rskRecord = lodash.cloneDeep(this.domain.getRskRecord() ? this.domain.getRskRecord() : {});
     }
 
     setDefaultValues(): void {
