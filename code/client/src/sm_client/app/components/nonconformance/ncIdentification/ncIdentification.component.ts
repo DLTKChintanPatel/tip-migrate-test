@@ -2834,7 +2834,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
 
     workOrderModified(): void {
         if (!this.dataLoading && !this.getIsStatusViewOnly()) {
-            if (this.ncRecord.workOrder) {
+            if (this.ncRecord.workOrder && this.ncRecord.modLinkFrom != "IP") {
                 let params: WorkOrderRequestDTO = {
                     "workOrder":    this.ncRecord.workOrder,
                     "businessUnit": this.userData.businessUnit

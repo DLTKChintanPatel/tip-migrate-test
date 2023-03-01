@@ -2818,7 +2818,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
 
     deleteCriteria() {
         $log.info("deleteCriteria");
-        if (!this.objectIsEmpty(this.selRowData) && this.selRowData.amResult && this.selRowData.amResult.amResultPk && (this.selRowData.amResult.critType == 'X' || this.selRowData.amResult.critType == 'Inserted')) {
+        if (!this.objectIsEmpty(this.selRowData) && this.selRowData.amResult && this.selRowData.amResult.amResultPk && (this.selRowData.amResult.critType == 'X' || this.selRowData.amResult.critType == 'I')) {
             this.tipSharedService.messageDialogBoxService.show("DELETE_RECORD_CONFIRM", this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     let params = {

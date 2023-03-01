@@ -1,4 +1,4 @@
-// LINT_TAG 248E9B1F9858FD00D4DAEB543F02F3D30C0E1842A35E582E5633645E02037FA2
+// LINT_TAG 2176110DEA96743D7C3910269C8B9DACF37167DA9E36DDF535178F6441F1E2A
 'use strict';
 import $log from 'hlog';
 import Enums from '../common/enums';
@@ -29,6 +29,7 @@ class ShopFloorExecutionDomain {
         this.isNcLotControlled = false;
         this.isNcSerialized = false;
         this.highestLetter = '';
+        this.isFromDashboard = false;
         this.originalOperationGridData = []; // This hold the pure data which comes from the DB (without sorting or filterting). This is needed to check prior operation are complete or not
         // this.selectedClockedListRow = null;
         // this.clockedGridResults = [];
@@ -52,15 +53,16 @@ class ShopFloorExecutionDomain {
         this.clearInfoWo();
 
         this.infoWORoute = {
-            "queryType":      'SFE_WO_ROUTE',
-            "query":          'getSFEWorkOrderList',
-            "recordIndex":    0,
-            "gridController": "sfeListGridContainerWORoute",
-            "gridConfig":     {},
-            "gridData":       [],
-            "gridContainer":  'gridContainerWORoute',
-            "gridResults":    [],
-            "genericName":    this.enums.SFE_LIST_GENERIC_NAME_WO_ROUTE
+            "queryType":           'SFE_WO_ROUTE',
+            "query":               'getSFEWorkOrderList',
+            "recordIndex":         0,
+            "gridController":      "sfeListGridContainerWORoute",
+            "gridConfig":          {},
+            "gridData":            [],
+            "gridContainer":       'gridContainerWORoute',
+            "gridResults":         [],
+            "genericName":         this.enums.SFE_LIST_GENERIC_NAME_WO_ROUTE,
+            "showRouteOperations": true
         };
 
         this.snSetup = {};
@@ -198,14 +200,15 @@ class ShopFloorExecutionDomain {
     }
 
     setQueryType ( qt ) {
+        if ( this.isFromDashboard || (qt == "SFE_WO_ROUTE" && this.current != this.infoWORoute) ) {
+            this.current = this.infoWORoute;
+            return;
+        }
         if ( qt == "SFE_WO" && this.current != this.infoWO ) {
             this.current = this.infoWO;
         }
         if ( qt == "SFE_TI" && this.current != this.infoTI ) {
             this.current = this.infoTI;
-        }
-        if ( qt == "SFE_WO_ROUTE" && this.current != this.infoWORoute ) {
-            this.current = this.infoWORoute;
         }
     }
 

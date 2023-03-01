@@ -53,6 +53,7 @@ import { GCaCode } from "../../common/dataservice/domain/gCaCode.model";
 import { CaHumanFactorCategory } from "../../common/dataservice/domain/caHumanFactorCategory.model";
 import { SupplierRestrictionObj } from "../../types/tipBasicTypes";
 import { uiLayoutUtils } from "../../utils/uiLayoutUtils";
+import { CaPwadmin } from "../../common/dataservice/domain/caPwadmin.model";
 
 export type CaLineAny = CalineD & CalineCaCo & CalineCls;
 
@@ -80,6 +81,8 @@ export class CorrectiveActionCommonController extends BaseComponentController {
     caRecord: ExtendedCaRecord;
     caType: CaTypeHist;
     caLineItem: CaLineItem;
+    caData: CaData;
+    caPwadmin: CaPwadmin;
     isFromCaUIConfig: boolean;
     lookUpUIElementById: Map<TipQaUiElementId, TipQaUiElement>;
     hasCustomElement: boolean;
