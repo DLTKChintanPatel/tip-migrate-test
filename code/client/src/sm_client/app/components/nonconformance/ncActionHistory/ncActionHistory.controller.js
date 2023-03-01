@@ -1,4 +1,4 @@
-// LINT_TAG DB427A4319401815F83EA4BAE88862BADC33D4AD48E78920CB2A36303D9B27D8
+// LINT_TAG 7E7D9D32B766CA76DF05B03DCB2854786B7F832CBECF3E4162DA3B316FC12932
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -131,7 +131,7 @@ class NcActionHistoryController extends NonconformanceController {
             "enabled": false
         };
         gridConfig.scrolling = {
-            "mode": "virtual"
+            "mode": "standard"
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {

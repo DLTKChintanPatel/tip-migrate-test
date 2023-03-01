@@ -1,4 +1,4 @@
-// LINT_TAG D4FE1CB29EAEB76AE923E2E9CE68AA36A2D112F20827A98CAA7A64D209BFE668
+// LINT_TAG F0DE2FAD519DB574802841F2FC22BE5DBB6D8918A9CB34D35E9C0A7951FF45CA
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -168,7 +168,7 @@ class CaActionHistoryController extends CorrectiveActionController {
             "enabled": false
         };
         gridConfig.scrolling = {
-            "mode": "virtual"
+            "mode": "standard"
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {

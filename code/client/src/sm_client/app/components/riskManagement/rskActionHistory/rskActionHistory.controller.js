@@ -1,4 +1,4 @@
-// LINT_TAG 19E4C6A437460A776622C1342C8D7B56EF22F33C8A5FDC975F53AA8031F2BA8
+// LINT_TAG DE5DCE425566556FEEA809A6E26EBE49908AFA16E6A7D860A8E563C69E99B6B1
 'use strict';
 
 import $log from 'hlog';
@@ -81,6 +81,9 @@ class RskActionHistoryController extends RiskManagementController {
     getActionHistoryGridConfig() {
         let gridConfig = new GridController().getGridDefaultConfig();
         gridConfig.columns = this.rskActionHistoryService.getActionHistoryGridColumns(this.vari[0], this.scope, this.$compile, this.departmentMap);
+        gridConfig.scrolling = {
+            "mode": "standard"
+        };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
             superOnContentReady(e);

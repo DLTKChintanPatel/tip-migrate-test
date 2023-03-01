@@ -1,4 +1,4 @@
-// LINT_TAG 750C731DD7A2CED72C676CEEB34B1C0BAFEC97579C1B77B1DF0146593350FB58
+// LINT_TAG 1663CA8D324F9EA5671B285C79C677F0E9D7F34422782B66AECF2305FBB328FF
 'use strict';
 import $log from 'hlog';
 import dmProcessController from '../dmProcess.controller';
@@ -119,7 +119,7 @@ class dmActionHistoryController extends dmProcessController {
             "enabled": false
         };
         gridConfig.scrolling = {
-            "mode": "virtual"
+            "mode": "standard"
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {

@@ -1,4 +1,4 @@
-// LINT_TAG 5BB732396A4D8BE8954BFA8C30677D081FC54BC68E0E3925D33151D445735B79
+// LINT_TAG 42EF4B38C7B0937D4A719D3992450749243A702D6F822219CD84ADE365D0A0A7
 'use strict';
 
 import $log from 'hlog';
@@ -81,6 +81,9 @@ class ApqActionHistoryController extends AdvProductQualityController {
     getActionHistoryGridConfig() {
         let gridConfig = new GridController().getGridDefaultConfig();
         gridConfig.columns = this.apqActionHistoryService.getActionHistoryGridColumns(this.vari[0], this.scope, this.$compile, this.departmentMap);
+        gridConfig.scrolling = {
+            "mode": "standard"
+        };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
             superOnContentReady(e);

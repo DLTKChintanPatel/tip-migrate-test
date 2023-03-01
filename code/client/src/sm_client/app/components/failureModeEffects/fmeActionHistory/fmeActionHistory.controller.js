@@ -1,4 +1,4 @@
-// LINT_TAG 431B07FA9BC18EC0B800F6ACC49EAF265CB59615B8B1DB968E29C7508842511
+// LINT_TAG 7F2ACA01E8334DCFF810DACDA6B757F71FB6CDBBD96A6FD337632CC672583A39
 'use strict';
 
 import $log from 'hlog';
@@ -82,6 +82,9 @@ class FmeActionHistoryController extends FailureModeEffectsController {
     getActionHistoryGridConfig() {
         let gridConfig = new GridController().getGridDefaultConfig();
         gridConfig.columns = this.fmeActionHistoryService.getActionHistoryGridColumns(this.vari[0], this.scope, this.$compile, this.departmentMap);
+        gridConfig.scrolling = {
+            "mode": "standard"
+        };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
             superOnContentReady(e);

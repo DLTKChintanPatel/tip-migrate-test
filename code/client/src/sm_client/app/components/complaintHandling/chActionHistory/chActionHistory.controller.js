@@ -1,4 +1,4 @@
-// LINT_TAG 2E09543D8DEBBD111778F51C68DC793330C0478F92B073B5A96ABC373845EE04
+// LINT_TAG CD6A55373CA132A01D9F080AAE465D811485F9B92B196445464B303EC680B287
 'use strict';
 import $log from 'hlog';
 import ComplaintHandlingController from '../complainthandling.controller';
@@ -62,7 +62,7 @@ class ChActionHistoryController extends ComplaintHandlingController {
 
     loadData () {
         this.screenIsViewOnly = true;
-        if(this.domain && this.domain.selectedListRow && this.domain.selectedListRow.chsn) {
+        if (this.domain && this.domain.selectedListRow && this.domain.selectedListRow.chsn) {
             this.checkRecordLockStatus(this.domain.selectedListRow.chsn);
             this.getActionHistoryAttachmentSetting();
             if ( this.domain.selectedListRow ) {
@@ -101,7 +101,7 @@ class ChActionHistoryController extends ComplaintHandlingController {
             "enabled": false
         };
         gridConfig.scrolling = {
-            "mode": "virtual"
+            "mode": "standard"
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
