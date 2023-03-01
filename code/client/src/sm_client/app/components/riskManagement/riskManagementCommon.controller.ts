@@ -85,7 +85,7 @@ export class RiskManagementCommonController extends BaseComponentController {
     }
 
     showInfoDrillDown(caption: string, params: InfoDrilldownRequestDTO): void {
-        this.domain.infoDrillDown.loadComponent()
+        this.infoDrillDown.loadComponent()
             .then(element => {
                 element.showInfoDrilldown(caption, params);
             })
@@ -1203,6 +1203,14 @@ export class RiskManagementCommonController extends BaseComponentController {
                 businessUnit: this.userData.businessUnit
             });
         })
+    }
+
+    drilldownAssignedTo(): void {
+        this.showInfoDrillDown(this.vari[0].ASSIGNED_TO, {
+            drilldownType: INFO_DRILLDOWN_TYPE.ASSIGNTO,
+            drilldownValue: this.domain.headerInfo.rskWhoResp,
+            businessUnit: this.userData.businessUnit
+        });
     }
 
     viewInfoDrilldown(drilldownValue: string, caption: string, drilldownType?: INFO_DRILLDOWN_TYPE): void {

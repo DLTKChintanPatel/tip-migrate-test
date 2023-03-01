@@ -59,8 +59,8 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
     updating: boolean;
     rskRecord: any;
     isOwnerValid: boolean;
-    @ViewChild(TipInfoDrilldownComponent) set infoDrillDownFormInit(element: TipInfoDrilldownComponent) {
-        this.domain.infoDrillDown.componentSetter(element);
+    @ViewChild(TipInfoDrilldownComponent) set infoDrillDownInit(element: TipInfoDrilldownComponent) {
+        this.infoDrillDown.componentSetter(element);
     }
     @ViewChildren(TipQaUiComponent) elementComponentList: QueryList<TipQaUiComponent>;
     poNumberFindForm = new LazyLoadedChildHelper<PoNumberFindFormComponent>();
@@ -966,7 +966,7 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
 
     showInfoDrilldownFrom(fieldData: string, caption: string, type: number, fieldData2?: string): void {
         if (!isNullOrEmpty(fieldData) && type != null) {
-            this.domain.infoDrillDown.loadComponent()
+            this.infoDrillDown.loadComponent()
                 .then(element => {
                     let params: InfoDrilldownRequestDTO = {
                         "drilldownValue":  fieldData,

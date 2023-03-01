@@ -88,7 +88,7 @@ export class RiskManagementComponent extends RiskManagementCommonController impl
     @ViewChild(TipDownloadFileComponent) tipDownloadFileComponent: TipDownloadFileComponent;
     @ViewChild('documentReversalCommentsContainer') documentReversalCommentsContainer: DxHtmlEditorComponent;
     @ViewChild(TipInfoDrilldownComponent) set infoDrillDownInit(element: TipInfoDrilldownComponent) {
-        this.domain.infoDrillDown.componentSetter(element);
+        this.infoDrillDown.componentSetter(element);
     }
     constructor( public domain: RiskManagementDomain, public tipSharedService: TipSharedService,
         public notificationService: NotificationService, public riskManagementService: RiskManagementService) {
@@ -136,22 +136,6 @@ export class RiskManagementComponent extends RiskManagementCommonController impl
             .then(element => {
                 element.showAuditTrail("RSK", this.domain.headerInfo.ncsn, this.domain.headerInfo.businessUnit)
             })
-    }
-
-    drilldownAssignedTo(): void {
-        this.showInfoDrillDown(this.vari[0].ASSIGNED_TO, {
-            drilldownType: INFO_DRILLDOWN_TYPE.ASSIGNTO,
-            drilldownValue: this.domain.headerInfo.ncWhoResp,
-            businessUnit: this.userData.businessUnit
-        });
-    }
-
-    drilldownRevisedBy(): void {
-        this.showInfoDrillDown(this.vari[0].REVISED_BY, {
-            drilldownType: INFO_DRILLDOWN_TYPE.ASSIGNTO,
-            drilldownValue: this.domain.headerInfo.whoModified,
-            businessUnit: this.userData.businessUnit
-        });
     }
 
     allowPrev(): boolean {

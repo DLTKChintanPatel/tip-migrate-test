@@ -73,7 +73,6 @@ export class RiskManagementDomain extends EventQueueService<RskDomainEvents,any>
     CHANAGE_MANAGEMENT_ENUMS: any;
     rskTaskPlanGridData: any[];
     potentialAreasOfImpactList: RskPotAreaOfImpact[];
-    infoDrillDown = new LazyLoadedChildHelper<TipInfoDrilldownComponent>();
     showDetailed: boolean;
     constructor () {
         super();

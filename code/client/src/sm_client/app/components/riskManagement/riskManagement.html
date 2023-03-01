@@ -276,7 +276,7 @@
     (onReassign)="reassignApq($event)"
     [parentScope]="thisContext">
 </tip-reassignee-find-form>
-<tip-info-drill-down *ngIf="domain.infoDrillDown.componentLoaded" [lang]="vari[0]"></tip-info-drill-down>
+<tip-info-drill-down *ngIf="infoDrillDown.componentLoaded" [lang]="vari[0]"></tip-info-drill-down>
 <tip-download-file [vari]="vari"></tip-download-file>
 <!-- Audit Trail modal -->
 <tip-audit-trail [vari]="vari" *ngIf="auditTrailComponent.componentLoaded"></tip-audit-trail>
