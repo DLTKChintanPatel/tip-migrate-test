@@ -5,6 +5,7 @@ import { UIRouterModule } from "@uirouter/angular";
 import { AgentLogModule } from "./agentLog/agentLog.module";
 import { BusinessUnitSrMonthlyResultComponent } from "./businessUnitSrMonthlyResult.component";
 import { businessUnitSrMonthlyResultState } from "./businessUnitSrMonthlyResult.state";
+import { CalculateSrModule } from "./calculateSr/calculateSr.module";
 import { ScheduleModule } from "./schedule/schedule.module";
 
 
@@ -15,6 +16,7 @@ import { ScheduleModule } from "./schedule/schedule.module";
         FormsModule,
         AgentLogModule,
         ScheduleModule,
+        CalculateSrModule,
         UIRouterModule.forChild({
             states: [
                 businessUnitSrMonthlyResultState

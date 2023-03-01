@@ -13,6 +13,7 @@ import { BusinessUnitDpmResultsModule } from "./BusinessUnitDpmResults/businessU
 import { BusinessUnitRiRoutingsModule } from "./businessUnitRiRoutings/businessUnitRiRoutings.module";
 import { BusinessUnitPoDetailModule } from "./businessUnitPoDetail/businessUnitPoDetail.module";
 import { BusinessUnitLaborDataSyncModule } from "./businessUnitLaborDataSync/BusinessUnitLaborDataSync.module";
+import { BusinessUnitLetterDistributionModule } from "./BusinessUnitLetterDistribution/businessUnitLetterDistribution.module";
 
 
 
@@ -27,6 +28,7 @@ import { BusinessUnitLaborDataSyncModule } from "./businessUnitLaborDataSync/Bus
         BusinessUnitSrMonthlyResultModule,
         BusinessUnitPoDetailModule,
         BusinessUnitLaborDataSyncModule,
+        BusinessUnitLetterDistributionModule,
         UIRouterModule.forChild({
             states: [
                 businessUnitCronSchedularState
