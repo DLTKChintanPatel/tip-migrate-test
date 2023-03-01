@@ -58,7 +58,7 @@ public class SFEDashboardDAO extends BaseDAO {
             sql.append("COALESCE(W.OPERATION_HOURS,0) * 60 AS STANDARD, \n");
             sql.append("case when COALESCE(W.OPERATION_HOURS,0) = 0 then 0 else \n");
             sql.append("CAST(Z.DURATION/(COALESCE(W.OPERATION_HOURS,0) * 60)*100 AS DECIMAL(10,2)) end AS PERCENTDATA, \n");
-            sql.append("Z.MAX_CLOCKIN, CASE WHEN Z.MAX_CLOCKOUT=TO_DATE('2999-12-31', 'YYYY-MM-DD') THEN NULL ELSE Z.MAX_CLOCKOUT END AS MAX_CLOCKOUT, \n");
+            sql.append("CASE WHEN Z.MAX_CLOCKOUT=TO_DATE('2999-12-31', 'YYYY-MM-DD') THEN NULL ELSE Z.MAX_CLOCKOUT END AS MAX_CLOCKOUT, \n");
             sql.append("COALESCE(W.OPERATION_HOURS,0) AS operationHours, \n");
             sql.append("ROW_NUMBER() OVER(PARTITION BY Z.LOGINID ORDER BY Z.MAX_CLOCKIN DESC) AS RN \n");
         }
