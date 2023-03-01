@@ -1,4 +1,4 @@
-// LINT_TAG 226068ACF50DF82F3D7676E9FBB285D385639BBD434C5CD0EC44E00D87D25830
+// LINT_TAG 1C285A2BF1D0076C096E590523023D555AF98932D90939D724FB0BB3D3D2B185
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -684,6 +684,7 @@ class ShopFloorExecutionController extends ComponentController {
                 const goingToState = super.getGoingToState();
                 const goingToStateParams = super.getGoingToStateParams();
                 if (!goingToState.startsWith('app.shopfloorexecution')) {
+                    this.domain.isFromDashboard = false;
                     this.domain.clockMode = null;
                     this.domain.reloadExistingGridData = false;
                     if (!this.domain.sfeClockWarningShownOnStateChange
@@ -1789,6 +1790,9 @@ class ShopFloorExecutionController extends ComponentController {
 
     performOpStepListUpdate(self, data, selectedWorkOrderData, fromNotification,  reselect, afterCompletion, deferred) {
         let selectedOperationStepsn = ( self.domain.currentOperationInfo && self.domain.currentOperationInfo.woOperationStepRecord && self.domain.currentOperationInfo.woOperationStepRecord.stepSn ) ? self.domain.currentOperationInfo.woOperationStepRecord.stepSn : null;
+        if (!selectedOperationStepsn) {
+            selectedOperationStepsn = self.domain.selectedWorkOrderData.stepSn;
+        }
         $log.info("loadWoOperationsList: ", data);
         self.setOriginalOperationGridData();
         self.domain.opGridResults = [];
@@ -5779,7 +5783,7 @@ class ShopFloorExecutionController extends ComponentController {
             "routeRev":                   operationStepObj.routeRev,
             "partNumber":                 workOrderObj.partNumber,
             "partRevision":               workOrderObj.partRevision,
-            "dateCodeQuantity":           this.completionQty,
+            "dateCodeQuantity":           this.completionQty == null ? 0 : this.completionQty,
             "hostOrganization":           workOrderObj.hostOrganization,
             "storedUID":                  workOrderObj.storedUID ? workOrderObj.storedUID : "",
             "concatenatedUID":            workOrderObj.concatenatedUid ? workOrderObj.concatenatedUid : "",
@@ -6062,7 +6066,7 @@ class ShopFloorExecutionController extends ComponentController {
         let launchExternalType = this.objectIsEmpty(groupManagementInfo) ? this.domain.currentOperationInfo.operation.launchExternalType : groupManagementInfo.launchExternalType;
         let reqSfeWitness = this.objectIsEmpty(groupManagementInfo) ? this.domain.currentOperationInfo.woOperationStepRecord.reqSfeWitness : groupManagementInfo.reqSfeWitness;
         if (this.isFromPartialComplete && (!completionQty || completionQty <= 0)) {
-            deferred.reject(true);
+            deferred.resolve();
         } else if (!completionQty || completionQty <= 0) {
             angular.element("#sfeCompletePartialBatchSelctionPrompt").modal("hide");
             this.warningMessage = this.vari[0].QTY_TO_COMPLETE_CANNOT_BE_BLANK_ZERO;
@@ -8864,9 +8868,11 @@ class ShopFloorExecutionController extends ComponentController {
     loadUILayout(groupManagementInfo) {
         let operationCode = !this.objectIsEmpty(groupManagementInfo) ? groupManagementInfo.operationCode : this.domain.currentOperationInfo.operation.operationCode;
         //layout is saved at operation BU level
-        /** Use the current operation BU only when its available and not group managed. Group managed items can have operations from MBU and CBU as well. Hence use logged in BU for the usecase */
-        let layoutBusinessUnit = ((this.domain && this.domain.currentOperationInfo && this.domain.currentOperationInfo.operation  && this.domain.currentOperationInfo.operation.businessUnit
-            && this.objectIsEmpty(groupManagementInfo)) ? this.domain.currentOperationInfo.operation.businessUnit : this.userData.businessUnit);
+        /** Use the current operation BU only when its available and not group managed.
+         * if none is available, then use current user businessunit */
+        let buFromCurrentSelectedRecord = lodash.get(this, "domain.currentOperationInfo.operation.businessUnit", this.userData.businessUnit );
+        let buFromGroupManagementInfo = !this.objectIsEmpty(groupManagementInfo) ? groupManagementInfo.opCodeBusinessUnit : null;
+        let layoutBusinessUnit = lodash.isEmpty(buFromGroupManagementInfo) ? buFromCurrentSelectedRecord : buFromGroupManagementInfo;
 
         let typeRev = !this.objectIsEmpty(groupManagementInfo) ? groupManagementInfo.opcodeRevision : this.domain.currentOperationInfo.woOperationStepRecord.opcodeRevision;
         //let operationCode = 'OPCODE1'
@@ -14740,7 +14746,7 @@ class ShopFloorExecutionController extends ComponentController {
                         this.domain.serialNumbers = this.domain.notCompletedSerials;
                     }
                 }
-                if (this.domain.serialNumbers && this.domain.serialNumbers.length == 1 && this.getOrderQtyOfGroupOrWorkOrder() == 1) {
+                if (this.domain.serialNumbers && this.domain.serialNumbers.length == 1 && this.getOrderQtyOfGroupOrWorkOrder() == 1 && !isFromPartialComplete) {
                     this.snCompletionRightAllBeforeLoadingModal();
                 }
                 this.storeTempSNsForPartialCompleteModal();
@@ -15679,7 +15685,7 @@ class ShopFloorExecutionController extends ComponentController {
         let isStepAlreadyReversedFromComplete = this.getIsStepAlreadyReversedFromComplete(this.domain.selectedGroupManagementWoTabListingRow);
         return ((this.enableCustomDataCapture || (this.domain.fromSfeInstruction && this.domain.sfeInstEnableCustomDataCapture))
             && (this.objectIsEmpty(this.domain.currentSelectedBatch) || this.domain.currentSelectedBatch.status == 'C')
-            || this.domain.batchLockedByOther) || groupManagementAdditionalCond || orderQuantity == 1 || isStepAlreadyReversedFromComplete;
+            || this.domain.batchLockedByOther) || groupManagementAdditionalCond || (!this.isFromPartialComplete && orderQuantity == 1) || isStepAlreadyReversedFromComplete;
     }
 
     setEditInfoInSpcDataGrid(element, index) {

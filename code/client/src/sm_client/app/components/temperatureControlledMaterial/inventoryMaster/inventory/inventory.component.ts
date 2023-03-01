@@ -130,7 +130,7 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
             this.record.mslLevel = '1';
             this.record.dateOfInventory = new Date();
             this.record.dateOfInventory.setSeconds(0, 0);
-            this.record.stockRoomLocation = this.domain.imSetup.stockRoomLocation;
+            this.record.stockRoomLocation = lodash.get(self, "domain.imSetup.stockRoomLocation", null);
             this.gtLocationList = lodash.cloneDeep(this.domain.gtLocationList);
             this.initContainerQtyFromModal = 1;
             this.prevInitialContainerQty = 0;
