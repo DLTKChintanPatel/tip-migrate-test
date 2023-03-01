@@ -85,7 +85,7 @@ export class RskApprovalsComponent extends RiskManagementCommonController implem
         this.rskApprovalsGridContainer = GRID_CONTAINERS_GENERIC_NAMES.RSK_APPROVALS_GRID_CONTAINER;
         this.rskApprovalsGridGenericName = GRID_CONTAINERS_GENERIC_NAMES.RSK_APPROVALS_GRID_GENERIC_NAME;
         
-        this.subscribeToEventQueueService(this.domain, "RSK_RECORD_CHANGED", () => {
+        this.subscribeToEventQueueService(this.domain, this.BROADCAST_MESSAGES.RSK_RECORD_CHANGED, () => {
             this.activate();
         });
     }

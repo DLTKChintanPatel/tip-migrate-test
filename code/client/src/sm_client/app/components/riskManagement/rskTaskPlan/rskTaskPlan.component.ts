@@ -99,7 +99,7 @@ export class RskTaskPlanComponent extends RiskManagementCommonController impleme
         this.rskTaskPlanRecordsForCaGridGenericName = GRID_CONTAINERS_GENERIC_NAMES.RSK_TASK_PLAN_RECORDS_FOR_CA_GRID_GENERIC_NAME;
         this.forceLoadRskTaskRelatedMemo = false;
 
-        this.subscribeToEventQueueService(this.domain, "RSK_RECORD_CHANGED", () => {
+        this.subscribeToEventQueueService(this.domain, this.BROADCAST_MESSAGES.RSK_RECORD_CHANGED, () => {
             if (this.isModified) {
                 this.saveTaskPlans().then(() => {
                     this.isModified = false;
@@ -110,7 +110,7 @@ export class RskTaskPlanComponent extends RiskManagementCommonController impleme
             }
         });
 
-        this.subscribeToEventQueueService(this.domain, "MAKE_SCREEN_VIEW_ONLY", () => {
+        this.subscribeToEventQueueService(this.domain, this.BROADCAST_MESSAGES.MAKE_SCREEN_VIEW_ONLY, () => {
             this.setScreenViewOnly();
         });
     }

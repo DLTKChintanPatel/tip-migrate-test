@@ -86,16 +86,16 @@ export class RskProcessingComponent extends RiskManagementCommonController imple
             this.setLanguageFromUiConfiguration();
         }
 
-        this.subscribeToEventQueueService(this.domain, "RSK_RECORD_CHANGED", () => {
+        this.subscribeToEventQueueService(this.domain, this.BROADCAST_MESSAGES.RSK_RECORD_CHANGED, () => {
             this.subscribeForRecordLockNotification();
             this.initializeRskProcessingFields();
         });
 
-        this.subscribeToEventQueueService(this.domain, "MAKE_SCREEN_VIEW_ONLY", () => {
+        this.subscribeToEventQueueService(this.domain, this.BROADCAST_MESSAGES.MAKE_SCREEN_VIEW_ONLY, () => {
             this.setScreenViewOnly();
         });
 
-        this.subscribeToEventQueueService(this.domain, "SAVE_RSK", () => {
+        this.subscribeToEventQueueService(this.domain, this.BROADCAST_MESSAGES.SAVE_RSK, () => {
             this.saveData();
         });
 
