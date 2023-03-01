@@ -25,7 +25,7 @@ import java.util.List;
  * @author Anand
  */
 public class WorkOrderQueryRequestDTO extends BaseDTO{
-    
+
     private String businessUnit;
     @JsonProperty("RStatus")
     private String RStatus;
@@ -85,7 +85,8 @@ public class WorkOrderQueryRequestDTO extends BaseDTO{
     private Long woRoutingTemplateRev;
     private String routeType;
     private String selectedWorkOrderSteps;
-     // Work Order related variables for report 
+    private List<Long> selectedWorkOrderStepsSnList;
+     // Work Order related variables for report
     private String serialNmber;
     private String workCenter;
     private List<String> workOrderList;
@@ -130,7 +131,7 @@ public class WorkOrderQueryRequestDTO extends BaseDTO{
 
     public WorkOrderQueryRequestDTO() {
     }
-    
+
     public String getBusinessUnit() {
         return businessUnit;
     }
@@ -147,7 +148,7 @@ public class WorkOrderQueryRequestDTO extends BaseDTO{
     public void setRStatus(String RStatus) {
         this.RStatus = RStatus;
     }
-    
+
     public String getWorkOrder() {
         return workOrder;
     }
@@ -171,7 +172,7 @@ public class WorkOrderQueryRequestDTO extends BaseDTO{
     public void setWorkOrderType(String workOrderType) {
         this.workOrderType = workOrderType;
     }
-    
+
     public String getPartNumber() {
         return partNumber;
     }
@@ -467,7 +468,7 @@ public class WorkOrderQueryRequestDTO extends BaseDTO{
     public void setRouteType(String routeType) {
         this.routeType = routeType;
     }
-    
+
     public String getSerialNmber() {
         return serialNmber;
     }
@@ -514,6 +515,14 @@ public class WorkOrderQueryRequestDTO extends BaseDTO{
 
     public void setSelectedWorkOrderSteps(String selectedWorkOrderSteps) {
         this.selectedWorkOrderSteps = selectedWorkOrderSteps;
+    }
+
+    public List<Long> getSelectedWorkOrderStepsSnList() {
+        return selectedWorkOrderStepsSnList;
+    }
+
+    public void setSelectedWorkOrderStepsSnList(List<Long> selectedWorkOrderStepsSnList) {
+        this.selectedWorkOrderStepsSnList = selectedWorkOrderStepsSnList;
     }
 
     public boolean isPrintOneReportForEachSerial() {
@@ -784,6 +793,7 @@ public class WorkOrderQueryRequestDTO extends BaseDTO{
                 ", woRoutingTemplateRev=" + woRoutingTemplateRev +
                 ", routeType='" + routeType + '\'' +
                 ", selectedWorkOrderSteps='" + selectedWorkOrderSteps + '\'' +
+                ", selectedWorkOrderStepsSnList='" + selectedWorkOrderStepsSnList + '\'' +
                 ", serialNmber='" + serialNmber + '\'' +
                 ", workCenter='" + workCenter + '\'' +
                 ", workOrderList=" + workOrderList +
