@@ -42,7 +42,7 @@ export interface LinkedCaCreationRskRecordType extends ExtendedRskRecord {
 
 @Component({
     selector: 'rsk-task-plan',
-    templateUrl: './rskTaskPlanAngular.html'
+    templateUrl: './rskTaskPlan.html'
 })
 export class RskTaskPlanComponent extends RiskManagementCommonController implements OnInit, OnDestroy, AfterViewInit {
     rskTaskPlanGridContainer: GRID_CONTAINERS_GENERIC_NAMES;

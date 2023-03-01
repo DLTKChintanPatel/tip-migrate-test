@@ -23,7 +23,7 @@ import { Properties } from 'devextreme/ui/html_editor';
 
 @Component({
     selector: 'rsk-action-history',
-    templateUrl: './rskActionHistoryAngular.html'
+    templateUrl: './rskActionHistory.html'
 })
 export class RskActionHistoryComponent extends RiskManagementCommonController implements OnInit, OnDestroy, AfterViewInit {
     rskActionHistoryGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
