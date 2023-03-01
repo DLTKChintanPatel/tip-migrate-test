@@ -12,7 +12,7 @@
             </div>
             <div class="col-sm-12 col-md-4 col-lg-4">
                     <label for="workOrderStatus">{{vari[0].WO_STATUS}}</label>
-                <select [(ngModel)]="workOrderData.workOrderStatus" (ngModelChange)="dataChanged()" [disabled]="viewOnlyState" class="form-control input-sm"
+                <select [(ngModel)]="workOrderData.workOrderStatus" (ngModelChange)="dataChanged()" [disabled]="woStatusReadOnly" class="form-control input-sm"
                 (focus)="helpModalListener(vari[0].WO_STATUS, 'Work_Order_Status', '049679ece851e6f2345b952f655756f5cb31884e27d512257ebe7b8d835b07cb:1')" >
                 
                 <option *ngFor="let x of workOrderStatusList" [disabled]="x.disabled" value="{{x.id}}">{{x.name}}</option>
