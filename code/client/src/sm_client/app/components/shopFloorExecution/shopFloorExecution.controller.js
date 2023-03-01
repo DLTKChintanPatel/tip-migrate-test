@@ -1,4 +1,4 @@
-// LINT_TAG 1C285A2BF1D0076C096E590523023D555AF98932D90939D724FB0BB3D3D2B185
+// LINT_TAG 73ACA699090E915B3D7FE6B0CC8128746B38F47D0F87F13DB41F38B8097B553F
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1440,7 +1440,7 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     saveSessionVars() {
-        let QEChoice = this.domain.QEChoice;
+        let QEChoice = this.domain.QEChoice == "NO_COND" ? "WO" : this.domain.QEChoice;
         let queryType = this.domain.getQueryType();
         let userPref = {
             "QEChoice":  QEChoice,
@@ -1478,7 +1478,7 @@ class ShopFloorExecutionController extends ComponentController {
             } else if (data.data.ldata) {
                 let userPref = JSON.parse(data.data.ldata);
                 if (userPref && typeof userPref === 'object') {
-                    if (userPref.QEChoice) {
+                    if (userPref.QEChoice && userPref.QEChoice != "NO_COND") {
                         this.domain.QEChoice = userPref.QEChoice;
                     }
                     if (userPref.queryType) {
@@ -1790,8 +1790,8 @@ class ShopFloorExecutionController extends ComponentController {
 
     performOpStepListUpdate(self, data, selectedWorkOrderData, fromNotification,  reselect, afterCompletion, deferred) {
         let selectedOperationStepsn = ( self.domain.currentOperationInfo && self.domain.currentOperationInfo.woOperationStepRecord && self.domain.currentOperationInfo.woOperationStepRecord.stepSn ) ? self.domain.currentOperationInfo.woOperationStepRecord.stepSn : null;
-        if (!selectedOperationStepsn) {
-            selectedOperationStepsn = self.domain.selectedWorkOrderData.stepSn;
+        if (!selectedOperationStepsn && selectedWorkOrderData) {
+            selectedOperationStepsn = selectedWorkOrderData.stepSn;
         }
         $log.info("loadWoOperationsList: ", data);
         self.setOriginalOperationGridData();

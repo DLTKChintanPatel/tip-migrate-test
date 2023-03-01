@@ -1,4 +1,4 @@
-// LINT_TAG 5BDAB0C5353BB4F07AA2C1E12FC3C2E4E3A4192FF8521FB9ABE7B36FC6EF812D
+// LINT_TAG D2FC32A5738AA7571BD0BB1E144BB9A5247A6608B239AF7D45F80BD77AF92942
 'use strict';
 import $log from 'hlog';
 import ShopFloorExecutionController from '../shopFloorExecution.controller';
@@ -190,7 +190,7 @@ class SfeListController extends ShopFloorExecutionController {
             if (queryType === 'SFE_WO') {
                 this.domain.infoWORoute.lastQuery = params;
             }
-            this.domain.QEChoice = params.QEChoice;
+            this.domain.QEChoice = (params.QEChoice && params.QEChoice != "NO_COND") ? params.QEChoice : this.domain.QEChoice;
             this.qeQueryBegin(true, params);
         }
     }
