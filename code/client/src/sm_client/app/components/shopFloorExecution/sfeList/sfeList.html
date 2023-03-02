@@ -1,6 +1,6 @@
 <div role="tabpanel" class="tab-pane active">
     <div class="white-bk" *ngIf="domain.getQueryType() == 'SFE_WO'">
-        <tip-grid-angular #skillLevelInfoGrid
+        <tip-grid-angular #infoWoGrid
             [gridContainer]="domain.infoWO.gridController" 
             [gridConfig]="domain.infoWO.gridConfig"
             [results]="domain.infoWO.gridData" 
@@ -10,7 +10,7 @@
         </tip-grid-angular>
     </div>
     <div class="white-bk" *ngIf="domain.getQueryType() == 'SFE_TI'">
-        <tip-grid-angular #skillLevelInfoGrid
+        <tip-grid-angular #infoTiGrid
             [gridContainer]="domain.infoTI.gridController" 
             [gridConfig]="domain.infoTI.gridConfig"
             [results]="domain.infoTI.gridData" 
@@ -20,7 +20,7 @@
         </tip-grid-angular>
    </div>
    <div class="white-bk" *ngIf="domain.getQueryType() == 'SFE_WO_ROUTE'">
-        <tip-grid-angular #skillLevelInfoGrid
+        <tip-grid-angular #infoWoRouteGrid
             [gridContainer]="domain.infoWORoute.gridController" 
             [gridConfig]="domain.infoWORoute.gridConfig"
             [results]="domain.infoWORoute.gridData" 
@@ -129,12 +129,10 @@
         </div>
     </div>
 </div> -->
-<!--TODO: Chinmoy: Need to discuss with  jacob-->
-<!-- <tip-condition-format [lang]="vari[0]" moduleType="SFE" [isQueryViewOnly]="false"
-                        (onContentReady)="formatConditionsUpdated($event)" (onConditionUpdated)="formatConditionsUpdated($event)">
-</tip-condition-format> -->
-<!-- <tipsconditionformat lang='vari[0]' pagescope='vm'></tipsconditionformat> -->
 
-<!--TODO: Chinmoy: need to add necessary methods to component file-->
+<tip-condition-format [lang]="vari[0]" moduleType="SN" [isQueryViewOnly]="false"
+                        (onContentReady)="formatConditionsUpdated($event)" (onConditionUpdated)="formatConditionsUpdated($event)">
+</tip-condition-format>
+
+
 <tip-sfe-query-builder [lang]="vari[0]" (query)="executeQuery($event)" (saveSessionVars)="saveSessionVars()" (queryPopReady)="onQueryPopUpReady($event)"></tip-sfe-query-builder>
-<tipsfequerypopup lang='vari[0]' pagescope='vm'></tipsfequerypopup>

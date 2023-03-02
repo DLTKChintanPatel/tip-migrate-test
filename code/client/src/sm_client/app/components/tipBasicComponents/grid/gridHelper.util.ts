@@ -130,7 +130,7 @@ export class GridHelper extends TipDxListHelper{
         };
     }
 
-    static getConditionFormatConfig(lang: Map<string, string>, openConditionFormat?: Function): ToolbarItem {
+    static getConditionFormatConfig(lang: Map<string, string>, openConditionFormat?: Function, initializeConditionFormat?: Function): ToolbarItem {
         return {
             "location": "after",
             "widget":   "dxButton",
@@ -141,7 +141,11 @@ export class GridHelper extends TipDxListHelper{
                 "onClick":  () => {
                     openConditionFormat();
                 },
-                //TODO: Chinmoy: OnInitialzied function
+                "onInitialized": (e) => {
+                    if(initializeConditionFormat) {
+                        initializeConditionFormat(e);
+                    }
+                },
             }
         };
     }
@@ -158,6 +162,39 @@ export class GridHelper extends TipDxListHelper{
                 }
             }
         };
+    }
+
+    static getSfeQueryBuilderConfig(lang: Map<string, string>, openQueryPopup: Function): ToolbarItem {
+        return {
+            "location": "before",
+            "widget":   "dxButton",
+            "options":  {
+                "hint":        lang["QUERY_BUILDER"],
+                "stylingMode": "contained",
+                "text":        lang["QUERY_BUILDER"],
+                "type":        "default",
+                "width":       120,
+                "onClick":     () => {
+                    openQueryPopup();
+                },
+            },
+           
+        };
+    }
+
+
+    static getSfeShowRouteOperationCheckboxConfig(lang: Map<string, string>, showRouteOperations: boolean, onValueChangedFunction: Function): ToolbarItem {
+        return {
+            "location": "after",
+            "widget":   "dxCheckBox",
+            "options":  {
+                "value":          showRouteOperations,
+                "text":           lang["SHOW_ROUTE_OPERATIONS"],
+                "onValueChanged":  (data) => {
+                    onValueChangedFunction(data);
+                }
+            }
+        }
     }
 
     static gridGetRowIndexByKey(dataGrid: dxDataGrid, row: any) {

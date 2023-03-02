@@ -1,5 +1,5 @@
 import { GRID_CONTAINERS_GENERIC_NAMES } from "../common/enums-angular"
-import { TipGridConfig } from "../tipBasicComponents/grid/grid.types"
+import { TipGridColumn, TipGridConfig } from "../tipBasicComponents/grid/grid.types"
 import { QueryRequestDTO } from '../../common/dataservice/dto/queryRequestDTO.model';
 import { WorkOrderOperationsResponseDTO } from "../../common/dataservice/dto/workOrderOperationsResponseDTO.model";
 import { SFETraceableItemDTO } from "../../common/dataservice/dto/sFETraceableItemDTO.model";
@@ -10,6 +10,10 @@ import { TimeLapseOperationDataRequestDTO } from "../../common/dataservice/dto/t
 import { TipQaUiElement } from "../tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
 import { GridHelper } from "../tipBasicComponents/grid/gridHelper.util";
 import { MaterialAllocationDTO } from "../../common/dataservice/dto/materialAllocationDTO.model";
+import DataSource from "devextreme/data/data_source";
+import { WorkOrderOperationStepBatchDTO } from "../../common/dataservice/dto/workOrderOperationStepBatchDTO.model";
+import { SfeMaterialAllocationDTO } from "../../common/dataservice/dto/sfeMaterialAllocationDTO.model";
+import { Subscription } from "rxjs";
 
 export type SfeListInfo<T> = {
     "queryType"?: string,
@@ -24,7 +28,12 @@ export type SfeListInfo<T> = {
     "genericName"?: GRID_CONTAINERS_GENERIC_NAMES,
     "showRouteOperations"?: boolean,
     "lastQuery"?: QueryRequestDTO,
-    "gridHelper"?: GridHelper;
+    "gridHelper"?: GridHelper,
+    "mapSource"?: DataSource,
+    "gridColumns"?: TipGridColumn[],
+    "woBatches"?: WorkOrderOperationStepBatchDTO[],
+    "sfeMaterialAllocationList"?: SfeMaterialAllocationDTO[],
+    "intervals"?: Subscription[]
 }
 
 export type ListQueryType = {

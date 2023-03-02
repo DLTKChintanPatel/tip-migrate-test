@@ -204,14 +204,12 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     alternate: string;
     dateCompletionScheduled: string;
     routeRevision: number;
-    opListResPromise: Promise<void>;
     timeLapseWarningResponseData: TimeLapseWarningDataResponseDTO;
     currentTimeLapseWarneBatchIndex: number;
     isSerialized: boolean;
     disableTraceabilityAndShopData: boolean
     customDataCalcGridContainer: string;
     customDataCalcGridGenericName: string;
-
     skillLevelInfoGridHelper: GridHelper;
     serialNumberGridHelper: GridHelper;
     viewTimeGridHelper: GridHelper;

@@ -28,9 +28,10 @@ import { AssetNumberFindFormComponent } from "../common/findFormAngular/assetNum
 import { NcWorkFlowHoldStatusPromptComponent } from "../tipCommonComponents/nc-work-flow-hold-status-prompt/nc-work-flow-hold-status-prompt.component";
 import { ReassigneeFindFormComponent } from "../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component";
 import { ItemMasterDTO } from "../../common/dataservice/dto/itemMasterDTO.model";
+import { MessageDialogBoxAngularService } from "../messageDialogBoxAngular/messageDialogBoxAngular.service";
 
 
-export type DmDomainEvents = "PROCESS_DM" | "BATCH_LOCKED" | "OP_STEP_READONLY_LOGIC_CHANGED" | "LOAD_OPERATIONS" | "LAUNCH_GROUP_MANAGEMENT" | "BATCH_RECORD_CANCELED";
+export type DmDomainEvents = "PROCESS_DM" | "BATCH_LOCKED" | "OP_STEP_READONLY_LOGIC_CHANGED" | "LOAD_OPERATIONS" | "LAUNCH_GROUP_MANAGEMENT" | "BATCH_RECORD_CANCELED"  | "SFE_RECORD_CHANGED";
 
 const TIC: WeakMap<any, any> = new WeakMap();
 
@@ -57,8 +58,11 @@ export class ShopFloorExecutionDomain extends EventQueueService<DmDomainEvents,a
     isOperationAccesible: boolean;
     fullScreenDisable: boolean;
     isFromDashboard: boolean;
+    moduleSetup: boolean;
+    allowAlternateGrpInTheList: boolean;
     currentOperationInfo: ShopFloorOperationInfo;
     selectedWorkOrderData: ShopFloorWorkOrderItem;
+    messageDialogBoxService: MessageDialogBoxAngularService;
     currentTestInspection: any;
     failedOpSerialNumbers: any;
     openNcSerialNumbers: any;
@@ -195,6 +199,10 @@ export class ShopFloorExecutionDomain extends EventQueueService<DmDomainEvents,a
     selectedGroupManagementWoTabListingRow: any;
     submitData: any;
     partNumberRecordWithExtention: ItemMasterDTO;
+    opListResPromise: Promise<void>;
+    showGroupOperationList: boolean;
+    selectedGroupOperationListRows: ShopFloorWorkOrderItem[];
+    operationListModifiedNotApproved: any[];
     groupManagementCompleteBatchDeferred: (GroupManagementCompletionStatus) => void;
     singleStepCompletionPromise: (boolean) => void;
     
