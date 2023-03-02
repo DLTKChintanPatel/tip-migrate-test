@@ -6,7 +6,7 @@ import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular
 import { CheckInTransactionCommonController } from './checkInTransactionCommon.controller';
 import { CheckInTransactionService } from './checkInTransaction.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { ArrayObject, CheckInTransactionDomain, FieldLabels, GtAssetToStockRoomSaveUpdateDeleteRequestDTOExt, ListRequestDTO, ListResponseDTO, MapObject, TransactionInRequestDTO, TransactionInResponseDTO, TransactionListDTO } from './checkInTransaction.domain';
+import { ArrayObject, CheckInTransactionDomain, FieldLabels, finlaInterface, GtAssetToStockRoomSaveUpdateDeleteRequestDTOExt, ListRequestDTO, ListResponseDTO, MapObject, SelectedRowsInterface, TransactionInRequestDTO, TransactionInResponseDTO, TransactionListDTO } from './checkInTransaction.domain';
 import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
 import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX, VALIDATION_TYPE } from 'src/sm_client/app/components/common/enums-angular';
 import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
@@ -41,6 +41,7 @@ import { SaveGtTransactionInTransferInRequestDTO } from 'src/sm_client/app/commo
 import { SaveGtTransactionInByEmployeeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/saveGtTransactionInByEmployeeRequestDTO.model';
 import { SaveGtTransactionInFromCustomerRequestDTO } from 'src/sm_client/app/common/dataservice/dto/saveGtTransactionInFromCustomerRequestDTO.model';
 import { GtTransactionInByEmployeeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtTransactionInByEmployeeRequestDTO.model';
+import dxDataGrid from 'devextreme/ui/data_grid';
 
 @Component({
     selector: 'check-in-trnasaction',
@@ -479,7 +480,7 @@ export class CheckInTransactionComponent extends CheckInTransactionCommonControl
                 return item;
             });
             let params: TransactionInRequestDTO = {
-                "transactionList": [ ...this.domain.selectedRows as TransactionListDTO ],
+                "transactionList": [ ...this.domain.selectedRows as finlaInterface[] ],
                 "gtType":          this.userData.gtData.gtype,
                 "stockRoom":       this.userData.gtData.stockRoom,
                 "employee":        this.domain.header.loginId,
@@ -638,8 +639,8 @@ export class CheckInTransactionComponent extends CheckInTransactionCommonControl
         })
     }
 
-    getGtData(): GtType {
-        let gtData: GtType = {
+    getGtData(): any {
+        let gtData: any = {
             "gtype":         this.userData.gtData.gtype,
             "stockRoom":     this.userData.gtData.stockRoom,
             "stockRoomList": this.userData.gtData.stockRoomList,
@@ -655,7 +656,7 @@ export class CheckInTransactionComponent extends CheckInTransactionCommonControl
     findMultipleAsset(): void {
         showModal('#assetNumberQuery');
         let statusList: string[] = this.domain.statusList;
-        let gtData: GtType = this.getGtData();
+        let gtData: any = this.getGtData();
         /* openAssetNumberFindForm(this, true, gtData, {
             "statusList": [ ...statusList ]
         }); */
@@ -669,7 +670,7 @@ export class CheckInTransactionComponent extends CheckInTransactionCommonControl
     openAssetNumberFindForm(): void {
         showModal('#assetNumberQuery');
         let statusList: string[] = this.domain.statusList;
-        let gtData: GtType = this.getGtData();
+        let gtData: any = this.getGtData();
         /* openAssetNumberFindForm(this, false, gtData, {
             "statusList": [ ...statusList ]
         }); */
@@ -760,7 +761,7 @@ export class CheckInTransactionComponent extends CheckInTransactionCommonControl
     }
 
     openMaintenanceDetails(): void {
-        let dataGrid = this.preventDefaultGridComponent.getGridInstance();
+        let dataGrid: dxDataGrid = this.preventDefaultGridComponent.getGridInstance();
         let selectedRows: GtType[] = dataGrid.getSelectedRowsData();
         if (selectedRows && selectedRows[0]) {
             openMaintenanceDetails(this, selectedRows[0]); // TODO: this function is from the js controller

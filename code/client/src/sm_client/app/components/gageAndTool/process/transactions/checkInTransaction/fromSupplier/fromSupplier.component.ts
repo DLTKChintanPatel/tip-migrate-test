@@ -5,7 +5,7 @@ import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular
 import { CheckInTransactionCommonController } from '../checkInTransactionCommon.controller';
 import { CheckInTransactionService } from '../checkInTransaction.service';
 import { CheckInTransactionFromSupplierService } from './fromSupplier.service';
-import { CheckInTransactionDomain } from '../checkInTransaction.domain';
+import { CheckInTransactionDomain, finlaInterface } from '../checkInTransaction.domain';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
 import { GtType } from 'src/sm_client/app/common/dataservice/domain/gtType.model';
@@ -43,8 +43,8 @@ export class CheckInTransactionFromSupplierComponent extends CheckInTransactionC
         this.domain.originalTreeListData = [];
         this.domain.parentIdExpr = 'testStationNum';
         this.domain.selectedRows = [];
-        this.domain.treeNodesByToolNum = new Map<string, GtType>();
-        this.domain.childList = new Map<string, any[]>();
+        this.domain.treeNodesByToolNum = new Map<string, finlaInterface>();
+        this.domain.childList = new Map<string, finlaInterface[]>();
         this.domain.visited = new Map<string, boolean>();
         this.domain.statusList = [ 'OS' ];
         this.domain.header = {

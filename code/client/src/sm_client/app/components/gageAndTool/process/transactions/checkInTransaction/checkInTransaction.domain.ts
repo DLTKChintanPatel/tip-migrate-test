@@ -71,13 +71,25 @@ export type TransactionListDTOExt =
     gtLocationList?: GtLocationResponseDTO[]
 };
 
+export type newtype = 
+    GtTransactionInFromSupplierDTO &
+    GtTransactionInFromTransferDTO &
+    GtTransactionInByEmployeeRequestDTO &
+    GtTransactionInFromCustomerDTO &
+    GtType
+;
+
 type modifiedProperties = "parentIdExpr"
 export interface SelectedRowsInterface extends
     GtTransactionInFromSupplierDTO, GtTransactionInFromTransferDTO,
     GtTransactionInByEmployeeRequestDTO, GtTransactionInFromCustomerDTO,
     Omit<GtTransUseInfoObj, modifiedProperties>, GtType {
-        parentIdExpr: string;
-    };
+        parentIdExpr?: string;
+};
+
+export interface newinterface extends newtype, Omit<GtTransUseInfoObj, modifiedProperties> {
+    parentIdExpr?: string;
+}
 
 export type TransactionInRequestDTO = 
     SaveGtTransactionInFromSupplierRequestDTO |
@@ -116,16 +128,28 @@ export interface FieldLabels
 export interface MapObject 
 {
     [index: string]: Map<string, string>,
-}
+};
 
 export interface ArrayObject 
 {
     [index: string]: Array<string>,
-}
-
-export interface CurrentSelectedRecordType extends Omit<GtType, null>, Omit<GtMaster, null>, Omit<GtLocationResponseListDTO, null> {
-    inDateCompleted?: string,
 };
+
+export type cureenttype = 
+    newinterface &
+    GtMaster &
+    GtLocationResponseListDTO
+;
+
+export interface finlaInterface extends cureenttype {
+    inDateCompleted?: Date,
+};
+
+export interface CurrentSelectedRecordType extends GtType, GtMaster, GtLocationResponseListDTO {
+    inDateCompleted?: Date,
+};
+
+export interface GridRecordInterface extends SelectedRowsInterface, CurrentSelectedRecordType {};
 
 @Injectable({
     providedIn: 'root'
@@ -136,7 +160,7 @@ export class CheckInTransactionDomain extends EventQueueService<CheckInTransacti
     recordEdited: boolean;
     originalGridData: GtType[];
     currentRecordIndex: number;
-    currentSelectedRecord: CurrentSelectedRecordType;
+    currentSelectedRecord: finlaInterface;
     preventDefaultGridData: GtPreventMaintenance[];
     gtSetup: GtType;
     gtPwAdmin: GtPwadmin;
@@ -144,8 +168,8 @@ export class CheckInTransactionDomain extends EventQueueService<CheckInTransacti
     invalidHeader: boolean;
     currentUserData: FindFormLoginIdDTO;
     transactionTreeData: TransactionListDTOExt;
-    originalTreeListData: GtType[];
-    selectedRows: SelectedRowsInterface[];
+    originalTreeListData: finlaInterface[];
+    selectedRows: finlaInterface[];
     header: FindFormLoginIdDTO;
     treeListContainer: GRID_CONTAINERS_GENERIC_NAMES;
     businessUnit: string;
@@ -157,10 +181,10 @@ export class CheckInTransactionDomain extends EventQueueService<CheckInTransacti
     commentsInMemoText: string;
     treeListComponent: TipTreeListComponent;
     selectAll: boolean
-    treeNodesByToolNum: Map<string, GtType>;
-    childList: Map<string, any[]>;
+    treeNodesByToolNum: Map<string, finlaInterface>;
+    childList: Map<string, finlaInterface[]>;
     parentIdExpr: string;
-    treeListConfig: TipTreeListConfig<GtType>;
+    treeListConfig: TipTreeListConfig<finlaInterface>;
     visited: Map<string, boolean>;
     currentSelectedKey: string;
     currentCustomerFindFormField: string;
@@ -201,8 +225,8 @@ export class CheckInTransactionDomain extends EventQueueService<CheckInTransacti
         this.gtLocationList = [];
         this.allAttachmentBarComponents = [];
         this.selectAll = false;
-        this.treeNodesByToolNum = new Map<string, GtType>();
-        this.childList = new Map<string, any[]>();
+        this.treeNodesByToolNum = new Map<string, finlaInterface>();
+        this.childList = new Map<string, finlaInterface[]>();
         this.parentIdExpr = "";
         this.visited = new Map<string, boolean>();
         this.currentSelectedKey = null;

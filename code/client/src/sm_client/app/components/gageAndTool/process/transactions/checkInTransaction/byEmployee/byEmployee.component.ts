@@ -4,7 +4,7 @@ import { CheckInTransactionService } from '../checkInTransaction.service';
 import { CheckInTransactionByEmployeeService } from './byEmployee.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { CheckInTransactionCommonController } from '../checkInTransactionCommon.controller';
-import { CheckInTransactionDomain } from '../checkInTransaction.domain';
+import { CheckInTransactionDomain, finlaInterface } from '../checkInTransaction.domain';
 import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/common/enums-angular';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { GetAssetStatusListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/getAssetStatusListRequestDTO.model';
@@ -49,9 +49,9 @@ export class CheckInTransactionByEmployeeComponent extends CheckInTransactionCom
         this.domain.originalTreeListData = [];
         this.domain.parentIdExpr = 'testStationNum';
         this.domain.selectedRows = [];
-        this.domain.treeNodesByToolNum = new Map<string, GtType>();
+        this.domain.treeNodesByToolNum = new Map<string, finlaInterface>();
         this.domain.statusList = [ 'OE' ];
-        this.domain.childList = new Map<string, any[]>();
+        this.domain.childList = new Map<string, finlaInterface[]>();
         this.domain.visited = new Map<string, boolean>();
         this.domain.header = {};
         this.domain.header = {

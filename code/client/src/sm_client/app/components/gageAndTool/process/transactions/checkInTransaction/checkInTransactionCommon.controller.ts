@@ -13,7 +13,7 @@ import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService
 import { showModal } from "src/sm_client/app/utils/htmlComponentUtils";
 import { isNullOrUndefined, objectIsEmpty } from "src/sm_client/app/utils/objectUtils";
 import { openMaintenanceDetails } from "../../../common/maintenanceDetails/maintenanceDetails.controller";
-import { CheckInTransactionDomain } from "./checkInTransaction.domain"
+import { CheckInTransactionDomain, CurrentSelectedRecordType, finlaInterface, SelectedRowsInterface } from "./checkInTransaction.domain"
 import { CheckInTransactionService } from "./checkInTransaction.service";
 
 @Injectable({
@@ -75,8 +75,8 @@ export class CheckInTransactionCommonController extends BaseComponentController 
     
     generateTree(): void {
         this.toolNumbers = this.domain.originalTreeListData.map(row => row.toolNum);
-        this.domain.treeNodesByToolNum = new Map<string, GtType>();
-        this.domain.childList = new Map<string, any[]>();
+        this.domain.treeNodesByToolNum = new Map<string, finlaInterface>();
+        this.domain.childList = new Map<string, finlaInterface[]>();
         this.domain.originalTreeListData.forEach(row => {
             row.parentIdExpr = this.toolNumbers.includes(row[this.domain.parentIdExpr]) ? row[this.domain.parentIdExpr] : null;
             this.domain.treeNodesByToolNum[row.toolNum] = row;
@@ -117,8 +117,8 @@ export class CheckInTransactionCommonController extends BaseComponentController 
         return lodash.isEqual(gridSelectedRows.sort(), this.domain.selectedRows.map(row => row.toolNum).sort());
     }
 
-    selectTreeListRows(list: GtType[]) {
-        let treeList: dxTreeList<string, boolean> = this.domain.treeListComponent.getTreeListInstance();
+    selectTreeListRows(list: finlaInterface[]) {
+        let treeList: dxTreeList = this.domain.treeListComponent.getTreeListInstance();
         treeList.selectRows(list.map(row => row.toolNum), false);
     }
 
@@ -126,7 +126,7 @@ export class CheckInTransactionCommonController extends BaseComponentController 
         this.domain.visited = new Map<string, boolean>();
     }
 
-    selectRowsRecursively(node: any, list: GtType[]) {
+    selectRowsRecursively(node: string, list: finlaInterface[]) {
         if (!this.domain.visited[node]) {
             this.domain.visited[node] = true;
             list.push(this.domain.treeNodesByToolNum[node]);
@@ -136,9 +136,9 @@ export class CheckInTransactionCommonController extends BaseComponentController 
         }
     }
 
-    sanitizeSelectedList(nodeList: GtType[]): any[] {
-        let visited: Map<string, boolean> = new Map<string, boolean>(); // TODO: check if this variable needs to be declared or not. update: no need, already declared in domain.
-        let selectedList: GtType[] = [];
+    sanitizeSelectedList(nodeList: finlaInterface[]): finlaInterface[] {
+        let visited: Map<string, boolean> = new Map<string, boolean>();
+        let selectedList: finlaInterface[] = [];
         nodeList.forEach(node => {
             if (!visited[node.toolNum]) {
                 selectedList.push(node);
@@ -158,8 +158,8 @@ export class CheckInTransactionCommonController extends BaseComponentController 
         this.domain.recordEdited = true;
     }
 
-    getTreeListConfig(columns: Array<TipTreeListColumn>): TipTreeListConfig<any>/* TODO: type check */ {
-        let treeListConfig: TipTreeListConfig<any>/* TODO: type check */ = TipTreeListComponent.getTreeListDefaultConfig();
+    getTreeListConfig(columns: Array<TipTreeListColumn>): TipTreeListConfig<finlaInterface> {
+        let treeListConfig: TipTreeListConfig<finlaInterface>/* TODO: type check */ = TipTreeListComponent.getTreeListDefaultConfig();
         treeListConfig.keyExpr = 'toolNum';
         treeListConfig.columns = columns;
         treeListConfig.parentIdExpr = 'parentIdExpr';
@@ -180,7 +180,7 @@ export class CheckInTransactionCommonController extends BaseComponentController 
         };
         treeListConfig.onSelectionChanged = (event) => {
             let selectedRowKeys: string[] = event.selectedRowKeys;
-            let selectedRows: GtType[] = [];
+            let selectedRows: finlaInterface[] = [];
             if (this.canCheckInPartialTransaction() && (lodash.size(event.currentSelectedRowKeys) == 0)) {
                 this.domain.selectedRows = event.selectedRowsData;
                 return;
