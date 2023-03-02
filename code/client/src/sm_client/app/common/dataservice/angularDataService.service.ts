@@ -2306,6 +2306,9 @@ import { PurchasingDetailUpdateRequestDTO } from './dto/purchasingDetailUpdateRe
 import { PurchasingDetailAuditTrailResponseDTO } from './dto/purchasingDetailAuditTrailResponseDTO.model';
 import { InspectionPlanRequestDTO } from './dto/inspectionPlanRequestDTO.model';
 import { InspectionPlanResponseDTO } from './dto/inspectionPlanResponseDTO.model';
+import { RiCustomDataSaveRequestDTO } from './dto/riCustomDataSaveRequestDTO.model';
+import { RiMasterSaveRequestDTO } from './dto/riMasterSaveRequestDTO.model';
+import { AssociatedInventoryResponseDTO } from './dto/associatedInventoryResponseDTO.model';
 
 
 const HTTP = new WeakMap();
@@ -9972,6 +9975,24 @@ export class AngularDataService {
     getInspectionPlans(params: InspectionPlanRequestDTO) {
         return this.doPut<InspectionPlanResponseDTO>('SupplierManagement/getInspectionPlans', params);
     }
+
+    getRiInstructionMemoText(params: InspectionMemoRequestDTO) {
+        return this.doPut<MemoResponseDTO>('RIInspection/memotext', params);
+    }
+
+    saveRiMaster(params: RiMasterSaveRequestDTO) {
+        return this.doPut<SuccessDTO>('ri/saveRiMaster', params);
+    }
+
+    saveCustomElementDataForRi(params: RiCustomDataSaveRequestDTO) {
+        return this.doPut<CustomElementSaveResponseDTO>('ri/dataCapture/saveData', params);
+    }
+
+    
+    validateInspectionCompleteForInventoryList(params: RiResultSaveRequestDTO) {
+        return this.doPut<AssociatedInventoryResponseDTO>("ri/validateInspectionCompleteForInventoryList", params);
+    }
+
 
 }
 

@@ -1,0 +1,550 @@
+<div class=" white-bk" style="padding:20px">
+    <div class="row" ng-hide="vm.instructionsExpanded">
+        <div class='col-xs-12'>
+            <tipgrid 
+                gridcontainer="vm.RICriteriaGridContainer" 
+                gridconfig="vm.RICriteriaGridConfig" 
+                results="vm.domain.RICriteriaListData"
+                stategenericname="vm.RICriteriaGenericName" 
+                selectedgridlayoutconfig="vm.selectedGridLayoutConfig[vm.RICriteriaGridContainer]"
+                lang="vm.vari[0]" 
+                securitygroups="vm.securityGroups" 
+                gridcanedit="vm.canEditCriteriaGridAndResults"
+                savestate= "vm.saveGridConfigOkClick"
+                deletestate= "vm.onGridConfigDeleteClick"
+                pagescope="vm">
+            </tipgrid>
+        </div>
+    </div>
+    <div style="display: flex; justify-content: center;" ng-hide="vm.instructionsExpanded">
+        <div>
+            <button class="btn" title="{{vm.vari[0].EXPAND}}" ng-click="vm.shrinkCriteriaGrid()"><span class="glyphicon glyphicon-arrow-up"></span></button>
+            <button class="btn" title="{{vm.vari[0].SHOW_ALL}}" ng-click="vm.expandCriteriaGrid()"><span class="glyphicon glyphicon-arrow-down"></span></button>
+        </div>
+    </div>
+</div>
+<div class="white-bk">
+    <div class="row">
+        <!-- <div class="col-xs-12  col-sm-12 col-md-6" ng-if="false-->
+        <!-- <div class="col-xs-12  col-sm-12 col-md-6" ng-show="this.domain.currentSelectedRICriteria.attachmentGrpViewable != 0">
+            <div style="height:200px;">  -->
+        <div class="col-xs-12  col-sm-12" ng-show="vm.domain.currentSelectedRICriteria.attachmentGrpViewable">
+        <!-- <div class="col-xs-12  col-sm-12"> -->
+                <!--image-->
+                <!--<div id="ipImageDiv" style='height:198px; overflow: hidden; width:100%'>-->
+                <div id="ipImageDiv" style='overflow: hidden;'>
+                    <div id='ipInspectionImageDiv' style='display:inline-block;'> 
+                        <img ng-src="data:image/*;base64,{{vm.domain.currentSelectedRICriteria.inspectionImage}}" id="ipInspectionImage" style="height: 300px;" />
+                    </div>
+                </div>
+            <!-- </div> -->
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-xs-12  col-sm-12 col-md-12">
+            <div class="row pull-right">
+                <button type="button" class="btn btn-default" ng-hide="vm.instructionsExpanded" ng-click="vm.expandInstructions();" style="pointer-events: auto;cursor:pointer"><i class="glyphicon glyphicon-fullscreen noMargin"></i></button>
+                <button type="button" class="btn btn-primary" ng-hide="!vm.instructionsExpanded" ng-click="vm.contractInstructions();" style="pointer-events: auto;cursor:pointer"><i class="glyphicon glyphicon-fullscreen noMargin"></i></button>
+            </div>
+            <div class="row">
+                <div class="col-sm-12">
+                    <label>{{ vm.vari[0].INSTRUCTIONS }}</label>
+                    <div id="instructionsContainer" dx-html-editor="vm.getEditorConfigForIns()"
+                    ng-focus="vm.helpModalListener(vm.vari[0].INSTRUCTIONS, 'Instructions', '779ff0cba865eb8af21e119c5acb1be4708ecfeb854897045cb087b2819ae09e:0')" ></div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-sm-12" style="height:24px;">
+                    <attachmentbar class="dropdown" settings="vm.instructionAttachSettings" save-parent="vm.saveInstructionsAttachments(attachmentGrp)"
+                    ng-focus="vm.helpModalListener(vm.vari[0].INSTRUCTIONS, 'Instructions', '779ff0cba865eb8af21e119c5acb1be4708ecfeb854897045cb087b2819ae09e:1')" >
+                    </attachmentbar>
+                </div>
+            </div>
+
+            <div class="row" ng-hide="vm.instructionsExpanded">
+                <div class="col-sm-12">
+                    <label>{{ vm.vari[0].RESULT }}</label>
+                    <div id="resultRemarksContainer" dx-html-editor="vm.getEditorConfigForResult()"
+                    ng-focus="vm.helpModalListener(vm.vari[0].RESULT, 'Results', '779ff0cba865eb8af21e119c5acb1be4708ecfeb854897045cb087b2819ae09e:2')" ></div>
+                </div>
+            </div>
+            <div class="row" ng-hide="vm.instructionsExpanded">
+                <div class="col-sm-12" style="height:24px;">
+                    <attachmentbar class="dropdown" settings="vm.resultAttachSettings" save-parent="vm.saveResultRemarksAttachments(attachmentGrp)"
+                    ng-focus="vm.helpModalListener(vm.vari[0].RESULT, 'Results', '779ff0cba865eb8af21e119c5acb1be4708ecfeb854897045cb087b2819ae09e:3')" >
+                    </attachmentbar>
+                </div>
+            </div>
+            <!-- Result/Traceability No. -->
+            <div ng-hide="vm.domain.riSetup.activateFaiRslt == 'F' || vm.instructionsExpanded">
+                <div class="row">
+                    <div ng-if = "vm.criteriaAccountabilityType == 'P'" class="col-sm-12">
+                        <label>{{vm.vari[0].FAI_CERT_CONFORMANCE_NO}}</label>
+                    </div>
+                    <div ng-if = "vm.criteriaAccountabilityType != 'P'" class="col-sm-12">
+                        <label>{{vm.vari[0].FAI_RESULTS}}</label>
+                    </div>
+                    <!-- <div class="col-sm-12">
+                        <label>{{vm.vari[0].RESULT_TRACEABILITY_NO}}</label>
+                    </div> -->
+                </div>
+                <div class="row">
+                    <div class="col-sm-12" id="traceabilityContainer">
+                        <input ng-disabled="vm.fieldReadOnly" class="form-control" id="resultTraceability" ng-model="vm.domain.currentSelectedRICriteria.faiResultTrace"
+                        ng-focus="vm.helpModalListener(vm.vari[0].RESULT_TRACEABILITY_NO, 'Result_Traceability_No', '779ff0cba865eb8af21e119c5acb1be4708ecfeb854897045cb087b2819ae09e:4')"/>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<div class="white-bk" ng-hide="vm.instructionsExpanded">
+    <div class="row">
+        <div class="col-md-12">
+            <!-- <button type="button" class="btn btn-md btn-sm btn-default" ng-click="vm.zoomOut()" ng-disabled="vm.zoom <= 1 || vm.inspectionImage == vm.transparentImage"><i class="fa fa-search-minus noMargin"></i></button>
+            <button type="button" class="btn btn-md btn-sm btn-default" ng-click="vm.zoomIn()" ng-disabled="vm.inspectionImage == vm.transparentImage"><i class="fa fa-search-plus noMargin"></i></button> -->
+            <button type="button" class="btn btn-md btn-primary" ng-disabled="vm.fieldReadOnly || vm.domain.riPwAdmin.insertCriteria == 'F'"  ng-click="vm.openInsertCriteria()">{{vm.vari[0].INSERT_CRITERIA}}</button>
+            <button type="button" class="btn btn-md btn-primary" ng-disabled="vm.fieldReadOnly || vm.domain.currentSelectedRICriteria.measurementType != 'V' || vm.domain.currentSelectedRICriteria.critType == 'X'" ng-click="vm.manageRows()">{{vm.vari[0].MANAGE_ROWS}}</button>
+            <button type="button" class="btn btn-md btn-primary" ng-disabled="vm.fieldReadOnly" ng-click="vm.createTimeStamp()">{{vm.vari[0].TIMESTAMP}}</button>
+            <button type="button" class="btn btn-md btn-primary" ng-disabled="vm.fieldReadOnly" ng-click="vm.openStandardRemarks()" style="width:130px">{{vm.vari[0].STANDARD_RESULT}}</button>
+            <button type="button" class="btn btn-md btn-primary" ng-disabled="vm.isCriteriaGridEmpty()" ng-click="vm.openAssetUsageEntryModal()">{{vm.vari[0].RECORD_TOOLS}}</button>
+            <button type="button" class="btn btn-md btn-primary" ng-if="vm.domain.riFirstArticle" ng-click="vm.faiDetailOpen()">{{vm.vari[0].FAI_DETAIL}}</button>
+            <button type="button" class="btn btn-md btn-primary" ng-disabled="vm.domain.currentSelectedRICriteria.toleranceType !='C' || vm.domain.currentSelectedRICriteria.measurementType !='V'" ng-click="vm.customDataCalc()" >{{vm.vari[0].CUSTOM}}</button>
+            <button class="btn btn-md btn-sm btn-primary" ng-hide="vm.domain.riSetup.enableIpCriteriaImport === 'F' || vm.domain.riPwAdmin.allowIpResultsImport === 'F'" ng-disabled="vm.fieldReadOnly || !vm.domain.currentSelectedRICriteria.inspStatus == 'S'" ng-click="vm.importRiCriteriaResults()">{{vm.vari[0].IMPORT_CRITERIA_RESULTS}}</button>
+            <button class="btn btn-md btn-sm btn-primary" ng-disabled="vm.fieldReadOnly || vm.disableMachineButton('inspCriteria')"
+                    ng-click="vm.machine('inspCriteria')" ng-hide = !vm.hideAcceptForMachine()> {{ vm.vari[0].MACHINE }}</button>
+            <button class="btn btn-md btn-sm btn-primary" ng-hide = "vm.hideAcceptForMachine()" ng-click="vm.acceptPolingValueForMachineFunction()"> {{ vm.vari[0].ACCEPT }}</button>
+            <button class="btn btn-md btn-sm btn-primary" ng-attr-title="{{vm.vari[0].VIEW_OVERRIDE}}" ng-click="vm.openSkillLevelOverride()" ng-disabled="!vm.domain.currentSelectedRICriteria">{{vm.vari[0].VIEW_OVERRIDE}}</button>
+        </div>
+    </div>
+</div>
+
+
+<!-- FAI DETAIL -->
+<div class="modal" id="faiDetailModal" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="width: 500px">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title text-center">{{vm.vari[0].FAI_COMPLETE_INFO}}</h5>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="row">
+                            <div class="col-sm-4" align="right">
+                                <label>{{vm.vari[0].FAI_COMPLETE}}</label>
+                            </div>
+                            <div class="col-sm-3">
+                                <input type="checkbox" ng-model="vm.domain.riFirstArticle.faiComplete" ng-true-value="'T'"
+                                    ng-false-value="'F'" ng-disabled="true"/>
+                            </div>
+                        </div>
+                        <br />
+                        <div class="row">
+                            <div class="col-sm-4" align="right">
+                                <label>{{vm.vari[0].PART_TYPE}}</label>
+                            </div>
+                            <div class="col-sm-8">
+                                <select readonly ng-model="vm.domain.riFirstArticle.partType" class="form-control" ng-options="temp.id as temp.name for temp in vm.faiPartTypes"
+                                ng-focus="vm.helpModalListener(vm.vari[0].PART_TYPE, 'Part_Type', '779ff0cba865eb8af21e119c5acb1be4708ecfeb854897045cb087b2819ae09e:5')"></select>
+                            </div>
+                        </div>
+                        <br />
+                        <div class="row">
+                            <div class="col-sm-4" align="right">
+                                <label>{{vm.vari[0].FAI_TYPE}}</label>
+                            </div>
+                            <div class="col-sm-8">
+                                <select readonly ng-model="vm.domain.riFirstArticle.faiType" class="form-control" ng-options="temp.id as temp.name for temp in vm.faiFaiTypes"
+                                ng-focus="vm.helpModalListener(vm.vari[0].FAI_TYPE, 'FAI_Type', '779ff0cba865eb8af21e119c5acb1be4708ecfeb854897045cb087b2819ae09e:6')" ></select>
+                            </div>
+                        </div>
+                        <br />
+                        <div class="row">
+                            <div class="col-sm-4" align="right">
+                                <label>{{vm.vari[0].FAI_SUPPLIER}}</label>
+                            </div>
+                            <div class="col-sm-8">
+                                <input readonly type="text" class="form-control" ng-model="vm.domain.riFirstArticle.vnumber" maxlength="30"
+                                ng-focus="vm.helpModalListener(vm.vari[0].FAI_SUPPLIER, 'FAI_SUPPLIER', '779ff0cba865eb8af21e119c5acb1be4708ecfeb854897045cb087b2819ae09e:7')" >
+                            </div>
+                        </div>
+                        <br />
+                        <div class="row">
+                            <div class="col-sm-4" align="right">
+                                <label>{{vm.vari[0].SITE_CODE}}</label>
+                            </div>
+                            <div class="col-sm-8">
+                                <input readonly ng-model="vm.domain.riFirstArticle.siteCode" class="form-control"
+                                ng-focus="vm.helpModalListener(vm.vari[0].SITE_CODE, 'Site_Code', '779ff0cba865eb8af21e119c5acb1be4708ecfeb854897045cb087b2819ae09e:8')"/>
+                            </div>
+                        </div>
+                        <br />
+                        <div class="row">
+                            <div class="col-sm-4" align="right">
+                                <label>{{vm.vari[0].PO_NUMBER}}</label>
+                            </div>
+                            <div class="col-sm-8">
+                                <input readonly type="text" class="form-control" ng-model="vm.domain.riFirstArticle.poNumber" maxlength="20"
+                                ng-focus="vm.helpModalListener(vm.vari[0].PO_NUMBER, 'PO_Number', '779ff0cba865eb8af21e119c5acb1be4708ecfeb854897045cb087b2819ae09e:9')" >
+                            </div>
+                        </div>
+                        <br />
+                        <div class="row">
+                            <div class="col-sm-4" align="right">
+                                <label>{{vm.vari[0].PO_LINE_NUMBER}}</label>
+                            </div>
+                            <div class="col-sm-8">
+                                <input readonly type="text" validate-number class="form-control" ng-model="vm.domain.riFirstArticle.poLine" maxlength="20"
+                                ng-focus="vm.helpModalListener(vm.vari[0].PO_LINE_NUMBER, 'PO_Line_Number', '779ff0cba865eb8af21e119c5acb1be4708ecfeb854897045cb087b2819ae09e:10')" >
+                            </div>
+                        </div>
+                        <br />
+                        <div class="row">
+                            <div class="col-sm-4" align="right">
+                                <label>{{vm.vari[0].FAI_PARTIAL_REASON}}</label>
+                            </div>
+                            <div class="col-sm-8">
+                                <input readonly id="faiPartialReason" type="text" class="form-control" ng-model="vm.domain.riFirstArticle.reason"
+                                    maxlength="30" ng-focus="vm.helpModalListener(vm.vari[0].FAI_PARTIAL_REASON, 'Reason_for_Partial_FAI', '779ff0cba865eb8af21e119c5acb1be4708ecfeb854897045cb087b2819ae09e:11')" >
+                            </div>
+                        </div>
+                        <br/>
+                        <div style="margin-top:5px; margin-bottom:5px;">
+                            <div class="row">
+                                <div class="col-sm-12">
+                                    <label>{{ vm.vari[0].SCOPE_FAI }}</label>
+                                    <!-- <textarea readonly id="" name="" ng-model="vm.faiTextArea" class="form-control" style="height:100px"></textarea> -->
+                                    <div id="faiTextArea" dx-html-editor="vm.getEditorConfig()"
+                                    ng-focus="vm.helpModalListener(vm.vari[0].SCOPE_FAI, 'SCOPE_FAI', '779ff0cba865eb8af21e119c5acb1be4708ecfeb854897045cb087b2819ae09e:12')" ></div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-sm-12" style="height:24px;">
+                                    <attachmentbar readonly class="dropdown" settings="vm.faiAttachSettings"
+                                    ng-focus="vm.helpModalListener(vm.vari[0].SCOPE_FAI, 'SCOPE_FAI', '779ff0cba865eb8af21e119c5acb1be4708ecfeb854897045cb087b2819ae09e:13')" >
+                                    </attachmentbar>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-12" ng-if="vm.domain.currentSelectedRI.isSerialized == 'T' || vm.domain.currentSelectedRI.isLotSerial == 'T'">
+                        <tipgrid gridcontainer="vm.riFaiDetaukGridContainer" gridconfig="vm.riFaiDetailGridConfig" results="vm.domain.riFirstArticleTransact"></tipgrid>
+                    </div>
+                </div>
+                <br />
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal">{{vm.vari[0].OK}}</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Insert Criteria -->
+<div class="modal" id="riInsertCriteria" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">{{vm.vari[0].MAINTAIN_UNPLANNED_INSERTION_OF_ADDITIONAL_CRITERIA}}</h5>
+            </div>
+            <div class="modal-body">
+                <div class="row margin-btn-rows" style="text-align: center">
+                    <button type="button" class="btn btn-primary" ng-click="vm.insertCriteriaType(false)" ng-attr-title="{{vm.vari[0].INSERT_BLANK }}" style="width: 150px">
+                        {{vm.vari[0].INSERT_BLANK }}
+                    </button>
+                    <button type="button" class="btn btn-primary" ng-click="vm.insertCriteriaType(true)" ng-attr-title="{{vm.vari[0].INSERT_COMMON }}" style="width: 150px">
+                        {{vm.vari[0].INSERT_COMMON }}
+                    </button>
+                    <button type="button" data-dismiss="modal" class="btn btn-primary" ng-click="vm.deleteCriteria()"
+                        ng-hide="vm.domain.currentSelectedRICriteria.critType != 'X' && vm.domain.currentSelectedRICriteria.critType != 'I'" ng-attr-title="{{vm.vari[0].DELETE_INSERTED }}" style="width: 150px">
+                        {{vm.vari[0].DELETE_INSERTED }}
+                    </button>
+                    <div style="margin-top: 5px; margin-bottom: 5px">
+                        <button type="button" class="btn btn-primary" ng-click="vm.editCriteria(true)" ng-hide="vm.domain.currentSelectedRICriteria.critType != 'X'"
+                            ng-attr-title="{{vm.vari[0].EDIT_INSERTED }}" style="width: 150px">
+                            {{vm.vari[0].EDIT_INSERTED }}
+                        </button>
+                        <button type="button" class="btn btn-primary" ng-click="vm.editCriteria(false)" ng-hide="vm.domain.currentSelectedRICriteria.critType != 'X'"
+                            ng-attr-title="{{vm.vari[0].INSERTED_CRITERIA_INSTRUCTION }}">
+                            {{vm.vari[0].INSERTED_CRITERIA_INSTRUCTION }}
+                        </button>
+                    </div>
+                </div>
+                <div ng-hide="vm.insertCriteriaObj.insertCommon != true">
+                    <div class="row">
+                        <div class="col-sm-12 has-feedback">
+                            <label>{{vm.vari[0].COMMON_CRITERIA }}</label>
+                            <input type="text" ng-model="vm.insertCriteriaObj.commonCriteria" class="form-control"  name="none" autocomplete="off"
+                            ng-focus="vm.helpModalListener(vm.vari[0].COMMON_CRITERIA, 'Common_Criteria_Code', '779ff0cba865eb8af21e119c5acb1be4708ecfeb854897045cb087b2819ae09e:14')" />
+                            <span ng-click="vm.findFormCommonCrit()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
+                                class="form-control-feedback"><i class="fa fa-ellipsis-v" /></span>
+                        </div>
+                    </div>
+                </div>
+                <div ng-hide="vm.insertCriteriaObj.insertBlank != true">
+                    <div class="row">
+                        <div class="col-sm-12">
+                            <label>{{vm.vari[0].DESCRIPTION}}</label>
+                            <input type="text" maxlength="30" ng-model="vm.insertCriteriaObj.blankCriteria" class="form-control"  name="none" autocomplete="off"
+                            ng-focus="vm.helpModalListener(vm.vari[0].DESCRIPTION, 'Description', '779ff0cba865eb8af21e119c5acb1be4708ecfeb854897045cb087b2819ae09e:15')" />
+                        </div>
+                    </div>
+                </div>
+                <!-- Blank Criteria -->
+                <div ng-hide="vm.insertCriteriaObj.editBlank != true">
+                    <div class="row">
+                        <div class="col-sm-12">
+                            <label>{{vm.vari[0].DESCRIPTION}}</label>
+                            <input type="text" maxlength="30" ng-model="vm.insertCriteriaObj.blankDescription" class="form-control"  name="none" autocomplete="off"
+                            ng-focus="vm.helpModalListener(vm.vari[0].DESCRIPTION, 'Description', '779ff0cba865eb8af21e119c5acb1be4708ecfeb854897045cb087b2819ae09e:16')" />
+                        </div>
+                    </div>
+                </div>
+                <div ng-hide="vm.insertCriteriaObj.editInstructions != true">
+                    <div class="row">
+                        <div class="col-sm-12">
+                            <label>{{vm.vari[0].INSTRUCTIONS}}</label>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-12" id="resultInstructionsContainer">
+                            <textarea id="instructionsMemo" ng-readonly='false'
+                                ng-model="vm.instructionsEditMemo" class="form-control textarea-smaller" rows="5"
+                                ng-focus="vm.helpModalListener(vm.vari[0].INSTRUCTIONS, 'Instructions', '779ff0cba865eb8af21e119c5acb1be4708ecfeb854897045cb087b2819ae09e:17')"></textarea>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-12">
+                            <attachmentbar settings="vm.instructionEditAttachSettings"  save-parent="vm.saveEditInstructionsAttachments(attachmentGrp)"
+                            ng-focus="vm.helpModalListener(vm.vari[0].INSTRUCTIONS, 'Instructions', '779ff0cba865eb8af21e119c5acb1be4708ecfeb854897045cb087b2819ae09e:18')"></attachmentbar>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].CANCEL }}">
+                    <div class="fixed-length">{{vm.vari[0].CANCEL }}</div>
+                </button>
+                <button type="button" class="btn btn-primary" ng-click="vm.insertCriteriaDone()" ng-disabled="!vm.insertCriteriaObj.commonCriteria && !vm.insertCriteriaObj.blankCriteria && !vm.insertCriteriaObj.blankDescription && !vm.instructionsEditMemo"
+                    data-dismiss="modal" ng-attr-title="{{vm.vari[0].DONE }}">
+                    <div class="fixed-length">{{vm.vari[0].DONE }}</div>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Manage Row Modal -->
+<div class="modal" id="riInspectManageRows" tabindex="-1" role="dialog">
+    <div class="modal-dialog modal-sm" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+
+                <h4 class="modal-title text-center" ng-attr-title="{{vm.vari[0].MANAGE_ROWS_TO_RECORD }}">
+                    <div class="fixed-length">{{ vm.vari[0].MANAGE_ROWS_TO_RECORD }}</div>
+                </h4>
+
+                <h4 class="modal-title text-center" ng-attr-title="{{vm.vari[0].VARIABLE_DATA }}">
+                    <div class="fixed-length">{{ vm.vari[0].VARIABLE_DATA }}</div>
+                </h4>
+
+            </div>
+            <div class="modal-body text-center">
+                <div class="row">
+                    <div class="col-sm-12">
+                        <button type="button" class="btn btn-primary center-block" type="submit" ng-click="vm.addMeasurement()" style="width: 200px"
+                            data-dismiss="modal" ng-attr-title="{{vm.vari[0].ADD_ADDITIONAL_ROW }}">
+                            {{ vm.vari[0].ADD_ADDITIONAL_ROW}}
+                        </button>
+                    </div>
+                </div>
+                </br>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <button type="button" class="btn btn-primary center-block" type="submit" ng-click="vm.addRemainingMeasureRows()" style="width: 200px"
+                            data-dismiss="modal" ng-attr-title="{{vm.vari[0].ADD_ALL_ADDITIONAL }}">
+                            {{ vm.vari[0].ADD_ALL_ADDITIONAL }}
+                        </button>
+                    </div>
+                </div>
+                </br>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <button type="button" class="btn btn-primary center-block" type="submit" ng-click="vm.deleteMeasurement()" style="width: 200px"
+                            data-dismiss="modal" ng-attr-title="{{vm.vari[0].REMOVE_ADDED_ROW }}">
+                            {{ vm.vari[0].REMOVE_ADDED_ROW }}
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary center-block" data-dismiss="modal" ng-attr-title="{{vm.vari[0].CANCEL }}">
+                    <div class="fixed-length" style="width: 60px;">{{ vm.vari[0].CANCEL }}</div>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Warning YES/NO Ip Inspect message -->
+<div class="modal2" id="riInspectInspectOk" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;">
+                {{vm.ipInspectInspectMessage}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" ng-click="vm.modalContinue()">{{vm.vari[0].YES}}</button>
+                <button type="button" class="btn btn-primary" ng-click="vm.modalClickNo()">{{vm.vari[0].NO}}</button>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Warning message -->
+<div class="modal" id="riInspectInspectWarn" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;">
+                {{vm.ipInspectInspectMessage}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-dismiss="modal">{{vm.vari[0].OK}}</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Common Criteria Find Form -->
+<tipcommoncriteriafindform lang='vm.vari[0]' pagescope='vm' ng-if="vm.findFormLoaded.tipcommoncriteriafindform"></tipcommoncriteriafindform>
+<tipmemotextfindform lang='vm.vari[0]' pagescope='vm' ng-if="vm.findFormLoaded.tipmemotextfindform"></tipmemotextfindform>
+<tipinfodrilldownform lang='vm.vari[0]' pagescope='vm' ng-if="vm.findFormLoaded.tipinfodrilldownform"></tipinfodrilldownform>
+<tipskillvalidation lang='vm.vari[0]' pagescope='vm' ng-if="vm.findFormLoaded.tipskillvalidation"></tipskillvalidation>
+<tipskillleveloverridemodal lang='vm.vari[0]' pagescope='vm' ng-if="vm.findFormLoaded.tipskillleveloverridemodal"></tipskillleveloverridemodal>
+
+<!-- Custom Modal -->
+<div class="modal" id="riCustomModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 5px; margin-bottom: 5px">
+        <div class="modal-content" style="width: 1000px;">
+            <div class="modal-header">
+                <div class="row">
+                    <div class = "col-md-3">
+                        <h4 class="modal-title text-center" ng-attr-title="{{vm.vari[0].CUSTOM_DATA_CALCULATION }}"><div class="fixed-length">{{ vm.vari[0].CUSTOM_DATA_CALCULATION }}</div></h4>
+                    </div>
+                    <div class = "col-md-2">
+                        <label>{{vm.vari[0].CHARACTERISTIC_DESCRIPTION}}</label>
+                        <div class="row">
+                            <div class="col-sm-12">
+                                <input type="text" class="form-control" readonly ng-model="vm.critCodeDesc"  name="none" autocomplete="off"
+                                ng-focus="vm.helpModalListener(vm.vari[0].CHARACTERISTIC_DESCRIPTION, 'Description', '779ff0cba865eb8af21e119c5acb1be4708ecfeb854897045cb087b2819ae09e:20')" />
+                            </div>
+                        </div>
+                    </div>
+                    <div class = "col-md-2">
+                        <button class="btn btn-md btn-sm btn-primary" ng-disabled="vm.disableMachineButton('customDataCalc')" ng-click="vm.machine('customDataCalc')" ng-hide = !vm.hideAcceptForMachine()> {{ vm.vari[0].MACHINE_DATA }}</button>
+                        <button class="btn btn-md btn-sm btn-primary" ng-hide = "vm.hideAcceptForMachine()" ng-click="vm.acceptPolingValueForMachineFunction()"> {{ vm.vari[0].ACCEPT }}</button>
+                    </div>
+                    <div class = "col-mid-5">
+                        <button class="btn" ng-attr-title="{{vm.vari[0].BEGINNING}}" ng-disabled="vm.disableBackCustom()" ng-click="vm.goFirstCustom()">
+                            <i class="glyphicon glyphicon-step-backward noMargin"></i>
+                        </button>
+                        <button class="btn" ng-attr-title="{{vm.vari[0].BACK}}" ng-disabled="vm.disableBackCustom()" ng-click="vm.goBackCustom()">
+                            <i class="glyphicon glyphicon-backward noMargin"></i>
+                        </button>
+                        <button class="btn" ng-attr-title="{{vm.vari[0].FORWARD}}" ng-disabled="vm.disableForwardCustom()" ng-click="vm.goForwardCustom()">
+                            <i class="glyphicon glyphicon-forward noMargin"></i>
+                        </button>
+                        <button class="btn" ng-attr-title="{{vm.vari[0].END}}" ng-disabled="vm.disableForwardCustom()" ng-click="vm.goLastCustom()">
+                            <i class="glyphicon glyphicon-step-forward noMargin"></i>
+                        </button>
+                        <button class="btn" title="Save" ng-disabled="!vm.editCustomDataRow" ng-click="vm.saveCustomDataChanges()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+                        <button class="btn" title="Cancel" ng-disabled="!vm.editCustomDataRow" ng-mousedown="vm.cancelCustomDataChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
+                        <button type="button" class="btn btn-primary center-block" ng-attr-title="{{vm.vari[0].OK }}" ng-click = "vm.customModalClickOk()"><div class="fixed-length" style="width: 60px;">{{ vm.vari[0].OK }}</div></button>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-body">
+                <tipgrid gridcontainer="vm.customDataCalcGridContainer"
+                    gridconfig="vm.customDataCalcGridConfig"
+                    results="vm.customDataCalcGridData"
+                    lang= "vm.vari[0]"
+                    pagescope= "vm">
+                </tipgrid>
+            </div>
+            <div class="modal-footer"></div>
+        </div>
+    </div>
+</div>
+
+<!-- Machine Data Modal -->
+<div class="modal" id="riMachineModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel" width="20%">
+    <div class="modal-dialog" role="document" style="margin-top: 5px; margin-bottom: 5px">
+        <div class="modal-content" >
+            <div class="modal-header">
+                <div class="row">
+                    <h4 class="modal-title text-center" ng-attr-title="{{vm.vari[0].MACHINE_DATA_CAPTURE }}"><div class="fixed-length">{{ vm.vari[0].MACHINE_DATA_CAPTURE }}</div></h4>
+                </div>
+
+            </div>
+            <div class="modal-body">
+                <label>{{ vm.vari[0].RETRIEVAL_METHOD }}</label>
+                <div class="tipitem margin-betn-divs">
+                    <div class="col-sm-4" >
+                        <label class="fixed-length">
+                            <input type="radio" ng-disabled="true" ng-model="vm.currentCritCodeMachineDataRetrievalMethod" value="S" > {{ vm.vari[0].STATIC }}
+                        </label>                
+                    </div>
+                    <div class="col-sm-4" >
+                        <label class="fixed-length">
+                            <input type="radio" ng-disabled="true" ng-model="vm.currentCritCodeMachineDataRetrievalMethod" value="P"> {{ vm.vari[0].POLLING }}
+                        </label>                
+                    </div>
+                    <div class="col-sm-4" >
+                        <label class="fixed-length">
+                            <input type="radio" ng-disabled="true" ng-model="vm.currentCritCodeMachineDataRetrievalMethod" value="A"> {{ vm.vari[0].AUTO_ACCEPT }}
+                        </label>                
+                    </div>
+                </div>
+                <div>
+                    <label class="wrap-lablel">{{ vm.vari[0].DEVICE_ID }}</label>
+                    <input type="text" ng-model="vm.currentCritCodeDeviceId" ng-change="vm.dataChanged()" class="form-control" capitalize="true"/>
+                </div>
+                <div ng-if="vm.customDataMachineFunctioning">
+                    <label class="wrap-lablel">{{ vm.vari[0].VARIABLE_ACTUAL }}</label>
+                    <input id ="machineVariableActual" type="number" ng-model="vm.machineVariableActual" class="form-control" readonly/>
+                </div>
+                <div ng-if="vm.customDataMachineFunctioning">
+                    <div class="col-md-4">
+                    </div>
+                    <div class="col-md-4 text-center" style="margin-top: 10px;">
+                        <button type="button" class="btn btn-primary center-block" ng-attr-title="{{vm.vari[0].OBTAIN}}" ng-click="vm.initiateMachineFunction()"
+                        ng-disabled="(vm.currentCritCodeDeviceId == null || vm.currentCritCodeDeviceId.length == 0)"><div class="fixed-length" style="width: 60px;">{{ vm.vari[0].OBTAIN }}</div></button>
+                    </div>
+                    <div class="col-md-4">
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <div class = "row">
+                    <div class = "col-md-3">
+                    </div>
+                    <div class="col-md-2">
+                        <button type="button" class="btn btn-primary center-block" ng-attr-title="{{vm.vari[0].OK }}" ng-click = "vm.machineDataPromptClickOk()" ng-disabled = "vm.disableMachineDataPromptOk()"><div class="fixed-length" style="width: 60px;">{{ vm.vari[0].OK }}</div></button>
+                    </div>
+                    <div class="col-md-2"></div>
+                    <div class ="col-md-2">
+                        <button type="button" class="btn btn-primary center-block" ng-attr-title="{{vm.vari[0].CANCEL}}" ng-click="vm.machineModalClickCancel()" data-dismiss="modal"><div class="fixed-length" style="width: 60px;">{{ vm.vari[0].CANCEL }}</div></button>
+                    </div>
+                    <div class = "col-md-3">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<tipcritrecmeasurementspopup lang='vm.vari[0]' pagescope='vm'></tipcritrecmeasurementspopup>
+<tipcritassetusageentry lang='vm.vari[0]' pagescope='vm'></tipcritassetusageentry>

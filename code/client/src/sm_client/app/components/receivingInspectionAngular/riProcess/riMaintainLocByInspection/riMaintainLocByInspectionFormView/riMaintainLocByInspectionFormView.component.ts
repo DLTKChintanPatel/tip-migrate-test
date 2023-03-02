@@ -1,0 +1,149 @@
+// LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
+import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import DataService from '../../../../../common/dataservice/dataService';
+import { UIRouter } from '@uirouter/angular';
+import { RiMaintainLocByInspectionFormViewService } from './riMaintainLocByInspectionFormView.service';
+import { RiMaintainLocByInspectionDomain } from '../riMaintainLocByInspection.domain';
+import MessageDialogBoxService from '../../../../messageDialogBox/messageDialogBox.service';
+import { GenericCodeMaintenanceFormViewComponent } from '../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
+import BaseComponentController from '../../../../baseComponent.controller';
+import $log from 'hlog';
+import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { MESSAGE_DIALOG_BOX } from '../../../../common/enums-angular';
+import {LocationFindFormComponent} from "../../../../common/findFormAngular/locationFindForm/locationFindForm.component";
+import {WarehouseFindFormComponent} from "../../../../common/findFormAngular/warehouseFindForm/warehouseFindForm.component";
+import {RiRecordLocationUpdateRequestDTO} from "../../../../../common/dataservice/dto/riRecordLocationUpdateRequestDTO.model";
+
+@Component({
+    selector: 'ri-maintain-loc-by-inspection-form-view',
+    templateUrl: './riMaintainLocByInspectionFormView.html'
+})
+export class RiMaintainLocByInspectionFormView extends BaseComponentController implements OnInit, OnDestroy {
+    riMaintainLocByInspectionFormViewService: RiMaintainLocByInspectionFormViewService;
+    dataService: DataService;
+    domain: RiMaintainLocByInspectionDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    uiRouter: UIRouter;
+    newRiMaintainLocByInspectionRecord: any;
+    record: any;
+    vari: any[];
+    readOnly: boolean;
+
+    locationMRUValues: string[];
+    warehouseMRUValues: string[];
+
+    @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
+    @ViewChild(LocationFindFormComponent) locationFindFormComponent: LocationFindFormComponent;
+    @ViewChild(WarehouseFindFormComponent) warehouseFindFormComponent: WarehouseFindFormComponent;
+
+    constructor(riMaintainLocByInspectionFormViewService: RiMaintainLocByInspectionFormViewService, dataService: DataService,
+        riMaintainLocByInspectionDomain: RiMaintainLocByInspectionDomain, messageDialogBoxService: MessageDialogBoxService,
+        uiRouter: UIRouter, tipSharedService: TipSharedService) {
+        super("riMaintainLocByInspectionFormView", dataService, uiRouter, riMaintainLocByInspectionDomain, tipSharedService);
+
+        this.riMaintainLocByInspectionFormViewService = riMaintainLocByInspectionFormViewService;
+        this.domain = riMaintainLocByInspectionDomain;
+        this.dataService = dataService;
+        this.messageDialogBoxService = messageDialogBoxService;
+        this.record = {};
+    }
+
+    ngOnInit(): void {
+        super.onInit();
+        this.locationMRUValues = this.dataService.getMRUList('locationMRU');
+        this.warehouseMRUValues = this.dataService.getMRUList('warehouseMRU');
+    }
+
+    ngOnDestroy(): void {
+        super.onDestroy();
+    }
+
+    saveData() {
+        this.updateMRUs();
+        let params : RiRecordLocationUpdateRequestDTO = {
+            "risn":         this.domain.currentSelectedRecord.risn,
+            "businessUnit": this.domain.currentSelectedRecord.businessUnit,
+            "location":     this.record.location,
+            "warehouse":    this.record.warehouse
+        };
+        this.riMaintainLocByInspectionFormViewService.updateRiRecordLocation( params )
+            .subscribe( data => {
+                if (data.message) {
+                    this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK)
+                } else {
+                    let riMaintainLocByInsp = data.riMaintainLocByInsp;
+                    this.codeMaintenanceFormViewComponent.updateRecordInGrid(riMaintainLocByInsp, this.filterBy.bind(this));
+                    this.codeMaintenanceFormViewComponent.changeRecordTo(riMaintainLocByInsp);
+                    this.domain.clearFlags();
+                }
+            } );
+    }
+
+    updateMRUs () {
+        if (this.domain.queryData.location) {
+            this.dataService.addMRUEntry('locationMRU', this.domain.queryData.location);
+        }
+        if (this.domain.queryData.warehouse) {
+            this.dataService.addMRUEntry('warehouseMRU', this.domain.queryData.warehouse);
+        }
+    }
+
+
+    /**
+    * The method that is used to filter the record which has been just saved from the grid lists.
+    * @param  record  the record which has been just saved
+    * @param  item  each item in gridList
+    * example for country code commented.
+    */
+    filterBy(record, item) {
+        return item.risn == record.risn;
+    }
+
+
+    cleanup(eventType, transitionInfo?) {
+        $log.info("cleanup eventType =" + eventType);
+        switch (eventType) {
+            case "stateChange":
+                super.cleanup()
+                $log.info("goingtostate=", transitionInfo.goingToState);
+                if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
+                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
+                    return false;
+                }
+                break;
+            case "unloadHandler":
+            case "tip:logout":
+                super.cleanup(eventType);
+                break;
+        }
+        return true;
+    }
+
+    recordChanged(record: any) {
+        this.record = record;
+        this.readOnly = this.domain.isViewOnly() || (objectIsEmpty(record) && !this.domain.isNewRecord()) || this.record.businessUnit != this.userData.businessUnit;
+    }
+
+    openLocationFindForm() {
+        let findFormParams = {
+            moduleType: "RI"
+        }
+        this.locationFindFormComponent.showFindForm(findFormParams);
+    }
+
+    openWarehouseFindForm() {
+        this.warehouseFindFormComponent.showFindForm();
+    }
+
+    locationFindFormGridClickOK(rowData) {
+        this.record.location = rowData[0].locateCode;
+        this.codeMaintenanceFormViewComponent.valueChanged();
+    }
+
+    wareHouseFindFormGridClickOK(rowData) {
+        this.record.warehouse = rowData[0].warehouse;
+        this.codeMaintenanceFormViewComponent.valueChanged();
+    }
+}

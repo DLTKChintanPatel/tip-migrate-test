@@ -1,0 +1,65 @@
+<!--Traceable Element Select model -->
+<div class="modal" id="riTraceableElementSelectId" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog;tab-pane" role="document" style="margin-top: 160px;margin-left: 15%; margin-right: 15%; margin-bottom: 10px">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="row text-center">
+                    <span>{{vm.vari[0].TRACEABLE_ELEMENT_SELECT}}</span>
+                </div>
+            </div>
+            <div class="modal-header">
+                <div class="row">
+                    <div class="col-sm-10">
+                        <fieldset class="scheduler-border">
+                        <legend class="scheduler-border"> {{vm.vari[0].CHOOSE_A_LOT_CODE_COMBINATION_TO_ADD_SERIAL_NUMBERS}} </legend>
+                            <div class="col-sm-12">
+                                <div class="col-sm-2">
+                                    <label>{{vm.vari[0].LOT_CODE}}</label>
+                                </div>
+                                <div class="col-sm-3">
+                                    <input type="text" ng-disabled="true" class="form-control input-sm uppercase" ng-model="vm.lotCode" autocomplete="off"/>
+                                </div>
+                                <div class="col-sm-2">
+                                    <label>{{vm.vari[0].DATE_CODE}}</label>
+                                </div>
+                                <div class="col-sm-3">
+                                    <input type="text" ng-disabled="true" class="form-control input-sm uppercase" ng-model="vm.dateCode" autocomplete="off"/>
+                                </div>
+                                <div class = "col-sm-2">
+                                    <button type="button" class="btn btn-md btn-sm btn-primary" ng-click="vm.openAddOrRemoveSerialModal()">{{vm.vari[0].ADDREMOVE_SN}}</button>
+                                </div>
+                            </div>
+                        </fieldset>
+                    </div>
+                    <div class="col-sm-2">
+                        <div class="pull-right">
+                            <button class="btn btn-md btn-sm btn-primary" ng-click="vm.clickOk()">{{vm.vari[0].OK}}</button>
+                            <button class="btn btn-md btn-sm btn-primary" ng-click="vm.clickCancel()">{{vm.vari[0].CANCEL}}</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-body">
+                <div class="container-fluid white-bk">
+                    <div class="row">
+                        <div class="col-xs-12">
+                            <tipgrid 
+                                gridcontainer="vm.riTraceableElementSelectGridContainer" 
+                                gridconfig="vm.riTraceableElementSelectGridConfig" 
+                                results="vm.riTraceableSelectGridData"
+                                stategenericname="vm.riTraceableElementSelectGridGenericName"
+                                selectedgridlayoutconfig="vm.selectedGridLayoutConfig[vm.riTraceableElementSelectGridContainer]" 
+                                lang="vm.vari[0]"
+                                securitygroups="vm.securityGroups" 
+                                savestate="vm.saveGridConfigOkClick"
+                                deletestate="vm.onGridConfigDeleteClick"
+                                pagescope="vm">
+                            </tipgrid>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+

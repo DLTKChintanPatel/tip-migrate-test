@@ -1,0 +1,868 @@
+<div class="page-bar">
+    <ul class="page-breadcrumb">
+        <li>
+            <a ui-sref="app.dashboard">{{vm.vari[0].HOME}}</a>
+            <i class="fa fa-circle"></i>
+        </li>
+        <li>
+            <a ui-sref="app.receivinginspection.receivinginspectionlist">{{vm.vari[0].RECEIVING_INSPECTION}}</a>
+        </li>
+    </ul>
+</div>
+
+<div class="header-contents" style="margin: 0px;">
+    <div class="hidden-xs" style="display: inline-block;">
+        <span class="left-menu-icon">
+            <img src="images/icons/black_icons/receiving_inspection_black.png" title="{{vm.vari[0].RECEIVING_INSPECTION}}">
+        </span>
+    </div>
+    
+    <!-- <div class="hidden-xs" style="display: inline-block;" ng-attr-title="{{vm.vari[0].RECEIVER_NUMBER}}">{{vm.vari[0].RECEIVER_NUMBER}}
+        : &nbsp;</div>
+    <div class="blue-text" style="max-width: 30em; display: inline-block;" ng-attr-title="{{vm.domain.currentSelectedRI.receiverNum}}">{{vm.domain.currentSelectedRI.receiverNum}}</div>
+    <div class="header-contents fixed-length" style="display: inline-block;">&ensp;|&ensp;</div>
+    <div class="hidden-xs" style="display: inline-block;" ng-attr-title="{{vm.vari[0].QUANTITY_RECEIVED}}">{{vm.vari[0].QUANTITY_RECEIVED}} :
+        &nbsp;</div>
+    <div class="blue-text" style="max-width: 4em; display: inline-block;" ng-attr-title="{{vm.domain.currentSelectedRI.lotQty}}">{{vm.domain.currentSelectedRI.lotQty}}</div>
+    <div class="hidden-xs" style="display: inline-block;">
+        <a class="open-detail" data-toggle="collapse" data-target=".header-menu"><i class="glyphicon glyphicon-th-list"></i></a>
+    </div> -->
+
+    <div id="purchasingDetail" style="margin-left:5px">
+        <button class="btn btn-primary" type="button" ng-click="vm.openPurchasingDetail()" ng-attr-title="{{vm.vari[0].PURCHASING_DETAIL}}" ng-disabled="!vm.canViewPurchasingDetails()">{{vm.vari[0].PURCHASING_DETAIL}}</button>
+    </div>
+    <div id="modifyKeyData">
+        <button class="btn btn-primary" type="button" ng-click="vm.showModifyKeyData()" ng-disabled="vm.domain.isScreenReadOnly || vm.domain.recordIsEdited || !vm.domain.currentSelectedRI.risn || vm.domain.riPwAdmin.allowEditKeyData != 'T' || vm.domain.lockedByOther || vm.domain.readOnlyRiRecord" ng-attr-title="{{vm.vari[0].MODIFY_KEY_DATA}}">{{vm.vari[0].MODIFY_KEY_DATA}}</button>
+    </div>
+    <div id="reverseButton">
+        <button class="btn btn-primary" type="button" ng-click="vm.clickReverseButton()" ng-attr-title="{{vm.vari[0].REVERSE}}" ng-disabled="!vm.canReverse() || vm.domain.lockedByOther">{{vm.vari[0].REVERSE}}</button>
+    </div>
+    <div id="previewCriteriaButtton">
+        <button class="btn btn-primary" type="button" ng-click="vm.openPreviewCriteriaModal()" ng-disabled="vm.domain.recordIsEdited || vm.getInspStatus() != 'W'" ng-attr-title="{{vm.vari[0].PREVIEW_CRITERIA}}">{{vm.vari[0].PREVIEW_CRITERIA}}</button>
+    </div>
+
+    <div class="pull-right">
+        <button class="btn btn-primary" type="button" title="{{vm.vari[0].INITIATE }}" ng-attr-title="{{vm.vari[0].INITIATE }}"
+            ng-disabled= "vm.domain.isScreenReadOnly || vm.domain.isIdentificationTabEdited || vm.domain.readOnlyRiRecord || vm.getInspStatus() != 'W' || vm.domain.lockedByOther || vm.state.current.name == 'app.receivinginspection.receivinginspectionlist'"
+            ng-click="vm.openInitiationModal()">
+            <div class="fixed-length" style="width: 70px;">{{vm.vari[0].INITIATE }}</div>
+        </button>
+        <button class="btn btn-primary" type="button" title="{{vm.vari[0].RECORD_SI }}" ng-attr-title="{{vm.vari[0].RECORD_SOURCE_INSPECTION }}"
+            ng-disabled= "vm.domain.isScreenReadOnly" ng-hide="!vm.canCreateSiModule || !vm.canCreateSiSetup" ng-click="vm.openSourceCreateModal()">
+            <div class="fixed-length">{{vm.vari[0].RECORD_SI }}</div>
+        </button>
+        <button class="btn btn-primary" ng-attr-title="{{vm.domain.recordLockStatusMessage}}" ng-click="" ng-hide="vm.domain.lockedSn == 0 && !vm.domain.lockedByOther"><i class="fa fa-lock fa-lg"></i></button>
+        <button class="btn" ng-attr-title="{{vm.vari[0].RECORD_IS_NOT_LOCKED}}" ng-click="" ng-hide="vm.domain.lockedSn != 0 || vm.domain.lockedByOther"><i class="fa fa-unlock fa-lg"></i></button>
+        <button class="btn" title="Beginning" ng-disabled="!vm.allowFirst()" ng-click="vm.firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
+        <button class="btn" title="Back" ng-disabled="!vm.allowPrev()" ng-click="vm.prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
+        <button class="btn" title="Forward" ng-disabled="!vm.allowNext()" ng-click="vm.nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
+        <button class="btn" title="End" ng-disabled="!vm.allowLast()" ng-click="vm.lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
+        <button class="btn" title="Save" ng-disabled="!vm.canSave()" ng-click="vm.saveChanges()"><i
+                class="glyphicon glyphicon-ok noMargin"></i></button>
+        <button class="btn" title="Cancel" ng-disabled="!vm.canCancel()" ng-mousedown="vm.cancelChanges()"><i
+                class="glyphicon glyphicon-remove noMargin"></i></button>
+        <button class="btn" title="Report" ng-click="vm.openReportModal()"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>
+    </div>
+</div>
+
+<div class="row" style="margin-top: 5px;">
+    <div class="col-sm-12">
+        <div class="row">
+            <div class="col-sm-2">
+                <label class="pull-right" ng-focus="vm.helpModalListener(vm.vari[0].RECEIVER_NUMBER, 'Receiver_Number', 'cfcb078ef12299e0dfd6f910ae595b594f321f1e8eacccdf8a31d2aca52da82b:0')" >{{vm.vari[0].RECEIVER_NUMBER}} :</label>
+            </div>
+            <div class="col-sm-2">
+                <label>{{vm.domain.modifiedRiIdentRec.riRecord.receiverNum}}</label>
+            </div>
+            <div class="col-sm-2">
+                <label class="pull-right" ng-focus="vm.helpModalListener(vm.vari[0].QUANTITY_RECEIVED, 'Quantity_Received', 'cfcb078ef12299e0dfd6f910ae595b594f321f1e8eacccdf8a31d2aca52da82b:1')" >{{vm.vari[0].QUANTITY_RECEIVED}}/{{vm.vari[0].PURCHASING_UOM}} :</label>
+            </div>
+            <div class="col-sm-1">
+                <label>{{vm.domain.modifiedRiIdentRec.riRecord.lotQty}}/{{vm.domain.modifiedRiIdentRec.riRecord.purchasingUom}}</label>
+            </div>
+            <div class="col-sm-2">
+                <label class="pull-right" ng-focus="vm.helpModalListener(vm.vari[0].INSPECTION_STATUS, 'Insp_Status_or_Source_Insp_Status', 'cfcb078ef12299e0dfd6f910ae595b594f321f1e8eacccdf8a31d2aca52da82b:2')" >{{vm.vari[0].INSPECTION_STATUS}} :</label>
+            </div>
+            <div class="col-sm-1">
+                <label>{{vm.domain.modifiedRiIdentRec.riRecord.inspStatus}}</label>
+            </div>
+            <div class="col-sm-1">
+                <label class="pull-right" ng-focus="vm.helpModalListener(vm.vari[0].SUPPLIER, 'Supplier', 'cfcb078ef12299e0dfd6f910ae595b594f321f1e8eacccdf8a31d2aca52da82b:3')" >{{vm.vari[0].SUPPLIER}} :</label>
+            </div>
+            <div class="col-sm-1">
+                <label>{{vm.domain.modifiedRiIdentRec.riRecord.supplier}}</label>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-sm-2">
+                <label class="pull-right" ng-focus="vm.helpModalListener(vm.vari[0].PART_NUMBER, 'Part_Number', 'cfcb078ef12299e0dfd6f910ae595b594f321f1e8eacccdf8a31d2aca52da82b:4')" >{{vm.vari[0].PART_NUMBER}} :</label>
+            </div>
+            <div class="col-sm-2">
+                <label>{{vm.domain.modifiedRiIdentRec.riRecord.partNumber}}</label>
+            </div>
+            <div class="col-sm-2">
+                <label class="pull-right" ng-focus="vm.helpModalListener(vm.vari[0].PO_NUMBER, 'PO_Number', 'cfcb078ef12299e0dfd6f910ae595b594f321f1e8eacccdf8a31d2aca52da82b:5')" >{{vm.vari[0].PO_NUMBER}} :</label>
+            </div>
+            <div class="col-sm-1">
+                <label>{{vm.domain.modifiedRiIdentRec.riRecord.poNumber}}</label>
+            </div>
+            <div class="col-sm-2">
+                <label class="pull-right" ng-focus="vm.helpModalListener(vm.vari[0].PO_LINE_NUMBER, 'PO_Line_Number', 'cfcb078ef12299e0dfd6f910ae595b594f321f1e8eacccdf8a31d2aca52da82b:6')" >{{vm.vari[0].PO_LINE_NUMBER}} :</label>
+            </div>
+            <div class="col-sm-1">
+                <label>{{vm.domain.modifiedRiIdentRec.riRecord.lineNumber}}</label>
+            </div>
+            <div class="col-sm-1">
+                <label class="pull-right" ng-focus="vm.helpModalListener(vm.vari[0].SITE_CODE, 'Site_Code', 'cfcb078ef12299e0dfd6f910ae595b594f321f1e8eacccdf8a31d2aca52da82b:7')" >{{vm.vari[0].SITE_CODE}} :</label>
+            </div>
+            <div class="col-sm-1">
+                <label>{{vm.domain.modifiedRiIdentRec.riRecord.siteCode}}</label>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- <div style="clear:both;">
+    <div class="header-menu detail-wrapper collapse" style="margin-bottom: 10px;">
+        <p>{{vm.vari[0].RECEIVER_NUMBER}} <span class="blue-text">{{vm.domain.currentSelectedRI.receiverNum}}</span></p>
+        <p>{{vm.vari[0].QUANTITY_RECEIVED}} <span class="blue-text">{{vm.domain.currentSelectedRI.lotQty}}</span></p>
+    </div>
+</div> -->
+<div class="audit-process-wrapper">
+    <ul class="nav nav-tabs" role="tablist">
+        <li id="auditList" role="presentation" ui-sref-active="active" style="max-width:7em">
+            <a id="tab_1" ng-attr-title="{{vm.vari[0].LIST}}" class="inner_tab wrap-lablel" ui-sref="app.receivinginspection.receivinginspectionlist"
+                aria-controls="tab_disposition" role="tab">
+                {{vm.vari[0].LIST}}
+            </a>
+        </li>
+        <li id="auditIdentification" role="presentation" ui-sref-active="active" style="max-width:12em">
+            <a id="tab_2" ng-attr-title="{{vm.vari[0].IDENTIFICATION}}" class="inner_tab wrap-lablel" ui-sref="app.receivinginspection.receivinginspectionidentification"
+                aria-controls="tab_disposition" role="tab">
+                {{vm.vari[0].IDENTIFICATION}}
+            </a>
+        </li>
+        <li id="auditCriteria" role="presentation" ui-sref-active="active" style="max-width:12em">
+            <a id="tab_2" ng-attr-title="{{vm.vari[0].CRITERIA}}" class="inner_tab wrap-lablel" ui-sref="app.receivinginspection.receivinginspectioncriteria"
+                aria-controls="tab_disposition" role="tab">
+                {{vm.vari[0].CRITERIA}}
+            </a>
+        </li>
+        <li id="auditResult" role="presentation" ui-sref-active="active" style="max-width:12em" ng-if="!vm.isTraceControlled()">
+            <a id="tab_3" ng-attr-title="{{vm.vari[0].RESULTS}}" class="inner_tab wrap-lablel" ui-sref="app.receivinginspection.nontraceableresult"
+                aria-controls="tab_disposition" role="tab">
+                {{vm.vari[0].RESULTS}}
+            </a>
+        </li>
+        <li id="auditResult" role="presentation" ui-sref-active="active" style="max-width:12em" ng-if="vm.isTraceControlled()">
+            <a id="tab_4" ng-attr-title="{{vm.vari[0].RESULTS}}" class="inner_tab wrap-lablel" ui-sref="app.receivinginspection.traceableresult"
+                aria-controls="tab_disposition" role="tab">
+                {{vm.vari[0].RESULTS}}
+            </a>
+        </li>
+    </ul>
+    <ui-view></ui-view>
+</div>
+
+<!-- Preview Criteria Modal-->
+<div class="modal" id="previewCriteria" tabindex="-1" role="dialog" data-backdrop="static" style="z-index: 1045">
+    <div class="modal-dialog" role="document" style="margin-top: 40px;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title text-center">{{vm.vari[0].INSPECTION_PLAN}}</h5>
+            </div>
+            <div class="modal-body">
+                <div class="row margin-betn-divs">
+                    <div class="col-md-6">
+                        <div class="row has-feedback">
+                            <div class="col-sm-12">
+                                <label>{{vm.vari[0].RECEIVER_NUMBER}}</label>
+                                <input type="text" maxlength="{{vm.element.maxlength}}" ng-model="vm.previewCriteriaFields.receiverNum"
+                                    class="form-control"  name="none" autocomplete="off"
+                                    ng-focus="vm.helpModalListener(vm.vari[0].RECEIVER_NUMBER, 'Receiver_Number', 'cfcb078ef12299e0dfd6f910ae595b594f321f1e8eacccdf8a31d2aca52da82b:8')"/>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="row has-feedback">
+                            <div class="col-sm-12">
+                                <label>{{vm.vari[0].INSPECTION_TYPE}}</label>
+                                <select ng-model="vm.previewCriteriaFields.iitype" class="form-control" ng-options="type for type in vm.inspectionTypeList"
+                                ng-focus="vm.helpModalListener(vm.vari[0].INSPECTION_TYPE, 'Inspection_Type', 'cfcb078ef12299e0dfd6f910ae595b594f321f1e8eacccdf8a31d2aca52da82b:9')" ></select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="row has-feedback">
+                            <div class="col-sm-12">
+                                <label>{{vm.vari[0].PART_NUMBER}}</label>
+                                <input type="text" list="partNumberMRUList" maxlength="{{vm.element.maxlength}}" ng-model="vm.previewCriteriaFields.partNumber"
+                                    class="form-control"  name="none" autocomplete="off"
+                                    ng-focus="vm.helpModalListener(vm.vari[0].PART_NUMBER, 'Part_Number', 'cfcb078ef12299e0dfd6f910ae595b594f321f1e8eacccdf8a31d2aca52da82b:10')" />
+                                    <datalist id="partNumberMRUList">
+                                        <option ng-repeat="partNumberMRUData in vm.partNumberMRUValues" value="{{partNumberMRUData}}"></option>
+                                    </datalist>
+                                    <span ng-click="vm.openPartNumberFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
+                                    class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="row has-feedback">
+                            <div class="col-sm-12">
+                                <label>{{vm.vari[0].PART_REVISION}}</label>
+                                <input type="text" maxlength="20" ng-model="vm.previewCriteriaFields.partRevision"
+                                    class="form-control"  name="none" autocomplete="off"
+                                    ng-focus="vm.helpModalListener(vm.vari[0].PART_REVISION, 'Part_Revision', 'cfcb078ef12299e0dfd6f910ae595b594f321f1e8eacccdf8a31d2aca52da82b:11')" /> 
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="row has-feedback">
+                            <div class="col-sm-12">
+                                <label>{{vm.vari[0].PART_GROUP}}</label>
+                                <input type="text" maxlength="{{vm.element.maxlength}}" ng-model="vm.previewCriteriaFields.partGroup"
+                                    class="form-control"  name="none" autocomplete="off"
+                                    ng-focus="vm.helpModalListener(vm.vari[0].PART_GROUP, 'Part_Group', 'cfcb078ef12299e0dfd6f910ae595b594f321f1e8eacccdf8a31d2aca52da82b:12')" />
+                                    <span ng-click="vm.openPartGroupFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
+                                    class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="row has-feedback">
+                            <div class="col-sm-12">
+                                <label>{{vm.vari[0].PO_NUMBER}}</label>
+                                <input type="text" maxlength="{{vm.element.maxlength}}" ng-model="vm.previewCriteriaFields.poNumber"
+                                    class="form-control"  name="none" autocomplete="off"
+                                    ng-focus="vm.helpModalListener(vm.vari[0].PO_NUMBER, 'PO_Number', 'cfcb078ef12299e0dfd6f910ae595b594f321f1e8eacccdf8a31d2aca52da82b:13')" />
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="row has-feedback">
+                            <div class="col-sm-12">
+                                <label>{{vm.vari[0].PO_LINE_NUMBER}}</label>
+                                <input type="text" maxlength="{{vm.element.maxlength}}" ng-model="vm.previewCriteriaFields.lineNumber"
+                                    class="form-control"  name="none" autocomplete="off"
+                                    ng-focus="vm.helpModalListener(vm.vari[0].PO_LINE_NUMBER, 'PO_Line_Number', 'cfcb078ef12299e0dfd6f910ae595b594f321f1e8eacccdf8a31d2aca52da82b:14')"/>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="row has-feedback">
+                            <div class="col-sm-12">
+                                <label>{{vm.vari[0].COMMODITY_CODE}}</label>
+                                <input type="text" maxlength="{{vm.element.maxlength}}" ng-model="vm.previewCriteriaFields.commRefNum"
+                                    class="form-control"  name="none" autocomplete="off"
+                                    ng-focus="vm.helpModalListener(vm.vari[0].COMMODITY_CODE, 'Commodity_Code', 'cfcb078ef12299e0dfd6f910ae595b594f321f1e8eacccdf8a31d2aca52da82b:15')" />
+                                    <span ng-click="vm.openCommodityFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
+                                    class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="row has-feedback">
+                            <div class="col-sm-12">
+                                <label>{{vm.vari[0].SUPPLIER}}</label>
+                                <input type="text" maxlength="{{vm.element.maxlength}}" ng-model="vm.previewCriteriaFields.supplier"
+                                    class="form-control"  name="none" autocomplete="off"
+                                    ng-focus="vm.helpModalListener(vm.vari[0].SUPPLIER, 'Supplier', 'cfcb078ef12299e0dfd6f910ae595b594f321f1e8eacccdf8a31d2aca52da82b:16')" />
+                                    <span ng-click="vm.openSupplierFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
+                                    class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="row has-feedback">
+                            <div class="col-sm-12">
+                                <label>{{vm.vari[0].SITE_CODE}}</label>
+                                <input type="text" maxlength="{{vm.element.maxlength}}" ng-model="vm.previewCriteriaFields.siteCode"
+                                    class="form-control"  name="none" autocomplete="off"
+                                    ng-focus="vm.helpModalListener(vm.vari[0].SITE_CODE, 'Site_Code', 'cfcb078ef12299e0dfd6f910ae595b594f321f1e8eacccdf8a31d2aca52da82b:17')" />
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="row has-feedback">
+                            <div class="col-sm-12">
+                                <label>{{vm.vari[0].MANUFACTURER}}</label>
+                                <input type="text" maxlength="{{vm.element.maxlength}}" ng-model="vm.previewCriteriaFields.manufacturer"
+                                    class="form-control"  name="none" autocomplete="off"
+                                    ng-focus="vm.helpModalListener(vm.vari[0].MANUFACTURER, 'Manufacturer', 'cfcb078ef12299e0dfd6f910ae595b594f321f1e8eacccdf8a31d2aca52da82b:18')" />
+                                    <span ng-click="vm.openManufacturerFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
+                                    class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="row has-feedback">
+                            <div class="col-sm-12">
+                                <label>{{vm.vari[0].PART_FAMILY}}</label>
+                                <input type="text" maxlength="{{vm.element.maxlength}}" ng-model="vm.previewCriteriaFields.partFamily"
+                                    class="form-control"  name="none" autocomplete="off"
+                                    ng-focus="vm.helpModalListener(vm.vari[0].PART_FAMILY, 'Part_Family', 'cfcb078ef12299e0dfd6f910ae595b594f321f1e8eacccdf8a31d2aca52da82b:19')" />
+                                    <span ng-click="vm.openPartFamilyFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
+                                    class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="row has-feedback">
+                            <div class="col-sm-12">
+                                <label>{{vm.vari[0].LOT_QUANTITY}}</label>
+                                <input type="text" maxlength="{{vm.element.maxlength}}" ng-model="vm.previewCriteriaFields.lotQty"
+                                    class="form-control"  name="none" autocomplete="off"
+                                    ng-focus="vm.helpModalListener(vm.vari[0].LOT_QUANTITY, 'Lot_Quantity', 'cfcb078ef12299e0dfd6f910ae595b594f321f1e8eacccdf8a31d2aca52da82b:20')" />
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="row has-feedback">
+                            <div class="col-sm-12">
+                                <label>{{vm.vari[0].CUSTOMER}}</label>
+                                <input type="text" maxlength="{{vm.element.maxlength}}" ng-model="vm.previewCriteriaFields.customerNumber"
+                                    class="form-control"  name="none" autocomplete="off"
+                                    ng-focus="vm.helpModalListener(vm.vari[0].CUSTOMER, 'Customer', 'cfcb078ef12299e0dfd6f910ae595b594f321f1e8eacccdf8a31d2aca52da82b:21')" />
+                                    <span ng-click="vm.openCustomerFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
+                                    class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="row has-feedback">
+                            <div class="col-sm-12">
+                                <label>{{vm.vari[0].WAREHOUSE}}</label>
+                                <input type="text" maxlength="{{vm.element.maxlength}}" ng-model="vm.previewCriteriaFields.warehouse"
+                                    class="form-control"  name="none" autocomplete="off"
+                                    ng-focus="vm.helpModalListener(vm.vari[0].WAREHOUSE, 'Warehouse', 'cfcb078ef12299e0dfd6f910ae595b594f321f1e8eacccdf8a31d2aca52da82b:22')" />
+                                    <span ng-click="vm.openWarehouseFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
+                                    class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div style="clear: both;"></div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].PREVIEW }}" ng-click="vm.previewCriteria()">
+                    {{ vm.vari[0].PREVIEW }}
+                </button>
+                <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].CLEAR }}" ng-click="vm.clearPreviewCriteriaFields()">
+                    {{ vm.vari[0].CLEAR }}
+                </button>
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].CANCEL }}">
+                    {{ vm.vari[0].CANCEL }}
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+    
+<!-- <div class="modal" id="createSourceInspCriteria" tabindex="-1" role="dialog" data-backdrop="static" style="z-index: 1045">
+    <div class="modal-dialog" role="document" style="margin-top: 40px;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title text-center">{{vm.vari[0].CREATE_SOURCE_INSP}}</h5>
+            </div>
+            <div class="modal-body">
+                <div class="row margin-betn-divs">
+                    <div class="col-md-6">
+                        <div class="row has-feedback">
+                            <div class="col-sm-12">
+                                <label>{{vm.vari[0].PART_NUMBER}}</label>
+                                <input type="text" maxlength="{{vm.element.maxlength}}" ng-model="vm.createSourceInspFields.partNumber"
+                                    class="form-control"  name="none" autocomplete="off"/><span ng-click="vm.openPartNumberFindForm('createSourceInsp')" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
+                                    class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="row has-feedback">
+                            <div class="col-sm-12">
+                                <label>{{vm.vari[0].PART_REVISION}}</label>
+                                <input type="text" maxlength="{{vm.element.maxlength}}" ng-model="vm.createSourceInspFields.partRevision"
+                                    class="form-control"  name="none" autocomplete="off"/>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="row has-feedback">
+                            <div class="col-sm-12">
+                                <label>{{vm.vari[0].SUPPLIER}}</label>
+                                <input type="text" maxlength="{{vm.element.maxlength}}" ng-model="vm.createSourceInspFields.supplier"
+                                    class="form-control"  name="none" autocomplete="off"/><span ng-click="vm.openSupplierFindForm('createSourceInsp')" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
+                                    class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="row has-feedback">
+                            <div class="col-sm-12">
+                                <label>{{vm.vari[0].SITE_CODE}}</label>
+                                <input type="text" maxlength="{{vm.element.maxlength}}" ng-model="vm.createSourceInspFields.siteCode"
+                                    class="form-control"  name="none" autocomplete="off"/>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="row has-feedback">
+                            <div class="col-sm-12">
+                                <label>{{vm.vari[0].PO_NUMBER}}</label>
+                                <input type="text" maxlength="{{vm.element.maxlength}}" ng-model="vm.createSourceInspFields.poNumber"
+                                    class="form-control"  name="none" autocomplete="off"/>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="row has-feedback">
+                            <div class="col-sm-12">
+                                <label>{{vm.vari[0].PO_LINE_NUMBER}}</label>
+                                <input type="text" maxlength="{{vm.element.maxlength}}" ng-model="vm.createSourceInspFields.lineNumber"
+                                    class="form-control"  name="none" autocomplete="off"/>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="row has-feedback">
+                            <div class="col-sm-12">
+                                <label>{{vm.vari[0].RELEASE_NUMBER}}</label>
+                                <input type="text" maxlength="{{vm.element.maxlength}}" ng-model="vm.createSourceInspFields.releaseNum"
+                                    class="form-control"  name="none" autocomplete="off"/>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="row has-feedback">
+                            <div class="col-sm-12">
+                                <label>{{vm.vari[0].MANUFACTURER}}</label>
+                                <input type="text" maxlength="{{vm.element.maxlength}}" ng-model="vm.createSourceInspFields.manufacturer"
+                                    class="form-control"  name="none" autocomplete="off"/><span ng-click="vm.openManufacturerFindForm('createSourceInsp')" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
+                                    class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="row has-feedback">
+                            <div class="col-sm-12">
+                                <label>{{vm.vari[0].LOT_QUANTITY}}</label>
+                                <input type="text" maxlength="{{vm.element.maxlength}}" ng-model="vm.createSourceInspFields.lotQty"
+                                    class="form-control"  name="none" autocomplete="off"/>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="row has-feedback">
+                            <div class="col-sm-12">
+                                <label>{{vm.vari[0].SERIALIZED_RECEIPT}}</label>
+                                <input type="checkbox" ng-model="vm.createSourceInspFields.serializedReceipt"
+                                    ng-true-value="'T'" ng-false-value="'F'" class="form-control" />
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="row has-feedback">
+                            <div class="col-sm-12">
+                                <label>{{vm.vari[0].ASSIGNED_TO}}</label>
+                                <input type="text" maxlength="{{vm.element.maxlength}}" ng-model="vm.createSourceInspFields.assignedTo"
+                                    class="form-control"  name="none" autocomplete="off"/><span ng-click="vm.openLoginIdFindForm('createSourceInsp')" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
+                                    class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div style="clear: both;"></div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].PREVIEW }}" ng-click="vm.previewCriteria()">
+                    {{ vm.vari[0].PREVIEW }}
+                </button>
+                <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].CLEAR }}" ng-click="vm.clearPreviewCriteriaFields()">
+                    {{ vm.vari[0].CLEAR }}
+                </button>
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].CANCEL }}">
+                    {{ vm.vari[0].CANCEL }}
+                </button>
+            </div>
+        </div>
+    </div>
+</div> -->
+
+<!-- Purchasing Details-->
+<div class="modal" id="purchasingDetails" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel"
+    style="margin-top: 40px;">
+    <div class="modal-dialog" role="document" style="margin-top: 20px !important">
+        <div class="modal-content">
+            <div class="modal-header">
+                {{vm.vari[0].PURCHASING_DETAIL}}
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-xs-12">
+                        <tipgrid
+                            gridcontainer="vm.RIPurchasingDetailsGridContainer"
+                            gridconfig="vm.purchasingDetailsConfig"
+                            results="vm.clauseList">
+                        </tipgrid>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-xs-12">
+                        <div class="row">
+                            <div class="col-sm-12">
+                                <label>{{ vm.vari[0].CLAUSE_ID_NOTES }}</label>
+                                <div id="clauseIdNotesContainer" dx-html-editor="vm.getEditorConfigClauseNote()"
+                                ng-focus="vm.helpModalListener(vm.vari[0].CLAUSE_ID_NOTES, 'Clause_ID_Notes', 'cfcb078ef12299e0dfd6f910ae595b594f321f1e8eacccdf8a31d2aca52da82b:23')"></div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-12" style="height:24px;">
+                                <attachmentbar class="dropdown" settings="vm.clauseAttachSettings"
+                                ng-focus="vm.helpModalListener(vm.vari[0].CLAUSE_ID_NOTES, 'Clause_ID_Notes', 'cfcb078ef12299e0dfd6f910ae595b594f321f1e8eacccdf8a31d2aca52da82b:24')"></attachmentbar>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-xs-12">
+                        <div class="row">
+                            <div class="col-sm-12">
+                                <label>{{ vm.vari[0].PURCHASE_ORDER_LINE_NOTES }}</label>
+                                <div id="poLineNotesContainer" dx-html-editor="vm.getEditorConfigLineNotes()"
+                                ng-focus="vm.helpModalListener(vm.vari[0].PURCHASE_ORDER_LINE_NOTES, 'Notes', 'cfcb078ef12299e0dfd6f910ae595b594f321f1e8eacccdf8a31d2aca52da82b:25')" ></div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-12" style="height:24px;">
+                                <attachmentbar class="dropdown" settings="vm.poLineAttachSettings"
+                                ng-focus="vm.helpModalListener(vm.vari[0].PURCHASE_ORDER_LINE_NOTES, 'Notes', 'cfcb078ef12299e0dfd6f910ae595b594f321f1e8eacccdf8a31d2aca52da82b:26')" ></attachmentbar>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-xs-12">
+                        <div class="row">
+                            <div class="col-sm-12">
+                                <label>{{ vm.vari[0].PURCHASE_ORDER_HEADER_NOTES }}</label>
+                                <div id="poLineHeaderNotesContainer" dx-html-editor="vm.getEditorConfigHeaderNotes()"
+                                ng-focus="vm.helpModalListener(vm.vari[0].PURCHASE_ORDER_HEADER_NOTES, 'Notes', 'cfcb078ef12299e0dfd6f910ae595b594f321f1e8eacccdf8a31d2aca52da82b:27')" ></div>
+                            </div>
+                        </div>
+                    <div class="row">
+                            <div class="col-sm-12" style="height:24px;">
+                                <attachmentbar class="dropdown" settings="vm.disableAttachSettings"
+                                ng-focus="vm.helpModalListener(vm.vari[0].PURCHASE_ORDER_HEADER_NOTES, 'Notes', 'cfcb078ef12299e0dfd6f910ae595b594f321f1e8eacccdf8a31d2aca52da82b:28')" ></attachmentbar>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK }}"
+                    ng-click="vm.warningClickOk()">
+                    <div class="fixed-length" style="width: 30px;">{{ vm.vari[0].OK }}</div>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="modal3" id="riinspwarningmodal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel"
+    style="margin-top: 40px;">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;">
+                {{vm.warningMessage}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK }}"
+                    ng-click="vm.warningClickOk()">
+                    <div class="fixed-length" style="width: 30px;">{{ vm.vari[0].OK }}</div>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Confirm Modal -->
+<div class="modal3" id="riconfirmmodal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel"
+    style="margin-top: 40px;">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;">
+                {{vm.confirmMessage}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].YES }}" ng-click="vm.confirmModalClickYes()">
+                    <div class="fixed-length" style="width: 30px;">{{ vm.vari[0].YES }}</div>
+                </button>
+                <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].NO }}" ng-click="vm.confirmModalClickNo()">
+                    <div class="fixed-length" style="width: 30px;">{{ vm.vari[0].NO }}</div>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modify key data -->
+<div class="modal" id="modifyKeyDataModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title text-center">{{vm.vari[0].MODIFY_KEY_DATA}}</h5>
+            </div>
+            <div class="modal-body" style="margin-left: 15px; margin-right: 15px;">
+                <div class="row" style="margin-bottom: 15px;">
+                    <div class="pull-right">
+                        <button type="button" class="btn" title="Beginning" ng-disabled="!vm.allowKeyDataFirst()" ng-click="vm.firstKeyData()"><i
+                                class="glyphicon glyphicon-step-backward noMargin"></i></button>
+                        <button type="button" class="btn" title="Back" ng-disabled="!vm.allowKeyDataPrev()" ng-click="vm.prevKeyData()"><i
+                                class="glyphicon glyphicon-backward noMargin"></i></button>
+                        <button type="button" class="btn" title="Forward" ng-disabled="!vm.allowKeyDataNext()" ng-click="vm.nextKeyData()"><i
+                                class="glyphicon glyphicon-forward noMargin"></i></button>
+                        <button type="button" class="btn" title="End" ng-disabled="!vm.allowKeyDataLast()" ng-click="vm.lastKeyData()"><i
+                                class="glyphicon glyphicon-step-forward noMargin"></i></button>
+                    </div>
+                </div>
+                <div class="row">
+                    <tipgrid gridcontainer="vm.keyDataGridContainer" gridconfig="vm.keyDataGridConfig" results="vm.keyDataCurrentData"
+                        gridcanedit="true">
+                    </tipgrid>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default" ng-click="vm.modifyKeyDataClickOk()">{{vm.vari[0].OK}}</button>
+                <button type="button" class="btn btn-primary" ng-click="vm.modifyKeyDataCancel()" data-dismiss="modal" >{{vm.vari[0].CANCEL}}</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+ <!-- Invalid Inventory Grid -->
+<div class="modal" id="riinvalidinventories" tabindex="-1" role="dialog" data-backdrop="static"
+     aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header row">
+                <div class="col-md-10">
+                    <h5 class="modal-title text-left">{{vm.vari[0].INVALID_INVENTORIES}}</h5>
+                </div>
+                <div class="col-md-2">
+                    <button class="btn btn-md btn-sm btn-primary" data-dismiss="modal">
+                        {{vm.vari[0].OK}}
+                    </button>
+                </div>
+
+            </div>
+            <div class="modal-body">
+                <tipgrid gridcontainer="vm.invalidInventoryListGridContainer" gridconfig="vm.invalidInventoryGridConfig"
+                         results="vm.invalidInventories">
+                </tipgrid>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- RI Process Report Print -->
+<div class="modal" id="RiProcessReportModal" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px; width: 1000px">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal">&times;</button>
+                <h5 class="modal-title text-center">{{vm.vari[0].RI_PROCESS}}</h5>
+                <div class="modal-title text-right">
+                    <button type="button" class="btn-sm" data-dismiss="modal">{{vm.vari[0].CANCEL}}</button>
+                    <button type="button" style="margin-left: 10px;" class="btn btn-default" ng-click="vm.emailReport()"><i class="glyphicon glyphicon-envelope noMargin"></i></button></button>
+                    <button type="button" class="btn-sm btn-primary" ng-click="vm.downloadReport()"><i
+                            class="glyphicon glyphicon-download-alt noMargin"></i></button>
+                </div>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-sm-6">
+                        <fieldset class="scheduler-border">
+                            <legend class="scheduler-border">{{vm.vari[0].REPORT_OPTION}}</legend>
+                            <div class="row">
+                                <div class="col-sm-12">
+                                    <label>
+                                        <input type="radio" ng-model="vm.processReport.reportOption" value="selectedCurRi"
+                                        ng-focus="vm.helpModalListener(vm.vari[0].PRINT_CURRENTLY_SELECTED_RECEIVING_INSPECTION, 'Report_Option', 'cfcb078ef12299e0dfd6f910ae595b594f321f1e8eacccdf8a31d2aca52da82b:29')" />
+                                        {{vm.vari[0].PRINT_CURRENTLY_SELECTED_RECEIVING_INSPECTION}}</label>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-sm-12">
+                                    <label>
+                                        <input type="radio" ng-model="vm.processReport.reportOption" value="listOfAllRi"
+                                        ng-focus="vm.helpModalListener(vm.vari[0].PRINT_LIST_OF_ALL_RECEIVING_INSPECTIONS_IN_CURRENT_QUERY, 'Report_Option', 'cfcb078ef12299e0dfd6f910ae595b594f321f1e8eacccdf8a31d2aca52da82b:30')" />
+                                        {{vm.vari[0].PRINT_LIST_OF_ALL_RECEIVING_INSPECTIONS_IN_CURRENT_QUERY}}</label>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-sm-12">
+                                    <label>
+                                        <input type="radio" ng-model="vm.processReport.reportOption" value="allRiInCurQuery"
+                                        ng-focus="vm.helpModalListener(vm.vari[0].PRINT_ALL_RECEIVING_INSPECTIONS_IN_CURRENT_QUERY, 'Report_Option', 'cfcb078ef12299e0dfd6f910ae595b594f321f1e8eacccdf8a31d2aca52da82b:31')" />
+                                        {{vm.vari[0].PRINT_ALL_RECEIVING_INSPECTIONS_IN_CURRENT_QUERY}}</label>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-sm-12">
+                                    <label>
+                                        <input type="radio" ng-model="vm.processReport.reportOption" value="selectedRi"
+                                        ng-focus="vm.helpModalListener(vm.vari[0].PRINT_SELECTED_RECEIVING_INSPECTIONS, 'Report_Option', 'cfcb078ef12299e0dfd6f910ae595b594f321f1e8eacccdf8a31d2aca52da82b:32')" />
+                                        {{vm.vari[0].PRINT_SELECTED_RECEIVING_INSPECTIONS}}</label>
+                                </div>
+                            </div>
+                        </fieldset>
+                    </div>
+                    <div class="col-sm-6">
+                        <fieldset class="scheduler-border">
+                            <legend class="scheduler-border">{{vm.vari[0].CRITERIA_OPTIONS}}</legend>
+                            <div class="row">
+                                <div class="col-sm-12">
+                                    <div class="pull-right">
+                                        <label>{{vm.vari[0].INCLUDE_INSPECTION_CRITERIA_ON_REPORT}}
+                                            <input type="checkbox" ng-model="vm.processReport.includeInspectionCriteria"
+                                                ng-change="vm.includeInspectionCriteriaChanged()"
+                                                ng-focus="vm.helpModalListener(vm.vari[0].INCLUDE_INSPECTION_CRITERIA_ON_REPORT, 'Include_Insp_Crit_on_Report', 'cfcb078ef12299e0dfd6f910ae595b594f321f1e8eacccdf8a31d2aca52da82b:33')"/>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-sm-12">
+                                    <div class="pull-right">
+                                        <label>{{vm.vari[0].INCLUDE_DETAILED_MEASUREMENT_RESULTS}}
+                                            <input type="checkbox"
+                                                ng-model="vm.processReport.includeDetailedMeasurement"
+                                                ng-disabled="vm.detailedMeasurementDisable"
+                                                ng-focus="vm.helpModalListener(vm.vari[0].INCLUDE_DETAILED_MEASUREMENT_RESULTS, 'INCLUDE_DETAILED_MEASUREMENT_RESULTS', 'cfcb078ef12299e0dfd6f910ae595b594f321f1e8eacccdf8a31d2aca52da82b:34')"/></label>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-sm-12">
+                                    <fieldset class="scheduler-border">
+                                        <legend class="scheduler-border">{{vm.vari[0].MEASUREMENTS}}</legend>
+                                        <div class="row">
+                                            <div class="col-sm-12">
+                                                <label><input type="radio" ng-model="vm.processReport.measurements"
+                                                        value="printWithCriteria"
+                                                        ng-disabled="!vm.processReport.includeDetailedMeasurement"
+                                                        ng-focus="vm.helpModalListener(vm.vari[0].PRINT_WITH_CRITERIA, 'PRINT_WITH_CRITERIA', 'cfcb078ef12299e0dfd6f910ae595b594f321f1e8eacccdf8a31d2aca52da82b:35')"/>
+                                                    {{vm.vari[0].PRINT_WITH_CRITERIA}}</label>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-sm-12">
+                                                <label><input type="radio" ng-model="vm.processReport.measurements"
+                                                        value="printAsCompletelist"
+                                                        ng-disabled="!vm.processReport.includeDetailedMeasurement"
+                                                        ng-focus="vm.helpModalListener(vm.vari[0].PRINT_AS_A_COMPLETE_LIST_AT_END_OF_REPORT, 'PRINT_AS_A_COMPLETE_LIST_AT_END_OF_REPORT', 'cfcb078ef12299e0dfd6f910ae595b594f321f1e8eacccdf8a31d2aca52da82b:36')"/>
+                                                    {{vm.vari[0].PRINT_AS_A_COMPLETE_LIST_AT_END_OF_REPORT}}</label>
+                                            </div>
+                                        </div>
+                                    </fieldset>
+                                </div>
+                            </div>
+                        </fieldset>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <div class="row">
+                            <div class="col-sm-12">
+                                <div class="pull-right">
+                                    <label>{{vm.vari[0].PRINT_RELATED_ATTACHMENTS}}
+                                        <input type="checkbox"
+                                            ng-model="vm.processReport.printRelatedAttachments"
+                                            ng-focus="vm.helpModalListener(vm.vari[0].PRINT_RELATED_ATTACHMENTS, 'Print_Related_Attachments', 'cfcb078ef12299e0dfd6f910ae595b594f321f1e8eacccdf8a31d2aca52da82b:37')" />
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-12">
+                                <div class="pull-right">
+                                    <label>{{vm.vari[0].INCLUDE_PURCHASING_DETAIL}}
+                                        <input type="checkbox"
+                                            ng-model="vm.processReport.includePurchasingDetail"
+                                            ng-focus="vm.helpModalListener(vm.vari[0].INCLUDE_PURCHASING_DETAIL, 'Include_Purchasing_Detail', 'cfcb078ef12299e0dfd6f910ae595b594f321f1e8eacccdf8a31d2aca52da82b:38')" />
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-12">
+                                <div class="pull-right">
+                                    <label>{{vm.vari[0].PRINT_BARCODE_FOR_EACH_SERIAL_NUMBER}}
+                                        <input type="checkbox"
+                                            ng-model="vm.processReport.printBarcodeForEachSN"
+                                            ng-focus="vm.helpModalListener(vm.vari[0].PRINT_BARCODE_FOR_EACH_SERIAL_NUMBER, 'Print_Barcode_for_each_SN', 'cfcb078ef12299e0dfd6f910ae595b594f321f1e8eacccdf8a31d2aca52da82b:39')" />
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-12">
+                                <div class="pull-right">
+                                    <label>{{vm.vari[0].INCLUDE_GRAPHIC_IMAGE_ON_HEADER}}
+                                        <input type="checkbox"
+                                            ng-model="vm.processReport.includeImageOnHeader"
+                                            ng-focus="vm.helpModalListener(vm.vari[0].INCLUDE_GRAPHIC_IMAGE_ON_HEADER, 'Include_Graphic_Image_on_Header', 'cfcb078ef12299e0dfd6f910ae595b594f321f1e8eacccdf8a31d2aca52da82b:40')" />
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-12">
+                                <div class="pull-right">
+                                    <label>{{vm.vari[0].INCLUDE_TOOL_NUMBERS_LIST}}
+                                        <input type="checkbox"
+                                            ng-model="vm.processReport.includeToolNumbersList"/>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-12">
+                                <div class="pull-right">
+                                    <label>{{vm.vari[0].SHOW_SQL_QUERY_ON_REPORT}}
+                                        <input type="checkbox"
+                                            ng-model="vm.processReport.showSqlQueryOnReport"
+                                            ng-focus="vm.helpModalListener(vm.vari[0].SHOW_SQL_QUERY_ON_REPORT, 'Show_SQL_Query', 'cfcb078ef12299e0dfd6f910ae595b594f321f1e8eacccdf8a31d2aca52da82b:41')" 
+                                            ng-disabled="vm.userData.consolidatedSecurityGroup.allowShowSqlForReport != 'T'"/>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<tipwarehousefindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.findFormLoaded.tipwarehousefindform"></tipwarehousefindform>
+<tippartnumberfindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.findFormLoaded.tippartnumberfindform"></tippartnumberfindform>
+<tippartgroupfindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.findFormLoaded.tippartgroupfindform"></tippartgroupfindform>
+<tipcommodityfindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.findFormLoaded.tipcommodityfindform"></tipcommodityfindform>
+<tipsupplierfindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.findFormLoaded.tipsupplierfindform"></tipsupplierfindform>
+<tipmanufacturerfindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.findFormLoaded.tipmanufacturerfindform"></tipmanufacturerfindform>
+<tipcustomerfindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.findFormLoaded.tipcustomerfindform"></tipcustomerfindform>
+<tippartfamilyfindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.findFormLoaded.tippartfamilyfindform"></tippartfamilyfindform>
+<tipsourcecreate lang="vm.vari[0]" pagescope="vm" ng-if="vm.findFormLoaded.tipsourcecreate"></tipsourcecreate>
+<tipoperationfindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.findFormLoaded.tipoperationfindform"></tipoperationfindform>
+<!-- Initiation Modal -->
+<riinitiationmodal parentscope="vm" okfunction="RIInitiationClickOK" ng-if="vm.findFormLoaded.riinitiationmodal"></riinitiationmodal>
+<ritraceableelementselectmodal pagescope="vm"></ritraceableelementselectmodal>
+<riskiplotmodal parentscope="vm" lang="vm.vari[0]"></riskiplotmodal>
+<rinchistorymodal pagescope='vm' ng-if="vm.findFormLoaded.rinchistorymodal"></rinchistorymodal>
+<riserialnumbermodal></riserialnumbermodal>
+
+<riinventorymaster lang="vm.vari[0]" parentscope="vm" okfunction="riInventoryMasterClickOk"
+                   cancelfunction="riInventoryMasterClickCancel"></riinventorymaster>
+<riselectsimodal lang="vm.vari[0]" parentscope="vm" okfunction="riSelectSIClickOk"
+                 cancelfunction="riSelectSIClickCancel"></riselectsimodal>
+<tipemailreport lang='vm.vari[0]' pagescope='vm'></tipemailreport>
+<ritraceabilitymodal></ritraceabilitymodal>

@@ -1,0 +1,240 @@
+// LINT_TAG FCD26CB87D6AB5F6A69422C04D475CC979740B722262B29B6625B0AD847583D
+'use strict';
+
+import { Injectable } from "@angular/core";
+import { map } from "rxjs/operators";
+import { AngularDataService } from "../../common/dataservice/angularDataService.service";
+import { CustomElementGetRequestDTO } from "../../common/dataservice/dto/customElementGetRequestDTO.model";
+import { EnableCustomDataCaptureRequestDTO } from "../../common/dataservice/dto/enableCustomDataCaptureRequestDTO.model";
+import { InspectionMemoRequestDTO } from "../../common/dataservice/dto/inspectionMemoRequestDTO.model";
+import { ItemMasterRequestDTO } from "../../common/dataservice/dto/itemMasterRequestDTO.model";
+import { MemoRequestDTO } from "../../common/dataservice/dto/memoRequestDTO.model";
+import { pwAdminRequestDTO } from "../../common/dataservice/dto/pwAdminRequestDTO.model";
+import { RICriteriaAuxRequestDTO } from "../../common/dataservice/dto/rICriteriaAuxRequestDTO.model";
+import { RICriteriaRequestDTO } from "../../common/dataservice/dto/rICriteriaRequestDTO.model";
+import { RiCustomDataGetRequestDTO } from "../../common/dataservice/dto/riCustomDataGetRequestDTO.model";
+import { RiCustomDataSaveRequestDTO } from "../../common/dataservice/dto/riCustomDataSaveRequestDTO.model";
+import { RIFirstArticleResponseDTO } from "../../common/dataservice/dto/rIFirstArticleResponseDTO.model";
+import { RIIdentificationRecordDTO } from "../../common/dataservice/dto/rIIdentificationRecordDTO.model";
+import { RIIdentificationRequestDTO } from "../../common/dataservice/dto/rIIdentificationRequestDTO.model";
+import { RiMasterSaveRequestDTO } from "../../common/dataservice/dto/riMasterSaveRequestDTO.model";
+import { RITransactListRequestDTO } from "../../common/dataservice/dto/rITransactListRequestDTO.model";
+import { SpcCriteriaListRequestDTO } from "../../common/dataservice/dto/spcCriteriaListRequestDTO.model";
+import { SpcNumResultsRegisterRequestDTO } from "../../common/dataservice/dto/spcNumResultsRegisterRequestDTO.model";
+import { SpcSessionUpdateRequestDTO } from "../../common/dataservice/dto/spcSessionUpdateRequestDTO.model";
+import { SpcSetupListRequestDTO } from "../../common/dataservice/dto/spcSetupListRequestDTO.model";
+
+@Injectable({
+    providedIn: 'root',
+  })
+export class ReceivingInspectionService {
+    constructor(public angularDataService: AngularDataService) {}
+
+
+    updateRiIdentificationRecord(params: RIIdentificationRecordDTO) {
+      
+       return this.angularDataService.updateRiIdentificationRecord(params).pipe(map(response => response.body));
+    }
+
+    saveRITransactList(params: RITransactListRequestDTO) {
+       
+        return this.angularDataService.saveRITransactList(params).pipe(map(response => response.body));
+    }
+
+    getRiCriteriaList(params: RICriteriaRequestDTO) {
+      
+       return this.angularDataService.getRiCriteriaList(params).pipe(map(response => response.body));
+    }
+
+    getMemoText(params: MemoRequestDTO) {
+       
+        return this.angularDataService.getMemoText(params).pipe(map(response => response.body));
+    }
+
+    getRiInstructionMemoText(params: InspectionMemoRequestDTO ) {
+       
+        return this.angularDataService.getRiInstructionMemoText(params).pipe(map(response => response.body));
+    }
+
+    getRIIdent(params: RIIdentificationRequestDTO) {
+        
+        return this.angularDataService.getRIIdent(params).pipe(map(response => response.body));
+    }
+
+    riGetRiFirstArticle(params: RICriteriaAuxRequestDTO) {
+      
+        return this.angularDataService.riGetRiFirstArticle(params).pipe(map(response => response.body));
+    }
+
+    riSaveRiFirstArticle(params: RIFirstArticleResponseDTO) {
+      
+        return this.angularDataService.riSaveRiFirstArticle(params).pipe(map(response => response.body));
+    }
+
+    saveRiResult(params: RIIdentificationRecordDTO) {
+      
+        return this.angularDataService.updateRiIdentificationRecord(params).pipe(map(response => response.body));
+    }
+
+    saveRiMaster(params: RiMasterSaveRequestDTO) {
+       
+        return this.angularDataService.saveRiMaster(params).pipe(map(response => response.body));
+    }
+
+    riGetPurchasingDetail(params: RICriteriaAuxRequestDTO) {
+       
+        return this.angularDataService.riGetPurchasingDetail(params).pipe(map(response => response.body));
+    }
+
+    riReverseRiRecord(params: RIIdentificationRequestDTO) {
+      
+       return this.angularDataService.riReverseRiRecord(params).pipe(map(response => response.body));
+    }
+
+    saveOrUpdateSpcSession(request: SpcSessionUpdateRequestDTO) {
+      
+        return this.angularDataService.saveOrUpdateSpcSession(request).pipe(map(response => response.body));
+    }
+
+    registerSpcNumResults(request: SpcNumResultsRegisterRequestDTO) {
+       
+        return this.angularDataService.registerSpcNumResults(request).pipe(map(response => response.body));
+    }
+
+    getSpcSetup(request: SpcSetupListRequestDTO) {
+        return this.angularDataService.getSpcSetup(request).pipe(map(response => response.body));
+    }
+
+    listSpcCriteria(request: SpcCriteriaListRequestDTO) {
+      
+        return this.angularDataService.listSpcCriteria(request).pipe(map(response => response.body));
+    }
+
+    getAllCustomElements(params: CustomElementGetRequestDTO) {
+      
+       return this.angularDataService.getAllCustomElements(params).pipe(map(response => response.body));
+    }
+
+    updateRecordsToElementsRelation ( params: EnableCustomDataCaptureRequestDTO ) {
+       
+        return this.angularDataService.updateRecordsToElementsRelation(params).pipe(map(response => response.body));
+    }
+
+    getSavedCustomElementDataForRi (params: RiCustomDataGetRequestDTO) {
+      
+       return this.angularDataService.getSavedCustomElementDataForRi(params).pipe(map(response => response.body));
+    }
+
+    saveCustomElementDataForRi (params: RiCustomDataSaveRequestDTO) {
+       
+        return this.angularDataService.saveCustomElementDataForRi(params).pipe(map(response => response.body));
+    }
+
+    validateInspectionCompleteForInventoryList (params) {
+      
+       return this.angularDataService.validateInspectionCompleteForInventoryList(params).pipe(map(response => response.body));
+    }
+
+    getRiPwAdmin (params: pwAdminRequestDTO) {
+      
+       return this.angularDataService.getRiPwAdmin(params).pipe(map(response => response.body));
+    }
+
+    getItemMaster(params: ItemMasterRequestDTO) {
+      
+        return this.angularDataService.getItemMaster(params).pipe(map(response => response.body));
+    }
+
+    getPurchasingDetailsColumns(lang) {
+        let columns = [ {
+            "alignment": 'center',
+            "dataField": 'clauseCode',
+            "caption":   lang.CLAUSE_ID
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'clauseDesc',
+            "caption":   lang.DESCRIPTION
+        },
+        ];
+        return columns;
+    }
+
+    getModifyKeyDataColumns(lang, $compile, $scope) {
+        return [ {
+            "alignment":    "center",
+            "dataField":    "beginningSn",
+            "caption":      lang.SERIAL_NUMBER,
+            "allowEditing": true
+        },
+        {
+            "alignment":     "center",
+            "dataField":     "dateCode",
+            "caption":       lang.DATE_CODE,
+            "allowEditing":  true,
+            "customizeText": function (cell) {
+                return cell.valueText.toUpperCase();
+            }
+        },
+        {
+            "alignment":     "center",
+            "dataField":     "lotCode",
+            "caption":       lang.LOT_CODE,
+            "allowEditing":  true,
+            "customizeText": function (cell) {
+                return cell.valueText.toUpperCase();
+            }
+        },
+        {
+            "alignment":     "center",
+            "dataField":     "heatCode",
+            "caption":       lang.HEAT_CODE,
+            "allowEditing":  true,
+            "customizeText": function (cell) {
+                return cell.valueText.toUpperCase();
+            }
+        },
+        {
+            "alignment":    "center",
+            "dataField":    "manufacturer",
+            "caption":      lang.MANUFACTURER,
+            "allowEditing": true
+        },
+        {
+            "alignment":    "center",
+            "dataField":    "manufacturerDesc",
+            "caption":      lang.MANUFACTURER_DESCRIPTION,
+            "allowEditing": false
+        },
+        ];
+    }
+
+    getRiInventoryGridColumns(lang) {
+        let columns = [ {
+            "alignment": 'center',
+            "dataField": 'inventoryItemNumber',
+            "caption":   lang.INVENTORY_ITEM_NUMBER
+        }, {
+            "alignment": 'center',
+            "dataField": 'shelfLifeExpirationDate',
+            "caption":   lang.SHELF_LIFE_EXPIRATION_DATE
+        }, {
+            "alignment": 'center',
+            "dataField": 'lotCode',
+            "caption":   lang.LOT_CODE
+        }, {
+            "alignment": 'center',
+            "dataField": 'receiverNum',
+            "caption":   lang.RECEIVER_NUMBER
+        }, {
+            "alignment": 'center',
+            "dataField": 'receiverShelfLife',
+            "caption":   lang.SHELF_LIFE_EXPIRATION_DATE
+        },
+        ];
+        return columns;
+    }
+
+   
+}
+

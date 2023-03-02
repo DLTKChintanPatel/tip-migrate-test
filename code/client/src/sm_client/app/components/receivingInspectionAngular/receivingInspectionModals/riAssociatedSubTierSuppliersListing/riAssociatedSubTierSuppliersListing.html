@@ -1,0 +1,36 @@
+<div class="modal" id="selectassociatedsubtiersupplier" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="pull-left">
+                    <strong>{{vm.vari[0].SELECT_ASSOCIATED_SUB_TIER_SUPPLIERS}}</strong>
+                </div>
+                <div class="pull-right">
+                    <button class="btn" ng-attr-title="{{vm.vari[0].NEW}}" ng-click="vm.addNewRecord()" >
+                        <i class="glyphicon glyphicon-plus noMargin"></i>
+                    </button>
+                    <button class="btn" ng-attr-title="{{vm.vari[0].DELETE}}" ng-disabled="vm.deleteDisable()" ng-click="vm.deleteSubTier()">
+                        <i class="glyphicon glyphicon-minus noMargin"></i>
+                    </button>
+                    <button type="button" class ="btn btn-md btn-sm btn-primary" ng-click = "vm.clickCancel()">{{vm.vari[0].CANCEL}}
+                    </button>
+                    <button type="button" class ="btn btn-md btn-sm btn-primary" ng-click = "vm.clickOK()">
+                        {{vm.vari[0].OK}}
+                    </button>
+                </div>
+            </div>
+            <div class="modal-body">
+                <tipgrid
+                        gridcontainer="vm.associatedSubTierSuppliersGridContainer"
+                        gridconfig="vm.assocaitedSubTierSuppliersGridConfig"
+                        results="vm.domain.riAssociatedSubTierSuppliersGridData"
+                        stategenericname= "vm.associatedSubTierSuppliersGridGenericName"
+                        selectedgridlayoutconfig= "vm.selectedGridLayoutConfig[vm.associatedSubTierSuppliersGridContainer]"
+                        lang= "vm.vari[0]"
+                        pagescope= "vm">>
+                </tipgrid>
+            </div>
+        </div>
+    </div>
+</div>
+<tipsupplierfindform lang='vm.vari[0]' pagescope='vm'></tipsupplierfindform>

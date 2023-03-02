@@ -1,0 +1,26 @@
+<div class="modal" id="riinventorymastermodal" tabindex="-1" role="dialog" data-backdrop="static"
+     aria-labelledby="myModalLabel" style="z-index:1045">
+    <div class="modal-dialog" role="document" style="margin-top: 90px;">
+        <div class="modal-content">
+            <div class="modal-header row">
+                <div class="col-md-8">
+                    <h5 class="modal-title text-left">{{vm.vari[0].SELECT_INVENTORY_RECORDS}}</h5>
+                </div>
+                <div class="col-md-4">
+                    <button class="btn btn-md btn-sm btn-primary" ng-click="vm.clickOK()">
+                        {{vm.vari[0].OK}}
+                    </button>
+                    <button class="btn btn-md btn-sm btn-primary" data-dismiss="modal" ng-click="vm.clickCancel()">
+                        {{vm.vari[0].CANCEL}}
+                    </button>
+                </div>
+
+            </div>
+            <div class="modal-body">
+                <tipgrid gridcontainer="vm.riInventoryListGridContainer" gridconfig="vm.riInventoryListGridConfig"
+                         results="vm.riInventoryListGridData">
+                </tipgrid>
+            </div>
+        </div>
+    </div>
+</div>
