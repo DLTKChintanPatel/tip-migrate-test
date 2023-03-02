@@ -1,7 +1,7 @@
 import { BaseDTO } from '../dto/baseDTO.model';
 import { ItemMasterDTO } from '../dto/itemMasterDTO.model';
 import {BaseRequestDTO} from "./baseRequestDTO.model";
-export interface SaveItemMasterRequestDTO extends BaseDTO, BaseRequestDTO {
+export interface SaveItemMasterRequestDTO extends BaseRequestDTO {
     gItemMaster?: ItemMasterDTO;
     isUpdating?: boolean;
     isCreating?: boolean;

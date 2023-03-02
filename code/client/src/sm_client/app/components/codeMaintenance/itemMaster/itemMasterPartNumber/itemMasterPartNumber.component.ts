@@ -61,6 +61,8 @@ type keyValueType = {
     displayKey: string
 }
 
+interface ExtenDe
+
 @Component({
     selector: 'item-master-part-number',
     templateUrl: './itemMasterPartNumber.html'
@@ -119,7 +121,6 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
     isScreenReadOnly: boolean;
     syncFieldEnabled: boolean;
     dateModified: Date;
-    critDate: string;
     dataLoading: boolean;
 
     intervalControlListGridResults: GItemMasterIntControl[];
@@ -576,7 +577,6 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
             this.createNewRecord();
         }
         if (this.itemMasterRecord) {
-            this.critDate = dateToFrmtDateDetailed(this.itemMasterRecord.critDate);
             this.dateModified = this.itemMasterRecord.dateModified ? frmtDateToDate(this.itemMasterRecord.dateModified) : null;
             this.updateHeaderInfo(this.itemMasterRecord);
         } else {
@@ -690,11 +690,11 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
         this.itemMasterRecord.partGroup = "";
         this.itemMasterRecord.factoryCode = "";
         this.itemMasterRecord.routeCodeSn = "";
-        this.itemMasterRecord.routingNumber = null;
+        this.itemMasterRecord.routeNumber = null;
         this.itemMasterRecord.nationalStockNumber = "";
         this.itemMasterRecord.partBuyer = "";
         this.itemMasterRecord.partPlanner = "";
-        this.itemMasterRecord.productGroup = "";
+        this.itemMasterRecord.prodGroup = "";
         this.itemMasterRecord.productSubgroup = "";
         this.itemMasterRecord.drawingNumber = "";
         this.itemMasterRecord.mslLevel = '1';

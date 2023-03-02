@@ -16,6 +16,7 @@ import {PartCriticalityFindFormModule} from "../../../common/findFormAngular/par
 import {DataSegmentFindFormModule} from "../../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.module";
 import {TipInfoDrilldownModule} from "../../../common/tipInfoDrilldown/tipInfoDrilldown.module";
 import {TipZoomMemoFormModule} from "../../../common/tipZoomMemoForm/tipZoomMemoForm.module";
+import {CommonModule} from "@angular/common";
 
 @NgModule({
     imports: [
@@ -38,6 +39,7 @@ import {TipZoomMemoFormModule} from "../../../common/tipZoomMemoForm/tipZoomMemo
         DataSegmentFindFormModule,
         TipInfoDrilldownModule,
         TipZoomMemoFormModule,
+        CommonModule,
     ],
     declarations: [ItemMasterPartNumber]
 })

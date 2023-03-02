@@ -5,6 +5,7 @@ import {ItemMasterSnControl} from "./itemMasterSnControl.component";
 import {ItemMasterSnControlState} from "./itemMasterSnControl.state";
 import {PartNumberFindFormModule} from "../../../common/findFormAngular/partNumberFindForm/partNumberFindForm.module";
 import {TipAttributeDirectivesModule} from "../../../../common/tipAttributeDirectives/tipAttributeDirectives.module";
+import {CommonModule} from "@angular/common";
 
 @NgModule({
     imports: [
@@ -16,6 +17,7 @@ import {TipAttributeDirectivesModule} from "../../../../common/tipAttributeDirec
         }),
         PartNumberFindFormModule,
         TipAttributeDirectivesModule,
+        CommonModule,
     ],
     declarations: [ItemMasterSnControl]
 })
