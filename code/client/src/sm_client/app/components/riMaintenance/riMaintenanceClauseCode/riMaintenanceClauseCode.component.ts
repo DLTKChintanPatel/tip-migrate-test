@@ -2,6 +2,7 @@
 'use strict';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
+import DataSource from 'devextreme/data/data_source';
 import $log from 'hlog';
 import lodash from 'lodash';
 import { CommCodeClauseCodeRelationDTO } from 'src/sm_client/app/common/dataservice/dto/commCodeClauseCodeRelationDTO.model';
@@ -26,24 +27,21 @@ export class RiMaintenanceClauseCodeComponent extends RiMaintenanceCommonControl
     queryButton:boolean;
     riMaintenanceClauseCodeListGridContainer: string;
     riMaintenanceClauseCodeListGenericName: string;
-    riMaintenanceClauseCodeListData:CommCodeClauseCodeRelationDTO[];
     new:boolean;
     selectedKey:any;
     clauseCode:any;
     gcommCodeToClauseRelPk:number;
     clickOkAction:any;
     clauseCodeAttachmentSettings:TipAttachmentSettings;
-    currentClauseCodeIndex:number;
-    currentSelectedClauseCode:any;
     riMaintenanceClauseCodeData:any;
     clauseCodeCommentsModel:string;
-    currentClauseCodeGridResults:any;
     originalClauseCodeData:any;
+    mapSource: DataSource;
     @ViewChild(GridComponent) dataGrid: GridComponent;
     @ViewChild("clauseCodeToolbar") clauseCodeAttachmentComponent: TipAttachmentBarComponent;
     @ViewChild("clauseCodeNotes") clauseCodeHtmlEditor: DxHtmlEditorComponent;
     gridHelper: GridHelper;
-    gridDataSource: TipGridDataSource<any>;
+    //
     riMaintenanceClauseCodeListGridConfig: TipGridConfig<any>;
     
     constructor(public riMaintenanceClauseCodeService: RiMaintenanceClauseCodeService, public receivingInspectionService: ReceivingMaintenanceService,public riMaintenanceDomain:RiMaintenanceDomain,public  tipSharedService:TipSharedService) {
@@ -58,14 +56,14 @@ export class RiMaintenanceClauseCodeComponent extends RiMaintenanceCommonControl
        this.queryButton = false;
        this.riMaintenanceClauseCodeListGridContainer = this.enums.RI_MAINTENANCE_CLAUSE_CODE_LIST_GRID_CONTAINER;
        this.riMaintenanceClauseCodeListGenericName = this.enums.RI_MAINTENANCE_CLAUSE_CODE_LIST_GENERIC_NAME;
-       this.riMaintenanceClauseCodeListData = [];
+       this.domain.riMaintenanceClauseCodeListData = [];
        this.new = false;
        this.selectedKey = null;
        this.clauseCode = null;
        this.gcommCodeToClauseRelPk = 0;
        this.clickOkAction = null;
 
-       this.createMapSource();
+      // this.createMapSource();
 
        //this.loadData();
        let self_ = this;
@@ -77,6 +75,7 @@ export class RiMaintenanceClauseCodeComponent extends RiMaintenanceCommonControl
        this.subscribeToEventQueueService(this.domain, "RI_MAINTENANCE_RECORD_CHANGED", (event) => {
            this.loadRiMaintenanceClauseCodeList();
        });
+      
        super.activate();
     }
     ngOnDestroy(): void {
@@ -86,7 +85,7 @@ export class RiMaintenanceClauseCodeComponent extends RiMaintenanceCommonControl
         this.initializeAttachment();
         this.getEditorConfig();
         this.gridHelper = new GridHelper(this.dataService, this.riMaintenanceClauseCodeListGridContainer, this.riMaintenanceClauseCodeListGenericName, this.dataGrid.getGridInstance());
-        this.gridDataSource = new TipGridDataSource(
+        this.domain.gridDataSource = new TipGridDataSource(
             this.domain.getOriginalClauseCodeGridData.bind(this.domain),
             this.domain.getCurrentClauseCodeGridResults.bind(this.domain),
             this.domain.getCurrentClauseCodeRecord.bind(this.domain),
@@ -100,10 +99,12 @@ export class RiMaintenanceClauseCodeComponent extends RiMaintenanceCommonControl
     }
 
     createMapSource () {
-        // this.mapSource = new DevExpress.data.DataSource({
-        //     "store":    this.riMaintenanceClauseCodeListData,
+        // this.mapSource = new DataSource ({
+        //     "store":    this.domain.riMaintenanceClauseCodeListData.slice(),
         //     "paginate": false
         // });
+        this.domain.gridDataSource.refreshMapSource();
+
     }
 
     initializeAttachment () {
@@ -141,12 +142,12 @@ export class RiMaintenanceClauseCodeComponent extends RiMaintenanceCommonControl
             $log.info('onContentReady');
             superOnContentReady(e);
         //     let dataGrid = getGridInstance(this.riMaintenanceClauseCodeListGridContainer);
-        if (this.riMaintenanceClauseCodeListData.length > 0) {
-            this.gridDataSource.initializeSelectionOnContentReady(e.component, {
+        if (this.domain.riMaintenanceClauseCodeListData.length > 0) {
+            this.domain.gridDataSource.initializeSelectionOnContentReady(e.component, {
                 forceSelection: true,
                 changeRecordSelection: this.changeSelectedRow.bind(this),
             })
-            this.gridDataSource.applyFilterAndSortingChanges(e.component, {
+            this.domain.gridDataSource.applyFilterAndSortingChanges(e.component, {
                 changeRecordSelection: this.setClauseCodeAfterSorting.bind(this),
             });
         }
@@ -154,7 +155,7 @@ export class RiMaintenanceClauseCodeComponent extends RiMaintenanceCommonControl
         gridConfig.onRowClick = (e) => {
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 this.setClauseCode(e.data);
-                this.currentClauseCodeIndex = e.rowIndex;
+                this.domain.currentClauseCodeIndex = e.rowIndex;
             }
         };
         gridConfig.onSelectionChanged = ( e ) => {
@@ -177,57 +178,57 @@ export class RiMaintenanceClauseCodeComponent extends RiMaintenanceCommonControl
 
     changeSelectedRow() {
         let dataGrid = this.dataGrid.getGridInstance();
-        dataGrid.selectRows(this.currentSelectedClauseCode, false);
+        dataGrid.selectRows([this.domain.currentSelectedClauseCode], false);
     }
 
     allowFirst() {
-        return this.currentClauseCodeIndex != 0 && this.riMaintenanceClauseCodeListData.length;
+        return this.domain.currentClauseCodeIndex != 0 && this.domain.riMaintenanceClauseCodeListData.length;
     }
 
     allowPrev() {
-        return this.currentClauseCodeIndex != 0 && this.riMaintenanceClauseCodeListData.length;
+        return this.domain.currentClauseCodeIndex != 0 && this.domain.riMaintenanceClauseCodeListData.length;
     }
 
     allowNext() {
-        return this.currentClauseCodeIndex != this.riMaintenanceClauseCodeListData.length - 1 && this.riMaintenanceClauseCodeListData.length;
+        return this.domain.currentClauseCodeIndex != this.domain.riMaintenanceClauseCodeListData.length - 1 && this.domain.riMaintenanceClauseCodeListData.length;
     }
 
     allowLast() {
-        return this.currentClauseCodeIndex != this.riMaintenanceClauseCodeListData.length - 1 && this.riMaintenanceClauseCodeListData.length;
+        return this.domain.currentClauseCodeIndex != this.domain.riMaintenanceClauseCodeListData.length - 1 && this.domain.riMaintenanceClauseCodeListData.length;
     }
 
     prevRecord() {
-        if (this.currentClauseCodeGridResults && this.currentClauseCodeGridResults.length > 1 && this.currentClauseCodeIndex > 0) {
-            this.currentClauseCodeIndex--;
-            this.setClauseCode(this.currentClauseCodeGridResults[this.currentClauseCodeIndex]);
+        if (this.domain.currentClauseCodeGridResults && this.domain.currentClauseCodeGridResults.length > 1 && this.domain.currentClauseCodeIndex > 0) {
+            this.domain.currentClauseCodeIndex--;
+            this.setClauseCode(this.domain.currentClauseCodeGridResults[this.domain.currentClauseCodeIndex]);
         }
     }
     setClauseCodeAfterSorting(){
-        this.setClauseCode(this.currentClauseCodeGridResults[0]);
+        this.setClauseCode(this.domain.currentClauseCodeGridResults[0]);
     }
     nextRecord() {
-        if (this.currentClauseCodeGridResults && this.currentClauseCodeGridResults.length > 1 && this.currentClauseCodeIndex < this.currentClauseCodeGridResults.length - 1) {
-            this.currentClauseCodeIndex++;
-            this.setClauseCode(this.currentClauseCodeGridResults[this.currentClauseCodeIndex]);
+        if (this.domain.currentClauseCodeGridResults && this.domain.currentClauseCodeGridResults.length > 1 && this.domain.currentClauseCodeIndex < this.domain.currentClauseCodeGridResults.length - 1) {
+            this.domain.currentClauseCodeIndex++;
+            this.setClauseCode(this.domain.currentClauseCodeGridResults[this.domain.currentClauseCodeIndex]);
         }
     }
 
     firstRecord() {
-        if (this.currentClauseCodeGridResults && this.currentClauseCodeGridResults.length > 1) {
-            this.currentClauseCodeIndex = 0;
-            this.setClauseCode(this.currentClauseCodeGridResults[this.currentClauseCodeIndex]);
+        if (this.domain.currentClauseCodeGridResults && this.domain.currentClauseCodeGridResults.length > 1) {
+            this.domain.currentClauseCodeIndex = 0;
+            this.setClauseCode(this.domain.currentClauseCodeGridResults[this.domain.currentClauseCodeIndex]);
         }
     }
 
     lastRecord() {
-        if (this.currentClauseCodeGridResults && this.currentClauseCodeGridResults.length > 1) {
-            this.currentClauseCodeIndex = this.currentClauseCodeGridResults.length - 1;
-            this.setClauseCode(this.currentClauseCodeGridResults[this.currentClauseCodeIndex]);
+        if (this.domain.currentClauseCodeGridResults && this.domain.currentClauseCodeGridResults.length > 1) {
+            this.domain.currentClauseCodeIndex = this.domain.currentClauseCodeGridResults.length - 1;
+            this.setClauseCode(this.domain.currentClauseCodeGridResults[this.domain.currentClauseCodeIndex]);
         }
     }
 
     setClauseCode(record) {
-        this.currentSelectedClauseCode = record;
+        this.domain.currentSelectedClauseCode = record;
         if (record) {
             this.loadComment(record);
             this.changeSelectedRow();
@@ -269,17 +270,18 @@ export class RiMaintenanceClauseCodeComponent extends RiMaintenanceCommonControl
                     // angular.element( "#riMaintenanceClauseCodeWarningModal" ).modal( "show" );
                 this.tipSharedService.messageDialogBoxAngularService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK)
                 } else {
-                    this.currentClauseCodeIndex = 0;
+                    this.domain.currentClauseCodeIndex = 0;
                     if ( data.relationList ) {
-                        this.riMaintenanceClauseCodeListData = data.relationList;
-                        //this.createMapSource();
-                        this.setClauseCode(this.riMaintenanceClauseCodeListData[0]);
+                        this.domain.riMaintenanceClauseCodeListData = data.relationList;
+                        this.createMapSource();
+                        this.setClauseCode(this.domain.riMaintenanceClauseCodeListData[0]);
                     } else {
-                        this.riMaintenanceClauseCodeListData = [];
-                       // this.createMapSource();
+                        this.domain.riMaintenanceClauseCodeListData = [];
+                        this.createMapSource();
                         this.setClauseCode(null);
                     }
-                    this.originalClauseCodeData = lodash.cloneDeep( this.riMaintenanceClauseCodeListData );
+                    this.originalClauseCodeData = lodash.cloneDeep( this.domain.riMaintenanceClauseCodeListData );
+                    this.domain.currentClauseCodeGridResults = this.originalClauseCodeData;
                     this.dataGrid.getGridInstance().refresh();
                 }
             } );

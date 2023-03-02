@@ -48,6 +48,7 @@ export type RiMaintenanceDomainEventTypes = "UPDATE_LANG" | "RI_MAINTENANCE_RECO
 })
 
 export class RiMaintenanceDomain extends EventQueueService<RiMaintenanceDomainEventTypes, any> implements DomainInterface{
+    gridDataSource: TipGridDataSource<any>;
     isScreenReadOnly: boolean;
     riSetup:any;
     riPwAdmin:any;
@@ -358,19 +359,19 @@ export class RiMaintenanceDomain extends EventQueueService<RiMaintenanceDomainEv
     }
 
     getOriginalClauseCodeGridData(){
-        this.riMaintenanceClauseCodeListData;
+        return this.riMaintenanceClauseCodeListData;
     }
 
     getCurrentClauseCodeGridResults(){
-        this.currentClauseCodeGridResults
+        return this.currentClauseCodeGridResults
     }
 
     getCurrentClauseCodeRecord(){
-        this.currentSelectedClauseCode;
+       return  this.currentSelectedClauseCode;
     }
 
     getCurrentClauseCodeRecordIndex(){
-        this.currentClauseCodeIndex;
+        return this.currentClauseCodeIndex;
     }
     setCurrentClauseCodeGridResults(data){
         this.currentClauseCodeGridResults = data;
