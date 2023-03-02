@@ -1305,6 +1305,12 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   CONSUMABLE_TRANSACTION_IN_GRID_CONTAINER = "consumableTransactionInListGridContainer",
   CONSUMABLE_TRANSACTION_IN_GENERIC_NAME = "consumableTransactionInListGenericName",
 
+  //GT Asset Transaction Grid
+  GT_ASSET_TRANS_GRID_CONTAINER = 'gtAssetTransGridContainter',
+  GT_ASSET_TRANS_GENERIC_NAME = 'gtAssetTransactionsList',
+
+  SUPPLIER_RECOVERY_GRID_CONTAINER = 'gridContainer',
+  SUPPLIER_RECOVERY_GRID_GENERIC_NAME = 'supplierrecovery',
 
     //IP/RI Charecteristic Management Criteria List
     CHAR_MANAGEMENT_CRIT_LIST_CONTAINER = "charManagementCritListContainer",
@@ -1314,7 +1320,6 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
 
     // char management part num/part rev grid
     PART_NUM_PART_REV_CONTAINER = "charMangCritPartNumPartRevGridContainer",
-
 }
 
 export enum FIND_FORM_USE_CASES {
