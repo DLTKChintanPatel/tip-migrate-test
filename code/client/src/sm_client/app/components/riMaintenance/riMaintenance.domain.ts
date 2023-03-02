@@ -23,11 +23,30 @@ import { DxHtmlEditorComponent } from 'devextreme-angular';
 import { ReceivingInspectionRecordDTO } from '../../common/dataservice/dto/receivingInspectionRecordDTO.model';
 import { RiTransact } from '../../common/dataservice/domain/riTransact.model';
 import { RIIdentificationRecordDTO } from '../../common/dataservice/dto/rIIdentificationRecordDTO.model';
+import { SrReceiver } from '../../common/dataservice/domain/srReceiver.model';
+import { CommCodeClauseCodeRelationDTO } from '../../common/dataservice/dto/commCodeClauseCodeRelationDTO.model';
+import { RICriteriaRecordDTO } from '../../common/dataservice/dto/rICriteriaRecordDTO.model';
 export type RiMaintenanceDomainEventTypes = "UPDATE_LANG" | "RI_MAINTENANCE_RECORD_CHANGED" | "CANCEL_RI_MAINTENANCE_CHANGES" | "RI_MAINTENANCE_RECORD_DELETED" | "RI_MAINTENANCE_INITIALIZE_LAYOUT"
                                               |"RELOAD_CRITERIA_TAB" | "RI_MAINTENANCE_RECORD_CHANGED";
+// export interface CreateTcModalRecord extends RIIdentificationRecordDTO, trace = {
+    
+// } ; 
+// export interface trace {
+//     serialFromHos?:    boolean,
+//     lotFromHost?:       boolean,
+//     dateFromHost?:      boolean,
+//     heatFromHost?:      boolean,
+//     traceFromHost?:     boolean,
+//     systemLotFromHost?: boolean
+// }
+            
+           
+
+
 @Injectable({
     providedIn: "root"
 })
+
 export class RiMaintenanceDomain extends EventQueueService<RiMaintenanceDomainEventTypes, any> implements DomainInterface{
     isScreenReadOnly: boolean;
     riSetup:any;
@@ -56,10 +75,11 @@ export class RiMaintenanceDomain extends EventQueueService<RiMaintenanceDomainEv
     currentSelectedRI:ReceivingInspectionRecordDTO;
     RIIdentDeliveryDateDetailListData:any;
     riIdentRec:any;
-    modifiedRiIdentRec:RIIdentificationRecordDTO;
+    //modifiedRiIdentRec:RIIdentificationRecordDTO;
+    modifiedRiIdentRec:any;
     drawRedBorderRiIdent:any;
-    actualCriteriaGridData:any;
-    RICriteriaListData:any;
+    actualCriteriaGridData:RICriteriaRecordDTO[];
+    RICriteriaListData:RICriteriaRecordDTO[];
     currentRICriteriaGridResults:any;
     currentSelectedRICriteria:any;
     currentRICriteriaIndex:number;
@@ -106,17 +126,17 @@ export class RiMaintenanceDomain extends EventQueueService<RiMaintenanceDomainEv
     partGroupFindForm = new LazyLoadedChildHelper<PartGroupFindFormComponent>();
     //keyDataManufacturerFindForm = new LazyLoadedChildHelper<KeyDataManu>();
     //DateDetails
-    riMaintenanceDateDetailListData: any[];
-    currentDateDetailGridResults:any[];
-    currentSelectedDateDetail: any;
+    riMaintenanceDateDetailListData: SrReceiver[];
+    currentDateDetailGridResults:SrReceiver[];
+    currentSelectedDateDetail: SrReceiver;
     currentDateDetailIndex: number;
     allAttachmentBarComponent: TipAttachmentBarComponent[];
 
     //Clause Code
     currentClauseCodeIndex:number;
-    currentSelectedClauseCode:any;
-    riMaintenanceClauseCodeListData:any;
-    currentClauseCodeGridResults:any;
+    currentSelectedClauseCode:CommCodeClauseCodeRelationDTO;
+    riMaintenanceClauseCodeListData:CommCodeClauseCodeRelationDTO[];
+    currentClauseCodeGridResults:CommCodeClauseCodeRelationDTO[];
 
     //Traceable Code
     currentSelectedTraceableCode:RiTransact;

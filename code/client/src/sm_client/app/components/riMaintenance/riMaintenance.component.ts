@@ -21,6 +21,8 @@ import { GridComponent } from '../tipBasicComponents/grid/grid.component';
 import { TipAttachmentBarComponent } from '../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
 import { CleanUpEvents, StateTransitionInfo } from '../baseComponent.controller';
+import { firstValueFrom } from '../../utils/observableUtils';
+import { GridHelper } from '../tipBasicComponents/grid/gridHelper.util';
 @Component({
 	selector: 'ri-Maintenance-Component',
 	templateUrl: './riMaintenance.html'
@@ -103,6 +105,7 @@ export class RiMaintenanceComponent extends RiMaintenanceCommonController implem
         this.domain.poLineHeaderTextHtmlEditorComponent = this.poLineHeaderTextHtmlEditorComponent;
         this.domain.clauseIdNotesTextAttachment = this.clauseIdNotesTextAttachment;
         this.domain.clauseIdNotesTextHtmlEditorComponent = this.clauseIdNotesTextHtmlEditorComponent;
+
     }
     ngOnInit(): void {
         super.onInit();
@@ -154,6 +157,117 @@ export class RiMaintenanceComponent extends RiMaintenanceCommonController implem
     ngOnDestroy(): void {
         super.onDestroy();
         
+    }
+
+    getKeyDataGridConfig() {
+        let gridConfig = GridComponent.getGridDefaultConfig(this.keyDataGridContainer); //Load default config from Grid Component
+        let self = this;
+        gridConfig.columns = this.riMaintenanceService.getModifyKeyDataColumns(this.vari[0]);
+        gridConfig.columnAutoWidth = true;
+        gridConfig.wordWrapEnabled = true;
+        gridConfig.editing = {
+            "mode":          'cell',
+            "allowUpdating": true
+        };
+        let superOnContentReady = gridConfig.onContentReady;
+        gridConfig.onContentReady = (e) => {
+            $log.info('onContentReady');
+            superOnContentReady(e);
+            
+            let dataGrid = this.domain.keyDataGrid.getGridInstance();
+
+            // if (this.keyDataCurrentData.length > 0) {
+            //     let filter = dataGrid.getCombinedFilter();
+            //     $log.info('filter', filter);
+            //     let sortOptions = dataGrid.getDataSource().sort();
+
+            //     let lastSelectedRow = self.currentSelectedKeyData;
+            //     let keys = dataGrid.getSelectedRowKeys();
+            //     if (keys.length == 0 && (lastSelectedRow == null || angular.equals(lastSelectedRow, {}))) {
+            //         e.component.selectRowsByIndexes(0);
+            //         self.riMaintenanceModifyKeyResultRowData = e.component.getSelectedRowsData(0)[0];
+            //         if (self.riMaintenanceModifyKeyResultRowData) {
+            //             this.currentSelectedKeyData = self.riMaintenanceModifyKeyResultRowData;
+            //         }
+            //     } else if (lastSelectedRow) {
+            //         this.changeSelectedKeyData();
+            //     }
+
+            //     self.keyDataMapSource.filter(filter ? filter : null);
+            //     self.keyDataMapSource.sort(sortOptions ? sortOptions : null);
+
+            //     self.currentKeyDataResults = self.keyDataMapSource.store()._array;
+
+            //     if (filter || sortOptions) {
+            //         self.keyDataMapSource.load()
+            //             .done(function (items) {
+            //                 $log.info('My filtered datasource', items);
+            //                 self.currentKeyDataResults = items;
+            //                 if (!self.firstRITraceableResultLoad) {
+            //                     self.currentSelectedKeyDataIndex = 0;
+            //                     self.currentSelectedKeyData = self.currentKeyDataResults[self.currentSelectedKeyDataIndex];
+            //                     self.changeSelectedKeyData();
+            //                 } else {
+            //                     self.firstRITraceableResultLoad = false;
+            //                 }
+            //             });
+            //     }
+            // }
+        };
+        // let superCustomizeColumns = gridConfig.customizeColumns;
+        // TODO
+        // gridConfig.customizeColumns = (columns, refreshColumnOnly) => {
+        //     superCustomizeColumns(columns);
+        //     if (refreshColumnOnly) {
+        //         return;
+        //     }
+        //     $.each(columns, function (index, col) {
+        //         if (col.dataField === 'manufacturer') {
+        //             col.cellTemplate = (container, options) => {
+        //                 if (options.data.manufacturer) {
+        //                     container.append(`${options.data.manufacturer} `);
+        //                 } else {
+        //                     container.append(`${""} `);
+        //                 }
+        //                 container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right" ng-click="vm.openKeyDataManufacturerFindForm(${options.rowIndex})"></i>`)(self.scope));
+        //             };
+        //             col.editCellTemplate = (cellElement, options) => {
+        //                 $('<div>')
+        //                     .appendTo(cellElement)
+        //                     .dxTextBox({
+        //                         "value":     options.data.manufacturer,
+        //                         "inputAttr": {
+        //                             'style': "text-transform: uppercase"
+        //                         },
+        //                         "onValueChanged": (e) => {
+        //                             options.setValue(e.value ? e.value.toUpperCase() : '');
+        //                         }
+        //                     });
+        //                 let template = "";
+        //                 template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
+        //                     style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openKeyDataManufacturerFindForm(${options.rowIndex})">`;
+        //                 template += `</i>`;
+        //                 cellElement.append(self.$compile(template)(self.scope));
+        //             };
+        //         }
+        //     });
+        // };
+        gridConfig.onRowClick = (e) => {
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                this.currentSelectedKeyData = e.data;
+                this.currentSelectedKeyDataIndex = this.currentKeyDataResults.findIndex(row => row.riTransactPk == e.data.riTransactPk);
+                this.changeSelectedKeyData();
+            }
+        };
+        gridConfig.onRowUpdated = (e) => {
+            this.keyDataModified = true;
+        };
+        gridConfig.onEditorPreparing = (e) => {
+            this.currentSelectedKeyData = e.row.data;
+            this.currentSelectedKeyDataIndex = this.currentKeyDataResults.findIndex(row => row.riTransactPk == e.row.data.riTransactPk);
+            this.changeSelectedKeyData();
+        };
+        return gridConfig;
     }
 
     prevRecord() {
@@ -249,7 +363,7 @@ export class RiMaintenanceComponent extends RiMaintenanceCommonController implem
             "businessUnit": this.userData.businessUnit
         };
 
-        return this.dataService.getSiPwAdmin(params)
+        return firstValueFrom (this.receivingMaintenanceService.getSiPwAdmin(params))
             .then(data => {
                 $log.info('get pwadmin: ', data);
                 if (data.message) {
@@ -257,7 +371,7 @@ export class RiMaintenanceComponent extends RiMaintenanceCommonController implem
                         "data": data.message
                     });
                 } else {
-                    this.domain.setRiPwAdmin(data.data.riPwAdmin);
+                    this.domain.setRiPwAdmin(data.riPwAdmin);
                     this.canCreateSiModule = (this.domain.riPwAdmin && this.domain.riPwAdmin.recordSourceInsp == 'T');
                 }
             });

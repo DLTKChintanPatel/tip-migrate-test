@@ -9912,5 +9912,9 @@ export class AngularDataService {
         return this.doPut<RiTransactUpdateResponseDTO>('ri/updateSaveRiTransact', params);
     }
 
+    
+   
+
+
 }
 

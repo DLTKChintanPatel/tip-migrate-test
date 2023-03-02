@@ -51,8 +51,8 @@ export class RiMaintenanceCommonController extends BaseComponentController {
     purchasingDetailsConfig:TipGridConfig<any>;
     RIPurchasingDetailsGridContainer:string;
    
-    constructor(name, receivingInspectionService: ReceivingMaintenanceService,
-        riMaintenanceDomain: RiMaintenanceDomain, tipSharedService: TipSharedService) {
+    constructor(name, public receivingInspectionService: ReceivingMaintenanceService,
+        public riMaintenanceDomain: RiMaintenanceDomain, public tipSharedService: TipSharedService) {
         super(name, tipSharedService.dataService, tipSharedService.uiRouter, riMaintenanceDomain, tipSharedService);
         this.domain= riMaintenanceDomain;
         this.riMaintenanceService= receivingInspectionService;
@@ -69,7 +69,7 @@ export class RiMaintenanceCommonController extends BaseComponentController {
     }
 
     cancelChanges() {
-        //TODO should be return attachmentbar component
+  
         TipAttachmentBarComponent.cancelAttachmentBars(this.domain.allAttachmentBarComponent).then(() => {
             this.domain.cancelChanges();
             this.domain.dispatchEvent('CANCEL_RI_MAINTENANCE_CHANGES');
@@ -77,7 +77,7 @@ export class RiMaintenanceCommonController extends BaseComponentController {
     }
 
     saveChanges() {
-        //TODO shuld be return  attachmentbar component
+       
         TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBarComponent).then(() => {
             let Promises = [];
             if (this.domain.isIdentificationTabEdited || this.domain.isDateDetailTabEdited || this.domain.isTraceableCodesTabEdited) {
@@ -461,11 +461,11 @@ export class RiMaintenanceCommonController extends BaseComponentController {
             "businessUnit": this.userData.businessUnit
         };
         if (memoTextReqDto.mtsn != null && memoTextReqDto.mtsn != 0) {
-            this.dataService.getMemoText(memoTextReqDto)
-                .then(data => {
-                    if (data.data && data.data.text !== null && data.data.text !== "") {
-                        this.domain.modifiedRiIdentRec.riRecord.riComment = data.data.text;
-                        this.domain.riCommentOld = data.data.text;
+            this.receivingInspectionService.getMemoText(memoTextReqDto)
+                .subscribe(data => {
+                    if (data && data.text !== null && data.text !== "") {
+                        this.domain.modifiedRiIdentRec.riRecord.riComment = data.text;
+                        this.domain.riCommentOld = data.text;
                     }
                 });
         }
@@ -706,6 +706,7 @@ export class RiMaintenanceCommonController extends BaseComponentController {
                 }
             });
         }
+        
     }
 
     loadKeyDataGrid() {

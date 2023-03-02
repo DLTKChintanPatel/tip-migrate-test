@@ -4,9 +4,12 @@
 import { Injectable } from "@angular/core";
 import { map } from "rxjs/operators";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
+import { FindFormPartCriticalityRequestDTO } from "src/sm_client/app/common/dataservice/dto/findFormPartCriticalityRequestDTO.model";
+import { FindFormProjectListRequestDTO } from "src/sm_client/app/common/dataservice/dto/findFormProjectListRequestDTO.model";
 import { ItemMasterRequestDTO } from "src/sm_client/app/common/dataservice/dto/itemMasterRequestDTO.model";
 import { RIIdentificationRequestDTO } from "src/sm_client/app/common/dataservice/dto/rIIdentificationRequestDTO.model";
 import { RITransactListRequestDTO } from "src/sm_client/app/common/dataservice/dto/rITransactListRequestDTO.model";
+import { SupplierNameRequestDTO } from "src/sm_client/app/common/dataservice/dto/supplierNameRequestDTO.model";
 import { TipGridColumn } from "../../tipBasicComponents/grid/grid.types";
 @Injectable({
     providedIn: 'root',
@@ -15,18 +18,23 @@ export class ReceivingInspectionIdentificationService {
     constructor(public angularDataService: AngularDataService) {}
 
     getRIIdent(params: RIIdentificationRequestDTO) {
-        //return this.dataService.getRIIdent(params).then(result => result.data);
         return this.angularDataService.getRIIdent(params).pipe(map(response => response.body));
     }
 
     saveRITransactList(params: RITransactListRequestDTO) {
-        //return this.dataService.saveRITransactList(params).then(result => result.data);
         return this.angularDataService.saveRITransactList(params).pipe(map(response => response.body));
     }
 
     getItemMaster(params: ItemMasterRequestDTO, hideLoadPanel: boolean) {
-        //return this.dataService.getItemMaster(params, hideLoadPanel).then(result => result.data);
         return this.angularDataService.getItemMaster(params).pipe(map(response => response.body));
+    }
+
+    getSupplierName(params: SupplierNameRequestDTO) {
+        return this.angularDataService.getSupplierName(params).pipe(map(response => response.body));
+    }
+
+    getProjectList(params: FindFormProjectListRequestDTO) {
+        return this.angularDataService.getProjectList(params).pipe(map(response => response.body));
     }
 
     getListGridColumns(lang:  Map<string, string>) {

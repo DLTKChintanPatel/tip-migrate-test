@@ -1,5 +1,4 @@
 import { NgModule } from "@angular/core";
-
 import { BrowserModule } from '@angular/platform-browser';
 import { CodeMaintenanceModule } from "./codeMaintenance/codeMaintenance.module";
 import { MasterDataModule } from './masterData/masterData.module';
@@ -124,7 +123,8 @@ import { RiCommonCriteriaModule } from "./riAdministration/riCommonCriteria/riCo
 import { ConsumableTransactionModule } from "./gageAndTool/process/transactions/consumableTransaction/consumableTransaction.module";
 
 import { CheckInTransactionModule } from "./gageAndTool/process/transactions/checkInTransaction/checkInTransaction.module";
-import { RiMaintenanceModule } from "./riMaintenanceAngular/riMaintenance.module";
+import { RiMaintenanceModule } from "./riMaintenance/riMaintenance.module";
+
 
 @NgModule({
   imports: [

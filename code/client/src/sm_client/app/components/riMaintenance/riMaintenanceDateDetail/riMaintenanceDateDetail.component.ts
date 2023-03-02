@@ -54,7 +54,6 @@ import { ReceivingMaintenanceService } from '../riMaintenance.service';
 import { RiMaintenanceCommonController } from '../riMaintenanceCommon.controller';
 import { triStateCheckBoxToggled } from 'src/sm_client/app/utils/dxUtils/dxCheckboxUtils';
 import { UIRouter } from '@uirouter/core';
-import { ReceivingInspectionRecordDTO } from 'src/sm_client/app/common/dataservice/dto/receivingInspectionRecordDTO.model';
 import { RiParametersDomain } from '../../riAdministration/riParameters/riParameters.domain';
 import DataSource from 'devextreme/data/data_source';
 import { TipQaUiElement } from '../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
@@ -78,7 +77,7 @@ export class RiMaintenanceDateDetail extends RiMaintenanceCommonController imple
     riMaintenanceDateDetailGridHelper: GridHelper;
     riMaintenanceDateDetailListGridContainer: string;
     riMaintenanceDateDetailListGenericName: string;
-    riMaintenanceDateDetailListGridConfig: TipGridConfig<any>;
+    riMaintenanceDateDetailListGridConfig: TipGridConfig<SrReceiver>;
     riMaintenanceDateDetailListData:  SrReceiver[] = [];
     currentDateDetailGridResults:  SrReceiver[] = [];
     currentSelectedDateDetail:  SrReceiver = {};
@@ -230,10 +229,12 @@ export class RiMaintenanceDateDetail extends RiMaintenanceCommonController imple
         this.riMaintenanceDateDetailListData = this.domain.modifiedRiIdentRec.deliveryDateDetail;
         for (let dateDetail of this.riMaintenanceDateDetailListData) {
             if (Object.prototype.toString.call(dateDetail.scheduleDate) !== "[object Date]") {
-                dateDetail.scheduleDate = new Date(dateDetail.scheduleDate);
+                //dateDetail.scheduleDate = new Date(dateDetail.scheduleDate);
+                dateDetail.scheduleDate = dateDetail.scheduleDate;
             }
             if (Object.prototype.toString.call(dateDetail.dateOrgPromised) !== "[object Date]") {
-                dateDetail.dateOrgPromised = new Date(dateDetail.dateOrgPromised);
+                //dateDetail.dateOrgPromised = new Date(dateDetail.dateOrgPromised);
+                dateDetail.dateOrgPromised = dateDetail.dateOrgPromised;
             }
         }
         this.getUsedLotQty();
@@ -536,7 +537,7 @@ export class RiMaintenanceDateDetail extends RiMaintenanceCommonController imple
 
     changeSelectedRow() {
         let dataGrid = this.dataGrid.getGridInstance();
-        dataGrid.selectRows(this.currentSelectedDateDetail, false);
+        dataGrid.selectRows([this.currentSelectedDateDetail], false);
     }
 
     canCreateDateDetail() {

@@ -4,17 +4,10 @@ import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular
 import { DxHtmlEditorComponent } from 'devextreme-angular';
 import $log from 'hlog';
 import lodash from 'lodash';
+import { CommCodeClauseCodeRelationDTO } from 'src/sm_client/app/common/dataservice/dto/commCodeClauseCodeRelationDTO.model';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
-
-import GridController from '../../grid/grid.controller';
-import {
-    getGridInstance,
-    getToolBarConfig,
-    initGridStateStoring,
-    activatePivotGrid,
-    updatePivotGridConfig
-} from '../../grid/grid.controller';
+import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
 import { TipGridColumn, TipGridConfig } from '../../tipBasicComponents/grid/grid.types';
 import { TipGridDataSource } from '../../tipBasicComponents/grid/gridDataSource.util';
@@ -33,7 +26,7 @@ export class RiMaintenanceClauseCodeComponent extends RiMaintenanceCommonControl
     queryButton:boolean;
     riMaintenanceClauseCodeListGridContainer: string;
     riMaintenanceClauseCodeListGenericName: string;
-    riMaintenanceClauseCodeListData:any[];
+    riMaintenanceClauseCodeListData:CommCodeClauseCodeRelationDTO[];
     new:boolean;
     selectedKey:any;
     clauseCode:any;
@@ -253,9 +246,9 @@ export class RiMaintenanceClauseCodeComponent extends RiMaintenanceCommonControl
             "businessUnit": keyData.businessUnit
         };
         if (memoRequestDto.mtsn != null && memoRequestDto.mtsn != 0) {
-            this.dataService.getMemo(memoRequestDto)
-                .then(data => {
-                    this.clauseCodeCommentsModel = data.data.memoHtml;
+            this.riMaintenanceClauseCodeService.getMemo(memoRequestDto)
+                .subscribe(data => {
+                    this.clauseCodeCommentsModel = data.memoHtml;
                 });
         } else {
             this.clauseCodeCommentsModel = "";
@@ -302,7 +295,7 @@ export class RiMaintenanceClauseCodeComponent extends RiMaintenanceCommonControl
     }
 
     listRiMaintenanceClauseCodes(params) {
-        return this.dataService.listCommodityCodeClauseCodeRelations(params).then(result => result.data);
+        return firstValueFrom(this.riMaintenanceClauseCodeService.listCommodityCodeClauseCodeRelations(params)).then(result => result);
     }
 
     getRiMaintenanceClauseCodeGridColumns(lang:  Map<string, string>) {
@@ -342,14 +335,7 @@ export class RiMaintenanceClauseCodeComponent extends RiMaintenanceCommonControl
         let self = this;
         let editorConfig = getDefaultHtmlEditorConfig();
         editorConfig.height = 250;
-        //editorConfig.readOnly = 'true';
-        // editorConfig.bindingOptions = {
-        //     "value":    'vm.clauseCodeCommentsModel',
-        //     "readOnly": 'true',
-        //     "disabled": 'false'
-        // };
-       
-       setHtmlConfigToComponent(this.clauseCodeHtmlEditor, editorConfig);
+        setHtmlConfigToComponent(this.clauseCodeHtmlEditor, editorConfig);
     }
 }
 
