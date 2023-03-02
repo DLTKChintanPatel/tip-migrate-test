@@ -107,7 +107,7 @@ export type TipQaUiElement = {
      * or
      * dropdownselection can be the string key which key gets the dropdown list option from DataSource
      */
-    dropdownselection?: string[] | TipQaDropDownSelectOptions[];
+    dropdownselection?: string | TipQaDropDownSelectOptions[];
     /**
      * radioGroupOptions can be a list of type TipQaRadioGroupOptions
      * or

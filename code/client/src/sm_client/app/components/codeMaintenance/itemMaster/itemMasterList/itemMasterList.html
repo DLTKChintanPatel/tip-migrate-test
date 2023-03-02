@@ -64,8 +64,7 @@
                         <input type="text" class="form-control" [(ngModel)]="partFamily"
                                [disabled]="clearPartFamily == 'T'" capitalize="true" name="none" autocomplete="off"
                                (focus)="helpModalListener(vari[0].PART_FAMILY, 'Part_Family', '966cc2fd0131d4992b4737cf5744448006d780364bea9712ee635571c33beb0b:1')">
-                        <span *ngIf="userData.consolidatedSecurityGroup.itarAllowFindPartForm == 'T'"
-                              [disabled]="clearPartFamily == 'T' || userData.consolidatedSecurityGroup.itarAllowFindPartForm != 'T' "
+                        <span *ngIf="userData.consolidatedSecurityGroup.itarAllowFindPartForm == 'T' || clearPartFamily == 'T' || userData.consolidatedSecurityGroup.itarAllowFindPartForm != 'T' "
                               (click)="openPartFamilyFind()"
                               style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
                               class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
@@ -89,7 +88,7 @@
                         <input type="text" class="form-control" [(ngModel)]="routeCode"
                                [disabled]="clearRouteCode == 'T'" capitalize="true" name="none" autocomplete="off"
                                (focus)="helpModalListener(vari[0].ROUTE_CODE, 'Route_Code', '966cc2fd0131d4992b4737cf5744448006d780364bea9712ee635571c33beb0b:3')">
-                        <span [disabled]="clearRouteCode == 'T'" (click)="openRouteFindForm()"
+                        <span [hidden]="clearRouteCode == 'T'" (click)="openRouteFindForm()"
                               style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
                               class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                     </div>
@@ -112,7 +111,7 @@
                         <input type="text" class="form-control" [(ngModel)]="partGroup"
                                [disabled]="clearPartGroup == 'T'" capitalize="true" name="none" autocomplete="off"
                                (focus)="helpModalListener(vari[0].PART_GROUP, 'Part_Group', '966cc2fd0131d4992b4737cf5744448006d780364bea9712ee635571c33beb0b:5')">
-                        <span [disabled]="clearRouteCode == 'T'" (click)="openPartGroupForm()"
+                        <span [hidden]="clearRouteCode == 'T'" (click)="openPartGroupForm()"
                               style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
                               class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                     </div>
@@ -135,7 +134,7 @@
                         <input type="text" class="form-control" [(ngModel)]="countryCode"
                                [disabled]="clearCountryCode == 'T'" capitalize="true" name="none" autocomplete="off"
                                (focus)="helpModalListener(vari[0].COUNTRY_CODE, 'Country', '966cc2fd0131d4992b4737cf5744448006d780364bea9712ee635571c33beb0b:7')">
-                        <span [disabled]="clearCountryCode == 'T'" (click)="openCountryCodeFind()"
+                        <span [hidden]="clearCountryCode == 'T'" (click)="openCountryCodeFind()"
                               style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
                               class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                     </div>

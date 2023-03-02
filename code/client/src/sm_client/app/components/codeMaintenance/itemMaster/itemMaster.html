@@ -45,23 +45,23 @@
                 <button class="btn" title="End" (click)="lastRecord()" [disabled]="!allowNext()"><i
                     class="glyphicon glyphicon-step-forward noMargin"></i></button>
                 <button class="btn" title="New" (click)="createNewRecord()" [disabled]="domain.createNewDisable"
-                        *ngIf="!domain.currentSelectedRecord.RStatus == 'I'"><i
+                        *ngIf="!(domain.currentSelectedRecord.RStatus != 'I')"><i
                     class="glyphicon glyphicon-plus noMargin"></i></button>
                 <button class="btn" title="Delete" (click)="deleteSelectedRecord()"
                         [disabled]="!domain.headerData || domain.deleteDisable || !domain.currentSelectedRecord || !(domain.currentSelectedRecord.gitemMasterPk > 0) || domain.currentSelectedRecord.RStatus != 'A' || domain.currentSelectedRecord.businessUnit != userData.businessUnit"
-                        *ngIf="!domain.currentSelectedRecord.RStatus == 'I'"><i
+                        *ngIf="!(domain.currentSelectedRecord.RStatus != 'I')"><i
                     class="glyphicon glyphicon-minus noMargin"></i></button>
                 <button class="btn" title="Save" (click)="saveRecord()"
                         [disabled]="!domain.headerData || checkSaveDataFlag()"
-                        *ngIf="!domain.currentSelectedRecord.RStatus == 'I'"><i
+                        *ngIf="!(domain.currentSelectedRecord.RStatus != 'I')"><i
                     class="glyphicon glyphicon-ok noMargin"></i>
                 </button>
                 <button class="btn" title="Cancel" (mousedown)="cancelEdit()"
                         [disabled]="!domain.headerData || checkSaveDataFlag()"
-                        *ngIf="!domain.currentSelectedRecord.RStatus == 'I'"><i
+                        *ngIf="!(domain.currentSelectedRecord.RStatus != 'I')"><i
                     class="glyphicon glyphicon-remove noMargin"></i></button>
                 <button [disabled]="domain.accessType != 'E' || !domain.currentSelectedRecord ||  !(domain.currentSelectedRecord.gitemMasterPk > 0) || domain.currentSelectedRecord.RStatus != 'I' || domain.currentSelectedRecord.businessUnit != userData.businessUnit "
-                        *ngIf="!domain.currentSelectedRecord.RStatus != 'I'" class="btn btn-primary"
+                        *ngIf="!(domain.currentSelectedRecord.RStatus != 'I')" class="btn btn-primary"
                         (click)="reactivateSelectedRecord()">{{vari[0].REACTIVATE}}</button>
             </div>
         </div>
