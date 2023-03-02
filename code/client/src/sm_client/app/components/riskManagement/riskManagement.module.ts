@@ -17,6 +17,7 @@ import { RskApprovalsModule } from "./rskApprovals/rskApprovals.module";
 import { RskClosureModule } from "./rskClosure/rskClosure.module";
 import { RskActionHistoryModule } from "./rskActionHistory/rskActionHistory.module";
 import { RskIdentificationModule } from "./rskIdentification/rskIdentification.module";
+import { ReassigneeFindFormModule } from "../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.module";
 
 @NgModule({
     imports: [
@@ -27,6 +28,7 @@ import { RskIdentificationModule } from "./rskIdentification/rskIdentification.m
         TipDownloadFileModule,
         TipAuditTrailModule,
         DataSegmentFindFormModule,
+        ReassigneeFindFormModule,
         DxHtmlEditorModule,
         RskListModule,
         RskIdentificationModule,

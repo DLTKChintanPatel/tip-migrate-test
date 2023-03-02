@@ -440,8 +440,8 @@ export class RskListService {
                 "caption":      lang['RE_EVAL_RISK_IMPACT'],
                 "cellTemplate": (container, options) => {
                     if (options.data.reEvalRiskRatio) {
-                        container.css('background-color', self.getRiskRatioColor(options.data, options.data.reEvalRiskRatio));
-                        container.append(options.data.reEvalRiskImpact);
+                        $(container).css('background-color', self.getRiskRatioColor(options.data, options.data.reEvalRiskRatio));
+                        $(container).append(options.data.reEvalRiskImpact);
                     }
                 }
             },
@@ -452,8 +452,8 @@ export class RskListService {
                 "caption":      lang['RE_EVAL_RISK_RATIO'],
                 "cellTemplate": (container, options) => {
                     if (options.data.reEvalRiskRatio) {
-                        container.css('background-color', self.getRiskRatioColor(options.data, options.data.reEvalRiskRatio));
-                        container.append(options.data.reEvalRiskRatio);
+                        $(container).css('background-color', self.getRiskRatioColor(options.data, options.data.reEvalRiskRatio));
+                        $(container).append(options.data.reEvalRiskRatio);
                     }
                 }
             },
@@ -470,8 +470,8 @@ export class RskListService {
                 "caption":      lang['RISK_IMPACT'],
                 "cellTemplate": (container, options) => {
                     if (options.data.riskRatio) {
-                        container.css('background-color', self.getRiskRatioColor(options.data, options.data.riskRatio));
-                        container.append(options.data.riskImpact);
+                        $(container).css('background-color', self.getRiskRatioColor(options.data, options.data.riskRatio));
+                        $(container).append(options.data.riskImpact);
                     }
                 }
             },
@@ -482,8 +482,8 @@ export class RskListService {
                 "caption":      lang['RISK_RATIO'],
                 "cellTemplate": (container, options) => {
                     if (options.data.riskRatio) {
-                        container.css('background-color', self.getRiskRatioColor(options.data, options.data.riskRatio));
-                        container.append(options.data.riskRatio);
+                        $(container).css('background-color', self.getRiskRatioColor(options.data, options.data.riskRatio));
+                        $(container).append(options.data.riskRatio);
                     }
                 }
             },

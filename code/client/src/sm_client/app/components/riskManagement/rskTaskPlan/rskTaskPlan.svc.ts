@@ -76,8 +76,8 @@ export class RskTaskPlanService {
                 "caption":      lang['RISK_IMPACT'],
                 "cellTemplate": (container, options) => {
                     if (options.data.riskRatio || options.data.riskRatio == 0) {
-                        container.css('background-color', self.getRiskRatioColor(options.data.riskRatio));
-                        container.append(options.data.riskImpact ? options.data.riskImpact : '');
+                        $(container).css('background-color', self.getRiskRatioColor(options.data.riskRatio));
+                        $(container).append(options.data.riskImpact ? options.data.riskImpact : '');
                     }
                 }
             },
@@ -114,8 +114,8 @@ export class RskTaskPlanService {
                 "caption":            lang['RISK'],
                 "width":              300,
                 "headerCellTemplate": (columnHeader, headerInfo) => {
-                    columnHeader.addClass("red-color");
-                    columnHeader.append(`${lang['RISK']} *`);
+                    $(columnHeader).addClass("red-color");
+                    $(columnHeader).append(`${lang['RISK']} *`);
                 },
             },
             {
@@ -124,8 +124,8 @@ export class RskTaskPlanService {
                 "caption":            lang['POTENTIAL_AREAS_OF_IMPACT'],
                 "width":              300,
                 "headerCellTemplate": (columnHeader, headerInfo) => {
-                    columnHeader.addClass("red-color");
-                    columnHeader.append(`${lang['POTENTIAL_AREAS_OF_IMPACT']} *`);
+                    $(columnHeader).addClass("red-color");
+                    $(columnHeader).append(`${lang['POTENTIAL_AREAS_OF_IMPACT']} *`);
                 },
                 "lookup": {
                     "dataSource":  self.domain.potentialAreasOfImpactList,
@@ -138,8 +138,8 @@ export class RskTaskPlanService {
                 "dataField":          'severity',
                 "caption":            lang['SEVERITY'],
                 "headerCellTemplate": (columnHeader, headerInfo) => {
-                    columnHeader.addClass("red-color");
-                    columnHeader.append(`${lang['SEVERITY']} *`);
+                    $(columnHeader).addClass("red-color");
+                    $(columnHeader).append(`${lang['SEVERITY']} *`);
                 },
                 "lookup": {
                     "dataSource":  severityList,
@@ -152,8 +152,8 @@ export class RskTaskPlanService {
                 "dataField":          'likelihood',
                 "caption":            lang['LIKELIHOOD'],
                 "headerCellTemplate": (columnHeader, headerInfo) => {
-                    columnHeader.addClass("red-color");
-                    columnHeader.append(`${lang['LIKELIHOOD']} *`);
+                    $(columnHeader).addClass("red-color");
+                    $(columnHeader).append(`${lang['LIKELIHOOD']} *`);
                 },
                 "lookup": {
                     "dataSource":  likelihoodList,
@@ -169,8 +169,8 @@ export class RskTaskPlanService {
                 "allowEditing": false,
                 "cellTemplate": (container, options) => {
                     if (options.data.riskRatio || options.data.riskRatio == 0) {
-                        container.css('background-color', self.getRiskRatioColor(options.data.riskRatio));
-                        container.append(options.data.riskImpact ? options.data.riskImpact : '');
+                        $(container).css('background-color', self.getRiskRatioColor(options.data.riskRatio));
+                        $(container).append(options.data.riskImpact ? options.data.riskImpact : '');
                     }
                 }
             },
@@ -182,8 +182,8 @@ export class RskTaskPlanService {
                 "allowEditing": false,
                 "cellTemplate": (container, options) => {
                     if (options.data.riskRatio || options.data.riskRatio == 0) {
-                        container.css('background-color', self.getRiskRatioColor(options.data.riskRatio));
-                        container.append(options.data.riskRatio || options.data.riskRatio == 0 ? options.data.riskRatio : '');
+                        $(container).css('background-color', self.getRiskRatioColor(options.data.riskRatio));
+                        $(container).append(options.data.riskRatio || options.data.riskRatio == 0 ? options.data.riskRatio : '');
                     }
                 }
             },
@@ -193,7 +193,7 @@ export class RskTaskPlanService {
                 "dataType":           'boolean',
                 "caption":            lang['RE_EVALUATION_REQUIRED'],
                 "allowEditing":       false,
-                "calculateCellValue": function(data) {
+                "calculateCellValue": (data) => {
                     let cellvalue = (data.reEvalRequired == 'T' || data.reEvalRequired == true) ? true : false;
                     return cellvalue;
                 },
@@ -215,7 +215,7 @@ export class RskTaskPlanService {
                         "dataType":           'boolean',
                         "caption":            lang['CA_REQUIRED'],
                         "allowEditing":       self.isEditCaRequiredAllowed(),
-                        "calculateCellValue": function(data) {
+                        "calculateCellValue": (data) => {
                             let cellvalue = (data.caRequired == 'T' || data.caRequired == true) ? true : false;
                             return cellvalue;
                         },
@@ -276,8 +276,8 @@ export class RskTaskPlanService {
                         "caption":            lang['SEVERITY'],
                         "allowEditing":       true,
                         "headerCellTemplate": (columnHeader, headerInfo) => {
-                            columnHeader.addClass("red-color");
-                            columnHeader.append(`${lang['SEVERITY']} *`);
+                            $(columnHeader).addClass("red-color");
+                            $(columnHeader).append(`${lang['SEVERITY']} *`);
                         },
                         "lookup": {
                             "dataSource":  severityList,
@@ -292,8 +292,8 @@ export class RskTaskPlanService {
                         "caption":            lang['LIKELIHOOD'],
                         "allowEditing":       true,
                         "headerCellTemplate": (columnHeader, headerInfo) => {
-                            columnHeader.addClass("red-color");
-                            columnHeader.append(`${lang['LIKELIHOOD']} *`);
+                            $(columnHeader).addClass("red-color");
+                            $(columnHeader).append(`${lang['LIKELIHOOD']} *`);
                         },
                         "lookup": {
                             "dataSource":  likelihoodList,
@@ -308,8 +308,8 @@ export class RskTaskPlanService {
                         "allowEditing": true,
                         "cellTemplate": (container, options) => {
                             if (options.data.reEvalRiskRatio || options.data.reEvalRiskRatio == 0) {
-                                container.css('background-color', self.getRiskRatioColor(options.data.reEvalRiskRatio));
-                                container.append(options.data.reEvalRiskImpact ? options.data.reEvalRiskImpact : '');
+                                $(container).css('background-color', self.getRiskRatioColor(options.data.reEvalRiskRatio));
+                                $(container).append(options.data.reEvalRiskImpact ? options.data.reEvalRiskImpact : '');
                             }
                         }
                     },
@@ -321,8 +321,8 @@ export class RskTaskPlanService {
                         "allowEditing": false,
                         "cellTemplate": (container, options) => {
                             if (options.data.reEvalRiskRatio || options.data.reEvalRiskRatio == 0) {
-                                container.css('background-color', self.getRiskRatioColor(options.data.reEvalRiskRatio));
-                                container.append(options.data.reEvalRiskRatio || options.data.reEvalRiskRatio == 0 ? options.data.reEvalRiskRatio : '');
+                                $(container).css('background-color', self.getRiskRatioColor(options.data.reEvalRiskRatio));
+                                $(container).append(options.data.reEvalRiskRatio || options.data.reEvalRiskRatio == 0 ? options.data.reEvalRiskRatio : '');
                             }
                         },
                     },

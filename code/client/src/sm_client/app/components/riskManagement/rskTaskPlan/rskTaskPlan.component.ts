@@ -122,8 +122,8 @@ export class RskTaskPlanComponent extends RiskManagementCommonController impleme
     ngAfterViewInit(): void {
         this.rskTaskPlanGridHelper = new GridHelper(this.dataService, this.rskTaskPlanGridContainer, this.rskTaskPlanGridGenericName, this.rskTaskPlanGrid.getGridInstance());
         this.rskTaskPlanRecordsForCaGridHelper = new GridHelper(this.dataService, this.rskTaskPlanRecordsForCaGridContainer, this.rskTaskPlanRecordsForCaGridGenericName, this.rskTaskPlanRecordsForCaGrid.getGridInstance());
-        this.setEditorConfigTaskDescription();
         this.activate();
+        this.setEditorConfigTaskDescription();
     }
     
     activate(): void {
@@ -189,12 +189,7 @@ export class RskTaskPlanComponent extends RiskManagementCommonController impleme
                 let keys: RskTaskPlanDTO[] = e.component.getSelectedRowKeys();
                 if (keys.length == 0) {
                     this.selectedRskTaskPlanRowIndex = this.selectedRskTaskPlanRowIndex ? this.selectedRskTaskPlanRowIndex : 0;
-                    if (this.selectedRskTaskPlanRowIndex >= 0)
-                        e.component.selectRowsByIndexes([this.selectedRskTaskPlanRowIndex]);
-                    else if (this.rskTaskPlanGridData && this.rskTaskPlanGridData.length > 0) {
-                        this.selectedRskTaskPlanRowIndex = 0;
-                        e.component.selectRowsByIndexes([0]);
-                    }
+                    e.component.selectRowsByIndexes([this.selectedRskTaskPlanRowIndex]);
                     this.updateViews();
                 } else if (this.rskTaskPlanGridData) {
                     let index: number = this.rskTaskPlanGridData.findIndex(row => row.rskTaskPlanPk === keys[0].rskTaskPlanPk);
@@ -601,7 +596,7 @@ export class RskTaskPlanComponent extends RiskManagementCommonController impleme
         return !(this.isScreenViewOnly ||
                 (this.domain.getRskType() && this.domain.getRskType().usingCaTrace != 'T') ||
                 (this.domain.rskPwadmin && this.domain.rskPwadmin.allowCaDocumentCreation != 'T') ||
-                (this.rskRecord.rskStatus != 'WP'));
+                (this.rskRecord?.rskStatus != 'WP'));
     }
 
     clickDelete(): void {

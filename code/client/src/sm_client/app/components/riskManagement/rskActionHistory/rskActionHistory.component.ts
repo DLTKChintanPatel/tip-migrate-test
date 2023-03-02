@@ -52,7 +52,7 @@ export class RskActionHistoryComponent extends RiskManagementCommonController im
         this.rskActionHistoryData = [];
         this.departmentMap = new Map();
 
-        this.subscribeToEventQueueService(this.domain, "RSK_RECORD_CHANGED", () => {
+        this.subscribeToEventQueueService(this.domain, this.BROADCAST_MESSAGES.RSK_RECORD_CHANGED, () => {
             this.activate();
         });
     }
