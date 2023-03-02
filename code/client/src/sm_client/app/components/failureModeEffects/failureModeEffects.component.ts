@@ -1,4 +1,3 @@
-import { FmeSubscriptionComponent } from './fmeSubscription/fme-subscription.component';
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -28,8 +27,10 @@ import { FmeProcessStatusRequestDTO } from '../../common/dataservice/dto/fmeProc
 import { ReassignFmeRequestDTO } from '../../common/dataservice/dto/reassignFmeRequestDTO.model';
 import { LazyLoadedChildHelper } from '../../sharedTools/LazyLoadedChildHelper';
 import { ReassignFindFormReassignEvent, ReassigneeFindFormComponent } from '../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
+import { FmeSubscriptionComponent } from './fmeSubscription/fme-subscription.component';
 import { TipDownloadFileComponent } from '../tipBasicComponents/tip-download-file/tip-download-file.component';
 import { TipAuditTrailComponent } from '../tipProcessComponents/tip-audit-trail/tip-audit-trail.component';
+import { TipAttachmentBarComponent } from '../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 
 type ProcessReportOption = {
     reportType?: any;
@@ -66,6 +67,7 @@ export class FailureModeEffectsComponent extends FailureModeEffectsCommonControl
     documentReversalAskComments: boolean;
     reverseCommentEditorInstance: dxHtmlEditor;
     fmeTypeListGridHelper: GridHelper;
+    goingToStateWithoutSaving: string;
     thisContext: any;
 
     @ViewChild(GridComponent) fmeTypeListGridComponent: GridComponent;
@@ -148,9 +150,9 @@ export class FailureModeEffectsComponent extends FailureModeEffectsCommonControl
         this.getEditorConfigDocRev();
     }
 
-    isEditingRecord() {
-        return (this.domain.isFmeCreating || this.domain.isFmeUpdating);
-    }
+    // isEditingRecord() {
+    //     return (this.domain.isFmeCreating || this.domain.isFmeUpdating);
+    // }
 
     isInFmeTaskPlan () {
         return this.tipSharedService.stateInfoService.getCurrentState() == 'app.failuremodeeffects.fmetaskplan';
@@ -363,13 +365,13 @@ export class FailureModeEffectsComponent extends FailureModeEffectsCommonControl
     }
 
     saveChanges() {
-        // saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
-            this.domain.dispatchEvent( this.BROADCAST_MESSAGES.SAVE_FME );
-        // });
+        TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
+            this.domain.dispatchEvent(this.BROADCAST_MESSAGES.SAVE_FME);
+        });
     }
 
     cancelChanges() {
-        // cancelAttachmentBars(this.domain.allAttachmentBarSettings).then(() => { TODO:
+        TipAttachmentBarComponent.cancelAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
             this.domain.setIsFmeCreating(false);
             this.domain.setIsFmeUpdating(false);
             if (!objectIsEmpty(this.domain.originalCurrentSelectedRow)) {
@@ -378,7 +380,7 @@ export class FailureModeEffectsComponent extends FailureModeEffectsCommonControl
                 this.setFmeDataInScreen(this.getEmptyFmeData());
                 this.tipSharedService.uiRouter.stateService.go('app.failuremodeeffects.fmelist');
             }
-        // });
+        });
     }
 
     allowPrintReport() {
@@ -592,50 +594,50 @@ export class FailureModeEffectsComponent extends FailureModeEffectsCommonControl
         this.domain.currentGridResults = recordList;
     }
 
-    isGoingToIdentificationToCreate(transitionInfo: StateTransitionInfo) {
-        return transitionInfo.goingToState .includes( "app.failuremodeeffects.fmeidentification") && this.domain.isFmeCreating;
-    }
+    // isGoingToIdentificationToCreate(transitionInfo: StateTransitionInfo) {
+    //     return transitionInfo.goingToState .includes( "app.failuremodeeffects.fmeidentification") && this.domain.isFmeCreating;
+    // }
 
-    cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo) {
-        $log.info( "cleanup eventType =" + eventType );
-        let doLogout = true;
-        switch ( eventType ) {
-            case "stateChange":
-                if (transitionInfo) {
-                    if (!this.isFromUIConfig && this.isEditingRecord() && !this.isGoingToIdentificationToCreate(transitionInfo)) {
-                        // this.goingToStateWithoutSaving = transitionInfo.goingToState;
-                        doLogout = false;
-                        if (this.name != "failuremodeeffects") {
-                            this.showWarningMessage("PLEASE_SAVE_OR_CANCEL_YOUR_CHANGES_BEFORE_CONTINUING");
-                        }
-                        return false;
-                    }
-                }
-                super.cleanup();
-                $log.info( "goingtostate=", transitionInfo.goingToState);
-                if ( ( this.name == 'fmeTaskPlan' || !transitionInfo.goingToState.includes( "app.failuremodeeffects" ) || transitionInfo.goingToState.includes( "app.failuremodeeffects.fmelist" ) )
-                    && this.getRecordLockedInCurrentSession() ) {
-                    this.unlockFme( this.getRecordLockedInCurrentSession() );
-                }
-                if (this.getRecordLockedInCurrentSession() && this.notificationService) {
-                    this.unsubscribeFmeRecord();
-                }
-                break;
-            case "unloadHandler":
-                break;
-            case "tip:logout":
-                super.cleanup();
-                if ( this.getCurrentRecordSn() ) {
-                    this.unlockFme( this.getCurrentRecordSn() );
-                }
-                if (this.getCurrentRecordSn() && this.notificationService) {
-                    this.unsubscribeFmeRecord();
-                }
-                doLogout = false;
-                break;
-        }
-        return doLogout;
-    }
+    // cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo) {
+    //     $log.info( "cleanup eventType =" + eventType );
+    //     let doLogout = true;
+    //     switch ( eventType ) {
+    //         case "stateChange":
+    //             if (transitionInfo) {
+    //                 if (!this.isFromUIConfig && this.isEditingRecord() && !this.isGoingToIdentificationToCreate(transitionInfo)) {
+    //                     this.goingToStateWithoutSaving = transitionInfo.goingToState;
+    //                     doLogout = false;
+    //                     if (this.name != "failuremodeeffects") {
+    //                         this.showWarningMessage("PLEASE_SAVE_OR_CANCEL_YOUR_CHANGES_BEFORE_CONTINUING");
+    //                     }
+    //                     return false;
+    //                 }
+    //             }
+    //             super.cleanup();
+    //             $log.info( "goingtostate=", transitionInfo.goingToState);
+    //             if ( ( this.name == 'fmeTaskPlan' || !transitionInfo.goingToState.includes( "app.failuremodeeffects" ) || transitionInfo.goingToState.includes( "app.failuremodeeffects.fmelist" ) )
+    //                 && this.getRecordLockedInCurrentSession() ) {
+    //                 this.unlockFme( this.getRecordLockedInCurrentSession() );
+    //             }
+    //             if (this.getRecordLockedInCurrentSession() && this.notificationService) {
+    //                 this.unsubscribeFmeRecord();
+    //             }
+    //             break;
+    //         case "unloadHandler":
+    //             break;
+    //         case "tip:logout":
+    //             super.cleanup();
+    //             if ( this.getCurrentRecordSn() ) {
+    //                 this.unlockFme( this.getCurrentRecordSn() );
+    //             }
+    //             if (this.getCurrentRecordSn() && this.notificationService) {
+    //                 this.unsubscribeFmeRecord();
+    //             }
+    //             doLogout = false;
+    //             break;
+    //     }
+    //     return doLogout;
+    // }
 
     processToNextStatus(approvalOrLoginId: string, userAcceptedAllWarnings?: boolean) {
         if (userAcceptedAllWarnings) {

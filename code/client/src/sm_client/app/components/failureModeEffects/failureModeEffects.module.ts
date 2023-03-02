@@ -15,6 +15,7 @@ import { TipDownloadFileModule } from "../tipBasicComponents/tip-download-file/t
 import { ReassigneeFindFormModule } from "../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.module";
 import { TipAuditTrailModule } from "../tipProcessComponents/tip-audit-trail/tip-audit-trail.module";
 import { FmeSubscriptionModule } from "./fmeSubscription/fme-subscription.module";
+import { FmeClosureModule } from "./fmeClosure/fmeClosure.module";
 
 @NgModule({
     imports: [
@@ -34,6 +35,7 @@ import { FmeSubscriptionModule } from "./fmeSubscription/fme-subscription.module
         FmeListModule,
         FmeSubscriptionModule,
         FmeIdentificationModule,
+        FmeClosureModule,
     ],
     declarations: [FailureModeEffectsComponent],
 })

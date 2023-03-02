@@ -1,3 +1,5 @@
+import lodash from "lodash";
+import $log from 'hlog';
 import { LazyLoadedChildHelper } from './../../../sharedTools/LazyLoadedChildHelper';
 import { TipInfoDrilldownComponent } from './../../common/tipInfoDrilldown/tipInfoDrilldown.component';
 import { InfoDrilldownRequestDTO } from './../../../common/dataservice/dto/infoDrilldownRequestDTO.model';
@@ -14,19 +16,19 @@ import { uiLayoutUtils } from "src/sm_client/app/utils/uiLayoutUtils";
 import { FailureModeEffectsDomain, ExtendedFmeRecord } from './../failureModeEffects.domain';
 import { FailureModeEffectsCommonController } from './../failureModeEffectsCommon.controller';
 import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from "@angular/core";
-import lodash from "lodash";
-import $log from 'hlog';
 import { NotificationService } from 'src/sm_client/app/common/notification/notification.svc';
 import { LoadLayoutResponseDTO } from 'src/sm_client/app/common/dataservice/dto/loadLayoutResponseDTO.model';
 import { FmeRecord } from 'src/sm_client/app/common/dataservice/domain/fmeRecord.model';
+import { DataSegmentFindFormComponent } from '../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component';
+import { TipQaUiComponent } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.component";
 
 interface FmeClosureApqRecord extends ExtendedFmeRecord {
     closureComment?: string,
 }
 
 @Component({
-    templateUrl: './fmeClosure.html',
-    selector: 'fme-closure'
+    selector: 'fme-closure',
+    templateUrl: './fmeClosure.html'
 })
 export class FmeClosureComponent extends FailureModeEffectsCommonController implements OnInit, OnDestroy, AfterViewInit {
     fmeRecord: FmeClosureApqRecord;
@@ -37,9 +39,14 @@ export class FmeClosureComponent extends FailureModeEffectsCommonController impl
     sortableOptionsGeneralView: TipUiSortableOptions;
     updating: boolean;
 
+    @ViewChildren(TipQaUiComponent) elementComponentList: QueryList<TipQaUiComponent>;
     infoDrillDownComponent = new LazyLoadedChildHelper<TipInfoDrilldownComponent>();
     @ViewChild(TipInfoDrilldownComponent) set infoDrillDownComponentInit(element: TipInfoDrilldownComponent) {
         this.infoDrillDownComponent.componentSetter(element);
+    }
+
+    @ViewChild(DataSegmentFindFormComponent) set dataSegmentFindFormComponentInit(element: DataSegmentFindFormComponent) {
+        this.dataSegmentFindForm.componentSetter(element);
     }
 
     constructor( public domain: FailureModeEffectsDomain, public tipSharedService: TipSharedService, public fmeIdentificationService: FmeClosureService,
@@ -60,7 +67,7 @@ export class FmeClosureComponent extends FailureModeEffectsCommonController impl
             this.setScreenViewOnly();
         });
 
-        this.subscribeToEventQueueService(this.domain, "SAVE_FME", () => {              
+        this.subscribeToEventQueueService(this.domain, "FME_RECORD_SAVE", () => {              
             this.saveData(false);
         });
 
@@ -125,6 +132,7 @@ export class FmeClosureComponent extends FailureModeEffectsCommonController impl
                 this.setScreenViewOnly();
             }
             this.domain.allAttachmentBarSettings = this.getAllAttachmentBarSettings();
+            this.domain.allAttachmentBarComponents = uiLayoutUtils.getAllAttachmentBarComponents(this.elementComponentList);
         });
     }
 
@@ -263,11 +271,6 @@ export class FmeClosureComponent extends FailureModeEffectsCommonController impl
         return Promise.resolve({} as LoadLayoutResponseDTO);
     }
 
-    // openAddDataSegment(fromEngr?: boolean): void {
-    //     this.dataSegmentFindForm.loadComponent()
-    //         .then(element => super.addDataSegment(element, fromEngr))
-    // }
-
     updateFmeType(scope) {
         let self = scope;
         self.updateCustomElementsValidations(self);
@@ -383,12 +386,6 @@ export class FmeClosureComponent extends FailureModeEffectsCommonController impl
         });
     }
 
-    // openZoomMemoForm ( element ) {   
-    //     this.zoomElement = element;
-    //     angular.element( "#zoomMemo" ).modal( "show" );
-    //     openZoomMemoForm( this );
-    // }
-
     removeFieldsFromAdminDrawerView() {
         let removeableFields = this.getRemoveableFieldsFromAdminDrawer();
         let removeElement = this.adminDrawerView.find(item => Object.keys(removeableFields).includes(item.id as string));
@@ -434,7 +431,7 @@ export class FmeClosureComponent extends FailureModeEffectsCommonController impl
                 "displayLabelID":          "REVISED_BY",
                 "isVisible":               true,
                 "isReadOnly":              true,
-                "dataSourceName":          "fmeRecord",
+                "dataSource":              this.fmeRecord,
                 "bindValue":               "whoModified",
                 "width":                   "col-xs-6 col-sm-3 col-md-2",
                 "isDrilldown":             true,
@@ -452,7 +449,7 @@ export class FmeClosureComponent extends FailureModeEffectsCommonController impl
                 "displayLabelID":          "DATE_REVISED",
                 "isVisible":               true,
                 "isReadOnly":              true,
-                "dataSourceName":          "fmeRecord",
+                "dataSource":              this.fmeRecord,
                 "bindValue":               "dateModified",
                 "width":                   "col-xs-6 col-sm-3 col-md-2",
                 "isLockIconVisible":       false,
@@ -469,7 +466,7 @@ export class FmeClosureComponent extends FailureModeEffectsCommonController impl
                 "isVisible":               true,
                 "isReadOnly":              false,
                 "isRequired":              true,
-                "dataSourceName":          "fmeRecord",
+                "dataSource":              this.fmeRecord,
                 "bindValue":               "fmeDocumentCompleted",
                 "ngChangeEvent":           this.dataModified.bind(this),
                 "isLockIconVisible":       false,
@@ -487,7 +484,7 @@ export class FmeClosureComponent extends FailureModeEffectsCommonController impl
                 "isReadOnly":              this.isClosureViewOnly(),
                 "attachmentSettings":      this.closureAttachSettings,
                 "attachmentSaveEvent":     this.saveClosureAttachments.bind(this),
-                "dataSourceName":          "fmeRecord",
+                "dataSource":              this.fmeRecord,
                 "bindValue":               "closureComment",
                 "width":                   "col-md-12",
                 "ngChangeEvent":           this.updateClosureComment.bind(this),
@@ -513,6 +510,7 @@ export class FmeClosureComponent extends FailureModeEffectsCommonController impl
                 });
         }
     }
+
     disableAllValidationIcons() {
         if (!this.isWebAdminAndFromUiConfig() || this.isViewOnlyUIConfig()) {
             uiLayoutUtils.disableValidationIcons(this.adminDrawerView);
