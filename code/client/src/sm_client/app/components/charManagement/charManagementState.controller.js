@@ -1,4 +1,4 @@
-// LINT_TAG C3DDFC3C657E36331EB37E43725280E5E730C6A864A3CE4D5C05A5660CD7CA72
+// LINT_TAG F4B03AA6F6ADD09992FDCA71EAF098FEEC807D84B46270F49373F183FACE39E4
 'use strict';
 import CharManagementController from './charManagement.controller';
 
@@ -34,7 +34,7 @@ class CharManagementStateController extends CharManagementController {
     }
 
     createTesseractWorker(data) {
-        let url = data ? data : window.location.href.substring(0, window.location.href.indexOf('TipQAWeb'));
+        let url = data ? data : window.location.href.substring(0, window.location.href.indexOf('/TipQAWeb'));
         if (this.isNullOrEmptyString(url)) {
             this.getIpAndCreateTesseractWorker();
             return;
