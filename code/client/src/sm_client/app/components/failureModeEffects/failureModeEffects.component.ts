@@ -50,7 +50,6 @@ export class FailureModeEffectsComponent extends FailureModeEffectsCommonControl
     fmeTypeListConfigGenericName: string;
     fmeTypeListGridConfig: TipGridConfig<FmeType>;
     findFormLoaded: any;
-    nextTaskAfterApprovalGroupFindFormClickOk: string;
     isFromUIConfig: boolean;
     fmeTypeListGridData: FmeType[];
     fmeTypeSelect: FmeType;
@@ -61,7 +60,6 @@ export class FailureModeEffectsComponent extends FailureModeEffectsCommonControl
     taskPlanningDisable: boolean;
     fmeProcessReport: FmeProcessReport;
     fmesn: number;
-    requireGroupForProcess: boolean;
     documentReversalFmeStatus: string;
     documentReversalComment: string;
     documentReversalAskComments: boolean;
@@ -304,14 +302,6 @@ export class FailureModeEffectsComponent extends FailureModeEffectsCommonControl
             "typeRev":      fmeType ? fmeType.typeRev : null
         };
         return newFmeRecord;
-    }
-
-    navigateToApproval() {
-        this.tipSharedService.uiRouter.stateService.go('app.failuremodeeffects.fmeapprovals');
-    }
-
-    navigateToClosure() {
-        this.tipSharedService.uiRouter.stateService.go('app.failuremodeeffects.fmeclosure');
     }
 
     showFmeTypeModal() {
@@ -586,10 +576,6 @@ export class FailureModeEffectsComponent extends FailureModeEffectsCommonControl
             });
     }
 
-    getFmeRecordToRead() {
-        return lodash.cloneDeep(this.domain.getFmeRecord());
-    }
-
     setCurrentGridRecords(recordList) {
         this.domain.currentGridResults = recordList;
     }
@@ -639,62 +625,10 @@ export class FailureModeEffectsComponent extends FailureModeEffectsCommonControl
     //     return doLogout;
     // }
 
-    processToNextStatus(approvalOrLoginId: string, userAcceptedAllWarnings?: boolean) {
-        if (userAcceptedAllWarnings) {
-            this.actuallyProcessToNextStatus(approvalOrLoginId, userAcceptedAllWarnings);
-        } else {
-            this.domain.dispatchEvent(this.BROADCAST_MESSAGES.VALIDATE_REQUIRED_CUSTOM_FIELDS, {
-                "approvalOrLoginId": approvalOrLoginId
-            });
-        }
-    }
-
-    actuallyProcessToNextStatus(approvalOrLoginId: string, userAcceptedAllWarnings: boolean) {
-        // saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => { TODO:
-            this.requireGroupForProcess = false;
-            let fmesn = this.domain.getFmeRecord().fmesn;
-            this.lockFme(fmesn);
-            let params: FmeProcessStatusRequestDTO = {
-                "fmesn":                   fmesn,
-                "businessUnit":            this.userData.businessUnit,
-                "conditions":              this.getListQueryConditions(),
-                "approvalOrLoginId":       approvalOrLoginId,
-                "userAcceptedAllWarnings": userAcceptedAllWarnings
-            };
-            this.failureModeEffectsService.processToNextStatus(params).subscribe(data => {
-                if (data.validationFailed) {
-                    this.domain.dispatchEvent(this.BROADCAST_MESSAGES.HANDLE_PROCESS_VALIDATION_ERRORS, {
-                        "approvalOrLoginId": approvalOrLoginId,
-                        "message":           data.message
-                    });
-                } else if (data.approvalOrLoginIdRequired) {
-                    this.nextTaskAfterApprovalGroupFindFormClickOk = "PROCESS";
-                    let supplierRestObj = this.getRestrictSupplierParamInfoObj(this.domain.getFmeRecord().fmeSupplier, this.domain.getFmeRecord().siteCode, this.domain.supplierRestrictionObj.supplierRestricted, true, true);
-                    // openPersonApprovalGroupModal( this, "SINGLE_LOGIN_OR_APPROVAL_GROUP", false, false, supplierRestObj);
-                } else if (data.message) {
-                    this.showWarningMessage(data.message);
-                } else {
-                    this.saveDataCompleted(data.fmeData, data.fmeListRow, false);
-                    this.domain.dispatchEvent( this.BROADCAST_MESSAGES.FME_RECORD_CHANGED );
-                    this.navigateToTabBasedOnStatus();
-                }
-                this.unlockFme(fmesn);
-            });
-        // });
-    }
-
     approvalGroupFindFormGridClickOK(approvalOrLoginId) {
         if (this.nextTaskAfterApprovalGroupFindFormClickOk == "PROCESS") {
             this.processToNextStatus(approvalOrLoginId);
             this.nextTaskAfterApprovalGroupFindFormClickOk = "";
-        }
-    }
-
-    navigateToTabBasedOnStatus() {
-        if (this.getFmeRecordToRead().fmeStatus == "WA") {
-            this.navigateToApproval();
-        } else if (this.getFmeRecordToRead().fmeStatus == "WCL") {
-            this.navigateToClosure();
         }
     }
 

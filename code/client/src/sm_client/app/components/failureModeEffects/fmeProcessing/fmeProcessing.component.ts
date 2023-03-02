@@ -1,9 +1,9 @@
 'use strict';
 import $log from 'hlog';
-import lodash from 'lodash';
-import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
+import lodash, { String } from 'lodash';
+import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from "@angular/core";
 import { FailureModeEffectsCommonController } from "../failureModeEffectsCommon.controller";
-import { FailureModeEffectsDomain } from "../failureModeEffects.domain";
+import { ExtendedFmeRecord, FailureModeEffectsDomain } from "../failureModeEffects.domain";
 import { FailureModeEffectsService } from "../failureModeEffects.service";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { NotificationService } from "src/sm_client/app/common/notification/notification.svc";
@@ -12,36 +12,45 @@ import { FmeProcessingService } from "./fmeProcessing.service";
 import { TipAdminUiDrawerComponent } from "../../tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.component";
 import { TipZoomMemoFormComponent } from "../../common/tipZoomMemoForm/tipZoomMemoForm.component";
 import { uiLayoutUtils } from 'src/sm_client/app/utils/uiLayoutUtils';
-import { TipQaUiElement } from '../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
+import { TipQaUiElement, TipQaUiElementId } from '../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
 import { TipUiSortableOptions } from '../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component';
 import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { FmeTaskPlanListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/fmeTaskPlanListRequestDTO.model';
+import { NcBaseDTO } from 'src/sm_client/app/common/dataservice/dto/ncBaseDTO.model';
+import { TipAttachmentSettings } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { TipQaUiComponent } from '../../tipBasicComponents/tip-qa-ui/tip-qa-ui.component';
+import { LoadLayoutRequestDTO } from 'src/sm_client/app/common/dataservice/dto/loadLayoutRequestDTO.model';
+import { SaveLayoutRequestDTO } from 'src/sm_client/app/common/dataservice/dto/saveLayoutRequestDTO.model';
+import { FmeCreateOrUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/fmeCreateOrUpdateRequestDTO.model';
+import { FmeRecord } from 'src/sm_client/app/common/dataservice/domain/fmeRecord.model';
+import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
+import { ReassigneeFindFormComponent } from '../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
+import { AssigneeRecordDataDTO } from 'src/sm_client/app/common/dataservice/dto/assigneeRecordDataDTO.model';
+import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
+
+interface FmeProcessingRecord extends ExtendedFmeRecord {}
 
 @Component({
     selector: 'fme-processing',
     templateUrl: './fmeProcessing.html'
 })
 export class FmeProcessingComponent extends FailureModeEffectsCommonController implements OnInit, OnDestroy, AfterViewInit {
-    state: any;
-    fromState: any;
-    scope: any;
-    parentScope: any;
-    compile: any;
-    location: any;
-    findFormLoaded: {};
-    stateName: any;
-    fmeRecord: any = {};
-    processingCommentAttachSettings: { isViewOnly: boolean; moduleType: string; canInsertAttachment: boolean; maxAttachmentSize: number; allowProprietary: boolean; canShowProprietary: boolean; businessUnit: any; attachmentGrp: number; viewingDoc: boolean; };
+    fmeRecord: ExtendedFmeRecord;
+    processingCommentAttachSettings: TipAttachmentSettings;
     receiving: boolean;
     updating: boolean;
     standardView: TipQaUiElement[];
     sortableOptionsAdminDrawer: TipUiSortableOptions;
     sortableOptionsStandardView: TipUiSortableOptions;
-    $state: any;
 
-    
     @ViewChild(TipAdminUiDrawerComponent) adminUiDrawer: TipAdminUiDrawerComponent;
     @ViewChild(TipZoomMemoFormComponent) zoomMemoForm: TipZoomMemoFormComponent;
-    
+    @ViewChildren(TipQaUiComponent) elementComponentList: QueryList<TipQaUiComponent>;
+    reassignFindForm = new LazyLoadedChildHelper<ReassigneeFindFormComponent>();
+    @ViewChild(ReassigneeFindFormComponent) set reassignFindFormInit(element: ReassigneeFindFormComponent) {
+        this.reassignFindForm.componentSetter(element);
+    }
+
     constructor(public fmeProcessingService: FmeProcessingService, 
         public domain: FailureModeEffectsDomain, 
         public failureModeEffectsService: FailureModeEffectsService,
@@ -54,7 +63,6 @@ export class FmeProcessingComponent extends FailureModeEffectsCommonController i
     ngOnInit(): void {
         super.onInit();
         this.messageDialogBoxService = this.tipSharedService.messageDialogBoxAngularService;;
-        this.findFormLoaded = {};
         this.isFromUIConfig = false;
         if (this.tipSharedService.stateInfoService.getCurrentState().includes('fmetypeuiconfig')) {
             this.isFromUIConfig = true;
@@ -148,6 +156,7 @@ export class FmeProcessingComponent extends FailureModeEffectsCommonController i
                 this.setScreenViewOnly();
             }
             this.domain.allAttachmentBarSettings = this.getAllAttachmentBarSettings();
+            this.domain.allAttachmentBarComponents = uiLayoutUtils.getAllAttachmentBarComponents(this.elementComponentList);
         });
     }
 
@@ -204,8 +213,8 @@ export class FmeProcessingComponent extends FailureModeEffectsCommonController i
         }
     }
 
-    setElementState(element, readOnlyValue, validateValue) {
-        let uiElement = this.lookUpUIElementById[element];
+    setElementState(element: TipQaUiElementId, readOnlyValue: string, validateValue: string) {
+        let uiElement: TipQaUiElement = this.lookUpUIElementById.get(element);
         if (!uiElement) {
             return;
         }
@@ -241,7 +250,7 @@ export class FmeProcessingComponent extends FailureModeEffectsCommonController i
         this.defaultUiFields();
         if (!this.objectIsEmpty(this.domain.getFmeType()) && this.domain.getFmeType().typeRev) {
             return this.loadCustomElements().then(() => {
-                let params = {
+                let params: LoadLayoutRequestDTO = {
                     "loginId":      this.userData.loginId,
                     "screenName":   this.name,
                     "typeCode":     this.domain.getFmeType().type,
@@ -267,7 +276,7 @@ export class FmeProcessingComponent extends FailureModeEffectsCommonController i
         return Promise.resolve();
     }
 
-    processUILayoutString(uiLayoutObj) {
+    processUILayoutString(uiLayoutObj: any) {
         let allSavedElements = uiLayoutUtils.createAndLoadLookUpMap([ uiLayoutObj.adminDrawerView, uiLayoutObj.standardView ]);
         let allDefaultElements = uiLayoutUtils.createAndLoadLookUpMap([ this.adminDrawerView, this.standardView ]);
         let viewList = [ 'adminDrawerView', 'standardView' ];
@@ -276,7 +285,7 @@ export class FmeProcessingComponent extends FailureModeEffectsCommonController i
         });
     }
 
-    mergeUiLayout(viewName, uiLayoutObj, allSavedElements, allDefaultElements) {
+    mergeUiLayout(viewName: string, uiLayoutObj: any, allSavedElements: Map<string | number, TipQaUiElement>, allDefaultElements: Map<string | number, TipQaUiElement>) {
         if (uiLayoutObj[viewName]) {
             this[viewName] = uiLayoutUtils.mergeUiLayout(uiLayoutObj[viewName], this[viewName], allSavedElements, allDefaultElements);
         }
@@ -289,7 +298,7 @@ export class FmeProcessingComponent extends FailureModeEffectsCommonController i
         let uiLayout = { "adminDrawerView": adminDrawerView, "standardView": standardView };
         let uiLayoutString = JSON.stringify(uiLayout);
 
-        let params = {
+        let params: SaveLayoutRequestDTO = {
             "loginId":      this.userData.loginId,
             "screenName":   this.name,
             "typeCode":     this.domain.getFmeType().type,
@@ -389,23 +398,22 @@ export class FmeProcessingComponent extends FailureModeEffectsCommonController i
         return lodash.cloneDeep(this.fmeRecord);
     }
 
-    processToNextStatus(approvalOrLoginId, userAcceptedAllWarnings) {
+    processToNextStatus(approvalOrLoginId: string, userAcceptedAllWarnings: boolean) {
         if (userAcceptedAllWarnings || this.validateRequiredCustomFieldsOfProcessing()) {
-            // super.processToNextStatus(approvalOrLoginId, userAcceptedAllWarnings); TODO:
+            super.processToNextStatus(approvalOrLoginId, userAcceptedAllWarnings);
         }
     }
 
     saveData(userAcceptedAllWarnings: boolean = false) {
-        let fmeRecordParams = {
-            "fmeRecord":               this.getReadOnlyFmeRecordOnThisScreen(),
+        let fmeRecordParams: FmeCreateOrUpdateRequestDTO = {
+            "fmeRecord":               this.getReadOnlyFmeRecordOnThisScreen() as FmeRecord,
             "isCreating":              this.domain.isFmeCreating,
             "isUpdating":              this.domain.isFmeUpdating,
             "isDeleting":              false,
             "userAcceptedAllWarnings": userAcceptedAllWarnings,
             "businessUnit":            this.userData.businessUnit,
             "conditions":              this.getListQueryConditions(),
-            "processingCommentText":   this.fmeRecord.processingComment,
-            // "riskAssessmentCommentText": this.fmeRecord.riskAssessmentComment
+            "processingCommentText":   this.fmeRecord.processingComment
         };
         this.formatDatesToString(fmeRecordParams.fmeRecord);
 
@@ -431,13 +439,13 @@ export class FmeProcessingComponent extends FailureModeEffectsCommonController i
     validateRequiredCustomFieldsOfProcessing(approvalOrLoginId?: string) {
         let viewList = [ 'standardView' ];
         if (super.validateRequiredCustomFields(viewList)) {
-            this.scope.$emit(this.BROADCAST_MESSAGES.CUSTOM_FIELDS_VALIDATION_SUCCESS, {
+            this.domain.dispatchEvent(this.BROADCAST_MESSAGES.CUSTOM_FIELDS_VALIDATION_SUCCESS, {
                 "approvalOrLoginId": approvalOrLoginId
             });
         }
     }
 
-    handleSaveValidationErrors(message) {
+    handleSaveValidationErrors(message: string) {
         let errorAndWarningMessageObj = super.handleValidationErrors(message);
         let errorMessage = errorAndWarningMessageObj['errorMessage'];
         let warningMessage = errorAndWarningMessageObj['warningMessage'];
@@ -449,13 +457,13 @@ export class FmeProcessingComponent extends FailureModeEffectsCommonController i
         });
     }
 
-    openPersonApprovalGroupModal() {
-        // angular.element('#reassignModel').modal('show');
-        // this.findFormLoaded.owner = true;
-        // openPersonApprovalGroupModal(this, 'LOGIN_OR_APPROVAL_GROUP');
+    openPersonApprovalGroupModal(): void {
+        this.reassignFindForm.loadComponent().then((element) => {
+            element.showPersonApprovalFindForm(false);
+        });
     }
 
-    approvalGroupFindFormGridClickOK(selectedRows) {
+    approvalGroupFindFormGridClickOK(selectedRows: AssigneeRecordDataDTO[]) {
         if (selectedRows && selectedRows[0]) {
             if (selectedRows[0].apprGrp) {
                 this.fmeRecord.owner = selectedRows[0].apprGrp;
@@ -466,7 +474,7 @@ export class FmeProcessingComponent extends FailureModeEffectsCommonController i
         }
     }
 
-    saveProcessingCommentAttachments (attachmentGrp) {
+    saveProcessingCommentAttachments(attachmentGrp: number) {
         this.fmeRecord.processingAttachGrp = attachmentGrp;
         this.fmeRecord.isProcessingAttachRevised = 'T';
         this.dataModified();
@@ -481,16 +489,16 @@ export class FmeProcessingComponent extends FailureModeEffectsCommonController i
         let key = this.fmeRecord ? this.fmeRecord.scheduleStatus : null;
         switch (key) {
             case 'Green':
-                this.lookUpUIElementById['scheduleStatus'].cssClass = 'tip-green-background fme-schedule-status';
+                this.lookUpUIElementById.get('scheduleStatus').cssClass = 'tip-green-background fme-schedule-status';
                 break;
             case 'Yellow':
-                this.lookUpUIElementById['scheduleStatus'].cssClass = 'tip-yellow-background fme-schedule-status';
+                this.lookUpUIElementById.get('scheduleStatus').cssClass = 'tip-yellow-background fme-schedule-status';
                 break;
             case 'Red':
-                this.lookUpUIElementById['scheduleStatus'].cssClass = 'tip-red-background-dropdown fme-schedule-status';
+                this.lookUpUIElementById.get('scheduleStatus').cssClass = 'tip-red-background-dropdown fme-schedule-status';
                 break;
             default:
-                this.lookUpUIElementById['scheduleStatus'].cssClass = 'fme-schedule-status';
+                this.lookUpUIElementById.get('scheduleStatus').cssClass = 'fme-schedule-status';
                 break;
         }
     }
@@ -500,20 +508,14 @@ export class FmeProcessingComponent extends FailureModeEffectsCommonController i
         this.dataModified();
     }
 
-    // openZoomMemoForm ( element ) {
-    //     this.zoomElement = element;
-    //     angular.element( "#zoomMemo" ).modal( "show" );
-    //     openZoomMemoForm( this );
-    // }
-
     removeFieldsFromAdminDrawerView() {
         let removeableFields = this.getRemoveableFieldsFromAdminDrawer();
-        // let removeElement = this.adminDrawerView.find(item => Object.keys(removeableFields).includes(item.id)); //TODO:
-        // let index = this.adminDrawerView.indexOf(removeElement);
-        // if (!isNullOrEmpty(removeElement) && index > -1) {
-        //     this.adminDrawerView.splice(index, 1);
-        //     this[removeableFields[removeElement.id]].push(removeElement);
-        // }
+        let removeElement = this.adminDrawerView.find(item => Object.keys(removeableFields).includes(item.id as string));
+        let index = this.adminDrawerView.indexOf(removeElement);
+        if (!isNullOrEmpty(removeElement) && index > -1) {
+            this.adminDrawerView.splice(index, 1);
+            this[removeableFields[removeElement.id]].push(removeElement);
+        }
     }
 
     getRemoveableFieldsFromAdminDrawer() {
@@ -524,14 +526,13 @@ export class FmeProcessingComponent extends FailureModeEffectsCommonController i
     }
 
     getFmeTaskPlanList() {
-        let params = {
+        let params: FmeTaskPlanListRequestDTO = {
             "fmesn":        this.fmeRecord.fmesn,
             "businessUnit": this.fmeRecord.businessUnit
         };
-        // return this.fmeProcessingService.getFmeTaskPlanList(params)
-        //     .then(data => {
-        //         return data.fmeTaskPlanList ? data.fmeTaskPlanList : [];
-        //     });
+        return firstValueFrom(this.fmeProcessingService.getFmeTaskPlanList(params)).then(data => {
+            return data.fmeTaskPlanList ? data.fmeTaskPlanList : [];
+        });
     }
 
     defaultUiFields() {
@@ -674,7 +675,7 @@ export class FmeProcessingComponent extends FailureModeEffectsCommonController i
                 "displayLabelID":          "COMMENTS",
                 "isVisible":               true,
                 "isReadOnly":              this.isProcessingViewOnly(),
-                "attachmentSettings":      this.processingCommentAttachSettings, //TODO:
+                "attachmentSettings":      this.processingCommentAttachSettings,
                 "attachmentSaveEvent":     this.saveProcessingCommentAttachments.bind(this),
                 "dataSource":              this.fmeRecord,
                 "bindValue":               "processingComment",
@@ -705,26 +706,26 @@ export class FmeProcessingComponent extends FailureModeEffectsCommonController i
 
     validateOwner () {
         if (this.fmeRecord.owner) {
-            // let params = {
-            //     "loginId":      this.fmeRecord.owner,
-            //     "businessUnit": this.userData.businessUnit
-            // };
-            // this.fmeProcessingService.validateAssignToData(params).then( data =>{
-            //     if (data.message) {
-            //         if (data.message.includes("INVALID")) {
-            //             this.messageDialogBoxService.show(this.getVariMessage('THE_LOGIN_ID_OR_APPROVAL_GROUP_ENTERED_IS_NOT_VALID'), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-            //                 setTimeout(() => {
-            //                     $("#owner").trigger('focus');
-            //                 }, 100);
-            //             });
-            //         }
-            //     }
-            // } );
+            let params: NcBaseDTO = {
+                "loginId":      this.fmeRecord.owner,
+                "businessUnit": this.userData.businessUnit
+            };
+            this.fmeProcessingService.validateAssignToData(params).subscribe( data =>{
+                if (data.message) {
+                    if (data.message.includes("INVALID")) {
+                        this.messageDialogBoxService.show(this.getVariMessage('THE_LOGIN_ID_OR_APPROVAL_GROUP_ENTERED_IS_NOT_VALID'), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                            setTimeout(() => {
+                                $("#owner").trigger('focus');
+                            }, 100);
+                        });
+                    }
+                }
+            } );
         }
     }
 
     openTaskPlanning() {
-        this.$state.go('app.failuremodeeffects.fmetaskplan');
+        this.tipSharedService.uiRouter.stateService.go('app.failuremodeeffects.fmetaskplan');
     }
 
     disableAllValidationIcons() {
