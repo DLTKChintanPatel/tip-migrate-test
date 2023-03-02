@@ -2712,13 +2712,6 @@ class AppController extends ComponentController {
                                         "url":        "app.suppliermanagement.purchasingdetail.querybuild",
                                         "parentName": "app.suppliermanagement.purchasingdetail",
                                         "accessType": (this.userData.menuAccessMap.RIfrmRiPoLineItem2 ? this.userData.menuAccessMap.RIfrmRiPoLineItem2.accessType : "N")
-                                    },
-                                    {
-                                        "isVisible":  this.userCanViewPage('RIfrmRiPoLineItem2'),
-                                        "name":       lang.PURCHASING_DETAIL,
-                                        "url":        "app.suppliermanagement.angularpurchasingdetail.querybuild",
-                                        "parentName": "app.suppliermanagement.angularpurchasingdetail",
-                                        "accessType": (this.userData.menuAccessMap.RIfrmRiPoLineItem2 ? this.userData.menuAccessMap.RIfrmRiPoLineItem2.accessType : "N")
                                     }
                                 ]
                             }
@@ -2745,13 +2738,6 @@ class AppController extends ComponentController {
                                 "name":       lang.PURCHASING_DETAIL,
                                 "url":        "app.suppliermanagement.purchasingdetail.querybuild",
                                 "parentName": "app.suppliermanagement.purchasingdetail",
-                                "accessType": (this.userData.menuAccessMap.RIfrmRiPoLineItem2 ? this.userData.menuAccessMap.RIfrmRiPoLineItem2.accessType : "N")
-                            },
-                            {
-                                "isVisible":  this.userCanViewPage('RIfrmRiPoLineItem2'),
-                                "name":       lang.PURCHASING_DETAIL,
-                                "url":        "app.suppliermanagement.angularpurchasingdetail.querybuild",
-                                "parentName": "app.suppliermanagement.angularpurchasingdetail",
                                 "accessType": (this.userData.menuAccessMap.RIfrmRiPoLineItem2 ? this.userData.menuAccessMap.RIfrmRiPoLineItem2.accessType : "N")
                             },
                             {

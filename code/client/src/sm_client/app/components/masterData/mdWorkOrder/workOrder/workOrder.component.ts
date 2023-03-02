@@ -53,6 +53,7 @@ export class WorkOrderComponent extends MdWorkOrderCommonController implements O
     specificRoutingInit: boolean; 
     opStepListGridData: WoOpStepResultTextDTO[];
     viewOnlyState: boolean;
+    woStatusReadOnly: boolean;
     useWorkOrderRouting: boolean;
     useRoutingTemp: boolean;
     useRoutingTemplate: boolean;
@@ -197,7 +198,8 @@ export class WorkOrderComponent extends MdWorkOrderCommonController implements O
         this.workOrderStatusList = [
             { "id": "REL", "name": this.vari[0].RELEASED },
             { "id": "WIP", "name": this.vari[0].STARTED },
-            { "id": "CLS", "name": this.vari[0].CANCELLED, "disabled": true },
+            // { "id": "CLS", "name": this.vari[0].CANCELLED, "disabled": true },
+            { "id": "CLS", "name": this.vari[0].CANCELLED },
             { "id": "CMP", "name": this.vari[0].COMPLETE }
         ];
         let params = {
@@ -381,6 +383,7 @@ export class WorkOrderComponent extends MdWorkOrderCommonController implements O
                             this.domain.recordEdited = false;
                             this.skipSpecificRouting = true;
                             this.specificRoutingInit = false;
+                            this.checkViewOnlyState();
                             setTimeout(() => {
                                 this.isDataLoading = false;
                             }, 600);
@@ -422,11 +425,18 @@ export class WorkOrderComponent extends MdWorkOrderCommonController implements O
             this.workOrderData.businessUnit != this.userData.businessUnit) ||
             this.checkWorkOrderCancelled(this.workOrderData);
 
+        this.woStatusReadOnly = this.domain.screenIsViewOnly ||
+            (this.objectIsEmpty(this.workOrderData) &&
+                this.workOrderData.businessUnit &&
+                this.workOrderData.businessUnit != this.userData.businessUnit);
+
         if (!this.domain.active && !this.domain.newRecord) {
             this.viewOnlyState = true;
+            this.woStatusReadOnly = true;
         }
         if (this.workOrderData.changeEventNum > 0 && this.workOrderData.planApprovalStatus != 'APPROVED') {
             this.viewOnlyState = true;
+            this.woStatusReadOnly = true;
         }
     }
 

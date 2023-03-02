@@ -2297,6 +2297,15 @@ import { GtCustTransResposesListDTO } from './dto/gtCustTransResposesListDTO.mod
 import { SupplierRecoveryRequestDTO } from './dto/supplierRecoveryRequestDTO.model';
 import { SupplierRecoveryList } from './dto/supplierRecoveryList.model';
 import { SupplierRecoveryDocTypeResponseDTO } from './dto/supplierRecoveryDocTypeResponseDTO.model';
+import { PurchasingDetailClauseDeleteResponseDTO } from './dto/purchasingDetailClauseDeleteResponseDTO.model';
+import { PurchasingDetailClauseDeleteRequestDTO } from './dto/purchasingDetailClauseDeleteRequestDTO.model';
+import { PurchasingDetailClauseCreateResponseDTO } from './dto/purchasingDetailClauseCreateResponseDTO.model';
+import { PurchasingDetailClauseCreateRequestDTO } from './dto/purchasingDetailClauseCreateRequestDTO.model';
+import { PurchasingDetailUpdateResponseDTO } from './dto/purchasingDetailUpdateResponseDTO.model';
+import { PurchasingDetailUpdateRequestDTO } from './dto/purchasingDetailUpdateRequestDTO.model';
+import { PurchasingDetailAuditTrailResponseDTO } from './dto/purchasingDetailAuditTrailResponseDTO.model';
+import { InspectionPlanRequestDTO } from './dto/inspectionPlanRequestDTO.model';
+import { InspectionPlanResponseDTO } from './dto/inspectionPlanResponseDTO.model';
 import { CustomDataGetRequestDTO } from "./dto/customDataGetRequestDTO.model";
 import { ItemMasterCustomDataGetResponseDTO } from "./dto/itemMasterCustomDataGetResponseDTO.model";
 import { GetTcBomRecordsRequestDTO } from "./dto/getTcBomRecordsRequestDTO.model";
@@ -6004,11 +6013,11 @@ export class AngularDataService {
     updateSaveCaLetterRecord(params: CaLetterUpdateSaveRequestDTO) {
         return this.doPut<CaLetterUpdateSaveResponseDTO>('ca/updateSaveCaLetterRecord', params);
     }
-    
+
     saveCauseCorrectiveAction(params: CalineCaCoListDTO) {
         return this.doPut<CalineCaCoListDTO>('ca/saveCauseCorrectiveAction', params);
     }
-    
+
     saveTaskPlans(params: CaTaskPlanUpdateDTO, hideLoadPanel?: boolean, sync?: boolean) {
         if (sync) {
             return this.doSyncPut<CaTaskPlanListDTO>('ca/saveTaskPlans', params, hideLoadPanel);
@@ -6891,7 +6900,7 @@ export class AngularDataService {
     deletePartGroupToCommonCriteria(params : PartGroupToCommonCriteriaRequestDTO) {
         return this.doPut<BaseDTO>('deletePartGroupToCommonCriteria', params);
     }
-    
+
     getSiPwAdmin(params: pwAdminRequestDTO) {
         return this.doPut<SiPwAdminResponseDTO>('si/pwAdmin', params);
     }
@@ -7064,7 +7073,7 @@ export class AngularDataService {
         return this.doPut<TCMInventoryPartResponseDTO>('tcm/getAdditionalPartData', params);
     }
 
-    validatePoData(params: TCMInventoryPoValidationDTO) {   
+    validatePoData(params: TCMInventoryPoValidationDTO) {
         return this.doPut<TCMInventoryValidatePoResponseDTO>('tcm/validatePoData', params);
     }
 
@@ -7131,7 +7140,7 @@ export class AngularDataService {
     processToNextCMStatus(params: CmProcessStatusRequestDTO) {
         return this.doPut<CmCreateOrUpdateResponseDTO>("cm/processToNextStatus", params);
     }
-    
+
     getCmTypeToRptTypeRelList(params: BaseReportDTO) {
         return this.doPut<CmTypeToRptTypeRelListResponseDTO>('cm/getCmTypeToRptTypeRelList', params);
     }
@@ -7711,71 +7720,71 @@ export class AngularDataService {
     getModelNumberInfo(params: FindFormModelNumberRequestDTO) {
         return this.doPut<ModelNumberInfoResponseDTO>('find/getModelNumberInfo', params);
     }
-    
+
     getCmTypeList(params: BaseRequestDTO) {
         return this.doPut<CmTypeListResponseDTO>('cm/getCmTypeList', params);
     }
-    
+
     getCmTypeHistList(params: CmTypeRequestDTO) {
         return this.doPut<CmTypeHistListResponseDTO>('cm/getCmTypeHistList', params);
     }
-    
+
     saveOrUpdateCmType(params: CmTypeSaveOrUpdateRequestDTO) {
         return this.doPut<CmTypeSaveOrUpdateResponseDTO>('cm/saveOrUpdateCmType', params);
     }
-    
+
     deleteCmType(params: CmTypeRequestDTO) {
         return this.doPut<BaseDTO>('cm/deleteCmType', params);
     }
-    
+
     saveOrUpdateChangeManagementModule(params: CmPwAdminRequestDTO) {
         return this.doPut<CmPwAdminResponseDTO>('saveOrUpdateChangeManagementModule', params);
     }
-    
+
     getCmTypeApprGroupRelList(params: CmTypeRequestDTO) {
         return this.doPut<CmTypeApprGroupRelListResponseDTO>('cm/getCmTypeApprGroupRelList', params);
     }
-    
+
     updateSaveCmApprGroupRelRecord(params: CmTypeApprGroupRelUpdateSaveRequestDTO) {
         return this.doPut<CmTypeApprGroupRelUpdateSaveResponseDTO>('cm/updateSaveCmApprGroupRelRecord', params);
     }
-    
+
     deleteCmTypeApprGroupRelRecord(params: CmTypeApprGroupRelUpdateSaveRequestDTO) {
         return this.doPut<BaseDTO>('cm/deleteCmTypeApprGroupRelRecord', params);
     }
-    
+
     getCmTypeTaskPlanTempRelList(params: CmTypeRequestDTO) {
         return this.doPut<CmTypeTaskPlanTempRelListResponseDTO>('cm/getCmTypeTaskPlanTempRelList', params);
     }
-    
+
     updateSaveCmTypeTaskPlanTempRelRecord(params: CmTypeTaskPlanTempRelUpdateSaveRequestDTO) {
         return this.doPut<CmTypeTaskPlanTempRelUpdateSaveResponseDTO>('cm/updateSaveCmTypeTaskPlanTempRelRecord', params);
     }
-    
+
     deleteCmTypeTaskPlanTempRelRecord(params: CmTypeTaskPlanTempRelUpdateSaveRequestDTO) {
         return this.doPut<BaseDTO>('cm/deleteCmTypeTaskPlanTempRelRecord', params);
     }
-    
+
     getCmTypeReportTypeRelList(params: CmTypeRequestDTO) {
         return this.doPut<CmTypeReportTypeRelListResponseDTO>('cm/getCmTypeReportTypeRelList', params);
     }
-    
+
     updateSaveCmReportTypeRelRecord(params: CmTypeReportTypeRelUpdateSaveRequestDTO) {
         return this.doPut<CmTypeReportTypeRelUpdateSaveResponseDTO>('cm/updateSaveCmReportTypeRelRecord', params);
     }
-    
+
     deleteCmTypeReportTypeRelRecord(params: CmTypeReportTypeRelUpdateSaveRequestDTO) {
         return this.doPut<BaseDTO>('cm/deleteCmTypeReportTypeRelRecord', params);
     }
-    
+
     getCmTypeToCaTypeList(params: CmTypeRequestDTO) {
         return this.doPut<CmTypeCaTypeRelListResponseDTO>('cm/getCmTypeToCaTypeList', params);
     }
-    
+
     saveUpdateCmTypeToCaType(params: CmTypeCaTypeRelUpdateSaveRequestDTO) {
         return this.doPut<CmTypeCaTypeRelUpdateSaveResponseDTO>('cm/saveUpdateCmTypeToCaType', params);
     }
-    
+
     deleteCmTypeToCaType(params: CmTypeCaTypeRelUpdateSaveRequestDTO) {
         return this.doPut<BaseDTO>('cm/deleteCmTypeToCaType', params);
     }
@@ -7979,7 +7988,7 @@ export class AngularDataService {
     getChTypeToCaTypeList(params: ChTypeToCaTypeListRequestDTO) {
         return this.doPut<ChTypeToCaTypeListResponseDTO>('ch/getChTypeToCaTypeList', params);
     }
-    
+
     saveUpdateChTypeToCaType(params: ChTypeToCaTypeSaveUpdateRequestDTO) {
         return this.doPut<ChTypeToCaTypeSaveUpdateResponseDTO>('ch/saveUpdateChTypeToCaType', params);
     }
@@ -8525,7 +8534,7 @@ export class AngularDataService {
     applyRoutingOperationStepsForMfg(params: MfgPlanApplyRoutingStepsRequestDTO) {
         return this.doPut<RoutingUpdateResponseDTO>("gd/applyRoutingOperationSteps", params);
     }
-   
+
     removeRoutingFromPlanForMfg(params: MfgPlanApplyRoutingStepsRequestDTO) {
         return this.doPut<RoutingUpdateResponseDTO>("gd/removeRoutingFromPlan", params);
     }
@@ -8693,7 +8702,7 @@ export class AngularDataService {
     getCaTypesListForCaGeneration(params: CaTypesForAmRequestDTO) {
         return this.doPut<CaTypesResponseDTO>('ca/getCATypesToGenerateCAFromAM', params);
     }
-    
+
     getMonthlyResultsLists(params: SupplierMonthlyResultRequestDTO) {
         return this.doPut<SupplierMonthlyResultResponseDTO>('SupplierPerformance/getMonthlyResults', params);
     }
@@ -8758,7 +8767,7 @@ export class AngularDataService {
         return this.doPut<SfePriorityResponseDTO>("updateSaveSfePriority", params);
     }
 
-   
+
     updateWorkOrder(params: SaveWorkOrderDataRequestDTO) {
         return this.doPut<SaveWorkOrderResponseDTO>('updateWorkOrder', params);
     }
@@ -9061,7 +9070,7 @@ export class AngularDataService {
     getTraceabilityValidationResult(params: SFETraceabilityValidationRequestDTO) {
         return this.doPut<SFETraceabilityValidationResponseDTO>('sfe/getTraceabilityValidationResult', params);
     }
-    
+
     updateWoOperationStepMfgPctUpdate(params: WoOperationStepUpdateRequestDTO) {
         return this.doPut<WorkOrderOperationsListResponseDTO>("sf/updateWoOperationStepMfgPctUpdate", params);
     }
@@ -9698,7 +9707,7 @@ export class AngularDataService {
 
     getMenuItemAccessMap(params: MenuItemAccessMapRequestDTO) {
         return this.doPut<MenuItemAccessMapResponseDTO>('getMenuItemAccessMap', params);
-    } 
+    }
 
     saveUpdatePartGroup(params: PartGroupUpdateRequestDTO) {
         return this.doPut<PartGroupUpdateResponseDTO>('cm/updateSavePartGroup', params);
@@ -9771,12 +9780,12 @@ export class AngularDataService {
     deleteRskTypeRelProcessReportType(params: RskTypeRelProcessReportTypeDeleteRequestDTO) {
         return this.doPut<BaseDTO>('rsk/deleteRskTypeRelProcessReportType', params);
     }
-    
-    //Business Unit 
+
+    //Business Unit
     saveOrUpdateBusinessUnit(params: SaveOrUpdateBusinessUnitRequestDTO) {
         return this.doPut<SaveOrUpdateBusinessUnitRequestDTO>("saveOrUpdateBusinessUnit", params);
     }
-    
+
     getToolForBuCreate(params: BaseRequestDTO) {
         return this.doPut<getToolForBuCreateRequestDTO>("getToolForBuCreate", params);
     }
@@ -9796,7 +9805,7 @@ export class AngularDataService {
     runOnceAgentBackgroundProcessHostToStg(params: AgentProcessRequestDTO) {
         return this.doPut<BaseDTO>("interface/processAgent", params, true);
     }
-    
+
     testSMTPConnection(params: SmtpConnectionTestRequestDTO) {
         return this.doPut<BaseDTO>("interface/testSMTPConnection", params);
     }
@@ -9828,18 +9837,18 @@ export class AngularDataService {
     saveInterFaceProfile(params: InterfaceProfileRequestDTO) {
         return this.doPut<ResponseDTO>('interface/saveProfile', params);
     }
-    
+
     deleteInterFaceProfile(params: InterfaceProfileRequestDTO) {
         return this.doPut<ResponseDTO>('interface/deleteProfile', params);
     }
     testSoapMethod(params: SoapConnectionRequestDTO) {
         return this.doPut<CpwwsgenericmoduleServiceClientBaseResponseDTO>('interface/testSoapMethod', params);
     }
-    
+
     getAgentLog(params: AgentsInfoRequestDTO) {
         return this.doPut<AgentLogListResponseDTO>('interface/getAgentLog', params, true);
     }
-    
+
     testRestConnection(params: RestConnectionRequestDTO) {
         return this.doPut<BaseDTO>('interface/testRestConnection', params);
     }
@@ -9852,8 +9861,8 @@ export class AngularDataService {
     getGSetup(params) {
             return this.doPut<GSetupDTO>("gSetup/get", params);
     }
-   
-   
+
+
     getAgentsAdministrationInfo(params: AgentsAdministrationRequestDTO) {
         return this.doPut<AgentsAdministrationResponseDTO>('interface/getAgentsAdministrationInfo', params);
     }
@@ -9865,7 +9874,7 @@ export class AngularDataService {
     getSendCompleteInspectionEnabled(params: BaseRequestDTO) {
         return this.doPut<RefreshSendAndCompleteResponseAndBUDTO>('interface/getSendCompleteInspectionEnabled', params);
     }
-    
+
     refreshAgentServers() {
         return this.doPut<AgentServersResponseDTO>('interface/refreshAgentServers');
     }
@@ -9935,6 +9944,38 @@ export class AngularDataService {
 
     getSupplierRecoveryDocumentTypeList(params: BaseRequestDTO) {
         return this.doPut<List<SupplierRecoveryDocTypeResponseDTO>>('supplierMaster/getSupplierRecoveryDocumentTypeList', params);
+    }
+
+    processClauseDelete(params: PurchasingDetailClauseDeleteRequestDTO) {
+        return this.doPut<PurchasingDetailClauseDeleteResponseDTO>('SupplierManagement/deletePurchasingDetailClause', params);
+    }
+
+    processClauseInsert(params: PurchasingDetailClauseCreateRequestDTO) {
+        return this.doPut<PurchasingDetailClauseCreateResponseDTO>('SupplierManagement/createPurchasingDetailClause', params);
+    }
+
+    updatePurchaseDetail(params: PurchasingDetailUpdateRequestDTO) {
+        return this.doPut<PurchasingDetailUpdateResponseDTO>('SupplierManagement/purchasingDetailUpdate', params);
+    }
+
+    deletePO(params: PurchasingDetailRequestDTO) {
+        return this.doPut<BaseDTO>('SupplierManagement/deletePO', params);
+    }
+
+    getPoAuditTrail(params: PurchasingDetailRequestDTO) {
+        return this.doPut<PurchasingDetailAuditTrailResponseDTO>('SupplierManagement/getPoAuditTrail', params);
+    }
+
+    reprocessPoLineItemRecords(params: PurchasingDetailMassUpdateRequestDTO) {
+        return this.doPut<PurchasingDetailMassUpdateResponseDTO>("SupplierManagement/reprocessPoLineItemRecords", params);
+    }
+
+    reactivatePO(params: PurchasingDetailRequestDTO) {
+        return this.doPut<BaseDTO>('SupplierManagement/reactivatePO', params);
+    }
+
+    getInspectionPlans(params: InspectionPlanRequestDTO) {
+        return this.doPut<InspectionPlanResponseDTO>('SupplierManagement/getInspectionPlans', params);
     }
 
     saveImCustomElementData(params: CustomDataSaveRequestDTO) {

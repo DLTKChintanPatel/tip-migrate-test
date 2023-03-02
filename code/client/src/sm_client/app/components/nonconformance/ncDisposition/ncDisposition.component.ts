@@ -4726,6 +4726,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                                 this.moveData[0].ncLetter = this.ncLineItem.ncLetter;
                                 this.autoAssignSerial = true;
                                 this.ncRecord.notUpdateViews = false;
+                                this.ncLineItem.lineQty = 1;
                                 this.insertNcSerialDisp(this.moveData);
                                 this.ncSerialMasterListBasedOnLetterForAssign = this.ncSerialMasterListBasedOnLetterForTrace;
                                 this.ncSerialMasterListBasedOnLetterForTrace = [];
