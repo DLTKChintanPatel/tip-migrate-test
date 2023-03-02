@@ -12,7 +12,7 @@ import { GtType } from 'src/sm_client/app/common/dataservice/domain/gtType.model
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { StockRoomFindFormComponent, StockRoomFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/stockRoomFindForm/stockRoomFindForm.component';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
-import { CheckInTransactionDomain, finlaInterface } from '../checkInTransaction.domain';
+import { CheckInTransactionDomain, GridRecordInterface } from '../checkInTransaction.domain';
 import { TipTreeListComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-tree-list/tip-tree-list.component';
 
 @Component({
@@ -37,8 +37,8 @@ export class CheckInTranssactionTransferInComponent extends CheckInTransactionCo
         this.domain.originalTreeListData = [];
         this.domain.parentIdExpr = 'testStationNum';
         this.domain.selectedRows = [];
-        this.domain.treeNodesByToolNum = new Map<string, finlaInterface>();
-        this.domain.childList = new Map<string, finlaInterface[]>();
+        this.domain.treeNodesByToolNum = new Map<string, GridRecordInterface>();
+        this.domain.childList = new Map<string, GridRecordInterface[]>();
         this.domain.visited = new Map<string, boolean>();
         this.domain.header = {
             ...this.domain.currentUserData

@@ -3,7 +3,7 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { CheckInTransactionCommonController } from '../checkInTransactionCommon.controller';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { CheckInTransactionDomain, finlaInterface } from '../checkInTransaction.domain';
+import { CheckInTransactionDomain, GridRecordInterface } from '../checkInTransaction.domain';
 import { CheckInTransactionService } from '../checkInTransaction.service';
 import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/common/enums-angular';
 import { CheckInTransactionFromCustomerService } from './fromCustomer.service';
@@ -49,8 +49,8 @@ export class CheckInTransactionFromCustomerComponent extends CheckInTransactionC
         this.domain.originalTreeListData = [];
         this.domain.parentIdExpr = 'testStationNum';
         this.domain.selectedRows = [];
-        this.domain.treeNodesByToolNum = new Map<string, finlaInterface>();
-        this.domain.childList = new Map<string, finlaInterface[]>();
+        this.domain.treeNodesByToolNum = new Map<string, GridRecordInterface>();
+        this.domain.childList = new Map<string, GridRecordInterface[]>();
         this.domain.visited = new Map<string, boolean>();
         this.domain.header = {
             ...this.domain.currentUserData
@@ -60,7 +60,7 @@ export class CheckInTransactionFromCustomerComponent extends CheckInTransactionC
         this.domain.currentSelectedRecord = {};
         this.domain.currentCustomerFindFormField = '';
         this.domain.screenName = "FromCustomer";
-        this.customerNumberMRUValues = this.tipSharedService.angularDataService.getMRUList("customerNumberMRU");
+        this.customerNumberMRUValues = this.tipSharedService.dataService.getMRUList("customerNumberMRU");
         this.domain.currentName = "fromCustomer";
     }
     ngOnDestroy(): void {

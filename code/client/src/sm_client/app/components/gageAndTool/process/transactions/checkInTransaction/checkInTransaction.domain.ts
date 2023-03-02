@@ -141,7 +141,7 @@ export type cureenttype =
     GtLocationResponseListDTO
 ;
 
-export interface finlaInterface extends cureenttype {
+export interface finalInterface extends cureenttype {
     inDateCompleted?: Date,
 };
 
@@ -160,16 +160,16 @@ export class CheckInTransactionDomain extends EventQueueService<CheckInTransacti
     recordEdited: boolean;
     originalGridData: GtType[];
     currentRecordIndex: number;
-    currentSelectedRecord: finlaInterface;
+    currentSelectedRecord: GridRecordInterface;
     preventDefaultGridData: GtPreventMaintenance[];
     gtSetup: GtType;
     gtPwAdmin: GtPwadmin;
     requestingEmployee: FindFormLoginIdDTO;
     invalidHeader: boolean;
     currentUserData: FindFormLoginIdDTO;
-    transactionTreeData: TransactionListDTOExt;
-    originalTreeListData: finlaInterface[];
-    selectedRows: finlaInterface[];
+    transactionTreeData: GridRecordInterface;
+    originalTreeListData: GridRecordInterface[];
+    selectedRows: GridRecordInterface[];
     header: FindFormLoginIdDTO;
     treeListContainer: GRID_CONTAINERS_GENERIC_NAMES;
     businessUnit: string;
@@ -181,10 +181,10 @@ export class CheckInTransactionDomain extends EventQueueService<CheckInTransacti
     commentsInMemoText: string;
     treeListComponent: TipTreeListComponent;
     selectAll: boolean
-    treeNodesByToolNum: Map<string, finlaInterface>;
-    childList: Map<string, finlaInterface[]>;
+    treeNodesByToolNum: Map<string, GridRecordInterface>;
+    childList: Map<string, GridRecordInterface[]>;
     parentIdExpr: string;
-    treeListConfig: TipTreeListConfig<finlaInterface>;
+    treeListConfig: TipTreeListConfig<GridRecordInterface>;
     visited: Map<string, boolean>;
     currentSelectedKey: string;
     currentCustomerFindFormField: string;
@@ -225,8 +225,8 @@ export class CheckInTransactionDomain extends EventQueueService<CheckInTransacti
         this.gtLocationList = [];
         this.allAttachmentBarComponents = [];
         this.selectAll = false;
-        this.treeNodesByToolNum = new Map<string, finlaInterface>();
-        this.childList = new Map<string, finlaInterface[]>();
+        this.treeNodesByToolNum = new Map<string, GridRecordInterface>();
+        this.childList = new Map<string, GridRecordInterface[]>();
         this.parentIdExpr = "";
         this.visited = new Map<string, boolean>();
         this.currentSelectedKey = null;

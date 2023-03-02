@@ -6,7 +6,7 @@ import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular
 import { CheckInTransactionCommonController } from './checkInTransactionCommon.controller';
 import { CheckInTransactionService } from './checkInTransaction.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { ArrayObject, CheckInTransactionDomain, FieldLabels, finlaInterface, GtAssetToStockRoomSaveUpdateDeleteRequestDTOExt, ListRequestDTO, ListResponseDTO, MapObject, SelectedRowsInterface, TransactionInRequestDTO, TransactionInResponseDTO, TransactionListDTO } from './checkInTransaction.domain';
+import { ArrayObject, CheckInTransactionDomain, FieldLabels, GridRecordInterface, GtAssetToStockRoomSaveUpdateDeleteRequestDTOExt, ListRequestDTO, ListResponseDTO, MapObject, SelectedRowsInterface, TransactionInRequestDTO, TransactionInResponseDTO, TransactionListDTO } from './checkInTransaction.domain';
 import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
 import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX, VALIDATION_TYPE } from 'src/sm_client/app/components/common/enums-angular';
 import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
@@ -468,7 +468,7 @@ export class CheckInTransactionComponent extends CheckInTransactionCommonControl
             if (this.domain.screenName == "FromCustomer") {
                 this.domain.selectedRows.forEach(row => {
                     if (row.customerNumber) {
-                        this.tipSharedService.angularDataService.addMRUEntry( "customerNumberMRU", row.customerNumber);
+                        this.tipSharedService.dataService.addMRUEntry( "customerNumberMRU", row.customerNumber);
                     }
                 });
             }
@@ -480,7 +480,7 @@ export class CheckInTransactionComponent extends CheckInTransactionCommonControl
                 return item;
             });
             let params: TransactionInRequestDTO = {
-                "transactionList": [ ...this.domain.selectedRows as finlaInterface[] ],
+                "transactionList": [ ...this.domain.selectedRows as GridRecordInterface[] ],
                 "gtType":          this.userData.gtData.gtype,
                 "stockRoom":       this.userData.gtData.stockRoom,
                 "employee":        this.domain.header.loginId,
@@ -662,7 +662,7 @@ export class CheckInTransactionComponent extends CheckInTransactionCommonControl
         }); */
         this.assetNumberFindFormComponent.loadComponent().then(component => {
             component.showFindForm(true, gtData, {
-                "statusList": statusList
+                "statusList": [ ...statusList ]
             });
         });
     }
@@ -676,13 +676,13 @@ export class CheckInTransactionComponent extends CheckInTransactionCommonControl
         }); */
         this.assetNumberFindFormComponent.loadComponent().then(component => {
             component.showFindForm(false, gtData, {
-                "statusList": statusList
+                "statusList": [ ...statusList ]
             });
         });
     }
 
     assetNumberFindFormGridClickOK(rows: AssetNumberFindFormResponseType): void {
-        if(rows.multiSelect) {
+        // if(rows.multiSelect) {
             if(lodash.size(rows.selectedRows) > 0) {
                 let params: ListRequestDTO = {
                     "toolNumList":  rows.selectedRows.map(row => row.toolNum),
@@ -718,10 +718,10 @@ export class CheckInTransactionComponent extends CheckInTransactionCommonControl
                     });
                 }
             }
-        } else {
-            this.domain.transactionTreeData = rows.selectedRows ? rows.selectedRows : [];
-            this.domain.dispatchEvent('GT_TRANSACTION_DATA_FETCHED');
-        }
+        // } else {
+        //     this.domain.transactionTreeData = rows.selectedRows ? rows.selectedRows : [];
+        //     this.domain.dispatchEvent('GT_TRANSACTION_DATA_FETCHED');
+        // }
     }
 
     allowCreate(): boolean {

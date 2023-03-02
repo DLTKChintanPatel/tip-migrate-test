@@ -6,14 +6,16 @@ import { GtPreventMaintenanceRequestDTO } from "src/sm_client/app/common/dataser
 import { MemoRequestDTO } from "src/sm_client/app/common/dataservice/dto/memoRequestDTO.model";
 import BaseComponentController from "src/sm_client/app/components/baseComponent.controller"
 import { MESSAGE_DIALOG_BOX } from "src/sm_client/app/components/common/enums-angular";
+import { AssetNumberFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/assetNumberFindForm/assetNumberFindForm.component";
 import { MessageDialogBoxAngularService } from "src/sm_client/app/components/messageDialogBoxAngular/messageDialogBoxAngular.service";
 import { TipTreeListComponent } from "src/sm_client/app/components/tipBasicComponents/tip-tree-list/tip-tree-list.component";
 import { TipTreeListColumn, TipTreeListConfig } from "src/sm_client/app/components/tipBasicComponents/tip-tree-list/tip-tree-list.types";
+import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service"
 import { showModal } from "src/sm_client/app/utils/htmlComponentUtils";
 import { isNullOrUndefined, objectIsEmpty } from "src/sm_client/app/utils/objectUtils";
 import { openMaintenanceDetails } from "../../../common/maintenanceDetails/maintenanceDetails.controller";
-import { CheckInTransactionDomain, CurrentSelectedRecordType, finlaInterface, SelectedRowsInterface } from "./checkInTransaction.domain"
+import { CheckInTransactionDomain, CurrentSelectedRecordType, GridRecordInterface, SelectedRowsInterface } from "./checkInTransaction.domain"
 import { CheckInTransactionService } from "./checkInTransaction.service";
 
 @Injectable({
@@ -23,6 +25,11 @@ export class CheckInTransactionCommonController extends BaseComponentController 
     messageDialogBoxAngularService: MessageDialogBoxAngularService;
     toolNumbers: string[];
     @ViewChild(TipTreeListComponent) treeListComponent: TipTreeListComponent;
+    assetNumberFindFormComponent = new LazyLoadedChildHelper<AssetNumberFindFormComponent>();
+    
+    @ViewChild(AssetNumberFindFormComponent) set assetNumberFindFormInit(element: AssetNumberFindFormComponent) {
+        this.assetNumberFindFormComponent.componentSetter(element);
+    }
     constructor(name: string, public checkInTransactionService: CheckInTransactionService, public domain: CheckInTransactionDomain, public tipSharedService: TipSharedService) {
         super(name, tipSharedService.dataService, tipSharedService.uiRouter, domain, tipSharedService);
         this.messageDialogBoxAngularService = this.tipSharedService.messageDialogBoxAngularService;
@@ -75,8 +82,8 @@ export class CheckInTransactionCommonController extends BaseComponentController 
     
     generateTree(): void {
         this.toolNumbers = this.domain.originalTreeListData.map(row => row.toolNum);
-        this.domain.treeNodesByToolNum = new Map<string, finlaInterface>();
-        this.domain.childList = new Map<string, finlaInterface[]>();
+        this.domain.treeNodesByToolNum = new Map<string, GridRecordInterface>();
+        this.domain.childList = new Map<string, GridRecordInterface[]>();
         this.domain.originalTreeListData.forEach(row => {
             row.parentIdExpr = this.toolNumbers.includes(row[this.domain.parentIdExpr]) ? row[this.domain.parentIdExpr] : null;
             this.domain.treeNodesByToolNum[row.toolNum] = row;
@@ -117,7 +124,7 @@ export class CheckInTransactionCommonController extends BaseComponentController 
         return lodash.isEqual(gridSelectedRows.sort(), this.domain.selectedRows.map(row => row.toolNum).sort());
     }
 
-    selectTreeListRows(list: finlaInterface[]) {
+    selectTreeListRows(list: GridRecordInterface[]) {
         let treeList: dxTreeList = this.domain.treeListComponent.getTreeListInstance();
         treeList.selectRows(list.map(row => row.toolNum), false);
     }
@@ -126,7 +133,7 @@ export class CheckInTransactionCommonController extends BaseComponentController 
         this.domain.visited = new Map<string, boolean>();
     }
 
-    selectRowsRecursively(node: string, list: finlaInterface[]) {
+    selectRowsRecursively(node: string, list: GridRecordInterface[]) {
         if (!this.domain.visited[node]) {
             this.domain.visited[node] = true;
             list.push(this.domain.treeNodesByToolNum[node]);
@@ -136,9 +143,9 @@ export class CheckInTransactionCommonController extends BaseComponentController 
         }
     }
 
-    sanitizeSelectedList(nodeList: finlaInterface[]): finlaInterface[] {
+    sanitizeSelectedList(nodeList: GridRecordInterface[]): GridRecordInterface[] {
         let visited: Map<string, boolean> = new Map<string, boolean>();
-        let selectedList: finlaInterface[] = [];
+        let selectedList: GridRecordInterface[] = [];
         nodeList.forEach(node => {
             if (!visited[node.toolNum]) {
                 selectedList.push(node);
@@ -158,8 +165,8 @@ export class CheckInTransactionCommonController extends BaseComponentController 
         this.domain.recordEdited = true;
     }
 
-    getTreeListConfig(columns: Array<TipTreeListColumn>): TipTreeListConfig<finlaInterface> {
-        let treeListConfig: TipTreeListConfig<finlaInterface>/* TODO: type check */ = TipTreeListComponent.getTreeListDefaultConfig();
+    getTreeListConfig(columns: Array<TipTreeListColumn>): TipTreeListConfig<GridRecordInterface> {
+        let treeListConfig: TipTreeListConfig<GridRecordInterface>/* TODO: type check */ = TipTreeListComponent.getTreeListDefaultConfig();
         treeListConfig.keyExpr = 'toolNum';
         treeListConfig.columns = columns;
         treeListConfig.parentIdExpr = 'parentIdExpr';
@@ -180,7 +187,7 @@ export class CheckInTransactionCommonController extends BaseComponentController 
         };
         treeListConfig.onSelectionChanged = (event) => {
             let selectedRowKeys: string[] = event.selectedRowKeys;
-            let selectedRows: finlaInterface[] = [];
+            let selectedRows: GridRecordInterface[] = [];
             if (this.canCheckInPartialTransaction() && (lodash.size(event.currentSelectedRowKeys) == 0)) {
                 this.domain.selectedRows = event.selectedRowsData;
                 return;
