@@ -220,8 +220,9 @@ export class FmeIdentificationComponent extends FailureModeEffectsCommonControll
             this.domain.setFmeType(this.fmeTypeDomain.currentSelectedRecord);
         }
 
-        this.subscribeToEventQueueService(this.fmeTypeDomain, 'FME_TYPE_RECORD_CHANGED', (recordSaved) => {
+        this.subscribeToEventQueueService(this.fmeTypeDomain, 'FME_TYPE_RECORD_CHANGED', (event) => {
             this.domain.setFmeType(this.fmeTypeDomain.currentSelectedRecord);
+            let recordSaved = event.payload;
             if (recordSaved) {
                 this.saveConfiguration();
             } else {
@@ -265,7 +266,7 @@ export class FmeIdentificationComponent extends FailureModeEffectsCommonControll
     ngAfterViewInit(): void {
         if (this.isFromUIConfig) {
             this.setLanguageFromUiConfiguration();
-            this.adminUiDrawer.handleAdminUIPaneOpenClose("auditIdentificationParentId", false);
+            this.adminUiDrawer.handleAdminUIPaneOpenClose("FMEIdentificationParentId", false);
         }
         this.initializeFmeIdentificationFields();
     }
@@ -366,12 +367,12 @@ export class FmeIdentificationComponent extends FailureModeEffectsCommonControll
     }
 
     readOnlyBasedOnSupplier(element: string): boolean {
-        if (!this.domain.supplierRestrictionObj.supplierRestricted) {
+        if (!lodash.get(this.domain, 'supplierRestrictionObj.supplierRestricted', false)) {
             return false;
         }
         let supplierFieldId = [ "fmeSupplier" ];
         let disableWhenSupRestricted = [ "siteCode", "fmeContract", "fmeProject", "customerNumber" ];
-        if ((supplierFieldId.includes(element) && !this.domain.supplierRestrictionObj.hasMultipleSupplier)
+        if ((supplierFieldId.includes(element) && !lodash.get(this.domain, 'supplierRestrictionObj.hasMultipleSupplier', false))
             || disableWhenSupRestricted.includes(element) ) {
             return true;
         }
