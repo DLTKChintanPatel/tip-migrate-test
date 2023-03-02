@@ -15,6 +15,9 @@ import { PoNumberFindFormModule } from '../../common/findFormAngular/poNumberFin
 import { ManufacturerFindFormModule } from '../../common/findFormAngular/manufacturerFindForm/manufacturerFindForm.module';
 import { OperationFindFormModule } from '../../common/findFormAngular/operationFindForm/operationFindForm.module';
 import { ProcessFindFormModule } from '../../common/findFormAngular/processFindForm/processFindForm.module';
+import { TipAdminUiDrawerModule } from '../../tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.module';
+import { SpecificCriteriaFormViewModule } from '../../codeMaintenance/specificCriteria/specificCriteriaFormView/specificCriteriaFormView.module';
+import { RiSpecificCriteriaFormViewModule } from '../../riAdministration/riSpecificCriteria/riSpecificCriteriaFormView/riSpecificCriteriaFormView.module';
 
 
 @NgModule({
@@ -32,6 +35,9 @@ import { ProcessFindFormModule } from '../../common/findFormAngular/processFindF
     ProcessFindFormModule,
     ManufacturerFindFormModule,
     OperationFindFormModule,
+    TipAdminUiDrawerModule,
+    RiSpecificCriteriaFormViewModule,
+    SpecificCriteriaFormViewModule,
     UIRouterModule.forChild({
       states: [
         charManagementFormViewState

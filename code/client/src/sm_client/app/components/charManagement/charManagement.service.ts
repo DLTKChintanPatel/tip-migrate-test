@@ -37,10 +37,4 @@ export class CharManagementService {
     );
   }
 
-  getServerIpAddress() {
-    return this.angularDataService.getServerIpInfo().pipe(
-      map(response => response.body)
-    );
-  }
-
 }

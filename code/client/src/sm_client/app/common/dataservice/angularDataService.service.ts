@@ -2316,6 +2316,7 @@ const Q = new WeakMap();
 })
 
 export class AngularDataService {
+    serverIpAddress: string;
     dataService: DataService;
     gridLayoutConfigCache: any = {};
     xhr: number;
@@ -9981,6 +9982,13 @@ export class AngularDataService {
     
     completeCharManagement(params: CharManagementSaveRequestDTO) {
         return this.doPut<CharManagementCompleteResponseDTO>('completeCharManagement', params);
+    }
+
+    setServerIpAddress(address: string) {
+        this.serverIpAddress = address;
+    }
+    getServerIpAddress() {
+        return this.serverIpAddress;
     }
 
     // getCharManagementDrawingFile(params: CharManagementSaveRequestDTO) {

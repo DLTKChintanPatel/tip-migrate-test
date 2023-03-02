@@ -72,44 +72,53 @@
                 <label> {{pageLabel}} </label>
             </div>
             <div id="tab_identification" class="col-md-12" style="margin-top: 10px;"> 
-                
-                <div style="overflow: hidden;">
-                    <ul id="rightClickMenu" class="bubbleRightClickOptions">
-                        <li (click)="mapToHeaderField()" *ngIf="showAllListItem && !selectionMode">{{mapHeaderLabel}}</li>
-                        <li (click)="changeCombineMode()" *ngIf="showAllListItem">{{mergeLabel}}</li>
-                        <li (click)="removeBubbles()" *ngIf="showAllListItem">{{vari[0].DELETE}}</li>
-                        <li (click)="resetCanvasSize()">{{vari[0].RESET_CANVAS_SIZE}}</li>
-                    </ul>
-                </div>
-                <div id="canvasDiv" class="row" style="overflow: hidden; border: 2px solid black; margin-right: 5px; height: 900px;">
-                    
-                    <div style="position: absolute;">
-                        <div id="miniMap" class="fixed-footer-button" [hidden]="charDimensionPaneVisible">
-                            <canvas id="cornerPan"></canvas>
+                <div id="charMngmntParentId">
+                    <div style="overflow: hidden;">
+                        <ul id="rightClickMenu" class="bubbleRightClickOptions">
+                            <li (click)="mapToHeaderField()" *ngIf="showAllListItem && !selectionMode">{{mapHeaderLabel}}</li>
+                            <li (click)="changeCombineMode()" *ngIf="showAllListItem">{{mergeLabel}}</li>
+                            <li (click)="removeBubbles()" *ngIf="showAllListItem">{{vari[0].DELETE}}</li>
+                            <li (click)="resetCanvasSize()">{{vari[0].RESET_CANVAS_SIZE}}</li>
+                        </ul>
+                    </div>
+                    <div id="canvasDiv" class="row" style="overflow: hidden; border: 2px solid black; margin-right: 5px; height: 900px;">
+                        
+                        <div style="position: absolute;">
+                            <div id="miniMap" class="fixed-footer-button" [hidden]="charDimensionPaneVisible">
+                                <canvas id="cornerPan"></canvas>
+                            </div>
                         </div>
+        
+                        <div style="position: absolute; z-index:100; top:200px; right: 5px" [hidden]="charDimensionPaneVisible">
+                            <button class="btn btn-default" *ngIf="allowNextPage()" (click)="nextPage()"><i class="glyphicon glyphicon-chevron-right noMargin"></i></button>
+                        </div>
+                        <div style="position: absolute; z-index:100; top:200px; left: 3px" [hidden]="charDimensionPaneVisible">
+                            <button class="btn btn-default" *ngIf="allowPrevPage()" (click)="prevPage()"><i class="glyphicon glyphicon-chevron-left noMargin"></i></button>
+                        </div>
+                        <canvas class="pan" id="demoCanvas" style="overflow: hidden;"></canvas>
                     </div>
-    
-                    <div style="position: absolute; z-index:100; top:200px; right: 5px" [hidden]="charDimensionPaneVisible">
-                        <button class="btn btn-default" *ngIf="allowNextPage()" (click)="nextPage()"><i class="glyphicon glyphicon-chevron-right noMargin"></i></button>
+                    <br>
+                    <div>
+                        <canvas id="original" style="visibility: hidden;display:none;"></canvas>
                     </div>
-                    <div style="position: absolute; z-index:100; top:200px; left: 3px" [hidden]="charDimensionPaneVisible">
-                        <button class="btn btn-default" *ngIf="allowPrevPage()" (click)="prevPage()"><i class="glyphicon glyphicon-chevron-left noMargin"></i></button>
+                    
+                    <div>
+                        <canvas id="cropped" style="visibility: hidden;display:none;"></canvas>
                     </div>
-                    <canvas class="pan" id="demoCanvas" style="overflow: hidden;"></canvas>
+                    <div>
+                        <canvas id="namePlate" style="visibility: hidden;display:none;"></canvas>
+                    </div>
+                    <!-- <tipadminuidrawer class="characteristic_admin_panel" [hidden]="charDimensionPaneVisible" elements-array="charManageDrawerView" on-handle-clicked="headerPanelClicked(showPanel)"
+                        sortable-obptions="" lang="vari[0]" is-visible="true"></tipadminuidrawer> -->
+                    <tip-admin-ui-drawer 
+                        connectWith="#charMngmntParentId .tipitem"
+                        [elementsArray]="charManageDrawerView"
+                        [isVisible]="charDimensionPaneVisible"
+                        [lang]="vari[0]"
+                        [sortableOptions]="sortableOptionsHeaderDrawer"
+                        (onHandleClicked)="headerPanelClicked($event)">
+                    </tip-admin-ui-drawer>
                 </div>
-                <br>
-                <div>
-                    <canvas id="original" style="visibility: hidden;display:none;"></canvas>
-                </div>
-                
-                <div>
-                    <canvas id="cropped" style="visibility: hidden;display:none;"></canvas>
-                </div>
-                <div>
-                    <canvas id="namePlate" style="visibility: hidden;display:none;"></canvas>
-                </div>
-                <!-- <tipadminuidrawer class="characteristic_admin_panel" [hidden]="charDimensionPaneVisible" elements-array="charManageDrawerView" on-handle-clicked="headerPanelClicked(showPanel)"
-                    sortable-obptions="sortableOptionsHeaderDrawer" lang="vari[0]" is-visible="true"></tipadminuidrawer> -->
             </div>
             <div id="charDimensionPane" class="char-dimension-pane">
                 <button type="button" class="close pull-right" style="opacity: .6;" (click)="closeCharDimensionPane()">&times;</button>
@@ -771,14 +780,16 @@
                         <div class="pull-right">
                             <button type="button" class="btn btn-primary" attr.title="{{vari[0].OK}}" 
                                 [disabled]="!critRecordEdited" (click)="criteriaClickOk()">{{vari[0].OK}}</button>
-                            <button type="button" class="btn btn-primary" attr.title="{{lang.CANCEL}}" 
+                            <button type="button" class="btn btn-primary" attr.title="{{vari[0].CANCEL}}" 
                                 (click)="criteriaClickCancel()" data-dismiss="modal" >{{vari[0].CANCEL}}</button>
                         </div>
                     </div>
-                    <!-- <rispecificcriteriadetail [hidden]="!criteriaModalOpened || charManagementRecord.inspectionType !== 'RI'" 
-                        on-content-ready="getRiCriteriaScope(childScope)"></rispecificcriteriadetail>
-                    <specificcriteriadetail [hidden]="!criteriaModalOpened || charManagementRecord.inspectionType !== 'IP'" 
-                        on-content-ready="getIpCriteriaScope(childScope)"></specificcriteriadetail> -->
+                     <ri-specific-criteria-form-view [hidden]="!criteriaModalOpened || charManagementRecord.inspectionType !== 'RI'" 
+                        (onContentReady)="getRiCriteriaScope($event)">
+                    </ri-specific-criteria-form-view>
+                    <specific-criteria-form-view [hidden]="!criteriaModalOpened || charManagementRecord.inspectionType !== 'IP'" 
+                        (onContentReady)="getIpCriteriaScope($event)">
+                    </specific-criteria-form-view> 
                 </div>
             </div>
         </div>

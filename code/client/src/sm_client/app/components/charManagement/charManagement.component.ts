@@ -114,7 +114,7 @@ export class CharManagement extends CharManagementCommonController implements On
 
     getIpAndCreateTesseractWorker()  {
         if (!this.usedIp) {
-            this.charManagementService.getServerIpAddress().subscribe(data => {
+            this.getServerIpAddress().then(data => {
                 this.usedIp = true;
                 if (data) {
                     this.createTesseractWorker(data);
@@ -126,29 +126,30 @@ export class CharManagement extends CharManagementCommonController implements On
     }
 
     createTesseractWorker(data?: any) {
-        let url = data ? data : window.location.href.substring(0, window.location.href.indexOf('TipQAWeb'));
+        let url = data ? data : window.location.href.substring(0, window.location.href.indexOf('/TipQAWeb'));
         if (isNullOrEmptyString(url)) {
             this.getIpAndCreateTesseractWorker();
             return;
         }
-        this.domain.tesseractWorker = Tesseract.createWorker({
+        Tesseract.createWorker({
             "workerPath": url + '/TipQAWeb/views/scripts/worker.min.js',
             "corePath":   url + '/TipQAWeb/views/scripts/tesseract-core.wasm.js',
             "langPath":   url + '/TipQAWeb/views/scripts',
             "gzip":       false,
             "logger":     m => console.log(m)
+        }).then(worker => {
+            this.domain.tesseractWorker = worker;
+            (async () => {
+                this.showLoadPanel();
+                try {
+                    await this.domain.tesseractWorker.load();
+                    await this.domain.tesseractWorker.loadLanguage('gdt_model_17');
+                    await this.domain.tesseractWorker.initialize('gdt_model_17');
+                }  catch (err) {
+                    this.getIpAndCreateTesseractWorker();
+                }
+                this.hideLoadPanel();
+            })();
         });
-
-        (async () => {
-            this.showLoadPanel();
-            try {
-                await this.domain.tesseractWorker.load();
-                await this.domain.tesseractWorker.loadLanguage('gdt_model_17');
-                await this.domain.tesseractWorker.initialize('gdt_model_17');
-            }  catch (err) {
-                this.getIpAndCreateTesseractWorker();
-            }
-            this.hideLoadPanel();
-        })();
     }
 }

@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { AfterViewInit, Component, EventEmitter, OnDestroy, OnInit, Output, ViewChild } from '@angular/core';
 import DataService from '../../../../common/dataservice/dataService';
 import { UIRouter } from '@uirouter/angular';
 import { RiSpecificCriteriaFormViewService } from './riSpecificCriteriaFormView.service';
@@ -42,7 +42,7 @@ import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedC
 import { RiSpecificCriteriaHistoryRequestDTO } from 'src/sm_client/app/common/dataservice/dto/riSpecificCriteriaHistoryRequestDTO.model';
 
 @Component({
-    selector: 'specific-criteria-form-view',
+    selector: 'ri-specific-criteria-form-view',
     templateUrl: './riSpecificCriteriaFormView.html'
 })
 export class RiSpecificCriteriaFormView extends RiSpecificCriteriaCommonController implements OnInit, OnDestroy, AfterViewInit {
@@ -143,7 +143,7 @@ export class RiSpecificCriteriaFormView extends RiSpecificCriteriaCommonControll
     externalScope: boolean;
     expanded: boolean;
     isRequired: boolean;
-
+    @Output() onContentReady = new EventEmitter();
     constructor(riSpecificCriteriaFormViewService: RiSpecificCriteriaFormViewService, riSpecificCriteriaDomain: RiSpecificCriteriaDomain, tipSharedService: TipSharedService) {
         super("riSpecificCriteriaFormView", riSpecificCriteriaDomain, tipSharedService, riSpecificCriteriaFormViewService)
         this.riSpecificCriteriaFormViewService = riSpecificCriteriaFormViewService;
@@ -223,6 +223,9 @@ export class RiSpecificCriteriaFormView extends RiSpecificCriteriaCommonControll
         this.setAuditEditorConfig();
         this.setEditorConfig();
         this.refreshDataOnFormView();
+        if (this.onContentReady) {
+            this.onContentReady.emit({ "childScope": this });
+        }
     }
 
     refreshDataOnFormView() {

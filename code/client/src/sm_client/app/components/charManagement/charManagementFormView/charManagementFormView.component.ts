@@ -1,5 +1,5 @@
 // LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
-import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Component, Inject, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { UIRouter } from '@uirouter/angular';
 import { CharManagementFormViewService } from './charManagementFormView.service';
@@ -34,6 +34,8 @@ import { PoNumberFindFormComponent } from '../../common/findFormAngular/poNumber
 import { ProcessFindFormComponent } from '../../common/findFormAngular/processFindForm/processFindForm.component';
 import { SupplierFindFormComponent } from '../../common/findFormAngular/supplierFindForm/supplierFindForm.component';
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../common/enums-angular';
+import { TipQaUiComponent } from '../../tipBasicComponents/tip-qa-ui/tip-qa-ui.component';
+import { TipAdminUiDrawerComponent } from '../../tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.component';
 
 
 @Component({
@@ -50,6 +52,7 @@ export class CharManagementFormView extends CharManagementCommonController imple
     record: any;
     vari: any[];
     readOnly: boolean;
+    @ViewChildren(TipQaUiComponent) elementComponentList!: QueryList<TipQaUiComponent>;
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
     scope: any;
     charManagementDomain: any;
@@ -195,6 +198,7 @@ export class CharManagementFormView extends CharManagementCommonController imple
     jspdf: any;
     pageBeforeExporting: any;
     charManagementRecord: any;
+    @ViewChild(TipAdminUiDrawerComponent) adminUiDrawer: TipAdminUiDrawerComponent;
     @ViewChild("charMangementCritListGrid") charMangementCritListDataGrid: GridComponent;
     charMangementCritListGridHelper: GridHelper;
     operationFindForm = new LazyLoadedChildHelper<OperationFindFormComponent>();
@@ -309,11 +313,12 @@ export class CharManagementFormView extends CharManagementCommonController imple
         this.charMangementCritListContainer = GRID_CONTAINERS_GENERIC_NAMES.CHAR_MANAGEMENT_CRIT_LIST_CONTAINER;
         this.charMangementCritListGenericName = GRID_CONTAINERS_GENERIC_NAMES.CHAR_MANAGEMENT_CRIT_LIST_GENERIC_NAME;
         this.partNumPartRevGridContainer = GRID_CONTAINERS_GENERIC_NAMES.PART_NUM_PART_REV_CONTAINER;
+        this.charMangementCritListGridHelper = new GridHelper(this.dataService, this.charMangementCritListContainer, 
+            this.charMangementCritListGenericName, this.charMangementCritListDataGrid.getGridInstance());
         this.charMangementCritListConfig = this.getCharManagementCritListGridConfigs();
         this.partNumPartRevGridConfig = this.getPartNumPartRevGridConfig();
         this.charMangementCritListConfig = this.getCharManagementCritListGridConfigs();
-        this.charMangementCritListGridHelper = new GridHelper(this.dataService, this.charMangementCritListContainer, 
-                this.charMangementCritListGenericName, this.charMangementCritListDataGrid.getGridInstance());
+        this.adminUiDrawer.handleAdminUIPaneOpenClose("charMngmntParentId", false);
     }
 
     ngOnDestroy(): void {
@@ -1418,7 +1423,7 @@ export class CharManagementFormView extends CharManagementCommonController imple
                 "isAddEnabled":         true,
                 "addClickEvent":    this.insertHeaderPartNumber.bind(this),
                 "deleteClickEvent": this.deleteHeaderPartNumber.bind(this),
-                //"gridConfig":           this.partNumberHeaderGridConfig,
+                "gridConfig":           this.partNumberHeaderGridConfig,
                 "gridContainer":        this.partNumberHeaderGridContainer,
                 "isRequired":           true
             },

@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { AfterViewInit, Component, EventEmitter, OnDestroy, OnInit, Output, ViewChild } from '@angular/core';
 import DataService from '../../../../common/dataservice/dataService';
 import { UIRouter } from '@uirouter/angular';
 import { SpecificCriteriaFormViewService } from './specificCriteriaFormView.service';
@@ -143,7 +143,8 @@ export class SpecificCriteriaFormView extends SpecificCriteriaCommonController i
     externalScope: boolean;
     expanded: boolean;
     isRequired: boolean;
-
+    @Output() onContentReady = new EventEmitter();
+    
     constructor(specificCriteriaFormViewService: SpecificCriteriaFormViewService, specificCriteriaDomain: SpecificCriteriaDomain, tipSharedService: TipSharedService) {
         super("specificCriteriaFormView", specificCriteriaDomain, tipSharedService, specificCriteriaFormViewService)
         this.specificCriteriaFormViewService = specificCriteriaFormViewService;
@@ -222,6 +223,9 @@ export class SpecificCriteriaFormView extends SpecificCriteriaCommonController i
         this.setAuditEditorConfig();
         this.setEditorConfig();
         this.refreshDataOnFormView();
+        if (this.onContentReady) {
+            this.onContentReady.emit({ "childScope": this });
+        }
     }
 
     refreshDataOnFormView() {
