@@ -9,6 +9,7 @@ import { OpCritRequiredTools } from "../../common/dataservice/domain/opCritRequi
 import { TimeLapseOperationDataRequestDTO } from "../../common/dataservice/dto/timeLapseOperationDataRequestDTO.model";
 import { TipQaUiElement } from "../tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
 import { GridHelper } from "../tipBasicComponents/grid/gridHelper.util";
+import { MaterialAllocationDTO } from "../../common/dataservice/dto/materialAllocationDTO.model";
 
 export type SfeListInfo<T> = {
     "queryType"?: string,
@@ -68,4 +69,8 @@ export interface TimeLapseGridFetchInfo extends TimeLapseOperationDataRequestDTO
 export type SfeTipQaUiElement = TipQaUiElement & {
     addedToCustomDTO: boolean;
     isReadOnlyOrig: boolean;
+    ovenAutoclaveNeeded?: string;
+    requireInventoryItems?: string;
+    promptInvItemNumberGridData?: MaterialAllocationDTO[];
+    dateTimeRow?: any;
 }

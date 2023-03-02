@@ -27,9 +27,10 @@ import { MaterialExpirationWarningMessagesComponent } from "../common/materialEx
 import { AssetNumberFindFormComponent } from "../common/findFormAngular/assetNumberFindForm/assetNumberFindForm.component";
 import { NcWorkFlowHoldStatusPromptComponent } from "../tipCommonComponents/nc-work-flow-hold-status-prompt/nc-work-flow-hold-status-prompt.component";
 import { ReassigneeFindFormComponent } from "../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component";
+import { ItemMasterDTO } from "../../common/dataservice/dto/itemMasterDTO.model";
 
 
-export type DmDomainEvents = "PROCESS_DM" | "BATCH_LOCKED" | "OP_STEP_READONLY_LOGIC_CHANGED" | "LOAD_OPERATIONS" | "LAUNCH_GROUP_MANAGEMENT";
+export type DmDomainEvents = "PROCESS_DM" | "BATCH_LOCKED" | "OP_STEP_READONLY_LOGIC_CHANGED" | "LOAD_OPERATIONS" | "LAUNCH_GROUP_MANAGEMENT" | "BATCH_RECORD_CANCELED";
 
 const TIC: WeakMap<any, any> = new WeakMap();
 
@@ -102,7 +103,7 @@ export class ShopFloorExecutionDomain extends EventQueueService<DmDomainEvents,a
     isFromSfeInstruction: boolean;
     minStepSnMap: any;
     customInstViewNBatchInfoDeferredForSingleQtyWo: any;
-    completionsStepSnFetchPromises: any;
+    completionsStepSnFetchPromises: Map<string, Promise<number>>;
     operationNotes: any;
     userHasSkill: boolean;
     disableWOButtons: boolean;
@@ -191,6 +192,9 @@ export class ShopFloorExecutionDomain extends EventQueueService<DmDomainEvents,a
     timeLapseGridFetchInfo: TimeLapseGridFetchInfo;
     warningMessage: string;
     lockedBatchPk: number;
+    selectedGroupManagementWoTabListingRow: any;
+    submitData: any;
+    partNumberRecordWithExtention: ItemMasterDTO;
     groupManagementCompleteBatchDeferred: (GroupManagementCompletionStatus) => void;
     singleStepCompletionPromise: (boolean) => void;
     
@@ -259,6 +263,7 @@ export class ShopFloorExecutionDomain extends EventQueueService<DmDomainEvents,a
         this.failedOpSerialNumbers = {};
         this.openNcSerialNumbers = {};
         this.failedPreReleaseMaterialSerialNumbers = {};
+        this.submitData = {};
         
         this.snPwadmin = {};
         this.tcmSetup = {};
