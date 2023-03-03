@@ -15,6 +15,7 @@ import { AssetNumberFindFormModule } from "../../../common/findFormAngular/asset
 import { TipOperationUpdateFormModule } from "../../../common/tipOperationUpdateForm/tipOperationUpdateForm.module";
 import { FindFormModule } from "../../../common/findFormAngular/findForm/findForm.module";
 import { NgxSummernoteModule } from 'ngx-summernote';
+import { TipQaUiModule } from "../../../tipBasicComponents/tip-qa-ui/tip-qa-ui.module";
 
 @NgModule({
     imports: [
@@ -30,6 +31,7 @@ import { NgxSummernoteModule } from 'ngx-summernote';
       TipOperationUpdateFormModule,
       DxTextBoxModule,
       NgxSummernoteModule,
+      TipQaUiModule,
       UIRouterModule.forChild({
         states: [
             specificInstructionDetailsState

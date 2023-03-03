@@ -2,6 +2,7 @@ import { QueryChoiceDTO } from "src/sm_client/app/common/dataservice/dto/queryCh
 import LocalizationService from "src/sm_client/app/common/localizationService/localizationService";
 import { TipGridConfig } from "../grid/grid.types";
 import { TipAttachmentSettings } from "../tip-attachment-bar/tip-attachment-bar.component";
+import { GridComponent } from "../grid/grid.component";
 
 export type TipQaUiEvent = (event?: Event, element?: TipQaUiElement) => void;
 export type TipQaUiDateChangeEvent = (event?: Event, element?: TipQaUiElement, fromCalenderTool?: boolean) => void;
@@ -183,7 +184,8 @@ export type TipQaUiElement = {
     isHidden?: boolean;
     dataSourceName?: string;
     isDisabled?: boolean;
-    immovable?: boolean
+    immovable?: boolean;
+    dataGrid?: GridComponent;
 }
 
 export type TipQaDropDownSelectOptions = {

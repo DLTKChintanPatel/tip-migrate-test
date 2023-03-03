@@ -1,4 +1,4 @@
-// LINT_TAG 667386D8F485E05CA8D2FFB889FC248BCED5052E17C8402A429764DA662CBA6
+// LINT_TAG 27D1D4039127B8910C61E1BC1ABD788BEF7BBC492CB1B58610A8067D249A252A
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -16,6 +16,7 @@ class SmAddressController extends SupplierMasterController {
         this.smAddressService = smAddressService;
         this.messageDialogBoxService = messageDialogBoxService;
         this.isFromSupplierCategoryUIConfig = false;
+        this.disableDelete = false;
         if (this.stateName.includes('suppliercategoryuiconfig')) {
             this.isFromSupplierCategoryUIConfig = true;
             this.domain.clear();
@@ -742,7 +743,7 @@ class SmAddressController extends SupplierMasterController {
         this.$state.go('app.suppliermaster.smaddress', params);
     }
 
-    clickDeleteAddress() {
+    clickDeleteAddressActivateBySiteCode() {
         if (this.smRecord.useForReports == 'T') {
             //shouldn't ever get here.
             this.messageDialogBoxService.show("CANNOT_DELETE_USE_FOR_REPORTS", this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -755,12 +756,21 @@ class SmAddressController extends SupplierMasterController {
         }
     }
 
+    clickDeleteAddress() {
+        if (this.addressList && this.addressList.length > 1 && this.smRecord.useForReports == 'T') {
+            this.messageDialogBoxService.show("CANNOT_DELETE_USE_FOR_REPORTS", this.enums.MESSAGE_DIALOG_BOX.OK);
+        } else {
+            this.messageDialogBoxService.show("DELETE_RECORD_CONFIRM", this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    this.deleteAddress();
+                }
+            });
+        }
+    }
+
     deleteAddress() {
         $log.info("deleteAddress");
-        if (this.smRecord.useForReports == 'T') {
-            //shouldn't ever get here.
-            this.messageDialogBoxService.show("CANNOT_DELETE_USE_FOR_REPORTS", this.enums.MESSAGE_DIALOG_BOX.OK);
-        } else if (this.smRecord && this.smRecord.gvendorSitesPk) {
+        if (this.smRecord && this.smRecord.gvendorSitesPk) {
             var self = this;
             //
             let params = angular.copy(this.smRecord);
@@ -769,6 +779,7 @@ class SmAddressController extends SupplierMasterController {
             params.isReportsUpdating = "F";
             params.isSmUpdating = "T";
             params.vnumber = this.domain.currentSupplier.supplier;
+            params.useForReports = "F";
             this.smAddressService.saveSmAddress(params).then(data => {
                 $log.info('deleteAddress received: ', data);
                 if (data.message) {
@@ -780,7 +791,15 @@ class SmAddressController extends SupplierMasterController {
                         if (self.addressList.length <= self.addressIdx) {
                             self.addressIdx--;
                         }
-                        self.gotoAddress();
+                        if (self.addressList.length == 0) {
+                            self.smRecord = {};
+                            self.setScreenViewOnly();
+                            self.addressEdited = false;
+                            self.isSmAddressViewOnly = false;
+                            self.disableDelete = true;
+                        } else {
+                            self.gotoAddress();
+                        }
                     } else {
                         self.messageDialogBoxService.show("DELETE_FAILED", self.enums.MESSAGE_DIALOG_BOX.OK);
                     }
@@ -1171,6 +1190,7 @@ class SmAddressController extends SupplierMasterController {
         this.smRecord.isSmCreating = "F";
         this.domain.dataEdited = false;
         this.addressEdited = false;
+        this.disableDelete = false;
         // if (this.smRecord.useForReports == 'T') {
         //     this.lookUpUIElementById.useForReports.isReadOnly = true;
         // } else {
@@ -1276,6 +1296,19 @@ class SmAddressController extends SupplierMasterController {
         this.smRecord.isSmCreating = "T";
         this.enableFields();
         this.dataModified();
+    }
+
+    canDelete() {
+        if (this.isSmAddressViewOnly || this.addressEdited) {
+            return false;
+        }
+
+        // TWJ-9531 - If only one address record exists, then allow the user to delete it without checking the useForReports flag for the BU that is not activated by site code
+        if (this.addressList && this.addressList.length === 1 && this.addressList[0].siteCode != 'N/A') {
+            return true;
+        }
+
+        return !this.smRecord || this.smRecord.useForReports !== 'T';
     }
 
     getSiteDetails() {
