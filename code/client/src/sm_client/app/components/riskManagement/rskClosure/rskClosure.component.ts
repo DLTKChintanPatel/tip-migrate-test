@@ -156,7 +156,7 @@ export class RskClosureComponent extends RiskManagementCommonController implemen
     }
 
     isRskStatusWCL(): boolean {
-        return (this.domain.getRskRecord() && this.domain.getRskRecord().rskStatus == 'WCL');
+        return (lodash.get(this, "domain.getRskRecord().rskStatus", null) == 'WCL');
     }
 
     getRskRecordForClosure(): void {
@@ -248,7 +248,7 @@ export class RskClosureComponent extends RiskManagementCommonController implemen
 
     loadUILayout(): Promise<LoadLayoutResponseDTO> {
         this.defaultUiFields();
-        if (!objectIsEmpty(this.domain.getRskType()) && this.domain.getRskType().typeRev) {
+        if (lodash.get(this, "domain.getRskType().typeRev", null)) {
             return this.loadCustomElements().then(() => {
                 let params: LoadLayoutRequestDTO = {
                     "loginId":      this.userData.loginId,

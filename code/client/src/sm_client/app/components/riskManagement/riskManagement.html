@@ -51,7 +51,7 @@
         <div class="margin-btn-rows pull-right" style="margin-left: 0px;margin-right: 0px">
             <button class="btn btn-primary" type="button" name="button" (click)="reassignRskPrompt()" [disabled]="!canReassign()" *ngIf="domain.userHasEditAccess">{{vari[0].REASSIGN}}</button>
             <button class="btn btn-primary" type="button" name="button" title="{{vari[0].REVERSE}}" [disabled]="!allowReverse()" (click)="reverseClicked()" *ngIf="domain.userHasEditAccess">{{vari[0].REVERSE}}</button>
-            <button class="btn btn-primary" type="button" name="button" title="{{vari[0].SUBSCRIPTION}}" [disabled]="!subscriptionEnabled() || !domain.selectedRskListRow || domain.getRskRecord().rskStatus == 'VD'" (click)="openSubscriptionPromp()">{{vari[0].SUBSCRIPTION}}</button>
+            <button class="btn btn-primary" type="button" name="button" title="{{vari[0].SUBSCRIPTION}}" [disabled]="!subscriptionEnabled() || !domain.selectedRskListRow || domain.getRskRecord()?.rskStatus == 'VD'" (click)="openSubscriptionPromp()">{{vari[0].SUBSCRIPTION}}</button>
             <button class="btn btn-primary" type="button" name="button" (click)="processToNextStatus()" [disabled]="!canProcessRskRecord()" *ngIf="domain.userHasEditAccess">{{vari[0].PROCESS}}</button>
         </div>
     </div>

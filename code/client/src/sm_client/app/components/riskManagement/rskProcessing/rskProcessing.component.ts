@@ -158,15 +158,8 @@ export class RskProcessingComponent extends RiskManagementCommonController imple
             if (this.isProcessingViewOnly()) {
                 this.setScreenViewOnly();
             }
-            this.domain.allAttachmentBarSettings = this.getAllAttachmentBarSettings();
             this.domain.allAttachmentBarComponents = uiLayoutUtils.getAllAttachmentBarComponents(this.elementComponentList);
         });
-    }
-
-    getAllAttachmentBarSettings(): TipAttachmentSettings[] {
-        let attachmentSettingsArray: TipAttachmentSettings[] = [];
-        this.standardView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
-        return attachmentSettingsArray.filter(settings => settings);
     }
 
     isProcessingViewOnly(): boolean {
@@ -174,11 +167,11 @@ export class RskProcessingComponent extends RiskManagementCommonController imple
     }
 
     isRskStatusNewOrWp(): boolean {
-        return (this.domain.getRskRecord() && [ 'NEW', 'WP' ].includes(this.domain.getRskRecord().rskStatus));
+        return ([ 'NEW', 'WP' ].includes(lodash.get(this, "domain.getRskRecord().rskStatus", null)));
     }
 
     isRskStatusWp(): boolean {
-        return (this.domain.getRskRecord() && this.domain.getRskRecord().rskStatus == 'WP');
+        return (lodash.get(this, "domain.getRskRecord().rskStatus", null) == 'WP');
     }
 
     isViewOnlyForNewStatus(): boolean {
@@ -212,7 +205,7 @@ export class RskProcessingComponent extends RiskManagementCommonController imple
     /** Disable and enable field based on RSK type */
     enableDisableField(): void {
         if (this.domain.getRskType()) {
-            this.setElementState("owner", "F", this.domain.getRskType().ownerValidate);
+            this.setElementState("owner", "F", lodash.get(this, "domain.getRskType().ownerValidate", null));
         }
     }
 
@@ -251,7 +244,7 @@ export class RskProcessingComponent extends RiskManagementCommonController imple
 
     loadUILayout(): Promise<LoadLayoutResponseDTO> {
         this.defaultUiFields();
-        if (!objectIsEmpty(this.domain.getRskType()) && this.domain.getRskType().typeRev) {
+        if (lodash.get(this, "domain.getRskType().typeRev", null)) {
             return this.loadCustomElements().then(() => {
                 let params: LoadLayoutRequestDTO = {
                     "loginId":      this.userData.loginId,

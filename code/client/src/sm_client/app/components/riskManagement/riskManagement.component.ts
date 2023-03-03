@@ -107,7 +107,6 @@ export class RiskManagementComponent extends RiskManagementCommonController impl
         this.nextTaskAfterApprovalGroupFindFormClickOk = ""; // this property defines the next task to be done after createRskApprovalGroup method called in this class
         this.rskTypeToRskProcessReportList = null;
         this.rskProcessReportTypeList = null;
-        this.domain.allAttachmentBarSettings = [];
         this.domain.supplierRestrictionObj = this.getSupplierRestrictionInformation();
         this.rskTypeListGridContainer = GRID_CONTAINERS_GENERIC_NAMES.SELECT_RSK_TYPE_LIST_GRID_CONTAINER;
         this.rskTypeListConfigGenericName = GRID_CONTAINERS_GENERIC_NAMES.SELECT_RSK_TYPE_LIST_GRID_GENERIC_NAME;
@@ -485,7 +484,7 @@ export class RiskManagementComponent extends RiskManagementCommonController impl
 
     selectRskGridRow ( index: number ): void {
         if ( index > -1 ) {
-            if ( this.domain.getRskRecord() && this.domain.getRskRecord().rsksn > 0 ) {
+            if (lodash.get(this, "domain.getRskRecord().rsksn", 0) > 0) {
                 // todo
                 // this.unlockRsk( this.domain.getRskRecord().rsksn );
             }
@@ -503,7 +502,7 @@ export class RiskManagementComponent extends RiskManagementCommonController impl
     }
 
     subscriptionEnabled (): boolean {
-        return this.domain.getRskRecord() && this.domain.getRskRecord().rsksn && this.domain.rskPwadmin 
+        return lodash.get(this, "domain.getRskRecord().rsksn", 0) && this.domain.rskPwadmin 
                     && (this.domain.rskPwadmin.allowSubscribeOwnLogin === 'T' || this.domain.rskPwadmin.allowSubscribeAllLogin === 'T');
     }
 
@@ -536,7 +535,7 @@ export class RiskManagementComponent extends RiskManagementCommonController impl
         if (row.rskStatus === 'NEW' || row.rskStatus === 'VD') {
             return false;
         }
-        if ((this.domain.rskPwadmin.alwRvrsRvsCls !== 'T' || (this.domain.getRskType() && this.domain.getRskType().alwRvrsFromCls !== 'T')) && row.rskStatus === 'CLS') {
+        if ((this.domain.rskPwadmin.alwRvrsRvsCls !== 'T' || (lodash.get(this, "domain.getRskType().alwRvrsFromCls", "F") !== 'T')) && row.rskStatus === 'CLS') {
             return false;
         }
         let tabList = [ 'list', 'actionhistory', 'closure', 'approvals', 'processing' ];
@@ -552,7 +551,7 @@ export class RiskManagementComponent extends RiskManagementCommonController impl
         }
         if ( this.domain.rskPwadmin.alwRvrsRvsCls === 'T' && row.rskStatus === 'CLS' &&
                 !this.checkCurrentPage(tabList.splice(0, 2)) &&
-                this.domain.getRskType() && this.domain.getRskType().alwRvrsFromCls === 'T' ) {
+                lodash.get(this, "domain.getRskType().alwRvrsFromCls", "F") === 'T' ) {
             return true;
         }
         return false;
@@ -576,7 +575,7 @@ export class RiskManagementComponent extends RiskManagementCommonController impl
         this.documentReversalRskStatus = this.targetRskStatusForPage();
         if (this.documentReversalRskStatus) {
             this.documentReversalComment = "";
-            this.documentReversalAskComments = this.domain.getRskType() && this.domain.getRskType().rvrsCmntPrmpt === 'T';
+            this.documentReversalAskComments = lodash.get(this, "domain.getRskType().rvrsCmntPrmpt", "F") === 'T';
             showModal('#documentReversalMess');
         }
     }
@@ -586,8 +585,8 @@ export class RiskManagementComponent extends RiskManagementCommonController impl
     }
 
     documentReversalClickOk (): void {
-        if (this.domain.getRskType() && this.domain.getRskType().rvrsCmntPrmpt === 'T'
-                && this.domain.getRskType().forceReverseComment === 'T' && this.documentReversalComment.trim() === '') {
+        if (lodash.get(this, "domain.getRskType().rvrsCmntPrmpt", "F") === 'T'
+                && lodash.get(this, "domain.getRskType().forceReverseComment", "F") === 'T' && this.documentReversalComment.trim() === '') {
             this.showMessageBox("PLEASE_ENTER_A_REVERSAL_COMMENT_BEFORE_CONTINUING", MESSAGE_DIALOG_BOX.OK).then(() => {
                 setTimeout(() => {
                     this.documentReversalCommentsContainer.instance.focus();

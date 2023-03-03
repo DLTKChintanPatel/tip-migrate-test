@@ -594,7 +594,7 @@ export class RskTaskPlanComponent extends RiskManagementCommonController impleme
 
     canCreateCa(): boolean {
         return !(this.isScreenViewOnly ||
-                (this.domain.getRskType() && this.domain.getRskType().usingCaTrace != 'T') ||
+                lodash.get(this, "domain.getRskType().usingCaTrace", "F") != 'T' ||
                 (this.domain.rskPwadmin && this.domain.rskPwadmin.allowCaDocumentCreation != 'T') ||
                 (this.rskRecord?.rskStatus != 'WP'));
     }
@@ -956,7 +956,7 @@ export class RskTaskPlanComponent extends RiskManagementCommonController impleme
 
     isEditCaRequiredAllowed(): boolean {
         return this.domain.rskPwadmin && this.domain.rskPwadmin.alwOverrideCaReq == 'T' && this.domain.rskPwadmin.allowCaDocumentCreation == 'T' &&
-                (this.domain.getRskType() && this.domain.getRskType().usingCaTrace == 'T');
+                (lodash.get(this, "domain.getRskType().usingCaTrace", "F") == 'T');
     }
 
     findLastSequenceNumber(): number {

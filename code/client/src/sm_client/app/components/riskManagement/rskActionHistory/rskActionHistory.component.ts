@@ -20,6 +20,7 @@ import { RskAging } from 'src/sm_client/app/common/dataservice/domain/rskAging.m
 import { RskActionHistoryListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/rskActionHistoryListRequestDTO.model';
 import { FindFormDepartmentListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/findFormDepartmentListRequestDTO.model';
 import { Properties } from 'devextreme/ui/html_editor';
+import lodash from 'lodash';
 
 @Component({
     selector: 'rsk-action-history',
@@ -124,8 +125,10 @@ export class RskActionHistoryComponent extends RiskManagementCommonController im
             }
         };
         gridConfig.onSelectionChanged = (e) => {
-            this.setActionHistoryComments(e.selectedRowsData[0].agingMtsn);
-            this.setActionHistoryAttachmentSetting(e.selectedRowsData[0].attachmentGrp);
+            if (lodash.size(e.selectedRowsData)) {
+                this.setActionHistoryComments(e.selectedRowsData[0].agingMtsn);
+                this.setActionHistoryAttachmentSetting(e.selectedRowsData[0].attachmentGrp);
+            }
         };
         gridConfig.stateStoring = this.rskActionHistoryGridHelper.initGridStateStoring();
         gridConfig.toolbar = this.rskActionHistoryGridHelper.getToolBarConfig(gridConfig.columns);

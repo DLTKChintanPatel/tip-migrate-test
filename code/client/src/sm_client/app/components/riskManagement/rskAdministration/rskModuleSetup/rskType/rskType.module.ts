@@ -11,7 +11,7 @@ import { RskTypeVoidRevisionReassignmentModule } from "./rskTypeVoidRevisionReas
 import { RskTypeRelationsModule } from "./rskTypeRelations/rskTypeRelations.module";
 import { RskTypeNotificationsModule } from "./rskTypeNotifications/rskTypeNotifications.module";
 import { RskTypeCommentsModule } from "./rskTypeComments/rskTypeComments.module";
-// import { RskTypeUiConfigModule } from "./uiConfig/uiConfig.module";
+import { RskTypeUiConfigModule } from "./uiConfig/uiConfig.module";
 
 @NgModule({
   imports: [
@@ -24,7 +24,7 @@ import { RskTypeCommentsModule } from "./rskTypeComments/rskTypeComments.module"
     RskTypeRelationsModule,
     RskTypeNotificationsModule,
     RskTypeCommentsModule,
-    // RskTypeUiConfigModule,
+    RskTypeUiConfigModule,
     UIRouterModule.forChild({
       states: [ rskTypeState ],
     }),

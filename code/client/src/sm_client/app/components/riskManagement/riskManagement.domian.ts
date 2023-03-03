@@ -63,7 +63,6 @@ export class RiskManagementDomain extends EventQueueService<RskDomainEvents,any>
     userHasEditAccess: boolean;
     subscribedRecords: number[];
     showDetail: boolean;
-    allAttachmentBarSettings: TipAttachmentSettings[];
     allAttachmentBarComponents: TipAttachmentBarComponent[] = [];
     lockedByOther: boolean;
     supplierRestrictionObj: any;
@@ -115,7 +114,6 @@ export class RiskManagementDomain extends EventQueueService<RskDomainEvents,any>
         this.userHasEditAccess = false;
         this.subscribedRecords = [];
         this.showDetail = false;
-        this.allAttachmentBarSettings = [];
         this.processingGridDataEdited = false;
         this.showDetailed = false;
     }

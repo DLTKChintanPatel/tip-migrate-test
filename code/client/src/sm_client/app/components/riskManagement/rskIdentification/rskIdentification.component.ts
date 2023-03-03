@@ -218,17 +218,8 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
                 this.getDefaultContacts(this.rskRecord);
             }
             this.populateSupplierSiteCodes(lodash.get(this, "lookUpUIElementById.rskSupplier.isReadOnly", false));
-            this.domain.allAttachmentBarSettings = this.getAllAttachmentBarSettings();
             this.domain.allAttachmentBarComponents = uiLayoutUtils.getAllAttachmentBarComponents(this.elementComponentList);
         });
-    }
-
-    getAllAttachmentBarSettings () {
-        let attachmentSettingsArray = [];
-        this.criticalView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
-        this.partView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
-        this.standardView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
-        return attachmentSettingsArray.filter(settings => settings);
     }
 
     isIdentificationViewOnly(): boolean {
@@ -241,7 +232,7 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
 
     /** Disable and enable field based on RSK type */
     enableDisableField(): void {
-        if (this.domain.getRskType()) {
+        if (!objectIsEmpty(this.domain.getRskType())) {
             let uiElementsToEnableDisableFields = this.getUiElementsToRskTypeValidationFields();
             let uiElementsKey = Object.keys(uiElementsToEnableDisableFields);
             uiElementsKey.forEach(elementId => {
@@ -280,13 +271,13 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
     }
 
     readOnlyBasedOnSupplier(element: string|number ): boolean {
-        if (!this.domain?.supplierRestrictionObj.supplierRestricted) {
+        if (!this.domain?.supplierRestrictionObj?.supplierRestricted) {
             return false;
         }
         let supplierFieldId: string[] = [ "rskSupplier" ];
         let disableWhenSupRestricted: string[] = [ "siteCode", "rskContract", "rskProject", "customerNumber" ];
         const elementStr = "" + element;
-        if ((supplierFieldId.includes(elementStr) && !this.domain.supplierRestrictionObj.hasMultipleSupplier)
+        if ((supplierFieldId.includes(elementStr) && !this.domain?.supplierRestrictionObj?.hasMultipleSupplier)
             || disableWhenSupRestricted.includes(elementStr) ) {
             return true;
         }
@@ -306,44 +297,43 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
         uiLayoutUtils.assignTypeCodeChangeEvent(this.getCombinedArrayOfAllSection(), this.updateRskType);
     } 
 
-    updateRskType(scope) {
-        let self = scope;
-        if (self.isWebAdminAndFromUiConfig() && (self.rskTypeDomain && !self.rskTypeDomain.isFieldReadOnly)) {
-            self.updateCustomElementsValidations(self);
-            self.rskTypeDomain.recordEdited = true;
-            self.rskTypeDomain.saveDataDisable = false;
-            self.setValidationTypeBasedOnPoNumber(self);
-            let uiElementsToRskTypeValidationFields = self.getUiElementsToRskTypeValidationFields();
+    updateRskType() {
+        if (this.isWebAdminAndFromUiConfig() && (this.rskTypeDomain && !this.rskTypeDomain.isScreenReadOnly)) {
+            this.updateCustomElementsValidations();
+            this.rskTypeDomain.recordEdited = true;
+            this.rskTypeDomain.saveDataDisable = false;
+            this.setValidationTypeBasedOnPoNumber();
+            let uiElementsToRskTypeValidationFields = this.getUiElementsToRskTypeValidationFields();
             let uiElementsForValidation = Object.keys(uiElementsToRskTypeValidationFields);
             uiElementsForValidation.forEach(elementId => {
                 let validationFields = uiElementsToRskTypeValidationFields[elementId];
                 if (validationFields.lockField) {
-                    self.domain.getRskType()[validationFields.lockField] = self.lookUpUIElementById[elementId].isLocked ? "T" : "F";
+                    this.domain.getRskType()[validationFields.lockField] = this.lookUpUIElementById[elementId].isLocked ? "T" : "F";
                 }
                 if (validationFields.validationField) {
-                    self.domain.getRskType()[validationFields.validationField] = self.lookUpUIElementById[elementId].validationType;
+                    this.domain.getRskType()[validationFields.validationField] = this.lookUpUIElementById[elementId].validationType;
                 }
                 if (validationFields.forceRequiredField) {
-                    self.domain.getRskType()[validationFields.forceRequiredField] = self.lookUpUIElementById[elementId].forceRequired;
+                    this.domain.getRskType()[validationFields.forceRequiredField] = this.lookUpUIElementById[elementId].forceRequired;
                 }
             });
-            self.setIsRequiredBasedOnPoNumber(self);
+            this.setIsRequiredBasedOnPoNumber();
         }
     }
 
-    setValidationTypeBasedOnPoNumber (self): void {
-        self.lookUpUIElementById.get('rskLn').validationType = self.lookUpUIElementById['rskPo'].validationType;
+    setValidationTypeBasedOnPoNumber(): void {
+        this.lookUpUIElementById.get('rskLn').validationType = this.lookUpUIElementById['rskPo'].validationType;
     }
 
-    setIsRequiredBasedOnPoNumber(self): void {
-        self.lookUpUIElementById.get("rskPo").isRequired = self.domain.getRskType().poNumberValidate == 'V';
-        self.lookUpUIElementById.get("rskLn").isRequired = self.domain.getRskType().poNumberValidate == 'V';
-        self.lookUpUIElementById.get("releaseNum").isRequired = self.domain.getRskType().poNumberValidate == 'V';
+    setIsRequiredBasedOnPoNumber(): void {
+        this.lookUpUIElementById.get("rskPo").isRequired = lodash.get(this, "domain.getRskType().poNumberValidate", null) == 'V';
+        this.lookUpUIElementById.get("rskLn").isRequired = lodash.get(this, "domain.getRskType().poNumberValidate", null) == 'V';
+        this.lookUpUIElementById.get("releaseNum").isRequired = lodash.get(this, "domain.getRskType().poNumberValidate", null) == 'V';
     }
 
     loadUILayoutIdentification(): Promise<any> {
         this.defaultUiFields();
-        if (!objectIsEmpty(this.domain.getRskType()) && this.domain.getRskType().typeRev) {
+        if (lodash.get(this, "domain.getRskType().typeRev", null)) {
             return this.loadCustomElements().then(() => {
                 let params = {
                     "loginId":      this.userData.loginId,
@@ -415,7 +405,7 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
             },
             "update": () => {
                 if (this.receiving) {
-                    this[viewName].map(function (i) {
+                    this[viewName].map((i) => {
                         if (i.validationType == 'D') {
                             i.validationType = 'O';
                         }
@@ -427,7 +417,7 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
             },
             "stop": () => {
                 if (this.updating) {
-                    this.updateRskType(this);
+                    this.updateRskType();
                 }
                 this.updating = false;
             }

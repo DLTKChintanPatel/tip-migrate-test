@@ -69,6 +69,7 @@ export class RiskManagementCommonController extends BaseComponentController {
     }
 
     onInit(): void {
+        super.onInit();
         let url = new URL(window.location.href);
         if (url && url.searchParams && url.searchParams.get("rsksn")) {
             let rsksn = url.searchParams.get("rsksn");
@@ -82,13 +83,6 @@ export class RiskManagementCommonController extends BaseComponentController {
     
     doesUserHasEditMenuAccessOnScreen(): boolean {
         return true && this.domain.userHasEditAccess;
-    }
-
-    showInfoDrillDown(caption: string, params: InfoDrilldownRequestDTO): void {
-        this.infoDrillDown.loadComponent()
-            .then(element => {
-                element.showInfoDrilldown(caption, params);
-            })
     }
 
     doFocus() {
@@ -545,8 +539,8 @@ export class RiskManagementCommonController extends BaseComponentController {
 
     /**Load custom element in screen */
     loadCustomElements() {
-        let moduleFk = this.domain.getRskType() ? this.domain.getRskType().rskTypePk : 0;
-        let moduleRev = this.domain.getRskType() ? this.domain.getRskType().typeRev : 0;
+        let moduleFk = lodash.get(this, "domain.getRskType().rskTypePk", 0);
+        let moduleRev = lodash.get(this, "domain.getRskType().typeRev", 0);
         let moduleSn = 0;
         let params : CustomElementGetRequestDTO = {
             "moduleFk":     moduleFk,
@@ -761,8 +755,8 @@ export class RiskManagementCommonController extends BaseComponentController {
                 elementSpecData.push(spec);
             }
         }
-        let moduleFk = this.domain.getRskType() ? this.domain.getRskType().rskTypePk : 0;
-        let moduleRev = this.domain.getRskType() ? this.domain.getRskType().typeRev : 0;
+        let moduleFk = lodash.get(this, "domain.getRskType().rskTypePk", 0);
+        let moduleRev = lodash.get(this, "domain.getRskType().typeRev", 0);
         if (this.hasCustomElement && this.isCustomElementUpdated) {
             let params: EnableCustomDataCaptureRequestDTO = {
                 "enableDataCapture": true,
@@ -1167,7 +1161,11 @@ export class RiskManagementCommonController extends BaseComponentController {
 
     
     getRskRecordToRead(): any {
-        return lodash.cloneDeep(this.domain.getRskRecord());
+        let rskRecord: ExtendedRskRecord = lodash.cloneDeep(this.domain.getRskRecord());
+        if(objectIsEmpty(rskRecord)) {
+            rskRecord = {};
+        }
+        return rskRecord;
     }
 
     navigateToIdentification (stateParams = {}, alternateBroadcastMessage: RskDomainEvents = null): void {
@@ -1193,24 +1191,13 @@ export class RiskManagementCommonController extends BaseComponentController {
     }
 
     drilldownRevisedBy(): void {
-        if (this.isFromUIConfig) {
-            return;
+        if (!this.isFromUIConfig) {
+            this.viewInfoDrilldown(this.domain.getRskRecord().whoModified, this.vari[0].REVISED_BY, INFO_DRILLDOWN_TYPE.ASSIGNTO);
         }
-        this.infoDrillDown.loadComponent().then(element => {
-            element.showInfoDrilldown(this.vari[0].REVISED_BY, {
-                drilldownType: INFO_DRILLDOWN_TYPE.ASSIGNTO,
-                drilldownValue: this.domain.getRskRecord().whoModified,
-                businessUnit: this.userData.businessUnit
-            });
-        })
     }
 
     drilldownAssignedTo(): void {
-        this.showInfoDrillDown(this.vari[0].ASSIGNED_TO, {
-            drilldownType: INFO_DRILLDOWN_TYPE.ASSIGNTO,
-            drilldownValue: this.domain.headerInfo.rskWhoResp,
-            businessUnit: this.userData.businessUnit
-        });
+        this.viewInfoDrilldown(this.domain.headerInfo.rskWhoResp, this.vari[0].ASSIGNED_TO, INFO_DRILLDOWN_TYPE.ASSIGNTO);
     }
 
     viewInfoDrilldown(drilldownValue: string, caption: string, drilldownType?: INFO_DRILLDOWN_TYPE): void {
