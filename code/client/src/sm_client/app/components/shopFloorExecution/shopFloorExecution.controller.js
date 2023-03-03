@@ -21932,7 +21932,7 @@ class ShopFloorExecutionController extends ComponentController {
         || (!this.objectIsEmpty(groupManagementInfo) && this.isNullOrEmpty(groupManagementInfo.startLoginId));
     }
 
-    async doesWorkOrderHaveBatch(workOrderListRow) {
+    doesWorkOrderHaveBatch(workOrderListRow) {
         if (workOrderListRow) {
             if (!this.domain.workOrderHasBatch) {
                 this.domain.workOrderHasBatch = {};
@@ -21943,20 +21943,23 @@ class ShopFloorExecutionController extends ComponentController {
                     "showGroupOp":  this.domain.showGroupOperationList ? 'T' : 'F',
                     "businessUnit": this.userData.businessUnit
                 };
-                let result = await this.dataService.getBatchInformationForWorkOrders(params);
-                let data = result.data;
-                if (data.message) {
-                    this.warningMessage = data.message;
-                    angular.element('#warningMess').modal('show');
-                    return false;
-                }
-                if (data.workOrderBatchs) {
-                    this.concatWoToBatchData(data.workOrderBatchs);
-                }
+                return this.dataService.getBatchInformationForWorkOrders(params).then(result => {
+                    let data = result.data;
+                    if (data.message) {
+                        this.warningMessage = data.message;
+                        angular.element('#warningMess').modal('show');
+                        return false;
+                    }
+                    if (data.workOrderBatchs) {
+                        this.concatWoToBatchData(data.workOrderBatchs);
+                    }
+                    return this.domain.workOrderHasBatch[workOrderListRow.workOrder];
+                });
+            } else {
+                return Promise.resolve(this.domain.workOrderHasBatch[workOrderListRow.workOrder]);
             }
-            return this.domain.workOrderHasBatch[workOrderListRow.workOrder];
         }
-        return false;
+        return Promise.resolve(false);
     }
 
     concatWoToBatchData(woBatches) {
