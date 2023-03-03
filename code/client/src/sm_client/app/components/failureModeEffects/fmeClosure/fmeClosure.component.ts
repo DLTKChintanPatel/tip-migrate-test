@@ -21,6 +21,7 @@ import { LoadLayoutResponseDTO } from 'src/sm_client/app/common/dataservice/dto/
 import { FmeRecord } from 'src/sm_client/app/common/dataservice/domain/fmeRecord.model';
 import { DataSegmentFindFormComponent } from '../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component';
 import { TipQaUiComponent } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.component";
+import { TipAdminUiDrawerComponent } from './../../tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.component';
 
 interface FmeClosureApqRecord extends ExtendedFmeRecord {
     closureComment?: string,
@@ -39,6 +40,7 @@ export class FmeClosureComponent extends FailureModeEffectsCommonController impl
     sortableOptionsGeneralView: TipUiSortableOptions;
     updating: boolean;
 
+    @ViewChild(TipAdminUiDrawerComponent) adminUiDrawer: TipAdminUiDrawerComponent;
     @ViewChildren(TipQaUiComponent) elementComponentList: QueryList<TipQaUiComponent>;
     infoDrillDownComponent = new LazyLoadedChildHelper<TipInfoDrilldownComponent>();
     @ViewChild(TipInfoDrilldownComponent) set infoDrillDownComponentInit(element: TipInfoDrilldownComponent) {
@@ -106,6 +108,7 @@ export class FmeClosureComponent extends FailureModeEffectsCommonController impl
         this.initializeFmeClosureFields();
         if (this.uiRouter.globals.current.name?.includes('fmetypeuiconfig')) {
             this.setLanguageFromUiConfiguration();
+            this.adminUiDrawer.handleAdminUIPaneOpenClose("FMEClosureParentId", false);
         }
     }
 

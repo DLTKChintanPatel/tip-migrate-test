@@ -45,3 +45,4 @@
 <!-- <tipinfodrilldownform lang="vari[0]" ng-if="findFormLoaded.infoDrillDown"></tipinfodrilldownform> -->
 <tip-zoom-memo-form [lang]='vari[0]'></tip-zoom-memo-form>
 <tip-reassignee-find-form [lang]="vari[0]" *ngIf="reassignFindForm.componentLoaded" fromModuleScreen="LOGIN_OR_APPROVAL_GROUP" [parentScope]="this" ></tip-reassignee-find-form>
+<tip-data-segment-find-form [lang]="vari[0]" *ngIf="dataSegmentFindForm.componentLoaded" (onOkClicked)="dataSegmentFindFormGridClickOK($event)"></tip-data-segment-find-form>
