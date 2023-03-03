@@ -61,7 +61,13 @@ class dmActionHistoryService {
                 "alignment": 'center',
                 "dataField": 'actionBy',
                 "dataType":  'string',
-                "caption":   lang.ACTION_BY
+                "caption":   lang.ACTION_BY,
+                "cellTemplate": (container, options) => {
+                    if (options.data.actionBy) {
+                        container.append(`${options.data.actionBy} `);
+                        container.append($compile(`<i class="glyphicon glyphicon-info-sign pull-right" ng-click="vm.drilldownActionBy(${options.rowIndex}, 'actionBy')"></i>`)($scope));
+                    }
+                }
             },
             {
                 "alignment": 'center',
