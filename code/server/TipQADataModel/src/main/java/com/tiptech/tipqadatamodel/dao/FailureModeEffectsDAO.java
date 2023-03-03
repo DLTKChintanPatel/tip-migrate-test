@@ -222,9 +222,10 @@ public class FailureModeEffectsDAO extends BaseDAO {
                 sql.append(utilDAO.getAssignToSuppApprLoginRelSqlForTask("FME_RECORD", "FME_TASK_PLAN", "FMESN",
                         "ASSIGN_TO", "TASK_COMPLETE", "T", siteCodeActivated, loginid, businessUnit));
                 sql.append(" )\n");
+                sql.append(utilDAO.getSupplierRestrictSQL(supplierSiteCodeMap, "FME_RECORD", "FME_SUPPLIER", "SITE_CODE"));
             }
 
-            sql.append("ORDER BY FME_RECORD.FMESN \n");
+            sql.append(" ORDER BY FME_RECORD.FMESN \n");
             logger.debug("getFMEList: " + sql.toString());
 
             if(session == null) {

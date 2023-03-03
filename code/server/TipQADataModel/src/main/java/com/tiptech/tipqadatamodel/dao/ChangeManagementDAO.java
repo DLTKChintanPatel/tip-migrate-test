@@ -242,8 +242,9 @@ public class ChangeManagementDAO extends BaseDAO{
                 sql.append(utilDAO.getAssignToSuppApprLoginRelSqlForTask("CM_RECORD", "CM_TASK_PLAN", "CMSN",
                         "ASSIGN_TO", "TASK_COMPLETE", "T", siteCodeActivated, loginid, businessUnit));
                 sql.append(" )\n");
+                sql.append(utilDAO.getSupplierRestrictSQL(supplierSiteCodeMap, "CM_RECORD", "CM_SUPPLIER", "SITE_CODE"));
             }
-            sql.append("ORDER BY CM_RECORD.CMSN \n");
+            sql.append(" ORDER BY CM_RECORD.CMSN \n");
             logger.debug("getCMList: " + sql.toString());
 
             if (session == null) {

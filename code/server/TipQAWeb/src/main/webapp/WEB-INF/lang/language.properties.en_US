@@ -11618,3 +11618,4 @@ INSPECTION_QUANTITY_IS_GREATER_THAN_REMAINING_OPEN_QUANTITY = The Inspection Qua
 DUPLICATE_PERSONNEL_ID_EXISTS=A Duplicate Personnel Id already exists in the Database. Please re-enter.
 PLEASE_COMPLETE_THE_NONCONFORMANCE_PROCESS_BY_HITTING_DONE_BUTTON = Please complete the nonconformance process by hitting Done button
 MFG_PERCENT_COMPLETE=Mfg. % Complete
+INVALID_REASSIGNMENT=The Login ID selected is not associated to the record's Supplier / Site Code and cannot be assigned to this user
