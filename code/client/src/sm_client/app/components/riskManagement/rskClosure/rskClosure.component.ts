@@ -12,7 +12,7 @@ import { TipUiSortableOptions } from "../../tipBasicComponents/tip-ui-sortable/t
 import { RiskManagementDomain, ExtendedRskRecord } from "../riskManagement.domian";
 import { RiskManagementService } from "../riskManagement.svc";
 import { RiskManagementCommonController } from "../riskManagementCommon.controller";
-import { RskClosureService } from "./rskClosure.service";
+import { RskClosureService } from "./rskClosure.svc";
 import { isNullOrEmpty, objectIsEmpty } from "src/sm_client/app/utils/objectUtils";
 import { TipInfoDrilldownComponent } from "../../common/tipInfoDrilldown/tipInfoDrilldown.component";
 import { DataSegmentFindFormComponent } from "../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component";
@@ -30,7 +30,7 @@ interface RskClosureApqRecord extends ExtendedRskRecord {
 }
 
 @Component({
-    templateUrl: './rskClosureAngular.html',
+    templateUrl: './rskClosure.html',
     selector: 'rsk-closure'
 })
 export class RskClosureComponent extends RiskManagementCommonController implements OnInit, OnDestroy, AfterViewInit {

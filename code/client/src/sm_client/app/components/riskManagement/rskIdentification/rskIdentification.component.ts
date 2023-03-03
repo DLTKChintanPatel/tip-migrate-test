@@ -36,7 +36,7 @@ import { TipUiSortableOptions } from "../../tipBasicComponents/tip-ui-sortable/t
 import { RiskManagementDomain } from "../riskManagement.domian";
 import { RiskManagementService } from "../riskManagement.svc";
 import { RiskManagementCommonController } from "../riskManagementCommon.controller";
-import {  RskIdentificationService1 } from "./rskIdentification1.svc";
+import {  RskIdentificationService1 } from "./rskIdentification.svc";
 import $log from 'hlog';
 import { RskTypeDomain } from "../rskAdministration/rskModuleSetup/rskType/rskType.domain";
 

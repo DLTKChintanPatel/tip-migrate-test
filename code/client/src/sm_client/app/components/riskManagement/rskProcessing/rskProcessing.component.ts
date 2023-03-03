@@ -18,7 +18,7 @@ import { TipUiSortableOptions } from "../../tipBasicComponents/tip-ui-sortable/t
 import { ExtendedRskRecord, RiskManagementDomain } from "../riskManagement.domian";
 import { RiskManagementService } from "../riskManagement.svc";
 import { RiskManagementCommonController } from "../riskManagementCommon.controller";
-import { RskProcessingService } from "./rskProcessing.service";
+import { RskProcessingService } from "./rskProcessing.svc";
 import { LoadLayoutResponseDTO } from 'src/sm_client/app/common/dataservice/dto/loadLayoutResponseDTO.model';
 import { LoadLayoutRequestDTO } from 'src/sm_client/app/common/dataservice/dto/loadLayoutRequestDTO.model';
 import { RskCreateOrUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/rskCreateOrUpdateRequestDTO.model';
@@ -37,7 +37,7 @@ interface RskProcessingRecord extends ExtendedRskRecord {
 
 @Component({
     selector: 'rsk-processing',
-    templateUrl: './rskProcessingAngular.html'
+    templateUrl: './rskProcessing.html'
 })
 export class RskProcessingComponent extends RiskManagementCommonController implements OnInit, OnDestroy, AfterViewInit {
     rskRecord: RskProcessingRecord;
