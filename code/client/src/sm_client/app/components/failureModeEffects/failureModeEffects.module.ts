@@ -17,6 +17,7 @@ import { TipAuditTrailModule } from "../tipProcessComponents/tip-audit-trail/tip
 import { FmeSubscriptionModule } from "./fmeSubscription/fme-subscription.module";
 import { FmeClosureModule } from "./fmeClosure/fmeClosure.module";
 import { FmeApprovalsModule } from "./fmeApprovals/fmeApprovals.module";
+import { FmeProcessingModule } from "./fmeProcessing/fmeProcessing.module";
 
 @NgModule({
     imports: [
@@ -38,6 +39,7 @@ import { FmeApprovalsModule } from "./fmeApprovals/fmeApprovals.module";
         FmeIdentificationModule,
         FmeClosureModule,
         FmeApprovalsModule,
+        FmeProcessingModule,
     ],
     declarations: [FailureModeEffectsComponent],
 })

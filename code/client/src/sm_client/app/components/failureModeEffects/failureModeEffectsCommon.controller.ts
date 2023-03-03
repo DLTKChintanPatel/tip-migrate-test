@@ -26,6 +26,7 @@ import { RecordLockStatusDTO } from '../../common/dataservice/dto/recordLockStat
 import { DataSegmentFindFormComponent, DataSegmentFindFormEvent } from '../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component';
 import { CustomElementDTO } from '../../common/dataservice/dto/customElementDTO.model';
 import { LazyLoadedChildHelper } from '../../sharedTools/LazyLoadedChildHelper';
+import { FmeProcessStatusRequestDTO } from '../../common/dataservice/dto/fmeProcessStatusRequestDTO.model';
 
 export class FailureModeEffectsCommonController extends BaseComponentController {
     BROADCAST_MESSAGES: any;
@@ -40,6 +41,8 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
     zoomMemoForm: TipZoomMemoFormComponent;
     goingToStateWithoutSaving: string;
     zoomElement: TipQaUiElement;
+    requireGroupForProcess: boolean;
+    nextTaskAfterApprovalGroupFindFormClickOk: string;
     // changeSelectedRow: any;
     dataSegmentFindForm = new LazyLoadedChildHelper<DataSegmentFindFormComponent>();
 
@@ -85,6 +88,62 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
         setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
             this.viewInfoDrilldown(this.domain.getFmeRecord().whoModified, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
         }, 0);
+    }
+
+    processToNextStatus(approvalOrLoginId: string, userAcceptedAllWarnings?: boolean) {
+        if (userAcceptedAllWarnings) {
+            this.actuallyProcessToNextStatus(approvalOrLoginId, userAcceptedAllWarnings);
+        } else {
+            this.domain.dispatchEvent(this.BROADCAST_MESSAGES.VALIDATE_REQUIRED_CUSTOM_FIELDS, {
+                "approvalOrLoginId": approvalOrLoginId
+            });
+        }
+    }
+
+    actuallyProcessToNextStatus(approvalOrLoginId: string, userAcceptedAllWarnings: boolean) {
+        // saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => { TODO:
+            this.requireGroupForProcess = false;
+            let fmesn = this.domain.getFmeRecord().fmesn;
+            this.lockFme(fmesn);
+            let params: FmeProcessStatusRequestDTO = {
+                "fmesn":                   fmesn,
+                "businessUnit":            this.userData.businessUnit,
+                "conditions":              this.getListQueryConditions(),
+                "approvalOrLoginId":       approvalOrLoginId,
+                "userAcceptedAllWarnings": userAcceptedAllWarnings
+            };
+            this.failureModeEffectsService.processToNextStatus(params).subscribe(data => {
+                if (data.validationFailed) {
+                    this.domain.dispatchEvent(this.BROADCAST_MESSAGES.HANDLE_PROCESS_VALIDATION_ERRORS, {
+                        "approvalOrLoginId": approvalOrLoginId,
+                        "message":           data.message
+                    });
+                } else if (data.approvalOrLoginIdRequired) {
+                    this.nextTaskAfterApprovalGroupFindFormClickOk = "PROCESS";
+                    let supplierRestObj = this.getRestrictSupplierParamInfoObj(this.domain.getFmeRecord().fmeSupplier, this.domain.getFmeRecord().siteCode, this.domain.supplierRestrictionObj.supplierRestricted, true, true);
+                    // openPersonApprovalGroupModal( this, "SINGLE_LOGIN_OR_APPROVAL_GROUP", false, false, supplierRestObj);
+                } else if (data.message) {
+                    this.showWarningMessage(data.message);
+                } else {
+                    this.saveDataCompleted(data.fmeData, data.fmeListRow, false);
+                    this.domain.dispatchEvent( this.BROADCAST_MESSAGES.FME_RECORD_CHANGED );
+                    this.navigateToTabBasedOnStatus();
+                }
+                this.unlockFme(fmesn);
+            });
+        // });
+    }
+
+    navigateToTabBasedOnStatus() {
+        if (this.getFmeRecordToRead().fmeStatus == "WA") {
+            this.navigateToApproval();
+        } else if (this.getFmeRecordToRead().fmeStatus == "WCL") {
+            this.navigateToClosure();
+        }
+    }
+
+    getFmeRecordToRead() {
+        return lodash.cloneDeep(this.domain.getFmeRecord());
     }
 
     onNotificationArrived(data) {
@@ -541,6 +600,14 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
         this.tipSharedService.uiRouter.stateService.go('app.failuremodeeffects.fmeprocessing');
     }
 
+    navigateToApproval() {
+        this.tipSharedService.uiRouter.stateService.go('app.failuremodeeffects.fmeapprovals');
+    }
+
+    navigateToClosure() {
+        this.tipSharedService.uiRouter.stateService.go('app.failuremodeeffects.fmeclosure');
+    }
+
     validateRequiredCustomFields(viewList: string[] = []) {
         let isValid = true;
         let invalidCustomElements = [];
@@ -849,7 +916,7 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
     }
 
     /**Get custom element data from DB */
-    loadCustomElementsData(fmeRecord) {
+    loadCustomElementsData(fmeRecord: ExtendedFmeRecord) {
         let elementIdList = [];
         if ( this.lookUpUIElementById ) {
             for (let key of this.lookUpUIElementById.keys()) {
