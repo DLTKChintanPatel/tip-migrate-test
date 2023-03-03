@@ -7,6 +7,7 @@ import { TipAttachmentBarModule } from "../../tipBasicComponents/tip-attachment-
 import { BusinessUnitActivationModule } from "./businessUnitActivation/businessUnitActivation.module";
 import { BusinessUnitCronSchedularModule } from "./businessUnitCronSchedular/businessUnitCronSchedular.module";
 import { BusinessUnitIntegrationModule } from "./businessUnitIntegration/businessUnitIntegration.module";
+import { BusinessUnitInterfaceModule } from "./businessUnitInterface/businessUnitInterface.module";
 import { BusinessUnitListModule } from "./businessUnitList/businessUnitList.module";
 import { BusinessUnitSetupComponent } from "./businessUnitSetup.component";
 import { businessUnitSetupState } from "./businessUnitSetup.state";
@@ -25,6 +26,7 @@ import { BusinessUnitSetupDetailsModule } from "./businessUnitSetupDetails/busin
         BusinessUnitListModule,
         BusinessUnitSetupDetailsModule,
         BusinessUnitCronSchedularModule,
+        BusinessUnitInterfaceModule,
         UIRouterModule.forChild({
             states: [
                 businessUnitSetupState

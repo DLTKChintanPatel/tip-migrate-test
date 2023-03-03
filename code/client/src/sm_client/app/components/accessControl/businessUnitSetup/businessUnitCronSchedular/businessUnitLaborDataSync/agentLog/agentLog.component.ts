@@ -27,7 +27,7 @@ const AGENT_STATUS_OPTIONS = {
     "ACTIVE":  'Active',
     "STOPPED": 'Stopped'
 };
-const AGENT_OPTION_KEY = 'TLaborDataSyncOptions.Data';
+const AGENT_OPTION_KEY = 'tLaborDataSyncOptions';
 
 @Component({
     selector: 'agent-log',

@@ -5,6 +5,7 @@ import { UIRouterModule } from "@uirouter/angular";
 import { AgentLogModule } from "./agentLog/agentLog.module";
 import { BusinessUnitPoDetailComponent } from "./businessUnitPoDetail.component";
 import { businessUnitPoDetailState } from "./businessUnitPoDetail.state";
+import { OptionsModule } from "./options/options.module";
 import { ScheduleModule } from "./schedule/schedule.module";
 
 
@@ -15,6 +16,7 @@ import { ScheduleModule } from "./schedule/schedule.module";
         FormsModule,
         AgentLogModule,
         ScheduleModule,
+        OptionsModule,
         UIRouterModule.forChild({
             states: [
                 businessUnitPoDetailState

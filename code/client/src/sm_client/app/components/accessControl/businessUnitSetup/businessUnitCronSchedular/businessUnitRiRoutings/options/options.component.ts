@@ -33,14 +33,14 @@ export class OptionsComponent extends BusinessUnitRiRoutingsCommonController imp
     ngOnInit(): void {
         super.onInit();
         this.onConstructor();
-        this.subscribeToEventQueueService(this.businessSetupDomain, 'CANCEL_RI_ROUTINGS_CHANGES', () => {
+        this.subscribeToEventQueueService(this.domain, 'CANCEL_RI_ROUTINGS_CHANGES', () => {
             this.interfaceAgentOptionsData = lodash.cloneDeep(lodash.get(this.domain.agentData, 'agentOptions.tRiRoutingsOptions', {}));
             this.queryData = lodash.cloneDeep(lodash.get(this.domain.agentData, 'agentOptions.tRiRoutingsOptions', {}));
         });
-        this.subscribeToEventQueueService(this.businessSetupDomain, 'SAVE_RI_ROUTINGS_CHANGES', () => {
+        this.subscribeToEventQueueService(this.domain, 'SAVE_RI_ROUTINGS_CHANGES', () => {
             this.saveScheduleData();
         });
-        this.subscribeToEventQueueService(this.businessSetupDomain, 'INITIALIZE_RI_ROUTINGS_CRON', () => {
+        this.subscribeToEventQueueService(this.domain, 'INITIALIZE_RI_ROUTINGS_CRON', () => {
             this.interfaceAgentOptionsData = lodash.cloneDeep(lodash.get(this.domain.agentData, 'agentOptions.tRiRoutingsOptions', {}));
             this.queryData = lodash.cloneDeep(lodash.get(this.domain.agentData, 'agentOptions.tRiRoutingsOptions', {}));
         });

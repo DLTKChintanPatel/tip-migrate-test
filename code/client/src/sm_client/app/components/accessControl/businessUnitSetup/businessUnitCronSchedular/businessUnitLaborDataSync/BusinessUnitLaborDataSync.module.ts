@@ -5,6 +5,8 @@ import { UIRouterModule } from "@uirouter/angular";
 import { AgentLogModule } from "./agentLog/agentLog.module";
 import { BusinessUnitLaborDataSyncComponent } from "./businessUnitLaborDataSync.component";
 import { businessUnitLaborDataSyncState } from "./businessUnitLaborDataSync.state";
+import { MaintainenceModule } from "./maintainence/maintainence.module";
+import { OptionsModule } from "./options/options.module";
 import { ScheduleModule } from "./schedule/schedule.module";
 
 
@@ -15,6 +17,8 @@ import { ScheduleModule } from "./schedule/schedule.module";
         FormsModule,
         AgentLogModule,
         ScheduleModule,
+        OptionsModule,
+        MaintainenceModule,
         UIRouterModule.forChild({
             states: [
                 businessUnitLaborDataSyncState

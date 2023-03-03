@@ -6,7 +6,7 @@
 
                     <div class="row ">
                         <div class="col-md-12 col-xs-12">
-                            <button class="btn btn-md btn-sm btn-primary ng-binding" [disabled]="screenIsViewOnly || acPwadmin.alwAddEditInterfaceProfile == 'F'"
+                            <button class="btn btn-md btn-sm btn-primary ng-binding" [disabled]="screenIsViewOnly"
                              (click)="addInterfaceProfile()">{{vari[0].ADD_INTERFACE_PROFILE}}</button>
                         </div>
                     </div>
@@ -93,7 +93,7 @@
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-md-3 col-sm-5 col-xs-3">
-                        <label for="schPassword" style="float:right" [disabled]="screenIsViewOnly" attr.title="{{vari[0].Password}}">{{vari[0].PASSWORD}}</label>
+                        <label for="schPassword" style="float:right"  attr.title="{{vari[0].Password}}">{{vari[0].PASSWORD}}</label>
                     </div>
                     <div class="col-md-5 col-sm-6">
                         <input type="password" [disabled]="screenIsViewOnly" class="form-control" id="schPassword" [(ngModel)]="queryData.SchemaPassword"

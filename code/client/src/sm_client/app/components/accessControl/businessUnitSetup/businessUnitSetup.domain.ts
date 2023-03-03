@@ -42,6 +42,8 @@ export class BusinessUnitSetupDomain extends EventQueueService<any,any> implemen
    currentServerTimeZone: any;
    recordEdited: boolean;
    buHeaderImage: string;
+   hasDeltekInterfaceProfile: boolean;
+   hasOracleInterfaceProfile: boolean;
 
 
     constructor() {

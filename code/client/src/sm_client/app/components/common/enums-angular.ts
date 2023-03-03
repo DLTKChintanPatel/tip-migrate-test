@@ -1309,6 +1309,9 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   AGENT_LOG_GRID_CONTAINER = "agentLogGridContainer",
   AGENT_LOG_GRID_GENERIC_NAME = "agentLogGridGenericName2",
 
+  //Interface Configuration Maintenance container
+  GRID_AGENT_MAINTENANCE_CONTAINER = 'gridAgentMaintenanceContainer',
+
 }
 
 export enum FIND_FORM_USE_CASES {
