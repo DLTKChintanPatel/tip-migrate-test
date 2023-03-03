@@ -79,6 +79,10 @@ export class CharManagementFormViewService {
         );
     }
 
+    getCharManagementDrawingFile(params: CharManagementDataRequestDTO) {
+        return this.angularDataService.getCharManagementDrawingFile(params);
+    }
+
     
     getPartNumberGridColumns(lang: Map<string, string>) {
         let upperCased50Length = {

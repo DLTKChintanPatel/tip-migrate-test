@@ -18,7 +18,7 @@ import * as createjs from 'createjs-module';
 import { isNullOrEmptyString } from 'src/sm_client/app/utils/objectUtils';
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
-import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
+import { GridComponent, gridGetSelectedRowsDataAll } from '../../tipBasicComponents/grid/grid.component';
 import { Html2CanvasOptions, jsPDF } from "jspdf";
 import Enums from '../../common/enums';
 import { GridHelper } from '../../tipBasicComponents/grid/gridHelper.util';
@@ -52,7 +52,7 @@ export class CharManagementFormView extends CharManagementCommonController imple
     record: any;
     vari: any[];
     readOnly: boolean;
-    @ViewChildren(TipQaUiComponent) elementComponentList!: QueryList<TipQaUiComponent>;
+    
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
     scope: any;
     charManagementDomain: any;
@@ -99,7 +99,7 @@ export class CharManagementFormView extends CharManagementCommonController imple
     transform: {};
     cornerScale: number;
     panRectangleCommand: any;
-    charDimensionsList: any[];
+    charDimensionsList: any[] = [];
     currentBubbleRow: any;
     panStage: any;
     activeBubbleColor: string;
@@ -142,14 +142,14 @@ export class CharManagementFormView extends CharManagementCommonController imple
     charManageDrawerView: TipQaUiElement[] = [];
     lookUpUIElementById: any;
     sortableOptionsHeaderDrawer: { disabled: boolean; };
-    methodElementArrayList: { id: string; name: string; }[];
-    frequencyTypeList: string[];
-    qtyTypeList: string[];
-    toleranceTypeList: { id: string; name: string; }[];
-    charDropDownList: { name: string; symbol: string; fontSymbol: string; }[];
+    methodElementArrayList: { id: string; name: string; }[] = [];
+    frequencyTypeList: string[] = [];
+    qtyTypeList: string[] = [];
+    toleranceTypeList: { id: string; name: string; }[] = [];
+    charDropDownList: { name: string; symbol: string; fontSymbol: string; }[] = [];
     headerFields: any[];
-    accountabilityValues: { label: string; value: string; }[];
-    sensitivityLevelList: { id: string; name: string; }[];
+    accountabilityValues: { label: string; value: string; }[] = [];
+    sensitivityLevelList: { id: string; name: string; }[] = [];
     charManagementStatus: string;
     autoScanDetectionParams: {
         //populating autoScanDetectionParams from system properties
@@ -164,10 +164,10 @@ export class CharManagementFormView extends CharManagementCommonController imple
     pdf: any;
     xAxisSegCnt: number;
     yAxisSegCnt: number;
-    aqlArrayList: any[];
+    aqlArrayList: any[] = [];
     levelList: any;
-    levelElementArrayList: any[];
-    classCodeElementArrayList: any[];
+    levelElementArrayList: any[] = [];
+    classCodeElementArrayList: any[] = [];
     classCodeList: any[];
     charDimEdited: boolean;
     charDimEnabled: boolean;
@@ -202,6 +202,8 @@ export class CharManagementFormView extends CharManagementCommonController imple
     @ViewChild("charMangementCritListGrid") charMangementCritListDataGrid: GridComponent;
     charMangementCritListGridHelper: GridHelper;
     operationFindForm = new LazyLoadedChildHelper<OperationFindFormComponent>();
+    alreadyLoadedCharMngmntRecord: any = {};
+    renderContext: any;
     @ViewChild(OperationFindFormComponent) set operationFindFormInit(element: OperationFindFormComponent) {
         this.operationFindForm.componentSetter(element);
     }
@@ -249,22 +251,9 @@ export class CharManagementFormView extends CharManagementCommonController imple
     }
 
     ngOnInit(): void {
+        
         super.onInit();
-
-        this.negativeIndex = 0;
-        this.initUi();
-        this.loadScreenRelatedData();
-        this.currentBubbleRecord = {};
-
-        this.partNumPartRevGridData = [];
-        this.gridcanedit = true;
-        this.pdfWidth = 0;
-        this.pdfHeight = 0;
-        this.domain.formViewScope = this;
-
-        if (this.domain.fileRef) {
-            this.loadFile(this);
-        }
+        this.initializeVariables();
 
         this.subscribeToEventQueueService(this.domain,'CREATE_NEW', () => {
             this.initUi();
@@ -305,7 +294,27 @@ export class CharManagementFormView extends CharManagementCommonController imple
         });
     }
 
+    initializeVariables() {
+        this.negativeIndex = 0;
+
+        this.currentBubbleRecord = {};
+
+        this.partNumPartRevGridData = [];
+        this.gridcanedit = true;
+        this.pdfWidth = 0;
+        this.pdfHeight = 0;
+        this.domain.formViewScope = this;
+        this.charManagementRecord = {};
+        this.currentBubbleRow = {};
+        this.partNumberHeaderInfo = {};
+    }
+
     ngAfterViewInit() {
+        this.initUi();
+        this.loadScreenRelatedData();
+        if (this.domain.fileRef) {
+            this.loadFile(this);
+        }
         this.partNumberHeaderGridContainer = GRID_CONTAINERS_GENERIC_NAMES.CHAR_MNG_PART_NUMBER_HEADER_GRID_CONTAINER;
         this.partNumberHeaderGridConfig = this.getPartNumberHeaderGridConfig();
         this.partNumberHeaderToMapGridContainer = GRID_CONTAINERS_GENERIC_NAMES.CHAR_MNG_PART_NUMBER_HEADER_TO_MAP_GRID_CONTAINER;
@@ -402,8 +411,11 @@ export class CharManagementFormView extends CharManagementCommonController imple
 
     loadScreenRelatedData() {
         // Both are async and will run in parallel
-        this.loadDrawingFile();
-        this.loadPartNumbersOfHeader();
+        if (!lodash.isEqual(this.domain.alreadyLoadedCharMngmntRecord , this.domain.currentSelectedRecord)) {
+            this.domain.alreadyLoadedCharMngmntRecord = lodash.cloneDeep(this.domain.currentSelectedRecord);
+            this.loadDrawingFile();
+            this.loadPartNumbersOfHeader();
+        }
     }
 
     getNegativeIndex() {
@@ -1125,7 +1137,8 @@ export class CharManagementFormView extends CharManagementCommonController imple
             self.loadPage(1);
         }, function (reason) {
             console.error(reason);
-        });
+        }
+        );
     }
 
     reset() {
@@ -1621,36 +1634,37 @@ export class CharManagementFormView extends CharManagementCommonController imple
     }
 
     deleteHeaderPartNumber() {
-        // if (getGridInstance(this.partNumberHeaderGridContainer)) {
-        //     const rows = gridGetSelectedRowsDataAll(this.partNumberHeaderGridContainer);
-        //     if (rows && rows.length > 0) {
-        //         const partNumberList = this.partNumberHeaderInfo.partNumberList;
-        //         const partToDelete = rows[0];
-        //         const index = partNumberList.findIndex(part => part.gCharMngmntPartNumRelPk == partToDelete.gCharMngmntPartNumRelPk);
-        //         if (index >= 0) {
-        //             if (this.isThePartNumberAssociatedToAcceptedBubbles(partToDelete)) {
-        //                 let message = this.getVariMessage("PART_NUMBER_DELETE_WARNING_FOR_ACCEPTED_BUBBLES");
-        //                 this.messageDialogBoxService.show(message, new Enums().MESSAGE_DIALOG_BOX.YESNO)
-        //                     .then(response => {
-        //                         if (response == new Enums().MESSAGE_DIALOG_BOX.YES) {
-        //                             partNumberList.splice(index, 1);
-        //                             this.updateHeaderInfo(partToDelete);
-        //                         }
-        //                     });
-        //             } else {
-        //                 this.messageDialogBoxService.show(this.getVariMessage("ARE_YOU_SURE_YOU_WANT_TO_DELETE_THIS_RECORD"), new Enums().MESSAGE_DIALOG_BOX.YESNO)
-        //                     .then(res => {
-        //                         if (res == new Enums().MESSAGE_DIALOG_BOX.YES) {
-        //                             partNumberList.splice(index, 1);
-        //                             this.updateHeaderInfo(partToDelete);
-        //                         }
-        //                     });
-        //             }
-        //         }
-        //     } else {
-        //         this.showWarningMessage("SELECT_A_RECORD");
-        //     }
-        // }
+        let dataGrid = this.lookUpUIElementById.get("partNumberGrid").dataGrid;
+        if (dataGrid.getGridInstance()) {
+            const rows = gridGetSelectedRowsDataAll(this.partNumberHeaderGridContainer);
+            if (rows && rows.length > 0) {
+                const partNumberList = this.partNumberHeaderInfo.partNumberList;
+                const partToDelete = rows[0];
+                const index = partNumberList.findIndex(part => part.gCharMngmntPartNumRelPk == partToDelete.gCharMngmntPartNumRelPk);
+                if (index >= 0) {
+                    if (this.isThePartNumberAssociatedToAcceptedBubbles(partToDelete)) {
+                        let message = this.getVariMessage("PART_NUMBER_DELETE_WARNING_FOR_ACCEPTED_BUBBLES");
+                        this.messageDialogBoxService.show(message, new Enums().MESSAGE_DIALOG_BOX.YESNO)
+                            .then(response => {
+                                if (response == new Enums().MESSAGE_DIALOG_BOX.YES) {
+                                    partNumberList.splice(index, 1);
+                                    this.updateHeaderInfo(partToDelete);
+                                }
+                            });
+                    } else {
+                        this.messageDialogBoxService.show(this.getVariMessage("ARE_YOU_SURE_YOU_WANT_TO_DELETE_THIS_RECORD"), new Enums().MESSAGE_DIALOG_BOX.YESNO)
+                            .then(res => {
+                                if (res == new Enums().MESSAGE_DIALOG_BOX.YES) {
+                                    partNumberList.splice(index, 1);
+                                    this.updateHeaderInfo(partToDelete);
+                                }
+                            });
+                    }
+                }
+            } else {
+                this.showWarningMessage("SELECT_A_RECORD");
+            }
+        }
     }
 
     partNumberFindFormGridClickOK(selectedRows) {
@@ -1778,17 +1792,24 @@ export class CharManagementFormView extends CharManagementCommonController imple
                 "charManagementPk": this.charManagementRecord.gCharManagementPk,
                 "businessUnit":     this.charManagementRecord.businessUnit
             };
-            this.tipSharedService.dataService.getCharManagementDrawingFile(params)
-                .then(response => {
-                    if (response.message) {
-                        self.showWarningMessage(response.message);
+            this.charManagementFormViewService.getCharManagementDrawingFile(params)
+                .subscribe(async response => {
+                    let message = response.headers.get('Warning');
+                    if (message) {
+                        self.showWarningMessage(message);
                     } else {
-                        if (response.data) {
-                            let typedarray = new Uint8Array(response.data);
+                        let contentDispositionHeader = response.headers.get('Content-Disposition');
+                        let fileName = contentDispositionHeader.split(';')[1].trim().split('=')[1].slice(1, -1);
+                        let file = response.body;
+                        if (file) {
+                            
+                            const buffer = await new Response(file).arrayBuffer();
+                            //const typedarray = [...new Uint8Array(buffer)];
+                            
                             if (this.charManagementRecord.fileName.endsWith("pdf")) {
-                                self.renderPdf(typedarray);
+                                self.renderPdf(buffer);
                             } else {
-                                var blob = new Blob( [ typedarray ], { "type": "image/jpeg" } );
+                                var blob = new Blob( [ file ], { "type": "image/jpeg" } );
                                 self.renderImage(URL.createObjectURL( blob ));
                             }
                         }
@@ -2933,6 +2954,11 @@ export class CharManagementFormView extends CharManagementCommonController imple
                 "canvasContext": context,
                 "viewport":      viewport
             };
+            if (lodash.isEqual(renderContext,this.domain.renderContext)) {
+                return;
+            } else {
+                this.domain.renderContext = lodash.cloneDeep(renderContext);
+            }
             let renderTask = page.render(renderContext);
 
             renderTask.promise.then(() => {
@@ -3515,7 +3541,7 @@ export class CharManagementFormView extends CharManagementCommonController imple
     }
 
     scopeApply() {
-        this.timeout(() => {
+        setTimeout(() => {
         }, 0);
     }
 
@@ -3524,9 +3550,9 @@ export class CharManagementFormView extends CharManagementCommonController imple
             this.showWarningMessage("THE_IMPORTED_IMAGE_RESOLUTION_NOT_SUPPORTED");
             this.cancelChanges();
             this.hideLoadPanel();
-            return false;
+            return true;
         }
-        return true;
+        return false;
     }
 
     cropInBufferCanvas(x, y, height, width, originalCanvas) {
@@ -4059,8 +4085,7 @@ export class CharManagementFormView extends CharManagementCommonController imple
     }
 
     mapToSelectedHeaderPartNumber() {
-       // const rows = gridGetSelectedRowsDataAll(this.partNumberHeaderToMapGridContainer);
-        const rows = [];
+        const rows = gridGetSelectedRowsDataAll(this.partNumberHeaderToMapGridContainer);
         let bubble = this.getBubble(this.currentBubbleId, this.domain.bubbleList);
         let headerValue = bubble ? bubble.bubbleText.replaceAll("\n", "") : null;
         if (rows && rows.length > 0 && bubble && headerValue) {
@@ -4431,7 +4456,11 @@ export class CharManagementFormView extends CharManagementCommonController imple
         
     }
 
-    inspectLevelChanged() {}
+    inspectLevelChanged() {
 
-    classCodeChanged(){}
+    }
+
+    classCodeChanged() {
+
+    }
 }

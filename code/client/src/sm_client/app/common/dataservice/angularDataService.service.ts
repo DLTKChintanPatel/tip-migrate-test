@@ -9991,9 +9991,9 @@ export class AngularDataService {
         return this.serverIpAddress;
     }
 
-    // getCharManagementDrawingFile(params: CharManagementSaveRequestDTO) {
-    //     return this.doPut<CharManagementCompleteResponseDTO>('getCharManagementDrawingFile', params, undefined, { "responseType": "arraybuffer" });
-    // }
+    getCharManagementDrawingFile(params: CharManagementDataRequestDTO) {
+        return this.doPutBlob('getCharManagementDrawingFile', params);
+    }
 
 }
 

@@ -67,6 +67,8 @@ export class CharManagementDomain extends EventQueueService<CharManagementDomain
     manufacturerFindForm = new LazyLoadedChildHelper<ManufacturerFindFormComponent>();
     charManagementListGridData: any;
     formViewScope: any;
+    renderContext: any;
+    alreadyLoadedCharMngmntRecord: GCharMangMentQueryDTO;
 
     constructor () {
         super();
