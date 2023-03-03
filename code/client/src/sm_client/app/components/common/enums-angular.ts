@@ -206,6 +206,10 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
     FME_APPROVALS_GRID_CONTAINER = "fmeApprovalsGridContainer",
     FME_APPROVALS_GRID_GENERIC_NAME = "fmeApprovalsGridGenericName",
 
+    // FME History Grid
+    FME_ACTION_HISTORY_GRID_CONTAINER = "fmeActionHistoryGridContainer",
+    FME_ACTION_HISTORY_GENERIC_NAME = "fmeActionHistoryGenericName",
+
     // CH -> Environment List Grid
     ENVIRONMENT_GRID_CONTAINER = 'environmentGridContainer',
     ENVIRONMENT_GRID_GENERIC_NAME = 'environmentGridGenericName',

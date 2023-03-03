@@ -1,3 +1,4 @@
+import { FmeActionHistoryModule } from './fmeActionHistory/fmeActionHistory.module';
 import { NgModule } from "@angular/core";
 import { CommonModule } from "@angular/common";
 import { FmeReportsModule } from "./fmeReports/fmeReports.module";
@@ -40,6 +41,7 @@ import { FmeProcessingModule } from "./fmeProcessing/fmeProcessing.module";
         FmeClosureModule,
         FmeApprovalsModule,
         FmeProcessingModule,
+        FmeActionHistoryModule,
     ],
     declarations: [FailureModeEffectsComponent],
 })
