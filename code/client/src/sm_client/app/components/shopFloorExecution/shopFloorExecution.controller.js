@@ -1,4 +1,4 @@
-// LINT_TAG 1C285A2BF1D0076C096E590523023D555AF98932D90939D724FB0BB3D3D2B185
+// LINT_TAG 73ACA699090E915B3D7FE6B0CC8128746B38F47D0F87F13DB41F38B8097B553F
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1440,7 +1440,7 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     saveSessionVars() {
-        let QEChoice = this.domain.QEChoice;
+        let QEChoice = this.domain.QEChoice == "NO_COND" ? "WO" : this.domain.QEChoice;
         let queryType = this.domain.getQueryType();
         let userPref = {
             "QEChoice":  QEChoice,
@@ -1478,7 +1478,7 @@ class ShopFloorExecutionController extends ComponentController {
             } else if (data.data.ldata) {
                 let userPref = JSON.parse(data.data.ldata);
                 if (userPref && typeof userPref === 'object') {
-                    if (userPref.QEChoice) {
+                    if (userPref.QEChoice && userPref.QEChoice != "NO_COND") {
                         this.domain.QEChoice = userPref.QEChoice;
                     }
                     if (userPref.queryType) {
@@ -1790,8 +1790,8 @@ class ShopFloorExecutionController extends ComponentController {
 
     performOpStepListUpdate(self, data, selectedWorkOrderData, fromNotification,  reselect, afterCompletion, deferred) {
         let selectedOperationStepsn = ( self.domain.currentOperationInfo && self.domain.currentOperationInfo.woOperationStepRecord && self.domain.currentOperationInfo.woOperationStepRecord.stepSn ) ? self.domain.currentOperationInfo.woOperationStepRecord.stepSn : null;
-        if (!selectedOperationStepsn) {
-            selectedOperationStepsn = self.domain.selectedWorkOrderData.stepSn;
+        if (!selectedOperationStepsn && selectedWorkOrderData) {
+            selectedOperationStepsn = selectedWorkOrderData.stepSn;
         }
         $log.info("loadWoOperationsList: ", data);
         self.setOriginalOperationGridData();
@@ -5714,7 +5714,7 @@ class ShopFloorExecutionController extends ComponentController {
 
         this.setCurrentBatchSerialNumbers(groupManagementInfo);
         this.validatePreReleaseMaterial(null, completeAll, groupManagementInfo).then(() => {
-            this.isFromPartialComplete = isFromPartialComplete;
+            this.isFromPartialComplete = isFromPartialComplete || !this.isNullOrEmpty(this.updatePctCmplt);
             this.validateCompletionQty(this.completionQty, groupManagementInfo).then(() => {
                 //success
                 if (this.objectIsEmpty(groupManagementInfo)) {
@@ -5725,7 +5725,7 @@ class ShopFloorExecutionController extends ComponentController {
                     && this.domain.currentBatchSerialNumbers.length > 0) {
                     serialNumbers = this.domain.currentBatchSerialNumbers.map(x => x.serialnum);
                     this.completionSerialNumbersValidation(serialNumbers, completeAll, groupManagementInfo);
-                } else if (!this.domain.workOrderSerializable) {
+                } else if (!this.domain.workOrderSerializable || this.isBatchOrSerialNumberEmpty()) {
                     this.updateCompletionQuantities(serialNumbers, completeAll, groupManagementInfo);
                 } else if (this.domain.workOrderSerializable) {
                     this.selectSerialModalClickOk(null, this.selectedOps);
@@ -5748,6 +5748,11 @@ class ShopFloorExecutionController extends ComponentController {
                 }
             });
         });
+    }
+
+    isBatchOrSerialNumberEmpty() {
+        return this.domain.batchList.length > 0 && (this.isNullOrEmpty(this.domain.currentSelectedBatch.batchNumber) || 
+            this.domain.currentBatchSerialNumbers == null || this.domain.currentBatchSerialNumbers.length == 0);
     }
 
     hideCompletePartialModal() {
@@ -11176,6 +11181,7 @@ class ShopFloorExecutionController extends ComponentController {
         params.printOneReportForEachSerial = this.printOneReportForEachSerial ? this.printOneReportForEachSerial : false;
         params.woRoutingTemplate = this.domain.selectedWorkOrderData.woRoutingTemplate ? this.domain.selectedWorkOrderData.woRoutingTemplate : "";
         params.selectedWorkOrderSteps = this.getSelectedWorkOrderSteps();
+        params.selectedWorkOrderStepsSnList = this.getSelectedWorkOrderStepsSnList();
         params.includeBatchData = this.includeBatchData;
         params.includeInstructions = this.includeInstructions;
         params.includeTimeCharges = this.userData.businessUnitObj.activateTimeCharging == 'T' ? this.includeTimeCharges : false;
@@ -11195,6 +11201,10 @@ class ShopFloorExecutionController extends ComponentController {
             workOrderStepsString += this.domain.travelerReportSelectedSteps[i].stepOrder + " ";
         }
         return workOrderStepsString;
+    }
+
+    getSelectedWorkOrderStepsSnList() {
+        return this.domain.travelerReportSelectedSteps.map(step => step.stepSn);
     }
 
     isRecordSelected() {
