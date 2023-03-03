@@ -572,6 +572,52 @@ public class AccessControlDAO extends BaseDAO {
         }
     }
 
+    public List<AcIdSupplierRel> getAcidSupplierRel(String supplier, String siteCode, String loginId, String businessUnit, Boolean siteCodeEnabled) {
+        Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<AcIdSupplierRel> criteria = builder.createQuery(AcIdSupplierRel.class);
+        Root<AcIdSupplierRel> acIdSupplierRelRoot = criteria.from(AcIdSupplierRel.class);
+
+        List<Predicate> predicates = new ArrayList<>();
+        predicates.add(builder.equal(acIdSupplierRelRoot.get("businessUnit"), businessUnit));
+        predicates.add(builder.equal(acIdSupplierRelRoot.get("loginid"), loginId));
+        predicates.add(builder.equal(acIdSupplierRelRoot.get("supplierNumber"), supplier));
+        if (siteCodeEnabled) {
+            predicates.add(builder.equal(acIdSupplierRelRoot.get("siteCode"), siteCode));
+        }
+        criteria.select(acIdSupplierRelRoot).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        List<AcIdSupplierRel> acIdSupplierRelList = session.createQuery(criteria).getResultList();
+
+        return acIdSupplierRelList;
+    }
+
+    public List<AcIdSupplierRel> getAcidDmSupplierRel(String loginId, String businessUnit, Boolean siteCodeEnabled, Long dmsn) {
+        StringBuilder sql = new StringBuilder();
+
+        sql.append(" SELECT AC.* \n");
+        sql.append(" FROM AC_ID_SUPPLIER_REL AC \n");
+        if (siteCodeEnabled) {
+            sql.append(" INNER JOIN G_DM_VENDOR_REL DM ON AC.SUPPLIER_NUMBER = DM.SUPPLIER AND AC.SITE_CODE = DM.SITE_CODE AND AC.BUSINESS_UNIT = DM.BUSINESS_UNIT \n");
+        } else {
+            sql.append(" INNER JOIN G_DM_VENDOR_REL DM ON AC.SUPPLIER_NUMBER = DM.SUPPLIER AND AC.BUSINESS_UNIT = DM.BUSINESS_UNIT \n");
+        }
+        sql.append(" WHERE AC.BUSINESS_UNIT = :businessUnit \n");
+        sql.append(" AND AC.LOGINID = :loginId \n");
+        sql.append(" AND DM.DMSN = :dmsn \n");
+
+        Session session = sessionFactory.getCurrentSession();
+
+        NativeQuery query = session.createSQLQuery(sql.toString());
+
+        query.setParameter("businessUnit", businessUnit);
+        query.setParameter("loginId", loginId);
+        query.setParameter("dmsn", dmsn);
+
+        List<AcIdSupplierRel> acIdSupplierRelList = query.list();
+
+        return acIdSupplierRelList;
+    }
+
     public List<SecurityGroupAllBusinessUnitsDTO> getLoginIdSecurityGroupListAllBusinessUnitsData(String loginid){
         StringBuilder sql = new StringBuilder();
 

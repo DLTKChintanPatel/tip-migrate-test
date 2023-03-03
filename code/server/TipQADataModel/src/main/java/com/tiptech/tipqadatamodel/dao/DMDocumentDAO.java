@@ -1012,8 +1012,9 @@ public class DMDocumentDAO extends BaseDAO {
             sql.append(utilDAO.getAssignToSuppApprLoginRelSqlForTask("DM_DOCUMENT", "G_TASK_PLAN", "SN",
                     "ASSIGN_TO", "VERIFIED_BY", "T", siteCodeActivated, loginid, businessUnit, "DMSN"));
             sql.append(" )\n");
+            sql.append(utilDAO.getSupplierRestrictSQL(supplierSiteCodeMap, "RESTRICT_VEND_REL", "SUPPLIER", "SITE_CODE"));
         }
-        sql.append("ORDER BY DM_DOCUMENT.DMSN \n");
+        sql.append(" ORDER BY DM_DOCUMENT.DMSN \n");
         
         logger.debug(sql.toString());
         Session session = sessionFactory.getCurrentSession();

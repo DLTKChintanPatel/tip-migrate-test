@@ -214,9 +214,10 @@ public class AdvProductQualityDAO extends BaseDAO {
                 sql.append(utilDAO.getAssignToSuppApprLoginRelSqlForTask("APQ_RECORD", "APQ_TASK_PLAN", "APQSN",
                         "ASSIGN_TO", "TASK_COMPLETE", "T", siteCodeActivated, loginid, businessUnit));
                 sql.append(" )\n");
+                sql.append(utilDAO.getSupplierRestrictSQL(supplierSiteCodeMap, "APQ_RECORD", "APQ_SUPPLIER", "SITE_CODE"));
             }
 
-            sql.append("ORDER BY APQ_RECORD.APQSN \n");
+            sql.append(" ORDER BY APQ_RECORD.APQSN \n");
             logger.debug("getAPQList: " + sql.toString());
 
             if(session == null) {

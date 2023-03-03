@@ -23,6 +23,7 @@ import com.tiptech.tipqadatamodel.dto.MotdLastReadRequestDTO;
 import com.tiptech.tipqadatamodel.dto.MotdLastReadResponseDTO;
 import com.tiptech.tipqadatamodel.dto.MotdQueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.MotdQueryResponseDTO;
+import com.tiptech.tipqadatamodel.dto.PortalRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RiPwadminResponseDTO;
 import com.tiptech.tipqadatamodel.dto.RskPwAdminRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RskPwAdminResponseDTO;
@@ -72,6 +73,7 @@ import com.tiptech.tipqaservices.dto.SnPwAdminResponseDTO;
 import com.tiptech.tipqaservices.dto.SpcPwAdminResponseDTO;
 import com.tiptech.tipqaservices.dto.SuccessDTO;
 import com.tiptech.tipqaservices.dto.TcmPwAdminResponseDTO;
+import com.tiptech.tipqaservices.dto.ValidateFieldsResponseDTO;
 import com.tiptech.tipqaservices.service.AccessControlService;
 import com.tiptech.tipqaservices.service.AccessService;
 import com.tiptech.tipqaservices.service.UserService;
@@ -770,6 +772,34 @@ public class AccessController {
             response = new MenuItemAccessMapResponseDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/validateDocumentReassignmentUser", method = RequestMethod.PUT)
+    public ValidateFieldsResponseDTO validateDocumentReassignmentUser(@RequestBody PortalRequestDTO request) {
+        ValidateFieldsResponseDTO response = new ValidateFieldsResponseDTO();
+        try {
+            response.setValid(accessControlService.validateDocumentReassignmentUser(request));
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            response.setValid(false);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/validateDmDocumentReassignmentUser", method = RequestMethod.PUT)
+    public ValidateFieldsResponseDTO validateDmDocumentReassignmentUser(@RequestBody PortalRequestDTO request) {
+        ValidateFieldsResponseDTO response = new ValidateFieldsResponseDTO();
+        try {
+            response.setValid(accessControlService.validateDmDocumentReassignmentUser(request));
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            response.setValid(false);
         }
         return response;
     }

@@ -228,10 +228,11 @@ public class RiskManagementDAO extends BaseDAO {
                 sql.append(utilDAO.getAssignToSuppApprLoginRelSqlForTask("RSK_RECORD", "RSK_TASK_PLAN", "RSKSN",
                         "ASSIGN_TO", "TASK_COMPLETE", "T", siteCodeActivated, loginid, businessUnit));
                 sql.append(" )\n");
+                sql.append(utilDAO.getSupplierRestrictSQL(supplierSiteCodeMap, "RSK_RECORD", "RSK_SUPPLIER", "SITE_CODE"));
             }
 
 
-            sql.append("ORDER BY RSK_RECORD.RSKSN \n");
+            sql.append(" ORDER BY RSK_RECORD.RSKSN \n");
             logger.debug("getRSKList: " + sql.toString());
 
             if(session == null) {

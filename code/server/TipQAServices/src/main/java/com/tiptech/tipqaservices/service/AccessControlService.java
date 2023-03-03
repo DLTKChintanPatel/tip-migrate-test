@@ -10,6 +10,7 @@ import com.tiptech.tipqadatamodel.dao.CorrectiveActionDAO;
 import com.tiptech.tipqadatamodel.dao.CustomerDAO;
 import com.tiptech.tipqadatamodel.dao.DMDocumentDAO;
 import com.tiptech.tipqadatamodel.dao.GSetupDAO;
+import com.tiptech.tipqadatamodel.dao.GUserSettingsDAO;
 import com.tiptech.tipqadatamodel.dao.GtStockRoomDAO;
 import com.tiptech.tipqadatamodel.dao.GtTypeDOA;
 import com.tiptech.tipqadatamodel.dao.NcTypeDAO;
@@ -24,6 +25,7 @@ import com.tiptech.tipqadatamodel.domain.AcIdCountryCodeRel;
 import com.tiptech.tipqadatamodel.domain.AcIdSecgrpRel;
 import com.tiptech.tipqadatamodel.domain.AcIds;
 import com.tiptech.tipqadatamodel.domain.AcIdsBum;
+import com.tiptech.tipqadatamodel.domain.AcIdSupplierRel;
 import com.tiptech.tipqadatamodel.domain.AcModuleAccess;
 import com.tiptech.tipqadatamodel.domain.AcPersonnelTitle;
 import com.tiptech.tipqadatamodel.domain.AmRecord;
@@ -80,6 +82,7 @@ import com.tiptech.tipqadatamodel.dto.MotdQueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.MotdQueryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.NcTypeHistDTO;
 import com.tiptech.tipqadatamodel.dto.PersonnelIdFindFormResponseListDTO;
+import com.tiptech.tipqadatamodel.dto.PortalRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ProgramCodeAccessBusinessUnitDTO;
 import com.tiptech.tipqadatamodel.dto.ProgramCodeAccessHistoryDTO;
 import com.tiptech.tipqadatamodel.dto.ProgramCodeAccessLoginIdDTO;
@@ -249,6 +252,9 @@ public class AccessControlService {
 
     @Autowired
     private GSetupDAO gSetupDAO;
+
+    @Autowired
+    private GUserSettingsDAO gUserSettingsDAO;
     
     public LoginIdQueryResponseDTO getLoginIdQueryResult(LoginIdQueryRequestDTO request) {
         LoginIdQueryResponseDTO response = new LoginIdQueryResponseDTO();
@@ -1702,5 +1708,31 @@ public class AccessControlService {
         List<String> supervisedLoginIds = accessControlDAO.getSupervisedLogins(request.getLoginId());
         response.setSupervisedLoginIdList(supervisedLoginIds);
         return response;
+    }
+
+    public boolean validateDocumentReassignmentUser(PortalRequestDTO request) {
+        if (!request.getLoginId().equals(request.getLoginId().toLowerCase())) {
+            return true;
+        }
+        boolean isWhoRespSupplierRestricted = gUserSettingsDAO.checkWhoRespInternal(request.getLoginId(), request.getBusinessUnit());
+        if(isWhoRespSupplierRestricted) {
+            List<AcIdSupplierRel> supplierRelList = accessControlDAO.getAcidSupplierRel(request.getSupplier(), request.getSiteCode(), request.getLoginId(),
+                    request.getBusinessUnit(), request.getActivateSupplierBySiteCode());
+            return (!isNull(supplierRelList) && supplierRelList.size() > 0);
+        }
+        return true;
+    }
+
+    public boolean validateDmDocumentReassignmentUser(PortalRequestDTO request) {
+        if (!request.getLoginId().equals(request.getLoginId().toLowerCase())) {
+            return true;
+        }
+        boolean isWhoRespSupplierRestricted = gUserSettingsDAO.checkWhoRespInternal(request.getLoginId(), request.getBusinessUnit());
+        if(isWhoRespSupplierRestricted) {
+            List<AcIdSupplierRel> supplierRelList = accessControlDAO.getAcidDmSupplierRel(request.getLoginId(), request.getBusinessUnit(),
+                    request.getActivateSupplierBySiteCode(), request.getDmsn());
+            return (!isNull(supplierRelList) && supplierRelList.size() > 0);
+        }
+        return true;
     }
 }
