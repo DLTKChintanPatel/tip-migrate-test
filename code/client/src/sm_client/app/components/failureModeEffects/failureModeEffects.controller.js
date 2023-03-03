@@ -1,4 +1,4 @@
-// LINT_TAG 7F4129FB2E3E6FDF38385FC9ACBCECECE8DC7A12DDEF1492683E8E2FF4AD422D
+// LINT_TAG 7B7745AD9FA90346BE1A9AD9686214DF046425D869F3FFBA36123CA312DCB02F
 
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -1757,26 +1757,46 @@ class FailureModeEffectsController extends ComponentController {
             angular.element('#warningMessFme').modal('show');
             this.cancelReassignModal();
         } else if (!this.isNullOrEmpty(fmeRecord.fmesn)) {
-            let params = {
-                "fmesn":               fmeRecord.fmesn,
-                "businessUnit":        fmeRecord.businessUnit,
-                "newFmeWhoResp":       newWhoResp,
-                "ccLoginId":           ccLoginId ? ccLoginId : "",
-                "reassignCommentText": reassignComntText ? reassignComntText : null,
-                "conditions":          this.getListQueryConditions()
+            let validationParams = {
+                "businessUnit":               this.userData.businessUnit,
+                "loginId":                    newWhoResp,
+                "supplier":                   fmeRecord.fmeSupplier,
+                "siteCode":                   fmeRecord.siteCode,
+                "activateSupplierBySiteCode": this.userData.activateSupplierBySiteCode
             };
-            this.failureModeEffectsService.reassignFmeRecord(params).then(data => {
-                if (data.message) {
-                    this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
-                } else if (data.fmeData) {
-                    let message = this.getVariMessage('FME_REASSIGNED_TO').replace('%1%', data.fmeData.fmeRecord.fmeWhoResp);
-                    this.showMessageBox(message, this.enums.MESSAGE_DIALOG_BOX.OK);
-                    this.domain.setFmeData(data.fmeData);
-                    this.domain.setSelectedListRow(data.fmeData.fmeRecord);
-                    this.domain.currentGridResults[this.domain.currentFmeRecordIndex] = data.fmeData.fmeRecord;
-                    this.domain.setHeaderInfo(data.fmeData.fmeRecord);
+
+            this.dataService.validateDocumentReassignmentUser(validationParams).then( data => {
+                if ( data.data.message ) {
+                    this.warningMessage = data.data.message;
+                    angular.element('#warningMessFme').modal('show');
+                    this.cancelReassignModal();
+                } else if (!data.data.valid) {
+                    this.warningMessage = this.vari[0].INVALID_REASSIGNMENT;
+                    angular.element('#warningMessFme').modal('show');
+                    this.cancelReassignModal();
+                } else {
+                    let params = {
+                        "fmesn":               fmeRecord.fmesn,
+                        "businessUnit":        fmeRecord.businessUnit,
+                        "newFmeWhoResp":       newWhoResp,
+                        "ccLoginId":           ccLoginId ? ccLoginId : "",
+                        "reassignCommentText": reassignComntText ? reassignComntText : null,
+                        "conditions":          this.getListQueryConditions()
+                    };
+                    this.failureModeEffectsService.reassignFmeRecord(params).then(data => {
+                        if (data.message) {
+                            this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                        } else if (data.fmeData) {
+                            let message = this.getVariMessage('FME_REASSIGNED_TO').replace('%1%', data.fmeData.fmeRecord.fmeWhoResp);
+                            this.showMessageBox(message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                            this.domain.setFmeData(data.fmeData);
+                            this.domain.setSelectedListRow(data.fmeData.fmeRecord);
+                            this.domain.currentGridResults[this.domain.currentFmeRecordIndex] = data.fmeData.fmeRecord;
+                            this.domain.setHeaderInfo(data.fmeData.fmeRecord);
+                        }
+                        this.cancelReassignModal();
+                    });
                 }
-                this.cancelReassignModal();
             });
         } else {
             this.cancelReassignModal();

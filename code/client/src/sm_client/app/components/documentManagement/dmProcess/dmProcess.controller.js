@@ -1,4 +1,4 @@
-// LINT_TAG 9FC0D91E0979DB6C68880BFE5110E40B48123E622FBC834750746909714E5E13
+// LINT_TAG 23CC28606E7F374E0E80DEF1975DF73D20A8981A1A8736E792122E77BF10F4B8
 'use strict';
 import $log from 'hlog';
 //import documentManagementController from '../documentManagement.controller';
@@ -1089,15 +1089,15 @@ class dmProcessController extends ComponentController {
                         if (this.domain.dmData.childDocs && this.domain.dmData.childDocs.length > 0) {
                             let childDocSns = this.domain.dmData.childDocs.map(childDoc => childDoc.childDmsn);
                             let params = {
-                                'childDocSns' : childDocSns,
+                                'childDocSns':  childDocSns,
                                 "businessUnit": this.userData.businessUnit,
-                            }
+                            };
                             this.dataService.documentLoadProcessedChildDocuments(params).then((data) => {
                                 if (data.data.message) {
                                     this.warningMessage = data.message;
                                     this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                                 } else {
-                                    if(data.data.childDocs) {
+                                    if (data.data.childDocs) {
                                         let childDocs = data.data.childDocs;
                                         for (var i = 0; i < childDocs.length; i++) {
                                             let index = this.domain.dmResults.findIndex(obj => obj.dmsn === childDocs[i].dmsn);
@@ -1113,7 +1113,7 @@ class dmProcessController extends ComponentController {
                                         }
                                     }
                                 }
-                            })
+                            });
                         }
                     }
 
@@ -1884,27 +1884,46 @@ class dmProcessController extends ComponentController {
     }
 
     reassignDm() {
-        let params = {
-            "businessUnit": this.userData.businessUnit,
-            "dmsn":         this.domain.dmData.dmRecord.dmsn,
-            "newDmWhoResp": this.reassign.loginId,
-            "emailResp":    this.reassign.emailId,
-            "comments":     this.documentReassignCommentModel
+        let validationParams = {
+            "businessUnit":               this.userData.businessUnit,
+            "loginId":                    this.reassign.loginId,
+            "activateSupplierBySiteCode": this.userData.activateSupplierBySiteCode,
+            "dmsn":                       this.domain.dmData.dmRecord.dmsn
         };
 
-        this.dataService.reassignDmDocument(params).then(data => {
-            if (data.data.message) {
-                this.messageDialogBoxService.show(data.data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+        this.dataService.validateDmDocumentReassignmentUser(validationParams).then( data => {
+            if ( data.data.message ) {
+                this.warningMessage = data.data.message;
+                angular.element('#warningMessDm').modal('show');
+                this.unlockDm();
+            } else if (!data.data.valid) {
+                this.warningMessage = this.vari[0].INVALID_REASSIGNMENT;
+                angular.element('#warningMessDm').modal('show');
+                this.unlockDm();
             } else {
-                //set new dmRecord
-                this.domain.dmData.dmRecord = angular.copy(data.data.dmDocument);
+                let params = {
+                    "businessUnit": this.userData.businessUnit,
+                    "dmsn":         this.domain.dmData.dmRecord.dmsn,
+                    "newDmWhoResp": this.reassign.loginId,
+                    "emailResp":    this.reassign.emailId,
+                    "comments":     this.documentReassignCommentModel
+                };
 
-                //reset domain copy
-                this.domain.makeDmCopy();
+                this.dataService.reassignDmDocument(params).then(data => {
+                    if (data.data.message) {
+                        this.messageDialogBoxService.show(data.data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    } else {
+                        //set new dmRecord
+                        this.domain.dmData.dmRecord = angular.copy(data.data.dmDocument);
 
-                this.Scope.$broadcast("SELECTED_ROW_CHANGED");
+                        //reset domain copy
+                        this.domain.makeDmCopy();
+
+                        this.Scope.$broadcast("SELECTED_ROW_CHANGED");
+                    }
+                    this.unlockDm();
+                });
             }
-            this.unlockDm();
         });
     }
 

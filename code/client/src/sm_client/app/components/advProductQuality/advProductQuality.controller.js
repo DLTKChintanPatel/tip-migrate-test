@@ -1,4 +1,4 @@
-// LINT_TAG 1B7776E227DB8F442A7E3F39D373E46C00F14000CD5C94D24DEF3B84C4348A54
+// LINT_TAG 614415F94D7FDBFE423E622F5BA21B7DCB846292ACFBEB735B9D4A3AF9C6F257
 
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -1713,27 +1713,47 @@ class AdvProductQualityController extends ComponentController {
             angular.element('#warningMessApq').modal('show');
             this.cancelReassignModal();
         } else if (!this.isNullOrEmpty(apqRecord.apqsn)) {
-            let params = {
-                "apqsn":               apqRecord.apqsn,
-                "businessUnit":        apqRecord.businessUnit,
-                "newApqWhoResp":       newWhoResp,
-                "ccLoginId":           ccLoginId ? ccLoginId : "",
-                "reassignCommentText": reassignComntText ? reassignComntText : null,
-                "conditions":          this.getListQueryConditions()
+            let validationParams = {
+                "businessUnit":               this.userData.businessUnit,
+                "loginId":                    newWhoResp,
+                "supplier":                   apqRecord.apqSupplier,
+                "siteCode":                   apqRecord.siteCode,
+                "activateSupplierBySiteCode": this.userData.activateSupplierBySiteCode
             };
-            this.advProductQualityService.reassignApqRecord(params).then(data => {
-                if (data.message) {
-                    this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
-                } else if (data.apqData) {
-                    let message = this.vari[0].APQ_REASSIGNED_TO + " " + data.apqData.apqRecord.apqWhoResp;
-                    this.showMessageBox(message, this.enums.MESSAGE_DIALOG_BOX.OK);
-                    this.domain.setApqData(data.apqData);
-                    this.domain.setSelectedListRow(data.apqData.apqRecord);
-                    this.domain.currentGridResults[this.domain.currentApqRecordIndex] = data.apqData.apqRecord;
-                    this.domain.setHeaderInfo(data.apqData.apqRecord);
-                    this.scope.$broadcast( this.BROADCAST_MESSAGES.APQ_RECORD_CHANGED );
+
+            this.dataService.validateDocumentReassignmentUser(validationParams).then( data => {
+                if ( data.data.message ) {
+                    this.warningMessage = data.data.message;
+                    angular.element('#warningMessApq').modal('show');
+                    this.cancelReassignModal();
+                } else if (!data.data.valid) {
+                    this.warningMessage = this.vari[0].INVALID_REASSIGNMENT;
+                    angular.element('#warningMessApq').modal('show');
+                    this.cancelReassignModal();
+                } else {
+                    let params = {
+                        "apqsn":               apqRecord.apqsn,
+                        "businessUnit":        apqRecord.businessUnit,
+                        "newApqWhoResp":       newWhoResp,
+                        "ccLoginId":           ccLoginId ? ccLoginId : "",
+                        "reassignCommentText": reassignComntText ? reassignComntText : null,
+                        "conditions":          this.getListQueryConditions()
+                    };
+                    this.advProductQualityService.reassignApqRecord(params).then(data => {
+                        if (data.message) {
+                            this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                        } else if (data.apqData) {
+                            let message = this.vari[0].APQ_REASSIGNED_TO + " " + data.apqData.apqRecord.apqWhoResp;
+                            this.showMessageBox(message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                            this.domain.setApqData(data.apqData);
+                            this.domain.setSelectedListRow(data.apqData.apqRecord);
+                            this.domain.currentGridResults[this.domain.currentApqRecordIndex] = data.apqData.apqRecord;
+                            this.domain.setHeaderInfo(data.apqData.apqRecord);
+                            this.scope.$broadcast( this.BROADCAST_MESSAGES.APQ_RECORD_CHANGED );
+                        }
+                        this.cancelReassignModal();
+                    });
                 }
-                this.cancelReassignModal();
             });
         } else {
             this.cancelReassignModal();

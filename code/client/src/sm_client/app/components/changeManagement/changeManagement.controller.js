@@ -1,4 +1,4 @@
-// LINT_TAG F4AC5E1B3A4FDFD250A2DC1A9FE2BF413E9A1DDCECF4166513CDBE5D07BCBB43
+// LINT_TAG A391DD2CBCBE3DE14945F7178E0C24A0693090DC0AEE795D4643B42A3FAA4635
 
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -1812,27 +1812,47 @@ class ChangeManagementController extends ComponentController {
             angular.element('#warningMessCm').modal('show');
             this.cancelReassignModal();
         } else if (!this.isNullOrEmpty(cmRecord.cmsn)) {
-            let params = {
-                "cmsn":                cmRecord.cmsn,
-                "businessUnit":        cmRecord.businessUnit,
-                "newCmWhoResp":        newWhoResp,
-                "ccLoginId":           ccLoginId ? ccLoginId : "",
-                "reassignCommentText": reassignComntText ? reassignComntText : null,
-                "conditions":          this.getListQueryConditions()
+            let validationParams = {
+                "businessUnit":               this.userData.businessUnit,
+                "loginId":                    newWhoResp,
+                "supplier":                   cmRecord.cmSupplier,
+                "siteCode":                   cmRecord.siteCode,
+                "activateSupplierBySiteCode": this.userData.activateSupplierBySiteCode
             };
-            this.changeManagementService.reassignCmRecord(params).then(data => {
-                if (data.message) {
-                    this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
-                } else if (data.cmData) {
-                    let message = this.vari[0].CM_REASSIGNED_TO + " " + data.cmData.cmRecord.cmWhoResp;
-                    this.showMessageBox(message, this.enums.MESSAGE_DIALOG_BOX.OK);
-                    this.domain.setCmData(data.cmData);
-                    this.domain.setSelectedListRow(data.cmData.cmRecord);
-                    this.domain.currentGridResults[this.domain.currentCmRecordIndex] = data.cmData.cmRecord;
-                    this.domain.setHeaderInfo(data.cmData.cmRecord);
-                    this.scope.$broadcast(this.BROADCAST_MESSAGES.CM_RECORD_CHANGED);
+
+            this.dataService.validateDocumentReassignmentUser(validationParams).then( data => {
+                if ( data.data.message ) {
+                    this.warningMessage = data.data.message;
+                    angular.element('#warningMessCm').modal('show');
+                    this.cancelReassignModal();
+                } else if (!data.data.valid) {
+                    this.warningMessage = this.vari[0].INVALID_REASSIGNMENT;
+                    angular.element('#warningMessCm').modal('show');
+                    this.cancelReassignModal();
+                } else {
+                    let params = {
+                        "cmsn":                cmRecord.cmsn,
+                        "businessUnit":        cmRecord.businessUnit,
+                        "newCmWhoResp":        newWhoResp,
+                        "ccLoginId":           ccLoginId ? ccLoginId : "",
+                        "reassignCommentText": reassignComntText ? reassignComntText : null,
+                        "conditions":          this.getListQueryConditions()
+                    };
+                    this.changeManagementService.reassignCmRecord(params).then(data => {
+                        if (data.message) {
+                            this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                        } else if (data.cmData) {
+                            let message = this.vari[0].CM_REASSIGNED_TO + " " + data.cmData.cmRecord.cmWhoResp;
+                            this.showMessageBox(message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                            this.domain.setCmData(data.cmData);
+                            this.domain.setSelectedListRow(data.cmData.cmRecord);
+                            this.domain.currentGridResults[this.domain.currentCmRecordIndex] = data.cmData.cmRecord;
+                            this.domain.setHeaderInfo(data.cmData.cmRecord);
+                            this.scope.$broadcast(this.BROADCAST_MESSAGES.CM_RECORD_CHANGED);
+                        }
+                        this.cancelReassignModal();
+                    });
                 }
-                this.cancelReassignModal();
             });
         } else {
             this.cancelReassignModal();
