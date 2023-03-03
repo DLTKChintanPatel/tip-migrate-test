@@ -1,4 +1,4 @@
-// LINT_TAG 18B02C3073F73D59D554618BF27CD1319869162446A0910F4AB67EE7DD68706C
+// LINT_TAG 773DCDCE9B69EA3B56500E217660F623A7441A789EE4234A31B8D9DCFCAD2DF8
 'use strict';
 
 class Enums {
@@ -1653,6 +1653,10 @@ class Enums {
         //FME Process Report Type List Grid
         this.FME_PROCESS_REPORT_TYPE_LIST_GRID_CONTAINER = "fmeProcessReportTypeListGridContainer";
         this.FME_PROCESS_REPORT_TYPE_LIST_GRID_GENERIC_NAME = "fmeProcessReportTypeListGridGenericName";
+
+        //FME Action Grid
+        this.FME_ACTION_HISTORY_GRID_CONTAINER = "fmeActionHistoryGridContainer";
+        this.FME_ACTION_HISTORY_GENERIC_NAME = "fmeActionHistoryGenericName";
 
         //Detection Control List Grid
         this.DETECTION_CONTROL_LIST_GRID_CONTAINER = 'detectionControlListGridContainer';
