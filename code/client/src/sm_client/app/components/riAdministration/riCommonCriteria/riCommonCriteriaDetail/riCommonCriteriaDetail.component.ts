@@ -7,7 +7,7 @@ import { RiCommonCriteriaDomain } from '../riCommonCriteria.domain';
 import { RiCommonCriteriaService } from '../riCommonCriteria.service';
 import { RiCommonCriteriaDetailService } from './riCommonCriteriaDetail.service';
 import { TipAttachmentBarComponent, TipAttachmentSettings } from '../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
-import { frmtDateToDate } from 'src/sm_client/app/utils/dateUtils';
+import { dateToFrmtDateYyyyMmDd, frmtDateToDate } from 'src/sm_client/app/utils/dateUtils';
 import { RiCommCrit } from 'src/sm_client/app/common/dataservice/domain/riCommCrit.model';
 import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
 import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
@@ -78,7 +78,7 @@ export class RiCommonCriteriaDetail extends RiCommonCriteriaCommonController imp
 	dataLoading: boolean;
 	oldMethod: string;
 	oldClassification: string;
-	critDate: Date;
+	critDate: Date | string;
 	instructionMemoText: string;
 	isScreenReadOnly: boolean;
 	measurementReqDisable: boolean;
@@ -137,7 +137,9 @@ export class RiCommonCriteriaDetail extends RiCommonCriteriaCommonController imp
 	accountabilityValues: { label: string; value: string; }[];
 
 	riCommonCritHistGridHelper: GridHelper;
-    @ViewChild(GridComponent) riCommonCritHistGrid: GridComponent;
+    @ViewChild('riCommonCritHistGrid') riCommonCritHistGrid: GridComponent;
+    @ViewChild('requiredToolsGrid') requiredToolsGrid: GridComponent;
+    @ViewChild('customDataCalcGrid') customDataCalcGrid: GridComponent;
 	customDataCalcGridConfig: TipGridConfig<any>;	
 
     assetNumberFindForm = new LazyLoadedChildHelper<AssetNumberFindFormComponent>();
@@ -220,10 +222,7 @@ export class RiCommonCriteriaDetail extends RiCommonCriteriaCommonController imp
 		super.onDestroy();
 	}
 	ngAfterViewInit(): void {
-		this.riCommonCritHistGridHelper = new GridHelper(this.dataService, this.riCommonCriteriaHistoryListGridContainer, 
-			this.riCommonCriteriaHistoryListGenericName, this.riCommonCritHistGrid.getGridInstance());
         this.initAttachmentBars();
-        this.riCommonCriteriaHistoryListGridConfig = this.listGetHistoryGridConfig();
         this.requiredToolsGridConfig = this.requiredToolsListGridConfig();
         this.initializeCustomDataVariables();
         this.setEditorConfig();
@@ -326,7 +325,7 @@ export class RiCommonCriteriaDetail extends RiCommonCriteriaCommonController imp
         if ( this.domain.selectedListRow.critCode ) {
             this.oldMethod = this.domain.selectedListRow.planCode;
             this.oldClassification = this.domain.selectedListRow.classification;
-            this.critDate = frmtDateToDate( this.domain.selectedListRow.critDate );
+            this.critDate = dateToFrmtDateYyyyMmDd( this.domain.selectedListRow.critDate );
             this.dmTemplateAttachmentSettings.attachmentGrp = this.domain.selectedListRow.attachmentGrpTemplate;
             this.dmTemplateAttachmentSettings.businessUnit = this.domain.selectedListRow.businessUnit;
             this.instructionAttachSettings.attachmentGrp = this.domain.selectedListRow.attachmentGrp;
@@ -1050,13 +1049,18 @@ export class RiCommonCriteriaDetail extends RiCommonCriteriaCommonController imp
 					this.showOkWarningMessage(this.warningMessage);
                 } else {
 					showModal("#riCommonCriteriaAuditTrailModal");
-                    this.auditMemoText = "";
-                    this.riCommonCriteriaHistoryList = [];
-                    if (data.riCommCritHistList) {
-                        this.riCommonCriteriaHistoryList = data.riCommCritHistList;
-                    }
-                    this.riCommonCritHistGrid.getGridInstance().refresh();
-                    this.riCommonCritHistGrid.getGridInstance().repaint();
+                    setTimeout(() => {
+                        this.riCommonCritHistGridHelper = new GridHelper(this.dataService, this.riCommonCriteriaHistoryListGridContainer, 
+                            this.riCommonCriteriaHistoryListGenericName, this.riCommonCritHistGrid.getGridInstance());
+                        this.riCommonCriteriaHistoryListGridConfig = this.listGetHistoryGridConfig();
+                        this.auditMemoText = "";
+                        this.riCommonCriteriaHistoryList = [];
+                        if (data.riCommCritHistList) {
+                            this.riCommonCriteriaHistoryList = data.riCommCritHistList;
+                        }
+                        this.riCommonCritHistGrid.getGridInstance().refresh();
+                        this.riCommonCritHistGrid.getGridInstance().repaint();
+                    }, 10);
                 }
             });
         }
@@ -1154,7 +1158,7 @@ export class RiCommonCriteriaDetail extends RiCommonCriteriaCommonController imp
         this.toolNumberBtnDisable.cancel = false;
         this.customEditField.assetName = "";
         this.searchOnAssetType = "assetNumber";
-        let datagrid = this.riCommonCritHistGrid.getGridInstance();
+        let datagrid = this.requiredToolsGrid.getGridInstance();
         datagrid.addRow();
     }
 
@@ -1188,7 +1192,7 @@ export class RiCommonCriteriaDetail extends RiCommonCriteriaCommonController imp
     }
 
     cancelEdit(): void {
-        let datagrid = this.riCommonCritHistGrid.getGridInstance();
+        let datagrid = this.requiredToolsGrid.getGridInstance();
         datagrid.cancelEditData();
         this.toolNumberBtnDisable.add = false;
         this.toolNumberBtnDisable.delete = false;
@@ -1252,7 +1256,6 @@ export class RiCommonCriteriaDetail extends RiCommonCriteriaCommonController imp
             "allowUpdating": true,
         };
         gridConfig.onContentReady = ( e ) => {
-            var dataGrid = this.riCommonCritHistGrid.getGridInstance();
             this.customDataCalcGridInstance = e.component;
         };
         gridConfig['onEditorPreparing'] = (e) => {

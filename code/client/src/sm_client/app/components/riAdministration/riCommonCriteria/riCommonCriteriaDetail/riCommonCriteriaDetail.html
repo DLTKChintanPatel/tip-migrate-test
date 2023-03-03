@@ -31,7 +31,7 @@
             <span class="required">*</span>
             <div class="row no-gutters">
                 <div class="col-xs-12 col-sm-12 col-lg-12 col-md-12">
-                    <select (ngModelChange)="skillLevelChanged()" [(ngModel)]="domain.selectedListRow.skillLevel" class="form-control"
+                    <select [(ngModel)]="domain.selectedListRow.skillLevel" (ngModelChange)="skillLevelChanged()" class="form-control"
                     [disabled]="isScreenReadOnly" (focus)="helpModalListener(vari[0].SKILL_LEVEL, 'Skill_Level', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:3')" >
                     <option *ngFor="let temp of skillLevelElementArrayList" [value]="temp.value">{{temp.label}}</option>
                 </select>
@@ -168,7 +168,7 @@
                         <span class="required">*</span>
                         <div class="row no-gutters">
                             <div class="col-xs-12 col-sm-12 col-lg-12 col-md-12">
-                                <select   (ngModelChange)="methodChanged()" [(ngModel)]="domain.selectedListRow.planCode" class="form-control"
+                                <select   [(ngModel)]="domain.selectedListRow.planCode" (ngModelChange)="methodChanged()" class="form-control"
                                 
                                 [disabled]="isScreenReadOnly" (focus)="helpModalListener(vari[0].METHOD, 'Sample_Method', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:17')" >
                                 <option *ngFor="let temp of methodElementArrayList" [value]="temp.value">{{temp.label}}</option>
@@ -196,7 +196,7 @@
                         <span class="required">*</span>
                         <div class="row no-gutters">
                             <div class="col-xs-12 col-sm-12 col-lg-12 col-md-12">
-                                <select id="inspectionLevel" (ngModelChange)="inspectLevelChanged()" [(ngModel)]="domain.selectedListRow.inspectionLevel" class="form-control"
+                                <select id="inspectionLevel" [(ngModel)]="domain.selectedListRow.inspectionLevel" (ngModelChange)="inspectLevelChanged()" class="form-control"
                                 
                                 [disabled]="isScreenReadOnly || inspectionLevelDisable"
                                 (focus)="helpModalListener(vari[0].INSPECTION_LEVEL, 'Inspection_Level', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:20')" >
@@ -249,7 +249,7 @@
                                 </div>
                                 <div class="row">
                                     <div class="col-md-12 col-sm-12 col-xs-12">
-                                        <tip-grid-angular
+                                        <tip-grid-angular #requiredToolsGrid
                                             [gridContainer]="requiredToolsGridContainer"
                                             [gridConfig]="requiredToolsGridConfig"
                                             [results]="domain.requiredToolsList"
@@ -363,8 +363,8 @@
                                 </div>
                                 <div class="col-sm-6">
                                     <label class="wrap-lablel" style="width:160px;" [attr.title]="vari[0].POS_TOLERANCE">{{vari[0].UNIT_OF_MEASURE }}</label>
-                                    <input type="text" (ngModelChange)="dataChanged()" [disabled]="isScreenReadOnly || toleranceControlDisable"
-                                    [(ngModel)]="domain.selectedListRow.units2" class="form-control"  name="none" autocomplete="off" maxlength="4"
+                                    <input type="text" [disabled]="isScreenReadOnly || toleranceControlDisable"
+                                    [(ngModel)]="domain.selectedListRow.units2" (ngModelChange)="dataChanged()" class="form-control"  name="none" autocomplete="off" maxlength="4"
                                     (focus)="helpModalListener(vari[0].UNIT_OF_MEASURE, 'Unit_of_Measure', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:34')" /> 
                                 </div>
                             </div>
@@ -438,7 +438,7 @@
                         </label> 
                     </div>
                     <div class="col-md-6 col-sm-6 col-xs-12">
-                        <input type="text" validateNumber id="numberRowsPerPiece" max="9999999999" min="1" step="1" (ngModelChange)="dataChanged()" [disabled]="isScreenReadOnly || domain.selectedListRow.preloadQtyType != 'S'" [(ngModel)]="domain.selectedListRow.numberRowsPerPiece" class="form-control"  name="none" autocomplete="off" maxlength="10"/>
+                        <input type="text" validateNumber id="numberRowsPerPiece" max="9999999999" min="1" step="1" [(ngModel)]="domain.selectedListRow.numberRowsPerPiece" (ngModelChange)="dataChanged()" [disabled]="isScreenReadOnly || domain.selectedListRow.preloadQtyType != 'S'" class="form-control"  name="none" autocomplete="off" maxlength="10"/>
                     </div>
                 </div>          
             </div>
@@ -651,7 +651,7 @@
         <div class="modal-body" >
                 <div class="row">   
                     <div class="col-md-12 col-sm-12 col-xs-12">
-                        <tip-grid-angular
+                        <tip-grid-angular #riCommonCritHistGrid
                             [gridContainer]="riCommonCriteriaHistoryListGridContainer"
                             [gridConfig]="riCommonCriteriaHistoryListGridConfig"
                             [results]="riCommonCriteriaHistoryList"
@@ -842,7 +842,7 @@
         <div class="modal-body">
             <div class="row">
                     <div class='col-xs-12'>
-                        <tip-grid-angular
+                        <tip-grid-angular #customDataCalcGrid
                             [gridContainer]="customDataCalcGridContainer"
                             [gridConfig]="customDataCalcGridConfig"
                             [results]="customDataCalcGridData"
