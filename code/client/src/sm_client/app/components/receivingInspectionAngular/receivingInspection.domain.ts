@@ -1,0 +1,273 @@
+// LINT_TAG 9F3EE51F586E30BEBDC684E98F80C824BEFF6B6866C0E18EED3A22FAB86EF422
+'use strict';
+import { Injectable } from '@angular/core';
+import $log from 'hlog';
+import lodash from 'lodash';
+import { EventQueueService } from '../../appEvent/event.queue.service';
+import { LazyLoadedChildHelper } from '../../sharedTools/LazyLoadedChildHelper';
+import { CommodityFindFormComponent } from '../common/findFormAngular/commodityFindForm/commodityFindForm.component';
+import { CustomerFindFormComponent } from '../common/findFormAngular/customerFindForm/customerFindForm.component';
+import { ManufacturerFindFormComponent } from '../common/findFormAngular/manufacturerFindForm/manufacturerFindForm.component';
+import { OperationFindFormComponent } from '../common/findFormAngular/operationFindForm/operationFindForm.component';
+import { PartFamilyFindFormComponent } from '../common/findFormAngular/partFamilyFindForm/partFamilyFindForm.component';
+import { PartGroupFindFormComponent } from '../common/findFormAngular/partGroupFindForm/partGroupFindForm.component';
+import { PartNumberFindFormComponent } from '../common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
+import { SupplierFindFormComponent } from '../common/findFormAngular/supplierFindForm/supplierFindForm.component';
+import { WarehouseFindFormComponent } from '../common/findFormAngular/warehouseFindForm/warehouseFindForm.component';
+
+export type ReceivingInspectionDomainEventTypes = "CUSTOM_DATE_TIME_MODIFIED" | "RECEIVING_INSPECTION_RECORD_CHANGED" 
+| "SAVE_RECEIVING_INSPECTION_CHANGES" | "CANCEL_RECEIVING_INSPECTION_CHANGES" | "ADD_SI_RECORD" | "RELOAD_PREVIEW_CRITERIA_TAB" | "RECEIVING_INSPECTION_INITIALIZE_LAYOUT";
+
+@Injectable({
+    providedIn: 'root',
+  })
+export class ReceivingInspectionDomain extends EventQueueService<ReceivingInspectionDomainEventTypes, any> implements DomainInterface{
+    isScreenReadOnly: boolean;
+    riSetup: any;
+    riPwAdmin:any;
+    allowViewEditInspections: boolean;
+    lockedSn:number;
+    uiLayout: any;
+    saveRiSubTiersFromInitiation: boolean;
+    queryCheckBoxData:any;
+    validationMap:any;
+    recordIsEdited:boolean;
+    receivingInspectionListData: any[];
+    currentReceivingInspectionGridResults: any[];
+    currentRIIndex:number;
+    firstRILoad: boolean;
+    currentSelectedRI:any;
+    RIIdentDeliveryDateDetailListData:any[];
+    riIdentRec:any;
+    modifiedRiIdentRec: any;
+    isIdentificationTabEdited: boolean;
+    isResultsTabEdited: boolean;
+    drawRedBorderRiIdent: any;
+    customElementData: any;
+    lookUpUIElementById: any;
+    allAttachmentBarSettings: any[];
+    displayLabelID: any;
+    savedDataConfirmMsgs: any;
+    suffixFocusId: string;
+    readOnlyRiRecord:boolean;
+    startMs:any;
+    riPwadmin:any;
+    recordLockStatusMessage: string;
+    lockedByOther:boolean;
+    focusId: string;
+    query: any;
+    skipMaster: any;
+    initiationRecordsSavedLocally: boolean;
+    skipLotParamsCashed: any;
+  
+    allSelectedListRows: any[];
+    // Criteria Tab
+    RICriteriaListData: any[];
+    actualCriteriaGridData: any[];
+    currentSelectedRICriteria: any;
+    currentRICriteriaGridResults: any;
+    firstRICriteriaLoad: boolean;
+    currentRICriteriaIndex: number;
+    previewCriteria: boolean;
+    initiationCriteria: boolean;
+
+
+     // non-traceable Result
+        RINonTraceableResultData: any[];
+        currentRINonTraceableResultRecord:any;
+        currentRINonTraceableResultResults: any[];
+        firstRINonTraceableResultLoad: boolean;
+        currentRINonTraceableResultIndex: number;
+
+
+         // Traceable Result
+         RITraceableResultData : any [];
+         currentRITraceableResultRecord : any;
+         currentRITraceableResultResult: any[];
+         firstRITraceableResultLoad: boolean
+         currentRITraceableResultIndex : number;
+         currentRITraceableResultResults:any[];
+
+            // Initiation Modal
+        initiationData : any;
+
+        //AssociatedSubTierSupplier Modal
+        riAssociatedSubTierSuppliersGridData : any[];
+        currentSelectedAssociatedSubTierSuppliers : any[];
+
+
+
+    partNumberFindForm = new LazyLoadedChildHelper<PartNumberFindFormComponent>();
+    warehouseFindForm = new LazyLoadedChildHelper<WarehouseFindFormComponent>();
+    partGroupFindForm = new LazyLoadedChildHelper<PartGroupFindFormComponent>();
+    commodityFindForm = new LazyLoadedChildHelper<CommodityFindFormComponent>();
+    operationFindForm = new LazyLoadedChildHelper<OperationFindFormComponent>();
+    supplierFindForm = new LazyLoadedChildHelper<SupplierFindFormComponent>();
+    customerFindForm = new LazyLoadedChildHelper<CustomerFindFormComponent>();
+    manufacturerFindForm = new LazyLoadedChildHelper<ManufacturerFindFormComponent>();
+    partFamilyFindForm = new LazyLoadedChildHelper<PartFamilyFindFormComponent>();
+    constructor() {
+        
+        super();
+        this.isScreenReadOnly = true;
+        this.riSetup = {};
+        this.riPwAdmin = {};
+        this.riAssociatedSubTierSuppliersGridData = [];
+        this.currentSelectedAssociatedSubTierSuppliers = [];
+        this.allowViewEditInspections = false;
+        this.lockedSn = 0;
+        this.saveRiSubTiersFromInitiation = false;
+        // Query Check boxes
+        this.queryCheckBoxData = {};
+        this.clearQueryCheckBoxData();
+        this.validationMap = new Map();
+
+        this.clear();
+    }
+    onBusinessUnitUpdated(userData: any) {
+        throw new Error('Method not implemented.');
+    }
+    shouldClear(userData: any): boolean {
+        throw new Error('Method not implemented.');
+    }
+
+    clear() {
+        // General
+        this.recordIsEdited = false;
+
+        // List Tab
+        this.receivingInspectionListData = [];
+        this.currentReceivingInspectionGridResults = [];
+        this.currentRIIndex = -1;
+        this.firstRILoad = true;
+        this.currentSelectedRI = {};
+
+        // Identification tab
+        this.RIIdentDeliveryDateDetailListData = [];
+        this.riIdentRec = {};
+        this.modifiedRiIdentRec = {};
+        this.isIdentificationTabEdited = false;
+        this.isResultsTabEdited = false;
+        this.drawRedBorderRiIdent = {};
+        this.customElementData = {};
+        this.lookUpUIElementById = {};
+        this.allAttachmentBarSettings = [];
+        this.displayLabelID = {
+            "supplier":            'SUPPLIER',
+            "siteCode":            'SITE_CODE',
+            "manufacturer":        'MANUFACTURER',
+            "location":            'LOCATION_CODE',
+            "factoryCode":         'FACTORY_CODE',
+            "programCode":         'PROGRAM_CODE',
+            "wdsProject":          'PROJECT',
+            "contract":            'CONTRACT',
+            "poNumber":            'PO_NUMBER',
+            "partFamily":          'PART_FAMILY',
+            "partRevision":        'PART_REVISION',
+            "lotResult":           'INSPECTORS_REMARKS',
+            "acceptanceLocation":  "ACCEPTANCE_LOCATION",
+            "warehouse":           'WAREHOUSE',
+            "partCriticalityCode": 'PART_CRITICALITY_CODE',
+            "partGroup":           'PART_GROUP'
+        };
+        this.savedDataConfirmMsgs = [];
+        this.suffixFocusId = '';
+        this.uiLayout = {
+            "typeRev": 0 // Default for new configuration
+        };
+
+        // Criteria Tab
+        this.actualCriteriaGridData = [];
+        this.RICriteriaListData = [];
+        this.currentSelectedRICriteria = {};
+        this.currentRICriteriaGridResults = [];
+        this.firstRICriteriaLoad = false;
+        this.currentRICriteriaIndex = 0;
+        this.previewCriteria = false;
+        this.initiationCriteria = false;
+
+        // non-traceable Result
+        this.RINonTraceableResultData = [];
+        this.currentRINonTraceableResultRecord = {};
+        this.currentRINonTraceableResultResults = [];
+        this.firstRINonTraceableResultLoad = false;
+        this.currentRINonTraceableResultIndex = 0;
+
+        // Traceable Result
+        this.RITraceableResultData = [];
+        this.currentRITraceableResultRecord = {};
+        this.currentRITraceableResultResults = [];
+        this.firstRITraceableResultLoad = false;
+        this.currentRITraceableResultIndex = 0;
+
+        // Initiation Modal
+        this.initiationData = {};
+
+        //AssociatedSubTierSupplier Modal
+        this.riAssociatedSubTierSuppliersGridData = [];
+        this.currentSelectedAssociatedSubTierSuppliers = [];
+    }
+
+    clearQueryCheckBoxData() {
+        this.queryCheckBoxData.waitingInspection = true;
+        this.queryCheckBoxData.startedInspection = false;
+        this.queryCheckBoxData.completedInspection = false;
+        this.queryCheckBoxData.waitingSourceInspection = false;
+        this.queryCheckBoxData.startedSourceInspection = false;
+        this.queryCheckBoxData.completedSourceInspection = false;
+        this.queryCheckBoxData.skippable = undefined;
+    }
+
+    clearIdentificationTab() {
+        this.isIdentificationTabEdited = false;
+        this.drawRedBorderRiIdent = {};
+        this.savedDataConfirmMsgs = [];
+        if (this.modifiedRiIdentRec) {
+            lodash.merge(this.modifiedRiIdentRec, lodash.cloneDeep(this.riIdentRec));
+        } else {
+            this.modifiedRiIdentRec = lodash.cloneDeep(this.riIdentRec);
+        }
+    }
+
+    clearCriteriaTab() {
+        this.RICriteriaListData = lodash.cloneDeep(this.actualCriteriaGridData);
+    }
+
+    clearResultsTab () {
+        this.isResultsTabEdited = false;
+    }
+
+    cancelChanges() {
+        this.recordIsEdited = false;
+        this.clearIdentificationTab();
+        this.clearCriteriaTab();
+        this.clearResultsTab();
+    }
+
+    checkEditStatusForAllTab() {
+        return this.isIdentificationTabEdited || this.isResultsTabEdited;
+    }
+
+    setRiSetup(riSetup) {
+        this.riSetup = riSetup;
+    }
+
+    setRiPwAdmin(riPwAdmin) {
+        this.riPwAdmin = riPwAdmin;
+        this.allowViewEditInspections = riPwAdmin.allowViewEditInspections == 'T' ? true : false;
+    }
+
+    getFlagChange() {
+        return this.recordIsEdited;
+    }
+
+    setFlagChange(value) {
+        this.recordIsEdited = value;
+    }
+
+    
+
+   
+}
+
+

@@ -2309,6 +2309,8 @@ import { InspectionPlanResponseDTO } from './dto/inspectionPlanResponseDTO.model
 import { RiCustomDataSaveRequestDTO } from './dto/riCustomDataSaveRequestDTO.model';
 import { RiMasterSaveRequestDTO } from './dto/riMasterSaveRequestDTO.model';
 import { AssociatedInventoryResponseDTO } from './dto/associatedInventoryResponseDTO.model';
+import { PartStatusRequestDTO } from './dto/partStatusRequestDTO.model';
+import { PartStatusResponseDTO } from './dto/partStatusResponseDTO.model';
 
 
 const HTTP = new WeakMap();
@@ -9992,6 +9994,11 @@ export class AngularDataService {
     validateInspectionCompleteForInventoryList(params: RiResultSaveRequestDTO) {
         return this.doPut<AssociatedInventoryResponseDTO>("ri/validateInspectionCompleteForInventoryList", params);
     }
+
+    getPartStatusRecord(params: PartStatusRequestDTO) {
+        return this.doPut<PartStatusResponseDTO>('sm/getPartStatusRecord', params);
+    }
+
 
 
 }

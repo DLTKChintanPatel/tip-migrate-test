@@ -9,6 +9,7 @@ import { EnableCustomDataCaptureRequestDTO } from "../../common/dataservice/dto/
 import { InspectionMemoRequestDTO } from "../../common/dataservice/dto/inspectionMemoRequestDTO.model";
 import { ItemMasterRequestDTO } from "../../common/dataservice/dto/itemMasterRequestDTO.model";
 import { MemoRequestDTO } from "../../common/dataservice/dto/memoRequestDTO.model";
+import { PartStatusRequestDTO } from "../../common/dataservice/dto/partStatusRequestDTO.model";
 import { pwAdminRequestDTO } from "../../common/dataservice/dto/pwAdminRequestDTO.model";
 import { RICriteriaAuxRequestDTO } from "../../common/dataservice/dto/rICriteriaAuxRequestDTO.model";
 import { RICriteriaRequestDTO } from "../../common/dataservice/dto/rICriteriaRequestDTO.model";
@@ -23,6 +24,8 @@ import { SpcCriteriaListRequestDTO } from "../../common/dataservice/dto/spcCrite
 import { SpcNumResultsRegisterRequestDTO } from "../../common/dataservice/dto/spcNumResultsRegisterRequestDTO.model";
 import { SpcSessionUpdateRequestDTO } from "../../common/dataservice/dto/spcSessionUpdateRequestDTO.model";
 import { SpcSetupListRequestDTO } from "../../common/dataservice/dto/spcSetupListRequestDTO.model";
+import { SupplierNameRequestDTO } from "../../common/dataservice/dto/supplierNameRequestDTO.model";
+import { TipGridColumn } from "../tipBasicComponents/grid/grid.types";
 
 @Injectable({
     providedIn: 'root',
@@ -145,91 +148,102 @@ export class ReceivingInspectionService {
         return this.angularDataService.getItemMaster(params).pipe(map(response => response.body));
     }
 
-    getPurchasingDetailsColumns(lang) {
-        let columns = [ {
+    getSupplierName(params: SupplierNameRequestDTO) {
+      return this.angularDataService.getSupplierName(params).pipe(map(response => response.body));
+    }
+
+    getPartStatusRecord(params: PartStatusRequestDTO) {
+        return this.angularDataService.getPartStatusRecord(params).pipe(map(response => response.body));
+      }
+
+
+
+    getPurchasingDetailsColumns(lang: Map<string, string> ) {
+        let columns: Array<TipGridColumn> = [ {
             "alignment": 'center',
             "dataField": 'clauseCode',
-            "caption":   lang.CLAUSE_ID
+            "caption":   lang['CLAUSE_ID']
         },
         {
             "alignment": 'center',
             "dataField": 'clauseDesc',
-            "caption":   lang.DESCRIPTION
+            "caption":   lang['DESCRIPTION']
         },
         ];
         return columns;
     }
 
-    getModifyKeyDataColumns(lang, $compile, $scope) {
-        return [ {
+    getModifyKeyDataColumns(lang: Map<string, string> ) {
+        let columns: Array<TipGridColumn> = [ {
             "alignment":    "center",
             "dataField":    "beginningSn",
-            "caption":      lang.SERIAL_NUMBER,
+            "caption":      lang['SERIAL_NUMBER'],
             "allowEditing": true
         },
         {
             "alignment":     "center",
             "dataField":     "dateCode",
-            "caption":       lang.DATE_CODE,
+            "caption":       lang['DATE_CODE'],
             "allowEditing":  true,
-            "customizeText": function (cell) {
+            "customizeText":  (cell) => {
                 return cell.valueText.toUpperCase();
             }
         },
         {
             "alignment":     "center",
             "dataField":     "lotCode",
-            "caption":       lang.LOT_CODE,
+            "caption":       lang['LOT_CODE'],
             "allowEditing":  true,
-            "customizeText": function (cell) {
+            "customizeText":  (cell) => {
                 return cell.valueText.toUpperCase();
             }
         },
         {
             "alignment":     "center",
             "dataField":     "heatCode",
-            "caption":       lang.HEAT_CODE,
+            "caption":       lang['HEAT_CODE'],
             "allowEditing":  true,
-            "customizeText": function (cell) {
+            "customizeText":  (cell) => {
                 return cell.valueText.toUpperCase();
             }
         },
         {
             "alignment":    "center",
             "dataField":    "manufacturer",
-            "caption":      lang.MANUFACTURER,
+            "caption":      lang['MANUFACTURER'],
             "allowEditing": true
         },
         {
             "alignment":    "center",
             "dataField":    "manufacturerDesc",
-            "caption":      lang.MANUFACTURER_DESCRIPTION,
+            "caption":      lang['MANUFACTURER_DESCRIPTION'],
             "allowEditing": false
         },
         ];
+        return columns;
     }
 
-    getRiInventoryGridColumns(lang) {
-        let columns = [ {
+    getRiInventoryGridColumns(lang: Map<string, string> ) {
+        let columns: Array<TipGridColumn> = [ {
             "alignment": 'center',
             "dataField": 'inventoryItemNumber',
-            "caption":   lang.INVENTORY_ITEM_NUMBER
+            "caption":   lang['INVENTORY_ITEM_NUMBER']
         }, {
             "alignment": 'center',
             "dataField": 'shelfLifeExpirationDate',
-            "caption":   lang.SHELF_LIFE_EXPIRATION_DATE
+            "caption":   lang['SHELF_LIFE_EXPIRATION_DATE']
         }, {
             "alignment": 'center',
             "dataField": 'lotCode',
-            "caption":   lang.LOT_CODE
+            "caption":   lang['LOT_CODE']
         }, {
             "alignment": 'center',
             "dataField": 'receiverNum',
-            "caption":   lang.RECEIVER_NUMBER
+            "caption":   lang['RECEIVER_NUMBER']
         }, {
             "alignment": 'center',
             "dataField": 'receiverShelfLife',
-            "caption":   lang.SHELF_LIFE_EXPIRATION_DATE
+            "caption":   lang['SHELF_LIFE_EXPIRATION_DATE']
         },
         ];
         return columns;
