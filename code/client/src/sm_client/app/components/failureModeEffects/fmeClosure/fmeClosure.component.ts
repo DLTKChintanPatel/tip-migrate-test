@@ -6,7 +6,7 @@ import { InfoDrilldownRequestDTO } from './../../../common/dataservice/dto/infoD
 import { FmeCreateOrUpdateRequestDTO } from './../../../common/dataservice/dto/fmeCreateOrUpdateRequestDTO.model';
 import { TipUiSortableOptions } from './../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component';
 import { TipQaUiElement } from './../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
-import { TipAttachmentSettings } from './../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { TipAttachmentBarSaveAttachmentGrpEvent, TipAttachmentSettings } from './../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { FailureModeEffectsService } from './../failureModeEffects.service';
 import { FmeTypeDomain } from './../fmeAdministration/moduleSetup/fmeType/fmeType.domain';
 import { FmeClosureService } from './fmeClosure.service';
@@ -90,9 +90,10 @@ export class FmeClosureComponent extends FailureModeEffectsCommonController impl
             this.initializeUILayout();
         });
 
-        // this.subscribeToEventQueueService(this.fmeTypeDomain, "VALIDATE_REQUIRED_CUSTOM_FIELDS", (event, args) => {     // TODO: doesn't have corresponding dispatch event
-        //     this.validateRequiredCustomFields(args.approvalOrLoginId);
-        // });
+        this.subscribeToEventQueueService(this.fmeTypeDomain, "VALIDATE_REQUIRED_CUSTOM_FIELDS", (event) => {
+            let args = event.payload;   // TODO: maybe habib vai has some plan here
+            this.validateRequiredCustomFieldsOfClosure(args.approvalOrLoginId);
+        });
 
         this.domain.currentTab = this.name;
     }
@@ -173,7 +174,7 @@ export class FmeClosureComponent extends FailureModeEffectsCommonController impl
         }
     }
 
-    getSortableOptionsProperties(viewName) {
+    getSortableOptionsProperties(viewName: string) {
         return {
             "connectWith": '#FMEClosureParentId .tipitem',
             'ui-floating': true,
@@ -318,7 +319,7 @@ export class FmeClosureComponent extends FailureModeEffectsCommonController impl
         this.closureAttachSettings.attachmentGrp = this.fmeRecord.closureAttachmentGrp;
     }
 
-    saveClosureAttachments ( attachmentGrp ) {
+    saveClosureAttachments (attachmentGrp: TipAttachmentBarSaveAttachmentGrpEvent) {
         this.fmeRecord.closureAttachmentGrp = attachmentGrp;
         this.fmeRecord.isClosureAttachmentRevised = 'T';
         this.dataModified();
@@ -329,7 +330,7 @@ export class FmeClosureComponent extends FailureModeEffectsCommonController impl
         this.dataModified();
     }
 
-    saveData(userAcceptedAllWarnings) {
+    saveData(userAcceptedAllWarnings: boolean) {
         let fmeRecordParams: FmeCreateOrUpdateRequestDTO = {
             "fmeRecord":               this.getReadOnlyFmeRecordOnThisScreen() as FmeRecord,
             "isCreating":              this.domain.isFmeCreating,
@@ -365,16 +366,16 @@ export class FmeClosureComponent extends FailureModeEffectsCommonController impl
         return lodash.cloneDeep(this.fmeRecord);
     }
 
-    // validateRequiredCustomFields(approvalOrLoginId) {  // TODO: check: subscribeToEventQueueService("VALIDATE_REQUIRED_CUSTOM_FIELDS")
-    //     let viewList = [ 'generalView' ];
-    //     if (super.validateRequiredCustomFields(viewList)) {
-    //         this.scope.$emit(this.BROADCAST_MESSAGES.CUSTOM_FIELDS_VALIDATION_SUCCESS, {
-    //             "approvalOrLoginId": approvalOrLoginId
-    //         });
-    //     }
-    // }
+    validateRequiredCustomFieldsOfClosure(approvalOrLoginId: string) {  
+        let viewList = [ 'generalView' ];
+        if (super.validateRequiredCustomFields(viewList)) {
+            this.domain.dispatchEvent(this.BROADCAST_MESSAGES.CUSTOM_FIELDS_VALIDATION_SUCCESS, {
+                "approvalOrLoginId": approvalOrLoginId
+            });
+        }
+    }
 
-    handleSaveValidationErrors(message) {
+    handleSaveValidationErrors(message: string) {
         let errorAndWarningMessageObj = super.handleValidationErrors(message);
         let errorMessage = errorAndWarningMessageObj['errorMessage'];
         let warningMessage = errorAndWarningMessageObj['warningMessage'];
