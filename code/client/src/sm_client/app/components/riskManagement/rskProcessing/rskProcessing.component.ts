@@ -167,11 +167,11 @@ export class RskProcessingComponent extends RiskManagementCommonController imple
     }
 
     isRskStatusNewOrWp(): boolean {
-        return ([ 'NEW', 'WP' ].includes(lodash.get(this, "domain.getRskRecord().rskStatus", null)));
+        return ([ 'NEW', 'WP' ].includes(this.domain.getRskRecord()?.rskStatus));
     }
 
     isRskStatusWp(): boolean {
-        return (lodash.get(this, "domain.getRskRecord().rskStatus", null) == 'WP');
+        return (this.domain.getRskRecord()?.rskStatus == 'WP');
     }
 
     isViewOnlyForNewStatus(): boolean {
@@ -205,7 +205,7 @@ export class RskProcessingComponent extends RiskManagementCommonController imple
     /** Disable and enable field based on RSK type */
     enableDisableField(): void {
         if (this.domain.getRskType()) {
-            this.setElementState("owner", "F", lodash.get(this, "domain.getRskType().ownerValidate", null));
+            this.setElementState("owner", "F", this.domain.getRskType()?.ownerValidate);
         }
     }
 
@@ -244,7 +244,7 @@ export class RskProcessingComponent extends RiskManagementCommonController imple
 
     loadUILayout(): Promise<LoadLayoutResponseDTO> {
         this.defaultUiFields();
-        if (lodash.get(this, "domain.getRskType().typeRev", null)) {
+        if (this.domain.getRskType()?.typeRev) {
             return this.loadCustomElements().then(() => {
                 let params: LoadLayoutRequestDTO = {
                     "loginId":      this.userData.loginId,

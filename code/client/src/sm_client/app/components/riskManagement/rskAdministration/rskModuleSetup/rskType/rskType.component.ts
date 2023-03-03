@@ -4,8 +4,6 @@ import { Component, OnInit, OnDestroy } from "@angular/core";
 import { RskTypeHist } from "src/sm_client/app/common/dataservice/domain/rskTypeHist.model";
 import { RskTypeRequestDTO } from "src/sm_client/app/common/dataservice/dto/rskTypeRequestDTO.model";
 import { RskTypeSaveOrUpdateRequestDTO } from "src/sm_client/app/common/dataservice/dto/rskTypeSaveOrUpdateRequestDTO.model";
-import { LocalizationService } from "src/sm_client/app/common/localizationServiceAngular/localizationService";
-import { LocalizationServiceType } from "src/sm_client/app/common/localizationServiceAngular/localizationService.type";
 import { MESSAGE_DIALOG_BOX } from "src/sm_client/app/components/common/enums-angular";
 import { TipAttachmentBarComponent } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
@@ -28,47 +26,11 @@ export class RskTypeComponent extends RskTypeCommonController implements OnInit,
 
     ngOnInit(): void {
         super.onInit();
-        this.activate();
-        this.setAccess();
         this.useHistory = null;
     }
 
     ngOnDestroy(): void {
         super.onDestroy();
-    }
-    
-    activate(): void {
-        super.activate();
-        if (!this.tipSharedService.stateInfoService.getCurrentState().includes('app.rsktype.rsktypeuiconfig')) {
-            this.domain.localizationService = this.createLocalizationService();
-            this.domain.localizationService.initialize(true);
-        }
-    }
-
-    createLocalizationService(): LocalizationService {
-        let options: LocalizationServiceType = {
-            "labelEditEnabled":     this.isUiLabelEditEnabled(),
-            "exceptionOccurred":    (message) => this.showMessage(message, MESSAGE_DIALOG_BOX.OK),
-            "selectingNewLanguage": () => {
-                return this.isSelectingNewLanguageAllowed();
-            },
-            "onNewLangSelected": () => {
-                this.domain.dispatchEvent("UI_CONFIG_LANGUAGE_CHANGED_BROADCAST");
-            }
-        };
-        return this.domain.localizationService = new LocalizationService(this.tipSharedService, options);
-    }
-
-    isSelectingNewLanguageAllowed(): boolean {
-        if (!this.domain.saveDataDisable || this.isLanguageEdited()) {
-            this.showMessage("SAVE_DATA_WARNING", MESSAGE_DIALOG_BOX.OK);
-            return false;
-        }
-        return true;
-    }
-
-    isUiLabelEditEnabled(): boolean {
-        return this.userData.isWebAdmin;
     }
 
     disablePrevRecord(): boolean {

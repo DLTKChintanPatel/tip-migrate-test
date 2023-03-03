@@ -271,13 +271,13 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
     }
 
     readOnlyBasedOnSupplier(element: string|number ): boolean {
-        if (!this.domain?.supplierRestrictionObj?.supplierRestricted) {
+        if (!this.domain.supplierRestrictionObj?.supplierRestricted) {
             return false;
         }
         let supplierFieldId: string[] = [ "rskSupplier" ];
         let disableWhenSupRestricted: string[] = [ "siteCode", "rskContract", "rskProject", "customerNumber" ];
         const elementStr = "" + element;
-        if ((supplierFieldId.includes(elementStr) && !this.domain?.supplierRestrictionObj?.hasMultipleSupplier)
+        if ((supplierFieldId.includes(elementStr) && !this.domain.supplierRestrictionObj?.hasMultipleSupplier)
             || disableWhenSupRestricted.includes(elementStr) ) {
             return true;
         }
@@ -294,7 +294,7 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
     }
 
     assignTypeCodeChangeEvent(): void {
-        uiLayoutUtils.assignTypeCodeChangeEvent(this.getCombinedArrayOfAllSection(), this.updateRskType);
+        uiLayoutUtils.assignTypeCodeChangeEvent(this.getCombinedArrayOfAllSection(), this.updateRskType.bind(this));
     } 
 
     updateRskType() {
@@ -308,13 +308,13 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
             uiElementsForValidation.forEach(elementId => {
                 let validationFields = uiElementsToRskTypeValidationFields[elementId];
                 if (validationFields.lockField) {
-                    this.domain.getRskType()[validationFields.lockField] = this.lookUpUIElementById[elementId].isLocked ? "T" : "F";
+                    this.domain.getRskType()[validationFields.lockField] = this.lookUpUIElementById.get(elementId).isLocked ? "T" : "F";
                 }
                 if (validationFields.validationField) {
-                    this.domain.getRskType()[validationFields.validationField] = this.lookUpUIElementById[elementId].validationType;
+                    this.domain.getRskType()[validationFields.validationField] = this.lookUpUIElementById.get(elementId).validationType;
                 }
                 if (validationFields.forceRequiredField) {
-                    this.domain.getRskType()[validationFields.forceRequiredField] = this.lookUpUIElementById[elementId].forceRequired;
+                    this.domain.getRskType()[validationFields.forceRequiredField] = this.lookUpUIElementById.get(elementId).forceRequired;
                 }
             });
             this.setIsRequiredBasedOnPoNumber();
@@ -322,18 +322,18 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
     }
 
     setValidationTypeBasedOnPoNumber(): void {
-        this.lookUpUIElementById.get('rskLn').validationType = this.lookUpUIElementById['rskPo'].validationType;
+        this.lookUpUIElementById.get('rskLn').validationType = this.lookUpUIElementById.get('rskPo').validationType;
     }
 
     setIsRequiredBasedOnPoNumber(): void {
-        this.lookUpUIElementById.get("rskPo").isRequired = lodash.get(this, "domain.getRskType().poNumberValidate", null) == 'V';
-        this.lookUpUIElementById.get("rskLn").isRequired = lodash.get(this, "domain.getRskType().poNumberValidate", null) == 'V';
-        this.lookUpUIElementById.get("releaseNum").isRequired = lodash.get(this, "domain.getRskType().poNumberValidate", null) == 'V';
+        this.lookUpUIElementById.get("rskPo").isRequired = this.domain.getRskType()?.poNumberValidate == 'V';
+        this.lookUpUIElementById.get("rskLn").isRequired = this.domain.getRskType()?.poNumberValidate == 'V';
+        this.lookUpUIElementById.get("releaseNum").isRequired = this.domain.getRskType()?.poNumberValidate == 'V';
     }
 
     loadUILayoutIdentification(): Promise<any> {
         this.defaultUiFields();
-        if (lodash.get(this, "domain.getRskType().typeRev", null)) {
+        if (this.domain.getRskType()?.typeRev) {
             return this.loadCustomElements().then(() => {
                 let params = {
                     "loginId":      this.userData.loginId,

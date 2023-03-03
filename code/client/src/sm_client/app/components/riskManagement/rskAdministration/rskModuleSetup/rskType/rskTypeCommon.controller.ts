@@ -9,12 +9,58 @@ import { MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-an
 import dxDataGrid from 'devextreme/ui/data_grid';
 import { GNotificationTemplate } from 'src/sm_client/app/common/dataservice/domain/gNotificationTemplate.model';
 import { GetNotificationTemplateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/getNotificationTemplateRequestDTO.model';
+import { LocalizationService } from 'src/sm_client/app/common/localizationServiceAngular/localizationService';
+import { LocalizationServiceType } from 'src/sm_client/app/common/localizationServiceAngular/localizationService.type';
 
 export class RskTypeCommonController extends BaseComponentController {
     templateList: GNotificationTemplate[];
 
     constructor(name: string, public domain: RskTypeDomain, public rskTypeService: RskTypeService, tipSharedService: TipSharedService) {
         super(name, tipSharedService.dataService, tipSharedService.uiRouter, domain, tipSharedService);
+    }
+
+    onInit(): void {
+        super.onInit();
+        this.activate();
+        this.setAccess();
+    }
+    
+    activate(): void {
+        super.activate();
+        if (!this.tipSharedService.stateInfoService.getCurrentState().includes('app.rsktype.rsktypeuiconfig')) {
+            this.domain.localizationService = this.createLocalizationService();
+            this.domain.localizationService.initialize(true);
+        }
+    }
+
+    createLocalizationService(): LocalizationService {
+        let options: LocalizationServiceType = {
+            "labelEditEnabled":     this.isUiLabelEditEnabled(),
+            "exceptionOccurred":    (message) => this.showMessage(message, MESSAGE_DIALOG_BOX.OK),
+            "selectingNewLanguage": () => {
+                return this.isSelectingNewLanguageAllowed();
+            },
+            "onNewLangSelected": () => {
+                this.domain.dispatchEvent("UI_CONFIG_LANGUAGE_CHANGED_BROADCAST");
+            }
+        };
+        return this.domain.localizationService = new LocalizationService(this.tipSharedService, options);
+    }
+
+    isSelectingNewLanguageAllowed(): boolean {
+        if (!this.domain.saveDataDisable || this.isLanguageEdited()) {
+            this.showMessage("SAVE_DATA_WARNING", MESSAGE_DIALOG_BOX.OK);
+            return false;
+        }
+        return true;
+    }
+
+    isUiLabelEditEnabled(): boolean {
+        return this.userData.isWebAdmin;
+    }
+
+    isLanguageEdited(): boolean {
+        return this.domain.localizationService?.edited;
     }
 
     showMessage(message: string, decision: string): Promise<string> {
@@ -92,10 +138,6 @@ export class RskTypeCommonController extends BaseComponentController {
     focusOnGridCell(dataGrid: dxDataGrid, index: number, cellName: string): void {
         dataGrid.focus(dataGrid.getCellElement(index, cellName));
         dataGrid.editCell(index, cellName);
-    }
-
-    isLanguageEdited(): boolean {
-        return this.domain.localizationService?.edited;
     }
 
     checkShouldPreventStateChange(transitionInfo?: StateTransitionInfo): boolean {

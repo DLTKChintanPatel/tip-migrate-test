@@ -484,7 +484,7 @@ export class RiskManagementComponent extends RiskManagementCommonController impl
 
     selectRskGridRow ( index: number ): void {
         if ( index > -1 ) {
-            if (lodash.get(this, "domain.getRskRecord().rsksn", 0) > 0) {
+            if (this.domain.getRskRecord()?.rsksn > 0) {
                 // todo
                 // this.unlockRsk( this.domain.getRskRecord().rsksn );
             }
@@ -502,7 +502,7 @@ export class RiskManagementComponent extends RiskManagementCommonController impl
     }
 
     subscriptionEnabled (): boolean {
-        return lodash.get(this, "domain.getRskRecord().rsksn", 0) && this.domain.rskPwadmin 
+        return this.domain.getRskRecord()?.rsksn && this.domain.rskPwadmin 
                     && (this.domain.rskPwadmin.allowSubscribeOwnLogin === 'T' || this.domain.rskPwadmin.allowSubscribeAllLogin === 'T');
     }
 
@@ -535,7 +535,7 @@ export class RiskManagementComponent extends RiskManagementCommonController impl
         if (row.rskStatus === 'NEW' || row.rskStatus === 'VD') {
             return false;
         }
-        if ((this.domain.rskPwadmin.alwRvrsRvsCls !== 'T' || (lodash.get(this, "domain.getRskType().alwRvrsFromCls", "F") !== 'T')) && row.rskStatus === 'CLS') {
+        if ((this.domain.rskPwadmin.alwRvrsRvsCls !== 'T' || (this.domain.getRskType()?.alwRvrsFromCls !== 'T')) && row.rskStatus === 'CLS') {
             return false;
         }
         let tabList = [ 'list', 'actionhistory', 'closure', 'approvals', 'processing' ];
@@ -551,7 +551,7 @@ export class RiskManagementComponent extends RiskManagementCommonController impl
         }
         if ( this.domain.rskPwadmin.alwRvrsRvsCls === 'T' && row.rskStatus === 'CLS' &&
                 !this.checkCurrentPage(tabList.splice(0, 2)) &&
-                lodash.get(this, "domain.getRskType().alwRvrsFromCls", "F") === 'T' ) {
+                this.domain.getRskType()?.alwRvrsFromCls === 'T' ) {
             return true;
         }
         return false;
@@ -575,7 +575,7 @@ export class RiskManagementComponent extends RiskManagementCommonController impl
         this.documentReversalRskStatus = this.targetRskStatusForPage();
         if (this.documentReversalRskStatus) {
             this.documentReversalComment = "";
-            this.documentReversalAskComments = lodash.get(this, "domain.getRskType().rvrsCmntPrmpt", "F") === 'T';
+            this.documentReversalAskComments = this.domain.getRskType()?.rvrsCmntPrmpt === 'T';
             showModal('#documentReversalMess');
         }
     }
@@ -585,8 +585,8 @@ export class RiskManagementComponent extends RiskManagementCommonController impl
     }
 
     documentReversalClickOk (): void {
-        if (lodash.get(this, "domain.getRskType().rvrsCmntPrmpt", "F") === 'T'
-                && lodash.get(this, "domain.getRskType().forceReverseComment", "F") === 'T' && this.documentReversalComment.trim() === '') {
+        if (this.domain.getRskType()?.rvrsCmntPrmpt === 'T'
+                && this.domain.getRskType()?.forceReverseComment === 'T' && this.documentReversalComment.trim() === '') {
             this.showMessageBox("PLEASE_ENTER_A_REVERSAL_COMMENT_BEFORE_CONTINUING", MESSAGE_DIALOG_BOX.OK).then(() => {
                 setTimeout(() => {
                     this.documentReversalCommentsContainer.instance.focus();

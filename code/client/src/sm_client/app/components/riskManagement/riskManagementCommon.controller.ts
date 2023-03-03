@@ -428,7 +428,7 @@ export class RiskManagementCommonController extends BaseComponentController {
                 if (duplicateElement) {
                     this.showWarningMessage("DUPLICATE_DATA_SEGMENT_IN_TAB");
                 } else {
-                    let newElementToAdd = lodash.cloneDeep(selectedElements[i]) as any;
+                    let newElementToAdd: CustomElementDTO = lodash.cloneDeep(selectedElements[i]);
                     this.prepareElementToDisplay(newElementToAdd, true);
                     this.adminDrawerView.push(newElementToAdd);
                     this.lookUpUIElementById.set(newElementToAdd.id, newElementToAdd);
@@ -458,7 +458,7 @@ export class RiskManagementCommonController extends BaseComponentController {
     }
 
     /**Call this function for each custom element */
-    prepareElementToDisplay(customElement: CustomElementDTO, isReadOnly) {
+    prepareElementToDisplay(customElement: CustomElementDTO, isReadOnly: boolean): void {
         const elementToView: TipQaUiElement = customElement as unknown as TipQaUiElement;
         elementToView.id = elementToView.elementId;
         elementToView.isRequired = customElement.isRequired === "T" ? true : false;
@@ -539,8 +539,8 @@ export class RiskManagementCommonController extends BaseComponentController {
 
     /**Load custom element in screen */
     loadCustomElements() {
-        let moduleFk = lodash.get(this, "domain.getRskType().rskTypePk", 0);
-        let moduleRev = lodash.get(this, "domain.getRskType().typeRev", 0);
+        let moduleFk = this.domain.getRskType()?.rskTypePk;
+        let moduleRev = this.domain.getRskType()?.typeRev;
         let moduleSn = 0;
         let params : CustomElementGetRequestDTO = {
             "moduleFk":     moduleFk,
@@ -755,8 +755,8 @@ export class RiskManagementCommonController extends BaseComponentController {
                 elementSpecData.push(spec);
             }
         }
-        let moduleFk = lodash.get(this, "domain.getRskType().rskTypePk", 0);
-        let moduleRev = lodash.get(this, "domain.getRskType().typeRev", 0);
+        let moduleFk = this.domain.getRskType()?.rskTypePk;
+        let moduleRev = this.domain.getRskType()?.typeRev;
         if (this.hasCustomElement && this.isCustomElementUpdated) {
             let params: EnableCustomDataCaptureRequestDTO = {
                 "enableDataCapture": true,
@@ -1013,8 +1013,8 @@ export class RiskManagementCommonController extends BaseComponentController {
 
         Object.keys(errors).forEach(key => {
             if (errors[key] == 'V' || errors[key] == 'N') {
-                if (!ignoreUiElements && this.lookUpUIElementById[key]) {
-                    this.lookUpUIElementById[key].drawRedBorder = true;
+                if (!ignoreUiElements && this.lookUpUIElementById.get(key)) {
+                    this.lookUpUIElementById.get(key).drawRedBorder = true;
                 }
                 invalidFields.push(key);
             } else {
@@ -1092,7 +1092,7 @@ export class RiskManagementCommonController extends BaseComponentController {
     isElementValid(element) {
         let isValid = true;
         if (element.isCustomElement && element.isRequired  && this.isNullOrEmpty(this.customElementData[element.bindValue])) {
-            this.lookUpUIElementById[element.id].drawRedBorder = true;
+            this.lookUpUIElementById.get(element.id).drawRedBorder = true;
             this.focusId = element.id;
             isValid = false;
         }
