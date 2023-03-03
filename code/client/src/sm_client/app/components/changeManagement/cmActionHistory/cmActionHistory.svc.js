@@ -1,4 +1,4 @@
-// LINT_TAG E6BC3C698E9E404DDDFB5F76B2AFE66309BB23EE642EA32F7A0E84C3532274BA
+// LINT_TAG 86927417E0D1FD625C84DE204E65F514FD473137CF9CF3B85058FAE0E0D28D63
 'use strict';
 
 class CmActionHistoryService {
@@ -75,10 +75,19 @@ class CmActionHistoryService {
                 "caption":   lang.DATE_OF_PREVIOUS_ACTION
             },
             {
-                "alignment": 'center',
-                "dataField": 'delayMin',
-                "dataType":  'string',
-                "caption":   lang.ACTION_DELAY_TIME
+                "alignment":          'center',
+                "dataField":          'delayMin',
+                "dataType":           'string',
+                "calculateCellValue": function (data) {
+                    let days =  Math.trunc(((data.delayMin) ? (data.delayMin / 24 / 60) : 0));
+                    let hrs =  Math.trunc(((data.delayMin) ? (data.delayMin / 60 % 24) : 0));
+                    let mins = Math.trunc(((data.delayMin) ? (data.delayMin % 60) : 0));
+                    let dayCount = days ? (days + ' days, ') : null;
+                    let hrsMins = hrs + ' hrs, ' + mins + ' min';
+                    let cellVal = dayCount ? (dayCount + hrsMins) : hrsMins;
+                    return cellVal;
+                },
+                "caption": lang.ACTION_DELAY_TIME
             },
             {
                 "alignment":    'center',
