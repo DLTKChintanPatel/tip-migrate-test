@@ -473,6 +473,7 @@ export class AssetNumberFindFormComponent implements OnInit, AfterViewInit {
         this.isToolRecording = isToolRecording;
         this.initialize();
         this.clearFields();
+        this.getAssetStatusList();
     }
 
     isOkDisable() {
