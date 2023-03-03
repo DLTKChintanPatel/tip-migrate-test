@@ -1,4 +1,4 @@
-// LINT_TAG 2B74D0827F6D94B7E3E4A6DA0042AFFAAAD7F8C2AD659FD9D37FFA5171D40DF8
+// LINT_TAG 84DC9D72510CA2F1AC9E5E0E562852EB91A271C576E7D1A94EF43AE00BD93E86
 'use strict';
 
 class FmeActionHistoryService {
@@ -75,10 +75,19 @@ class FmeActionHistoryService {
                 "caption":   lang.DATE_OF_PREVIOUS_ACTION
             },
             {
-                "alignment": 'center',
-                "dataField": 'delayMin',
-                "dataType":  'string',
-                "caption":   lang.ACTION_DELAY_TIME
+                "alignment":          'center',
+                "dataField":          'delayMin',
+                "dataType":           'string',
+                "calculateCellValue": function (data) {
+                    let days =  Math.trunc(((data.delayMin) ? (data.delayMin / 24 / 60) : 0));
+                    let hrs =  Math.trunc(((data.delayMin) ? (data.delayMin / 60 % 24) : 0));
+                    let mins = Math.trunc(((data.delayMin) ? (data.delayMin % 60) : 0));
+                    let dayCount = days ? (days + ' days, ') : null;
+                    let hrsMins = hrs + ' hrs, ' + mins + ' min';
+                    let cellVal = dayCount ? (dayCount + hrsMins) : hrsMins;
+                    return cellVal;
+                },
+                "caption": lang.ACTION_DELAY_TIME
             },
             {
                 "alignment":    'center',

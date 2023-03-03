@@ -1,4 +1,4 @@
-// LINT_TAG 11F99E98D80407211F843F619C99708A61685FBE9DD3D2EACA4F316BFEFD5833
+// LINT_TAG F40E0814763E9F245D36F1617F6795134A7F1791C8A0572380D7BF2D0FA96489
 'use strict';
 
 class RskActionHistoryService {
@@ -75,10 +75,19 @@ class RskActionHistoryService {
                 "caption":   lang.DATE_OF_PREVIOUS_ACTION
             },
             {
-                "alignment": 'center',
-                "dataField": 'delayMin',
-                "dataType":  'string',
-                "caption":   lang.ACTION_DELAY_TIME
+                "alignment":          'center',
+                "dataField":          'delayMin',
+                "dataType":           'string',
+                "calculateCellValue": function (data) {
+                    let days =  Math.trunc(((data.delayMin) ? (data.delayMin / 24 / 60) : 0));
+                    let hrs =  Math.trunc(((data.delayMin) ? (data.delayMin / 60 % 24) : 0));
+                    let mins = Math.trunc(((data.delayMin) ? (data.delayMin % 60) : 0));
+                    let dayCount = days ? (days + ' days, ') : null;
+                    let hrsMins = hrs + ' hrs, ' + mins + ' min';
+                    let cellVal = dayCount ? (dayCount + hrsMins) : hrsMins;
+                    return cellVal;
+                },
+                "caption": lang.ACTION_DELAY_TIME
             },
             {
                 "alignment":    'center',

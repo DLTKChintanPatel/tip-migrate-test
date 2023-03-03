@@ -1,4 +1,4 @@
-// LINT_TAG AFB4B6B3655274307E0312886C626293E022A07F38180A1565CD368CFFFCA416
+// LINT_TAG E3C695B86095993738009070E22165ECA4D84D5FC6D83C97887C3551717935F2
 import * as dx from 'DevExpress/dist/js/dx.all';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1111,28 +1111,48 @@ class CorrectiveActionController extends ComponentController {
             angular.element('#warningMessCa').modal('show');
             this.unlockCa(this.domain.selectedListRow.casn);
         } else if ( !this.isNullOrEmpty( caRecord.casn ) && caRecord.casn != 0 ) {
-            let params = {
-                "businessUnit":      this.userData.businessUnit,
-                "supplierNumber":    caRecord.caSupplier,
-                "casn":              caRecord.casn,
-                "reassignComntText": reassignComntText ? reassignComntText : null,
-                "newCaWhoResp":      newWhoResp,
-                "isSupplier":        this.userData.restrictSupplier ? true : false,
-                "ccLoginId":         ccLoginId ? ccLoginId : ""
+            let validationParams = {
+                "businessUnit":               this.userData.businessUnit,
+                "loginId":                    newWhoResp,
+                "supplier":                   caRecord.caSupplier,
+                "siteCode":                   caRecord.siteCode,
+                "activateSupplierBySiteCode": this.userData.activateSupplierBySiteCode
             };
-            let self = this;
-            this.dataService.reassignCa( params ).then( data =>{
+
+            this.dataService.validateDocumentReassignmentUser(validationParams).then( data => {
                 if ( data.data.message ) {
-                    self.warningMessage = data.data.message;
+                    this.warningMessage = data.data.message;
                     angular.element( '#warningMessCa' ).modal( 'show' );
+                    this.unlockCa(this.domain.selectedListRow.casn);
+                } else if (!data.data.valid) {
+                    this.warningMessage = this.vari[0].INVALID_REASSIGNMENT;
+                    angular.element('#warningMessCa').modal('show');
+                    this.unlockCa(this.domain.selectedListRow.casn);
                 } else {
-                    self.updateCaRecordFieldAfterReassign( self, data.data.caRecord );
-                    self.warningMessage = self.vari[0].CA_REASSIGNED_TO + " " + data.data.caRecord.caWhoResp;
-                    angular.element( '#warningMessCa' ).modal( 'show' );
-                    this.scope.$broadcast( 'CA_REASSIGNED' );
+                    let params = {
+                        "businessUnit":      this.userData.businessUnit,
+                        "supplierNumber":    caRecord.caSupplier,
+                        "casn":              caRecord.casn,
+                        "reassignComntText": reassignComntText ? reassignComntText : null,
+                        "newCaWhoResp":      newWhoResp,
+                        "isSupplier":        this.userData.restrictSupplier ? true : false,
+                        "ccLoginId":         ccLoginId ? ccLoginId : ""
+                    };
+                    let self = this;
+                    this.dataService.reassignCa( params ).then( data =>{
+                        if ( data.data.message ) {
+                            self.warningMessage = data.data.message;
+                            angular.element( '#warningMessCa' ).modal( 'show' );
+                        } else {
+                            self.updateCaRecordFieldAfterReassign( self, data.data.caRecord );
+                            self.warningMessage = self.vari[0].CA_REASSIGNED_TO + " " + data.data.caRecord.caWhoResp;
+                            angular.element( '#warningMessCa' ).modal( 'show' );
+                            this.scope.$broadcast( 'CA_REASSIGNED' );
+                        }
+                        this.unlockCa(this.domain.selectedListRow.casn);
+                    } );
                 }
-                this.unlockCa(this.domain.selectedListRow.casn);
-            } );
+            });
         } else {
             this.warningMessage = this.vari[0].SAVE_CA_FIRST;
             angular.element( '#warningMessCa' ).modal( 'show' );

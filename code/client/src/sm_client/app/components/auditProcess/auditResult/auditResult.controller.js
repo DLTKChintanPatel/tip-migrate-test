@@ -1,4 +1,4 @@
-// LINT_TAG A02B3DC4B99BA82F29D46972C1F147142345CF690B4B699A3064424216C95F95
+// LINT_TAG 44CA1981F2AEE0F3AAC09A8624C89C48F5648EDDE96C23852F92F0E4DC0E8F54
 'use strict';
 import $log from 'hlog';
 import AuditProcessController from '../auditProcess.controller';
@@ -2696,23 +2696,43 @@ class AuditResultController extends AuditProcessController {
             angular.element('#warningMessAm').modal('show');
             this.unlockAudit();
         } else if (!this.isNullOrEmpty(this.uiDataSource.amsn) && this.uiDataSource.amsn != 0) {
-            let params = {
-                "amsn":     this.uiDataSource.amsn,
-                "assignTo": toWho
+            let validationParams = {
+                "businessUnit":               this.userData.businessUnit,
+                "loginId":                    toWho,
+                "supplier":                   this.amRecord.supplier,
+                "siteCode":                   this.amRecord.siteCode,
+                "activateSupplierBySiteCode": this.userData.activateSupplierBySiteCode
             };
-            this.dataService.reassignAudit(params).then(data =>{
-                $log.info("reassignAm: ", data);
-                $log.info("message: " + data.data.message);
-                if (data.data.message) {
-                    this.warningMessage = this.vari[0][data.data.message];
+
+            this.dataService.validateDocumentReassignmentUser(validationParams).then( data => {
+                if ( data.data.message ) {
+                    this.warningMessage = data.data.message;
                     angular.element('#warningMessAm').modal('show');
+                    this.unlockAudit();
+                } else if (!data.data.valid) {
+                    this.warningMessage = this.vari[0].INVALID_REASSIGNMENT;
+                    angular.element('#warningMessAm').modal('show');
+                    this.unlockAudit();
                 } else {
-                    this.updateRecordFieldAfterReassign(data.data);
-                    this.applyMenuItemAccess();
-                    this.warningMessage = this.vari[0].RECORD_REASSIGNED + " " + data.data.assignedTo;
-                    angular.element('#warningMessAm').modal('show');
+                    let params = {
+                        "amsn":     this.uiDataSource.amsn,
+                        "assignTo": toWho
+                    };
+                    this.dataService.reassignAudit(params).then(data =>{
+                        $log.info("reassignAm: ", data);
+                        $log.info("message: " + data.data.message);
+                        if (data.data.message) {
+                            this.warningMessage = this.vari[0][data.data.message];
+                            angular.element('#warningMessAm').modal('show');
+                        } else {
+                            this.updateRecordFieldAfterReassign(data.data);
+                            this.applyMenuItemAccess();
+                            this.warningMessage = this.vari[0].RECORD_REASSIGNED + " " + data.data.assignedTo;
+                            angular.element('#warningMessAm').modal('show');
+                        }
+                        this.unlockAudit();
+                    });
                 }
-                this.unlockAudit();
             });
         } else {
             this.warningMessage = this.vari[0].SAVE_BEFORE_REASSIGN;

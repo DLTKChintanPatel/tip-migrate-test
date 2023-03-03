@@ -1,4 +1,4 @@
-// LINT_TAG 862CE114DA90E8342AB712C920CA161F2D2C7CF2F4FC9256C350D6A9296DA195
+// LINT_TAG 12601C66E8DB3E51A5F61859E89D38BD03838628CC1ADA670F6611A5FC804CAA
 'use strict';
 import $log from 'hlog';
 import lodash, { defer } from 'lodash';
@@ -1421,26 +1421,44 @@ class NonconformanceController extends ComponentController {
             this.warningMessage = this.vari[0].SAME_WHO_RESP_REASSIGN_WARN;
             angular.element('#warningMessNc').modal('show');
         } else if (!this.isNullOrEmpty(this.ncRecord.ncsn)) {
-            let params = {
-                "businessUnit":      this.userData.businessUnit,
-                "supplierNumber":    this.ncRecord.ncSupplier,
-                "ncsn":              this.ncRecord.ncsn,
-                "reassignComntText": reassignComntText ? reassignComntText : null,
-                "newNcWhoResp":      newWhoResp,
-                "isSupplier":        this.userData.restrictSupplier ? true : false,
-                "ccLoginId":         ccLoginId ? ccLoginId : ""
+            let validationParams = {
+                "businessUnit":               this.userData.businessUnit,
+                "loginId":                    newWhoResp,
+                "supplier":                   this.ncRecord.ncSupplier,
+                "siteCode":                   this.ncRecord.siteCode,
+                "activateSupplierBySiteCode": this.userData.activateSupplierBySiteCode
             };
-            this.dataService.reassignNc(params).then(data => {
-                if (data.data.message) {
+
+            this.dataService.validateDocumentReassignmentUser(validationParams).then( data => {
+                if ( data.data.message ) {
                     this.warningMessage = data.data.message;
                     angular.element('#warningMessNc').modal('show');
+                } else if (!data.data.valid) {
+                    this.warningMessage = this.vari[0].INVALID_REASSIGNMENT;
+                    angular.element('#warningMessNc').modal('show');
                 } else {
-                    // this.updateNcRecordFieldAfterReassign(data.data.ncRecord);
-                    this.domain.ncData.ncRecord = data.data.ncRecord;
-                    this.setHeaderInfo(data.data.ncRecord, this);
-                    this.warningMessage = this.vari[0].NC_REASSIGNED_TO + " " + data.data.ncRecord.ncWhoResp;
-                    angular.element( '#warningMessNc' ).modal( 'show' );
-                    this.ncscope.$broadcast('NC_RECORD_CHANGED');
+                    let params = {
+                        "businessUnit":      this.userData.businessUnit,
+                        "supplierNumber":    this.ncRecord.ncSupplier,
+                        "ncsn":              this.ncRecord.ncsn,
+                        "reassignComntText": reassignComntText ? reassignComntText : null,
+                        "newNcWhoResp":      newWhoResp,
+                        "isSupplier":        this.userData.restrictSupplier ? true : false,
+                        "ccLoginId":         ccLoginId ? ccLoginId : ""
+                    };
+                    this.dataService.reassignNc(params).then(data => {
+                        if (data.data.message) {
+                            this.warningMessage = data.data.message;
+                            angular.element('#warningMessNc').modal('show');
+                        } else {
+                            // this.updateNcRecordFieldAfterReassign(data.data.ncRecord);
+                            this.domain.ncData.ncRecord = data.data.ncRecord;
+                            this.setHeaderInfo(data.data.ncRecord, this);
+                            this.warningMessage = this.vari[0].NC_REASSIGNED_TO + " " + data.data.ncRecord.ncWhoResp;
+                            angular.element( '#warningMessNc' ).modal( 'show' );
+                            this.ncscope.$broadcast('NC_RECORD_CHANGED');
+                        }
+                    });
                 }
             });
         } else {

@@ -1,4 +1,4 @@
-// LINT_TAG 5A22DC260478FE56D6C5242BCDF874CEF0B16012500A8C073A570C069CE70F4
+// LINT_TAG FFD1A9DFEFE7310828FAF23F3A481372A67000EAD32A46F86550C8C37210A09E
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -11279,6 +11279,14 @@ class DataService {
 
     updateWoOperationStepMfgPctUpdate(params) {
         return this.doPut("sf/updateWoOperationStepMfgPctUpdate", params);
+    }
+
+    validateDocumentReassignmentUser(params) {
+        return this.doPut("validateDocumentReassignmentUser", params);
+    }
+
+    validateDmDocumentReassignmentUser(params) {
+        return this.doPut("validateDmDocumentReassignmentUser", params);
     }
 
     static factory($q, $http, restService) {
