@@ -9,7 +9,7 @@
                 </div>
                 <div class="col-md-5 col-sm-4">
                     <input type="text" [(ngModel)]="domain.headerData.partNumber" class="form-control"
-                           [ngClass]="{'tip-red-background': domain.currentSelectedRecord.partIsOnHold == 'T' && !domain.recordCreationInProcess}"
+                           [ngClass]="{'tip-red-background': domain.currentSelectedRecord?.partIsOnHold == 'T' && !domain.recordCreationInProcess}"
                            readonly name="none" autocomplete="off"
                            (focus)="helpModalListener(vari[0].PART_NUMBER, 'Part_Number', '94ce69856a0e6adb1b413e0c188bd7a89a6776934413b7a210731d41217d6afd:0')">
                 </div>
@@ -408,11 +408,7 @@
                 <div class="row margin-btn-rows">
                     <div class="col-sm-12">
                         <label>{{vari[0].HOLD_REASON}}</label>
-                        <div id="reasonForHoldCurrentRecordContainer"
-
-                             dx-html-editor="getEditorConfig()"
-                             reasonForHoldCurrentRecord="reasonForHoldCurrentRecord"
-                             disableItemControlFields="domain.disableItemControlFields">
+                        <div id="reasonForHoldCurrentRecordContainer">
                             <dx-html-editor #itemHoldHtmlEditor
                                             [(value)]="reasonForHoldCurrentRecord"
                                             [readOnly]="domain.disableItemControlFields"
@@ -488,14 +484,11 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-sm btn-primary" data-dismiss="modal" [attr.title]="lang.OK"
+                <button type="button" class="btn btn-sm btn-primary" data-dismiss="modal" [attr.title]="vari[0].OK"
                         (click)="updateSelectedTcBomRecords()"> {{vari[0].OK}}</button>
                 <button type="button" class="btn btn-sm btn-primary" data-dismiss="modal"
-                        [attr.title]="lang.CANCEL">{{vari[0].CANCEL}}</button>
+                        [attr.title]="vari[0].CANCEL">{{vari[0].CANCEL}}</button>
             </div>
         </div>
     </div>
 </div>
-
-
-<!--<tippartcriticalityfindform lang="vm.vari[0]" pagescope="vm" style="z-index: 1070;"></tippartcriticalityfindform>-->

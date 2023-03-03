@@ -3,7 +3,11 @@ import {TipSharedService} from "src/sm_client/app/sharedTools/tipSharedService.s
 import {ItemMasterDomain} from "./itemMaster.domain";
 import {map} from "rxjs/operators";
 import {DOMAIN_EVENT_TYPES} from "../../common/enums-angular";
-import {TipQaUiElement, TipQaUiElementId} from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
+import {
+    TipQaDropDownSelectOptions,
+    TipQaUiElement,
+    TipQaUiElementId
+} from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
 import {TipUiSortableOptions} from "../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component";
 import {GetItemMasterQueryResponseObject} from "../../../common/dataservice/dto/getItemMasterQueryResponseObject.model";
 
@@ -46,13 +50,15 @@ export class ItemMasterCommonController extends BaseComponentController {
         return this.tipSharedService.messageDialogBoxAngularService.show(this.getVariMessage(msg), this.enums.MESSAGE_DIALOG_BOX.OK);
     }
 
-    isRecordEdited(): boolean {
-        return this.domain.newRecord || this.domain.recordEdited;
-    }
-
     setRecord(record): void {
+        this.domain.modifiedItemMasterRecord = null;
         this.domain.currentSelectedRecord = record;
-        this.domain.dispatchEvent(DOMAIN_EVENT_TYPES.RECORD_CHANGED);
+        this.domain.recordCreationInProcess = false;
+        this.domain.deleteDisable = this.domain.accessType != "E";
+        this.domain.createNewDisable = this.domain.accessType != "E";
+        this.domain.headerDisable = this.domain.accessType != "E";
+        this.updateHeaderInfo(record);
+        this.domain.dispatchEvent('RECORD_CHANGED_OR_SAVED_OR_CANCELED');
     }
 
     openCurrentRecordModal(data, isScreenReadOnly) {
@@ -91,29 +97,6 @@ export class ItemMasterCommonController extends BaseComponentController {
         }
     }
 
-    getSortableOptionsProperties(view: TipQaUiElement[], updateTypeFunc: Function): TipUiSortableOptions {
-        return {
-            "receive": () => {
-                this.receiving = true;
-            },
-            "update": () => {
-                if (this.receiving) {
-                    view.forEach((element) => {
-                        if (element.validationType == 'D') {
-                            element.validationType = 'O';
-                            updateTypeFunc();
-                        }
-                        return element.id;
-                    });
-                    this.receiving = false;
-                }
-            },
-            "stop": () => {
-                updateTypeFunc();
-            }
-        };
-    }
-
     getSnSetUp(): void {
         this.tipSharedService.angularDataService.getSnSetup().pipe(map(response => response.body)).subscribe(data => {
             if (data.message) {
@@ -124,10 +107,51 @@ export class ItemMasterCommonController extends BaseComponentController {
         });
     }
 
-    disableValidationIcons(elements) {
+    disableValidationIcons(elements) : void {
         elements.forEach(element => {
             element.isValidationIconDisabled = true;
         });
+    }
+
+    getMslLevelObjectArray() : TipQaDropDownSelectOptions[]{
+        return [
+            {
+                id: '',
+                name: ''
+            },
+            {
+                id: '1',
+                name: '1'
+            },
+            {
+                id: '2',
+                name: '2'
+            },
+            {
+                id: '3',
+                name: '3'
+            },
+            {
+                id: '3a',
+                name: '3a'
+            },
+            {
+                id: '4',
+                name: '4'
+            },
+            {
+                id: '5',
+                name: '5'
+            },
+            {
+                id: '5a',
+                name: '5a'
+            },
+            {
+                id: '6',
+                name: '6'
+            },
+        ];
     }
 
 }

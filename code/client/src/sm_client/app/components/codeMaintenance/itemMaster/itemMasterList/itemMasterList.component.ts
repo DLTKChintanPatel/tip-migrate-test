@@ -69,7 +69,7 @@ export class ItemMasterList extends ItemMasterCommonController implements OnInit
 
     clickTimer: number;
     lastRowCLickedId: number;
-    cotsItemArray = ["", "T", "F"];
+    cotsItemArray : string[] = ["", "T", "F"];
 
     @ViewChild('massUpdateModal', {static: false}) massUpdateModal: ElementRef;
     @ViewChild('routeNumberModal', {static: false}) routeNumberModal: ElementRef;
@@ -159,7 +159,7 @@ export class ItemMasterList extends ItemMasterCommonController implements OnInit
     }
 
     loadGridData(): void {
-        if (this.domain.originalGridData.length == 0) {
+        if (this.domain.originalGridData && this.domain.originalGridData.length == 0) {
             this.domain.originalGridData = [];
         }
         this.gridConfig = this.getListGridConfig();

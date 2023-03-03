@@ -455,15 +455,15 @@ export class ItemMasterControl extends ItemMasterCommonController implements OnI
     }
 
     drilldownRevisedBy() {
-        this.infoDrilldown.viewInfoDrilldown(this.currentAuditRecord.whoModified, this.lang.REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+        this.infoDrilldown.viewInfoDrilldown(this.currentAuditRecord.whoModified, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
     }
 
     drilldownHeldBy() {
-        this.infoDrilldown.viewInfoDrilldown(this.currentAuditRecord.whoHeld, this.lang.HELD_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+        this.infoDrilldown.viewInfoDrilldown(this.currentAuditRecord.whoHeld, this.vari[0].HELD_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
     }
 
     drilldownReleasedBy() {
-        this.infoDrilldown.viewInfoDrilldown(this.currentAuditRecord.whoReleased, this.lang.RELEASED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+        this.infoDrilldown.viewInfoDrilldown(this.currentAuditRecord.whoReleased, this.vari[0].RELEASED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
     }
 
     cleanup(eventType, transitionInfo?): boolean {

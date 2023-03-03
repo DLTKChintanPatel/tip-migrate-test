@@ -17,7 +17,11 @@ import {isNullOrEmpty, isNullOrEmptyString} from "../../../../utils/objectUtils"
 import {ItemMasterDTO} from "../../../../common/dataservice/dto/itemMasterDTO.model";
 import {MessageDialogBoxAngularService} from "../../../messageDialogBoxAngular/messageDialogBoxAngular.service";
 import {TipUiSortableOptions} from "../../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component";
-import {TipQaUiElement, TipQaUiEvent} from "../../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
+import {
+    TipQaDropDownSelectOptions,
+    TipQaUiElement,
+    TipQaUiEvent
+} from "../../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
 import {StateInfoService} from "../../../../common/stateInfoService/stateInfoService.service";
 import {TipAdminUiDrawerComponent} from "../../../tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.component";
 import {uiLayoutUtils} from "../../../../utils/uiLayoutUtils";
@@ -61,8 +65,6 @@ type keyValueType = {
     displayKey: string
 }
 
-interface ExtenDe
-
 @Component({
     selector: 'item-master-part-number',
     templateUrl: './itemMasterPartNumber.html'
@@ -83,7 +85,7 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
     cancelling: boolean;
     relationNewRecord: boolean;
     stateInfoService: StateInfoService;
-    mslLevelArray: string[] = ['', '1', '2', '3', '3a', '4', '5', '5a', '6'];
+    mslLevelArray: TipQaDropDownSelectOptions[] = this.getMslLevelObjectArray();
 
     sortableOptionsAdminDrawer: TipUiSortableOptions;
     sortableOptionsGeneralView: TipUiSortableOptions;
@@ -143,60 +145,46 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
     itemmasteruiconfigdomain: any; /// this need to update after migrate AC > Security Group
     acsecuritygroupdomain: any; /// this need to update after migrate AC > Security Group
 
-    partNumberFindForm = new LazyLoadedChildHelper<PartNumberFindFormComponent>();
-    partFamilyFindForm = new LazyLoadedChildHelper<PartFamilyFindFormComponent>();
-
-
     infoDrillDown = new LazyLoadedChildHelper<TipInfoDrilldownComponent>();
-
     @ViewChild(TipInfoDrilldownComponent) set infoDrillDownInit(e: TipInfoDrilldownComponent) {
         this.infoDrillDown.componentSetter(e);
     }
 
     productGroupFindForm = new LazyLoadedChildHelper<ProductGroupFindFormComponent>();
-
     @ViewChild(ProductGroupFindFormComponent) set productGroupFindFormInit(e: ProductGroupFindFormComponent) {
         this.productGroupFindForm.componentSetter(e);
     }
 
     productSubGroupFindForm = new LazyLoadedChildHelper<ProductSubGroupFindFormComponent>();
-
     @ViewChild(ProductSubGroupFindFormComponent) set productSubGroupFindFormInit(e: ProductSubGroupFindFormComponent) {
         this.productSubGroupFindForm.componentSetter(e);
     }
 
     routeCodeFindForm = new LazyLoadedChildHelper<RouteCodeFindFormComponent>();
-
     @ViewChild(RouteCodeFindFormComponent) set routeCodeFindFormInit(e: RouteCodeFindFormComponent) {
         this.routeCodeFindForm.componentSetter(e);
     }
 
     partGroupFindForm = new LazyLoadedChildHelper<PartGroupFindFormComponent>();
-
     @ViewChild(PartGroupFindFormComponent) set partGroupFindFormInit(e: PartGroupFindFormComponent) {
         this.partGroupFindForm.componentSetter(e);
     }
-
     factoryFindForm = new LazyLoadedChildHelper<FactoryFindFormComponent>();
-
     @ViewChild(FactoryFindFormComponent) set factoryFindFormInit(e: FactoryFindFormComponent) {
         this.factoryFindForm.componentSetter(e);
     }
 
     commodityFindForm = new LazyLoadedChildHelper<CommodityFindFormComponent>();
-
     @ViewChild(CommodityFindFormComponent) set commodityFindFormInit(e: CommodityFindFormComponent) {
         this.commodityFindForm.componentSetter(e);
     }
 
     partCriticalityFindForm = new LazyLoadedChildHelper<PartCriticalityFindFormComponent>();
-
     @ViewChild(PartCriticalityFindFormComponent) set partCriticalityFindFormInit(e: PartCriticalityFindFormComponent) {
         this.partCriticalityFindForm.componentSetter(e);
     }
 
     dataSegmentFindForm = new LazyLoadedChildHelper<DataSegmentFindFormComponent>();
-
     @ViewChild(DataSegmentFindFormComponent) set dataSegmentFindFormInit(e: DataSegmentFindFormComponent) {
         this.dataSegmentFindForm.componentSetter(e);
     }
@@ -224,12 +212,6 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
 
         if (this.stateInfoService.stateInfo.currentState.includes('uiconfig')) {
             this.isFromUIConfig = true;
-            this.domain.clear();
-            /// this need to update after migrate AC > Security Group
-            //this.itemmasteruiconfigdomain = itemmasteruiconfigdomain;
-            //this.acsecuritygroupdomain = acsecuritygroupdomain;
-            this.updateUiConfigFromUiConfig();
-            this.setLanguageFromUiConfiguration();
         }
 
         this.subscribeToEventQueueService(this.domain, "UPDATE_UI_CONFIG", () => {
@@ -265,73 +247,16 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
             this.setLanguageFromUiConfiguration();
         });
 
-        this.cureTypeArray = [
-            {
-                "displayValue": this.getVariMessage('N_A'),
-                "displayKey": 'N/A'
-            },
-            {
-                "displayValue": this.getVariMessage('SINGLE_CURE'),
-                "displayKey": 'Single Cure'
-            },
-            {
-                "displayValue": this.getVariMessage('MULTIPLE_CURE'),
-                "displayKey": 'Multiple Cure'
-            },
-        ];
-
-        this.itemTypeArray = [
-            {
-                "displayValue": this.getVariMessage('ENGINEERING'),
-                "displayKey": 'E'
-            },
-            {
-                "displayValue": this.getVariMessage('MANUFACTURING'),
-                "displayKey": 'M'
-            },
-            {
-                "displayValue": this.getVariMessage('PHANTOM'),
-                "displayKey": 'P'
-            },
-            {
-                "displayValue": this.getVariMessage('REPAIR'),
-                "displayKey": 'R'
-            },
-        ];
-
-        this.softwareTypeArray = [
-            {
-                "displayValue": this.getVariMessage('N_A'),
-                "displayKey": 'N'
-            },
-            {
-                "displayValue": this.getVariMessage('CSC'),
-                "displayKey": 'C'
-            },
-            {
-                "displayValue": this.getVariMessage('CSCI'),
-                "displayKey": 'I'
-            }
-        ];
+        this.cureTypeArray = this.getCureTypeArray();
+        this.itemTypeArray = this.getItemTypeArray();
+        this.softwareTypeArray = this.getSoftwareTypeArray();
 
         if (this.isFromUIConfig && this.userData.isWebAdmin) {
             this.domain.accessType = 'E';
         }
-
-        let displayAdminPane = false;
-        this.adminUiDrawer.handleAdminUIPaneOpenClose("ItemMasterPartNumberParentId", displayAdminPane);
-
         this.domain.createNewDisable = false;
         this.domain.deleteDisable = false;
-
         this.isDataModified = false;
-
-        this.initUISortingOptions();
-        this.getSnSetUp();
-        if (!this.isFromUIConfig) {
-            this.getUiConfig();
-        }
-
     }
 
     ngOnDestroy(): void {
@@ -339,6 +264,20 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
     }
 
     ngAfterViewInit(): void {
+        if (this.isFromUIConfig) {
+            this.domain.clear();
+            /// this need to update after migrate AC > Security Group
+            //this.itemmasteruiconfigdomain = itemmasteruiconfigdomain;
+            //this.acsecuritygroupdomain = acsecuritygroupdomain;
+            this.updateUiConfigFromUiConfig();
+            this.setLanguageFromUiConfiguration();
+            this.adminUiDrawer.handleAdminUIPaneOpenClose("ItemMasterPartNumberParentId", false);
+        }
+        this.initUISortingOptions();
+        this.getSnSetUp();
+        if (!this.isFromUIConfig) {
+            this.getUiConfig();
+        }
         this.setupGrid();
     }
 
@@ -876,7 +815,7 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
                     (((element.minimum == null) && (this.itemMasterRecord[element.bindValue] == undefined ||
                         this.itemMasterRecord[element.bindValue] <= 0)) || (typeof element.minimum === 'number' && (this.itemMasterRecord[element.bindValue] == undefined ||
                         this.itemMasterRecord[element.bindValue] < element.minimum)))))) {
-            this.lookUpUIElementById[element.id].drawRedBorder = true;
+            this.lookUpUIElementById.get(element.id).drawRedBorder = true;
             this.validData = false;
             if (this.focusId == "") {
                 if (element.elementType == 'number') {
@@ -892,7 +831,7 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
                 this.focusId = element.id;
             }
         } else {
-            this.lookUpUIElementById[element.id].drawRedBorder = false;
+            this.lookUpUIElementById.get(element.id).drawRedBorder = false;
         }
     }
 
@@ -981,16 +920,16 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
     /** Set element state based on NC type */
     setElementState(element, readOnlyValue, validateValue, forceRequired) {
         if (readOnlyValue == 'T' || this.isScreenReadOnly || !this.itemMasterRecord || Object.keys(this.itemMasterRecord).length == 0) {
-            this.lookUpUIElementById[element].isReadOnly = true;
+            this.lookUpUIElementById.get(element).isReadOnly = true;
         } else {
-            this.lookUpUIElementById[element].isReadOnly = false;
+            this.lookUpUIElementById.get(element).isReadOnly = false;
         }
-        this.lookUpUIElementById[element].validationType = validateValue;
-        this.lookUpUIElementById[element].isLocked = readOnlyValue == 'T' ? true : false;
-        this.lookUpUIElementById[element].forceRequired = forceRequired == 'T' ? true : false;
-        this.lookUpUIElementById[element].isRequired = (readOnlyValue != 'T') && (validateValue == 'V' || (validateValue != 'D' && forceRequired == 'T')) ? true : false;
-        this.lookUpUIElementById[element].isVisible = validateValue == 'D' ? false : true;
-        this.lookUpUIElementById[element].isViewOnlyUser = this.domain.accessType != 'E';
+        this.lookUpUIElementById.get(element).validationType = validateValue;
+        this.lookUpUIElementById.get(element).isLocked = readOnlyValue == 'T' ? true : false;
+        this.lookUpUIElementById.get(element).forceRequired = forceRequired == 'T' ? true : false;
+        this.lookUpUIElementById.get(element).isRequired = (readOnlyValue != 'T') && (validateValue == 'V' || (validateValue != 'D' && forceRequired == 'T')) ? true : false;
+        this.lookUpUIElementById.get(element).isVisible = validateValue == 'D' ? false : true;
+        this.lookUpUIElementById.get(element).isViewOnlyUser = this.domain.accessType != 'E';
 
         //If field is disabled then move that field to side drawer instead of hiding it completely
         if (validateValue == 'D') {
@@ -1000,13 +939,13 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
                 if (hiddenElement.id === element) {
                     //Field is already in side drawer, then don't do anything
                     alreadyHidden = true;
-                    this.lookUpUIElementById[element].isVisible = true;
+                    this.lookUpUIElementById.get(element).isVisible = true;
                 }
             }
             if (!alreadyHidden) {
                 //Field is on screen, then move field to side drawer
-                let elmentToMove = lodash.cloneDeep(this.lookUpUIElementById[element]);
-                delete this.lookUpUIElementById[element];
+                let elmentToMove = lodash.cloneDeep(this.lookUpUIElementById.get(element));
+                this.lookUpUIElementById.delete(element);
                 elmentToMove.isVisible = true;
                 this.generalView = this.generalView.filter(function (el) {
                     return el.id != element;
@@ -1030,7 +969,7 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
                     return el.id != element;
                 });
                 this.adminDrawerView.push(elmentToMove);
-                this.lookUpUIElementById[elmentToMove.id] = elmentToMove;
+                this.lookUpUIElementById.set(elmentToMove.id,elmentToMove);
             }
         }
     }
@@ -1738,7 +1677,7 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
                 "dataSource": this.domain.headerData,
                 "bindValue": "planningApprovalType",
                 "ngChangeEvent": this.dataChanged.bind(this),
-                "dropdownselection": this.domain.headerData.planningApprovalTypeList,
+                "dropdownselection": "planningApprovalTypeList",
                 "isLockIconVisible": true,
                 "isRequiredIconVisible": false,
                 "isLookupIconVisible": false,
@@ -2599,7 +2538,7 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
             "isVisible": true,
             "drawRedBorder": false,
             "isReadOnly": true,
-            "dataSourceName": "itemMasterRecord",
+            "dataSource": this.itemMasterRecord,
             "bindValue": "intervalControlledItem",
             "bindValue2": "availableForMtbfReporting",
             "ngClickEvent": this.intervalControlUpdated.bind(this),
@@ -3148,8 +3087,8 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
                 if (!key.includes('ev2') && !key.includes('ev3')) {
                     let data: CustomElementDataDTO = {};
                     data.elementId = parseInt(key);
-                    data.guiElementsFk = this.lookUpUIElementById[key].guiElementsPk;
-                    switch (this.lookUpUIElementById[key].elementType) {
+                    data.guiElementsFk = this.lookUpUIElementById.get(key).guiElementsPk;
+                    switch (this.lookUpUIElementById.get(key).elementType) {
                         case 'input':
                         case 'checkbox':
                         case 'dropdown':
@@ -3159,11 +3098,11 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
                         case 'textarea':
                         case 'attachmentbarWithTextarea':
                             data.memoText = this.customElementData[key];
-                            if (data.memoText != this.lookUpUIElementById[key].memoTextOriginal) {
+                            if (data.memoText != this.lookUpUIElementById.get(key).memoTextOriginal) {
                                 data.isMemoTextChanged = true;
                             }
-                            if (this.lookUpUIElementById[key].attachmentSettings && this.lookUpUIElementById[key].attachmentSettings.attachmentGrp) {
-                                data.attachmentGrp = this.lookUpUIElementById[key].attachmentSettings.attachmentGrp;
+                            if (this.lookUpUIElementById.get(key).attachmentSettings && this.lookUpUIElementById.get(key).attachmentSettings.attachmentGrp) {
+                                data.attachmentGrp = this.lookUpUIElementById.get(key).attachmentSettings.attachmentGrp;
                             }
                             break;
                         case 'number':
@@ -3357,6 +3296,61 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
 
     setIntervalControlListGridResults(value: GItemMasterIntControl[]) {
         this.intervalControlListGridResults = value;
+    }
+
+    getCureTypeArray() : keyValueType[] {
+        return [
+            {
+                "displayValue": this.getVariMessage('N_A'),
+                "displayKey": 'N/A'
+            },
+            {
+                "displayValue": this.getVariMessage('SINGLE_CURE'),
+                "displayKey": 'Single Cure'
+            },
+            {
+                "displayValue": this.getVariMessage('MULTIPLE_CURE'),
+                "displayKey": 'Multiple Cure'
+            },
+        ];
+    }
+
+    getItemTypeArray() : keyValueType[] {
+        return [
+            {
+                "displayValue": this.getVariMessage('ENGINEERING'),
+                "displayKey": 'E'
+            },
+            {
+                "displayValue": this.getVariMessage('MANUFACTURING'),
+                "displayKey": 'M'
+            },
+            {
+                "displayValue": this.getVariMessage('PHANTOM'),
+                "displayKey": 'P'
+            },
+            {
+                "displayValue": this.getVariMessage('REPAIR'),
+                "displayKey": 'R'
+            },
+        ];
+    }
+
+    getSoftwareTypeArray() : keyValueType[] {
+        return [
+            {
+                "displayValue": this.getVariMessage('N_A'),
+                "displayKey": 'N'
+            },
+            {
+                "displayValue": this.getVariMessage('CSC'),
+                "displayKey": 'C'
+            },
+            {
+                "displayValue": this.getVariMessage('CSCI'),
+                "displayKey": 'I'
+            }
+        ];
     }
 
     cleanup(eventType, transitionInfo?) {

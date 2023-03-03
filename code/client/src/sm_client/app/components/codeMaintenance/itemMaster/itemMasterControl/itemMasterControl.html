@@ -2,7 +2,7 @@
 <div class="white-bk" style="padding:20px">
     <div class="row margin-btn-rows">
         <div class="col-md-12 col-sm-12 col-xs-12 pull-left">
-            <button class="btn btn-md btn-primary" *ngIf="!userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'"
+            <button class="btn btn-md btn-primary" [hidden]="userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'"
                     (click)="openAuditTrail()">{{ vari[0].AUDIT_TRAIL}}</button>
         </div>
     </div>
@@ -216,7 +216,7 @@
                     </div>
                     <div class="col-sm-2" style="padding-left:0">
                         <input type="text" class="form-control input-sm" size="10" id="revision" readonly
-                               [(ngModel)]="currentAuditRecord.revision" name="revision" name="revision"
+                               [(ngModel)]="currentAuditRecord.revision" name="revision"
                                autocomplete="off"
                                (focus)="helpModalListener(vari[0].REVISION, 'Revision', '8268e4b3e0a588cff9c74db8fd684c8fcf84ad5f88715883db6a3d4332d72888:1')">
                     </div>
@@ -225,7 +225,7 @@
                     </div>
                     <div class="col-sm-2" style="padding-left:0">
                         <input type="text" class="form-control input-sm" size="10" id="whoModified" readonly
-                               [(ngModel)]="currentAuditRecord.whoModified" name="whoModified" name="whoModified"
+                               [(ngModel)]="currentAuditRecord.whoModified" name="whoModified"
                                autocomplete="off"
                                (focus)="helpModalListener(vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', '8268e4b3e0a588cff9c74db8fd684c8fcf84ad5f88715883db6a3d4332d72888:2')">
                         <span class="form-control-feedback"
@@ -239,7 +239,7 @@
                     </div>
                     <div class="col-sm-2" style="padding-left:0">
                         <input type="text" class="form-control input-sm" size="10" id="dateModified" readonly
-                               [(ngModel)]="dateModified" name="dateModified" name="dateModified" autocomplete="off"
+                               [(ngModel)]="dateModified" name="dateModified" autocomplete="off"
                                (focus)="helpModalListener(vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', '8268e4b3e0a588cff9c74db8fd684c8fcf84ad5f88715883db6a3d4332d72888:3')">
                     </div>
                 </div>
@@ -250,7 +250,7 @@
                     </div>
                     <div class="col-sm-2" style="padding-left:0">
                         <input type="text" class="form-control input-sm" size="10" id="businessUnit" readonly
-                               [(ngModel)]="currentAuditRecord.businessUnit" name="businessUnit" name="businessUnit"
+                               [(ngModel)]="currentAuditRecord.businessUnit" name="businessUnit"
                                autocomplete="off"
                                (focus)="helpModalListener(vari[0].BUSINESS_UNIT, 'Business_Unit', '8268e4b3e0a588cff9c74db8fd684c8fcf84ad5f88715883db6a3d4332d72888:4')">
                     </div>
@@ -259,7 +259,7 @@
                     </div>
                     <div class="col-sm-2" style="padding-left:0">
                         <input type="text" class="form-control input-sm" size="10" id="whoHeld" readonly
-                               [(ngModel)]="currentAuditRecord.whoHeld" name="whoHeld" name="whoHeld" autocomplete="off"
+                               [(ngModel)]="currentAuditRecord.whoHeld" name="whoHeld" autocomplete="off"
                                (focus)="helpModalListener(vari[0].HELD_BY, 'HELD_BY', '8268e4b3e0a588cff9c74db8fd684c8fcf84ad5f88715883db6a3d4332d72888:5')">
                         <span class="form-control-feedback"
                               style="pointer-events: auto;cursor:pointer;left: calc(100% - 42px);"
@@ -272,7 +272,7 @@
                     </div>
                     <div class="col-sm-2 " style="padding-left:0">
                         <input type="text" class="form-control input-sm" size="10" id="dateHeld" readonly
-                               [(ngModel)]="dateHeld" name="dateHeld" name="dateHeld" autocomplete="off"
+                               [(ngModel)]="dateHeld" name="dateHeld" autocomplete="off"
                                (focus)="helpModalListener(vari[0].DATE_HELD, 'DATE_HELD', '8268e4b3e0a588cff9c74db8fd684c8fcf84ad5f88715883db6a3d4332d72888:6')">
                     </div>
                 </div>
@@ -289,7 +289,7 @@
                     </div>
                     <div class="col-sm-2 " style="padding-left:0">
                         <input type="text" class="form-control input-sm" size="10" id="whoReleased" readonly
-                               [(ngModel)]="currentAuditRecord.whoReleased" name="whoReleased" name="whoReleased"
+                               [(ngModel)]="currentAuditRecord.whoReleased" name="whoReleased"
                                autocomplete="off"
                                (focus)="helpModalListener(vari[0].RELEASED_BY, 'RELEASED_BY', '8268e4b3e0a588cff9c74db8fd684c8fcf84ad5f88715883db6a3d4332d72888:7')">
                         <span class="form-control-feedback"
@@ -303,7 +303,7 @@
                     </div>
                     <div class="col-sm-2 ">
                         <input type="text" class="form-control input-sm" size="10" id="dateReleased" readonly
-                               [(ngModel)]="dateReleased" name="dateReleased" name="dateReleased" autocomplete="off"
+                               [(ngModel)]="dateReleased" name="dateReleased" autocomplete="off"
                                (focus)="helpModalListener(vari[0].DATE_RELEASED, 'Date_Released', '8268e4b3e0a588cff9c74db8fd684c8fcf84ad5f88715883db6a3d4332d72888:8')">
                     </div>
                 </div>

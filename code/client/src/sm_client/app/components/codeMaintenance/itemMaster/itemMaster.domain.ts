@@ -154,7 +154,10 @@ export class ItemMasterDomain extends EventQueueService<CustomerMasterDomainEven
         this.newRecord = false;
         this.originalGridData = [];
         this.currentGridResults = [];
-        this.currentSelectedRecord = null;
+        this.currentSelectedRecord = {};
+        this.currentRecordIndex = -1;
+        this.gridSettings = {};
+        this.uiConfig = {};
     }
 
     // getCustomTabInfoList() {
@@ -279,19 +282,19 @@ export class ItemMasterDomain extends EventQueueService<CustomerMasterDomainEven
         this.deleteDisable = true;
     }
 
-    getOriginalGridData() {
+    getOriginalGridData() : GetItemMasterQueryResponseObject[] {
         return this.originalGridData;
     }
 
-    getCurrentGridResults() {
+    getCurrentGridResults() : GetItemMasterQueryResponseObject[] {
         return this.currentGridResults;
     }
 
-    getCurrentSelectedRecord() {
+    getCurrentSelectedRecord() : GetItemMasterQueryResponseObject {
         return this.currentSelectedRecord;
     }
 
-    getCurrentRecordIndex() {
+    getCurrentRecordIndex() : number {
         return this.currentRecordIndex;
     }
 

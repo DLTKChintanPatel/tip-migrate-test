@@ -64,7 +64,7 @@
                         <input type="text" class="form-control" [(ngModel)]="partFamily"
                                [disabled]="clearPartFamily == 'T'" capitalize="true" name="none" autocomplete="off"
                                (focus)="helpModalListener(vari[0].PART_FAMILY, 'Part_Family', '966cc2fd0131d4992b4737cf5744448006d780364bea9712ee635571c33beb0b:1')">
-                        <span *ngIf="userData.consolidatedSecurityGroup.itarAllowFindPartForm == 'T' || clearPartFamily == 'T' || userData.consolidatedSecurityGroup.itarAllowFindPartForm != 'T' "
+                        <span [hidden]="clearPartFamily == 'T' || userData.consolidatedSecurityGroup.itarAllowFindPartForm != 'T' "
                               (click)="openPartFamilyFind()"
                               style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
                               class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>

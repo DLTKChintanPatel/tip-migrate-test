@@ -11,6 +11,7 @@ import {PartFamilyFindFormModule} from "../../../common/findFormAngular/partFami
 import {PartGroupFindFormModule} from "../../../common/findFormAngular/partGroupFindForm/partGroupFindForm.module";
 import {TipAttributeDirectivesModule} from "../../../../common/tipAttributeDirectives/tipAttributeDirectives.module";
 import {FormsModule} from "@angular/forms";
+import {CommonModule} from "@angular/common";
 
 @NgModule({
     imports: [
@@ -28,6 +29,7 @@ import {FormsModule} from "@angular/forms";
         PartFamilyFindFormModule,
         PartGroupFindFormModule,
         TipAttributeDirectivesModule,
+        CommonModule,
     ],
     declarations: [ItemMasterList]
 })

@@ -23,7 +23,7 @@ import {AcItemMasterUiConfig} from "../../../../common/dataservice/domain/acItem
 import {TipUiSortableOptions} from "../../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component";
 import {StateInfoService} from "../../../../common/stateInfoService/stateInfoService.service";
 import {TipAdminUiDrawerComponent} from "../../../tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.component";
-import {TipQaUiElement} from "../../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
+import {TipQaDropDownSelectOptions, TipQaUiElement} from "../../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
 import {uiLayoutUtils} from "../../../../utils/uiLayoutUtils";
 import {LoadLayoutRequestDTO} from "../../../../common/dataservice/dto/loadLayoutRequestDTO.model";
 import {SaveLayoutRequestDTO} from "../../../../common/dataservice/dto/saveLayoutRequestDTO.model";
@@ -44,7 +44,7 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
 
     isFromUIConfig: boolean;
     cureTypeArray: cureType[];
-    mslLevelArray = ['', '1', '2', '3', '3a', '4', '5', '5a', '6'];
+    mslLevelArray: TipQaDropDownSelectOptions[] = this.getMslLevelObjectArray();
     handlingEnter: boolean;
     itemMasterdata: GetItemMasterQueryResponseDTO;
 
@@ -150,17 +150,7 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
     ngOnInit(): void {
         super.onInit();
 
-        if (this.stateInfoService.stateInfo.currentState.includes('uiconfig')) {
-            this.isFromUIConfig = true;
-            this.domain.clear();
-            /// this need to update after migrate AC > Security Group
-            //this.itemmasteruiconfigdomain = itemmasteruiconfigdomain;
-            //this.acsecuritygroupdomain = acsecuritygroupdomain;
-            this.updateUiConfigFromUiConfig();
-            this.setLanguageFromUiConfiguration();
-        }
-        this.isFromUIConfig = false;
-
+        this.isFromUIConfig = this.stateInfoService.stateInfo.currentState.includes('uiconfig');
         this.subscribeToEventQueueService(this.domain, "UPDATE_UI_CONFIG", () => {
             this.updateUiConfigFromUiConfig();
         });
@@ -171,47 +161,37 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
             this.setLanguageFromUiConfiguration();
         });
 
-        this.domain.accessType = lodash.get(this.userData.menuAccessKey[this.domain.getMenuAccessKey()], "accessKey", null);
         if (this.domain.accessType) {
             this.initializeVariables();
         } else if (this.isFromUIConfig && this.userData.isWebAdmin) {
             this.domain.accessType = 'E';
             this.initializeVariables();
         }
-
-        this.cureTypeArray = [
-            {
-                "displayValue": this.getVariMessage('N_A'),
-                "displayKey": 'N/A'
-            },
-            {
-                "displayValue": this.getVariMessage('SINGLE_CURE'),
-                "displayKey": 'Single Cure'
-            },
-            {
-                "displayValue": this.getVariMessage('MULTIPLE_CURE'),
-                "displayKey": 'Multiple Cure'
-            },
-        ];
-
-        let displayAdminPane = false;
-        this.adminUiDrawer.handleAdminUIPaneOpenClose("ItemMasterQueryParentId", displayAdminPane);
-
-
+        this.cureTypeArray = this.getCureTypeArray();
         this.domain.deleteDisable = true;
         this.domain.createNewDisable = true;
         this.domain.saveDataDisable = true;
-
         this.handlingEnter = false;
-
-        this.initUISortingOptions();
-        if (!this.isFromUIConfig) {
-            this.getUiConfig();
-        }
     }
 
     ngOnDestroy(): void {
         super.onDestroy();
+    }
+
+    ngAfterViewInit(): void {
+        if (this.isFromUIConfig) {
+            this.domain.clear();
+            /// this need to update after migrate AC > Security Group
+            //this.itemmasteruiconfigdomain = itemmasteruiconfigdomain;
+            //this.acsecuritygroupdomain = acsecuritygroupdomain;
+            this.updateUiConfigFromUiConfig();
+            this.setLanguageFromUiConfiguration();
+            this.adminUiDrawer.handleAdminUIPaneOpenClose("ItemMasterQueryParentId", false);
+        }
+        this.initUISortingOptions();
+        if (!this.isFromUIConfig) {
+            this.getUiConfig();
+        }
     }
 
     setLanguageFromUiConfiguration(): void {
@@ -2851,7 +2831,7 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
 
     openProdGroupFindForm() {
         setTimeout(() => {
-            this.partGroupFindForm.loadComponent().then(component => {
+            this.productGroupFindForm.loadComponent().then(component => {
                 component.showFindForm();
             });
         }, 0);
@@ -2990,6 +2970,23 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
 
     checkBoxToggled(event: any): void {
         triStateCheckBoxToggled(event);
+    }
+
+    getCureTypeArray() : cureType[] {
+        return [
+            {
+                "displayValue": this.getVariMessage('N_A'),
+                "displayKey": 'N/A'
+            },
+            {
+                "displayValue": this.getVariMessage('SINGLE_CURE'),
+                "displayKey": 'Single Cure'
+            },
+            {
+                "displayValue": this.getVariMessage('MULTIPLE_CURE'),
+                "displayKey": 'Multiple Cure'
+            },
+        ];
     }
 
     cleanup(eventType, transitionInfo?): boolean {

@@ -7,6 +7,7 @@ import {TipAttributeDirectivesModule} from "../../../../common/tipAttributeDirec
 import {TipAttachmentBarModule} from "../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
 import {GridModule} from "../../../tipBasicComponents/grid/grid.module";
 import {DxHtmlEditorModule} from "devextreme-angular";
+import {CommonModule} from "@angular/common";
 
 @NgModule({
     imports: [
@@ -20,6 +21,7 @@ import {DxHtmlEditorModule} from "devextreme-angular";
         TipAttachmentBarModule,
         GridModule,
         DxHtmlEditorModule,
+        CommonModule,
     ],
     declarations: [ItemMasterControl]
 })

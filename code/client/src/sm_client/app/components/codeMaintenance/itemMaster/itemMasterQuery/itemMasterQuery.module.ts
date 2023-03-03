@@ -43,7 +43,7 @@ import {TipQaUiModule} from "../../../tipBasicComponents/tip-qa-ui/tip-qa-ui.mod
     ],
     declarations: [ItemMasterQuery]
 })
-class CustomerMasterContactModule {
+class ItemMasterQueryModule {
 }
 
-export {CustomerMasterContactModule};
+export {ItemMasterQueryModule};

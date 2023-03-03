@@ -7,6 +7,7 @@ import {OperationFindFormModule} from "../../../common/findFormAngular/operation
 import {ProcessFindFormModule} from "../../../common/findFormAngular/processFindForm/processFindForm.module";
 import {LoginIdFindFormModule} from "../../../common/findFormAngular/loginIdFindForm/loginIdFindForm.module";
 import {GridModule} from "../../../tipBasicComponents/grid/grid.module";
+import {CommonModule} from "@angular/common";
 
 @NgModule({
     imports: [
@@ -20,6 +21,7 @@ import {GridModule} from "../../../tipBasicComponents/grid/grid.module";
         ProcessFindFormModule,
         LoginIdFindFormModule,
         GridModule,
+        CommonModule,
     ],
     declarations: [ItemMasterOpportunityCount]
 })

@@ -14,6 +14,10 @@ import {GridModule} from "../../tipBasicComponents/grid/grid.module";
 import {TipAttachmentBarModule} from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
 import {DxHtmlEditorModule} from "devextreme-angular";
 import {FormsModule} from "@angular/forms";
+import {ItemMasterOpportunityCountModule} from "./itemMasterOpportunityCount/itemMasterOpportunityCount.module";
+import {ItemMasterPartNumberModule} from "./itemMasterPartNumber/itemMasterPartNumber.module";
+import {ItemMasterQueryModule} from "./itemMasterQuery/itemMasterQuery.module";
+import {ItemMasterRelatedSegmentsModule} from "./itemMasterRelatedSegments/itemMasterRelatedSegments.module";
 
 @NgModule({
     imports: [
@@ -23,10 +27,14 @@ import {FormsModule} from "@angular/forms";
                 ItemMasterState
             ]
         }),
-        ItemMasterIntegrationModule,
         ItemMasterAlternatePartsModule,
-        ItemMasterListModule,
         ItemMasterControlModule,
+        ItemMasterIntegrationModule,
+        ItemMasterListModule,
+        ItemMasterOpportunityCountModule,
+        ItemMasterPartNumberModule,
+        ItemMasterQueryModule,
+        ItemMasterRelatedSegmentsModule,
         ItemMasterSnControlModule,
         TipAttributeDirectivesModule,
         GridModule,

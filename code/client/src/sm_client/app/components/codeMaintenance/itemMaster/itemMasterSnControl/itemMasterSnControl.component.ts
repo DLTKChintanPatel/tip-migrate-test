@@ -90,7 +90,7 @@ export class ItemMasterSnControl extends ItemMasterCommonController implements O
         }
     }
 
-    convertStringToBoolean(property) {
+    convertStringToBoolean(property) :boolean {
         return property == "T";
     }
 

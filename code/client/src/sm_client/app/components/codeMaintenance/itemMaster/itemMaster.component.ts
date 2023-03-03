@@ -40,6 +40,7 @@ import {SnLowerLevelByPnDTO} from "../../../common/dataservice/dto/snLowerLevelB
 import {GItemMaster} from "../../../common/dataservice/domain/gItemMaster.model";
 import {GetItemMasterQueryResponseObject} from "../../../common/dataservice/dto/getItemMasterQueryResponseObject.model";
 import {TipInfoDrilldownComponent} from "../../common/tipInfoDrilldown/tipInfoDrilldown.component";
+import {Observable} from "rxjs";
 
 interface ExtendedGItemMaster extends Omit<GItemMaster, "dateModified" | "hostLastImportDate"> {
     dateModified?: string,
@@ -140,7 +141,7 @@ export class ItemMaster extends ItemMasterCommonController implements OnInit, On
         this.updateTcBomGridConfig = this.getUpdateTcBomGridConfig();
     }
 
-    getPlanningApprovalTypes() {
+    getPlanningApprovalTypes() : void {
         // set option values for Planning Approval Type
         if (!this.domain.headerData.planningApprovalTypeList) {
             let params: GPlanningApprovalTypeListRequestDTO = {
@@ -151,7 +152,7 @@ export class ItemMaster extends ItemMasterCommonController implements OnInit, On
                 .subscribe(data => {
                     if (data.message === null) {
                         if (data.approvalList.length > 0) {
-                            let approvalTypes = data.approvalList.map(obj => obj.planningApprovalType);
+                            let approvalTypes : string[] = data.approvalList.map(obj => obj.planningApprovalType);
                             this.domain.headerData.planningApprovalTypeList = approvalTypes.sort();
                         }
                     }
@@ -232,17 +233,6 @@ export class ItemMaster extends ItemMasterCommonController implements OnInit, On
 
     allowNext(): boolean {
         return this.domain.currentGridResults && this.domain.saveDataDisable && this.domain.currentRecordIndex < this.domain.currentGridResults.length - 1;
-    }
-
-    setRecord(record): void {
-        this.domain.modifiedItemMasterRecord = null;
-        this.domain.currentSelectedRecord = record;
-        this.domain.recordCreationInProcess = false;
-        this.domain.deleteDisable = this.domain.accessType != "E";
-        this.domain.createNewDisable = this.domain.accessType != "E";
-        this.domain.headerDisable = this.domain.accessType != "E";
-        this.updateHeaderInfo(record);
-        this.domain.dispatchEvent('RECORD_CHANGED_OR_SAVED_OR_CANCELED');
     }
 
     checkSaveDataFlag(): boolean {
@@ -472,7 +462,7 @@ export class ItemMaster extends ItemMasterCommonController implements OnInit, On
         }
     }
 
-    getUpdateTcBomGridConfig() {
+    getUpdateTcBomGridConfig() : TipGridConfig<SnLowerLevelByPnDTO>{
         let gridConfig = GridComponent.getGridDefaultConfig(this.updateTcBomGridContainer);
         gridConfig.columns = this.itemMasterService.getUpdateTcBomListGridColumns(this.vari[0]);
         gridConfig.height = 400;
@@ -485,7 +475,7 @@ export class ItemMaster extends ItemMasterCommonController implements OnInit, On
         gridConfig.onContentReady = (e) => {
             e.component.beginUpdate();
             superContentReady(e);
-            if (this.domain.originalGridData.length > 0) {
+            if (this.domain.updateTcBomLowerList && this.domain.updateTcBomLowerList.length > 0) {
                 this.gridDataSource.initializeSelectionOnContentReady(e.component, {
                     forceSelection: true,
                     changeRecordSelection: this.changeSelectedBomRecord.bind(this),
@@ -518,48 +508,47 @@ export class ItemMaster extends ItemMasterCommonController implements OnInit, On
         return gridConfig;
     }
 
-    allowFirstAndPrev() {
+    allowFirstAndPrev() : boolean {
         return !(this.domain.currentSelectedUpdateTcBomRecordList.length < 2 &&
             this.domain.updateTcBomListGridDataResult.length > 0 &&
             this.domain.currentSelectedUpdateTcBomRecordIndex > 0);
     }
 
-    allowLastAndNext() {
+    allowLastAndNext() : boolean {
         return !(this.domain.currentSelectedUpdateTcBomRecordList.length < 2 &&
             this.domain.updateTcBomListGridDataResult.length > 0 &&
             this.domain.currentSelectedUpdateTcBomRecordIndex < this.domain.updateTcBomListGridDataResult.length - 1);
     }
 
-    moveToFirstRecord() {
+    moveToFirstRecord() : void {
         this.domain.currentSelectedUpdateTcBomRecordIndex = 0;
         this.changeSelectedBomRecord(this.domain.currentSelectedUpdateTcBomRecordIndex);
     }
 
-    moveToPrevRecord() {
+    moveToPrevRecord() : void {
         this.domain.currentSelectedUpdateTcBomRecordIndex--;
         this.changeSelectedBomRecord(this.domain.currentSelectedUpdateTcBomRecordIndex);
     }
 
-    moveToNextRecord() {
+    moveToNextRecord() : void {
         this.domain.currentSelectedUpdateTcBomRecordIndex++;
         this.changeSelectedBomRecord(this.domain.currentSelectedUpdateTcBomRecordIndex);
     }
 
-    moveTolastRecord() {
+    moveTolastRecord() : void {
         this.domain.currentSelectedUpdateTcBomRecordIndex = this.domain.updateTcBomListGridDataResult.length - 1;
         this.changeSelectedBomRecord(this.domain.currentSelectedUpdateTcBomRecordIndex);
     }
 
-    changeSelectedBomRecord(idx) {
+    changeSelectedBomRecord(idx) : void {
         this.domain.currentSelectedUpdateTcBomRecord = this.domain.updateTcBomListGridDataResult[idx];
         let dataGrid = this.tcBomDataGrid.getGridInstance();
         dataGrid.selectRows([this.domain.currentSelectedUpdateTcBomRecord], false);
         GridHelper.scrollToSelectedListRowAndPage(dataGrid, this.domain.currentSelectedUpdateTcBomRecordIndex, this.domain.currentSelectedUpdateTcBomRecord);
     }
 
-    validatePnScreenFields(record) {
+    validatePnScreenFields(record) : boolean {
         let error = false;
-        let showError = false;
         if (!record || !record.partNumber) {
             this.messageDialogBoxService.show(this.getVariMessage("PART_NUMBER_CANNOT_BE_EMPTY"), this.enums.MESSAGE_DIALOG_BOX.OK);
             error = true;
@@ -622,29 +611,28 @@ export class ItemMaster extends ItemMasterCommonController implements OnInit, On
         return error;
     }
 
-    checkSpecialCharsInSerialNumber(serialNumberProperty, specialChar, record) {
+    checkSpecialCharsInSerialNumber(serialNumberProperty, specialChar, record) : boolean {
         return !!(record[serialNumberProperty] && record[serialNumberProperty].includes(specialChar));
-
     }
 
     //Hold Release code
-    dataChanged() {
+    dataChanged() : void {
         this.isDataModified = true;
     }
 
-    itemHoldAttachmentSaveEvent(attachmentGrp) {
+    itemHoldAttachmentSaveEvent(attachmentGrp) : void {
         this.currentHoldRecord.attachGrpReason = attachmentGrp;
         this.currentHoldRecord.isAttachmentRevised = "T";
         this.dataChanged();
     }
 
-    memoTextChanged() {
+    memoTextChanged() : void {
         this.currentHoldRecord.memoText = this.reasonForHoldCurrentRecord;
         this.currentHoldRecord.isTextRevised = "T";
         this.dataChanged();
     }
 
-    holdPart() {
+    holdPart() : void {
         if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.partIsOnHold == "F") {
             let itemMasterHold = {
                 "gItemMasterHoldPk": 0,
@@ -689,19 +677,19 @@ export class ItemMaster extends ItemMasterCommonController implements OnInit, On
         }
     }
 
-    drilldownRevisedBy() {
-        this.infoDrilldown.viewInfoDrilldown(this.currentHoldRecord.whoModified, this.lang.REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+    drilldownRevisedBy() : void {
+        this.infoDrilldown.viewInfoDrilldown(this.currentHoldRecord.whoModified, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
     }
 
-    drilldownHeldBy() {
-        this.infoDrilldown.viewInfoDrilldown(this.currentHoldRecord.whoHeld, this.lang.HELD_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+    drilldownHeldBy() : void {
+        this.infoDrilldown.viewInfoDrilldown(this.currentHoldRecord.whoHeld, this.vari[0].HELD_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
     }
 
-    drilldownReleasedBy() {
-        this.infoDrilldown.viewInfoDrilldown(this.currentHoldRecord.whoReleased, this.lang.RELEASED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+    drilldownReleasedBy() : void {
+        this.infoDrilldown.viewInfoDrilldown(this.currentHoldRecord.whoReleased, this.vari[0].RELEASED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
     }
 
-    holdOrReleasePartSaveData() {
+    holdOrReleasePartSaveData() : void {
         if (this.currentHoldRecord && this.currentHoldRecord.gItemMasterHoldPk > 0) {
             this.saveItemControlData(this.currentHoldRecord, "");
         } else if (this.currentHoldRecord && this.currentHoldRecord.gItemMasterHoldPk == 0) {
@@ -709,7 +697,7 @@ export class ItemMaster extends ItemMasterCommonController implements OnInit, On
         }
     }
 
-    saveItemControlData(currentHoldRecord, operationType) {
+    saveItemControlData(currentHoldRecord, operationType) : void {
         if (this.isDataModified || operationType == "RELEASE") {
             let params: ExtendtedCreateOrUpdateItemMasterHoldRequestDTO = {
                 "isCreating": (!(currentHoldRecord && currentHoldRecord.gItemMasterHoldPk != 0 && currentHoldRecord.gItemMasterHoldPk > 0)),
@@ -740,13 +728,13 @@ export class ItemMaster extends ItemMasterCommonController implements OnInit, On
         }
     }
 
-    formatDates(record) {
+    formatDates(record) : void {
         this.dateModified = dateToFrmtDateDetailed(record.dateModified);
         this.dateHeld = dateToFrmtDateDetailed(record.dateHeld);
         this.dateReleased = dateToFrmtDateDetailed(record.dateReleased);
     }
 
-    loadMemoText(cuurentRecord) {
+    loadMemoText(cuurentRecord) : void {
         if (cuurentRecord) {
             let memoRequestDto: MemoRequestDTO = {
                 "moduleType": "G",
@@ -767,7 +755,7 @@ export class ItemMaster extends ItemMasterCommonController implements OnInit, On
         }
     }
 
-    initAttachmentBars() {
+    initAttachmentBars() : void {
         this.itemHoldControlAttachSettings = {
             "isViewOnly": false,
             "moduleType": "G",
@@ -783,7 +771,7 @@ export class ItemMaster extends ItemMasterCommonController implements OnInit, On
         this.setupAttachBars(this.itemHoldControlAttachSettings);
     }
 
-    setEditorConfig() {
+    setEditorConfig() : void {
         let editorConfig = getDefaultHtmlEditorConfig();
         editorConfig.height = 250;
         editorConfig.onContentReady = (e) => {
@@ -798,7 +786,7 @@ export class ItemMaster extends ItemMasterCommonController implements OnInit, On
         setHtmlConfigToComponent(this.itemHoldHtmlEditorComponent, editorConfig);
     }
 
-    validateSnScreenFields(record) {
+    validateSnScreenFields(record) : boolean {
         let error = false;
         if (record.allowDupLlForAQty == "T" && (isNullOrEmpty(record.allowDupLlForQty) || record.allowDupLlForQty < 1)) {
             error = true;
@@ -821,7 +809,7 @@ export class ItemMaster extends ItemMasterCommonController implements OnInit, On
         return error;
     }
 
-    intervalControlValidation() {
+    intervalControlValidation() : boolean {
         this.domain.intervalControlDataFail = null;
         for (let item of this.domain.intervalControlListGridData) {
             if (isNullOrEmpty(item.interval)) {
