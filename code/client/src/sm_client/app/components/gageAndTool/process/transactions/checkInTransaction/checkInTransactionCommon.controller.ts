@@ -35,7 +35,6 @@ export class CheckInTransactionCommonController extends BaseComponentController 
         this.messageDialogBoxAngularService = this.tipSharedService.messageDialogBoxAngularService;
     }
     onInit(): void {
-        this.domain.onBusinessUnitUpdated(this.userData);
         this.domain.selectAll = false;
         // this.domain.treeListComponent = this.treeListComponent;
         super.onInit();

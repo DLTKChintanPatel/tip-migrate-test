@@ -709,7 +709,7 @@ export class CheckInTransactionComponent extends CheckInTransactionCommonControl
                                     if (result.locations.length === 1) {
                                         row.location = result.locations[0].location;
                                     }
-                                    row.gtLocationList.unshift({});
+                                    row.gtLocationList.unshift({}); row.gtLocationList[0].location = "";
                                 });
                                 setTimeout(()=> {
                                     this.domain.dispatchEvent('GT_TRANSACTION_DATA_FETCHED');
