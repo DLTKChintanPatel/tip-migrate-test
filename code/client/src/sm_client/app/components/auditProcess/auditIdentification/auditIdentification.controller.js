@@ -1,4 +1,4 @@
-// LINT_TAG D2556C74848A5546C991EE14F53AE52A703D46705E264843C32847EE7AD1847B
+// LINT_TAG A88F334D5884CDDB0D1CC6BF013BFF9097A625276CD512EDADF56B5CBBEFEBBD
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2419,6 +2419,8 @@ class AuditIdentificationController extends AuditProcessController {
         }
         this.lockAudit(this.amRecord.amsn).then(data => {
             if (this.domain.selectedListRow.amsn == this.domain.lockedSn ) {
+                this.reassignmentSupplier = this.amRecord.supplier;
+                this.reassignmentSiteCode = this.amRecord.siteCode;
                 this.findFormLoaded.reassign = true;
                 let supplierRestObj = this.getRestrictSupplierParamInfoObj(this, this.amRecord.supplier, this.amRecord.siteCode, true, true, true);
                 setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM

@@ -1,4 +1,4 @@
-// LINT_TAG 7B7745AD9FA90346BE1A9AD9686214DF046425D869F3FFBA36123CA312DCB02F
+// LINT_TAG 91DED74471E40E52D58D1411777AE453ACB53D814644EDDEE3D93811612E6D11
 
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -1740,6 +1740,8 @@ class FailureModeEffectsController extends ComponentController {
         if (!this.isNullOrEmpty(fmeRecord.fmesn)) {
             this.lockFme(fmeRecord.fmesn).then(() => {
                 if (this.getRecordLockedInCurrentSession() == fmeRecord.fmesn) {
+                    this.reassignmentSupplier = fmeRecord.fmeSupplier;
+                    this.reassignmentSiteCode = fmeRecord.siteCode;
                     let supplierRestObj = this.getRestrictSupplierParamInfoObj(this, fmeRecord.fmeSupplier, fmeRecord.siteCode, true, true, true);
                     setTimeout(() => {
                         angular.element('#reassignModel').modal('show');
@@ -1762,7 +1764,8 @@ class FailureModeEffectsController extends ComponentController {
                 "loginId":                    newWhoResp,
                 "supplier":                   fmeRecord.fmeSupplier,
                 "siteCode":                   fmeRecord.siteCode,
-                "activateSupplierBySiteCode": this.userData.activateSupplierBySiteCode
+                "activateSupplierBySiteCode": this.userData.activateSupplierBySiteCode,
+                "ccLoginId":                  ccLoginId
             };
 
             this.dataService.validateDocumentReassignmentUser(validationParams).then( data => {

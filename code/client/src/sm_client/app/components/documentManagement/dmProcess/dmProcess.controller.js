@@ -1,4 +1,4 @@
-// LINT_TAG 23CC28606E7F374E0E80DEF1975DF73D20A8981A1A8736E792122E77BF10F4B8
+// LINT_TAG 58E971867ECC033C406CE4C02B83BB7FD1E25EEF096E76A19592753EE9C8FF6D
 'use strict';
 import $log from 'hlog';
 //import documentManagementController from '../documentManagement.controller';
@@ -1842,6 +1842,8 @@ class dmProcessController extends ComponentController {
             supplier =  this.domain.dmData.suppliers[0].supplier;
             siteCode =  this.domain.dmData.suppliers[0].siteCode;
         }
+        this.reassignmentSupplier = supplier;
+        this.reassignmentSiteCode = siteCode; 
         let supplierRestObj = this.getRestrictSupplierParamInfoObj(this, supplier, siteCode, true, true, true);
         this.timeout(() => {
             angular.element("#findAssigneeModel").modal("show");
@@ -1888,7 +1890,8 @@ class dmProcessController extends ComponentController {
             "businessUnit":               this.userData.businessUnit,
             "loginId":                    this.reassign.loginId,
             "activateSupplierBySiteCode": this.userData.activateSupplierBySiteCode,
-            "dmsn":                       this.domain.dmData.dmRecord.dmsn
+            "dmsn":                       this.domain.dmData.dmRecord.dmsn,
+            "ccLoginId":                  this.reassign.emailId
         };
 
         this.dataService.validateDmDocumentReassignmentUser(validationParams).then( data => {

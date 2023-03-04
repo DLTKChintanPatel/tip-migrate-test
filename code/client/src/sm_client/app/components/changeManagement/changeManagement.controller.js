@@ -1,4 +1,4 @@
-// LINT_TAG A391DD2CBCBE3DE14945F7178E0C24A0693090DC0AEE795D4643B42A3FAA4635
+// LINT_TAG 401E6EB5A1C94F26F9C98162C4B20F20B56D7B32B679D72DC849420A467918B4
 
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -1795,6 +1795,8 @@ class ChangeManagementController extends ComponentController {
         if (!this.isNullOrEmpty(cmRecord.cmsn)) {
             this.lockCm(cmRecord.cmsn).then(() => {
                 if (this.getRecordLockedInCurrentSession() == cmRecord.cmsn) {
+                    this.reassignmentSupplier = cmRecord.cmSupplier;
+                    this.reassignmentSiteCode = cmRecord.siteCode;  
                     let supplierRestObj = this.getRestrictSupplierParamInfoObj(this, cmRecord.cmSupplier, cmRecord.siteCode, true, true, true);
                     this.timeout(() => {
                         angular.element('#reassignModel').modal('show');
@@ -1817,7 +1819,8 @@ class ChangeManagementController extends ComponentController {
                 "loginId":                    newWhoResp,
                 "supplier":                   cmRecord.cmSupplier,
                 "siteCode":                   cmRecord.siteCode,
-                "activateSupplierBySiteCode": this.userData.activateSupplierBySiteCode
+                "activateSupplierBySiteCode": this.userData.activateSupplierBySiteCode,
+                "ccLoginId":                  ccLoginId
             };
 
             this.dataService.validateDocumentReassignmentUser(validationParams).then( data => {

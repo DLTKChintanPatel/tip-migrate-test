@@ -1,4 +1,4 @@
-// LINT_TAG 3C4A0840BE1AE1A5FB9914D6357B6A90621A340901411419C1F40C8214E7D4B7
+// LINT_TAG FCF2F3A94DB568172F644E664BDB778C87C969D85F68AF30B6217AC8FC895B98
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -128,6 +128,64 @@ class ReassigneeFindFormController {
             angular.element('#reassignModel').modal('show');
         }
         this.isFromCC = false;
+    }
+
+    validateReassignmentUser() {
+        if (this.searchBy == 'person' && this.assigneeFindForm.loginId && this.assigneeFindForm.loginId.length > 0 && (fromModuleScreen == "APQ" || fromModuleScreen == "AM" || fromModuleScreen == "CA" || fromModuleScreen == "CM" ||
+        fromModuleScreen == "DM" || fromModuleScreen == "FME" || fromModuleScreen == "NC" || fromModuleScreen == "RSK")) {
+            let validationParams = {};
+            switch (fromModuleScreen) {
+                case "APQ":
+                case "AM":
+                case "CA":
+                case "CM":
+                case "FME":
+                case "NC":
+                case "RSK":
+                    validationParams = {
+                        "businessUnit":               this.userData.businessUnit,
+                        "loginId":                    this.assigneeFindForm.loginId,
+                        "supplier":                   parentScope.reassignmentSupplier,
+                        "siteCode":                   parentScope.reassignmentSiteCode,
+                        "activateSupplierBySiteCode": this.userData.activateSupplierBySiteCode
+                    };
+        
+                    this.dataService.validateDocumentReassignmentUser(validationParams).then( data => {
+                        if ( data.data.message ) {
+                            this.warningMessage = data.data.message;
+                            angular.element('#warningMess').modal('show');
+                        } else if (!data.data.valid) {
+                            this.warningMessage = this.vari[0].INVALID_REASSIGNMENT;
+                            angular.element('#warningMess').modal('show');
+                        } else {
+                            this.queryToFindAssignee();
+                        }
+                    });
+                    break;
+                case "DM":
+                    validationParams = {
+                        "businessUnit":               this.userData.businessUnit,
+                        "loginId":                    this.assigneeFindForm.loginId,
+                        "activateSupplierBySiteCode": this.userData.activateSupplierBySiteCode,
+                        "dmsn":                       parentScope.domain.dmData.dmRecord.dmsn
+                    };
+            
+                    this.dataService.validateDmDocumentReassignmentUser(validationParams).then( data => {
+                        if ( data.data.message ) {
+                            this.warningMessage = data.data.message;
+                            angular.element('#warningMess').modal('show');
+                        } else if (!data.data.valid) {
+                            this.warningMessage = this.vari[0].INVALID_REASSIGNMENT;
+                            angular.element('#warningMess').modal('show');
+                        } else {
+                            this.queryToFindAssignee();
+                        }
+                    });
+                    break;
+            }
+        } else {
+            this.queryToFindAssignee();
+        }
     }
 
     queryToFindAssignee() {

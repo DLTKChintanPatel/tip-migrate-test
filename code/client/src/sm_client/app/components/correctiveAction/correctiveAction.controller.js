@@ -1,4 +1,4 @@
-// LINT_TAG E3C695B86095993738009070E22165ECA4D84D5FC6D83C97887C3551717935F2
+// LINT_TAG A1AF3EDBC35FA08A2C4EF13A014D2FD643B45861998906C6EFE29E1C47438426
 import * as dx from 'DevExpress/dist/js/dx.all';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1088,6 +1088,8 @@ class CorrectiveActionController extends ComponentController {
         if (!this.isNullOrEmpty(this.domain.selectedListRow.casn)) {
             this.lockCa(this.domain.selectedListRow.casn).then(data => {
                 if (this.domain.lockedSn == this.domain.selectedListRow.casn) {
+                    this.reassignmentSupplier = this.caRecord.caSupplier;
+                    this.reassignmentSiteCode = this.caRecord.siteCode; 
                     this.findFormLoaded.reassign = true;
                     let supplierRestObj = this.getRestrictSupplierParamInfoObj(this, this.caRecord.caSupplier, this.caRecord.siteCode, true, true, true);
                     setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
@@ -1116,7 +1118,8 @@ class CorrectiveActionController extends ComponentController {
                 "loginId":                    newWhoResp,
                 "supplier":                   caRecord.caSupplier,
                 "siteCode":                   caRecord.siteCode,
-                "activateSupplierBySiteCode": this.userData.activateSupplierBySiteCode
+                "activateSupplierBySiteCode": this.userData.activateSupplierBySiteCode,
+                "ccLoginId":                  ccLoginId
             };
 
             this.dataService.validateDocumentReassignmentUser(validationParams).then( data => {

@@ -1,4 +1,4 @@
-// LINT_TAG 614415F94D7FDBFE423E622F5BA21B7DCB846292ACFBEB735B9D4A3AF9C6F257
+// LINT_TAG 6795F61AF0F435C1E6FD16621A0981F3B0A5D131B2907A439FF31A5AF2C243B6
 
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -1696,6 +1696,8 @@ class AdvProductQualityController extends ComponentController {
         if (!this.isNullOrEmpty(apqRecord.apqsn)) {
             this.lockApq(apqRecord.apqsn).then(() => {
                 if (this.getRecordLockedInCurrentSession() == apqRecord.apqsn) {
+                    this.reassignmentSupplier = apqRecord.apqSupplier;
+                    this.reassignmentSiteCode = apqRecord.siteCode;        
                     let supplierRestObj = this.getRestrictSupplierParamInfoObj(this, apqRecord.apqSupplier, apqRecord.siteCode, true, true, true);
                     setTimeout(() => {
                         angular.element('#reassignModel').modal('show');
@@ -1718,7 +1720,8 @@ class AdvProductQualityController extends ComponentController {
                 "loginId":                    newWhoResp,
                 "supplier":                   apqRecord.apqSupplier,
                 "siteCode":                   apqRecord.siteCode,
-                "activateSupplierBySiteCode": this.userData.activateSupplierBySiteCode
+                "activateSupplierBySiteCode": this.userData.activateSupplierBySiteCode,
+                "ccLoginId":                  ccLoginId
             };
 
             this.dataService.validateDocumentReassignmentUser(validationParams).then( data => {

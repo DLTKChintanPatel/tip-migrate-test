@@ -1,4 +1,4 @@
-// LINT_TAG 5226CC904FBD9B3AEA37BCC4BD9A57771774197F381C88F8DC05491F96479E57
+// LINT_TAG CCBE48B41902B023E3E0AA2FF2632946D88E94B166F6E0742772ABD7D16D0308
 
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -1692,6 +1692,8 @@ class RiskManagementController extends ComponentController {
         if (!this.isNullOrEmpty(rskRecord.rsksn)) {
             this.lockRsk(rskRecord.rsksn).then(() => {
                 if (this.getRecordLockedInCurrentSession() == rskRecord.rsksn) {
+                    this.reassignmentSupplier = rskRecord.rskSupplier;
+                    this.reassignmentSiteCode = rskRecord.siteCode;
                     let supplierRestObj = this.getRestrictSupplierParamInfoObj(this, rskRecord.rskSupplier, rskRecord.siteCode, true, true, true);
                     setTimeout(() => {
                         angular.element('#reassignModel').modal('show');
@@ -1713,7 +1715,8 @@ class RiskManagementController extends ComponentController {
                 "loginId":                    newWhoResp,
                 "supplier":                   rskRecord.rskSupplier,
                 "siteCode":                   rskRecord.siteCode,
-                "activateSupplierBySiteCode": this.userData.activateSupplierBySiteCode
+                "activateSupplierBySiteCode": this.userData.activateSupplierBySiteCode,
+                "ccLoginId":                  ccLoginId
             };
 
             this.dataService.validateDocumentReassignmentUser(validationParams).then( data => {

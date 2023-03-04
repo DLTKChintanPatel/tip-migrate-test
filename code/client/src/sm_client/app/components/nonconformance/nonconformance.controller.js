@@ -1,4 +1,4 @@
-// LINT_TAG 12601C66E8DB3E51A5F61859E89D38BD03838628CC1ADA670F6611A5FC804CAA
+// LINT_TAG 98F15064837AB5EA5002B85D7F12265BA6F20ACE1AEADEF11C2314648D2F6A20
 'use strict';
 import $log from 'hlog';
 import lodash, { defer } from 'lodash';
@@ -1400,6 +1400,8 @@ class NonconformanceController extends ComponentController {
         if (!this.isNullOrEmpty(this.ncRecord.ncsn)) {
             this.lockNc(this.domain.ncData.ncsn).then(data => {
                 if (this.domain.lockedNcsn == this.ncRecord.ncsn) {
+                    this.reassignmentSupplier = this.ncRecord.ncSupplier;
+                    this.reassignmentSiteCode = this.ncRecord.siteCode;
                     let supplierRestObj = this.getRestrictSupplierParamInfoObj(this, this.ncRecord.ncSupplier, this.ncRecord.siteCode, true, true, true);
                     this.domain.findFormLoaded.reassign = true;
                     setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
@@ -1426,7 +1428,8 @@ class NonconformanceController extends ComponentController {
                 "loginId":                    newWhoResp,
                 "supplier":                   this.ncRecord.ncSupplier,
                 "siteCode":                   this.ncRecord.siteCode,
-                "activateSupplierBySiteCode": this.userData.activateSupplierBySiteCode
+                "activateSupplierBySiteCode": this.userData.activateSupplierBySiteCode,
+                "ccLoginId":                  ccLoginId
             };
 
             this.dataService.validateDocumentReassignmentUser(validationParams).then( data => {
