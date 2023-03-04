@@ -1,19 +1,35 @@
 // LINT_TAG 3A905150AFC8E003075CC3CDA34C4C7CBAE9CE6C2C202C364AA404C25D0257D4
 'use strict';
-import { AfterViewInit, Component, OnDestroy, OnInit } from '@angular/core';
+import { HttpResponse } from '@angular/common/http';
+import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { DxoShowModule } from 'devextreme-angular/ui/nested';
+import dxTreeList from 'devextreme/ui/tree_list';
 import $log from 'hlog';
 import lodash from 'lodash';
+import { Observable } from 'rxjs';
+import { GtMaster } from 'src/sm_client/app/common/dataservice/domain/gtMaster.model';
+import { GtType } from 'src/sm_client/app/common/dataservice/domain/gtType.model';
+import { CheckOutToolDisplayMessageDTO } from 'src/sm_client/app/common/dataservice/dto/checkOutToolDisplayMessageDTO.model';
 import { DateOfExpectedReturnForGtCheckOutRequestDTO } from 'src/sm_client/app/common/dataservice/dto/dateOfExpectedReturnForGtCheckOutRequestDTO.model';
+import { FindFormAssetNumberRequestDTO } from 'src/sm_client/app/common/dataservice/dto/findFormAssetNumberRequestDTO.model';
+import { FindFormAssetNumberResponseDTO } from 'src/sm_client/app/common/dataservice/dto/findFormAssetNumberResponseDTO.model';
 import { FindFormLoginIdRequestDTO } from 'src/sm_client/app/common/dataservice/dto/findFormLoginIdRequestDTO.model';
+import { GtCheckoutPreventValidInfo } from 'src/sm_client/app/common/dataservice/dto/gtCheckoutPreventValidInfo.model';
+import { SaveGtTransactionOutRequestDTO } from 'src/sm_client/app/common/dataservice/dto/saveGtTransactionOutRequestDTO.model';
 import { ValidatePasswordRequestDTO } from 'src/sm_client/app/common/dataservice/dto/validatePasswordRequestDTO.model';
+import { CleanUpEvents, StateTransitionInfo } from 'src/sm_client/app/components/baseComponent.controller';
 import { MESSAGE_DIALOG_BOX, VALIDATION_TYPE } from 'src/sm_client/app/components/common/enums-angular';
+import { AssetNumberFindFormComponent, AssetNumberFindFormResponseType } from 'src/sm_client/app/components/common/findFormAngular/assetNumberFindForm/assetNumberFindForm.component';
+import { LoginIdFindFormComponent, LoginIdFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
 import { MessageDialogBoxAngularService } from 'src/sm_client/app/components/messageDialogBoxAngular/messageDialogBoxAngular.service';
 import { TipTreeListComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-tree-list/tip-tree-list.component';
 import { TipTreeListColumn, TipTreeListConfig } from 'src/sm_client/app/components/tipBasicComponents/tip-tree-list/tip-tree-list.types';
+import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { dateToFrmtDate, dateToFrmtDateDetailed, dateToFrmtDateDetailedWithoutAmPm, frmtDateToDateWithoutTime } from 'src/sm_client/app/utils/dateUtils';
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
-import { CheckOutTransactionDomain, OriginalTreeListDataInterface } from './checkOutTransaction.domain';
+import { CheckOutTransactionDomain, GtTransactionOutResponseDTO, GtTransactionOutResponseDTOType, OriginalTreeListDataInterface } from './checkOutTransaction.domain';
 import { CheckOutTransactionService } from './checkOutTransaction.service';
 import { CheckOutTransactionCommonController } from './checkOutTransactionCommon.controller';
 
@@ -23,6 +39,22 @@ import { CheckOutTransactionCommonController } from './checkOutTransactionCommon
 })
 export class CheckOutTransactionComponent extends CheckOutTransactionCommonController implements OnInit, OnDestroy, AfterViewInit {
     messageDialogBoxService: MessageDialogBoxAngularService;
+    checkOutDataResponse: GtTransactionOutResponseDTO;
+    warningToolFailedMsg: string;
+    newcalDueDate: string;
+    recalcList: string; /* TODO: type check (string / Date) */
+    fieldLabels: any; /* TODO: type check */
+
+    loginIdFindFormComponent = new LazyLoadedChildHelper<LoginIdFindFormComponent>();
+    @ViewChild(LoginIdFindFormComponent) set loginIdFindFormInit(element: LoginIdFindFormComponent) {
+        this.loginIdFindFormComponent.componentSetter(element);
+    }
+
+    assetNumberFindFormComponent = new LazyLoadedChildHelper<AssetNumberFindFormComponent>();
+    @ViewChild(AssetNumberFindFormComponent) set assetNumberFindFormInit(element: AssetNumberFindFormComponent) {
+        this.assetNumberFindFormComponent.componentSetter(element);
+    }
+
     constructor(public checkOutTransactionService: CheckOutTransactionService, public domain: CheckOutTransactionDomain, public tipSharedService: TipSharedService) {
         super('checkOutTransaction', checkOutTransactionService, domain, tipSharedService);
 
@@ -170,7 +202,7 @@ export class CheckOutTransactionComponent extends CheckOutTransactionCommonContr
         });
     }
 
-    getRequestEmployee($event): void {
+    getRequestEmployee($event?): void {
         console.log($event);
         if (this.domain.header.loginId) {
             if (this.domain.stateChanging) {
@@ -304,293 +336,41 @@ export class CheckOutTransactionComponent extends CheckOutTransactionCommonContr
         this.focusId('checkOutTransactionRequestEmployee');
     }
 
-    getTreeListConfig(columns: Array<TipTreeListColumn>): TipTreeListConfig<OriginalTreeListDataInterface> {
-        let treeListConfig: TipTreeListConfig<OriginalTreeListDataInterface> = TipTreeListComponent.getTreeListDefaultConfig();
-        treeListConfig.keyExpr = 'toolNum';
-        treeListConfig.columns = columns;
-        treeListConfig.parentIdExpr = 'parentIdExpr';
-        treeListConfig.selection = {
-            "mode":               'multiple',
-            /* "allowSelectAll":     false,
-            "selectAllMode":      'allPages',
-            "showCheckBoxesMode": 'none' */
-        };
-        let superContentReady = treeListConfig.onContentReady;
-        treeListConfig.onContentReady = (e) => {
-            superContentReady(e);
-            if (this.domain.selectAll) {
-                this.domain.selectAll = false;
-                let treeList = this.domain.treeListComponent.getTreeListInstance();
-                treeList.selectAll();
-            }
-        };
-        treeListConfig.onSelectionChanged = (event) => {
-            let selectedRowKeys = event.selectedRowKeys;
-            console.log("event=", event);
-            let selectedRows = [];
-            if (this.canCheckInPartialTransaction() && event.currentDeselectedRowKeys.length && event.currentSelectedRowKeys.length == 0) {
-                this.domain.selectedRows = event.selectedRowsData;
-                return;
-            }
-            if (this.checkSameSelectedRows(selectedRowKeys)) {
-                return;
-            }
-            if (this.domain.recordEdited) {
-                this.selectTreeListRows(this.domain.selectedRows);
-                return;
-            }
-            this.clearVisitedList();
-            selectedRowKeys.forEach(node => {
-                this.selectRowsRecursively(node, selectedRows);
-            });
-            this.domain.selectedRows = this.sanitizeSelectedList(selectedRows);
-            this.clearVisitedList();
-            if (selectedRowKeys.length != this.domain.selectedRows.length) {
-                this.selectTreeListRows(this.domain.selectedRows);
-            }
-        };
-        treeListConfig.onRowClick = (row) => {
-            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter' && !this.domain.recordEdited) {
-                this.currentSelectedKey = row.data.toolNum;
-                this.currentSelectedRecord = angular.copy(row.data);
-
-                // if(this.currentSelectedRecord && this.currentSelectedRecord.outMtsn) {
-                //     let getOutMtsnParams = {
-                //         "moduleType":   "GT",
-                //         "rStatus":      "A",
-                //         "mtsn":         this.currentSelectedRecord.outMtsn,
-                //         "businessUnit": this.currentSelectedRecord.businessUnit
-                //     };
-
-                //     this.checkOutTransactionService.getMemoText(getOutMtsnParams).then( data => {
-                //          if(data.message) {
-                //             let warningMessage = this.getVariMessage(data.message);
-                //             this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
-                //          } else {
-                //             $('#checkInTransactionMemo1').html(data.memoHtml);
-                //          }
-                //         });
-                // }
-            }
-        };
-        return treeListConfig;
+    showLoginIdFindForm(): void {
+        showModal('#loginIdQuery');
+        this.loginIdFindFormComponent.loadComponent().then(component => {
+            component.showFindForm(null, false);
+        })
     }
 
-    checkSameSelectedRows(gridSelectedRows) {
-        return angular.equals(gridSelectedRows.sort(), this.domain.selectedRows.map(row => row.toolNum).sort());
-    }
-
-    selectTreeListRows(list) {
-        let treeList = getTreeListInstance(this.domain.treeListContainer);
-        treeList.selectRows(list.map(row => row.toolNum), false);
-    }
-
-    clearVisitedList() {
-        this.visited = {};
-    }
-
-    selectRowsRecursively(node, list) {
-        if (!this.visited[node]) {
-            this.visited[node] = true;
-            list.push(this.treeNodesByToolNum[node]);
-            this.childList[node].forEach(child => {
-                this.selectRowsRecursively(child.toolNum, list);
-            });
-        }
-    }
-
-    sanitizeSelectedList(nodeList) {
-        let visited = {};
-        let selectedList = [];
-        nodeList.forEach(node => {
-            if (!visited[node.toolNum]) {
-                selectedList.push(node);
-                visited[node.toolNum] = true;
-            }
-        });
-        return selectedList;
-    }
-
-    navigateGrid(index) {
-        let treeList = getTreeListInstance(this.domain.treeListContainer);
-        treeList.selectRowsByIndexes(index);
-        this.currentSelectedKey = treeList.getKeyByRowIndex(index);
-        this.currentSelectedRecord = angular.copy(treeList.getNodeByKey(this.currentSelectedKey).data);
-    }
-
-    firstRecord() {
-        this.navigateGrid(0);
-    }
-
-    lastRecord() {
-        let treeList = getTreeListInstance(this.domain.treeListContainer);
-        let index = treeList.totalCount() - 1;
-        this.navigateGrid(index);
-    }
-
-    nextRecord() {
-        let treeList = getTreeListInstance(this.domain.treeListContainer);
-        let index = treeList.getRowIndexByKey(this.currentSelectedKey) + 1;
-        this.navigateGrid(index);
-    }
-
-    prevRecord() {
-        let treeList = getTreeListInstance(this.domain.treeListContainer);
-        let index = treeList.getRowIndexByKey(this.currentSelectedKey) - 1;
-        this.navigateGrid(index);
-    }
-
-    allowSaveOrCancel() {
-        return this.domain.recordEdited;
-    }
-
-    allowNext() {
-        if (this.domain.recordEdited) {
-            return false;
-        } else if (this.currentSelectedKey) {
-            let treeList = getTreeListInstance(this.domain.treeListContainer);
-            let index = treeList.getRowIndexByKey(this.currentSelectedKey);
-            if (index == -1) {
-                return false;
-            } else if (treeList.totalCount() == (index + 1)) {
-                return false;
-            } else {
-                return true;
-            }
-        } else {
-            return false;
-        }
-    }
-
-    allowPrev() {
-        if (this.domain.recordEdited) {
-            return false;
-        } else if (this.currentSelectedKey) {
-            let treeList = getTreeListInstance(this.domain.treeListContainer);
-            let index = treeList.getRowIndexByKey(this.currentSelectedKey);
-            if (index == -1) {
-                return false;
-            } else if (index == 0) {
-                return false;
-            } else {
-                return true;
-            }
-        } else {
-            return false;
-        }
-    }
-
-    canDeleteTransaction() {
-        if (this.domain.recordEdited) {
-            return false;
-        } else if (this.domain.selectedRows.length == 0) {
-            return false;
-        } else if (this.canCheckInPartialTransaction()) {
-            return true;
-        } else {
-            let toolList = this.domain.selectedRows.map(row => row.toolNum);
-            let flag = true;
-            this.domain.selectedRows.forEach(row => {
-                if (row.parentIdExpr) {
-                    flag = flag & toolList.includes(row.parentIdExpr);
-                }
-            });
-            return flag;
-        }
-    }
-
-    canCheckInPartialTransaction() {
-        return !this.objectIsEmpty(this.domain.gtPwAdmin) && this.domain.gtPwAdmin.allowSubToolDeletion == 'T';
-    }
-
-    removeTransaction() {
-        this.messageDialogBoxService.show(this.getVariMessage('DELETE_SELECTED_ASSET_NUMBERS_FROM_LIST'), MESSAGE_DIALOG_BOX.YESNO).then(res => {
-            if (res == MESSAGE_DIALOG_BOX.YES) {
-                this.removeTransactionFromCheckOut();
-            }
-        });
-    }
-
-    removeTransactionFromCheckOut() {
-        if (this.domain.screenName == 'OutByEmployee') {
-            this.domain.employeeCheckedOutList = this.domain.employeeCheckedOutList.concat(this.domain.selectedRows);
-            for (var i = 0; i < this.domain.employeeCheckedOutList.length; i++) {
-                this.domain.employeeCheckedOutList[i].locationCode = this.domain.outByEmployeeInfo.locationCode;
-            }
-        }
-        let toolList = this.domain.selectedRows.map(row => row.toolNum);
-        this.domain.originalTreeListData = this.domain.originalTreeListData.filter(row => !toolList.includes(row.toolNum));
-        this.domain.employeeCheckedOutList = this.domain.employeeCheckedOutList.filter(row => !toolList.includes(row.toolNum));
-        this.domain.selectedRows = [];
-        this.currentSelectedKey = null;
-        this.generateTree();
-    }
-
-    showLoginIdFindForm() {
-        angular.element("#loginIdQuery").modal('show');
-        openLoginIdFindForm(this, false);
-    }
-
-    loginIdFindFormGridClickOK(selectedRows) {
+    loginIdFindFormGridClickOK(selectedRows: LoginIdFindFormEvent): void {
         this.domain.header = {
             ...selectedRows[0]
         };
-        angular.element("#loginIdQuery").modal('hide');
+        hideModal('#loginIdQuery');
         this.getRequestEmployee();
     }
 
-    recordIsEdited() {
+    recordIsEdited(): void {
         this.domain.recordEdited = true;
     }
 
-    checkNavigationValidity() {
-        if (this.domain.originalTreeListData.length) {
+    checkNavigationValidity(): boolean {
+        if (lodash.size(this.domain.originalTreeListData) > 0) {
             this.openSaveCancelWarningModal();
             return true;
         }
         return false;
     }
 
-    showWarningMessage(message) {
-        return this.messageDialogBoxService.show(this.getVariMessage(message), MESSAGE_DIALOG_BOX.OK);
-    }
-
-    openSaveCancelWarningModal() {
-        if (this.name != 'checkOutTransaction') {
-            this.showWarningMessage('SAVE_DATA_WARNING');
-        }
-    }
-
-    fieldReadOnly() {
-        return this.objectIsEmpty(this.currentSelectedRecord);
-    }
-
-    showModal(id) {
-        if (!id) return;
-        if (!id.includes('#')) {
-            id = '#' + id;
-        }
-        // angular.element(id).modal('show');
-        showModal(id);
-    }
-
-    hideModal(id) {
-        if (!id) return;
-        if (!id.includes('#')) {
-            id = '#' + id;
-        }
-        // angular.element(id).modal('hide');
-        hideModal(id);
-    }
-
-    cleanup(eventType, event) {
+    cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
         $log.info("cleanup eventType =" + eventType);
         var doLogout = true;
         switch (eventType) {
             case "stateChange":
-                $log.info("goingtostate=", super.getGoingToState());
+                $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.checkNavigationValidity()) {
-                    event.preventDefault();
+                    doLogout = false;
                 } else {
                     this.domain.stateChanging = true;
                 }
@@ -606,13 +386,9 @@ export class CheckOutTransactionComponent extends CheckOutTransactionCommonContr
         return doLogout;
     }
 
-    focusId(id) {
-        this.doFocus("#" + id);
-    }
-
     createRecord() {
         if (this.domain.header.toolNum != null && this.domain.header.toolNum != '') {
-            let params = {
+            let params: FindFormAssetNumberRequestDTO = {
                 "toolNum":      this.domain.header.toolNum,
                 "gtype":        this.userData.gtData.gtype,
                 "stockRoom":    this.userData.gtData.stockRoom,
@@ -622,12 +398,12 @@ export class CheckOutTransactionComponent extends CheckOutTransactionCommonContr
             let transactionPromise = this.validateAssetNumberWithStatus(params);
 
             if (transactionPromise) {
-                transactionPromise.then(data => {
-                    if (data.message) {
-                        this.showWarningMessage(this.vari[0][data.message] ? this.vari[0][data.message] : data.message);
-                    } else if (data.gtMasterList && data.gtMasterList.length > 0) {
-                        this.domain.transactionTreeData = data.gtMasterList ? data.gtMasterList[0] : [];
-                        this.$scope.$broadcast('GT_TRANSACTION_DATA_FETCHED');
+                transactionPromise.subscribe(data => {
+                    if (data.body.message) {
+                        this.showWarningMessage(data.body.message);
+                    } else if (lodash.size(data.body.gtMasterList) > 0) {
+                        this.domain.transactionTreeData = data.body.gtMasterList ? data.body.gtMasterList[0] : [];
+                        this.domain.dispatchEvent('GT_TRANSACTION_DATA_FETCHED');
                         this.setCheckOutCommentsAccessByScreen(true);
                     }
                 });
@@ -635,7 +411,7 @@ export class CheckOutTransactionComponent extends CheckOutTransactionCommonContr
         }
     }
 
-    validateAssetNumberWithStatus(params) {
+    validateAssetNumberWithStatus(params: FindFormAssetNumberRequestDTO): Observable<HttpResponse<FindFormAssetNumberResponseDTO>> {
         return this.checkOutTransactionService.validateAssetNumberWithStatus(params);
     }
 
@@ -656,7 +432,7 @@ export class CheckOutTransactionComponent extends CheckOutTransactionCommonContr
     //     }
     // }
 
-    checkOutTransactionData(warningAccepted = [], contDespiteFails = false, assetValidationAccepted = false) {
+    checkOutTransactionData(warningAccepted: string[] = [], contDespiteFails: boolean = false, assetValidationAccepted: boolean = false): void {
         // TODO: Client side validation needed for requirement WR-VII-JW-0095.05 - 06
         // let commentsText = $('#checkInTransactionMemo2').html();
         // this.domain.selectedRows = this.domain.selectedRows.map(item => {
@@ -678,7 +454,7 @@ export class CheckOutTransactionComponent extends CheckOutTransactionCommonContr
             if (this.domain.screenName == "OutToCustomer" &&  this.domain.outToCustomerInfo.customer) {
                 this.dataService.addMRUEntry( "customerNumberMRU", this.domain.outToCustomerInfo.customer);
             }
-            let params = {
+            let params: SaveGtTransactionOutRequestDTO = {
                 "transactionToolList":     this.domain.selectedRows.map(row => row.toolNum),
                 "gtType":                  this.userData.gtData.gtype,
                 "stockRoom":               this.userData.gtData.stockRoom,
@@ -693,18 +469,18 @@ export class CheckOutTransactionComponent extends CheckOutTransactionCommonContr
                 "assetValidationAccepted": assetValidationAccepted
             };
 
-            let response = this.checkOutTransactionDataResponse(params);
+            let response: Observable<HttpResponse<GtTransactionOutResponseDTO>> = this.checkOutTransactionDataResponse(params);
             if (response) {
-                response.then(data => {
-                    if (data.message) {
-                        this.showWarningMessage(data.message);
-                    } else if (!this.objectIsEmpty(data.failsList)) {
-                        this.validateCheckOutServerSide(data.failsList);
-                    } else if (data.checkedOutToolMessageList && data.checkedOutToolMessageList.length > 0 )  {
-                        this.displayCheckoutToolMessage(data);
-                    } else if (data.failedToolListForPreventValid && data.failedToolListForPreventValid.length > 0) {
-                        this.handleFailedToolValidation(data.failedToolListForPreventValid);
-                        this.removeCheckedOutTools(data.failedToolListForPreventValid);
+                response.subscribe(data => {
+                    if (data.body.message) {
+                        this.showWarningMessage(data.body.message);
+                    } else if (!objectIsEmpty(data.body.failsList)) {
+                        this.validateCheckOutServerSide(data.body.failsList);
+                    } else if (lodash.size(data.body.checkedOutToolMessageList) > 0 )  {
+                        this.displayCheckoutToolMessage(data.body);
+                    } else if (data.body.failedToolListForPreventValid && data.body.failedToolListForPreventValid.length > 0) {
+                        this.handleFailedToolValidation(data.body.failedToolListForPreventValid);
+                        this.removeCheckedOutTools(data.body.failedToolListForPreventValid);
                     } else {
                         if (this.domain.screenName == "OutByEmployee") {
                             let tools = this.domain.selectedRows.map(function(item) {
@@ -713,25 +489,25 @@ export class CheckOutTransactionComponent extends CheckOutTransactionCommonContr
                             this.domain.toolListForLabelPrinting.push(...tools);
                         }
                         this.removeTransactionFromCheckOut();
-                        if (data.dateSent && data.dateOfExpectedReturn) {
-                            this.domain.transactionDate = this.frmtDateToDateWithoutTime(data.dateSent);
-                            this.domain.dateOfExpectedReturn = this.frmtDateToDateWithoutTime(data.dateOfExpectedReturn);
+                        if (data.body.dateSent && data.body.dateOfExpectedReturn) {
+                            this.domain.transactionDate = frmtDateToDateWithoutTime(data.body.dateSent);
+                            this.domain.dateOfExpectedReturn = frmtDateToDateWithoutTime(data.body.dateOfExpectedReturn);
                         }
-                        this.resetScreenData(this.domain.originalTreeListData.length > 0);
+                        this.resetScreenData(lodash.size(this.domain.originalTreeListData) > 0);
                     }
                 });
             }
         }
     }
 
-    displayCheckoutToolMessage(data) {
+    displayCheckoutToolMessage(data: GtTransactionOutResponseDTO): void {
         this.checkOutDataResponse = data;
         this.generateMessageAndDisplay(data.checkedOutToolMessageList, "message");
-        angular.element("#checkedOutToolMessageModal").modal("show");
+        showModal('#checkedOutToolMessageModal');
     }
 
-    checkOutToolMessageClickOk() {
-        if (this.checkOutDataResponse.failedToolListForPreventValid && this.checkOutDataResponse.failedToolListForPreventValid.length > 0) {
+    checkOutToolMessageClickOk(): void {
+        if (lodash.size(this.checkOutDataResponse.failedToolListForPreventValid) > 0) {
             this.handleFailedToolValidation(this.checkOutDataResponse.failedToolListForPreventValid);
             this.removeCheckedOutTools(this.checkOutDataResponse.failedToolListForPreventValid);
         } else {
@@ -740,10 +516,10 @@ export class CheckOutTransactionComponent extends CheckOutTransactionCommonContr
         }
     }
 
-    removeCheckedOutTools(failToolObjList) {
-        let toolsFailedList = failToolObjList.map(row => row.toolNum);
+    removeCheckedOutTools(failToolObjList: GtCheckoutPreventValidInfo[]): void {
+        let toolsFailedList: string[] = failToolObjList.map(row => row.toolNum);
         if (this.domain.screenName == "OutByEmployee") {
-            let checkedOutTools = this.domain.originalTreeListData
+            let checkedOutTools: string[] = this.domain.originalTreeListData
                 .filter(row => !toolsFailedList.includes(row.toolNum))
                 .map(function(row) {
                     return row.toolNum;
@@ -751,13 +527,13 @@ export class CheckOutTransactionComponent extends CheckOutTransactionCommonContr
             this.domain.toolListForLabelPrinting.push(...checkedOutTools);
         }
         this.domain.originalTreeListData = this.domain.originalTreeListData.filter(row => toolsFailedList.includes(row.toolNum));
-        this.domain.selectedRows = angular.copy(this.domain.originalTreeListData);
+        this.domain.selectedRows = lodash.cloneDeep(this.domain.originalTreeListData);
         this.currentSelectedKey = this.domain.selectedRows ? this.domain.selectedRows[0].toolNum : "";
         this.generateTree();
     }
 
-    isScreenDataValid() {
-        let isValid = true;
+    isScreenDataValid(): boolean {
+        let isValid: boolean = true;
         if ( this.domain.screenName == "OutByEmployee") {
             isValid = this.validateEmployeeScreenInfo();
         } else if (this.domain.screenName == "OutToSupplier") {
@@ -770,72 +546,72 @@ export class CheckOutTransactionComponent extends CheckOutTransactionCommonContr
         return isValid;
     }
 
-    validateEmployeeScreenInfo() {
+    validateEmployeeScreenInfo(): boolean {
         if (!this.validateLoginIdFieldWhenCheckingOut()) {
             return false;
-        } else if (this.domain.gtSetup.allowNullDateOfReturn == 'F' && !this.domain.outByEmployeeInfo.dateOfExpectedReturnForUI) {
-            this.showWarningMessage(this.vari[0].PLEASE_ENTER_DATE_OF_EXPECTED_RETURN);
+        } else if (this.domain.gtSetup.allowNullDateOfReturn == 'F' && !this.domain.outByEmployeeInfo.dateOfExpectedReturn) {
+            this.showWarningMessage(this.getVariMessage('PLEASE_ENTER_DATE_OF_EXPECTED_RETURN'));
             return false;
         }
-        this.domain.outByEmployeeInfo.dateTaken = this.dateToFrmtDateDetailed(this.domain.outByEmployeeInfo.dateTakenForUI);
-        this.domain.outByEmployeeInfo.dateOfExpectedReturn = this.dateToFrmtDateDetailed(this.domain.outByEmployeeInfo.dateOfExpectedReturnForUI);
+        this.domain.outByEmployeeInfo.dateTaken = dateToFrmtDateDetailed(this.domain.outByEmployeeInfo.dateTaken);
+        this.domain.outByEmployeeInfo.dateOfExpectedReturn = dateToFrmtDateDetailed(this.domain.outByEmployeeInfo.dateOfExpectedReturn);
         return true;
     }
 
-    validateSupplierScreenInfo() {
+    validateSupplierScreenInfo(): boolean {
         if (!this.validateLoginIdFieldWhenCheckingOut()) {
             return false;
-        } else if (this.domain.gtSetup.allowNullDateOfReturn == 'F' && !this.domain.outToSupplierInfo.dateOfExpectedReturnForUI) {
-            this.showWarningMessage(this.vari[0].PLEASE_ENTER_DATE_OF_EXPECTED_RETURN);
+        } else if (this.domain.gtSetup.allowNullDateOfReturn == 'F' && !this.domain.outToSupplierInfo.dateOfExpectedReturn) {
+            this.showWarningMessage(this.getVariMessage('PLEASE_ENTER_DATE_OF_EXPECTED_RETURN'));
             return false;
         } else if (this.userData.businessUnitObj.activateSupplierBySiteCode == 'T' && !this.domain.outToSupplierInfo.siteCode) {
-            this.showWarningMessage(this.vari[0].PLEASE_ENTER_SITE_CODE);
+            this.showWarningMessage(this.getVariMessage('PLEASE_ENTER_SITE_CODE'));
             return false;
         } else if ((this.domain.gtSetup.poValidate == 'V' || this.domain.gtSetup.poValidate == 'L') && (!this.domain.outToSupplierInfo.poNumber || !this.domain.outToSupplierInfo.poLineNumber)) {
-            this.showWarningMessage(this.vari[0].PLEASE_ENTER_VALID_PO_NUMBER_AND_PO_LINE_NUMBER_COMBINATION);
+            this.showWarningMessage(this.getVariMessage('PLEASE_ENTER_VALID_PO_NUMBER_AND_PO_LINE_NUMBER_COMBINATION'));
             return false;
         }
         this.domain.outToSupplierInfo.activateSuppBySiteCode = this.userData.businessUnitObj.activateSupplierBySiteCode;
-        this.domain.outToSupplierInfo.dateOfShipperDocument = this.frmtDateDetailedToDate(this.domain.outToSupplierInfo.dateOfShipperDocumentForUI);
-        this.domain.outToSupplierInfo.dateSent = this.frmtDateDetailedToDate(this.domain.outToSupplierInfo.dateSentForUI);
-        this.domain.outToSupplierInfo.dateOfExpectedReturn = this.frmtDateDetailedToDate(this.domain.outToSupplierInfo.dateOfExpectedReturnForUI);
+        this.domain.outToSupplierInfo.dateOfShipperDocument = dateToFrmtDateDetailedWithoutAmPm(this.domain.outToSupplierInfo.dateOfShipperDocument);
+        this.domain.outToSupplierInfo.dateSent = dateToFrmtDateDetailedWithoutAmPm(this.domain.outToSupplierInfo.dateSent);
+        this.domain.outToSupplierInfo.dateOfExpectedReturn = dateToFrmtDateDetailedWithoutAmPm(this.domain.outToSupplierInfo.dateOfExpectedReturn);
         return true;
     }
 
-    validateCustomerScreenInfo() {
+    validateCustomerScreenInfo(): boolean {
         if (!this.validateLoginIdFieldWhenCheckingOut()) {
             return false;
         } else if (!this.domain.outToCustomerInfo.customer) {
             this.showWarningMessage(this.vari[0].WARRING_PLEASE_ENTER_CUSTOMER);
             return false;
-        } else if (this.domain.gtSetup.allowNullDateOfReturn === "F" && !this.domain.outToCustomerInfo.dateOfExpectedReturnForUI) {
+        } else if (this.domain.gtSetup.allowNullDateOfReturn === "F" && !this.domain.outToCustomerInfo.dateOfExpectedReturn) {
             this.showWarningMessage(this.getVariMessage("PLEASE_ENTER_DATE_OF_EXPECTED_RETURN")).then(()=>{
-                this.doFocus("dateOfExpectedReturnForUI");
+                this.focusId("dateOfExpectedReturnForUI");
             });
             return false;
         }
-        this.domain.outToCustomerInfo.dateOfShipperDocument = this.frmtDateDetailedToDate(this.domain.outToCustomerInfo.dateOfShipperDocumentForUI, true);
-        this.domain.outToCustomerInfo.dateSent = this.frmtDateDetailedToDate(this.domain.outToCustomerInfo.dateSentForUI, true);
-        this.domain.outToCustomerInfo.shipperAuthDate = this.frmtDateDetailedToDate(this.domain.outToCustomerInfo.shipperAuthDateForUI, true);
-        this.domain.outToCustomerInfo.dateOfExpectedReturn = this.frmtDateDetailedToDate(this.domain.outToCustomerInfo.dateOfExpectedReturnForUI, true);
+        this.domain.outToCustomerInfo.dateOfShipperDocument = dateToFrmtDateDetailedWithoutAmPm(this.domain.outToCustomerInfo.dateOfShipperDocument, true);
+        this.domain.outToCustomerInfo.dateSent = dateToFrmtDateDetailedWithoutAmPm(this.domain.outToCustomerInfo.dateOfShipperDocument, true);
+        this.domain.outToCustomerInfo.shipperAuthDate = frmtDateToDateWithoutTime(dateToFrmtDateDetailedWithoutAmPm(this.domain.outToCustomerInfo.shipperAuthDate, true));
+        this.domain.outToCustomerInfo.dateOfExpectedReturn = dateToFrmtDateDetailedWithoutAmPm(this.domain.outToCustomerInfo.dateOfExpectedReturn, true);
         return true;
     }
 
-    validateTransferScreenInfo() {
+    validateTransferScreenInfo(): boolean {
         if (!this.validateLoginIdFieldWhenCheckingOut()) {
             return false;
         } else if (!this.domain.outToTransferInfo.newToolType || !this.domain.outToTransferInfo.newStockRoom) {
-            this.showWarningMessage(this.vari[0].PLEASE_SELECT_TOOL_TYPE_STOCK_ROOM);
+            this.showWarningMessage(this.getVariMessage('PLEASE_SELECT_TOOL_TYPE_STOCK_ROOM'));
             return false;
         } else if (this.domain.outToTransferInfo.newStockRoom == this.userData.gtData.stockRoom && this.domain.outToTransferInfo.newToolType == this.userData.gtData.gtype ) {
-            this.showWarningMessage(this.vari[0].PLEASE_SELECT_DIFFERENT_STOCK_ROOM);
+            this.showWarningMessage(this.getVariMessage('PLEASE_SELECT_DIFFERENT_STOCK_ROOM'));
             return false;
         }
-        this.domain.outToTransferInfo.dateTransferOut = this.frmtDateDetailedToDate(this.domain.outToTransferInfo.dateTransferOutForUI, true);
+        this.domain.outToTransferInfo.dateTransferOut = dateToFrmtDateDetailedWithoutAmPm(this.domain.outToTransferInfo.dateTransferOut, true);
         return true;
     }
 
-    validateLoginIdFieldWhenCheckingOut() {
+    validateLoginIdFieldWhenCheckingOut(): boolean {
         if (!this.domain.header.loginId) {
             if (this.domain.gtSetup.employeeValidateTrans == 'T' || this.domain.gtSetup.employeeValidate == VALIDATION_TYPE.VALIDATION || this.domain.gtSetup.employeeValidate == VALIDATION_TYPE.LOOKUP) {
                 this.showWarningMessage('ENTER_VALID_LOGINID').then(res => {
@@ -851,13 +627,13 @@ export class CheckOutTransactionComponent extends CheckOutTransactionCommonContr
         return true;
     }
 
-    validateCheckOutServerSide(fails) {
-        let mapFieldToTools = [];
-        let preventList = [];
-        let recalcDate;
+    validateCheckOutServerSide(fails: Map<String, String>): void {
+        let mapFieldToTools: string[] = [];
+        let preventList: string[] = [];
+        let recalcDate: string[];
         this.newcalDueDate = null;
-        this.recalcList = "";
-        let preventToolList = [];
+        this.recalcList = /* "" */ null;
+        let preventToolList= [];
         this.fieldLabels = {
             "locationCode":        this.vari[0].LOCATION_CODE,
             "workOrder":           this.vari[0].WORK_ORDER,
@@ -873,21 +649,13 @@ export class CheckOutTransactionComponent extends CheckOutTransactionCommonContr
             "recalculate":         this.vari[0].GT_MASTER_NEXT_CALIBRATION_WILL_BE_RECALCULATED,
             "recalculateDate":     this.vari[0].GT_MASTER_NEXT_CALIBRATION_WILL_BE_RECALCULATED_TO_DATE
         };
-        // for (let tool in failsList) {
-        //     let fails = failsList[tool];
         for (let field in fails) {
             if (fails[field] == VALIDATION_TYPE.VALIDATION || fails[field] == VALIDATION_TYPE.NULL_ALLOW) {
                 if (!preventList.includes(field)) {
                     preventList.push(field);
                 }
-                // if (!preventToolList.includes(tool)) {
-                //     preventToolList.push(tool);
-                // }
                 continue;
             }
-            // if (!mapFieldToTools[field]) {
-            //     mapFieldToTools[field] = [];
-            // }
             mapFieldToTools.push(field);
             if (field == "recalculate") {
                 if (fails[field].includes("%2")) {
@@ -899,33 +667,30 @@ export class CheckOutTransactionComponent extends CheckOutTransactionCommonContr
                 }
             }
         }
-        // }
-        if (preventList.length) {
-            let message = this.getVariMessage('ENTER_VALID_VARIABLE');
+        if (lodash.size(preventList) > 0) {
+            let message: string = this.getVariMessage('ENTER_VALID_VARIABLE');
             message = message.replace('%1%', preventList.map(field => this.fieldLabels[field]).join(', '));
-            // this.showWarningMessage(message);
             this.messageDialogBoxService.show(this.getVariMessage(message), MESSAGE_DIALOG_BOX.OK);
-            this.doFocus(preventList[0]);
-            // this.deSelectRowsByKeys(preventToolList);
-        } else if (mapFieldToTools.length) {
-            let failList = mapFieldToTools;
+            this.focusId(preventList[0]);
+        } else if (lodash.size(mapFieldToTools) > 0) {
+            let failList: string[] = mapFieldToTools;
             this.showNextWarningMessage(0, failList);
         }
     }
 
-    doFocus (id) {
+    focusId (id: string): void {
         if ( id ) { //set focus for validation.
-            $( '#' + id).focus();
+            this.doFocus("#" + id);
         }
     }
 
-    showNextWarningMessage(index, failList, acceptedWarnings = []) {
-        if (index == failList.length) {
+    showNextWarningMessage(index: number, failList: string[], acceptedWarnings: string[] = []): void {
+        if (index == lodash.size(failList)) {
             this.checkOutTransactionData(acceptedWarnings, true);
             return;
         }
-        let field = failList[index];
-        let message = "";
+        let field: string = failList[index];
+        let message: string = "";
         if (field == "recalculate") {
             if (this.newcalDueDate != null) {
                 message = this.fieldLabels["recalculateDate"];
@@ -944,19 +709,17 @@ export class CheckOutTransactionComponent extends CheckOutTransactionCommonContr
                 acceptedWarnings.push(field);
                 this.showNextWarningMessage(index + 1, failList,  acceptedWarnings);
             } else {
-                this.doFocus(failList[0]);
+                this.focusId(failList[0]);
             }
-
-            // this.deSelectRowsByKeys(mapFieldToTools[field]);
         });
     }
 
-    deSelectRowsByKeys(keys = []) {
-        let treeList = getTreeListInstance(this.domain.treeListContainer);
+    deSelectRowsByKeys(keys: string[] = []): void {
+        let treeList: dxTreeList<OriginalTreeListDataInterface, string> = this.domain.treeListComponent.getTreeListInstance();
         treeList.deselectRows(keys);
     }
 
-    checkOutTransactionDataResponse(params) {
+    checkOutTransactionDataResponse(params: SaveGtTransactionOutRequestDTO): Observable<HttpResponse<GtTransactionOutResponseDTOType>> {
         if (this.domain.screenName == "OutToSupplier") {
             return this.checkOutTransactionService.checkOutTransactionOutToSupplier(params);
         } else if (this.domain.screenName == "OutToTransfer") {
@@ -969,45 +732,57 @@ export class CheckOutTransactionComponent extends CheckOutTransactionCommonContr
         return null;
     }
 
-    convertStringToDateForListData(dateFields) {
+    convertStringToDateForListData(dateFields: string[]): void { /* TODO: use it for all the date fields */
         this.domain.originalTreeListData.forEach(row => {
             dateFields.forEach(field => {
-                row[field] = row[field] ? this.frmtDateDetailedToDate(new Date(row[field]), true) : null;
+                row[field] = row[field] ? dateToFrmtDateDetailedWithoutAmPm(new Date(row[field]), true) : null;
             });
         });
     }
 
     findMultipleAsset() {
-        angular.element('#assetNumberQuery').modal('show');
-        let statusList = this.domain.statusList;
-        let gtData = {
+        // angular.element('#assetNumberQuery').modal('show');
+        showModal('#assetNumberQuery');
+        let statusList: string[] = this.domain.statusList;
+        let gtData: GtType = {
             "gtype":     this.userData.gtData.gtype,
             "stockRoom": this.userData.gtData.stockRoom,
             "readOnly":  true
         };
-        openAssetNumberFindForm(this, true, gtData, {
-            "statusList": [ ...statusList ]
+        // openAssetNumberFindForm(this, true, gtData, {
+        //     "statusList": [ ...statusList ]
+        // });
+        this.assetNumberFindFormComponent.loadComponent().then(component => {
+            component.showFindForm(true, gtData, {
+                "statausList": [ ...statusList ]
+            });
         });
     }
 
     openAssetNumberFindFormModal() {
-        angular.element('#assetNumberQuery').modal('show');
-        let statusList = this.domain.statusList;
-        let gtData = {
+        // angular.element('#assetNumberQuery').modal('show');
+        showModal('#assetNumberQuery');
+        let statusList: string[] = this.domain.statusList;
+        let gtData: GtType = {
             "gtype":     this.userData.gtData.gtype,
             "stockRoom": this.userData.gtData.stockRoom,
             "readOnly":  true
         };
-        openAssetNumberFindForm(this, false, gtData, {
-            "statusList": [ ...statusList ]
+        // openAssetNumberFindForm(this, false, gtData, {
+        //     "statusList": [ ...statusList ]
+        // });
+        this.assetNumberFindFormComponent.loadComponent().then(component => {
+            component.showFindForm(true, gtData, {
+                "statausList": [ ...statusList ]
+            });
         });
     }
 
-    assetNumberFindFormGridClickOK(dataList, multiple) {
+    assetNumberFindFormGridClickOK(dataList: AssetNumberFindFormResponseType, multiple: boolean) {
         if (multiple) {
             //TODO
             this.domain.transactionTreeData = dataList ? dataList : [];
-            this.$scope.$broadcast('GT_TRANSACTION_DATA_FETCHED');
+            this.domain.dispatchEvent('GT_TRANSACTION_DATA_FETCHED');
             // let params = {
             //     "toolNumList":  dataList.map(row => row.toolNum),
             //     "gtype":        this.userData.gtData.gtype,
@@ -1028,14 +803,14 @@ export class CheckOutTransactionComponent extends CheckOutTransactionCommonContr
             // }
         } else {
             this.domain.transactionTreeData = dataList ? dataList : [];
-            this.$scope.$broadcast('GT_TRANSACTION_DATA_FETCHED');
+            this.domain.dispatchEvent("GT_TRANSACTION_DATA_FETCHED");
         }
         this.setCheckOutCommentsAccessByScreen(true);
-        angular.element('#assetNumberQuery').modal('hide');
+        hideModal('#assetNumberQuery');
         this.focusId('gtTransactionOutAssetNumber');
     }
 
-    setCheckOutCommentsAccessByScreen(accessType) {
+    setCheckOutCommentsAccessByScreen(accessType: boolean): void {
         if (this.domain.screenName == 'OutToSupplier') {
             this.domain.bySuppCommentEditable = accessType;
         } else if (this.domain.screenName == 'OutByEmployee') {
@@ -1051,51 +826,51 @@ export class CheckOutTransactionComponent extends CheckOutTransactionCommonContr
     //     $("#" + id).attr('contenteditable', accessType);
     // }
 
-    allowCreate() {
+    allowCreate(): boolean {
         return this.domain.header.toolNum && this.domain.header.toolNum.length;
     }
 
-    allowCheckOut() {
-        return !this.domain.recordEdited && this.domain.selectedRows.length;
+    allowCheckOut(): boolean {
+        return !this.domain.recordEdited && lodash.size(this.domain.selectedRows) > 0;
     }
 
-    allowCancelCheckOut() {
-        return !this.domain.recordEdited && this.domain.originalTreeListData.length;
+    allowCancelCheckOut(): boolean {
+        return !this.domain.recordEdited && lodash.size(this.domain.originalTreeListData) > 0;
     }
 
-    cancelCheckOutTransaction() {
-        this.$scope.$broadcast('GT_CANCEL_TRANSACTION_CHECK_OUT');
+    cancelCheckOutTransaction(): void {
+        this.domain.dispatchEvent('GT_CANCEL_TRANSACTION_CHECK_OUT')
         this.resetScreenData();
     }
 
-    resetScreenData(commentEditable = false) {
+    resetScreenData(commentEditable: boolean = false): void {
         this.domain.byEmpCommentEditable = commentEditable;
         this.domain.bySuppCommentEditable = commentEditable;
         this.domain.byCustCommentEditable = commentEditable;
         this.domain.byTransCommentEditable = commentEditable;
 
         this.domain.outByEmployeeInfo = {};
-        this.domain.outByEmployeeInfo.dateTakenForUI = this.domain.transactionDate;
+        this.domain.outByEmployeeInfo.dateTaken = dateToFrmtDate(this.domain.transactionDate);
         this.domain.outByEmployeeInfo.commentsText = "";
-        this.domain.outByEmployeeInfo.dateOfExpectedReturnForUI = this.domain.dateOfExpectedReturn ? this.domain.dateOfExpectedReturn : null;
+        this.domain.outByEmployeeInfo.dateOfExpectedReturn = this.domain.dateOfExpectedReturn ? dateToFrmtDate(this.domain.dateOfExpectedReturn) : null;
 
         this.domain.outToSupplierInfo = {};
-        this.domain.outToSupplierInfo.dateSentForUI = this.domain.transactionDate;
+        this.domain.outToSupplierInfo.dateSent = dateToFrmtDate(this.domain.transactionDate);
         this.domain.outToSupplierInfo.commentsText = "";
-        this.domain.outByEmployeeInfo.dateOfExpectedReturnForUI = this.domain.dateOfExpectedReturn ? this.domain.dateOfExpectedReturn : null;
+        this.domain.outByEmployeeInfo.dateOfExpectedReturn = this.domain.dateOfExpectedReturn ? dateToFrmtDate(this.domain.dateOfExpectedReturn) : null;
         this.domain.outToSupplierInfo.poReleaseNum = 0;
         this.domain.supplierName = null;
 
         this.domain.outToCustomerInfo = {};
-        this.domain.outToCustomerInfo.dateSentForUI = this.domain.transactionDate;
+        this.domain.outToCustomerInfo.dateOfShipperDocument = dateToFrmtDate(this.domain.transactionDate);
         this.domain.outToCustomerInfo.commentsText = "";
-        this.domain.outToCustomerInfo.dateOfExpectedReturnForUI = this.domain.dateOfExpectedReturn ? this.domain.dateOfExpectedReturn : null;
+        this.domain.outToCustomerInfo.dateOfExpectedReturn = this.domain.dateOfExpectedReturn ? dateToFrmtDate(this.domain.dateOfExpectedReturn) : null;
         this.domain.outToCustomerInfo.sendNotifToProgram = (this.domain.gtSetup && this.domain.gtSetup.sendProgramNotification == 'T') ? true : false;
 
         this.domain.outToTransferInfo = {};
         this.domain.outToTransferInfo.commentsText = "";
-        this.domain.outToTransferInfo.tranferOutDateForUI = this.domain.transactionDate;
-        this.$scope.$broadcast("GT_SCREEN_RESET");
+        this.domain.outToTransferInfo.dateTransferOut = dateToFrmtDate(this.domain.transactionDate);
+        this.domain.dispatchEvent("GT_SCREEN_RESET");
     }
 
     getAssetStatusList() {
@@ -1119,7 +894,7 @@ export class CheckOutTransactionComponent extends CheckOutTransactionCommonContr
     }
 
     // Check out Tool validation handling
-    handleFailedToolValidation(failedToolList) {
+    handleFailedToolValidation(failedToolList: GtCheckoutPreventValidInfo[]) {
         let preventToolList = [];
         this.warningToolFailedMsg = "";
         preventToolList = failedToolList ? failedToolList.filter(row => row.failureType == 'P') : [];
@@ -1135,7 +910,7 @@ export class CheckOutTransactionComponent extends CheckOutTransactionCommonContr
         }
     }
 
-    generateMessageAndDisplay(preventToolList, messageInfoProp) {
+    generateMessageAndDisplay(preventToolList: CheckOutToolDisplayMessageDTO[], messageInfoProp: string) {
         this.warningToolFailedMsg = "";
         for (let elem of preventToolList) {
             this.warningToolFailedMsg = this.warningToolFailedMsg.concat(this.generateMessageBasedOnFailureInfo(elem, messageInfoProp));

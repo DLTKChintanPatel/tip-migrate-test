@@ -8,6 +8,16 @@ import { GRID_CONTAINERS_GENERIC_NAMES } from "src/sm_client/app/components/comm
 import { EventQueueService } from 'src/sm_client/app/appEvent/event.queue.service';
 import { GtTransUseInfoObj } from 'src/sm_client/app/common/dataservice/domain/gtTransUseInfoObj.model';
 import { TipTreeListComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-tree-list/tip-tree-list.component';
+import { GtMaster } from 'src/sm_client/app/common/dataservice/domain/gtMaster.model';
+import { GtToolUse } from 'src/sm_client/app/common/dataservice/domain/gtToolUse.model';
+import { GtTransactionOutToSupResponseDTO } from 'src/sm_client/app/common/dataservice/dto/gtTransactionOutToSupResponseDTO.model';
+import { GtTransactionOutToCustResponseDTO } from 'src/sm_client/app/common/dataservice/dto/gtTransactionOutToCustResponseDTO.model';
+import { GtTransactionOutByEmployeeResponseDTO } from 'src/sm_client/app/common/dataservice/dto/gtTransactionOutByEmployeeResponseDTO.model';
+import { GtTransactionOutToTransResponseDTO } from 'src/sm_client/app/common/dataservice/dto/gtTransactionOutToTransResponseDTO.model';
+import { CheckOutByEmpScreenInfoObj } from 'src/sm_client/app/common/dataservice/dto/checkOutByEmpScreenInfoObj.model';
+import { CheckOutToSupScreenInfoObj } from 'src/sm_client/app/common/dataservice/dto/checkOutToSupScreenInfoObj.model';
+import { CheckOutToCustScreenInfoObj } from 'src/sm_client/app/common/dataservice/dto/checkOutToCustScreenInfoObj.model';
+import { CheckOutToTransScreenInfoObj } from 'src/sm_client/app/common/dataservice/dto/checkOutToTransScreenInfoObj.model';
 
 const AP = new WeakMap();
 
@@ -15,12 +25,43 @@ export type CheckOutTransactionDomainEventTypes =
     'UPDATE_LANG' |
     'GT_TRANSACTION_DATA_FETCHED' |
     'GT_CANCEL_TRANSACTION_CHECK_OUT' |
-    'DATE_OF_EXPECTED_RETURN'
+    'DATE_OF_EXPECTED_RETURN' |
+    'GT_SCREEN_RESET'
 ;
 
 type modifiedProperties = 'parentIdExpr';
 export interface OriginalTreeListDataInterface extends Omit<GtTransUseInfoObj, modifiedProperties> {
-    parentIdExpr: string;
+    parentIdExpr?: string;
+}
+
+export interface OutByEmployeeInfoInterface extends CheckOutByEmpScreenInfoObj {
+
+}
+
+export interface OutToSupplierInfoInterface extends CheckOutToSupScreenInfoObj {
+}
+
+export interface OutToCustomerInfoInterface extends CheckOutToCustScreenInfoObj {
+
+}
+
+export interface OutToTransferInfoInterface extends CheckOutToTransScreenInfoObj {
+
+}
+
+export type GtTransactionOutResponseDTOType = 
+    GtTransactionOutToSupResponseDTO |
+    GtTransactionOutToCustResponseDTO |
+    GtTransactionOutByEmployeeResponseDTO |
+    GtTransactionOutToTransResponseDTO
+;
+
+export interface GtTransactionOutResponseDTO extends
+    GtTransactionOutToSupResponseDTO,
+    GtTransactionOutToCustResponseDTO,
+    GtTransactionOutByEmployeeResponseDTO,
+    GtTransactionOutToTransResponseDTO {
+
 }
 
 @Injectable({
@@ -41,7 +82,7 @@ export class CheckOutTransactionDomain extends EventQueueService<CheckOutTransac
     currentUserData: any;
     transactionTreeData: any;
     originalTreeListData: OriginalTreeListDataInterface[];
-    selectedRows: any[];
+    selectedRows: OriginalTreeListDataInterface[];
     header: any;
     treeListContainer: GRID_CONTAINERS_GENERIC_NAMES;
     employeeCheckedOutList: any[];
@@ -58,6 +99,13 @@ export class CheckOutTransactionDomain extends EventQueueService<CheckOutTransac
     transactionDate: Date;
     selectAll: boolean;
     treeListComponent: TipTreeListComponent;
+    visited: Map<string, boolean>;
+    treeNodesByToolNum: Map<string, OriginalTreeListDataInterface>;
+    childList: Map<string, OriginalTreeListDataInterface[]>;
+    outByEmployeeInfo: OutByEmployeeInfoInterface;
+    outToSupplierInfo: OutToSupplierInfoInterface;
+    outToCustomerInfo: OutToCustomerInfoInterface;
+    outToTransferInfo: OutToTransferInfoInterface;
 
     constructor() {
         super();
@@ -103,6 +151,9 @@ export class CheckOutTransactionDomain extends EventQueueService<CheckOutTransac
         this.invalidPassword = true;
         this.transactionDate = new Date();
         this.selectAll = false;
+        this.visited = new Map<string, boolean>();
+        this.treeNodesByToolNum = new Map<string, OriginalTreeListDataInterface>();
+        this.childList = new Map<string, OriginalTreeListDataInterface[]>();
     }
 
     clearTab() {
