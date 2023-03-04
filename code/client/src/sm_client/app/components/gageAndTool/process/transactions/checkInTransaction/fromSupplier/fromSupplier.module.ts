@@ -14,7 +14,6 @@ import { checkInTransactionFromSupplierState } from "./fromSupplier.state";
         CommonModule,
         TipAttributeDirectivesModule,
         TipTreeListModule,
-        GridModule,
         FormsModule,
         UIRouterModule.forChild({
             states: [

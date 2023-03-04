@@ -45,7 +45,7 @@ import dxDataGrid from 'devextreme/ui/data_grid';
 
 @Component({
     selector: 'check-in-trnasaction',
-    templateUrl: 'checkInTransaction.html'
+    templateUrl: './checkInTransaction.html'
 })
 export class CheckInTransactionComponent extends CheckInTransactionCommonController implements OnInit, OnDestroy, AfterViewInit {
     messageDialogBoxService: MessageDialogBoxService;
@@ -82,6 +82,7 @@ export class CheckInTransactionComponent extends CheckInTransactionCommonControl
     }
     ngOnInit(): void {
         super.onInit();
+        this.domain.onBusinessUnitUpdated(this.userData);
         this.domain.stateChanging = false;
         this.domain.invalidPassword = true;
         this.preventDefaultGridContainer = GRID_CONTAINERS_GENERIC_NAMES.PREVENT_DEFAULT_GRID_CONTAINER;

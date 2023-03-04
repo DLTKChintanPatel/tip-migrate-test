@@ -18,22 +18,22 @@
         </div>
         <div class="col-md-2">
             <label attr.title="{{vari[0].FIRST_NAME}}">{{vari[0].FIRST_NAME}}</label>
-            <input type="text" class="form-control" [(ngModel)]="domain.header.firstName" readonly name="none" autocomplete="off"
+            <input type="text" class="form-control" [ngModel]="domain.header.firstName" readonly name="none" autocomplete="off"
             (focus)="helpModalListener(vari[0].FIRST_NAME, 'First_Name', '1ec020216dcac3c26c97130008bf47f2502a94c0982e9b380ca427264adb9498:1')" >
         </div>
         <div class="col-md-2">
             <label attr.title="{{vari[0].LAST_NAME}}">{{vari[0].LAST_NAME}}</label>
-            <input type="text" class="form-control" [(ngModel)]="domain.header.lastName" readonly name="none" autocomplete="off"
+            <input type="text" class="form-control" [ngModel]="domain.header.lastName" readonly name="none" autocomplete="off"
             (focus)="helpModalListener(vari[0].LAST_NAME, 'Last_Name', '1ec020216dcac3c26c97130008bf47f2502a94c0982e9b380ca427264adb9498:2')" >
         </div>
         <div class="col-md-2">
             <label attr.title="{{vari[0].DEPARTMENT_NUMBER}}">{{vari[0].DEPARTMENT_NUMBER}}</label>
-            <input type="text" class="form-control" [(ngModel)]="domain.header.deptNum" readonly name="none" autocomplete="off"
+            <input type="text" class="form-control" [ngModel]="domain.header.deptNum" readonly name="none" autocomplete="off"
             (focus)="helpModalListener(vari[0].DEPARTMENT_NUMBER, 'Department_Number', '1ec020216dcac3c26c97130008bf47f2502a94c0982e9b380ca427264adb9498:3')">
         </div>
         <div class="col-md-4">
             <label attr.title="{{vari[0].WORK_SHIFT}}">{{vari[0].WORK_SHIFT}}</label>
-            <input type="text" class="form-control" [(ngModel)]="domain.header.workShift" readonly name="none" autocomplete="off"
+            <input type="text" class="form-control" [ngModel]="domain.header.workShift" readonly name="none" autocomplete="off"
             (focus)="helpModalListener(vari[0].WORK_SHIFT, 'Work_Shift', '1ec020216dcac3c26c97130008bf47f2502a94c0982e9b380ca427264adb9498:4')" >
         </div>
     </div>
@@ -107,7 +107,7 @@
                 attr.title="{{vari[0].COMMENTS_CHECK_OUT}}">{{vari[0].COMMENTS_CHECK_OUT}}</label>
             <!-- <div id="checkOutTransactionMemoContainer" dx-html-editor="getEditorConfigCheckOut()"></div> -->
             <dx-html-editor #checkOutTransactionMemoContainer
-                [(value)]="domain.commentsOutMemoText"
+                [value]="domain.commentsOutMemoText"
                 [readOnly]=true>
             </dx-html-editor>
             <tip-attachment-bar class="dropup" #checkOutTransactionMemoAttachment
@@ -136,7 +136,7 @@
             <label attr.title="{{vari[0].TRANSACTION_DATE}}">{{vari[0].TRANSACTION_DATE}}</label>
         </div>
         <div class="col-md-2 text-center">
-            <input [disabled]="true" class="form-control" [(ngModel)]="transactionDate" type="date"
+            <input [disabled]="true" class="form-control" [(ngModel)]="transactionDate" type="date" max="9999-12-31" min="2000-01-01"
             (focus)="helpModalListener(vari[0].TRANSACTION_DATE, 'Date_Transacted', '1ec020216dcac3c26c97130008bf47f2502a94c0982e9b380ca427264adb9498:6')">
         </div>
     </div>
@@ -169,16 +169,17 @@
                 <div id="repo" class="row">
                     <div class="col-sm-12">
                         <div class="row">
-                            <div class="col-sm-5" align="right">
+                            <!-- <div class="col-sm-5" align="right"> -->
+                            <div class="col-sm-5 pull-right">
                                 <label for="userId">{{vari[0].USER_ID}}</label>
                             </div>
                             <div class="col-sm-7">
-                                <input type="text" id="userId" [(ngModel)]="domain.requestingEmployee.loginId" readonly  name="userId" name="userId" autocomplete="off"
+                                <input type="text" id="userId" [ngModel]="domain.requestingEmployee.loginId" readonly  name="userId" name="userId" autocomplete="off"
                                 (focus)="helpModalListener(vari[0].USER_ID, 'USER_ID', '1ec020216dcac3c26c97130008bf47f2502a94c0982e9b380ca427264adb9498:7')"/>
                             </div>
                         </div>
                         <div class="row margin-btn-rows">
-                            <div class="col-sm-5" align="right">
+                            <div class="col-sm-5 pull-right">
                                 <label for="password" >{{vari[0].PASSWORD}}</label>
                             </div>
                             <div class="col-sm-7">
@@ -190,7 +191,7 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <div style="margin-top:10px" align="center">
+                <div style="margin-top:10px pull-right">
                     <button class="btn btn-primary" type="button" (click)="validatePassword()" attr.title="{{vari[0].OK}}">
                         <div class="fixed-length" style="width: 60px;">{{vari[0].OK}} </div>
                     </button>
@@ -225,7 +226,7 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <div style="margin-top:10px" align="center">
+                <div style="margin-top:10px" text-align="center">
                     <button class="btn btn-primary" type="button" data-dismiss="modal" (click)="openMaintenanceDetails()" attr.title="{{vari[0].CONTINUE}}">
                         <div class="fixed-length" style="width: 60px;">{{vari[0].CONTINUE}} </div>
                     </button>

@@ -14,7 +14,6 @@ import { checkIntransactionTransferInState } from "./transferIn.state";
         CommonModule,
         TipAttributeDirectivesModule,
         TipTreeListModule,
-        GridModule,
         FormsModule,
         UIRouterModule.forChild({
             states: [

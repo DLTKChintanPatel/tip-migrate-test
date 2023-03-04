@@ -63,7 +63,7 @@
                             <div class="col-sm-12 has-feedback">
                                 <label>{{vari[0].DATE_OF_AUTHORIZING_DOCUMENT}}</label>
                                 <input (ngModelChange)="valueChanged()" class="form-control" type="date" id="supplierAuthDateFromSupplier"
-                                    [(ngModel)]="domain.currentSelectedRecord.supplierAuthDate" [disabled]="fieldReadOnly()"
+                                    [(ngModel)]="domain.currentSelectedRecord.supplierAuthDate" [disabled]="fieldReadOnly()" max="9999-12-31" min="2000-01-01"
                                     (focus)="helpModalListener(vari[0].DATE_OF_AUTHORIZING_DOCUMENT, 'Date_of_Authorizing_Document', 'b6b9ce60dfb477ce52f3c2fc0f56a1795aaeb6fbd57dca9a515e04b79d338ca8:3')" />
                             </div>
                         </div>
@@ -73,7 +73,7 @@
                             <div class="col-sm-12 has-feedback">
                                 <label>{{vari[0].DATE_NEXT_CALIBRATION_DUE}}</label>
                                 <input (ngModelChange)="valueChanged()" class="form-control" type="date" id="calDueDateFromSupplier"
-                                    [(ngModel)]="domain.currentSelectedRecord.calDueDate"
+                                    [(ngModel)]="domain.currentSelectedRecord.calDueDate" max="9999-12-31" min="2000-01-01"
                                     [disabled]="fieldReadOnly() || domain.gtSetup.lockCalDueInSup == 'T'"
                                     (focus)="helpModalListener(vari[0].DATE_NEXT_CALIBRATION_DUE, 'Date_Next_Calibration_Due', 'b6b9ce60dfb477ce52f3c2fc0f56a1795aaeb6fbd57dca9a515e04b79d338ca8:4')" />
                             </div>
@@ -84,7 +84,7 @@
                             <div class="col-sm-12 has-feedback">
                                 <label>{{vari[0].DATE_CALIBRATION_COMPLETED}}</label>
                                 <input (ngModelChange)="valueChanged()" class="form-control" type="date" id="inDateCompletedFromSupplier"
-                                    [(ngModel)]="domain.currentSelectedRecord.inDateCompleted"
+                                    [(ngModel)]="domain.currentSelectedRecord.inDateCompleted" max="9999-12-31" min="2000-01-01"
                                     [disabled]="fieldReadOnly() || domain.gtSetup.lockInDateCompleted == 'T'"
                                     (focus)="helpModalListener(vari[0].DATE_CALIBRATION_COMPLETED, 'Date_Completed', 'b6b9ce60dfb477ce52f3c2fc0f56a1795aaeb6fbd57dca9a515e04b79d338ca8:5')" />
                             </div>

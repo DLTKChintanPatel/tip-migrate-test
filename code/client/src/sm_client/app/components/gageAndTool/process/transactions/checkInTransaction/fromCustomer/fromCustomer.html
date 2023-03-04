@@ -102,7 +102,7 @@
                         <div class="row">
                             <div class="col-sm-12 has-feedback">
                                 <label>{{vari[0].DATE_OF_AUTHORIZING_DOCUMENT}}</label>
-                                <input (ngModelChange)="valueChanged()" class="form-control" type="date" id="contractAuthDateFromCustomer" [(ngModel)]="domain.currentSelectedRecord.contractAuthDate"
+                                <input (ngModelChange)="valueChanged()" class="form-control" type="date" id="contractAuthDateFromCustomer" [(ngModel)]="domain.currentSelectedRecord.contractAuthDate" max="9999-12-31" min="2000-01-01"
                                 [disabled]="fieldReadOnly()" (focus)="helpModalListener(vari[0].DATE_OF_AUTHORIZING_DOCUMENT, 'Date_of_Authorizing_Document', '70db2e4bdb5387a9d53ef9baa0db026875cbfcf3191b337e8d98ef5f9ccfc019:6')" />
                             </div>
                         </div>
@@ -111,7 +111,7 @@
                         <div class="row">
                             <div class="col-sm-12 has-feedback">
                                 <label>{{vari[0].DATE_CONTRACT_POSTED}}</label>
-                                <input (ngModelChange)="valueChanged()" class="form-control" type="date" id="contractPostDateFromCustomer" [(ngModel)]="domain.currentSelectedRecord.contractPostDate"
+                                <input (ngModelChange)="valueChanged()" class="form-control" type="date" id="contractPostDateFromCustomer" [(ngModel)]="domain.currentSelectedRecord.contractPostDate" max="9999-12-31" min="2000-01-01"
                                 [disabled]="fieldReadOnly()" (focus)="helpModalListener(vari[0].DATE_CONTRACT_POSTED, 'Date_Contract_Posted', '70db2e4bdb5387a9d53ef9baa0db026875cbfcf3191b337e8d98ef5f9ccfc019:7')"/>
                             </div>
                         </div>
@@ -120,7 +120,7 @@
                         <div class="row">
                             <div class="col-sm-12 has-feedback">
                                 <label>{{vari[0].DATE_NEXT_CALIBRATION_DUE}}</label>
-                                <input (ngModelChange)="valueChanged()" class="form-control" type="date" id="calDueDateFromCustomer" [(ngModel)]="domain.currentSelectedRecord.calDueDate"
+                                <input (ngModelChange)="valueChanged()" class="form-control" type="date" id="calDueDateFromCustomer" [(ngModel)]="domain.currentSelectedRecord.calDueDate" max="9999-12-31" min="2000-01-01"
                                 [disabled]="true" (focus)="helpModalListener(vari[0].DATE_NEXT_CALIBRATION_DUE, 'Date_Calibration_Due', '70db2e4bdb5387a9d53ef9baa0db026875cbfcf3191b337e8d98ef5f9ccfc019:8')" />
                             </div>
                         </div>

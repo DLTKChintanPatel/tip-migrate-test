@@ -117,7 +117,7 @@ export class CheckInTransactionCommonController extends BaseComponentController 
     }
 
     canCheckInPartialTransaction(): boolean {
-        return !this.objectIsEmpty(this.domain.gtPwAdmin) && this.domain.gtPwAdmin.allowSubToolDeletion == 'T';
+        return !objectIsEmpty(this.domain.gtPwAdmin) && this.domain.gtPwAdmin.allowSubToolDeletion == 'T';
     }
 
     checkSameSelectedRows(gridSelectedRows) {
