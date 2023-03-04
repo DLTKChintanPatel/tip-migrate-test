@@ -19,6 +19,8 @@ public class PortalRequestDTO {
 
     private Long dmsn;
 
+    private String ccLoginId;
+
     public String getSupplier() {
         return supplier;
     }
@@ -89,6 +91,14 @@ public class PortalRequestDTO {
 
     public void setDmsn(Long dmsn) {
         this.dmsn = dmsn;
+    }
+
+    public String getCcLoginId() {
+        return ccLoginId;
+    }
+
+    public void setCcLoginId(String ccLoginId) {
+        this.ccLoginId = ccLoginId;
     }
 
     public boolean validate() throws Exception {
