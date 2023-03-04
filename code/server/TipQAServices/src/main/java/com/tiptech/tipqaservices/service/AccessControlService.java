@@ -1711,28 +1711,66 @@ public class AccessControlService {
     }
 
     public boolean validateDocumentReassignmentUser(PortalRequestDTO request) {
-        if (!request.getLoginId().equals(request.getLoginId().toLowerCase())) {
+        boolean isLoginId = request.getLoginId().equals(request.getLoginId().toLowerCase());
+        boolean isCcLoginIdBlank = isNullorEmpty(request.getCcLoginId());
+        boolean isCcLoginId = !isCcLoginIdBlank && request.getCcLoginId().equals(request.getCcLoginId().toLowerCase());
+        boolean isValidLoginId = true;
+        boolean isValidCcLoginId = true;
+
+        if (!isLoginId && !isCcLoginId) {
             return true;
         }
-        boolean isWhoRespSupplierRestricted = gUserSettingsDAO.checkWhoRespInternal(request.getLoginId(), request.getBusinessUnit());
-        if(isWhoRespSupplierRestricted) {
-            List<AcIdSupplierRel> supplierRelList = accessControlDAO.getAcidSupplierRel(request.getSupplier(), request.getSiteCode(), request.getLoginId(),
-                    request.getBusinessUnit(), request.getActivateSupplierBySiteCode());
-            return (!isNull(supplierRelList) && supplierRelList.size() > 0);
+
+        if (isLoginId) {
+            boolean isWhoRespSupplierRestricted = gUserSettingsDAO.checkWhoRespInternal(request.getLoginId(), request.getBusinessUnit());
+            if (isWhoRespSupplierRestricted) {
+                List<AcIdSupplierRel> supplierRelList = accessControlDAO.getAcidSupplierRel(request.getSupplier(), request.getSiteCode(), request.getLoginId(),
+                        request.getBusinessUnit(), request.getActivateSupplierBySiteCode());
+                isValidLoginId = (!isNull(supplierRelList) && supplierRelList.size() > 0);
+            }
         }
-        return true;
+
+        if (isCcLoginId) {
+            boolean isCcLoginSupplierRestricted = gUserSettingsDAO.checkWhoRespInternal(request.getCcLoginId(), request.getBusinessUnit());
+            if (isCcLoginSupplierRestricted) {
+                List<AcIdSupplierRel> supplierRelList = accessControlDAO.getAcidSupplierRel(request.getSupplier(), request.getSiteCode(), request.getCcLoginId(),
+                        request.getBusinessUnit(), request.getActivateSupplierBySiteCode());
+                isValidCcLoginId = (!isNull(supplierRelList) && supplierRelList.size() > 0);
+            }
+        }
+
+        return isValidLoginId && isValidCcLoginId;
     }
 
     public boolean validateDmDocumentReassignmentUser(PortalRequestDTO request) {
-        if (!request.getLoginId().equals(request.getLoginId().toLowerCase())) {
+        boolean isLoginId = request.getLoginId().equals(request.getLoginId().toLowerCase());
+        boolean isCcLoginIdBlank = isNullorEmpty(request.getCcLoginId());
+        boolean isCcLoginId = !isCcLoginIdBlank && request.getCcLoginId().equals(request.getCcLoginId().toLowerCase());
+        boolean isValidLoginId = true;
+        boolean isValidCcLoginId = true;
+
+        if (!isLoginId && !isCcLoginId) {
             return true;
         }
-        boolean isWhoRespSupplierRestricted = gUserSettingsDAO.checkWhoRespInternal(request.getLoginId(), request.getBusinessUnit());
-        if(isWhoRespSupplierRestricted) {
-            List<AcIdSupplierRel> supplierRelList = accessControlDAO.getAcidDmSupplierRel(request.getLoginId(), request.getBusinessUnit(),
-                    request.getActivateSupplierBySiteCode(), request.getDmsn());
-            return (!isNull(supplierRelList) && supplierRelList.size() > 0);
+
+        if (isLoginId) {
+            boolean isWhoRespSupplierRestricted = gUserSettingsDAO.checkWhoRespInternal(request.getLoginId(), request.getBusinessUnit());
+            if (isWhoRespSupplierRestricted) {
+                List<AcIdSupplierRel> supplierRelList = accessControlDAO.getAcidDmSupplierRel(request.getLoginId(), request.getBusinessUnit(),
+                        request.getActivateSupplierBySiteCode(), request.getDmsn());
+                isValidLoginId = (!isNull(supplierRelList) && supplierRelList.size() > 0);
+            }
         }
-        return true;
+
+        if (isCcLoginId) {
+            boolean isCcLoginSupplierRestricted = gUserSettingsDAO.checkWhoRespInternal(request.getCcLoginId(), request.getBusinessUnit());
+            if (isCcLoginSupplierRestricted) {
+                List<AcIdSupplierRel> supplierRelList = accessControlDAO.getAcidDmSupplierRel(request.getCcLoginId(), request.getBusinessUnit(),
+                        request.getActivateSupplierBySiteCode(), request.getDmsn());
+                isValidCcLoginId = (!isNull(supplierRelList) && supplierRelList.size() > 0);
+            }
+        }
+
+        return isValidLoginId && isValidCcLoginId;
     }
 }
