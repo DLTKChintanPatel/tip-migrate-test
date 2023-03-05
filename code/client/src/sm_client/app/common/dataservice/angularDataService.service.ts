@@ -2313,6 +2313,8 @@ import { GtTransactionOutToCustResponseDTO } from './dto/gtTransactionOutToCustR
 import { GtTransactionOutToTransResponseDTO } from './dto/gtTransactionOutToTransResponseDTO.model';
 import { DateOfExpectedReturnForGtCheckOutRequestDTO } from './dto/dateOfExpectedReturnForGtCheckOutRequestDTO.model';
 import { DateOfExpectedReturnForGtCheckOutResponseDTO } from './dto/dateOfExpectedReturnForGtCheckOutResponseDTO.model';
+import { GetToolsForLabelRequestDTO } from './dto/getToolsForLabelRequestDTO.model';
+import { GetToolsForLabelResponseDTO } from './dto/getToolsForLabelResponseDTO.model';
 
 
 const HTTP = new WeakMap();
@@ -10002,6 +10004,10 @@ export class AngularDataService {
 
     validateAssetNumberWithStatus(params: FindFormAssetNumberRequestDTO) {
         return this.doPut<FindFormAssetNumberResponseDTO>('tools/validateToolNumberWithStatus', params);
+    }
+
+    getToolForLabelPrinting(params: GetToolsForLabelRequestDTO) {
+        return this.doPut<GetToolsForLabelResponseDTO>('gt/getToolForLabelPrinting', params);
     }
 
 }

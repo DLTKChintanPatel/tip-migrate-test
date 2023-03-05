@@ -1,4 +1,4 @@
-import { ViewChild } from "@angular/core";
+import { Injectable, ViewChild } from "@angular/core";
 import dxTreeList from "devextreme/ui/tree_list";
 import lodash from "lodash";
 import BaseComponentController from "src/sm_client/app/components/baseComponent.controller";
@@ -7,10 +7,14 @@ import { MessageDialogBoxAngularService } from "src/sm_client/app/components/mes
 import { TipTreeListComponent } from "src/sm_client/app/components/tipBasicComponents/tip-tree-list/tip-tree-list.component";
 import { TipTreeListColumn, TipTreeListConfig } from "src/sm_client/app/components/tipBasicComponents/tip-tree-list/tip-tree-list.types";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+import { dateToFrmtDateDetailedWithoutAmPm } from "src/sm_client/app/utils/dateUtils";
 import { objectIsEmpty } from "src/sm_client/app/utils/objectUtils";
 import { CheckOutTransactionDomain, OriginalTreeListDataInterface } from "./checkOutTransaction.domain";
 import { CheckOutTransactionService } from "./checkOutTransaction.service";
 
+@Injectable({
+    providedIn: 'root',
+})
 export class CheckOutTransactionCommonController extends BaseComponentController {
     currentSelectedRecord: OriginalTreeListDataInterface;
     messageDialogBoxService: MessageDialogBoxAngularService;
@@ -307,5 +311,13 @@ export class CheckOutTransactionCommonController extends BaseComponentController
 
     fieldReadOnly(): boolean {
         return objectIsEmpty(this.currentSelectedRecord);
+    }
+
+    convertStringToDateForListData(dateFields: string[]): void { /* TODO: use it for all the date fields */
+        this.domain.originalTreeListData.forEach(row => {
+            dateFields.forEach(field => {
+                row[field] = row[field] ? dateToFrmtDateDetailedWithoutAmPm(new Date(row[field]), true) : null;
+            });
+        });
     }
 }

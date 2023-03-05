@@ -734,14 +734,6 @@ export class CheckOutTransactionComponent extends CheckOutTransactionCommonContr
         return null;
     }
 
-    convertStringToDateForListData(dateFields: string[]): void { /* TODO: use it for all the date fields */
-        this.domain.originalTreeListData.forEach(row => {
-            dateFields.forEach(field => {
-                row[field] = row[field] ? dateToFrmtDateDetailedWithoutAmPm(new Date(row[field]), true) : null;
-            });
-        });
-    }
-
     findMultipleAsset() {
         // angular.element('#assetNumberQuery').modal('show');
         showModal('#assetNumberQuery');

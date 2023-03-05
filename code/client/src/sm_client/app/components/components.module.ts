@@ -125,6 +125,7 @@ import { ConsumableTransactionModule } from "./gageAndTool/process/transactions/
 
 import { CheckInTransactionModule } from "./gageAndTool/process/transactions/checkInTransaction/checkInTransaction.module";
 import { AssetTransactionModule } from "./codeMaintenance/assetTransaction/assetTransaction.module";
+import { CheckOutTransactionComponent } from "./gageAndTool/process/transactions/checkOutTransaction/checkOutTransaction.component";
 
 @NgModule({
   imports: [
@@ -254,7 +255,8 @@ CharManagementModule,
     RiCommonCriteriaModule,
     CheckInTransactionModule,
     ConsumableTransactionModule,
-    AssetTransactionModule
+    AssetTransactionModule,
+    CheckOutTransactionComponent,
   ],
   entryComponents: []
 })

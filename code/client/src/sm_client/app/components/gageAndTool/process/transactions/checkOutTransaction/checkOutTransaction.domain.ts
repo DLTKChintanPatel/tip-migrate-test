@@ -29,7 +29,8 @@ export type CheckOutTransactionDomainEventTypes =
     'GT_CANCEL_TRANSACTION_CHECK_OUT' |
     'DATE_OF_EXPECTED_RETURN' |
     'GT_SCREEN_RESET' |
-    'GT_TRANSACTION_PRINT_LABELS'
+    'GT_TRANSACTION_PRINT_LABELS' |
+    'SET_WARNING_MESS'
 ;
 
 type modifiedProperties = 'parentIdExpr';
@@ -37,8 +38,9 @@ export interface OriginalTreeListDataInterface extends Omit<GtTransUseInfoObj, m
     parentIdExpr?: string;
 }
 
-export interface OutByEmployeeInfoInterface extends CheckOutByEmpScreenInfoObj {
-
+type modifiedEmployeeInfoProperties = 'priority';
+export interface OutByEmployeeInfoInterface extends CheckOutByEmpScreenInfoObj, Omit<GtMaster, modifiedEmployeeInfoProperties> {
+    priority?: string;
 }
 
 export interface OutToSupplierInfoInterface extends CheckOutToSupScreenInfoObj {
@@ -110,6 +112,7 @@ export class CheckOutTransactionDomain extends EventQueueService<CheckOutTransac
     outToCustomerInfo: OutToCustomerInfoInterface;
     outToTransferInfo: OutToTransferInfoInterface;
     statusObjList: GtStatus[];
+    employeeCheckedOutTempList: any[];
 
     constructor() {
         super();
@@ -159,6 +162,7 @@ export class CheckOutTransactionDomain extends EventQueueService<CheckOutTransac
         this.treeNodesByToolNum = new Map<string, OriginalTreeListDataInterface>();
         this.childList = new Map<string, OriginalTreeListDataInterface[]>();
         this.statusObjList = [];
+        this.employeeCheckedOutTempList = [];
     }
 
     clearTab() {

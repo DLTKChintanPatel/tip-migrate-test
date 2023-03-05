@@ -110,7 +110,7 @@ import './codeMaintenance/gtMaster/gtMaster';
 import './codeMaintenance/gtTransaction/gtTransaction';
 import './codeMaintenance/gtInTransaction/gtInTransaction';
 // import checkInTransaction from './gageAndTool/process/transactions/checkInTransaction/checkInTransaction';
-import checkOutTransaction from './gageAndTool/process/transactions/checkOutTransaction/checkOutTransaction';
+// import checkOutTransaction from './gageAndTool/process/transactions/checkOutTransaction/checkOutTransaction';
 //import './codeMaintenance/assetTransaction/assetTransaction';
 //import './codeMaintenance/issuetoUpdate/issuetoUpdate';
 // import './complaintHandling/chAdministration/chModuleSetup/chLetterType/chLetterType';
@@ -264,7 +264,7 @@ export default angular.module('app.components', [
     'app.gttransaction',
     'app.gtintransaction',
     // checkInTransaction.name,
-    checkOutTransaction.name,
+    // checkOutTransaction.name,
     //'app.assettransaction',
     //'app.issuetoupdate',
     'app.rimaintenance',

@@ -5,6 +5,7 @@ import { UIRouterModule } from "@uirouter/angular";
 import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
 import { CheckOutTransactionComponent } from "./checkOutTransaction.component";
 import { checkOutTransactionState } from "./checkOutTransaction.state";
+import { OutByEmployeeModule } from "./outByEmployee/outByEmployee.module";
 
 @NgModule({
     imports: [
@@ -16,6 +17,7 @@ import { checkOutTransactionState } from "./checkOutTransaction.state";
                 checkOutTransactionState,
             ],
         }),
+        OutByEmployeeModule,
     ],
     declarations: [CheckOutTransactionComponent]
 })
