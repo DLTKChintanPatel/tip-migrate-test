@@ -8,12 +8,14 @@ import $log from 'hlog';
 import lodash from 'lodash';
 import { Observable } from 'rxjs';
 import { GtMaster } from 'src/sm_client/app/common/dataservice/domain/gtMaster.model';
+import { GtStatus } from 'src/sm_client/app/common/dataservice/domain/gtStatus.model';
 import { GtType } from 'src/sm_client/app/common/dataservice/domain/gtType.model';
 import { CheckOutToolDisplayMessageDTO } from 'src/sm_client/app/common/dataservice/dto/checkOutToolDisplayMessageDTO.model';
 import { DateOfExpectedReturnForGtCheckOutRequestDTO } from 'src/sm_client/app/common/dataservice/dto/dateOfExpectedReturnForGtCheckOutRequestDTO.model';
 import { FindFormAssetNumberRequestDTO } from 'src/sm_client/app/common/dataservice/dto/findFormAssetNumberRequestDTO.model';
 import { FindFormAssetNumberResponseDTO } from 'src/sm_client/app/common/dataservice/dto/findFormAssetNumberResponseDTO.model';
 import { FindFormLoginIdRequestDTO } from 'src/sm_client/app/common/dataservice/dto/findFormLoginIdRequestDTO.model';
+import { GetAssetStatusListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/getAssetStatusListRequestDTO.model';
 import { GtCheckoutPreventValidInfo } from 'src/sm_client/app/common/dataservice/dto/gtCheckoutPreventValidInfo.model';
 import { SaveGtTransactionOutRequestDTO } from 'src/sm_client/app/common/dataservice/dto/saveGtTransactionOutRequestDTO.model';
 import { ValidatePasswordRequestDTO } from 'src/sm_client/app/common/dataservice/dto/validatePasswordRequestDTO.model';
@@ -873,18 +875,18 @@ export class CheckOutTransactionComponent extends CheckOutTransactionCommonContr
         this.domain.dispatchEvent("GT_SCREEN_RESET");
     }
 
-    getAssetStatusList() {
-        if (!this.domain.statusList || this.domain.statusList.length == 0) {
-            let checkOutStatusList = [ 'OE', 'OS', 'OC', 'TO' ];
-            let params = {
+    getAssetStatusList(): void {
+        if (lodash.size(this.domain.statusList) == 0) {
+            let checkOutStatusList: string[] = [ 'OE', 'OS', 'OC', 'TO' ];
+            let params: GetAssetStatusListRequestDTO = {
                 "businessUnit": this.userData.businessUnit
             };
-            this.dataService.getAssetStatusList(params).then(data => {
-                if (data.data.message) {
-                    this.showWarningMessage(data.data.message);
+            this.checkOutTransactionService.getAssetStatusList(params).subscribe(data => {
+                if (data.message) {
+                    this.showWarningMessage(data.message);
                 } else {
-                    let allStatusCodeList = data.data.statusList ? data.data.statusList : [];
-                    if (allStatusCodeList && allStatusCodeList.length) {
+                    let allStatusCodeList: GtStatus[] = data.statusList ? data.statusList : [];
+                    if (lodash.size(allStatusCodeList) > 0) {
                         this.domain.statusObjList = allStatusCodeList.filter(row => !checkOutStatusList.includes(row.gtStatusCode) && row.preventTransChkOut == 'F');
                         this.domain.statusList = this.domain.statusObjList.map(row => row.gtStatusCode);
                     }
@@ -894,62 +896,62 @@ export class CheckOutTransactionComponent extends CheckOutTransactionCommonContr
     }
 
     // Check out Tool validation handling
-    handleFailedToolValidation(failedToolList: GtCheckoutPreventValidInfo[]) {
-        let preventToolList = [];
+    handleFailedToolValidation(failedToolList: GtCheckoutPreventValidInfo[]): void {
+        let preventToolList: GtCheckoutPreventValidInfo[] = [];
         this.warningToolFailedMsg = "";
         preventToolList = failedToolList ? failedToolList.filter(row => row.failureType == 'P') : [];
-        if (preventToolList.length > 0) {
+        if (lodash.size(preventToolList) > 0) {
             this.generateMessageAndDisplay(preventToolList, "failureInfo");
-            angular.element("#preventToolModal").modal("show");
+            showModal('#preventToolModal');
         } else {
             preventToolList = failedToolList ? failedToolList.filter(row => row.failureType == 'M') : [];
-            if (preventToolList.length > 0) {
+            if (lodash.size(preventToolList) > 0) {
                 this.generateMessageAndDisplay(preventToolList, "failureInfo");
-                angular.element("#yesNoToolModal").modal("show");
+                showModal('#yesNoToolModal');
             }
         }
     }
 
-    generateMessageAndDisplay(preventToolList: CheckOutToolDisplayMessageDTO[], messageInfoProp: string) {
+    generateMessageAndDisplay(preventToolList: GtCheckoutPreventValidInfo[], messageInfoProp: string): void {
         this.warningToolFailedMsg = "";
         for (let elem of preventToolList) {
             this.warningToolFailedMsg = this.warningToolFailedMsg.concat(this.generateMessageBasedOnFailureInfo(elem, messageInfoProp));
         }
     }
 
-    generateMessageBasedOnFailureInfo(toolInfoObj, messageInfoProp) {
-        let message = "\n";
+    generateMessageBasedOnFailureInfo(toolInfoObj: GtCheckoutPreventValidInfo, messageInfoProp: string): string {
+        let message: string = "\n";
         switch (toolInfoObj[messageInfoProp]) {
             case "TOOL_DOES_NOT_EXIST":
-                message = message.concat(this.vari[0].PLEASE_ENTER_VALID_ASSET_NUMBER.replace('%1%', toolInfoObj.toolNum));
+                message = message.concat(this.getVariMessage('PLEASE_ENTER_VALID_ASSET_NUMBER').replace('%1%', toolInfoObj.toolNum));
                 message = message.concat("\n ");
                 break;
             case "CALIB_DUE_DATE_IS_PASS":
-                message = message.concat(this.vari[0].ONE_OR_MORE_ASSETS_THAT_YOU_ARE_ATTEMPTING_TO_TRANSACT_ARE_DUE_FOR_CALIB_AND_OR_PM.replace('%1%', toolInfoObj.toolNum).replace("%2%", toolInfoObj.toolDesc || "").replace("%3%", toolInfoObj.calibDueDate ? this.dateToFrmtDate(toolInfoObj.calibDueDate) : '' ).replace("%4%", toolInfoObj.pmDueDate ? this.dateToFrmtDate(toolInfoObj.pmDueDate) : ''));
+                message = message.concat(this.getVariMessage('ONE_OR_MORE_ASSETS_THAT_YOU_ARE_ATTEMPTING_TO_TRANSACT_ARE_DUE_FOR_CALIB_AND_OR_PM').replace('%1%', toolInfoObj.toolNum).replace("%2%", toolInfoObj.toolDesc || "").replace("%3%", toolInfoObj.calibDueDate ? dateToFrmtDate(toolInfoObj.calibDueDate) : '' ).replace("%4%", toolInfoObj.pmDueDate ? dateToFrmtDate(toolInfoObj.pmDueDate) : ''));
                 message = message.concat("\n ");
                 break;
             case "FAILED_CALIB_INSP_STATUS":
-                message = message.concat(this.vari[0].ONE_OR_MORE_ASSETS_THAT_YOU_ARE_ATTEMPTING_TO_CHECK_OUT_CALIB_INSP_STATUS_FAILED.replace('%1%', toolInfoObj.toolNum).replace("%2%", toolInfoObj.toolDesc || ""));
+                message = message.concat(this.getVariMessage('ONE_OR_MORE_ASSETS_THAT_YOU_ARE_ATTEMPTING_TO_CHECK_OUT_CALIB_INSP_STATUS_FAILED').replace('%1%', toolInfoObj.toolNum).replace("%2%", toolInfoObj.toolDesc || ""));
                 message = message.concat("\n ");
                 break;
             case "DOES_NOT_HAVE_SKILL":
-                message = message.concat(this.vari[0].SKILL_LEVEL_REQUIRED_FOR_THIS_ASSET_HAS_NOT_BEEN_OBTAINED_OR_HAVE_EXPIRED_FOR_REQUESTING_EMP.replace('%1%', toolInfoObj.toolNum).replace("%2%", toolInfoObj.toolDesc || "").replace("%3%", toolInfoObj.skillLevel));
+                message = message.concat(this.getVariMessage('SKILL_LEVEL_REQUIRED_FOR_THIS_ASSET_HAS_NOT_BEEN_OBTAINED_OR_HAVE_EXPIRED_FOR_REQUESTING_EMP').replace('%1%', toolInfoObj.toolNum).replace("%2%", toolInfoObj.toolDesc || "").replace("%3%", toolInfoObj.skillLevel));
                 message = message.concat("\n ");
                 break;
             case "TOOL_STATUS_PREVENT_CHECK_OUT":
-                message = message.concat(this.vari[0].ASSET_ASSET_STATUS_IS_SET_TO_PREVENT_CHECKOUT.replace('%1%', toolInfoObj.toolNum).replace("%2%", toolInfoObj.assetStatus));
+                message = message.concat(this.getVariMessage('ASSET_ASSET_STATUS_IS_SET_TO_PREVENT_CHECKOUT').replace('%1%', toolInfoObj.toolNum).replace("%2%", toolInfoObj.assetStatus));
                 message = message.concat("\n ");
                 break;
             case "PART_OF_TEST_STATION":
-                message = message.concat(this.vari[0].ONE_OR_MORE_ASSETS_THAT_YOU_ARE_ATTEMPTING_TO_CHECKOUT_ARE_PART_OF_A_TEST_STATION.replace('%1%', toolInfoObj.subToolNum).replace("%2%", toolInfoObj.subToolNumDesc || ""));
+                message = message.concat(this.getVariMessage('ONE_OR_MORE_ASSETS_THAT_YOU_ARE_ATTEMPTING_TO_CHECKOUT_ARE_PART_OF_A_TEST_STATION').replace('%1%', toolInfoObj.subToolNum).replace("%2%", toolInfoObj.subToolNumDesc || ""));
                 message = message.concat("\n ");
                 break;
             case "SUB_TOOLS_NOT_AT_SAME_STATUS":
-                message = message.concat(this.vari[0].YOU_ARE_ATTEMPTING_TO_PROCESS_A_TRANSACTION_FOR_A_TEST_STATION_WHERE_ONE_OR_MORE_OF_TE_SUB_ASSETS_WILL_NOT_BE_INCLUDED_AS_THEY_ARE_NOT_AT_SAME_ASSET_STATUS.replace('%1%', toolInfoObj.toolNum).replace("%2%", toolInfoObj.toolDesc || "").replace("%3%", toolInfoObj.assetStatus).replace("%4%", toolInfoObj.subToolNum).replace("%5%", toolInfoObj.subToolNumDesc).replace("%6%", toolInfoObj.subToolStatus));
+                message = message.concat(this.getVariMessage('YOU_ARE_ATTEMPTING_TO_PROCESS_A_TRANSACTION_FOR_A_TEST_STATION_WHERE_ONE_OR_MORE_OF_TE_SUB_ASSETS_WILL_NOT_BE_INCLUDED_AS_THEY_ARE_NOT_AT_SAME_ASSET_STATUS').replace('%1%', toolInfoObj.toolNum).replace("%2%", toolInfoObj.toolDesc || "").replace("%3%", toolInfoObj.assetStatus).replace("%4%", toolInfoObj.subToolNum).replace("%5%", toolInfoObj.subToolNumDesc).replace("%6%", toolInfoObj.subToolStatus));
                 message = message.concat("\n ");
                 break;
             case "NEXT_DUE_DATE_RECALCULATED_MESSAGE":
-                message = message.concat(this.vari[0].NEXT_DUE_DATE_RECALCULATED_MESSAGE.replace('%1%', toolInfoObj.toolNum).replace("%2%", toolInfoObj.toolDesc || "").replace("%3%", toolInfoObj.assetStatus).replace("%4%", toolInfoObj.calibDueDate ? this.dateToFrmtDate(toolInfoObj.calibDueDate) : '').replace("%5%", toolInfoObj.newCalibDueDate ? this.dateToFrmtDate(toolInfoObj.newCalibDueDate) : ''));
+                message = message.concat(this.getVariMessage('NEXT_DUE_DATE_RECALCULATED_MESSAGE').replace('%1%', toolInfoObj.toolNum).replace("%2%", toolInfoObj.toolDesc || "").replace("%3%", toolInfoObj.assetStatus).replace("%4%", toolInfoObj.calibDueDate ? dateToFrmtDate(toolInfoObj.calibDueDate) : '').replace("%5%", toolInfoObj.newCalibDueDate ? dateToFrmtDate(toolInfoObj.newCalibDueDate) : ''));
                 message = message.concat("\n ");
                 break;
             default:
@@ -961,11 +963,11 @@ export class CheckOutTransactionComponent extends CheckOutTransactionCommonContr
         return message;
     }
 
-    printLabel() {
-        this.$scope.$broadcast('GT_TRANSACTION_PRINT_LABELS');
+    printLabel(): void {
+        this.domain.dispatchEvent('GT_TRANSACTION_PRINT_LABELS');
     }
 
-    keypressOnAssetNumber(keyEvent) {
+    keypressOnAssetNumber(keyEvent: any): void {
         if (keyEvent.keyCode == 13 || keyEvent.keyCode == 9) {
             this.createRecord();
             this.domain.header.toolNum = "";

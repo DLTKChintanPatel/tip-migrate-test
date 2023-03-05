@@ -13,6 +13,8 @@ import { FindFormAssetNumberRequestDTO } from "src/sm_client/app/common/dataserv
 import { FindFormAssetNumberResponseDTO } from "src/sm_client/app/common/dataservice/dto/findFormAssetNumberResponseDTO.model";
 import { FindFormLoginIdRequestDTO } from "src/sm_client/app/common/dataservice/dto/findFormLoginIdRequestDTO.model";
 import { FindFormLoginIdResponseDTO } from "src/sm_client/app/common/dataservice/dto/findFormLoginIdResponseDTO.model";
+import { GetAssetStatusListRequestDTO } from "src/sm_client/app/common/dataservice/dto/getAssetStatusListRequestDTO.model";
+import { GetAssetStatusListResponseDTO } from "src/sm_client/app/common/dataservice/dto/getAssetStatusListResponseDTO.model";
 import { GetTransactionInByEmployeeListRequestDTO } from "src/sm_client/app/common/dataservice/dto/getTransactionInByEmployeeListRequestDTO.model";
 import { GetTransactionInByEmployeeListResponseDTO } from "src/sm_client/app/common/dataservice/dto/getTransactionInByEmployeeListResponseDTO.model";
 import { GetTransactionInFromCustomerListRequestDTO } from "src/sm_client/app/common/dataservice/dto/getTransactionInFromCustomerListRequestDTO.model";
@@ -162,6 +164,11 @@ export class CheckOutTransactionService {
 
     getCurrentDBTime(): Observable<CurrentDateResponseDTO> {
         return this.angularDataService.getCurrentDBTime()
+            .pipe(map(response => response));
+    }
+
+    getAssetStatusList(request: GetAssetStatusListRequestDTO): Observable<GetAssetStatusListResponseDTO> {
+        return this.angularDataService.getAssetStatusList(request)
             .pipe(map(response => response));
     }
 }

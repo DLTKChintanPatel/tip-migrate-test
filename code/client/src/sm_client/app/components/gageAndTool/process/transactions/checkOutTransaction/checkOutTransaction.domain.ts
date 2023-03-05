@@ -18,6 +18,8 @@ import { CheckOutByEmpScreenInfoObj } from 'src/sm_client/app/common/dataservice
 import { CheckOutToSupScreenInfoObj } from 'src/sm_client/app/common/dataservice/dto/checkOutToSupScreenInfoObj.model';
 import { CheckOutToCustScreenInfoObj } from 'src/sm_client/app/common/dataservice/dto/checkOutToCustScreenInfoObj.model';
 import { CheckOutToTransScreenInfoObj } from 'src/sm_client/app/common/dataservice/dto/checkOutToTransScreenInfoObj.model';
+import { GtStatus } from 'src/sm_client/app/common/dataservice/domain/gtStatus.model';
+import { FindFormLoginIdDTO } from 'src/sm_client/app/common/dataservice/dto/findFormLoginIdDTO.model';
 
 const AP = new WeakMap();
 
@@ -26,7 +28,8 @@ export type CheckOutTransactionDomainEventTypes =
     'GT_TRANSACTION_DATA_FETCHED' |
     'GT_CANCEL_TRANSACTION_CHECK_OUT' |
     'DATE_OF_EXPECTED_RETURN' |
-    'GT_SCREEN_RESET'
+    'GT_SCREEN_RESET' |
+    'GT_TRANSACTION_PRINT_LABELS'
 ;
 
 type modifiedProperties = 'parentIdExpr';
@@ -83,7 +86,7 @@ export class CheckOutTransactionDomain extends EventQueueService<CheckOutTransac
     transactionTreeData: any;
     originalTreeListData: OriginalTreeListDataInterface[];
     selectedRows: OriginalTreeListDataInterface[];
-    header: any;
+    header: FindFormLoginIdDTO;
     treeListContainer: GRID_CONTAINERS_GENERIC_NAMES;
     employeeCheckedOutList: any[];
     byEmpCommentEditable: boolean;
@@ -106,6 +109,7 @@ export class CheckOutTransactionDomain extends EventQueueService<CheckOutTransac
     outToSupplierInfo: OutToSupplierInfoInterface;
     outToCustomerInfo: OutToCustomerInfoInterface;
     outToTransferInfo: OutToTransferInfoInterface;
+    statusObjList: GtStatus[];
 
     constructor() {
         super();
@@ -154,6 +158,7 @@ export class CheckOutTransactionDomain extends EventQueueService<CheckOutTransac
         this.visited = new Map<string, boolean>();
         this.treeNodesByToolNum = new Map<string, OriginalTreeListDataInterface>();
         this.childList = new Map<string, OriginalTreeListDataInterface[]>();
+        this.statusObjList = [];
     }
 
     clearTab() {
