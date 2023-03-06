@@ -276,7 +276,8 @@ export class CheckInTransactionComponent extends CheckInTransactionCommonControl
         this.domain.invalidHeader = true;
         this.domain.header = {};
         this.domain.requestingEmployee = {};
-        this.focusId('CheckInTransactionRequestEmployee');
+        // this.focusId('CheckInTransactionRequestEmployee');
+        $('#' + 'CheckInTransactionRequestEmployee').focus();
     }
 
     validateEmployee(): void {
@@ -340,7 +341,8 @@ export class CheckInTransactionComponent extends CheckInTransactionCommonControl
             if (!lodash.isNull(warningMessage)) {
                 this.domain.requestingEmployee.password = null;
                 this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK).then(response => {
-                    this.focusId('CheckInTransactionRequestEmployee');
+                    // this.focusId('CheckInTransactionRequestEmployee');
+                    $('#' + 'CheckInTransactionRequestEmployee').focus();
                 });
             }
         });
@@ -348,7 +350,8 @@ export class CheckInTransactionComponent extends CheckInTransactionCommonControl
 
     closePasswordValidationModal() {
         hideModal('#authenticationModal');
-        this.focusId('CheckInTransactionRequestEmployee');
+        // this.focusId('CheckInTransactionRequestEmployee');
+        $('#' + 'CheckInTransactionRequestEmployee').focus();
     }
 
     // common tree list functions
