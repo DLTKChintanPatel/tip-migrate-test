@@ -9,7 +9,7 @@ import { TipTreeListColumn } from "src/sm_client/app/components/tipBasicComponen
     providedIn: 'root',
 })
 
-export class outToCustomerService {
+export class OutToCustomerService {
     constructor(private angularDataService: AngularDataService) {
     }
 

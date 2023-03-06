@@ -96,6 +96,7 @@ export class CheckOutTransactionComponent extends CheckOutTransactionCommonContr
     }
     ngOnInit(): void {
         super.onInit();
+        this.domain.onBusinessUnitUpdated(this.userData);
         this.domain.stateChanging = false;
         this.domain.invalidPassword = true;
         // this.preventDefaultGridContainer = PREVENT_DEFAULT_GRID_CONTAINER;
