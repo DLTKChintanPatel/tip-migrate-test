@@ -78,8 +78,9 @@ export class FmeClosureComponent extends FailureModeEffectsCommonController impl
             this.initializeFmeClosureFields();
         });
 
-        this.subscribeToEventQueueService(this.fmeTypeDomain, "FME_TYPE_RECORD_CHANGED", (recordSaved) => {          
+        this.subscribeToEventQueueService(this.fmeTypeDomain, "FME_TYPE_RECORD_CHANGED", (event) => {          
             this.domain.setFmeType(this.fmeTypeDomain.currentSelectedRecord);
+            let recordSaved = event.payload;
             if (recordSaved) {
                 this.saveConfiguration();
             } else {

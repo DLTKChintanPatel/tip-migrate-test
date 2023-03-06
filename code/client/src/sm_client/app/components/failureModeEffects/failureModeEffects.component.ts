@@ -525,6 +525,7 @@ export class FailureModeEffectsComponent extends FailureModeEffectsCommonControl
             if ( this.domain.getFmeRecord() && this.domain.getFmeRecord().fmesn > 0 ) {
                 // todo
                 // this.unlockFme( this.domain.getFmeRecord().fmesn );
+                this.unlockFme( this.domain.getFmeRecord().fmesn, false );
             }
 
             this.domain.currentFmeRecordIndex = index;

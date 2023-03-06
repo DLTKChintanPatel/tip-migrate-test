@@ -76,7 +76,7 @@ export class FmeProcessingComponent extends FailureModeEffectsCommonController i
             this.setLanguageFromUiConfiguration();
         }
 
-        this.subscribeToEventQueueService(this.domain, 'FME_TYPE_RECORD_CHANGED', (event) => {
+        this.subscribeToEventQueueService(this.fmeTypeDomain, "FME_TYPE_RECORD_CHANGED", (event) => {
             this.domain.setFmeType(this.fmeTypeDomain.currentSelectedRecord);
             let recordSaved = event.payload;
             if (recordSaved) {
@@ -91,7 +91,7 @@ export class FmeProcessingComponent extends FailureModeEffectsCommonController i
             this.initializeFmeProcessingFields();
         });
 
-        this.subscribeToEventQueueService(this.domain, 'CANCEL_FME_TYPE_CHANGES', () => {
+        this.subscribeToEventQueueService(this.fmeTypeDomain, 'CANCEL_FME_TYPE_CHANGES', () => {
             this.domain.setFmeType(this.fmeTypeDomain.currentSelectedRecord);
             this.initializeUILayout();
         });
@@ -237,7 +237,7 @@ export class FmeProcessingComponent extends FailureModeEffectsCommonController i
     }
 
     assignTypeCodeChangeEvent() {
-        uiLayoutUtils.assignTypeCodeChangeEvent(this.getCombinedArrayOfAllSection(), this.updateFmeType);
+        uiLayoutUtils.assignTypeCodeChangeEvent(this.getCombinedArrayOfAllSection(), this.updateFmeType.bind(this));
     }
 
     updateFmeType() {
