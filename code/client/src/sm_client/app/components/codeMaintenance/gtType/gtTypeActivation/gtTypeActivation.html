@@ -14,8 +14,8 @@
                             </div>
                             <div class="col-md-8 cp-sm-12">
                                 <div class="equal-margin has-feedback form-group">
-                                    <input type="text" maxlength="4" id="gtype" [disabled]="domain.screenIsViewOnly || domain.gtType.isNew != true"
-                                    class="form-control" [(ngModel)]="domain.gtType.gtype" (ngModelChange)="domain.setEditedGTType('issuedToValidate', domain.gtType.issuedToValidate);" (focus)="helpModalListener(vari[0].ASSET_TYPE, 'Asset_Type')"
+                                    <input type="text" maxlength="4" id="gtTypeCode" [disabled]="domain.screenIsViewOnly || domain.gtType.isNew != true"
+                                    class="form-control" [(ngModel)]="domain.gtType.gtype" (ngModelChange)="domain.setEditedGTType('gtype', domain.gtType.gtype);" (focus)="helpModalListener(vari[0].ASSET_TYPE, 'Asset_Type')"
                                     capitalize="true" name="gtype" autocomplete="off">
                                 </div>
                             </div>
@@ -29,7 +29,7 @@
                             <div class="col-md-8 col-sm-12">
                                 <div class="equal-margin has-feedback form-group">
                                     <input type="text" maxlength="20" class="form-control" [(ngModel)]="domain.gtType.gtypeDesc" [disabled]="domain.screenIsViewOnly"
-                                        (ngModelChange)="domain.setEditedGTType('issuedToValidate', domain.gtType.issuedToValidate);" id="gtypeDesc" name="gtypeDesc" autocomplete="off"
+                                        (ngModelChange)="domain.setEditedGTType('gtypeDesc', domain.gtType.gtypeDesc);" id="gtypeDesc" name="gtypeDesc" autocomplete="off"
                                         (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', 'c88afce461b21ee72026d7fcd4919619618d04bf335689954065f786fceb6bfc:0')" >
                                 </div>
                             </div>
@@ -43,7 +43,7 @@
                             <div class="col-md-8 col-sm-12">
                                 <div class="equal-margin has-feedback form-group">
                                         <input type="text" validateNumber class="form-control" [(ngModel)]="domain.gtType.typeOrder" [disabled]="domain.screenIsViewOnly"
-                                        (ngModelChange)="domain.setEditedGTType('issuedToValidate', domain.gtType.issuedToValidate);" id="typeOrder"
+                                        (ngModelChange)="domain.setEditedGTType('typeOrder', domain.gtType.typeOrder);" id="typeOrder"
                                         (focus)="helpModalListener(vari[0].DISPLAY_ORDER, 'Display_Order_local_GT', 'c88afce461b21ee72026d7fcd4919619618d04bf335689954065f786fceb6bfc:1')" >
                                 </div>
                             </div>
@@ -75,7 +75,7 @@
                                 <label [attr.title]="vari[0].REVISION">{{vari[0].REVISION}}</label><br></div>
                             <div class="col-xs-8 col-sm-8 col-md-8 col-lg-8">
                                 <input type="text" maxlength="5" id="typeRev" readonly
-                                    class="form-control" [ngModel]="domain.gtType.typeRev" (ngModelChange)="domain.setEditedGTType('issuedToValidate', domain.gtType.issuedToValidate);"
+                                    class="form-control" [ngModel]="domain.gtType.typeRev" (ngModelChange)="domain.setEditedGTType('typeRev', domain.gtType.typeRev);"
                                     capitalize="true" name="typeRev" autocomplete="off" (focus)="helpModalListener(vari[0].REVISION, 'Revision', 'c88afce461b21ee72026d7fcd4919619618d04bf335689954065f786fceb6bfc:3')" >
                             </div>
                         </div>
@@ -86,7 +86,7 @@
                             </div>
                             <div class="col-xs-8 col-sm-8 col-md-8 col-lg-8">
                                 <input type="text" id="revDate" readonly
-                                    class="form-control" [ngModel]="domain.gtType.revDate" (ngModelChange)="domain.setEditedGTType('issuedToValidate', domain.gtType.issuedToValidate);"s name="revDate" name="revDate" autocomplete="off"
+                                    class="form-control" [ngModel]="domain.gtType.revDate" (ngModelChange)="domain.setEditedGTType('revDate', domain.gtType.revDate);"s name="revDate" name="revDate" autocomplete="off"
                                     (focus)="helpModalListener(vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', 'c88afce461b21ee72026d7fcd4919619618d04bf335689954065f786fceb6bfc:4')" >
                             </div>
                         </div>
@@ -96,7 +96,7 @@
                             </div>
                             <div class="col-xs-8 col-sm-8 col-md-8 col-lg-8">
                                 <input type="text" maxlength="5" id="whoModified" readonly
-                                    class="form-control" [ngModel]="domain.gtType.whoModified" (ngModelChange)="domain.setEditedGTType('issuedToValidate', domain.gtType.issuedToValidate);"
+                                    class="form-control" [ngModel]="domain.gtType.whoModified" (ngModelChange)="domain.setEditedGTType('whoModified', domain.gtType.whoModified);"
                                     capitalize="true" name="whoModified" autocomplete="off" (focus)="helpModalListener(vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', 'c88afce461b21ee72026d7fcd4919619618d04bf335689954065f786fceb6bfc:5')" >
                             </div>
                         </div>
@@ -115,10 +115,10 @@
                             <label [attr.title]="vari[0].DISPLAY_ADVISORY_MESSAGE_WHEN_CHECK_OUT_CONSUMABLE_MATERIAL">{{vari[0].DISPLAY_ADVISORY_MESSAGE_WHEN_CHECK_OUT_CONSUMABLE_MATERIAL}}</label>     
                         </div>
                         <div class="col-xs-2 col-sm-2 col-md-2 col-lg-2">
-                            <select class="form-control" [(ngModel)]="domain.gtType.alwChkoutLtZero" (ngModelChange)="domain.setEditedGTType('issuedToValidate', domain.gtType.issuedToValidate);"
+                            <select class="form-control" [(ngModel)]="domain.gtType.alwChkoutLtZero" (ngModelChange)="domain.setEditedGTType('alwChkoutLtZero', domain.gtType.alwChkoutLtZero);"
                                 (focus)="helpModalListener(vari[0].DISPLAY_ADVISORY_MESSAGE_WHEN_CHECK_OUT_CONSUMABLE_MATERIAL, 'Display_Advisory_Message', 'c88afce461b21ee72026d7fcd4919619618d04bf335689954065f786fceb6bfc:6')" 
                                 [disabled]="domain.screenIsViewOnly || domain.gtType.status == 'I'">
-                                <option *ngFor="let select of alwChkoutLtZeroList" [value]="select">{{select}}</option>
+                                <option *ngFor="let select of alwChkoutLtZeroList" [value]="select.id">{{select.name}}</option>
                             </select>
                         </div>
                         <div class="col-xs-2 col-sm-2 col-md-2 col-lg-2"></div>
@@ -131,7 +131,7 @@
                         </div>
                         <div class="col-xs-2 col-sm-2 col-md-2 col-lg-2">
                             <input type="text" validateNumber maxlength="5" id="alwChkoutLtZero" [disabled]="domain.screenIsViewOnly || domain.gtType.status == 'I'"
-                            class="form-control" [(ngModel)]="domain.gtType.dfltNumDysCkO" (ngModelChange)="domain.setEditedGTType('issuedToValidate', domain.gtType.issuedToValidate);" (focus)="helpModalListener(vari[0].DEF_NO_DAY_ASSET_CHK_OUT, 'Default_days_for_tools', 'c88afce461b21ee72026d7fcd4919619618d04bf335689954065f786fceb6bfc:7')">
+                            class="form-control" [(ngModel)]="domain.gtType.dfltNumDysCkO" (ngModelChange)="domain.setEditedGTType('dfltNumDysCkO', domain.gtType.dfltNumDysCkO);" (focus)="helpModalListener(vari[0].DEF_NO_DAY_ASSET_CHK_OUT, 'Default_days_for_tools', 'c88afce461b21ee72026d7fcd4919619618d04bf335689954065f786fceb6bfc:7')">
                         </div>
                         <div class="col-xs-2 col-sm-2 col-md-2 col-lg-2"></div>
                         <div class="col-xs-2 col-sm-2 col-md-2 col-lg-2"></div>
@@ -146,14 +146,14 @@
                         <div class="col-xs-1 col-sm-1 col-md-1 col-lg-1">
                             <input type="checkbox" id="sendProgramNotification" class="ng-pristine ng-untouched ng-valid ng-empty"
                                 tipTrueFalseValue trueValue="T" falseValue="F" [(ngModel)]="domain.gtType.sendProgramNotification" [disabled]="domain.screenIsViewOnly"
-                                (ngModelChange)="domain.setEditedGTType('issuedToValidate', domain.gtType.issuedToValidate);" (focus)="helpModalListener(vari[0].DEFLT_STTING_SEND_NOTIF_PRGM, 'Send_Notification_To_Program', 'c88afce461b21ee72026d7fcd4919619618d04bf335689954065f786fceb6bfc:8')" />
+                                (ngModelChange)="domain.setEditedGTType('sendProgramNotification', domain.gtType.sendProgramNotification);" (focus)="helpModalListener(vari[0].DEFLT_STTING_SEND_NOTIF_PRGM, 'Send_Notification_To_Program', 'c88afce461b21ee72026d7fcd4919619618d04bf335689954065f786fceb6bfc:8')" />
                         </div>
                         <div class="col-xs-2 col-sm-2 col-md-2 col-lg-2">
                                 <label [attr.title]="vari[0].PROGRAM_NOTIFICATION_TEMPLATE">{{vari[0].PROGRAM_NOTIFICATION_TEMPLATE}}</label>     
                         </div>
                         <div class="col-xs-3 col-sm-3 col-md-3 col-lg-3 has has-feedback">
                             <input type="text" maxlength="100" id="gtPrgNotifTemplt" [disabled]="domain.screenIsViewOnly || domain.gtType.status == 'I'"
-                            class="form-control" [(ngModel)]="domain.gtType.gtTypeExt.gtPrgNotifTemplt" (ngModelChange)="domain.setEditedGTType('issuedToValidate', domain.gtType.issuedToValidate);" 
+                            class="form-control" [(ngModel)]="domain.gtType.gtTypeExt.gtPrgNotifTemplt" (ngModelChange)="domain.setEditedGTType('gtPrgNotifTemplt', domain.gtType.gtPrgNotifTemplt);" 
                             (focus)="helpModalListener(vari[0].PROGRAM_NOTIFICATION_TEMPLATE, 'Program_Notification_Template', 'c88afce461b21ee72026d7fcd4919619618d04bf335689954065f786fceb6bfc:9')" />
                             <span (click)="openNotificationTemplateFindForm('gtPrgNotifTemplt')"
                                 *ngIf="!domain.screenIsViewOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
@@ -179,7 +179,7 @@
                             <div class="col-xs-3 col-sm-3 col-md-3 col-lg-3">
                                 <input type="checkbox" id="autoSequenceToolnumbers" class="ng-pristine ng-untouched ng-valid ng-empty"
                                     tipTrueFalseValue trueValue="T" falseValue="F" [(ngModel)]="domain.gtType.autoSequenceToolnumbers"
-                                    (ngModelChange)="domain.setEditedGTType('issuedToValidate', domain.gtType.issuedToValidate);" [disabled]="domain.screenIsViewOnly" 
+                                    (ngModelChange)="domain.setEditedGTType('autoSequenceToolnumbers', domain.gtType.autoSequenceToolnumbers);" [disabled]="domain.screenIsViewOnly" 
                                     (focus)="helpModalListener(vari[0].AUTO_SEQUENCE_ASSET_NUMBERS, 'Auto_Sequence_Asset_Numbers', 'c88afce461b21ee72026d7fcd4919619618d04bf335689954065f786fceb6bfc:10')" />
                             </div>
                         </div>
@@ -191,7 +191,7 @@
                             <div class="col-xs-3 col-sm-3 col-md-3 col-lg-3">
                                 <input type="checkbox" id="forceAutoSequenceUse" class="ng-pristine ng-untouched ng-valid ng-empty"
                                     tipTrueFalseValue trueValue="T" falseValue="F" [(ngModel)]="domain.gtType.forceAutoSequenceUse"
-                                    (ngModelChange)="domain.setEditedGTType('issuedToValidate', domain.gtType.issuedToValidate);" 
+                                    (ngModelChange)="domain.setEditedGTType('forceAutoSequenceUse', domain.gtType.forceAutoSequenceUse);" 
                                     [disabled]="domain.gtType.autoSequenceToolnumbers == 'F' || domain.screenIsViewOnly" 
                                     (focus)="helpModalListener(vari[0].FORCE_USE_OF_AUTO_SEQUENCE, 'Force_Use_Auto_Sequence', 'c88afce461b21ee72026d7fcd4919619618d04bf335689954065f786fceb6bfc:11')" />
                             </div>
@@ -204,7 +204,7 @@
                             </div>
                             <div class="col-xs-5 col-sm-5 col-md-5 col-lg-5">
                                 <input type="text" maxlength="5" id="toolNumPrefix" class="form-control" [(ngModel)]="domain.gtType.toolNumPrefix"
-                                    (ngModelChange)="domain.setEditedGTType('issuedToValidate', domain.gtType.issuedToValidate);" [disabled]="domain.gtType.autoSequenceToolnumbers == 'F' || domain.screenIsViewOnly" capitalize="true" name="toolNumPrefix" autocomplete="off"
+                                    (ngModelChange)="domain.setEditedGTType('toolNumPrefix', domain.gtType.toolNumPrefix);" [disabled]="domain.gtType.autoSequenceToolnumbers == 'F' || domain.screenIsViewOnly" capitalize="true" name="toolNumPrefix" autocomplete="off"
                                     (focus)="helpModalListener(vari[0].ASSET_NUMBER_PREFIX, 'Asset_Number_Prefix', 'c88afce461b21ee72026d7fcd4919619618d04bf335689954065f786fceb6bfc:12')" />
                             </div>
                         </div>
@@ -214,7 +214,7 @@
                             </div>
                             <div class="col-xs-5 col-sm-5 col-md-5 col-lg-5">
                                 <input type="text" validateNumber id="toolNumIndex" class="form-control" [(ngModel)]="domain.gtType.toolNumIndex"
-                                (ngModelChange)="domain.setEditedGTType('issuedToValidate', domain.gtType.issuedToValidate);" [disabled]="domain.gtType.autoSequenceToolnumbers == 'F' || domain.screenIsViewOnly" name="toolNumIndex" autocomplete="off"
+                                (ngModelChange)="domain.setEditedGTType('toolNumIndex', domain.gtType.toolNumIndex);" [disabled]="domain.gtType.autoSequenceToolnumbers == 'F' || domain.screenIsViewOnly" name="toolNumIndex" autocomplete="off"
                                 (focus)="helpModalListener(vari[0].ASSET_NUMBER_SEQUENCE_LAST_USED, 'Asset_Number_Sequence_Last_Used', 'c88afce461b21ee72026d7fcd4919619618d04bf335689954065f786fceb6bfc:13')" />
                             </div>
                         </div>
@@ -230,14 +230,14 @@
                     <legend class="scheduler-border" [attr.title]="vari[0].SCRN_LAYOUT_PREF">{{vari[0].SCRN_LAYOUT_PREF}}</legend>
                     <div class="col-xs-2 col-sm-2 col-md-2 col-lg-2">
                         <label class="radio-inline">
-                            <input type="radio" [(ngModel)]="domain.gtType.maintScreen" id="maintScreen0" value="0" (ngModelChange)="domain.setEditedGTType('issuedToValidate', domain.gtType.issuedToValidate);" [disabled]="domain.screenIsViewOnly" 
+                            <input type="radio" [(ngModel)]="domain.gtType.maintScreen" id="maintScreen0" [value]="0" (ngModelChange)="domain.setEditedGTType('maintScreen', domain.gtType.maintScreen);" [disabled]="domain.screenIsViewOnly" 
                             (focus)="helpModalListener(vari[0].DEFAULT, 'Screen_Layout_Preferences', 'c88afce461b21ee72026d7fcd4919619618d04bf335689954065f786fceb6bfc:14')" />
                             {{vari[0].DEFAULT}}
                         </label>
                     </div>
                     <div class="col-xs-6 col-sm-6 col-md-6 col-lg-6">
                         <label class="radio-inline">
-                            <input type="radio"  [(ngModel)]="domain.gtType.maintScreen" id="maintScreen5" value="5" (ngModelChange)="domain.setEditedGTType('issuedToValidate', domain.gtType.issuedToValidate);" [disabled]="domain.screenIsViewOnly" 
+                            <input type="radio"  [(ngModel)]="domain.gtType.maintScreen" id="maintScreen5" [value]="5" (ngModelChange)="domain.setEditedGTType('maintScreen', domain.gtType.maintScreen);" [disabled]="domain.screenIsViewOnly" 
                             (focus)="helpModalListener(vari[0].GOVT_PROPERTY_CTRL, 'Screen_Layout_Preferences', 'c88afce461b21ee72026d7fcd4919619618d04bf335689954065f786fceb6bfc:15')" />
                             {{vari[0].GOVT_PROPERTY_CTRL}}
                         </label>
@@ -260,7 +260,7 @@
                     <div class="col-xs-3 col-sm-3 col-md-3 col-lg-3">
                         <input type="checkbox" id="excludeManufacturerSn" class="ng-pristine ng-untouched ng-valid ng-empty"
                             tipTrueFalseValue trueValue="T" falseValue="F" [(ngModel)]="domain.gtType.excludeManufacturerSn"
-                            (ngModelChange)="domain.setEditedGTType('issuedToValidate', domain.gtType.issuedToValidate);" 
+                            (ngModelChange)="domain.setEditedGTType('excludeManufacturerSn', domain.gtType.excludeManufacturerSn);" 
                             [disabled]="domain.screenIsViewOnly"
                             (focus)="helpModalListener(vari[0].MANUFACTURER_SERIAL_NUMBER, 'Manufacturer_Serial_Number', 'c88afce461b21ee72026d7fcd4919619618d04bf335689954065f786fceb6bfc:16')" />
                     </div>

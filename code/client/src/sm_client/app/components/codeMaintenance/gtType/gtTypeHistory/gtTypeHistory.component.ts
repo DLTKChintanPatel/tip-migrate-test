@@ -140,17 +140,18 @@ export class GtTypeHistory extends GtTypeCommonController implements OnInit, OnD
     loadHistoryData(data: GtTypeHist): void {
         if (data) {
             this.loadCommentData(data);
+            this.loadCertReportCommentData(data);
             this.commentAttachmentSetting.attachmentGrp = data.attachmentGrp;
         }
     }
 
-    loadCommentData(data: GtTypeHist): void {
-        if (data && data.commentsMtsn > 0) {
+    loadCommentData(gridData: GtTypeHist): void {
+        if (gridData && gridData.commentsMtsn > 0) {
             let memoRequestDto = {
                 "moduleType":   "GT",
                 "rStatus":      "A",
-                "mtsn":         data.commentsMtsn,
-                "businessUnit": data.businessUnit
+                "mtsn":         gridData.commentsMtsn,
+                "businessUnit": gridData.businessUnit
             };
             if (memoRequestDto.mtsn != null && memoRequestDto.mtsn != 0) {
                 this.gtTypeHistoryService.getMemo(memoRequestDto)
@@ -163,6 +164,27 @@ export class GtTypeHistory extends GtTypeCommonController implements OnInit, OnD
             }
         } else {
             this.commentsForType = "";
+        }
+    }
+
+    loadCertReportCommentData(gridData: GtTypeHist): void {
+        if (gridData && gridData.certReportMtsn > 0) {
+            let memoRequestDto = {
+                "moduleType":   "GT",
+                "rStatus":      "A",
+                "mtsn":         gridData.certReportMtsn,
+                "businessUnit": gridData.businessUnit
+            };
+            if ( memoRequestDto.mtsn != null && memoRequestDto.mtsn != 0 ) {
+                this.gtTypeHistoryService.getMemo( memoRequestDto )
+                    .subscribe( data => {
+                        this.certificationReportForType = data.memoHtml;
+                    } );
+            } else {
+                this.certificationReportForType = "";
+            }
+        } else {
+            this.certificationReportForType = "";
         }
     }
 

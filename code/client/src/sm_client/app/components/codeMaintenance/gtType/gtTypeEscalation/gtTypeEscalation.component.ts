@@ -34,9 +34,6 @@ export class GtTypeEscalation extends GtTypeCommonController implements OnInit, 
         this.manageScreenAccess();
         this.domain.validNotificationTemplate = true;
 
-        this.subscribeToEventQueueService(this.domain, "LANGUAGE_READY", () => {
-            this.vari = this.dataService.returnLanguage();
-        });
 		this.subscribeToEventQueueService(this.domain, "RECORD_CHANGED", () => {
             this.manageScreenAccess();
         });
@@ -47,18 +44,10 @@ export class GtTypeEscalation extends GtTypeCommonController implements OnInit, 
             this.manageScreenAccess();
         });
     }
+    
     ngOnDestroy(): void {
         super.onDestroy();
     }
-
-    // manageScreenAccess(): void {
-    //     this.screenIsViewOnly = this.domain.screenIsViewOnly;
-    //     this.gridCanEdit = !this.isScreenReadOnlyGrid;
-    //     if (this.userData.businessUnit != this.domain.gtType.businessUnit) {
-    //         this.screenIsViewOnly = true;
-    //         this.gridCanEdit = !this.screenIsViewOnly;
-    //     }
-    // }
 
     manageScreenAccess(): boolean {
         this.screenIsViewOnly = super.manageScreenAccess();

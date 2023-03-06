@@ -11,7 +11,6 @@ import { GtTypeHistoryModule } from "./gtTypeHistory/gtTypeHistory.module";
 import { GtTypeIntegrationModule } from "./gtTypeIntegration/gtTypeIntegration.module";
 import { GtTypeListModule } from "./gtTypeList/gtTypeList.module";
 import { GtTypeValidationModule } from "./gtTypeValidation/gtTypeValidation.module";
-import { GtTypeUiConfigModule } from "./gtTypeUiConfig/gtTypeUiConfig.module";
 import { GtTypeCalibrationModule } from "./gtTypeCalibration/gtTypeCalibration.module";
 
 @NgModule({

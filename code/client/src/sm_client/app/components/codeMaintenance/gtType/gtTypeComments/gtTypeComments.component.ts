@@ -35,28 +35,25 @@ export class GtTypeComments extends GtTypeCommonController implements OnInit, On
 		ngOnInit(): void {
 			super.onInit();
 			this.manageScreenAccess();
-			this.subscribeToEventQueueService(this.domain, "LANGUAGE_READY", () => {
-				this.vari = this.dataService.returnLanguage();
-			});
 
 			this.subscribeToEventQueueService(this.domain, 'RECORD_CHANGED', () => {
 				this.commentAttachmentSetting.attachmentGrp = 0;
 				this.domain.gtType.isAttachmentModified = "F";
-				this.domain.gtType.isCommentRevised = "F";
+				this.domain.gtType.commentsTextEdited = false;
 				this.loadCommentData(this.domain.gtType);
 			} );
 
 			this.subscribeToEventQueueService(this.domain, 'CANCEL_DATA', () => {
 				this.commentAttachmentSetting.attachmentGrp = 0;
 				this.domain.gtType.isAttachmentModified = "F";
-				this.domain.gtType.isCommentRevised = "F";
+				this.domain.gtType.commentsTextEdited = false;
 				this.loadCommentData(this.domain.gtType);
 			} );
 
-			this.subscribeToEventQueueService(this.domain, 'SAVE_DATA', () => {
+			this.subscribeToEventQueueService(this.domain, 'SAVE_CONFIGURATION', () => {
 				this.commentAttachmentSetting.attachmentGrp = 0;
 				this.domain.gtType.isAttachmentModified = "F";
-				this.domain.gtType.isCommentRevised = "F";
+				this.domain.gtType.commentsTextEdited =false;
 				this.loadCommentData(this.domain.gtType);
 			} );
 	}
@@ -70,15 +67,6 @@ export class GtTypeComments extends GtTypeCommonController implements OnInit, On
         this.setEditorConfig();
 		this.loadCommentData(this.domain.gtType);
 	}
-
-    // manageScreenAccess(): void {
-    //     this.screenIsViewOnly = this.domain.screenIsViewOnly;
-    //     this.gridCanEdit = !this.isScreenReadOnlyGrid;
-    //     if (this.userData.businessUnit != this.domain.gtType.businessUnit) {
-    //         this.screenIsViewOnly = true;
-    //         this.gridCanEdit = !this.screenIsViewOnly;
-    //     }
-    // }
 
     manageScreenAccess(): boolean {
         this.screenIsViewOnly = super.manageScreenAccess();
@@ -132,8 +120,8 @@ export class GtTypeComments extends GtTypeCommonController implements OnInit, On
     }
 
     commentChanged(): void {
-        this.domain.gtType.commentsStringMtsn = this.commentsForType;
-        this.domain.gtType.isCommentRevised = "T";
+        this.domain.gtType.commentsText = this.commentsForType;
+        this.domain.gtType.commentsTextEdited = true;
         this.dataModified();
     }
 

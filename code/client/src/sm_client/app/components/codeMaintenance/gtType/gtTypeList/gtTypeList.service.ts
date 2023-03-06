@@ -14,11 +14,6 @@ export class GtTypeListService {
         return this.angularDataService.getGTTypeList( params );
     }
 
-    // getDispositionCodeListForGTType(params: NcTypeRequestDTO) {
-    //     // getDispositionCodeListForGTType()  method is missing in dataService. 
-    // 	return this.angularDataService.getDispositionCodeListForNcType(params).pipe(map(result => result.body));
-  	// }
-
     getGTTypeListGridColumns ( lang ): TipGridColumn[] {
         let columns: TipGridColumn[] = [
             {

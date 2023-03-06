@@ -13,9 +13,6 @@ import { GtTypeService } from '../gtType.service';
   })
 export class GtTypeValidation extends GtTypeCommonController implements OnInit, OnDestroy  {
     validationTypes: string[];
-    // partNumTypes: string[];
-    // priorityRatingTypes: string[];
-    // codeTypes: string[];
     screenIsViewOnly: boolean;
     cdbOptions: string[];
     validationTypes2: { id: string; name: string; }[];
@@ -27,10 +24,7 @@ export class GtTypeValidation extends GtTypeCommonController implements OnInit, 
     ngOnInit(): void {
         super.onInit();
         this.validationTypes = [ 'O', 'L', 'V', 'N', 'D' ];
-        // this.partNumTypes = [ 'O', 'L', 'V' ];
-        // this.priorityRatingTypes = [ 'O', 'D',  ];
         this.cdbOptions = [ 'C', 'D', 'B' ];
-        // this.codeTypes = [ 'O', 'L', 'V', 'N' ];
         this.validationTypes2 = [ {
             "id":   'O',
             "name": this.vari[0]['O_TO_TURN_VALIDATIONS_OFF']

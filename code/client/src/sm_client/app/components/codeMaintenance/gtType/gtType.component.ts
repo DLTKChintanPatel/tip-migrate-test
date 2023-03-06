@@ -12,7 +12,7 @@ import lodash from "lodash";
 import $log from 'hlog';
 import { LocalizationServiceType } from "src/sm_client/app/common/localizationServiceAngular/localizationService.type";
 import { LocalizationService } from "src/sm_client/app/common/localizationServiceAngular/localizationService";
-import { CleanUpEvents, StateTransitionInfo } from "../../baseComponent.controller";
+import { StateTransitionInfo } from "../../baseComponent.controller";
 import { GtToolFamilyRequestDTO } from "src/sm_client/app/common/dataservice/dto/gtToolFamilyRequestDTO.model";
 import { GtTypeRequestDTO } from "src/sm_client/app/common/dataservice/dto/gtTypeRequestDTO.model";
 
@@ -130,7 +130,7 @@ export class GtType extends GtTypeCommonController implements OnInit, OnDestroy 
     saveData(): void {
         this.formateDateToFrmtDate();
         if (!this.domain.gtType.gtTypePk) {
-            if (!this.domain.gtType.gtTypeCode || this.domain.gtType.gtTypeCode.length < 2) {
+            if (!this.domain.gtType.gtype || this.domain.gtType.gtype.length < 2) {
                 this.showWarningMessage("PLEASE_ENTER_VALID_GT_TYPE").then(() => {
                     this.doFocus("#gtTypeCode");
                 });
@@ -144,7 +144,7 @@ export class GtType extends GtTypeCommonController implements OnInit, OnDestroy 
             //set comments text
             params.commentsTextEdited = this.domain.gtType.commentsTextEdited;
             if (this.domain.gtType && this.domain.gtType.commentsTextEdited) {
-                params.commentsText = this.removeHeadAndBodyTagsFromHTML(this.domain.gtType.commentText);
+                params.commentsText = this.removeHeadAndBodyTagsFromHTML(this.domain.gtType.commentsText);
             }
             params.certReportTextEdited = this.domain.gtType.certReportTextEdited;
             if (this.domain.gtType && this.domain.gtType.certReportTextEdited) {
@@ -207,6 +207,7 @@ export class GtType extends GtTypeCommonController implements OnInit, OnDestroy 
 
     createNewGTType(): void {
         this.domain.setDefaults(this.userData);
+        this.newGTType = true;
         this.dataModified();
         this.uiRouter.stateService.go('app.gttype.gttypeactivation', { "focus": "gtTypeCode" }, { "reload": 'app.gttype.gttypeactivation' });
     }
@@ -285,7 +286,7 @@ export class GtType extends GtTypeCommonController implements OnInit, OnDestroy 
     validateDispositionForce(): boolean {
         let isValidationPassed = true;
         if (this.domain.gtType.reqReviewScheduled == "T") {
-            if (this.domain.gtType.gtTypeCode === '' || this.domain.gtType.gtTypeCode === null || this.domain.gtType.gtTypeCode === undefined ) {
+            if (this.domain.gtType.gtype === '' || this.domain.gtType.gtype === null || this.domain.gtType.gtype === undefined ) {
                 this.warningMessage = this.vari[0].PLEASE_ENTER_TYPE_CODE;
                 this.showWarningMessage("PLEASE_ENTER_TYPE_CODE").then(() => {
                     this.doFocus("#gtTypeCode");
@@ -303,27 +304,5 @@ export class GtType extends GtTypeCommonController implements OnInit, OnDestroy 
         let allowedState = [ 'app.gttype.gttypeactivation', 'app.gttype.gttypecodeusage', 'app.gttype.gttypecomments', 'app.gttype.gttypeescalation', 'app.gttype.gttypeintegration', 'app.gttype.gttypevalidation', 'app.gttype.gttypevoidrevreassign' ];
         shouldPreventStateChange = (this.domain.edited || !this.domain.saveDataDisable || this.isLanguageEdited()) && (!allowedState.includes(goingToState) || leavingState.startsWith('app.gttype.gttypeuiconfig'));
         return shouldPreventStateChange;
-    }
-
-    cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
-        $log.info( "cleanup eventType =" + eventType );
-        switch ( eventType ) {
-            case "stateChange": {
-                super.cleanup();
-                $log.info( "goingtostate=", transitionInfo.goingToState );
-                let shouldPreventStateChange = this.checkShouldPreventStateChange(transitionInfo);
-                if (shouldPreventStateChange) {
-                    if (!transitionInfo.leavingState.startsWith('app.gttype.gttypeuiconfig') || !this.domain.saveDataWarningModalActive) {
-                        this.domain.saveDataWarningModalActive = true;
-                        this.showWarningMessage("SAVE_DATA_WARNING").then(() => {
-                            this.domain.saveDataWarningModalActive = false
-                        });
-                    }
-                    return false;
-                }
-            }
-            break;
-        }
-        return true;
     }
 }

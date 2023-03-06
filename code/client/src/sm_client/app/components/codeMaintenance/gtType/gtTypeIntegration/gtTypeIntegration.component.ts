@@ -13,7 +13,6 @@ import { GtTypeService } from '../gtType.service';
     templateUrl: './gtTypeIntegration.html'
   })
 export class GtTypeIntegration extends GtTypeCommonController implements OnInit, OnDestroy  {
-    // nmpOptions: string[];
     screenIsViewOnly: boolean;
 
    constructor(domain: GtTypeDomain, public tipSharedService: TipSharedService, 
@@ -23,13 +22,7 @@ export class GtTypeIntegration extends GtTypeCommonController implements OnInit,
 
     ngOnInit(): void {
         super.onInit();
-        // this.nmpOptions = [ 'N', 'M', 'P' ];
-        // this.statusOptions = [ 'NEW', 'SPR', 'WCA', 'WPD', 'WD', 'WA', 'WCL' ];
         this.manageScreenAccess();
-
-        this.subscribeToEventQueueService(this.domain, "LANGUAGE_READY", () => {
-            this.vari = this.dataService.returnLanguage();
-        });
 		this.subscribeToEventQueueService(this.domain, "RECORD_CHANGED", () => {
             this.manageScreenAccess();
         });

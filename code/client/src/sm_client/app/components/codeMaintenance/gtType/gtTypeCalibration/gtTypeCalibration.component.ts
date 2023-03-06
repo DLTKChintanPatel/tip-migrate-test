@@ -18,7 +18,6 @@ export class GtTypeCalibration extends  GtTypeCommonController implements OnInit
     nmpOptions: { id: string; name: string; }[];
     cdbOptions: { id: string; name: string; }[];
     
-    
 	constructor(domain: GtTypeDomain, public tipSharedService: TipSharedService, 
        private gtTypeCalibrationService: GtTypeCalibrationService, gtTypeService: GtTypeService) {
 			super("gtTypeCalibration", domain, tipSharedService, gtTypeService);
@@ -59,10 +58,6 @@ export class GtTypeCalibration extends  GtTypeCommonController implements OnInit
         super.onInit();
         this.manageScreenAccess();
         this.loadCommentData(this.domain.gtType);
-
-        this.subscribeToEventQueueService(this.domain, "LANGUAGE_READY", () => {
-            this.vari = this.dataService.returnLanguage();
-        });
 		this.subscribeToEventQueueService(this.domain, "RECORD_CHANGED", () => {
             this.manageScreenAccess();
             this.loadCommentData(this.domain.gtType);
@@ -71,7 +66,7 @@ export class GtTypeCalibration extends  GtTypeCommonController implements OnInit
             this.manageScreenAccess();
             this.loadCommentData(this.domain.gtType);
         });
-		this.subscribeToEventQueueService(this.domain, "SAVE_DATA", () => {
+		this.subscribeToEventQueueService(this.domain, "SAVE_CONFIGURATION", () => {
             this.manageScreenAccess();
             this.loadCommentData(this.domain.gtType);
         });
@@ -87,11 +82,11 @@ export class GtTypeCalibration extends  GtTypeCommonController implements OnInit
     }
 
     loadCommentData(gtType: ExtendedGtType): void {
-        if (gtType && gtType.commentsMtsn > 0) {
+        if (gtType && gtType.certReportMtsn > 0) {
             let memoRequestDto = {
                 "moduleType":   "GT",
                 "rStatus":      "A",
-                "mtsn":         gtType.commentsMtsn,
+                "mtsn":         gtType.certReportMtsn,
                 "businessUnit": gtType.businessUnit
             };
             if ( memoRequestDto.mtsn != null && memoRequestDto.mtsn != 0 ) {

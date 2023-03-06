@@ -91,11 +91,6 @@ export class GtTypeHistoryService {
                 "dataField": 'lockNextCalDate',
                 "caption":   lang['DATE_CALIBRATION_EDITED']
             },
-            // {
-            //     "alignment": 'center',
-            //     "dataField": 'dfltNumInvTrans',
-            //     "caption":   lang['DFLT_NUM_INV_TRANS']
-            // },
             {
                 "alignment": 'center',
                 "dataField": 'calLabelPrint',

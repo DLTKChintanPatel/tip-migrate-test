@@ -2,8 +2,6 @@ import { NgModule } from "@angular/core";
 import { CommonModule } from "@angular/common";
 import { FormsModule } from '@angular/forms';
 import { UIRouterModule } from "@uirouter/angular";
-
-import { LoginIdFindFormModule } from "../../../common/findFormAngular/loginIdFindForm/loginIdFindForm.module";
 import { NotificationTemplateFindFormModule } from "../../../common/findFormAngular/notificationTemplateFindForm/notificationTemplateFindForm.module";
 import { GtTypeActivation }  from './gtTypeActivation.component';
 import { gtTypeActivationState } from './gtTypeActivation.state';
@@ -16,7 +14,6 @@ import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttrib
     FormsModule,
     BrowserModule,
     NotificationTemplateFindFormModule,
-    LoginIdFindFormModule,
     TipAttributeDirectivesModule,
     UIRouterModule.forChild({
       states: [

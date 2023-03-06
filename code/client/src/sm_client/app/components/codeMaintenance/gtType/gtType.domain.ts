@@ -19,8 +19,10 @@ export interface ExtendedGtType extends Omit<GtType, "revisionDate"> {
     revisionDate?: string|Date;
     requireCompleteCmRecord?: string;
     isAttachmentModified?: string;
-    isCommentRevised?: string;
-    commentsStringMtsn?: string;
+    commentsTextEdited?: boolean;
+    commentsText?: string;
+    certReportTextEdited?: boolean;
+    certReportText?: string;
     gtTypeExt?: GtTypeExt
 }
 
@@ -338,7 +340,7 @@ export class GtTypeDomain extends EventQueueService<NcTypeDomainEventTypes, any>
             "historyDuration":            0,
             "invokeTraceControl":         "N",
             "isAttachmentModified":       "F",
-            "isCommentRevised":           "F",
+            "commentsTextEdited":         false,
             "locationValidate":           "O",
             "lockBuyerFld":               "F",
             "lockCalDueInSup":            "F",

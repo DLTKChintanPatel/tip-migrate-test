@@ -154,25 +154,4 @@ export class GtTypeList extends GtTypeCommonController implements OnInit, OnDest
         this.screenIsViewOnly = super.manageScreenAccess();
         return this.screenIsViewOnly;
     }
-
-    // getDispositionCodes() {
-    //     if (this.domain.gtType && this.domain.gtType.typeCode) {
-    //         let params = {
-    //             gtType:       this.domain.gtType.typeCode,
-    //             businessUnit: this.domain.gtType.businessUnit,
-    //         };
-    //         return firstValueFrom(this.gtTypeListService.getDispositionCodeListForGTType(params))
-    //             .then(data =>{
-    //                 if (data.message) {
-    //                     let warningMessage = data.message;
-    //                     this.messageDialogBoxService.show(this.enums.MESSAGE_DIALOG_BOX.OK, warningMessage);
-    //                 } else {
-    //                     this.domain.dispositionCodeList = data.gNcTypeToDispCodeList ? data.gNcTypeToDispCodeList : (data.gDispCodes ? data.gDispCodes : []);
-    //                 }
-    //                 return Promise.resolve([]);
-    //             });
-    //     } else {
-    //         return Promise.resolve([]);
-    //     }
-    // }
 }
