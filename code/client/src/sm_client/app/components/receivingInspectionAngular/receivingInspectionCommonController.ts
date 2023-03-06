@@ -4,7 +4,7 @@ import $log from 'hlog';
 import ComponentController from '../components.controller';
 import { openDataSegmentFindForm } from './../common/dataSegmentFindForm/dataSegmentFindForm.controller';
 import { openEmailReport } from './../common/emailReport/emailReport.controller';
-import { downloadFileFromServer } from '../common/downloadFile/downloadFile.controller';
+//import { downloadFileFromServer } from '../common/downloadFile/downloadFile.controller';
 import { NotificationService } from '../../common/notification/notification.svc';
 import { ReceivingInspectionService } from './receivingInspection.service';
 import { ReceivingInspectionDomain } from './receivingInspection.domain';
@@ -18,46 +18,53 @@ import { TipQaUiElement } from '../tipBasicComponents/tip-qa-ui/tip-qa-ui.types'
 import { uiLayoutUtils } from '../../utils/uiLayoutUtils';
 import { TipGridConfig } from '../tipBasicComponents/grid/grid.types';
 import { firstValueFrom } from '../../utils/observableUtils';
+import { pwAdminRequestDTO } from '../../common/dataservice/dto/pwAdminRequestDTO.model';
+import { RiTransactDTO } from '../../common/dataservice/dto/riTransactDTO.model';
+import { PartStatusResponseDTO } from '../../common/dataservice/dto/partStatusResponseDTO.model';
+import { RiClauseDTO } from '../../common/dataservice/dto/riClauseDTO.model';
+import { RiPoLineItem } from '../../common/dataservice/domain/riPoLineItem.model';
 
- export class ReceivingInspectionCommonController extends BaseComponentController implements OnInit, OnDestroy {
+ export class ReceivingInspectionCommonController extends BaseComponentController{
     loading: boolean;
+   //$q: any;
     partNumberMRUValues:any;
     canCreateSiModule: boolean;
     canCreateSiSetup: boolean;
     isCustomElementUpdated: boolean;
     saveFunction: Function;
-    transactList: any[];
-    siteCodes: any[];
-    userAcceptedWarnings: any;
+    transactList: RiTransactDTO[];
+    siteCodes: string[];
+    userAcceptedWarnings: string[];
     reinspectionConfirmed: any;
     validData: boolean;
     confirmMessage: string;
     messageKey: string;
     processReport: any;
     detailedMeasurementDisable: boolean;
-    srPartStatusData: any;
-    hasCustomElement: any;
+    srPartStatusData: PartStatusResponseDTO;
+    hasCustomElement: boolean;
     customDataDivArray: any;
     isFromRiUIConfig: boolean;
     criticalView: TipQaUiElement[] = [];
     RIDrawerView: TipQaUiElement[] = [];
     performNextStep: any;
     isModifyKeyDataOkClicked: boolean;
-    keyDataOriginalData: any[];
+    keyDataOriginalData: RiTransactDTO[];
     previewCriteriaFields: any;
     fromKeyData: boolean;
     purchasingDetailsConfig: TipGridConfig<any>;
-    clauseList: any[];
-    riPoLineItem: any;
+    clauseList: RiClauseDTO[];
+    riPoLineItem: RiPoLineItem;
     disableAttachSettings: any;
     poLineAttachSettings: any;
     clauseAttachSettings: any;
     clauseIdNotesText: any;
+    saveKeyDataToDbFunction: Function;
   
     poLineText: any;
     poLineHeaderText: any;
 
-    constructor( name: string,public receivingInspectionService: ReceivingInspectionService,  public domain: ReceivingInspectionDomain, public notificationService: NotificationService, public tipSharedService: TipSharedService) {
+    constructor( name: string, public receivingInspectionService: ReceivingInspectionService,  public domain: ReceivingInspectionDomain, public notificationService: NotificationService, public tipSharedService: TipSharedService) {
         super(name,  tipSharedService.dataService, tipSharedService.uiRouter, domain, tipSharedService);
        
         if (!this.domain.startMs) {
@@ -99,9 +106,10 @@ import { firstValueFrom } from '../../utils/observableUtils';
         this.domain.readOnlyRiRecord = this.isReadOnlyInspectionRecord();
 
         if (this.objectIsEmpty(this.domain.riSetup)) {
-            if (loadRiSetupData) {
-                this.riSetupData();
-            }
+            //todo
+            //if (loadRiSetupData) {
+               // this.riSetupData();
+           // }
         } else {
             this.canCreateSiSetup = this.domain.riSetup.activateSrcInsp == 'T';
         }
@@ -115,12 +123,7 @@ import { firstValueFrom } from '../../utils/observableUtils';
         super.activate();
         this.validateUnAuthorizedAccess("RIfrmRIInspect2");
     }
-     ngOnInit(): void {
-         throw new Error('Method not implemented.');
-     }
-     ngOnDestroy(): void {
-         throw new Error('Method not implemented.');
-     }
+    
 
     // checkAssignTraceCodesActive() {
     //     return this.$q((resolve, reject) => {
@@ -202,14 +205,14 @@ import { firstValueFrom } from '../../utils/observableUtils';
         });
         uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(this.criticalView);
     }
-
+//todo
     /**Called when user click on Add Data segment from NC Type setup */
-    addDataSegment() {
-        let findFormParams = {
-            "appliesTo": "RI"
-        };
-        openDataSegmentFindForm(this, false, findFormParams, this.timeout);
-    }
+    // addDataSegment() {
+    //     let findFormParams = {
+    //         "appliesTo": "RI"
+    //     };
+    //     openDataSegmentFindForm(this, false, findFormParams, this.timeout);
+    // }
 
     /**Called when user click on Ok button in data segment find form*/
     dataSegmentFindFormGridClickOK(selectedRow) {
@@ -227,12 +230,13 @@ import { firstValueFrom } from '../../utils/observableUtils';
                     this.domain.lookUpUIElementById[newElementToAdd.id] = newElementToAdd;
                     this.hasCustomElement = true;
                     this.isCustomElementUpdated = true;
+                    //todo
                     if (this.name == "receivingInspectionIdentification") {
-                        this.updateRIIdentification(this);
+                        //this.updateRIIdentification(this);
                     } else if (this.name == "nonTraceableResultRI") {
-                        this.updateRINonTraceResult(this);
+                       // this.updateRINonTraceResult(this);
                     } else if (this.name == "traceableResultRI") {
-                        this.updateRITraceResult(this);
+                       // this.updateRITraceResult(this);
                     }
                 }
             }
@@ -280,7 +284,8 @@ import { firstValueFrom } from '../../utils/observableUtils';
         if (this.isFromRiUIConfig) {
             elementToView.typeCodeSetup = true;
             elementToView.typeCodeChangeEvent = () => {
-                this.updateRiSetup(this);
+                //todo
+                //this.updateRiSetup(this);
             };
         }
 
@@ -386,7 +391,9 @@ import { firstValueFrom } from '../../utils/observableUtils';
                 }
             });
         } else {
-            return this.$q.resolve([]);
+            //turn this.$q.resolve([]);
+            //todo
+            return new Promise<any> ((resolve)=>{ resolve([])})
         }
     }
 
@@ -505,9 +512,9 @@ import { firstValueFrom } from '../../utils/observableUtils';
             "rStatus":      'A',
             "mtsn":         mtsn
         };
-        return this.dataService.getMemoText( riParams ).then( data => {
-            if ( data.data ) {
-                return data.data;
+        return this.receivingInspectionService.getMemoText( riParams ).subscribe( data => {
+            if ( data ) {
+                return data;
             }
         } );
     }
@@ -674,35 +681,35 @@ import { firstValueFrom } from '../../utils/observableUtils';
         let params = {
             "businessUnit": this.userData.businessUnit
         };
-        this.dataService.getSIConfig(params)
-            .then(result => {
-                if (result.data.message) {
+        this.receivingInspectionService.getSIConfig(params)
+            .subscribe(result => {
+                if (result.message) {
                     this.tipSharedService.uiRouter.stateService.go('error', {
-                        "data": result.data.message
+                        "data": result.message
                     });
                 } else {
-                    this.domain.setRiSetup(result.data.riSetup);
-                    this.canCreateSiSetup = result.data.riSetup.activateSrcInsp == 'T';
+                    this.domain.setRiSetup(result.riSetup);
+                    this.canCreateSiSetup = result.riSetup.activateSrcInsp == 'T';
                 }
             });
     }
 
     getPwAdmin() {
-        let params = {
+        let params: pwAdminRequestDTO = {
             "loginId":      this.userData.loginId,
             "businessUnit": this.userData.businessUnit
         };
 
-        return this.dataService.getSiPwAdmin(params)
-            .then(data => {
+        return this.receivingInspectionService.getSiPwAdmin(params)
+            .subscribe(data => {
                 $log.info('get pwadmin: ', data);
-                if (data.data.message) {
+                if (data.message) {
                     this.tipSharedService.uiRouter.stateService.go('error', {
                         "data": this.getVariMessage(data.message)
                     });
                 } else {
-                    this.domain.setRiPwAdmin(data.data.riPwAdmin);
-                    this.canCreateSiModule = (data.data.riPwAdmin && data.data.riPwAdmin.recordSourceInsp == 'T');
+                    this.domain.setRiPwAdmin(data.riPwAdmin);
+                    this.canCreateSiModule = (data.riPwAdmin && data.riPwAdmin.recordSourceInsp == 'T');
                 }
             });
     }
@@ -753,7 +760,9 @@ import { firstValueFrom } from '../../utils/observableUtils';
                 "lockSN":       risn,
                 "moduleCode":   "RI"
             };
-            this.dataService.unLockRecord( params, cleanup, hideLoadPanel );
+            //todo
+           // this.receivingInspectionService.unLockRecord( params, cleanup, hideLoadPanel );
+           this.receivingInspectionService.unLockRecord( params, cleanup );
             this.updateLockStatus(0, false);
         }
     }
@@ -766,29 +775,29 @@ import { firstValueFrom } from '../../utils/observableUtils';
                 "lockSN":       lockSn,
                 "moduleCode":   "RI"
             };
-            return this.dataService.lockRecord(params).then( result => {
-                if (result && result.data && result.data.lockStatus) {
-                    if ( result.data.lockStatus.lockedBy == this.userData.loginId) {
-                        this.domain.recordLockStatusMessage = this.generateRecordLockInfoMessage(result.data.lockStatus);
-                        if (result.data.lockStatus.lockedInOtherSession === 'T') {
+            return firstValueFrom(this.receivingInspectionService.lockRecord(params)).then( result => {
+                if (result && result && result.lockStatus) {
+                    if ( result.lockStatus.lockedBy == this.userData.loginId) {
+                        this.domain.recordLockStatusMessage = this.generateRecordLockInfoMessage(result.lockStatus);
+                        if (result.lockStatus.lockedInOtherSession === 'T') {
                             return this.tipSharedService.messageDialogBoxAngularService.show("LOCKED_BY_SAME_USER_IN_OTHER_SESSION_DO_YOU_WANT_TO_CONTINUE", this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                                     return this.updateRecordLockWithNewSession("RI", lockSn).then(() => {
-                                        return result.data.lockStatus;
+                                        return result.lockStatus;
                                     });
                                 } else {
                                     this.updateLockStatus(0, true);
                                 }
-                                return result.data.lockStatus;
+                                return result.lockStatus;
                             });
                         } else {
                             this.updateLockStatus(lockSn, false);
                         }
                     } else {
-                        this.domain.recordLockStatusMessage = this.generateRecordLockInfoMessage(result.data.lockStatus);
+                        this.domain.recordLockStatusMessage = this.generateRecordLockInfoMessage(result.lockStatus);
                         this.updateLockStatus(0, true);
                     }
-                    return result.data.lockStatus;
+                    return result.lockStatus;
                 }
 
                 return null;
@@ -805,23 +814,23 @@ import { firstValueFrom } from '../../utils/observableUtils';
             "lockSN":       lockSn,
             "moduleCode":   "RI"
         };
-        return this.dataService.recordLockStatus(params).then( result => {
-            if (result && result.data) {
-                if ( result.data.isLocked && result.data.lockedBy != this.userData.loginId) {
-                    this.domain.recordLockStatusMessage = this.generateRecordLockInfoMessage(result.data);
+        return this.receivingInspectionService.recordLockStatus(params).subscribe( result => {
+            if (result && result) {
+                if ( result.isLocked && result.lockedBy != this.userData.loginId) {
+                    this.domain.recordLockStatusMessage = this.generateRecordLockInfoMessage(result);
                     this.updateLockStatus(0, true);
-                } else if ( result.data.isLocked && result.data.lockedBy == this.userData.loginId) {
-                    this.domain.recordLockStatusMessage = this.generateRecordLockInfoMessage(result.data);
-                    if (result.data.lockedInOtherSession === 'T') {
+                } else if ( result.isLocked && result.lockedBy == this.userData.loginId) {
+                    this.domain.recordLockStatusMessage = this.generateRecordLockInfoMessage(result);
+                    if (result.lockedInOtherSession === 'T') {
                         return this.tipSharedService.messageDialogBoxAngularService.show("LOCKED_BY_SAME_USER_IN_OTHER_SESSION_DO_YOU_WANT_TO_CONTINUE", this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                             if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                                 return this.updateRecordLockWithNewSession("RI", lockSn).then(() => {
-                                    return result.data;
+                                    return result;
                                 });
                             } else {
                                 this.updateLockStatus(0, true);
                             }
-                            return result.data;
+                            return result;
                         });
                     } else {
                         this.updateLockStatus(lockSn, false);
@@ -829,7 +838,7 @@ import { firstValueFrom } from '../../utils/observableUtils';
                 } else {
                     this.updateLockStatus(0, false);
                 }
-                return result.data;
+                return result;
             }
             return null;
         });
@@ -1156,21 +1165,7 @@ import { firstValueFrom } from '../../utils/observableUtils';
         return isTracebleRI;
     }
 
-    openReportModal() {
-        this.processReport = {
-            'reportOption':               'selectedCurRi',
-            'measurements':               'printWithCriteria',
-            'includeDetailedMeasurement': true,
-            'includeInspectionCriteria':  true,
-            'includePurchasingDetail':    false,
-            'includeToolNumbersList':     true,
-            'includeImageOnHeader':       true,
-            'printRelatedAttachments':    false,
-            'printBarcodeForEachSN':      false,
-            'showSqlQueryOnReport':       false
-        };
-        angular.element('#RiProcessReportModal').modal('show');
-    }
+   
 
     includeInspectionCriteriaChanged() {
         if (this.processReport.includeInspectionCriteria == false) {
@@ -1181,14 +1176,7 @@ import { firstValueFrom } from '../../utils/observableUtils';
         }
     }
 
-    downloadReport() {
-        if (this.validateRequestData()) {
-            let fields = this.prepParamsForReport();
-            if (fields.risnList && fields.risnList > 0) {
-                downloadFileFromServer('POST', 'ri/getRiReport', fields);
-            }
-        }
-    }
+  
 
     validateRequestData() {
         let isValid = true;
@@ -1260,8 +1248,8 @@ import { firstValueFrom } from '../../utils/observableUtils';
             "supplierNumber": this.domain.currentSelectedRI.supplier,
             "siteCode":       this.domain.currentSelectedRI.siteCode,
         };
-        return this.receivingInspectionService.getPartStatusRecord(partStatusRequestDTO)
-            .subscribe(data => {
+        return firstValueFrom(this.receivingInspectionService.getPartStatusRecord(partStatusRequestDTO))
+            .then(data => {
                 if (data.message) {
                     let msg = data.message;
                     this.showWarningMessage(msg, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -1308,8 +1296,8 @@ import { firstValueFrom } from '../../utils/observableUtils';
                         "businessUnit": critBU
                     }
                 };
-                this.dataService.getRiInstructionMemoText(riMemoTextRequestDTO).then(data => {
-                    data = data.data;
+                this.receivingInspectionService.getRiInstructionMemoText(riMemoTextRequestDTO).subscribe(data => {
+                    data = data;
                     if (data.message) {
                         rej(this.getVariMessage(data.message));
                     } else {
@@ -1375,13 +1363,13 @@ import { firstValueFrom } from '../../utils/observableUtils';
             "moduleCode":   moduleCode
         };
 
-        return this.dataService.updateRecordLockWithNewSession(params).then(data => {
-            if (data && data.data) {
-                if (data.data.message) {
-                    this.warningMessage = this.vari[0][data.data.message] ? this.vari[0][data.data.message] : data.data.message;
+        return firstValueFrom(this.receivingInspectionService.updateRecordLockWithNewSession(params)).then(data => {
+            if (data && data) {
+                if (data.message) {
+                    this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                    this.tipSharedService.messageDialogBoxAngularService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                } else if (data.data.recordLock) {
-                    this.updateLockStatus(data.data.recordLock.lockSn);
+                } else if (data.recordLock) {
+                    this.updateLockStatus(data.recordLock.lockSn);
                 }
             }
         });
@@ -1402,8 +1390,8 @@ import { firstValueFrom } from '../../utils/observableUtils';
             "loginId":      this.userData.loginId,
             "businessUnit": this.userData.businessUnit
         };
-        this.dataService.getRiPwAdmin(params).then(data => {
-            data = data.data;
+        this.receivingInspectionService.getRiPwAdmin(params).subscribe(data => {
+            data = data;
             if (data.message) {
                 let message = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                this.tipSharedService.messageDialogBoxAngularService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -1437,8 +1425,8 @@ import { firstValueFrom } from '../../utils/observableUtils';
         if (element.elementType == 'datetimewithstamp') {
             if (!element.dataSource[element.bindValue]) {
                 //Stamp
-                this.dataService.getCurrentDBTime().then(result => {
-                    element.dataSource[element.bindValue] = frmtDateToDate(result.data.currentDate, true);
+                this.receivingInspectionService.getCurrentDBTime().subscribe(result => {
+                    element.dataSource[element.bindValue] = frmtDateToDate(result.currentDate, true);
                     this.domain.dispatchEvent('CUSTOM_DATE_TIME_MODIFIED');
                 });
             } else {

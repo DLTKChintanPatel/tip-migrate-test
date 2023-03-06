@@ -2311,6 +2311,9 @@ import { RiMasterSaveRequestDTO } from './dto/riMasterSaveRequestDTO.model';
 import { AssociatedInventoryResponseDTO } from './dto/associatedInventoryResponseDTO.model';
 import { PartStatusRequestDTO } from './dto/partStatusRequestDTO.model';
 import { PartStatusResponseDTO } from './dto/partStatusResponseDTO.model';
+import { UpdateAssociatedInventoriesRequestDTO } from './dto/updateAssociatedInventoriesRequestDTO.model';
+import { UpdateSiRecordTotalQtyRequestDTO } from './dto/updateSiRecordTotalQtyRequestDTO.model';
+import { RiSkipLotRequestDTO } from './dto/riSkipLotRequestDTO.model';
 
 
 const HTTP = new WeakMap();
@@ -9999,6 +10002,18 @@ export class AngularDataService {
         return this.doPut<PartStatusResponseDTO>('sm/getPartStatusRecord', params);
     }
 
+    updateAssociatedInventories(params: UpdateAssociatedInventoriesRequestDTO) {
+        return this.doPut<BaseDTO>("ri/updateAssociatedInventories", params);
+    }
+
+    updateSiRecordTotalQty(params: UpdateSiRecordTotalQtyRequestDTO) {
+        return this.doPut<BaseDTO>('ri/updateSiRecordTotalQty', params);
+    }
+
+    
+    skipRiInspect(params: RiSkipLotRequestDTO) {
+        return this.doPut<RIIdentificationRecordDTO>("ri/skipRiInspect", params);
+    }
 
 
 }

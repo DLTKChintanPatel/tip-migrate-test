@@ -4,6 +4,7 @@ import { Injectable } from '@angular/core';
 import $log from 'hlog';
 import lodash from 'lodash';
 import { EventQueueService } from '../../appEvent/event.queue.service';
+import { RiTransactDTO } from '../../common/dataservice/dto/riTransactDTO.model';
 import { LazyLoadedChildHelper } from '../../sharedTools/LazyLoadedChildHelper';
 import { CommodityFindFormComponent } from '../common/findFormAngular/commodityFindForm/commodityFindForm.component';
 import { CustomerFindFormComponent } from '../common/findFormAngular/customerFindForm/customerFindForm.component';
@@ -17,7 +18,9 @@ import { WarehouseFindFormComponent } from '../common/findFormAngular/warehouseF
 
 export type ReceivingInspectionDomainEventTypes = "CUSTOM_DATE_TIME_MODIFIED" | "RECEIVING_INSPECTION_RECORD_CHANGED" 
 | "SAVE_RECEIVING_INSPECTION_CHANGES" | "CANCEL_RECEIVING_INSPECTION_CHANGES" | "ADD_SI_RECORD" | "RELOAD_PREVIEW_CRITERIA_TAB" | "RECEIVING_INSPECTION_INITIALIZE_LAYOUT";
-
+export interface keyDataType extends RiTransactDTO{
+    fromHost?: boolean;
+}
 @Injectable({
     providedIn: 'root',
   })
@@ -94,6 +97,13 @@ export class ReceivingInspectionDomain extends EventQueueService<ReceivingInspec
         //AssociatedSubTierSupplier Modal
         riAssociatedSubTierSuppliersGridData : any[];
         currentSelectedAssociatedSubTierSuppliers : any[];
+
+
+       //keyData grid
+            keyDataCurrentData: keyDataType[];
+            currentKeyDataResults: keyDataType[];
+            currentSelectedKeyData: keyDataType;
+            currentSelectedKeyDataIndex: number;
 
 
 
@@ -266,6 +276,36 @@ export class ReceivingInspectionDomain extends EventQueueService<ReceivingInspec
     }
 
     
+    getOriginalKeyDataGridResult(){
+        this.keyDataCurrentData
+    }
+
+    getCurrentKeyDataGridResult(){
+        this.currentKeyDataResults;
+    }
+
+    getCurrentKeyData(){
+        this.currentSelectedKeyData;
+    }
+
+    getCurrentKeyDataIndex(){
+        this.currentSelectedKeyDataIndex;
+    }
+
+    setCurrentKeyDataGridResult(data): void{    
+        this.currentKeyDataResults= data;
+    }
+
+    setCurrentKeyData(data): void{
+        this.currentSelectedKeyData = data;
+    }
+
+    setCurrentKeyDataIndex(index): void{
+        this. currentSelectedKeyDataIndex= index;
+    }
+
+  
+   
 
    
 }

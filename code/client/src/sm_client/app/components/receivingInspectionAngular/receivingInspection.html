@@ -499,6 +499,7 @@
                 <div class="row">
                     <div class="col-xs-12">
                         <tip-grid-angular
+                            #purchasingDetails
                             [gridContainer]="RIPurchasingDetailsGridContainer"
                             [gridConfig]="purchasingDetailsConfig"
                             [results]="clauseList">
@@ -510,14 +511,23 @@
                         <div class="row">
                             <div class="col-sm-12">
                                 <label>{{ vari[0].CLAUSE_ID_NOTES }}</label>
-                                <div id="clauseIdNotesContainer" dx-html-editor="getEditorConfigClauseNote()"
-                                (focus)="helpModalListener(vari[0].CLAUSE_ID_NOTES, 'Clause_ID_Notes', 'cfcb078ef12299e0dfd6f910ae595b594f321f1e8eacccdf8a31d2aca52da82b:23')"></div>
+                                <div id="clauseIdNotesContainer"> 
+                                    <dx-html-editor
+                                    #ClauseNoteEditor
+                                    [(value)] = "clauseIdNotesText"
+                                    [readOnly] = "true"
+                                    (onFocusIn)="helpModalListener(vari[0].CLAUSE_ID_NOTES, 'Clause_ID_Notes',)"></dx-html-editor>
+                                </div>
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-sm-12" style="height:24px;">
-                                <attachmentbar class="dropdown" settings="clauseAttachSettings"
-                                (focus)="helpModalListener(vari[0].CLAUSE_ID_NOTES, 'Clause_ID_Notes', 'cfcb078ef12299e0dfd6f910ae595b594f321f1e8eacccdf8a31d2aca52da82b:24')"></attachmentbar>
+                                <tip-attachment-bar
+                                #ClauseIdNotesAttachmentbar 
+                                class="dropdown" 
+                                [vari]="vari"
+                                [(settings)]="clauseAttachSettings"
+                                ></tip-attachment-bar>
                             </div>
                         </div>
                     </div>
@@ -527,14 +537,23 @@
                         <div class="row">
                             <div class="col-sm-12">
                                 <label>{{ vari[0].PURCHASE_ORDER_LINE_NOTES }}</label>
-                                <div id="poLineNotesContainer" dx-html-editor="getEditorConfigLineNotes()"
-                                (focus)="helpModalListener(vari[0].PURCHASE_ORDER_LINE_NOTES, 'Notes', 'cfcb078ef12299e0dfd6f910ae595b594f321f1e8eacccdf8a31d2aca52da82b:25')" ></div>
+                                <div id="poLineNotesContainer">
+                                    <dx-html-editor
+                                    #poLineTextEditor
+                                    [(value)] = "poLineText"
+                                    [readOnly] = "true"
+                                    (onFocusIn)="helpModalListener(vari[0].PURCHASE_ORDER_LINE_NOTES, 'Notes')" ></dx-html-editor>
+                                </div>
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-sm-12" style="height:24px;">
-                                <attachmentbar class="dropdown" settings="poLineAttachSettings"
-                                (focus)="helpModalListener(vari[0].PURCHASE_ORDER_LINE_NOTES, 'Notes', 'cfcb078ef12299e0dfd6f910ae595b594f321f1e8eacccdf8a31d2aca52da82b:26')" ></attachmentbar>
+                                <tip-attachment-bar
+                                #poLineAttachmentbar
+                                class="dropdown"
+                                [vari]="vari"
+                                [(settings)]="poLineAttachSettings"
+                                 ></tip-attachment-bar>
                             </div>
                         </div>
                     </div>
@@ -544,14 +563,23 @@
                         <div class="row">
                             <div class="col-sm-12">
                                 <label>{{ vari[0].PURCHASE_ORDER_HEADER_NOTES }}</label>
-                                <div id="poLineHeaderNotesContainer" dx-html-editor="getEditorConfigHeaderNotes()"
-                                (focus)="helpModalListener(vari[0].PURCHASE_ORDER_HEADER_NOTES, 'Notes', 'cfcb078ef12299e0dfd6f910ae595b594f321f1e8eacccdf8a31d2aca52da82b:27')" ></div>
+                                <div id="poLineHeaderNotesContainer" >
+                                <dx-html-editor
+                                #poLineHeaderTextEditor
+                                #poLineHeaderTextAttachmentbar
+                                [(value)] = " poLineHeaderText"
+                                [readOnly] = "true"
+                                (onFocusIn)="helpModalListener(vari[0].PURCHASE_ORDER_HEADER_NOTES, 'Notes')"></dx-html-editor>
+                                </div>
                             </div>
                         </div>
                     <div class="row">
                             <div class="col-sm-12" style="height:24px;">
-                                <attachmentbar class="dropdown" settings="disableAttachSettings"
-                                (focus)="helpModalListener(vari[0].PURCHASE_ORDER_HEADER_NOTES, 'Notes', 'cfcb078ef12299e0dfd6f910ae595b594f321f1e8eacccdf8a31d2aca52da82b:28')" ></attachmentbar>
+                                <tip-attachment-bar 
+                                class="dropdown" 
+                                [(settings)]="disableAttachSettings"
+                                [vari]="vari"
+                                ></tip-attachment-bar>
                             </div>
                         </div>
                     </div>
@@ -625,10 +653,13 @@
                 </div>
                 <div class="row">
                     <tip-grid-angular
+                     #keyDataGrid
                      [gridContainer]="keyDataGridContainer" 
                      [gridconfig]="keyDataGridConfig" 
                      [results]="keyDataCurrentData"
                      [lang]="vari[0]"
+                     [templates]="[
+                     {templateName: 'manufacturerViewTemplate', template: manufacturerViewTemplate} ]"
                     >
                     </tip-grid-angular>
                 </div>
@@ -659,6 +690,7 @@
             </div>
             <div class="modal-body">
                 <tip-grid-angular 
+                #invalidInventoryGrid
                 [gridContainer]="invalidInventoryListGridContainer" 
                 [gridConfig]="invalidInventoryGridConfig"
                 [results]="invalidInventories">
@@ -677,7 +709,7 @@
                 <h5 class="modal-title text-center">{{vari[0].RI_PROCESS}}</h5>
                 <div class="modal-title text-right">
                     <button type="button" class="btn-sm" data-dismiss="modal">{{vari[0].CANCEL}}</button>
-                    <button type="button" style="margin-left: 10px;" class="btn btn-default" (click)="emailReport()"><i class="glyphicon glyphicon-envelope noMargin"></i></button></button>
+                    <button type="button" style="margin-left: 10px;" class="btn btn-default" (click)="emailReport()"><i class="glyphicon glyphicon-envelope noMargin"></i></button>
                     <button type="button" class="btn-sm btn-primary" (click)="downloadReport()"><i
                             class="glyphicon glyphicon-download-alt noMargin"></i></button>
                 </div>
@@ -848,6 +880,15 @@
         </div>
     </div>
 </div>
+
+
+<ng-template #manufacturerViewTemplate let-options="options">
+    <div class="cell-findform-editbox">
+        {{options.value}}
+        <i  class="fa fa-ellipsis-v pull-right"
+            (click)="openKeyDataManufacturerFindForm(options.rowIndex)"></i>
+    </div>
+</ng-template>
 
 <!-- <tipwarehousefindform lang="vari[0]" pagescope="vm" *ngIf="findFormLoaded.tipwarehousefindform"></tipwarehousefindform> -->
 <!-- <tippartnumberfindform lang="vari[0]" pagescope="vm" *ngIf="findFormLoaded.tippartnumberfindform"></tippartnumberfindform> -->
