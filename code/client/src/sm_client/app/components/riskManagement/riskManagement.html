@@ -176,16 +176,16 @@
 </div>
 
 <!-- RSK Process Print -->
-<!-- <div class="modal" id="processReport" tabindex="-1" role="dialog" data-backdrop="static">
+<div class="modal" id="processReport" tabindex="-1" role="dialog" data-backdrop="static">
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px; width: 1000px">
-        <div class="modal-content">
+        <div class="modal-content" *ngIf="processReport">
             <div class="modal-header">
                 <button type="button" class="close" data-dismiss="modal">&times;</button>
                 <h5 class="modal-title text-center">{{vari[0].RISK_MANAGEMENT_REPORT}}</h5>
                 <div class="modal-title text-right">
                     <button type="button" class="btn-sm" data-dismiss="modal">{{vari[0].CANCEL}}</button>
                     <button type="button" class="btn-sm btn-primary" [disabled]="(!reportTypeList || reportTypeList.length == 0 || !processReport.reportType) && processReport.reportOption != 'listOfAllRsk'"
-                    (click)="downloadReport('Report')"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>
+                    (click)="downloadReport()"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>
                 </div>
             </div>
             <div class="modal-body">
@@ -195,26 +195,26 @@
                             <legend class="scheduler-border">{{vari[0].REPORT_OPTION}}</legend>
                             <div class="row" style="margin-bottom:60px">
                                 <div class="col-sm-12">
-                                    <input type="radio" [(ngModel)]="processReport.reportOption" (ngModelChange)="rskReportOptionChanged()"
+                                    <input type="radio" [(ngModel)]="processReport.reportOption" (change)="rskReportOptionChanged()"
                                     value="selectedCurRsk" [disabled]="!domain.selectedRskListRow || !domain.selectedRskListRow.rsksn"/>
                                     <label>{{vari[0].PRINT_CURRENTLY_SELECTED_RSK_RECORD}}</label>
                                 </div>
                             </div>
                             <div class="row" style="margin-bottom:60px">
                                 <div class="col-sm-12">
-                                    <input type="radio" [(ngModel)]="processReport.reportOption" (ngModelChange)="rskReportOptionChanged()" value="listOfAllRsk"/>
+                                    <input type="radio" [(ngModel)]="processReport.reportOption" (change)="rskReportOptionChanged()" value="listOfAllRsk"/>
                                     <label>{{vari[0].PRINT_LIST_OF_ALL_RSK_RECORDS_IN_CURRENT_QUERY}}</label>
                                 </div>
                             </div>
                             <div class="row" style="margin-bottom:60px">
                                 <div class="col-sm-12">
-                                    <input type="radio" [(ngModel)]="processReport.reportOption" (ngModelChange)="rskReportOptionChanged()" value="allRskInCq"/>
+                                    <input type="radio" [(ngModel)]="processReport.reportOption" (change)="rskReportOptionChanged()" value="allRskInCq"/>
                                     <label>{{vari[0].PRINT_ALL_RSK_RECORDS_IN_CURRENT_QUERY}}</label>
                                 </div>
                             </div>
                             <div class="row" style="margin-bottom:5px">
                                 <div class="col-sm-12">
-                                    <input type="radio" [(ngModel)]="processReport.reportOption" (ngModelChange)="rskReportOptionChanged()"
+                                    <input type="radio" [(ngModel)]="processReport.reportOption" (change)="rskReportOptionChanged()"
                                     [disabled]="!domain.allSelectedRskListRows || domain.allSelectedRskListRows.length <= 0" value="selectedRsk"/>
                                     <label>{{vari[0].PRINT_SELECTED_RSK_RECORDS}}</label>
                                 </div>
@@ -228,7 +228,7 @@
                                     <label>{{vari[0].REPORT_SETUP_TYPE}}</label>
                                 </div>
                                 <div class="col-sm-6">
-                                    <select [disabled]="reportTypeDisable" class="form-control" [(ngModel)]="processReport.reportType" (ngModelChange)="ncProcessReportTypeChanged()">
+                                    <select [disabled]="reportTypeDisable" class="form-control" [(ngModel)]="processReport.reportType" (change)="rskProcessReportTypeChanged()">
                                         <option *ngFor="let type of reportTypeList" [value]="type">{{type}}</option>
                                     </select>
                                 </div>
@@ -263,10 +263,7 @@
             </div>
         </div>
     </div>
-</div> -->
-
-<!-- <tiprsksubscription lang='vari[0]' pagescope='vm' *ngIf="findFormLoaded.subscriptionPrompt"></tiprsksubscription> -->
-<!-- <rsk-status-presentation-modal lang="vari[0]"></rsk-status-presentation-modal> -->
+</div>
 
 <tip-reassignee-find-form *ngIf="reassignFindForm.componentLoaded" 
     [lang]="vari[0]"
@@ -280,3 +277,4 @@
 <tip-download-file [vari]="vari"></tip-download-file>
 <!-- Audit Trail modal -->
 <tip-audit-trail [vari]="vari" *ngIf="auditTrailComponent.componentLoaded"></tip-audit-trail>
+<tip-rsk-subscription [vari]="vari" *ngIf="rskSubscriptionComponent.componentLoaded"></tip-rsk-subscription>

@@ -36,6 +36,7 @@ import { ReassigneeFindFormComponent, ReassignFindFormReassignEvent } from "../c
 import { TipAttachmentBarComponent } from "../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import { RskTypeHist } from "../../common/dataservice/domain/rskTypeHist.model";
 import { ReassignRskRequestDTO } from "../../common/dataservice/dto/reassignRskRequestDTO.model";
+import { RskSubscriptionComponent } from "./rskSubscription/rsk-subscription.component";
 
 type ProcessReportOption = {
     reportType?: any;
@@ -90,6 +91,10 @@ export class RiskManagementComponent extends RiskManagementCommonController impl
     @ViewChild(TipInfoDrilldownComponent) set infoDrillDownInit(element: TipInfoDrilldownComponent) {
         this.infoDrillDown.componentSetter(element);
     }
+    rskSubscriptionComponent = new LazyLoadedChildHelper<RskSubscriptionComponent>();
+    @ViewChild(RskSubscriptionComponent) set cmSubscriptionComponentInit(element: RskSubscriptionComponent) {
+        this.rskSubscriptionComponent.componentSetter(element);
+    }
     constructor( public domain: RiskManagementDomain, public tipSharedService: TipSharedService,
         public notificationService: NotificationService, public riskManagementService: RiskManagementService) {
             super('riskmanagement', domain, tipSharedService, notificationService, riskManagementService);
@@ -133,7 +138,7 @@ export class RiskManagementComponent extends RiskManagementCommonController impl
     showRskAuditTrails(): void {
         this.auditTrailComponent.loadComponent()
             .then(element => {
-                element.showAuditTrail("RSK", this.domain.headerInfo.ncsn, this.domain.headerInfo.businessUnit)
+                element.showAuditTrail("RSK", this.domain.headerInfo.rsksn, this.domain.headerInfo.businessUnit)
             })
     }
 
@@ -313,7 +318,6 @@ export class RiskManagementComponent extends RiskManagementCommonController impl
             if (data.message) {
                 this.messageDialogBoxService.show(data.message, MESSAGE_DIALOG_BOX.OK);
             } else {
-                // deal with real result list here
                 let index = this.domain.originalRskGridData.indexOf(this.domain.selectedRskListRow);
                 if (index >= 0) {
                     this.domain.originalRskGridData.splice(index, 1);
@@ -334,13 +338,13 @@ export class RiskManagementComponent extends RiskManagementCommonController impl
     }
 
     saveChanges(): void {
-        //saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+        TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
             this.domain.dispatchEvent( this.BROADCAST_MESSAGES.SAVE_RSK );
-        //}); To-Do Add
+        });
     }
 
     cancelChanges(): void {
-        //cancelAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+        TipAttachmentBarComponent.cancelAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
             this.domain.setIsRskCreating(false);
             this.domain.setIsRskUpdating(false);
             if (!objectIsEmpty(this.domain.originalCurrentSelectedRow)) {
@@ -349,7 +353,7 @@ export class RiskManagementComponent extends RiskManagementCommonController impl
                 this.setRskDataInScreen(this.getEmptyRskData());
                 this.uiRouter.stateService.go('app.riskmanagement.rsklist');
             }
-        //});
+        });
     }
 
     allowPrintReport(): boolean {
@@ -431,7 +435,7 @@ export class RiskManagementComponent extends RiskManagementCommonController impl
                  || (this.processReport.reportType
                     && this.reportTypeList.indexOf(this.processReport.reportType) < 0)
             )) {
-            // this.processReport.reportType = this.reportTypeList[0];
+            this.processReport.reportType = this.reportTypeList[0];
         }
         this.rskProcessReportTypeChanged();
     }
@@ -507,20 +511,14 @@ export class RiskManagementComponent extends RiskManagementCommonController impl
     }
 
     openSubscriptionPromp() {
-        /* To-Do
-        this.findFormLoaded.subscriptionPrompt = true;
-        let params = {
-            "rsksn":                  this.domain.getRskRecord().rsksn,
-            "allowSubscribeOwnLogin": this.domain.rskPwadmin.allowSubscribeOwnLogin,
-            "allowSubscribeAllLogin": this.domain.rskPwadmin.allowSubscribeAllLogin,
-            "userHasEditAccess":      this.domain.userHasEditAccess,
-            "supplier":               this.domain.getRskRecord().rskSupplier,
-            "siteCode":               this.domain.getRskRecord().siteCode,
-            "supplierRestricted":     this.domain.supplierRestrictionObj.supplierRestricted
-        };
-        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
-            openRskSubscriptionPrompt(params);
-        }, 0);*/
+        this.rskSubscriptionComponent.loadComponent()
+            .then(element => {
+                element.openRskSubscriptionPrompt(
+                    this.domain.getRskRecord(),
+                    this.domain.rskPwadmin,
+                    this.domain.supplierRestrictionObj.supplierRestricted
+                );
+            });
     }
 
     /**Called when user click on Ok button in data segment find form*/

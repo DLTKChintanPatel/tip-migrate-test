@@ -18,10 +18,13 @@ import { RskClosureModule } from "./rskClosure/rskClosure.module";
 import { RskActionHistoryModule } from "./rskActionHistory/rskActionHistory.module";
 import { RskIdentificationModule } from "./rskIdentification/rskIdentification.module";
 import { ReassigneeFindFormModule } from "../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.module";
+import { FormsModule } from "@angular/forms";
+import { RskSubscriptionModule } from "./rskSubscription/rsk-subscription.module";
 
 @NgModule({
     imports: [
         CommonModule,
+        FormsModule,
         RskReportsModule,
         GridModule,
         TipInfoDrilldownModule,
@@ -37,6 +40,7 @@ import { ReassigneeFindFormModule } from "../common/findFormAngular/reassigneeFi
         RskApprovalsModule,
         RskClosureModule,
         RskActionHistoryModule,
+        RskSubscriptionModule,
         UIRouterModule.forChild({
             states: [
               riskManagementState

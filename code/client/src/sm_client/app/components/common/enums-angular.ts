@@ -1283,6 +1283,9 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   RISK_MANAGEMENT_LIST_GRID_GENERIC_NAME = "rskListGridGenericName",
   RISK_MANAGEMENT_PIVOT_CONTAINER = "riskManagementPivotContainer",
   RISK_MANAGEMENT_PIVOT_GENERIC_NAME = "riskManagementPivotGenName",
+  //CM Subscription Grid
+  RSK_SUBSCRIPTION_GRID_CONTAINER = "rskSubscriptionGridContainer",
+  RSK_SUBSCRIPTION_GRID_GENERIC_NAME = "rskSubscriptionGridGenericName",
   // RSK Type List
   RSK_TYPE_LIST_GRID_CONTAINER = "rskTypeListGridContainer",
   RSK_TYPE_LIST_GRID_GENERIC_NAME = "rskTypeListGridGenericName",
