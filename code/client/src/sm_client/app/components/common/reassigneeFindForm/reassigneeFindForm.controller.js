@@ -149,14 +149,14 @@ class ReassigneeFindFormController {
                         "siteCode":                   parentScope.reassignmentSiteCode,
                         "activateSupplierBySiteCode": this.userData.activateSupplierBySiteCode
                     };
-        
+
                     this.dataService.validateDocumentReassignmentUser(validationParams).then( data => {
                         if ( data.data.message ) {
                             this.warningMessage = data.data.message;
-                            angular.element('#warningMess').modal('show');
+                            angular.element('#warningMessReassignForm').modal('show');
                         } else if (!data.data.valid) {
                             this.warningMessage = this.vari[0].INVALID_REASSIGNMENT;
-                            angular.element('#warningMess').modal('show');
+                            angular.element('#warningMessReassignForm').modal('show');
                         } else {
                             this.queryToFindAssignee();
                         }
@@ -169,14 +169,14 @@ class ReassigneeFindFormController {
                         "activateSupplierBySiteCode": this.userData.activateSupplierBySiteCode,
                         "dmsn":                       parentScope.domain.dmData.dmRecord.dmsn
                     };
-            
+
                     this.dataService.validateDmDocumentReassignmentUser(validationParams).then( data => {
                         if ( data.data.message ) {
                             this.warningMessage = data.data.message;
-                            angular.element('#warningMess').modal('show');
+                            angular.element('#warningMessReassignForm').modal('show');
                         } else if (!data.data.valid) {
                             this.warningMessage = this.vari[0].INVALID_REASSIGNMENT;
-                            angular.element('#warningMess').modal('show');
+                            angular.element('#warningMessReassignForm').modal('show');
                         } else {
                             this.queryToFindAssignee();
                         }
@@ -247,14 +247,14 @@ class ReassigneeFindFormController {
         this.dataService.findAssigneeList(params).then(data => {
             if (data.data.message) {
                 this.warningMessage = data.data.message;
-                angular.element('#warningMess').modal('show');
+                angular.element('#warningMessReassignForm').modal('show');
                 // this.messageDialogBoxService.show(data.data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.assigneeListGridData = data.data.assigneeRecordList;
                 if ((!this.assigneeListGridData || this.assigneeListGridData.length == 0) && this.forceCloseOperationWhenNoData) {
                     angular.element('#findAssigneeModel').modal('hide');
                     this.warningMessage = this.vari[0].NO_CONTACT_FOR_REASSIGN;
-                    angular.element('#warningMess').modal('show');
+                    angular.element('#warningMessReassignForm').modal('show');
                     // this.messageDialogBoxService.show(this.vari[0].NO_CONTACT_FOR_REASSIGN, this.enums.MESSAGE_DIALOG_BOX.OK);
                     return;
                 }
@@ -497,7 +497,7 @@ class ReassigneeFindFormController {
                 this.showReassignCommentRequired = true;
                 if (thisScope.parentType.reasCmntPrmpt == 'T') {
                     this.warningMessage = this.vari[0].PLEASE_ENTER_A_COMMENT_BEFORE_CONTINUING;
-                    angular.element('#warningMess').modal('show');
+                    angular.element('#warningMessReassignForm').modal('show');
                 }
                 $("#reassignCmntTextArea").css("border-color", "red");
                 return;
@@ -507,7 +507,7 @@ class ReassigneeFindFormController {
                 this.showReassignCommentRequired = true;
                 if (thisScope.parentType.reasCmntPrmpt == 'T') {
                     this.warningMessage = this.vari[0].PLEASE_ENTER_A_COMMENT_BEFORE_CONTINUING;
-                    angular.element('#warningMess').modal('show');
+                    angular.element('#warningMessReassignForm').modal('show');
                 }
                 $("#reassignCmntTextArea").css("border-color", "red");
                 return;
@@ -555,7 +555,7 @@ class ReassigneeFindFormController {
         this.dataService.getApprGroupsIds(params).then(data => {
             if (data.data.message) {
                 this.warningMessage = data.data.message;
-                angular.element('#warningMess').modal('show');
+                angular.element('#warningMessReassignForm').modal('show');
                 // this.messageDialogBoxService.show(data.data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 if (data.data.approvalGroupRelOverview && data.data.approvalGroupRelOverview.length > 0) {
@@ -565,7 +565,7 @@ class ReassigneeFindFormController {
                     angular.element('#approvalIds').modal('show');
                 } else {
                     this.warningMessage = this.vari[0].INVALID_APPROVAL_SETUP;
-                    angular.element('#warningMess').modal('show');
+                    angular.element('#warningMessReassignForm').modal('show');
                     // this.messageDialogBoxService.show("INVALID_APPROVAL_SETUP", this.enums.MESSAGE_DIALOG_BOX.OK);
                 }
             }
@@ -957,7 +957,7 @@ class ReassigneeFindFormController {
                 this.isNewAssigneeValid = false;
                 this.errorShow = true;
                 this.warningMessage = msg;
-                angular.element('#warningMess').modal('show');
+                angular.element('#warningMessReassignForm').modal('show');
                 // this.messageDialogBoxService.show(msg, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 return this.dataService.validateAssignToData(params, true).then(data => {
@@ -994,7 +994,7 @@ class ReassigneeFindFormController {
             this.isNewAssigneeValid = false;
             this.errorShow2 = true;
             this.warningMessage = msg;
-            angular.element('#warningMess').modal('show');
+            angular.element('#warningMessReassignForm').modal('show');
             // this.messageDialogBoxService.show(msg, this.enums.MESSAGE_DIALOG_BOX.OK);
         } else {
             return this.dataService.validateAssignToData(params, true).then(data => {
@@ -1096,13 +1096,13 @@ class ReassigneeFindFormController {
         this.dataService.getDefaultContactsWithNames(params).then(data => {
             if (data.data.message) {
                 this.warningMessage = data.data.message;
-                angular.element('#warningMess').modal('show');
+                angular.element('#warningMessReassignForm').modal('show');
                 // this.messageDialogBoxService.show(data.data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.contactList = data.data.contactList ? data.data.contactList : [];
                 if (this.contactList.length == 0) {
                     this.warningMessage = this.vari[0].NO_CONTACT_FOR_REASSIGN;
-                    angular.element('#warningMess').modal('show');
+                    angular.element('#warningMessReassignForm').modal('show');
                     this.findAssigneeModalClickCancel();
                     // this.messageDialogBoxService.show(this.vari[0].NO_CONTACT_FOR_REASSIGN, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                     //     this.findAssigneeModalClickCancel();

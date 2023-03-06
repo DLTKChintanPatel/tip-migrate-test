@@ -235,7 +235,7 @@ class DmParentDocumentController extends dmEvaluationController {
             return this.dataService.getFracasIdentifierList(params).then(data => {
                 if (data.data.message) {
                     this.warningMessage = data.data.message;
-                    angular.element('#warningMess').modal('show');
+                    angular.element('#warningMessParentDoc').modal('show');
                 } else {
                     this.domain.fracasIdentifierList = data.data.fracasIdentifierStringList;
                 }
@@ -589,7 +589,7 @@ class DmParentDocumentController extends dmEvaluationController {
                 this.keywordGridNew = false;
             } else {
                 this.warningMessage = this.vari[0].ENTER_KEYWORD;
-                angular.element("#warningMess").modal("show");
+                angular.element("#warningMessParentDoc").modal("show");
             }
         });
     }
@@ -1068,7 +1068,7 @@ class DmParentDocumentController extends dmEvaluationController {
             this.dataService.checkInCheckOutDmDocument(params).then(data => {
                 if (data.data.message) {
                     this.warningMessage = this.getVariMessage(data.data.message);
-                    angular.element("#warningMess").modal("show");
+                    angular.element("#warningMessParentDoc").modal("show");
                 } else if (data.data.dmDocument) {
                     this.agingCommentModel = "";
                     this.domain.dmData.dmRecord = lodash.merge(this.domain.dmData.dmRecord, data.data.dmDocument);
@@ -1382,7 +1382,7 @@ class DmParentDocumentController extends dmEvaluationController {
         this.dataService.checkInCheckOutDmDocument(params).then(data => {
             if (data.data.message) {
                 this.warningMessage = this.getVariMessage(data.data.message);
-                angular.element("#warningMess").modal("show");
+                angular.element("#warningMessParentDoc").modal("show");
             } else if (data.data.dmDocument) {
                 this.domain.dmData.dmRecord = lodash.merge(this.domain.dmData.dmRecord, data.data.dmDocument);
                 this.domain.makeDmCopy();
@@ -1617,7 +1617,7 @@ class DmParentDocumentController extends dmEvaluationController {
                 this.dataService.checkInCheckOutDmDocument(params).then(data => {
                     if (data.data.message) {
                         self.warningMessage = self.getVariMessage(data.data.message);
-                        angular.element("#warningMess").modal("show");
+                        angular.element("#warningMessParentDoc").modal("show");
                     } else if (data.data.dmDocument) {
                         self.agingCommentModel = "";
                         self.domain.dmData.dmRecord = lodash.merge(self.domain.dmData.dmRecord, data.data.dmDocument);
@@ -1627,7 +1627,7 @@ class DmParentDocumentController extends dmEvaluationController {
                 });
             } else {
                 self.warningMessage = this.getVariMessage('UNABLE_TO_CHECK_OUT_DUE_TO_UNKNOWN_ERROR');
-                angular.element("#warningMess").modal("show");
+                angular.element("#warningMessParentDoc").modal("show");
             }
         });
     }
@@ -1677,7 +1677,7 @@ class DmParentDocumentController extends dmEvaluationController {
             .then(data => {
                 if (data.data.message) {
                     this.warningMessage = data.data.message;
-                    angular.element('#warningMess').modal('show');
+                    angular.element('#warningMessParentDoc').modal('show');
                 } else {
                     this.dmTreeGridList = data.data.documentFamilyTreeView;
                     if (this.dmTreeGridList.length > 0) {
@@ -2205,12 +2205,12 @@ class DmParentDocumentController extends dmEvaluationController {
                             if (!this.objectIsEmpty(data)) {
                                 if (data.message) {
                                     this.warningMessage = this.getVariMessage(data.message);
-                                    angular.element('#warningMess').modal('show');
+                                    angular.element('#warningMessParentDoc').modal('show');
                                 } else if ( data.isLocked && this.domain.lockedByOther) {
                                     this.setScreenViewOnly();
                                     if (data.lockedBy != this.userData.loginId) {
                                         this.warningMessage = this.generateRecordLockInfoMessage(data);
-                                        angular.element('#warningMess').modal('show');
+                                        angular.element('#warningMessParentDoc').modal('show');
                                     }
                                 } else {
                                     this.subscribeRecordLockUpdate(this.domain.dmData.dmRecord);
@@ -2702,7 +2702,7 @@ class DmParentDocumentController extends dmEvaluationController {
 
     displayErrorMessage(message) {
         this.warningMessage = message;
-        angular.element('#warningMess').modal('show');
+        angular.element('#warningMessParentDoc').modal('show');
     }
 
     /** saveUILayout */
@@ -2731,7 +2731,7 @@ class DmParentDocumentController extends dmEvaluationController {
         super.saveUILayout(params).then(result => {
             if (result.message) {
                 this.warningMessage = "Error saving UI Layout. The layout was not saved. Error is: " + result.data.message;
-                angular.element('#warningMess').modal('show');
+                angular.element('#warningMessParentDoc').modal('show');
             }
         });
     }

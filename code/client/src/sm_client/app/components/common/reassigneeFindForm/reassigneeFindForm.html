@@ -74,7 +74,7 @@
                     </li>
                 </ul>
                 <div id="findAssigneeQuery" class="tabcontent white-bk" style="display: block !important"
-                    ng-keyup="$event.keyCode == 13 && vm.queryToFindAssignee()">
+                    ng-keyup="$event.keyCode == 13 && vm.validateReassignmentUser()">
                     <div class="row">
                         <div class="col-sm-4">
                             <label for="">Search On :</label>
@@ -82,7 +82,7 @@
                         <div class="pull-right" >
                             <button type="button" class="btn btn-default" ng-attr-title="{{vm.vari[0].CLEAR}}" ng-click="vm.clearFieldsForAssigneeFindForm()" >{{vm.vari[0].CLEAR }}</button>
                             <button type="button" class="btn btn-default" ng-click="vm.findAssigneeModalClickCancel()" ng-attr-title="{{vm.vari[0].CANCEL}}">{{vm.vari[0].CANCEL }}</button>                            
-                            <button type="button" class="btn btn-primary" ng-click="vm.queryToFindAssignee()" ng-attr-title="{{vm.vari[0].QUERY}}">{{vm.vari[0].QUERY }}</button>    
+                            <button type="button" class="btn btn-primary" ng-click="vm.validateReassignmentUser()" ng-attr-title="{{vm.vari[0].QUERY}}">{{vm.vari[0].QUERY }}</button>    
                         </div>
                     </div>
                     <div class="row margin-btn-rows">
@@ -384,7 +384,7 @@
 </div>
 
 <!-- General warning model -->
-<div class="modal2" id="warningMess" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel" style="margin-top: 40px;">
+<div class="modal2" id="warningMessReassignForm" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel" style="margin-top: 40px;">
     <div class="modal-dialog" role="document">
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;">
