@@ -2674,7 +2674,12 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 						(this.isFromCaUIConfig && this.caTypeDomain.recordEdited && !this.continueWithoutSaving)) {
 						this.goingToStateWithoutSaving = event.goingToState;
 						this.warningMessage = this.vari[0].WARN_ON_NAVIGATION;
-						this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK)
+						this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+						.then(response => {
+							if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+								this.contWithoutSave();
+							} 
+						});
 						return false;
 					} else if (this.isFromCaUIConfig && this.caTypeDomain.recordEdited && this.continueWithoutSaving) {
 						this.caTypeDomain.currentSelectedRecord = lodash.merge(this.caTypeDomain.currentSelectedRecord, this.caTypeDomain.currentSelectedRecordOriginalData);

@@ -1,4 +1,4 @@
-// LINT_TAG 816AA793E2D8CC0710639C40FB0D053B6B214FF8B18CC356D0A824BE0E805BC4
+// LINT_TAG E19CFAFD5B995AF734A1E8D3AA927E8047EEC89A9D082F21106E7704D96FE69A
 'use strict';
 import $log from 'hlog';
 
@@ -358,8 +358,8 @@ class traceableElementTransactionsListService {
             },
             {
                 "alignment": 'center',
-                "dataField": 'tempPercent',
-                "caption": lang.MFG_PERCENT_COMPLETE
+                "dataField": 'mfgPercentageCmplt',
+                "caption":   lang.MFG_PERCENT_COMPLETE
             }
         ];
 

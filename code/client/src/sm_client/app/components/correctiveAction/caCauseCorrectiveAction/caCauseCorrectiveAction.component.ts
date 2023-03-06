@@ -34,6 +34,7 @@ import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
 import { CleanUpEvents, StateTransitionInfo } from "../../baseComponent.controller";
 import { MemoRequestDTO } from "src/sm_client/app/common/dataservice/dto/memoRequestDTO.model";
 import {getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from "src/sm_client/app/utils/dxUtils/dxHtmlUtils";
+import { StandardTextListRequestDTO } from "src/sm_client/app/common/dataservice/dto/standardTextListRequestDTO.model";
 
 @Component({
 	selector: 'ca-cause-corrective-action',
@@ -42,9 +43,7 @@ import {getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from "src/sm_clie
 export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonController implements OnInit, OnDestroy, AfterViewInit {
 	stateName: string;
 	stateParams: StateParams;
-	caData: CaData;
 	caRecord: ExtendedCaRecord;
-	caPwadmin: CaPwadmin;
 	currentLetterScope: { currentNumber?: number; letterHighest?: string; } = { "currentNumber": 0, "letterHighest": "A" };
 	canEditWithoutReverse: boolean = false;
 	canEditThisStatus: boolean = false;
@@ -88,6 +87,7 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
 	savedDataWarningMsgs: any[];
 	continueWithoutSaving: boolean;
 	standardTextModalValue: string;
+    thisContext: any;
 
 	@ViewChildren(TipQaUiComponent) elementComponentList!: QueryList<TipQaUiComponent>;
 	@ViewChild(TipAdminUiDrawerComponent) adminUiDrawer: TipAdminUiDrawerComponent;
@@ -116,6 +116,7 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
 		this.internalUser = (this.userData.restrictSupplier == null ? true : false);
 		this.caLineItem = {};
 		this.currentLetterScope.letterHighest = 'A';
+        this.thisContext = this;
 		this.caType = this.caData.caTypes ? this.caData.caTypes : this.domain.getCaType();
 	}
 
@@ -662,7 +663,7 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
 			if (!alreadyHidden) {
 				//Field is on screen, then move field to side drawer
 				let elmentToMove = lodash.merge(this.lookUpUIElementById[element]);
-				delete this.lookUpUIElementById[element];
+                this.lookUpUIElementById.delete(element);
 				elmentToMove.isVisible = true;
 				this.generalView = this.generalView.filter(function (el) {
 					return el.id != element;
@@ -695,7 +696,7 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
 					return el.id != element;
 				});
 				this.adminDrawerView.push(elmentToMove);
-				this.lookUpUIElementById[elmentToMove.id] = elmentToMove;
+				this.lookUpUIElementById.set(elmentToMove.id, elmentToMove);
 			}
 		}
 	}
@@ -1561,34 +1562,34 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
             this.validData = true;
             /* Custom Element validation starts */
             //Include all view except adminDrawerView
-            this.generalView.forEach(function (element) {
+            this.generalView.forEach((element) => {
                 self.isCustomElementValid(element, self.caData.calineCaCo[i].caLetter);
             });
-            this.subTierSupplierView.forEach(function (element) {
+            this.subTierSupplierView.forEach((element) => {
                 self.isCustomElementValid(element, self.caData.calineCaCo[i].caLetter);
             });
-            this.causeDescriptionView.forEach(function (element) {
+            this.causeDescriptionView.forEach((element) => {
                 self.isCustomElementValid(element, self.caData.calineCaCo[i].caLetter);
             });
-            this.correctiveActionDescView.forEach(function (element) {
+            this.correctiveActionDescView.forEach((element) => {
                 self.isCustomElementValid(element, self.caData.calineCaCo[i].caLetter);
             });
-            this.preventiveActionDescView.forEach(function (element) {
+            this.preventiveActionDescView.forEach((element) => {
                 self.isCustomElementValid(element, self.caData.calineCaCo[i].caLetter);
             });
-            this.rootCauseView.forEach(function (element) {
+            this.rootCauseView.forEach((element) => {
                 self.isCustomElementValid(element, self.caData.calineCaCo[i].caLetter);
             });
-            this.humanFactorView.forEach(function (element) {
+            this.humanFactorView.forEach((element) => {
                 self.isCustomElementValid(element, self.caData.calineCaCo[i].caLetter);
             });
-            this.firstPassYieldView.forEach(function (element) {
+            this.firstPassYieldView.forEach((element) => {
                 self.isCustomElementValid(element, self.caData.calineCaCo[i].caLetter);
             });
-            this.permanentView.forEach(function (element) {
+            this.permanentView.forEach((element) => {
                 self.isCustomElementValid(element, self.caData.calineCaCo[i].caLetter);
             });
-            this.popupView.forEach(function (element) {
+            this.popupView.forEach((element) => {
                 self.isCustomElementValid(element, self.caData.calineCaCo[i].caLetter);
             });
             if (!this.validData) {
@@ -1629,7 +1630,7 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
         return true;
     }
 
-	displayErrorMessage ( message ) {
+	displayErrorMessage ( message: string ): void {
         this.warningMessage = message;
 		this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
     }
@@ -1942,8 +1943,8 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
             this.caLineItem.attachGrpPa = null;
             this.correctiveActionAttachSettings.isViewOnly = true;
             this.preventiveActionAttachSettings.isViewOnly = true;
-            this.lookUpUIElementById["correctiveActionDescription"].isReadOnly = true;
-            this.lookUpUIElementById["preventiveActionDescription"].isReadOnly = true;
+            this.lookUpUIElementById.get("correctiveActionDescription").isReadOnly = true;
+            this.lookUpUIElementById.get("preventiveActionDescription").isReadOnly = true;
         //     this.lookUpUIElementById.correctCode.isReadOnly = true;
         // } else {
         //     this.lookUpUIElementById.correctCode.isReadOnly = this.isStatusViewOnly;
@@ -2126,7 +2127,7 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
 	showStandardText () {
         this.standardTextGridConfig = this.geStandardTextGridConfig();
         this.standardTextGridData = [];
-        let params1: any = {
+        let params1: StandardTextListRequestDTO = {
             "standardText": {
                 "appliesToCaCause": 'T',
                 "businessUnit":     this.userData.businessUnit,
