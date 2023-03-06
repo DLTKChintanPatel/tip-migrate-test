@@ -49,9 +49,8 @@ import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from 'src/sm_cli
 
 @Component({
     selector: 'out-by-employee',
-    templateUrl: './outByEmployee.html'
+    templateUrl: './outByEmployee.html',
 })
-
 export class OutByEmployeeComponent extends CheckOutTransactionCommonController implements OnInit, OnDestroy, AfterViewInit {
     messageDialogBoxService: MessageDialogBoxAngularService;
     restService: RestServiceProvider;

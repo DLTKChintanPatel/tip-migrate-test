@@ -109,11 +109,11 @@ export class outToTransferService {
             "dataField": 'partDesc',
             "caption":   lang['PART_DESCRIPTION']
         },
-        {
+        /* {
             "alignment": 'center',
             "dataField": 'partRevision',
             "caption":   lang['PART_REVISION']
-        },
+        }, */
         {
             "alignment": 'center',
             "dataField": '1',

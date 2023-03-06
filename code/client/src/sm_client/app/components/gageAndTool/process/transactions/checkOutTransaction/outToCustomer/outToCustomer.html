@@ -67,7 +67,7 @@
                             <datalist id="customerNumberMRUList">
                                 <option *ngFor="let customerNumberMRUData of customerNumberMRUValues" [value]="customerNumberMRUData">{{customerNumberMRUData}}</option>
                             </datalist>
-                            <span (click)="showInfoDrilldownFrom(domain.outToCustomerInfo.customer, vari[0].CUSTOMER, enums.INFO_DRILLDOWN_TYPE.CUSTOMER)" [disabled]="!domain.outToCustomerInfo.customer" style="pointer-events: auto;cursor:pointer;left: calc(100% - 70px);" class="form-control-feedback">
+                            <span (click)="showInfoDrilldownFrom(domain.outToCustomerInfo.customer, vari[0].CUSTOMER, enums.INFO_DRILLDOWN_TYPE.CUSTOMER)" [hidden]="!domain.outToCustomerInfo.customer" style="pointer-events: auto;cursor:pointer;left: calc(100% - 70px);" class="form-control-feedback">
                                 <i class="glyphicon glyphicon-info-sign"></i>
                             </span>
                             <span (click)="openCustomerFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);" class="form-control-feedback">
@@ -167,7 +167,7 @@
                         </div>
                         <div class="col-sm-3">
                             <label>{{vari[0].DATE_OF_EXPECTED_RETURN}}</label>
-                            <span [hiden]="domain.gtSetup.allowNullDateOfReturn != 'F'" class="required">*</span>
+                            <span [hidden]="domain.gtSetup.allowNullDateOfReturn != 'F'" class="required">*</span>
                         </div>
                         <div class="col-sm-3">
                             <input id="dateOfExpectedReturnForUI" type="date"  class="form-control"  [(ngModel)]="domain.outToCustomerInfo.dateOfExpectedReturn" >

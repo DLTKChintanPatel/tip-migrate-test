@@ -7,7 +7,7 @@ import dxTreeList from "devextreme/ui/tree_list";
 import lodash from "lodash";
 import { RiPoLineItemDTO } from "src/sm_client/app/common/dataservice/domain/riPoLineItemDTO.model";
 import { InfoDrilldownRequestDTO, InfoDrillDownType } from "src/sm_client/app/common/dataservice/dto/infoDrilldownRequestDTO.model";
-import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from "src/sm_client/app/components/common/enums-angular";
+import { GRID_CONTAINERS_GENERIC_NAMES, INFO_DRILLDOWN_TYPE, MESSAGE_DIALOG_BOX } from "src/sm_client/app/components/common/enums-angular";
 import { PoNumberFindFormComponent, PoNumberFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/poNumberFindForm/poNumberFindForm.component";
 import { SupplierFindFormComponent, SupplierFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/supplierFindForm/supplierFindForm.component";
 import { TipInfoDrilldownComponent } from "src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.component";
@@ -31,6 +31,7 @@ export class OutToSupplierComponent extends CheckOutTransactionCommonController 
     supplierMRUValues: string[];
     findFormLoaded: any; /* TODO: type check */
     siteCodeList: string[];
+    infoDrillDownSupplierType: INFO_DRILLDOWN_TYPE;
 
     supplierFindFormComponent = new LazyLoadedChildHelper<SupplierFindFormComponent>();
     poNumberFindFormComponent = new LazyLoadedChildHelper<PoNumberFindFormComponent>();
@@ -73,6 +74,7 @@ export class OutToSupplierComponent extends CheckOutTransactionCommonController 
         this.currentCustomerFindFormField = '';
         this.domain.screenName = "OutToSupplier";
         this.supplierMRUValues = this.dataService.getMRUList("supplierMRU");
+        this.infoDrillDownSupplierType = INFO_DRILLDOWN_TYPE.SUPPLIER;
 
         this.subscribeToEventQueueService(this.domain, 'DATE_OF_EXPECTED_RETURN', () => {
             this.domain.outToSupplierInfo.dateOfExpectedReturn = this.domain.dateOfExpectedReturn ? dateToFrmtDate(this.domain.dateOfExpectedReturn) : null;

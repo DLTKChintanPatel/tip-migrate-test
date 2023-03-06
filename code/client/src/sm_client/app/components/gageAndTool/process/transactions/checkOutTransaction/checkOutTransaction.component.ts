@@ -102,7 +102,7 @@ export class CheckOutTransactionComponent extends CheckOutTransactionCommonContr
         // this.preventDefaultGridContainer = PREVENT_DEFAULT_GRID_CONTAINER;
         // this.preventDefaultGridConfig = this.getPreventDefaultGridConfig();
         this.domain.clearTab();
-        this.focusId('gtTransactionOutAssetNumber');
+        // this.focusId('gtTransactionOutAssetNumber'); // TODO: discuss. the input field is not caught. That's why, cannot be focused right now.
         if (this.name == 'checkOutTransaction' && !this.domain.transactionDate) {
             this.checkOutTransactionService.getCurrentDBTime().subscribe(data => {
                 if (data.message) {
@@ -377,7 +377,6 @@ export class CheckOutTransactionComponent extends CheckOutTransactionCommonContr
                 } else {
                     this.domain.stateChanging = true;
                 }
-                doLogout = false;
                 break;
             case "unloadHandler": {
                 super.cleanup("unloadHandler");
