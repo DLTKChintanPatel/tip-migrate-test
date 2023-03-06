@@ -2306,6 +2306,14 @@ import { PurchasingDetailUpdateRequestDTO } from './dto/purchasingDetailUpdateRe
 import { PurchasingDetailAuditTrailResponseDTO } from './dto/purchasingDetailAuditTrailResponseDTO.model';
 import { InspectionPlanRequestDTO } from './dto/inspectionPlanRequestDTO.model';
 import { InspectionPlanResponseDTO } from './dto/inspectionPlanResponseDTO.model';
+import { PersonnelToDeptNumRequestDTO } from './dto/personnelToDeptNumRequestDTO.model';
+import { PersonnelToDeptNumResponseDTO } from './dto/personnelToDeptNumResponseDTO.model';
+import { SaveClassSchedulingRequestDTO } from './dto/saveClassSchedulingRequestDTO.model';
+import { TmClassHistRequestDTO } from './dto/tmClassHistRequestDTO.model';
+import { TmClassHistResponseDTO } from './dto/tmClassHistResponseDTO.model';
+import { TmClassListResponseDTO } from './dto/tmClassListResponseDTO.model';
+import { UpdatePersonnelToSkillRecordsRequestDTO } from './dto/updatePersonnelToSkillRecordsRequestDTO.model';
+import { UpdatePersonnelToSkillRecordsResponseDTO } from './dto/updatePersonnelToSkillRecordsResponseDTO.model';
 
 
 const HTTP = new WeakMap();
@@ -9973,5 +9981,24 @@ export class AngularDataService {
         return this.doPut<InspectionPlanResponseDTO>('SupplierManagement/getInspectionPlans', params);
     }
 
+    queryClassSchedule(params: QueryRequestDTO) {
+        return this.doPut<TmClassListResponseDTO>('tm/queryClassSchedule', params);
+    }
+
+    applyUpdatePersonnelToSkillRelationRecords(params: UpdatePersonnelToSkillRecordsRequestDTO) {
+        return this.doPut<UpdatePersonnelToSkillRecordsResponseDTO>('tm/updatePersonnelToSkillRecords', params);
+    }
+
+    saveUpdateClassScheduling(params: SaveClassSchedulingRequestDTO) {
+        return this.doPut<TmClassListResponseDTO>('tm/saveOrUpdateClassScheduling', params);
+    }
+
+    getPersonnelIdDeptNum(params: PersonnelToDeptNumRequestDTO) {
+        return this.doPut<PersonnelToDeptNumResponseDTO>('tm/getPersonnelIdDeptNum', params);
+    }
+
+    getTmTrainingClassHist(params: TmClassHistRequestDTO) {
+        return this.doPut<TmClassHistResponseDTO>('tm/getTmTrainingClassHist', params);
+    }
 }
 
