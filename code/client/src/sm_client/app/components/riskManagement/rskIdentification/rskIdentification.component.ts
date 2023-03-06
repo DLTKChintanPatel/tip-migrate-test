@@ -40,7 +40,6 @@ import {  RskIdentificationService1 } from "./rskIdentification.svc";
 import $log from 'hlog';
 import { RskTypeDomain } from "../rskAdministration/rskModuleSetup/rskType/rskType.domain";
 
-// }
 type RskTypeValidationField = { lockField: string; validationField: string; requiredField: string; forceRequiredField: string; }
 
 @Component({

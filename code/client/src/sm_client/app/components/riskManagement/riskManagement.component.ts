@@ -502,7 +502,7 @@ export class RiskManagementComponent extends RiskManagementCommonController impl
         if (this.isCurrentRecordLockedByCurrentSession()) {
             this.unlockRsk(this.getRecordLockedInCurrentSession(), true);
         }
-        // To-do this.unsubscribeRskRecord();
+        this.unsubscribeRskRecord();
     }
 
     subscriptionEnabled (): boolean {

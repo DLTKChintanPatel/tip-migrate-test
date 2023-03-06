@@ -799,7 +799,7 @@ export class RiskManagementCommonController extends BaseComponentController {
         }
     }
    
-    getSubscriptionTokenForCurrentRskRecord(rsksn: number): string {
+    getSubscriptionTokenForCurrentRskRecord(rsksn?: number): string {
         if (!rsksn) {
             rsksn = this.getCurrentRecordSn();
         }
@@ -823,11 +823,11 @@ export class RiskManagementCommonController extends BaseComponentController {
     }
 
     subscribeRskRecord() {
-        // if (this.notificationService) {
-        //     this.unsubscribeRskRecord(); // to make sure only one subscription at a time
-        //     this.notificationService.subscribe(this.getSubscriptionTokenForCurrentRskRecord(), this);
-        //     this.subscribedRecords.push(this.getCurrentRecordSn());
-        // } TO-Do 
+        if (this.notificationService) {
+            this.unsubscribeRskRecord();
+            this.notificationService.subscribe(this.getSubscriptionTokenForCurrentRskRecord(), this);
+            this.domain.subscribedRecords.push(this.getCurrentRecordSn());
+        }
     }
     
     updateTaskPlanData () {
@@ -940,7 +940,6 @@ export class RiskManagementCommonController extends BaseComponentController {
             "isRskViewOnly": true
         };
     }
-
     
     updateSelectedListRow(rskListRow) {
         let selectedListRow = this.domain.getSelectedListRow();
