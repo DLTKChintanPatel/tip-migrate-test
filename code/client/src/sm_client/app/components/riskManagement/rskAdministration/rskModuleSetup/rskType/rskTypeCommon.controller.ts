@@ -41,7 +41,7 @@ export class RskTypeCommonController extends BaseComponentController {
                 return this.isSelectingNewLanguageAllowed();
             },
             "onNewLangSelected": () => {
-                this.domain.dispatchEvent("UI_CONFIG_LANGUAGE_CHANGED_BROADCAST");
+                this.domain.dispatchEvent("UI_CONFIG_LANGUAGE_CHANGED");
             }
         };
         return this.domain.localizationService = new LocalizationService(this.tipSharedService, options);

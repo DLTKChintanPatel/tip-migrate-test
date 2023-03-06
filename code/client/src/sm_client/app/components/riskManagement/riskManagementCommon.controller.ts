@@ -414,8 +414,8 @@ export class RiskManagementCommonController extends BaseComponentController {
     /**Called when user click on Add Data segment from RSK Type setup*/
     addDataSegment(findFormComponent: DataSegmentFindFormComponent, fromEng?: boolean): void {
         let findFormParams = {
-            "appliesTo": "CM",
-            "fromEngr": fromEng
+            "appliesTo": "RSK",
+            "fromEngr":  fromEng
         };
         findFormComponent.showFindForm(findFormParams);
     }
@@ -668,9 +668,9 @@ export class RiskManagementCommonController extends BaseComponentController {
     }
 
      /**Save custom element data in DB*/
-     saveCustomElementsData (rskRecord) {
+     saveCustomElementsData(rskRecord: ExtendedRskRecord): Promise<[]> {
         let dataToSave: CustomElementDataDTO[] = this.createCustomElementDataDto();
-        if (rskRecord && rskRecord.cmsn) {
+        if (rskRecord && rskRecord.rsksn) {
             let params: RskCustomDataSaveRequestDTO = {
                 "customElementsData": dataToSave,
                 "loginId":            this.userData.loginId,
@@ -679,9 +679,8 @@ export class RiskManagementCommonController extends BaseComponentController {
                 "screenName":         this.name
             };
             firstValueFrom(this.riskManagementService.saveCustomElementDataForRsk(params)).then(data => {
-                let message = data.message;
-                if (message) {
-                    this.showWarningMessage(message);
+                if (data.message) {
+                    this.showWarningMessage(data.message);
                 }
                 return [];
             });

@@ -314,7 +314,7 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
                     this.domain.getRskType()[validationFields.validationField] = this.lookUpUIElementById.get(elementId).validationType;
                 }
                 if (validationFields.forceRequiredField) {
-                    this.domain.getRskType()[validationFields.forceRequiredField] = this.lookUpUIElementById.get(elementId).forceRequired;
+                    this.domain.getRskType()[validationFields.forceRequiredField] = this.lookUpUIElementById.get(elementId).forceRequired ? "T" : "F";
                 }
             });
             this.setIsRequiredBasedOnPoNumber();
