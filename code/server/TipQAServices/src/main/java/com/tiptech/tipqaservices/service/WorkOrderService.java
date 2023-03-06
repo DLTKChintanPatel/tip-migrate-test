@@ -1566,9 +1566,9 @@ public class WorkOrderService {
                     workOrder.getWorkOrder(), workOrder.getBusinessUnit(), request.getSerialNmber(), request);
             List<GSerialAssign> gSerialAssignList = gSerialAssignDAO.getGSerialAssignRecords(workOrder.getWorkOrder(), workOrder.getBusinessUnit());
             List<String> serialNums = gSerialAssignList.stream().map(GSerialAssign::getSerialnum).collect(Collectors.toList());
-            Long [] stepSnList = new Long[request.getSelectedWorkOrderStepsSnList().size()];
-            request.getSelectedWorkOrderStepsSnList().toArray(stepSnList);
-            if (stepSnList.length > 0) {
+            if (request.getSelectedWorkOrderStepsSnList() != null && !request.getSelectedWorkOrderStepsSnList().isEmpty()) {
+                Long [] stepSnList = new Long[request.getSelectedWorkOrderStepsSnList().size()];
+                request.getSelectedWorkOrderStepsSnList().toArray(stepSnList);
 
                 if (workOrderTravelerDetailReportData.size() > stepSnList.length) {
                     isAllStepInclude = false;
