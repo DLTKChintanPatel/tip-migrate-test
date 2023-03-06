@@ -20,8 +20,7 @@ public class RcminspInsplnrejRejectioninf {
         StringBuilder sb = new StringBuilder();
         //sb.append(" <RCMINSP_INSPLNREJ_REJECTIONINF keys=\"REJ_LOC_ID REJ_RSN_CD S_REJ_DISPN_CD\" tranType=\"MERGE\">\n");
         sb.append(" <RCMINSP_INSPLNREJ_REJECTIONINF keys=\"REJ_LOC_ID REJ_RSN_CD S_REJ_DISPN_CD\" tranType=\"%transTypeMergeInsert%\">\n");
-        sb.append(" <RCMINSP_INSPLNREJ_REJECTIONINF_REJ_QTY>%rcminspInsplnrejRejectioninfRejQty%</RCMINSP_INSPLNREJ_REJECTIONINF_REJ_QTY>\n");
-
+        sb.append(" <RCMINSP_INSPLNREJ_REJECTIONINF_REJ_QTY_INV>%rcminspInsplnrejRejectioninfRejQty%</RCMINSP_INSPLNREJ_REJECTIONINF_REJ_QTY_INV>\n");
         if(!StringHelper.isNullorEmpty(sOpRejDispnCd)){
             sb.append(" <S_OP_REJ_DISPN_CD>%sOpRejDispnCd%</S_OP_REJ_DISPN_CD>\n");
         }
