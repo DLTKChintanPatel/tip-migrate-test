@@ -16518,33 +16518,22 @@ class ShopFloorExecutionController extends ComponentController {
 
     viewExistingGroups() {
         angular.element('#groupManagementModal').modal('hide');
-        if (this.domain.selectedGroupOperationListRows && this.domain.selectedGroupOperationListRows.length > 0) {
-            this.domain.showGroupManagementFooter = false;
-            this.readOnlyShopDataOperationNotes = true;
-            angular.element('#sfeGroupManagement').modal('show');
-            this.timeout(function() {
-                angular.element('#gmListing').trigger('click');
-                angular.element('#groupManagementListingTab').addClass('active');
-            });
-            this.populateGroupListing(this.domain.selectedGroupOperationListRows, false, true);
-        } else {
-            let params = {
-                "businessUnit": this.userData.businessUnit
-            };
-            this.dataService.getAllOpenGroupsByBusinessUnit(params).then(data => {
-                if (data.data.message) {
-                    this.domain.messageDialogBoxService.show(this.getVariMessage(data.data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
-                } else {
-                    this.readOnlyShopDataOperationNotes = true;
-                    angular.element('#sfeGroupManagement').modal('show');
-                    this.timeout(function() {
-                        angular.element('#gmListing').trigger('click');
-                        angular.element('#groupManagementListingTab').addClass('active');
-                    });
-                    this.populateGroupListing(data.data.groupListingRecords, false, false, true);
-                }
-            });
-        }
+        let params = {
+            "businessUnit": this.userData.businessUnit
+        };
+        this.dataService.getAllOpenGroupsByBusinessUnit(params).then(data => {
+            if (data.data.message) {
+                this.domain.messageDialogBoxService.show(this.getVariMessage(data.data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                this.readOnlyShopDataOperationNotes = true;
+                angular.element('#sfeGroupManagement').modal('show');
+                this.timeout(function() {
+                    angular.element('#gmListing').trigger('click');
+                    angular.element('#groupManagementListingTab').addClass('active');
+                });
+                this.populateGroupListing(data.data.groupListingRecords, false, false, true);
+            }
+        });
     }
 
     populateGroupListing(selectedRows, afterCreateGroup, filterOutCompleteGroups, useAllSelectedRowsWithoutFiltering) {
