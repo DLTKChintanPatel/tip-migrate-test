@@ -20,7 +20,7 @@ import { ActionCodeDeleteOrReactivateRequestDTO } from './dto/actionCodeDeleteOr
 import { ActionCodeListRequestDTO } from './dto/actionCodeListRequestDTO.model';
 import { ActionCodeListResponseDTO } from './dto/actionCodeListResponseDTO.model';
 import { BaseDTO } from './dto/baseDTO.model';
-import lodash from "lodash";
+import lodash, { List } from "lodash";
 import { MemoRequestDTO } from './dto/memoRequestDTO.model';
 import { MemoResponseDTO } from './dto/memoResponseDTO.model';
 import { ActionCodeUpdateResponseDTO } from './dto/actionCodeUpdateResponseDTO.model';
@@ -2281,6 +2281,31 @@ import { SmtpConnectionTestRequestDTO } from './dto/smtpConnectionTestRequestDTO
 import { SoapConnectionRequestDTO } from './dto/soapConnectionRequestDTO.model';
 import { TimeZoneListDTO } from './dto/timeZoneListDTO.model';
 import { VersionInfoResponse } from './dto/versionInfoResponse.model';
+import { CorrectHistListRequestDTO } from './dto/correctHistListRequestDTO.model';
+import { CorrectHistListResponseDTO } from './dto/correctHistListResponseDTO.model';
+import { CaApprovalsListRequestDTO } from './dto/caApprovalsListRequestDTO.model';
+import { CaApprovalsListResponseDTO } from './dto/caApprovalsListResponseDTO.model';
+import { CASortApprovalRequestDTO } from './dto/cASortApprovalRequestDTO.model';
+import { CASortApprovalResponseDTO } from './dto/cASortApprovalResponseDTO.model';
+import { CAApprovalCommentsRequestDTO } from './dto/cAApprovalCommentsRequestDTO.model';
+import { CAApprovalCommentsResponseDTO } from './dto/cAApprovalCommentsResponseDTO.model';
+import { GtTransSaveRequestDTO } from './dto/gtTransSaveRequestDTO.model';
+import { GtTransSaveResponseDTO } from './dto/gtTransSaveResponseDTO.model';
+import { GtAssetTransactionsResponseDTO } from './dto/gtAssetTransactionsResponseDTO.model';
+import { GtCustTransRequestDTO } from './dto/gtCustTransRequestDTO.model';
+import { GtCustTransResposesListDTO } from './dto/gtCustTransResposesListDTO.model';
+import { SupplierRecoveryRequestDTO } from './dto/supplierRecoveryRequestDTO.model';
+import { SupplierRecoveryList } from './dto/supplierRecoveryList.model';
+import { SupplierRecoveryDocTypeResponseDTO } from './dto/supplierRecoveryDocTypeResponseDTO.model';
+import { PurchasingDetailClauseDeleteResponseDTO } from './dto/purchasingDetailClauseDeleteResponseDTO.model';
+import { PurchasingDetailClauseDeleteRequestDTO } from './dto/purchasingDetailClauseDeleteRequestDTO.model';
+import { PurchasingDetailClauseCreateResponseDTO } from './dto/purchasingDetailClauseCreateResponseDTO.model';
+import { PurchasingDetailClauseCreateRequestDTO } from './dto/purchasingDetailClauseCreateRequestDTO.model';
+import { PurchasingDetailUpdateResponseDTO } from './dto/purchasingDetailUpdateResponseDTO.model';
+import { PurchasingDetailUpdateRequestDTO } from './dto/purchasingDetailUpdateRequestDTO.model';
+import { PurchasingDetailAuditTrailResponseDTO } from './dto/purchasingDetailAuditTrailResponseDTO.model';
+import { InspectionPlanRequestDTO } from './dto/inspectionPlanRequestDTO.model';
+import { InspectionPlanResponseDTO } from './dto/inspectionPlanResponseDTO.model';
 import { FmeTypeApprGroupRelUpdateSaveRequestDTO } from './dto/fmeTypeApprGroupRelUpdateSaveRequestDTO.model';
 import { FmeTypeApprGroupRelUpdateSaveResponseDTO } from './dto/fmeTypeApprGroupRelUpdateSaveResponseDTO.model';
 import { FmeTypeApprGroupRelListResponseDTO } from './dto/fmeTypeApprGroupRelListResponseDTO.model';
@@ -2311,6 +2336,7 @@ import { FmeActionHistoryListRequestDTO } from './dto/fmeActionHistoryListReques
 import { FmeActionHistoryListResponseDTO } from './dto/fmeActionHistoryListResponseDTO.model';
 
 
+
 const HTTP = new WeakMap();
 const Q = new WeakMap();
 @Injectable({
@@ -2332,10 +2358,12 @@ export class AngularDataService {
     sfeOperationQuickGridData: any[];
 
     customElementIdCache: any;
+    systemDelimiter: string;
     constructor(private http: HttpClient, dataService: DataService) {
         this.dataService = dataService;
         this.http = http;
         this.customElementIdCache = {};
+        this.systemDelimiter = '';
     }
 
     getBaseApiUrl() {
@@ -4709,6 +4737,10 @@ export class AngularDataService {
         return this.doPut<CaTaskPlanListDTO>('ca/getCaTaskPlan', params);
     }
 
+    isTaskPlansCompleted(params: Correct ) {
+        return this.doPut<ResponseDTO>('ca/isTaskPlansCompleted', params);
+    }
+
     getContractLocationData(params: ContractListRequestDTO) {
         return this.doPut<ContractLocationDataResponseDTO>('ncGeneral/getContractLocationData', params);
     }
@@ -6016,6 +6048,26 @@ export class AngularDataService {
         } else {
             return this.doPut<CaTaskPlanListDTO>('ca/saveTaskPlans',  params, hideLoadPanel);
         }
+    }
+
+    getCorrectHistList(params: CorrectHistListRequestDTO) {
+        return this.doPut<CorrectHistListResponseDTO>('ca/getCorrectHistList', params);
+    }
+
+    getCAApprovals(params: CaApprovalsListRequestDTO) {
+        return this.doPut<CaApprovalsListResponseDTO>('ca/ApprovalsList', params);
+    }
+
+    sortCaApprovals(params: CASortApprovalRequestDTO) {
+        return this.doPut<CASortApprovalResponseDTO>('ca/sortApprovals', params);
+    }
+
+    createOrUpdateCaApproval(params: CaProcessRequestDTO) {
+        return this.doPut<CaProcessResponseDTO>('ca/createOrUpdateApproval', params);
+    }
+
+    updateCAApprovalComment(params: CAApprovalCommentsRequestDTO) {
+        return this.doPut<CAApprovalCommentsResponseDTO>('ca/saveUpdateApprovalComments', params);
     }
 
     getDefectCodeBasedOnType(params: SimpleCodeRequestDTO) {
@@ -9890,6 +9942,66 @@ export class AngularDataService {
         return this.doPut<GetCustomElementsResponseDTO>('dataCapture/getCustomElementsByPkList', params);
     }
 
+    saveUpdateAssetTransaction(params: GtTransSaveRequestDTO) {
+        return this.doPut<GtTransSaveResponseDTO>("cm/saveOrUpdateAssetTransaction", params);
+    }
+
+    queryGtAssetTrans(params: QueryRequestDTO) {
+        return this.doPut<GtAssetTransactionsResponseDTO>("gt/queryAssetTrans", params);
+    }
+
+    listAssetTransaction(params: GtCustTransRequestDTO) {
+        return this.doPut<GtCustTransResposesListDTO>("cm/getGtCustTransList", params);
+    }
+
+    getSystemDelimiter() {
+        if (this.systemDelimiter && this.systemDelimiter.length == 0) {
+            // TODO eventually get this from db settings
+            this.systemDelimiter = ",";
+        }
+        return this.systemDelimiter;
+    }
+
+    getSupplierRecovery(params: SupplierRecoveryRequestDTO) {
+        return this.doPut<SupplierRecoveryList>('supplierMaster/supplierRecoveryList', params);
+    }
+
+    getSupplierRecoveryDocumentTypeList(params: BaseRequestDTO) {
+        return this.doPut<List<SupplierRecoveryDocTypeResponseDTO>>('supplierMaster/getSupplierRecoveryDocumentTypeList', params);
+    }
+
+    processClauseDelete(params: PurchasingDetailClauseDeleteRequestDTO) {
+        return this.doPut<PurchasingDetailClauseDeleteResponseDTO>('SupplierManagement/deletePurchasingDetailClause', params);
+    }
+
+    processClauseInsert(params: PurchasingDetailClauseCreateRequestDTO) {
+        return this.doPut<PurchasingDetailClauseCreateResponseDTO>('SupplierManagement/createPurchasingDetailClause', params);
+    }
+
+    updatePurchaseDetail(params: PurchasingDetailUpdateRequestDTO) {
+        return this.doPut<PurchasingDetailUpdateResponseDTO>('SupplierManagement/purchasingDetailUpdate', params);
+    }
+
+    deletePO(params: PurchasingDetailRequestDTO) {
+        return this.doPut<BaseDTO>('SupplierManagement/deletePO', params);
+    }
+
+    getPoAuditTrail(params: PurchasingDetailRequestDTO) {
+        return this.doPut<PurchasingDetailAuditTrailResponseDTO>('SupplierManagement/getPoAuditTrail', params);
+    }
+
+    reprocessPoLineItemRecords(params: PurchasingDetailMassUpdateRequestDTO) {
+        return this.doPut<PurchasingDetailMassUpdateResponseDTO>("SupplierManagement/reprocessPoLineItemRecords", params);
+    }
+
+    reactivatePO(params: PurchasingDetailRequestDTO) {
+        return this.doPut<BaseDTO>('SupplierManagement/reactivatePO', params);
+    }
+
+    getInspectionPlans(params: InspectionPlanRequestDTO) {
+        return this.doPut<InspectionPlanResponseDTO>('SupplierManagement/getInspectionPlans', params);
+    }
+
     queryFmeList(params: QueryRequestDTO) {
         return this.doPut<FmeListResponseDTO>('fme/queryFmeList', params);
     }
@@ -9966,3 +10078,4 @@ export class AngularDataService {
         return this.doPut<FmeActionHistoryListResponseDTO>('fme/getFmeActionHistoryList', params);
     }
 }
+

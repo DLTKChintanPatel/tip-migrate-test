@@ -212,6 +212,7 @@ export class SpecificInstructionQueryComponent extends BaseComponentController i
         this.partNumberFindFormComponent.showFindForm();
     }
 
+
     partNumberFindFormGridClickOK(partNumberSelectedRows) {
         hideModal("#partNumberQuery");
         if (partNumberSelectedRows.length > 0) {
@@ -237,7 +238,7 @@ export class SpecificInstructionQueryComponent extends BaseComponentController i
         this.operationFindFormComponent.showFindForm();
     }
 
-    selectOperationFind(selectRow) {
+    operationFindFormGridClickOK(selectRow) {
         hideModal("#OperationFind");
         this.specificInstructionQuery.operationCode = selectRow[0].operationCode;
     }
