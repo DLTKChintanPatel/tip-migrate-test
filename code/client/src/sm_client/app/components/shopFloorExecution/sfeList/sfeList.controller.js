@@ -566,6 +566,7 @@ class SfeListController extends ShopFloorExecutionController {
                                 }
                             }
                             self.domain.current.showRouteOperations = data.value;
+                            self.saveSessionVars();
                             self.refreshData();
                         }
                     }
