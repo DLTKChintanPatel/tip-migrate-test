@@ -910,7 +910,7 @@
 </div>
 
 
-<ng-template #assetNameViewTemplate let-options="options">
+<!-- <ng-template #assetNameViewTemplate let-options="options">
     <div class="cell-findform-editbox">
         {{options.value}}
         <i 
@@ -929,6 +929,13 @@
             class="fa fa-ellipsis-v absolute-icon-middle-right" 
             (click)="openSearchOnTypeFindForm('show')">
         </i>
+    </div>
+</ng-template> -->
+
+<ng-template #assetNameEditTemplate let-options="options">
+    <div class="cell-findform-editbox">
+        <dx-text-box [value]="customEditField.assetName" disabled="true"></dx-text-box>
+        <i class="fa fa-ellipsis-v absolute-icon-middle-right" (click)="openSearchOnTypeFindForm('show')"></i>
     </div>
 </ng-template>
 

@@ -201,8 +201,8 @@
 </div> -->
 
 
-<tip-defect-location-find-form [lang]="vari[0]"  (onOkClicked)="defectLocationFindFormGridClickOK($event)"></tip-defect-location-find-form>
-<tip-login-id-find-form [lang]="vari[0]"  (onOkClicked)="loginIdFindFormGridClickOK($event)"></tip-login-id-find-form>
-<tip-skill-level-find-form [lang]="vari[0]" [moduleType]="'IP'" (onOkClicked)="skillLevelFindFormGridClickOK($event)"></tip-skill-level-find-form>
-<tip-common-criteria-find-form [lang]="vari[0]"  (onOkClicked)="commonCriteriaFindFormGridClickOK($event)"></tip-common-criteria-find-form>
-<tip-criteria-class-code-find-form [lang]="vari[0]"  (onOkClicked)="criteriaClassCodeFindFormGridClickOK($event)"></tip-criteria-class-code-find-form>
+<tip-defect-location-find-form [lang]="vari[0]" *ngIf="defectLocationFindForm.componentLoaded" (onOkClicked)="defectLocationFindFormGridClickOK($event)"></tip-defect-location-find-form>
+<tip-login-id-find-form [lang]="vari[0]" *ngIf="loginIdFindForm.componentLoaded" (onOkClicked)="loginIdFindFormGridClickOK($event)"></tip-login-id-find-form>
+<tip-skill-level-find-form [lang]="vari[0]" *ngIf="skillLevelFindForm.componentLoaded" [moduleType]="'IP'" (onOkClicked)="skillLevelFindFormGridClickOK($event)"></tip-skill-level-find-form>
+<tip-common-criteria-find-form [lang]="vari[0]" *ngIf="commonCriteriaFindForm.componentLoaded" (onOkClicked)="commonCriteriaFindFormGridClickOK($event)"></tip-common-criteria-find-form>
+<tip-criteria-class-code-find-form [lang]="vari[0]" *ngIf="criteriaClassCodeFindForm.componentLoaded" (onOkClicked)="criteriaClassCodeFindFormGridClickOK($event)"></tip-criteria-class-code-find-form>

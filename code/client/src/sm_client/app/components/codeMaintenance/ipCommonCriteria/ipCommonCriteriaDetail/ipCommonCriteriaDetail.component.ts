@@ -333,7 +333,7 @@ export class IpCommonCriteriaDetail extends IpCommonCriteriaController implement
             { "label": "P - Product", "value": "P" }
         ];
         this.critRecord = !this.objectIsEmpty(this.ipCommonCriteriaDomain.modifiedCritRecord) ? lodash.cloneDeep( this.ipCommonCriteriaDomain.modifiedCritRecord ) : lodash.cloneDeep( this.ipCommonCriteriaDomain.selectedListRow );
-        if ( this.critRecord && !this.objectIsEmpty(this.critRecord) ) {
+        if ( this.critRecord.ipCommCritPk ) {
             this.critRecord.specMin = this.convertToDecimalPlaces( this.critRecord.specMin );
             this.critRecord.specMax = this.convertToDecimalPlaces( this.critRecord.specMax );
             this.critRecord.bilateralTolerance = this.convertToDecimalPlaces( this.critRecord.bilateralTolerance );
