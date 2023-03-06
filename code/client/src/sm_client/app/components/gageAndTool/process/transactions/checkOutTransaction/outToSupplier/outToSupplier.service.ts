@@ -2,14 +2,20 @@
 'use strict';
 
 import { Injectable } from "@angular/core";
+import { Observable } from "rxjs";
+import { map } from "rxjs/operators";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
+import { FindFormPoListRequestDTO } from "src/sm_client/app/common/dataservice/dto/findFormPoListRequestDTO.model";
+import { FindFormPoListResponseDTO } from "src/sm_client/app/common/dataservice/dto/findFormPoListResponseDTO.model";
+import { SupplierNameRequestDTO } from "src/sm_client/app/common/dataservice/dto/supplierNameRequestDTO.model";
+import { SupplierNameResponseDTO } from "src/sm_client/app/common/dataservice/dto/supplierNameResponseDTO.model";
 import { TipTreeListColumn } from "src/sm_client/app/components/tipBasicComponents/tip-tree-list/tip-tree-list.types";
 
 @Injectable({
     providedIn: 'root',
 })
 
-export class outToSupplierService {
+export class OutToSupplierService {
     constructor(private angularDataService: AngularDataService) {
     }
 
@@ -116,5 +122,15 @@ export class outToSupplierService {
         }
         ];
         return columns;
+    }
+
+    getSupplierName(request: SupplierNameRequestDTO): Observable<SupplierNameResponseDTO> {
+        return this.angularDataService.getSupplierName(request)
+            .pipe(map(response => response.body));
+    }
+
+    getPoNumberList(request: FindFormPoListRequestDTO): Observable<FindFormPoListResponseDTO> {
+        return this.angularDataService.getPoNumberList(request)
+            .pipe(map(response => response));
     }
 }

@@ -2,47 +2,47 @@
 
     <div class="row" style="margin-bottom: 5px">
         <fieldset class="scheduler-border">
-            <legend class="scheduler-border"> {{vm.vari[0].ITEM_SPECIFIC}} </legend>
+            <legend class="scheduler-border"> {{vari[0].ITEM_SPECIFIC}} </legend>
             <div class="col-md-4">
                 <div>
-                    <button class="btn" title="Beginning" ng-disabled="!vm.allowPrev()" ng-click="vm.firstRecord()"><i
-                            class="glyphicon glyphicon-step-backward noMargin"></i></button>
-                    <button class="btn" title="Back" ng-disabled="!vm.allowPrev()" ng-click="vm.prevRecord()"><i
-                            class="glyphicon glyphicon-backward noMargin"></i></button>
-                    <button class="btn" title="Forward" ng-disabled="!vm.allowNext()" ng-click="vm.nextRecord()"><i
-                            class="glyphicon glyphicon-forward noMargin"></i></button>
-                    <button class="btn" title="End" ng-disabled="!vm.allowNext()" ng-click="vm.lastRecord()"><i
-                            class="glyphicon glyphicon-step-forward noMargin"></i></button>
-                    <button class="btn" title="Delete" ng-disabled="!vm.canDeleteTransaction()"
-                        ng-click="vm.removeTransaction()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
-                    <!-- <button class="btn" title="Save" ng-disabled="!vm.allowSaveOrCancel()"
-                        ng-click="vm.saveChanges()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
-                    <button class="btn" title="Cancel" ng-disabled="!vm.allowSaveOrCancel()"
-                        ng-mousedown="vm.cancelChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button> -->
+                    <button class="btn" title="Beginning" [disabled]="!allowPrev()" (click)="firstRecord()"><i
+                        class="glyphicon glyphicon-step-backward noMargin"></i></button>
+                    <button class="btn" title="Back" [disabled]="!allowPrev()" (click)="prevRecord()"><i
+                        class="glyphicon glyphicon-backward noMargin"></i></button>
+                    <button class="btn" title="Forward" [disabled]="!allowNext()" (click)="nextRecord()"><i
+                        class="glyphicon glyphicon-forward noMargin"></i></button>
+                    <button class="btn" title="End" [disabled]="!allowNext()" (click)="lastRecord()"><i
+                        class="glyphicon glyphicon-step-forward noMargin"></i></button>
+                    <button class="btn" title="Delete" [disabled]="!canDeleteTransaction()"
+                        (click)="removeTransaction()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
+                    <!-- <button class="btn" title="Save" [disabled]="!allowSaveOrCancel()"
+                        (click)="saveChanges()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+                    <button class="btn" title="Cancel" [disabled]="!allowSaveOrCancel()"
+                        ng-mousedown="cancelChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button> -->
                 </div>
                 <!-- <div style="margin-top: 5px">
-                    <button class="btn btn-primary" title="{{vm.vari[0].MAINTENANCE_DETAILS}}"
-                        ng-disabled="!vm.allowMaintenanceDetails()"
-                        ng-click="vm.maintenanceDetails()">{{vm.vari[0].MAINTENANCE_DETAILS}}</button>
+                    <button class="btn btn-primary" title="{{vari[0].MAINTENANCE_DETAILS}}"
+                        [disabled]="!allowMaintenanceDetails()"
+                        (click)="maintenanceDetails()">{{vari[0].MAINTENANCE_DETAILS}}</button>
                 </div> -->
             </div>
             <div class="col-md-8">
                 <fieldset class="scheduler-border">
-                    <legend class="scheduler-border"> {{vm.vari[0].TRANSFER_FROM}} </legend>
+                    <legend class="scheduler-border"> {{vari[0].TRANSFER_FROM}} </legend>
                     <div class="row margin-btn-rows">
                         <div class="col-md-2">
-                            <label>{{vm.vari[0].ASSET_TYPE}}</label>
+                            <label>{{vari[0].ASSET_TYPE}}</label>
                         </div>
                         <div class="col-md-3">
-                            <input type="text" class="form-control" ng-model="vm.userData.gtData.gtype" readonly
-                            ng-focus="vm.helpModalListener(vm.vari[0].ASSET_TYPE, 'ASSET_TYPE', 'c190e63fc8a333c6e82330112f4485e2ee21fe7a9d049060fda51fae059e2637:0')" >
+                            <input type="text" class="form-control" [(ngModel)]="userData.gtData.gtype" readonly
+                                (focus)="helpModalListener(vari[0].ASSET_TYPE, 'ASSET_TYPE', 'c190e63fc8a333c6e82330112f4485e2ee21fe7a9d049060fda51fae059e2637:0')" >
                         </div>
                         <div class="col-md-3">
-                            <label>{{vm.vari[0].STOCK_ROOM}}</label>
+                            <label>{{vari[0].STOCK_ROOM}}</label>
                         </div>
                         <div class="col-md-2">
-                            <input type="text" ng-model="vm.userData.gtData.stockRoom" class="form-control" readonly
-                            ng-focus="vm.helpModalListener(vm.vari[0].STOCK_ROOM, 'Stock_Room_Global', 'c190e63fc8a333c6e82330112f4485e2ee21fe7a9d049060fda51fae059e2637:1')" >
+                            <input type="text" [(ngModel)]="userData.gtData.stockRoom" class="form-control" readonly
+                                (focus)="helpModalListener(vari[0].STOCK_ROOM, 'Stock_Room_Global', 'c190e63fc8a333c6e82330112f4485e2ee21fe7a9d049060fda51fae059e2637:1')" >
                         </div>
                     </div>
                 </fieldset>
@@ -51,60 +51,54 @@
     </div>
     <div class="row margin-btn-rows">
         <div class="col-md-12 gt-transaction-in hide-options-checkbox-in-multiple-mode-tree-list ">
-            <tiptreelist treelistcontainer="vm.domain.treeListContainer" treelistconfig="vm.treeListConfig"
-                results="vm.domain.originalTreeListData">
-            </tiptreelist>
+            <!-- <tiptreelist treelistcontainer="domain.treeListContainer" treelistconfig="treeListConfig"
+                results="domain.originalTreeListData">
+            </tiptreelist> -->
+            <tip-tree-list
+                [treeListContainer]="domain.treeListContainer"
+                [treeListConfig]="treeListConfig"
+                [results]="domain.originalTreeListData"
+                [lang]="vari[0]">
+            </tip-tree-list>
         </div>
     </div>
     <div class="row margin-btn-rows">
         <fieldset class="scheduler-border">
-            <legend class="scheduler-border"> {{vm.vari[0].COMMENTS}} </legend>
-            <div id="checkOutTransferCommentsContainer" dx-html-editor="vm.getEditorConfig()"></div>
+            <legend class="scheduler-border"> {{vari[0].COMMENTS}} </legend>
+            <!-- <div id="checkOutTransferCommentsContainer" dx-html-editor="getEditorConfig()"></div> -->
+            <dx-html-editor #checkOutTransferCommentsContainer
+                [(value)]="domain.outToTransferInfo.commentsText"
+                [readOnly]='domain.byTransCommentEditable'>
+            </dx-html-editor>
         </fieldset>
     </div>
     <div class="row margin-btn-rows">
         <div class="col-md-12">
             <fieldset class="scheduler-border">
-                <legend class="scheduler-border"> {{vm.vari[0].TRANSFERRED_TO}} </legend>
+                <legend class="scheduler-border"> {{vari[0].TRANSFERRED_TO}} </legend>
                 <div class="row margin-btn-rows">
                     <div class="col-md-3">
-                        <label>{{vm.vari[0].NEW_ASSET_TYPE_AND_STOCK_ROOM}}</label>
+                        <label>{{vari[0].NEW_ASSET_TYPE_AND_STOCK_ROOM}}</label>
                     </div>
                     <div class="col-md-4">
-                        <select ng-model="vm.selectedAssetTypeAndStockRoom" ng-change="vm.updateSockRoomList()" class="form-control"
-                            ng-options="temp as (temp.gtype + ', ' + temp.stockRoom + ' - ' + (temp.gtTypeDesc ? temp.gtTypeDesc : '') + ', ' + (temp.stockRoomDesc ? temp.stockRoomDesc : '')) for temp in vm.gtTypeStockRoomList"
-                            ng-focus="vm.helpModalListener(vm.vari[0].NEW_ASSET_TYPE_AND_STOCK_ROOM, 'NEW_ASSET_TYPE_AND_STOCK_ROOM', 'c190e63fc8a333c6e82330112f4485e2ee21fe7a9d049060fda51fae059e2637:2')" >
+                        <select [(ngModel)]="selectedAssetTypeAndStockRoom" (ngModelChange)="updateSockRoomList()" class="form-control"
+                            (focus)="helpModalListener(vari[0].NEW_ASSET_TYPE_AND_STOCK_ROOM, 'NEW_ASSET_TYPE_AND_STOCK_ROOM', 'c190e63fc8a333c6e82330112f4485e2ee21fe7a9d049060fda51fae059e2637:2')" >
+                            <option *ngFor="let temp of gtTypeStockRoomList" [ngValue]="temp">{{(temp.gtype + ', ' + temp.stockRoom + ' - ' + (temp.gtTypeDesc ? temp.gtTypeDesc : '') + ', ' + (temp.stockRoomDesc ? temp.stockRoomDesc : ''))}}</option>
                         </select>
-                        
                     </div>
                 </div>
-                    <div class="col-md-3">
-                        <label>{{vm.vari[0].DATE_TRANSFERRED_OUT}}</label>
-                    </div>
-                    <div class="col-md-4">
-                        <input type="datetime-loca" ng-model="vm.domain.outToTransferInfo.dateTransferOut" class="form-control" readonly
-                        ng-focus="vm.helpModalListener(vm.vari[0].DATE_TRANSFERRED_OUT, 'Date_Transferred', 'c190e63fc8a333c6e82330112f4485e2ee21fe7a9d049060fda51fae059e2637:3')" >
-                    </div>
+                <div class="col-md-3">
+                    <label>{{vari[0].DATE_TRANSFERRED_OUT}}</label>
                 </div>
-
-                <!-- 40250 - Commented Stock room dropdown -->
-                <!-- <div class="row margin-btn-rows">
-                    <div class="col-md-3">
-                        <label>{{vm.vari[0].STOCK_ROOM}}</label>
-                    </div>
-                    <div class="col-md-4">
-                        <select ng-model="vm.domain.outToTransferInfo.newStockRoom" ng-change="" class="form-control"
-                        ng-options="temp.stockRoom as (temp.stockRoom + ' - ' + (temp.stockRoomDesc ? temp.stockRoomDesc : '')) for temp in vm.stockRoomList"
-                        >
-                    </select>
-                    </div>
-                </div> -->
+                <div class="col-md-4">
+                    <input type="datetime-loca" [(ngModel)]="domain.outToTransferInfo.dateTransferOut" class="form-control" readonly
+                        (focus)="helpModalListener(vari[0].DATE_TRANSFERRED_OUT, 'Date_Transferred', 'c190e63fc8a333c6e82330112f4485e2ee21fe7a9d049060fda51fae059e2637:3')" >
+                </div>
             </fieldset>
         </div>
     </div>
-
 </div>
-
-<tipcustomerfindform pagescope="vm" lang="vm.vari[0]"></tipcustomerfindform>
+<!-- TODO: below find forms are not available in the UI -->
+<!-- <tipcustomerfindform pagescope="vm" lang="vm.vari[0]"></tipcustomerfindform>
 <tipcontractfindform pagescope="vm" lang="vm.vari[0]"></tipcontractfindform>
-<tipprogramfindform pagescope="vm" lang="vm.vari[0]"></tipprogramfindform>
+<tipprogramfindform pagescope="vm" lang="vm.vari[0]"></tipprogramfindform> -->

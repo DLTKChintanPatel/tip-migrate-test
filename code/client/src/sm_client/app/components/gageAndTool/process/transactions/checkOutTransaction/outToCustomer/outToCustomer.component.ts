@@ -1,16 +1,22 @@
 // LINT_TAG 10B2A7143DC2A859D0682AC78479818B00716C7C976042906F69D87DDB1446C5
 'use strict';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { DxHtmlEditorComponent } from 'devextreme-angular';
 import dxTreeList from 'devextreme/ui/tree_list';
+import { InfoDrilldownRequestDTO, InfoDrillDownType } from 'src/sm_client/app/common/dataservice/dto/infoDrilldownRequestDTO.model';
 import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/common/enums-angular';
-import { ContractFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/contractFindForm/contractFindForm.component';
-import { CustomerFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/customerFindForm/customerFindForm.component';
-import { ProgramFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/programFindForm/programFindForm.component';
+import { ContractFindFormComponent, ContractFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/contractFindForm/contractFindForm.component';
+import { CustomerFindFormComponent, CustomerFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/customerFindForm/customerFindForm.component';
+import { ProgramFindFormComponent, ProgramFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/programFindForm/programFindForm.component';
+import { TipInfoDrilldownComponent } from 'src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.component';
+import { TipAttachmentSettings } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { TipTreeListConfig } from 'src/sm_client/app/components/tipBasicComponents/tip-tree-list/tip-tree-list.types';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
-import { showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
+import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
+import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { CheckOutTransactionDomain, OriginalTreeListDataInterface } from '../checkOutTransaction.domain';
 import { CheckOutTransactionService } from '../checkOutTransaction.service';
 import { CheckOutTransactionCommonController } from '../checkOutTransactionCommon.controller';
@@ -22,9 +28,13 @@ import { OutToCustomerService } from './outToCustomer.service';
 })
 
 export class OutToCustomerComponent extends CheckOutTransactionCommonController implements OnInit, OnDestroy, AfterViewInit {
-    currentCustomerFindFormField: string;
     customerNumberMRUValues: string[];
-    treeListConfig: TipTreeListConfig<OriginalTreeListDataInterface>;
+
+    @ViewChild("checkOutCustomerCommentsContainer") checkOutCommentsHtmlEditorComponent: DxHtmlEditorComponent;
+    infoDrillDownComponent = new LazyLoadedChildHelper<TipInfoDrilldownComponent>();
+    @ViewChild(TipInfoDrilldownComponent) set infoDrillDownInit(element: TipInfoDrilldownComponent) {
+        this.infoDrillDownComponent.componentSetter(element);
+    }
 
     customerFindFormComponent = new LazyLoadedChildHelper<CustomerFindFormComponent>();
     contractFindFormComponent = new LazyLoadedChildHelper<ContractFindFormComponent>();
@@ -76,6 +86,7 @@ export class OutToCustomerComponent extends CheckOutTransactionCommonController 
     }
     ngAfterViewInit(): void {
         this.loadTreeList();
+        this.setEditorConfig();
     }
 
     // loadAssetStatus() {
@@ -121,54 +132,64 @@ export class OutToCustomerComponent extends CheckOutTransactionCommonController 
         })
     }
 
-    customerFindFormGridClickOK ( selectedRow ) {
-        angular.element( '#customerQuery' ).modal( 'hide' );
+    customerFindFormGridClickOK ( selectedRow: CustomerFindFormEvent ) {
+        hideModal('#customerQuery');
         this.domain.outToCustomerInfo.customer = selectedRow[0].customer;
     }
 
     openContractFindFormModal() {
-        openContractFindForm( this, false );
-        angular.element( '#contractQuery' ).modal( 'show' );
+        // openContractFindForm( this, false );
+        showModal('#contractQuery');
+        this.contractFindFormComponent.loadComponent().then(component => {
+            component.showFindForm(false);
+        })
     }
 
-    contractFindFormGridClickOK ( rowData ) {
-        angular.element( '#contractQuery' ).modal( 'hide' );
+    contractFindFormGridClickOK ( rowData: ContractFindFormEvent ) {
+        // angular.element( '#contractQuery' ).modal( 'hide' );
+        hideModal('#contractQuery');
         this.domain.outToCustomerInfo.contract = rowData[0].contract;
         // this.recordIsEdited();
     }
 
     openProgramFindFormModal() {
-        angular.element( '#programQuery' ).modal( 'show' );
-        openProgramFindForm( this );
+        // angular.element( '#programQuery' ).modal( 'show' );
+        showModal('#programQuery');
+        // openProgramFindForm( this );
+        this.programFindFormComponent.loadComponent().then(component => {
+            component.showFindForm(null, false);
+        })
     }
 
-    programFindFormGridClickOK ( selectedRow ) {
-        angular.element( '#programQuery' ).modal( 'hide' );
+    programFindFormGridClickOK ( selectedRow: ProgramFindFormEvent ) {
+        // angular.element( '#programQuery' ).modal( 'hide' );
+        hideModal('#programQuery');
         this.domain.outToCustomerInfo.programCode = selectedRow[0].programCode;
         // this.recordIsEdited();
     }
 
-    getEditorConfig() {
-        let self = this;
-        let editorConfig = this.getDefaultHtmlEditorConfig();
+    setEditorConfig() {
+        let editorConfig = getDefaultHtmlEditorConfig();
         editorConfig.height = 200;
-        editorConfig.readOnly = '!vm.domain.byCustCommentEditable';
+        editorConfig.readOnly = !this.domain.byCustCommentEditable;
         editorConfig.bindingOptions = {
-            "value":    'vm.domain.outToCustomerInfo.commentsText',
-            "readOnly": '!vm.domain.byCustCommentEditable',
-            "disabled": 'false'
+            "value":    this.domain.outToCustomerInfo.commentsText,
+            "readOnly": !this.domain.byCustCommentEditable,
+            "disabled": false
         };
-        return editorConfig;
+        setHtmlConfigToComponent(this.checkOutCommentsHtmlEditorComponent, editorConfig);
     }
 
-    showInfoDrilldownFrom(fieldData, caption, type) {
-        if (!this.isNullOrEmpty(fieldData) && type != null) {
-            let params = {
+    showInfoDrilldownFrom(fieldData: string, caption: string, type: InfoDrillDownType) {
+        if (!isNullOrEmpty(fieldData) && type != null) {
+            let params: InfoDrilldownRequestDTO = {
                 "drilldownValue": fieldData,
                 "businessUnit":   this.userData.businessUnit,
                 "drilldownType":  type
             };
-            showInfoDrilldown(this, caption, params);
+            this.infoDrillDownComponent.loadComponent().then(element => {
+                element.showInfoDrilldown(caption, params);
+            });
         }
     }
 }

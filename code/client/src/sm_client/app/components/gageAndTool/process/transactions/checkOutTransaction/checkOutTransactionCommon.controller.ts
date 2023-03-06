@@ -24,6 +24,8 @@ export class CheckOutTransactionCommonController extends BaseComponentController
     parentIdExpr: string;
     currentSelectedKey: string;
     @ViewChild(TipTreeListComponent) treeListComponent: TipTreeListComponent;
+    treeListConfig: TipTreeListConfig<OriginalTreeListDataInterface>;
+    currentCustomerFindFormField: string;
     constructor(public name: string, public checkOutTransactionService: CheckOutTransactionService, public domain: CheckOutTransactionDomain, public tipSharedService: TipSharedService) {
         super(name, tipSharedService.dataService, tipSharedService.uiRouter, domain, tipSharedService);
         this.messageDialogBoxService = tipSharedService.messageDialogBoxAngularService;

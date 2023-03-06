@@ -54,18 +54,14 @@ import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from 'src/sm_cli
 
 export class OutByEmployeeComponent extends CheckOutTransactionCommonController implements OnInit, OnDestroy, AfterViewInit {
     messageDialogBoxService: MessageDialogBoxAngularService;
-    currentCustomerFindFormField: string;
     restService: RestServiceProvider;
     workOrderMRUValues: string[];
     workCenterMRUValues: string[];
-    treeListConfig: TipTreeListConfig<OriginalTreeListDataInterface>;
     employeeCheckedOutGridContainer: string;
     printSelection: string;
     employeeCheckedOutGridConfig: TipGridConfig<any>;
     gridListComponent: GridComponent;
     API_BASE_URL: string;
-
-    checkOutCommentsAttachmentSettings: TipAttachmentSettings;
 
     @ViewChild("checkOutEmployeeCommentsContainer") checkOutCommentsHtmlEditorComponent: DxHtmlEditorComponent;
 

@@ -2315,6 +2315,8 @@ import { DateOfExpectedReturnForGtCheckOutRequestDTO } from './dto/dateOfExpecte
 import { DateOfExpectedReturnForGtCheckOutResponseDTO } from './dto/dateOfExpectedReturnForGtCheckOutResponseDTO.model';
 import { GetToolsForLabelRequestDTO } from './dto/getToolsForLabelRequestDTO.model';
 import { GetToolsForLabelResponseDTO } from './dto/getToolsForLabelResponseDTO.model';
+import { SecGrpRelListRequestDTO } from './dto/secGrpRelListRequestDTO.model';
+import { SecGrpToGtTypeRelResponseDTO } from './dto/secGrpToGtTypeRelResponseDTO.model';
 
 
 const HTTP = new WeakMap();
@@ -10008,6 +10010,10 @@ export class AngularDataService {
 
     getToolForLabelPrinting(params: GetToolsForLabelRequestDTO) {
         return this.doPut<GetToolsForLabelResponseDTO>('gt/getToolForLabelPrinting', params);
+    }
+
+    getSecGrpToGtTypeRelList(params: SecGrpRelListRequestDTO) {
+        return this.doPut<SecGrpToGtTypeRelResponseDTO>("securityGroup/gtTypeRel/list", params);
     }
 
 }
