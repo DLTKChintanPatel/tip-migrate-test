@@ -14,6 +14,7 @@ import { StockRoomFindFormComponent, StockRoomFindFormEvent } from 'src/sm_clien
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { CheckInTransactionDomain, GridRecordInterface } from '../checkInTransaction.domain';
 import { TipTreeListComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-tree-list/tip-tree-list.component';
+import dxTreeList from "devextreme/ui/tree_list";
 
 @Component({
     selector: 'check-in-transaction-transfer-in',
@@ -65,7 +66,7 @@ export class CheckInTranssactionTransferInComponent extends CheckInTransactionCo
     }
 
     saveChanges(): void {
-        let treeList = getTreeListInstance(this.domain.treeListContainer);
+        let treeList: dxTreeList = this.domain.treeListComponent.getTreeListInstance();
         let gridRow = treeList.getNodeByKey(this.domain.currentSelectedKey).data;
         gridRow.calDueDate = this.domain.currentSelectedRecord.calDueDate;
         gridRow.location = this.domain.currentSelectedRecord.location;
