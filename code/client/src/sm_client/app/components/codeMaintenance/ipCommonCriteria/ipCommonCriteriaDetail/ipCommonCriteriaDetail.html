@@ -685,20 +685,6 @@
     </div>
 </div>
 
-<!-- Warning Modal -->
-<div class="modal2" id="ipCommonCriteriaDetailWarningModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
-    <div class="modal-dialog" role="document" style="margin-top: 160px;">
-        <div class="modal-content">
-            <div class="modal-body" style="white-space:pre-line;">
-                {{warningMessage}}
-            </div>
-            <div class="modal-footer">
-                <button type="button" (click)="warnClickOK()" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK}}"><div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div></button>
-            </div>
-        </div>
-    </div>
-</div>
-
 <!-- Audit Trail Modal -->
 <div class="modal" id="ipCommonCriteriaAuditTrailModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog modal-lg" role="document" style="margin-top: 160px;">
@@ -776,20 +762,6 @@
             <div class="modal-footer">
                 <button type="button" class="btn btn-default" data-dismiss="modal" attr.title="{{vari[0].CANCEL}}" (click)="openSearchOnTypeFindForm('hide')"><div class="fixed-length" style="width: 90px;">{{vari[0].CANCEL}}</div></button>
                 <button type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK}}" (click)="openSearchOnTypeFindForm('hideOkay')"><div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div></button>
-            </div>
-        </div>
-    </div>
-</div>
-
-<!-- General warning modal -->
-<div class="modal2" id="riRecordToolsWarning" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
-    <div class="modal-dialog" role="document" style="margin-top: 160px;">
-        <div class="modal-content">
-            <div class="modal-body" style="white-space:pre-line;">
-                {{reqToolsDuplicateWarning}}
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK }}"><div class="fixed-length" style="width: 30px;">{{vari[0].OK }}</div></button>
             </div>
         </div>
     </div>
@@ -978,7 +950,16 @@
 
 
 
+<tip-asset-number-find-form  [lang]="vari[0]"
+(onOkClicked)="assetNumberFindFormGridClickOK($event)"
+*ngIf="assetNumberFindForm.componentLoaded"
+></tip-asset-number-find-form>
 
-<tip-asset-number-find-form  [lang]="vari[0]"  (onOkClicked)="assetNumberFindFormGridClickOK($event)"></tip-asset-number-find-form>
-<tip-asset-family-find-form  [lang]="vari[0]"  (onOkClicked)="assetFamilyFindFormGridClickOK($event)"></tip-asset-family-find-form>
-<tip-info-drill-down [lang]="vari[0]"></tip-info-drill-down>
+<tip-asset-family-find-form  [lang]="vari[0]"
+(onOkClicked)="assetFamilyFindFormGridClickOK($event)"
+*ngIf="assetFamilyFindForm.componentLoaded">
+</tip-asset-family-find-form>
+
+<tip-info-drill-down [lang]="vari[0]"
+*ngIf="infoDrillDown.componentLoaded">
+</tip-info-drill-down>
