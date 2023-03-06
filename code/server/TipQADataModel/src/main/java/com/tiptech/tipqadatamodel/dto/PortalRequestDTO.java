@@ -17,6 +17,10 @@ public class PortalRequestDTO {
     private Boolean activateSupplierBySiteCode;
     private RecordStatus recordStatus;
 
+    private Long dmsn;
+
+    private String ccLoginId;
+
     public String getSupplier() {
         return supplier;
     }
@@ -79,6 +83,22 @@ public class PortalRequestDTO {
 
     public void setLoginId(String loginId) {
         this.loginId = loginId;
+    }
+
+    public Long getDmsn() {
+        return dmsn;
+    }
+
+    public void setDmsn(Long dmsn) {
+        this.dmsn = dmsn;
+    }
+
+    public String getCcLoginId() {
+        return ccLoginId;
+    }
+
+    public void setCcLoginId(String ccLoginId) {
+        this.ccLoginId = ccLoginId;
     }
 
     public boolean validate() throws Exception {
