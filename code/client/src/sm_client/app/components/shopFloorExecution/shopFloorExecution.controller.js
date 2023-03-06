@@ -3095,7 +3095,7 @@ class ShopFloorExecutionController extends ComponentController {
         this.customCalcNeedToBeSaved = false;
         this.domain.currentSelectedBatchIndex = 0;
         //Load custom data capture elements
-        let promise1 = this.loadCustomElements(groupManagementInfo, this.domain.customElementsAssociatedToTheGroupOp);
+        let promise1 = this.loadCustomElementsAndUiLayout(groupManagementInfo, true);
         let promise2 = this.loadSnTransHist(groupManagementInfo);
         let promise3 = this.getWorkOrderSerialNumbers(groupManagementInfo);
         Promise.all([ promise1, promise2, promise3 ]).then(data => {
@@ -3110,7 +3110,6 @@ class ShopFloorExecutionController extends ComponentController {
                 this.updateShopDataViewOnlyFlag(false);
             }
             this.getSavedElementsData(null, groupManagementInfo);
-            this.loadUILayout(groupManagementInfo);
             this.loadPieceLevelDataCaptureGrid(groupManagementInfo);
             if (this.domain.workOrderSerializable) {
                 this.domain.timeLapseSerializedBatchSelectGridConfig = this.getTimeLapseSerializedBatchSelectGridConfig();
@@ -3130,6 +3129,18 @@ class ShopFloorExecutionController extends ComponentController {
         this.materialExpirViewOverrideGridConfig = this.getMaterialExpirViewOverrideGridConfig(this);
         this.filterChange(this);
         this.activateActionItemsTab();
+    }
+
+
+    loadCustomElementsAndUiLayout(groupManagementInfo, fromShopDataModal = false) {
+        this.loadUILayout(groupManagementInfo, fromShopDataModal).then(uiLayoutResult => {
+            return this.loadCustomElements(groupManagementInfo, this.domain.customElementsAssociatedToTheGroupOp).then(() => {
+                if(this.enableCustomDataCapture) {
+                    document.getElementById('customElementsTab').click();
+                }
+                this.setDataSegmentsBasedOnUiLayout(uiLayoutResult);
+            })
+        });
     }
 
     updateShopDataViewOnlyFlag(viewOnly = false) {
@@ -8870,7 +8881,7 @@ class ShopFloorExecutionController extends ComponentController {
         return customElementDataDTO;
     }
     /** Load Ui layout from database. If there is not configuration exist in database it will load default config. */
-    loadUILayout(groupManagementInfo) {
+    loadUILayout(groupManagementInfo, fromShopDataModal = false) {
         let operationCode = !this.objectIsEmpty(groupManagementInfo) ? groupManagementInfo.operationCode : this.domain.currentOperationInfo.operation.operationCode;
         //layout is saved at operation BU level
         /** Use the current operation BU only when its available and not group managed.
@@ -8888,35 +8899,42 @@ class ShopFloorExecutionController extends ComponentController {
             "typeRev":      typeRev,
             "businessUnit": layoutBusinessUnit
         };
-        super.loadUILayout(params).then(result => {
-            if (result && angular.isString(result.layoutObject)) {
-                let uiLayoutObj = angular.fromJson(result.layoutObject);
-                if (uiLayoutObj) {
-                    $log.info("Loading custom layout from server");
-                    let allSavedElements = super.createAndLoadLookUpMap([ uiLayoutObj.customDataCaptureView ]);
-                    let allDefaultElements = super.createAndLoadLookUpMap([ this.customDataCaptureView ]);
-                    if (uiLayoutObj.customDataCaptureView) {
-                        this.customDataCaptureView = this.mergeUiLayout(uiLayoutObj.customDataCaptureView, this.customDataCaptureView, allSavedElements, allDefaultElements);
-                    }
+        return super.loadUILayout(params).then(result => {
+            if(!fromShopDataModal) {
+                this.setDataSegmentsBasedOnUiLayout(result);
+            }
+            return result;
+        });
+    }
+
+    setDataSegmentsBasedOnUiLayout(uiLayoutResult) {
+        if (uiLayoutResult && angular.isString(uiLayoutResult.layoutObject)) {
+            let uiLayoutObj = angular.fromJson(uiLayoutResult.layoutObject);
+            if (uiLayoutObj) {
+                $log.info("Loading custom layout from server");
+                let allSavedElements = super.createAndLoadLookUpMap([ uiLayoutObj.customDataCaptureView ]);
+                let allDefaultElements = super.createAndLoadLookUpMap([ this.customDataCaptureView ]);
+                if (uiLayoutObj.customDataCaptureView) {
+                    this.customDataCaptureView = this.mergeUiLayout(uiLayoutObj.customDataCaptureView, this.customDataCaptureView, allSavedElements, allDefaultElements);
                 }
             }
-            if (this.domain.currentOperationInfo.isOperationReadOnly || !this.doesUserHaveSkill()) {
-                super.setScreenViewOnly([ this.customDataCaptureView ]);
-            }
-            this.assignUILayoutDataSources(this.customDataCaptureView);
+        }
+        if (this.domain.currentOperationInfo.isOperationReadOnly || !this.doesUserHaveSkill()) {
+            super.setScreenViewOnly([ this.customDataCaptureView ]);
+        }
+        this.assignUILayoutDataSources(this.customDataCaptureView);
 
-            //Syncing subelements datasource to element dataSource for recordAsset
-            let recordAssetElements = this.customDataCaptureView.filter(element => element.elementType == "recordAsset");
-            if (recordAssetElements && recordAssetElements.length > 0) {
-                recordAssetElements.forEach(element => {
-                    if (element.subElements && element.subElements.length > 0) {
-                        element.subElements.forEach(subElement => {
-                            subElement.dataSource = element.dataSource;
-                        });
-                    }
-                });
-            }
-        });
+        //Syncing subelements datasource to element dataSource for recordAsset
+        let recordAssetElements = this.customDataCaptureView.filter(element => element.elementType == "recordAsset");
+        if (recordAssetElements && recordAssetElements.length > 0) {
+            recordAssetElements.forEach(element => {
+                if (element.subElements && element.subElements.length > 0) {
+                    element.subElements.forEach(subElement => {
+                        subElement.dataSource = element.dataSource;
+                    });
+                }
+            });
+        }
     }
 
     checkForOvenAutoclave(element) {
