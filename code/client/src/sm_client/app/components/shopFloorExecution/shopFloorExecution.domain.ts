@@ -223,8 +223,9 @@ export class ShopFloorExecutionDomain extends EventQueueService<DmDomainEvents,a
     isTimeLapseElementInStep: boolean;
     timeLapseElementIndex: number;
     isNewBatch: boolean;
-    hasCustomElement: {moduleFk: number};
+    hasCustomElement: {moduleFk: number, moduleRev: number, moduleName: string};
     recordAssetGroupsGridData: GUiAssetSpecData[];
+    sfeInstEnableCustomDataCapture: boolean;
     groupManagementCompleteBatchDeferred: (GroupManagementCompletionStatus) => void;
     singleStepCompletionPromise: (boolean) => void;
     

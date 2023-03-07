@@ -100,7 +100,6 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     serialNumbersGridData: any[] = [];
     originalViewTimeGridData: any[] = [];
     viewTimeGridData: any[] = [];
-    shopToolsGridData: any[] = [];
     customElementMaterialAllocation: any = {};
     customElementAttachmentBarSettings: any[] = [];
     instCustomElementAttachmentBarSettings: any[] = [];
@@ -111,7 +110,6 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     canCreateConfig: boolean = true;
     printOneReportForEachSerial: boolean = false;
     lowerLevelRowsSelected: boolean = false;
-    lowerLevelTransactMaterialRowsSelected: boolean = false;
     disableDeletePieceRow: boolean = true;
     allowSupervisorOverride: boolean = true;
     targetRow: any = null;
@@ -123,7 +121,6 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     allowQEPartFind: boolean;
     witnessComments: string = "";
     witnessQuantity: number = 0;
-    witnessCompleteQuantity: number = 0;
     witnessSerialSet: boolean = false;
     originalWitnessedList: any[] = [];
     originalNonWitnessedList: any[] = [];
@@ -136,16 +133,11 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     witnessClockState = null;
     opValidateSkillFor: string = "";
     tempCompleteWitnessSerials: any[];
-    tempInventoryGridData: any = {};
-    expirationWarningFromMaterialAllocationLoad: boolean = false;
     overConsumptionAuthorizationFromTransactionModal: boolean = false;
-    overrideInv: boolean = false;
     showDetailsForQty: boolean = false;
     suppressingMatAllocForInventory: boolean = false;
     tempInventoryItemData: any = {};
-    hasSelectedLotCode: boolean = false;
     selectedLotCode: any = null;
-    selectedSerialNumber: any = null;
     selectedLotCodeDisabled: boolean = true;
     warnMultipleLl: boolean = false;
     warnInvalidPnSnV: boolean = false;
@@ -2324,30 +2316,6 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         }
     }
 
-    clearCurrentOverrideHistory() {
-        this.supervisorAuthenticateSuccess = false;
-        this.dataSegmentResultsAttachSettings.isViewOnly = true;
-        this.skillLevelResultsAttachSettings.isViewOnly = true;
-        this.supervisorPassword = "";
-        this.supervisorLoginId = this.userData.supervisor;
-        this.overrideComments = "";
-        this.errorMessageShow = false;
-        this.skillLevelResultsAttachSettings.attachmentGrp = 0;
-        this.drawRedBorder = false;
-        this.materialExpirSupOverrideFlag = false;
-    }
-
-    continueTransaction() {
-        this.savedInventoryItemData = {};
-        if (this.overrideInv) {
-            this.clearCurrentOverrideHistory();
-            this.savedInventoryItemData = this.tempInventoryGridData;
-            this.actualOpenTransactMaterialModal(this.savedInventoryItemData.lotCode);
-            this.overrideInv = false;
-            this.expirationWarningFromMaterialAllocationLoad = false;
-        }
-    }
-
     performOverride() {
         let self = this;
         if (this.overrideComments && (!this.materialExpirSupOverrideFlag || this.materialExpirSupOverrideFlag === false)) {
@@ -3733,41 +3701,6 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         return (this.domain.batchList && this.domain.batchList.length > 1 && this.domain.currentSelectedBatchIndex < (this.domain.batchList.length - 1) && !this.domain.isNewBatch);
     }
 
-    loadShopRecordToolsData(openShopDataModal, groupManagementInfo) {
-        let params = {
-            "operationCode":  this.objectIsEmpty(groupManagementInfo) ? this.domain.currentOperationInfo.woOperationStepRecord.operationCode : groupManagementInfo.operationCode,
-            "stepOrder":      this.objectIsEmpty(groupManagementInfo) ? this.domain.currentOperationInfo.woOperationStepRecord.stepOrder : groupManagementInfo.stepOrder,
-            "stepOrderSub":   this.objectIsEmpty(groupManagementInfo) ? this.domain.currentOperationInfo.woOperationStepRecord.stepOrderSub : groupManagementInfo.stepOrderSub,
-            "partNumber":     this.objectIsEmpty(groupManagementInfo) ? this.domain.selectedWorkOrderData.partNumber : groupManagementInfo.partNumber,
-            "workOrder":      this.objectIsEmpty(groupManagementInfo) ? this.domain.selectedWorkOrderData.workOrder : groupManagementInfo.workOrder,
-            "businessUnit":   this.userData.businessUnit,
-            "opcodeRevision": this.objectIsEmpty(groupManagementInfo) ? this.domain.currentOperationInfo.woOperationStepRecord.opcodeRevision : groupManagementInfo.opcodeRevision
-        };
-        return this.dataService.getShopRecordToolsData(params)
-            .then(data => {
-                $log.info('get shopTools Data: ', data);
-                if (data.data.message) {
-                    this.warningMessage = data.data.message;
-                    angular.element("#warningModalParent").modal("show");
-                } else {
-                    if (openShopDataModal) {
-                        angular.element("#assetUsageModal").modal("show");
-                        this.setFocusToBarcodeInput("barCodeInputAssetUsageModal");
-                    }
-                    if (data.data.sfeToolUsage) {
-                        this.shopToolsGridData = data.data.sfeToolUsage;
-                        //this.domain.setSnSetup(data.data.snSetup);
-                    } else {
-                        this.shopToolsGridData = [];
-                    }
-                    this.reqToolListingData = data.data.requiredToolsList ? data.data.requiredToolsList : [];
-                    this.shopToolsGridConfig = this.getShopToolsGridConfig();
-                    this.sfeRequiredToolListingGridConfiguration = this.getSfeRequiredToolListingGridConfig(this);
-                    this.reqToolSatisfied();
-                }
-            });
-    }
-
     reqToolSatisfied() {
         this.normalizeAllReqAsset();
         if (this.shopToolsGridData.length > 0 && this.reqToolListingData.length > 0) {
@@ -3823,18 +3756,6 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             angular.element('#pageContent').addClass("no-margin");
             hideFirstPane("ShopFloorSplitter");
         }
-    }
-
-    getShopToolsGridConfig() {
-        let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
-        gridConfig.columns = this.getShopDataCollectionGridColumns(this.vari[0]);
-        gridConfig.onRowClick = (e) => {
-            $log.info('onRowClick', e);
-        };
-        gridConfig.columnAutoWidth = true;
-        gridConfig.wordWrapEnabled = true;
-        gridConfig.height = 300;
-        return gridConfig;
     }
 
     getShopDataCollectionGridColumns(lang) {
@@ -4746,83 +4667,6 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         });
     }
 
-    initiateTraceabilityValidateion(serialNumbers, groupManagementInfo, skipTheActualValidation) {
-        if (!skipTheActualValidation) {
-            return this.traceabilityValidation(serialNumbers, groupManagementInfo);
-        } else {
-            return Promise.resolve();
-        }
-    }
-
-    traceabilityValidation(serialNumbers, groupManagementInfo) {
-        var deferred = $.Deferred();
-
-        let params = {
-            "workOrder":             this.objectIsEmpty(groupManagementInfo) ? this.domain.selectedWorkOrderData.workOrder : groupManagementInfo.workOrder,
-            "businessUnit":          this.userData.businessUnit,
-            "operationStepOrder":    this.objectIsEmpty(groupManagementInfo) ? this.domain.currentOperationInfo.woOperationStepRecord.stepOrder : groupManagementInfo.stepOrder,
-            "operationStepOrderSub": this.objectIsEmpty(groupManagementInfo) ? this.domain.currentOperationInfo.woOperationStepRecord.stepOrderSub : groupManagementInfo.stepOrderSub,
-            "serialNumbers":         serialNumbers
-        };
-
-        this.dataService.getTraceabilityValidationResult( params ).then( data => {
-            if (data.data.message) {
-                this.messageDialogBoxService.show(data.data.message, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-                    this.resolveSingleStepCompletionPromise(false);
-                    deferred.reject();
-                });
-            } else if (data.data.missingTraceabilityList && data.data.missingTraceabilityList.length > 0) {
-                var warningMessage = this.vari[0].TRACEABILITY_CONFIRM;
-                warningMessage = warningMessage.replace('%1%', getMissingComponentMessage(data.data.missingTraceabilityList, this.vari[0]));
-                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
-                    if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                        deferred.resolve();
-                    } else {
-                        this.resolveSingleStepCompletionPromise(false);
-                        deferred.reject();
-                    }
-                });
-            } else {
-                deferred.resolve();
-            }
-        });
-
-        function getMissingComponentMessage(componentList, lang) {
-            var message = '';
-            componentList.forEach(item => {
-                message += '\n';
-                message += lang.UPPER_LEVEL_SERIAL_NUMBER + ': ' + item.ulSerialNumber + '\n';
-                message += lang.LOWER_LEVEL_COMPONENT_PART_NUMBER + ': ' + item.llComponentPartNumber + '\n';
-                message += lang.MISSING_TRACEABLE_ELEMENTS + ': ';
-                if (item.missingSerialNumber) {
-                    message += lang.LOWER_LEVEL_SERIAL_NUMBER + ', ';
-                }
-
-                if (item.missingLotCode) {
-                    message += lang.LOWER_LEVEL_LOT_CODE + ', ';
-                }
-
-                if (item.missingDateCode) {
-                    message += lang.LOWER_LEVEL_DATE_CODE + ', ';
-                }
-
-                if (item.missingHeatCode) {
-                    message += lang.LOWER_LEVEL_HEAT_CODE + ', ';
-                }
-
-                if (item.missingInventoryNumber) {
-                    message += lang.LOWER_LEVEL_INVENTORY_ITEM_NUMBER + ', ';
-                }
-
-                message = message.substring(0, message.length - 2) + '\n';
-            });
-
-            return message + '\n';
-        }
-
-        return deferred.promise();
-    }
-
     // Serialized completion
     manageAssignedUnassignedSerials(arrayFrom, arrayTo, selectedOpts) {
         if (selectedOpts) {
@@ -5150,73 +4994,6 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         }
     }
 
-    // Non Serilized Completion
-    completePartialModalOpen() {
-        if ((this.enableCustomDataCapture || this.customDataCaptureInstView.length > 0 || (this.domain.fromSfeInstruction && this.domain.sfeInstEnableCustomDataCapture)) && (this.customDataCaptureView.length > 0 || this.pieceLevelDataCaptureView.length > 0 || this.customDataCaptureInstView.length > 0)) {
-            let noCompletableBatch = false;
-            if (this.domain.batchList.length > 0) {
-                let completableBatches = this.domain.batchList.filter(x => {
-                    return x.status == 'O' && x.quantity > 0;
-                });
-                if (completableBatches.length > 0) {
-                    this.domain.currentSelectedBatch = {};
-                    this.setCurrentBatchSerialNumbers();
-                    this.sfeBatchPartialCompletionGridConfig = this.getSfeBatchPartialCompletionGridConfig(this);
-                    let dataGrid = getGridInstance(this.domain.timeLapseNonSerializedBatchSelectGridContainer);
-                    if (dataGrid) {
-                        dataGrid.deselectAll();
-                    }
-                    let dataGrid2 = getGridInstance(this.sfeBatchPartialCompletionGridContainer);
-                    if (dataGrid2) {
-                        dataGrid2.deselectAll();
-                    }
-                    // Mfg % complete field initialization
-                    this.openQty = 0;
-                    this.updatePctCmplt = null;
-                    this.domain.batchList.forEach(x => {
-                        if (x.status == 'O' && x.quantity > 0) {
-                            this.openQty += x.quantity;
-                        }
-                    });
-                    angular.element("#sfeCompletePartialBatchSelctionPrompt").modal("show");
-                } else {
-                    noCompletableBatch = true;
-                }
-            } else {
-                noCompletableBatch = true;
-            }
-            if (noCompletableBatch) {
-                let preventionMsg = this.getVariMessage("NO_OPEN_BATCH_RECORDS_ARE_AVAILABLE_TO_ASSOCIATE_TO_THIS_COMPLETION_ACTION");
-                this.messageDialogBoxService.show(preventionMsg, this.enums.MESSAGE_DIALOG_BOX.OK);
-            }
-        } else {
-            this.getCompletionQty(false);
-        }
-    }
-
-    getCompletionQty(completeAll) {
-        this.completionQty = null;
-        let mfgQty = this.domain.currentOperationInfo.woOperationStepRecord.qtyMfg ? this.domain.currentOperationInfo.woOperationStepRecord.qtyMfg : 0;
-        let workOrderQty = this.domain.currentOperationInfo.woOperationStepRecord.workOrderQty ? this.domain.currentOperationInfo.woOperationStepRecord.workOrderQty : 0;
-
-        if (!completeAll && (this.domain.currentOperationInfo.woOperationStepRecord.reqSfeWitness == "P" || this.domain.currentOperationInfo.woOperationStepRecord.reqSfeWitness == "M")) {
-            this.getWitnessTransQuantity();
-            this.showPartialCompleteModal();
-        } else if (!completeAll) {
-            this.showPartialCompleteModal();
-        } else {
-            this.completionQty = workOrderQty - mfgQty;
-        }
-    }
-
-    showPartialCompleteModal() {
-        this.orderOperationQty = this.domain.currentOperationInfo.woOperationStepRecord.workOrderQty ? this.domain.currentOperationInfo.woOperationStepRecord.workOrderQty : 0;
-        this.currentCmpltQty = this.domain.currentOperationInfo.woOperationStepRecord.qtyMfg ? this.domain.currentOperationInfo.woOperationStepRecord.qtyMfg : 0;
-        this.openQty = this.orderOperationQty - this.currentCmpltQty;
-        this.updatePctCmplt = null;
-        angular.element("#partialCompletionModal").modal("show");
-    }
-
     checkUpdatePctCompleteChng() {
         let self = this;
         if (this.openQty > 0 && this.updatePctCmplt == 100) {
@@ -5241,59 +5018,6 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         }
     }
 
-    completePartialModalClickOK(completeAll, groupManagementInfo, isFromPartialComplete = false) {
-        if (this.isStepAlreadyReversedFromComplete) {
-            this.validateAlreadyCompletedAndReversedStep(null, completeAll, groupManagementInfo);
-            if (this.objectIsEmpty(groupManagementInfo)) {
-                this.hideCompletePartialModal();
-            }
-            return;
-        }
-        this.completionQty = completeAll ? this.completionQty
-            : this.objectIsEmpty(groupManagementInfo) ? this.enableCustomDataCapture || (this.domain.fromSfeInstruction && this.domain.sfeInstEnableCustomDataCapture) ? this.domain.currentSelectedBatch.quantity : this.completionQty : groupManagementInfo.groupQuantity;
-
-        if (!completeAll && this.isNullOrEmpty(groupManagementInfo) && !this.validatePartialQty(this.completionQty, groupManagementInfo)) {
-            return;
-        }
-
-        this.setCurrentBatchSerialNumbers(groupManagementInfo);
-        this.validatePreReleaseMaterial(null, completeAll, groupManagementInfo).then(() => {
-            this.isFromPartialComplete = isFromPartialComplete;
-            this.validateCompletionQty(this.completionQty, groupManagementInfo).then(() => {
-                //success
-                if (this.objectIsEmpty(groupManagementInfo)) {
-                    this.hideCompletePartialModal();
-                }
-                let serialNumbers = null;
-                if (this.domain.workOrderSerializable && this.domain.currentBatchSerialNumbers
-                    && this.domain.currentBatchSerialNumbers.length > 0) {
-                    serialNumbers = this.domain.currentBatchSerialNumbers.map(x => x.serialnum);
-                    this.completionSerialNumbersValidation(serialNumbers, completeAll, groupManagementInfo);
-                } else if (!this.domain.workOrderSerializable) {
-                    this.updateCompletionQuantities(serialNumbers, completeAll, groupManagementInfo);
-                } else if (this.domain.workOrderSerializable) {
-                    this.selectSerialModalClickOk(null, this.selectedOps);
-                    this.hideCompletePartialModal();
-                }
-            }, (continueOpStepUpdate) => {
-                //fail
-                if (continueOpStepUpdate) {
-                    this.hideCompletePartialModal();
-                    let woOpStepParams = this.prepareWorkOrderOperationStepParams(groupManagementInfo);
-                    let workOrderOperationParams = this.getWoOpStepListParams(this.domain.selectedWorkOrderData);
-                    let params = {
-                        "workOrderOperationStep":    woOpStepParams,
-                        "workOrderOperationRequest": workOrderOperationParams
-                    };
-                    let self = this;
-                    this.dataService.updateWoOperationStepMfgPctUpdate(params).then((data) => {
-                        self.performOpStepListUpdate(self, data, self.domain.selectedWorkOrderData, false, true);
-                    });
-                }
-            });
-        });
-    }
-
     hideCompletePartialModal() {
         if (this.enableCustomDataCapture || (this.domain.fromSfeInstruction && this.domain.sfeInstEnableCustomDataCapture)) {
             angular.element("#sfeCompletePartialBatchSelctionPrompt").modal("hide");
@@ -5301,69 +5025,6 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             angular.element("#partialCompletionModal").modal("hide");
         }
         this.clearPartialCompleteModalFlags();
-    }
-
-    prepareWorkOrderOperationStepParams(groupManagementInfo) {
-        let workOrderObj;
-        let operationStepObj;
-        let operationInfoObj;
-        if (this.objectIsEmpty(groupManagementInfo)) {
-            workOrderObj = this.domain.selectedWorkOrderData;
-            operationStepObj = this.domain.currentOperationInfo.woOperationStepRecord;
-            operationInfoObj = this.domain.currentOperationInfo;
-        } else {
-            workOrderObj = groupManagementInfo;
-            operationStepObj = groupManagementInfo;
-            operationInfoObj = groupManagementInfo;
-        }
-
-        let workOrderOperationStep = {
-            "workOrder":                  workOrderObj.workOrder,
-            "operationCode":              operationStepObj.operationCode,
-            "whoModifiedStep":            this.userData.loginId,
-            "stepOrder":                  operationStepObj.stepOrder,
-            "stepOrderSub":               operationStepObj.stepOrderSub,
-            "businessUnit":               operationStepObj.businessUnit,
-            "routeRev":                   operationStepObj.routeRev,
-            "partNumber":                 workOrderObj.partNumber,
-            "partRevision":               workOrderObj.partRevision,
-            "dateCodeQuantity":           this.completionQty,
-            "hostOrganization":           workOrderObj.hostOrganization,
-            "storedUID":                  workOrderObj.storedUID ? workOrderObj.storedUID : "",
-            "concatenatedUID":            workOrderObj.concatenatedUid ? workOrderObj.concatenatedUid : "",
-            "heatCode":                   workOrderObj.heatCode ? workOrderObj.heatCode : "",
-            "dateCode":                   workOrderObj.dateCode ? workOrderObj.dateCode : "",
-            "lotCode":                    workOrderObj.lotCode ? workOrderObj.lotCode : "",
-            "traceCode":                  workOrderObj.traceCode ? workOrderObj.traceCode : "",
-            "overrideBy":                 operationInfoObj.hasBeenOverridden ? operationInfoObj.hasBeenOverridden : "",
-            "overrideComment":            operationInfoObj.overrideComments ? operationInfoObj.overrideComments : "",
-            "overrideAttachmentGrp":      operationInfoObj.overrideAttachmentGrp ? operationInfoObj.overrideAttachmentGrp : 0,
-            'isStepReversedFromComplete': operationStepObj.isStepReversedFromComplete,
-            "mfgPercentageCmplt":         this.completionQty == this.openQty ? 100 : this.updatePctCmplt
-        };
-        return workOrderOperationStep;
-    }
-
-    //completion call
-    updateCompletionQuantities(serialNumberList, completeAll, groupManagementInfo) {
-        this.initiateTraceabilityValidateion(serialNumberList, groupManagementInfo, this.isStepAlreadyReversedFromComplete).then(() => {
-            let workOrderOperationStep = this.prepareWorkOrderOperationStepParams(groupManagementInfo);
-            this.initiateCheckForToolUsage(groupManagementInfo, this.isStepAlreadyReversedFromComplete).then(() => {
-                this.checkForTimeLapseWarning(true, false, completeAll, groupManagementInfo).then(() =>{
-                    this.validateCustomElementData(serialNumberList, this.completionQty, completeAll, groupManagementInfo).then(() => {
-                        this.operationComletionObject = {
-                            'workOrderOperationStep': workOrderOperationStep,
-                            'groupManagementInfo':    groupManagementInfo,
-                            'serialNumberList':       serialNumberList,
-                            'completeAll':            completeAll
-                        };
-                        this.validateToleranceLevelForDataSegment(null, groupManagementInfo, completeAll);
-                    });
-                }, () => {});
-            }, () => {
-                //fail
-            });
-        });
     }
 
     continueOperationCompletion() {
@@ -5432,7 +5093,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             "scrapQty":               this.domain.scrapQty
         };
         console.log("updating completion QTY:", params);
-        this.dataService.updateCompletionQuantities(params).then(data => {
+        this.shopFloorExecutionService.updateCompletionQuantities(params).then(data => {
             let completeOperationEndTime = new Date();
             $log.info("Complete operation ends at " + completeOperationEndTime);
             let operationCompletionTakenTime = (completeOperationEndTime - this.completeOperationStartTime) / 1000;
@@ -5675,98 +5336,12 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         return deferred.promise;
     }
 
-    validatePreReleaseMaterial( serialNumberList, completeAll, groupManagementInfo ) {
-        var deferred = this.$q.defer();
-        let allowProcessPreReleaseTcm = this.objectIsEmpty(groupManagementInfo) ? this.domain.currentOperationInfo.woOperationStepRecord.allowProcessPreReleaseTcm : groupManagementInfo.allowProcessPreReleaseTcm;
-        let customDataCaptureSource = this.objectIsEmpty(groupManagementInfo) ? this.customDataCaptureView : this.customDataCaptureInstView;
-        if (allowProcessPreReleaseTcm == 'T') {
-            deferred.resolve();
-            return deferred.promise;
-        }
-
-        let batches = [];
-        if (completeAll && this.domain.batchList && this.domain.batchList.length > 0) {
-            batches = angular.copy(this.domain.batchList);
-        } else if (!completeAll) {
-            if (!this.objectIsEmpty(groupManagementInfo)) {
-                let batch = {
-                    "sfeBatchRecordsPk": groupManagementInfo.sfeBatchRecordsPk,
-                    "revision":          groupManagementInfo.batchRevision,
-                    "status":            groupManagementInfo.status,
-                    "quantity":          groupManagementInfo.quantity,
-                    "snsn":              groupManagementInfo.minStepSn,
-                    "batchNumber":       groupManagementInfo.batchNumber
-                };
-                batches.push(batch);
-            } else if (!this.objectIsEmpty(this.domain.currentSelectedBatch)) {
-                batches.push(this.domain.currentSelectedBatch);
-            }
-        }
-        for (let batchIndex in batches) {
-            let batchRecord = batches[batchIndex];
-            let timeControlledEvents = this.customElementsDataFromDb.filter(row => {
-                let timeControlledDataCapture = customDataCaptureSource.filter(record => record.elementId === row.elementId && row.batchNumber == batchRecord.batchNumber);
-                if (timeControlledDataCapture && timeControlledDataCapture.length > 0) {
-                    return timeControlledDataCapture[0].elementType === 'timeControlled';
-                } else {
-                    return false;
-                }
-            });
-
-            if (timeControlledEvents && timeControlledEvents.length > 0) {
-                let allocatedMaterials = this.customElementMaterialAllocation[timeControlledEvents[0].elementId];
-                if (allocatedMaterials && allocatedMaterials.length > 0) {
-                    let failedPreReleaseMaterials = [];
-                    allocatedMaterials.forEach(record => {
-                        if (record.preReleaseState === 'T') {
-                            failedPreReleaseMaterials.push(record);
-                        }
-                    });
-                    if (failedPreReleaseMaterials.length > 0) {
-                        let warningMessage = this.vari[0].OPERATION_CANNOT_BE_COMPLETED_WITH_PRERELEASE_MATERIAL_ALLOCATED;
-                        let serialNumbers = "";
-                        if (serialNumberList && serialNumberList.length > 0) {
-                            serialNumberList.forEach(record => {
-                                serialNumbers += record + ", ";
-                            });
-                            serialNumbers.slice(0, -2);
-                        }
-                        let replaceMessage = "";
-                        failedPreReleaseMaterials.forEach(row => {
-                            replaceMessage += '\n\nSerial Numbers: ' + serialNumbers + '\n' +
-                                            'Inventory Item Number: ' + row.inventoryItemNumber + '\n' +
-                                            'Part Number: ' + row.partNumber + '\n' +
-                                            'Inventory Status: ' + row.inventoryStatus;
-                        });
-                        warningMessage = warningMessage.replace('%1%', replaceMessage);
-                        if (!this.objectIsEmpty(groupManagementInfo)) {
-                            this.checkForGroupCompletionDeferResolve(groupManagementInfo, this.enums.GROUP_MANAGEMENT_VALIDATION_FAILED, warningMessage, true);
-                        } else {
-                            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                        }
-                        this.resolveSingleStepCompletionPromise(false);
-                        deferred.reject();
-                        return deferred.promise;
-                    }
-                }
-            }
-        }
-        deferred.resolve();
-        return deferred.promise;
-    }
-
     initiateCompletionSerialNumberValidation(serialNumberList, completeAll, groupManagementInfo, isStepAlreadyReversedFromComplete) {
         if (!isStepAlreadyReversedFromComplete) {
             return this.completionSerialNumbersValidation(serialNumberList, completeAll, groupManagementInfo);
         } else {
             this.validateAlreadyCompletedAndReversedStep(serialNumberList, completeAll, groupManagementInfo);
         }
-    }
-
-    validateAlreadyCompletedAndReversedStep(serialNumberList, completeAll, groupManagementInfo) {
-        this.validatePreReleaseMaterial(serialNumberList, completeAll, groupManagementInfo).then(() => {
-            this.updateCompletionQuantities(serialNumberList, completeAll, groupManagementInfo);
-        });
     }
 
     completionSerialNumbersValidation(serialNumberList, completeAll, groupManagementInfo) {
@@ -5894,39 +5469,6 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             this.checkForGroupCompletionDeferResolve(this.completeGroupRow, this.enums.GROUP_MANAGEMENT_VALIDATION_FAILED);
         }
         this.resolveSingleStepCompletionPromise(false);
-    }
-
-    initiateCheckForToolUsage(groupManagementInfo, skipTheActualCheck) {
-        if (!skipTheActualCheck) {
-            return this.checkForToolUsage(groupManagementInfo);
-        } else {
-            return Promise.resolve();
-        }
-    }
-
-    checkForToolUsage(groupManagementInfo) {
-        let deferred = this.$q.defer();
-        let reqToolUsage = this.objectIsEmpty(groupManagementInfo) ? this.domain.currentOperationInfo.operation.reqToolUsage : groupManagementInfo.reqToolUsage;
-        let minToolsRequired = this.objectIsEmpty(groupManagementInfo) ? this.domain.currentOperationInfo.operation.minToolsRequired : groupManagementInfo.minToolsRequired;
-        if (reqToolUsage == 'T' && minToolsRequired) {
-            this.loadShopRecordToolsData(false, groupManagementInfo).then(data => {
-                if (this.shopToolsGridData && this.shopToolsGridData.length < minToolsRequired) {
-                    this.warningMessage = this.vari[0].MINIMUM_TOOLS_PREVENT;
-                    if (!this.objectIsEmpty(groupManagementInfo)) {
-                        this.checkForGroupCompletionDeferResolve(groupManagementInfo, this.enums.GROUP_MANAGEMENT_VALIDATION_FAILED, this.warningMessage, true);
-                    } else {
-                        angular.element("#notWitnessedQuantityPrev").modal("show");
-                    }
-                    this.resolveSingleStepCompletionPromise(false);
-                    deferred.reject();
-                } else {
-                    deferred.resolve();
-                }
-            });
-        } else {
-            deferred.resolve();
-        }
-        return deferred.promise;
     }
 
     notWitnessedQuantityWarnModalClickCancel() {
@@ -6379,32 +5921,6 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         }
     }
 
-    getWitnessTransQuantity() {
-        let mfgQty = this.domain.currentOperationInfo.woOperationStepRecord.qtyMfg ? this.domain.currentOperationInfo.woOperationStepRecord.qtyMfg : 0;
-        let params = this.getWitnessTransListParams();
-        let quantity = 0;
-        this.shopFloorExecutionService.getOpWitnessTransList(params).then(data => {
-            for (var item in data.hasWitnessedList) {
-                quantity += data.hasWitnessedList[item].quantity;
-            }
-            this.witnessCompleteQuantity = quantity;
-            let completionQty = this.witnessCompleteQuantity - mfgQty;
-            this.completionQty = completionQty < 0 ? 0 : completionQty;
-        });
-    }
-
-    getWitnessTransListParams() {
-        let currentOp = this.domain.currentOperationInfo;
-        let params = {
-            "workOrder":     this.domain.selectedWorkOrderData.workOrder,
-            "businessUnit":  this.userData.businessUnit,
-            "operationCode": currentOp.woOperationStepRecord.operationCode,
-            "stepOrder":     currentOp.woOperationStepRecord.stepOrder,
-            "stepOrderSub":  currentOp.woOperationStepRecord.stepOrderSub
-        };
-        return params;
-    }
-
     getWitnessTransQuantityWithLoginIdDetails() {
         let params = this.getWitnessTransListParams();
 
@@ -6527,22 +6043,6 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                 element.snSpecInstructionsPk = instruction.snSpecInstructionsPk;
             });
         }
-    }
-
-    numberToleranceValidation(element) {
-        let minTolerance = Number(element.tempNumMinValue);
-        let maxTolerance = Number(element.tempNumMaxValue);
-        let inputValue = element.dataSource[element.bindValue];
-        let validated = true;
-        if (inputValue === 0 || inputValue ) {
-            if ((minTolerance === 0 || minTolerance) &&  inputValue <  minTolerance) {
-                validated = false;
-            }
-            if ((maxTolerance === 0 || maxTolerance) &&  inputValue >  maxTolerance) {
-                validated = false;
-            }
-        }
-        element.drawRedBackGround = !validated;
     }
 
     getSavedElementsDataAllForOpCompletion(snTransHistSn, groupManagementInfo) {
@@ -7287,7 +6787,6 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     createCustomElemenetDataDto(specificElemSet, fromGroupManagement) {
         let customElementDataDTO = [];
         let customElementSource = fromGroupManagement ? this.customDataCaptureInstView : this.customDataCaptureView;
-        // this.groupNoToAssetVal = [];
         if (this.customElementData) {
             for (var key1 in this.customElementData) {
                 if (key1.includes('ev2') && (!this.customElementData[key1.replace('ev2', '')] && this.customElementData[key1.replace('ev2', '')] != 0)) {
@@ -7391,7 +6890,6 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                                     "groupNo":    fullKey.groupNo,
                                     "assetValue": this.customElementData[key]
                                 };
-                                // this.groupNoToAssetVal.push(recordAssetCustData);
                                 let alreadyAddedToCustomDto = customElementDataDTO.filter(record => record.elementId == fullKey.elementId);
                                 if (!alreadyAddedToCustomDto || alreadyAddedToCustomDto.length == 0) {
                                     data.screenName = "shopData";
@@ -7423,67 +6921,6 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         $log.info('customElementDataDTO', customElementDataDTO);
         return customElementDataDTO;
     }
-
-    loadPromptInventoryGridData(dataCollectionClicked, groupManagementInfo) {
-        let params = {
-            "workOrder":    this.objectIsEmpty(groupManagementInfo) ? this.domain.selectedWorkOrderData.workOrder : groupManagementInfo.workOrder,
-            "businessUnit": this.userData.businessUnit
-        };
-        this.dataService.getMaterialAllocationListWithBlankDataSegment(params).then(result => result.data)
-            .then(data => {
-                if (data.message) {
-                    this.warningMessage = this.getVariMessage(data.message);
-                    angular.element('#warningMessageTcDetail').modal('show');
-                } else if (data.materialAllocationList) {
-                    if (dataCollectionClicked) {
-                        this.dataService.getCurrentDBTime().then(result => {
-                            for ( let i = 0; i < data.materialAllocationList.length; i++ ) {
-                                if (!this.isNullOrEmpty(data.materialAllocationList[i].shelfLifeExpirationDate) && new Date(result.data.currentDate) > new Date(data.materialAllocationList[i].shelfLifeExpirationDate)) {
-                                    this.tempInventoryGridData = data.materialAllocationList[i];
-                                    let warningMessage = this.vari[0].ONE_OR_MORE_INVENTORY_ITEM_NUMBER_SHELF_LIFE_DAYS_EXPIRATION_DATE_HAVE_EXPIRED_AS_LISTED_BELOW;
-                                    this.expirationWarningFromMaterialAllocationLoad = true;
-                                    if (this.userData.samlUser != true) {
-                                        this.timeout(() => {
-                                            openMaterialExpirationWarningMessages(this, warningMessage, [ data.materialAllocationList[i] ]);
-                                        }, 0);
-                                    } else {
-                                        this.openMaterialExpirationWarningMessageForSAMLUser(warningMessage, [ data.materialAllocationList[i] ]);
-                                    }
-                                } else if (!this.isNullOrEmpty(data.materialAllocationList[i].shelfLifeWipExpirationDate) && new Date(result.data.currentDate) > new Date(data.materialAllocationList[i].shelfLifeWipExpirationDate)) {
-                                    this.tempInventoryGridData = data.materialAllocationList[i];
-                                    let warningMessage = this.vari[0].ONE_OR_MORE_INVENTORY_ITEM_NUMBER_SHELF_LIFE_WIP_EXPIRATION_DATE_HAVE_EXPIRED_AS_LISTED_BELOW;
-                                    this.expirationWarningFromMaterialAllocationLoad = true;
-                                    if (this.userData.samlUser != true) {
-                                        this.timeout(() => {
-                                            openMaterialExpirationWarningMessages(this, warningMessage, [ data.materialAllocationList[i] ]);
-                                        }, 0);
-                                    } else {
-                                        this.openMaterialExpirationWarningMessageForSAMLUser(warningMessage, [ data.materialAllocationList[i] ]);
-                                    }
-                                } else if (!this.isNullOrEmpty(data.materialAllocationList[i].roomTemperatureExpirationDate) && new Date(result.data.currentDate) > new Date(data.materialAllocationList[i].roomTemperatureExpirationDate)) {
-                                    this.tempInventoryGridData = data.materialAllocationList[i];
-                                    let warningMessage = this.vari[0].ONE_OR_MORE_INVENTORY_ITEM_NUMBER_1_ROOM_LIFE_DAYS_EXPIRATION_DATE_HAS_EXPIRED_AS_LISTED_BELOW;
-                                    warningMessage = warningMessage.replace("%1%", '(' + data.materialAllocationList[i].inventoryItemNumber + ')');
-                                    warningMessage = warningMessage.replace("%2%", '(' + data.materialAllocationList[i].roomTemperatureExpirationDate + ')');
-                                    this.expirationWarningFromMaterialAllocationLoad = true;
-                                    if (this.userData.samlUser != true) {
-                                        this.timeout(() => {
-                                            openMaterialExpirationWarningMessages(this, warningMessage, [ data.materialAllocationList[i] ]);
-                                        }, 0);
-                                    } else {
-                                        this.openMaterialExpirationWarningMessageForSAMLUser(warningMessage, [ data.materialAllocationList[i] ]);
-                                    }
-                                }
-                            }
-                            let materialAllocationList = data.materialAllocationList;
-                            this.promptInvItemNumberGridData = materialAllocationList;
-                        });
-                    } else {
-                        let materialAllocationList = data.materialAllocationList;
-                        this.promptInvItemNumberGridData = materialAllocationList;
-                    }
-                }
-            });
 
     materialAllocationModalClickOk() {
         let dataGrid = getGridInstance(this.promptInvItemNumberGridContainer);
@@ -7551,76 +6988,6 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                     });
                 }
             });
-        }
-    }
-
-    openMaterialExpirationWarningMessageForSAMLUser(expireWarning, inventory) {
-        let storedOverrideInventoryNumber = JSON.parse(window.localStorage.getItem('sfeMatAllocationItemNumbers'));
-        console.log ("overriddenFor" + window.localStorage.getItem('overriddenFor'));
-        let override = false;
-        let overrideComments = null;
-        let inventoryItemNumberFromOverride;
-        if (storedOverrideInventoryNumber && storedOverrideInventoryNumber.length > 0 && this.tempInventoryGridData) {
-            console.log ("storedOverrideInventoryNumber found");
-            for (let i = 0; i < storedOverrideInventoryNumber.length; i++) {
-                if (storedOverrideInventoryNumber[i].inventoryItemNumber == this.tempInventoryGridData.inventoryItemNumber) {
-                    override = true;
-                    console.log("override:  " + override);
-                    overrideComments = storedOverrideInventoryNumber[i].overrideComments;
-                    inventoryItemNumberFromOverride = storedOverrideInventoryNumber[i].inventoryItemNumber;
-                    this.skillLevelResultsAttachSettings.attachmentGrp = storedOverrideInventoryNumber[i].attachmentGrp;
-                    break;
-                }
-            }
-        }
-
-        if (override == true && window.localStorage.getItem('overriddenFor') == this.userData.loginId && this.tempInventoryGridData
-            && this.tempInventoryGridData.inventoryItemNumber == inventoryItemNumberFromOverride && overrideComments) {
-            saveAttachmentBars([ this.skillLevelResultsAttachSettings ]).then(() => {
-                this.dataService.getCurrentDBTime().then(data => {
-                    if (data.data.message) {
-                        this.messageDialogBoxService.show(data.data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
-                    } else {
-                        let params = {
-                            "modLinkFrom":           "SFE_MAT_ALLOC",
-                            "overrideAttachmentGrp": this.skillLevelResultsAttachSettings.attachmentGrp,
-                            "whoApproved":           window.localStorage.getItem("whoApproved") ? window.localStorage.getItem("whoApproved") : this.userData.supervisor,
-                            "overriddenFor":         this.userData.loginId,
-                            "businessUnit":          this.userData.businessUnit,
-                            "comments":              this.overrideComments,
-                            "workOrder":             this.domain.selectedWorkOrderData.workOrder,
-                            "inventoryItemNumber":   this.tempInventoryGridData.inventoryItemNumber,
-                            "dateApproved":          data.data.currentDate
-                        };
-                        this.materialExpirSupOverrides.push(params);
-                        if (!this.expirationWarningFromMaterialAllocationLoad) {
-                            let lData = JSON.parse(this.currentElementRecord.attributes);
-                            if (lData.requireInventoryItems === 'T' && this.tempInventoryGridData.preReleaseState === 'T') {
-                                let warningMessage = this.vari[0].THE_MATERIAL_ALLOCATED_IS_IN_PRERELEASE_STATE_DO_YOU_WISH_TO_CONTINUE;
-                                warningMessage = warningMessage.replace('%1%', '\n\nInventory Item Number: ' + this.tempInventoryGridData.inventoryItemNumber + '\n' +
-                                                                        'Part Number: ' + this.tempInventoryGridData.partNumber + '\n' +
-                                                                        'Inventory Status: ' + this.tempInventoryGridData.inventoryStatus);
-                                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
-                                    .then(response => {
-                                        if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                                            this.addMaterialToCustomElement();
-                                        }
-                                    });
-                            } else {
-                                this.addMaterialToCustomElement();
-                            }
-                        }
-                        this.drawRedBorder = false;
-                        this.materialExpirSupOverrideFlag = false;
-                        this.continueTransaction();
-                    }
-                });
-            });
-        } else {
-            this.clearLocalStorage();
-            this.timeout(() => {
-                openMaterialExpirationWarningMessages(this, expireWarning, inventory);
-            }, 0);
         }
     }
 
@@ -7817,68 +7184,6 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                         this.domain.partNumberRecordWithExtention = data.itemMaster;
                     }
                 });
-        }
-    }
-    viewPastResultsEvent(element) {
-        let spcCritSnForSpcPastResults;
-        spcCritSnForSpcPastResults = element ? element.spcCritSn : null;
-        if (this.priorStepIncompleteForSingleQtyWO()) {
-            this.preventPriorCheckOnCustomElement();
-            return;
-        } else if (this.domain.currentOperationInfo.woOperationStepRecord.operationStatus == 'C') {
-            this.actuallyViewSpcPastResults(spcCritSnForSpcPastResults);
-        } else {
-            let warningMessage = this.vari[0].INSPECTION_NOT_COMPLETE_SPC_WILL_NOT_INCLUDE_DATA;
-            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
-                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                    this.actuallyViewSpcPastResults(spcCritSnForSpcPastResults);
-                }
-            });
-        }
-    }
-
-    actuallyViewSpcPastResults(spcCritSnForSpcPastResults) {
-        this.domain.spcModalLoaded = true;
-        let params = {
-            "partNumber":    this.domain.selectedWorkOrderData.partNumber,
-            "machine":       'FROSFE',
-            "businessUnit":  this.userData.businessUnit,
-            "operationCode": this.domain.selectedWorkOrderData.operationCode,
-            "critSn":        spcCritSnForSpcPastResults ? [ spcCritSnForSpcPastResults ] : [],
-            "workCenter":    this.domain.selectedWorkOrderData.workCenter,
-
-        };
-        this.timeout(() => {
-            openStandaloneSpcPastResultsDetails(params);
-        }, 100);
-    }
-
-    startSessionEvent(element) {
-        if (this.priorStepIncompleteForSingleQtyWO()) {
-            this.preventPriorCheckOnCustomElement();
-            return;
-        } else {
-            this.getSpcSetup().then(success => {
-                if (success) {
-                    if (element.spcCritSn && element.spcDataEntryList.length == 0) {
-                        element.showSpcDataEntryGrid = true;
-                        element.spcDataEntryList.splice(0, element.spcDataEntryList.length);
-                        for (let i = 0; i < element.sampleQty; i++) {
-                            let entry = {
-                                "piece":        i + 1,
-                                "variable":     null,
-                                "whoModified":  null,
-                                "dateModified": null
-                            };
-                            element.spcDataEntryList.push(entry);
-                        }
-                        this.timeout(() => {
-                            getGridInstance(element.spcDataEntryListContainer).refresh();
-                            this.customeElementDataUpdated();
-                        }, 0);
-                    }
-                }
-            });
         }
     }
 
@@ -8201,28 +7506,6 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                         });
                     }
                 });
-            }
-        });
-    }
-
-    getSpcSetup() {
-        return this.$q((resolve, reject) => {
-            if (this.spcSetup) {
-                resolve(true);
-            } else {
-                let params = { "businessUnit": this.userData.businessUnit };
-                this.shopFloorExecutionService.getSpcSetup(params).then(data => {
-                    if (data.message) {
-                        this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                        this.openWarningModel();
-                        resolve(false);
-                    } else if (data.spcSetupList.length > 0) {
-                        this.spcSetup = data.spcSetupList[0];
-                        resolve(true);
-                    } else {
-                        resolve(false);
-                    }
-                }).catch(err => reject(err));
             }
         });
     }
@@ -10702,35 +9985,6 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         }
     }
 
-    setMachineData(element) {
-        this.currentMachineElement = element;
-
-        if (element.elementType === 'input' || element.elementType === 'number' || element.elementType === 'spcDataEntry') {
-            this.machineDataRetrievalMethod = element.machineDataRetrievalMethod || "";
-            this.deviceId = element.machineDataDeviceId || "";
-            this.testName = element.machineDataTestName || "";
-            if (element.elementType === 'spcDataEntry') {
-                let dataGrid = getGridInstance(element.spcDataEntryListContainer);
-                let selectedRow = dataGrid.getSelectedRowsData()[0];
-                let rows = dataGrid.getVisibleRows();
-                element.selectedRowIndex = rows.findIndex(row => row.data.piece == selectedRow.piece);
-            }
-        } else {
-            let dataGrid = getGridInstance(this.customDataCalcGridContainer + element.id);
-            let selectedRow = dataGrid.getSelectedRowsData()[0];
-            let rows = dataGrid.getVisibleRows();
-            element.selectedRowIndex = rows.findIndex(row => row.data.identifier == selectedRow.identifier);
-            this.machineDataRetrievalMethod = '';
-            this.deviceId = selectedRow.deviceId ? selectedRow.deviceId : (element.machineDataDeviceId ? element.machineDataDeviceId : "");
-            this.testName = selectedRow.testName ? selectedRow.testName : (element.machineDataTestName ? element.machineDataTestName : "");
-
-            if (this.machineRetrievalMethods[selectedRow.retrievalMethod]) {
-                this.machineDataRetrievalMethod = this.machineRetrievalMethods[selectedRow.retrievalMethod];
-            }
-            this.machineVariableActual = null;
-        }
-    }
-
     getMachineDataParams(element) {
         let params = {};
         if (element.elementType === 'input' || element.elementType === 'number' || element.elementType === 'spcDataEntry') {
@@ -10938,104 +10192,6 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         }
     }
 
-    getLowerLevelTransactMaterialGridData(filter = { "lotNumber": null, "serialnum": null }) {
-        let upperRecordWorkOrder = this.domain.selectedWorkOrderData;
-        let checkCustomerCode = this.userData.businessUnitObj.gBusinessUnitExt.hostMatConsumption === "P"
-            && this.userData.businessUnitObj.materialTransaction === "T";
-        let params = {
-            "partNumber":             this.currentLowerRecord ? this.currentLowerRecord.llPartNumber : '',
-            "projectId":              upperRecordWorkOrder.projectId,
-            "taskId":                 upperRecordWorkOrder.taskId,
-            "planningGroup":          upperRecordWorkOrder.planningGroup,
-            "warehouse":              upperRecordWorkOrder.warehouse,
-            "businessUnit":           this.userData.businessUnit,
-            "llComponentBomConfigId": this.currentLowerRecord ? this.currentLowerRecord.llComponentBomConfigId : null,
-            "hostOrganization":       upperRecordWorkOrder.hostOrganization,
-            "workOrder":              this.currentLowerRecord ? this.currentLowerRecord.ulWorkOrder : upperRecordWorkOrder.workOrder,
-            "serialnum":              filter.serialnum,
-            "llCustCode":             this.currentLowerRecord ? this.currentLowerRecord.llCustCode : null,
-            "checkCustomerCode":      checkCustomerCode ? true : false
-        };
-        return this.shopFloorExecutionService.getLowerLevelTransactMaterialGridData(params).then(result => {
-            if (result.message) {
-                this.messageDialogBoxService.show(result.message, this.enums.MESSAGE_DIALOG_BOX.OK);
-            } else {
-                this.lowerLevelTransactMaterialGridData = [];
-                if (!this.currentLowerRecord) {
-                    this.currentLowerRecord = {};
-                }
-                this.currentLowerRecord.availableQuantity = 0;
-                if (!checkCustomerCode) {
-                    if (filter.serialnum) {
-                        result.snTransactMaterialGridDataList = result.snTransactMaterialGridDataList.filter(material => material.serialnum === filter.serialnum);
-                    }
-                    if (filter.lotNumber) {
-                        result.gLotTransactMaterialGridDataList = result.gLotTransactMaterialGridDataList.filter(material => material.lotNumber === filter.lotNumber);
-                    }
-
-                    if (this.currentLowerRecord.traceBySerialNumber == "T"
-                        && result.snTransactMaterialGridDataList
-                        && result.snTransactMaterialGridDataList.length > 0) {
-                        result.snTransactMaterialGridDataList.forEach(element => {
-                            element.isLotTransaction = false;
-                            element.transactionType = "P";
-                            this.lowerLevelTransactMaterialGridData.push(element);
-                            this.currentLowerRecord.availableQuantity += element.transactionQuantity;
-                        });
-                    } else if (this.currentLowerRecord.traceByLotCode == "T"
-                        && result.gLotTransactMaterialGridDataList
-                        && result.gLotTransactMaterialGridDataList.length > 0) {
-                        result.gLotTransactMaterialGridDataList.forEach(element => {
-                            element.isLotTransaction = true;
-                            element.transactionType = "P";
-                            this.lowerLevelTransactMaterialGridData.push(element);
-                            this.currentLowerRecord.availableQuantity += element.transactionQuantity;
-                        });
-                    }
-                } else {
-                    // Get Material from G_Lot_Transactions when Inventory Consumption is at Project Level
-                    if (result.gLotTransactMaterialGridDataList
-                        && result.gLotTransactMaterialGridDataList.length > 0 ) {
-                        result.gLotTransactMaterialGridDataList.forEach(element => {
-                            element.isLotTransaction = true;
-                            element.transactionType = "P";
-                            this.lowerLevelTransactMaterialGridData.push(element);
-                            this.currentLowerRecord.availableQuantity += element.transactionQuantity;
-                        });
-                    }
-                }
-                // result.woPickListTransactMaterialGridDataList.forEach(element => {
-                //     element.transactionType = "N";
-                //     element.partNumber = element.component;
-                //     element.partDesc = element.componentDesc;
-                //     element.transactionQuantity = element.qtyIssued;
-                //     element.lotNumber = element.batchLotCode;
-                //     this.lowerLevelTransactMaterialGridData.push(element);
-                //     //this.currentLowerRecord.availableQuantity += element.transactionQuantity;
-                // });
-                this.timeout(() => {
-                    this.transactionTypeDropDownChange();
-                }, 0);
-            }
-        });
-    }
-
-    getLowerLevelTransactionTypeList() {
-        let params = {
-            "businessUnit": this.userData.businessUnit
-        };
-        this.shopFloorExecutionService.getLowerLevelTransactionTypeList(params).then(result => {
-            if (result.message) {
-                this.messageDialogBoxService.show(result.message, this.enums.MESSAGE_DIALOG_BOX.OK);
-            } else {
-                this.lowerLevelTransactionTypeList = [];
-                if (result.allocationStatusRecords) {
-                    this.prepareLowerLevelTransactionTypeList(result.allocationStatusRecords);
-                }
-            }
-        });
-    }
-
     getDefaultForNewAlloc () {
         let lowerLevelTransactionType = null;
         this.lowerLevelTransactionTypeList.forEach(element => {
@@ -11063,53 +10219,6 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         return lowerLevelTransactionType;
     }
 
-    getLowerLevelTransactionMaterialGridConfig() {
-        let self = this;
-        let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
-        gridConfig.columns = this.shopFloorExecutionService.getLowerLevelTransactionMaterialGridColumns(this.vari[0]);
-        gridConfig.columnAutoWidth = true;
-        gridConfig.wordWrapEnabled = true;
-        gridConfig.scrolling = {
-            "mode": 'virtual'
-        };
-        gridConfig.height = 300;
-        let superOnContentReady = gridConfig.onContentReady;
-        gridConfig.onContentReady = ( e ) => {
-            $log.info( 'onContentReady - getLowerLevelTransactionMaterialGridConfig', e );
-            superOnContentReady(e);
-            var keys = e.component.getSelectedRowKeys();
-            if ( keys.length == 0) {
-                if (this.appliedThroughInventoryItemNumber
-                    && this.lowerLevelTransactMaterialGridData
-                    && this.lowerLevelTransactMaterialGridData.length > 1) {
-                    return;
-                }
-                e.component.selectRowsByIndexes( 0 );
-                self.timeout(() => {
-                    self.useLowerLevelTransactionMaterial(e.component.getSelectedRowsData()[0]);
-                }, 0);
-            } else if (this.appliedThroughInventoryItemNumber && this.lowerLevelTransactMaterialGridData && this.lowerLevelTransactMaterialGridData.length > 1) {
-                e.component.deselectRows(keys);
-            }
-        };
-        gridConfig.onSelectionChanged = (e) => {
-            self.lowerLevelTransactMaterialRowsSelected = e.selectedRowsData.length > 0;
-            self.useLowerLevelTransactionMaterial(e.selectedRowsData[0]);
-        };
-
-        gridConfig.stateStoring = initGridStateStoring(self, self.sfeTransactMaterialGridContainer, self.sfeTransactMaterialGridGenericName);
-        gridConfig.onToolbarPreparing = (e) => {
-            getToolBarConfig(e, self, self.sfeTransactMaterialGridContainer, self.sfeTransactMaterialGridGenericName, self.gridConfigList, self.vari[0]);
-        };
-        return gridConfig;
-    }
-
-    useLowerLevelTransactionMaterial(row) {
-        if (row) {
-            this.currentSelectedTransactionModalRecord = row;
-        }
-    }
-
     openTransactMaterialModal() {
         this.clearTransactMaterialLotCodedata();
         this.currentLowerRecord = this.getSelectedRow();
@@ -11132,74 +10241,6 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                 this.appliedThroughInventoryItemNumber = false;
                 this.actualOpenTransactMaterialModal();
             }
-        }
-    }
-
-    isTraceableGridPopulatedWithMultipleWorkOrders() {
-        return this.tcMultipleWorkOrders && this.tcMultipleWorkOrders.length > 0;
-    }
-
-    getTheSumOfOrderQtyForDistinctWOrkOrders(distinctWorkOrders = []) {
-        return distinctWorkOrders
-            .map(workOrderString => this.tcWorkOrderMap.get(workOrderString))
-            .map(workOrder => workOrder ? workOrder.orderQty : 0)
-            .reduce((sum, qty) =>  sum + qty, 0);
-    }
-
-    getDistinctUlWorkOrdersForTheSelectedTraceableRecord(selectedRows) {
-        return [ ...new Set(selectedRows.map(r => r.ulWorkOrder)) ];
-    }
-
-    initialDataForTransactMaterialModal() {
-        this.workingQty = 0;
-        this.totalQuantityIssued = 0;
-        this.sumOfIssuedQuantity = 0;
-        let selectedRows = getGridInstance(this.tcLowerLevelGridContainer).getSelectedRowsData();
-        selectedRows.forEach(row => {
-            this.workingQty += row.ulQuantity;
-            this.totalQuantityIssued += row.totalIssuedQuantity;
-            this.sumOfIssuedQuantity += row.issuedQuantity;
-        });
-        if (this.isTraceableGridPopulatedWithMultipleWorkOrders()) {
-            this.totalQtyRequired = this.getTheSumOfOrderQtyForDistinctWOrkOrders(this.getDistinctUlWorkOrdersForTheSelectedTraceableRecord(selectedRows));
-        } else {
-            this.totalQtyRequired = this.llQuantity * this.domain.selectedWorkOrderData.orderQty;
-        }
-        if (this.isInactiveInventoryItemNumber) {
-            this.transactMaterialModalTransactionQuantity = this.sumOfIssuedQuantity;
-        } else {
-            if (this.tcmSetup.defaultTotalQtyToAllocate === "Z") {
-                this.transactMaterialModalTransactionQuantity = 0;
-            } else {
-                this.transactMaterialModalTransactionQuantity = this.getToFixedOrIntegerValue(this.llQuantity * this.workingQty, 4);
-            }
-        }
-        angular.element("#transactMaterialModal").modal("show");
-    }
-
-    actualOpenTransactMaterialModal(inventoryItemLotCode) {
-        this.hideAvailableQuantity = false;
-        if (this.currentLowerRecord) {
-            this.llQuantity = this.currentLowerRecord.llQuantity ? this.currentLowerRecord.llQuantity : 1;
-        } else {
-            this.llQuantity = 1;
-        }
-        if (!this.lowerLevelTransactMaterialGridConfig) {
-            this.lowerLevelTransactMaterialGridConfig = this.getLowerLevelTransactionMaterialGridConfig();
-        }
-        this.lowerLevelTransactionTypeList = this.getLowerLevelTransactionTypeList();
-        if (!this.suppressingMatAllocForInventory) {
-            let lotNumber = inventoryItemLotCode || this.hasSelectedLotCode ? inventoryItemLotCode : this.currentLowerRecord.lotCode;
-            this.getLowerLevelTransactMaterialGridData({
-                "lotNumber": this.currentLowerRecord.traceByLotCode == "T" ? lotNumber : null,
-                "serialnum": this.selectedSerialNumber ? this.selectedSerialNumber : this.currentLowerRecord.llSerialNumber
-            })
-                .then(data => {
-                    this.initialDataForTransactMaterialModal();
-                });
-        } else {
-            this.initialDataForTransactMaterialModal();
-            this.currentSelectedTransactionModalRecord = null;
         }
     }
 
@@ -11241,33 +10282,6 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     toggleShowTcmItemsOnly() {
         this.showTcmItemsOnly = !this.showTcmItemsOnly;
         this.filterChange(this);
-    }
-
-    transactionTypeDropDownChange() {
-        if (this.lowerLevelTransactionTypeList) {
-            this.currentLowerLevelTransactionType = this.lowerLevelTransactionTypeList.find(row => {
-                return row.allocStatus === this.lowerLevelTransactionType;
-            });
-            let dataGrid = getGridInstance(this.sfeTransactMaterialGridContainer);
-            if (!this.objectIsEmpty(dataGrid) && !this.objectIsEmpty(dataGrid.getDataSource())) {
-                if (this.currentLowerLevelTransactionType && this.currentLowerLevelTransactionType.transactionType === 'N') {
-                    // this.hideAvailableQuantity = true;
-                    // let opFilter = [
-                    //     [ [ "transactionType", "=", "N" ] ]
-                    // ];
-                    dataGrid.filter(null);
-                } else {
-                    // this.hideAvailableQuantity = false;
-                    // let opFilter = [
-                    //     [ [ "transactionType", "=", "P" ] ]
-                    // ];
-                    let opFilter = [
-                        [ [ "transactionQuantity", ">", 0 ] ]
-                    ];
-                    dataGrid.filter(opFilter);
-                }
-            }
-        }
     }
 
     updateTotalIssuedQuantities () {
@@ -12076,21 +11090,6 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         });
     }
 
-    prepareLowerLevelTransactionTypeList(allocationStatusRecords) {
-        let lowerLevelTransactionTypeList = [];
-        allocationStatusRecords.forEach(element => {
-            if (this.isInactiveInventoryItemNumber && element.transactionType != 'N') {
-                return;
-            }
-            lowerLevelTransactionTypeList.push(element);
-            if (element.defaultForNewAlloc === 'T') {
-                this.lowerLevelTransactionType = element.allocStatus;
-            }
-        });
-        lowerLevelTransactionTypeList.sort((a, b) => (a.allocStatus > b.allocStatus) ? 1 : -1);
-        this.lowerLevelTransactionTypeList = lowerLevelTransactionTypeList;
-    }
-
     selectTransactMaterialLotCode () {
         if (this.isNullOrEmpty(this.selectedLotCode) && this.userData.businessUnitObj.materialTransaction == 'T' && this.userData.businessUnitObj.gBusinessUnitExt.hostMatConsumption == 'P') {
             this.messageDialogBoxService.show(this.vari[0].A_LOT_CODE_IS_REQUIRED_TO_BE_ENTERED, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
@@ -12525,67 +11524,6 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         return true;
     }
 
-    machine(element) {
-        this.setMachineData(element);
-        this.deviceId = element.machineDataDeviceId || "";
-        this.testName = element.machineDataTestName || "";
-        // this.machineVariableActual
-        angular.element("#sfeMachineModal").modal('show');
-        this.focusId = 'deviceId';
-        this.doFocus();
-        setTimeout(function() {
-            $("#deviceId").select();
-        }, 0);
-    }
-
-    hideMachineModal() {
-        this.currentMachineElement.isInPollingMode = false;
-        angular.element("#sfeMachineModal").modal("hide");
-    }
-
-    isMachineDisabled(element) {
-        if (element.elementType === 'input' || element.elementType === 'number') {
-            // return this.domain.currentOperationInfo.woOperationStepRecord.operationStatus != 'S';
-            return element.isReadOnly;
-        } else if (element.elementType === 'spcDataEntry') {
-            let dataGrid = getGridInstance( element.spcDataEntryListContainer );
-            if (dataGrid) {
-                let selectedRows = dataGrid.getSelectedRowsData();
-                return element.isReadOnly || !(selectedRows && selectedRows.length > 0);
-            } else {
-                return true;
-            }
-        } else {
-            let dataGrid = getGridInstance( this.customDataCalcGridContainer + element.id);
-            if (dataGrid) {
-                let selectedRow = dataGrid.getSelectedRowsData();
-                if (selectedRow && selectedRow.length > 0) {
-                    return selectedRow[0].retrievalMethod == 'Formula'
-                        || selectedRow[0].retrievalMethod == 'Entry'
-                        || element.isReadOnly;
-                    //|| this.domain.currentOperationInfo.woOperationStepRecord.operationStatus != 'S';
-                } else {
-                    return true;
-                }
-            } else {
-                return true;
-            }
-        }
-    }
-
-    acceptPolingValueForMachineFunction(element) {
-        element.isInPollingMode = false;
-        if (element.elementType === 'input' || element.elementType === 'number' || element.elementType === 'spcDataEntry') {
-            this.customeElementDataUpdated();
-            if (element.elementType === 'spcDataEntry' || element.elementType === 'number') {
-                this.setEditInfoInSpcDataGrid(element, element.selectedRowIndex);
-                getGridInstance(element.spcDataEntryListContainer).saveEditData();
-            }
-        } else {
-            this.editCustomDataRow[element.id] = true;
-        }
-    }
-
     hideAcceptForMachine(element) {
         return !element.isInPollingMode;
     }
@@ -12677,12 +11615,6 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         return this.domain.sfeViewOnly
         || (this.recordTraceabilityIsApplyClicked ? !this.recordTraceabilityIsApplyClicked : true)
         || !this.doesUserHaveSkill();
-    }
-
-    addMaterialToCustomElement() {
-        this.customElementMaterialAllocation[this.currentElementRecord.id].push(this.tempInventoryGridData);
-        this.customeElementDataUpdated();
-        this.currentElement.disableStartTime = false;
     }
 
     openSelectSerialModal(groupManagementInfo, isFromPartialComplete) {
@@ -12876,52 +11808,6 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             }
             this.selectSerialClicked();
         }
-    }
-
-    getSfeBatchPartialCompletionGridConfig(self) {
-        let gridConfig = new GridController().getGridDefaultConfig();
-        gridConfig.columns = self.shopFloorExecutionService.getSfeBatchPartialCompletionGridColumns(this.vari[0]);
-        gridConfig.columnAutoWidth = true;
-        gridConfig.wordWrapEnabled = true;
-
-        gridConfig.scrolling = {
-            "mode": 'virtual'
-        };
-        gridConfig.height = 350;
-        gridConfig.bindingOptions = {
-            "dataSource": 'vm.results'
-        };
-
-        let superOnContentReady = gridConfig.onContentReady;
-        gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady - getSfeBatchPartialCompletionGridConfig');
-            superOnContentReady(e);
-        };
-
-        gridConfig.onSelectionChanged = (e) => {
-            if (e.selectedRowsData && e.selectedRowsData.length > 0) {
-                if (e.selectedRowsData[0].status === 'C') {
-                    e.component.selectRows(this.domain.currentSelectedBatch);
-                } else {
-                    this.checkBatchRecordLockStatus(e.selectedRowsData[0].sfeBatchRecordsPk).then(data => {
-                        if (!this.domain.batchLockedByOther) {
-                            this.domain.currentSelectedBatch = e.selectedRowsData[0];
-                            this.lockBatchRecord(this.domain.currentSelectedBatch.sfeBatchRecordsPk);
-                        } else {
-                            //Should not be able to complete a batch which is already being worked by some other user
-                            e.component.selectRows(this.domain.currentSelectedBatch);
-                        }
-                    });
-                }
-            }
-        };
-
-        gridConfig.stateStoring = initGridStateStoring( this, this.sfeBatchPartialCompletionGridContainer, this.sfeBatchPartialCompletionGridGenericName );
-        gridConfig.onToolbarPreparing = ( e ) => {
-            getToolBarConfig( e, this, this.sfeBatchPartialCompletionGridContainer, this.sfeBatchPartialCompletionGridGenericName, this.gridConfigList, this.vari[0] );
-        };
-
-        return gridConfig;
     }
 
     getWorkOrderSerialNumbersAndBatchRecordsForOpCompletion(groupManagementInfo) {
@@ -13442,17 +12328,6 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             || this.domain.batchLockedByOther) || groupManagementAdditionalCond || orderQuantity == 1 || isStepAlreadyReversedFromComplete;
     }
 
-    setEditInfoInSpcDataGrid(element, index) {
-        element.spcDataEntryList[index].whoModified = this.userData.loginId;
-        element.spcDataEntryList[index].dateModified = null;
-        this.dataService.getCurrentDBTime().then(data => {
-            if (data.data.message) {
-                this.messageDialogBoxService.show(data.data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
-            } else {
-                element.spcDataEntryList[index].dateModified = data.data.currentDate;
-            }
-        });
-    }
 
     validateAllRecordAssetNumberElementData(allElements) {
         let deferred = $.Deferred();
@@ -15838,7 +14713,6 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                             let message = this.vari[0][data.data.message] ? this.vari[0][data.data.message] : data.data.message;
                             this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
                         } else {
-                            this.groupNoToAssetVal = [];
                             this.groupToRequiredAssetValMap = {};
                             if (data.data.assetSpecData && data.data.assetSpecData.length > 0) {
                                 this.domain.recordAssetGroupsGridData = data.data.assetSpecData;
@@ -17699,14 +16573,6 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         ];
     }
 
-    setHasCustomElementData(moduleFk, moduleRev, moduleName) {
-        this.domain.hasCustomElement = {
-            "moduleFk":   moduleFk,
-            "moduleRev":  moduleRev,
-            "moduleName": moduleName
-        };
-    }
-
     serializeDateBeforeUpdatingLowerLevel(lowerLevels) {
         if (lowerLevels && lowerLevels.length > 0) {
             lowerLevels.forEach(lower => {
@@ -19257,11 +18123,6 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         } else {
             this.updateActionItemLockStatus(0, false);
         }
-    }
-
-    clearLocalStorage () {
-        window.localStorage.removeItem('inventoryItemNumberSfeMatAlloc');
-        window.localStorage.removeItem('whoApproved');
     }
 
     groupBatchCreateDisable() {

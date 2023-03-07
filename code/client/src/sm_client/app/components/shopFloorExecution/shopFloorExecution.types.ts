@@ -15,6 +15,9 @@ import { WorkOrderOperationStepBatchDTO } from "../../common/dataservice/dto/wor
 import { SfeMaterialAllocationDTO } from "../../common/dataservice/dto/sfeMaterialAllocationDTO.model";
 import { Subscription } from "rxjs";
 import { TipBooleanType } from "../../types/tipBasicTypes";
+import { MachineRetrievalMethods } from "./shopFloorExecution.enums";
+import { SnTransactMaterialGridDataDTO } from "../../common/dataservice/dto/snTransactMaterialGridDataDTO.model";
+import { GLotTransactMaterialGridDataDTO } from "../../common/dataservice/dto/gLotTransactMaterialGridDataDTO.model";
 
 export type SfeListInfo<T> = {
     "queryType"?: string,
@@ -89,8 +92,19 @@ export type SfeTipQaUiElement = TipQaUiElement & {
     dataFetched?: boolean;
     method?: string;
     customGrid?: any[];
-    required?: boolean|string;
+    required?: boolean|TipBooleanType;
     previousValue?: any;
     recordAssetGroupsGrid?: any[];
     spcDataEntryCanEdit?: boolean;
+    machineDataRetrievalMethod?: MachineRetrievalMethods;
+    machineDataDeviceId?: string;
+    machineDataTestName?: string;
+    machineCapable?: TipBooleanType;
+    selectedRowIndex?: number;
+    disableStartTime?: boolean;
+}
+
+export type TransactMaterialGridData = SnTransactMaterialGridDataDTO & GLotTransactMaterialGridDataDTO & {
+    isLotTransaction?: boolean;
+    transactionType?: string;
 }

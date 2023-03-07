@@ -4,7 +4,7 @@ export enum WORK_ORDER_FIND_FORM_CONTEXT {
     TRACEABILITY_MULTIPLE_WORK_ORDER = "TRACEABILITY_MULTIPLE_WORK_ORDER"
 }; 
 
-export enum machineRetrievalMethods {
+export enum MachineRetrievalMethods {
     'Static'=     'S',
     'Polling'=     'P',
     'Auto-Accept'= 'A',

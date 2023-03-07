@@ -558,6 +558,22 @@ export class ShopFloorExecutionService {
         return this.angularDataService.getSFSessionVars(params).pipe(map(response => response.body));
     }
 
+    getShopDataCollectionGridColumns(lang: Map<string, string>): TipGridColumn[]  {
+        let columns: TipGridColumn[] = [
+            {
+                "alignment": 'center',
+                "dataField": 'toolNum',
+                "caption":   lang["TOOL_NUMBER"]
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'toolNumDesc',
+                "caption":   lang["DESCRIPTION"]
+            },
+        ];
+        return columns;
+    }
+
 
     getWitnessHistListGridColumns(lang: Map<string, string>): TipGridColumn[] {
         let columns: TipGridColumn[] = [
@@ -1676,7 +1692,7 @@ export class ShopFloorExecutionService {
         }
     }
 
-    getLowerLevelTransactionMaterialGridColumns (lang: Map<string, string>) {
+    getLowerLevelTransactionMaterialGridColumns (lang: Map<string, string>): TipGridColumn[] {
         return [
             {
                 "alignment": "center",
