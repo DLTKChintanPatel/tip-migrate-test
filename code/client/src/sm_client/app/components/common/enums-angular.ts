@@ -1317,6 +1317,10 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
 
   SUPPLIER_RECOVERY_GRID_CONTAINER = 'gridContainer',
   SUPPLIER_RECOVERY_GRID_GENERIC_NAME = 'supplierrecovery',
+  
+  // SPC Data Entry constants
+  SPC_DATA_ENTRY_LIST_CONTAINER = "spcDataEntryListContainer",
+  SPC_DATA_ENTRY_GENERIC_NAME = "spcDataEntryGenericName",
 }
 
 export enum FIND_FORM_USE_CASES {

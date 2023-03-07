@@ -29,6 +29,13 @@ import { NcWorkFlowHoldStatusPromptComponent } from "../tipCommonComponents/nc-w
 import { ReassigneeFindFormComponent } from "../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component";
 import { ItemMasterDTO } from "../../common/dataservice/dto/itemMasterDTO.model";
 import { MessageDialogBoxAngularService } from "../messageDialogBoxAngular/messageDialogBoxAngular.service";
+import { SfeBatchRecords } from "../../common/dataservice/domain/sfeBatchRecords.model";
+import { GSerialAssign } from "../../common/dataservice/domain/gSerialAssign.model";
+import { MemoResponseDTO } from "../../common/dataservice/dto/memoResponseDTO.model";
+import { SfeBatchToSerialNums } from "../../common/dataservice/dto/sfeBatchToSerialNums.model";
+import { TimeLapseOperationDataForAllBatchesResponseDTO } from "../../common/dataservice/dto/timeLapseOperationDataForAllBatchesResponseDTO.model";
+import { TimeLapseBatchSelectListRecordDTO } from "../../common/dataservice/dto/timeLapseBatchSelectListRecordDTO.model";
+import { GUiAssetSpecData } from "../../common/dataservice/domain/gUiAssetSpecData.model";
 
 
 export type DmDomainEvents = "PROCESS_DM" | "BATCH_LOCKED" | "OP_STEP_READONLY_LOGIC_CHANGED" | "LOAD_OPERATIONS" | "LAUNCH_GROUP_MANAGEMENT" | "BATCH_RECORD_CANCELED"  | "SFE_RECORD_CHANGED";
@@ -135,7 +142,7 @@ export class ShopFloorExecutionDomain extends EventQueueService<DmDomainEvents,a
     sfeOperationQuickGridConfig: any
     opQuickGridDoNotSelectRow: boolean;
     sfeClockWarningShownOnStateChange: boolean;
-    completionMemoTextCache: any;
+    completionMemoTextCache: Map<string, MemoResponseDTO> = new Map();
     isMultipleOperationStepSelected: boolean;
     refreshData: boolean;
     showGroupManagementFooter: boolean;
@@ -145,7 +152,7 @@ export class ShopFloorExecutionDomain extends EventQueueService<DmDomainEvents,a
     currentGroupManagementModalState: string;
     batchRecordLockStatusMessage: string;
     selectedWoRows: any;
-    currentSelectedBatch: any;
+    currentSelectedBatch: SfeBatchRecords;
     readonlyOpSteps: boolean;
     readonlyGroupOpStep: boolean;
     batchLockedByOther: boolean;
@@ -189,8 +196,8 @@ export class ShopFloorExecutionDomain extends EventQueueService<DmDomainEvents,a
     clockOnValidationPerformedForThisOpStep: boolean;
     groupManagementCompletionStatusAndMsg: GroupManagementCompletionStatus[];
     groupManagementWoGridData: OperationStepBatchDTO[];
-    completionMemoTextFetchPromises: Map<string, Promise<void>>;
-    batchList: any[];
+    completionMemoTextFetchPromises: Map<string, Promise<MemoResponseDTO>> = new Map();
+    batchList: SfeBatchRecords[];
     hasCustomDataCapure: boolean;
     workOrderActionItemList: ActionItem[];
     timeLapseGridFetchInfo: TimeLapseGridFetchInfo;
@@ -203,6 +210,21 @@ export class ShopFloorExecutionDomain extends EventQueueService<DmDomainEvents,a
     showGroupOperationList: boolean;
     selectedGroupOperationListRows: ShopFloorWorkOrderItem[];
     operationListModifiedNotApproved: any[];
+    batchToSerialNumsMap: Map<string, SfeBatchToSerialNums>;
+    currentBatchSerialNumbers: any[];
+    serialNumbersInfoFetchedForCompletion: boolean;
+    notCompletedSerials: string[];
+    currentSelectedBatchIndex: number;
+    batchNumbers: string[];
+    totalBatchQty: number;
+    timeLapseOperationBatchData: TimeLapseOperationDataForAllBatchesResponseDTO;
+    timeLapseBatchSelectGridData: TimeLapseBatchSelectListRecordDTO[];
+    currentSelectedTimeLapseBatchRecord: TimeLapseBatchSelectListRecordDTO;
+    isTimeLapseElementInStep: boolean;
+    timeLapseElementIndex: number;
+    isNewBatch: boolean;
+    hasCustomElement: {moduleFk: number};
+    recordAssetGroupsGridData: GUiAssetSpecData[];
     groupManagementCompleteBatchDeferred: (GroupManagementCompletionStatus) => void;
     singleStepCompletionPromise: (boolean) => void;
     
@@ -340,7 +362,7 @@ export class ShopFloorExecutionDomain extends EventQueueService<DmDomainEvents,a
         this.isFromSfeInstruction = false;
         this.minStepSnMap = {};
         this.customInstViewNBatchInfoDeferredForSingleQtyWo = null;
-        this.completionsStepSnFetchPromises = {};
+        this.completionsStepSnFetchPromises = new Map();
         this.operationNotes = null;
     }
 

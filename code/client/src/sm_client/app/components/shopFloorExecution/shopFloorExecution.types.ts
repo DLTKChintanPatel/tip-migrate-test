@@ -14,6 +14,7 @@ import DataSource from "devextreme/data/data_source";
 import { WorkOrderOperationStepBatchDTO } from "../../common/dataservice/dto/workOrderOperationStepBatchDTO.model";
 import { SfeMaterialAllocationDTO } from "../../common/dataservice/dto/sfeMaterialAllocationDTO.model";
 import { Subscription } from "rxjs";
+import { TipBooleanType } from "../../types/tipBasicTypes";
 
 export type SfeListInfo<T> = {
     "queryType"?: string,
@@ -69,10 +70,10 @@ export interface OpCritRequiredToolsExtended extends OpCritRequiredTools {
     req_satisfied?: boolean;
 }
 
-export type CustomDataLevel = "P" | "O";
+export type DataCaptureLevel = "P" | "O";
 
 export interface TimeLapseGridFetchInfo extends TimeLapseOperationDataRequestDTO {
-    timeLapseElemIdx: number;
+    timeLapseElemIdx?: number;
 }
 
 export type SfeTipQaUiElement = TipQaUiElement & {
@@ -82,4 +83,14 @@ export type SfeTipQaUiElement = TipQaUiElement & {
     requireInventoryItems?: string;
     promptInvItemNumberGridData?: MaterialAllocationDTO[];
     dateTimeRow?: any;
+    dataCaptureLevel?: DataCaptureLevel;
+    elementId?: number;
+    gridGenerated?: boolean;
+    dataFetched?: boolean;
+    method?: string;
+    customGrid?: any[];
+    required?: boolean|string;
+    previousValue?: any;
+    recordAssetGroupsGrid?: any[];
+    spcDataEntryCanEdit?: boolean;
 }

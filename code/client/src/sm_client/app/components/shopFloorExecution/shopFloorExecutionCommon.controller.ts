@@ -5,8 +5,8 @@ import { ShopFloorExecutionService } from "./shopFloorExecution.service";
 import { AngularDataService } from "../../common/dataservice/angularDataService.service";
 import MessageDialogBoxService from "../messageDialogBox/messageDialogBox.service";
 import $log from 'hlog';
-import { CustomDataLevel, OpCritRequiredToolsExtended, SfeTipQaUiElement, ShopFloorWorkOrderItem, ShopFloorWorkOrderStep } from "./shopFloorExecution.types";
-import { isNullOrEmpty } from "../../utils/objectUtils";
+import { DataCaptureLevel, OpCritRequiredToolsExtended, SfeTipQaUiElement, ShopFloorWorkOrderItem, ShopFloorWorkOrderStep, TimeLapseGridFetchInfo } from "./shopFloorExecution.types";
+import { isNullOrEmpty, objectIsEmpty } from "../../utils/objectUtils";
 import lodash from "lodash";
 import { Observable } from "rxjs";
 import { AttachmentResponseDTO } from "../../common/dataservice/dto/attachmentResponseDTO.model";
@@ -18,7 +18,7 @@ import { WorkOrderOperationRequestDTO } from "../../common/dataservice/dto/workO
 import { ShopFloorExecutionComponent } from "./shopFloorExecution.component";
 import { WorkOrderOperationsListResponseDTO } from "../../common/dataservice/dto/workOrderOperationsListResponseDTO.model";
 import { WorkOrderOperationStepModifiedResponseDTO } from "../../common/dataservice/dto/workOrderOperationStepModifiedResponseDTO.model";
-import { GROUP_MANAGEMENT_VALIDATION, ITEM_MASTER_HOLD, MESSAGE_DIALOG_BOX } from "../common/enums-angular";
+import { GRID_CONTAINERS_GENERIC_NAMES, GROUP_MANAGEMENT_VALIDATION, GROUP_MANAGEMENT_VALIDATION, ITEM_MASTER_HOLD, MESSAGE_DIALOG_BOX } from "../common/enums-angular";
 import { ActionItem } from "../../common/dataservice/domain/actionItem.model";
 import { OperationStepBatchDTO } from "../../common/dataservice/dto/operationStepBatchDTO.model";
 import { SFEToolUsageDTO } from "../../common/dataservice/dto/sFEToolUsageDTO.model";
@@ -30,11 +30,11 @@ import { uiLayoutUtils } from "../../utils/uiLayoutUtils";
 import { SfeBatchLockRequestDTO } from "../../common/dataservice/dto/sfeBatchLockRequestDTO.model";
 import { RecordLockingResponseDTO } from "../../common/dataservice/dto/recordLockingResponseDTO.model";
 import { RecordLockStatusDTO } from "../../common/dataservice/dto/recordLockStatusDTO.model";
-import { RecordLockInfo, generateRecordLockInfoMessage } from "../../utils/recordLockUtils";
+import { RecordLockInfo, createRecordLockSubscriptionTopic, generateRecordLockInfoMessage } from "../../utils/recordLockUtils";
 import { ValueChangedEvent } from "devextreme/ui/html_editor";
 import { openTabFunction, showModal } from "../../utils/htmlComponentUtils";
 import { MessageDialogBoxAngularService } from "../messageDialogBoxAngular/messageDialogBoxAngular.service";
-import { frmtDateToDate } from "../../utils/dateUtils";
+import { dateToFrmtDate, frmtDateToDate } from "../../utils/dateUtils";
 import { UpdateWorkOrderOperationStepsRequestDTO } from "../../common/dataservice/dto/updateWorkOrderOperationStepsRequestDTO.model";
 import { TipQaUiElementId } from "../tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
 import { GetMaterialAllocationListRequestDTO } from "../../common/dataservice/dto/getMaterialAllocationListRequestDTO.model";
@@ -45,6 +45,16 @@ import { LoadLayoutRequestDTO } from "../../common/dataservice/dto/loadLayoutReq
 import { MinStepSnRequestDTO } from "../../common/dataservice/dto/minStepSnRequestDTO.model";
 import { CustomElementGetSaveDataRequestDTO } from "../../common/dataservice/dto/customElementGetSaveDataRequestDTO.model";
 import { SnCustomData } from "../../common/dataservice/domain/snCustomData.model";
+import { SfeBatchRecords } from "../../common/dataservice/domain/sfeBatchRecords.model";
+import { GSerialAssign } from "../../common/dataservice/domain/gSerialAssign.model";
+import { GetGSerialAssignRecordsRequestDTO } from "../../common/dataservice/dto/getGSerialAssignRecordsRequestDTO.model";
+import { GetCustomDataCalcRunTimeDataForSnRequestDTO } from "../../common/dataservice/dto/getCustomDataCalcRunTimeDataForSnRequestDTO.model";
+import { SnCustDataCalcHistDTO } from "../../common/dataservice/dto/snCustDataCalcHistDTO.model";
+import { NotificationService } from "../../common/notification/notification.svc";
+import { GetSfeBatchRecordsRequestDTO } from "../../common/dataservice/dto/getSfeBatchRecordsRequestDTO.model";
+import { TimeLapseOperationDataResponseDTO } from "../../common/dataservice/dto/timeLapseOperationDataResponseDTO.model";
+import { TimeLapseBatchSelectListRecordDTO } from "../../common/dataservice/dto/timeLapseBatchSelectListRecordDTO.model";
+import { RecordAssetNumberValidationRequestDTO } from "../../common/dataservice/dto/recordAssetNumberValidationRequestDTO.model";
 
 export const TRANSPARENT_IMAGE = "R0lGODlhAQABAPAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw==";
 export class ShopFloorExecutionCommonController extends BaseComponentController {
@@ -58,6 +68,8 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
     critReqToolListingData: OpCritRequiredToolsExtended[];
     enableCustomDataCapture: boolean;
     customDataCaptureView: SfeTipQaUiElement[];
+    customDataCalculationElements: SfeTipQaUiElement[];
+    customDataCaptureInstView: SfeTipQaUiElement[];
     pieceLevelDataCaptureView: SfeTipQaUiElement[];
     recordIsViewOnly: boolean;
     multiSelectedStepsForOperations: ShopFloorWorkOrderStep[] = [];
@@ -78,6 +90,22 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
     materialExpirSupOverrides: any[] = [];
     showActiveCustomElementValue: boolean;
     customElementsDataFromDb: SnCustomData[];
+    pieceLevelElementsGridData: any;
+    elementMap: Map<TipQaUiElementId, SfeTipQaUiElement>;
+    elementIdtoCustomElement: Map<number, number>;
+    currentSnCustomData: Map<number, SnCustDataCalcHistDTO>;
+    groupToRequiredAssetValMap: Map<number, string[]>;
+    customDataCalcGridData: Map<number, any[]>;
+    currentCustomGrid: Map<number, any[]>;
+    numOfCustomRows: Map<number, number>;
+    recordAssetSavedData: any[];
+    elementIdSn: number;
+    deletedMaterialAllocation: any[][];
+    customDataCalcIndex: number;
+    notificationService: NotificationService;
+    preventReload: boolean;
+    currentBatchNumber: string;
+    waitingBatchInfo: {"groupManagementInfo": OperationStepBatchDTO, "promise": Promise<void>}[];
     
     constructor(public name: string, public domain: ShopFloorExecutionDomain, public tipSharedService: TipSharedService, 
         public shopFloorExecutionService: ShopFloorExecutionService) {
@@ -90,7 +118,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
     }
 
     showWarningMessageOk(message: string): void {
-        this.messageDialogBoxService.show(this.getVariMessage(message), this.enums.MESSAGE_DIALOG_BOX.OK);
+        this.messageDialogBoxService.show(this.getVariMessage(message), MESSAGE_DIALOG_BOX.OK);
     }   
 
     disableSubMenu(keepShopDataEnabled = false): void {
@@ -300,7 +328,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
     getAttachmentFile(params: AttachmentRequestDTO): Promise<AttachmentResponseDTO> {
         return firstValueFrom(this.shopFloorExecutionService.getAttachment(params)).then(data => {
             if (data.message && data.message !== "Success: ") {
-                this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
             }
             return data ? data : null;
         });
@@ -643,7 +671,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
         if (!this.objectIsEmpty(groupManagementInfo)) {
             let statusObj = this.domain.groupManagementCompletionStatusAndMsg.find(record => record.sfeWorkOrderGroupsPk == groupManagementInfo.sfeWorkOrderGroupsPk);
             statusObj.status = status;
-            if (status == this.enums.GROUP_MANGEMENT_VALIDATION_COMPLETED) {
+            if (status == GROUP_MANAGEMENT_VALIDATION.COMPLETED) {
                 groupManagementInfo.groupStatus = 'C';
             }
             if (warningMsg) {
@@ -658,7 +686,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
 
             if (!skipFurtherCompletion) {
                 for (let i = 0; i < this.domain.groupManagementCompletionStatusAndMsg.length; i++) {
-                    if (this.domain.groupManagementCompletionStatusAndMsg[i].status == this.enums.GROUP_MANAGEMENT_VALIDATION_NOT_STARTED) {
+                    if (this.domain.groupManagementCompletionStatusAndMsg[i].status == GROUP_MANAGEMENT_VALIDATION.NOT_STARTED) {
                         allDone = false;
                         break;
                     }
@@ -667,7 +695,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
 
             if (allDone) {
                 let groupCompleteValidationResolveObj = {};
-                if (status == this.enums.GROUP_MANAGEMENT_DATA_SEGMENT_VALIDATION_FAILED) {
+                if (status == GROUP_MANAGEMENT_VALIDATION.DATA_SEGMENT_VALIDATION_FAILED) {
                     groupCompleteValidationResolveObj.skipWorkOrderSpecificInfoFromFailMsg = true;
                 }
                 this.domain.groupManagementCompleteBatchDeferred(groupCompleteValidationResolveObj);
@@ -708,12 +736,12 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
             let actionItem = this.getAnyOpenActionItem();
             if (actionItem) {
                 if (this.objectIsEmpty(groupManagementInfo) ? this.domain.currentOperationInfo.operation.alwProcOpenActionItem == 'P' : groupManagementInfo.allowProWOpennc == 'P') {
-                    this.messageDialogBoxService.show(this.getVariMessage("PLEASE_CLOSE_ACTION_ITEMS"), this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.messageDialogBoxService.show(this.getVariMessage("PLEASE_CLOSE_ACTION_ITEMS"), MESSAGE_DIALOG_BOX.OK);
                     this.resolveSingleStepCompletionPromise(false);
                     return;
                 } else if (this.objectIsEmpty(groupManagementInfo) ? this.domain.currentOperationInfo.operation.alwProcOpenActionItem == 'M' : groupManagementInfo.allowProWOpennc == 'M') {
-                    this.messageDialogBoxService.show(this.getVariMessage("ONE_OR_MORE_ACTION_ITEMS_NOT_CLOSED"), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
-                        if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    this.messageDialogBoxService.show(this.getVariMessage("ONE_OR_MORE_ACTION_ITEMS_NOT_CLOSED"), MESSAGE_DIALOG_BOX.YESNO).then(response => {
+                        if (response == MESSAGE_DIALOG_BOX.YES) {
                             this.ignoreActionItemValidationWhenCompleting = true;
                             this.completions(completeAll, ignoreReqToolValidation, groupManagementInfo);
                         } else {
@@ -819,7 +847,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
             isStepAlreadyReversedFromComplete: boolean): boolean {
         if (!this.domain.workOrderSerializable && !isStepAlreadyReversedFromComplete) {
             if (operationStepObj.openNcCount > 0) {
-                this.messageDialogBoxService.show(this.getVariMessage("OPERATION_CANNOT_BE_COMPLETED_WITH_OPEN_NONCONFORMANCE"), this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.messageDialogBoxService.show(this.getVariMessage("OPERATION_CANNOT_BE_COMPLETED_WITH_OPEN_NONCONFORMANCE"), MESSAGE_DIALOG_BOX.OK);
                 return false;
             }
         }
@@ -860,13 +888,13 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                     if (this.domain.snSetup.toolNumbersEntered == 'P') {
                         let warningMessage = this.getVariMessage("NOT_ALL_REQUIRED_TOOLS_HAVE_BEEN_RECORDED_SOFT_WARN_FOR_OPERATION");
                         warningMessage = warningMessage.replace("%1%", operationCode);
-                        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                        this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                     } else if (this.domain.snSetup.toolNumbersEntered == 'M') {
                         let warningMessage = this.getVariMessage("NOT_ALL_REQUIRED_TOOLS_HAVE_BEEN_RECORDED_PREVENT_WARN_FOR_OPERATION");
                         warningMessage = warningMessage.replace("%1%", operationCode);
-                        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+                        this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO)
                             .then(response => {
-                                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                                if (response == MESSAGE_DIALOG_BOX.YES) {
                                     this.completions(completeAll, true);
                                 }
                             });
@@ -940,7 +968,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
 
     loadCustomElements(groupManagementInfo: OperationStepBatchDTO, customElementList) {
         this.customDataCalculationElements = [];
-        this.elementIdtoCustomElement = {};
+        this.elementIdtoCustomElement = new Map();
         this.editedCustomDataCalcId = null;
         this.isCustomElementEdited = false;
         this.sortableOptionsCustomDataCaptureView = {
@@ -1109,8 +1137,8 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                             this.customDataCaptureView[i].sampleQty = sampleSize;
                         }
                         this.customDataCaptureView[i].showSpcDataEntryGrid = this.customDataCaptureView[i].showSpcDataEntryGrid || false;
-                        this.customDataCaptureView[i].spcDataEntryListContainer = this.enums.SPC_DATA_ENTRY_LIST_CONTAINER + this.customDataCaptureView[i].label;
-                        this.customDataCaptureView[i].spcDataEntryGenericName = this.enums.SPC_DATA_ENTRY_GENERIC_NAME + this.customDataCaptureView[i].label;
+                        this.customDataCaptureView[i].spcDataEntryListContainer = GRID_CONTAINERS_GENERIC_NAMES.SPC_DATA_ENTRY_LIST_CONTAINER + this.customDataCaptureView[i].label;
+                        this.customDataCaptureView[i].spcDataEntryGenericName = GRID_CONTAINERS_GENERIC_NAMES.SPC_DATA_ENTRY_GENERIC_NAME + this.customDataCaptureView[i].label;
                         this.customDataCaptureView[i].spcDataEntryList = this.customDataCaptureView[i].spcDataEntryList || [];
                         this.customDataCaptureView[i].spcDataEntryListConfig = this.getSpcDataEntryGridConfig(this.customDataCaptureView[i]);
                         this.customDataCaptureView[i].spcDataEntryCanEdit = this.domain.currentOperationInfo.woOperationStepRecord.operationStatus != 'C';
@@ -1138,15 +1166,15 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                             "screenName":         "shopData",
                             "businessUnit":       this.userData.businessUnit
                         };
-                        this.dataService.getGUiAssetSpecData(getAssetSpecParam).then(data => {
-                            if (data.data.message) {
-                                let message = this.vari[0][data.data.message] ? this.vari[0][data.data.message] : data.data.message;
-                                this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                        this.shopFloorExecutionService.getGUiAssetSpecData(getAssetSpecParam).subscribe(data => {
+                            if (data.message) {
+                                let message = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                                this.messageDialogBoxService.show(message, MESSAGE_DIALOG_BOX.OK);
                             } else {
                                 this.groupNoToAssetVal = [];
                                 this.groupToRequiredAssetValMap = {};
-                                if (data.data.assetSpecData && data.data.assetSpecData.length > 0) {
-                                    this.domain.recordAssetGroupsGridData = data.data.assetSpecData;
+                                if (data.assetSpecData && data.assetSpecData.length > 0) {
+                                    this.domain.recordAssetGroupsGridData = data.assetSpecData;
                                 } else {
                                     this.domain.recordAssetGroupsGridData = this.customDataCaptureView[i].recordAssetGroupsGrid ? this.customDataCaptureView[i].recordAssetGroupsGrid : [];
                                 }
@@ -1171,7 +1199,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                                     //therefore element isRequired needs to be derived from group level checkboxes
                                     this.customDataCaptureView[i].isRequired = false;
                                     for (let j = 0; j < groupsToShow.length; j++) {
-                                        let elem = angular.copy(this.customDataCaptureView[i]);
+                                        let elem = lodash.clone(this.customDataCaptureView[i]);
                                         elem.required = groupsToShow[j].isRequired == 'T' ? true : false;
                                         this.customDataCaptureView[i].isRequired = this.customDataCaptureView[i].isRequired || elem.required;
                                         elem.drawRedBorder = elem.required;
@@ -1183,8 +1211,8 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                                         }
                                         elem.label = label.replace('%1%', groupsToShow[j].groupName ?  groupsToShow[j].groupName : '');
                                         elem.id = this.customDataCaptureView[i].id + "-" + j;
-                                        elem.ngBlurEventName = 'assetNumberLostFocus';
-                                        elem.ngfocusEventName = 'assetNumberGotFocus';
+                                        elem.ngBlurEvent = this.assetNumberLostFocus.bind(this);
+                                        elem.ngFocusEvent = this.assetNumberGotFocus.bind(this);
                                         elem.maxlength = 32;
                                         elem.hasValidInput = true;
                                         elem.labelOrig = elem.label;
@@ -1193,19 +1221,19 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                                         subElements.push(elem);
                                     }
                                 } else {
-                                    let elem = angular.copy(this.customDataCaptureView[i]);
-                                    elem.required = this.customDataCaptureView[i].required == 'T';
+                                    let elem = lodash.cloneDeep(this.customDataCaptureView[i]);
+                                    elem.isRequired = this.customDataCaptureView[i].required == 'T';
                                     elem.label = '""';
                                     subElements.push(this.customDataCaptureView[i]);
                                 }
-                                this.assignUILayoutDataSources(subElements);
+                                uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(subElements);
                                 this.customDataCaptureView[i].subElements = subElements;
                             }
                         });
                     }
                     if (this.customDataCaptureView[i].elementType === 'timeLapseEvent') {
                         this.getMinStepSn(groupManagementInfo).then(minStepSn => {
-                            var dataFetchParams = {
+                            let dataFetchParams: TimeLapseGridFetchInfo = {
                                 "businessUnit":   this.userData.businessUnit,
                                 "gOperationPk":   !this.objectIsEmpty(groupManagementInfo) ? groupManagementInfo.gOperationPk : this.domain.currentOperationInfo.operation.goperationPk,
                                 "gUiElementPk":   this.customDataCaptureView[i].guiElementsPk,
@@ -1236,12 +1264,12 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                             "moduleName":     "SN"
                         };
                         this.currentSnCustomData[this.customDataCaptureView[i].id] = snCustomDataCalc;
-                        this.customDataCalcGridData[this.customDataCaptureView[i].id] = angular.copy(gridData);
-                        this.currentCustomGrid[this.customDataCaptureView[i].id] = angular.copy(this.customDataCalcGridData[this.customDataCaptureView[i].id]);
+                        this.customDataCalcGridData[this.customDataCaptureView[i].id] = lodash.cloneDeep(gridData);
+                        this.currentCustomGrid[this.customDataCaptureView[i].id] = lodash.cloneDeep(this.customDataCalcGridData[this.customDataCaptureView[i].id]);
                         this.editCustomDataRow[this.customDataCaptureView[i].id] = false;
                         this.numOfCustomRows[this.customDataCaptureView[i].id] = this.currentCustomGrid[this.customDataCaptureView[i].id].length;
                         this.customDataCalculationElements.push(this.customDataCaptureView[i]);
-                        this.elementIdtoCustomElement[this.customDataCaptureView[i].id] = this.customDataCalculationElements.length - 1;
+                        this.elementIdtoCustomElement.set(this.customDataCaptureView[i].id as number, this.customDataCalculationElements.length - 1);
                     }
                 }
                 // this.getSavedElementsData();
@@ -1250,7 +1278,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
         }
     }
 
-    getElementsByLevel(allElements: CustomElementDTO[], level: CustomDataLevel): SfeTipQaUiElement[] {
+    getElementsByLevel(allElements: CustomElementDTO[], level: DataCaptureLevel): SfeTipQaUiElement[] {
         let elementsByLevel: SfeTipQaUiElement[] = [];
         for (let i = 0; i < allElements.length; i++) {
             if (level == allElements[i].dataCaptureLevel) {
@@ -1367,16 +1395,16 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                 }
             });
             if (!this.objectIsEmpty(groupManagementInfo)) {
-                this.checkForGroupCompletionDeferResolve(groupManagementInfo, this.enums.GROUP_MANAGEMENT_VALIDATION_FAILED, this.warningMessage, true);
+                this.checkForGroupCompletionDeferResolve(groupManagementInfo, GROUP_MANAGEMENT_VALIDATION.FAILED, this.warningMessage, true);
             } else {
-                angular.element("#sfeWarningMessWithGrid").modal('show');
+                showModal("#sfeWarningMessWithGrid");
             }
         }
         return failedOpCodeList && failedOpCodeList.length > 0;
     }
 
     cancelCustomElementsData(groupManagementInfo?: OperationStepBatchDTO, customDTO?: any): void {
-        let sfeBatchRecordsPk = ldoash.clone(this.domain.currentSelectedBatch.sfeBatchRecordsPk);
+        let sfeBatchRecordsPk = lodash.clone(this.domain.currentSelectedBatch.sfeBatchRecordsPk);
         TipAttachmentBarComponent.cancelAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
             this.unlockBatchRecord(sfeBatchRecordsPk).then(data => {
                 this.isCustomElementEdited = false;
@@ -1415,7 +1443,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                 return unlockBatchPromise.then(data => {
                     if (data.message && data.message != "Lock has been removed") {
                         //To display any exception
-                        this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                        this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
                     } else {
                         this.updateBatchLockStatus(0, false);
                     }
@@ -1545,8 +1573,8 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                     this.domain.batchRecordLockStatusMessage = generateRecordLockInfoMessage(this.vari, recordLockInfo);
                     if (data.lockStatus.lockedBy == this.userData.loginId) {
                         if (data.lockStatus.lockedInOtherSession === 'T') {
-                            this.messageDialogBoxService.show("LOCKED_BY_SAME_USER_IN_OTHER_SESSION_DO_YOU_WANT_TO_CONTINUE", this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
-                                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                            this.messageDialogBoxService.show("LOCKED_BY_SAME_USER_IN_OTHER_SESSION_DO_YOU_WANT_TO_CONTINUE", MESSAGE_DIALOG_BOX.YESNO).then(response => {
+                                if (response == MESSAGE_DIALOG_BOX.YES) {
                                     this.updateRecordLockWithNewSession("SNB", batchPk, {
                                         "messageDialogBoxService": this.messageDialogBoxService,
                                         "updateMethod":            (data) => {
@@ -1703,9 +1731,9 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                                                         'Inventory Status: ' + row.inventoryStatus;
                                     });
                                     warningMessage = warningMessage.replace('%1%', replaceMessage);
-                                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+                                    this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO)
                                         .then(response => {
-                                            if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                                            if (response == MESSAGE_DIALOG_BOX.YES) {
                                                 this.customElementMaterialAllocation.set(element.id, materialAllocationList);
                                                 this.customeElementDataUpdated();
                                             }
@@ -1819,7 +1847,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
         return this.domain.userHasSkill;
     }
 
-    getSavedElementsData(snTransHistSn: number, groupManagementInfo: OperationStepBatchDTO): Promise<vid> {
+    getSavedElementsData(snTransHistSn: number, groupManagementInfo: OperationStepBatchDTO): Promise<void> {
         let elementIdList = [];
         if (this.customDataCaptureView) {
             for (let key in this.customDataCaptureView) {
@@ -1917,16 +1945,16 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                             this.recordAssetSavedData = data.assetCustomData;
                         }
                         if (!this.domain.currentSelectedBatch) {
-                            this.domain.currentSelectedBatch = angular.copy(this.domain.batchList[this.domain.currentSelectedBatchIndex]);
+                            this.domain.currentSelectedBatch = lodash.cloneDeep(this.domain.batchList[this.domain.currentSelectedBatchIndex]);
                             this.checkBatchRecordLockStatus(this.domain.currentSelectedBatch.sfeBatchRecordsPk).then( data => {
                                 if (!this.objectIsEmpty(data)) {
                                     if (data.message) {
-                                        this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                                        this.messageDialogBoxService.show(data.message, MESSAGE_DIALOG_BOX.OK);
                                     } else if ( data.isLocked && this.domain.batchLockedByOther) {
                                         this.recordIsViewOnly = this.recordIsViewOnly || this.domain.batchLockedByOther;
-                                        this.messageDialogBoxService.show(this.domain.batchRecordLockStatusMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                                        this.messageDialogBoxService.show(this.domain.batchRecordLockStatusMessage, MESSAGE_DIALOG_BOX.OK);
                                     } else if (this.notificationService) {
-                                        this.notificationService.subscribe(this.createRecordLockSubscriptionTopic("SNB", this.domain.currentSelectedBatch.sfeBatchRecordsPk, this.userData.businessUnit), this);
+                                        this.notificationService.subscribe(createRecordLockSubscriptionTopic("SNB", this.domain.currentSelectedBatch.sfeBatchRecordsPk, this.userData.businessUnit), this);
                                     }
                                 }
                             });
@@ -1943,7 +1971,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
     getSerialsToDisplayPieceLevelData(dataFromDb: SnCustomData[], groupManagementInfo: OperationStepBatchDTO, fromCompletion: boolean = false): Promise<void> {
         if (this.domain.selectedWorkOrderData && this.domain.selectedWorkOrderData.workOrder) {
             let currentOp = this.domain.currentOperationInfo;
-            let params = {
+            let params: GetGSerialAssignRecordsRequestDTO = {
                 "workOrder":    this.objectIsEmpty(groupManagementInfo) ? this.domain.selectedWorkOrderData.workOrder : groupManagementInfo.workOrder,
                 "businessUnit": this.userData.businessUnit,
                 "operation":    this.objectIsEmpty(groupManagementInfo) ? currentOp.woOperationStepRecord.operationCode : groupManagementInfo.operationCode,
@@ -1952,24 +1980,873 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                 "controlMfg":   this.objectIsEmpty(groupManagementInfo) ? currentOp.operation.opControlManufacturing : groupManagementInfo.opControlManufacturing
             };
             if (fromCompletion) {
-                return this.updatePieceLevelElementsData(dataFromDb, this.domain.currentSelectedBatch, groupManagementInfo);
+               this.updatePieceLevelElementsData(dataFromDb, this.domain.currentSelectedBatch, groupManagementInfo);
+               return Promise.resolve();
             } else {
                 if (!this.domain.serialNumbersInfoFetchedForCompletion) {
-                    this.dataService.getGSerialAssignRecords(params).then(data => {
-                        if (data.data.message) {
-                            this.warningMessage = data.data.message;
-                            angular.element("#warningModalParent").modal("show");
+                    return firstValueFrom(this.shopFloorExecutionService.getGSerialAssignRecords(params)).then(data => {
+                        if (data.message) {
+                            this.showWarningMessageOk(data.message);
                         } else {
-                            self.populateSerialNumbersGridDataInfo(data.data.serializedWorkOrder, data.data.gSerialAssignList, data.data.gSerialUnassigned);
-                            self.updatePieceLevelElementsData(dataFromDb, this.domain.currentSelectedBatch, groupManagementInfo);
+                            this.populateSerialNumbersGridDataInfo(data.serializedWorkOrder, data.gSerialAssignList, data.gSerialUnassigned);
+                            this.updatePieceLevelElementsData(dataFromDb, this.domain.currentSelectedBatch, groupManagementInfo);
                         }
                     });
                 } else {
                     this.populateSerialNumbersGridDataInfo(this.domain.workOrderSerializable, this.domain.workOrderSerialNumbers, this.domain.notCompletedSerials);
                     this.updatePieceLevelElementsData(dataFromDb, this.domain.currentSelectedBatch, groupManagementInfo);
+                    return Promise.resolve();
                 }
             }
         }
+    }
+
+    populateSerialNumbersGridDataInfo(serializedWorkOrder: boolean, gSerialAssignList: GSerialAssign[], gSerialUnassigned: string[]): void {
+        this.domain.parentScope.serialNumbersGridData = [];
+        this.domain.parentScope.incompleteSerialNumbers = [];
+        if (serializedWorkOrder == true) {
+            this.domain.parentScope.serialNumbersGridData = gSerialAssignList;
+            this.domain.parentScope.incompleteSerialNumbers = gSerialUnassigned;
+        }
+    }
+
+    updatePieceLevelElementsData(dataFromDb: SnCustomData[], batchRecord: SfeBatchRecords, groupManagementInfo: OperationStepBatchDTO): void {
+        let batchNumber = null;
+        if (!this.objectIsEmpty(batchRecord)) {
+            batchNumber = batchRecord.batchNumber;
+            this.domain.currentSelectedBatch = batchRecord;
+            this.setCurrentBatchSerialNumbers(groupManagementInfo);
+        }
+        this.pieceLevelElementsGridData = [];
+
+        if (this.showActiveCustomElementValue) {
+            this.updateActivePieceLevelDataRows(dataFromDb, batchNumber, groupManagementInfo);
+        } else {
+            let pieceDataForCurrentBatch = dataFromDb.filter(item => item.batchNumber == batchNumber);
+            this.updatePieceLevelDataRowsBySavedData(pieceDataForCurrentBatch);
+        }
+
+        for (let i = 0; i < this.pieceLevelDataCaptureView.length; i++) {
+            for (let j = 0; j < this.pieceLevelElementsGridData.length; j++) {
+                if (this.pieceLevelDataCaptureView[i].dataCaptureLevel == 'P') {
+                    this.pieceLevelElementsGridData[j][this.pieceLevelDataCaptureView[i].elementId] = null;
+                }
+            }
+        }
+        //Create map to get element by Id
+        this.elementMap = new Map();
+        this.pieceLevelDataCaptureView.forEach((element) => {
+            this.elementMap.set(element.elementId, element);
+        });
+        //Assign value to dataField in grid list
+        for (let j = 0; j < this.pieceLevelElementsGridData.length; j++) {
+            for (let i = 0; i < dataFromDb.length; i++) {
+                if (this.pieceLevelElementsGridData[j].hasOwnProperty(dataFromDb[i].elementId) && this.pieceLevelElementsGridData[j].serialNum == dataFromDb[i].serialNum && dataFromDb[i].batchNumber == batchNumber && this.pieceLevelElementsGridData[j].pieceSequence == dataFromDb[i].pieceSequence) {
+                    this.pieceLevelElementsGridData[j].whoModified = dataFromDb[i].whoModified;
+                    this.pieceLevelElementsGridData[j].dateModified = dataFromDb[i].dateModified;
+                    this.pieceLevelElementsGridData[j].revision = dataFromDb[i].revision;
+                    switch (this.elementMap.get(dataFromDb[i].elementId).elementType) {
+                        case 'input':
+                        case 'dropdown': {
+                            this.pieceLevelElementsGridData[j][dataFromDb[i].elementId] = dataFromDb[i].textValue;
+                            break;
+                        }
+                        case 'checkbox': {
+                            if (dataFromDb[i].textValue == 'T') {
+                                this.pieceLevelElementsGridData[j][dataFromDb[i].elementId] = true;
+                            } else {
+                                this.pieceLevelElementsGridData[j][dataFromDb[i].elementId] = false;
+                            }
+                            break;
+                        }
+                        case 'number': {
+                            this.pieceLevelElementsGridData[j][dataFromDb[i].elementId] = dataFromDb[i].numberValue;
+                            break;
+                        }
+                        case 'date':
+                        case 'datetime': {
+                            this.pieceLevelElementsGridData[j][dataFromDb[i].elementId] = frmtDateToDate(dataFromDb[i].dateValue);
+                            break;
+                        }
+                        default: {
+                            break;
+                        }
+                    }
+                }
+            }
+        }
+
+        //Assign piece level elements to each serial number row
+        if (dataFromDb && dataFromDb.length > 0) {
+            for (let i = 0; i < dataFromDb.length; i++) {
+                for (let j = 0; j < this.pieceLevelElementsGridData.length; j++) {
+                    if (this.pieceLevelElementsGridData[j].serialNum == dataFromDb[i].serialNum
+                        && dataFromDb[i].batchNumber == batchNumber) { //Do this only for operation level elements
+                        this.pieceLevelElementsGridData[j].dataField = dataFromDb[i].elementId;
+                    }
+                }
+            }
+        }
+    }
+
+    updateActivePieceLevelDataRows(dataFromDb: SnCustomData[], batchNumber: string, groupManagementInfo: OperationStepBatchDTO): void {
+        let qty = this.objectIsEmpty(groupManagementInfo) ?
+            (this.domain.currentSelectedBatch ?
+                this.domain.currentSelectedBatch.quantity : this.domain.currentOperationInfo.woOperationStepRecord.workOrderQty)
+            : groupManagementInfo.quantity;
+        if (qty > 0) {
+            //Generate row for each serialnumber
+            for (let index = 0; index < qty; index++) {
+                let rowData = {
+                    "serialNum":
+                        (this.domain.currentBatchSerialNumbers
+                            && this.domain.currentBatchSerialNumbers[index]
+                            && this.domain.currentBatchSerialNumbers[index].serialnum)
+                            ? this.domain.currentBatchSerialNumbers[index].serialnum : "Piece " + (index + 1),
+                    "whoModified":   null,
+                    "dateModified":  null,
+                    "pieceSequence": null
+                };
+                this.pieceLevelElementsGridData.push(rowData);
+                // populate manually added rows with same serialNum
+                let peiceSequenceList = new Set();
+                for (let dataIndex = 0; dataIndex < dataFromDb.length; dataIndex++) {
+                    let serialNumber = (this.domain.currentBatchSerialNumbers && this.domain.currentBatchSerialNumbers[index] && this.domain.currentBatchSerialNumbers[index].serialnum) ? this.domain.currentBatchSerialNumbers[index].serialnum : "Piece " + (index + 1);
+                    if (serialNumber == dataFromDb[dataIndex].serialNum && batchNumber == dataFromDb[dataIndex].batchNumber && dataFromDb[dataIndex].pieceSequence != null && !peiceSequenceList.has(dataFromDb[dataIndex].pieceSequence)) {
+                        let rowData = {
+                            "serialNum":
+                                (this.domain.currentBatchSerialNumbers
+                                    && this.domain.currentBatchSerialNumbers[index]
+                                    && this.domain.currentBatchSerialNumbers[index].serialnum) ? this.domain.currentBatchSerialNumbers[index].serialnum : "Piece " + (index + 1),
+                            "whoModified":   null,
+                            "dateModified":  null,
+                            "pieceSequence": dataFromDb[dataIndex].pieceSequence
+                        };
+                        this.pieceLevelElementsGridData.push(rowData);
+                        peiceSequenceList.add(dataFromDb[dataIndex].pieceSequence);
+                    }
+                }
+            }
+        }
+    }
+
+    updatePieceLevelDataRowsBySavedData(savedData: SnCustomData[], revision?: number): void {
+        let uniqueMap = {};
+        let uniquePieceDataRows = savedData.filter(row => {
+            let key =  row.serialNum + '|' + row.pieceSequence + '|' + row.revision;
+            if (uniqueMap[key]) {
+                return false;
+            }
+            uniqueMap[key] = true;
+            return true;
+        });
+
+        uniquePieceDataRows.forEach(row => {
+            let rowData = {
+                "serialNum":     row.serialNum,
+                "whoModified":   null,
+                "dateModified":  null,
+                "pieceSequence": row.pieceSequence,
+                "revision":      revision
+            };
+            this.pieceLevelElementsGridData.push(rowData);
+        });
+    }
+
+    updateView(dataFromDb: SnCustomData[], snTransHistSn: number, batchRecord: SfeBatchRecords, frmValidation: boolean, groupManagementInfo: OperationStepBatchDTO): void {
+        let batchNumber = null;
+        if (!this.objectIsEmpty(batchRecord)) {
+            batchNumber = batchRecord.batchNumber;
+        }
+        if (dataFromDb && dataFromDb.length > 0) {
+            for (let i = 0; i < dataFromDb.length; i++) {
+                for (let j = 0; j < this.customDataCaptureView.length; j++) {
+                    this.updateElementAssign(dataFromDb[i], this.customDataCaptureView[j], batchNumber, groupManagementInfo, frmValidation);
+                }
+            }
+            if (this.customDataCaptureInstView) {
+                for (let i = 0; i < dataFromDb.length; i++) {
+                    for (let j = 0; j < this.customDataCaptureInstView.length; j++) {
+                        this.updateElementAssign(dataFromDb[i], this.customDataCaptureInstView[j], batchNumber, groupManagementInfo, frmValidation);
+                    }
+                }
+            }
+        }
+        if (!frmValidation) {
+            this.customDataCalcIndex = 0;
+            this.customDataCalc(snTransHistSn);
+        }
+    }
+
+    updateElementAssign(dataFromDb: SnCustomData, customElement: SfeTipQaUiElement, batchNumber: string, groupManagementInfo: OperationStepBatchDTO, frmValidation: boolean): void {
+        if (dataFromDb.elementId == customElement.elementId && customElement.dataCaptureLevel == 'O' && dataFromDb.batchNumber == batchNumber) { //Do this only for operation level elements
+            if (customElement.defaultSelectedOption) {
+                this.customElementData[customElement.bindValue] = customElement.defaultSelectedOption;
+            }
+            switch (customElement.elementType) {
+                case 'input':
+                case 'checkbox':
+                case 'dropdown':
+                case 'radiogroup': {
+                    this.customElementData[dataFromDb.elementId] = dataFromDb.textValue;
+                    break;
+                }
+                case 'textarea':
+                case 'attachmentbarWithTextarea': {
+                    if (dataFromDb.textMtsn) {
+                        this.customElementData[dataFromDb.elementId] = dataFromDb.textMtsn;
+                        this.getMemoTextByMtsn(dataFromDb.textMtsn).then(data => {
+                            this.customElementData[dataFromDb.elementId] = data.text;
+                            customElement.memoTextOriginal = lodash.clone(this.customElementData[dataFromDb.elementId]);
+                        });
+                    } else {
+                        this.customElementData[dataFromDb.elementId] = "";
+                    }
+                    if (dataFromDb.attachmentGrp) {
+                        customElement.attachmentSettings.attachmentGrp = dataFromDb.attachmentGrp;
+                    }
+                    break;
+                }
+                case 'spcDataEntry': {
+                    this.customElementData[customElement.bindValue] = true;
+                    if (dataFromDb.textMtsn) {
+                        this.customElementData[dataFromDb.elementId] = dataFromDb.textMtsn;
+                        this.getMemoTextByMtsn(dataFromDb.textMtsn).then(data => {
+                            this.customElementData[dataFromDb.elementId] = data.text;
+                            customElement.memoTextOriginal = lodash.clone(this.customElementData[dataFromDb.elementId]);
+                            let fields = JSON.parse(data.text);
+                            customElement.showSpcDataEntryGrid = fields.showSpcDataEntryGrid || false;
+                            customElement.spcDataEntryList = fields.spcDataEntryList || [];
+                        });
+                    }
+                    break;
+                }
+                case 'number': {
+                    this.customElementData[dataFromDb.elementId] = dataFromDb.numberValue;
+                    customElement.drawRedBackGround = !this.numberFieldToleranceValidate(customElement, this.customElementData);
+                    break;
+                }
+                case 'date':
+                case 'datetime':
+                case 'datetimewithstamp': {
+                    this.customElementData[dataFromDb.elementId] = frmtDateToDate(dataFromDb.dateValue);
+                    break;
+                }
+                case 'timeControlled': {
+                    this.customElementData[dataFromDb.elementId] = dataFromDb.elapsedTime;
+                    this.customElementData[dataFromDb.elementId + 'ev2'] = frmtDateToDate(dataFromDb.startTime, true);
+                    this.customElementData[dataFromDb.elementId + 'ev3'] = frmtDateToDate(dataFromDb.endTime, true);
+                    this.customElementData[dataFromDb.elementId + 'oven'] = dataFromDb.textValue;
+                    if (dataFromDb.startTime) {
+                        this.loadAssociatedMaterialAllocationRecords(dataFromDb.elementId, groupManagementInfo);
+                    }
+                    customElement.drawRedBackGround = !this.timeControlledToleranceValidate(customElement, this.customElementData);
+                    break;
+                }
+                case 'timeLapseEvent': {
+                    var endDate = frmtDateToDate(dataFromDb.dateValue);
+                    this.customElementData[dataFromDb.elementId] = endDate;
+                    if (!frmValidation) {
+                        if (customElement.dateTimeRow && customElement.dateTimeRow.completionDate) {
+                            this.setTimeLapseGridDuration(this.timeLapseInfoGridDataCollection[dataFromDb.elementId], endDate, customElement.dateTimeRow.completionDate);
+                        }
+                    }
+                    break;
+                }
+                case 'customDataCalculation': {
+                    this.customElementData[dataFromDb.elementId] = dataFromDb.numberValue;
+                    this.customDataCalculationElements[this.elementIdtoCustomElement[dataFromDb.elementId]].gridGenerated = true;
+                    break;
+                }
+                case 'recordAsset': {
+                    if (customElement.assetInputType === 'undefined') {
+                        this.customElementData[customElement.elementId] = dataFromDb.textValue;
+                    }
+                    if (this.recordAssetSavedData && this.recordAssetSavedData.length > 0) {
+                        let recordAssetSavedData = this.recordAssetSavedData.filter(record => record.snCustomDataPk == dataFromDb.snCustomDataPk);
+                        if (recordAssetSavedData) {
+                            recordAssetSavedData.forEach(row => {
+                                let key = this.formKeyForRecordAssetDataSegment(dataFromDb.elementId, row.groupNo);
+                                this.customElementData[key] = row.assetValue;
+                            });
+                        }
+                    }
+                    break;
+                }
+                default: {
+                    break;
+                }
+            }
+        }
+    }
+
+    formKeyForRecordAssetDataSegment(elementId: number, groupNo: number, assetInputType?: string): string {
+        if (assetInputType === 'undefined') {
+            return elementId as unknown as string;
+        }
+        let key = {
+            "elementId": elementId,
+            "groupNo":   groupNo
+        };
+        return JSON.stringify(key);
+    }
+
+    timeControlledToleranceValidate(customElement: SfeTipQaUiElement, customElementData:  {[key: string]: any;}): boolean {
+        let timeDuration = customElementData[customElement.bindValue];
+        return this.validateToleranceLevel(timeDuration, customElement.minDuration, customElement.maxDuration);
+    }
+
+    loadAssociatedMaterialAllocationRecords(elementId: number, groupManagementInfo: OperationStepBatchDTO): void {
+        let params: GetMaterialAllocationListRequestDTO = {
+            "workOrder":    this.objectIsEmpty(groupManagementInfo) ? this.domain.selectedWorkOrderData.workOrder : groupManagementInfo.workOrder,
+            "businessUnit": this.userData.businessUnit,
+            "elementId":    this.elementIdSn
+        };
+        this.fromStartTimeStamp = true;
+        this.shopFloorExecutionService.getMaterialAllocationListWithBlankDataSegment(params)
+            .subscribe(data => {
+                if (data.message) {
+                    this.showWarningMessageOk(data.message);
+                } else {
+                    let materialAllocationList = data.materialAllocationList;
+                    this.customElementMaterialAllocation[elementId] = materialAllocationList ? materialAllocationList : [];
+                    if (this.deletedMaterialAllocation && this.deletedMaterialAllocation.length > elementId) {
+                        this.deletedMaterialAllocation[elementId] = [];
+                    }
+                }
+            });
+    }
+
+    numberFieldToleranceValidate(customElement: SfeTipQaUiElement, customElementData:  {[key: string]: any;}): boolean {
+        let inputValue = customElementData[customElement.bindValue];
+        return this.validateToleranceLevel(inputValue, Number(customElement.tempNumMinValue), Number(customElement.tempNumMaxValue));
+    }
+
+    /**Return memotext for mtsn*/
+    getMemoTextByMtsn(mtsn: number): Promise<MemoResponseDTO> {
+        let params: MemoRequestDTO = {
+            "businessUnit": this.userData.businessUnit,
+            "moduleType":   'SN',
+            "rStatus":      'A',
+            "mtsn":         mtsn
+        };
+
+        let cacheKey = params.businessUnit + '_' + params.moduleType + '_' + params.rStatus + '_' + params.mtsn;
+        if (this.domain.completionMemoTextCache.has(cacheKey)) {
+            $log.info('completionMemoTextCache-HIT', cacheKey);
+            return Promise.resolve(lodash.clone(this.domain.completionMemoTextCache[cacheKey]));
+        } else if (this.domain.completionMemoTextFetchPromises.has(cacheKey)) {
+            return this.domain.completionMemoTextFetchPromises.get(cacheKey);
+        } else {
+            let memoTextFetchDeferred = this.getPromiseForMemoTextFetch(params, cacheKey);
+            if (this.domain.completionMemoTextFetchPromises != null) {
+                this.domain.completionMemoTextFetchPromises.set(cacheKey, memoTextFetchDeferred);
+            }
+            return memoTextFetchDeferred;
+        }
+    }
+
+    getPromiseForMemoTextFetch(memoTextFetchParams: MemoRequestDTO, memoTextCacheKey: string): Promise<MemoResponseDTO> {
+        return firstValueFrom(this.shopFloorExecutionService.getMemoText(memoTextFetchParams)).then(data => {
+            if (data) {
+                if (this.domain.completionMemoTextCache != null) {
+                    this.domain.completionMemoTextCache.set(memoTextCacheKey, lodash.cloneDeep(data));
+                }
+                return data;
+            } else {
+                return null;
+            }
+        });
+    }
+
+    customDataCalc(snTransHistSnsn?: number): void {
+        if (this.customDataCalcIndex < this.customDataCalculationElements.length) {
+            if (this.customDataCalculationElements[this.customDataCalcIndex].gridGenerated) {
+                this.getCustomDataCalcRunTimeData(this.customDataCalculationElements[this.customDataCalcIndex], this.elementIdSn, snTransHistSnsn);
+            } else {
+                let customCalcElement = this.customDataCalculationElements[this.customDataCalcIndex];
+                var gridData = lodash.cloneDeep(this.customDataCalcGridData[customCalcElement.id]);
+                var i = 0;
+                for (;i < gridData.length;i++) {
+                    if (gridData[i].finalChekbox == "T") {
+                        gridData[i].measure = customCalcElement ? this.customElementData[customCalcElement.elementId] ? this.customElementData[customCalcElement.elementId] : "" : "";
+                    } else {
+                        gridData[i].measure = gridData[i].measure ? gridData[i].measure : "";
+                    }
+                }
+                this.customDataCalcGridData[customCalcElement.id] = lodash.cloneDeep(gridData);
+                this.numOfCustomRows[customCalcElement.id] = this.customDataCalcGridData[customCalcElement.id].length;
+                this.currentCustomGrid[customCalcElement.id] = lodash.cloneDeep(this.customDataCalcGridData[customCalcElement.id]);
+                this.currentSnCustomData[customCalcElement.id].snsn =  this.elementIdSn;
+                this.currentSnCustomData[customCalcElement.id].batchNumber = this.domain.currentSelectedBatch.batchNumber;
+                this.customDataCalcIndex += 1;
+                this.customDataCalc();
+            }
+        }
+    }
+
+    getCustomDataCalcRunTimeData(customCalcElement: SfeTipQaUiElement, stepSn: number, snTransHistSnsn: number): void {
+        var gridData = [];
+        let params: GetCustomDataCalcRunTimeDataForSnRequestDTO = {
+            "snsn":            stepSn,
+            "businessUnit":    this.userData.businessUnit,
+            "elementId":       customCalcElement.id as number,
+            "snTransHistSnsn": snTransHistSnsn,
+            "batchNumber":     this.domain.currentSelectedBatch ? this.domain.currentSelectedBatch.batchNumber : null
+        };
+        this.shopFloorExecutionService.getCustomDataCalcRunTimeDataForSn(params).subscribe(data => {
+            if (data.message) {
+                this.messageDialogBoxService.show(data.message, MESSAGE_DIALOG_BOX.OK);
+            } else {
+                if (data.customData) {
+                    this.currentSnCustomData[customCalcElement.id] = data.customData;
+                    let customData = data.customData.customDataCalc;
+                    gridData = this.sortCustomDataByDisplayOrder(JSON.parse(customData).customGrid);
+                } else {
+                    gridData = this.sortCustomDataByDisplayOrder(this.customDataCalcGridData[customCalcElement.id]);
+                    let customJson = {
+                        "customGrid": gridData
+                    };
+                    this.currentSnCustomData[customCalcElement.id] = {};
+                    let gridString = JSON.stringify(customJson);
+                    let snCustomDataCalc = {
+                        "customDataCalc": gridString,
+                        "businessUnit":   this.userData.businessUnit,
+                        "opCodePk":       this.domain.currentOperationInfo.operation.goperationPk,
+                        "gUiElementsFk":  customCalcElement.guiElementsPk,
+                        "elementId":      customCalcElement.elementId,
+                        "snsn":           this.elementIdSn,
+                        "moduleName":     "SN",
+                        "batchNumber":    this.domain.currentSelectedBatch.batchNumber
+                    };
+                    this.currentSnCustomData[customCalcElement.id] = snCustomDataCalc;
+                }
+                var i = 0;
+                for (;i < gridData.length;i++) {
+                    if (gridData[i].finalChekbox == "T") {
+                        gridData[i].measure = customCalcElement ? this.customElementData[customCalcElement.elementId] ? this.customElementData[customCalcElement.elementId] : "" : "";
+                    } else {
+                        gridData[i].measure = gridData[i].measure ? gridData[i].measure : "";
+                    }
+                }
+                this.customDataCalcGridData[customCalcElement.id] = lodash.cloneDeep(gridData);
+                this.numOfCustomRows[customCalcElement.id] = this.customDataCalcGridData[customCalcElement.id].length;
+                this.currentCustomGrid[customCalcElement.id] = lodash.cloneDeep(this.customDataCalcGridData[customCalcElement.id]);
+                this.customDataCalcIndex += 1;
+                this.customDataCalc();
+            }
+        });
+    }
+
+    sortCustomDataByDisplayOrder(gridData): any[] {
+        let i = 0;
+        if (gridData && gridData.length > 0) {
+            gridData.sort((a, b)=>{
+                if (a.displayOrder < b.displayOrder) {
+                    return -1;
+                }
+                if (a.displayOrder > b.displayOrder) {
+                    return 1;
+                }
+                return 0;
+            });
+        }
+        return gridData;
+    }
+
+    setCurrentBatchSerialNumbers(groupManagementInfo?: OperationStepBatchDTO): void {
+        let currentBatch = this.objectIsEmpty(groupManagementInfo) ? this.domain.currentSelectedBatch : groupManagementInfo;
+        if (!this.objectIsEmpty(currentBatch)
+            && this.domain.batchToSerialNumsMap.has(currentBatch.batchNumber)
+            && this.domain.batchToSerialNumsMap.get(currentBatch.batchNumber).length > 0) {
+            let serialAssignPks = this.domain.batchToSerialNumsMap.get(currentBatch.batchNumber)
+                .map(x => x.gSerialAssignPk);
+            this.domain.currentBatchSerialNumbers = this.domain.workOrderSerialNumbers.filter(x => {
+                return serialAssignPks.includes(x.gserialAssignPk);
+            });
+        } else {
+            this.domain.currentBatchSerialNumbers = [];
+        }
+    }
+
+    checkBatchRecordLockStatus(batchPk: number): Promise<RecordLockStatusDTO> {
+        this.domain.batchLockedByOther = false;
+        this.domain.batchRecordLockStatusMessage = "";
+        let params = {
+            "businessUnit": this.userData.businessUnit,
+            "loginId":      this.userData.loginId,
+            "lockSN":       batchPk,
+            "moduleCode":   "SNB"
+        };
+        return firstValueFrom(this.shopFloorExecutionService.recordLockStatus(params)).then( data => {
+            if (data) {
+                this.domain.batchRecordLockNotificationReceived = false;
+                let recordLockInfo: RecordLockInfo = data as RecordLockInfo;
+                recordLockInfo.recordLockMessage = "BATCH_RECORD_LOCK_INFO_MESSAGE";
+                if ( data.isLocked && data.lockedBy != this.userData.loginId) {
+                    this.domain.batchRecordLockStatusMessage = generateRecordLockInfoMessage(this.vari, recordLockInfo);
+                    this.updateBatchLockStatus(0, true);
+                } else if ( data.isLocked && data.lockedBy == this.userData.loginId) {
+                    this.domain.batchRecordLockStatusMessage = generateRecordLockInfoMessage(this.vari, recordLockInfo);
+                    if (data.lockedInOtherSession === 'T') {
+                        this.messageDialogBoxService.show("LOCKED_BY_SAME_USER_IN_OTHER_SESSION_DO_YOU_WANT_TO_CONTINUE", MESSAGE_DIALOG_BOX.YESNO).then(response => {
+                            if (response == MESSAGE_DIALOG_BOX.YES) {
+                                this.updateRecordLockWithNewSession("SNB", batchPk, {
+                                    "messageDialogBoxService": this.messageDialogBoxService,
+                                    "updateMethod":            (data) => {
+                                        this.updateBatchLockStatus(data.recordLock.lockSn, false);
+                                    }
+                                });
+                            } else {
+                                this.updateBatchLockStatus(0, true);
+                            }
+                        });
+                    } else {
+                        this.updateBatchLockStatus(batchPk, false);
+                    }
+                } else {
+                    this.updateBatchLockStatus(0, false);
+                }
+                return data;
+            }
+
+            return null;
+        });
+    }
+
+    getBatchInfo(groupManagementInfo: OperationStepBatchDTO): Promise<void> {
+        this.domain.isBatchRecordEdited = false;
+        this.domain.batchList = [];
+        this.domain.batchNumbers = [];
+        this.domain.batchToSerialNumsMap = new Map();
+        this.domain.totalBatchQty = 0;
+        this.currentBatchNumber = "";
+        this.domain.currentSelectedBatch = {};
+        this.updateBatchLockStatus(0, false);
+        this.setCurrentBatchSerialNumbers();
+        this.domain.isNewBatch = false;
+        if (!this.waitingBatchInfo) {
+            this.waitingBatchInfo = [];
+        }
+        for (let item of this.waitingBatchInfo) {
+            if (item.groupManagementInfo == groupManagementInfo) {
+                return item.promise;
+            }
+        }
+        let promise = this.getMinStepSn(groupManagementInfo).then(minStepSn => {
+            if (minStepSn) {
+                if (this.domain.timeLapseGridFetchInfo) {
+                    this.domain.timeLapseGridFetchInfo.snsn = minStepSn;
+                }
+
+                let batchParams: GetSfeBatchRecordsRequestDTO = {
+                    "snsn":         minStepSn,
+                    "businessUnit": !this.objectIsEmpty(groupManagementInfo) ? groupManagementInfo.businessUnit : this.domain.currentOperationInfo
+                        .woOperationStepRecord.businessUnit,
+                    "workOrderSerializable": this.domain.workOrderSerializable,
+                    "groupNumber":           !this.objectIsEmpty(groupManagementInfo) ? groupManagementInfo.groupNumber : null,
+                    "serialNumForGroup":     !this.objectIsEmpty(groupManagementInfo) ? groupManagementInfo.serialNum : null,
+                    "timeLapseElemInfo":     this.domain.timeLapseGridFetchInfo
+                };
+                if (this.domain.hasCustomElement && this.domain.hasCustomElement.moduleFk && this.domain.hasCustomElement.moduleFk != 0) {
+                    batchParams = {
+                        ...batchParams,
+                        ...this.domain.hasCustomElement
+                    };
+                }
+                return firstValueFrom(this.shopFloorExecutionService.getSfeBatchRecords(batchParams)).then(data => {
+                    if (data.message) {
+                        this.messageDialogBoxService.show(data.message, MESSAGE_DIALOG_BOX.OK);
+                    } else {
+                        if (data.batchRecods && data.batchRecods.length > 0) {
+                            let batchRecords = data.batchRecods;
+                            batchRecords.forEach(batchRecord => {
+                                this.domain.batchList.push(batchRecord.batchReocord);
+                                this.domain.totalBatchQty += batchRecord.batchReocord.quantity;
+                                let batch = batchRecord.batchReocord.batchNumber;
+                                this.domain.batchNumbers.push(batch);
+                                if (batchRecord.serialNumbersAssociatedToBatch
+                                    && batchRecord.serialNumbersAssociatedToBatch.length > 0) {
+                                    this.domain.batchToSerialNumsMap[batch] = batchRecord.serialNumbersAssociatedToBatch;
+                                }
+                            });
+                            if (data.updatedGroup) {
+                                groupManagementInfo.revision = data.updatedGroup.revision;
+                                groupManagementInfo.batchNumber = data.updatedGroup.batchNumber;
+                                groupManagementInfo.groupQuantity = data.updatedGroup.groupQuantity;
+                                //A batch has been created for the operation, therefore start it
+                                this.startOperationIfNotStarted(groupManagementInfo);
+                            }
+                            this.domain.batchNumbers = this.domain.batchNumbers.sort();
+                            if (!this.objectIsEmpty(groupManagementInfo)) {
+                                if (groupManagementInfo.batchNumber) {
+                                    this.domain.currentSelectedBatchIndex = this.domain.batchList.findIndex(batch => batch.batchNumber == groupManagementInfo.batchNumber);
+                                    this.domain.currentSelectedBatch = this.domain.currentSelectedBatchIndex != -1 ? lodash.cloneDeep(this.domain.batchList[this.domain.currentSelectedBatchIndex]) : {};
+                                    if (!this.objectIsEmpty(this.domain.currentSelectedBatch)) {
+                                        groupManagementInfo.sfeBatchRecordsPk = this.domain.currentSelectedBatch.sfeBatchRecordsPk;
+                                        groupManagementInfo.batchRevision = this.domain.currentSelectedBatch.revision;
+                                        groupManagementInfo.quantity = this.domain.currentSelectedBatch.quantity;
+                                        groupManagementInfo.status = this.domain.currentSelectedBatch.status;
+                                    }
+                                } else {
+                                    this.domain.currentSelectedBatchIndex = -1;
+                                    this.domain.currentSelectedBatch = {};
+                                }
+                            } else {
+                                this.domain.currentSelectedBatchIndex = this.domain.currentSelectedBatchIndex ? this.domain.currentSelectedBatchIndex : 0;
+                                this.domain.currentSelectedBatch = lodash.cloneDeep(this.domain.batchList[this.domain.currentSelectedBatchIndex]);
+                            }
+                            this.setCurrentBatchSerialNumbers();
+                            this.updateDataSegmentsAccordingToBatchQuantity();
+                            this.recordIsViewOnly = this.recordIsViewOnly || this.domain.currentSelectedBatch.status == 'C' || this.domain.batchLockedByOther;
+                            if (!this.objectIsEmpty(this.domain.currentSelectedBatch)) {
+                                this.checkBatchRecordLockStatus(this.domain.currentSelectedBatch.sfeBatchRecordsPk).then( data => {
+                                    if (!this.objectIsEmpty(data)) {
+                                        if (data.message) {
+                                            this.messageDialogBoxService.show(data.message, MESSAGE_DIALOG_BOX.OK);
+                                        } else if ( data.isLocked && this.domain.batchLockedByOther) {
+                                            this.recordIsViewOnly = this.recordIsViewOnly || this.domain.batchLockedByOther;
+                                            this.messageDialogBoxService.show(this.domain.batchRecordLockStatusMessage, MESSAGE_DIALOG_BOX.OK);
+                                        } else if (this.notificationService) {
+                                            this.notificationService.subscribe(createRecordLockSubscriptionTopic("SNB", this.domain.currentSelectedBatch.sfeBatchRecordsPk, this.userData.businessUnit), this);
+                                        }
+                                    }
+                                });
+                            }
+
+                            //Refresh time lapse data element to have datetime row fields populated correctly for shop data modal
+                            //when batch are automatically created for singlw qty work order
+                            if (this.domain.parentScope.orderQty && this.domain.parentScope.orderQty == 1 && this.domain.timeLapseGridFetchInfo && this.domain.timeLapseGridFetchInfo.screenName === "shopData") {
+                                this.fetchTimeLapseGridInfoAndUpdateView(this.domain.timeLapseGridFetchInfo, this.domain.timeLapseGridFetchInfo.timeLapseElemIdx, groupManagementInfo);
+                            }
+                        }
+                        if (this.domain.customInstViewNBatchInfoDeferredForSingleQtyWo) {
+                            this.domain.customInstViewNBatchInfoDeferredForSingleQtyWo.resolve(this.customDataCaptureInstView);
+                        }
+                    }
+                    let index = this.waitingBatchInfo.findIndex(({"groupManagementInfo": item, "promise": promise2}) => item == groupManagementInfo);
+                    this.waitingBatchInfo.splice(index, 1);
+                });
+            }
+        });
+        this.waitingBatchInfo.push({"groupManagementInfo": groupManagementInfo, "promise": promise});
+        return promise;
+    }
+
+    updateDataSegmentsAccordingToBatchQuantity(): void {
+        if (this.customDataCaptureView) {
+            this.customDataCaptureView.forEach(element => {
+                if (element.elementType === 'spcDataEntry' && element.method === '%') {
+                    this.setSpcDataEntrySampleQtyForPercentage(element);
+                }
+            });
+        }
+    }
+
+    fetchTimeLapseGridInfoAndUpdateView(dataFetchParams: TimeLapseGridFetchInfo, timeLapseElemIdx: number, groupManagementInfo: OperationStepBatchDTO): void {
+        this.shopFloorExecutionService.getTimeLapseInfoGridData(dataFetchParams).subscribe(data => {
+            if (data.message) {
+                this.showWarningMessageOk(data.message);
+            } else {
+                if (data.timeLapseOperationDataList && data.timeLapseOperationDataList.length > 0) {
+                    this.domain.timeLapseOperationBatchData = data;
+                    this.domain.isTimeLapseElementInStep = true;
+                    this.domain.timeLapseElementIndex = timeLapseElemIdx;
+                    this.domain.timeLapseBatchSelectGridData = data.timeLapseBatchSelectList;
+                    this.setStatusTimeLapseBatchSelectList(data.timeLapseOperationDataList, data.timeLapseBatchSelectList);
+                    this.updateTimeLapseView(this.customDataCaptureView, this.customElementsDataFromDb, this.customElementData, groupManagementInfo);
+                }
+            }
+        });
+    }
+
+    setStatusTimeLapseBatchSelectList(timeLapseOperationDataList: TimeLapseOperationDataResponseDTO[], timeLapseBatchSelectList: TimeLapseBatchSelectListRecordDTO[]): void {
+        if (timeLapseBatchSelectList) {
+            timeLapseBatchSelectList.forEach(row => {
+                row.startDateTime = frmtDateToDate(row.startDateTime);
+                let index = timeLapseOperationDataList.findIndex(x => x.opCollectionBatchNumber === row.batchNumber);
+                if (row.status === "C" && index > -1) {
+                    row.status = "Complete";
+                } else {
+                    row.status = "Open";
+                }
+            });
+        }
+    }
+
+    updateTimeLapseView(customElements: SfeTipQaUiElement[], saveDataFromDb: SnCustomData[], elementToSaveDataObject: {[key: string]: any;}, 
+            groupManagemetnInfo: OperationStepBatchDTO): void {
+        let tempTimeLapseBatchData = null;
+        if (this.domain.currentSelectedBatch && this.domain.currentSelectedBatch.batchNumber) {
+            tempTimeLapseBatchData = this.domain.timeLapseOperationBatchData.timeLapseOperationDataList.find(x => x.batchNumber === this.domain.currentSelectedBatch.batchNumber);
+        }
+        if (!tempTimeLapseBatchData) {
+            tempTimeLapseBatchData = this.domain.timeLapseOperationBatchData.timeLapseOperationDataList[0];
+        }
+        customElements[this.domain.timeLapseElementIndex].dateTimeRow = tempTimeLapseBatchData.dateTimeRow;
+        if (tempTimeLapseBatchData.completionDate) {
+            customElements[this.domain.timeLapseElementIndex].dateTimeRow.completionDate = frmtDateToDate(tempTimeLapseBatchData.completionDate);
+        }
+        if (this.domain.currentSelectedTimeLapseBatchRecord) {
+            customElements[this.domain.timeLapseElementIndex].dateTimeRow.opCollectionBatchNumber = this.domain.currentSelectedTimeLapseBatchRecord.batchNumber;
+            customElements[this.domain.timeLapseElementIndex].dateTimeRow.completionDate = frmtDateToDate(this.domain.currentSelectedTimeLapseBatchRecord.startDateTime);
+            this.domain.currentSelectedBatch.quantity = this.domain.currentSelectedTimeLapseBatchRecord.quantity;
+            this.domain.currentSelectedTimeLapseBatchRecord = null;
+        }
+        this.setTimeLapseAttributeValuesToGridRows(tempTimeLapseBatchData.gridRows, this.domain.timeLapseOperationBatchData.attribute);
+        this.timeLapseInfoGridDataCollection[customElements[this.domain.timeLapseElementIndex].elementId] = [];
+
+        //if same operation code and same time lapse segment combination being used in multiple instructions, then there will be multiple
+        //opTimeLapseData record which needs to be filtered out
+        if (tempTimeLapseBatchData.gridRows) {
+            let currentOpStepRec = objectIsEmpty(groupManagemetnInfo) ? this.domain.currentOperationInfo.woOperationStepRecord : groupManagemetnInfo;
+            let timeLapseGridRow = tempTimeLapseBatchData.gridRows.find(record => record.stepOrder == currentOpStepRec.stepOrder
+                && record.subStepOrder == currentOpStepRec.stepOrderSub
+                && (isNullOrEmpty(record.batchNumber) || record.batchNumber == this.domain.currentSelectedBatch.batchNumber));
+            if (!objectIsEmpty(timeLapseGridRow)) {
+                this.timeLapseInfoGridDataCollection[customElements[this.domain.timeLapseElementIndex].elementId].push(timeLapseGridRow);
+            }
+        }
+
+        //After rendering time lapse element, need to populate fields with already saved data value
+        if (saveDataFromDb && this.domain.currentSelectedBatch
+            && this.domain.currentSelectedBatch.batchNumber && elementToSaveDataObject) {
+            let timeLapseDataSavedValue = saveDataFromDb.find(item => item.elementId == customElements[this.domain.timeLapseElementIndex].elementId && item.batchNumber == this.domain.currentSelectedBatch.batchNumber);
+            if (timeLapseDataSavedValue) {
+                this.populateTimeLapseSegmentFieldsWithSavedValue(timeLapseDataSavedValue, customElements[this.domain.timeLapseElementIndex], elementToSaveDataObject);
+            }
+        }
+    }
+
+    setTimeLapseAttributeValuesToGridRows(list: any, eventAttribute: string): void {
+        list = list.sort((a, b) => a.operationTimeLapseDataPk > b.operationTimeLapseDataPk ? -1 : 1);
+        var eventGridRows = JSON.parse(eventAttribute);
+        if (eventGridRows.length > 1 && list != null) {
+            for (var i = 0; i < list.length; i++) {
+                var item = list[i];
+                if (i < eventGridRows.length - 1) {
+                    item.minDuration = eventGridRows[i + 1].minDuration || null;
+                    item.maxDuration = eventGridRows[i + 1].maxDuration || null;
+                    item.warnMinutes = eventGridRows[i + 1].warnMinutes || null;
+                }
+            }
+        }
+    }
+
+    populateTimeLapseSegmentFieldsWithSavedValue(timeLapseDataSavedValue: SnCustomData, timeLapseElement: SfeTipQaUiElement, savedDataObject: {[key: string]: any;}): void {
+        var endDate = frmtDateToDate(timeLapseDataSavedValue.dateValue);
+        savedDataObject[timeLapseDataSavedValue.elementId] = endDate;
+        if (timeLapseElement.dateTimeRow && timeLapseElement.dateTimeRow.completionDate) {
+            this.setTimeLapseGridDuration(this.timeLapseInfoGridDataCollection[timeLapseDataSavedValue.elementId], endDate, timeLapseElement.dateTimeRow.completionDate);
+        }
+    }
+
+    setSpcDataEntrySampleQtyForPercentage(element: SfeTipQaUiElement): void {
+        let sampleSize = element.sampleSize > 1 ? element.sampleSize : 1;
+        let quantity = this.domain.selectedWorkOrderData.orderQty;
+        if (this.domain.currentSelectedBatch && this.domain.currentSelectedBatch.quantity && this.domain.currentSelectedBatch.quantity < quantity) {
+            quantity = this.domain.currentSelectedBatch.quantity;
+        }
+        element.sampleQty = Math.ceil(quantity * sampleSize / 100);
+    }
+
+    assetNumberLostFocus(subElement: SfeTipQaUiElement): void {
+        $log.info('lost focus: ' + subElement.id);
+        let currentValue = subElement.dataSource[subElement.bindValue];
+        if (currentValue && subElement.previousValue != currentValue) {
+            this.validateAssetNumber(subElement);
+        }
+    }
+
+    validateAssetNumber(subElement: SfeTipQaUiElement): void {
+        let params: RecordAssetNumberValidationRequestDTO = this.getParamsForAssetNumberValidation(subElement);
+        this.shopFloorExecutionService.validateRecordAssetNumber(params).subscribe(data => {
+            if (data.message) {
+                let errorMessage = this.getVariMessage(data.message);
+                this.messageDialogBoxService.show(errorMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                subElement.hasValidInput = false;
+            } else {
+                subElement.hasValidInput = true;
+            }
+        });
+    }
+
+    getParamsForAssetNumberValidation(element: SfeTipQaUiElement): RecordAssetNumberValidationRequestDTO {
+        let allowedAssetNumberOrFamily = this.groupToRequiredAssetValMap && element.assetInputType !== 'undefined' ? this.getAllowedAssetNumberOrFamilyForRecordAsset(element) : null;
+        let params: RecordAssetNumberValidationRequestDTO = {
+            'elementId':                  element.elementId,
+            'subElementId':               element.id as string,
+            'assetInputType':             element.assetInputType,
+            'assetNumber':                element.dataSource[element.bindValue],
+            'businessUnit':               this.userData.businessUnit,
+            'allowedAssetNumberOrFamily': allowedAssetNumberOrFamily
+        };
+        return params;
+    }
+
+    assetNumberGotFocus(subElement: SfeTipQaUiElement): void {
+        $log.info('Got focus: ' + subElement.id);
+        if (!subElement.dataSource[subElement.bindValue]) {
+            subElement.hasValidInput = true;
+        }
+        if (subElement.hasValidInput) {
+            subElement.previousValue = subElement.dataSource[subElement.bindValue];
+        }
+    }
+
+    getAllowedAssetNumberOrFamilyForRecordAsset(element: SfeTipQaUiElement): string[] {
+        let allowedAssetNumberOrFamily = [];
+        let curElementInAssetGroupGrid = element.recordAssetGroupsGrid.find(item => item.groupNo == element.groupNo);
+        let groupName = this.isNullOrUndefined(curElementInAssetGroupGrid) ? null : curElementInAssetGroupGrid.groupName;
+        let subElementsWithSameGroupName = element.recordAssetGroupsGrid.filter(item => item.groupName == groupName);
+        subElementsWithSameGroupName.forEach(item => {
+            allowedAssetNumberOrFamily.push(item.assetValue);
+        });
+        return allowedAssetNumberOrFamily;
+    }
+
+    getSpcDataEntryGridConfig(element: SfeTipQaUiElement): TipGridConfig<any> {
+        let gridConfig = GridComponent.getGridDefaultConfig(element.spcDataEntryListContainer); //Load default config from Grid Component
+        gridConfig.columns = this.shopFloorExecutionService.getSpcDataEntryGridColumns(this.vari[0], element);
+        gridConfig.columnAutoWidth = true;
+        gridConfig.editing = {
+            "mode": 'cell'
+        };
+        gridConfig.height = 300;
+        gridConfig.width = "100%";
+        gridConfig.onRowClick = (e) => {
+            $log.info('onRowClick', e);
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                e.component.selectRows(e.key, false);
+            }
+        };
+        gridConfig.onRowUpdating = (e) => {
+            e.newData.whoModified = this.userData.loginId;
+            e.newData.dateModified = this.getCurrentDate();
+        };
+        gridConfig.onRowUpdated = (e) => {
+            this.customeElementDataUpdated();
+        };
+        return gridConfig;
+    }
+
+    getCurrentDate(): string {
+        let currentDate = new Date();
+        return dateToFrmtDate(currentDate);
+    }
+
+    buildRecordAssetElementForUndefinedInputType(element: SfeTipQaUiElement): void {
+        element.ngBlurEvent = this.assetNumberLostFocus.bind(this);
+        element.ngFocusEvent = this.assetNumberGotFocus.bind(this);
+        element.maxlength = 32;
+        element.hasValidInput = true;
+        let subElements = [];
+        let elem = lodash.clone(element);
+        elem.required = element.isRequired == 'T';
+        elem.labelOrig = elem.label;
+        subElements.push(elem);
+        this.assignUILayoutDataSources(subElements);
+        element.subElements = subElements;
     }
 
 }
