@@ -2298,6 +2298,15 @@ import { SupplierRecoveryRequestDTO } from './dto/supplierRecoveryRequestDTO.mod
 import { SupplierRecoveryList } from './dto/supplierRecoveryList.model';
 import { SupplierRecoveryDocTypeResponseDTO } from './dto/supplierRecoveryDocTypeResponseDTO.model';
 import { TimeLapseWarningDataResponseDTO } from './dto/timeLapseWarningDataResponseDTO.model';
+import { PurchasingDetailClauseDeleteResponseDTO } from './dto/purchasingDetailClauseDeleteResponseDTO.model';
+import { PurchasingDetailClauseDeleteRequestDTO } from './dto/purchasingDetailClauseDeleteRequestDTO.model';
+import { PurchasingDetailClauseCreateResponseDTO } from './dto/purchasingDetailClauseCreateResponseDTO.model';
+import { PurchasingDetailClauseCreateRequestDTO } from './dto/purchasingDetailClauseCreateRequestDTO.model';
+import { PurchasingDetailUpdateResponseDTO } from './dto/purchasingDetailUpdateResponseDTO.model';
+import { PurchasingDetailUpdateRequestDTO } from './dto/purchasingDetailUpdateRequestDTO.model';
+import { PurchasingDetailAuditTrailResponseDTO } from './dto/purchasingDetailAuditTrailResponseDTO.model';
+import { InspectionPlanRequestDTO } from './dto/inspectionPlanRequestDTO.model';
+import { InspectionPlanResponseDTO } from './dto/inspectionPlanResponseDTO.model';
 
 
 const HTTP = new WeakMap();
@@ -9931,6 +9940,38 @@ export class AngularDataService {
 
     getSupplierRecoveryDocumentTypeList(params: BaseRequestDTO) {
         return this.doPut<List<SupplierRecoveryDocTypeResponseDTO>>('supplierMaster/getSupplierRecoveryDocumentTypeList', params);
+    }
+
+    processClauseDelete(params: PurchasingDetailClauseDeleteRequestDTO) {
+        return this.doPut<PurchasingDetailClauseDeleteResponseDTO>('SupplierManagement/deletePurchasingDetailClause', params);
+    }
+
+    processClauseInsert(params: PurchasingDetailClauseCreateRequestDTO) {
+        return this.doPut<PurchasingDetailClauseCreateResponseDTO>('SupplierManagement/createPurchasingDetailClause', params);
+    }
+
+    updatePurchaseDetail(params: PurchasingDetailUpdateRequestDTO) {
+        return this.doPut<PurchasingDetailUpdateResponseDTO>('SupplierManagement/purchasingDetailUpdate', params);
+    }
+
+    deletePO(params: PurchasingDetailRequestDTO) {
+        return this.doPut<BaseDTO>('SupplierManagement/deletePO', params);
+    }
+
+    getPoAuditTrail(params: PurchasingDetailRequestDTO) {
+        return this.doPut<PurchasingDetailAuditTrailResponseDTO>('SupplierManagement/getPoAuditTrail', params);
+    }
+
+    reprocessPoLineItemRecords(params: PurchasingDetailMassUpdateRequestDTO) {
+        return this.doPut<PurchasingDetailMassUpdateResponseDTO>("SupplierManagement/reprocessPoLineItemRecords", params);
+    }
+
+    reactivatePO(params: PurchasingDetailRequestDTO) {
+        return this.doPut<BaseDTO>('SupplierManagement/reactivatePO', params);
+    }
+
+    getInspectionPlans(params: InspectionPlanRequestDTO) {
+        return this.doPut<InspectionPlanResponseDTO>('SupplierManagement/getInspectionPlans', params);
     }
 
 }
