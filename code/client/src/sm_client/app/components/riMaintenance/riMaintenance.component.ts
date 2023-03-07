@@ -2,13 +2,11 @@
 'use strict';
 import $log from 'hlog';
 import { openSourceCreateModal } from '../sourceInspection/sourceCreate/sourceCreate.controller';
-import lodash from 'lodash';
 import { RiMaintenanceCommonController } from './riMaintenanceCommon.controller';
 import { ReceivingMaintenanceService } from './riMaintenance.service';
 import { RiMaintenanceDomain } from './riMaintenance.domain';
 import { TipSharedService } from '../../sharedTools/tipSharedService.service';
 import { AfterViewInit, Component, ElementRef, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { LazyLoadedChildHelper } from '../../sharedTools/LazyLoadedChildHelper';
 import { WarehouseFindFormComponent } from '../common/findFormAngular/warehouseFindForm/warehouseFindForm.component';
 import { PartNumberFindFormComponent } from '../common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
 import { PartGroupFindFormComponent } from '../common/findFormAngular/partGroupFindForm/partGroupFindForm.component';
@@ -22,9 +20,8 @@ import { TipAttachmentBarComponent } from '../tipBasicComponents/tip-attachment-
 import { DxHtmlEditorComponent } from 'devextreme-angular';
 import { CleanUpEvents, StateTransitionInfo } from '../baseComponent.controller';
 import { firstValueFrom } from '../../utils/observableUtils';
-import { GridHelper } from '../tipBasicComponents/grid/gridHelper.util';
 @Component({
-	selector: 'ri-Maintenance-Component',
+	selector: 'ri-maintenance',
 	templateUrl: './riMaintenance.html'
   })
 export class RiMaintenanceComponent extends RiMaintenanceCommonController implements OnInit,OnDestroy, AfterViewInit  {
@@ -36,7 +33,6 @@ export class RiMaintenanceComponent extends RiMaintenanceCommonController implem
     userAcceptedWarnings:string[];
     validData:boolean;
     confirmMessage:string;
-    transactList:any[];
   
     @ViewChild(WarehouseFindFormComponent) set WarehouseFindFormInit(e: WarehouseFindFormComponent) {
         this.domain.warehouseFindForm.componentSetter(e);
@@ -94,19 +90,7 @@ export class RiMaintenanceComponent extends RiMaintenanceCommonController implem
         super("riMaintenance", receivingMaintenanceService, domain, tipSharedService);
         this.riMaintenanceService = receivingMaintenanceService;
     }
-    ngAfterViewInit(): void {
-        this.domain.riconfirmmodal = this.riconfirmmodal;
-        this.domain.previewCriteriamodal = this.previewCriteriamodal;
-        this.domain.modifyKeyDataModal = this.modifyKeyDataModal;
-        this.domain.purchasingDetails = this.purchasingDetails;
-        this.domain.poLineTextAttachment = this.poLineTextAttachment;
-        this.domain.poLineTextHtmlEditorComponent = this.poLineTextHtmlEditorComponent;
-        this.domain.poLineHeaderTextAttachment = this.poLineHeaderTextAttachment;
-        this.domain.poLineHeaderTextHtmlEditorComponent = this.poLineHeaderTextHtmlEditorComponent;
-        this.domain.clauseIdNotesTextAttachment = this.clauseIdNotesTextAttachment;
-        this.domain.clauseIdNotesTextHtmlEditorComponent = this.clauseIdNotesTextHtmlEditorComponent;
-
-    }
+    
     ngOnInit(): void {
         super.onInit();
         this.findFormLoaded = {};
@@ -118,12 +102,9 @@ export class RiMaintenanceComponent extends RiMaintenanceCommonController implem
         }
 
         if (!this.vari) {
-        this.initLanguage();
+            this.initLanguage();
         }
 
-
-      
-        
         if (this.userData && this.userData.menuAccessMap["RIfrmRiRecord70"] && this.userData.menuAccessMap["RIfrmRiRecord70"].accessType == 'E') {
             this.domain.isScreenReadOnly = false;
         }
@@ -150,7 +131,6 @@ export class RiMaintenanceComponent extends RiMaintenanceCommonController implem
         this.domain.allAttachmentBarSettings = [];
 
         super.activate();
-        //TODO: have to fix what will be the error message.
         this.validateUnAuthorizedMBUAccess("RIfrmRiRecord70","");
     
     }
@@ -159,118 +139,21 @@ export class RiMaintenanceComponent extends RiMaintenanceCommonController implem
         
     }
 
-    getKeyDataGridConfig() {
-        let gridConfig = GridComponent.getGridDefaultConfig(this.keyDataGridContainer); //Load default config from Grid Component
-        let self = this;
-        gridConfig.columns = this.riMaintenanceService.getModifyKeyDataColumns(this.vari[0]);
-        gridConfig.columnAutoWidth = true;
-        gridConfig.wordWrapEnabled = true;
-        gridConfig.editing = {
-            "mode":          'cell',
-            "allowUpdating": true
-        };
-        let superOnContentReady = gridConfig.onContentReady;
-        gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady');
-            superOnContentReady(e);
-            
-            let dataGrid = this.domain.keyDataGrid.getGridInstance();
+    ngAfterViewInit(): void {
+        this.domain.riconfirmmodal = this.riconfirmmodal;
+        this.domain.previewCriteriamodal = this.previewCriteriamodal;
+        this.domain.modifyKeyDataModal = this.modifyKeyDataModal;
+        this.domain.purchasingDetails = this.purchasingDetails;
+        this.domain.poLineTextAttachment = this.poLineTextAttachment;
+        this.domain.poLineTextHtmlEditorComponent = this.poLineTextHtmlEditorComponent;
+        this.domain.poLineHeaderTextAttachment = this.poLineHeaderTextAttachment;
+        this.domain.poLineHeaderTextHtmlEditorComponent = this.poLineHeaderTextHtmlEditorComponent;
+        this.domain.clauseIdNotesTextAttachment = this.clauseIdNotesTextAttachment;
+        this.domain.clauseIdNotesTextHtmlEditorComponent = this.clauseIdNotesTextHtmlEditorComponent;
 
-            // if (this.keyDataCurrentData.length > 0) {
-            //     let filter = dataGrid.getCombinedFilter();
-            //     $log.info('filter', filter);
-            //     let sortOptions = dataGrid.getDataSource().sort();
-
-            //     let lastSelectedRow = self.currentSelectedKeyData;
-            //     let keys = dataGrid.getSelectedRowKeys();
-            //     if (keys.length == 0 && (lastSelectedRow == null || angular.equals(lastSelectedRow, {}))) {
-            //         e.component.selectRowsByIndexes(0);
-            //         self.riMaintenanceModifyKeyResultRowData = e.component.getSelectedRowsData(0)[0];
-            //         if (self.riMaintenanceModifyKeyResultRowData) {
-            //             this.currentSelectedKeyData = self.riMaintenanceModifyKeyResultRowData;
-            //         }
-            //     } else if (lastSelectedRow) {
-            //         this.changeSelectedKeyData();
-            //     }
-
-            //     self.keyDataMapSource.filter(filter ? filter : null);
-            //     self.keyDataMapSource.sort(sortOptions ? sortOptions : null);
-
-            //     self.currentKeyDataResults = self.keyDataMapSource.store()._array;
-
-            //     if (filter || sortOptions) {
-            //         self.keyDataMapSource.load()
-            //             .done(function (items) {
-            //                 $log.info('My filtered datasource', items);
-            //                 self.currentKeyDataResults = items;
-            //                 if (!self.firstRITraceableResultLoad) {
-            //                     self.currentSelectedKeyDataIndex = 0;
-            //                     self.currentSelectedKeyData = self.currentKeyDataResults[self.currentSelectedKeyDataIndex];
-            //                     self.changeSelectedKeyData();
-            //                 } else {
-            //                     self.firstRITraceableResultLoad = false;
-            //                 }
-            //             });
-            //     }
-            // }
-        };
-        // let superCustomizeColumns = gridConfig.customizeColumns;
-        // TODO
-        // gridConfig.customizeColumns = (columns, refreshColumnOnly) => {
-        //     superCustomizeColumns(columns);
-        //     if (refreshColumnOnly) {
-        //         return;
-        //     }
-        //     $.each(columns, function (index, col) {
-        //         if (col.dataField === 'manufacturer') {
-        //             col.cellTemplate = (container, options) => {
-        //                 if (options.data.manufacturer) {
-        //                     container.append(`${options.data.manufacturer} `);
-        //                 } else {
-        //                     container.append(`${""} `);
-        //                 }
-        //                 container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right" ng-click="vm.openKeyDataManufacturerFindForm(${options.rowIndex})"></i>`)(self.scope));
-        //             };
-        //             col.editCellTemplate = (cellElement, options) => {
-        //                 $('<div>')
-        //                     .appendTo(cellElement)
-        //                     .dxTextBox({
-        //                         "value":     options.data.manufacturer,
-        //                         "inputAttr": {
-        //                             'style': "text-transform: uppercase"
-        //                         },
-        //                         "onValueChanged": (e) => {
-        //                             options.setValue(e.value ? e.value.toUpperCase() : '');
-        //                         }
-        //                     });
-        //                 let template = "";
-        //                 template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
-        //                     style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openKeyDataManufacturerFindForm(${options.rowIndex})">`;
-        //                 template += `</i>`;
-        //                 cellElement.append(self.$compile(template)(self.scope));
-        //             };
-        //         }
-        //     });
-        // };
-        gridConfig.onRowClick = (e) => {
-            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
-                this.currentSelectedKeyData = e.data;
-                this.currentSelectedKeyDataIndex = this.currentKeyDataResults.findIndex(row => row.riTransactPk == e.data.riTransactPk);
-                this.changeSelectedKeyData();
-            }
-        };
-        gridConfig.onRowUpdated = (e) => {
-            this.keyDataModified = true;
-        };
-        gridConfig.onEditorPreparing = (e) => {
-            this.currentSelectedKeyData = e.row.data;
-            this.currentSelectedKeyDataIndex = this.currentKeyDataResults.findIndex(row => row.riTransactPk == e.row.data.riTransactPk);
-            this.changeSelectedKeyData();
-        };
-        return gridConfig;
     }
 
-    prevRecord() {
+   prevRecord() {
         if (this.domain.recordIsEdited || this.domain.subrecordIsEdited) {
             this.openSaveCancelWarningModal(); return;
         }
@@ -467,25 +350,12 @@ export class RiMaintenanceComponent extends RiMaintenanceCommonController implem
         });
     }
 
-   
-
-   
-
     // Transaction Validation part
-
-  
-
 
     isTraceControlled() {
         if (!this.domain.currentSelectedRI) return false;
         return this.domain.currentSelectedRI.isSerialized == 'T' || this.domain.currentSelectedRI.isLotControlled == 'T';
     }
-
-    
-
-   
-
-    
 
     clearSourceInspQueryCheckBox() {
         this.domain.queryCheckBoxData.waitingSourceInspection = false;

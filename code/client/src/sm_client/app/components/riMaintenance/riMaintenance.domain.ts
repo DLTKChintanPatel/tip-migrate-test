@@ -28,17 +28,7 @@ import { CommCodeClauseCodeRelationDTO } from '../../common/dataservice/dto/comm
 import { RICriteriaRecordDTO } from '../../common/dataservice/dto/rICriteriaRecordDTO.model';
 export type RiMaintenanceDomainEventTypes = "UPDATE_LANG" | "RI_MAINTENANCE_RECORD_CHANGED" | "CANCEL_RI_MAINTENANCE_CHANGES" | "RI_MAINTENANCE_RECORD_DELETED" | "RI_MAINTENANCE_INITIALIZE_LAYOUT"
                                               |"RELOAD_CRITERIA_TAB" | "RI_MAINTENANCE_RECORD_CHANGED";
-// export interface CreateTcModalRecord extends RIIdentificationRecordDTO, trace = {
-    
-// } ; 
-// export interface trace {
-//     serialFromHos?:    boolean,
-//     lotFromHost?:       boolean,
-//     dateFromHost?:      boolean,
-//     heatFromHost?:      boolean,
-//     traceFromHost?:     boolean,
-//     systemLotFromHost?: boolean
-// }
+
             
            
 

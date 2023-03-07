@@ -131,9 +131,9 @@
                 <button class="btn" title="Delete" [disabled]="domain.isFieldsReadOnly || !canDeleteTraceableCode()" (click)="deleteTraceableCode()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
                 <button class="btn" title="Save" [disabled]="domain.isFieldsReadOnly || !canSaveTraceableCode()" (click)="saveTraceableCodeChanges()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
                 <button class="btn" title="Cancel" [disabled]="domain.isFieldsReadOnly || !canCancelTraceableCode()" (mousedown)="cancelTraceableCodeChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
-                <button class="btn" title="{{vari[0].ADDREMOVE_SN}}"  (click)="openRiMaintenanceSerialNumberModal()">{{vari[0].ADDREMOVE_SN}}</button>
+                <button class="btn" title="{{vari[0].ADDREMOVE_SN}}"  [disabled]="domain.isFieldsReadOnly || domain.riIdentRec.riRecord.isSerialized === 'F'" (click)="openRiMaintenanceSerialNumberModal()">{{vari[0].ADDREMOVE_SN}}</button>
             </div>
-            <!-- [disabled]="domain.isFieldsReadOnly || domain.riIdentRec.riRecord.isSerialized === 'F'" -->
+            
         </div>
         <div class="row">
             <div class="col-md-12">
@@ -202,14 +202,13 @@
 <ng-template #manufacturerViewTemplate let-options="options">
     <div class="cell-findform-editbox">
         {{options.value}}
-        <i 
+        <i *ngIf = "((!editedTraceableCode || options.data == editedTraceableCode) && !domain.isScreenReadOnly 
+                                         && options.data.businessUnit == userData.businessUnit && domain.isRecordInactive())"
             class="fa fa-ellipsis-v pull-right cell-findform"
            (click)="openManufacturerFind(options.rowIndex)">
         </i>
     </div>
 </ng-template>
-<!-- *ngIf = "((!editedTraceableCode || options.data == editedTraceableCode) && !domain.isScreenReadOnly 
-&& options.data.businessUnit == userData.businessUnit && domain.isRecordInactive())" -->
 <ng-template #manufacturerEditTemplate let-options="options">
     <div class="cell-findform-editbox">
         <dx-text-box [value]="options.data.manufacturer" [maxLength]="20"
@@ -217,17 +216,14 @@
                      (onValueChanged)="updataManufacturerValue($event, options)"
                      >
         </dx-text-box>
-        <i  
+        <i  *ngIf = "((!editedTraceableCode || options.data == editedTraceableCode) && !domain.isScreenReadOnly 
+                                     && options.data.businessUnit == userData.businessUnit && domain.isRecordInactive())"
            class="fa fa-ellipsis-v pull-right form-control-feedback"
            style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px"
            (click)="openManufacturerFind(options.rowIndex)">
         </i>
     </div>
 </ng-template>
-<!-- [inputAttr]="{'style': 'text-transform: uppercase'}" -->
-<!-- *ngIf = "((!editedTraceableCode || options.data == editedTraceableCode) && !domain.isScreenReadOnly 
-        && options.data.businessUnit == userData.businessUnit && domain.isRecordInactive())" -->
-<!-- <tipmanufacturerfindform lang='vari[0]' pagescope='vm' ng-if="findFormLoaded.manufacturer"></tipmanufacturerfindform> -->
 <tip-manufacturer-find-form [lang]="vari[0]" *ngIf="manufacturerFindForm.componentLoaded" (onOkClicked)="manufacturerFindFormGridClickOK($event)"></tip-manufacturer-find-form>
-<tip-ri-maintenance-serial-number [lang]="vari[0]"  (saveEvent)="updateSerialList($event)" (confirmModalYesEvent)="reinspectRecord()"
+<tip-ri-maintenance-serial-number [lang]="vari[0]"  *ngIf="riMaintenanceSerialNumber.componentLoaded" (saveEvent)="updateSerialList($event)" (confirmModalYesEvent)="reinspectRecord()"
     (warningModalOkEvent)="reinspectRecord()"></tip-ri-maintenance-serial-number>

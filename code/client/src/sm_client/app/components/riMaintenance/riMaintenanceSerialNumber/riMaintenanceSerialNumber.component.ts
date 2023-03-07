@@ -4,7 +4,7 @@ import $log from 'hlog';
 
 import GridController from '../../grid/grid.controller';
 import { RiMaintenanceCommonController } from '../riMaintenanceCommon.controller';
-import { AfterViewInit, Component, ElementRef, EventEmitter, Input, OnDestroy, OnInit, Output, ViewChild } from '@angular/core';
+import { Component, ElementRef, EventEmitter, Input, OnDestroy, OnInit, Output, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { RiMaintenanceSerialNumberService } from './riMaintenanceSerialNumber.service';
 import { RiMaintenanceDomain } from '../riMaintenance.domain';
@@ -20,7 +20,7 @@ let childScope;
     templateUrl: './riMaintenanceSerialNumber.html'
     
 })
-export class RiMaintenanceSerialNumber extends  RiMaintenanceCommonController implements OnInit, OnDestroy, AfterViewInit{
+export class RiMaintenanceSerialNumber extends  RiMaintenanceCommonController implements OnInit, OnDestroy{
     @Input() lang: any;
     @Output() saveEvent = new EventEmitter<any>();
     @Output() confirmModalYesEvent = new EventEmitter<any>();
@@ -60,9 +60,6 @@ export class RiMaintenanceSerialNumber extends  RiMaintenanceCommonController im
     ngOnDestroy(): void {
        super.onDestroy();
     }
-    ngAfterViewInit(): void {
-        
-    }
 
     loadSerialGrid() {
         this.serialGridConfig = this.getSerialGridConfig();
@@ -85,7 +82,6 @@ export class RiMaintenanceSerialNumber extends  RiMaintenanceCommonController im
 
     clickOK() {
         if (this.validateSerialList()) {
-           // this.parentscope[this.saveevent](lodash.cloneDeep(this.RISerialData));
            this.saveEvent.emit(this.RISerialData);
         }
     }
@@ -113,13 +109,11 @@ export class RiMaintenanceSerialNumber extends  RiMaintenanceCommonController im
                                 if (this.domain.riSetup.checkDupPnSn == "M") {
                                     this.invalidInput = false;
                                     this.infoMessage = this.vari[0].DUPLICATE_SERIAL_M;
-                                    //angular.element('#confirmModalRiSerial').modal('show');
                                     ($(this.confirmModal.nativeElement) as any).modal('show');
                                 }
                                 if (this.domain.riSetup.checkDupPnSn == "P") {
                                     this.invalidInput = true;
                                     this.warningMessage = this.vari[0].DUPLICATE_SERIAL_P;
-                                   //angular.element('#warningMessRiSerial').modal('show');
                                    ($(this.warningMessRiSerial.nativeElement) as any).modal('show');
                                 }
                                 break;
@@ -153,7 +147,7 @@ export class RiMaintenanceSerialNumber extends  RiMaintenanceCommonController im
     }
 
     generateSerialNums() {
-        // TODO:
+      
         let lotQty = this.domain.riIdentRec.riRecord ? this.domain.riIdentRec.riRecord.lotQty : this.domain.currentSelectedRI.lotQty;
         let params = {
             "serialPattern":  this.serialNumberParams.serialPattern,
@@ -187,14 +181,12 @@ export class RiMaintenanceSerialNumber extends  RiMaintenanceCommonController im
                         this.invalidSerialRange = false;
                         if (this.domain.riSetup.checkDupPnSn == "M") {
                             this.invalidInput = false;
-                            this.infoMessage = this.vari[0].DUPLICATE_SERIAL_M;
-                            //.element('#confirmModalRiSerial').modal('show');
+                            this.infoMessage = this.vari[0].DUPLICATE_SERIAL_M;                          
                             ($(this.confirmModal.nativeElement) as any).modal('show');
                         }
                         if (this.domain.riSetup.checkDupPnSn == "P") {
                             this.invalidInput = true;
-                            this.warningMessage = this.vari[0].DUPLICATE_SERIAL_P;
-                            //angular.element('#warningMessRiSerial').modal('show');
+                            this.warningMessage = this.vari[0].DUPLICATE_SERIAL_P;                        
                             ($(this.warningMessRiSerial.nativeElement) as any).modal('show');
                         }
                         break;
@@ -249,21 +241,18 @@ export class RiMaintenanceSerialNumber extends  RiMaintenanceCommonController im
 
     confirmModalClickYes() {
         if (this.confirmModalYesEvent) {
-           // this.parentscope[this.confirmModalYesEvent]();
            this.confirmModalYesEvent.emit();
         }
     }
 
     confirmModalClickNo() {
         if (this.confirmModalNoEvent) {
-            //this.parentscope[this.confirmModalNoEvent]();
             this.confirmModalNoEvent.emit();
         }
     }
 
     warningClickOk() {
         if (this.warningModalOkEvent) {
-            //this.parentscope[this.warningModalOkEvent]();
             this.warningModalOkEvent.emit();
         }
     }
@@ -271,7 +260,6 @@ export class RiMaintenanceSerialNumber extends  RiMaintenanceCommonController im
     validateSerialList() {
         if (this.RISerialData.length > this.serialNumberParams.lotQty) {
             this.warningMessage = this.vari[0].SERIAL_NUMS_CANNOT_BE_GREATER_THAN_LOT_QTY;
-           //angular.element('#warningModalRiSerial').modal('show');
            ($(this.warningModalRiSerial.nativeElement) as any).modal('show');
             return false;
         }

@@ -1,6 +1,5 @@
 'use strict';
 import $log from 'hlog';
-import ComponentController from '../components.controller';
 import { openSourceCreateModal } from '../sourceInspection/sourceCreate/sourceCreate.controller';
 import lodash from 'lodash';
 import BaseComponentController from '../baseComponent.controller';
@@ -10,13 +9,9 @@ import { RiMaintenanceDomain } from './riMaintenance.domain';
 import { dateToFrmtDate, dateToFrmtDateDetailed } from '../../utils/dateUtils';
 import { TipGridConfig } from '../tipBasicComponents/grid/grid.types';
 import { TipAttachmentBarComponent } from '../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
-import { ElementRef, ViewChild } from '@angular/core';
 import { GridComponent } from '../tipBasicComponents/grid/grid.component';
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from '../../utils/dxUtils/dxHtmlUtils';
-import { DxHtmlEditorComponent } from 'devextreme-angular/ui/html-editor';
-import ValueChangedEvent = DevExpress.ui.dxAutocomplete.ValueChangedEvent;
-import DevExpress from 'devextreme';
-import { RiTransact } from '../../common/dataservice/domain/riTransact.model';
+import { ValueChangedEvent } from 'devextreme/ui/text_box';
 import { RiPoLineItem } from '../../common/dataservice/domain/riPoLineItem.model';
 import { RiClauseDTO } from '../../common/dataservice/dto/riClauseDTO.model';
 import { RiTransactDTO } from '../../common/dataservice/dto/riTransactDTO.model';
@@ -63,7 +58,6 @@ export class RiMaintenanceCommonController extends BaseComponentController {
         super.activate();
     }
 
-   
     showPreviewCriteria() {
         return !this.objectIsEmpty(this.domain.currentSelectedRI);
     }
@@ -91,8 +85,7 @@ export class RiMaintenanceCommonController extends BaseComponentController {
                 if (this.domain.riSetup.forceRiMaintCmnts == "T" && (!params.riRecord.riComment || (params.riRecord.riComment == this.domain.riCommentOld))) {
                     this.tipSharedService.messageDialogBoxAngularService.show(this.vari[0].PLEASE_ENTER_A_COMMENT_BEFORE_CONTINUING, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                         setTimeout(() => {
-        
-                           this.focusIdentificationField('riComment');
+                            this.focusIdentificationField('riComment');
                         }, 100);
                     });
                     return;
@@ -142,11 +135,9 @@ export class RiMaintenanceCommonController extends BaseComponentController {
                         if (data.message) {
                             this.handleSaveError(data);
                         } else {
-                            // this.domain.riIdentRec =lodash.cloneDeep(this.domain.modifiedRiIdentRec);
                             this.domain.recordNew = false;
                             this.domain.clearTabs();
                             this.initializeRiRecordWithData( data );
-                            // this.segmentScope.$broadcast('SAVE_RI_MAINTENANCE_CHANGES');
                         }
                     });
                 } else {
@@ -156,25 +147,13 @@ export class RiMaintenanceCommonController extends BaseComponentController {
                         if (data.message) {
                             this.handleSaveError(data);
                         } else {
-                            // this.domain.riIdentRec =lodash.cloneDeep(this.domain.modifiedRiIdentRec);
                             this.domain.recordNew = false;
                             this.domain.clearTabs();
                             this.initializeRiRecordWithData( data );
-                            // this.segmentScope.$broadcast('SAVE_RI_MAINTENANCE_CHANGES');
                         }
                     });
                 }
-                // Promises.push(promise);
             }
-            // Promise.all(Promises).then(results => {
-            //     if (!this.domain.checkEditStatusForAllTab()) {
-            //         setTimeout(()=>{
-            //             this.domain.cancelChanges();
-            //         },0);
-            //     }
-            // });
-            // this.segmentScope.$broadcast('SAVE_RI_MAINTENANCE_CHANGES');
-       //TODO     
         });
         }
     
@@ -189,6 +168,7 @@ export class RiMaintenanceCommonController extends BaseComponentController {
         }
         return [];
     }
+
     deleteRecord () {
         this.tipSharedService.messageDialogBoxAngularService.show(this.vari[0].DELETE_RECORD_CONFIRM, this.enums.MESSAGE_DIALOG_BOX.YESNO).then((result) => {
             if (result == this.enums.MESSAGE_DIALOG_BOX.YES) {
@@ -224,6 +204,7 @@ export class RiMaintenanceCommonController extends BaseComponentController {
             });
         });
     }
+
     fillArray(src, dest) {
         dest.splice(0, dest.length, ...src);
     }
@@ -288,7 +269,7 @@ export class RiMaintenanceCommonController extends BaseComponentController {
                     if (this.domain.savedDataConfirmMsgs.length != 0) {
                         this.showNextTransactionWarningMessage(serialOnly).then(res => resolve(res)).catch(err => reject(err));
                     } else {
-                        //have to check.
+                        
                         resolve("");
                     }
                 }
@@ -317,7 +298,7 @@ export class RiMaintenanceCommonController extends BaseComponentController {
                 });
             } else {
                 //TODO: this function is not available
-                //this.saveFunction(serialOnly).then(res => resolve(res)).catch(err => reject(err));
+                this.saveFunction(serialOnly).then(res => resolve(res)).catch(err => reject(err));
             }
         });
     }
@@ -373,7 +354,6 @@ export class RiMaintenanceCommonController extends BaseComponentController {
     setRecord (record) {
         this.domain.currentSelectedRI = record;
         this.initializeRiRecord();
-        //this.segmentScope.$broadcast('RI_MAINTENANCE_RECORD_CHANGED');
     }
 
     initializeRiRecord() {
@@ -715,12 +695,7 @@ export class RiMaintenanceCommonController extends BaseComponentController {
         this.keyDataCurrentData =lodash.cloneDeep(data);
         this.keyDataModified = false;
         this.keyDataGridData = data;
-        // this.keyDataMapSource = new DevExpress.data.DataSource({
-        //     "store":    self.keyDataGridData.slice(),
-        //     "paginate": false
-        // });
-        //
-        //TODO
+        
         this.keyDataGridConfig = this.getKeyDataGridConfig();
         
      
@@ -756,7 +731,7 @@ export class RiMaintenanceCommonController extends BaseComponentController {
             });
         }
     }
-
+//this grid is not used in anywhere.
     getKeyDataGridConfig() {
         let gridConfig = GridComponent.getGridDefaultConfig(this.keyDataGridContainer); //Load default config from Grid Component
         let self = this;
@@ -813,7 +788,7 @@ export class RiMaintenanceCommonController extends BaseComponentController {
             // }
         };
         // let superCustomizeColumns = gridConfig.customizeColumns;
-        // TODO
+    
         // gridConfig.customizeColumns = (columns, refreshColumnOnly) => {
         //     superCustomizeColumns(columns);
         //     if (refreshColumnOnly) {
@@ -1018,7 +993,6 @@ export class RiMaintenanceCommonController extends BaseComponentController {
     openCustomerFindForm() {
         this.domain.customerFindForm.loadComponent()
         .then( component => {
-            //todo
             component.showFindForm("IP", false);
         });
     }
@@ -1048,14 +1022,14 @@ export class RiMaintenanceCommonController extends BaseComponentController {
         this.previewCriteriaFields.partFamily = data[0].partFamily;
       
     }
-
+// this findform is used in a grid . but that grid is not integrated anywhere.
     openKeyDataManufacturerFindForm(index) {
         let data = this.currentKeyDataResults[index];
         this.fromKeyData = true;
         this.currentSelectedKeyData = data;
         this.currentSelectedKeyDataIndex = index;
         this.changeSelectedKeyData();
-        //todo
+       
         // this.KeyDataManufacturerFindForm.loadComponent()
         // .then( component => {
         //     component.showFindForm(false);
@@ -1237,45 +1211,27 @@ export class RiMaintenanceCommonController extends BaseComponentController {
     }
 
     getEditorConfigClauseNote() {
-        //TODO
-       
-        let editorConfig = getDefaultHtmlEditorConfig();
+       let editorConfig = getDefaultHtmlEditorConfig();
         editorConfig.height = 250;
-        // editorConfig.readOnly = 'true';
-        // editorConfig.bindingOptions = {
-        //     "value":    'vm.clauseIdNotesText',
-        //     "readOnly": 'true',
-        //     "disabled": 'false'
-        // };
+       
         setHtmlConfigToComponent(this.domain.clauseIdNotesTextHtmlEditorComponent, editorConfig);
     }
 
     getEditorConfigLineNotes() {
-        //TODO
+      
         let self = this;
         let editorConfig = getDefaultHtmlEditorConfig();
         editorConfig.height = 250;
-        //editorConfig.readOnly = 'true';
-        // editorConfig.bindingOptions = {
-        //     "value":    'vm.poLineText',
-        //     "readOnly": 'true',
-        //     "disabled": 'false'
-        // };
+       
         setHtmlConfigToComponent(this.domain.poLineTextHtmlEditorComponent, editorConfig);
     }
 
     getEditorConfigHeaderNotes() {
-        //TODO
+      
      
         let editorConfig = getDefaultHtmlEditorConfig();
         editorConfig.height = 250;
-        // editorConfig.readOnly = 'true';
-        // editorConfig.bindingOptions = {
-        //     "value":    'vm.poLineHeaderText',
-        //     "readOnly": 'true',
-        //     "disabled": 'false'
-        // };
-        //return editorConfig;
+       
         setHtmlConfigToComponent(this.domain.poLineHeaderTextHtmlEditorComponent, editorConfig);
     }
 

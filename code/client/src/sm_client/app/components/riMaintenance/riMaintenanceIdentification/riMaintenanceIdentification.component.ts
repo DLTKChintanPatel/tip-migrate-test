@@ -2,38 +2,8 @@
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
-
-import GridController from '../../grid/grid.controller';
-import {
-    getGridInstance,
-    getToolBarConfig,
-    initGridStateStoring,
-    activatePivotGrid,
-    updatePivotGridConfig
-} from '../../grid/grid.controller';
-
-import { openPartNumberFindForm } from '../../common/partNumberFindForm/partNumberFindForm.controller';
-import { openPartCriticalityFindForm } from '../../common/partCriticalityFindForm/partCriticalityFindForm.controller';
-import { openProjectFindForm } from '../../common/projectFindForm/projectFindForm.controller';
-import { openContractFindForm } from '../../common/contractFindForm/contractFindForm.controller';
-import { openFactoryFindForm } from '../../common/factoryFindForm/factoryFindForm.controller';
-import { openProgramFindForm } from '../../common/programFindForm/programFindForm.controller';
-import { openWarehouseFindForm } from '../../common/warehouseFindForm/warehouseFindForm.controller';
-import { openLocationFindForm } from '../../common/locationFindForm/locationFindForm.controller';
-//import { showInfoDrilldown } from '../../common/infoDrilldownForm/infoDrilldownForm.controller';
-import { openSupplierFindForm } from '../../common/supplierFindForm/supplierFindForm.controller';
-import { openPoNumberFindForm } from '../../common/poNumberFindForm/poNumberFindForm.controller';
-import { openWorkOrderFindForm } from '../../common/workOrderFindForm/workOrderFindForm.controller';
-import { openCommodityFindForm } from '../../common/commodityFindForm/commodityFindForm.controller';
-import { openPartFamilyFindForm } from '../../common/partFamilyFindForm/partFamilyFindForm.controller';
-import { openCustomerFindForm } from '../../common/customerFindForm/customerFindForm.controller';
-import { openLoginIdFindForm } from '../../common/loginIdFindForm/loginIdFindForm.controller';
-import { openAlternatePartFindForm } from '../../common/alternatePartFindForm/alternatePartFindForm.controller';
-import { openPartGroupFindForm } from '../../common/partGroupFindForm/partGroupFindForm.controller';
-
-import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.controller';
 import { openRiAuditTrailModal } from '../../receivingInspection/receivingInspectionModals/RiAuditTrail/RiAuditTrail.controller';
-import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { RiMaintenanceCommonController } from '../riMaintenanceCommon.controller';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { ReceivingMaintenanceService } from '../riMaintenance.service';
@@ -65,16 +35,12 @@ import { PartFamilyFindFormComponent } from '../../common/findFormAngular/partFa
 import { PartGroupFindFormComponent } from '../../common/findFormAngular/partGroupFindForm/partGroupFindForm.component';
 import { WarehouseFindFormComponent } from '../../common/findFormAngular/warehouseFindForm/warehouseFindForm.component';
 import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
-import { TipTrueFalseValueDirective } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrueFalseValue/tipTrueFalseValue.directive';
-import { InfoDrilldownRequestDTO } from 'src/sm_client/app/common/dataservice/dto/infoDrilldownRequestDTO.model';
-import { TipAuditTrailComponent } from '../../tipProcessComponents/tip-audit-trail/tip-audit-trail.component';
 import { TipAdminUiDrawerComponent } from '../../tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.component';
-//import ReceivingInspectionIdentificationService from '../../receivingInspection/receivingInspectionIdentification/receivingInspectionIdentification.svc';
 @Component({
 	selector: 'ri-maintenance-identification',
 	templateUrl: './riMaintenanceIdentification.html'
   })
-export class RiMaintenanceIdentification extends RiMaintenanceCommonController implements OnInit, OnDestroy, AfterViewInit {
+export class RiMaintenanceIdentification extends RiMaintenanceCommonController implements OnInit, OnDestroy {
     riMaintenanceIdentificationService: ReceivingInspectionIdentificationService;
     isFromRiUIConfig:boolean;
     domain: RiMaintenanceDomain;
@@ -137,10 +103,6 @@ export class RiMaintenanceIdentification extends RiMaintenanceCommonController i
     @ViewChild(SupplierFindFormComponent) set supplierFindFormInit(element: SupplierFindFormComponent) {
         this.supplierFindForm.componentSetter(element);
     }
-    // infoDrillDownComponent = new LazyLoadedChildHelper<TipInfoDrilldownComponent>();
-    // @ViewChild(TipInfoDrilldownComponent) set infoDrillDownComponentInit(element: TipInfoDrilldownComponent) {
-    //     this.infoDrillDownComponent.componentSetter(element);
-    // }
 
     factoryFindForm = new LazyLoadedChildHelper<FactoryFindFormComponent>();
     @ViewChild(FactoryFindFormComponent) set factoryFindFormInit(element: FactoryFindFormComponent) {
@@ -197,7 +159,12 @@ export class RiMaintenanceIdentification extends RiMaintenanceCommonController i
     }
     
     zoomElement: TipQaUiElement;
-    @ViewChild(TipAdminUiDrawerComponent) adminUiDrawer: TipAdminUiDrawerComponent;
+
+    @ViewChild(TipAdminUiDrawerComponent) set adminUiDrawerInit(element: TipAdminUiDrawerComponent) {
+        if(element) {
+            element.handleAdminUIPaneOpenClose('APQIdentificationParentId', false);
+        }
+    }
 
     stateParams:any;
 
@@ -226,9 +193,6 @@ export class RiMaintenanceIdentification extends RiMaintenanceCommonController i
 
         this.domain.isFieldsReadOnly = !this.domain.recordNew && (this.domain.isScreenReadOnly || this.objectIsEmpty(this.domain.riIdentRec.riRecord) || this.domain.riIdentRec.riRecord.inspStatus != 'W' || !this.editAccessBasedOnModuleSetup);
 
-        let self = this;
-
-        
         this.subscribeToEventQueueService(this.domain, "RI_MAINTENANCE_RECORD_CHANGED", (event) => {
             this.initializeRiIdentificationFields();
         });
@@ -274,10 +238,6 @@ export class RiMaintenanceIdentification extends RiMaintenanceCommonController i
             this.initializeRiIdentificationFields();
         }
 
-        // displayAdminPane = false;
-        //this.handleAdminUIPaneOpenClose("RIIdentificationParentId", displayAdminPane);
-        
-
         if (this.stateParams?.focusId) {
             setTimeout(() => {
                 $(`#${this.tipSharedService.stateInfoService.stateInfo.currentStateParams.focusId}`).focus();
@@ -290,9 +250,6 @@ export class RiMaintenanceIdentification extends RiMaintenanceCommonController i
     }
     ngOnDestroy(): void {
        super.onDestroy();
-    }
-    ngAfterViewInit(): void {
-        //this.adminUiDrawer.handleAdminUIPaneOpenClose("RIIdentificationParentId", false);
     }
 
     initializeRiIdentificationFields() {
@@ -532,9 +489,6 @@ export class RiMaintenanceIdentification extends RiMaintenanceCommonController i
     initUISortingOptions() {
         let self = this;
         this.sortableOptionsRIDrawer = {
-            //"connectWith": '#RIIdentificationParentId .tipitem',
-            //'ui-floating': true,
-           // "helper":      'clone',
             "receive":     () => {
                 this.receiving = true;
             },
@@ -555,9 +509,6 @@ export class RiMaintenanceIdentification extends RiMaintenanceCommonController i
             }
         };
         this.sortableOptionsCriticalView = {
-           // "connectWith": '#RIIdentificationParentId .tipitem',
-           // 'ui-floating': true,
-           // "helper":      'clone',
             "receive":     () => {
                 this.receiving = true;
             },
@@ -581,9 +532,6 @@ export class RiMaintenanceIdentification extends RiMaintenanceCommonController i
             }
         };
         this.sortableOptionsRevisionView = {
-           // "connectWith": '#RIIdentificationParentId .tipitem',
-           // 'ui-floating': true,
-           // "helper":      'clone',
             "receive":     () => {
                 this.receiving = true;
             },
@@ -2322,11 +2270,8 @@ export class RiMaintenanceIdentification extends RiMaintenanceCommonController i
 
     insertPoNumber() {
         this.findFormLoaded.poNumber = true;
-        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
-            // angular.element('#poNumberQuery').modal('show');
-            // openPoNumberFindForm(this, true);
-
-                this.poNumberFindForm.loadComponent().then(element => {
+        setTimeout(() => { //Timeout will push the execution until find form is loaded in DO
+            this.poNumberFindForm.loadComponent().then(element => {
                     element.showFindForm(this,true);
                 })
         }, 0);
@@ -2410,7 +2355,6 @@ export class RiMaintenanceIdentification extends RiMaintenanceCommonController i
     openPartFind () {
         this.findFormLoaded.partNumber = true;
         setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
-           // openPartNumberFindForm( this, true );
            this.partNumberFindForm.loadComponent().then(element => {
             element.showFindForm(true);
         })
@@ -2428,7 +2372,6 @@ export class RiMaintenanceIdentification extends RiMaintenanceCommonController i
     openPartCriticalityFindForm() {
         this.findFormLoaded.partCriticality = true;
         setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
-           // openPartCriticalityFindForm(this);
            this.partCriticalityFindForm.loadComponent().then(element => {
             element.showFindForm(false);
         })
@@ -2446,8 +2389,6 @@ export class RiMaintenanceIdentification extends RiMaintenanceCommonController i
     openProjectFindForm() {
         this.findFormLoaded.project = true;
         setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
-           
-            //openProjectFindForm(this);
             this.projectFindForm.loadComponent().then(element => {
                 element.showFindForm(false);
             })
@@ -2494,8 +2435,6 @@ export class RiMaintenanceIdentification extends RiMaintenanceCommonController i
     openContractFindForm() {
         this.findFormLoaded.contract = true;
         setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
-          
-           // openContractFindForm(this);
            this.contractFindForm.loadComponent().then(element => {
             element.showFindForm();
         })
@@ -2554,8 +2493,6 @@ export class RiMaintenanceIdentification extends RiMaintenanceCommonController i
     openWarehouseFindForm() {
         this.findFormLoaded.warehouse = true;
         setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
-            // angular.element('#warehouseQuery').modal('show');
-            // openWarehouseFindForm(this);
             this.warehouseFindForm.loadComponent().then(element => {
                 element.showFindForm();
             })
@@ -2817,11 +2754,9 @@ export class RiMaintenanceIdentification extends RiMaintenanceCommonController i
             this.domain.modifiedRiIdentRec.transactList = res.transactList;
             this.domain.modifiedRiIdentRec.riRecord.isSerialized = (data.length) ? 'T' : 'F';
             this.domain.modifiedRiIdentRec.riRecord.isLotSerial = (data.length) ? 'T' : 'F';
-            //todo
-           // angular.element('#rimaintenanceserialnumber').modal('hide');
         }).catch(err => {
             if (err == this.enums.MESSAGE_DIALOG_BOX.NO) {
-                //angular.element('#rimaintenanceserialnumber').modal('hide');
+
             } else if (err == this.enums.MESSAGE_DIALOG_BOX.OK) {
                 this.reinspectRecord();
             }
@@ -2841,28 +2776,13 @@ export class RiMaintenanceIdentification extends RiMaintenanceCommonController i
         this.saveRITransactList(false).then((res:any) => {
             this.domain.modifiedRiIdentRec.transactList = res.transactList;
             this.domain.modifiedRiIdentRec.riRecord.isLotControlled = (data.length) ? 'T' : 'F';
-            //angular.element('#riTraceabilityModal').modal('hide');
         }).catch(err => {
             if (err == this.enums.MESSAGE_DIALOG_BOX.NO) {
-               // angular.element('#riTraceabilityModal').modal('hide');
             } else if (err == this.enums.MESSAGE_DIALOG_BOX.OK) {
-                //angular.element('#riTraceabilityModal').modal('hide');
             }
         });
     }
 
-    // Change size based on Admin UI Pan open/close
-    // handleAdminUIPaneOpenClose(parentId, panShowHide) {
-    //     $("#openCloseAdminPaneAnchor").click(function () {
-    //         if (panShowHide) {
-    //             panShowHide = false;
-    //             $("#" + parentId).css("width", "100%");
-    //         } else {
-    //             panShowHide = true;
-    //             $("#" + parentId).css("width", "100%").css("width", "-=240px");
-    //         }
-    //     });
-    // }
 
     viewAuditTrail() {
         if (this.domain.modifiedRiIdentRec.riRecord && !this.domain.recordNew) {
@@ -2871,6 +2791,7 @@ export class RiMaintenanceIdentification extends RiMaintenanceCommonController i
                 "receiverNum":  this.domain.modifiedRiIdentRec.riRecord.receiverNum,
                 "businessUnit": this.domain.modifiedRiIdentRec.riRecord.businessUnit
             };
+            //this modal is migrated to angular. It will be integrated after migration
             openRiAuditTrailModal(params);
             // this.auditTrailComponent.loadComponent()
             // .then(element => {

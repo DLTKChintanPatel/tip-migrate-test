@@ -41,7 +41,6 @@ export class RiMaintenanceClauseCodeComponent extends RiMaintenanceCommonControl
     @ViewChild("clauseCodeToolbar") clauseCodeAttachmentComponent: TipAttachmentBarComponent;
     @ViewChild("clauseCodeNotes") clauseCodeHtmlEditor: DxHtmlEditorComponent;
     gridHelper: GridHelper;
-    //
     riMaintenanceClauseCodeListGridConfig: TipGridConfig<any>;
     
     constructor(public riMaintenanceClauseCodeService: RiMaintenanceClauseCodeService, public receivingInspectionService: ReceivingMaintenanceService,public riMaintenanceDomain:RiMaintenanceDomain,public  tipSharedService:TipSharedService) {
