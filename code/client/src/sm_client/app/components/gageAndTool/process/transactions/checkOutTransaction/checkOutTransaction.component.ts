@@ -775,10 +775,10 @@ export class CheckOutTransactionComponent extends CheckOutTransactionCommonContr
         });
     }
 
-    assetNumberFindFormGridClickOK(dataList: AssetNumberFindFormResponseType, multiple: boolean) {
-        if (multiple) {
+    assetNumberFindFormGridClickOK(rows: AssetNumberFindFormResponseType): void {
+        if (rows.multiSelect) {
             //TODO
-            this.domain.transactionTreeData = dataList ? dataList : [];
+            this.domain.transactionTreeData = rows.selectedRows ? rows.selectedRows : [];
             this.domain.dispatchEvent('GT_TRANSACTION_DATA_FETCHED');
             // let params = {
             //     "toolNumList":  dataList.map(row => row.toolNum),
@@ -799,7 +799,7 @@ export class CheckOutTransactionComponent extends CheckOutTransactionCommonContr
             //     });
             // }
         } else {
-            this.domain.transactionTreeData = dataList ? dataList : [];
+            this.domain.transactionTreeData = rows.selectedRows ? rows.selectedRows : [];
             this.domain.dispatchEvent('GT_TRANSACTION_DATA_FETCHED');
         }
         this.setCheckOutCommentsAccessByScreen(true);

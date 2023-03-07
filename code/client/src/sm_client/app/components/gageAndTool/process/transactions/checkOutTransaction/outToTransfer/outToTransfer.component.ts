@@ -52,7 +52,6 @@ export class OutToTransferComponent extends CheckOutTransactionCommonController 
         this.domain.outToTransferInfo.dateTransferOut = this.domain.transactionDate ? dateToFrmtDate(this.domain.transactionDate) : null;
         // this.loadAssetStatus();
         // this.domain.header.loginId = this.userData.loginId;
-        this.domain.treeListComponent = this.treeListComponent;
 
         this.subscribeToEventQueueService(this.domain, 'GT_CANCEL_TRANSACTION_CHECK_OUT', () => {
             this.loadToolTypeStockRoomCombination();
@@ -66,6 +65,7 @@ export class OutToTransferComponent extends CheckOutTransactionCommonController 
         super.onDestroy();
     }
     ngAfterViewInit(): void {
+        this.domain.treeListComponent = this.treeListComponent;
         this.loadTreeList();
         this.loadToolTypeStockRoomCombination();
         this.setEditorConfig();

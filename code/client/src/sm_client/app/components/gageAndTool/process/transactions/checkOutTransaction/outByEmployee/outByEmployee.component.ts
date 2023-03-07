@@ -130,7 +130,6 @@ export class OutByEmployeeComponent extends CheckOutTransactionCommonController 
         this.workCenterMRUValues = this.dataService.getMRUList("workCenterMRU");
         this.employeeCheckedOutGridContainer = 'employeeCheckedOutGridContainer';
         this.printSelection = "A";
-        this.domain.treeListComponent = this.treeListComponent;
 
         this.subscribeToEventQueueService(this.domain, 'DATE_OF_EXPECTED_RETURN', () => {
             this.domain.outByEmployeeInfo.dateOfExpectedReturn = this.domain.dateOfExpectedReturn ? dateToFrmtDate(this.domain.dateOfExpectedReturn) : null;
@@ -144,6 +143,7 @@ export class OutByEmployeeComponent extends CheckOutTransactionCommonController 
         super.onDestroy();
     }
     ngAfterViewInit(): void {
+        this.domain.treeListComponent = this.treeListComponent;
         this.loadTreeList();
         this.setEditorConfig();
     }
@@ -169,7 +169,7 @@ export class OutByEmployeeComponent extends CheckOutTransactionCommonController 
     }
 
     saveChanges(): void {
-        let treeList: dxTreeList<OriginalTreeListDataInterface, string> = getTreeListInstance(this.domain.treeListContainer);
+        let treeList: dxTreeList<OriginalTreeListDataInterface, string> = this.domain.treeListComponent.getTreeListInstance();
         let gridRow: OriginalTreeListDataInterface = treeList.getNodeByKey(this.currentSelectedRecord.toolNum /* TODO: check if the key is toolNum or not */).data;
 
         // gridRow.calDueDate = this.currentSelectedRecord.calDueDate;
@@ -184,8 +184,8 @@ export class OutByEmployeeComponent extends CheckOutTransactionCommonController 
 
     openFactoryFindFormModal(): void {
         // openFactoryFindForm(this);
-        this.factoryFindFormComponent.loadComponent().then(element => {
-            element.showFindForm('GT', false);
+        this.factoryFindFormComponent.loadComponent().then(component => {
+            component.showFindForm('GT', false);
         });
     }
 
@@ -206,8 +206,8 @@ export class OutByEmployeeComponent extends CheckOutTransactionCommonController 
             "moduleType": "GT"
         };
         // openLocationFindForm(this, lookupParams, false);
-        this.locationFindFormComponent.loadComponent().then(element => {
-            element.showFindForm(lookupParams, false);
+        this.locationFindFormComponent.loadComponent().then(component => {
+            component.showFindForm(lookupParams, false);
         });
     }
 
@@ -221,8 +221,8 @@ export class OutByEmployeeComponent extends CheckOutTransactionCommonController 
     openProjectFindFormModal(): void {
         showModal('#projectQuery');
         // openProjectFindForm(this);
-        this.projectFindFormComponent.loadComponent().then(element => {
-            element.showFindForm({}, false);
+        this.projectFindFormComponent.loadComponent().then(component => {
+            component.showFindForm({}, false);
         })
     }
 
@@ -239,8 +239,8 @@ export class OutByEmployeeComponent extends CheckOutTransactionCommonController 
     openContractFindFormModal(): void {
         // openContractFindForm( this, false );
         showModal('#contractQuery');
-        this.contractFindFormComponent.loadComponent().then(element => {
-            element.showFindForm(false);
+        this.contractFindFormComponent.loadComponent().then(component => {
+            component.showFindForm(false);
         })
     }
 
@@ -253,8 +253,8 @@ export class OutByEmployeeComponent extends CheckOutTransactionCommonController 
     openWorkOrderFindFormModal(): void {
         showModal("#WorkOrderFind");
         // openWorkOrderFindForm(this);
-        this.workOrderFindFormComponent.loadComponent().then(element => {
-            element.showFindForm();
+        this.workOrderFindFormComponent.loadComponent().then(component => {
+            component.showFindForm();
         })
     }
     selectWorkOrderFind(rowData: WorkOrderFindFormEvent): void {
@@ -290,8 +290,8 @@ export class OutByEmployeeComponent extends CheckOutTransactionCommonController 
 
     openWorkCenterFindFormModal(): void {
         // openWorkCenterFindForm(this);
-        this.workCenterFindFormComponent.loadComponent().then(element => {
-            element.showFindForm(false);
+        this.workCenterFindFormComponent.loadComponent().then(component => {
+            component.showFindForm(false);
         });
     }
 

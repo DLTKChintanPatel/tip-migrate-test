@@ -77,7 +77,6 @@ export class OutToSupplierComponent extends CheckOutTransactionCommonController 
         this.domain.screenName = "OutToSupplier";
         this.supplierMRUValues = this.dataService.getMRUList("supplierMRU");
         this.infoDrillDownSupplierType = INFO_DRILLDOWN_TYPE.SUPPLIER;
-        this.domain.treeListComponent = this.treeListComponent;
 
         this.subscribeToEventQueueService(this.domain, 'DATE_OF_EXPECTED_RETURN', () => {
             this.domain.outToSupplierInfo.dateOfExpectedReturn = this.domain.dateOfExpectedReturn ? dateToFrmtDate(this.domain.dateOfExpectedReturn) : null;
@@ -87,6 +86,7 @@ export class OutToSupplierComponent extends CheckOutTransactionCommonController 
         super.onDestroy();
     }
     ngAfterViewInit(): void {
+        this.domain.treeListComponent = this.treeListComponent;
         this.setDefaultOutToSupplierInfo();
         this.loadTreeList();
         this.setEditorConfig();

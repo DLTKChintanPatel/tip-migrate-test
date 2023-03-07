@@ -80,7 +80,6 @@ export class OutToCustomerComponent extends CheckOutTransactionCommonController 
         this.domain.outToCustomerInfo.dateSent = dateToFrmtDate(this.domain.transactionDate);
         this.customerNumberMRUValues = this.dataService.getMRUList("customerNumberMRU");
         this.infoDrillDownCustomerType = INFO_DRILLDOWN_TYPE.CUSTOMER;
-        this.domain.treeListComponent = this.treeListComponent;
 
         this.subscribeToEventQueueService(this.domain, 'DATE_OF_EXPECTED_RETURN', () => {
             this.domain.outToCustomerInfo.dateOfExpectedReturn = this.domain.dateOfExpectedReturn ? dateToFrmtDate(this.domain.dateOfExpectedReturn) : null;
@@ -90,6 +89,7 @@ export class OutToCustomerComponent extends CheckOutTransactionCommonController 
         super.onDestroy();
     }
     ngAfterViewInit(): void {
+        this.domain.treeListComponent = this.treeListComponent;
         this.loadTreeList();
         this.setEditorConfig();
     }

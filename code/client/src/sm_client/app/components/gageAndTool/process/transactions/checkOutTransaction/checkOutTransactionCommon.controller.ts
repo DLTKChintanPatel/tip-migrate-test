@@ -53,6 +53,7 @@ export class CheckOutTransactionCommonController extends BaseComponentController
                     this.showWarningMessage('A_DUPLICATE_ASSET_NUMBER_ALREADY_EXISTS_IN_THE_TRANSACTION_LISTING');
                 }
                 this.loadTreeList();
+                this.generateTree();
             }
         });
 
@@ -60,7 +61,9 @@ export class CheckOutTransactionCommonController extends BaseComponentController
             if (this.name != 'checkOutTransaction') {
                 this.domain.originalTreeListData = [];
                 this.currentSelectedRecord = {};
+                this.currentSelectedKey = null;
                 this.loadTreeList();
+                this.generateTree();
             }
         });
     }
@@ -81,17 +84,17 @@ export class CheckOutTransactionCommonController extends BaseComponentController
 
     generateTree(): void {
         this.toolNumbers = this.domain.originalTreeListData.map(row => row.toolNum);
-        this.treeNodesByToolNum = new Map<string, OriginalTreeListDataInterface>();
-        this.childList = new Map<string, OriginalTreeListDataInterface[]>();
+        this.domain.treeNodesByToolNum = new Map<string, OriginalTreeListDataInterface>();
+        this.domain.childList = new Map<string, OriginalTreeListDataInterface[]>();
         this.domain.originalTreeListData.forEach(row => {
             row.parentIdExpr = this.toolNumbers.includes(row[this.parentIdExpr]) ? row[this.parentIdExpr] : null;
-            this.treeNodesByToolNum[row.toolNum] = row;
-            this.childList[row.toolNum] = [];
+            this.domain.treeNodesByToolNum[row.toolNum] = row;
+            this.domain.childList[row.toolNum] = [];
         });
 
         this.domain.originalTreeListData.forEach(row => {
             if (row.parentIdExpr) {
-                this.childList[row.parentIdExpr].push(row);
+                this.domain.childList[row.parentIdExpr].push(row);
             }
         });
     }
@@ -161,7 +164,7 @@ export class CheckOutTransactionCommonController extends BaseComponentController
             let selectedRowKeys: string[] = event.selectedRowKeys;
             console.log("event=", event);
             let selectedRows: OriginalTreeListDataInterface[] = [];
-            if (this.canCheckInPartialTransaction() && lodash.size(event.currentDeselectedRowKeys) == 0) {
+            if (this.canCheckInPartialTransaction() && event.currentDeselectedRowKeys.length && lodash.size(event.currentDeselectedRowKeys) == 0) {
                 this.domain.selectedRows = event.selectedRowsData;
                 return;
             }
@@ -186,6 +189,7 @@ export class CheckOutTransactionCommonController extends BaseComponentController
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter' && !this.domain.recordEdited) {
                 this.currentSelectedKey = e.data.toolNum;
                 this.currentSelectedRecord = lodash.cloneDeep(e.data);
+                this.selectTreeListRows([e.data]);
             }
         };
         return treeListConfig;
