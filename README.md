@@ -1,20 +1,13 @@
-# Introduction 
-TODO: Give a short introduction of your project. Let this section explain the objectives or the motivation behind this project. 
+# <font color="blue">**Welcome to the TIP Wiki Home Page**</font>
 
-# Getting Started
-TODO: Guide users through getting your code up and running on their own system. In this section you can talk about:
-1.	Installation process
-2.	Software dependencies
-3.	Latest releases
-4.	API references
+We hope you find this information helpful and welcome any suggestions or requests for improvement. 
 
-# Build and Test
-TODO: Describe and show how to build your code and run the tests. 
 
-# Contribute
-TODO: Explain how other users and developers can contribute to make your code better. 
 
-If you want to learn more about creating good readme files then refer the following [guidelines](https://docs.microsoft.com/en-us/azure/devops/repos/git/create-a-readme?view=azure-devops). You can also seek inspiration from the below readme files:
-- [ASP.NET Core](https://github.com/aspnet/Home)
-- [Visual Studio Code](https://github.com/Microsoft/vscode)
-- [Chakra Core](https://github.com/Microsoft/ChakraCore)
+## **Helpful TIP Dashboards**
+
+|          Dashboard Name        |     Description              |  
+|:------------------------------:|-----------------------------:|  
+| [TIP Roadmap](https://tfs.deltek.com/tfs/Deltek/Costpoint/_dashboards/dashboard/b570a11a-b6a4-48aa-a5b0-f7b79fb31974?activeDashboardId=b570a11a-b6a4-48aa-a5b0-f7b79fb31974) | List of Planned Releases |  
+| [TIP Schedules](https://app.smartsheet.com/sheets/vgXMvPfRRP75XMp3vH3gqV8JW5chx5h3hFRcR9W1?view=grid)  | Smartsheet for all Project Schedules |    
+| [TIP TFS Dashboard](https://tfs.deltek.com/tfs/Deltek/TIP/_dashboards/dashboard/8716593d-2685-4e39-a3bc-b314a33007ba)  | Dashboard to track work Items as the team migrates to TFS from JIRA |  
