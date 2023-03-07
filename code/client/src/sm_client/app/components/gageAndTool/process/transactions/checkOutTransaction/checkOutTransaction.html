@@ -8,7 +8,7 @@
     <div class="row margin-btn-rows">
         <div class="col-md-2 has-feedback"> 
             <label attr.title="{{vari[0].REQUESTING_EMPLOYEE}}">{{vari[0].REQUESTING_EMPLOYEE}}</label>
-            <span [hidden]="domain.gtSetup.employeeValidateTrans != 'T' || domain.gtSetup.employeeValidate != 'V'" class="required">*</span>
+            <span [hidden]="domain.gtSetup.employeeValidateTrans != 'T' && domain.gtSetup.employeeValidate != 'V'" class="required">*</span>
             <input id="checkOutTransactionRequestEmployee" tabindex=1 type="text" class="form-control" maxlength="8" [(ngModel)]="domain.header.loginId"
                 (blur)="getRequestEmployee()" (ngModelChange)="requestEmployeeChanged()" name="checkOutTransactionRequestEmployee" autocomplete="off"
                 (focus)="helpModalListener(vari[0].REQUESTING_EMPLOYEE, 'Requesting_Employee_Login_ID', 'f40c76c4948607051eb3eb81667b954d8f80e577591543007480b792dcefd13a:0')">
