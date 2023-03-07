@@ -310,7 +310,8 @@ export class FmeListComponent extends FailureModeEffectsCommonController impleme
                 dataGrid.selectRows( [this.domain.selectedFmeListRow], preserve );
             }
             //TODO: 
-            this.scrollToSelectedListRow(dataGrid, this.domain.currentFmeRecordIndex);
+            // this.scrollToSelectedListRow(dataGrid, this.domain.currentFmeRecordIndex);
+            GridHelper.scrollToSelectedListRowAndPage(dataGrid, this.domain.currentFmeRecordIndex, this.domain.selectedFmeListRow);
         }
     }
 
