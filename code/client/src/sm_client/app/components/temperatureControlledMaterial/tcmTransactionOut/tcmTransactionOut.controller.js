@@ -833,7 +833,7 @@ class TcmTransactionOutController extends ComponentController {
                 row.id = this.nextId++;
                 let findIndex = clonedTransactionGridData.findIndex(transaction =>
                     transaction.inventoryItemNumber == row.inventoryItemNumber
-                    && transaction.workOrder == row.workOrder &&
+                    && transaction.parentWorkOrder == row.parentWorkOrder &&
                     transaction.partNumber == row.partNumber);
                 if (findIndex == -1) {
                     this.transactionGridData.push(row);
