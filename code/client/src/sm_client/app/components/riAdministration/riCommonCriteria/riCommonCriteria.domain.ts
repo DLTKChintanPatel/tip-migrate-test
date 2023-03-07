@@ -62,17 +62,20 @@ export class RiCommonCriteriaDomain extends EventQueueService<RiCommonCriteriaDo
 	accessType: string;
 	headerDisable: boolean;
 	includeChildBu: boolean;
+    businessUnit: string
+
 
     constructor () {
         super();
         this.initDomainData();
     }
 
-    onBusinessUnitUpdated(userData: any) {
+    onBusinessUnitUpdated(userData: any): void {
+        this.businessUnit = userData.businessUnit;
     }
     
     shouldClear(userData: any): boolean {
-        return false;
+        return this.businessUnit != userData.businessUnit;
     }
 
     initDomainData() {

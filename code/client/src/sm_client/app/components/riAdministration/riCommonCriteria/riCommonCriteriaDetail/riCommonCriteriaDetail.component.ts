@@ -18,7 +18,7 @@ import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
 import { CriteriaBaseRequestDTO } from 'src/sm_client/app/common/dataservice/dto/criteriaBaseRequestDTO.model';
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import lodash from 'lodash';
-import { MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
+import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
 import { CustomElementGetRequestDTO } from 'src/sm_client/app/common/dataservice/dto/customElementGetRequestDTO.model';
 import { CleanUpEvents, StateTransitionInfo } from '../../../baseComponent.controller';
 import { GInspSkillLevel } from 'src/sm_client/app/common/dataservice/domain/gInspSkillLevel.model';
@@ -209,12 +209,12 @@ export class RiCommonCriteriaDetail extends RiCommonCriteriaCommonController imp
 
 
 		
-        this.riCommonCriteriaHistoryListGridContainer = this.enums.RI_COMMON_CRITERIA_HISTORY_LIST_GRID_CONTAINER;
-        this.riCommonCriteriaHistoryListGenericName = this.enums.RI_COMMON_CRITERIA_HISTORY_LIST_GENERIC_NAME;
+        this.riCommonCriteriaHistoryListGridContainer = GRID_CONTAINERS_GENERIC_NAMES.RI_COMMON_CRITERIA_HISTORY_LIST_GRID_CONTAINER;
+        this.riCommonCriteriaHistoryListGenericName = GRID_CONTAINERS_GENERIC_NAMES.RI_COMMON_CRITERIA_HISTORY_LIST_GENERIC_NAME;
         this.riCommonCriteriaHistoryList = [];
 		
-        this.requiredToolsGridContainer = this.enums.REQUIRED_TOOLS_GRID_CONTAINER;
-        this.requiredToolsGenericName = this.enums.REQUIRED_TOOLS_GENERIC_NAME;
+        this.requiredToolsGridContainer = GRID_CONTAINERS_GENERIC_NAMES.REQUIRED_TOOLS_GRID_CONTAINER;
+        this.requiredToolsGenericName = GRID_CONTAINERS_GENERIC_NAMES.REQUIRED_TOOLS_GENERIC_NAME;
         this.domain.requiredToolsList = [];
         this.isToleranceTypeCustom = false;
 	}
@@ -300,7 +300,7 @@ export class RiCommonCriteriaDetail extends RiCommonCriteriaCommonController imp
         ];
     }
 
-    precisionDataChanged() {
+    precisionDataChanged(): void {
         if(this.domain.selectedListRow.minimumDecimalPrecision) {
             if(this.domain.selectedListRow.minimumDecimalPrecision < 1) {
                 this.domain.selectedListRow.minimumDecimalPrecision = 1;
@@ -1365,7 +1365,7 @@ export class RiCommonCriteriaDetail extends RiCommonCriteriaCommonController imp
 				showModal("#customDataCalcModal");
                 let message = data.message;
                 if (message) {
-                    this.messageDialogBoxService.show(this.getVariMessage(message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.messageDialogBoxService.show(this.getVariMessage(message), MESSAGE_DIALOG_BOX.OK);
                 } else {
                     if (data.elements && data.elements.length > 0) {
                         this.customDataCaptureView = data.elements[0];
@@ -1432,7 +1432,7 @@ export class RiCommonCriteriaDetail extends RiCommonCriteriaCommonController imp
                     if (row.retrievalMethod == "Formula" && row.formula == "") {
                         let warningMessage = this.vari[0].A_FORMULA_IS_MISSING_ON_THE_CUSTOM_DATA_COLLECTION_RECORD;
                         warningMessage = warningMessage.replace("%1%", this.domain.segmentRecord.label);
-                        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                        this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
 						this.showOkWarningMessage(warningMessage);
                         return;
                     } else if ((row.retrievalMethod == "Static" || row.retrievalMethod == "Polling") && row.testName == "") {
@@ -1475,7 +1475,7 @@ export class RiCommonCriteriaDetail extends RiCommonCriteriaCommonController imp
         }
     }
     
-    openSearchOnTypeFindForm(showOrHide: string) {
+    openSearchOnTypeFindForm(showOrHide: string): void {
         if (showOrHide == "hideOkay") {
             if (this.searchOnAssetType == "assetNumber") {
                 this.assetNumberFindForm.loadComponent().then(element => {
@@ -1497,7 +1497,7 @@ export class RiCommonCriteriaDetail extends RiCommonCriteriaCommonController imp
         }
     }
 
-    assetNumberFindFormGridClickOK(row: AssetNumberFindFormResponseType) {
+    assetNumberFindFormGridClickOK(row: AssetNumberFindFormResponseType): void {
         let selectedRows: GtMaster[] | GtTransUseInfoObj[] = row.selectedRows;
         if (selectedRows && selectedRows.length > 0) {
             if (this.domain.requiredToolsList.filter((data)=> {
@@ -1512,7 +1512,7 @@ export class RiCommonCriteriaDetail extends RiCommonCriteriaCommonController imp
         }
     }
 
-    assetFamilyFindFormGridClickOK(selectedRows: GtToolFamilyResponseDTO[]) {
+    assetFamilyFindFormGridClickOK(selectedRows: GtToolFamilyResponseDTO[]): void {
         if (selectedRows && selectedRows.length > 0) {
             if (this.domain.requiredToolsList.filter((data)=> {
                 return data.assetName === selectedRows[0].toolFamily;
@@ -1526,7 +1526,7 @@ export class RiCommonCriteriaDetail extends RiCommonCriteriaCommonController imp
         }
     }
 
-    customModalClickOk() {
+    customModalClickOk(): void {
         if (this.editCustomDataRow) {
 			this.showOkWarningMessage('SAVE_DATA_WARNING')
         } else {
@@ -1534,7 +1534,7 @@ export class RiCommonCriteriaDetail extends RiCommonCriteriaCommonController imp
         }
     }
 
-    setEditorConfig() {
+    setEditorConfig(): void {
         let editorConfig = getDefaultHtmlEditorConfig();
         editorConfig.width = '100%';
         editorConfig.onContentReady = (e) => {
@@ -1550,7 +1550,7 @@ export class RiCommonCriteriaDetail extends RiCommonCriteriaCommonController imp
         setHtmlConfigToComponent(this.instructionsMemoHtmlEditorComponent, editorConfig);
     }
 
-	setAuditEditorConfig() {
+	setAuditEditorConfig(): void {
         let editorConfig = getDefaultHtmlEditorConfig();
         setHtmlConfigToComponent(this.memoTextHtmlEditorComponent, editorConfig);
     }

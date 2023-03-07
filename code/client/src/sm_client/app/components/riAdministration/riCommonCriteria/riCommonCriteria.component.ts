@@ -32,6 +32,7 @@ export class RiCommonCriteria extends RiCommonCriteriaCommonController implement
 		super.onInit();
         this.domain.selectedListRow = {} as ExtendedRiCommCrit;
         this.userData = this.dataService.getUser().getUserData();
+        this.domain.onBusinessUnitUpdated(this.userData);
         this.vari = this.dataService.returnLanguage();
         if (!this.vari) {
             this.initLanguage();
