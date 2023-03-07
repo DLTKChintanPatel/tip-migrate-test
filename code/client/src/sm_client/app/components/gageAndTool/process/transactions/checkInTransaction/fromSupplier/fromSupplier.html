@@ -1,3 +1,4 @@
+<!-- --ignore-html-conversion -->
 <div class=" white-bk" style="padding:20px">
 
     <div class="row" style="margin-bottom: 5px">
@@ -6,19 +7,19 @@
             <div class="col-md-4">
                 <div>
                     <button class="btn" title="Beginning" [disabled]="!allowPrev()" (click)="firstRecord()"><i
-                            class="glyphicon glyphicon-step-backward noMargin"></i></button>
+                        class="glyphicon glyphicon-step-backward noMargin"></i></button>
                     <button class="btn" title="Back" [disabled]="!allowPrev()" (click)="prevRecord()"><i
-                            class="glyphicon glyphicon-backward noMargin"></i></button>
+                        class="glyphicon glyphicon-backward noMargin"></i></button>
                     <button class="btn" title="Forward" [disabled]="!allowNext()" (click)="nextRecord()"><i
-                            class="glyphicon glyphicon-forward noMargin"></i></button>
+                        class="glyphicon glyphicon-forward noMargin"></i></button>
                     <button class="btn" title="End" [disabled]="!allowNext()" (click)="lastRecord()"><i
-                            class="glyphicon glyphicon-step-forward noMargin"></i></button>
+                        class="glyphicon glyphicon-step-forward noMargin"></i></button>
                     <button class="btn" title="Delete" [disabled]="!canDeleteTransaction()" (click)="removeTransaction()"><i
-                            class="glyphicon glyphicon-minus noMargin"></i></button>
+                        class="glyphicon glyphicon-minus noMargin"></i></button>
                     <button class="btn" title="Save" [disabled]="!allowSaveOrCancel()" (click)="saveChanges()"><i
-                            class="glyphicon glyphicon-ok noMargin"></i></button>
+                        class="glyphicon glyphicon-ok noMargin"></i></button>
                     <button class="btn" title="Cancel" [disabled]="!allowSaveOrCancel()" (mousedown)="cancelChanges()"><i
-                            class="glyphicon glyphicon-remove noMargin"></i></button>
+                        class="glyphicon glyphicon-remove noMargin"></i></button>
                 </div>
                 <div style="margin-top: 5px">
                     <button class="btn btn-primary" title="{{vari[0].MAINTENANCE_DETAILS}}" [disabled]="!allowMaintenanceDetails()"
@@ -41,7 +42,7 @@
                         <div class="row">
                             <div class="col-sm-12 has-feedback">
                                 <label>{{vari[0].CALIBRATION_COST}}</label>
-                                <input (ngModelChange)="valueChanged()" class="form-control" type="text" validate-number id="calibrationCostFromSupplier"
+                                <input (ngModelChange)="valueChanged()" class="form-control" type="number" validate-number id="calibrationCostFromSupplier"
                                     [(ngModel)]="domain.currentSelectedRecord.calibrationCost" [disabled]="fieldReadOnly()" min="0" max="99999999999.9999"
                                     (focus)="helpModalListener(vari[0].CALIBRATION_COST, 'Calibration_Cost', 'b6b9ce60dfb477ce52f3c2fc0f56a1795aaeb6fbd57dca9a515e04b79d338ca8:1')"/>
                             </div>

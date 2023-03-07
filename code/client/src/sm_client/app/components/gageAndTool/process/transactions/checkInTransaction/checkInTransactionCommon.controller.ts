@@ -1,7 +1,6 @@
 import { Injectable, ViewChild } from "@angular/core";
 import dxTreeList from "devextreme/ui/tree_list";
 import lodash from "lodash";
-import { GtType } from "src/sm_client/app/common/dataservice/domain/gtType.model";
 import { GtPreventMaintenanceRequestDTO } from "src/sm_client/app/common/dataservice/dto/gtPreventMaintenanceRequestDTO.model";
 import { MemoRequestDTO } from "src/sm_client/app/common/dataservice/dto/memoRequestDTO.model";
 import BaseComponentController from "src/sm_client/app/components/baseComponent.controller"
@@ -15,7 +14,7 @@ import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService
 import { showModal } from "src/sm_client/app/utils/htmlComponentUtils";
 import { isNullOrUndefined, objectIsEmpty } from "src/sm_client/app/utils/objectUtils";
 import { openMaintenanceDetails } from "../../../common/maintenanceDetails/maintenanceDetails.controller";
-import { CheckInTransactionDomain, CurrentSelectedRecordType, GridRecordInterface, SelectedRowsInterface } from "./checkInTransaction.domain"
+import { CheckInTransactionDomain, GridRecordInterface } from "./checkInTransaction.domain"
 import { CheckInTransactionService } from "./checkInTransaction.service";
 
 @Injectable({
@@ -36,7 +35,6 @@ export class CheckInTransactionCommonController extends BaseComponentController 
     }
     onInit(): void {
         this.domain.selectAll = false;
-        // this.domain.treeListComponent = this.treeListComponent;
         super.onInit();
 
         this.subscribeToEventQueueService(this.domain, 'GT_TRANSACTION_DATA_FETCHED', () =>{
@@ -165,7 +163,7 @@ export class CheckInTransactionCommonController extends BaseComponentController 
     }
 
     getTreeListConfig(columns: Array<TipTreeListColumn>): TipTreeListConfig<GridRecordInterface> {
-        let treeListConfig: TipTreeListConfig<GridRecordInterface>/* TODO: type check */ = TipTreeListComponent.getTreeListDefaultConfig();
+        let treeListConfig: TipTreeListConfig<GridRecordInterface> = TipTreeListComponent.getTreeListDefaultConfig();
         treeListConfig.keyExpr = 'toolNum';
         treeListConfig.columns = columns;
         treeListConfig.parentIdExpr = 'parentIdExpr';
@@ -209,7 +207,7 @@ export class CheckInTransactionCommonController extends BaseComponentController 
             }
             if (lodash.size(selectedRowKeys) > 0) {
                 this.domain.currentSelectedKey = selectedRowKeys[0];
-                this.domain.currentSelectedRecord = lodash.cloneDeep(this.domain.treeNodesByToolNum[selectedRowKeys[0]]); // TODO: object inside of cloneDeep function has changed because it was not working properly before (becomes undefined)
+                this.domain.currentSelectedRecord = lodash.cloneDeep(this.domain.treeNodesByToolNum[selectedRowKeys[0]]);
             }
             if (event.currentDeselectedRowKeys.length == 0 && event.selectedRowsData.length > 0) {
                 this.loadCheckOutComment(event.selectedRowsData[0]);
@@ -220,7 +218,6 @@ export class CheckInTransactionCommonController extends BaseComponentController 
                 this.domain.currentSelectedKey = e.data.toolNum;
                 this.domain.currentSelectedRecord = lodash.cloneDeep(e.data);
                 this.selectTreeListRows([e.data]);
-                // this.parentScope.scope.vm.domain.commentsOutMemoText = "";
                 this.domain.commentsOutMemoText = "";
                 if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.outMtsn) {
                     this.loadCheckOutComment(this.domain.currentSelectedRecord);
@@ -258,7 +255,7 @@ export class CheckInTransactionCommonController extends BaseComponentController 
             let index: number = treeList.getRowIndexByKey(this.domain.currentSelectedKey);
             if (index == -1) {
                 return false;
-            } else if (/* treeList.columnCount() */ lodash.size(this.domain.originalTreeListData) == (index + 1)) { // TODO: check if columnCount() is alternative of totalCount()
+            } else if (lodash.size(this.domain.originalTreeListData) == (index + 1)) {
                 return false;
             } else {
                 return true;
@@ -299,7 +296,7 @@ export class CheckInTransactionCommonController extends BaseComponentController 
 
     lastRecord(): void {
         let treeList: dxTreeList = this.domain.treeListComponent.getTreeListInstance();
-        let index: number = /* treeList.columnCount() */ lodash.size(this.domain.originalTreeListData) - 1; // TODO: check if columnCount() is alternative of totalCount()
+        let index: number = lodash.size(this.domain.originalTreeListData) - 1;
         this.navigateGrid(index);
     }
 
@@ -342,7 +339,6 @@ export class CheckInTransactionCommonController extends BaseComponentController 
         this.domain.commentsInMemoText = "";
         this.domain.commentsOutMemoText = "";
         this.domain.dispatchEvent('CLEAR_IN_FROM_SUPPLIER_ITEM_SPECIFIC_DATA');
-        // this.domain.header = {};
     }
 
     allowMaintenanceDetails(): boolean {

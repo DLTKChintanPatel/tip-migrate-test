@@ -8,9 +8,7 @@ import { CheckInTransactionService } from '../checkInTransaction.service';
 import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/common/enums-angular';
 import { CheckInTransactionFromCustomerService } from './fromCustomer.service';
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
-import dxTreeList, { Node } from 'devextreme/ui/tree_list';
-import { GtType } from 'src/sm_client/app/common/dataservice/domain/gtType.model';
-import { GtTransactionInFromCustomerDTO } from 'src/sm_client/app/common/dataservice/dto/gtTransactionInFromCustomerDTO.model';
+import dxTreeList from 'devextreme/ui/tree_list';
 import { CustomerFindFormComponent, CustomerFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/customerFindForm/customerFindForm.component';
 import lodash from 'lodash';
 import { ContractFindFormComponent, ContractFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/contractFindForm/contractFindForm.component';
@@ -78,8 +76,8 @@ export class CheckInTransactionFromCustomerComponent extends CheckInTransactionC
     }
 
     saveChanges(): void {
-        let treeList: dxTreeList = this.domain.treeListComponent.getTreeListInstance();
-        let gridRow: GtTransactionInFromCustomerDTO /* TODO: type check */ = treeList.getNodeByKey(this.domain.currentSelectedKey).data;
+        let treeList: dxTreeList< GridRecordInterface, string> = this.domain.treeListComponent.getTreeListInstance();
+        let gridRow: GridRecordInterface = treeList.getNodeByKey(this.domain.currentSelectedKey).data;
         gridRow.customerNumber = this.domain.currentSelectedRecord.customerNumber;
         gridRow.customerName = this.domain.currentSelectedRecord.customerName;
         gridRow.owningContract = this.domain.currentSelectedRecord.owningContract;
@@ -95,7 +93,6 @@ export class CheckInTransactionFromCustomerComponent extends CheckInTransactionC
 
     openCustomerFindForm(): void {
         showModal('customerQuery');
-        // openCustomerFindForm(this);
         this.customerFindFormComponent.loadComponent().then(component => {
             component.showFindForm('GT', false);
         })
@@ -112,7 +109,6 @@ export class CheckInTransactionFromCustomerComponent extends CheckInTransactionC
 
     openContractFindForm() {
         showModal('contractQuery');
-        // openContractFindForm(this);
         this.contractFindFormComponent.loadComponent().then(component => {
             component.showFindForm(false);
         })
@@ -126,14 +122,13 @@ export class CheckInTransactionFromCustomerComponent extends CheckInTransactionC
 
     openStockRoomLocFindForm() {
         showModal('stockRoomFamilyQuery');
-        // openStockRoomLocFindForm(this);
         this.stockRoomFindFormComponent.loadComponent().then(component => {
             component.showFindForm(false);
         })
     }
     
     stockRoomLocFindFormGridClickOK(data: StockRoomFindFormEvent) {
-        this.domain.currentSelectedRecord.location = data[0].stockRoom/* data[0].location */;
+        this.domain.currentSelectedRecord.location = data[0].stockRoom;
         this.valueChanged();
         hideModal('stockRoomFamilyQuery');
     }

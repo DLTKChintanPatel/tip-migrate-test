@@ -1,6 +1,5 @@
 // LINT_TAG 490BA516F998592F015A124FDB7605063948D12DD654DC101C94D83506AA9D20
 'use strict';
-import {getTreeListInstance} from "../../../../../treeList/treeList.controller";
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { CheckInTransactionCommonController } from '../checkInTransactionCommon.controller';
 import { CheckInTransactionTransferInService } from './transferIn.service';
@@ -8,7 +7,6 @@ import { CheckInTransactionService } from '../checkInTransaction.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { MessageDialogBoxAngularService } from 'src/sm_client/app/components/messageDialogBoxAngular/messageDialogBoxAngular.service';
 import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/common/enums-angular';
-import { GtType } from 'src/sm_client/app/common/dataservice/domain/gtType.model';
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { StockRoomFindFormComponent, StockRoomFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/stockRoomFindForm/stockRoomFindForm.component';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
@@ -66,8 +64,8 @@ export class CheckInTranssactionTransferInComponent extends CheckInTransactionCo
     }
 
     saveChanges(): void {
-        let treeList: dxTreeList = this.domain.treeListComponent.getTreeListInstance();
-        let gridRow = treeList.getNodeByKey(this.domain.currentSelectedKey).data;
+        let treeList: dxTreeList<GridRecordInterface, string> = this.domain.treeListComponent.getTreeListInstance();
+        let gridRow: GridRecordInterface = treeList.getNodeByKey(this.domain.currentSelectedKey).data;
         gridRow.calDueDate = this.domain.currentSelectedRecord.calDueDate;
         gridRow.location = this.domain.currentSelectedRecord.location;
         super.cancelChanges();
@@ -75,7 +73,6 @@ export class CheckInTranssactionTransferInComponent extends CheckInTransactionCo
 
     openStockRoomLocFindForm(): void {
         showModal('stockRoomFamilyQuery');
-        // openStockRoomLocFindForm(this);
         this.stockRoomFindFormComponent.loadComponent().then(component => {
             component.showFindForm();
         })

@@ -8,7 +8,6 @@ import { CheckInTransactionFromSupplierService } from './fromSupplier.service';
 import { CheckInTransactionDomain, GridRecordInterface } from '../checkInTransaction.domain';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
-import { GtType } from 'src/sm_client/app/common/dataservice/domain/gtType.model';
 import dxTreeList from 'devextreme/ui/tree_list';
 import { MessageDialogBoxAngularService } from 'src/sm_client/app/components/messageDialogBoxAngular/messageDialogBoxAngular.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
@@ -71,8 +70,8 @@ export class CheckInTransactionFromSupplierComponent extends CheckInTransactionC
     }
 
     saveChanges(): void {
-        let treeList: dxTreeList = this.domain.treeListComponent.getTreeListInstance();
-        let gridRow: any = treeList.getNodeByKey(this.domain.currentSelectedKey).data;
+        let treeList: dxTreeList<GridRecordInterface, string> = this.domain.treeListComponent.getTreeListInstance();
+        let gridRow: GridRecordInterface = treeList.getNodeByKey(this.domain.currentSelectedKey).data;
         gridRow.certificateNum = this.domain.currentSelectedRecord.certificateNum;
         gridRow.calibrationCost = this.domain.currentSelectedRecord.calibrationCost;
         gridRow.supplierAuthDoc = this.domain.currentSelectedRecord.supplierAuthDoc;
@@ -109,7 +108,6 @@ export class CheckInTransactionFromSupplierComponent extends CheckInTransactionC
 
     openStockRoomLocFindForm(): void {
         showModal('stockRoomFamilyQuery');
-        // openStockRoomLocFindForm(this);
         this.stockRoomFindFormComponent.loadComponent().then(component => {
             component.showFindForm(false);
         })

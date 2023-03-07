@@ -6,7 +6,7 @@ import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular
 import { CheckInTransactionCommonController } from './checkInTransactionCommon.controller';
 import { CheckInTransactionService } from './checkInTransaction.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { ArrayObject, CheckInTransactionDomain, FieldLabels, GridRecordInterface, GtAssetToStockRoomSaveUpdateDeleteRequestDTOExt, ListRequestDTO, ListResponseDTO, MapObject, SelectedRowsInterface, TransactionInRequestDTO, TransactionInResponseDTO, TransactionListDTO } from './checkInTransaction.domain';
+import { ArrayObject, CheckInTransactionDomain, FieldLabels, GridRecordInterface, GtAssetToStockRoomSaveUpdateDeleteRequestDTOExt, ListRequestDTO, ListResponseDTO, MapObject, TransactionInRequestDTO, TransactionInResponseDTO } from './checkInTransaction.domain';
 import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
 import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX, VALIDATION_TYPE } from 'src/sm_client/app/components/common/enums-angular';
 import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
@@ -40,7 +40,6 @@ import { SaveGtTransactionInFromSupplierRequestDTO } from 'src/sm_client/app/com
 import { SaveGtTransactionInTransferInRequestDTO } from 'src/sm_client/app/common/dataservice/service/saveGtTransactionInTransferInRequestDTO.model';
 import { SaveGtTransactionInByEmployeeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/saveGtTransactionInByEmployeeRequestDTO.model';
 import { SaveGtTransactionInFromCustomerRequestDTO } from 'src/sm_client/app/common/dataservice/dto/saveGtTransactionInFromCustomerRequestDTO.model';
-import { GtTransactionInByEmployeeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtTransactionInByEmployeeRequestDTO.model';
 import dxDataGrid from 'devextreme/ui/data_grid';
 
 @Component({
@@ -391,7 +390,6 @@ export class CheckInTransactionComponent extends CheckInTransactionCommonControl
             case "stateChange":
                 $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.checkNavigationValidity()) {
-                    // event.preventDefault(); // TODO: discussion with Chinmoy vai
                     doLogout = false;
                 } else {
                     this.domain.stateChanging = true;

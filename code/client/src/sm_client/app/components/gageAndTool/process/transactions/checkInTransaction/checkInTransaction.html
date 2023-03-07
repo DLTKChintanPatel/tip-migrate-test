@@ -1,3 +1,4 @@
+<!-- --ignore-html-conversion -->
 <div class="white-bk">
     <div class="row margin-btn-rows">
         <div class="col-md-4 col-sm-4">
@@ -102,10 +103,8 @@
 <div class="white-bk">
     <div class="row margin-btn-rows">
         <div class="col-md-6">
-            <!-- TODO: -->
             <label class="wrap-lablel"
                 attr.title="{{vari[0].COMMENTS_CHECK_OUT}}">{{vari[0].COMMENTS_CHECK_OUT}}</label>
-            <!-- <div id="checkOutTransactionMemoContainer" dx-html-editor="getEditorConfigCheckOut()"></div> -->
             <dx-html-editor #checkOutTransactionMemoContainer
                 [value]="domain.commentsOutMemoText"
                 [readOnly]=true>
@@ -116,10 +115,8 @@
             </tip-attachment-bar>
         </div>
         <div class="col-md-6">
-            <!-- TODO: -->
             <label class="wrap-lablel"
                 attr.title="{{vari[0].COMMENTS_CHECK_IN}}">{{vari[0].COMMENTS_CHECK_IN}}</label>
-            <!-- <div id="checkInTransactionMemoContainer" dx-html-editor="getEditorConfigCheckIn()"></div> -->
             <dx-html-editor #checkInTransactionMemoContainer
                 [(value)]="domain.commentsInMemoText"
                 [readOnly]=false>
@@ -146,12 +143,10 @@
                 >{{vari[0].NOTE_ONLY_ITEMS_WHICH_ARE_HIGHLIGHTED_SELECTED_ON_THE_GRID_WILL_BE_PROCESSED_AT_CHECK_OUT_OR_CHECK_IN }}</label>
         </div>
         <div class="col-md-6">
-            <!-- <div class="text-center"> TODO: (click) -->
             <button type="button" class="btn btn-md btn-primary" (click)="checkInTransactionData()" [disabled]="!allowCheckIn()">
                 <i class="glyphicon glyphicon-ok noMargin"></i> {{vari[0].CHECK_IN}}</button>
             <button type="button" class="btn btn-md btn-primary" (mousedown)="cancelCheckInTransaction()" [disabled]="!allowCancelCheckIn()">
                 <i class="glyphicon glyphicon-remove noMargin"></i> {{vari[0].CANCEL_CHECK_IN}}</button>
-            <!-- </div> -->
         </div>
     </div>
 </div>
@@ -170,7 +165,6 @@
                     <div class="col-sm-12">
                         <div class="row">
                             <div class="col-sm-5 pull-left">
-                            <!-- <div class="col-sm-5" align="right"> -->
                                 <label for="userId">{{vari[0].USER_ID}}</label>
                             </div>
                             <div class="col-sm-7">
