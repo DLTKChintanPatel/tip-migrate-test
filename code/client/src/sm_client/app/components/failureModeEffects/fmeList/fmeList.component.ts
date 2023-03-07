@@ -173,7 +173,7 @@ export class FmeListComponent extends FailureModeEffectsCommonController impleme
                         this.domain.currentGridResults = this.fmeMapSource.store() ? (this.fmeMapSource.store() as any)._array.slice() : [];
                         if (newFilter || newSortOptions) {
                             this.fmeMapSource.load()
-                                .then(function (items) {
+                                .then((items) => {
                                     $log.info('My filtered datasource', items);
                                     this.domain.currentGridResults = items;
                                     if (this.domain.selectedFmeListRow) {
