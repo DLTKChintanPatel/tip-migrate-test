@@ -27,6 +27,14 @@
                         {
                             templateName: 'scheduleStatusViewTemplate',
                             template: scheduleStatusViewTemplate
+                        },
+                        {
+                            templateName: 'rpnViewTemplate',
+                            template: rpnViewTemplate
+                        },
+                        {
+                            templateName: 'reEvalRpnViewTemplate',
+                            template: reEvalRpnViewTemplate
                         }
                     ]">
                 </tip-grid-angular>
@@ -37,6 +45,18 @@
 
 <ng-template #scheduleStatusViewTemplate let-options="options">
     <div class="cell-findform-editbox" [ngClass]="setBackgroundColorForScheduleStatus(options.value)">
+        {{options.value}}
+    </div>
+</ng-template>
+
+<ng-template #rpnViewTemplate let-options="options">
+    <div class="cell-findform-editbox" [ngStyle]="{'background-color': getRpnColor(options.row, options.value)}">
+        {{options.value}}
+    </div>
+</ng-template>
+
+<ng-template #reEvalRpnViewTemplate let-options="options">
+    <div class="cell-findform-editbox" [ngStyle]="{'background-color': getRpnColor(options.row, options.value)}">
         {{options.value}}
     </div>
 </ng-template>
