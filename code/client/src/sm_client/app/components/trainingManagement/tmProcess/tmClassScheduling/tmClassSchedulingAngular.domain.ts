@@ -10,10 +10,7 @@ import { GDepartments } from 'src/sm_client/app/common/dataservice/domain/gDepar
 import { QueryRequestDTO } from 'src/sm_client/app/common/dataservice/dto/queryRequestDTO.model';
 import { TipAttachmentBarComponent } from '../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 
-export type TmClassSchedulingDomainEventTypes = DOMAIN_EVENT_TYPES.RECORD_CHANGED |
-                                                DOMAIN_EVENT_TYPES.CREATE_RECORD |
-                                                DOMAIN_EVENT_TYPES.CANCEL_CHANGES |
-                                                DOMAIN_EVENT_TYPES.SAVE_CHANGES;
+export type TmClassSchedulingDomainEventTypes = DOMAIN_EVENT_TYPES;
 @Injectable({
     providedIn: 'root',
 })
@@ -34,16 +31,15 @@ export class TmClassSchedulingDomain extends EventQueueService<TmClassScheduling
     lastQuery: QueryRequestDTO;
     addCol: {[key: string]: QueryBuilderField;};
     startMs: any;
-    // currentRecord: any;
-    // loginIdModified: boolean;
     tmSetup: TmSetup;
     tmPwadmin: TmPwadmin;
     qfQuery: QueryBuilderQueryType;
 
     //
+    originalRecord: any;
     deptNumList: any[];
-    deselectAll: boolean;
     allAttachmentBars: TipAttachmentBarComponent[];
+    active: boolean;
     
     constructor () {
         super();
@@ -71,10 +67,10 @@ export class TmClassSchedulingDomain extends EventQueueService<TmClassScheduling
         this.saveDataDisable = true;
         this.lastQuery = {};
         this.addCol = { "showLine": { 'val': true, 'display': 'ACTIVE' } };
-        // this.currentRecord = {};
-        this.deselectAll = false;
+        this.originalRecord = {};
         this.allAttachmentBars = [];
         this.deptNumList = [];
+        this.active = true;
     }
 
     // clearFlags(): void {
@@ -162,24 +158,25 @@ export class TmClassSchedulingDomain extends EventQueueService<TmClassScheduling
         return this.menuAccessKey;
     }
 
-    // getNewRecord(userData: any): any {
-    //     return {
-    //     };
-    // }
+    getNewRecord(userData: any): any {
+        return {
+        };
+    }
 
-    // createRecord() {
-    //     this.newRecord = true;
-    //     this.saveDataDisable = false;
-    // }
+    createRecord() {
+        this.recordEdited = true;
+        this.newRecord = true;
+        this.saveDataDisable = false;
+    }
 
-    // recordIsEdited() {
-    //     this.recordEdited = true;
-    //     this.saveDataDisable = false;
-    // }
+    recordIsEdited() {
+        this.recordEdited = true;
+        this.saveDataDisable = false;
+    }
 
-    // saveCancel() {
-    //     this.recordEdited = false;
-    //     this.newRecord = false;
-    //     this.saveDataDisable = true;
-    // }
+    saveCancel() {
+        this.recordEdited = false;
+        this.newRecord = false;
+        this.saveDataDisable = true;
+    }
 }
