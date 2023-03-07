@@ -76,26 +76,26 @@ export class OutByEmployeeComponent extends CheckOutTransactionCommonController 
 
     @ViewChild(TipDownloadFileComponent) tipDownloadFileComponent: TipDownloadFileComponent;
 
-    @ViewChild(FactoryFindFormComponent) set factoryFindFormInit(element: FactoryFindFormComponent) {
-        this.factoryFindFormComponent.componentSetter(element);
+    @ViewChild(FactoryFindFormComponent) set factoryFindFormInit(component: FactoryFindFormComponent) {
+        this.factoryFindFormComponent.componentSetter(component);
     }
-    @ViewChild(LocationFindFormComponent) set locationFindFormInit(element: LocationFindFormComponent) {
-        this.locationFindFormComponent.componentSetter(element);
+    @ViewChild(LocationFindFormComponent) set locationFindFormInit(component: LocationFindFormComponent) {
+        this.locationFindFormComponent.componentSetter(component);
     }
-    @ViewChild(ProjectFindFormComponent) set projectFindFormInit(element: ProjectFindFormComponent) {
-        this.projectFindFormComponent.componentSetter(element);
+    @ViewChild(ProjectFindFormComponent) set projectFindFormInit(component: ProjectFindFormComponent) {
+        this.projectFindFormComponent.componentSetter(component);
     }
-    @ViewChild(ContractFindFormComponent) set contractFindFormInit(element: ContractFindFormComponent) {
-        this.contractFindFormComponent.componentSetter(element);
+    @ViewChild(ContractFindFormComponent) set contractFindFormInit(component: ContractFindFormComponent) {
+        this.contractFindFormComponent.componentSetter(component);
     }
-    @ViewChild(WorkOrderFindFormComponent) set workOrderFindFormInit(element: WorkOrderFindFormComponent) {
-        this.workOrderFindFormComponent.componentSetter(element);
+    @ViewChild(WorkOrderFindFormComponent) set workOrderFindFormInit(component: WorkOrderFindFormComponent) {
+        this.workOrderFindFormComponent.componentSetter(component);
     }
-    @ViewChild(ProgramFindFormComponent) set programFindFormInit(element: ProgramFindFormComponent) {
-        this.programFindFormComponent.componentSetter(element);
+    @ViewChild(ProgramFindFormComponent) set programFindFormInit(component: ProgramFindFormComponent) {
+        this.programFindFormComponent.componentSetter(component);
     }
-    @ViewChild(WorkCenterFindFormComponent) set workCenterFindFormInit(element: WorkCenterFindFormComponent) {
-        this.workCenterFindFormComponent.componentSetter(element);
+    @ViewChild(WorkCenterFindFormComponent) set workCenterFindFormInit(component: WorkCenterFindFormComponent) {
+        this.workCenterFindFormComponent.componentSetter(component);
     }
     constructor(public checkOutTransactionService: CheckOutTransactionService, public outByEmployeeService: OutByEmployeeService,
         public domain: CheckOutTransactionDomain, public tipSharedService: TipSharedService) {

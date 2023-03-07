@@ -836,6 +836,7 @@ export class CheckOutTransactionComponent extends CheckOutTransactionCommonContr
     }
 
     cancelCheckOutTransaction(): void {
+        this.domain.checkOutCanceled = true;
         this.domain.dispatchEvent('GT_CANCEL_TRANSACTION_CHECK_OUT')
         this.resetScreenData();
     }

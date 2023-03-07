@@ -113,6 +113,7 @@ export class CheckOutTransactionDomain extends EventQueueService<CheckOutTransac
     outToTransferInfo: OutToTransferInfoInterface;
     statusObjList: GtStatus[];
     employeeCheckedOutTempList: any[];
+    checkOutCanceled: boolean;
 
     constructor() {
         super();
@@ -163,6 +164,7 @@ export class CheckOutTransactionDomain extends EventQueueService<CheckOutTransac
         this.childList = new Map<string, OriginalTreeListDataInterface[]>();
         this.statusObjList = [];
         this.employeeCheckedOutTempList = [];
+        this.checkOutCanceled = false;
     }
 
     clearTab() {

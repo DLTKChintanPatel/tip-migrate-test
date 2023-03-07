@@ -159,6 +159,10 @@ export class CheckOutTransactionCommonController extends BaseComponentController
                 let treeList: dxTreeList<OriginalTreeListDataInterface, string> = this.domain.treeListComponent.getTreeListInstance();
                 treeList.selectAll();
             }
+            if(this.domain.checkOutCanceled) {
+                this.domain.checkOutCanceled = false;
+                this.domain.selectedRows = [];
+            }
         };
         treeListConfig.onSelectionChanged = (event) => {
             let selectedRowKeys: string[] = event.selectedRowKeys;
