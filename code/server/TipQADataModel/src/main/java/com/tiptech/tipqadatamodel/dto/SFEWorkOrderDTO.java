@@ -122,6 +122,8 @@ public class SFEWorkOrderDTO extends WorkOrderOperationsResponseDTO{
     private Long nextStepOrder;
     private Long lastSubStepOrder;
     private Long nextSubStepOrder;
+    private Long stepOrderPlanNumber;
+    private Long stepOrderPlanRevision;
     public String getPlanApprovalStatus() {
         return planApprovalStatus;
     }
@@ -846,5 +848,21 @@ public class SFEWorkOrderDTO extends WorkOrderOperationsResponseDTO{
 
     public void setNextSubStepOrder(Long nextSubStepOrder) {
         this.nextSubStepOrder = nextSubStepOrder;
+    }
+
+    public Long getStepOrderPlanNumber() {
+        return stepOrderPlanNumber;
+    }
+
+    public void setStepOrderPlanNumber(Long stepOrderPlanNumber) {
+        this.stepOrderPlanNumber = stepOrderPlanNumber;
+    }
+
+    public Long getStepOrderPlanRevision() {
+        return stepOrderPlanRevision;
+    }
+
+    public void setStepOrderPlanRevision(Long stepOrderPlanRevision) {
+        this.stepOrderPlanRevision = stepOrderPlanRevision;
     }
 }
