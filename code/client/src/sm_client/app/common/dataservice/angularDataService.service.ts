@@ -2297,6 +2297,16 @@ import { GtCustTransResposesListDTO } from './dto/gtCustTransResposesListDTO.mod
 import { SupplierRecoveryRequestDTO } from './dto/supplierRecoveryRequestDTO.model';
 import { SupplierRecoveryList } from './dto/supplierRecoveryList.model';
 import { SupplierRecoveryDocTypeResponseDTO } from './dto/supplierRecoveryDocTypeResponseDTO.model';
+import { GtToolFamilyListResponseDTO } from './dto/gtToolFamilyListResponseDTO.model';
+import { PurchasingDetailClauseDeleteResponseDTO } from './dto/purchasingDetailClauseDeleteResponseDTO.model';
+import { PurchasingDetailClauseDeleteRequestDTO } from './dto/purchasingDetailClauseDeleteRequestDTO.model';
+import { PurchasingDetailClauseCreateResponseDTO } from './dto/purchasingDetailClauseCreateResponseDTO.model';
+import { PurchasingDetailClauseCreateRequestDTO } from './dto/purchasingDetailClauseCreateRequestDTO.model';
+import { PurchasingDetailUpdateResponseDTO } from './dto/purchasingDetailUpdateResponseDTO.model';
+import { PurchasingDetailUpdateRequestDTO } from './dto/purchasingDetailUpdateRequestDTO.model';
+import { PurchasingDetailAuditTrailResponseDTO } from './dto/purchasingDetailAuditTrailResponseDTO.model';
+import { InspectionPlanRequestDTO } from './dto/inspectionPlanRequestDTO.model';
+import { InspectionPlanResponseDTO } from './dto/inspectionPlanResponseDTO.model';
 import { SecurityGroupSaveRequestDTO } from './dto/securityGroupSaveRequestDTO.model';
 import { SecurityGroupSaveResponseDTO } from './dto/securityGroupSaveResponseDTO.model';
 import { UpdateItemMasterUiConfigRequestDTO } from './dto/updateItemMasterUiConfigRequestDTO.model';
@@ -9964,6 +9974,54 @@ export class AngularDataService {
 
     getSupplierRecoveryDocumentTypeList(params: BaseRequestDTO) {
         return this.doPut<List<SupplierRecoveryDocTypeResponseDTO>>('supplierMaster/getSupplierRecoveryDocumentTypeList', params);
+    }
+
+    getToolFamilyList(params: GtToolFamilyRequestDTO) {
+        return this.doPut<GtToolFamilyListResponseDTO>('gt/getToolFamilyList', params);
+    }
+
+    saveOrUpdateGtType(params: GtTypeRequestDTO) {
+        return this.doPut<GtTypeResponseDTO>('cm/updateSaveGtType', params);
+    }
+
+    deleteGtType(params: GtTypeRequestDTO) {
+        return this.doPut<BaseDTO>('cm/deleteGtTypeRecord', params);
+    }
+
+    gtTypeHistoryList(params: GtTypeRequestDTO) {
+        return this.doPut<GtTypeResponseDTO>('cm/getGtTypeHist', params);
+    }
+
+    processClauseDelete(params: PurchasingDetailClauseDeleteRequestDTO) {
+        return this.doPut<PurchasingDetailClauseDeleteResponseDTO>('SupplierManagement/deletePurchasingDetailClause', params);
+    }
+
+    processClauseInsert(params: PurchasingDetailClauseCreateRequestDTO) {
+        return this.doPut<PurchasingDetailClauseCreateResponseDTO>('SupplierManagement/createPurchasingDetailClause', params);
+    }
+
+    updatePurchaseDetail(params: PurchasingDetailUpdateRequestDTO) {
+        return this.doPut<PurchasingDetailUpdateResponseDTO>('SupplierManagement/purchasingDetailUpdate', params);
+    }
+
+    deletePO(params: PurchasingDetailRequestDTO) {
+        return this.doPut<BaseDTO>('SupplierManagement/deletePO', params);
+    }
+
+    getPoAuditTrail(params: PurchasingDetailRequestDTO) {
+        return this.doPut<PurchasingDetailAuditTrailResponseDTO>('SupplierManagement/getPoAuditTrail', params);
+    }
+
+    reprocessPoLineItemRecords(params: PurchasingDetailMassUpdateRequestDTO) {
+        return this.doPut<PurchasingDetailMassUpdateResponseDTO>("SupplierManagement/reprocessPoLineItemRecords", params);
+    }
+
+    reactivatePO(params: PurchasingDetailRequestDTO) {
+        return this.doPut<BaseDTO>('SupplierManagement/reactivatePO', params);
+    }
+
+    getInspectionPlans(params: InspectionPlanRequestDTO) {
+        return this.doPut<InspectionPlanResponseDTO>('SupplierManagement/getInspectionPlans', params);
     }
 
     saveOrUpdateSecurityGroup(params: SecurityGroupSaveRequestDTO) {

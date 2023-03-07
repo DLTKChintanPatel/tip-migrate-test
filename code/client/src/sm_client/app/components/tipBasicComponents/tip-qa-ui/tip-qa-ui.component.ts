@@ -14,7 +14,7 @@ import { EventInfo } from 'devextreme/events';
   templateUrl: './tip-qa-ui.html'
 })
 
-export class TipQaUiComponent {
+export class TipQaUiComponent implements AfterViewInit {
     @Input() element: TipQaUiElement;
     @Input() lang: Map<string, string>;
     name: string;
@@ -33,6 +33,10 @@ export class TipQaUiComponent {
         this.name = 'tipQaUi';
         this.vari = dataService.returnLanguage();
         this.tipSharedService = tipSharedService;
+    }
+
+    ngAfterViewInit(): void {
+        this.element.dataGrid = this.gridComponent;
     }
 
     //Create listeners for the modal help and calls the help. Only one will run at a time (the last thing the user gets into focus).
