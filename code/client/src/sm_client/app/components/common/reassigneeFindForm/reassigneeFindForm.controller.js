@@ -1,4 +1,4 @@
-// LINT_TAG FCF2F3A94DB568172F644E664BDB778C87C969D85F68AF30B6217AC8FC895B98
+// LINT_TAG 668E6EDAA945A14CE742680DD7DE87A85286B93FB89A7882C38828C3BFAF11D6
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -100,7 +100,7 @@ class ReassigneeFindFormController {
 
     findAssigneeModalClickCancel() {
         angular.element('#findAssigneeModel').modal('hide');
-        if ((fromModuleScreen == "AM_IDENTIFICATION") || (fromModuleScreen == "NC_APPROVALS") || (fromModuleScreen == "CH_APPROVALS") ||
+        if ((fromModuleScreen == "AM_IDENTIFICATION") || (fromModuleScreen == "AM_IDENTIFICATION_ASSIGN_TO") || (fromModuleScreen == "NC_APPROVALS") || (fromModuleScreen == "CH_APPROVALS") ||
             (fromModuleScreen == "CA_APPROVALS") || (fromModuleScreen == "NC_TYPE_APPR") || (fromModuleScreen == "APPROVAL_FIND_FORM") ||
             (fromModuleScreen == "DM_VOID_DOCUMENT") || (fromModuleScreen == "CH_APPROVALS") || (fromModuleScreen == "MASS_DOC_REASSIGNMENT") ||
             (fromModuleScreen == "FME_VOID_DOCUMENT") || (fromModuleScreen == "PLANNING_APPROVAL_TYPE") || (fromModuleScreen == "LOGIN_OR_APPROVAL_GROUP") ||
@@ -132,11 +132,12 @@ class ReassigneeFindFormController {
 
     validateReassignmentUser() {
         if (this.searchBy == 'person' && this.assigneeFindForm.loginId && this.assigneeFindForm.loginId.length > 0 && (fromModuleScreen == "APQ" || fromModuleScreen == "AM" || fromModuleScreen == "CA" || fromModuleScreen == "CM" ||
-        fromModuleScreen == "DM" || fromModuleScreen == "FME" || fromModuleScreen == "NC" || fromModuleScreen == "RSK")) {
+        fromModuleScreen == "DM" || fromModuleScreen == "FME" || fromModuleScreen == "NC" || fromModuleScreen == "RSK" || fromModuleScreen == "AM_IDENTIFICATION_ASSIGN_TO")) {
             let validationParams = {};
             switch (fromModuleScreen) {
                 case "APQ":
                 case "AM":
+                case "AM_IDENTIFICATION_ASSIGN_TO":    
                 case "CA":
                 case "CM":
                 case "FME":
@@ -782,7 +783,7 @@ class ReassigneeFindFormController {
             this.validateAssignee().then( () => {
                 $("#newAssigneeId").css("border-color", "");
                 this.errorShow = false;
-                if (fromModuleScreen == "AM_IDENTIFICATION" || fromModuleScreen == "GT_PROCESS") {
+                if (fromModuleScreen == "AM_IDENTIFICATION" || fromModuleScreen == "AM_IDENTIFICATION_ASSIGN_TO" || fromModuleScreen == "GT_PROCESS") {
                     parentScope.setValueFromAssigneeFindForm(this.newWhoResp);
                     angular.element('#findAssigneeModel').modal('hide');
                 } else if (fromModuleScreen == 'LOGIN_OR_APPROVAL_GROUP' || parentScope.isAddingApprovalGroupRelation) {

@@ -1,4 +1,4 @@
-// LINT_TAG A88F334D5884CDDB0D1CC6BF013BFF9097A625276CD512EDADF56B5CBBEFEBBD
+// LINT_TAG 91C798B1B8AD4E68F4368C5CD60D1FF89CCB455B25A7AEAFF8F4FF5C518C080D
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -993,10 +993,10 @@ class AuditIdentificationController extends AuditProcessController {
             },
             {
                 "id":                      "assignedTo",
-                "elementType":             "mixedcasesearchableinput",
+                "elementType":             "mixedcasesearchableinputnouserentry",
                 "displayLabelID":          "ASSIGNED_TO",
                 "isVisible":               true,
-                "isReadOnly":              this.setFieldReadOnlyStatus(),
+                "isLookupReadOnly":        this.setFieldReadOnlyStatus(),
                 "dataSourceName":          "auditIdentificationData.amRecord",
                 "bindValue":               "assignedTo",
                 "ngChangeEventName":       "dataUpdated",
@@ -2316,7 +2316,7 @@ class AuditIdentificationController extends AuditProcessController {
             if (!this.domain.isAuditReadOnly) {
                 this.fromAssignedTo = true;
                 let supplierRestObj = this.getRestrictSupplierParamInfoObj(this, this.amRecord.supplier, this.amRecord.siteCode, true, true, true);
-                openPersonApprovalGroupModal(this, "AM_IDENTIFICATION", false, false, supplierRestObj);
+                openPersonApprovalGroupModal(this, "AM_IDENTIFICATION_ASSIGN_TO", false, false, supplierRestObj);
             }
         }, 0);
     }
