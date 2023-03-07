@@ -31,4 +31,5 @@ export interface GRouteCode extends DomainBase {
     attachGrpAppr?: number;
     partNumber?:number;
     partRevision?:number
+    specInstSn?:number
 }
