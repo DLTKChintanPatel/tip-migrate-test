@@ -10,6 +10,7 @@ import { CustomerFindFormComponent, CustomerFindFormEvent } from 'src/sm_client/
 import { ProgramFindFormComponent, ProgramFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/programFindForm/programFindForm.component';
 import { TipInfoDrilldownComponent } from 'src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.component';
 import { TipAttachmentSettings } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { TipTreeListComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-tree-list/tip-tree-list.component';
 import { TipTreeListConfig } from 'src/sm_client/app/components/tipBasicComponents/tip-tree-list/tip-tree-list.types';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -32,6 +33,7 @@ export class OutToCustomerComponent extends CheckOutTransactionCommonController 
     infoDrillDownCustomerType: INFO_DRILLDOWN_TYPE;
 
     @ViewChild("checkOutCustomerCommentsContainer") checkOutCommentsHtmlEditorComponent: DxHtmlEditorComponent;
+    @ViewChild(TipTreeListComponent) treeListComponent: TipTreeListComponent;
     infoDrillDownComponent = new LazyLoadedChildHelper<TipInfoDrilldownComponent>();
     @ViewChild(TipInfoDrilldownComponent) set infoDrillDownInit(element: TipInfoDrilldownComponent) {
         this.infoDrillDownComponent.componentSetter(element);
@@ -78,6 +80,7 @@ export class OutToCustomerComponent extends CheckOutTransactionCommonController 
         this.domain.outToCustomerInfo.dateSent = dateToFrmtDate(this.domain.transactionDate);
         this.customerNumberMRUValues = this.dataService.getMRUList("customerNumberMRU");
         this.infoDrillDownCustomerType = INFO_DRILLDOWN_TYPE.CUSTOMER;
+        this.domain.treeListComponent = this.treeListComponent;
 
         this.subscribeToEventQueueService(this.domain, 'DATE_OF_EXPECTED_RETURN', () => {
             this.domain.outToCustomerInfo.dateOfExpectedReturn = this.domain.dateOfExpectedReturn ? dateToFrmtDate(this.domain.dateOfExpectedReturn) : null;

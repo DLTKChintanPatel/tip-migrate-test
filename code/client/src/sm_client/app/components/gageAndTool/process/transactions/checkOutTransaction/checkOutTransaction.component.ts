@@ -800,11 +800,11 @@ export class CheckOutTransactionComponent extends CheckOutTransactionCommonContr
             // }
         } else {
             this.domain.transactionTreeData = dataList ? dataList : [];
-            this.domain.dispatchEvent("GT_TRANSACTION_DATA_FETCHED");
+            this.domain.dispatchEvent('GT_TRANSACTION_DATA_FETCHED');
         }
         this.setCheckOutCommentsAccessByScreen(true);
         hideModal('#assetNumberQuery');
-        this.focusId('gtTransactionOutAssetNumber');
+        // this.focusId('gtTransactionOutAssetNumber'); // TODO: showing gtTransactionOutAssetNumber as undefined
     }
 
     setCheckOutCommentsAccessByScreen(accessType: boolean): void {

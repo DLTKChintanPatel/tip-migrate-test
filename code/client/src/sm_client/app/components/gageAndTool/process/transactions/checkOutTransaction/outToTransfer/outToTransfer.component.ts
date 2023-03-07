@@ -7,6 +7,7 @@ import dxTreeList from "devextreme/ui/tree_list";
 import { AcGtAccess } from "src/sm_client/app/common/dataservice/domain/acGtAccess.model";
 import { SecGrpRelListRequestDTO } from "src/sm_client/app/common/dataservice/dto/secGrpRelListRequestDTO.model";
 import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from "src/sm_client/app/components/common/enums-angular";
+import { TipTreeListComponent } from "src/sm_client/app/components/tipBasicComponents/tip-tree-list/tip-tree-list.component";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { dateToFrmtDate } from "src/sm_client/app/utils/dateUtils";
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from "src/sm_client/app/utils/dxUtils/dxHtmlUtils";
@@ -23,6 +24,8 @@ import { outToTransferService } from "./outToTransfer.service";
 export class OutToTransferComponent extends CheckOutTransactionCommonController implements OnInit, OnDestroy, AfterViewInit {
     gtTypeStockRoomList: AcGtAccess[];
     selectedAssetTypeAndStockRoom: AcGtAccess;
+    @ViewChild(TipTreeListComponent) treeListComponent: TipTreeListComponent;
+
     @ViewChild("checkOutTransferCommentsContainer") checkOutCommentsHtmlEditorComponent: DxHtmlEditorComponent;
     
     constructor(public checkOutTransactionService: CheckOutTransactionService, public outToTransferService: outToTransferService,
@@ -49,6 +52,7 @@ export class OutToTransferComponent extends CheckOutTransactionCommonController 
         this.domain.outToTransferInfo.dateTransferOut = this.domain.transactionDate ? dateToFrmtDate(this.domain.transactionDate) : null;
         // this.loadAssetStatus();
         // this.domain.header.loginId = this.userData.loginId;
+        this.domain.treeListComponent = this.treeListComponent;
 
         this.subscribeToEventQueueService(this.domain, 'GT_CANCEL_TRANSACTION_CHECK_OUT', () => {
             this.loadToolTypeStockRoomCombination();

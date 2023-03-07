@@ -46,6 +46,7 @@ import { WorkOrderRequestDTO } from 'src/sm_client/app/common/dataservice/dto/wo
 import { TipAttachmentSettings } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
+import { TipTreeListComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-tree-list/tip-tree-list.component';
 
 @Component({
     selector: 'out-by-employee',
@@ -61,6 +62,7 @@ export class OutByEmployeeComponent extends CheckOutTransactionCommonController 
     employeeCheckedOutGridConfig: TipGridConfig<any>;
     gridListComponent: GridComponent;
     API_BASE_URL: string;
+    @ViewChild(TipTreeListComponent) treeListComponent: TipTreeListComponent;
 
     @ViewChild("checkOutEmployeeCommentsContainer") checkOutCommentsHtmlEditorComponent: DxHtmlEditorComponent;
 
@@ -128,6 +130,7 @@ export class OutByEmployeeComponent extends CheckOutTransactionCommonController 
         this.workCenterMRUValues = this.dataService.getMRUList("workCenterMRU");
         this.employeeCheckedOutGridContainer = 'employeeCheckedOutGridContainer';
         this.printSelection = "A";
+        this.domain.treeListComponent = this.treeListComponent;
 
         this.subscribeToEventQueueService(this.domain, 'DATE_OF_EXPECTED_RETURN', () => {
             this.domain.outByEmployeeInfo.dateOfExpectedReturn = this.domain.dateOfExpectedReturn ? dateToFrmtDate(this.domain.dateOfExpectedReturn) : null;
