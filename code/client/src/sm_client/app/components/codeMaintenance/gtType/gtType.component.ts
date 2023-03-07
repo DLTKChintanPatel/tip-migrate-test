@@ -24,7 +24,6 @@ export class GtType extends GtTypeCommonController implements OnInit, OnDestroy 
     gtTypeListGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
     gtTypeListGenericName: GRID_CONTAINERS_GENERIC_NAMES;
     useHistory: boolean;
-    newGTType: boolean = false;
 
     constructor(domain: GtTypeDomain, public tipSharedService: TipSharedService, gtTypeService: GtTypeService) {
         super("gtType", domain, tipSharedService, gtTypeService);
@@ -34,7 +33,6 @@ export class GtType extends GtTypeCommonController implements OnInit, OnDestroy 
         this.vari = this.dataService.returnLanguage();
         this.gtTypeListGridContainer = GRID_CONTAINERS_GENERIC_NAMES.GT_TYPE_LIST_GRID_CONTAINER;
         this.gtTypeListGenericName = GRID_CONTAINERS_GENERIC_NAMES.GT_TYPE_LIST_GRID_GENERIC_NAME;
-        this.newGTType = false;
         this.domain.allAttachmentBarComponent = [];
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.domain = domain;
@@ -151,7 +149,6 @@ export class GtType extends GtTypeCommonController implements OnInit, OnDestroy 
                 params.certReportText = this.removeHeadAndBodyTagsFromHTML(this.domain.gtType.certReportText);
             }
             params.useHistory = this.useHistory;
-            params.isNew = this.newGTType;
             this.gtTypeService.saveOrUpdateGtType(params).subscribe(data => {
                 if (data.message == "DUPLICATE_GT_TYPE_USE_HISTORY") {
                     let warningMessage = this.vari[0].DUPLICATE_GT_TYPE_USE_HISTORY;
@@ -175,7 +172,7 @@ export class GtType extends GtTypeCommonController implements OnInit, OnDestroy 
                         this.domain.gtType.commentsTextEdited = false;
                         this.domain.gtType.certReportTextEdited = false;
                         this.domain.gtTypeOriginal = lodash.cloneDeep(this.domain.gtType);
-                        if (!this.newGTType) {
+                        if (!this.domain.gtType.isNew) {
                             this.domain.gtTypeListGridData[this.domain.currentRecordIndex] = data.gtType;
                             let index = this.domain.originalGridData.findIndex(x => x.gtTypePk === this.domain.gtTypeOriginal.gtTypePk);
                             this.domain.originalGridData[index] = data.gtType;
@@ -187,6 +184,7 @@ export class GtType extends GtTypeCommonController implements OnInit, OnDestroy 
                         this.domain.createNewDisable = false;
                         this.domain.deleteDisable = false;
                         this.domain.saveDataDisable = true;
+                        this.domain.gtType.isNew = false;
                         this.domain.dispatchEvent('SAVE_CONFIGURATION');
                     }
                 }
@@ -207,7 +205,6 @@ export class GtType extends GtTypeCommonController implements OnInit, OnDestroy 
 
     createNewGTType(): void {
         this.domain.setDefaults(this.userData);
-        this.newGTType = true;
         this.dataModified();
         this.uiRouter.stateService.go('app.gttype.gttypeactivation', { "focus": "gtTypeCode" }, { "reload": 'app.gttype.gttypeactivation' });
     }
