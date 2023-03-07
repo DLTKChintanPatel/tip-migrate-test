@@ -263,8 +263,8 @@ export class CheckOutTransactionComponent extends CheckOutTransactionCommonContr
         this.domain.invalidHeader = true;
         this.domain.header = {};
         this.domain.requestingEmployee = {};
-        // angular.element('#checkOutTransactionRequestEmployee').focus();
-        this.focusId('checkOutTransactionRequestEmployee');
+        // this.focusId('checkOutTransactionRequestEmployee');
+        $('#' + 'checkOutTransactionRequestEmployee').focus();
     }
 
     validateEmployee(): void {
@@ -328,7 +328,9 @@ export class CheckOutTransactionComponent extends CheckOutTransactionCommonContr
             if (warningMessage) {
                 this.domain.requestingEmployee.password = null;
                 this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK).then(response => {
-                    this.focusId('checkOutTransactionRequestEmployee');
+                    // this.focusId('checkOutTransactionRequestEmployee');
+                    $('#' + 'checkOutTransactionRequestEmployee').focus();
+                    
                 });
             }
         });
@@ -336,7 +338,8 @@ export class CheckOutTransactionComponent extends CheckOutTransactionCommonContr
 
     closePasswordValidationModal(): void {
         hideModal('#authenticationModal');
-        this.focusId('checkOutTransactionRequestEmployee');
+        // this.focusId('checkOutTransactionRequestEmployee');
+        $('#' + 'checkOutTransactionRequestEmployee').focus();
     }
 
     showLoginIdFindForm(): void {
@@ -766,7 +769,7 @@ export class CheckOutTransactionComponent extends CheckOutTransactionCommonContr
         //     "statusList": [ ...statusList ]
         // });
         this.assetNumberFindFormComponent.loadComponent().then(component => {
-            component.showFindForm(true, gtData, {
+            component.showFindForm(false, gtData, {
                 "statausList": [ ...statusList ]
             });
         });

@@ -1,195 +1,181 @@
 <!-- --ignore-html-conversion -->
 <div class=" white-bk" style="padding:20px">
 
-        <div class="row" style="margin-bottom: 5px">
-            <fieldset class="scheduler-border">
-                <legend class="scheduler-border"> {{vari[0].ITEM_SPECIFIC}} </legend>
-                <div class="col-md-4">
-                    <div>
-                        <button class="btn" title="Beginning" [disabled]="!allowPrev()" (click)="firstRecord()"><i
-                            class="glyphicon glyphicon-step-backward noMargin"></i></button>
-                        <button class="btn" title="Back" [disabled]="!allowPrev()" (click)="prevRecord()"><i
-                            class="glyphicon glyphicon-backward noMargin"></i></button>
-                        <button class="btn" title="Forward" [disabled]="!allowNext()" (click)="nextRecord()"><i
-                            class="glyphicon glyphicon-forward noMargin"></i></button>
-                        <button class="btn" title="End" [disabled]="!allowNext()" (click)="lastRecord()"><i
-                            class="glyphicon glyphicon-step-forward noMargin"></i></button>
-                        <button class="btn" title="Delete" [disabled]="!canDeleteTransaction()"
-                            (click)="removeTransaction()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
-                        <!-- <button class="btn" title="Save" [disabled]="!allowSaveOrCancel()"
-                            (click)="saveChanges()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
-                        <button class="btn" title="Cancel" [disabled]="!allowSaveOrCancel()"
-                            ng-mousedown="cancelChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button> -->
-                    </div>
-                    <!-- <div style="margin-top: 5px">
-                        <button class="btn btn-primary" title="{{vari[0].MAINTENANCE_DETAILS}}"
-                            [disabled]="!allowMaintenanceDetails()"
-                            (click)="maintenanceDetails()">{{vari[0].MAINTENANCE_DETAILS}}</button>
-                    </div> -->
+    <div class="row" style="margin-bottom: 5px">
+        <fieldset class="scheduler-border">
+            <legend class="scheduler-border"> {{vari[0].ITEM_SPECIFIC}} </legend>
+            <div class="col-md-4">
+                <div>
+                    <button class="btn" title="Beginning" [disabled]="!allowPrev()" (click)="firstRecord()">
+                        <i class="glyphicon glyphicon-step-backward noMargin"></i></button>
+                    <button class="btn" title="Back" [disabled]="!allowPrev()" (click)="prevRecord()">
+                        <i class="glyphicon glyphicon-backward noMargin"></i></button>
+                    <button class="btn" title="Forward" [disabled]="!allowNext()" (click)="nextRecord()">
+                        <i class="glyphicon glyphicon-forward noMargin"></i></button>
+                    <button class="btn" title="End" [disabled]="!allowNext()" (click)="lastRecord()">
+                        <i class="glyphicon glyphicon-step-forward noMargin"></i></button>
+                    <button class="btn" title="Delete" [disabled]="!canDeleteTransaction()"
+                        (click)="removeTransaction()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
                 </div>
-                <div class="col-md-8">
-                    <div class="col-sm-6 has-feedback">
-                        <label>{{vari[0].DATE_NEXT_CALIBRATION_DUE}}</label>
-                        <input (ngModelChange)="valueChanged()" class="form-control" type="datetime-local"
-                            id="calDueDatebyEmployee" [(ngModel)]="currentSelectedRecord.calDueDate" [disabled]="true"
-                            (focus)="helpModalListener(vari[0].DATE_NEXT_CALIBRATION_DUE, 'Date_Next_Calibration_Due', '51ec4ec9c55be87313c8f91fba5c87d4f63f8d7dc623ece6fa7d7fd4f575a1c8:0')" />
-                    </div>
-                </div>
-            </fieldset>
-        </div>
-        <div class="row margin-btn-rows">
-            <div class="col-md-12 gt-transaction-in hide-options-checkbox-in-multiple-mode-tree-list ">
-                <!-- <tiptreelist treelistcontainer="domain.treeListContainer" treelistconfig="treeListConfig"
-                    results="domain.originalTreeListData">
-                </tiptreelist> -->
-                <tip-tree-list
-                    [treeListContainer]="domain.treeListContainer"
-                    [treeListConfig]="treeListConfig"
-                    [results]="domain.originalTreeListData"
-                    [lang]="vari[0]">
-                </tip-tree-list>
             </div>
+            <div class="col-md-8">
+                <div class="col-sm-6 has-feedback">
+                    <label>{{vari[0].DATE_NEXT_CALIBRATION_DUE}}</label>
+                    <input (ngModelChange)="valueChanged()" class="form-control" type="datetime-local"
+                        id="calDueDatebyEmployee" [(ngModel)]="currentSelectedRecord.calDueDate" [disabled]="true"
+                        (focus)="helpModalListener(vari[0].DATE_NEXT_CALIBRATION_DUE, 'Date_Next_Calibration_Due', '51ec4ec9c55be87313c8f91fba5c87d4f63f8d7dc623ece6fa7d7fd4f575a1c8:0')" />
+                </div>
+            </div>
+        </fieldset>
+    </div>
+    <div class="row margin-btn-rows">
+        <div class="col-md-12 gt-transaction-in hide-options-checkbox-in-multiple-mode-tree-list ">
+            <tip-tree-list
+                [treeListContainer]="domain.treeListContainer"
+                [treeListConfig]="treeListConfig"
+                [results]="domain.originalTreeListData"
+                [lang]="vari[0]">
+            </tip-tree-list>
         </div>
-        <div class="row margin-btn-rows">
-            <fieldset class="scheduler-border">
-                <div class="col-sm-5">
-                    <div class="row margin-btn-rows">
-                        <div class="col-sm-12"></div>
+    </div>
+    <div class="row margin-btn-rows">
+        <fieldset class="scheduler-border">
+            <div class="col-sm-5">
+                <div class="row margin-btn-rows">
+                    <div class="col-sm-12"></div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-sm-4">
+                        <label>{{vari[0].CUSTOMER}}</label>
+                        <span class="required">*</span>
                     </div>
-                    <div class="row margin-btn-rows">
-                        <div class="col-sm-4">
-                            <label>{{vari[0].CUSTOMER}}</label>
-                            <span class="required">*</span>
-                        </div>
-                        <div class="col-sm-8 has-feedback">
-                            <input type="text" id="customer" class="form-control" capitalize="true" list="customerNumberMRUList" [(ngModel)]="domain.outToCustomerInfo.customer"
+                    <div class="col-sm-8 has-feedback">
+                        <input type="text" id="customer" class="form-control" capitalize="true" list="customerNumberMRUList" [(ngModel)]="domain.outToCustomerInfo.customer"
                             (focus)="helpModalListener(vari[0].CUSTOMER, 'Customer', '51ec4ec9c55be87313c8f91fba5c87d4f63f8d7dc623ece6fa7d7fd4f575a1c8:1')">
-                            <datalist id="customerNumberMRUList">
-                                <option *ngFor="let customerNumberMRUData of customerNumberMRUValues" [value]="customerNumberMRUData">{{customerNumberMRUData}}</option>
-                            </datalist>
-                            <span (click)="showInfoDrilldownFrom(domain.outToCustomerInfo.customer, vari[0].CUSTOMER, enums.INFO_DRILLDOWN_TYPE.CUSTOMER)" [hidden]="!domain.outToCustomerInfo.customer" style="pointer-events: auto;cursor:pointer;left: calc(100% - 70px);" class="form-control-feedback">
-                                <i class="glyphicon glyphicon-info-sign"></i>
-                            </span>
-                            <span (click)="openCustomerFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);" class="form-control-feedback">
-                                <i class="fa fa-ellipsis-v"></i>
-                            </span>
-                        </div>
-                    </div>
-                    <div class="row margin-btn-rows">
-                        <div class="col-sm-4">
-                            <label>{{vari[0].PROGRAM_CODE}}</label>
-                        </div>
-                        <div class="col-sm-6 has-feedback">
-                            <input type="text" id="programCode" class="form-control" capitalize="true"  [(ngModel)]="domain.outToCustomerInfo.programCode"
-                            (focus)="helpModalListener(vari[0].PROGRAM_CODE, 'Program_Code', '51ec4ec9c55be87313c8f91fba5c87d4f63f8d7dc623ece6fa7d7fd4f575a1c8:2')" >
-                            <span (click)="openProgramFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);" class="form-control-feedback">
-                                <i class="fa fa-ellipsis-v"></i>
-                            </span>
-                        </div>
-                    </div>
-                    <div class="row margin-btn-rows">
-                        <div class="col-sm-4">
-                            <label>{{vari[0].OWNING_CONTRACT}}</label>
-                            <span class="required" *ngIf="domain.gtSetup.contractValidate == 'V'">*</span>
-                        </div>
-                        <div class="col-sm-6 has-feedback">
-                            <input type="text" id="owningContract" class="form-control" capitalize="true"  [(ngModel)]="domain.outToCustomerInfo.contract"
-                            (focus)="helpModalListener(vari[0].OWNING_CONTRACT, 'Owning_Contract', '51ec4ec9c55be87313c8f91fba5c87d4f63f8d7dc623ece6fa7d7fd4f575a1c8:3')" >
-                            <span (click)="openContractFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);" class="form-control-feedback">
-                                <i class="fa fa-ellipsis-v"></i>
-                            </span>
-                        </div>
+                        <datalist id="customerNumberMRUList">
+                            <option *ngFor="let customerNumberMRUData of customerNumberMRUValues" [value]="customerNumberMRUData">{{customerNumberMRUData}}</option>
+                        </datalist>
+                        <span (click)="showInfoDrilldownFrom(domain.outToCustomerInfo.customer, vari[0].CUSTOMER, infoDrillDownCustomerType)" [hidden]="!domain.outToCustomerInfo.customer" style="pointer-events: auto;cursor:pointer;left: calc(100% - 70px);" class="form-control-feedback">
+                            <i class="glyphicon glyphicon-info-sign"></i>
+                        </span>
+                        <span (click)="openCustomerFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);" class="form-control-feedback">
+                            <i class="fa fa-ellipsis-v"></i>
+                        </span>
                     </div>
                 </div>
-                <div class="col-sm-7">
-                    <div class="row margin-btn-rows">
-                        <div class="col-sm-offset-4 col-sm-4">
-                            <label>DD 250</label>
-                        </div>
-                        <div class="col-sm-4">
-                            <label>DD 1149</label>
-                        </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-sm-4">
+                        <label>{{vari[0].PROGRAM_CODE}}</label>
                     </div>
-                    <div class="row margin-btn-rows">
-                        <div class="col-sm-3">
-                            <label>{{vari[0].PACKING_SLIP_MS_NUMBERS}}</label>
-                        </div>
-                        <div class="col-sm-4">
-                            <input type="text" id="packingSlipMsNumDD250" class="form-control" capitalize="true" capitalize="true"
+                    <div class="col-sm-6 has-feedback">
+                        <input type="text" id="programCode" class="form-control" capitalize="true"  [(ngModel)]="domain.outToCustomerInfo.programCode"
+                            (focus)="helpModalListener(vari[0].PROGRAM_CODE, 'Program_Code', '51ec4ec9c55be87313c8f91fba5c87d4f63f8d7dc623ece6fa7d7fd4f575a1c8:2')" >
+                        <span (click)="openProgramFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);" class="form-control-feedback">
+                            <i class="fa fa-ellipsis-v"></i>
+                        </span>
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-sm-4">
+                        <label>{{vari[0].OWNING_CONTRACT}}</label>
+                        <span class="required" *ngIf="domain.gtSetup.contractValidate == 'V'">*</span>
+                    </div>
+                    <div class="col-sm-6 has-feedback">
+                        <input type="text" id="owningContract" class="form-control" capitalize="true"  [(ngModel)]="domain.outToCustomerInfo.contract"
+                            (focus)="helpModalListener(vari[0].OWNING_CONTRACT, 'Owning_Contract', '51ec4ec9c55be87313c8f91fba5c87d4f63f8d7dc623ece6fa7d7fd4f575a1c8:3')" >
+                        <span (click)="openContractFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);" class="form-control-feedback">
+                            <i class="fa fa-ellipsis-v"></i>
+                        </span>
+                    </div>
+                </div>
+            </div>
+            <div class="col-sm-7">
+                <div class="row margin-btn-rows">
+                    <div class="col-sm-offset-4 col-sm-4">
+                        <label>DD 250</label>
+                    </div>
+                    <div class="col-sm-4">
+                        <label>DD 1149</label>
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-sm-3">
+                        <label>{{vari[0].PACKING_SLIP_MS_NUMBERS}}</label>
+                    </div>
+                    <div class="col-sm-4">
+                        <input type="text" id="packingSlipMsNumDD250" class="form-control" capitalize="true" capitalize="true"
                             [(ngModel)]="domain.outToCustomerInfo.packingSlipMsNumDD250"
                             (focus)="helpModalListener(vari[0].PACKING_SLIP_MS_NUMBERS, 'Packing_Slip_MS_Numbers', '51ec4ec9c55be87313c8f91fba5c87d4f63f8d7dc623ece6fa7d7fd4f575a1c8:4')">
-                        </div>
-                        <div class="col-sm-4">
-                            <input type="text" id="packingSlipMsNumDD1149" class="form-control" capitalize="true" capitalize="true"
+                    </div>
+                    <div class="col-sm-4">
+                        <input type="text" id="packingSlipMsNumDD1149" class="form-control" capitalize="true" capitalize="true"
                             [(ngModel)]="domain.outToCustomerInfo.packingSlipMsNumDD1149"
                             (focus)="helpModalListener(vari[0].PACKING_SLIP_MS_NUMBERS, 'Packing_Slip_MS_Numbers', '51ec4ec9c55be87313c8f91fba5c87d4f63f8d7dc623ece6fa7d7fd4f575a1c8:5')">
-                        </div>
-                    </div>
-                    <div class="row margin-btn-rows">
-                        <div class="col-sm-3">
-                            <label>{{vari[0].SHIPPING_DOCUMENTS}}</label>
-                        </div>
-                        <div class="col-sm-3">
-                            <input type="text" id="shippingDocuments" class="form-control" capitalize="true" [(ngModel)]="domain.outToCustomerInfo.shippingDocuments"
-                            (focus)="helpModalListener(vari[0].SHIPPING_DOCUMENTS, 'Shipper_Number', '51ec4ec9c55be87313c8f91fba5c87d4f63f8d7dc623ece6fa7d7fd4f575a1c8:6')" >
-                        </div>
-                        <div class="col-sm-3">
-                            <label>{{vari[0].DATE_OF_SHIPPER_DOCUMENT}}</label>
-                        </div>
-                        <div class="col-sm-3">
-                            <input type="datetime-local" id="dateOfShipperDocument" class="form-control" [(ngModel)]="domain.outToCustomerInfo.dateOfShipperDocument"
-                            (focus)="helpModalListener(vari[0].DATE_OF_SHIPPER_DOCUMENT, 'Date_of_Shipper_Document', '51ec4ec9c55be87313c8f91fba5c87d4f63f8d7dc623ece6fa7d7fd4f575a1c8:7')" >
-                        </div>
-                    </div>
-                    <div class="row margin-btn-rows">
-                        <div class="col-sm-3">
-                            <label>{{vari[0].SHIPPER_AUTH_DOC}}</label>
-                        </div>
-                        <div class="col-sm-3">
-                            <input type="text" id="shipperAuthDoc" class="form-control" capitalize="true"  [(ngModel)]="domain.outToCustomerInfo.shipperAuthDoc"
-                            (focus)="helpModalListener(vari[0].SHIPPER_AUTH_DOC, 'SHIPPER_AUTH_DOC', '51ec4ec9c55be87313c8f91fba5c87d4f63f8d7dc623ece6fa7d7fd4f575a1c8:8')" >
-                        </div>
-                        <div class="col-sm-3">
-                            <label>{{vari[0].DATE_SENT}}</label>
-                        </div>
-                        <div class="col-sm-3">
-                            <input type="date" id="dateSent" class="form-control" [(ngModel)]="domain.outToCustomerInfo.dateOfShipperDocument"
-                            (focus)="helpModalListener(vari[0].DATE_SENT, 'Date_Sent', '51ec4ec9c55be87313c8f91fba5c87d4f63f8d7dc623ece6fa7d7fd4f575a1c8:9')" >
-                        </div>
-                    </div>
-                    <div class="row margin-btn-rows">
-                        <div class="col-sm-3">
-                            <label>{{vari[0].SHIPPER_AUTH_DATE}}</label>
-                        </div>
-                        <div class="col-sm-3">
-                            <input type="datetime-local" id="shipperAuthDate" class="form-control" [(ngModel)]="domain.outToCustomerInfo.shipperAuthDate"
-                            (focus)="helpModalListener(vari[0].SHIPPER_AUTH_DATE, 'SHIPPER_AUTH_DATE', '51ec4ec9c55be87313c8f91fba5c87d4f63f8d7dc623ece6fa7d7fd4f575a1c8:10')" >
-                        </div>
-                        <div class="col-sm-3">
-                            <label>{{vari[0].DATE_OF_EXPECTED_RETURN}}</label>
-                            <span [hidden]="domain.gtSetup.allowNullDateOfReturn != 'F'" class="required">*</span>
-                        </div>
-                        <div class="col-sm-3">
-                            <input id="dateOfExpectedReturnForUI" type="date"  class="form-control"  [(ngModel)]="domain.outToCustomerInfo.dateOfExpectedReturn" >
-                        </div>
                     </div>
                 </div>
-            </fieldset>
-        </div>
-        <div class="row margin-btn-rows">
-            <fieldset class="scheduler-border">
-                <legend class="scheduler-border"> {{vari[0].COMMENTS}} </legend>
-                <!-- <div id="checkOutCustomerCommentsContainer" dx-html-editor="getEditorConfig()"></div> -->
-                <dx-html-editor #checkOutCustomerCommentsContainer
-                    [(value)]="domain.outToCustomerInfo.commentsText"
-                    [readOnly]='domain.byCustCommentEditable'>
-                </dx-html-editor>
-            </fieldset>
-        </div>
-    
+                <div class="row margin-btn-rows">
+                    <div class="col-sm-3">
+                        <label>{{vari[0].SHIPPING_DOCUMENTS}}</label>
+                    </div>
+                    <div class="col-sm-3">
+                        <input type="text" id="shippingDocuments" class="form-control" capitalize="true" [(ngModel)]="domain.outToCustomerInfo.shippingDocuments"
+                            (focus)="helpModalListener(vari[0].SHIPPING_DOCUMENTS, 'Shipper_Number', '51ec4ec9c55be87313c8f91fba5c87d4f63f8d7dc623ece6fa7d7fd4f575a1c8:6')" >
+                    </div>
+                    <div class="col-sm-3">
+                        <label>{{vari[0].DATE_OF_SHIPPER_DOCUMENT}}</label>
+                    </div>
+                    <div class="col-sm-3">
+                        <input type="datetime-local" id="dateOfShipperDocument" class="form-control" [(ngModel)]="domain.outToCustomerInfo.dateOfShipperDocument"
+                            (focus)="helpModalListener(vari[0].DATE_OF_SHIPPER_DOCUMENT, 'Date_of_Shipper_Document', '51ec4ec9c55be87313c8f91fba5c87d4f63f8d7dc623ece6fa7d7fd4f575a1c8:7')" >
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-sm-3">
+                        <label>{{vari[0].SHIPPER_AUTH_DOC}}</label>
+                    </div>
+                    <div class="col-sm-3">
+                        <input type="text" id="shipperAuthDoc" class="form-control" capitalize="true"  [(ngModel)]="domain.outToCustomerInfo.shipperAuthDoc"
+                            (focus)="helpModalListener(vari[0].SHIPPER_AUTH_DOC, 'SHIPPER_AUTH_DOC', '51ec4ec9c55be87313c8f91fba5c87d4f63f8d7dc623ece6fa7d7fd4f575a1c8:8')" >
+                    </div>
+                    <div class="col-sm-3">
+                        <label>{{vari[0].DATE_SENT}}</label>
+                    </div>
+                    <div class="col-sm-3">
+                        <input type="date" id="dateSent" class="form-control" [(ngModel)]="domain.outToCustomerInfo.dateOfShipperDocument"
+                            (focus)="helpModalListener(vari[0].DATE_SENT, 'Date_Sent', '51ec4ec9c55be87313c8f91fba5c87d4f63f8d7dc623ece6fa7d7fd4f575a1c8:9')" >
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-sm-3">
+                        <label>{{vari[0].SHIPPER_AUTH_DATE}}</label>
+                    </div>
+                    <div class="col-sm-3">
+                        <input type="datetime-local" id="shipperAuthDate" class="form-control" [(ngModel)]="domain.outToCustomerInfo.shipperAuthDate"
+                            (focus)="helpModalListener(vari[0].SHIPPER_AUTH_DATE, 'SHIPPER_AUTH_DATE', '51ec4ec9c55be87313c8f91fba5c87d4f63f8d7dc623ece6fa7d7fd4f575a1c8:10')" >
+                    </div>
+                    <div class="col-sm-3">
+                        <label>{{vari[0].DATE_OF_EXPECTED_RETURN}}</label>
+                        <span [hidden]="domain.gtSetup.allowNullDateOfReturn != 'F'" class="required">*</span>
+                    </div>
+                    <div class="col-sm-3">
+                        <input id="dateOfExpectedReturnForUI" type="date"  class="form-control"  [(ngModel)]="domain.outToCustomerInfo.dateOfExpectedReturn" >
+                    </div>
+                </div>
+            </div>
+        </fieldset>
     </div>
-    
-    <tip-customer-find-form [lang]="vari[0]" *ngIf="customerFindFormComponent.componentLoaded" (onOkClicked)="customerFindFormGridClickOK($event)"></tip-customer-find-form>
-    <tip-contract-find-form [lang]="vari[0]" *ngIf="contractFindFormComponent.componentLoaded" (onOkClicked)="contractFindFormGridClickOK($event)"></tip-contract-find-form>
-    <tip-program-find-form  [lang]="vari[0]" *ngIf="programFindFormComponent.componentLoaded"  (onOkClicked)="programFindFormGridClickOK($event)"></tip-program-find-form>
-    <tip-info-drill-down    [lang]="vari[0]" *ngIf="infoDrillDownComponent.componentLoaded"    style="z-index: 1070;"></tip-info-drill-down>
+    <div class="row margin-btn-rows">
+        <fieldset class="scheduler-border">
+            <legend class="scheduler-border"> {{vari[0].COMMENTS}} </legend>
+            <dx-html-editor #checkOutCustomerCommentsContainer
+                [(value)]="domain.outToCustomerInfo.commentsText"
+                [readOnly]='domain.byCustCommentEditable'>
+            </dx-html-editor>
+        </fieldset>
+    </div>
+</div>
+
+<tip-customer-find-form [lang]="vari[0]" *ngIf="customerFindFormComponent.componentLoaded" (onOkClicked)="customerFindFormGridClickOK($event)"></tip-customer-find-form>
+<tip-contract-find-form [lang]="vari[0]" *ngIf="contractFindFormComponent.componentLoaded" (onOkClicked)="contractFindFormGridClickOK($event)"></tip-contract-find-form>
+<tip-program-find-form  [lang]="vari[0]" *ngIf="programFindFormComponent.componentLoaded"  (onOkClicked)="programFindFormGridClickOK($event)"></tip-program-find-form>
+<tip-info-drill-down    [lang]="vari[0]" *ngIf="infoDrillDownComponent.componentLoaded"    style="z-index: 1070;"></tip-info-drill-down>

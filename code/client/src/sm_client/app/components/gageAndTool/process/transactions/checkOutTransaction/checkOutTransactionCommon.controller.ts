@@ -33,6 +33,7 @@ export class CheckOutTransactionCommonController extends BaseComponentController
 
     onInit() {
         super.onInit();
+        this.domain.selectAll = false;
         this.toolNumbers = [];
         this.treeNodesByToolNum = new Map<string, OriginalTreeListDataInterface>();
         this.childList = new Map<string, OriginalTreeListDataInterface[]>();
@@ -118,7 +119,7 @@ export class CheckOutTransactionCommonController extends BaseComponentController
     }
 
     selectTreeListRows(list: OriginalTreeListDataInterface[]) {
-        let treeList = this.treeListComponent.getTreeListInstance();
+        let treeList = this.domain.treeListComponent.getTreeListInstance();
         treeList.selectRows(list.map(row => row.toolNum), false);
     }
 
@@ -191,7 +192,7 @@ export class CheckOutTransactionCommonController extends BaseComponentController
     }
 
     navigateGrid(index: number): void {
-        let treeList = this.treeListComponent.getTreeListInstance();
+        let treeList = this.domain.treeListComponent.getTreeListInstance();
         treeList.selectRowsByIndexes([index]);
         this.currentSelectedKey = treeList.getKeyByRowIndex(index);
         this.currentSelectedRecord = lodash.cloneDeep(treeList.getNodeByKey(this.currentSelectedKey).data);
@@ -202,19 +203,19 @@ export class CheckOutTransactionCommonController extends BaseComponentController
     }
 
     lastRecord(): void {
-        let treeList: dxTreeList<OriginalTreeListDataInterface, string> = this.treeListComponent.getTreeListInstance();
+        let treeList: dxTreeList<OriginalTreeListDataInterface, string> = this.domain.treeListComponent.getTreeListInstance();
         let index = lodash.size(this.domain.originalTreeListData) - 1;
         this.navigateGrid(index);
     }
 
     nextRecord(): void {
-        let treeList: dxTreeList<OriginalTreeListDataInterface, string> = this.treeListComponent.getTreeListInstance();
+        let treeList: dxTreeList<OriginalTreeListDataInterface, string> = this.domain.treeListComponent.getTreeListInstance();
         let index = treeList.getRowIndexByKey(this.currentSelectedKey) + 1;
         this.navigateGrid(index);
     }
 
     prevRecord(): void {
-        let treeList: dxTreeList<OriginalTreeListDataInterface, string> = this.treeListComponent.getTreeListInstance();
+        let treeList: dxTreeList<OriginalTreeListDataInterface, string> = this.domain.treeListComponent.getTreeListInstance();
         let index = treeList.getRowIndexByKey(this.currentSelectedKey) - 1;
         this.navigateGrid(index);
     }

@@ -114,9 +114,7 @@ export class OutToTransferComponent extends CheckOutTransactionCommonController 
                 } else {
                     this.gtTypeStockRoomList = data.securityGrpToGtTypeRelListAllGroups || [];
                     if (this.domain.gtPwAdmin.allowToolTypeTransfer === 'F') {
-                        this.gtTypeStockRoomList = this.gtTypeStockRoomList.filter(row=> {
-                            return row.gtype == this.userData.gtData.gtype;
-                        });
+                        this.gtTypeStockRoomList = this.gtTypeStockRoomList.filter(row=> row.gtype == this.userData.gtData.gtype);
                     }
                     let item: AcGtAccess = this.gtTypeStockRoomList.find(current => current.gtype == this.userData.gtData.gtype && current.stockRoom == this.userData.gtData.stockRoom);
                     this.selectedAssetTypeAndStockRoom = item;

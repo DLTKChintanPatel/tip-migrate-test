@@ -6,26 +6,17 @@
             <legend class="scheduler-border"> {{vari[0].ITEM_SPECIFIC}} </legend>
             <div class="col-md-4">
                 <div>
-                    <button class="btn" title="Beginning" [disabled]="!allowPrev()" (click)="firstRecord()"><i
-                            class="glyphicon glyphicon-step-backward noMargin"></i></button>
-                    <button class="btn" title="Back" [disabled]="!allowPrev()" (click)="prevRecord()"><i
-                            class="glyphicon glyphicon-backward noMargin"></i></button>
-                    <button class="btn" title="Forward" [disabled]="!allowNext()" (click)="nextRecord()"><i
-                            class="glyphicon glyphicon-forward noMargin"></i></button>
-                    <button class="btn" title="End" [disabled]="!allowNext()" (click)="lastRecord()"><i
-                            class="glyphicon glyphicon-step-forward noMargin"></i></button>
+                    <button class="btn" title="Beginning" [disabled]="!allowPrev()" (click)="firstRecord()">
+                        <i class="glyphicon glyphicon-step-backward noMargin"></i></button>
+                    <button class="btn" title="Back" [disabled]="!allowPrev()" (click)="prevRecord()">
+                        <i class="glyphicon glyphicon-backward noMargin"></i></button>
+                    <button class="btn" title="Forward" [disabled]="!allowNext()" (click)="nextRecord()">
+                        <i class="glyphicon glyphicon-forward noMargin"></i></button>
+                    <button class="btn" title="End" [disabled]="!allowNext()" (click)="lastRecord()">
+                        <i class="glyphicon glyphicon-step-forward noMargin"></i></button>
                     <button class="btn" title="Delete" [disabled]="!canDeleteTransaction() || userData.gtData.gtPwadmin.allowSubToolDeletion === 'F'"
                         (click)="removeTransaction()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
-                    <!-- <button class="btn" title="Save" [disabled]="!allowSaveOrCancel()"
-                        (click)="saveChanges()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
-                    <button class="btn" title="Cancel" [disabled]="!allowSaveOrCancel()"
-                        ng-mousedown="cancelChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button> -->
                 </div>
-                <!-- <div style="margin-top: 5px">
-                    <button class="btn btn-primary" title="{{vari[0].MAINTENANCE_DETAILS}}"
-                        [disabled]="!allowMaintenanceDetails()"
-                        (click)="maintenanceDetails()">{{vari[0].MAINTENANCE_DETAILS}}</button>
-                </div> -->
             </div>
             <div class="col-md-8">
                 <div class="col-sm-6 has-feedback">
@@ -39,9 +30,6 @@
     </div>
     <div class="row margin-btn-rows">
         <div class="col-md-12 gt-transaction-in hide-options-checkbox-in-multiple-mode-tree-list ">
-            <!-- <tiptreelist treelistcontainer="domain.treeListContainer" treelistconfig="treeListConfig"
-                results="domain.originalTreeListData">
-            </tiptreelist> -->
             <tip-tree-list
                 [treeListContainer]="domain.treeListContainer"
                 [treeListConfig]="treeListConfig"
@@ -61,7 +49,7 @@
                     </div>
                     <div class="col-sm-8 has-feedback">
                         <input type="text" id="locationCode" class="form-control" capitalize="true" [(ngModel)]="domain.outByEmployeeInfo.locationCode" name="none" autocomplete="off"
-                        (focus)="helpModalListener(vari[0].LOCATION_CODE, 'Location_Code', 'b6ff280db574a77410cfdc1e906078ac9610c1178a9ae0a3f62e56c813a3a40b:1')" >
+                            (focus)="helpModalListener(vari[0].LOCATION_CODE, 'Location_Code', 'b6ff280db574a77410cfdc1e906078ac9610c1178a9ae0a3f62e56c813a3a40b:1')" >
                         <span (click)="openLocationFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);" class="form-control-feedback">
                             <i class="fa fa-ellipsis-v"></i>
                         </span>
@@ -85,7 +73,7 @@
                     </div>
                     <div class="col-sm-6 has-feedback">
                         <input type="text" id="workCenter" class="form-control" capitalize="true" list="workCenterMRUList" [(ngModel)]="domain.outByEmployeeInfo.workCenter" name="none" autocomplete="off"
-                        (focus)="helpModalListener(vari[0].WORK_CENTER, 'Work_Order', 'b6ff280db574a77410cfdc1e906078ac9610c1178a9ae0a3f62e56c813a3a40b:3')" >
+                            (focus)="helpModalListener(vari[0].WORK_CENTER, 'Work_Order', 'b6ff280db574a77410cfdc1e906078ac9610c1178a9ae0a3f62e56c813a3a40b:3')" >
                         <datalist id="workCenterMRUList">
                             <option *ngFor="let mruData of workCenterMRUValues" [value]="mruData">{{mruData}}</option>
                         </datalist>
@@ -179,7 +167,6 @@
     <div class="row margin-btn-rows">
         <fieldset class="scheduler-border">
             <legend class="scheduler-border"> {{vari[0].COMMENTS}} </legend>
-            <!-- <div id="checkOutEmployeeCommentsContainer" dx-html-editor="getEditorConfig()"></div> -->
             <dx-html-editor #checkOutEmployeeCommentsContainer
                 [(value)]="domain.outByEmployeeInfo.commentsText"
                 [readOnly]='domain.byEmpCommentEditable'>

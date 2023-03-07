@@ -4,7 +4,7 @@ import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular
 import { DxHtmlEditorComponent } from 'devextreme-angular';
 import dxTreeList from 'devextreme/ui/tree_list';
 import { InfoDrilldownRequestDTO, InfoDrillDownType } from 'src/sm_client/app/common/dataservice/dto/infoDrilldownRequestDTO.model';
-import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/common/enums-angular';
+import { GRID_CONTAINERS_GENERIC_NAMES, INFO_DRILLDOWN_TYPE } from 'src/sm_client/app/components/common/enums-angular';
 import { ContractFindFormComponent, ContractFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/contractFindForm/contractFindForm.component';
 import { CustomerFindFormComponent, CustomerFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/customerFindForm/customerFindForm.component';
 import { ProgramFindFormComponent, ProgramFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/programFindForm/programFindForm.component';
@@ -29,6 +29,7 @@ import { OutToCustomerService } from './outToCustomer.service';
 
 export class OutToCustomerComponent extends CheckOutTransactionCommonController implements OnInit, OnDestroy, AfterViewInit {
     customerNumberMRUValues: string[];
+    infoDrillDownCustomerType: INFO_DRILLDOWN_TYPE;
 
     @ViewChild("checkOutCustomerCommentsContainer") checkOutCommentsHtmlEditorComponent: DxHtmlEditorComponent;
     infoDrillDownComponent = new LazyLoadedChildHelper<TipInfoDrilldownComponent>();
@@ -76,6 +77,7 @@ export class OutToCustomerComponent extends CheckOutTransactionCommonController 
         this.domain.outToCustomerInfo.sendNotifToProgram = (this.domain.gtSetup && this.domain.gtSetup.sendProgramNotification == 'T') ? true : false;
         this.domain.outToCustomerInfo.dateSent = dateToFrmtDate(this.domain.transactionDate);
         this.customerNumberMRUValues = this.dataService.getMRUList("customerNumberMRU");
+        this.infoDrillDownCustomerType = INFO_DRILLDOWN_TYPE.CUSTOMER;
 
         this.subscribeToEventQueueService(this.domain, 'DATE_OF_EXPECTED_RETURN', () => {
             this.domain.outToCustomerInfo.dateOfExpectedReturn = this.domain.dateOfExpectedReturn ? dateToFrmtDate(this.domain.dateOfExpectedReturn) : null;
