@@ -87,6 +87,7 @@ keyDataModifiedRow: any;
 keyDataSavedRow: any;
 keyDataGridConfig: TipGridConfig<RiTransactDTO>;
 receivingInspectionModifyKeyResultRowData: any[];
+state: string;
 @ViewChild('previewCriteria', { static: false }) previewCriteriaModal: ElementRef;
 @ViewChild('modifyKeyDataModal', { static: false }) modifyKeyDataModal: ElementRef;
 @ViewChild('purchasingDetails', { static: false }) purchasingDetails: ElementRef;
@@ -159,6 +160,7 @@ super.onInit();
     this.riSelectSIModalHasClosed = false;
     this.isModifyKeyDataOkClicked = false;
     this.validMatchingSiWithReceiver = true;
+    this.state = this.tipShardService.stateInfoService.stateInfo.currentState;
     this.activate();
 
 }

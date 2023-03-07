@@ -43,7 +43,7 @@
 
     <div class="pull-right">
         <button class="btn btn-primary" type="button" title="{{vari[0].INITIATE }}" attr.title="{{vari[0].INITIATE }}"
-            [disabled]= "domain.isScreenReadOnly || domain.isIdentificationTabEdited || domain.readOnlyRiRecord || getInspStatus() != 'W' || domain.lockedByOther || state.current.name == 'app.receivinginspection.receivinginspectionlist'"
+            [disabled]= "domain.isScreenReadOnly || domain.isIdentificationTabEdited || domain.readOnlyRiRecord || getInspStatus() != 'W' || domain.lockedByOther || state == 'app.receivinginspection.receivinginspectionlist'"
             (click)="openInitiationModal()">
             <div class="fixed-length" style="width: 70px;">{{vari[0].INITIATE }}</div>
         </button>
@@ -51,8 +51,8 @@
             [disabled]= "domain.isScreenReadOnly" [hidden]="!canCreateSiModule || !canCreateSiSetup" (click)="openSourceCreateModal()">
             <div class="fixed-length">{{vari[0].RECORD_SI }}</div>
         </button>
-        <button class="btn btn-primary" attr.title="{{domain.recordLockStatusMessage}}" (click)="" [hidden]="domain.lockedSn == 0 && !domain.lockedByOther"><i class="fa fa-lock fa-lg"></i></button>
-        <button class="btn" attr.title="{{vari[0].RECORD_IS_NOT_LOCKED}}" (click)="" [hidden]="domain.lockedSn != 0 || domain.lockedByOther"><i class="fa fa-unlock fa-lg"></i></button>
+        <button class="btn btn-primary" attr.title="{{domain.recordLockStatusMessage}}"  [hidden]="domain.lockedSn == 0 && !domain.lockedByOther"><i class="fa fa-lock fa-lg"></i></button>
+        <button class="btn" attr.title="{{vari[0].RECORD_IS_NOT_LOCKED}}"  [hidden]="domain.lockedSn != 0 || domain.lockedByOther"><i class="fa fa-unlock fa-lg"></i></button>
         <button class="btn" title="Beginning" [disabled]="!allowFirst()" (click)="firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
         <button class="btn" title="Back" [disabled]="!allowPrev()" (click)="prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
         <button class="btn" title="Forward" [disabled]="!allowNext()" (click)="nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
@@ -177,7 +177,7 @@
                         <div class="row has-feedback">
                             <div class="col-sm-12">
                                 <label>{{vari[0].RECEIVER_NUMBER}}</label>
-                                <input type="text" maxlength="{{element.maxlength}}" [(ngModel)]="previewCriteriaFields.receiverNum"
+                                <input type="text" maxlength="50" [(ngModel)]="previewCriteriaFields.receiverNum"
                                     class="form-control"  name="none" autocomplete="off"
                                     (focus)="helpModalListener(vari[0].RECEIVER_NUMBER, 'Receiver_Number', 'cfcb078ef12299e0dfd6f910ae595b594f321f1e8eacccdf8a31d2aca52da82b:8')"/>
                             </div>
@@ -187,8 +187,10 @@
                         <div class="row has-feedback">
                             <div class="col-sm-12">
                                 <label>{{vari[0].INSPECTION_TYPE}}</label>
-                                <select [(ngModel)]="previewCriteriaFields.iitype" class="form-control" ng-options="type for type in inspectionTypeList"
-                                (focus)="helpModalListener(vari[0].INSPECTION_TYPE, 'Inspection_Type', 'cfcb078ef12299e0dfd6f910ae595b594f321f1e8eacccdf8a31d2aca52da82b:9')" ></select>
+                                <select [(ngModel)]="previewCriteriaFields.iitype" class="form-control" 
+                                (focus)="helpModalListener(vari[0].INSPECTION_TYPE, 'Inspection_Type', 'cfcb078ef12299e0dfd6f910ae595b594f321f1e8eacccdf8a31d2aca52da82b:9')" >
+                                <option *ngFor="let type of inspectionTypeList" value="{{type}}">{{type}}</option>
+                            </select>
                             </div>
                         </div>
                     </div>
@@ -196,11 +198,11 @@
                         <div class="row has-feedback">
                             <div class="col-sm-12">
                                 <label>{{vari[0].PART_NUMBER}}</label>
-                                <input type="text" list="partNumberMRUList" maxlength="{{element.maxlength}}" [(ngModel)]="previewCriteriaFields.partNumber"
+                                <input type="text" list="partNumberMRUList" maxlength="50" [(ngModel)]="previewCriteriaFields.partNumber"
                                     class="form-control"  name="none" autocomplete="off"
                                     (focus)="helpModalListener(vari[0].PART_NUMBER, 'Part_Number', 'cfcb078ef12299e0dfd6f910ae595b594f321f1e8eacccdf8a31d2aca52da82b:10')" />
                                     <datalist id="partNumberMRUList">
-                                        <option ng-repeat="partNumberMRUData in partNumberMRUValues" value="{{partNumberMRUData}}"></option>
+                                        <option *ngFor="let partNumberMRUData of partNumberMRUValues" value="{{partNumberMRUData}}"></option>
                                     </datalist>
                                     <span (click)="openPartNumberFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
                                     class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
@@ -221,7 +223,7 @@
                         <div class="row has-feedback">
                             <div class="col-sm-12">
                                 <label>{{vari[0].PART_GROUP}}</label>
-                                <input type="text" maxlength="{{element.maxlength}}" [(ngModel)]="previewCriteriaFields.partGroup"
+                                <input type="text" maxlength="20" [(ngModel)]="previewCriteriaFields.partGroup"
                                     class="form-control"  name="none" autocomplete="off"
                                     (focus)="helpModalListener(vari[0].PART_GROUP, 'Part_Group', 'cfcb078ef12299e0dfd6f910ae595b594f321f1e8eacccdf8a31d2aca52da82b:12')" />
                                     <span (click)="openPartGroupFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
@@ -233,7 +235,7 @@
                         <div class="row has-feedback">
                             <div class="col-sm-12">
                                 <label>{{vari[0].PO_NUMBER}}</label>
-                                <input type="text" maxlength="{{element.maxlength}}" [(ngModel)]="previewCriteriaFields.poNumber"
+                                <input type="text" maxlength="20" [(ngModel)]="previewCriteriaFields.poNumber"
                                     class="form-control"  name="none" autocomplete="off"
                                     (focus)="helpModalListener(vari[0].PO_NUMBER, 'PO_Number', 'cfcb078ef12299e0dfd6f910ae595b594f321f1e8eacccdf8a31d2aca52da82b:13')" />
                             </div>
@@ -243,7 +245,7 @@
                         <div class="row has-feedback">
                             <div class="col-sm-12">
                                 <label>{{vari[0].PO_LINE_NUMBER}}</label>
-                                <input type="text" maxlength="{{element.maxlength}}" [(ngModel)]="previewCriteriaFields.lineNumber"
+                                <input type="text" maxlength="9" [(ngModel)]="previewCriteriaFields.lineNumber"
                                     class="form-control"  name="none" autocomplete="off"
                                     (focus)="helpModalListener(vari[0].PO_LINE_NUMBER, 'PO_Line_Number', 'cfcb078ef12299e0dfd6f910ae595b594f321f1e8eacccdf8a31d2aca52da82b:14')"/>
                             </div>
@@ -253,7 +255,7 @@
                         <div class="row has-feedback">
                             <div class="col-sm-12">
                                 <label>{{vari[0].COMMODITY_CODE}}</label>
-                                <input type="text" maxlength="{{element.maxlength}}" [(ngModel)]="previewCriteriaFields.commRefNum"
+                                <input type="text" maxlength="81" [(ngModel)]="previewCriteriaFields.commRefNum"
                                     class="form-control"  name="none" autocomplete="off"
                                     (focus)="helpModalListener(vari[0].COMMODITY_CODE, 'Commodity_Code', 'cfcb078ef12299e0dfd6f910ae595b594f321f1e8eacccdf8a31d2aca52da82b:15')" />
                                     <span (click)="openCommodityFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
@@ -265,7 +267,7 @@
                         <div class="row has-feedback">
                             <div class="col-sm-12">
                                 <label>{{vari[0].SUPPLIER}}</label>
-                                <input type="text" maxlength="{{element.maxlength}}" [(ngModel)]="previewCriteriaFields.supplier"
+                                <input type="text" maxlength="30" [(ngModel)]="previewCriteriaFields.supplier"
                                     class="form-control"  name="none" autocomplete="off"
                                     (focus)="helpModalListener(vari[0].SUPPLIER, 'Supplier', 'cfcb078ef12299e0dfd6f910ae595b594f321f1e8eacccdf8a31d2aca52da82b:16')" />
                                     <span (click)="openSupplierFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
@@ -277,7 +279,7 @@
                         <div class="row has-feedback">
                             <div class="col-sm-12">
                                 <label>{{vari[0].SITE_CODE}}</label>
-                                <input type="text" maxlength="{{element.maxlength}}" [(ngModel)]="previewCriteriaFields.siteCode"
+                                <input type="text" maxlength="15" [(ngModel)]="previewCriteriaFields.siteCode"
                                     class="form-control"  name="none" autocomplete="off"
                                     (focus)="helpModalListener(vari[0].SITE_CODE, 'Site_Code', 'cfcb078ef12299e0dfd6f910ae595b594f321f1e8eacccdf8a31d2aca52da82b:17')" />
                             </div>
@@ -287,7 +289,7 @@
                         <div class="row has-feedback">
                             <div class="col-sm-12">
                                 <label>{{vari[0].MANUFACTURER}}</label>
-                                <input type="text" maxlength="{{element.maxlength}}" [(ngModel)]="previewCriteriaFields.manufacturer"
+                                <input type="text" maxlength="25" [(ngModel)]="previewCriteriaFields.manufacturer"
                                     class="form-control"  name="none" autocomplete="off"
                                     (focus)="helpModalListener(vari[0].MANUFACTURER, 'Manufacturer', 'cfcb078ef12299e0dfd6f910ae595b594f321f1e8eacccdf8a31d2aca52da82b:18')" />
                                     <span (click)="openManufacturerFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
@@ -299,7 +301,7 @@
                         <div class="row has-feedback">
                             <div class="col-sm-12">
                                 <label>{{vari[0].PART_FAMILY}}</label>
-                                <input type="text" maxlength="{{element.maxlength}}" [(ngModel)]="previewCriteriaFields.partFamily"
+                                <input type="text" maxlength="50" [(ngModel)]="previewCriteriaFields.partFamily"
                                     class="form-control"  name="none" autocomplete="off"
                                     (focus)="helpModalListener(vari[0].PART_FAMILY, 'Part_Family', 'cfcb078ef12299e0dfd6f910ae595b594f321f1e8eacccdf8a31d2aca52da82b:19')" />
                                     <span (click)="openPartFamilyFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
@@ -311,7 +313,7 @@
                         <div class="row has-feedback">
                             <div class="col-sm-12">
                                 <label>{{vari[0].LOT_QUANTITY}}</label>
-                                <input type="text" maxlength="{{element.maxlength}}" [(ngModel)]="previewCriteriaFields.lotQty"
+                                <input type="text" maxlength="9" [(ngModel)]="previewCriteriaFields.lotQty"
                                     class="form-control"  name="none" autocomplete="off"
                                     (focus)="helpModalListener(vari[0].LOT_QUANTITY, 'Lot_Quantity', 'cfcb078ef12299e0dfd6f910ae595b594f321f1e8eacccdf8a31d2aca52da82b:20')" />
                             </div>
@@ -321,7 +323,7 @@
                         <div class="row has-feedback">
                             <div class="col-sm-12">
                                 <label>{{vari[0].CUSTOMER}}</label>
-                                <input type="text" maxlength="{{element.maxlength}}" [(ngModel)]="previewCriteriaFields.customerNumber"
+                                <input type="text" maxlength="30" [(ngModel)]="previewCriteriaFields.customerNumber"
                                     class="form-control"  name="none" autocomplete="off"
                                     (focus)="helpModalListener(vari[0].CUSTOMER, 'Customer', 'cfcb078ef12299e0dfd6f910ae595b594f321f1e8eacccdf8a31d2aca52da82b:21')" />
                                     <span (click)="openCustomerFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
@@ -333,7 +335,7 @@
                         <div class="row has-feedback">
                             <div class="col-sm-12">
                                 <label>{{vari[0].WAREHOUSE}}</label>
-                                <input type="text" maxlength="{{element.maxlength}}" [(ngModel)]="previewCriteriaFields.warehouse"
+                                <input type="text" maxlength="8" [(ngModel)]="previewCriteriaFields.warehouse"
                                     class="form-control"  name="none" autocomplete="off"
                                     (focus)="helpModalListener(vari[0].WAREHOUSE, 'Warehouse', 'cfcb078ef12299e0dfd6f910ae595b594f321f1e8eacccdf8a31d2aca52da82b:22')" />
                                     <span (click)="openWarehouseFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
@@ -516,7 +518,7 @@
                                     #ClauseNoteEditor
                                     [(value)] = "clauseIdNotesText"
                                     [readOnly] = "true"
-                                    (onFocusIn)="helpModalListener(vari[0].CLAUSE_ID_NOTES, 'Clause_ID_Notes',)"></dx-html-editor>
+                                   ></dx-html-editor>
                                 </div>
                             </div>
                         </div>
@@ -655,8 +657,8 @@
                     <tip-grid-angular
                      #keyDataGrid
                      [gridContainer]="keyDataGridContainer" 
-                     [gridconfig]="keyDataGridConfig" 
-                     [results]="keyDataCurrentData"
+                     [gridConfig]="keyDataGridConfig" 
+                     [results]="domain.keyDataCurrentData"
                      [lang]="vari[0]"
                      [templates]="[
                      {templateName: 'manufacturerViewTemplate', template: manufacturerViewTemplate} ]"
@@ -689,12 +691,13 @@
 
             </div>
             <div class="modal-body">
-                <tip-grid-angular 
+                <!-- todo -->
+                <!-- <tip-grid-angular 
                 #invalidInventoryGrid
                 [gridContainer]="invalidInventoryListGridContainer" 
                 [gridConfig]="invalidInventoryGridConfig"
                 [results]="invalidInventories">
-                </tip-grid-angular>
+                </tip-grid-angular> -->
             </div>
         </div>
     </div>
@@ -901,7 +904,7 @@
 
 <!-- <tipoperationfindform lang="vari[0]" pagescope="vm" *ngIf="findFormLoaded.tipoperationfindform"></tipoperationfindform> -->
 <!-- Initiation Modal -->
-<riinitiationmodal parentscope="vm" okfunction="RIInitiationClickOK" *ngIf="findFormLoaded.riinitiationmodal"></riinitiationmodal>
+<!-- <riinitiationmodal parentscope="vm" okfunction="RIInitiationClickOK" *ngIf="findFormLoaded.riinitiationmodal"></riinitiationmodal>
 <ritraceableelementselectmodal pagescope="vm"></ritraceableelementselectmodal>
 <riskiplotmodal parentscope="vm" lang="vari[0]"></riskiplotmodal>
 <rinchistorymodal pagescope='vm' *ngIf="findFormLoaded.rinchistorymodal"></rinchistorymodal>
@@ -912,7 +915,7 @@
 <riselectsimodal lang="vari[0]" parentscope="vm" okfunction="riSelectSIClickOk"
                  cancelfunction="riSelectSIClickCancel"></riselectsimodal>
 <tipemailreport lang='vari[0]' pagescope='vm'></tipemailreport>
-<ritraceabilitymodal></ritraceabilitymodal>
+<ritraceabilitymodal></ritraceabilitymodal> -->
 
 <!-- <tipsourcecreate lang="vari[0]" pagescope="vm" *ngIf="findFormLoaded.tipsourcecreate"></tipsourcecreate> -->
 
@@ -921,7 +924,7 @@
 <tip-commodity-find-form [lang]="vari[0]" *ngIf="domain.commodityFindForm.componentLoaded" style="z-index: 1090;" (onOkClicked)="commodityFindFormGridClickOK($event)"></tip-commodity-find-form>
 <tip-operation-find-form [lang]="vari[0]" [lookupParams]="operationFindFormParams" *ngIf="domain.operationFindForm.componentLoaded" style="z-index: 1090;" (onOkClicked)="selectOperationFind($event)"></tip-operation-find-form>
 <tip-warehouse-find-form [lang]="vari[0]" *ngIf="domain.warehouseFindForm.componentLoaded" style="z-index: 1090;" (onOkClicked)="warehouseFindFormGridClickOK($event)"></tip-warehouse-find-form>
-<tip-supplier-find-form [lang]="vari[0]" *ngIf="supplierFindForm.componentLoaded" (onOkClicked)="supplierFindFormGridClickOK($event)"></tip-supplier-find-form>
-<tip-customer-find-form [lang]="vari[0]" *ngIf="customerFindForm.componentLoaded" (onOkClicked)="customerFindFormGridClickOK($event)"></tip-customer-find-form>
+<tip-supplier-find-form [lang]="vari[0]" *ngIf="domain.supplierFindForm.componentLoaded" (onOkClicked)="supplierFindFormGridClickOK($event)"></tip-supplier-find-form>
+<tip-customer-find-form [lang]="vari[0]" *ngIf="domain.customerFindForm.componentLoaded" (onOkClicked)="customerFindFormGridClickOK($event)"></tip-customer-find-form>
 <tip-manufacturer-find-form [lang]="vari[0]" *ngIf="domain.manufacturerFindForm.componentLoaded" (onOkClicked)="manufacturerFindFormGridClickOK($event)"></tip-manufacturer-find-form>
-<tip-part-family-find-form  [lang]="vari[0]" *ngIf="partFamilyFindForm.componentLoaded" (onOkClicked)="partFamilyFindFormGridClickOK($event)"></tip-part-family-find-form>
+<tip-part-family-find-form  [lang]="vari[0]" *ngIf="domain.partFamilyFindForm.componentLoaded" (onOkClicked)="partFamilyFindFormGridClickOK($event)"></tip-part-family-find-form>
