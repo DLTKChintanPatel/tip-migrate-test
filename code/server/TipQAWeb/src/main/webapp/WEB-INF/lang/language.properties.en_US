@@ -11474,9 +11474,6 @@ ZIP_CODE=Zip Code
 ZONE_A=Zone A
 ZONE_B=Zone B
 ZONE_C=Zone C
-
-
-############################### ALL NEW OR UPDATED PROPERTIES TO BE ADDED BELOW #########################
 DISABLE_SFE_CLOCK_ON_PROMPT=Automatically prompt the user to clock on when selecting a Shop Floor function
 SFE_AUTO_CLOCK_DISABLED=Warning\: Disabling the parameter "Automatically prompt the user to clock on when selecting a Shop Floor function" shall leave the responsibility of collecting Shop Floor time charges to the individual users. Do you wish to continue?
 DEFAULT_TOTAL_QUANTITY_TO_ALLOCATE=Default Total Quantity to Allocate
@@ -11619,3 +11616,6 @@ DUPLICATE_PERSONNEL_ID_EXISTS=A Duplicate Personnel Id already exists in the Dat
 PLEASE_COMPLETE_THE_NONCONFORMANCE_PROCESS_BY_HITTING_DONE_BUTTON = Please complete the nonconformance process by hitting Done button
 MFG_PERCENT_COMPLETE=Mfg. % Complete
 INVALID_REASSIGNMENT=The Login ID selected is not associated to the record's Supplier / Site Code and cannot be assigned to this user
+
+
+############################### ALL NEW OR UPDATED PROPERTIES TO BE ADDED BELOW #########################
