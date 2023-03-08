@@ -1,15 +1,17 @@
-<!-- <div role="tabpanel" class="tab-pane active white-bk" id="tab_identification">
-  <genericapprovals
-    plan-item= "ROUTING"
-    plan-number= "vm.domain.routingData.gRouteCode.planNumber"
-    plan-revision= "vm.domain.routingData.gRouteCode.planRevision"
-    business-unit= "vm.domain.routingData.gRouteCode.businessUnit"
-    item-value= "vm.domain.routingData.gRouteCode.routeCode"
-    parent-object= "vm.domain.routingData.gRouteCode"
-    spec-inst-sn= "vm.domain.routingData.gRouteCode.specInstSn"
-    revision= "vm.domain.routingData.gRouteCode.routeRev"
-    plan-approval-status= "vm.domain.routingData.gRouteCode.planApprovalStatus"
-    plan-approval-type= "vm.domain.currentSelectedRecord.planningApprovalType"
-    view-only= "vm.isScreenReadOnly"
-  ></genericapprovals>
-</div> -->
+<!-- --ignore-html-conversion -->
+<div role="tabpanel" class="tab-pane active white-bk" id="tab_identification">
+  <generic-approval
+  [planItem]="'ROUTING'"
+  [planNumber]="domain.routingData.gRouteCode?.planNumber"
+  [planRevision]="domain.routingData.gRouteCode?.planRevision"
+  [businessUnit]="domain.routingData.gRouteCode?.businessUnit"
+  [itemValue]="domain.routingData.gRouteCode?.routeCode"
+  [parentObject]="domain.routingData.gRouteCode"
+  [revision]="domain.routingData.gRouteCode?.routeRev"
+  [planApprovalStatus]="domain.routingData.gRouteCode?.planApprovalStatus"
+  [viewOnly]="isScreenReadOnly"
+  [planApprovalType]="domain.currentSelectedRecord?.planningApprovalType"
+  [specInstSn]="domain.routingData.gRouteCode?.specInstSn"
+  >
+  </generic-approval>
+</div>
