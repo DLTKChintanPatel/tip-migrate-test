@@ -1277,8 +1277,10 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
     RI_COMMON_CLAUSE_REL_LIST_GENERIC_NAME = "riCommonClauseRelListGenericName",
     RI_COMMON_CRIT_LIST_GRID_CONTAINER = "riCommonCriteriaListGridContainer",
     RI_COMMON_CRIT_LIST_GENERIC_NAME = "riCommonCriteriaListGenericName",
-
-  // RSK Type List
+    RI_COMMON_CRITERIA_HISTORY_LIST_GRID_CONTAINER = "riCommonCriteriaHistListGridContainer",
+    RI_COMMON_CRITERIA_HISTORY_LIST_GENERIC_NAME = "riCommonCriteriaHistListGenericName",
+    
+    // RSK Type List
   RSK_TYPE_LIST_GRID_CONTAINER = "rskTypeListGridContainer",
   RSK_TYPE_LIST_GRID_GENERIC_NAME = "rskTypeListGridGenericName",
 
@@ -1311,6 +1313,16 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
 
   SUPPLIER_RECOVERY_GRID_CONTAINER = 'gridContainer',
   SUPPLIER_RECOVERY_GRID_GENERIC_NAME = 'supplierrecovery',
+
+  // GT Asset Type
+  GT_TYPE_LIST_GRID_CONTAINER = "gtTypeListGridContainer",
+  GT_TYPE_LIST_GRID_GENERIC_NAME = "gtTypeListGridGenericName",
+  GT_TYPE_HISTORY_LIST_GRID_CONTAINER = "gtTypeHistoryListGridContainer",
+  GT_TYPE_HISTORY_LIST_GRID_GENERIC_NAME = "gtTypeHistoryListGridGenericName",
+
+  //Security Group Maintenance
+  AC_SECURITY_GROUP_GRID_CONTAINER = "acSecurityGroupGridContainer",
+  AC_SECURITY_GROUP_GRID_GENERIC_NAME = "acSecurityGroupList",
 }
 
 export enum FIND_FORM_USE_CASES {
