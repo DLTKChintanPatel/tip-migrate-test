@@ -119,7 +119,7 @@ export class FailureModeEffectsComponent extends FailureModeEffectsCommonControl
         this.domain.supplierRestrictionObj = this.getSupplierRestrictionInformation();
 
         this.subscribeToEventQueueService(this.domain, this.BROADCAST_MESSAGES.HANDLE_PROCESS_VALIDATION_ERRORS, (event: any) => {
-            if (this.name != 'failuremodeeffects') {
+            if (this.name == 'failuremodeeffects') {
                 let args = event.payload;
                 this.handleProcessValidationErrors(args.approvalOrLoginId, args.message);
             }

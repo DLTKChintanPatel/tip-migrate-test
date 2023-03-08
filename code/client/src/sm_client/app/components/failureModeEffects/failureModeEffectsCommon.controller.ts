@@ -27,6 +27,7 @@ import { DataSegmentFindFormComponent, DataSegmentFindFormEvent } from '../commo
 import { CustomElementDTO } from '../../common/dataservice/dto/customElementDTO.model';
 import { LazyLoadedChildHelper } from '../../sharedTools/LazyLoadedChildHelper';
 import { FmeProcessStatusRequestDTO } from '../../common/dataservice/dto/fmeProcessStatusRequestDTO.model';
+import { CustomElementDataDTO } from '../../common/dataservice/dto/customElementDataDTO.model';
 
 export class FailureModeEffectsCommonController extends BaseComponentController {
     BROADCAST_MESSAGES: any;
@@ -121,7 +122,7 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
                 } else if (data.approvalOrLoginIdRequired) {
                     this.nextTaskAfterApprovalGroupFindFormClickOk = "PROCESS";
                     let supplierRestObj = this.getRestrictSupplierParamInfoObj(this.domain.getFmeRecord().fmeSupplier, this.domain.getFmeRecord().siteCode, this.domain.supplierRestrictionObj.supplierRestricted, true, true);
-                    // openPersonApprovalGroupModal( this, "SINGLE_LOGIN_OR_APPROVAL_GROUP", false, false, supplierRestObj);
+                    // openPersonApprovalGroupModal( this, "SINGLE_LOGIN_OR_APPROVAL_GROUP", false, false, supplierRestObj); //TODO:
                 } else if (data.message) {
                     this.showWarningMessage(data.message);
                 } else {
@@ -1067,8 +1068,8 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
     }
 
     /**Creat custom element data dto for save request*/
-    createCustomElemenetDataDto () {
-        let customElementDataDTO = [];
+    createCustomElemenetDataDto (): CustomElementDataDTO[] {
+        let customElementDataDTO: CustomElementDataDTO[] = [];
         if ( this.customElementData ) {
             for ( let key in this.customElementData ) {
                 if ( key.includes('ev2') && !this.customElementData[key.replace('ev2', '')]) {
@@ -1083,9 +1084,9 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
             for ( let key in this.customElementData ) {
                 if (!key.includes('ev2') && !key.includes('ev3')) {
                     let data = {} as any;
-                    data.elementId = key;
-                    data.guiElementsFk = this.lookUpUIElementById.get(key).guiElementsPk;
-                    switch ( this.lookUpUIElementById.get(key).elementType ) {
+                    data.elementId = parseInt(key);
+                    data.guiElementsFk = this.lookUpUIElementById.get(data.elementId).guiElementsPk;
+                    switch ( this.lookUpUIElementById.get(data.elementId).elementType ) {
                         case 'input':
                         case 'checkbox':
                         case 'dropdown':
@@ -1095,11 +1096,11 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
                         case 'textarea':
                         case 'attachmentbarWithTextarea':
                             data.memoText = this.customElementData[key];
-                            if (data.memoText != this.lookUpUIElementById.get(key).memoTextOriginal) {
+                            if (data.memoText != this.lookUpUIElementById.get(data.elementId).memoTextOriginal) {
                                 data.isMemoTextChanged = true;
                             }
-                            if ( this.lookUpUIElementById.get(key).attachmentSettings && this.lookUpUIElementById.get(key).attachmentSettings.attachmentGrp ) {
-                                data.attachmentGrp = this.lookUpUIElementById.get(key).attachmentSettings.attachmentGrp;
+                            if ( this.lookUpUIElementById.get(data.elementId).attachmentSettings && this.lookUpUIElementById.get(data.elementId).attachmentSettings.attachmentGrp ) {
+                                data.attachmentGrp = this.lookUpUIElementById.get(data.elementId).attachmentSettings.attachmentGrp;
                             }
                             break;
                         case 'number':

@@ -500,7 +500,7 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
         return !(this.isScreenViewOnly ||
                 (this.domain.getFmeType() && this.domain.getFmeType().usingCaTrace != 'T') ||
                 (this.domain.fmePwadmin && this.domain.fmePwadmin.allowCaDocumentCreation != 'T') ||
-                (this.fmeRecord.fmeStatus != 'WP'));
+                (this.fmeRecord && this.fmeRecord.fmeStatus != 'WP'));
     }
 
     // FME Task Plan Grid Section
