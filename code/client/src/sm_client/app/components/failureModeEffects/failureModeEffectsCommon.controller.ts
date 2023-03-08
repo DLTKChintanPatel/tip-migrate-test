@@ -398,7 +398,6 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
     lockFme ( lockSn: number ) {
         if (lockSn && this.getRecordLockedInCurrentSession() != lockSn) { // not need to lock record which is already locked in current session
             if (this.getRecordLockedInCurrentSession() > 0 ) { // if current session already locked some record and tries to lock anther one then will unlock the previous one
-                // cleanUpPromise = this.unlockFme(this.getRecordLockedInCurrentSession(), true);
                 this.unlockFme(this.getRecordLockedInCurrentSession(), true);
             }
             let params: RecordLockingRequestDTO = {
@@ -425,7 +424,7 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
                 "lockSN":       lockSn,
                 "moduleCode":   "FME"
             };
-            this.dataService.unLockRecord( params, cleanup );
+            this.tipSharedService.angularDataService.unLockRecord(params, cleanup);
             this.resetRecordLockInformation();
         }
     }
@@ -1143,7 +1142,7 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
     }
 
     isGoingToIdentificationToCreate(transitionInfo: StateTransitionInfo) {
-        return transitionInfo.goingToState .includes( "app.failuremodeeffects.fmeidentification") && this.domain.isFmeCreating;
+        return transitionInfo.goingToState.includes( "app.failuremodeeffects.fmeidentification") && this.domain.isFmeCreating;
     }
 
     cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo) {

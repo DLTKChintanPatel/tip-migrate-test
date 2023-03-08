@@ -77,7 +77,7 @@ export class FmeTaskPlanService {
         return columns;
     }
 
-    getFmeTaskPlanGridColumns( lang, self, $scope, $compile ): TipGridColumn[] {
+    getFmeTaskPlanGridColumns( lang, self ): TipGridColumn[] {
         let columns: TipGridColumn[] = [
             {
                 "alignment":    'center',

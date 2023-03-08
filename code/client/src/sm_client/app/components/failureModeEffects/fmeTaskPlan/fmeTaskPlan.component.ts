@@ -34,8 +34,6 @@ import { FmeTaskPlanListRequestDTO } from 'src/sm_client/app/common/dataservice/
     templateUrl: './fmeTaskPlan.html'
 })
 export class FmeTaskPlanComponent extends FailureModeEffectsCommonController implements OnInit, OnDestroy, AfterViewInit {
-    $compile: any;
-    scope: any;
     fmeTaskPlanGridContainer: string;
     fmeTaskPlanGridGenericName: string;
     fmeTaskPlanRecordsForCaGridContainer: string;
@@ -100,8 +98,6 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
 
     ngOnInit(): void {
         super.onInit();
-        this.$compile = {};
-
         this.fmeTaskPlanGridContainer = GRID_CONTAINERS_GENERIC_NAMES.FME_TASK_PLAN_GRID_CONTAINER;
         this.fmeTaskPlanGridGenericName = GRID_CONTAINERS_GENERIC_NAMES.FME_TASK_PLAN_GRID_GENERIC_NAME;
         this.fmeTaskPlanRecordsForCaGridContainer = GRID_CONTAINERS_GENERIC_NAMES.FME_TASK_PLAN_RECORDS_FOR_CA_GRID_CONTAINER;
@@ -161,7 +157,7 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
             this.loadFmeTaskPlanGrid()
         ];
 
-        Promise.all(promises).then(() => {
+        Promise.all([promises]).then(() => {
             if (!this.fmeTaskPlanGridConfig) {
                 this.fmeTaskPlanGridConfig = this.getFmeTaskPlanGridConfig();
             }
@@ -173,7 +169,7 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
 
     getFmeTaskPlanGridConfig() {
         let gridConfig = GridComponent.getGridDefaultConfig(this.fmeTaskPlanGridContainer); //Load default config from Grid Component
-        gridConfig.columns = this.fmeTaskPlanService.getFmeTaskPlanGridColumns( this.vari[0], this, this.scope, this.$compile );
+        gridConfig.columns = this.fmeTaskPlanService.getFmeTaskPlanGridColumns( this.vari[0], this );
         gridConfig.editing = {
             "mode": 'cell'
         };
