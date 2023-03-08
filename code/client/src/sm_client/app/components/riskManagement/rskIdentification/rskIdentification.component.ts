@@ -1,10 +1,5 @@
-// interface RskIdentificationRskRecord extends ExtendedRskRecord {
-//     supplierList?: TipQaDropDownSelectOptions[],
-//     siteCodeList?: TipQaDropDownSelectOptions[],
-
 import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from "@angular/core";
 import lodash from "lodash";
-import { CaVoidDataRequestDTO } from "src/sm_client/app/common/dataservice/dto/caVoidDataRequestDTO.model";
 import { FindFormProjectListRequestDTO } from "src/sm_client/app/common/dataservice/dto/findFormProjectListRequestDTO.model";
 import { InfoDrilldownRequestDTO } from "src/sm_client/app/common/dataservice/dto/infoDrilldownRequestDTO.model";
 import { RskCreateOrUpdateRequestDTO } from "src/sm_client/app/common/dataservice/dto/rskCreateOrUpdateRequestDTO.model";
@@ -31,17 +26,21 @@ import { SupplierFindFormComponent, SupplierFindFormEvent } from "../../common/f
 import { TipInfoDrilldownComponent } from "../../common/tipInfoDrilldown/tipInfoDrilldown.component";
 import { TipAdminUiDrawerComponent } from "../../tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.component";
 import { TipQaUiComponent } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.component";
-import { TipQaUiElement } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
+import { TipQaDropDownSelectOptions, TipQaUiElement } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
 import { TipUiSortableOptions } from "../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component";
-import { RiskManagementDomain } from "../riskManagement.domian";
+import { ExtendedRskRecord, RiskManagementDomain } from "../riskManagement.domian";
 import { RiskManagementService } from "../riskManagement.svc";
 import { RiskManagementCommonController } from "../riskManagementCommon.controller";
 import {  RskIdentificationService1 } from "./rskIdentification.svc";
 import $log from 'hlog';
 import { RskTypeDomain } from "../rskAdministration/rskModuleSetup/rskType/rskType.domain";
+import { RskRecord } from "src/sm_client/app/common/dataservice/domain/rskRecord.model";
 
 type RskTypeValidationField = { lockField: string; validationField: string; requiredField: string; forceRequiredField: string; }
-
+interface RskIdentificationRskRecord extends ExtendedRskRecord {
+    supplierList?: TipQaDropDownSelectOptions[],
+    siteCodeList?: TipQaDropDownSelectOptions[],
+}
 @Component({
     templateUrl: './rskIdentification.html',
     selector: 'rsk-identification'
@@ -56,7 +55,7 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
     sortableOptionsStandardView: TipUiSortableOptions;
     receiving: boolean;
     updating: boolean;
-    rskRecord: any;
+    rskRecord: RskIdentificationRskRecord;
     isOwnerValid: boolean;
     @ViewChild(TipInfoDrilldownComponent) set infoDrillDownInit(element: TipInfoDrilldownComponent) {
         this.infoDrillDown.componentSetter(element);
@@ -296,7 +295,7 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
         uiLayoutUtils.assignTypeCodeChangeEvent(this.getCombinedArrayOfAllSection(), this.updateRskType.bind(this));
     } 
 
-    updateRskType() {
+    updateRskType(): void {
         if (this.isWebAdminAndFromUiConfig() && (this.rskTypeDomain && !this.rskTypeDomain.isScreenReadOnly)) {
             this.updateCustomElementsValidations();
             this.rskTypeDomain.recordEdited = true;
@@ -482,7 +481,7 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
         };
     }
 
-    getRskRecordForIdentification() {
+    getRskRecordForIdentification(): void {
         this.rskRecord = lodash.cloneDeep(this.domain.getRskRecord() ? this.domain.getRskRecord() : {});
     }
 
@@ -500,7 +499,7 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
         }
     }
 
-    getReadOnlyRskRecordOnThisScreen() {
+    getReadOnlyRskRecordOnThisScreen(): ExtendedRskRecord {
         return lodash.cloneDeep(this.rskRecord);
     }
 
@@ -510,7 +509,7 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
         }
 
         let rskRecordParams: RskCreateOrUpdateRequestDTO = {
-            "rskRecord":               this.getReadOnlyRskRecordOnThisScreen(),
+            "rskRecord":               this.getReadOnlyRskRecordOnThisScreen() as RskRecord,
             "isCreating":              this.domain.isRskCreating,
             "isUpdating":              this.domain.isRskUpdating,
             "isDeleting":              false,
@@ -782,7 +781,7 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
             })
     }
 
-    projectFindFormGridClickOK(projectRowData: ProjectFindFormEvent) {
+    projectFindFormGridClickOK(projectRowData: ProjectFindFormEvent): void {
         if (this.rskRecord) {
             this.rskRecord.rskProject = projectRowData[0].project;
             this.rskRecord.rskProjectDesc = projectRowData[0].projectDesc;
@@ -920,12 +919,6 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
     openAddDataSegment(): void {
         this.dataSegmentFindForm.loadComponent()
             .then(element => super.addDataSegment(element))
-    }
-
-    drilldownSupervisor(): void {
-        if (this.rskRecord) {
-            this.showInfoDrilldownFrom(this.rskRecord.workSupervisor, this.vari[0].WORK_SUPERVISOR, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
-        }
     }
 
     drilldownBuyer(): void {
