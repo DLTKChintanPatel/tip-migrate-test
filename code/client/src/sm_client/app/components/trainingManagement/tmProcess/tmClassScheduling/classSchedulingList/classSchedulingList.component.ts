@@ -3,7 +3,7 @@ import $log from 'hlog';
 import lodash from 'lodash';
 import { Component, OnInit, OnDestroy, AfterViewInit, ViewChild } from '@angular/core';
 import { TmClassSchedulingCommonController } from '../tmClassSchedulingCommon.controller';
-import { TmClassSchedulingDomain } from '../tmClassSchedulingAngular.domain';
+import { TmClassScheduleRecord, TmClassSchedulingDomain } from '../tmClassSchedulingAngular.domain';
 import { TmClassSchedulingService } from '../tmClassScheduling.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { ClassSchedulingListService } from './classSchedulingList.service';
@@ -16,7 +16,6 @@ import { DOMAIN_EVENT_TYPES, GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX }
 import { QueryRequestDTO } from 'src/sm_client/app/common/dataservice/dto/queryRequestDTO.model';
 import { frmtDateToDate } from 'src/sm_client/app/utils/dateUtils';
 import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
-import { TmClassScheduleDTO } from 'src/sm_client/app/common/dataservice/dto/tmClassScheduleDTO.model';
 import dxDataGrid from 'devextreme/ui/data_grid';
 
 @Component({
@@ -27,10 +26,10 @@ export class ClassSchedulingListComponent extends TmClassSchedulingCommonControl
     queryArg: QueryBuilderConfig;
     gridListContainer: GRID_CONTAINERS_GENERIC_NAMES;
     gridListGenericName: GRID_CONTAINERS_GENERIC_NAMES;
-    gridListConfig: TipGridConfig<TmClassScheduleDTO>;
+    gridListConfig: TipGridConfig<TmClassScheduleRecord>;
     gridListHelper: GridHelper;
-    gridListDataSource: TipGridDataSource<TmClassScheduleDTO>;
-    classSchedulingListGridData: TmClassScheduleDTO[];
+    gridListDataSource: TipGridDataSource<TmClassScheduleRecord>;
+    classSchedulingListGridData: TmClassScheduleRecord[];
     @ViewChild(GridComponent) dataGrid: GridComponent;
 
     constructor(public classSchedulingListService: ClassSchedulingListService, tmClassSchedulingService: TmClassSchedulingService, tmClassSchedulingDomain: TmClassSchedulingDomain, tipSharedService: TipSharedService) {
@@ -39,9 +38,9 @@ export class ClassSchedulingListComponent extends TmClassSchedulingCommonControl
 
     ngOnInit(): void {
         super.onInit();
-        // //// this.domain.accessType = this.userData.menuAccessMap.TMfrmTMClassSchedule571.accessType;
-        // //// this.domain.classAccessType = this.userData.menuAccessMap.TMtsFormView671.accessType;
-        // //// this.domain.schedulingAccessType = this.userData.menuAccessMap.TMtsScheduling671.accessType;
+        // this.domain.accessType = this.userData.menuAccessMap.TMfrmTMClassSchedule571.accessType;
+        // this.domain.classAccessType = this.userData.menuAccessMap.TMtsFormView671.accessType;
+        // this.domain.schedulingAccessType = this.userData.menuAccessMap.TMtsScheduling671.accessType;
         this.gridListContainer = GRID_CONTAINERS_GENERIC_NAMES.TM_CLASS_SCHEDULING_LIST_GRID_CONTAINER;
         this.gridListGenericName = GRID_CONTAINERS_GENERIC_NAMES.TM_CLASS_SCHEDULING_LIST_GRID_GENERIC_NAME;
         // this.domain.addCol = {};
@@ -99,8 +98,8 @@ export class ClassSchedulingListComponent extends TmClassSchedulingCommonControl
         });
     }
 
-    getListGridConfigs(): TipGridConfig<TmClassScheduleDTO> {
-        let gridConfig: TipGridConfig<TmClassScheduleDTO> = GridComponent.getGridDefaultConfig(this.gridListContainer); ////Load default config from Grid Component
+    getListGridConfigs(): TipGridConfig<TmClassScheduleRecord> {
+        let gridConfig: TipGridConfig<TmClassScheduleRecord> = GridComponent.getGridDefaultConfig(this.gridListContainer); ////Load default config from Grid Component
         gridConfig.columns = this.classSchedulingListService.getListGridColumns(this.vari[0]);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
@@ -182,13 +181,7 @@ export class ClassSchedulingListComponent extends TmClassSchedulingCommonControl
                 this.showMessageBox(data.message, MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.domain.originalGridData = data.tmClassScheduleDTO;
-                if (this.domain.originalGridData) {
-                    for (let i = 0; i < this.domain.originalGridData.length; i++) {
-                        this.domain.originalGridData[i].plannedStartDate = frmtDateToDate(this.domain.originalGridData[i].plannedStartDate);
-                        this.domain.originalGridData[i].plannedEndDate = frmtDateToDate(this.domain.originalGridData[i].plannedEndDate);
-                        this.domain.originalGridData[i].dateModified = frmtDateToDate(this.domain.originalGridData[i].dateModified);
-                    }
-                }
+                this.domain.originalGridData.forEach(record => this.convertDate(record));
                 this.domain.currentRecordIndex = 0;
                 this.domain.currentSelectedRecord = this.domain.originalGridData[0];
                 this.classSchedulingListGridData = this.domain.originalGridData;
@@ -215,7 +208,7 @@ export class ClassSchedulingListComponent extends TmClassSchedulingCommonControl
        );
     }
 
-    getClassPurpose(record: TmClassScheduleDTO): void {
+    getClassPurpose(record: TmClassScheduleRecord): void {
         if (record.tcMtsn && record.tcMtsn > 0 ) {
             let params: MemoRequestDTO = {};
             params.moduleType = "TM";
@@ -232,7 +225,7 @@ export class ClassSchedulingListComponent extends TmClassSchedulingCommonControl
         }
     }
 
-    getInstructorComments(record: TmClassScheduleDTO): void {
+    getInstructorComments(record: TmClassScheduleRecord): void {
         if (record.tiMtsn && record.tiMtsn > 0 ) {
             let params: MemoRequestDTO = {};
             params.moduleType = "TM";

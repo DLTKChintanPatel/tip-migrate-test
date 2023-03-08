@@ -2,19 +2,19 @@
     <div class="row">
         <div class="col-md-12 col-sm-12">
             <fieldset class="scheduler-border">
-                <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].APPLY_COURSE_TEMPLATE}}">{{vm.vari[0].APPLY_COURSE_TEMPLATE}}</legend>
+                <legend class="scheduler-border" attr.title="{{vari[0].APPLY_COURSE_TEMPLATE}}">{{vari[0].APPLY_COURSE_TEMPLATE}}</legend>
                 <div class="col-md-4 col-sm-10 has-feedback">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].COURSE_ID}}" >{{vm.vari[0].COURSE_ID}}</label>
-                    <input type="text" maxlength="20" class="form-control" ng-model="vm.record.courseId" ng-change="vm.valChanged()" ng-blur="vm.onCourseIdChange()" ng-disabled ="vm.isTmClassReadOnly() || vm.disableCourseId" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].COURSE_ID, 'Course_ID', 'ac480904191ed84cef84886c89fce5dbef2ab673755c9442c05fc198e3ad2a91:0')">
-                    <span ng-click="!vm.isTmClassReadOnly() && !vm.disableCourseId && vm.openCourseTemplateFindFormModal()" style="pointer-events: auto;cursor:pointer; padding-right:20px;" class="form-control-feedback">
+                    <label class="wrap-lablel" attr.title="{{vari[0].COURSE_ID}}" >{{vari[0].COURSE_ID}}</label>
+                    <input type="text" maxlength="20" class="form-control" [(ngModel)]="record.courseId" (ngModelChange)="valChanged()" (blur)="onCourseIdChange()" [disabled] ="isTmClassReadOnly() || disableCourseId" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].COURSE_ID, 'Course_ID', 'ac480904191ed84cef84886c89fce5dbef2ab673755c9442c05fc198e3ad2a91:0')">
+                    <span (click)="!isTmClassReadOnly() && !disableCourseId && openCourseTemplateFindFormModal()" style="pointer-events: auto;cursor:pointer; padding-right:20px;" class="form-control-feedback">
                         <i class="fa fa-ellipsis-v"></i>
                     </span>
                 </div>
                 <div class="col-md-6 col-sm-12">
-                    <input type="text" maxlength="20" style="margin-top: 19px;" class="form-control" ng-model="vm.record.courseDesc" readonly name="none" autocomplete="off">
+                    <input type="text" maxlength="20" style="margin-top: 19px;" class="form-control" [(ngModel)]="record.courseDesc" readonly name="none" autocomplete="off">
                 </div>
                 <div class="col-md-2">
-                    <button class="btn btn-primary form-control" style="margin-top: 19px;" ng-click="vm.clearData()" ng-disabled="vm.isTmClassReadOnly() || (vm.domain.newRecord == false && vm.domain.currentSelectedRecord.businessUnit != vm.userData.businessUnit) || !vm.record.courseId || (vm.record.courseId && vm.record.courseId == null)">{{vm.vari[0].CLEAR}}</button>
+                    <button class="btn btn-primary form-control" style="margin-top: 19px;" (click)="clearData()" [disabled]="isTmClassReadOnly() || (domain.newRecord == false && domain.currentSelectedRecord.businessUnit != userData.businessUnit) || !record.courseId || (record.courseId && record.courseId == null)">{{vari[0].CLEAR}}</button>
                 </div>
             </fieldset>
         </div>
@@ -22,17 +22,22 @@
     <div class="row">
         <div class="col-md-12 col-sm-12">
             <fieldset class="scheduler-border">
-                <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].CLASS_PURPOSE}}">{{vm.vari[0].CLASS_PURPOSE}}</legend>
+                <legend class="scheduler-border" attr.title="{{vari[0].CLASS_PURPOSE}}">{{vari[0].CLASS_PURPOSE}}</legend>
                 <div class="row">
                     <div class="col-md-12 col-sm-11">
-                        <div id="classPurposeContainer" dx-html-editor="vm.getEditorConfigForClassPurpose()"></div>
+                        <dx-html-editor #classPurposeContainer
+                            [(value)]="record.classPurpose" 
+                            [readOnly]="isTmClassReadOnly()">
+                        </dx-html-editor>
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-md-12 col-sm-11" style="height:24px;">
-                        <attachmentbar class="dropdown" settings="vm.classPurposeAttachSettings" save-parent="vm.classPurposeAttachments(attachmentGrp)"
-                            >
-                        </attachmentbar>
+                        <tip-attachment-bar #classPurposeAttachment
+                            [vari]="vari"
+                            [(settings)]="classPurposeAttachSettings"
+                            (saveAttachmentGrp)="classPurposeAttachmentSaveEvent($event)">
+                        </tip-attachment-bar>
                     </div>
                 </div>
             </fieldset>
@@ -42,14 +47,14 @@
         <div class="col-md-12 col-sm-12">
             <fieldset class="scheduler-border">
                 <div class="col-md-4 col-sm-10 has-feedback">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SKILL_LEVEL}}" >{{vm.vari[0].SKILL_LEVEL}}</label>
-                    <input type="text" maxlength="10" class="form-control" ng-model="vm.record.skillLevel" ng-change="vm.valChanged()" ng-blur="vm.getSkillLevel()" capitalize="true" ng-disabled ="vm.isTmClassReadOnly()" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].SKILL_LEVEL, 'Skill_Level', 'ac480904191ed84cef84886c89fce5dbef2ab673755c9442c05fc198e3ad2a91:1')">
-                    <span ng-click="!vm.isTmClassReadOnly() && vm.openSkillLevelFindFormModal()" style="pointer-events: auto;cursor:pointer; padding-right:20px;" class="form-control-feedback">
+                    <label class="wrap-lablel" attr.title="{{vari[0].SKILL_LEVEL}}" >{{vari[0].SKILL_LEVEL}}</label>
+                    <input type="text" maxlength="10" class="form-control" [(ngModel)]="record.skillLevel" (ngModelChange)="valChanged()" (blur)="getSkillLevel()" capitalize="true" [disabled] ="isTmClassReadOnly()" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].SKILL_LEVEL, 'Skill_Level', 'ac480904191ed84cef84886c89fce5dbef2ab673755c9442c05fc198e3ad2a91:1')">
+                    <span (click)="!isTmClassReadOnly() && openSkillLevelFindFormModal()" style="pointer-events: auto;cursor:pointer; padding-right:20px;" class="form-control-feedback">
                         <i class="fa fa-ellipsis-v"></i>
                     </span>
                 </div>
                 <div class="col-md-8 col-sm-12">
-                    <input type="text" maxlength="20" style="margin-top: 19px;" class="form-control" ng-model="vm.record.skillDesc" readonly name="none" autocomplete="off">
+                    <input type="text" maxlength="20" style="margin-top: 19px;" class="form-control" [(ngModel)]="record.skillDesc" readonly name="none" autocomplete="off">
                 </div>
             </fieldset>
         </div>
@@ -57,129 +62,144 @@
     <div class="row">
         <div class="col-md-12 col-sm-12">
             <fieldset class="scheduler-border">
-                <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].CLASS_DETAILS}}">{{vm.vari[0].CLASS_DETAILS}}</legend>
+                <legend class="scheduler-border" attr.title="{{vari[0].CLASS_DETAILS}}">{{vari[0].CLASS_DETAILS}}</legend>
                 <div class="col-md-6 col-sm-12">
                     <div class="row">
                         <div class="col-md-4 col-sm-10">
-                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DURATION_ONLY}}" >{{vm.vari[0].DURATION_ONLY}}</label>
-                            <input type="text" validate-number oninput="makeValidFloatingPointData(this,3,2)" max="999" min="0" class="form-control" ng-model="vm.record.courseDuration"
-                                ng-change="vm.valChanged()" ng-disabled ="vm.isTmClassReadOnly()" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].DURATION_ONLY, 'Duration', 'ac480904191ed84cef84886c89fce5dbef2ab673755c9442c05fc198e3ad2a91:2')">
+                            <label class="wrap-lablel" attr.title="{{vari[0].DURATION_ONLY}}" >{{vari[0].DURATION_ONLY}}</label>
+                            <input type="text" validateNumber makeValidFloatingPointData [integerLen]="3" [floatLen]="2" max="999" min="0" class="form-control" [(ngModel)]="record.courseDuration"
+                                (ngModelChange)="valChanged()" [disabled] ="isTmClassReadOnly()" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].DURATION_ONLY, 'Duration', 'ac480904191ed84cef84886c89fce5dbef2ab673755c9442c05fc198e3ad2a91:2')">
                         </div>
                         <div class="col-md-8 col-sm-12">
-                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].TRAINING_METHOD}}" >{{vm.vari[0].TRAINING_METHOD}}</label>
-                            <select class="form-control" ng-class="{'required-field': vm.domain.tmSetup.trainingMethodValidate == 'V'}" ng-model="vm.record.trainingMethod" 
-                                ng-change="vm.valChanged()"  
-                                ng-options="x for x in vm.domain.trainingMethodList" ng-disabled ="vm.isTmClassReadOnly()  || vm.domain.tmSetup.trainingMethodValidate == 'D'" ng-focus="vm.helpModalListener(vm.vari[0].TRAINING_METHOD, 'Training_Method', 'ac480904191ed84cef84886c89fce5dbef2ab673755c9442c05fc198e3ad2a91:3')">
-                                <option value=""></option>
+                            <label class="wrap-lablel" attr.title="{{vari[0].TRAINING_METHOD}}" >{{vari[0].TRAINING_METHOD}}</label>
+                            <select class="form-control" [ngClass]="{'required-field': domain.tmSetup.trainingMethodValidate == 'V'}" [(ngModel)]="record.trainingMethod" 
+                                (ngModelChange)="valChanged()"  
+                                [disabled] ="isTmClassReadOnly()  || domain.tmSetup.trainingMethodValidate == 'D'" 
+                                (focus)="helpModalListener(vari[0].TRAINING_METHOD, 'Training_Method', 'ac480904191ed84cef84886c89fce5dbef2ab673755c9442c05fc198e3ad2a91:3')">
+                                <option *ngFor="let option of domain.trainingMethodList" [ngValue]="option">{{option}}</option>
                             </select>
                         </div>
                     </div>
                     <div class="row">
                         <div class="col-md-4 col-sm-10">
-                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DURATION_TYPE}}" >{{vm.vari[0].DURATION_TYPE}}</label>
-                            <!-- <input type="text" maxlength="1" class="form-control" ng-model="vm.record.courseDurationType"
-                                ng-change="vm.domain.recordIsEdited()"> -->
+                            <label class="wrap-lablel" attr.title="{{vari[0].DURATION_TYPE}}" >{{vari[0].DURATION_TYPE}}</label>
                             <select class="form-control" 
-                                ng-model="vm.record.courseDurationType" 
-                                ng-change="vm.valChanged()"
-                                ng-options="x for x in vm.durationTypeList" ng-disabled ="vm.isTmClassReadOnly()" ng-focus="vm.helpModalListener(vm.vari[0].DURATION_TYPE, 'Duration_Type', 'ac480904191ed84cef84886c89fce5dbef2ab673755c9442c05fc198e3ad2a91:4')">
-                                <option value=""></option>
+                                [(ngModel)]="record.courseDurationType" 
+                                (ngModelChange)="valChanged()"
+                                [disabled] ="isTmClassReadOnly()" 
+                                (focus)="helpModalListener(vari[0].DURATION_TYPE, 'Duration_Type', 'ac480904191ed84cef84886c89fce5dbef2ab673755c9442c05fc198e3ad2a91:4')">
+                                <option *ngFor="let option of durationTypeList" [ngValue]="option">{{option}}</option>
                             </select>
                         </div>
                         <div class="col-md-8 col-sm-12">
-                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ROOM_SETUP}}" >{{vm.vari[0].ROOM_SETUP}}</label>
-                            <select class="form-control" ng-model="vm.record.roomSetup" 
-                                ng-change="vm.valChanged()"
-                                ng-options="x for x in vm.domain.roomSetupList" ng-class="{'required-field': vm.domain.tmSetup.roomSetupValidate == 'V'}" ng-disabled ="vm.isTmClassReadOnly() || vm.domain.tmSetup.roomSetupValidate == 'D'" ng-focus="vm.helpModalListener(vm.vari[0].ROOM_SETUP, 'Room_Setup', 'ac480904191ed84cef84886c89fce5dbef2ab673755c9442c05fc198e3ad2a91:5')">
-                                <option value=""></option>
+                            <label class="wrap-lablel" attr.title="{{vari[0].ROOM_SETUP}}" >{{vari[0].ROOM_SETUP}}</label>
+                            <select class="form-control" [(ngModel)]="record.roomSetup" 
+                                (ngModelChange)="valChanged()"
+                                [ngClass]="{'required-field': domain.tmSetup.roomSetupValidate == 'V'}" [disabled] ="isTmClassReadOnly() || domain.tmSetup.roomSetupValidate == 'D'" 
+                                (focus)="helpModalListener(vari[0].ROOM_SETUP, 'Room_Setup', 'ac480904191ed84cef84886c89fce5dbef2ab673755c9442c05fc198e3ad2a91:5')">
+                                <option *ngFor="let option of domain.roomSetupList" [ngValue]="option">{{option}}</option>
                             </select>
                         </div>
                     </div>
                     <div class="row">
                         <div class="col-md-8 col-sm-10">
-                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].TRAINING_LOCATION}}" >{{vm.vari[0].TRAINING_LOCATION}}</label>
-                            <input type="text" maxlength="40" class="form-control" ng-model="vm.record.trainingLocation"
-                                ng-change="vm.valChanged()" ng-disabled ="vm.isTmClassReadOnly()" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].TRAINING_LOCATION, 'Training_Location', 'ac480904191ed84cef84886c89fce5dbef2ab673755c9442c05fc198e3ad2a91:6')">
+                            <label class="wrap-lablel" attr.title="{{vari[0].TRAINING_LOCATION}}" >{{vari[0].TRAINING_LOCATION}}</label>
+                            <input type="text" maxlength="40" class="form-control" [(ngModel)]="record.trainingLocation"
+                                (ngModelChange)="valChanged()" [disabled] ="isTmClassReadOnly()" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].TRAINING_LOCATION, 'Training_Location', 'ac480904191ed84cef84886c89fce5dbef2ab673755c9442c05fc198e3ad2a91:6')">
                         </div>
                     </div>
                     <div class="row">
                         <div class="col-md-6 col-sm-8 has-feedback">
-                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].INSTRUCTOR_ID}}" >{{vm.vari[0].INSTRUCTOR_ID}}</label>
-                            <input type="text" maxlength="50" class="form-control" ng-model="vm.record.instructorId"
-                                ng-change="vm.valChanged()" capitalize="true" ng-disabled ="vm.isTmClassReadOnly() || !vm.canEditInstructor()" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].INSTRUCTOR_ID, 'Instructor', 'ac480904191ed84cef84886c89fce5dbef2ab673755c9442c05fc198e3ad2a91:7')">
-                                <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 76px)" ng-click="vm.drilldownInstructorId()">
+                            <label class="wrap-lablel" attr.title="{{vari[0].INSTRUCTOR_ID}}" >{{vari[0].INSTRUCTOR_ID}}</label>
+                            <input type="text" maxlength="50" class="form-control" [(ngModel)]="record.instructorId"
+                                (ngModelChange)="valChanged()" capitalize="true" [disabled] ="isTmClassReadOnly() || !canEditInstructor()" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].INSTRUCTOR_ID, 'Instructor', 'ac480904191ed84cef84886c89fce5dbef2ab673755c9442c05fc198e3ad2a91:7')">
+                                <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 76px)" (click)="drilldownInstructorId()">
                                     <i class="glyphicon glyphicon-info-sign"></i></span>
-                            <span ng-click="!vm.isTmClassReadOnly() && vm.openPersonnelIdFindFormModal()" style="pointer-events: auto;cursor:pointer; padding-right:20px;" class="form-control-feedback">
+                            <span (click)="!isTmClassReadOnly() && openPersonnelIdFindFormModal()" style="pointer-events: auto;cursor:pointer; padding-right:20px;" class="form-control-feedback">
                                 <i class="fa fa-ellipsis-v"></i>
                             </span>
                         </div>
                     </div>
                     <div class="row">
                         <div class="col-md-5 col-sm-12">
-                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PLANNED_START_DATE}}" >{{vm.vari[0].PLANNED_START_DATE}}</label>
-                            <input type="date" class="form-control" ng-model="vm.record.plannedStartDate" ng-change="vm.valChanged()" ng-disabled ="vm.isTmClassReadOnly()" ng-focus="vm.helpModalListener(vm.vari[0].PLANNED_START_DATE, 'Planned_Start_Date', 'ac480904191ed84cef84886c89fce5dbef2ab673755c9442c05fc198e3ad2a91:8')">
+                            <label class="wrap-lablel" attr.title="{{vari[0].PLANNED_START_DATE}}" >{{vari[0].PLANNED_START_DATE}}</label>
+                            <tip-date-field
+                                [readOnly]="isTmClassReadOnly()"
+                                [(value)]="record.plannedStartDate"
+                                (onValueChanged)="valChanged()"
+                                min="1900-01-01"
+                                max="9999-12-31"
+                                type="date"
+                                showMessageInModal="true"
+                                className="form-control"
+                                (onFocusIn)="helpModalListener(vari[0].PLANNED_START_DATE, 'Planned_Start_Date', 'ac480904191ed84cef84886c89fce5dbef2ab673755c9442c05fc198e3ad2a91:8')">
+                            </tip-date-field>
                         </div>
                         <div class="col-md-5 col-sm-12">
-                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].START_TIME}}" >{{vm.vari[0].START_TIME}}</label>
-                            <input type="text" maxlength="10" class="form-control" ng-model="vm.record.startTime"
-                                ng-change="vm.valChanged()" ng-disabled ="vm.isTmClassReadOnly()" ng-disabled ="vm.isTmClassReadOnly()" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].START_TIME, 'Start_Time', 'ac480904191ed84cef84886c89fce5dbef2ab673755c9442c05fc198e3ad2a91:9')">
+                            <label class="wrap-lablel" attr.title="{{vari[0].START_TIME}}" >{{vari[0].START_TIME}}</label>
+                            <input type="text" maxlength="10" class="form-control" [(ngModel)]="record.startTime"
+                                (ngModelChange)="valChanged()" [disabled] ="isTmClassReadOnly()" [disabled] ="isTmClassReadOnly()" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].START_TIME, 'Start_Time', 'ac480904191ed84cef84886c89fce5dbef2ab673755c9442c05fc198e3ad2a91:9')">
                         </div>
                         <div class="col-md-2 col-sm-12">
-                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].MIN_ATTENDEES}}" >{{vm.vari[0].MIN_ATTENDEES}}</label>
-                            <input type="text" validate-number max="99999" min="0" onkeypress="if(this.value.length == 5) return false;" class="form-control" ng-model="vm.record.minAttendees"
-                                ng-change="vm.valChanged()" ng-disabled ="vm.isTmClassReadOnly()" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].MIN_ATTENDEES, 'Min_Attendees', 'ac480904191ed84cef84886c89fce5dbef2ab673755c9442c05fc198e3ad2a91:10')"> 
+                            <label class="wrap-lablel" attr.title="{{vari[0].MIN_ATTENDEES}}" >{{vari[0].MIN_ATTENDEES}}</label>
+                            <input type="text" validateNumber max="99999" min="0" onkeypress="if(this.value.length == 5) return false;" class="form-control" [(ngModel)]="record.minAttendees"
+                                (ngModelChange)="valChanged()" [disabled] ="isTmClassReadOnly()" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].MIN_ATTENDEES, 'Min_Attendees', 'ac480904191ed84cef84886c89fce5dbef2ab673755c9442c05fc198e3ad2a91:10')"> 
                         </div>
                     </div>
                     <div class="row">
                         <div class="col-md-5 col-sm-12">
-                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PLANNED_END_DATE}}" >{{vm.vari[0].PLANNED_END_DATE}}</label>
-                            <input type="date" class="form-control" ng-model="vm.record.plannedEndDate" ng-change="vm.valChanged()" ng-disabled ="vm.isTmClassReadOnly()" ng-focus="vm.helpModalListener(vm.vari[0].PLANNED_END_DATE, 'Planned_End_Date', 'ac480904191ed84cef84886c89fce5dbef2ab673755c9442c05fc198e3ad2a91:11')">
+                            <label class="wrap-lablel" attr.title="{{vari[0].PLANNED_END_DATE}}" >{{vari[0].PLANNED_END_DATE}}</label>
+                            <tip-date-field
+                                [readOnly]="isTmClassReadOnly()"
+                                [(value)]="record.plannedEndDate"
+                                (onValueChanged)="valChanged()"
+                                min="1900-01-01"
+                                max="9999-12-31"
+                                type="date"
+                                showMessageInModal="true"
+                                className="form-control"
+                                (onFocusIn)="helpModalListener(vari[0].PLANNED_END_DATE, 'Planned_End_Date', 'ac480904191ed84cef84886c89fce5dbef2ab673755c9442c05fc198e3ad2a91:11')">
+                            </tip-date-field>
                         </div>
                         <div class="col-md-5 col-sm-12">
-                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].END_TIME}}" >{{vm.vari[0].END_TIME}}</label>
-                            <input type="text" maxlength="10" class="form-control" ng-model="vm.record.endTime"
-                                ng-change="vm.valChanged()" ng-disabled ="vm.isTmClassReadOnly()" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].END_TIME, 'End_Time', 'ac480904191ed84cef84886c89fce5dbef2ab673755c9442c05fc198e3ad2a91:12')">
+                            <label class="wrap-lablel" attr.title="{{vari[0].END_TIME}}" >{{vari[0].END_TIME}}</label>
+                            <input type="text" maxlength="10" class="form-control" [(ngModel)]="record.endTime"
+                                (ngModelChange)="valChanged()" [disabled] ="isTmClassReadOnly()" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].END_TIME, 'End_Time', 'ac480904191ed84cef84886c89fce5dbef2ab673755c9442c05fc198e3ad2a91:12')">
                         </div>
                         <div class="col-md-2 col-sm-12">
-                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].MAX_ATTENDEES}}" >{{vm.vari[0].MAX_ATTENDEES}}</label>
-                            <input type="text" validate-number max="99999" min="0" onkeypress="if(this.value.length == 5) return false;" class="form-control" ng-model="vm.record.maxAttendees"
-                                ng-change="vm.valChanged()" ng-disabled ="vm.isTmClassReadOnly()" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].MAX_ATTENDEES, 'Max_Attendees', 'ac480904191ed84cef84886c89fce5dbef2ab673755c9442c05fc198e3ad2a91:13')">
+                            <label class="wrap-lablel" attr.title="{{vari[0].MAX_ATTENDEES}}" >{{vari[0].MAX_ATTENDEES}}</label>
+                            <input type="text" validateNumber max="99999" min="0" onkeypress="if(this.value.length == 5) return false;" class="form-control" [(ngModel)]="record.maxAttendees"
+                                (ngModelChange)="valChanged()" [disabled] ="isTmClassReadOnly()" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].MAX_ATTENDEES, 'Max_Attendees', 'ac480904191ed84cef84886c89fce5dbef2ab673755c9442c05fc198e3ad2a91:13')">
                         </div>
                     </div>
 
                 </div>
                 <div class="col-md-6 col-sm-12">
                     <fieldset class="scheduler-border">
-                        <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].TESTING_REQ}}">{{vm.vari[0].TESTING_REQ}}</legend>
+                        <legend class="scheduler-border" attr.title="{{vari[0].TESTING_REQ}}">{{vari[0].TESTING_REQ}}</legend>
                         <div class="row">
                             <div class="pull-left">
-                                <label >{{vm.vari[0].TESTING_REQUIRED}}</label>
-                                <!-- <div id="testingReqChkBox" dx-check-box="{value: undefined, onValueChanged: checkBoxToggled}"
-                                    ng-model="vm.record.testingReq"></div> -->
-                                    <input type="checkbox" ng-model="vm.record.testingReq" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.valChanged()" ng-disabled ="vm.isTmClassReadOnly()" ng-focus="vm.helpModalListener(vm.vari[0].TESTING_REQUIRED, 'Testing_Required', 'ac480904191ed84cef84886c89fce5dbef2ab673755c9442c05fc198e3ad2a91:14')">
+                                <label >{{vari[0].TESTING_REQUIRED}}</label>
+                                <input type="checkbox" [(ngModel)]="record.testingReq" tipTrueFalseValue trueValue ="T" falseValue ="F" (ngModelChange)="valChanged()" [disabled] ="isTmClassReadOnly()" (focus)="helpModalListener(vari[0].TESTING_REQUIRED, 'Testing_Required', 'ac480904191ed84cef84886c89fce5dbef2ab673755c9442c05fc198e3ad2a91:14')">
                             </div>
                         </div>
                         <div class="row">
                             <div class="pull-left">
-                                <label >{{vm.vari[0].CERTIFICATE_REQUIRED}}</label>
-                                <!-- <div id="certificateReqChkBox" dx-check-box="{value: undefined, onValueChanged: checkBoxToggled}"
-                                    ng-model="vm.record.certificateReq"></div> -->
-                                    <input type="checkbox" ng-model="vm.record.certificateReq" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.valChanged()" ng-disabled ="vm.isTmClassReadOnly()" ng-focus="vm.helpModalListener(vm.vari[0].CERTIFICATE_REQUIRED, 'Certificate_Required', 'ac480904191ed84cef84886c89fce5dbef2ab673755c9442c05fc198e3ad2a91:15')">
+                                <label >{{vari[0].CERTIFICATE_REQUIRED}}</label>
+                                <input type="checkbox" [(ngModel)]="record.certificateReq" tipTrueFalseValue trueValue ="T" falseValue ="F" (ngModelChange)="valChanged()" [disabled] ="isTmClassReadOnly()" (focus)="helpModalListener(vari[0].CERTIFICATE_REQUIRED, 'Certificate_Required', 'ac480904191ed84cef84886c89fce5dbef2ab673755c9442c05fc198e3ad2a91:15')">
                             </div>
                         </div>
                         <div class="row">
                             <div class="pull-left">
-                                <label >{{vm.vari[0].GRADE_REQUIRED}}</label>
-                                <!-- <div id="gradeReqChkBox" dx-check-box="{value: undefined, onValueChanged: checkBoxToggled}"
-                                    ng-model="vm.record.gradeReq"></div> -->
-                                <input type="checkbox" ng-model="vm.record.gradeReq" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.valChanged()" ng-disabled ="vm.isTmClassReadOnly()" ng-focus="vm.helpModalListener(vm.vari[0].GRADE_REQUIRED, 'Grade_Required', 'ac480904191ed84cef84886c89fce5dbef2ab673755c9442c05fc198e3ad2a91:16')">
+                                <label >{{vari[0].GRADE_REQUIRED}}</label>
+                                <input type="checkbox" [(ngModel)]="record.gradeReq" tipTrueFalseValue trueValue ="T" falseValue ="F" (ngModelChange)="valChanged()" [disabled] ="isTmClassReadOnly()" (focus)="helpModalListener(vari[0].GRADE_REQUIRED, 'Grade_Required', 'ac480904191ed84cef84886c89fce5dbef2ab673755c9442c05fc198e3ad2a91:16')">
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-md-3 col-sm-6">
                                 <div class="equal-margin">
-                                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].GRADE_PARAMETERS}}" >{{vm.vari[0].GRADE_PARAMETERS}}</label>
-                                    <input type="text" maxlength="10" class="form-control" ng-model="vm.record.gradeParams" ng-change="vm.valChanged()" ng-disabled ="vm.isTmClassReadOnly()" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].GRADE_PARAMETERS, 'Grade_Parameters', 'ac480904191ed84cef84886c89fce5dbef2ab673755c9442c05fc198e3ad2a91:17')">
+                                    <label class="wrap-lablel" attr.title="{{vari[0].GRADE_PARAMETERS}}" >{{vari[0].GRADE_PARAMETERS}}</label>
+                                    <input type="text" maxlength="10" class="form-control" [(ngModel)]="record.gradeParams" (ngModelChange)="valChanged()" [disabled] ="isTmClassReadOnly()" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].GRADE_PARAMETERS, 'Grade_Parameters', 'ac480904191ed84cef84886c89fce5dbef2ab673755c9442c05fc198e3ad2a91:17')">
                                 </div>
                             </div>
                         </div>
@@ -187,10 +207,8 @@
                     <fieldset class="scheduler-border">
                         <div class="row">
                             <div class="pull-left">
-                                <label >{{vm.vari[0].REFRESHER_COURSE_ONLY}}</label>
-                                <!-- <div id="refresherCourseOnlyChkBox" dx-check-box="{value: undefined, onValueChanged: checkBoxToggled}"
-                                    ng-model="vm.record.refresherCourseOnly"></div> -->
-                                <input type="checkbox" ng-model="vm.record.refresherCourseOnly" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.valChanged()" ng-disabled ="vm.isTmClassReadOnly()" ng-focus="vm.helpModalListener(vm.vari[0].REFRESHER_COURSE_ONLY, 'Refresher_Course_Only', 'ac480904191ed84cef84886c89fce5dbef2ab673755c9442c05fc198e3ad2a91:18')">
+                                <label >{{vari[0].REFRESHER_COURSE_ONLY}}</label>
+                                <input type="checkbox" [(ngModel)]="record.refresherCourseOnly" tipTrueFalseValue trueValue ="T" falseValue ="F" (ngModelChange)="valChanged()" [disabled] ="isTmClassReadOnly()" (focus)="helpModalListener(vari[0].REFRESHER_COURSE_ONLY, 'Refresher_Course_Only', 'ac480904191ed84cef84886c89fce5dbef2ab673755c9442c05fc198e3ad2a91:18')">
                             </div>
                         </div>
                     </fieldset>
@@ -199,67 +217,60 @@
         </div>
     </div>
 
-    <div class="row" ng-if="vm.canViewInstructorDetails()">
+    <div class="row" *ngIf="canViewInstructorDetails()">
         <div class="col-md-12 col-sm-12">
             <fieldset class="scheduler-border">
-                <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].INSTRUCTOR_INFO}}">{{vm.vari[0].INSTRUCTOR_INFO}}</legend>
+                <legend class="scheduler-border" attr.title="{{vari[0].INSTRUCTOR_INFO}}">{{vari[0].INSTRUCTOR_INFO}}</legend>
                 <div class="col-md-4 col-sm-12">
                     <fieldset class="scheduler-border">
-                        <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].CLASS_BUDGET_COSTS }}">{{vm.vari[0].CLASS_BUDGET_COSTS}}</legend>
+                        <legend class="scheduler-border" attr.title="{{vari[0].CLASS_BUDGET_COSTS }}">{{vari[0].CLASS_BUDGET_COSTS}}</legend>
                         <div class="row">
                             <div class="col-md-10 col-sm-10">
-                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].BUDGET}}" >{{vm.vari[0].BUDGET}}</label>
-                                <input type="text" validate-number  class="form-control" ng-model="vm.record.courseBudget"
-                                    ng-change="vm.valChanged()" ng-disabled ="vm.isTmClassReadOnly()" ng-focus="vm.helpModalListener(vm.vari[0].BUDGET, 'Class_Budget_Costs_GB', 'ac480904191ed84cef84886c89fce5dbef2ab673755c9442c05fc198e3ad2a91:19')">
+                                <label class="wrap-lablel" attr.title="{{vari[0].BUDGET}}" >{{vari[0].BUDGET}}</label>
+                                <input type="text" validateNumber  class="form-control" [(ngModel)]="record.courseBudget"
+                                    (ngModelChange)="valChanged()" [disabled] ="isTmClassReadOnly()" (focus)="helpModalListener(vari[0].BUDGET, 'Class_Budget_Costs_GB', 'ac480904191ed84cef84886c89fce5dbef2ab673755c9442c05fc198e3ad2a91:19')">
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-md-10 col-sm-10">
-                                <label >{{vm.vari[0].BUDGET_APPROVED}}</label>
-                                <!-- <div id="budgetApprovedChkBox" dx-check-box="{value: undefined, onValueChanged: checkBoxToggled}"
-                                    ng-model="vm.record.budgetApproved"></div> -->
-                                <input type="checkbox" ng-model="vm.record.budgetApproved" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.valChanged()" ng-disabled ="vm.isTmClassReadOnly()" ng-focus="vm.helpModalListener(vm.vari[0].BUDGET_APPROVED, 'Class_Budget_Costs_GB', 'ac480904191ed84cef84886c89fce5dbef2ab673755c9442c05fc198e3ad2a91:20')">
+                                <label >{{vari[0].BUDGET_APPROVED}}</label>
+                                <input type="checkbox" [(ngModel)]="record.budgetApproved" tipTrueFalseValue trueValue ="T" falseValue ="F" (ngModelChange)="valChanged()" [disabled] ="isTmClassReadOnly()" (focus)="helpModalListener(vari[0].BUDGET_APPROVED, 'Class_Budget_Costs_GB', 'ac480904191ed84cef84886c89fce5dbef2ab673755c9442c05fc198e3ad2a91:20')">
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-md-10 col-sm-10">
-                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ACTUAL_COST}}" >{{vm.vari[0].ACTUAL_COST}}</label>
-                                <input type="text" validate-number  class="form-control" ng-model="vm.record.actualCost"
-                                    ng-change="vm.valChanged()" ng-disabled ="vm.isTmClassReadOnly()" ng-focus="vm.helpModalListener(vm.vari[0].ACTUAL_COST, 'Class_Budget_Costs_GB', 'ac480904191ed84cef84886c89fce5dbef2ab673755c9442c05fc198e3ad2a91:21')">
+                                <label class="wrap-lablel" attr.title="{{vari[0].ACTUAL_COST}}" >{{vari[0].ACTUAL_COST}}</label>
+                                <input type="text" validateNumber  class="form-control" [(ngModel)]="record.actualCost"
+                                    (ngModelChange)="valChanged()" [disabled] ="isTmClassReadOnly()" (focus)="helpModalListener(vari[0].ACTUAL_COST, 'Class_Budget_Costs_GB', 'ac480904191ed84cef84886c89fce5dbef2ab673755c9442c05fc198e3ad2a91:21')">
                             </div>
                         </div>
                     </fieldset>
                 </div>
                 <div class="col-md-4 col-sm-12">
                     <fieldset class="scheduler-border">
-                        <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].SURVEY }}">{{vm.vari[0].SURVEY}}</legend>
+                        <legend class="scheduler-border" attr.title="{{vari[0].SURVEY }}">{{vari[0].SURVEY}}</legend>
                         <div class="row">
                             <div class="col-md-10 col-sm-10">
-                                <label >{{vm.vari[0].SURVEY_REQUIRED}}</label>
-                                <!-- <div id="surveyReqChkBox" dx-check-box="{value: undefined, onValueChanged: checkBoxToggled}"
-                                    ng-model="vm.record.surveyReq"></div> -->
-                                <input type="checkbox" ng-model="vm.record.surveyReq" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.valChanged()" ng-disabled ="vm.isTmClassReadOnly()" ng-focus="vm.helpModalListener(vm.vari[0].SURVEY_REQUIRED, 'Survey_Required', 'ac480904191ed84cef84886c89fce5dbef2ab673755c9442c05fc198e3ad2a91:22')">
+                                <label >{{vari[0].SURVEY_REQUIRED}}</label>
+                                <input type="checkbox" [(ngModel)]="record.surveyReq" tipTrueFalseValue trueValue ="T" falseValue ="F" (ngModelChange)="valChanged()" [disabled] ="isTmClassReadOnly()" (focus)="helpModalListener(vari[0].SURVEY_REQUIRED, 'Survey_Required', 'ac480904191ed84cef84886c89fce5dbef2ab673755c9442c05fc198e3ad2a91:22')">
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-md-10 col-sm-10">
-                                <label >{{vm.vari[0].FOLLOW_UP_SURVEY_REQ }}</label>
-                                <!-- <div id="followupSurveyReqChkBox" dx-check-box="{value: undefined, onValueChanged: checkBoxToggled}"
-                                    ng-model="vm.record.followupSurveyReq"></div> -->
-                                <input type="checkbox" ng-model="vm.record.followupSurveyReq" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.valChanged()" ng-disabled="vm.record.surveyReq != 'T' || vm.isTmClassReadOnly()" ng-focus="vm.helpModalListener(vm.vari[0].FOLLOW_UP_SURVEY_REQ, 'Follow_Up_Survey_Req', 'ac480904191ed84cef84886c89fce5dbef2ab673755c9442c05fc198e3ad2a91:23')">
+                                <label >{{vari[0].FOLLOW_UP_SURVEY_REQ }}</label>
+                                <input type="checkbox" [(ngModel)]="record.followupSurveyReq" tipTrueFalseValue trueValue ="T" falseValue ="F" (ngModelChange)="valChanged()" [disabled]="record.surveyReq != 'T' || isTmClassReadOnly()" (focus)="helpModalListener(vari[0].FOLLOW_UP_SURVEY_REQ, 'Follow_Up_Survey_Req', 'ac480904191ed84cef84886c89fce5dbef2ab673755c9442c05fc198e3ad2a91:23')">
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-md-10 col-sm-10">
-                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].FOLLOWUP_FREQUENCY}}" >{{vm.vari[0].FOLLOWUP_FREQUENCY}}</label>
-                                <!-- <input type="text" maxlength="30" class="form-control" ng-model="vm.record.surveyFreq" readonly> -->
+                                <label class="wrap-lablel" attr.title="{{vari[0].FOLLOWUP_FREQUENCY}}" >{{vari[0].FOLLOWUP_FREQUENCY}}</label>
                                 <select class="form-control" 
-                                    ng-model="vm.record.surveyFreq" 
-                                    ng-class="{'required-field': vm.domain.tmSetup.surveyFreqValidate == 'V'}"
-                                    ng-change="vm.valChanged()"
-                                    ng-options="x for x in vm.domain.followUpFrequencyList"
-                                    ng-disabled="vm.record.surveyReq != 'T' || vm.record.followupSurveyReq != 'T' || vm.isTmClassReadOnly() || vm.domain.tmSetup.surveyFreqValidate == 'D'" ng-focus="vm.helpModalListener(vm.vari[0].FOLLOWUP_FREQUENCY, 'Follow_Up_Frequency', 'ac480904191ed84cef84886c89fce5dbef2ab673755c9442c05fc198e3ad2a91:24')">
-                                    <option value="" ></option>
+                                    [(ngModel)]="record.surveyFreq" 
+                                    [ngClass]="{'required-field': domain.tmSetup.surveyFreqValidate == 'V'}"
+                                    (ngModelChange)="valChanged()"
+                                    [disabled]="record.surveyReq != 'T' || record.followupSurveyReq != 'T' || isTmClassReadOnly() || domain.tmSetup.surveyFreqValidate == 'D'" 
+                                    (focus)="helpModalListener(vari[0].FOLLOWUP_FREQUENCY, 'Follow_Up_Frequency', 'ac480904191ed84cef84886c89fce5dbef2ab673755c9442c05fc198e3ad2a91:24')">
+                                    <option *ngFor="let option of domain.followUpFrequencyList" [ngValue]="option">{{option}}</option>
                                 </select>
                             </div>
                         </div>
@@ -267,60 +278,79 @@
                 </div>
                 <div class="col-md-4 col-sm-12">
                     <fieldset class="scheduler-border">
-                        <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].REVISION }}">{{vm.vari[0].REVISION}}</legend>
+                        <legend class="scheduler-border" attr.title="{{vari[0].REVISION }}">{{vari[0].REVISION}}</legend>
                         <div class="row">
                             <div class="col-md-5 col-sm-5">
-                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REVISION}}" >{{vm.vari[0].REVISION}}</label>
-                                <input type="text" maxlength="30" class="form-control" ng-model="vm.record.revision" readonly name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].REVISION, 'Revision', 'ac480904191ed84cef84886c89fce5dbef2ab673755c9442c05fc198e3ad2a91:25')">
+                                <label class="wrap-lablel" attr.title="{{vari[0].REVISION}}" >{{vari[0].REVISION}}</label>
+                                <input type="text" maxlength="30" class="form-control" [(ngModel)]="record.revision" readonly name="none" autocomplete="off" (focus)="helpModalListener(vari[0].REVISION, 'Revision', 'ac480904191ed84cef84886c89fce5dbef2ab673755c9442c05fc198e3ad2a91:25')">
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-md-5 col-sm-5">
-                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_REVISED}}" >{{vm.vari[0].DATE_REVISED}}</label>
-                                <input type="date" maxlength="30" class="form-control" ng-model="vm.record.dateModified" readonly ng-focus="vm.helpModalListener(vm.vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', 'ac480904191ed84cef84886c89fce5dbef2ab673755c9442c05fc198e3ad2a91:26')">
+                                <label class="wrap-lablel" attr.title="{{vari[0].DATE_REVISED}}" >{{vari[0].DATE_REVISED}}</label>
+                                <tip-date-field
+                                    readOnly="true"
+                                    [(value)]="record.dateModified"
+                                    type="date"
+                                    className="form-control"
+                                    (onFocusIn)="helpModalListener(vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', 'ac480904191ed84cef84886c89fce5dbef2ab673755c9442c05fc198e3ad2a91:26')">
+                                </tip-date-field>
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-md-5 col-sm-5">
-                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REVISED_BY}}" >{{vm.vari[0].REVISED_BY}}</label>
-                                <input type="text" maxlength="8" class="form-control" ng-model="vm.record.whoModified" readonly name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', 'ac480904191ed84cef84886c89fce5dbef2ab673755c9442c05fc198e3ad2a91:27')">
+                                <label class="wrap-lablel" attr.title="{{vari[0].REVISED_BY}}" >{{vari[0].REVISED_BY}}</label>
+                                <input type="text" maxlength="8" class="form-control" [(ngModel)]="record.whoModified" readonly name="none" autocomplete="off" (focus)="helpModalListener(vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', 'ac480904191ed84cef84886c89fce5dbef2ab673755c9442c05fc198e3ad2a91:27')">
                             </div>
                         </div>
                     </fieldset>
                 </div>
                 <div class="row">
                     <div class="col-md-3 col-sm-4">
-                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_COMPLETED}}" >{{vm.vari[0].DATE_COMPLETED}}</label>
-                        <input type="date" class="form-control" ng-model="vm.record.dateCompleted" ng-change="vm.valChanged()" ng-disabled ="vm.isTmClassReadOnly()" ng-focus="vm.helpModalListener(vm.vari[0].DATE_COMPLETED, 'Date_Completed', 'ac480904191ed84cef84886c89fce5dbef2ab673755c9442c05fc198e3ad2a91:28')">
+                        <label class="wrap-lablel" attr.title="{{vari[0].DATE_COMPLETED}}" >{{vari[0].DATE_COMPLETED}}</label>
+                        <tip-date-field
+                            [readOnly]="isTmClassReadOnly()"
+                            [(value)]="record.dateCompleted"
+                            (onValueChanged)="valChanged()"
+                            min="1900-01-01"
+                            max="9999-12-31"
+                            type="date"
+                            showMessageInModal="true"
+                            className="form-control"
+                            (onFocusIn)="helpModalListener(vari[0].DATE_COMPLETED, 'Date_Completed', 'ac480904191ed84cef84886c89fce5dbef2ab673755c9442c05fc198e3ad2a91:28')">
+                        </tip-date-field>
                     </div>
                     <div class="pull-left" style="margin-top: 19px;">
-                        <label>{{vm.vari[0].UPDATE_PERSONNEL_TO_SKILL_REL}}</label>
-                        <!-- <div id="updatePersonnelToSkillRelChkBox" dx-check-box="{value: undefined, onValueChanged: checkBoxToggled}"
-                            ng-model="vm.record.updatePersonnelToSkillRel"></div> -->
-                        <input type="checkbox" ng-model="vm.record.updatePersonnelToSkillRel" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.valChanged()" ng-disabled ="vm.isUpdatePersonnelToSkillRelDisable(vm)" ng-focus="vm.helpModalListener(vm.vari[0].UPDATE_PERSONNEL_TO_SKILL_REL, 'Update_Personnel_to_Skill_Rel')">
+                        <label>{{vari[0].UPDATE_PERSONNEL_TO_SKILL_REL}}</label>
+                        <input type="checkbox" [(ngModel)]="record.updatePersonnelToSkillRel" tipTrueFalseValue trueValue ="T" falseValue ="F" (ngModelChange)="valChanged()" [disabled] ="isUpdatePersonnelToSkillRelDisable(vm)" (focus)="helpModalListener(vari[0].UPDATE_PERSONNEL_TO_SKILL_REL, 'Update_Personnel_to_Skill_Rel')">
                     </div>
                     <div class="col-md-3 col-sm-4" style="margin-top: 19px;">
-                        <button class="btn btn-primary form-control" ng-click="vm.applyClicked()" 
-                            ng-disabled="vm.isApplyButtonDisable()">{{vm.vari[0].APPLY}}</button>
+                        <button class="btn btn-primary form-control" (click)="applyClicked()" 
+                            [disabled]="isApplyButtonDisable()">{{vari[0].APPLY}}</button>
                     </div>
                 </div>
             </fieldset>
         </div>
     </div>
-    <div class="row" ng-if="vm.canViewInstructorDetails()">
+    <div class="row" *ngIf="canViewInstructorDetails()">
         <div class="col-md-12 col-sm-12">
             <fieldset class="scheduler-border">
-                <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].INSTRUCTOR_COMMENTS}}">{{vm.vari[0].INSTRUCTOR_COMMENTS}}</legend>
+                <legend class="scheduler-border" attr.title="{{vari[0].INSTRUCTOR_COMMENTS}}">{{vari[0].INSTRUCTOR_COMMENTS}}</legend>
                 <div class="row">
                     <div class="col-md-12 col-sm-11">
-                        <div id="instructorCommentsContainer" dx-html-editor="vm.getEditorConfigForRemarks()"></div>
+                        <dx-html-editor #instructorCommentsContainer
+                            [(value)]="record.instructorComments" 
+                            [readOnly]="isTmClassReadOnly()">
+                        </dx-html-editor>
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-md-12 col-sm-11" style="height:24px;">
-                        <attachmentbar class="dropdown" settings="vm.instructorCommentsAttachSettings" save-parent="vm.instructorCommentsAttachments(attachmentGrp)"
-                            ng-disabled="vm.userViewOnly">
-                        </attachmentbar>
+                        <tip-attachment-bar #instructorCommentsAttachment
+                            [vari]="vari"
+                            [(settings)]="instructorCommentsAttachSettings"
+                            (saveAttachmentGrp)="instructorCommentsAttachmentSaveEvent($event)">
+                        </tip-attachment-bar>
                     </div>
                 </div>
             </fieldset>
@@ -328,37 +358,22 @@
     </div>
 </div>
 
-<div class="modal" id="warningMessTmClass" tabindex="-1" role="dialog" data-backdrop="static">
-    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
-        <div class="modal-content">
-            <div class="modal-body">
-                {{vm.warningMessage}}
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn-sm btn-primary" data-dismiss="modal" ng-click="warningMessOkClick()">{{vm.vari[0].OK}}</button>
-            </div>
-        </div>
-    </div>
-</div>
 <div class="modal" id="reasonForRevisionId" tabindex="-1" role="dialog" data-backdrop="static">
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
         <div class="modal-content">
             <div class="modal-body">
-                <label>{{vm.vari[0].REASON_FOR_REVISION}}</label>
-                <input type="text" class="form-control" maxlength="48" ng-model="vm.reasonModified">
+                <label>{{vari[0].REASON_FOR_REVISION}}</label>
+                <input type="text" class="form-control" maxlength="48" [(ngModel)]="reasonModified">
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn-sm btn-primary" data-dismiss="modal" ng-click="vm.reasonForRevisionOkClick()">{{vm.vari[0].OK}}</button>
+                <button type="button" class="btn-sm btn-primary" data-dismiss="modal" (click)="reasonForRevisionOkClick()">{{vari[0].OK}}</button>
             </div>
         </div>
     </div>
 </div>
 
-<tiploginidfindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.findFormLoaded.tiploginidfindform"></tiploginidfindform>
-<tipskilllevelfindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.findFormLoaded.tipskilllevelfindform"></tipskilllevelfindform>
-<tipcoursetemplatefindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.findFormLoaded.tipcoursetemplatefindform"></tipcoursetemplatefindform>
-<tippersonnelidfindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.findFormLoaded.tippersonnelidfindform"></tippersonnelidfindform>
-<tipinfodrilldownform lang='vm.vari[0]' pagescope='vm' ng-if="vm.findFormLoaded.infoDrillDown"></tipinfodrilldownform>
-
-
-
+<tip-login-id-find-form *ngIf="loginIdFindForm.componentLoaded"[lang]="vari[0]"  (onOkClicked)="loginIdFindFormGridClickOK($event)"></tip-login-id-find-form>
+<tip-skill-level-find-form *ngIf="skillLevelFindForm.componentLoaded" [lang]="vari[0]" [moduleType]="'TM'" (onOkClicked)="skillLevelFindFormGridClickOK($event)"></tip-skill-level-find-form>
+<tip-course-template-find-form *ngIf="courseTemplateFindForm.componentLoaded" [lang]="vari[0]" (onOkClicked)="courseTemplateFindFormGridClickOK($event)"></tip-course-template-find-form>
+<tip-personnel-id-find-form *ngIf="personnelIdFindForm.componentLoaded" [lang]="vari[0]" (onOkClicked)="personnelIdFindFormGridClickOK($event)"></tip-personnel-id-find-form>
+<tip-info-drill-down *ngIf="infoDrillDown.componentLoaded" [lang]="vari[0]"></tip-info-drill-down>

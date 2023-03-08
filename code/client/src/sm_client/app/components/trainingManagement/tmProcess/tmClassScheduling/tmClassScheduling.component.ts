@@ -17,6 +17,7 @@ import { showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { TmTrainingClassHist } from 'src/sm_client/app/common/dataservice/domain/tmTrainingClassHist.model';
 import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
 import { TmClassHistRequestDTO } from 'src/sm_client/app/common/dataservice/dto/tmClassHistRequestDTO.model';
+import { TmClassScheduleDTO } from 'src/sm_client/app/common/dataservice/dto/tmClassScheduleDTO.model';
 
 @Component({
     selector: 'tm-class-scheduling',
@@ -47,7 +48,7 @@ export class TmClassSchedulingComponent extends TmClassSchedulingCommonControlle
         this.tmTrainingClassAuditGenericName = GRID_CONTAINERS_GENERIC_NAMES.TM_TRAINING_CLASS_AUDI_GRID_GENERIC_NAME;
         this.domain.allAttachmentBars = [];
         if (!this.domain.startMs) {
-            this.domain.startMs = this.tipSharedService.dataService.getStartMs();
+            this.domain.startMs = this.tipSharedService.angularDataService.getStartMs();
         }
         this.getSetupParams();
         this.loadTmPwAdmin();
@@ -312,7 +313,7 @@ export class TmClassSchedulingComponent extends TmClassSchedulingCommonControlle
     deleteSegment() {
         let params = {
             "isNew":              false,
-            "tmClassScheduleDTO": this.domain.currentSelectedRecord,
+            "tmClassScheduleDTO": this.domain.currentSelectedRecord as TmClassScheduleDTO,
             "businessUnit":       this.userData.businessUnit,
             "isClassUpdated":     true
         };
@@ -352,7 +353,7 @@ export class TmClassSchedulingComponent extends TmClassSchedulingCommonControlle
     reactivateSegment() {
         let params = {
             "isNew":              false,
-            "tmClassScheduleDTO": this.domain.currentSelectedRecord,
+            "tmClassScheduleDTO": this.domain.currentSelectedRecord as TmClassScheduleDTO,
             "businessUnit":       this.userData.businessUnit,
             "isClassUpdated":     true
         };
@@ -435,19 +436,6 @@ export class TmClassSchedulingComponent extends TmClassSchedulingCommonControlle
     allowNext () {
         return (this.domain.currentGridResults && this.domain.saveDataDisable && this.domain.currentRecordIndex < (this.domain.currentGridResults.length - 1)) ? true : false;
     }
-
-    // isScreenReadOnly() {
-    //     let isReadOnly = false;
-    //     if (this.domain.accessType != 'E' || !this.domain.currentSelectedRecord || this.domain.currentSelectedRecord.RStatus != 'A' || this.domain.currentSelectedRecord.businessUnit != this.userData.businessUnit) {
-    //         isReadOnly = true;
-    //     }
-    //     ////need to check screen specific access type
-    //     if ((this.name === 'tmClass' && this.domain.classAccessType != 'E') || (this.name === 'tmScheduling' && this.domain.schedulingAccessType != 'E')) {
-    //         isReadOnly = true;
-    //     }
-
-    //     return isReadOnly;
-    // }
 
     getSetupParams() {
         let params = {

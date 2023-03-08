@@ -9,16 +9,25 @@ import { TmPwadmin } from 'src/sm_client/app/common/dataservice/domain/tmPwadmin
 import { GDepartments } from 'src/sm_client/app/common/dataservice/domain/gDepartments.model';
 import { QueryRequestDTO } from 'src/sm_client/app/common/dataservice/dto/queryRequestDTO.model';
 import { TipAttachmentBarComponent } from '../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { TmClassScheduleDTO } from 'src/sm_client/app/common/dataservice/dto/tmClassScheduleDTO.model';
 
 export type TmClassSchedulingDomainEventTypes = DOMAIN_EVENT_TYPES;
+
+type DateTypes = 'plannedStartDate' | 'plannedEndDate' | 'dateCompleted' | 'dateModified';
+export interface TmClassScheduleRecord extends Omit<TmClassScheduleDTO, DateTypes> {
+    'plannedStartDate'?: Date | string;
+    'plannedEndDate'?: Date | string;
+    'dateCompleted'?: Date | string;
+    'dateModified'?: Date | string;
+}
 @Injectable({
     providedIn: 'root',
 })
 export class TmClassSchedulingDomain extends EventQueueService<TmClassSchedulingDomainEventTypes, any> implements DomainInterface {
     businessUnit: string;
-    originalGridData: any[];
-    currentGridResults: any[];
-    currentSelectedRecord: any;
+    originalGridData: TmClassScheduleRecord[];
+    currentGridResults: TmClassScheduleRecord[];
+    currentSelectedRecord: TmClassScheduleRecord;
     currentRecordIndex: number;
     gridSettings: any;
     buIndependent: boolean;
@@ -30,16 +39,23 @@ export class TmClassSchedulingDomain extends EventQueueService<TmClassScheduling
     saveDataDisable: boolean;
     lastQuery: QueryRequestDTO;
     addCol: {[key: string]: QueryBuilderField;};
-    startMs: any;
+    startMs: number;
     tmSetup: TmSetup;
     tmPwadmin: TmPwadmin;
     qfQuery: QueryBuilderQueryType;
 
     //
-    originalRecord: any;
-    deptNumList: any[];
+    originalRecord: TmClassScheduleRecord;
+    deptNumList: string[];
     allAttachmentBars: TipAttachmentBarComponent[];
     active: boolean;
+    accessType: string;
+    classAccessType: string;
+    schedulingAccessType: string;
+    skillLevelList: import("c:/TipGit/iframe/src/sm_client/app/common/dataservice/domain/gInspSkillLevel.model").GInspSkillLevel[];
+    trainingMethodList: string[];
+    roomSetupList: string[];
+    followUpFrequencyList: string[];
     
     constructor () {
         super();
@@ -78,27 +94,27 @@ export class TmClassSchedulingDomain extends EventQueueService<TmClassScheduling
     //     this.newRecord = false;
     // }
 
-    getOriginalGridData(): any[] {
+    getOriginalGridData(): TmClassScheduleRecord[] {
         return this.originalGridData;
     }
 
-    setOriginalGridData(originalGridData: any[]): void {
+    setOriginalGridData(originalGridData: TmClassScheduleRecord[]): void {
         this.originalGridData = originalGridData;
     }
 
-    getCurrentGridResults(): any[] {
+    getCurrentGridResults(): TmClassScheduleRecord[] {
         return this.currentGridResults;
     }
 
-    setCurrentGridResults(currentGridResults: any[]): void {
+    setCurrentGridResults(currentGridResults: TmClassScheduleRecord[]): void {
         this.currentGridResults = currentGridResults;
     }
 
-    getCurrentSelectedRecord(): any {
+    getCurrentSelectedRecord(): TmClassScheduleRecord {
         return this.currentSelectedRecord;
     }
 
-    setCurrentSelectedRecord(currentSelectedRecord: any) {
+    setCurrentSelectedRecord(currentSelectedRecord: TmClassScheduleRecord) {
         this.currentSelectedRecord = currentSelectedRecord ?? {};
     }
 
@@ -158,7 +174,7 @@ export class TmClassSchedulingDomain extends EventQueueService<TmClassScheduling
         return this.menuAccessKey;
     }
 
-    getNewRecord(userData: any): any {
+    getNewRecord(userData: any): TmClassScheduleRecord {
         return {
         };
     }

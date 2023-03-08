@@ -7,6 +7,8 @@ import { TmClassSchedulingComponent } from "./tmClassScheduling.component";
 import { DxHtmlEditorModule } from "devextreme-angular";
 import { TipAttachmentBarModule } from "../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
 import { GridModule } from "../../../tipBasicComponents/grid/grid.module";
+import { TmClassModule } from "./tmClass/tmClass.module";
+import { ClassSchedulingListModule } from "./classSchedulingList/classSchedulingList.module";
 
 @NgModule({
     imports: [
@@ -15,6 +17,8 @@ import { GridModule } from "../../../tipBasicComponents/grid/grid.module";
         GridModule,
         DxHtmlEditorModule,
         TipAttachmentBarModule,
+        ClassSchedulingListModule,
+        TmClassModule,
         UIRouterModule.forChild({
           states: [tmClassSchedulingState]
         }),
