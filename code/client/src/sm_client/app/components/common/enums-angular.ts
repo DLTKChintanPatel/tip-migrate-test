@@ -1311,6 +1311,14 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
 
   SUPPLIER_RECOVERY_GRID_CONTAINER = 'gridContainer',
   SUPPLIER_RECOVERY_GRID_GENERIC_NAME = 'supplierrecovery',
+
+  //RI Audit Trail
+  RI_IDENT_AUDIT_GRID_CONTAINER = "riIdentAuditGridContainer",
+  RI_IDENT_AUDIT_GENERIC_NAME = "riIdentAuditGenericName",
+
+  // RI Transaction Audit constants
+  RI_TRANSACT_AUDIT_GRID_CONTAINER = "riTransactAuditGridContainer",
+  RI_TRANSACT_AUDIT_GENERIC_NAME = "riTransactAuditGenericName",
 }
 
 export enum FIND_FORM_USE_CASES {

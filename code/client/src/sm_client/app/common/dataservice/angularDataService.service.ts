@@ -2314,6 +2314,11 @@ import { PartStatusResponseDTO } from './dto/partStatusResponseDTO.model';
 import { UpdateAssociatedInventoriesRequestDTO } from './dto/updateAssociatedInventoriesRequestDTO.model';
 import { UpdateSiRecordTotalQtyRequestDTO } from './dto/updateSiRecordTotalQtyRequestDTO.model';
 import { RiSkipLotRequestDTO } from './dto/riSkipLotRequestDTO.model';
+import { RiRecordAuditListRequestDTO } from './dto/riRecordAuditListRequestDTO.model';
+import { RiRecordAuditListResponseDTO } from './dto/riRecordAuditListResponseDTO.model';
+import { RiTransactHistListResponseDTO } from './dto/riTransactHistListResponseDTO.model';
+import { RiTransactHistListRequestDTO } from './dto/riTransactHistListRequestDTO.model';
+import { AssociatedInventoryRequestDTO } from './dto/associatedInventoryRequestDTO.model';
 
 
 const HTTP = new WeakMap();
@@ -10015,6 +10020,17 @@ export class AngularDataService {
         return this.doPut<RIIdentificationRecordDTO>("ri/skipRiInspect", params);
     }
 
+    getRiRecordAuditList(params: RiRecordAuditListRequestDTO) {
+        return this.doPut<RiRecordAuditListResponseDTO>('ri/getRiRecordAuditList', params);
+    }
+
+    getRiTransactHistList(params: RiTransactHistListRequestDTO) {
+        return this.doPut<RiTransactHistListResponseDTO>('ri/getRiTransactHistList', params);
+    }
+
+    getAssociatedInventories(params: AssociatedInventoryRequestDTO) {
+        return this.doPut<AssociatedInventoryResponseDTO>("ri/getAssociatedInventories", params);
+    }
 
 }
 
