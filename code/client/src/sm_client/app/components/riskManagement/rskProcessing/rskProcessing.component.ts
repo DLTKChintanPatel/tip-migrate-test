@@ -24,7 +24,7 @@ import { LoadLayoutRequestDTO } from 'src/sm_client/app/common/dataservice/dto/l
 import { RskCreateOrUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/rskCreateOrUpdateRequestDTO.model';
 import { RskRecord } from 'src/sm_client/app/common/dataservice/domain/rskRecord.model';
 import { AssigneeRecordDataDTO } from 'src/sm_client/app/common/dataservice/dto/assigneeRecordDataDTO.model';
-import { isNullOrEmpty, objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { NcBaseDTO } from 'src/sm_client/app/common/dataservice/dto/ncBaseDTO.model';
 import { MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
 import { SaveLayoutRequestDTO } from 'src/sm_client/app/common/dataservice/dto/saveLayoutRequestDTO.model';

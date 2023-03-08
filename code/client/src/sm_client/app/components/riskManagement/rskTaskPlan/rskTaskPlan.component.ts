@@ -499,16 +499,6 @@ export class RskTaskPlanComponent extends RiskManagementCommonController impleme
         this.createCa(this.rskTaskPlanRecordsForCaGrid.getGridInstance().getSelectedRowsData());
     }
 
-    // TODO: We may remove createLinkedCaCallback() method
-    // createLinkedCaCallback(caRecord, selectedLetters): void {
-    //     this.rskTaskPlanRecordsForCaList.forEach(item => item.caNumber = caRecord.caNumber);
-    //     this.saveTaskPlans().then(success => {
-    //         if (success) {
-    //             this.uiRouter.stateService.go('app.correctiveaction.caidentification', { "casn": caRecord.casn, "caReturnState": this.uiRouter.globals.current.name });
-    //         }
-    //     });
-    // }
-
     // TODO: Check why recieved "rows" are not used in createCa() method
     createCa(rows: RskTaskPlanDTO[]): void {
         let propertyMap: Map<string, string> = new Map([
