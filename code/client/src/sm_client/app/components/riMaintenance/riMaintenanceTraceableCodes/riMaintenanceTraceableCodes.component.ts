@@ -242,7 +242,7 @@ export class ReceivingInspectionTraceableCodes extends  RiMaintenanceCommonContr
     }
 
     updateTraceFromHost() {
-        let datagrid = this.dataGrid.getGridInstance();
+        let datagrid = this.dataGrid?.getGridInstance();
         if (datagrid) {
             datagrid.columnOption('dateCode', 'allowEditing', !this.domain.riIdentRec.trace.dateFromHost);
             datagrid.columnOption('lotCode', 'allowEditing', !this.domain.riIdentRec.trace.lotFromHost);
