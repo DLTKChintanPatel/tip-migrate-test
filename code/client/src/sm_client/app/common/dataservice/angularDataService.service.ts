@@ -10043,6 +10043,8 @@ export class AngularDataService {
 
     saveOrUpdateSecurityGroup(params: SecurityGroupSaveRequestDTO) {
         return this.doPut<SecurityGroupSaveResponseDTO>("securityGroup/saveOrUpdate", params);
+    }
+    
     fmeSaveMemo(params: FmeSaveMemoRequestDTO) {
         return this.doPut<FmeSaveMemoResponseDTO>('fme/saveMemo', params).pipe(map(response => response.body));
     }
