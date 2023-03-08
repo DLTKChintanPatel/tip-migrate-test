@@ -15,6 +15,8 @@ import { GetAgentMaintenanceGridColumnsRequestDTO } from "src/sm_client/app/comm
 import lodash from "lodash";
 import { GRID_CONTAINERS_GENERIC_NAMES } from "src/sm_client/app/components/common/enums-angular";
 import CustomStore from "devextreme/data/custom_store";
+import { AgentInfoDTO } from "src/sm_client/app/common/dataservice/dto/agentInfoDTO.model";
+import { objectIsEmpty } from "src/sm_client/app/utils/objectUtils";
 
 
 @Component({
@@ -23,27 +25,26 @@ import CustomStore from "devextreme/data/custom_store";
 })
 export class MaintainenceComponent extends BusinessUnitLaborDataSyncCommonController implements OnInit, AfterViewInit, OnDestroy {
     
-    interfaceServer: any;
-    queryData: any;
-    agentGrids: any;
-    agentMaintenanceGrid: any;
-    arrayOfGridColumns: any;
-    agentParentGrids: any;
-    paginatedGridDataSource: any;
-    editedGridRows: any;
-    gridAgentMaintenanceContainer: any;;
-    gridAgentMaintenanceConfig: TipGridConfig<any>;
-    agentGridDataBackup: any;
-    boundType: any;
-    gridLabel: any;
-    basicGridContainerName: any;
+    interfaceServer: string[] = [];
+    queryData: AgentInfoDTO;
+    agentGrids: {grid: string}[] = [];
+    agentMaintenanceGrid: Map<string,any>;
+    arrayOfGridColumns: Map<string,any>;
+    agentParentGrids: {grid: string}[] = [];
+    paginatedGridDataSource: Map<string, CustomStore>;
+    editedGridRows: Map<string, number>;
+    gridAgentMaintenanceContainer: Map<string, string>;
+    gridAgentMaintenanceConfig: Map<string, TipGridConfig<any>>;
+    boundType: string;
+    gridLabel: Map<string, string>;
+    basicGridContainerName: string;
     showPendingRecords: boolean;
     showSentRecords: boolean;
     showTimeoutsRecords: boolean;
     showErrorRecords: boolean;
-    agentStatFilter: any;
+    agentStatFilter: {fieldName: string, fieldType: string}[] = [];
     agentStatSort: any;
-    totalCountList: any;
+    totalCountList: Map<string, number>;
     allSelected: boolean;
     gridHelper: GridHelper;
 
@@ -58,10 +59,10 @@ export class MaintainenceComponent extends BusinessUnitLaborDataSyncCommonContro
         this.userData = this.dataService.getUser().getUserData();
         this.interfaceServer = [];
         this.queryData = this.domain.agentData ? lodash.cloneDeep(this.domain.agentData) : {};
-        this.gridLabel = [];
-        this.totalCountList = {};
+        this.gridLabel = new Map();
+        this.totalCountList = new Map();
         this.allSelected = false;
-        this.editedGridRows = [];
+        this.editedGridRows = new Map();
         this.getActiveRecords();
         this.agentStatFilter = [];
         this.agentStatSort = null;
@@ -71,12 +72,14 @@ export class MaintainenceComponent extends BusinessUnitLaborDataSyncCommonContro
         this.showTimeoutsRecords = false;
         this.showErrorRecords = true;
         this.basicGridContainerName = GRID_CONTAINERS_GENERIC_NAMES.GRID_AGENT_MAINTENANCE_CONTAINER;
+    
+    }
+    ngAfterViewInit(): void {
+        this.gridHelper = new GridHelper(this.tipSharedService.dataService, "eventViewerEmailRecordGridContainerexternalClockData", 
+        "eventViewerEmailRecordGenericNameexternalClockData", this.gridComponent.getGridInstance());
         this.getAgentGridComponents();
         this.initializeGridPaginatedDataSource();
         this.getAgentMaintenanceGridColumns(this.vari[0]);
-    }
-    ngAfterViewInit(): void {
-        this.gridHelper = new GridHelper(this.tipSharedService.dataService, "", "", this.gridComponent.getGridInstance());
     }
     ngOnDestroy(): void {
         super.onDestroy();
@@ -250,14 +253,13 @@ export class MaintainenceComponent extends BusinessUnitLaborDataSyncCommonContro
 
     getAgentGridComponents() {
         let agentType = this.queryData ? this.queryData.agentType : "";
-        this.agentMaintenanceGrid = {};
+        this.agentMaintenanceGrid = new Map();
         this.agentGrids = [];
         this.agentParentGrids = [];
-        this.gridAgentMaintenanceContainer = {};
-        this.gridAgentMaintenanceConfig = {};
-        this.paginatedGridDataSource = {};
-        this.arrayOfGridColumns = {};
-        this.agentGridDataBackup = {};
+        this.gridAgentMaintenanceContainer = new Map();
+        this.gridAgentMaintenanceConfig = new Map();
+        this.paginatedGridDataSource = new Map();
+        this.arrayOfGridColumns = new Map();
         this.boundType = this.getBoundType();
         let agent;
         switch (agentType) {
@@ -300,14 +302,14 @@ export class MaintainenceComponent extends BusinessUnitLaborDataSyncCommonContro
                 this.tipSharedService.messageDialogBoxAngularService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.refreshGrids();
-                this.editedGridRows = [];
+                this.editedGridRows.clear();
             }
         });
     }
 
     cancelAgentGridMaintenanceEdits() {
         this.refreshGrids();
-        this.editedGridRows = [];
+        this.editedGridRows.clear();
     }
 
     disableResendSelected() {
@@ -481,7 +483,7 @@ export class MaintainenceComponent extends BusinessUnitLaborDataSyncCommonContro
         for (let i = 0; i < this.agentParentGrids.length; i++) {
             this.paginatedGridDataSource[this.agentParentGrids[i].grid] = new CustomStore({
                 "load": (loadOptions) => {
-                    if (this.objectIsEmpty(this.queryData)) {
+                    if (objectIsEmpty(this.queryData)) {
                         return Promise.resolve({
                             "data":       [],
                             "totalCount": 0
@@ -563,7 +565,7 @@ export class MaintainenceComponent extends BusinessUnitLaborDataSyncCommonContro
                 };
             } else {
                 if (data.gridData) {
-                    this.editedGridRows = [];
+                    this.editedGridRows.clear();
                     let agentGridData = this.processGridData(data.gridData);
                     this.totalCountList[params.parentTable] = data.totalCount;
                     let dataSource = this.distributePaginatedAgentGridData(agentGridData);

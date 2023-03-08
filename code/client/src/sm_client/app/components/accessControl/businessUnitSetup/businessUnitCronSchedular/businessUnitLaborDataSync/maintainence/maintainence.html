@@ -53,11 +53,12 @@
             <label style="margin-top: 10px;">{{gridLabel[agent.grid]}}</label>
             <div>
                 <tip-grid-angular
-                [gridContainer]="gridAgentMaintenanceContainer[agent.grid]"
+                [gridContainer]="'eventViewerEmailRecordGridContainerexternalClockData'"
                 [gridConfig]="gridAgentMaintenanceConfig[agent.grid]"
-                [gridHelper]="gridHelper"
                 [results]="agentMaintenanceGrid[agent.grid]"
-                [lang]="vari[0]"  
+                [lang]="vari[0]"
+                [gridHelper]="gridHelper" 
+                [stateGenericName]="'eventViewerEmailRecordGenericNameexternalClockData'" 
                 >
                 </tip-grid-angular>
             </div>

@@ -14,6 +14,7 @@ import { BusinessUnitRiRoutingsModule } from "./businessUnitRiRoutings/businessU
 import { BusinessUnitPoDetailModule } from "./businessUnitPoDetail/businessUnitPoDetail.module";
 import { BusinessUnitLaborDataSyncModule } from "./businessUnitLaborDataSync/BusinessUnitLaborDataSync.module";
 import { BusinessUnitLetterDistributionModule } from "./BusinessUnitLetterDistribution/businessUnitLetterDistribution.module";
+import { BusinessUnitEmailIntegrationModule } from "./businessUnitEmailIntegration/businessUnitEmailIntegration.module";
 
 
 
@@ -28,6 +29,7 @@ import { BusinessUnitLetterDistributionModule } from "./BusinessUnitLetterDistri
         BusinessUnitSrMonthlyResultModule,
         BusinessUnitPoDetailModule,
         BusinessUnitLaborDataSyncModule,
+        BusinessUnitEmailIntegrationModule,
         BusinessUnitLetterDistributionModule,
         UIRouterModule.forChild({
             states: [

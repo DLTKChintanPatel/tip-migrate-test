@@ -1,0 +1,198 @@
+import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
+import lodash from "lodash";
+import { AgentsInfoRequestDTO } from "src/sm_client/app/common/dataservice/dto/agentsInfoRequestDTO.model";
+import { SmtpConnectionTestRequestDTO } from "src/sm_client/app/common/dataservice/dto/smtpConnectionTestRequestDTO.model";
+import { LoginIdFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.component";
+import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
+import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
+import { BusinessUnitSetupDomain } from "../../../businessUnitSetup.domain";
+import { BusinessUnitEmailIntegrationDomain } from "../businessUnitEmailIntegration.domain";
+import { BusinessUnitEmailIntegrationCommonController } from "../businessUnitEmailIntegrationCommon.controller";
+import { EmailIntegrationSmtpConfigurationService } from "./emailntegrationSmtpConfiguration.service";
+
+
+@Component({
+    selector: 'email-integration-smtp-configuration',
+    templateUrl: './emailntegrationSmtpConfiguration.html',
+})
+export class EmailIntegrationSmtpConfigurationComponent extends BusinessUnitEmailIntegrationCommonController
+ implements OnInit, OnDestroy {
+
+    recordEdited: boolean;
+    TEmailOptions: any;
+    queryData: any;
+    agentInfoListEmail: any;
+    OriginalTEmailOptions: any;
+    agentServerList: any;
+    adminLoginId: string;
+    agentServer: any;
+    screenIsViewOnly: boolean;
+
+    // loginIdFindForm = new LazyLoadedChildHelper<LoginIdFindFormComponent>();
+    // @ViewChild(LoginIdFindFormComponent) setLoginIdFindFormInit(element: LoginIdFindFormComponent) {
+    //     this.loginIdFindForm.componentSetter(element);
+    // }
+    
+
+    constructor(private emailIntegrationSmtpConfigurationService: EmailIntegrationSmtpConfigurationService, 
+        public domain: BusinessUnitEmailIntegrationDomain, public businessSetupDomain: BusinessUnitSetupDomain,
+        tipSharedService: TipSharedService) {
+           super("emailIntegrationSmtpConfiguration", domain, businessSetupDomain, tipSharedService);
+       }
+
+
+    ngOnInit(): void {
+        super.onInit();
+    
+
+        this.agentServer = null;
+        this.agentServerList = [];
+        this.agentInfoListEmail = {};
+        this.TEmailOptions = {};
+
+        this.subscribeToEventQueueService( this.businessSetupDomain, 'RECORD_CHANGED', () => {
+            this.getAgentDetailForEmail();
+        });
+
+        this.getAgentDetailForEmail();
+        this.getAgentServerList();
+        if (this.businessSetupDomain.accessType != "E") {
+            this.screenIsViewOnly = true;
+        } else {
+            this.screenIsViewOnly = false;
+        }
+    }
+    ngOnDestroy(): void {
+        super.onDestroy();
+    }
+
+    valueChanged() {
+        this.recordEdited = true;
+    }
+
+    showWarningMessage(msg) {
+        return this.tipSharedService.messageDialogBoxAngularService.show(this.getVariMessage(msg), this.enums.MESSAGE_DIALOG_BOX.OK);
+    }
+
+    async saveScheduleData() {
+        if (await this.validateLoginId()) {
+            let agentOptionsJson = {};
+            this.TEmailOptions.SMTPUseTLS = this.TFtoBoolean(this.TEmailOptions.SMTPUseTLS);
+            this.TEmailOptions.SMTPUserAuth = this.TFtoBoolean(this.TEmailOptions.SMTPUserAuth);
+            agentOptionsJson["TEmailOptions.Data"] = lodash.cloneDeep(this.TEmailOptions);
+            let agentOptionsString = JSON.stringify(agentOptionsJson);
+            let params = {
+                "agentStatusPk":  this.queryData.agentStatusPk,
+                "businessUnit":   this.businessSetupDomain.currentBuRecord.businessUnit,
+                "agentOptions":   agentOptionsString,
+                "updateSchedule": true,
+                "updateOptions":  false,
+                "agentServer":    this.agentInfoListEmail.agentServer
+            };
+            this.emailIntegrationSmtpConfigurationService.saveAgentsInfo(params)
+                .subscribe(data => {
+                    if (data.message) {
+                        this.showWarningMessage(data.message);
+                    } else {
+                        this.recordEdited = false;
+                        this.queryData = lodash.cloneDeep(data.agentInfo);
+                        this.agentInfoListEmail = lodash.cloneDeep(data.agentInfo);
+                        this.TEmailOptions = lodash.cloneDeep(data.agentInfo.agentOptions['TEmailOptions.Data']);
+                        this.OriginalTEmailOptions = lodash.cloneDeep(data.agentInfo.agentOptions['TEmailOptions.Data']);
+                        this.TEmailOptions.SMTPUseTLS = this.booleanToTF(this.TEmailOptions.SMTPUseTLS);
+                        this.TEmailOptions.SMTPUserAuth = this.booleanToTF(this.TEmailOptions.SMTPUserAuth);
+                    }
+                });
+        }
+    }
+
+    cancelSaving() {
+        this.recordEdited = false;
+        this.TEmailOptions = lodash.cloneDeep(this.OriginalTEmailOptions);
+        this.agentInfoListEmail = lodash.cloneDeep(this.queryData);
+        this.TEmailOptions.SMTPUseTLS = this.booleanToTF(this.TEmailOptions.SMTPUseTLS);
+        this.TEmailOptions.SMTPUserAuth = this.booleanToTF(this.TEmailOptions.SMTPUserAuth);
+    }
+
+    getAgentServerList() {
+        this.dataService.getAgentServers().then(data => {
+            if (data.agentServers) {
+                this.agentServerList = data.agentServers;
+                this.agentServerList.sort();
+            } else {
+                this.agentServerList = [];
+            }
+        });
+    }
+
+    getAgentDetailForEmail() {
+        let params: AgentsInfoRequestDTO = {
+            "businessUnit":  this.businessSetupDomain.currentBuRecord.businessUnit,
+            "agentType":     "EMAIL",
+            "interfaceType": "CRONS"
+        };
+        this.emailIntegrationSmtpConfigurationService.getAgentDetail(params).subscribe(data => {
+            let p = 1;
+            if (data.agentInfoList && data.agentInfoList.length > 0) {
+                this.agentInfoListEmail = lodash.cloneDeep(data.agentInfoList[0]);
+                this.queryData = lodash.cloneDeep(data.agentInfoList[0]);
+                this.TEmailOptions = lodash.cloneDeep(data.agentInfoList[0].agentOptions['TEmailOptions.Data']);
+                this.OriginalTEmailOptions = lodash.cloneDeep(data.agentInfoList[0].agentOptions['TEmailOptions.Data']);
+                this.TEmailOptions.SMTPUseTLS = this.booleanToTF(this.TEmailOptions.SMTPUseTLS);
+                this.TEmailOptions.SMTPUserAuth = this.booleanToTF(this.TEmailOptions.SMTPUserAuth);
+            } else {
+                this.agentInfoListEmail = {};
+                this.TEmailOptions = {};
+            }
+        });
+    }
+
+    lookupAssignedTo() {
+        // this.loginIdFindForm.loadComponent().then(element => {
+        //     element.showFindForm();
+        // })
+    }
+
+    loginIdFindFormGridClickOK(rows) {
+        this.adminLoginId = rows[0].loginId;
+        this.TEmailOptions.AdminLoginId = rows[0].loginId;
+        this.valueChanged();
+    }
+
+    async validateLoginId() {
+        if (this.TEmailOptions.AdminLoginId) {
+            let params = {
+                "loginId": this.TEmailOptions.AdminLoginId,
+            };
+            let data = await firstValueFrom(this.emailIntegrationSmtpConfigurationService.validateAssignToData(params, true));
+            if (data) {
+                if (data.message) {
+                    let warningMessage = this.getVariMessage(data.message);
+                    this.tipSharedService.messageDialogBoxAngularService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    return false;
+                } else {
+                    return true;
+                }
+            }
+        } else {
+            return true;
+        }
+    }
+
+    testConnection() {
+        let params: SmtpConnectionTestRequestDTO = {
+            "smtpServer":   this.TEmailOptions.SMTPServer,
+            "smtpPort":     this.TEmailOptions.SMTPPort,
+            "smtpUsername": this.TEmailOptions.SMTPUserName,
+            "smtpPassword": this.TEmailOptions.SMTPPwd,
+            "smtpUserAuth": this.TFtoBoolean(this.TEmailOptions.SMTPUserAuth),
+            "smtpUseTls":   this.TFtoBoolean(this.TEmailOptions.SMTPUseTLS),
+        };
+        this.emailIntegrationSmtpConfigurationService.testSMTPConnection(params)
+            .subscribe(data => {
+                this.showWarningMessage(data.message);
+            });
+    }
+
+}

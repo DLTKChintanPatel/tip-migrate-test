@@ -53,7 +53,7 @@ export class BusinessUnitSrMonthlyResultCommonController extends BaseComponentCo
                 } else {
                     this.domain.agentData = {};
                 }
-                this.domain.dispatchEvent('INITIALIZE_LABOR_DATA_SYNC_CRON');
+                this.domain.dispatchEvent('INITIALIZE_SR_MONTHLY_RESULT_CRON');
             });
     }
 
@@ -62,12 +62,12 @@ export class BusinessUnitSrMonthlyResultCommonController extends BaseComponentCo
     }
 
     saveChanges(): void {
-        this.domain.dispatchEvent('SAVE_LABOR_DATA_SYNC_CHANGES');
+        this.domain.dispatchEvent('SAVE_SR_MONTHLY_RESULT_CHANGES');
     }
 
     cancelChanges(): void {
         this.domain.recordEdited = false;
-        this.domain.dispatchEvent('CANCEL_LABOR_DATA_SYNC_CHANGES');
+        this.domain.dispatchEvent('CANCEL_SR_MONTHLY_RESULT_CHANGES');
     }
 
     showWarningMessage(message: string): Promise<string> {

@@ -1312,6 +1312,11 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   //Interface Configuration Maintenance container
   GRID_AGENT_MAINTENANCE_CONTAINER = 'gridAgentMaintenanceContainer',
 
+  // Email Integration Event Viewer
+  EVENT_VIEWER_EMAIL_RECORD_GRID_CONTAINER = 'eventViewerEmailRecordGridContainer',
+  EVENT_VIEWER_EMAIL_RECORD_GENERIC_NAME = 'eventViewerEmailRecordGenericName',
+
+
 }
 
 export enum FIND_FORM_USE_CASES {

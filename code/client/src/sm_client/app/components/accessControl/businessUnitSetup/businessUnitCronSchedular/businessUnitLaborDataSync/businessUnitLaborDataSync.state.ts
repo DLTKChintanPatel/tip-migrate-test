@@ -5,4 +5,5 @@ export const businessUnitLaborDataSyncState : Ng2StateDeclaration = {
     name: 'app.accesscontrol.businessunitsetup.businessunitcronscheduler.businessunitlabordatasync',
     url: '/businessunitlabordatasync',
     component: BusinessUnitLaborDataSyncComponent,
+    
 }

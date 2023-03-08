@@ -1,17 +1,15 @@
 import { Component, OnInit, AfterViewInit, OnDestroy, ViewChild } from "@angular/core";
-import angular from "angular";
 import lodash from "lodash";
 import { FindSupplierRequestDTO } from "src/sm_client/app/common/dataservice/dto/findSupplierRequestDTO.model";
 import { SrCategoryListRequestDTO } from "src/sm_client/app/common/dataservice/dto/srCategoryListRequestDTO.model";
 import { UpdateAgentStatusViewRequestDTO } from "src/sm_client/app/common/dataservice/dto/updateAgentStatusViewRequestDTO.model";
-import { openCommodityFindForm } from "src/sm_client/app/components/common/commodityFindForm/commodityFindForm.controller";
 import { CommodityFindFormComponent, CommodityFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/commodityFindForm/commodityFindForm.component";
 import { PartNumberFindFormComponent, PartNumberFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.component";
 import { SupplierFindFormComponent, SupplierFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/supplierFindForm/supplierFindForm.component";
 import { openPartNumberFindForm } from "src/sm_client/app/components/common/partNumberFindForm/partNumberFindForm.controller";
-import { openSupplierFindForm } from "src/sm_client/app/components/common/supplierFindForm/supplierFindForm.controller";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+import { isObjectNullOrEmpty } from "src/sm_client/app/utils/objectUtils";
 import { BusinessUnitSetupDomain } from "../../../businessUnitSetup.domain";
 import { BusinessUnitSrMonthlyResultDomain } from "../businessUnitSrMonthlyResult.domain";
 import { BusinessUnitSrMonthlyResultService } from "../businessUnitSrMonthlyResult.service";
@@ -40,6 +38,9 @@ export class CalculateSrComponent extends BusinessUnitSrMonthlyResultCommonContr
     endYYYY: number;
     endMM: number;
     srCategoryList: any;
+    interfaceDBType: string[];
+    recordIsEdited: boolean;
+    interfaceProfiles: any[];
 
     partNumberFindForm = new LazyLoadedChildHelper<PartNumberFindFormComponent>();
     @ViewChild(PartNumberFindFormComponent) set partNumberFindFormInit(element: PartNumberFindFormComponent) {
@@ -62,18 +63,37 @@ export class CalculateSrComponent extends BusinessUnitSrMonthlyResultCommonContr
             super("calculateSr", businessUnitSrMonthlyResultService, domain, businessSetupDomain, tipSharedService);
     }
     ngOnInit(): void {
-        throw new Error("Method not implemented.");
+        super.onInit();
+        this.queryData = lodash.cloneDeep(this.domain.agentData);
+        this.interfaceDBType = [ "Oracle", "MSSQL" ];
+        this.recordIsEdited = false;
+        this.interfaceProfiles = [] ;
+        this.TSrMonthlyResultOptions = {};
+       
+        this.subscribeToEventQueueService(this.domain, 'CANCEL_SR_MONTHLY_RESULT_CHANGES', () => {
+            this.activate();
+        });
+        this.subscribeToEventQueueService(this.domain, 'SAVE_SR_MONTHLY_RESULT_CHANGES', () => {
+            this.saveScheduleData();
+        });
+        this.subscribeToEventQueueService(this.domain, 'INITIALIZE_SR_MONTHLY_RESULT_CRON', () => {
+            this.activate();
+        });
+        // this.activate();
+        this.getSRCategoryList();
     }
     ngAfterViewInit(): void {
-        throw new Error("Method not implemented.");
+        
     }
     ngOnDestroy(): void {
-        throw new Error("Method not implemented.");
+         super.onDestroy();
     }
 
     activate() {
         this.queryData = this.domain.agentData;
-        this.TSrMonthlyResultOptions = lodash.cloneDeep(this.domain.agentData.agentOptions['TSRMnthRsltOptions.Data']);
+        this.TSrMonthlyResultOptions = !isObjectNullOrEmpty(this.domain.agentData) ?
+        lodash.get(this.domain.agentData.agentOptions, "tSRMnthRsltOptions", {}) : {}; 
+        // this.TSrMonthlyResultOptions = lodash.cloneDeep(this.domain.agentData.agentOptions['tSRMnthRsltOptions']);
         this.TSrMonthlyResultOptions.SupplierNum = this.TSrMonthlyResultOptions.SupplierNum === "" || !this.TSrMonthlyResultOptions.SupplierNum ?  '<ALL>' : this.TSrMonthlyResultOptions.SupplierNum;
         this.TSrMonthlyResultOptions.PartNum = this.TSrMonthlyResultOptions.PartNum === "" || !this.TSrMonthlyResultOptions.PartNum ?  '<ALL>' : this.TSrMonthlyResultOptions.PartNum;
         this.TSrMonthlyResultOptions.CommCode = this.TSrMonthlyResultOptions.CommCode === "" || !this.TSrMonthlyResultOptions.CommCode ?  '<ALL>' : this.TSrMonthlyResultOptions.CommCode;
@@ -81,7 +101,7 @@ export class CalculateSrComponent extends BusinessUnitSrMonthlyResultCommonContr
         this.TSrMonthlyResultOptions.SRCategory_Partnbr = this.TSrMonthlyResultOptions.SRCategory_Partnbr === "" || !this.TSrMonthlyResultOptions.SRCategory_Partnbr ?  '<ALL>' : this.TSrMonthlyResultOptions.SRCategory_Partnbr;
         this.TSrMonthlyResultOptions.SRCategory_CommRef = this.TSrMonthlyResultOptions.SRCategory_CommRef === "" || !this.TSrMonthlyResultOptions.SRCategory_CommRef ?  '<ALL>' : this.TSrMonthlyResultOptions.SRCategory_CommRef;
         this.TSrMonthlyResultOptions.SiteCode = this.TSrMonthlyResultOptions.SiteCode === "" || !this.TSrMonthlyResultOptions.SiteCode ?  '<ALL>' : this.TSrMonthlyResultOptions.SiteCode;
-        this.CalcTypeSet = this.TSrMonthlyResultOptions.CalcTypeSet;
+        this.CalcTypeSet = lodash.get(this.TSrMonthlyResultOptions, "CalcTypeSet", "");
         if (this.CalcTypeSet.includes("ctVendor")) {
             this.isBySupplier = true;
         }
@@ -146,30 +166,30 @@ export class CalculateSrComponent extends BusinessUnitSrMonthlyResultCommonContr
             return;
         }
         let agentOptionsJson = {};
-        agentOptionsJson["TSRMnthRsltOptions.Data"] = lodash.cloneDeep(this.TSrMonthlyResultOptions);
-        agentOptionsJson["TSRMnthRsltOptions.Data"].SupplierNum = this.TSrMonthlyResultOptions.SupplierNum === '<ALL>' ?  '' : this.TSrMonthlyResultOptions.SupplierNum;
-        agentOptionsJson["TSRMnthRsltOptions.Data"].PartNum = this.TSrMonthlyResultOptions.PartNum === '<ALL>' ?  '' : this.TSrMonthlyResultOptions.PartNum;
-        agentOptionsJson["TSRMnthRsltOptions.Data"].CommCode = this.TSrMonthlyResultOptions.CommCode === '<ALL>' ?  '' : this.TSrMonthlyResultOptions.CommCode;
-        agentOptionsJson["TSRMnthRsltOptions.Data"].SRCategory = this.TSrMonthlyResultOptions.SRCategory === '<ALL>' ?  '' : this.TSrMonthlyResultOptions.SRCategory;
-        agentOptionsJson["TSRMnthRsltOptions.Data"].SiteCode = this.TSrMonthlyResultOptions.SiteCode === '<ALL>' ?  '' : this.TSrMonthlyResultOptions.SiteCode;
-        agentOptionsJson["TSRMnthRsltOptions.Data"].CalcTypeSet = "[";
+        agentOptionsJson["tSRMnthRsltOptions"] = lodash.cloneDeep(this.TSrMonthlyResultOptions);
+        agentOptionsJson["tSRMnthRsltOptions"].SupplierNum = this.TSrMonthlyResultOptions.SupplierNum === '<ALL>' ?  '' : this.TSrMonthlyResultOptions.SupplierNum;
+        agentOptionsJson["tSRMnthRsltOptions"].PartNum = this.TSrMonthlyResultOptions.PartNum === '<ALL>' ?  '' : this.TSrMonthlyResultOptions.PartNum;
+        agentOptionsJson["tSRMnthRsltOptions"].CommCode = this.TSrMonthlyResultOptions.CommCode === '<ALL>' ?  '' : this.TSrMonthlyResultOptions.CommCode;
+        agentOptionsJson["tSRMnthRsltOptions"].SRCategory = this.TSrMonthlyResultOptions.SRCategory === '<ALL>' ?  '' : this.TSrMonthlyResultOptions.SRCategory;
+        agentOptionsJson["tSRMnthRsltOptions"].SiteCode = this.TSrMonthlyResultOptions.SiteCode === '<ALL>' ?  '' : this.TSrMonthlyResultOptions.SiteCode;
+        agentOptionsJson["tSRMnthRsltOptions"].CalcTypeSet = "[";
         if (this.isBySupplier) {
-            agentOptionsJson["TSRMnthRsltOptions.Data"].CalcTypeSet += "ctVendor";
+            agentOptionsJson["tSRMnthRsltOptions"].CalcTypeSet += "ctVendor";
         }
         if (this.isByPartNumber) {
-            agentOptionsJson["TSRMnthRsltOptions.Data"].CalcTypeSet += ",ctPartNumber";
+            agentOptionsJson["tSRMnthRsltOptions"].CalcTypeSet += ",ctPartNumber";
         }
         if (this.isByCommodityCode) {
-            agentOptionsJson["TSRMnthRsltOptions.Data"].CalcTypeSet += ",ctCommRef";
+            agentOptionsJson["tSRMnthRsltOptions"].CalcTypeSet += ",ctCommRef";
         }
-        agentOptionsJson["TSRMnthRsltOptions.Data"].CalcTypeSet += "]";
+        agentOptionsJson["tSRMnthRsltOptions"].CalcTypeSet += "]";
         if (this.TSrMonthlyResultOptions.MonthBtns == "trbSpecific") {
-            agentOptionsJson["TSRMnthRsltOptions.Data"].MM = this.startMM.toString();
-            agentOptionsJson["TSRMnthRsltOptions.Data"].YYYY = this.startYYYY.toString();
-            agentOptionsJson["TSRMnthRsltOptions.Data"].PeriodPerRun = this.periodPerRun;
+            agentOptionsJson["tSRMnthRsltOptions"].MM = this.startMM.toString();
+            agentOptionsJson["tSRMnthRsltOptions"].YYYY = this.startYYYY.toString();
+            agentOptionsJson["tSRMnthRsltOptions"].PeriodPerRun = this.periodPerRun;
         }
         if (this.TSrMonthlyResultOptions.MonthBtns == "trbPrevious") {
-            agentOptionsJson["TSRMnthRsltOptions.Data"].PeriodPerRun = this.periodPerRun;
+            agentOptionsJson["tSRMnthRsltOptions"].PeriodPerRun = this.periodPerRun;
         }
         if (this.TSrMonthlyResultOptions.MonthBtns == "trbRange") {
             let startMM = ("0" + this.startMM).slice(-2);
@@ -177,8 +197,8 @@ export class CalculateSrComponent extends BusinessUnitSrMonthlyResultCommonContr
             let endMM = ("0" + this.endMM).slice(-2);
             //this.endMM = ("0" + this.endMM).slice(-2);
 
-            agentOptionsJson["TSRMnthRsltOptions.Data"].DateGreater = this.endYYYY.toString() + "-" + endMM + "-30";
-            agentOptionsJson["TSRMnthRsltOptions.Data"].DateLess = this.startYYYY.toString() + "-" + startMM + "-30";
+            agentOptionsJson["tSRMnthRsltOptions"].DateGreater = this.endYYYY.toString() + "-" + endMM + "-30";
+            agentOptionsJson["tSRMnthRsltOptions"].DateLess = this.startYYYY.toString() + "-" + startMM + "-30";
         }
         let agentOptionsString = JSON.stringify(agentOptionsJson);
 
@@ -198,7 +218,8 @@ export class CalculateSrComponent extends BusinessUnitSrMonthlyResultCommonContr
                 } else {
                     this.domain.recordEdited = false;
                     this.domain.agentData = data.agentInfo ? data.agentInfo : {};
-                    this.TSrMonthlyResultOptions = lodash.cloneDeep(this.domain.agentData.agentOptions['TSRMnthRsltOptions.Data']);
+                    this.TSrMonthlyResultOptions = !isObjectNullOrEmpty(this.domain.agentData) ?
+                    lodash.get(this.domain.agentData.agentOptions, "tSRMnthRsltOptions", {}) : {}; 
                     this.queryData = lodash.cloneDeep(this.domain.agentData);
                 }
             });
@@ -224,7 +245,6 @@ export class CalculateSrComponent extends BusinessUnitSrMonthlyResultCommonContr
     }
 
     lookUpPartNumber() {
-        openPartNumberFindForm(this, false);
         
         this.partNumberFindForm.loadComponent().then(element => {
             element.showFindForm();

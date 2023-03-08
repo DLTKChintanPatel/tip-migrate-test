@@ -2281,6 +2281,11 @@ import { SmtpConnectionTestRequestDTO } from './dto/smtpConnectionTestRequestDTO
 import { SoapConnectionRequestDTO } from './dto/soapConnectionRequestDTO.model';
 import { TimeZoneListDTO } from './dto/timeZoneListDTO.model';
 import { VersionInfoResponse } from './dto/versionInfoResponse.model';
+import { UpdateHostOrganizationRequestDTO } from './dto/updateHostOrganizationRequestDTO.model';
+import { AgentsAdministrationSaveRequestDTO } from './dto/agentsAdministrationSaveRequestDTO.model';
+import { ResendErroredEmailRequest } from './dto/resendErroredEmailRequest.model';
+import { EmailMsgResponseDTO } from './dto/emailMsgResponseDTO.model';
+import { EmailMsgRequestDTO } from './dto/emailMsgRequestDTO.model';
 
 
 const HTTP = new WeakMap();
@@ -9864,6 +9869,30 @@ export class AngularDataService {
 
     getAgentInfo(params: UpdateAgentStatusViewRequestDTO) {
         return this.doPut<AgentInfoListResponseDTO>("interface/getAgentInfo", params);
+    }
+
+    getAgentsInfo(params: AgentsInfoRequestDTO) {
+        return this.doPut<AgentInfoListResponseDTO>('interface/getAgentsInfo', params);
+    }
+
+    updateHostOrganizationForAgents(params: UpdateHostOrganizationRequestDTO) {
+        return this.doPut<AgentInfoListResponseDTO>("interface/updateHostOrganizationForAgents", params);
+    }
+
+    fetchSoapMethodXml() {
+        return this.doPut<BaseDTO>('interface/fetchSoapMethodXml');
+    }
+
+    saveAgentsAdministrationInfo(params: AgentsAdministrationSaveRequestDTO) {
+        return this.doPut<BaseDTO>('interface/saveAgentsAdministrationInfo', params);
+    }
+
+    resendErroredEmail(params: ResendErroredEmailRequest) {
+        return this.doPut<EmailMsgResponseDTO>("interface/resendErroredEmail", params);
+    }
+
+    getEmailMsg(params: EmailMsgRequestDTO) {
+        return this.doPut<EmailMsgResponseDTO>("interface/getEmailMsg", params);
     }
 
 }

@@ -1,0 +1,27 @@
+import { CommonModule } from "@angular/common";
+import { NgModule } from "@angular/core";
+import { FormsModule } from "@angular/forms";
+import { UIRouterModule } from "@uirouter/angular";
+import { LoginIdFindFormModule } from "src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module";
+import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
+import { EmailIntegrationEventViewerComponent } from "./emailIntegrationEventViewer.component";
+import { emailIntegrationEventViewerState } from "./emailIntegrationEventViewer.state";
+
+
+
+@NgModule({
+    imports: [
+        CommonModule,
+        FormsModule,
+        GridModule,
+        LoginIdFindFormModule,
+        UIRouterModule.forChild({
+            states: [
+                emailIntegrationEventViewerState
+            ]
+        }),
+    ],
+    declarations: [ EmailIntegrationEventViewerComponent ]
+})
+
+export class EmailIntegrationEventViewerModule {};
