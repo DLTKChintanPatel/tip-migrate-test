@@ -36,9 +36,14 @@ import { SfeBatchToSerialNums } from "../../common/dataservice/dto/sfeBatchToSer
 import { TimeLapseOperationDataForAllBatchesResponseDTO } from "../../common/dataservice/dto/timeLapseOperationDataForAllBatchesResponseDTO.model";
 import { TimeLapseBatchSelectListRecordDTO } from "../../common/dataservice/dto/timeLapseBatchSelectListRecordDTO.model";
 import { GUiAssetSpecData } from "../../common/dataservice/domain/gUiAssetSpecData.model";
+import { CustomElementGetResponseDTO } from "../../common/dataservice/dto/customElementGetResponseDTO.model";
+import { SFEInstructionDataResponseDTO } from "../../common/dataservice/dto/sFEInstructionDataResponseDTO.model";
+import { SnAssetCustomData } from "../../common/dataservice/domain/snAssetCustomData.model";
+import { SFEClockOnValidationsResponseDTO } from "../../common/dataservice/dto/sfeClockOnValidationsResponseDTO.model";
 
 
-export type DmDomainEvents = "PROCESS_DM" | "BATCH_LOCKED" | "OP_STEP_READONLY_LOGIC_CHANGED" | "LOAD_OPERATIONS" | "LAUNCH_GROUP_MANAGEMENT" | "BATCH_RECORD_CANCELED"  | "SFE_RECORD_CHANGED";
+export type DmDomainEvents = "PROCESS_DM" | "BATCH_LOCKED" | "OP_STEP_READONLY_LOGIC_CHANGED" | "LOAD_OPERATIONS" 
+    | "LAUNCH_GROUP_MANAGEMENT" | "BATCH_RECORD_CANCELED"  | "SFE_RECORD_CHANGED" | "OPERATION_CHANGED";
 
 const TIC: WeakMap<any, any> = new WeakMap();
 
@@ -120,7 +125,7 @@ export class ShopFloorExecutionDomain extends EventQueueService<DmDomainEvents,a
     disableWOButtons: boolean;
     showGroupOp: any;
     ncData: any;
-    workOrderSerialNumbers: any[];
+    workOrderSerialNumbers: GSerialAssign[];
     preventionMessageForLessSerialInWoThenRequired: string;
     sfeClockState: SfeClock;
     serialNumbers: string[];
@@ -223,9 +228,19 @@ export class ShopFloorExecutionDomain extends EventQueueService<DmDomainEvents,a
     isTimeLapseElementInStep: boolean;
     timeLapseElementIndex: number;
     isNewBatch: boolean;
+    completingMultipleSteps: boolean;
     hasCustomElement: {moduleFk: number, moduleRev: number, moduleName: string};
     recordAssetGroupsGridData: GUiAssetSpecData[];
     sfeInstEnableCustomDataCapture: boolean;
+    customElementsAssociatedToTheGroupOp: CustomElementGetResponseDTO;
+    instructionDataList: Map<number, SFEInstructionDataResponseDTO>;
+    showSpecInstIdx: number;
+    scrapQty: number;
+    recordAssetSavedData: SnAssetCustomData[];
+    opChngEventBroadcastedFromOpSelChange: boolean;
+    clockOnValidationResponseForOpCompletion: SFEClockOnValidationsResponseDTO;
+    savedAttachmentGroupForCurrentOpStep: number;
+    scrapStatusBySerial: Map<string, boolean>;
     groupManagementCompleteBatchDeferred: (GroupManagementCompletionStatus) => void;
     singleStepCompletionPromise: (boolean) => void;
     
@@ -255,6 +270,7 @@ export class ShopFloorExecutionDomain extends EventQueueService<DmDomainEvents,a
     reassignFindFormSettings: any;
 
     allAttachmentBarComponents: TipAttachmentBarComponent[];
+    offClockOffWarn: boolean;
 
     constructor() {
         super();

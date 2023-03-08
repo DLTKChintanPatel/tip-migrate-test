@@ -574,6 +574,43 @@ export class ShopFloorExecutionService {
         return columns;
     }
 
+    getSkillLevelInfoGridColumns(lang: Map<string, string>): TipGridColumn[] {
+        let columns: TipGridColumn[] = [
+            {
+                "alignment": 'center',
+                "dataField": 'skillLevel',
+                "caption":   lang["SKILL_LEVEL"]
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'skillDesc',
+                "caption":   lang["SKILL_DESCRIPTION"]
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'skillCurrent',
+                "caption":   lang["SKILL_CURRENT"]
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'hasSkillObtained',
+                "caption":   lang["OBTAINED"]
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'hasSkillExpired',
+                "caption":   lang["EXPIRED"]
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'dateExpired',
+                "dataType":  'date',
+                "caption":   lang["DATE_EXPIRED"]
+            }
+        ];
+        return columns;
+    }
+
 
     getWitnessHistListGridColumns(lang: Map<string, string>): TipGridColumn[] {
         let columns: TipGridColumn[] = [
@@ -1800,7 +1837,7 @@ export class ShopFloorExecutionService {
     }
 
 
-    getSfeBatchPartialCompletionGridColumns(lang: Map<string, string>) {
+    getSfeBatchPartialCompletionGridColumns(lang: Map<string, string>): TipGridColumn[] {
         let columns: TipGridColumn[] = [
             {
                 "alignment":          "center",
@@ -1823,6 +1860,21 @@ export class ShopFloorExecutionService {
             },
         ];
 
+        return columns;
+    }
+
+    getSfeRequiredToolListingGridColumns(lang: Map<string, string>): TipGridColumn[] {
+        let columns: TipGridColumn[] = [
+            {
+                "alignment": 'center',
+                "dataField": 'assetName',
+                "caption":   lang["ASSET_NUMBER_ASSET_FAMILY"]
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'req_satisfied',
+                "caption":   lang["REQ_SATISFIED"]
+            } ];
         return columns;
     }
 

@@ -2307,6 +2307,7 @@ import { PurchasingDetailUpdateRequestDTO } from './dto/purchasingDetailUpdateRe
 import { PurchasingDetailAuditTrailResponseDTO } from './dto/purchasingDetailAuditTrailResponseDTO.model';
 import { InspectionPlanRequestDTO } from './dto/inspectionPlanRequestDTO.model';
 import { InspectionPlanResponseDTO } from './dto/inspectionPlanResponseDTO.model';
+import { ShopFloorWorkOrderItem } from '../../components/shopFloorExecution/shopFloorExecution.types';
 
 
 const HTTP = new WeakMap();
@@ -2324,7 +2325,7 @@ export class AngularDataService {
     mruMapLoaded: boolean = false;
     mruMap: Map<string, string[]>;
     //TODO: migration: Check the type
-    selectedWorkOrderData: GWorkOrders;
+    selectedWorkOrderData: ShopFloorWorkOrderItem;
     currentOperationInfo: any;
     originalOperationGridData: any[];
     sfeOperationQuickGridData: any[];

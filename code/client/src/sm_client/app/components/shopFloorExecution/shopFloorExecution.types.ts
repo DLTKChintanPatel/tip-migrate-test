@@ -18,6 +18,7 @@ import { TipBooleanType } from "../../types/tipBasicTypes";
 import { MachineRetrievalMethods } from "./shopFloorExecution.enums";
 import { SnTransactMaterialGridDataDTO } from "../../common/dataservice/dto/snTransactMaterialGridDataDTO.model";
 import { GLotTransactMaterialGridDataDTO } from "../../common/dataservice/dto/gLotTransactMaterialGridDataDTO.model";
+import { SfeBatchRecords } from "../../common/dataservice/domain/sfeBatchRecords.model";
 
 export type SfeListInfo<T> = {
     "queryType"?: string,
@@ -51,9 +52,14 @@ export interface ShopFloorWorkOrderStep extends WorkOrderOperationsResponseDTO {
 }
 
 export interface ShopFloorOperationInfo {
-    "woOperationStepRecord"?: ShopFloorWorkOrderStep;
-    "isOperationReadOnly"?: boolean;
-    "operation"?: GOperation;
+    woOperationStepRecord?: ShopFloorWorkOrderStep;
+    isOperationReadOnly?: boolean;
+    operation?: GOperation;
+    hasBeenOverridden?: boolean;
+    isOperationNotesReadOnly?: boolean;
+    isOperationEditable?: boolean;
+    overrideComments?: string;
+    overrideAttachmentGrp?: number;
 }
 
 export type ShopFloorWorkOrderItem = SfeWorkOrderDTO & SFETraceableItemDTO & {
@@ -79,6 +85,8 @@ export interface TimeLapseGridFetchInfo extends TimeLapseOperationDataRequestDTO
     timeLapseElemIdx?: number;
 }
 
+export type FailedValidation = {customElement: SfeTipQaUiElement, batchRecord: SfeBatchRecords};
+
 export type SfeTipQaUiElement = TipQaUiElement & {
     addedToCustomDTO: boolean;
     isReadOnlyOrig: boolean;
@@ -102,6 +110,8 @@ export type SfeTipQaUiElement = TipQaUiElement & {
     machineCapable?: TipBooleanType;
     selectedRowIndex?: number;
     disableStartTime?: boolean;
+    snSpecInstructionsPk?: number;
+    toleranceValidation?: string;
 }
 
 export type TransactMaterialGridData = SnTransactMaterialGridDataDTO & GLotTransactMaterialGridDataDTO & {
