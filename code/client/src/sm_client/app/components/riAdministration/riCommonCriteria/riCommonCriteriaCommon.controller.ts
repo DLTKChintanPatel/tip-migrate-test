@@ -2,7 +2,7 @@ import { MessageDialogBoxAngularService } from './../../messageDialogBoxAngular/
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import BaseComponentController from "../../baseComponent.controller"
 import { MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
-import { RiCommonCriteriaDomain } from './riCommonCriteria.domain';
+import { ExtendedRiCommCrit, RiCommonCriteriaDomain } from './riCommonCriteria.domain';
 import { RiCommCrit } from 'src/sm_client/app/common/dataservice/domain/riCommCrit.model';
 import { RiCommonCriteriaService } from './riCommonCriteria.service';
 import { RiCriteriaReqToolListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/riCriteriaReqToolListRequestDTO.model';
@@ -14,13 +14,16 @@ import { TipAttachmentBarComponent } from '../../tipBasicComponents/tip-attachme
 import $log from 'hlog';
 
 export class RiCommonCriteriaCommonController extends BaseComponentController {
+
     messageDialogBoxService: MessageDialogBoxAngularService
     displayToleranceWarning: boolean;
 
     constructor(public name: string, public domain: RiCommonCriteriaDomain, 
         public tipSharedService: TipSharedService, public riCommonCriteriaService: RiCommonCriteriaService) {
 		
-			super(name, tipSharedService.dataService, tipSharedService.uiRouter, domain, tipSharedService);
+        super(name, tipSharedService.dataService, tipSharedService.uiRouter, domain, tipSharedService);
+
+        this.messageDialogBoxService = tipSharedService.messageDialogBoxAngularService;
 
 	}
 
@@ -40,7 +43,7 @@ export class RiCommonCriteriaCommonController extends BaseComponentController {
         return data;
     }
 
-    getRequiredToolsGridList(record): void {
+    getRequiredToolsGridList(record: ExtendedRiCommCrit): void {
         let params: RiCriteriaReqToolListRequestDTO = {
             "critSn":       record.critSn,
             "critCode":     record.critCode,
@@ -69,7 +72,7 @@ export class RiCommonCriteriaCommonController extends BaseComponentController {
                 if (!this.domain.selectedListRow.critCode || this.domain.selectedListRow.critCode.trim() == '') {
                     this.warningMessage = this.vari[0].ENTER_CRIT_CODE_BEFORE_CONTINUING;
                     this.showOkWarningMessage(this.warningMessage).then(() => {
-						this.doFocus('#critCode');
+						this.doFocus('critCode');
 					})
                     return;
                 }
@@ -87,11 +90,11 @@ export class RiCommonCriteriaCommonController extends BaseComponentController {
         if (this.domain.selectedListRow.planCode == '1916' && !this.domain.selectedListRow.classification) {
             isValid = false;
             this.warningMessage = this.vari[0].ENTER_CLASSIFICATION_CODE;
-            focusId = '#classification';
+            focusId = 'classification';
         } else if (this.domain.selectedListRow.planCode == '1916' && !this.domain.selectedListRow.inspectionLevel) {
             isValid = false;
             this.warningMessage = this.vari[0].ENTER_INSPECTION_LEVEL;
-            focusId = '#inspectionLevel';
+            focusId = 'inspectionLevel';
         } else if (this.checkIfNoApplies()) {
 			this.warningMessage = this.vari[0].SPECIFY_APPLIES_TO_INSPECTION_TYPE;
             isValid = false;
@@ -108,12 +111,16 @@ export class RiCommonCriteriaCommonController extends BaseComponentController {
         } else if (this.domain.selectedListRow.preloadQtyType == 'S' && (!this.domain.selectedListRow.numberRowsPerPiece 
 					|| this.domain.selectedListRow.numberRowsPerPiece < 1)) {
 			this.warningMessage = this.getVariMessage('PLEASE_SPECIFY_THE_NUMBER_OF_ROWS_PER_PIECE');
-			focusId = '#numberRowsPerPiece';
+			focusId = 'numberRowsPerPiece';
             isValid = false;
         }
-		this.showOkWarningMessage(this.warningMessage).then(() => {
-			this.doFocus(focusId);
-		})
+        if(!isValid) {
+            this.showOkWarningMessage(this.warningMessage).then(() => {
+                if(focusId) {
+                    this.doFocus(focusId);
+                }
+            })
+        }
         return isValid;
     }
 

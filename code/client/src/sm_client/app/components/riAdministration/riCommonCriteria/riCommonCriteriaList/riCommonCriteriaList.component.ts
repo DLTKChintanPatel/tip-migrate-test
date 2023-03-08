@@ -12,6 +12,7 @@ import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
 import { TipGridDataSource } from '../../../tipBasicComponents/grid/gridDataSource.util';
 import { RiCommonCriteriaService } from '../riCommonCriteria.service';
 import lodash from 'lodash';
+import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../common/enums-angular';
 
 @Component({
 	selector: 'ri-common-criteria-list',
@@ -35,29 +36,12 @@ export class RiCommonCriteriaList extends RiCommonCriteriaCommonController imple
 		super("riCommonCriteriaList", domain, tipSharedService, riCommonCriteriaService);
 
 		this.userData = this.dataService.getUser().getUserData();
-
-
-
-		// $scope.$on( 'tip:logout', () => {
-		//     $log.info("riCommonCriteriaList tip:logout");
-		//     this.removeOrAddListeners(false);
-		//     var doLogout = this.cleanup("tip:logout");
-		//     if ( angular.isUndefined(doLogout) ) {
-		//         doLogout = true;
-		//     }
-		//     if (doLogout) {
-		//         this.logout(true);
-		//     } else {
-		//         this.springlogout();
-		//     }
-		// });
-
     }
 	
 	ngOnInit(): void {
 		super.onInit();
-        this.riCommonCriteriaListGridContainer = this.enums.RI_COMMON_CRIT_LIST_GRID_CONTAINER;
-        this.riCommonCriteriaListGenericName = this.enums.RI_COMMON_CRIT_LIST_GENERIC_NAME;
+        this.riCommonCriteriaListGridContainer = GRID_CONTAINERS_GENERIC_NAMES.RI_COMMON_CRIT_LIST_GRID_CONTAINER;
+        this.riCommonCriteriaListGenericName = GRID_CONTAINERS_GENERIC_NAMES.RI_COMMON_CRIT_LIST_GENERIC_NAME;
         this.riCommonCriteriaList = [];
         this.gridCanEdit = false;
         this.qyeryButton = false;

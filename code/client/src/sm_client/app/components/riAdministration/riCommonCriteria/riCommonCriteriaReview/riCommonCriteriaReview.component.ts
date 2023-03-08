@@ -43,9 +43,7 @@ export class RiCommonCriteriaReview extends  RiCommonCriteriaCommonController im
         this.dataLoading = true;
         if (this.domain.selectedListRow && this.domain.selectedListRow.riCommCritPk && this.domain.selectedListRow.riCommCritPk > 0) {
             this.dateApproved = this.dataService.dateToFrmtDateDetailed(this.domain.selectedListRow.dateApproved);
-            // if (this.domain.requiredToolsListNeedsLoading) {
             this.getRequiredToolsGridList(this.domain.selectedListRow);
-            // }
         }
         this.manageScreenAccess();
         setTimeout(  () => {
@@ -55,7 +53,6 @@ export class RiCommonCriteriaReview extends  RiCommonCriteriaCommonController im
 
     manageScreenAccess(): void {
         this.isScreenReadOnly = false;
-        // this.domain.createNewDisable = true
         this.domain.saveDataDisable = this.domain.modifiedCritRecord ? false : true;
         if (this.domain.accessType != "E" || this.domain.riSetup.reqCritApproval == "F" || !this.domain.selectedListRow || ( this.domain.selectedListRow && this.domain.selectedListRow.businessUnit != this.userData.businessUnit)) {
             this.isScreenReadOnly = true;
