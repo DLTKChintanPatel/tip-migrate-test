@@ -56,7 +56,7 @@
             <legend class="scheduler-border"> {{vari[0].COMMENTS}} </legend>
             <dx-html-editor #checkOutTransferCommentsContainer
                 [(value)]="domain.outToTransferInfo.commentsText"
-                [readOnly]='domain.byTransCommentEditable'>
+                [readOnly]='!domain.byTransCommentEditable'>
             </dx-html-editor>
         </fieldset>
     </div>

@@ -4,6 +4,7 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { DxHtmlEditorComponent } from "devextreme-angular";
 import dxTreeList from "devextreme/ui/tree_list";
+import moment from "moment";
 import { AcGtAccess } from "src/sm_client/app/common/dataservice/domain/acGtAccess.model";
 import { SecGrpRelListRequestDTO } from "src/sm_client/app/common/dataservice/dto/secGrpRelListRequestDTO.model";
 import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from "src/sm_client/app/components/common/enums-angular";
@@ -49,7 +50,7 @@ export class OutToTransferComponent extends CheckOutTransactionCommonController 
         this.currentCustomerFindFormField = '';
         this.domain.screenName = "OutToTransfer";
         this.domain.outToTransferInfo = {};
-        this.domain.outToTransferInfo.dateTransferOut = this.domain.transactionDate ? dateToFrmtDate(this.domain.transactionDate) : null;
+        this.domain.outToTransferInfo.dateTransferOut = this.domain.transactionDate ? new Date(this.domain.transactionDate).toString() : null;
         // this.loadAssetStatus();
         // this.domain.header.loginId = this.userData.loginId;
 

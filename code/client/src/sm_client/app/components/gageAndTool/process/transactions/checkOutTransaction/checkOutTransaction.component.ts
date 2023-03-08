@@ -28,7 +28,7 @@ import { TipTreeListComponent } from 'src/sm_client/app/components/tipBasicCompo
 import { TipTreeListColumn, TipTreeListConfig } from 'src/sm_client/app/components/tipBasicComponents/tip-tree-list/tip-tree-list.types';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { dateToFrmtDate, dateToFrmtDateDetailed, dateToFrmtDateDetailedWithoutAmPm, frmtDateToDateWithoutTime } from 'src/sm_client/app/utils/dateUtils';
+import { dateToFrmtDate, dateToFrmtDateDetailed, dateToFrmtDateDetailedWithoutAmPm, frmtDateToDate, frmtDateToDateWithoutTime } from 'src/sm_client/app/utils/dateUtils';
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { CheckOutTransactionDomain, GtTransactionOutResponseDTO, GtTransactionOutResponseDTOType, OriginalTreeListDataInterface } from './checkOutTransaction.domain';
@@ -495,7 +495,7 @@ export class CheckOutTransactionComponent extends CheckOutTransactionCommonContr
                         }
                         this.removeTransactionFromCheckOut();
                         if (data.body.dateSent && data.body.dateOfExpectedReturn) {
-                            this.domain.transactionDate = frmtDateToDateWithoutTime(data.body.dateSent);
+                            this.domain.transactionDate = frmtDateToDate(data.body.dateSent);
                             this.domain.dateOfExpectedReturn = frmtDateToDateWithoutTime(data.body.dateOfExpectedReturn);
                         }
                         this.resetScreenData(lodash.size(this.domain.originalTreeListData) > 0);

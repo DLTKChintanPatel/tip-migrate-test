@@ -97,6 +97,7 @@ export class OutByEmployeeComponent extends CheckOutTransactionCommonController 
     @ViewChild(WorkCenterFindFormComponent) set workCenterFindFormInit(component: WorkCenterFindFormComponent) {
         this.workCenterFindFormComponent.componentSetter(component);
     }
+
     constructor(public checkOutTransactionService: CheckOutTransactionService, public outByEmployeeService: OutByEmployeeService,
         public domain: CheckOutTransactionDomain, public tipSharedService: TipSharedService) {
         super("OutByEmployee", checkOutTransactionService, domain, tipSharedService);
@@ -185,7 +186,7 @@ export class OutByEmployeeComponent extends CheckOutTransactionCommonController 
     openFactoryFindFormModal(): void {
         // openFactoryFindForm(this);
         this.factoryFindFormComponent.loadComponent().then(component => {
-            component.showFindForm('GT', false);
+            component.showFindForm(/* 'GT', false */);
         });
     }
 
@@ -194,7 +195,7 @@ export class OutByEmployeeComponent extends CheckOutTransactionCommonController 
             this.domain.outByEmployeeInfo.factoryCode = data[0].factoryCode;
             // this.recordIsEdited();
         }
-        hideModal('#factoryQuery');
+        // hideModal('#factoryQuery');
     }
     factoryFindFormClickCancel(): void {
         hideModal('#factoryQuery');

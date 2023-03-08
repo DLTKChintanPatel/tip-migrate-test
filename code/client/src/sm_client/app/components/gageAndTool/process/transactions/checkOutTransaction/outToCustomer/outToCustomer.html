@@ -141,7 +141,7 @@
                         <label>{{vari[0].DATE_SENT}}</label>
                     </div>
                     <div class="col-sm-3">
-                        <input type="date" id="dateSent" class="form-control" [(ngModel)]="domain.outToCustomerInfo.dateOfShipperDocument"
+                        <input type="date" id="dateSent" class="form-control" [(ngModel)]="domain.outToCustomerInfo.dateSent"
                             (focus)="helpModalListener(vari[0].DATE_SENT, 'Date_Sent', '51ec4ec9c55be87313c8f91fba5c87d4f63f8d7dc623ece6fa7d7fd4f575a1c8:9')" >
                     </div>
                 </div>
@@ -169,7 +169,7 @@
             <legend class="scheduler-border"> {{vari[0].COMMENTS}} </legend>
             <dx-html-editor #checkOutCustomerCommentsContainer
                 [(value)]="domain.outToCustomerInfo.commentsText"
-                [readOnly]='domain.byCustCommentEditable'>
+                [readOnly]='!domain.byCustCommentEditable'>
             </dx-html-editor>
         </fieldset>
     </div>

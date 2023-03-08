@@ -169,7 +169,7 @@
             <legend class="scheduler-border"> {{vari[0].COMMENTS}} </legend>
             <dx-html-editor #checkOutEmployeeCommentsContainer
                 [(value)]="domain.outByEmployeeInfo.commentsText"
-                [readOnly]='domain.byEmpCommentEditable'>
+                [readOnly]='!domain.byEmpCommentEditable'>
             </dx-html-editor>
         </fieldset>
     </div>
@@ -177,12 +177,13 @@
 </div>
 
 <tip-factory-find-form [lang]="vari[0]" *ngIf="factoryFindFormComponent.componentLoaded" (onOkClicked)="factoryFindFormGridClickOK($event)"></tip-factory-find-form>
-<tiplocationfindform [lang]="vari[0]" *ngIf="locationFindFormComponent.componentLoaded" (onOkClicked)="locationFindFormGridClickOK($event)"></tiplocationfindform>
-<tipprojectfindform [lang]="vari[0]" *ngIf="projectFindFormComponent.componentLoaded" (onOkClicked)="projectFindFormGridClickOK($event)"></tipprojectfindform>
-<tipcontractfindform [lang]="vari[0]" *ngIf="contractFindFormComponent.componentLoaded" (onOkClicked)="contractFindFormGridClickOK($event)"></tipcontractfindform>
-<tipworkorderfindform [lang]="vari[0]" *ngIf="workOrderFindFormComponent.componentLoaded" (onOkClicked)="selectWorkOrderFind($event)"></tipworkorderfindform>
-<tipprogramfindform [lang]="vari[0]" *ngIf="programFindFormComponent.componentLoaded" (onOkClicked)="programFindFormGridClickOK($event)"></tipprogramfindform>
-<tipworkcenterfind [lang]="vari[0]" *ngIf="workCenterFindFormComponent.componentLoaded" (onOkClicked)="workCenterFindFormGridClickOK($event)"></tipworkcenterfind>
+<tip-location-find-form [lang]="vari[0]" *ngIf="locationFindFormComponent.componentLoaded" (onOkClicked)="locationFindFormGridClickOK($event)"></tip-location-find-form>
+<tip-project-find-form [lang]="vari[0]" *ngIf="projectFindFormComponent.componentLoaded" (onOkClicked)="projectFindFormGridClickOK($event)"></tip-project-find-form>
+<tip-contract-find-form [lang]="vari[0]" *ngIf="contractFindFormComponent.componentLoaded" (onOkClicked)="contractFindFormGridClickOK($event)"></tip-contract-find-form>
+<tip-work-order-find-form [lang]="vari[0]" *ngIf="workOrderFindFormComponent.componentLoaded" (onOkClicked)="selectWorkOrderFind($event)"></tip-work-order-find-form>
+<tip-program-find-form [lang]="vari[0]" *ngIf="programFindFormComponent.componentLoaded" (onOkClicked)="programFindFormGridClickOK($event)"></tip-program-find-form>
+<tip-work-center-find-form [lang]="vari[0]" *ngIf="workCenterFindFormComponent.componentLoaded" (onOkClicked)="workCenterFindFormGridClickOK($event)"></tip-work-center-find-form>
+<tip-download-file [vari]="vari"></tip-download-file>
 
 <!-- Audit Modal -->
 <div class="modal" id="employeeCheckedOutModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">

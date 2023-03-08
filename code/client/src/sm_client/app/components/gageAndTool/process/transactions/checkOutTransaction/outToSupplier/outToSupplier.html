@@ -47,10 +47,10 @@
                         <span class="required">*</span>
                     </div>
                     <div class="col-sm-8 has-feedback">
-                        <input type="text" id="supplier" class="form-control" capitalize="true" list="supplierMRUList" [(ngModel)]="domain.outToSupplierInfo.supplier" (blur)="updateSiteCode()" [disabled]="!domain.outToSupplierInfo.supplier"
+                        <input type="text" id="supplier" class="form-control" capitalize="true" list="supplierMRUList" [(ngModel)]="domain.outToSupplierInfo.supplier" (blur)="updateSiteCode()"
                             (focus)="helpModalListener(vari[0].SUPPLIER, 'Supplier', '019da1b402171ef4b6760b6e0335991c86cfd7589bc7a3a8e98dc9a48e6a8c7a:1')" >
                         <datalist id="supplierMRUList">
-                            <option *ngFor="supplierMRUData in supplierMRUValues" [value]="supplierMRUData">{{supplierMRUData}}</option>
+                            <option *ngFor="let supplierMRUData of supplierMRUValues" [value]="supplierMRUData">{{supplierMRUData}}</option>
                         </datalist>
                         <span (click)="showInfoDrilldownFrom(domain.outToSupplierInfo.supplier, vari[0].SUPPLIER, infoDrillDownSupplierType, domain.outToSupplierInfo.siteCode)" style="pointer-events: auto;cursor:pointer;left: calc(100% - 70px)" class="form-control-feedback"><i class="glyphicon glyphicon-info-sign"></i></span>
                         <span (click)="openSupplierFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);" class="form-control-feedback">
@@ -157,7 +157,7 @@
             <legend class="scheduler-border"> {{vari[0].COMMENTS}} </legend>
             <dx-html-editor #checkOutSupplierCommentsContainer
                 [(value)]="domain.outToSupplierInfo.commentsText"
-                [readOnly]='domain.bySuppCommentEditable'>
+                [readOnly]='!domain.bySuppCommentEditable'>
             </dx-html-editor>
         </fieldset>
     </div>
