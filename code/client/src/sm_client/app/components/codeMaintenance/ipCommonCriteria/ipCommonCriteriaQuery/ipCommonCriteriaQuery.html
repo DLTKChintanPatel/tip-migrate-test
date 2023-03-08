@@ -1,6 +1,7 @@
+<!-- --ignore-html-conversion -->
 <div role="tabpanel" class="tab-pane active" id="tab_identification">
     <div class="white-bk">
-        <div class="row" ng-keyup="$event.keyCode == 13 && queryOk()">
+        <div class="row" (keyup)="$event.keyCode == 13 && queryOk()">
             <div class="col-sm-7" >
                 <div class="row">
                     <div class="col-sm-6 form-group has-feedback">
@@ -186,23 +187,10 @@
     </div>
 </div>
 
-<!-- General warning model
-<div class="modal" id="ipCommonCriteriaQueryWarningMess" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
-    <div class="modal-dialog" role="document" style="margin-top: 160px;">
-        <div class="modal-content">
-            <div class="modal-body" style="white-space:pre-line;">
-                {{ipCommonCriteriaQueryWarningMessage}}
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" attr.title={{vari[0].OK}}><div class="fixed-length" style="width: 30px;" (click)="clickWarningOk()">{{vari[0].OK }}</div></button>
-            </div>
-        </div>
-    </div>
-</div> -->
 
 
-<tip-defect-location-find-form [lang]="vari[0]"  (onOkClicked)="defectLocationFindFormGridClickOK($event)"></tip-defect-location-find-form>
-<tip-login-id-find-form [lang]="vari[0]"  (onOkClicked)="loginIdFindFormGridClickOK($event)"></tip-login-id-find-form>
-<tip-skill-level-find-form [lang]="vari[0]" [moduleType]="'IP'" (onOkClicked)="skillLevelFindFormGridClickOK($event)"></tip-skill-level-find-form>
-<tip-common-criteria-find-form [lang]="vari[0]"  (onOkClicked)="commonCriteriaFindFormGridClickOK($event)"></tip-common-criteria-find-form>
-<tip-criteria-class-code-find-form [lang]="vari[0]"  (onOkClicked)="criteriaClassCodeFindFormGridClickOK($event)"></tip-criteria-class-code-find-form>
+<tip-defect-location-find-form [lang]="vari[0]" *ngIf="defectLocationFindForm.componentLoaded" (onOkClicked)="defectLocationFindFormGridClickOK($event)"></tip-defect-location-find-form>
+<tip-login-id-find-form [lang]="vari[0]" *ngIf="loginIdFindForm.componentLoaded" (onOkClicked)="loginIdFindFormGridClickOK($event)"></tip-login-id-find-form>
+<tip-skill-level-find-form [lang]="vari[0]" *ngIf="skillLevelFindForm.componentLoaded" [moduleType]="'IP'" (onOkClicked)="skillLevelFindFormGridClickOK($event)"></tip-skill-level-find-form>
+<tip-common-criteria-find-form [lang]="vari[0]" *ngIf="commonCriteriaFindForm.componentLoaded" (onOkClicked)="commonCriteriaFindFormGridClickOK($event)"></tip-common-criteria-find-form>
+<tip-criteria-class-code-find-form [lang]="vari[0]" *ngIf="criteriaClassCodeFindForm.componentLoaded" (onOkClicked)="criteriaClassCodeFindFormGridClickOK($event)"></tip-criteria-class-code-find-form>

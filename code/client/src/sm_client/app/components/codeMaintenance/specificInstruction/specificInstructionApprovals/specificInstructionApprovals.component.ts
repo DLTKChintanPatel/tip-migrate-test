@@ -1,0 +1,100 @@
+// LINT_TAG 88A8292D9DCA1D822206E56BF2AC561C650AE41F62502813034F27DB55EEB5DD
+'use strict';
+import { Component, OnDestroy, OnInit } from '@angular/core';
+import { UIRouter } from '@uirouter/core';
+import $log from 'hlog';
+import lodash from 'lodash';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import DataService from '../../../../common/dataservice/dataService';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
+import BaseComponentController from '../../../baseComponent.controller';
+import { MdManufacturingPlanDomain } from '../../../masterData/mdManufacturingPlan/mdManufacturingPlan.domain';
+import { SpecificInstructionComponent } from '../specificInstruction.component';
+import { SpecificInstructionDomain } from '../specificInstruction.domain';
+import { SpecificInstructionApprovalsService } from './specificInstructionApprovals.service';
+@Component({
+	selector: 'specific-instruction-approvals',
+    templateUrl: './specificInstructionApprovals.html'
+})
+export class SpecificInstructionApprovalsComponent extends BaseComponentController implements OnInit, OnDestroy {
+    specificInstructionApprovalsService: SpecificInstructionApprovalsService;
+    domain: SpecificInstructionDomain;
+    angularDataService: AngularDataService;
+    specificInstructionComponent: SpecificInstructionComponent;
+    uiRouter: UIRouter;
+    screenIsViewOnly: boolean;
+    isFromMfgPlan: any;
+   
+    constructor(specificInstructionApprovalsService: SpecificInstructionApprovalsService, dataService: DataService , specificInstructionDomain: SpecificInstructionDomain, mdManufacturingPlanDomain: MdManufacturingPlanDomain, tipSharedService: TipSharedService, uiRouter: UIRouter, angularDataService: AngularDataService, specificInstructionComponent: SpecificInstructionComponent) {
+        super("specificInstructionApprovals", dataService, uiRouter, specificInstructionDomain,  tipSharedService);
+        super.activate();
+        this.specificInstructionApprovalsService = specificInstructionApprovalsService;
+        this.domain = specificInstructionDomain;
+        this.angularDataService = angularDataService;
+        this.specificInstructionComponent = specificInstructionComponent;
+        this.uiRouter = uiRouter;
+        this.vari = this.angularDataService.returnLanguage();
+        let self = this;
+
+        this.subscribeToEventQueueService(this.domain, 'SPECIFIC_INSTRUCTION_RECORD_CHANGED', () => {
+            this.domain.dispatchEvent("APPROVAL_PARENT_RECORD_CHANGED");
+            self.viewOnlyCheck();
+        });
+        
+        this.viewOnlyCheck();
+        this.subscribeToEventQueueService(this.domain, 'OPERATION_STEP_SELECTION_CHANGED', () => {
+            self.specificInstructionComponent.broadCastToRefreshSpecList();
+        });
+
+        this.subscribeToEventQueueService(this.domain, 'CURRENT_OPERATION_SWITCH_TOGGLED', () => {
+            if (self.domain.showCurrentOperationSelected == false) {
+                self.uiRouter.stateService.go("app.masterdata.mdmanufacturingplan.mdmanufacturingplanspecificinstructions.mfgspecificinstructionlist");
+            }
+        });
+        
+        this.subscribeToEventQueueService(this.domain, 'MANUFACTURING_PLAN_RECORD_CHANGED', () => {
+            self.domain.clearDomain();
+            self.specificInstructionComponent.getOperationStepsOfRoutingUnderMFGPlan();
+        });
+
+    }
+
+    ngOnInit(): void {
+        super.onInit();
+    }
+
+    ngOnDestroy(): void {
+        super.onDestroy();
+    }
+
+    viewOnlyCheck() {
+        this.domain.accessType = this.userData.menuAccessMap.SFEfrmSnSpecInstruct828.accessType;
+        this.screenIsViewOnly = false;
+        if (this.domain.currentSelectedSpecificInstructionRecord.RStatus == "I"
+        || this.domain.currentSelectedSpecificInstructionRecord.businessUnit != this.userData.businessUnit
+        || this.domain.accessType == "V" || !this.domain.accessType || !this.specificInstructionComponent.canEditSpecInst()) {
+            this.screenIsViewOnly = true;
+        }
+    }
+
+    setPlanApprovalType(specInst) {
+        if (specInst && this.isFromMfgPlan) {
+            specInst.planningApprovalType = lodash.get(this, "mdManufacturingPlanDomain.currentSelectedRecord.planningApprovalType", null);
+        }
+    }
+
+    refreshSpecInstData(newSnSpecInst) {
+        this.setPlanApprovalType(newSnSpecInst);
+        lodash.merge(this.domain.currentSelectedSpecificInstructionRecord, newSnSpecInst);
+        this.domain.originalSpecificInstructionData = newSnSpecInst;
+        if (this.domain.specificInstructionGridData && newSnSpecInst) {
+            this.domain.specificInstructionGridData.forEach(instruction => {
+                if (instruction && instruction.specInstSn == newSnSpecInst.specInstSn && instruction.businessUnit == newSnSpecInst.businessUnit) {
+                    lodash.merge(instruction, newSnSpecInst);
+                }
+            });
+        }
+        this.domain.dispatchEvent("APPROVAL_PARENT_RECORD_CHANGED");
+    }
+}
+
