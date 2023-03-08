@@ -1,10 +1,7 @@
 // LINT_TAG 41E818E12242CDCFA36BA555EA8650C72B617EE90C9426826F82B63059465E1E
 'use strict';
-import { AnyForUntypedForms } from '@angular/forms';
-import $log from 'hlog';
 import lodash from 'lodash';
 import { EventQueueService } from '../../appEvent/event.queue.service';
-import { SerialNumberRangeRequestDTO } from '../../common/dataservice/dto/serialNumberRangeRequestDTO.model';
 import { LazyLoadedChildHelper } from '../../sharedTools/LazyLoadedChildHelper';
 import { CommodityFindFormComponent } from '../common/findFormAngular/commodityFindForm/commodityFindForm.component';
 import { CustomerFindFormComponent } from '../common/findFormAngular/customerFindForm/customerFindForm.component';
@@ -14,7 +11,6 @@ import { PartGroupFindFormComponent } from '../common/findFormAngular/partGroupF
 import { PartNumberFindFormComponent } from '../common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
 import { SupplierFindFormComponent } from '../common/findFormAngular/supplierFindForm/supplierFindForm.component';
 import { WarehouseFindFormComponent } from '../common/findFormAngular/warehouseFindForm/warehouseFindForm.component';
-import { ByPartNumber } from '../supplierManagement/viewMonthlyResults/byPartNumber/byPartNumber.component';
 import { GridComponent } from '../tipBasicComponents/grid/grid.component';
 import { TipGridDataSource } from '../tipBasicComponents/grid/gridDataSource.util';
 import { ElementRef, Injectable } from '@angular/core';
@@ -22,8 +18,6 @@ import { TipAttachmentBarComponent } from '../tipBasicComponents/tip-attachment-
 import { DxHtmlEditorComponent } from 'devextreme-angular';
 import { ReceivingInspectionRecordDTO } from '../../common/dataservice/dto/receivingInspectionRecordDTO.model';
 import { RiTransact } from '../../common/dataservice/domain/riTransact.model';
-import { RIIdentificationRecordDTO } from '../../common/dataservice/dto/rIIdentificationRecordDTO.model';
-import { SrReceiver } from '../../common/dataservice/domain/srReceiver.model';
 import { CommCodeClauseCodeRelationDTO } from '../../common/dataservice/dto/commCodeClauseCodeRelationDTO.model';
 import { RICriteriaRecordDTO } from '../../common/dataservice/dto/rICriteriaRecordDTO.model';
 export type RiMaintenanceDomainEventTypes = "UPDATE_LANG" | "RI_MAINTENANCE_RECORD_CHANGED" | "CANCEL_RI_MAINTENANCE_CHANGES" | "RI_MAINTENANCE_RECORD_DELETED" | "RI_MAINTENANCE_INITIALIZE_LAYOUT"
@@ -53,7 +47,6 @@ export class RiMaintenanceDomain extends EventQueueService<RiMaintenanceDomainEv
     firstRILoad: boolean;
     isIdentificationTabEdited:boolean;
     isTraceableCodesTabEdited:boolean;
-    isDateDetailTabEdtied:boolean;
     displayLabelID:any;
     suffixFocusId:string;
     uiLayout:any;
@@ -66,7 +59,6 @@ export class RiMaintenanceDomain extends EventQueueService<RiMaintenanceDomainEv
     currentSelectedRI:ReceivingInspectionRecordDTO;
     RIIdentDeliveryDateDetailListData:any;
     riIdentRec:any;
-    //modifiedRiIdentRec:RIIdentificationRecordDTO;
     modifiedRiIdentRec:any;
     drawRedBorderRiIdent:any;
     actualCriteriaGridData:RICriteriaRecordDTO[];
@@ -92,7 +84,6 @@ export class RiMaintenanceDomain extends EventQueueService<RiMaintenanceDomainEv
     startMs:any;
     dataGrid: GridComponent;
     riMaintenanceListGridDataSource: TipGridDataSource<ReceivingInspectionRecordDTO>;
-    riMaintenanceDateDetailDataSource:TipGridDataSource<any>;
     userData: any;
     keyDataGrid: GridComponent;
     RIPurchasingDetailsGrid: GridComponent;
@@ -116,11 +107,6 @@ export class RiMaintenanceDomain extends EventQueueService<RiMaintenanceDomainEv
     partFamilyFindForm = new LazyLoadedChildHelper<PartFamilyFindFormComponent>();
     partGroupFindForm = new LazyLoadedChildHelper<PartGroupFindFormComponent>();
     //keyDataManufacturerFindForm = new LazyLoadedChildHelper<KeyDataManu>();
-    //DateDetails
-    riMaintenanceDateDetailListData: SrReceiver[];
-    currentDateDetailGridResults:SrReceiver[];
-    currentSelectedDateDetail: SrReceiver;
-    currentDateDetailIndex: number;
     allAttachmentBarComponent: TipAttachmentBarComponent[];
 
     //Clause Code
@@ -183,7 +169,7 @@ export class RiMaintenanceDomain extends EventQueueService<RiMaintenanceDomainEv
             "trace":{}
         };
         this.isIdentificationTabEdited = false;
-        this.isDateDetailTabEdtied = false;
+        this.isDateDetailTabEdited = false;
         this.isTraceableCodesTabEdited = false;
         this.drawRedBorderRiIdent = {};
         this.displayLabelID = {
@@ -328,15 +314,15 @@ export class RiMaintenanceDomain extends EventQueueService<RiMaintenanceDomainEv
         return this.gridSettings;
     }
 
-    setOriginalGridData(originalGridData: any[]) {
+    setOriginalGridData(originalGridData: ReceivingInspectionRecordDTO[]) {
         this.riMaintenanceListData = originalGridData;
     }
 
-    setCurrentGridResults(currentGridResults: any[]) {
+    setCurrentGridResults(currentGridResults: ReceivingInspectionRecordDTO[]) {
         this.currentRiMaintenanceGridResults = currentGridResults;
     }
 
-    setCurrentSelectedRecord(currentSelectedRecord: any) {
+    setCurrentSelectedRecord(currentSelectedRecord: ReceivingInspectionRecordDTO) {
         this.currentSelectedRI = currentSelectedRecord;
     }
 
@@ -363,35 +349,14 @@ export class RiMaintenanceDomain extends EventQueueService<RiMaintenanceDomainEv
     getCurrentClauseCodeRecordIndex(){
         return this.currentClauseCodeIndex;
     }
-    setCurrentClauseCodeGridResults(data){
+    setCurrentClauseCodeGridResults(data: CommCodeClauseCodeRelationDTO[]){
         this.currentClauseCodeGridResults = data;
     }
-    setCurrentClauseCodeRecord(data){
+    setCurrentClauseCodeRecord(data: CommCodeClauseCodeRelationDTO){
         this.currentSelectedClauseCode = data;
     }
-    setCurrentClauseCodeRecordIndex(data){
+    setCurrentClauseCodeRecordIndex(data: number){
         this.currentClauseCodeIndex= data
-    }
-    getOriginalDateDetailGridData(){
-        return this.riMaintenanceDateDetailListData;
-    }
-    getCurrentGridDateDetailResults(){
-        return this.currentDateDetailGridResults;
-    }
-    getCurrentDateDetailSelectedRecord(){
-        return this.currentSelectedDateDetail; 
-    }
-    getCurrentDateDetailRecordIndex(){
-        return this.currentDateDetailIndex;
-    }
-    setCurrentDateDetailGridResults(data){
-        this.currentDateDetailGridResults= data;
-    }
-    setCurrentDateDetailSelectedRecord(data){
-        this.currentSelectedDateDetail= data;
-    }
-    setCurrentDateDetailRecordIndex(index){
-        this.currentDateDetailIndex = index;
     }
 
     getOriginalTraceableGridData(){
@@ -414,7 +379,7 @@ export class RiMaintenanceDomain extends EventQueueService<RiMaintenanceDomainEv
     setCurrentTraceableRecord(data: RiTransact){
         this.currentSelectedTraceableCode=data;
     }
-    setCurrentTraceableRecordIndex(index){
+    setCurrentTraceableRecordIndex(index: number){
         this.currentTraceableCodesIndex= index;
     }
     // Ri Maintenance List Grid Datasource functions end

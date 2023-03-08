@@ -147,9 +147,10 @@ export class RiMaintenanceList extends RiMaintenanceCommonController implements 
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 }
                 this.domain.clear();
-                this.domain.riMaintenanceListData = data.riRecords;
-                this.domain.createMapSource();
                 this.clearGridSelection();
+                this.domain.riMaintenanceListData = data.riRecords;
+                this.domain.currentRiMaintenanceGridResults = lodash.cloneDeep(this.domain.riMaintenanceListData);
+                this.domain.createMapSource();
             }
         });
     }

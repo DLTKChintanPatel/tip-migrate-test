@@ -41,18 +41,15 @@ import { AfterViewInit, Component, ElementRef, OnDestroy, OnInit, ViewChild } fr
 
 import { TipGridColumn, TipGridConfig } from '../../tipBasicComponents/grid/grid.types';
 import { GridHelper } from '../../tipBasicComponents/grid/gridHelper.util';
-import { GridComponent, gridSaveEditData } from '../../tipBasicComponents/grid/grid.component';
+import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-import messageDialogBoxAngularService from '../../messageDialogBox/messageDialogBox.service';
 import { StateInfoService } from 'src/sm_client/app/common/stateInfoService/stateInfoService.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { QueryBuilderConfig, QueryBuilderField, QueryBuilderQueryType, QueryParamsType, QuerySourceType } from '../../tipBasicComponents/query-builder/query-builder.types';
 import { TipGridDataSource } from '../../tipBasicComponents/grid/gridDataSource.util';
 import { RiMaintenanceDomain } from '../riMaintenance.domain';
 import { RiMaintenanceDateDetailService } from './riMaintenanceDateDetail.service';
 import { ReceivingMaintenanceService } from '../riMaintenance.service';
 import { RiMaintenanceCommonController } from '../riMaintenanceCommon.controller';
-import { triStateCheckBoxToggled } from 'src/sm_client/app/utils/dxUtils/dxCheckboxUtils';
 import { UIRouter } from '@uirouter/core';
 import { RiParametersDomain } from '../../riAdministration/riParameters/riParameters.domain';
 import DataSource from 'devextreme/data/data_source';
@@ -101,6 +98,7 @@ export class RiMaintenanceDateDetail extends RiMaintenanceCommonController imple
     updating: boolean;
     @ViewChild('deleteCommentsModal') deleteCommentsModal: ElementRef;
     @ViewChild('commentsModal') commentsModal: ElementRef;
+    riMaintenanceDateDetailDataSource:TipGridDataSource<SrReceiver>;
 
     constructor(public domain: RiMaintenanceDomain, receivingMaintenanceService: ReceivingMaintenanceService, 
         public riMaintenanceDateDetailService: RiMaintenanceDateDetailService, public riParametersDomain: RiParametersDomain, public tipSharedService: TipSharedService) {
@@ -178,19 +176,17 @@ export class RiMaintenanceDateDetail extends RiMaintenanceCommonController imple
     ngAfterViewInit(): void {
         this.riMaintenanceDateDetailGridHelper = new GridHelper(this.tipSharedService.dataService, 
             this.riMaintenanceDateDetailListGridContainer, this.riMaintenanceDateDetailListGenericName, this.dataGrid.getGridInstance());
-            this.domain.dataGrid = this.dataGrid;
 
-        this.domain.riMaintenanceDateDetailDataSource = new TipGridDataSource(
-                this.domain.getOriginalDateDetailGridData.bind(this.domain),
-                this.domain.getCurrentGridDateDetailResults.bind(this.domain),
-                this.domain.getCurrentDateDetailSelectedRecord.bind(this.domain),
-                this.domain.getCurrentDateDetailRecordIndex.bind(this.domain),
-                this.domain.setCurrentDateDetailGridResults.bind(this.domain),
-                this.domain.setCurrentDateDetailSelectedRecord.bind(this.domain),
-                this.domain.setCurrentDateDetailRecordIndex.bind(this.domain)
-            );
+        this.riMaintenanceDateDetailDataSource = new TipGridDataSource(
+            this.getOriginalDateDetailGridData.bind(this),
+            this.getCurrentGridDateDetailResults.bind(this),
+            this.getCurrentDateDetailSelectedRecord.bind(this),
+            this.getCurrentDateDetailRecordIndex.bind(this),
+            this.setCurrentDateDetailGridResults.bind(this),
+            this.setCurrentDateDetailSelectedRecord.bind(this),
+            this.setCurrentDateDetailRecordIndex.bind(this)
+        );
         this.activate();
-        this.createMapSource();
     }
 
     ngOnDestroy(): void {
@@ -198,14 +194,11 @@ export class RiMaintenanceDateDetail extends RiMaintenanceCommonController imple
     }
 
     createMapSource () {
-        this.mapSource = new DataSource({
-            "store":    this.riMaintenanceDateDetailListData.slice(),
-            "paginate": false
-        });
+        this.riMaintenanceDateDetailDataSource.refreshMapSource();
     }
 
     activate() {
-        this.riMaintenanceDateDetailListGridConfig = this.listGetDeliveryDateDetailGridConfig(this);
+        this.riMaintenanceDateDetailListGridConfig = this.listGetDeliveryDateDetailGridConfig();
         if (!this.objectIsEmpty(this.domain.riIdentRec && this.domain.riIdentRec.riRecord)) {
             this.initializeRiDateDetailFields();
         } else {
@@ -226,14 +219,15 @@ export class RiMaintenanceDateDetail extends RiMaintenanceCommonController imple
         if (!this.domain.modifiedRiIdentRec.deliveryDateDetail) {
             this.domain.modifiedRiIdentRec.deliveryDateDetail = [];
         }
+        this.clearGridSelection();
         this.riMaintenanceDateDetailListData = this.domain.modifiedRiIdentRec.deliveryDateDetail;
+        this.currentDateDetailGridResults = lodash.cloneDeep(this.riMaintenanceDateDetailListData);
+        this.createMapSource();
         for (let dateDetail of this.riMaintenanceDateDetailListData) {
             if (Object.prototype.toString.call(dateDetail.scheduleDate) !== "[object Date]") {
-                //dateDetail.scheduleDate = new Date(dateDetail.scheduleDate);
                 dateDetail.scheduleDate = dateDetail.scheduleDate;
             }
             if (Object.prototype.toString.call(dateDetail.dateOrgPromised) !== "[object Date]") {
-                //dateDetail.dateOrgPromised = new Date(dateDetail.dateOrgPromised);
                 dateDetail.dateOrgPromised = dateDetail.dateOrgPromised;
             }
         }
@@ -249,7 +243,7 @@ export class RiMaintenanceDateDetail extends RiMaintenanceCommonController imple
             let combinedArrayOfAllSection = [ this.RIDrawerView,  this.criticalView ];
             this.lookUpUIElementById = uiLayoutUtils.createAndLoadLookUpMap(combinedArrayOfAllSection);
             if (this.isFromRiUIConfig) {
-                // TODO: Mahbub - Find usage
+                // This path is unreachable as no date detail tab exists under ui config.
                 // this.uiConfigSetup(); //Only for Ri Setup
             } else {
                 this.enableDisableFields();
@@ -373,11 +367,10 @@ export class RiMaintenanceDateDetail extends RiMaintenanceCommonController imple
         self.riParametersDomain.datedetailUILayoutChanged = true;
     }
 
-    listGetDeliveryDateDetailGridConfig(self) {
+    listGetDeliveryDateDetailGridConfig() {
         //Load default config from Grid Component
         let gridConfig = GridComponent.getGridDefaultConfig(this.riMaintenanceDateDetailListGridContainer);
-        gridConfig.columns = this.getListGridColumns(self.vari[0]);
-        // gridConfig['selection'] = { mode: "multiple" };
+        gridConfig.columns = this.getListGridColumns(this.vari[0]);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.export = {
@@ -393,30 +386,30 @@ export class RiMaintenanceDateDetail extends RiMaintenanceCommonController imple
         gridConfig.height = 300;
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
+            e.component.beginUpdate();
             $log.info('onContentReady');
             superOnContentReady(e);
-            let dataGrid = this.dataGrid.getGridInstance();
 
             if (this.riMaintenanceDateDetailListData.length > 0) {
-                this.domain.riMaintenanceListGridDataSource.initializeSelectionOnContentReady(e.component, {
+                this.riMaintenanceDateDetailDataSource.initializeSelectionOnContentReady(e.component, {
                     forceSelection: true,
                     changeRecordSelection: this.changeSelectedRow.bind(this)
                 });
-                this.domain.riMaintenanceListGridDataSource.applyFilterAndSortingChanges(e.component, {
+                this.riMaintenanceDateDetailDataSource.applyFilterAndSortingChanges(e.component, {
                     changeRecordSelection: this.changeSelectedRow.bind(this)
                 });
             }
+            e.component.endUpdate();
         };
         gridConfig.onEditingStart = (e) => {
             $log.info('onEditingStart', e);
             if ((this.editedDateDetail && e.key != this.editedDateDetail) || e.key.businessUnit != this.userData.businessUnit) {
                 e.cancel = true;
             } else if (!this.editedDateDetail) {
-                let index = this.currentDateDetailGridResults.indexOf(e.data);
-                if (index != -1) {
-                    this.currentDateDetailIndex = index;
-                    this.setDateDetail(this.currentDateDetailGridResults[index]);
-                }
+                let index = e.component.getRowIndexByKey(e.key);
+                this.origDateDetail = lodash.cloneDeep(e.key);
+                this.currentDateDetailIndex = index;
+                this.setDateDetail(this.currentDateDetailGridResults[index]);
             }
             e.component.selectRowsByIndexes([this.currentDateDetailIndex]);
         };
@@ -430,13 +423,15 @@ export class RiMaintenanceDateDetail extends RiMaintenanceCommonController imple
         gridConfig.onEditorPreparing = ( e ) => {
             $log.info( 'onEditorPreparing', e );
             if (e.parentType === "dataRow" ) {
-                e.editorOptions.onValueChanged = function ( args ) {
+                e.editorOptions.onValueChanged = ( args ) => {
                     $log.info( 'onValueChanged', args );
+
                     e.row.data[e.dataField] = args.value;
                     if (e.row.data.lotQty < 0) {
                         e.row.data.lotQty = 0;
                     }
-                    self.setEditedRowData(e.row.data);
+                    this.setEditedRowData(e.row.data);
+                    e.component.selectRows(e.row.data, false);
                 };
             }
         };
@@ -529,7 +524,7 @@ export class RiMaintenanceDateDetail extends RiMaintenanceCommonController imple
     }
 
     setDateDetail(record) {
-        this.currentSelectedDateDetail = lodash.cloneDeep(record);
+        this.currentSelectedDateDetail = record;
         if (record) {
             this.changeSelectedRow();
         }
@@ -695,9 +690,7 @@ export class RiMaintenanceDateDetail extends RiMaintenanceCommonController imple
                     this.domain.riIdentRec.riRecord.auditCommentsMtsn =  data.auditCommentsMtsn;
                     this.commentsSaved = true;
                     if (eventName == 'save') {
-                        // TODO: Mahbub - Use ElementRef - available in traceable code. validate usage
-                        // angular.element('#saveCommentsModel').modal('hide');
-                        // hideModal(this.saveCommentsModal.nativeElement);
+                        hideModal(this.commentsModal.nativeElement);
                         this.saveDateDetailChanges();
                     } else if (eventName == 'delete') {
                         hideModal(this.deleteCommentsModal.nativeElement);
@@ -762,13 +755,14 @@ export class RiMaintenanceDateDetail extends RiMaintenanceCommonController imple
             } else {
                 let index = this.riMaintenanceDateDetailListData.findIndex(rec => rec.srReceiverId === this.editedDateDetail.srReceiverId);
                 if (index != -1) {
-                    this.riMaintenanceDateDetailListData.splice(index, 1, this.currentSelectedDateDetail);
+                    this.riMaintenanceDateDetailListData.splice(index, 1, this.origDateDetail);
                 }
                 this.getUsedLotQty();
                 this.currentDateDetailIndex = index;
             }
             setTimeout(() => {
                 this.createMapSource();
+                this.setDateDetail(this.currentDateDetailGridResults[this.currentDateDetailIndex]);
                 this.editedDateDetail = null;
                 this.isRecordCreating = false;
                 this.domain.subrecordIsEdited = false;
@@ -923,4 +917,35 @@ export class RiMaintenanceDateDetail extends RiMaintenanceCommonController imple
         this.getUsedLotQty();
     }
 
+    getOriginalDateDetailGridData(){
+        return this.riMaintenanceDateDetailListData;
     }
+    getCurrentGridDateDetailResults(){
+        return this.currentDateDetailGridResults;
+    }
+    getCurrentDateDetailSelectedRecord(){
+        return this.currentSelectedDateDetail; 
+    }
+    getCurrentDateDetailRecordIndex(){
+        return this.currentDateDetailIndex;
+    }
+    setCurrentDateDetailGridResults(data: SrReceiver[]){
+        this.currentDateDetailGridResults= data;
+    }
+    setCurrentDateDetailSelectedRecord(data: SrReceiver){
+        this.currentSelectedDateDetail= data;
+    }
+    setCurrentDateDetailRecordIndex(index: number){
+        this.currentDateDetailIndex = index;
+    }
+
+    clearGridSelection() {
+        this.currentDateDetailIndex = -1;
+        this.currentSelectedDateDetail = null;
+        let dataGrid = this.dataGrid.getGridInstance();
+        if (dataGrid) {
+            let keys = dataGrid.getSelectedRowKeys();
+            dataGrid.deselectRows(keys);
+        }
+    }
+}
