@@ -1,33 +1,181 @@
-// LINT_TAG 4D3D42D1F510E3FE13D4302CB3D071392CBB8D517E25E74C2D16286EC5F67F
-'use strict';
 import $log from 'hlog';
-import RiCommonCriteriaController from '../riCommonCriteria.controller';
-import GridController from '../../../grid/grid.controller';
-import { openOperationFindForm } from '../../../common/operationFindForm/operationFindForm.controller';
-import { showInfoDrilldown } from '../../../common/infoDrilldownForm/infoDrilldownForm.controller';
 
-import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig, gridDoubleClick } from '../../../grid/grid.controller';
-import { openAssetNumberFindForm } from '../../../common/assetNumberFindForm/assetNumberFindForm.controller';
-import { openAssetFamilyFindForm } from '../../../common/assetFamilyFindForm/assetFamilyFindForm.controller';
-import { openDataSegmentFindForm } from './../../../common/dataSegmentFindForm/dataSegmentFindForm.controller';
+import { getGridInstance, gridDoubleClick } from '../../../grid/grid.controller';
+import { RiCommonCriteriaCommonController } from '../riCommonCriteriaCommon.controller';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { RiCommonCriteriaDomain } from '../riCommonCriteria.domain';
+import { RiCommonCriteriaService } from '../riCommonCriteria.service';
+import { RiCommonCriteriaDetailService } from './riCommonCriteriaDetail.service';
+import { TipAttachmentBarComponent, TipAttachmentSettings } from '../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { dateToFrmtDateYyyyMmDd, frmtDateToDate } from 'src/sm_client/app/utils/dateUtils';
+import { RiCommCrit } from 'src/sm_client/app/common/dataservice/domain/riCommCrit.model';
+import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
+import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
+import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
+import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
+import { CriteriaBaseRequestDTO } from 'src/sm_client/app/common/dataservice/dto/criteriaBaseRequestDTO.model';
+import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
+import lodash from 'lodash';
+import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
+import { CustomElementGetRequestDTO } from 'src/sm_client/app/common/dataservice/dto/customElementGetRequestDTO.model';
+import { CleanUpEvents, StateTransitionInfo } from '../../../baseComponent.controller';
+import { GInspSkillLevel } from 'src/sm_client/app/common/dataservice/domain/gInspSkillLevel.model';
+import { GDefectLocation } from 'src/sm_client/app/common/dataservice/domain/gDefectLocation.model';
+import { GSamplePlans } from 'src/sm_client/app/common/dataservice/domain/GSamplePlans.model';
+import { RiCommCritHist } from 'src/sm_client/app/common/dataservice/domain/riCommCritHist.model';
+import { GClassCode } from 'src/sm_client/app/common/dataservice/domain/gClassCode.model';
+import { GSampleLevels } from 'src/sm_client/app/common/dataservice/domain/GSampleLevels.model';
+import dxHtmlEditor from 'devextreme/ui/html_editor';
+import { RiCritRequiredTools } from 'src/sm_client/app/common/dataservice/domain/riCritRequiredTools.model';
+import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
+import { AssetFamilyFindFormComponent } from '../../../common/findFormAngular/assetFamilyFindForm/assetFamilyFindForm.component';
+import { AssetNumberFindFormComponent, AssetNumberFindFormResponseType } from '../../../common/findFormAngular/assetNumberFindForm/assetNumberFindForm.component';
+import { TipInfoDrilldownComponent } from '../../../common/tipInfoDrilldown/tipInfoDrilldown.component';
+import { GtTransUseInfoObj } from 'src/sm_client/app/common/dataservice/domain/gtTransUseInfoObj.model';
+import { GtMaster } from 'src/sm_client/app/common/dataservice/domain/gtMaster.model';
+import { GtToolFamilyResponseDTO } from 'src/sm_client/app/common/dataservice/dto/gtToolFamilyResponseDTO.model';
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
+import { DxHtmlEditorComponent } from 'devextreme-angular/ui/html-editor';
 
-class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
-    constructor ( riCommonCriteriaDetailService, dataService, $state, ricommoncriteriadomain, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService, $compile ) {
-        super( 'riCommonCriteriaDetail', dataService, ricommoncriteriadomain, riCommonCriteriaDetailService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService, $location );
-        this.scope = $scope;
-        this.location = $location;
-        this.fromState = $stateParams.fromState;
-        this.domain = ricommoncriteriadomain;
-        this.riCommonCriteriaDetailService = riCommonCriteriaDetailService;
-        this.parentScope = $scope.$parent.$parent.vm;
-        this.userData = this.dataService.getUser().getUserData();
-        this.dataService = dataService;
-        this.$state = $state;
-        this.$compile = $compile;
+type CustomDataType = {
+	identifier?: string,
+	displayOrder?: string | number,
+	finalChekbox?: string,
+	retrievalMethod?: string,
+	valueDesc?: string,
+	formula?: string,
+	testName?: string,
+}
+
+type GeneratedElementType = {
+    label?: string,
+    value?: string,
+}
+
+
+type AqlType = {
+    order?: number,
+    aql?: string,
+}
+@Component({
+	selector: 'ri-common-criteria-detail',
+	templateUrl: './riCommonCriteriaDetail.html'
+  })
+export class RiCommonCriteriaDetail extends RiCommonCriteriaCommonController implements OnInit, OnDestroy, AfterViewInit {
+	gdtPrimaryList: string[];
+	searchOnAssetType: string;
+	requiredToolsEdit: boolean;
+	requiredToolChanged: boolean;
+	customEditField: { assetName?: string; };
+	isDataModified: boolean;
+	riCommonCriteriaHistoryListGridContainer: string;
+	riCommonCriteriaHistoryListGenericName: string;
+	requiredToolsGridContainer: string;
+	requiredToolsGenericName: string;
+	isToleranceTypeCustom: boolean;
+	dataLoading: boolean;
+	oldMethod: string;
+	oldClassification: string;
+	critDate: Date | string;
+	instructionMemoText: string;
+	isScreenReadOnly: boolean;
+	measurementReqDisable: boolean;
+	toleranceControlDisable: boolean;
+	skillLevelElementArrayList: GeneratedElementType[];
+	skillLevelList: GInspSkillLevel[];
+	classCodeElementArrayList: GeneratedElementType[];
+	classCodeList: GClassCode[];
+	defectLocationList: GDefectLocation[];
+	defectLocationElementArrayList: GeneratedElementType[];
+	methodList: GSamplePlans[];
+	methodElementArrayList: GeneratedElementType[];
+	levelList: GSampleLevels[];
+	levelElementArrayList;
+	okExecute: string;
+	aqlDisable: boolean;
+	inspectionLevelDisable: boolean;
+	percentQtyDisable: boolean;
+	aql: number;
+	aqlArrayList: AqlType[];
+	dateExpires: any;
+	specMinDisable: boolean;
+	specMaxDisable: boolean;
+	bilateralToleranceDisable: boolean;
+	positiveToleranceDisable: boolean;
+	negativeToleranceDisable: boolean;
+	targetDisable: boolean;
+	auditMemoText: string;
+	methodDesc: string;
+	classificationCodeDesc: string;
+	skillLevelDesc: string;
+	inspectionLevelDesc: string;
+	assetRecordType: string;
+	searchOnAssetNumber: boolean;
+	searchOnAssetFamily: boolean;
+	reToolsEditRowIndex: any;
+	retrievalMethods: { method: string; }[];
+	customDataCalcGridData: any;
+	customDataCalcGridContainer: string;
+	editCustomDataRow: boolean;
+	numOfCurrentCustomRows: number;
+	currentCustomGrid: any;
+	customDataCalcGridInstance: any;
+	newCustomRowData: CustomDataType;
+	customDataCaptureView: any;
+	htmlEditor: dxHtmlEditor;
+	expanded: boolean;
+	toolNumberBtnDisable: { add: boolean; delete: boolean; save: boolean; cancel: boolean; };
+	riCommonCriteriaHistoryList: RiCommCritHist[];
+	riCommonCriteriaHistoryListGridConfig: TipGridConfig<RiCommCritHist>;
+	requiredToolsGridConfig: TipGridConfig<RiCritRequiredTools>;
+	dmTemplateAttachmentSettings: TipAttachmentSettings;
+	visibleAttachmentSettings: TipAttachmentSettings;
+	instructionAttachSettings: TipAttachmentSettings;
+	auditTextAttachSettings: TipAttachmentSettings;
+	accountabilityValues: { label: string; value: string; }[];
+
+	riCommonCritHistGridHelper: GridHelper;
+    @ViewChild('riCommonCritHistGrid') riCommonCritHistGrid: GridComponent;
+    @ViewChild('requiredToolsGrid') requiredToolsGrid: GridComponent;
+    @ViewChild('customDataCalcGrid') customDataCalcGrid: GridComponent;
+	customDataCalcGridConfig: TipGridConfig<any>;	
+
+    assetNumberFindForm = new LazyLoadedChildHelper<AssetNumberFindFormComponent>();
+    @ViewChild(AssetNumberFindFormComponent) set assetNumberFindFormInit(element: AssetNumberFindFormComponent) {
+        this.assetNumberFindForm.componentSetter(element);
+    }
+
+    assetFamilyFindForm = new LazyLoadedChildHelper<AssetFamilyFindFormComponent>();
+    @ViewChild(AssetFamilyFindFormComponent) set assetFamilyFindFormInit(element: AssetFamilyFindFormComponent) {
+        this.assetFamilyFindForm.componentSetter(element);
+    }
+
+    infoDrillDown: LazyLoadedChildHelper<TipInfoDrilldownComponent> = new LazyLoadedChildHelper();
+    @ViewChild(TipInfoDrilldownComponent) set infoDrillDownInit(element: TipInfoDrilldownComponent) {
+        this.infoDrillDown.componentSetter(element);
+    }
+
+    @ViewChild("memoTextContainer") memoTextHtmlEditorComponent: DxHtmlEditorComponent;
+    @ViewChild("instructionsMemoContainer") instructionsMemoHtmlEditorComponent: DxHtmlEditorComponent;
+
+    @ViewChild("instructionAttachment") insturctionAttachmentBar: TipAttachmentBarComponent;
+    @ViewChild("dmTemplateAttachment") dmTemplateAttachmentBar: TipAttachmentBarComponent;
+    @ViewChild("visibleAttachment") visibleAttachmentBar: TipAttachmentBarComponent;
+    @ViewChild("auditTrailAttachment") auditTrailAttachmentBar: TipAttachmentBarComponent;
+
+   	constructor(domain: RiCommonCriteriaDomain, tipSharedService: TipSharedService, 
+		public riCommonCriteriaDetailService: RiCommonCriteriaDetailService, public riCommonCriteriaService: RiCommonCriteriaService) {
+			super("riCommonCriteriaDetail", domain, tipSharedService, riCommonCriteriaService);
+      
+    }
+	ngOnInit(): void {
+		super.onInit();
+		this.userData = this.dataService.getUser().getUserData();
         this.gdtPrimaryList = [ "", "~", "!", "#", "$", "%", "^", "&", "*", "_", "{", "}", "|", ":", "<", ">", "?", ";", "[", "]", "\\" ];
 
-        var self = this;
-        this.timeout = $timeout;
+
         this.searchOnAssetType = "assetNumber";
 
         this.requiredToolsEdit = false;
@@ -39,102 +187,53 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
             "save":   true,
             "cancel": true
         };
-
-        $scope.$on( 'tip:logout', () => {
-            $log.info( "specificCriteriaDetail tip:logout" );
-            self.removeOrAddListeners( false );
-            var doLogout = self.cleanup( "tip:logout" );
-            if ( angular.isUndefined( doLogout ) ) {
-                doLogout = true;
-            }
-            if ( doLogout ) {
-                self.logout( true );
-            } else {
-                self.springlogout();
-            }
+		this.tipSharedService.rootScope.$on('LANGUAGE_READY',() =>{
+			this.vari = this.dataService.returnLanguage();
+		} );
+		this.subscribeToEventQueueService(this.domain, 'CREATE_NEW_CRIT', () =>{
+            this.createNewCrit();
         } );
 
-        $scope.$on( 'LANGUAGE_READY', function () {
-            self.vari = self.dataService.returnLanguage();
-        } );
-
-        // $scope.$on( 'CHECK_DATA_MODIFIED', function ( event, arg ) {
-        //     self.checkIfDataChanged();
-        // } );
-
-        $scope.$on( 'CREATE_NEW_CRIT', function ( event, arg ) {
-            self.createNewCrit();
-        } );
-
-        $scope.$on( 'CRIT_RECORD_CHANGED_OR_SAVED_OR_CANCELED', function ( event, arg ) {
-            // self.domain.requiredToolsListNeedsLoading = true;
-            self.isDataModified = false;
-            self.requiredToolChanged = false;
-            self.emptyDescriptionFields();
-            self.loadDataOnScreen();
-        } );
-
-        this.initAttachmentBars();
-        this.loadDescriptionListsData().then( ()=>{
+        this.subscribeToEventQueueService(this.domain,  'CRIT_RECORD_CHANGED_OR_SAVED_OR_CANCELED', () => {
             this.isDataModified = false;
+            this.requiredToolChanged = false;
+            this.emptyDescriptionFields();
             this.loadDataOnScreen();
         } );
+
+    
         if (!this.domain.recordCreationInProcess) {
             this.domain.createNewDisable = false;
             this.domain.deleteDisable = false;
         }
 
-        // $('#instructionsMemo').on("DOMSubtreeModified",function(){
-        //     console.log("DOMSubtreeModified: instructionsMemo")
-        //     if(!self.dataLoading){
-        //         self.critRecord.isInstTextRevised = 'T';
-        //         self.critRecord.instText = $( "#instructionsMemo" ).html();
-        //         self.dataChanged();
-        //     }
-        // } );
 
-        // $('#frequency').on('input', function () {
-        //     var value = $(this).val();
-        //     if ((value !== '') && (value.indexOf('.') === -1)) {
-        //         $(this).val(Math.max(Math.min(value, 9999), 0));
-        //         self.dataChanged();
-        //     }
-        // });
-
-        // $('#quantity').on('input', function () {
-        //     var value = $(this).val();
-        //     if ((value !== '')) {
-        //         $(this).val(parseFloat(value).toFixed(4));
-        //         self.dataChanged();
-        //     }
-        // });
-
-        $('#minDecimalPrecision').on('input', function () {
-            var value = $(this).val();
-            if ((value !== '') && (value.indexOf('.') === -1)) {
-                $(this).val(Math.max(Math.min(value, 6), 1));
-                self.dataChanged();
-            }
-        });
-
-        this.initializeCustomDataVariables();
-
-        this.riCommonCriteriaHistoryListGridContainer = this.enums.RI_COMMON_CRITERIA_HISTORY_LIST_GRID_CONTAINER;
-        this.riCommonCriteriaHistoryListGenericName = this.enums.RI_COMMON_CRITERIA_HISTORY_LIST_GENERIC_NAME;
+		
+        this.riCommonCriteriaHistoryListGridContainer = GRID_CONTAINERS_GENERIC_NAMES.RI_COMMON_CRITERIA_HISTORY_LIST_GRID_CONTAINER;
+        this.riCommonCriteriaHistoryListGenericName = GRID_CONTAINERS_GENERIC_NAMES.RI_COMMON_CRITERIA_HISTORY_LIST_GENERIC_NAME;
         this.riCommonCriteriaHistoryList = [];
-        this.riCommonCriteriaHistoryListGridConfig = this.listGetHistoryGridConfig(this);
-
-        this.requiredToolsGridContainer = this.enums.REQUIRED_TOOLS_GRID_CONTAINER;
-        this.requiredToolsGenericName = this.enums.REQUIRED_TOOLS_GENERIC_NAME;
-
-        // if (this.domain.requiredToolsListNeedsLoading) {
+		
+        this.requiredToolsGridContainer = GRID_CONTAINERS_GENERIC_NAMES.REQUIRED_TOOLS_GRID_CONTAINER;
+        this.requiredToolsGenericName = GRID_CONTAINERS_GENERIC_NAMES.REQUIRED_TOOLS_GENERIC_NAME;
         this.domain.requiredToolsList = [];
-        // }
-        this.requiredToolsGridConfig = this.requiredToolsListGridConfig(this);
         this.isToleranceTypeCustom = false;
-    }
+	}
+	ngOnDestroy(): void {
+		super.onDestroy();
+	}
+	ngAfterViewInit(): void {
+        this.initAttachmentBars();
+        this.requiredToolsGridConfig = this.requiredToolsListGridConfig();
+        this.initializeCustomDataVariables();
+        this.setEditorConfig();
+        this.setAuditEditorConfig();
+		this.loadDescriptionListsData().then( ()=>{
+            this.isDataModified = false;
+            this.loadDataOnScreen();
+        } );
+	}
 
-    initAttachmentBars () {
+    initAttachmentBars(): void {
         this.dmTemplateAttachmentSettings = {
             "isViewOnly":          false,
             "moduleType":          "RI",
@@ -175,7 +274,6 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
             "attachmentGrp":       0,
             "viewingDoc":          false,
             "excludeDocRev":       true
-            // "allowedFileTypes":    [ "png", "gif", "jpg", "jpeg", "wmf", "tiff", "PNG", "bmp" ]
         };
 
         this.auditTextAttachSettings = {
@@ -195,16 +293,26 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
         this.setupAttachBars( this.visibleAttachmentSettings );
         this.setupAttachBars( this.instructionAttachSettings );
         this.setupAttachBars( this.auditTextAttachSettings );
-        this.domain.allAttachmentBarSettings = [
-            this.dmTemplateAttachmentSettings,
-            this.visibleAttachmentSettings,
-            this.instructionAttachSettings,
-            this.auditTextAttachSettings
+        this.domain.allAttachmentBarComponents = [
+            this.dmTemplateAttachmentBar,
+            this.visibleAttachmentBar,
+            this.insturctionAttachmentBar,
         ];
     }
 
-    loadDataOnScreen () {
-        let self = this;
+    precisionDataChanged(): void {
+        if(this.domain.selectedListRow.minimumDecimalPrecision) {
+            if(this.domain.selectedListRow.minimumDecimalPrecision < 1) {
+                this.domain.selectedListRow.minimumDecimalPrecision = 1;
+            }
+            if(this.domain.selectedListRow.minimumDecimalPrecision > 6) {
+                this.domain.selectedListRow.minimumDecimalPrecision = 6;
+            }
+            this.dataChanged();
+        }
+    }
+
+    loadDataOnScreen(): void {
         this.dataLoading = true;
         this.isToleranceTypeCustom = false;
         this.accountabilityValues = [
@@ -214,17 +322,10 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
             { "label": "F - Functional Test", "value": "F" },
             { "label": "P - Product", "value": "P" }
         ];
-        // this.critRecord = this.domain.modifiedCritRecord ? angular.copy( this.domain.modifiedCritRecord ) : angular.copy( this.domain.selectedListRow );
-        if ( this.domain.selectedListRow ) {
+        if ( this.domain.selectedListRow.critCode ) {
             this.oldMethod = this.domain.selectedListRow.planCode;
             this.oldClassification = this.domain.selectedListRow.classification;
-            this.critDate = this.frmtDateToDate( this.domain.selectedListRow.critDate );
-            // this.dateExpires = this.domain.selectedListRow.dateExpires ? this.frmtDateToDate( this.domain.selectedListRow.dateExpires ) : null;
-            // this.domain.selectedListRow.specMin = this.convertToDecimalPlaces(this.domain.selectedListRow.specMin);
-            // this.domain.selectedListRow.specMax = this.convertToDecimalPlaces(this.domain.selectedListRow.specMax);
-            // this.domain.selectedListRow.bilateralTolerance = this.convertToDecimalPlaces(this.domain.selectedListRow.bilateralTolerance);
-            // this.domain.selectedListRow.bilateralTolerance = this.convertToDecimalPlaces(this.domain.selectedListRow.bilateralTolerance);
-            // this.domain.selectedListRow.target = this.convertToDecimalPlaces(this.domain.selectedListRow.target);
+            this.critDate = dateToFrmtDateYyyyMmDd( this.domain.selectedListRow.critDate );
             this.dmTemplateAttachmentSettings.attachmentGrp = this.domain.selectedListRow.attachmentGrpTemplate;
             this.dmTemplateAttachmentSettings.businessUnit = this.domain.selectedListRow.businessUnit;
             this.instructionAttachSettings.attachmentGrp = this.domain.selectedListRow.attachmentGrp;
@@ -233,7 +334,6 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
             this.visibleAttachmentSettings.businessUnit = this.domain.selectedListRow.businessUnit;
             this.classCodeChanged();
             this.skillLevelChanged();
-            // this.enableDisableFrequencyFields();
             this.enableDisableMeasurmentReq();
             this.changeMeasurementReq();
             this.handleTolearenceTypeSelection();
@@ -246,16 +346,13 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
                     this.instructionMemoText = this.domain.selectedListRow.instText;
                 }
             }
-            // this.updateHeaderInfo(this.domain.selectedListRow)
-            // if (this.domain.requiredToolsListNeedsLoading) {
             this.getRequiredToolsGridList(this.domain.selectedListRow);
-            // }
             this.handleRequiredToolChanged ();
         }
         if (!this.domain.recordCreationInProcess) {
             this.manageScreenAccess();
-            setTimeout( function () {
-                self.dataLoading = false;
+            setTimeout( () => {
+                this.dataLoading = false;
             }, 300 );
         } else {
             this.dataLoading = false;
@@ -263,8 +360,7 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
         }
     }
 
-    manageScreenAccess () {
-        // this.isToolNumberDisable = false;
+    manageScreenAccess(): void {
         this.isScreenReadOnly = false;
         this.domain.saveDataDisable = this.domain.recordCreationInProcess ? false : true;
         if ( !this.domain.selectedListRow || (this.domain.accessType != "E" || ( this.domain.selectedListRow && this.domain.selectedListRow.businessUnit != this.userData.businessUnit))) {
@@ -283,7 +379,7 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
         }
     }
 
-    enableDisableMeasurmentReq () {
+    enableDisableMeasurmentReq(): void {
         this.measurementReqDisable = this.domain.selectedListRow.measurementType == 'A';
         this.domain.selectedListRow.measurementReq = this.domain.selectedListRow.measurementType == 'A' ? "F" : this.domain.selectedListRow.measurementReq;
         this.defaultPreloadDataCaptureInfo();
@@ -291,7 +387,7 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
         this.dataChanged();
     }
 
-    changeMeasurementReq() {
+    changeMeasurementReq(): void {
         if (this.domain.selectedListRow.measurementReq != "T" && this.domain.selectedListRow.allowAttributeSpecs != "T") {
             this.toleranceControlDisable = true;
             this.domain.selectedListRow.machineCapable = 'F';
@@ -302,50 +398,49 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
         this.dataChanged();
     }
 
-    resetMachineData(rec) {
+    resetMachineData(rec: RiCommCrit): void {
         rec.machineDataTestName = null;
         rec.machineDataRetrievalMethod = "S";
         rec.machineDataDeviceId = null;
     }
 
-    loadDescriptionListsData () {
-        this.skillLevelElementArrayList = [];
-        this.skillLevelList = [];
-        this.classCodeElementArrayList = [];
-        this.classCodeList = [];
-        this.defectLocationList = [];
-        this.defectLocationElementArrayList = [];
-        this.methodList = [];
-        this.methodElementArrayList = [];
-        this.levelList = [];
-        this.levelElementArrayList = [];
-        let deferred = this.$q.defer();
-        this.riCommonCriteriaDetailService.getCommCritDescriptionListsData().then( data =>{
-            if ( data.message ) {
-                this.warningMessage = data.message;
-                angular.element( "#riCommonCriteriaDetailWarningModal" ).modal( "show" );
-                deferred.reject();
-            } else {
-                this.classCodeList = data.classCodeList;
-                this.skillLevelList = data.skillLevelList;
-                this.defectLocationList = data.defectLocationList;
-                this.methodList = data.methodList;
-                this.levelList = data.inspectionLevelList;
-                this.generateElementArrayFromObjects( this.classCodeList, this.classCodeElementArrayList, "classification", "description" );
-                this.generateElementArrayFromObjects( this.skillLevelList, this.skillLevelElementArrayList, "skillLevel", "skillDesc" );
-                this.generateElementArrayFromObjects( this.defectLocationList, this.defectLocationElementArrayList, "defectLocation", "defectLocDesc" );
-                this.generateElementArrayFromObjects( this.methodList, this.methodElementArrayList, "planCode", "planName", false );
-                // this.generateElementArrayFromObjects( this.levelList, this.levelElementArrayList, "inspectionLevel",  "inspLevelName");
-                if (this.domain.selectedListRow && this.domain.selectedListRow.planCode) {
-                    this.dependentListPopulateDefault();
-                }
-                deferred.resolve();
-            }
-        } );
-        return deferred.promise;
+    loadDescriptionListsData(): Promise<void>{
+		return new Promise<void>( (resolve, reject) => {
+			this.skillLevelElementArrayList = [];
+			this.skillLevelList = [];
+			this.classCodeElementArrayList = [];
+			this.classCodeList = [];
+			this.defectLocationList = [];
+			this.defectLocationElementArrayList = [];
+			this.methodList = [];
+			this.methodElementArrayList = [];
+			this.levelList = [];
+			this.levelElementArrayList = [];
+			this.riCommonCriteriaDetailService.getCommCritDescriptionListsData().subscribe( data =>{
+				if ( data.message ) {
+					this.warningMessage = data.message;
+					this.showOkWarningMessage(this.warningMessage);
+					reject();
+				} else {
+					this.classCodeList = data.classCodeList;
+					this.skillLevelList = data.skillLevelList;
+					this.defectLocationList = data.defectLocationList;
+					this.methodList = data.methodList;
+					this.levelList = data.inspectionLevelList;
+					this.generateElementArrayFromObjects( this.classCodeList, this.classCodeElementArrayList, "classification", "description" );
+					this.generateElementArrayFromObjects( this.skillLevelList, this.skillLevelElementArrayList, "skillLevel", "skillDesc" );
+					this.generateElementArrayFromObjects( this.defectLocationList, this.defectLocationElementArrayList, "defectLocation", "defectLocDesc" );
+					this.generateElementArrayFromObjects( this.methodList, this.methodElementArrayList, "planCode", "planName", false );
+					if (this.domain.selectedListRow && this.domain.selectedListRow.planCode) {
+						this.dependentListPopulateDefault();
+					}
+					resolve();
+				}
+			} );
+		})
     }
 
-    isPlanCodeSpecial () {
+    isPlanCodeSpecial(): boolean {
         switch (this.domain.selectedListRow.planCode) {
             case "F":
                 return true;
@@ -362,8 +457,7 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
         }
     }
 
-    classCodeChanged () {
-        // this.populateDescriptionField( "classificationCodeDesc", "description", "classification", this.classCodeList );
+    classCodeChanged(): void {
         if ( this.domain.selectedListRow.planCode == "1916" ) {
             if ( this.domain.selectedListRow.classification && this.getFieldValue( "classCriticalityCode", this.domain.selectedListRow.classification, "classification", this.classCodeList ) ) {
                 this.getAqlSampleListByPlanCode();
@@ -372,8 +466,9 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
                 this.oldClassification = this.domain.selectedListRow.classification;
             } else {
                 this.warningMessage = this.vari[0].CLASSCODE_REQUIRED_1916;
-                this.okExecute = "classCodeReset";
-                angular.element( "#riCommonCriteriaDetailWarningModal" ).modal( "show" );
+                this.showOkWarningMessage(this.warningMessage).then( ()=> {
+					this.resetClassification();
+				})
             }
         } else {
             this.oldClassification = this.domain.selectedListRow.classification;
@@ -381,17 +476,17 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
         this.dataChanged();
     }
 
-    skillLevelChanged () {
-        // this.populateDescriptionField( "skillLevelDesc", "skillDesc", "skillLevel", this.skillLevelList );
+    skillLevelChanged(): void {
         this.dataChanged();
     }
 
-    methodChanged () {
+    methodChanged(): void {
         if ( this.domain.selectedListRow.planCode == "1916" ) {
             if ( !this.domain.selectedListRow.classification || !this.getFieldValue( "classCriticalityCode", this.domain.selectedListRow.classification, "classification", this.classCodeList ) ) {
                 this.warningMessage = this.vari[0].CLASSCODE_REQUIRED_1916;
-                this.okExecute = "methodReset";
-                angular.element( "#riCommonCriteriaDetailWarningModal" ).modal( "show" );
+				this.showOkWarningMessage(this.warningMessage).then( ()=> {
+					this.resetMethod();
+				})
                 return;
             } else {
                 this.oldMethod = this.domain.selectedListRow.planCode;
@@ -399,39 +494,32 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
         } else {
             this.oldMethod = this.domain.selectedListRow.planCode;
         }
-        // this.populateDescriptionField( "methodDesc", "planName", "planCode", this.methodList );
         this.getAqlSampleListByPlanCode();
         this.enableDisableBasedOnPlanCode();
         this.dependentListPopulateDefault();
         this.dataChanged();
     }
 
-    resetClassification () {
+    resetClassification(): void {
         this.domain.selectedListRow.classification = this.oldClassification;
     }
 
-    resetMethod () {
+    resetMethod(): void {
         $log.info( "resetMethod: ", this.oldMethod );
         this.domain.selectedListRow.planCode = this.oldMethod;
-        // this.domain.selectedListRow.inspectionLevel = null;
-        // this.domain.selectedListRow.percentQty = null;
-        // this.domain.selectedListRow.aql = null;
         this.getAqlSampleListByPlanCode();
         if (this.domain.selectedListRow.planCode != '1916') {
             this.enableDisableBasedOnPlanCode();
         }
         this.dependentListPopulateDefault();
-        // this.populateDescriptionField( "methodDesc", "planName", "planCode", this.methodList );
     }
 
-    inspectLevelChanged () {
+    inspectLevelChanged(): void {
         $log.info( "inspectLevelChanged" );
-        // this.populateDescriptionField( "inspectionLevelDesc", "inspLevelName", "inspectionLevel", this.levelList );
         this.dataChanged();
     }
 
-    dependentListPopulateDefault () {
-        // dependent on planCode and classification
+    dependentListPopulateDefault(): void {
         let cls = this.domain.selectedListRow.classification;
         let level = this.getFieldValue( "classCriticalityCode", cls, "classification", this.classCodeList );
         let pcode = this.domain.selectedListRow.planCode;
@@ -464,8 +552,6 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
                     this.generateElementArrayFromObjects(tarr, this.levelElementArrayList, "inspectionLevel", "inspLevelName");
                     this.domain.selectedListRow.inspectionLevel = "1916-VII";
                 }
-
-                // this.populateDescriptionField( "inspectionLevelDesc", "inspLevelName", "inspectionLevel", this.levelList );
                 break;
             }
             case "Z14":
@@ -477,7 +563,7 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
         }
     }
 
-    enableDisableBasedOnPlanCode () {
+    enableDisableBasedOnPlanCode(): void {
         this.aqlDisable = false;
         this.inspectionLevelDisable = false;
         this.percentQtyDisable = false;
@@ -523,7 +609,7 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
         }
     }
 
-    defaultPreloadDataCaptureInfo () {
+    defaultPreloadDataCaptureInfo(): void {
         if (!this.dataLoading) {
             if ( this.domain.selectedListRow.measurementType == "A" ) {
                 this.domain.selectedListRow.preloadQtyType = "1";
@@ -533,19 +619,17 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
         }
     }
 
-    handleRequiredToolChanged () {
+    handleRequiredToolChanged(): void {
         if ( this.domain.selectedListRow.toolNumbersRequired == "T" ) {
             if (!this.domain.selectedListRow.minimumNumberToolsRequired || this.domain.selectedListRow.minimumNumberToolsRequired < 1) {
                 this.domain.selectedListRow.minimumNumberToolsRequired = 1;
             }
-            // this.isToolNumberDisable = false;
             this.toolNumberBtnDisable.add = false;
             this.toolNumberBtnDisable.delete = false;
             this.toolNumberBtnDisable.save = true;
             this.toolNumberBtnDisable.cancel = true;
         } else {
             this.domain.selectedListRow.minimumNumberToolsRequired = 0;
-            // this.isToolNumberDisable = true;
             this.toolNumberBtnDisable.add = true;
             this.toolNumberBtnDisable.delete = true;
             this.toolNumberBtnDisable.save = true;
@@ -554,72 +638,70 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
         this.dataChanged();
     }
 
-    loadInstructionMemoText () {
-        var deferred = this.$q.defer();
-        // crit instruction
-        let memoTextReqDto = {
-            "moduleType":   "RI",
-            "rStatus":      "A",
-            "mtsn":         this.domain.selectedListRow.instMtsn,
-            "businessUnit": this.domain.selectedListRow.businessUnit
-        };
-
-        if (memoTextReqDto.mtsn != null && memoTextReqDto.mtsn != 0) {
-            return this.riCommonCriteriaDetailService.getMemoText(memoTextReqDto)
-                .then(data => {
-                    if (data && data.memoHtml !== null && data.memoHtml !== "") {
-                        this.instructionMemoText = data.memoHtml;
-                        this.dataLoading = true;
-                        this.domain.selectedListRow.instText = this.instructionMemoText;
-                    } else {
-                        this.instructionMemoText = "";
-                    }
-                    this.dataLoading = false;
-                    deferred.resolve();
-                });
-        } else {
-            this.instructionMemoText = "";
-            deferred.resolve();
-        }
-
-        return deferred.promise;
+    loadInstructionMemoText(): Promise<void> {
+		return new Promise<void>((resolve) => {
+			let memoTextReqDto: MemoRequestDTO = {
+				"moduleType":   "RI",
+				"rStatus":      "A",
+				"mtsn":         this.domain.selectedListRow.instMtsn,
+				"businessUnit": this.domain.selectedListRow.businessUnit
+			};
+	
+			if (memoTextReqDto.mtsn != null && memoTextReqDto.mtsn != 0) {
+				return this.riCommonCriteriaDetailService.getMemoText(memoTextReqDto)
+					.subscribe(data => {
+						if (data && data.memoHtml !== null && data.memoHtml !== "") {
+							this.instructionMemoText = data.memoHtml;
+							this.dataLoading = true;
+							this.domain.selectedListRow.instText = this.instructionMemoText;
+						} else {
+							this.instructionMemoText = "";
+						}
+						this.dataLoading = false;
+						resolve();
+					});
+			} else {
+				this.instructionMemoText = "";
+				resolve();
+			}
+		})
     }
 
-    getAqlSampleListByPlanCode () {
-        var deferred = this.$q.defer();
-        if ( this.domain.selectedListRow && this.domain.selectedListRow.planCode && this.domain.selectedListRow.businessUnit ) {
-            let params = {
-                "businessUnit": this.domain.selectedListRow.businessUnit,
-                "planCode":     this.domain.selectedListRow.planCode
-            };
-            this.riCommonCriteriaDetailService.getAqlSampleList( params ).then( data =>{
-                if ( data.message ) {
-                    this.warningMessage = data.message;
-                    angular.element( "#riCommonCriteriaDetailWarningModal" ).modal( "show" );
-                    deferred.reject();
-                } else {
-                    let initAqlArrayList = [];
-                    for (let item of data.aqlSampleList) {
-                        if (initAqlArrayList.indexOf(item.aql) == -1) {
-                            initAqlArrayList.push(item.aql);
-                        }
-                    }
-                    let index = 0;
-                    this.aqlArrayList = [];
-                    for (let item of initAqlArrayList) {
-                        this.aqlArrayList.push({
-                            "aql":   item,
-                            "order": index++
-                        });
-                    }
-                    deferred.resolve();
-                }
-            } );
-        }
-        return deferred.promise;
+    getAqlSampleListByPlanCode(): Promise<void> {
+		return new Promise<void>( (resolve, reject) => {
+			if ( this.domain.selectedListRow && this.domain.selectedListRow.planCode && this.domain.selectedListRow.businessUnit ) {
+				let params = {
+					"businessUnit": this.domain.selectedListRow.businessUnit,
+					"planCode":     this.domain.selectedListRow.planCode
+				};
+				this.riCommonCriteriaDetailService.getAqlSampleList( params ).subscribe( data =>{
+					if ( data.message ) {
+						this.warningMessage = data.message;
+						this.showOkWarningMessage(this.warningMessage);
+						reject();
+					} else {
+						let initAqlArrayList = [];
+						for (let item of data.aqlSampleList) {
+							if (initAqlArrayList.indexOf(item.aql) == -1) {
+								initAqlArrayList.push(item.aql);
+							}
+						}
+						let index = 0;
+						this.aqlArrayList = [];
+						for (let item of initAqlArrayList) {
+							this.aqlArrayList.push({
+								"aql":   item,
+								"order": index++
+							});
+						}
+						resolve();
+					}
+				} );
+			}
+		})
     }
 
-    generateElementArrayFromObjects ( objectArrayToBeConverted, resultElementArrayList, fieldName, fieldDesc, includeBlank = true ) {
+    generateElementArrayFromObjects( objectArrayToBeConverted: any, resultElementArrayList: any, fieldName?: string, fieldDesc?: string, includeBlank: boolean = true ): void {
         if ( objectArrayToBeConverted ) {
             if (fieldDesc) {
                 resultElementArrayList.length = 0;
@@ -632,7 +714,7 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
                         "label": objectArrayToBeConverted[i][fieldName] + ' - ' + objectArrayToBeConverted[i][fieldDesc]
                     } );
                 }
-                resultElementArrayList.sort((a, b) => (a.label > b.label) ? 1 : -1);
+                resultElementArrayList.sort((a: GeneratedElementType, b: GeneratedElementType) => (a.label > b.label) ? 1 : -1);
             } else {
                 resultElementArrayList.length = 0;
                 if (includeBlank) {
@@ -646,10 +728,10 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
         }
     }
 
-    getFieldValue ( fieldName, value, indexField, listOfObjects ) {
+    getFieldValue( fieldName: string, value: string, indexField: string, listOfObjects: GClassCode[] ) {
         let val = null;
         if ( listOfObjects && value ) {
-            let row = listOfObjects.find( function ( item ) {
+            let row = listOfObjects.find( ( item ) => {
                 return item[indexField] == value;
             } );
             if ( row ) {
@@ -660,68 +742,31 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
         return val;
     }
 
-    populateDescriptionField ( descToBeSet, descProperty, codePropertyNeedToBeMatched, listOfObjects ) {
-        console.log();
-        let value = this.getFieldValue( descProperty, this.domain.selectedListRow[codePropertyNeedToBeMatched], codePropertyNeedToBeMatched, listOfObjects );
-        $log.info( "populateDescriptionField: ", value );
-        this[descToBeSet] = value;
-        this.dataChanged();
-    }
-
-    visibleAttachmentSaveEvent(attachmentGrp) {
+    visibleAttachmentSaveEvent(attachmentGrp: number): void {
         this.domain.selectedListRow.attachmentGrpViewable = attachmentGrp;
         this.domain.selectedListRow.isVisibleAttachmentRevised = "T";
         this.dataChanged();
     }
 
-    dmTemplateAttachmentSaveEvent ( attachmentGrp ) {
+    dmTemplateAttachmentSaveEvent( attachmentGrp: number ): void {
         this.domain.selectedListRow.attachmentGrpTemplate = attachmentGrp;
         this.domain.selectedListRow.isDmAttachmentRevised = "T";
         this.dataChanged();
     }
 
-    instAttachmentSaveEvent ( attachmentGrp ) {
+    instAttachmentSaveEvent( attachmentGrp: number ): void {
         this.domain.selectedListRow.attachmentGrp = attachmentGrp;
         this.domain.selectedListRow.isInstAttachmentRevised = "T";
         this.dataChanged();
     }
 
-    // updateDomainCritObjectOnTabChange () {
-    //     if ( this.critRecord ) {
-    //         if ( this.isDataModified && !this.isScreenReadOnly ) {
-    //             // this.assignBooleanFieldToStringProperty();
-    //             this.domain.selectedListRow.dateExpires = this.dateToFrmtDate( this.domain.selectedListRow.dateExpires );
-    //             this.domain.modifiedCritRecord = this.critRecord;
-    //         }
-    //         else{
-    //             this.domain.modifiedCritRecord = this.domain.modifiedCritRecord? this.domain.modifiedCritRecord: null;
-    //         }
-    //     }
-    // }
-
-    // // assignBooleanFieldToStringProperty(){
-    // //     this.domain.selectedListRow.prvntIfPriorCritIncmp = this.convertBooleanPropertiesToString(this.prvntIfPriorCritIncmp);
-    // //     this.domain.selectedListRow.requireRevision = this.convertBooleanPropertiesToString(this.requireRevision);
-    // //     this.domain.selectedListRow.firstarticle = this.convertBooleanPropertiesToString(this.firstarticle);
-    // //     this.domain.selectedListRow.rework = this.convertBooleanPropertiesToString(this.rework);
-    // //     this.domain.selectedListRow.engineering = this.convertBooleanPropertiesToString(this.engineering);
-    // //     this.domain.selectedListRow.lotByLot =  this.convertBooleanPropertiesToString(this.lotByLot);
-    // //     this.domain.selectedListRow.measurementReq = this.convertBooleanPropertiesToString(this.measurementReq);
-    // //     this.domain.selectedListRow.allowAttributeSpecs = this.convertBooleanPropertiesToString(this.allowAttributeSpecs);
-    // //     this.domain.selectedListRow.toolNumbersRequired = this.convertBooleanPropertiesToString(this.toolNumbersRequired);
-    // // }
-
-    // convertBooleanPropertiesToString ( property ) {
-    //     return property == true ? "T" : "F";
-    // }
-
-    instructionsModified() {
+    instructionsModified(): void {
         this.domain.selectedListRow.isInstTextRevised = 'T';
         this.domain.selectedListRow.instText = this.instructionMemoText;
         this.dataChanged();
     }
 
-    dataChanged () {
+    dataChanged(): void {
         if ( !this.dataLoading && !this.isScreenReadOnly ) {
             this.isDataModified = true;
             this.domain.recordModified = true;
@@ -735,26 +780,27 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
         }
     }
 
-    setDfltMachineDataTestName() {
-        if (this.domain.selectedListRow && this.isNullOrEmpty(this.domain.selectedListRow.machineDataTestName) && this.domain.selectedListRow.machineCapable == "T") {
-            this.domain.selectedListRow.machineDataTestName = ( !this.isNullOrEmpty(this.domain.selectedListRow.critCode) ) ? 'RI - ' + this.domain.selectedListRow.critCode : "";
+    setDfltMachineDataTestName(): void {
+        if (this.domain.selectedListRow && isNullOrEmpty(this.domain.selectedListRow.machineDataTestName) && this.domain.selectedListRow.machineCapable == "T") {
+            this.domain.selectedListRow.machineDataTestName = ( !isNullOrEmpty(this.domain.selectedListRow.critCode) ) ? 'RI - ' + this.domain.selectedListRow.critCode : "";
         } else if (this.domain.selectedListRow && this.domain.selectedListRow.machineCapable != "T") {
             this.resetMachineData(this.domain.selectedListRow);
         }
         this.dataChanged();
     }
 
-    createNewCrit () {
+    createNewCrit(): void {
         this.domain.recordCreationInProcess = true;
         this.domain.deleteDisable = true;
         this.domain.createNewDisable = true;
         this.domain.selectedListRow = {};
         this.domain.selectedListRow.measurementType = "A";
         this.domain.selectedListRow.planCode = this.domain.riSetup.sampMthdDflt ? this.domain.riSetup.sampMthdDflt : "";
-        this.domain.selectedListRow.aql = this.domain.riSetup.aqlDflt ? this.domain.riSetup.aqlDflt : "";
+        this.domain.selectedListRow.aql = this.domain.riSetup.aqlDflt ? this.domain.riSetup.aqlDflt : null; 
         this.domain.selectedListRow.inspectionLevel = this.domain.riSetup.inspLevelDflt ? this.domain.riSetup.inspLevelDflt : "";
         this.domain.selectedListRow.units2 = this.domain.riSetup.defUnits ? this.domain.riSetup.defUnits : "";
-        this.domain.selectedListRow.classification = this.domain.riSetup.dfltClassification ? this.domain.riSetup.dfltClassification : "";
+        // this.domain.selectedListRow.classification = this.domain.riSetup.dfltClassification ? this.domain.riSetup.dfltClassification : ""; // riSetup doesn't have dfltClassification field
+        this.domain.selectedListRow.classification = "";
         this.domain.selectedListRow.firstarticle = "F";
         this.domain.selectedListRow.lotByLot =  "F";
         this.domain.selectedListRow.rework =  "F";
@@ -801,44 +847,39 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
         this.oldClassification = null;
         this.domain.requiredToolsList = [];
         this.domain.requiredToolsList = [];
-        // this.isToolNumberDisable = true;
         this.instructionMemoText = "";
         this.emptyDescriptionFields();
         this.enableDisableMeasurmentReq();
         this.changeMeasurementReq();
         this.defaultPreloadDataCaptureInfo();
         this.handleTolearenceTypeSelection();
-        // this.updateHeaderInfo( this.critRecord );
         if ( this.domain.selectedListRow.planCode ) {
-            // this.populateDescriptionField( "methodDesc", "planName", "planCode", this.methodList );
             this.getAqlSampleListByPlanCode();
             this.enableDisableBasedOnPlanCode();
             this.dependentListPopulateDefault();
-        }
-        if ( this.domain.selectedListRow.classification ) {
-            // this.populateDescriptionField( "classificationCodeDesc", "description", "classification", this.classCodeList );
         }
         this.manageScreenAccess();
         this.dataChanged();
         this.isToleranceTypeCustom = false;
     }
 
-    getCritStatusBasedOnParams () {
+    getCritStatusBasedOnParams(): string {
         let critStatus = "";
         if ( this.domain.riSetup.reqCritApproval == "F" ) {
             critStatus = "A";
         } else {
-            if ( this.domain.riSetup.reqNewCritReadyAppr == "F" ) {
-                critStatus = "W";
-            } else {
-                critStatus = "N";
-            }
+            // if ( this.domain.riSetup.reqNewCritReadyAppr == "F" ) { // riSetup doesn't have reqNewCritReadyAppr field
+            //     critStatus = "W";
+            // } else {
+            //     critStatus = "N";
+            // }
+            critStatus = "W";
         }
 
         return critStatus;
     }
 
-    handleTolearenceTypeSelection () {
+    handleTolearenceTypeSelection(): void {
         if ( this.domain.selectedListRow.toleranceType == "T" ) {
             this.specMinDisable = true;
             this.specMaxDisable = true;
@@ -900,21 +941,21 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
         this.dataChanged();
     }
 
-    calculateToleranceFieldValues() {
+    calculateToleranceFieldValues(): void {
         if (!this.dataLoading) {
-            if (this.domain.selectedListRow.toleranceType == "B" && !this.isNullOrEmpty(this.domain.selectedListRow.target)
-                && !this.isNullOrEmpty(this.domain.selectedListRow.bilateralTolerance)) {
-                this.domain.selectedListRow.specMin = parseFloat(this.domain.selectedListRow.target) - parseFloat(this.domain.selectedListRow.bilateralTolerance);
-                this.domain.selectedListRow.specMax = parseFloat(this.domain.selectedListRow.target) + parseFloat(this.domain.selectedListRow.bilateralTolerance);
+            if (this.domain.selectedListRow.toleranceType == "B" && !isNullOrEmpty(this.domain.selectedListRow.target)
+                && !isNullOrEmpty(this.domain.selectedListRow.bilateralTolerance)) {
+                this.domain.selectedListRow.specMin = this.domain.selectedListRow.target - this.domain.selectedListRow.bilateralTolerance;
+                this.domain.selectedListRow.specMax = this.domain.selectedListRow.target + this.domain.selectedListRow.bilateralTolerance;
                 this.domain.selectedListRow.specMin = this.convertToDecimalPlaces(this.domain.selectedListRow.specMin);
                 this.domain.selectedListRow.specMax = this.convertToDecimalPlaces(this.domain.selectedListRow.specMax);
                 this.domain.selectedListRow.bilateralTolerance = this.convertToDecimalPlaces(this.domain.selectedListRow.bilateralTolerance);
                 this.domain.selectedListRow.bilateralTolerance = this.convertToDecimalPlaces(this.domain.selectedListRow.bilateralTolerance);
                 this.domain.selectedListRow.target = this.convertToDecimalPlaces(this.domain.selectedListRow.target);
             }
-            if (this.domain.selectedListRow.toleranceType == "U" && !this.isNullOrEmpty(this.domain.selectedListRow.target)) {
-                this.domain.selectedListRow.specMin = parseFloat(this.domain.selectedListRow.target) - parseFloat(this.domain.selectedListRow.negativeTolerance);
-                this.domain.selectedListRow.specMax = parseFloat(this.domain.selectedListRow.target) + parseFloat(this.domain.selectedListRow.positiveTolerance);
+            if (this.domain.selectedListRow.toleranceType == "U" && !isNullOrEmpty(this.domain.selectedListRow.target)) {
+                this.domain.selectedListRow.specMin = this.domain.selectedListRow.target - this.domain.selectedListRow.negativeTolerance;
+                this.domain.selectedListRow.specMax = this.domain.selectedListRow.target + this.domain.selectedListRow.positiveTolerance;
                 this.domain.selectedListRow.specMin = this.convertToDecimalPlaces(this.domain.selectedListRow.specMin);
                 this.domain.selectedListRow.specMax = this.convertToDecimalPlaces(this.domain.selectedListRow.specMax);
                 this.domain.selectedListRow.negativeTolerance = this.convertToDecimalPlaces(this.domain.selectedListRow.negativeTolerance);
@@ -925,7 +966,7 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
         }
     }
 
-    emptyCharecteristicFields() {
+    emptyCharecteristicFields(): void {
         if (!this.dataLoading) {
             this.domain.selectedListRow.specMin = null;
             this.domain.selectedListRow.specMax = null;
@@ -936,22 +977,22 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
         }
     }
 
-    convertToDecimalPlaces(fieldValue) {
-        let precision = this.domain.selectedListRow.minimumDecimalPrecision ? this.domain.selectedListRow.minimumDecimalPrecision : 0;
-        let newValue = fieldValue;
-        if (fieldValue !== null && fieldValue !== undefined && !isNaN(fieldValue) && fieldValue !== '' && precision > 0) {
+    convertToDecimalPlaces(fieldValue: number): number {
+        let precision: number = this.domain.selectedListRow.minimumDecimalPrecision ? this.domain.selectedListRow.minimumDecimalPrecision : 0;
+        let newValue: number = fieldValue;
+        if (fieldValue !== null && fieldValue !== undefined && !isNaN(fieldValue) && precision > 0) {
             let power = Math.pow(10, precision);
-            newValue = (Math.round(parseFloat(newValue) * power) / power).toFixed(precision);
-        } else if (fieldValue !== null && fieldValue !== undefined && !isNaN(fieldValue) && fieldValue !== '' && precision == 0) {
+            newValue = Number( (Math.round(newValue * power) / power).toFixed(precision) );
+        } else if (fieldValue !== null && fieldValue !== undefined && !isNaN(fieldValue) && precision == 0) {
             let power = Math.pow(10, 6);
-            newValue = (Math.round(parseFloat(newValue) * power) / power).toFixed(6);
+            newValue = Number((Math.round(newValue * power) / power).toFixed(6));
         }
-        return Number(newValue);
+        return newValue;
     }
 
-    listGetHistoryGridConfig ( self ) {
-        let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
-        gridConfig.columns = this.getListGridColumns( this.vari[0] );
+    listGetHistoryGridConfig(): TipGridConfig<RiCommCritHist> {
+        let gridConfig = GridComponent.getGridDefaultConfig(this.riCommonCriteriaHistoryListGridContainer)//Load default config from Grid Component
+        gridConfig.columns = this.riCommonCriteriaService.getListGridColumns( this.vari[0] );
         gridConfig.height = 300;
         gridConfig.width = "100%";
         gridConfig.columnAutoWidth = true;
@@ -969,66 +1010,67 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
         gridConfig.scrolling = {
             "mode": 'infinite'
         };
-        gridConfig.bindingOptions = {
-            'dataSource': 'vm.results',
-        };
+
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
             $log.info('onContentReady');
             superOnContentReady(e);
-            let dataGrid = getGridInstance(this.riCommonCriteriaHistoryListGridContainer);
+            let dataGrid = this.riCommonCritHistGrid.getGridInstance();
             let selectedRows = dataGrid.getSelectedRowsData();
             if (!selectedRows || selectedRows.length == 0) {
-                dataGrid.selectRows(this.riCommonCriteriaHistoryList[0], false);
-                let rowData = e.component.getSelectedRowsData(0)[0];
+                dataGrid.selectRows([this.riCommonCriteriaHistoryList[0]], false);
+                let rowData = e.component.getSelectedRowsData()[0];
                 if (rowData) {
-                    self.loadAuditInstructionMemoText(rowData);
+                    this.loadAuditInstructionMemoText(rowData);
                 }
             } else {
-                self.loadAuditInstructionMemoText(selectedRows[0]);
+                this.loadAuditInstructionMemoText(selectedRows[0]);
             }
         };
         gridConfig.onRowClick = ( e ) => {
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
-                self.loadAuditInstructionMemoText(e.data);
+                this.loadAuditInstructionMemoText(e.data);
             }
         };
-        gridConfig.stateStoring = initGridStateStoring( self, self.riCommonCriteriaHistoryListGridContainer, self.riCommonCriteriaHistoryListGenericName );
-        gridConfig.onToolbarPreparing = ( e ) => {
-            getToolBarConfig( e, self, self.riCommonCriteriaHistoryListGridContainer, self.riCommonCriteriaHistoryListGenericName, self.gridConfigList, self.vari[0], false );
-        };
+		gridConfig.stateStoring = this.riCommonCritHistGridHelper.initGridStateStoring();
+        gridConfig.toolbar = this.riCommonCritHistGridHelper.getToolBarConfig(gridConfig.columns);
         return gridConfig;
     }
 
-    openRiCommonCriteriaHistory() {
+    openRiCommonCriteriaHistory(): void {
         if (this.domain.selectedListRow && this.domain.selectedListRow.riCommCritPk > 0) {
-            let params = {
+            let params: CriteriaBaseRequestDTO = {
                 "critCode":     this.domain.selectedListRow.critCode,
                 "businessUnit": this.domain.selectedListRow.businessUnit
             };
-            this.riCommonCriteriaDetailService.getRiCommCritHistory(params).then(data =>{
+            this.riCommonCriteriaDetailService.getRiCommCritHistory(params).subscribe(data =>{
                 if (data.message) {
                     this.warningMessage = data.message;
-                    angular.element("#riCommonCriteriaDetailWarningModal").modal("show");
+					this.showOkWarningMessage(this.warningMessage);
                 } else {
-                    angular.element("#riCommonCriteriaAuditTrailModal").modal("show");
-                    this.auditMemoText = "";
-                    this.riCommonCriteriaHistoryList = [];
-                    if (data.riCommCritHistList) {
-                        this.riCommonCriteriaHistoryList = data.riCommCritHistList;
-                    }
-                    getGridInstance(this.riCommonCriteriaHistoryListGridContainer).refresh();
-                    getGridInstance(this.riCommonCriteriaHistoryListGridContainer).repaint();
+					showModal("#riCommonCriteriaAuditTrailModal");
+                    setTimeout(() => {
+                        this.riCommonCritHistGridHelper = new GridHelper(this.dataService, this.riCommonCriteriaHistoryListGridContainer, 
+                            this.riCommonCriteriaHistoryListGenericName, this.riCommonCritHistGrid.getGridInstance());
+                        this.riCommonCriteriaHistoryListGridConfig = this.listGetHistoryGridConfig();
+                        this.auditMemoText = "";
+                        this.riCommonCriteriaHistoryList = [];
+                        if (data.riCommCritHistList) {
+                            this.riCommonCriteriaHistoryList = data.riCommCritHistList;
+                        }
+                        this.riCommonCritHistGrid.getGridInstance().refresh();
+                        this.riCommonCritHistGrid.getGridInstance().repaint();
+                    }, 10);
                 }
             });
         }
     }
 
-    closeRiCommonCriteriaHistory() {
-        getGridInstance(this.riCommonCriteriaHistoryListGridContainer).hideColumnChooser();
+    closeRiCommonCriteriaHistory(): void {
+        this.riCommonCritHistGrid.getGridInstance().hideColumnChooser();
     }
 
-    loadAuditInstructionMemoText (rowData) {
+    loadAuditInstructionMemoText (rowData): void {
         let memoTextReqDto = {
             "moduleType":   "RI",
             "rStatus":      "A",
@@ -1038,146 +1080,32 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
         this.auditTextAttachSettings.attachmentGrp = rowData.attachmentGrp;
         this.auditTextAttachSettings.businessUnit = rowData.businessUnit;
         if ( memoTextReqDto.mtsn != null && memoTextReqDto.mtsn != 0 ) {
-            return this.dataService.getMemoHistText( memoTextReqDto )
-                .then( data => {
-                    this.auditMemoText = data.data.text;
+            this.riCommonCriteriaDetailService.getMemoHistText( memoTextReqDto )
+                .subscribe( data => {
+                    this.auditMemoText = data.text;
                 } );
         } else {
             this.auditMemoText = "";
         }
     }
 
-    getAuditEditorConfig() {
-        let self = this;
-        let editorConfig = this.getDefaultHtmlEditorConfig();
-        editorConfig.height = 200;
-        editorConfig.readOnly = 'true';
-        editorConfig.bindingOptions = {
-            "value":    'vm.auditMemoText',
-            "readOnly": 'true',
-            "disabled": 'false'
-        };
-        return editorConfig;
-    }
-
-    cleanup ( eventType, event ) {
-        $log.info( "cleanup eventType =" + eventType );
-        var doLogout = true;
-        switch ( eventType ) {
-            case "stateChange":
-                super.cleanup();
-                $log.info( "goingtostate=", super.getGoingToState() );
-                if (this.isDataModified || this.requiredToolChanged) {
-                    event.preventDefault();
-                    this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
-                    angular.element( '#riCommonCriteriaDetailWarningModal' ).modal( 'show' );
-                }
-                doLogout = false;
-
-                break;
-            case "tip:download":
-                doLogout = false;
-                break;
-            case "unloadHandler":
-                super.cleanup("unloadHandler");
-                break;
-            case "tip:logout":
-                $log.info( "unloadHandler" );
-                doLogout = false;
-                break;
-        }
-        return doLogout;
-    }
-
-    warnClickOK () {
-        switch ( this.okExecute ) {
-            case "methodReset":
-                this.resetMethod();
-                break;
-            case "classCodeReset":
-                this.resetClassification();
-                break;
-            default:
-                break;
-        }
-        this.okExecute = null;
-    }
-
-    emptyDescriptionFields() {
+    emptyDescriptionFields(): void {
         this.methodDesc = "";
         this.classificationCodeDesc = "";
         this.skillLevelDesc = "";
         this.inspectionLevelDesc = "";
     }
 
-    toggleSpcCriteria() {
-        angular.element("#commonCriteriaSpcCritModal").modal("show");
+    toggleSpcCriteria(): void {
+		showModal('#commonCriteriaSpcCritModal')
     }
 
-    createSpcCriteria() {
+    createSpcCriteria(): void {
         this.domain.selectedListRow.spcCritSn = -1;
         this.dataChanged();
     }
 
-    showInfoDrilldownFrom(fieldData, caption, type) {
-        if (!this.isNullOrEmpty(fieldData) && type != null) {
-            let params = {
-                "drilldownSn":    fieldData,
-                "drilldownValue": "COM",
-                "businessUnit":   this.userData.businessUnit,
-                "drilldownType":  type
-            };
-            showInfoDrilldown(this, caption, params);
-        }
-    }
-
-    assetNumberFindFormGridClickOK(selectedRows) {
-        angular.element('#assetNumberQuery').modal("hide");
-        if (selectedRows && selectedRows.length > 0) {
-            if (this.domain.requiredToolsList.filter((data)=> {
-                return data.assetName === selectedRows[0].toolNum;
-            }).length > 0) {
-                this.showWarningMessage("THE_SELECTED_ASSET_NUMBER_ALREADY_EXISTS", this.enums.MESSAGE_DIALOG_BOX.OK);
-                return;
-            }
-            this.customEditField.assetName = selectedRows[0].toolNum;
-            this.assetRecordType = 'N';
-            this.requiredToolChanged = true;
-        }
-    }
-
-    assetFamilyFindFormGridClickOK(selectedRows) {
-        angular.element('#assetFamilyQuery').modal("hide");
-        if (selectedRows && selectedRows.length > 0) {
-            if (this.domain.requiredToolsList.filter((data)=> {
-                return data.assetName === selectedRows[0].toolFamily;
-            }).length > 0) {
-                this.showWarningMessage("THE_SELECTED_ASSET_FAMILY_ALREADY_EXISTS", this.enums.MESSAGE_DIALOG_BOX.OK);
-                return;
-            }
-            this.customEditField.assetName = selectedRows[0].toolFamily;
-            this.assetRecordType = 'F';
-            this.requiredToolChanged = true;
-        }
-    }
-
-    openSearchOnTypeFindForm(showOrHide) {
-        if (showOrHide == "hideOkay") {
-            if (this.searchOnAssetType == "assetNumber") {
-                angular.element("#assetNumberQuery").modal("show");
-                openAssetNumberFindForm(this, false);
-            } else {
-                angular.element("#assetFamilyQuery").modal("show");
-                openAssetFamilyFindForm(this, false);
-            }
-
-            angular.element('#assetTypeModal').modal('hide');
-        } else {
-            angular.element('#assetTypeModal').modal(showOrHide);
-        }
-    }
-
-    handleAssetType() {
+    handleAssetType(): void {
         if (this.searchOnAssetType == "assetNumber") {
             console.log('assetNumber');
             this.searchOnAssetNumber = true;
@@ -1189,43 +1117,11 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
         }
     }
 
-    requiredToolsListGridConfig(self) {
-        let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
+    requiredToolsListGridConfig(): TipGridConfig<RiCritRequiredTools> {
+        let gridConfig = GridComponent.getGridDefaultConfig(this.requiredToolsGridContainer); //Load default config from Grid Component
         gridConfig.columns = this.riCommonCriteriaDetailService.getrequiredToolsGridColumns( this.vari[0] );
-        let superCustomizeColumns = gridConfig.customizeColumns;
-        gridConfig.customizeColumns = (columns, refreshColumnOnly) => {
-            superCustomizeColumns(columns);
-            if (refreshColumnOnly) {
-                return;
-            }
-            $.each(columns, function (index, col) {
-                if (col.dataField === 'assetName') {
-                    col.editCellTemplate = (container, options) => {
-                        let templtet = `<div class="row"><div class="col-sm-10"><input type="text" class="form-control"`;
-                        templtet += `class="form-control input-sm" `;
-                        templtet += `ng-model="vm.customEditField.assetName" ng-disabled = "true"/>`;
-                        templtet += `</div><div class="col-sm-1 text-center">`;
-                        templtet += `<i class="fa fa-ellipsis-v text-center cell-findform" ng-click = "vm.openSearchOnTypeFindForm('show')">`;
-                        templtet += `</i></div>`;
-                        container.append(self.$compile(templtet)(self.scope));
-                    };
-                }
-            });
-        };
-
         gridConfig['editing'] = {
             "mode": 'column',
-        };
-
-        gridConfig.onRowInserted = (e) => {
-
-        };
-
-        gridConfig.onRowRemoved = (e) => {
-        };
-
-        gridConfig.onSelectionChanged = (e) => {
-
         };
         gridConfig.onRowClick = (e) => {
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
@@ -1233,7 +1129,7 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
                 if (this.domain.selectedListRow.toolNumbersRequired === 'F') return;
                 if (gridDoubleClick(e)) {
                     this.requiredToolsEdit = true;
-                    self.customEditField.assetName = e.data.assetName;
+                    this.customEditField.assetName = e.data.assetName;
                     e.component.editRow(e.rowIndex);
                     this.toolNumberBtnDisable.add = true;
                     this.toolNumberBtnDisable.delete = true;
@@ -1242,19 +1138,19 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
                 }
             }
         };
-
-        //Setup the data items
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
             superOnContentReady(e);
         };
         gridConfig.height = 300;
-        gridConfig.pageSize = 10;
+		gridConfig.paging = {
+			pageSize: 10
+		}
 
         return gridConfig;
     }
 
-    addNewRequiredTool() {
+    addNewRequiredTool(): void {
         this.requiredToolChanged = true;
         this.toolNumberBtnDisable.add = true;
         this.toolNumberBtnDisable.delete = true;
@@ -1262,11 +1158,11 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
         this.toolNumberBtnDisable.cancel = false;
         this.customEditField.assetName = "";
         this.searchOnAssetType = "assetNumber";
-        let datagrid = getGridInstance(this.requiredToolsGridContainer);
+        let datagrid = this.requiredToolsGrid.getGridInstance();
         datagrid.addRow();
     }
 
-    deleteRequiredTool() {
+    deleteRequiredTool(): void {
         this.requiredToolChanged = false;
         this.domain.requiredToolsList.splice(this.reToolsEditRowIndex, 1);
         if (this.domain.requiredToolsList.length == 0) this.toolNumberBtnDisable.delete = true;
@@ -1274,12 +1170,12 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
         this.dataChanged();
     }
 
-    saveRequiredToolRecord() {
+    saveRequiredToolRecord(): void {
         if (!this.requiredToolsEdit) {
-            let NewRecord = {};
+            let NewRecord: { assetName?: string; assetType?: string; } = {};
             NewRecord.assetName = this.customEditField.assetName;
             NewRecord.assetType = this.assetRecordType;
-            this.domain.requiredToolsList.push(angular.copy(NewRecord));
+            this.domain.requiredToolsList.push(lodash.cloneDeep(NewRecord));
             this.customEditField.assetName = '';
             this.assetRecordType = '';
             if (this.domain.selectedListRow.minimumNumberToolsRequired < this.domain.requiredToolsList.length) {
@@ -1295,8 +1191,8 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
         this.dataChanged();
     }
 
-    cancelEdit() {
-        let datagrid = getGridInstance(this.requiredToolsGridContainer);
+    cancelEdit(): void {
+        let datagrid = this.requiredToolsGrid.getGridInstance();
         datagrid.cancelEditData();
         this.toolNumberBtnDisable.add = false;
         this.toolNumberBtnDisable.delete = false;
@@ -1305,11 +1201,11 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
         this.requiredToolChanged = false;
     }
 
-    disableCustomFunction() {
+    disableCustomFunction(): boolean {
         return this.domain.selectedListRow.toleranceType == 'C' ? (this.isScreenReadOnly  ? true : false) : true;
     }
 
-    initializeCustomDataVariables() {
+    initializeCustomDataVariables(): void {
         this.retrievalMethods = [
             {
                 "method": "Entry"
@@ -1330,98 +1226,17 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
         this.customDataCalcGridData = [];
         this.customDataCalcGridContainer = "riCommonCritCustomDataGridContainer";
         this.editCustomDataRow = false;
-        this.customDataCalcGridConfig = this.getCustomDataCalcGridConfig(this);
+        this.customDataCalcGridConfig = this.getCustomDataCalcGridConfig();
         this.numOfCurrentCustomRows = this.customDataCalcGridData.length;
-        this.currentCustomGrid = angular.copy(this.customDataCalcGridData);
+        this.currentCustomGrid = lodash.cloneDeep(this.customDataCalcGridData);
         this.domain.customDataEdited = false;
     }
 
-    getCustomDataCalcGridColumns(lang) {
-        let columns = [
-            {
-                "alignment":    'center',
-                "dataField":    'identifier',
-                "cssClass":     'readonly',
-                "allowEditing": false,
-                "caption":      lang.IDENTIFIER
-            },
-            {
-                "alignment":    'center',
-                "dataField":    'testName',
-                "allowEditing": true,
-                "caption":      lang.TEST_NAME
-            },
-            {
-                "alignment":    'center',
-                "dataField":    'displayOrder',
-                "allowEditing": true,
-                "caption":      lang.DISPLAY_ORDER
-            },
-            {
-                "alignment":          'center',
-                "dataField":          'finalChekbox',
-                "dataType":           "boolean",
-                "cssClass":           'readonly',
-                "allowEditing":       false,
-                "caption":            lang.FINAL,
-                "calculateCellValue": function (data) {
-                    let cellvalue = data.finalChekbox == 'T' ? true : false;
-                    return cellvalue;
-                },
-                "setCellValue": function (rowData, value) {
-                    var newValue = (value == true ? 'T' : 'F');
-                    this.defaultSetCellValue(rowData, newValue);
-                },
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'valueDesc',
-                "caption":   lang.VALUE_DESCRIPTION
-            },
-            {
-                "alignment": 'center',
-                "dataField": "retrievalMethod",
-                "caption":   lang.RETRIEVAL_METHOD,
-                "lookup":    {
-                    "dataSource":  this.retrievalMethods,
-                    "valueExpr":   "method",
-                    "displayExpr": "method"
-                },
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'deviceId',
-                "caption":   lang.DEVICE_ID
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'toleranceMin',
-                "caption":   lang.TOLERANCE_MIN
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'toleranceMax',
-                "caption":   lang.TOLERANCE_MAX
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'formula',
-                "caption":   lang.FORMULA,
-                "minWidth":  300
-            }
-        ];
-        return columns;
-    }
-
-    getCustomDataCalcGridConfig(self) {
-        let gridConfig = new GridController().getGridDefaultConfig();
-        gridConfig.columns = this.getCustomDataCalcGridColumns(this.vari ? this.vari[0] : {});
+    getCustomDataCalcGridConfig(): TipGridConfig<any> {
+        let gridConfig =  GridComponent.getGridDefaultConfig(this.customDataCalcGridContainer)
+        gridConfig.columns = this.riCommonCriteriaDetailService.getCustomDataCalcGridColumns(this.vari ? this.vari[0] : {}, this.retrievalMethods);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
-        gridConfig['bindingOptions'] = {
-            "dataSource":            'vm.results',
-            'editing.allowUpdating': 'true'
-        };
         gridConfig['filterRow'] = {
             "visible": false
         };
@@ -1436,14 +1251,16 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
             "allowSearch": false
         };
         gridConfig['selection'] = { "mode": 'single' };
-        gridConfig['editing'] =  { "mode": 'cell' };
+		gridConfig.editing = {
+            "mode":          'cell',
+            "allowUpdating": true,
+        };
         gridConfig.onContentReady = ( e ) => {
-            var dataGrid = getGridInstance(this.customDataCalcGridContainer);
             this.customDataCalcGridInstance = e.component;
         };
         gridConfig['onEditorPreparing'] = (e) => {
             if (e.row && e.row.data) {
-                e.component.selectRowsByIndexes([ e.row.dataIndex ]);
+                e.component.selectRowsByIndexes([ e.row.rowIndex ]);
                 if (e.row.data.finalChekbox == "F") {
                     if (e.dataField == "retrievalMethod") {
                         e.editorOptions.readOnly = false;
@@ -1468,48 +1285,14 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
                 }
             }
         };
-
-        let superCustomizeColumns = gridConfig.customizeColumns;
-        gridConfig.customizeColumns = (columns, refreshColumnOnly) => {
-            superCustomizeColumns(columns);
-            if (refreshColumnOnly) {
-                return;
-            }
-            $.each(columns, function (index, col) {
-                if (col.dataField === 'testName') {
-                    col.editCellTemplate = (cellElement, options) => {
-                        $('<div>')
-                            .appendTo(cellElement)
-                            .dxTextBox({
-                                "value":     options.data.testName,
-                                "inputAttr": {
-                                    'style': "text-transform: uppercase"
-                                },
-                                "onValueChanged": (e) => {
-                                    options.setValue(e.value ? e.value.toUpperCase() : '');
-                                }
-                            });
-                    };
-                }
-            });
-        };
-
-        gridConfig.onRowClick = ( e ) => {
-        };
-
         gridConfig['onRowUpdated'] = (e) => {
-            self.editCustomDataRow = true;
-        };
-
-        gridConfig.stateStoring = initGridStateStoring(self, self.gridListContainer, self.gridListGenericName);
-        gridConfig.onToolbarPreparing = (e) => {
-            getToolBarConfig(e, self, self.gridListContainer, self.gridListGenericName, self.gridConfigList, self.vari[0]);
+            this.editCustomDataRow = true;
         };
 
         return gridConfig;
     }
 
-    addNewRowToCustomDataCalc() {
+    addNewRowToCustomDataCalc(): void {
         this.newCustomRowData = {};
         var gridData = this.customDataCalcGridData;
         var highestIdentifier = 0;
@@ -1539,23 +1322,22 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
         this.customDataCalcGridData.push(this.newCustomRowData);
     }
 
-    clickDelete() {
+    clickDelete(): void {
         let rowKeys = this.customDataCalcGridInstance.getSelectedRowKeys();
-        let self = this;
         if (rowKeys.length > 0) {
-            let warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
-            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+            let warningMessage = this.getVariMessage(this.vari[0].DELETE_RECORD_CONFIRM);
+            this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO)
                 .then(response => {
-                    if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                        angular.forEach(rowKeys, (row, key) => {
+                    if (response == MESSAGE_DIALOG_BOX.YES) {
+                        rowKeys.forEach( (row) => {
                             $log.info('clickDelete row', row);
-                            let index = self.customDataCalcGridData.indexOf(row);
-                            if (index == self.customDataCalcGridData.length - 1 && self.customDataCalcGridData.length > 1) {
-                                self.customDataCalcGridData[self.customDataCalcGridData.length - 2].finalChekbox = "T";
-                                self.customDataCalcGridData[self.customDataCalcGridData.length - 2].retrievalMethod = "Formula";
-                                self.customDataCalcGridData[self.customDataCalcGridData.length - 2].valueDesc = "Custom Data Calculation";
+                            let index = this.customDataCalcGridData.indexOf(row);
+                            if (index == this.customDataCalcGridData.length - 1 && this.customDataCalcGridData.length > 1) {
+                                this.customDataCalcGridData[this.customDataCalcGridData.length - 2].finalChekbox = "T";
+                                this.customDataCalcGridData[this.customDataCalcGridData.length - 2].retrievalMethod = "Formula";
+                                this.customDataCalcGridData[this.customDataCalcGridData.length - 2].valueDesc = "Custom Data Calculation";
                             }
-                            self.customDataCalcGridData.splice(index, 1);
+                            this.customDataCalcGridData.splice(index, 1);
                             this.editCustomDataRow = true;
                         });
                     }
@@ -1563,37 +1345,36 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
         }
     }
 
-    cancelCustomDataChanges() {
-        this.customDataCalcGridData = angular.copy(this.currentCustomGrid);
+    cancelCustomDataChanges(): void {
+        this.customDataCalcGridData = lodash.cloneDeep(this.currentCustomGrid);
         this.editCustomDataRow = false;
     }
 
-    loadCustomElements() {
+    loadCustomElements(): void {
         this.domain.segmentRecord = {};
         this.customDataCalcGridData = [];
         this.editCustomDataRow = false;
-        let params = {
+        let params: CustomElementGetRequestDTO = {
             "moduleFk":   this.domain.selectedListRow.riCommCritPk,
             "moduleRev":  this.domain.selectedListRow.critRev,
             "moduleName": "RIC",
         };
         this.customDataCaptureView = {};
-        this.customElementData = {};
         if (params.moduleFk && params.moduleFk != 0 && params.moduleRev && params.moduleRev != 0) {
-            return this.dataService.getAllCustomElements(params).then(data => {
-                angular.element("#customDataCalcModal").modal("show");
-                let message = data.data.message;
+            this.riCommonCriteriaDetailService.getAllCustomElements(params).subscribe(data => {
+				showModal("#customDataCalcModal");
+                let message = data.message;
                 if (message) {
-                    this.messageDialogBoxService.show(this.getVariMessage(message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.messageDialogBoxService.show(this.getVariMessage(message), MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    if (data.data.elements && data.data.elements.length > 0) {
-                        this.customDataCaptureView = data.data.elements[0];
-                        this.customDataCaptureView.id = this.customDataCaptureView.elementId;
+                    if (data.elements && data.elements.length > 0) {
+                        this.customDataCaptureView = data.elements[0];
+                        this.customDataCaptureView.id = this.customDataCaptureView.elementId; //! elementId or id?
                         //Convert String to JSON object
                         if (this.customDataCaptureView.attributes) {
                             let lData = JSON.parse(this.customDataCaptureView.attributes);
-                            lData.tempNumMaxValue = angular.copy(lData.numMaxValue);
-                            lData.tempNumMinValue = angular.copy(lData.numMinValue);
+                            lData.tempNumMaxValue = lodash.cloneDeep(lData.numMaxValue);
+                            lData.tempNumMinValue = lodash.cloneDeep(lData.numMinValue);
                             lData.numMaxValue = null;
                             lData.numMinValue = null;
                             for (let key in lData) {
@@ -1602,7 +1383,7 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
                         }
                         if (this.customDataCaptureView.elementType === 'customDataCalculation') {
                             this.customDataCalcGridData = this.customDataCaptureView.customGrid ? this.customDataCaptureView.customGrid : [];
-                            this.currentCustomGrid = angular.copy(this.customDataCalcGridData);
+                            this.currentCustomGrid = lodash.cloneDeep(this.customDataCalcGridData);
                             this.domain.segmentRecord = this.customDataCaptureView;
                         }
                     } else {
@@ -1613,7 +1394,7 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
         }
     }
 
-    createNewCustomElement() {
+    createNewCustomElement(): void {
         this.domain.segmentRecord = {
             "guiElementsPk":      0,
             "businessUnit":       this.userData.businessUnit,
@@ -1639,11 +1420,11 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
         };
     }
 
-    saveCustomDataChanges() {
+    saveCustomDataChanges(): void {
         //Attributes for custom data calculation
         let customDataCalcDataGrid = getGridInstance(this.customDataCalcGridContainer);
         customDataCalcDataGrid.saveEditData().then(() => {
-            let customAttributes = {};
+            let customAttributes: any = {};
             if (this.customDataCalcGridData && this.customDataCalcGridData.length > 0) {
                 let index = 0;
                 for (; index < this.customDataCalcGridData.length ;) {
@@ -1651,11 +1432,12 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
                     if (row.retrievalMethod == "Formula" && row.formula == "") {
                         let warningMessage = this.vari[0].A_FORMULA_IS_MISSING_ON_THE_CUSTOM_DATA_COLLECTION_RECORD;
                         warningMessage = warningMessage.replace("%1%", this.domain.segmentRecord.label);
-                        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                        this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
+						this.showOkWarningMessage(warningMessage);
                         return;
                     } else if ((row.retrievalMethod == "Static" || row.retrievalMethod == "Polling") && row.testName == "") {
                         let warningMessage = this.vari[0].PLEASE_ENTER_A_TEST_NAME_BEFORE_CONTINUING;
-                        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                        this.showOkWarningMessage(warningMessage).then(() => {
                             let rowIndex = customDataCalcDataGrid.getRowIndexByKey(row);
                             if (rowIndex != -1) {
                                 customDataCalcDataGrid.editRow(rowIndex);
@@ -1669,50 +1451,112 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
                 }
                 customAttributes.customGrid = this.customDataCalcGridData;
             }
-
+            
             this.domain.segmentRecord.attributes = JSON.stringify(customAttributes);
-            this.currentCustomGrid = angular.copy(this.customDataCalcGridData);
+            this.currentCustomGrid = lodash.cloneDeep(this.customDataCalcGridData);
             this.editCustomDataRow = false;
             this.domain.saveDataDisable = false;
             this.domain.customDataEdited = true;
             this.isDataModified = true;
         });
     }
+    
+	showInfoDrilldownFrom(fieldData, caption, type): void {
+        if (!isNullOrEmpty(fieldData) && type != null) {
+            let params = {
+                "drilldownSn":    fieldData,
+                "drilldownValue": "COM",
+                "businessUnit":   this.userData.businessUnit,
+                "drilldownType":  type
+            };
+            this.infoDrillDown.loadComponent().then(element => {
+                element.showInfoDrilldown(caption, params);
+            })
+        }
+    }
+    
+    openSearchOnTypeFindForm(showOrHide: string): void {
+        if (showOrHide == "hideOkay") {
+            if (this.searchOnAssetType == "assetNumber") {
+                this.assetNumberFindForm.loadComponent().then(element => {
+                    element.showFindForm(false);
+                });
+            } else {
+                this.assetFamilyFindForm.loadComponent().then(element => {
+                    element.showFindForm(false);
+                })
+            }
+            hideModal("#assetTypeModal");
 
-    customModalClickOk() {
-        if (this.editCustomDataRow) {
-            this.messageDialogBoxService.show(this.getVariMessage('SAVE_DATA_WARNING'), this.enums.MESSAGE_DIALOG_BOX.OK);
         } else {
-            angular.element('#customDataCalcModal').modal('hide');
+            if(showOrHide == 'show') {
+                showModal("#assetTypeModal");
+            } else {
+                hideModal("#assetTypeModal");
+            }
         }
     }
 
-    getEditorConfig() {
-        let self = this;
-        let editorConfig = this.getDefaultHtmlEditorConfig();
-        editorConfig.height = 250;
+    assetNumberFindFormGridClickOK(row: AssetNumberFindFormResponseType): void {
+        let selectedRows: GtMaster[] | GtTransUseInfoObj[] = row.selectedRows;
+        if (selectedRows && selectedRows.length > 0) {
+            if (this.domain.requiredToolsList.filter((data)=> {
+                return data.assetName === selectedRows[0].toolNum;
+            }).length > 0) {
+				this.showOkWarningMessage("THE_SELECTED_ASSET_NUMBER_ALREADY_EXISTS");
+                return;
+            }
+            this.customEditField.assetName = selectedRows[0].toolNum;
+            this.assetRecordType = 'N';
+            this.requiredToolChanged = true;
+        }
+    }
+
+    assetFamilyFindFormGridClickOK(selectedRows: GtToolFamilyResponseDTO[]): void {
+        if (selectedRows && selectedRows.length > 0) {
+            if (this.domain.requiredToolsList.filter((data)=> {
+                return data.assetName === selectedRows[0].toolFamily;
+            }).length > 0) {
+                this.showOkWarningMessage("THE_SELECTED_ASSET_FAMILY_ALREADY_EXISTS");
+                return;
+            }
+            this.customEditField.assetName = selectedRows[0].toolFamily;
+            this.assetRecordType = 'F';
+            this.requiredToolChanged = true;
+        }
+    }
+
+    customModalClickOk(): void {
+        if (this.editCustomDataRow) {
+			this.showOkWarningMessage('SAVE_DATA_WARNING')
+        } else {
+			showModal('#customDataCalcModal')
+        }
+    }
+
+    setEditorConfig(): void {
+        let editorConfig = getDefaultHtmlEditorConfig();
         editorConfig.width = '100%';
-        // editorConfig.readOnly = 'vm.zoomElement.isReadOnly';
         editorConfig.onContentReady = (e) => {
-            let instance = e.component;
-            self.htmlEditor = instance;
+            let instance: dxHtmlEditor = e.component;
+            this.htmlEditor = instance;
             let quillInstance = instance.getQuillInstance();
-            quillInstance.on('text-change', function(delta, oldDelta, source) {
+            quillInstance.on('text-change', (delta, oldDelta, source) => {
                 if (source == 'user') {
-                    self.instructionsModified();
+                    this.instructionsModified();
                 }
             });
         };
-        editorConfig.readOnly = 'vm.isScreenReadOnly';
-        editorConfig.bindingOptions = {
-            "value":    'vm.instructionMemoText',
-            "readOnly": 'vm.isScreenReadOnly',
-            "disabled": 'false'
-        };
-        return editorConfig;
+        setHtmlConfigToComponent(this.instructionsMemoHtmlEditorComponent, editorConfig);
     }
 
-    changeExpand() {
+	setAuditEditorConfig(): void {
+        let editorConfig = getDefaultHtmlEditorConfig();
+        setHtmlConfigToComponent(this.memoTextHtmlEditorComponent, editorConfig);
+    }
+
+
+    changeExpand(): void {
         this.expanded = this.expanded ? false : true;
         if (this.expanded) {
             this.htmlEditor.option('height', '1000px');
@@ -1721,7 +1565,7 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
         }
     }
 
-    testConnection() {
+    testConnection(): void {
         if (this.vari[0].GET_REQUEST_URL_PREFIX && this.vari[0].GET_REQUEST_URL_PREFIX != null) {
             let url = this.vari[0].GET_REQUEST_URL_PREFIX;
             let params = {
@@ -1730,50 +1574,50 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
                 "orderNumber":   "",
                 "operationCode": ""
             };
-            this.dataService.getInspectMachineFuncResponse(url, params).then(data=>{
+            this.riCommonCriteriaDetailService.getInspectMachineFuncResponse(url, params).then(data=>{
                 if (data.message) {
-                    this.messageDialogBoxService.show(this.vari[0].CONNECTION_FAILED + "\n " + message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.showOkWarningMessage(this.vari[0].CONNECTION_FAILED + "\n " + data.message);
                 } else {
-                    this.messageDialogBoxService.show(this.vari[0].CONNECTION_SUCCESS, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.showOkWarningMessage(this.vari[0].CONNECTION_SUCCESS);
                 }
-            }, response => {
-                this.messageDialogBoxService.show(this.vari[0].CONNECTION_FAILED, this.enums.MESSAGE_DIALOG_BOX.OK);
+            }, () => {
+                this.showOkWarningMessage(this.vari[0].CONNECTION_FAILEDK);
             });
         }
     }
 
-    validateNumberValue(field) {
+    validateNumberValue(field: string): void {
         switch (field) {
             case "specMin":
-                this.domain.selectedListRow.specMin = this.getValidFloatingNumber(this.domain.selectedListRow.specMin);
+                this.domain.selectedListRow.specMin = Number(this.getValidFloatingNumber(this.domain.selectedListRow.specMin.toString()));
                 break;
             case "specMax":
-                this.domain.selectedListRow.specMax = this.getValidFloatingNumber(this.domain.selectedListRow.specMax);
+                this.domain.selectedListRow.specMax = Number(this.getValidFloatingNumber(this.domain.selectedListRow.specMax.toString()));
                 break;
             case "target":
-                this.domain.selectedListRow.target = this.getValidFloatingNumber(this.domain.selectedListRow.target);
+                this.domain.selectedListRow.target = Number(this.getValidFloatingNumber(this.domain.selectedListRow.target.toString()));
                 break;
             case "positiveTolerance":
-                this.domain.selectedListRow.positiveTolerance = this.getValidFloatingNumber(this.domain.selectedListRow.positiveTolerance);
+                this.domain.selectedListRow.positiveTolerance = Number(this.getValidFloatingNumber(this.domain.selectedListRow.positiveTolerance.toString()));
                 break;
             case "negativeTolerance":
-                this.domain.selectedListRow.negativeTolerance = this.getValidFloatingNumber(this.domain.selectedListRow.negativeTolerance);
+                this.domain.selectedListRow.negativeTolerance = Number(this.getValidFloatingNumber(this.domain.selectedListRow.negativeTolerance.toString()));
                 break;
             case "bilateralTolerance":
-                this.domain.selectedListRow.bilateralTolerance = this.getValidFloatingNumber(this.domain.selectedListRow.bilateralTolerance);
+                this.domain.selectedListRow.bilateralTolerance = Number(this.getValidFloatingNumber(this.domain.selectedListRow.bilateralTolerance.toString()));
                 break;
         }
         this.dataChanged();
     }
 
-    getValidFloatingNumber(val) {
-        if (this.isNullOrEmpty(val)) {
+    getValidFloatingNumber(val: string): string {
+        if (isNullOrEmpty(val)) {
             return val;
         } else if (val == '.') {
             return '0' + val;
         } else {
             while (val.length > 0) {
-                let tmp = parseFloat(val);
+                let tmp = parseFloat(val).toString();
                 if (tmp == val || (val[val.length - 1] == '.' && val.substr(0, val.length - 1) == tmp)) {
                     return val;
                 } else {
@@ -1783,6 +1627,22 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
             return val;
         }
     }
-}
 
-export default RiCommonCriteriaDetailController;
+
+	
+    cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
+        $log.info( "cleanup eventType =" + eventType );
+        switch ( eventType ) {
+            case "stateChange": {
+                super.cleanup();
+                $log.info( "goingtostate=", transitionInfo.goingToState );
+                if (this.isDataModified || this.requiredToolChanged) {
+                    this.showOkWarningMessage("SAVE_DATA_WARNING");
+                    return false;
+                }
+            }
+            break;
+        }
+        return true;
+    }
+}
