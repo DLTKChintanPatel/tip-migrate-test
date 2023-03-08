@@ -9,7 +9,6 @@ import { SkillLevelFindFormModule } from "src/sm_client/app/components/common/fi
 import { CourseTemplateFindFormModule } from "src/sm_client/app/components/common/findFormAngular/courseTemplateFindForm/courseTemplateFindForm.module";
 import { DxHtmlEditorModule } from "devextreme-angular";
 import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
-import { LoginIdFindFormModule } from "src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module";
 import { TipInfoDrilldownModule } from "src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.module";
 import { TipDateFieldModule } from "src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module";
 import { TipAttachmentBarModule } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
@@ -19,7 +18,6 @@ import { TipAttachmentBarModule } from "src/sm_client/app/components/tipBasicCom
         CommonModule,
         FormsModule,
         TipInfoDrilldownModule,
-        LoginIdFindFormModule,
         PersonnelIdFindFormModule,
         SkillLevelFindFormModule,
         CourseTemplateFindFormModule,

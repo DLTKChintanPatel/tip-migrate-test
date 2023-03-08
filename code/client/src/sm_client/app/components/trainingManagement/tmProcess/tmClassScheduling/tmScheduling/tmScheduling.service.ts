@@ -9,7 +9,7 @@ import { PersonnelIdFindFormResponseListDTO } from 'src/sm_client/app/common/dat
 @Injectable({
     providedIn: 'root',
 })
-export class TmsSchedulingService {
+export class TmSchedulingService {
 
     constructor (public angularDataService: AngularDataService) {}
 
@@ -24,7 +24,9 @@ export class TmsSchedulingService {
                 "dataField":    'personnelId',
                 "dataType":     'string',
                 "caption":      lang['PERSONNEL_ID'],
-                "allowEditing": self.domain.tmPwadmin.personnelAccess != 1
+                "allowEditing": self.domain.tmPwadmin.personnelAccess != 1,
+                "cellTemplate":     "personnelIdViewTemplate",
+                "editCellTemplate": "personnelIdEditTemplate"
             },
             {
                 "allowEditing": false,
@@ -52,21 +54,45 @@ export class TmsSchedulingService {
                 "alignment":    'center',
                 "dataField":    'scheduled',
                 "dataType":     'string',
-                "caption":      lang['SCHEDULED']
+                "caption":      lang['SCHEDULED'],
+                "lookup":       {
+                    "dataSource": [
+                        { "key": 'T', "value": 'T' },
+                        { "key": 'F', "value": 'F' },
+                        { "key": '', "value": '' } ],
+                    "valueExpr":   'key',
+                    "displayExpr": 'value'
+                }
             },
             {
                 "allowEditing": !readOnlyScaFields,
                 "alignment":    'center',
                 "dataField":    'confirmed',
                 "dataType":     'string',
-                "caption":      lang['CONFIRM']
+                "caption":      lang['CONFIRM'],
+                "lookup":       {
+                    "dataSource": [
+                        { "key": 'T', "value": 'T' },
+                        { "key": 'F', "value": 'F' },
+                        { "key": '', "value": '' } ],
+                    "valueExpr":   'key',
+                    "displayExpr": 'value'
+                }
             },
             {
                 "allowEditing": !readOnlyScaFields,
                 "alignment":    'center',
                 "dataField":    'attendance',
                 "dataType":     'string',
-                "caption":      lang['ATTENDANCE']
+                "caption":      lang['ATTENDANCE'],
+                "lookup":       {
+                    "dataSource": [
+                        { "key": 'A', "value": 'A' },
+                        { "key": 'P', "value": 'P' },
+                        { "key": '', "value": '' } ],
+                    "valueExpr":   'key',
+                    "displayExpr": 'value'
+                }
             },
             {
                 "alignment":    'center',
@@ -97,7 +123,16 @@ export class TmsSchedulingService {
                 "alignment": 'center',
                 "dataField": 'testResults',
                 "dataType":  'string',
-                "caption":   lang['TEST_RESULTS']
+                "caption":   lang['TEST_RESULTS'],
+                "lookup":       {
+                    "dataSource": [
+                        { "key": 'P', "value": 'P' },
+                        { "key": 'F', "value": 'F' },
+                        { "key": 'N', "value": 'N' },
+                        { "key": '', "value": '' } ],
+                    "valueExpr":   'key',
+                    "displayExpr": 'value'
+                }
             },
             {
                 "allowEditing": false,

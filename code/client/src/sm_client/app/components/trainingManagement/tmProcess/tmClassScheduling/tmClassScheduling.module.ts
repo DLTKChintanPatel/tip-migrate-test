@@ -9,6 +9,7 @@ import { TipAttachmentBarModule } from "../../../tipBasicComponents/tip-attachme
 import { GridModule } from "../../../tipBasicComponents/grid/grid.module";
 import { TmClassModule } from "./tmClass/tmClass.module";
 import { ClassSchedulingListModule } from "./classSchedulingList/classSchedulingList.module";
+import { TmSchedulingModule } from "./tmScheduling/tmScheduling.module";
 
 @NgModule({
     imports: [
@@ -19,6 +20,7 @@ import { ClassSchedulingListModule } from "./classSchedulingList/classScheduling
         TipAttachmentBarModule,
         ClassSchedulingListModule,
         TmClassModule,
+        TmSchedulingModule,
         UIRouterModule.forChild({
           states: [tmClassSchedulingState]
         }),

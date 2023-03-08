@@ -17,7 +17,6 @@ import { CourseTemplateFindFormComponent } from 'src/sm_client/app/components/co
 import { PersonnelIdFindFormComponent, PersonnelIdFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/personnelIdFindForm/personnelIdFindForm.component';
 import { TipInfoDrilldownComponent } from 'src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.component';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
-import { LoginIdFindFormComponent, LoginIdFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
 import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { InfoDrilldownRequestDTO } from 'src/sm_client/app/common/dataservice/dto/infoDrilldownRequestDTO.model';
@@ -34,7 +33,7 @@ import { FindFormSkillLevelRequestDTO } from 'src/sm_client/app/common/dataservi
 import { UpdatePersonnelToSkillRecordsRequestDTO } from 'src/sm_client/app/common/dataservice/dto/updatePersonnelToSkillRecordsRequestDTO.model';
 import { GInspSkillLevel } from 'src/sm_client/app/common/dataservice/domain/gInspSkillLevel.model';
 
-interface TmClassRecord extends TmClassScheduleRecord {
+export interface TmClassRecord extends TmClassScheduleRecord {
     isClassPurposeRevised?: string;
     isInstCommentsRevised?: string;
 }
@@ -54,14 +53,11 @@ export class TmClassComponent extends TmClassSchedulingCommonController implemen
 
     classPurposeAttachSettings: TipAttachmentSettings;
     instructorCommentsAttachSettings: TipAttachmentSettings;
-    loginIdFindForm = new LazyLoadedChildHelper<LoginIdFindFormComponent>();
     skillLevelFindForm = new LazyLoadedChildHelper<SkillLevelFindFormComponent>();
     courseTemplateFindForm = new LazyLoadedChildHelper<CourseTemplateFindFormComponent>();
     personnelIdFindForm = new LazyLoadedChildHelper<PersonnelIdFindFormComponent>();
     infoDrillDown = new LazyLoadedChildHelper<TipInfoDrilldownComponent>();
-    @ViewChild(LoginIdFindFormComponent) set loginIdFindFormInit(element: LoginIdFindFormComponent) {
-        this.loginIdFindForm.componentSetter(element);
-    }
+    
     @ViewChild(SkillLevelFindFormComponent) set skillLevelFindFormInit(e: SkillLevelFindFormComponent) {
         this.skillLevelFindForm.componentSetter(e);
     }
@@ -71,7 +67,7 @@ export class TmClassComponent extends TmClassSchedulingCommonController implemen
     @ViewChild(PersonnelIdFindFormComponent) set personnelIdFindFormInit(e: PersonnelIdFindFormComponent) {
         this.personnelIdFindForm.componentSetter(e);
     }
-    @ViewChild(TipInfoDrilldownComponent) set infoDrillDownComponentInit(element: TipInfoDrilldownComponent) {
+    @ViewChild(TipInfoDrilldownComponent) set infoDrillDownInit(element: TipInfoDrilldownComponent) {
         this.infoDrillDown.componentSetter(element);
     }
     @ViewChild("classPurposeContainer") classPurposeContainer: DxHtmlEditorComponent;
@@ -104,30 +100,27 @@ export class TmClassComponent extends TmClassSchedulingCommonController implemen
         this.durationTypeList = [ "H", "D", "W", "M", "Y" ];
         this.getSkillLevelList();
 
-        // $scope.$on('RECORD_CHANGED', function (): void {
-        //     this.record = lodash.cloneDeep(this.domain.currentSelectedRecord);
-        //     this.disableCourseId = (this.record.courseId && this.record.courseId != null) ? true : false;
-        //     this.convertDate(this.record);
-        //     this.loadAttachmentsAndMemoText();
-        // });
-        // $scope.$on('SAVE_DATA', async function (): void {
-        //     this.saveData(this.record);
-        // });
+        this.subscribeToEventQueueService(this.domain, DOMAIN_EVENT_TYPES.RECORD_CHANGED, () => {
+            this.record = lodash.cloneDeep(this.domain.currentSelectedRecord);
+            this.disableCourseId = (this.record.courseId && this.record.courseId != null) ? true : false;
+            this.convertDate(this.record);
+            this.loadAttachmentsAndMemoText();
+        });
+        this.subscribeToEventQueueService(this.domain, DOMAIN_EVENT_TYPES.SAVE_CHANGES, () => {
+            this.saveData(this.record);
+        });
 
         // $scope.$on('ERROR_ON_SAVE', function (event, arg) {
         //     this.warningMessage = this.vari[0][arg];
         // });
 
-        // $scope.$on('CANCEL_DATA', function (): void {
-        //     this.domain.currentSelectedRecord = lodash.cloneDeep(this.domain.originalRecord);
-        //     this.record = lodash.cloneDeep(this.domain.currentSelectedRecord);
-        //     this.disableCourseId = (this.record.courseId && this.record.courseId != null) ? true : false;
-        //     this.convertDate(this.record);
-        //     this.loadAttachmentsAndMemoText();
-        // });
-        // $scope.$on('CREATE_DATA', function (): void {
-
-        // });
+        this.subscribeToEventQueueService(this.domain, DOMAIN_EVENT_TYPES.CANCEL_CHANGES, () => {
+            this.domain.currentSelectedRecord = lodash.cloneDeep(this.domain.originalRecord);
+            this.record = lodash.cloneDeep(this.domain.currentSelectedRecord);
+            this.disableCourseId = (this.record.courseId && this.record.courseId != null) ? true : false;
+            this.convertDate(this.record);
+            this.loadAttachmentsAndMemoText();
+        });
         // $scope.$on('DELETE_DATA', function (): void {
         //     this.$state.go("app.trainingmanagement.tmclassscheduling.classschedulinglist");
         // });
@@ -320,26 +313,6 @@ export class TmClassComponent extends TmClassSchedulingCommonController implemen
         }
         this.domain.originalRecord.instructorComments = this.record.instructorComments;
     }
-
-    // openLoginIdForm(contact): void {
-    //     this.loginIdFindForm.loadComponent().then(element => {
-    //         element.showFindForm();
-    //     });
-    // }
-
-    // loginIdFindFormGridClickOK(selectedRows: LoginIdFindFormEvent): void {
-    //     if (selectedRows && selectedRows[0].loginId) {
-    //         if (this.contactLoginFind == "primary") {
-    //             this.record.primaryLocationContact = selectedRows[0].loginId;
-    //         }
-    //         if (this.contactLoginFind == "secondary") {
-    //             this.record.secondaryLocationContact = selectedRows[0].loginId;
-    //         }
-    //         if (this.contactLoginFind == "alternate") {
-    //             this.record.alternateLocationContact = selectedRows[0].loginId;
-    //         }
-    //     }
-    // }
 
     async onCourseIdChange(): Promise<void> {
         this.useTemplate = true;
@@ -673,7 +646,7 @@ export class TmClassComponent extends TmClassSchedulingCommonController implemen
     }
 
     drilldownInstructorId(): void {
-        this.showInfoDrilldownFrom(this.record.instructorId, this.vari[0].INSTRUCTOR_ID, INFO_DRILLDOWN_TYPE.SUPERVISOR);
+        this.showInfoDrilldownFrom(this.record.instructorId, this.getVariMessage('INSTRUCTOR_ID'), INFO_DRILLDOWN_TYPE.SUPERVISOR);
     }
 
     showInfoDrilldownFrom(fieldData: string, caption: string, type: INFO_DRILLDOWN_TYPE): void {

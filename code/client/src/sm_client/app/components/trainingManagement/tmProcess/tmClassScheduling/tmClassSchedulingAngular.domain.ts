@@ -6,10 +6,10 @@ import { TmSetup } from 'src/sm_client/app/common/dataservice/domain/tmSetup.mod
 import { DOMAIN_EVENT_TYPES } from '../../../common/enums-angular';
 import { QueryBuilderField, QueryBuilderQueryType } from '../../../tipBasicComponents/query-builder/query-builder.types';
 import { TmPwadmin } from 'src/sm_client/app/common/dataservice/domain/tmPwadmin.model';
-import { GDepartments } from 'src/sm_client/app/common/dataservice/domain/gDepartments.model';
 import { QueryRequestDTO } from 'src/sm_client/app/common/dataservice/dto/queryRequestDTO.model';
 import { TipAttachmentBarComponent } from '../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { TmClassScheduleDTO } from 'src/sm_client/app/common/dataservice/dto/tmClassScheduleDTO.model';
+import { GInspSkillLevel } from 'src/sm_client/app/common/dataservice/domain/gInspSkillLevel.model';
 
 export type TmClassSchedulingDomainEventTypes = DOMAIN_EVENT_TYPES;
 
@@ -43,16 +43,14 @@ export class TmClassSchedulingDomain extends EventQueueService<TmClassScheduling
     tmSetup: TmSetup;
     tmPwadmin: TmPwadmin;
     qfQuery: QueryBuilderQueryType;
-
-    //
-    originalRecord: TmClassScheduleRecord;
-    deptNumList: string[];
     allAttachmentBars: TipAttachmentBarComponent[];
+    originalRecord: TmClassScheduleRecord;
     active: boolean;
     accessType: string;
     classAccessType: string;
     schedulingAccessType: string;
-    skillLevelList: import("c:/TipGit/iframe/src/sm_client/app/common/dataservice/domain/gInspSkillLevel.model").GInspSkillLevel[];
+    deptNumList: string[];
+    skillLevelList: GInspSkillLevel[];
     trainingMethodList: string[];
     roomSetupList: string[];
     followUpFrequencyList: string[];
@@ -88,11 +86,6 @@ export class TmClassSchedulingDomain extends EventQueueService<TmClassScheduling
         this.deptNumList = [];
         this.active = true;
     }
-
-    // clearFlags(): void {
-    //     this.recordEdited = false;
-    //     this.newRecord = false;
-    // }
 
     getOriginalGridData(): TmClassScheduleRecord[] {
         return this.originalGridData;

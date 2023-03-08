@@ -1,15 +1,21 @@
+import $log from 'hlog';
 import lodash from 'lodash';
 import BaseComponentController from '../../../baseComponent.controller';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { TmClassScheduleRecord, TmClassSchedulingDomain } from './tmClassSchedulingAngular.domain';
 import { TmClassSchedulingService } from './tmClassScheduling.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-import { MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
+import { DOMAIN_EVENT_TYPES, MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
 import { PersonnelToDeptNumRequestDTO } from 'src/sm_client/app/common/dataservice/dto/personnelToDeptNumRequestDTO.model';
-import { frmtDateToDate } from 'src/sm_client/app/utils/dateUtils';
+import { dateToFrmtDate, frmtDateToDate } from 'src/sm_client/app/utils/dateUtils';
+import { SaveClassSchedulingRequestDTO } from 'src/sm_client/app/common/dataservice/dto/saveClassSchedulingRequestDTO.model';
+import { TmSchedulingDTO } from 'src/sm_client/app/common/dataservice/dto/tmSchedulingDTO.model';
+import { TipAttachmentBarComponent } from '../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { TmClassRecord } from './tmClass/tmClass.component';
 
 export class TmClassSchedulingCommonController extends BaseComponentController {
     angularDataService: AngularDataService;
+    userAcceptedAllWarnings: boolean;
 
     constructor(public name: string, public domain: TmClassSchedulingDomain, public tmClassSchedulingService: TmClassSchedulingService,  public tipSharedService: TipSharedService) {
         super(name, tipSharedService.dataService, tipSharedService.uiRouter, domain, tipSharedService);
@@ -65,6 +71,180 @@ export class TmClassSchedulingCommonController extends BaseComponentController {
         }
     }
 
+    setRecord(record: TmClassRecord): void {
+        this.convertDate(record);
+        this.domain.currentSelectedRecord = record;
+        this.domain.originalRecord = lodash.cloneDeep(this.domain.currentSelectedRecord);
+        this.getInstructorsDeptNum();
+        // this.domain.dispatchEvent('RECORD_CHANGED');
+        this.domain.dispatchEvent(DOMAIN_EVENT_TYPES.RECORD_CHANGED);
+    }
+
+    saveData(record: TmClassRecord): void {
+        if (record && this.validateData(record)) {
+            if (record.minAttendees && record.maxAttendees) {
+                if (record.minAttendees > record.maxAttendees) {
+                    this.showMessageBox('MAX_ATTENDEES_MUST_BE_GREATER_THAN_OR_EQUAL_TO_MIN_ATTENDEES', MESSAGE_DIALOG_BOX.OK);
+                    return;
+                }
+            }
+            TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBars).then(() => {
+                record.classPurpose = this.removeHeadAndBodyTagsFromHTML(record.classPurpose);
+                record.instructorComments = this.removeHeadAndBodyTagsFromHTML(record.instructorComments);
+                this.convertDateBackToDbCompatible(record);
+                record.trainingClassDesc = lodash.cloneDeep(record.courseDesc);
+                let params: SaveClassSchedulingRequestDTO = {
+                    "isNew":                 this.domain.newRecord,
+                    "tmClassScheduleDTO":    record as TmSchedulingDTO,
+                    "businessUnit":          this.userData.businessUnit,
+                    "isClassUpdated":        true,
+                    "isClassPurposeRevised": record.isClassPurposeRevised,
+                    "isInstCommentsRevised": record.isInstCommentsRevised,
+                    "userAcceptedWarnings":  this.userAcceptedAllWarnings
+                };
+
+                this.tmClassSchedulingService.saveUpdateClassScheduling(params).subscribe(data => {
+                    $log.info('saveUpdateClassScheduling: ', data);
+                    if (data.message) {
+                        this.handleValidationErrors(data.message, record);
+                        //// this.parentScope.warningMessage = this.getVariMessage('data.message] ? this.vari[0][data.message] : data.message');
+                        //// angular.element("#warningMessTmClassScheduling").modal("show");
+                    } else {
+                        let oldIndex: number = this.domain.originalGridData.indexOf(this.domain.currentSelectedRecord);
+                        this.domain.currentSelectedRecord = data.tmClassScheduleDTO[0];
+                        this.domain.originalRecord = lodash.cloneDeep(this.domain.currentSelectedRecord);
+                        if (this.domain.newRecord == true) {
+                            this.domain.originalGridData.push(data.tmClassScheduleDTO[0]);
+                            this.domain.currentGridResults.push(data.tmClassScheduleDTO[0]);
+                            this.domain.currentRecordIndex = (this.domain.currentGridResults.length - 1);
+                        } else {
+                            this.domain.originalGridData[oldIndex] = data.tmClassScheduleDTO[0];
+                            this.domain.currentGridResults[this.domain.currentRecordIndex] = data.tmClassScheduleDTO[0];
+                        }
+                        this.userAcceptedAllWarnings = false;
+                        this.domain.saveCancel();
+                        this.setRecord(this.domain.currentGridResults[this.domain.currentRecordIndex]);
+                    }
+                });
+            });
+        }
+    }
+
+    validateData(record: TmClassRecord): boolean {
+        let isValid: boolean = true;
+        let msgList: string[] = [];
+        if ((this.domain.tmSetup && this.domain.tmSetup.trainingMethodValidate == 'V') && !record.trainingMethod) {
+            let warningMessage: string = this.getVariMessage('PLEASE_ENTER_TRAINING_METHOD');
+            msgList.push(warningMessage);
+        }
+        if ((this.domain.tmSetup && this.domain.tmSetup.roomSetupValidate == 'V') && !record.roomSetup) {
+            let warningMessage: string = this.getVariMessage('PLEASE_ENTER_ROOM_SETUP');
+            msgList.push(warningMessage);
+        }
+        if ((this.domain.tmSetup && this.domain.tmSetup.surveyFreqValidate == 'V') && !record.surveyFreq) {
+            let warningMessage: string = this.getVariMessage('PLEASE_ENTER_SURVEY_FREQUENCY');
+            msgList.push(warningMessage);
+        }
+        if (record.testingReq == 'T' && record.dateCompleted) {
+            if (record && record.tmSchedulingDTO && record.tmSchedulingDTO.length) {
+                for (let row of record.tmSchedulingDTO) {
+                    if (!row.dateTested && row.attendance != 'A') {
+                        let warningMessage: string = this.getVariMessage('DATE_TESTED_REQUIRED_PER_MEMBER');
+                        msgList.push(warningMessage);
+                        break;
+                    }
+                }
+            }
+        }
+        if (record.gradeReq == 'T' && record.dateCompleted) {
+            if (record && record.tmSchedulingDTO && record.tmSchedulingDTO.length) {
+                for (let row of record.tmSchedulingDTO) {
+                    if (!row.testScore && row.attendance != 'A') {
+                        let warningMessage: string = this.getVariMessage('TEST_SCORE_REQUIRED_PER_MEMBER');
+                        msgList.push(warningMessage);
+                        break;
+                    }
+                }
+            }
+        }
+
+        if (msgList.length > 0) {
+            isValid = false;
+            this.showMessageBox(msgList.join("\n"), MESSAGE_DIALOG_BOX.OK);
+        }
+        return isValid;
+    }
+
+    handleValidationErrors(message: string, record: TmClassRecord): void {
+        if (message.indexOf("exception") >= 0 || !this.IsJsonString(message)) {
+            this.showMessageBox(this.getVariMessage(message), MESSAGE_DIALOG_BOX.OK);
+        } else {
+            let savedDataWarningMsgs: string[] = [];
+            this.userAcceptedAllWarnings = false;
+
+            let errors: any = JSON.parse(message);
+            let validData: boolean = true;
+            let str: string = "";
+            let errorMsg: string = "";
+            for (let error of errors) {
+                if (error.validationType == 'V' || error.validationType == 'N') {
+                    validData = false;
+                    let element: string = this.getElementByBindValueForValidationOnly(error.fieldName);
+
+                    //// element.drawRedBorder = true;
+                    str = this.getVariMessage('ENTER_VALID_VARIABLE');
+                    errorMsg += str.replace("%1%", element) + '\n';
+                    //// if (this.focusId == "") {
+                    ////     this.focusId = error.fieldName;
+                    //// }
+                } else {
+                    savedDataWarningMsgs.push(error.fieldName);
+                }
+            }
+
+            if (!validData) {
+                //// If there are Errors, user cannot continue.
+                savedDataWarningMsgs = [];
+                this.showMessageBox(this.getVariMessage(errorMsg), MESSAGE_DIALOG_BOX.OK);
+            } else {
+                //// If there are Warnings, user must accept them to continue
+                if (savedDataWarningMsgs && savedDataWarningMsgs.length) {
+                    this.showNextWarningMessage(savedDataWarningMsgs, record);
+                }
+            }
+        }
+    }
+
+    getElementByBindValueForValidationOnly(bindValue: string): string {
+        if (bindValue == "trainingMethod") {
+            return this.getVariMessage('TRAINING_METHOD');
+        }
+        if (bindValue == "roomSetup") {
+            return this.getVariMessage('ROOM_SETUP');
+        }
+        if (bindValue == "surveyFreq") {
+            return this.getVariMessage('FOLLOWUP_FREQUENCY');
+        }
+        return null;
+    }
+
+    showNextWarningMessage(savedDataWarningMsgs: string[], record: TmClassRecord): void {
+        if (savedDataWarningMsgs.length) {
+            let fieldName: string = savedDataWarningMsgs.pop();
+            let errorMsg: string = this.getVariMessage('YES_NO_VARIABLE');
+            errorMsg = errorMsg.replace("%1%", this.getElementByBindValueForValidationOnly(fieldName));
+            this.showMessageBox(this.getVariMessage(errorMsg), MESSAGE_DIALOG_BOX.YESNO)
+                .then(response => {
+                    if (response == MESSAGE_DIALOG_BOX.YES) {
+                        this.showNextWarningMessage(savedDataWarningMsgs, record);
+                    }
+                });
+        } else {
+            this.userAcceptedAllWarnings = true;
+            this.saveData(record);
+        }
+    }
+
     convertDate(record: TmClassScheduleRecord): void {
         if (record) {
             record.plannedStartDate = frmtDateToDate(record.plannedStartDate);
@@ -72,5 +252,12 @@ export class TmClassSchedulingCommonController extends BaseComponentController {
             record.dateCompleted = frmtDateToDate(record.dateCompleted);
             // record.dateModified = frmtDateToDate(record.dateModified);
         }
+    }
+
+    convertDateBackToDbCompatible(record: TmClassScheduleRecord): void {
+        record.plannedStartDate = dateToFrmtDate(record.plannedStartDate);
+        record.plannedEndDate = dateToFrmtDate(record.plannedEndDate);
+        record.dateCompleted = dateToFrmtDate(record.dateCompleted);
+        //// record.dateModified = dateToFrmtDate(record.dateModified);
     }
 }

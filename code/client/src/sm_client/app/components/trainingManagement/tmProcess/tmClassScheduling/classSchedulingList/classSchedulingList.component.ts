@@ -14,7 +14,6 @@ import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid
 import { QueryBuilderConfig, QueryParamsType } from 'src/sm_client/app/components/tipBasicComponents/query-builder/query-builder.types';
 import { DOMAIN_EVENT_TYPES, GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
 import { QueryRequestDTO } from 'src/sm_client/app/common/dataservice/dto/queryRequestDTO.model';
-import { frmtDateToDate } from 'src/sm_client/app/utils/dateUtils';
 import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
 import dxDataGrid from 'devextreme/ui/data_grid';
 
@@ -99,7 +98,7 @@ export class ClassSchedulingListComponent extends TmClassSchedulingCommonControl
     }
 
     getListGridConfigs(): TipGridConfig<TmClassScheduleRecord> {
-        let gridConfig: TipGridConfig<TmClassScheduleRecord> = GridComponent.getGridDefaultConfig(this.gridListContainer); ////Load default config from Grid Component
+        let gridConfig: TipGridConfig<TmClassScheduleRecord> = GridComponent.getGridDefaultConfig(this.gridListContainer);///Load default config from Grid Component
         gridConfig.columns = this.classSchedulingListService.getListGridColumns(this.vari[0]);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
