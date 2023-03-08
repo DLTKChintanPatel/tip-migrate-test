@@ -1323,6 +1323,12 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
 
   SUPPLIER_RECOVERY_GRID_CONTAINER = 'gridContainer',
   SUPPLIER_RECOVERY_GRID_GENERIC_NAME = 'supplierrecovery',
+
+  // FME Task Plan Grids
+  FME_TASK_PLAN_GRID_CONTAINER = 'fmeTaskPlanGridContainer',
+  FME_TASK_PLAN_GRID_GENERIC_NAME = 'fmeTaskPlanGridGenericName',
+  FME_TASK_PLAN_RECORDS_FOR_CA_GRID_CONTAINER = 'fmeTaskPlanRecordsForCaGridContainer',
+  FME_TASK_PLAN_RECORDS_FOR_CA_GRID_GENERIC_NAME = 'fmeTaskPlanRecordsForCaGridGenericName',
 }
 
 export enum FIND_FORM_USE_CASES {

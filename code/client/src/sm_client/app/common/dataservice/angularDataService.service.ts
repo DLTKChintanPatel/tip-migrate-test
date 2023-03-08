@@ -2334,7 +2334,9 @@ import { FmeTaskPlanListRequestDTO } from './dto/fmeTaskPlanListRequestDTO.model
 import { FmeTaskPlanListResponseDTO } from './dto/fmeTaskPlanListResponseDTO.model';
 import { FmeActionHistoryListRequestDTO } from './dto/fmeActionHistoryListRequestDTO.model';
 import { FmeActionHistoryListResponseDTO } from './dto/fmeActionHistoryListResponseDTO.model';
-
+import { FmeTaskPlanSaveRequestDTO } from './dto/fmeTaskPlanSaveRequestDTO.model';
+import { FmeSaveMemoRequestDTO } from './dto/fmeSaveMemoRequestDTO.model';
+import { FmeSaveMemoResponseDTO } from './dto/fmeSaveMemoResponseDTO.model';
 
 
 const HTTP = new WeakMap();
@@ -10074,8 +10076,15 @@ export class AngularDataService {
         return this.doPut<FmeTaskPlanListResponseDTO>('fme/getFmeTaskPlanList', params);
     }
 
+    saveFmeTaskPlans(params: FmeTaskPlanSaveRequestDTO) {
+        return this.doPut<FmeTaskPlanListResponseDTO>('fme/saveFmeTaskPlans', params);
+    }
+
     getFmeActionHistoryList(params: FmeActionHistoryListRequestDTO) {
         return this.doPut<FmeActionHistoryListResponseDTO>('fme/getFmeActionHistoryList', params);
     }
-}
 
+    fmeSaveMemo(params: FmeSaveMemoRequestDTO) {
+        return this.doPut<FmeSaveMemoResponseDTO>('fme/saveMemo', params);
+    }
+}

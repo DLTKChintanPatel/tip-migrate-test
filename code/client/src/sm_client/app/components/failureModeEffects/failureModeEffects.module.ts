@@ -19,6 +19,7 @@ import { FmeSubscriptionModule } from "./fmeSubscription/fme-subscription.module
 import { FmeClosureModule } from "./fmeClosure/fmeClosure.module";
 import { FmeApprovalsModule } from "./fmeApprovals/fmeApprovals.module";
 import { FmeProcessingModule } from "./fmeProcessing/fmeProcessing.module";
+import { FmeTaskPlanModule } from './fmeTaskPlan/fmeTaskPlan.module';
 
 @NgModule({
     imports: [
@@ -42,6 +43,7 @@ import { FmeProcessingModule } from "./fmeProcessing/fmeProcessing.module";
         FmeApprovalsModule,
         FmeProcessingModule,
         FmeActionHistoryModule,
+        FmeTaskPlanModule,
     ],
     declarations: [FailureModeEffectsComponent],
 })

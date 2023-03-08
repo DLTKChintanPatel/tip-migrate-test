@@ -1,44 +1,50 @@
+<!-- --ignore-html-conversion -->
 <div role="tabpanel" class="tab-pane active" id="tab_fme_task_plan" style="margin-bottom: 100px">
     <div id="FMETaskPlan" class="white-bk">
         <div class="tipitem margin-betn-divs">
-            <tipgrid
-                gridcontainer="vm.fmeTaskPlanGridContainer"
-                gridconfig="vm.fmeTaskPlanGridConfig"
-                results="vm.fmeTaskPlanGridData"
-                gridcanedit="vm.gridCanEdit"
-                stategenericname="vm.fmeTaskPlanGridGenericName"
-                selectedgridlayoutconfig="vm.selectedGridLayoutConfig[vm.fmeTaskPlanGridContainer]"
-                lang="vm.vari[0]"
-                securitygroups="vm.securityGroups"
-                savestate="vm.saveGridConfigOkClick"
-                deletestate="vm.onGridConfigDeleteClick"
-                pagescope="vm">
-            </tipgrid>
+            <tip-grid-angular #fmeTaskPlanGrid
+                [gridContainer]="fmeTaskPlanGridContainer"
+                [gridConfig]="fmeTaskPlanGridConfig"
+                [results]="fmeTaskPlanGridData"
+                [stateGenericName]="fmeTaskPlanGridGenericName"
+                [gridHelper]="fmeTaskPlanGridHelper"
+                [templates]="[
+                    {templateName: 'failureModeViewTemplate', template: failureModeViewTemplate},
+                    {templateName: 'failureModeEditTemplate', template: failureModeEditTemplate},
+                    {templateName: 'preventionControlViewTemplate', template: preventionControlViewTemplate},
+                    {templateName: 'preventionControlEditTemplate', template: preventionControlEditTemplate},
+                    {templateName: 'detectionControlViewTemplate', template: detectionControlViewTemplate},
+                    {templateName: 'detectionControlEditTemplate', template: detectionControlEditTemplate},
+                    {templateName: 'assignToViewTemplate', template: assignToViewTemplate},
+                    {templateName: 'assignToEditTemplate', template: assignToEditTemplate}
+                ]"
+                [lang]="vari[0]">
+            </tip-grid-angular>
         </div>
         <div class="fixed-footer-button page-content-full-width text-right" style="right: 30px !important">
             <div class="div-display-inline">
-                <button class="btn btn-primary btn-md" type="button" name="button" ng-disabled="vm.isScreenViewOnly"
-                    ng-click="vm.saveAndNavBack()">{{vm.vari[0].SAVE}}</button>
+                <button class="btn btn-primary btn-md" type="button" name="button" [disabled]="isScreenViewOnly"
+                    (click)="saveAndNavBack()">{{vari[0].SAVE}}</button>
             </div>
             <div class="div-display-inline">
                 <button class="btn btn-primary btn-md" type="button" name="button"
-                    ng-mousedown="vm.cancelAndNavBack()">{{vm.vari[0].CANCEL}}</button>
+                    (mousedown)="cancelAndNavBack()">{{vari[0].CANCEL}}</button>
             </div>
             <div class="div-display-inline">
-                <button class="btn btn-primary btn-md" type="button" name="button" ng-disabled="!vm.canCreateCa()"
-                    ng-mousedown="vm.openFmeTaskPlanRecordsForCaModal()">{{vm.vari[0].CREATE_CA}}</button>
+                <button class="btn btn-primary btn-md" type="button" name="button" [disabled]="!canCreateCa()"
+                    (mousedown)="openFmeTaskPlanRecordsForCaModal()">{{vari[0].CREATE_CA}}</button>
             </div>
             <div class="div-display-inline">
-                <button class="btn btn-primary btn-md" type="button" name="button" ng-disabled="vm.isScreenViewOnly || vm.fmeRecord.fmeStatus != 'WP'"
-                    ng-click="vm.insertTask()">{{vm.vari[0].INSERT_SINGLE_TASK}}</button>
+                <button class="btn btn-primary btn-md" type="button" name="button" [disabled]="isScreenViewOnly || fmeRecord?.fmeStatus != 'WP'"
+                    (click)="insertTask()">{{vari[0].INSERT_SINGLE_TASK}}</button>
             </div>
             <div class="div-display-inline">
-                <button class="btn btn-primary btn-md" type="button" name="button" ng-disabled="vm.isScreenViewOnly || vm.fmeRecord.fmeStatus != 'WP'"
-                    ng-click="vm.clickDelete()">{{vm.vari[0].DELETE_SINGLE_TASK}}</button>
+                <button class="btn btn-primary btn-md" type="button" name="button" [disabled]="isScreenViewOnly || fmeRecord?.fmeStatus != 'WP'"
+                    (click)="clickDelete()">{{vari[0].DELETE_SINGLE_TASK}}</button>
             </div>
             <div class="div-display-inline">
-                <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.clickComplete()"
-                   ng-disabled="vm.isScreenViewOnly || vm.isTaskPlanRestrictToClose">{{vm.vari[0].COMPLETE_REOPEN}}</button>
+                <button class="btn btn-primary btn-md" type="button" name="button" (click)="clickComplete()"
+                   [disabled]="isScreenViewOnly || isTaskPlanRestrictToClose">{{vari[0].COMPLETE_REOPEN}}</button>
             </div>
         </div>
     </div>
@@ -48,44 +54,104 @@
     <div class="modal-dialog" role="document" style="margin-top: 50px !important ; margin-bottom: 5px">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title text-center" ng-attr-title="{{vm.vari[0].SELECT_TASK_PLAN_RECORDS_FOR_CA_CREATION}}">{{vm.vari[0].SELECT_TASK_PLAN_RECORDS_FOR_CA_CREATION}}</h5>
+                <h5 class="modal-title text-center" attr.title="{{vari[0].SELECT_TASK_PLAN_RECORDS_FOR_CA_CREATION}}">{{vari[0].SELECT_TASK_PLAN_RECORDS_FOR_CA_CREATION}}</h5>
             </div>
-            <label ng-attr-title="{{vm.vari[0].SELECT_ONE_OR_MORE_TASK_PLAN_RECORDS_FOR_CA_CREATION}}">{{vm.vari[0].SELECT_ONE_OR_MORE_TASK_PLAN_RECORDS_FOR_CA_CREATION}}</label>"
+            <label attr.title="{{vari[0].SELECT_ONE_OR_MORE_TASK_PLAN_RECORDS_FOR_CA_CREATION}}">{{vari[0].SELECT_ONE_OR_MORE_TASK_PLAN_RECORDS_FOR_CA_CREATION}}</label>"
             <div class="modal-body">
                 <div class="row">
                     <div class="col-sm-12">
-                        <tipgrid
-                            gridcontainer="vm.fmeTaskPlanRecordsForCaGridContainer"
-                            gridconfig="vm.fmeTaskPlanRecordsForCaGridConfig"
-                            results="vm.fmeTaskPlanRecordsForCaList"
-                            gridcanedit="false"
-                            stategenericname="vm.fmeTaskPlanRecordsForCaGridGenericName"
-                            selectedgridlayoutconfig="vm.selectedGridLayoutConfig[vm.fmeTaskPlanRecordsForCaGridContainer]"
-                            lang="vm.vari[0]"
-                            securitygroups="vm.securityGroups"
-                            savestate="vm.saveGridConfigOkClick"
-                            deletestate="vm.onGridConfigDeleteClick"
-                            pagescope="vm">
-                        </tipgrid>
+                        <tip-grid-angular #fmeTaskPlanRecordsForCaGrid
+                            [gridContainer]="fmeTaskPlanRecordsForCaGridContainer"
+                            [gridConfig]="fmeTaskPlanRecordsForCaGridConfig"
+                            [results]="fmeTaskPlanRecordsForCaList"
+                            [stateGenericName]="fmeTaskPlanRecordsForCaGridGenericName"
+                            [gridHelper]="fmeTaskPlanRecordsForCaGridHelper"
+                            [lang]="vari[0]">
+                        </tip-grid-angular>
                     </div>
                 </div>
-                <label ng-attr-title="{{vm.vari[0].NOTE_A_SEPARATE_CA_LETTER_WILL_BE_CREATED_FOR_EACH_TASK_PLAN_RECORD_SELECTED}}">{{vm.vari[0].NOTE_A_SEPARATE_CA_LETTER_WILL_BE_CREATED_FOR_EACH_TASK_PLAN_RECORD_SELECTED}}</label>
+                <label attr.title="{{vari[0].NOTE_A_SEPARATE_CA_LETTER_WILL_BE_CREATED_FOR_EACH_TASK_PLAN_RECORD_SELECTED}}">{{vari[0].NOTE_A_SEPARATE_CA_LETTER_WILL_BE_CREATED_FOR_EACH_TASK_PLAN_RECORD_SELECTED}}</label>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary btn-md" data-dismiss="modal">{{vm.vari[0].CANCEL}}</button>
+                <button type="button" class="btn btn-primary btn-md" data-dismiss="modal">{{vari[0].CANCEL}}</button>
                 <button type="button" class="btn btn-primary btn-md" data-dismiss="modal"
-                    ng-disabled="!vm.enableFmeTaskPlanRecordsForCaOk" ng-click="vm.selectTaskPlanRecordsForCa()">{{vm.vari[0].OK}}</button>
+                    [disabled]="!enableFmeTaskPlanRecordsForCaOk" (click)="selectTaskPlanRecordsForCa()">{{vari[0].OK}}</button>
             </div>
         </div>
     </div>
 </div>
 
-<tipzoommemoform lang='vm.vari[0]' pagescope='vm'></tipzoommemoform>
-<tipinfodrilldownform lang='vm.vari[0]' pagescope='vm' ng-if="vm.findFormLoaded.infoDrillDown"></tipinfodrilldownform>
-<!-- <tipreassigneefindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.findFormLoaded.loginId"></tipreassigneefindform> -->
-<tiploginidfindform lang="vm.vari[0]" pagescope="vm"></tiploginidfindform>
-<!-- <tipdmtaskcodefindform lang="vm.vari[0]" pagescope="vm"></tipdmtaskcodefindform> -->
-<tipdetectioncontrolfindform lang="vm.vari[0]" ng-if="vm.findFormLoaded.detectionControlFindForm" pagescope="vm"></tipdetectioncontrolfindform>
-<tippreventioncontrolfindform lang="vm.vari[0]" ng-if="vm.findFormLoaded.preventionControlFindForm" pagescope="vm"></tippreventioncontrolfindform>
-<tipfailuremodefindform lang="vm.vari[0]" ng-if="vm.findFormLoaded.failureModeFindForm" pagescope="vm"></tipfailuremodefindform>
-<tiplinkedcacreationprompt lang='vm.vari[0]' pagescope='vm' ng-if="vm.findFormLoaded.linkedCaCreation"></tiplinkedcacreationprompt>
+<ng-template #failureModeViewTemplate let-options="options">
+    <div>
+        {{options.value}}
+        <i *ngIf="!isScreenReadOnly()" class="fa fa-ellipsis-v pull-right cell-findform" (click)="openFailureModeFindForm(options.rowIndex)"></i>
+    </div>
+</ng-template>
+
+<ng-template #failureModeEditTemplate let-options="options" class="cell-findform-editbox">
+    <div class="cell-findform-editbox">
+        <dx-text-box [value]="options.value" [maxlength]="255" (onValueChanged)="onFailureModeValueChanged($event)"></dx-text-box>
+        <i *ngIf="!isScreenReadOnly()" class="fa fa-ellipsis-v pull-right form-control-feedback" style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px"
+            (click)="openFailureModeFindForm(options.rowIndex)"></i>
+    </div>
+</ng-template>
+
+<ng-template #preventionControlViewTemplate let-options="options">
+    <div>
+        {{options.value}}
+        <i *ngIf="!isScreenReadOnly()" class="fa fa-ellipsis-v pull-right cell-findform" (click)="openPreventionControlFindForm(options.rowIndex)"></i>
+    </div>
+</ng-template>
+
+<ng-template #preventionControlEditTemplate let-options="options" class="cell-findform-editbox">
+    <div class="cell-findform-editbox">
+        <dx-text-box [value]="options.value" [maxlength]="255" (onValueChanged)="onPreventionControlValueChanged($event)"></dx-text-box>
+        <i *ngIf="!isScreenReadOnly()" class="fa fa-ellipsis-v pull-right form-control-feedback" style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px"
+            (click)="openPreventionControlFindForm(options.rowIndex)"></i>
+    </div>
+</ng-template>
+
+<ng-template #detectionControlViewTemplate let-options="options">
+    <div>
+        {{options.value}}
+        <i *ngIf="!isScreenReadOnly()" class="fa fa-ellipsis-v pull-right cell-findform" (click)="openDetectionControlFindForm(options.rowIndex)"></i>
+    </div>
+</ng-template>
+
+<ng-template #detectionControlEditTemplate let-options="options" class="cell-findform-editbox">
+    <div class="cell-findform-editbox">
+        <dx-text-box [value]="options.value" [maxlength]="255" (onValueChanged)="onDetectionControlValueChanged($event)"></dx-text-box>
+        <i *ngIf="!isScreenReadOnly()" class="fa fa-ellipsis-v pull-right form-control-feedback" style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px"
+            (click)="openDetectionControlFindForm(options.rowIndex)"></i>
+    </div>
+</ng-template>
+
+<ng-template #assignToViewTemplate let-options="options">
+    <div>
+        {{options.value}}
+        <i *ngIf="!isScreenReadOnly() && (options.data.dateActionDue || (domain.getFmeType() && domain.getFmeType().reqTaskActionDueDate != 'T'))" class="fa fa-ellipsis-v pull-right cell-findform" 
+            (click)="openPersonApprovalGroupModal(options.rowIndex)">
+        </i>
+    </div>
+</ng-template>
+
+<ng-template #assignToEditTemplate let-options="options" class="cell-findform-editbox">
+    <div class="cell-findform-editbox">
+        <dx-text-box [value]="options.value" [maxlength]="8" (onValueChanged)="onAssignToValueChanged($event)"></dx-text-box>
+        <i *ngIf="!isScreenReadOnly() && (options.data.dateActionDue || (domain.getFmeType() && domain.getFmeType().reqTaskActionDueDate != 'T'))" 
+            class="fa fa-ellipsis-v pull-right form-control-feedback" 
+            style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px"
+            (click)="openPersonApprovalGroupModal(options.rowIndex)">
+        </i>
+    </div>
+</ng-template>
+
+
+<tip-zoom-memo-form [lang]="vari[0]"></tip-zoom-memo-form>
+<!-- <tip-login-id-find-form [lang]="vari[0]" *ngIf="loginIdFindForm.componentLoaded" (onOkClicked)="loginIdFindFormGridClickOK($event)"></tip-login-id-find-form> -->
+<!-- <tip-info-drill-down-form [lang]="vari[0]" ng-if="findFormLoaded.infoDrillDown"></tip-info-drill-down-form> TODO: -->
+<tip-detection-control-find-form [lang]="vari[0]" *ngIf="detectionControlFindForm.componentLoaded" (onOkClicked)="detectionControlFindFormGridClickOK($event)"></tip-detection-control-find-form>
+<tip-prevention-control-find-form [lang]="vari[0]" *ngIf="preventionControlFindForm.componentLoaded" (onOkClicked)="preventionControlFindFormGridClickOK($event)"></tip-prevention-control-find-form>
+<tip-failure-mode-find-form [lang]="vari[0]" *ngIf="failureModeFindForm.componentLoaded" (onOkClicked)="failureModeFindFormGridClickOK($event)"></tip-failure-mode-find-form>
+<tip-linked-ca-creation-prompt [lang]="vari[0]" *ngIf="linkedCaCreationPrompt.componentLoaded" (cancelCreationUnlock)="cancelCreationUnlock()"></tip-linked-ca-creation-prompt>
+<tip-reassignee-find-form [lang]="vari[0]" *ngIf="reassignFindForm.componentLoaded" fromModuleScreen="LOGIN_OR_APPROVAL_GROUP" [parentScope]="this" ></tip-reassignee-find-form>

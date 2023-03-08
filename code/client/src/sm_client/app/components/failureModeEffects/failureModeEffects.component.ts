@@ -118,20 +118,23 @@ export class FailureModeEffectsComponent extends FailureModeEffectsCommonControl
         this.nextTaskAfterApprovalGroupFindFormClickOk = ""; // this property defines the next task to be done after createFmeApprovalGroup method called in this class
         this.domain.supplierRestrictionObj = this.getSupplierRestrictionInformation();
 
-        this.subscribeToEventQueueService(this.domain, this.BROADCAST_MESSAGES.HANDLE_PROCESS_VALIDATION_ERRORS, (args: any) => {
+        this.subscribeToEventQueueService(this.domain, this.BROADCAST_MESSAGES.HANDLE_PROCESS_VALIDATION_ERRORS, (event: any) => {
             if (this.name != 'failuremodeeffects') {
+                let args = event.payload;
                 this.handleProcessValidationErrors(args.approvalOrLoginId, args.message);
             }
         });
 
-        this.subscribeToEventQueueService(this.domain, this.BROADCAST_MESSAGES.PROCESS_TO_NEXT_STATUS, (args: any) => {
+        this.subscribeToEventQueueService(this.domain, this.BROADCAST_MESSAGES.PROCESS_TO_NEXT_STATUS, (event: any) => {
             if (this.name == 'failuremodeeffects') {
+                let args = event.payload;
                 this.actuallyProcessToNextStatus(args.approvalOrLoginId, args.userAcceptedAllWarnings);
             }
         });
 
-        this.subscribeToEventQueueService(this.domain, this.BROADCAST_MESSAGES.CUSTOM_FIELDS_VALIDATION_SUCCESS, (args: any) => {
+        this.subscribeToEventQueueService(this.domain, this.BROADCAST_MESSAGES.CUSTOM_FIELDS_VALIDATION_SUCCESS, (event: any) => {
             if (this.name == 'failuremodeeffects') {
+                let args = event.payload;
                 this.actuallyProcessToNextStatus(args.approvalOrLoginId, false);
             }
         });
