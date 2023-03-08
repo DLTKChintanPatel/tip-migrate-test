@@ -49,6 +49,7 @@ interface InventoryRecordForTransactionOutResponse extends GetInventoryRecordFor
     isMaterialExpired?: boolean;
     transactionIn?: boolean;
     id?: number;
+    parentWorkOrder?: string;
 }
 
 interface IMInventoryTransactionRecord extends IMInventoryTransactionRecordDTO {
