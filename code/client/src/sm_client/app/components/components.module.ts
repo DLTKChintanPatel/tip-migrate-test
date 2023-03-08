@@ -7,7 +7,7 @@ import { NonconformanceModule } from "./nonconformance/nonconformance.module";
 import { AuditAdministrationModule } from "./auditAdministration/auditAdministration.module";
 import { GtConsumablesModule } from "./gageAndTool/gtConsumable/gtConsumables.module";
 import { NcVoidModule } from "./ncVoid/ncVoid.module";
-import { ReceivingInspectionModule } from "./receivingInspection/receivingInspection.module";
+//import { ReceivingInspectionModule } from "./receivingInspection/receivingInspection.module";
 import { RskAdministrationModule } from "./riskManagement/rskAdministration/rskAdministration.module";
 import { NcEscalationModule } from "./nonconformance/ncAdministration/ncGeneral/ncEscalation/ncEscalation.module";
 import { AdvProductQualityModule } from "./advProductQuality/advProductQuality.module";
@@ -125,6 +125,7 @@ import { ConsumableTransactionModule } from "./gageAndTool/process/transactions/
 
 import { CheckInTransactionModule } from "./gageAndTool/process/transactions/checkInTransaction/checkInTransaction.module";
 import { AssetTransactionModule } from "./codeMaintenance/assetTransaction/assetTransaction.module";
+import { ReceivingInspectionModule } from "./receivingInspectionAngular/receivingInspection.module";
 
 @NgModule({
   imports: [

@@ -55,8 +55,8 @@ import './codeMaintenance/dataSegment/dataSegment';
 import './workInstruction/workInstruction';
 import './accessControl/accessControl';
 // import './accessControl/acAdministration/acGeneral/massDocReassignment/massDocReassignment';
-import './receivingInspection/receivingInspection';
-import './receivingInspection/riReports/riWarning/riWarning.state';
+//import './receivingInspection/receivingInspection';
+//import './receivingInspection/riReports/riWarning/riWarning.state';
 // import './auditAdministration/auditTypeToCommonCrit/amAuditTypeToCommonRelation';
 import './auditAdministration/commodityToCommonCrit/amCommodityToCommonRelation';
 import './riAdministration/riFai/riFai.js';
@@ -214,7 +214,7 @@ export default angular.module('app.components', [
     // error.name,
     'angularjs-dropdown-multiselect',
     'app.accessControl',
-    'app.receivinginspection',
+   // 'app.receivinginspection',
     // 'app.amaudittypetocommonrelation',
     'app.amcommoditytocommonrelation',
     //'app.assetstatus',
