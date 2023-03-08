@@ -27,7 +27,7 @@ let accessControl = angular.module('app.accessControl', [
     // loginId.name,
     menuItemAccess.name,
     // businessUnitSetup.name,
-    acSecurityGroup.name,
+   // acSecurityGroup.name,
     globalProductParameters.name,
     // transactionLog.name,
     cloneData.name,
