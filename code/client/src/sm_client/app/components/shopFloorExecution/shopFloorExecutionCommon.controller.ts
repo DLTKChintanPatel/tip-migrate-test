@@ -220,8 +220,8 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
         super.onInit();
     }
 
-    showWarningMessageOk(message: string): void {
-        this.messageDialogBoxService.show(this.getVariMessage(message), MESSAGE_DIALOG_BOX.OK);
+    showWarningMessageOk(message: string): Promise<string> {
+        return this.messageDialogBoxService.show(this.getVariMessage(message), MESSAGE_DIALOG_BOX.OK);
     }   
 
     disableSubMenu(keepShopDataEnabled = false): void {

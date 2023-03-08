@@ -7,7 +7,7 @@ import { TipSharedService } from '../../sharedTools/tipSharedService.service';
 import MessageDialogBoxService from '../messageDialogBox/messageDialogBox.service';
 import { GRID_CONTAINERS_GENERIC_NAMES, ITEM_MASTER_HOLD, MESSAGE_DIALOG_BOX } from "../common/enums-angular";
 import $log from 'hlog';
-import { openTabFunction, showModal } from '../../utils/htmlComponentUtils';
+import { hideModal, openTabFunction, showModal } from '../../utils/htmlComponentUtils';
 import { AngularDataService } from '../../common/dataservice/angularDataService.service';
 import { TipQaUiElement } from '../tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
 import { TipAttachmentBarComponent, TipAttachmentSettings } from '../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
@@ -35,7 +35,7 @@ import { pwAdminRequestDTO } from '../../common/dataservice/dto/pwAdminRequestDT
 import { TimeLapseWarningDataResponseDTO } from '../../common/dataservice/dto/timeLapseWarningDataResponseDTO.model';
 import { SfePwadmin } from '../../common/dataservice/domain/sfePwadmin.model';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
-import { GridComponent } from '../tipBasicComponents/grid/grid.component';
+import { getGridInstance, GridComponent, gridDoubleClick, gridGetSelectedRowsDataAll } from '../tipBasicComponents/grid/grid.component';
 import { ItemMasterControlFindFormComponent } from '../common/findFormAngular/itemMasterControlForm/itemMasterControlForm.component';
 import { GridHelper } from '../tipBasicComponents/grid/gridHelper.util';
 import { ShopFloorExecutionDomain, ShopFloorInternalOpenTabId } from './shopFloorExecution.domain';
@@ -47,6 +47,35 @@ import { NcWorkFlowHoldStatusPromptComponent } from '../tipCommonComponents/nc-w
 import { ReassigneeFindFormComponent } from '../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
 import { TipQaUiComponent } from '../tipBasicComponents/tip-qa-ui/tip-qa-ui.component';
 import { UserSkillLevelAccessInfo } from '../../common/dataservice/dto/userSkillLevelAccessInfo.model';
+import angular from 'angular';
+import DevExpress from 'devextreme';
+import context from 'devextreme/data/odata/context';
+import { message } from 'gulp-typescript/release/utils';
+import { SupervisorAuthenticateRequestDTO } from '../../common/dataservice/dto/supervisorAuthenticateRequestDTO.model';
+import { setHtmlConfigToComponent } from '../../utils/dxUtils/dxHtmlUtils';
+import { uiLayoutUtils } from '../../utils/uiLayoutUtils';
+import { cancelAttachmentBars, saveAttachmentBars } from '../attachmentBar/attachmentBar';
+import { openAssetNumberFindForm } from '../common/assetNumberFindForm/assetNumberFindForm.controller';
+import { downloadFileFromServer } from '../common/downloadFile/downloadFile.controller';
+import { openInventoryItemNumberFindForm } from '../common/inventoryItemNumberFindForm/inventoryItemNumberFindForm.controller';
+import { checkItemMasterControl } from '../common/itemMasterControlForm/itemMasterControlForm.controller';
+import { openMaterialExpirationWarningMessages } from '../common/materialExpirationWarningMessages/materialExpirationWarningMessages.controller';
+import { openNcWorkflowHoldStatusPrompt } from '../common/ncWorkflowHoldStatusPrompt/ncWorkflowHoldStatusPrompt.controller';
+import { openOperationFindForm } from '../common/operationFindForm/operationFindForm.controller';
+import { openPartNumberFindForm } from '../common/partNumberFindForm/partNumberFindForm.controller';
+import { openPersonApprovalGroupModal } from '../common/reassigneeFindForm/reassigneeFindForm.controller';
+import { openRiTraceSelect } from '../common/riTraceSelect/riTraceSelect.controller';
+import { runMultiClock, runClockOn, runClockOff } from '../common/sfeClock/sfeClock.controller';
+import { openMultiOpClockWarningModal } from '../common/sfeMultiOpClock/sfeMultiOpClock.controller';
+import { openWorkOrderFindForm } from '../common/workOrderFindForm/workOrderFindForm.controller';
+import { openZoomMemoForm } from '../common/zoomMemoForm/zoomMemoForm.controller';
+import { getDefaultHtmlEditorConfig } from '../components.controller';
+import GridController, { initGridStateStoring, getToolBarConfig, focusGridCell } from '../grid/grid.controller';
+import { showFirstPane, importingSplitterPosition, hideFirstPane, saveSplitterPosition } from '../splitter/splitter';
+import { SkillLevelOverrideDTO } from '../../common/dataservice/dto/skillLevelOverrideDTO.model';
+import { MaterialExpirSupOverrideDTO } from '../../common/dataservice/dto/materialExpirSupOverrideDTO.model';
+import { WorkOrderRequestDTO } from '../../common/dataservice/dto/workOrderRequestDTO.model';
+import { AssignedSerialNumberForWorkOrderDTO } from '../../common/dataservice/dto/assignedSerialNumberForWorkOrderDTO.model';
 
 
 @Component({
@@ -98,7 +127,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     duplicateInventoryModalGridData: any[] = [];
     skillLevelInfoGridData: UserSkillLevelAccessInfo[] = [];
     skillLevelInfoGridConfig: TipGridConfig<UserSkillLevelAccessInfo>;
-    serialNumbersGridData: any[] = [];
+    serialNumbersGridData: AssignedSerialNumberForWorkOrderDTO[] = [];
     originalViewTimeGridData: any[] = [];
     viewTimeGridData: any[] = [];
     customElementMaterialAllocation: any = {};
@@ -223,6 +252,11 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     invItemNumberGridHelper: Map<number, GridHelper>;
     sfeTimeLapseInfoGridHelper: Map<number, GridHelper>;
     incompleteSerialNumbers: string[];
+    authenticateWarningMessage: string;
+    resumeIssuedQuantity: Function;
+    issuedQuantityValidation: boolean;
+    serialNumbersGridConfig: TipGridConfig<AssignedSerialNumberForWorkOrderDTO>;
+    viewTimeGridConfig: TipGridConfig<any>;
 
     @ViewChildren(TipQaUiComponent) elementComponentList!: QueryList<TipQaUiComponent>;
 
@@ -1798,8 +1832,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         });
     }
 
-    cancelClickedFromWarnModal() {
-        this.materialAllocationList = {};
+    cancelClickedFromWarnModal(): void {
         this.materialExpirSupOverrideFlag = false;
         this.overrideInv = false;
         if (this.expirationWarningFromMaterialAllocationLoad) {
@@ -1810,7 +1843,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         }
     }
 
-    openMaterialExpirSupervisorOverrideModal() {
+    openMaterialExpirSupervisorOverrideModal(): void {
         this.errorMessageShow = false;
         this.supervisorLoginId = this.userData.supervisor;
         this.supervisorPassword = "";
@@ -1824,23 +1857,24 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             window.localStorage.setItem('supervisorLoginId', this.userData.supervisor);
             window.localStorage.setItem('overriddenFor', this.userData.loginId);
             window.localStorage.setItem('businessUnit', this.userData.businessUnit);
-            window.localStorage.setItem('validateSuperviseOverride', false);
+            window.localStorage.setItem('validateSuperviseOverride', 'false');
             window.localStorage.setItem('moduleName', 'SFE_MAT_ALLOC_SUPERVISOR_OVERRIDE');
             if (this.tempInventoryGridData) {
-                window.localStorage.setItem('inventoryItemNumberSfeMatAlloc', this.tempInventoryGridData.inventoryItemNumber);
+                let tempInventoryItemNumber: string = this.tempInventoryGridData.inventoryItemNumber ?  this.tempInventoryGridData.inventoryItemNumber.toString() : "";
+                window.localStorage.setItem('inventoryItemNumberSfeMatAlloc', tempInventoryItemNumber);
             }
             window.open("../saml/login", '_blank');
-            $('#newuserDetectMessage').modal('show');
+            showModal("#newuserDetectMessage");
         } else {
-            angular.element("#supervisorOverride").modal("show");
+            showModal("#supervisorOverride");
             $("#loginIdInput").trigger("focus");
-            if (!this.isNullOrEmptyString(this.supervisorLoginId)) {
+            if (!isNullOrEmptyString(this.supervisorLoginId)) {
                 $("#loginIdInput").select();
             }
         }
     }
 
-    openSupervisorOverrideModal() {
+    openSupervisorOverrideModal(): void {
         this.errorMessageShow = false;
         this.supervisorLoginId = this.userData.supervisor;
         this.supervisorPassword = "";
@@ -1849,53 +1883,53 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         this.skillLevelResultsAttachSettings.attachmentGrp = 0;
         this.drawRedBorder = false;
         this.materialExpirSupOverrideFlag = false;
-        angular.element("#skillLevelModal").modal("hide");
+        hideModal("#skillLevelModal");
         if (this.userData.samlUser === true) {
             // To open SAML login window for supervisor authentication SAML User
             console.log ("Open SSO Login");
             window.localStorage.setItem('modLinkFrom', 'SN');
-            window.localStorage.setItem('modLinkPk', this.domain.currentOperationInfo.woOperationStepRecord.stepSn);
+            window.localStorage.setItem('modLinkPk', this.domain.currentOperationInfo.woOperationStepRecord.stepSn.toString());
             window.localStorage.setItem('supervisorLoginId', this.supervisorLoginId);
             window.localStorage.setItem('overriddenFor', this.userData.loginId);
             window.localStorage.setItem('businessUnit', this.userData.businessUnit);
-            window.localStorage.setItem('validateSuperviseOverride', true);
-            window.localStorage.setItem('overConsumptionAuthorizationFromTransactionModal', false);
+            window.localStorage.setItem('validateSuperviseOverride', 'true');
+            window.localStorage.setItem('overConsumptionAuthorizationFromTransactionModal', 'false');
             window.localStorage.setItem('overConsumptionWarningDetail',  null);
             window.localStorage.setItem('moduleName', 'SFE_SUPERVISOR_OVERRIDE');
             window.open("../saml/login", '_blank');
-            $('#newuserDetectMessage').modal('show');
+            showModal("#newuserDetectMessage");
         } else {
-            angular.element("#supervisorOverride").modal("show");
+            showModal("#supervisorOverride");
             $("#loginIdInput").trigger("focus");
-            if (!this.isNullOrEmptyString(this.supervisorLoginId)) {
+            if (!isNullOrEmptyString(this.supervisorLoginId)) {
                 $("#loginIdInput").select();
             }
         }
     }
 
-    validateSupervisor(scope = this, validateSuperviseOverride ) {
+    validateSupervisor(scope = this, validateSuperviseOverride ): void {
         if (scope.supervisorLoginId && scope.supervisorPassword) {
-            let params = {
+            let params: SupervisorAuthenticateRequestDTO = {
                 "loginId":                   scope.supervisorLoginId,
                 "password":                  scope.supervisorPassword,
                 "validateSuperviseOverride": validateSuperviseOverride
             };
-            scope.dataService.supervisorAuthenticate(params).then(data => {
+            scope.shopFloorExecutionService.supervisorAuthenticate(params).subscribe(data => {
                 if (scope.materialExpirSupOverrideFlag === true) {
-                    if (data.data.message == "INVALID_LOGIN_PASS") {
+                    if (data.message == "INVALID_LOGIN_PASS") {
                         scope.authenticateWarningMessage = scope.vari[0].INVALID_LOGINID_PASSWORD;
                         scope.errorMessageShow = true;
-                    } else if (data.data.message == "CONTACT_SYSTEM_ADMIN") {
+                    } else if (data.message == "CONTACT_SYSTEM_ADMIN") {
                         scope.authenticateWarningMessage = scope.vari[0].CONTACT_SYSTEM_ADMIN;
                         scope.errorMessageShow = true;
-                    } else if (data.data.message == "USER_NOT_AUTH_TO_SKILL_LEVEL_OVERRIDE") {
+                    } else if (data.message == "USER_NOT_AUTH_TO_SKILL_LEVEL_OVERRIDE") {
                         scope.authenticateWarningMessage = scope.vari[0].INVALID_LOGIN_FOR_OVERRIDE;
                         scope.errorMessageShow = true;
-                    } else if (data.data.message === "USER_NOT_AUTH_TO_SUPERVISOR_OVERRIDE") {
+                    } else if (data.message === "USER_NOT_AUTH_TO_SUPERVISOR_OVERRIDE") {
                         scope.authenticateWarningMessage = scope.vari[0].USER_NOT_AUTH_TO_SUPERVISOR_OVERRIDE;
                         scope.errorMessageShow = true;
-                    } else if (data.data.message) {
-                        scope.authenticateWarningMessage = data.data.message;
+                    } else if (data.message) {
+                        scope.authenticateWarningMessage = data.message;
                         scope.errorMessageShow = true;
                     } else {
                         scope.errorMessageShow = false;
@@ -1904,14 +1938,14 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                         scope.skillLevelResultsAttachSettings.isViewOnly = false;
                     }
                 } else {
-                    if (data.data.message == "INVALID_LOGIN_PASS") {
+                    if (data.message == "INVALID_LOGIN_PASS") {
                         scope.authenticateWarningMessage = scope.vari[0].INVALID_LOGIN_FOR_OVERRIDE;
                         scope.errorMessageShow = true;
-                    } else if (data.data.message == "CONTACT_SYSTEM_ADMIN") {
+                    } else if (data.message == "CONTACT_SYSTEM_ADMIN") {
                         scope.authenticateWarningMessage = scope.vari[0].CONTACT_SYSTEM_ADMIN;
                         scope.errorMessageShow = true;
-                    } else if (data.data.message) {
-                        scope.authenticateWarningMessage = data.data.message;
+                    } else if (data.message) {
+                        scope.authenticateWarningMessage = data.message;
                         scope.errorMessageShow = true;
                     } else {
                         scope.errorMessageShow = false;
@@ -1925,17 +1959,17 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             scope.authenticateWarningMessage = scope.vari[0].INVALID_LOGIN_PASS;
             scope.errorMessageShow = true;
             $("#loginIdInput").trigger("focus");
-            if (!scope.isNullOrEmptyString(scope.supervisorLoginId)) {
+            if (!isNullOrEmptyString(scope.supervisorLoginId)) {
                 $("#loginIdInput").select();
             }
         }
     }
 
-    performOverride() {
+    performOverride(): void {
         let self = this;
-        if (this.overrideComments && (!this.materialExpirSupOverrideFlag || this.materialExpirSupOverrideFlag === false)) {
+        if (this.overrideComments && !this.materialExpirSupOverrideFlag) {
             saveAttachmentBars([ this.skillLevelResultsAttachSettings ]).then(() => {
-                let params = {
+                let params: SkillLevelOverrideDTO = {
                     "modLinkFrom":           "SN",
                     "modLinkPk":             this.domain.currentOperationInfo.woOperationStepRecord.stepSn,
                     "overrideAttachmentGrp": this.skillLevelResultsAttachSettings.attachmentGrp,
@@ -1944,14 +1978,16 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                     "businessUnit":          this.userData.businessUnit,
                     "comments":              this.overrideComments
                 };
-                this.dataService.saveSkillOverride(params).then(data => {
-                    if (data.data.message) {
-                        self.warningMessage = this.vari[0][data.data.message] ? this.vari[0][data.data.message] : data.data.message;
-                        angular.element("#warningModalParent").modal("show");
+                this.shopFloorExecutionService.saveSkillOverride(params).subscribe(data => {
+                    if (data.message) {
+                        this.warningMessage = this.getVariMessage(data.message);
+                        this.showWarningMessageOk(this.warningMessage).then( () => {
+                            this.warningClickOk();
+                        })
                     } else {
                         if (this.overConsumptionAuthorizationFromTransactionModal) {
-                            angular.element("#transactMaterialModal").modal("hide");
-                            angular.element("#supervisorOverride").modal("hide");
+                            hideModal("#transactMaterialModal");
+                            hideModal("#supervisorOverride");
                             this.overConsumptionAuthorizationFromTransactionModal = false;
                             if (this.resumeIssuedQuantity) {
                                 this.resumeIssuedQuantity(true);
@@ -1959,29 +1995,32 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                                 this.calculateTransaction(this.issuedQuantityValidation);
                             }
                         } else {
-                            self.domain.currentOperationInfo.isOperationEditable = true;
-                            self.domain.currentOperationInfo.isOperationReadOnly = false;
-                            self.domain.currentOperationInfo.isOperationNotesReadOnly = false;
-                            self.domain.currentOperationInfo.hasBeenOverridden = true;
-                            self.domain.currentOperationInfo.overrideComments = self.overrideComments;
-                            self.domain.currentOperationInfo.overrideAttachmentGrp = self.skillLevelResultsAttachSettings.attachmentGrp;
-                            self.domain.userHasSkill = true;
-                            self.drawRedBorder = false;
-                            this.enableDisableSubmenuElementsBasedOnSelectedRow(this.domain.currentOperationInfo.woOperationStepRecord, this);
-                            angular.element("#supervisorOverride").modal("hide");
+                            this.domain.currentOperationInfo.isOperationEditable = true;
+                            this.domain.currentOperationInfo.isOperationReadOnly = false;
+                            this.domain.currentOperationInfo.isOperationNotesReadOnly = false;
+                            this.domain.currentOperationInfo.hasBeenOverridden = true;
+                            this.domain.currentOperationInfo.overrideComments = self.overrideComments;
+                            this.domain.currentOperationInfo.overrideAttachmentGrp = self.skillLevelResultsAttachSettings.attachmentGrp;
+                            this.domain.userHasSkill = true;
+                            this.drawRedBorder = false;
+                            this.enableDisableSubmenuElementsBasedOnSelectedRow(this.domain.currentOperationInfo.woOperationStepRecord);
+                            hideModal("#supervisorOverride");
                             this.warningMessage = this.vari[0].AUTHENTICATION_SUCCESSFUL;
-                            angular.element('#warningModalParent').modal('show');
+                            this.showWarningMessageOk(this.warningMessage).then( () => {
+                                this.warningClickOk();
+                            })
                         }
                     }
                 });
             });
         } else if (this.overrideComments && this.materialExpirSupOverrideFlag === true) {
+            // ! TODO
             saveAttachmentBars([ this.skillLevelResultsAttachSettings ]).then(() => {
-                this.dataService.getCurrentDBTime().then(data => {
-                    if (data.data.message) {
-                        this.messageDialogBoxService.show(data.data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.shopFloorExecutionService.getCurrentDBTime().subscribe(data => {
+                    if (data.message) {
+                        this.messageDialogBoxService.show(data.message, MESSAGE_DIALOG_BOX.OK);
                     } else {
-                        let params = {
+                        let params: MaterialExpirSupOverrideDTO = {
                             "modLinkFrom":           "SFE_MAT_ALLOC",
                             "overrideAttachmentGrp": this.skillLevelResultsAttachSettings.attachmentGrp,
                             "whoApproved":           this.supervisorLoginId,
@@ -1990,7 +2029,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                             "comments":              this.overrideComments,
                             "workOrder":             this.domain.selectedWorkOrderData.workOrder,
                             "inventoryItemNumber":   this.tempInventoryGridData.inventoryItemNumber,
-                            "dateApproved":          data.data.currentDate
+                            "dateApproved":          data.currentDate
                         };
                         this.materialExpirSupOverrides.push(params);
                         if (!this.expirationWarningFromMaterialAllocationLoad) {
@@ -2000,9 +2039,9 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                                 warningMessage = warningMessage.replace('%1%', '\n\nInventory Item Number: ' + this.tempInventoryGridData.inventoryItemNumber + '\n' +
                                                                         'Part Number: ' + this.tempInventoryGridData.partNumber + '\n' +
                                                                         'Inventory Status: ' + this.tempInventoryGridData.inventoryStatus);
-                                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+                                this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO)
                                     .then(response => {
-                                        if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                                        if (response == MESSAGE_DIALOG_BOX.YES) {
                                             this.addMaterialToCustomElement();
                                         }
                                     });
@@ -2013,55 +2052,58 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
 
                         this.drawRedBorder = false;
                         this.materialExpirSupOverrideFlag = false;
-                        angular.element("#supervisorOverride").modal("hide");
+                        hideModal("#supervisorOverride");
                         this.continueTransaction();
                     }
                 });
             });
         } else {
             this.drawRedBorder = true;
-            angular.element("#supervisorOverride").modal("hide");
+            hideModal("#supervisorOverride");
             this.warningMessage = this.vari[0].SUPPERVISOR_COMMENT_WARNING;
-            angular.element("#warningModalParent").modal("show");
+            this.showWarningMessageOk(this.warningMessage).then( () => {
+                this.warningClickOk();
+            })
         }
     }
 
-    warningClickOk() {
-        angular.element("#warningModalParent").modal("hide");
+    warningClickOk(): void {
         if (this.warningMessage == this.vari[0].SUPPERVISOR_COMMENT_WARNING) {
-            angular.element("#supervisorOverride").modal("show");
+            showModal("#supervisorOverride")
         } else if (this.warningMessage == this.vari[0].QTY_TO_COMPLETE_CANNOT_BE_BLANK_ZERO) {
             this.showPartialCompleteModal();
         } else if (this.warningMessage && (this.warningMessage.indexOf("cannot be greater than the remaining Work Order") !== -1)) {
             this.showPartialCompleteModal();
         } else if (this.warningMessage == this.vari[0].NO_ROUTING_EXISTS_FOR_WORK_ORDER && this.getQuickQueryEntry() && (this.domain.current.gridData.length == 1)) {
-            angular.element('#qeInput').focus();
+            angular.element('#qeInput').focus(); //! TODO
             this.setQuickQueryEntry(false);
         }
     }
 
-    openSerialNumbersModal() {
+    openSerialNumbersModal(): void {
         this.hasDestroyedSerial = false;
         if (this.domain.selectedWorkOrderData && this.domain.selectedWorkOrderData.workOrder) {
-            let params = {
+            let params: WorkOrderRequestDTO = {
                 "workOrder":    this.domain.selectedWorkOrderData.workOrder,
                 "businessUnit": this.userData.businessUnit
             };
-            this.dataService.getAssignedSerialNumbersForWorkOrder(params).then(data => {
-                if (data.data.message) {
-                    this.warningMessage = data.data.message;
-                    angular.element("#warningModalParent").modal("show");
+            this.shopFloorExecutionService.getAssignedSerialNumbersForWorkOrder(params).subscribe(data => {
+                if (data.message) {
+                    this.warningMessage = data.message;
+                    this.showWarningMessageOk(this.warningMessage).then( () => {
+                        this.warningClickOk();
+                    })
                 } else {
-                    angular.element("#serialNumbersModal").modal("show");
+                    showModal("#serialNumbersModal");
                     this.setFocusToBarcodeInput("barCodeInputSerialModal");
-                    if (data.data.assignedSerialNumberList) {
-                        this.serialNumbersGridData = data.data.assignedSerialNumberList;
+                    if (data.assignedSerialNumberList) {
+                        this.serialNumbersGridData = data.assignedSerialNumberList;
                     }
                     this.serialNumbersGridConfig = this.getSerialNumbersGridConfigs();
                 }
             });
         } else {
-            angular.element("#serialNumbersModal").modal("show");
+            showModal("#serialNumbersModal");
             this.setFocusToBarcodeInput("barCodeInputSerialModal");
             this.serialNumbersGridData = [];
             this.serialNumbersGridConfig = this.getSerialNumbersGridConfigs();
@@ -2070,22 +2112,24 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     }
 
     // Allow user to click & view current Part Hold details
-    viewItemMasterControl() {
-        checkItemMasterControl(this, this.partNumber, null, true);
+    viewItemMasterControl(): void {
+        this.domain.itemMasterControlFindFormComponent.loadComponent().then(element => {
+            element.showFindForm(this.partNumber, null, true);
+        })
     }
 
-    getSerialNumbersGridConfigs() {
-        let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
-        gridConfig.columns = this.getSerialNumbersGridColumns(this.vari[0]);
+    getSerialNumbersGridConfigs(): TipGridConfig<AssignedSerialNumberForWorkOrderDTO> {
+        let gridConfig = GridComponent.getGridDefaultConfig(this.serialNumbersGridContainer); //Load default config from Grid Component
+        gridConfig.columns = this.shopFloorExecutionService.getSerialNumbersGridColumns(this.vari[0]);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.height = 300;
         gridConfig.selection = {
             "mode": 'multiple'
         };
-        gridConfig.onSelectionChanged = ( selectedRows ) => {
-            this.canCreateConfig = this.canCreateConfiguration( selectedRows.selectedRowsData );
-            if (selectedRows.length > 0) {
+        gridConfig.onSelectionChanged = ( e ) => {
+            this.canCreateConfig = this.canCreateConfiguration( e.selectedRowsData );
+            if (e.selectedRowsData.length > 0) {
                 this.productIdentReport.labelOption = "S";
                 this.productIdentReport.optionDisabled = false;
             } else {
@@ -2096,109 +2140,28 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         return gridConfig;
     }
 
-    getSerialNumbersGridColumns(lang) {
-        let self = this;
-        let columns = [
-            {
-                "alignment":          'center',
-                "dataField":          'configCreated',
-                "caption":            lang.CONFIG_CREATED,
-                "dataType":           'boolean',
-                "calculateCellValue": function (data) {
-                    let cellvalue = (data.configCreated == 'T' || data.configCreated == true) ? true : false;
-                    return cellvalue;
-                }
-            },
-            {
-                "alignment":    'center',
-                "dataField":    'serialNum',
-                "caption":      lang.ASSIGNED_SERIAL_NUMBERS,
-                "cellTemplate": function (container, options) {
-                    if (options.data.isScrapped) {
-                        container.addClass('tip-red-background');
-                        self.hasDestroyedSerial = true;
-                    }
-                    container[0].innerText = options.data.serialNum ? options.data.serialNum : "";
-                }
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'partNumber',
-                "caption":   lang.PART_NUMBER
-            },
-            {
-                "alignment":          'center',
-                "dataField":          'labelPrinted',
-                "caption":            lang.LABEL_PRINTED,
-                "dataType":           'boolean',
-                "calculateCellValue": function (data) {
-                    let cellvalue = (data.labelPrinted == 'T' || data.labelPrinted == true) ? true : false;
-                    return cellvalue;
-                }
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'itemType',
-                "caption":   lang.ITEM_TYPE
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'storedUid',
-                "caption":   lang.STORED_UID
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'custSerialNumber',
-                "caption":   lang.CUSTOMER_SERIAL_NUMBER
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'assetId',
-                "caption":   lang.ASSET_IDENTIFIER
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'contract',
-                "caption":   lang.CONTRACT
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'contractLine',
-                "caption":   lang.CONTRACT_LINE
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'customer',
-                "caption":   lang.CUSTOMER
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'locationCode',
-                "caption":   lang.LOCATION_CODE
-            },
-        ];
-        return columns;
-    }
 
     //Show View Clocked Time model
-    getViewTimeData() {
+    getViewTimeData(): void {
         this.viewTimeGridConfig = this.getViewTimeGridConfig();
         if (this.domain.selectedWorkOrderData && this.domain.selectedWorkOrderData.workOrder) {
             let params = {
                 "workOrder":    this.domain.selectedWorkOrderData.workOrder,
                 "businessUnit": this.userData.businessUnit
             };
-            this.dataService.getSfeClock(params)
+            this.shopFloorExecutionService.getSfeClock(params) //! not In service file
                 .then(data => {
                     $log.info('get sfepwadmin: ', data);
-                    if (data.data.message) {
-                        this.warningMessage = data.data.message;
-                        angular.element("#warningModalParent").modal("show");
+                    if (data.message) {
+                        this.warningMessage = data.message;
+                        this.showWarningMessageOk(this.warningMessage).then( () => {
+                            this.warningClickOk();
+                        })
                     } else {
-                        angular.element("#viewClockedTime").modal("show");
+                        showModal("#viewClockedTime");
                         this.setFocusToBarcodeInput("barCodeInputViewTimeModal");
-                        if (data.data.sfeClockList) {
-                            this.originalViewTimeGridData = data.data.sfeClockList;
+                        if (data.sfeClockList) {
+                            this.originalViewTimeGridData = data.sfeClockList;
                         } else {
                             this.originalViewTimeGridData = [];
                         }
@@ -2207,14 +2170,14 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                             this.filterTimeGridData();
                         }
 
-                        var dataGrid = getGridInstance(this.viewTimeGridContainer);
+                        let dataGrid = this.viewTimeDataGrid.getGridInstance();
                         setTimeout(function () {
                             dataGrid.refresh();
                         }, 300);
                     }
                 });
         } else {
-            angular.element("#viewClockedTime").modal("show");
+            showModal("#viewClockedTime");
             this.setFocusToBarcodeInput("barCodeInputViewTimeModal");
             this.viewTimeGridData = [];
         }

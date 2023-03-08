@@ -2052,4 +2052,87 @@ export class ShopFloorExecutionService {
         return columns;
     }
 
+    getSerialNumbersGridColumns(lang: Map<string, string>): TipGridColumn[] {
+        let columns: TipGridColumn[] = [
+            {
+                "alignment":          'center',
+                "dataField":          'configCreated',
+                "caption":            lang['CONFIG_CREATED'],
+                "dataType":           'boolean',
+                "calculateCellValue": function (data) {
+                    let cellvalue = (data.configCreated == 'T' || data.configCreated == true) ? true : false;
+                    return cellvalue;
+                }
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'serialNum',
+                "caption":      lang['ASSIGNED_SERIAL_NUMBERS'],
+                "cellTemplate": function (container, options) {
+                    if (options.data.isScrapped) {
+                        container.addClass('tip-red-background');
+                        this.hasDestroyedSerial = true;
+                    }
+                    container[0].innerText = options.data.serialNum ? options.data.serialNum : "";
+                }
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'partNumber',
+                "caption":   lang['PART_NUMBER']
+            },
+            {
+                "alignment":          'center',
+                "dataField":          'labelPrinted',
+                "caption":            lang['LABEL_PRINTED'],
+                "dataType":           'boolean',
+                "calculateCellValue": function (data) {
+                    let cellvalue = (data.labelPrinted == 'T' || data.labelPrinted == true) ? true : false;
+                    return cellvalue;
+                }
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'itemType',
+                "caption":   lang['ITEM_TYPE']
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'storedUid',
+                "caption":   lang['STORED_UID']
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'custSerialNumber',
+                "caption":   lang['CUSTOMER_SERIAL_NUMBER']
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'assetId',
+                "caption":   lang['ASSET_IDENTIFIER']
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'contract',
+                "caption":   lang['CONTRACT']
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'contractLine',
+                "caption":   lang['CONTRACT_LINE']
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'customer',
+                "caption":   lang['CUSTOMER']
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'locationCode',
+                "caption":   lang['LOCATION_CODE']
+            },
+        ];
+        return columns;
+    }
+
 }
