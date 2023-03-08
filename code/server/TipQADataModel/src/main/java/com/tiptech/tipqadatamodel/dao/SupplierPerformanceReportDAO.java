@@ -97,7 +97,7 @@ public class SupplierPerformanceReportDAO extends BaseDAO {
         sql.append(" LEFT JOIN G_VENDOR_SITES VS ");
         sql.append("    ON VS.V_NUMBER = V.V_NUMBER ");
         if ("supplier".equals(request.getReportOption())) {
-            sql.append("    AND VS.SITE_CODE = 'N/A' ");
+            sql.append(" AND VS.USE_FOR_REPORTS = 'T' ");
         } else {
             if(!"T".equals(request.getUseAllSiteCodes())) {
                 sql.append("    AND VS.SITE_CODE = :SITE_CODE ");

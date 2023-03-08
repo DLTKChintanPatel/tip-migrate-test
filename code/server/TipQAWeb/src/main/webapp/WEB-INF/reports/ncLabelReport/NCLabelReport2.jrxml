@@ -36,7 +36,7 @@
 	<detail>
 		<band height="269">
 			<staticText>
-				<reportElement style="Column header" x="1" y="6" width="58" height="12" forecolor="#000000" uuid="4cc6d95e-de91-442f-8c9c-742cbd203a20">
+				<reportElement style="Column header" x="3" y="6" width="58" height="12" forecolor="#000000" uuid="4cc6d95e-de91-442f-8c9c-742cbd203a20">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					<property name="com.jaspersoft.studio.unit.x" value="px"/>
@@ -56,7 +56,7 @@
 				<textFieldExpression><![CDATA[$F{ncNumber}]]></textFieldExpression>
 			</textField>
 			<staticText>
-				<reportElement style="Column header" x="1" y="41" width="60" height="12" forecolor="#000000" uuid="c8580264-74fc-4ea0-970b-e16562b6fa71">
+				<reportElement style="Column header" x="3" y="41" width="60" height="12" forecolor="#000000" uuid="c8580264-74fc-4ea0-970b-e16562b6fa71">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<textElement textAlignment="Left" verticalAlignment="Middle">
@@ -65,7 +65,7 @@
 				<text><![CDATA[WO Number:]]></text>
 			</staticText>
 			<staticText>
-				<reportElement style="Column header" x="1" y="77" width="36" height="12" forecolor="#000000" uuid="c2bb60e2-c876-4f16-a34e-5460d91e6341">
+				<reportElement style="Column header" x="3" y="77" width="36" height="12" forecolor="#000000" uuid="c2bb60e2-c876-4f16-a34e-5460d91e6341">
 					<property name="com.jaspersoft.studio.unit.x" value="px"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
@@ -103,7 +103,7 @@
 				<textFieldExpression><![CDATA[$F{date}]]></textFieldExpression>
 			</textField>
 			<staticText>
-				<reportElement style="Column header" x="1" y="111" width="74" height="12" forecolor="#000000" uuid="8d147cc3-13bd-4956-b274-cac83e15f2a8">
+				<reportElement style="Column header" x="3" y="111" width="74" height="12" forecolor="#000000" uuid="8d147cc3-13bd-4956-b274-cac83e15f2a8">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<textElement textAlignment="Left" verticalAlignment="Middle">
@@ -138,7 +138,7 @@
 				</jr:barbecue>
 			</componentElement>
 			<staticText>
-				<reportElement style="Column header" x="2" y="125" width="57" height="12" forecolor="#000000" uuid="25be42ca-2d76-4b66-a52f-ee599a8747b8">
+				<reportElement style="Column header" x="3" y="125" width="57" height="12" forecolor="#000000" uuid="25be42ca-2d76-4b66-a52f-ee599a8747b8">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<textElement textAlignment="Left" verticalAlignment="Middle">

@@ -292,6 +292,9 @@ public class SnProcDAO extends BaseDAO {
                 snTransHist.setBatchNumber(sfeParams.getBatchNumber());
                 snTransHist.setTransHistMtsn(sfeParams.getGroupNoteMtsn());
                 snTransHist.setAttachmentGrp(sfeParams.getGroupNoteAttachGrp());
+                snTransHist.setMfgPercentageCmplt(sfeParams.getMfgPercentageCmplt());
+            } else {
+                snTransHist.setMfgPercentageCmplt(0L);
             }
             
             if(aRequest != null){

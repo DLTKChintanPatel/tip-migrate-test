@@ -111,6 +111,7 @@ public class SnTransHistAudit  extends DomainBase {
      private String batchNumber;
 
      private String workOrderStatus;
+    private Long mfgPercentageCmplt;
 
     public SnTransHistAudit() {
     }
@@ -793,5 +794,13 @@ public class SnTransHistAudit  extends DomainBase {
 
     public void setWorkOrderStatus(String workOrderStatus) {
         this.workOrderStatus = workOrderStatus;
+    }
+
+    public Long getMfgPercentageCmplt() {
+        return mfgPercentageCmplt;
+    }
+
+    public void setMfgPercentageCmplt(Long mfgPercentageCmplt) {
+        this.mfgPercentageCmplt = mfgPercentageCmplt;
     }
 }

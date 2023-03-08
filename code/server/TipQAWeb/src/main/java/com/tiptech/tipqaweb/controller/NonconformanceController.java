@@ -167,6 +167,7 @@ import javax.servlet.http.HttpSession;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 @RestController(value = "NonconformanceController")
 public class NonconformanceController {
@@ -658,11 +659,11 @@ public class NonconformanceController {
         NcCreateAndUpdateRequestDTO response = null;
 
         // Implementation is in exploded view, unsure if this can/should be condensed or not before further implementation.
-        HashMap<String, MenuItemDTO> menuAccessMap = (HashMap<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
         try {
             if (req != null && req.validate() && menuAccessMap != null) {
                 // Unsure if this is the correct Menu Access Item key to use, am unable to view request and response objects for some reason in Chrome in TipWeb branch.
-                if( menuAccessMap.get("NCfrmNcProcess65").getAccessType().equals("E") ) {
+                if( menuAccessMap.containsKey("NCfrmNcProcess65") && ("E").equals(menuAccessMap.get("NCfrmNcProcess65").getAccessType()) ) {
                     response = nonconformanceService.createOrUpdateNc(req, false);
                 }
             }

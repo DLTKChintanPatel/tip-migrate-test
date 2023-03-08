@@ -7,6 +7,7 @@ import com.tiptech.dbupdaterapplication.entities.NotificationMessages;
 
 import com.tiptech.tmpersonnelmaster.TmPersonnelMasterUtil;
 import com.tiptech.updateamtypeuiconfig.ConvertAmTypeUiconfigResult;
+import com.tiptech.updatedelaymin.UpdateDelayMin;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.cfg.Configuration;
@@ -157,6 +158,7 @@ public class DatabaseConnection {
         }
 
         TmPersonnelMasterUtil tmPersonnelMasterUtil = new TmPersonnelMasterUtil();
+        UpdateDelayMin delayMin = new UpdateDelayMin();
         for(File file : listOfFiles) {
             if (file.isFile()) {
                 if ((file.getName().contains("211119a") && "Update".equals(directoryName))) {
@@ -173,6 +175,7 @@ public class DatabaseConnection {
             }
         }
 
+        delayMin.updateDelayMin(connectionSettings);
         executeConvertRiResult(connectionSettings);
 
         long endTime = System.nanoTime();
