@@ -91,7 +91,7 @@ export class ItemMasterDomain extends EventQueueService<CustomerMasterDomainEven
     intervalControlListGridContainer: string;
     intervalControlListGridGenericName: string;
     intervalControlDataFail: any;
-    @ViewChild(GridComponent) intervalControlDataGrid: GridComponent;
+    intervalControlDataGrid: GridComponent;
 
     constructor() {
         super();

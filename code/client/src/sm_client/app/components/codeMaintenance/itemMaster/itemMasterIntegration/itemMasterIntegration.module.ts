@@ -7,10 +7,12 @@ import {CountryCodeFindFormModule} from "../../../common/findFormAngular/country
 import {LocationFindFormModule} from "../../../common/findFormAngular/locationFindForm/locationFindForm.module";
 import {DesignAuthorityFindFormModule} from "../../../common/findFormAngular/designAuthorityFindForm/designAuthorityFindForm.module";
 import {TipAttributeDirectivesModule} from "../../../../common/tipAttributeDirectives/tipAttributeDirectives.module";
+import {CommonModule} from "@angular/common";
 
 @NgModule({
     imports: [
         FormsModule,
+        CommonModule,
         UIRouterModule.forChild({
             states: [
                 ItemMasterIntegrationState

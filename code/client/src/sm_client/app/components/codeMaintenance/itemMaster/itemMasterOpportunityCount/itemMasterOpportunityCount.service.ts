@@ -2,7 +2,7 @@
 import {Injectable} from "@angular/core";
 import {AngularDataService} from "../../../../common/dataservice/angularDataService.service";
 import {map} from "rxjs/operators";
-import {TipGridColumn} from "../../../tipBasicComponents/grid/grid.types";
+import {TipGridColumn, TipGridDropdownDTO} from "../../../tipBasicComponents/grid/grid.types";
 import {ItemMasterRequestDTO} from "../../../../common/dataservice/dto/itemMasterRequestDTO.model";
 import {CustomerMasterSavePartNumberRelRequestDTO} from "../../../../common/dataservice/dto/customerMasterSavePartNumberRelRequestDTO.model";
 import {CustomerMasterDeletePartNumberRelRequestDTO} from "../../../../common/dataservice/dto/customerMasterDeletePartNumberRelRequestDTO.model";
@@ -38,18 +38,23 @@ export class ItemMasterOpportunityCountService {
     }
 
     getOpportunityCountListGridColumns(lang: Map<string, string>) {
+        let trueFalseDropdownDataSource = this.getGridTrueFalseEmptyDataSource();
         let columns : Array<TipGridColumn> = [
             {
                 "alignment":    'center',
                 "dataField":    'operationCode',
                 "allowEditing": false,
-                "caption":      lang['OPERATION_CODE']
+                "caption":      lang['OPERATION_CODE'],
+                "cellTemplate":     "operationCodeViewTemplate",
+                "editCellTemplate": "operationCodeEditTemplate"
             },
             {
                 "alignment":    'center',
                 "dataField":    'processCode',
                 "allowEditing": false,
-                "caption":      lang['PROCESS_CODE']
+                "caption":      lang['PROCESS_CODE'],
+                "cellTemplate":     "processCodeViewTemplate",
+                "editCellTemplate": "processCodeEditTemplate"
             },
             {
                 "alignment":    'center',
@@ -63,14 +68,34 @@ export class ItemMasterOpportunityCountService {
                 "dataField":    'applyToDpm',
                 "allowEditing": true,
                 "caption":      lang['USE_FOR_DPM_OPERATION_CALCULATION'],
-                "width":        190
+                "width":        190,
+                "lookup": {
+                    "dataSource": (options) => {
+                        let dataSourceConfiguration = {
+                            "store": trueFalseDropdownDataSource
+                        };
+                        return dataSourceConfiguration;
+                    },
+                    "valueExpr":   'value',
+                    "displayExpr": 'key'
+                }
             },
             {
                 "alignment":    'center',
                 "dataField":    'processDefault',
                 "allowEditing": true,
                 "caption":      lang['AUTOFILL_PROCESS_CODE_FOR_NEW_IN_PROCESS_INSPECTION'],
-                "width":        220
+                "width":        220,
+                "lookup": {
+                    "dataSource": (options) => {
+                        let dataSourceConfiguration = {
+                            "store": trueFalseDropdownDataSource
+                        };
+                        return dataSourceConfiguration;
+                    },
+                    "valueExpr":   'value',
+                    "displayExpr": 'key'
+                }
             },
             {
                 "alignment":    'center',
@@ -97,7 +122,9 @@ export class ItemMasterOpportunityCountService {
                 "alignment":    'center',
                 "dataField":    'emailTo',
                 "allowEditing": true,
-                "caption":      lang['NOTIFICATION']
+                "caption":      lang['NOTIFICATION'],
+                "cellTemplate":     "emailToViewTemplate",
+                "editCellTemplate": "emailToEditTemplate"
             },
             {
                 "alignment":    'center',
@@ -123,6 +150,14 @@ export class ItemMasterOpportunityCountService {
             },
         ];
         return columns;
+    }
+
+    getGridTrueFalseEmptyDataSource() {
+        let dropdownDataSource: TipGridDropdownDTO[] =[
+            { "key": 'T', "value": 'T' },
+            { "key": 'F', "value": 'F' },
+            { "key": '', "value": '' } ]
+        return dropdownDataSource;
     }
 
 }

@@ -66,11 +66,12 @@ export class ItemMasterSnControl extends ItemMasterCommonController implements O
     }
 
     loadDataOnScreen() {
+        let self = this;
         this.dataLoading = true;
         this.itemMasterRecord = this.domain.modifiedItemMasterRecord ? lodash.cloneDeep(this.domain.modifiedItemMasterRecord) : lodash.cloneDeep(this.domain.currentSelectedRecord);
         this.manageScreenAccess();
         setTimeout(function () {
-            this.dataLoading = false;
+            self.dataLoading = false;
         }, 300);
     }
 

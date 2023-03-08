@@ -145,6 +145,7 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
         this.itemMasterQueryService = itemMasterQueryService;
         this.domain = itemMasterDomain;
         this.stateInfoService = this.tipSharedService.stateInfoService;
+        this.uiRouter = this.tipSharedService.uiRouter;
     }
 
     ngOnInit(): void {

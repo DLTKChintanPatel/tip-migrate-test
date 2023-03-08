@@ -96,17 +96,18 @@ export class ItemMasterIntegration extends ItemMasterCommonController implements
     }
 
     loadDataOnScreen(): void {
+        let self = this;
         this.dataLoading = true;
         this.itemMasterRecord = this.domain.modifiedItemMasterRecord ? lodash.cloneDeep(this.domain.modifiedItemMasterRecord) : lodash.cloneDeep(this.domain.currentSelectedRecord);
         this.manageScreenAccess();
         setTimeout(function () {
-            this.dataLoading = false;
+            self.dataLoading = false;
         }, 300);
     }
 
     manageScreenAccess(): void {
         this.isScreenReadOnly = false;
-        this.domain.saveDataDisable = this.domain.modifiedItemMasterRecord ? false : true;
+        this.domain.saveDataDisable = !this.domain.modifiedItemMasterRecord;
         if (this.domain.accessType != "E" || (this.itemMasterRecord && (this.itemMasterRecord.businessUnit != this.userData.businessUnit || this.itemMasterRecord.RStatus != "A"))) {
             this.isScreenReadOnly = true;
             this.domain.deleteDisable = true;

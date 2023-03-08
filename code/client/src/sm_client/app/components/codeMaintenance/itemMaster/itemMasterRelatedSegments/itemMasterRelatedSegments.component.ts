@@ -16,6 +16,8 @@ import {SaveUpdateRelatedSegmentRequestDTO} from "../../../../common/dataservice
 import {GetRelatedSegmentListRequestDTO} from "../../../../common/dataservice/dto/getRelatedSegmentListRequestDTO.model";
 import {ItemMasterRelSegmentDTO} from "../../../../common/dataservice/dto/itemMasterRelSegmentDTO.model";
 import {GetItemMasterQueryResponseObject} from "../../../../common/dataservice/dto/getItemMasterQueryResponseObject.model";
+import {isObjectEmpty} from "ngx-bootstrap/chronos/utils/type-checks";
+import {isNullOrEmpty, isObjectNullOrEmpty} from "../../../../utils/objectUtils";
 
 @Component({
     selector: 'item-master-related-segments',
@@ -100,14 +102,18 @@ export class ItemMasterRelatedSegments extends ItemMasterCommonController implem
     }
 
     loadDataOnScreen(): void {
+        let self = this;
         this.dataLoading = true;
         this.itemMasterRecord = this.domain.modifiedItemMasterRecord ? lodash.cloneDeep(this.domain.modifiedItemMasterRecord) : lodash.cloneDeep(this.domain.currentSelectedRecord);
-        if (this.itemMasterRecord) {
+        if (!isObjectNullOrEmpty(this.itemMasterRecord)) {
             this.loadRelatedSegmentsData();
+        } else {
+            this.allRelatedSegmentList = [];
+            this.relatedSegmentList = [];
         }
         this.manageScreenAccess();
         setTimeout(function () {
-            this.dataLoading = false;
+            self.dataLoading = false;
         }, 300);
     }
 
@@ -224,6 +230,7 @@ export class ItemMasterRelatedSegments extends ItemMasterCommonController implem
                 this.relatedSegmentList.push(row);
             }
         });
+        this.dataGrid.getGridInstance().refresh();
     }
 
     listGetGridConfig(): TipGridConfig<ItemMasterRelSegmentDTO> {
@@ -362,96 +369,112 @@ export class ItemMasterRelatedSegments extends ItemMasterCommonController implem
                 "dataField": 'intervalHours',
                 "dataType": 'number',
                 "caption": lang['INTERVAL_HOURS'],
-                "cellTemplate": (container, options) => {
-                    if (!this.active || (options.data.segmentStyleHours != 'T' && options.data.segmentStyleHours != true)) {
-                        container.addClass('readonly');
-                    }
-                    container.append(`${options.data.intervalHours}`);
-                }
+                "cellTemplate": "intervalHoursViewTemplate",
+                "editCellTemplate": "intervalHoursEditTemplate",
+            // (container, options) => {
+            //         if (!this.active || (options.data.segmentStyleHours != 'T' && options.data.segmentStyleHours != true)) {
+            //             container.addClass('readonly');
+            //         }
+            //         container.append(`${options.data.intervalHours}`);
+            //     }
             },
             {
                 "alignment": 'center',
                 "dataField": 'intervalHoursWarn',
                 "dataType": 'number',
                 "caption": lang['INTERVAL_HOURS_WARN'],
-                "cellTemplate": (container, options) => {
-                    if (!this.active || (options.data.segmentStyleHours != 'T' && options.data.segmentStyleHours != true)) {
-                        container.addClass('readonly');
-                    }
-                    container.append(`${options.data.intervalHoursWarn}`);
-                }
+                "cellTemplate": "intervalHoursWarnViewTemplate",
+                "editCellTemplate": "intervalHoursWarnEditTemplate",
+                // "cellTemplate": (container, options) => {
+                //     if (!this.active || (options.data.segmentStyleHours != 'T' && options.data.segmentStyleHours != true)) {
+                //         container.addClass('readonly');
+                //     }
+                //     container.append(`${options.data.intervalHoursWarn}`);
+                // }
             },
             {
                 "alignment": 'center',
                 "dataField": 'lifeLimitHours',
                 "dataType": 'number',
                 "caption": lang['LIFE_LIMIT_HOURS'],
-                "cellTemplate": (container, options) => {
-                    if (!this.active || (options.data.segmentStyleHours != 'T' && options.data.segmentStyleHours != true)) {
-                        container.addClass('readonly');
-                    }
-                    container.append(`${options.data.lifeLimitHours}`);
-                }
+                "cellTemplate": "lifeLimitHoursViewTemplate",
+                "editCellTemplate": "lifeLimitHoursEditTemplate",
+                // "cellTemplate": (container, options) => {
+                //     if (!this.active || (options.data.segmentStyleHours != 'T' && options.data.segmentStyleHours != true)) {
+                //         container.addClass('readonly');
+                //     }
+                //     container.append(`${options.data.lifeLimitHours}`);
+                // }
             },
             {
                 "alignment": 'center',
                 "dataField": 'lifeHoursWarn',
                 "dataType": 'number',
                 "caption": lang['LIFE_HOURS_WARN'],
-                "cellTemplate": (container, options) => {
-                    if (!this.active || (options.data.segmentStyleHours != 'T' && options.data.segmentStyleHours != true)) {
-                        container.addClass('readonly');
-                    }
-                    container.append(`${options.data.lifeHoursWarn}`);
-                }
+                "cellTemplate": "lifeHoursWarnViewTemplate",
+                "editCellTemplate": "lifeHoursWarnEditTemplate",
+                // "cellTemplate": (container, options) => {
+                //     if (!this.active || (options.data.segmentStyleHours != 'T' && options.data.segmentStyleHours != true)) {
+                //         container.addClass('readonly');
+                //     }
+                //     container.append(`${options.data.lifeHoursWarn}`);
+                // }
             },
             {
                 "alignment": 'center',
                 "dataField": 'intervalUse',
                 "dataType": 'number',
                 "caption": lang['INTERVAL_USE'],
-                "cellTemplate": (container, options) => {
-                    if (!this.active || (options.data.segmentStyleUse != 'T' && options.data.segmentStyleUse != true)) {
-                        container.addClass('readonly');
-                    }
-                    container.append(`${options.data.intervalUse}`);
-                }
+                "cellTemplate": "intervalUseViewTemplate",
+                "editCellTemplate": "intervalUseEditTemplate",
+                // "cellTemplate": (container, options) => {
+                //     if (!this.active || (options.data.segmentStyleUse != 'T' && options.data.segmentStyleUse != true)) {
+                //         container.addClass('readonly');
+                //     }
+                //     container.append(`${options.data.intervalUse}`);
+                // }
             },
             {
                 "alignment": 'center',
                 "dataField": 'intervalUseWarn',
                 "dataType": 'number',
                 "caption": lang['INTERVAL_USE_WARN'],
-                "cellTemplate": (container, options) => {
-                    if (!this.active || (options.data.segmentStyleUse != 'T' && options.data.segmentStyleUse != true)) {
-                        container.addClass('readonly');
-                    }
-                    container.append(`${options.data.intervalUseWarn}`);
-                }
+                "cellTemplate": "intervalUseWarnViewTemplate",
+                "editCellTemplate": "intervalUseWarnEditTemplate",
+                // "cellTemplate": (container, options) => {
+                //     if (!this.active || (options.data.segmentStyleUse != 'T' && options.data.segmentStyleUse != true)) {
+                //         container.addClass('readonly');
+                //     }
+                //     container.append(`${options.data.intervalUseWarn}`);
+                // }
             },
             {
                 "alignment": 'center',
                 "dataField": 'lifeLimitUse',
                 "dataType": 'number',
                 "caption": lang['LIFE_LIMIT_USE'],
-                "cellTemplate": (container, options) => {
-                    if (!this.active || (options.data.segmentStyleUse != 'T' && options.data.segmentStyleUse != true)) {
-                        container.addClass('readonly');
-                    }
-                    container.append(`${options.data.lifeLimitUse}`);
-                }
+                "cellTemplate": "lifeLimitUseViewTemplate",
+                "editCellTemplate": "lifeLimitUseEditTemplate",
+                // "cellTemplate": (container, options) => {
+                //     if (!this.active || (options.data.segmentStyleUse != 'T' && options.data.segmentStyleUse != true)) {
+                //         container.addClass('readonly');
+                //     }
+                //     container.append(`${options.data.lifeLimitUse}`);
+                // }
             },
             {
                 "alignment": 'center',
                 "dataField": 'lifeUseWarn',
                 "dataType": 'number',
                 "caption": lang['LIFE_USE_WARN'],
-                "cellTemplate": (container, options) => {
-                    if (!this.active || (options.data.segmentStyleUse != 'T' && options.data.segmentStyleUse != true)) {
-                        container.addClass('readonly');
-                    }
-                    container.append(`${options.data.lifeUseWarn}`);
-                }
+                "cellTemplate": "lifeUseWarnViewTemplate",
+                "editCellTemplate": "lifeUseWarnEditTemplate",
+                // "cellTemplate": (container, options) => {
+                //     if (!this.active || (options.data.segmentStyleUse != 'T' && options.data.segmentStyleUse != true)) {
+                //         container.addClass('readonly');
+                //     }
+                //     container.append(`${options.data.lifeUseWarn}`);
+                // }
             },
             {
                 "alignment": 'center',

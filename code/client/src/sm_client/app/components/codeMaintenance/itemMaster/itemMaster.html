@@ -45,23 +45,23 @@
                 <button class="btn" title="End" (click)="lastRecord()" [disabled]="!allowNext()"><i
                     class="glyphicon glyphicon-step-forward noMargin"></i></button>
                 <button class="btn" title="New" (click)="createNewRecord()" [disabled]="domain.createNewDisable"
-                        *ngIf="!(domain.currentSelectedRecord.RStatus != 'I')"><i
+                        [hidden]="domain.currentSelectedRecord.RStatus == 'I'"><i
                     class="glyphicon glyphicon-plus noMargin"></i></button>
                 <button class="btn" title="Delete" (click)="deleteSelectedRecord()"
-                        [disabled]="!domain.headerData || domain.deleteDisable || !domain.currentSelectedRecord || !(domain.currentSelectedRecord.gitemMasterPk > 0) || domain.currentSelectedRecord.RStatus != 'A' || domain.currentSelectedRecord.businessUnit != userData.businessUnit"
-                        *ngIf="!(domain.currentSelectedRecord.RStatus != 'I')"><i
+                        [disabled]="domain.headerData == {} || domain.deleteDisable || !domain.currentSelectedRecord || !(domain.currentSelectedRecord.gitemMasterPk > 0) || domain.currentSelectedRecord.RStatus != 'A' || domain.currentSelectedRecord.businessUnit != userData.businessUnit"
+                        [hidden]="domain.currentSelectedRecord.RStatus == 'I'"><i
                     class="glyphicon glyphicon-minus noMargin"></i></button>
                 <button class="btn" title="Save" (click)="saveRecord()"
-                        [disabled]="!domain.headerData || checkSaveDataFlag()"
-                        *ngIf="!(domain.currentSelectedRecord.RStatus != 'I')"><i
+                        [disabled]="isSaveCancelDisabled()"
+                        [hidden]="domain.currentSelectedRecord.RStatus == 'I'"><i
                     class="glyphicon glyphicon-ok noMargin"></i>
                 </button>
                 <button class="btn" title="Cancel" (mousedown)="cancelEdit()"
-                        [disabled]="!domain.headerData || checkSaveDataFlag()"
-                        *ngIf="!(domain.currentSelectedRecord.RStatus != 'I')"><i
+                        [disabled]="isSaveCancelDisabled()"
+                        [hidden]="domain.currentSelectedRecord.RStatus == 'I'"><i
                     class="glyphicon glyphicon-remove noMargin"></i></button>
                 <button [disabled]="domain.accessType != 'E' || !domain.currentSelectedRecord ||  !(domain.currentSelectedRecord.gitemMasterPk > 0) || domain.currentSelectedRecord.RStatus != 'I' || domain.currentSelectedRecord.businessUnit != userData.businessUnit "
-                        *ngIf="!(domain.currentSelectedRecord.RStatus != 'I')" class="btn btn-primary"
+                        [hidden]="domain.currentSelectedRecord.RStatus != 'I'" class="btn btn-primary"
                         (click)="reactivateSelectedRecord()">{{vari[0].REACTIVATE}}</button>
             </div>
         </div>
@@ -173,8 +173,8 @@
                     </div>
                     <div class="col-sm-4">
                         <div class="checkbox">
-                            <label><input type="checkbox" [disabled]="true" (ngModelChange)="dataChanged()"
-                                          [(ngModel)]="currentHoldRecord.activeHold" tipTrueFalseValue trueValue="T"
+                            <label><input type="checkbox" [disabled]="true" [(ngModel)]="currentHoldRecord.activeHold"
+                                          (ngModelChange)="dataChanged()" tipTrueFalseValue trueValue="T"
                                           falseValue="F">{{vari[0].HOLD_IS_ACTIVE}}</label>
                         </div>
                     </div>
@@ -183,17 +183,15 @@
                     <div class="form-horizontal">
                         <div class="col-sm-6">
                             <div class="checkbox">
-                                <label><input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F"
-                                              [disabled]="disableItemControlFields" (ngModelChange)="dataChanged()"
-                                              [(ngModel)]="currentHoldRecord.holdWoClose">{{vari[0].HOLD_CLOSING_WO}}
+                                <label><input type="checkbox" [(ngModel)]="currentHoldRecord.holdWoClose" tipTrueFalseValue
+                                              trueValue="T" falseValue="F" [disabled]="disableItemControlFields" (ngModelChange)="dataChanged()">{{vari[0].HOLD_CLOSING_WO}}
                                 </label>
                             </div>
                         </div>
                         <div class="col-sm-6">
                             <div class="checkbox">
-                                <label><input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F"
-                                              [disabled]="disableItemControlFields" (ngModelChange)="dataChanged()"
-                                              [(ngModel)]="currentHoldRecord.holdSnAssign">{{vari[0].HOLD_SN_ASSIGN}}
+                                <label><input type="checkbox" [(ngModel)]="currentHoldRecord.holdSnAssign" tipTrueFalseValue trueValue="T" falseValue="F"
+                                              [disabled]="disableItemControlFields" (ngModelChange)="dataChanged()">{{vari[0].HOLD_SN_ASSIGN}}
                                 </label>
                             </div>
                         </div>
@@ -203,17 +201,15 @@
                     <div class="form-horizontal">
                         <div class="col-sm-6">
                             <div class="checkbox">
-                                <label><input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F"
-                                              [disabled]="disableItemControlFields" (ngModelChange)="dataChanged()"
-                                              [(ngModel)]="currentHoldRecord.holdCompleteConfig">{{vari[0].HOLD_COMPLETE_CONFIG}}
+                                <label><input type="checkbox" [(ngModel)]="currentHoldRecord.holdCompleteConfig" tipTrueFalseValue trueValue="T" falseValue="F"
+                                              [disabled]="disableItemControlFields" (ngModelChange)="dataChanged()">{{vari[0].HOLD_COMPLETE_CONFIG}}
                                 </label>
                             </div>
                         </div>
                         <div class="col-sm-6">
                             <div class="checkbox">
-                                <label><input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F"
-                                              [disabled]="disableItemControlFields" (ngModelChange)="dataChanged()"
-                                              [(ngModel)]="currentHoldRecord.holdDeviceApproval">{{vari[0].HOLD_DEVICE_APPROVAL}}
+                                <label><input type="checkbox" [(ngModel)]="currentHoldRecord.holdDeviceApproval" tipTrueFalseValue trueValue="T" falseValue="F"
+                                              [disabled]="disableItemControlFields" (ngModelChange)="dataChanged()">{{vari[0].HOLD_DEVICE_APPROVAL}}
                                 </label>
                             </div>
                         </div>
@@ -222,35 +218,15 @@
                 <div class="row">
                     <div class="col-sm-6">
                         <div class="checkbox">
-                            <label><input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F"
-                                          [disabled]="disableItemControlFields" (ngModelChange)="dataChanged()"
-                                          [(ngModel)]="currentHoldRecord.holdConfigLower">{{vari[0].HOLD_CONFIG_LOWER}}
+                            <label><input type="checkbox" [(ngModel)]="currentHoldRecord.holdConfigLower" tipTrueFalseValue trueValue="T" falseValue="F"
+                                          [disabled]="disableItemControlFields" (ngModelChange)="dataChanged()">{{vari[0].HOLD_CONFIG_LOWER}}
                             </label>
                         </div>
                     </div>
                     <div class="col-sm-6">
                         <div class="checkbox">
-                            <label><input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F"
-                                          [disabled]="disableItemControlFields" (ngModelChange)="dataChanged()"
-                                          [(ngModel)]="currentHoldRecord.holdInternalSn">{{vari[0].HOLD_INTERNAL_SN}}
-                            </label>
-                        </div>
-                    </div>
-                </div>
-                <div class="row">
-                    <div class="col-sm-6">
-                        <div class="checkbox">
-                            <label><input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F"
-                                          [disabled]="disableItemControlFields" (ngModelChange)="dataChanged()"
-                                          [(ngModel)]="currentHoldRecord.holdScanStock">{{vari[0].HOLD_SCAN_STOCK}}
-                            </label>
-                        </div>
-                    </div>
-                    <div class="col-sm-6">
-                        <div class="checkbox">
-                            <label><input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F"
-                                          [disabled]="disableItemControlFields" (ngModelChange)="dataChanged()"
-                                          [(ngModel)]="currentHoldRecord.holdTestInspect">{{vari[0].HOLD_TEST_INSPECT}}
+                            <label><input type="checkbox" [(ngModel)]="currentHoldRecord.holdInternalSn" tipTrueFalseValue trueValue="T" falseValue="F"
+                                          [disabled]="disableItemControlFields" (ngModelChange)="dataChanged()">{{vari[0].HOLD_INTERNAL_SN}}
                             </label>
                         </div>
                     </div>
@@ -258,35 +234,15 @@
                 <div class="row">
                     <div class="col-sm-6">
                         <div class="checkbox">
-                            <label><input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F"
-                                          [disabled]="disableItemControlFields" (ngModelChange)="dataChanged()"
-                                          [(ngModel)]="currentHoldRecord.holdCompleteInspect">{{vari[0].HOLD_COMPLETE_INSPECT}}
+                            <label><input type="checkbox" [(ngModel)]="currentHoldRecord.holdScanStock" tipTrueFalseValue trueValue="T" falseValue="F"
+                                          [disabled]="disableItemControlFields" (ngModelChange)="dataChanged()">{{vari[0].HOLD_SCAN_STOCK}}
                             </label>
                         </div>
                     </div>
                     <div class="col-sm-6">
                         <div class="checkbox">
-                            <label><input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F"
-                                          [disabled]="disableItemControlFields" (ngModelChange)="dataChanged()"
-                                          [(ngModel)]="currentHoldRecord.holdRiInspect">{{vari[0].HOLD_RI_INSPECT}}
-                            </label>
-                        </div>
-                    </div>
-                </div>
-                <div class="row">
-                    <div class="col-sm-6">
-                        <div class="checkbox">
-                            <label><input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F"
-                                          [disabled]="disableItemControlFields" (ngModelChange)="dataChanged()"
-                                          [(ngModel)]="currentHoldRecord.holdCompleteSfeOperation">{{vari[0].HOLD_COMPLETE_SFE_OPERATION}}
-                            </label>
-                        </div>
-                    </div>
-                    <div class="col-sm-6">
-                        <div class="checkbox">
-                            <label><input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F"
-                                          [disabled]="disableItemControlFields" (ngModelChange)="dataChanged()"
-                                          [(ngModel)]="currentHoldRecord.holdBeginInspect">{{vari[0].HOLD_BEGIN_INSPECT}}
+                            <label><input type="checkbox" [(ngModel)]="currentHoldRecord.holdTestInspect" tipTrueFalseValue trueValue="T" falseValue="F"
+                                          [disabled]="disableItemControlFields" (ngModelChange)="dataChanged()">{{vari[0].HOLD_TEST_INSPECT}}
                             </label>
                         </div>
                     </div>
@@ -294,17 +250,47 @@
                 <div class="row">
                     <div class="col-sm-6">
                         <div class="checkbox">
-                            <label><input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F"
-                                          [disabled]="disableItemControlFields" (ngModelChange)="dataChanged()"
-                                          [(ngModel)]="currentHoldRecord.holdBeginRiInspect">{{vari[0].HOLD_BEGIN_RI_INSPECT}}
+                            <label><input type="checkbox" [(ngModel)]="currentHoldRecord.holdCompleteInspect" tipTrueFalseValue trueValue="T" falseValue="F"
+                                          [disabled]="disableItemControlFields" (ngModelChange)="dataChanged()">{{vari[0].HOLD_COMPLETE_INSPECT}}
                             </label>
                         </div>
                     </div>
                     <div class="col-sm-6">
                         <div class="checkbox">
-                            <label><input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F"
-                                          [disabled]="disableItemControlFields" (ngModelChange)="dataChanged()"
-                                          [(ngModel)]="currentHoldRecord.holdBeginSfeOperation">{{vari[0].HOLD_BEGIN_SFE_OPERATION}}
+                            <label><input type="checkbox" [(ngModel)]="currentHoldRecord.holdRiInspect" tipTrueFalseValue trueValue="T" falseValue="F"
+                                          [disabled]="disableItemControlFields" (ngModelChange)="dataChanged()">{{vari[0].HOLD_RI_INSPECT}}
+                            </label>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-6">
+                        <div class="checkbox">
+                            <label><input type="checkbox" [(ngModel)]="currentHoldRecord.holdCompleteSfeOperation" tipTrueFalseValue trueValue="T" falseValue="F"
+                                          [disabled]="disableItemControlFields" (ngModelChange)="dataChanged()">{{vari[0].HOLD_COMPLETE_SFE_OPERATION}}
+                            </label>
+                        </div>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="checkbox">
+                            <label><input type="checkbox" [(ngModel)]="currentHoldRecord.holdBeginInspect" tipTrueFalseValue trueValue="T" falseValue="F"
+                                          [disabled]="disableItemControlFields" (ngModelChange)="dataChanged()">{{vari[0].HOLD_BEGIN_INSPECT}}
+                            </label>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-6">
+                        <div class="checkbox">
+                            <label><input type="checkbox" [(ngModel)]="currentHoldRecord.holdBeginRiInspect" tipTrueFalseValue trueValue="T" falseValue="F"
+                                          [disabled]="disableItemControlFields" (ngModelChange)="dataChanged()">{{vari[0].HOLD_BEGIN_RI_INSPECT}}
+                            </label>
+                        </div>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="checkbox">
+                            <label><input type="checkbox" [(ngModel)]="currentHoldRecord.holdBeginSfeOperation" tipTrueFalseValue trueValue="T" falseValue="F"
+                                          [disabled]="disableItemControlFields" (ngModelChange)="dataChanged()">{{vari[0].HOLD_BEGIN_SFE_OPERATION}}
                             </label>
                         </div>
                     </div>

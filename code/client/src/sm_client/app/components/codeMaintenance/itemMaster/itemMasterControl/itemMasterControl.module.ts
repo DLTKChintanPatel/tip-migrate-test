@@ -8,6 +8,7 @@ import {TipAttachmentBarModule} from "../../../tipBasicComponents/tip-attachment
 import {GridModule} from "../../../tipBasicComponents/grid/grid.module";
 import {DxHtmlEditorModule} from "devextreme-angular";
 import {CommonModule} from "@angular/common";
+import {TipInfoDrilldownModule} from "../../../common/tipInfoDrilldown/tipInfoDrilldown.module";
 
 @NgModule({
     imports: [
@@ -22,6 +23,7 @@ import {CommonModule} from "@angular/common";
         GridModule,
         DxHtmlEditorModule,
         CommonModule,
+        TipInfoDrilldownModule,
     ],
     declarations: [ItemMasterControl]
 })

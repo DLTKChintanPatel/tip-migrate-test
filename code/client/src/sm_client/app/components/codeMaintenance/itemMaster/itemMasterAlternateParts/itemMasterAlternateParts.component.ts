@@ -11,6 +11,8 @@ import {GridHelper} from "../../../tipBasicComponents/grid/gridHelper.util";
 import {TipGridConfig} from "../../../tipBasicComponents/grid/grid.types";
 import lodash from "lodash";
 import {GetItemMasterQueryResponseObject} from "../../../../common/dataservice/dto/getItemMasterQueryResponseObject.model";
+import {isObjectEmpty} from "ngx-bootstrap/chronos/utils/type-checks";
+import {isObjectNullOrEmpty} from "../../../../utils/objectUtils";
 
 @Component({
     selector: 'item-master-alternate-parts',
@@ -72,14 +74,15 @@ export class ItemMasterAlternateParts extends ItemMasterCommonController impleme
     }
 
     loadDataOnScreen(): void {
+        let self = this;
         this.dataLoading = true;
         this.itemMasterRecord = this.domain.modifiedItemMasterRecord ? lodash.cloneDeep(this.domain.modifiedItemMasterRecord) : lodash.cloneDeep(this.domain.currentSelectedRecord);
-        if (this.itemMasterRecord) {
+        if (!isObjectNullOrEmpty(this.itemMasterRecord)) {
             this.loadAlternatePartsData();
         }
         this.manageScreenAccess();
         setTimeout(function () {
-            this.dataLoading = false;
+            self.dataLoading = false;
         }, 300);
     }
 

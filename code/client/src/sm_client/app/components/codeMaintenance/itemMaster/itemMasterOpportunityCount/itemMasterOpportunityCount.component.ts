@@ -18,6 +18,10 @@ import {GetPnToOpeationRelListRequestDTO} from "../../../../common/dataservice/d
 import {GPnToOperation} from "../../../../common/dataservice/domain/gPnToOperation.model";
 import {CreateOrUpdateOpportunityCountRequestDTO} from "../../../../common/dataservice/dto/createOrUpdateOpportunityCountRequestDTO.model";
 import {GetItemMasterQueryResponseObject} from "../../../../common/dataservice/dto/getItemMasterQueryResponseObject.model";
+import {isObjectEmpty} from "ngx-bootstrap/chronos/utils/type-checks";
+import {isObjectNullOrEmpty} from "../../../../utils/objectUtils";
+import {ColumnEditCellTemplateData} from "devextreme/ui/data_grid";
+import {ValueChangedEvent} from "devextreme/ui/text_box";
 
 @Component({
     selector: 'item-master-opportunity-count',
@@ -121,18 +125,16 @@ export class ItemMasterOpportunityCount extends ItemMasterCommonController imple
     }
 
     loadDataOnScreen() {
+        let self = this;
         this.dataLoading = true;
         this.itemMasterRecord = this.domain.modifiedItemMasterRecord ? lodash.cloneDeep(this.domain.modifiedItemMasterRecord) : lodash.cloneDeep(this.domain.currentSelectedRecord);
-        if (this.itemMasterRecord) {
+        if (!isObjectNullOrEmpty(this.itemMasterRecord)) {
             this.loadOpportunityCountData();
         }
         this.manageScreenAccess();
         setTimeout(function () {
-            this.dataLoading = false;
+            self.dataLoading = false;
         }, 300);
-        if (this.vari) {
-            this.opportunityCountListGridConfig = this.listGetGridConfig();
-        }
     }
 
     manageScreenAccess() {
@@ -202,137 +204,6 @@ export class ItemMasterOpportunityCount extends ItemMasterCommonController imple
                 e.component.selectRowsByIndexes([this.newRecIndex]);
             }
         };
-        let superCustomizeColumns = gridConfig.customizeColumns;
-        // gridConfig.customizeColumns = ( columns, refreshColumnOnly ) => {
-        //     superCustomizeColumns( columns );
-        //     if ( refreshColumnOnly ) {
-        //         return;
-        //     }
-        //     $.each( columns, function ( index, col ) {
-        //         if (col.dataField === 'processCode') {
-        //             col.cellTemplate = (container, options) => {
-        //                 if (options.data.processCode) {
-        //                     container.append(`${options.data.processCode} `);
-        //                 } else {
-        //                     container.append(`${""} `);
-        //                 }
-        //                 if (this.itemMasterRecord.businessUnit == this.userData.businessUnit && !this.isScreenReadOnly) {
-        //                     container.append(this.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openGridProcessCodeFindForm(${options.rowIndex})"></i>`)(this.scope));
-        //                 }
-        //             };
-        //             col.editCellTemplate = (cellElement, options) => {
-        //                 $('<div>')
-        //                     .appendTo(cellElement)
-        //                     .dxTextBox({
-        //                         "value":     options.data.processCode,
-        //                         "maxLength": 20,
-        //                         "inputAttr": {
-        //                             'style': "text-transform: uppercase"
-        //                         },
-        //                         "onValueChanged": (e) => {
-        //                             options.setValue(e.value ? e.value.toUpperCase() : '');
-        //                             options.key.isModified = true;
-        //                             this.dataChanged();
-        //                         }
-        //                     });
-        //                 if (this.itemMasterRecord.businessUnit == this.userData.businessUnit && !this.isScreenReadOnly) {
-        //                     let template = "";
-        //                     template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback"
-        //                     style="pointer-events: auto;cursor: pointer;margin-top: 5px; width:10px;" ng-click = "vm.openGridProcessCodeFindForm(${options.rowIndex})">`;
-        //                     template += `</i>`;
-        //                     cellElement.append(this.$compile(template)(this.scope));
-        //                 }
-        //             };
-        //         }
-        //         if (col.dataField === 'operationCode') {
-        //             col.cellTemplate = (container, options) => {
-        //                 if (options.data.operationCode) {
-        //                     container.append(`${options.data.operationCode} `);
-        //                 } else {
-        //                     container.append(`${""} `);
-        //                 }
-        //                 if (this.itemMasterRecord.businessUnit == this.userData.businessUnit && !this.isScreenReadOnly) {
-        //                     container.append(this.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openGridOperationCodeFindForm(${options.rowIndex})"></i>`)(this.scope));
-        //                 }
-        //             };
-        //             col.editCellTemplate = (cellElement, options) => {
-        //                 $('<div>')
-        //                     .appendTo(cellElement)
-        //                     .dxTextBox({
-        //                         "value":     options.data.operationCode,
-        //                         "maxLength": 15,
-        //                         "inputAttr": {
-        //                             'style': "text-transform: uppercase"
-        //                         },
-        //                         "onValueChanged": (e) => {
-        //                             options.setValue(e.value ? e.value.toUpperCase() : '');
-        //                             options.key.isModified = true;
-        //                             this.dataChanged();
-        //                         }
-        //                     });
-        //                 if (this.itemMasterRecord.businessUnit == this.userData.businessUnit && !this.isScreenReadOnly) {
-        //                     let template = "";
-        //                     template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback"
-        //                     style="pointer-events: auto;cursor: pointer;margin-top: 5px; width:10px;" ng-click = "vm.openGridOperationCodeFindForm(${options.rowIndex})">`;
-        //                     template += `</i>`;
-        //                     cellElement.append(this.$compile(template)(this.scope));
-        //                 }
-        //             };
-        //         }
-        //         if (col.dataField === 'emailTo') {
-        //             col.cellTemplate = (container, options) => {
-        //                 if (options.data.emailTo) {
-        //                     container.append(`${options.data.emailTo} `);
-        //                 } else {
-        //                     container.append(`${""} `);
-        //                 }
-        //                 if (this.itemMasterRecord.businessUnit == this.userData.businessUnit && !this.isScreenReadOnly) {
-        //                     container.append(this.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openLoginIdForm(${options.rowIndex})"></i>`)(this.scope));
-        //                 }
-        //             };
-        //             col.editCellTemplate = (cellElement, options) => {
-        //                 $('<div>')
-        //                     .appendTo(cellElement)
-        //                     .dxTextBox({
-        //                         "value":          options.data.emailTo,
-        //                         "maxLength":      8,
-        //                         "onValueChanged": (e) => {
-        //                             options.setValue(e.value);
-        //                             options.key.isModified = true;
-        //                             this.dataChanged();
-        //                         }
-        //                     });
-        //                 if (this.itemMasterRecord.businessUnit == this.userData.businessUnit && !this.isScreenReadOnly) {
-        //                     let template = "";
-        //                     template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback"
-        //                     style="pointer-events: auto;cursor: pointer;margin-top: 5px; width:10px;" ng-click = "vm.openLoginIdForm(${options.rowIndex})">`;
-        //                     template += `</i>`;
-        //                     cellElement.append(this.$compile(template)(this.scope));
-        //                 }
-        //             };
-        //         }
-        //         if ( col.dataField === 'applyToDpm' ) {
-        //             col.lookup = {
-        //                 "dataSource": [
-        //                     { "key": 'T', "value": 'T' },
-        //                     { "key": 'F', "value": 'F' },
-        //                     { "key": '', "value": '' } ],
-        //                 "valueExpr":   'key',
-        //                 "displayExpr": 'value'
-        //             };
-        //         }
-        //         if ( col.dataField === 'processDefault' ) {
-        //             col.lookup = {
-        //                 "dataSource": [
-        //                     { "key": 'T', "value": 'T' },
-        //                     { "key": 'F', "value": 'F' },
-        //                     { "key": '', "value": '' } ],
-        //                 "valueExpr":   'key',
-        //                 "displayExpr": 'value'
-        //             };
-        //         }
-        //     } );
-        // };
         gridConfig.onEditorPreparing = (e) => {
             $log.info('onEditorPreparing', e);
             if (e.dataField == 'opportunityCount') {
@@ -412,6 +283,18 @@ export class ItemMasterOpportunityCount extends ItemMasterCommonController imple
 
     getOppertunityCountGridSetting() {
         return this.oppertunityCountGridSetting;
+    }
+
+    valueChangedWithUppercase(e: ValueChangedEvent, options: ColumnEditCellTemplateData): void {
+        options.setValue(e.value ? e.value.toUpperCase() : '');
+        //options.key.isModified = true;
+        this.dataChanged();
+    }
+
+    valueChanged(e: ValueChangedEvent, options: ColumnEditCellTemplateData): void {
+        options.setValue(e.value);
+        //options.key.isModified = true;
+        this.dataChanged();
     }
 
     columnValueChanged(e, fieldName) {

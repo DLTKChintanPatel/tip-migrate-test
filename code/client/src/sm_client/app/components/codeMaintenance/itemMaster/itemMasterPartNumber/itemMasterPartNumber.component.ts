@@ -10,10 +10,8 @@ import {GridHelper} from "../../../tipBasicComponents/grid/gridHelper.util";
 import {TipGridColumn, TipGridConfig} from "../../../tipBasicComponents/grid/grid.types";
 import {GridComponent} from "../../../tipBasicComponents/grid/grid.component";
 import {LazyLoadedChildHelper} from "../../../../sharedTools/LazyLoadedChildHelper";
-import {PartNumberFindFormComponent} from "../../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component";
-import {PartFamilyFindFormComponent} from "../../../common/findFormAngular/partFamilyFindForm/partFamilyFindForm.component";
 import {CustomerPartNumberRelDTO} from "../../../../common/dataservice/dto/customerPartNumberRelDTO.model";
-import {isNullOrEmpty, isNullOrEmptyString} from "../../../../utils/objectUtils";
+import {isNullOrEmpty, isNullOrEmptyString, isObjectNullOrEmpty} from "../../../../utils/objectUtils";
 import {ItemMasterDTO} from "../../../../common/dataservice/dto/itemMasterDTO.model";
 import {MessageDialogBoxAngularService} from "../../../messageDialogBoxAngular/messageDialogBoxAngular.service";
 import {TipUiSortableOptions} from "../../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component";
@@ -58,6 +56,7 @@ import {ValidatePartNumberRequestDTO} from "../../../../common/dataservice/dto/v
 import {TipGridDataSource} from "../../../tipBasicComponents/grid/gridDataSource.util";
 import {LoadLayoutRequestDTO} from "../../../../common/dataservice/dto/loadLayoutRequestDTO.model";
 import {GItemMasterIntControl} from "../../../../common/dataservice/domain/gItemMasterIntControl.model";
+import {isObjectEmpty} from "ngx-bootstrap/chronos/utils/type-checks";
 
 
 type keyValueType = {
@@ -278,10 +277,10 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
         if (!this.isFromUIConfig) {
             this.getUiConfig();
         }
-        this.setupGrid();
     }
 
     setupGrid(): void {
+        //this.domain.intervalControlDataGrid = this.fleetManagementView[0].;
         this.gridHelper = new GridHelper(this.dataService, this.domain.intervalControlListGridContainer, this.domain.intervalControlListGridGenericName, this.domain.intervalControlDataGrid.getGridInstance());
         this.gridDataSource = new TipGridDataSource(
             this.domain.getIntervalControlListGridData.bind(this.domain),
@@ -515,7 +514,7 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
         if (this.domain.recordCreationInProcess) {
             this.createNewRecord();
         }
-        if (this.itemMasterRecord) {
+        if (!isObjectNullOrEmpty(this.itemMasterRecord)) {
             this.dateModified = this.itemMasterRecord.dateModified ? frmtDateToDate(this.itemMasterRecord.dateModified) : null;
             this.updateHeaderInfo(this.itemMasterRecord);
         } else {
@@ -524,7 +523,7 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
         this.loadPnUILayout();
         this.manageScreenAccess();
         setTimeout(function () {
-            this.dataLoading = false;
+            self.dataLoading = false;
         }, 300);
     }
 

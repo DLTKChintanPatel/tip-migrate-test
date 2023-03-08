@@ -8,6 +8,7 @@ import {ProcessFindFormModule} from "../../../common/findFormAngular/processFind
 import {LoginIdFindFormModule} from "../../../common/findFormAngular/loginIdFindForm/loginIdFindForm.module";
 import {GridModule} from "../../../tipBasicComponents/grid/grid.module";
 import {CommonModule} from "@angular/common";
+import {DxTextBoxModule} from "devextreme-angular";
 
 @NgModule({
     imports: [
@@ -22,6 +23,7 @@ import {CommonModule} from "@angular/common";
         LoginIdFindFormModule,
         GridModule,
         CommonModule,
+        DxTextBoxModule,
     ],
     declarations: [ItemMasterOpportunityCount]
 })

@@ -6,6 +6,7 @@ import {ItemMasterRelatedSegmentsState} from "./itemMasterRelatedSegments.state"
 import {GridModule} from "../../../tipBasicComponents/grid/grid.module";
 import {DataSegmentFindFormModule} from "../../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.module";
 import {CommonModule} from "@angular/common";
+import {DxTextBoxModule} from "devextreme-angular";
 
 @NgModule({
     imports: [
@@ -18,6 +19,7 @@ import {CommonModule} from "@angular/common";
         }),
         DataSegmentFindFormModule,
         GridModule,
+        DxTextBoxModule,
     ],
     declarations: [ItemMasterRelatedSegments]
 })

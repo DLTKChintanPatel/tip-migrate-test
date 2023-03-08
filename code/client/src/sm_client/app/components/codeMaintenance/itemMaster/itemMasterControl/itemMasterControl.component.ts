@@ -25,6 +25,8 @@ import {DxHtmlEditorComponent} from "devextreme-angular";
 import {showModal} from "../../../../utils/htmlComponentUtils";
 import {GetItemMasterQueryResponseObject} from "../../../../common/dataservice/dto/getItemMasterQueryResponseObject.model";
 import {TipInfoDrilldownComponent} from "../../../common/tipInfoDrilldown/tipInfoDrilldown.component";
+import {isObjectEmpty} from "ngx-bootstrap/chronos/utils/type-checks";
+import {isNullOrEmpty, isObjectNullOrEmpty} from "../../../../utils/objectUtils";
 
 @Component({
     selector: 'item-master-control',
@@ -77,7 +79,10 @@ export class ItemMasterControl extends ItemMasterCommonController implements OnI
 
     @ViewChild("itemMasterControlGrid") itemMasterControlDataGrid: GridComponent;
     @ViewChild("auditTrailGrid") auditTrailDataGrid: GridComponent;
-    @ViewChild(TipInfoDrilldownComponent) infoDrilldown: TipInfoDrilldownComponent;
+    auditTrailInfoDrillDown = new LazyLoadedChildHelper<TipInfoDrilldownComponent>();
+    @ViewChild(TipInfoDrilldownComponent) set infoDrillDownInit(e: TipInfoDrilldownComponent) {
+        this.auditTrailInfoDrillDown.componentSetter(e);
+    }
 
     constructor(itemMasterControlService: ItemMasterControlService, itemMasterDomain: ItemMasterDomain, tipSharedService: TipSharedService) {
         super("itemMasterControl", itemMasterDomain, tipSharedService);
@@ -91,6 +96,7 @@ export class ItemMasterControl extends ItemMasterCommonController implements OnI
         this.itemMasterControlListGridContainer = GRID_CONTAINERS_GENERIC_NAMES.ITEM_MASTER_CONTROL_LIST_GRID_CONTAINER;
         this.itemMasterControlListGenericName = GRID_CONTAINERS_GENERIC_NAMES.ITEM_MASTER_CONTROL_LIST_GENERIC_NAME;
         this.itemMasterControlList = [];
+        this.currentAuditRecord = {};
 
         this.itemMasterControlAuditListGridContainer = GRID_CONTAINERS_GENERIC_NAMES.ITEM_MASTER_CONTROL_AUDIT_LIST_GRID_CONTAINER;
         this.itemMasterControlAuditListGenericName = GRID_CONTAINERS_GENERIC_NAMES.ITEM_MASTER_CONTROL_AUDIT_LIST_GENERIC_NAME;
@@ -140,7 +146,7 @@ export class ItemMasterControl extends ItemMasterCommonController implements OnI
         let self = this;
         this.dataLoading = true;
         this.itemMasterRecord = this.domain.modifiedItemMasterRecord ? lodash.cloneDeep(this.domain.modifiedItemMasterRecord) : lodash.cloneDeep(this.domain.currentSelectedRecord);
-        if (this.itemMasterRecord) {
+        if (!isObjectNullOrEmpty(this.itemMasterRecord)) {
             this.itemMasterHoldListData();
         }
         this.manageScreenAccess();
@@ -455,15 +461,28 @@ export class ItemMasterControl extends ItemMasterCommonController implements OnI
     }
 
     drilldownRevisedBy() {
-        this.infoDrilldown.viewInfoDrilldown(this.currentAuditRecord.whoModified, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+        this.showInfoDrilldownFrom(this.currentAuditRecord.whoModified, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
     }
 
     drilldownHeldBy() {
-        this.infoDrilldown.viewInfoDrilldown(this.currentAuditRecord.whoHeld, this.vari[0].HELD_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+        this.showInfoDrilldownFrom(this.currentAuditRecord.whoHeld, this.vari[0].HELD_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
     }
 
     drilldownReleasedBy() {
-        this.infoDrilldown.viewInfoDrilldown(this.currentAuditRecord.whoReleased, this.vari[0].RELEASED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+        this.showInfoDrilldownFrom(this.currentAuditRecord.whoReleased, this.vari[0].RELEASED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+    }
+
+    showInfoDrilldownFrom(fieldData, caption, type): void {
+        if (!isNullOrEmpty(fieldData) && type != null) {
+            let params = {
+                "drilldownValue": fieldData,
+                "businessUnit": this.itemMasterRecord.businessUnit,
+                "drilldownType": type
+            };
+            this.auditTrailInfoDrillDown.loadComponent().then(component => {
+                component.showInfoDrilldown(caption, params);
+            });
+        }
     }
 
     cleanup(eventType, transitionInfo?): boolean {

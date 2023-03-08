@@ -29,7 +29,7 @@ import {
 } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import {MemoRequestDTO} from "../../../common/dataservice/dto/memoRequestDTO.model";
 import {TipGridConfig} from "../../tipBasicComponents/grid/grid.types";
-import {isNullOrEmpty} from "../../../utils/objectUtils";
+import {isNullOrEmpty, isObjectNullOrEmpty} from "../../../utils/objectUtils";
 import {DxHtmlEditorComponent} from "devextreme-angular";
 import {getDefaultHtmlEditorConfig, setHtmlConfigToComponent} from "../../../utils/dxUtils/dxHtmlUtils";
 import {GridHelper} from "../../tipBasicComponents/grid/gridHelper.util";
@@ -80,7 +80,7 @@ export class ItemMaster extends ItemMasterCommonController implements OnInit, On
 
     @ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
     @ViewChild('updTcBomModal', {static: false}) updTcBomModal: ElementRef;
-    @ViewChild('itemMasterControlHoldModal', {static: false}) temMasterControlHoldModal: ElementRef;
+    @ViewChild('itemMasterControlHoldModal', {static: false}) itemMasterControlHoldModal: ElementRef;
     @ViewChild(GridComponent) tcBomDataGrid: GridComponent;
     @ViewChild("itemHoldAttachment") itemHoldAttachment: TipAttachmentBarComponent;
     @ViewChild("itemHoldHtmlEditor") itemHoldHtmlEditorComponent: DxHtmlEditorComponent;
@@ -237,6 +237,10 @@ export class ItemMaster extends ItemMasterCommonController implements OnInit, On
 
     checkSaveDataFlag(): boolean {
         return this.domain.saveDataDisable;
+    }
+
+    isSaveCancelDisabled() {
+        return isObjectNullOrEmpty(this.domain.headerData) || this.checkSaveDataFlag();
     }
 
     createNewRecord(): void {
@@ -669,7 +673,7 @@ export class ItemMaster extends ItemMasterCommonController implements OnInit, On
             }
             this.domain.disableItemControlFields = this.disableItemControlFields;
             this.isDataModified = true;
-            showModal("#itemMasterControlHoldModal");
+            showModal(this.itemMasterControlHoldModal.nativeElement);
             this.loadMemoText(this.currentHoldRecord);
             this.formatDates(this.currentHoldRecord);
             this.itemHoldControlAttachSettings.attachmentGrp = this.currentHoldRecord.attachGrpReason;
