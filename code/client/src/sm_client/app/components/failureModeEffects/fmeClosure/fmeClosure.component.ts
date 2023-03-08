@@ -93,7 +93,7 @@ export class FmeClosureComponent extends FailureModeEffectsCommonController impl
             this.initializeUILayout();
         });
 
-        this.subscribeToEventQueueService(this.fmeTypeDomain, "VALIDATE_REQUIRED_CUSTOM_FIELDS", (event) => {
+        this.subscribeToEventQueueService(this.domain, "VALIDATE_REQUIRED_CUSTOM_FIELDS", (event) => {
             let args = event.payload;   // TODO: maybe habib vai has some plan here
             this.validateRequiredCustomFieldsOfClosure(args.approvalOrLoginId);
         });
