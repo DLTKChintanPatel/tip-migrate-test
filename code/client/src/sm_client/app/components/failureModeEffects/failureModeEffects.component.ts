@@ -355,13 +355,13 @@ export class FailureModeEffectsComponent extends FailureModeEffectsCommonControl
     }
 
     saveChanges() {
-        TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
+        // TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
             this.domain.dispatchEvent(this.BROADCAST_MESSAGES.SAVE_FME);
-        });
+        // });
     }
 
     cancelChanges() {
-        TipAttachmentBarComponent.cancelAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
+        // TipAttachmentBarComponent.cancelAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
             this.domain.setIsFmeCreating(false);
             this.domain.setIsFmeUpdating(false);
             if (!objectIsEmpty(this.domain.originalCurrentSelectedRow)) {
@@ -370,7 +370,7 @@ export class FailureModeEffectsComponent extends FailureModeEffectsCommonControl
                 this.setFmeDataInScreen(this.getEmptyFmeData());
                 this.tipSharedService.uiRouter.stateService.go('app.failuremodeeffects.fmelist');
             }
-        });
+        // });
     }
 
     allowPrintReport() {
