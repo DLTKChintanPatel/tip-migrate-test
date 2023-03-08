@@ -160,7 +160,7 @@ export class ReceivingInspectionTraceableCodes extends  RiMaintenanceCommonContr
     initializeRiTraceableCodesFields() {
         this.domain.isFieldsReadOnly = this.domain.isScreenReadOnly || this.domain.isRecordInactive();
        this.domain.riMaintenanceTraceableCodesListData = this.domain.modifiedRiIdentRec.transactList;
-        this.createMapSource();
+        //this.createMapSource();
         
         this.updateTraceFromHost();
     }
@@ -212,15 +212,16 @@ export class ReceivingInspectionTraceableCodes extends  RiMaintenanceCommonContr
                 this.editedTraceableCode = e.key;
                 this.domain.subrecordIsEdited = true;
                 this.origTraceableCode = lodash.cloneDeep(e.key);
-                this.setTraceableCode(this.editedTraceableCode);
                 this.domain.currentTraceableCodesIndex = e.component.getRowIndexByKey(e.key);
+                this.setTraceableCode(this.editedTraceableCode);
+                
             }
         };
 
         gridConfig.onRowClick = (e) => {
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter' && !this.editedTraceableCode) {
-                this.setTraceableCode(e.data);
                 this.domain.currentTraceableCodesIndex = e.rowIndex;
+                this.setTraceableCode(e.data);
             }
         };
 
@@ -251,8 +252,8 @@ export class ReceivingInspectionTraceableCodes extends  RiMaintenanceCommonContr
 
     changeSelectedRow() {
         let dataGrid = this.dataGrid.getGridInstance();
-        dataGrid.selectRows([this.domain.currentSelectedTraceableCode], false);
-        //dataGrid.selectRowsByIndexes([this.domain.currentTraceableCodesIndex]);
+        //dataGrid.selectRows([this.domain.currentSelectedTraceableCode], false);
+        dataGrid.selectRowsByIndexes([this.domain.currentTraceableCodesIndex]);
     }
 
     allowFirstTraceableCode() {
@@ -397,19 +398,20 @@ export class ReceivingInspectionTraceableCodes extends  RiMaintenanceCommonContr
 
                         for (let i = 0; i <this.domain.currentTraceableCodesGridResults.length; i++) {
                             if (this.domain.currentTraceableCodesGridResults[i].riTransactSn == data.riTransactRecord.riTransactSn) {
+                                this.domain.currentTraceableCodesIndex = i;
                                this.domain.currentTraceableCodesGridResults.splice(i, 1, data.riTransactRecord);
                             }
                         }
-
+                        
                         setTimeout(() => {
                             this.createMapSource();
-                            //this.dataGrid.getGridInstance().refresh();
                             this.setTraceableCode(this.domain.currentTraceableCodesGridResults[this.domain.currentTraceableCodesIndex]);
                             this.editedTraceableCode = null;
                             this.domain.subrecordIsEdited = false;
                             this.commentsSaved = false;
                             this.origTraceableCode = null;
-                        }, 0);
+                            this.dataGrid.getGridInstance().refresh();
+                        }, 100);
                     }
                 });
             });
