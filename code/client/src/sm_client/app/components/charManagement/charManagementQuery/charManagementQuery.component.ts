@@ -12,12 +12,8 @@ import DataService from 'src/sm_client/app/common/dataservice/dataService';
 import { GenericCodeMaintenanceQueryComponent } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
 import { CODE_MAINTENANCE_TABS } from '../../common/enums-angular';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
-import { SupplierFindFormEvent } from '../../common/findFormAngular/supplierFindForm/supplierFindForm.component';
-import { PartNumberFindFormEvent } from '../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
-import { CustomerFindFormEvent } from '../../common/findFormAngular/customerFindForm/customerFindForm.component';
-import { ManufacturerFindFormEvent } from '../../common/findFormAngular/manufacturerFindForm/manufacturerFindForm.component';
-import { ProcessFindFormEvent } from '../../common/findFormAngular/processFindForm/processFindForm.component';
-import { OperationFindFormEvent } from '../../common/findFormAngular/operationFindForm/operationFindForm.component';
+import { CharManagementService } from '../charManagement.service';
+
 
 
 @Component({
@@ -37,9 +33,9 @@ export class CharManagementQuery extends CharManagementCommonController implemen
     queryDropDown: any;
     
 
-    constructor(charManagementQueryService: CharManagementQueryService, 
+    constructor(charManagementQueryService: CharManagementQueryService, charManagementService: CharManagementService,
             charManagementDomain: CharManagementDomain, tipSharedService: TipSharedService) {
-        super("charManagementQuery", tipSharedService.dataService, tipSharedService.uiRouter, charManagementDomain, tipSharedService);
+        super("charManagementQuery", charManagementService, tipSharedService.uiRouter, charManagementDomain, tipSharedService);
         
         this.charManagementQueryService = charManagementQueryService;
         this.dataService = tipSharedService.dataService;

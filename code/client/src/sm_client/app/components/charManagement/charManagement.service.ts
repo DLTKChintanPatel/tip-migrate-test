@@ -6,6 +6,7 @@ import { AngularDataService } from '../../common/dataservice/angularDataService.
 import { BaseRequestDTO } from '../../common/dataservice/dto/baseRequestDTO.model';
 import { CharManagementActivePartNumRelListRequestDTO } from '../../common/dataservice/dto/charManagementActivePartNumRelListRequestDTO.model';
 import { CharManagementAllBubblesRequestDTO } from '../../common/dataservice/dto/charManagementAllBubblesRequestDTO.model';
+import { CharManagementDrawingUploadRequestDTO } from '../../common/dataservice/dto/charManagementDrawingUploadRequestDTO.model';
 import { CharManagementSaveRequestDTO } from '../../common/dataservice/dto/charManagementSaveRequestDTO.model';
 
 
@@ -21,6 +22,12 @@ export class CharManagementService {
   }
   saveOrUpdateCharManagement(params: CharManagementSaveRequestDTO) {
     return this.angularDataService.saveOrUpdateCharManagement(params).pipe(
+      map(response => response.body)
+    );
+  }
+
+  updateCharManagementDrawing(file, additionalAttributes: CharManagementDrawingUploadRequestDTO) {
+    return this.angularDataService.updateCharManagementDrawing(file, additionalAttributes).pipe(
       map(response => response.body)
     );
   }

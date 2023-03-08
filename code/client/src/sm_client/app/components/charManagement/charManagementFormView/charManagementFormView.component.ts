@@ -34,8 +34,8 @@ import { PoNumberFindFormComponent } from '../../common/findFormAngular/poNumber
 import { ProcessFindFormComponent } from '../../common/findFormAngular/processFindForm/processFindForm.component';
 import { SupplierFindFormComponent } from '../../common/findFormAngular/supplierFindForm/supplierFindForm.component';
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../common/enums-angular';
-import { TipQaUiComponent } from '../../tipBasicComponents/tip-qa-ui/tip-qa-ui.component';
 import { TipAdminUiDrawerComponent } from '../../tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.component';
+import { CharManagementService } from '../charManagement.service';
 
 
 @Component({
@@ -233,9 +233,9 @@ export class CharManagementFormView extends CharManagementCommonController imple
         this.customerFindForm.componentSetter(element);
     }
 
-    constructor(charManagementFormViewService: CharManagementFormViewService,
+    constructor(charManagementFormViewService: CharManagementFormViewService, charManagementService: CharManagementService,
             charManagementDomain: CharManagementDomain, tipSharedService: TipSharedService) {
-        super("charManagementFormView", charManagementFormViewService, tipSharedService.uiRouter, charManagementDomain, tipSharedService);
+        super("charManagementFormView", charManagementService, tipSharedService.uiRouter, charManagementDomain, tipSharedService);
 
         this.charManagementFormViewService = charManagementFormViewService;
         this.domain = charManagementDomain;
@@ -1088,7 +1088,7 @@ export class CharManagementFormView extends CharManagementCommonController imple
         if (self.domain.fileRef && self.domain.fileRef.name.endsWith("pdf")) {
             let fileReader = new FileReader();
             fileReader.onload = function() {
-                let typedarray = new Uint8Array();
+                let typedarray = this.result;
                 self.renderPdf(typedarray);
             };
             fileReader.readAsArrayBuffer(self.domain.fileRef);
@@ -2655,7 +2655,7 @@ export class CharManagementFormView extends CharManagementCommonController imple
                 }
             }
             if (warn) {
-                let message = this.getVariMessage("BUBBLE_UNLINKED_DUE_TO_MANUAL_EDIT").replace("%1%", bubble.bubbleNo);
+                let message = this.getVariMessage("BUBBLE_UNLINKED_DUE_TO_MANUAL_EDIT").replace("%1%", (bubble.bubbleNo) as any);
                 this.showWarningMessage(message);
             }
             this.prepareBubbleContainer(element);
@@ -2955,6 +2955,7 @@ export class CharManagementFormView extends CharManagementCommonController imple
                 "viewport":      viewport
             };
             if (lodash.isEqual(renderContext,this.domain.renderContext)) {
+                this.hideLoadPanel();
                 return;
             } else {
                 this.domain.renderContext = lodash.cloneDeep(renderContext);
@@ -2968,7 +2969,12 @@ export class CharManagementFormView extends CharManagementCommonController imple
                 self.initPanCanvas();
                 self.prepareEaselCanvas();
                 if (self.domain.newRecord && !self.domain.segmentsDetected) {
-                    self.getHighestSegments();
+                    self.getHighestSegments().then(() => {
+                        this.hideLoadPanel();
+                    });
+                }
+                else if (self.domain.newRecord) {
+                    this.hideLoadPanel();
                 }
                 self.scopeApply();
             });
@@ -3053,44 +3059,48 @@ export class CharManagementFormView extends CharManagementCommonController imple
     }
 
     getHighestSegments() {
-        let self = this;
-        this.detectingHighestSegments = true;
-        let segments = [];
-        self.segX = [];
-        self.segY = [];
-        this.imageToAutoScan.load(self.originalCanvas.toDataURL('image/png'), function() {
-            segments = self.imageToAutoScanLoaded(self.drawingSegmentsDetectionParams);
-            self.minTop = 10000;
-            self.minLeft = 10000;
-            for (let seg of segments) {
-                if (seg.height >= 10 && seg.height < 200) {
-                    let newSeg = {
-                        "x":             seg.x1 - self.textDetectAreaPadding,
-                        "y":             seg.y1 - self.textDetectAreaPadding,
-                        "height":        seg.height + self.textDetectAreaPadding,
-                        "width":         seg.width + self.textDetectAreaPadding,
-                        "rectangle":     null,
-                        "selectCommand": null
-                    };
-
-                    self.autoScans.push(newSeg);
-
-                    if (newSeg.y + newSeg.height < self.minTop) {
-                        self.minTop = newSeg.y + newSeg.height;
-                    }
-                    if (newSeg.x + newSeg.width < self.minLeft) {
-                        self.minLeft = newSeg.x + newSeg.width;
+        return new Promise<string>((resolve) => {
+            let self = this;
+            this.detectingHighestSegments = true;
+            let segments = [];
+            self.segX = [];
+            self.segY = [];
+            this.imageToAutoScan.load(self.originalCanvas.toDataURL('image/png'), function() {
+                segments = self.imageToAutoScanLoaded(self.drawingSegmentsDetectionParams);
+                self.minTop = 10000;
+                self.minLeft = 10000;
+                for (let seg of segments) {
+                    if (seg.height >= 10 && seg.height < 200) {
+                        let newSeg = {
+                            "x":             seg.x1 - self.textDetectAreaPadding,
+                            "y":             seg.y1 - self.textDetectAreaPadding,
+                            "height":        seg.height + self.textDetectAreaPadding,
+                            "width":         seg.width + self.textDetectAreaPadding,
+                            "rectangle":     null,
+                            "selectCommand": null
+                        };
+    
+                        self.autoScans.push(newSeg);
+    
+                        if (newSeg.y + newSeg.height < self.minTop) {
+                            self.minTop = newSeg.y + newSeg.height;
+                        }
+                        if (newSeg.x + newSeg.width < self.minLeft) {
+                            self.minLeft = newSeg.x + newSeg.width;
+                        }
                     }
                 }
-            }
-            self.autoScans = self.autoScans.filter(seg => seg.x < self.minLeft || seg.y < self.minTop);
-            if (self.autoScans.length == 0) {
-                self.detectingHighestSegments = false;
-                self.openDrawingSegments();
-            } else {
-                self.cropAndDetect();
-            }
+                self.autoScans = self.autoScans.filter(seg => seg.x < self.minLeft || seg.y < self.minTop);
+                if (self.autoScans.length == 0) {
+                    self.detectingHighestSegments = false;
+                    self.openDrawingSegments();
+                } else {
+                    self.cropAndDetect();
+                }
+                resolve('');
+            });
         });
+
     }
 
     removeCurrentRectAndContinue(self) {

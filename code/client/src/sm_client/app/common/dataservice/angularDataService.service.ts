@@ -2307,6 +2307,7 @@ import { PurchasingDetailAuditTrailResponseDTO } from './dto/purchasingDetailAud
 import { InspectionPlanRequestDTO } from './dto/inspectionPlanRequestDTO.model';
 import { InspectionPlanResponseDTO } from './dto/inspectionPlanResponseDTO.model';
 import { CharManagementCompleteResponseDTO } from './dto/charManagementCompleteResponseDTO.model';
+import { CharManagementDrawingUploadRequestDTO } from './dto/charManagementDrawingUploadRequestDTO.model';
 
 
 const HTTP = new WeakMap();
@@ -9993,6 +9994,10 @@ export class AngularDataService {
 
     getCharManagementDrawingFile(params: CharManagementDataRequestDTO) {
         return this.doPutBlob('getCharManagementDrawingFile', params);
+    }
+
+    updateCharManagementDrawing(file, additionalAttributes: CharManagementDrawingUploadRequestDTO) {
+        return this.uploadFileMultipart<BaseDTO>('uploadCharManagementDrawing', file, additionalAttributes);
     }
 
 }

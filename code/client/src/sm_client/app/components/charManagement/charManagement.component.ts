@@ -66,7 +66,7 @@ export class CharManagement extends CharManagementCommonController implements On
 
     constructor(charManagementService: CharManagementService,
         charManagementDomain: CharManagementDomain, tipSharedService: TipSharedService) {
-        super("charManagement", tipSharedService.dataService, tipSharedService.uiRouter, charManagementDomain, tipSharedService);
+        super("charManagement", charManagementService, tipSharedService.uiRouter, charManagementDomain, tipSharedService);
 
         this.domain = charManagementDomain;
         this.dataService = tipSharedService.dataService;
@@ -79,6 +79,9 @@ export class CharManagement extends CharManagementCommonController implements On
 
     ngOnInit(): void {
         super.onInit();
+        this.subscribeToEventQueueService(this.domain,'CREATE_RECORD', () => {
+            this.create();
+        });
         this.domain.onBusinessUnitUpdated(this.userData);
         this.domain.loadCounter = 0;
         this.activate();
