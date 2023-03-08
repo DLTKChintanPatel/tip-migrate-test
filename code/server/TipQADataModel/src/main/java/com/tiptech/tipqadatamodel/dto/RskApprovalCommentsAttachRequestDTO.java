@@ -2,17 +2,18 @@
 package com.tiptech.tipqadatamodel.dto;
 
 public class RskApprovalCommentsAttachRequestDTO extends BaseRequestDTO {
-    private long apqsn;
+    private long rsksn;
     private Long commentsMtsn;
     private Long attachGrp;
+
     private String commentsText;
 
     public long getRsksn() {
-        return apqsn;
+        return rsksn;
     }
 
     public void setRsksn(long apqsn) {
-        this.apqsn = apqsn;
+        this.rsksn = apqsn;
     }
 
     public Long getCommentsMtsn() {
