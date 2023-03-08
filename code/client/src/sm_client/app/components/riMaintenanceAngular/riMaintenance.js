@@ -37,7 +37,7 @@ import manufacturerFindForm from '../common/manufacturerFindForm/manufacturerFin
 import customerFindForm from '../common/customerFindForm/customerFindForm';
 import warehouseFindForm from '../common/warehouseFindForm/warehouseFindForm';
 import partFamilyFindForm from '../common/partFamilyFindForm/partFamilyFindForm';
-import SourceCreate from '../sourceInspection/sourceCreate/sourceCreate';
+// import SourceCreate from '../sourceInspection/sourceCreate/sourceCreate';
 
 import 'angular-ui-sortable';
 let riMaintenance = angular.module('app.rimaintenance', [
@@ -64,7 +64,7 @@ let riMaintenance = angular.module('app.rimaintenance', [
     partFamilyFindForm.name,
     RITraceability.name,
     RiAuditTrail.name,
-    SourceCreate.name,
+    // SourceCreate.name,
     // RiNcHistory.name,
     // RiCommodityToCommonCrit.name,
     // RiPartGroupToCommonRelation.name,

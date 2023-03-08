@@ -2297,6 +2297,7 @@ import { GtCustTransResposesListDTO } from './dto/gtCustTransResposesListDTO.mod
 import { SupplierRecoveryRequestDTO } from './dto/supplierRecoveryRequestDTO.model';
 import { SupplierRecoveryList } from './dto/supplierRecoveryList.model';
 import { SupplierRecoveryDocTypeResponseDTO } from './dto/supplierRecoveryDocTypeResponseDTO.model';
+import { GtToolFamilyListResponseDTO } from './dto/gtToolFamilyListResponseDTO.model';
 import { PurchasingDetailClauseDeleteResponseDTO } from './dto/purchasingDetailClauseDeleteResponseDTO.model';
 import { PurchasingDetailClauseDeleteRequestDTO } from './dto/purchasingDetailClauseDeleteRequestDTO.model';
 import { PurchasingDetailClauseCreateResponseDTO } from './dto/purchasingDetailClauseCreateResponseDTO.model';
@@ -2319,6 +2320,10 @@ import { RiRecordAuditListResponseDTO } from './dto/riRecordAuditListResponseDTO
 import { RiTransactHistListResponseDTO } from './dto/riTransactHistListResponseDTO.model';
 import { RiTransactHistListRequestDTO } from './dto/riTransactHistListRequestDTO.model';
 import { AssociatedInventoryRequestDTO } from './dto/associatedInventoryRequestDTO.model';
+import { SiRecordsRequestDTO } from './dto/siRecordsRequestDTO.model';
+import { SiRecordsResponseDTO } from './dto/siRecordsResponseDTO.model';
+import { SiCreateRequestDTO } from './dto/siCreateRequestDTO.model';
+import { SiCreateResponseDTO } from './dto/siCreateResponseDTO.model';
 
 
 const HTTP = new WeakMap();
@@ -10030,6 +10035,14 @@ export class AngularDataService {
 
     getAssociatedInventories(params: AssociatedInventoryRequestDTO) {
         return this.doPut<AssociatedInventoryResponseDTO>("ri/getAssociatedInventories", params);
+    }
+
+    getSIRecord(params: SiRecordsRequestDTO) {
+        return this.doPut<SiRecordsResponseDTO>('Si/getSIRecords', params);
+    }
+
+    setSICreate(params: SiCreateRequestDTO) {
+        return this.doPut<SiCreateResponseDTO>('Si/create', params);
     }
 
 }

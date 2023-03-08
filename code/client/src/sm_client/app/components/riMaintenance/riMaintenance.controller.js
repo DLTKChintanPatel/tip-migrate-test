@@ -2,7 +2,7 @@
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
-import { openSourceCreateModal } from '../sourceInspection/sourceCreate/sourceCreate.controller';
+// import { openSourceCreateModal } from '../sourceInspection/sourceCreate/sourceCreate.controller';
 import lodash from 'lodash';
 
 class RiMaintenanceController extends ComponentController {
@@ -197,7 +197,7 @@ class RiMaintenanceController extends ComponentController {
         } else {
             this.findFormLoaded.tipsourcecreate = true;
             this.timeout(() => {
-                openSourceCreateModal(this);
+                // openSourceCreateModal(this);
             }, 0);
         }
     }

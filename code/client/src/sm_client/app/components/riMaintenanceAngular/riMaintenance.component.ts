@@ -1,7 +1,7 @@
 // LINT_TAG B59D9DF2C958A68AAFA16B94032678EDA318FA645115A2426681938C9997B8E0
 'use strict';
 import $log from 'hlog';
-import { openSourceCreateModal } from '../sourceInspection/sourceCreate/sourceCreate.controller';
+// import { openSourceCreateModal } from '../sourceInspection/sourceCreate/sourceCreate.controller';
 import lodash from 'lodash';
 import { riMaintenanceCommonController } from './riMaintenanceCommon.controller';
 import { ReceivingInspectionService } from './riMaintenance.service';
@@ -321,7 +321,7 @@ export class RiMaintenanceComponent extends riMaintenanceCommonController implem
         } else {
             this.findFormLoaded.tipsourcecreate = true;
             setTimeout(() => {
-                openSourceCreateModal(this);
+                // openSourceCreateModal(this);
             }, 0);
         }
     }
