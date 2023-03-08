@@ -15,6 +15,8 @@ import { MdManufacturingPlanOperationCodeModule } from "./mdManufacturingPlanOpe
 import { MdManufacturingPlanApprovalModule } from "./mdManufacturingPlanApproval/mdManufacturingPlanApproval.module";
 import { MdManufacturingPlanRoutingModule } from "./mdManufacturingPlanRouting/mdManufacturingPlanRouting.module";
 import { DxCheckBoxModule } from "devextreme-angular";
+import { MdManufacturingPlanRoutingApprovalsModule } from "./mdManufacturingPlanRouting/mdManufacturingPlanRoutingApprovals/mdManufacturingPlanRoutingApprovals.module";
+import { MdManufacturingPlanSpecificInstructionsModule } from "./mdManufacturingPlanSpecificInstructions/mdManufacturingPlanSpecificInstructions.module";
 
 
 @NgModule({
@@ -29,6 +31,8 @@ import { DxCheckBoxModule } from "devextreme-angular";
       MdManufacturingPlanApprovalModule,
       MdManufacturingPlanRoutingModule,
       WorkOrderFindFormModule,
+      MdManufacturingPlanRoutingApprovalsModule,
+      MdManufacturingPlanSpecificInstructionsModule,
       DxCheckBoxModule,
       TipAttachmentBarModule,
       UIRouterModule.forChild({

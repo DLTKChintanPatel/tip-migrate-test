@@ -121,6 +121,7 @@ import { RiCommonCriteriaModule } from "./riAdministration/riCommonCriteria/riCo
 import { ConsumableTransactionModule } from "./gageAndTool/process/transactions/consumableTransaction/consumableTransaction.module";
 import { CheckInTransactionModule } from "./gageAndTool/process/transactions/checkInTransaction/checkInTransaction.module";
 import { AssetTransactionModule } from "./codeMaintenance/assetTransaction/assetTransaction.module";
+import { GtTypeModule } from "./codeMaintenance/gtType/gtType.module";
 import { RskTypeModule } from "./riskManagement/rskAdministration/rskModuleSetup/rskType/rskType.module";
 
 @NgModule({
@@ -253,6 +254,7 @@ CharManagementModule,
     ConsumableTransactionModule,
     AssetTransactionModule,
     RskTypeModule,
+    GtTypeModule,
   ],
   entryComponents: []
 })
