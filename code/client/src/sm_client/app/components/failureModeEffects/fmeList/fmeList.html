@@ -22,41 +22,9 @@
                     [results]="fmeListGridData" 
                     [stateGenericName]="fmeListGenericName"
                     [gridHelper]="fmeListGridHelper"
-                    [lang]="vari[0]"
-                    [templates]="[
-                        {
-                            templateName: 'scheduleStatusViewTemplate',
-                            template: scheduleStatusViewTemplate
-                        },
-                        {
-                            templateName: 'rpnViewTemplate',
-                            template: rpnViewTemplate
-                        },
-                        {
-                            templateName: 'reEvalRpnViewTemplate',
-                            template: reEvalRpnViewTemplate
-                        }
-                    ]">
+                    [lang]="vari[0]">
                 </tip-grid-angular>
             </div>
         </div>
     </div>
 </div>
-
-<ng-template #scheduleStatusViewTemplate let-options="options">
-    <div class="cell-findform-editbox" [ngClass]="setBackgroundColorForScheduleStatus(options.value)">
-        {{options.value}}
-    </div>
-</ng-template>
-
-<ng-template #rpnViewTemplate let-options="options">
-    <div class="cell-findform-editbox" [ngStyle]="{'background-color': getRpnColor(options.row, options.value)}">
-        {{options.value}}
-    </div>
-</ng-template>
-
-<ng-template #reEvalRpnViewTemplate let-options="options">
-    <div class="cell-findform-editbox" [ngStyle]="{'background-color': getRpnColor(options.row, options.value)}">
-        {{options.value}}
-    </div>
-</ng-template>

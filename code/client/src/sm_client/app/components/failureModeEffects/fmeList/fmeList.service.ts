@@ -290,13 +290,12 @@ export class FmeListService {
                 "dataField":    'scheduleStatus',
                 "dataType":     'string',
                 "caption":      lang.SCHEDULE_STATUS,
-                // "cellTemplate": (container, options) => {
-                //     if (options.data.scheduleStatus) {
-                //         container.addClass(self.setBackgroundColorForScheduleStatus(options.data.scheduleStatus));
-                //         container.append(options.data.scheduleStatus);
-                //     }
-                // }
-                "cellTemplate": 'scheduleStatusViewTemplate'
+                "cellTemplate": (container, options) => {
+                    if (options.data.scheduleStatus) {
+                        $(container).addClass(self.setBackgroundColorForScheduleStatus(options.data.scheduleStatus));
+                        $(container).append(options.data.scheduleStatus);
+                    }
+                }
             },
             {
                 "alignment": 'center',
@@ -454,13 +453,12 @@ export class FmeListService {
                 "dataField":    'rpn',
                 "dataType":     'number',
                 "caption":      lang.ORIGINAL_RPN,
-                // "cellTemplate": (container, options) => {
-                //     if (options.data.rpn) {
-                //         container.css('background-color', self.getRpnColor(options.data, options.data.rpn));
-                //         container.append(options.data.rpn);
-                //     }
-                // },
-                "cellTemplate": 'rpnViewTemplate'
+                "cellTemplate": (container, options) => {
+                    if (options.data.rpn) {
+                        $(container).css('background-color', self.getRpnColor(options.data, options.data.rpn));
+                        $(container).append(options.data.rpn);
+                    }
+                }
             },
             {
                 "alignment": 'center',
@@ -485,13 +483,12 @@ export class FmeListService {
                 "dataField":    'reEvalRpn',
                 "dataType":     'number',
                 "caption":      lang.RE_EVAL_PRN,
-                // "cellTemplate": (container, options) => {
-                //     if (options.data.reEvalRpn) {
-                //         container.css('background-color', self.getRpnColor(options.data, options.data.reEvalRpn));
-                //         container.append(options.data.reEvalRpn);
-                //     }
-                // },
-                "cellTemplate": 'reEvalRpnViewTemplate'
+                "cellTemplate": (container, options) => {
+                    if (options.data.reEvalRpn) {
+                        $(container).css('background-color', self.getRpnColor(options.data, options.data.reEvalRpn));
+                        $(container).append(options.data.reEvalRpn);
+                    }
+                }
             },
             {
                 "alignment": 'center',
