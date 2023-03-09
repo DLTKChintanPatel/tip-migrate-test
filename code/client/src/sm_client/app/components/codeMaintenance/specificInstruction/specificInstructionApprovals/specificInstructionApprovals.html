@@ -1,15 +1,17 @@
-<!-- <div role="tabpanel" class="tab-pane active white-bk" id="tab_identification">
-  <generic-approvals
-    plan-item= "INSTRUCTIONS"
-    plan-number= "vm.domain.currentSelectedSpecificInstructionRecord.planNumber"
-    plan-revision= "vm.domain.currentSelectedSpecificInstructionRecord.planRevision"
-    business-unit= "vm.domain.currentSelectedSpecificInstructionRecord.businessUnit"
-    item-value= "vm.domain.currentSelectedSpecificInstructionRecord.operationCode"
-    parent-object= "vm.domain.currentSelectedSpecificInstructionRecord"
-    spec-inst-sn= "vm.domain.currentSelectedSpecificInstructionRecord.specInstSn"
-    revision= "vm.domain.currentSelectedSpecificInstructionRecord.specInstRev"
-    plan-approval-status= "vm.domain.currentSelectedSpecificInstructionRecord.planApprovalStatus"
-    plan-approval-type= "vm.domain.currentSelectedSpecificInstructionRecord.planApprovalType"
-    view-only= "vm.screenIsViewOnly"
-  ></genericapprovals>
-</div> -->
+<!-- --ignore-html-conversion -->
+<div role="tabpanel" class="tab-pane active white-bk" id="tab_identification">
+  <generic-approval
+  [planItem]="'INSTRUCTIONS'"
+  [planNumber]="domain.currentSelectedSpecificInstructionRecord.planNumber"
+  [planRevision]="domain.currentSelectedSpecificInstructionRecord.planRevision"
+  [businessUnit]="domain.currentSelectedSpecificInstructionRecord.businessUnit"
+  [itemValue]="domain.currentSelectedSpecificInstructionRecord.operationCode"
+  [parentObject]="domain.currentSelectedSpecificInstructionRecord"
+  [revision]="domain.currentSelectedSpecificInstructionRecord.specInstRev"
+  [planApprovalStatus]="domain.currentSelectedSpecificInstructionRecord.planApprovalStatus"
+  [viewOnly]="screenIsViewOnly"
+  [planApprovalType]="domain.currentSelectedSpecificInstructionRecord.planApprovalType"
+  [specInstSn]="domain.currentSelectedSpecificInstructionRecord.specInstSn"
+  >
+  </generic-approval>
+</div>

@@ -15,6 +15,7 @@ import { AssetFamilyFindFormModule } from "../../../common/findFormAngular/asset
 import { ReassigneeFindFormModule } from "../../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.module";
 import { NotificationTemplateFindFormModule } from "../../../common/findFormAngular/notificationTemplateFindForm/notificationTemplateFindForm.module";
 import { TipAttachmentBarModule } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
+import { TipOperationUpdateFormModule } from "../../../common/tipOperationUpdateForm/tipOperationUpdateForm.module";
 
 @NgModule({
     imports: [
@@ -28,6 +29,7 @@ import { TipAttachmentBarModule } from "src/sm_client/app/components/tipBasicCom
       ReassigneeFindFormModule,
       NotificationTemplateFindFormModule,
       TipAttachmentBarModule,
+      TipOperationUpdateFormModule,
       UIRouterModule.forChild({
         states: [
             operationCodeDetailsState

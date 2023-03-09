@@ -16,6 +16,9 @@ import { DxHtmlEditorComponent } from 'devextreme-angular';
 import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
 import { DmAging } from 'src/sm_client/app/common/dataservice/domain/dmAging.model';
 import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
+import { TipInfoDrilldownComponent } from '../../../common/tipInfoDrilldown/tipInfoDrilldown.component';
+import { LazyLoadedChildHelper } from '../../../../sharedTools/LazyLoadedChildHelper';
+import { InfoDrillDownType } from '../../../../common/dataservice/dto/infoDrilldownRequestDTO.model';
 
 @Component({
     templateUrl: './dmActionHistory.html',
@@ -38,6 +41,10 @@ export class DmActionHistory extends DmProcessCommonController implements OnInit
     commentsAttachSettings:TipAttachmentSettings;
     currentActionHistoryComments: string;
     @ViewChild("dmActionHistoryComments") dmActionHistoryCommentsComponent: DxHtmlEditorComponent;
+    infoDrillDown: LazyLoadedChildHelper<TipInfoDrilldownComponent> = new LazyLoadedChildHelper();
+    @ViewChild(TipInfoDrilldownComponent) set infoDrillDownInit(element: TipInfoDrilldownComponent) {
+        this.infoDrillDown.componentSetter(element);
+    }
 
     constructor (private dmActionHistoryService: DmActionHistoryService, tipSharedService: TipSharedService,
         domain: DmProcessDomain, dmProcessService: DmProcessService ) {
@@ -146,7 +153,7 @@ export class DmActionHistory extends DmProcessCommonController implements OnInit
             "enabled": false
         };
         gridConfig.scrolling = {
-            "mode": "virtual"
+            "mode": "standard"
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
@@ -236,6 +243,17 @@ export class DmActionHistory extends DmProcessCommonController implements OnInit
     setEditorConfig(): void {
         let editorConfig = getDefaultHtmlEditorConfig();
         setHtmlConfigToComponent(this.dmActionHistoryCommentsComponent, editorConfig);
+    }
+
+    viewInfoDrillDown(drilldownValue: any, caption: string, drilldownType: InfoDrillDownType) {
+        this.infoDrillDown.loadComponent()
+            .then(component => {
+                component.showInfoDrilldown(caption, {
+                    drilldownType,
+                    drilldownValue: drilldownValue,
+                    businessUnit: this.userData.businessUnit
+                });
+            });
     }
 
     cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {

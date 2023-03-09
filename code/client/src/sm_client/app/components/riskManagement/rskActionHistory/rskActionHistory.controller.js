@@ -81,6 +81,9 @@ class RskActionHistoryController extends RiskManagementController {
     getActionHistoryGridConfig() {
         let gridConfig = new GridController().getGridDefaultConfig();
         gridConfig.columns = this.rskActionHistoryService.getActionHistoryGridColumns(this.vari[0], this.scope, this.$compile, this.departmentMap);
+        gridConfig.scrolling = {
+            "mode": "standard"
+        };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
             superOnContentReady(e);

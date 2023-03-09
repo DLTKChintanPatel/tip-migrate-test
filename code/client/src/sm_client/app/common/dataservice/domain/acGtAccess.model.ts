@@ -13,5 +13,5 @@ export class AcGtAccess implements BaseInterface {
     whoModified?: string;
     gtTypeDesc?: string;
     stockRoomDesc?: string;
-    gtsnGroup: any;
+    gtsnGroup?: any;
 }
