@@ -419,7 +419,7 @@ export class ShopFloorExecutionService {
     }
 
     sfeCureMaterialAllocationRecord(params: CureMaterialAllocationRecordRequestDTO) { 
-        this.angularDataService.sfeCureMaterialAllocationRecord(params).pipe(map(response => response.body));
+        return this.angularDataService.sfeCureMaterialAllocationRecord(params).pipe(map(response => response.body));
     }
 
     getOperationNotes(params: SFEOperationNotesRequestDTO) { 
