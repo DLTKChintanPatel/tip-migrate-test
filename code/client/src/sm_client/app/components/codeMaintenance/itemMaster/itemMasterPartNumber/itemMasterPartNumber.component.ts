@@ -318,21 +318,21 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
         this.loadGridData();
     }
 
-    loadGridData() {
+    loadGridData() : void {
         if (this.domain.intervalControlListGridData && this.domain.intervalControlListGridData.length == 0) {
             this.domain.intervalControlListGridData = [];
         }
         this.intervalControlListGridConfig = this.getIntervalControlListGridConfig();
     }
 
-    setLanguageFromUiConfiguration() {
+    setLanguageFromUiConfiguration() : void {
         const lang = lodash.get(this, "acsecuritygroupdomain.localizationService.modifiedLang", null);
         if (lang) {
             this.vari = [lang];
         }
     }
 
-    getIntervalControlListGridConfig() {
+    getIntervalControlListGridConfig() : TipGridConfig<GItemMasterIntControl>{
         let self = this;
         let gridConfig = GridComponent.getGridDefaultConfig(this.domain.intervalControlListGridContainer);
         gridConfig.columns = this.getIntervalControlListGridColumns(this.vari[0]);
@@ -401,7 +401,7 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
         GridHelper.scrollToSelectedListRowAndPage(dataGrid, this.domain.intervalControlRecordIndex, this.domain.intervalControlRecord);
     }
 
-    updateUiConfigFromUiConfig() {
+    updateUiConfigFromUiConfig() : void {
         this.domain.clear();
         this.domain.setUiConfig(this.itemmasteruiconfigdomain.uiConfig);
         this.domain.uiConfigObject = this.itemmasteruiconfigdomain.uiConfig;
@@ -458,7 +458,7 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
         });
     }
 
-    getUiConfig() {
+    getUiConfig() : void {
         let params: GetItemMasterUiConfigRequestDTO = {
             "securityGroup": this.userData.primarySecurityGroup
         };
@@ -472,7 +472,7 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
         });
     }
 
-    installMock() {
+    installMock() : void {
         this.uiConfig = {
             "lockPartNumber": "F",
             "lockPartRevision": "F",
@@ -538,7 +538,7 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
         };
     }
 
-    loadDataOnScreen() {
+    loadDataOnScreen() : void {
         let self = this;
         this.dataLoading = true;
         this.itemMasterRecord = this.domain.modifiedItemMasterRecord ? lodash.cloneDeep(this.domain.modifiedItemMasterRecord) : lodash.cloneDeep(this.domain.currentSelectedRecord);
@@ -558,7 +558,7 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
         }, 300);
     }
 
-    manageScreenAccess() {
+    manageScreenAccess() : void {
         this.isScreenReadOnly = false;
         if (this.isFromUIConfig) {
             this.isScreenReadOnly = true;
@@ -591,11 +591,11 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
         }
     }
 
-    convertStringToBoolean(property) {
+    convertStringToBoolean(property) : boolean {
         return property == "T";
     }
 
-    handleBUSynchronizationParam() {
+    handleBUSynchronizationParam() : void {
         this.syncFieldEnabled = false;
         if (this.itemMasterRecord) {
             if (this.userData.businessUnit != this.itemMasterRecord.businessUnit && this.itemMasterRecord.RStatus == "A"
@@ -608,7 +608,7 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
         }
     }
 
-    updateDomainItemMasterObjectOnTabChange() {
+    updateDomainItemMasterObjectOnTabChange() : void {
         if (this.itemMasterRecord) {
             if (this.isDataModified && (!this.isScreenReadOnly || this.syncFieldEnabled)) {
                 this.domain.modifiedItemMasterRecord = this.itemMasterRecord;
@@ -618,13 +618,13 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
         }
     }
 
-    traceByRecordChanged() {
+    traceByRecordChanged() : void {
         this.domain.isTraceByRecordChanged = true;
         this.updateIntervalControlEnabled();
         this.dataChanged();
     }
 
-    dataChanged() {
+    dataChanged() : void {
         if (!this.dataLoading && (!this.isScreenReadOnly || this.syncFieldEnabled)) {
             this.isDataModified = true;
             this.domain.saveDataDisable = false;
@@ -636,7 +636,7 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
         }
     }
 
-    createNewRecord() {
+    createNewRecord() : void {
         this.dataLoading = false;
         this.domain.deleteDisable = true;
         this.domain.createNewDisable = true;
@@ -742,7 +742,7 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
     }
 
     /* initUISortingOptions sets the bootstrap ui-sortable options. these allow ui fields to be dragged and dropped. */
-    initUISortingOptions() {
+    initUISortingOptions() : void {
         this.sortableOptionsAdminDrawer = {
             "receive": () => {
                 this.receiving = true;
@@ -816,7 +816,7 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
         };
     }
 
-    updateViews() {
+    updateViews() : void {
         $log.info('updateViews');
         this.itemMasterRecordOrig = lodash.cloneDeep(this.itemMasterRecord);
         let combinedArrayOfAllSection = [this.generalView, this.revisionView, this.durationView, this.traceView, this.extraView, this.temperatureControlView, this.fleetManagementView, this.adminDrawerView];
@@ -825,12 +825,12 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
     }
 
     /**Set screen in view only mode */
-    setScreenViewOnly(canEditThisStatus) {
+    setScreenViewOnly(canEditThisStatus) : void {
         let combinedArrayOfAllSection = [this.generalView, this.revisionView, this.durationView, this.traceView, this.extraView, this.temperatureControlView, this.fleetManagementView, this.adminDrawerView];
         super.setScreenViewOnly(combinedArrayOfAllSection);
     }
 
-    isElementValid(element) {
+    isElementValid(element) : void {
         $log.info("isElementValid --> " + element);
 
         if (element.isRequired &&
@@ -920,12 +920,12 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
                     this.uiConfigSetup();
                 }
                 this.loadCustomElementsData();
+                this.setupGrid();
                 if (!this.isFromUIConfig) {
                     this.loadIntervalControl();
                 }
                 this.updateViews();
                 this.domain.allAttachmentBarSettings = this.getAllAttachmentBarSettings();
-                this.setupGrid();
             });
         });
     }
@@ -944,7 +944,7 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
 
     // Look at code starting from here on Friday
     /** Set element state based on NC type */
-    setElementState(element, readOnlyValue, validateValue, forceRequired) {
+    setElementState(element, readOnlyValue, validateValue, forceRequired) : void {
         if (readOnlyValue == 'T' || this.isScreenReadOnly || !this.itemMasterRecord || Object.keys(this.itemMasterRecord).length == 0) {
             this.lookUpUIElementById.get(element).isReadOnly = true;
         } else {
@@ -1001,7 +1001,7 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
     }
 
     /** Set element state based on NC type */
-    setElementStateSyncField(element, readOnlyValue, validateValue, forceRequired) {
+    setElementStateSyncField(element, readOnlyValue, validateValue, forceRequired) : void {
         if (readOnlyValue == 'T' || (this.isScreenReadOnly && !this.syncFieldEnabled) || !this.itemMasterRecord || Object.keys(this.itemMasterRecord).length == 0
             || (this.itemMasterRecord && this.itemMasterRecord.businessUnit && this.itemMasterRecord.businessUnit != this.userData.businessUnit)) {
             this.lookUpUIElementById.get(element).isReadOnly = true;
@@ -1058,7 +1058,7 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
         }
     }
 
-    enableDisableFields() {
+    enableDisableFields() : void {
         this.setElementState("partNumber", !this.itemMasterRecord ? "T" : (this.itemMasterRecord.gitemMasterPk > 0 ? "T" : this.uiConfig.lockPartNumber), "O", "F");
         this.setElementState("partRevision", this.uiConfig.lockPartRevision, "O", "F");
         this.setElementState("partIsOnHold", "T", "O", "F");
@@ -1132,13 +1132,13 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
     }
 
     /**Prepare for Nc Type setup. This function will be called only if user is coming from NC Type setup */
-    uiConfigSetup() {
+    uiConfigSetup() : void {
         this.activateTypeCodeSetup();
         this.assignTypeCodeChangeEvent();
     }
 
     /**When user click on validation icons for NcType setup, it doesn't update the actual value in NcType object. So we have to manualy update the NcType in domain object */
-    updateUiConfig() {
+    updateUiConfig() : void {
         this.isCustomElementUpdated = true;
 
         this.uiConfig.lockPartNumber = this.lookUpUIElementById.get("partNumber").isLocked ? "T" : "F";
@@ -1207,18 +1207,18 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
     }
 
     /**Set typeCodeSetup to true for each element so that user can value validationType icons such as lock, validate, lookup... */
-    activateTypeCodeSetup() {
+    activateTypeCodeSetup() : void {
         let combinedArrayOfAllSection = [this.generalView, this.revisionView, this.durationView, this.traceView, this.extraView, this.temperatureControlView, this.fleetManagementView, this.adminDrawerView];
         uiLayoutUtils.activateTypeCodeSetup(combinedArrayOfAllSection);
     }
 
     /**Assign typeCodeChange event so the when user click on validation icons, we can update the uiConfig in domain. Somehow two way binding doesn't work*/
-    assignTypeCodeChangeEvent() {
+    assignTypeCodeChangeEvent() : void {
         let combinedArrayOfAllSection = [this.generalView, this.revisionView, this.durationView, this.traceView, this.extraView, this.temperatureControlView, this.fleetManagementView, this.adminDrawerView];
         uiLayoutUtils.assignTypeCodeChangeEvent(combinedArrayOfAllSection, this.updateUiConfig);
     }
 
-    defaultUiFields() {
+    defaultUiFields() : void {
         this.adminDrawerView = [];
         this.generalView = [{
             "id": "partNumber",
@@ -2727,8 +2727,8 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
 
     routeCodeFindFormGridClickOK(selectedRow): void {
         if (selectedRow) {
-            this.itemMasterRecord.routeCodeSn = selectedRow.routeCode;
-            this.itemMasterRecord.routeNumber = selectedRow.routeNumber;
+            this.itemMasterRecord.routeCodeSn = selectedRow[0].routeCode;
+            this.itemMasterRecord.routeNumber = selectedRow[0].routeNumber;
             this.dataChanged();
         }
     }
@@ -2788,8 +2788,8 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
     }
 
     partCriticalityFindFormGridClickOK(selectedRow): void {
-        if (selectedRow && selectedRow.partCriticalityCode) {
-            this.itemMasterRecord.partCriticalityCode = selectedRow.partCriticalityCode;
+        if (selectedRow && selectedRow[0].partCriticalityCode) {
+            this.itemMasterRecord.partCriticalityCode = selectedRow[0].partCriticalityCode;
             this.dataChanged();
         }
     }
@@ -2805,13 +2805,6 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
                 component.showInfoDrilldown(caption, params);
             });
         }
-    }
-
-    manufacturingPlanRequiredChanged(): void {
-        if (this.domain.headerData.manufacturingPlanRequired == "F") {
-            this.domain.headerData.planningApprovalType = null;
-        }
-        this.dataChanged();
     }
 
     drilldownPartBuyer(): void {
@@ -3219,7 +3212,10 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
         }
     }
 
-    resetIntervalControlListGridData() {
+    resetIntervalControlListGridData() : void {
+        if (isObjectNullOrEmpty(this.domain.intervalControlDataGrid)) {
+            return;
+        }
         if (this.lookUpUIElementById && this.lookUpUIElementById.get("intervalControl")) {
             this.lookUpUIElementById.get("intervalControl").results = this.domain.intervalControlListGridData;
         }
@@ -3229,7 +3225,7 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
         }
     }
 
-    saveIntervalControl() {
+    saveIntervalControl() : void {
         let intervalControlList = lodash.cloneDeep(this.domain.intervalControlListGridData);
         intervalControlList.forEach(intervalControl => {
             intervalControl.lifeLimited = intervalControl.lifeLimited ? 'T' : 'F';
@@ -3246,7 +3242,7 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
         });
     }
 
-    updateIntervalControlEnabled() {
+    updateIntervalControlEnabled() : void {
         setTimeout(() => {
             if (this.lookUpUIElementById && this.lookUpUIElementById.get("intervalControl")) {
                 let dataGrid = this.domain.intervalControlDataGrid.getGridInstance();
@@ -3263,7 +3259,7 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
         }, 0);
     }
 
-    intervalControlUpdated() {
+    intervalControlUpdated() : void {
         setTimeout(() => {
             if (this.itemMasterRecord.intervalControlledItem == 'F') {
                 this.itemMasterRecord.availableForMtbfReporting = 'F';
@@ -3273,7 +3269,7 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
         this.dataChanged();
     }
 
-    addIntervalControl() {
+    addIntervalControl() : void {
         if (this.domain.intervalControlListGridData.length < 2) {
             let item: GItemMasterIntControl = {
                 "controlType": 'Hours',
@@ -3298,7 +3294,7 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
         }
     }
 
-    deleteIntervalControl() {
+    deleteIntervalControl() : void {
         let dataGrid = this.domain.intervalControlDataGrid.getGridInstance();
         let data = dataGrid.getSelectedRowsData();
         if (data && data.length > 0) {
@@ -3373,7 +3369,7 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
         ];
     }
 
-    cleanup(eventType, transitionInfo?) {
+    cleanup(eventType, transitionInfo?) : boolean {
         $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":

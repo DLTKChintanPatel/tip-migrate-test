@@ -124,7 +124,7 @@ export class ItemMasterRelatedSegments extends ItemMasterCommonController implem
         }, 300);
     }
 
-    isRelSegmentActiveDisabled() {
+    isRelSegmentActiveDisabled() : boolean {
         return this.isDataModified || isObjectNullOrEmpty(this.domain.headerData);
     }
 
@@ -297,7 +297,7 @@ export class ItemMasterRelatedSegments extends ItemMasterCommonController implem
         return this.itemMasterRelatedSegmentsGridSetting;
     }
 
-    lookUpElementType(lang, elementType) {
+    lookUpElementType(lang, elementType) : string {
         let elementTypes = [
             {"id": 'checkbox', "name": lang.CHECK_BOX},
             {"id": 'date', "name": lang.DATE},
@@ -320,7 +320,7 @@ export class ItemMasterRelatedSegments extends ItemMasterCommonController implem
         return item ? item.name : null;
     }
 
-    lookUpFormData(lang, formData) {
+    lookUpFormData(lang, formData) : string {
         let elementTypes = [
             {"id": 'O', "name": lang.DATA_ONLY},
             {"id": 'H', "name": lang.MAINTAIN_MAXIMUM},
@@ -382,12 +382,6 @@ export class ItemMasterRelatedSegments extends ItemMasterCommonController implem
                 "caption": lang['INTERVAL_HOURS'],
                 "cellTemplate": "intervalHoursViewTemplate",
                 "editCellTemplate": "intervalHoursEditTemplate",
-                // (container, options) => {
-                //         if (!this.active || (options.data.segmentStyleHours != 'T' && options.data.segmentStyleHours != true)) {
-                //             container.addClass('readonly');
-                //         }
-                //         container.append(`${options.data.intervalHours}`);
-                //     }
             },
             {
                 "alignment": 'center',

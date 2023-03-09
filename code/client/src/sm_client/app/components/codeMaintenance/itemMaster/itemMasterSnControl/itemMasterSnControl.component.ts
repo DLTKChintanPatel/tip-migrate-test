@@ -66,10 +66,10 @@ export class ItemMasterSnControl extends ItemMasterCommonController implements O
     }
 
     makeValidFloatingPointData(a, b, c) {
-
+        ///need to ask Samiul Bhai
     }
 
-    loadDataOnScreen() {
+    loadDataOnScreen() : void {
         let self = this;
         this.dataLoading = true;
         this.itemMasterRecord = this.domain.modifiedItemMasterRecord ? lodash.cloneDeep(this.domain.modifiedItemMasterRecord) : lodash.cloneDeep(this.domain.currentSelectedRecord);
@@ -79,7 +79,7 @@ export class ItemMasterSnControl extends ItemMasterCommonController implements O
         }, 300);
     }
 
-    manageScreenAccess() {
+    manageScreenAccess() : void {
         this.isScreenReadOnly = false;
         this.domain.saveDataDisable = !this.domain.modifiedItemMasterRecord;
         if (this.domain.accessType != "E" || (this.itemMasterRecord && (this.itemMasterRecord.businessUnit != this.userData.businessUnit || this.itemMasterRecord.RStatus != "A"))) {
@@ -99,7 +99,7 @@ export class ItemMasterSnControl extends ItemMasterCommonController implements O
         return property == "T";
     }
 
-    updateDomainItemMasterObjectOnTabChange() {
+    updateDomainItemMasterObjectOnTabChange() : void {
         if (this.itemMasterRecord) {
             if (this.isDataModified && !this.isScreenReadOnly) {
                 this.domain.modifiedItemMasterRecord = this.itemMasterRecord;
@@ -109,7 +109,7 @@ export class ItemMasterSnControl extends ItemMasterCommonController implements O
         }
     }
 
-    dataChanged() {
+    dataChanged() : void {
         if (!this.dataLoading && !this.isScreenReadOnly) {
             this.isDataModified = true;
             this.domain.saveDataDisable = false;
@@ -118,19 +118,19 @@ export class ItemMasterSnControl extends ItemMasterCommonController implements O
         }
     }
 
-    promptCustSnInforChanged() {
+    promptCustSnInforChanged() : void {
         if (this.itemMasterRecord.promptCustSnInfo == "F") {
             this.itemMasterRecord.allowQtyGreaterThanOne = 'F';
         }
     }
 
-    lowerLevelConfigChanged() {
+    lowerLevelConfigChanged() : void {
         if (this.itemMasterRecord.allowDupLlForAQty == "F") {
             this.itemMasterRecord.allowDupLlForQty = null;
         }
     }
 
-    openPartFind() {
+    openPartFind() : void {
         if (this.isScreenReadOnly || this.itemMasterRecord.serialNumberUniqueness != 'F') {
             return;
         }
@@ -142,7 +142,7 @@ export class ItemMasterSnControl extends ItemMasterCommonController implements O
         }, 0);
     }
 
-    partNumberFindFormGridClickOK(rowData) {
+    partNumberFindFormGridClickOK(rowData) : void {
         if (rowData && rowData[0].partNumber && rowData[0].partNumber == this.itemMasterRecord.partNumber) {
             this.itemMasterRecord.partFamily = rowData[0].partNumber;
             this.itemMasterRecord.patternNumber = rowData[0].patternNumber;
@@ -165,7 +165,7 @@ export class ItemMasterSnControl extends ItemMasterCommonController implements O
         }
     }
 
-    handleSavingErrors(arg) {
+    handleSavingErrors(arg) : void {
         if (arg) {
             if (arg.includes("PART_FAMILY")) {
                 setTimeout(function () {

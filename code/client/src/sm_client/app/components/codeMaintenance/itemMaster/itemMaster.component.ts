@@ -44,6 +44,9 @@ import {GItemMaster} from "../../../common/dataservice/domain/gItemMaster.model"
 import {GetItemMasterQueryResponseObject} from "../../../common/dataservice/dto/getItemMasterQueryResponseObject.model";
 import {TipInfoDrilldownComponent} from "../../common/tipInfoDrilldown/tipInfoDrilldown.component";
 import {LazyLoadedChildHelper} from "../../../sharedTools/LazyLoadedChildHelper";
+import {Observable, Observer, Subscription} from "rxjs";
+import {BaseDTO} from "../../../common/dataservice/dto/baseDTO.model";
+import {LowerLevelListResponseDTO} from "../../../common/dataservice/dto/lowerLevelListResponseDTO.model";
 
 interface ExtendedGItemMaster extends Omit<GItemMaster, "dateModified" | "hostLastImportDate"> {
     dateModified?: string,
@@ -249,7 +252,7 @@ export class ItemMaster extends ItemMasterCommonController implements OnInit, On
         return this.domain.saveDataDisable;
     }
 
-    isSaveCancelDisabled() {
+    isSaveCancelDisabled() : boolean {
         return isObjectNullOrEmpty(this.domain.headerData) || this.checkSaveDataFlag();
     }
 
@@ -258,11 +261,11 @@ export class ItemMaster extends ItemMasterCommonController implements OnInit, On
         this.navToTab('app.itemmaster.itemmasterpartnumber');
     }
 
-    showHoldButton() {
+    showHoldButton() : boolean {
         return (!this.domain.recordCreationInProcess && !isObjectNullOrEmpty(this.domain.currentSelectedRecord) && this.domain.currentSelectedRecord.partIsOnHold == 'F');
     }
 
-    showReleaseButton() {
+    showReleaseButton() : boolean {
         return (!this.domain.recordCreationInProcess && !isObjectNullOrEmpty(this.domain.currentSelectedRecord) && this.domain.currentSelectedRecord.partIsOnHold == 'T');
     }
 
@@ -634,7 +637,7 @@ export class ItemMaster extends ItemMasterCommonController implements OnInit, On
     }
 
     checkSpecialCharsInSerialNumber(serialNumberProperty, specialChar, record): boolean {
-        return !!(record[serialNumberProperty] && record[serialNumberProperty].includes(specialChar));
+        return (record[serialNumberProperty] && record[serialNumberProperty].includes(specialChar));
     }
 
     //Hold Release code
@@ -724,7 +727,7 @@ export class ItemMaster extends ItemMasterCommonController implements OnInit, On
         }
     }
 
-    openItemMasterRecordHoldModal(data, isScreenReadOnly) {
+    openItemMasterRecordHoldModal(data, isScreenReadOnly) : void {
         if (data) {
             this.currentHoldRecord = {};
             showModal(this.itemMasterControlHoldModal.nativeElement);

@@ -229,7 +229,7 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
     }
 
     /** Save UI layout configuration into the database */
-    saveConfiguration() {
+    saveConfiguration() : void {
         if (!this.itemmasteruiconfigdomain.securityGroup) {
             return;
         }
@@ -424,7 +424,7 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
         }
     }
 
-    performQuery() {
+    performQuery() : void {
         let params: GetItemMasterQueryRequestDTO = {
             ...this.domain.queryData
         };
@@ -460,7 +460,7 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
         });
     }
 
-    closeWarning() {
+    closeWarning() : void {
         this.domain.clear();
         this.domain.originalGridData = this.itemMasterdata.itemMasterList;
         this.domain.newQueryExecuted = true;
@@ -469,7 +469,7 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
         this.navToTab('app.itemmaster.itemmasterlist');
     }
 
-    convertCheckBoxToValues(queryParam) {
+    convertCheckBoxToValues(queryParam) : void {
         queryParam.partIsOnHold = (this.domain.queryData.partIsOnHold == true || this.domain.queryData.partIsOnHold == false) ? ((this.domain.queryData.partIsOnHold == true) ? "T" : "F") : undefined;
         queryParam.allowSnSpecialChars = (this.domain.queryData.allowSnSpecialChars == true || this.domain.queryData.allowSnSpecialChars == false) ? ((this.domain.queryData.allowSnSpecialChars == true) ? "T" : "F") : undefined;
         queryParam.traceBySerialNumber = (this.domain.queryData.traceBySerialNumber == true || this.domain.queryData.traceBySerialNumber == false) ? ((this.domain.queryData.traceBySerialNumber == true) ? "T" : "F") : undefined;
@@ -527,12 +527,12 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
         queryParam.queryLbu = this.domain.queryData.usingChildren;
     }
 
-    clear() {
+    clear() : void {
         this.initializeVariables();
     }
 
     /* initUISortingOptions sets the bootstrap ui-sortable options. these allow ui fields to be dragged and dropped. */
-    initUISortingOptions() {
+    initUISortingOptions() : void {
         this.sortableOptionsAdminDrawer = this.getCommonSortableOptionsProperties();
         this.sortableOptionsGeneralView = this.getCommonSortableOptionsProperties();
         this.sortableOptionsRevisionView = this.getCommonSortableOptionsProperties();
@@ -608,7 +608,7 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
         };
     }
 
-    updateViews() {
+    updateViews() : void {
         $log.info('updateViews');
         let combinedArrayOfAllSection = [this.generalView, this.revisionView, this.durationView, this.traceView, this.extraView, this.temperatureControlView, this.riPlanningView, this.softwareTypeView, this.itemTypeView, this.prvntWoCloseView, this.exportView, this.snControlView, this.adminDrawerView];
         combinedArrayOfAllSection.forEach(view => uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(view));
@@ -616,7 +616,7 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
     }
 
     /**Set screen in view only mode */
-    setScreenViewOnly(canEditThisStatus) {
+    setScreenViewOnly(canEditThisStatus) : void {
         let combinedArrayOfAllSection = [this.generalView, this.revisionView, this.durationView, this.traceView, this.extraView, this.temperatureControlView, this.riPlanningView, this.softwareTypeView, this.itemTypeView, this.prvntWoCloseView, this.exportView, this.snControlView, this.adminDrawerView];
         uiLayoutUtils.setScreenViewOnly(combinedArrayOfAllSection);
     }
@@ -702,34 +702,34 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
         });
     }
 
-    manageScreenAccess() {
+    manageScreenAccess() : void {
         this.isScreenReadOnly = this.isFromUIConfig;
     }
 
     /**Prepare for Nc Type setup. This function will be called only if user is coming from NC Type setup */
-    uiConfigSetup() {
+    uiConfigSetup() : void {
         this.activateTypeCodeSetup();
         this.assignTypeCodeChangeEvent();
     }
 
     /**When user click on validation icons for UiConfig setup, it doesn't update the actual value in UiConfig object. So we have to manualy update the UiConfig in domain object */
-    updateUiConfig() {
+    updateUiConfig() : void {
         this.domain.dispatchEvent('ITEM_MASTER_UI_CONFIG_EDITED');
     }
 
     /**Set typeCodeSetup to true for each element so that user can value validationType icons such as lock,validate, lookup... */
-    activateTypeCodeSetup() {
+    activateTypeCodeSetup() : void {
         let combinedArrayOfAllSection = [this.generalView, this.revisionView, this.durationView, this.traceView, this.extraView, this.temperatureControlView, this.riPlanningView, this.softwareTypeView, this.itemTypeView, this.prvntWoCloseView, this.exportView, this.snControlView, this.adminDrawerView];
         uiLayoutUtils.activateTypeCodeSetup(combinedArrayOfAllSection);
     }
 
     /**Assign typeCodeChange event so the when user click on validation icons, we can update the uiConfig in domain. Somehow two way binding doesn't work*/
-    assignTypeCodeChangeEvent() {
+    assignTypeCodeChangeEvent() : void {
         let combinedArrayOfAllSection = [this.generalView, this.revisionView, this.durationView, this.traceView, this.extraView, this.temperatureControlView, this.riPlanningView, this.softwareTypeView, this.itemTypeView, this.prvntWoCloseView, this.exportView, this.snControlView, this.adminDrawerView];
         uiLayoutUtils.assignTypeCodeChangeEvent(combinedArrayOfAllSection, this.updateUiConfig);
     }
 
-    defaultUiFields() {
+    defaultUiFields() : void {
         this.adminDrawerView = [];
         this.generalView = [{
             "id": "partNumber",
@@ -2833,7 +2833,7 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
         }
     }
 
-    openPartFind() {
+    openPartFind() : void {
         setTimeout(() => {
             this.partNumberFindForm.loadComponent().then(component => {
                 component.showFindForm();
@@ -2841,13 +2841,13 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
         }, 0);
     }
 
-    partNumberFindFormGridClickOK(rowData) {
+    partNumberFindFormGridClickOK(rowData) : void {
         if (rowData && rowData[0].partNumber) {
             this.domain.queryData.partFamily = rowData[0].partNumber;
         }
     }
 
-    openProdGroupFindForm() {
+    openProdGroupFindForm() : void {
         setTimeout(() => {
             this.productGroupFindForm.loadComponent().then(component => {
                 component.showFindForm();
@@ -2855,13 +2855,13 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
         }, 0);
     }
 
-    productGroupFindFormGridClickOK(selectedRow) {
+    productGroupFindFormGridClickOK(selectedRow) : void {
         if (selectedRow && selectedRow[0].productGroup) {
             this.domain.queryData.prodGroup = selectedRow[0].productGroup;
         }
     }
 
-    openProductSubGroupFindForm() {
+    openProductSubGroupFindForm() : void {
         setTimeout(() => {
             this.productSubGroupFindForm.loadComponent().then(component => {
                 component.showFindForm();
@@ -2869,13 +2869,13 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
         }, 0);
     }
 
-    productSubGroupFindFormGridClickOK(selectedRow) {
+    productSubGroupFindFormGridClickOK(selectedRow) : void {
         if (selectedRow && selectedRow[0].productSubgroup) {
             this.domain.queryData.productSubgroup = selectedRow[0].productSubgroup;
         }
     }
 
-    openRouteFindForm() {
+    openRouteFindForm() : void {
         setTimeout(() => {
             this.routeCodeFindForm.loadComponent().then(component => {
                 component.showFindForm();
@@ -2883,13 +2883,13 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
         }, 0);
     }
 
-    routeCodeFindFormGridClickOK(selectedRow) {
+    routeCodeFindFormGridClickOK(selectedRow) : void {
         if (selectedRow) {
             this.domain.queryData.routeCodeSn = selectedRow.routeCode;
         }
     }
 
-    openPartGroupForm() {
+    openPartGroupForm() : void {
         setTimeout(() => {
             this.partGroupFindForm.loadComponent().then(component => {
                 component.showFindForm();
@@ -2897,13 +2897,13 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
         }, 0);
     }
 
-    partGroupFindFormGridClickOK(selectedRow) {
+    partGroupFindFormGridClickOK(selectedRow) : void {
         if (selectedRow && selectedRow[0].partGroup) {
             this.domain.queryData.partGroup = selectedRow[0].partGroup;
         }
     }
 
-    openFactoryForm() {
+    openFactoryForm() : void {
         setTimeout(() => {
             this.factoryFindForm.loadComponent().then(component => {
                 component.showFindForm();
@@ -2911,13 +2911,13 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
         }, 0);
     }
 
-    factoryFindFormGridClickOK(selectedRow) {
+    factoryFindFormGridClickOK(selectedRow) : void {
         if (selectedRow && selectedRow[0].factoryCode) {
             this.domain.queryData.factoryCode = selectedRow[0].factoryCode;
         }
     }
 
-    openCommodityCodeFindForm() {
+    openCommodityCodeFindForm() : void {
         setTimeout(() => {
             this.commodityFindForm.loadComponent().then(component => {
                 component.showFindForm();
@@ -2925,13 +2925,13 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
         }, 0);
     }
 
-    commodityFindFormGridClickOK(selectedRow) {
+    commodityFindFormGridClickOK(selectedRow) : void {
         if (selectedRow && selectedRow[0].commRefNum) {
             this.domain.queryData.commRefNum = selectedRow[0].commRefNum;
         }
     }
 
-    openPartCriticalityForm() {
+    openPartCriticalityForm() : void {
         setTimeout(() => {
             this.partCriticalityFindForm.loadComponent().then(component => {
                 component.showFindForm();
@@ -2939,13 +2939,13 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
         }, 0);
     }
 
-    partCriticalityFindFormGridClickOK(selectedRow) {
+    partCriticalityFindFormGridClickOK(selectedRow) : void {
         if (selectedRow && selectedRow.partCriticalityCode) {
             this.domain.queryData.partCriticalityCode = selectedRow.partCriticalityCode;
         }
     }
 
-    openDataSegmentFindForm() {
+    openDataSegmentFindForm() : void {
         setTimeout(() => {
             let params = {
                 "appliesTo": 'fleetManagement'
@@ -2956,7 +2956,7 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
         }, 0);
     }
 
-    dataSegmentFindFormGridClickOK(rows) {
+    dataSegmentFindFormGridClickOK(rows) : void {
         if (rows && rows.length > 0) {
             rows.forEach(row => {
                 this.domain.queryData.segmentName = row.label;

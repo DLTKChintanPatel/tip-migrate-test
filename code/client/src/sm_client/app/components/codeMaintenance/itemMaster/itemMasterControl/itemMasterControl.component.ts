@@ -342,7 +342,7 @@ export class ItemMasterControl extends ItemMasterCommonController implements OnI
         return this.auditTrailGridSetting;
     }
 
-    loadAuditMemoText(currentSelectedRowKeys) {
+    loadAuditMemoText(currentSelectedRowKeys) : void {
         if (currentSelectedRowKeys && currentSelectedRowKeys[0]) {
             let memoRequestDto: MemoRequestDTO = {
                 "moduleType": "G",
@@ -461,15 +461,15 @@ export class ItemMasterControl extends ItemMasterCommonController implements OnI
         return columns;
     }
 
-    drilldownRevisedBy() {
+    drilldownRevisedBy() : void {
         this.showInfoDrilldownFrom(this.currentAuditRecord.whoModified, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
     }
 
-    drilldownHeldBy() {
+    drilldownHeldBy() : void {
         this.showInfoDrilldownFrom(this.currentAuditRecord.whoHeld, this.vari[0].HELD_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
     }
 
-    drilldownReleasedBy() {
+    drilldownReleasedBy() : void {
         this.showInfoDrilldownFrom(this.currentAuditRecord.whoReleased, this.vari[0].RELEASED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
     }
 

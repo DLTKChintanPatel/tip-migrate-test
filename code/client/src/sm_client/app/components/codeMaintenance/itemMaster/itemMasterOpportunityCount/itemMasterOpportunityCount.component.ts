@@ -130,7 +130,7 @@ export class ItemMasterOpportunityCount extends ItemMasterCommonController imple
         this.opportunityCountListGridConfig = this.listGetGridConfig();
     }
 
-    loadDataOnScreen() {
+    loadDataOnScreen() : void {
         let self = this;
         this.dataLoading = true;
         this.itemMasterRecord = this.domain.modifiedItemMasterRecord ? lodash.cloneDeep(this.domain.modifiedItemMasterRecord) : lodash.cloneDeep(this.domain.currentSelectedRecord);
@@ -143,7 +143,7 @@ export class ItemMasterOpportunityCount extends ItemMasterCommonController imple
         }, 300);
     }
 
-    manageScreenAccess() {
+    manageScreenAccess() : void {
         this.isScreenReadOnly = false;
         this.gridCanEdit = true;
         this.domain.saveDataDisable = !this.domain.modifiedItemMasterRecord;
@@ -162,7 +162,7 @@ export class ItemMasterOpportunityCount extends ItemMasterCommonController imple
         }
     }
 
-    loadOpportunityCountData() {
+    loadOpportunityCountData() : void {
         let params: GetPnToOpeationRelListRequestDTO = {
             "businessUnit": this.itemMasterRecord.businessUnit,
             "partNumber": this.itemMasterRecord.partNumber
@@ -177,7 +177,7 @@ export class ItemMasterOpportunityCount extends ItemMasterCommonController imple
         });
     }
 
-    listGetGridConfig() {
+    listGetGridConfig() : TipGridConfig<GPnToOperation> {
         let gridConfig = GridComponent.getGridDefaultConfig(this.opportunityCountListGridContainer);
         gridConfig.columns = this.itemMasterOpportunityCountService.getOpportunityCountListGridColumns(this.vari[0]);
         gridConfig.columnAutoWidth = true;
@@ -300,7 +300,7 @@ export class ItemMasterOpportunityCount extends ItemMasterCommonController imple
         this.dataChanged();
     }
 
-    columnValueChanged(e, fieldName) {
+    columnValueChanged(e, fieldName) : void {
         e.editorOptions.onValueChanged = (args) => {
             $log.info('onValueChanged', args);
             e.row.data[fieldName] = args.value;
@@ -309,19 +309,19 @@ export class ItemMasterOpportunityCount extends ItemMasterCommonController imple
         };
     }
 
-    dataChanged() {
+    dataChanged() : void {
         if (!this.dataLoading && !this.isScreenReadOnly) {
             this.isDataModified = true;
         }
     }
 
-    cancelChange() {
+    cancelChange() : void {
         this.opportunityCountList = lodash.cloneDeep(this.orignalGridData);
         this.dataGrid.getGridInstance().refresh();
         this.isDataModified = false;
     }
 
-    addRow() {
+    addRow() : void {
         let row: GPnToOperation = {
             "gpnToOperationPk": 0,
             "processCode": "",
@@ -414,16 +414,6 @@ export class ItemMasterOpportunityCount extends ItemMasterCommonController imple
         }
     }
 
-    focusCell(dataField): void {
-        let dataGrid = this.dataGrid.getGridInstance();
-        let selectedRow = dataGrid.getSelectedRowsData()[0];
-        if (selectedRow && dataField) {
-            let rIndex = dataGrid.getRowIndexByKey(selectedRow);
-            dataGrid.focus(dataGrid.getCellElement(rIndex, dataField));
-            this.focusId = "";
-        }
-    }
-
     deleteRow(row, defer, e): void {
         if (row) {
             let params: CreateOrUpdateOpportunityCountRequestDTO = {
@@ -450,7 +440,7 @@ export class ItemMasterOpportunityCount extends ItemMasterCommonController imple
     }
 
     //Find Form Start
-    openGridProcessCodeFindForm(index) {
+    openGridProcessCodeFindForm(index) : void {
         let datagrid = this.dataGrid.getGridInstance();
         this.gridDataKey = datagrid.getKeyByRowIndex(index);
         if (this.gridDataKey.isNew) {
@@ -462,14 +452,14 @@ export class ItemMasterOpportunityCount extends ItemMasterCommonController imple
         }
     }
 
-    processCodeFindFormGridClickOK(data) {
+    processCodeFindFormGridClickOK(data) : void {
         if (data && data[0].processCode) {
             this.gridDataKey.processCode = data[0].processCode;
             this.dataChanged();
         }
     }
 
-    openGridOperationCodeFindForm(index) {
+    openGridOperationCodeFindForm(index) : void {
         let datagrid = this.dataGrid.getGridInstance();
         this.gridDataKey = datagrid.getKeyByRowIndex(index);
         if (this.gridDataKey.isNew) {
@@ -482,14 +472,14 @@ export class ItemMasterOpportunityCount extends ItemMasterCommonController imple
         }
     }
 
-    selectOperationFind(data) {
+    selectOperationFind(data) : void {
         if (data && data[0] && data[0].operationCode) {
             this.gridDataKey.operationCode = data[0].operationCode;
             this.dataChanged();
         }
     }
 
-    openLoginIdForm(index) {
+    openLoginIdForm(index) : void {
         let datagrid = this.dataGrid.getGridInstance();
         this.gridDataKey = datagrid.getKeyByRowIndex(index);
         setTimeout(() => {
@@ -499,7 +489,7 @@ export class ItemMasterOpportunityCount extends ItemMasterCommonController imple
         }, 0);
     }
 
-    loginIdFindFormGridClickOK(data) {
+    loginIdFindFormGridClickOK(data) : void {
         if (data && data[0].loginId) {
             this.gridDataKey.emailTo = data[0].loginId;
             this.gridDataKey.isModified = true;
@@ -507,7 +497,7 @@ export class ItemMasterOpportunityCount extends ItemMasterCommonController imple
         }
     }
 
-    cleanup(eventType, transitionInfo?) {
+    cleanup(eventType, transitionInfo?) : boolean {
         $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":

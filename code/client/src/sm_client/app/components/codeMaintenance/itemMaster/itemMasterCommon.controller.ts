@@ -59,7 +59,7 @@ export class ItemMasterCommonController extends BaseComponentController {
         this.domain.dispatchEvent('RECORD_CHANGED_OR_SAVED_OR_CANCELED');
     }
 
-    openCurrentRecordModal(data, isScreenReadOnly) {
+    openCurrentRecordModal(data, isScreenReadOnly) : void {
         if (data) {
             this.domain.dispatchEvent("OPEN_HOLD_MODAL", {gItemMasterHold: data, isScreenReadOnly: isScreenReadOnly});
         }
