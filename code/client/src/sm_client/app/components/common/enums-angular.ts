@@ -202,6 +202,10 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
     PREVENTION_CONTROL_LIST_GRID_CONTAINER = 'preventionControlListGridContainer',
     PREVENTION_CONTROL_LIST_GENERIC_NAME = 'preventionControlListGenericName',
 
+   //FME Action Grid
+   FME_ACTION_HISTORY_GRID_CONTAINER = "fmeActionHistoryGridContainer",
+   FME_ACTION_HISTORY_GENERIC_NAME = "fmeActionHistoryGenericName",
+
     // CH -> Environment List Grid
     ENVIRONMENT_GRID_CONTAINER = 'environmentGridContainer',
     ENVIRONMENT_GRID_GENERIC_NAME = 'environmentGridGenericName',
