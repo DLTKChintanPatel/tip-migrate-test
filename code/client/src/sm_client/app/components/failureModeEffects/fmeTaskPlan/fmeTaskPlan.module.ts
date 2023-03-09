@@ -12,6 +12,7 @@ import { DetectionControlFindFormModule } from "../../common/findFormAngular/det
 import { PreventionControlFindFormModule } from "../../common/findFormAngular/preventionControlFindForm/preventionControlFindForm.module";
 import { FailureModeFindFormModule } from "../../common/findFormAngular/failureModeFindForm/failureModeFindForm.module";
 import { ReassigneeFindFormModule } from "../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.module";
+import { DxTextBoxModule } from "devextreme-angular";
 
 @NgModule({
     imports: [
@@ -28,6 +29,7 @@ import { ReassigneeFindFormModule } from "../../common/findFormAngular/reassigne
         PreventionControlFindFormModule,
         FailureModeFindFormModule,
         ReassigneeFindFormModule,
+        DxTextBoxModule,
     ],
     declarations: [FmeTaskPlanComponent]
 })
