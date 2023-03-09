@@ -86,6 +86,7 @@ import { TCMInventorySaveOrUpdateRequestDTO } from "../../common/dataservice/dto
 import { TraceableConfigurationLotCodeRequestDTO } from "../../common/dataservice/dto/traceableConfigurationLotCodeRequestDTO.model";
 import { UpperLowerPartRevRequestDTO } from "../../common/dataservice/dto/upperLowerPartRevRequestDTO.model";
 import { ValidateAllRecordAssetElementDataRequestDTO } from "../../common/dataservice/dto/validateAllRecordAssetElementDataRequestDTO.model";
+import { GetWorkOrderOperationStepsForMassUpdateRequestDTO } from "../../common/dataservice/dto/getWorkOrderOperationStepsForMassUpdateRequestDTO.model";
 
 @Injectable({
     providedIn: "root"
@@ -556,6 +557,62 @@ export class ShopFloorExecutionService {
 
     getSFSessionVars(params: UserSettingsRequestDTO) {
         return this.angularDataService.getSFSessionVars(params).pipe(map(response => response.body));
+    }
+
+    changeWorkOrderStatusToWIPIfRel(params: GetWorkOrderOperationStepsForMassUpdateRequestDTO) {
+        return this.angularDataService.changeWorkOrderStatusToWIPIfRel(params).pipe(map(response => response.body));
+    }
+    
+    getTimeLapseNonSerializedBatchSelectGridColumns(lang: Map<string, string>): TipGridColumn[] {
+        return [
+            {
+                "alignment": "center",
+                "dataField": 'status',
+                "caption":   lang["BATCH_STATUS"]
+            },
+            {
+                "alignment": "center",
+                "dataField": 'startDateTime',
+                "dataType":  'datetime',
+                "caption":   lang["START_DATE_TIME"]
+            },
+            {
+                "alignment": "center",
+                "dataField": 'quantity',
+                "caption":   lang["QUANTITY"]
+            },
+            {
+                "alignment": "center",
+                "dataField": 'batchNumber',
+                "caption":   lang["BATCH_NO"]
+            }
+        ];
+    }
+
+    getTimeLapseSerializedBatchSelectGridColumns(lang: Map<string, string>): TipGridColumn[] {
+        return [
+            {
+                "alignment": "center",
+                "dataField": 'status',
+                "caption":   lang["BATCH_STATUS"]
+            },
+            {
+                "alignment": "center",
+                "dataField": 'startDateTime',
+                "dataType":  'datetime',
+                "caption":   lang["START_DATE_TIME"]
+            },
+            {
+                "alignment": "center",
+                "dataField": 'serialNumber',
+                "caption":   lang["SERIAL_NUMBER"]
+            },
+            {
+                "alignment": "center",
+                "dataField": 'batchNumber',
+                "caption":   lang["BATCH_NO"]
+            }
+        ];
     }
 
     getShopDataCollectionGridColumns(lang: Map<string, string>): TipGridColumn[]  {
@@ -1611,8 +1668,8 @@ export class ShopFloorExecutionService {
         return "";
     }
 
-    getTimeLapseCompletionGridColumns(lang: Map<string, string>) {
-        var columns = [
+    getTimeLapseCompletionGridColumns(lang: Map<string, string>): TipGridColumn[] {
+        var columns: TipGridColumn[] = [
             {
                 "alignment": 'center',
                 "dataField": 'operationCode',
@@ -1669,8 +1726,8 @@ export class ShopFloorExecutionService {
         return columns;
     }
 
-    getTimeLapseCommencementGridColumns(lang: Map<string, string>) {
-        var columns = [
+    getTimeLapseCommencementGridColumns(lang: Map<string, string>): TipGridColumn[] {
+        var columns: TipGridColumn[] = [
             {
                 "alignment": 'center',
                 "dataField": 'operationCode',

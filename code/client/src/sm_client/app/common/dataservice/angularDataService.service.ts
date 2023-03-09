@@ -2344,6 +2344,7 @@ import { SecGrpToApprRelListResponseDTO } from './dto/secGrpToApprRelListRespons
 import { SecGrpToApprRelSaveRequestDTO } from './dto/secGrpToApprRelSaveRequestDTO.model';
 import { SecGrpToAmTypeRelResponseDTO } from './dto/secGrpToAmTypeRelResponseDTO.model';
 import { SecGrpToAmTypeRelSaveRequestDTO } from './dto/secGrpToAmTypeRelSaveRequestDTO.model';
+import { CustomElementGetSaveDataForMultipleStepsResponseDTO } from './dto/customElementGetSaveDataForMultipleStepsResponseDTO.model';
 
 
 const HTTP = new WeakMap();
@@ -9213,7 +9214,7 @@ export class AngularDataService {
     }
 
     getSavedElementDataForMultipleSn(params: CustomElementGetSaveDataForMultipleStepsRequestDTO) {
-        return this.doPut<CustomElementGetSaveDataForMultipleStepsRequestDTO>('sn/dataCapture/getSavedDataForMultipleSteps', params);
+        return this.doPut<CustomElementGetSaveDataForMultipleStepsResponseDTO>('sn/dataCapture/getSavedDataForMultipleSteps', params);
     }
 
     saveSfeGroupNotes(params: SaveSfeGroupNotesRequestDTO) {

@@ -50,3 +50,11 @@ export const QEBase: TipLanguageElementType[] = [
         "display": "LOT_CODE"
     }
   ];
+
+  
+export enum GROUP_MANAGEMENT_VALIDATION {
+    NOT_STARTED = "not started",
+    COMPLETED = "completed",
+    FAILED = "failed",
+    DATA_SEGMENT_VALIDATION_FAILED = "failedWithDataSegment"
+  }

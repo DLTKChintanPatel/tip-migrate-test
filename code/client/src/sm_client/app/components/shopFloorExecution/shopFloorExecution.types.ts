@@ -19,6 +19,7 @@ import { MachineRetrievalMethods } from "./shopFloorExecution.enums";
 import { SnTransactMaterialGridDataDTO } from "../../common/dataservice/dto/snTransactMaterialGridDataDTO.model";
 import { GLotTransactMaterialGridDataDTO } from "../../common/dataservice/dto/gLotTransactMaterialGridDataDTO.model";
 import { SfeBatchRecords } from "../../common/dataservice/domain/sfeBatchRecords.model";
+import { TimeLapseOperationDataRowDTO } from "../../common/dataservice/dto/timeLapseOperationDataRowDTO.model";
 
 export type SfeListInfo<T> = {
     "queryType"?: string,
@@ -49,6 +50,10 @@ export type ListQueryType = {
 
 export interface ShopFloorWorkOrderStep extends WorkOrderOperationsResponseDTO {
     
+}
+
+export interface SfeTimeLapseOperationDataRowDTO extends TimeLapseOperationDataRowDTO {
+    completionDate?: Date;
 }
 
 export interface ShopFloorOperationInfo {

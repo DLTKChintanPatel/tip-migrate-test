@@ -6,7 +6,7 @@ import lodash from "lodash";
 import $log from 'hlog';
 import { SfeClock } from "../../common/dataservice/domain/sfeClock.model";
 import { TipQaUiElement } from "../tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
-import { SfeListInfo, ListQueryType, ShopFloorWorkOrderStep, ShopFloorOperationInfo, ShopFloorWorkOrderItem, GroupManagementCompletionStatus, TimeLapseGridFetchInfo } from "./shopFloorExecution.types";
+import { SfeListInfo, ListQueryType, ShopFloorWorkOrderStep, ShopFloorOperationInfo, ShopFloorWorkOrderItem, GroupManagementCompletionStatus, TimeLapseGridFetchInfo, OpCritRequiredToolsExtended } from "./shopFloorExecution.types";
 import { BasicDropdownElement } from "../../types/tipBasicTypes";
 import { TipGridDataSource } from "../tipBasicComponents/grid/gridDataSource.util";
 import { GridHelper } from "../tipBasicComponents/grid/gridHelper.util";
@@ -40,6 +40,10 @@ import { CustomElementGetResponseDTO } from "../../common/dataservice/dto/custom
 import { SFEInstructionDataResponseDTO } from "../../common/dataservice/dto/sFEInstructionDataResponseDTO.model";
 import { SnAssetCustomData } from "../../common/dataservice/domain/snAssetCustomData.model";
 import { SFEClockOnValidationsResponseDTO } from "../../common/dataservice/dto/sfeClockOnValidationsResponseDTO.model";
+import { SFEToolUsageDTO } from "../../common/dataservice/dto/sFEToolUsageDTO.model";
+import { OpCodeSpecificSerializedGroupCreateInfoDTO } from "../../common/dataservice/dto/opCodeSpecificSerializedGroupCreateInfoDTO.model";
+import { StepCustomElementSaveDataDTO } from "../../common/dataservice/dto/stepCustomElementSaveDataDTO.model";
+import { SnCustomData } from "../../common/dataservice/domain/snCustomData.model";
 
 
 export type DmDomainEvents = "PROCESS_DM" | "BATCH_LOCKED" | "OP_STEP_READONLY_LOGIC_CHANGED" | "LOAD_OPERATIONS" 
@@ -224,6 +228,9 @@ export class ShopFloorExecutionDomain extends EventQueueService<DmDomainEvents,a
     totalBatchQty: number;
     timeLapseOperationBatchData: TimeLapseOperationDataForAllBatchesResponseDTO;
     timeLapseBatchSelectGridData: TimeLapseBatchSelectListRecordDTO[];
+    currentSelectedTimeLapseBatchRecords: TimeLapseBatchSelectListRecordDTO[];
+    timeLapseSerializedBatchSelectGridConfig: TipGridConfig<TimeLapseBatchSelectListRecordDTO>; 
+    timeLapseNonSerializedBatchSelectGridConfig: TipGridConfig<TimeLapseBatchSelectListRecordDTO>; 
     currentSelectedTimeLapseBatchRecord: TimeLapseBatchSelectListRecordDTO;
     isTimeLapseElementInStep: boolean;
     timeLapseElementIndex: number;
@@ -233,7 +240,7 @@ export class ShopFloorExecutionDomain extends EventQueueService<DmDomainEvents,a
     recordAssetGroupsGridData: GUiAssetSpecData[];
     sfeInstEnableCustomDataCapture: boolean;
     customElementsAssociatedToTheGroupOp: CustomElementGetResponseDTO;
-    instructionDataList: Map<number, SFEInstructionDataResponseDTO>;
+    instructionDataList: SFEInstructionDataResponseDTO[];
     showSpecInstIdx: number;
     scrapQty: number;
     recordAssetSavedData: SnAssetCustomData[];
@@ -241,6 +248,31 @@ export class ShopFloorExecutionDomain extends EventQueueService<DmDomainEvents,a
     clockOnValidationResponseForOpCompletion: SFEClockOnValidationsResponseDTO;
     savedAttachmentGroupForCurrentOpStep: number;
     scrapStatusBySerial: Map<string, boolean>;
+    ClockOffCompletingSFEOP: boolean;
+    enableDefaultOperationCodeForNewTC: boolean;
+    defaultOperationCode: string;
+    promptWhenSNAssignTCCreateIsInited: boolean;
+    isFromPartialComplete: boolean;
+    isSerializedPartialComplete: boolean;
+    fromGroupManagement: boolean;
+    completeGroupRow: OperationStepBatchDTO;
+    selectedOps: string[];
+    tempSerialNumbers: string[];
+    tempAssignedSerialNumbers: string[];
+    serialsForExtendCheck: string[];
+    tempCompleteWitnessSerials: string[];
+    offClockOffWarn: boolean;
+    stepOrderChangeNotification: boolean;
+    isStepInfoListForGroupCreationWoSpecific: boolean;
+    timeLapseSerializedBatchPromptFirstLoad: boolean;
+    allShopToolsGridData: SFEToolUsageDTO[];
+    critReqToolListingData: OpCritRequiredToolsExtended[];
+    groupCreationStepsCandidateDetailInfo: OpCodeSpecificSerializedGroupCreateInfoDTO[];
+    saveElementDataForGroupManagment: StepCustomElementSaveDataDTO[];
+    customElementsInstDataFromDb: SnCustomData[];
+    workOrderHasBatch: Map<string, boolean>;
+    completeGroupListingData: OperationStepBatchDTO[];
+    timeLapseWarningResolveFunc: () => void;
     groupManagementCompleteBatchDeferred: (GroupManagementCompletionStatus) => void;
     singleStepCompletionPromise: (boolean) => void;
     
@@ -270,7 +302,6 @@ export class ShopFloorExecutionDomain extends EventQueueService<DmDomainEvents,a
     reassignFindFormSettings: any;
 
     allAttachmentBarComponents: TipAttachmentBarComponent[];
-    offClockOffWarn: boolean;
 
     constructor() {
         super();
