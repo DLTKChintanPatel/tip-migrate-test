@@ -49,6 +49,7 @@ interface InventoryRecordForTransactionOutResponse extends GetInventoryRecordFor
     isMaterialExpired?: boolean;
     transactionIn?: boolean;
     id?: number;
+    parentWorkOrder?: string;
 }
 
 interface IMInventoryTransactionRecord extends IMInventoryTransactionRecordDTO {
@@ -847,7 +848,7 @@ export class TcmTransactionInComponent extends BaseComponentController implement
                 row.id = this.nextId++;
                 let findIndex = clonedTransactionGridData.findIndex(transaction =>
                     transaction.inventoryItemNumber == row.inventoryItemNumber &&
-                    transaction.workOrder == row.workOrder &&
+                    transaction.parentWorkOrder == row.parentWorkOrder &&
                     transaction.partNumber == row.partNumber);
                 if (findIndex == -1) {
                     row.transactionIn = true;

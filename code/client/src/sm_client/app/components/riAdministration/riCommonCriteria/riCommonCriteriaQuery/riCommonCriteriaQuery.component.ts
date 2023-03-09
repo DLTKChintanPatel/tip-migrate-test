@@ -68,6 +68,7 @@ export class RiCommonCriteriaQuery extends RiCommonCriteriaCommonController impl
         }
 
         this.domain.setCurrentGridResults(this.domain.criteriaGridData);
+        this.domain.includeChildBu = false;
 	}
 	ngOnDestroy(): void {
 		super.onDestroy();
