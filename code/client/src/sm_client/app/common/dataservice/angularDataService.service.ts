@@ -2365,6 +2365,9 @@ import { SiRecordsRequestDTO } from './dto/siRecordsRequestDTO.model';
 import { SiRecordsResponseDTO } from './dto/siRecordsResponseDTO.model';
 import { SiCreateRequestDTO } from './dto/siCreateRequestDTO.model';
 import { SiCreateResponseDTO } from './dto/siCreateResponseDTO.model';
+import { RiMasterRequestDTO } from './dto/riMasterRequestDTO.model';
+import { RiMasterResponseDTO } from './dto/riMasterResponseDTO.model';
+import { SaveRiSubTierAssociationRequestDTO } from './dto/saveRiSubTierAssociationRequestDTO.model';
 
 
 const HTTP = new WeakMap();
@@ -10235,6 +10238,14 @@ export class AngularDataService {
 
     setSICreate(params: SiCreateRequestDTO) {
         return this.doPut<SiCreateResponseDTO>('Si/create', params);
+    }
+
+    getRiMaster(params: RiMasterRequestDTO) {
+        return this.doPut<RiMasterResponseDTO>('ri/getRiMaster', params);
+    }
+
+    saveRiSubTierAssociation(params: SaveRiSubTierAssociationRequestDTO) {
+        return this.doPut<BaseDTO>('ri/saveRiSubTierAssociation', params);
     }
 }
 

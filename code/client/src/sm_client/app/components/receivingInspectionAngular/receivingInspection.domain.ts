@@ -62,6 +62,7 @@ export class ReceivingInspectionDomain extends EventQueueService<ReceivingInspec
     skipMaster: any;
     initiationRecordsSavedLocally: boolean;
     skipLotParamsCashed: any;
+    associatedSubtiersIndices: any[];
   
     allSelectedListRows: any[];
     // Criteria Tab
