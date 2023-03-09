@@ -935,10 +935,6 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         return this.domain.quickQueryEntry;
     }
 
-    setQuickQueryEntry(val: boolean): void {
-        this.domain.quickQueryEntry = val;
-    }
-
     userCanViewPage(formAccess: any): boolean {
         // Only show if user has edit or view access to form, individual controllers should handle edit/viewonly functionality
         return (formAccess && (formAccess.accessType == 'E' || formAccess.accessType == 'V')) ? true : false;
@@ -1047,147 +1043,6 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         this.setupAttachBars(this.lowerLevelAttachSettings);
     }
 
-    qeQueryBegin(fromDashboard: boolean = false, dashboardParams: any = {}): void {
-        $log.info("qeQueryBegin");
-
-        if (this.domain.customElementsUpdated || this.domain.isBatchRecordEdited) {
-            this.showSaveCancelChangesWarningMessage();
-            return;
-        }
-        this.setQuickQueryEntry(true);
-        this.domain.selectedWorkOrderData = {};
-        this.domain.clearRevisionChangeWarningData();
-        this.QEValue = this.getQEValueForQuery(fromDashboard, dashboardParams);
-        this.domain.current.showRouteOperations = fromDashboard ? true : this.domain.current.showRouteOperations;
-        //clearing originalOperationGridData list to fix a bug.
-        //operations list would not clear when selecting a query with no operations
-        this.setOriginalOperationGridData();
-        if (this.QEValue || fromDashboard) {
-            // add item to the MRU list
-            this.addQEMRUEntry(this.QEValue);
-
-            // TODO what do we do when querying?
-            let params: QueryRequestDTO = {
-                "rStatus": 'A'
-            };
-            if (fromDashboard) {
-                params = {
-                    ...params,
-                    ...dashboardParams
-                };
-            }
-            let tempCondition: QueryConditionType = {};
-            let crit: QueryConditionType[] = [ tempCondition ];
-            let op = "2";
-            let curType = this.domain.getQueryType();
-            switch (this.domain.QEChoice) {
-                case "SN":
-                    params.queryType = "SFE_WO";
-                    tempCondition.columnValue = 178;
-                    tempCondition.operationValue = op;
-                    tempCondition.criteriaValue = [ this.QEValue ];
-                    if (curType !== "SFE_WO") {
-                        this.domain.setQueryType("SFE_WO");
-                        this.saveSessionVars();
-                    }
-                    break;
-                case "PN":
-                    params.queryType = "SFE_WO";
-                    // params.showRouteOperations = true;
-                    tempCondition.columnValue = 166;
-                    tempCondition.operationValue = op;
-                    tempCondition.criteriaValue = [ this.QEValue ];
-                    if (curType !== "SFE_WO") {
-                        this.domain.setQueryType("SFE_WO");
-                        this.saveSessionVars();
-                    }
-                    break;
-                case "LO":
-                    params.queryType = "SFE_TI";
-                    tempCondition.columnValue = 195;
-                    tempCondition.operationValue = op;
-                    tempCondition.criteriaValue = [ this.QEValue ];
-                    if (curType !== "SFE_TI") {
-                        this.domain.setQueryType("SFE_TI");
-                        this.saveSessionVars();
-                    }
-                    break;
-                case "NO":
-                    params.queryType = "SFE_TI";
-                    tempCondition.columnValue = 198;
-                    tempCondition.operationValue = op;
-                    tempCondition.criteriaValue = [ this.QEValue ];
-                    if (curType !== "SFE_TI") {
-                        this.domain.setQueryType("SFE_TI");
-                        this.saveSessionVars();
-                    }
-                    break;
-                case "WO":
-                    params.queryType = "SFE_WO";
-                    tempCondition.columnValue = 165;
-                    tempCondition.operationValue = op;
-                    tempCondition.criteriaValue = [ this.QEValue ];
-                    if (curType !== "SFE_WO") {
-                        this.domain.setQueryType("SFE_WO");
-                        this.saveSessionVars();
-                    }
-                    break;
-                case 'PLN':
-                    params.queryType = 'SFE_WO';
-                    tempCondition.columnValue = 832;
-                    tempCondition.operationValue = op;
-                    tempCondition.criteriaValue = [ this.QEValue ];
-                    if ('SFE_WO' !== curType) {
-                        this.domain.setQueryType('SFE_WO');
-                        this.saveSessionVars();
-                    } break;
-
-                case 'PLR':
-                    params.queryType = 'SFE_WO';
-                    tempCondition.columnValue = 833;
-                    tempCondition.operationValue = op;
-                    tempCondition.criteriaValue = [ this.QEValue ];
-                    if ('SFE_WO' !== curType) {
-                        this.domain.setQueryType('SFE_WO');
-                        this.saveSessionVars();
-                    }
-                    break;
-                case 'LC':
-                    params.queryType = 'SFE_WO';
-                    tempCondition.columnValue = 892;
-                    tempCondition.operationValue = op;
-                    tempCondition.criteriaValue = [ this.QEValue ];
-                    if ('SFE_WO' !== curType) {
-                        this.domain.setQueryType('SFE_WO');
-                        this.saveSessionVars();
-                    }
-                    break;
-                case "NO_COND":
-                    params.queryType = "SFE_WO";
-                    if (curType !== "SFE_WO") {
-                        this.domain.setQueryType("SFE_WO");
-                        this.saveSessionVars();
-                    }
-                    break;
-                default:
-                    return;
-            }
-            let q = {
-                "conditions": crit
-            };
-            //Add other modules with Active status here &&
-            params.conditions = JSON.stringify(q);
-            this.domain.listQuery.loadFunction(params);
-            $('#sfe_list').trigger('click');
-        } else {
-            if (this.domain.current.lastQuery) {
-                // sfeList.refreshData
-                this.domain.listQuery.refreshFunction();
-                $('#sfe_list').trigger('click');
-            }
-        }
-    }
-
     setQEValue(item: string) {
         this.QEValue = item;
     }
@@ -1235,36 +1090,6 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                 // should never get here.
                 this.mruValues = [];
                 break;
-        }
-    }
-
-    addQEMRUEntry(entry: string): void {
-        if (entry) {
-            switch (this.domain.QEChoice) {
-                case "SN":
-                    this.angularDataService.addMRUEntry("serialNumberMRU", entry);
-                    break;
-                case "PN":
-                    this.angularDataService.addMRUEntry("partNumberMRU", entry);
-                    break;
-                case "LO":
-                    this.angularDataService.addMRUEntry("operationMRU", entry);
-                    break;
-                case "NO":
-                    this.angularDataService.addMRUEntry("operationMRU", entry);
-                    break;
-                case "WO":
-                    this.angularDataService.addMRUEntry("workOrderMRU", entry);
-                    break;
-                case 'PLN':
-                    this.angularDataService.addMRUEntry("planNumberMRU", entry);
-                    break;
-                case 'PLR':
-                    this.angularDataService.addMRUEntry("planRevisionMRU", entry);
-                    break;
-                default:
-                    break;
-            }
         }
     }
 
@@ -1360,27 +1185,6 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         this.updateQEFindPerm();
         this.openQEMRU();
         this.saveSessionVars();
-    }
-
-    saveSessionVars(): void {
-        let QEChoice = this.domain.QEChoice;
-        let queryType = this.domain.getQueryType();
-        let userPref = {
-            "QEChoice":  QEChoice,
-            "queryType": queryType
-        };
-        let userPreference = JSON.stringify(userPref); //Angular toJson strips out any $$ properties.
-
-        let params: UserSettingsRequestDTO = {
-            "loginId": this.userData.loginId,
-            "lData":   userPreference
-        };
-        $log.info("SessionVars save obj:", params);
-        this.shopFloorExecutionService.saveSFSessionVars(params).subscribe(result => {
-            if (result.message) {
-                this.showWarningMessageOk(result.message);
-            }
-        });
     }
 
     getSessionVars(): void {
@@ -14822,14 +14626,6 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         return this.domain.sfeSerialListingForGroupCreationGridData && this.domain.sfeSerialListingForGroupCreationGridData.length > 0;
     }
 
-    getQEValueForQuery(fromDashboard, dashboardParams) {
-        let QEValue = this.QEValue.toUpperCase().trim();
-        if (fromDashboard && dashboardParams.QEValue) {
-            QEValue = dashboardParams.QEValue.toUpperCase().trim();
-        }
-        return QEValue;
-    }
-
     validateLessSerialNumberInWorkOrderForGroupManagement(workOrderInput, groupManagementCandidateDetailInfo) {
         let specificWorkOrderCandidates = groupManagementCandidateDetailInfo.filter(candidateDetail => candidateDetail.workOrder.workOrder == workOrderInput);
         if (lodash.size(specificWorkOrderCandidates) > 0 ) {
@@ -14967,11 +14763,6 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                 this.createBatchClicked(groupManagementInfo, isFromSfeInstruction);
             }
         }
-    }
-
-    showSaveCancelChangesWarningMessage() {
-        let warningMessage = this.vari[0].PLEASE_SAVE_OR_CANCEL_YOUR_CHANGES_BEFORE_CONTINUING;
-        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
     }
 
     isOperationNotesReadOnly() {

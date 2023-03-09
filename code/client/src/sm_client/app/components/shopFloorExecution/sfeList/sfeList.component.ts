@@ -643,7 +643,7 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
     startStampClick(row: number): void {
         let self = this;
         let selectedRow: ShopFloorWorkOrderItem = this.domain.current.gridData[row];
-        self.performValidationForSelectedRow(selectedRow, self, true).then(cont => {
+        self.performValidationForSelectedRow(selectedRow, true).then(cont => {
             if (cont) {
                 let customElementDataDTO: SnCustomElementDataDTO[] = [];
                 let startTime = null;
@@ -685,7 +685,7 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
         let selectedRow = this.domain.current.gridData[row];
         let customElementDataDTO: SnCustomElementDataDTO[]  = [];
         let endTime = null;
-        self.performValidationForSelectedRow(selectedRow, self, true).then(cont => {
+        self.performValidationForSelectedRow(selectedRow, true).then(cont => {
             if (cont) {
                 //Get current db time
                 this.dataService.getCurrentDBTime().then(result => {
@@ -1354,7 +1354,8 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
     navigateToInstruction(params) {
         this.$state.go('app.shopfloorexecution.sfeinstructions', params);
     }
-
+    
+    // TODO migration: How to get gridInstance
     changeSelectedRow() {
         let dataGrid = getGridInstance(this.domain.current.gridController);
         if (dataGrid) {
@@ -1369,7 +1370,7 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
     }
 
     populateWoToBatchData() {
-        this.domain.workOrderHasBatch = {};
+        this.domain.workOrderHasBatch = new Map();
         this.domain.completeGroupListingData = [];
         if (this.domain.current.woBatches) {
             this.concatWoToBatchData(this.domain.current.woBatches);

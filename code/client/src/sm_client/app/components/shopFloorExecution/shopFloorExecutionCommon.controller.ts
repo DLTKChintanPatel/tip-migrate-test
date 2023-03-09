@@ -95,6 +95,9 @@ import { OperationCodeFailedDTO } from "../../common/dataservice/dto/operationCo
 import { TimeLapseWarningDataRequestDTO } from "../../common/dataservice/dto/timeLapseWarningDataRequestDTO.model";
 import { TimeLapseWarningDataResponseDTO } from "../../common/dataservice/dto/timeLapseWarningDataResponseDTO.model";
 import { WorkOrderOperationStepBatchDTO } from "../../common/dataservice/dto/workOrderOperationStepBatchDTO.model";
+import { QueryRequestDTO } from "../../common/dataservice/dto/queryRequestDTO.model";
+import { QueryConditionType } from "../tipBasicComponents/query-builder/query-builder.types";
+import { UserSettingsRequestDTO } from "../../common/dataservice/dto/userSettingsRequestDTO.model";
 
 export const TRANSPARENT_IMAGE = "R0lGODlhAQABAPAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw==";
 export class ShopFloorExecutionCommonController extends BaseComponentController {
@@ -7204,6 +7207,215 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
             }
         }
         return promise;
+    }
+
+    showSaveCancelChangesWarningMessage(): void {
+        let warningMessage = this.vari[0].PLEASE_SAVE_OR_CANCEL_YOUR_CHANGES_BEFORE_CONTINUING;
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+    }
+
+    setQuickQueryEntry(val: boolean): void {
+        this.domain.quickQueryEntry = val;
+    }
+
+    getQEValueForQuery(fromDashboard: boolean = false, dashboardParams: any = {}) {
+        let QEValue = this.domain.parentScope.QEValue.toUpperCase().trim();
+        if (fromDashboard && dashboardParams.QEValue) {
+            QEValue = dashboardParams.QEValue.toUpperCase().trim();
+        }
+        return QEValue;
+    }
+
+    addQEMRUEntry(entry: string): void {
+        if (entry) {
+            switch (this.domain.QEChoice) {
+                case "SN":
+                    this.angularDataService.addMRUEntry("serialNumberMRU", entry);
+                    break;
+                case "PN":
+                    this.angularDataService.addMRUEntry("partNumberMRU", entry);
+                    break;
+                case "LO":
+                    this.angularDataService.addMRUEntry("operationMRU", entry);
+                    break;
+                case "NO":
+                    this.angularDataService.addMRUEntry("operationMRU", entry);
+                    break;
+                case "WO":
+                    this.angularDataService.addMRUEntry("workOrderMRU", entry);
+                    break;
+                case 'PLN':
+                    this.angularDataService.addMRUEntry("planNumberMRU", entry);
+                    break;
+                case 'PLR':
+                    this.angularDataService.addMRUEntry("planRevisionMRU", entry);
+                    break;
+                default:
+                    break;
+            }
+        }
+    }
+
+    qeQueryBegin(fromDashboard: boolean = false, dashboardParams: any = {}): void {
+        $log.info("qeQueryBegin");
+
+        if (this.domain.customElementsUpdated || this.domain.isBatchRecordEdited) {
+            this.showSaveCancelChangesWarningMessage();
+            return;
+        }
+        this.setQuickQueryEntry(true);
+        this.domain.selectedWorkOrderData = {};
+        this.domain.clearRevisionChangeWarningData();
+        this.domain.parentScope.QEValue = this.getQEValueForQuery(fromDashboard, dashboardParams);
+        this.domain.current.showRouteOperations = fromDashboard ? true : this.domain.current.showRouteOperations;
+        //clearing originalOperationGridData list to fix a bug.
+        //operations list would not clear when selecting a query with no operations
+        this.setOriginalOperationGridData();
+        if (this.domain.parentScope.QEValue || fromDashboard) {
+            // add item to the MRU list
+            this.addQEMRUEntry(this.domain.parentScope.QEValue);
+
+            // TODO what do we do when querying?
+            let params: QueryRequestDTO = {
+                "rStatus": 'A'
+            };
+            if (fromDashboard) {
+                params = {
+                    ...params,
+                    ...dashboardParams
+                };
+            }
+            let tempCondition: QueryConditionType = {};
+            let crit: QueryConditionType[] = [ tempCondition ];
+            let op = "2";
+            let curType = this.domain.getQueryType();
+            switch (this.domain.QEChoice) {
+                case "SN":
+                    params.queryType = "SFE_WO";
+                    tempCondition.columnValue = 178;
+                    tempCondition.operationValue = op;
+                    tempCondition.criteriaValue = [ this.domain.parentScope.QEValue ];
+                    if (curType !== "SFE_WO") {
+                        this.domain.setQueryType("SFE_WO");
+                        this.saveSessionVars();
+                    }
+                    break;
+                case "PN":
+                    params.queryType = "SFE_WO";
+                    // params.showRouteOperations = true;
+                    tempCondition.columnValue = 166;
+                    tempCondition.operationValue = op;
+                    tempCondition.criteriaValue = [ this.domain.parentScope.QEValue ];
+                    if (curType !== "SFE_WO") {
+                        this.domain.setQueryType("SFE_WO");
+                        this.saveSessionVars();
+                    }
+                    break;
+                case "LO":
+                    params.queryType = "SFE_TI";
+                    tempCondition.columnValue = 195;
+                    tempCondition.operationValue = op;
+                    tempCondition.criteriaValue = [ this.domain.parentScope.QEValue ];
+                    if (curType !== "SFE_TI") {
+                        this.domain.setQueryType("SFE_TI");
+                        this.saveSessionVars();
+                    }
+                    break;
+                case "NO":
+                    params.queryType = "SFE_TI";
+                    tempCondition.columnValue = 198;
+                    tempCondition.operationValue = op;
+                    tempCondition.criteriaValue = [ this.domain.parentScope.QEValue ];
+                    if (curType !== "SFE_TI") {
+                        this.domain.setQueryType("SFE_TI");
+                        this.saveSessionVars();
+                    }
+                    break;
+                case "WO":
+                    params.queryType = "SFE_WO";
+                    tempCondition.columnValue = 165;
+                    tempCondition.operationValue = op;
+                    tempCondition.criteriaValue = [ this.domain.parentScope.QEValue ];
+                    if (curType !== "SFE_WO") {
+                        this.domain.setQueryType("SFE_WO");
+                        this.saveSessionVars();
+                    }
+                    break;
+                case 'PLN':
+                    params.queryType = 'SFE_WO';
+                    tempCondition.columnValue = 832;
+                    tempCondition.operationValue = op;
+                    tempCondition.criteriaValue = [ this.domain.parentScope.QEValue ];
+                    if ('SFE_WO' !== curType) {
+                        this.domain.setQueryType('SFE_WO');
+                        this.saveSessionVars();
+                    } break;
+
+                case 'PLR':
+                    params.queryType = 'SFE_WO';
+                    tempCondition.columnValue = 833;
+                    tempCondition.operationValue = op;
+                    tempCondition.criteriaValue = [ this.domain.parentScope.QEValue ];
+                    if ('SFE_WO' !== curType) {
+                        this.domain.setQueryType('SFE_WO');
+                        this.saveSessionVars();
+                    }
+                    break;
+                case 'LC':
+                    params.queryType = 'SFE_WO';
+                    tempCondition.columnValue = 892;
+                    tempCondition.operationValue = op;
+                    tempCondition.criteriaValue = [ this.domain.parentScope.QEValue ];
+                    if ('SFE_WO' !== curType) {
+                        this.domain.setQueryType('SFE_WO');
+                        this.saveSessionVars();
+                    }
+                    break;
+                case "NO_COND":
+                    params.queryType = "SFE_WO";
+                    if (curType !== "SFE_WO") {
+                        this.domain.setQueryType("SFE_WO");
+                        this.saveSessionVars();
+                    }
+                    break;
+                default:
+                    return;
+            }
+            let q = {
+                "conditions": crit
+            };
+            //Add other modules with Active status here &&
+            params.conditions = JSON.stringify(q);
+            this.domain.listQuery.loadFunction(params);
+            $('#sfe_list').trigger('click');
+        } else {
+            if (this.domain.current.lastQuery) {
+                // sfeList.refreshData
+                this.domain.listQuery.refreshFunction();
+                $('#sfe_list').trigger('click');
+            }
+        }
+    }
+
+    saveSessionVars(): void {
+        let QEChoice = this.domain.QEChoice;
+        let queryType = this.domain.getQueryType();
+        let userPref = {
+            "QEChoice":  QEChoice,
+            "queryType": queryType
+        };
+        let userPreference = JSON.stringify(userPref); //Angular toJson strips out any $$ properties.
+
+        let params: UserSettingsRequestDTO = {
+            "loginId": this.userData.loginId,
+            "lData":   userPreference
+        };
+        $log.info("SessionVars save obj:", params);
+        this.shopFloorExecutionService.saveSFSessionVars(params).subscribe(result => {
+            if (result.message) {
+                this.showWarningMessageOk(result.message);
+            }
+        });
     }
 
 }
