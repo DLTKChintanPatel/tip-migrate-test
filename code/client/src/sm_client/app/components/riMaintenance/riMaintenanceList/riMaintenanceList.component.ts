@@ -9,7 +9,6 @@ import { TipGridConfig } from '../../tipBasicComponents/grid/grid.types';
 import { GridHelper } from '../../tipBasicComponents/grid/gridHelper.util';
 import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { StateInfoService } from 'src/sm_client/app/common/stateInfoService/stateInfoService.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { QueryBuilderConfig, QueryBuilderField, QueryBuilderQueryType, QueryParamsType, QuerySourceType } from '../../tipBasicComponents/query-builder/query-builder.types';
@@ -21,6 +20,7 @@ import { RiMaintenanceCommonController } from '../riMaintenanceCommon.controller
 import { triStateCheckBoxToggled } from 'src/sm_client/app/utils/dxUtils/dxCheckboxUtils';
 import { UIRouter } from '@uirouter/core';
 import { ReceivingInspectionRecordDTO } from 'src/sm_client/app/common/dataservice/dto/receivingInspectionRecordDTO.model';
+import { MessageDialogBoxAngularService } from '../../messageDialogBoxAngular/messageDialogBoxAngular.service';
 
 @Component({
     templateUrl: './riMaintenanceList.html',
@@ -28,7 +28,7 @@ import { ReceivingInspectionRecordDTO } from 'src/sm_client/app/common/dataservi
 })
 export class RiMaintenanceList extends RiMaintenanceCommonController implements OnInit, OnDestroy, AfterViewInit {
     angularDataService: AngularDataService;
-    messageDialogBoxService: MessageDialogBoxService;
+    messageDialogBoxService: MessageDialogBoxAngularService;
     stateInfoService: StateInfoService;
     addCol: {[key: string]: QueryBuilderField;};
     queryArg: QueryBuilderConfig;
@@ -47,7 +47,7 @@ export class RiMaintenanceList extends RiMaintenanceCommonController implements 
 		super('riMaintenanceList', receivingMaintenanceService, domain, tipSharedService);
 
         this.angularDataService = tipSharedService.angularDataService;
-        this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
+        this.messageDialogBoxService = tipSharedService.messageDialogBoxAngularService;
         this.uiRouter = tipSharedService.uiRouter;
         this.stateInfoService = tipSharedService.stateInfoService;
     }
@@ -194,7 +194,7 @@ export class RiMaintenanceList extends RiMaintenanceCommonController implements 
                 changeRecordSelection: this.changeSelectedRowAfterSortOrFilterChanged.bind(this)
             });
             e.component.endUpdate();
-            this.domain.riMaintenanceListGridDataSource.storeState(e.component, this.domain.setGridSetting.bind(this.domain))
+            this.domain.riMaintenanceListGridDataSource.storeState(e.component, this.domain.setGridSetting.bind(this.domain));
         };
         gridConfig.stateStoring = this.riMaintenanceListGridHelper.initGridStateStoring(this.domain.getGridSetting());
         gridConfig.toolbar = this.riMaintenanceListGridHelper.getToolBarConfig(gridConfig.columns);
