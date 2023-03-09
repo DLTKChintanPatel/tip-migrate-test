@@ -8,6 +8,7 @@ import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid
 import { ExpiredSkillSearchFormModule } from "src/sm_client/app/components/common/findFormAngular/expiredSkillSearchForm/expiredSkillSearchForm.module";
 import { PersonnelIdFindFormModule } from "src/sm_client/app/components/common/findFormAngular/personnelIdFindForm/personnelIdFindForm.module";
 import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
+import { DxTextBoxModule } from "devextreme-angular";
 
 @NgModule({
     imports: [
@@ -17,6 +18,7 @@ import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttrib
         ExpiredSkillSearchFormModule,
         PersonnelIdFindFormModule,
         TipAttributeDirectivesModule,
+        DxTextBoxModule,
         UIRouterModule.forChild({
           states: [tmSchedulingState]
         }),

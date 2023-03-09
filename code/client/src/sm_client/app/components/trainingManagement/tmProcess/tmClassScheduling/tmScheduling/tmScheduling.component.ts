@@ -43,7 +43,6 @@ export class TmSchedulingComponent extends TmClassSchedulingCommonController imp
     selectedRelationKey: TmSchedulingDTO;
     gridcanedit: boolean;
     newRelation: boolean;
-    // disableDeleteButton: boolean;
     numScheduled: number;
     numRegisted: number;
     personnelIdFindForm = new LazyLoadedChildHelper<PersonnelIdFindFormComponent>();
@@ -94,7 +93,7 @@ export class TmSchedulingComponent extends TmClassSchedulingCommonController imp
     }
     
     loadData (): void {
-        this.gridcanedit = this.isScreenReadOnly();
+        this.gridcanedit = !this.isScreenReadOnly();
         this.loadClassSchedulingList();
         this.tmClassSchedulingListGridConfig = this.tmClassSchedulingSetGridConfig();
     }
@@ -163,7 +162,6 @@ export class TmSchedulingComponent extends TmClassSchedulingCommonController imp
                     e.component.selectRows(e.data, false);
                 }
                 if (this.gridcanedit == true) {
-                    // this.disableDeleteButton = false;
                     if (this.domain.tmPwadmin.personnelAccess != 1) {
                         e.component.columnOption("personnelId", "allowEditing", this.newRelation);
                     }
@@ -176,7 +174,6 @@ export class TmSchedulingComponent extends TmClassSchedulingCommonController imp
                     e.component.columnOption("dateTested", "allowEditing", true);
                     this.allowEditingScheduledConfirmedAttandenceColumn(e);
                 } else {
-                    // this.disableDeleteButton = true;
                     e.component.columnOption("personnelId", "allowEditing", false);
                     e.component.columnOption("scheduled", "allowEditing", false);
                     e.component.columnOption("confirmed", "allowEditing", false);
@@ -195,12 +192,16 @@ export class TmSchedulingComponent extends TmClassSchedulingCommonController imp
             if (e.parentType == 'dataRow') {
                 if (e.dataField == 'personnelId') {
                     $(e.editorElement).addClass("uppercase");
+                } else if (e.dataField == 'testScore') {
+                    e.editorOptions.maxLength = 10;
+                } else if (e.dataField == 'reasonForAbsence') {
+                    e.editorOptions.maxLength = 30;
                 }
             }
 
             e.editorOptions.disabled = e.parentType == "dataRow" && e.dataField == "reasonForAbsence" && e.row.data.attendance != "A";
             if (e.parentType == 'dataRow') {
-                e.editorOptions.onValueChanged = function (args) {
+                e.editorOptions.onValueChanged = (args: any) => {
                     $log.info('onValueChanged', args);
                     if (e.dataField == "personnelId") {
                         e.row.data.personnelId = args.value;
@@ -223,7 +224,7 @@ export class TmSchedulingComponent extends TmClassSchedulingCommonController imp
                     }
                     if (this.domain.recordEdited == false) {
                         this.selectedRelationKey = e.row.data;
-                        e.component.selectRows(this.selectedRelationKey, false);
+                        e.component.selectRows([this.selectedRelationKey], false);
                     }
                     this.domain.recordEdited = true;
                     this.domain.saveDataDisable = false;
@@ -239,11 +240,6 @@ export class TmSchedulingComponent extends TmClassSchedulingCommonController imp
             } else {
                 e.component.selectRowsByIndexes([this.tmClassSchedulingListData.indexOf(this.selectedRelationKey)]);
             }
-            // if (!this.gridcanedit && e.selectedRowsData.length > 0) {
-            //     this.disableDeleteButton = true;
-            // } else {
-            //     this.disableDeleteButton = false;
-            // }
         };
         gridConfig.onRowRemoved = (e) => {
             this.domain.recordEdited = true;
@@ -303,7 +299,7 @@ export class TmSchedulingComponent extends TmClassSchedulingCommonController imp
                 };
                 let repeatCount: number = 0;
                 let personnelPresentWithReasonForAbsence: boolean = false;
-                for (var i = 0; i < this.tmClassSchedulingListData.length; i++) {
+                for (let i = 0; i < this.tmClassSchedulingListData.length; i++) {
                     if (this.tmClassSchedulingListData[i].personnelId == keyData.personnelId) {
                         repeatCount++;
                     }

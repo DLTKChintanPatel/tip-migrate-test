@@ -41,7 +41,7 @@ export class ClassSchedulingListComponent extends TmClassSchedulingCommonControl
         this.tmTrainingClassListGridContainer = GRID_CONTAINERS_GENERIC_NAMES.TM_TRAINING_CLASS_LIST_GRID_CONTAINER;
         this.tmTrainingClassListGenericName = GRID_CONTAINERS_GENERIC_NAMES.TM_TRAINING_CLASS_LIST_GENERIC_NAME;
         this.queryArg = {
-            "queryType":    'TM_PM',
+            "queryType":    'TM_CLS',
             "accessName":   '',
             "useDefault":   true,
             "autoLoad":     true,
@@ -80,7 +80,7 @@ export class ClassSchedulingListComponent extends TmClassSchedulingCommonControl
         let dataGrid: dxDataGrid = this.tmTrainingClassGrid.getGridInstance();
         dataGrid.selectRows([this.domain.currentSelectedRecord], false).then(() => {
             setTimeout(()=> {
-                GridHelper.scrollToSelectedListRowStandard(dataGrid, this.domain.currentRecordIndex);
+                GridHelper.scrollToSelectedListRowStandard(dataGrid, this.domain.currentSelectedRecord);
             }, 300);
         });
     }
@@ -192,11 +192,11 @@ export class ClassSchedulingListComponent extends TmClassSchedulingCommonControl
             this.domain.setCurrentGridResults.bind(this.domain),
             this.domain.setCurrentSelectedRecord.bind(this.domain),
             this.domain.setCurrentRecordIndex.bind(this.domain)
-       );
+        );
     }
 
     getClassPurpose(record: TmTrainingClassRecord): void {
-        if (record.tcMtsn && record.tcMtsn > 0 ) {
+        if (record.tcMtsn && record.tcMtsn > 0) {
             let params: MemoRequestDTO = {};
             params.moduleType = "TM";
             params.rStatus = "A";
@@ -213,7 +213,7 @@ export class ClassSchedulingListComponent extends TmClassSchedulingCommonControl
     }
 
     getInstructorComments(record: TmTrainingClassRecord): void {
-        if (record.tiMtsn && record.tiMtsn > 0 ) {
+        if (record.tiMtsn && record.tiMtsn > 0) {
             let params: MemoRequestDTO = {};
             params.moduleType = "TM";
             params.rStatus = "A";

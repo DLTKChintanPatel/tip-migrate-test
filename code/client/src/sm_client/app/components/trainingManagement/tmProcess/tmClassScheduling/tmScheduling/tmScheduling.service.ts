@@ -2,6 +2,7 @@
 import { Injectable } from '@angular/core';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
+import { TmSchedulingComponent } from './tmScheduling.component';
 
 @Injectable({
     providedIn: 'root',
@@ -10,14 +11,14 @@ export class TmSchedulingService {
 
     constructor (public angularDataService: AngularDataService) {}
 
-    getLocationCodeBinLocationGridColumns(lang: Map<string, string>, readOnlyScaFields: boolean, self: any): TipGridColumn[] {
+    getLocationCodeBinLocationGridColumns(lang: Map<string, string>, readOnlyScaFields: boolean, self: TmSchedulingComponent): TipGridColumn[] {
         let columns: TipGridColumn[] = [
             {
-                "alignment":    'center',
-                "dataField":    'personnelId',
-                "dataType":     'string',
-                "caption":      lang['PERSONNEL_ID'],
-                "allowEditing": self.domain.tmPwadmin.personnelAccess != 1,
+                "alignment":        'center',
+                "dataField":        'personnelId',
+                "dataType":         'string',
+                "caption":          lang['PERSONNEL_ID'],
+                "allowEditing":     self.domain.tmPwadmin.personnelAccess != 1,
                 "cellTemplate":     "personnelIdViewTemplate",
                 "editCellTemplate": "personnelIdEditTemplate"
             },

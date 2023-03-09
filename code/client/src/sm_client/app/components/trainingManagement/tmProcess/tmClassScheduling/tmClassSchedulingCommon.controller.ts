@@ -23,7 +23,7 @@ export class TmClassSchedulingCommonController extends BaseComponentController {
 
     isScreenReadOnly(): boolean {
         let isReadOnly: boolean = false;
-        if (this.domain.accessType != 'E' || this.domain.currentSelectedRecord?.RStatus != 'A' || this.domain.currentSelectedRecord?.businessUnit != this.userData.businessUnit) {
+        if (this.domain.accessType != 'E' || this.domain.currentSelectedRecord.RStatus != 'A' || this.domain.currentSelectedRecord.businessUnit != this.userData.businessUnit) {
             isReadOnly = true;
         }
         //need to check screen specific access type
@@ -83,7 +83,7 @@ export class TmClassSchedulingCommonController extends BaseComponentController {
             record.plannedStartDate = frmtDateToDate(record.plannedStartDate);
             record.plannedEndDate = frmtDateToDate(record.plannedEndDate);
             record.dateCompleted = frmtDateToDate(record.dateCompleted);
-            // record.dateModified = frmtDateToDate(record.dateModified);
+            record.dateModified = frmtDateToDate(record.dateModified);
         }
     }
 
@@ -91,7 +91,7 @@ export class TmClassSchedulingCommonController extends BaseComponentController {
         record.plannedStartDate = dateToFrmtDate(record.plannedStartDate);
         record.plannedEndDate = dateToFrmtDate(record.plannedEndDate);
         record.dateCompleted = dateToFrmtDate(record.dateCompleted);
-        // record.dateModified = dateToFrmtDate(record.dateModified);
+        record.dateModified = dateToFrmtDate(record.dateModified);
     }
 
     saveData(record: TmTrainingClassRecord): void {

@@ -40,7 +40,6 @@ import { CleanUpEvents, StateTransitionInfo } from 'src/sm_client/app/components
 })
 export class TmClassComponent extends TmClassSchedulingCommonController implements OnInit, OnDestroy, AfterViewInit {
     record: TmTrainingClassRecord;
-    scheduleList: TmSchedulingDTO[];
     courseTemplateData: TmCourseTemplates;
     skillLevelData: GInspSkillLevel;
     durationTypeList: string[];
@@ -77,17 +76,7 @@ export class TmClassComponent extends TmClassSchedulingCommonController implemen
 
     ngOnInit(): void {
         super.onInit();
-        this.initializeAttachmentSetting();
-        this.disableCourseId = false;
         this.record = {};
-        if (this.domain.currentSelectedRecord) {
-            this.record = lodash.cloneDeep(this.domain.currentSelectedRecord);
-            this.disableCourseId = (this.record.courseId && this.record.courseId != null) ? true : false;
-            this.convertDate(this.record);
-            this.loadAttachmentsAndMemoText();
-        }
-
-        this.scheduleList = this.record.tmSchedulingDTO;
         this.durationTypeList = [ "H", "D", "W", "M", "Y" ];
         this.getTrainingMethodList();
         this.getRoomSetupList();
@@ -95,10 +84,7 @@ export class TmClassComponent extends TmClassSchedulingCommonController implemen
         this.getSkillLevelList();
 
         this.subscribeToEventQueueService(this.domain, DOMAIN_EVENT_TYPES.RECORD_CHANGED, () => {
-            this.record = lodash.cloneDeep(this.domain.currentSelectedRecord);
-            this.disableCourseId = (this.record.courseId && this.record.courseId != null) ? true : false;
-            this.convertDate(this.record);
-            this.loadAttachmentsAndMemoText();
+            this.loadData();
         });
 
         this.subscribeToEventQueueService(this.domain, DOMAIN_EVENT_TYPES.SAVE_CHANGES, () => {
@@ -107,10 +93,7 @@ export class TmClassComponent extends TmClassSchedulingCommonController implemen
 
         this.subscribeToEventQueueService(this.domain, DOMAIN_EVENT_TYPES.CANCEL_CHANGES, () => {
             this.domain.currentSelectedRecord = lodash.cloneDeep(this.domain.originalRecord);
-            this.record = lodash.cloneDeep(this.domain.currentSelectedRecord);
-            this.disableCourseId = (this.record.courseId && this.record.courseId != null) ? true : false;
-            this.convertDate(this.record);
-            this.loadAttachmentsAndMemoText();
+            this.loadData();
         });
         // $scope.$on('DELETE_DATA', function (): void {
         //     this.$state.go("app.trainingmanagement.tmclassscheduling.classschedulinglist");
@@ -124,6 +107,15 @@ export class TmClassComponent extends TmClassSchedulingCommonController implemen
     ngAfterViewInit(): void {
         this.setEditorConfigForClassPurpose();
         this.setEditorConfigForRemarks();
+        this.initializeAttachmentSetting();
+        this.loadData();
+    }
+
+    loadData(): void {
+        this.record = lodash.cloneDeep(this.domain.currentSelectedRecord);
+        this.disableCourseId = (this.record.courseId && this.record.courseId != null) ? true : false;
+        this.convertDate(this.record);
+        this.loadAttachmentsAndMemoText();
     }
 
     isTmClassReadOnly(): boolean {
@@ -266,7 +258,7 @@ export class TmClassComponent extends TmClassSchedulingCommonController implemen
     }
 
     loadClassPurpose(record: TmTrainingClassRecord): void {
-        if (record.tcMtsn && record.tcMtsn > 0 ) {
+        if (record.tcMtsn && record.tcMtsn > 0) {
             let params: MemoRequestDTO = {};
             params.moduleType = "TM";
             params.rStatus = "A";
@@ -278,11 +270,9 @@ export class TmClassComponent extends TmClassSchedulingCommonController implemen
                 } else {
                     this.domain.currentSelectedRecord.classPurpose = data.memoHtml;
                     this.record.classPurpose = data.memoHtml;
-                    $("#classPurpose").html(data.memoHtml);
                 }
             });
         } else {
-            $("#classPurpose").html("");
             this.domain.currentSelectedRecord.classPurpose = "";
             this.record.classPurpose = "";
         }
@@ -290,7 +280,7 @@ export class TmClassComponent extends TmClassSchedulingCommonController implemen
     }
 
     loadInstCommnets(record: TmTrainingClassRecord): void {
-        if (record.tiMtsn && record.tiMtsn > 0 ) {
+        if (record.tiMtsn && record.tiMtsn > 0) {
             let params: MemoRequestDTO = {};
             params.moduleType = "TM";
             params.rStatus = "A";
@@ -502,7 +492,6 @@ export class TmClassComponent extends TmClassSchedulingCommonController implemen
                         let classPurpose: string = await this.getMemoText(this.courseTemplateData.ctMtsn, this.courseTemplateData.businessUnit);
                         if (classPurpose) {
                             this.record.classPurpose = classPurpose;
-                            $("#classPurpose").html(classPurpose);
                             this.record.isClassPurposeRevised = 'T';
                         }
                     }
@@ -551,6 +540,7 @@ export class TmClassComponent extends TmClassSchedulingCommonController implemen
                 this.record.dateModified = this.domain.originalRecord.dateModified;
                 this.record.whoModified = this.domain.originalRecord.whoModified;
                 this.disableCourseId = false;
+                this.domain.recordIsEdited();
             }
         });
     }
@@ -563,9 +553,9 @@ export class TmClassComponent extends TmClassSchedulingCommonController implemen
         this.showMessageBox(message, MESSAGE_DIALOG_BOX.YESNO).then(res => {
             if (res == MESSAGE_DIALOG_BOX.YES) {
                 if (this.skillLevelData && this.skillLevelData.testingReq != 'T') {
-                    //// see if class members who were Present also have
+                    // see if class members who were Present also have
                     let prob: boolean = false;
-                    for (let item of this.scheduleList) {
+                    for (let item of this.record.tmSchedulingDTO) {
                         if (item.attendance == 'P' && !item.dateClassTaken) {
                             prob = true;
                             break;
@@ -651,7 +641,7 @@ export class TmClassComponent extends TmClassSchedulingCommonController implemen
             || this.record.updatePersonnelToSkillRel == 'F'
             || !this.domain.saveDataDisable
             || (this.record.testingReq == 'F' && this.skillLevelData && this.skillLevelData.testingReq == 'T')
-       );
+        );
     }
 
     isUpdatePersonnelToSkillRelDisable(): boolean {

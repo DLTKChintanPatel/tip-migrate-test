@@ -59,7 +59,7 @@ export class TmClassSchedulingDomain extends EventQueueService<TmClassScheduling
     constructor () {
         super();
         this.buIndependent = true;
-        this.menuAccessKey = 'TMfrmTmClassScheduling571';
+        this.menuAccessKey = 'TMfrmTMClassSchedule571';
         this.clear();
     }
 
