@@ -214,7 +214,7 @@ export class OutByEmployeeComponent extends CheckOutTransactionCommonController 
         showModal("#WorkOrderFind");
         // openWorkOrderFindForm(this);
         this.workOrderFindFormComponent.loadComponent().then(component => {
-            component.showFindForm();
+            component.showFindForm(false, false, 'parent');
         })
     }
     selectWorkOrderFind(rowData: WorkOrderFindFormEvent): void {
