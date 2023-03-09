@@ -5,4 +5,5 @@ export const businessUnitSrMonthlyResultState : Ng2StateDeclaration = {
     name: 'app.accesscontrol.businessunitsetup.businessunitcronscheduler.businessunitsrmonthlyresult',
     url: '/businessunitsrmonthlyresult',
     component: BusinessUnitSrMonthlyResultComponent,
+    abstract: true
 }

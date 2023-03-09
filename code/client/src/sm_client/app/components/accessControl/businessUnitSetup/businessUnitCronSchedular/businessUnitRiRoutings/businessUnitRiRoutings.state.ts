@@ -5,4 +5,5 @@ export const businessUnitRiRoutingsState : Ng2StateDeclaration = {
     name: 'app.accesscontrol.businessunitsetup.businessunitcronscheduler.businessunitriroutings',
     url: '/businessunitriroutings',
     component: BusinessUnitRiRoutingsComponent,
+    abstract: true
 }
