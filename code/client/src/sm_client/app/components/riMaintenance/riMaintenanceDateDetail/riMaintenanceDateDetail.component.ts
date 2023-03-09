@@ -1,41 +1,6 @@
 // LINT_TAG C05B9298DCF26227ABA029C4D95BFAB12CED05DBEDF932EC742B785419397AD4
 'use strict';
 import $log from 'hlog';
-// import RiMaintenanceController from '../riMaintenance.controller';
-import GridController from '../../grid/grid.controller';
-import {
-   
-    initGridStateStoring,
-    activatePivotGrid,
-    updatePivotGridConfig,
-    
-} from '../../grid/grid.controller';
-
-import {
-    openPartCriticalityFindForm
-} from '../../common/partCriticalityFindForm/partCriticalityFindForm.controller';
-import {
-    openProjectFindForm
-} from '../../common/projectFindForm/projectFindForm.controller';
-import {
-    openContractFindForm
-} from '../../common/contractFindForm/contractFindForm.controller';
-import {
-    openFactoryFindForm
-} from '../../common/factoryFindForm/factoryFindForm.controller';
-import {
-    openProgramFindForm
-} from '../../common/programFindForm/programFindForm.controller';
-import {
-    openWarehouseFindForm
-} from '../../common/warehouseFindForm/warehouseFindForm.controller';
-import {
-    openLocationFindForm
-} from '../../common/locationFindForm/locationFindForm.controller';
-import {
-    showInfoDrilldown
-} from '../../common/infoDrilldownForm/infoDrilldownForm.controller';
-
 import lodash from 'lodash';
 import { AfterViewInit, Component, ElementRef, OnDestroy, OnInit, ViewChild } from '@angular/core';
 
@@ -99,6 +64,7 @@ export class RiMaintenanceDateDetail extends RiMaintenanceCommonController imple
     @ViewChild('deleteCommentsModal') deleteCommentsModal: ElementRef;
     @ViewChild('commentsModal') commentsModal: ElementRef;
     riMaintenanceDateDetailDataSource:TipGridDataSource<SrReceiver>;
+    gridSettings:any;
 
     constructor(public domain: RiMaintenanceDomain, receivingMaintenanceService: ReceivingMaintenanceService, 
         public riMaintenanceDateDetailService: RiMaintenanceDateDetailService, public riParametersDomain: RiParametersDomain, public tipSharedService: TipSharedService) {
@@ -131,7 +97,6 @@ export class RiMaintenanceDateDetail extends RiMaintenanceCommonController imple
             this.domain.setRiSetup(this.riParametersDomain.currentSelectedRevision);
         }
         this.editAccessBasedOnModuleSetup = this.domain.allowViewEditInspections || (!this.objectIsEmpty(this.domain.currentSelectedRI)  && this.domain.currentSelectedRI.startedBy == this.userData.loginId);
-        let self = this;
 
         this.subscribeToEventQueueService(this.domain, 'RI_MAINTENANCE_RECORD_CHANGED', () => {
             this.initializeRiDateDetailFields();
@@ -400,6 +365,7 @@ export class RiMaintenanceDateDetail extends RiMaintenanceCommonController imple
                 });
             }
             e.component.endUpdate();
+            this.riMaintenanceDateDetailDataSource.storeState(e.component, this.setGridSetting.bind(this))
         };
         gridConfig.onEditingStart = (e) => {
             $log.info('onEditingStart', e);
@@ -435,7 +401,7 @@ export class RiMaintenanceDateDetail extends RiMaintenanceCommonController imple
                 };
             }
         };
-        gridConfig.stateStoring = initGridStateStoring( this, this.riMaintenanceDateDetailListGridContainer, this.riMaintenanceDateDetailListGenericName );
+        gridConfig.stateStoring = this.riMaintenanceDateDetailGridHelper.initGridStateStoring(this.getGridSetting());
         gridConfig.toolbar = this.riMaintenanceDateDetailGridHelper.getToolBarConfig(gridConfig.columns);
         return gridConfig;
     }
@@ -557,7 +523,6 @@ export class RiMaintenanceDateDetail extends RiMaintenanceCommonController imple
             this.riMaintenanceDateDetailListData.push(dateDetail);
             this.currentDateDetailGridResults.push(dateDetail);
             this.currentDateDetailIndex = this.currentDateDetailGridResults.length - 1;
-            //this.createMapSource();
             this.dataGrid.getGridInstance().refresh();
             this.setDateDetail(dateDetail);
             this.editedDateDetail = dateDetail;
@@ -620,7 +585,6 @@ export class RiMaintenanceDateDetail extends RiMaintenanceCommonController imple
     }
 
     saveDateDetailChanges() {
-        //gridSaveEditData(this.riMaintenanceDateDetailListGridContainer).then(() => {
             this.dataGrid.getGridInstance().saveEditData().then(() =>{
             if (this.canSaveDateDetail()) {
                 if (this.domain.riSetup.forceRiMaintCmnts == "T" && (!this.commentsSaved || !this.domain.modifiedRiIdentRec.riRecord.riComment )) {
@@ -646,16 +610,7 @@ export class RiMaintenanceDateDetail extends RiMaintenanceCommonController imple
                             if (Object.prototype.toString.call(data.srReceiverRecord.dateOrgPromised) !== "[object Date]") {
                                 data.srReceiverRecord.dateOrgPromised = new Date(data.srReceiverRecord.dateOrgPromised).toString();
                             }
-                            // if(params.isNew){
                             this.riMaintenanceDateDetailListData[rowIndex] = data.srReceiverRecord;
-                            // }
-                            // else{
-                            //     for (let i = 0; i < this.riMaintenanceDateDetailListData.length; i++) {
-                            //         if (this.riMaintenanceDateDetailListData[i].srReceiverId == data.srReceiverRecord.srReceiverId) {
-                            //             this.riMaintenanceDateDetailListData.splice(i, 1, data.srReceiverRecord);
-                            //         }
-                            //     }
-                            // }
                             this.getUsedLotQty();
                             setTimeout(() => {
                                 this.createMapSource();
@@ -939,6 +894,13 @@ export class RiMaintenanceDateDetail extends RiMaintenanceCommonController imple
         this.currentDateDetailIndex = index;
     }
 
+    getGridSetting() {
+        return this.gridSettings;
+    }
+
+    setGridSetting(gridSetting) {
+        this.gridSettings = gridSetting;
+    }
     clearGridSelection() {
         this.currentDateDetailIndex = -1;
         this.currentSelectedDateDetail = null;
