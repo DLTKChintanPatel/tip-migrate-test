@@ -8,7 +8,7 @@ export interface SiCreateRequestDTO {
     poNumber?: string;
     lineNumber?: number;
     partNumber?: string;
-    dueDate?: Date;
+    dueDate?: string;
     partRevision?: string;
     lotQty?: number;
     isSerialized?: string;

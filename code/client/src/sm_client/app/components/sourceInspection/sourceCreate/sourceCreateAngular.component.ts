@@ -26,7 +26,7 @@ import { SiRecordsRequestDTO } from 'src/sm_client/app/common/dataservice/dto/si
 import { RiPoLineItem } from 'src/sm_client/app/common/dataservice/domain/riPoLineItem.model';
 import { GItemMaster } from 'src/sm_client/app/common/dataservice/domain/gItemMaster.model';
 import { RiPoLineShipment } from 'src/sm_client/app/common/dataservice/domain/riPoLineShipment.model';
-import { frmtDateToDate } from 'src/sm_client/app/utils/dateUtils';
+import { dateToFrmtDateYyyyMmDd, frmtDateToDate } from 'src/sm_client/app/utils/dateUtils';
 import { SupplierNameRequestDTO } from 'src/sm_client/app/common/dataservice/dto/supplierNameRequestDTO.model';
 import { SiCreateResponseDTO } from 'src/sm_client/app/common/dataservice/dto/siCreateResponseDTO.model';
 import { SiCreateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/siCreateRequestDTO.model';
@@ -76,7 +76,7 @@ export class SourceCreateComponent implements OnInit, OnDestroy {
     invalidPOLine: boolean;
     invalidInput: boolean;
     siPoRecord: RiPoLineItem;
-    siPartRecord: GItemMaster;
+    siPartRecord: GItemMaster = {};
     siPoPartNumber: string;
     poLineNumber: number;
     shipmentList: RiPoLineShipment[];
@@ -317,7 +317,7 @@ export class SourceCreateComponent implements OnInit, OnDestroy {
                     this.siPartTraceBySerialNumber = null;
                 } else {
                     this.siPoRecord = data.siRecord;
-                    this.siPartRecord = data.siPartRecord;
+                    this.siPartRecord = data.siPartRecord ? data.siPartRecord : {};
                     this.setDefaultSerialLotTraceability(this.siPartRecord);
                     this.siPoPartNumber = this.siPoRecord.partNumber;
                     this.poLineNumber = this.poLineNumber ? this.poLineNumber : this.siPoRecord.poLine;
@@ -441,7 +441,7 @@ export class SourceCreateComponent implements OnInit, OnDestroy {
             "whoModified":     this.userData.loginId,
             "inspOrigin":      "S",
             "poNumber":        this.poNumber,
-            "dueDate":         this.siScheduleDate,
+            "dueDate":         this.siScheduleDate ? dateToFrmtDateYyyyMmDd(this.siScheduleDate) : null,
             "lineNumber":      this.poLineNumber,
             "partNumber":      this.siPoPartNumber,
             "partRevision":    this.siPoPartRevision,
@@ -479,6 +479,8 @@ export class SourceCreateComponent implements OnInit, OnDestroy {
                         }
                     });
                 }
+            } else {
+                return data;
             }
         }).then(data => {
             if (data.isSuccess) {
@@ -733,7 +735,7 @@ export class SourceCreateComponent implements OnInit, OnDestroy {
     }
 
     focusInspQty () {
-        document.getElementById('#inspQty').focus();
+        document.getElementById('inspQty').focus();
     }
 
     openSourceCreateModal() {
