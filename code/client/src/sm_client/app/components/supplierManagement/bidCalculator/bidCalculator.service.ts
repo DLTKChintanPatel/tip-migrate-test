@@ -1,14 +1,25 @@
-// LINT_TAG 900F09D86225B2D9948A13B0B7C69C8EFD0800C7485787EA7BD3276F05A9D27
 'use strict';
-import $log from 'hlog';
-import lodash from 'lodash';
+import { Injectable } from '@angular/core';
+import angular from 'angular';
+import { map } from 'rxjs/operators';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { BidCalculatorRating } from 'src/sm_client/app/common/dataservice/domain/bidCalculatorRating.model';
+import { BidCalculatorRequestDTO } from 'src/sm_client/app/common/dataservice/dto/bidCalculatorRequestDTO.model';
+import { BidCalculatorResponseDTO } from 'src/sm_client/app/common/dataservice/dto/bidCalculatorResponseDTO.model';
+import { GItemMasterPartInfoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gItemMasterPartInfoRequestDTO.model';
+import { TipGridColumn } from '../../tipBasicComponents/grid/grid.types';
 
-class BidCalculatorService {
-    constructor(dataService) {
-        this.dataService = dataService;
+@Injectable({
+    providedIn: 'root',
+})
+export class BidCalculatorService {
+    angularDataService: AngularDataService;
+
+    constructor(angularDataService: AngularDataService) {
+        this.angularDataService = angularDataService;
     }
 
-    getSupplierData(params) {
+    getSupplierData(params: BidCalculatorRequestDTO) {
         //Sending List of supplierId s and a partNumber
         //Expecting a list of suppliers with
         // supplierId
@@ -19,16 +30,18 @@ class BidCalculatorService {
         // rating
         // certified discount value
 
-        return this.dataService.getSupplierData(params).then(result => result.data)
+        return this.angularDataService.getSupplierData(params)
+            .pipe(map(result => result.body))
+            .toPromise()
             .then(data => {
-                angular.forEach(data.siteRating, function (value, key) {
+                angular.forEach(data.siteRating, function (value: BidCalculatorRating, key: number) {
                     if (value.rating) {
-                        value.costFactor = Math.round(10000 / value.rating) / 100;
+                        value['costFactor'] = Math.round(10000 / value.rating) / 100;
                     } else {
-                        value.costFactor = 0;
+                        value['costFactor'] = 0;
                     }
-                    angular.forEach(params.supplierList, function (val, k) {
-                        if (value.supplierId == val.supplierId) {
+                    angular.forEach(params['supplierList'], function (val, k) {
+                        if (value['supplierId'] == val.supplierId) {
                             value.siteCode = val.siteCode;
                         }
                     });
@@ -40,44 +53,44 @@ class BidCalculatorService {
             });
     }
 
-    getPartInfo(pn) {
-        //sends a part number,
+    getPartInfo(partNumber: string) {
+        // sends a part number,
         // recieves if valid, and if valid gets part number description and commodity code
         // return {"partNumber": params.partNumber, "partNumberDescription" : "This is a test.", "commodityCode": "some code"}
-        let userData = this.dataService.getUser().getUserData();
-        let params = {
-            "partNumber":         pn,
+        let userData = this.angularDataService.getUser().getUserData();
+        let params: GItemMasterPartInfoRequestDTO = {
+            "partNumber":         partNumber,
             "businessUnit":       userData.businessUnit,
             "masterBusinessUnit": userData.masterBusinessUnit
         };
-        return this.dataService.getPartInfo(params).then(result => result.data);
+        return this.angularDataService.getPartInfo(params).pipe(map(result => result.body));
     }
 
-    getGridColumns(lang) {
-        let columns = [
+    getGridColumns(lang: Map<string, string>) {
+        let columns: Array<TipGridColumn> = [
             {
                 "alignment":    'center',
                 "dataField":    'supplierId',
-                "caption":      lang.SUPPLIER,
+                "caption":      lang['SUPPLIER'],
                 "allowEditing": false,
             },
             {
                 "alignment":    'center',
                 "dataField":    'siteCode',
-                "caption":      lang.SITE_CODE,
+                "caption":      lang['SITE_CODE'],
                 "allowEditing": false,
             },
             {
                 "alignment":    'center',
                 "dataField":    'supplierName',
-                "caption":      lang.SUPPLIER_NAME,
+                "caption":      lang['SUPPLIER_NAME'],
                 "allowEditing": false,
                 "cssClass":     'readonly'
             },
             {
                 "alignment":    'center',
                 "dataField":    'certified',
-                "caption":      lang.CERTIFIED,
+                "caption":      lang['CERTIFIED'],
                 "allowEditing": false,
                 "cssClass":     'readonly',
                 "dataType":     'boolean'
@@ -85,21 +98,21 @@ class BidCalculatorService {
             {
                 "alignment":    'center',
                 "dataField":    'ratingType',
-                "caption":      lang.RATING_TYPE,
+                "caption":      lang['RATING_TYPE'],
                 "allowEditing": false,
                 "cssClass":     'readonly'
             },
             {
                 "alignment":    'center',
                 "dataField":    'rating',
-                "caption":      lang.RATING,
+                "caption":      lang['RATING'],
                 "allowEditing": false,
                 "cssClass":     'readonly'
             },
             {
                 "alignment":    'center',
                 "dataField":    'costFactor',
-                "caption":      lang.COST_FACTOR,
+                "caption":      lang['COST_FACTOR'],
                 "allowEditing": false,
                 "cssClass":     'readonly'
             },
@@ -108,19 +121,19 @@ class BidCalculatorService {
                 "dataField": 'bidPrice',
                 "dataType":  'number',
                 "format":    "#,##0.##",
-                "caption":   lang.BID_PRICE
+                "caption":   lang['BID_PRICE']
             },
             {
                 "alignment":    'center',
                 "dataField":    'relativeCost',
-                "caption":      lang.RELATIVE_COST,
+                "caption":      lang['RELATIVE_COST'],
                 "allowEditing": false,
                 "cssClass":     'readonly'
             },
             {
                 "alignment":    'center',
                 "dataField":    'adjustedCost',
-                "caption":      lang.ADJUSTED_COST,
+                "caption":      lang['ADJUSTED_COST'],
                 "allowEditing": false,
                 "cssClass":     'readonly'
             },
@@ -143,12 +156,4 @@ class BidCalculatorService {
         ];
         return columns;
     }
-
-    static factory(dataService) {
-        // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
-        return new BidCalculatorService(dataService);
-    }
 }
-
-BidCalculatorService.factory.$inject = [ 'dataService' ];
-export default BidCalculatorService;
