@@ -4,6 +4,7 @@ import { FormsModule } from "@angular/forms";
 import { UIRouterModule } from "@uirouter/angular";
 import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
 import { StockRoomFindFormModule } from "src/sm_client/app/components/common/findFormAngular/stockRoomFindForm/stockRoomFindForm.module";
+import { TipDateFieldModule } from "src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module";
 import { TipTreeListModule } from "src/sm_client/app/components/tipBasicComponents/tip-tree-list/tip-tree-list.module";
 import { CheckInTranssactionTransferInComponent } from "./transferIn.component";
 import { checkIntransactionTransferInState } from "./transferIn.state";
@@ -14,6 +15,7 @@ import { checkIntransactionTransferInState } from "./transferIn.state";
         TipAttributeDirectivesModule,
         TipTreeListModule,
         FormsModule,
+        TipDateFieldModule,
         UIRouterModule.forChild({
             states: [
                 checkIntransactionTransferInState

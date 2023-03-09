@@ -42,7 +42,7 @@
                         <div class="row">
                             <div class="col-sm-12 has-feedback">
                                 <label>{{vari[0].CALIBRATION_COST}}</label>
-                                <input (ngModelChange)="valueChanged()" class="form-control" type="number" validate-number id="calibrationCostFromSupplier"
+                                <input (ngModelChange)="valueChanged()" class="form-control" type="number" validateNumber id="calibrationCostFromSupplier"
                                     [(ngModel)]="domain.currentSelectedRecord.calibrationCost" [disabled]="fieldReadOnly()" min="0" max="99999999999.9999"
                                     (focus)="helpModalListener(vari[0].CALIBRATION_COST, 'Calibration_Cost', 'b6b9ce60dfb477ce52f3c2fc0f56a1795aaeb6fbd57dca9a515e04b79d338ca8:1')"/>
                             </div>
@@ -63,9 +63,16 @@
                         <div class="row">
                             <div class="col-sm-12 has-feedback">
                                 <label>{{vari[0].DATE_OF_AUTHORIZING_DOCUMENT}}</label>
-                                <input (ngModelChange)="valueChanged()" class="form-control" type="date" id="supplierAuthDateFromSupplier"
-                                    [(ngModel)]="domain.currentSelectedRecord.supplierAuthDate" [disabled]="fieldReadOnly()" max="9999-12-31" min="2000-01-01"
-                                    (focus)="helpModalListener(vari[0].DATE_OF_AUTHORIZING_DOCUMENT, 'Date_of_Authorizing_Document', 'b6b9ce60dfb477ce52f3c2fc0f56a1795aaeb6fbd57dca9a515e04b79d338ca8:3')" />
+                                <tip-date-field
+                                    (onValueChanged)="valueChanged()"
+                                    className="form-control"
+                                    inputId="supplierAuthDateFromSupplier"
+                                    [(value)]="domain.currentSelectedRecord.supplierAuthDate"
+                                    [readOnly]="fieldReadOnly()"
+                                    max="2999-12-31"
+                                    min="1753-01-01"
+                                    (onFocusIn)="helpModalListener(vari[0].DATE_OF_AUTHORIZING_DOCUMENT, 'Date_of_Authorizing_Document', 'b6b9ce60dfb477ce52f3c2fc0f56a1795aaeb6fbd57dca9a515e04b79d338ca8:3')">
+                                </tip-date-field>
                             </div>
                         </div>
                     </div>
@@ -73,10 +80,16 @@
                         <div class="row">
                             <div class="col-sm-12 has-feedback">
                                 <label>{{vari[0].DATE_NEXT_CALIBRATION_DUE}}</label>
-                                <input (ngModelChange)="valueChanged()" class="form-control" type="date" id="calDueDateFromSupplier"
-                                    [(ngModel)]="domain.currentSelectedRecord.calDueDate" max="9999-12-31" min="2000-01-01"
-                                    [disabled]="fieldReadOnly() || domain.gtSetup.lockCalDueInSup == 'T'"
-                                    (focus)="helpModalListener(vari[0].DATE_NEXT_CALIBRATION_DUE, 'Date_Next_Calibration_Due', 'b6b9ce60dfb477ce52f3c2fc0f56a1795aaeb6fbd57dca9a515e04b79d338ca8:4')" />
+                                <tip-date-field
+                                    (onValueChanged)="valueChanged()"
+                                    className="form-control"
+                                    inputId="calDueDateFromSupplier"
+                                    [(value)]="domain.currentSelectedRecord.calDueDate"
+                                    [readOnly]="fieldReadOnly() || domain.gtSetup.lockCalDueInSup == 'T'"
+                                    max="2999-12-31"
+                                    min="1753-01-01"
+                                    (onFocusIn)="helpModalListener(vari[0].DATE_NEXT_CALIBRATION_DUE, 'Date_Next_Calibration_Due', 'b6b9ce60dfb477ce52f3c2fc0f56a1795aaeb6fbd57dca9a515e04b79d338ca8:4')">
+                                </tip-date-field>
                             </div>
                         </div>
                     </div>
@@ -84,10 +97,16 @@
                         <div class="row">
                             <div class="col-sm-12 has-feedback">
                                 <label>{{vari[0].DATE_CALIBRATION_COMPLETED}}</label>
-                                <input (ngModelChange)="valueChanged()" class="form-control" type="date" id="inDateCompletedFromSupplier"
-                                    [(ngModel)]="domain.currentSelectedRecord.inDateCompleted" max="9999-12-31" min="2000-01-01"
-                                    [disabled]="fieldReadOnly() || domain.gtSetup.lockInDateCompleted == 'T'"
-                                    (focus)="helpModalListener(vari[0].DATE_CALIBRATION_COMPLETED, 'Date_Completed', 'b6b9ce60dfb477ce52f3c2fc0f56a1795aaeb6fbd57dca9a515e04b79d338ca8:5')" />
+                                <tip-date-field
+                                    (onValueChanged)="valueChanged()"
+                                    className="form-control"
+                                    inputId="inDateCompletedFromSupplier"
+                                    [(value)]="domain.currentSelectedRecord.inDateCompleted"
+                                    [readOnly]="fieldReadOnly() || domain.gtSetup.lockInDateCompleted == 'T'"
+                                    max="2999-12-31"
+                                    min="1753-01-01"
+                                    (onFocusIn)="helpModalListener(vari[0].DATE_CALIBRATION_COMPLETED, 'Date_Completed', 'b6b9ce60dfb477ce52f3c2fc0f56a1795aaeb6fbd57dca9a515e04b79d338ca8:5')">
+                                </tip-date-field>
                             </div>
                         </div>
                     </div>

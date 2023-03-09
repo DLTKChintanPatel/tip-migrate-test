@@ -109,10 +109,6 @@
                 [value]="domain.commentsOutMemoText"
                 [readOnly]=true>
             </dx-html-editor>
-            <tip-attachment-bar class="dropup" #checkOutTransactionMemoAttachment
-                [vari]="vari"
-                [(settings)]="checkOutTransactionMemoAttachmentSettings">
-            </tip-attachment-bar>
         </div>
         <div class="col-md-6">
             <label class="wrap-lablel"
@@ -121,11 +117,6 @@
                 [(value)]="domain.commentsInMemoText"
                 [readOnly]=false>
             </dx-html-editor>
-            <tip-attachment-bar class="dropup" #checkInTransactionMemoAttachment
-                [vari]="vari"
-                [(settings)]="checkInTransactionMemoAttachmentSettings"
-                (saveAttachmentGrp)="saveCheckInTransactionAttachment($event)">
-            </tip-attachment-bar>
         </div>
     </div>
     <div class="row margin-btn-rows">
@@ -133,8 +124,14 @@
             <label attr.title="{{vari[0].TRANSACTION_DATE}}">{{vari[0].TRANSACTION_DATE}}</label>
         </div>
         <div class="col-md-2 text-center">
-            <input [disabled]="true" class="form-control" [(ngModel)]="transactionDate" type="date" max="9999-12-31" min="2000-01-01"
-            (focus)="helpModalListener(vari[0].TRANSACTION_DATE, 'Date_Transacted', '1ec020216dcac3c26c97130008bf47f2502a94c0982e9b380ca427264adb9498:6')">
+            <tip-date-field
+                [readOnly]=true
+                className="form-control"
+                [(value)]="transactionDate"
+                max="2999-12-31"
+                min="1753-01-01"
+                (onFocusIn)="helpModalListener(vari[0].TRANSACTION_DATE, 'Date_Transacted', '1ec020216dcac3c26c97130008bf47f2502a94c0982e9b380ca427264adb9498:6')">
+            </tip-date-field>
         </div>
     </div>
     <div class="row margin-btn-rows">

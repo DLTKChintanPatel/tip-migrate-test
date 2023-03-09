@@ -24,8 +24,16 @@
                         <div class="row">
                             <div class="col-sm-12 has-feedback">
                                 <label>{{vari[0].DATE_NEXT_CALIBRATION_DUE}}</label>
-                                <input (ngModelChange)="valueChanged()" class="form-control" type="date" id="calDueDateTransferIn" [(ngModel)]="domain.currentSelectedRecord.calDueDate" max="9999-12-31" min="2000-01-01"
-                                    [disabled]="true" (focus)="helpModalListener(vari[0].DATE_NEXT_CALIBRATION_DUE, 'Date_Next_Calibration_Due', '46cec41e874135f55144a91bf4f8f17957911489640accc32c37a36b040d7835:0')"/>
+                                <tip-date-field
+                                    (onValueChanged)="valueChanged()"
+                                    className="form-control"
+                                    inputId="calDueDateTransferIn"
+                                    [(value)]="domain.currentSelectedRecord.calDueDate"
+                                    [readOnly]=true
+                                    max="2999-12-31"
+                                    min="1753-01-01"
+                                    (onFocusIn)="helpModalListener(vari[0].DATE_NEXT_CALIBRATION_DUE, 'Date_Next_Calibration_Due', '46cec41e874135f55144a91bf4f8f17957911489640accc32c37a36b040d7835:0')">
+                                </tip-date-field>
                             </div>
                         </div>
                     </div>

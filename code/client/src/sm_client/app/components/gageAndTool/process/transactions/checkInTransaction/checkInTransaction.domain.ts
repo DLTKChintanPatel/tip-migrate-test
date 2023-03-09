@@ -221,7 +221,6 @@ export class CheckInTransactionDomain extends EventQueueService<CheckInTransacti
         this.originalTreeListData = [];
         this.selectedRows = [];
         this.header = {};
-        // this.treeListContainer = "";
         this.gtLocationList = [];
         this.allAttachmentBarComponents = [];
         this.selectAll = false;

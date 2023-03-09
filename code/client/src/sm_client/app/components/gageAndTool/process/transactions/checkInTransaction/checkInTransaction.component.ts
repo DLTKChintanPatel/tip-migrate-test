@@ -135,19 +135,6 @@ export class CheckInTransactionComponent extends CheckInTransactionCommonControl
             this.vari = this.tipSharedService.angularDataService.returnLanguage();
         });
 
-        /* $scope.$on('tip:logout', () => {
-            this.removeOrAddListeners(false);
-            var doLogout = this.cleanup("tip:logout");
-            if (angular.isUndefined(doLogout)) {
-                doLogout = true;
-            }
-            if (doLogout) {
-                this.logout(true);
-            } else {
-                this.springlogout();
-            }
-        }); */
-
         this.subscribeToEventQueueService(this.domain, "CLEAR_IN_FROM_SUPPLIER_ITEM_SPECIFIC_DATA", () => {
             this.domain.currentSelectedRecord = {};
         });
@@ -275,8 +262,7 @@ export class CheckInTransactionComponent extends CheckInTransactionCommonControl
         this.domain.invalidHeader = true;
         this.domain.header = {};
         this.domain.requestingEmployee = {};
-        // this.focusId('CheckInTransactionRequestEmployee');
-        $('#' + 'CheckInTransactionRequestEmployee').focus();
+        this.focusId('CheckInTransactionRequestEmployee');
     }
 
     validateEmployee(): void {
@@ -340,8 +326,7 @@ export class CheckInTransactionComponent extends CheckInTransactionCommonControl
             if (!lodash.isNull(warningMessage)) {
                 this.domain.requestingEmployee.password = null;
                 this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK).then(response => {
-                    // this.focusId('CheckInTransactionRequestEmployee');
-                    $('#' + 'CheckInTransactionRequestEmployee').focus();
+                    this.focusId('CheckInTransactionRequestEmployee');
                 });
             }
         });
@@ -349,14 +334,12 @@ export class CheckInTransactionComponent extends CheckInTransactionCommonControl
 
     closePasswordValidationModal() {
         hideModal('#authenticationModal');
-        // this.focusId('CheckInTransactionRequestEmployee');
-        $('#' + 'CheckInTransactionRequestEmployee').focus();
+        this.focusId('CheckInTransactionRequestEmployee');
     }
 
     // common tree list functions
 
     showLoginIdFindForm(): void {
-        // openLoginIdFindForm(this, false);
         this.loginIdFindFormComponent.loadComponent().then(component => {
             component.showFindForm(null, false);
         });
@@ -406,7 +389,8 @@ export class CheckInTransactionComponent extends CheckInTransactionCommonControl
     }
 
     focusId(id: string): void {
-        this.doFocus("#" + id);
+        // this.doFocus("#" + id);
+        $('#' + id).focus();
     }
 
     createRecord(): void {
@@ -513,7 +497,6 @@ export class CheckInTransactionComponent extends CheckInTransactionCommonControl
         this.domain.commentsInMemoText = "";
         this.domain.commentsOutMemoText = "";
         this.domain.dispatchEvent('CLEAR_IN_FROM_SUPPLIER_ITEM_SPECIFIC_DATA');
-        // this.domain.header = {};
     }
 
     validateCheckInServerSide(failsList: Map<String, Map<String, String>>): void {
@@ -650,7 +633,6 @@ export class CheckInTransactionComponent extends CheckInTransactionCommonControl
         };
         if (this.domain.screenName == "TransferIn") {
             gtData.isForTransfer = true;
-            // gtData.readOnly = false;
         }
         return gtData;
     }
@@ -659,9 +641,6 @@ export class CheckInTransactionComponent extends CheckInTransactionCommonControl
         showModal('#assetNumberQuery');
         let statusList: string[] = this.domain.statusList;
         let gtData: any = this.getGtData();
-        /* openAssetNumberFindForm(this, true, gtData, {
-            "statusList": [ ...statusList ]
-        }); */
         this.assetNumberFindFormComponent.loadComponent().then(component => {
             component.showFindForm(true, gtData, {
                 "statusList": [ ...statusList ]
@@ -673,9 +652,6 @@ export class CheckInTransactionComponent extends CheckInTransactionCommonControl
         showModal('#assetNumberQuery');
         let statusList: string[] = this.domain.statusList;
         let gtData: any = this.getGtData();
-        /* openAssetNumberFindForm(this, false, gtData, {
-            "statusList": [ ...statusList ]
-        }); */
         this.assetNumberFindFormComponent.loadComponent().then(component => {
             component.showFindForm(false, gtData, {
                 "statusList": [ ...statusList ]
@@ -684,7 +660,6 @@ export class CheckInTransactionComponent extends CheckInTransactionCommonControl
     }
 
     assetNumberFindFormGridClickOK(rows: AssetNumberFindFormResponseType): void {
-        // if(rows.multiSelect) {
             if(lodash.size(rows.selectedRows) > 0) {
                 let params: ListRequestDTO = {
                     "toolNumList":  rows.selectedRows.map(row => row.toolNum),
@@ -720,10 +695,6 @@ export class CheckInTransactionComponent extends CheckInTransactionCommonControl
                     });
                 }
             }
-        // } else {
-        //     this.domain.transactionTreeData = rows.selectedRows ? rows.selectedRows : [];
-        //     this.domain.dispatchEvent('GT_TRANSACTION_DATA_FETCHED');
-        // }
     }
 
     allowCreate(): boolean {
@@ -754,7 +725,7 @@ export class CheckInTransactionComponent extends CheckInTransactionCommonControl
             } else {
                 this.domain.preventDefaultGridData = data.gtPreventMaintenanceList.filter(item => item.pmType == 'Interval');
                 if (this.domain.preventDefaultGridData.length == 1) {
-                    openMaintenanceDetails(this, this.domain.preventDefaultGridData[0]); // TODO: this function is from the js controller. not migrated yet.
+                    openMaintenanceDetails(this, this.domain.preventDefaultGridData[0]);
                 } else {
                     showModal('preventDefaultModal');
                 }
@@ -766,7 +737,7 @@ export class CheckInTransactionComponent extends CheckInTransactionCommonControl
         let dataGrid: dxDataGrid = this.preventDefaultGridComponent.getGridInstance();
         let selectedRows: GtType[] = dataGrid.getSelectedRowsData();
         if (selectedRows && selectedRows[0]) {
-            openMaintenanceDetails(this, selectedRows[0]); // TODO: this function is from the js controller
+            openMaintenanceDetails(this, selectedRows[0]);
         }
     }
 

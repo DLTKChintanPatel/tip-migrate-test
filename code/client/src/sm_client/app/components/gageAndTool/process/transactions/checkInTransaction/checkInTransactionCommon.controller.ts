@@ -356,7 +356,7 @@ export class CheckInTransactionCommonController extends BaseComponentController 
             } else {
                 this.domain.preventDefaultGridData = data.gtPreventMaintenanceList.filter(item => item.pmType == 'Interval');
                 if (this.domain.preventDefaultGridData.length == 1) {
-                    openMaintenanceDetails(this, this.domain.preventDefaultGridData[0]); // TODO: this function is from the js controller. not migrated yet.
+                    openMaintenanceDetails(this, this.domain.preventDefaultGridData[0]);
                 } else {
                     showModal('preventDefaultModal');
                 }

@@ -8,6 +8,7 @@ import { AssetNumberFindFormModule } from "src/sm_client/app/components/common/f
 import { LoginIdFindFormModule } from "src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module";
 import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
 import { TipAttachmentBarModule } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
+import { TipDateFieldModule } from "src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module";
 import { CheckInTransactionByEmployeeModule } from "./byEmployee/byEmployee.module";
 import { CheckInTransactionComponent } from "./checkInTransaction.component";
 import { checkInTransactionState } from "./checkInTransaction.state";
@@ -23,6 +24,7 @@ import { CheckInTransactionTransferInModule } from "./transferIn/transferIn.modu
         DxHtmlEditorModule,
         TipAttachmentBarModule,
         GridModule,
+        TipDateFieldModule,
         UIRouterModule.forChild({
             states: [
                 checkInTransactionState

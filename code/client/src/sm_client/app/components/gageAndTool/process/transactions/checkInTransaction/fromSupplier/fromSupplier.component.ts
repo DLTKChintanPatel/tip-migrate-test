@@ -81,7 +81,7 @@ export class CheckInTransactionFromSupplierComponent extends CheckInTransactionC
         gridRow.calDueDate = this.domain.currentSelectedRecord.calDueDate;
         gridRow.inDateCompleted = this.domain.currentSelectedRecord.inDateCompleted;
         gridRow.location = this.domain.currentSelectedRecord.location;
-        gridRow.maintenanceDetailsUpdated = true;  // TODO: this property is not in any model.ts file
+        gridRow.maintenanceDetailsUpdated = true;
         if (this.domain.currentSelectedRecord && !lodash.isEqual(this.domain.currentSelectedRecord.frequencyType, 'Uses') && this.domain.currentSelectedRecord.frequency) {
             if (this.domain.gtSetup.calculateToolUsage && lodash.isEqual(this.domain.gtSetup.calDueConfig, 'D')) {
                 if (this.domain.currentSelectedRecord.inDateCompleted) {
