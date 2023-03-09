@@ -2342,6 +2342,12 @@ import { SecGrpToApprRelListResponseDTO } from './dto/secGrpToApprRelListRespons
 import { SecGrpToApprRelSaveRequestDTO } from './dto/secGrpToApprRelSaveRequestDTO.model';
 import { SecGrpToAmTypeRelResponseDTO } from './dto/secGrpToAmTypeRelResponseDTO.model';
 import { SecGrpToAmTypeRelSaveRequestDTO } from './dto/secGrpToAmTypeRelSaveRequestDTO.model';
+import { SaveRiCommentRequestDTO } from './dto/saveRiCommentRequestDTO.model';
+import { SaveRiCommentResponseDTO } from './dto/saveRiCommentResponseDTO.model';
+import { SrReceiverUpdateRequestDTO } from './dto/srReceiverUpdateRequestDTO.model';
+import { SrReceiverUpdateResponseDTO } from './dto/srReceiverUpdateResponseDTO.model';
+import { RiTransactUpdateRequestDTO } from './dto/riTransactUpdateRequestDTO.model';
+import { RiTransactUpdateResponseDTO } from './dto/riTransactUpdateResponseDTO.model';
 
 
 const HTTP = new WeakMap();
@@ -10148,6 +10154,16 @@ export class AngularDataService {
         return this.doPut<SecGrpToAmTypeRelResponseDTO>("securityGroup/amTypeRel/update", params);
     }
 
-    
+    updateSaveSrReceiver(params: SrReceiverUpdateRequestDTO) {
+        return this.doPut<SrReceiverUpdateResponseDTO>('sr/updateSaveSrReceiver', params);
+    }
+
+    saveRiComment(params: SaveRiCommentRequestDTO) {
+        return this.doPut<SaveRiCommentResponseDTO>('ri/saveRiComment', params);
+    }
+
+    updateSaveRiTransact(params: RiTransactUpdateRequestDTO) {
+        return this.doPut<RiTransactUpdateResponseDTO>('ri/updateSaveRiTransact', params);
+    }
 }
 
