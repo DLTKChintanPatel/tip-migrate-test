@@ -162,14 +162,14 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
         super("itemMasterQuery", itemMasterDomain, tipSharedService);
         this.itemMasterQueryService = itemMasterQueryService;
         this.domain = itemMasterDomain;
-        this.stateInfoService = this.tipSharedService.stateInfoService;
-        this.uiRouter = this.tipSharedService.uiRouter;
+        this.stateInfoService = tipSharedService.stateInfoService;
+        this.uiRouter = tipSharedService.uiRouter;
     }
 
     ngOnInit(): void {
         super.onInit();
 
-        this.isFromUIConfig = this.stateInfoService.stateInfo.currentState.includes('uiconfig');
+        this.isFromUIConfig = this.stateInfoService.getCurrentState().includes('uiconfig');
         this.subscribeToEventQueueService(this.domain, "UPDATE_UI_CONFIG", () => {
             this.updateUiConfigFromUiConfig();
         });

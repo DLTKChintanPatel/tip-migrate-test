@@ -233,7 +233,7 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
         this.domain.intervalControlListGridData = [];
         this.intervalControlListGridResults = [];
 
-        if (this.stateInfoService.stateInfo.currentState.includes('uiconfig')) {
+        if (this.stateInfoService.getCurrentState().includes('uiconfig')) {
             this.isFromUIConfig = true;
         }
 

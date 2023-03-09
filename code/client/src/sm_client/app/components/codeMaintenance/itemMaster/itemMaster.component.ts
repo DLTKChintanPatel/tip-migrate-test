@@ -112,7 +112,7 @@ export class ItemMaster extends ItemMasterCommonController implements OnInit, On
         this.updateTcBomGridContainer = GRID_CONTAINERS_GENERIC_NAMES.UPDATE_TC_BOM_GRID_CONTAINER;
         this.updateTcBomGridGenericName = GRID_CONTAINERS_GENERIC_NAMES.UPDATE_TC_BOM_GRID_GENERIC_NAME;
 
-        if (this.stateInfoService.stateInfo.currentState.includes('uiconfig')) {
+        if (this.stateInfoService.getCurrentState().includes('uiconfig')) {
             this.validateUnAuthorizedAccess("MDfrmItemMaster953", "NOT_AUTHORIZED");
         }
         // set default manufacturingPlanRequired
