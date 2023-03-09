@@ -8,7 +8,7 @@ import DataService from '../../../../common/dataservice/dataService';
 
 import {UIRouter} from '@uirouter/angular';
 import BaseComponentController from '../../../baseComponent.controller';
-import { openOperationUpdateForm } from '../../../common/operationUpdateForm/operationUpdateForm.controller';
+
 import { uiLayoutUtils } from 'src/sm_client/app/utils/uiLayoutUtils';
 import { OperationCustomDataCaptureService } from './operationCustomDataCapture.service';
 import { OperationCodeDomain } from '../operationCode.domain';
@@ -32,6 +32,7 @@ import { CustomElementDTO } from '../../../../common/dataservice/dto/customEleme
 import { DataSegmentFindFormComponent } from '../../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component';
 import { TipUiSortableOptions } from '../../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component';
 import { TipQaUiElement } from '../../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
+import { TipOperationUpdateFormComponent } from '../../../common/tipOperationUpdateForm/tipOperationUpdateForm.component';
 
 
 @Component({
@@ -114,6 +115,7 @@ export class OperationCustomDataCaptureComponent extends OperationCodeCommonCont
     angularDataService : AngularDataService;
     @ViewChild('pieceLevelDataCaptureGrid') pieceLevelDataCaptureGrid: GridComponent;
     @ViewChild(DataSegmentFindFormComponent) dataSegmentFindForm: DataSegmentFindFormComponent;
+    @ViewChild(TipOperationUpdateFormComponent) tipOperationUpdateForm: TipOperationUpdateFormComponent;
     receiving: boolean;
     updating: boolean;
    // @ViewChild('testGrid') customDataCalcDataGrid: GridComponent;
@@ -432,7 +434,8 @@ export class OperationCustomDataCaptureComponent extends OperationCodeCommonCont
                 "isFromMfgPlan":   this.isFromMfgPlan,
                 "operationRecord": operationRecord
             };
-            openOperationUpdateForm(this, formParams);
+            this.tipOperationUpdateForm.openOperationUpdateForm(formParams);
+            //openOperationUpdateForm(this, formParams);
         }
     }
 

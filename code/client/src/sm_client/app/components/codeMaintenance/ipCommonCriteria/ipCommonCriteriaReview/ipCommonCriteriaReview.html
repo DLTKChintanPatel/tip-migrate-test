@@ -1,3 +1,4 @@
+<!-- --ignore-html-conversion -->
 <div id="ipCommonCritDetailScreen" class=" white-bk" style="padding:20px">
     <div class="tipitem margin-betn-divs">
         <label class="section-font-size-header">{{ vari[0].COMPLETION }}</label>
@@ -21,7 +22,7 @@
         <label class="section-font-size-header" (focus)="helpModalListener(vari[0].APPROVAL, 'Approval_Group', 'b9ce50dc66af07982b338dc31d2bee9474007c95ce79e54f2f44b289feca96fb:2')" >{{ vari[0].APPROVAL }}</label>
         <div class="row margin-btn-rows">   
             <div class="col-sm-3">
-                <button class="btn btn-md btn-primary" (click)="markAsApproved()" [disabled]="isScreenReadOnly || !critRecord || critRecord.critStatus !='W' ">{{vari[0].MARK_AS_APPROVED}}</button>
+                <button class="btn btn-md btn-primary" (click)="markAsApproved()" [disabled]="isScreenReadOnly || !critRecord || critRecord.critStatus !== 'W' ">{{vari[0].MARK_AS_APPROVED}}</button>
             </div>
             <div class="col-sm-3">
                 <label>{{ vari[0].DATE_APPROVED }}</label>

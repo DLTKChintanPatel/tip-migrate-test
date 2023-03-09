@@ -123,6 +123,8 @@ import { RiCommonCriteriaModule } from "./riAdministration/riCommonCriteria/riCo
 import { ConsumableTransactionModule } from "./gageAndTool/process/transactions/consumableTransaction/consumableTransaction.module";
 
 import { CheckInTransactionModule } from "./gageAndTool/process/transactions/checkInTransaction/checkInTransaction.module";
+import { AssetTransactionModule } from "./codeMaintenance/assetTransaction/assetTransaction.module";
+import { GtTypeModule } from "./codeMaintenance/gtType/gtType.module";
 import { RiMaintenanceModule } from "./riMaintenance/riMaintenance.module";
 
 
@@ -254,6 +256,8 @@ CharManagementModule,
     RiCommonCriteriaModule,
     CheckInTransactionModule,
     ConsumableTransactionModule,
+    AssetTransactionModule,
+    GtTypeModule,
     RiMaintenanceModule
   ],
   entryComponents: []

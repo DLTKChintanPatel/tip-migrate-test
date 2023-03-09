@@ -175,14 +175,10 @@ class WorkInstructionSpecificInstructionsDataController extends WorkInstructionS
                         //$('#summernote').summernote('insertText', '');
                     }
                     if (contents.includes('font-family')) {
-                        let allSpans = $editable[0].querySelectorAll('span');
-                        font = font ? font.replace("\"", "").replace("'", "") : null;
-                        allSpans.forEach(span => {
-                            let font = span.style.fontFamily;
-                            if (font && !self.summerNoteFonts.includes(font)) {
-                                span.style.fontFamily = "Open Sans";
-                            }
-                        });
+                        let allSelector = $editable[0].children;
+                        for (let selector of allSelector) {
+                            self.findSubSelectorAndSetFont(selector);
+                        }
                     }
                 }
             },
@@ -194,6 +190,26 @@ class WorkInstructionSpecificInstructionsDataController extends WorkInstructionS
             'disableDragAndDrop': true
         };
         return config;
+    }
+
+    findSubSelectorAndSetFont(selector) { /// simple DFS approach
+        if (selector.style.fontFamily) {
+            selector.style.fontFamily = this.replaceFont(selector.style.fontFamily);
+        }
+        let subSelectors = selector.children;
+        for (let subSelector of subSelectors) {
+            if (subSelector.children.length > 0) {
+                this.findSubSelectorAndSetFont(subSelector);
+            }
+        }
+    }
+
+    replaceFont(font) {
+        font = font ? font.replace("\"", "").replace("'", "") : null;
+        if (font && !this.summerNoteFonts.includes(font)) {
+            return "Open Sans";
+        }
+        return font;
     }
 
     getEditorConfig() {

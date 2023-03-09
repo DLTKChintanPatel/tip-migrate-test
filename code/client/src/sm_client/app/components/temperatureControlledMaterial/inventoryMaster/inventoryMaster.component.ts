@@ -886,29 +886,29 @@ export class InventoryMasterComponent extends InventoryMasterCommonController im
     }
 
     startCopyRecord() {
-        let numberOfCopiesValidation = this.validateNumberOfCopies();
-        if (numberOfCopiesValidation.validation) {
-            hideModal('#copyRecordModal');
-            this.domain.copyRecordWIP = true;
-            let dataGrid = this.copyRecordGeneratorGridComponent.getGridInstance();
-            dataGrid.saveEditData().then((e) => {
+        let dataGrid = this.copyRecordGeneratorGridComponent.getGridInstance();
+        dataGrid.saveEditData().then((e) => {
+            let numberOfCopiesValidation = this.validateNumberOfCopies();
+            if (numberOfCopiesValidation.validation) {
+                hideModal('#copyRecordModal');
+                this.domain.copyRecordWIP = true;
                 this.createIm();
-            });
-        } else {
-            hideModal('#copyRecordModal');
-            this.tipSharedService.messageDialogBoxService.show(numberOfCopiesValidation.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-                showModal('#copyRecordModal');
-                let rowIndex = numberOfCopiesValidation.duplicateIndex;
-                if (rowIndex >= 0) {
-                    let dataGrid = this.copyRecordGeneratorGridComponent.getGridInstance();
-            // let dataGrid = getGridInstance(this.copyRecordGeneratorGridContainer);
-                    let cellElement = dataGrid.getCellElement(rowIndex, 'container');
-                    dataGrid.focus(cellElement);
-                    dataGrid.editCell(rowIndex, 'container');
-                    dataGrid.selectRowsByIndexes([ rowIndex ]);
-                }
-            });
-        }
+            
+            } else {
+                hideModal('#copyRecordModal');
+                this.tipSharedService.messageDialogBoxService.show(numberOfCopiesValidation.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                    showModal('#copyRecordModal');
+                    let rowIndex = numberOfCopiesValidation.duplicateIndex;
+                    if (rowIndex >= 0) {
+                        let dataGrid = this.copyRecordGeneratorGridComponent.getGridInstance();
+                        let cellElement = dataGrid.getCellElement(rowIndex, 'container');
+                        dataGrid.focus(cellElement);
+                        dataGrid.editCell(rowIndex, 'container');
+                        dataGrid.selectRowsByIndexes([ rowIndex ]);
+                    }
+                });
+            }
+        });
     }
 
     validateNumberOfCopies() {

@@ -20,7 +20,7 @@ import { ActionCodeDeleteOrReactivateRequestDTO } from './dto/actionCodeDeleteOr
 import { ActionCodeListRequestDTO } from './dto/actionCodeListRequestDTO.model';
 import { ActionCodeListResponseDTO } from './dto/actionCodeListResponseDTO.model';
 import { BaseDTO } from './dto/baseDTO.model';
-import lodash from "lodash";
+import lodash, { List } from "lodash";
 import { MemoRequestDTO } from './dto/memoRequestDTO.model';
 import { MemoResponseDTO } from './dto/memoResponseDTO.model';
 import { ActionCodeUpdateResponseDTO } from './dto/actionCodeUpdateResponseDTO.model';
@@ -2289,6 +2289,59 @@ import { CASortApprovalRequestDTO } from './dto/cASortApprovalRequestDTO.model';
 import { CASortApprovalResponseDTO } from './dto/cASortApprovalResponseDTO.model';
 import { CAApprovalCommentsRequestDTO } from './dto/cAApprovalCommentsRequestDTO.model';
 import { CAApprovalCommentsResponseDTO } from './dto/cAApprovalCommentsResponseDTO.model';
+import { GtTransSaveRequestDTO } from './dto/gtTransSaveRequestDTO.model';
+import { GtTransSaveResponseDTO } from './dto/gtTransSaveResponseDTO.model';
+import { GtAssetTransactionsResponseDTO } from './dto/gtAssetTransactionsResponseDTO.model';
+import { GtCustTransRequestDTO } from './dto/gtCustTransRequestDTO.model';
+import { GtCustTransResposesListDTO } from './dto/gtCustTransResposesListDTO.model';
+import { SupplierRecoveryRequestDTO } from './dto/supplierRecoveryRequestDTO.model';
+import { SupplierRecoveryList } from './dto/supplierRecoveryList.model';
+import { SupplierRecoveryDocTypeResponseDTO } from './dto/supplierRecoveryDocTypeResponseDTO.model';
+import { GtToolFamilyListResponseDTO } from './dto/gtToolFamilyListResponseDTO.model';
+import { PurchasingDetailClauseDeleteResponseDTO } from './dto/purchasingDetailClauseDeleteResponseDTO.model';
+import { PurchasingDetailClauseDeleteRequestDTO } from './dto/purchasingDetailClauseDeleteRequestDTO.model';
+import { PurchasingDetailClauseCreateResponseDTO } from './dto/purchasingDetailClauseCreateResponseDTO.model';
+import { PurchasingDetailClauseCreateRequestDTO } from './dto/purchasingDetailClauseCreateRequestDTO.model';
+import { PurchasingDetailUpdateResponseDTO } from './dto/purchasingDetailUpdateResponseDTO.model';
+import { PurchasingDetailUpdateRequestDTO } from './dto/purchasingDetailUpdateRequestDTO.model';
+import { PurchasingDetailAuditTrailResponseDTO } from './dto/purchasingDetailAuditTrailResponseDTO.model';
+import { InspectionPlanRequestDTO } from './dto/inspectionPlanRequestDTO.model';
+import { InspectionPlanResponseDTO } from './dto/inspectionPlanResponseDTO.model';
+import { SecurityGroupSaveRequestDTO } from './dto/securityGroupSaveRequestDTO.model';
+import { SecurityGroupSaveResponseDTO } from './dto/securityGroupSaveResponseDTO.model';
+import { UpdateItemMasterUiConfigRequestDTO } from './dto/updateItemMasterUiConfigRequestDTO.model';
+import { SecurityGroupQueryResponseDTO } from './dto/securityGroupQueryResponseDTO.model';
+import { SecGrpRelListRequestDTO } from './dto/secGrpRelListRequestDTO.model';
+import { SecGrpToRskTypeRelResponseDTO } from './dto/secGrpToRskTypeRelResponseDTO.model';
+import { SecGrpToRskTypeRelSaveRequestDTO } from './dto/secGrpToRskTypeRelSaveRequestDTO.model';
+import { GetActiveTypeListRequestDTO } from './dto/getActiveTypeListRequestDTO.model';
+import { ObjectListResponseDTO } from './dto/objectListResponseDTO.model';
+import { SecGrpToSprTypeRelResponseDTO } from './dto/secGrpToSprTypeRelResponseDTO.model';
+import { SecGrpToSprTypeRelSaveRequestDTO } from './dto/secGrpToSprTypeRelSaveRequestDTO.model';
+import { SecGrpToLoginIdListRequestDTO } from './dto/secGrpToLoginIdListRequestDTO.model';
+import { SecGrpToLoginIdListResponseDTO } from './dto/secGrpToLoginIdListResponseDTO.model';
+import { SecGrpToNcTypeRelResponseDTO } from './dto/secGrpToNcTypeRelResponseDTO.model';
+import { SecGrpToNcTypeRelSaveRequestDTO } from './dto/secGrpToNcTypeRelSaveRequestDTO.model';
+import { SecGrpToGtTypeRelResponseDTO } from './dto/secGrpToGtTypeRelResponseDTO.model';
+import { SecGrpToGtTypeRelSaveRequestDTO } from './dto/secGrpToGtTypeRelSaveRequestDTO.model';
+import { SecGrpToFmeTypeRelSaveRequestDTO } from './dto/secGrpToFmeTypeRelSaveRequestDTO.model';
+import { SecGrpToFmeTypeRelResponseDTO } from './dto/secGrpToFmeTypeRelResponseDTO.model';
+import { SecGrpToDmTypeRelResponseDTO } from './dto/secGrpToDmTypeRelResponseDTO.model';
+import { SecGrpToDmTypeRelSaveRequestDTO } from './dto/secGrpToDmTypeRelSaveRequestDTO.model';
+import { SecGrpToDispCdRelResponseDTO } from './dto/secGrpToDispCdRelResponseDTO.model';
+import { SecGrpToDispCdRelSaveRequestDTO } from './dto/secGrpToDispCdRelSaveRequestDTO.model';
+import { SecGrpToCmTypeRelResponseDTO } from './dto/secGrpToCmTypeRelResponseDTO.model';
+import { SecGrpToCmTypeRelSaveRequestDTO } from './dto/secGrpToCmTypeRelSaveRequestDTO.model';
+import { SecGrpToChTypeRelResponseDTO } from './dto/secGrpToChTypeRelResponseDTO.model';
+import { SecGrpToChTypeRelSaveRequestDTO } from './dto/secGrpToChTypeRelSaveRequestDTO.model';
+import { SecGrpToCaTypeRelResponseDTO } from './dto/secGrpToCaTypeRelResponseDTO.model';
+import { SecGrpToCaTypeRelSaveRequestDTO } from './dto/secGrpToCaTypeRelSaveRequestDTO.model';
+import { SecGrpToApqTypeRelResponseDTO } from './dto/secGrpToApqTypeRelResponseDTO.model';
+import { SecGrpToApqTypeRelSaveRequestDTO } from './dto/secGrpToApqTypeRelSaveRequestDTO.model';
+import { SecGrpToApprRelListResponseDTO } from './dto/secGrpToApprRelListResponseDTO.model';
+import { SecGrpToApprRelSaveRequestDTO } from './dto/secGrpToApprRelSaveRequestDTO.model';
+import { SecGrpToAmTypeRelResponseDTO } from './dto/secGrpToAmTypeRelResponseDTO.model';
+import { SecGrpToAmTypeRelSaveRequestDTO } from './dto/secGrpToAmTypeRelSaveRequestDTO.model';
 import { SaveRiCommentRequestDTO } from './dto/saveRiCommentRequestDTO.model';
 import { SaveRiCommentResponseDTO } from './dto/saveRiCommentResponseDTO.model';
 import { SrReceiverUpdateRequestDTO } from './dto/srReceiverUpdateRequestDTO.model';
@@ -2318,10 +2371,12 @@ export class AngularDataService {
     sfeOperationQuickGridData: any[];
 
     customElementIdCache: any;
+    systemDelimiter: string;
     constructor(private http: HttpClient, dataService: DataService) {
         this.dataService = dataService;
         this.http = http;
         this.customElementIdCache = {};
+        this.systemDelimiter = '';
     }
 
     getBaseApiUrl() {
@@ -9840,10 +9895,9 @@ export class AngularDataService {
     }
 
    //Global product Parameters
-    getGSetup(params) {
+    getGSetup(params?) {
             return this.doPut<GSetupDTO>("gSetup/get", params);
     }
-   
    
     getAgentsAdministrationInfo(params: AgentsAdministrationRequestDTO) {
         return this.doPut<AgentsAdministrationResponseDTO>('interface/getAgentsAdministrationInfo', params);
@@ -9900,6 +9954,206 @@ export class AngularDataService {
         return this.doPut<GetCustomElementsResponseDTO>('dataCapture/getCustomElementsByPkList', params);
     }
 
+    saveUpdateAssetTransaction(params: GtTransSaveRequestDTO) {
+        return this.doPut<GtTransSaveResponseDTO>("cm/saveOrUpdateAssetTransaction", params);
+    }
+
+    queryGtAssetTrans(params: QueryRequestDTO) {
+        return this.doPut<GtAssetTransactionsResponseDTO>("gt/queryAssetTrans", params);
+    }
+
+    listAssetTransaction(params: GtCustTransRequestDTO) {
+        return this.doPut<GtCustTransResposesListDTO>("cm/getGtCustTransList", params);
+    }
+
+    getSystemDelimiter() {
+        if (this.systemDelimiter && this.systemDelimiter.length == 0) {
+            // TODO eventually get this from db settings
+            this.systemDelimiter = ",";
+        }
+        return this.systemDelimiter;
+    }
+
+    getSupplierRecovery(params: SupplierRecoveryRequestDTO) {
+        return this.doPut<SupplierRecoveryList>('supplierMaster/supplierRecoveryList', params);
+    }
+
+    getSupplierRecoveryDocumentTypeList(params: BaseRequestDTO) {
+        return this.doPut<List<SupplierRecoveryDocTypeResponseDTO>>('supplierMaster/getSupplierRecoveryDocumentTypeList', params);
+    }
+
+    getToolFamilyList(params: GtToolFamilyRequestDTO) {
+        return this.doPut<GtToolFamilyListResponseDTO>('gt/getToolFamilyList', params);
+    }
+
+    saveOrUpdateGtType(params: GtTypeRequestDTO) {
+        return this.doPut<GtTypeResponseDTO>('cm/updateSaveGtType', params);
+    }
+
+    deleteGtType(params: GtTypeRequestDTO) {
+        return this.doPut<BaseDTO>('cm/deleteGtTypeRecord', params);
+    }
+
+    gtTypeHistoryList(params: GtTypeRequestDTO) {
+        return this.doPut<GtTypeResponseDTO>('cm/getGtTypeHist', params);
+    }
+
+    processClauseDelete(params: PurchasingDetailClauseDeleteRequestDTO) {
+        return this.doPut<PurchasingDetailClauseDeleteResponseDTO>('SupplierManagement/deletePurchasingDetailClause', params);
+    }
+
+    processClauseInsert(params: PurchasingDetailClauseCreateRequestDTO) {
+        return this.doPut<PurchasingDetailClauseCreateResponseDTO>('SupplierManagement/createPurchasingDetailClause', params);
+    }
+
+    updatePurchaseDetail(params: PurchasingDetailUpdateRequestDTO) {
+        return this.doPut<PurchasingDetailUpdateResponseDTO>('SupplierManagement/purchasingDetailUpdate', params);
+    }
+
+    deletePO(params: PurchasingDetailRequestDTO) {
+        return this.doPut<BaseDTO>('SupplierManagement/deletePO', params);
+    }
+
+    getPoAuditTrail(params: PurchasingDetailRequestDTO) {
+        return this.doPut<PurchasingDetailAuditTrailResponseDTO>('SupplierManagement/getPoAuditTrail', params);
+    }
+
+    reprocessPoLineItemRecords(params: PurchasingDetailMassUpdateRequestDTO) {
+        return this.doPut<PurchasingDetailMassUpdateResponseDTO>("SupplierManagement/reprocessPoLineItemRecords", params);
+    }
+
+    reactivatePO(params: PurchasingDetailRequestDTO) {
+        return this.doPut<BaseDTO>('SupplierManagement/reactivatePO', params);
+    }
+
+    getInspectionPlans(params: InspectionPlanRequestDTO) {
+        return this.doPut<InspectionPlanResponseDTO>('SupplierManagement/getInspectionPlans', params);
+    }
+
+    saveOrUpdateSecurityGroup(params: SecurityGroupSaveRequestDTO) {
+        return this.doPut<SecurityGroupSaveResponseDTO>("securityGroup/saveOrUpdate", params);
+    }
+
+    updateItemMasterUiConfig(params: UpdateItemMasterUiConfigRequestDTO) {
+        return this.doPut<GetItemMasterUiConfigResponseDTO>('securityGroup/updateItemMasterUiConfig', params);
+    }
+
+    getSecurityGroupQueryResult(params: SecurityGroupFindFormRequestDTO) {
+        return this.doPut<SecurityGroupQueryResponseDTO>("securityGroup/query", params);
+    }
+
+    getSecGrpToRskTypeRelList(params: SecGrpRelListRequestDTO) {
+        return this.doPut<SecGrpToRskTypeRelResponseDTO>("securityGroup/rskTypeRel/list", params);
+    }
+
+    updateSecGrpToRskTypeRel(params: SecGrpToRskTypeRelSaveRequestDTO) {
+        return this.doPut<SecGrpToRskTypeRelResponseDTO>("securityGroup/rskTypeRel/update", params);
+    }
+
+    getActiveTypeList(params: GetActiveTypeListRequestDTO) {
+        return this.doPut<ObjectListResponseDTO>("securityGroup/getAllActiveType", params);
+    }
+
+    getSecGrpToSprTypeRelList(params: SecGrpRelListRequestDTO) {
+        return this.doPut<SecGrpToSprTypeRelResponseDTO>("securityGroup/sprTypeRel/list", params);
+    }
+
+    updateSecGrpToSprTypeRel(params: SecGrpToSprTypeRelSaveRequestDTO) {
+        return this.doPut<SecGrpToSprTypeRelResponseDTO>("securityGroup/sprTypeRel/update", params);
+    }
+
+    getSecGrpToLoginIdList(params: SecGrpToLoginIdListRequestDTO) {
+        return this.doPut<SecGrpToLoginIdListResponseDTO>("securityGroup/loginId/list", params);
+    }
+
+    getSecGrpToNcTypeRelList(params: SecGrpRelListRequestDTO) {
+        return this.doPut<SecGrpToNcTypeRelResponseDTO>("securityGroup/ncTypeRel/list", params);
+    }
+
+    updateSecGrpToNcTypeRel(params: SecGrpToNcTypeRelSaveRequestDTO) {
+        return this.doPut<SecGrpToNcTypeRelResponseDTO>("securityGroup/ncTypeRel/update", params);
+    }
+
+    getSecGrpToGtTypeRelList(params: SecGrpRelListRequestDTO) {
+        return this.doPut<SecGrpToGtTypeRelResponseDTO>("securityGroup/gtTypeRel/list", params);
+    }
+
+    updateSecGrpToGtTypeRel(params: SecGrpToGtTypeRelSaveRequestDTO) {
+        return this.doPut<SecGrpToGtTypeRelResponseDTO>("securityGroup/gtTypeRel/update", params);
+    }
+   
+    updateSecGrpToFmeTypeRel(params: SecGrpToFmeTypeRelSaveRequestDTO) {
+        return this.doPut<SecGrpToFmeTypeRelResponseDTO>("securityGroup/fmeTypeRel/update", params);
+    }
+
+    getSecGrpToFmeTypeRelList(params: SecGrpRelListRequestDTO) {
+        return this.doPut<SecGrpToFmeTypeRelResponseDTO>("securityGroup/fmeTypeRel/list", params);
+    }
+
+    getSecGrpToDmTypeRelList(params: SecGrpRelListRequestDTO) {
+        return this.doPut<SecGrpToDmTypeRelResponseDTO>("securityGroup/dmTypeRel/list", params);
+    }
+
+    updateSecGrpToDmTypeRel(params: SecGrpToDmTypeRelSaveRequestDTO) {
+        return this.doPut<SecGrpToDmTypeRelResponseDTO>("securityGroup/dmTypeRel/update", params);
+    }
+
+    getSecGrpToDispCdRelList(params: SecGrpRelListRequestDTO) {
+        return this.doPut<SecGrpToDispCdRelResponseDTO>("securityGroup/dispCdRel/list", params);
+    }
+
+    updateSecGrpToDispCdRel(params: SecGrpToDispCdRelSaveRequestDTO) {
+        return this.doPut<SecGrpToDispCdRelResponseDTO>("securityGroup/dispCdRel/update", params);
+    }
+    
+    getSecGrpToCmTypeRelList(params: SecGrpRelListRequestDTO) {
+        return this.doPut<SecGrpToCmTypeRelResponseDTO>("securityGroup/cmTypeRel/list", params);
+    }
+
+    updateSecGrpToCmTypeRel(params: SecGrpToCmTypeRelSaveRequestDTO) {
+        return this.doPut<SecGrpToCmTypeRelResponseDTO>("securityGroup/cmTypeRel/update", params);
+    }
+
+    getSecGrpToChTypeRelList(params: SecGrpRelListRequestDTO) {
+        return this.doPut<SecGrpToChTypeRelResponseDTO>("securityGroup/chTypeRel/list", params);
+    }
+
+    updateSecGrpToChTypeRel(params: SecGrpToChTypeRelSaveRequestDTO) {
+        return this.doPut<SecGrpToChTypeRelResponseDTO>("securityGroup/chTypeRel/update", params);
+    }
+
+    getSecGrpToCaTypeRelList(params: SecGrpRelListRequestDTO) {
+        return this.doPut<SecGrpToCaTypeRelResponseDTO>("securityGroup/caTypeRel/list", params);
+    }
+
+    updateSecGrpToCaTypeRel(params: SecGrpToCaTypeRelSaveRequestDTO) {
+        return this.doPut<SecGrpToCaTypeRelResponseDTO>("securityGroup/caTypeRel/update", params);
+    }
+
+    getSecGrpToApqTypeRelList(params: SecGrpRelListRequestDTO) {
+        return this.doPut<SecGrpToApqTypeRelResponseDTO>("securityGroup/apqTypeRel/list", params);
+    }
+   
+    updateSecGrpToApqTypeRel(params: SecGrpToApqTypeRelSaveRequestDTO) {
+        return this.doPut<SecGrpToApqTypeRelResponseDTO>("securityGroup/apqTypeRel/update", params);
+    }
+
+    getSecGrpToApprRelList(params: SecGrpRelListRequestDTO) {
+        return this.doPut<SecGrpToApprRelListResponseDTO>("securityGroup/apprGrpRel/list", params);
+    }
+
+    updateSecGrpToApprRel(params: SecGrpToApprRelSaveRequestDTO) {
+        return this.doPut<SecGrpToApprRelListResponseDTO>("securityGroup/apprGrpRel/update", params);
+    }
+
+    getSecGrpToAmTypeRelList(params: SecGrpRelListRequestDTO) {
+        return this.doPut<SecGrpToAmTypeRelResponseDTO>("securityGroup/amTypeRel/list", params);
+    }
+
+    updateSecGrpToAmTypeRel(params: SecGrpToAmTypeRelSaveRequestDTO) {
+        return this.doPut<SecGrpToAmTypeRelResponseDTO>("securityGroup/amTypeRel/update", params);
+    }
+
     updateSaveSrReceiver(params: SrReceiverUpdateRequestDTO) {
         return this.doPut<SrReceiverUpdateResponseDTO>('sr/updateSaveSrReceiver', params);
     }
@@ -9911,10 +10165,5 @@ export class AngularDataService {
     updateSaveRiTransact(params: RiTransactUpdateRequestDTO) {
         return this.doPut<RiTransactUpdateResponseDTO>('ri/updateSaveRiTransact', params);
     }
-
-    
-   
-
-
 }
 

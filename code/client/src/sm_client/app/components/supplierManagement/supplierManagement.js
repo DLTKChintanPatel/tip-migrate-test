@@ -12,15 +12,15 @@ import supplierManagementComponent from './supplierManagement.component';
 import supplierManagementDomain from './supplierManagement.domain';
 import supplierRecovery from './supplierRecovery/supplierRecovery';
 import bidCalculator from './bidCalculator/bidCalculator';
-import purchasingDetail from './purchasingDetail/purchasingDetail';
+//import purchasingDetail from './purchasingDetail/purchasingDetail';
 //import viewMonthlyResults from './viewMonthlyResults/viewMonthlyResults';
 
 let supplierManagement = angular.module('app.suppliermanagement', [
     'ui.router',
     'ui.bootstrap',
-    supplierRecovery.name,
+   // supplierRecovery.name,
     bidCalculator.name,
-    purchasingDetail.name,
+    //purchasingDetail.name,
     //viewMonthlyResults.name
 
 ])

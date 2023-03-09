@@ -757,7 +757,7 @@ export class CmTaskPlanComponent extends ChangemanagementCommonController implem
 
         let nullFields: string[] = [
             "parentTpsn", "dateCompleted", "completedBy", "dateInspected", "inspectedBy", "dateModified",
-            "assignTo", "dateActionDue", "dateExtended", "extendedBy", "nextEscDate", "lastEscLoginid",  "organization"
+            "dateActionDue", "dateExtended", "extendedBy", "nextEscDate", "lastEscLoginid",  "organization"
         ];
 
         for (let i = 0; i < selectedRows.length; i++) {
@@ -769,6 +769,7 @@ export class CmTaskPlanComponent extends ChangemanagementCommonController implem
                 "whoModified":           this.userData.loginId,
                 "taskSequence":          ++lastSequence,
                 "taskPlanMtsn":          selectedRows[i].taskPlanMtsn,
+                "assignTo":              selectedRows[i].assignTo,
                 "attachGrpTaskPlan":     selectedRows[i].attachGrpTaskPlan,
                 "isTaskPlanTextRevised": isNullOrEmpty(selectedRows[i].taskPlanMtsn) ? "F" : "T",
                 "taskPlanText":          null,
