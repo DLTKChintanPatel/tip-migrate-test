@@ -53,7 +53,7 @@ let IpMainIdent = angular.module( 'ipmainident', [
     'supplierfindform',
     'workcenterfind',
     'fracasidentifierfindform',
-    'partcriticalityfindform',
+    partCriticalityFindFormModule.name,
     'processcodefindform',
     'operationfindform'
 ])

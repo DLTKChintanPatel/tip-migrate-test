@@ -39,7 +39,7 @@ import { ItemMasterRequestDTO } from 'src/sm_client/app/common/dataservice/dto/i
 })
 export class SourceCreateComponent implements OnInit, OnDestroy {
     @Input() lang: any;
-    @Output() siCreateCallback= new EventEmitter<SiCreateResponseDTO>();
+    @Output() siCreateCallback = new EventEmitter<SiCreateResponseDTO>();
     userData: any;
     dataService: DataService;
     messageDialogBoxAngularService: MessageDialogBoxAngularService;
@@ -531,7 +531,13 @@ export class SourceCreateComponent implements OnInit, OnDestroy {
             if ( this.invalidInput ) {
                 isValid = false;
                 let warningMessage = this.lang.SI_QUANTITY_IS_LARGER_THEN_AVALIABLE;
-                this.messageDialogBoxAngularService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.messageDialogBoxAngularService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+                    if (response == this.enums.MESSAGE_DIALOG_BOX.NO) {
+                        this.focusInspQty();
+                    } else {
+                        this.siDbCreate();
+                    }
+                });
             }
             if (isValid) {
                 resolve();

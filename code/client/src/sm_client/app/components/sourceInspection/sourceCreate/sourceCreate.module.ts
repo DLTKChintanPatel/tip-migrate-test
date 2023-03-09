@@ -6,7 +6,7 @@ import { PoNumberFindFormModule } from "../../common/findFormAngular/poNumberFin
 import { PartNumberFindFormModule } from "../../common/findFormAngular/partNumberFindForm/partNumberFindForm.module";
 import { ManufacturerFindFormModule } from "../../common/findFormAngular/manufacturerFindForm/manufacturerFindForm.module";
 import { TipInfoDrilldownModule } from "../../common/tipInfoDrilldown/tipInfoDrilldown.module";
-import { SourceCreateComponent } from "./sourceCreate.component";
+import { SourceCreateComponent } from "./sourceCreateAngular.component";
 import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
 
 @NgModule({
