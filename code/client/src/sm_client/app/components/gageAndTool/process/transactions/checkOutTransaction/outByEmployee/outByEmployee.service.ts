@@ -1,7 +1,6 @@
 // LINT_TAG EC313483BD401451271A23984AF89ED7C02AF28F4209717D5129272B5B0276A9
 'use strict';
 
-import { HttpResponse } from "@angular/common/http";
 import { Injectable } from "@angular/core";
 import { Observable } from "rxjs";
 import { map } from "rxjs/operators";

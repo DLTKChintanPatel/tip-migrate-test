@@ -37,22 +37,15 @@ export class CheckOutTransactionCommonController extends BaseComponentController
         this.toolNumbers = [];
         this.treeNodesByToolNum = new Map<string, OriginalTreeListDataInterface>();
         this.childList = new Map<string, OriginalTreeListDataInterface[]>();
-        // this.parentIdExpr = '';
         this.subscribeToEventQueueService(this.domain, 'GT_TRANSACTION_DATA_FETCHED', () => {
             if (this.name != 'checkOutTransaction') {
                 this.domain.selectAll = true;
-                // this.domain.transactionTreeData = this.domain.transactionTreeData.map(item => {
-                //     item.maintenanceDetailsNeeded = item.usesCount && item.usesCount > 0 && self.domain.gtSetup.calculateToolUsage != 'I';
-                //     item.maintenanceDetailsUpdated = false;
-                //     return item;
-                // });
                 this.domain.originalTreeListData = this.domain.originalTreeListData.concat(this.domain.transactionTreeData);
                 let size = this.domain.originalTreeListData.length;
                 this.domain.originalTreeListData = this.sanitizeSelectedList(this.domain.originalTreeListData);
                 if (size > this.domain.originalTreeListData.length) {
                     this.showWarningMessage('A_DUPLICATE_ASSET_NUMBER_ALREADY_EXISTS_IN_THE_TRANSACTION_LISTING');
                 }
-                this.loadTreeList();
                 this.generateTree();
             }
         });
@@ -62,7 +55,6 @@ export class CheckOutTransactionCommonController extends BaseComponentController
                 this.domain.originalTreeListData = [];
                 this.currentSelectedRecord = {};
                 this.currentSelectedKey = null;
-                this.loadTreeList();
                 this.generateTree();
             }
         });
@@ -107,10 +99,6 @@ export class CheckOutTransactionCommonController extends BaseComponentController
         this.domain.recordEdited = false;
         let treeList =  this.domain.treeListComponent.getTreeListInstance();
         this.currentSelectedRecord = lodash.cloneDeep(treeList.getNodeByKey(this.currentSelectedKey).data);
-    }
-
-    loadTreeList(): void {
-        /* TODO: place holder function */
     }
 
     canCheckInPartialTransaction(): boolean {
@@ -212,19 +200,19 @@ export class CheckOutTransactionCommonController extends BaseComponentController
 
     lastRecord(): void {
         let treeList: dxTreeList<OriginalTreeListDataInterface, string> = this.domain.treeListComponent.getTreeListInstance();
-        let index = lodash.size(this.domain.originalTreeListData) - 1;
+        let index: number = lodash.size(this.domain.originalTreeListData) - 1;
         this.navigateGrid(index);
     }
 
     nextRecord(): void {
         let treeList: dxTreeList<OriginalTreeListDataInterface, string> = this.domain.treeListComponent.getTreeListInstance();
-        let index = treeList.getRowIndexByKey(this.currentSelectedKey) + 1;
+        let index: number = treeList.getRowIndexByKey(this.currentSelectedKey) + 1;
         this.navigateGrid(index);
     }
 
     prevRecord(): void {
         let treeList: dxTreeList<OriginalTreeListDataInterface, string> = this.domain.treeListComponent.getTreeListInstance();
-        let index = treeList.getRowIndexByKey(this.currentSelectedKey) - 1;
+        let index: number = treeList.getRowIndexByKey(this.currentSelectedKey) - 1;
         this.navigateGrid(index);
     }
 
@@ -287,7 +275,7 @@ export class CheckOutTransactionCommonController extends BaseComponentController
         }
     }
 
-    removeTransaction() {
+    removeTransaction(): void {
         this.messageDialogBoxService.show(this.getVariMessage('DELETE_SELECTED_ASSET_NUMBERS_FROM_LIST'), MESSAGE_DIALOG_BOX.YESNO).then(res => {
             if (res == MESSAGE_DIALOG_BOX.YES) {
                 this.removeTransactionFromCheckOut();
@@ -295,10 +283,10 @@ export class CheckOutTransactionCommonController extends BaseComponentController
         });
     }
 
-    removeTransactionFromCheckOut() {
+    removeTransactionFromCheckOut(): void {
         if (this.domain.screenName == 'OutByEmployee') {
             this.domain.employeeCheckedOutList = this.domain.employeeCheckedOutList.concat(this.domain.selectedRows);
-            for (var i = 0; i < this.domain.employeeCheckedOutList.length; i++) {
+            for (let i = 0; i < this.domain.employeeCheckedOutList.length; i++) {
                 this.domain.employeeCheckedOutList[i].locationCode = this.domain.outByEmployeeInfo.locationCode;
             }
         }

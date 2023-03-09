@@ -9,7 +9,6 @@ import { EventQueueService } from 'src/sm_client/app/appEvent/event.queue.servic
 import { GtTransUseInfoObj } from 'src/sm_client/app/common/dataservice/domain/gtTransUseInfoObj.model';
 import { TipTreeListComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-tree-list/tip-tree-list.component';
 import { GtMaster } from 'src/sm_client/app/common/dataservice/domain/gtMaster.model';
-import { GtToolUse } from 'src/sm_client/app/common/dataservice/domain/gtToolUse.model';
 import { GtTransactionOutToSupResponseDTO } from 'src/sm_client/app/common/dataservice/dto/gtTransactionOutToSupResponseDTO.model';
 import { GtTransactionOutToCustResponseDTO } from 'src/sm_client/app/common/dataservice/dto/gtTransactionOutToCustResponseDTO.model';
 import { GtTransactionOutByEmployeeResponseDTO } from 'src/sm_client/app/common/dataservice/dto/gtTransactionOutByEmployeeResponseDTO.model';
@@ -112,7 +111,7 @@ export class CheckOutTransactionDomain extends EventQueueService<CheckOutTransac
     outToCustomerInfo: OutToCustomerInfoInterface;
     outToTransferInfo: OutToTransferInfoInterface;
     statusObjList: GtStatus[];
-    employeeCheckedOutTempList: any[];
+    employeeCheckedOutTempList: GtMaster[];
     checkOutCanceled: boolean;
 
     constructor() {

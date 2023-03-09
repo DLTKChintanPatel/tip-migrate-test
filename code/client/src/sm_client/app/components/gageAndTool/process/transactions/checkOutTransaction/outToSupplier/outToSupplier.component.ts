@@ -6,6 +6,7 @@ import { DxHtmlEditorComponent } from "devextreme-angular";
 import dxTreeList from "devextreme/ui/tree_list";
 import lodash from "lodash";
 import { RiPoLineItemDTO } from "src/sm_client/app/common/dataservice/domain/riPoLineItemDTO.model";
+import { FindFormPoListRequestDTO } from "src/sm_client/app/common/dataservice/dto/findFormPoListRequestDTO.model";
 import { InfoDrilldownRequestDTO, InfoDrillDownType } from "src/sm_client/app/common/dataservice/dto/infoDrilldownRequestDTO.model";
 import { GRID_CONTAINERS_GENERIC_NAMES, INFO_DRILLDOWN_TYPE, MESSAGE_DIALOG_BOX } from "src/sm_client/app/components/common/enums-angular";
 import { PoNumberFindFormComponent, PoNumberFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/poNumberFindForm/poNumberFindForm.component";
@@ -30,7 +31,6 @@ import { OutToSupplierService } from "./outToSupplier.service";
 
 export class OutToSupplierComponent extends CheckOutTransactionCommonController implements OnInit, OnDestroy, AfterViewInit {
     supplierMRUValues: string[];
-    findFormLoaded: any; /* TODO: type check */
     siteCodeList: string[];
     infoDrillDownSupplierType: INFO_DRILLDOWN_TYPE;
     @ViewChild(TipTreeListComponent) treeListComponent: TipTreeListComponent;
@@ -54,10 +54,6 @@ export class OutToSupplierComponent extends CheckOutTransactionCommonController 
         public domain: CheckOutTransactionDomain, public tipSharedService: TipSharedService) {
         super("OutToSupplier", checkOutTransactionService, domain, tipSharedService);
         this.messageDialogBoxService = this.tipSharedService.messageDialogBoxAngularService;
-
-        // this.loadAssetStatus();
-        // this.domain.header.loginId = this.userData.loginId;
-        // this.priorityList = [ 0, 1, 2, 3, 4, 5, 6, 7, 8, 9 ];
     }
     ngOnInit(): void {
         super.onInit();
@@ -72,7 +68,6 @@ export class OutToSupplierComponent extends CheckOutTransactionCommonController 
         this.domain.header.loginId = this.userData.loginId;
         this.domain.requestingEmployee = {};
         this.currentSelectedRecord = {};
-        this.findFormLoaded = {};
         this.currentCustomerFindFormField = '';
         this.domain.screenName = "OutToSupplier";
         this.supplierMRUValues = this.dataService.getMRUList("supplierMRU");
@@ -100,20 +95,6 @@ export class OutToSupplierComponent extends CheckOutTransactionCommonController 
         this.domain.outToSupplierInfo.poReleaseNum = 0;
     }
 
-    // loadAssetStatus() {
-    //     let params = {
-    //         "businessUnit": this.userData.businessUnit
-    //     };
-    //     this.dataService.getAssetStatusList(params).then(data => {
-    //         if (data.data.message) {
-    //             this.showWarningMessage(data.data.message);
-    //         } else {
-    //             this.assetStatusList = data.data.statusList ? data.data.statusList : [];
-    //             this.assetStatusList = this.assetStatusList.map(row => row.gtStatusCode).sort();
-    //         }
-    //     });
-    // }
-
     loadTreeList(): void {
         this.convertStringToDateForListData([ "outDate", "dueDate", "calDueDate" ]);
         this.generateTree();
@@ -124,18 +105,10 @@ export class OutToSupplierComponent extends CheckOutTransactionCommonController 
         let treeList: dxTreeList<OriginalTreeListDataInterface, string> = this.domain.treeListComponent.getTreeListInstance();
         let gridRow: OriginalTreeListDataInterface = treeList.getNodeByKey(this.currentSelectedRecord.toolNum).data;
 
-        // gridRow.calDueDate = this.currentSelectedRecord.calDueDate;
-        // gridRow.location = this.currentSelectedRecord.location;
-
-        // gridRow.gtStatusCode = this.currentSelectedRecord.gtStatusCode;
-        // gridRow.assetCriticalityCode = this.currentSelectedRecord.assetCriticalityCode;
-        // gridRow.priority = this.currentSelectedRecord.priority;
-        // gridRow.maintenanceDetailsUpdated = true;
         super.cancelChanges();
     }
 
     openSupplierFindFormModal(): void {
-        // angular.element('#supplierQuery').modal('show');
         showModal('#supplierQuery');
         let params = {
             "mfgOnly": (this.domain.gtSetup && this.domain.gtSetup.toolMfgOnly == 'T') ? true : false
@@ -208,11 +181,11 @@ export class OutToSupplierComponent extends CheckOutTransactionCommonController 
     }
 
     populatePoNumberFields(): void {
-        let params = {
+        let params: FindFormPoListRequestDTO = {
             "poNumber":     this.domain.outToSupplierInfo.poNumber,
             "businessUnit": this.userData.businessUnit
         };
-        this.outToSupplierService.getPoNumberList( params ).subscribe( data =>{
+        this.outToSupplierService.getPoNumberList( params ).subscribe( data => {
             if ( data.message ) {
                 this.messageDialogBoxService.show(data.message, MESSAGE_DIALOG_BOX.OK);
             } else {
@@ -247,10 +220,6 @@ export class OutToSupplierComponent extends CheckOutTransactionCommonController 
                 "businessUnit":    this.userData.businessUnit,
                 "drilldownType":   type
             };
-            this.findFormLoaded.infoDrillDown = true;
-            /* this.timeout(() => {
-                showInfoDrilldown(this, caption, params);
-            }, 0); */
             this.infoDrillDownComponent.loadComponent().then(component => {
                 component.showInfoDrilldown(caption, params);
             })

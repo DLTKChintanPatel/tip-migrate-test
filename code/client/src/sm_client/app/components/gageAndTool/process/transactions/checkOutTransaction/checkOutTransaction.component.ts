@@ -2,15 +2,12 @@
 'use strict';
 import { HttpResponse } from '@angular/common/http';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { DxoShowModule } from 'devextreme-angular/ui/nested';
 import dxTreeList from 'devextreme/ui/tree_list';
 import $log from 'hlog';
 import lodash from 'lodash';
 import { Observable } from 'rxjs';
-import { GtMaster } from 'src/sm_client/app/common/dataservice/domain/gtMaster.model';
 import { GtStatus } from 'src/sm_client/app/common/dataservice/domain/gtStatus.model';
 import { GtType } from 'src/sm_client/app/common/dataservice/domain/gtType.model';
-import { CheckOutToolDisplayMessageDTO } from 'src/sm_client/app/common/dataservice/dto/checkOutToolDisplayMessageDTO.model';
 import { DateOfExpectedReturnForGtCheckOutRequestDTO } from 'src/sm_client/app/common/dataservice/dto/dateOfExpectedReturnForGtCheckOutRequestDTO.model';
 import { FindFormAssetNumberRequestDTO } from 'src/sm_client/app/common/dataservice/dto/findFormAssetNumberRequestDTO.model';
 import { FindFormAssetNumberResponseDTO } from 'src/sm_client/app/common/dataservice/dto/findFormAssetNumberResponseDTO.model';
@@ -24,8 +21,6 @@ import { MESSAGE_DIALOG_BOX, VALIDATION_TYPE } from 'src/sm_client/app/component
 import { AssetNumberFindFormComponent, AssetNumberFindFormResponseType } from 'src/sm_client/app/components/common/findFormAngular/assetNumberFindForm/assetNumberFindForm.component';
 import { LoginIdFindFormComponent, LoginIdFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
 import { MessageDialogBoxAngularService } from 'src/sm_client/app/components/messageDialogBoxAngular/messageDialogBoxAngular.service';
-import { TipTreeListComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-tree-list/tip-tree-list.component';
-import { TipTreeListColumn, TipTreeListConfig } from 'src/sm_client/app/components/tipBasicComponents/tip-tree-list/tip-tree-list.types';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { dateToFrmtDate, dateToFrmtDateDetailed, dateToFrmtDateDetailedWithoutAmPm, frmtDateToDate, frmtDateToDateWithoutTime } from 'src/sm_client/app/utils/dateUtils';
@@ -44,8 +39,8 @@ export class CheckOutTransactionComponent extends CheckOutTransactionCommonContr
     checkOutDataResponse: GtTransactionOutResponseDTO;
     warningToolFailedMsg: string;
     newcalDueDate: string;
-    recalcList: string; /* TODO: type check (string / Date) */
-    fieldLabels: any; /* TODO: type check */
+    recalcList: string;
+    fieldLabels: any;
 
     loginIdFindFormComponent = new LazyLoadedChildHelper<LoginIdFindFormComponent>();
     @ViewChild(LoginIdFindFormComponent) set loginIdFindFormInit(element: LoginIdFindFormComponent) {
@@ -59,27 +54,6 @@ export class CheckOutTransactionComponent extends CheckOutTransactionCommonContr
 
     constructor(public checkOutTransactionService: CheckOutTransactionService, public domain: CheckOutTransactionDomain, public tipSharedService: TipSharedService) {
         super('checkOutTransaction', checkOutTransactionService, domain, tipSharedService);
-
-        // if(this.userData.gtData.gtAccessMap.GTfrmCheckInCustomer233 && this.userData.gtData.gtAccessMap.GTfrmCheckInCustomer233.accessType == 'E'){
-        //     this.customerTabIsDisabled = false;
-        // } else{
-        //     this.customerTabIsDisabled = true;
-        // }
-        // if(this.userData.gtData.gtAccessMap.GTfrmCheckInEmp233 && this.userData.gtData.gtAccessMap.GTfrmCheckInEmp233.accessType == 'E'){
-        //     this.employeeTabIsDisabled = false;
-        // } else{
-        //     this.employeeTabIsDisabled = true;
-        // }
-        // if(this.userData.gtData.gtAccessMap.GTfrmCheckInSupplier233 && this.userData.gtData.gtAccessMap.GTfrmCheckInSupplier233.accessType == 'E'){
-        //     this.supplierTabIsDisabled = false;
-        // } else{
-        //     this.supplierTabIsDisabled = true;
-        // }
-        // if(this.userData.gtData.gtAccessMap.GTfrmTransferInEmp233 && this.userData.gtData.gtAccessMap.GTfrmTransferInEmp233.accessType == 'E'){
-        //     this.transferTabIsDisabled = false;
-        // } else{
-        //     this.transferTabIsDisabled = true;
-        // }
 
         /* $scope.$on('tip:logout', () => {
             this.removeOrAddListeners(false);
@@ -99,8 +73,6 @@ export class CheckOutTransactionComponent extends CheckOutTransactionCommonContr
         this.domain.onBusinessUnitUpdated(this.userData);
         this.domain.stateChanging = false;
         this.domain.invalidPassword = true;
-        // this.preventDefaultGridContainer = PREVENT_DEFAULT_GRID_CONTAINER;
-        // this.preventDefaultGridConfig = this.getPreventDefaultGridConfig();
         this.domain.clearTab();
         // this.focusId('gtTransactionOutAssetNumber'); // TODO: discuss. the input field is not caught. That's why, cannot be focused right now.
         if (this.name == 'checkOutTransaction' && !this.domain.transactionDate) {
@@ -136,30 +108,6 @@ export class CheckOutTransactionComponent extends CheckOutTransactionCommonContr
         this.getAssetStatusList();
         this.getDateOfExpectedReturn();
     }
-
-    // getPreventDefaultGridConfig() {
-    //     let self = this;
-    //     let gridConfig = new GridController().getGridDefaultConfig();
-    //     gridConfig['columns'] = this.checkOutTransactionService.getPreventDefaultColumns(this.vari[0]);
-    //     gridConfig['columnAutoWidth'] = true;
-    //     gridConfig['wordWrapEnabled'] = true;
-    //     gridConfig['bindingOptions'] =  {
-    //         dataSource: 'vm.results'
-    //     };
-    //     gridConfig['height'] = 200;
-    //     gridConfig.onContentReady = (e) => {
-    //         $log.info('onContentReady', e);
-    //         if(self.domain.preventDefaultGridData.length > 0) {
-    //             var keys = e.component.getSelectedRowKeys();
-    //             if (keys.length == 0) {
-    //                 $log.info("Selecting First Row");
-    //                 e.component.selectRowsByIndexes(0);
-    //             }
-    //         }
-    //     };
-
-    //     return gridConfig;
-    // }
 
     getGtType(): void {
         let params = {
@@ -391,7 +339,7 @@ export class CheckOutTransactionComponent extends CheckOutTransactionCommonContr
         return doLogout;
     }
 
-    createRecord() {
+    createRecord(): void {
         if (this.domain.header.toolNum != null && this.domain.header.toolNum != '') {
             let params: FindFormAssetNumberRequestDTO = {
                 "toolNum":      this.domain.header.toolNum,
@@ -420,33 +368,9 @@ export class CheckOutTransactionComponent extends CheckOutTransactionCommonContr
         return this.checkOutTransactionService.validateAssetNumberWithStatus(params);
     }
 
-    // updateCommentsWithHtml() {
-    //     let commentsText = "";
-    //     if (this.domain.screenName == "OutToSupplier") {
-    //         commentsText = $("#checkOutSupplierComments").html();
-    //         this.domain.outToSupplierInfo.commentsText = this.removeHeadAndBodyTagsFromHTML(commentsText);
-    //     } else if (this.domain.screenName == "OutToTransfer") {
-    //         commentsText = $("#checkOutTransferComments").html();
-    //         this.domain.outToTransferInfo.commentsText = this.removeHeadAndBodyTagsFromHTML(commentsText);
-    //     } else if (this.domain.screenName == "OutByEmployee") {
-    //         // commentsText = this.domain.outByEmployeeInfo.commentsText;
-    //         // this.domain.outByEmployeeInfo.commentsText = this.removeHeadAndBodyTagsFromHTML(commentsText);
-    //     } else if (this.domain.screenName == "OutToCustomer") {
-    //         commentsText = $("#checkOutCustomerComments").html();
-    //         this.domain.outToCustomerInfo.commentsText = this.removeHeadAndBodyTagsFromHTML(commentsText);
-    //     }
-    // }
-
     checkOutTransactionData(warningAccepted: string[] = [], contDespiteFails: boolean = false, assetValidationAccepted: boolean = false): void {
         // TODO: Client side validation needed for requirement WR-VII-JW-0095.05 - 06
-        // let commentsText = $('#checkInTransactionMemo2').html();
-        // this.domain.selectedRows = this.domain.selectedRows.map(item => {
-        //     item.commentInText = commentsText;
-        //     item.inDate = this.transactionDate;
-        //     return item;
-        // })
         if (this.isScreenDataValid()) {
-            // this.updateCommentsWithHtml();
             if (this.domain.screenName == "OutByEmployee" &&  this.domain.outByEmployeeInfo.workOrder) {
                 this.dataService.addMRUEntry( "workOrderMRU", this.domain.outByEmployeeInfo.workOrder);
             }
@@ -637,7 +561,7 @@ export class CheckOutTransactionComponent extends CheckOutTransactionCommonContr
         let preventList: string[] = [];
         let recalcDate: string[];
         this.newcalDueDate = null;
-        this.recalcList = /* "" */ null;
+        this.recalcList = null;
         let preventToolList= [];
         this.fieldLabels = {
             "locationCode":        this.vari[0].LOCATION_CODE,
@@ -737,8 +661,7 @@ export class CheckOutTransactionComponent extends CheckOutTransactionCommonContr
         return null;
     }
 
-    findMultipleAsset() {
-        // angular.element('#assetNumberQuery').modal('show');
+    findMultipleAsset(): void {
         showModal('#assetNumberQuery');
         let statusList: string[] = this.domain.statusList;
         let gtData: GtType = {
@@ -756,8 +679,7 @@ export class CheckOutTransactionComponent extends CheckOutTransactionCommonContr
         });
     }
 
-    openAssetNumberFindFormModal() {
-        // angular.element('#assetNumberQuery').modal('show');
+    openAssetNumberFindFormModal(): void {
         showModal('#assetNumberQuery');
         let statusList: string[] = this.domain.statusList;
         let gtData: GtType = {
@@ -780,24 +702,6 @@ export class CheckOutTransactionComponent extends CheckOutTransactionCommonContr
             //TODO
             this.domain.transactionTreeData = rows.selectedRows ? rows.selectedRows : [];
             this.domain.dispatchEvent('GT_TRANSACTION_DATA_FETCHED');
-            // let params = {
-            //     "toolNumList":  dataList.map(row => row.toolNum),
-            //     "gtype":        this.userData.gtData.gtype,
-            //     "stockRoom":    this.userData.gtData.stockRoom,
-            //     "businessUnit": this.userData.businessUnit
-            // };
-            // let transactionPromise = this.fetchTransactionData(params);
-
-            // if (transactionPromise) {
-            //     transactionPromise.then(data => {
-            //         if (data.message) {
-            //             this.showWarningMessage(data.message);
-            //         } else {
-            //             this.domain.transactionTreeData = data.transactionList ? data.transactionList : [];
-            //             this.$scope.$broadcast('GT_TRANSACTION_DATA_FETCHED');
-            //         }
-            //     });
-            // }
         } else {
             this.domain.transactionTreeData = rows.selectedRows ? rows.selectedRows : [];
             this.domain.dispatchEvent('GT_TRANSACTION_DATA_FETCHED');
@@ -818,10 +722,6 @@ export class CheckOutTransactionComponent extends CheckOutTransactionCommonContr
             this.domain.byTransCommentEditable = accessType;
         }
     }
-
-    // setCheckOutCommentDivAccess(id, accessType) {
-    //     $("#" + id).attr('contenteditable', accessType);
-    // }
 
     allowCreate(): boolean {
         return this.domain.header.toolNum && this.domain.header.toolNum.length;

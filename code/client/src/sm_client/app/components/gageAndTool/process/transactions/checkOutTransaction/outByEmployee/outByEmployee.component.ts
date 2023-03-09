@@ -1,17 +1,6 @@
 // LINT_TAG F85C90F9A3DD57D3CEA1AD617D3B6B0EC0FD55655372CC5CCBACE432AB14878C
 'use strict';
-import CheckOutTransactionController from '../checkOutTransaction.controller';
-import { getTreeListInstance } from "../../../../../treeList/treeList.controller";
-import { openFactoryFindForm } from '../../../../../common/factoryFindForm/factoryFindForm.controller';
-import { openLocationFindForm } from '../../../../../common/locationFindForm/locationFindForm.controller';
-import { openProjectFindForm } from '../../../../../common/projectFindForm/projectFindForm.controller';
-import { openContractFindForm } from '../../../../../common/contractFindForm/contractFindForm.controller';
-import { openWorkOrderFindForm } from '../../../../../common/workOrderFindForm/workOrderFindForm.controller';
-import { openProgramFindForm } from '../../../../../common/programFindForm/programFindForm.controller';
-import { openWorkCenterFindForm } from '../../../../../common/workCenterFind/workCenterFind.controller';
-import { getGridInstance, initGridStateStoring, getToolBarConfig, gridDoubleClick, gridSelectAll } from './../../../../../grid/grid.controller';
-import { downloadFileFromServer } from '../../../../../common/downloadFile/downloadFile.controller';
-import GridController from './../../../../../grid/grid.controller';
+import { gridSelectAll } from './../../../../../grid/grid.controller';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { CheckOutTransactionCommonController } from '../checkOutTransactionCommon.controller';
 import { CheckOutTransactionService } from '../checkOutTransaction.service';
@@ -21,7 +10,6 @@ import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from 'src/sm_client
 import { MessageDialogBoxAngularService } from 'src/sm_client/app/components/messageDialogBoxAngular/messageDialogBoxAngular.service';
 import RestServiceProvider from 'src/sm_client/app/common/dataservice/restServiceProvider';
 import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
-import { TipTreeListConfig } from 'src/sm_client/app/components/tipBasicComponents/tip-tree-list/tip-tree-list.types';
 import { OutByEmployeeService } from './outByEmployee.service';
 import dxTreeList from 'devextreme/ui/tree_list';
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
@@ -33,7 +21,7 @@ import { ContractFindFormComponent, ContractFindFormEvent } from 'src/sm_client/
 import { WorkOrderFindFormComponent, WorkOrderFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/workOrderFindForm/workOrderFindForm.component';
 import { ProgramFindFormComponent, ProgramFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/programFindForm/programFindForm.component';
 import { WorkCenterFindFormComponent, WorkCenterFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/workCenterFindForm/workCenterFindForm.component';
-import { TipGridColumn, TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
+import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import lodash from 'lodash';
 import { GetToolsForLabelRequestDTO } from 'src/sm_client/app/common/dataservice/dto/getToolsForLabelRequestDTO.model';
@@ -43,7 +31,6 @@ import { SaveLabelDataRequestDTO } from 'src/sm_client/app/common/dataservice/dt
 import { GtTransactionOutCvsDTO } from 'src/sm_client/app/common/dataservice/dto/gtTransactionOutCvsDTO.model';
 import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { WorkOrderRequestDTO } from 'src/sm_client/app/common/dataservice/dto/workOrderRequestDTO.model';
-import { TipAttachmentSettings } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
 import { TipTreeListComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-tree-list/tip-tree-list.component';
@@ -103,9 +90,6 @@ export class OutByEmployeeComponent extends CheckOutTransactionCommonController 
         super("OutByEmployee", checkOutTransactionService, domain, tipSharedService);
 
         this.messageDialogBoxService = this.tipSharedService.messageDialogBoxAngularService;
-        // this.loadAssetStatus();
-        // this.domain.header.loginId = this.userData.loginId;
-        // this.priorityList = [ 0, 1, 2, 3, 4, 5, 6, 7, 8, 9 ];
     }
     ngOnInit(): void {
         super.onInit();
@@ -149,20 +133,6 @@ export class OutByEmployeeComponent extends CheckOutTransactionCommonController 
         this.setEditorConfig();
     }
 
-    // loadAssetStatus() {
-    //     let params = {
-    //         "businessUnit": this.userData.businessUnit
-    //     };
-    //     this.dataService.getAssetStatusList(params).then(data => {
-    //         if (data.data.message) {
-    //             this.showWarningMessage(data.data.message);
-    //         } else {
-    //             this.assetStatusList = data.data.statusList ? data.data.statusList : [];
-    //             this.assetStatusList = this.assetStatusList.map(row => row.gtStatusCode).sort();
-    //         }
-    //     });
-    // }
-
     loadTreeList(): void {
         this.convertStringToDateForListData([ "outDate", "dueDate", "calDueDate" ]);
         this.generateTree();
@@ -173,29 +143,20 @@ export class OutByEmployeeComponent extends CheckOutTransactionCommonController 
         let treeList: dxTreeList<OriginalTreeListDataInterface, string> = this.domain.treeListComponent.getTreeListInstance();
         let gridRow: OriginalTreeListDataInterface = treeList.getNodeByKey(this.currentSelectedRecord.toolNum /* TODO: check if the key is toolNum or not */).data;
 
-        // gridRow.calDueDate = this.currentSelectedRecord.calDueDate;
-        // gridRow.location = this.currentSelectedRecord.location;
-
-        // gridRow.gtStatusCode = this.currentSelectedRecord.gtStatusCode;
-        // gridRow.assetCriticalityCode = this.currentSelectedRecord.assetCriticalityCode;
-        // gridRow.priority = this.currentSelectedRecord.priority;
-        // gridRow.maintenanceDetailsUpdated = true;
         super.cancelChanges();
     }
 
     openFactoryFindFormModal(): void {
         // openFactoryFindForm(this);
         this.factoryFindFormComponent.loadComponent().then(component => {
-            component.showFindForm(/* 'GT', false */);
+            component.showFindForm();
         });
     }
 
     factoryFindFormGridClickOK(data: FactoryFindFormEvent): void {
         if (data && data[0].factoryCode) {
             this.domain.outByEmployeeInfo.factoryCode = data[0].factoryCode;
-            // this.recordIsEdited();
         }
-        // hideModal('#factoryQuery');
     }
     factoryFindFormClickCancel(): void {
         hideModal('#factoryQuery');
@@ -232,8 +193,7 @@ export class OutByEmployeeComponent extends CheckOutTransactionCommonController 
         if (selectedRows != null && selectedRows[0] != null) {
             this.domain.outByEmployeeInfo.project = selectedRows[0].project;
             this.domain.outByEmployeeInfo.contract = selectedRows[0].contract;
-            this.domain.outByEmployeeInfo.priority = selectedRows[0].priorityRating; /* TODO: type check */
-            // this.recordIsEdited();
+            this.domain.outByEmployeeInfo.priority = selectedRows[0].priorityRating;
         }
     }
 
@@ -248,7 +208,6 @@ export class OutByEmployeeComponent extends CheckOutTransactionCommonController 
     contractFindFormGridClickOK ( rowsData: ContractFindFormEvent ): void {
         hideModal('#contractQuery');
         this.domain.outByEmployeeInfo.contract = rowsData[0].contract;
-        // this.recordIsEdited();
     }
 
     openWorkOrderFindFormModal(): void {
@@ -263,7 +222,6 @@ export class OutByEmployeeComponent extends CheckOutTransactionCommonController 
         this.domain.outByEmployeeInfo.workOrder = rowData.workOrder;
         this.domain.outByEmployeeInfo.project = rowData.project;
         this.domain.outByEmployeeInfo.contract = rowData.contract;
-        // this.recordIsEdited();
     }
 
     openProgramFindFormModal(): void {
@@ -286,7 +244,6 @@ export class OutByEmployeeComponent extends CheckOutTransactionCommonController 
     programFindFormGridClickOK ( selectedRows: ProgramFindFormEvent ): void {
         hideModal('#programQuery');
         this.domain.outByEmployeeInfo.programCode = selectedRows[0].programCode;
-        // this.recordIsEdited();
     }
 
     openWorkCenterFindFormModal(): void {
@@ -300,21 +257,13 @@ export class OutByEmployeeComponent extends CheckOutTransactionCommonController 
         hideModal('#workCenterQuery');
         if (selectedListRow) {
             this.domain.outByEmployeeInfo.workCenter = selectedListRow[0].workCenter;
-            // this.recordIsEdited();
         }
     }
-
-    // Check out click process start
-    // performCheckOutTool(){
-    //     let params ={
-
-    //     }
-    // }
 
     togglePrintOutLabels(): void {
         this.printSelection = "A";
         this.employeeCheckedOutGridContainer = 'employeeCheckedOutGridContainer';
-        this.employeeCheckedOutGridConfig = this.employeeCheckedOutGridConfig1();
+        this.employeeCheckedOutGridConfig = this.getEmployeeCheckedOutGridConfig();
         if (lodash.size(this.domain.toolListForLabelPrinting) > 0) {
             let params: GetToolsForLabelRequestDTO = {
                 "businessUnit": this.userData.businessUnit,
@@ -324,10 +273,10 @@ export class OutByEmployeeComponent extends CheckOutTransactionCommonController 
                 this.domain.employeeCheckedOutTempList = data.toolList ? data.toolList : [];
                 for (let i = 0; i < this.domain.employeeCheckedOutTempList.length; i++) {
                     if (this.domain.employeeCheckedOutTempList[i].lastCalDate) {
-                        this.domain.employeeCheckedOutTempList[i].lastCalDate = dateToFrmtDate(this.domain.employeeCheckedOutTempList[i].lastCalDate);
+                        this.domain.employeeCheckedOutTempList[i].lastCalDate = this.domain.employeeCheckedOutTempList[i].lastCalDate;
                     }
                     if (this.domain.employeeCheckedOutTempList[i].calDueDate) {
-                        this.domain.employeeCheckedOutTempList[i].calDueDate = dateToFrmtDate(this.domain.employeeCheckedOutTempList[i].calDueDate);
+                        this.domain.employeeCheckedOutTempList[i].calDueDate = this.domain.employeeCheckedOutTempList[i].calDueDate;
                     }
                 }
                 if (this.domain.employeeCheckedOutTempList.length == 1) {
@@ -342,7 +291,7 @@ export class OutByEmployeeComponent extends CheckOutTransactionCommonController 
         }
     }
 
-    employeeCheckedOutGridConfig1(): TipGridConfig<any> { /* TODO: change name of the function (remote '1' from the name) */
+    getEmployeeCheckedOutGridConfig(): TipGridConfig<any> {
         let gridConfig: TipGridConfig<any> = GridComponent.getGridDefaultConfig(this.employeeCheckedOutGridContainer);
         gridConfig.columns = this.outByEmployeeService.getEmployeeCheckedOutColumns(this.vari[0]);
         gridConfig.columnAutoWidth = true;
@@ -469,18 +418,6 @@ export class OutByEmployeeComponent extends CheckOutTransactionCommonController 
         hiddenField.setAttribute( "name", "data" );
         hiddenField.setAttribute( "value", params );
         form.appendChild( hiddenField );
-        //let params = this.prepParamsForReportCvs(rows);
-
-        // Object.keys( params ).forEach( function ( key ) {
-        //     var value = params[key];
-
-        //     var hiddenField = document.createElement( "input" );
-        //     hiddenField.setAttribute( "type", "hidden" );
-        //     hiddenField.setAttribute( "name", key );
-        //     hiddenField.setAttribute( "value", value );
-
-        //     form.appendChild( hiddenField );
-        // } );
     }
 
     prepParamsForReport (row: any): any { // TODO: no use for this function
@@ -490,61 +427,6 @@ export class OutByEmployeeComponent extends CheckOutTransactionCommonController 
             "calDueDate":   row.calDueDate,
         };
     }
-
-    // downloadFile(data) {
-    //     let self = this;
-    //     this.API_BASE_URL = this.dataService.API_BASE_URL;
-    //     var url = this.API_BASE_URL + '/gt/downloadTransactionOutPDF';
-    //     let downloadFileParams = {};
-    //     downloadFileParams.toolNum = data.toolNum;
-    //     downloadFileParams.locationCode = data.locationCode;
-    //     downloadFileParams.calDueDate = data.calDueDate;
-    //     //downloadFileParams.businessUnit = data.businessUnit;
-    //     downloadFileParams._csrf = this.xsrf;
-    //     this.dataService.updateRequests(false); //Show load panel
-    //     return this.$http({
-    //         "method":  'POST',
-    //         "url":     url,
-    //         "data":    'toolNum=' + data.toolNum + '&locationCode=' + data.locationCode + '&calDueDate=' + data.calDueDate + '&_csrf=' + data._csrf,
-    //         "headers": {
-    //             'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8',
-    //             'Accept':       'text/html, */*'
-    //         },
-    //         "responseType": 'arraybuffer'
-    //     }).then(function (resp, status) {
-    //         self.dataService.updateReponses(false); //Hide load panel
-    //         let respData = resp.data;
-    //         console.log('success');
-    //         let headers = new Headers();
-
-    //         var filename = headers['x-filename'];
-    //         var contentType = headers['content-type'];
-
-    //         var linkElement = document.createElement('a');
-    //         try {
-    //             var blob = new Blob([ respData ], { "type": contentType });
-    //             var downloadUrl = window.URL.createObjectURL(blob);
-
-    //             linkElement.setAttribute('href', downloadUrl);
-    //             linkElement.setAttribute("download", data.filename);
-
-    //             var clickEvent = new MouseEvent("click", {
-    //                 "view":       window,
-    //                 "bubbles":    true,
-    //                 "cancelable": false
-    //             });
-    //             linkElement.dispatchEvent(clickEvent);
-    //         } catch (ex) {
-    //             console.log(ex);
-    //         }
-    //         return true;
-    //     },
-    //     function (response) {
-    //         self.dataService.updateReponses(false);
-    //         console.log('error');
-    //         return false;
-    //     });
-    // }
 
     setEditorConfig(): void {
         let editorConfig = getDefaultHtmlEditorConfig();

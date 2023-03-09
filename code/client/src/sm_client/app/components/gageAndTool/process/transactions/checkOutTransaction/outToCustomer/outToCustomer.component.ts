@@ -9,9 +9,7 @@ import { ContractFindFormComponent, ContractFindFormEvent } from 'src/sm_client/
 import { CustomerFindFormComponent, CustomerFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/customerFindForm/customerFindForm.component';
 import { ProgramFindFormComponent, ProgramFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/programFindForm/programFindForm.component';
 import { TipInfoDrilldownComponent } from 'src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.component';
-import { TipAttachmentSettings } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { TipTreeListComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-tree-list/tip-tree-list.component';
-import { TipTreeListConfig } from 'src/sm_client/app/components/tipBasicComponents/tip-tree-list/tip-tree-list.types';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
@@ -55,9 +53,6 @@ export class OutToCustomerComponent extends CheckOutTransactionCommonController 
     constructor(public outToCustomerService: OutToCustomerService, public checkOutTransactionService: CheckOutTransactionService,
         public domain: CheckOutTransactionDomain, public tipSharedService: TipSharedService) {
         super("OutToCustomer", checkOutTransactionService, domain, tipSharedService);
-        // this.loadAssetStatus();
-        // this.domain.header.loginId = this.userData.loginId;
-        // this.priorityList = [ 0, 1, 2, 3, 4, 5, 6, 7, 8, 9 ];
     }
     ngOnInit(): void {
         super.onInit();
@@ -94,42 +89,20 @@ export class OutToCustomerComponent extends CheckOutTransactionCommonController 
         this.setEditorConfig();
     }
 
-    // loadAssetStatus() {
-    //     let params = {
-    //         "businessUnit": this.userData.businessUnit
-    //     };
-    //     this.dataService.getAssetStatusList(params).then(data => {
-    //         if (data.data.message) {
-    //             this.showWarningMessage(data.data.message);
-    //         } else {
-    //             this.assetStatusList = data.data.statusList ? data.data.statusList : [];
-    //             this.assetStatusList = this.assetStatusList.map(row => row.gtStatusCode).sort();
-    //         }
-    //     });
-    // }
-
-    loadTreeList() {
+    loadTreeList(): void {
         this.convertStringToDateForListData([ "outDate", "dueDate", "calDueDate" ]);
         this.generateTree();
         this.treeListConfig = this.getTreeListConfig(this.outToCustomerService.getTreeListColumns(this.vari[0]));
     }
 
-    saveChanges() {
+    saveChanges(): void {
         let treeList: dxTreeList<OriginalTreeListDataInterface, string> = this.domain.treeListComponent.getTreeListInstance();
         let gridRow: OriginalTreeListDataInterface = treeList.getNodeByKey(this.currentSelectedRecord.toolNum /* TODO: check if toolNum is used as the key */).data;
 
-        // gridRow.calDueDate = this.currentSelectedRecord.calDueDate;
-        // gridRow.location = this.currentSelectedRecord.location;
-
-        // gridRow.gtStatusCode = this.currentSelectedRecord.gtStatusCode;
-        // gridRow.assetCriticalityCode = this.currentSelectedRecord.assetCriticalityCode;
-        // gridRow.priority = this.currentSelectedRecord.priority;
-        // gridRow.maintenanceDetailsUpdated = true;
         super.cancelChanges();
     }
 
-    openCustomerFindFormModal () {
-        // angular.element( '#customerQuery' ).modal( 'show' );
+    openCustomerFindFormModal (): void {
         showModal('#customerQuery');
         // openCustomerFindForm( this );
         this.customerFindFormComponent.loadComponent().then(component => {
@@ -137,12 +110,12 @@ export class OutToCustomerComponent extends CheckOutTransactionCommonController 
         })
     }
 
-    customerFindFormGridClickOK ( selectedRow: CustomerFindFormEvent ) {
+    customerFindFormGridClickOK ( selectedRow: CustomerFindFormEvent ): void {
         hideModal('#customerQuery');
         this.domain.outToCustomerInfo.customer = selectedRow[0].customer;
     }
 
-    openContractFindFormModal() {
+    openContractFindFormModal(): void {
         // openContractFindForm( this, false );
         showModal('#contractQuery');
         this.contractFindFormComponent.loadComponent().then(component => {
@@ -150,15 +123,12 @@ export class OutToCustomerComponent extends CheckOutTransactionCommonController 
         })
     }
 
-    contractFindFormGridClickOK ( rowData: ContractFindFormEvent ) {
-        // angular.element( '#contractQuery' ).modal( 'hide' );
+    contractFindFormGridClickOK ( rowData: ContractFindFormEvent ): void {
         hideModal('#contractQuery');
         this.domain.outToCustomerInfo.contract = rowData[0].contract;
-        // this.recordIsEdited();
     }
 
-    openProgramFindFormModal() {
-        // angular.element( '#programQuery' ).modal( 'show' );
+    openProgramFindFormModal(): void {
         showModal('#programQuery');
         // openProgramFindForm( this );
         this.programFindFormComponent.loadComponent().then(component => {
@@ -166,14 +136,13 @@ export class OutToCustomerComponent extends CheckOutTransactionCommonController 
         })
     }
 
-    programFindFormGridClickOK ( selectedRow: ProgramFindFormEvent ) {
-        // angular.element( '#programQuery' ).modal( 'hide' );
+    programFindFormGridClickOK ( selectedRow: ProgramFindFormEvent ): void {
         hideModal('#programQuery');
         this.domain.outToCustomerInfo.programCode = selectedRow[0].programCode;
         // this.recordIsEdited();
     }
 
-    setEditorConfig() {
+    setEditorConfig(): void {
         let editorConfig = getDefaultHtmlEditorConfig();
         editorConfig.height = 200;
         editorConfig.readOnly = !this.domain.byCustCommentEditable;
@@ -185,7 +154,7 @@ export class OutToCustomerComponent extends CheckOutTransactionCommonController 
         setHtmlConfigToComponent(this.checkOutCommentsHtmlEditorComponent, editorConfig);
     }
 
-    showInfoDrilldownFrom(fieldData: string, caption: string, type: InfoDrillDownType) {
+    showInfoDrilldownFrom(fieldData: string, caption: string, type: InfoDrillDownType): void {
         if (!isNullOrEmpty(fieldData) && type != null) {
             let params: InfoDrilldownRequestDTO = {
                 "drilldownValue": fieldData,

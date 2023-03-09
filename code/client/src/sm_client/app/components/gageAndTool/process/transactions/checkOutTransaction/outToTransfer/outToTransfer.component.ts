@@ -4,13 +4,11 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { DxHtmlEditorComponent } from "devextreme-angular";
 import dxTreeList from "devextreme/ui/tree_list";
-import moment from "moment";
 import { AcGtAccess } from "src/sm_client/app/common/dataservice/domain/acGtAccess.model";
 import { SecGrpRelListRequestDTO } from "src/sm_client/app/common/dataservice/dto/secGrpRelListRequestDTO.model";
 import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from "src/sm_client/app/components/common/enums-angular";
 import { TipTreeListComponent } from "src/sm_client/app/components/tipBasicComponents/tip-tree-list/tip-tree-list.component";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import { dateToFrmtDate } from "src/sm_client/app/utils/dateUtils";
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from "src/sm_client/app/utils/dxUtils/dxHtmlUtils";
 import { CheckOutTransactionDomain, OriginalTreeListDataInterface } from "../checkOutTransaction.domain";
 import { CheckOutTransactionService } from "../checkOutTransaction.service";
@@ -51,8 +49,6 @@ export class OutToTransferComponent extends CheckOutTransactionCommonController 
         this.domain.screenName = "OutToTransfer";
         this.domain.outToTransferInfo = {};
         this.domain.outToTransferInfo.dateTransferOut = this.domain.transactionDate ? new Date(this.domain.transactionDate).toString() : null;
-        // this.loadAssetStatus();
-        // this.domain.header.loginId = this.userData.loginId;
 
         this.subscribeToEventQueueService(this.domain, 'GT_CANCEL_TRANSACTION_CHECK_OUT', () => {
             this.loadToolTypeStockRoomCombination();
@@ -72,20 +68,6 @@ export class OutToTransferComponent extends CheckOutTransactionCommonController 
         this.setEditorConfig();
     }
 
-    // loadAssetStatus() {
-    //     let params = {
-    //         "businessUnit": this.userData.businessUnit
-    //     };
-    //     this.dataService.getAssetStatusList(params).then(data => {
-    //         if (data.message) {
-    //             this.showWarningMessage(data.message);
-    //         } else {
-    //             this.assetStatusList = data.statusList ? data.statusList : [];
-    //             this.assetStatusList = this.assetStatusList.map(row => row.gtStatusCode).sort();
-    //         }
-    //     });
-    // }
-
     loadTreeList(): void {
         this.convertStringToDateForListData([ "outDate", "dueDate", "calDueDate" ]);
         this.generateTree();
@@ -96,13 +78,6 @@ export class OutToTransferComponent extends CheckOutTransactionCommonController 
         let treeList: dxTreeList<OriginalTreeListDataInterface, string> = this.domain.treeListComponent.getTreeListInstance();
         let gridRow: OriginalTreeListDataInterface = treeList.getNodeByKey(this.currentSelectedRecord.toolNum).data;
 
-        // gridRow.calDueDate = this.currentSelectedRecord.calDueDate;
-        // gridRow.location = this.currentSelectedRecord.location;
-
-        // gridRow.gtStatusCode = this.currentSelectedRecord.gtStatusCode;
-        // gridRow.assetCriticalityCode = this.currentSelectedRecord.assetCriticalityCode;
-        // gridRow.priority = this.currentSelectedRecord.priority;
-        // gridRow.maintenanceDetailsUpdated = true;
         super.cancelChanges();
     }
 
@@ -141,7 +116,7 @@ export class OutToTransferComponent extends CheckOutTransactionCommonController 
         this.domain.outToTransferInfo.newStockRoom = this.userData.gtData.stockRoom;
     }
 
-    setEditorConfig() {
+    setEditorConfig(): void {
         let editorConfig = getDefaultHtmlEditorConfig();
         editorConfig.height = 200;
         editorConfig.readOnly = !this.domain.byTransCommentEditable;
