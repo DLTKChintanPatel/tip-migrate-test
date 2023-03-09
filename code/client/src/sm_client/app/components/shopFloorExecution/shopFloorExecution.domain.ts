@@ -272,6 +272,7 @@ export class ShopFloorExecutionDomain extends EventQueueService<DmDomainEvents,a
     customElementsInstDataFromDb: SnCustomData[];
     workOrderHasBatch: Map<string, boolean>;
     completeGroupListingData: OperationStepBatchDTO[];
+    groupManagementInfoForSaveCustomData: OperationStepBatchDTO;
     timeLapseWarningResolveFunc: () => void;
     groupManagementCompleteBatchDeferred: (GroupManagementCompletionStatus) => void;
     singleStepCompletionPromise: (boolean) => void;
