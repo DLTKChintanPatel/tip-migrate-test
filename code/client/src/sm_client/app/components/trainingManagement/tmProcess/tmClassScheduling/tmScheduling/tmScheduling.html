@@ -6,11 +6,11 @@
             <div class="pull-right">
                 <label >{{vari[0].NUMBER_REGISTERED}}</label> <input type="text" validateNumber [(ngModel)]="numRegisted" readonly class="form-control" style="width: 60px;display: inline-block" (focus)="helpModalListener(vari[0].NUMBER_REGISTERED, 'Number_Registered', '610420d81a855a1d04c003cc74ebda0d7d8925f6493b22cf58f5514f85190988:0')">
                 <label >{{vari[0].NUMBER_SCHEDULED}}</label> <input type="text" validateNumber [(ngModel)]="numScheduled" readonly class="form-control" style="width: 60px;display: inline-block" (focus)="helpModalListener(vari[0].NUMBER_SCHEDULED, 'Number_Scheduled', '610420d81a855a1d04c003cc74ebda0d7d8925f6493b22cf58f5514f85190988:1')">
-                <button class="btn btn-primary" [disabled]="domain.recordEdited || !isClassScheduleEditAllowed()" (click)="openExpiredSkillSearchFormModal()">{{ vari[0].EXPIRED_SKILLS_SEARCH}}</button>
-                <button class="btn" title="New" [disabled]="domain.recordEdited || !isClassScheduleEditAllowed()  " (click)="createNewRelation()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
-                <button class="btn" title="Delete" [disabled]="domain.recordEdited|| domain.tmPwadmin.removePersonnelFromSchedule == 'F' || !isClassScheduleEditAllowed() " (click)="triggerDeleteRelation()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
-                <button class="btn" title="Save" [disabled]="domain.saveDataDisable || !isClassScheduleEditAllowed() " (click)="saveData()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
-                <button class="btn" title="Cancel" [disabled]="domain.saveDataDisable || !isClassScheduleEditAllowed()" (mousedown)="cancelRelationData()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
+                <button class="btn btn-primary" [disabled]="domain.recordEdited || !isScreenReadOnly()" (click)="openExpiredSkillSearchFormModal()">{{ vari[0].EXPIRED_SKILLS_SEARCH}}</button>
+                <button class="btn" title="New" [disabled]="domain.recordEdited || !isScreenReadOnly()  " (click)="createNewRelation()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
+                <button class="btn" title="Delete" [disabled]="domain.recordEdited || domain.tmPwadmin.removePersonnelFromSchedule == 'F' || !isScreenReadOnly() " (click)="triggerDeleteRelation()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
+                <button class="btn" title="Save" [disabled]="domain.saveDataDisable || !isScreenReadOnly() " (click)="saveData()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+                <button class="btn" title="Cancel" [disabled]="domain.saveDataDisable || !isScreenReadOnly()" (mousedown)="cancelRelationData()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
             </div>
         </div>
     </div>

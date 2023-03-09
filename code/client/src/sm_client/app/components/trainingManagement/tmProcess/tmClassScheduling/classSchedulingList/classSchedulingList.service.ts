@@ -3,8 +3,6 @@ import { map } from 'rxjs/operators';
 import { Injectable } from '@angular/core';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { Observable } from 'rxjs';
-import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
-import { MemoResponseDTO } from 'src/sm_client/app/common/dataservice/dto/memoResponseDTO.model';
 import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { QueryRequestDTO } from 'src/sm_client/app/common/dataservice/dto/queryRequestDTO.model';
 import { TmClassListResponseDTO } from 'src/sm_client/app/common/dataservice/dto/tmClassListResponseDTO.model';
@@ -15,10 +13,6 @@ import { TmClassListResponseDTO } from 'src/sm_client/app/common/dataservice/dto
 export class ClassSchedulingListService {
 
     constructor (public angularDataService: AngularDataService) {}
-
-    getMemoText(params: MemoRequestDTO): Observable<MemoResponseDTO> {
-        return this.angularDataService.getMemoText(params).pipe(map(response => response.body));
-    }
 
     queryClassSchedule(params: QueryRequestDTO): Observable<TmClassListResponseDTO> {
         return this.angularDataService.queryClassSchedule(params).pipe(map(response => response.body));

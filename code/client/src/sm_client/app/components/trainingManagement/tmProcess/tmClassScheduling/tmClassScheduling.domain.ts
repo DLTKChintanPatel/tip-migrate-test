@@ -14,20 +14,22 @@ import { GInspSkillLevel } from 'src/sm_client/app/common/dataservice/domain/gIn
 export type TmClassSchedulingDomainEventTypes = DOMAIN_EVENT_TYPES;
 
 type DateTypes = 'plannedStartDate' | 'plannedEndDate' | 'dateCompleted' | 'dateModified';
-export interface TmClassScheduleRecord extends Omit<TmClassScheduleDTO, DateTypes> {
-    'plannedStartDate'?: Date | string;
-    'plannedEndDate'?: Date | string;
-    'dateCompleted'?: Date | string;
-    'dateModified'?: Date | string;
+export interface TmTrainingClassRecord extends Omit<TmClassScheduleDTO, DateTypes> {
+    plannedStartDate?: Date | string;
+    plannedEndDate?: Date | string;
+    dateCompleted?: Date | string;
+    dateModified?: Date | string;
+    isClassPurposeRevised?: string;
+    isInstCommentsRevised?: string;
 }
 @Injectable({
     providedIn: 'root',
 })
 export class TmClassSchedulingDomain extends EventQueueService<TmClassSchedulingDomainEventTypes, any> implements DomainInterface {
     businessUnit: string;
-    originalGridData: TmClassScheduleRecord[];
-    currentGridResults: TmClassScheduleRecord[];
-    currentSelectedRecord: TmClassScheduleRecord;
+    originalGridData: TmTrainingClassRecord[];
+    currentGridResults: TmTrainingClassRecord[];
+    currentSelectedRecord: TmTrainingClassRecord;
     currentRecordIndex: number;
     gridSettings: any;
     buIndependent: boolean;
@@ -44,8 +46,7 @@ export class TmClassSchedulingDomain extends EventQueueService<TmClassScheduling
     tmPwadmin: TmPwadmin;
     qfQuery: QueryBuilderQueryType;
     allAttachmentBars: TipAttachmentBarComponent[];
-    originalRecord: TmClassScheduleRecord;
-    active: boolean;
+    originalRecord: TmTrainingClassRecord;
     accessType: string;
     classAccessType: string;
     schedulingAccessType: string;
@@ -84,30 +85,29 @@ export class TmClassSchedulingDomain extends EventQueueService<TmClassScheduling
         this.originalRecord = {};
         this.allAttachmentBars = [];
         this.deptNumList = [];
-        this.active = true;
     }
 
-    getOriginalGridData(): TmClassScheduleRecord[] {
+    getOriginalGridData(): TmTrainingClassRecord[] {
         return this.originalGridData;
     }
 
-    setOriginalGridData(originalGridData: TmClassScheduleRecord[]): void {
+    setOriginalGridData(originalGridData: TmTrainingClassRecord[]): void {
         this.originalGridData = originalGridData;
     }
 
-    getCurrentGridResults(): TmClassScheduleRecord[] {
+    getCurrentGridResults(): TmTrainingClassRecord[] {
         return this.currentGridResults;
     }
 
-    setCurrentGridResults(currentGridResults: TmClassScheduleRecord[]): void {
+    setCurrentGridResults(currentGridResults: TmTrainingClassRecord[]): void {
         this.currentGridResults = currentGridResults;
     }
 
-    getCurrentSelectedRecord(): TmClassScheduleRecord {
+    getCurrentSelectedRecord(): TmTrainingClassRecord {
         return this.currentSelectedRecord;
     }
 
-    setCurrentSelectedRecord(currentSelectedRecord: TmClassScheduleRecord) {
+    setCurrentSelectedRecord(currentSelectedRecord: TmTrainingClassRecord) {
         this.currentSelectedRecord = currentSelectedRecord ?? {};
     }
 
@@ -167,8 +167,23 @@ export class TmClassSchedulingDomain extends EventQueueService<TmClassScheduling
         return this.menuAccessKey;
     }
 
-    getNewRecord(userData: any): TmClassScheduleRecord {
+    getNewRecord(userData: any): TmTrainingClassRecord {
         return {
+            "businessUnit":                 userData.businessUnit,
+            "updatePersonnelToSkillRel":    'F',
+            "followupSurveyReq":            'F',
+            "refresherCourseOnly":          'F',
+            "certificateReq":               'F',
+            "gradeReq":                     'F',
+            "testingReq":                   'F',
+            "registrationNotificationSent": 'F',
+            "attachmentGrp2":               0,
+            "budgetApproved":               'F',
+            "trainingClassSn":              0,
+            "tmTrainingClassPk":            0,
+            "attachmentGrp":                0,
+            "surveyReq":                    'F',
+            "RStatus":                      'A'
         };
     }
 

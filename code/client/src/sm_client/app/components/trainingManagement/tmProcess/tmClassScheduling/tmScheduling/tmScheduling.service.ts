@@ -1,10 +1,7 @@
 'use strict';
 import { Injectable } from '@angular/core';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-import { Observable } from 'rxjs';
 import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
-import { PersonnelIdFindFormRequestDTO } from 'src/sm_client/app/common/dataservice/dto/personnelIdFindFormRequestDTO.model';
-import { PersonnelIdFindFormResponseListDTO } from 'src/sm_client/app/common/dataservice/dto/personnelIdFindFormResponseListDTO.model';
 
 @Injectable({
     providedIn: 'root',
@@ -12,10 +9,6 @@ import { PersonnelIdFindFormResponseListDTO } from 'src/sm_client/app/common/dat
 export class TmSchedulingService {
 
     constructor (public angularDataService: AngularDataService) {}
-
-    findPersonnelIdList(params: PersonnelIdFindFormRequestDTO): Observable<PersonnelIdFindFormResponseListDTO> {
-        return this.angularDataService.findPersonnelIdList(params);
-    }
 
     getLocationCodeBinLocationGridColumns(lang: Map<string, string>, readOnlyScaFields: boolean, self: any): TipGridColumn[] {
         let columns: TipGridColumn[] = [
@@ -99,7 +92,7 @@ export class TmSchedulingService {
                 "dataField":    'reasonForAbsence',
                 "dataType":     'string',
                 "caption":      lang['REASON_FOR_ABSENCE'],
-                "allowEditing": self.domain.tmPwadmin && self.domain.tmPwadmin.editReasonForAbsence == 'T' && self.userData.menuAccessMap.TMtsScheduling671 && self.userData.menuAccessMap.TMtsScheduling671.accessType === 'E'
+                "allowEditing": self.domain.tmPwadmin?.editReasonForAbsence == 'T' && self.domain.schedulingAccessType == 'E'
             },
             {
                 "alignment": 'center',

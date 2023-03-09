@@ -32,16 +32,16 @@ export class TmClassSchedulingService {
         return this.angularDataService.getTmPwadmin(params).pipe(map(response => response.body));
     }
 
+    getTmParameters(params: TmParametersRequestDTO): Observable<TmParametersResponseDTO> {
+        return this.angularDataService.getTmParameters(params).pipe(map(response => response.body));
+    }
+
     getPersonnelIdDeptNum(params: PersonnelToDeptNumRequestDTO): Observable<PersonnelToDeptNumResponseDTO> {
         return this.angularDataService.getPersonnelIdDeptNum(params).pipe(map(response => response.body));
     }
 
     saveUpdateClassScheduling(params: SaveClassSchedulingRequestDTO): Observable<TmClassListResponseDTO> {
         return this.angularDataService.saveUpdateClassScheduling(params).pipe(map(response => response.body));
-    }
-
-    getTmParameters(params: TmParametersRequestDTO): Observable<TmParametersResponseDTO> {
-        return this.angularDataService.getTmParameters(params).pipe(map(response => response.body));
     }
 
     getTmTrainingClassHist(params: TmClassHistRequestDTO): Observable<TmClassHistResponseDTO> {

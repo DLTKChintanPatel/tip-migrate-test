@@ -3,7 +3,7 @@ import $log from 'hlog';
 import lodash from 'lodash';
 import { Component, OnInit, OnDestroy, AfterViewInit, ViewChild } from '@angular/core';
 import { TmClassSchedulingCommonController } from '../tmClassSchedulingCommon.controller';
-import { TmClassSchedulingDomain } from '../tmClassSchedulingAngular.domain';
+import { TmClassSchedulingDomain } from '../tmClassScheduling.domain';
 import { TmClassSchedulingService } from '../tmClassScheduling.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { TmSchedulingService } from './tmScheduling.service';
@@ -24,6 +24,7 @@ import dxDataGrid, { CellClickEvent, ColumnEditCellTemplateData } from 'devextre
 import { PersonnelIdFindFormRequestDTO } from 'src/sm_client/app/common/dataservice/dto/personnelIdFindFormRequestDTO.model';
 import { PersonnelIdResponseDTO } from 'src/sm_client/app/common/dataservice/dto/personnelIdResponseDTO.model';
 import { SaveClassSchedulingRequestDTO } from 'src/sm_client/app/common/dataservice/dto/saveClassSchedulingRequestDTO.model';
+import { CleanUpEvents, StateTransitionInfo } from 'src/sm_client/app/components/baseComponent.controller';
 
 @Component({
     selector: 'tm-scheduling',
@@ -36,14 +37,13 @@ export class TmSchedulingComponent extends TmClassSchedulingCommonController imp
     tmClassSchedulingListGridConfig: TipGridConfig<TmSchedulingDTO>;
     tmClassSchedulingListDataSource: TipGridDataSource<TmSchedulingDTO>;
     tmClassSchedulingListData: TmSchedulingDTO[];
-    originalClassSchedulingData: TmSchedulingDTO[];
+    originalClassSchedulingListData: TmSchedulingDTO[];
     newlyCreatedTmClassSchedulingListData: TmSchedulingDTO[];
-    selectedRelationOriginalData: TmSchedulingDTO;
     gridDataKey: TmSchedulingDTO;
     selectedRelationKey: TmSchedulingDTO;
     gridcanedit: boolean;
     newRelation: boolean;
-    disableDeleteButton: boolean;
+    // disableDeleteButton: boolean;
     numScheduled: number;
     numRegisted: number;
     personnelIdFindForm = new LazyLoadedChildHelper<PersonnelIdFindFormComponent>();
@@ -64,13 +64,12 @@ export class TmSchedulingComponent extends TmClassSchedulingCommonController imp
     ngOnInit(): void {
         super.onInit();
         super.activate();
-        this.tmClassSchedulingListGridContainer = GRID_CONTAINERS_GENERIC_NAMES.TM_SCHEDULING_LIST_GRID_CONTAINER;
-        this.tmClassSchedulingListGenericName = GRID_CONTAINERS_GENERIC_NAMES.TM_SCHEDULING_LIST_GRID_GENERIC_NAME;
+        this.tmClassSchedulingListGridContainer = GRID_CONTAINERS_GENERIC_NAMES.TM_CLASS_SCHEDULING_LIST_GRID_CONTAINER;
+        this.tmClassSchedulingListGenericName = GRID_CONTAINERS_GENERIC_NAMES.TM_CLASS_SCHEDULING_LIST_GENERIC_NAME;
         this.tmClassSchedulingListData = [];
         this.newlyCreatedTmClassSchedulingListData = [];
         this.newRelation = false;
         this.selectedRelationKey = null;
-        this.selectedRelationOriginalData = {};
 
         this.subscribeToEventQueueService(this.domain, DOMAIN_EVENT_TYPES.RECORD_CHANGED, () => {
             this.loadClassSchedulingList();
@@ -95,9 +94,20 @@ export class TmSchedulingComponent extends TmClassSchedulingCommonController imp
     }
     
     loadData (): void {
-        this.gridcanedit = this.isClassScheduleEditAllowed();
+        this.gridcanedit = this.isScreenReadOnly();
         this.loadClassSchedulingList();
         this.tmClassSchedulingListGridConfig = this.tmClassSchedulingSetGridConfig();
+    }
+
+    loadClassSchedulingList (): void {
+        if (this.domain.currentSelectedRecord) {
+            this.tmClassSchedulingListData = lodash.cloneDeep(this.domain.currentSelectedRecord.tmSchedulingDTO);
+        }
+        this.originalClassSchedulingListData = lodash.cloneDeep(this.tmClassSchedulingListData);
+        if (!this.domain.currentSelectedRecord || this.domain.currentSelectedRecord.RStatus == "I" || this.domain.currentSelectedRecord.businessUnit != this.userData.businessUnit ||  this.domain.viewOnly) {
+            this.domain.saveDataDisable = true;
+        }
+        this.updateHeaderData();
     }
 
     isReadOnlyScheduledConfirmedAttandenceColumn(): boolean {
@@ -107,21 +117,20 @@ export class TmSchedulingComponent extends TmClassSchedulingCommonController imp
     tmClassSchedulingSetGridConfig(): TipGridConfig<TmSchedulingDTO> {
         let gridConfig: TipGridConfig<TmSchedulingDTO> = GridComponent.getGridDefaultConfig(this.tmClassSchedulingListGridContainer);
         gridConfig.columns = this.tmSchedulingService.getLocationCodeBinLocationGridColumns(this.vari[0], this.isReadOnlyScheduledConfirmedAttandenceColumn(), this);
-        gridConfig.columnAutoWidth = true;
-        gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
             "mode":          'cell',
             "allowUpdating": this.gridcanedit
-        };
-        gridConfig.export = {
-            "enabled": true
         };
         gridConfig.paging = {
             "enabled":  false,
             "pageSize": 16
         };
         gridConfig.scrolling = {
-            "mode": 'standard'
+            "mode": 'standard',
+            "showScrollbar":   "always",
+            "useNative":       false,
+            "scrollByContent": true,
+            "scrollByThumb":   true
         };
         gridConfig.height = 500;
         let superOnContentReady = gridConfig.onContentReady;
@@ -140,9 +149,6 @@ export class TmSchedulingComponent extends TmClassSchedulingCommonController imp
         gridConfig.onEditingStart = (e) => {
             $log.info('onEditingStart', e);
             let index: number = this.tmClassSchedulingListData.indexOf(e.data);
-            if (this.domain.recordEdited == false) {
-                this.selectedRelationOriginalData = lodash.cloneDeep(this.selectedRelationKey);
-            }
             if (this.domain.recordEdited == true && index != this.tmClassSchedulingListData.indexOf(this.selectedRelationKey)) {
                 e.cancel = true;
             }
@@ -151,15 +157,13 @@ export class TmSchedulingComponent extends TmClassSchedulingCommonController imp
         gridConfig.onCellClick = (e) => {
             if (e.rowType == 'data') {
                 let index: number = this.tmClassSchedulingListData.indexOf(e.data);
-                if (this.domain.recordEdited == true && index != this.tmClassSchedulingListData.indexOf(this.selectedRelationKey)) {
-                } else {
-                    if (e.data) {
-                        this.selectedRelationKey = e.data;
-                        e.component.selectRows(e.data, false);
-                    }
+                if (!this.domain.recordEdited && index != this.tmClassSchedulingListData.indexOf(this.selectedRelationKey)) {
+                } else if (e.data) {
+                    this.selectedRelationKey = e.data;
+                    e.component.selectRows(e.data, false);
                 }
                 if (this.gridcanedit == true) {
-                    this.disableDeleteButton = false;
+                    // this.disableDeleteButton = false;
                     if (this.domain.tmPwadmin.personnelAccess != 1) {
                         e.component.columnOption("personnelId", "allowEditing", this.newRelation);
                     }
@@ -172,7 +176,7 @@ export class TmSchedulingComponent extends TmClassSchedulingCommonController imp
                     e.component.columnOption("dateTested", "allowEditing", true);
                     this.allowEditingScheduledConfirmedAttandenceColumn(e);
                 } else {
-                    this.disableDeleteButton = true;
+                    // this.disableDeleteButton = true;
                     e.component.columnOption("personnelId", "allowEditing", false);
                     e.component.columnOption("scheduled", "allowEditing", false);
                     e.component.columnOption("confirmed", "allowEditing", false);
@@ -227,9 +231,7 @@ export class TmSchedulingComponent extends TmClassSchedulingCommonController imp
             }
         };
 
-        // let superOnRowScroll = gridConfig.onRowScroll;
         gridConfig.onSelectionChanged = (e) => {
-            // superOnRowScroll(e);
             $log.info('onSelectionChanged', e);
             if (!this.domain.recordEdited) {
                 let key: TmSchedulingDTO = e.selectedRowKeys.length > 0 ? e.selectedRowKeys[0] : null;
@@ -237,6 +239,11 @@ export class TmSchedulingComponent extends TmClassSchedulingCommonController imp
             } else {
                 e.component.selectRowsByIndexes([this.tmClassSchedulingListData.indexOf(this.selectedRelationKey)]);
             }
+            // if (!this.gridcanedit && e.selectedRowsData.length > 0) {
+            //     this.disableDeleteButton = true;
+            // } else {
+            //     this.disableDeleteButton = false;
+            // }
         };
         gridConfig.onRowRemoved = (e) => {
             this.domain.recordEdited = true;
@@ -247,17 +254,6 @@ export class TmSchedulingComponent extends TmClassSchedulingCommonController imp
         gridConfig.stateStoring = this.tmClassSchedulingListGridHelper.initGridStateStoring(this.domain.gridSettings);
         gridConfig.toolbar = this.tmClassSchedulingListGridHelper.getToolBarConfig(gridConfig.columns);
         return gridConfig;
-    }
-
-    loadClassSchedulingList (): void {
-        if (this.domain.currentSelectedRecord) {
-            this.tmClassSchedulingListData = lodash.cloneDeep(this.domain.currentSelectedRecord.tmSchedulingDTO);
-        }
-        this.originalClassSchedulingData = lodash.cloneDeep(this.tmClassSchedulingListData);
-        if (!this.domain.currentSelectedRecord || this.domain.currentSelectedRecord.RStatus == "I" || this.domain.currentSelectedRecord.businessUnit != this.userData.businessUnit ||  this.domain.viewOnly) {
-            this.domain.saveDataDisable = true;
-        }
-        this.updateHeaderData();
     }
 
     createNewRelation(record?: TmSchedulingDTO): void {
@@ -325,13 +321,13 @@ export class TmSchedulingComponent extends TmClassSchedulingCommonController imp
                         if (data.message) {
                             this.showMessageBox(data.message, MESSAGE_DIALOG_BOX.OK);
                             if (data.message != 'CANCELING_DUPLICATE_PERSONNEL_ID_EXIST' && data.message != 'PLEASE_ENTER_A_VALID_PERSONNEL_ID') {
-                                this.tmClassSchedulingListData = lodash.cloneDeep(this.originalClassSchedulingData);
+                                this.tmClassSchedulingListData = lodash.cloneDeep(this.originalClassSchedulingListData);
                                 this.domain.recordEdited = false;
                                 this.domain.saveDataDisable = true;
                                 this.newlyCreatedTmClassSchedulingListData = [];
                             } else if (data.message == 'CANCELING_DUPLICATE_PERSONNEL_ID_EXIST') {
                                 this.tmClassSchedulingListData = lodash.cloneDeep(data.tmClassScheduleDTO[0].tmSchedulingDTO);
-                                this.originalClassSchedulingData = lodash.cloneDeep(this.tmClassSchedulingListData);
+                                this.originalClassSchedulingListData = lodash.cloneDeep(this.tmClassSchedulingListData);
                                 this.domain.recordEdited = false;
                                 this.domain.saveDataDisable = true;
                                 this.newlyCreatedTmClassSchedulingListData = [];
@@ -342,7 +338,7 @@ export class TmSchedulingComponent extends TmClassSchedulingCommonController imp
                             }
                         } else {
                             this.tmClassSchedulingListData = lodash.cloneDeep(data.tmClassScheduleDTO[0].tmSchedulingDTO);
-                            this.originalClassSchedulingData = lodash.cloneDeep(this.tmClassSchedulingListData);
+                            this.originalClassSchedulingListData = lodash.cloneDeep(this.tmClassSchedulingListData);
                             this.domain.recordEdited = false;
                             this.domain.saveDataDisable = true;
                             this.newlyCreatedTmClassSchedulingListData = [];
@@ -351,15 +347,15 @@ export class TmSchedulingComponent extends TmClassSchedulingCommonController imp
                             this.updateHeaderData();
                             this.domain.currentGridResults[this.domain.currentRecordIndex] = lodash.cloneDeep(data.tmClassScheduleDTO[0]);
                         }
-                        this.domain.currentSelectedRecord.tmSchedulingDTO = lodash.cloneDeep(this.originalClassSchedulingData);
+                        this.domain.currentSelectedRecord.tmSchedulingDTO = lodash.cloneDeep(this.originalClassSchedulingListData);
                         this.domain.originalRecord = lodash.cloneDeep(this.domain.currentSelectedRecord);
                     });
                 } else if (repeatCount > 1) {
                     this.showMessageBox('DUPLICATE_PERSONNEL_ID_EXIST', MESSAGE_DIALOG_BOX.OK);
-                    this.domain.currentSelectedRecord.tmSchedulingDTO = lodash.cloneDeep(this.originalClassSchedulingData);
+                    this.domain.currentSelectedRecord.tmSchedulingDTO = lodash.cloneDeep(this.originalClassSchedulingListData);
                 } else if (!keyData.personnelId || keyData.personnelId == "") {
                     this.showMessageBox('PERSONNEL_ID_CAN_NOT_BE_BLANKe', MESSAGE_DIALOG_BOX.OK);
-                    this.domain.currentSelectedRecord.tmSchedulingDTO = lodash.cloneDeep(this.originalClassSchedulingData);
+                    this.domain.currentSelectedRecord.tmSchedulingDTO = lodash.cloneDeep(this.originalClassSchedulingListData);
                 }
             });
         }
@@ -395,7 +391,7 @@ export class TmSchedulingComponent extends TmClassSchedulingCommonController imp
                     this.domain.currentSelectedRecord.tmSchedulingDTO = data.tmClassScheduleDTO[0].tmSchedulingDTO;
                     this.domain.originalRecord = lodash.cloneDeep(this.domain.currentSelectedRecord);
                     this.tmClassSchedulingListData = data.tmClassScheduleDTO[0].tmSchedulingDTO;
-                    this.originalClassSchedulingData = lodash.cloneDeep(this.tmClassSchedulingListData);
+                    this.originalClassSchedulingListData = lodash.cloneDeep(this.tmClassSchedulingListData);
                     this.domain.recordEdited = false;
                     this.domain.saveDataDisable = true;
                     this.selectedRelationKey = null;
@@ -411,7 +407,7 @@ export class TmSchedulingComponent extends TmClassSchedulingCommonController imp
     }
 
     cancelRelationData(): void {
-        this.tmClassSchedulingListData = lodash.cloneDeep(this.originalClassSchedulingData);
+        this.tmClassSchedulingListData = lodash.cloneDeep(this.originalClassSchedulingListData);
         this.domain.recordEdited = false;
         this.domain.saveDataDisable = true;
         this.newlyCreatedTmClassSchedulingListData = [];
@@ -472,10 +468,6 @@ export class TmSchedulingComponent extends TmClassSchedulingCommonController imp
         }
     }
 
-    isClassScheduleEditAllowed(): boolean {
-        return !this.isScreenReadOnly() && this.userData.menuAccessMap.TMtsScheduling671 && this.userData.menuAccessMap.TMtsScheduling671.accessType === 'E';
-    }
-
     isScheduledConfirmedOrAttendanceColumn(columnName: string): boolean {
         return columnName == 'scheduled' || columnName == 'confirmed' || columnName == 'attendance';
     }
@@ -510,5 +502,24 @@ export class TmSchedulingComponent extends TmClassSchedulingCommonController imp
                 this.domain.saveDataDisable = false;
             }
         });
+    }
+
+    cleanup(eventType: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
+        $log.info("cleanup eventType =" + eventType);
+        switch (eventType) {
+            case "stateChange":
+                super.cleanup()
+                $log.info("goingtostate=", transitionInfo.goingToState);
+                if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
+                    this.showMessageBox('SAVE_DATA_WARNING', MESSAGE_DIALOG_BOX.OK);
+                    return false;
+                }
+                break;
+            case "unloadHandler":
+            case "tip:logout":
+                super.cleanup(eventType);
+                break;
+        }
+        return true;
     }
 }

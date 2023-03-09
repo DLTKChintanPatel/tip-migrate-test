@@ -4,7 +4,7 @@ import lodash from 'lodash';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { TmClassSchedulingService } from './tmClassScheduling.service';
-import { TmClassSchedulingDomain } from './tmClassSchedulingAngular.domain';
+import { TmClassSchedulingDomain } from './tmClassScheduling.domain';
 import { TmClassSchedulingCommonController } from './tmClassSchedulingCommon.controller';
 import { DOMAIN_EVENT_TYPES, GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
 import { BaseRequestDTO } from 'src/sm_client/app/common/dataservice/dto/baseRequestDTO.model';
@@ -18,8 +18,6 @@ import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
 import { TmClassHistRequestDTO } from 'src/sm_client/app/common/dataservice/dto/tmClassHistRequestDTO.model';
 import { TmClassScheduleDTO } from 'src/sm_client/app/common/dataservice/dto/tmClassScheduleDTO.model';
 import { SaveClassSchedulingRequestDTO } from 'src/sm_client/app/common/dataservice/dto/saveClassSchedulingRequestDTO.model';
-import { TmSchedulingDTO } from 'src/sm_client/app/common/dataservice/dto/tmSchedulingDTO.model';
-import { TmClassRecord } from './tmClass/tmClass.component';
 import { Properties } from 'devextreme/ui/html_editor';
 import { TmParametersRequestDTO } from 'src/sm_client/app/common/dataservice/dto/tmParametersRequestDTO.model';
 import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
@@ -48,15 +46,15 @@ export class TmClassSchedulingComponent extends TmClassSchedulingCommonControlle
 
     ngOnInit(): void {
         super.onInit();
+        super.activate();
+        this.setAccess();
+        this.getSetupParams();
+        this.loadTmPwAdmin();
         this.tmTrainingClassAuditContainer = GRID_CONTAINERS_GENERIC_NAMES.TM_TRAINING_CLASS_AUDIT_GRID_CONTAINER;
-        this.tmTrainingClassAuditGenericName = GRID_CONTAINERS_GENERIC_NAMES.TM_TRAINING_CLASS_AUDI_GRID_GENERIC_NAME;
-        this.domain.allAttachmentBars = [];
+        this.tmTrainingClassAuditGenericName = GRID_CONTAINERS_GENERIC_NAMES.TM_TRAINING_CLASS_AUDIT_GENERIC_NAME;
         if (!this.domain.startMs) {
             this.domain.startMs = this.tipSharedService.angularDataService.getStartMs();
         }
-        this.getSetupParams();
-        this.loadTmPwAdmin();
-        super.activate();
     }
 
     ngOnDestroy(): void {
@@ -64,9 +62,31 @@ export class TmClassSchedulingComponent extends TmClassSchedulingCommonControlle
     }
 
     ngAfterViewInit(): void {
-        // this.tmTrainingClassAuditGridHelper = new GridHelper(this.dataService, this.tmTrainingClassAuditContainer, this.tmTrainingClassAuditGenericName, this.auditDataGrid.getGridInstance());
         this.setEditorConfigForRemarksHist();
         this.setEditorConfigForClassPurposeHist();
+    }
+
+    setAccess() {
+        this.domain.accessType = this.userData.menuAccessMap[this.domain.menuAccessKey]?.accessType;
+        this.domain.classAccessType = this.userData.menuAccessMap.TMtsFormView671?.accessType;
+        this.domain.schedulingAccessType = this.userData.menuAccessMap.TMtsScheduling671?.accessType;
+        this.validateUnAuthorizedAccess(this.domain.menuAccessKey, "NOT_AUTHORIZED");
+        this.domain.setViewOnly(this.domain.accessType != 'E');
+        
+    }
+
+    getSetupParams(): void {
+        let params: TmParametersRequestDTO = {
+            "loginId":      this.userData.loginId,
+            "businessUnit": this.userData.businessUnit
+        };
+        this.tmClassSchedulingService.getTmParameters(params).subscribe(data =>{
+            if (data.message) {
+                this.showMessageBox(data.message, MESSAGE_DIALOG_BOX.OK);
+            } else {
+                this.domain.tmSetup = data.setup;
+            }
+        });
     }
 
     loadTmPwAdmin(): void {
@@ -84,8 +104,19 @@ export class TmClassSchedulingComponent extends TmClassSchedulingCommonControlle
         }
     }
 
+    setEditorConfigForRemarksHist(): void {
+        let editorConfig: Properties = getDefaultHtmlEditorConfig();
+        editorConfig.height = 150;
+        setHtmlConfigToComponent(this.instructorCommentsHistContainer, editorConfig);
+    }
+
+    setEditorConfigForClassPurposeHist(): void {
+        let editorConfig: Properties = getDefaultHtmlEditorConfig();
+        editorConfig.height = 150;
+        setHtmlConfigToComponent(this.classPurposeHistContainer, editorConfig);
+    }
+
     triggerSave(): void {
-        // this.domain.dispatchEvent('SAVE_DATA');
         this.domain.dispatchEvent(DOMAIN_EVENT_TYPES.SAVE_CHANGES);
     }
 
@@ -94,7 +125,6 @@ export class TmClassSchedulingComponent extends TmClassSchedulingCommonControlle
             if (this.domain.newRecord) {
                 if (this.domain.currentSelectedRecord) {
                     this.domain.saveCancel();
-                    // this.domain.dispatchEvent('CANCEL_DATA');
                     this.domain.dispatchEvent(DOMAIN_EVENT_TYPES.CANCEL_CHANGES);
                 } else {
                     this.domain.saveCancel();
@@ -102,7 +132,6 @@ export class TmClassSchedulingComponent extends TmClassSchedulingCommonControlle
                 }
             } else {
                 this.domain.saveCancel();
-                // this.domain.dispatchEvent('CANCEL_DATA');
                 this.domain.dispatchEvent(DOMAIN_EVENT_TYPES.CANCEL_CHANGES);
             }
         });
@@ -111,24 +140,7 @@ export class TmClassSchedulingComponent extends TmClassSchedulingCommonControlle
     createNewSegment(): void {
         this.tipSharedService.uiRouter.stateService.go("app.trainingmanagement.tmclassscheduling.tmclass", {},  { "reload": 'app.trainingmanagement.tmclassscheduling.tmclass' });
         this.domain.createRecord();
-        let record: TmClassRecord = {
-            "businessUnit":                 this.userData.businessUnit,
-            "updatePersonnelToSkillRel":    'F',
-            "followupSurveyReq":            'F',
-            "refresherCourseOnly":          'F',
-            "certificateReq":               'F',
-            "gradeReq":                     'F',
-            "testingReq":                   'F',
-            "registrationNotificationSent": 'F',
-            "attachmentGrp2":               0,
-            "budgetApproved":               'F',
-            "trainingClassSn":              0,
-            "tmTrainingClassPk":            0,
-            "attachmentGrp":                0,
-            "surveyReq":                    'F',
-            "RStatus":                      'A'
-        };
-        this.domain.currentSelectedRecord = record;
+        this.domain.currentSelectedRecord = this.domain.getNewRecord(this.userData);
     }
 
     triggerDelete(): void {
@@ -255,20 +267,6 @@ export class TmClassSchedulingComponent extends TmClassSchedulingCommonControlle
         return (this.domain.currentGridResults && this.domain.saveDataDisable && this.domain.currentRecordIndex < (this.domain.currentGridResults.length - 1)) ? true : false;
     }
 
-    getSetupParams(): void {
-        let params: TmParametersRequestDTO = {
-            "loginId":      this.userData.loginId,
-            "businessUnit": this.userData.businessUnit
-        };
-        this.tmClassSchedulingService.getTmParameters(params).subscribe(data =>{
-            if (data.message) {
-                this.showMessageBox(data.message, MESSAGE_DIALOG_BOX.OK);
-            } else {
-                this.domain.tmSetup = data.setup;
-            }
-        });
-    }
-
     trainingClassAuditDisabled(): boolean {
         return !this.domain.currentSelectedRecord || !this.domain.currentSelectedRecord.trainingClassSn;
     }
@@ -349,7 +347,7 @@ export class TmClassSchedulingComponent extends TmClassSchedulingCommonControlle
         return gridConfig;
     }
 
-    setAuditMemo(record: TmClassRecord): void {
+    setAuditMemo(record: TmTrainingClassHist): void {
         this.classPurposeHistAttachments.attachmentGrp = record.attachmentGrp;
         this.instructorHistCommentsAttachSettings.attachmentGrp = record.attachmentGrp2;
         if (record.tiMtsn && record.tiMtsn != 0) {
@@ -388,17 +386,5 @@ export class TmClassSchedulingComponent extends TmClassSchedulingCommonControlle
         } else {
             this.tmTrainingClassHistPurposeMemo = "";
         }
-    }
-
-    setEditorConfigForRemarksHist(): void {
-        let editorConfig: Properties = getDefaultHtmlEditorConfig();
-        editorConfig.height = 150;
-        setHtmlConfigToComponent(this.instructorCommentsHistContainer, editorConfig);
-    }
-
-    setEditorConfigForClassPurposeHist(): void {
-        let editorConfig: Properties = getDefaultHtmlEditorConfig();
-        editorConfig.height = 150;
-        setHtmlConfigToComponent(this.classPurposeHistContainer, editorConfig);
     }
 }

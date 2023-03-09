@@ -2,7 +2,7 @@ import $log from 'hlog';
 import lodash from 'lodash';
 import BaseComponentController from '../../../baseComponent.controller';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { TmClassScheduleRecord, TmClassSchedulingDomain } from './tmClassSchedulingAngular.domain';
+import { TmTrainingClassRecord, TmClassSchedulingDomain } from './tmClassScheduling.domain';
 import { TmClassSchedulingService } from './tmClassScheduling.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { DOMAIN_EVENT_TYPES, MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
@@ -11,7 +11,6 @@ import { dateToFrmtDate, frmtDateToDate } from 'src/sm_client/app/utils/dateUtil
 import { SaveClassSchedulingRequestDTO } from 'src/sm_client/app/common/dataservice/dto/saveClassSchedulingRequestDTO.model';
 import { TmSchedulingDTO } from 'src/sm_client/app/common/dataservice/dto/tmSchedulingDTO.model';
 import { TipAttachmentBarComponent } from '../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
-import { TmClassRecord } from './tmClass/tmClass.component';
 
 export class TmClassSchedulingCommonController extends BaseComponentController {
     angularDataService: AngularDataService;
@@ -24,10 +23,10 @@ export class TmClassSchedulingCommonController extends BaseComponentController {
 
     isScreenReadOnly(): boolean {
         let isReadOnly: boolean = false;
-        if (this.domain.accessType != 'E' || !this.domain.currentSelectedRecord || this.domain.currentSelectedRecord.RStatus != 'A' || this.domain.currentSelectedRecord.businessUnit != this.userData.businessUnit) {
+        if (this.domain.accessType != 'E' || this.domain.currentSelectedRecord?.RStatus != 'A' || this.domain.currentSelectedRecord?.businessUnit != this.userData.businessUnit) {
             isReadOnly = true;
         }
-        ////need to check screen specific access type
+        //need to check screen specific access type
         if ((this.name === 'tmClass' && this.domain.classAccessType != 'E') || (this.name === 'tmScheduling' && this.domain.schedulingAccessType != 'E')) {
             isReadOnly = true;
         }
@@ -44,11 +43,19 @@ export class TmClassSchedulingCommonController extends BaseComponentController {
     }
 
     navToQueryTab(): void {
-        this.tipSharedService.uiRouter.stateService.go('app.trainingmanagement.tmclassscheduling.classschedulingquery');
+        this.tipSharedService.uiRouter.stateService.go('app.trainingmanagement.tmclassscheduling.classschedulinglist');
     }
 
     navToFormViewTab(): void {
         this.tipSharedService.uiRouter.stateService.go('app.trainingmanagement.tmclassscheduling.tmclass');
+    }
+
+    setRecord(record: TmTrainingClassRecord): void {
+        this.convertDate(record);
+        this.domain.currentSelectedRecord = record;
+        this.domain.originalRecord = lodash.cloneDeep(this.domain.currentSelectedRecord);
+        this.getInstructorsDeptNum();
+        this.domain.dispatchEvent(DOMAIN_EVENT_TYPES.RECORD_CHANGED);
     }
 
     getInstructorsDeptNum(): void {
@@ -71,16 +78,23 @@ export class TmClassSchedulingCommonController extends BaseComponentController {
         }
     }
 
-    setRecord(record: TmClassRecord): void {
-        this.convertDate(record);
-        this.domain.currentSelectedRecord = record;
-        this.domain.originalRecord = lodash.cloneDeep(this.domain.currentSelectedRecord);
-        this.getInstructorsDeptNum();
-        // this.domain.dispatchEvent('RECORD_CHANGED');
-        this.domain.dispatchEvent(DOMAIN_EVENT_TYPES.RECORD_CHANGED);
+    convertDate(record: TmTrainingClassRecord): void {
+        if (record) {
+            record.plannedStartDate = frmtDateToDate(record.plannedStartDate);
+            record.plannedEndDate = frmtDateToDate(record.plannedEndDate);
+            record.dateCompleted = frmtDateToDate(record.dateCompleted);
+            // record.dateModified = frmtDateToDate(record.dateModified);
+        }
     }
 
-    saveData(record: TmClassRecord): void {
+    convertDateBackToDbCompatible(record: TmTrainingClassRecord): void {
+        record.plannedStartDate = dateToFrmtDate(record.plannedStartDate);
+        record.plannedEndDate = dateToFrmtDate(record.plannedEndDate);
+        record.dateCompleted = dateToFrmtDate(record.dateCompleted);
+        // record.dateModified = dateToFrmtDate(record.dateModified);
+    }
+
+    saveData(record: TmTrainingClassRecord): void {
         if (record && this.validateData(record)) {
             if (record.minAttendees && record.maxAttendees) {
                 if (record.minAttendees > record.maxAttendees) {
@@ -107,8 +121,6 @@ export class TmClassSchedulingCommonController extends BaseComponentController {
                     $log.info('saveUpdateClassScheduling: ', data);
                     if (data.message) {
                         this.handleValidationErrors(data.message, record);
-                        //// this.parentScope.warningMessage = this.getVariMessage('data.message] ? this.vari[0][data.message] : data.message');
-                        //// angular.element("#warningMessTmClassScheduling").modal("show");
                     } else {
                         let oldIndex: number = this.domain.originalGridData.indexOf(this.domain.currentSelectedRecord);
                         this.domain.currentSelectedRecord = data.tmClassScheduleDTO[0];
@@ -130,7 +142,7 @@ export class TmClassSchedulingCommonController extends BaseComponentController {
         }
     }
 
-    validateData(record: TmClassRecord): boolean {
+    validateData(record: TmTrainingClassRecord): boolean {
         let isValid: boolean = true;
         let msgList: string[] = [];
         if ((this.domain.tmSetup && this.domain.tmSetup.trainingMethodValidate == 'V') && !record.trainingMethod) {
@@ -175,13 +187,12 @@ export class TmClassSchedulingCommonController extends BaseComponentController {
         return isValid;
     }
 
-    handleValidationErrors(message: string, record: TmClassRecord): void {
+    handleValidationErrors(message: string, record: TmTrainingClassRecord): void {
         if (message.indexOf("exception") >= 0 || !this.IsJsonString(message)) {
             this.showMessageBox(this.getVariMessage(message), MESSAGE_DIALOG_BOX.OK);
         } else {
             let savedDataWarningMsgs: string[] = [];
             this.userAcceptedAllWarnings = false;
-
             let errors: any = JSON.parse(message);
             let validData: boolean = true;
             let str: string = "";
@@ -190,24 +201,19 @@ export class TmClassSchedulingCommonController extends BaseComponentController {
                 if (error.validationType == 'V' || error.validationType == 'N') {
                     validData = false;
                     let element: string = this.getElementByBindValueForValidationOnly(error.fieldName);
-
-                    //// element.drawRedBorder = true;
                     str = this.getVariMessage('ENTER_VALID_VARIABLE');
                     errorMsg += str.replace("%1%", element) + '\n';
-                    //// if (this.focusId == "") {
-                    ////     this.focusId = error.fieldName;
-                    //// }
                 } else {
                     savedDataWarningMsgs.push(error.fieldName);
                 }
             }
 
             if (!validData) {
-                //// If there are Errors, user cannot continue.
+                // If there are Errors, user cannot continue.
                 savedDataWarningMsgs = [];
                 this.showMessageBox(this.getVariMessage(errorMsg), MESSAGE_DIALOG_BOX.OK);
             } else {
-                //// If there are Warnings, user must accept them to continue
+                // If there are Warnings, user must accept them to continue
                 if (savedDataWarningMsgs && savedDataWarningMsgs.length) {
                     this.showNextWarningMessage(savedDataWarningMsgs, record);
                 }
@@ -228,7 +234,7 @@ export class TmClassSchedulingCommonController extends BaseComponentController {
         return null;
     }
 
-    showNextWarningMessage(savedDataWarningMsgs: string[], record: TmClassRecord): void {
+    showNextWarningMessage(savedDataWarningMsgs: string[], record: TmTrainingClassRecord): void {
         if (savedDataWarningMsgs.length) {
             let fieldName: string = savedDataWarningMsgs.pop();
             let errorMsg: string = this.getVariMessage('YES_NO_VARIABLE');
@@ -243,21 +249,5 @@ export class TmClassSchedulingCommonController extends BaseComponentController {
             this.userAcceptedAllWarnings = true;
             this.saveData(record);
         }
-    }
-
-    convertDate(record: TmClassScheduleRecord): void {
-        if (record) {
-            record.plannedStartDate = frmtDateToDate(record.plannedStartDate);
-            record.plannedEndDate = frmtDateToDate(record.plannedEndDate);
-            record.dateCompleted = frmtDateToDate(record.dateCompleted);
-            // record.dateModified = frmtDateToDate(record.dateModified);
-        }
-    }
-
-    convertDateBackToDbCompatible(record: TmClassScheduleRecord): void {
-        record.plannedStartDate = dateToFrmtDate(record.plannedStartDate);
-        record.plannedEndDate = dateToFrmtDate(record.plannedEndDate);
-        record.dateCompleted = dateToFrmtDate(record.dateCompleted);
-        //// record.dateModified = dateToFrmtDate(record.dateModified);
     }
 }

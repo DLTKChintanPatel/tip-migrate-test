@@ -3,7 +3,7 @@ import $log from 'hlog';
 import lodash from 'lodash';
 import { Component, OnInit, OnDestroy, AfterViewInit, ViewChild } from '@angular/core';
 import { TmClassSchedulingCommonController } from '../tmClassSchedulingCommon.controller';
-import { TmClassScheduleRecord, TmClassSchedulingDomain } from '../tmClassSchedulingAngular.domain';
+import { TmClassSchedulingDomain, TmTrainingClassRecord } from '../tmClassScheduling.domain';
 import { TmClassSchedulingService } from '../tmClassScheduling.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { TmClassService } from './tmClass.service';
@@ -32,17 +32,14 @@ import { TmCourseTemplateListRequestDTO } from 'src/sm_client/app/common/dataser
 import { FindFormSkillLevelRequestDTO } from 'src/sm_client/app/common/dataservice/dto/findFormSkillLevelRequestDTO.model';
 import { UpdatePersonnelToSkillRecordsRequestDTO } from 'src/sm_client/app/common/dataservice/dto/updatePersonnelToSkillRecordsRequestDTO.model';
 import { GInspSkillLevel } from 'src/sm_client/app/common/dataservice/domain/gInspSkillLevel.model';
+import { CleanUpEvents, StateTransitionInfo } from 'src/sm_client/app/components/baseComponent.controller';
 
-export interface TmClassRecord extends TmClassScheduleRecord {
-    isClassPurposeRevised?: string;
-    isInstCommentsRevised?: string;
-}
 @Component({
     selector: 'tm-class',
     templateUrl: './tmClass.html'
 })
 export class TmClassComponent extends TmClassSchedulingCommonController implements OnInit, OnDestroy, AfterViewInit {
-    record: TmClassRecord;
+    record: TmTrainingClassRecord;
     scheduleList: TmSchedulingDTO[];
     courseTemplateData: TmCourseTemplates;
     skillLevelData: GInspSkillLevel;
@@ -50,7 +47,6 @@ export class TmClassComponent extends TmClassSchedulingCommonController implemen
     reasonModified: string;
     disableCourseId: boolean;
     useTemplate: boolean;
-
     classPurposeAttachSettings: TipAttachmentSettings;
     instructorCommentsAttachSettings: TipAttachmentSettings;
     skillLevelFindForm = new LazyLoadedChildHelper<SkillLevelFindFormComponent>();
@@ -83,7 +79,6 @@ export class TmClassComponent extends TmClassSchedulingCommonController implemen
         super.onInit();
         this.initializeAttachmentSetting();
         this.disableCourseId = false;
-
         this.record = {};
         if (this.domain.currentSelectedRecord) {
             this.record = lodash.cloneDeep(this.domain.currentSelectedRecord);
@@ -93,11 +88,10 @@ export class TmClassComponent extends TmClassSchedulingCommonController implemen
         }
 
         this.scheduleList = this.record.tmSchedulingDTO;
-
+        this.durationTypeList = [ "H", "D", "W", "M", "Y" ];
         this.getTrainingMethodList();
         this.getRoomSetupList();
         this.getFollowupFrequencyList();
-        this.durationTypeList = [ "H", "D", "W", "M", "Y" ];
         this.getSkillLevelList();
 
         this.subscribeToEventQueueService(this.domain, DOMAIN_EVENT_TYPES.RECORD_CHANGED, () => {
@@ -106,13 +100,10 @@ export class TmClassComponent extends TmClassSchedulingCommonController implemen
             this.convertDate(this.record);
             this.loadAttachmentsAndMemoText();
         });
+
         this.subscribeToEventQueueService(this.domain, DOMAIN_EVENT_TYPES.SAVE_CHANGES, () => {
             this.saveData(this.record);
         });
-
-        // $scope.$on('ERROR_ON_SAVE', function (event, arg) {
-        //     this.warningMessage = this.vari[0][arg];
-        // });
 
         this.subscribeToEventQueueService(this.domain, DOMAIN_EVENT_TYPES.CANCEL_CHANGES, () => {
             this.domain.currentSelectedRecord = lodash.cloneDeep(this.domain.originalRecord);
@@ -234,10 +225,6 @@ export class TmClassComponent extends TmClassSchedulingCommonController implemen
         this.classPurposeAttachSettings.isViewOnly = this.isTmClassReadOnly();
         this.instructorCommentsAttachSettings.attachmentGrp = this.record ? this.record.attachmentGrp2 : 0;
         this.instructorCommentsAttachSettings.isViewOnly = this.isTmClassReadOnly();
-        //// $("#classPurpose").attr("contenteditable", !this.isScreenReadOnly());
-        //// $("#instructorComments").attr("contenteditable", !this.isScreenReadOnly());
-        //// $("#classPurpose").html(this.record.classPurpose);
-        //// $("#instructorComments").html(this.record.instructorComments);
         if (this.record.tcMtsn > 0 && !this.record.classPurpose) {
             this.loadClassPurpose(this.record);
         }
@@ -246,34 +233,46 @@ export class TmClassComponent extends TmClassSchedulingCommonController implemen
         }
     }
 
-    canEditInstructor(): boolean {
-        let canEdit: boolean = false;
-
-        if (this.domain.tmPwadmin && this.domain.tmPwadmin.editInstructorInfo == 'T') {
-            canEdit = true;
-        }
-
-        return canEdit;
+    setEditorConfigForClassPurpose(): void {
+        let editorConfig: Properties = getDefaultHtmlEditorConfig();
+        editorConfig.height = 250;
+        editorConfig.onContentReady = (e) => {
+            $log.info('onContentReady');
+            let instance: dxHtmlEditor = e.component;
+            let quillInstane = instance.getQuillInstance();
+            quillInstane.on('text-change', (delta, oldDelta, source) => {
+                if (source == 'user') {
+                    this.classPurposeChanged();
+                }
+            });
+        };
+        setHtmlConfigToComponent(this.classPurposeContainer, editorConfig);
     }
 
-    canViewInstructorDetails(): boolean {
-        let canView: boolean = false;
-
-        if (this.domain.tmPwadmin && (this.domain.tmPwadmin.editInstructorInfo == 'T' || this.userData.personnelId == this.record.instructorId)) {
-            canView = true;
-        }
-
-        return canView;
+    setEditorConfigForRemarks(): void {
+        let editorConfig: Properties = getDefaultHtmlEditorConfig();
+        editorConfig.height = 250;
+        editorConfig.onContentReady = (e) => {
+            $log.info('onContentReady');
+            let instance: dxHtmlEditor = e.component;
+            let quillInstane = instance.getQuillInstance();
+            quillInstane.on('text-change', (delta, oldDelta, source) => {
+                if (source == 'user') {
+                    this.instructorCommentsChanged();
+                }
+            });
+        };
+        setHtmlConfigToComponent(this.instructorCommentsContainer, editorConfig);
     }
 
-    loadClassPurpose(record: TmClassRecord): void {
+    loadClassPurpose(record: TmTrainingClassRecord): void {
         if (record.tcMtsn && record.tcMtsn > 0 ) {
             let params: MemoRequestDTO = {};
             params.moduleType = "TM";
             params.rStatus = "A";
             params.mtsn = record.tcMtsn;
             params.businessUnit = record.businessUnit;
-            this.tmClassService.getMemoText(params).subscribe(data => {
+            this.tmClassSchedulingService.getMemoText(params).subscribe(data => {
                 if (data.message) {
                     this.showMessageBox(data.message, MESSAGE_DIALOG_BOX.OK);
                 } else {
@@ -290,14 +289,14 @@ export class TmClassComponent extends TmClassSchedulingCommonController implemen
         this.domain.originalRecord.classPurpose = this.record.classPurpose;
     }
 
-    loadInstCommnets(record: TmClassRecord): void {
+    loadInstCommnets(record: TmTrainingClassRecord): void {
         if (record.tiMtsn && record.tiMtsn > 0 ) {
             let params: MemoRequestDTO = {};
             params.moduleType = "TM";
             params.rStatus = "A";
             params.mtsn = record.tiMtsn;
             params.businessUnit = record.businessUnit;
-            this.tmClassService.getMemoText(params).subscribe(data => {
+            this.tmClassSchedulingService.getMemoText(params).subscribe(data => {
                 if (data.message) {
                     this.showMessageBox(data.message, MESSAGE_DIALOG_BOX.OK);
                 } else {
@@ -314,13 +313,6 @@ export class TmClassComponent extends TmClassSchedulingCommonController implemen
         this.domain.originalRecord.instructorComments = this.record.instructorComments;
     }
 
-    async onCourseIdChange(): Promise<void> {
-        this.useTemplate = true;
-        if (await this.validCourseId()) {
-            await this.askToUseTemplate();
-        }
-    }
-
     classPurposeAttachmentSaveEvent(attachmentGrp: number): void {
         $log.info("classPurposeAttachments: ", attachmentGrp);
         this.record.attachmentGrp = attachmentGrp;
@@ -329,7 +321,6 @@ export class TmClassComponent extends TmClassSchedulingCommonController implemen
 
     classPurposeChanged(): void {
         this.record.isClassPurposeRevised = 'T';
-        //// this.record.classPurpose = this.classPurpose;
         this.valChanged();
     }
 
@@ -341,7 +332,6 @@ export class TmClassComponent extends TmClassSchedulingCommonController implemen
 
     instructorCommentsChanged(): void {
         this.record.isInstCommentsRevised = 'T';
-        //// this.record.instructorComments = this.instructorComments;
         this.valChanged();
     }
 
@@ -352,6 +342,48 @@ export class TmClassComponent extends TmClassSchedulingCommonController implemen
             this.uncheckAndShowWarningForUpdatePersonnelToSkillRel();
         }
         this.domain.recordIsEdited();
+    }
+
+    uncheckAndShowWarningForUpdatePersonnelToSkillRel(): void {
+        this.record.updatePersonnelToSkillRel = 'F';
+        this.showMessageBox('MAKING_CHANGES_TO_A_CLASS_WHICH_HAS_UPDATE_PERSONNEL_TO_SKILL_RELATION_RECORDS_APPLIED', MESSAGE_DIALOG_BOX.OK);
+    }
+
+    drilldownInstructorId(): void {
+        this.showInfoDrilldownFrom(this.record.instructorId, this.getVariMessage('INSTRUCTOR_ID'), INFO_DRILLDOWN_TYPE.SUPERVISOR);
+    }
+
+    showInfoDrilldownFrom(fieldData: string, caption: string, type: INFO_DRILLDOWN_TYPE): void {
+        if (!isNullOrEmpty(fieldData) && type != null) {
+            let params: InfoDrilldownRequestDTO = {
+                "drilldownValue":  "",
+                "drilldownValue2": fieldData,
+                "businessUnit":    this.userData.businessUnit,
+                "drilldownType":   type
+            };
+            this.infoDrillDown.loadComponent().then(element => {
+                element.showInfoDrilldown(caption, params);
+            })
+        }
+    }
+
+    getSkillLevel(): void {
+        if (this.record.skillLevel) {
+            let params: FindFormSkillLevelRequestDTO = {
+                'businessUnit': this.userData.businessUnit,
+                'moduleType':   'TM',
+                'skillLevel':   this.record.skillLevel
+            };
+            this.angularDataService.findSkillLevelList(params).subscribe(data => {
+                if (!data.message && data.skillLevelList.length > 0) {
+                    this.record.skillDesc = data.skillLevelList[0].skillDesc;
+                } else {
+                    this.record.skillDesc = null;
+                }
+            });
+        } else {
+            this.record.skillDesc = null;
+        }
     }
 
     openSkillLevelFindFormModal(): void {
@@ -383,6 +415,26 @@ export class TmClassComponent extends TmClassSchedulingCommonController implemen
         }
     }
 
+    openPersonnelIdFindFormModal(): void {
+        this.personnelIdFindForm.loadComponent().then(element => {
+            element.showFindForm();
+        });
+    }
+
+    personnelIdFindFormGridClickOK(selectedRows: PersonnelIdFindFormEvent): void {
+        if (selectedRows && selectedRows[0]) {
+            this.record.instructorId = selectedRows[0].personnelId;
+            this.valChanged();
+        }
+    }
+
+    async onCourseIdChange(): Promise<void> {
+        this.useTemplate = true;
+        if (await this.validCourseId()) {
+            await this.askToUseTemplate();
+        }
+    }
+
     async validCourseId(): Promise<boolean> {
         if (!this.record.tmTrainingClassPk || (this.record.tmTrainingClassPk && this.record.courseId != this.domain.currentSelectedRecord.courseId)) {
             let params: TmCourseTemplateListRequestDTO = {
@@ -410,7 +462,7 @@ export class TmClassComponent extends TmClassSchedulingCommonController implemen
     }
 
     async askToUseTemplate(): Promise<void> {
-        ////Skip the step if course id is not changed
+        //Skip the step if course id is not changed
         if (this.useTemplate) {
             this.showMessageBox('DO_YOU_LIKE_TO_USE_COURSE_TEMPLATE', MESSAGE_DIALOG_BOX.YESNOCANCEL).then(async res => {
                 if (res == MESSAGE_DIALOG_BOX.YES) {
@@ -488,20 +540,7 @@ export class TmClassComponent extends TmClassSchedulingCommonController implemen
         params.rStatus = "A";
         params.mtsn = mtsn;
         params.businessUnit = businessUnit;
-        return await firstValueFrom(this.tmClassService.getMemoText(params)).then(data => data.memoHtml);
-    }
-
-    openPersonnelIdFindFormModal(): void {
-        this.personnelIdFindForm.loadComponent().then(element => {
-            element.showFindForm();
-        });
-    }
-
-    personnelIdFindFormGridClickOK(selectedRows: PersonnelIdFindFormEvent): void {
-        if (selectedRows && selectedRows[0]) {
-            this.record.instructorId = selectedRows[0].personnelId;
-            this.valChanged();
-        }
+        return await firstValueFrom(this.tmClassSchedulingService.getMemoText(params)).then(data => data.memoHtml);
     }
 
     clearData(): void {
@@ -511,43 +550,9 @@ export class TmClassComponent extends TmClassSchedulingCommonController implemen
                 this.record.revision = this.domain.originalRecord.revision;
                 this.record.dateModified = this.domain.originalRecord.dateModified;
                 this.record.whoModified = this.domain.originalRecord.whoModified;
-                //// this.classPurpose = "";
-                //// this.instructorComments = "";
                 this.disableCourseId = false;
             }
         });
-    }
-
-    setEditorConfigForClassPurpose(): void {
-        let editorConfig: Properties = getDefaultHtmlEditorConfig();
-        editorConfig.height = 250;
-        editorConfig.onContentReady = (e) => {
-            $log.info('onContentReady');
-            let instance: dxHtmlEditor = e.component;
-            let quillInstane = instance.getQuillInstance();
-            quillInstane.on('text-change', (delta, oldDelta, source) => {
-                if (source == 'user') {
-                    this.classPurposeChanged();
-                }
-            });
-        };
-        setHtmlConfigToComponent(this.classPurposeContainer, editorConfig);
-    }
-
-    setEditorConfigForRemarks(): void {
-        let editorConfig: Properties = getDefaultHtmlEditorConfig();
-        editorConfig.height = 250;
-        editorConfig.onContentReady = (e) => {
-            $log.info('onContentReady');
-            let instance: dxHtmlEditor = e.component;
-            let quillInstane = instance.getQuillInstance();
-            quillInstane.on('text-change', (delta, oldDelta, source) => {
-                if (source == 'user') {
-                    this.instructorCommentsChanged();
-                }
-            });
-        };
-        setHtmlConfigToComponent(this.instructorCommentsContainer, editorConfig);
     }
 
     applyClicked(): void {
@@ -621,6 +626,26 @@ export class TmClassComponent extends TmClassSchedulingCommonController implemen
         return failedPersonnelIds;
     }
 
+    canEditInstructor(): boolean {
+        let canEdit: boolean = false;
+
+        if (this.domain.tmPwadmin && this.domain.tmPwadmin.editInstructorInfo == 'T') {
+            canEdit = true;
+        }
+
+        return canEdit;
+    }
+
+    canViewInstructorDetails(): boolean {
+        let canView: boolean = false;
+
+        if (this.domain.tmPwadmin && (this.domain.tmPwadmin.editInstructorInfo == 'T' || this.userData.personnelId == this.record.instructorId)) {
+            canView = true;
+        }
+
+        return canView;
+    }
+
     isApplyButtonDisable(): boolean {
         return (this.isTmClassReadOnly()
             || this.record.updatePersonnelToSkillRel == 'F'
@@ -640,45 +665,22 @@ export class TmClassComponent extends TmClassSchedulingCommonController implemen
             || (this.record.testingReq == 'F' && this.skillLevelData && this.skillLevelData.testingReq == 'T');
     }
 
-    uncheckAndShowWarningForUpdatePersonnelToSkillRel(): void {
-        this.record.updatePersonnelToSkillRel = 'F';
-        this.showMessageBox('MAKING_CHANGES_TO_A_CLASS_WHICH_HAS_UPDATE_PERSONNEL_TO_SKILL_RELATION_RECORDS_APPLIED', MESSAGE_DIALOG_BOX.OK);
-    }
-
-    drilldownInstructorId(): void {
-        this.showInfoDrilldownFrom(this.record.instructorId, this.getVariMessage('INSTRUCTOR_ID'), INFO_DRILLDOWN_TYPE.SUPERVISOR);
-    }
-
-    showInfoDrilldownFrom(fieldData: string, caption: string, type: INFO_DRILLDOWN_TYPE): void {
-        if (!isNullOrEmpty(fieldData) && type != null) {
-            let params: InfoDrilldownRequestDTO = {
-                "drilldownValue":  "",
-                "drilldownValue2": fieldData,
-                "businessUnit":    this.userData.businessUnit,
-                "drilldownType":   type
-            };
-            this.infoDrillDown.loadComponent().then(element => {
-                element.showInfoDrilldown(caption, params);
-            })
-        }
-    }
-
-    getSkillLevel(): void {
-        if (this.record.skillLevel) {
-            let params: FindFormSkillLevelRequestDTO = {
-                'businessUnit': this.userData.businessUnit,
-                'moduleType':   'TM',
-                'skillLevel':   this.record.skillLevel
-            };
-            this.angularDataService.findSkillLevelList(params).subscribe(data => {
-                if (!data.message && data.skillLevelList.length > 0) {
-                    this.record.skillDesc = data.skillLevelList[0].skillDesc;
-                } else {
-                    this.record.skillDesc = null;
+    cleanup(eventType: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
+        $log.info("cleanup eventType =" + eventType);
+        switch (eventType) {
+            case "stateChange":
+                super.cleanup()
+                $log.info("goingtostate=", transitionInfo.goingToState);
+                if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
+                    this.showMessageBox('SAVE_DATA_WARNING', MESSAGE_DIALOG_BOX.OK);
+                    return false;
                 }
-            });
-        } else {
-            this.record.skillDesc = null;
+                break;
+            case "unloadHandler":
+            case "tip:logout":
+                super.cleanup(eventType);
+                break;
         }
+        return true;
     }
 }

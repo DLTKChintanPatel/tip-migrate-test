@@ -23,16 +23,8 @@ export class TmClassService {
 
     constructor (public angularDataService: AngularDataService) {}
 
-    getMemoText(params: MemoRequestDTO): Observable<MemoResponseDTO> {
-        return this.angularDataService.getMemoText(params).pipe(map(response => response.body));
-    }
-
     applyUpdatePersonnelToSkillRelationRecords(params: UpdatePersonnelToSkillRecordsRequestDTO): Observable<UpdatePersonnelToSkillRecordsResponseDTO> {
         return this.angularDataService.applyUpdatePersonnelToSkillRelationRecords(params).pipe(map(response => response.body));
-    }
-
-    getPersonnelIdDeptNum(params: PersonnelToDeptNumRequestDTO): Observable<PersonnelToDeptNumResponseDTO> {
-        return this.angularDataService.getPersonnelIdDeptNum(params).pipe(map(response => response.body));
     }
 
     getTmTrainingMethodList(params: TrainingMethodListRequestDTO): Observable<TrainingMethodListResponseDTO> {

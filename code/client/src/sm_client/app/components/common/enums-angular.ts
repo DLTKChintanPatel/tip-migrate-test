@@ -1313,12 +1313,12 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   SUPPLIER_RECOVERY_GRID_GENERIC_NAME = 'supplierrecovery',
 
   //TM > Personnel Master
+  TM_TRAINING_CLASS_LIST_GRID_CONTAINER = "tmTrainingClassListGridContainer",
+  TM_TRAINING_CLASS_LIST_GENERIC_NAME = "tmTrainingClassListGenericName",
+  TM_TRAINING_CLASS_AUDIT_GRID_CONTAINER = "tmTrainingClassAuditGridContainer",
+  TM_TRAINING_CLASS_AUDIT_GENERIC_NAME = "tmTrainingClassAuditGenericName",
   TM_CLASS_SCHEDULING_LIST_GRID_CONTAINER = "tmClassSchedulingListGridContainer",
-  TM_CLASS_SCHEDULING_LIST_GRID_GENERIC_NAME = "tmClassSchedulingListGenericName",
-  TM_TRAINING_CLASS_AUDIT_GRID_CONTAINER = "tmTrainingClassAuditContainer",
-  TM_TRAINING_CLASS_AUDI_GRID_GENERIC_NAME = "tmTrainingClassAuditGenericName",
-  TM_SCHEDULING_LIST_GRID_CONTAINER = "tmSchedulingListGridContainer",
-  TM_SCHEDULING_LIST_GRID_GENERIC_NAME = "tmSchedulingListGenericName",
+  TM_CLASS_SCHEDULING_LIST_GENERIC_NAME = "tmClassSchedulingListGenericName",
 }
 
 export enum FIND_FORM_USE_CASES {
