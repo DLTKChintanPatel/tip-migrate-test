@@ -4,6 +4,7 @@ import { BusinessUnitSetupDomain } from "../businessUnitSetup.domain";
 import { BusinessUnitSetupService } from "../businessUnitSetup.service";
 import { BusinessUnitSetupCommonController } from "../businessUnitSetupCommon.controller";
 import { BusinessUnitInterfaceService } from "./businessUnitInterface.service";
+import { BusinessUnitInterfaceCommonController } from "./businessUnitInterfaceCommon.controller";
 
 
 
@@ -11,7 +12,7 @@ import { BusinessUnitInterfaceService } from "./businessUnitInterface.service";
     selector: 'business-unit-interface',
     templateUrl: './businessUnitInterface.html',
 })
-export class BusinessUnitInterfaceComponent extends BusinessUnitSetupCommonController implements OnInit, OnDestroy {
+export class BusinessUnitInterfaceComponent extends BusinessUnitInterfaceCommonController implements OnInit, OnDestroy {
     
     screenIsViewOnly: boolean;
     

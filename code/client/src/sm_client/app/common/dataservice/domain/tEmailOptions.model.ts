@@ -1,6 +1,7 @@
 import { SMTPConf } from '../domain/sMTPConf.model';
 export interface TEmailOptions {
-
+    
+    SMTPServer?: string;
     SMTPPort?: number;
     SMTPUserName?: string;
     SMTPPwd?: string;

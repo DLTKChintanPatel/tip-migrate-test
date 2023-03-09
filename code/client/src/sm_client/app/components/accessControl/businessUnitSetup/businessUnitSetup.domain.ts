@@ -3,6 +3,7 @@ import lodash from "lodash";
 import { EventQueueService } from "src/sm_client/app/appEvent/event.queue.service";
 import { GBusinessUnit } from "src/sm_client/app/common/dataservice/domain/gBusinessUnit.model";
 import { BusinessUnitDTO } from "src/sm_client/app/common/dataservice/dto/businessUnitDTO.model";
+import { GSetupDTO } from "src/sm_client/app/common/dataservice/dto/gSetupDTO.model";
 import { TimeZoneInfo } from "src/sm_client/app/common/dataservice/dto/timeZoneInfo.model";
 import { TipAttachmentBarComponent } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 
@@ -20,15 +21,14 @@ export class BusinessUnitSetupDomain extends EventQueueService<any,any> implemen
    saveDataDisable: boolean;
    edited: boolean;
    businessUnitList: BusinessUnitDTO[];
-   currentBuRecord: any;
-   originalRecord: any;
-   editedBuObj: any;
+   currentBuRecord: BusinessUnitDTOExt;
+   originalRecord: BusinessUnitDTOExt;
    accessType: string;
    currentRecordIndex : number;
    currentGridPointer : number;
    newRec: boolean;
    buTypeList: string[];
-   navigateList: any;
+   navigateList: GBusinessUnit[];
    isControlInspectionsAtMbuModified: boolean;
    allAttachmentBarComponents: TipAttachmentBarComponent[];
    allTimeZoneList: TimeZoneInfo[];
@@ -38,14 +38,14 @@ export class BusinessUnitSetupDomain extends EventQueueService<any,any> implemen
    toggledAutoPrompt: boolean;
    newGtType: any;
    newGtTypeBusUnit: any;
-   originalNcType: any;
-   currentServerTimeZone: any;
+   originalNcType: BusinessUnitDTOExt;
+   currentServerTimeZone: string;
    recordEdited: boolean;
-   buHeaderImage: string;
+   buHeaderImage: any; // to do
    hasDeltekInterfaceProfile: number;
    hasOracleInterfaceProfile: number;
-   currentSelectedRecordOriginal: any;
-   currentSelectedRecord: any;
+   currentSelectedRecordOriginal: GSetupDTO;
+   currentSelectedRecord: GSetupDTO;
    isScreenReadOnly: boolean;
 
     constructor() {
@@ -71,7 +71,7 @@ export class BusinessUnitSetupDomain extends EventQueueService<any,any> implemen
         this.businessUnitList = [];
         this.currentBuRecord = {};
         this.originalRecord = {};
-        this.editedBuObj = {};
+
         this.accessType = "";
         this.currentRecordIndex = 0;
         this.currentGridPointer = 0;
@@ -92,7 +92,6 @@ export class BusinessUnitSetupDomain extends EventQueueService<any,any> implemen
     setCurrentRecord(record) {
         this.currentBuRecord = record;
         this.originalRecord = lodash.cloneDeep(this.currentBuRecord);
-        this.editedBuObj = {};
         this.edited = false;
         this.saveDataDisable = true;
         this.newRec = false;
@@ -118,10 +117,10 @@ export class BusinessUnitSetupDomain extends EventQueueService<any,any> implemen
             "businessName":                '',
             "businessAdd1":                '',
             "businessAdd2":                '',
-            "gusinessAdd3":                '',
+            "businessAdd3":                '',
             "interfaceType":               null,
             "interfaceDateFmt":            null,
-            "mrpVersion":                  0,
+            "mrpVersion":                  '0',
             "modSupStatChng":              'F',
             "useEmailForNc":               'T',
             "useEmailForCa":               'T',
@@ -135,7 +134,7 @@ export class BusinessUnitSetupDomain extends EventQueueService<any,any> implemen
             "inclNullProjects":            "T",
             "webHelpRootDir":              null,
             "businessHelpFile":            null,
-            "RStatus":                     'A',
+            "rstatus":                     'A', // to do
             "secInterfaceType":            null,
             "forceFromHost":               'F',
             "useSkillLevelReq":            'F',
@@ -309,12 +308,8 @@ export class BusinessUnitSetupDomain extends EventQueueService<any,any> implemen
     }
 
     resetBuObj() {
-        // if(this.originalNcType.typeCode != null){
+       
         this.currentBuRecord = lodash.cloneDeep(this.originalRecord);
-        // }else{
-        //     this.setDefaults();
-        // }
-        this.editedBuObj = {};
         this.edited = false;
         this.saveDataDisable = true;
         this.createNewDisable = false;
@@ -373,4 +368,15 @@ export class BusinessUnitSetupDomain extends EventQueueService<any,any> implemen
         }
         return childList;
     }
+}
+
+
+export interface BusinessUnitDTOExt extends BusinessUnitDTO {
+    isCommentRevised?: string;
+    commentText?: string;
+    timeZoneInfo?: TimeZoneInfo;
+    buType?: string;
+    whoModified?: string;
+    gtType?: any;
+    gtTypeBusUnit?: any;
 }

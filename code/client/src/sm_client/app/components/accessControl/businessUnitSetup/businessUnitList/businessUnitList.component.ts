@@ -7,6 +7,7 @@ import $log from 'hlog';
 import { BusinessUnitSetupService } from "../businessUnitSetup.service";
 import { TipTreeListComponent } from "../../../tipBasicComponents/tip-tree-list/tip-tree-list.component";
 import { TipTreeListConfig } from "../../../tipBasicComponents/tip-tree-list/tip-tree-list.types";
+import { BusinessUnitDTO } from "src/sm_client/app/common/dataservice/dto/businessUnitDTO.model";
 
 
 
@@ -17,9 +18,9 @@ import { TipTreeListConfig } from "../../../tipBasicComponents/tip-tree-list/tip
 export class BusinessUnitListComponent extends BusinessUnitSetupCommonController implements OnInit, AfterViewInit, OnDestroy {
     
     buListTreeViewContainer: string;
-    businessUnitListTreeView: any;
-    lastRowCLickedId: any;
-    buListTreeOptions: TipTreeListConfig<any>;
+    businessUnitListTreeView: BusinessUnitDTO[];
+    lastRowCLickedId: number;
+    buListTreeOptions: TipTreeListConfig<BusinessUnitDTO>;
 
     @ViewChild(TipTreeListComponent) treeListComponent: TipTreeListComponent;
 

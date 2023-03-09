@@ -78,8 +78,8 @@ export class BusinessUnitLaborDataSyncCommonController extends BaseComponentCont
         const agent = this.domain.agentData;
         let params: ChangeAgentStatusRequestDTO = {
             "agentStatusPk":    agent.agentStatusPk,
-            "scheduleInterval": agent.agentOptions['laborDataSyncOptionsData'].ScheduleInterval,
-            "scheduleType":     agent.agentOptions['laborDataSyncOptionsData'].ScheduleType,
+            "scheduleInterval": agent.agentOptions['TLaborDataSyncOptions.Data'].ScheduleInterval,
+            "scheduleType":     agent.agentOptions['TLaborDataSyncOptions.Data'].ScheduleType,
             "businessUnit":     this.userData.businessUnit,
             "mrpType":          agent.mrpType,
             "status":           agent.agentStatus,

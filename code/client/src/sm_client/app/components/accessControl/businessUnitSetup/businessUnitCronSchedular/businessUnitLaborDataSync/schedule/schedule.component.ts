@@ -1,5 +1,7 @@
 import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import lodash from "lodash";
+import { TLaborDataSyncOptions } from "src/sm_client/app/common/dataservice/domain/tLaborDataSyncOptions.model";
+import { AgentInfoDTO } from "src/sm_client/app/common/dataservice/dto/agentInfoDTO.model";
 import { UpdateAgentStatusViewRequestDTO } from "src/sm_client/app/common/dataservice/dto/updateAgentStatusViewRequestDTO.model";
 import { LoginIdFindFormComponent, LoginIdFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.component";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
@@ -18,19 +20,19 @@ const AGENT_OPTION_KEY = 'TLaborDataSyncOptions.Data';
     templateUrl: './schedule.html',
 })
 export class ScheduleComponent extends BusinessUnitLaborDataSyncCommonController implements  OnInit, OnDestroy {
-    
-    interfaceAgentOptionsData: any;
-    ScheduleDay: any;
-    daysList: any;
-    ScheduleTime: any;
-    ScheduleDate: any;
-    ScheduleIntervalNumber: any;
-    queryData: any;
-    interfaceServer: any;
+
+    interfaceAgentOptionsData: TLaborDataSyncOptions;
+    ScheduleDay: string;
+    daysList: string[];
+    ScheduleTime: Date;
+    ScheduleDate: number;
+    ScheduleIntervalNumber: number;
+    queryData: AgentInfoDTO;
+    interfaceServer: string[];
     scheduledTypes: string[];
     monthList: number[];
     loggingLevel: string[];
-
+    
     loginIdFindForm = new LazyLoadedChildHelper<LoginIdFindFormComponent>();
     @ViewChild(LoginIdFindFormComponent)  set loginIdFindInit(element:   LoginIdFindFormComponent) {
         this.loginIdFindForm.componentSetter(element);
@@ -45,16 +47,16 @@ export class ScheduleComponent extends BusinessUnitLaborDataSyncCommonController
         super.onInit();
         this.onConstructor();
 
-        this.subscribeToEventQueueService(this.domain, 'CANCEL_DPM_RESULTS_CHANGES', () => {
-            this.interfaceAgentOptionsData = lodash.cloneDeep(this.domain.agentData.agentOptions['TAutoSampOptions.Data']);
+        this.subscribeToEventQueueService(this.domain, 'CANCEL_LABOR_DATA_SYNC_CHANGES', () => {
+            this.interfaceAgentOptionsData = lodash.cloneDeep(this.domain.agentData.agentOptions['TLaborDataSyncOptions.Data']);
             this.queryData = lodash.cloneDeep(this.domain.agentData);
             this.setScheduleTime();
         });
-        this.subscribeToEventQueueService(this.domain, 'SAVE_DPM_RESULTS_CHANGES', () => {
+        this.subscribeToEventQueueService(this.domain, 'SAVE_LABOR_DATA_SYNC_CHANGES', () => {
             this.saveScheduleData();
         });
-        this.subscribeToEventQueueService(this.domain, 'INITIALIZE_AUTO_SAMPLING_CRON', () => {
-            this.interfaceAgentOptionsData = lodash.cloneDeep(this.domain.agentData.agentOptions['TAutoSampOptions.Data']);
+        this.subscribeToEventQueueService(this.domain, 'INITIALIZE_LABOR_DATA_SYNC_CRON', () => {
+            this.interfaceAgentOptionsData = lodash.cloneDeep(this.domain.agentData.agentOptions['TLaborDataSyncOptions.Data']);
             this.queryData = lodash.cloneDeep(this.domain.agentData);
             this.setScheduleTime();
         });
@@ -76,7 +78,7 @@ export class ScheduleComponent extends BusinessUnitLaborDataSyncCommonController
         this.interfaceAgentOptionsData = {};
         this.getActiveRecords();
 
-        let LaborDataSyncAgentOptions = lodash.get(this.domain.agentData, `agentOptions['TAutoSampOptions.Data']`, {});
+        let LaborDataSyncAgentOptions = lodash.get(this.domain.agentData, `agentOptions['TLaborDataSyncOptions.Data']`, {});
         if (!objectIsEmpty(LaborDataSyncAgentOptions)) {
             this.interfaceAgentOptionsData = lodash.cloneDeep(LaborDataSyncAgentOptions);
             this.setScheduleTime();
@@ -110,7 +112,7 @@ export class ScheduleComponent extends BusinessUnitLaborDataSyncCommonController
                 this.ScheduleDate = 1;
             }
         }
-        this.queryData.dateRevisedDate = new Date(this.queryData.dateRevised);
+      
         if (this.interfaceAgentOptionsData.NoOfDaysToPurgeLog == null || this.interfaceAgentOptionsData.NoOfDaysToPurgeLog == undefined) {
             this.interfaceAgentOptionsData.NoOfDaysToPurgeLog = 90;
         }
@@ -194,8 +196,8 @@ export class ScheduleComponent extends BusinessUnitLaborDataSyncCommonController
                     this.showWarningMessage(data.message);
                 } else {
                     this.domain.recordEdited = false;
-                    this.domain.agentData = data.agentInfo ? data.agentInfo[0] : {};
-                    this.interfaceAgentOptionsData = lodash.cloneDeep(this.domain.agentData.agentOptions['TAutoSampOptions.Data']);
+                    this.domain.agentData = data.agentInfo ? data.agentInfo : {};
+                    this.interfaceAgentOptionsData = lodash.cloneDeep(this.domain.agentData.agentOptions['TLaborDataSyncOptions.Data']);
                     this.queryData = lodash.cloneDeep(this.domain.agentData);
                     this.setScheduleTime();
                 }
@@ -257,7 +259,7 @@ export class ScheduleComponent extends BusinessUnitLaborDataSyncCommonController
                     this.showWarningMessage(data.message);
                 } else {
                     this.domain.agentData = data.agentInfoList ? data.agentInfoList[0] : {};
-                    this.interfaceAgentOptionsData = lodash.cloneDeep(this.domain.agentData.agentOptions['TAutoSampOptions.Data']);
+                    this.interfaceAgentOptionsData = lodash.cloneDeep(this.domain.agentData.agentOptions['TLaborDataSyncOptions.Data']);
                     this.queryData = lodash.cloneDeep(this.domain.agentData);
                 }
             });

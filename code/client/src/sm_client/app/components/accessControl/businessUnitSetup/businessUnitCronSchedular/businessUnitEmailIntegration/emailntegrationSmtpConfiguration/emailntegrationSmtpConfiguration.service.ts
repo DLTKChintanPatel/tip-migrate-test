@@ -22,7 +22,7 @@ export class EmailIntegrationSmtpConfigurationService {
     }
 
     validateAssignToData(params: NcBaseDTO, hideLoadPanel?: boolean) {
-        return this.angularDataService.validateAssignToData(params);
+        return this.angularDataService.validateAssignToData(params, hideLoadPanel);
     }
 
     getAgentDetail(params: AgentsInfoRequestDTO) {
@@ -33,6 +33,12 @@ export class EmailIntegrationSmtpConfigurationService {
 
     saveAgentsInfo(params: UpdateAgentStatusViewRequestDTO) {
         return this.angularDataService.saveAgentsInfo(params).pipe(
+            map(response => response.body)
+        )
+    }
+
+    getAgentServers() {
+        return this.angularDataService.getAgentServers().pipe(
             map(response => response.body)
         )
     }

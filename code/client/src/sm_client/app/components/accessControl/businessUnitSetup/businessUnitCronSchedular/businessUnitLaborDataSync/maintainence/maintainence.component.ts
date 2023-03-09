@@ -17,6 +17,7 @@ import { GRID_CONTAINERS_GENERIC_NAMES } from "src/sm_client/app/components/comm
 import CustomStore from "devextreme/data/custom_store";
 import { AgentInfoDTO } from "src/sm_client/app/common/dataservice/dto/agentInfoDTO.model";
 import { objectIsEmpty } from "src/sm_client/app/utils/objectUtils";
+import { LoadOptions } from "devextreme/data";
 
 
 @Component({
@@ -482,7 +483,7 @@ export class MaintainenceComponent extends BusinessUnitLaborDataSyncCommonContro
        
         for (let i = 0; i < this.agentParentGrids.length; i++) {
             this.paginatedGridDataSource[this.agentParentGrids[i].grid] = new CustomStore({
-                "load": (loadOptions) => {
+                "load": (loadOptions: LoadOptions) => {
                     if (objectIsEmpty(this.queryData)) {
                         return Promise.resolve({
                             "data":       [],
@@ -496,16 +497,18 @@ export class MaintainenceComponent extends BusinessUnitLaborDataSyncCommonContro
                     if (loadOptions.take == 0 || loadOptions.take != null) {
                         params.takeRows = loadOptions.take;
                     }
-                    // if (loadOptions.sort && loadOptions.sort.length > 0) {
-                    //     params.sortOptions = [];
-                    //     loadOptions.sort.forEach(option => {
-                    //         if (option.selector == "agentStat") {
-                    //             this.agentStatSort = option;
-                    //         } else {
-                    //             params.sortOptions.push(option);
-                    //         }
-                    //     });
-                    // } to do
+                    if (loadOptions.sort && (loadOptions.sort as any).length > 0) {
+                        params.sortOptions = [];
+                        (loadOptions.sort as any).forEach(option => {
+                            if (option.selector == "agentStat") {
+                                this.agentStatSort = option;
+                            } else {
+                                params.sortOptions.push(option);
+                            }
+                        });
+                    } // to do
+
+                 
                     if (loadOptions.filter && loadOptions.filter.length > 0) {
                         let filterOptions = [];
                         this.prepareFilterOptionsList(loadOptions.filter, filterOptions, this.agentParentGrids[i].grid);

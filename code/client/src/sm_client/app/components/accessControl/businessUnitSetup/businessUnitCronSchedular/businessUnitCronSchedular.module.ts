@@ -37,7 +37,8 @@ import { BusinessUnitEmailIntegrationModule } from "./businessUnitEmailIntegrati
             ]
         }),
     ],
-    declarations: [ BusinessUnitCronSchedularComponent ]
+    declarations: [ BusinessUnitCronSchedularComponent ],
+ 
 })
 
 export class BusinessUnitCronSchedularModule {};

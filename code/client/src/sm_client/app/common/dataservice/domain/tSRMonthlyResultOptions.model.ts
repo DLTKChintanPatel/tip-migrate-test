@@ -1,8 +1,8 @@
 
 export interface TSRMonthlyResultOptions {
     CalcTypeSet?: string;
-    SupplierNum?: string;
     PartNum?: string;
+    SupplierNum?: string;
     CommCode?: string;
     PrintGrp?: string;
     MM?: string;
@@ -10,7 +10,7 @@ export interface TSRMonthlyResultOptions {
     RatingType?: string;
     DateGreater?: string;
     DateLess?: string;
-    MonthBtns: string;
+    MonthBtns?: string;
     WhatIf?: boolean;
     SRCategory?: string;
     SRCategory_Partnbr?: string;

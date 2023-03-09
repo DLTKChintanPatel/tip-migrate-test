@@ -2,6 +2,7 @@ import { CommonModule } from "@angular/common";
 import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
 import { UIRouterModule } from "@uirouter/angular";
+import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
 import { LoginIdFindFormModule } from "src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module";
 import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
 import { EmailIntegrationEventViewerComponent } from "./emailIntegrationEventViewer.component";
@@ -15,6 +16,7 @@ import { emailIntegrationEventViewerState } from "./emailIntegrationEventViewer.
         FormsModule,
         GridModule,
         LoginIdFindFormModule,
+        TipAttributeDirectivesModule,
         UIRouterModule.forChild({
             states: [
                 emailIntegrationEventViewerState

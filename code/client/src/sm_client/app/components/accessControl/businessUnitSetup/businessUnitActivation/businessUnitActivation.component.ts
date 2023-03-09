@@ -20,6 +20,7 @@ export class BusinessUnitActivationComponent extends BusinessUnitSetupCommonCont
     modalType: string;
     fromModuleScreen: string;
     thisContext: any; // storing this for reassignee find form
+    approvalOnly : boolean;
     
 
     reassigneeFindForm  = new LazyLoadedChildHelper<ReassigneeFindFormComponent>();
@@ -151,14 +152,14 @@ export class BusinessUnitActivationComponent extends BusinessUnitSetupCommonCont
     openApprovalGroupFindForm(modalType: string): void {
         this.modalType = modalType;
         if (modalType == 'APPROVAL_FIND_FORM') {
-            // openPersonApprovalGroupModal(this, "APPROVAL_FIND_FORM", true); // to do
             this.fromModuleScreen = 'APPROVAL_FIND_FORM';
+            this.approvalOnly = true;
             this.reassigneeFindForm.loadComponent().then(element => {
-                element.showPersonApprovalFindForm(true);
+                element.showPersonApprovalFindForm(false);
             })
         } else if (modalType == 'ESC_LIMIT_EXC_CONTACT') {
-            // openPersonApprovalGroupModal(this, "ESC_LIMIT_EXC_CONTACT", false);
             this.fromModuleScreen = 'ESC_LIMIT_EXC_CONTACT';
+            this.approvalOnly = false;
             this.reassigneeFindForm.loadComponent().then(element => {
                 element.showPersonApprovalFindForm(false);
             })

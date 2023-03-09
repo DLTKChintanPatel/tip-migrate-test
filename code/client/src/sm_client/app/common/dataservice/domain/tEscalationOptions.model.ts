@@ -8,4 +8,5 @@ export interface TEscalationOptions {
     LogFileSize?: number;
     AdminLoginId?: string;
     ErrorLoggingName?: string;
+    SendCC?: string;
 }

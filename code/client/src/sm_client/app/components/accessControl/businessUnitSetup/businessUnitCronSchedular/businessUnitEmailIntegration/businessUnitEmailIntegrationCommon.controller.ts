@@ -22,4 +22,8 @@ export class BusinessUnitEmailIntegrationCommonController extends BaseComponentC
     TFtoBoolean(val: string): boolean {
         return val == "T" ? true : false;
     }
+
+    TFToStringForm(val: string): string {
+        return val == "T" ? "true" : "false";
+    }
 }

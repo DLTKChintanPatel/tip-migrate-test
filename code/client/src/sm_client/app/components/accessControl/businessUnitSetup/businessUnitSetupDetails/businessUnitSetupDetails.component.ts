@@ -22,7 +22,7 @@ export class BusinessUnitSetupDetailsComponent extends BusinessUnitSetupCommonCo
     
     homeScreenCommentsAttachSettings: TipAttachmentSettings;
     allowedFileTypes: string[];
-    agentServersToRemove: any;
+    agentServersToRemove: string[];
     screenIsViewOnly: boolean;
     commentsText: string;
 

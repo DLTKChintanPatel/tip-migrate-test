@@ -17,7 +17,7 @@ import { EmailIntegrationEscalationCommonController } from "./emailIntegrationEs
 export class EmailIntegrationEscalationComponent extends EmailIntegrationEscalationCommonController implements
 OnInit, OnDestroy {
 
-    screenIsViewOnly: boolean;
+   
 
     constructor(emailIntegrationEscalationService: EmailIntegrationEscalationService, 
         domain: BusinessUnitEmailIntegrationDomain, businessSetupDomain: BusinessUnitSetupDomain,
@@ -46,24 +46,6 @@ OnInit, OnDestroy {
        super.onDestroy();
     }
 
-    getAgentDetailForEscalation() {
-        let params: AgentsInfoRequestDTO = {
-            "businessUnit":  this.businessSetupDomain.currentBuRecord.businessUnit,
-            "agentType":     "ESCALATION",
-            "interfaceType": "CRONS"
-        };
-
-        this.emailIntegrationEscalationService.getAgentDetail(params).subscribe(data => {
-            if (data.message) {
-                this.showWarningMessage(data.message);
-            } else if (data.agentInfoList && data.agentInfoList.length > 0) {
-                this.domain.agentData = lodash.cloneDeep(data.agentInfoList[0]);
-                this.domain.dispatchEvent('INITIALIZE_ESCALATION_CRON');
-            } else {
-                this.domain.agentData = {};
-                this.domain.dispatchEvent('INITIALIZE_ESCALATION_CRON');
-            }
-        });
-    }
+ 
 
 }

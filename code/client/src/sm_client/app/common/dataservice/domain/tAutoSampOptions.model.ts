@@ -1,6 +1,6 @@
 
 export interface TAutoSampOptions {
-    ScheduleInterval?: boolean;
+    ScheduleInterval?: string;
     ScheduleType?: string;
     LogFileSize?: number;
     AdminLoginId?: string;

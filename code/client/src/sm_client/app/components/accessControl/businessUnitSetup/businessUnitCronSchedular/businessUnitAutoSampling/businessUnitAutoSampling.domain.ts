@@ -12,8 +12,7 @@ export class BusinessUnitAutoSamplingDomain extends EventQueueService<BusinessUn
 
 
     active: boolean;
-    queryData: any;
-    securityGroupList: any;
+    queryData: AgentInfoDTO;
     recordEdited: boolean;;
     newRecord: boolean;;
     saveDataDisable: boolean;
@@ -40,7 +39,6 @@ export class BusinessUnitAutoSamplingDomain extends EventQueueService<BusinessUn
     clear(): void {
         this.active = true;
         this.queryData = {};
-        this.securityGroupList = [];
         this.recordEdited = false;
         this.newRecord = false;
         this.saveDataDisable = true;

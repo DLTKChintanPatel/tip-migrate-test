@@ -10,7 +10,7 @@ import { BusinessUnitLaborDataSyncService } from "../businessUnitLaborDataSync.s
 import { BusinessUnitLaborDataSyncCommonController } from "../businessUnitLaborDataSyncCommon.controller";
 import { OptionsService } from "./options.service";
 
-const AGENT_OPTION_KEY = 'tLaborDataSyncOptions';
+const AGENT_OPTION_KEY = 'TLaborDataSyncOptions.Data';
 
 @Component({
     selector: 'options',
@@ -32,8 +32,8 @@ export class OptionsComponent extends BusinessUnitLaborDataSyncCommonController 
         this.queryData = lodash.cloneDeep(this.domain.agentData);
         this.interfaceAgentOptionsData = {};
 
-        if (!objectIsEmpty(lodash.get(this.domain.agentData, `agentOptions['tLaborDataSyncOptions']`, {}))) {
-            this.interfaceAgentOptionsData = lodash.get(this.domain.agentData, `agentOptions['tLaborDataSyncOptions']`);
+        if (!objectIsEmpty(lodash.get(this.domain.agentData, `agentOptions['TLaborDataSyncOptions.Data']`, {}))) {
+            this.interfaceAgentOptionsData = lodash.get(this.domain.agentData, `agentOptions['TLaborDataSyncOptions.Data']`);
         }
         this.subscribeToEventQueueService(this.domain, 'CANCEL_LABOR_DATA_SYNC_CHANGES', () => {
             this.initLaborData();

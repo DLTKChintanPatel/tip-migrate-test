@@ -1,7 +1,7 @@
 import BaseComponentController from "../../baseComponent.controller";
 import { BusinessUnitSetupService } from "./businessUnitSetup.service";
 import $log from 'hlog';
-import { BusinessUnitSetupDomain } from "./businessUnitSetup.domain";
+import { BusinessUnitDTOExt, BusinessUnitSetupDomain } from "./businessUnitSetup.domain";
 import { TipAttachmentBarComponent } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import lodash from "lodash";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
@@ -11,19 +11,20 @@ import { TipGridConfig } from "../../tipBasicComponents/grid/grid.types";
 import { GridComponent } from "../../tipBasicComponents/grid/grid.component";
 import { BaseRequestDTO } from "src/sm_client/app/common/dataservice/dto/baseRequestDTO.model";
 import { SaveOrUpdateBusinessUnitRequestDTO } from "src/sm_client/app/common/dataservice/dto/saveOrUpdateBusinessUnitRequestDTO.model";
+import { GBusinessUnit } from "src/sm_client/app/common/dataservice/domain/gBusinessUnit.model";
+import { GtType } from "src/sm_client/app/common/dataservice/domain/gtType.model";
 
 
 export class BusinessUnitSetupCommonController extends BaseComponentController {
 
     softWarningMessageClickYes: Function;
     softWarningMessageClickNo: Function;
-    alreadyEnabledWarehouseItemRel: any;
-    parentBuList: any;
-    addBusinessUnit: any = {};
-    createToolSelect: any;
+    alreadyEnabledWarehouseItemRel: boolean;
+    parentBuList: string[];
+    addBusinessUnit: BusinessUnitDTOExt = {};
+    createToolSelect: GtType[];
     gridGtContainer: string;
     gridGtConfig: TipGridConfig<any>;
-    businessUnitListTreeView: any;
     interfaceTabEnabled: boolean;
 
     constructor(name: string, public domain: BusinessUnitSetupDomain, tipSharedService: TipSharedService,public businessUnitSetupService: BusinessUnitSetupService) {
@@ -209,7 +210,7 @@ export class BusinessUnitSetupCommonController extends BaseComponentController {
         }
 
         TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
-            let buObjReq = lodash.cloneDeep(this.domain.currentBuRecord);
+            let buObjReq: any = lodash.cloneDeep(this.domain.currentBuRecord);
             if (!buObjReq.gbusinessUnitPk) {
                 buObjReq.gbusinessUnitPk = 0;
             }
@@ -430,7 +431,7 @@ export class BusinessUnitSetupCommonController extends BaseComponentController {
                     this.domain.showBuHistory = false;
                 } else {
                     this.domain.businessUnitList = [];
-                    this.businessUnitListTreeView = [];
+
                 }
                 this.tipSharedService.uiRouter.stateService.go( 'app.accesscontrol.businessunitsetup.businessunitlist', {}, { "reload": 'app.accesscontrol.businessunitsetup.businessunitlist' } );
             }

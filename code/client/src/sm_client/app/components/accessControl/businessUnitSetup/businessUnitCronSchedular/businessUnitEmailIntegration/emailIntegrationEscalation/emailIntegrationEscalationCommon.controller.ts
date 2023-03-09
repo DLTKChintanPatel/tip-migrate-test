@@ -1,4 +1,7 @@
 import lodash from "lodash";
+import { TEscalationOptions } from "src/sm_client/app/common/dataservice/domain/tEscalationOptions.model";
+import { AgentInfoDTO } from "src/sm_client/app/common/dataservice/dto/agentInfoDTO.model";
+import { AgentsInfoRequestDTO } from "src/sm_client/app/common/dataservice/dto/agentsInfoRequestDTO.model";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { BusinessUnitSetupDomain } from "../../../businessUnitSetup.domain";
 import { BusinessUnitEmailIntegrationDomain } from "../businessUnitEmailIntegration.domain";
@@ -11,19 +14,40 @@ import { EmailIntegrationEscalationService } from "./emailIntegrationEscalation.
 export class EmailIntegrationEscalationCommonController extends BusinessUnitEmailIntegrationCommonController {
     
     ScheduleTime: Date;
-    queryData: any;
-    agentInfoListEscalation: any;
-    TEscalationOptions: any;
-    OriginalTEscalationOptions: any;
-    daysList: any;
+    queryData: AgentInfoDTO;
+    agentInfoListEscalation: AgentInfoDTO = {};
+    TEscalationOptions: TEscalationOptions = {};
+    OriginalTEscalationOptions: TEscalationOptions;
+    daysList: string[];
     ScheduleDate: any;
     ScheduleIntervalNumber: any;
     ScheduleDay: any;
+    screenIsViewOnly: boolean;
 
     constructor(name: string, public emailIntegrationEscalationService: EmailIntegrationEscalationService, 
         public domain: BusinessUnitEmailIntegrationDomain, public businessSetupDomain: BusinessUnitSetupDomain,
         tipSharedService: TipSharedService) {
            super(name, domain , businessSetupDomain, tipSharedService);
+    }
+
+    getAgentDetailForEscalation() {
+        let params: AgentsInfoRequestDTO = {
+            "businessUnit":  this.businessSetupDomain.currentBuRecord.businessUnit,
+            "agentType":     "ESCALATION",
+            "interfaceType": "CRONS"
+        };
+
+        this.emailIntegrationEscalationService.getAgentDetail(params).subscribe(data => {
+            if (data.message) {
+                this.showWarningMessage(data.message);
+            } else if (data.agentInfoList && data.agentInfoList.length > 0) {
+                this.domain.agentData = lodash.cloneDeep(data.agentInfoList[0]);
+                this.domain.dispatchEvent('INITIALIZE_ESCALATION_CRON');
+            } else {
+                this.domain.agentData = {};
+                this.domain.dispatchEvent('INITIALIZE_ESCALATION_CRON');
+            }
+        });
     }
 
     setAgentInfos() {
@@ -93,7 +117,7 @@ export class EmailIntegrationEscalationCommonController extends BusinessUnitEmai
                 this.ScheduleDate = 1;
             }
         }
-        this.queryData.dateRevisedDate = new Date(this.queryData.dateRevised);
+        
     }
 
     convertStringToTime(timeList, i = 0) {

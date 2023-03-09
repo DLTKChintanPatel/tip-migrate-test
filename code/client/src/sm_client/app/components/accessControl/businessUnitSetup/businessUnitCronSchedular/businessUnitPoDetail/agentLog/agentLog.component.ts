@@ -168,8 +168,8 @@ export class AgentLogComponent extends BusinessUnitPoDetailCommonController impl
 
         let params: ChangeAgentStatusRequestDTO = {
             "agentStatusPk":    agent.agentStatusPk,
-            "scheduleInterval": agent.agentOptions['poDetailOptionsData'].ScheduleInterval,
-            "scheduleType":     agent.agentOptions['poDetailOptionsData'].ScheduleType,
+            "scheduleInterval": agent.agentOptions['TPODetailOptions.Data'].ScheduleInterval,
+            "scheduleType":     agent.agentOptions['TPODetailOptions.Data'].ScheduleType,
             "businessUnit":     this.businessSetupDomain.currentBuRecord.businessUnit, // this.businessSetupDomain.currentBuRecord.businessUnit,
             "mrpType":          agent.mrpType,
             "status":           agent.agentStatus == AGENT_STATUS_OPTIONS.STOPPED ? AGENT_STATUS_OPTIONS.ACTIVE : AGENT_STATUS_OPTIONS.STOPPED

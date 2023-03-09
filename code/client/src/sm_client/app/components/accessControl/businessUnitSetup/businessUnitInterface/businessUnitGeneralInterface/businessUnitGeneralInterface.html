@@ -233,13 +233,13 @@
                 </div>
                 <div class="row">
                     <div class="col-sm-12">
-                        <input type="radio" name="hostMatConsumption" (ngModelChange)="dataModified()" [(ngModel)]="domain.currentBuRecord.gBusinessUnitExt.hostMatConsumption" value="P" [disabled]="screenIsViewOnly || domain.currentBuRecord.materialTransaction === 'F' || domain.hasDeltekInterfaceProfile == 0" />
+                        <input type="radio"  [(ngModel)]="domain.currentBuRecord.gBusinessUnitExt.hostMatConsumption" (ngModelChange)="dataModified()" value="P" [disabled]="screenIsViewOnly || domain.currentBuRecord.materialTransaction === 'F' || domain.hasDeltekInterfaceProfile == 0" />
                         <label>{{vari[0].HOST_MATERIAL_PROJECT}}</label>
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-sm-12">
-                        <input type="radio" name="hostMatConsumption" (ngModelChange)="dataModified()" [(ngModel)]="domain.currentBuRecord.gBusinessUnitExt.hostMatConsumption" value="T" [disabled]="screenIsViewOnly || domain.currentBuRecord.materialTransaction === 'F' || domain.hasDeltekInterfaceProfile == 0" />
+                        <input type="radio"  [(ngModel)]="domain.currentBuRecord.gBusinessUnitExt.hostMatConsumption" (ngModelChange)="dataModified()" value="T" [disabled]="screenIsViewOnly || domain.currentBuRecord.materialTransaction === 'F' || domain.hasDeltekInterfaceProfile == 0" />
                         <label>{{vari[0].HOST_MATERIAL_TRACEABLE}}</label>
                     </div>
                 </div>

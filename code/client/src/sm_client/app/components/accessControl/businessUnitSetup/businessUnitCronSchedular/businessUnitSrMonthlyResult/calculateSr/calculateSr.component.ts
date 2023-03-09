@@ -1,6 +1,9 @@
 import { Component, OnInit, AfterViewInit, OnDestroy, ViewChild } from "@angular/core";
 import lodash from "lodash";
+import { TSRMonthlyResultOptions } from "src/sm_client/app/common/dataservice/domain/tSRMonthlyResultOptions.model";
+import { AgentInfoDTO } from "src/sm_client/app/common/dataservice/dto/agentInfoDTO.model";
 import { FindSupplierRequestDTO } from "src/sm_client/app/common/dataservice/dto/findSupplierRequestDTO.model";
+import { SrCategoryDTO } from "src/sm_client/app/common/dataservice/dto/srCategoryDTO.model";
 import { SrCategoryListRequestDTO } from "src/sm_client/app/common/dataservice/dto/srCategoryListRequestDTO.model";
 import { UpdateAgentStatusViewRequestDTO } from "src/sm_client/app/common/dataservice/dto/updateAgentStatusViewRequestDTO.model";
 import { CommodityFindFormComponent, CommodityFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/commodityFindForm/commodityFindForm.component";
@@ -26,18 +29,18 @@ import { CalculateSrService } from "./calculateSr.service";
 })
 export class CalculateSrComponent extends BusinessUnitSrMonthlyResultCommonController implements OnInit, AfterViewInit, OnDestroy {
    
-    queryData: any;
-    TSrMonthlyResultOptions: any;
-    CalcTypeSet: any;
+    queryData: AgentInfoDTO;
+    TSrMonthlyResultOptions: TSRMonthlyResultOptions;
+    CalcTypeSet: string;
     isBySupplier: boolean;
     isByPartNumber: boolean;
     isByCommodityCode: boolean;
     startYYYY: number;
     startMM: number; 
-    periodPerRun: any;
+    periodPerRun: number;
     endYYYY: number;
     endMM: number;
-    srCategoryList: any;
+    srCategoryList: SrCategoryDTO[];
     interfaceDBType: string[];
     recordIsEdited: boolean;
     interfaceProfiles: any[];
@@ -92,8 +95,8 @@ export class CalculateSrComponent extends BusinessUnitSrMonthlyResultCommonContr
     activate() {
         this.queryData = this.domain.agentData;
         this.TSrMonthlyResultOptions = !isObjectNullOrEmpty(this.domain.agentData) ?
-        lodash.get(this.domain.agentData.agentOptions, "tSRMnthRsltOptions", {}) : {}; 
-        // this.TSrMonthlyResultOptions = lodash.cloneDeep(this.domain.agentData.agentOptions['tSRMnthRsltOptions']);
+        lodash.get(this.domain.agentData.agentOptions, "TSRMnthRsltOptions.Data", {}) : {}; 
+        // this.TSrMonthlyResultOptions = lodash.cloneDeep(this.domain.agentData.agentOptions['TSRMnthRsltOptions.Data']);
         this.TSrMonthlyResultOptions.SupplierNum = this.TSrMonthlyResultOptions.SupplierNum === "" || !this.TSrMonthlyResultOptions.SupplierNum ?  '<ALL>' : this.TSrMonthlyResultOptions.SupplierNum;
         this.TSrMonthlyResultOptions.PartNum = this.TSrMonthlyResultOptions.PartNum === "" || !this.TSrMonthlyResultOptions.PartNum ?  '<ALL>' : this.TSrMonthlyResultOptions.PartNum;
         this.TSrMonthlyResultOptions.CommCode = this.TSrMonthlyResultOptions.CommCode === "" || !this.TSrMonthlyResultOptions.CommCode ?  '<ALL>' : this.TSrMonthlyResultOptions.CommCode;
@@ -166,30 +169,30 @@ export class CalculateSrComponent extends BusinessUnitSrMonthlyResultCommonContr
             return;
         }
         let agentOptionsJson = {};
-        agentOptionsJson["tSRMnthRsltOptions"] = lodash.cloneDeep(this.TSrMonthlyResultOptions);
-        agentOptionsJson["tSRMnthRsltOptions"].SupplierNum = this.TSrMonthlyResultOptions.SupplierNum === '<ALL>' ?  '' : this.TSrMonthlyResultOptions.SupplierNum;
-        agentOptionsJson["tSRMnthRsltOptions"].PartNum = this.TSrMonthlyResultOptions.PartNum === '<ALL>' ?  '' : this.TSrMonthlyResultOptions.PartNum;
-        agentOptionsJson["tSRMnthRsltOptions"].CommCode = this.TSrMonthlyResultOptions.CommCode === '<ALL>' ?  '' : this.TSrMonthlyResultOptions.CommCode;
-        agentOptionsJson["tSRMnthRsltOptions"].SRCategory = this.TSrMonthlyResultOptions.SRCategory === '<ALL>' ?  '' : this.TSrMonthlyResultOptions.SRCategory;
-        agentOptionsJson["tSRMnthRsltOptions"].SiteCode = this.TSrMonthlyResultOptions.SiteCode === '<ALL>' ?  '' : this.TSrMonthlyResultOptions.SiteCode;
-        agentOptionsJson["tSRMnthRsltOptions"].CalcTypeSet = "[";
+        agentOptionsJson["TSRMnthRsltOptions.Data"] = lodash.cloneDeep(this.TSrMonthlyResultOptions);
+        agentOptionsJson["TSRMnthRsltOptions.Data"].SupplierNum = this.TSrMonthlyResultOptions.SupplierNum === '<ALL>' ?  '' : this.TSrMonthlyResultOptions.SupplierNum;
+        agentOptionsJson["TSRMnthRsltOptions.Data"].PartNum = this.TSrMonthlyResultOptions.PartNum === '<ALL>' ?  '' : this.TSrMonthlyResultOptions.PartNum;
+        agentOptionsJson["TSRMnthRsltOptions.Data"].CommCode = this.TSrMonthlyResultOptions.CommCode === '<ALL>' ?  '' : this.TSrMonthlyResultOptions.CommCode;
+        agentOptionsJson["TSRMnthRsltOptions.Data"].SRCategory = this.TSrMonthlyResultOptions.SRCategory === '<ALL>' ?  '' : this.TSrMonthlyResultOptions.SRCategory;
+        agentOptionsJson["TSRMnthRsltOptions.Data"].SiteCode = this.TSrMonthlyResultOptions.SiteCode === '<ALL>' ?  '' : this.TSrMonthlyResultOptions.SiteCode;
+        agentOptionsJson["TSRMnthRsltOptions.Data"].CalcTypeSet = "[";
         if (this.isBySupplier) {
-            agentOptionsJson["tSRMnthRsltOptions"].CalcTypeSet += "ctVendor";
+            agentOptionsJson["TSRMnthRsltOptions.Data"].CalcTypeSet += "ctVendor";
         }
         if (this.isByPartNumber) {
-            agentOptionsJson["tSRMnthRsltOptions"].CalcTypeSet += ",ctPartNumber";
+            agentOptionsJson["TSRMnthRsltOptions.Data"].CalcTypeSet += ",ctPartNumber";
         }
         if (this.isByCommodityCode) {
-            agentOptionsJson["tSRMnthRsltOptions"].CalcTypeSet += ",ctCommRef";
+            agentOptionsJson["TSRMnthRsltOptions.Data"].CalcTypeSet += ",ctCommRef";
         }
-        agentOptionsJson["tSRMnthRsltOptions"].CalcTypeSet += "]";
+        agentOptionsJson["TSRMnthRsltOptions.Data"].CalcTypeSet += "]";
         if (this.TSrMonthlyResultOptions.MonthBtns == "trbSpecific") {
-            agentOptionsJson["tSRMnthRsltOptions"].MM = this.startMM.toString();
-            agentOptionsJson["tSRMnthRsltOptions"].YYYY = this.startYYYY.toString();
-            agentOptionsJson["tSRMnthRsltOptions"].PeriodPerRun = this.periodPerRun;
+            agentOptionsJson["TSRMnthRsltOptions.Data"].MM = this.startMM.toString();
+            agentOptionsJson["TSRMnthRsltOptions.Data"].YYYY = this.startYYYY.toString();
+            agentOptionsJson["TSRMnthRsltOptions.Data"].PeriodPerRun = this.periodPerRun;
         }
         if (this.TSrMonthlyResultOptions.MonthBtns == "trbPrevious") {
-            agentOptionsJson["tSRMnthRsltOptions"].PeriodPerRun = this.periodPerRun;
+            agentOptionsJson["TSRMnthRsltOptions.Data"].PeriodPerRun = this.periodPerRun;
         }
         if (this.TSrMonthlyResultOptions.MonthBtns == "trbRange") {
             let startMM = ("0" + this.startMM).slice(-2);
@@ -197,8 +200,8 @@ export class CalculateSrComponent extends BusinessUnitSrMonthlyResultCommonContr
             let endMM = ("0" + this.endMM).slice(-2);
             //this.endMM = ("0" + this.endMM).slice(-2);
 
-            agentOptionsJson["tSRMnthRsltOptions"].DateGreater = this.endYYYY.toString() + "-" + endMM + "-30";
-            agentOptionsJson["tSRMnthRsltOptions"].DateLess = this.startYYYY.toString() + "-" + startMM + "-30";
+            agentOptionsJson["TSRMnthRsltOptions.Data"].DateGreater = this.endYYYY.toString() + "-" + endMM + "-30";
+            agentOptionsJson["TSRMnthRsltOptions.Data"].DateLess = this.startYYYY.toString() + "-" + startMM + "-30";
         }
         let agentOptionsString = JSON.stringify(agentOptionsJson);
 
@@ -219,7 +222,7 @@ export class CalculateSrComponent extends BusinessUnitSrMonthlyResultCommonContr
                     this.domain.recordEdited = false;
                     this.domain.agentData = data.agentInfo ? data.agentInfo : {};
                     this.TSrMonthlyResultOptions = !isObjectNullOrEmpty(this.domain.agentData) ?
-                    lodash.get(this.domain.agentData.agentOptions, "tSRMnthRsltOptions", {}) : {}; 
+                    lodash.get(this.domain.agentData.agentOptions, "TSRMnthRsltOptions.Data", {}) : {}; 
                     this.queryData = lodash.cloneDeep(this.domain.agentData);
                 }
             });
@@ -278,7 +281,7 @@ export class CalculateSrComponent extends BusinessUnitSrMonthlyResultCommonContr
         return this.calculateSrService.getSupplierList(request).subscribe(data => {
             if (data.srCategoryList) {
                 this.srCategoryList = data.srCategoryList;
-                this.srCategoryList.push('');
+                this.srCategoryList.push({srCategory: ''});
             }
         });
     }

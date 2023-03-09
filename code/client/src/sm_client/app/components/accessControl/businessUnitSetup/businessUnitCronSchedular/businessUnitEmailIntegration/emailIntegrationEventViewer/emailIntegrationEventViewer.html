@@ -16,8 +16,8 @@
             </button>
             <button style="width:30px" class="btn btn-md btn-sm btn-default" (click)="getEmailMsg()" attr.title="{{vari[0].REFRESH}}"><i class="fa fa-refresh"></i></button>
         </div>
-        <!-- <br>
-    </br> -->
+        <br>
+      
 
     
         <div class="row margin-btn-rows">
@@ -27,12 +27,12 @@
                     attr.title="{{vari[0].PURGE_SENT_RECORDS_OLDER_THAN_SPECIFIC_DAYS}}">{{vari[0].PURGE_SENT_RECORDS_OLDER_THAN_SPECIFIC_DAYS}}:</label>
             </div>
             <div class="col-sm-1 col-md-1" style="padding-left: 0;">
-                <input type="text" validate-number class="form-control" min="1" max="999" [disabled]="screenIsViewOnly" (ngModelChange)="valueChanged()" [(ngModel)]="TEmailOptions.SMTPEmailPurgeDays"
+                <input type="text" validateNumber class="form-control" min="1" max="999" [disabled]="screenIsViewOnly" (ngModelChange)="valueChanged()" [(ngModel)]="TEmailOptions.SMTPEmailPurgeDays"
                 maxlength="3" (focus)="helpModalListener(vari[0].PURGE_SENT_RECORDS_OLDER_THAN_SPECIFIC_DAYS, 'PURGE_SENT_RECORDS_OLDER_THAN_SPECIFIC_DAYS')"></div>
             </div>
         </div>
-        <!-- <br>
-    </br> -->
+        <br>
+
         <div class="row margin-btn-rows">
             <div class="col-md-12">
             
@@ -65,7 +65,7 @@
                             [(ngModel)]="currentSelectedMsg.recipntEmailAddr" />
                     </div>
                 </div>
-                <!-- <br>    </br> -->
+                <br>    
                 <div class="row">
                     <div class="col-md-2" style="padding-top:8px">
                         <label class="wrap-lablel"
@@ -75,17 +75,17 @@
                         <input class="form-control" [disabled]="true" [(ngModel)]="currentSelectedMsg.ccEmailAddr" />
                     </div>
                 </div>
-                <!-- <br>    </br> -->
+                <br>   
                 <div class="row">
                     <div class="col-md-2" style="padding-top:8px">
                         <label class="wrap-lablel"
                             attr.title="{{vari[0].MSG_TEXT}}">{{vari[0].MSG_TEXT}}</label>
                     </div>
                     <div class="col-md-10">
-                        <div contenteditable="false"  [(ngModel)]="modalMessageText"></div>
+                        <div contenteditable="false" id="modalMessageText" name="modalMessageText"  [innerHTML]="modalMessageText"></div>
                     </div>
                 </div>
-                <!-- <br>    </br> -->
+                <br>    
                 <div class="row">
                     <div class="col-md-2" style="padding-top:8px">
                         <label class="wrap-lablel"
@@ -106,7 +106,7 @@
                             (focus)="helpModalListener(vari[0].SENT_DATE, 'Date_Sent', '0f4c1368dc302f3b41ec4e77188884829bcbfbb36935571eddf518227c086253:1')"/>
                     </div>
                 </div>
-                <!-- <br>    </br> -->
+                <br>    
                 <div class="row">
                     <div class="col-md-2" style="padding-top:8px">
                         <label class="wrap-lablel"

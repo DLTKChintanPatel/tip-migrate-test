@@ -12,15 +12,11 @@ export class BusinessUnitDpmResultsDomain extends EventQueueService<BusinessUnit
 
 
     active: boolean;
-    queryData: any;
-    securityGroupList: any;
-    recordEdited: boolean;;
+    queryData: AgentInfoDTO;
+    recordEdited: boolean;
     newRecord: boolean;;
     saveDataDisable: boolean;
     agentData: AgentInfoDTO;
-    originalGridDataFromInterface: any;
-    currentSelectedAgent: any;
-    currentSelectedRecord: any;
     currentScreenName: string;
     runOnceEnabled: boolean;
     hostOrganizationMapOpen: boolean;
@@ -40,14 +36,10 @@ export class BusinessUnitDpmResultsDomain extends EventQueueService<BusinessUnit
     clear(): void {
         this.active = true;
         this.queryData = {};
-        this.securityGroupList = [];
         this.recordEdited = false;
         this.newRecord = false;
         this.saveDataDisable = true;
         this.agentData = {};
-        this.originalGridDataFromInterface = {};
-        this.currentSelectedAgent = {};
-        this.currentSelectedRecord = {};
         this.currentScreenName = '';
         this.runOnceEnabled = false;
         this.hostOrganizationMapOpen = false;

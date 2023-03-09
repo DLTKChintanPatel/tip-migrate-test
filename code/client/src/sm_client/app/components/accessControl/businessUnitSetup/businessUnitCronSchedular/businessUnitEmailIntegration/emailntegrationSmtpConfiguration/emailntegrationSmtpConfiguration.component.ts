@@ -1,7 +1,11 @@
 import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import lodash from "lodash";
+import { TEmailOptions } from "src/sm_client/app/common/dataservice/domain/tEmailOptions.model";
+import { AgentInfoDTO } from "src/sm_client/app/common/dataservice/dto/agentInfoDTO.model";
 import { AgentsInfoRequestDTO } from "src/sm_client/app/common/dataservice/dto/agentsInfoRequestDTO.model";
+import { NcBaseDTO } from "src/sm_client/app/common/dataservice/dto/ncBaseDTO.model";
 import { SmtpConnectionTestRequestDTO } from "src/sm_client/app/common/dataservice/dto/smtpConnectionTestRequestDTO.model";
+import { UpdateAgentStatusViewRequestDTO } from "src/sm_client/app/common/dataservice/dto/updateAgentStatusViewRequestDTO.model";
 import { LoginIdFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.component";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
@@ -20,19 +24,19 @@ export class EmailIntegrationSmtpConfigurationComponent extends BusinessUnitEmai
  implements OnInit, OnDestroy {
 
     recordEdited: boolean;
-    TEmailOptions: any;
-    queryData: any;
-    agentInfoListEmail: any;
+    TEmailOptions: TEmailOptions;
+    queryData: AgentInfoDTO;
+    agentInfoListEmail: AgentInfoDTO;
     OriginalTEmailOptions: any;
-    agentServerList: any;
+    agentServerList: string[];
     adminLoginId: string;
-    agentServer: any;
+    agentServer: string;
     screenIsViewOnly: boolean;
 
-    // loginIdFindForm = new LazyLoadedChildHelper<LoginIdFindFormComponent>();
-    // @ViewChild(LoginIdFindFormComponent) setLoginIdFindFormInit(element: LoginIdFindFormComponent) {
-    //     this.loginIdFindForm.componentSetter(element);
-    // }
+    loginIdFindForm = new LazyLoadedChildHelper<LoginIdFindFormComponent>();
+    @ViewChild(LoginIdFindFormComponent) set loginIdFindFormInit(element: LoginIdFindFormComponent) {
+        this.loginIdFindForm.componentSetter(element);
+    }
     
 
     constructor(private emailIntegrationSmtpConfigurationService: EmailIntegrationSmtpConfigurationService, 
@@ -78,11 +82,11 @@ export class EmailIntegrationSmtpConfigurationComponent extends BusinessUnitEmai
     async saveScheduleData() {
         if (await this.validateLoginId()) {
             let agentOptionsJson = {};
-            this.TEmailOptions.SMTPUseTLS = this.TFtoBoolean(this.TEmailOptions.SMTPUseTLS);
-            this.TEmailOptions.SMTPUserAuth = this.TFtoBoolean(this.TEmailOptions.SMTPUserAuth);
+            this.TEmailOptions.SMTPUseTLS = this.TFToStringForm(this.TEmailOptions.SMTPUseTLS);
+            this.TEmailOptions.SMTPUserAuth = this.TFToStringForm(this.TEmailOptions.SMTPUserAuth);
             agentOptionsJson["TEmailOptions.Data"] = lodash.cloneDeep(this.TEmailOptions);
             let agentOptionsString = JSON.stringify(agentOptionsJson);
-            let params = {
+            let params: UpdateAgentStatusViewRequestDTO = {
                 "agentStatusPk":  this.queryData.agentStatusPk,
                 "businessUnit":   this.businessSetupDomain.currentBuRecord.businessUnit,
                 "agentOptions":   agentOptionsString,
@@ -116,7 +120,7 @@ export class EmailIntegrationSmtpConfigurationComponent extends BusinessUnitEmai
     }
 
     getAgentServerList() {
-        this.dataService.getAgentServers().then(data => {
+        this.emailIntegrationSmtpConfigurationService.getAgentServers().subscribe(data => {
             if (data.agentServers) {
                 this.agentServerList = data.agentServers;
                 this.agentServerList.sort();
@@ -149,9 +153,9 @@ export class EmailIntegrationSmtpConfigurationComponent extends BusinessUnitEmai
     }
 
     lookupAssignedTo() {
-        // this.loginIdFindForm.loadComponent().then(element => {
-        //     element.showFindForm();
-        // })
+        this.loginIdFindForm.loadComponent().then(element => {
+            element.showFindForm();
+        })
     }
 
     loginIdFindFormGridClickOK(rows) {
@@ -162,7 +166,7 @@ export class EmailIntegrationSmtpConfigurationComponent extends BusinessUnitEmai
 
     async validateLoginId() {
         if (this.TEmailOptions.AdminLoginId) {
-            let params = {
+            let params: NcBaseDTO = {
                 "loginId": this.TEmailOptions.AdminLoginId,
             };
             let data = await firstValueFrom(this.emailIntegrationSmtpConfigurationService.validateAssignToData(params, true));

@@ -78,8 +78,8 @@ export class BusinessUnitSrMonthlyResultCommonController extends BaseComponentCo
         const agent = this.domain.agentData;
         let params: ChangeAgentStatusRequestDTO = {
             "agentStatusPk":    agent.agentStatusPk,
-            "scheduleInterval": agent.agentOptions['SrMonthlyResultOptionsData'].ScheduleInterval,
-            "scheduleType":     agent.agentOptions['SrMonthlyResultOptionsData'].ScheduleType,
+            "scheduleInterval": agent.agentOptions['TSRMnthRsltOptions.Data'].ScheduleInterval,
+            "scheduleType":     agent.agentOptions['TSRMnthRsltOptions.Data'].ScheduleType,
             "businessUnit":     this.userData.businessUnit,
             "mrpType":          agent.mrpType,
             "status":           agent.agentStatus,

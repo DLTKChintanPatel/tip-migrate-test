@@ -11,10 +11,12 @@ import { DbConnectionRequestDTO } from "src/sm_client/app/common/dataservice/dto
 import { InterfaceProfileRequestDTO } from "src/sm_client/app/common/dataservice/dto/interfaceProfileRequestDTO.model";
 import { InterfaceProfileToBuDTO } from "src/sm_client/app/common/dataservice/dto/interfaceProfileToBuDTO.model";
 import { MrpVersionsRequestDTO } from "src/sm_client/app/common/dataservice/dto/mrpVersionsRequestDTO.model";
+import { pwAdminRequestDTO } from "src/sm_client/app/common/dataservice/dto/pwAdminRequestDTO.model";
 import { RestConnectionRequestDTO } from "src/sm_client/app/common/dataservice/dto/restConnectionRequestDTO.model";
 import { SoapConnectionRequestDTO } from "src/sm_client/app/common/dataservice/dto/soapConnectionRequestDTO.model";
 import { SrCategoryDTO } from "src/sm_client/app/common/dataservice/dto/srCategoryDTO.model";
 import { SrCategoryListRequestDTO } from "src/sm_client/app/common/dataservice/dto/srCategoryListRequestDTO.model";
+import { TimeZoneInfo } from "src/sm_client/app/common/dataservice/dto/timeZoneInfo.model";
 import { UpdateHostOrganizationRequestDTO } from "src/sm_client/app/common/dataservice/dto/updateHostOrganizationRequestDTO.model";
 import { NotificationTemplateFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/notificationTemplateFindForm/notificationTemplateFindForm.component";
 import { SecurityGroupFindFormComponent, SecurityGroupFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/securityGroupFindForm/securityGroupFindForm.component";
@@ -26,6 +28,7 @@ import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
 import { BusinessUnitSetupDomain } from "../../businessUnitSetup.domain";
 import { BusinessUnitSetupService } from "../../businessUnitSetup.service";
 import { BusinessUnitSetupCommonController } from "../../businessUnitSetupCommon.controller";
+import { BusinessUnitInterfaceCommonController } from "../businessUnitInterfaceCommon.controller";
 import { BusinessUnitGeneralInterfaceService } from "./businessUnitGeneralInterface.service";
 
 
@@ -34,7 +37,7 @@ import { BusinessUnitGeneralInterfaceService } from "./businessUnitGeneralInterf
     selector: 'business-unit-general-interface',
     templateUrl: './businessUnitGeneralInterface.html',
 })
-export class BusinessUnitGeneralInterfaceComponent extends  BusinessUnitSetupCommonController implements OnInit, OnDestroy {
+export class BusinessUnitGeneralInterfaceComponent extends  BusinessUnitInterfaceCommonController implements OnInit, OnDestroy {
     
     interfaceProfiles: InterfaceProfileToBuDTOExt[];
     mrpTypes: string[];
@@ -54,7 +57,7 @@ export class BusinessUnitGeneralInterfaceComponent extends  BusinessUnitSetupCom
     usernameLabel: string;
     passwordLable: string;
     connectionLabel: string;
-    interfaceProfileEdited: any;
+    interfaceProfileEdited: InterfaceProfileToBuDTOExt;
     agentAdministrationInfoList: AgentAdministrationDTO[];
     agentAdministrationUpdated: boolean;
     costpointViewVersion: string;
@@ -173,7 +176,7 @@ export class BusinessUnitGeneralInterfaceComponent extends  BusinessUnitSetupCom
     }
 
     getModuleSetupData() {
-        let params = {
+        let params: pwAdminRequestDTO = {
             "loginId":      this.userData.loginId,
             "businessUnit": this.userData.businessUnit
         };
@@ -182,7 +185,7 @@ export class BusinessUnitGeneralInterfaceComponent extends  BusinessUnitSetupCom
         this.businessUnitGeneralInterfaceService.getAcPwAdmin(params).subscribe(data => {
             if (data.message) {
                 let warningMessage = data.message;
-                this.tipSharedService.messageDialogBoxAngularService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.tipSharedService.messageDialogBoxAngularService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.acPwadmin = data.acPwadmin ? data.acPwadmin : null;
             }
@@ -230,7 +233,7 @@ export class BusinessUnitGeneralInterfaceComponent extends  BusinessUnitSetupCom
     getMrpTypes(editMRP?: string) {
         this.businessUnitGeneralInterfaceService.getMrpTypes().subscribe(data => {
             if (data.message) {
-                this.warningMessage = data.message;
+                let warningMessage = data.message;
             } else {
                 this.mrpTypes = data.mrpTypes;
             }
@@ -244,7 +247,7 @@ export class BusinessUnitGeneralInterfaceComponent extends  BusinessUnitSetupCom
         };
         this.businessUnitGeneralInterfaceService.geMrpVersions(params).subscribe(data => {
             if (data.message) {
-                this.warningMessage = data.message;
+                let warningMessage = data.message;
             } else {
                 this.mrpVersions = data.mrpVersions;
               
@@ -406,8 +409,8 @@ export class BusinessUnitGeneralInterfaceComponent extends  BusinessUnitSetupCom
                 };
                 this.businessUnitGeneralInterfaceService.deleteInterFaceProfile(params).subscribe(data => {
                     if (data.message) {
-                        this.warningMessage = data.message;
-                         this.tipSharedService.messageDialogBoxAngularService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                         let warningMessage = data.message;
+                         this.tipSharedService.messageDialogBoxAngularService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
 
                     } else {
                         hideModal("#interfaceProfileModal");
@@ -461,8 +464,8 @@ export class BusinessUnitGeneralInterfaceComponent extends  BusinessUnitSetupCom
 
         this.businessUnitGeneralInterfaceService.testDbConnection(params).subscribe(data => {
             if (data.message) {
-                this.warningMessage = data.message;
-                 this.tipSharedService.messageDialogBoxAngularService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                let warningMessage = data.message;
+                this.tipSharedService.messageDialogBoxAngularService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
 
             } else {
                 hideModal("#interfaceProfileModal");
@@ -699,12 +702,12 @@ export class BusinessUnitGeneralInterfaceComponent extends  BusinessUnitSetupCom
                 }
 
                 if (data.message === "CONNECTION_SUCCESS_TO_SOAP" ) {
-                    this.warningMessage = this.vari[0].CONNECTION_SUCCESS_TO_SOAP;
-                     this.tipSharedService.messageDialogBoxAngularService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    let warningMessage = this.vari[0].CONNECTION_SUCCESS_TO_SOAP;
+                     this.tipSharedService.messageDialogBoxAngularService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
 
                 } else if (data.message === "UNABLE_TO_CONNECT_TO_SOAP") {
-                    this.warningMessage = this.vari[0].UNABLE_TO_CONNECT_TO_SOAP;
-                     this.tipSharedService.messageDialogBoxAngularService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    let warningMessage = this.vari[0].UNABLE_TO_CONNECT_TO_SOAP;
+                     this.tipSharedService.messageDialogBoxAngularService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
 
                 } else {
                     let warningMessage = data.message;
@@ -830,8 +833,8 @@ export class BusinessUnitGeneralInterfaceComponent extends  BusinessUnitSetupCom
         params.erpProperties = JSON.stringify(this.queryData.erpProperties);
         this.businessUnitGeneralInterfaceService.testD365RestConnection(params).subscribe(data => {
             if (data.message) {
-                this.warningMessage = data.message;
-                 this.tipSharedService.messageDialogBoxAngularService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                let warningMessage = data.message;
+                 this.tipSharedService.messageDialogBoxAngularService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
 
             } else {
                 hideModal("#interfaceProfileModal");
@@ -847,7 +850,7 @@ export class BusinessUnitGeneralInterfaceComponent extends  BusinessUnitSetupCom
         queryData.timeZoneInfo = this.domain.allTimeZoneList.find(timezone => timezone.zoneId === queryData.timeZoneId);
     }
 
-    openNotificationTemplateFindForm(profileName) {
+    openNotificationTemplateFindForm(profileName: string) {
         this.interfaceProfileEdited = this.interfaceProfiles.find(item => {
             if (item.profileName == profileName) {
                 return item;
@@ -954,6 +957,6 @@ export interface InterfaceProfileToBuDTOExt extends Omit<InterfaceProfileToBuDTO
     erpProperties?: any
     deleteProfile?: boolean
     isCreating?: boolean
-    timeZoneInfo?: any
+    timeZoneInfo?: TimeZoneInfo;
 
 }

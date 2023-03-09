@@ -168,8 +168,8 @@ export class AgentLogComponent extends BusinessUnitSrMonthlyResultCommonControll
 
         let params: ChangeAgentStatusRequestDTO = {
             "agentStatusPk":    agent.agentStatusPk,
-            "scheduleInterval": agent.agentOptions['tSrMonthlyResultOptions'].ScheduleInterval,
-            "scheduleType":     agent.agentOptions['tSrMonthlyResultOptions'].ScheduleType,
+            "scheduleInterval": agent.agentOptions['TSRMnthRsltOptions.Data'].ScheduleInterval,
+            "scheduleType":     agent.agentOptions['TSRMnthRsltOptions.Data'].ScheduleType,
             "businessUnit":     this.businessSetupDomain.currentBuRecord.businessUnit, // this.businessSetupDomain.currentBuRecord.businessUnit,
             "mrpType":          agent.mrpType,
             "status":           agent.agentStatus == AGENT_STATUS_OPTIONS.STOPPED ? AGENT_STATUS_OPTIONS.ACTIVE : AGENT_STATUS_OPTIONS.STOPPED
