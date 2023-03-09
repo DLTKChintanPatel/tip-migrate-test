@@ -1,6 +1,5 @@
 'use strict';
 import $log from 'hlog';
-import { openSourceCreateModal } from '../sourceInspection/sourceCreate/sourceCreate.controller';
 import lodash from 'lodash';
 import BaseComponentController from '../baseComponent.controller';
 import { TipSharedService } from '../../sharedTools/tipSharedService.service';
