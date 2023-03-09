@@ -21,6 +21,7 @@ import { UpdateCriteriaRequestDTO } from "src/sm_client/app/common/dataservice/d
 import { SaveAuditRequestDTO } from "src/sm_client/app/common/dataservice/dto/saveAuditRequestDTO.model";
 import { CreateOrUpdateAuditRequestDTO } from "src/sm_client/app/common/dataservice/dto/createOrUpdateAuditRequestDTO.model";
 import { SupplierDefaultContactRequestDTO } from "src/sm_client/app/common/dataservice/dto/supplierDefaultContactRequestDTO.model";
+import { PortalRequestDTO } from "../../../common/dataservice/dto/portalRequestDTO.model";
 
 @Injectable({
     providedIn: "root"
@@ -150,6 +151,10 @@ export class AuditResultService {
         return this.angularDataService.getSupplierDefaultContacts(params).pipe(
             map(res => res.body)
         );
+    }
+
+    validateDocumentReassignmentUser(request: PortalRequestDTO) {
+        return this.angularDataService.validateDocumentReassignmentUser(request);
     }
 
     getAuditResultGridColumns(lang, thisScope, auditCriteriaAndDetails): TipGridColumn[] {
