@@ -5,10 +5,14 @@ import {ItemMasterCommonController} from "../itemMasterCommon.controller";
 import $log from "hlog";
 import {ItemMasterSnControlService} from "./itemMasterSnControl.service";
 import {LazyLoadedChildHelper} from "../../../../sharedTools/LazyLoadedChildHelper";
-import {PartNumberFindFormComponent} from "../../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component";
+import {
+    PartNumberFindFormComponent
+} from "../../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component";
 import lodash from "lodash";
 import {ValidatePartNumberRequestDTO} from "../../../../common/dataservice/dto/validatePartNumberRequestDTO.model";
-import {GetItemMasterQueryResponseObject} from "../../../../common/dataservice/dto/getItemMasterQueryResponseObject.model";
+import {
+    GetItemMasterQueryResponseObject
+} from "../../../../common/dataservice/dto/getItemMasterQueryResponseObject.model";
 
 @Component({
     selector: 'item-master-sn-control',
@@ -91,12 +95,8 @@ export class ItemMasterSnControl extends ItemMasterCommonController implements O
         }
     }
 
-    convertStringToBoolean(property) :boolean {
+    convertStringToBoolean(property): boolean {
         return property == "T";
-    }
-
-    convertBooleanPropertiesToString(property) {
-        return property == true ? "T" : "F";
     }
 
     updateDomainItemMasterObjectOnTabChange() {
@@ -115,12 +115,6 @@ export class ItemMasterSnControl extends ItemMasterCommonController implements O
             this.domain.saveDataDisable = false;
             this.domain.createNewDisable = true;
             this.domain.deleteDisable = true;
-        }
-    }
-
-    snUniquenessControlChanged() {
-        if (this.itemMasterRecord.serialNumberUniqueness != "F") {
-            this.itemMasterRecord.partFamily = "";
         }
     }
 

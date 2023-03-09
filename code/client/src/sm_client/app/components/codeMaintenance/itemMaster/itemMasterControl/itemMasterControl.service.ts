@@ -4,7 +4,9 @@ import {Injectable} from "@angular/core";
 import {AngularDataService} from "../../../../common/dataservice/angularDataService.service";
 import {map} from "rxjs/operators";
 import {ItemMasterHoldRequestDTO} from "../../../../common/dataservice/dto/itemMasterHoldRequestDTO.model";
-import {CreateOrUpdateItemMasterHoldRequestDTO} from "../../../../common/dataservice/dto/createOrUpdateItemMasterHoldRequestDTO.model";
+import {
+    CreateOrUpdateItemMasterHoldRequestDTO
+} from "../../../../common/dataservice/dto/createOrUpdateItemMasterHoldRequestDTO.model";
 import {MemoRequestDTO} from "../../../../common/dataservice/dto/memoRequestDTO.model";
 
 @Injectable({

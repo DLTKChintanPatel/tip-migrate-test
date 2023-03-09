@@ -6,10 +6,16 @@ import {ItemMasterIntegrationService} from "./itemMasterIntegration.service";
 import $log from "hlog";
 import lodash from "lodash";
 import {LazyLoadedChildHelper} from "../../../../sharedTools/LazyLoadedChildHelper";
-import {CountryCodeFindFormComponent} from "../../../common/findFormAngular/countryCodeFindForm/countryCodeFindForm.component";
+import {
+    CountryCodeFindFormComponent
+} from "../../../common/findFormAngular/countryCodeFindForm/countryCodeFindForm.component";
 import {LocationFindFormComponent} from "../../../common/findFormAngular/locationFindForm/locationFindForm.component";
-import {DesignAuthorityFindFormComponent} from "../../../common/findFormAngular/designAuthorityFindForm/designAuthorityFindForm.component";
-import {GetItemMasterQueryResponseObject} from "../../../../common/dataservice/dto/getItemMasterQueryResponseObject.model";
+import {
+    DesignAuthorityFindFormComponent
+} from "../../../common/findFormAngular/designAuthorityFindForm/designAuthorityFindForm.component";
+import {
+    GetItemMasterQueryResponseObject
+} from "../../../../common/dataservice/dto/getItemMasterQueryResponseObject.model";
 
 type tcmOverConsumptionValidationType = {
     id: string,
@@ -123,10 +129,6 @@ export class ItemMasterIntegration extends ItemMasterCommonController implements
 
     convertStringToBoolean(property): boolean {
         return property == "T";
-    }
-
-    convertBooleanPropertiesToString(property): string {
-        return property == true ? "T" : "F";
     }
 
     updateDomainItemMasterObjectOnTabChange(): void {

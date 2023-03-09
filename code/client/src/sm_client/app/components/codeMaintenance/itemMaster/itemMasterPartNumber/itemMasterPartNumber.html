@@ -11,22 +11,22 @@
             </div>
         </div>
         <tip-admin-ui-drawer
-            connectWith="#ItemMasterPartNumberParentId .tipitem"
-            [elementsArray]="adminDrawerView"
-            [isVisible]="true"
-            [lang]="vari[0]"
-            *ngIf="isFromUIConfig && userData.isWebAdmin"
-            [sortableOptions]="sortableOptionsAdminDrawer">
+                connectWith="#ItemMasterPartNumberParentId .tipitem"
+                [elementsArray]="adminDrawerView"
+                [isVisible]="true"
+                [lang]="vari[0]"
+                *ngIf="isFromUIConfig && userData.isWebAdmin"
+                [sortableOptions]="sortableOptionsAdminDrawer">
         </tip-admin-ui-drawer>
 
         <div class="row">
             <div class="col-md-4">
                 <tip-ui-sortable
-                    connectWith="#ItemMasterPartNumberParentId .tipitem"
-                    className="row tipitem margin-betn-divs"
-                    [(list)]="generalView"
-                    [options]="sortableOptionsGeneralView"
-                    *ngIf="isFromUIConfiguration || (generalView && generalView.length > 0)">
+                        connectWith="#ItemMasterPartNumberParentId .tipitem"
+                        className="row tipitem margin-betn-divs"
+                        [(list)]="generalView"
+                        [options]="sortableOptionsGeneralView"
+                        *ngIf="isFromUIConfiguration || (generalView && generalView.length > 0)">
                     <div *ngFor="let element of generalView"
                          class="tip-ui-sortable-item {{element.width}}"
                          [ngClass]="{'form-group col-md-12': element.width == null && element.isVisible,'form-group {{element.width}}': element.width != null && element.isVisible}">
@@ -38,11 +38,11 @@
             <div class="col-md-4"
                  *ngIf="isFromUIConfig || (durationView && durationView.length > 0) || (temperatureControlView && temperatureControlView.length > 0)">
                 <tip-ui-sortable
-                    connectWith="#ItemMasterPartNumberParentId .tipitem"
-                    className="row tipitem margin-betn-divs"
-                    [(list)]="durationView"
-                    [options]="sortableOptionsDurationView"
-                    *ngIf="isFromUIConfiguration || (durationView && durationView.length > 0)">
+                        connectWith="#ItemMasterPartNumberParentId .tipitem"
+                        className="row tipitem margin-betn-divs"
+                        [(list)]="durationView"
+                        [options]="sortableOptionsDurationView"
+                        *ngIf="isFromUIConfiguration || (durationView && durationView.length > 0)">
                     <div *ngFor="let element of durationView"
                          class="tip-ui-sortable-item {{element.width}}"
                          [ngClass]="{'form-group col-md-12': element.width == null && element.isVisible,'form-group {{element.width}}': element.width != null && element.isVisible}">
@@ -51,11 +51,11 @@
                     <div style="clear: both;"></div>
                 </tip-ui-sortable>
                 <tip-ui-sortable
-                    connectWith="#ItemMasterPartNumberParentId .tipitem"
-                    className="row tipitem margin-betn-divs"
-                    [(list)]="temperatureControlView"
-                    [options]="sortableOptionsTemperatureControlView"
-                    *ngIf="isFromUIConfig || (temperatureControlView && temperatureControlView.length > 0)">
+                        connectWith="#ItemMasterPartNumberParentId .tipitem"
+                        className="row tipitem margin-betn-divs"
+                        [(list)]="temperatureControlView"
+                        [options]="sortableOptionsTemperatureControlView"
+                        *ngIf="isFromUIConfig || (temperatureControlView && temperatureControlView.length > 0)">
                     <div *ngFor="let element of temperatureControlView"
                          class="tip-ui-sortable-item {{element.width}}"
                          [ngClass]="{'form-group col-md-12': element.width == null && element.isVisible,'form-group {{element.width}}': element.width != null && element.isVisible}">
@@ -68,11 +68,11 @@
                  *ngIf="isFromUIConfig || (traceView && traceView.length > 0) || (extraView && extraView.length > 0) || (revisionView && revisionView.length > 0)">
                 <div class="row">
                     <tip-ui-sortable
-                        connectWith="#ItemMasterPartNumberParentId .tipitem"
-                        className="row tipitem margin-betn-divs"
-                        [(list)]="revisionView"
-                        [options]="sortableOptionsRevisionView"
-                        *ngIf="isFromUIConfig || (revisionView && revisionView.length > 0)">
+                            connectWith="#ItemMasterPartNumberParentId .tipitem"
+                            className="row tipitem margin-betn-divs"
+                            [(list)]="revisionView"
+                            [options]="sortableOptionsRevisionView"
+                            *ngIf="isFromUIConfig || (revisionView && revisionView.length > 0)">
                         <div *ngFor="let element of revisionView"
                              class="tip-ui-sortable-item {{element.width}}"
                              [ngClass]="{'form-group col-md-12': element.width == null && element.isVisible,'form-group {{element.width}}': element.width != null && element.isVisible}">
@@ -83,11 +83,11 @@
                 </div>
                 <div class="row" *ngIf="isFromUIConfig || (traceView && traceView.length > 0)">
                     <tip-ui-sortable
-                        connectWith="#ItemMasterPartNumberParentId .tipitem"
-                        className="row tipitem margin-betn-divs"
-                        [(list)]="traceView"
-                        [options]="sortableOptionsTraceView"
-                        *ngIf="isFromUIConfig || (traceView && traceView.length > 0)">
+                            connectWith="#ItemMasterPartNumberParentId .tipitem"
+                            className="row tipitem margin-betn-divs"
+                            [(list)]="traceView"
+                            [options]="sortableOptionsTraceView"
+                            *ngIf="isFromUIConfig || (traceView && traceView.length > 0)">
                         <div *ngFor="let element of traceView"
                              class="tip-ui-sortable-item {{element.width}}"
                              [ngClass]="{'form-group col-md-12': element.width == null && element.isVisible,'form-group {{element.width}}': element.width != null && element.isVisible}">
@@ -98,11 +98,11 @@
                 </div>
                 <div class="row" *ngIf="isFromUIConfig || (extraView && extraView.length > 0)">
                     <tip-ui-sortable
-                        connectWith="#ItemMasterPartNumberParentId .tipitem"
-                        className="row tipitem margin-betn-divs"
-                        [(list)]="extraView"
-                        [options]="sortableOptionsExtraView"
-                        *ngIf="isFromUIConfig || (extraView && extraView.length > 0)">
+                            connectWith="#ItemMasterPartNumberParentId .tipitem"
+                            className="row tipitem margin-betn-divs"
+                            [(list)]="extraView"
+                            [options]="sortableOptionsExtraView"
+                            *ngIf="isFromUIConfig || (extraView && extraView.length > 0)">
                         <div *ngFor="let element of extraView"
                              class="tip-ui-sortable-item {{element.width}}"
                              [ngClass]="{'form-group col-md-12': element.width == null && element.isVisible,'form-group {{element.width}}': element.width != null && element.isVisible}">
@@ -120,11 +120,11 @@
                 <div class="row"
                      *ngIf="isFromUIConfig || (fleetManagementView && fleetManagementView.length > 0) || userData.licenseInfo.fleetManagement">
                     <tip-ui-sortable
-                        connectWith="#ItemMasterPartNumberParentId .tipitem"
-                        className="row tipitem margin-betn-divs"
-                        [(list)]="fleetManagementView"
-                        [options]="sortableOptionsFleetManagementView"
-                        *ngIf="isFromUIConfig || (fleetManagementView && fleetManagementView.length > 0)">
+                            connectWith="#ItemMasterPartNumberParentId .tipitem"
+                            className="row tipitem margin-betn-divs"
+                            [(list)]="fleetManagementView"
+                            [options]="sortableOptionsFleetManagementView"
+                            *ngIf="isFromUIConfig || (fleetManagementView && fleetManagementView.length > 0)">
                         <div *ngFor="let element of fleetManagementView"
                              class="tip-ui-sortable-item {{element.width}}"
                              [ngClass]="{'form-group col-md-12': element.width == null && element.isVisible,'form-group {{element.width}}': element.width != null && element.isVisible}">
@@ -159,18 +159,3 @@
 
 <tip-zoom-memo-form [lang]="vari[0]"></tip-zoom-memo-form>
 
-
-<!--<ng-template #lifeLimitViewTemplate let-options="options">-->
-<!--    <div class="cell-findform-editbox">-->
-<!--        {{options.value}}-->
-<!--        <i *ngIf="options.data.lifeLimited" class="fa fa-ellipsis-v absolute-icon-middle-right"></i>-->
-<!--    </div>-->
-<!--</ng-template>-->
-
-<!--<ng-template #lifeLimitAtWarnViewTemplate let-options="options">-->
-<!--    <div class="cell-findform-editbox">-->
-<!--        {{options.value}}-->
-<!--        <i *ngIf="showFindFormEllipsis(options.data)" class="fa fa-ellipsis-v absolute-icon-middle-right"-->
-<!--           (click)="openGridApprovalGroupFindForm(options.rowIndex)"></i>-->
-<!--    </div>-->
-<!--</ng-template>-->

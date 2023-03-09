@@ -1,7 +1,9 @@
 import {Injectable} from "@angular/core";
 import {AngularDataService} from "../../../../common/dataservice/angularDataService.service";
 import {map} from "rxjs/operators";
-import {SaveItemMasterMassUpdateRequestDTO} from "../../../../common/dataservice/dto/saveItemMasterMassUpdateRequestDTO.model";
+import {
+    SaveItemMasterMassUpdateRequestDTO
+} from "../../../../common/dataservice/dto/saveItemMasterMassUpdateRequestDTO.model";
 import {TipGridColumn} from "../../../tipBasicComponents/grid/grid.types";
 import {getBUObjectRequestDTO} from "../../../../common/dataservice/dto/getBUObjectRequestDTO.model";
 

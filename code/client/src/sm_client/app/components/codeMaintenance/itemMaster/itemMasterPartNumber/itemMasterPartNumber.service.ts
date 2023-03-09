@@ -3,15 +3,21 @@ import {Injectable} from "@angular/core";
 import {AngularDataService} from "../../../../common/dataservice/angularDataService.service";
 import {map} from "rxjs/operators";
 import {ItemMasterRequestDTO} from "../../../../common/dataservice/dto/itemMasterRequestDTO.model";
-import {GetItemMasterUiConfigRequestDTO} from "../../../../common/dataservice/dto/getItemMasterUiConfigRequestDTO.model";
+import {
+    GetItemMasterUiConfigRequestDTO
+} from "../../../../common/dataservice/dto/getItemMasterUiConfigRequestDTO.model";
 import {MemoRequestDTO} from "../../../../common/dataservice/dto/memoRequestDTO.model";
 import {CustomDataSaveRequestDTO} from "../../../../common/dataservice/dto/customDataSaveRequestDTO.model";
-import {EnableCustomDataCaptureRequestDTO} from "../../../../common/dataservice/dto/enableCustomDataCaptureRequestDTO.model";
+import {
+    EnableCustomDataCaptureRequestDTO
+} from "../../../../common/dataservice/dto/enableCustomDataCaptureRequestDTO.model";
 import {GetIntervalControlRequestDTO} from "../../../../common/dataservice/dto/getIntervalControlRequestDTO.model";
 import {CustomElementGetRequestDTO} from "../../../../common/dataservice/dto/customElementGetRequestDTO.model";
 import {CustomDataGetRequestDTO} from "../../../../common/dataservice/dto/customDataGetRequestDTO.model";
 import {ValidatePartNumberRequestDTO} from "../../../../common/dataservice/dto/validatePartNumberRequestDTO.model";
-import {SaveUpdateIntervalControlRequestDTO} from "../../../../common/dataservice/dto/saveUpdateIntervalControlRequestDTO.model";
+import {
+    SaveUpdateIntervalControlRequestDTO
+} from "../../../../common/dataservice/dto/saveUpdateIntervalControlRequestDTO.model";
 import {GetCommodityCodesRequestDTO} from "../../../../common/dataservice/dto/getCommodityCodesRequestDTO.model";
 
 @Injectable({

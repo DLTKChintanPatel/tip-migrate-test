@@ -10,8 +10,9 @@ import {GridComponent} from "../../../tipBasicComponents/grid/grid.component";
 import {GridHelper} from "../../../tipBasicComponents/grid/gridHelper.util";
 import {TipGridConfig} from "../../../tipBasicComponents/grid/grid.types";
 import lodash from "lodash";
-import {GetItemMasterQueryResponseObject} from "../../../../common/dataservice/dto/getItemMasterQueryResponseObject.model";
-import {isObjectEmpty} from "ngx-bootstrap/chronos/utils/type-checks";
+import {
+    GetItemMasterQueryResponseObject
+} from "../../../../common/dataservice/dto/getItemMasterQueryResponseObject.model";
 import {isObjectNullOrEmpty} from "../../../../utils/objectUtils";
 
 @Component({

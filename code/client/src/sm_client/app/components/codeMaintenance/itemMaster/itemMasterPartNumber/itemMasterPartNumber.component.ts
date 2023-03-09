@@ -25,38 +25,59 @@ import {TipAdminUiDrawerComponent} from "../../../tipBasicComponents/tip-admin-u
 import {uiLayoutUtils} from "../../../../utils/uiLayoutUtils";
 import {AcItemMasterUiConfig} from "../../../../common/dataservice/domain/acItemMasterUiConfig.model";
 import {SaveLayoutRequestDTO} from "../../../../common/dataservice/dto/saveLayoutRequestDTO.model";
-import {GetItemMasterUiConfigRequestDTO} from "../../../../common/dataservice/dto/getItemMasterUiConfigRequestDTO.model";
+import {
+    GetItemMasterUiConfigRequestDTO
+} from "../../../../common/dataservice/dto/getItemMasterUiConfigRequestDTO.model";
 import {CustomElementGetRequestDTO} from "../../../../common/dataservice/dto/customElementGetRequestDTO.model";
 import {firstValueFrom} from "../../../../utils/observableUtils";
 import {dateToFrmtDateDetailed, dateToFrmtDateDetailedWithoutAmPm, frmtDateToDate} from "../../../../utils/dateUtils";
 import {MemoRequestDTO} from "../../../../common/dataservice/dto/memoRequestDTO.model";
 import {CustomDataSaveRequestDTO} from "../../../../common/dataservice/dto/customDataSaveRequestDTO.model";
 import {CustomElementDataDTO} from "../../../../common/dataservice/dto/customElementDataDTO.model";
-import {EnableCustomDataCaptureRequestDTO} from "../../../../common/dataservice/dto/enableCustomDataCaptureRequestDTO.model";
+import {
+    EnableCustomDataCaptureRequestDTO
+} from "../../../../common/dataservice/dto/enableCustomDataCaptureRequestDTO.model";
 import {ElementSpecificDataDTO} from "../../../../common/dataservice/dto/elementSpecificDataDTO.model";
 import {GetIntervalControlRequestDTO} from "../../../../common/dataservice/dto/getIntervalControlRequestDTO.model";
 import {CustomDataGetRequestDTO} from "../../../../common/dataservice/dto/customDataGetRequestDTO.model";
 import {ImCustomData} from "../../../../common/dataservice/domain/imCustomData.model";
-import {SaveUpdateIntervalControlRequestDTO} from "../../../../common/dataservice/dto/saveUpdateIntervalControlRequestDTO.model";
-import {ProductGroupFindFormComponent} from "../../../common/findFormAngular/productGroupFindForm/productGroupFindForm.component";
-import {ProductSubGroupFindFormComponent} from "../../../common/findFormAngular/productSubGroupFindForm/productSubGroupFindForm.component";
-import {RouteCodeFindFormComponent} from "../../../common/findFormAngular/routeCodeFindForm/routeCodeFindForm.component";
-import {PartGroupFindFormComponent} from "../../../common/findFormAngular/partGroupFindForm/partGroupFindForm.component";
+import {
+    SaveUpdateIntervalControlRequestDTO
+} from "../../../../common/dataservice/dto/saveUpdateIntervalControlRequestDTO.model";
+import {
+    ProductGroupFindFormComponent
+} from "../../../common/findFormAngular/productGroupFindForm/productGroupFindForm.component";
+import {
+    ProductSubGroupFindFormComponent
+} from "../../../common/findFormAngular/productSubGroupFindForm/productSubGroupFindForm.component";
+import {
+    RouteCodeFindFormComponent
+} from "../../../common/findFormAngular/routeCodeFindForm/routeCodeFindForm.component";
+import {
+    PartGroupFindFormComponent
+} from "../../../common/findFormAngular/partGroupFindForm/partGroupFindForm.component";
 import {FactoryFindFormComponent} from "../../../common/findFormAngular/factoryFindForm/factoryFindForm.component";
-import {CommodityFindFormComponent} from "../../../common/findFormAngular/commodityFindForm/commodityFindForm.component";
-import {PartCriticalityFindFormComponent} from "../../../common/findFormAngular/partCriticalityFindForm/partCriticalityFindForm.component";
-import {DataSegmentFindFormComponent} from "../../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component";
+import {
+    CommodityFindFormComponent
+} from "../../../common/findFormAngular/commodityFindForm/commodityFindForm.component";
+import {
+    PartCriticalityFindFormComponent
+} from "../../../common/findFormAngular/partCriticalityFindForm/partCriticalityFindForm.component";
+import {
+    DataSegmentFindFormComponent
+} from "../../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component";
 import {TipInfoDrilldownComponent} from "../../../common/tipInfoDrilldown/tipInfoDrilldown.component";
 import {TipAttachmentSettings} from "../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import {CustomElementDTO} from "../../../../common/dataservice/dto/customElementDTO.model";
 import {GetCommodityCodesRequestDTO} from "../../../../common/dataservice/dto/getCommodityCodesRequestDTO.model";
-import {GetItemMasterQueryResponseObject} from "../../../../common/dataservice/dto/getItemMasterQueryResponseObject.model";
+import {
+    GetItemMasterQueryResponseObject
+} from "../../../../common/dataservice/dto/getItemMasterQueryResponseObject.model";
 import {TipZoomMemoFormComponent} from "../../../common/tipZoomMemoForm/tipZoomMemoForm.component";
 import {ValidatePartNumberRequestDTO} from "../../../../common/dataservice/dto/validatePartNumberRequestDTO.model";
 import {TipGridDataSource} from "../../../tipBasicComponents/grid/gridDataSource.util";
 import {LoadLayoutRequestDTO} from "../../../../common/dataservice/dto/loadLayoutRequestDTO.model";
 import {GItemMasterIntControl} from "../../../../common/dataservice/domain/gItemMasterIntControl.model";
-import {isObjectEmpty} from "ngx-bootstrap/chronos/utils/type-checks";
 
 
 type keyValueType = {
@@ -75,12 +96,7 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
 
     isFromUIConfig: boolean;
     accessType: string;
-    curPart: ItemMasterDTO;
-    curFamily: ItemMasterDTO;
-    selectedPartNumberIndex: number;
     selectedPartNumber: CustomerPartNumberRelDTO;
-    partNumberDataObj: CustomerPartNumberRelDTO[];
-    currentScreenViewOnly: boolean;
     cancelling: boolean;
     relationNewRecord: boolean;
     stateInfoService: StateInfoService;
@@ -109,8 +125,6 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
     adminDrawerView: TipQaUiElement[] = [];
     controlTypeList: TipQaUiElement[] = [];
     fleetManagementView: TipQaUiElement[] = [];
-
-    /// end
 
     isFromUIConfiguration: boolean;
     isDataModified: boolean;
@@ -145,45 +159,55 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
     acsecuritygroupdomain: any; /// this need to update after migrate AC > Security Group
 
     infoDrillDown = new LazyLoadedChildHelper<TipInfoDrilldownComponent>();
+
     @ViewChild(TipInfoDrilldownComponent) set infoDrillDownInit(e: TipInfoDrilldownComponent) {
         this.infoDrillDown.componentSetter(e);
     }
 
     productGroupFindForm = new LazyLoadedChildHelper<ProductGroupFindFormComponent>();
+
     @ViewChild(ProductGroupFindFormComponent) set productGroupFindFormInit(e: ProductGroupFindFormComponent) {
         this.productGroupFindForm.componentSetter(e);
     }
 
     productSubGroupFindForm = new LazyLoadedChildHelper<ProductSubGroupFindFormComponent>();
+
     @ViewChild(ProductSubGroupFindFormComponent) set productSubGroupFindFormInit(e: ProductSubGroupFindFormComponent) {
         this.productSubGroupFindForm.componentSetter(e);
     }
 
     routeCodeFindForm = new LazyLoadedChildHelper<RouteCodeFindFormComponent>();
+
     @ViewChild(RouteCodeFindFormComponent) set routeCodeFindFormInit(e: RouteCodeFindFormComponent) {
         this.routeCodeFindForm.componentSetter(e);
     }
 
     partGroupFindForm = new LazyLoadedChildHelper<PartGroupFindFormComponent>();
+
     @ViewChild(PartGroupFindFormComponent) set partGroupFindFormInit(e: PartGroupFindFormComponent) {
         this.partGroupFindForm.componentSetter(e);
     }
+
     factoryFindForm = new LazyLoadedChildHelper<FactoryFindFormComponent>();
+
     @ViewChild(FactoryFindFormComponent) set factoryFindFormInit(e: FactoryFindFormComponent) {
         this.factoryFindForm.componentSetter(e);
     }
 
     commodityFindForm = new LazyLoadedChildHelper<CommodityFindFormComponent>();
+
     @ViewChild(CommodityFindFormComponent) set commodityFindFormInit(e: CommodityFindFormComponent) {
         this.commodityFindForm.componentSetter(e);
     }
 
     partCriticalityFindForm = new LazyLoadedChildHelper<PartCriticalityFindFormComponent>();
+
     @ViewChild(PartCriticalityFindFormComponent) set partCriticalityFindFormInit(e: PartCriticalityFindFormComponent) {
         this.partCriticalityFindForm.componentSetter(e);
     }
 
     dataSegmentFindForm = new LazyLoadedChildHelper<DataSegmentFindFormComponent>();
+
     @ViewChild(DataSegmentFindFormComponent) set dataSegmentFindFormInit(e: DataSegmentFindFormComponent) {
         this.dataSegmentFindForm.componentSetter(e);
     }
@@ -204,8 +228,8 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
         super.onInit();
 
         this.isFromUIConfig = false;
-        this.domain.intervalControlListGridContainer = GRID_CONTAINERS_GENERIC_NAMES.INTERVAL_CONTROL_LIST_GRID_CONTAINER;
-        this.domain.intervalControlListGridGenericName = GRID_CONTAINERS_GENERIC_NAMES.INTERVAL_CONTROL_LIST_GRID_GENERIC_NAME;
+        this.domain.intervalControlListGridContainer = GRID_CONTAINERS_GENERIC_NAMES.ALTERNATE_PARTS_LIST_GRID_CONTAINER;
+        this.domain.intervalControlListGridGenericName = GRID_CONTAINERS_GENERIC_NAMES.ALTERNATE_PARTS_LIST_GENERIC_NAME;
         this.domain.intervalControlListGridData = [];
         this.intervalControlListGridResults = [];
 
@@ -256,6 +280,9 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
         this.domain.createNewDisable = false;
         this.domain.deleteDisable = false;
         this.isDataModified = false;
+        if (!this.isFromUIConfig) {
+            this.getUiConfig();
+        }
     }
 
     ngOnDestroy(): void {
@@ -274,13 +301,10 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
         }
         this.initUISortingOptions();
         this.getSnSetUp();
-        if (!this.isFromUIConfig) {
-            this.getUiConfig();
-        }
     }
 
     setupGrid(): void {
-        //this.domain.intervalControlDataGrid = this.fleetManagementView[0].;
+        this.domain.intervalControlDataGrid = this.fleetManagementView[0].dataGrid;
         this.gridHelper = new GridHelper(this.dataService, this.domain.intervalControlListGridContainer, this.domain.intervalControlListGridGenericName, this.domain.intervalControlDataGrid.getGridInstance());
         this.gridDataSource = new TipGridDataSource(
             this.domain.getIntervalControlListGridData.bind(this.domain),
@@ -291,6 +315,13 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
             this.domain.setIntervalControlRecord.bind(this.domain),
             this.domain.setIntervalControlRecordIndex.bind(this.domain),
         );
+        this.loadGridData();
+    }
+
+    loadGridData() {
+        if (this.domain.intervalControlListGridData && this.domain.intervalControlListGridData.length == 0) {
+            this.domain.intervalControlListGridData = [];
+        }
         this.intervalControlListGridConfig = this.getIntervalControlListGridConfig();
     }
 
@@ -564,10 +595,6 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
         return property == "T";
     }
 
-    convertBooleanPropertiesToString(property) {
-        return property == true ? "T" : "F";
-    }
-
     handleBUSynchronizationParam() {
         this.syncFieldEnabled = false;
         if (this.itemMasterRecord) {
@@ -712,7 +739,6 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
         this.domain.intervalControlListGridData.splice(0, this.domain.intervalControlListGridData.length);
         this.resetIntervalControlListGridData();
         this.updateIntervalControlEnabled();
-        //this.updateIntervalControlMapSource();
     }
 
     /* initUISortingOptions sets the bootstrap ui-sortable options. these allow ui fields to be dragged and dropped. */
@@ -899,6 +925,7 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
                 }
                 this.updateViews();
                 this.domain.allAttachmentBarSettings = this.getAllAttachmentBarSettings();
+                this.setupGrid();
             });
         });
     }
@@ -968,7 +995,7 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
                     return el.id != element;
                 });
                 this.adminDrawerView.push(elmentToMove);
-                this.lookUpUIElementById.set(elmentToMove.id,elmentToMove);
+                this.lookUpUIElementById.set(elmentToMove.id, elmentToMove);
             }
         }
     }
@@ -1102,7 +1129,6 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
         this.setElementState("matHandlingLifeWarnMinutes", "F", "O", "F");
 
         this.updateIntervalControlEnabled();
-        // this.setElementState("intervalControl", "T", "O", "F");
     }
 
     /**Prepare for Nc Type setup. This function will be called only if user is coming from NC Type setup */
@@ -1113,8 +1139,6 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
 
     /**When user click on validation icons for NcType setup, it doesn't update the actual value in NcType object. So we have to manualy update the NcType in domain object */
     updateUiConfig() {
-        // self.updateCustomElementValidations(self);
-
         this.isCustomElementUpdated = true;
 
         this.uiConfig.lockPartNumber = this.lookUpUIElementById.get("partNumber").isLocked ? "T" : "F";
@@ -3181,9 +3205,6 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
                 if (data.message) {
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    // data.intervalControlList.forEach(intervalControl => {
-                    //     intervalControl.lifeLimited = (intervalControl.lifeLimited == 'T');
-                    // });
                     this.domain.intervalControlListGridData.splice(0, this.domain.intervalControlListGridData.length, ...data.intervalControlList);
                     this.domain.intervalControlDataGrid.getGridInstance().refresh();
                 }
@@ -3297,7 +3318,7 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
         this.intervalControlListGridResults = value;
     }
 
-    getCureTypeArray() : keyValueType[] {
+    getCureTypeArray(): keyValueType[] {
         return [
             {
                 "displayValue": this.getVariMessage('N_A'),
@@ -3314,7 +3335,7 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
         ];
     }
 
-    getItemTypeArray() : keyValueType[] {
+    getItemTypeArray(): keyValueType[] {
         return [
             {
                 "displayValue": this.getVariMessage('ENGINEERING'),
@@ -3335,7 +3356,7 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
         ];
     }
 
-    getSoftwareTypeArray() : keyValueType[] {
+    getSoftwareTypeArray(): keyValueType[] {
         return [
             {
                 "displayValue": this.getVariMessage('N_A'),

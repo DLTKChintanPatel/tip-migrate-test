@@ -17,18 +17,32 @@ import {TipPivotGridHelper} from "../../../tipBasicComponents/tip-pivot-grid/tip
 import {TipPivotGridConfig} from "../../../tipBasicComponents/tip-pivot-grid/tip-pivot-grid.types";
 import {TipPivotGridComponent} from "../../../tipBasicComponents/tip-pivot-grid/tip-pivot-grid.component";
 import {LazyLoadedChildHelper} from "../../../../sharedTools/LazyLoadedChildHelper";
-import {PartNumberFindFormComponent} from "../../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component";
-import {CountryCodeFindFormComponent} from "../../../common/findFormAngular/countryCodeFindForm/countryCodeFindForm.component";
-import {PartFamilyFindFormComponent} from "../../../common/findFormAngular/partFamilyFindForm/partFamilyFindForm.component";
-import {PartGroupFindFormComponent} from "../../../common/findFormAngular/partGroupFindForm/partGroupFindForm.component";
-import {RouteCodeFindFormComponent} from "../../../common/findFormAngular/routeCodeFindForm/routeCodeFindForm.component";
-import {SaveItemMasterMassUpdateRequestDTO} from "../../../../common/dataservice/dto/saveItemMasterMassUpdateRequestDTO.model";
+import {
+    PartNumberFindFormComponent
+} from "../../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component";
+import {
+    CountryCodeFindFormComponent
+} from "../../../common/findFormAngular/countryCodeFindForm/countryCodeFindForm.component";
+import {
+    PartFamilyFindFormComponent
+} from "../../../common/findFormAngular/partFamilyFindForm/partFamilyFindForm.component";
+import {
+    PartGroupFindFormComponent
+} from "../../../common/findFormAngular/partGroupFindForm/partGroupFindForm.component";
+import {
+    RouteCodeFindFormComponent
+} from "../../../common/findFormAngular/routeCodeFindForm/routeCodeFindForm.component";
+import {
+    SaveItemMasterMassUpdateRequestDTO
+} from "../../../../common/dataservice/dto/saveItemMasterMassUpdateRequestDTO.model";
 import {dateToFrmtDate} from "../../../../utils/dateUtils";
 import {showModal} from "../../../../utils/htmlComponentUtils";
 import {MessageDialogBoxAngularService} from "../../../messageDialogBoxAngular/messageDialogBoxAngular.service";
 import {getBUObjectRequestDTO} from "../../../../common/dataservice/dto/getBUObjectRequestDTO.model";
 import {BusinessUnitDTO} from "../../../../common/dataservice/dto/businessUnitDTO.model";
-import {GetItemMasterQueryResponseObject} from "../../../../common/dataservice/dto/getItemMasterQueryResponseObject.model";
+import {
+    GetItemMasterQueryResponseObject
+} from "../../../../common/dataservice/dto/getItemMasterQueryResponseObject.model";
 import {listNullOrEmpty} from "../../../../utils/listUtils";
 
 @Component({
@@ -69,7 +83,7 @@ export class ItemMasterList extends ItemMasterCommonController implements OnInit
 
     clickTimer: number;
     lastRowCLickedId: number;
-    cotsItemArray : string[] = ["", "T", "F"];
+    cotsItemArray: string[] = ["", "T", "F"];
 
     @ViewChild('massUpdateModal', {static: false}) massUpdateModal: ElementRef;
     @ViewChild('routeNumberModal', {static: false}) routeNumberModal: ElementRef;
@@ -466,9 +480,9 @@ export class ItemMasterList extends ItemMasterCommonController implements OnInit
     }
 
     routeCodeFindFormGridClickOK(selectedRow) {
-        if (selectedRow) {
-            this.routeCode = selectedRow.routeCode;
-            this.routeNumber = selectedRow.routeNumber;
+        if (selectedRow && selectedRow[0].routeCode && selectedRow[0].routeNumber) {
+            this.routeCode = selectedRow[0].routeCode;
+            this.routeNumber = selectedRow[0].routeNumber;
         }
     }
 

@@ -10,14 +10,21 @@ import {GridHelper} from "../../../tipBasicComponents/grid/gridHelper.util";
 import {TipGridColumn, TipGridConfig} from "../../../tipBasicComponents/grid/grid.types";
 import {GridComponent} from "../../../tipBasicComponents/grid/grid.component";
 import {LazyLoadedChildHelper} from "../../../../sharedTools/LazyLoadedChildHelper";
-import {DataSegmentFindFormComponent} from "../../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component";
+import {
+    DataSegmentFindFormComponent
+} from "../../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component";
 import {MessageDialogBoxAngularService} from "../../../messageDialogBoxAngular/messageDialogBoxAngular.service";
-import {SaveUpdateRelatedSegmentRequestDTO} from "../../../../common/dataservice/dto/saveUpdateRelatedSegmentRequestDTO.model";
-import {GetRelatedSegmentListRequestDTO} from "../../../../common/dataservice/dto/getRelatedSegmentListRequestDTO.model";
+import {
+    SaveUpdateRelatedSegmentRequestDTO
+} from "../../../../common/dataservice/dto/saveUpdateRelatedSegmentRequestDTO.model";
+import {
+    GetRelatedSegmentListRequestDTO
+} from "../../../../common/dataservice/dto/getRelatedSegmentListRequestDTO.model";
 import {ItemMasterRelSegmentDTO} from "../../../../common/dataservice/dto/itemMasterRelSegmentDTO.model";
-import {GetItemMasterQueryResponseObject} from "../../../../common/dataservice/dto/getItemMasterQueryResponseObject.model";
-import {isObjectEmpty} from "ngx-bootstrap/chronos/utils/type-checks";
-import {isNullOrEmpty, isObjectNullOrEmpty} from "../../../../utils/objectUtils";
+import {
+    GetItemMasterQueryResponseObject
+} from "../../../../common/dataservice/dto/getItemMasterQueryResponseObject.model";
+import { isObjectNullOrEmpty} from "../../../../utils/objectUtils";
 
 @Component({
     selector: 'item-master-related-segments',
@@ -115,6 +122,10 @@ export class ItemMasterRelatedSegments extends ItemMasterCommonController implem
         setTimeout(function () {
             self.dataLoading = false;
         }, 300);
+    }
+
+    isRelSegmentActiveDisabled() {
+        return this.isDataModified || isObjectNullOrEmpty(this.domain.headerData);
     }
 
     activeUpdated(): void {
@@ -371,12 +382,12 @@ export class ItemMasterRelatedSegments extends ItemMasterCommonController implem
                 "caption": lang['INTERVAL_HOURS'],
                 "cellTemplate": "intervalHoursViewTemplate",
                 "editCellTemplate": "intervalHoursEditTemplate",
-            // (container, options) => {
-            //         if (!this.active || (options.data.segmentStyleHours != 'T' && options.data.segmentStyleHours != true)) {
-            //             container.addClass('readonly');
-            //         }
-            //         container.append(`${options.data.intervalHours}`);
-            //     }
+                // (container, options) => {
+                //         if (!this.active || (options.data.segmentStyleHours != 'T' && options.data.segmentStyleHours != true)) {
+                //             container.addClass('readonly');
+                //         }
+                //         container.append(`${options.data.intervalHours}`);
+                //     }
             },
             {
                 "alignment": 'center',
@@ -385,12 +396,6 @@ export class ItemMasterRelatedSegments extends ItemMasterCommonController implem
                 "caption": lang['INTERVAL_HOURS_WARN'],
                 "cellTemplate": "intervalHoursWarnViewTemplate",
                 "editCellTemplate": "intervalHoursWarnEditTemplate",
-                // "cellTemplate": (container, options) => {
-                //     if (!this.active || (options.data.segmentStyleHours != 'T' && options.data.segmentStyleHours != true)) {
-                //         container.addClass('readonly');
-                //     }
-                //     container.append(`${options.data.intervalHoursWarn}`);
-                // }
             },
             {
                 "alignment": 'center',
@@ -399,12 +404,6 @@ export class ItemMasterRelatedSegments extends ItemMasterCommonController implem
                 "caption": lang['LIFE_LIMIT_HOURS'],
                 "cellTemplate": "lifeLimitHoursViewTemplate",
                 "editCellTemplate": "lifeLimitHoursEditTemplate",
-                // "cellTemplate": (container, options) => {
-                //     if (!this.active || (options.data.segmentStyleHours != 'T' && options.data.segmentStyleHours != true)) {
-                //         container.addClass('readonly');
-                //     }
-                //     container.append(`${options.data.lifeLimitHours}`);
-                // }
             },
             {
                 "alignment": 'center',
@@ -413,12 +412,6 @@ export class ItemMasterRelatedSegments extends ItemMasterCommonController implem
                 "caption": lang['LIFE_HOURS_WARN'],
                 "cellTemplate": "lifeHoursWarnViewTemplate",
                 "editCellTemplate": "lifeHoursWarnEditTemplate",
-                // "cellTemplate": (container, options) => {
-                //     if (!this.active || (options.data.segmentStyleHours != 'T' && options.data.segmentStyleHours != true)) {
-                //         container.addClass('readonly');
-                //     }
-                //     container.append(`${options.data.lifeHoursWarn}`);
-                // }
             },
             {
                 "alignment": 'center',
@@ -427,12 +420,6 @@ export class ItemMasterRelatedSegments extends ItemMasterCommonController implem
                 "caption": lang['INTERVAL_USE'],
                 "cellTemplate": "intervalUseViewTemplate",
                 "editCellTemplate": "intervalUseEditTemplate",
-                // "cellTemplate": (container, options) => {
-                //     if (!this.active || (options.data.segmentStyleUse != 'T' && options.data.segmentStyleUse != true)) {
-                //         container.addClass('readonly');
-                //     }
-                //     container.append(`${options.data.intervalUse}`);
-                // }
             },
             {
                 "alignment": 'center',
@@ -441,12 +428,6 @@ export class ItemMasterRelatedSegments extends ItemMasterCommonController implem
                 "caption": lang['INTERVAL_USE_WARN'],
                 "cellTemplate": "intervalUseWarnViewTemplate",
                 "editCellTemplate": "intervalUseWarnEditTemplate",
-                // "cellTemplate": (container, options) => {
-                //     if (!this.active || (options.data.segmentStyleUse != 'T' && options.data.segmentStyleUse != true)) {
-                //         container.addClass('readonly');
-                //     }
-                //     container.append(`${options.data.intervalUseWarn}`);
-                // }
             },
             {
                 "alignment": 'center',
@@ -455,12 +436,6 @@ export class ItemMasterRelatedSegments extends ItemMasterCommonController implem
                 "caption": lang['LIFE_LIMIT_USE'],
                 "cellTemplate": "lifeLimitUseViewTemplate",
                 "editCellTemplate": "lifeLimitUseEditTemplate",
-                // "cellTemplate": (container, options) => {
-                //     if (!this.active || (options.data.segmentStyleUse != 'T' && options.data.segmentStyleUse != true)) {
-                //         container.addClass('readonly');
-                //     }
-                //     container.append(`${options.data.lifeLimitUse}`);
-                // }
             },
             {
                 "alignment": 'center',
@@ -469,12 +444,6 @@ export class ItemMasterRelatedSegments extends ItemMasterCommonController implem
                 "caption": lang['LIFE_USE_WARN'],
                 "cellTemplate": "lifeUseWarnViewTemplate",
                 "editCellTemplate": "lifeUseWarnEditTemplate",
-                // "cellTemplate": (container, options) => {
-                //     if (!this.active || (options.data.segmentStyleUse != 'T' && options.data.segmentStyleUse != true)) {
-                //         container.addClass('readonly');
-                //     }
-                //     container.append(`${options.data.lifeUseWarn}`);
-                // }
             },
             {
                 "alignment": 'center',
@@ -526,7 +495,6 @@ export class ItemMasterRelatedSegments extends ItemMasterCommonController implem
             this.domain.createNewDisable = true;
             this.domain.deleteDisable = true;
         }
-        //this.gridCanEdit = !this.isScreenReadOnly && this.active;
     }
 
     dataChanged(): void {

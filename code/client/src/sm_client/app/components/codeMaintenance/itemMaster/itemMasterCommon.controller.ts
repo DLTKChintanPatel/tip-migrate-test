@@ -2,13 +2,11 @@ import BaseComponentController from "src/sm_client/app/components/baseComponent.
 import {TipSharedService} from "src/sm_client/app/sharedTools/tipSharedService.service";
 import {ItemMasterDomain} from "./itemMaster.domain";
 import {map} from "rxjs/operators";
-import {DOMAIN_EVENT_TYPES} from "../../common/enums-angular";
 import {
     TipQaDropDownSelectOptions,
     TipQaUiElement,
     TipQaUiElementId
 } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
-import {TipUiSortableOptions} from "../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component";
 import {GetItemMasterQueryResponseObject} from "../../../common/dataservice/dto/getItemMasterQueryResponseObject.model";
 
 export class ItemMasterCommonController extends BaseComponentController {
@@ -63,24 +61,7 @@ export class ItemMasterCommonController extends BaseComponentController {
 
     openCurrentRecordModal(data, isScreenReadOnly) {
         if (data) {
-            // this.scope.$parent.$parent.vm.currentHoldRecord = {};
-            // angular.element("#itemMasterControlHoldModal").modal("show");
-            // this.scope.$parent.$parent.vm.currentHoldRecord = angular.copy(data);
-            // this.scope.$parent.$parent.vm.currentHoldRecord.isTextRevised = "F";
-            // this.scope.$parent.$parent.vm.currentHoldRecord.isAttachmentRevised = "F";
-            // this.scope.$parent.$parent.vm.itemHoldControlAttachSettings.attachmentGrp = this.scope.$parent.$parent.vm.currentHoldRecord.attachGrpReason;
-            // this.scope.$parent.$parent.vm.disableItemControlFields = true;
-            // this.scope.$parent.$parent.vm.itemHoldControlAttachSettings.isViewOnly = true;
-            //
-            // if (data.highestRecord == "T" && data.activeHold == "T" &&  !isScreenReadOnly) {
-            //     this.scope.$parent.$parent.vm.disableItemControlFields = false;
-            //     this.scope.$parent.$parent.vm.itemHoldControlAttachSettings.isViewOnly = false;
-            // }
-            // this.itemmasterdomain.disableItemControlFields = this.scope.$parent.$parent.vm.disableItemControlFields;
-            // this.scope.$parent.$parent.vm.isDataModified = false;
-            //
-            // this.scope.$parent.$parent.vm.loadMemoText(this.scope.$parent.$parent.vm.currentHoldRecord);
-            // this.scope.$parent.$parent.vm.formatDates(this.scope.$parent.$parent.vm.currentHoldRecord);
+            this.domain.dispatchEvent("OPEN_HOLD_MODAL", {gItemMasterHold: data, isScreenReadOnly: isScreenReadOnly});
         }
     }
 
@@ -107,13 +88,13 @@ export class ItemMasterCommonController extends BaseComponentController {
         });
     }
 
-    disableValidationIcons(elements) : void {
+    disableValidationIcons(elements): void {
         elements.forEach(element => {
             element.isValidationIconDisabled = true;
         });
     }
 
-    getMslLevelObjectArray() : TipQaDropDownSelectOptions[]{
+    getMslLevelObjectArray(): TipQaDropDownSelectOptions[] {
         return [
             {
                 id: '',

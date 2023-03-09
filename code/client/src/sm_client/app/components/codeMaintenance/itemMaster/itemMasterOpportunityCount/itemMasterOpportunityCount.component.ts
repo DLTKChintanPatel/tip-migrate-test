@@ -11,16 +11,22 @@ import {TipGridConfig} from "../../../tipBasicComponents/grid/grid.types";
 import {GridComponent} from "../../../tipBasicComponents/grid/grid.component";
 import {LazyLoadedChildHelper} from "../../../../sharedTools/LazyLoadedChildHelper";
 import {ProcessFindFormComponent} from "../../../common/findFormAngular/processFindForm/processFindForm.component";
-import {OperationFindFormComponent} from "../../../common/findFormAngular/operationFindForm/operationFindForm.component";
+import {
+    OperationFindFormComponent
+} from "../../../common/findFormAngular/operationFindForm/operationFindForm.component";
 import {LoginIdFindFormComponent} from "../../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component";
 import {MessageDialogBoxAngularService} from "../../../messageDialogBoxAngular/messageDialogBoxAngular.service";
-import {GetPnToOpeationRelListRequestDTO} from "../../../../common/dataservice/dto/getPnToOpeationRelListRequestDTO.model";
+import {
+    GetPnToOpeationRelListRequestDTO
+} from "../../../../common/dataservice/dto/getPnToOpeationRelListRequestDTO.model";
 import {GPnToOperation} from "../../../../common/dataservice/domain/gPnToOperation.model";
-import {CreateOrUpdateOpportunityCountRequestDTO} from "../../../../common/dataservice/dto/createOrUpdateOpportunityCountRequestDTO.model";
-import {GetItemMasterQueryResponseObject} from "../../../../common/dataservice/dto/getItemMasterQueryResponseObject.model";
-import {isObjectEmpty} from "ngx-bootstrap/chronos/utils/type-checks";
+import {
+    CreateOrUpdateOpportunityCountRequestDTO
+} from "../../../../common/dataservice/dto/createOrUpdateOpportunityCountRequestDTO.model";
+import {
+    GetItemMasterQueryResponseObject
+} from "../../../../common/dataservice/dto/getItemMasterQueryResponseObject.model";
 import {isObjectNullOrEmpty} from "../../../../utils/objectUtils";
-import {ColumnEditCellTemplateData} from "devextreme/ui/data_grid";
 import {ValueChangedEvent} from "devextreme/ui/text_box";
 
 @Component({
@@ -245,8 +251,6 @@ export class ItemMasterOpportunityCount extends ItemMasterCommonController imple
             if (this.isDataModified == false) {
                 this.newRecIndex = this.opportunityCountList.indexOf(e.data);
                 e.component.selectRowsByIndexes([this.newRecIndex]);
-            } else {
-                //e.cancel = true;
             }
         };
         gridConfig.onSelectionChanged = (e) => {
@@ -274,7 +278,6 @@ export class ItemMasterOpportunityCount extends ItemMasterCommonController imple
             $log.info('onRowRemoving', e);
             let defer = $.Deferred();
             this.deleteRow(e.data, defer, e);
-            //e.cancel = defer.promise();
         };
         gridConfig.stateStoring = this.gridHelper.initGridStateStoring(this.getOppertunityCountGridSetting());
         gridConfig.toolbar = this.gridHelper.getToolBarConfig(gridConfig.columns);
@@ -285,20 +288,20 @@ export class ItemMasterOpportunityCount extends ItemMasterCommonController imple
         return this.oppertunityCountGridSetting;
     }
 
-    valueChangedWithUppercase(e: ValueChangedEvent, options: ColumnEditCellTemplateData): void {
+    valueChangedWithUppercase(e: ValueChangedEvent, options: any): void {
         options.setValue(e.value ? e.value.toUpperCase() : '');
-        //options.key.isModified = true;
+        options.key.isModified = true;
         this.dataChanged();
     }
 
-    valueChanged(e: ValueChangedEvent, options: ColumnEditCellTemplateData): void {
+    valueChanged(e: ValueChangedEvent, options: any): void {
         options.setValue(e.value);
-        //options.key.isModified = true;
+        options.key.isModified = true;
         this.dataChanged();
     }
 
     columnValueChanged(e, fieldName) {
-        e.editorOptions.onValueChanged = function (args) {
+        e.editorOptions.onValueChanged = (args) => {
             $log.info('onValueChanged', args);
             e.row.data[fieldName] = args.value;
             e.row.data.isModified = true;

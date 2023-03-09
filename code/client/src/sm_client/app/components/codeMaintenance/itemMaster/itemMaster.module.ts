@@ -18,6 +18,7 @@ import {ItemMasterOpportunityCountModule} from "./itemMasterOpportunityCount/ite
 import {ItemMasterPartNumberModule} from "./itemMasterPartNumber/itemMasterPartNumber.module";
 import {ItemMasterQueryModule} from "./itemMasterQuery/itemMasterQuery.module";
 import {ItemMasterRelatedSegmentsModule} from "./itemMasterRelatedSegments/itemMasterRelatedSegments.module";
+import {TipInfoDrilldownModule} from "../../common/tipInfoDrilldown/tipInfoDrilldown.module";
 
 @NgModule({
     imports: [
@@ -41,6 +42,7 @@ import {ItemMasterRelatedSegmentsModule} from "./itemMasterRelatedSegments/itemM
         TipAttachmentBarModule,
         DxHtmlEditorModule,
         FormsModule,
+        TipInfoDrilldownModule,
     ],
     declarations: [ItemMaster],
     entryComponents: [],

@@ -2,7 +2,8 @@
 <div class="white-bk" style="padding:20px">
     <div class="row">
         <div class="col-sm-8">
-            <input type="checkbox" [(ngModel)]="active" [attr.title]="vari[0].ACTIVE" [disabled]="isDataModified || isScreenReadOnly"
+            <input type="checkbox" [(ngModel)]="active" [attr.title]="vari[0].ACTIVE"
+                   [disabled]="isRelSegmentActiveDisabled()"
                    (ngModelChange)="activeUpdated()"><label [attr.title]="vari[0].ACTIVE">{{vari[0].ACTIVE}}</label>
         </div>
         <div class="col-sm-4">
@@ -11,7 +12,7 @@
                     (click)="reactivateClick()">{{vari[0].REACTIVATE}}</button>
             <button class="btn pull-right" [attr.title]="vari[0].DELETE"
                     [disabled]="isScreenReadOnly || !deleteReactivateEnabled" *ngIf="active" (click)="deleteClick()"><i
-                class="glyphicon glyphicon-minus noMargin"></i></button>
+                    class="glyphicon glyphicon-minus noMargin"></i></button>
             <button class="btn pull-right" [attr.title]="vari[0].NEW" [disabled]="isScreenReadOnly || !active"
                     (click)="addClick()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
         </div>
@@ -19,13 +20,13 @@
     <div class="row">
         <div class="col-md-12 col-sm-12 col-xs-12">
             <tip-grid-angular
-                [gridContainer]="relatedSegmentListGridContainer"
-                [gridConfig]="relatedSegmentListGridConfig"
-                [results]="relatedSegmentList"
-                [lang]="vari[0]"
-                [stateGenericName]="relatedSegmentListGenericName"
-                [gridHelper]="gridHelper"
-                [templates]="[
+                    [gridContainer]="relatedSegmentListGridContainer"
+                    [gridConfig]="relatedSegmentListGridConfig"
+                    [results]="relatedSegmentList"
+                    [lang]="vari[0]"
+                    [stateGenericName]="relatedSegmentListGenericName"
+                    [gridHelper]="gridHelper"
+                    [templates]="[
                     {templateName: 'intervalHoursViewTemplate', template: intervalHoursViewTemplate},
                     {templateName: 'intervalHoursEditTemplate', template: intervalHoursEditTemplate},
                     {templateName: 'intervalHoursWarnViewTemplate', template: intervalHoursWarnViewTemplate},

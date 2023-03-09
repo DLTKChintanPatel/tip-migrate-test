@@ -186,6 +186,8 @@ export type TipQaUiElement = {
     isDisabled?: boolean;
     immovable?: boolean;
     dataGrid?: GridComponent;
+    isGridCanEdit?: boolean;
+    displayLabelID_2?: string;
 }
 
 export type TipQaDropDownSelectOptions = {

@@ -9,12 +9,12 @@
     <div class="row margin-btn-rows">
         <div class="col-md-12 col-sm-12 col-xs-12">
             <tip-grid-angular
-                [gridContainer]="gridContainer"
-                [gridConfig]="gridConfig"
-                [results]="domain.originalGridData"
-                [lang]="vari[0]"
-                [stateGenericName]="gridGenericName"
-                [gridHelper]="gridHelper">
+                    [gridContainer]="gridContainer"
+                    [gridConfig]="gridConfig"
+                    [results]="domain.originalGridData"
+                    [lang]="vari[0]"
+                    [stateGenericName]="gridGenericName"
+                    [gridHelper]="gridHelper">
             </tip-grid-angular>
         </div>
     </div>
@@ -176,12 +176,12 @@
 
 <!-- Pivot Grid Modal -->
 <tip-pivot-grid
-    [pivotGridContainer]="pivotContainer"
-    [stateGenericName]="pivotGenericName"
-    [pivotGridConfig]="pivotGridConfig"
-    [results]="pivotDataSource"
-    [pivotGridHelper]="pivotGridHelper"
-    [lang]="vari[0]"
+        [pivotGridContainer]="pivotContainer"
+        [stateGenericName]="pivotGenericName"
+        [pivotGridConfig]="pivotGridConfig"
+        [results]="pivotDataSource"
+        [pivotGridHelper]="pivotGridHelper"
+        [lang]="vari[0]"
 ></tip-pivot-grid>
 
 <tip-country-code-find-form [lang]="vari[0]" *ngIf="countryCodeFindForm.componentLoaded"

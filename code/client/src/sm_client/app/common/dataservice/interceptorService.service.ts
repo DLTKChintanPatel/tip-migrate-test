@@ -14,7 +14,7 @@ export class InterceptorService implements HttpInterceptor {
         this.encryptDecryptService = encryptDecryptService;
     }
     ExcludeURLList = [
-        "/sm/login",  
+        "/sm/login",
         "/api/",
         "template/modal/backdrop.html",
         "template/modal/window.html"
@@ -27,20 +27,20 @@ export class InterceptorService implements HttpInterceptor {
         //All HTTP request except (sm/login and /api calls) are being intercepted for encryption
         //and responses are intercepted to be decrypted
 
-        
+
         let excludedURL = this.ExcludeURLList.filter(element => {
             return request.url.includes(element);
         });
-       
+
        const modifiedHeader = this.getUpdatedHeaders(request.headers);
        const modifiedReq = this.getUpdatedBodyAndHeader(request, modifiedHeader, excludedURL);
 
         return next.handle(modifiedReq).pipe(
             map(res => {
-                // if((res instanceof HttpResponse) 
-                //     && this.canBeDecrypted(request, excludedURL)){
-                //     res = res.clone({body : this.responseSanityCheck(res)? JSON.parse(this.encryptDecryptService.decrypt(sessionStorage.getItem("passphrase"), res.body.Response.response)) : res.body})
-                // }
+                if((res instanceof HttpResponse)
+                    && this.canBeDecrypted(request, excludedURL)){
+                    res = res.clone({body : this.responseSanityCheck(res)? JSON.parse(this.encryptDecryptService.decrypt(sessionStorage.getItem("passphrase"), res.body.Response.response)) : res.body})
+                }
                 console.log("Passed through the interceptor in response");
                 return res
             }),
@@ -86,18 +86,18 @@ export class InterceptorService implements HttpInterceptor {
         return newHeaders;
     }
 
-    
+
     getUpdatedBodyAndHeader(request: HttpRequest<any>, headers: HttpHeaders, excludedURL : string[]){
         let body = request.body;
         let tempHeaders = headers;
 
-        
-        
-        // if (!(excludedURL && excludedURL.length > 0)) {
-        //             if (body && body.length > 0) {
-        //                body = this.encryptDecryptService.encrypt(sessionStorage.getItem("passphrase"),body);
-        //             }
-        //     }
+
+
+        if (!(excludedURL && excludedURL.length > 0)) {
+                    if (body && body.length > 0) {
+                       body = this.encryptDecryptService.encrypt(sessionStorage.getItem("passphrase"),body);
+                    }
+            }
            const modifiedReqTemp =  request.clone({
                     headers: tempHeaders,
                     withCredentials: true,
@@ -109,14 +109,14 @@ export class InterceptorService implements HttpInterceptor {
     canBeDecrypted(request: HttpRequest<any>, excludedURL : string[]){
         //np: Response coming from enponits listed in exculsion list should not be decrypted
         //report responses (i.e. blob responses) are also exculded from the encryption (server side) & decryption (client side) process
-        return (!(excludedURL && excludedURL.length > 0) 
+        return (!(excludedURL && excludedURL.length > 0)
                 && ((request.responseType && request.responseType != "blob") || (!request.responseType)));
     }
 
     responseSanityCheck(res : HttpResponse<any>){
-        return (res.body != null 
-                && res.body != "" 
-                && res.body.Response.response != null 
+        return (res.body != null
+                && res.body != ""
+                && res.body.Response.response != null
                 && res.body.Response.response != "");
 
     }

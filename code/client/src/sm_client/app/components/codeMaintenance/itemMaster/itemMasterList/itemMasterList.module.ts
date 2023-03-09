@@ -3,7 +3,9 @@ import {UIRouterModule} from "@uirouter/angular";
 import {GridModule} from "../../../tipBasicComponents/grid/grid.module";
 import {ItemMasterListState} from "./itemMasterList.state";
 import {ItemMasterList} from "./itemMasterList.component";
-import {CountryCodeFindFormModule} from "../../../common/findFormAngular/countryCodeFindForm/countryCodeFindForm.module";
+import {
+    CountryCodeFindFormModule
+} from "../../../common/findFormAngular/countryCodeFindForm/countryCodeFindForm.module";
 import {PartNumberFindFormModule} from "../../../common/findFormAngular/partNumberFindForm/partNumberFindForm.module";
 import {TipPivotGridModule} from "../../../tipBasicComponents/tip-pivot-grid/tip-pivot-grid.module";
 import {RouteCodeFindFormModule} from "../../../common/findFormAngular/routeCodeFindForm/routeCodeFindForm.module";

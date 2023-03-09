@@ -9,16 +9,34 @@ import {triStateCheckBoxToggled} from "../../../../utils/dxUtils/dxCheckboxUtils
 import {dateToFrmtDate, frmtDateToDate} from "../../../../utils/dateUtils";
 import {GetItemMasterQueryRequestDTO} from "../../../../common/dataservice/dto/getItemMasterQueryRequestDTO.model";
 import {LazyLoadedChildHelper} from "../../../../sharedTools/LazyLoadedChildHelper";
-import {PartNumberFindFormComponent} from "../../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component";
-import {PartGroupFindFormComponent} from "../../../common/findFormAngular/partGroupFindForm/partGroupFindForm.component";
-import {RouteCodeFindFormComponent} from "../../../common/findFormAngular/routeCodeFindForm/routeCodeFindForm.component";
-import {ProductGroupFindFormComponent} from "../../../common/findFormAngular/productGroupFindForm/productGroupFindForm.component";
-import {ProductSubGroupFindFormComponent} from "../../../common/findFormAngular/productSubGroupFindForm/productSubGroupFindForm.component";
+import {
+    PartNumberFindFormComponent
+} from "../../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component";
+import {
+    PartGroupFindFormComponent
+} from "../../../common/findFormAngular/partGroupFindForm/partGroupFindForm.component";
+import {
+    RouteCodeFindFormComponent
+} from "../../../common/findFormAngular/routeCodeFindForm/routeCodeFindForm.component";
+import {
+    ProductGroupFindFormComponent
+} from "../../../common/findFormAngular/productGroupFindForm/productGroupFindForm.component";
+import {
+    ProductSubGroupFindFormComponent
+} from "../../../common/findFormAngular/productSubGroupFindForm/productSubGroupFindForm.component";
 import {FactoryFindFormComponent} from "../../../common/findFormAngular/factoryFindForm/factoryFindForm.component";
-import {CommodityFindFormComponent} from "../../../common/findFormAngular/commodityFindForm/commodityFindForm.component";
-import {PartCriticalityFindFormComponent} from "../../../common/findFormAngular/partCriticalityFindForm/partCriticalityFindForm.component";
-import {DataSegmentFindFormComponent} from "../../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component";
-import {GetItemMasterUiConfigRequestDTO} from "../../../../common/dataservice/dto/getItemMasterUiConfigRequestDTO.model";
+import {
+    CommodityFindFormComponent
+} from "../../../common/findFormAngular/commodityFindForm/commodityFindForm.component";
+import {
+    PartCriticalityFindFormComponent
+} from "../../../common/findFormAngular/partCriticalityFindForm/partCriticalityFindForm.component";
+import {
+    DataSegmentFindFormComponent
+} from "../../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component";
+import {
+    GetItemMasterUiConfigRequestDTO
+} from "../../../../common/dataservice/dto/getItemMasterUiConfigRequestDTO.model";
 import {AcItemMasterUiConfig} from "../../../../common/dataservice/domain/acItemMasterUiConfig.model";
 import {TipUiSortableOptions} from "../../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component";
 import {StateInfoService} from "../../../../common/stateInfoService/stateInfoService.service";
@@ -76,9 +94,9 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
     generalView: TipQaUiElement[] = [];
     adminDrawerView: TipQaUiElement[] = [];
 
-    itemmasteruiconfigdomain: any; /// this need to update after migrate AC > Security Group
+    itemmasteruiconfigdomain: any; /// this need to update after migrate AC > Security Group TWJ-8949
     acsecuritygroupdomain: any; /// this need to update after migrate AC > Security Group
-    //end
+
     uiConfig: AcItemMasterUiConfig;
     isScreenReadOnly: boolean;
     receiving: boolean;
@@ -182,7 +200,7 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
     ngAfterViewInit(): void {
         if (this.isFromUIConfig) {
             this.domain.clear();
-            /// this need to update after migrate AC > Security Group
+            /// this need to update after migrate AC > Security Group TWJ-8949
             //this.itemmasteruiconfigdomain = itemmasteruiconfigdomain;
             //this.acsecuritygroupdomain = acsecuritygroupdomain;
             this.updateUiConfigFromUiConfig();
@@ -249,7 +267,7 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
             "snControlView": snControlView,
             "adminDrawerView": adminDrawerView,
         };
-        let uiLayoutString = JSON.stringify(uiLayout); //Angular toJson strips out any $$ properties.
+        let uiLayoutString = JSON.stringify(uiLayout);
 
         let params: SaveLayoutRequestDTO = {
             "loginId": this.userData.loginId,
@@ -599,7 +617,6 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
 
     /**Set screen in view only mode */
     setScreenViewOnly(canEditThisStatus) {
-        //this.setIsStatusViewOnly(true, canEditThisStatus);
         let combinedArrayOfAllSection = [this.generalView, this.revisionView, this.durationView, this.traceView, this.extraView, this.temperatureControlView, this.riPlanningView, this.softwareTypeView, this.itemTypeView, this.prvntWoCloseView, this.exportView, this.snControlView, this.adminDrawerView];
         uiLayoutUtils.setScreenViewOnly(combinedArrayOfAllSection);
     }
@@ -2973,7 +2990,7 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
         triStateCheckBoxToggled(event);
     }
 
-    getCureTypeArray() : cureType[] {
+    getCureTypeArray(): cureType[] {
         return [
             {
                 "displayValue": this.getVariMessage('N_A'),

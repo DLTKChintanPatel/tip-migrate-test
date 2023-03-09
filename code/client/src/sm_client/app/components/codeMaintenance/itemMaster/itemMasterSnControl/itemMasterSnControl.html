@@ -12,7 +12,7 @@
                                 <span>
                                     <input type="radio" value="O" [(ngModel)]="itemMasterRecord.autoGenSerialNumber"
                                            (ngModelChange)="dataChanged(); itemMasterRecord.autoGenSnWorkOrder = 'F';"
-                                           [disabled]="isScreenReadOnly"
+                                           [disabled]="isScreenReadOnly" name="autoGenSerialNumber"
                                            (focus)="helpModalListener(vari[0].OFF, 'Auto_Generate_Serial_Numbers', 'ca48afba6d33a7e4fabade58233469aa4f2c04ca2b7ba283cd2c55c9c6c38bf4:0')">
                                     {{vari[0].OFF}}
                                 </span>
@@ -23,6 +23,7 @@
                                 <span>
                                     <input type="radio" value="S" [(ngModel)]="itemMasterRecord.autoGenSerialNumber"
                                            (ngModelChange)="dataChanged()" [disabled]="isScreenReadOnly"
+                                           name="autoGenSerialNumber"
                                            (focus)="helpModalListener(vari[0].FROM_SCREEN, 'Auto_Generate_Serial_Numbers', 'ca48afba6d33a7e4fabade58233469aa4f2c04ca2b7ba283cd2c55c9c6c38bf4:1')">
                                     {{vari[0].FROM_SCREEN}}
                                 </span>
@@ -33,6 +34,7 @@
                                 <span>
                                     <input type="radio" value="I" [(ngModel)]="itemMasterRecord.autoGenSerialNumber"
                                            (ngModelChange)="dataChanged()" [disabled]="isScreenReadOnly"
+                                           name="autoGenSerialNumber"
                                            (focus)="helpModalListener(vari[0].FROM_INTERFACE, 'Auto_Generate_Serial_Numbers', 'ca48afba6d33a7e4fabade58233469aa4f2c04ca2b7ba283cd2c55c9c6c38bf4:2')">
                                     {{vari[0].FROM_INTERFACE}}
                                 </span>
@@ -48,7 +50,8 @@
                         <div class="col-md-4 col-sm-4">
                             <label>
                                 <span>
-                                    <input type="radio" value="P" [(ngModel)]="itemMasterRecord.serialNumberUniqueness" (ngModelChange)="dataChanged()"
+                                    <input type="radio" value="P" [(ngModel)]="itemMasterRecord.serialNumberUniqueness"
+                                           name="serialNumberUniqueness" (ngModelChange)="dataChanged()"
                                            [disabled]="isScreenReadOnly || domain.snSetupObj.snUniqueOrSnPn == 'S' || disableForPartFamily()"
                                            (focus)="helpModalListener(vari[0].PART_SERIAL_NUMBER, 'Serial_Number_Unqns', 'ca48afba6d33a7e4fabade58233469aa4f2c04ca2b7ba283cd2c55c9c6c38bf4:3')">
                                     {{vari[0].PART_SERIAL_NUMBER}}
@@ -58,7 +61,8 @@
                         <div class="col-md-4 col-sm-4">
                             <label>
                                 <span>
-                                    <input type="radio" value="S" [(ngModel)]="itemMasterRecord.serialNumberUniqueness" (ngModelChange)="dataChanged(); "
+                                    <input type="radio" value="S" [(ngModel)]="itemMasterRecord.serialNumberUniqueness"
+                                           name="serialNumberUniqueness" (ngModelChange)="dataChanged(); "
                                            [disabled]="isScreenReadOnly || domain.snSetupObj.snUniqueOrSnPn == 'P' || disableForPartFamily()"
                                            (focus)="helpModalListener(vari[0].SERIAL_NUMBER_UNIQUE, 'Serial_Number_Unqns', 'ca48afba6d33a7e4fabade58233469aa4f2c04ca2b7ba283cd2c55c9c6c38bf4:4')">
                                     {{vari[0].SERIAL_NUMBER_UNIQUE}}
@@ -69,6 +73,7 @@
                             <label>
                                 <span>
                                     <input type="radio" value="F" [(ngModel)]="itemMasterRecord.serialNumberUniqueness"
+                                           name="serialNumberUniqueness"
                                            (ngModelChange)="dataChanged(); itemMasterRecord.autoGenSnWorkOrder = 'F'; itemMasterRecord.serialNumberUniqueness !='F'? (itemMasterRecord.partFamily = ''):'' "
                                            [disabled]="isScreenReadOnly || domain.snSetupObj.snUniqueOrSnPn == 'S' || disableForPartFamily()"
                                            (focus)="helpModalListener(vari[0].PART_FAMILY, 'Serial_Number_Unqns', 'ca48afba6d33a7e4fabade58233469aa4f2c04ca2b7ba283cd2c55c9c6c38bf4:5')">
@@ -86,7 +91,8 @@
                     <div class="col-md-12 col-sm-12">
                         <label>{{vari[0].STARTING_SERIAL_NUMBER}} </label>
                         <span>
-                            <input type="text" maxlength="40" id="startSn" class="form-control" [(ngModel)]="itemMasterRecord.startingSerialNumber"
+                            <input type="text" maxlength="40" id="startSn" class="form-control"
+                                   [(ngModel)]="itemMasterRecord.startingSerialNumber"
                                    (ngModelChange)="dataChanged()"
                                    [disabled]="isScreenReadOnly || disableForPartFamily() || itemMasterRecord.autoGenSnWorkOrder == 'T'"
                                    capitalize="true" name="startSn" autocomplete="off"
@@ -98,7 +104,8 @@
                     <div class="col-md-12 col-sm-12">
                         <label>{{vari[0].LAST_SERIAL_NUMBER_USED}} </label>
                         <span>
-                            <input type="text" maxlength="40" id="lastSn" class="form-control"[(ngModel)]="itemMasterRecord.lastSerialNumberUsed"
+                            <input type="text" maxlength="40" id="lastSn" class="form-control"
+                                   [(ngModel)]="itemMasterRecord.lastSerialNumberUsed"
                                    (ngModelChange)="dataChanged()"
                                    [disabled]="isScreenReadOnly || disableForPartFamily() || itemMasterRecord.autoGenSnWorkOrder == 'T'"
                                    capitalize="true" name="lastSn" autocomplete="off"
@@ -110,7 +117,8 @@
                     <div class="col-md-12 col-sm-12">
                         <label>{{vari[0].ENDING_SERIAL_NUMBER}} </label>
                         <span>
-                            <input type="text" maxlength="40" id="endSn" class="form-control"[(ngModel)]="itemMasterRecord.endingSerialNumber"
+                            <input type="text" maxlength="40" id="endSn" class="form-control"
+                                   [(ngModel)]="itemMasterRecord.endingSerialNumber"
                                    (ngModelChange)="dataChanged()"
                                    [disabled]="isScreenReadOnly || disableForPartFamily() || itemMasterRecord.autoGenSnWorkOrder == 'T'"
                                    capitalize="true" name="endSn" autocomplete="off"
@@ -122,7 +130,8 @@
                     <div class="col-md-12 col-sm-12 has-feedback">
                         <label>{{vari[0].PART_FAMILY}} </label>
                         <span>
-                            <input type="text" maxlength="50" [(ngModel)]="itemMasterRecord.partFamily" (blur)="validatePnFamily()" id="partFamily"
+                            <input type="text" maxlength="50" [(ngModel)]="itemMasterRecord.partFamily"
+                                   (blur)="validatePnFamily()" id="partFamily"
                                    class="form-control" (ngModelChange)="dataChanged()"
                                    [disabled]="isScreenReadOnly || itemMasterRecord.serialNumberUniqueness != 'F'"
                                    capitalize="true" name="partFamily" autocomplete="off"
@@ -137,7 +146,8 @@
                     <div class="col-md-12 col-sm-12">
                         <label>{{vari[0].SN_PATTERN_FORMAT}} </label>
                         <span>
-                            <input type="text" id="snPattern" maxlength="40" class="form-control"[(ngModel)]="itemMasterRecord.patternNumber"
+                            <input type="text" id="snPattern" maxlength="40" class="form-control"
+                                   [(ngModel)]="itemMasterRecord.patternNumber"
                                    (ngModelChange)="dataChanged()"
                                    [disabled]="isScreenReadOnly || disableForPartFamily() || itemMasterRecord.autoGenSnWorkOrder == 'T'"
                                    name="none" capitalize="true" autocomplete="off"
@@ -153,7 +163,8 @@
                         <div class="col-md-12 col-sm-12">
                             <label>
                                 <span>
-                                    <input type="checkbox" [(ngModel)]="itemMasterRecord.autoGenSnWorkOrder" (ngModelChange)="dataChanged(); autoAssignToggle()"
+                                    <input type="checkbox" [(ngModel)]="itemMasterRecord.autoGenSnWorkOrder"
+                                           (ngModelChange)="dataChanged(); autoAssignToggle()"
                                            [disabled]="isScreenReadOnly || itemMasterRecord.autoGenSerialNumber == 'O' || itemMasterRecord.serialNumberUniqueness == 'F'"
                                            tipTrueFalseValue trueValue="T" falseValue="F">
                                     {{vari[0].AUTO_ASSIGN_SERIAL_NUMBERS_AS_WORK_ORDER_NUMBER}}
@@ -183,7 +194,8 @@
                 <div class="col-md-7 col-sm-7">
                     <label>
                         <span>
-                            <input type="checkbox" [(ngModel)]="itemMasterRecord.promptCustSnInfo" (ngModelChange)="dataChanged(); promptCustSnInforChanged()"
+                            <input type="checkbox" [(ngModel)]="itemMasterRecord.promptCustSnInfo"
+                                   (ngModelChange)="dataChanged(); promptCustSnInforChanged()"
                                    [disabled]="isScreenReadOnly" tipTrueFalseValue trueValue="T" falseValue="F"
                                    (focus)="helpModalListener(vari[0].PROMPT_FOR_CUSTOMER_SN_INFO_DURING_SERIAL_NUMBER_ASSIGNMENT, 'Prompt_for_Customer_SN_during', 'ca48afba6d33a7e4fabade58233469aa4f2c04ca2b7ba283cd2c55c9c6c38bf4:11')">
                             {{vari[0].PROMPT_FOR_CUSTOMER_SN_INFO_DURING_SERIAL_NUMBER_ASSIGNMENT}}
@@ -193,7 +205,8 @@
                 <div class="col-md-7 col-sm-7">
                     <label>
                         <span>
-                            <input type="checkbox" [(ngModel)]="itemMasterRecord.allowQtyGreaterThanOne" (ngModelChange)="dataChanged()"
+                            <input type="checkbox" [(ngModel)]="itemMasterRecord.allowQtyGreaterThanOne"
+                                   (ngModelChange)="dataChanged()"
                                    [disabled]="isScreenReadOnly || itemMasterRecord.promptCustSnInfo == 'F'"
                                    tipTrueFalseValue trueValue="T" falseValue="F"
                                    (focus)="helpModalListener(vari[0].ALLOW_QUANTITIES_GREATER_THAN_ONE, 'Allow_Qty_GreaterThan_1', 'ca48afba6d33a7e4fabade58233469aa4f2c04ca2b7ba283cd2c55c9c6c38bf4:12')">
@@ -204,7 +217,8 @@
                 <div class="col-md-7 col-sm-7">
                     <label>
                         <span>
-                            <input type="checkbox" [(ngModel)]="itemMasterRecord.manageByAssetNumber" (ngModelChange)="dataChanged()" [disabled]="isScreenReadOnly"
+                            <input type="checkbox" [(ngModel)]="itemMasterRecord.manageByAssetNumber"
+                                   (ngModelChange)="dataChanged()" [disabled]="isScreenReadOnly"
                                    tipTrueFalseValue trueValue="T" falseValue="F"
                                    (focus)="helpModalListener(vari[0].MANAGE_BY_ASSET_NUMBER, 'Manage_By_Asset_Num', 'ca48afba6d33a7e4fabade58233469aa4f2c04ca2b7ba283cd2c55c9c6c38bf4:13')">
                             {{vari[0].MANAGE_BY_ASSET_NUMBER}}
@@ -214,7 +228,8 @@
                 <div class="col-md-7 col-sm-7">
                     <label>
                         <span>
-                            <input type="checkbox" [(ngModel)]="itemMasterRecord.externallyManaged" (ngModelChange)="dataChanged()" [disabled]="isScreenReadOnly"
+                            <input type="checkbox" [(ngModel)]="itemMasterRecord.externallyManaged"
+                                   (ngModelChange)="dataChanged()" [disabled]="isScreenReadOnly"
                                    tipTrueFalseValue trueValue="T" falseValue="F"
                                    (focus)="helpModalListener(vari[0].EXTERNALLY_MANAGED, 'Externally_Managed', 'ca48afba6d33a7e4fabade58233469aa4f2c04ca2b7ba283cd2c55c9c6c38bf4:14')">
                             {{vari[0].EXTERNALLY_MANAGED}}
@@ -224,7 +239,8 @@
                 <div class="col-md-7 col-sm-7">
                     <label>
                         <span>
-                            <input type="checkbox" [(ngModel)]="itemMasterRecord.allowSnSpecialChars" (ngModelChange)="dataChanged()"
+                            <input type="checkbox" [(ngModel)]="itemMasterRecord.allowSnSpecialChars"
+                                   (ngModelChange)="dataChanged()"
                                    [disabled]="isScreenReadOnly || itemMasterRecord.autoGenSnWorkOrder == 'T'"
                                    tipTrueFalseValue trueValue="T" falseValue="F"
                                    (focus)="helpModalListener(vari[0].ALLOW_SPECIAL_CHARACTER_SC_TO_BE_EMBEDDED_IN_A_SERIAL_NUMBER, 'Allow_Special_Character_in_a_Serial_Number', 'ca48afba6d33a7e4fabade58233469aa4f2c04ca2b7ba283cd2c55c9c6c38bf4:15')">
@@ -237,7 +253,8 @@
                 <div class="col-md-7 col-sm-7">
                     <label>
                         <span>
-                            <input type="checkbox" [(ngModel)]="itemMasterRecord.allowDupLlForAQty" (ngModelChange)="dataChanged(); lowerLevelConfigChanged()"
+                            <input type="checkbox" [(ngModel)]="itemMasterRecord.allowDupLlForAQty"
+                                   (ngModelChange)="dataChanged(); lowerLevelConfigChanged()"
                                    [disabled]="isScreenReadOnly"
                                    tipTrueFalseValue trueValue="T" falseValue="F"
                                    (focus)="helpModalListener(vari[0].ALLOW_UNIQUE_SERIALIZED_ASSEMBLY_TO_BE_USED_IN_A_SET_NUMBER_OF_LOWER_LEVEL_CONFIGURATIONS, 'Allow_Unique_Serial_LL_Configs', 'ca48afba6d33a7e4fabade58233469aa4f2c04ca2b7ba283cd2c55c9c6c38bf4:16')">
@@ -251,7 +268,7 @@
                             <input id="maxAllowedSn" type="text" validateNumber class="form-control"
                                    (input)="makeValidFloatingPointData(this, '10', '0')"
                                    [disabled]="isScreenReadOnly || itemMasterRecord.allowDupLlForAQty == 'F'"
-                                   [(ngModel)]="itemMasterRecord.allowDupLlForQty"(ngModelChange)="dataChanged()"
+                                   [(ngModel)]="itemMasterRecord.allowDupLlForQty" (ngModelChange)="dataChanged()"
                                    class="form-control margin-btn-rows"
                                    (focus)="helpModalListener(vari[0].MAXIMUM_NUMBER_ALLOWED_PER_SERIAL_NUMBER, 'Max_Num_Allowed_Per_SN', 'ca48afba6d33a7e4fabade58233469aa4f2c04ca2b7ba283cd2c55c9c6c38bf4:17')">
                         </span>

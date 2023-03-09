@@ -4,7 +4,9 @@ import {FormsModule} from "@angular/forms";
 import {ItemMasterRelatedSegments} from "./itemMasterRelatedSegments.component";
 import {ItemMasterRelatedSegmentsState} from "./itemMasterRelatedSegments.state";
 import {GridModule} from "../../../tipBasicComponents/grid/grid.module";
-import {DataSegmentFindFormModule} from "../../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.module";
+import {
+    DataSegmentFindFormModule
+} from "../../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.module";
 import {CommonModule} from "@angular/common";
 import {DxTextBoxModule} from "devextreme-angular";
 

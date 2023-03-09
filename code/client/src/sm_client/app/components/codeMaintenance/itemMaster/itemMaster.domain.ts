@@ -1,6 +1,6 @@
 'use strict';
 
-import {Injectable, ViewChild} from '@angular/core';
+import {Injectable} from '@angular/core';
 import {GridComponent} from '../../tipBasicComponents/grid/grid.component';
 import {EventQueueService} from '../../../appEvent/event.queue.service';
 import {DomainEventTypes, TabInfo} from '../genericCodeMaintenance/genericCodeMaintenance.types';
@@ -22,6 +22,7 @@ export type CustomerMasterDomainEventTypes = DomainEventTypes
     | 'SAVE_INTERVAL_CONTROL'
     | 'ERROR_ON_SAVE'
     | 'LOAD_ITEM_MASTER_HOLD_DATA'
+    | 'OPEN_HOLD_MODAL'
     | 'RECORD_CHANGED_OR_SAVED_OR_CANCELED';
 
 type HeaderDataType = {
@@ -160,68 +161,8 @@ export class ItemMasterDomain extends EventQueueService<CustomerMasterDomainEven
         this.uiConfig = {};
     }
 
-    // getCustomTabInfoList() {
-    //     return [
-    //         {
-    //             "name": "queryTab",
-    //             "url": "app.itemmaster.itemmasterquery",
-    //             "title": "QUERY"
-    //         },
-    //         {
-    //             "name": "listTab",
-    //             "url": "app.itemmaster.itemmasterlist",
-    //             "title": "LIST"
-    //         },
-    //         {
-    //             "name": "generalTab",
-    //             "url": "app.codemaintenance.customermaster.customermastergeneral",
-    //             "title": "GENERAL"
-    //         },
-    //         {
-    //             "name": "partNumberTab",
-    //             "url": "app.itemmaster.itemmasterpartnumber",
-    //             "title": "PART_NUMBER"
-    //         },
-    //         {
-    //             "name": "snControlTab",
-    //             "url": "app.itemmaster.itemmastersncontrol",
-    //             "title": "SERIAL_NUMBER_CONTROL"
-    //         },
-    //         {
-    //             "name": "integrationTab",
-    //             "url": "app.itemmaster.itemmasterintegration",
-    //             "title": "INTEGRATION"
-    //         },
-    //         {
-    //             "name": "itemMasterControlTab",
-    //             "url": "app.itemmaster.itemmastercontrol",
-    //             "title": "ITEM_MASTER_CONTROL"
-    //         },
-    //         {
-    //             "name": "oppertunityCountTab",
-    //             "url": "app.itemmaster.itemmasteropportunitycount",
-    //             "title": "OPPORTUNITY_COUNT"
-    //         },
-    //         {
-    //             "name": "alternatePartsTab",
-    //             "url": "app.itemmaster.itemmasteralternateparts",
-    //             "title": "ALTERNATE_PARTS"
-    //         },
-    //         {
-    //             "name": "integrationTab",
-    //             "url": "app.itemmaster.itemmasterrelatedsegments",
-    //             "title": "RELATED_SEGMENTS"
-    //         }
-    //     ]
-    // }
-
-
     getUpdateTcBomLowerList(): SnLowerLevelByPnDTO[] {
         return this.updateTcBomLowerList;
-    }
-
-    setUpdateTcBomLowerList(value: SnLowerLevelByPnDTO[]) {
-        this.updateTcBomLowerList = value;
     }
 
     getUpdateTcBomListGridDataResult(): SnLowerLevelByPnDTO[] {
@@ -252,10 +193,6 @@ export class ItemMasterDomain extends EventQueueService<CustomerMasterDomainEven
         return this.intervalControlListGridData;
     }
 
-    setIntervalControlListGridData(value: GItemMasterIntControl[]) {
-        this.intervalControlListGridData = value;
-    }
-
     getIntervalControlRecord(): GItemMasterIntControl {
         return this.intervalControlRecord;
     }
@@ -282,19 +219,19 @@ export class ItemMasterDomain extends EventQueueService<CustomerMasterDomainEven
         this.deleteDisable = true;
     }
 
-    getOriginalGridData() : GetItemMasterQueryResponseObject[] {
+    getOriginalGridData(): GetItemMasterQueryResponseObject[] {
         return this.originalGridData;
     }
 
-    getCurrentGridResults() : GetItemMasterQueryResponseObject[] {
+    getCurrentGridResults(): GetItemMasterQueryResponseObject[] {
         return this.currentGridResults;
     }
 
-    getCurrentSelectedRecord() : GetItemMasterQueryResponseObject {
+    getCurrentSelectedRecord(): GetItemMasterQueryResponseObject {
         return this.currentSelectedRecord;
     }
 
-    getCurrentRecordIndex() : number {
+    getCurrentRecordIndex(): number {
         return this.currentRecordIndex;
     }
 

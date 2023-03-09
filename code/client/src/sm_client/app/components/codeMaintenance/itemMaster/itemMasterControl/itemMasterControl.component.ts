@@ -23,9 +23,10 @@ import {GItemMasterHoldAudit} from "../../../../common/dataservice/domain/gItemM
 import {getDefaultHtmlEditorConfig, setHtmlConfigToComponent} from "../../../../utils/dxUtils/dxHtmlUtils";
 import {DxHtmlEditorComponent} from "devextreme-angular";
 import {showModal} from "../../../../utils/htmlComponentUtils";
-import {GetItemMasterQueryResponseObject} from "../../../../common/dataservice/dto/getItemMasterQueryResponseObject.model";
+import {
+    GetItemMasterQueryResponseObject
+} from "../../../../common/dataservice/dto/getItemMasterQueryResponseObject.model";
 import {TipInfoDrilldownComponent} from "../../../common/tipInfoDrilldown/tipInfoDrilldown.component";
-import {isObjectEmpty} from "ngx-bootstrap/chronos/utils/type-checks";
 import {isNullOrEmpty, isObjectNullOrEmpty} from "../../../../utils/objectUtils";
 
 @Component({
@@ -69,7 +70,6 @@ export class ItemMasterControl extends ItemMasterCommonController implements OnI
     itemMasterControlGridSetting: any;
 
 
-
     @ViewChild('itemMasterControlAuditModal', {static: false}) itemMasterControlAuditModal: ElementRef;
     @ViewChild("itemHoldAttachment") itemHoldAttachment: TipAttachmentBarComponent;
     @ViewChild("itemHoldAuditAttachment") itemHoldAuditAttachment: TipAttachmentBarComponent;
@@ -80,6 +80,7 @@ export class ItemMasterControl extends ItemMasterCommonController implements OnI
     @ViewChild("itemMasterControlGrid") itemMasterControlDataGrid: GridComponent;
     @ViewChild("auditTrailGrid") auditTrailDataGrid: GridComponent;
     auditTrailInfoDrillDown = new LazyLoadedChildHelper<TipInfoDrilldownComponent>();
+
     @ViewChild(TipInfoDrilldownComponent) set infoDrillDownInit(e: TipInfoDrilldownComponent) {
         this.auditTrailInfoDrillDown.componentSetter(e);
     }
