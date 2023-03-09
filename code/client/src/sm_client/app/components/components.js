@@ -61,7 +61,7 @@ import './receivingInspection/riReports/riWarning/riWarning.state';
 import './auditAdministration/commodityToCommonCrit/amCommodityToCommonRelation';
 import './riAdministration/riFai/riFai.js';
 // import './riAdministration/riCommonCriteria/riCommonCriteria';
-import './riMaintenance/riMaintenance';
+// import './riMaintenance/riMaintenance';
 // import './codeMaintenance/approvalGroup1/approvalGroup';
 // import './codeMaintenance/dmType/dmType';
 import './trainingManagement/trainingManagement';
@@ -266,7 +266,7 @@ export default angular.module('app.components', [
     checkOutTransaction.name,
     //'app.assettransaction',
     //'app.issuetoupdate',
-    'app.rimaintenance',
+    // 'app.rimaintenance',
     // 'app.chlettertype',
     // 'app.chreports',
     // 'app.tmskilllevel',
