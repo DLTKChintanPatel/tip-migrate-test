@@ -35,3 +35,12 @@
         </div>
     </div>
 </div>
+
+<ng-template #actionByViewTemplate let-options="options">
+    <div class="cell-findform-editbox">
+        {{options.value}}
+        <i *ngIf="options.value" class="glyphicon glyphicon-info-sign show-pointer" (click)="viewInfoDrillDown(options.value, vari[0].AFTER_RESP, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO)"></i>
+    </div>
+</ng-template>
+
+<tip-info-drill-down [lang]="vari[0]" *ngIf="infoDrillDown.componentLoaded"></tip-info-drill-down>
