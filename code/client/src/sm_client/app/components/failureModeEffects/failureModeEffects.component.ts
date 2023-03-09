@@ -377,8 +377,6 @@ export class FailureModeEffectsComponent extends FailureModeEffectsCommonControl
     }
 
     allowPrintReport() {
-        //ToDo
-        // return true;
         return this.domain.allSelectedFmeListRows && this.domain.allSelectedFmeListRows.length > 0;
     }
 

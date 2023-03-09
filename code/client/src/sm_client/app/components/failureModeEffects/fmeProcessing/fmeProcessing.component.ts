@@ -105,7 +105,7 @@ export class FmeProcessingComponent extends FailureModeEffectsCommonController i
         });
 
         this.subscribeToEventQueueService(this.domain, this.BROADCAST_MESSAGES.VALIDATE_REQUIRED_CUSTOM_FIELDS, (event) => {
-            let args = event.payload; //TODO:
+            let args = event.payload;
             this.validateRequiredCustomFieldsOfProcessing(args.approvalOrLoginId);
         });
 

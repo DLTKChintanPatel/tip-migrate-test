@@ -499,7 +499,7 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
     }
 
     doesUserHasEditMenuAccessOnScreen() {
-        return true && this.domain.userHasEditAccess; // TODO: tab wise access might be different
+        return true && this.domain.userHasEditAccess;
     }
 
     isWebAdminAndFromUiConfig() {

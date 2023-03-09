@@ -94,7 +94,7 @@ export class FmeApprovalsComponent extends FailureModeEffectsCommonController im
         });
 
         this.subscribeToEventQueueService(this.domain, this.BROADCAST_MESSAGES.VALIDATE_REQUIRED_CUSTOM_FIELDS, (event) => {
-            let args = event.payload;   // TODO: maybe habib vai has some plan here
+            let args = event.payload;
             this.domain.dispatchEvent(this.BROADCAST_MESSAGES.CUSTOM_FIELDS_VALIDATION_SUCCESS, {
                 "approvalOrLoginId": args.approvalOrLoginId
             });
