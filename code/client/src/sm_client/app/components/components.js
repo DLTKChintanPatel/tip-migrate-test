@@ -280,7 +280,7 @@ export default angular.module('app.components', [
     // 'app.massdocreassignment',
     'app.configurationInterface',
     // tcSessionVariables.name,
-    'app.viewdpmresults',
+    //'app.viewdpmresults',
     'app.snparams',
     // 'app.snnotificationtemplate',
     'app.traceelementstatus',

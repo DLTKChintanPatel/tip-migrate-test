@@ -126,6 +126,7 @@ import { ConsumableTransactionModule } from "./gageAndTool/process/transactions/
 import { CheckInTransactionModule } from "./gageAndTool/process/transactions/checkInTransaction/checkInTransaction.module";
 import { AssetTransactionModule } from "./codeMaintenance/assetTransaction/assetTransaction.module";
 import { GtTypeModule } from "./codeMaintenance/gtType/gtType.module";
+import { ViewDpmResultsModule } from "./serializedTestInspection/snProcess/angular/viewDpmResults/viewDpmResults.module";
 
 @NgModule({
   imports: [
@@ -257,6 +258,7 @@ CharManagementModule,
     ConsumableTransactionModule,
     AssetTransactionModule,
     GtTypeModule,
+    ViewDpmResultsModule
   ],
   entryComponents: []
 })
