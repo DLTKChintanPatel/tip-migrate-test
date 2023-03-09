@@ -1335,6 +1335,17 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   // RI Transaction Audit constants
   RI_TRANSACT_AUDIT_GRID_CONTAINER = "riTransactAuditGridContainer",
   RI_TRANSACT_AUDIT_GENERIC_NAME = "riTransactAuditGenericName",
+   
+  //RI Traceability
+  RI_ADD_REMOVE_TRACEABILITY_GRID_CONTAINER = 'RIAddRemoveTraceabilityGridContainer',
+  RI_ADD_REMOVE_TRACEABILITY_SERIALIZED_GENERIC_NAME = 'RIAddRemoveTraceabilityGridGenericNameSerialized',
+  RI_ADD_REMOVE_TRACEABILITY_NONSERIALIZED_GENERIC_NAME = 'RIAddRemoveTraceabilityGridGenericNameNonSerialized',
+
+  //Associated Sub-Tier Suppliers
+  ASSOCIATED_SUB_TIER_SUPPLIERS_GRID_CONTAINER = 'associatedSubTierSuppliersGridContainer',
+  ASSOCIATED_SUB_TIER_SUPPLIERS_GRID_GENERIC_NAME = 'associaterSubTierSuppliersGridGenericName',
+
+
 }
 
 export enum FIND_FORM_USE_CASES {
