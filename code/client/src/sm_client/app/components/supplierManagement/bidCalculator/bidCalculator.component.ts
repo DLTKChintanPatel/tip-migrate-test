@@ -3,8 +3,6 @@ import { UIRouter } from "@uirouter/core";
 import $log from 'hlog';
 import BaseComponentController from "../../baseComponent.controller";
 import { getToolBarConfig, initGridStateStoring } from '../../grid/grid.controller';
-import { openPartNumberFindForm } from '../../common/partNumberFindForm/partNumberFindForm.controller';
-import { openSupplierFindForm } from '../../common/supplierFindForm/supplierFindForm.controller';
 import { BidCalculatorDomain } from "./bidCalculator.domain";
 import { BidCalculatorService } from "./bidCalculator.service";
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
@@ -35,7 +33,7 @@ export class BidCalculatorComponent extends BaseComponentController implements O
     isSiteCodeFindFormActivate: boolean;
     partNumber: string;
     partNumberDescription: string;
-    partNumberFindForm = new LazyLoadedChildHelper<PartNumberFindFormComponent>();
+    
     partNumberMRUValues: any;
     query: string;
     siteCodeList: any[]; // TODO: change data type
@@ -46,8 +44,9 @@ export class BidCalculatorComponent extends BaseComponentController implements O
     uiRouter: UIRouter;
 
     @ViewChild(GridComponent) dataGrid: GridComponent;
+    partNumberFindFormComponent = new LazyLoadedChildHelper<PartNumberFindFormComponent>();
     @ViewChild(PartNumberFindFormComponent) set partNumberFindFormInit(element: PartNumberFindFormComponent) {
-        this.partNumberFindForm.componentSetter(element);
+        this.partNumberFindFormComponent.componentSetter(element);
     }
     @ViewChild(SupplierFindFormComponent) set supplierFindFormInit(element: SupplierFindFormComponent) {
         this.supplierFindForm.componentSetter(element);
@@ -67,8 +66,8 @@ export class BidCalculatorComponent extends BaseComponentController implements O
         this.activate();
         this.userData = this.dataService.getUser().getUserData();
         this.uiRouter = tipSharedService.uiRouter;
-        this.vari = this.dataService.returnLanguage();
 
+        this.vari = this.dataService.returnLanguage();
         if (!this.vari) this.initLanguage();
 
         this.siteCodeList = [];
@@ -125,11 +124,11 @@ export class BidCalculatorComponent extends BaseComponentController implements O
         gridConfig['wordWrapEnabled'] = true;
         gridConfig['editing'] = { "mode": 'cell' };
 
-        gridConfig['bindingOptions'] = { // TODO: vm may need to be removed
-            "dataSource": 'vm.results',
-            'editing.allowUpdating': 'vm.gridcanedit',
-            'editing.allowDeleting': 'vm.gridcanedit',
-            'editing.allowAdding': 'vm.gridcanedit'
+        gridConfig['bindingOptions'] = {
+            "dataSource": 'results',
+            'editing.allowUpdating': 'gridcanedit',
+            'editing.allowDeleting': 'gridcanedit',
+            'editing.allowAdding': 'gridcanedit'
         };
 
         gridConfig['onRowRemoving'] = (e) => {
@@ -176,26 +175,13 @@ export class BidCalculatorComponent extends BaseComponentController implements O
 
         gridConfig['onEditingStart'] = (e) => {
             $log.info('onEditingStart', e);
-            if (e && e.data && e.data.businessUnit) {
-                // doesn't do anything
-            } else {
+            if (e && e.data && e.data.businessUnit) {/* does nothing */}
+            else {
                 e.data.businessUnit = this.userData.businessUnit;
                 e.component.saveEditData();
                 e.component.clearSelection();
             }
         };
-
-        /**
-         * removed this portion as the main functionality was commented out
-         */
-        // gridConfig.onSelectionChanged = (e) => {
-        //     $log.info('onSelectionChanged', e);
-        //     // if (e.selectedRowsData && e.selectedRowsData[0] && e.selectedRowsData[0].siteCodeList) {
-        //     //     self.siteCodeList = e.selectedRowsData[0].siteCodeList;
-        //     // } else {
-        //     //     self.siteCodeList = [];
-        //     // }
-        // };
 
         gridConfig['onCellClick'] = (e) => {
             $log.info('onCellClick', e);
@@ -206,25 +192,12 @@ export class BidCalculatorComponent extends BaseComponentController implements O
             $log.info('onRowPrepared', e);
         };
 
-        /**
-         * removed this portion since it is just logging the event.
-         * additionally, rowUpdating is not defined in GridConfig
-         * did not feel necessary to define someting just for this
-         */
-        // gridConfig['rowUpdating'] = (e) => {
-        //     $log.info('rowUpdating', e);
-        // };
-
         gridConfig['stateStoring'] = initGridStateStoring(this, this.gridContainer, this.supplierBidsGenericName);
         gridConfig['onToolbarPreparing'] = (e) => getToolBarConfig(e, this, this.gridContainer, this.supplierBidsGenericName, this.gridConfigList, this.vari[0]);
 
         return gridConfig;
     }
 
-    /**
-     * TODO
-     * two functions below can probably be removed
-     */
     loadSupplierList() {
         $log.warn('loadSupplierList() has been called!');
         if (this.partNumber && this.partNumber.length > 1) {
@@ -263,7 +236,9 @@ export class BidCalculatorComponent extends BaseComponentController implements O
     }
 
     loadPartNumber() {
-        openPartNumberFindForm(this, false);
+        this.partNumberFindFormComponent.loadComponent().then(component => {
+            component.showFindForm();
+        });
     }
 
     partNumberFindFormGridClickOK(selectedData: any) { // TODO: find datatype
@@ -312,7 +287,6 @@ export class BidCalculatorComponent extends BaseComponentController implements O
     }
 
     openGridSupplierFindForm(index: number) {
-        //this.findForm = null;
         let data = this.supplierBidsAndData[index];
         let params = {};
 
@@ -320,13 +294,10 @@ export class BidCalculatorComponent extends BaseComponentController implements O
         if (this.isSiteCodeFindFormActivate) {
             params = { "supplierId": data.supplierId };
         }
-        openSupplierFindForm(this, params);
-        //angular.element('#supplierQuery').modal('show');
         this.supplierFindFormComponent.showFindForm();
     }
 
     supplierFindFormGridClickOK(row: any) { // TODO: type check
-        //let gridInst = getGridInstance(this.gridContainer);
         if (row && row.supplierNumber) {
             this.currentSelectedKeyData.supplierId = row.supplierNumber;
             let isActivateSupplierBySiteCode = this.userData.businessUnitObj.activateSupplierBySiteCode == 'T' ? true : false;
@@ -343,9 +314,6 @@ export class BidCalculatorComponent extends BaseComponentController implements O
                     this.currentSelectedKeyData.ratingType = data.ratingType;
                     this.currentSelectedKeyData.certCreditAmount = data.certCreditAmount;
                     this.currentSelectedKeyData.certCreditPercent = data.certCreditPercent;
-                    // if (data.siteList.length == 1) {
-                    //     this.currentSelectedKeyData.siteCode = data.siteList[0].siteCode;
-                    // }
 
                     if (isActivateSupplierBySiteCode && isSiteCodeFindFormActivate) {
                         this.currentSelectedKeyData.siteCodeList = data.siteList;
