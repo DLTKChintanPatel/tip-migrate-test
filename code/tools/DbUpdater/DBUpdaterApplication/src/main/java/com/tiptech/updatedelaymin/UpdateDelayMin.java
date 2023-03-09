@@ -308,9 +308,9 @@ public class UpdateDelayMin {
 
     String getSqlStringForCalculation (String tablename) {
         StringBuilder sql  = new StringBuilder();
-        sql.append("SELECT * FROM");
+        sql.append("SELECT * FROM ");
         sql.append(tablename);
-        sql.append("\n WHERE ACTION_DATE > '01/05/2023'");
+        sql.append("\n WHERE ACTION_DATE > '01/04/2023'");
         return sql.toString();
     }
 
