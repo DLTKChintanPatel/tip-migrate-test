@@ -1336,6 +1336,14 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   //Security Group Maintenance
   AC_SECURITY_GROUP_GRID_CONTAINER = "acSecurityGroupGridContainer",
   AC_SECURITY_GROUP_GRID_GENERIC_NAME = "acSecurityGroupList",
+
+  //TM > Class Scheduling
+  TM_TRAINING_CLASS_LIST_GRID_CONTAINER = "tmTrainingClassListGridContainer",
+  TM_TRAINING_CLASS_LIST_GENERIC_NAME = "tmTrainingClassListGenericName",
+  TM_TRAINING_CLASS_AUDIT_GRID_CONTAINER = "tmTrainingClassAuditGridContainer",
+  TM_TRAINING_CLASS_AUDIT_GENERIC_NAME = "tmTrainingClassAuditGenericName",
+  TM_CLASS_SCHEDULING_LIST_GRID_CONTAINER = "tmClassSchedulingListGridContainer",
+  TM_CLASS_SCHEDULING_LIST_GENERIC_NAME = "tmClassSchedulingListGenericName",
 }
 
 export enum FIND_FORM_USE_CASES {

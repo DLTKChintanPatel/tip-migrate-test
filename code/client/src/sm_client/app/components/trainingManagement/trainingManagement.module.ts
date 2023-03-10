@@ -5,6 +5,7 @@ import { TmPersonnelMasterModule } from "./tmProcess/tmPersonnelMaster/tmPersonn
 import { TmReportsModule } from "./tmReports/tmReports.module";
 import { TmCourseTemplateModule } from "./tmCourseTemplate/tmCourseTemplate.module";
 import { TmSetupComponentpModule } from "./tmAdministration/tmSetup/tmSetup.module";
+import { TmClassSchedulingModule } from "./tmProcess/tmClassScheduling/tmClassScheduling.module";
 
 @NgModule({
   imports: [
@@ -12,7 +13,8 @@ import { TmSetupComponentpModule } from "./tmAdministration/tmSetup/tmSetup.modu
     TmJobToSkillModule,
     TmCourseTemplateModule,
     TmPersonnelMasterModule,
-    TmSetupComponentpModule
+    TmSetupComponentpModule,
+    TmClassSchedulingModule,
   ]
 })
 class TrainingManagementModule { }
