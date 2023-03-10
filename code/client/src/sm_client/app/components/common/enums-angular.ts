@@ -1336,6 +1336,10 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   //Security Group Maintenance
   AC_SECURITY_GROUP_GRID_CONTAINER = "acSecurityGroupGridContainer",
   AC_SECURITY_GROUP_GRID_GENERIC_NAME = "acSecurityGroupList",
+
+  //SI -> Traceable Element Status
+  TRACE_ELEMENT_STATUS_GRID_CONTAINER = "traceElementStatusGridContainer",
+  TRACE_ELEMENT_STATUS_GRID_GENERIC_NAME = "traceElementStatusGenericName",
 }
 
 export enum FIND_FORM_USE_CASES {

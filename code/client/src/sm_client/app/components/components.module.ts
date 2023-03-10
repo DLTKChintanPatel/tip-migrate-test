@@ -126,6 +126,7 @@ import { CheckInTransactionModule } from "./gageAndTool/process/transactions/che
 import { AssetTransactionModule } from "./codeMaintenance/assetTransaction/assetTransaction.module";
 import { GtTypeModule } from "./codeMaintenance/gtType/gtType.module";
 import { RiMaintenanceModule } from "./riMaintenance/riMaintenance.module";
+import { TraceElementStatusModule } from "./serializedTestInspection/snGeneral/angular/traceElementStatus/traceElementStatus.module";
 
 
 @NgModule({
@@ -258,7 +259,8 @@ CharManagementModule,
     ConsumableTransactionModule,
     AssetTransactionModule,
     GtTypeModule,
-    RiMaintenanceModule
+    RiMaintenanceModule,
+    TraceElementStatusModule
   ],
   entryComponents: []
 })

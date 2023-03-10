@@ -12,7 +12,7 @@ import './nonconformance/ncAdministration/ncGeneral/projectToNcrApprovalRelation
 // import './nonconformance/ncAdministration/ncGeneral/dayOfWeek/dayOfWeek';
 import './serializedTestInspection/snGeneral/traceableElementTransactions/traceableElementTransactions';
 import testInspection  from './serializedTestInspection/TestInspect/testInspect';
-import './serializedTestInspection/snGeneral/traceElementStatus/traceElementStatus';
+//import './serializedTestInspection/snGeneral/traceElementStatus/traceElementStatus';
 import './serializedTestInspection/snGeneral/serialNumAssignments/serialNumAssignments';
 import './serializedTestInspection/snProcess/viewDpmResults/viewDpmResults';
 //import './serializedTestInspection/snProcess/internalCustSerialNumRel/internalCustSerialNumRel';
@@ -283,7 +283,7 @@ export default angular.module('app.components', [
     'app.viewdpmresults',
     'app.snparams',
     // 'app.snnotificationtemplate',
-    'app.traceelementstatus',
+    //'app.traceelementstatus',
     // 'app.internalcustserialnumrel',
     //recordToolUsage.name,
     temperatureControlledMaterial.name,
