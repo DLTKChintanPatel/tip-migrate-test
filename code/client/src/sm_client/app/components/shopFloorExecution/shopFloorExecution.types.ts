@@ -20,6 +20,13 @@ import { SnTransactMaterialGridDataDTO } from "../../common/dataservice/dto/snTr
 import { GLotTransactMaterialGridDataDTO } from "../../common/dataservice/dto/gLotTransactMaterialGridDataDTO.model";
 import { SfeBatchRecords } from "../../common/dataservice/domain/sfeBatchRecords.model";
 import { TimeLapseOperationDataRowDTO } from "../../common/dataservice/dto/timeLapseOperationDataRowDTO.model";
+import { SnCustomElementDataDTO } from "../../common/dataservice/dto/snCustomElementDataDTO.model";
+import { SFEInstructionDataResponseDTO } from "../../common/dataservice/dto/sFEInstructionDataResponseDTO.model";
+import { GUiCustomRecords } from "../../common/dataservice/domain/gUiCustomRecords.model";
+import { CustomElementDTO } from "../../common/dataservice/dto/customElementDTO.model";
+import { GridComponent } from "../tipBasicComponents/grid/grid.component";
+import { GWorkOrderOperationSteps } from "../../common/dataservice/domain/gWorkOrderOperationSteps.model";
+import { GWorkOrders } from "../../common/dataservice/domain/gWorkOrders.model";
 import { WOIPRecordsDTO } from "../../common/dataservice/dto/wOIPRecordsDTO.model";
 import { WOTIRecordsDTO } from "../../common/dataservice/dto/wOTIRecordsDTO.model";
 
@@ -153,4 +160,44 @@ export type ToolNumberEntryType = {
     toolNum: string,
     toolNumDesc: string,
     toolBeingValidated: boolean
+}
+
+export type SfeSnCustomElementDataDTO = SnCustomElementDataDTO & {
+    numMaxValue?: number;
+    numMinValue?: number;
+    screenName?: string;
+}
+
+export type SfeGridInfo<T> = {
+    selectedRow: T,
+    selectedIdx: number,
+    container:   string,
+    gridData:    T[],
+    component:  GridComponent
+}
+
+export type SfeInstructionData = SFEInstructionDataResponseDTO & {
+    stepSn: number;
+}
+
+export type SfeCustomElementsInfo = {
+    elements?: CustomElementDTO[];
+    customRecordDetail?: GUiCustomRecords;
+}
+
+export type ValidationFailObj = {
+    message: string;
+    failedField: string;
+}
+
+export type DataSegmentListingValidationObj = {
+    message?: string;
+    success: boolean;
+    dataSegments?: string;
+}
+
+export type OpStepObj = {
+    operationStep: GWorkOrderOperationSteps;
+    workOrder: GWorkOrders;
+    operationCode: GOperation;
 }

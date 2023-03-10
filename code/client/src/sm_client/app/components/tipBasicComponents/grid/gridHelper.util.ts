@@ -200,4 +200,10 @@ export class GridHelper extends TipDxListHelper{
     static gridGetRowIndexByKey(dataGrid: dxDataGrid, row: any) {
         return dataGrid.getRowIndexByKey(row);
     }
+
+    static focusGridCell(dataGrid: dxDataGrid, rowIndex: number, dataField: string): void {
+        if (dataGrid) {
+            dataGrid.focus(dataGrid.getCellElement(rowIndex, dataField));
+        }
+    }
 }

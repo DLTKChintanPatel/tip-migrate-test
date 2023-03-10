@@ -1346,6 +1346,19 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   //Security Group Maintenance
   AC_SECURITY_GROUP_GRID_CONTAINER = "acSecurityGroupGridContainer",
   AC_SECURITY_GROUP_GRID_GENERIC_NAME = "acSecurityGroupList",
+  
+    // SFE traceability Bom Grid
+    SFE_TRACEABILITY_BOM_GRID_CONTAINER = "sfeTraceabilityBomGridContainer",
+    SFE_TRACEABILITY_BOM_GRID_GENERIC_NAME = "sfeTraceabilityBomGridGenericName",
+    
+
+    // SFE Action Items History List
+    ACTION_ITEMS_HISTORY_GRID_CONTAINER = "actionItemHistoryListGridContainer",
+    ACTION_ITEMS_HISTORY_GRID_GENERIC_NAME = "actionItemHistoryListGridGenericName",
+
+    // SFE Action Items List
+    ACTION_ITEMS_GRID_CONTAINER = "actionItemsGridContainer",
+    ACTION_ITEMS_GRID_GENERIC_NAME = "actionItemsGridGenericName",
 }
 
 export enum FIND_FORM_USE_CASES {

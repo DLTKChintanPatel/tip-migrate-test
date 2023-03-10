@@ -207,6 +207,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
     instructionImage: any[];
     memoText: string;
     instructionAttachSettings: TipAttachmentSettings;
+    groupNoteAttachSettings: TipAttachmentSettings;
     memoHeight: number;
     customRecordDetail: GUiCustomRecords;
     instCustomElementAttachmentBarComponents: TipAttachmentBarComponent[];
@@ -229,6 +230,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
     timeLapseWarningData: any;
     currentTimeLapseWarneBatchIndex: number;
     isValidationNeededOnStepSelectionChanged: boolean = true;
+    savedCustomDataCalcElementId: number;
     
     constructor(public name: string, public domain: ShopFloorExecutionDomain, public tipSharedService: TipSharedService, 
         public shopFloorExecutionService: ShopFloorExecutionService) {
@@ -4593,7 +4595,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
     }
 
     initiateCompletionSerialNumberValidation(serialNumberList: string[], completeAll: boolean, 
-                    groupManagementInfo?: OperationStepBatchDTO, isStepAlreadyReversedFromComplete?: boolean): void {
+                    groupManagementInfo?: OperationStepBatchDTO, isStepAlreadyReversedFromComplete: boolean = false): void {
         if (!isStepAlreadyReversedFromComplete) {
             this.completionSerialNumbersValidation(serialNumberList, completeAll, groupManagementInfo);
         } else {
@@ -6945,7 +6947,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
         }
     }
 
-    buildCustomDataElements(instructionData: SFEInstructionDataResponseDTO, groupManagementInfo: OperationStepBatchDTO, fromCompletion: boolean = false): Promise<void> {
+    buildCustomDataElements(instructionData?: SFEInstructionDataResponseDTO, groupManagementInfo?: OperationStepBatchDTO, fromCompletion: boolean = false): Promise<void> {
         let customElementCounter = 0;
         this.customElementData = !this.customElementData ? {} : this.customElementData;
         let resolveFunc: () => void;

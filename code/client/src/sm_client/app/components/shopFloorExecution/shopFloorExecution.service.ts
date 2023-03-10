@@ -87,6 +87,7 @@ import { TraceableConfigurationLotCodeRequestDTO } from "../../common/dataservic
 import { UpperLowerPartRevRequestDTO } from "../../common/dataservice/dto/upperLowerPartRevRequestDTO.model";
 import { ValidateAllRecordAssetElementDataRequestDTO } from "../../common/dataservice/dto/validateAllRecordAssetElementDataRequestDTO.model";
 import { GetWorkOrderOperationStepsForMassUpdateRequestDTO } from "../../common/dataservice/dto/getWorkOrderOperationStepsForMassUpdateRequestDTO.model";
+import { ShopFloorExecutionDomain } from "./shopFloorExecution.domain";
 
 @Injectable({
     providedIn: "root"
@@ -589,6 +590,27 @@ export class ShopFloorExecutionService {
         ];
     }
 
+    getBomPartRevListColumns(lang: Map<string, string>): TipGridColumn[] {
+        return [
+            {
+                "alignment": "center",
+                "dataField": 'ulPartNumber',
+                "caption":   lang["PART_NUMBER"]
+            },
+            {
+                "alignment": "center",
+                "dataField": 'ulPartRev',
+                "caption":   lang["PART_REVISION"]
+            },
+            {
+                "alignment": "center",
+                "dataField": 'workOrder',
+                "caption":   lang["WORK_ORDER"]
+            }
+
+        ];
+    }
+
     getTimeLapseSerializedBatchSelectGridColumns(lang: Map<string, string>): TipGridColumn[] {
         return [
             {
@@ -613,6 +635,170 @@ export class ShopFloorExecutionService {
                 "caption":   lang["BATCH_NO"]
             }
         ];
+    }
+
+    getSerialGroupStepSelectGridColumns(lang: Map<string, string>): TipGridColumn[] {
+        let columns: TipGridColumn[] = [
+            {
+                "alignment": 'center',
+                "dataField": 'workOrder',
+                "caption":   lang["WORK_ORDER"]
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'stepOrder',
+                "caption":   lang["STEP_ORDER"]
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'stepOrderSub',
+                "caption":   lang["STEP_ORDER_SUB"]
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'operationCode',
+                "caption":   lang["OPERATION_CODE"]
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'operationDesc',
+                "caption":   lang["OPERATION_CODE_DESCRIPTION"]
+            },
+        ];
+        return columns;
+    }
+
+    getActionItemsGridColumns(lang: Map<string, string>): TipGridColumn[] {
+        let columns: TipGridColumn[] = [
+            {
+                "alignment": 'center',
+                "dataField": 'actionItemNumber',
+                "caption":   lang["ACTION_ITEM_NUMBER"]
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'status',
+                "caption":   lang["STATUS"]
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'workOrder',
+                "caption":   lang["WORK_ORDER"]
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'project',
+                "caption":   lang["PROJECT"]
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'contract',
+                "caption":   lang["CONTRACT"]
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'category',
+                "caption":   lang["CATEGORY_CODE"]
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'operationCode',
+                "caption":   lang["OPERATION_CODE"]
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'stepOrder',
+                "caption":   lang["STEP_ORDER"]
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'stepOrderSub',
+                "caption":   lang["STEP_ORDER_SUB"]
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'author',
+                "caption":   lang["AUTHOR"]
+            },
+            {
+                "alignment": 'center',
+                "dataType":  'date',
+                "dataField": 'dateCreated',
+                "format":    'MM/dd/yyyy',
+                "caption":   lang["DATE_CREATED"]
+            },
+            {
+                "alignment": 'center',
+                "dataType":  'date',
+                "dataField": 'dateResolved',
+                "format":    'MM/dd/yyyy',
+                "caption":   lang["DATE_RESOLVED"]
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'resolvedBy',
+                "caption":   lang["RESOLVED_BY"]
+            },
+            {
+                "alignment": 'center',
+                "dataType":  'date',
+                "dataField": 'dateRevised',
+                "format":    'MM/dd/yyyy',
+                "caption":   lang["DATE_REVISED"]
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'revisedBy',
+                "caption":   lang["REVISED_BY"]
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'revision',
+                "caption":   lang["REVISION"]
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'assignedTo',
+                "caption":   lang["ASSIGNED_TO"]
+            }
+        ];
+        return columns;
+    }
+
+    getSerialListingForGroupCreationGridColumns(lang: Map<string, string>): TipGridColumn[] {
+        let columns: TipGridColumn[] = [
+            {
+                "alignment":    'center',
+                "dataField":    'workOrder',
+                "allowEditing": true,
+                "caption":      lang["WORK_ORDER"]
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'serialNumber',
+                "allowEditing": true,
+                "caption":      lang["SERIAL_NUMBER"]
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'stepOrder',
+                "allowEditing": true,
+                "caption":      lang["STEP_ORDER"]
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'stepOrderSub',
+                "allowEditing": true,
+                "caption":      lang["STEP_ORDER_SUB"]
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'dataSegments',
+                "allowEditing": false,
+                "caption":      lang["DATA_SEGMENTS"]
+            },
+        ];
+        return columns;
     }
 
     getSfeClock(params: SFEClockRequestDTO) {
@@ -2525,6 +2711,195 @@ export class ShopFloorExecutionService {
                 "allowEditing": false,
                 "cssClass":     'readonly'
             }
+        ];
+        return columns;
+    }
+
+    getGroupManagementListGridColumns(lang: Map<string, string>, domain: ShopFloorExecutionDomain): TipGridColumn[] {
+        let columns: TipGridColumn[] = [
+            {
+                "alignment": 'center',
+                "dataField": 'groupNumber',
+                "caption":   lang["GROUP_NUMBER"]
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'workOrder',
+                "caption":   lang["WO_NUMBER"]
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'partNumber',
+                "caption":   lang["PART_NUMBER"]
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'serialNum',
+                "caption":   lang["SERIAL_NUMBER"],
+                "visible":   domain.serializedGroup
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'partDesc',
+                "caption":   lang["DESCRIPTION"]
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'stepOrder',
+                "caption":   lang["STEP_ORDER"]
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'stepOrderSub',
+                "caption":   lang["SUB_DASH_STEP_ORDER"]
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'stepOrderDesc',
+                "caption":   lang["STEP_ORDER_DESC"]
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'operationCode',
+                "caption":   lang["OPERATION"]
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'operationDesc',
+                "caption":   lang["DESCRIPTION"]
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'operationStatus',
+                "caption":      lang["OPERATION_STATUS"],
+                "cellTemplate": function (container, options) {
+                    if ((options.data.openNcCount == 0) && (options.data.closedNcCount > 0)) {
+                        container.addClass('tip-purple-background');
+                    } else if ((options.data.openNcCount + options.data.closedNcCount) > 0 ) {
+                        container.addClass('tip-red-background');
+                    } else if (options.data.operationStatus == "W" && ((options.data.openNcCount + options.data.closedNcCount) == 0 )) {
+                        if (options.data.launchExternalType == "P") {
+                            container.addClass('tip-light-gray-background');
+                        } else {
+                            container.addClass('tip-light-blue-background');
+                        }
+                    } else if (options.data.operationStatus == "C" && ((options.data.openNcCount + options.data.closedNcCount) == 0 )) {
+                        container.addClass('tip-green-background');
+                    } else if (options.data.operationStatus == "S" && ((options.data.openNcCount + options.data.closedNcCount) == 0 )) {
+                        container.addClass('tip-yellow-background');
+                    } else if (options.data.operationStatus == "S" && (options.data.openFailchainNcCount > 0 )) {
+                        container.addClass('tip-orange-background');
+                    }
+                    //container[0].innerText = options.data.operationStatus ? options.data.operationStatus : "";
+                    if (options.data.operationStatus  && options.data.operationStatus == "W") {
+                        if (options.data.launchExternalType == "P") {
+                            container[0].innerText = lang["PARENT_OPERATION"];
+                        } else {
+                            container[0].innerText = lang["WAITING"];
+                        }
+                    } else if (options.data.operationStatus  && options.data.operationStatus == "S") {
+                        container[0].innerText = lang["STARTED"];
+                    } else if (options.data.operationStatus  && options.data.operationStatus == "C") {
+                        container[0].innerText = lang["COMPLETED"];
+                    } else if (options.data.operationStatus  && options.data.operationStatus == "A") {
+                        container[0].innerText = lang["ALTERNATE"];
+                    }
+                },
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'groupQuantity',
+                "caption":   lang["GROUP_QUANTITY"]
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'workOrderQty',
+                "caption":   lang["WO_QUANTITY"]
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'qtyMfg',
+                "caption":   lang["MANUFACTURING_COMPLETION_QUANTITY"]
+            },
+        ];
+        return columns;
+    }
+
+    getGroupManagementWoGridColumns(lang: Map<string, string>, domain: ShopFloorExecutionDomain): TipGridColumn[] {
+        let columns: TipGridColumn[] = [
+            {
+                "alignment": 'center',
+                "dataField": 'groupNumber',
+                "caption":   lang["GROUP_NUMBER"]
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'operationStatus',
+                "caption":      lang["OPERATION_STATUS"]
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'groupQuantity',
+                "caption":   lang["GROUP_QUANTITY"]
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'serialNum',
+                "caption":      lang["SERIAL_NUMBER"],
+                "visible":      domain.serializedGroup,
+                "allowEditing": true
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'workOrderQty',
+                "caption":   lang["WO_QUANTITY"]
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'qtyMfg',
+                "caption":   lang["MANUFACTURING_COMPLETION_QUANTITY"]
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'workOrder',
+                "caption":      lang["WO_NUMBER"],
+                "allowEditing": true
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'partNumber',
+                "caption":   lang["PART_NUMBER"]
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'partDesc',
+                "caption":   lang["DESCRIPTION"]
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'stepOrder',
+                "caption":   lang["STEP_ORDER"]
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'stepOrderSub',
+                "caption":   lang["SUB_DASH_STEP_ORDER"]
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'stepOrderDesc',
+                "caption":   lang["STEP_ORDER_DESC"]
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'operationCode',
+                "caption":   lang["OPERATION"]
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'operationDesc',
+                "caption":   lang["DESCRIPTION"]
+            },
         ];
         return columns;
     }
