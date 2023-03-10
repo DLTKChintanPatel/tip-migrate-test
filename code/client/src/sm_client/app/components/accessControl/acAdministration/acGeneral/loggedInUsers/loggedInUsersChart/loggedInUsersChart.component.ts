@@ -1,9 +1,60 @@
 // LINT_TAG 95607DA97819BB11415EE4B6C3F11D8DDCC73E55AC0042933AEC8A536441CCAF
 'use strict';
-import $log from 'hlog';
-import LoggedInUsersController from '../loggedInUsers.controller';
+import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { UIRouter } from '@uirouter/core';
+import DataService from 'src/sm_client/app/common/dataservice/dataService';
+import BaseComponentController from 'src/sm_client/app/components/baseComponent.controller';
+import { GenericCodeMaintenanceFormViewComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
+import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { LoggedInUsersDomain } from '../loggedInUsers.domain';
+import { LoggedInUsersChartService } from './loggedInUsersChart.service';
 
-class LoggedInUsersChartController extends LoggedInUsersController {
+@Component({
+    selector: 'logged-in-users-chart',
+    templateUrl: './loggedInUsersChart.html'
+})
+
+export class LoggedInUsersChart extends BaseComponentController implements OnInit, OnDestroy {
+
+    loggedInUsersChartService: LoggedInUsersChartService;
+    dataService: DataService;
+    domain: LoggedInUsersDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    uiRouter: UIRouter;
+    vari: any[];
+    gridChoice: String;
+    userData: any;
+    radioItems:string[];
+    chartSeries: any[];
+    loginHistData:any;
+
+    @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
+
+    constructor(loggedInUsersChartService: LoggedInUsersChartService,
+        dataService: DataService,
+        uiRouter:UIRouter,
+        loggedInUsersDomain: LoggedInUsersDomain,
+        tipSharedService: TipSharedService) {
+
+        super("loggedInUsersChart",dataService,uiRouter, loggedInUsersDomain, tipSharedService)
+        this.loggedInUsersChartService = loggedInUsersChartService;
+        this.domain = loggedInUsersDomain;
+        this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
+        this.vari = dataService.languageObject;
+        this.gridChoice = "line";
+
+        this.radioItems =  ["line", "bar"];
+        this.chartSeries = [
+            { "valueField": "peak", "name": this.vari[0].PEAK },
+            { "valueField": "avg", "name": this.vari[0].AVERAGE }
+        ];
+
+
+        this.loadData();
+    }
+
+    /*
     constructor ( dataService, loggedInUsersDomain, loggedInUsersChartService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService ) {
         super( 'loggedInUsersChart', dataService, loggedInUsersDomain, loggedInUsersChartService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService );
 
@@ -25,25 +76,44 @@ class LoggedInUsersChartController extends LoggedInUsersController {
         this.loadData();
         //this.configGrids();
     }
+    */
 
+    ngOnInit(): void {
+        super.onInit();
+    }
+
+    ngOnDestroy(): void {
+        super.onDestroy();
+    }
+
+    /*
     configRadio(self) {
         this.radioOption = {
-            "items":          [ "line", "bar" ],
-            "value":          self.gridChoice,
-            "layout":         "horizontal",
-            "onValueChanged": function(e) {
+            "items": ["line", "bar"],
+            "value": self.gridChoice,
+            "layout": "horizontal",
+            "onValueChanged": function (e) {
                 self.gridChoice = e.value;
             }
         };
     }
+    */
+
+    onValueChanged($event) {
+        this.gridChoice = $event.value;
+    }
+
+    onPointClick(e) {
+        e.target.select();
+    }
 
     loadData() {
         let params = {
-            "loginId":      this.userData.loginId,
+            "loginId": this.userData.loginId,
             "businessUnit": this.userData.businessUnit,
-            "showAllBu":    this.domain.showAllBu,
+            "showAllBu": this.domain.showAllBu,
         };
-        this.loggedInUsersChartService.getLoggedInUsersHist(params).then(data => {
+        this.loggedInUsersChartService.getLoggedInUsersHist(params).subscribe(data => {
             if (data.message) {
                 this.warningMessage = data.message;
                 this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -53,7 +123,8 @@ class LoggedInUsersChartController extends LoggedInUsersController {
                 } else {
                     this.loginHistData = [];
                 }
-                this.configGrids();
+                // todo: check it again 
+                //this.configGrids();
             }
         });
     }
@@ -62,6 +133,8 @@ class LoggedInUsersChartController extends LoggedInUsersController {
         //this.loadData();
     }
 
+    //todo: check the grid again ! 
+    /*
     configGrids() {
         let self = this;
         this.loginHistLineChartInstance = {};
@@ -71,19 +144,22 @@ class LoggedInUsersChartController extends LoggedInUsersController {
         //     self.loginHistLineChartInstance.repaint();
         // }, 0);
     }
+    */
+    
 
+    /*
     loginHistBarChartConfig() {
         let chartOptions = {
-            "dataSource":           this.loginHistData,
+            "dataSource": this.loginHistData,
             "commonSeriesSettings": {
                 "argumentField": "date",
-                "type":          "bar",
-                "hoverMode":     "allArgumentPoints",
+                "type": "bar",
+                "hoverMode": "allArgumentPoints",
                 "selectionMode": "allArgumentPoints",
-                "label":         {
+                "label": {
                     "visible": true,
-                    "format":  {
-                        "type":      "fixedPoint",
+                    "format": {
+                        "type": "fixedPoint",
                         "precision": 0
                     }
                 }
@@ -94,7 +170,7 @@ class LoggedInUsersChartController extends LoggedInUsersController {
             ],
             // "title":  "Gross State Product within the Great Lakes Region",
             "legend": {
-                "verticalAlignment":   "bottom",
+                "verticalAlignment": "bottom",
                 "horizontalAlignment": "center"
             },
             "export": {
@@ -106,11 +182,13 @@ class LoggedInUsersChartController extends LoggedInUsersController {
         };
         return chartOptions;
     }
+    */
 
+    /*
     loginHistLineChartConfig(self) {
         let chartOptions = {
-            "palette":              "Violet",
-            "dataSource":           this.loginHistData,
+            "palette": "Violet",
+            "dataSource": this.loginHistData,
             "commonSeriesSettings": {
                 "argumentField": "date"
             },
@@ -121,9 +199,9 @@ class LoggedInUsersChartController extends LoggedInUsersController {
                 "bottom": 20
             },
             "argumentAxis": {
-                "valueMarginsEnabled":      false,
+                "valueMarginsEnabled": false,
                 "discreteAxisDivisionMode": "crossLabels",
-                "grid":                     {
+                "grid": {
                     "visible": true
                 }
             },
@@ -132,9 +210,9 @@ class LoggedInUsersChartController extends LoggedInUsersController {
                 { "valueField": "avg", "name": this.vari[0].AVERAGE }
             ],
             "legend": {
-                "verticalAlignment":   "bottom",
+                "verticalAlignment": "bottom",
                 "horizontalAlignment": "center",
-                "itemTextPosition":    "bottom"
+                "itemTextPosition": "bottom"
             },
             // "title": {
             //     "text":     "Energy Consumption in 2004",
@@ -154,6 +232,6 @@ class LoggedInUsersChartController extends LoggedInUsersController {
         };
         return chartOptions;
     }
-}
+    */
 
-export default LoggedInUsersChartController;
+}

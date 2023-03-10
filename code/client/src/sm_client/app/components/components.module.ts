@@ -125,6 +125,7 @@ import { ConsumableTransactionModule } from "./gageAndTool/process/transactions/
 
 import { CheckInTransactionModule } from "./gageAndTool/process/transactions/checkInTransaction/checkInTransaction.module";
 import { AssetTransactionModule } from "./codeMaintenance/assetTransaction/assetTransaction.module";
+import { LoggedInUsersModule } from "./accessControl/acAdministration/acGeneral/loggedInUsers/loggedInUsers.module";
 
 @NgModule({
   imports: [
@@ -218,6 +219,7 @@ import { AssetTransactionModule } from "./codeMaintenance/assetTransaction/asset
     RiDefaultCriteriaModule,
     IpTypeParamsModule,
     OperationToCommonRelationModule,
+    LoggedInUsersModule,
     MotdModule,
     WorkOrderTravellerModule,
     // SampleMethodToSampleSizeModule,

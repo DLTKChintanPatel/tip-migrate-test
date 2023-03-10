@@ -2306,6 +2306,9 @@ import { PurchasingDetailUpdateRequestDTO } from './dto/purchasingDetailUpdateRe
 import { PurchasingDetailAuditTrailResponseDTO } from './dto/purchasingDetailAuditTrailResponseDTO.model';
 import { InspectionPlanRequestDTO } from './dto/inspectionPlanRequestDTO.model';
 import { InspectionPlanResponseDTO } from './dto/inspectionPlanResponseDTO.model';
+import { LoggedInUsersRequestDTO } from './dto/loggedInUsersRequestDTO.model';
+import { LoggedInUsersHistResponseDTO } from './dto/loggedInUsersHistResponseDTO.model';
+import { LoggedInUsersResponseDTO } from './dto/loggedInUsersResponseDTO.model';
 
 
 const HTTP = new WeakMap();
@@ -9973,5 +9976,16 @@ export class AngularDataService {
         return this.doPut<InspectionPlanResponseDTO>('SupplierManagement/getInspectionPlans', params);
     }
 
+    getLoggedInUsersHist(params: LoggedInUsersRequestDTO) {
+        return this.doPut<LoggedInUsersHistResponseDTO>('getLoggedInUsersHist', params);
+    }
+
+    getLoggedInUsersList(params: LoggedInUsersRequestDTO) {
+        return this.doPut<LoggedInUsersResponseDTO>('getLoggedInUsersList', params);
+    }
+
+    getModuleLicenseUsageData() {
+        return this.doPut<LoggedInUsersResponseDTO>("getModuleLicenseUsageData");
+    }
 }
 

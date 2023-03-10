@@ -1,17 +1,77 @@
-<div role="tabpanel" class="tab-pane active" id="tab_detail" style="margin-bottom: 100px">
+<tip-code-maintenance-form-view [lang]="vari[0]" [domain]="domain" >
+
     <div class=" white-bk" style="padding:20px">
         <div class="row">
             <div class="dx-field-value">
+                <!--
                 <div dx-radio-group="vm.radioOption"></div>
+                -->
+                <dx-radio-group [items]="radioItems" [value]="gridChoice" layout="horizontal"
+                    (onValueChanged)="onValueChanged($event)">
+                </dx-radio-group>
             </div>
         </div>
-        <div class="row" ng-if="vm.gridChoice != 'bar'">
+
+        <div class="row" *ng-if="gridChoice != 'bar'">
             <!-- <div id="loginHistLineChart"></div> -->
+            <!--
             <div id="loginHistLineChart" dx-chart="vm.loginHistLineChart"></div>
+            -->
+            <div id="loginHistLineChart">
+                <dx-chart palette="Violet" [dataSource]="loginHistData">
+
+                    <dxi-series *ngFor="let series of chartSeries">
+                        [valueField]="series.valueField"
+                        [name]="series.name"
+                    </dxi-series>
+
+                    <dxo-margin [bottom]="20"></dxo-margin>
+
+                    <dxo-argument-axis [valueMarginsEnabled]="false" discreteAxisDivisionMode="crossLabels">
+                        <dxo-grid [visible]="true"></dxo-grid>
+                    </dxo-argument-axis>
+
+                    <dxo-common-series-settings #seriesSettings argumentField="date" [type]="line">
+                    </dxo-common-series-settings>
+
+
+                    <dxo-legend verticalAlignment="bottom" horizontalAlignment="center" itemTextPosition="bottom">
+                    </dxo-legend>
+
+                    <dxo-export [enabled]="true"></dxo-export>
+                    <dxo-tooltip [enabled]="true"></dxo-tooltip>
+
+                </dx-chart>
+            </div>
         </div>
-        <div class="row" ng-if="vm.gridChoice != 'line'">
+
+        <div class="row" ng-if="gridChoice != 'line'">
+            <!--
             <div id="loginHistBarChart" dx-chart="vm.loginHistBarChart"></div>
+            -->
             <!-- <div id="loginHistBarChart"></div> -->
+            <div id="loginHistBarChart">
+                <dx-chart [dataSource]="loginHistData" (onPointClick)="onPointClick($event)">
+
+                    <dxo-common-series-settings argumentField="state" type="bar" hoverMode="allArgumentPoints"
+                        selectionMode="allArgumentPoints">
+                        <dxo-label [visible]="true" [format]="{ type: 'fixedPoint',  precision: '0' }">
+                        </dxo-label>
+                    </dxo-common-series-settings>
+
+                    <dxi-series *ngFor="let series of chartSeries">
+                        [valueField]="series.valueField"
+                        [name]="series.name"
+                    </dxi-series>
+
+                    <dxo-legend verticalAlignment="bottom" horizontalAlignment="center">
+                    </dxo-legend>
+
+                    <dxo-export [enabled]="true"></dxo-export>
+
+                </dx-chart>
+            </div>
         </div>
     </div>
-</div>
+
+</tip-code-maintenance-form-view>
