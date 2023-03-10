@@ -10,13 +10,11 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
 import { isNullOrEmpty, isNullOrEmptyString } from 'src/sm_client/app/utils/objectUtils';
 import { uiLayoutUtils } from 'src/sm_client/app/utils/uiLayoutUtils';
-import { openFactoryFindForm } from '../../../common/factoryFindForm/factoryFindForm.controller';
+
 import { FactoryFindFormComponent } from '../../../common/findFormAngular/factoryFindForm/factoryFindForm.component';
 import { LocationFindFormComponent } from '../../../common/findFormAngular/locationFindForm/locationFindForm.component';
 import { ManufacturerFindFormComponent } from '../../../common/findFormAngular/manufacturerFindForm/manufacturerFindForm.component';
-import { showInfoDrilldown } from '../../../common/infoDrilldownForm/infoDrilldownForm.controller';
-import { openLocationFindForm } from '../../../common/locationFindForm/locationFindForm.controller';
-import { openManufacturerFindForm } from '../../../common/manufacturerFindForm/manufacturerFindForm.controller';
+
 import { TipInfoDrilldownComponent } from '../../../common/tipInfoDrilldown/tipInfoDrilldown.component';
 import { TipQaUiElement } from '../../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
 import { TipUiSortableOptions } from '../../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component';
