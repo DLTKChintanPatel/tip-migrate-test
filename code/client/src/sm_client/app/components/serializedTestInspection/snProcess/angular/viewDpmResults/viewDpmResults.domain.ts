@@ -43,7 +43,7 @@ export class ViewDpmResultsDomain extends EventQueueService<ViewDpmResultsDomain
 
         // Returns tab list of 3 tabs - Query, List, Form View - Check method info
         // In case your tabs are different add to the default list or prepare your own list.
-        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("app.viewdpmresults", "VIEW_DPM_RESULTS");
+        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("app.viewdpmresults");
         this.clear();
     }
 
@@ -62,9 +62,9 @@ export class ViewDpmResultsDomain extends EventQueueService<ViewDpmResultsDomain
         };
         this.recordEdited = false;
         this.newRecord = false;
-        // this.originalGridData = [];
+        this.originalGridData = [];
         this.currentGridResults = [];
-        this.currentSelectedRecord = null;
+        this.currentSelectedRecord = {};
     }
 
     getOriginalGridData() {

@@ -11,6 +11,8 @@ import BaseComponentController, { CleanUpEvents, StateTransitionInfo } from 'src
 import { GenericCodeMaintenanceFormViewComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
 import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
 import { MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
+import lodash from 'lodash';
+import { dateToFrmtDateDetailed } from 'src/sm_client/app/utils/dateUtils';
 
 @Component({
     selector: 'view-dpm-results-form-view',
@@ -38,6 +40,36 @@ export class ViewDpmResultsFormView extends BaseComponentController implements O
         this.dataService = tipSharedService.dataService;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.record = {};
+        
+        let self = this;
+        this.subscribeToEventQueueService(this.domain, 'tip:logout', () => {
+            $log.info("viewDpmResultsFormView tip:logout");
+            self.removeOrAddListeners(false);
+            var doLogout = self.cleanup("tip:logout");
+            if ( lodash.isUndefined(doLogout) ) {
+                doLogout = true;
+            }
+            if (doLogout) {
+                self.logout(true);
+            } else {
+                self.springlogout();
+            }
+        });
+
+        this.subscribeToEventQueueService(this.domain, 'LANGUAGE_READY', ()=> {
+            this.vari = this.dataService.returnLanguage();
+        });
+
+        this.subscribeToEventQueueService(this.domain, 'RECORD_CHANGED', () => {
+            $log.info("viewDpmResultsFormView tip:logout");
+            if (self.domain.currentSelectedRecord) {
+                self.domain.currentSelectedRecord.calcDateString = self.domain.currentSelectedRecord ? dateToFrmtDateDetailed(self.domain.currentSelectedRecord.calcDate) : "";
+            }
+        });
+
+        if (this.domain.currentSelectedRecord) {
+            this.domain.currentSelectedRecord.calcDateString = this.domain.currentSelectedRecord ? dateToFrmtDateDetailed(this.domain.currentSelectedRecord.calcDate) : "";
+        }
     }
 
     ngOnInit(): void {

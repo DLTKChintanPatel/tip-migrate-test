@@ -10,6 +10,7 @@ import { GenericCodeMaintenanceQueryButtonRowModule } from "src/sm_client/app/co
 import { PartGroupFindFormModule } from "src/sm_client/app/components/common/findFormAngular/partGroupFindForm/partGroupFindForm.module";
 import { OperationFindFormModule } from "src/sm_client/app/components/common/findFormAngular/operationFindForm/operationFindForm.module";
 import { PartNumberFindFormModule } from "src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.module";
+import { TipDateFieldModule } from "src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module";
 
 @NgModule({
   imports: [
@@ -25,7 +26,8 @@ import { PartNumberFindFormModule } from "src/sm_client/app/components/common/fi
     }),
     PartGroupFindFormModule,
     OperationFindFormModule,
-    PartNumberFindFormModule
+    PartNumberFindFormModule,
+    TipDateFieldModule
   ],
   declarations: [ViewDpmResultsQuery]
 })

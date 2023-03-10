@@ -128,14 +128,14 @@ export class ViewDpmResultsQuery extends BaseComponentController implements OnIn
                 this.warningMessage = data.message;
                 this.messageDialogBoxAngularService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
             } else {
-                //this.domain.clear();
+                this.domain.clear();
                 this.domain.originalGridData = data.viewDpmResultsList || [];
                 this.queryComponent.navToTab(CODE_MAINTENANCE_TABS.LIST)
             }
         });
     }
 
-    initializeVariables() {
+    initializeVariables() { //TODO
         this.domain.queryData.partNumber = "";
         this.domain.queryData.partGrp = "";
         this.domain.queryData.operationCode = "";
