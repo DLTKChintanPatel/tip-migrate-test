@@ -36,8 +36,8 @@ export class BusinessUnitSetupDomain extends EventQueueService<any,any> implemen
    agentServers: string[];
    toggledAutoClock: boolean;
    toggledAutoPrompt: boolean;
-   newGtType: any;
-   newGtTypeBusUnit: any;
+   newGtType: string;
+   newGtTypeBusUnit: string;
    originalNcType: BusinessUnitDTOExt;
    currentServerTimeZone: string;
    recordEdited: boolean;
@@ -377,6 +377,6 @@ export interface BusinessUnitDTOExt extends BusinessUnitDTO {
     timeZoneInfo?: TimeZoneInfo;
     buType?: string;
     whoModified?: string;
-    gtType?: any;
-    gtTypeBusUnit?: any;
+    gtType?: string;
+    gtTypeBusUnit?: string;
 }

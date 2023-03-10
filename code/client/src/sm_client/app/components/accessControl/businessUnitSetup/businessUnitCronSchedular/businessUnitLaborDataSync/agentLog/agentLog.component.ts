@@ -27,7 +27,7 @@ const AGENT_STATUS_OPTIONS = {
     "ACTIVE":  'Active',
     "STOPPED": 'Stopped'
 };
-const AGENT_OPTION_KEY = 'tLaborDataSyncOptions';
+const AGENT_OPTION_KEY = 'TLaborDataSyncOptions.Data';
 
 @Component({
     selector: 'agent-log',
@@ -155,7 +155,7 @@ export class AgentLogComponent extends BusinessUnitLaborDataSyncCommonController
             "visible": true,
             "showPageSizeSelector": true,
             "allowedPageSizes":     [ 100, 300, 500, 1000, 3000 ],
-            "showInfo":             true
+            "showInfo":             true,
         }; 
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {

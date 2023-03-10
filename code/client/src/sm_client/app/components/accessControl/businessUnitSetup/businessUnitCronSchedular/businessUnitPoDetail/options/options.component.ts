@@ -1,6 +1,8 @@
 import { Component, OnInit, OnDestroy } from "@angular/core";
 import lodash from "lodash";
+import { TPODetailOptions } from "src/sm_client/app/common/dataservice/domain/tPODetailOptions.model";
 import { AgentInfoDTO } from "src/sm_client/app/common/dataservice/dto/agentInfoDTO.model";
+import { UpdateAgentStatusViewRequestDTO } from "src/sm_client/app/common/dataservice/dto/updateAgentStatusViewRequestDTO.model";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { objectIsEmpty } from "src/sm_client/app/utils/objectUtils";
 import { BusinessUnitSetupDomain } from "../../../businessUnitSetup.domain";
@@ -19,7 +21,9 @@ const AGENT_OPTION_KEY = 'TPODetailOptions.Data';
 export class OptionsComponent extends BusinessUnitPoDetailCommonController implements OnInit, OnDestroy {
 
     queryData: AgentInfoDTO;
-    interfaceAgentOptionsData: any;
+    interfaceAgentOptionsData: TPODetailOptions;
+    checkBoxValueChangeAfterNavigation: boolean;
+    prevValue: boolean = null;
     
 
     constructor(private optionsService: OptionsService, businessUnitPoDetailService: BusinessUnitPoDetailService,
@@ -35,18 +39,18 @@ export class OptionsComponent extends BusinessUnitPoDetailCommonController imple
 
         if (!objectIsEmpty(lodash.get(this.domain.agentData, 'agentOptions.poDetailOptionsData', {}))) {
             this.interfaceAgentOptionsData = lodash.get(this.domain.agentData, 'agentOptions.poDetailOptionsData');
+            this.prevValue = this.interfaceAgentOptionsData.ReprocessRouteCode;
+            this.checkBoxValueChangeAfterNavigation = false;
         }
 
         this.subscribeToEventQueueService(this.domain, 'CANCEL_PO_DETAIL_CHANGES', () => {
-            this.interfaceAgentOptionsData = lodash.cloneDeep(lodash.get(this.domain.agentData, 'agentOptions.poDetailOptionsData', {}));
-            this.queryData = lodash.cloneDeep(this.domain.agentData);
+            this.setRecord();
         });
         this.subscribeToEventQueueService(this.domain, 'SAVE_PO_DETAIL_CHANGES', () => {
             this.saveScheduleData();
         });
         this.subscribeToEventQueueService(this.domain, 'INITIALIZE_PO_DETAIL_CRON', () => {
-            this.interfaceAgentOptionsData = lodash.cloneDeep(lodash.get(this.domain.agentData, 'agentOptions.poDetailOptionsData', {}));
-            this.queryData = lodash.cloneDeep(this.domain.agentData);
+              this.setRecord();
         });
     }
    
@@ -54,32 +58,49 @@ export class OptionsComponent extends BusinessUnitPoDetailCommonController imple
         super.onDestroy();
     }
 
-
+    setRecord() {
+        let optionsData = lodash.cloneDeep(lodash.get(this.domain.agentData, 'agentOptions.poDetailOptionsData', {}));
+        // if(this.prevValue != optionsData.ReprocessRouteCode) {
+        //     this.checkBoxValueChangeAfterNavigation = true;
+        //  } else {
+        //     this.checkBoxValueChangeAfterNavigation = false;
+        //  }
+        this.checkBoxValueChangeAfterNavigation = this.prevValue != optionsData.ReprocessRouteCode ? true : false;
+        this.interfaceAgentOptionsData = optionsData;
+        this.queryData = lodash.cloneDeep(this.domain.agentData);
+    }
 
     saveScheduleData() {
         let agentOptionsString = this.queryData.agentOptionsString;
         let agentOptionsJson = JSON.parse(agentOptionsString);
         agentOptionsJson[AGENT_OPTION_KEY] = lodash.cloneDeep(this.interfaceAgentOptionsData);
         agentOptionsString = JSON.stringify(agentOptionsJson);
-        let params = {
+        let params: UpdateAgentStatusViewRequestDTO = {
             "agentStatusPk":  this.queryData.agentStatusPk,
             "businessUnit":   this.userData.businessUnit,
             "agentOptions":   agentOptionsString,
             "updateSchedule": true,
             "updateOptions":  false
         };
-        this.dataService.saveAgentsInfo(params)
-            .then(result => result.data)
-            .then(data => {
+        this.optionsService.saveAgentsInfo(params)
+            .subscribe(data => {
                 if (data.message) {
                     this.showWarningMessage(data.message);
                 } else {
                     this.domain.recordEdited = false;
-                    this.domain.agentData = data.agentInfo ? data.agentInfo : [];
+                    this.domain.agentData = data.agentInfo ? data.agentInfo : {};
                     this.interfaceAgentOptionsData = lodash.cloneDeep(lodash.get(this.domain.agentData, 'agentOptions.poDetailOptionsData', {}));
                     this.queryData = lodash.cloneDeep(this.domain.agentData);
                 }
             });
+    }
+
+    checkBoxValueChange() {
+       if(!this.checkBoxValueChangeAfterNavigation) {
+           this.valueChanged();
+       }
+       this.prevValue = this.interfaceAgentOptionsData.ReprocessRouteCode;
+       this.checkBoxValueChangeAfterNavigation = false;
     }
 
 }

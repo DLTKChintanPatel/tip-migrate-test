@@ -1,12 +1,13 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
-import angular from "angular";
 import lodash from "lodash";
 import { GEmailMsgWeb } from "src/sm_client/app/common/dataservice/domain/gEmailMsgWeb.model";
+import { TEmailOptions } from "src/sm_client/app/common/dataservice/domain/tEmailOptions.model";
 import { AgentInfoDTO } from "src/sm_client/app/common/dataservice/dto/agentInfoDTO.model";
 import { AgentsInfoRequestDTO } from "src/sm_client/app/common/dataservice/dto/agentsInfoRequestDTO.model";
 import { EmailMsgRequestDTO } from "src/sm_client/app/common/dataservice/dto/emailMsgRequestDTO.model";
 import { ResendErroredEmailRequest } from "src/sm_client/app/common/dataservice/dto/resendErroredEmailRequest.model";
 import { UpdateAgentStatusViewRequestDTO } from "src/sm_client/app/common/dataservice/dto/updateAgentStatusViewRequestDTO.model";
+import { CleanUpEvents, StateTransitionInfo } from "src/sm_client/app/components/baseComponent.controller";
 import { GRID_CONTAINERS_GENERIC_NAMES } from "src/sm_client/app/components/common/enums-angular";
 import { LoginIdFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.component";
 import { GridComponent } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
@@ -20,9 +21,7 @@ import { BusinessUnitSetupDomain } from "../../../businessUnitSetup.domain";
 import { BusinessUnitEmailIntegrationDomain } from "../businessUnitEmailIntegration.domain";
 import { BusinessUnitEmailIntegrationCommonController } from "../businessUnitEmailIntegrationCommon.controller";
 import { EmailIntegrationEventViewerService } from "./emailIntegrationEventViewer.service";
-
-
-
+import $log from 'hlog';
 
 
 @Component({
@@ -34,9 +33,9 @@ implements OnInit, AfterViewInit, OnDestroy {
 
     recordEdited: boolean;
     queryData: AgentInfoDTO;
-    TEmailOptions: any;
+    TEmailOptions: TEmailOptions;
     agentInfoListEmail: AgentInfoDTO;
-    OriginalTEmailOptions: any;
+    OriginalTEmailOptions: TEmailOptions;
     agentServerList: string[];
     eventViewerEmailRecords: GEmailMsgWeb[];
     modalMessageText: string;
@@ -82,13 +81,6 @@ implements OnInit, AfterViewInit, OnDestroy {
             this.getEmailMsg();
         });
 
-        // this.subscribeToEventQueueService(this.businessSetupDomain,  '$stateChangeStart', function ( event, toState, toParams, fromState, fromParams ) {
-        //     if (self.recordEdited) {
-        //         event.preventDefault();
-        //         self.scope.$emit("SET_WARNING_MESS", self.vari[0].SAVE_DATA_WARNING);
-        //         angular.element('#warningMess').modal('show');
-        //     }
-        // } ); to do
 
         this.getAgentDetailForEmail();
         this.getAgentServerList();
@@ -98,7 +90,7 @@ implements OnInit, AfterViewInit, OnDestroy {
 
         this.gridHelper = new GridHelper(this.tipSharedService.dataService, this.eventViewerEmailRecordGridContainer,
            this.eventViewerEmailRecordGenericName, this.gridComponent.getGridInstance() );
-        this.eventViewerEmailRecordGridConfig = this.getEventViewerEmailRecordGridConfig(this);
+        this.eventViewerEmailRecordGridConfig = this.getEventViewerEmailRecordGridConfig();
 
         
     }
@@ -181,10 +173,8 @@ implements OnInit, AfterViewInit, OnDestroy {
         });
     }
 
-    getEventViewerEmailRecordGridConfig(self) {
-        if (!self) {
-            self = this;
-        }
+    getEventViewerEmailRecordGridConfig() {
+
         let gridConfig = GridComponent.getGridDefaultConfig(this.eventViewerEmailRecordGridContainer);
         gridConfig.columns = this.emailIntegrationEventViewerService.getEventViewerEmailRecordColumns(this.vari[0]);
         gridConfig.columnAutoWidth = true;
@@ -255,6 +245,26 @@ implements OnInit, AfterViewInit, OnDestroy {
       
         this.TEmailOptions.AdminLoginId = rows[0].loginId;
         this.valueChanged();
+    }
+
+    cleanup(eventType: CleanUpEvents, transitionInfo?: StateTransitionInfo) {
+        $log.info("cleanup eventType =" + eventType);
+        switch (eventType) {
+            case "stateChange":
+                super.cleanup()
+                $log.info("goingtostate=", transitionInfo.goingToState);
+                if (this.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
+                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    this.tipSharedService.messageDialogBoxAngularService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    return false;
+                }
+                break;
+            case "unloadHandler":
+            case "tip:logout":
+                super.cleanup(eventType);
+                break;
+        }
+        return true;
     }
 
 

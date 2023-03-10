@@ -6,7 +6,7 @@ import { UpdateAgentStatusViewRequestDTO } from "src/sm_client/app/common/datase
 import { LoginIdFindFormComponent, LoginIdFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.component";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import { objectIsEmpty } from "src/sm_client/app/utils/objectUtils";
+import { isNullOrEmpty, objectIsEmpty } from "src/sm_client/app/utils/objectUtils";
 import { BusinessUnitSetupDomain } from "../../../businessUnitSetup.domain";
 import { BusinessUnitLaborDataSyncDomain } from "../businessUnitLaborDataSync.domain";
 import { BusinessUnitLaborDataSyncService } from "../businessUnitLaborDataSync.service";
@@ -88,7 +88,7 @@ export class ScheduleComponent extends BusinessUnitLaborDataSyncCommonController
 
 
     setScheduleTime(): void {
-        if (this.interfaceAgentOptionsData.ScheduleInterval != '') {
+        if (isNullOrEmpty(this.interfaceAgentOptionsData.ScheduleInterval)) {
             let timeList = this.interfaceAgentOptionsData.ScheduleInterval.split(':');
             if (this.interfaceAgentOptionsData.ScheduleType == 'Daily') {
                 this.convertStringToTime(timeList.slice(0));

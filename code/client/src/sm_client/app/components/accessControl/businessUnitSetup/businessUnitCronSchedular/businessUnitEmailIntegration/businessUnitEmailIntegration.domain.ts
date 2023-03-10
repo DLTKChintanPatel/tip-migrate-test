@@ -1,13 +1,15 @@
 import { Injectable } from "@angular/core";
 import { EventQueueService } from "src/sm_client/app/appEvent/event.queue.service";
+import { AgentInfoDTO } from "src/sm_client/app/common/dataservice/dto/agentInfoDTO.model";
 
+type EventType = "INITIALIZE_ESCALATION_CRON";
 
 @Injectable({
    providedIn: 'root'
 })
-export class BusinessUnitEmailIntegrationDomain extends EventQueueService<any,any> implements DomainInterface {
+export class BusinessUnitEmailIntegrationDomain extends EventQueueService<EventType,any> implements DomainInterface {
 
-    agentData: any;
+    agentData: AgentInfoDTO;
     accessType: string;
 
     constructor() {

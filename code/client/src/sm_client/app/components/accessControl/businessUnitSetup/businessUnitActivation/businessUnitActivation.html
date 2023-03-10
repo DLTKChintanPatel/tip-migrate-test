@@ -657,7 +657,7 @@
 
 
 <tip-reassignee-find-form [lang]="vari[0]" *ngIf="reassigneeFindForm.componentLoaded" 
- (onOkClicked)="approvalGroupClickOk($event)" [approvalOnly]="approvalOnly" [fromModuleScreen]="fromModuleScreen" [parentScope]="thisContext"></tip-reassignee-find-form>
+ (onOkClicked)="approvalGroupClickOk($event)" [approvalOnly]="approvalOnly" [fromModuleScreen]="modalType" [parentScope]="thisContext"></tip-reassignee-find-form>
 
 <tip-notification-template-find-form [lang]="vari[0]" *ngIf="notificationTemplateFindForm.componentLoaded
 "  (onOkClicked)="notificationTemplateGridClickOK($event)"  [moduleType]="'SFE'" [templateDescriptionFromParent]="enums.SFE_ACTION_ITEM_EMAIL_TEMPLATE"  ></tip-notification-template-find-form>

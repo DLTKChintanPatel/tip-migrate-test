@@ -11,7 +11,6 @@ import { TipGridConfig } from "../../tipBasicComponents/grid/grid.types";
 import { GridComponent } from "../../tipBasicComponents/grid/grid.component";
 import { BaseRequestDTO } from "src/sm_client/app/common/dataservice/dto/baseRequestDTO.model";
 import { SaveOrUpdateBusinessUnitRequestDTO } from "src/sm_client/app/common/dataservice/dto/saveOrUpdateBusinessUnitRequestDTO.model";
-import { GBusinessUnit } from "src/sm_client/app/common/dataservice/domain/gBusinessUnit.model";
 import { GtType } from "src/sm_client/app/common/dataservice/domain/gtType.model";
 
 
@@ -140,12 +139,10 @@ export class BusinessUnitSetupCommonController extends BaseComponentController {
         let warningYesNoMessage = this.vari[0].CONFIRM_BU_DELETE;
         this.softWarningMessageClickYes = this.deleteRecord;
         this.softWarningMessageClickNo = null;
-        this.tipSharedService.messageDialogBoxAngularService.show(warningYesNoMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(res => {
+        this.tipSharedService.messageDialogBoxAngularService.show(warningYesNoMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(res => {
             if(res === this.enums.MESSAGE_DIALOG_BOX.YES) {
                 this.softWarningMessageClickYes();
-            } else {
-                this.softWarningMessageClickNo();
-            }
+            } 
         }); 
     
     }
@@ -319,8 +316,8 @@ export class BusinessUnitSetupCommonController extends BaseComponentController {
     validateCreateBu() {
         if (this.addBusinessUnit.businessUnit != null && this.addBusinessUnit.businessUnit != "") {
             if (this.addBusinessUnit.buType == "CHILD" && this.addBusinessUnit.parentBu == "") {
-                // this.buscope.$emit("SET_WARNING_MESS", this.vari[0].A_PARENT_BUSINESS_UNIT_MUST_BE_ACTIVATE_AND_MUST_BE_FLAGGED_AS_A_MASTER_BU);
-                // angular.element('#warningMess').modal('show'); to do
+                let warningMessage = this.vari[0].PLEASE_ENTER_A_BUSINESS_UNIT_BEFORE_CONTINUING;
+                this.tipSharedService.messageDialogBoxAngularService.show(warningMessage,this.enums.MESSAGE_DIALOG_BOX.OK);
             } else if (this.addBusinessUnit.buType != "MASTER") {
                 hideModal("#buCreateModal");
                 this.selectToolType();
@@ -329,8 +326,8 @@ export class BusinessUnitSetupCommonController extends BaseComponentController {
                 this.createBusinessUnit();
             }
         } else {
-            // this.buscope.$emit("SET_WARNING_MESS", this.vari[0].PLEASE_ENTER_A_BUSINESS_UNIT_BEFORE_CONTINUING);
-            // angular.element('#warningMess').modal('show'); // to do
+            let warningMessage = this.vari[0].PLEASE_ENTER_A_BUSINESS_UNIT_BEFORE_CONTINUING;
+            this.tipSharedService.messageDialogBoxAngularService.show(warningMessage,this.enums.MESSAGE_DIALOG_BOX.OK);
         }
     }
 
@@ -364,7 +361,7 @@ export class BusinessUnitSetupCommonController extends BaseComponentController {
         gridConfig.columns = this.businessUnitSetupService.getGtGridColumns( this.vari[0] );
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
-        // gridConfig.columnMinWidth = 200; // to do
+        gridConfig.columnMinWidth = 200; 
         gridConfig.editing = {
             "mode": 'row'
         };

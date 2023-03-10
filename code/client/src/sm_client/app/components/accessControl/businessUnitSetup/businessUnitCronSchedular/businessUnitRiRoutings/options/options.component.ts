@@ -1,6 +1,6 @@
-import { Component, OnInit, AfterViewInit, OnDestroy } from "@angular/core";
-import angular from "angular";
+import { Component, OnInit, OnDestroy } from "@angular/core";
 import lodash from "lodash";
+import { TRIRoutingsOptions } from "src/sm_client/app/common/dataservice/domain/tRIRoutingsOptions.model";
 import { UpdateAgentStatusViewRequestDTO } from "src/sm_client/app/common/dataservice/dto/updateAgentStatusViewRequestDTO.model";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { hideModal, showModal } from "src/sm_client/app/utils/htmlComponentUtils";
@@ -19,9 +19,9 @@ import { OptionsService } from "./options.service";
 })
 export class OptionsComponent extends BusinessUnitRiRoutingsCommonController implements OnInit, OnDestroy {
 
-    interfaceAgentOptionsData: any;
-    queryData: any;
-    TRIRoutingsOptions: any;
+    interfaceAgentOptionsData: TRIRoutingsOptions;
+    queryData: ExtTRIRoutingsOptions;
+    TRIRoutingsOptions: TRIRoutingsOptions;
     interfaceDBType: string[];
 
     constructor(private optionsService: OptionsService, businessUnitRiRoutingsService: BusinessUnitRiRoutingsService,
@@ -109,7 +109,7 @@ export class OptionsComponent extends BusinessUnitRiRoutingsCommonController imp
         if (this.queryData.HostProfileName) {
             this.TRIRoutingsOptions.HostProfileName = this.queryData.HostProfileName;
         }
-        agentOptionsJson["TRIRoutingsOptions.Data"] = angular.copy(this.TRIRoutingsOptions);
+        agentOptionsJson["TRIRoutingsOptions.Data"] = lodash.cloneDeep(this.TRIRoutingsOptions);
         let agentOptionsString = JSON.stringify(agentOptionsJson);
 
         let params: UpdateAgentStatusViewRequestDTO = {
@@ -133,4 +133,9 @@ export class OptionsComponent extends BusinessUnitRiRoutingsCommonController imp
                 }
             });
     }
+}
+
+
+interface ExtTRIRoutingsOptions extends TRIRoutingsOptions {
+    SchemaPassword?: string
 }

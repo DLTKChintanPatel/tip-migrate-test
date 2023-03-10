@@ -16,6 +16,7 @@
     [wordWrapEnabled]="gridConfig.wordWrapEnabled"
     [showBorders]="gridConfig.showBorders"
     [keyExpr]="gridConfig.keyExpr"
+    [columnMinWidth]="gridConfig.columnMinWidth"
     [remoteOperations]="gridConfig.remoteOperations"
     (onCellClick)="gridConfig.onCellClick && gridConfig.onCellClick($event)"
     (onContextMenuPreparing)="gridConfig.onContextMenuPreparing && gridConfig.onContextMenuPreparing($event)"
@@ -73,7 +74,7 @@
         [showCheckBoxesMode]="getShowCheckBoxesMode()">
     </dxo-selection>
 
-    <dxo-paging *ngIf="gridConfig.paging" [enabled]="gridConfig.paging.enabled">
+    <dxo-paging *ngIf="gridConfig.paging" [pageSize]="gridConfig.paging.pageSize" [enabled]="gridConfig.paging.enabled">
     </dxo-paging>
 
     <dxo-scrolling *ngIf="gridConfig.scrolling" [mode]="gridConfig.scrolling.mode"
@@ -94,7 +95,7 @@
     [displayMode]="gridConfig.pager.displayMode"
     [showPageSizeSelector]="gridConfig.pager.showPageSizeSelector"
     [showInfo]="gridConfig.pager.showInfo"
-    [showNavigationButtons]="gridConfig.pager.showNavButtons"
+    [showNavigationButtons]="gridConfig.pager.showNavigationButtons"
   >
   </dxo-pager>
     <!-- <dxi-column *ngFor="let item of gridColumns" [alignment]="item.alignment"
