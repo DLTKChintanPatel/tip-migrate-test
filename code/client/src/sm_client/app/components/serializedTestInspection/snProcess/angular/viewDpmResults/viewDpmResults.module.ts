@@ -10,6 +10,7 @@ import { viewDpmResultsState } from './viewDpmResults.state';
 import { GenericCodeMaintenanceModule } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.module";
 import { GenericCodeMaintenanceHeaderButtonRowModule } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.module";
 import { GenericCodeMaintenanceTabsModule } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.module";
+import { ViewDpmResultsIpRecordModule } from "./viewDpmResultsIpRecord/viewDpmResultsIpRecord.module";
 @NgModule({
   imports: [
     CommonModule,
@@ -23,7 +24,8 @@ import { GenericCodeMaintenanceTabsModule } from "src/sm_client/app/components/c
     ViewDpmResultsFormViewModule,
     GenericCodeMaintenanceModule,
     GenericCodeMaintenanceHeaderButtonRowModule,
-    GenericCodeMaintenanceTabsModule
+    GenericCodeMaintenanceTabsModule,
+    ViewDpmResultsIpRecordModule
   ],
   declarations: [ ViewDpmResults ],
   entryComponents: []

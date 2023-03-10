@@ -44,6 +44,12 @@ export class ViewDpmResultsDomain extends EventQueueService<ViewDpmResultsDomain
         // Returns tab list of 3 tabs - Query, List, Form View - Check method info
         // In case your tabs are different add to the default list or prepare your own list.
         this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("app.viewdpmresults");
+        let additionalTab = {
+            "name":   "ipRecord",
+            "url":    "app.viewdpmresults.viewdpmresultsiprecord",
+            "title":  "INSPECTION"
+        };
+        this.tabInfoList.push(additionalTab);
         this.clear();
     }
 

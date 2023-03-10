@@ -2344,6 +2344,8 @@ import { SecGrpToAmTypeRelResponseDTO } from './dto/secGrpToAmTypeRelResponseDTO
 import { SecGrpToAmTypeRelSaveRequestDTO } from './dto/secGrpToAmTypeRelSaveRequestDTO.model';
 import { ViewDPMResultsQueryRequestDTO } from './dto/viewDPMResultsQueryRequestDTO.model';
 import { ViewDpmResultsQueryResponseDTO } from './dto/viewDpmResultsQueryResponseDTO.model';
+import { IpRecordListResponseDTO } from './dto/ipRecordListResponseDTO.model';
+import { IpRecordsByDpmSnRequestDTO } from './dto/ipRecordsByDpmSnRequestDTO.model';
 
 
 const HTTP = new WeakMap();
@@ -10152,6 +10154,10 @@ export class AngularDataService {
 
     getViewDpmResultsQueryResult(params: ViewDPMResultsQueryRequestDTO) {
         return this.doPut<ViewDpmResultsQueryResponseDTO>('sn/viewDpmResultsQuery', params);
+    }
+
+    getInspectionRecordsList(params: IpRecordsByDpmSnRequestDTO) {
+        return this.doPut<IpRecordListResponseDTO>('sn/getIpRecordsByDpmSn', params);
     }
 }
 

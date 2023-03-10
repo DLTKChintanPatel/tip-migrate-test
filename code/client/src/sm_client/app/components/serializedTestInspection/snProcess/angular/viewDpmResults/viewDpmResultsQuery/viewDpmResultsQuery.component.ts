@@ -166,7 +166,7 @@ export class ViewDpmResultsQuery extends BaseComponentController implements OnIn
         }
     }
 
-    openPartGroupFindFormModal() {
+    openPartGroupFindFormModal() { //TODO
         this.partGroupFindFormComponent.loadComponent().then(component => {
             component.showFindForm(true);
         });
