@@ -2372,6 +2372,16 @@ import { ReprocessForAutomationReqDTO } from './dto/reprocessForAutomationReqDTO
 import { ReprocessForAutomationRespDTO } from './dto/reprocessForAutomationRespDTO.model';
 import { RiMassReassignRequestDTO } from './dto/riMassReassignRequestDTO.model';
 import { RiMassReassignResponseDTO } from './dto/riMassReassignResponseDTO.model';
+import { RiFaiRequestDTO } from './dto/riFaiRequestDTO.model';
+import { RiFaiResultDTO } from './dto/riFaiResultDTO.model';
+import { ManufacturerRequestDTO } from './dto/manufacturerRequestDTO.model';
+import { SubtierSupplierListResponseDTO } from './dto/subtierSupplierListResponseDTO.model';
+import { SupplierListRequestDTO } from './dto/supplierListRequestDTO.model';
+import { RiResultSerialLabelGenerateRequestDTO } from './dto/riResultSerialLabelGenerateRequestDTO.model';
+import { RiNcHistoryRequestDTO } from './dto/riNcHistoryRequestDTO.model';
+import { RiNcHistoryResponseDTO } from './dto/riNcHistoryResponseDTO.model';
+import { SelectSiRecordResponseDTO } from './dto/selectSiRecordResponseDTO.model';
+import { SelectSiRecordRequestDTO } from './dto/selectSiRecordRequestDTO.model';
 
 
 const HTTP = new WeakMap();
@@ -10259,5 +10269,38 @@ export class AngularDataService {
     massReassignRi(params: RiMassReassignRequestDTO) {
         return this.doPut<RiMassReassignResponseDTO>('ri/massReassign', params);
     }
+
+
+    queryRiFai(params: RiFaiRequestDTO) {
+        return this.doPut<RiFaiResultDTO>('ri/queryRiFai', params);
+    }
+
+    riRecordsinRange(params: RiFaiRequestDTO) {
+        return this.doPut<SuccessDTO>('ri/queryRecordsInRange', params);
+    }
+
+    getManufacturer(params: ManufacturerRequestDTO, hideLoadPanel = false) {
+        return this.doPut<ManufacturerUpdateResponseDTO>('cm/getManufacturer', params, hideLoadPanel);
+    }
+
+    getSupplierSubtiersList(request: SupplierListRequestDTO) {
+        return this.doPut<SubtierSupplierListResponseDTO>('supplierMaster/getSubtierSuppliersList', request);
+    }
+
+    downloadRiLabel(params: RiResultSerialLabelGenerateRequestDTO) {
+        //TODO
+       // return this.doPut<ResponseEntity<byte[]>>("ri/downloadLabel", params, undefined, { "responseType": "arraybuffer" });
+    }
+
+    riGetRiNcHistory(params: RiNcHistoryRequestDTO) {
+        return this.doPut<RiNcHistoryResponseDTO>('ri/getRiNcHistory', params);
+    }
+
+    getSiRecordsByPOWithRemainingQty(params: SelectSiRecordRequestDTO) {
+        return this.doPut<SelectSiRecordResponseDTO>('ri/getSiRecordsByPOWithRemainingQty', params);
+    }
+
+
+
 }
 

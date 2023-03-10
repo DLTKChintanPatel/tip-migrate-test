@@ -9,6 +9,7 @@ import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedC
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
 import { isNullOrEmpty, isNullOrEmptyString } from 'src/sm_client/app/utils/objectUtils';
+import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 import { uiLayoutUtils } from 'src/sm_client/app/utils/uiLayoutUtils';
 
 import { FactoryFindFormComponent } from '../../../common/findFormAngular/factoryFindForm/factoryFindForm.component';
@@ -141,9 +142,6 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
     initUISortingOptions() {
         let self = this;
         this.sortableOptionsCriticalView = {
-           // "connectWith": '#RIInitiationParentId .tipitem',
-            //'ui-floating': true,
-           // "helper":      'clone',
             "receive":     () => {
                 this.receiving = true;
             },
@@ -174,12 +172,11 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
             let params: any = {};
             params.risn = this.domain.currentSelectedRI.risn;
             params.businessUnit = this.userData.businessUnit;
-            promise = this.dataService.getRIIdent(params).then(result => {
-                let data = result.data;
+            promise = this.riInitiationService.getRIIdent(params).subscribe(result => {
+                let data: any = result;
                 $log.info("getRIIdent results: ", data);
                 if (data.message) {
                     this.warningMessage = this.getVariMessage(data.message);
-                    //angular.element('#warningMessRiIdent').modal('show');
                     this.tipSharedService.messageDialogBoxAngularService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     data.riRecord.dateInsp = data.riRecord.dateInsp ? new Date(data.riRecord.dateInsp) : null;
@@ -271,8 +268,8 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
             "includeMbu":                this.userData.businessUnitObj && this.userData.businessUnitObj.controlInspectionsAtMbu && this.userData.businessUnitObj.controlInspectionsAtMbu == 'T' ? true : false,
             "filterWithFirstRcptKeyRel": true
         };
-        let faiPromise = this.dataService.queryRiFai(params).then( result => {
-            riFaiList = result.data.riFaiList;
+        let faiPromise = this.riInitiationService.queryRiFai(params).subscribe( result => {
+            riFaiList = result.riFaiList;
             let first = true;
             for (let fai of riFaiList) {
                 if (first) {
@@ -298,8 +295,8 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
             $log.info("refDate: ", refDate);
 
             params.dateCompleted = dateToFrmtDate(refDate);
-            regPromise = this.dataService.riRecordsinRange(params).then( result => {
-                hasReg = result.data.success;
+            regPromise = this.riInitiationService.riRecordsinRange(params).subscribe( result => {
+                hasReg = result.success;
             });
             proms.push(regPromise);
         }
@@ -362,14 +359,11 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
             });
         }
         uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(self.criticalView);
-
-        // let checkIfFirstReceiptPromise = self.checkIfFirstReceipt();
-        // Promise.all([ checkIfFirstReceiptPromise ]).then(() => {
         let params1 = {
             "businessUnit": self.domain.currentSelectedRI.businessUnit ? self.domain.currentSelectedRI.businessUnit : self.userData.businessUnit,
             "partNumber":   self.domain.currentSelectedRI.partNumber
         };
-        self.dataService.getItemMaster(params1).then(result => result.data).then(data1 => {
+        firstValueFrom(self.riInitiationService.getItemMaster(params1)).then(result => result).then(data1 => {
             if (data1.message) {
                 self.tipSharedService.messageDialogBoxAngularService.show(data1.message, self.enums.MESSAGE_DIALOG_BOX.OK);
             } else if (self.domain.riSetup.deactivateFaiForCots == 'T' && data1.itemMaster.cotsItem == 'T' && !this.isSourceInspRecord()) {
@@ -434,7 +428,6 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
             this.savedManufacturer = this.domain.currentSelectedRI.manufacturer;
             this.oldIitype = this.inspectionParams.iitype;
             this.modalHeader = this.vari[0][this.headerList[this.inspectionParams.iitype]];
-            // this.inspectionTypeChanged();
         }
     }
 
@@ -443,7 +436,7 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
             "businessUnit": this.userData.businessUnit,
             "manufacturer": this.inspectionParams.manufacturer
         };
-        return this.dataService.getManufacturer(params, true).then(result => result.data).then(data => {
+        return firstValueFrom(this.riInitiationService.getManufacturer(params, true)).then(result => result).then(data => {
             let manufacturer = this.inspectionParams.manufacturer;
             let manufacturerDesc = null;
             if (data.manufacturer) {
@@ -656,8 +649,8 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
                 "businessUnit": this.userData.businessUnit,
                 "supplier":     this.inspectionParams.supplier
             };
-            this.dataService.getSupplierName(params).then(data => {
-                this.inspectionParams.siteCodeList = data.data.siteCodeList ? data.data.siteCodeList : [];
+            this.riInitiationService.getSupplierName(params).subscribe(data => {
+                this.inspectionParams.siteCodeList = data.siteCodeList ? data.siteCodeList : [];
                 if (this.inspectionParams.siteCodeList && this.inspectionParams.siteCode && this.inspectionParams.siteCodeList.indexOf(this.inspectionParams.siteCode) < 0) {
                     this.inspectionParams.siteCode = "";
                 }
@@ -753,7 +746,6 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
     }
 
     supplierDrillDownOpen() {
-        // TODO: replace UNKNOWN with the correct value
         this.showInfoDrilldownFrom(this.inspectionParams.supplier, this.vari[0].SUPPLIER, this.enums.INFO_DRILLDOWN_TYPE.UNKNOWN);
     }
 
@@ -795,8 +787,9 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
 
     openRITraceabilityModal() {
         if (this.isEligibleToOpenTraceabilityModal()) {
-            //TODO: should be implement.
-            //openRITraceabilityModal(true, { "parentscope": this, "saveevent": 'updateTransactList' });
+            //TODO add after testing traceable modal.
+           // openRITraceabilityModal(true, { "parentscope": this, "saveevent": 'updateTransactList' });
+           openRITraceabilityModal(true);
         } else {
             this.tipSharedService.messageDialogBoxAngularService.show(this.getVariMessage("TRACEABLE_ELEMENTS_CANNOT_BE_ADDED_WITH_ONLY_PARTIAL_SERIAL_NUMBER_ASSIGNMENT"), this.enums.MESSAGE_DIALOG_BOX.OK);
         }
@@ -811,6 +804,7 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
 
     openRIAssociatedSubTierModal() {
         if (this.domain.riAssociatedSubTierSuppliersGridData && this.domain.riAssociatedSubTierSuppliersGridData.length > 0) {
+            
             this.openRiAssociatedSubTierSuppliersModal();
             return;
         }
@@ -820,12 +814,12 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
             "supplierNumber": this.domain.currentSelectedRI.supplier,
             "siteCode":       this.domain.currentSelectedRI.siteCode
         };
-        this.dataService.getSupplierSubtiersList(associatedSubtiersRequestDTO)
-            .then(data => {
-                if (data.data.message) {
-                    this.tipSharedService.messageDialogBoxAngularService.show(data.data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+        this.riInitiationService.getSupplierSubtiersList(associatedSubtiersRequestDTO)
+            .subscribe(data => {
+                if (data.message) {
+                    this.tipSharedService.messageDialogBoxAngularService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    this.domain.riAssociatedSubTierSuppliersGridData = data.data.subtiers ? data.data.subtiers : [];
+                    this.domain.riAssociatedSubTierSuppliersGridData = data.subtiers ? data.subtiers : [];
                     this.openRiAssociatedSubTierSuppliersModal();
                 }
             });
@@ -834,11 +828,11 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
     openRiAssociatedSubTierSuppliersModal() {
         this.domain.associatedSubtiersIndices = [];
         ($(this.riinitiationmodal.nativeElement) as any).modal('hide');
+        //TODO: migrate after RIAssociatedSubTierSuppliersListingModal testing.
         openRIAssociatedSubTierSuppliersListingModal('RIInitiation');
     }
 
     RIAssociatedSubTierSuppliersClickCancel() {
-        //angular.element('#riinitiationmodal').modal('show');
         ($(this.riinitiationmodal.nativeElement) as any).modal('show');
     }
 
