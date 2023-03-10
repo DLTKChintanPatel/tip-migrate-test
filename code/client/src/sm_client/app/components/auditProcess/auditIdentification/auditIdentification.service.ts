@@ -14,6 +14,7 @@ import { CustomElementGetRequestDTO } from "src/sm_client/app/common/dataservice
 import { EnableCustomDataCaptureRequestDTO } from "src/sm_client/app/common/dataservice/dto/enableCustomDataCaptureRequestDTO.model";
 import { SupplierNameRequestDTO } from "src/sm_client/app/common/dataservice/dto/supplierNameRequestDTO.model";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+import { PortalRequestDTO } from "../../../common/dataservice/dto/portalRequestDTO.model";
 import { TipGridColumn } from "../../tipBasicComponents/grid/grid.types";
 import { FindFormProjectListRequestDTO } from './../../../common/dataservice/dto/findFormProjectListRequestDTO.model';
 import { ReassignAuditRequestDTO } from './../../../common/dataservice/dto/reassignAuditRequestDTO.model';
@@ -135,6 +136,10 @@ export class AuditIdentificationService {
 
     getProjectList(params: FindFormProjectListRequestDTO) {
         return this.angularDataService.getProjectList(params);
+    }
+
+    validateDocumentReassignmentUser(request: PortalRequestDTO) {
+        return this.angularDataService.validateDocumentReassignmentUser(request);
     }
 
     getProcessCodeListGridColumns(lang): TipGridColumn[] {

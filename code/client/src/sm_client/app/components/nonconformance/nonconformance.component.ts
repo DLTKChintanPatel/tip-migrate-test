@@ -164,7 +164,9 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
     currentSelectedNcLetter: NcLineDDTO;
     ncDispInstAttachmentSettings: TipAttachmentSettings;
     ncDiscDescAttachmentSettings: TipAttachmentSettings;
-    ncTypeListGridHelper: GridHelper
+    ncTypeListGridHelper: GridHelper;
+    reassignmentSiteCode: string;
+    reassignmentSupplier: string;
 
     @ViewChild(TipDownloadFileComponent) tipDownloadFileComponent: TipDownloadFileComponent;
     @ViewChild(TipEmailReportComponent) tipEmailReportComponent: TipEmailReportComponent;
@@ -1293,7 +1295,8 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
             } else {
                 this.lockNc(this.domain.ncData.ncsn).then(data => {
                     if (this.domain.lockedNcsn == this.ncRecord.ncsn) {
-
+                        this.reassignmentSupplier = this.ncRecord.ncSupplier;
+                        this.reassignmentSiteCode = this.ncRecord.siteCode;
                         this.reassignFindFormSettings = {
                             fromModule: "NC",
                             parentType: this.ncType,
