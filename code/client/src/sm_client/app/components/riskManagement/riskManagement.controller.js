@@ -1692,6 +1692,8 @@ class RiskManagementController extends ComponentController {
         if (!this.isNullOrEmpty(rskRecord.rsksn)) {
             this.lockRsk(rskRecord.rsksn).then(() => {
                 if (this.getRecordLockedInCurrentSession() == rskRecord.rsksn) {
+                    this.reassignmentSupplier = rskRecord.rskSupplier;
+                    this.reassignmentSiteCode = rskRecord.siteCode;
                     let supplierRestObj = this.getRestrictSupplierParamInfoObj(this, rskRecord.rskSupplier, rskRecord.siteCode, true, true, true);
                     setTimeout(() => {
                         angular.element('#reassignModel').modal('show');
@@ -1708,26 +1710,46 @@ class RiskManagementController extends ComponentController {
             this.warningMessage = this.vari[0].SAME_WHO_RESP_REASSIGN_WARN;
             angular.element('#warningMessRsk').modal('show');
         } else if (!this.isNullOrEmpty(rskRecord.rsksn)) {
-            let params = {
-                "rsksn":               rskRecord.rsksn,
-                "businessUnit":        rskRecord.businessUnit,
-                "newRskWhoResp":       newWhoResp,
-                "ccLoginId":           ccLoginId ? ccLoginId : "",
-                "reassignCommentText": reassignComntText ? reassignComntText : null,
-                "conditions":          this.getListQueryConditions()
+            let validationParams = {
+                "businessUnit":               this.userData.businessUnit,
+                "loginId":                    newWhoResp,
+                "supplier":                   rskRecord.rskSupplier,
+                "siteCode":                   rskRecord.siteCode,
+                "activateSupplierBySiteCode": this.userData.activateSupplierBySiteCode
             };
-            this.riskManagementService.reassignRskRecord(params).then(data => {
-                if (data.message) {
-                    this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
-                } else if (data.rskData) {
-                    let message = this.getVariMessage('RSK_REASSIGNED_TO') + " " + data.rskData.rskRecord.rskWhoResp;
-                    this.showMessageBox(message, this.enums.MESSAGE_DIALOG_BOX.OK);
-                    this.domain.setRskData(data.rskData);
-                    this.domain.setSelectedListRow(data.rskData.rskRecord);
-                    this.domain.currentGridResults[this.domain.currentRskRecordIndex] = data.rskData.rskRecord;
-                    this.domain.setHeaderInfo(data.rskData.rskRecord);
+
+            this.dataService.validateDocumentReassignmentUser(validationParams).then( data => {
+                if ( data.data.message ) {
+                    this.warningMessage = data.data.message;
+                    angular.element('#warningMessRsk').modal('show');
+                    this.cancelReassignModal();
+                } else if (!data.data.valid) {
+                    this.warningMessage = this.vari[0].INVALID_REASSIGNMENT;
+                    angular.element('#warningMessRsk').modal('show');
+                    this.cancelReassignModal();
+                } else {
+                    let params = {
+                        "rsksn":               rskRecord.rsksn,
+                        "businessUnit":        rskRecord.businessUnit,
+                        "newRskWhoResp":       newWhoResp,
+                        "ccLoginId":           ccLoginId ? ccLoginId : "",
+                        "reassignCommentText": reassignComntText ? reassignComntText : null,
+                        "conditions":          this.getListQueryConditions()
+                    };
+                    this.riskManagementService.reassignRskRecord(params).then(data => {
+                        if (data.message) {
+                            this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                        } else if (data.rskData) {
+                            let message = this.getVariMessage('RSK_REASSIGNED_TO') + " " + data.rskData.rskRecord.rskWhoResp;
+                            this.showMessageBox(message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                            this.domain.setRskData(data.rskData);
+                            this.domain.setSelectedListRow(data.rskData.rskRecord);
+                            this.domain.currentGridResults[this.domain.currentRskRecordIndex] = data.rskData.rskRecord;
+                            this.domain.setHeaderInfo(data.rskData.rskRecord);
+                        }
+                        this.cancelReassignModal();
+                    });
                 }
-                this.cancelReassignModal();
             });
         } else {
             this.cancelReassignModal();

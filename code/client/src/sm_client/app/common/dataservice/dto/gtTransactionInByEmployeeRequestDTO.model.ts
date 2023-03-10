@@ -1,5 +1,6 @@
+import { BaseInterface } from "../domain/baseInterface.model";
 
-export interface GtTransactionInByEmployeeRequestDTO {
+export interface GtTransactionInByEmployeeRequestDTO extends BaseInterface {
     toolNum?: string;
     toolNumDesc?: string;
     testStationNum?: string;

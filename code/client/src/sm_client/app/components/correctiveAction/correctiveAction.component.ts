@@ -89,6 +89,8 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
     thisContext: any;
     loginIdRowIndex: any;
     loginIdRecords: any[];
+    reassignmentSiteCode: string;
+    reassignmentSupplier: string;
 
 	@ViewChild(TipInfoDrilldownComponent) set infoDrillDownInit(element: TipInfoDrilldownComponent) {
 		this.infoDrillDown = element;
@@ -511,6 +513,8 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
         if (!isNullOrEmpty(this.domain.selectedListRow.casn)) {
             this.lockCa(this.domain.selectedListRow.casn).then(data => {
                 if (this.domain.lockedSn == this.domain.selectedListRow.casn) {
+                    this.reassignmentSupplier = this.caRecord.caSupplier;
+                    this.reassignmentSiteCode = this.caRecord.siteCode; 
                     this.reassignFindFormSettings = {
                         fromModule: "CA",
                         parentType: this.caType,

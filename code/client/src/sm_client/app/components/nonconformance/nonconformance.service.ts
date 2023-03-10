@@ -41,6 +41,7 @@ import { GetUpperLevelForUpdateFromNcRequestDTO } from "../../common/dataservice
 import { UpdateTraceableConfigurationFromNcRequestDTO } from "../../common/dataservice/dto/updateTraceableConfigurationFromNcRequestDTO.model";
 import { NcBaseDTO } from "../../common/dataservice/dto/ncBaseDTO.model";
 import { NCTypeTaskPLanTemplateRequestDTO } from "../../common/dataservice/dto/nCTypeTaskPLanTemplateRequestDTO.model";
+import { PortalRequestDTO } from "../../common/dataservice/dto/portalRequestDTO.model";
 
 @Injectable({
     providedIn: "root"
@@ -227,6 +228,9 @@ export class NonconformanceService {
         return this.angularDataService.getNcTypeTaskPlanTemplates(request).pipe(map(result => result.body));
     }
 
+    validateDocumentReassignmentUser(request: PortalRequestDTO) {
+        return this.angularDataService.validateDocumentReassignmentUser(request);
+    }
 
     getNcSubscriptionGridColumns(lang): TipGridColumn[] {
         let columns: TipGridColumn[] = [
