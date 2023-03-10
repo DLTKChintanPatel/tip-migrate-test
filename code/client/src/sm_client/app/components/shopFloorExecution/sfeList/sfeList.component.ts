@@ -1351,15 +1351,14 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
         }
     }
 
-    navigateToInstruction(params) {
-        this.$state.go('app.shopfloorexecution.sfeinstructions', params);
+    navigateToInstruction(params: any): void {
+        this.tipSharedService.uiRouter.stateService.go("app.shopfloorexecution.sfeinstructions", params);
     }
-    
-    // TODO migration: How to get gridInstance
-    changeSelectedRow() {
-        let dataGrid = getGridInstance(this.domain.current.gridController);
+
+    changeSelectedRow(): void {
+        let dataGrid =  this.getDataGridBasedOnQueryType(this.domain.current.queryType);
         if (dataGrid) {
-            dataGrid.selectRows(this.domain.selectedWorkOrderData, false);
+            dataGrid.selectRows([this.domain.selectedWorkOrderData], false);
         }
 
         if (this.getQuickQueryEntry() && this.domain.current.gridData.length == 1) {
@@ -1369,7 +1368,7 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
         this.setQuickQueryEntry(false);
     }
 
-    populateWoToBatchData() {
+    populateWoToBatchData(): void {
         this.domain.workOrderHasBatch = new Map();
         this.domain.completeGroupListingData = [];
         if (this.domain.current.woBatches) {
@@ -1378,7 +1377,8 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
     }
 
     formatConditionsUpdated(e: ConditionFormatEvent) {
-        //TODO: CHinmoy: Need to refresh the datagrid
+        let dataGrid = this.getDataGridBasedOnQueryType(this.domain.current.queryType);
+        dataGrid.refresh();
     }
 
     onQueryPopUpReady(val: TipBooleanType[]) {

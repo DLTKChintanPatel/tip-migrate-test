@@ -6,7 +6,7 @@ import lodash from "lodash";
 import $log from 'hlog';
 import { SfeClock } from "../../common/dataservice/domain/sfeClock.model";
 import { TipQaUiElement } from "../tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
-import { SfeListInfo, ListQueryType, ShopFloorWorkOrderStep, ShopFloorOperationInfo, ShopFloorWorkOrderItem, GroupManagementCompletionStatus, TimeLapseGridFetchInfo, OpCritRequiredToolsExtended , ShopDataInfoType, SfeCustomElementsInfo} from "./shopFloorExecution.types";
+import { SfeListInfo, ListQueryType, ShopFloorWorkOrderStep, ShopFloorOperationInfo, ShopFloorWorkOrderItem, GroupManagementCompletionStatus, TimeLapseGridFetchInfo, OpCritRequiredToolsExtended , ShopDataInfoType, SfeCustomElementsInfo, SfeTipQaUiElement} from "./shopFloorExecution.types";
 import { BasicDropdownElement } from "../../types/tipBasicTypes";
 import { TipGridDataSource } from "../tipBasicComponents/grid/gridDataSource.util";
 import { GridHelper } from "../tipBasicComponents/grid/gridHelper.util";
@@ -47,10 +47,11 @@ import { SnCustomData } from "../../common/dataservice/domain/snCustomData.model
 import { GOperation } from "../../common/dataservice/domain/gOperation.model";
 import { GWorkOrderOperationSteps } from "../../common/dataservice/domain/gWorkOrderOperationSteps.model";
 import { SnBomLower } from "../../common/dataservice/domain/snBomLower.model";
+import DataSource from "devextreme/data/data_source";
 
 
 export type DmDomainEvents = "PROCESS_DM" | "BATCH_LOCKED" | "OP_STEP_READONLY_LOGIC_CHANGED" | "LOAD_OPERATIONS" | "GROUP_MANAGEMENT_MODAL_CLOSED"
-    | "LAUNCH_GROUP_MANAGEMENT" | "BATCH_RECORD_CANCELED"  | "SFE_RECORD_CHANGED" | "OPERATION_CHANGED" | "BATCH_NUMBER_UPDATE";
+      | "CHECK_OP_VALIDATION" | "LAUNCH_GROUP_MANAGEMENT" | "BATCH_RECORD_CANCELED"  | "SFE_RECORD_CHANGED" | "OPERATION_CHANGED" | "BATCH_NUMBER_UPDATE";
 
 const TIC: WeakMap<any, any> = new WeakMap();
 
@@ -125,7 +126,7 @@ export class ShopFloorExecutionDomain extends EventQueueService<DmDomainEvents,a
     isAllocateSerialModalOpenFromAddButton: boolean;
     isFromSfeInstruction: boolean;
     minStepSnMap: any;
-    customInstViewNBatchInfoDeferredForSingleQtyWo: any;
+    customInstViewNBatchInfoDeferredForSingleQtyWo: () => SfeTipQaUiElement[];
     completionsStepSnFetchPromises: Map<string, Promise<number>>;
     operationNotes: any;
     userHasSkill: boolean;
@@ -188,7 +189,7 @@ export class ShopFloorExecutionDomain extends EventQueueService<DmDomainEvents,a
     headerOrderQuantity: number;
     headerPartNumber: string;
     clockStatePromise: Promise<void>;
-    assignedSerialNumbers: any[];
+    assignedSerialNumbers: string[];
     stepsToDisable: any[];
     opGridDataSource: TipGridDataSource<ShopFloorWorkOrderStep>;
     opGridHelper: GridHelper;
@@ -334,6 +335,7 @@ export class ShopFloorExecutionDomain extends EventQueueService<DmDomainEvents,a
     sfeGroupListingGridHelper: GridHelper;
     sfeGroupManagementWoGridHelper: GridHelper;
     woBOMGridHelper: GridHelper;
+    sfeOperationsGridHelper: GridHelper;
 
     itemMasterControlFindFormComponent = new LazyLoadedChildHelper<ItemMasterControlFindFormComponent>();
     workOrderFindFormComponent = new LazyLoadedChildHelper<WorkOrderFindFormComponent>();
@@ -350,6 +352,9 @@ export class ShopFloorExecutionDomain extends EventQueueService<DmDomainEvents,a
     reassignFindFormSettings: any;
 
     allAttachmentBarComponents: TipAttachmentBarComponent[];
+    opMapSource: DataSource;
+    preventOpStepSelectionChangeDueToLinkedNCInProgress: boolean;
+    serialNumbersClickOK: Function;
 
     constructor() {
         super();

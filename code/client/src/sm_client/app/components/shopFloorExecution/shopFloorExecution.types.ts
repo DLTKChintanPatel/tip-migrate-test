@@ -27,6 +27,8 @@ import { CustomElementDTO } from "../../common/dataservice/dto/customElementDTO.
 import { GridComponent } from "../tipBasicComponents/grid/grid.component";
 import { GWorkOrderOperationSteps } from "../../common/dataservice/domain/gWorkOrderOperationSteps.model";
 import { GWorkOrders } from "../../common/dataservice/domain/gWorkOrders.model";
+import { WOIPRecordsDTO } from "../../common/dataservice/dto/wOIPRecordsDTO.model";
+import { WOTIRecordsDTO } from "../../common/dataservice/dto/wOTIRecordsDTO.model";
 
 export type SfeListInfo<T> = {
     "queryType"?: string,
@@ -144,6 +146,20 @@ export type ValidateToolNumberPromiseType = {
     message: string;
     askToContinue: boolean;
     toolNumDesc: string;
+}
+
+export interface WOIPRecordsExtendedDTO extends WOIPRecordsDTO {
+    linkedNC?: boolean;
+}
+
+export interface WOTIRecordsExtendedDTO extends WOTIRecordsDTO {
+    linkedNC?: boolean;
+}
+
+export type ToolNumberEntryType = {
+    toolNum: string,
+    toolNumDesc: string,
+    toolBeingValidated: boolean
 }
 
 export type SfeSnCustomElementDataDTO = SnCustomElementDataDTO & {
