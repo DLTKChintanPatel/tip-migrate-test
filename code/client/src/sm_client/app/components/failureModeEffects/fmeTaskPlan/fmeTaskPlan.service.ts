@@ -124,32 +124,6 @@ export class FmeTaskPlanService {
                         $(columnHeader).append(lang.FAILURE_MODE);
                     }
                 },
-                // "cellTemplate": (container, options) => {
-                //     if (options.data.failureMode) {
-                //         container.append(`${options.data.failureMode} `);
-                //     }
-                //     if (!self.isScreenReadOnly()) {
-                //         container.append($compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openFailureModeFindForm(${options.rowIndex})"></i>`)($scope));
-                //     }
-                // },
-                // "editCellTemplate": (cellElement, options) => {
-                //     $('<div>')
-                //         .appendTo(cellElement)
-                //         .dxTextBox({
-                //             "value":          options.data.failureMode,
-                //             "maxLength":      255,
-                //             "onValueChanged": (e) => {
-                //                 options.setValue(e.value);
-                //             }
-                //         });
-                //     if (!self.isScreenReadOnly()) {
-                //         let template = "";
-                //         template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback"
-                //             style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openFailureModeFindForm(${options.rowIndex})">`;
-                //         template += `</i>`;
-                //         cellElement.append($compile(template)($scope));
-                //     }
-                // }
                 "cellTemplate": 'failureModeViewTemplate',
                 "editCellTemplate": 'failureModeEditTemplate'
             },
@@ -212,32 +186,6 @@ export class FmeTaskPlanService {
                                 $(columnHeader).append(lang.PREVENTION_CONTROL);
                             }
                         },
-                        // "cellTemplate": (container, options) => {
-                        //     if (options.data.preventionControl) {
-                        //         container.append(`${options.data.preventionControl} `);
-                        //     }
-                        //     if (!self.isScreenReadOnly()) {
-                        //         container.append($compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openPreventionControlFindForm(${options.rowIndex})"></i>`)($scope));
-                        //     }
-                        // },
-                        // "editCellTemplate": (cellElement, options) => {
-                        //     $('<div>')
-                        //         .appendTo(cellElement)
-                        //         .dxTextBox({
-                        //             "value":          options.data.preventionControl,
-                        //             "maxLength":      255,
-                        //             "onValueChanged": (e) => {
-                        //                 options.setValue(e.value);
-                        //             }
-                        //         });
-                        //     if (!self.isScreenReadOnly()) {
-                        //         let template = "";
-                        //         template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback"
-                        //                     style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openPreventionControlFindForm(${options.rowIndex})">`;
-                        //         template += `</i>`;
-                        //         cellElement.append($compile(template)($scope));
-                        //     }
-                        // }
                         "cellTemplate": 'preventionControlViewTemplate',
                         "editCellTemplate": 'preventionControlEditTemplate'
                     },
@@ -271,32 +219,6 @@ export class FmeTaskPlanService {
                                 $(columnHeader).append(lang.DETECTION_CONTROL);
                             }
                         },
-                        // "cellTemplate": (container, options) => {
-                        //     if (options.data.detectionControl) {
-                        //         container.append(`${options.data.detectionControl} `);
-                        //     }
-                        //     if (!self.isScreenReadOnly()) {
-                        //         container.append($compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openDetectionControlFindForm(${options.rowIndex})"></i>`)($scope));
-                        //     }
-                        // },
-                        // "editCellTemplate": (cellElement, options) => {
-                        //     $('<div>')
-                        //         .appendTo(cellElement)
-                        //         .dxTextBox({
-                        //             "value":          options.data.detectionControl,
-                        //             "maxLength":      255,
-                        //             "onValueChanged": (e) => {
-                        //                 options.setValue(e.value);
-                        //             }
-                        //         });
-                        //     if (!self.isScreenReadOnly()) {
-                        //         let template = "";
-                        //         template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback"
-                        //                     style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openDetectionControlFindForm(${options.rowIndex})">`;
-                        //         template += `</i>`;
-                        //         cellElement.append($compile(template)($scope));
-                        //     }
-                        // }
                         "cellTemplate": 'detectionControlViewTemplate',
                         "editCellTemplate": 'detectionControlEditTemplate'
                     },
@@ -374,38 +296,6 @@ export class FmeTaskPlanService {
                         "alignment":    'center',
                         "dataField":    'assignTo',
                         "caption":      lang.ASSIGNED_TO,
-                        // "cellTemplate": (container, options) => {
-                        //     if (options.data.assignTo) {
-                        //         container.append(`${options.data.assignTo} `);
-                        //         container.append($compile(`<i class="glyphicon glyphicon-info-sign show-pointer" ng-click="vm.drilldownAssignedTo(${options.rowIndex})"></i>`)($scope));
-                        //     }
-                        //     if (!self.isScreenReadOnly() && (options.data.dateActionDue || (self.domain.getFmeType() && self.domain.getFmeType().reqTaskActionDueDate != 'T'))) {
-                        //         container.append($compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openPersonApprovalGroupModal(${options.rowIndex})"></i>`)($scope));
-                        //     }
-                        // },
-                        // "editCellTemplate": (cellElement, options) => {
-                        //     $('<div>')
-                        //         .appendTo(cellElement)
-                        //         .dxTextBox({
-                        //             "value":          options.data.assignTo,
-                        //             "maxLength":      8,
-                        //             "onValueChanged": (e) => {
-                        //                 if (self.validateAssignTo(e.value, options.data, options.rowIndex, cellElement, self)) {
-                        //                     if (options.data.assignTo && (e.value != options.data.assignTo))  {
-                        //                         self.clearEscalation(options.data);
-                        //                     }
-                        //                     options.setValue(e.value);
-                        //                 }
-                        //             }
-                        //         });
-                        //     if (!self.isScreenReadOnly() && (options.data.dateActionDue || (self.domain.getFmeType() && self.domain.getFmeType().reqTaskActionDueDate != 'T'))) {
-                        //         let template = "";
-                        //         template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback"
-                        //                     style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openPersonApprovalGroupModal(${options.rowIndex})">`;
-                        //         template += `</i>`;
-                        //         cellElement.append($compile(template)($scope));
-                        //     }
-                        // }
                         "cellTemplate": 'assignToViewTemplate',
                         "editCellTemplate": 'assignToEditTemplate'
                     },
