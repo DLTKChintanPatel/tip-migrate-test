@@ -2342,6 +2342,10 @@ import { SecGrpToApprRelListResponseDTO } from './dto/secGrpToApprRelListRespons
 import { SecGrpToApprRelSaveRequestDTO } from './dto/secGrpToApprRelSaveRequestDTO.model';
 import { SecGrpToAmTypeRelResponseDTO } from './dto/secGrpToAmTypeRelResponseDTO.model';
 import { SecGrpToAmTypeRelSaveRequestDTO } from './dto/secGrpToAmTypeRelSaveRequestDTO.model';
+import { SpcSubgroupListRequestDTO } from './dto/spcSubgroupListRequestDTO.model';
+import { SpcSubgroupListResponseDTO } from './dto/spcSubgroupListResponseDTO.model';
+import { SpcPointListRequestDTO } from './dto/spcPointListRequestDTO.model';
+import { SpcPointListResponseDTO } from './dto/spcPointListResponseDTO.model';
 import { SaveRiCommentRequestDTO } from './dto/saveRiCommentRequestDTO.model';
 import { SaveRiCommentResponseDTO } from './dto/saveRiCommentResponseDTO.model';
 import { SrReceiverUpdateRequestDTO } from './dto/srReceiverUpdateRequestDTO.model';
@@ -10152,6 +10156,14 @@ export class AngularDataService {
 
     updateSecGrpToAmTypeRel(params: SecGrpToAmTypeRelSaveRequestDTO) {
         return this.doPut<SecGrpToAmTypeRelResponseDTO>("securityGroup/amTypeRel/update", params);
+    }
+
+    listSpcSubgroups(params: SpcSubgroupListRequestDTO) {
+        return this.doPut<SpcSubgroupListResponseDTO>('spc/listSubgroups', params);
+    }
+
+    listSpcPoints(params: SpcPointListRequestDTO) {
+        return this.doPut<SpcPointListResponseDTO>('spc/listPoints', params);
     }
 
     updateSaveSrReceiver(params: SrReceiverUpdateRequestDTO) {

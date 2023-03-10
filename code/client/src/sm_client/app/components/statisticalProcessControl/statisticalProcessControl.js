@@ -17,7 +17,7 @@ let statisticalProcessControl = angular.module('app.statisticalprocesscontrol', 
     'ui.router',
     'ui.bootstrap',
     //spcParameters.name,
-    spcPastResults.name
+    //spcPastResults.name
 ])
     .config(($stateProvider, $urlRouterProvider) => {
         $urlRouterProvider.otherwise('/');
