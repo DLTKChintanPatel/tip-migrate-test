@@ -20,6 +20,7 @@ import { SnTransactMaterialGridDataDTO } from "../../common/dataservice/dto/snTr
 import { GLotTransactMaterialGridDataDTO } from "../../common/dataservice/dto/gLotTransactMaterialGridDataDTO.model";
 import { SfeBatchRecords } from "../../common/dataservice/domain/sfeBatchRecords.model";
 import { TimeLapseOperationDataRowDTO } from "../../common/dataservice/dto/timeLapseOperationDataRowDTO.model";
+import { SnCustomElementDataDTO } from "../../common/dataservice/dto/snCustomElementDataDTO.model";
 
 export type SfeListInfo<T> = {
     "queryType"?: string,
@@ -137,4 +138,10 @@ export type ValidateToolNumberPromiseType = {
     message: string;
     askToContinue: boolean;
     toolNumDesc: string;
+}
+
+export type SfeSnCustomElementDataDTO = SnCustomElementDataDTO & {
+    numMaxValue?: number;
+    numMinValue?: number;
+    screenName?: string;
 }

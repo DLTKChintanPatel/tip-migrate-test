@@ -589,6 +589,27 @@ export class ShopFloorExecutionService {
         ];
     }
 
+    getBomPartRevListColumns(lang: Map<string, string>): TipGridColumn[] {
+        return [
+            {
+                "alignment": "center",
+                "dataField": 'ulPartNumber',
+                "caption":   lang["PART_NUMBER"]
+            },
+            {
+                "alignment": "center",
+                "dataField": 'ulPartRev',
+                "caption":   lang["PART_REVISION"]
+            },
+            {
+                "alignment": "center",
+                "dataField": 'workOrder',
+                "caption":   lang["WORK_ORDER"]
+            }
+
+        ];
+    }
+
     getTimeLapseSerializedBatchSelectGridColumns(lang: Map<string, string>): TipGridColumn[] {
         return [
             {

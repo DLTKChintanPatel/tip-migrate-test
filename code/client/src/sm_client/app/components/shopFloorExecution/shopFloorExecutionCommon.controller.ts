@@ -229,6 +229,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
     timeLapseWarningData: any;
     currentTimeLapseWarneBatchIndex: number;
     isValidationNeededOnStepSelectionChanged: boolean = true;
+    savedCustomDataCalcElementId: number;
     
     constructor(public name: string, public domain: ShopFloorExecutionDomain, public tipSharedService: TipSharedService, 
         public shopFloorExecutionService: ShopFloorExecutionService) {
@@ -4593,7 +4594,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
     }
 
     initiateCompletionSerialNumberValidation(serialNumberList: string[], completeAll: boolean, 
-                    groupManagementInfo?: OperationStepBatchDTO, isStepAlreadyReversedFromComplete: boolean): void {
+                    groupManagementInfo?: OperationStepBatchDTO, isStepAlreadyReversedFromComplete: boolean = false): void {
         if (!isStepAlreadyReversedFromComplete) {
             this.completionSerialNumbersValidation(serialNumberList, completeAll, groupManagementInfo);
         } else {
