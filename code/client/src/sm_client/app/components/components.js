@@ -14,7 +14,7 @@ import './serializedTestInspection/snGeneral/traceableElementTransactions/tracea
 import testInspection  from './serializedTestInspection/TestInspect/testInspect';
 import './serializedTestInspection/snGeneral/traceElementStatus/traceElementStatus';
 import './serializedTestInspection/snGeneral/serialNumAssignments/serialNumAssignments';
-import './serializedTestInspection/snProcess/viewDpmResults/viewDpmResults';
+//import './serializedTestInspection/snProcess/viewDpmResults/viewDpmResults';
 //import './serializedTestInspection/snProcess/internalCustSerialNumRel/internalCustSerialNumRel';
 import './serializedTestInspection/snModuleSetup/snParams/snParams';
 // import './serializedTestInspection/snModuleSetup/snNotificationTemplate1/snNotificationTemplate';

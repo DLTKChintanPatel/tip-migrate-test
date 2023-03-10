@@ -13,6 +13,4 @@ export class ViewDpmResultsService {
   constructor(angularDataService: AngularDataService) {
     this.angularDataService = angularDataService;
   }
-
-
 }

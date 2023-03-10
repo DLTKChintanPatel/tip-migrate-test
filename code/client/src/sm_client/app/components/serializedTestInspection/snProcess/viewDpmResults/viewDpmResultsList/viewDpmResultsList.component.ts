@@ -1,7 +1,7 @@
 // LINT_TAG E16412611EF5A80FA1C8F6C87B3D2F9C849ACB810DA669242CCE0786D371FE1E
 'use strict';
 
-import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { ViewDpmResultsListService } from './viewDpmResultsList.service';
 import {ViewDpmResultsDomain, ViewDpmResultsDomainEventTypes} from '../viewDpmResults.domain';
@@ -45,7 +45,6 @@ export class ViewDpmResultsList extends BaseComponentController implements OnIni
     }
     
     ngAfterViewInit() {
-        // This prepares and return all necessary info needed for the code maintenance grid, check the method for parameters and return infos.
         this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<ViewDpmResultsResponse, ViewDpmResultsDomainEventTypes>(this.gridInfo, this.dataService, this.domain,
             this.codeMaintenanceListComponent.changeSelectedRow.bind(this.codeMaintenanceListComponent), 
             this.viewDpmResultsListService.getListGridColumns(this.vari[0]), 

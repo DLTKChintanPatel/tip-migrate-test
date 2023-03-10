@@ -12,7 +12,6 @@ export class ViewDpmResultsListService {
     }
 
     getListGridColumns(lang) {
-        // Add grid columns here
         let columns : Array<TipGridColumn> = [
           {
             alignment: 'center',

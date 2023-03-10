@@ -18,6 +18,7 @@ import { PartGroupFindFormComponent, PartGroupFindFormEvent } from 'src/sm_clien
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { OperationFindFormComponent, OperationFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/operationFindForm/operationFindForm.component';
 import { PartNumberFindFormComponent, PartNumberFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
+import { ViewDPMResultsQueryRequestDTO } from 'src/sm_client/app/common/dataservice/dto/viewDPMResultsQueryRequestDTO.model';
 
 @Component({
 	selector: 'view-dpm-results-query',
@@ -30,7 +31,6 @@ export class ViewDpmResultsQuery extends BaseComponentController implements OnIn
     domain: ViewDpmResultsDomain;
     messageDialogBoxAngularService: MessageDialogBoxAngularService;
     uiRouter: UIRouter;
-
     partNumberMRUValues: Map<string, string>;
     lookupParams: any;
 
@@ -62,15 +62,15 @@ export class ViewDpmResultsQuery extends BaseComponentController implements OnIn
         this.uiRouter = tipSharedService.uiRouter;
         this.vari = this.dataService.languageObject;
 
-        // if ($stateParams && $stateParams.accessType) {
-        //     this.domain.accessType = $stateParams.accessType;
-        // }
         this.domain.accessType = this.userData?.menuAccessMap?.SNfrmViewDPMResults5?.accessType;
-
         this.userData = this.dataService.getUser().getUserData();
         this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
-        var self = this; 
+    }
 
+    ngOnInit(): void {
+        super.onInit();
+
+        var self = this; 
         this.subscribeToEventQueueService(this.domain, 'tip:logout', () => {
             $log.info("viewDpmResultsQuery tip:logout");
             self.removeOrAddListeners(false);
@@ -89,15 +89,11 @@ export class ViewDpmResultsQuery extends BaseComponentController implements OnIn
             this.vari = this.dataService.returnLanguage();
         });
 
-        if (!tipSharedService.rootScope.previousState.includes('viewdpmresults')) {
-            this.initializeVariables();
+        if (!this.tipSharedService.rootScope.previousState.includes('viewdpmresults')) {
+            this.clearScreen();
         }
 
         this.domain.setCurrentGridResults(this.domain.originalGridData);
-    }
-
-    ngOnInit(): void {
-        super.onInit();
     }
 
     ngOnDestroy(): void {
@@ -108,7 +104,7 @@ export class ViewDpmResultsQuery extends BaseComponentController implements OnIn
         if (this.domain.queryData.partNumber) {
             this.dataService.addMRUEntry('partNumberMRU', this.domain.queryData.partNumber);
         }
-        let params = {
+        let params: ViewDPMResultsQueryRequestDTO = {
             "businessUnit":       this.userData.businessUnit,
             "partNumber":         this.domain.queryData.partNumber,
             "partGrp":            this.domain.queryData.partGrp,
@@ -135,23 +131,8 @@ export class ViewDpmResultsQuery extends BaseComponentController implements OnIn
         });
     }
 
-    initializeVariables() { //TODO
-        this.domain.queryData.partNumber = "";
-        this.domain.queryData.partGrp = "";
-        this.domain.queryData.operationCode = "";
-        this.domain.queryData.opportunities = null;
-        this.domain.queryData.defects = null;
-        this.domain.queryData.onePointDpm = null;
-        this.domain.queryData.threePointDpm = null;
-        this.domain.queryData.dateCalculatedFrom = null;
-        this.domain.queryData.dateCalculatedTo = null;
-        this.domain.queryData.appliesToAll = false;
-        this.domain.queryData.appliesToIp = false;
-        this.domain.queryData.appliesToSn = true;
-    }
-
     clearScreen() {
-        this.initializeVariables();
+        this.domain.clearQueryData();
     }
 
     openPartNumberFindFormModal() {
@@ -166,7 +147,7 @@ export class ViewDpmResultsQuery extends BaseComponentController implements OnIn
         }
     }
 
-    openPartGroupFindFormModal() { //TODO
+    openPartGroupFindFormModal() {
         this.partGroupFindFormComponent.loadComponent().then(component => {
             component.showFindForm(true);
         });

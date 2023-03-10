@@ -9,7 +9,6 @@ import { GenericCodeMaintenanceUtils } from 'src/sm_client/app/components/codeMa
 import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { CodeMaintenanceDomainInterface } from 'src/sm_client/app/interfaces/codeMaintenanceDomain.interface';
 
-
 export type ViewDpmResultsDomainEventTypes = DomainEventTypes | '';
 
 @Injectable({
@@ -22,7 +21,7 @@ export class ViewDpmResultsDomain extends EventQueueService<ViewDpmResultsDomain
     currentSelectedRecord: ViewDpmResultsResponse;
     originalGridData: (ViewDpmResultsResponse) [];
     newRecord: boolean;
-    queryData: any; /*{ active: boolean; usingChildren: boolean;}; *///Add properties, or create a separate type for queryData
+    queryData: any;
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -30,19 +29,13 @@ export class ViewDpmResultsDomain extends EventQueueService<ViewDpmResultsDomain
     menuAccessKey: string;
     tabInfoList: TabInfo[];
     viewOnly: boolean;
-
     accessType: string;
 
     constructor () {
         super();
         // Country code is bu Independent, if your module is not bu independent set false here;
         this.buIndependent = true;
-        
-        // Set your menu access param key here
         this.menuAccessKey = 'SNfrmViewDPMResults5';
-
-        // Returns tab list of 3 tabs - Query, List, Form View - Check method info
-        // In case your tabs are different add to the default list or prepare your own list.
         this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("app.viewdpmresults");
         let additionalTab = {
             "name":   "ipRecord",
@@ -50,6 +43,7 @@ export class ViewDpmResultsDomain extends EventQueueService<ViewDpmResultsDomain
             "title":  "INSPECTION"
         };
         this.tabInfoList.push(additionalTab);
+        this.clearQueryData();
         this.clear();
     }
 
@@ -62,15 +56,12 @@ export class ViewDpmResultsDomain extends EventQueueService<ViewDpmResultsDomain
     }
 
     clear () {
-        this.queryData = {
-            active: true,
-            usingChildren: false
-        };
         this.recordEdited = false;
         this.newRecord = false;
         this.originalGridData = [];
         this.currentGridResults = [];
         this.currentSelectedRecord = {};
+        this.currentRecordIndex = 0;
     }
 
     getOriginalGridData() {
@@ -170,9 +161,18 @@ export class ViewDpmResultsDomain extends EventQueueService<ViewDpmResultsDomain
 
     clearQueryData(){
         this.queryData = {
-            active: true,
-            usingChildren : false
+            partNumber: "",
+            partGrp: "",
+            operationCode: "",
+            opportunities: null,
+            defects: null,
+            onePointDpm: null,
+            threePointDpm: null,
+            dateCalculatedFrom: null,
+            dateCalculatedTo: null,
+            appliesToAll: false,
+            appliesToIp: false,
+            appliesToSn: true,
         };
     }
-
 }

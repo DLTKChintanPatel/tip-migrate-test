@@ -9,7 +9,7 @@ import BaseComponentController from 'src/sm_client/app/components/baseComponent.
 import DataService from 'src/sm_client/app/common/dataservice/dataService';
 import { GenericCodeMaintenanceHeaderButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
 import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
-import { CODE_MAINTENANCE_TABS, DOMAIN_EVENT_TYPES, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
+import { DOMAIN_EVENT_TYPES } from 'src/sm_client/app/components/common/enums-angular';
 
 @Component({
 	selector: 'view-dpm-results',
@@ -78,29 +78,5 @@ export class ViewDpmResults extends BaseComponentController implements OnInit, O
     allowNext() {
         return this.domain && !this.domain.isRecordEdited() && this.domain.getCurrentGridResults()
             && this.domain.getCurrentRecordIndex() < this.domain.getCurrentGridResults().length - 1;
-    }
-
-    reactivateSelectedRecord() {
-        let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
-        warningMessage = warningMessage.replace("%1%", this.vari[0].VIEW_DPM_RESULTS);
-        this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO)
-            .then(response => {
-                if (response == MESSAGE_DIALOG_BOX.YES) {
-                    this.deleteOrReactivateSelectedRecord(true);
-                }
-            });
-    }
-
-    deleteSelectedRecord() {
-        this.deleteOrReactivateSelectedRecord(false);
-    }
-            
-
-    deleteOrReactivateSelectedRecord(isReactivating: boolean) {
-        // Add delete/reactivate logic here
-
-        // Use following methods to remove row from grid and navigation
-        this.headerButtonRowComponent.removeFromGrid();
-        this.headerButtonRowComponent.navToTab(CODE_MAINTENANCE_TABS.LIST);
     }
 }

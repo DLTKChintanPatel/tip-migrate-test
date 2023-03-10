@@ -1,15 +1,14 @@
 // LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
-import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import $log from 'hlog';
 import { UIRouter } from '@uirouter/angular';
 import { ViewDpmResultsFormViewService } from './viewDpmResultsFormView.service';
 import { ViewDpmResultsDomain } from '../viewDpmResults.domain';
-import $log from 'hlog';
 import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import DataService from 'src/sm_client/app/common/dataservice/dataService';
 import BaseComponentController, { CleanUpEvents, StateTransitionInfo } from 'src/sm_client/app/components/baseComponent.controller';
 import { GenericCodeMaintenanceFormViewComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
-import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
 import { MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
 import lodash from 'lodash';
 import { dateToFrmtDateDetailed } from 'src/sm_client/app/utils/dateUtils';
@@ -22,9 +21,7 @@ export class ViewDpmResultsFormView extends BaseComponentController implements O
     viewDpmResultsFormViewService: ViewDpmResultsFormViewService;
     dataService: DataService;
     domain: ViewDpmResultsDomain;
-    messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
-    newViewDpmResultsRecord: any;
     record: any;
     vari: any[];
     readOnly: boolean;
@@ -38,8 +35,11 @@ export class ViewDpmResultsFormView extends BaseComponentController implements O
         this.viewDpmResultsFormViewService = viewDpmResultsFormViewService;
         this.domain = viewDpmResultsDomain;
         this.dataService = tipSharedService.dataService;
-        this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.record = {};
+    }
+
+    ngOnInit(): void {
+        super.onInit();
         
         let self = this;
         this.subscribeToEventQueueService(this.domain, 'tip:logout', () => {
@@ -70,10 +70,6 @@ export class ViewDpmResultsFormView extends BaseComponentController implements O
         if (this.domain.currentSelectedRecord) {
             this.domain.currentSelectedRecord.calcDateString = this.domain.currentSelectedRecord ? dateToFrmtDateDetailed(this.domain.currentSelectedRecord.calcDate) : "";
         }
-    }
-
-    ngOnInit(): void {
-        super.onInit();
     }
 
     ngOnDestroy(): void {
@@ -118,7 +114,7 @@ export class ViewDpmResultsFormView extends BaseComponentController implements O
                 $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
-                    this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
+                    this.tipSharedService.messageDialogBoxAngularService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }
                 break;
