@@ -3,80 +3,108 @@
         <div class="row">
             <div class="pull-right">
                 <div class="col-md-10">
-                    <button class="btn" title="{{vm.vari[0].SHOW_CURRENT_OPERATION}}" ng-click="vm.toggleShowCurrentOperation()" ng-if="!vm.showCurrentOperationSelected">{{vm.vari[0].SHOW_CURRENT_OPERATION}}</button>
-                    <button class="btn btn-primary" title="{{vm.vari[0].SHOW_ALL_OPERATIONS}}" ng-click="vm.toggleShowCurrentOperation()" ng-if="vm.showCurrentOperationSelected">{{vm.vari[0].SHOW_ALL_OPERATIONS}}</button>
+                    <button class="btn" title="{{vari[0].SHOW_CURRENT_OPERATION}}" (click)="toggleShowCurrentOperation()" *ngIf="!showCurrentOperationSelected">{{vari[0].SHOW_CURRENT_OPERATION}}</button>
+                    <button class="btn btn-primary" title="{{vari[0].SHOW_ALL_OPERATIONS}}" (click)="toggleShowCurrentOperation()" *ngIf="showCurrentOperationSelected">{{vari[0].SHOW_ALL_OPERATIONS}}</button>
                 </div>
             </div>
         </div>
-        <div ng-if="vm.displayIPInspectRecordDetailList && (vm.noListExpanded || vm.ipInspectRecordDetailListExpanded)">
+        <div *ngIf="displayIPInspectRecordDetailList && (noListExpanded || ipInspectRecordDetailListExpanded)">
             <div class="row">
                 <div class="col-md-10">
-                    {{vm.vari[0].IP_INSPECTION_RECORD_DETAIL}}
+                    {{vari[0].IP_INSPECTION_RECORD_DETAIL}}
                 </div>
             </div>
             <div class="row">
                 <div class="col-sm-12">
-                    <tipgrid gridcontainer="vm.ipInspectRecordDetailGridContainer" gridconfig="vm.ipInspectRecordDetailGridConfig" results="vm.ipInspectRecordDetailGridData" gridcanedit="false"></tipgrid>
+                    <tip-grid-angular #ipInspectRecordDetailGrid
+                        [gridContainer]="ipInspectRecordDetailGridContainer" 
+                        [gridConfig]="ipInspectRecordDetailGridConfig"
+                        [results]="ipInspectRecordDetailGridData" 
+                        [stateGenericName]="ipInspectRecordDetailGridGenericName" 
+                        [gridHelper]="ipInspectRecordDetailGridHelper"
+                        [lang]="vari[0]">
+                    </tip-grid-angular>
                 </div>
             </div>
             <div style="display: flex; justify-content: center;">
                 <div>
-                    <button class="btn" title="{{vm.vari[0].EXPAND}}" ng-click="vm.expandIPInspectRecordDetailList()"><span class="glyphicon glyphicon-arrow-up"></span></button>
-                    <button class="btn" title="{{vm.vari[0].SHOW_ALL}}" ng-click="vm.showAllLists()"><span class="glyphicon glyphicon-arrow-down"></span></button>
+                    <button class="btn" title="{{vari[0].EXPAND}}" (click)="expandIPInspectRecordDetailList()"><span class="glyphicon glyphicon-arrow-up"></span></button>
+                    <button class="btn" title="{{vari[0].SHOW_ALL}}" (click)="showAllLists()"><span class="glyphicon glyphicon-arrow-down"></span></button>
                 </div>
             </div>
         </div>
-        <div ng-if="vm.displayTestInspectRecordDetailList && (vm.noListExpanded || vm.testInspectRecordDetailListExpanded)">
+        <div *ngIf="displayTestInspectRecordDetailList && (noListExpanded || testInspectRecordDetailListExpanded)">
             <div class="row">
                 <div class="col-md-10">
-                    {{vm.vari[0].TEST_INSPECTION_RECORD_DETAIL}}
+                    {{vari[0].TEST_INSPECTION_RECORD_DETAIL}}
                 </div>
             </div>
             <div class="row">
                 <div class="col-sm-12">
-                    <tipgrid gridcontainer="vm.testInspectRecordDetailGridContainer" gridconfig="vm.testInspectRecordDetailGridConfig" results="vm.testInspectRecordDetailGridData" gridcanedit="false"></tipgrid>
+                    <tip-grid-angular #testInspectRecordDetailGrid
+                        [gridContainer]="testInspectRecordDetailGridContainer" 
+                        [gridConfig]="testInspectRecordDetailGridConfig"
+                        [results]="testInspectRecordDetailGridData" 
+                        [stateGenericName]="testInspectRecordDetailGridGenericName" 
+                        [gridHelper]="testInspectRecordDetailGridHelper"
+                        [lang]="vari[0]">
+                    </tip-grid-angular>
                 </div>
             </div>
             <div style="display: flex; justify-content: center;">
                 <div>
-                    <button class="btn" title="{{vm.vari[0].EXPAND}}" ng-click="vm.expandTestInspectRecordDetailList()"><span class="glyphicon glyphicon-arrow-up"></span></button>
-                    <button class="btn" title="{{vm.vari[0].SHOW_ALL}}" ng-click="vm.showAllLists()"><span class="glyphicon glyphicon-arrow-down"></span></button>
+                    <button class="btn" title="{{vari[0].EXPAND}}" (click)="expandTestInspectRecordDetailList()"><span class="glyphicon glyphicon-arrow-up"></span></button>
+                    <button class="btn" title="{{vari[0].SHOW_ALL}}" (click)="showAllLists()"><span class="glyphicon glyphicon-arrow-down"></span></button>
                 </div>
             </div>
         </div>
-        <div ng-if="vm.displayNonconformanceList && (vm.noListExpanded || vm.nonconformanceListExpanded)">
+        <div *ngIf="displayNonconformanceList && (noListExpanded || nonconformanceListExpanded)">
             <div class="row">
                 <div class="col-md-10">
-                    {{vm.vari[0].NONCONFORMANCE}}
+                    {{vari[0].NONCONFORMANCE}}
                 </div>
             </div>
             <div class="row">
                 <div class="col-sm-12">
-                    <tipgrid gridcontainer="vm.nonconformanceGridContainer" gridconfig="vm.nonconformanceGridConfig" results="vm.nonconformanceGridData" gridcanedit="false"></tipgrid>
+                    <tip-grid-angular #nonconformanceGrid
+                        [gridContainer]="nonconformanceGridContainer" 
+                        [gridConfig]="nonconformanceGridConfig"
+                        [results]="nonconformanceGridData" 
+                        [stateGenericName]="nonconformanceGridGenericName" 
+                        [gridHelper]="nonconformanceGridHelper"
+                        [lang]="vari[0]">
+                    </tip-grid-angular>
                 </div>
             </div>
             <div style="display: flex; justify-content: center;">
                 <div>
-                    <button class="btn" title="{{vm.vari[0].EXPAND}}" ng-click="vm.expandNonconformanceList()"><span class="glyphicon glyphicon-arrow-up"></span></button>
-                    <button class="btn" title="{{vm.vari[0].SHOW_ALL}}" ng-click="vm.showAllLists()"><span class="glyphicon glyphicon-arrow-down"></span></button>
+                    <button class="btn" title="{{vari[0].EXPAND}}" (click)="expandNonconformanceList()"><span class="glyphicon glyphicon-arrow-up"></span></button>
+                    <button class="btn" title="{{vari[0].SHOW_ALL}}" (click)="showAllLists()"><span class="glyphicon glyphicon-arrow-down"></span></button>
                 </div>
             </div>
         </div>
-        <div ng-if="vm.displayTraceableConfigurationList && (vm.noListExpanded || vm.traceableConfigurationListExpanded)">
+        <div *ngIf="displayTraceableConfigurationList && (noListExpanded || traceableConfigurationListExpanded)">
             <div class="row">
                 <div class="col-md-10">
-                    {{vm.vari[0].TRACEABLE_CONFIGURATION}}
+                    {{vari[0].TRACEABLE_CONFIGURATION}}
                 </div>
             </div>
             <div class="row">
                 <div class="col-sm-12">
-                    <tipgrid gridcontainer="vm.traceableConfigurationGridContainer" gridconfig="vm.traceableConfigurationGridConfig" results="vm.traceableConfigurationGridData" gridcanedit="false"></tipgrid>
+                    <tip-grid-angular #traceableConfigurationGrid
+                        [gridContainer]="traceableConfigurationGridContainer" 
+                        [gridConfig]="traceableConfigurationGridConfig"
+                        [results]="traceableConfigurationGridData" 
+                        [stateGenericName]="traceableConfigurationGridGenericName" 
+                        [gridHelper]="traceableConfigurationGridHelper"
+                        [lang]="vari[0]">
+                    </tip-grid-angular>
                 </div>
             </div>
             <div style="display: flex; justify-content: center;">
                 <div>
-                    <button class="btn" title="{{vm.vari[0].EXPAND}}" ng-click="vm.expandTraceableConfigurationList()"><span class="glyphicon glyphicon-arrow-up"></span></button>
-                    <button class="btn" title="{{vm.vari[0].SHOW_ALL}}" ng-click="vm.showAllLists()"><span class="glyphicon glyphicon-arrow-down"></span></button>
+                    <button class="btn" title="{{vari[0].EXPAND}}" (click)="expandTraceableConfigurationList()"><span class="glyphicon glyphicon-arrow-up"></span></button>
+                    <button class="btn" title="{{vari[0].SHOW_ALL}}" (click)="showAllLists()"><span class="glyphicon glyphicon-arrow-down"></span></button>
                 </div>
             </div>
         </div>
@@ -88,10 +116,10 @@
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;">
-                {{vm.warningMessage}}
+                {{warningMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK }}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK }}</div></button>
+                <button type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK }}"><div class="fixed-length" style="width: 30px;">{{vari[0].OK }}</div></button>
             </div>
         </div>
     </div>

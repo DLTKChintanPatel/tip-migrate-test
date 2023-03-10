@@ -46,8 +46,8 @@ import { StepCustomElementSaveDataDTO } from "../../common/dataservice/dto/stepC
 import { SnCustomData } from "../../common/dataservice/domain/snCustomData.model";
 
 
-export type DmDomainEvents = "PROCESS_DM" | "BATCH_LOCKED" | "OP_STEP_READONLY_LOGIC_CHANGED" | "LOAD_OPERATIONS" 
-    | "LAUNCH_GROUP_MANAGEMENT" | "BATCH_RECORD_CANCELED"  | "SFE_RECORD_CHANGED" | "OPERATION_CHANGED" | "BATCH_NUMBER_UPDATE";
+export type DmDomainEvents = "PROCESS_DM" | "BATCH_LOCKED" | "OP_STEP_READONLY_LOGIC_CHANGED" | "LOAD_OPERATIONS" | "LAUNCH_GROUP_MANAGEMENT" | "BATCH_RECORD_CANCELED"  | "SFE_RECORD_CHANGED"
+    | "CHECK_OP_VALIDATION" | "OPERATION_CHANGED" | "BATCH_NUMBER_UPDATE";
 
 const TIC: WeakMap<any, any> = new WeakMap();
 
@@ -287,6 +287,7 @@ export class ShopFloorExecutionDomain extends EventQueueService<DmDomainEvents,a
     sfeGroupListingGridHelper: GridHelper;
     sfeGroupManagementWoGridHelper: GridHelper;
     woBOMGridHelper: GridHelper;
+    sfeOperationsGridHelper: GridHelper;
 
     itemMasterControlFindFormComponent = new LazyLoadedChildHelper<ItemMasterControlFindFormComponent>();
     workOrderFindFormComponent = new LazyLoadedChildHelper<WorkOrderFindFormComponent>();
