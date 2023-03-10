@@ -2291,4 +2291,241 @@ export class ShopFloorExecutionService {
         ];
         return columns;
     }
+
+    getOperationQuickGridColumns(lang: Map<string, string>): TipGridColumn[] {
+        let columns: TipGridColumn[] =  [
+            {
+                "alignment": 'center',
+                "dataField": 'stepOrder',
+                "caption":   lang['STEP_ORDER']
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'operationStatus',
+                "caption":      lang['OPERATION_STATUS'],
+                "cellTemplate": function (container, options) {
+                    if (options.data.ncFlagCount > 0) {
+                        container.addClass('tip-red-background');
+                    } else if (options.data.ncClosedFlagCount > 0) {
+                        container.addClass('tip-purple-background');
+                    } else if (options.data.operationStatus == "W") {
+                        if (options.data.launchExternalType == "P") {
+                            container.addClass('tip-light-gray-background');
+                        } else {
+                            container.addClass('tip-light-blue-background');
+                        }
+                    } else if (options.data.operationStatus == "C") {
+                        container.addClass('tip-green-background');
+                    } else if (options.data.operationStatus == "S" && (options.data.openFailchainNcCount > 0)) {
+                        container.addClass('tip-orange-background');
+                    } else if (options.data.operationStatus == "S") {
+                        container.addClass('tip-yellow-background');
+                    }
+                    //container[0].innerText = options.data.operationStatus ? options.data.operationStatus : "";
+                    if (options.data.operationStatus  && options.data.operationStatus == "W") {
+                        if (options.data.launchExternalType == "P") {
+                            container[0].innerText = lang['PARENT_OPERATION'];
+                        } else {
+                            container[0].innerText = lang['WAITING'];
+                        }
+                    } else if (options.data.operationStatus  && options.data.operationStatus == "S") {
+                        container[0].innerText = lang['STARTED'];
+                    } else if (options.data.operationStatus  && options.data.operationStatus == "C") {
+                        container[0].innerText = lang['COMPLETED'];
+                    } else if (options.data.operationStatus  && options.data.operationStatus == "A") {
+                        container[0].innerText = lang['ALTERNATE'];
+                    }
+                },
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'launchExternalType',
+                "caption":   lang['OPERATION_METHOD']
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'stepOrderSub',
+                "caption":   lang['SUB_STEP_ORDER'],
+                "visible":   false
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'stepOrderDesc',
+                "caption":   lang['STEP_ORDER_DESC'],
+                "visible":   false
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'operationCode',
+                "caption":   lang['OPERATION_CODE'],
+                "visible":   false
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'qtyMfg',
+                "caption":   lang['MFG_COMPLETION_QTY'],
+                "visible":   false
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'qtyAccepted',
+                "caption":   lang['ACCEPTED_QTY'],
+                "visible":   false
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'qtyScrap',
+                "caption":   lang['SCRAPPED_QTY'],
+                "visible":   false
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'qtyNcr',
+                "caption":   lang['NCR_QTY'],
+                "visible":   false
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'workOrderQty',
+                "caption":   lang['TOTAL_QTY'],
+                "visible":   false
+            },
+            {
+                "alignment":          'center',
+                "dataField":          'reqToolUsage',
+                "caption":            lang['REQUIRE_TOOL_NUMBER_ENTRY'],
+                "dataType":           'boolean',
+                "visible":            false,
+                "calculateCellValue": function (data) {
+                    let cellvalue = (data.reqToolUsage == 'T' || data.reqToolUsage == true) ? true : false;
+                    return cellvalue;
+                },
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'minToolsRequired',
+                "caption":   lang['MINIMUM_NUMBER_OF_TOOL_REQUIRED'],
+                "visible":   false
+            },
+            {
+                "alignment":          'center',
+                "dataField":          'opControlInspection',
+                "caption":            lang['INSPECTION'],
+                "dataType":           'boolean',
+                "visible":            false,
+                "calculateCellValue": function (data) {
+                    let cellvalue = (data.opControlInspection == 'T' || data.opControlInspection == true) ? true : false;
+                    return cellvalue;
+                },
+            },
+            {
+                "alignment":          'center',
+                "dataField":          'opControlManufacturing',
+                "caption":            lang['MANUFACTURING'],
+                "dataType":           'boolean',
+                "visible":            false,
+                "calculateCellValue": function (data) {
+                    let cellvalue = (data.opControlManufacturing == 'T' || data.opControlManufacturing == true) ? true : false;
+                    return cellvalue;
+                },
+            },
+            {
+                "alignment":          'center',
+                "dataField":          'opControlOsp',
+                "caption":            lang['OSP'],
+                "dataType":           'boolean',
+                "visible":            false,
+                "calculateCellValue": function (data) {
+                    let cellvalue = (data.opControlOsp == 'T' || data.opControlOsp == true) ? true : false;
+                    return cellvalue;
+                },
+            },
+            {
+                "alignment":          'center',
+                "dataField":          'reworkStep',
+                "caption":            lang['REWORK_STEP'],
+                "dataType":           'boolean',
+                "visible":            false,
+                "calculateCellValue": function (data) {
+                    let cellvalue = (data.reworkStep == 'T' || data.reworkStep == true) ? true : false;
+                    return cellvalue;
+                }
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'reworkType',
+                "visible":   false,
+                "caption":   lang['REWORK_TYPE']
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'deptCode',
+                "visible":   false,
+                "caption":   lang['DEPARTMENT_CODE']
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'workCenter',
+                "visible":   false,
+                "caption":   lang['WORK_CENTER']
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'operationHours',
+                "visible":   false,
+                "caption":   lang['OPERATION_HOURS']
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'altOperation',
+                "visible":   false,
+                "caption":   lang['ALTERNATE_OPERATION']
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'priorityOverrideType',
+                "visible":   false,
+                "caption":   lang['PRIORITY_OVERRIDE_TYPE']
+            },
+            {
+                "alignment":          'center',
+                "dataField":          'preventIfPriorIncomplete',
+                "caption":            lang['PREVENT_PROCESSING_IF_PRIOR_OPERATIONS_ARE_INCOMPLETE'],
+                "allowEditing":       false,
+                "dataType":           'boolean',
+                "width":              190,
+                "calculateCellValue": function (data) {
+                    let cellvalue = (data.preventIfPriorIncomplete == 'T' || data.preventIfPriorIncomplete == true) ? true : false;
+                    return cellvalue;
+                }
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'alternateGrp',
+                "caption":   lang['ALTERNATE_GROUP']
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'operator',
+                "caption":      lang['OPERATOR_ASSIGNED'],
+                "allowEditing": false,
+                "cssClass":     'readonly'
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'totalRunHours',
+                "caption":      lang['TOTAL_RUN_HOURS'],
+                "allowEditing": false,
+                "cssClass":     'readonly'
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'mfgPercentageCmplt',
+                "caption":      lang['MFG_PERCENTAGE_COMPLETE'],
+                "allowEditing": false,
+                "cssClass":     'readonly'
+            }
+        ];
+        return columns;
+    }
 }

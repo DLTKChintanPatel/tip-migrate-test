@@ -313,7 +313,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
         this.domain.headerPartNumber = '';
     }
 
-    setSelectedWorkOrderData(rowData: ShopFloorWorkOrderItem, showItemHoldWarning: boolean, rowIndex: number, fromNotification: boolean): Promise<void> {
+    setSelectedWorkOrderData(rowData: ShopFloorWorkOrderItem, showItemHoldWarning: boolean, rowIndex: number, fromNotification?: boolean): Promise<void> {
         if (rowData == null || rowData == undefined) {
             return;
         }
@@ -4556,7 +4556,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
         });
     }
 
-    selectSerialModalClickOk(groupManagementInfo?: OperationStepBatchDTO, selectedOps: string[]): void {
+    selectSerialModalClickOk(groupManagementInfo?: OperationStepBatchDTO, selectedOps?: string[]): void {
         let serialNumberList: string[] = [];
         if (objectIsEmpty(selectedOps)) {
             let selectedOpts: JQuery<HTMLOptionElement> = $('#assignedSerial option');
@@ -4593,7 +4593,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
     }
 
     initiateCompletionSerialNumberValidation(serialNumberList: string[], completeAll: boolean, 
-                    groupManagementInfo?: OperationStepBatchDTO, isStepAlreadyReversedFromComplete: boolean): void {
+                    groupManagementInfo?: OperationStepBatchDTO, isStepAlreadyReversedFromComplete?: boolean): void {
         if (!isStepAlreadyReversedFromComplete) {
             this.completionSerialNumbersValidation(serialNumberList, completeAll, groupManagementInfo);
         } else {
@@ -4629,7 +4629,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
         }
     }
 
-    completionSerialNumbersValidation(serialNumberList: string[], completeAll: boolean, groupManagementInfo?: OperationStepBatchDTO) {
+    completionSerialNumbersValidation(serialNumberList: string[], completeAll?: boolean, groupManagementInfo?: OperationStepBatchDTO) {
         if (!completeAll && !this.validatePartialQty(serialNumberList.length, groupManagementInfo)) {
             this.resolveSingleStepCompletionPromise(false);
             return;
@@ -4759,7 +4759,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
         }
     }
 
-    checkForDispositions(assignedSerialNumbers: string[], completeAll: boolean, groupManagementInfo?: OperationStepBatchDTO): void {
+    checkForDispositions(assignedSerialNumbers: string[], completeAll?: boolean, groupManagementInfo?: OperationStepBatchDTO): void {
         let launchExternalType = objectIsEmpty(groupManagementInfo) ? this.domain.currentOperationInfo.operation.launchExternalType : groupManagementInfo.launchExternalType;
         let reqSfeWitness = objectIsEmpty(groupManagementInfo) ? this.domain.currentOperationInfo.woOperationStepRecord.reqSfeWitness : groupManagementInfo.reqSfeWitness;
         if (launchExternalType == 'N') {
@@ -4987,7 +4987,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
     }
 
     //completion call
-    updateCompletionQuantities(serialNumberList: string[], completeAll?: boolean, groupManagementInfo?: OperationStepBatchDTO): void {
+    updateCompletionQuantities(serialNumberList?: string[], completeAll?: boolean, groupManagementInfo?: OperationStepBatchDTO): void {
         this.initiateTraceabilityValidateion(serialNumberList, groupManagementInfo, this.isStepAlreadyReversedFromComplete).then(() => {
             let workOrderOperationStep = this.prepareWorkOrderOperationStepParams(groupManagementInfo);
             this.initiateCheckForToolUsage(groupManagementInfo, this.isStepAlreadyReversedFromComplete).then(() => {

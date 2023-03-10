@@ -6,7 +6,7 @@ import lodash from "lodash";
 import $log from 'hlog';
 import { SfeClock } from "../../common/dataservice/domain/sfeClock.model";
 import { TipQaUiElement } from "../tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
-import { SfeListInfo, ListQueryType, ShopFloorWorkOrderStep, ShopFloorOperationInfo, ShopFloorWorkOrderItem, GroupManagementCompletionStatus, TimeLapseGridFetchInfo, OpCritRequiredToolsExtended , ShopDataInfoType} from "./shopFloorExecution.types";
+import { SfeListInfo, ListQueryType, ShopFloorWorkOrderStep, ShopFloorOperationInfo, ShopFloorWorkOrderItem, GroupManagementCompletionStatus, TimeLapseGridFetchInfo, OpCritRequiredToolsExtended , ShopDataInfoType, SfeTipQaUiElement} from "./shopFloorExecution.types";
 import { BasicDropdownElement } from "../../types/tipBasicTypes";
 import { TipGridDataSource } from "../tipBasicComponents/grid/gridDataSource.util";
 import { GridHelper } from "../tipBasicComponents/grid/gridHelper.util";
@@ -44,6 +44,7 @@ import { SFEToolUsageDTO } from "../../common/dataservice/dto/sFEToolUsageDTO.mo
 import { OpCodeSpecificSerializedGroupCreateInfoDTO } from "../../common/dataservice/dto/opCodeSpecificSerializedGroupCreateInfoDTO.model";
 import { StepCustomElementSaveDataDTO } from "../../common/dataservice/dto/stepCustomElementSaveDataDTO.model";
 import { SnCustomData } from "../../common/dataservice/domain/snCustomData.model";
+import DataSource from "devextreme/data/data_source";
 
 
 export type DmDomainEvents = "PROCESS_DM" | "BATCH_LOCKED" | "OP_STEP_READONLY_LOGIC_CHANGED" | "LOAD_OPERATIONS" | "LAUNCH_GROUP_MANAGEMENT" | "BATCH_RECORD_CANCELED"  | "SFE_RECORD_CHANGED"
@@ -122,7 +123,7 @@ export class ShopFloorExecutionDomain extends EventQueueService<DmDomainEvents,a
     isAllocateSerialModalOpenFromAddButton: boolean;
     isFromSfeInstruction: boolean;
     minStepSnMap: any;
-    customInstViewNBatchInfoDeferredForSingleQtyWo: any;
+    customInstViewNBatchInfoDeferredForSingleQtyWo: () => SfeTipQaUiElement[];
     completionsStepSnFetchPromises: Map<string, Promise<number>>;
     operationNotes: any;
     userHasSkill: boolean;
@@ -185,7 +186,7 @@ export class ShopFloorExecutionDomain extends EventQueueService<DmDomainEvents,a
     headerOrderQuantity: number;
     headerPartNumber: string;
     clockStatePromise: Promise<void>;
-    assignedSerialNumbers: any[];
+    assignedSerialNumbers: string[];
     stepsToDisable: any[];
     opGridDataSource: TipGridDataSource<ShopFloorWorkOrderStep>;
     opGridHelper: GridHelper;
@@ -312,6 +313,9 @@ export class ShopFloorExecutionDomain extends EventQueueService<DmDomainEvents,a
     timeLapseNonSerializedBatchSelectGridConfig: TipGridConfig<any>;
     customElementDtoList: any;
     groupManagementWoTabListingSelectedIdx: number;
+    opMapSource: DataSource;
+    preventOpStepSelectionChangeDueToLinkedNCInProgress: boolean;
+    serialNumbersClickOK: Function;
 
     constructor() {
         super();

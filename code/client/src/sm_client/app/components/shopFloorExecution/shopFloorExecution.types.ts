@@ -148,3 +148,9 @@ export interface WOIPRecordsExtendedDTO extends WOIPRecordsDTO {
 export interface WOTIRecordsExtendedDTO extends WOTIRecordsDTO {
     linkedNC?: boolean;
 }
+
+export type ToolNumberEntryType = {
+    toolNum: string,
+    toolNumDesc: string,
+    toolBeingValidated: boolean
+}
