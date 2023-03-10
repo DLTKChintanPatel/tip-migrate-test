@@ -9,7 +9,7 @@ import { TmSchedulingComponent } from './tmScheduling.component';
 })
 export class TmSchedulingService {
 
-    constructor (public angularDataService: AngularDataService) {}
+    constructor(public angularDataService: AngularDataService) {}
 
     getLocationCodeBinLocationGridColumns(lang: Map<string, string>, readOnlyScaFields: boolean, self: TmSchedulingComponent): TipGridColumn[] {
         let columns: TipGridColumn[] = [

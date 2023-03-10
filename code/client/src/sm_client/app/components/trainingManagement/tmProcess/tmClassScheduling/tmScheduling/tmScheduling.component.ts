@@ -92,13 +92,13 @@ export class TmSchedulingComponent extends TmClassSchedulingCommonController imp
         this.loadData();
     }
     
-    loadData (): void {
+    loadData(): void {
         this.gridcanedit = !this.isScreenReadOnly();
         this.loadClassSchedulingList();
         this.tmClassSchedulingListGridConfig = this.tmClassSchedulingSetGridConfig();
     }
 
-    loadClassSchedulingList (): void {
+    loadClassSchedulingList(): void {
         if (this.domain.currentSelectedRecord) {
             this.tmClassSchedulingListData = lodash.cloneDeep(this.domain.currentSelectedRecord.tmSchedulingDTO);
         }
@@ -357,7 +357,7 @@ export class TmSchedulingComponent extends TmClassSchedulingCommonController imp
         }
     }
 
-    triggerDeleteRelation (): void {
+    triggerDeleteRelation(): void {
         let dataGrid: dxDataGrid = this.tmClassSchedulingListGrid.getGridInstance();
         let selectedRows: TmSchedulingDTO[] = dataGrid.getSelectedRowsData();
         if (selectedRows && this.domain.currentSelectedRecord) {

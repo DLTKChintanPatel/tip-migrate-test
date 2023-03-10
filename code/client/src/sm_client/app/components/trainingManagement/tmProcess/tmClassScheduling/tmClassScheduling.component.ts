@@ -65,8 +65,8 @@ export class TmClassSchedulingComponent extends TmClassSchedulingCommonControlle
         this.setEditorConfigForRemarksHist();
         this.setEditorConfigForClassPurposeHist();
     }
-
-    setAccess() {
+    
+    setAccess(): void {
         this.domain.accessType = this.userData.menuAccessMap[this.domain.menuAccessKey]?.accessType;
         this.domain.classAccessType = this.userData.menuAccessMap.TMtsFormView671?.accessType;
         this.domain.schedulingAccessType = this.userData.menuAccessMap.TMtsScheduling671?.accessType;

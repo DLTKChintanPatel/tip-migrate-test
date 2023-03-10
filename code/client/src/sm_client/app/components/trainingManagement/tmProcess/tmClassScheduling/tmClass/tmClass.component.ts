@@ -322,7 +322,7 @@ export class TmClassComponent extends TmClassSchedulingCommonController implemen
         this.valChanged();
     }
 
-    valChanged (): void {
+    valChanged(): void {
         if (!isNullOrEmpty(this.record.dateCompleted)
             && this.record.updatePersonnelToSkillRel == 'T'
             && this.domain.saveDataDisable) {

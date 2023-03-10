@@ -48,6 +48,7 @@ export class ClassSchedulingListComponent extends TmClassSchedulingCommonControl
             "addCol":       this.domain.addCol
         };
         this.subscribeToEventQueueService(this.domain, DOMAIN_EVENT_TYPES.RECORD_CHANGED, () => {
+            this.tmTrainingClassListDataSource.refreshMapSource();
             this.updateGridRow();
         });
     }

@@ -56,7 +56,7 @@ export class TmClassSchedulingDomain extends EventQueueService<TmClassScheduling
     roomSetupList: string[];
     followUpFrequencyList: string[];
     
-    constructor () {
+    constructor() {
         super();
         this.buIndependent = true;
         this.menuAccessKey = 'TMfrmTMClassSchedule571';
@@ -71,7 +71,7 @@ export class TmClassSchedulingDomain extends EventQueueService<TmClassScheduling
         return false;
     }
 
-    clear () {
+    clear(): void {
         this.originalGridData = [];
         this.currentGridResults = [];
         this.currentSelectedRecord = {};
@@ -123,7 +123,7 @@ export class TmClassSchedulingDomain extends EventQueueService<TmClassScheduling
         return this.gridSettings;
     }
 
-    setGridSetting(gridSetting): void {
+    setGridSetting(gridSetting: any): void {
         this.gridSettings = gridSetting;
     }
 
@@ -159,7 +159,7 @@ export class TmClassSchedulingDomain extends EventQueueService<TmClassScheduling
         this.viewOnly = viewOnly;
     }
 
-    isBuIndependent() {
+    isBuIndependent(): boolean {
         return this.buIndependent;
     }
 
@@ -187,18 +187,18 @@ export class TmClassSchedulingDomain extends EventQueueService<TmClassScheduling
         };
     }
 
-    createRecord() {
+    createRecord(): void {
         this.recordEdited = true;
         this.newRecord = true;
         this.saveDataDisable = false;
     }
 
-    recordIsEdited() {
+    recordIsEdited(): void {
         this.recordEdited = true;
         this.saveDataDisable = false;
     }
 
-    saveCancel() {
+    saveCancel(): void {
         this.recordEdited = false;
         this.newRecord = false;
         this.saveDataDisable = true;
