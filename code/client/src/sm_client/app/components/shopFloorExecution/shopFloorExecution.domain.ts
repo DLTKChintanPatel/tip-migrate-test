@@ -6,7 +6,7 @@ import lodash from "lodash";
 import $log from 'hlog';
 import { SfeClock } from "../../common/dataservice/domain/sfeClock.model";
 import { TipQaUiElement } from "../tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
-import { SfeListInfo, ListQueryType, ShopFloorWorkOrderStep, ShopFloorOperationInfo, ShopFloorWorkOrderItem, GroupManagementCompletionStatus, TimeLapseGridFetchInfo, OpCritRequiredToolsExtended , ShopDataInfoType} from "./shopFloorExecution.types";
+import { SfeListInfo, ListQueryType, ShopFloorWorkOrderStep, ShopFloorOperationInfo, ShopFloorWorkOrderItem, GroupManagementCompletionStatus, TimeLapseGridFetchInfo, OpCritRequiredToolsExtended , ShopDataInfoType, SfeCustomElementsInfo} from "./shopFloorExecution.types";
 import { BasicDropdownElement } from "../../types/tipBasicTypes";
 import { TipGridDataSource } from "../tipBasicComponents/grid/gridDataSource.util";
 import { GridHelper } from "../tipBasicComponents/grid/gridHelper.util";
@@ -44,9 +44,12 @@ import { SFEToolUsageDTO } from "../../common/dataservice/dto/sFEToolUsageDTO.mo
 import { OpCodeSpecificSerializedGroupCreateInfoDTO } from "../../common/dataservice/dto/opCodeSpecificSerializedGroupCreateInfoDTO.model";
 import { StepCustomElementSaveDataDTO } from "../../common/dataservice/dto/stepCustomElementSaveDataDTO.model";
 import { SnCustomData } from "../../common/dataservice/domain/snCustomData.model";
+import { GOperation } from "../../common/dataservice/domain/gOperation.model";
+import { GWorkOrderOperationSteps } from "../../common/dataservice/domain/gWorkOrderOperationSteps.model";
+import { SnBomLower } from "../../common/dataservice/domain/snBomLower.model";
 
 
-export type DmDomainEvents = "PROCESS_DM" | "BATCH_LOCKED" | "OP_STEP_READONLY_LOGIC_CHANGED" | "LOAD_OPERATIONS" 
+export type DmDomainEvents = "PROCESS_DM" | "BATCH_LOCKED" | "OP_STEP_READONLY_LOGIC_CHANGED" | "LOAD_OPERATIONS" | "GROUP_MANAGEMENT_MODAL_CLOSED"
     | "LAUNCH_GROUP_MANAGEMENT" | "BATCH_RECORD_CANCELED"  | "SFE_RECORD_CHANGED" | "OPERATION_CHANGED" | "BATCH_NUMBER_UPDATE";
 
 const TIC: WeakMap<any, any> = new WeakMap();
@@ -212,7 +215,7 @@ export class ShopFloorExecutionDomain extends EventQueueService<DmDomainEvents,a
     timeLapseGridFetchInfo: TimeLapseGridFetchInfo;
     warningMessage: string;
     lockedBatchPk: number;
-    selectedGroupManagementWoTabListingRow: any;
+    selectedGroupManagementWoTabListingRow: OperationStepBatchDTO;
     submitData: any;
     partNumberRecordWithExtention: ItemMasterDTO;
     opListResPromise: Promise<void>;
@@ -272,12 +275,54 @@ export class ShopFloorExecutionDomain extends EventQueueService<DmDomainEvents,a
     customElementsInstDataFromDb: SnCustomData[];
     workOrderHasBatch: Map<string, boolean>;
     completeGroupListingData: OperationStepBatchDTO[];
+    groupListingGridData: OperationStepBatchDTO[];
     groupManagementInfoForSaveCustomData: OperationStepBatchDTO;
     shopDataOpenedFromGroupManagement: boolean;
     batchInfoFetchedAfterSaving: boolean;
+    shopDataInfo: ShopDataInfoType;
+    snTransHistSnList: number[];
+    customElementDtoList: SfeCustomElementsInfo[][];
+    groupManagementWoTabListingSelectedIdx: number;
+    serializedGroup: boolean;
+    focusWoTabWoCell: boolean;
+    focusWoTabSerialCell: boolean;
+    groupInfoSet: boolean;
+    serializedGroupOpVerified: boolean;
+    allowGroupManagementWoGridCellEdit: boolean;
+    woTabWoCellFocusCount: number;
+    lastEditedWoTabGridCell: string;
+    sfeGroupManagementWoGridConfig: TipGridConfig<OperationStepBatchDTO>;
+    newGroupRowCount: number;
+    startLoginId: string;
+    startDateTime: string;
+    stopLoginId: string;
+    stopDateTime: string;
+    currentlySelectedGroupManagementRow: OperationStepBatchDTO;
+    selectedOperationRecordForGroupCreation: GOperation;
+    preserveGroupManageWoTabRowSelection: boolean;
+    currentlySelectedGroupManagementRowIndex: number;
+    serialNumToSerialPkForGroupCreation: Map<string, number>;
+    sfeSerialListingForGroupCreationGridData: OperationStepBatchDTO[];
+    newlyCreatedGroup: OperationStepBatchDTO;
+    focusWorkOrderCell: boolean;
+    focusSerialNumberCell: boolean;
+    currentSelectedSerailListingForGroupCreationIdx: number;
+    newRowWoCellFocusCount: number;
+    currentSelectedSerialListingForGroupCreationRow: OperationStepBatchDTO;
+    lastEditedSerializedGridCell: string;
+    validStepsCandidateForGroupCreate: GWorkOrderOperationSteps[];
+    woOpStepToDataSegmentListMap: Map<string, string>;
+    sfeSerialListingForGroupCreationGridConfig: TipGridConfig<OperationStepBatchDTO>;
+    rowIdentifierForGroupCreationRow: number;
+    woBOMGridData: SnBomLower[];
+    woBOMGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
+    woBOMGridGenericName: GRID_CONTAINERS_GENERIC_NAMES;
+    woBOMGridConfig: TipGridConfig<SnBomLower>;
     timeLapseWarningResolveFunc: () => void;
     groupManagementCompleteBatchDeferred: (GroupManagementCompletionStatus) => void;
+    timeLapsePromptCheckDeferred: () => void;
     singleStepCompletionPromise: (boolean) => void;
+    workingQtyModalDeffer: (boolean) => void;
     
     sfeOperationQuickGridHelper: GridHelper;
     sfeOperationQuickDataGrid: GridComponent;
@@ -305,14 +350,6 @@ export class ShopFloorExecutionDomain extends EventQueueService<DmDomainEvents,a
     reassignFindFormSettings: any;
 
     allAttachmentBarComponents: TipAttachmentBarComponent[];
-    offClockOffWarn: boolean;
-    shopDataOpenedFromGroupManagement: boolean;
-    shopDataInfo: ShopDataInfoType;
-    snTransHistSnList: number[];
-    timeLapseSerializedBatchSelectGridConfig: TipGridConfig<any>;
-    timeLapseNonSerializedBatchSelectGridConfig: TipGridConfig<any>;
-    customElementDtoList: any;
-    groupManagementWoTabListingSelectedIdx: number;
 
     constructor() {
         super();

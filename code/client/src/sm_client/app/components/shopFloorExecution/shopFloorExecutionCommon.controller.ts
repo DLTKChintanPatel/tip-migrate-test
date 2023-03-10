@@ -207,6 +207,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
     instructionImage: any[];
     memoText: string;
     instructionAttachSettings: TipAttachmentSettings;
+    groupNoteAttachSettings: TipAttachmentSettings;
     memoHeight: number;
     customRecordDetail: GUiCustomRecords;
     instCustomElementAttachmentBarComponents: TipAttachmentBarComponent[];
@@ -4557,7 +4558,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
         });
     }
 
-    selectSerialModalClickOk(groupManagementInfo?: OperationStepBatchDTO, selectedOps: string[]): void {
+    selectSerialModalClickOk(groupManagementInfo?: OperationStepBatchDTO, selectedOps?: string[]): void {
         let serialNumberList: string[] = [];
         if (objectIsEmpty(selectedOps)) {
             let selectedOpts: JQuery<HTMLOptionElement> = $('#assignedSerial option');
@@ -6946,7 +6947,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
         }
     }
 
-    buildCustomDataElements(instructionData: SFEInstructionDataResponseDTO, groupManagementInfo: OperationStepBatchDTO, fromCompletion: boolean = false): Promise<void> {
+    buildCustomDataElements(instructionData?: SFEInstructionDataResponseDTO, groupManagementInfo?: OperationStepBatchDTO, fromCompletion: boolean = false): Promise<void> {
         let customElementCounter = 0;
         this.customElementData = !this.customElementData ? {} : this.customElementData;
         let resolveFunc: () => void;
