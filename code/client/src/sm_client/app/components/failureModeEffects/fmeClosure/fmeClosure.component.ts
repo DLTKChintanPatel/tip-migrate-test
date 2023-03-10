@@ -58,6 +58,7 @@ export class FmeClosureComponent extends FailureModeEffectsCommonController impl
 
     ngOnInit(): void {
         super.onInit();
+        this.isFromUIConfig = false;
         if (this.uiRouter.globals.current.name?.includes('fmetypeuiconfig')) {
             this.isFromUIConfig = true;
             this.domain.clear();
@@ -125,6 +126,8 @@ export class FmeClosureComponent extends FailureModeEffectsCommonController impl
             this.disableAllValidationIcons();
             this.initAttachmentBars();
             this.initUISortingOptions();
+            uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(this.adminDrawerView);
+            uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(this.generalView);
             this.lookUpUIElementById = uiLayoutUtils.createAndLoadLookUpMap(this.getCombinedArrayOfAllSection());
             if (this.isFromUIConfig) {
                 this.fmeRecord = {};
@@ -178,17 +181,14 @@ export class FmeClosureComponent extends FailureModeEffectsCommonController impl
         }
     }
 
-    getSortableOptionsProperties(viewName: string) {
+    getSortableOptionsProperties(viewName: string): TipUiSortableOptions {
         return {
-            "connectWith": '#FMEClosureParentId .tipitem',
-            'ui-floating': true,
-            "helper":      'clone',
             "receive":     () => {
                 this.receiving = true;
             },
             "update": () => {
                 if (this.receiving) {
-                    this[viewName].map(function (i) {
+                    this[viewName].map((i) => {
                         if (i.validationType == 'D') {
                             i.validationType = 'O';
                         }
@@ -200,7 +200,7 @@ export class FmeClosureComponent extends FailureModeEffectsCommonController impl
             },
             "stop": () => {
                 if (this.updating) {
-                    this.updateFmeType(this);
+                    this.updateFmeType();
                 }
                 this.updating = false;
             }
@@ -276,12 +276,11 @@ export class FmeClosureComponent extends FailureModeEffectsCommonController impl
         return Promise.resolve({} as LoadLayoutResponseDTO);
     }
 
-    updateFmeType(scope) {
-        let self = scope;
-        self.updateCustomElementsValidations(self);
-        self.removeFieldsFromAdminDrawerView();
-        self.fmeTypeDomain.recordEdited = true;
-        self.fmeTypeDomain.saveDataDisable = false;
+    updateFmeType() {
+        this.updateCustomElementsValidations();
+        this.removeFieldsFromAdminDrawerView();
+        this.fmeTypeDomain.recordEdited = true;
+        this.fmeTypeDomain.saveDataDisable = false;
     }
 
     saveConfiguration () {
@@ -395,7 +394,7 @@ export class FmeClosureComponent extends FailureModeEffectsCommonController impl
         let removeableFields = this.getRemoveableFieldsFromAdminDrawer();
         let removeElement = this.adminDrawerView.find(item => Object.keys(removeableFields).includes(item.id as string));
         let index = this.adminDrawerView.indexOf(removeElement);
-        if (!this.isNullOrEmpty(removeElement) && index > -1) {
+        if (!isNullOrEmpty(removeElement) && index > -1) {
             this.adminDrawerView.splice(index, 1);
             this[removeableFields[removeElement.id]].push(removeElement);
         }

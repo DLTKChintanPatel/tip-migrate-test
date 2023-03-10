@@ -27,7 +27,7 @@ import { ValidateApprovedGrpRequestDTO } from 'src/sm_client/app/common/dataserv
 import { FmeApprovalsListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/fmeApprovalsListRequestDTO.model';
 import { FmeApprovalCommentsAttachRequestDTO } from 'src/sm_client/app/common/dataservice/dto/fmeApprovalCommentsAttachRequestDTO.model';
 import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
-import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { isNullOrEmpty, objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { InfoDrillDownType } from "src/sm_client/app/common/dataservice/dto/infoDrilldownRequestDTO.model";
 
 interface FmeApprovalData extends FmeData {
@@ -135,28 +135,28 @@ export class FmeApprovalsComponent extends FailureModeEffectsCommonController im
             this.commentsAttachSettings.attachmentGrp = this.fmeRecord.attachGrpAppr;
 
             // TODO: Check locked by properly
-            // this.checkRecordLockStatus(this.fmeRecord.fmesn, false).then(data => {
-            //     if (!objectIsEmpty(data)) {
-            //         if (data.message) {
-            //             // TODO: Check proper validation
-            //             this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-            //                 this.unlockFme(this.fmeRecord.fmesn);
-            //             });
-            //         } else if (data.isLocked && this.domain.lockedByOther) {
-            //             this.setScreenViewOnly(true);
-            //             if (data.lockedBy != this.userData.loginId) {
-            //                 this.warningMessage = this.generateRecordLockInfoMessage(data);
-            //                 this.showMessageBox(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-            //                     this.unlockFme(this.fmeRecord.fmesn);
-            //                 });
-            //             }
-            //         } else {
-            //             if (this.notificationService) {
-            //                 this.notificationService.subscribe("FME" + this.fmeRecord.fmesn + this.userData.businessUnit, this);
-            //             }
-            //         }
-            //     }
-            // });
+            this.checkRecordLockStatus(this.fmeRecord.fmesn, false).then(data => {
+                if (!objectIsEmpty(data)) {
+                    if (data.message) {
+                        // TODO: Check proper validation
+                        this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                            this.unlockFme(this.fmeRecord.fmesn);
+                        });
+                    } else if (data.isLocked && this.domain.lockedByOther) {
+                        this.setScreenViewOnly(true);
+                        if (data.lockedBy != this.userData.loginId) {
+                            this.warningMessage = this.generateRecordLockInfoMessage(data);
+                            this.showMessageBox(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                                this.unlockFme(this.fmeRecord.fmesn);
+                            });
+                        }
+                    } else {
+                        if (this.notificationService) {
+                            this.notificationService.subscribe("FME" + this.fmeRecord.fmesn + this.userData.businessUnit, this);
+                        }
+                    }
+                }
+            });
         }
 
         if (this.fmeRecord && this.fmeRecord.fmesn > 0) {
@@ -263,7 +263,7 @@ export class FmeApprovalsComponent extends FailureModeEffectsCommonController im
         return order ? ++order : order;
     }
 
-    createFmeApprovalGroup(newApprovalGroupOrLoginId) {
+    createFmeApprovalGroup(newApprovalGroupOrLoginId: string) {
         let params: FmeApprovalsCreateOrUpdateRequestDTO = {
             "fmeAppr": {
                 "fmeApprPk":    0,
@@ -381,7 +381,7 @@ export class FmeApprovalsComponent extends FailureModeEffectsCommonController im
         this.fmeRecord = fmeRecord;
     }
 
-    markNotApplicable(yes?) {
+    markNotApplicable(yes?: boolean) {
         if (this.selectedRowData.datetimeAppr) {
             this.showMessageBox("APPROVAL_HAS_ALREADY_BEEN_MARKED", this.enums.MESSAGE_DIALOG_BOX.OK);
         } else if (!yes) {
@@ -421,10 +421,13 @@ export class FmeApprovalsComponent extends FailureModeEffectsCommonController im
     }
 
     processToNextStatus() {
-        this.domain.dispatchEvent("PROCESS_TO_NEXT_STATUS");
+        this.domain.dispatchEvent("PROCESS_TO_NEXT_STATUS", {
+            "approvalOrLoginId": null,
+            "userAcceptedAllWarnings": false
+        });
     }
 
-    markAsApproved(yes?) {
+    markAsApproved(yes?: boolean) {
         if (this.selectedRowData.datetimeAppr) {
             this.showMessageBox("APPROVAL_HAS_ALREADY_BEEN_MARKED", this.enums.MESSAGE_DIALOG_BOX.OK);
         } else if (!yes) {
@@ -479,7 +482,7 @@ export class FmeApprovalsComponent extends FailureModeEffectsCommonController im
         }
     }
 
-    markAsReject(yes?) {
+    markAsReject(yes?: boolean) {
         if (this.selectedRowData.datetimeAppr) {
             this.showMessageBox("APPROVAL_HAS_ALREADY_BEEN_MARKED", this.enums.MESSAGE_DIALOG_BOX.OK);
         } else if (!yes) {
