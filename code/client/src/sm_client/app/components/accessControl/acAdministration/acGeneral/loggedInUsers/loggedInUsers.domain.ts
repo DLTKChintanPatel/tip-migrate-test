@@ -6,6 +6,7 @@ import { EventQueueService } from "src/sm_client/app/appEvent/event.queue.servic
 import { TempEmptyModel } from "src/sm_client/app/common/dataservice/domain/tempEmptyModel.model";
 import { DomainEventTypes, TabInfo } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types";
 import { CustomTabInfoListSettings, GenericCodeMaintenanceUtils } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils";
+import { CODE_MAINTENANCE_TABS } from "src/sm_client/app/components/common/enums-angular";
 import { GridComponent } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
 import { CodeMaintenanceDomainInterface } from "src/sm_client/app/interfaces/codeMaintenanceDomain.interface";
 
@@ -34,6 +35,8 @@ export class LoggedInUsersDomain extends EventQueueService<LoggedInUsersDomainEv
     tabInfoList: TabInfo[];
     viewOnly: boolean;
     showAllBu: boolean;
+    customTabInfoListSettings: CustomTabInfoListSettings;
+
 
 
 
@@ -41,10 +44,30 @@ export class LoggedInUsersDomain extends EventQueueService<LoggedInUsersDomainEv
         super();
         this.buIndependent = true;
         this.menuAccessKey = 'ACfrmLoggedInUser326';
-        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("app.accesscontrol.loggedinusers","LOGGED_IN_USERS");
+        //this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("app.accesscontrol.loggedinusers","LOGGED_IN_USERS");
+        this.customTabInfoListSettings = this.getCustomTabSettings();
+        this.tabInfoList = GenericCodeMaintenanceUtils.getCustomTabInfoList("app.accesscontrol.loggedinusers", this.customTabInfoListSettings);
+        
         this.clear();
         this.showAllBu = true;
     }
+
+    getCustomTabSettings() : CustomTabInfoListSettings {
+        return [
+            {
+                name: CODE_MAINTENANCE_TABS.LIST,
+                url: 'list',
+                title: 'LIST',
+            },
+            {
+                name: CODE_MAINTENANCE_TABS.CHART,
+                url: 'chart',
+                title: 'CHART',
+            },
+        ]
+    }
+
+    
 
     /*
     constructor () {

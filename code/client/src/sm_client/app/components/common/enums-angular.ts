@@ -1340,6 +1340,7 @@ export enum CODE_MAINTENANCE_TABS {
   LIST =      "list",
   FORM_VIEW = "formView",
   RESULT = "result",
+  CHART = "chart",
 }
 
 
