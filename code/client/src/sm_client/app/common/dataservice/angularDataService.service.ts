@@ -2350,6 +2350,7 @@ import { RiTransactUpdateRequestDTO } from './dto/riTransactUpdateRequestDTO.mod
 import { RiTransactUpdateResponseDTO } from './dto/riTransactUpdateResponseDTO.model';
 import { PortalRequestDTO } from './dto/portalRequestDTO.model';
 import { ValidateFieldsResponseDTO } from './dto/validateFieldsResponseDTO.model';
+import { CalineClsListDTO } from './dto/calineClsListDTO.model';
 
 
 const HTTP = new WeakMap();
@@ -6055,6 +6056,10 @@ export class AngularDataService {
     
     saveCauseCorrectiveAction(params: CalineCaCoListDTO) {
         return this.doPut<CalineCaCoListDTO>('ca/saveCauseCorrectiveAction', params);
+    }
+
+    saveCaClosure(params: CalineClsListDTO) {
+        return this.doPut<CalineClsListDTO>('ca/saveClosure', params);
     }
     
     saveTaskPlans(params: CaTaskPlanUpdateDTO, hideLoadPanel?: boolean, sync?: boolean) {
