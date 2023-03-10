@@ -12,7 +12,7 @@ import { TipSharedService } from '../../sharedTools/tipSharedService.service';
 import lodash from 'lodash';
 import { isNullOrEmpty } from '../../utils/objectUtils';
 import { dateToFrmtDate, dateToFrmtDateDetailedWithoutAmPm, frmtDateDetailedToDate, frmtDateToDate } from '../../utils/dateUtils';
-import BaseComponentController from '../baseComponent.controller';
+import BaseComponentController, { CleanUpEvents, StateTransitionInfo } from '../baseComponent.controller';
 import { OnDestroy, OnInit } from '@angular/core';
 import { TipQaUiElement } from '../tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
 import { uiLayoutUtils } from '../../utils/uiLayoutUtils';
@@ -39,7 +39,7 @@ import { RiPoLineItem } from '../../common/dataservice/domain/riPoLineItem.model
     validData: boolean;
     confirmMessage: string;
     messageKey: string;
-    processReport: any;
+    processReport: any = {};
     detailedMeasurementDisable: boolean;
     srPartStatusData: PartStatusResponseDTO;
     hasCustomElement: boolean;
@@ -50,7 +50,7 @@ import { RiPoLineItem } from '../../common/dataservice/domain/riPoLineItem.model
     performNextStep: any;
     isModifyKeyDataOkClicked: boolean;
     keyDataOriginalData: RiTransactDTO[];
-    previewCriteriaFields: any;
+    previewCriteriaFields: any = {};
     fromKeyData: boolean;
     purchasingDetailsConfig: TipGridConfig<any>;
     clauseList: RiClauseDTO[];
@@ -92,7 +92,7 @@ import { RiPoLineItem } from '../../common/dataservice/domain/riPoLineItem.model
             self.vari = self.dataService.returnLanguage();
         });
 
-        if (!this.tipSharedService.stateInfoService.stateInfo.previousState.includes('receivinginspection')) {
+        if (!this.tipSharedService.stateInfoService.getPreviousState().includes('receivinginspection')) {
             //this.domain.clear();  //Doing so RI doesn't work if user use MRU to come to RI screen
             this.domain.setRiSetup({});
             this.clearSourceInspQueryCheckBox();
@@ -884,15 +884,15 @@ import { RiPoLineItem } from '../../common/dataservice/domain/riPoLineItem.model
         }
     }
 
-    cleanup(eventType, transitionInfo) {
+    cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo) {
         $log.info("cleanup eventType =" + eventType);
         var doLogout = true;
         switch (eventType) {
             case "stateChange":
                 super.cleanup();
-                $log.info("goingtostate=", transitionInfo.getGoingToState());
+                $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.checkNavigationValidity()) {
-                    event.preventDefault();
+                    doLogout = false;
                     this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.openSaveCancelWarningModal();
                 } else {
@@ -904,7 +904,6 @@ import { RiPoLineItem } from '../../common/dataservice/domain/riPoLineItem.model
                         }
                     }
                 }
-                doLogout = false;
                 break;
             case "tip:download":
                 doLogout = false;

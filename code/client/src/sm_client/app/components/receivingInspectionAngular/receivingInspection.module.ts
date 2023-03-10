@@ -24,6 +24,7 @@ import { UIRouterModule } from "@uirouter/angular";
 import { ReceivingInspectionState } from "./receivingInspection.state";
 import { ReceivingInspection } from "./receivingInspection.component";
 import { FormsModule } from "@angular/forms";
+import { ReceivingInspectionListModule } from "./receivingInspectionList/receivingInspectionList.module";
 
 @NgModule({
   imports: [
@@ -53,6 +54,7 @@ import { FormsModule } from "@angular/forms";
         ReceivingInspectionState
       ]
   }),
+  ReceivingInspectionListModule,
   ],
   entryComponents: [],
   declarations: [ReceivingInspection]

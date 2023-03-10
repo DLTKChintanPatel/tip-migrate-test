@@ -15,6 +15,7 @@ import { PartGroupFindFormComponent } from '../common/findFormAngular/partGroupF
 import { PartNumberFindFormComponent } from '../common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
 import { SupplierFindFormComponent } from '../common/findFormAngular/supplierFindForm/supplierFindForm.component';
 import { WarehouseFindFormComponent } from '../common/findFormAngular/warehouseFindForm/warehouseFindForm.component';
+import { QueryBuilderQueryType } from '../tipBasicComponents/query-builder/query-builder.types';
 
 export type ReceivingInspectionDomainEventTypes = "CUSTOM_DATE_TIME_MODIFIED" | "RECEIVING_INSPECTION_RECORD_CHANGED" 
 | "SAVE_RECEIVING_INSPECTION_CHANGES" | "CANCEL_RECEIVING_INSPECTION_CHANGES" | "ADD_SI_RECORD" | "RELOAD_PREVIEW_CRITERIA_TAB" | "RECEIVING_INSPECTION_INITIALIZE_LAYOUT";
@@ -63,6 +64,8 @@ export class ReceivingInspectionDomain extends EventQueueService<ReceivingInspec
     initiationRecordsSavedLocally: boolean;
     skipLotParamsCashed: any;
     associatedSubtiersIndices: any[];
+    qfQuery: QueryBuilderQueryType;
+    userData: any;
   
     allSelectedListRows: any[];
     // Criteria Tab
@@ -135,11 +138,17 @@ export class ReceivingInspectionDomain extends EventQueueService<ReceivingInspec
 
         this.clear();
     }
-    onBusinessUnitUpdated(userData: any) {
-        throw new Error('Method not implemented.');
+
+    onBusinessUnitUpdated(userData: any): void {
+        this.setUserData(userData)
     }
+
+    setUserData(userData: any): void {
+        this.userData = userData;
+    }
+
     shouldClear(userData: any): boolean {
-        throw new Error('Method not implemented.');
+        return (userData && this.userData && this.userData.businessUnit !== userData.businessUnit)
     }
 
     clear() {

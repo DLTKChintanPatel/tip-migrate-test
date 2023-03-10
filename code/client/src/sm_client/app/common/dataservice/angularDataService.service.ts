@@ -2368,6 +2368,10 @@ import { SiCreateResponseDTO } from './dto/siCreateResponseDTO.model';
 import { RiMasterRequestDTO } from './dto/riMasterRequestDTO.model';
 import { RiMasterResponseDTO } from './dto/riMasterResponseDTO.model';
 import { SaveRiSubTierAssociationRequestDTO } from './dto/saveRiSubTierAssociationRequestDTO.model';
+import { ReprocessForAutomationReqDTO } from './dto/reprocessForAutomationReqDTO.model';
+import { ReprocessForAutomationRespDTO } from './dto/reprocessForAutomationRespDTO.model';
+import { RiMassReassignRequestDTO } from './dto/riMassReassignRequestDTO.model';
+import { RiMassReassignResponseDTO } from './dto/riMassReassignResponseDTO.model';
 
 
 const HTTP = new WeakMap();
@@ -10246,6 +10250,14 @@ export class AngularDataService {
 
     saveRiSubTierAssociation(params: SaveRiSubTierAssociationRequestDTO) {
         return this.doPut<BaseDTO>('ri/saveRiSubTierAssociation', params);
+    }
+    
+    reProcessForAutomation(params: ReprocessForAutomationReqDTO) {
+        return this.doPut<ReprocessForAutomationRespDTO>('ri/reprocessForAutomation', params);
+    }
+    
+    massReassignRi(params: RiMassReassignRequestDTO) {
+        return this.doPut<RiMassReassignResponseDTO>('ri/massReassign', params);
     }
 }
 
