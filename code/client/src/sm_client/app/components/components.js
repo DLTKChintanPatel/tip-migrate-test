@@ -65,7 +65,6 @@ import './riAdministration/riFai/riFai.js';
 // import './codeMaintenance/approvalGroup1/approvalGroup';
 // import './codeMaintenance/dmType/dmType';
 import './trainingManagement/trainingManagement';
-import './trainingManagement/tmProcess/tmClassScheduling/tmClassScheduling';
 // import './trainingManagement/tmProcess/tmSkillLevel/tmSkillLevel';
 import './trainingManagement/tmProcess/tmPersonnelToSkillRelation/tmPersonnelToSkillRelation';
 import './auditAdministration/amCommonCriteria/amCommonCriteria';
@@ -270,7 +269,6 @@ export default angular.module('app.components', [
     // 'app.rimaintenance',
     // 'app.chlettertype',
     // 'app.chreports',
-    'app.tmclassscheduling',
     // 'app.tmskilllevel',
     'app.tmpersonneltoskillrelation',
     // chEscalation.name,

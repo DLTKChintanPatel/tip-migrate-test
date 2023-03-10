@@ -2352,6 +2352,16 @@ import { SrReceiverUpdateRequestDTO } from './dto/srReceiverUpdateRequestDTO.mod
 import { SrReceiverUpdateResponseDTO } from './dto/srReceiverUpdateResponseDTO.model';
 import { RiTransactUpdateRequestDTO } from './dto/riTransactUpdateRequestDTO.model';
 import { RiTransactUpdateResponseDTO } from './dto/riTransactUpdateResponseDTO.model';
+import { PortalRequestDTO } from './dto/portalRequestDTO.model';
+import { ValidateFieldsResponseDTO } from './dto/validateFieldsResponseDTO.model';
+import { PersonnelToDeptNumRequestDTO } from './dto/personnelToDeptNumRequestDTO.model';
+import { PersonnelToDeptNumResponseDTO } from './dto/personnelToDeptNumResponseDTO.model';
+import { SaveClassSchedulingRequestDTO } from './dto/saveClassSchedulingRequestDTO.model';
+import { TmClassHistRequestDTO } from './dto/tmClassHistRequestDTO.model';
+import { TmClassHistResponseDTO } from './dto/tmClassHistResponseDTO.model';
+import { TmClassListResponseDTO } from './dto/tmClassListResponseDTO.model';
+import { UpdatePersonnelToSkillRecordsRequestDTO } from './dto/updatePersonnelToSkillRecordsRequestDTO.model';
+import { UpdatePersonnelToSkillRecordsResponseDTO } from './dto/updatePersonnelToSkillRecordsResponseDTO.model';
 
 
 const HTTP = new WeakMap();
@@ -10176,6 +10186,34 @@ export class AngularDataService {
 
     updateSaveRiTransact(params: RiTransactUpdateRequestDTO) {
         return this.doPut<RiTransactUpdateResponseDTO>('ri/updateSaveRiTransact', params);
+    }
+
+    validateDocumentReassignmentUser(params: PortalRequestDTO) {
+        return this.doPut<ValidateFieldsResponseDTO>("validateDocumentReassignmentUser", params).pipe(map(response => response.body));
+    }
+
+    validateDmDocumentReassignmentUser(params: PortalRequestDTO) {
+        return this.doPut<ValidateFieldsResponseDTO>("validateDmDocumentReassignmentUser", params).pipe(map(response => response.body));
+    }
+
+    queryClassSchedule(params: QueryRequestDTO) {
+        return this.doPut<TmClassListResponseDTO>('tm/queryClassSchedule', params);
+    }
+
+    applyUpdatePersonnelToSkillRelationRecords(params: UpdatePersonnelToSkillRecordsRequestDTO) {
+        return this.doPut<UpdatePersonnelToSkillRecordsResponseDTO>('tm/updatePersonnelToSkillRecords', params);
+    }
+
+    saveUpdateClassScheduling(params: SaveClassSchedulingRequestDTO) {
+        return this.doPut<TmClassListResponseDTO>('tm/saveOrUpdateClassScheduling', params);
+    }
+
+    getPersonnelIdDeptNum(params: PersonnelToDeptNumRequestDTO) {
+        return this.doPut<PersonnelToDeptNumResponseDTO>('tm/getPersonnelIdDeptNum', params);
+    }
+
+    getTmTrainingClassHist(params: TmClassHistRequestDTO) {
+        return this.doPut<TmClassHistResponseDTO>('tm/getTmTrainingClassHist', params);
     }
 }
 
