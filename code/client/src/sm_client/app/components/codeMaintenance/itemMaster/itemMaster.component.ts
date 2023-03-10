@@ -258,7 +258,7 @@ export class ItemMaster extends ItemMasterCommonController implements OnInit, On
 
     createNewRecord(): void {
         this.domain.recordCreationInProcess = true;
-        this.navToTab('app.itemmaster.itemmasterpartnumber');
+        this.navToTab('app.itemmaster.itemmasterpartnumber', true);
     }
 
     showHoldButton() : boolean {

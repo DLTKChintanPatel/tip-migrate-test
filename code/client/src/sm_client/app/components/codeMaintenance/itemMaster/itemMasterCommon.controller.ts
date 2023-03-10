@@ -20,8 +20,13 @@ export class ItemMasterCommonController extends BaseComponentController {
         this.setAccess();
     }
 
-    navToTab(url: string): void {
-        this.uiRouter.stateService.go(url);
+    navToTab(url: string, reload?: boolean): void {
+        if (reload) {
+            this.uiRouter.stateService.go(url, {}, {reload:url});
+        } else {
+            this.uiRouter.stateService.go(url);
+        }
+
     }
 
     isFieldReadOnly(): boolean {
