@@ -633,21 +633,6 @@ export class FailureModeEffectsComponent extends FailureModeEffectsCommonControl
         }
     }
 
-    handleProcessValidationErrors(approvalOrLoginId, message) {
-        let errorAndWarningMessageObj = this.handleValidationErrors(message, false);
-        let errorMessage = errorAndWarningMessageObj['errorMessage'];
-        let warningMessage = errorAndWarningMessageObj['warningMessage'];
-
-        this.isUserAcceptedWarning(errorMessage, warningMessage).then(accept => {
-            if (accept) {
-                this.domain.dispatchEvent(this.BROADCAST_MESSAGES.PROCESS_TO_NEXT_STATUS, {
-                    "approvalOrLoginId":       approvalOrLoginId,
-                    "userAcceptedAllWarnings": accept
-                });
-            }
-        });
-    }
-
     allowReverse() {
         let row = this.domain.getFmeRecord();
         if (!row) {
@@ -872,5 +857,51 @@ export class FailureModeEffectsComponent extends FailureModeEffectsCommonControl
 
     dateToFrmtDateDetailedCorrectHoursWrapper(date) {
         return dateToFrmtDateDetailedCorrectHours(date);
+    }
+
+    processToNextStatus(approvalOrLoginId: string, userAcceptedAllWarnings?: boolean) {
+        if (userAcceptedAllWarnings) {
+            this.actuallyProcessToNextStatus(approvalOrLoginId, userAcceptedAllWarnings);
+        } else {
+            this.domain.dispatchEvent(this.BROADCAST_MESSAGES.VALIDATE_REQUIRED_CUSTOM_FIELDS, {
+                "approvalOrLoginId": approvalOrLoginId
+            });
+        }
+    }
+
+    actuallyProcessToNextStatus(approvalOrLoginId: string, userAcceptedAllWarnings: boolean) {
+        // saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => { TODO:
+            this.requireGroupForProcess = false;
+            let fmesn = this.domain.getFmeRecord().fmesn;
+            this.lockFme(fmesn);
+            let params: FmeProcessStatusRequestDTO = {
+                "fmesn":                   fmesn,
+                "businessUnit":            this.userData.businessUnit,
+                "conditions":              this.getListQueryConditions(),
+                "approvalOrLoginId":       approvalOrLoginId,
+                "userAcceptedAllWarnings": userAcceptedAllWarnings
+            };
+            this.failureModeEffectsService.processToNextStatus(params).subscribe(data => {
+                if (data.validationFailed) {
+                    this.handleProcessValidationErrors(approvalOrLoginId, data.message);
+                } else if (data.approvalOrLoginIdRequired) {
+                    this.nextTaskAfterApprovalGroupFindFormClickOk = "PROCESS";
+                    let supplierRestObj = this.getRestrictSupplierParamInfoObj(this.domain.getFmeRecord().fmeSupplier, this.domain.getFmeRecord().siteCode, this.domain.supplierRestrictionObj.supplierRestricted, true, true);
+                    this.reassignFindFormSettings = {
+                        fromModule: "SINGLE_LOGIN_OR_APPROVAL_GROUP",
+                    }
+                    this.reassignFindForm.loadComponent().then(element => {
+                        element.showPersonApprovalFindForm(false, supplierRestObj);
+                    });
+                } else if (data.message) {
+                    this.showWarningMessage(data.message);
+                } else {
+                    this.saveDataCompleted(data.fmeData, data.fmeListRow, false);
+                    this.domain.dispatchEvent( this.BROADCAST_MESSAGES.FME_RECORD_CHANGED );
+                    this.navigateToTabBasedOnStatus();
+                }
+                this.unlockFme(fmesn);
+            });
+        // });
     }
 }

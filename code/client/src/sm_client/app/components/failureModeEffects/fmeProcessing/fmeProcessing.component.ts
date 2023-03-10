@@ -404,7 +404,10 @@ export class FmeProcessingComponent extends FailureModeEffectsCommonController i
 
     processToNextStatus(approvalOrLoginId: string, userAcceptedAllWarnings: boolean) {
         if (userAcceptedAllWarnings || this.validateRequiredCustomFieldsOfProcessing()) {
-            super.processToNextStatus(approvalOrLoginId, userAcceptedAllWarnings);
+            this.domain.dispatchEvent(this.BROADCAST_MESSAGES.PROCESS_TO_NEXT_STATUS, {
+                "approvalOrLoginId": approvalOrLoginId,
+                "userAcceptedAllWarnings": userAcceptedAllWarnings
+            });
         }
     }
 

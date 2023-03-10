@@ -91,50 +91,6 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
         }, 0);
     }
 
-    processToNextStatus(approvalOrLoginId: string, userAcceptedAllWarnings?: boolean) {
-        if (userAcceptedAllWarnings) {
-            this.actuallyProcessToNextStatus(approvalOrLoginId, userAcceptedAllWarnings);
-        } else {
-            this.domain.dispatchEvent(this.BROADCAST_MESSAGES.VALIDATE_REQUIRED_CUSTOM_FIELDS, {
-                "approvalOrLoginId": approvalOrLoginId
-            });
-        }
-    }
-
-    actuallyProcessToNextStatus(approvalOrLoginId: string, userAcceptedAllWarnings: boolean) {
-        // saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => { TODO:
-            this.requireGroupForProcess = false;
-            let fmesn = this.domain.getFmeRecord().fmesn;
-            this.lockFme(fmesn);
-            let params: FmeProcessStatusRequestDTO = {
-                "fmesn":                   fmesn,
-                "businessUnit":            this.userData.businessUnit,
-                "conditions":              this.getListQueryConditions(),
-                "approvalOrLoginId":       approvalOrLoginId,
-                "userAcceptedAllWarnings": userAcceptedAllWarnings
-            };
-            this.failureModeEffectsService.processToNextStatus(params).subscribe(data => {
-                if (data.validationFailed) {
-                    this.domain.dispatchEvent(this.BROADCAST_MESSAGES.HANDLE_PROCESS_VALIDATION_ERRORS, {
-                        "approvalOrLoginId": approvalOrLoginId,
-                        "message":           data.message
-                    });
-                } else if (data.approvalOrLoginIdRequired) {
-                    this.nextTaskAfterApprovalGroupFindFormClickOk = "PROCESS";
-                    let supplierRestObj = this.getRestrictSupplierParamInfoObj(this.domain.getFmeRecord().fmeSupplier, this.domain.getFmeRecord().siteCode, this.domain.supplierRestrictionObj.supplierRestricted, true, true);
-                    // openPersonApprovalGroupModal( this, "SINGLE_LOGIN_OR_APPROVAL_GROUP", false, false, supplierRestObj); //TODO:
-                } else if (data.message) {
-                    this.showWarningMessage(data.message);
-                } else {
-                    this.saveDataCompleted(data.fmeData, data.fmeListRow, false);
-                    this.domain.dispatchEvent( this.BROADCAST_MESSAGES.FME_RECORD_CHANGED );
-                    this.navigateToTabBasedOnStatus();
-                }
-                this.unlockFme(fmesn);
-            });
-        // });
-    }
-
     navigateToTabBasedOnStatus() {
         if (this.getFmeRecordToRead().fmeStatus == "WA") {
             this.navigateToApproval();
@@ -182,6 +138,7 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
         return firstValueFrom(this.failureModeEffectsService.recordLockStatus(params))
             .then(data => {
                 this.handleRecordLockStatusResponse(data, lockSn, showInfoMessageIfLockedByOther);
+                return data;
             });
     }
 
@@ -227,7 +184,7 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
     setRecordLockedByOther(recordLockStatus: RecordLockStatusDTO) {
         this.domain.lockedSnInCurrentSession = 0;
         this.domain.currentRecordLockedByOther = true;
-        if (!this.objectIsEmpty(recordLockStatus)) {
+        if (!objectIsEmpty(recordLockStatus)) {
             this.domain.recordLockStatusMessage = this.generateRecordLockInfoMessage(recordLockStatus);
         }
         this.makeScreenViewOnly();
@@ -521,10 +478,10 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
 
     saveDataCompleted(fmeData: FmeData, fmeListRow: FmeListResultDTO, insertNewRecord: boolean, unlock: boolean = true) {
         this.resetEditFlags();
-        if (!this.objectIsEmpty(fmeData)) {
+        if (!objectIsEmpty(fmeData)) {
             this.setFmeDataInScreen(fmeData);
         }
-        if (!this.objectIsEmpty(fmeListRow)) {
+        if (!objectIsEmpty(fmeListRow)) {
             if (insertNewRecord) {
                 this.insertRecordIntoGrid(fmeListRow);
             }
@@ -547,7 +504,7 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
 
     updateSelectedListRow(fmeListRow: FmeListResultDTO) {
         let selectedListRow = this.domain.getSelectedListRow();
-        if (this.objectIsEmpty(selectedListRow)) {
+        if (objectIsEmpty(selectedListRow)) {
             selectedListRow = {};
         }
         lodash.merge(selectedListRow, fmeListRow);
@@ -671,7 +628,7 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
 
         Object.keys(errors).forEach(key => {
             if (errors[key] == 'V' || errors[key] == 'N') {
-                if (!ignoreUiElements && this.lookUpUIElementById.get(key)) {
+                if (!ignoreUiElements && this.lookUpUIElementById && this.lookUpUIElementById.get(key)) {
                     this.lookUpUIElementById.get(key).drawRedBorder = true;
                 }
                 invalidFields.push(key);
@@ -1131,6 +1088,21 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
                     businessUnit: this.userData.businessUnit
                 });
             });
+    }
+
+    handleProcessValidationErrors(approvalOrLoginId, message) {
+        let errorAndWarningMessageObj = this.handleValidationErrors(message, false);
+        let errorMessage = errorAndWarningMessageObj['errorMessage'];
+        let warningMessage = errorAndWarningMessageObj['warningMessage'];
+
+        this.isUserAcceptedWarning(errorMessage, warningMessage).then(accept => {
+            if (accept) {
+                this.domain.dispatchEvent(this.BROADCAST_MESSAGES.PROCESS_TO_NEXT_STATUS, {
+                    "approvalOrLoginId":       approvalOrLoginId,
+                    "userAcceptedAllWarnings": accept
+                });
+            }
+        });
     }
 
     updateFmeType(self: any) {
