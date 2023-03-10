@@ -50,9 +50,6 @@ export class ClassSchedulingListComponent extends TmClassSchedulingCommonControl
         this.subscribeToEventQueueService(this.domain, DOMAIN_EVENT_TYPES.RECORD_CHANGED, () => {
             this.updateGridRow();
         });
-        // $scope.$on('DELETE_DATA', function () {
-        //     this.updateGridRow();
-        // });
     }
 
     ngOnDestroy(): void {

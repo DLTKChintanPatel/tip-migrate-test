@@ -15,7 +15,7 @@
                 <button class="btn" title="Save" [disabled]="domain.saveDataDisable || (domain.newRecord == false && domain.currentSelectedRecord.businessUnit != userData.businessUnit)" [hidden]="domain.currentSelectedRecord.RStatus == 'I'" (click)="triggerSave()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
                 <button class="btn" title="Cancel" [disabled]="domain.saveDataDisable || (domain.newRecord == false && domain.currentSelectedRecord.businessUnit != userData.businessUnit)" [hidden]="domain.currentSelectedRecord.RStatus == 'I'" (mousedown)="cancelData()"><i class="glyphicon glyphicon-remove noMargin"></i></button> 
                 <button class="btn" attr.title="{{vari[0].AUDIT_TRAIL}}" (click)="trainingClassAudit()" [disabled]="trainingClassAuditDisabled()"><i class="fa fa-history"></i></button>
-                <button class="btn btn-primary" title="Reactivate" [disabled]="isScreenReadOnly()" [hidden]="domain.currentSelectedRecord.RStatus != 'I'" (click)="reactivateSegment()"> {{ vari[0].REACTIVATE }} </button>                  
+                <button class="btn btn-primary" title="Reactivate" [disabled]="domain.currentSelectedRecord.businessUnit != userData.businessUnit || domain.viewOnly" [hidden]="domain.currentSelectedRecord.RStatus != 'I'" (click)="reactivateSegment()"> {{ vari[0].REACTIVATE }} </button>                  
             </div>
         </div>
     </div>

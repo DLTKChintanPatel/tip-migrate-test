@@ -9,7 +9,6 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import { TmClassService } from './tmClass.service';
 import { DOMAIN_EVENT_TYPES, INFO_DRILLDOWN_TYPE, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
 import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
-import { TmSchedulingDTO } from 'src/sm_client/app/common/dataservice/dto/tmSchedulingDTO.model';
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
 import { TipAttachmentBarComponent, TipAttachmentSettings } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { SkillLevelFindFormComponent, SkillLevelFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/skillLevelFindForm/skillLevelFindForm.component';
@@ -33,6 +32,7 @@ import { FindFormSkillLevelRequestDTO } from 'src/sm_client/app/common/dataservi
 import { UpdatePersonnelToSkillRecordsRequestDTO } from 'src/sm_client/app/common/dataservice/dto/updatePersonnelToSkillRecordsRequestDTO.model';
 import { GInspSkillLevel } from 'src/sm_client/app/common/dataservice/domain/gInspSkillLevel.model';
 import { CleanUpEvents, StateTransitionInfo } from 'src/sm_client/app/components/baseComponent.controller';
+import { TmClassScheduleDTO } from 'src/sm_client/app/common/dataservice/dto/tmClassScheduleDTO.model';
 
 @Component({
     selector: 'tm-class',
@@ -95,9 +95,6 @@ export class TmClassComponent extends TmClassSchedulingCommonController implemen
             this.domain.currentSelectedRecord = lodash.cloneDeep(this.domain.originalRecord);
             this.loadData();
         });
-        // $scope.$on('DELETE_DATA', function (): void {
-        //     this.$state.go("app.trainingmanagement.tmclassscheduling.classschedulinglist");
-        // });
     }
 
     ngOnDestroy(): void {
@@ -123,9 +120,9 @@ export class TmClassComponent extends TmClassSchedulingCommonController implemen
         if (this.isScreenReadOnly()) {
             readOnly = true;
         } else if (this.domain.tmPwadmin.personnelAccess == 0 && !this.domain.newRecord) {
-            if (isNullOrEmpty(this.userData.personnelId) || isNullOrEmpty(this.domain.currentSelectedRecord.instructorId)) {
+            if (isNullOrEmpty(this.userData.personnelId) || isNullOrEmpty(this.record.instructorId)) {
                 readOnly = true;
-            } else if (this.userData.personnelId.toUpperCase() != this.domain.currentSelectedRecord.instructorId.toUpperCase()) {
+            } else if (this.userData.personnelId.toUpperCase() != this.record.instructorId.toUpperCase()) {
                 readOnly = true;
             }
         } else if (this.domain.tmPwadmin.personnelAccess == 1 && !this.domain.newRecord) {
@@ -583,12 +580,12 @@ export class TmClassComponent extends TmClassSchedulingCommonController implemen
     }
 
     reasonForRevisionOkClick(): void {
-        let params:UpdatePersonnelToSkillRecordsRequestDTO = {
-            "tmClassScheduleDTO": this.domain.currentSelectedRecord as TmSchedulingDTO,
+        let params: UpdatePersonnelToSkillRecordsRequestDTO = {
+            "tmClassScheduleDTO": this.domain.currentSelectedRecord as TmClassScheduleDTO,
             "businessUnit":       this.domain.currentSelectedRecord.businessUnit,
             "reasonModified":     this.reasonModified
         };
-
+        this.convertDateBackToDbCompatible(params.tmClassScheduleDTO);
         this.tmClassService.applyUpdatePersonnelToSkillRelationRecords(params).subscribe(data => {
             if (data.message) {
                 this.showMessageBox(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
@@ -604,6 +601,7 @@ export class TmClassComponent extends TmClassSchedulingCommonController implemen
                 this.domain.originalGridData[oldIndex] = data.tmClassScheduleDTO;
                 this.domain.currentGridResults[this.domain.currentRecordIndex] = data.tmClassScheduleDTO;
                 this.record = lodash.cloneDeep(this.domain.currentSelectedRecord);
+                this.setRecord(this.domain.currentGridResults[this.domain.currentRecordIndex]);
             }
         });
     }

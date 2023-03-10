@@ -9,8 +9,8 @@ import { DOMAIN_EVENT_TYPES, MESSAGE_DIALOG_BOX } from '../../../common/enums-an
 import { PersonnelToDeptNumRequestDTO } from 'src/sm_client/app/common/dataservice/dto/personnelToDeptNumRequestDTO.model';
 import { dateToFrmtDate, frmtDateToDate } from 'src/sm_client/app/utils/dateUtils';
 import { SaveClassSchedulingRequestDTO } from 'src/sm_client/app/common/dataservice/dto/saveClassSchedulingRequestDTO.model';
-import { TmSchedulingDTO } from 'src/sm_client/app/common/dataservice/dto/tmSchedulingDTO.model';
 import { TipAttachmentBarComponent } from '../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { TmClassScheduleDTO } from 'src/sm_client/app/common/dataservice/dto/tmClassScheduleDTO.model';
 
 export class TmClassSchedulingCommonController extends BaseComponentController {
     angularDataService: AngularDataService;
@@ -83,7 +83,6 @@ export class TmClassSchedulingCommonController extends BaseComponentController {
             record.plannedStartDate = frmtDateToDate(record.plannedStartDate);
             record.plannedEndDate = frmtDateToDate(record.plannedEndDate);
             record.dateCompleted = frmtDateToDate(record.dateCompleted);
-            record.dateModified = frmtDateToDate(record.dateModified);
         }
     }
 
@@ -91,7 +90,6 @@ export class TmClassSchedulingCommonController extends BaseComponentController {
         record.plannedStartDate = dateToFrmtDate(record.plannedStartDate);
         record.plannedEndDate = dateToFrmtDate(record.plannedEndDate);
         record.dateCompleted = dateToFrmtDate(record.dateCompleted);
-        record.dateModified = dateToFrmtDate(record.dateModified);
     }
 
     saveData(record: TmTrainingClassRecord): void {
@@ -109,7 +107,7 @@ export class TmClassSchedulingCommonController extends BaseComponentController {
                 record.trainingClassDesc = lodash.cloneDeep(record.courseDesc);
                 let params: SaveClassSchedulingRequestDTO = {
                     "isNew":                 this.domain.newRecord,
-                    "tmClassScheduleDTO":    record as TmSchedulingDTO,
+                    "tmClassScheduleDTO":    record as TmClassScheduleDTO,
                     "businessUnit":          this.userData.businessUnit,
                     "isClassUpdated":        true,
                     "isClassPurposeRevised": record.isClassPurposeRevised,

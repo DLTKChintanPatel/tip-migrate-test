@@ -154,7 +154,7 @@ export class TmClassSchedulingService {
             },
             {
                 "alignment": 'center',
-                "dataField": 'rstatus',
+                "dataField": 'RStatus',
                 "dataType":  'string',
                 "caption":   lang['RECORD_STATUS']
             },

@@ -159,7 +159,7 @@ export class TmClassSchedulingComponent extends TmClassSchedulingCommonControlle
             "isClassUpdated":     true
         };
         params.tmClassScheduleDTO.RStatus = "I";
-
+        this.convertDateBackToDbCompatible(params.tmClassScheduleDTO);
         this.tmClassSchedulingService.saveUpdateClassScheduling(params).subscribe(data => {
             $log.info('saveUpdateClassScheduling: ', data);
             if (data.message) {
@@ -179,10 +179,9 @@ export class TmClassSchedulingComponent extends TmClassSchedulingCommonControlle
                     }
                     this.domain.originalRecord = lodash.cloneDeep(this.domain.currentSelectedRecord);
                     this.domain.saveCancel();
-                    // this.domain.dispatchEvent('DELETE_DATA');
                     this.domain.dispatchEvent(DOMAIN_EVENT_TYPES.RECORD_CHANGED);
                 } else {
-                    this.domain.currentSelectedRecord = null;
+                    this.domain.currentSelectedRecord = {};
                     this.domain.originalRecord = lodash.cloneDeep(this.domain.currentSelectedRecord);
                     this.domain.saveCancel();
                     this.navToQueryTab();
@@ -199,7 +198,7 @@ export class TmClassSchedulingComponent extends TmClassSchedulingCommonControlle
             "isClassUpdated":     true
         };
         params.tmClassScheduleDTO.RStatus = "A";
-
+        this.convertDateBackToDbCompatible(params.tmClassScheduleDTO);
         this.tmClassSchedulingService.saveUpdateClassScheduling(params).subscribe(data => {
             $log.info('saveUpdateClassScheduling: ', data);
             if (data.message) {
@@ -219,10 +218,9 @@ export class TmClassSchedulingComponent extends TmClassSchedulingCommonControlle
                     }
                     this.domain.originalRecord = lodash.cloneDeep(this.domain.currentSelectedRecord);
                     this.domain.saveCancel();
-                    // this.domain.dispatchEvent('DELETE_DATA');
                     this.domain.dispatchEvent(DOMAIN_EVENT_TYPES.RECORD_CHANGED);
                 } else {
-                    this.domain.currentSelectedRecord = null;
+                    this.domain.currentSelectedRecord = {};
                     this.domain.originalRecord = lodash.cloneDeep(this.domain.currentSelectedRecord);
                     this.domain.saveCancel();
                     this.navToQueryTab();

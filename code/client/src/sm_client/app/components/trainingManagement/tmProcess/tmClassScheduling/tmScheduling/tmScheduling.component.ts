@@ -68,7 +68,7 @@ export class TmSchedulingComponent extends TmClassSchedulingCommonController imp
         this.tmClassSchedulingListData = [];
         this.newlyCreatedTmClassSchedulingListData = [];
         this.newRelation = false;
-        this.selectedRelationKey = null;
+        this.selectedRelationKey = {};
 
         this.subscribeToEventQueueService(this.domain, DOMAIN_EVENT_TYPES.RECORD_CHANGED, () => {
             this.loadClassSchedulingList();
@@ -235,7 +235,7 @@ export class TmSchedulingComponent extends TmClassSchedulingCommonController imp
         gridConfig.onSelectionChanged = (e) => {
             $log.info('onSelectionChanged', e);
             if (!this.domain.recordEdited) {
-                let key: TmSchedulingDTO = e.selectedRowKeys.length > 0 ? e.selectedRowKeys[0] : null;
+                let key: TmSchedulingDTO = e.selectedRowKeys.length > 0 ? e.selectedRowKeys[0] : {};
                 this.selectedRelationKey = key;
             } else {
                 e.component.selectRowsByIndexes([this.tmClassSchedulingListData.indexOf(this.selectedRelationKey)]);
@@ -243,8 +243,8 @@ export class TmSchedulingComponent extends TmClassSchedulingCommonController imp
         };
         gridConfig.onRowRemoved = (e) => {
             this.domain.recordEdited = true;
-            this.domain.saveDataDisable = true;
-            this.selectedRelationKey = null;
+            this.domain.saveDataDisable = false;
+            this.selectedRelationKey = {};
             this.deleteRelation(e.data);
         };
         gridConfig.stateStoring = this.tmClassSchedulingListGridHelper.initGridStateStoring(this.domain.gridSettings);
@@ -327,7 +327,7 @@ export class TmSchedulingComponent extends TmClassSchedulingCommonController imp
                                 this.domain.recordEdited = false;
                                 this.domain.saveDataDisable = true;
                                 this.newlyCreatedTmClassSchedulingListData = [];
-                                this.selectedRelationKey = null;
+                                this.selectedRelationKey = {};
                                 this.newRelation = false;
                                 this.updateHeaderData();
                                 this.domain.currentGridResults[this.domain.currentRecordIndex] = lodash.cloneDeep(data.tmClassScheduleDTO[0]);
@@ -338,7 +338,7 @@ export class TmSchedulingComponent extends TmClassSchedulingCommonController imp
                             this.domain.recordEdited = false;
                             this.domain.saveDataDisable = true;
                             this.newlyCreatedTmClassSchedulingListData = [];
-                            this.selectedRelationKey = null;
+                            this.selectedRelationKey = {};
                             this.newRelation = false;
                             this.updateHeaderData();
                             this.domain.currentGridResults[this.domain.currentRecordIndex] = lodash.cloneDeep(data.tmClassScheduleDTO[0]);
@@ -380,6 +380,7 @@ export class TmSchedulingComponent extends TmClassSchedulingCommonController imp
                 "businessUnit":       this.userData.businessUnit,
                 "isClassUpdated":     false
             };
+            this.convertDateBackToDbCompatible(params.tmClassScheduleDTO);
             this.tmClassSchedulingService.saveUpdateClassScheduling(params).subscribe(data => {
                 if (data.message) {
                     this.showMessageBox(data.message, MESSAGE_DIALOG_BOX.OK);
@@ -390,7 +391,7 @@ export class TmSchedulingComponent extends TmClassSchedulingCommonController imp
                     this.originalClassSchedulingListData = lodash.cloneDeep(this.tmClassSchedulingListData);
                     this.domain.recordEdited = false;
                     this.domain.saveDataDisable = true;
-                    this.selectedRelationKey = null;
+                    this.selectedRelationKey = {};
                     this.newRelation = false;
                     this.updateHeaderData();
                 }
@@ -407,7 +408,7 @@ export class TmSchedulingComponent extends TmClassSchedulingCommonController imp
         this.domain.recordEdited = false;
         this.domain.saveDataDisable = true;
         this.newlyCreatedTmClassSchedulingListData = [];
-        this.selectedRelationKey = null;
+        this.selectedRelationKey = {};
         this.newRelation = false;
         let dataGrid: dxDataGrid = this.tmClassSchedulingListGrid.getGridInstance();
         dataGrid.refresh();
