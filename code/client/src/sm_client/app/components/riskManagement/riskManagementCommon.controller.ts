@@ -34,6 +34,8 @@ import { RskListResultDTO } from "../../common/dataservice/dto/rskListResultDTO.
 import { RskTaskPlanListRequestDTO } from "../../common/dataservice/dto/rskTaskPlanListRequestDTO.model";
 import { RecordLockStatusDTO } from "../../common/dataservice/dto/recordLockStatusDTO.model";
 import { RecordLockingRequestDTO } from "../../common/dataservice/dto/recordLockingRequestDTO.model";
+import { RskCustomDataGetResponseDTO } from "../../common/dataservice/dto/rskCustomDataGetResponseDTO.model";
+import { RskCustomData } from "../../common/dataservice/domain/rskCustomData.model";
 
 export class RiskManagementCommonController extends BaseComponentController {
     rsksn: number;
@@ -144,15 +146,15 @@ export class RiskManagementCommonController extends BaseComponentController {
             if (this.getRecordLockedInCurrentSession() > 0 ) { // if current session already locked some record and tries to lock anther one then will unlock the previous one
                 this.unlockRsk(this.getRecordLockedInCurrentSession(), true);
             }
-            let params = {
+            let params: RecordLockingRequestDTO = {
                 "businessUnit": this.userData.businessUnit,
                 "loginId":      this.userData.loginId,
                 "lockSN":       lockSn,
                 "moduleCode":   "RSK",
             };
 
-            return this.dataService.lockRecord(params)
-                .then( result => result.data)
+            return firstValueFrom(this.tipSharedService.angularDataService.lockRecord(params))
+                .then(result => result.body)
                 .then(data => {
                     this.handleRecordLockStatusResponse(data.lockStatus, lockSn, false);
                 });
@@ -163,13 +165,13 @@ export class RiskManagementCommonController extends BaseComponentController {
 
     unlockRsk ( lockSn: number, cleanup?: boolean ): void {
         if (lockSn != 0 && lockSn == this.getRecordLockedInCurrentSession()) {
-            let params = {
+            let params: RecordLockingRequestDTO = {
                 "businessUnit": this.userData.businessUnit,
                 "loginId":      this.userData.loginId,
                 "lockSN":       lockSn,
                 "moduleCode":   "RSK"
             };
-            this.dataService.unLockRecord( params, cleanup );
+            this.angularDataService.unLockRecord( params, cleanup );
             this.resetRecordLockInformation();
         }
     }
@@ -610,7 +612,7 @@ export class RiskManagementCommonController extends BaseComponentController {
     }
 
     /**Assign database data to element to display on screen */
-    assignCustomDataToElement ( dataFromDb ) {
+    assignCustomDataToElement ( dataFromDb: RskCustomData[] ) {
         if ( dataFromDb && dataFromDb.length > 0 ) {
             for ( let i = 0; i < dataFromDb.length; i++ ) {
                 for ( let value of this.lookUpUIElementById.values() ) {
