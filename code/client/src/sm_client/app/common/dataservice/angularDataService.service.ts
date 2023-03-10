@@ -10150,7 +10150,9 @@ export class AngularDataService {
     updateSecGrpToAmTypeRel(params: SecGrpToAmTypeRelSaveRequestDTO) {
         return this.doPut<SecGrpToAmTypeRelResponseDTO>("securityGroup/amTypeRel/update", params);
     }
-
-    
+	
+    getSfeClock(params: SFEClockRequestDTO) {
+        return this.doPut<SFEClockResponseDTO>('sf/getClockedTime', params);
+    }
 }
 

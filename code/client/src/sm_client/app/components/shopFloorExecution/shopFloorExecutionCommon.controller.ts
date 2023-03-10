@@ -241,9 +241,33 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
         super.onInit();
     }
 
-    showWarningMessageOk(message: string): Promise<string> {
-        return this.messageDialogBoxService.show(this.getVariMessage(message), MESSAGE_DIALOG_BOX.OK);
-    }   
+    showWarningMessageOk(message: string): void {
+        this.messageDialogBoxService.show(this.getVariMessage(message), MESSAGE_DIALOG_BOX.OK).then(() =>{
+            this.warningClickOk(this.getVariMessage(message));
+        });
+    }
+
+    warningClickOk(message?: string): void {
+        this.warningMessage = message ? message : this.warningMessage;
+        if (this.warningMessage == this.vari[0].SUPPERVISOR_COMMENT_WARNING) {
+            showModal("#supervisorOverride")
+        } else if (this.warningMessage == this.vari[0].QTY_TO_COMPLETE_CANNOT_BE_BLANK_ZERO) {
+            this.showPartialCompleteModal();
+        } else if (this.warningMessage && (this.warningMessage.indexOf("cannot be greater than the remaining Work Order") !== -1)) {
+            this.showPartialCompleteModal();
+        } else if (this.warningMessage == this.vari[0].NO_ROUTING_EXISTS_FOR_WORK_ORDER && this.getQuickQueryEntry() && (this.domain.current.gridData.length == 1)) {
+            angular.element('#qeInput').focus(); //! TODO
+            this.setQuickQueryEntry(false);
+        }
+    }
+
+    getQuickQueryEntry(): boolean {
+        return this.domain.quickQueryEntry;
+    }
+
+    setQuickQueryEntry(val: boolean): void {
+        this.domain.quickQueryEntry = val;
+    }
 
     disableSubMenu(keepShopDataEnabled = false): void {
         $log.info("disableSubMenu");
@@ -2246,7 +2270,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
         }
     }
 
-    priorStepOrdersIncomplete(groupManagementInfo: OperationStepBatchDTO, completeAll: boolean): boolean {
+    priorStepOrdersIncomplete(groupManagementInfo?: OperationStepBatchDTO, completeAll?: boolean): boolean {
         let failedOpCodeList = this.getIncompleteOperationsList(groupManagementInfo, completeAll);
         if (failedOpCodeList && failedOpCodeList.length > 0) {
             this.domain.warningMessage = this.vari[0].WARN_COMPLETE_PRIOR_OPERATION_SIMPLE;
@@ -2712,7 +2736,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
         return this.domain.userHasSkill;
     }
 
-    getSavedElementsData(snTransHistSn: number, groupManagementInfo: OperationStepBatchDTO): Promise<void> {
+    getSavedElementsData(snTransHistSn?: number, groupManagementInfo?: OperationStepBatchDTO): Promise<void> {
         let elementIdList = [];
         if (this.customDataCaptureView) {
             for (let key in this.customDataCaptureView) {
@@ -2875,7 +2899,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
         }
     }
 
-    updatePieceLevelElementsData(dataFromDb: SnCustomData[], batchRecord: SfeBatchRecords, groupManagementInfo: OperationStepBatchDTO): void {
+    updatePieceLevelElementsData(dataFromDb: SnCustomData[], batchRecord: SfeBatchRecords, groupManagementInfo?: OperationStepBatchDTO): void {
         let batchNumber = null;
         if (!objectIsEmpty(batchRecord)) {
             batchNumber = batchRecord.batchNumber;

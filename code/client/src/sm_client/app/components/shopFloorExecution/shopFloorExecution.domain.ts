@@ -6,7 +6,7 @@ import lodash from "lodash";
 import $log from 'hlog';
 import { SfeClock } from "../../common/dataservice/domain/sfeClock.model";
 import { TipQaUiElement } from "../tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
-import { SfeListInfo, ListQueryType, ShopFloorWorkOrderStep, ShopFloorOperationInfo, ShopFloorWorkOrderItem, GroupManagementCompletionStatus, TimeLapseGridFetchInfo, OpCritRequiredToolsExtended } from "./shopFloorExecution.types";
+import { SfeListInfo, ListQueryType, ShopFloorWorkOrderStep, ShopFloorOperationInfo, ShopFloorWorkOrderItem, GroupManagementCompletionStatus, TimeLapseGridFetchInfo, OpCritRequiredToolsExtended , ShopDataInfoType} from "./shopFloorExecution.types";
 import { BasicDropdownElement } from "../../types/tipBasicTypes";
 import { TipGridDataSource } from "../tipBasicComponents/grid/gridDataSource.util";
 import { GridHelper } from "../tipBasicComponents/grid/gridHelper.util";
@@ -47,7 +47,7 @@ import { SnCustomData } from "../../common/dataservice/domain/snCustomData.model
 
 
 export type DmDomainEvents = "PROCESS_DM" | "BATCH_LOCKED" | "OP_STEP_READONLY_LOGIC_CHANGED" | "LOAD_OPERATIONS" 
-    | "LAUNCH_GROUP_MANAGEMENT" | "BATCH_RECORD_CANCELED"  | "SFE_RECORD_CHANGED" | "OPERATION_CHANGED";
+    | "LAUNCH_GROUP_MANAGEMENT" | "BATCH_RECORD_CANCELED"  | "SFE_RECORD_CHANGED" | "OPERATION_CHANGED" | "BATCH_NUMBER_UPDATE";
 
 const TIC: WeakMap<any, any> = new WeakMap();
 
@@ -303,6 +303,14 @@ export class ShopFloorExecutionDomain extends EventQueueService<DmDomainEvents,a
     reassignFindFormSettings: any;
 
     allAttachmentBarComponents: TipAttachmentBarComponent[];
+    offClockOffWarn: boolean;
+    shopDataOpenedFromGroupManagement: boolean;
+    shopDataInfo: ShopDataInfoType;
+    snTransHistSnList: number[];
+    timeLapseSerializedBatchSelectGridConfig: TipGridConfig<any>;
+    timeLapseNonSerializedBatchSelectGridConfig: TipGridConfig<any>;
+    customElementDtoList: any;
+    groupManagementWoTabListingSelectedIdx: number;
 
     constructor() {
         super();

@@ -615,6 +615,10 @@ export class ShopFloorExecutionService {
         ];
     }
 
+    getSfeClock(params: SFEClockRequestDTO) {
+        return this.angularDataService.getSfeClock(params).pipe(map(response => response.body));
+    }
+
     getShopDataCollectionGridColumns(lang: Map<string, string>): TipGridColumn[]  {
         let columns: TipGridColumn[] = [
             {
@@ -2191,5 +2195,100 @@ export class ShopFloorExecutionService {
         ];
         return columns;
     }
+    getViewTimeGridColumns(lang: Map<string, string>): TipGridColumn[] {
+        let columns: TipGridColumn[] =  [
+            {
+                "alignment": 'center',
+                "dataField": 'loginid',
+                "caption":   lang['LOGIN_ID']
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'transactType',
+                "caption":   lang['TRANSACTION_TYPE']
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'clockInOutTime',
+                "dataType":  'datetime',
+                "caption":   lang['CLOCK_IN_OUT']
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'laborType',
+                "caption":   lang['LABOR_TYPE']
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'rejectDocument',
+                "caption":   lang['REJECTION_DOC']
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'workCenter',
+                "caption":   lang['WORK_CENTER']
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'deptNum',
+                "caption":   lang['DEPARTMENT_NUMBER']
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'operationCode',
+                "caption":   lang['OPERATION_CODE']
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'stepOrder',
+                "caption":   lang['STEP_ORDER']
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'stepOrderSub',
+                "caption":   lang['SUB_STEP_ORDER']
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'workShift',
+                "caption":   lang['WORK_SHIFT']
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'revisedBy',
+                "dataType":  'string',
+                "caption":   lang['REVISED_BY']
+            }
+        ];
+        return columns;
+    }
 
+    getDefaultColumnsForPieceLevelDataSegments(lang: Map<string, string>): TipGridColumn[] {
+        let columns: TipGridColumn[] =  [
+            {
+                "alignment":       'center',
+                "dataField":       'serialNum',
+                "allowReordering": false,
+                "caption":         lang['PIECE']
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'whoModified',
+                "caption":   lang['REVISED_BY'],
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'dateModified',
+                "caption":   lang['DATE_REVISED'],
+                "dataType":  'date'
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'revision',
+                "caption":   lang['REVISION'],
+                "dataType":  'number'
+            }
+        ];
+        return columns;
+    }
 }

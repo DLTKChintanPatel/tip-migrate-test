@@ -123,3 +123,18 @@ export type TransactMaterialGridData = SnTransactMaterialGridDataDTO & GLotTrans
     isLotTransaction?: boolean;
     transactionType?: string;
 }
+
+export type ShopDataInfoType = {
+    stepOrder?: number;
+    stepOrderDesc?: string;
+    stepOrderSub?: number;
+    operationCode?: string;
+    groupNumber?: string;
+}
+
+export type ValidateToolNumberPromiseType = {
+    validated: boolean;
+    message: string;
+    askToContinue: boolean;
+    toolNumDesc: string;
+}
