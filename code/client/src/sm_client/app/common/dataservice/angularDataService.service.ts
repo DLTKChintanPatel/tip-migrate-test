@@ -2348,6 +2348,8 @@ import { SrReceiverUpdateRequestDTO } from './dto/srReceiverUpdateRequestDTO.mod
 import { SrReceiverUpdateResponseDTO } from './dto/srReceiverUpdateResponseDTO.model';
 import { RiTransactUpdateRequestDTO } from './dto/riTransactUpdateRequestDTO.model';
 import { RiTransactUpdateResponseDTO } from './dto/riTransactUpdateResponseDTO.model';
+import { PortalRequestDTO } from './dto/portalRequestDTO.model';
+import { ValidateFieldsResponseDTO } from './dto/validateFieldsResponseDTO.model';
 import { PersonnelToDeptNumRequestDTO } from './dto/personnelToDeptNumRequestDTO.model';
 import { PersonnelToDeptNumResponseDTO } from './dto/personnelToDeptNumResponseDTO.model';
 import { SaveClassSchedulingRequestDTO } from './dto/saveClassSchedulingRequestDTO.model';
@@ -10172,6 +10174,14 @@ export class AngularDataService {
 
     updateSaveRiTransact(params: RiTransactUpdateRequestDTO) {
         return this.doPut<RiTransactUpdateResponseDTO>('ri/updateSaveRiTransact', params);
+    }
+
+    validateDocumentReassignmentUser(params: PortalRequestDTO) {
+        return this.doPut<ValidateFieldsResponseDTO>("validateDocumentReassignmentUser", params).pipe(map(response => response.body));
+    }
+
+    validateDmDocumentReassignmentUser(params: PortalRequestDTO) {
+        return this.doPut<ValidateFieldsResponseDTO>("validateDmDocumentReassignmentUser", params).pipe(map(response => response.body));
     }
 
     queryClassSchedule(params: QueryRequestDTO) {
