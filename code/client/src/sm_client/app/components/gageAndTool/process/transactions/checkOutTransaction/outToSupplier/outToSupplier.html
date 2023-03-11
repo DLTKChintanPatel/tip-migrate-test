@@ -21,9 +21,20 @@
             <div class="col-md-8">
                 <div class="col-sm-6 has-feedback">
                     <label>{{vari[0].DATE_NEXT_CALIBRATION_DUE}}</label>
-                    <input (ngModelChange)="valueChanged()" class="form-control" type="datetime-local"
+                    <!-- <input (ngModelChange)="valueChanged()" class="form-control" type="datetime-local"
                         id="calDueDatebyEmployee" [(ngModel)]="currentSelectedRecord.calDueDate" [disabled]="true"
-                        (focus)="helpModalListener(vari[0].DATE_NEXT_CALIBRATION_DUE, 'Date_Calibration_Due', '019da1b402171ef4b6760b6e0335991c86cfd7589bc7a3a8e98dc9a48e6a8c7a:0')" />
+                        (focus)="helpModalListener(vari[0].DATE_NEXT_CALIBRATION_DUE, 'Date_Calibration_Due', '019da1b402171ef4b6760b6e0335991c86cfd7589bc7a3a8e98dc9a48e6a8c7a:0')" /> -->
+                    <tip-date-field
+                        (onValueChanged)="valueChanged()"
+                        className="form-control"
+                        type="datetime"
+                        inputId="calDueDatebyEmployee"
+                        [(value)]="currentSelectedRecord.calDueDate"
+                        [readOnly]=true
+                        max="2999-12-31"
+                        min="1753-01-01"
+                        (onFocusIn)="helpModalListener(vari[0].DATE_NEXT_CALIBRATION_DUE, 'Date_Calibration_Due', '019da1b402171ef4b6760b6e0335991c86cfd7589bc7a3a8e98dc9a48e6a8c7a:0')">
+                    </tip-date-field>
                 </div>
             </div>
         </fieldset>
@@ -125,8 +136,16 @@
                         <label>{{vari[0].DATE_OF_SHIPPER_DOCUMENT}}</label>
                     </div>
                     <div class="col-sm-6 ">
-                        <input type="datetime-local" class="form-control" [(ngModel)]="domain.outToSupplierInfo.dateOfShipperDocument"
-                            (focus)="helpModalListener(vari[0].DATE_OF_SHIPPER_DOCUMENT, 'Date_of_Shipper_Document', '019da1b402171ef4b6760b6e0335991c86cfd7589bc7a3a8e98dc9a48e6a8c7a:7')" >
+                        <!-- <input type="datetime-local" class="form-control" [(ngModel)]="domain.outToSupplierInfo.dateOfShipperDocument"
+                            (focus)="helpModalListener(vari[0].DATE_OF_SHIPPER_DOCUMENT, 'Date_of_Shipper_Document', '019da1b402171ef4b6760b6e0335991c86cfd7589bc7a3a8e98dc9a48e6a8c7a:7')" > -->
+                        <tip-date-field
+                            type="datetime"
+                            className="form-control"
+                            [(value)]="domain.outToSupplierInfo.dateOfShipperDocument"
+                            max="2999-12-31"
+                            min="1753-01-01"
+                            (onFocusIn)="helpModalListener(vari[0].DATE_OF_SHIPPER_DOCUMENT, 'Date_of_Shipper_Document', '019da1b402171ef4b6760b6e0335991c86cfd7589bc7a3a8e98dc9a48e6a8c7a:7')">
+                        </tip-date-field>
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
@@ -135,8 +154,17 @@
                         <span class="required">*</span>
                     </div>
                     <div class="col-sm-6 ">
-                        <input type="datetime-local" class="form-control" [(ngModel)]="domain.outToSupplierInfo.dateSent" [disabled]="domain.gtSetup.allowModDtTaken == 'F'"
-                            (focus)="helpModalListener(vari[0].DATE_SENT, 'Date_Sent', '019da1b402171ef4b6760b6e0335991c86cfd7589bc7a3a8e98dc9a48e6a8c7a:8')" >
+                        <!-- <input type="datetime-local" class="form-control" [(ngModel)]="domain.outToSupplierInfo.dateSent" [disabled]="domain.gtSetup.allowModDtTaken == 'F'"
+                            (focus)="helpModalListener(vari[0].DATE_SENT, 'Date_Sent', '019da1b402171ef4b6760b6e0335991c86cfd7589bc7a3a8e98dc9a48e6a8c7a:8')" > -->
+                        <tip-date-field
+                            type="datetime"
+                            className="form-control"
+                            [(value)]="domain.outToSupplierInfo.dateSent"
+                            [readOnly]="domain.gtSetup.allowModDtTaken == 'F'"
+                            max="2999-12-31"
+                            min="1753-01-01"
+                            (onFocusIn)="helpModalListener(vari[0].DATE_SENT, 'Date_Sent', '019da1b402171ef4b6760b6e0335991c86cfd7589bc7a3a8e98dc9a48e6a8c7a:8')">
+                        </tip-date-field>
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
@@ -145,8 +173,16 @@
                         <span [hidden]="domain.gtSetup.allowNullDateOfReturn != 'F'" class="required">*</span>
                     </div>
                     <div class="col-sm-6 ">
-                        <input type="datetime-local" class="form-control"  [(ngModel)]="domain.outToSupplierInfo.dateOfExpectedReturn"
-                            (focus)="helpModalListener(vari[0].DATE_OF_EXPECTED_RETURN, 'Date_Expected_Return', '019da1b402171ef4b6760b6e0335991c86cfd7589bc7a3a8e98dc9a48e6a8c7a:9')" >
+                        <!-- <input type="datetime-local" class="form-control"  [(ngModel)]="domain.outToSupplierInfo.dateOfExpectedReturn"
+                            (focus)="helpModalListener(vari[0].DATE_OF_EXPECTED_RETURN, 'Date_Expected_Return', '019da1b402171ef4b6760b6e0335991c86cfd7589bc7a3a8e98dc9a48e6a8c7a:9')" > -->
+                        <tip-date-field
+                            type="datetime"
+                            className="form-control"
+                            [(value)]="domain.outToSupplierInfo.dateOfExpectedReturn"
+                            max="2999-12-31"
+                            min="1753-01-01"
+                            (onFocusIn)="helpModalListener(vari[0].DATE_OF_EXPECTED_RETURN, 'Date_Expected_Return', '019da1b402171ef4b6760b6e0335991c86cfd7589bc7a3a8e98dc9a48e6a8c7a:9')">
+                        </tip-date-field>
                     </div>
                 </div>
             </div>

@@ -100,14 +100,14 @@ export class CheckOutTransactionService {
             .pipe(map(response => response.body));
     }
 
-    getDateOfExpectedReturnForCheckOut(request: DateOfExpectedReturnForGtCheckOutRequestDTO): Observable<HttpResponse<DateOfExpectedReturnForGtCheckOutResponseDTO>> {
+    getDateOfExpectedReturnForCheckOut(request: DateOfExpectedReturnForGtCheckOutRequestDTO): Observable<DateOfExpectedReturnForGtCheckOutResponseDTO> {
         return this.angularDataService.getDateOfExpectedReturnForCheckOut(request)
-            .pipe(map(response => response));
+            .pipe(map(response => response.body));
     }
 
-    validateAssetNumberWithStatus(request: FindFormAssetNumberRequestDTO): Observable<HttpResponse<FindFormAssetNumberResponseDTO>> {
+    validateAssetNumberWithStatus(request: FindFormAssetNumberRequestDTO): Observable<FindFormAssetNumberResponseDTO> {
         return this.angularDataService.validateAssetNumberWithStatus(request)
-            .pipe(map(response => response));
+            .pipe(map(response => response.body));
     }
 
     getPreventDefaultColumns(lang: Map<string, string>): Array<TipGridColumn> {

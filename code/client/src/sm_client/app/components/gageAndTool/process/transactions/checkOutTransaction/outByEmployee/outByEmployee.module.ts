@@ -12,6 +12,7 @@ import { ProjectFindFormModule } from "src/sm_client/app/components/common/findF
 import { WorkCenterFindFormModule } from "src/sm_client/app/components/common/findFormAngular/workCenterFindForm/workCenterFindForm.module";
 import { WorkOrderFindFormModule } from "src/sm_client/app/components/common/findFormAngular/workOrderFindForm/workOrderFindForm.module";
 import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
+import { TipDateFieldModule } from "src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module";
 import { TipDownloadFileModule } from "src/sm_client/app/components/tipBasicComponents/tip-download-file/tip-download-file.module";
 import { TipTreeListModule } from "src/sm_client/app/components/tipBasicComponents/tip-tree-list/tip-tree-list.module";
 import { OutByEmployeeComponent } from "./outByEmployee.component";
@@ -26,6 +27,7 @@ import { outByEmployeeState } from "./outByEmployee.state";
         TipAttributeDirectivesModule,
         DxHtmlEditorModule,
         TipDownloadFileModule,
+        TipDateFieldModule,
         UIRouterModule.forChild({
             states: [
                 outByEmployeeState,

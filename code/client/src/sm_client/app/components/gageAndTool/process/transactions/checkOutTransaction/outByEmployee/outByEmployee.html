@@ -21,9 +21,20 @@
             <div class="col-md-8">
                 <div class="col-sm-6 has-feedback">
                     <label>{{vari[0].DATE_NEXT_CALIBRATION_DUE}}</label>
-                    <input (ngModelChange)="valueChanged()" class="form-control" type="datetime-local"
+                    <!-- <input (ngModelChange)="valueChanged()" class="form-control" type="datetime-local"
                         id="calDueDatebyEmployee" [(ngModel)]="currentSelectedRecord.calDueDate" [disabled]="true"
-                        (focus)="helpModalListener(vari[0].DATE_NEXT_CALIBRATION_DUE, 'Date_Next_Calibration_Due', 'b6ff280db574a77410cfdc1e906078ac9610c1178a9ae0a3f62e56c813a3a40b:0')" />
+                        (focus)="helpModalListener(vari[0].DATE_NEXT_CALIBRATION_DUE, 'Date_Next_Calibration_Due', 'b6ff280db574a77410cfdc1e906078ac9610c1178a9ae0a3f62e56c813a3a40b:0')" /> -->
+                    <tip-date-field
+                        (onValueChanged)="valueChanged()"
+                        className="form-control"
+                        type="datetime"
+                        inputId="calDueDatebyEmployee"
+                        [(value)]="currentSelectedRecord.calDueDate"
+                        [readOnly]=true
+                        max="2999-12-31"
+                        min="1753-01-01"
+                        (onFocusIn)="helpModalListener(vari[0].DATE_NEXT_CALIBRATION_DUE, 'Date_Next_Calibration_Due', 'b6ff280db574a77410cfdc1e906078ac9610c1178a9ae0a3f62e56c813a3a40b:0')">
+                    </tip-date-field>
                 </div>
             </div>
         </fieldset>
@@ -134,9 +145,19 @@
                         <span class="required">*</span>
                     </div>
                     <div class="col-sm-6 has-feedback">
-                        <input type="date" id="datetime-local" class="form-control" [(ngModel)]="domain.outByEmployeeInfo.dateTaken"
+                        <!-- <input type="date" id="datetime-local" class="form-control" [(ngModel)]="domain.outByEmployeeInfo.dateTaken"
                         [disabled]="domain.gtSetup.allowModDtTaken == 'F'"
-                        (focus)="helpModalListener(vari[0].DATE_TAKEN, 'Date_Taken', 'b6ff280db574a77410cfdc1e906078ac9610c1178a9ae0a3f62e56c813a3a40b:7')" >
+                        (focus)="helpModalListener(vari[0].DATE_TAKEN, 'Date_Taken', 'b6ff280db574a77410cfdc1e906078ac9610c1178a9ae0a3f62e56c813a3a40b:7')" > -->
+                        <tip-date-field
+                            type="date"
+                            inputId="datetime-local"
+                            className="form-control"
+                            [(value)]="domain.outByEmployeeInfo.dateTaken"
+                            [readOnly]="domain.gtSetup.allowModDtTaken == 'F'"
+                            max="2999-12-31"
+                            min="1753-01-01"
+                            (onFocusIn)="helpModalListener(vari[0].DATE_TAKEN, 'Date_Taken', 'b6ff280db574a77410cfdc1e906078ac9610c1178a9ae0a3f62e56c813a3a40b:7')">
+                        </tip-date-field>
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
@@ -145,8 +166,17 @@
                         <span [hidden]="domain.gtSetup.allowNullDateOfReturn != 'F'" class="required">*</span>
                     </div>
                     <div class="col-sm-6 has-feedback">
-                        <input type="date" id="dateOfExpectedReturnForUI" class="form-control" [(ngModel)]="domain.outByEmployeeInfo.dateOfExpectedReturn"
-                        (focus)="helpModalListener(vari[0].DATE_OF_EXPECTED_RETURN, 'Date_Expected_Return', 'b6ff280db574a77410cfdc1e906078ac9610c1178a9ae0a3f62e56c813a3a40b:8')" >
+                        <!-- <input type="date" id="dateOfExpectedReturnForUI" class="form-control" [(ngModel)]="domain.outByEmployeeInfo.dateOfExpectedReturn"
+                        (focus)="helpModalListener(vari[0].DATE_OF_EXPECTED_RETURN, 'Date_Expected_Return', 'b6ff280db574a77410cfdc1e906078ac9610c1178a9ae0a3f62e56c813a3a40b:8')" > -->
+                        <tip-date-field
+                            type="date"
+                            inputId="dateOfExpectedReturnForUI"
+                            className="form-control"
+                            [(value)]="domain.outByEmployeeInfo.dateOfExpectedReturn"
+                            max="2999-12-31"
+                            min="1753-01-01"
+                            (onFocusIn)="helpModalListener(vari[0].DATE_OF_EXPECTED_RETURN, 'Date_Expected_Return', 'b6ff280db574a77410cfdc1e906078ac9610c1178a9ae0a3f62e56c813a3a40b:8')">
+                        </tip-date-field>
                     </div>
                 </div>
                 <div class="row margin-btn-rows">

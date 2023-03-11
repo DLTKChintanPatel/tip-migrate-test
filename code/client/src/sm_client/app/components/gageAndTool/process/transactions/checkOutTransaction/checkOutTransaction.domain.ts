@@ -145,7 +145,7 @@ export class CheckOutTransactionDomain extends EventQueueService<CheckOutTransac
         this.originalTreeListData = [];
         this.selectedRows = [];
         this.header = {};
-        this.treeListContainer = GRID_CONTAINERS_GENERIC_NAMES.OPPORTUNITY_COUNT_LIST_GENERIC_NAME; // TODO: change to correct value
+        this.treeListContainer = GRID_CONTAINERS_GENERIC_NAMES.OPPORTUNITY_COUNT_LIST_GENERIC_NAME;
         this.employeeCheckedOutList = [];
         this.byEmpCommentEditable = false;
         this.bySuppCommentEditable = false;

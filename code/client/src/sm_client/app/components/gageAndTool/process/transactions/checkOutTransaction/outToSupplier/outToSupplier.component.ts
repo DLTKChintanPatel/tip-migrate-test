@@ -8,6 +8,7 @@ import lodash from "lodash";
 import { RiPoLineItemDTO } from "src/sm_client/app/common/dataservice/domain/riPoLineItemDTO.model";
 import { FindFormPoListRequestDTO } from "src/sm_client/app/common/dataservice/dto/findFormPoListRequestDTO.model";
 import { InfoDrilldownRequestDTO, InfoDrillDownType } from "src/sm_client/app/common/dataservice/dto/infoDrilldownRequestDTO.model";
+import { SupplierNameRequestDTO } from "src/sm_client/app/common/dataservice/dto/supplierNameRequestDTO.model";
 import { GRID_CONTAINERS_GENERIC_NAMES, INFO_DRILLDOWN_TYPE, MESSAGE_DIALOG_BOX } from "src/sm_client/app/components/common/enums-angular";
 import { PoNumberFindFormComponent, PoNumberFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/poNumberFindForm/poNumberFindForm.component";
 import { SupplierFindFormComponent, SupplierFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/supplierFindForm/supplierFindForm.component";
@@ -50,10 +51,10 @@ export class OutToSupplierComponent extends CheckOutTransactionCommonController 
     @ViewChild(TipInfoDrilldownComponent) set infoDrillDownInit(element: TipInfoDrilldownComponent) {
         this.infoDrillDownComponent.componentSetter(element);
     }
+
     constructor(public checkOutTransactionService: CheckOutTransactionService, public outToSupplierService: OutToSupplierService,
         public domain: CheckOutTransactionDomain, public tipSharedService: TipSharedService) {
         super("OutToSupplier", checkOutTransactionService, domain, tipSharedService);
-        this.messageDialogBoxService = this.tipSharedService.messageDialogBoxAngularService;
     }
     ngOnInit(): void {
         super.onInit();
@@ -110,10 +111,9 @@ export class OutToSupplierComponent extends CheckOutTransactionCommonController 
 
     openSupplierFindFormModal(): void {
         showModal('#supplierQuery');
-        let params = {
+        let params: any = {
             "mfgOnly": (this.domain.gtSetup && this.domain.gtSetup.toolMfgOnly == 'T') ? true : false
         };
-        // openSupplierFindForm(this, params);
         this.supplierFindFormComponent.loadComponent().then(component => {
             component.showFindForm(this, params);
         })
@@ -137,9 +137,9 @@ export class OutToSupplierComponent extends CheckOutTransactionCommonController 
 
     validateSupplierAndGetSiteCodes(): void {
         // Somehow siteCode was getting cleared on this server request
-        let siteCode = this.domain.outToSupplierInfo.siteCode;
+        let siteCode: string = this.domain.outToSupplierInfo.siteCode;
         if (this.domain.outToSupplierInfo.supplier) {
-            let params = {
+            let params: SupplierNameRequestDTO = {
                 "businessUnit": this.userData.businessUnit,
                 "supplier":     this.domain.outToSupplierInfo.supplier
             };
@@ -163,7 +163,6 @@ export class OutToSupplierComponent extends CheckOutTransactionCommonController 
 
     openPoNumberFindFormModal (): void {
         showModal('#poNumberQuery');
-        // openPoNumberFindForm( this );
         this.poNumberFindFormComponent.loadComponent().then(component => {
             component.showFindForm(this, false);
         })
@@ -203,10 +202,7 @@ export class OutToSupplierComponent extends CheckOutTransactionCommonController 
     setEditorConfig(): void {
         let editorConfig = getDefaultHtmlEditorConfig();
         editorConfig.height = 200;
-        editorConfig.readOnly = !this.domain.bySuppCommentEditable;
         editorConfig.bindingOptions = {
-            "value":    this.domain.outToSupplierInfo.commentsText,
-            "readOnly": !this.domain.bySuppCommentEditable,
             "disabled": false
         };
         setHtmlConfigToComponent(this.checkOutCommentsHtmlEditorComponent, editorConfig);

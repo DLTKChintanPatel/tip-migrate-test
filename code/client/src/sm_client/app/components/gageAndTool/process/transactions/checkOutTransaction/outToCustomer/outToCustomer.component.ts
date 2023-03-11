@@ -54,6 +54,7 @@ export class OutToCustomerComponent extends CheckOutTransactionCommonController 
         public domain: CheckOutTransactionDomain, public tipSharedService: TipSharedService) {
         super("OutToCustomer", checkOutTransactionService, domain, tipSharedService);
     }
+
     ngOnInit(): void {
         super.onInit();
         this.domain.treeListContainer = GRID_CONTAINERS_GENERIC_NAMES.GT_OUT_TO_CUSTOMER_TREE_LIST_CONTAINER;
@@ -97,14 +98,13 @@ export class OutToCustomerComponent extends CheckOutTransactionCommonController 
 
     saveChanges(): void {
         let treeList: dxTreeList<OriginalTreeListDataInterface, string> = this.domain.treeListComponent.getTreeListInstance();
-        let gridRow: OriginalTreeListDataInterface = treeList.getNodeByKey(this.currentSelectedRecord.toolNum /* TODO: check if toolNum is used as the key */).data;
+        let gridRow: OriginalTreeListDataInterface = treeList.getNodeByKey(this.currentSelectedRecord.toolNum).data;
 
         super.cancelChanges();
     }
 
     openCustomerFindFormModal (): void {
         showModal('#customerQuery');
-        // openCustomerFindForm( this );
         this.customerFindFormComponent.loadComponent().then(component => {
             component.showFindForm('GT', false);
         })
@@ -116,7 +116,6 @@ export class OutToCustomerComponent extends CheckOutTransactionCommonController 
     }
 
     openContractFindFormModal(): void {
-        // openContractFindForm( this, false );
         showModal('#contractQuery');
         this.contractFindFormComponent.loadComponent().then(component => {
             component.showFindForm(false);
@@ -130,7 +129,6 @@ export class OutToCustomerComponent extends CheckOutTransactionCommonController 
 
     openProgramFindFormModal(): void {
         showModal('#programQuery');
-        // openProgramFindForm( this );
         this.programFindFormComponent.loadComponent().then(component => {
             component.showFindForm(null, false);
         })
@@ -139,16 +137,12 @@ export class OutToCustomerComponent extends CheckOutTransactionCommonController 
     programFindFormGridClickOK ( selectedRow: ProgramFindFormEvent ): void {
         hideModal('#programQuery');
         this.domain.outToCustomerInfo.programCode = selectedRow[0].programCode;
-        // this.recordIsEdited();
     }
 
     setEditorConfig(): void {
         let editorConfig = getDefaultHtmlEditorConfig();
         editorConfig.height = 200;
-        editorConfig.readOnly = !this.domain.byCustCommentEditable;
         editorConfig.bindingOptions = {
-            "value":    this.domain.outToCustomerInfo.commentsText,
-            "readOnly": !this.domain.byCustCommentEditable,
             "disabled": false
         };
         setHtmlConfigToComponent(this.checkOutCommentsHtmlEditorComponent, editorConfig);

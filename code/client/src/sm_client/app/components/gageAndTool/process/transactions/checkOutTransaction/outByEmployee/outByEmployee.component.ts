@@ -34,6 +34,7 @@ import { WorkOrderRequestDTO } from 'src/sm_client/app/common/dataservice/dto/wo
 import { DxHtmlEditorComponent } from 'devextreme-angular';
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
 import { TipTreeListComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-tree-list/tip-tree-list.component';
+import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
 
 @Component({
     selector: 'out-by-employee',
@@ -50,6 +51,7 @@ export class OutByEmployeeComponent extends CheckOutTransactionCommonController 
     gridListComponent: GridComponent;
     API_BASE_URL: string;
     @ViewChild(TipTreeListComponent) treeListComponent: TipTreeListComponent;
+    gridHelper: GridHelper;
 
     @ViewChild("checkOutEmployeeCommentsContainer") checkOutCommentsHtmlEditorComponent: DxHtmlEditorComponent;
 
@@ -141,13 +143,12 @@ export class OutByEmployeeComponent extends CheckOutTransactionCommonController 
 
     saveChanges(): void {
         let treeList: dxTreeList<OriginalTreeListDataInterface, string> = this.domain.treeListComponent.getTreeListInstance();
-        let gridRow: OriginalTreeListDataInterface = treeList.getNodeByKey(this.currentSelectedRecord.toolNum /* TODO: check if the key is toolNum or not */).data;
+        let gridRow: OriginalTreeListDataInterface = treeList.getNodeByKey(this.currentSelectedRecord.toolNum).data;
 
         super.cancelChanges();
     }
 
     openFactoryFindFormModal(): void {
-        // openFactoryFindForm(this);
         this.factoryFindFormComponent.loadComponent().then(component => {
             component.showFindForm();
         });
@@ -167,7 +168,6 @@ export class OutByEmployeeComponent extends CheckOutTransactionCommonController 
         let lookupParams: any = {
             "moduleType": "GT"
         };
-        // openLocationFindForm(this, lookupParams, false);
         this.locationFindFormComponent.loadComponent().then(component => {
             component.showFindForm(lookupParams, false);
         });
@@ -182,7 +182,6 @@ export class OutByEmployeeComponent extends CheckOutTransactionCommonController 
 
     openProjectFindFormModal(): void {
         showModal('#projectQuery');
-        // openProjectFindForm(this);
         this.projectFindFormComponent.loadComponent().then(component => {
             component.showFindForm({}, false);
         })
@@ -198,7 +197,6 @@ export class OutByEmployeeComponent extends CheckOutTransactionCommonController 
     }
 
     openContractFindFormModal(): void {
-        // openContractFindForm( this, false );
         showModal('#contractQuery');
         this.contractFindFormComponent.loadComponent().then(component => {
             component.showFindForm(false);
@@ -212,7 +210,6 @@ export class OutByEmployeeComponent extends CheckOutTransactionCommonController 
 
     openWorkOrderFindFormModal(): void {
         showModal("#WorkOrderFind");
-        // openWorkOrderFindForm(this);
         this.workOrderFindFormComponent.loadComponent().then(component => {
             component.showFindForm(false, false, 'parent');
         })
@@ -235,7 +232,6 @@ export class OutByEmployeeComponent extends CheckOutTransactionCommonController 
                 "project":             this.domain.outByEmployeeInfo.project,
             };
         }
-        // openProgramFindForm( this, lookupParams);
         this.programFindFormComponent.loadComponent().then(element => {
             element.showFindForm(lookupParams, false);
         });
@@ -247,7 +243,6 @@ export class OutByEmployeeComponent extends CheckOutTransactionCommonController 
     }
 
     openWorkCenterFindFormModal(): void {
-        // openWorkCenterFindForm(this);
         this.workCenterFindFormComponent.loadComponent().then(component => {
             component.showFindForm(false);
         });
@@ -317,7 +312,8 @@ export class OutByEmployeeComponent extends CheckOutTransactionCommonController 
     }
 
     printOptionChangedToAll(): void {
-        gridSelectAll(this.employeeCheckedOutGridContainer);
+        gridSelectAll(this.employeeCheckedOutGridContainer); // TODO: use grid helper method instead.
+        
     }
 
     fetchLabels(): void {
@@ -364,7 +360,6 @@ export class OutByEmployeeComponent extends CheckOutTransactionCommonController 
     }
 
     saveLabelData(selectedRows: any): void {
-        // let gtTransactionCSVData = this.cParamsForReportCvs(selectedRows); /* TODO: did not find any cParamsForReportCvs() function */
         let gtTransactionCSVData: GtTransactionOutCvsDTO = this.prepParamsForReportCvs(selectedRows);
         let params: SaveLabelDataRequestDTO = {
             "businessUnit":         this.userData.businessUnit,
@@ -394,47 +389,10 @@ export class OutByEmployeeComponent extends CheckOutTransactionCommonController 
         };
     }
 
-    constructDownloadForm (rows): HTMLFormElement { // TODO: discuss. no usage of this function
-        //this.API_BASE_URL = this.dataService.API_BASE_URL;
-        this.API_BASE_URL = this.tipSharedService.angularDataService.getBaseApiUrl();
-        let url: string = this.API_BASE_URL + 'gt/downloadTransactionOutPDF';
-        let form: HTMLFormElement = document.createElement( "form" );
-        form.method = "POST";
-        form.action = url;
-        form.encoding = "application/x-www-form-urlencoded";
-
-        this.addFieldsToDownloadForm( form, rows );
-
-        document.body.appendChild( form );
-
-        return form;
-    }
-
-    addFieldsToDownloadForm ( form: HTMLFormElement, rows: any ): void {
-        let params: string = JSON.stringify( this.prepParamsForReportCvs(rows) );
-
-        let hiddenField: HTMLInputElement = document.createElement( "input" );
-        hiddenField.setAttribute( "type", "hidden" );
-        hiddenField.setAttribute( "name", "data" );
-        hiddenField.setAttribute( "value", params );
-        form.appendChild( hiddenField );
-    }
-
-    prepParamsForReport (row: any): any { // TODO: no use for this function
-        return {
-            "toolNum":      row.toolNum,
-            "locationCode": row.locationCode,
-            "calDueDate":   row.calDueDate,
-        };
-    }
-
     setEditorConfig(): void {
         let editorConfig = getDefaultHtmlEditorConfig();
         editorConfig.height = 200;
-        editorConfig.readOnly = !this.domain.byEmpCommentEditable; // TODO:  set readonly from html
         editorConfig.bindingOptions = {
-            "value":    this.domain.outByEmployeeInfo.commentsText,
-            "readOnly": !this.domain.byEmpCommentEditable,
             "disabled": false
         };
         setHtmlConfigToComponent(this.checkOutCommentsHtmlEditorComponent, editorConfig);

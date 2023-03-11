@@ -8,7 +8,6 @@ import { TipTreeListComponent } from "src/sm_client/app/components/tipBasicCompo
 import { TipTreeListColumn, TipTreeListConfig } from "src/sm_client/app/components/tipBasicComponents/tip-tree-list/tip-tree-list.types";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { dateToFrmtDateDetailedWithoutAmPm } from "src/sm_client/app/utils/dateUtils";
-import { objectIsEmpty } from "src/sm_client/app/utils/objectUtils";
 import { CheckOutTransactionDomain, OriginalTreeListDataInterface } from "./checkOutTransaction.domain";
 import { CheckOutTransactionService } from "./checkOutTransaction.service";
 
@@ -26,6 +25,7 @@ export class CheckOutTransactionCommonController extends BaseComponentController
     @ViewChild(TipTreeListComponent) treeListComponent: TipTreeListComponent;
     treeListConfig: TipTreeListConfig<OriginalTreeListDataInterface>;
     currentCustomerFindFormField: string;
+
     constructor(public name: string, public checkOutTransactionService: CheckOutTransactionService, public domain: CheckOutTransactionDomain, public tipSharedService: TipSharedService) {
         super(name, tipSharedService.dataService, tipSharedService.uiRouter, domain, tipSharedService);
         this.messageDialogBoxService = tipSharedService.messageDialogBoxAngularService;
@@ -41,7 +41,7 @@ export class CheckOutTransactionCommonController extends BaseComponentController
             if (this.name != 'checkOutTransaction') {
                 this.domain.selectAll = true;
                 this.domain.originalTreeListData = this.domain.originalTreeListData.concat(this.domain.transactionTreeData);
-                let size = this.domain.originalTreeListData.length;
+                let size: number = lodash.size(this.domain.originalTreeListData);
                 this.domain.originalTreeListData = this.sanitizeSelectedList(this.domain.originalTreeListData);
                 if (size > this.domain.originalTreeListData.length) {
                     this.showWarningMessage('A_DUPLICATE_ASSET_NUMBER_ALREADY_EXISTS_IN_THE_TRANSACTION_LISTING');
@@ -72,7 +72,7 @@ export class CheckOutTransactionCommonController extends BaseComponentController
         return selectedList;
     }
 
-    // // common tree list functions
+    // common tree list functions
 
     generateTree(): void {
         this.toolNumbers = this.domain.originalTreeListData.map(row => row.toolNum);
@@ -97,20 +97,20 @@ export class CheckOutTransactionCommonController extends BaseComponentController
 
     cancelChanges(): void {
         this.domain.recordEdited = false;
-        let treeList =  this.domain.treeListComponent.getTreeListInstance();
+        let treeList: dxTreeList =  this.domain.treeListComponent.getTreeListInstance();
         this.currentSelectedRecord = lodash.cloneDeep(treeList.getNodeByKey(this.currentSelectedKey).data);
     }
 
     canCheckInPartialTransaction(): boolean {
-        return !objectIsEmpty(this.domain.gtPwAdmin) && this.domain.gtPwAdmin.allowSubToolDeletion == 'T';
+        return !lodash.isEmpty(this.domain.gtPwAdmin) && this.domain.gtPwAdmin.allowSubToolDeletion == 'T';
     }
 
     checkSameSelectedRows(gridSelectedRows: string[]): boolean {
         return lodash.isEqual(gridSelectedRows.sort(), this.domain.selectedRows.map(row => row.toolNum).sort());
     }
 
-    selectTreeListRows(list: OriginalTreeListDataInterface[]) {
-        let treeList = this.domain.treeListComponent.getTreeListInstance();
+    selectTreeListRows(list: OriginalTreeListDataInterface[]): void {
+        let treeList: dxTreeList = this.domain.treeListComponent.getTreeListInstance();
         treeList.selectRows(list.map(row => row.toolNum), false);
     }
 
@@ -188,7 +188,7 @@ export class CheckOutTransactionCommonController extends BaseComponentController
     }
 
     navigateGrid(index: number): void {
-        let treeList = this.domain.treeListComponent.getTreeListInstance();
+        let treeList: dxTreeList = this.domain.treeListComponent.getTreeListInstance();
         treeList.selectRowsByIndexes([index]);
         this.currentSelectedKey = treeList.getKeyByRowIndex(index);
         this.currentSelectedRecord = lodash.cloneDeep(treeList.getNodeByKey(this.currentSelectedKey).data);
@@ -256,7 +256,7 @@ export class CheckOutTransactionCommonController extends BaseComponentController
         }
     }
 
-    canDeleteTransaction() {
+    canDeleteTransaction(): boolean {
         if (this.domain.recordEdited) {
             return false;
         } else if (this.domain.selectedRows.length == 0) {
@@ -309,10 +309,10 @@ export class CheckOutTransactionCommonController extends BaseComponentController
     }
 
     fieldReadOnly(): boolean {
-        return objectIsEmpty(this.currentSelectedRecord);
+        return lodash.isEmpty(this.currentSelectedRecord);
     }
 
-    convertStringToDateForListData(dateFields: string[]): void { /* TODO: use it for all the date fields */
+    convertStringToDateForListData(dateFields: string[]): void {
         this.domain.originalTreeListData.forEach(row => {
             dateFields.forEach(field => {
                 row[field] = row[field] ? dateToFrmtDateDetailedWithoutAmPm(new Date(row[field]), true) : null;

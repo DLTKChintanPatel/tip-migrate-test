@@ -8,6 +8,7 @@ import { ContractFindFormModule } from "src/sm_client/app/components/common/find
 import { CustomerFindFormModule } from "src/sm_client/app/components/common/findFormAngular/customerFindForm/customerFindForm.module";
 import { ProgramFindFormModule } from "src/sm_client/app/components/common/findFormAngular/programFindForm/programFindForm.module";
 import { TipInfoDrilldownModule } from "src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.module";
+import { TipDateFieldModule } from "src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module";
 import { TipTreeListModule } from "src/sm_client/app/components/tipBasicComponents/tip-tree-list/tip-tree-list.module";
 import { OutToCustomerComponent } from "./outToCustomer.component";
 import { outToCustomerState } from "./outToCustomer.state";
@@ -19,6 +20,7 @@ import { outToCustomerState } from "./outToCustomer.state";
         TipTreeListModule,
         TipAttributeDirectivesModule,
         DxHtmlEditorModule,
+        TipDateFieldModule,
         UIRouterModule.forChild({
             states: [
                 outToCustomerState,

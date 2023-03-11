@@ -19,8 +19,8 @@ export class OutToSupplierService {
     constructor(private angularDataService: AngularDataService) {
     }
 
-    getTreeListColumns(lang: Map<string, string>): Array<TipTreeListColumn> {
-        let columns: Array<TipTreeListColumn> = [ {
+    getTreeListColumns(lang: Map<string, string>): TipTreeListColumn[] {
+        let columns: TipTreeListColumn[] = [ {
             "alignment": 'left',
             "dataField": 'toolNum',
             "caption":   lang['ASSET_NUMBER']

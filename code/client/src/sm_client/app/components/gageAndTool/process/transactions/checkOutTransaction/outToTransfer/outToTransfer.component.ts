@@ -119,10 +119,7 @@ export class OutToTransferComponent extends CheckOutTransactionCommonController 
     setEditorConfig(): void {
         let editorConfig = getDefaultHtmlEditorConfig();
         editorConfig.height = 200;
-        editorConfig.readOnly = !this.domain.byTransCommentEditable;
         editorConfig.bindingOptions = {
-            "value":    this.domain.outToTransferInfo.commentsText,
-            "readOnly": !this.domain.byTransCommentEditable,
             "disabled": false
         };
         setHtmlConfigToComponent(this.checkOutCommentsHtmlEditorComponent, editorConfig);

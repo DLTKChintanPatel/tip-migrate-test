@@ -21,8 +21,8 @@ export class OutByEmployeeService {
     constructor(private angularDataService: AngularDataService) {
     }
 
-    getTreeListColumns(lang: Map<string, string>): Array<TipTreeListColumn> {
-        let columns: Array<TipTreeListColumn> = [ {
+    getTreeListColumns(lang: Map<string, string>): TipTreeListColumn[] {
+        let columns: TipTreeListColumn[] = [ {
             "alignment": 'left',
             "dataField": 'toolNum',
             "caption":   lang['ASSET_NUMBER']
@@ -141,8 +141,8 @@ export class OutByEmployeeService {
             .pipe(map(result => result.body));
     }
 
-    getEmployeeCheckedOutColumns(lang: Map<string, string>): Array<TipGridColumn> {
-        let columns: Array<TipGridColumn> = [
+    getEmployeeCheckedOutColumns(lang: Map<string, string>): TipGridColumn[] {
+        let columns: TipGridColumn[] = [
             {
                 "alignment": 'center',
                 "dataField": 'toolNum',

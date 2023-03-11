@@ -14,6 +14,7 @@ import { FindFormAssetNumberResponseDTO } from 'src/sm_client/app/common/dataser
 import { FindFormLoginIdRequestDTO } from 'src/sm_client/app/common/dataservice/dto/findFormLoginIdRequestDTO.model';
 import { GetAssetStatusListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/getAssetStatusListRequestDTO.model';
 import { GtCheckoutPreventValidInfo } from 'src/sm_client/app/common/dataservice/dto/gtCheckoutPreventValidInfo.model';
+import { GtTypeGetRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtTypeGetRequestDTO.model';
 import { SaveGtTransactionOutRequestDTO } from 'src/sm_client/app/common/dataservice/dto/saveGtTransactionOutRequestDTO.model';
 import { ValidatePasswordRequestDTO } from 'src/sm_client/app/common/dataservice/dto/validatePasswordRequestDTO.model';
 import { CleanUpEvents, StateTransitionInfo } from 'src/sm_client/app/components/baseComponent.controller';
@@ -25,7 +26,6 @@ import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedC
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { dateToFrmtDate, dateToFrmtDateDetailed, dateToFrmtDateDetailedWithoutAmPm, frmtDateToDate, frmtDateToDateWithoutTime } from 'src/sm_client/app/utils/dateUtils';
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
-import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { CheckOutTransactionDomain, GtTransactionOutResponseDTO, GtTransactionOutResponseDTOType, OriginalTreeListDataInterface } from './checkOutTransaction.domain';
 import { CheckOutTransactionService } from './checkOutTransaction.service';
 import { CheckOutTransactionCommonController } from './checkOutTransactionCommon.controller';
@@ -54,19 +54,6 @@ export class CheckOutTransactionComponent extends CheckOutTransactionCommonContr
 
     constructor(public checkOutTransactionService: CheckOutTransactionService, public domain: CheckOutTransactionDomain, public tipSharedService: TipSharedService) {
         super('checkOutTransaction', checkOutTransactionService, domain, tipSharedService);
-
-        /* $scope.$on('tip:logout', () => {
-            this.removeOrAddListeners(false);
-            var doLogout = this.cleanup("tip:logout");
-            if (angular.isUndefined(doLogout)) {
-                doLogout = true;
-            }
-            if (doLogout) {
-                this.logout(true);
-            } else {
-                this.springlogout();
-            }
-        }); */
     }
     ngOnInit(): void {
         super.onInit();
@@ -74,7 +61,6 @@ export class CheckOutTransactionComponent extends CheckOutTransactionCommonContr
         this.domain.stateChanging = false;
         this.domain.invalidPassword = true;
         this.domain.clearTab();
-        // this.focusId('gtTransactionOutAssetNumber'); // TODO: discuss. the input field is not caught. That's why, cannot be focused right now.
         if (this.name == 'checkOutTransaction' && !this.domain.transactionDate) {
             this.checkOutTransactionService.getCurrentDBTime().subscribe(data => {
                 if (data.message) {
@@ -104,13 +90,13 @@ export class CheckOutTransactionComponent extends CheckOutTransactionCommonContr
     }
     ngAfterViewInit(): void {
         this.getGtType();
-
+        this.focusId('gtTransactionOutAssetNumber');
         this.getAssetStatusList();
         this.getDateOfExpectedReturn();
     }
 
     getGtType(): void {
-        let params = {
+        let params: GtTypeGetRequestDTO = {
             "businessUnit": this.userData.businessUnit,
             "gtType":       this.userData.gtData.gtype
         };
@@ -126,7 +112,7 @@ export class CheckOutTransactionComponent extends CheckOutTransactionCommonContr
                 "gtType":       this.userData.gtData.gtype
             };
             this.checkOutTransactionService.getDateOfExpectedReturnForCheckOut(params).subscribe(data => {
-                this.domain.dateOfExpectedReturn = data.body.dateOfExpectedReturn ? new Date(data.body.dateOfExpectedReturn) : null;
+                this.domain.dateOfExpectedReturn = data.dateOfExpectedReturn ? new Date(data.dateOfExpectedReturn) : null;
                 this.resetScreenData();
                 this.domain.dispatchEvent('DATE_OF_EXPECTED_RETURN');
             });
@@ -153,8 +139,7 @@ export class CheckOutTransactionComponent extends CheckOutTransactionCommonContr
         });
     }
 
-    getRequestEmployee($event?): void {
-        console.log($event);
+    getRequestEmployee(): void {
         if (this.domain.header.loginId) {
             if (this.domain.stateChanging) {
                 return;
@@ -211,12 +196,12 @@ export class CheckOutTransactionComponent extends CheckOutTransactionCommonContr
         this.domain.invalidHeader = true;
         this.domain.header = {};
         this.domain.requestingEmployee = {};
-        // this.focusId('checkOutTransactionRequestEmployee');
+        this.focusId('checkOutTransactionRequestEmployee');
         $('#' + 'checkOutTransactionRequestEmployee').focus();
     }
 
     validateEmployee(): void {
-        if (this.domain.gtSetup.employeeValidateTrans == 'T' && objectIsEmpty(this.domain.requestingEmployee)) {
+        if (this.domain.gtSetup.employeeValidateTrans == 'T' && lodash.isEmpty(this.domain.requestingEmployee)) {
             this.showWarningMessage('ENTER_VALID_LOGINID').then(res => {
                 this.invalidHeader();
             }).catch(err => {
@@ -227,7 +212,7 @@ export class CheckOutTransactionComponent extends CheckOutTransactionCommonContr
         } else if (this.domain.gtSetup.employeeValidate == VALIDATION_TYPE.NULL_ALLOW && (this.domain.header.loginId == null || this.domain.header.loginId == '')) {
             this.domain.invalidHeader = false;
         } else {
-            if (objectIsEmpty(this.domain.requestingEmployee)) {
+            if (lodash.isEmpty(this.domain.requestingEmployee)) {
                 if (this.domain.gtSetup.employeeValidate == VALIDATION_TYPE.VALIDATION) {
                     this.showWarningMessage('ENTER_VALID_LOGINID').then(res => {
                         this.invalidHeader();
@@ -264,7 +249,7 @@ export class CheckOutTransactionComponent extends CheckOutTransactionCommonContr
 
         this.checkOutTransactionService.validatePassword(params).subscribe(data => {
             hideModal('#authenticationModal');
-            let warningMessage = null;
+            let warningMessage: string = null;
             if (data.message) {
                 warningMessage = this.getVariMessage(data.message);
             } else if (!data.isValid) {
@@ -276,8 +261,7 @@ export class CheckOutTransactionComponent extends CheckOutTransactionCommonContr
             if (warningMessage) {
                 this.domain.requestingEmployee.password = null;
                 this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK).then(response => {
-                    // this.focusId('checkOutTransactionRequestEmployee');
-                    $('#' + 'checkOutTransactionRequestEmployee').focus();
+                    this.focusId('checkOutTransactionRequestEmployee');
                     
                 });
             }
@@ -286,7 +270,7 @@ export class CheckOutTransactionComponent extends CheckOutTransactionCommonContr
 
     closePasswordValidationModal(): void {
         hideModal('#authenticationModal');
-        // this.focusId('checkOutTransactionRequestEmployee');
+        this.focusId('checkOutTransactionRequestEmployee');
         $('#' + 'checkOutTransactionRequestEmployee').focus();
     }
 
@@ -348,14 +332,14 @@ export class CheckOutTransactionComponent extends CheckOutTransactionCommonContr
                 "businessUnit": this.userData.businessUnit,
                 "statusList":   this.domain.statusList
             };
-            let transactionPromise = this.validateAssetNumberWithStatus(params);
+            let transactionPromise: Observable<FindFormAssetNumberResponseDTO> = this.validateAssetNumberWithStatus(params);
 
             if (transactionPromise) {
                 transactionPromise.subscribe(data => {
-                    if (data.body.message) {
-                        this.showWarningMessage(data.body.message);
-                    } else if (lodash.size(data.body.gtMasterList) > 0) {
-                        this.domain.transactionTreeData = data.body.gtMasterList ? data.body.gtMasterList[0] : [];
+                    if (data.message) {
+                        this.showWarningMessage(data.message);
+                    } else if (lodash.size(data.gtMasterList) > 0) {
+                        this.domain.transactionTreeData = data.gtMasterList ? data.gtMasterList[0] : [];
                         this.domain.dispatchEvent('GT_TRANSACTION_DATA_FETCHED');
                         this.setCheckOutCommentsAccessByScreen(true);
                     }
@@ -364,7 +348,7 @@ export class CheckOutTransactionComponent extends CheckOutTransactionCommonContr
         }
     }
 
-    validateAssetNumberWithStatus(params: FindFormAssetNumberRequestDTO): Observable<HttpResponse<FindFormAssetNumberResponseDTO>> {
+    validateAssetNumberWithStatus(params: FindFormAssetNumberRequestDTO): Observable<FindFormAssetNumberResponseDTO> {
         return this.checkOutTransactionService.validateAssetNumberWithStatus(params);
     }
 
@@ -403,7 +387,7 @@ export class CheckOutTransactionComponent extends CheckOutTransactionCommonContr
                 response.subscribe(data => {
                     if (data.body.message) {
                         this.showWarningMessage(data.body.message);
-                    } else if (!objectIsEmpty(data.body.failsList)) {
+                    } else if (!lodash.isEmpty(data.body.failsList)) {
                         this.validateCheckOutServerSide(data.body.failsList);
                     } else if (lodash.size(data.body.checkedOutToolMessageList) > 0 )  {
                         this.displayCheckoutToolMessage(data.body);
@@ -412,9 +396,7 @@ export class CheckOutTransactionComponent extends CheckOutTransactionCommonContr
                         this.removeCheckedOutTools(data.body.failedToolListForPreventValid);
                     } else {
                         if (this.domain.screenName == "OutByEmployee") {
-                            let tools = this.domain.selectedRows.map(function(item) {
-                                return item.toolNum;
-                            });
+                            let tools: string[] = this.domain.selectedRows.map(item => item.toolNum);
                             this.domain.toolListForLabelPrinting.push(...tools);
                         }
                         this.removeTransactionFromCheckOut();
@@ -609,7 +591,7 @@ export class CheckOutTransactionComponent extends CheckOutTransactionCommonContr
 
     focusId (id: string): void {
         if ( id ) { //set focus for validation.
-            this.doFocus("#" + id);
+            $('#' + id).trigger('focus');
         }
     }
 
@@ -669,9 +651,6 @@ export class CheckOutTransactionComponent extends CheckOutTransactionCommonContr
             "stockRoom": this.userData.gtData.stockRoom,
             "readOnly":  true
         };
-        // openAssetNumberFindForm(this, true, gtData, {
-        //     "statusList": [ ...statusList ]
-        // });
         this.assetNumberFindFormComponent.loadComponent().then(component => {
             component.showFindForm(true, gtData, {
                 "statausList": [ ...statusList ]
@@ -687,9 +666,6 @@ export class CheckOutTransactionComponent extends CheckOutTransactionCommonContr
             "stockRoom": this.userData.gtData.stockRoom,
             "readOnly":  true
         };
-        // openAssetNumberFindForm(this, false, gtData, {
-        //     "statusList": [ ...statusList ]
-        // });
         this.assetNumberFindFormComponent.loadComponent().then(component => {
             component.showFindForm(false, gtData, {
                 "statausList": [ ...statusList ]
@@ -699,7 +675,6 @@ export class CheckOutTransactionComponent extends CheckOutTransactionCommonContr
 
     assetNumberFindFormGridClickOK(rows: AssetNumberFindFormResponseType): void {
         if (rows.multiSelect) {
-            //TODO
             this.domain.transactionTreeData = rows.selectedRows ? rows.selectedRows : [];
             this.domain.dispatchEvent('GT_TRANSACTION_DATA_FETCHED');
         } else {
@@ -708,7 +683,7 @@ export class CheckOutTransactionComponent extends CheckOutTransactionCommonContr
         }
         this.setCheckOutCommentsAccessByScreen(true);
         hideModal('#assetNumberQuery');
-        // this.focusId('gtTransactionOutAssetNumber'); // TODO: showing gtTransactionOutAssetNumber as undefined
+        this.focusId('gtTransactionOutAssetNumber'); // TODO: showing gtTransactionOutAssetNumber as undefined
     }
 
     setCheckOutCommentsAccessByScreen(accessType: boolean): void {

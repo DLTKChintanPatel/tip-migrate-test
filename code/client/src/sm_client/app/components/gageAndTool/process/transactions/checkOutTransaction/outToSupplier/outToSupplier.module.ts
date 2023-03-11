@@ -7,6 +7,7 @@ import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttrib
 import { PoNumberFindFormModule } from "src/sm_client/app/components/common/findFormAngular/poNumberFindForm/poNumberFindForm.module";
 import { SupplierFindFormModule } from "src/sm_client/app/components/common/findFormAngular/supplierFindForm/supplierFindForm.module";
 import { TipInfoDrilldownModule } from "src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.module";
+import { TipDateFieldModule } from "src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module";
 import { TipTreeListModule } from "src/sm_client/app/components/tipBasicComponents/tip-tree-list/tip-tree-list.module";
 import { OutToSupplierComponent } from "./outToSupplier.component";
 import { outToSupplierState } from "./outToSupplier.state";
@@ -18,6 +19,7 @@ import { outToSupplierState } from "./outToSupplier.state";
         TipTreeListModule,
         TipAttributeDirectivesModule,
         DxHtmlEditorModule,
+        TipDateFieldModule,
         UIRouterModule.forChild({
             states: [
                 outToSupplierState,
