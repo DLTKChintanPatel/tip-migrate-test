@@ -2,7 +2,6 @@
 'use strict';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
-import dxTreeList from 'devextreme/ui/tree_list';
 import { GtTransUseInfoObj } from 'src/sm_client/app/common/dataservice/domain/gtTransUseInfoObj.model';
 import { InfoDrilldownRequestDTO, InfoDrillDownType } from 'src/sm_client/app/common/dataservice/dto/infoDrilldownRequestDTO.model';
 import { GRID_CONTAINERS_GENERIC_NAMES, INFO_DRILLDOWN_TYPE } from 'src/sm_client/app/components/common/enums-angular';
@@ -93,13 +92,6 @@ export class OutToCustomerComponent extends CheckOutTransactionCommonController 
         this.convertStringToDateForListData([ "outDate", "dueDate", "calDueDate" ]);
         this.generateTree();
         this.treeListConfig = this.getTreeListConfig(this.outToCustomerService.getTreeListColumns(this.vari[0]));
-    }
-
-    saveChanges(): void {
-        let treeList: dxTreeList<GtTransUseInfoObj, string> = this.domain.treeListComponent.getTreeListInstance();
-        let gridRow: GtTransUseInfoObj = treeList.getNodeByKey(this.currentSelectedRecord.toolNum).data;
-
-        super.cancelChanges();
     }
 
     openCustomerFindFormModal (): void {

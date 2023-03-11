@@ -96,12 +96,6 @@ export class CheckOutTransactionCommonController extends BaseComponentController
         this.domain.recordEdited = true;
     }
 
-    cancelChanges(): void {
-        this.domain.recordEdited = false;
-        let treeList: dxTreeList =  this.domain.treeListComponent.getTreeListInstance();
-        this.currentSelectedRecord = lodash.cloneDeep(treeList.getNodeByKey(this.currentSelectedKey).data);
-    }
-
     canCheckInPartialTransaction(): boolean {
         return !lodash.isEmpty(this.domain.gtPwAdmin) && this.domain.gtPwAdmin.allowSubToolDeletion == 'T';
     }

@@ -9,7 +9,6 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
 import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
 import { OutByEmployeeService } from './outByEmployee.service';
-import dxTreeList from 'devextreme/ui/tree_list';
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { FactoryFindFormComponent, FactoryFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/factoryFindForm/factoryFindForm.component';
@@ -134,13 +133,6 @@ export class OutByEmployeeComponent extends CheckOutTransactionCommonController 
         this.convertStringToDateForListData([ "outDate", "dueDate", "calDueDate" ]);
         this.generateTree();
         this.treeListConfig = this.getTreeListConfig(this.outByEmployeeService.getTreeListColumns(this.vari[0]));
-    }
-
-    saveChanges(): void {
-        let treeList: dxTreeList<GtTransUseInfoObj, string> = this.domain.treeListComponent.getTreeListInstance();
-        let gridRow: GtTransUseInfoObj = treeList.getNodeByKey(this.currentSelectedRecord.toolNum).data;
-
-        super.cancelChanges();
     }
 
     openFactoryFindFormModal(): void {

@@ -3,7 +3,6 @@
 
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { DxHtmlEditorComponent } from "devextreme-angular";
-import dxTreeList from "devextreme/ui/tree_list";
 import lodash from "lodash";
 import { GtTransUseInfoObj } from "src/sm_client/app/common/dataservice/domain/gtTransUseInfoObj.model";
 import { RiPoLineItemDTO } from "src/sm_client/app/common/dataservice/domain/riPoLineItemDTO.model";
@@ -99,13 +98,6 @@ export class OutToSupplierComponent extends CheckOutTransactionCommonController 
         this.convertStringToDateForListData([ "outDate", "dueDate", "calDueDate" ]);
         this.generateTree();
         this.treeListConfig = this.getTreeListConfig(this.outToSupplierService.getTreeListColumns(this.vari[0]));
-    }
-
-    saveChanges(): void {
-        let treeList: dxTreeList<GtTransUseInfoObj, string> = this.domain.treeListComponent.getTreeListInstance();
-        let gridRow: GtTransUseInfoObj = treeList.getNodeByKey(this.currentSelectedRecord.toolNum).data;
-
-        super.cancelChanges();
     }
 
     openSupplierFindFormModal(): void {

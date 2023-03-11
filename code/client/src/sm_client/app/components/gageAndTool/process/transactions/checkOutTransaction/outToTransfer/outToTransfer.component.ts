@@ -3,7 +3,6 @@
 
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { DxHtmlEditorComponent } from "devextreme-angular";
-import dxTreeList from "devextreme/ui/tree_list";
 import { AcGtAccess } from "src/sm_client/app/common/dataservice/domain/acGtAccess.model";
 import { GtTransUseInfoObj } from "src/sm_client/app/common/dataservice/domain/gtTransUseInfoObj.model";
 import { SecGrpRelListRequestDTO } from "src/sm_client/app/common/dataservice/dto/secGrpRelListRequestDTO.model";
@@ -71,13 +70,6 @@ export class OutToTransferComponent extends CheckOutTransactionCommonController 
         this.convertStringToDateForListData([ "outDate", "dueDate", "calDueDate" ]);
         this.generateTree();
         this.treeListConfig = this.getTreeListConfig(this.outToTransferService.getTreeListColumns(this.vari[0]));
-    }
-
-    saveChanges(): void {
-        let treeList: dxTreeList<GtTransUseInfoObj, string> = this.domain.treeListComponent.getTreeListInstance();
-        let gridRow: GtTransUseInfoObj = treeList.getNodeByKey(this.currentSelectedRecord.toolNum).data;
-
-        super.cancelChanges();
     }
 
     loadToolTypeStockRoomCombination(): void {
