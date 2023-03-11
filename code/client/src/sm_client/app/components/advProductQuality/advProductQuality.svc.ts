@@ -20,6 +20,7 @@ import { EnableCustomDataCaptureRequestDTO } from "../../common/dataservice/dto/
 import { ReassignApqRequestDTO } from "../../common/dataservice/dto/reassignApqRequestDTO.model";
 import { TipGridColumn } from "../tipBasicComponents/grid/grid.types";
 import { SupplierDefaultContactRequestDTO } from "../../common/dataservice/dto/supplierDefaultContactRequestDTO.model";
+import { PortalRequestDTO } from "../../common/dataservice/dto/portalRequestDTO.model";
 @Injectable({
     providedIn: "root"
 })
@@ -119,5 +120,9 @@ export class AdvProductQualityService {
 
     getSupplierDefaultContacts(request: SupplierDefaultContactRequestDTO) {
         return this.angularDataService.getSupplierDefaultContacts(request).pipe(map(result => result.body));
+    }
+
+    validateDocumentReassignmentUser(request: PortalRequestDTO) {
+        return this.angularDataService.validateDocumentReassignmentUser(request);
     }
 }

@@ -1,0 +1,251 @@
+import $log from 'hlog';
+import lodash from 'lodash';
+import BaseComponentController from '../../../baseComponent.controller';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TmTrainingClassRecord, TmClassSchedulingDomain } from './tmClassScheduling.domain';
+import { TmClassSchedulingService } from './tmClassScheduling.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { DOMAIN_EVENT_TYPES, MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
+import { PersonnelToDeptNumRequestDTO } from 'src/sm_client/app/common/dataservice/dto/personnelToDeptNumRequestDTO.model';
+import { dateToFrmtDate, frmtDateToDate } from 'src/sm_client/app/utils/dateUtils';
+import { SaveClassSchedulingRequestDTO } from 'src/sm_client/app/common/dataservice/dto/saveClassSchedulingRequestDTO.model';
+import { TipAttachmentBarComponent } from '../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { TmClassScheduleDTO } from 'src/sm_client/app/common/dataservice/dto/tmClassScheduleDTO.model';
+
+export class TmClassSchedulingCommonController extends BaseComponentController {
+    angularDataService: AngularDataService;
+    userAcceptedAllWarnings: boolean;
+
+    constructor(public name: string, public domain: TmClassSchedulingDomain, public tmClassSchedulingService: TmClassSchedulingService,  public tipSharedService: TipSharedService) {
+        super(name, tipSharedService.dataService, tipSharedService.uiRouter, domain, tipSharedService);
+        this.angularDataService = tipSharedService.angularDataService;
+    }
+
+    isScreenReadOnly(): boolean {
+        let isReadOnly: boolean = false;
+        if (this.domain.accessType != 'E' || this.domain.currentSelectedRecord.RStatus != 'A' || this.domain.currentSelectedRecord.businessUnit != this.userData.businessUnit) {
+            isReadOnly = true;
+        }
+        //need to check screen specific access type
+        if ((this.name === 'tmClass' && this.domain.classAccessType != 'E') || (this.name === 'tmScheduling' && this.domain.schedulingAccessType != 'E')) {
+            isReadOnly = true;
+        }
+
+        return isReadOnly;
+    }
+
+    showMessageBox(msg: string, decision: string): Promise<string> {
+        return this.tipSharedService.messageDialogBoxAngularService.show(this.getVariMessage(msg), decision);
+    }
+
+    navToListTab(): void {
+        this.tipSharedService.uiRouter.stateService.go('app.trainingmanagement.tmclassscheduling.classschedulinglist');
+    }
+
+    navToQueryTab(): void {
+        this.tipSharedService.uiRouter.stateService.go('app.trainingmanagement.tmclassscheduling.classschedulinglist');
+    }
+
+    navToFormViewTab(): void {
+        this.tipSharedService.uiRouter.stateService.go('app.trainingmanagement.tmclassscheduling.tmclass');
+    }
+
+    setRecord(record: TmTrainingClassRecord): void {
+        this.convertDate(record);
+        this.domain.currentSelectedRecord = record;
+        this.domain.originalRecord = lodash.cloneDeep(this.domain.currentSelectedRecord);
+        this.getInstructorsDeptNum();
+        this.domain.dispatchEvent(DOMAIN_EVENT_TYPES.RECORD_CHANGED);
+    }
+
+    getInstructorsDeptNum(): void {
+        this.domain.deptNumList = [];
+        if (this.domain.currentSelectedRecord) {
+            let params: PersonnelToDeptNumRequestDTO = {
+                "personnelId":  this.domain.currentSelectedRecord.instructorId,
+                "businessUnit": this.domain.currentSelectedRecord.businessUnit,
+            };
+            this.tmClassSchedulingService.getPersonnelIdDeptNum(params).subscribe(data => {
+                if (data.message) {
+                    this.showMessageBox(data.message, MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    this.domain.deptNumList = data.deptNumList ? data.deptNumList : [];
+                    this.domain.deptNumList.forEach(deptNum => {
+                        deptNum = lodash.toUpper(deptNum);
+                    });
+                }
+            });
+        }
+    }
+
+    convertDate(record: TmTrainingClassRecord): void {
+        if (record) {
+            record.plannedStartDate = frmtDateToDate(record.plannedStartDate);
+            record.plannedEndDate = frmtDateToDate(record.plannedEndDate);
+            record.dateCompleted = frmtDateToDate(record.dateCompleted);
+        }
+    }
+
+    convertDateBackToDbCompatible(record: TmTrainingClassRecord): void {
+        record.plannedStartDate = dateToFrmtDate(record.plannedStartDate);
+        record.plannedEndDate = dateToFrmtDate(record.plannedEndDate);
+        record.dateCompleted = dateToFrmtDate(record.dateCompleted);
+    }
+
+    saveData(record: TmTrainingClassRecord): void {
+        if (record && this.validateData(record)) {
+            if (record.minAttendees && record.maxAttendees) {
+                if (record.minAttendees > record.maxAttendees) {
+                    this.showMessageBox('MAX_ATTENDEES_MUST_BE_GREATER_THAN_OR_EQUAL_TO_MIN_ATTENDEES', MESSAGE_DIALOG_BOX.OK);
+                    return;
+                }
+            }
+            TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBars).then(() => {
+                record.classPurpose = this.removeHeadAndBodyTagsFromHTML(record.classPurpose);
+                record.instructorComments = this.removeHeadAndBodyTagsFromHTML(record.instructorComments);
+                this.convertDateBackToDbCompatible(record);
+                record.trainingClassDesc = lodash.cloneDeep(record.courseDesc);
+                let params: SaveClassSchedulingRequestDTO = {
+                    "isNew":                 this.domain.newRecord,
+                    "tmClassScheduleDTO":    record as TmClassScheduleDTO,
+                    "businessUnit":          this.userData.businessUnit,
+                    "isClassUpdated":        true,
+                    "isClassPurposeRevised": record.isClassPurposeRevised,
+                    "isInstCommentsRevised": record.isInstCommentsRevised,
+                    "userAcceptedWarnings":  this.userAcceptedAllWarnings
+                };
+
+                this.tmClassSchedulingService.saveUpdateClassScheduling(params).subscribe(data => {
+                    $log.info('saveUpdateClassScheduling: ', data);
+                    if (data.message) {
+                        this.handleValidationErrors(data.message, record);
+                    } else {
+                        let oldIndex: number = this.domain.originalGridData.indexOf(this.domain.currentSelectedRecord);
+                        this.domain.currentSelectedRecord = data.tmClassScheduleDTO[0];
+                        this.domain.originalRecord = lodash.cloneDeep(this.domain.currentSelectedRecord);
+                        if (this.domain.newRecord == true) {
+                            this.domain.originalGridData.push(data.tmClassScheduleDTO[0]);
+                            this.domain.currentGridResults.push(data.tmClassScheduleDTO[0]);
+                            this.domain.currentRecordIndex = (this.domain.currentGridResults.length - 1);
+                        } else {
+                            this.domain.originalGridData[oldIndex] = data.tmClassScheduleDTO[0];
+                            this.domain.currentGridResults[this.domain.currentRecordIndex] = data.tmClassScheduleDTO[0];
+                        }
+                        this.userAcceptedAllWarnings = false;
+                        this.domain.saveCancel();
+                        this.setRecord(this.domain.currentGridResults[this.domain.currentRecordIndex]);
+                    }
+                });
+            });
+        }
+    }
+
+    validateData(record: TmTrainingClassRecord): boolean {
+        let isValid: boolean = true;
+        let msgList: string[] = [];
+        if ((this.domain.tmSetup && this.domain.tmSetup.trainingMethodValidate == 'V') && !record.trainingMethod) {
+            let warningMessage: string = this.getVariMessage('PLEASE_ENTER_TRAINING_METHOD');
+            msgList.push(warningMessage);
+        }
+        if ((this.domain.tmSetup && this.domain.tmSetup.roomSetupValidate == 'V') && !record.roomSetup) {
+            let warningMessage: string = this.getVariMessage('PLEASE_ENTER_ROOM_SETUP');
+            msgList.push(warningMessage);
+        }
+        if ((this.domain.tmSetup && this.domain.tmSetup.surveyFreqValidate == 'V') && !record.surveyFreq) {
+            let warningMessage: string = this.getVariMessage('PLEASE_ENTER_SURVEY_FREQUENCY');
+            msgList.push(warningMessage);
+        }
+        if (record.testingReq == 'T' && record.dateCompleted) {
+            if (record && record.tmSchedulingDTO && record.tmSchedulingDTO.length) {
+                for (let row of record.tmSchedulingDTO) {
+                    if (!row.dateTested && row.attendance != 'A') {
+                        let warningMessage: string = this.getVariMessage('DATE_TESTED_REQUIRED_PER_MEMBER');
+                        msgList.push(warningMessage);
+                        break;
+                    }
+                }
+            }
+        }
+        if (record.gradeReq == 'T' && record.dateCompleted) {
+            if (record && record.tmSchedulingDTO && record.tmSchedulingDTO.length) {
+                for (let row of record.tmSchedulingDTO) {
+                    if (!row.testScore && row.attendance != 'A') {
+                        let warningMessage: string = this.getVariMessage('TEST_SCORE_REQUIRED_PER_MEMBER');
+                        msgList.push(warningMessage);
+                        break;
+                    }
+                }
+            }
+        }
+
+        if (msgList.length > 0) {
+            isValid = false;
+            this.showMessageBox(msgList.join("\n"), MESSAGE_DIALOG_BOX.OK);
+        }
+        return isValid;
+    }
+
+    handleValidationErrors(message: string, record: TmTrainingClassRecord): void {
+        if (message.indexOf("exception") >= 0 || !this.IsJsonString(message)) {
+            this.showMessageBox(this.getVariMessage(message), MESSAGE_DIALOG_BOX.OK);
+        } else {
+            let savedDataWarningMsgs: string[] = [];
+            this.userAcceptedAllWarnings = false;
+            let errors: any = JSON.parse(message);
+            let validData: boolean = true;
+            let str: string = "";
+            let errorMsg: string = "";
+            for (let error of errors) {
+                if (error.validationType == 'V' || error.validationType == 'N') {
+                    validData = false;
+                    let element: string = this.getElementByBindValueForValidationOnly(error.fieldName);
+                    str = this.getVariMessage('ENTER_VALID_VARIABLE');
+                    errorMsg += str.replace("%1%", element) + '\n';
+                } else {
+                    savedDataWarningMsgs.push(error.fieldName);
+                }
+            }
+
+            if (!validData) {
+                // If there are Errors, user cannot continue.
+                savedDataWarningMsgs = [];
+                this.showMessageBox(this.getVariMessage(errorMsg), MESSAGE_DIALOG_BOX.OK);
+            } else {
+                // If there are Warnings, user must accept them to continue
+                if (savedDataWarningMsgs && savedDataWarningMsgs.length) {
+                    this.showNextWarningMessage(savedDataWarningMsgs, record);
+                }
+            }
+        }
+    }
+
+    getElementByBindValueForValidationOnly(bindValue: string): string {
+        if (bindValue == "trainingMethod") {
+            return this.getVariMessage('TRAINING_METHOD');
+        }
+        if (bindValue == "roomSetup") {
+            return this.getVariMessage('ROOM_SETUP');
+        }
+        if (bindValue == "surveyFreq") {
+            return this.getVariMessage('FOLLOWUP_FREQUENCY');
+        }
+        return null;
+    }
+
+    showNextWarningMessage(savedDataWarningMsgs: string[], record: TmTrainingClassRecord): void {
+        if (savedDataWarningMsgs.length) {
+            let fieldName: string = savedDataWarningMsgs.pop();
+            let errorMsg: string = this.getVariMessage('YES_NO_VARIABLE');
+            errorMsg = errorMsg.replace("%1%", this.getElementByBindValueForValidationOnly(fieldName));
+            this.showMessageBox(this.getVariMessage(errorMsg), MESSAGE_DIALOG_BOX.YESNO)
+                .then(response => {
+                    if (response == MESSAGE_DIALOG_BOX.YES) {
+                        this.showNextWarningMessage(savedDataWarningMsgs, record);
+                    }
+                });
+        } else {
+            this.userAcceptedAllWarnings = true;
+            this.saveData(record);
+        }
+    }
+}
