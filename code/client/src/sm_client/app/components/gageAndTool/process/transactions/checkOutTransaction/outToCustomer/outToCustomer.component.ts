@@ -3,20 +3,20 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
 import dxTreeList from 'devextreme/ui/tree_list';
+import { GtTransUseInfoObj } from 'src/sm_client/app/common/dataservice/domain/gtTransUseInfoObj.model';
 import { InfoDrilldownRequestDTO, InfoDrillDownType } from 'src/sm_client/app/common/dataservice/dto/infoDrilldownRequestDTO.model';
 import { GRID_CONTAINERS_GENERIC_NAMES, INFO_DRILLDOWN_TYPE } from 'src/sm_client/app/components/common/enums-angular';
 import { ContractFindFormComponent, ContractFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/contractFindForm/contractFindForm.component';
 import { CustomerFindFormComponent, CustomerFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/customerFindForm/customerFindForm.component';
 import { ProgramFindFormComponent, ProgramFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/programFindForm/programFindForm.component';
 import { TipInfoDrilldownComponent } from 'src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.component';
-import { TipTreeListComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-tree-list/tip-tree-list.component';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
-import { CheckOutTransactionDomain, OriginalTreeListDataInterface } from '../checkOutTransaction.domain';
+import { CheckOutTransactionDomain } from '../checkOutTransaction.domain';
 import { CheckOutTransactionService } from '../checkOutTransaction.service';
 import { CheckOutTransactionCommonController } from '../checkOutTransactionCommon.controller';
 import { OutToCustomerService } from './outToCustomer.service';
@@ -31,7 +31,6 @@ export class OutToCustomerComponent extends CheckOutTransactionCommonController 
     infoDrillDownCustomerType: INFO_DRILLDOWN_TYPE;
 
     @ViewChild("checkOutCustomerCommentsContainer") checkOutCommentsHtmlEditorComponent: DxHtmlEditorComponent;
-    @ViewChild(TipTreeListComponent) treeListComponent: TipTreeListComponent;
     infoDrillDownComponent = new LazyLoadedChildHelper<TipInfoDrilldownComponent>();
     @ViewChild(TipInfoDrilldownComponent) set infoDrillDownInit(element: TipInfoDrilldownComponent) {
         this.infoDrillDownComponent.componentSetter(element);
@@ -61,8 +60,8 @@ export class OutToCustomerComponent extends CheckOutTransactionCommonController 
         this.domain.originalTreeListData = [];
         this.parentIdExpr = 'testStationNum';
         this.domain.selectedRows = [];
-        this.domain.treeNodesByToolNum = new Map<string, OriginalTreeListDataInterface>();
-        this.domain.childList = new Map<string, OriginalTreeListDataInterface[]>();
+        this.domain.treeNodesByToolNum = new Map<string, GtTransUseInfoObj>();
+        this.domain.childList = new Map<string, GtTransUseInfoObj[]>();
         this.domain.visited = new Map<string, boolean>();
         this.domain.header = {};
         this.domain.header.loginId = this.userData.loginId;
@@ -97,8 +96,8 @@ export class OutToCustomerComponent extends CheckOutTransactionCommonController 
     }
 
     saveChanges(): void {
-        let treeList: dxTreeList<OriginalTreeListDataInterface, string> = this.domain.treeListComponent.getTreeListInstance();
-        let gridRow: OriginalTreeListDataInterface = treeList.getNodeByKey(this.currentSelectedRecord.toolNum).data;
+        let treeList: dxTreeList<GtTransUseInfoObj, string> = this.domain.treeListComponent.getTreeListInstance();
+        let gridRow: GtTransUseInfoObj = treeList.getNodeByKey(this.currentSelectedRecord.toolNum).data;
 
         super.cancelChanges();
     }

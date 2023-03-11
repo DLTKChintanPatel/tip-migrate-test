@@ -1,7 +1,6 @@
 // LINT_TAG DABE49100D4BB1E22A10B7E0991A7C1B2A2615440D8F726A8C1DFFBAA00DBC90
 'use strict';
 
-import { HttpResponse } from "@angular/common/http";
 import { Injectable } from "@angular/core";
 import { Observable } from "rxjs";
 import { map } from "rxjs/operators";
@@ -75,24 +74,24 @@ export class CheckOutTransactionService {
             .pipe(map(response => response.body));
     }
 
-    checkOutTransactionOutToSupplier(params: SaveGtTransactionOutRequestDTO): Observable<HttpResponse<GtTransactionOutToSupResponseDTO>> {
+    checkOutTransactionOutToSupplier(params: SaveGtTransactionOutRequestDTO): Observable<GtTransactionOutToSupResponseDTO> {
         return this.angularDataService.checkOutTransactionOutToSupplier(params)
-            .pipe(map(response => response));
+            .pipe(map(response => response.body));
     }
 
-    checkOutTransactionOutToCustomer(params: SaveGtTransactionOutRequestDTO): Observable<HttpResponse<GtTransactionOutToCustResponseDTO>> {
+    checkOutTransactionOutToCustomer(params: SaveGtTransactionOutRequestDTO): Observable<GtTransactionOutToCustResponseDTO> {
         return this.angularDataService.checkOutTransactionOutToCustomer(params)
-            .pipe(map(response => response));
+            .pipe(map(response => response.body));
     }
 
-    checkOutTransactionOutByEmployee(params: SaveGtTransactionOutRequestDTO): Observable<HttpResponse<GtTransactionOutByEmployeeResponseDTO>> {
+    checkOutTransactionOutByEmployee(params: SaveGtTransactionOutRequestDTO): Observable<GtTransactionOutByEmployeeResponseDTO> {
         return this.angularDataService.checkOutTransactionOutByEmployee(params)
-            .pipe(map(response => response));
+            .pipe(map(response => response.body));
     }
 
-    checkOutTransactionOutToTransfer(params: SaveGtTransactionOutRequestDTO): Observable<HttpResponse<GtTransactionOutToTransResponseDTO>> {
+    checkOutTransactionOutToTransfer(params: SaveGtTransactionOutRequestDTO): Observable<GtTransactionOutToTransResponseDTO> {
         return this.angularDataService.checkOutTransactionOutToTransfer(params)
-            .pipe(map(response => response));
+            .pipe(map(response => response.body));
     }
 
     validatePassword(params: ValidatePasswordRequestDTO): Observable<ValidatePasswordResponseDTO> {

@@ -1,6 +1,7 @@
 import { Injectable, ViewChild } from "@angular/core";
 import dxTreeList from "devextreme/ui/tree_list";
 import lodash from "lodash";
+import { GtTransUseInfoObj } from "src/sm_client/app/common/dataservice/domain/gtTransUseInfoObj.model";
 import BaseComponentController from "src/sm_client/app/components/baseComponent.controller";
 import { MESSAGE_DIALOG_BOX } from "src/sm_client/app/components/common/enums-angular";
 import { MessageDialogBoxAngularService } from "src/sm_client/app/components/messageDialogBoxAngular/messageDialogBoxAngular.service";
@@ -8,22 +9,22 @@ import { TipTreeListComponent } from "src/sm_client/app/components/tipBasicCompo
 import { TipTreeListColumn, TipTreeListConfig } from "src/sm_client/app/components/tipBasicComponents/tip-tree-list/tip-tree-list.types";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { dateToFrmtDateDetailedWithoutAmPm } from "src/sm_client/app/utils/dateUtils";
-import { CheckOutTransactionDomain, OriginalTreeListDataInterface } from "./checkOutTransaction.domain";
+import { CheckOutTransactionDomain } from "./checkOutTransaction.domain";
 import { CheckOutTransactionService } from "./checkOutTransaction.service";
 
 @Injectable({
     providedIn: 'root',
 })
 export class CheckOutTransactionCommonController extends BaseComponentController {
-    currentSelectedRecord: OriginalTreeListDataInterface;
+    currentSelectedRecord: GtTransUseInfoObj;
     messageDialogBoxService: MessageDialogBoxAngularService;
     toolNumbers: string[];
-    treeNodesByToolNum: Map<string, OriginalTreeListDataInterface>;
-    childList: Map<string, OriginalTreeListDataInterface[]>;
+    treeNodesByToolNum: Map<string, GtTransUseInfoObj>;
+    childList: Map<string, GtTransUseInfoObj[]>;
     parentIdExpr: string;
     currentSelectedKey: string;
     @ViewChild(TipTreeListComponent) treeListComponent: TipTreeListComponent;
-    treeListConfig: TipTreeListConfig<OriginalTreeListDataInterface>;
+    treeListConfig: TipTreeListConfig<GtTransUseInfoObj>;
     currentCustomerFindFormField: string;
 
     constructor(public name: string, public checkOutTransactionService: CheckOutTransactionService, public domain: CheckOutTransactionDomain, public tipSharedService: TipSharedService) {
@@ -35,8 +36,8 @@ export class CheckOutTransactionCommonController extends BaseComponentController
         super.onInit();
         this.domain.selectAll = false;
         this.toolNumbers = [];
-        this.treeNodesByToolNum = new Map<string, OriginalTreeListDataInterface>();
-        this.childList = new Map<string, OriginalTreeListDataInterface[]>();
+        this.treeNodesByToolNum = new Map<string, GtTransUseInfoObj>();
+        this.childList = new Map<string, GtTransUseInfoObj[]>();
         this.subscribeToEventQueueService(this.domain, 'GT_TRANSACTION_DATA_FETCHED', () => {
             if (this.name != 'checkOutTransaction') {
                 this.domain.selectAll = true;
@@ -60,9 +61,9 @@ export class CheckOutTransactionCommonController extends BaseComponentController
         });
     }
 
-    sanitizeSelectedList(nodeList: OriginalTreeListDataInterface[]): OriginalTreeListDataInterface[] {
+    sanitizeSelectedList(nodeList: GtTransUseInfoObj[]): GtTransUseInfoObj[] {
         let visited: Map<string, boolean> = new Map<string, boolean>();
-        let selectedList: OriginalTreeListDataInterface[] = [];
+        let selectedList: GtTransUseInfoObj[] = [];
         nodeList.forEach(node => {
             if (!visited[node.toolNum]) {
                 selectedList.push(node);
@@ -76,8 +77,8 @@ export class CheckOutTransactionCommonController extends BaseComponentController
 
     generateTree(): void {
         this.toolNumbers = this.domain.originalTreeListData.map(row => row.toolNum);
-        this.domain.treeNodesByToolNum = new Map<string, OriginalTreeListDataInterface>();
-        this.domain.childList = new Map<string, OriginalTreeListDataInterface[]>();
+        this.domain.treeNodesByToolNum = new Map<string, GtTransUseInfoObj>();
+        this.domain.childList = new Map<string, GtTransUseInfoObj[]>();
         this.domain.originalTreeListData.forEach(row => {
             row.parentIdExpr = this.toolNumbers.includes(row[this.parentIdExpr]) ? row[this.parentIdExpr] : null;
             this.domain.treeNodesByToolNum[row.toolNum] = row;
@@ -109,7 +110,7 @@ export class CheckOutTransactionCommonController extends BaseComponentController
         return lodash.isEqual(gridSelectedRows.sort(), this.domain.selectedRows.map(row => row.toolNum).sort());
     }
 
-    selectTreeListRows(list: OriginalTreeListDataInterface[]): void {
+    selectTreeListRows(list: GtTransUseInfoObj[]): void {
         let treeList: dxTreeList = this.domain.treeListComponent.getTreeListInstance();
         treeList.selectRows(list.map(row => row.toolNum), false);
     }
@@ -118,7 +119,7 @@ export class CheckOutTransactionCommonController extends BaseComponentController
         this.domain.visited = new Map<string, boolean>();
     }
 
-    selectRowsRecursively(node: string, list: OriginalTreeListDataInterface[]): void {
+    selectRowsRecursively(node: string, list: GtTransUseInfoObj[]): void {
         if (!this.domain.visited[node]) {
             this.domain.visited[node] = true;
             list.push(this.domain.treeNodesByToolNum[node]);
@@ -128,8 +129,8 @@ export class CheckOutTransactionCommonController extends BaseComponentController
         }
     }
 
-    getTreeListConfig(columns: Array<TipTreeListColumn>): TipTreeListConfig<OriginalTreeListDataInterface> {
-        let treeListConfig: TipTreeListConfig<OriginalTreeListDataInterface> = TipTreeListComponent.getTreeListDefaultConfig();
+    getTreeListConfig(columns: Array<TipTreeListColumn>): TipTreeListConfig<GtTransUseInfoObj> {
+        let treeListConfig: TipTreeListConfig<GtTransUseInfoObj> = TipTreeListComponent.getTreeListDefaultConfig();
         treeListConfig.keyExpr = 'toolNum';
         treeListConfig.columns = columns;
         treeListConfig.parentIdExpr = 'parentIdExpr';
@@ -144,7 +145,7 @@ export class CheckOutTransactionCommonController extends BaseComponentController
             superContentReady(e);
             if (this.domain.selectAll) {
                 this.domain.selectAll = false;
-                let treeList: dxTreeList<OriginalTreeListDataInterface, string> = this.domain.treeListComponent.getTreeListInstance();
+                let treeList: dxTreeList<GtTransUseInfoObj, string> = this.domain.treeListComponent.getTreeListInstance();
                 treeList.selectAll();
             }
             if(this.domain.checkOutCanceled) {
@@ -155,7 +156,7 @@ export class CheckOutTransactionCommonController extends BaseComponentController
         treeListConfig.onSelectionChanged = (event) => {
             let selectedRowKeys: string[] = event.selectedRowKeys;
             console.log("event=", event);
-            let selectedRows: OriginalTreeListDataInterface[] = [];
+            let selectedRows: GtTransUseInfoObj[] = [];
             if (this.canCheckInPartialTransaction() && event.currentDeselectedRowKeys.length && lodash.size(event.currentDeselectedRowKeys) == 0) {
                 this.domain.selectedRows = event.selectedRowsData;
                 return;
@@ -199,19 +200,19 @@ export class CheckOutTransactionCommonController extends BaseComponentController
     }
 
     lastRecord(): void {
-        let treeList: dxTreeList<OriginalTreeListDataInterface, string> = this.domain.treeListComponent.getTreeListInstance();
+        let treeList: dxTreeList<GtTransUseInfoObj, string> = this.domain.treeListComponent.getTreeListInstance();
         let index: number = lodash.size(this.domain.originalTreeListData) - 1;
         this.navigateGrid(index);
     }
 
     nextRecord(): void {
-        let treeList: dxTreeList<OriginalTreeListDataInterface, string> = this.domain.treeListComponent.getTreeListInstance();
+        let treeList: dxTreeList<GtTransUseInfoObj, string> = this.domain.treeListComponent.getTreeListInstance();
         let index: number = treeList.getRowIndexByKey(this.currentSelectedKey) + 1;
         this.navigateGrid(index);
     }
 
     prevRecord(): void {
-        let treeList: dxTreeList<OriginalTreeListDataInterface, string> = this.domain.treeListComponent.getTreeListInstance();
+        let treeList: dxTreeList<GtTransUseInfoObj, string> = this.domain.treeListComponent.getTreeListInstance();
         let index: number = treeList.getRowIndexByKey(this.currentSelectedKey) - 1;
         this.navigateGrid(index);
     }
@@ -224,7 +225,7 @@ export class CheckOutTransactionCommonController extends BaseComponentController
         if (this.domain.recordEdited) {
             return false;
         } else if (this.currentSelectedKey) {
-            let treeList: dxTreeList<OriginalTreeListDataInterface, string> = this.domain.treeListComponent.getTreeListInstance();
+            let treeList: dxTreeList<GtTransUseInfoObj, string> = this.domain.treeListComponent.getTreeListInstance();
             let index: number = treeList.getRowIndexByKey(this.currentSelectedKey);
             if (index == -1) {
                 return false;
@@ -242,7 +243,7 @@ export class CheckOutTransactionCommonController extends BaseComponentController
         if (this.domain.recordEdited) {
             return false;
         } else if (this.currentSelectedKey) {
-            let treeList: dxTreeList<OriginalTreeListDataInterface, string> = this.domain.treeListComponent.getTreeListInstance();
+            let treeList: dxTreeList<GtTransUseInfoObj, string> = this.domain.treeListComponent.getTreeListInstance();
             let index: number = treeList.getRowIndexByKey(this.currentSelectedKey);
             if (index == -1) {
                 return false;
@@ -268,7 +269,7 @@ export class CheckOutTransactionCommonController extends BaseComponentController
             let flag: boolean = true;
             this.domain.selectedRows.forEach(row => {
                 if (row.parentIdExpr) {
-                    flag = flag && toolList.includes(row.parentIdExpr);
+                    flag = flag && toolList.includes(row.parentIdExpr as string);
                 }
             });
             return flag;

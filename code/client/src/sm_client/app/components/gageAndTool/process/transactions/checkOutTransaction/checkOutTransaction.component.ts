@@ -1,12 +1,12 @@
 // LINT_TAG 3A905150AFC8E003075CC3CDA34C4C7CBAE9CE6C2C202C364AA404C25D0257D4
 'use strict';
-import { HttpResponse } from '@angular/common/http';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import dxTreeList from 'devextreme/ui/tree_list';
 import $log from 'hlog';
 import lodash from 'lodash';
 import { Observable } from 'rxjs';
 import { GtStatus } from 'src/sm_client/app/common/dataservice/domain/gtStatus.model';
+import { GtTransUseInfoObj } from 'src/sm_client/app/common/dataservice/domain/gtTransUseInfoObj.model';
 import { GtType } from 'src/sm_client/app/common/dataservice/domain/gtType.model';
 import { DateOfExpectedReturnForGtCheckOutRequestDTO } from 'src/sm_client/app/common/dataservice/dto/dateOfExpectedReturnForGtCheckOutRequestDTO.model';
 import { FindFormAssetNumberRequestDTO } from 'src/sm_client/app/common/dataservice/dto/findFormAssetNumberRequestDTO.model';
@@ -26,7 +26,7 @@ import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedC
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { dateToFrmtDate, dateToFrmtDateDetailed, dateToFrmtDateDetailedWithoutAmPm, frmtDateToDate, frmtDateToDateWithoutTime } from 'src/sm_client/app/utils/dateUtils';
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
-import { CheckOutTransactionDomain, GtTransactionOutResponseDTO, GtTransactionOutResponseDTOType, OriginalTreeListDataInterface } from './checkOutTransaction.domain';
+import { CheckOutTransactionDomain, GtTransactionOutResponseDTO, GtTransactionOutResponseDTOType } from './checkOutTransaction.domain';
 import { CheckOutTransactionService } from './checkOutTransaction.service';
 import { CheckOutTransactionCommonController } from './checkOutTransactionCommon.controller';
 
@@ -382,27 +382,27 @@ export class CheckOutTransactionComponent extends CheckOutTransactionCommonContr
                 "assetValidationAccepted": assetValidationAccepted
             };
 
-            let response: Observable<HttpResponse<GtTransactionOutResponseDTO>> = this.checkOutTransactionDataResponse(params);
+            let response: Observable<GtTransactionOutResponseDTO> = this.checkOutTransactionDataResponse(params);
             if (response) {
                 response.subscribe(data => {
-                    if (data.body.message) {
-                        this.showWarningMessage(data.body.message);
-                    } else if (!lodash.isEmpty(data.body.failsList)) {
-                        this.validateCheckOutServerSide(data.body.failsList);
-                    } else if (lodash.size(data.body.checkedOutToolMessageList) > 0 )  {
-                        this.displayCheckoutToolMessage(data.body);
-                    } else if (data.body.failedToolListForPreventValid && data.body.failedToolListForPreventValid.length > 0) {
-                        this.handleFailedToolValidation(data.body.failedToolListForPreventValid);
-                        this.removeCheckedOutTools(data.body.failedToolListForPreventValid);
+                    if (data.message) {
+                        this.showWarningMessage(data.message);
+                    } else if (!lodash.isEmpty(data.failsList)) {
+                        this.validateCheckOutServerSide(data.failsList);
+                    } else if (lodash.size(data.checkedOutToolMessageList) > 0 )  {
+                        this.displayCheckoutToolMessage(data);
+                    } else if (data.failedToolListForPreventValid && data.failedToolListForPreventValid.length > 0) {
+                        this.handleFailedToolValidation(data.failedToolListForPreventValid);
+                        this.removeCheckedOutTools(data.failedToolListForPreventValid);
                     } else {
                         if (this.domain.screenName == "OutByEmployee") {
                             let tools: string[] = this.domain.selectedRows.map(item => item.toolNum);
                             this.domain.toolListForLabelPrinting.push(...tools);
                         }
                         this.removeTransactionFromCheckOut();
-                        if (data.body.dateSent && data.body.dateOfExpectedReturn) {
-                            this.domain.transactionDate = frmtDateToDate(data.body.dateSent);
-                            this.domain.dateOfExpectedReturn = frmtDateToDateWithoutTime(data.body.dateOfExpectedReturn);
+                        if (data.dateSent && data.dateOfExpectedReturn) {
+                            this.domain.transactionDate = frmtDateToDate(data.dateSent);
+                            this.domain.dateOfExpectedReturn = frmtDateToDateWithoutTime(data.dateOfExpectedReturn);
                         }
                         this.resetScreenData(lodash.size(this.domain.originalTreeListData) > 0);
                     }
@@ -626,11 +626,11 @@ export class CheckOutTransactionComponent extends CheckOutTransactionCommonContr
     }
 
     deSelectRowsByKeys(keys: string[] = []): void {
-        let treeList: dxTreeList<OriginalTreeListDataInterface, string> = this.domain.treeListComponent.getTreeListInstance();
+        let treeList: dxTreeList<GtTransUseInfoObj, string> = this.domain.treeListComponent.getTreeListInstance();
         treeList.deselectRows(keys);
     }
 
-    checkOutTransactionDataResponse(params: SaveGtTransactionOutRequestDTO): Observable<HttpResponse<GtTransactionOutResponseDTOType>> {
+    checkOutTransactionDataResponse(params: SaveGtTransactionOutRequestDTO): Observable<GtTransactionOutResponseDTOType> {
         if (this.domain.screenName == "OutToSupplier") {
             return this.checkOutTransactionService.checkOutTransactionOutToSupplier(params);
         } else if (this.domain.screenName == "OutToTransfer") {

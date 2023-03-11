@@ -5,12 +5,12 @@ import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular
 import { DxHtmlEditorComponent } from "devextreme-angular";
 import dxTreeList from "devextreme/ui/tree_list";
 import { AcGtAccess } from "src/sm_client/app/common/dataservice/domain/acGtAccess.model";
+import { GtTransUseInfoObj } from "src/sm_client/app/common/dataservice/domain/gtTransUseInfoObj.model";
 import { SecGrpRelListRequestDTO } from "src/sm_client/app/common/dataservice/dto/secGrpRelListRequestDTO.model";
 import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from "src/sm_client/app/components/common/enums-angular";
-import { TipTreeListComponent } from "src/sm_client/app/components/tipBasicComponents/tip-tree-list/tip-tree-list.component";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from "src/sm_client/app/utils/dxUtils/dxHtmlUtils";
-import { CheckOutTransactionDomain, OriginalTreeListDataInterface } from "../checkOutTransaction.domain";
+import { CheckOutTransactionDomain } from "../checkOutTransaction.domain";
 import { CheckOutTransactionService } from "../checkOutTransaction.service";
 import { CheckOutTransactionCommonController } from "../checkOutTransactionCommon.controller";
 import { outToTransferService } from "./outToTransfer.service";
@@ -23,7 +23,6 @@ import { outToTransferService } from "./outToTransfer.service";
 export class OutToTransferComponent extends CheckOutTransactionCommonController implements OnInit, OnDestroy, AfterViewInit {
     gtTypeStockRoomList: AcGtAccess[];
     selectedAssetTypeAndStockRoom: AcGtAccess;
-    @ViewChild(TipTreeListComponent) treeListComponent: TipTreeListComponent;
 
     @ViewChild("checkOutTransferCommentsContainer") checkOutCommentsHtmlEditorComponent: DxHtmlEditorComponent;
     
@@ -38,8 +37,8 @@ export class OutToTransferComponent extends CheckOutTransactionCommonController 
         this.domain.originalTreeListData = [];
         this.parentIdExpr = 'testStationNum';
         this.domain.selectedRows = [];
-        this.domain.treeNodesByToolNum = new Map<string, OriginalTreeListDataInterface>();
-        this.domain.childList = new Map<string, OriginalTreeListDataInterface[]>();
+        this.domain.treeNodesByToolNum = new Map<string, GtTransUseInfoObj>();
+        this.domain.childList = new Map<string, GtTransUseInfoObj[]>();
         this.domain.visited = new Map<string, boolean>();
         this.domain.header = {};
         this.domain.header.loginId = this.userData.loginId;
@@ -75,8 +74,8 @@ export class OutToTransferComponent extends CheckOutTransactionCommonController 
     }
 
     saveChanges(): void {
-        let treeList: dxTreeList<OriginalTreeListDataInterface, string> = this.domain.treeListComponent.getTreeListInstance();
-        let gridRow: OriginalTreeListDataInterface = treeList.getNodeByKey(this.currentSelectedRecord.toolNum).data;
+        let treeList: dxTreeList<GtTransUseInfoObj, string> = this.domain.treeListComponent.getTreeListInstance();
+        let gridRow: GtTransUseInfoObj = treeList.getNodeByKey(this.currentSelectedRecord.toolNum).data;
 
         super.cancelChanges();
     }

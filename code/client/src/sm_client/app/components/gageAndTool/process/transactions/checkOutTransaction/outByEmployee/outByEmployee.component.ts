@@ -4,11 +4,9 @@ import { gridSelectAll } from './../../../../../grid/grid.controller';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { CheckOutTransactionCommonController } from '../checkOutTransactionCommon.controller';
 import { CheckOutTransactionService } from '../checkOutTransaction.service';
-import { CheckOutTransactionDomain, OriginalTreeListDataInterface } from '../checkOutTransaction.domain';
+import { CheckOutTransactionDomain } from '../checkOutTransaction.domain';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
-import { MessageDialogBoxAngularService } from 'src/sm_client/app/components/messageDialogBoxAngular/messageDialogBoxAngular.service';
-import RestServiceProvider from 'src/sm_client/app/common/dataservice/restServiceProvider';
 import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
 import { OutByEmployeeService } from './outByEmployee.service';
 import dxTreeList from 'devextreme/ui/tree_list';
@@ -33,16 +31,14 @@ import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { WorkOrderRequestDTO } from 'src/sm_client/app/common/dataservice/dto/workOrderRequestDTO.model';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
-import { TipTreeListComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-tree-list/tip-tree-list.component';
 import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
+import { GtTransUseInfoObj } from 'src/sm_client/app/common/dataservice/domain/gtTransUseInfoObj.model';
 
 @Component({
     selector: 'out-by-employee',
     templateUrl: './outByEmployee.html',
 })
 export class OutByEmployeeComponent extends CheckOutTransactionCommonController implements OnInit, OnDestroy, AfterViewInit {
-    messageDialogBoxService: MessageDialogBoxAngularService;
-    restService: RestServiceProvider;
     workOrderMRUValues: string[];
     workCenterMRUValues: string[];
     employeeCheckedOutGridContainer: string;
@@ -50,7 +46,6 @@ export class OutByEmployeeComponent extends CheckOutTransactionCommonController 
     employeeCheckedOutGridConfig: TipGridConfig<any>;
     gridListComponent: GridComponent;
     API_BASE_URL: string;
-    @ViewChild(TipTreeListComponent) treeListComponent: TipTreeListComponent;
     gridHelper: GridHelper;
 
     @ViewChild("checkOutEmployeeCommentsContainer") checkOutCommentsHtmlEditorComponent: DxHtmlEditorComponent;
@@ -99,8 +94,8 @@ export class OutByEmployeeComponent extends CheckOutTransactionCommonController 
         this.domain.originalTreeListData = [];
         this.parentIdExpr = 'testStationNum';
         this.domain.selectedRows = [];
-        this.domain.treeNodesByToolNum = new Map<string, OriginalTreeListDataInterface>();
-        this.domain.childList = new Map<string, OriginalTreeListDataInterface[]>();
+        this.domain.treeNodesByToolNum = new Map<string, GtTransUseInfoObj>();
+        this.domain.childList = new Map<string, GtTransUseInfoObj[]>();
         this.domain.visited = new Map<string, boolean>();
         this.messageDialogBoxService = this.tipSharedService.messageDialogBoxAngularService;
         this.domain.header = {};
@@ -142,8 +137,8 @@ export class OutByEmployeeComponent extends CheckOutTransactionCommonController 
     }
 
     saveChanges(): void {
-        let treeList: dxTreeList<OriginalTreeListDataInterface, string> = this.domain.treeListComponent.getTreeListInstance();
-        let gridRow: OriginalTreeListDataInterface = treeList.getNodeByKey(this.currentSelectedRecord.toolNum).data;
+        let treeList: dxTreeList<GtTransUseInfoObj, string> = this.domain.treeListComponent.getTreeListInstance();
+        let gridRow: GtTransUseInfoObj = treeList.getNodeByKey(this.currentSelectedRecord.toolNum).data;
 
         super.cancelChanges();
     }

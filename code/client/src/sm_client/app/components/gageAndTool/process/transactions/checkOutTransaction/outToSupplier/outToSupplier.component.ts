@@ -5,6 +5,7 @@ import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular
 import { DxHtmlEditorComponent } from "devextreme-angular";
 import dxTreeList from "devextreme/ui/tree_list";
 import lodash from "lodash";
+import { GtTransUseInfoObj } from "src/sm_client/app/common/dataservice/domain/gtTransUseInfoObj.model";
 import { RiPoLineItemDTO } from "src/sm_client/app/common/dataservice/domain/riPoLineItemDTO.model";
 import { FindFormPoListRequestDTO } from "src/sm_client/app/common/dataservice/dto/findFormPoListRequestDTO.model";
 import { InfoDrilldownRequestDTO, InfoDrillDownType } from "src/sm_client/app/common/dataservice/dto/infoDrilldownRequestDTO.model";
@@ -13,14 +14,13 @@ import { GRID_CONTAINERS_GENERIC_NAMES, INFO_DRILLDOWN_TYPE, MESSAGE_DIALOG_BOX 
 import { PoNumberFindFormComponent, PoNumberFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/poNumberFindForm/poNumberFindForm.component";
 import { SupplierFindFormComponent, SupplierFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/supplierFindForm/supplierFindForm.component";
 import { TipInfoDrilldownComponent } from "src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.component";
-import { TipTreeListComponent } from "src/sm_client/app/components/tipBasicComponents/tip-tree-list/tip-tree-list.component";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { dateToFrmtDate } from "src/sm_client/app/utils/dateUtils";
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from "src/sm_client/app/utils/dxUtils/dxHtmlUtils";
 import { hideModal, showModal } from "src/sm_client/app/utils/htmlComponentUtils";
 import { isNullOrEmpty, isNullOrUndefined } from "src/sm_client/app/utils/objectUtils";
-import { CheckOutTransactionDomain, OriginalTreeListDataInterface } from "../checkOutTransaction.domain";
+import { CheckOutTransactionDomain } from "../checkOutTransaction.domain";
 import { CheckOutTransactionService } from "../checkOutTransaction.service";
 import { CheckOutTransactionCommonController } from "../checkOutTransactionCommon.controller";
 import { OutToSupplierService } from "./outToSupplier.service";
@@ -34,7 +34,6 @@ export class OutToSupplierComponent extends CheckOutTransactionCommonController 
     supplierMRUValues: string[];
     siteCodeList: string[];
     infoDrillDownSupplierType: INFO_DRILLDOWN_TYPE;
-    @ViewChild(TipTreeListComponent) treeListComponent: TipTreeListComponent;
 
     supplierFindFormComponent = new LazyLoadedChildHelper<SupplierFindFormComponent>();
     poNumberFindFormComponent = new LazyLoadedChildHelper<PoNumberFindFormComponent>();
@@ -62,8 +61,8 @@ export class OutToSupplierComponent extends CheckOutTransactionCommonController 
         this.domain.originalTreeListData = [];
         this.parentIdExpr = 'testStationNum';
         this.domain.selectedRows = [];
-        this.domain.treeNodesByToolNum = new Map<string, OriginalTreeListDataInterface>();
-        this.domain.childList = new Map<string, OriginalTreeListDataInterface[]>();
+        this.domain.treeNodesByToolNum = new Map<string, GtTransUseInfoObj>();
+        this.domain.childList = new Map<string, GtTransUseInfoObj[]>();
         this.domain.visited = new Map<string, boolean>();
         this.domain.header = {};
         this.domain.header.loginId = this.userData.loginId;
@@ -103,8 +102,8 @@ export class OutToSupplierComponent extends CheckOutTransactionCommonController 
     }
 
     saveChanges(): void {
-        let treeList: dxTreeList<OriginalTreeListDataInterface, string> = this.domain.treeListComponent.getTreeListInstance();
-        let gridRow: OriginalTreeListDataInterface = treeList.getNodeByKey(this.currentSelectedRecord.toolNum).data;
+        let treeList: dxTreeList<GtTransUseInfoObj, string> = this.domain.treeListComponent.getTreeListInstance();
+        let gridRow: GtTransUseInfoObj = treeList.getNodeByKey(this.currentSelectedRecord.toolNum).data;
 
         super.cancelChanges();
     }
