@@ -13,6 +13,7 @@ import { GRID_CONTAINERS_GENERIC_NAMES, INFO_DRILLDOWN_TYPE, MESSAGE_DIALOG_BOX 
 import { PoNumberFindFormComponent, PoNumberFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/poNumberFindForm/poNumberFindForm.component";
 import { SupplierFindFormComponent, SupplierFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/supplierFindForm/supplierFindForm.component";
 import { TipInfoDrilldownComponent } from "src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.component";
+import { TipTreeListComponent } from "src/sm_client/app/components/tipBasicComponents/tip-tree-list/tip-tree-list.component";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { dateToFrmtDate } from "src/sm_client/app/utils/dateUtils";
@@ -33,6 +34,7 @@ export class OutToSupplierComponent extends CheckOutTransactionCommonController 
     supplierMRUValues: string[];
     siteCodeList: string[];
     infoDrillDownSupplierType: INFO_DRILLDOWN_TYPE;
+    @ViewChild(TipTreeListComponent) treeListComponent: TipTreeListComponent;
 
     supplierFindFormComponent = new LazyLoadedChildHelper<SupplierFindFormComponent>();
     poNumberFindFormComponent = new LazyLoadedChildHelper<PoNumberFindFormComponent>();

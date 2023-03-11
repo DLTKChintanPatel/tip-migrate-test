@@ -32,6 +32,7 @@ import { DxHtmlEditorComponent } from 'devextreme-angular';
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
 import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
 import { GtTransUseInfoObj } from 'src/sm_client/app/common/dataservice/domain/gtTransUseInfoObj.model';
+import { TipTreeListComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-tree-list/tip-tree-list.component';
 
 @Component({
     selector: 'out-by-employee',
@@ -57,6 +58,7 @@ export class OutByEmployeeComponent extends CheckOutTransactionCommonController 
     programFindFormComponent = new LazyLoadedChildHelper<ProgramFindFormComponent>();
     workCenterFindFormComponent = new LazyLoadedChildHelper<WorkCenterFindFormComponent>();
 
+    @ViewChild(TipTreeListComponent) treeListComponent: TipTreeListComponent;
     @ViewChild(TipDownloadFileComponent) tipDownloadFileComponent: TipDownloadFileComponent;
 
     @ViewChild(FactoryFindFormComponent) set factoryFindFormInit(component: FactoryFindFormComponent) {
@@ -84,8 +86,6 @@ export class OutByEmployeeComponent extends CheckOutTransactionCommonController 
     constructor(public checkOutTransactionService: CheckOutTransactionService, public outByEmployeeService: OutByEmployeeService,
         public domain: CheckOutTransactionDomain, public tipSharedService: TipSharedService) {
         super("OutByEmployee", checkOutTransactionService, domain, tipSharedService);
-
-        this.messageDialogBoxService = this.tipSharedService.messageDialogBoxAngularService;
     }
     ngOnInit(): void {
         super.onInit();

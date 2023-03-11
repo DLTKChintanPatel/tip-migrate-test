@@ -23,7 +23,6 @@ export class CheckOutTransactionCommonController extends BaseComponentController
     childList: Map<string, GtTransUseInfoObj[]>;
     parentIdExpr: string;
     currentSelectedKey: string;
-    @ViewChild(TipTreeListComponent) treeListComponent: TipTreeListComponent;
     treeListConfig: TipTreeListConfig<GtTransUseInfoObj>;
     currentCustomerFindFormField: string;
 
