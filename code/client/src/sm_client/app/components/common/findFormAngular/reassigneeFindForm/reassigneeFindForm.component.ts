@@ -85,6 +85,7 @@ export class ReassigneeFindFormComponent implements OnInit {
     contactList: any[];
     disableSecondary: boolean;
     personAndApprovalOnlyFindForm: boolean;
+    vari: any;
     
 	constructor(dataService: DataService, messageDialogBoxService: MessageDialogBoxService, angularDataService: AngularDataService) {
 		this.assigneeFindForm = {}
@@ -94,6 +95,7 @@ export class ReassigneeFindFormComponent implements OnInit {
         this.angularDataService = angularDataService;
         this.searchBy = 'person';
         this.hideSearchOn = false;
+        this.vari = this.dataService.returnLanguage();
         this.loginIdMRUValues = this.dataService.getMRUList("loginIdMRU");
         this.approvalGroupMRUValues = this.dataService.getMRUList("approvalGroupMRU");
         this.commodityCodeMRUValues = this.dataService.getMRUList("commodityCodeMRU");
@@ -304,7 +306,7 @@ export class ReassigneeFindFormComponent implements OnInit {
     }
 
     findAssigneeModalClickCancel() {
-        let fromModuleScreens = ["AM_IDENTIFICATION","NC_APPROVALS",
+        let fromModuleScreens = ["AM_IDENTIFICATION", "AM_IDENTIFICATION_ASSIGN_TO", "NC_APPROVALS",
         "CH_APPROVALS",
         "CA_APPROVALS",
         "NC_TYPE_APPR",
@@ -357,6 +359,66 @@ export class ReassigneeFindFormComponent implements OnInit {
         this.PersonApprovalFindFormComponent.hideFindForm();
         ($(this.reassignModel.nativeElement) as any).modal('show');
     }
+
+    validateReassignmentUser() {
+        if (this.searchBy == 'person' && this.assigneeFindForm.loginId && this.assigneeFindForm.loginId.length > 0 && (this.fromModuleScreen == "APQ" || this.fromModuleScreen == "AM" || this.fromModuleScreen == "CA" || this.fromModuleScreen == "CM" ||
+        this.fromModuleScreen == "DM" || this.fromModuleScreen == "FME" || this.fromModuleScreen == "NC" || this.fromModuleScreen == "RSK" || this.fromModuleScreen == "AM_IDENTIFICATION_ASSIGN_TO")) {
+            let validationParams = {};
+            switch (this.fromModuleScreen) {
+                case "APQ":
+                case "AM":
+                case "AM_IDENTIFICATION_ASSIGN_TO":
+                case "CA":
+                case "CM":
+                case "FME":
+                case "NC":
+                case "RSK":
+                    validationParams = {
+                        "businessUnit":               this.userData.businessUnit,
+                        "loginId":                    this.assigneeFindForm.loginId,
+                        "supplier":                   this.parentScope.reassignmentSupplier,
+                        "siteCode":                   this.parentScope.reassignmentSiteCode,
+                        "activateSupplierBySiteCode": this.userData.activateSupplierBySiteCode
+                    };
+        
+                    this.angularDataService.validateDocumentReassignmentUser(validationParams).subscribe( data => {
+                        if ( data?.message ) {
+                            this.warningMessage = data.message;
+                            this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                        } else if (!data?.valid) {
+                            this.warningMessage = this.vari[0].INVALID_REASSIGNMENT;
+                            this.messageDialogBoxService.show(this.warningMessage, new Enums().MESSAGE_DIALOG_BOX.OK);
+                        } else {
+                            this.queryToFindAssignee();
+                        }
+                    });
+                    break;
+                case "DM":
+                    validationParams = {
+                        "businessUnit":               this.userData.businessUnit,
+                        "loginId":                    this.assigneeFindForm.loginId,
+                        "activateSupplierBySiteCode": this.userData.activateSupplierBySiteCode,
+                        "dmsn":                       this.parentScope.domain.dmData.dmRecord.dmsn
+                    };
+            
+                    this.angularDataService.validateDmDocumentReassignmentUser(validationParams).subscribe( data => {
+                        if ( data?.message ) {
+                            this.warningMessage = data.message;
+                            this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                        } else if (!data?.valid) {
+                            this.warningMessage = this.vari[0].INVALID_REASSIGNMENT;
+                            this.messageDialogBoxService.show(this.warningMessage, new Enums().MESSAGE_DIALOG_BOX.OK);
+                        } else {
+                            this.queryToFindAssignee();
+                        }
+                    });
+                    break;
+            }
+        } else {
+            this.queryToFindAssignee();
+        }
+    }
+
 
     showPersonApprovalFindForm(multiSelect?: boolean, supplierRestObj?: any) {
         this.PersonApprovalFindFormComponent.showFindForm();
@@ -750,7 +812,7 @@ export class ReassigneeFindFormComponent implements OnInit {
             this.validateAssignee().then( () => {
                 $("#newAssigneeId").css("border-color", "");
                 this.errorShow = false;
-                if (this.fromModuleScreen == "AM_IDENTIFICATION" || this.fromModuleScreen == "GT_PROCESS") {
+                if (this.fromModuleScreen == "AM_IDENTIFICATION" || this.fromModuleScreen == "AM_IDENTIFICATION_ASSIGN_TO" ||this.fromModuleScreen == "GT_PROCESS") {
                     this.parentScope.setValueFromAssigneeFindForm(this.newWhoResp);
                     // angular.element('#findAssigneeModel').modal('hide');
                 } else if (this.fromModuleScreen == 'LOGIN_OR_APPROVAL_GROUP' || this.parentScope?.isAddingApprovalGroupRelation) {
