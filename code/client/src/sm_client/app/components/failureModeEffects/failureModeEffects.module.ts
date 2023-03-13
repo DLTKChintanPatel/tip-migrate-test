@@ -20,6 +20,7 @@ import { FmeClosureModule } from "./fmeClosure/fmeClosure.module";
 import { FmeApprovalsModule } from "./fmeApprovals/fmeApprovals.module";
 import { FmeProcessingModule } from "./fmeProcessing/fmeProcessing.module";
 import { FmeTaskPlanModule } from './fmeTaskPlan/fmeTaskPlan.module';
+import { TipAttachmentBarModule } from '../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module';
 
 @NgModule({
     imports: [
@@ -44,6 +45,7 @@ import { FmeTaskPlanModule } from './fmeTaskPlan/fmeTaskPlan.module';
         FmeProcessingModule,
         FmeActionHistoryModule,
         FmeTaskPlanModule,
+        TipAttachmentBarModule,
     ],
     declarations: [FailureModeEffectsComponent],
 })

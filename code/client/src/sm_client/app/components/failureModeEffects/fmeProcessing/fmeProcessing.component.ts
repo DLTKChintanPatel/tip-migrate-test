@@ -139,9 +139,9 @@ export class FmeProcessingComponent extends FailureModeEffectsCommonController i
     }
 
     initializeUILayout() {
+        this.initAttachmentBars();
         this.loadUILayoutForProcessing().then(()=> {
             this.disableAllValidationIcons();
-            this.initAttachmentBars();
             this.initUISortingOptions();
             uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(this.adminDrawerView);
             uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(this.standardView);
@@ -164,8 +164,8 @@ export class FmeProcessingComponent extends FailureModeEffectsCommonController i
         });
     }
 
-    getAllAttachmentBarSettings () {
-        let attachmentSettingsArray = [];
+    getAllAttachmentBarSettings (): TipAttachmentSettings[] {
+        let attachmentSettingsArray: TipAttachmentSettings[] = [];
         this.standardView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
         return attachmentSettingsArray.filter(settings => settings);
     }

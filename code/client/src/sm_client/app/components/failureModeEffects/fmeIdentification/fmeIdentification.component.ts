@@ -1,7 +1,7 @@
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
-import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
+import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from "@angular/core";
 import { FailureModeEffectsCommonController } from "../failureModeEffectsCommon.controller";
 import { ExtendedFmeRecord, FailureModeEffectsDomain } from "../failureModeEffects.domain";
 import { FailureModeEffectsService } from "../failureModeEffects.service";
@@ -49,6 +49,7 @@ import { FindFormProjectListRequestDTO } from 'src/sm_client/app/common/dataserv
 import { FmeTypeDomain } from '../fmeAdministration/moduleSetup/fmeType/fmeType.domain';
 import { SupplierNameRequestDTO } from 'src/sm_client/app/common/dataservice/dto/supplierNameRequestDTO.model';
 import { FmeRecord } from 'src/sm_client/app/common/dataservice/domain/fmeRecord.model';
+import { TipQaUiComponent } from '../../tipBasicComponents/tip-qa-ui/tip-qa-ui.component';
 
 @Component({
     selector: 'fme-identification',
@@ -199,6 +200,8 @@ export class FmeIdentificationComponent extends FailureModeEffectsCommonControll
         this.loginIdFindForm.componentSetter(element);
     }
 
+    @ViewChildren(TipQaUiComponent) elementComponentList: QueryList<TipQaUiComponent>;
+
     constructor(public fmeIdentificationService: FmeIdentificationService, 
         public domain: FailureModeEffectsDomain, 
         public failureModeEffectsService: FailureModeEffectsService,
@@ -303,6 +306,7 @@ export class FmeIdentificationComponent extends FailureModeEffectsCommonControll
             this.populateSupplierSiteCodes(this.lookUpUIElementById.has("fmeSupplier")
                 ? this.lookUpUIElementById.get("fmeSupplier").isReadOnly : false);
             this.domain.allAttachmentBarSettings = this.getAllAttachmentBarSettings();
+            this.domain.allAttachmentBarComponents = uiLayoutUtils.getAllAttachmentBarComponents(this.elementComponentList);
         });
     }
 

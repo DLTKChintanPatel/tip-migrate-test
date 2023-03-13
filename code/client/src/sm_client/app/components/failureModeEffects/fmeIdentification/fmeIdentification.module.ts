@@ -28,6 +28,7 @@ import { AuditFindFormModule } from "../../common/findFormAngular/auditFindForm/
 import { TipAdminUiDrawerModule } from "../../tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.module";
 import { TipQaUiModule } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.module";
 import { TipUiSortableModule } from "../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.module";
+import { TipAttachmentBarModule } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
 
 @NgModule({
     imports: [
@@ -60,6 +61,7 @@ import { TipUiSortableModule } from "../../tipBasicComponents/tip-ui-sortable/ti
         TipAdminUiDrawerModule,
         TipUiSortableModule,
         TipQaUiModule,
+        TipAttachmentBarModule,
     ],
     declarations: [FmeIdentificationComponent]
 })

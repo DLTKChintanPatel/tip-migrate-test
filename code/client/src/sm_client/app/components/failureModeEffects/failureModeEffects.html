@@ -42,7 +42,7 @@
             <button class="btn" title="Delete" [disabled]="!canDeleteFmeRecord()" (click)="deleteFmeRecord()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
             <button class="btn" title="Save" [disabled]="!saveOrCancelEnabled()" (click)="saveChanges()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
             <button class="btn" title="Cancel" [disabled]="!saveOrCancelEnabled()" (click)="cancelChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
-            <button class="btn" attr.title="{{vari[0].AUDIT_TRAIL}}" (click)="showAuditTrail('FME', domain.fmeData.fmeRecord.fmesn)"><i class="fa fa-history"></i></button>
+            <button class="btn" attr.title="{{vari[0].AUDIT_TRAIL}}" (click)="showAuditTrail()"><i class="fa fa-history"></i></button>
             <button class="btn" title="Report" [disabled]="!allowPrintReport()" (click)="openReportModal()"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>
         </div>
     </h4>

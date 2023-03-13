@@ -358,13 +358,13 @@ export class FailureModeEffectsComponent extends FailureModeEffectsCommonControl
     }
 
     saveChanges() {
-        // TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
+        TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
             this.domain.dispatchEvent(this.BROADCAST_MESSAGES.SAVE_FME);
-        // });
+        });
     }
 
     cancelChanges() {
-        // TipAttachmentBarComponent.cancelAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
+        TipAttachmentBarComponent.cancelAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
             this.domain.setIsFmeCreating(false);
             this.domain.setIsFmeUpdating(false);
             if (!objectIsEmpty(this.domain.originalCurrentSelectedRow)) {
@@ -373,7 +373,7 @@ export class FailureModeEffectsComponent extends FailureModeEffectsCommonControl
                 this.setFmeDataInScreen(this.getEmptyFmeData());
                 this.tipSharedService.uiRouter.stateService.go('app.failuremodeeffects.fmelist');
             }
-        // });
+        });
     }
 
     allowPrintReport() {
@@ -848,7 +848,7 @@ export class FailureModeEffectsComponent extends FailureModeEffectsCommonControl
         return message;
     }
 
-    showAuditTrail(a, b) {
+    showAuditTrail() {
         this.auditTrailComponent.loadComponent()
             .then(element => {
                 element.showAuditTrail("FME", this.domain.fmeData.fmeRecord.fmesn, this.domain.fmeData.fmeRecord.businessUnit)
@@ -870,7 +870,7 @@ export class FailureModeEffectsComponent extends FailureModeEffectsCommonControl
     }
 
     actuallyProcessToNextStatus(approvalOrLoginId: string, userAcceptedAllWarnings: boolean) {
-        // saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => { TODO:
+        TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
             this.requireGroupForProcess = false;
             let fmesn = this.domain.getFmeRecord().fmesn;
             this.lockFme(fmesn);
@@ -902,6 +902,6 @@ export class FailureModeEffectsComponent extends FailureModeEffectsCommonControl
                 }
                 this.unlockFme(fmesn);
             });
-        // });
+        });
     }
 }

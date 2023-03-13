@@ -12,7 +12,7 @@ import { dateToFrmtDateDetailedWithoutAmPm } from "../../utils/dateUtils";
 import { GCategory } from "../../common/dataservice/domain/GCategory.model";
 import { SupplierContactDTO } from "../../common/dataservice/dto/supplierContactDTO.model";
 import { FmeTypeRptTypeRel } from "../../common/dataservice/domain/fmeTypeRptTypeRel.model";
-import { TipAttachmentBarComponent } from "../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
+import { TipAttachmentBarComponent, TipAttachmentSettings } from "../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import { FmeProcessReport } from "../../common/dataservice/domain/fmeProcessReport.model";
 import { FmeTypeExtendedType } from "./fmeAdministration/moduleSetup/fmeType/fmeTypeCommon.controller";
 import { FmeTypeHist } from "../../common/dataservice/domain/fmeTypeHist.model";
@@ -84,7 +84,7 @@ export class FailureModeEffectsDomain extends EventQueueService<FailureModeEffec
     processEnabled: boolean;
     userHasEditAccess: boolean;
     subscribedRecords: number[];
-    allAttachmentBarSettings: any[];
+    allAttachmentBarSettings: TipAttachmentSettings[];
     allAttachmentBarComponents: TipAttachmentBarComponent[] = [];
     editAfterNavigation: boolean;
     lockedByOther: any;

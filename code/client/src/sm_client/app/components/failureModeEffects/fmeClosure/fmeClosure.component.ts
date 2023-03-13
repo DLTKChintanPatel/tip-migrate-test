@@ -122,9 +122,9 @@ export class FmeClosureComponent extends FailureModeEffectsCommonController impl
     }
 
     initializeUILayout() {
+        this.initAttachmentBars();
         this.loadUILayout().then(()=> {
             this.disableAllValidationIcons();
-            this.initAttachmentBars();
             this.initUISortingOptions();
             uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(this.adminDrawerView);
             uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(this.generalView);
@@ -246,7 +246,6 @@ export class FmeClosureComponent extends FailureModeEffectsCommonController impl
     }
 
     loadUILayout(): Promise<LoadLayoutResponseDTO> {
-        this.initAttachmentBars();
         this.defaultUiFields();
         if (!objectIsEmpty(this.domain.getFmeType()) && this.domain.getFmeType().typeRev) {
             return this.loadCustomElements().then(() => {

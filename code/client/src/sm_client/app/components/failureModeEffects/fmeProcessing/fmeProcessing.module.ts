@@ -10,6 +10,7 @@ import { TipQaUiModule } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.modu
 import { FmeProcessingComponent } from "./fmeProcessing.component";
 import { fmeProcessingState } from "./fmeProcessing.state";
 import { TipValidationTypeInfoModule } from "../../tipBasicComponents/tip-validation-type-info/tip-validation-type-info.module";
+import { TipAttachmentBarModule } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
 
 @NgModule({
     imports: [
@@ -24,6 +25,7 @@ import { TipValidationTypeInfoModule } from "../../tipBasicComponents/tip-valida
         TipUiSortableModule,
         TipQaUiModule,
         TipValidationTypeInfoModule,
+        TipAttachmentBarModule,
     ],
     declarations: [FmeProcessingComponent]
 })
