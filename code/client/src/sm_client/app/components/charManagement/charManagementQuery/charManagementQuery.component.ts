@@ -13,6 +13,14 @@ import { GenericCodeMaintenanceQueryComponent } from '../../codeMaintenance/gene
 import { CODE_MAINTENANCE_TABS } from '../../common/enums-angular';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { CharManagementService } from '../charManagement.service';
+import { CustomerFindFormComponent, CustomerFindFormEvent } from '../../common/findFormAngular/customerFindForm/customerFindForm.component';
+import { ManufacturerFindFormComponent, ManufacturerFindFormEvent } from '../../common/findFormAngular/manufacturerFindForm/manufacturerFindForm.component';
+import { OperationFindFormComponent, OperationFindFormEvent } from '../../common/findFormAngular/operationFindForm/operationFindForm.component';
+import { PartNumberFindFormComponent, PartNumberFindFormEvent } from '../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
+import { ProcessFindFormComponent, ProcessFindFormEvent } from '../../common/findFormAngular/processFindForm/processFindForm.component';
+import { SupplierFindFormComponent, SupplierFindFormEvent } from '../../common/findFormAngular/supplierFindForm/supplierFindForm.component';
+import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
+import { PoNumberFindFormComponent } from '../../common/findFormAngular/poNumberFindForm/poNumberFindForm.component';
 
 
 
@@ -31,7 +39,35 @@ export class CharManagementQuery extends CharManagementCommonController implemen
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
     queryDropDown: any;
-    
+    operationFindForm = new LazyLoadedChildHelper<OperationFindFormComponent>();
+    @ViewChild(OperationFindFormComponent) set operationFindFormInit(element: OperationFindFormComponent) {
+        this.operationFindForm.componentSetter(element);
+    }
+    processFindForm = new LazyLoadedChildHelper<ProcessFindFormComponent>();
+    @ViewChild(ProcessFindFormComponent) set processFindFormInit(element: ProcessFindFormComponent) {
+        this.processFindForm.componentSetter(element);
+    }
+    manufacturerFindForm = new LazyLoadedChildHelper<ManufacturerFindFormComponent>();
+    @ViewChild(ManufacturerFindFormComponent) set manufacturerFindFormInit(element: ManufacturerFindFormComponent) {
+        this.manufacturerFindForm.componentSetter(element);
+    }
+    partNumberFindFormComponent = new LazyLoadedChildHelper<PartNumberFindFormComponent>();
+    @ViewChild(PartNumberFindFormComponent) set partNumberFindFormInit(element: PartNumberFindFormComponent) {
+        this.partNumberFindFormComponent.componentSetter(element);
+    }
+    poNumberFindFormComponent = new LazyLoadedChildHelper<PoNumberFindFormComponent>();
+    @ViewChild(PoNumberFindFormComponent) set poNumberFindFormInit(element: PoNumberFindFormComponent) {
+        this.poNumberFindFormComponent.componentSetter(element);
+    }
+
+    supplierFindFormComponent = new LazyLoadedChildHelper<SupplierFindFormComponent>();
+    @ViewChild(SupplierFindFormComponent) set supplierFindFormInit(element: SupplierFindFormComponent) {
+        this.supplierFindFormComponent.componentSetter(element);
+    }
+    customerFindForm = new LazyLoadedChildHelper<CustomerFindFormComponent>();
+    @ViewChild(CustomerFindFormComponent) set customerFindFormInit(element: CustomerFindFormComponent) {
+        this.customerFindForm.componentSetter(element);
+    }
 
     constructor(charManagementQueryService: CharManagementQueryService, charManagementService: CharManagementService,
             charManagementDomain: CharManagementDomain, tipSharedService: TipSharedService) {
@@ -124,5 +160,4 @@ export class CharManagementQuery extends CharManagementCommonController implemen
                 "name": "CMP"
             } ];
     }
-
 }

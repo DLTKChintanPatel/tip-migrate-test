@@ -1,5 +1,5 @@
 <!-- --ignore-html-conversion -->
-<tip-code-maintenance-form-view [lang]="vari[0]" [domain]="domain" [record]="record" (recordChange)="recordChanged($event)">
+
     <div class="white-bk" style="padding:20px">
         <div class="row">
             <div class="col-sm-12 pull-right">
@@ -22,14 +22,20 @@
                                 {{vari[0].INSPECTION_TYPE}}</legend>
                             <div class="row">
                                 <div class="col-md-6">
-                                    <div dx-check-box="{text: vari[0].RECEIVING, bindingOptions: {disabled: 'isScreenReadOnly'}}"
-                                        (ngModelChange)="inspectionTypeChanged('RI')" [(ngModel)]="inspectionTypeRi">
-                                    </div>
+                                    <label>{{vari[0].RECEIVING}}</label>
+                                    <input type="checkbox"
+                                    [(ngModel)]="inspectionTypeRi"
+                                    (change)="inspectionTypeChanged('RI')"
+                                    [disabled]="isScreenReadOnly"/>
                                 </div>
                                 <div class="col-md-6">
-                                    <div dx-check-box="{text: vari[0].IN_PROCESS, bindingOptions: {disabled: 'isScreenReadOnly'}}"
-                                        (ngModelChange)="inspectionTypeChanged('IP')" [(ngModel)]="inspectionTypeIp">
-                                    </div>
+                                    <div class="col-md-6">
+                                        <label>{{vari[0].IN_PROCESS}}</label>
+                                        <input type="checkbox"
+                                        [(ngModel)]="inspectionTypeIp"
+                                        (change)="inspectionTypeChanged('IP')"
+                                        [disabled]="isScreenReadOnly"/>
+                                    </div> 
                                 </div>
                             </div>
                         </fieldset>
@@ -110,12 +116,12 @@
                     </div>
                     <!-- <tipadminuidrawer class="characteristic_admin_panel" [hidden]="charDimensionPaneVisible" elements-array="charManageDrawerView" on-handle-clicked="headerPanelClicked(showPanel)"
                         sortable-obptions="" lang="vari[0]" is-visible="true"></tipadminuidrawer> -->
+                    
                     <tip-admin-ui-drawer 
                         connectWith="#charMngmntParentId .tipitem"
                         [elementsArray]="charManageDrawerView"
-                        [isVisible]="charDimensionPaneVisible"
+                        [hidden]="charDimensionPaneVisible"
                         [lang]="vari[0]"
-                        [sortableOptions]="sortableOptionsHeaderDrawer"
                         (onHandleClicked)="headerPanelClicked($event)">
                     </tip-admin-ui-drawer>
                 </div>
@@ -381,7 +387,7 @@
             </div>
         </div>
     </div>
-</tip-code-maintenance-form-view>
+
     <div class="modal modal-auto-scroll" id="defaultPopUpModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
         <div class="modal-dialog" role="document" style="margin-top: 160px; width: 80%;">
             <div class="modal-content">
@@ -784,12 +790,12 @@
                                 (click)="criteriaClickCancel()" data-dismiss="modal" >{{vari[0].CANCEL}}</button>
                         </div>
                     </div>
-                     <!-- <ri-specific-criteria-form-view [hidden]="!criteriaModalOpened || charManagementRecord.inspectionType !== 'RI'" 
+                     <ri-specific-criteria-form-view *ngIf="riSpecificCriteria.componentLoaded" [hidden]="!criteriaModalOpened || charManagementRecord.inspectionType !== 'RI'" 
                         (onContentReady)="getRiCriteriaScope($event)">
                     </ri-specific-criteria-form-view>
-                    <specific-criteria-form-view [hidden]="!criteriaModalOpened || charManagementRecord.inspectionType !== 'IP'" 
+                    <specific-criteria-form-view *ngIf="specificCriteria.componentLoaded" [hidden]="!criteriaModalOpened || charManagementRecord.inspectionType !== 'IP'" 
                         (onContentReady)="getIpCriteriaScope($event)">
-                    </specific-criteria-form-view>  -->
+                    </specific-criteria-form-view> 
                 </div>
             </div>
         </div>
@@ -810,6 +816,7 @@
                             [lang]="vari[0]">
                         </tip-grid-angular>
                     </div>
+                </div>
                 <div class="modal-footer">
                     <button type="button" class="btn btn-default" data-dismiss="modal">{{vari[0].CANCEL}}</button>
                     <button type="button" class="btn btn-primary" (click)="mapToSelectedHeaderPartNumber()">{{vari[0].OK}}</button>
@@ -826,13 +833,12 @@
                         <label style="font-size: 16px;">{{vari[0].SCAN_IN_PROGRESS}}</label>
                     </div>
                     <div class="row text-center" style="margin: 15px;">
-                        <div
-                            id="small-indicator"
-                            dx-load-indicator="{
-                                    height: 30,
-                                    width: 30
-                                }"
-                        ></div>
+                        <div id="small-indicator">
+                            <dx-load-indicator
+                                [height]="30"
+                                [width]="30">
+                            </dx-load-indicator>
+                        </div>
                     </div>
                     <div class="row text-center">
                         <button type="button" class="btn btn-sm btn-primary" (click)="stopAutoScan(true)" data-dismiss="modal">{{vari[0].STOP_SCAN}}</button>
@@ -884,7 +890,7 @@
  
 
 <tip-zoom-memo-form [lang]="vari[0]"></tip-zoom-memo-form>
-<tip-part-number-find-form *ngIf="partNumberFindFormComponent.componentLoaded" [lang]="vari[0]" (onOkClicked)="partNumberFindFormGridClickOK($event)"></tip-part-number-find-form>
+<!-- <tip-part-number-find-form *ngIf="partNumberFindFormComponent.componentLoaded" [lang]="vari[0]" (onOkClicked)="partNumberFindFormGridClickOK($event)"></tip-part-number-find-form>
 <tip-process-find-form [lang]="vari[0]" *ngIf="processFindForm.componentLoaded" (onOkClicked)="processCodeFindFormGridClickOK($event)"></tip-process-find-form>
 <tip-supplier-find-form *ngIf="supplierFindFormComponent.componentLoaded"
 [lang]="vari[0]" (onOkClicked)="supplierFindFormGridClickOK($event)">
@@ -896,4 +902,4 @@
 
 <tip-operation-find-form [lang]="vari[0]" *ngIf="operationFindForm.componentLoaded" [lookupParams]="operationFindFormParams" (onOkClicked)="selectOperationFind($event)"></tip-operation-find-form>
 
-<tip-manufacturer-find-form [lang]="vari[0]" *ngIf="manufacturerFindForm.componentLoaded" (onOkClicked)="manufacturerFindFormGridClickOK($event)"></tip-manufacturer-find-form>
+<tip-manufacturer-find-form [lang]="vari[0]" *ngIf="manufacturerFindForm.componentLoaded" (onOkClicked)="manufacturerFindFormGridClickOK($event)"></tip-manufacturer-find-form> -->

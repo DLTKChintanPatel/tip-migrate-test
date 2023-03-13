@@ -22,6 +22,7 @@ import { PoNumberFindFormComponent } from '../common/findFormAngular/poNumberFin
 import { ProcessFindFormComponent } from '../common/findFormAngular/processFindForm/processFindForm.component';
 import { SupplierFindFormComponent } from '../common/findFormAngular/supplierFindForm/supplierFindForm.component';
 import { GridComponent } from '../tipBasicComponents/grid/grid.component';
+import { CharManagementFormView } from './charManagementFormView/charManagementFormView.component';
 
 
 export type CharManagementDomainEventTypes = DomainEventTypes | 'SAVE_RECORD' | 'RECORD_CHANGED';
@@ -71,7 +72,7 @@ export class CharManagementDomain extends EventQueueService<CharManagementDomain
     supplierFindForm = new LazyLoadedChildHelper<SupplierFindFormComponent>();
     manufacturerFindForm = new LazyLoadedChildHelper<ManufacturerFindFormComponent>();
     charManagementListGridData: any;
-    formViewScope: any;
+    formViewScope: CharManagementFormView;
     renderContext: any;
     alreadyLoadedCharMngmntRecord: GCharMangMentQueryDTO;
 

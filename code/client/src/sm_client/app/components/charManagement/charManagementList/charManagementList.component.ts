@@ -69,6 +69,7 @@ export class CharManagementList extends CharManagementCommonController implement
         this.gridHelper = new GridHelper(this.dataService, this.gridListContainer, this.gridListGenericName, this.dataGrid.getGridInstance());
         this.gridListConfig = this.getCharManagementListGridConfigs(this);
         this.domain.currentSelectedRecord = null;
+        this.domain.dataGrid = this.dataGrid;
     }
 
     ngOnDestroy(): void {

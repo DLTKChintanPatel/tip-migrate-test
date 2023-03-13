@@ -294,14 +294,16 @@ export class CharManagementCommonController extends BaseComponentController {
                                     "fileName":         data.charManagement.fileName,
                                     "businessUnit":     self.userData.businessUnit
                                 };
-                                self.charManagementService.updateCharManagementDrawing(self.domain.fileRef, uploadParams) // using dataService to enable the loading screen
-                                    .subscribe(response => {
-                                        if (response.message) {
-                                            self.showWarningMessage(response.message);
-                                        }
-                                        self.saveDataCompleted(data.charManagement, data.partNumberRelList);
-                                        self.domain.fileRef = null;
-                                    });
+                                // self.charManagementService.updateCharManagementDrawing(self.domain.fileRef, uploadParams) // using dataService to enable the loading screen
+                                //     .subscribe(response => {
+                                //         if (response.message) {
+                                //             self.showWarningMessage(response.message);
+                                //         }
+                                //         self.saveDataCompleted(data.charManagement, data.partNumberRelList);
+                                //         self.domain.fileRef = null;
+                                //     });
+                                self.saveDataCompleted(data.charManagement, data.partNumberRelList);
+                                self.domain.fileRef = null;
                             } else {
                                 self.saveDataCompleted(data.charManagement, data.partNumberRelList);
                             }
@@ -729,8 +731,12 @@ export class CharManagementCommonController extends BaseComponentController {
 
     partNumberFindFormGridClickOK(rowData: PartNumberFindFormEvent) {
         if (rowData && rowData[0].partNumber) {
-            this.domain.queryData.partNumber = rowData[0].partNumber;
-            this.domain.queryData.partRevision = rowData[0].partRevision;
+            if (this.tipSharedService.stateInfoService.getCurrentState().includes("charmanagementformview")) {
+                this.domain.formViewScope.partNumberFindFormGridClickOK(rowData);
+            } else {
+                this.domain.queryData.partNumber = rowData[0].partNumber;
+                this.domain.queryData.partRevision = rowData[0].partRevision;
+            }
         }
     }
 
@@ -742,8 +748,12 @@ export class CharManagementCommonController extends BaseComponentController {
     }
 
     supplierFindFormGridClickOK(supplierRowData: SupplierFindFormEvent) {
-        this.supplierUpdated();
-        this.domain.queryData.supplier = supplierRowData[0].supplierNumber;
+        if (this.tipSharedService.stateInfoService.getCurrentState().includes("charmanagementformview")) {
+            this.domain.formViewScope.supplierFindFormGridClickOK(supplierRowData);
+        } else {
+            this.supplierUpdated();
+            this.domain.queryData.supplier = supplierRowData[0].supplierNumber;
+        }
     }
 
     supplierUpdated() {
@@ -762,7 +772,11 @@ export class CharManagementCommonController extends BaseComponentController {
     }
 
     customerFindFormGridClickOK(selectedRow: CustomerFindFormEvent) {
-        this.domain.queryData.customerNumber = selectedRow[0].customer;
+        if (this.tipSharedService.stateInfoService.getCurrentState().includes("charmanagementformview")) {
+            this.domain.formViewScope.customerFindFormGridClickOK(selectedRow);
+        } else {
+            this.domain.queryData.customerNumber = selectedRow[0].customer;
+        }
     }
 
     openManufacturerFindForm() {
@@ -773,7 +787,11 @@ export class CharManagementCommonController extends BaseComponentController {
     }
 
     manufacturerFindFormGridClickOK(selectedRow: ManufacturerFindFormEvent) {
-        this.domain.queryData.manufacturer = selectedRow[0].manufacturer;
+        if (this.tipSharedService.stateInfoService.getCurrentState().includes("charmanagementformview")) {
+            this.domain.formViewScope.manufacturerFindFormGridClickOK(selectedRow);
+        } else {
+            this.domain.queryData.manufacturer = selectedRow[0].manufacturer;
+        }
     }
 
     insertPoNumber() {
@@ -784,7 +802,11 @@ export class CharManagementCommonController extends BaseComponentController {
     }
 
     poNumberFindFormGridClickOK(selectedRow) {
-        this.domain.queryData.poNumber = selectedRow[0].poNumber;
+        if (this.tipSharedService.stateInfoService.getCurrentState().includes("charmanagementformview")) {
+            this.domain.formViewScope.poNumberFindFormGridClickOK(selectedRow);
+        } else {
+            this.domain.queryData.poNumber = selectedRow[0].poNumber;
+        }
     }
 
     openOperationFindForm() {
@@ -797,7 +819,11 @@ export class CharManagementCommonController extends BaseComponentController {
 
     selectOperationFind(selectedRow: OperationFindFormEvent) {
         if (selectedRow && selectedRow[0]) {
-            this.domain.queryData.operationCode = selectedRow[0].operationCode;
+            if (this.tipSharedService.stateInfoService.getCurrentState().includes("charmanagementformview")) {
+                this.domain.formViewScope.partNumberFindFormGridClickOK(selectedRow);
+            } else {
+                this.domain.queryData.operationCode = selectedRow[0].operationCode;
+            }
         }
     }
 
@@ -809,7 +835,11 @@ export class CharManagementCommonController extends BaseComponentController {
     }
 
     processFindFormGridClickOK(selectedRow: ProcessFindFormEvent) {
-        this.domain.queryData.processCode = selectedRow[0].processCode;
+        if (this.tipSharedService.stateInfoService.getCurrentState().includes("charmanagementformview")) {
+            this.domain.formViewScope.processCodeFindFormGridClickOK(selectedRow);
+        } else {
+            this.domain.queryData.processCode = selectedRow[0].processCode;
+        }
     }
 }
 

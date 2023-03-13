@@ -57,6 +57,12 @@ export class SpecificCriteriaFormView extends SpecificCriteriaCommonController i
     assetNumberFindForm = new LazyLoadedChildHelper<AssetNumberFindFormComponent>();
     assetFamilyFindForm = new LazyLoadedChildHelper<AssetFamilyFindFormComponent>();
     partNumberFindForm = new LazyLoadedChildHelper<PartNumberFindFormComponent>();
+    critRecord: any;
+    numOfCurrentCustomRows: number;
+    methodDesc: string;
+    classificationCodeDesc: string;
+    skillLevelDesc: string;
+    inspectionLevelDesc: string;
 	@ViewChild(AssetNumberFindFormComponent) set assetNumberFindFormInit(e: AssetNumberFindFormComponent) {
         this.assetNumberFindForm.componentSetter(e);
     }
@@ -1506,5 +1512,52 @@ export class SpecificCriteriaFormView extends SpecificCriteriaCommonController i
                 break;
         }
         return true;
+    }
+
+    setDatafromExternal(scope, critRecord) {
+        this.externalScope = scope;
+        this.critRecord = critRecord;
+    }
+
+    initializeCustomDataVariables() {
+        this.retrievalMethods = [
+            {
+                "method": "Entry"
+            },
+            {
+                "method": "Formula"
+            },
+            {
+                "method": "Polling"
+            },
+            {
+                "method": "Static"
+            },
+            {
+                "method": "Text"
+            }
+        ];
+        this.customDataCalcGridData = [];
+        this.customDataCalcGridContainer = GRID_CONTAINERS_GENERIC_NAMES.SPECIFIC_CRITERIA_CUSTOM_DATA_GRID_CONTAINER;
+        this.editCustomDataRow = false;
+        this.customDataCalcGridConfig = this.getCustomDataCalcGridConfig();
+        this.numOfCurrentCustomRows = this.customDataCalcGridData.length;
+        this.currentCustomGrid = lodash.cloneDeep(this.customDataCalcGridData);
+        this.domain.customDataEdited = false;
+    }
+
+    emptyDescriptionFields() {
+        this.methodDesc = "";
+        this.classificationCodeDesc = "";
+        this.skillLevelDesc = "";
+        this.inspectionLevelDesc = "";
+    }
+
+    clearFlags() {
+        this.domain.recordEdited = false;
+        this.domain.requiredToolChanged = false;
+        this.domain.customDataEdited = false;
+        this.cancelEdit(true);
+        this.emptyDescriptionFields();
     }
 }

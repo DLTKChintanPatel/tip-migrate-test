@@ -26,16 +26,15 @@ import { TipGridConfig } from '../../tipBasicComponents/grid/grid.types';
 import { TipQaUiElement, TipQaUiEvent } from '../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
 import { TipZoomMemoFormComponent } from '../../common/tipZoomMemoForm/tipZoomMemoForm.component';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
-import { CustomerFindFormComponent } from '../../common/findFormAngular/customerFindForm/customerFindForm.component';
-import { ManufacturerFindFormComponent } from '../../common/findFormAngular/manufacturerFindForm/manufacturerFindForm.component';
+
 import { OperationFindFormComponent } from '../../common/findFormAngular/operationFindForm/operationFindForm.component';
-import { PartNumberFindFormComponent } from '../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
-import { PoNumberFindFormComponent } from '../../common/findFormAngular/poNumberFindForm/poNumberFindForm.component';
-import { ProcessFindFormComponent } from '../../common/findFormAngular/processFindForm/processFindForm.component';
-import { SupplierFindFormComponent } from '../../common/findFormAngular/supplierFindForm/supplierFindForm.component';
+
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../common/enums-angular';
 import { TipAdminUiDrawerComponent } from '../../tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.component';
 import { CharManagementService } from '../charManagement.service';
+import { RiSpecificCriteriaFormView } from '../../riAdministration/riSpecificCriteria/riSpecificCriteriaFormView/riSpecificCriteriaFormView.component';
+import { SpecificCriteriaFormView } from '../../codeMaintenance/specificCriteria/specificCriteriaFormView/specificCriteriaFormView.component';
+import { DisplayObject } from 'createjs-module';
 
 
 @Component({
@@ -204,33 +203,16 @@ export class CharManagementFormView extends CharManagementCommonController imple
     operationFindForm = new LazyLoadedChildHelper<OperationFindFormComponent>();
     alreadyLoadedCharMngmntRecord: any = {};
     renderContext: any;
-    @ViewChild(OperationFindFormComponent) set operationFindFormInit(element: OperationFindFormComponent) {
-        this.operationFindForm.componentSetter(element);
-    }
-    processFindForm = new LazyLoadedChildHelper<ProcessFindFormComponent>();
-    @ViewChild(ProcessFindFormComponent) set processFindFormInit(element: ProcessFindFormComponent) {
-        this.processFindForm.componentSetter(element);
-    }
-    manufacturerFindForm = new LazyLoadedChildHelper<ManufacturerFindFormComponent>();
-    @ViewChild(ManufacturerFindFormComponent) set manufacturerFindFormInit(element: ManufacturerFindFormComponent) {
-        this.manufacturerFindForm.componentSetter(element);
-    }
-    partNumberFindFormComponent = new LazyLoadedChildHelper<PartNumberFindFormComponent>();
-    @ViewChild(PartNumberFindFormComponent) set partNumberFindFormInit(element: PartNumberFindFormComponent) {
-        this.partNumberFindFormComponent.componentSetter(element);
-    }
-    poNumberFindFormComponent = new LazyLoadedChildHelper<PoNumberFindFormComponent>();
-    @ViewChild(PoNumberFindFormComponent) set poNumberFindFormInit(element: PoNumberFindFormComponent) {
-        this.poNumberFindFormComponent.componentSetter(element);
+
+
+    riSpecificCriteria = new LazyLoadedChildHelper<RiSpecificCriteriaFormView>();
+    @ViewChild(RiSpecificCriteriaFormView) set riSpecificCriteriaInit(element: RiSpecificCriteriaFormView) {
+        this.riSpecificCriteria.componentSetter(element);
     }
 
-    supplierFindFormComponent = new LazyLoadedChildHelper<SupplierFindFormComponent>();
-    @ViewChild(SupplierFindFormComponent) set supplierFindFormInit(element: SupplierFindFormComponent) {
-        this.supplierFindFormComponent.componentSetter(element);
-    }
-    customerFindForm = new LazyLoadedChildHelper<CustomerFindFormComponent>();
-    @ViewChild(CustomerFindFormComponent) set customerFindFormInit(element: CustomerFindFormComponent) {
-        this.customerFindForm.componentSetter(element);
+    specificCriteria = new LazyLoadedChildHelper<SpecificCriteriaFormView>();
+    @ViewChild(SpecificCriteriaFormView) set specificCriteriaInit(element: SpecificCriteriaFormView) {
+        this.specificCriteria.componentSetter(element);
     }
 
     constructor(charManagementFormViewService: CharManagementFormViewService, charManagementService: CharManagementService,
@@ -256,6 +238,7 @@ export class CharManagementFormView extends CharManagementCommonController imple
         this.initializeVariables();
 
         this.subscribeToEventQueueService(this.domain,'CREATE_NEW', () => {
+            this.reset();
             this.initUi();
             this.loadFile(this);
         });
@@ -275,6 +258,7 @@ export class CharManagementFormView extends CharManagementCommonController imple
         });
 
         this.subscribeToEventQueueService(this.domain,'RECORD_CHANGED', () => {
+            this.reset();
             this.initUi();
             this.loadScreenRelatedData();
         });
@@ -310,11 +294,6 @@ export class CharManagementFormView extends CharManagementCommonController imple
     }
 
     ngAfterViewInit() {
-        this.initUi();
-        this.loadScreenRelatedData();
-        if (this.domain.fileRef) {
-            this.loadFile(this);
-        }
         this.partNumberHeaderGridContainer = GRID_CONTAINERS_GENERIC_NAMES.CHAR_MNG_PART_NUMBER_HEADER_GRID_CONTAINER;
         this.partNumberHeaderGridConfig = this.getPartNumberHeaderGridConfig();
         this.partNumberHeaderToMapGridContainer = GRID_CONTAINERS_GENERIC_NAMES.CHAR_MNG_PART_NUMBER_HEADER_TO_MAP_GRID_CONTAINER;
@@ -327,42 +306,17 @@ export class CharManagementFormView extends CharManagementCommonController imple
         this.charMangementCritListConfig = this.getCharManagementCritListGridConfigs();
         this.partNumPartRevGridConfig = this.getPartNumPartRevGridConfig();
         this.charMangementCritListConfig = this.getCharManagementCritListGridConfigs();
+        this.initUi();
+        this.loadScreenRelatedData();
+        if (this.domain.fileRef) {
+            this.loadFile(this);
+        }
         this.adminUiDrawer.handleAdminUIPaneOpenClose("charMngmntParentId", false);
     }
 
     ngOnDestroy(): void {
         super.onDestroy();
     }
-
-    validationCheck(): boolean {
-        // Add your validations here
-        return false;
-    }
-
-    // saveData(): void {
-    //     if (this.validationCheck()) {
-    //         return;
-    //     }
-    //     // Add your save data logic here
-
-    //     // use following methods to update/push data in grid and change record after saving
-    //     // record is the record which has been just saved
-    //     this.codeMaintenanceFormViewComponent.updateRecordInGrid(record, this.filterBy.bind(this));
-    //     this.codeMaintenanceFormViewComponent.changeRecordTo(record);
-    //     this.domain.clearFlags();
-    // }
-
-
-    /**
-    * The method that is used to filter the record which has been just saved from the grid lists.
-    * @param  record  the record which has been just saved
-    * @param  item  each item in gridList
-    * example for country code commented.
-    */
-    // filterBy(record, item): boolean {
-    //     // return item.countryCode == record.countryCode;
-    // }
-
 
     // cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean  {
     //     $log.info("cleanup eventType =" + eventType);
@@ -411,11 +365,8 @@ export class CharManagementFormView extends CharManagementCommonController imple
 
     loadScreenRelatedData() {
         // Both are async and will run in parallel
-        if (!lodash.isEqual(this.domain.alreadyLoadedCharMngmntRecord , this.domain.currentSelectedRecord)) {
-            this.domain.alreadyLoadedCharMngmntRecord = lodash.cloneDeep(this.domain.currentSelectedRecord);
-            this.loadDrawingFile();
-            this.loadPartNumbersOfHeader();
-        }
+        this.loadDrawingFile();
+        this.loadPartNumbersOfHeader();
     }
 
     getNegativeIndex() {
@@ -889,30 +840,32 @@ export class CharManagementFormView extends CharManagementCommonController imple
         let x, y, width, height, selectCommand;
         let rectangle;
 
-        // bitmap.on("mousedown", (event) => {
-        //     if (event.nativeEvent.button == 0) {
-        //         if (self.listElement.style.display != "none") {
-        //             self.listElement.style.display = "none";
-        //         }
-        //         if (self.manualMode || (self.selectionMode && !self.selectPressedUpOnce)) {
-        //             x = event.;
-        //             y = event.y;
-        //             self.selectDragStarted = true;
-        //             rectangle = new createjs.Shape();
-        //             selectCommand = self.prepareNewRectangle(rectangle, x - 1, y - 1, 1, 1);
-        //         }
-        //     }
-        // });
+        bitmap.on("mousedown", (evt)  => {
+            let event : any = evt;
+            if (event.nativeEvent.button == 0) {
+                if (self.listElement.style.display != "none") {
+                    self.listElement.style.display = "none";
+                }
+                if (self.manualMode || (self.selectionMode && !self.selectPressedUpOnce)) {
+                    x = event.stageX;
+                    y = event.stageY;
+                    self.selectDragStarted = true;
+                    rectangle = new createjs.Shape();
+                    selectCommand = self.prepareNewRectangle(rectangle, x - 1, y - 1, 1, 1);
+                }
+            }
+        });
 
-        // bitmap.on('pressmove', (event) => {
-        //     if (self.manualMode || self.selectDragStarted) {
-        //         width = event.stageX - x;
-        //         height = event.stageY - y;
-        //         selectCommand.h = height;
-        //         selectCommand.w  = width;
-        //         self.stage.update();
-        //     }
-        // });
+        bitmap.on('pressmove', (evt) => {
+            let event : any = evt;
+            if (self.manualMode || self.selectDragStarted) {
+                width = event.stageX - x;
+                height = event.stageY - y;
+                selectCommand.h = height;
+                selectCommand.w  = width;
+                self.stage.update();
+            }
+        });
 
         self.stage.on('stagemousemove', (event) => {
             if (self.selectPressedUpOnce && selectCommand) {
@@ -924,41 +877,42 @@ export class CharManagementFormView extends CharManagementCommonController imple
             }
         });
 
-        // bitmap.on('pressup', (event) => {
-        //     if (this.partNumPartRevModalOpen) {
-        //         this.hidePartNumPartRevModal();
-        //     }
-        //     if (this.charDimensionPaneVisible) {
-        //         this.closeCharDimensionPane();
-        //     }
-        //     if (event.nativeEvent.button == 2 && !this.charDimensionPaneVisible) {
-        //         this.showAllListItem = false;
-        //         this.displayRightClickMenu();
-        //     }
-        //     if (this.manualMode) {
-        //         if (Math.abs(width) > 5 || Math.abs(height) > 5) {
-        //             this.cropAndDetect(x, y, height, width, rectangle, selectCommand);
-        //         } else {
-        //             this.removeRectangle(rectangle);
-        //         }
-        //     }
-        //     if (this.selectionMode) {
-        //         if (this.selectPressedUpOnce || this.checkDragged(width, height)) {
-        //             this.selectPressedUpOnce = false;
-        //             if (Math.abs(width) > 15 || Math.abs(height) > 15) {
-        //                 this.selectBubbles(x, y, height, width);
-        //             }
-        //             selectCommand = null;
-        //             this.removeRectangle(rectangle);
-        //         } else {
-        //             this.selectPressedUpOnce = true;
-        //         }
-        //         this.selectDragStarted = false;
-        //     }
+        bitmap.on('pressup', (evt) => {
+            let event : any = evt;
+            if (this.partNumPartRevModalOpen) {
+                this.hidePartNumPartRevModal();
+            }
+            if (this.charDimensionPaneVisible) {
+                this.closeCharDimensionPane();
+            }
+            if (event.nativeEvent.button == 2 && !this.charDimensionPaneVisible) {
+                this.showAllListItem = false;
+                this.displayRightClickMenu();
+            }
+            if (this.manualMode) {
+                if (Math.abs(width) > 5 || Math.abs(height) > 5) {
+                    this.cropAndDetect(x, y, height, width, rectangle, selectCommand);
+                } else {
+                    this.removeRectangle(rectangle);
+                }
+            }
+            if (this.selectionMode) {
+                if (this.selectPressedUpOnce || this.checkDragged(width, height)) {
+                    this.selectPressedUpOnce = false;
+                    if (Math.abs(width) > 15 || Math.abs(height) > 15) {
+                        this.selectBubbles(x, y, height, width);
+                    }
+                    selectCommand = null;
+                    this.removeRectangle(rectangle);
+                } else {
+                    this.selectPressedUpOnce = true;
+                }
+                this.selectDragStarted = false;
+            }
 
-        //     width = 0;
-        //     height = 0;
-        // });
+            width = 0;
+            height = 0;
+        });
 
         self.stage.update();
         self.loadBubbles();
@@ -970,10 +924,10 @@ export class CharManagementFormView extends CharManagementCommonController imple
         let scan : any = {};
         if (!x && this.autoScans.length > 0) {
             scan = this.autoScans.shift();
-            // x = scan.x;
-            // y = scan.y;
-            // height = scan.height;
-            // width = scan.width;
+            x = scan.x;
+            y = scan.y;
+            height = scan.height;
+            width = scan.width;
         }
         if (!x) {
             this.stopAutoScan(false);
@@ -1627,7 +1581,7 @@ export class CharManagementFormView extends CharManagementCommonController imple
     }
 
     insertHeaderPartNumber() {
-        this.partNumberFindFormComponent.loadComponent()
+        this.domain.partNumberFindForm.loadComponent()
         .then(component => {
             component.showFindForm();
         });
@@ -1700,24 +1654,10 @@ export class CharManagementFormView extends CharManagementCommonController imple
         return id;
     }
 
-    openProcessCodeFindForm() {
-        this.processFindForm.loadComponent()
-        .then(component => {
-            component.showFindForm();
-        });
-    }
 
     processCodeFindFormGridClickOK(selectedRow) {
         this.charManagementRecord.processCode = selectedRow[0].processCode;
         this.dataModified();
-    }
-
-    openOperationFindForm() {
-        this.findFormParams = {};
-        this.operationFindForm.loadComponent()
-        .then(component => {
-            component.showFindForm();
-        });
     }
 
     selectOperationFind(selectedRow) {
@@ -1727,12 +1667,6 @@ export class CharManagementFormView extends CharManagementCommonController imple
         }
     }
 
-    insertPoNumber() {
-        this.poNumberFindFormComponent.loadComponent()
-        .then(component => {
-            component.showFindForm();
-        });
-    }
 
     poNumberFindFormGridClickOK(selectedRow) {
         this.charManagementRecord.poNumber = selectedRow[0].poNumber;
@@ -1740,22 +1674,9 @@ export class CharManagementFormView extends CharManagementCommonController imple
         this.dataModified();
     }
 
-    openManufacturerFindForm() {
-        this.manufacturerFindForm.loadComponent()
-        .then(component => {
-            component.showFindForm();
-        });
-    }
 
     manufacturerFindFormGridClickOK(selectedRow) {
         this.charManagementRecord.manufacturer = selectedRow[0].manufacturer;
-    }
-
-    openCustomerFindForm() {
-        this.customerFindForm.loadComponent()
-        .then(component => {
-            component.showFindForm();
-        });
     }
 
     customerFindFormGridClickOK(selectedRow) {
@@ -1763,18 +1684,11 @@ export class CharManagementFormView extends CharManagementCommonController imple
         this.dataModified();
     }
 
-    openSupplierFindForm() {
-        this.supplierFindFormComponent.loadComponent()
-        .then(component => {
-            component.showFindForm();
-        });
-    }
-
     supplierFindFormGridClickOK(supplierRowData) {
         this.supplierUpdated();
-        this.charManagementRecord.supplier = supplierRowData.supplierNumber;
-        if (supplierRowData && supplierRowData.siteCode) {
-            this.charManagementRecord.siteCode = supplierRowData.siteCode;
+        this.charManagementRecord.supplier = supplierRowData[0].supplierNumber;
+        if (supplierRowData[0] && supplierRowData[0].siteCode) {
+            this.charManagementRecord.siteCode = supplierRowData[0].siteCode;
         }
     }
 
@@ -2954,12 +2868,12 @@ export class CharManagementFormView extends CharManagementCommonController imple
                 "canvasContext": context,
                 "viewport":      viewport
             };
-            if (lodash.isEqual(renderContext,this.domain.renderContext)) {
-                this.hideLoadPanel();
-                return;
-            } else {
-                this.domain.renderContext = lodash.cloneDeep(renderContext);
-            }
+            // if (lodash.isEqual(renderContext,this.domain.renderContext)) {
+            //     this.hideLoadPanel();
+            //     return;
+            // } else {
+            //     this.domain.renderContext = lodash.cloneDeep(renderContext);
+            // }
             let renderTask = page.render(renderContext);
 
             renderTask.promise.then(() => {
@@ -2991,12 +2905,14 @@ export class CharManagementFormView extends CharManagementCommonController imple
 
     prevPage() {
         this.pageChanging = true;
+        this.reset();
         this.initUi();
         this.loadPage(this.currentPage - 1);
     }
 
     nextPage() {
         this.pageChanging = true;
+        this.reset();
         this.initUi();
         this.loadPage(this.currentPage + 1);
     }
@@ -3350,6 +3266,7 @@ export class CharManagementFormView extends CharManagementCommonController imple
     }
 
     saveVisibleAttachment(bubbleLocation, moduleType) {
+        return Promise.resolve();
         let x = Math.max((bubbleLocation.x + bubbleLocation.width / 2) - 0.5 * this.attachmentSize * this.scale, 0);
         let y = Math.max((bubbleLocation.y + bubbleLocation.height / 2) - 0.5 * this.attachmentSize * this.scale, 0);
         let bufferCanvas = this.cropInBufferCanvas(x, y, this.attachmentSize * this.scale, this.attachmentSize * this.scale, this.originalCanvas);
@@ -3405,7 +3322,16 @@ export class CharManagementFormView extends CharManagementCommonController imple
             this.dataModified();
         }
         this.criteriaModalOpened = false;
-        showModal("#openCriteriaModal");
+        this.loadSpecificCriterias()
+        .then(() => {
+            showModal("#openCriteriaModal");
+        });
+    }
+
+    loadSpecificCriterias() {
+        let promise1 = this.riSpecificCriteria.loadComponent();
+        let promise2 = this.specificCriteria.loadComponent();
+        return Promise.all([promise1, promise2]);
     }
 
     criteriaClickCancel() {
@@ -3450,25 +3376,29 @@ export class CharManagementFormView extends CharManagementCommonController imple
     }
 
     showCriteriaModal() {
-        this.updateCritRecordWithCharDimProperties(this.currentCritRecord, this.currentBubbleRow);
-        this.criteriaModalOpened = true;
-        this.currentCriteriaModalScope = this.charManagementRecord.inspectionType == "IP" ? this.ipCriteriaModalScope : this.riCriteriaModalScope;
-        if (this.currentBubbleRecord.bubbleState != "C" && !this.currentCritRecord.attachmentCreated) {
-            this.saveVisibleAttachment(JSON.parse(this.currentBubbleRecord.bubbleLocation),
-                this.charManagementRecord.inspectionType).then(data => {
-                if (data) {
-                    this.currentCritRecord.attachmentGrpViewable = data;
-                    this.currentCritRecord.attachmentCreated = true;
-                    this.critRecordList[this.currentBubbleRowIndex] = this.currentCritRecord;
-                    this.updateBubbleCritRecordList(this.currentBubbleRecord, this.critRecordList);
-                }
+        this.loadSpecificCriterias().then(() => {
+            this.updateCritRecordWithCharDimProperties(this.currentCritRecord, this.currentBubbleRow);
+            this.criteriaModalOpened = true;
+            this.currentCriteriaModalScope = this.charManagementRecord.inspectionType == "IP" ? this.ipCriteriaModalScope : this.riCriteriaModalScope;
+            if (this.currentBubbleRecord.bubbleState != "C" && !this.currentCritRecord.attachmentCreated) {
+                this.saveVisibleAttachment(JSON.parse(this.currentBubbleRecord.bubbleLocation),
+                    this.charManagementRecord.inspectionType).then(data => {
+                    if (data) {
+                        this.currentCritRecord.attachmentGrpViewable = data;
+                        this.currentCritRecord.attachmentCreated = true;
+                        this.critRecordList[this.currentBubbleRowIndex] = this.currentCritRecord;
+                        this.updateBubbleCritRecordList(this.currentBubbleRecord, this.critRecordList);
+                    }
+                    this.initCriteriaModal(this.currentCriteriaModalScope);
+                    showModal("#openCriteriaModal");
+                    
+                });
+            } else {
                 this.initCriteriaModal(this.currentCriteriaModalScope);
-                showModal('#openCriteriaModal');
-            });
-        } else {
-            this.initCriteriaModal(this.currentCriteriaModalScope);
-            showModal('#openCriteriaModal');
-        }
+                showModal("#openCriteriaModal");
+            }
+        })
+
     }
 
     getCriteriaAndShowModal(critSn, inspectionType) {
@@ -3514,11 +3444,11 @@ export class CharManagementFormView extends CharManagementCommonController imple
     }
 
     getIpCriteriaScope(criteriaScope) {
-        this.ipCriteriaModalScope = criteriaScope;
+        this.ipCriteriaModalScope = criteriaScope.childScope;
     }
 
     getRiCriteriaScope(criteriaScope) {
-        this.riCriteriaModalScope = criteriaScope;
+        this.riCriteriaModalScope = criteriaScope.childScope;
     }
 
     initCriteriaModal(criteriaScope) {
@@ -4455,6 +4385,7 @@ export class CharManagementFormView extends CharManagementCommonController imple
         }
         return true;
     }
+
     updateHeaderInfo(partToDelete) {
         this.removeIfPreviousHeaderExist("partNumber", true, partToDelete.gCharMngmntPartNumRelPk, true);
         this.removeIfPreviousHeaderExist("partRevision", true, partToDelete.gCharMngmntPartNumRelPk, true);

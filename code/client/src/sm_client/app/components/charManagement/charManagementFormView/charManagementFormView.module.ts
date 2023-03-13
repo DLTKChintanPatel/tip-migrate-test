@@ -18,6 +18,7 @@ import { ProcessFindFormModule } from '../../common/findFormAngular/processFindF
 import { TipAdminUiDrawerModule } from '../../tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.module';
 import { SpecificCriteriaFormViewModule } from '../../codeMaintenance/specificCriteria/specificCriteriaFormView/specificCriteriaFormView.module';
 import { RiSpecificCriteriaFormViewModule } from '../../riAdministration/riSpecificCriteria/riSpecificCriteriaFormView/riSpecificCriteriaFormView.module';
+import { DxCheckBoxModule, DxLoadIndicatorModule } from 'devextreme-angular';
 
 
 @NgModule({
@@ -27,17 +28,11 @@ import { RiSpecificCriteriaFormViewModule } from '../../riAdministration/riSpeci
     GridModule,
     TipAttributeDirectivesModule,
     TipZoomMemoFormModule,
-    GenericCodeMaintenanceFormViewModule,
-    CustomerFindFormModule,
-    SupplierFindFormModule,
-    PartNumberFindFormModule,
-    PoNumberFindFormModule,
-    ProcessFindFormModule,
-    ManufacturerFindFormModule,
-    OperationFindFormModule,
     TipAdminUiDrawerModule,
+    DxCheckBoxModule,
     RiSpecificCriteriaFormViewModule,
     SpecificCriteriaFormViewModule,
+    DxLoadIndicatorModule,
     UIRouterModule.forChild({
       states: [
         charManagementFormViewState
