@@ -37,6 +37,10 @@ export class LoggedInUsersList extends BaseComponentController implements OnInit
         this.loggedInUsersListListService = loggedInUsersListListService;
         this.gridInfo.gridContainer = this.enums.LOGGED_IN_USERS_GRID_CONTAINER; // todo: 've to change 
         this.gridInfo.gridGenericName = this.enums.LOGGED_IN_USERS_GRID_GENERIC_NAME; // todo: 've to change
+        
+        this.domain = loggedInUsersDomain;
+        this.dataService = dataService;
+        
         this.vari = this.dataService.languageObject;
     }
 
