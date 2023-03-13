@@ -127,6 +127,7 @@ import { AssetTransactionModule } from "./codeMaintenance/assetTransaction/asset
 import { GtTypeModule } from "./codeMaintenance/gtType/gtType.module";
 import { RiMaintenanceModule } from "./riMaintenance/riMaintenance.module";
 
+import { CheckOutTransactionModule } from "./gageAndTool/process/transactions/checkOutTransaction/checkOutTransaction.module";
 
 @NgModule({
   imports: [
@@ -258,7 +259,8 @@ CharManagementModule,
     ConsumableTransactionModule,
     AssetTransactionModule,
     GtTypeModule,
-    RiMaintenanceModule
+    RiMaintenanceModule,
+    CheckOutTransactionModule,
   ],
   entryComponents: []
 })
