@@ -3102,7 +3102,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     
     createDefferForSingleQuantity() {
         this.domain.customInstViewNBatchInfoDeferredForSingleQtyWo;
-        return new Promise((resolve) => this.domain.customInstViewNBatchInfoDeferredForSingleQtyWo = resolve);
+        return new Promise<SfeTipQaUiElement[]>((resolve) => this.domain.customInstViewNBatchInfoDeferredForSingleQtyWo = resolve);
     }
 
     reqToolSatisfiedValid(toolUsageData: any, critRequiredToolsData: any, operationCodeList: any): void {

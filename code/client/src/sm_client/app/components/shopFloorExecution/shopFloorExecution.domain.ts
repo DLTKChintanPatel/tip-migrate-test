@@ -6,7 +6,7 @@ import lodash from "lodash";
 import $log from 'hlog';
 import { SfeClock } from "../../common/dataservice/domain/sfeClock.model";
 import { TipQaUiElement } from "../tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
-import { SfeListInfo, ListQueryType, ShopFloorWorkOrderStep, ShopFloorOperationInfo, ShopFloorWorkOrderItem, GroupManagementCompletionStatus, TimeLapseGridFetchInfo, OpCritRequiredToolsExtended , ShopDataInfoType, SfeCustomElementsInfo, SfeTipQaUiElement} from "./shopFloorExecution.types";
+import { SfeListInfo, ListQueryType, ShopFloorWorkOrderStep, ShopFloorOperationInfo, ShopFloorWorkOrderItem, GroupManagementCompletionStatus, TimeLapseGridFetchInfo, OpCritRequiredToolsExtended , ShopDataInfoType, SfeCustomElementsInfo, SfeTipQaUiElement, SfeInstructionData} from "./shopFloorExecution.types";
 import { BasicDropdownElement } from "../../types/tipBasicTypes";
 import { TipGridDataSource } from "../tipBasicComponents/grid/gridDataSource.util";
 import { GridHelper } from "../tipBasicComponents/grid/gridHelper.util";
@@ -126,7 +126,7 @@ export class ShopFloorExecutionDomain extends EventQueueService<DmDomainEvents,a
     isAllocateSerialModalOpenFromAddButton: boolean;
     isFromSfeInstruction: boolean;
     minStepSnMap: any;
-    customInstViewNBatchInfoDeferredForSingleQtyWo: () => SfeTipQaUiElement[];
+    customInstViewNBatchInfoDeferredForSingleQtyWo: (customDataCaptureInstView: SfeTipQaUiElement[]) => void;
     completionsStepSnFetchPromises: Map<string, Promise<number>>;
     operationNotes: any;
     userHasSkill: boolean;
@@ -244,7 +244,7 @@ export class ShopFloorExecutionDomain extends EventQueueService<DmDomainEvents,a
     recordAssetGroupsGridData: GUiAssetSpecData[];
     sfeInstEnableCustomDataCapture: boolean;
     customElementsAssociatedToTheGroupOp: CustomElementGetResponseDTO;
-    instructionDataList: SFEInstructionDataResponseDTO[];
+    instructionDataList: SfeInstructionData[];
     showSpecInstIdx: number;
     scrapQty: number;
     recordAssetSavedData: SnAssetCustomData[];
@@ -336,6 +336,7 @@ export class ShopFloorExecutionDomain extends EventQueueService<DmDomainEvents,a
     sfeGroupManagementWoGridHelper: GridHelper;
     woBOMGridHelper: GridHelper;
     sfeOperationsGridHelper: GridHelper;
+    sfeOperationsDataGrid: GridComponent;
 
     itemMasterControlFindFormComponent = new LazyLoadedChildHelper<ItemMasterControlFindFormComponent>();
     workOrderFindFormComponent = new LazyLoadedChildHelper<WorkOrderFindFormComponent>();
