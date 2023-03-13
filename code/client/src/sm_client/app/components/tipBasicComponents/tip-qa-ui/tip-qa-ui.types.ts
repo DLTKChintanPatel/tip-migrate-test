@@ -20,6 +20,7 @@ export type TipQaUiElement = {
     drawRedBorder?: boolean;
     drawRedBackGround?: boolean;
     isReadOnly?: boolean;
+    isLookupReadOnly?: boolean;
     savedReadOnly?: boolean;
     embeddedHtml?: boolean;
     isLockIconVisible?: boolean;
