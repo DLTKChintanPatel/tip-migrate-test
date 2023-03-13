@@ -78,7 +78,6 @@ export class FailureModeEffectsDomain extends EventQueueService<FailureModeEffec
     recordLockStatusMessage: string;
     fmeData: FmeData;
     categoryList: GCategory[];
-    riskAssessmentLevelList: any[];
     defaultContacts: SupplierContactDTO[];
     currentTab: string;
     processEnabled: boolean;
@@ -87,7 +86,7 @@ export class FailureModeEffectsDomain extends EventQueueService<FailureModeEffec
     allAttachmentBarSettings: TipAttachmentSettings[];
     allAttachmentBarComponents: TipAttachmentBarComponent[] = [];
     editAfterNavigation: boolean;
-    lockedByOther: any;
+    lockedByOther: boolean;
     supplierRestrictionObj: SupplierRestrictionObj;
     fmeProcessReportTypeList: FmeProcessReport[];
     fmeTypeToFmeProcessReportList: FmeTypeRptTypeRel[];
@@ -114,7 +113,6 @@ export class FailureModeEffectsDomain extends EventQueueService<FailureModeEffec
         this.recordLockStatusMessage = "";
         this.fmeData = {};
         this.categoryList = [];
-        this.riskAssessmentLevelList = [];
         this.defaultContacts = [];
         this.currentTab = "";
         this.clear ();
@@ -245,9 +243,5 @@ export class FailureModeEffectsDomain extends EventQueueService<FailureModeEffec
 
     getCategoryList() {
         return this.categoryList;
-    }
-
-    getRiskAssessmentLevelList() {
-        return this.riskAssessmentLevelList;
     }
 }

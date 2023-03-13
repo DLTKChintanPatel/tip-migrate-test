@@ -11,25 +11,16 @@ import { FmeIdentificationService } from "./fmeIdentification.service";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
 import { TipZoomMemoFormComponent } from "../../common/tipZoomMemoForm/tipZoomMemoForm.component";
 import { AlternatePartFindFormComponent, AlternatePartFindFormEvent } from "../../common/findFormAngular/alternatePartFindForm/alternatePartFindForm.component";
-import { AuditFindFormComponent } from "../../common/findFormAngular/auditFindForm/auditFindForm.component";
-import { CommodityFindFormComponent } from "../../common/findFormAngular/commodityFindForm/commodityFindForm.component";
-import { ComplaintFindFormComponent } from "../../common/findFormAngular/complaintFindForm/complaintFindForm.component";
 import { ContractFindFormComponent, ContractFindFormEvent } from "../../common/findFormAngular/contractFindForm/contractFindForm.component";
-import { CorrectiveActionFindFormComponent } from "../../common/findFormAngular/correctiveActionFindForm/correctiveActionFindForm.component";
 import { CustomerFindFormComponent, CustomerFindFormEvent } from "../../common/findFormAngular/customerFindForm/customerFindForm.component";
 import { DataSegmentFindFormComponent } from "../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component";
-import { FactoryFindFormComponent } from "../../common/findFormAngular/factoryFindForm/factoryFindForm.component";
-import { LocationFindFormComponent } from "../../common/findFormAngular/locationFindForm/locationFindForm.component";
 import { LoginIdFindFormComponent } from "../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component";
-import { NonconformanceFindFormComponent } from "../../common/findFormAngular/nonconformanceFindForm/nonconformanceFindForm.component";
 import { PartNumberFindFormComponent } from "../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component";
 import { PoNumberFindFormComponent, PoNumberFindFormEvent } from "../../common/findFormAngular/poNumberFindForm/poNumberFindForm.component";
 import { ProductGroupFindFormComponent } from "../../common/findFormAngular/productGroupFindForm/productGroupFindForm.component";
 import { ProgramFindFormComponent, ProgramFindFormEvent } from "../../common/findFormAngular/programFindForm/programFindForm.component";
 import { ProjectFindFormComponent, ProjectFindFormEvent } from "../../common/findFormAngular/projectFindForm/projectFindForm.component";
 import { SupplierFindFormComponent, SupplierFindFormEvent } from "../../common/findFormAngular/supplierFindForm/supplierFindForm.component";
-import { WorkCenterFindFormComponent } from "../../common/findFormAngular/workCenterFindForm/workCenterFindForm.component";
-import { WorkOrderFindFormComponent } from "../../common/findFormAngular/workOrderFindForm/workOrderFindForm.component";
 import { ProductSubGroupFindFormComponent } from "../../common/findFormAngular/productSubGroupFindForm/productSubGroupFindForm.component";
 import { TipAdminUiDrawerComponent } from '../../tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.component';
 import { uiLayoutUtils } from 'src/sm_client/app/utils/uiLayoutUtils';
@@ -77,16 +68,10 @@ export class FmeIdentificationComponent extends FailureModeEffectsCommonControll
     @ViewChild(TipAdminUiDrawerComponent) adminUiDrawer: TipAdminUiDrawerComponent;
     @ViewChild(TipZoomMemoFormComponent) zoomMemoForm: TipZoomMemoFormComponent;
 
-    commodityFindForm = new LazyLoadedChildHelper<CommodityFindFormComponent>();
-    @ViewChild(CommodityFindFormComponent) set commodityFindFormInit(element: CommodityFindFormComponent) {
-        this.commodityFindForm.componentSetter(element);
-    }
-
     dataSegmentFindForm = new LazyLoadedChildHelper<DataSegmentFindFormComponent>();
     @ViewChild(DataSegmentFindFormComponent) set dataSegmentFindFormInit(element: DataSegmentFindFormComponent) {
         this.dataSegmentFindForm.componentSetter(element);
     }
-
 
     poNumberFindForm = new LazyLoadedChildHelper<PoNumberFindFormComponent>();
     @ViewChild(PoNumberFindFormComponent) set poNumberFindFormInit(element: PoNumberFindFormComponent) {
@@ -98,102 +83,45 @@ export class FmeIdentificationComponent extends FailureModeEffectsCommonControll
         this.supplierFindForm.componentSetter(element);
     }
 
-
     partNumberFindForm = new LazyLoadedChildHelper<PartNumberFindFormComponent>();
     @ViewChild(PartNumberFindFormComponent) set partNumberFindFormInit(element: PartNumberFindFormComponent) {
         this.partNumberFindForm.componentSetter(element);
     }
-
 
     programFindForm = new LazyLoadedChildHelper<ProgramFindFormComponent>(); 
     @ViewChild(ProgramFindFormComponent) set programFindFormInit(element: ProgramFindFormComponent) {
         this.programFindForm.componentSetter(element);
     }
 
-
     projectFindForm = new LazyLoadedChildHelper<ProjectFindFormComponent>(); 
     @ViewChild(ProjectFindFormComponent) set projectFindFormInit(element: ProjectFindFormComponent) {
         this.projectFindForm.componentSetter(element);
     }
-
-
-    factoryFindForm = new LazyLoadedChildHelper<FactoryFindFormComponent>(); 
-    @ViewChild(FactoryFindFormComponent) set factoryFindFormInit(element: FactoryFindFormComponent) {
-        this.factoryFindForm.componentSetter(element);
-    }
-
-
-    locationFindForm = new LazyLoadedChildHelper<LocationFindFormComponent>(); 
-    @ViewChild(LocationFindFormComponent) set locationFindFormInit(element: LocationFindFormComponent) {
-        this.locationFindForm.componentSetter(element);
-    }
-
 
     productGroupFindForm = new LazyLoadedChildHelper<ProductGroupFindFormComponent>();
     @ViewChild(ProductGroupFindFormComponent) set productGroupFindFormInit(element: ProductGroupFindFormComponent) {
         this.productGroupFindForm.componentSetter(element);
     }
 
-
     productSubGroupFindForm = new LazyLoadedChildHelper<ProductSubGroupFindFormComponent>();
     @ViewChild(ProductSubGroupFindFormComponent) set productSubGroupFindFormInit(element: ProductSubGroupFindFormComponent) {
         this.productSubGroupFindForm.componentSetter(element);
     }
-
 
     contractFindForm = new LazyLoadedChildHelper<ContractFindFormComponent>(); 
     @ViewChild(ContractFindFormComponent) set contractFindFormInit(element: ContractFindFormComponent) {
         this.contractFindForm.componentSetter(element);
     }
 
-
     customerFindForm = new LazyLoadedChildHelper<CustomerFindFormComponent>(); 
     @ViewChild(CustomerFindFormComponent) set customerFindFormInit(element: CustomerFindFormComponent) {
         this.customerFindForm.componentSetter(element);
     }
 
-
-    workOrderFindForm = new LazyLoadedChildHelper<WorkOrderFindFormComponent>();
-    @ViewChild(WorkOrderFindFormComponent) set workOrderFindFormInit(element: WorkOrderFindFormComponent) {
-        this.workOrderFindForm.componentSetter(element);
-    }
-
-
-    workCenterFindForm = new LazyLoadedChildHelper<WorkCenterFindFormComponent>(); 
-    @ViewChild(WorkCenterFindFormComponent) set workCenterFindFormInit(element: WorkCenterFindFormComponent) {
-        this.workCenterFindForm.componentSetter(element);
-    }
-
-
     alternatePartFindForm = new LazyLoadedChildHelper<AlternatePartFindFormComponent>();
     @ViewChild(AlternatePartFindFormComponent) set alternatePartFindFormInit(element: AlternatePartFindFormComponent) {
         this.alternatePartFindForm.componentSetter(element);
     }
-
-
-    correctiveActionFindForm = new LazyLoadedChildHelper<CorrectiveActionFindFormComponent>();
-    @ViewChild(CorrectiveActionFindFormComponent) set correctiveActionFindFormInit(element: CorrectiveActionFindFormComponent) {
-        this.correctiveActionFindForm.componentSetter(element);
-    }
-
-
-    nonconformanceFindForm = new LazyLoadedChildHelper<NonconformanceFindFormComponent>(); 
-    @ViewChild(NonconformanceFindFormComponent) set nonconformanceFindFormInit(element: NonconformanceFindFormComponent) {
-        this.nonconformanceFindForm.componentSetter(element);
-    }
-
-
-    complaintFindForm = new LazyLoadedChildHelper<ComplaintFindFormComponent>(); 
-    @ViewChild(ComplaintFindFormComponent) set complaintFindFormInit(element: ComplaintFindFormComponent) {
-        this.complaintFindForm.componentSetter(element);
-    }
-
-
-    auditFindForm = new LazyLoadedChildHelper<AuditFindFormComponent>(); 
-    @ViewChild(AuditFindFormComponent) set auditFindFormInit(element: AuditFindFormComponent) {
-        this.auditFindForm.componentSetter(element);
-    }
-
 
     loginIdFindForm = new LazyLoadedChildHelper<LoginIdFindFormComponent>();
     @ViewChild(LoginIdFindFormComponent) set loginIdFindFormInit(element: LoginIdFindFormComponent) {

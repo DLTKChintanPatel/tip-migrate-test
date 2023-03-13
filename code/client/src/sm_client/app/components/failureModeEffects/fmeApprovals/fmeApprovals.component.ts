@@ -8,7 +8,7 @@ import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular
 import { TipInfoDrilldownComponent } from "../../common/tipInfoDrilldown/tipInfoDrilldown.component";
 import { DxHtmlEditorComponent } from "devextreme-angular";
 import { ExtendedFmeRecord, FailureModeEffectsDomain, FmeData } from '../failureModeEffects.domain';
-import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
+import { GRID_CONTAINERS_GENERIC_NAMES } from '../../common/enums-angular';
 import { ReassigneeFindFormComponent } from '../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
 import { TipAttachmentBarComponent, TipAttachmentBarSaveAttachmentGrpEvent, TipAttachmentSettings } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { GridComponent } from '../../tipBasicComponents/grid/grid.component';

@@ -39,13 +39,6 @@ import { FmeSaveMemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/
 import { ColumnEditCellTemplateData } from 'devextreme/ui/data_grid';
 import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 
-type FindFormLoadedType = {
-    linkedCaCreation?: boolean,
-    loginId?: boolean,
-    detectionControlFindForm?: boolean,
-    preventionControlFindForm?: boolean,
-    failureModeFindForm?: boolean
-}
 @Component({
     selector: 'fme-task-plan',
     templateUrl: './fmeTaskPlan.html'
@@ -70,7 +63,6 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
     selectedFmeTaskPlanRowIndex: number;
     fmeTaskPlanGridConfig: TipGridConfig<FmeTaskPlanDTO>;
     fmeTaskPlanRecordsForCaGridConfig: TipGridConfig<FmeTaskPlanDTO>;
-    findFormLoaded: FindFormLoadedType = {};
     loginIdFindFormClickIndex: number;
     rowIndexForFindForm: number;
     fmeTaskPlanGridHelper: GridHelper;
@@ -461,7 +453,6 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
             this.lockFme(this.fmeRecord.fmesn).then( data => {
                 setTimeout(() => {
                     if (this.domain.lockedSnInCurrentSession == this.fmeRecord.fmesn && !this.domain.currentRecordLockedByOther) {
-                        this.findFormLoaded.linkedCaCreation = true;
                         this.linkedCaCreationPrompt.loadComponent().then(component => {
                             component.openLinkedCaCreationPrompt(params);
                         });
@@ -1143,7 +1134,6 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
 
     openPersonApprovalGroupModal(index: number) {
         this.loginIdFindFormClickIndex = index;
-        this.findFormLoaded.loginId = true;
         let supplierRestObj = this.getRestrictSupplierParamInfoObj(this.domain.getFmeRecord().fmeSupplier, this.domain.getFmeRecord().siteCode, true, true, true);
         this.reassignFindForm.loadComponent().then((element) => {
             element.showPersonApprovalFindForm(false, supplierRestObj);
@@ -1168,7 +1158,6 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
 
     openDetectionControlFindForm(rowIndex: number) {
         this.rowIndexForFindForm = rowIndex;
-        this.findFormLoaded.detectionControlFindForm = true;
         this.detectionControlFindForm.loadComponent().then(component => {
             component.showFindForm()
         });
@@ -1186,7 +1175,6 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
 
     openPreventionControlFindForm(rowIndex: number) {
         this.rowIndexForFindForm = rowIndex;
-        this.findFormLoaded.preventionControlFindForm = true;
         this.preventionControlFindForm.loadComponent().then(component => {
             component.showFindForm()
         });
@@ -1204,7 +1192,6 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
 
     openFailureModeFindForm(rowIndex: number) {
         this.rowIndexForFindForm = rowIndex;
-        this.findFormLoaded.failureModeFindForm = true;
         this.failureModeFindForm.loadComponent().then(component => {
             component.showFindForm();
         });
@@ -1262,23 +1249,7 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
         this.isModified = true;
     }
 
-    // onFailureModeValueChanged(e: ValueChangedEvent) {
-    //     $log.info('onEvent', e );
-    // }
-
-    // onPreventionControlValueChanged(e: ValueChangedEvent) {
-    //     $log.info('onEvent', e );
-
-    // }
-
-    // onDetectionControlValueChanged(e: ValueChangedEvent) {
-    //     $log.info('onEvent', e );
-
-    // }
-
     onAssignToValueChanged(e: ValueChangedEvent, options: ColumnEditCellTemplateData) {
-        $log.info('onEvent', e );
-        $log.info('onOptions', options);
         let cellElement: HTMLElement = GridComponent.getCellElement(options);
         if (this.validateAssignTo(e.value, options.data, options.rowIndex, cellElement)) {
             if (options.data.assignTo && (e.value != options.data.assignTo))  {

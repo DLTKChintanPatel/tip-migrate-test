@@ -23,7 +23,7 @@ import { DataSegmentFindFormComponent } from '../../common/findFormAngular/dataS
 import { TipQaUiComponent } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.component";
 import { TipAdminUiDrawerComponent } from './../../tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.component';
 
-interface FmeClosureApqRecord extends ExtendedFmeRecord {
+interface FmeClosureFmeRecord extends ExtendedFmeRecord {
     closureComment?: string,
 }
 
@@ -32,7 +32,7 @@ interface FmeClosureApqRecord extends ExtendedFmeRecord {
     templateUrl: './fmeClosure.html'
 })
 export class FmeClosureComponent extends FailureModeEffectsCommonController implements OnInit, OnDestroy, AfterViewInit {
-    fmeRecord: FmeClosureApqRecord;
+    fmeRecord: FmeClosureFmeRecord;
     closureAttachSettings: TipAttachmentSettings;
     generalView: TipQaUiElement[] = [];
     receiving: boolean;

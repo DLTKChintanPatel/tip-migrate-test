@@ -130,16 +130,6 @@ export class FmeListComponent extends FailureModeEffectsCommonController impleme
         gridConfig.selection = {
             "mode": 'multiple'
         };
-        // gridConfig.bindingOptions = {
-        //     "dataSource": 'vm.results'
-        // };
-
-        // gridConfig.paging = {
-        //     "enabled":  false,
-        //     "pageSize": 8
-        // };
-        // gridConfig.scrolling.columnRenderingMode = 'virtual';
-        // gridConfig.scrolling.rowRenderingMode = 'virtual';
         gridConfig.height = 500;
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
@@ -310,14 +300,6 @@ export class FmeListComponent extends FailureModeEffectsCommonController impleme
                 dataGrid.selectRows( [this.domain.selectedFmeListRow], preserve );
             }
             GridHelper.scrollToSelectedListRowAndPage(dataGrid, this.domain.currentFmeRecordIndex, this.domain.selectedFmeListRow);
-        }
-    }
-
-    scrollToSelectedListRow(dataGrid, rowIndex) {
-        if (rowIndex >= 0) {
-            let pgSize = dataGrid.pageSize();
-            let pageIndex = Math.floor(rowIndex / pgSize);
-            dataGrid.pageIndex(pageIndex);
         }
     }
 

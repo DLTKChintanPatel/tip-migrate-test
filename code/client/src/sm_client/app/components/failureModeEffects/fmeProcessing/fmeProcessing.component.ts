@@ -29,7 +29,6 @@ import { ReassigneeFindFormComponent } from '../../common/findFormAngular/reassi
 import { AssigneeRecordDataDTO } from 'src/sm_client/app/common/dataservice/dto/assigneeRecordDataDTO.model';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 
-interface FmeProcessingRecord extends ExtendedFmeRecord {}
 
 @Component({
     selector: 'fme-processing',

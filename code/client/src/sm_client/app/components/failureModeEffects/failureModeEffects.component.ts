@@ -14,7 +14,6 @@ import { GridComponent, gridDoubleClick } from '../tipBasicComponents/grid/grid.
 import { GridHelper } from '../tipBasicComponents/grid/gridHelper.util';
 import { BaseRequestDTO } from '../../common/dataservice/dto/baseRequestDTO.model';
 import { dateToFrmtDateDetailedCorrectHours, frmtDateToDate } from '../../utils/dateUtils';
-import { CleanUpEvents, StateTransitionInfo } from '../baseComponent.controller';
 import { isNullOrEmpty, objectIsEmpty } from '../../utils/objectUtils';
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from '../../utils/dxUtils/dxHtmlUtils';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
@@ -49,7 +48,6 @@ export class FailureModeEffectsComponent extends FailureModeEffectsCommonControl
     fmeTypeListGridContainer: string;
     fmeTypeListConfigGenericName: string;
     fmeTypeListGridConfig: TipGridConfig<FmeType>;
-    findFormLoaded: any;
     isFromUIConfig: boolean;
     fmeTypeListGridData: FmeType[];
     fmeTypeSelect: FmeType;
@@ -112,7 +110,6 @@ export class FailureModeEffectsComponent extends FailureModeEffectsCommonControl
         this.fmeTypeListGridContainer = GRID_CONTAINERS_GENERIC_NAMES.FME_TYPE_LIST_GRID_CONTAINER;
         this.fmeTypeListConfigGenericName = GRID_CONTAINERS_GENERIC_NAMES.FME_TYPE_LIST_GRID_GENERIC_NAME;
         this.domain.allAttachmentBarSettings = [];
-        this.findFormLoaded = {};
         this.getFmeAuxiliaryData();
         this.subscribeForRecordLockNotification();
         this.nextTaskAfterApprovalGroupFindFormClickOk = ""; // this property defines the next task to be done after createFmeApprovalGroup method called in this class
@@ -150,10 +147,6 @@ export class FailureModeEffectsComponent extends FailureModeEffectsCommonControl
         this.fmeTypeListGridConfig = this.getFmeTypeListGrid();
         this.getEditorConfigDocRev();
     }
-
-    // isEditingRecord() {
-    //     return (this.domain.isFmeCreating || this.domain.isFmeUpdating);
-    // }
 
     isInFmeTaskPlan () {
         return this.tipSharedService.stateInfoService.getCurrentState() == 'app.failuremodeeffects.fmetaskplan';
@@ -469,7 +462,6 @@ export class FailureModeEffectsComponent extends FailureModeEffectsCommonControl
                  || (this.processReport.reportType
                     && this.reportTypeList.indexOf(this.processReport.reportType) < 0)
             )) {
-            // this.processReport.reportType = this.reportTypeList[0];
         }
         this.fmeProcessReportTypeChanged();
     }
@@ -479,9 +471,8 @@ export class FailureModeEffectsComponent extends FailureModeEffectsCommonControl
         this.fmeProcessReport = processReportSetup ? processReportSetup : {};
     }
 
-    downloadReport (reportType) {
+    downloadReport () {
         hideModal('#processReport');
-        // downloadFileFromServer('PUT', 'fme/fmeProcessReport', this.prepParamsForReport());
         this.tipDownloadFileComponent
             .downloadFileFromServer({method: "PUT", name: 'fme/fmeProcessReport', fields: this.prepParamsForReport()});
     }
@@ -523,11 +514,6 @@ export class FailureModeEffectsComponent extends FailureModeEffectsCommonControl
 
     selectFmeGridRow ( index: number ) {
         if ( index > -1 ) {
-            if ( this.domain.getFmeRecord() && this.domain.getFmeRecord().fmesn > 0 ) {
-                // todo
-                // this.unlockFme( this.domain.getFmeRecord().fmesn );
-            }
-
             this.domain.currentFmeRecordIndex = index;
             this.setCurrentRecord( this.domain.currentGridResults[this.domain.currentFmeRecordIndex] );
         }
@@ -554,19 +540,6 @@ export class FailureModeEffectsComponent extends FailureModeEffectsCommonControl
     }
 
     openSubscriptionPromp() {
-        // this.findFormLoaded.subscriptionPrompt = true;
-        // let params = {
-        //     "fmesn":                  this.domain.getFmeRecord().fmesn,
-        //     "allowSubscribeOwnLogin": this.domain.fmePwadmin.allowSubscribeOwnLogin,
-        //     "allowSubscribeAllLogin": this.domain.fmePwadmin.allowSubscribeAllLogin,
-        //     "supplier":               this.domain.getFmeRecord().fmeSupplier,
-        //     "siteCode":               this.domain.getFmeRecord().siteCode,
-        //     "supplierRestricted":     this.domain.supplierRestrictionObj.supplierRestricted
-        // };
-        // setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
-        //     // openFmeSubscriptionPrompt(params);
-        // }, 0);
-
         this.fmeSubscriptionComponent.loadComponent()
             .then(element => {
                 element.openFmeSubscriptionPrompt(
@@ -581,52 +554,7 @@ export class FailureModeEffectsComponent extends FailureModeEffectsCommonControl
         this.domain.currentGridResults = recordList;
     }
 
-    // isGoingToIdentificationToCreate(transitionInfo: StateTransitionInfo) {
-    //     return transitionInfo.goingToState .includes( "app.failuremodeeffects.fmeidentification") && this.domain.isFmeCreating;
-    // }
-
-    // cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo) {
-    //     $log.info( "cleanup eventType =" + eventType );
-    //     let doLogout = true;
-    //     switch ( eventType ) {
-    //         case "stateChange":
-    //             if (transitionInfo) {
-    //                 if (!this.isFromUIConfig && this.isEditingRecord() && !this.isGoingToIdentificationToCreate(transitionInfo)) {
-    //                     this.goingToStateWithoutSaving = transitionInfo.goingToState;
-    //                     doLogout = false;
-    //                     if (this.name != "failuremodeeffects") {
-    //                         this.showWarningMessage("PLEASE_SAVE_OR_CANCEL_YOUR_CHANGES_BEFORE_CONTINUING");
-    //                     }
-    //                     return false;
-    //                 }
-    //             }
-    //             super.cleanup();
-    //             $log.info( "goingtostate=", transitionInfo.goingToState);
-    //             if ( ( this.name == 'fmeTaskPlan' || !transitionInfo.goingToState.includes( "app.failuremodeeffects" ) || transitionInfo.goingToState.includes( "app.failuremodeeffects.fmelist" ) )
-    //                 && this.getRecordLockedInCurrentSession() ) {
-    //                 this.unlockFme( this.getRecordLockedInCurrentSession() );
-    //             }
-    //             if (this.getRecordLockedInCurrentSession() && this.notificationService) {
-    //                 this.unsubscribeFmeRecord();
-    //             }
-    //             break;
-    //         case "unloadHandler":
-    //             break;
-    //         case "tip:logout":
-    //             super.cleanup();
-    //             if ( this.getCurrentRecordSn() ) {
-    //                 this.unlockFme( this.getCurrentRecordSn() );
-    //             }
-    //             if (this.getCurrentRecordSn() && this.notificationService) {
-    //                 this.unsubscribeFmeRecord();
-    //             }
-    //             doLogout = false;
-    //             break;
-    //     }
-    //     return doLogout;
-    // }
-
-    approvalGroupFindFormGridClickOK(approvalOrLoginId) {
+    approvalGroupFindFormGridClickOK(approvalOrLoginId: string) {
         if (this.nextTaskAfterApprovalGroupFindFormClickOk == "PROCESS") {
             this.processToNextStatus(approvalOrLoginId);
             this.nextTaskAfterApprovalGroupFindFormClickOk = "";
@@ -762,11 +690,6 @@ export class FailureModeEffectsComponent extends FailureModeEffectsCommonControl
             this.lockFme(fmeRecord.fmesn).then(() => {
                 if (this.getRecordLockedInCurrentSession() == fmeRecord.fmesn) {
                     let supplierRestObj = this.getRestrictSupplierParamInfoObj(fmeRecord.fmeSupplier, fmeRecord.siteCode, true, true, true);
-                    // setTimeout(() => {
-                        // showModal('#reassignModel');
-                        // openReassignModal(fmeType, this, "FME", this.domain.fmePwadmin.allowReassignEmailCc == 'T', supplierRestObj);
-                    // }, 0);
-
                     this.reassignFindFormSettings = {
                         fromModule: "FME",
                         parentType: fmeType,

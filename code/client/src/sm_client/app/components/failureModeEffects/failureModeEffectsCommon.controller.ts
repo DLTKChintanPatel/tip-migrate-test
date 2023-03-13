@@ -28,6 +28,9 @@ import { CustomElementDTO } from '../../common/dataservice/dto/customElementDTO.
 import { LazyLoadedChildHelper } from '../../sharedTools/LazyLoadedChildHelper';
 import { FmeProcessStatusRequestDTO } from '../../common/dataservice/dto/fmeProcessStatusRequestDTO.model';
 import { CustomElementDataDTO } from '../../common/dataservice/dto/customElementDataDTO.model';
+import { FmeRecord } from '../../common/dataservice/domain/fmeRecord.model';
+import { FmeCustomData } from '../../common/dataservice/domain/fmeCustomData.model';
+import { ElementSpecificDataDTO } from '../../common/dataservice/dto/elementSpecificDataDTO.model';
 
 export class FailureModeEffectsCommonController extends BaseComponentController {
     BROADCAST_MESSAGES: any;
@@ -197,7 +200,7 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
         return this.domain.recordLockStatusMessage;
     }
 
-    handleRecordLockedByLoggedInUser(lockSn: number, lockedInOtherSession: string, recordLockStatus) {
+    handleRecordLockedByLoggedInUser(lockSn: number, lockedInOtherSession: string, recordLockStatus: RecordLockStatusDTO) {
         if (lockedInOtherSession === 'T') {
             return this.showMessageBox("LOCKED_BY_SAME_USER_IN_OTHER_SESSION_DO_YOU_WANT_TO_CONTINUE", this.enums.MESSAGE_DIALOG_BOX.YESNO)
                 .then(response => {
@@ -259,7 +262,7 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
         return this.isCurrentRecordLockedByCurrentSession() || this.isCurrentRecordLockedByOther();
     }
 
-    setRecordLockedInCurrentSession(sn: number, recordLockStatus) {
+    setRecordLockedInCurrentSession(sn: number, recordLockStatus: RecordLockStatusDTO) {
         this.domain.lockedSnInCurrentSession = sn;
         this.domain.currentRecordLockedByOther = false;
         this.domain.recordLockStatusMessage = this.generateRecordLockInfoMessage(recordLockStatus);
@@ -387,7 +390,7 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
     }
 
     /** formate Date field to save the record */
-    formatDatesToString (fmeRecord) {
+    formatDatesToString (fmeRecord: FmeRecord) {
         if (fmeRecord) {
             let allDateFields = this.getAllDateFieldsOfFmeRecord();
             allDateFields.forEach(dateField => {
@@ -397,7 +400,7 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
     }
 
     /** formate Date fields for UI */
-    formatStringToDate (fmeRecord) {
+    formatStringToDate (fmeRecord: ExtendedFmeRecord) {
         if (fmeRecord) {
             let allDateFields = this.getAllDateFieldsOfFmeRecord();
             allDateFields.forEach(dateField => {
@@ -423,7 +426,7 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
         };
     }
 
-    getDefaultContacts(fmeRecord) {
+    getDefaultContacts(fmeRecord: ExtendedFmeRecord) {
         if ( fmeRecord && fmeRecord.fmeSupplier ) {
             let params: SupplierDefaultContactRequestDTO = {
                 "supplier":     fmeRecord.fmeSupplier,
@@ -562,7 +565,7 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
 
     validateRequiredCustomFields(viewList: string[] = []) {
         let isValid = true;
-        let invalidCustomElements = [];
+        let invalidCustomElements: TipQaUiElement[] = [];
         viewList.forEach(viewName => {
             this.getInvalidCustomElements(viewName, invalidCustomElements);
         });
@@ -574,7 +577,7 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
         return isValid;
     }
 
-    getInvalidCustomElements(viewName: string, invalidCustomElements) {
+    getInvalidCustomElements(viewName: string, invalidCustomElements: TipQaUiElement[]) {
         this[viewName].forEach(element => {
             if (!this.isElementValid(element)) {
                 invalidCustomElements.push(element.label);
@@ -582,11 +585,11 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
         });
     }
 
-    isElementValid(element) {
+    isElementValid(element: TipQaUiElement) {
         let isValid = true;
         if (element.isCustomElement && element.isRequired  && isNullOrEmpty(this.customElementData[element.bindValue])) {
             this.lookUpUIElementById.get(element.id).drawRedBorder = true;
-            this.focusId = element.id;
+            this.focusId = "" + element.id;
             isValid = false;
         }
         return isValid;
@@ -899,7 +902,7 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
     }
 
     /**Assign database data to element to display on screen */
-    assignCustomDataToElement ( dataFromDb ) {
+    assignCustomDataToElement ( dataFromDb: FmeCustomData[] ) {
         if ( dataFromDb && dataFromDb.length > 0 ) {
             for ( let i = 0; i < dataFromDb.length; i++ ) {
                 for ( let key of this.lookUpUIElementById.keys() ) {
@@ -962,11 +965,11 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
     }
 
     updateRecordsToElementsRelation() {
-        let elementSpecData = [];
+        let elementSpecData: ElementSpecificDataDTO[] = [];
         for (let element of this.lookUpUIElementById.keys()) {
             if (this.lookUpUIElementById.get(element).isCustomElement) {
-                let spec = {} as any;
-                spec.elementId = this.lookUpUIElementById.get(element).elementId;
+                let spec: ElementSpecificDataDTO = {};
+                spec.elementId = Number.parseInt(this.lookUpUIElementById.get(element).elementId + "");
                 spec.isRequired = this.lookUpUIElementById.get(element).isRequired ? "T" : "F";
                 elementSpecData.push(spec);
             }
@@ -996,7 +999,7 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
     }
 
     /**Save custom element data in DB*/
-    saveCustomElementsData (fmeRecord) {
+    saveCustomElementsData (fmeRecord: ExtendedFmeRecord) {
         let dataToSave = this.createCustomElemenetDataDto();
         if (fmeRecord && fmeRecord.fmesn) {
             let params: FmeCustomDataSaveRequestDTO = {
@@ -1085,7 +1088,7 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
             });
     }
 
-    handleProcessValidationErrors(approvalOrLoginId, message) {
+    handleProcessValidationErrors(approvalOrLoginId: string, message: string) {
         let errorAndWarningMessageObj = this.handleValidationErrors(message, false);
         let errorMessage = errorAndWarningMessageObj['errorMessage'];
         let warningMessage = errorAndWarningMessageObj['warningMessage'];
@@ -1121,9 +1124,7 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
                     if (!this.isFromUIConfig && this.isEditingRecord() && !this.isGoingToIdentificationToCreate(transitionInfo)) {
                         this.goingToStateWithoutSaving = transitionInfo.goingToState;
                         doLogout = false;
-                        // if (this.name != "failuremodeeffects") {
-                            this.showWarningMessage("PLEASE_SAVE_OR_CANCEL_YOUR_CHANGES_BEFORE_CONTINUING");
-                        // }
+                        this.showWarningMessage("PLEASE_SAVE_OR_CANCEL_YOUR_CHANGES_BEFORE_CONTINUING");
                         return false;
                     }
                 }
