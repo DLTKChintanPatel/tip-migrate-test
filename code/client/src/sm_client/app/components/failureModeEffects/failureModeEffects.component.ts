@@ -701,7 +701,7 @@ export class FailureModeEffectsComponent extends FailureModeEffectsCommonControl
                 && this.domain.getFmeType().forceReverseComment === 'T' && this.documentReversalComment.trim() === '') {
             this.showMessageBox("PLEASE_ENTER_A_REVERSAL_COMMENT_BEFORE_CONTINUING", this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                 setTimeout(() => {
-                    this.reverseCommentEditorInstance.focus();
+                    this.documentReversalCommentsEditorComponent.instance.focus();
                 }, 0);
             });
             return;
@@ -713,9 +713,6 @@ export class FailureModeEffectsComponent extends FailureModeEffectsCommonControl
     getEditorConfigDocRev() {
         let editorConfig = getDefaultHtmlEditorConfig();
         editorConfig.height = 300;
-        editorConfig.onInitialized = (e) => {
-            this.reverseCommentEditorInstance = e.component; //TODO:
-        };
         setHtmlConfigToComponent(this.documentReversalCommentsEditorComponent, editorConfig);
     }
 

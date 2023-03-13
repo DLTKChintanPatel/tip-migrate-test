@@ -159,10 +159,8 @@
                     <hr>
                     <div class="row">{{vari[0].COMMENTS_ON_WHY_THIS_DOCUMENT_IS_BEING_REVERSED}}<span class="red-color">*</span></div>
                     <div class="row">
-                        <!-- TODO: -->
-                        <!-- <div id="documentReversalCommentsContainer" dx-html-editor="getEditorConfigDocRev()"></div> -->
                         <dx-html-editor #documentReversalCommentsEditor
-                            [value]="documentReversalComment"
+                            [(value)]="documentReversalComment"
                             [readOnly]="false">
                         </dx-html-editor>
                     </div>

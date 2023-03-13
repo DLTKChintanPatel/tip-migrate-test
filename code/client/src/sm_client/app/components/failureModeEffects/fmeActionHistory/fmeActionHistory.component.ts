@@ -145,7 +145,7 @@ export class FmeActionHistoryComponent extends FailureModeEffectsCommonControlle
         if (mtsn > 0) {
             let params: MemoRequestDTO = {
                 "mtsn":         mtsn,
-                "moduleType":   "CM",
+                "moduleType":   "FME",
                 "rStatus":      "A",
                 "businessUnit": this.userData.businessUnit
             };

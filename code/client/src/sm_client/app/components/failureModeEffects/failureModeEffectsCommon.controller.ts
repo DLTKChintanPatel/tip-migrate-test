@@ -44,7 +44,6 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
     zoomElement: TipQaUiElement;
     requireGroupForProcess: boolean;
     nextTaskAfterApprovalGroupFindFormClickOk: string;
-    // changeSelectedRow: any;
     dataSegmentFindForm = new LazyLoadedChildHelper<DataSegmentFindFormComponent>();
 
     constructor(public name: string, 
@@ -311,10 +310,6 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
                     this.domain.dispatchEvent(this.BROADCAST_MESSAGES.FME_RECORD_CHANGED);
                 }
             } );
-        // TODO:
-        // if (this.changeSelectedRow) {
-        //     this.changeSelectedRow(false);
-        // }
     }
 
     cleanUpForPreviousRecord() {
