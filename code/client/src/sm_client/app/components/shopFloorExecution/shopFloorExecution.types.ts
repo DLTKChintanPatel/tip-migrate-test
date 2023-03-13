@@ -29,6 +29,8 @@ import { GWorkOrderOperationSteps } from "../../common/dataservice/domain/gWorkO
 import { GWorkOrders } from "../../common/dataservice/domain/gWorkOrders.model";
 import { WOIPRecordsDTO } from "../../common/dataservice/dto/wOIPRecordsDTO.model";
 import { WOTIRecordsDTO } from "../../common/dataservice/dto/wOTIRecordsDTO.model";
+import { LowerLevelResponseDTO } from "../../common/dataservice/dto/lowerLevelResponseDTO.model";
+import { TimeLapseBatchSelectListRecordDTO } from "../../common/dataservice/dto/timeLapseBatchSelectListRecordDTO.model";
 
 export type SfeListInfo<T> = {
     "queryType"?: string,
@@ -101,9 +103,9 @@ export interface TimeLapseGridFetchInfo extends TimeLapseOperationDataRequestDTO
 
 export type FailedValidation = {customElement: SfeTipQaUiElement, batchRecord: SfeBatchRecords};
 
-export type SfeTipQaUiElement = TipQaUiElement & {
-    addedToCustomDTO: boolean;
-    isReadOnlyOrig: boolean;
+export type SfeTipQaUiElement = Omit<TipQaUiElement, "subElements"> & {
+    addedToCustomDTO?: boolean;
+    isReadOnlyOrig?: boolean;
     ovenAutoclaveNeeded?: string;
     requireInventoryItems?: string;
     promptInvItemNumberGridData?: MaterialAllocationDTO[];
@@ -126,6 +128,7 @@ export type SfeTipQaUiElement = TipQaUiElement & {
     disableStartTime?: boolean;
     snSpecInstructionsPk?: number;
     toleranceValidation?: string;
+    subElements?: SfeTipQaUiElement[];
 }
 
 export type TransactMaterialGridData = SnTransactMaterialGridDataDTO & GLotTransactMaterialGridDataDTO & {
@@ -200,4 +203,38 @@ export type OpStepObj = {
     operationStep: GWorkOrderOperationSteps;
     workOrder: GWorkOrders;
     operationCode: GOperation;
+}
+
+export type SfeTcLowerLevel = LowerLevelResponseDTO & {
+    ulSerialNumber?: string;        
+    ulLotCode?: string;             
+    ulPartNumber?: string;          
+    partDescription?: string;       
+    ulQuantity?: number;            
+    isConfigComplete?: TipBooleanType;      
+    ulInventoryItemNumber?: string; 
+    ulWorkOrder?: string;   
+    totalRequiredQuantity?: number; 
+    id?: number;     
+    validateHeatCode?: boolean;
+    validateDateCode?: boolean;
+    validateTraceCode?: boolean;
+    validateLotCode?: boolean;
+    validateWorkOrder?: boolean;
+    validateSerialNumber?: boolean;
+    validatePartNumber?: boolean;
+    validateReceiverNumber?: boolean;
+    llcustText?: string;
+    llcustTextLoaded?: boolean;
+    isLowerLevelTextRevised?: boolean;
+}
+
+export type SetWorkingQuantityParam = {
+    operationTimeLapseDataPk?: number;
+    opCollectionBatchNumber?: string;
+    remainingQuantity?: number;
+}
+
+export type SfeTimeLapseBatchSelectListRecordDTO = TimeLapseBatchSelectListRecordDTO & {
+    isAssigned?: boolean;
 }

@@ -11,7 +11,7 @@ export class GridHelper extends TipDxListHelper{
     constructor(dataService: DataService, gridContainer: string, genericConfigName: string, gridInstance: dxDataGrid) {
         super(dataService, gridContainer, genericConfigName, gridInstance)
     }
-    static scrollToSelectedListRowAndPage (dataGrid: dxDataGrid, rowIndex: number, rowKey: any) {
+    static scrollToSelectedListRowAndPage (dataGrid: dxDataGrid, rowIndex: number, rowKey?: any) {
         if ( rowIndex >= 0 ) {
             let pgSize = dataGrid.pageSize();
             let pageIndex = Math.floor( rowIndex / pgSize );

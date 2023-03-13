@@ -1140,7 +1140,6 @@ export class ShopFloorExecutionService {
     // merge problem?
     getLowerLevelGridColumns(self: any, userCanEdit: boolean, isSerialized: boolean, sendWoMaterialTransactToOracle: boolean): TipGridColumn[] {
         let lang: Map<string, string> = self.vari[0];
-        $log.info("getLowerLevelGridColumns: ", userCanEdit);
         let businessUnitObj = this.angularDataService.getUser().getUserData().businessUnitObj;
         let serialNumberLookup = {
             "dataSource":    null,
@@ -1222,30 +1221,14 @@ export class ShopFloorExecutionService {
                 "dataField":    'llSerialNumber',
                 "allowEditing": userCanEdit && !sendWoMaterialTransactToOracle,
                 "caption":      lang["LOWER_LEVEL_SERIAL_NUMBER"],
-                "lookup":       businessUnitObj.usePickListCreateConfig == 'T' ? serialNumberLookup : undefined,
-                "cellTemplate": function (container, options) {
-                    container[0].innerText = options.data.llSerialNumber;
-                    if (options.data.traceBySerialNumber === 'T') {
-                        container.addClass('tip-required-traceability-blue-background');
-                    } else if (self.isTraceabilityReadOnly(options.data)) {
-                        container.addClass('readonly');
-                    }
-                },
+                "lookup":       businessUnitObj.usePickListCreateConfig == 'T' ? serialNumberLookup : undefined
             },
             {
                 "alignment":    'center',
                 "dataField":    'lotCode',
                 "allowEditing": userCanEdit && !sendWoMaterialTransactToOracle,
                 "caption":      lang["LOT_CODE"],
-                "lookup":       businessUnitObj.usePickListCreateConfig == 'T' ? lotCodeLookup : undefined,
-                "cellTemplate": function (container, options) {
-                    container[0].innerText = options.data.lotCode;
-                    if (options.data.traceByLotCode === 'T') {
-                        container.addClass('tip-required-traceability-blue-background');
-                    } else if (self.isTraceabilityReadOnly(options.data)) {
-                        container.addClass('readonly');
-                    }
-                },
+                "lookup":       businessUnitObj.usePickListCreateConfig == 'T' ? lotCodeLookup : undefined
             },
             {
                 "alignment":    'center',
@@ -1272,67 +1255,25 @@ export class ShopFloorExecutionService {
                 "alignment":    'center',
                 "dataField":    'dateCode',
                 "allowEditing": userCanEdit,
-                "caption":      lang["DATE_CODE"],
-                "cellTemplate": function (container, options) {
-                    container[0].innerText = options.data.dateCode;
-                    if (options.data.traceByDateCode === 'T') {
-                        container.addClass('tip-required-traceability-blue-background');
-                    } else if (self.isTraceabilityReadOnly(options.data)) {
-                        container.addClass('readonly');
-                    }
-                }
+                "caption":      lang["DATE_CODE"]
             },
             {
                 "alignment":    'center',
                 "dataField":    'heatCode',
                 "allowEditing": userCanEdit,
-                "caption":      lang["HEAT_CODE"],
-                "cellTemplate": function (container, options) {
-                    container[0].innerText = options.data.heatCode;
-                    if (options.data.traceByHeatCode === 'T') {
-                        container.addClass('tip-required-traceability-blue-background');
-                    } else if (self.isTraceabilityReadOnly(options.data)) {
-                        container.addClass('readonly');
-                    }
-                }
+                "caption":      lang["HEAT_CODE"]
             },
             {
                 "alignment":    'center',
                 "dataField":    'traceCode',
                 "allowEditing": userCanEdit,
-                "caption":      lang["TRACE_CODE"],
-                "cellTemplate": function (container, options) {
-                    container[0].innerText = options.data.traceCode;
-                    if (options.data.traceByTraceCode === 'T') {
-                        container.addClass('tip-required-traceability-blue-background');
-                    } else if (self.isTraceabilityReadOnly(options.data)) {
-                        container.addClass('readonly');
-                    }
-                }
-            },
-            {
-                "alignment":    'center',
-                "dataField":    'receiverNumber',
-                "allowEditing": userCanEdit,
-                "caption":      lang["RECEIVER_NUMBER"],
-                "cellTemplate": function (container, options) {
-                    container[0].innerText = options.data.receiverNumber;
-                    if (options.data.traceByReceiverNumber === 'T') {
-                        container.addClass('tip-required-traceability-blue-background');
-                    }
-                }
+                "caption":      lang["TRACE_CODE"]
             },
             {
                 "alignment":    'center',
                 "dataField":    'workOrder',
                 "allowEditing": userCanEdit,
-                "caption":      lang["WORK_ORDER"],
-                "cellTemplate": function (container, options) {
-                    container[0].innerText = options.data.workOrder;
-                    if (options.data.traceByWorkOrder === 'T') {
-                        container.addClass('tip-required-traceability-blue-background');
-                    }
-                }
+                "caption":      lang["WORK_ORDER"]
             },
             {
                 "alignment":          'center',
@@ -1379,40 +1320,20 @@ export class ShopFloorExecutionService {
                 "alignment":    'center',
                 "dataField":    'softwareCscName',
                 "allowEditing": userCanEdit,
-                "caption":      lang["SOFTWARE_NAME"],
-                "cellTemplate": function (container, options) {
-                    container[0].innerText = options.data.softwareCscName;
-                    if (options.data.softwareRequired === 'T') {
-                        container.addClass('tip-required-traceability-blue-background');
-                    }
-                }
+                "caption":      lang["SOFTWARE_NAME"]
             },
             {
                 "alignment":    'center',
                 "dataField":    'softwareVersion',
                 "allowEditing": userCanEdit,
-                "caption":      lang["SOFTWARE_VERSION"],
-                "cellTemplate": function (container, options) {
-                    container[0].innerText = options.data.softwareVersion;
-                    if (options.data.softwareRequired === 'T') {
-                        container.addClass('tip-required-traceability-blue-background');
-                    }
-                }
+                "caption":      lang["SOFTWARE_VERSION"]
             },
             {
                 "alignment":    'center',
                 "dataType":     'date',
                 "allowEditing": userCanEdit && !sendWoMaterialTransactToOracle,
                 "dataField":    'shelfLifeExpiration',
-                "caption":      lang["SHELF_LIFE_EXPIRATION"],
-                "cellTemplate": function (container, options) {
-                    container[0].innerText = options.data.shelfLifeExpiration;
-                    if (options.data.traceByShelfLife === 'T') {
-                        container.addClass('tip-required-traceability-blue-background');
-                    } else if (self.isTraceabilityReadOnly(options.data)) {
-                        container.addClass('readonly');
-                    }
-                }
+                "caption":      lang["SHELF_LIFE_EXPIRATION"]
             },
             {
                 "alignment":    'center',
@@ -1420,46 +1341,24 @@ export class ShopFloorExecutionService {
                 "allowEditing": userCanEdit,
                 "dataField":    'shelfLifeWipExpiration',
                 "caption":      lang["SHELF_LIFE_WIP_EXPIRATION"],
-                "cellTemplate": function (container, options) {
+                "setCellValue": function ( rowData, value ) {
                     let formattedDateTime = '';
-                    if (options.data.shelfLifeWipExpiration) {
-                        let dateObj = new Date(options.data.shelfLifeWipExpiration);
-                        formattedDateTime = moment(dateObj).format("MM/DD/YYYY, hh:mm A");
-                    }
-
-                    container[0].innerText = formattedDateTime;
-                    if (self.isTraceabilityReadOnly(options.data)) {
-                        container.addClass('readonly');
-                    }
+                    let dateObj = new Date(value);
+                    formattedDateTime = moment(dateObj).format("MM/DD/YYYY, hh:mm A");
+                    this.defaultSetCellValue( rowData, formattedDateTime );
                 }
             },
             {
                 "alignment":    'center',
                 "dataField":    'inventoryItemNumber',
                 "allowEditing": userCanEdit && !sendWoMaterialTransactToOracle,
-                "caption":      lang["INVENTORY_ITEM_NUMBER"],
-                "cellTemplate": function (container, options) {
-                    container[0].innerText = options.data.inventoryItemNumber;
-                    if (options.data.traceByInventoryItemNumber === 'T') {
-                        container.addClass('tip-required-traceability-blue-background');
-                    } else if (self.isTraceabilityReadOnly(options.data)) {
-                        container.addClass('readonly');
-                    }
-                }
+                "caption":      lang["INVENTORY_ITEM_NUMBER"]
             },
             {
                 "alignment":    'center',
                 "dataField":    'container',
                 "allowEditing": userCanEdit && !sendWoMaterialTransactToOracle,
-                "caption":      lang["CONTAINER"],
-                "cellTemplate": function (container, options) {
-                    container[0].innerText = options.data.container;
-                    if (options.data.traceByInventoryItemNumber === 'T') {
-                        container.addClass('tip-required-traceability-blue-background');
-                    } else if (self.isTraceabilityReadOnly(options.data)) {
-                        container.addClass('readonly');
-                    }
-                }
+                "caption":      lang["CONTAINER"]
             },
             {
                 "alignment":    'center',
@@ -2125,7 +2024,7 @@ export class ShopFloorExecutionService {
         return columns;
     }
 
-    getDuplicateInventoryWarningGridConfigColumns(lang: Map<string, string>) {
+    getDuplicateInventoryWarningGridConfigColumns(lang: Map<string, string>): TipGridColumn[] {
         return [ {
             "alignment":    "center",
             "dataField":    "ulPartNumber",

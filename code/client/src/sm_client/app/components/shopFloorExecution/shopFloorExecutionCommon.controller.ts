@@ -4,7 +4,7 @@ import { ShopFloorExecutionDomain, ShopFloorInternalOpenTabId } from "./shopFloo
 import { ShopFloorExecutionService } from "./shopFloorExecution.service";
 import { AngularDataService } from "../../common/dataservice/angularDataService.service";
 import $log from 'hlog';
-import { DataCaptureLevel, FailedValidation, GroupManagementCompletionStatus, OpCritRequiredToolsExtended, SfeTimeLapseOperationDataRowDTO, SfeTipQaUiElement, ShopFloorWorkOrderItem, ShopFloorWorkOrderStep, TimeLapseGridFetchInfo, TransactMaterialGridData } from "./shopFloorExecution.types";
+import { DataCaptureLevel, FailedValidation, GroupManagementCompletionStatus, OpCritRequiredToolsExtended, SfeTcLowerLevel, SfeTimeLapseOperationDataRowDTO, SfeTipQaUiElement, ShopFloorWorkOrderItem, ShopFloorWorkOrderStep, TimeLapseGridFetchInfo, TransactMaterialGridData } from "./shopFloorExecution.types";
 import { isNullOrEmpty, isNullOrEmptyZeroAsNotNull, isNullOrUndefined, objectIsEmpty } from "../../utils/objectUtils";
 import lodash from "lodash";
 import { AttachmentResponseDTO } from "../../common/dataservice/dto/attachmentResponseDTO.model";
@@ -98,6 +98,9 @@ import { WorkOrderOperationStepBatchDTO } from "../../common/dataservice/dto/wor
 import { QueryRequestDTO } from "../../common/dataservice/dto/queryRequestDTO.model";
 import { QueryConditionType } from "../tipBasicComponents/query-builder/query-builder.types";
 import { UserSettingsRequestDTO } from "../../common/dataservice/dto/userSettingsRequestDTO.model";
+import { TcmInventory } from "../../common/dataservice/domain/tcmInventory.model";
+import { TCMInventoryListFindFormRecordDTO } from "../../common/dataservice/dto/tcmInventoryListFindFormRecordDTO.model";
+import { CustomElementGetRequestDTO } from "../../common/dataservice/dto/customElementGetRequestDTO.model";
 
 export const TRANSPARENT_IMAGE = "R0lGODlhAQABAPAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw==";
 export class ShopFloorExecutionCommonController extends BaseComponentController {
@@ -157,8 +160,8 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
     machineVariableActual: any;
     expirationWarningFromMaterialAllocationLoad: boolean = false;
     spcSetup: SpcSetupDTO;
-    tempInventoryGridData: MaterialAllocationDTO = {};
-    savedInventoryItemData: MaterialAllocationDTO = {};
+    tempInventoryGridData: TCMInventoryListFindFormRecordDTO | MaterialAllocationDTO = {};
+    savedInventoryItemData: TcmInventory = {};
     promptInvItemNumberGridData: MaterialAllocationDTO[];
     overrideComments: string;
     overrideInv: boolean = false;
@@ -169,7 +172,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
     drawRedBorder: boolean;
     materialExpirSupOverrideFlag: boolean;
     hideAvailableQuantity: boolean;
-    currentLowerRecord: any;
+    currentLowerRecord: SfeTcLowerLevel;
     llQuantity: number;
     lowerLevelTransactMaterialGridConfig: TipGridConfig<any>;
     appliedThroughInventoryItemNumber: boolean;
@@ -1853,7 +1856,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
         }
     }
 
-    loadCustomElements(groupManagementInfo?: OperationStepBatchDTO, customElementList?: CustomElementGetResponseDTO): Promise<void> {
+    loadCustomElements(groupManagementInfo?: OperationStepBatchDTO, customElementList?: SfeCustomElementsInfo[]): Promise<void> {
         this.customDataCalculationElements = [];
         this.elementIdtoCustomElement = new Map();
         this.editedCustomDataCalcId = null;
@@ -1876,7 +1879,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                 this.assignCustomElements(customElementList, groupManagementInfo);
             }
         } else {
-            let params = {
+            let params: CustomElementGetRequestDTO = {
                 "moduleFk":   this.domain.currentOperationInfo.operation.goperationPk,
                 "moduleRev":  this.domain.currentOperationInfo.woOperationStepRecord.opcodeRevision,
                 "moduleName": "SN",
@@ -1886,7 +1889,6 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
             if (params.moduleFk && params.moduleFk != 0 && params.moduleRev && params.moduleRev != 0) {
                 return firstValueFrom(this.shopFloorExecutionService.getAllCustomElements(params)).then(data => {
                     this.assignCustomElements(data);
-                    this.domain.allAttachmentBarComponents = uiLayoutUtils.getAllAttachmentBarComponents(this.domain.parentScope.elementComponentList);
                 });
             }
         }
@@ -1901,7 +1903,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
         };
     }
 
-    assignCustomElements(data: CustomElementGetResponseDTO, groupManagementInfo?: OperationStepBatchDTO): void {
+    assignCustomElements(data: SfeCustomElementsInfo[], groupManagementInfo?: OperationStepBatchDTO): void {
         let message = data.message;
         let isStepAlreadyReversedFromComplete = this.getIsStepAlreadyReversedFromComplete(groupManagementInfo);
         if (message) {
@@ -2731,6 +2733,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                     }
                 });
             }
+            this.domain.allAttachmentBarComponents = uiLayoutUtils.getAllAttachmentBarComponents(this.domain.parentScope.elementComponentList);
         });
     }
 
@@ -3044,7 +3047,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
         });
     }
 
-    updateView(dataFromDb: SnCustomData[], snTransHistSn: number, batchRecord: SfeBatchRecords, frmValidation: boolean, groupManagementInfo: OperationStepBatchDTO): void {
+    updateView(dataFromDb: SnCustomData[], snTransHistSn: number, batchRecord: SfeBatchRecords, frmValidation: boolean, groupManagementInfo?: OperationStepBatchDTO): void {
         let batchNumber = null;
         if (!objectIsEmpty(batchRecord)) {
             batchNumber = batchRecord.batchNumber;
@@ -4100,7 +4103,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
         this.materialExpirSupOverrideFlag = false;
     }
 
-    actualOpenTransactMaterialModal(inventoryItemLotCode: string): void {
+    actualOpenTransactMaterialModal(inventoryItemLotCode?: string): void {
         this.hideAvailableQuantity = false;
         if (this.currentLowerRecord) {
             this.llQuantity = this.currentLowerRecord.llQuantity ? this.currentLowerRecord.llQuantity : 1;
@@ -5589,7 +5592,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
         } );
     }
 
-    clockOff(fromGroupManagement: boolean, groupManagementInfo?: OperationStepBatchDTO): Promise<void> {
+    clockOff(fromGroupManagement: boolean = false, groupManagementInfo?: OperationStepBatchDTO): Promise<void> {
         return runClockOff(this.userData.loginId, this.domain, this, fromGroupManagement, groupManagementInfo).then(result => {
             $log.info("clockOff: ", result);
             if (result.clockedOff) {
