@@ -20,6 +20,7 @@ import { DmCustomDataGetRequestDTO } from "src/sm_client/app/common/dataservice/
 import { EnableCustomDataCaptureRequestDTO } from "src/sm_client/app/common/dataservice/dto/enableCustomDataCaptureRequestDTO.model";
 import { MemoRequestDTO } from "src/sm_client/app/common/dataservice/dto/memoRequestDTO.model";
 import { DmCustomDataSaveRequestDTO } from "src/sm_client/app/common/dataservice/dto/dmCustomDataSaveRequestDTO.model";
+import { PortalRequestDTO } from "../../../common/dataservice/dto/portalRequestDTO.model";
 
 @Injectable({
     providedIn: "root"
@@ -114,5 +115,9 @@ export class DmProcessService {
 
     saveCustomElementDataForDM(request: DmCustomDataSaveRequestDTO) {
         return this.angularDataService.saveCustomElementDataForDM(request).pipe(map(result => result.body));
+    }
+
+    validateDmDocumentReassignmentUser(request: PortalRequestDTO) {
+        return this.angularDataService.validateDmDocumentReassignmentUser(request);
     }
 }

@@ -3,11 +3,11 @@
     <div id="" class="white-bk">
         <div class="row ">
             <div class="col-md-8 col-xs-12">
-                <button class="btn btn-md btn-sm btn-primary ng-binding" [disabled]="(!domain.currentSelectedOperationRecord || relationDataEdited || screenIsViewOnly) || (userData.businessUnit != domain.currentSelectedOperationRecord.businessUnit)" (click)="openCommonCritQueryModal()">{{vari[0].INSERT_MULTIPLE}}</button>
+                <button class="btn btn-md btn-sm btn-primary ng-binding" [disabled]="(!domain.currentSelectedOperationRecord || relationDataEdited || screenIsViewOnly) || (userData.businessUnit != domain.currentSelectedOperationRecord.businessUnit && userData.masterBusinessUnit != domain.currentSelectedOperationRecord.businessUnit)" (click)="openCommonCritQueryModal()">{{vari[0].INSERT_MULTIPLE}}</button>
             </div>
             <div class="col-md-4">
                 <div class="pull-right">
-                    <button class="btn" attr.title="{{vari[0].NEW}}" [disabled]="(!domain.currentSelectedOperationRecord || relationDataEdited || screenIsViewOnly) || (userData.businessUnit != domain.currentSelectedOperationRecord.businessUnit)"
+                    <button class="btn" attr.title="{{vari[0].NEW}}" [disabled]="(!domain.currentSelectedOperationRecord || relationDataEdited || screenIsViewOnly) || (userData.businessUnit != domain.currentSelectedOperationRecord.businessUnit && userData.masterBusinessUnit != domain.currentSelectedOperationRecord.businessUnit)"
                         (click)="addOperationCommonCrit()">
                         <i class="glyphicon glyphicon-plus noMargin"></i>
                     </button>

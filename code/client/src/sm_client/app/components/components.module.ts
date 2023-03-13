@@ -126,6 +126,8 @@ import { CheckInTransactionModule } from "./gageAndTool/process/transactions/che
 import { AssetTransactionModule } from "./codeMaintenance/assetTransaction/assetTransaction.module";
 import { GtTypeModule } from "./codeMaintenance/gtType/gtType.module";
 import { RiMaintenanceModule } from "./riMaintenance/riMaintenance.module";
+
+import { CheckOutTransactionModule } from "./gageAndTool/process/transactions/checkOutTransaction/checkOutTransaction.module";
 import { ReceivingInspectionModule } from "./receivingInspectionAngular/receivingInspection.module";
 
 @NgModule({
@@ -258,7 +260,8 @@ CharManagementModule,
     ConsumableTransactionModule,
     AssetTransactionModule,
     GtTypeModule,
-    RiMaintenanceModule
+    RiMaintenanceModule,
+    CheckOutTransactionModule,
   ],
   entryComponents: []
 })
