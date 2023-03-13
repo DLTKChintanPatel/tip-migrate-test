@@ -2363,7 +2363,9 @@ import { TmClassListResponseDTO } from './dto/tmClassListResponseDTO.model';
 import { UpdatePersonnelToSkillRecordsRequestDTO } from './dto/updatePersonnelToSkillRecordsRequestDTO.model';
 import { UpdatePersonnelToSkillRecordsResponseDTO } from './dto/updatePersonnelToSkillRecordsResponseDTO.model';
 import { CalineClsListDTO } from './dto/calineClsListDTO.model';
-
+import { CaRequestDTO } from './dto/caRequestDTO.model';
+import { CaActionHistoryListResponseDTO } from './dto/caActionHistoryListResponseDTO.model';
+import { CaActionHistoryRequestDTO } from './dto/caActionHistoryRequestDTO.model';
 
 const HTTP = new WeakMap();
 const Q = new WeakMap();
@@ -3078,7 +3080,7 @@ export class AngularDataService {
         return this.doPut<ManufacturerUpdateResponseDTO>('cm/updateSaveManufacturer', params);
     }
 
-        getCaCategoryListByQuery(params: CaCategoryListRequestDTO) {
+    getCaCategoryListByQuery(params: CaCategoryListRequestDTO) {
         return this.doPut<CaCategoryListResponseDTO>('ca/getCaCategoryListByQuery', params).pipe(map(response => response.body));
     }
 
@@ -4769,6 +4771,14 @@ export class AngularDataService {
         return this.doPut<ResponseDTO>('ca/isTaskPlansCompleted', params);
     }
 
+    getCaActionHistoryList(params: CaRequestDTO) {
+        return this.doPut<CaActionHistoryListResponseDTO>('ca/getCaActionHistoryList', params);
+    }
+
+    updateCaActionHistory(params: CaActionHistoryRequestDTO) {
+        return this.doPut<CaActionHistoryListResponseDTO>('ca/updateActionHistory', params);
+    }
+    
     getContractLocationData(params: ContractListRequestDTO) {
         return this.doPut<ContractLocationDataResponseDTO>('ncGeneral/getContractLocationData', params);
     }
