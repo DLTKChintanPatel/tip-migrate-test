@@ -1185,4 +1185,30 @@ public final class EnumTypes {
             return value;
         }
     };
+
+    public static enum MENU_ACCESS_TYPE {
+        NO_ACCESS ("N"),
+        VIEW_ONLY_ACCESS ("V"),
+        EDIT_ACCESS ("E");
+        private final String value;
+
+        private MENU_ACCESS_TYPE(String value) {
+            this.value = value;
+        }
+
+        public String getValue() {
+            return value;
+        }
+
+        public static MENU_ACCESS_TYPE getByStringValue (String stringValue) {
+            MENU_ACCESS_TYPE result = MENU_ACCESS_TYPE.NO_ACCESS;
+            for (MENU_ACCESS_TYPE activity : values()) {
+                if (activity.value.equals(stringValue)) {
+                    result = activity;
+                    break;
+                }
+            }
+            return result;
+        }
+    };
 }

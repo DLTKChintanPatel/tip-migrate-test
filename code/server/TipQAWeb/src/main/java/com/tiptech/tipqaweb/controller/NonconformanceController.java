@@ -54,6 +54,7 @@ import com.tiptech.tipqadatamodel.dto.validationAssignToDataResponseDTO;
 import com.tiptech.tipqadatamodel.dto.NonconformListByWorkorderRequestDTO;
 import com.tiptech.tipqadatamodel.dto.NonconformListByWorkorderResponseDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.ApprovalGroupRequestDTO;
 import com.tiptech.tipqaservices.dto.ApprovalGroupResponseDTO;
 import com.tiptech.tipqaservices.dto.BaseNonconformanceDTO;
@@ -663,9 +664,14 @@ public class NonconformanceController {
         try {
             if (req != null && req.validate() && menuAccessMap != null) {
                 // Unsure if this is the correct Menu Access Item key to use, am unable to view request and response objects for some reason in Chrome in TipWeb branch.
-                if( menuAccessMap.containsKey("NCfrmNcProcess65") && ("E").equals(menuAccessMap.get("NCfrmNcProcess65").getAccessType()) ) {
+                /**
+                 * TODO : Noah - Please review the comment above and address. We have to be sure of the menu access item key.
+                 */
+                if (StringHelper.doesUserHaveAccess(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS,
+                        menuAccessMap.containsKey("NCfrmNcProcess65") ? menuAccessMap.get("NCfrmNcProcess65").getAccessType() : null)) {
                     response = nonconformanceService.createOrUpdateNc(req, false);
                 }
+
             }
         } catch (Exception e) {
             response = new NcCreateAndUpdateRequestDTO();
@@ -674,7 +680,7 @@ public class NonconformanceController {
         }
         return response;
     }
-    
+
     @RequestMapping(value = "/nc/holdOrRelease", method = RequestMethod.PUT)
     public @ResponseBody
     NcHoldOrReleaseRequestDTO holdOrReleaseNc(@RequestBody NcHoldOrReleaseRequestDTO req) {

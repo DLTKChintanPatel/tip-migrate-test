@@ -522,4 +522,35 @@ public final class StringHelper {
         return str;
     }
 
+
+    /**
+     * This utility method will indicate if the menu access map value supports the access Type requested by the caller.
+     * @param accessTypeRequested
+     * @param menuAccessMapValue
+     * @return false if the menu access map does not allow for the requested access else true.
+     */
+    public static boolean doesUserHaveAccess(EnumTypes.MENU_ACCESS_TYPE accessTypeRequested, String menuAccessMapValue) {
+        boolean userHasRequestedAccess = false;
+        if(menuAccessMapValue != null) {
+            EnumTypes.MENU_ACCESS_TYPE menuAccessMapEnumValue = EnumTypes.MENU_ACCESS_TYPE.getByStringValue(menuAccessMapValue);
+            switch (accessTypeRequested) {
+                case EDIT_ACCESS: {
+                    userHasRequestedAccess = EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS.equals(menuAccessMapEnumValue);
+                    break;
+                }
+                case VIEW_ONLY_ACCESS: {
+                    userHasRequestedAccess = EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS.equals(menuAccessMapEnumValue) ||
+                            EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS.equals(menuAccessMapEnumValue);
+                    break;
+                }
+                default: {
+                    userHasRequestedAccess = false;
+                    break;
+                }
+            }
+        }
+
+        return userHasRequestedAccess;
+    }
+
 }
