@@ -30,6 +30,7 @@ import { TipAttachmentBarComponent } from "../tipBasicComponents/tip-attachment-
 import { RskTypeHist } from "../../common/dataservice/domain/rskTypeHist.model";
 import { ReassignRskRequestDTO } from "../../common/dataservice/dto/reassignRskRequestDTO.model";
 import { RskSubscriptionComponent } from "./rskSubscription/rsk-subscription.component";
+import { PortalRequestDTO } from "../../common/dataservice/dto/portalRequestDTO.model";
 
 type ProcessReportOption = {
     reportType?: any;
@@ -661,26 +662,46 @@ export class RiskManagementComponent extends RiskManagementCommonController impl
         if (!isNullOrEmpty(rskRecord.rskWhoResp) && rskRecord.rskWhoResp == newWhoResp) {
             this.showMessageBox("SAME_WHO_RESP_REASSIGN_WARN", MESSAGE_DIALOG_BOX.OK);
         } else if (!isNullOrEmpty(rskRecord.rsksn)) {
-            let params: ReassignRskRequestDTO = {
-                "rsksn":               rskRecord.rsksn,
-                "businessUnit":        rskRecord.businessUnit,
-                "newRskWhoResp":       newWhoResp,
-                "ccLoginId":           ccLoginId ? ccLoginId : "",
-                "reassignCommentText": reassignComntText ? reassignComntText : null,
-                "conditions":          this.getListQueryConditions()
+            let validationParams: PortalRequestDTO = {
+                "businessUnit":               this.userData.businessUnit,
+                "loginId":                    newWhoResp,
+                "supplier":                   rskRecord.rskSupplier,
+                "siteCode":                   rskRecord.siteCode,
+                "activateSupplierBySiteCode": this.userData.activateSupplierBySiteCode,
+                "ccLoginId":                  ccLoginId
             };
-            this.riskManagementService.reassignRskRecord(params).subscribe(data => {
-                if (data.message) {
-                    this.showMessageBox(data.message, MESSAGE_DIALOG_BOX.OK);
-                } else if (data.rskData) {
-                    let message: string = this.getVariMessage('RSK_REASSIGNED_TO') + " " + data.rskData.rskRecord.rskWhoResp;
-                    this.showMessageBox(message, MESSAGE_DIALOG_BOX.OK);
-                    this.domain.setRskData(data.rskData);
-                    this.domain.setSelectedListRow(data.rskData.rskRecord);
-                    this.domain.currentGridResults[this.domain.currentRskRecordIndex] = data.rskData.rskRecord;
-                    this.domain.setHeaderInfo(data.rskData.rskRecord);
+            this.riskManagementService.validateDocumentReassignmentUser(validationParams).subscribe( data => {
+                if ( data?.message ) {
+                    this.warningMessage = data.message;
+                    this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(this.warningMessage), this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.cancelReassignModal();
+                } else if (!data?.valid) {
+                    this.warningMessage = this.vari[0].INVALID_REASSIGNMENT;
+                    this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.cancelReassignModal();
+                } else {
+                    let params: ReassignRskRequestDTO = {
+                        "rsksn":               rskRecord.rsksn,
+                        "businessUnit":        rskRecord.businessUnit,
+                        "newRskWhoResp":       newWhoResp,
+                        "ccLoginId":           ccLoginId ? ccLoginId : "",
+                        "reassignCommentText": reassignComntText ? reassignComntText : null,
+                        "conditions":          this.getListQueryConditions()
+                    };
+                    this.riskManagementService.reassignRskRecord(params).subscribe(data => {
+                        if (data.message) {
+                            this.showMessageBox(data.message, MESSAGE_DIALOG_BOX.OK);
+                        } else if (data.rskData) {
+                            let message: string = this.getVariMessage('RSK_REASSIGNED_TO') + " " + data.rskData.rskRecord.rskWhoResp;
+                            this.showMessageBox(message, MESSAGE_DIALOG_BOX.OK);
+                            this.domain.setRskData(data.rskData);
+                            this.domain.setSelectedListRow(data.rskData.rskRecord);
+                            this.domain.currentGridResults[this.domain.currentRskRecordIndex] = data.rskData.rskRecord;
+                            this.domain.setHeaderInfo(data.rskData.rskRecord);
+                        }
+                        this.cancelReassignModal();
+                    });
                 }
-                this.cancelReassignModal();
             });
         } else {
             this.cancelReassignModal();
