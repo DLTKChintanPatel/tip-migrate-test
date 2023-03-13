@@ -12,6 +12,7 @@ import { GridComponent } from "../../tipBasicComponents/grid/grid.component";
 import { BaseRequestDTO } from "src/sm_client/app/common/dataservice/dto/baseRequestDTO.model";
 import { SaveOrUpdateBusinessUnitRequestDTO } from "src/sm_client/app/common/dataservice/dto/saveOrUpdateBusinessUnitRequestDTO.model";
 import { GtType } from "src/sm_client/app/common/dataservice/domain/gtType.model";
+import { BusinessUnitDTO } from "src/sm_client/app/common/dataservice/dto/businessUnitDTO.model";
 
 
 export class BusinessUnitSetupCommonController extends BaseComponentController {
@@ -95,7 +96,7 @@ export class BusinessUnitSetupCommonController extends BaseComponentController {
         }
     }
 
-    setRecord(record) {
+    setRecord(record: BusinessUnitDTOExt) {
         this.domain.setCurrentRecord(record);
         this.domain.createNewDisable = false;
         this.domain.deleteDisable = false;
@@ -280,7 +281,7 @@ export class BusinessUnitSetupCommonController extends BaseComponentController {
         });
     }
 
-    setCommentTextInReqObj(buObjReq) {
+    setCommentTextInReqObj(buObjReq: BusinessUnitDTOExt) {
         buObjReq.isCommentRevised = this.domain.currentBuRecord.isCommentRevised;
         if (this.domain.currentBuRecord && this.domain.currentBuRecord.isCommentRevised == "T") {
             buObjReq.commentText = this.removeHeadAndBodyTagsFromHTML(this.domain.currentBuRecord.commentText);
@@ -382,7 +383,7 @@ export class BusinessUnitSetupCommonController extends BaseComponentController {
 
    
 
-    removeHeadAndBodyTagsFromHTML ( memoText ) {
+    removeHeadAndBodyTagsFromHTML ( memoText: string ) {
         if (memoText) {
             let htmlText = memoText;
             $log.info( 'Original text :' + htmlText );
@@ -435,7 +436,7 @@ export class BusinessUnitSetupCommonController extends BaseComponentController {
         });
     }
 
-    changeState(event) {
+    changeState(event: any) {
         if (!this.domain.saveDataDisable) {
             event.preventDefault();
             this.tipSharedService.messageDialogBoxAngularService.show(this.getVariMessage('SAVE_DATA_WARNING'), this.enums.MESSAGE_DIALOG_BOX.OK);

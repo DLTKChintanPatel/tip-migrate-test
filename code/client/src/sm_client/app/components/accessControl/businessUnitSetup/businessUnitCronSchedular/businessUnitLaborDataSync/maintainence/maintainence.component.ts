@@ -1,4 +1,4 @@
-import { AfterViewInit, OnInit, OnDestroy, Component, ViewChild } from "@angular/core";
+import { AfterViewInit, OnInit, OnDestroy, Component, ViewChild, ViewChildren, QueryList } from "@angular/core";
 import angular from "angular";
 import { GridComponent } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
@@ -17,7 +17,12 @@ import { GRID_CONTAINERS_GENERIC_NAMES } from "src/sm_client/app/components/comm
 import CustomStore from "devextreme/data/custom_store";
 import { AgentInfoDTO } from "src/sm_client/app/common/dataservice/dto/agentInfoDTO.model";
 import { objectIsEmpty } from "src/sm_client/app/utils/objectUtils";
-import { LoadOptions } from "devextreme/data";
+import { FilterDescriptor, LoadOptions } from "devextreme/data";
+import { GetAgentMaintenanceGridDataRequestDTO } from "src/sm_client/app/common/dataservice/dto/getAgentMaintenanceGridDataRequestDTO.model";
+import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
+import { GetAgentMaintenanceGridGenericDataDTO } from "src/sm_client/app/common/dataservice/dto/getAgentMaintenanceGridGenericDataDTO.model";
+import { SaveAgentGridMaintenanceDataRequestDTO } from "src/sm_client/app/common/dataservice/dto/saveAgentGridMaintenanceDataRequestDTO.model";
+import dxDataGrid from "devextreme/ui/data_grid";
 
 
 @Component({
@@ -47,9 +52,11 @@ export class MaintainenceComponent extends BusinessUnitLaborDataSyncCommonContro
     agentStatSort: any;
     totalCountList: Map<string, number>;
     allSelected: boolean;
-    gridHelper: GridHelper;
+    gridHelperList: GridHelper[];
+    editedNow: boolean;
 
-    @ViewChild(GridComponent) gridComponent: GridComponent;
+    @ViewChildren(GridComponent) gridComponents: QueryList<GridComponent>;
+
 
     constructor(private maintainenceService: MaintainenceService, businessUnitLaborDataSyncService: BusinessUnitLaborDataSyncService,
         public domain: BusinessUnitLaborDataSyncDomain, public businessSetupDomain: BusinessUnitSetupDomain, tipSharedService: TipSharedService) {
@@ -73,14 +80,21 @@ export class MaintainenceComponent extends BusinessUnitLaborDataSyncCommonContro
         this.showTimeoutsRecords = false;
         this.showErrorRecords = true;
         this.basicGridContainerName = GRID_CONTAINERS_GENERIC_NAMES.GRID_AGENT_MAINTENANCE_CONTAINER;
+        this.getAgentGridComponents();
     
     }
     ngAfterViewInit(): void {
-        this.gridHelper = new GridHelper(this.tipSharedService.dataService, "eventViewerEmailRecordGridContainerexternalClockData", 
-        "eventViewerEmailRecordGenericNameexternalClockData", this.gridComponent.getGridInstance());
-        this.getAgentGridComponents();
+        // this.gridHelper = new GridHelper(this.tipSharedService.dataService, "eventViewerEmailRecordGridContainerexternalClockData", 
+        // "eventViewerEmailRecordGenericNameexternalClockData", this.gridComponent.getGridInstance());
+
+        // for(let i =0; i <this.agentGrids.length;i++) {
+        //   let helper =   new GridHelper(this.tipSharedService.dataService, this.gridAgentMaintenanceContainer[this.agentGrids[i].grid], 
+        //   "eventViewerEmailRecordGenericNameexternalClockData", this.gridComponents[i].getGridInstance());
+        //   this.gridHelperList.push(helper);
+        // }
         this.initializeGridPaginatedDataSource();
         this.getAgentMaintenanceGridColumns(this.vari[0]);
+
     }
     ngOnDestroy(): void {
         super.onDestroy();
@@ -160,6 +174,7 @@ export class MaintainenceComponent extends BusinessUnitLaborDataSyncCommonContro
 
     getGridMaintenanceConfig(columns, agent) {
 
+
         let gridConfig = GridComponent.getGridDefaultConfig(this.gridAgentMaintenanceContainer[agent.grid]);
         gridConfig.columns = columns;
         let parentGridIndex = this.agentParentGrids.findIndex(row => row.grid == agent);
@@ -178,6 +193,7 @@ export class MaintainenceComponent extends BusinessUnitLaborDataSyncCommonContro
             "pageSize": 50
         };
         gridConfig.pager = {
+            "visible": true,
             "showPageSizeSelector": true,
             "allowedPageSizes":     [ 50, 100, 200 ],
             "showInfo":             true
@@ -221,17 +237,17 @@ export class MaintainenceComponent extends BusinessUnitLaborDataSyncCommonContro
         gridConfig.onContentReady = (e) => {
             $log.info('onContentReady');
             if (agent === this.agentGrids[0].grid) {
-                // let columnChooserView = e.component.getView("columnChooserView"); // to do
-                // if (!columnChooserView._popupContainer) {
-                //     columnChooserView._initializePopupContainer();
-                //     columnChooserView.render();
-                //     columnChooserView._popupContainer.on("shown", function (f) {
-                //         console.info('colum chooser open event');
-                //         this.initDragging(e.component, this);
-                //     });
-                // } else {
-                //     this.initDragging(e.component, this);
-                // }
+                let columnChooserView = (e.component as any).getView("columnChooserView"); // to do
+                if (!columnChooserView._popupContainer) {
+                    columnChooserView._initializePopupContainer();
+                    columnChooserView.render();
+                    columnChooserView._popupContainer.on("shown", (f) => {
+                        console.info('colum chooser open event');
+                        this.initDragging(e.component);
+                    });
+                } else {
+                    this.initDragging(e.component);
+                }
             }
         };
         if (parentGridIndex === -1) {
@@ -285,19 +301,19 @@ export class MaintainenceComponent extends BusinessUnitLaborDataSyncCommonContro
         }
     }
 
-    saveAgentGridMaintenanceData(fromResend, fromPurge) {
+    saveAgentGridMaintenanceData(fromResend: boolean, fromPurge: boolean) {
         let saveRequest: any = {};
         let toBeSavedOrUpdatedRows = this.getToBeSavedOrUpdatedRows(fromResend, fromPurge);
         if (this.queryData.agentType == "LaborDataSync") {
             saveRequest.externalClockDataList = toBeSavedOrUpdatedRows[0];
         }
-        let params = {
+        let params: SaveAgentGridMaintenanceDataRequestDTO = {
             "savedOrUpdatedObj": saveRequest,
             "agentType":         this.queryData.agentType,
             "businessUnit":      this.queryData.businessUnit
         };
 
-        this.dataService.saveAgentMaintenanceGridData(params).then(data => {
+        this.maintainenceService.saveAgentMaintenanceGridData(params).subscribe(data => {
             let message = data.message;
             if (message) {
                 this.tipSharedService.messageDialogBoxAngularService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -314,14 +330,17 @@ export class MaintainenceComponent extends BusinessUnitLaborDataSyncCommonContro
     }
 
     disableResendSelected() {
+        if(!this.gridComponents) return ;
         let disableFlag = true;
         for (let i = 0; i < this.agentGrids.length; i++) {
+            let container = this.gridAgentMaintenanceContainer[this.agentGrids[i].grid];
             // let dataGrid = getGridInstance(this.gridAgentMaintenanceContainer[this.agentGrids[i].grid]); to do
-            let dataGrid = this.gridComponent.getGridInstance();
+            let dataGrid = this.gridComponents.toArray()[i].getGridInstance();
+           
             let rows = dataGrid ? dataGrid.getSelectedRowsData() : [];
             if (rows && rows.length > 0) {
                 rows.forEach(row => {
-                    if (row.rStatus == 'T') {
+                    if (row.rStatus == 'A') {
                         disableFlag = false;
                     }
                 });
@@ -331,17 +350,20 @@ export class MaintainenceComponent extends BusinessUnitLaborDataSyncCommonContro
             }
         }
         return disableFlag;
+
+    
     }
 
     disablePurgeSelected() {
+        if(!this.gridComponents) return ;
         let disableFlag = true;
         for (let i = 0; i < this.agentGrids.length; i++) {
             // let dataGrid = getGridInstance(this.gridAgentMaintenanceContainer[this.agentGrids[i].grid]); to do
-            let dataGrid = this.gridComponent.getGridInstance();
+            let dataGrid = this.gridComponents.toArray()[i].getGridInstance();
             let rows = dataGrid ? dataGrid.getSelectedRowsData() : [];
             if (rows && rows.length > 0) {
                 rows.forEach(row => {
-                    if (row.rStatus == 'T') {
+                    if (row.rStatus == 'A') {
                         disableFlag = false;
                     }
                 });
@@ -351,9 +373,11 @@ export class MaintainenceComponent extends BusinessUnitLaborDataSyncCommonContro
             }
         }
         return disableFlag;
+
+        
     }
 
-    toggleSwitchToShowRecords(state) {
+    toggleSwitchToShowRecords(state: string) {
         switch (state) {
             case "PENDING":
                 this.showPendingRecords = !this.showPendingRecords;
@@ -392,7 +416,7 @@ export class MaintainenceComponent extends BusinessUnitLaborDataSyncCommonContro
         return null;
     }
 
-    initDragging(gridInstance) {
+    initDragging(gridInstance: dxDataGrid) {
         ($(".dx-treeview-node-container").find('.dx-treeview-node') as any).draggable({
             "cursor": "move",
             "helper": 'clone',
@@ -415,7 +439,7 @@ export class MaintainenceComponent extends BusinessUnitLaborDataSyncCommonContro
             "hoverClass": 'column-chooser-drop-hover',
             "drop":       (event, ui) => {
                 gridInstance.beginUpdate();
-                let columnChooserView = gridInstance.getView("columnChooserView");
+                let columnChooserView = (gridInstance as any).getView("columnChooserView");
                 let visibleColumns = columnChooserView._columnsController._columns;
                 let draggingRowKey = this.getColumnIndex(visibleColumns, ui.draggable.data("itemId"));
                 let targetRowKey = this.getColumnIndex(visibleColumns, $(event.target).data("itemId"));
@@ -438,7 +462,7 @@ export class MaintainenceComponent extends BusinessUnitLaborDataSyncCommonContro
                 visibleColumns[targetIndex].visibleIndex = visibleColumns[targetIndex].visibleIndex + draggingDirection;
                 visibleColumns[draggingIndex].visibleIndex = moveTo.visibleIndex;
                 let allOptions = gridInstance.option();
-                allOptions.customizeColumns(visibleColumns, true);
+                allOptions.customizeColumns(visibleColumns);
                 columnChooserView._updateList(true);
                 gridInstance.option("columns", visibleColumns);
 
@@ -457,7 +481,7 @@ export class MaintainenceComponent extends BusinessUnitLaborDataSyncCommonContro
         }
     }
 
-    processGridData(data) {
+    processGridData(data: GetAgentMaintenanceGridGenericDataDTO) {
         let allTableNames = Object.keys(data);
         let tablesForCurrentAgent = [];
         allTableNames.forEach(element => {
@@ -521,7 +545,7 @@ export class MaintainenceComponent extends BusinessUnitLaborDataSyncCommonContro
                     } else {
                         if ("select" in loadOptions) {
                             // let dataGrid = getGridInstance(this.gridAgentMaintenanceContainer[this.agentParentGrids[i].grid]); to do
-                            let dataGrid = this.gridComponent.getGridInstance()
+                            let dataGrid = this.gridComponents.toArray()[i].getGridInstance();
 
                             if (this.allSelected) {
                                 let keys = dataGrid.getSelectedRowKeys();
@@ -534,12 +558,12 @@ export class MaintainenceComponent extends BusinessUnitLaborDataSyncCommonContro
                         }
                     }
                 },
-                "update": function (key, values) {
+                "update":  (key, values) => {
                     key.isEdited = true;
                     this.editedNow = true;
                     // let dataGrid = getGridInstance(this.gridAgentMaintenanceContainer[this.agentParentGrids[i].grid]); to do
-                    let dataGrid = this.gridComponent.getGridInstance();
-                    this.agentMaintenanceGrid[this.agentParentGrids[i].grid] = dataGrid.getDataSource()._items;
+                    let dataGrid = this.gridComponents.toArray()[i].getGridInstance();
+                    this.agentMaintenanceGrid[this.agentParentGrids[i].grid] = dataGrid.getDataSource().items;
                     let editedIndex = dataGrid.getRowIndexByKey(key);
                     this.editedGridRows[this.agentParentGrids[i].grid] = editedIndex;
                     this.agentMaintenanceGrid[this.agentParentGrids[i].grid][editedIndex] = { ...this.agentMaintenanceGrid[this.agentParentGrids[i].grid][editedIndex],
@@ -550,22 +574,22 @@ export class MaintainenceComponent extends BusinessUnitLaborDataSyncCommonContro
         }
     }
 
-    getPaginatedAgentMaintenanceGridData(paginateParams) {
-        let params = {
+    getPaginatedAgentMaintenanceGridData(paginateParams: any) {
+        let params: GetAgentMaintenanceGridDataRequestDTO = {
             ...paginateParams,
             "agentType":        this.queryData ? this.queryData.agentType : "",
             "filteredStatuses": this.getFilteredStatuses(),
             "boundType":        this.boundType,
             "businessUnit":     this.queryData.businessUnit
         };
-        return this.dataService.getAgentMaintenanceGridData(params).then(data => {
+        return firstValueFrom(this.maintainenceService.getAgentMaintenanceGridData(params)).then(data => {
             let message = data.message;
             if (message) {
                 this.tipSharedService.messageDialogBoxAngularService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
-                return {
+                return Promise.resolve({
                     "data":       [],
                     "totalCount": 0
-                };
+                });
             } else {
                 if (data.gridData) {
                     this.editedGridRows.clear();
@@ -584,16 +608,16 @@ export class MaintainenceComponent extends BusinessUnitLaborDataSyncCommonContro
                         }
                         this.agentStatSort = null;
                     }
-                    return {
+                    return Promise.resolve({
                         "data":       dataSource,
                         "totalCount": data.totalCount
-                    };
+                    });
                 }
             }
         });
     }
 
-    distributePaginatedAgentGridData(agentGridData) {
+    distributePaginatedAgentGridData(agentGridData: GetAgentMaintenanceGridGenericDataDTO) {
         switch (this.queryData.agentType) {
             case "LaborDataSync":
                 this.agentMaintenanceGrid[this.agentGrids[0].grid] = agentGridData.externalClockDataList ? agentGridData.externalClockDataList : [];
@@ -604,9 +628,8 @@ export class MaintainenceComponent extends BusinessUnitLaborDataSyncCommonContro
         return [];
     }
 
-    prepareFilterOptionsList(gridFilters, filterOptionsList, agentGrid) {
-        // let dataGrid = getGridInstance(this.gridAgentMaintenanceContainer[agentGrid]); // to do
-        let dataGrid = this.gridComponent.getGridInstance();
+    prepareFilterOptionsList(gridFilters: FilterDescriptor | Array<FilterDescriptor>, filterOptionsList: any, agentGrid: string) {
+        let dataGrid = this.gridComponents.toArray()[0].getGridInstance();
         if (gridFilters[0] === "!") {
             if (gridFilters[1][1] === "or") {
                 for (let i = 0; i < gridFilters[1].length; i = i + 2) {
@@ -652,7 +675,7 @@ export class MaintainenceComponent extends BusinessUnitLaborDataSyncCommonContro
         }
     }
 
-    addFilterValue(filterOption, value) {
+    addFilterValue(filterOption: any, value: any) {
         switch (filterOption.filterDataType) {
             case "string":
                 filterOption.stringValues = filterOption.stringValues ? filterOption.stringValues : [];
@@ -672,7 +695,7 @@ export class MaintainenceComponent extends BusinessUnitLaborDataSyncCommonContro
     refreshGrids() {
         for (let i = 0; i < this.agentParentGrids.length; i++) {
             // $("#" + this.gridAgentMaintenanceContainer[this.agentParentGrids[i].grid]).dxDataGrid('instance').refresh(); // to do
-            this.gridComponent.getGridInstance().refresh();
+            this.gridComponents.toArray()[i].getGridInstance().refresh();
         }
     }
 
@@ -730,11 +753,11 @@ export class MaintainenceComponent extends BusinessUnitLaborDataSyncCommonContro
         return filteredStatuses;
     }
 
-    getToBeSavedOrUpdatedRows(fromResend, fromPurge) {
+    getToBeSavedOrUpdatedRows(fromResend: boolean, fromPurge: boolean) {
         let toBeSavedOrUpdatedRows = [];
         for (let i = 0; i < this.agentGrids.length; i++) {
             // let dataGrid = getGridInstance(this.gridAgentMaintenanceContainer[this.agentGrids[i].grid]); // tod do
-            let dataGrid = this.gridComponent.getGridInstance();
+            let dataGrid = this.gridComponents.toArray()[i].getGridInstance();
             let rows = dataGrid.getSelectedRowsData();
             let editedRows = this.agentMaintenanceGrid[this.agentGrids[i].grid].filter(row => row.isEdited);
             let rowsToValidate = (fromResend || fromPurge) ? rows : editedRows;

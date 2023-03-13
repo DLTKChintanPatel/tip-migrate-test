@@ -31,7 +31,7 @@ export class BusinessUnitSetupDetailsComponent extends BusinessUnitSetupCommonCo
     @ViewChild("commentsAttachment") homeScreenAttachmentmentComponent: TipAttachmentBarComponent;
     @ViewChild("commentsHtmlEditor") htmlEditorComponent: DxHtmlEditorComponent;
 
-    constructor(private businessUnitSetupDetailsService: BusinessUnitSetupDetailsService, domain: 
+    constructor(private businessUnitSetupDetailsService: BusinessUnitSetupDetailsService, public domain: 
         BusinessUnitSetupDomain, tipSharedService: TipSharedService, businessUnitSetupService: BusinessUnitSetupService) {
         super("businessUnitSetupDetails", domain, tipSharedService,businessUnitSetupService);
     }
@@ -62,6 +62,7 @@ export class BusinessUnitSetupDetailsComponent extends BusinessUnitSetupCommonCo
     ngAfterViewInit(): void {
         this.setEditorConfig();
         this.initAttachmentBars();
+        this.loadData();
     }
 
     ngOnDestroy(): void {
@@ -70,11 +71,11 @@ export class BusinessUnitSetupDetailsComponent extends BusinessUnitSetupCommonCo
 
     onConstructor(): void {
         super.activate();
+        this.commentsText = "";
         this.allowedFileTypes = [ "PNG", "BMP", "GIF" ];
         this.agentServersToRemove = [];
         this.loadAllTimeZoneList();
-        this.loadData();
-     
+      
     }
 
 
@@ -121,6 +122,7 @@ export class BusinessUnitSetupDetailsComponent extends BusinessUnitSetupCommonCo
     }
 
     getCommentText(): void {
+  
         if (this.domain.currentBuRecord && this.domain.currentBuRecord) {
             let memoRequestDto: MemoRequestDTO = {
                 "moduleType":   "AC",

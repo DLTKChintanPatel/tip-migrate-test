@@ -150,6 +150,7 @@ export class AgentLogComponent extends BusinessUnitDpmResultsCommonController im
             "pageSize": 100
         };
         gridConfig.pager = {
+            "visible": true,
             "showPageSizeSelector": true,
             "allowedPageSizes":     [ 100, 300, 500, 1000, 3000 ],
             "showInfo":             true

@@ -9,7 +9,7 @@ import { ResendErroredEmailRequest } from "src/sm_client/app/common/dataservice/
 import { UpdateAgentStatusViewRequestDTO } from "src/sm_client/app/common/dataservice/dto/updateAgentStatusViewRequestDTO.model";
 import { CleanUpEvents, StateTransitionInfo } from "src/sm_client/app/components/baseComponent.controller";
 import { GRID_CONTAINERS_GENERIC_NAMES } from "src/sm_client/app/components/common/enums-angular";
-import { LoginIdFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.component";
+import { LoginIdFindFormComponent, LoginIdFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.component";
 import { GridComponent } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
 import { TipGridConfig } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 import { GridHelper } from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
@@ -241,7 +241,7 @@ implements OnInit, AfterViewInit, OnDestroy {
         })
     }
 
-    loginIdFindFormGridClickOK(rows) {
+    loginIdFindFormGridClickOK(rows: LoginIdFindFormEvent) {
       
         this.TEmailOptions.AdminLoginId = rows[0].loginId;
         this.valueChanged();

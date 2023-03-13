@@ -7,11 +7,11 @@ import { GSetupDTO } from "src/sm_client/app/common/dataservice/dto/gSetupDTO.mo
 import { TimeZoneInfo } from "src/sm_client/app/common/dataservice/dto/timeZoneInfo.model";
 import { TipAttachmentBarComponent } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 
-
+type businessUnitSetupEvent = "RECORD_SAVED" | "CANCEL_DATA" | "RECORD_CHANGED";
 @Injectable({
     providedIn: 'root'
 })
-export class BusinessUnitSetupDomain extends EventQueueService<any,any> implements DomainInterface {
+export class BusinessUnitSetupDomain extends EventQueueService<businessUnitSetupEvent,any> implements DomainInterface {
 
    showBuHistory: boolean;
    currentBuMaxRev: number;

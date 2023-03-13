@@ -49,15 +49,14 @@
     <div class="row">
         <!-- ng-class="{'col-xs-12 col-sm-12 col-md-12': element.width == null}" -->
 
-        <div class="col-xs-12" *ngFor="let agent of agentGrids">  
+        <div class="col-xs-12" *ngFor="let agent of agentGrids; let i = index;">  
             <label style="margin-top: 10px;">{{gridLabel[agent.grid]}}</label>
             <div>
                 <tip-grid-angular
-                [gridContainer]="'eventViewerEmailRecordGridContainerexternalClockData'"
+                [gridContainer]="gridAgentMaintenanceContainer[agent.grid]"
                 [gridConfig]="gridAgentMaintenanceConfig[agent.grid]"
-                [results]="agentMaintenanceGrid[agent.grid]"
-                [lang]="vari[0]"
-                [gridHelper]="gridHelper" 
+                [results]="paginatedGridDataSource[agent.grid]"
+                [lang]="vari[0]" 
                 [stateGenericName]="'eventViewerEmailRecordGenericNameexternalClockData'" 
                 >
                 </tip-grid-angular>
