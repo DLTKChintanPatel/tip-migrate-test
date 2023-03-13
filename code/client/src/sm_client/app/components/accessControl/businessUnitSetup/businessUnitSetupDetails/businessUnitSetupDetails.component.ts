@@ -12,6 +12,7 @@ import { BusinessUnitSetupService } from "../businessUnitSetup.service";
 import { BusinessUnitSetupCommonController } from "../businessUnitSetupCommon.controller";
 import { BusinessUnitSetupDetailsService } from "./businessUnitSetupDetails.service";
 import $log from 'hlog';
+import { DomSanitizer } from "@angular/platform-browser";
 
 const TRANSPARENT_IMAGE = "R0lGODlhAQABAPAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw==";
 var inputElem = null;
@@ -32,7 +33,8 @@ export class BusinessUnitSetupDetailsComponent extends BusinessUnitSetupCommonCo
     @ViewChild("commentsHtmlEditor") htmlEditorComponent: DxHtmlEditorComponent;
 
     constructor(private businessUnitSetupDetailsService: BusinessUnitSetupDetailsService, public domain: 
-        BusinessUnitSetupDomain, tipSharedService: TipSharedService, businessUnitSetupService: BusinessUnitSetupService) {
+        BusinessUnitSetupDomain, tipSharedService: TipSharedService, businessUnitSetupService: BusinessUnitSetupService,
+        public domSanitizer: DomSanitizer) {
         super("businessUnitSetupDetails", domain, tipSharedService,businessUnitSetupService);
     }
 
@@ -174,8 +176,6 @@ export class BusinessUnitSetupDetailsComponent extends BusinessUnitSetupCommonCo
         if ( inputElem == null ) {
             inputElem = document.createElement( "INPUT" );
             inputElem.setAttribute( "type", "file" );
-            inputElem.setAttribute( "[(ngModel)]", "file" );
-            inputElem.setAttribute( "(ngModelChange)", "convertFile()" );
 
             inputElem.addEventListener( 'change', ( evt ) => {
                 var selectedFiles = evt.target.files;
@@ -276,7 +276,8 @@ export class BusinessUnitSetupDetailsComponent extends BusinessUnitSetupCommonCo
 
     getImageHeader(): string {
          
-         let img = `data:image/*;base64,${this.domain.buHeaderImage};`;
+         let img: any = `data:image/*;base64,${this.domain.buHeaderImage}`;
+         img = this.domSanitizer.bypassSecurityTrustResourceUrl(img)
          return img;
 
     }
