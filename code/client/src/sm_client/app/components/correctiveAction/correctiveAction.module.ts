@@ -20,6 +20,7 @@ import { TipAttachmentBarModule } from "../tipBasicComponents/tip-attachment-bar
 import { CaCauseCorrectiveActionModule } from "./caCauseCorrectiveAction/caCauseCorrectiveAction.module";
 import { CaApprovalsModule } from "./caApprovals/caApprovals.module";
 import { CaFollowUpModule } from "./caFollowUp/caFollowUp.module";
+import { CaClosureModule } from "./caClosure/caClosure.module";
 
 @NgModule({
     imports: [
@@ -42,6 +43,7 @@ import { CaFollowUpModule } from "./caFollowUp/caFollowUp.module";
         CaCauseCorrectiveActionModule,
         CaApprovalsModule,
         CaFollowUpModule,
+        CaClosureModule,
         UIRouterModule.forChild({
             states: [
                 correctiveActionState

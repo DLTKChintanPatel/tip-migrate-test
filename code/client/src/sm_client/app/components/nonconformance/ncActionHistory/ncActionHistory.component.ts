@@ -139,7 +139,7 @@ export class NcActionHistoryComponent extends NonconformanceCommonController imp
             "enabled": false
         };
         gridConfig.scrolling = {
-            "mode": "virtual"
+            "mode": "standard"
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {

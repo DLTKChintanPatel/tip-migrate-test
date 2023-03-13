@@ -1,5 +1,5 @@
 import { Component, OnInit, OnDestroy, ViewChild } from "@angular/core";
-import { any, UIRouter } from "@uirouter/core";
+import { UIRouter } from "@uirouter/core";
 import lodash from "lodash";
 import DataService from "src/sm_client/app/common/dataservice/dataService";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
@@ -30,8 +30,7 @@ import { IpCommCritHist } from "src/sm_client/app/common/dataservice/domain/ipCo
 import dxHtmlEditor from "devextreme/ui/html_editor";
 import { GtToolFamilyResponseDTO } from "src/sm_client/app/common/dataservice/dto/gtToolFamilyResponseDTO.model";
 import { ValueChangedEvent } from "devextreme/ui/text_box";
-import { CustomElementDTO } from "src/sm_client/app/common/dataservice/dto/customElementDTO.model";
-import dxDataGrid from "devextreme/ui/data_grid";
+import { dateToFrmtDate } from "src/sm_client/app/utils/dateUtils";
 
 
 
@@ -131,6 +130,7 @@ export class IpCommonCriteriaDetail extends IpCommonCriteriaController implement
     @ViewChild("dmTemplateAttachment") dmTemplateAttachmentBar: TipAttachmentBarComponent;
     @ViewChild("visibleAttachment") visibleAttachmentBar: TipAttachmentBarComponent;
     @ViewChild("auditTrailAttachment") auditTrailAttachmentBar: TipAttachmentBarComponent;
+    @ViewChild("memoTextContainer") memoTextHtmlEditorComponent: DxHtmlEditorComponent;
 
     assetNumberFindForm = new LazyLoadedChildHelper<AssetNumberFindFormComponent>();
     @ViewChild(AssetNumberFindFormComponent) set assetNumberFindFormInit(element: AssetNumberFindFormComponent) {
@@ -225,6 +225,7 @@ export class IpCommonCriteriaDetail extends IpCommonCriteriaController implement
 
         this.initAttachmentBars();
         this.setEditorConfig();
+        this.setAuditEditorConfig();
     }
 
 
@@ -333,9 +334,10 @@ export class IpCommonCriteriaDetail extends IpCommonCriteriaController implement
             { "label": "P - Product", "value": "P" }
         ];
         this.critRecord = !this.objectIsEmpty(this.ipCommonCriteriaDomain.modifiedCritRecord) ? lodash.cloneDeep( this.ipCommonCriteriaDomain.modifiedCritRecord ) : lodash.cloneDeep( this.ipCommonCriteriaDomain.selectedListRow );
-        if ( this.critRecord && !this.objectIsEmpty(this.critRecord) ) {
+        if ( this.critRecord.ipCommCritPk ) {
             this.critRecord.specMin = this.convertToDecimalPlaces( this.critRecord.specMin );
             this.critRecord.specMax = this.convertToDecimalPlaces( this.critRecord.specMax );
+            this.critRecord.critDate = dateToFrmtDate( this.critRecord.critDate );
             this.critRecord.bilateralTolerance = this.convertToDecimalPlaces( this.critRecord.bilateralTolerance );
             this.critRecord.bilateralTolerance = this.convertToDecimalPlaces( this.critRecord.bilateralTolerance );
             this.critRecord.target = this.convertToDecimalPlaces( this.critRecord.target );
@@ -1100,8 +1102,8 @@ export class IpCommonCriteriaDetail extends IpCommonCriteriaController implement
     calculateToleranceFieldValues () {
         if ( !this.dataLoading ) {
             if ( this.critRecord.toleranceType == "B" && this.critRecord.target != null ) {
-                this.critRecord.specMin = parseFloat( this.critRecord.target ) - parseFloat( this.critRecord.bilateralTolerance );
-                this.critRecord.specMax = parseFloat( this.critRecord.target ) + parseFloat( this.critRecord.bilateralTolerance );
+                this.critRecord.specMin = Number( this.critRecord.target ) - Number( this.critRecord.bilateralTolerance );
+                this.critRecord.specMax = Number( this.critRecord.target ) + Number( this.critRecord.bilateralTolerance );
                 this.critRecord.specMin = this.convertToDecimalPlaces( this.critRecord.specMin );
                 this.critRecord.specMax = this.convertToDecimalPlaces( this.critRecord.specMax );
                 this.critRecord.bilateralTolerance = this.convertToDecimalPlaces( this.critRecord.bilateralTolerance );
@@ -1109,8 +1111,8 @@ export class IpCommonCriteriaDetail extends IpCommonCriteriaController implement
                 this.critRecord.target = this.convertToDecimalPlaces( this.critRecord.target );
             }
             if ( this.critRecord.toleranceType == "U" && this.critRecord.target != null ) {
-                this.critRecord.specMin = parseFloat( this.critRecord.target ) - parseFloat( this.critRecord.negativeTolerance );
-                this.critRecord.specMax = parseFloat( this.critRecord.target ) + parseFloat( this.critRecord.positiveTolerance );
+                this.critRecord.specMin = Number( this.critRecord.target ) - Number( this.critRecord.negativeTolerance );
+                this.critRecord.specMax = Number( this.critRecord.target ) + Number( this.critRecord.positiveTolerance );
                 this.critRecord.specMin = this.convertToDecimalPlaces( this.critRecord.specMin );
                 this.critRecord.specMax = this.convertToDecimalPlaces( this.critRecord.specMax );
                 this.critRecord.negativeTolerance = this.convertToDecimalPlaces( this.critRecord.negativeTolerance );
@@ -1131,20 +1133,17 @@ export class IpCommonCriteriaDetail extends IpCommonCriteriaController implement
         }
     }
 
-
-    convertToDecimalPlaces ( fieldValue?: number ) {
-
-        let precision = this.critRecord.minimumDecimalPrecision ? this.critRecord.minimumDecimalPrecision : 0;
-        let newValue = fieldValue ? fieldValue.toString() : "";
-        if (fieldValue !== null && fieldValue !== undefined && !isNaN(fieldValue) &&  precision > 0) {
+    convertToDecimalPlaces(fieldValue: number): number {
+        let precision: number = this.critRecord.minimumDecimalPrecision  ? this.critRecord.minimumDecimalPrecision  : 0;
+        let newValue: number = fieldValue;
+        if (fieldValue !== null && fieldValue !== undefined && !isNaN(fieldValue) && precision > 0) {
             let power = Math.pow(10, precision);
-            //fieldValue = parseFloat(fieldValue).toFixed(this.critRecord.minimumDecimalPrecision);
-            newValue = (Math.round(parseFloat(newValue) * power) / power).toFixed(precision);
-        } else if (fieldValue !== null && fieldValue !== undefined && !isNaN(fieldValue) &&  precision == 0) {
+            newValue = Number( (Math.round(newValue * power) / power).toFixed(precision) );
+        } else if (fieldValue !== null && fieldValue !== undefined && !isNaN(fieldValue) && precision == 0) {
             let power = Math.pow(10, 6);
-            newValue = (Math.round(parseFloat(newValue) * power) / power).toFixed(6);
+            newValue = Number((Math.round(newValue * power) / power).toFixed(6));
         }
-        return Number(newValue);
+        return newValue;
     }
 
     isPlanCodeSpecial () {
@@ -1211,7 +1210,7 @@ export class IpCommonCriteriaDetail extends IpCommonCriteriaController implement
             $log.info( 'onContentReady', e );
             superOnContentReady( e );
             if (this.ipCommonCriteriaHistoryList && this.ipCommonCriteriaHistoryList.length > 0) {
-                e.component.selectRowsByIndexes([]);
+                e.component.selectRowsByIndexes([0]);
                 this.currentCommCritHistRecord = this.ipCommonCriteriaHistoryList[0];
                 this.getMemoTextHistForCommCrit();
             }
@@ -1603,6 +1602,10 @@ export class IpCommonCriteriaDetail extends IpCommonCriteriaController implement
         setHtmlConfigToComponent(this.commentsHtmlEditorComponent, editorConfig);
     }
 
+	setAuditEditorConfig() {
+        let editorConfig = getDefaultHtmlEditorConfig();
+        setHtmlConfigToComponent(this.memoTextHtmlEditorComponent, editorConfig);
+    }
 
     changeExpand() {
         this.expanded = this.expanded ? false : true;

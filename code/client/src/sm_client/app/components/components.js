@@ -61,11 +61,10 @@ import './receivingInspection/riReports/riWarning/riWarning.state';
 import './auditAdministration/commodityToCommonCrit/amCommodityToCommonRelation';
 import './riAdministration/riFai/riFai.js';
 // import './riAdministration/riCommonCriteria/riCommonCriteria';
-import './riMaintenance/riMaintenance';
+// import './riMaintenance/riMaintenance';
 // import './codeMaintenance/approvalGroup1/approvalGroup';
 // import './codeMaintenance/dmType/dmType';
 import './trainingManagement/trainingManagement';
-import './trainingManagement/tmProcess/tmClassScheduling/tmClassScheduling';
 // import './trainingManagement/tmProcess/tmSkillLevel/tmSkillLevel';
 import './trainingManagement/tmProcess/tmPersonnelToSkillRelation/tmPersonnelToSkillRelation';
 import './auditAdministration/amCommonCriteria/amCommonCriteria';
@@ -110,7 +109,7 @@ import './codeMaintenance/gtMaster/gtMaster';
 import './codeMaintenance/gtTransaction/gtTransaction';
 import './codeMaintenance/gtInTransaction/gtInTransaction';
 // import checkInTransaction from './gageAndTool/process/transactions/checkInTransaction/checkInTransaction';
-import checkOutTransaction from './gageAndTool/process/transactions/checkOutTransaction/checkOutTransaction';
+// import checkOutTransaction from './gageAndTool/process/transactions/checkOutTransaction/checkOutTransaction';
 //import './codeMaintenance/assetTransaction/assetTransaction';
 //import './codeMaintenance/issuetoUpdate/issuetoUpdate';
 // import './complaintHandling/chAdministration/chModuleSetup/chLetterType/chLetterType';
@@ -263,13 +262,12 @@ export default angular.module('app.components', [
     'app.gttransaction',
     'app.gtintransaction',
     // checkInTransaction.name,
-    checkOutTransaction.name,
+    // checkOutTransaction.name,
     //'app.assettransaction',
     //'app.issuetoupdate',
-    'app.rimaintenance',
+    // 'app.rimaintenance',
     // 'app.chlettertype',
     // 'app.chreports',
-    'app.tmclassscheduling',
     // 'app.tmskilllevel',
     'app.tmpersonneltoskillrelation',
     // chEscalation.name,

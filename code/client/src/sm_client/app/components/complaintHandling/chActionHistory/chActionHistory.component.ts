@@ -164,7 +164,7 @@ export class ChActionHistoryComponent extends ComplaintHandlingCommonController 
             "enabled": false
         };
         gridConfig.scrolling = {
-            "mode": "virtual"
+            "mode": "standard"
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );

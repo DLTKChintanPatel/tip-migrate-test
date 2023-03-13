@@ -202,6 +202,10 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
     PREVENTION_CONTROL_LIST_GRID_CONTAINER = 'preventionControlListGridContainer',
     PREVENTION_CONTROL_LIST_GENERIC_NAME = 'preventionControlListGenericName',
 
+   //FME Action Grid
+   FME_ACTION_HISTORY_GRID_CONTAINER = "fmeActionHistoryGridContainer",
+   FME_ACTION_HISTORY_GENERIC_NAME = "fmeActionHistoryGenericName",
+
     // CH -> Environment List Grid
     ENVIRONMENT_GRID_CONTAINER = 'environmentGridContainer',
     ENVIRONMENT_GRID_GENERIC_NAME = 'environmentGridGenericName',
@@ -1328,6 +1332,15 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   GT_TYPE_LIST_GRID_GENERIC_NAME = "gtTypeListGridGenericName",
   GT_TYPE_HISTORY_LIST_GRID_CONTAINER = "gtTypeHistoryListGridContainer",
   GT_TYPE_HISTORY_LIST_GRID_GENERIC_NAME = "gtTypeHistoryListGridGenericName",
+  
+   // GT -> Transaction In (Tree List)
+  GT_IN_FROM_CUSTOMER_TREE_LIST_CONTAINER = "gtInFromCustomerTreeListContainer",
+  GT_IN_FROM_SUPPLIER_TREE_LIST_CONTAINER = "gtInFromSupplierTreeListContainer",
+  GT_IN_TRANSFER_IN_TREE_LIST_CONTAINER = "gtInTransferInTreeListContainer",
+  GT_IN_BY_EMPLOYEE_TREE_LIST_CONTAINER = "gtInByEmployeeTreeListContainer",
+  GT_OUT_BY_EMPLOYEE_TREE_LIST_CONTAINER = "gtOutByEmployeeTreeListContainer",
+  GT_OUT_TO_SUPPLIER_TREE_LIST_CONTAINER = "gtOutToSupplierTreeListContainer",
+  GT_OUT_TO_CUSTOMER_TREE_LIST_CONTAINER = "gtOutToCustomerTreeListContainer",
 
   //Security Group Maintenance
   AC_SECURITY_GROUP_GRID_CONTAINER = "acSecurityGroupGridContainer",
@@ -1348,6 +1361,15 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   // RSK Action History
   RSK_ACTION_HISTORY_GRID_CONTAINER = "rskActionHistoryGridContainer",
   RSK_ACTION_HISTORY_GENERIC_NAME = "rskActionHistoryGenericName",
+
+  //TM > Class Scheduling
+  TM_TRAINING_CLASS_LIST_GRID_CONTAINER = "tmTrainingClassListGridContainer",
+  TM_TRAINING_CLASS_LIST_GENERIC_NAME = "tmTrainingClassListGenericName",
+  TM_TRAINING_CLASS_AUDIT_GRID_CONTAINER = "tmTrainingClassAuditGridContainer",
+  TM_TRAINING_CLASS_AUDIT_GENERIC_NAME = "tmTrainingClassAuditGenericName",
+  TM_CLASS_SCHEDULING_LIST_GRID_CONTAINER = "tmClassSchedulingListGridContainer",
+  TM_CLASS_SCHEDULING_LIST_GENERIC_NAME = "tmClassSchedulingListGenericName",
+
 }
 
 export enum FIND_FORM_USE_CASES {

@@ -566,6 +566,7 @@ class SfeListController extends ShopFloorExecutionController {
                                 }
                             }
                             self.domain.current.showRouteOperations = data.value;
+                            self.saveSessionVars();
                             self.refreshData();
                         }
                     }
@@ -604,6 +605,7 @@ class SfeListController extends ShopFloorExecutionController {
     executeQuery(params) {
         let queryType = this.domain.getQueryType();
         this.domain.current.lastQuery = params;
+        this.domain.current.gridData = [];
         if (queryType === 'SFE_WO') {
             this.domain.infoWORoute.lastQuery = params;
         }

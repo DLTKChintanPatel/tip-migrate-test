@@ -122,6 +122,9 @@ import { ConsumableTransactionModule } from "./gageAndTool/process/transactions/
 import { CheckInTransactionModule } from "./gageAndTool/process/transactions/checkInTransaction/checkInTransaction.module";
 import { AssetTransactionModule } from "./codeMaintenance/assetTransaction/assetTransaction.module";
 import { GtTypeModule } from "./codeMaintenance/gtType/gtType.module";
+import { RiMaintenanceModule } from "./riMaintenance/riMaintenance.module";
+
+import { CheckOutTransactionModule } from "./gageAndTool/process/transactions/checkOutTransaction/checkOutTransaction.module";
 import { RskTypeModule } from "./riskManagement/rskAdministration/rskModuleSetup/rskType/rskType.module";
 
 @NgModule({
@@ -255,6 +258,8 @@ CharManagementModule,
     AssetTransactionModule,
     RskTypeModule,
     GtTypeModule,
+    RiMaintenanceModule,
+    CheckOutTransactionModule,
   ],
   entryComponents: []
 })
