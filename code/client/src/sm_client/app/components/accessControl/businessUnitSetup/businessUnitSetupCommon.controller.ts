@@ -202,7 +202,7 @@ export class BusinessUnitSetupCommonController extends BaseComponentController {
 
     // save data
     saveData() {
-        if (!this.domain.currentBuRecord.businessUnit || this.domain.currentBuRecord.businessUnit.length < 3) {
+        if (!this.domain.currentBuRecord.businessUnit || (this.domain.newRec && this.domain.currentBuRecord.businessUnit.length < 3)) {
             this.tipSharedService.messageDialogBoxAngularService.show(this.vari[0].PLEASE_ENTER_VALID_BUSINESS_UNIT, this.enums.MESSAGE_DIALOG_BOX.OK);
             return;
         }
@@ -271,6 +271,7 @@ export class BusinessUnitSetupCommonController extends BaseComponentController {
                         this.domain.createNewDisable = false;
                         this.domain.deleteDisable = false;
                         this.domain.saveDataDisable = true;
+                        this.domain.newRec = false;
                         this.domain.newGtType = null;
                         this.domain.newGtTypeBusUnit = null;
                         this.alreadyEnabledWarehouseItemRel = this.domain.currentBuRecord.enableWarehouseItemRel === 'T';

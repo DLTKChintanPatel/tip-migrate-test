@@ -6,7 +6,7 @@ import { FindFormButtonRowModule } from "../findForm/findFormButtonRow/findFormB
 import { AuditFindFormComponent } from "./auditFindForm.component";
 import { FindFormGridModule } from "../findForm/findFormGrid/findFormGrid.module";
 
-import { LocationFindFormModule } from '../locationFindForm/LocationFindForm.module';
+import { LocationFindFormModule } from '../locationFindForm/locationFindForm.module';
 import { FactoryFindFormModule } from '../factoryFindForm/factoryFindForm.module';
 import { CustomerFindFormModule } from '../customerFindForm/customerFindForm.module';
 import { ProgramFindFormModule } from '../programFindForm/programFindForm.module';

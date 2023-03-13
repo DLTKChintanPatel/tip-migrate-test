@@ -18,6 +18,7 @@ import { MESSAGE_DIALOG_BOX } from '../common/enums-angular';
 import MessageDialogBoxService from '../messageDialogBox/messageDialogBox.service';
 import { CharManagementCommonController } from './charManagementCommon.controller';
 import * as Tesseract from 'tesseract.js'
+import { isNullOrEmptyString } from '../../utils/objectUtils';
 
 @Component({
 	selector: 'char-management',
@@ -33,6 +34,7 @@ export class CharManagement extends CharManagementCommonController implements On
     uiRouter: UIRouter;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
     fromModule: string;
+    usedIp: boolean = false;
    
     @ViewChild(OperationFindFormComponent) set operationFindFormInit(element: OperationFindFormComponent) {
         this.domain.operationFindForm.componentSetter(element);
@@ -110,24 +112,43 @@ export class CharManagement extends CharManagementCommonController implements On
         super.activate();
     }
 
-    createTesseractWorker() {
-        let self = this;
-        this.charManagementService.getServerIpAddress().subscribe(data => {
-            self.domain.tesseractWorker = Tesseract.createWorker({
-                "workerPath": data + '/TipQAWeb/views/scripts/worker.min.js',
-                "corePath":   data + '/TipQAWeb/views/scripts/tesseract-core.wasm.js',
-                "langPath":   data + '/TipQAWeb/views/scripts',
-                "gzip":       false,
-                "logger":     m => console.log(m)
+    getIpAndCreateTesseractWorker()  {
+        if (!this.usedIp) {
+            this.charManagementService.getServerIpAddress().subscribe(data => {
+                this.usedIp = true;
+                if (data) {
+                    this.createTesseractWorker(data);
+                }
             });
+        } else {
+            this.messageDialogBoxService.show("Language loading failed for tesseract. Characteristic Management Scanning will not work properly.", this.enums.MESSAGE_DIALOG_BOX.OK);
+        }
+    }
 
-            (async () => {
-                this.showLoadPanel();
-                await self.domain.tesseractWorker.load();
-                await self.domain.tesseractWorker.loadLanguage('gdt_model_17');
-                await self.domain.tesseractWorker.initialize('gdt_model_17');
-                this.hideLoadPanel();
-            })();
+    createTesseractWorker(data?: any) {
+        let url = data ? data : window.location.href.substring(0, window.location.href.indexOf('/TipQAWeb'));
+        if (isNullOrEmptyString(url)) {
+            this.getIpAndCreateTesseractWorker();
+            return;
+        }
+        this.domain.tesseractWorker = Tesseract.createWorker({
+            "workerPath": url + '/TipQAWeb/views/scripts/worker.min.js',
+            "corePath":   url + '/TipQAWeb/views/scripts/tesseract-core.wasm.js',
+            "langPath":   url + '/TipQAWeb/views/scripts',
+            "gzip":       false,
+            "logger":     m => console.log(m)
         });
+
+        (async () => {
+            this.showLoadPanel();
+            try {
+                await this.domain.tesseractWorker.load();
+                await this.domain.tesseractWorker.loadLanguage('gdt_model_17');
+                await this.domain.tesseractWorker.initialize('gdt_model_17');
+            }  catch (err) {
+                this.getIpAndCreateTesseractWorker();
+            }
+            this.hideLoadPanel();
+        })();
     }
 }

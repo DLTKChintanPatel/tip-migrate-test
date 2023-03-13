@@ -45,7 +45,7 @@ export interface Correct extends BaseInterface {
     caReinAcc?: number;
     caReinDiscr?: number;
     caFlwOk?: string;
-    caFlwDate?: string;
+    caFlwDate?: string|Date;
     caFlwWho?: string;
     followupMtsn?: number;
     caExtension?: string;
@@ -69,7 +69,7 @@ export interface Correct extends BaseInterface {
     modLinkFrom?: string
     modLinkSn?: number;
     nextEscDate?:  string|Date;
-    lastEscLoginid?: string;
+    lastEscLoginid?: string|null;
     planner?: string;
     attachGrpFlw?: number
     popupCompleteIdn?: string;
@@ -95,10 +95,10 @@ export interface Correct extends BaseInterface {
     isApprovalTextRevised?: string;
     isApprovalAttachmentRevised?: string;
     pcaVerifiedBy?: string;
-    datePcaVerified?: string;
+    datePcaVerified?: string|Date;
     effectVerified?: string;
     effectVerifiedBy?: string;
-    dateEffectVerified?: string;
+    dateEffectVerified?: string|Date;
     effectMtsn?: number;
     effectAttachmentGrp?: number;
     isEffectTextRevised?: string;
@@ -126,6 +126,6 @@ export interface Correct extends BaseInterface {
     workOrderCost?: number;
     workCenterDesc?: string;
     owner?: string;
-    dateEffectivenessDue?: Date;
+    dateEffectivenessDue?: string|Date;
     caProjectDesc?: string;
 }

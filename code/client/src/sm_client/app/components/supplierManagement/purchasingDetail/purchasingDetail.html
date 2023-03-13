@@ -1,182 +1,111 @@
+<!-- --ignore-html-conversion -->
 <div class="page-bar">
     <ul class="page-breadcrumb">
         <li>
-            <a ui-sref="app.dashboard">{{vm.vari[0].HOME}}</a>
+            <a uiSref="app.dashboard">{{vari[0].HOME}}</a>
             <i class="fa fa-circle"></i>
         </li>
         <li>
-            <a ui-sref="app.purchasingdetail.querybuild">{{vm.vari[0].PURCHASING_DETAIL}}</a>
+            <a uiSref="app.suppliermanagement.purchasingdetail.querybuild">{{vari[0].PURCHASING_DETAIL}}</a>
         </li>
     </ul>
 </div>
 <h4 class="header-contents">
-    <div style="display: inline-block;">{{vm.vari[0].PURCHASING_DETAIL}}</div>
+    <div style="display: inline-block;">{{vari[0].PURCHASING_DETAIL}}</div>
     <div class="pull-right">
-        <button class="btn btn-primary" title="{{vm.vari[0].REPROCESS_LINE_ITEM}}"
-            ng-attr-title="{{vm.vari[0].REPROCESS_LINE_ITEM}}"
-            ng-disabled="!vm.reprocessPoLineAllowed() || !vm.pdService.userCanEdit || vm.pdService.canSave"
-            ng-click="vm.reprocessPoLine()">{{vm.vari[0].REPROCESS_LINE_ITEM}}
+        <button *ngIf="dataGrid" class="btn btn-primary" title="{{vari[0].REPROCESS_LINE_ITEM}}"
+            attr.title="{{vari[0].REPROCESS_LINE_ITEM}}"
+            [disabled]="!reprocessPoLineAllowed() || !purchasingDetailService.userCanEdit || purchasingDetailService.canSave"
+            (click)="reprocessPoLine()">{{vari[0].REPROCESS_LINE_ITEM}}
         </button>
-        <button class="btn" title="{{vm.vari[0].REACTIVATE}}" ng-attr-title="{{vm.vari[0].REACTIVATE}}" ng-disabled = "!vm.pdService.userCanEdit" ng-show="!vm.pdService.currentlyActive" ng-click="vm.openReactivateConfirmModal()"><div class="fixed-length" style="width: 86px;">{{vm.vari[0].REACTIVATE}}</div></button>
-        <button class="btn" ng-disabled="!vm.pdService.anyPurchaseOrders || !vm.allowPrev()" title="First" ng-click="vm.moveToFirst()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
-        <button class="btn" ng-disabled="!vm.pdService.anyPurchaseOrders || !vm.allowPrev()" title="Previous" ng-click="vm.movePrev()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
-        <button class="btn" ng-disabled="!vm.pdService.anyPurchaseOrders || !vm.allowNext()" title="Next" ng-click="vm.moveNext()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
-        <button class="btn" ng-disabled="!vm.pdService.anyPurchaseOrders || !vm.allowNext()" title="Last" ng-click="vm.moveToLast()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>  
-        <button class="btn" ng-disabled="!vm.pdService.canDelete || vm.pdService.canSave || !vm.pdService.userCanEdit" ng-show="vm.pdService.currentlyActive" title="Delete" ng-click="vm.openDeleteConfirmModal()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
-        <button class="btn" ng-disabled="!vm.pdService.canSave" title="Save" ng-click="vm.savePO()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
-        <button class="btn" ng-disabled="!vm.pdService.canSave" title="Save" ng-mousedown="vm.cancelPO()"><i class="glyphicon glyphicon-remove noMargin"></i></button>   </button>  
-        <button class="btn" ng-hide="vm.userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'" ng-disabled="!vm.pdService.currentPOLine" ng-attr-title="{{vm.vari[0].AUDIT_TRAIL}}" ng-click="vm.displayAuditTrail()"><i class="fa fa-history"></i></button>
-        <!-- <button class="btn" title="Download" ng-click="vm.downloadReport()"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>                     -->
-        <button class="btn btn-primary btn-xs" type="button" name="button" ng-hide="!vm.viewReactivateButton()" ng-click="vm.reactivatePO()">{{vm.vari[0].REACTIVATE}}</button>
+        <button class="btn" title="{{vari[0].REACTIVATE}}" attr.title="{{vari[0].REACTIVATE}}" [disabled] = "!purchasingDetailService.userCanEdit" [hidden]="purchasingDetailService.currentlyActive" (click)="openReactivateConfirmModal()"><div class="fixed-length" style="width: 86px;">{{vari[0].REACTIVATE}}</div></button>
+        <button class="btn" [disabled]="!purchasingDetailService.anyPurchaseOrders || !allowPrev()" title="First" (click)="moveToFirst()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
+        <button class="btn" [disabled]="!purchasingDetailService.anyPurchaseOrders || !allowPrev()" title="Previous" (click)="movePrev()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
+        <button class="btn" [disabled]="!purchasingDetailService.anyPurchaseOrders || !allowNext()" title="Next" (click)="moveNext()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
+        <button class="btn" [disabled]="!purchasingDetailService.anyPurchaseOrders || !allowNext()" title="Last" (click)="moveToLast()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>  
+        <button class="btn" [disabled]="!purchasingDetailService.canDelete || purchasingDetailService.canSave || !purchasingDetailService.userCanEdit" [hidden]="!purchasingDetailService.currentlyActive" title="Delete" (click)="openDeleteConfirmModal()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
+        <button class="btn" [disabled]="!purchasingDetailService.canSave" title="Save" (click)="savePO()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+        <button class="btn" [disabled]="!purchasingDetailService.canSave" title="Save" (mousedown)="cancelPO()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
+        <button class="btn" [hidden]="userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'" [disabled]="!purchasingDetailService.currentPOLine" attr.title="{{vari[0].AUDIT_TRAIL}}" (click)="displayAuditTrail()"><i class="fa fa-history"></i></button>
+        <!-- <button class="btn" title="Download" ng-click="downloadReport()"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>                     -->
+        <button class="btn btn-primary btn-xs" type="button" name="button" [hidden]="!viewReactivateButton()" (click)="reactivatePO()">{{vari[0].REACTIVATE}}</button>
     </div>
 </h4> 
-<div id="" class="white-bk">
+
+<div class="white-bk">
     <div class="row margin-btn-rows">
         <div class="col-sm-6">
             <div class="row margin-btn-rows">
                 <div class="col-sm-3">
-                    <label for="poNumber" >{{vm.vari[0].PO_NUMBER}}</label>
+                    <label for="poNumber" >{{vari[0].PO_NUMBER}}</label>
                 </div>
                 <div class="col-sm-6">
-                    <input type="text" class="form-control input-sm" id="poNumber" readonly ng-model="vm.pdService.purchaseData.poNumber" name="poNumber" name="poNumber" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].PO_NUMBER, 'PO_Number', 'ccec575f0e6557a958ccee6db857d88e72718ddbfccbda46c724a8bbfaf236f3:0')">
+                    <input type="text" class="form-control input-sm" id="poNumber" readonly [(ngModel)]="purchasingDetailService.purchaseData.poNumber" name="poNumber" name="poNumber" autocomplete="off" (focus)="helpModalListener(vari[0].PO_NUMBER, 'PO_Number', 'ccec575f0e6557a958ccee6db857d88e72718ddbfccbda46c724a8bbfaf236f3:0')">
                 </div>
                 <!-- <div class="col-sm-3">
-                    <button class="btn btn-primary" ng-attr-title=" {{ vm.vari[0].PREVIEW_CRITERIA }}" ng-disabled="!vm.pdService.anyPurchaseOrders || vm.purchaseData.inspRequired=='F'" ng-click="vm.getInspectionPlan()">{{ vm.vari[0].PREVIEW_CRITERIA }}</button>
+                    <button class="btn btn-primary" ng-attr-title=" {{ vari[0].PREVIEW_CRITERIA }}" ng-disabled="!purchasingDetailService.anyPurchaseOrders || purchaseData.inspRequired=='F'" ng-click="getInspectionPlan()">{{ vari[0].PREVIEW_CRITERIA }}</button>
                 </div> -->
             </div>
             <div class="row margin-btn-rows">
                 <div class="col-sm-3">
-                    <label for="poLine" >{{vm.vari[0].PO_LINE_NUMBER}}</label>
+                    <label for="poLine" >{{vari[0].PO_LINE_NUMBER}}</label>
                 </div>
                 <div class="col-sm-3">
-                    <input type="text" class="form-control input-sm" id="poLine" readonly ng-model="vm.pdService.purchaseData.poLine" name="poLine" name="poLine" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].PO_LINE_NUMBER, 'PO_Line_Number', 'ccec575f0e6557a958ccee6db857d88e72718ddbfccbda46c724a8bbfaf236f3:1')">
+                    <input type="text" class="form-control input-sm" id="poLine" readonly [(ngModel)]="purchasingDetailService.purchaseData.poLine" name="poLine" name="poLine" autocomplete="off" (focus)="helpModalListener(vari[0].PO_LINE_NUMBER, 'PO_Line_Number', 'ccec575f0e6557a958ccee6db857d88e72718ddbfccbda46c724a8bbfaf236f3:1')">
                 </div>
                 <div class="col-sm-3">
-                    <label for="releaseNumber" >{{vm.vari[0].RELEASE_NUMBER}}</label>
+                    <label for="releaseNumber" >{{vari[0].RELEASE_NUMBER}}</label>
                 </div>
                 <div class="col-sm-3">
-                    <input type="text" class="form-control input-sm" id="releaseNumber" readonly ng-model="vm.pdService.purchaseData.releaseNumber" name="releaseNumber" name="releaseNumber" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].RELEASE_NUMBER, 'Release_Number', 'ccec575f0e6557a958ccee6db857d88e72718ddbfccbda46c724a8bbfaf236f3:2')">
+                    <input type="text" class="form-control input-sm" id="releaseNumber" readonly [(ngModel)]="purchasingDetailService.purchaseData.releaseNumber" name="releaseNumber" name="releaseNumber" autocomplete="off" (focus)="helpModalListener(vari[0].RELEASE_NUMBER, 'Release_Number', 'ccec575f0e6557a958ccee6db857d88e72718ddbfccbda46c724a8bbfaf236f3:2')">
                 </div>
             </div>
         </div>
     </div>
-    <div class="Header-drawable-wrapper">
-        <ul class="nav nav-tabs" role="tablist">
-            <li id="commLetterList" role="presentation" ui-sref-active="active" style="max-width:8em">
-                <a id="tabQuery" ng-attr-title="{{vm.vari[0].QUERY}}" class="inner_tab wrap-lablel" ui-sref="app.suppliermanagement.purchasingdetail.querybuild"
-                    aria-controls="tab_disposition" role="tab">
-                    {{vm.vari[0].QUERY}}
-                </a>
-            </li>
-            <li id="commHeader" role="presentation" ui-sref-active="active" style="max-width:10em">
-                <a id="tabGridView" ng-attr-title="{{vm.vari[0].LIST}}" class="inner_tab wrap-lablel" ui-sref="app.suppliermanagement.purchasingdetail.gridview"
-                    aria-controls="tab_disposition" role="tab">
-                    {{vm.vari[0].LIST}}
-                </a>
-            </li>
-            <li id="commBody" role="presentation" ui-sref-active="active" style="max-width:10em">
-                <a id="tabPOLine" ng-attr-title="{{vm.vari[0].PO_LINE}}" class="inner_tab wrap-lablel" ui-sref="app.suppliermanagement.purchasingdetail.poline"
-                    aria-controls="tab_disposition" role="tab">
-                    {{vm.vari[0].PO_LINE}}
-                </a>
-            </li>
-            <li id="poShipments" role="presentation" ui-sref-active="active" style="max-width:9em">
-                <a id="tabShipments" ng-attr-title="{{vm.vari[0].SHIPMENTS}}" class="inner_tab wrap-lablel" ui-sref="app.suppliermanagement.purchasingdetail.shipments"
-                    aria-controls="tab_disposition" role="tab">
-                    {{vm.vari[0].SHIPMENTS}} 
-                </a>
-            </li>
-            <li id="commIntro" role="presentation" ui-sref-active="active" style="max-width:9em">
-                <a id="tabReceipts" ng-attr-title="{{vm.vari[0].RECEIPTS}}" ng-hide="vm.hasOracleInterface != true" class="inner_tab wrap-lablel" ui-sref="app.suppliermanagement.purchasingdetail.receipts"
-                    aria-controls="tab_disposition" role="tab">
-                    {{vm.vari[0].RECEIPTS}} 
-                </a>
-            </li>
-        </ul>
-        <ui-view></ui-view>
+    <div id="print-view-container">
+        <div class="Header-drawable-wrapper">
+            <ul class="nav nav-tabs" role="tablist">
+                <li role="presentation" uiSrefActive="active" *ngFor="let tabInfo of domain.tabInfoList; trackBy: trackTabBy">
+                    <a id="{{tabInfo.name}}" class="inner_tab wrap-lablel" aria-controls="tab_disposition" uiSref="{{tabInfo.url}}" role="tab" [hidden]="tabInfo.name=='tabReceipts' && !hasOracleInterface">
+                        {{vari[0][tabInfo.title]}}
+                    </a>
+                </li>
+            </ul>
+            <ui-view></ui-view>
+        </div>
     </div>
 </div>
-</div>
 
-<div class="modal" id="poAuditTrailModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<div class="modal" #poAuditTrailModal tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="margin-top: 40px; width: 80%; height: 700px;">
         <div class="modal-content">
             <div class="modal-header text-center">
                 <div class="center-text">
-                    <h5 class="modal-title " ng-attr-title="{{vm.vari[0].AUDIT_TRAIL}}">
-                        {{vm.vari[0].AUDIT_TRAIL}}
+                    <h5 class="modal-title " attr.title="{{vari[0].AUDIT_TRAIL}}">
+                        {{vari[0].AUDIT_TRAIL}}
                     </h5>
                 </div>
                 <div class="pull-right">
-                    <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK }}">
-                        {{ vm.vari[0].OK }}
+                    <button type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK }}">
+                        {{ vari[0].OK }}
                     </button>
                 </div>
             </div>
             <div class="modal-body">
                 <div class="row">
                     <div class="col-md-12">
-                        <tipgrid
-                            gridcontainer="vm.poAuditGridContainer"
-                            gridconfig="vm.poAuditGridConfig"
-                            results="vm.poAuditGridData"
-                            stategenericname="vm.poAuditGenericName"
-                            selectedgridlayoutconfig="vm.selectedGridLayoutConfig[vm.poAuditGridContainer]"
-                            lang="vm.vari[0]"
-                            securitygroups= "vm.securityGroups"
-                            savestate="vm.saveGridConfigOkClick"
-                            deletestate="vm.onGridConfigDeleteClick"
-                            pagescope="vm">
-                        </tipgrid>
+                        <tip-grid-angular
+                            [gridContainer]="poAuditGridContainer"
+                            [gridConfig]="poAuditGridConfig"
+                            [results]="poAuditGridData"
+                            [stateGenericName]="poAuditGenericName"
+                            [lang]="vari[0]"
+                            [gridHelper]="gridHelper"
+                        >
+                        </tip-grid-angular>
                     </div>
                 </div>
             </div>
         </div>
     </div>
 </div>
-
-
-<!-- Documents warning model -->
-<div class="modal" id="warningMess" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
-    <div class="modal-dialog" role="document" style="margin-top: 160px;">
-        <div class="modal-content">
-            <div class="modal-body" style="white-space:pre-line;">
-                {{vm.pdService.warningMessage}}
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK }}"><div class="fixed-length" style="width: 30px;">Ok</div></button>
-            </div>
-        </div>
-    </div>
-</div>
-
-<div class="modal" id="warnPoInspRequiredPreviewCrit" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
-    <div class="modal-dialog" role="document">
-        <div class="modal-content">
-            <div class="modal-body" style="white-space:pre-line;"ng-trim="false">
-                <div>
-                    {{vm.warningMessage}}
-                </div>
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK }}" ng-click="vm.clickInspPlanWarningYes()"><div class="fixed-length" style="width: 30px;">Ok</div></button>
-            </div>
-        </div>
-    </div>
-</div>
-
-<!-- General warning model -->
-<div class="modal" id="purchasingDetailWarningMess" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
-    <div class="modal-dialog" role="document" style="margin-top: 160px;">
-        <div class="modal-content">
-            <div class="modal-body" style="white-space:pre-line;">
-                {{vm.pdService.warningMessage}}
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK }}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK }}</div></button>
-            </div>
-        </div>
-    </div>
-</div>
-
-<tipinfodrilldownform lang='vm.vari[0]' pagescope='vm'></tipinfodrilldownform>

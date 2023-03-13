@@ -6,8 +6,9 @@ import { TipAttributeDirectivesModule } from '../../../../common/tipAttributeDir
 import { FormsModule } from "@angular/forms";
 import { CommonModule } from '@angular/common';
 import { GridModule } from "../../../tipBasicComponents/grid/grid.module";
-import { OperationCodeApprovalsComponent } from "./OperationCodeApprovals.component";
+import { OperationCodeApprovalsComponent } from "./operationCodeApprovals.component";
 import { operationCodeApprovalsState } from "./operationCodeApprovals.state";
+import { GenericApprovalModule } from "../../../common/genericApproval/genericApproval.module";
 
 @NgModule({
     imports: [
@@ -15,6 +16,7 @@ import { operationCodeApprovalsState } from "./operationCodeApprovals.state";
       FormsModule,
       TipAttributeDirectivesModule,
       GridModule,
+      GenericApprovalModule,
       UIRouterModule.forChild({
         states: [
             operationCodeApprovalsState

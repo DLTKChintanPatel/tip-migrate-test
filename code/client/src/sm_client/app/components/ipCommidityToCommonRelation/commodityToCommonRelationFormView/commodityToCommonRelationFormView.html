@@ -1,11 +1,11 @@
 <div role="tabpanel" class="tab-pane active white-bk" id="tab_identification">
     <div class="row ">
         <div class="col-md-8">
-            <button class="btn btn-md btn-sm btn-primary ng-binding" [disabled]="( relationDataEdited || readOnly  || (userData.businessUnit != domain.currentSelectedRecord.businessUnit && userData.businessUnit == userData.masterBusinessUnit))" (click)="openCommonCriteriaFindForm(false)">{{vari[0].INSERT_MULTIPLE}}</button>
+            <button class="btn btn-md btn-sm btn-primary ng-binding" [disabled]="( relationDataEdited || readOnly  || (userData.businessUnit != domain.currentSelectedRecord.businessUnit && userData.masterBusinessUnit != domain.currentSelectedRecord.businessUnit))" (click)="openCommonCriteriaFindForm(false)">{{vari[0].INSERT_MULTIPLE}}</button>
         </div>
         <div class="col-md-4">
             <div class="pull-right">
-                <button class="btn" attr.title={{vari[0].NEW}} [disabled]="relationDataEdited || readOnly || (userData.businessUnit != domain.currentSelectedRecord.businessUnit && userData.businessUnit == userData.masterBusinessUnit)"
+                <button class="btn" attr.title={{vari[0].NEW}} [disabled]="relationDataEdited || readOnly || (userData.businessUnit != domain.currentSelectedRecord.businessUnit && userData.masterBusinessUnit != domain.currentSelectedRecord.businessUnit)"
                     (click)="addCommodityCommonCrit()">
                     <i class="glyphicon glyphicon-plus noMargin"></i>
                 </button>

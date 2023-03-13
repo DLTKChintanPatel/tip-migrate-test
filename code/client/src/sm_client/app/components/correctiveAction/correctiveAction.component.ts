@@ -89,6 +89,8 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
     thisContext: any;
     loginIdRowIndex: any;
     loginIdRecords: any[];
+    reassignmentSiteCode: string;
+    reassignmentSupplier: string;
 
 	@ViewChild(TipInfoDrilldownComponent) set infoDrillDownInit(element: TipInfoDrilldownComponent) {
 		this.infoDrillDown = element;
@@ -138,6 +140,7 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
             businessUnit: this.userData.businessUnit
         };
 	    this.domain.allAttachmentBarSettings = [];
+        this.thisContext = this;
 		this.domain.supplierRestrictionObj = this.getSupplierRestrictionInformation();
 		this.okAction = () => {
 			hideModal('#warningMessCa');
@@ -444,7 +447,7 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
     }
 
     cancelChanges () {
-		TipAttachmentBarComponent.cancelAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+		TipAttachmentBarComponent.cancelAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
             if (this.domain.getIsCaCreating()) {
                 this.showMessageBox(this.getVariMessage('WARN_ON_NAVIGATION'), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(choice => {
                     if (choice == this.enums.MESSAGE_DIALOG_BOX.YES) {
@@ -510,6 +513,8 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
         if (!isNullOrEmpty(this.domain.selectedListRow.casn)) {
             this.lockCa(this.domain.selectedListRow.casn).then(data => {
                 if (this.domain.lockedSn == this.domain.selectedListRow.casn) {
+                    this.reassignmentSupplier = this.caRecord.caSupplier;
+                    this.reassignmentSiteCode = this.caRecord.siteCode; 
                     this.reassignFindFormSettings = {
                         fromModule: "CA",
                         parentType: this.caType,

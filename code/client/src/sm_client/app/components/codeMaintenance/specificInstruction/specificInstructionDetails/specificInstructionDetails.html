@@ -77,9 +77,9 @@
         <div class="col-md-12 col-sm-12">
             <button class="btn btn-md btn-primary" [disabled]="domain.screenIsViewOnly || domain.isSpecficInstructionAddToPlan || specificInstructionRecord.businessUnit != userData.businessUnit" (click)="addDataSegment()">{{vari[0].ADD_SEGMENT}}</button>
             <!-- <summernote class="form-control input-md" id="summernote" height="450" style="margin-bottom: 0px;" config="summerNoteConfig" [(ngModel)]="specificInstructionRecord.specificInstruction"></summernote>  -->
-            <div id="summernote" 
+            <div id="summernote" #summernoteElementRef 
+                    [(ngModel)]="htmlElementTemp"
                     [ngxSummernote]="summerNoteConfig"
-                    [(ngModel)]="specificInstructionRecord.specificInstruction"
                     [ngxSummernoteDisabled]="summernoteDisabled"
             >
             </div>
@@ -109,7 +109,6 @@
         </div>
     </div>
 </div>
-
 <!-- Audit Trail Modal -->
 <div class="modal" id="specificInstructionAuditTrailWarningModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog modal-lg" role="document" style="margin-top: 160px;">
@@ -237,10 +236,56 @@
     </div>
 </ng-template>
 
+<ng-template #extraElementArguments>
+<div id="cdc-{{element.id}}" class="equal-margin" *ngIf="element.elementType == 'customDataCalculation' && element.updateElement">
+    <div class="scheduler-border"  [hidden]="false">
+        <div class="row margin-btn-rows" [hidden]="false">
+            <div class = "col-md-6">
+                <label > {{vari[0].CUSTOM_DATA_CALCULATION}} </label>
+            </div>
+            <div class = "col-md-3">
+                <input type="checkbox" [disabled]="screenIsViewOnly" [(ngModel)]="element.isRequired" />
+                <label>{{vari[0].REQUIRED}}</label>
+            </div>
+            <div class='col-xs-12' >
+                <tip-grid-angular #customDataCalcGridComponent
+                    [gridContainer]="customDataCalcGridContainer"
+                    [gridconfig]="customDataCalcGridConfig"
+                    [stateGenericName]="customDataCalcGridGenericName"
+                    [results]="customDataCalcGridData[element.elementId]"
+                    [lang]= "vari[0]"
+                    >
+                </tip-grid-angular>
+            </div>
+        </div>
+    </div>
+</div>
+<div id="tle-{{element.id}}" class="equal-margin" *ngIf="element.elementType == 'timeLapseEvent' && element.updateElement">
+    <div class="scheduler-border"  [hidden]="false">
+        <div class="row margin-btn-rows" [hidden]="false">
+            <div class='col-xs-6 text-left'>
+                <div class="col-sm-4 col-xs-4"><label style="font-size: large;">{{vari[0].TIME_LAPSE_EVENT}}</label></div>
+                <div class="col-sm-8 col-xs-8"><input type="text" class="form-control" [(ngModel)]="element.label" readonly/></div>
+            </div>
+            <div class='col-xs-12 margin-btn-rows'>
+                <tip-grid-angular #timeLapseEventListGridComponent
+                    [gridContainer]= "element.timeLapseEventListGridConainer" 
+                    [gridConfig]= "element.timeLapseEventListGridConfig" 
+                    [results]= "element.attributes" 
+                    [stateGenericName]= "element.timeLapseEventListGenericName"
+                    [lang]= "vari[0]"
+                    >
+                </tip-grid-angular>
+            </div>
+        </div>
+    </div>
+</div>
+</ng-template>
+
 <!-- Data segment find form -->
-<tip-data-segment-find-form [lang]='vari[0]'></tip-data-segment-find-form>
-<tip-asset-number-find-form [lang]='vari[0]'></tip-asset-number-find-form>
-<tip-asset-family-find-form [lang]='vari[0]'></tip-asset-family-find-form>
+<tip-data-segment-find-form [lang]='vari[0]' (onOkClicked)="dataSegmentFindFormGridClickOK($event)"></tip-data-segment-find-form>
+<tip-asset-number-find-form [lang]='vari[0]' (onOkClicked)="assetNumberFindFormGridClickOK($event)"></tip-asset-number-find-form>
+<tip-asset-family-find-form [lang]='vari[0]' (onOkClicked)="assetFamilyFindFormGridClickOK($event)"></tip-asset-family-find-form>
 <tip-operation-update-form [lang]='vari[0]'></tip-operation-update-form>
 
 

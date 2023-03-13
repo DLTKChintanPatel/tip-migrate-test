@@ -159,6 +159,8 @@ export class AuditResultComponent extends AuditProcessCommonController implement
     attachmentGrp: number;
     gridInstance: any;
     insertCriteriaObj: InsertCriteriaObjType = {};
+    reassignmentSiteCode: string;
+    reassignmentSupplier: string;
     generatingCaSelectListGridConfig: TipGridConfig<CriteriaDetailsResponseDTOModified>;
     reassignFindFormSettings: {
         fromModule?: string,
@@ -2630,6 +2632,8 @@ export class AuditResultComponent extends AuditProcessCommonController implement
         }
         this.lockAudit(this.uiDataSource.amsn).then(data => {
             if (this.domain.selectedListRow.amsn == this.domain.lockedSn ) {
+                this.reassignmentSupplier = this.uiDataSource.supplier;
+                this.reassignmentSiteCode = this.uiDataSource.siteCode;
                 let supplierRestObj = this.getRestrictSupplierParamInfoObj(this.domain.amRecord.supplier, this.domain.amRecord.siteCode, true, true, true);
                 this.reassignFindFormSettings = {
                     fromModule: "AM",
@@ -2658,22 +2662,42 @@ export class AuditResultComponent extends AuditProcessCommonController implement
             showModal('#warningMessAm');
             this.unlockAudit();
         } else if (!this.isNullOrEmpty(this.uiDataSource.amsn) && this.uiDataSource.amsn != 0) {
-            let params = {
-                "amsn":     this.uiDataSource.amsn,
-                "assignTo": toWho
+            let validationParams = {
+                "businessUnit":               this.userData.businessUnit,
+                "loginId":                    toWho,
+                "supplier":                   this.uiDataSource.supplier,
+                "siteCode":                   this.uiDataSource.siteCode,
+                "activateSupplierBySiteCode": this.userData.activateSupplierBySiteCode
             };
-            this.auditResultService.reassignAudit(params).subscribe(data =>{
-                $log.info("reassignAm: ", data);
-                if (data.message) {
-                    this.warningMessage = this.vari[0][data.message];
-                    showModal('#warningMessAm');
+            this.auditResultService.validateDocumentReassignmentUser(validationParams).subscribe( data => {
+                if ( data.message ) {
+                    this.warningMessage = data.message;
+                    this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(this.warningMessage), this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.unlockAudit();
+                } else if (!data.valid) {
+                    this.warningMessage = this.vari[0].INVALID_REASSIGNMENT;
+                    this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.unlockAudit();
                 } else {
-                    this.applyMenuItemAccess();
-                    this.warningMessage = this.vari[0].RECORD_REASSIGNED + " " + data.assignedTo;
-                    showModal('#warningMessAm');
+                    let params = {
+                        "amsn":     this.uiDataSource.amsn,
+                        "assignTo": toWho
+                    };
+                    this.auditResultService.reassignAudit(params).subscribe(data =>{
+                        $log.info("reassignAm: " + data);
+                        $log.info("message: " + data.message);
+                        if (data.message) {
+                            this.warningMessage = this.vari[0][data.message];
+                            this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                        } else {
+                            this.applyMenuItemAccess();
+                            this.warningMessage = this.vari[0].RECORD_REASSIGNED + " " + data.assignedTo;
+                            this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                        }
+                        this.unlockAudit();
+                    });
                 }
-                this.unlockAudit();
-            });
+            })
         } else {
             this.warningMessage = this.vari[0].SAVE_BEFORE_REASSIGN;
             showModal('#warningMessAm');
@@ -2818,7 +2842,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
 
     deleteCriteria() {
         $log.info("deleteCriteria");
-        if (!this.objectIsEmpty(this.selRowData) && this.selRowData.amResult && this.selRowData.amResult.amResultPk && (this.selRowData.amResult.critType == 'X' || this.selRowData.amResult.critType == 'Inserted')) {
+        if (!this.objectIsEmpty(this.selRowData) && this.selRowData.amResult && this.selRowData.amResult.amResultPk && (this.selRowData.amResult.critType == 'X' || this.selRowData.amResult.critType == 'I')) {
             this.tipSharedService.messageDialogBoxService.show("DELETE_RECORD_CONFIRM", this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     let params = {

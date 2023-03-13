@@ -1,4 +1,4 @@
-// LINT_TAG 674C2749FEBB25019FF91D45CF4C1B2797568DE292C071975CAD999E3E1F95A1
+// LINT_TAG D2FC32A5738AA7571BD0BB1E144BB9A5247A6608B239AF7D45F80BD77AF92942
 'use strict';
 import $log from 'hlog';
 import ShopFloorExecutionController from '../shopFloorExecution.controller';
@@ -60,7 +60,12 @@ class SfeListController extends ShopFloorExecutionController {
         let queryParams = lodash.get($stateParams, "data.params", null);
         // Previous grid data needs to be cleared when $stateParams has new query
         if (queryParams) {
-            this.domain.clearInfoWo();
+            if (queryParams.isFromDashboard) {
+                this.domain.isFromDashboard = true;
+                this.domain.setQueryType("SFE_WO_ROUTE");
+            } else {
+                this.domain.clearInfoWo();
+            }
         }
         this.vari = this.dataService.returnLanguage();
         if (this.vari) {
@@ -169,7 +174,8 @@ class SfeListController extends ShopFloorExecutionController {
             $log.info("CONDITIONFORMAT_READY: ", event, val);
             setupConditionFormat(self, "SN");
         });
-        if (this.$state.previousState && !this.$state.previousState.name.includes("app.shopfloorexecution") && !this.objectIsEmpty(this.domain.current.lastQuery)) {
+        if (this.$state.previousState && !this.$state.previousState.name.includes("app.shopfloorexecution")
+            && !this.objectIsEmpty(this.domain.current.lastQuery) && (!queryParams || !queryParams.isFromDashboard)) {
             this.domain.reloadExistingGridData = true;
         }
 
@@ -184,7 +190,7 @@ class SfeListController extends ShopFloorExecutionController {
             if (queryType === 'SFE_WO') {
                 this.domain.infoWORoute.lastQuery = params;
             }
-            this.domain.QEChoice = params.QEChoice;
+            this.domain.QEChoice = (params.QEChoice && params.QEChoice != "NO_COND") ? params.QEChoice : this.domain.QEChoice;
             this.qeQueryBegin(true, params);
         }
     }
@@ -554,11 +560,13 @@ class SfeListController extends ShopFloorExecutionController {
                             if (data.value) {
                                 self.domain.setQueryType("SFE_WO_ROUTE");
                             } else {
+                                self.domain.isFromDashboard = false;
                                 if (self.domain.showGroupOp != 'T') {
                                     self.domain.setQueryType("SFE_WO");
                                 }
                             }
                             self.domain.current.showRouteOperations = data.value;
+                            self.saveSessionVars();
                             self.refreshData();
                         }
                     }
@@ -597,6 +605,7 @@ class SfeListController extends ShopFloorExecutionController {
     executeQuery(params) {
         let queryType = this.domain.getQueryType();
         this.domain.current.lastQuery = params;
+        this.domain.current.gridData = [];
         if (queryType === 'SFE_WO') {
             this.domain.infoWORoute.lastQuery = params;
         }
