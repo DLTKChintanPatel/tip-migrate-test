@@ -662,13 +662,9 @@ public class NonconformanceController {
         // Implementation is in exploded view, unsure if this can/should be condensed or not before further implementation.
         Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
         try {
-            if (req != null && req.validate() && menuAccessMap != null) {
-                // Unsure if this is the correct Menu Access Item key to use, am unable to view request and response objects for some reason in Chrome in TipWeb branch.
-                /**
-                 * TODO : Noah - Please review the comment above and address. We have to be sure of the menu access item key.
-                 */
+            if (req != null && req.validate()) {
                 if (StringHelper.doesUserHaveAccess(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS,
-                        menuAccessMap.containsKey("NCfrmNcProcess65") ? menuAccessMap.get("NCfrmNcProcess65").getAccessType() : null)) {
+                        (menuAccessMap != null && menuAccessMap.containsKey("NCfrmNcProcess65")) ? menuAccessMap.get("NCfrmNcProcess65").getAccessType() : null)) {
                     response = nonconformanceService.createOrUpdateNc(req, false);
                 }
 
