@@ -119,7 +119,7 @@ import { ProcessCodeListResponseDTO } from './dto/processCodeListResponseDTO.mod
 import { ProcessCodeUpdateRequestDTO } from './dto/processCodeUpdateRequestDTO.model';
 import { ProcessCodeUpdateResponseDTO } from './dto/processCodeUpdateResponseDTO.model';
 import { ClassCodeListRequestDTO } from './dto/classCodeListRequestDTO.model';
-import { ClassCodeListResponseDTO } from './dto/classCodeListResponseDTO.model';0
+import { ClassCodeListResponseDTO } from './dto/classCodeListResponseDTO.model';
 
 import { ClassCodeUpdateRequestDTO } from './dto/classCodeUpdateRequestDTO.model';
 import { ClassCodeUpdateResponseDTO } from './dto/classCodeUpdateResponseDTO.model';

@@ -44,18 +44,8 @@ import {GItemMaster} from "../../../common/dataservice/domain/gItemMaster.model"
 import {GetItemMasterQueryResponseObject} from "../../../common/dataservice/dto/getItemMasterQueryResponseObject.model";
 import {TipInfoDrilldownComponent} from "../../common/tipInfoDrilldown/tipInfoDrilldown.component";
 import {LazyLoadedChildHelper} from "../../../sharedTools/LazyLoadedChildHelper";
-import {Observable, Observer, Subscription} from "rxjs";
-import {BaseDTO} from "../../../common/dataservice/dto/baseDTO.model";
-import {LowerLevelListResponseDTO} from "../../../common/dataservice/dto/lowerLevelListResponseDTO.model";
+import {map} from "rxjs/operators";
 
-interface ExtendedGItemMaster extends Omit<GItemMaster, "dateModified" | "hostLastImportDate"> {
-    dateModified?: string,
-    hostLastImportDate?: string
-}
-
-interface ExtendtedCreateOrUpdateItemMasterHoldRequestDTO extends Omit<CreateOrUpdateItemMasterHoldRequestDTO, "gItemMaster"> {
-    gItemMaster?: ExtendedGItemMaster
-}
 
 @Component({
     selector: 'item-master',
@@ -760,7 +750,7 @@ export class ItemMaster extends ItemMasterCommonController implements OnInit, On
 
     saveItemControlData(currentHoldRecord, operationType): void {
         if (this.isDataModified || operationType == "RELEASE") {
-            let params: ExtendtedCreateOrUpdateItemMasterHoldRequestDTO = {
+            let params: CreateOrUpdateItemMasterHoldRequestDTO = {
                 "isCreating": (!(currentHoldRecord && currentHoldRecord.gItemMasterHoldPk != 0 && currentHoldRecord.gItemMasterHoldPk > 0)),
                 "isUpdating": (currentHoldRecord && currentHoldRecord.gItemMasterHoldPk > 0),
                 "gItemMasterHold": currentHoldRecord,
@@ -768,20 +758,21 @@ export class ItemMaster extends ItemMasterCommonController implements OnInit, On
                 "operationType": operationType
             };
             params.gItemMaster.dateModified = dateToFrmtDate(params.gItemMaster.dateModified);
-            this.dataService.saveOrUpdateItemMasterHold(params).then(data => {
+            this.tipSharedService.angularDataService.saveOrUpdateItemMasterHold(params).pipe(map(response => response.body)
+            ).subscribe(data => {
                 if (data.message) {
                     this.showWarningMessage(data.message);
                 } else {
                     //update itemmaster
-                    if ((operationType == "HOLD" || operationType == "RELEASE") && data.data.gItemMaster) {
-                        data.data.gItemMaster.dateModified = new Date(data.data.gItemMaster.dateModified);
-                        this.domain.currentGridResults[this.domain.currentRecordIndex] = data.data.gItemMaster;
-                        this.domain.currentSelectedRecord = data.data.gItemMaster;
+                    if ((operationType == "HOLD" || operationType == "RELEASE") && data.gItemMaster) {
+                        let gItemMaster : GetItemMasterQueryResponseObject = data.gItemMaster as unknown as GetItemMasterQueryResponseObject;
+                        this.domain.currentGridResults[this.domain.currentRecordIndex] = gItemMaster;
+                        this.domain.currentSelectedRecord = gItemMaster;
                         let index = this.domain.originalGridData.findIndex(record => record.gitemMasterPk == this.domain.currentSelectedRecord.gitemMasterPk);
                         if (index != -1) {
-                            this.domain.originalGridData.splice(index, 1, data.data.gItemMaster);
+                            this.domain.originalGridData.splice(index, 1, gItemMaster);
                         }
-                        this.domain.currentGridResults[this.domain.currentRecordIndex] = data.data.gItemMaster;
+                        this.domain.currentGridResults[this.domain.currentRecordIndex] = gItemMaster;
                     }
                     this.domain.dispatchEvent('LOAD_ITEM_MASTER_HOLD_DATA');
                 }

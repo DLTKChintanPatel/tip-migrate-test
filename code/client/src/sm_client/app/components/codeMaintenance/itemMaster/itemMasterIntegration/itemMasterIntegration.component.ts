@@ -35,9 +35,9 @@ export class ItemMasterIntegration extends ItemMasterCommonController implements
     isScreenReadOnly: boolean;
     itemMasterRecord: GetItemMasterQueryResponseObject;
 
-    kDefectLimitArray = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9];
-    reworkLimitArray = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9];
-    dellidingLimitArray = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9];
+    kDefectLimitArray : number[] = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9];
+    reworkLimitArray : number[] = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9];
+    dellidingLimitArray : number[] = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9];
     tcmOverConsumptionValidationArray: tcmOverConsumptionValidationType[];
 
     countryCodeFindForm = new LazyLoadedChildHelper<CountryCodeFindFormComponent>();

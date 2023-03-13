@@ -2594,7 +2594,7 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
                 ...this.fleetManagementView
             ]
                 .forEach(element => {
-                    if (element) {
+                    if (element) {/// this is need to check after migrate of AC > Security Group TWJ-8949
                         element.localizationService = "acsecuritygroupdomain.localizationService";
                         element.labelEditEnabled = this.userData.isWebAdmin;
                     }

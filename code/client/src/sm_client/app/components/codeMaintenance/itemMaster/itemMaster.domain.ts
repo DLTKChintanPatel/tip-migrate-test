@@ -65,7 +65,6 @@ export class ItemMasterDomain extends EventQueueService<CustomerMasterDomainEven
     parentBuObject: BusinessUnitDTO;
 
     firstLoad: boolean;
-    /// need to check
     uiConfig: AcItemMasterUiConfig;
     uiConfigObject: AcItemMasterUiConfig;
     allAttachmentBarSettings: TipAttachmentSettings[];
@@ -81,7 +80,6 @@ export class ItemMasterDomain extends EventQueueService<CustomerMasterDomainEven
     currentSelectedUpdateTcBomRecord: SnLowerLevelByPnDTO;
     disableItemControlFields: boolean;
 
-    ///after
     itemMasterGridData = [];
     currentItemMasterRecordIndex = -1;
     itemMasterList = [];
@@ -128,7 +126,7 @@ export class ItemMasterDomain extends EventQueueService<CustomerMasterDomainEven
         this.clear();
     }
 
-    clearUpdateTcBomModalProperties() {
+    clearUpdateTcBomModalProperties() : void {
         this.firstLoad = true;
         this.updateTcBomLowerList = [];
         this.isTraceByRecordChanged = false;
@@ -138,7 +136,7 @@ export class ItemMasterDomain extends EventQueueService<CustomerMasterDomainEven
         this.currentSelectedUpdateTcBomRecord = {};
     }
 
-    onBusinessUnitUpdated(userData: any) {
+    onBusinessUnitUpdated(userData: any) : void {
         this.businessUnit = userData.businessUnit
     }
 
@@ -146,7 +144,7 @@ export class ItemMasterDomain extends EventQueueService<CustomerMasterDomainEven
         return !this.isBuIndependent() && (!userData || !this.businessUnit || this.businessUnit !== userData.businessUnit);
     }
 
-    clear() {
+    clear() : void {
         this.queryData = {
             active: true,
             usingChildren: false,
@@ -209,7 +207,7 @@ export class ItemMasterDomain extends EventQueueService<CustomerMasterDomainEven
         this.intervalControlRecordIndex = value;
     }
 
-    setUiConfig(type) {
+    setUiConfig(type) : void {
         this.uiConfig = type;
     }
 
@@ -259,11 +257,11 @@ export class ItemMasterDomain extends EventQueueService<CustomerMasterDomainEven
         this.gridSettings = gridSetting;
     }
 
-    isBuIndependent() {
+    isBuIndependent() : boolean {
         return this.buIndependent;
     }
 
-    getMenuAccessKey() {
+    getMenuAccessKey() : string {
         return this.menuAccessKey;
     }
 
@@ -271,7 +269,7 @@ export class ItemMasterDomain extends EventQueueService<CustomerMasterDomainEven
         return this.tabInfoList;
     }
 
-    clearFlags() {
+    clearFlags() : void {
         this.recordEdited = false;
         this.newRecord = false;
     }
@@ -282,7 +280,7 @@ export class ItemMasterDomain extends EventQueueService<CustomerMasterDomainEven
         };
     }
 
-    setDataGrid(dataGrid: GridComponent) {
+    setDataGrid(dataGrid: GridComponent) : void {
         this.dataGrid = dataGrid;
     }
 
@@ -290,7 +288,7 @@ export class ItemMasterDomain extends EventQueueService<CustomerMasterDomainEven
         return this.dataGrid;
     }
 
-    setViewOnly(viewOnly: boolean) {
+    setViewOnly(viewOnly: boolean) : void {
         this.viewOnly = viewOnly;
     }
 
@@ -298,7 +296,7 @@ export class ItemMasterDomain extends EventQueueService<CustomerMasterDomainEven
         return this.viewOnly;
     }
 
-    setRecordEdited(recordEdited: boolean) {
+    setRecordEdited(recordEdited: boolean) : void {
         this.recordEdited = recordEdited;
     }
 
@@ -306,7 +304,7 @@ export class ItemMasterDomain extends EventQueueService<CustomerMasterDomainEven
         return this.recordEdited;
     }
 
-    setNewRecord(newRecord: boolean) {
+    setNewRecord(newRecord: boolean) : void {
         this.newRecord = newRecord;
     }
 
@@ -314,7 +312,7 @@ export class ItemMasterDomain extends EventQueueService<CustomerMasterDomainEven
         return this.newRecord;
     }
 
-    clearQueryData() {
+    clearQueryData() : void {
         this.queryData = {
             active: true,
             usingChildren: false

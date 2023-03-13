@@ -266,7 +266,7 @@
                     <label>{{vari[0].MAXIMUM_NUMBER_ALLOWED_PER_SERIAL_NUMBER }}
                         <span>
                             <input id="maxAllowedSn" type="text" validateNumber class="form-control"
-                                   (input)="makeValidFloatingPointData(this, '10', '0')"
+                                   makeValidFloatingPointData [integerLen]="10" [floatLen]="0"
                                    [disabled]="isScreenReadOnly || itemMasterRecord.allowDupLlForAQty == 'F'"
                                    [(ngModel)]="itemMasterRecord.allowDupLlForQty" (ngModelChange)="dataChanged()"
                                    class="form-control margin-btn-rows"

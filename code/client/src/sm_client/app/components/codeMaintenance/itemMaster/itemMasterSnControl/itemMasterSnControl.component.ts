@@ -65,10 +65,6 @@ export class ItemMasterSnControl extends ItemMasterCommonController implements O
         super.onDestroy();
     }
 
-    makeValidFloatingPointData(a, b, c) {
-        ///need to ask Samiul Bhai
-    }
-
     loadDataOnScreen() : void {
         let self = this;
         this.dataLoading = true;
