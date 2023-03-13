@@ -7,6 +7,16 @@ import { CommonModule } from '@angular/common';
 import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
 import { GenericCodeMaintenanceQueryModule } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.module";
 import { GenericCodeMaintenanceQueryButtonRowModule } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.module";
+import { PartNumberFindFormModule } from "src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.module";
+import { OperationFindFormModule } from "src/sm_client/app/components/common/findFormAngular/operationFindForm/operationFindForm.module";
+import workOrderFindFormModule from "src/sm_client/app/components/common/workOrderFindForm/workOrderFindForm";
+import { WorkOrderFindFormModule } from "src/sm_client/app/components/common/findFormAngular/workOrderFindForm/workOrderFindForm.module";
+import { FactoryFindFormModule } from "src/sm_client/app/components/common/findFormAngular/factoryFindForm/factoryFindForm.module";
+import { LocationFindFormModule } from "src/sm_client/app/components/common/findFormAngular/locationFindForm/locationFindForm.module";
+import { WorkCenterFindFormModule } from "src/sm_client/app/components/common/findFormAngular/workCenterFindForm/workCenterFindForm.module";
+import { ReassigneeFindFormModule } from "src/sm_client/app/components/common/findFormAngular/reassigneeFindForm/reassigneeFindForm.module";
+import { ProjectFindFormModule } from "src/sm_client/app/components/common/findFormAngular/projectFindForm/projectFindForm.module";
+import { RouteCodeFindFormModule } from "src/sm_client/app/components/common/findFormAngular/routeCodeFindForm/routeCodeFindForm.module";
 
 @NgModule({
   imports: [
@@ -20,6 +30,17 @@ import { GenericCodeMaintenanceQueryButtonRowModule } from "src/sm_client/app/co
         traceElementStatusQueryState
       ]
     }),
+    PartNumberFindFormModule,
+    WorkOrderFindFormModule,
+    OperationFindFormModule,
+    FactoryFindFormModule,
+    LocationFindFormModule,
+    WorkCenterFindFormModule,
+    ReassigneeFindFormModule,
+    ProjectFindFormModule,
+    RouteCodeFindFormModule,
+    FormsModule,
+    TipAttributeDirectivesModule
   ],
   declarations: [TraceElementStatusQuery]
 })

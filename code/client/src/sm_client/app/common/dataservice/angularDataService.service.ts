@@ -2350,6 +2350,9 @@ import { RiTransactUpdateRequestDTO } from './dto/riTransactUpdateRequestDTO.mod
 import { RiTransactUpdateResponseDTO } from './dto/riTransactUpdateResponseDTO.model';
 import { PortalRequestDTO } from './dto/portalRequestDTO.model';
 import { ValidateFieldsResponseDTO } from './dto/validateFieldsResponseDTO.model';
+import { TraceElementStatusQueryRequestDTO } from './dto/traceElementStatusQueryRequestDTO.model';
+import { TraceElementStatusQueryResponseDTO } from './dto/traceElementStatusQueryResponseDTO.model';
+import { TraceElementStatusUpdateDeleteRequestDTO } from './dto/traceElementStatusUpdateDeleteRequestDTO.model';
 
 
 const HTTP = new WeakMap();
@@ -10174,6 +10177,14 @@ export class AngularDataService {
 
     validateDmDocumentReassignmentUser(params: PortalRequestDTO) {
         return this.doPut<ValidateFieldsResponseDTO>("validateDmDocumentReassignmentUser", params).pipe(map(response => response.body));
+    }
+
+    getTraceElementStatusQueryResult(params: TraceElementStatusQueryRequestDTO) {
+        return this.doPut<TraceElementStatusQueryResponseDTO>('sn/getTraceElementStatusQueryResult', params);
+    }
+
+    updateDelTraceElementStatus(params: TraceElementStatusUpdateDeleteRequestDTO) {
+        return this.doPut<TraceElementStatusUpdateDeleteRequestDTO>('sn/updateDelTraceElementStatus', params);
     }
 }
 

@@ -10,6 +10,7 @@ import { traceElementStatusState } from './traceElementStatus.state';
 import { GenericCodeMaintenanceModule } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.module";
 import { GenericCodeMaintenanceHeaderButtonRowModule } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.module";
 import { GenericCodeMaintenanceTabsModule } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.module";
+import { WorkOrderFindFormModule } from "src/sm_client/app/components/common/findFormAngular/workOrderFindForm/workOrderFindForm.module";
 @NgModule({
   imports: [
     CommonModule,
@@ -23,7 +24,8 @@ import { GenericCodeMaintenanceTabsModule } from "src/sm_client/app/components/c
     TraceElementStatusFormViewModule,
     GenericCodeMaintenanceModule,
     GenericCodeMaintenanceHeaderButtonRowModule,
-    GenericCodeMaintenanceTabsModule
+    GenericCodeMaintenanceTabsModule,
+    WorkOrderFindFormModule
   ],
   declarations: [ TraceElementStatus ],
   entryComponents: []

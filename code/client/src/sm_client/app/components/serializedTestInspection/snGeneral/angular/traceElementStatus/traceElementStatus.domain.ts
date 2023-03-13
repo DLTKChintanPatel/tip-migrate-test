@@ -3,25 +3,26 @@
 
 import { Injectable } from '@angular/core';
 import { EventQueueService } from 'src/sm_client/app/appEvent/event.queue.service';
-import { TempEmptyModel } from 'src/sm_client/app/common/dataservice/domain/tempEmptyModel.model';
+import { TraceElementQueryResponseObj } from 'src/sm_client/app/common/dataservice/dto/traceElementQueryResponseObj.model';
 import { DomainEventTypes, TabInfo } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
 import { GenericCodeMaintenanceUtils } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils';
 import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { CodeMaintenanceDomainInterface } from 'src/sm_client/app/interfaces/codeMaintenanceDomain.interface';
 
-export type TraceElementStatusDomainEventTypes = DomainEventTypes;
+export type TraceElementStatusDomainEventTypes = DomainEventTypes | 'RECORD_CHANGED_OR_SAVED_OR_CANCELED' | 'DELETE_RECORD' ;
 
 @Injectable({
   providedIn: 'root',
 })
-export class TraceElementStatusDomain extends EventQueueService<TraceElementStatusDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<TempEmptyModel, TraceElementStatusDomainEventTypes> {
+export class TraceElementStatusDomain extends EventQueueService<TraceElementStatusDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<TraceElementQueryResponseObj, TraceElementStatusDomainEventTypes> {
     currentRecordIndex: number;
-    currentGridResults: (TempEmptyModel) [];
+    currentGridResults: (TraceElementQueryResponseObj) [];
     recordEdited: boolean;
-    currentSelectedRecord: TempEmptyModel;
-    originalGridData: (TempEmptyModel) [];
+    currentSelectedRecord: TraceElementQueryResponseObj;
+    originalSelectedRecord: TraceElementQueryResponseObj;
+    originalGridData: (TraceElementQueryResponseObj) []; 
     newRecord: boolean;
-    queryData: { active: boolean; usingChildren: boolean;}; //Add properties, or create a separate type for queryData
+    queryData: any; //Add properties, or create a separate type for queryData
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -29,6 +30,12 @@ export class TraceElementStatusDomain extends EventQueueService<TraceElementStat
     menuAccessKey: string;
     tabInfoList: TabInfo[];
     viewOnly: boolean;
+    accessType: string;
+
+    // saveDataDisable: boolean;
+    // createNewDisable: boolean;
+    // deleteDisable: boolean;
+    // recordCreationInProcess: boolean;
 
     constructor () {
         super();
@@ -84,15 +91,15 @@ export class TraceElementStatusDomain extends EventQueueService<TraceElementStat
         return this.gridSettings;
     }
 
-    setOriginalGridData(originalGridData: TempEmptyModel[]) {
+    setOriginalGridData(originalGridData: TraceElementQueryResponseObj[]) {
         this.originalGridData = originalGridData;
     }
 
-    setCurrentGridResults(currentGridResults: TempEmptyModel[]) {
+    setCurrentGridResults(currentGridResults: TraceElementQueryResponseObj[]) {
         this.currentGridResults = currentGridResults;
     }
 
-    setCurrentSelectedRecord(currentSelectedRecord: TempEmptyModel) {
+    setCurrentSelectedRecord(currentSelectedRecord: TraceElementQueryResponseObj) {
         this.currentSelectedRecord = currentSelectedRecord;
     }
 
@@ -164,6 +171,10 @@ export class TraceElementStatusDomain extends EventQueueService<TraceElementStat
             active: true,
             usingChildren : false
         };
+    }
+
+    recordIsEdited(){
+        
     }
 
 }
