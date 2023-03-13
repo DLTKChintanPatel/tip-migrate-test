@@ -2313,6 +2313,15 @@ import { SecurityGroupSaveRequestDTO } from './dto/securityGroupSaveRequestDTO.m
 import { SecurityGroupSaveResponseDTO } from './dto/securityGroupSaveResponseDTO.model';
 import { UpdateItemMasterUiConfigRequestDTO } from './dto/updateItemMasterUiConfigRequestDTO.model';
 import { SecurityGroupQueryResponseDTO } from './dto/securityGroupQueryResponseDTO.model';
+import { GtTransactionOutToSupResponseDTO } from './dto/gtTransactionOutToSupResponseDTO.model';
+import { SaveGtTransactionOutRequestDTO } from './dto/saveGtTransactionOutRequestDTO.model';
+import { GtTransactionOutByEmployeeResponseDTO } from './dto/gtTransactionOutByEmployeeResponseDTO.model';
+import { GtTransactionOutToCustResponseDTO } from './dto/gtTransactionOutToCustResponseDTO.model';
+import { GtTransactionOutToTransResponseDTO } from './dto/gtTransactionOutToTransResponseDTO.model';
+import { DateOfExpectedReturnForGtCheckOutRequestDTO } from './dto/dateOfExpectedReturnForGtCheckOutRequestDTO.model';
+import { DateOfExpectedReturnForGtCheckOutResponseDTO } from './dto/dateOfExpectedReturnForGtCheckOutResponseDTO.model';
+import { GetToolsForLabelRequestDTO } from './dto/getToolsForLabelRequestDTO.model';
+import { GetToolsForLabelResponseDTO } from './dto/getToolsForLabelResponseDTO.model';
 import { SecGrpRelListRequestDTO } from './dto/secGrpRelListRequestDTO.model';
 import { SecGrpToRskTypeRelResponseDTO } from './dto/secGrpToRskTypeRelResponseDTO.model';
 import { SecGrpToRskTypeRelSaveRequestDTO } from './dto/secGrpToRskTypeRelSaveRequestDTO.model';
@@ -2344,6 +2353,10 @@ import { SecGrpToApprRelListResponseDTO } from './dto/secGrpToApprRelListRespons
 import { SecGrpToApprRelSaveRequestDTO } from './dto/secGrpToApprRelSaveRequestDTO.model';
 import { SecGrpToAmTypeRelResponseDTO } from './dto/secGrpToAmTypeRelResponseDTO.model';
 import { SecGrpToAmTypeRelSaveRequestDTO } from './dto/secGrpToAmTypeRelSaveRequestDTO.model';
+import { SpcSubgroupListRequestDTO } from './dto/spcSubgroupListRequestDTO.model';
+import { SpcSubgroupListResponseDTO } from './dto/spcSubgroupListResponseDTO.model';
+import { SpcPointListRequestDTO } from './dto/spcPointListRequestDTO.model';
+import { SpcPointListResponseDTO } from './dto/spcPointListResponseDTO.model';
 import { CustomElementGetSaveDataForMultipleStepsResponseDTO } from './dto/customElementGetSaveDataForMultipleStepsResponseDTO.model';
 import { SaveRiCommentRequestDTO } from './dto/saveRiCommentRequestDTO.model';
 import { SaveRiCommentResponseDTO } from './dto/saveRiCommentResponseDTO.model';
@@ -2353,7 +2366,18 @@ import { RiTransactUpdateRequestDTO } from './dto/riTransactUpdateRequestDTO.mod
 import { RiTransactUpdateResponseDTO } from './dto/riTransactUpdateResponseDTO.model';
 import { PortalRequestDTO } from './dto/portalRequestDTO.model';
 import { ValidateFieldsResponseDTO } from './dto/validateFieldsResponseDTO.model';
-
+import { PersonnelToDeptNumRequestDTO } from './dto/personnelToDeptNumRequestDTO.model';
+import { PersonnelToDeptNumResponseDTO } from './dto/personnelToDeptNumResponseDTO.model';
+import { SaveClassSchedulingRequestDTO } from './dto/saveClassSchedulingRequestDTO.model';
+import { TmClassHistRequestDTO } from './dto/tmClassHistRequestDTO.model';
+import { TmClassHistResponseDTO } from './dto/tmClassHistResponseDTO.model';
+import { TmClassListResponseDTO } from './dto/tmClassListResponseDTO.model';
+import { UpdatePersonnelToSkillRecordsRequestDTO } from './dto/updatePersonnelToSkillRecordsRequestDTO.model';
+import { UpdatePersonnelToSkillRecordsResponseDTO } from './dto/updatePersonnelToSkillRecordsResponseDTO.model';
+import { CalineClsListDTO } from './dto/calineClsListDTO.model';
+import { CaRequestDTO } from './dto/caRequestDTO.model';
+import { CaActionHistoryListResponseDTO } from './dto/caActionHistoryListResponseDTO.model';
+import { CaActionHistoryRequestDTO } from './dto/caActionHistoryRequestDTO.model';
 
 const HTTP = new WeakMap();
 const Q = new WeakMap();
@@ -3068,7 +3092,7 @@ export class AngularDataService {
         return this.doPut<ManufacturerUpdateResponseDTO>('cm/updateSaveManufacturer', params);
     }
 
-        getCaCategoryListByQuery(params: CaCategoryListRequestDTO) {
+    getCaCategoryListByQuery(params: CaCategoryListRequestDTO) {
         return this.doPut<CaCategoryListResponseDTO>('ca/getCaCategoryListByQuery', params).pipe(map(response => response.body));
     }
 
@@ -4759,6 +4783,14 @@ export class AngularDataService {
         return this.doPut<ResponseDTO>('ca/isTaskPlansCompleted', params);
     }
 
+    getCaActionHistoryList(params: CaRequestDTO) {
+        return this.doPut<CaActionHistoryListResponseDTO>('ca/getCaActionHistoryList', params);
+    }
+
+    updateCaActionHistory(params: CaActionHistoryRequestDTO) {
+        return this.doPut<CaActionHistoryListResponseDTO>('ca/updateActionHistory', params);
+    }
+    
     getContractLocationData(params: ContractListRequestDTO) {
         return this.doPut<ContractLocationDataResponseDTO>('ncGeneral/getContractLocationData', params);
     }
@@ -6058,6 +6090,10 @@ export class AngularDataService {
     
     saveCauseCorrectiveAction(params: CalineCaCoListDTO) {
         return this.doPut<CalineCaCoListDTO>('ca/saveCauseCorrectiveAction', params);
+    }
+
+    saveCaClosure(params: CalineClsListDTO) {
+        return this.doPut<CalineClsListDTO>('ca/saveClosure', params);
     }
     
     saveTaskPlans(params: CaTaskPlanUpdateDTO, hideLoadPanel?: boolean, sync?: boolean) {
@@ -10158,6 +10194,14 @@ export class AngularDataService {
     updateSecGrpToAmTypeRel(params: SecGrpToAmTypeRelSaveRequestDTO) {
         return this.doPut<SecGrpToAmTypeRelResponseDTO>("securityGroup/amTypeRel/update", params);
     }
+
+    listSpcSubgroups(params: SpcSubgroupListRequestDTO) {
+        return this.doPut<SpcSubgroupListResponseDTO>('spc/listSubgroups', params);
+    }
+
+    listSpcPoints(params: SpcPointListRequestDTO) {
+        return this.doPut<SpcPointListResponseDTO>('spc/listPoints', params);
+    }
 	
     getSfeClock(params: SFEClockRequestDTO) {
         return this.doPut<SFEClockResponseDTO>('sf/getClockedTime', params);
@@ -10181,6 +10225,54 @@ export class AngularDataService {
 
     validateDmDocumentReassignmentUser(params: PortalRequestDTO) {
         return this.doPut<ValidateFieldsResponseDTO>("validateDmDocumentReassignmentUser", params).pipe(map(response => response.body));
+    }
+
+    queryClassSchedule(params: QueryRequestDTO) {
+        return this.doPut<TmClassListResponseDTO>('tm/queryClassSchedule', params);
+    }
+
+    applyUpdatePersonnelToSkillRelationRecords(params: UpdatePersonnelToSkillRecordsRequestDTO) {
+        return this.doPut<UpdatePersonnelToSkillRecordsResponseDTO>('tm/updatePersonnelToSkillRecords', params);
+    }
+
+    saveUpdateClassScheduling(params: SaveClassSchedulingRequestDTO) {
+        return this.doPut<TmClassListResponseDTO>('tm/saveOrUpdateClassScheduling', params);
+    }
+
+    getPersonnelIdDeptNum(params: PersonnelToDeptNumRequestDTO) {
+        return this.doPut<PersonnelToDeptNumResponseDTO>('tm/getPersonnelIdDeptNum', params);
+    }
+
+    getTmTrainingClassHist(params: TmClassHistRequestDTO) {
+        return this.doPut<TmClassHistResponseDTO>('tm/getTmTrainingClassHist', params);
+    }
+
+    checkOutTransactionOutToSupplier(params: SaveGtTransactionOutRequestDTO) {
+        return this.doPut<GtTransactionOutToSupResponseDTO>('gt/checkOutTransactionOutToSupplier', params);
+    }
+
+    checkOutTransactionOutToCustomer(params: SaveGtTransactionOutRequestDTO) {
+        return this.doPut<GtTransactionOutToCustResponseDTO>('gt/checkOutTransactionOutToCustomer', params);
+    }
+
+    checkOutTransactionOutByEmployee(params: SaveGtTransactionOutRequestDTO) {
+        return this.doPut<GtTransactionOutByEmployeeResponseDTO>('gt/checkOutTransactionOutByEmployee', params);
+    }
+
+    checkOutTransactionOutToTransfer(params: SaveGtTransactionOutRequestDTO) {
+        return this.doPut<GtTransactionOutToTransResponseDTO>('gt/checkOutTransactionOutToTransfer', params);
+    }
+
+    getDateOfExpectedReturnForCheckOut(params: DateOfExpectedReturnForGtCheckOutRequestDTO) {
+        return this.doPut<DateOfExpectedReturnForGtCheckOutResponseDTO>('gt/getDateOfExpectedReturnForCheckOut', params);
+    }
+
+    validateAssetNumberWithStatus(params: FindFormAssetNumberRequestDTO) {
+        return this.doPut<FindFormAssetNumberResponseDTO>('tools/validateToolNumberWithStatus', params);
+    }
+
+    getToolForLabelPrinting(params: GetToolsForLabelRequestDTO) {
+        return this.doPut<GetToolsForLabelResponseDTO>('gt/getToolForLabelPrinting', params);
     }
 }
 

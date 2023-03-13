@@ -1,0 +1,34 @@
+// LINT_TAG D9839E283AF929DA47068A0FF75B736AA8FB4ADB0E4B60ADC806E4E6AC6831A2
+import { Injectable } from "@angular/core";
+import { map } from "rxjs/operators";
+import { AngularDataService } from "../../../common/dataservice/angularDataService.service";
+import { CaCreateOrUpdateRequestDTO } from "../../../common/dataservice/dto/caCreateOrUpdateRequestDTO.model";
+import { CalineCaCoListDTO } from "../../../common/dataservice/dto/calineCaCoListDTO.model";
+import { MemoRequestDTO } from "../../../common/dataservice/dto/memoRequestDTO.model";
+import { SupplierDefaultContactRequestDTO } from "../../../common/dataservice/dto/supplierDefaultContactRequestDTO.model";
+import { TipSharedService } from "../../../sharedTools/tipSharedService.service";
+
+
+@Injectable({
+    providedIn: "root"
+})
+export class CaClosureService {
+    constructor(private angularDataService: AngularDataService, public tipSharedService: TipSharedService) {
+    }
+
+    saveCaRecord ( caRecord: CaCreateOrUpdateRequestDTO ) {
+        return this.angularDataService.saveCaIdentification( caRecord ).pipe(map(result => result.body));
+    }
+
+    getMemoText(request: MemoRequestDTO) {
+        return this.angularDataService.getMemo(request).pipe(map(result => result.body));
+    }
+
+    getSupplierDefaultContacts(request: SupplierDefaultContactRequestDTO) {
+        return this.angularDataService.getSupplierDefaultContacts(request).pipe(map(result => result.body));
+    }
+
+    saveCaClosure(request: CalineCaCoListDTO) {
+        return this.angularDataService.saveCaClosure(request).pipe(map(result => result.body));
+    }
+}
