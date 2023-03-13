@@ -1344,6 +1344,20 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   TM_TRAINING_CLASS_AUDIT_GENERIC_NAME = "tmTrainingClassAuditGenericName",
   TM_CLASS_SCHEDULING_LIST_GRID_CONTAINER = "tmClassSchedulingListGridContainer",
   TM_CLASS_SCHEDULING_LIST_GENERIC_NAME = "tmClassSchedulingListGenericName",
+
+  //Supplier Category
+  SUPPLIER_CATEGORY_LIST_GRID_CONTAINER = 'supplierCategoryListGridContainer',
+  SUPPLIER_CATEGORY_LIST_GRID_GENERIC_NAME = 'supplierCategoryListGridGenericName',
+  REC_DELIVERY_GRID_CONTAINER = 'recDeliveryGridContainer',
+  REC_DELIVERY_GRID_GENERIC_NAME = 'recDeliveryGridGenericName',
+  NC_SCALE_GRID_CONTAINER = 'ncScaleGridContainer',
+  NC_SCALE_GRID_GENERIC_NAME = 'ncScaleGridGenericName',
+  PO_DELIVERY_GRID_CONTAINER = 'poDeliveryGridContainer',
+  PO_DELIVERY_GRID_GENERIC_NAME = 'poDeliveryGridGenericName',
+  QIC_WEIGHTS_GRID_CONTAINER = 'qicWeightsGridContainer',
+  QIC_WEIGHTS_GRID_GENERIC_NAME = 'qicWeightsGridGenericName',
+  SUPPLIER_CATEGORY_HISTORY_GRID_CONTAINER = 'supplierCategoryHistoryGridContainer',
+  SUPPLIER_CATEGORY_HISTORY_GRID_GENERIC_NAME = 'supplierCategoryHistoryGridGenericName',
 }
 
 export enum FIND_FORM_USE_CASES {

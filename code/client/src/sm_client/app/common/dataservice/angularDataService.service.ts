@@ -2358,6 +2358,11 @@ import { TmClassHistResponseDTO } from './dto/tmClassHistResponseDTO.model';
 import { TmClassListResponseDTO } from './dto/tmClassListResponseDTO.model';
 import { UpdatePersonnelToSkillRecordsRequestDTO } from './dto/updatePersonnelToSkillRecordsRequestDTO.model';
 import { UpdatePersonnelToSkillRecordsResponseDTO } from './dto/updatePersonnelToSkillRecordsResponseDTO.model';
+import { DuplicateSrCategoryResponseDTO } from './dto/duplicateSrCategoryResponseDTO.model';
+import { SrCategoryRequestDTO } from './dto/srCategoryRequestDTO.model';
+import { SrCategoryResponseDTO } from './dto/srCategoryResponseDTO.model';
+import { SrCategoryUpdateRequestDTO } from './dto/srCategoryUpdateRequestDTO.model';
+import { SrCategoryUpdateResponseDTO } from './dto/srCategoryUpdateResponseDTO.model';
 
 
 const HTTP = new WeakMap();
@@ -10202,6 +10207,26 @@ export class AngularDataService {
 
     getTmTrainingClassHist(params: TmClassHistRequestDTO) {
         return this.doPut<TmClassHistResponseDTO>('tm/getTmTrainingClassHist', params);
+    }
+
+    getSupplierHistoryComments(params: MemoRequestDTO) {
+        return this.doPut<MemoResponseDTO>('configuration/suppliercategory/get', params);
+    }
+
+    getSrCategoryData(params: SrCategoryRequestDTO) {
+        return this.doPut<SrCategoryResponseDTO>('configuration/suppliercategory/get', params);
+    }
+
+    saveSrCategory(params: SrCategoryUpdateRequestDTO) {
+        return this.doPut<SrCategoryUpdateResponseDTO>('configuration/suppliercategory/get', params);
+    }
+
+    deleteSrCategory(params: SrCategoryUpdateRequestDTO) {
+        return this.doPut<SrCategoryUpdateResponseDTO>('configuration/suppliercategory/get', params);
+    }
+
+    checkForDupplicateCategory(params: SrCategoryRequestDTO) {
+        return this.doPut<DuplicateSrCategoryResponseDTO>('configuration/suppliercategory/get', params);
     }
 }
 
