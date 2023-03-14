@@ -10,7 +10,10 @@ import {GridComponent} from "../../../tipBasicComponents/grid/grid.component";
 import {GridHelper} from "../../../tipBasicComponents/grid/gridHelper.util";
 import {TipGridConfig} from "../../../tipBasicComponents/grid/grid.types";
 import lodash from "lodash";
-import {GetItemMasterQueryResponseObject} from "../../../../common/dataservice/dto/getItemMasterQueryResponseObject.model";
+import {
+    GetItemMasterQueryResponseObject
+} from "../../../../common/dataservice/dto/getItemMasterQueryResponseObject.model";
+import {isObjectNullOrEmpty} from "../../../../utils/objectUtils";
 
 @Component({
     selector: 'item-master-alternate-parts',
@@ -31,6 +34,7 @@ export class ItemMasterAlternateParts extends ItemMasterCommonController impleme
     isDataModified: boolean;
     dataLoading: boolean;
     isScreenReadOnly: boolean;
+    alternatePartGridSetting: any;
 
     @ViewChild(GridComponent) alternatePartsDataGrid: GridComponent;
 
@@ -61,33 +65,34 @@ export class ItemMasterAlternateParts extends ItemMasterCommonController impleme
         super.onDestroy();
     }
 
-    ngAfterViewInit() : void {
+    ngAfterViewInit(): void {
         this.setupGrid();
     }
 
-    setupGrid() : void {
+    setupGrid(): void {
         this.gridHelper = new GridHelper(this.dataService, this.alternatePartsListGridContainer, this.alternatePartsListGenericName, this.alternatePartsDataGrid.getGridInstance());
         this.alternatePartsListGridConfig = this.listGetGridConfig();
     }
 
-    loadDataOnScreen () : void {
+    loadDataOnScreen(): void {
+        let self = this;
         this.dataLoading = true;
-        this.itemMasterRecord = this.domain.modifiedItemMasterRecord ? lodash.cloneDeep( this.domain.modifiedItemMasterRecord ) : lodash.cloneDeep( this.domain.currentSelectedRecord );
-        if (this.itemMasterRecord) {
+        this.itemMasterRecord = this.domain.modifiedItemMasterRecord ? lodash.cloneDeep(this.domain.modifiedItemMasterRecord) : lodash.cloneDeep(this.domain.currentSelectedRecord);
+        if (!isObjectNullOrEmpty(this.itemMasterRecord)) {
             this.loadAlternatePartsData();
         }
         this.manageScreenAccess();
-        setTimeout( function () {
-            this.dataLoading = false;
-        }, 300 );
+        setTimeout(function () {
+            self.dataLoading = false;
+        }, 300);
     }
 
-    loadAlternatePartsData() : void {
-        let params : GetAlternatePartListRequestDTO = {
+    loadAlternatePartsData(): void {
+        let params: GetAlternatePartListRequestDTO = {
             "businessUnit": this.userData.businessUnit,
-            "partNumber":   this.itemMasterRecord.partNumber
+            "partNumber": this.itemMasterRecord.partNumber
         };
-        this.itemMasterAlternatePartsService.getAlternatePartListForItemMaster(params).subscribe( data =>{
+        this.itemMasterAlternatePartsService.getAlternatePartListForItemMaster(params).subscribe(data => {
             if (data.message) {
                 this.showWarningMessage(data.message);
             } else {
@@ -96,9 +101,9 @@ export class ItemMasterAlternateParts extends ItemMasterCommonController impleme
         });
     }
 
-    listGetGridConfig () : TipGridConfig<GAltItem> {
+    listGetGridConfig(): TipGridConfig<GAltItem> {
         let gridConfig = GridComponent.getGridDefaultConfig(this.alternatePartsListGridContainer)
-        gridConfig.columns = this.itemMasterAlternatePartsService.getAlternatePartsListGridColumns( this.vari[0] );
+        gridConfig.columns = this.itemMasterAlternatePartsService.getAlternatePartsListGridColumns(this.vari[0]);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.export = {
@@ -112,24 +117,28 @@ export class ItemMasterAlternateParts extends ItemMasterCommonController impleme
             "pageSize": 10
         };
         let superOnContentReady = gridConfig.onContentReady;
-        gridConfig.onContentReady = ( e ) => {
-            $log.info( 'onContentReady', e );
+        gridConfig.onContentReady = (e) => {
+            $log.info('onContentReady', e);
             superOnContentReady(e);
             let dataGrid = this.alternatePartsDataGrid.getGridInstance();
             let keys = dataGrid.getSelectedRowKeys();
-            if ( keys.length == 0) {
-                e.component.selectRowsByIndexes( [0] );
+            if (keys.length == 0) {
+                e.component.selectRowsByIndexes([0]);
             }
         };
-        gridConfig.stateStoring = this.gridHelper.initGridStateStoring(this.domain.getGridSetting());
+        gridConfig.stateStoring = this.gridHelper.initGridStateStoring(this.getAlternatePartGridSetting());
         gridConfig.toolbar = this.gridHelper.getToolBarConfig(gridConfig.columns);
         return gridConfig;
     }
 
-    manageScreenAccess () : void {
+    getAlternatePartGridSetting() {
+        return this.alternatePartGridSetting;
+    }
+
+    manageScreenAccess(): void {
         this.isScreenReadOnly = false;
         this.domain.saveDataDisable = !this.domain.modifiedItemMasterRecord;
-        if ( this.domain.accessType != "E" || (this.itemMasterRecord && (this.itemMasterRecord.businessUnit != this.userData.businessUnit || this.itemMasterRecord.RStatus != "A"))) {
+        if (this.domain.accessType != "E" || (this.itemMasterRecord && (this.itemMasterRecord.businessUnit != this.userData.businessUnit || this.itemMasterRecord.RStatus != "A"))) {
             this.isScreenReadOnly = true;
             this.domain.deleteDisable = true;
             if (this.domain.accessType != "E") {
@@ -142,14 +151,14 @@ export class ItemMasterAlternateParts extends ItemMasterCommonController impleme
         }
     }
 
-    dataChanged () : void {
-        if ( !this.dataLoading && !this.isScreenReadOnly ) {
+    dataChanged(): void {
+        if (!this.dataLoading && !this.isScreenReadOnly) {
             this.isDataModified = true;
             this.domain.recordChanged();
         }
     }
 
-    cleanup(eventType, transitionInfo?) : boolean {
+    cleanup(eventType, transitionInfo?): boolean {
         $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
@@ -157,7 +166,7 @@ export class ItemMasterAlternateParts extends ItemMasterCommonController impleme
                 $log.info("goingtostate=", transitionInfo.goingToState);
                 if ((this.isDataModified || this.domain.modifiedItemMasterRecord) && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
-                    this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.tipSharedService.messageDialogBoxAngularService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }
                 break;

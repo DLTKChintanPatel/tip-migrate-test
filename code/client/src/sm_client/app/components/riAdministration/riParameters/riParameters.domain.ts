@@ -70,6 +70,8 @@ export class RiParametersDomain extends EventQueueService<RiParametersDomainEven
     autoInspectionList: GAutoLevel[];
     operationStati: GOperationStatus[];
     focusId: string;
+    datedetailUILayoutChanged: boolean;
+    datedetailUILayout: string;
 
     constructor () {
         super();
@@ -116,6 +118,10 @@ export class RiParametersDomain extends EventQueueService<RiParametersDomainEven
         this.actualPageFooterText = "";
 
         this.allAttachmentBar = [];
+
+        // Ri Maintenance
+        this.datedetailUILayoutChanged = false;
+        this.datedetailUILayout = null;
     }
 
     cancelChanges() {

@@ -128,13 +128,13 @@ export class WOListComponent extends MdWorkOrderCommonController implements OnIn
             superOnContentReady(e);
                 let dataGrid = this.woListGridComponent.getGridInstance();
                 dataGrid.beginUpdate();
+                let lastSelectedRow = this.domain.getSelectedListRow();
+                let keys = dataGrid.getSelectedRowKeys();
                 if(this.firstLoad) {
                     this.firstLoad = false;
                     if(lodash.size(this.domain.getCurrentGridResults()) > 0) {
-                        let lastSelectedRow = this.domain.getSelectedListRow();
-                        let keys = dataGrid.getSelectedRowKeys();
                         if(lodash.size(keys) === 0  && lodash.isEqual(lastSelectedRow, {})) {
-                            e.component.selectRowsByIndexes([0])
+                            e.component.selectRowsByIndexes([0]);
                             this.domain.setSelectedListRow(this.domain.getCurrentGridResults()[0]);
                             this.domain.currentWoRecordIndex = 0;
                         } 
@@ -142,6 +142,15 @@ export class WOListComponent extends MdWorkOrderCommonController implements OnIn
                             this.changeSelectedRow();
                         }
                     }
+                }  else if (keys.length == 0 && lodash.size(this.domain.getCurrentGridResults()) > 0) {
+                    if (lodash.isEqual(lastSelectedRow, {})) {
+                       lastSelectedRow = this.domain.getCurrentGridResults()[0];
+                    }
+                    this.domain.currentWoRecordIndex = this.domain.getCurrentGridResults().findIndex((data) => data.gworkOrdersPk === lastSelectedRow.gworkOrdersPk);
+                    if (this.domain.currentWoRecordIndex < 0) {
+                        this.domain.currentWoRecordIndex = 0;
+                    }
+                    this.changeSelectedRow();
                 }
                 let filter = dataGrid.getCombinedFilter();
                 $log.info( 'filter', filter );
@@ -158,14 +167,14 @@ export class WOListComponent extends MdWorkOrderCommonController implements OnIn
                         .then( ( items ) => {
                             $log.info( 'My filtered datasource', items );
                             if(lodash.size(items) > 0 ) {
-                            this.domain.setCurrentGridResults( items );
-                                    this.domain.currentWoRecordIndex = this.domain.getCurrentGridResults().findIndex((data) => data.gworkOrdersPk === this.domain.getSelectedListRow().gworkOrdersPk);
-                                    if (this.domain.currentWoRecordIndex < 0) {
-                                        this.domain.currentWoRecordIndex = 0;
-                                    }
-                                    let record = this.domain.getCurrentGridResults()[this.domain.currentWoRecordIndex];
-                                    this.domain.setSelectedListRow(record ? record : {});
-                                    this.changeSelectedRow();
+                                this.domain.setCurrentGridResults( items );
+                                this.domain.currentWoRecordIndex = this.domain.getCurrentGridResults().findIndex((data) => data.gworkOrdersPk === this.domain.getSelectedListRow().gworkOrdersPk);
+                                if (this.domain.currentWoRecordIndex < 0) {
+                                    this.domain.currentWoRecordIndex = 0;
+                                }
+                                let record = this.domain.getCurrentGridResults()[this.domain.currentWoRecordIndex];
+                                this.domain.setSelectedListRow(record ? record : {});
+                                this.changeSelectedRow();
                             } else {
                                 this.domain.currentWoRecordIndex = -1;
                                 this.domain.setSelectedListRow({});
@@ -183,6 +192,7 @@ export class WOListComponent extends MdWorkOrderCommonController implements OnIn
                 } else {
                     this.domain.currentWoRecordIndex = this.domain.currentGridResults.findIndex((row) => row.gworkOrdersPk == e.data.gworkOrdersPk);
                     this.domain.setSelectedListRow(e.data);
+                    this.changeSelectedRow();
                 }
             }
         };

@@ -1,5 +1,4 @@
 import { NgModule } from "@angular/core";
-
 import { BrowserModule } from '@angular/platform-browser';
 import { CodeMaintenanceModule } from "./codeMaintenance/codeMaintenance.module";
 import { MasterDataModule } from './masterData/masterData.module';
@@ -125,6 +124,10 @@ import { ConsumableTransactionModule } from "./gageAndTool/process/transactions/
 
 import { CheckInTransactionModule } from "./gageAndTool/process/transactions/checkInTransaction/checkInTransaction.module";
 import { AssetTransactionModule } from "./codeMaintenance/assetTransaction/assetTransaction.module";
+import { GtTypeModule } from "./codeMaintenance/gtType/gtType.module";
+import { RiMaintenanceModule } from "./riMaintenance/riMaintenance.module";
+
+import { CheckOutTransactionModule } from "./gageAndTool/process/transactions/checkOutTransaction/checkOutTransaction.module";
 
 @NgModule({
   imports: [
@@ -254,7 +257,10 @@ CharManagementModule,
     RiCommonCriteriaModule,
     CheckInTransactionModule,
     ConsumableTransactionModule,
-    AssetTransactionModule
+    AssetTransactionModule,
+    GtTypeModule,
+    RiMaintenanceModule,
+    CheckOutTransactionModule,
   ],
   entryComponents: []
 })

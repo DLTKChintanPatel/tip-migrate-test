@@ -65,6 +65,8 @@ export class FailureModeEffectsComponent extends FailureModeEffectsCommonControl
     fmeTypeListGridHelper: GridHelper;
     goingToStateWithoutSaving: string;
     thisContext: any;
+    reassignmentSiteCode: string;
+    reassignmentSupplier: string;
 
     @ViewChild(GridComponent) fmeTypeListGridComponent: GridComponent;
     @ViewChild("documentReversalCommentsEditor") documentReversalCommentsEditorComponent: DxHtmlEditorComponent;
@@ -689,6 +691,8 @@ export class FailureModeEffectsComponent extends FailureModeEffectsCommonControl
         if (!isNullOrEmpty(fmeRecord.fmesn)) {
             this.lockFme(fmeRecord.fmesn).then(() => {
                 if (this.getRecordLockedInCurrentSession() == fmeRecord.fmesn) {
+                    this.reassignmentSupplier = fmeRecord.fmeSupplier;
+                    this.reassignmentSiteCode = fmeRecord.siteCode;
                     let supplierRestObj = this.getRestrictSupplierParamInfoObj(fmeRecord.fmeSupplier, fmeRecord.siteCode, true, true, true);
                     this.reassignFindFormSettings = {
                         fromModule: "FME",
@@ -713,26 +717,46 @@ export class FailureModeEffectsComponent extends FailureModeEffectsCommonControl
             showModal('#warningMessFme');
             this.cancelReassignModal();
         } else if (!isNullOrEmpty(fmeRecord.fmesn)) {
-            let params: ReassignFmeRequestDTO = {
-                "fmesn":               fmeRecord.fmesn,
-                "businessUnit":        fmeRecord.businessUnit,
-                "newFmeWhoResp":       newWhoResp,
-                "ccLoginId":           ccLoginId ? ccLoginId : "",
-                "reassignCommentText": reassignComntText ? reassignComntText : null,
-                "conditions":          this.getListQueryConditions()
+            let validationParams = {
+                "businessUnit":               this.userData.businessUnit,
+                "loginId":                    newWhoResp,
+                "supplier":                   fmeRecord.fmeSupplier,
+                "siteCode":                   fmeRecord.siteCode,
+                "activateSupplierBySiteCode": this.userData.activateSupplierBySiteCode,
+                "ccLoginId":                  ccLoginId
             };
-            this.failureModeEffectsService.reassignFmeRecord(params).subscribe(data => {
-                if (data.message) {
-                    this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
-                } else if (data.fmeData) {
-                    let message = this.getVariMessage('FME_REASSIGNED_TO').replace('%1%', data.fmeData.fmeRecord.fmeWhoResp);
-                    this.showMessageBox(message, this.enums.MESSAGE_DIALOG_BOX.OK);
-                    this.domain.setFmeData(data.fmeData);
-                    this.domain.setSelectedListRow(data.fmeData.fmeRecord);
-                    this.domain.currentGridResults[this.domain.currentFmeRecordIndex] = data.fmeData.fmeRecord;
-                    this.domain.setHeaderInfo(data.fmeData.fmeRecord);
+            this.failureModeEffectsService.validateDocumentReassignmentUser(validationParams).subscribe( data => {
+                if ( data?.message ) {
+                    this.warningMessage = data.message;
+                    this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(this.warningMessage), this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.cancelReassignModal();
+                } else if (!data?.valid) {
+                    this.warningMessage = this.vari[0].INVALID_REASSIGNMENT;
+                    this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.cancelReassignModal();
+                } else {
+                    let params: any = {
+                        "fmesn":               fmeRecord.fmesn,
+                        "businessUnit":        fmeRecord.businessUnit,
+                        "newFmeWhoResp":       newWhoResp,
+                        "ccLoginId":           ccLoginId ? ccLoginId : "",
+                        "reassignCommentText": reassignComntText ? reassignComntText : null,
+                        "conditions":          this.getListQueryConditions()
+                    };
+                    this.failureModeEffectsService.reassignFmeRecord(params).subscribe(data => {
+                        if (data?.message) {
+                            this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                        } else if (data?.fmeData) {
+                            let message = this.getVariMessage('FME_REASSIGNED_TO').replace('%1%', data.fmeData.fmeRecord.fmeWhoResp);
+                            this.showMessageBox(message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                            this.domain.setFmeData(data.fmeData);
+                            this.domain.setSelectedListRow(data.fmeData.fmeRecord);
+                            this.domain.currentGridResults[this.domain.currentFmeRecordIndex] = data.fmeData.fmeRecord;
+                            this.domain.setHeaderInfo(data.fmeData.fmeRecord);
+                        }
+                        this.cancelReassignModal();
+                    });
                 }
-                this.cancelReassignModal();
             });
         } else {
             this.cancelReassignModal();

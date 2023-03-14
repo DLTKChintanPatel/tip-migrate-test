@@ -52,6 +52,6 @@ export interface CAListResultDTO extends Correct {
     workCenterDesc?: string;
     proprietary?: string;
     countryCode?: string;
-    dateEffectivenessDue?: Date;
+    dateEffectivenessDue?: string|Date;
     caProjectDesc?: string;
 }

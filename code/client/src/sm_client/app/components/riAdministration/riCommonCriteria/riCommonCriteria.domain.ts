@@ -5,19 +5,32 @@ import { EventQueueService } from 'src/sm_client/app/appEvent/event.queue.servic
 import { RiCommCrit } from 'src/sm_client/app/common/dataservice/domain/riCommCrit.model';
 import { RiCritRequiredTools } from 'src/sm_client/app/common/dataservice/domain/riCritRequiredTools.model';
 import { RiSetup } from 'src/sm_client/app/common/dataservice/domain/riSetup.model';
+import { CustomElementDTO } from 'src/sm_client/app/common/dataservice/dto/customElementDTO.model';
 import { RiCommonCritQueryRequestDTO } from 'src/sm_client/app/common/dataservice/dto/riCommonCritQueryRequestDTO.model';
 
 export type RiCommonCriteriaDomainEvents = "CRIT_RECORD_CHANGED_OR_SAVED_OR_CANCELED" | "DATA_DELETED";
 
-export type RiCommCritMultiTypeKeys = "target" | "specMin" | "specMax" | "positiveTolerance" | "negativeTolerance" | "bilateralTolerance"
 
-export interface ExtendedRiCommCrit extends Omit<RiCommCrit, RiCommCritMultiTypeKeys> {
-    target?: number | string;
-    specMin?: number | string;
-    specMax?: number | string;
-    positiveTolerance?: number | string;
-    negativeTolerance?: number | string;
-    bilateralTolerance?: number | string;
+export interface ExtendedRiCommCrit extends RiCommCrit {
+operationCode?: any;
+partRevision?: any;
+partNumber?: any;
+rework?: string;
+forceCompReplacementCount?: number;
+requireRevision?: string;
+prvntIfPriorCritIncmp?: string;
+periodType?: string;
+dateExpires?: string | Date;
+isVisibleAttachmentRevised?: string
+isDmAttachmentRevised?: string
+isInstAttachmentRevised?: string
+}
+
+export interface CustomElementDTOExt extends CustomElementDTO {
+    moduleName?: string,
+    loginId?: string,
+    isVisible?: boolean,
+    canDelete?: boolean
 }
 
 @Injectable({
@@ -27,7 +40,6 @@ export interface ExtendedRiCommCrit extends Omit<RiCommCrit, RiCommCritMultiType
 export class RiCommonCriteriaDomain extends EventQueueService<RiCommonCriteriaDomainEvents, any>  implements DomainInterface {
     modifiedCritRecord: any;
     riSetup: RiSetup;
-    headerData: {};
     queryObject: RiCommonCritQueryRequestDTO;
     allAttachmentBarComponents: TipAttachmentBarComponent[];
     recordModified: boolean;
@@ -36,46 +48,58 @@ export class RiCommonCriteriaDomain extends EventQueueService<RiCommonCriteriaDo
     deleteDisable: boolean;
     saveDataDisable: boolean;
     recordCreationInProcess: boolean;
-    criteriaGridData: RiCommCrit[];
-    selectedListRow: RiCommCrit;
-    originalRecord: RiCommCrit;
+    criteriaGridData: ExtendedRiCommCrit[];
+    selectedListRow: ExtendedRiCommCrit;
+    originalRecord: ExtendedRiCommCrit;
     currentCritRecordIndex: number;
     currentRecordIndex: number;
-    currentGridResults: RiCommCrit[];
-    segmentRecord: {};
+    currentGridResults: ExtendedRiCommCrit[];
+    segmentRecord: CustomElementDTOExt;
     customDataEdited: boolean;
     gridSettings: any;
 	requiredToolsList: RiCritRequiredTools[];
-	allAttachmentBarSettings: any[];
 	recordModfied: boolean;
 	accessType: string;
 	headerDisable: boolean;
 	includeChildBu: boolean;
-	mapSource: any;
+    businessUnit: string
+
 
     constructor () {
         super();
+        this.initDomainData();
     }
 
-    onBusinessUnitUpdated(userData: any) {
+    onBusinessUnitUpdated(userData: any): void {
+        this.businessUnit = userData.businessUnit;
     }
     
     shouldClear(userData: any): boolean {
-        return false;
+        return this.businessUnit != userData.businessUnit;
     }
 
-    clear(): void {
-        this.modifiedCritRecord = null;
-        this.riSetup = {};
-        this.headerData = {};
-        this.queryObject = {};
-        this.allAttachmentBarComponents = [];
-        this.recordModified = false;
+    initDomainData() {
         this.newQueryExecuted = false;
         this.createNewDisable = false;
         this.deleteDisable = false;
         this.saveDataDisable = false;
         this.recordCreationInProcess = false;
+        this.recordModified = false;
+        this.criteriaGridData = [];
+        this.selectedListRow = {};
+        this.originalRecord = {};
+        this.currentCritRecordIndex = 0;
+        this.currentRecordIndex = 0;
+        this.currentGridResults = [];
+        this.modifiedCritRecord = {};
+        this.riSetup = {};
+        this.queryObject = {};
+        this.segmentRecord = {};
+        this.customDataEdited = false;
+        this.gridSettings = {};
+    }
+
+    clear(): void {
         this.criteriaGridData = [];
         this.selectedListRow = {};
         this.originalRecord = {};
@@ -87,20 +111,20 @@ export class RiCommonCriteriaDomain extends EventQueueService<RiCommonCriteriaDo
         this.gridSettings = {};
     }
 
-    getSelectedListRow(): RiCommCrit {
+    getSelectedListRow(): ExtendedRiCommCrit {
         return this.selectedListRow;
     }
 
-    setSelectedListRow(selectedListRow: RiCommCrit): void {
+    setSelectedListRow(selectedListRow: ExtendedRiCommCrit): void {
         this.originalRecord = lodash.cloneDeep(selectedListRow);
         this.selectedListRow = selectedListRow;
     }
 
-    getCurrentGridResults(): RiCommCrit[] {
+    getCurrentGridResults(): ExtendedRiCommCrit[] {
         return this.currentGridResults;
     }
 
-    setCurrentGridResults(data: RiCommCrit[]): void {
+    setCurrentGridResults(data: ExtendedRiCommCrit[]): void {
         this.currentGridResults = data;
     }
 
@@ -112,7 +136,7 @@ export class RiCommonCriteriaDomain extends EventQueueService<RiCommonCriteriaDo
         return this.currentCritRecordIndex;
     }
 
-    getOriginalGridData(): RiCommCrit[] {
+    getOriginalGridData(): ExtendedRiCommCrit[] {
         return this.criteriaGridData;
     }
 }

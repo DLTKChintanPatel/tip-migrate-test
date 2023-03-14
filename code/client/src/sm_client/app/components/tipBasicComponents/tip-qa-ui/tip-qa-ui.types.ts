@@ -20,6 +20,7 @@ export type TipQaUiElement = {
     drawRedBorder?: boolean;
     drawRedBackGround?: boolean;
     isReadOnly?: boolean;
+    isLookupReadOnly?: boolean;
     savedReadOnly?: boolean;
     embeddedHtml?: boolean;
     isLockIconVisible?: boolean;
@@ -40,28 +41,28 @@ export type TipQaUiElement = {
     forceRequired?: boolean;
     canFlowOver?: boolean | string;
     isFlowOverIconDisabled?: boolean;
-    appliesToSi?: boolean; 
-    isAppliesToSiIconVisible?: boolean; 
-    isViewOnlyUser?: boolean; 
-    typeCodeSetup?: boolean; 
-    showLabel?: boolean; 
-    showCheckbox?: boolean; 
-    showRemove?: boolean; 
-    isAddButtonEnable?: boolean; 
-    disableResize?: boolean; 
-    showStampUnStampButton?: boolean; 
-    isAvailableForMtbfReportingEnabled?: boolean; 
-    isDeleteEnabled?: boolean; 
-    isAddEnabled?: boolean; 
-    showSpcDataEntryGrid?: boolean; 
-    updateElement?: boolean; 
-    isRequiredCheckboxDisabled?: boolean; 
-    isImportant?: boolean; 
-    mruCapable?: boolean | string; 
-    moduleName?: string; 
-    moduleFk?: number; 
-    moduleRev?: number; 
-    loginId?: string; 
+    appliesToSi?: boolean;
+    isAppliesToSiIconVisible?: boolean;
+    isViewOnlyUser?: boolean;
+    typeCodeSetup?: boolean;
+    showLabel?: boolean;
+    showCheckbox?: boolean;
+    showRemove?: boolean;
+    isAddButtonEnable?: boolean;
+    disableResize?: boolean;
+    showStampUnStampButton?: boolean;
+    isAvailableForMtbfReportingEnabled?: boolean;
+    isDeleteEnabled?: boolean;
+    isAddEnabled?: boolean;
+    showSpcDataEntryGrid?: boolean;
+    updateElement?: boolean;
+    isRequiredCheckboxDisabled?: boolean;
+    isImportant?: boolean;
+    mruCapable?: boolean | string;
+    moduleName?: string;
+    moduleFk?: number;
+    moduleRev?: number;
+    loginId?: string;
     maxlength?: number;
     numMinValue?: number;
     numMaxValue?: number;
@@ -108,23 +109,23 @@ export type TipQaUiElement = {
      * or
      * dropdownselection can be the string key which key gets the dropdown list option from DataSource
      */
-    dropdownselection?: string | TipQaDropDownSelectOptions[]; 
+    dropdownselection?: string | TipQaDropDownSelectOptions[];
     /**
      * radioGroupOptions can be a list of type TipQaRadioGroupOptions
      * or
      * radioGroupOptions can be a list of strings containing the options
      */
-    radioGroupOptions?: string[] | TipQaRadioGroupOptions[]; 
-    className?: string; 
-    displayCheckBoxLabelID?: string; 
-    displayButtonID?: string; 
-    gridContainer?: string; 
-    genericName?: string; 
-    labelOrig?: string; 
+    radioGroupOptions?: string[] | TipQaRadioGroupOptions[];
+    className?: string;
+    displayCheckBoxLabelID?: string;
+    displayButtonID?: string;
+    gridContainer?: string;
+    genericName?: string;
+    labelOrig?: string;
     gridConfig?: TipGridConfig<any>;
-    spcDataEntryListContainer?: string; 
-    spcDataEntryGenericName?: string; 
-    width?: string; 
+    spcDataEntryListContainer?: string;
+    spcDataEntryGenericName?: string;
+    width?: string;
     spcDataEntryListConfig?: TipGridConfig<any>;
     spcDataEntryList?: any[];
     attachmentSettings?: TipAttachmentSettings;
@@ -142,34 +143,34 @@ export type TipQaUiElement = {
     defaultValue2?: any;
     selectList?: QueryChoiceDTO[];
     ngClickEvent?: TipQaUiEvent;
-    ngEnterEvent?: TipQaUiEvent;   
-    ngTabEvent?: TipQaUiEvent;   
-    machineEvent?: TipQaUiEvent; 
-    disableMachineEvent?: (element?: TipQaUiElement) => boolean;  
-    acceptPolingValueEvent?: TipQaUiEvent;   
-    ngChangeEvent?: TipQaUiEvent;   
-    ngBlurEvent?: TipQaUiEvent;   
-    drilldownClickEvent?: TipQaUiEvent;   
-    ngDownloadEvent?: TipQaUiEvent;   
-    externalLinkEvent?: TipQaUiEvent;   
-    addClickEvent?: TipQaUiEvent;   
-    deleteClickEvent?: TipQaUiEvent;   
-    labelMouseEnterEvent?: TipQaUiEvent;   
-    labelMouseLeaveEvent?: TipQaUiEvent;   
-    typeCodeChangeEvent?: TipQaUiEvent;   
-    ngClickEvent2?: TipQaUiEvent;  
-    ngChangeCheckboxEvent?: TipQaUiEvent;  
-    removeEvent?: TipQaUiEvent;  
-    clearEvent?: TipQaUiEvent;  
-    zoomMemoEvent?: TipQaUiEvent;  
-    allOpenEvent?: TipQaUiEvent;  
-    ngFocusEvent?: TipQaUiEvent;   
-    startStampClickEvent?: TipQaUiEvent;   
-    stopStampClickEvent?: TipQaUiEvent;   
-    startSessionEvent?: TipQaUiEvent;   
-    viewPastResultsEvent?: TipQaUiEvent;   
-    attachmentSaveEvent?: TipQaUiEvent;   
-    startDateFieldChangeEvent?: TipQaUiDateChangeEvent; 
+    ngEnterEvent?: TipQaUiEvent;
+    ngTabEvent?: TipQaUiEvent;
+    machineEvent?: TipQaUiEvent;
+    disableMachineEvent?: (element?: TipQaUiElement) => boolean;
+    acceptPolingValueEvent?: TipQaUiEvent;
+    ngChangeEvent?: TipQaUiEvent;
+    ngBlurEvent?: TipQaUiEvent;
+    drilldownClickEvent?: TipQaUiEvent;
+    ngDownloadEvent?: TipQaUiEvent;
+    externalLinkEvent?: TipQaUiEvent;
+    addClickEvent?: TipQaUiEvent;
+    deleteClickEvent?: TipQaUiEvent;
+    labelMouseEnterEvent?: TipQaUiEvent;
+    labelMouseLeaveEvent?: TipQaUiEvent;
+    typeCodeChangeEvent?: TipQaUiEvent;
+    ngClickEvent2?: TipQaUiEvent;
+    ngChangeCheckboxEvent?: TipQaUiEvent;
+    removeEvent?: TipQaUiEvent;
+    clearEvent?: TipQaUiEvent;
+    zoomMemoEvent?: TipQaUiEvent;
+    allOpenEvent?: TipQaUiEvent;
+    ngFocusEvent?: TipQaUiEvent;
+    startStampClickEvent?: TipQaUiEvent;
+    stopStampClickEvent?: TipQaUiEvent;
+    startSessionEvent?: TipQaUiEvent;
+    viewPastResultsEvent?: TipQaUiEvent;
+    attachmentSaveEvent?: TipQaUiEvent;
+    startDateFieldChangeEvent?: TipQaUiDateChangeEvent;
     stopDateFieldChangeEvent?: TipQaUiDateChangeEvent;
     isCustomElement?: boolean;
     memoTextOriginal?: any; // for custom element
@@ -186,6 +187,8 @@ export type TipQaUiElement = {
     isDisabled?: boolean;
     immovable?: boolean;
     dataGrid?: GridComponent;
+    isGridCanEdit?: boolean;
+    displayLabelID_2?: string;
 }
 
 export type TipQaDropDownSelectOptions = {
@@ -197,7 +200,7 @@ export type TipQaDropDownSelectOptions = {
 
 export type GroupedSelectionOptions = {
     groupName?: string;
-    values?: TipQaDropDownSelectOptions[]; 
+    values?: TipQaDropDownSelectOptions[];
 };
 
 export type TipQaRadioGroupOptions = {
