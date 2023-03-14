@@ -26,7 +26,7 @@ export class LoggedInUsersListListService {
     }
     getModuleLicenseUsageData() {
         return this.angularDataService.getModuleLicenseUsageData().pipe(
-            mapTo(response => response.body)
+            map(response => response.body)
         );
     }
 

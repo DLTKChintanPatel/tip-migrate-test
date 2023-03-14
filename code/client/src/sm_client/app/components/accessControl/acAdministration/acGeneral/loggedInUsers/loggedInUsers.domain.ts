@@ -36,15 +36,12 @@ export class LoggedInUsersDomain extends EventQueueService<LoggedInUsersDomainEv
     viewOnly: boolean;
     showAllBu: boolean;
     customTabInfoListSettings: CustomTabInfoListSettings;
-
-
-
+    loggedInUsersListGridData : any[];
 
     constructor(){
         super();
         this.buIndependent = true;
         this.menuAccessKey = 'ACfrmLoggedInUser326';
-        //this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("app.accesscontrol.loggedinusers","LOGGED_IN_USERS");
         this.customTabInfoListSettings = this.getCustomTabSettings();
         this.tabInfoList = GenericCodeMaintenanceUtils.getCustomTabInfoList("app.accesscontrol.loggedinusers", this.customTabInfoListSettings);
         
@@ -67,23 +64,6 @@ export class LoggedInUsersDomain extends EventQueueService<LoggedInUsersDomainEv
         ]
     }
 
-    
-
-    /*
-    constructor () {
-        this.active = true;
-        this.loggedInUsersListGridData = [];
-        this.currentGridResults = [];
-        this.showAllBu = true;
-        this.gridSettings = {};
-        this.selectedRow = null;
-    }
-
-    
-onBusinessUnitUpdated(userData: any): any
-    shouldClear(userData: any): boolean
-    clear(): any
-    */
     onBusinessUnitUpdated(userData: any) {
         this.businessUnit = userData.businessUnit
     }
@@ -202,16 +182,8 @@ onBusinessUnitUpdated(userData: any): any
     }
 
     clearQueryData(){
-
+        
     }
-
-
-
-
-
-
-
-    
 }
 
 type queryDataType = {

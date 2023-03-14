@@ -8,6 +8,11 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
     COUNTRY_CODE_GRID_CONTAINER = "countryCodeGridContainer",
     COUNTRY_CODE_GRID_GENERIC_NAME = "countryCodeGridGenericName",
 
+    
+    // AC-> Logged In Users
+    LOGGED_IN_USERS_GRID_CONTAINER = 'loggedInUsersGridContainer',
+    LOGGED_IN_USERS_GRID_GENERIC_NAME = 'loggedInUsersGridGenericName',
+
     // MD > Part Criticality
     PART_CRITICALITY_CODE_GRID_CONTAINER = "partCriticalityCodeGridContainer",
     PART_CRITICALITY_CODE_GRID_GENERIC_NAME = "partCriticalityCodeGridGenericName",

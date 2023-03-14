@@ -9,6 +9,8 @@ import BaseComponentController from "src/sm_client/app/components/baseComponent.
 import { CodeMaintenanceGridInfo } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types";
 import { GenericCodeMaintenanceUtils } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils";
 import { GenericCodeMaintenanceListComponent } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component";
+import { GRID_CONTAINERS_GENERIC_NAMES } from "src/sm_client/app/components/common/enums-angular";
+import MessageDialogBoxService from "src/sm_client/app/components/messageDialogBox/messageDialogBox.service";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { LoggedInUsersDomain, LoggedInUsersDomainEventTypes } from "../loggedInUsers.domain";
 import { LoggedInUsersListListService } from "./loggedInUsersList.service";
@@ -24,6 +26,16 @@ export class LoggedInUsersList extends BaseComponentController implements OnInit
     domain: LoggedInUsersDomain;
     dataService: DataService;
     vari: any[];
+    messageDialogBoxService: MessageDialogBoxService;
+
+    currentAvg:any;
+    currentPeak:any;
+    weekAvg:any;
+    weekPeak:any;
+    monthAvg:any;
+    monthPeak:any;
+    totalUserCount: number;
+    firstLoad : boolean;
 
     gridInfo: CodeMaintenanceGridInfo<TempEmptyModel> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
@@ -32,16 +44,22 @@ export class LoggedInUsersList extends BaseComponentController implements OnInit
         dataService: DataService,
         loggedInUsersDomain: LoggedInUsersDomain,
         uiRouter: UIRouter,
-        tipSharedService: TipSharedService) {
+        tipSharedService: TipSharedService, 
+        messageDialogBoxService: MessageDialogBoxService
+        ) {
         super("loggedInUsersList", dataService, uiRouter, loggedInUsersDomain, tipSharedService);
+        
         this.loggedInUsersListListService = loggedInUsersListListService;
-        this.gridInfo.gridContainer = this.enums.LOGGED_IN_USERS_GRID_CONTAINER; // todo: 've to change 
-        this.gridInfo.gridGenericName = this.enums.LOGGED_IN_USERS_GRID_GENERIC_NAME; // todo: 've to change
+        this.gridInfo.gridContainer = GRID_CONTAINERS_GENERIC_NAMES.LOGGED_IN_USERS_GRID_CONTAINER; // todo: 've to change 
+        this.gridInfo.gridGenericName = GRID_CONTAINERS_GENERIC_NAMES.LOGGED_IN_USERS_GRID_GENERIC_NAME; // todo: 've to change
         
         this.domain = loggedInUsersDomain;
         this.dataService = dataService;
+        this.messageDialogBoxService = messageDialogBoxService;
         
         this.vari = this.dataService.languageObject;
+        this.loadModuleLicenseUsageData();
+        this.loadData();
     }
 
     ngOnInit(): void {
@@ -59,67 +77,34 @@ export class LoggedInUsersList extends BaseComponentController implements OnInit
             this.codeMaintenanceListComponent.navToTab.bind(this.codeMaintenanceListComponent));
     }
 
-    /*
-    constructor ( dataService, loggedInUsersDomain, loggedInUsersListService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService ) {
-        super( 'loggedInUsersList', dataService, loggedInUsersDomain, loggedInUsersListService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService );
-
-        this.loggedInUsersListService = loggedInUsersListService;
-        this.userData = this.dataService.getUser().getUserData();
-
-        this.messageDialogBoxService = messageDialogBoxService;
-        this.dataService = dataService;
-        this.vari = this.dataService.returnLanguage();
-
-        this.loggedInUsersGridContainer = this.enums.LOGGED_IN_USERS_GRID_CONTAINER;
-        this.loggedInUsersGenericName = this.enums.LOGGED_IN_USERS_GRID_GENERIC_NAME;
-
-        let self = this;
-        this.loggedInUsersGridConfig = this.getGridConfig(self);
-
-        this.domain.mapSource = new DevExpress.data.DataSource( {
-            "store":    this.domain.loggedInUsersListGridData,
-            "paginate": false
-        } );
-
-        $scope.$on('LOGGED_IN_USERS_CHANGED', function() {
-            self.changeSelectedRow();
-        });
-
-        $scope.$on('LOGGED_IN_USERS_REFRESH', function() {
-            self.refreshLoggedInUsersList();
-        });
-
-        this.loadData();
-        this.loadModuleLicenseUsageData();
+    refresh() {
+          
     }
-    */
-
     
-
-    /*
-
     loadData() {
         let params = {
             "loginId": this.userData.loginId,
             "businessUnit": this.userData.businessUnit,
             "showAllBu": this.domain.showAllBu,
         };
-        this.loggedInUsersListService.getLoggedInUsersList(params).then(data => {
+        this.loggedInUsersListListService.getLoggedInUsersList(params).subscribe(data => {
             if (data.message) {
                 this.warningMessage = data.message;
                 this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 if (data.loggedInUsersList) {
-                    this.domain.loggedInUsersListGridData = data.loggedInUsersList;
+                    this.domain.originalGridData = data.loggedInUsersList;
                 } else {
-                    this.domain.loggedInUsersListGridData = [];
+                    this.domain.originalGridData = [];
                 }
-                this.totalUserCount = this.domain.loggedInUsersListGridData.length;
+                this.totalUserCount = this.domain.originalGridData.length;
                 this.firstLoad = true;
-                this.createMapSource();
+                //this.createMapSource();
             }
         });
     }
+
+    /*
 
     createMapSource() {
         this.domain.mapSource = new DevExpress.data.DataSource({
@@ -262,23 +247,24 @@ export class LoggedInUsersList extends BaseComponentController implements OnInit
         }
         this.changeSelectedRow();
     }
-
+    */
+   
     loadModuleLicenseUsageData() {
-        this.loggedInUsersListService.getModuleLicenseUsageData().then(data => {
-            if (data.message) {
-                this.warningMessage = data.message;
+        this.loggedInUsersListListService.getModuleLicenseUsageData().subscribe(data => {
+            if (data["message"]) {
+                this.warningMessage = data["message"];
                 this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
-                this.currentAvg = data.currentAvg;
-                this.currentPeak = data.currentPeak;
-                this.weekAvg = data.weekAvg;
-                this.weekPeak = data.weekPeak;
-                this.monthAvg = data.monthAvg;
-                this.monthPeak = data.monthPeak;
+                this.currentAvg = data["currentAvg"];
+                this.currentPeak = data["currentPeak"];
+                this.weekAvg = data["weekAvg"];
+                this.weekPeak = data["weekPeak"];
+                this.monthAvg = data["monthAvg"];
+                this.monthPeak = data["monthPeak"];
             }
         });
     }
-    */
+    
 
 
 }

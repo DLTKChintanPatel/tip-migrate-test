@@ -9,7 +9,7 @@
             </div>
 
             <div class='col-xs-4'>
-                <!--
+                
                 <fieldset class="scheduler-border">
 
                     <legend class="scheduler-border" title="{{vari[0].USER_COUNT_INFORMATION}}">
@@ -26,35 +26,36 @@
                         </div>
                     </div>
 
-
+                    
                     <div class="row">
                         <div class="col-md-4">
                             <label
                                 (focus)="helpModalListener(vari[0].CURRENT_DAY, 'License_Usage_Info_GB', 'ee358b425cd01e79ef52c2750a7fd506e4995b61bd385b68f560b34665c04094:2')">{{vari[0].CURRENT_DAY}}</label>
                         </div>
                         <div class="col-md-4">
-                            <input type="text" class="form-control uppercase" [(model)]="currentAvg"
+                            <input type="text" class="form-control uppercase" [(ngModel)]="currentAvg"
                                 readonly="true" autocomplete="off"
                                 (focus)="helpModalListener(vari[0].CURRENT_DAY, 'Current_Day_Average', 'ee358b425cd01e79ef52c2750a7fd506e4995b61bd385b68f560b34665c04094:3')">
                         </div>
                         <div class="col-md-4">
-                            <input type="text" class="form-control uppercase" [(model)]="vm.currentPeak"
+                            <input type="text" class="form-control uppercase" [(ngModel)]="currentPeak"
                                 readonly="true" autocomplete="off"
                                 (focus)="helpModalListener(vari[0].CURRENT_DAY, 'Current_Day_Peak', 'ee358b425cd01e79ef52c2750a7fd506e4995b61bd385b68f560b34665c04094:4')">
                         </div>
                     </div>
+                    
                     <div class="row">
                         <div class="col-md-4">
                             <label
                                 (focus)="helpModalListener(vari[0].PREVIOUS_7_DAYS, 'License_Usage_Info_GB', 'ee358b425cd01e79ef52c2750a7fd506e4995b61bd385b68f560b34665c04094:5')">{{vari[0].PREVIOUS_7_DAYS}}</label>
                         </div>
                         <div class="col-md-4">
-                            <input type="text" class="form-control uppercase" [(model)]="weekAvg" readonly="true"
+                            <input type="text" class="form-control uppercase" [(ngModel)]="weekAvg" readonly="true"
                                 autocomplete="off"
                                 (focus)="helpModalListener(vari[0].PREVIOUS_7_DAYS, 'Previous_7_Days_Average', 'ee358b425cd01e79ef52c2750a7fd506e4995b61bd385b68f560b34665c04094:6')">
                         </div>
                         <div class="col-md-4">
-                            <input type="text" class="form-control uppercase" [(model)]="weekPeak" readonly="true"
+                            <input type="text" class="form-control uppercase" [(ngModel)]="weekPeak" readonly="true"
                                 autocomplete="off"
                                 (focus)="helpModalListener(vari[0].PREVIOUS_7_DAYS, 'Previous_7_Days_Peak', 'ee358b425cd01e79ef52c2750a7fd506e4995b61bd385b68f560b34665c04094:7')">
                         </div>
@@ -65,38 +66,46 @@
                                 (focus)="helpModalListener(vari[0].PREVIOUS_30_DAYS, 'License_Usage_Info_GB', 'ee358b425cd01e79ef52c2750a7fd506e4995b61bd385b68f560b34665c04094:8')">{{vari[0].PREVIOUS_30_DAYS}}</label>
                         </div>
                         <div class="col-md-4">
-                            <input type="text" class="form-control uppercase" [(model)]="monthAvg" readonly="true"
+                            <input type="text" class="form-control uppercase" [(ngModel)]="monthAvg" readonly="true"
                                 autocomplete="off"
                                 (focus)="helpModalListener(vari[0].PREVIOUS_30_DAYS, 'Previous_30_Days_Average', 'ee358b425cd01e79ef52c2750a7fd506e4995b61bd385b68f560b34665c04094:9')">
                         </div>
                         <div class="col-md-4">
-                            <input type="text" class="form-control uppercase" [(model)]="monthPeak" readonly="true"
+                            <input type="text" class="form-control uppercase" [(ngModel)]="monthPeak" readonly="true"
                                 autocomplete="off"
                                 (focus)="helpModalListener(vari[0].PREVIOUS_30_DAYS, 'Previous_30_Days_Peak', 'ee358b425cd01e79ef52c2750a7fd506e4995b61bd385b68f560b34665c04094:10')">
                         </div>
                         
                     </div>
+                    
                 </fieldset>
                 
+               
                 <fieldset class="scheduler-border">
-                    <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].USER_COUNT_INFORMATION}}">
-                        {{vm.vari[0].USER_COUNT_INFORMATION}}</legend>
+                    <legend class="scheduler-border" title="{{vari[0].USER_COUNT_INFORMATION}}">
+                        {{vari[0].USER_COUNT_INFORMATION}}</legend>
                     <div>
-                        <div id="buShowCheckBox" dx-check-box='{ onValueChanged: refresh}' ng-change="vm.loadData()"
-                            ng-model="vm.domain.showAllBu"
-                            ng-focus="vm.helpModalListener(vm.vari[0].SHOW_ALL_BUSINESS_UNITS, 'User_Count_Info_GB', 'ee358b425cd01e79ef52c2750a7fd506e4995b61bd385b68f560b34665c04094:11')">
+                        <div >
+                            
+                            <dx-check-box [(value)]="domain.showAllBu"  (change)="loadData()" id="buShowCheckBox"  
+                            (focus)="helpModalListener(vari[0].SHOW_ALL_BUSINESS_UNITS, 'User_Count_Info_GB', 'ee358b425cd01e79ef52c2750a7fd506e4995b61bd385b68f560b34665c04094:11')"  >
+
+                            </dx-check-box>
+                            <label>{{vari[0].SHOW_ALL_BUSINESS_UNITS}}</label>
+                            
                         </div>
-                        <label>{{vm.vari[0].SHOW_ALL_BUSINESS_UNITS}}</label>
+                        
                     </div>
                     <div>
-                        <label>{{vm.vari[0].TOTAL_USER_COUNT}}</label>
+                        <label>{{vari[0].TOTAL_USER_COUNT}}</label>
                         <input type="text" id="userCountTotal" class="form-control uppercase"
-                            ng-model="vm.totalUserCount" ng-readonly="true" autocomplete="off"
-                            ng-focus="vm.helpModalListener(vm.vari[0].TOTAL_USER_COUNT, 'User_Count_Info_GB', 'ee358b425cd01e79ef52c2750a7fd506e4995b61bd385b68f560b34665c04094:12')">
+                        [(ngModel)]="totalUserCount" readonly="true" autocomplete="off"
+                            (focus)="helpModalListener(vari[0].TOTAL_USER_COUNT, 'User_Count_Info_GB', 'ee358b425cd01e79ef52c2750a7fd506e4995b61bd385b68f560b34665c04094:12')">
                     </div>
 
                 </fieldset>
-                -->
+                
+                
             </div>
 
         </div>
