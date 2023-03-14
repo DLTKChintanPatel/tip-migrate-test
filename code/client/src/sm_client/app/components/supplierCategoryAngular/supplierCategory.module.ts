@@ -6,7 +6,7 @@ import { supplierCategoryState } from "./supplierCategory.state";
 import { SupplierCategoryComponent } from "./supplierCategory.component";
 import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
 import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
-import { DxHtmlEditorModule, DxTextBoxModule } from "devextreme-angular";
+import { DxHtmlEditorModule } from "devextreme-angular";
 import { TipAttachmentBarModule } from "../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
 import { LoginIdFindFormModule } from "../common/findFormAngular/loginIdFindForm/loginIdFindForm.module";
 import { TipInfoDrilldownModule } from "../common/tipInfoDrilldown/tipInfoDrilldown.module";
@@ -17,7 +17,6 @@ import { TipInfoDrilldownModule } from "../common/tipInfoDrilldown/tipInfoDrilld
         FormsModule,
         GridModule,
         TipAttributeDirectivesModule,
-        DxTextBoxModule,
         DxHtmlEditorModule,
         TipAttachmentBarModule,
         LoginIdFindFormModule,

@@ -120,7 +120,7 @@ export class SupplierCategoryDomain extends EventQueueService<SupplierCategoryDo
         this.lastCheckedSupplierCategory = '';
     }
 
-    setOriginalSrCategorySpecificData(record: any): void {
+    setOriginalSrCategorySpecificData(record: SrCategoryListResponseDTO): void {
         this.originalSrCategorySpecificData = record;
     }
 

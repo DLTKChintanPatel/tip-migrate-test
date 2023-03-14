@@ -213,12 +213,7 @@ export class SupplierCategoryService {
                 "alignment":    'center',
                 "dataField":    'revisedBy',
                 "caption":      lang['REVISED_BY'],
-                // "cellTemplate": (container, options) => {
-                //     if (options.data.revisedBy) {
-                //         container.append(`${options.data.revisedBy} `);
-                //         container.append($compile(`<i class="glyphicon glyphicon-info-sign show-pointer" ng-click="vm.drilldownHistoryRevisedBy(${options.rowIndex})"></i>`)($scope));
-                //     }
-                // }
+                "cellTemplate": 'revisedByViewTemplate'
             },
             {
                 "alignment": 'center',
@@ -607,12 +602,7 @@ export class SupplierCategoryService {
                 "alignment":    'center',
                 "dataField":    'ratingAlertUser',
                 "caption":      lang['EMAIL_RECIPIENT_LOGINID'],
-                // "cellTemplate": (container, options) => {
-                //     if (options.data.ratingAlertUser) {
-                //         container.append(`${options.data.ratingAlertUser} `);
-                //         container.append($compile(`<i class="glyphicon glyphicon-info-sign show-pointer" ng-click="vm.drilldownEmailRecipientLoginId(${options.rowIndex})"></i>`)($scope));
-                //     }
-                // }
+                "cellTemplate": 'ratingAlertUserViewTemplate'
             },
             {
                 "alignment": 'center',
@@ -884,23 +874,13 @@ export class SupplierCategoryService {
                 "alignment":    'center',
                 "dataField":    'defaultInternalContact1',
                 "caption":      lang['INTERNAL_CONTACT'],
-                // "cellTemplate": (container, options) => {
-                //     if (options.data.defaultInternalContact1) {
-                //         container.append(`${options.data.defaultInternalContact1} `);
-                //         container.append($compile(`<i class="glyphicon glyphicon-info-sign show-pointer" ng-click="vm.drilldownInternalContact1(${options.rowIndex})"></i>`)($scope));
-                //     }
-                // }
+                "cellTemplate": 'defaultInternalContact1ViewTemplate'
             },
             {
                 "alignment":    'center',
                 "dataField":    'defaultInternalContact2',
                 "caption":      lang['INTERNAL_CONTACT2'],
-                // "cellTemplate": (container, options) => {
-                //     if (options.data.defaultInternalContact2) {
-                //         container.append(`${options.data.defaultInternalContact2} `);
-                //         container.append($compile(`<i class="glyphicon glyphicon-info-sign show-pointer" ng-click="vm.drilldownInternalContact2(${options.rowIndex})"></i>`)($scope));
-                //     }
-                // }
+                "cellTemplate": 'defaultInternalContact2ViewTemplate'
             }
         ];
         return columns;

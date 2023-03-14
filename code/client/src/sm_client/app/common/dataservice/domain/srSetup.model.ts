@@ -1,7 +1,5 @@
 import { DomainBase } from '../domain/domainBase.model';
 export interface SrSetup extends DomainBase {
-    setResetCategoryForSkipLot: any;
-    setOrResetFlag: any;
     srSetupPk?: number;
     useNcCcaCode?: string;
     useNcScales?: string;

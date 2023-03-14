@@ -136,7 +136,9 @@
                         </div>
                         <div class="equal-margin" attr.title="{{vari[0].USE_ACTIVE_OR_CALENDAR_MONTHS_WHEN_PROCESSING_BLENDED_RATINGS}}">
                             <label >{{vari[0].USE_ACTIVE_OR_CALENDAR_MONTHS_WHEN_PROCESSING_BLENDED_RATINGS}}</label>
-                            <select ng-options="key as value for (key, value) in activeOrCalendarMonths" class="form-control" [(ngModel)]="calcActiveOrCal" [disabled]="domain.isSrSetupReadOnly" (ngModelChange)="updateField()" (focus)="helpModalListener(vari[0].USE_ACTIVE_OR_CALENDAR_MONTHS_WHEN_PROCESSING_BLENDED_RATINGS, 'Use_Active_Cal_Months', '02a1cf8edbe4b78dfeeb122dc9b28a330f103c0eb691e61a11f4b9f6fce64034:3')"></select>
+                            <select class="form-control" [(ngModel)]="calcActiveOrCal" [disabled]="domain.isSrSetupReadOnly" (ngModelChange)="updateField()" (focus)="helpModalListener(vari[0].USE_ACTIVE_OR_CALENDAR_MONTHS_WHEN_PROCESSING_BLENDED_RATINGS, 'Use_Active_Cal_Months', '02a1cf8edbe4b78dfeeb122dc9b28a330f103c0eb691e61a11f4b9f6fce64034:3')">
+                                <option *ngFor="let key in activeOrCalendarMonths" [ngValue]="key">{{activeOrCalendarMonths[key]}}</option>
+                            </select>
                         </div>
                         <div class="equal-margin" attr.title="{{vari[0].RATINGS_UTILIZE_WORK_DAY_CALENDAR}}">
                             <label>NOTE:{{vari[0].RATINGS_UTILIZE_WORK_DAY_CALENDAR}}</label>
@@ -174,7 +176,7 @@
                                     <input type="text" class="form-control" [readonly]="domain.isSrSetupReadOnly" [(ngModel)]="defaultInternalContact1" (ngModelChange)="updateField()" (blur)="onDefaultContact1Blur()" name="none" autocomplete="off"
                                     (focus)="helpModalListener(vari[0].INTERNAL_CONTACT, 'INTERNAL_CONTACT', '02a1cf8edbe4b78dfeeb122dc9b28a330f103c0eb691e61a11f4b9f6fce64034:8')"/>
                                     <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 75px)" (click)="viewInfoDrilldown(defaultInternalContact1, vari[0].INTERNAL_CONTACT, enums.INFO_DRILLDOWN_TYPE.ASSIGNTO)"><i class="glyphicon glyphicon-info-sign"></i></span>
-                                    <span [hidden] = "domain.isSrSetupReadOnly" class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" (click)="openLoginIdFindForm('defaultInternalContact1', 'genTab', 'general')"><i class="fa fa-ellipsis-v"></i></span>
+                                    <span [hidden]="domain.isSrSetupReadOnly" class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" (click)="openLoginIdFindForm('defaultInternalContact1', 'genTab', 'general')"><i class="fa fa-ellipsis-v"></i></span>
                                 </div>
                             </div>
                         </div>
@@ -185,7 +187,7 @@
                                     <input type="text" class="form-control" [readonly]="domain.isSrSetupReadOnly" [(ngModel)]="defaultInternalContact2" (ngModelChange)="updateField()" (blur)="onDefaultContact2Blur()" name="none" autocomplete="off"
                                     (focus)="helpModalListener(vari[0].INTERNAL_CONTACT2, 'INTERNAL_CONTACT2', '02a1cf8edbe4b78dfeeb122dc9b28a330f103c0eb691e61a11f4b9f6fce64034:9')"/>
                                     <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 75px)" (click)="viewInfoDrilldown(defaultInternalContact2, vari[0].INTERNAL_CONTACT, enums.INFO_DRILLDOWN_TYPE.ASSIGNTO)"><i class="glyphicon glyphicon-info-sign"></i></span>
-                                    <span class="form-control-feedback" [hidden] = "domain.isSrSetupReadOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" (click)="openLoginIdFindForm('defaultInternalContact2', 'genTab', 'general')"><i class="fa fa-ellipsis-v"></i></span>
+                                    <span class="form-control-feedback" [hidden]="domain.isSrSetupReadOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" (click)="openLoginIdFindForm('defaultInternalContact2', 'genTab', 'general')"><i class="fa fa-ellipsis-v"></i></span>
                                 </div>
                             </div>
                         </div>
@@ -197,7 +199,9 @@
                     <hr class="sqm-hr">
                     <div class="equal-margin">
                         <label attr.title="{{vari[0].EVALUATE_CERTIFICATION_VALUE_FROM_SUPPLIER_MASTER_PART_NUM_OR_BOTH}}" >{{vari[0].EVALUATE_CERTIFICATION_VALUE_FROM_SUPPLIER_MASTER_PART_NUM_OR_BOTH}}</label>
-                        <select ng-options="key as value for (key, value) in certValue" class="form-control" [(ngModel)]="srCertFromSmPn" [disabled]="domain.isSrSetupReadOnly" (ngModelChange)="updateField()" (focus)="helpModalListener(vari[0].EVALUATE_CERTIFICATION_VALUE_FROM_SUPPLIER_MASTER_PART_NUM_OR_BOTH, 'Use_certif_value_from', '02a1cf8edbe4b78dfeeb122dc9b28a330f103c0eb691e61a11f4b9f6fce64034:10')"></select>
+                        <select [(ngModel)]="srCertFromSmPn" [disabled]="domain.isSrSetupReadOnly" (ngModelChange)="updateField()" (focus)="helpModalListener(vari[0].EVALUATE_CERTIFICATION_VALUE_FROM_SUPPLIER_MASTER_PART_NUM_OR_BOTH, 'Use_certif_value_from', '02a1cf8edbe4b78dfeeb122dc9b28a330f103c0eb691e61a11f4b9f6fce64034:10')">
+                            <option *ngFor="let key in certValue" [ngValue]="key">{{certValue[key]}}</option>
+                        </select>
                     </div>
                     <div class="row">
                         <div class="col-sm-9">
@@ -217,37 +221,11 @@
                         <div class="col-sm-9">
                             <label class="sr-cat-header-fontsize wrap-lablel" style="width:110px" attr.title="{{vari[0].USE_RATING_OF}}" >{{vari[0].USE_RATING_OF}}</label>
                             <hr class="sqm-hr">
-                            <select ng-options="key as value for (key, value) in ratingOptions" class="form-control" [(ngModel)]="bidcalcUseRate" [disabled]="domain.isSrSetupReadOnly" (ngModelChange)="updateField()" (focus)="helpModalListener(vari[0].USE_RATING_OF, 'Use_Rating_Of', '02a1cf8edbe4b78dfeeb122dc9b28a330f103c0eb691e61a11f4b9f6fce64034:13')"></select>
+                            <select class="form-control" [(ngModel)]="bidcalcUseRate" [disabled]="domain.isSrSetupReadOnly" (ngModelChange)="updateField()" (focus)="helpModalListener(vari[0].USE_RATING_OF, 'Use_Rating_Of', '02a1cf8edbe4b78dfeeb122dc9b28a330f103c0eb691e61a11f4b9f6fce64034:13')">
+                                <option *ngFor="let key of ratingOptions" [ngValue]="key">{{ratingOptions[key]}}</option>
+                            </select>
                         </div>
                     </div>
-                    <!--<div class="row equal-margin">
-                        <div class="col-sm-9">
-                            <label class="sr-cat-header-fontsize wrap-lablel" style="width:110px" (focus)="helpModalListener(vari[0].IF_NO_ACTIVITY_IN_PERIOD, 'If_No_Activity_Receipts', '02a1cf8edbe4b78dfeeb122dc9b28a330f103c0eb691e61a11f4b9f6fce64034:14')" >{{vari[0].IF_NO_ACTIVITY_IN_PERIOD}}</label>
-                            <hr class="sqm-hr">
-                            <div class="equal-margin">
-                                <label attr.title="{{vari[0].CARRY_OVER_PREVIOUS_MONTH}}" >{{vari[0].CARRY_OVER_PREVIOUS_MONTH}}</label>
-                                <input type="checkbox" class="sqm-checkbox" [(ngModel)]="carryoverForNoActiv"  tipTrueFalseValue trueValue ="T" falseValue ="F" style="float:right" [disabled]="domain.isSrSetupReadOnly" (ngModelChange)="onCarryOverPrevMonthNoActivity()" (focus)="helpModalListener(vari[0].CARRY_OVER_PREVIOUS_MONTH, 'If_No_Activity_Receipts', '02a1cf8edbe4b78dfeeb122dc9b28a330f103c0eb691e61a11f4b9f6fce64034:15')">
-                            </div>
-                            <div class="equal-margin">
-                                <label attr.title="{{vari[0].RATING_APPLIED}}" class="wrap-lablel" style="width:95px" >{{vari[0].RATING_APPLIED}}</label>
-                                <input type="text" validateNumber class="form-control" [readonly]="carryoverForNoActiv != 'F'" [(ngModel)]="valueForNoActiv" (ngModelChange)="updateField()" (focus)="helpModalListener(vari[0].RATING_APPLIED, 'If_No_Activity_Receipts', '02a1cf8edbe4b78dfeeb122dc9b28a330f103c0eb691e61a11f4b9f6fce64034:16')">
-                            </div>
-                        </div>
-                    </div>
-                    <div class="row equal-margin">
-                        <div class="col-sm-9">
-                            <label class="sr-cat-header-fontsize wrap-lablel" style="width:110px" attr.title="{{vari[0].IF_NO_ACTIVITY_IN_PERIOD}}" (focus)="helpModalListener(vari[0].IF_NO_RECEIPTS_IN_PERIOD, 'If_No_Activity_Receipts', '02a1cf8edbe4b78dfeeb122dc9b28a330f103c0eb691e61a11f4b9f6fce64034:17')" >{{vari[0].IF_NO_RECEIPTS_IN_PERIOD}}</label>
-                            <hr class="sqm-hr">
-                            <div class="equal-margin">
-                                <label attr.title="{{vari[0].CARRY_OVER_PREVIOUS_MONTH}}" >{{vari[0].CARRY_OVER_PREVIOUS_MONTH}}</label>
-                                <input type="checkbox" class="sqm-checkbox" [(ngModel)]="carryoverForNoRecpt"  tipTrueFalseValue trueValue ="T" falseValue ="F" style="float:right" [disabled]="domain.isSrSetupReadOnly" (ngModelChange)="onCarryOverPrevMonthNoReceipt()" (focus)="helpModalListener(vari[0].CARRY_OVER_PREVIOUS_MONTH, 'If_No_Activity_Receipts', '02a1cf8edbe4b78dfeeb122dc9b28a330f103c0eb691e61a11f4b9f6fce64034:18')">
-                            </div>
-                            <div class="equal-margin">
-                                <label attr.title="{{vari[0].RATING_APPLIED}}" class="wrap-lablel" style="width:95px" >{{vari[0].RATING_APPLIED}}</label>
-                                <input type="text" validateNumber class="form-control" [readonly]="carryoverForNoRecpt != 'F'" [(ngModel)]="valueForNoRecpt" (ngModelChange)="updateField()" (focus)="helpModalListener(vari[0].RATING_APPLIED, 'If_No_Activity_Receipts', '02a1cf8edbe4b78dfeeb122dc9b28a330f103c0eb691e61a11f4b9f6fce64034:19')">
-                            </div>
-                        </div>
-                    </div>-->
                 </div>
 
                 <div class="col-md-4 col-sm-6 col-xs-12">
@@ -262,17 +240,17 @@
                         </div>
                         <div >
                             <label attr.title="{{vari[0].SET_RESET_SUPPLIERS_IN_CATEGORY_FOR_USE}}" >{{vari[0].SET_RESET_SUPPLIERS_IN_CATEGORY_FOR_USE}}</label>
-                            <input type="checkbox" class="sqm-checkbox" [(ngModel)]="setResetCategoryForSkipLot" [disabled]="domain.isSrSetupReadOnly || useInSkipLot == 'F'" ng-true-value="'true'" ng-false-value="'false'" style="float:right" (ngModelChange)="updateField()"
+                            <input type="checkbox" class="sqm-checkbox" [(ngModel)]="setResetCategoryForSkipLot" [disabled]="domain.isSrSetupReadOnly || useInSkipLot == 'F'" style="float:right" (ngModelChange)="updateField()"
                             (focus)="helpModalListener(vari[0].SET_RESET_SUPPLIERS_IN_CATEGORY_FOR_USE, 'SET_RESET_SUPPLIERS_IN_CATEGORY_FOR_USE', '02a1cf8edbe4b78dfeeb122dc9b28a330f103c0eb691e61a11f4b9f6fce64034:22')"/>
                         </div >
                         <br/>
                         <label style="margin-right:20px; width:95px;" attr.title="{{vari[0].RESET}}" class="wrap-lablel">
-                            <input type="radio" class="sqm-radio" [(ngModel)]="setOrResetFlag" value="reset" [disabled]="domain.isSrSetupReadOnly || setResetCategoryForSkipLot == 'false' || useInSkipLot == 'F'" (ngModelChange)="updateField()"
+                            <input type="radio" class="sqm-radio" [(ngModel)]="setOrResetFlag" value="reset" [disabled]="domain.isSrSetupReadOnly || setResetCategoryForSkipLot == false || useInSkipLot == 'F'" (ngModelChange)="updateField()"
                             (focus)="helpModalListener(vari[0].RESET, 'RESET', '02a1cf8edbe4b78dfeeb122dc9b28a330f103c0eb691e61a11f4b9f6fce64034:23')">
                             {{vari[0].RESET}}
                         </label>
                         <label attr.title="{{vari[0].SET}}" class="wrap-lablel" style="width:95px">
-                            <input type="radio" class="sqm-radio" [(ngModel)]="setOrResetFlag" value="set" [disabled]="domain.isSrSetupReadOnly || setResetCategoryForSkipLot == 'false' || useInSkipLot == 'F'" (ngModelChange)="updateField()" checked
+                            <input type="radio" class="sqm-radio" [(ngModel)]="setOrResetFlag" value="set" [disabled]="domain.isSrSetupReadOnly || setResetCategoryForSkipLot == false || useInSkipLot == 'F'" (ngModelChange)="updateField()" checked
                             (focus)="helpModalListener(vari[0].SET, 'SET', '02a1cf8edbe4b78dfeeb122dc9b28a330f103c0eb691e61a11f4b9f6fce64034:24')">
                             {{vari[0].SET}}
                         </label><br/>
@@ -286,8 +264,10 @@
                         <div class="col-sm-9">
                             <label class="sr-cat-header-fontsize wrap-lablel" style="width:180px" attr.title="{{vari[0].SKIP_LOT_USE_RATING_OF}}">{{vari[0].SKIP_LOT_USE_RATING_OF}}</label>
                             <hr class="sqm-hr">
-                            <select ng-options="key as value for (key, value) in SkipLotRatingOptions" class="form-control" [(ngModel)]="skipLotUseRating" [disabled]="domain.isSrSetupReadOnly || useInSkipLot == 'F'" (ngModelChange)="updateField()"
-                            (focus)="helpModalListener(vari[0].SKIP_LOT_USE_RATING_OF, 'SKIP_LOT_USE_RATING_OF', '02a1cf8edbe4b78dfeeb122dc9b28a330f103c0eb691e61a11f4b9f6fce64034:26')"></select>
+                            <select class="form-control" [(ngModel)]="skipLotUseRating" [disabled]="domain.isSrSetupReadOnly || useInSkipLot == 'F'" (ngModelChange)="updateField()"
+                            (focus)="helpModalListener(vari[0].SKIP_LOT_USE_RATING_OF, 'SKIP_LOT_USE_RATING_OF', '02a1cf8edbe4b78dfeeb122dc9b28a330f103c0eb691e61a11f4b9f6fce64034:26')">
+                                <option *ngFor="let key in SkipLotRatingOptions" [ngValue]="key">{{SkipLotRatingOptions[key]}}</option>
+                            </select>
                         </div>
                     </div>
                     <div class="row">
@@ -352,8 +332,9 @@
                     </div>
                     <div class="equal-margin">
                         <label attr.title="{{vari[0].CA_STATUS_RATE}}" class="wrap-lablel" style="width:440px" >{{vari[0].CA_STATUS_RATE}}</label>
-						<select ng-options="key as value for (key, value) in caStatusRates" class="form-control" [(ngModel)]="caStatusRate" [disabled]="domain.isSrSetupReadOnly" (ngModelChange)="updateField()" (focus)="helpModalListener(vari[0].CA_STATUS_RATE, 'Base_rating_CA_Status', '02a1cf8edbe4b78dfeeb122dc9b28a330f103c0eb691e61a11f4b9f6fce64034:37')"></select>
-                        <!-- <input type="text" class="form-control" [(ngModel)]="caStatusRate" [readonly]="" (ngModelChange)="updateField()" name="none" autocomplete="off"> -->
+						<select class="form-control" [(ngModel)]="caStatusRate" [disabled]="domain.isSrSetupReadOnly" (ngModelChange)="updateField()" (focus)="helpModalListener(vari[0].CA_STATUS_RATE, 'Base_rating_CA_Status', '02a1cf8edbe4b78dfeeb122dc9b28a330f103c0eb691e61a11f4b9f6fce64034:37')">
+                            <option *ngFor="let key in caStatusRates" [ngValue]="key">{{caStatusRates[key]}}</option>
+                        </select>
                     </div>
                     <div class="equal-margin">
                         <label attr.title="{{vari[0].USE_CAUSE_CODE_FOR_COUNT}}" class="wrap-lablel" style="width:517px" >{{vari[0].USE_CAUSE_CODE_FOR_COUNT}}</label>
@@ -388,7 +369,9 @@
                             <div class="row equal-margin">
                                 <div class="col-sm-4 col-md-4">
                                     <label attr.title="{{vari[0].RATE_METHOD}}" class="wrap-lablel" style="width:105px" >{{vari[0].RATE_METHOD}}</label>
-                                    <select  ng-options="key as value for (key, value) in RateMethod" class="form-control" [(ngModel)]="winOrScaleDel" [disabled]="domain.isSrSetupReadOnly" (ngModelChange)="updateField()" (focus)="helpModalListener(vari[0].RATE_METHOD, 'Rate_Method', '02a1cf8edbe4b78dfeeb122dc9b28a330f103c0eb691e61a11f4b9f6fce64034:41')"></select>
+                                    <select class="form-control" [(ngModel)]="winOrScaleDel" [disabled]="domain.isSrSetupReadOnly" (ngModelChange)="updateField()" (focus)="helpModalListener(vari[0].RATE_METHOD, 'Rate_Method', '02a1cf8edbe4b78dfeeb122dc9b28a330f103c0eb691e61a11f4b9f6fce64034:41')">
+                                        <option *ngFor="let key in RateMethod" [ngValue]="key">{{RateMethod[key]}}</option>
+                                    </select>
                                 </div>
                                 <div class="col-sm-8 col-md-8">
                                     <label attr.title="{{vari[0].EXCLUDE_RECEIVERS_WITH_THIS_BUYER}}" class="wrap-lablel" style="width:250px" >{{vari[0].EXCLUDE_RECEIVERS_WITH_THIS_BUYER}}</label>
@@ -578,7 +561,7 @@
                     </div>
                     <div class="equal-margin">
                         <label class="wrap-lablel" style="width:50px"  attr.title="{{vari[0].TOTAL}}">{{vari[0].TOTAL}}</label>
-                        <input type="text" validateNumber class="form-control custom-input-size" [readonly]="true" [(ngModel)]="deliveryTotal" ng-value="deliveryTotal= parseFloat(receivingDeliveryWeight) + parseFloat(poLineDeliveryWeight)" (ngModelChange)="updateField()"
+                        <input type="text" validateNumber class="form-control custom-input-size" [readonly]="true" [(ngModel)]="deliveryTotal" [value]="receivingDeliveryWeight + poLineDeliveryWeight" (ngModelChange)="updateField()"
                         (focus)="helpModalListener(vari[0].TOTAL, 'TOTAL', '02a1cf8edbe4b78dfeeb122dc9b28a330f103c0eb691e61a11f4b9f6fce64034:61')">
                     </div>
                 </div>
@@ -601,13 +584,9 @@
                         <label class="wrap-lablel" style="width:220px"  attr.title="{{vari[0].FINAL_CA_RATING_WEIGHT}}" >{{vari[0].FINAL_CA_RATING_WEIGHT}}</label>
                         <input type="text" validateNumber max="100.00" min="0.00" class="form-control custom-input-size" [(ngModel)]="qca" [readonly]="domain.isSrSetupReadOnly" (ngModelChange)="updateField()" (focus)="helpModalListener(vari[0].FINAL_CA_RATING_WEIGHT, 'Blended_Ratings_Quality_Settings', '02a1cf8edbe4b78dfeeb122dc9b28a330f103c0eb691e61a11f4b9f6fce64034:67')">
                     </div>
-                    <!-- <div class="equal-margin">
-                        <label class="wrap-lablel" style="width:230px"  attr.title="{{vari[0].DEFECTS_PER_MILLION_RATING_WEIGHT}}">{{vari[0].DEFECTS_PER_MILLION_RATING_WEIGHT}}</label>
-                        <input type="text" validateNumber class="form-control custom-input-size" [(ngModel)]="dpmoWeight" [readonly]="domain.isSrSetupReadOnly" (ngModelChange)="updateField()">
-                    </div> -->
                     <div class="equal-margin">
                         <label class="wrap-lablel" style="width:50px"  attr.title="{{vari[0].TOTAL}}" >{{vari[0].TOTAL}}</label>
-                        <input type="text" validateNumber class="form-control custom-input-size" [readonly]="true" [(ngModel)]="qualityTotal" (ngModelChange)="updateField()" ng-value="qualityTotal = parseFloat(qualitativeAnalysisWeight) + parseFloat(qriQual) + parseFloat(finalNcRatingWeight) + parseFloat(qca) + parseFloat(dpmoWeight)" (focus)="helpModalListener(vari[0].TOTAL, 'Total_Quality_Setting', '02a1cf8edbe4b78dfeeb122dc9b28a330f103c0eb691e61a11f4b9f6fce64034:68')">
+                        <input type="text" validateNumber class="form-control custom-input-size" [readonly]="true" [(ngModel)]="qualityTotal" (ngModelChange)="updateField()" [value]="qualitativeAnalysisWeight + qriQual + finalNcRatingWeight + qca + dpmoWeight" (focus)="helpModalListener(vari[0].TOTAL, 'Total_Quality_Setting', '02a1cf8edbe4b78dfeeb122dc9b28a330f103c0eb691e61a11f4b9f6fce64034:68')">
                     </div>
                 </div>
                 <div class="col-md-4">
@@ -637,13 +616,9 @@
                         <label class="wrap-lablel" style="width:220px"  attr.title="{{vari[0].FINAL_CA_RATING_WEIGHT}}" >{{vari[0].FINAL_CA_RATING_WEIGHT}}</label>
                         <input type="text" validateNumber max="100.00" min="0.00" class="form-control custom-input-size" [(ngModel)]="rca" [readonly]="domain.isSrSetupReadOnly" (ngModelChange)="updateField()" (focus)="helpModalListener(vari[0].FINAL_CA_RATING_WEIGHT, 'Blended_Ratings_Overall_Settings', '02a1cf8edbe4b78dfeeb122dc9b28a330f103c0eb691e61a11f4b9f6fce64034:75')">
                     </div>
-                    <!-- <div class="equal-margin">
-                        <label class="wrap-lablel" style="width:220px"  attr.title="{{vari[0].DEFECTS_PER_MILLION_RATING_WEIGHT}}">{{vari[0].DEFECTS_PER_MILLION_RATING_WEIGHT}}</label>
-                        <input type="text" validateNumber class="form-control custom-input-size" [(ngModel)]="dpmoWeightOverall" [readonly]="domain.isSrSetupReadOnly" (ngModelChange)="updateField()">
-                    </div> -->
                     <div class="equal-margin">
                         <label class="wrap-lablel" style="width:50px"  attr.title="{{vari[0].TOTAL}}" >{{vari[0].TOTAL}}</label>
-                        <input type="text" validateNumber class="form-control custom-input-size" [readonly]="true" [(ngModel)]="overallTotal" (ngModelChange)="updateField()" ng-value="overallTotal = parseFloat(rriDel) + parseFloat(poLineDeliveryWeightOverall) + parseFloat(qualitativeAnalysisWeightOverall) + parseFloat(rriQual) + parseFloat(finalNcRatingWeightOverall) + parseFloat(rca) + parseFloat(dpmoWeightOverall)" (focus)="helpModalListener(vari[0].TOTAL, 'Totals_Overall_Setting', '02a1cf8edbe4b78dfeeb122dc9b28a330f103c0eb691e61a11f4b9f6fce64034:76')">
+                        <input type="text" validateNumber class="form-control custom-input-size" [readonly]="true" [(ngModel)]="overallTotal" (ngModelChange)="updateField()" [value]="rriDel + poLineDeliveryWeightOverall + qualitativeAnalysisWeightOverall + rriQual + finalNcRatingWeightOverall + rca + dpmoWeightOverall" (focus)="helpModalListener(vari[0].TOTAL, 'Totals_Overall_Setting', '02a1cf8edbe4b78dfeeb122dc9b28a330f103c0eb691e61a11f4b9f6fce64034:76')">
                     </div>
                 </div>
             </div>
@@ -676,15 +651,21 @@
                         <hr class="sqm-hr">
                         <div>
                             <label class="wrap-lablel" style="width:90px;" attr.title="{{vari[0].PART_NUMBER}}" >{{vari[0].PART_NUMBER}}</label>
-                            <select [(ngModel)]="pnValidate" ng-options="code for code in partNumberValidations" class="form-control" [disabled]="domain.isSrSetupReadOnly" (ngModelChange)="updateField()" (focus)="helpModalListener(vari[0].PART_NUMBER, 'Validation', '02a1cf8edbe4b78dfeeb122dc9b28a330f103c0eb691e61a11f4b9f6fce64034:81')"></select>
+                            <select [(ngModel)]="pnValidate" class="form-control" [disabled]="domain.isSrSetupReadOnly" (ngModelChange)="updateField()" (focus)="helpModalListener(vari[0].PART_NUMBER, 'Validation', '02a1cf8edbe4b78dfeeb122dc9b28a330f103c0eb691e61a11f4b9f6fce64034:81')">
+                                <option *ngFor="let option of partNumberValidations" [ngValue]="option">{{option}}</option>
+                            </select>
                         </div>
                         <div class="equal-margin">
                             <label class="wrap-lablel" style="width:70px;" attr.title="{{vari[0].CAPABILITY}}" >{{vari[0].CAPABILITY}}</label>
-                            <select [(ngModel)]="capabilityValidate" ng-options="code for code in capabilityValidations" class="form-control" [disabled]="domain.isSrSetupReadOnly" (ngModelChange)="updateField()" (focus)="helpModalListener(vari[0].CAPABILITY, 'Validation', '02a1cf8edbe4b78dfeeb122dc9b28a330f103c0eb691e61a11f4b9f6fce64034:82')"></select>
+                            <select [(ngModel)]="capabilityValidate" class="form-control" [disabled]="domain.isSrSetupReadOnly" (ngModelChange)="updateField()" (focus)="helpModalListener(vari[0].CAPABILITY, 'Validation', '02a1cf8edbe4b78dfeeb122dc9b28a330f103c0eb691e61a11f4b9f6fce64034:82')">
+                                <option *ngFor="let option of capabilityValidations" [ngValue]="option">{{option}}</option>
+                            </select>
                         </div>
                         <div class="equal-margin">
                             <label class="wrap-lablel" style="width:120px;" attr.title="{{vari[0].COMMODITY_CODE}}" >{{vari[0].COMMODITY_CODE}}</label>
-                            <select [(ngModel)]="commodityValidate" ng-options="code for code in commodityCodeValidations" class="form-control" [disabled]="domain.isSrSetupReadOnly" (ngModelChange)="updateField()" (focus)="helpModalListener(vari[0].COMMODITY_CODE, 'Validation', '02a1cf8edbe4b78dfeeb122dc9b28a330f103c0eb691e61a11f4b9f6fce64034:83')"></select>
+                            <select [(ngModel)]="commodityValidate" class="form-control" [disabled]="domain.isSrSetupReadOnly" (ngModelChange)="updateField()" (focus)="helpModalListener(vari[0].COMMODITY_CODE, 'Validation', '02a1cf8edbe4b78dfeeb122dc9b28a330f103c0eb691e61a11f4b9f6fce64034:83')">
+                                <option *ngFor="let option of commodityCodeValidations" [ngValue]="option">{{option}}</option>
+                            </select>
                         </div>
                         <div class="equal-margin">
                             <label attr.title="{{vari[0].PART_STATUS_EFFECTIVE_FROM}}">{{vari[0].PART_STATUS_EFFECTIVE_FROM}}</label>
@@ -729,8 +710,10 @@
                         (focus)="helpModalListener(vari[0].SENDING_ALERT_NOTIFICATION, 'SENDING_ALERT_NOTIFICATION', '02a1cf8edbe4b78dfeeb122dc9b28a330f103c0eb691e61a11f4b9f6fce64034:87')">
                     </div>
                     <div style="margin: 25px 0">
-                        <select [(ngModel)]="alertUseRate" ng-options="key as value for (key, value) in alertUseRateOptions" class="form-control" [disabled]="domain.isSrSetupReadOnly" (ngModelChange)="updateField()"
-                        (focus)="helpModalListener(vari[0].SENDING_ALERT_NOTIFICATION, 'SENDING_ALERT_NOTIFICATION', '02a1cf8edbe4b78dfeeb122dc9b28a330f103c0eb691e61a11f4b9f6fce64034:88')"></select>
+                        <select [(ngModel)]="alertUseRate" class="form-control" [disabled]="domain.isSrSetupReadOnly" (ngModelChange)="updateField()"
+                            (focus)="helpModalListener(vari[0].SENDING_ALERT_NOTIFICATION, 'SENDING_ALERT_NOTIFICATION', '02a1cf8edbe4b78dfeeb122dc9b28a330f103c0eb691e61a11f4b9f6fce64034:88')">
+                            <option *ngFor="let key in alertUseRateOptions" [ngValue]="key">{{alertUseRateOptions[key]}}</option>
+                        </select>
                     </div>
                 </div>
                 <div class="col-offset-2 col-md-5 col-sm-12">  
@@ -769,7 +752,9 @@
                             <div class="row equal-margin">
                                 <div class="col-sm-4 col-md-4">
                                     <label class="wrap-lablel" style="width:100px;" attr.title="{{vari[0].RATE_METHOD }}" >{{vari[0].RATE_METHOD}}</label>
-                                    <select [(ngModel)]="poRateMethod" ng-options="poRate for poRate in PoRateMethods" class="form-control" [disabled]="domain.isSrSetupReadOnly" (ngModelChange)="updateField()" (focus)="helpModalListener(vari[0].RATE_METHOD, 'Rate_Method', '02a1cf8edbe4b78dfeeb122dc9b28a330f103c0eb691e61a11f4b9f6fce64034:92')"></select>
+                                    <select [(ngModel)]="poRateMethod" class="form-control" [disabled]="domain.isSrSetupReadOnly" (ngModelChange)="updateField()" (focus)="helpModalListener(vari[0].RATE_METHOD, 'Rate_Method', '02a1cf8edbe4b78dfeeb122dc9b28a330f103c0eb691e61a11f4b9f6fce64034:92')">
+                                        <option *ngFor="let option of PoRateMethods" [ngValue]="option">{{option}}</option>
+                                    </select>
                                 </div>
                                 <div class="col-sm-8 col-md-8">
                                     <label class="wrap-lablel" style="width:256px;" attr.title="{{vari[0].EXCLUDE_POS_WITH_THIS_BUYER}}">{{vari[0].EXCLUDE_POS_WITH_THIS_BUYER}}</label>
@@ -795,18 +780,6 @@
                                         <input type="checkbox" class="sqm-checkbox" [(ngModel)]="usePoDateMRP"  tipTrueFalseValue trueValue ="T" falseValue ="F" [disabled]="domain.isSrSetupReadOnly" (ngModelChange)="updatePoDate('dateMRP')" (focus)="helpModalListener(vari[0].DATE_MRP_NEEDED, 'Date_MRP_Needs', '02a1cf8edbe4b78dfeeb122dc9b28a330f103c0eb691e61a11f4b9f6fce64034:97')">
                                         <label attr.title="{{vari[0].DATE_MRP_NEEDED}}" >{{vari[0].DATE_MRP_NEEDED}}</label>
                                     </div>
-                                    <!-- <div class="equal-margin">
-                                        <label class="sr-cat-header-fontsize wrap-lablel" style="width:160px;" attr.title="{{vari[0].DELIVERY_WEIGHTING}}">{{vari[0].DELIVERY_WEIGHTING}}</label> 
-                                        <hr class="sqm-hr">
-                                    </div>
-                                    <div class="equal-margin">
-                                        <label class="wrap-lablel" style="width:50px;" attr.title="{{vari[0].PIECES}}">{{vari[0].PIECES}}</label>
-                                        <input type="text" validateNumber class="form-control" [(ngModel)]="poDelivPieces" [readonly]="domain.isSrSetupReadOnly" (ngModelChange)="updateField()">
-                                    </div>
-                                    <div class="equal-margin">
-                                        <label class="wrap-lablel" style="width:35px;" attr.title="{{vari[0].LOTS}}">{{vari[0].LOTS}}</label>
-                                        <input type="text" validateNumber class="form-control" [(ngModel)]="poDelivLots" [readonly]="domain.isSrSetupReadOnly" (ngModelChange)="updateField()">
-                                    </div> -->
                                 </div>
                                 <div class="col-sm-6 col-md-6">
                                     <div class="equal-margin">
@@ -946,6 +919,12 @@
                     [results]="historyGridData"
                     [stateGenericName]="historyGridGenericName"
                     [gridHelper]="historyGridHelper"
+                    [templates]="[
+                        {templateName: 'revisedByViewTemplate', template: revisedByViewTemplate},
+                        {templateName: 'ratingAlertUserViewTemplate', template: ratingAlertUserViewTemplate},
+                        {templateName: 'defaultInternalContact1ViewTemplate', template: defaultInternalContact1ViewTemplate},
+                        {templateName: 'defaultInternalContact2ViewTemplate', template: defaultInternalContact2ViewTemplate},
+                    ]"
                     [lang]="vari[0]">
                 </tip-grid-angular>
             </div>
@@ -961,6 +940,35 @@
             </div>
         </div>
     </div>
+
+    <ng-template #revisedByViewTemplate let-options="options">
+        <div class="cell-findform-editbox">
+            {{options.value}}
+            <i *ngIf="options.value" class="glyphicon glyphicon-info-sign show-pointer" (click)="drilldownHistoryRevisedBy(options.value)"></i>
+        </div>
+    </ng-template>
+
+    <ng-template #ratingAlertUserViewTemplate let-options="options">
+        <div class="cell-findform-editbox">
+            {{options.value}}
+            <i *ngIf="options.value" class="glyphicon glyphicon-info-sign show-pointer" (click)="drilldownEmailRecipientLoginId(options.value)"></i>
+        </div>
+    </ng-template>
+
+    <ng-template #defaultInternalContact1ViewTemplate let-options="options">
+        <div class="cell-findform-editbox">
+            {{options.value}}
+            <i *ngIf="options.value" class="glyphicon glyphicon-info-sign show-pointer" (click)="drilldownInternalContact1(options.value)"></i>
+        </div>
+    </ng-template>
+
+    <ng-template #defaultInternalContact2ViewTemplate let-options="options">
+        <div class="cell-findform-editbox">
+            {{options.value}}
+            <i *ngIf="options.value" class="glyphicon glyphicon-info-sign show-pointer" (click)="drilldownInternalContact2(options.value)"></i>
+        </div>
+    </ng-template>
+
     <div id="list" class="tabcontent white-bk" style="padding:20px" [hidden]="uiConfigTabActive">
         <div class="row equal-margin">   
             <div class="col-md-12 col-sm-12">
@@ -1054,6 +1062,4 @@
 </div>
 
 <tip-info-drill-down *ngIf="infoDrillDown.componentLoaded" [lang]="vari[0]"></tip-info-drill-down>
-<!-- <tip-zoom-memo-form [lang]="vari[0]"></tip-zoom-memo-form> -->
 <tip-login-id-find-form [lang]="vari[0]" *ngIf="loginIdFindForm.componentLoaded" (onOkClicked)="loginIdFindFormGridClickOK($event)"></tip-login-id-find-form>
-<!-- <tip-data-segment-find-form [lang]="vari[0]" *ngIf="dataSegmentFindForm.componentLoaded" (onOkClicked)="dataSegmentFindFormGridClickOK($event)"></tip-data-segment-find-form> -->
