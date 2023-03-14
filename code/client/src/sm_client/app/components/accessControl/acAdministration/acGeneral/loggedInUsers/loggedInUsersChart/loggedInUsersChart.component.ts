@@ -28,6 +28,7 @@ export class LoggedInUsersChart extends BaseComponentController implements OnIni
     radioItems:string[];
     chartSeries: any[];
     loginHistData:any;
+    testBarData:any = [{"peak": 1, "ava": 2}, {"peak": 2, "ava": 3}];
 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
 

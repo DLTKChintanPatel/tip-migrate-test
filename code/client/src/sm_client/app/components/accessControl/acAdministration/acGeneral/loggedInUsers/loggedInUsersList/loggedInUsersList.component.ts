@@ -13,7 +13,8 @@ import { GRID_CONTAINERS_GENERIC_NAMES } from "src/sm_client/app/components/comm
 import MessageDialogBoxService from "src/sm_client/app/components/messageDialogBox/messageDialogBox.service";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { LoggedInUsersDomain, LoggedInUsersDomainEventTypes } from "../loggedInUsers.domain";
-import { LoggedInUsersListListService } from "./loggedInUsersList.service";
+import { LoggedInUsersListService } from "./loggedInUsersList.service";
+
 
 @Component({
     selector: 'logged-in-users-list',
@@ -22,7 +23,7 @@ import { LoggedInUsersListListService } from "./loggedInUsersList.service";
 
 export class LoggedInUsersList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
 
-    loggedInUsersListListService: LoggedInUsersListListService;
+    loggedInUsersListService: LoggedInUsersListService;
     domain: LoggedInUsersDomain;
     dataService: DataService;
     vari: any[];
@@ -40,7 +41,7 @@ export class LoggedInUsersList extends BaseComponentController implements OnInit
     gridInfo: CodeMaintenanceGridInfo<TempEmptyModel> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
-    constructor(loggedInUsersListListService: LoggedInUsersListListService,
+    constructor(loggedInUsersListService: LoggedInUsersListService,
         dataService: DataService,
         loggedInUsersDomain: LoggedInUsersDomain,
         uiRouter: UIRouter,
@@ -49,7 +50,7 @@ export class LoggedInUsersList extends BaseComponentController implements OnInit
         ) {
         super("loggedInUsersList", dataService, uiRouter, loggedInUsersDomain, tipSharedService);
         
-        this.loggedInUsersListListService = loggedInUsersListListService;
+        this.loggedInUsersListService = loggedInUsersListService;
         this.gridInfo.gridContainer = GRID_CONTAINERS_GENERIC_NAMES.LOGGED_IN_USERS_GRID_CONTAINER; // todo: 've to change 
         this.gridInfo.gridGenericName = GRID_CONTAINERS_GENERIC_NAMES.LOGGED_IN_USERS_GRID_GENERIC_NAME; // todo: 've to change
         
@@ -73,7 +74,7 @@ export class LoggedInUsersList extends BaseComponentController implements OnInit
     ngAfterViewInit() {
         this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<TempEmptyModel, LoggedInUsersDomainEventTypes>(this.gridInfo, this.dataService, this.domain,
             this.codeMaintenanceListComponent.changeSelectedRow.bind(this.codeMaintenanceListComponent), 
-            this.loggedInUsersListListService.getLoggedInUsersColumns(this.vari[0]), 
+            this.loggedInUsersListService.getLoggedInUsersColumns(this.vari[0]), 
             this.codeMaintenanceListComponent.navToTab.bind(this.codeMaintenanceListComponent));
     }
 
@@ -87,7 +88,7 @@ export class LoggedInUsersList extends BaseComponentController implements OnInit
             "businessUnit": this.userData.businessUnit,
             "showAllBu": this.domain.showAllBu,
         };
-        this.loggedInUsersListListService.getLoggedInUsersList(params).subscribe(data => {
+        this.loggedInUsersListService.getLoggedInUsersList(params).subscribe(data => {
             if (data.message) {
                 this.warningMessage = data.message;
                 this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -99,116 +100,8 @@ export class LoggedInUsersList extends BaseComponentController implements OnInit
                 }
                 this.totalUserCount = this.domain.originalGridData.length;
                 this.firstLoad = true;
-                //this.createMapSource();
             }
         });
-    }
-
-    /*
-
-    createMapSource() {
-        this.domain.mapSource = new DevExpress.data.DataSource({
-            "store": this.domain.loggedInUsersListGridData.slice(),
-            "paginate": false
-        });
-        this.domain.currentGridResults = this.domain.mapSource.store()._array.slice();
-        this.sortOptions = null;
-        this.filter = null;
-    }
-
-    getGridConfig(self) {
-        $log.info("getGridConfig");
-        let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
-        gridConfig.columns = self.loggedInUsersListService.getLoggedInUsersColumns(self.vari[0]);
-        gridConfig.columnAutoWidth = true;
-        gridConfig.editing = {
-            "mode": 'row'
-        };
-        gridConfig.bindingOptions = {
-            "dataSource": 'vm.results',
-            'editing.allowUpdating': false,
-            'editing.allowDeleting': false,
-            'editing.allowAdding': false,
-        };
-        gridConfig.paging = {
-            "enabled": false,
-            "pageSize": 8
-        };
-        gridConfig.scrolling = {
-            "mode": 'virtual'
-        };
-        let superOnContentReady = gridConfig.onContentReady;
-        gridConfig.onContentReady = (e) => {
-            e.component.beginUpdate();
-            superOnContentReady(e);
-            $log.info('onContentReady', e);
-            if (self.domain.loggedInUsersListGridData.length > 0) {
-                if (self.firstLoad) {
-                    self.firstLoad = false;
-                    if (!angular.equals(self.domain.gridSettings, {})) {
-                        self.domain.gridSettings.selectedRowKeys = [];
-                        e.component.state(self.domain.gridSettings);
-                    }
-                    let selectedKeys = e.component.getSelectedRowKeys();
-                    if (selectedKeys.length == 0 && self.domain.selectedRow == null) {
-                        self.domain.selectedRow = self.domain.currentGridResults[0];
-                    }
-                    self.domain.currentRecordIndex = self.domain.currentGridResults.indexOf(self.domain.selectedRow);
-                    if (self.domain.currentRecordIndex >= 0) {
-                        self.changeSelectedRow();
-                    }
-                }
-
-                let newFilter = e.component.getCombinedFilter();
-                let newSortOptions = getAllSortOptions(e.component);
-
-                let isFilterOrSortChanged = self.isNewFilterOrSortApplied(self.filter, newFilter, self.sortOptions, newSortOptions);
-
-                if (isFilterOrSortChanged) {
-                    self.filter = newFilter;
-                    self.sortOptions = newSortOptions;
-                    self.domain.mapSource.filter(self.filter ? self.filter : null);
-                    self.domain.mapSource.sort(self.sortOptions ? self.sortOptions : null);
-
-                    self.domain.currentGridResults = self.domain.mapSource.store()._array.slice();
-
-                    if (self.filter || self.sortOptions) {
-                        self.domain.mapSource.load().done((items) => {
-                            $log.info('My filtered datasource', items);
-                            self.domain.currentGridResults = items;
-                            self.setRecordAfterSortOrFilterChanged();
-                        });
-                    } else {
-                        self.setRecordAfterSortOrFilterChanged();
-                    }
-                }
-            }
-            self.domain.gridSettings = e.component.state();
-            e.component.endUpdate();
-        };
-
-        gridConfig.onSelectionChanged = (e) => {
-            $log.info('onSelectionChanged', e);
-            if (e.selectedRowsData.length > 0) {
-                self.domain.selectedRow = e.selectedRowsData[0];
-                self.domain.currentRecordIndex = self.domain.currentGridResults.indexOf(e.selectedRowsData[0]);
-            } else {
-                self.clearGridSelection();
-            }
-        };
-
-        gridConfig.onRowClick = (e) => {
-            $log.info('onRowClick', e);
-            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
-                self.domain.selectedRow = e.data;
-                self.domain.origRow = angular.copy(self.domain.selectedRow);
-                self.domain.currentRecordIndex = e.rowIndex;
-            }
-        };
-
-        gridConfig.stateStoring = initGridStateStoring(this, this.loggedInUsersGridContainer, this.loggedInUsersGenericName);
-        gridConfig.onToolbarPreparing = (e) => getToolBarConfig(e, this, this.loggedInUsersGridContainer, this.loggedInUsersGenericName, this.loggedInUsersGridConfig, this.vari[0]);
-        return gridConfig;
     }
 
     refreshLoggedInUsersList() {
@@ -216,41 +109,10 @@ export class LoggedInUsersList extends BaseComponentController implements OnInit
         this.loadModuleLicenseUsageData();
     }
 
-    changeSelectedRow() {
-        let dataGrid = getGridInstance(this.loggedInUsersGridContainer);
-        dataGrid.selectRows(this.domain.selectedRow, false).then(() => {
-            setTimeout(() => {
-                this.scrollToSelectedListRow(dataGrid, this.domain.currentRecordIndex);
-            }, 300);
-        });
-    }
-
-    clearGridSelection() {
-        this.domain.currentRecordIndex = -1;
-        this.domain.selectedRow = null;
-        let dataGrid = getGridInstance(this.loggedInUsersGridContainer);
-        if (dataGrid) {
-            let selectedKeys = dataGrid.getSelectedRowKeys();
-            dataGrid.deselectRows(selectedKeys);
-        }
-    }
-
-    setRecordAfterSortOrFilterChanged() {
-        this.domain.currentRecordIndex = this.domain.currentGridResults.indexOf(this.domain.selectedRow);
-        if (this.domain.currentRecordIndex == -1) {
-            if (this.domain.currentGridResults.length > 0) {
-                this.domain.currentRecordIndex = 0;
-                this.domain.selectedRow = this.domain.currentGridResults[0];
-            } else {
-                this.clearGridSelection();
-            }
-        }
-        this.changeSelectedRow();
-    }
-    */
+    
    
     loadModuleLicenseUsageData() {
-        this.loggedInUsersListListService.getModuleLicenseUsageData().subscribe(data => {
+        this.loggedInUsersListService.getModuleLicenseUsageData().subscribe(data => {
             if (data["message"]) {
                 this.warningMessage = data["message"];
                 this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);

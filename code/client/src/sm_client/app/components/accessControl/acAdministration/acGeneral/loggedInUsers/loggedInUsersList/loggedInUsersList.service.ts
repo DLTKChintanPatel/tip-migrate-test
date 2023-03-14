@@ -12,7 +12,7 @@ import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/g
 
 
 
-export class LoggedInUsersListListService {
+export class LoggedInUsersListService {
 
     angularDataService: AngularDataService;
 
