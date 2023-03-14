@@ -56,6 +56,7 @@ import { DxHtmlEditorComponent } from 'devextreme-angular/ui/html-editor';
 import { TipAttachmentBarComponent } from '../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { RITransactListRequestDTO } from '../../common/dataservice/dto/rITransactListRequestDTO.model';
 import { RiTransactDTO } from '../../common/dataservice/dto/riTransactDTO.model';
+import { DataSegmentFindFormComponent } from '../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component';
 @Component({
     selector: 'receiving-inspection',
     templateUrl: './receivinginspection.html'
@@ -128,6 +129,9 @@ state: string;
 
 @ViewChild(PartFamilyFindFormComponent) set partFamilyFindFormInit(element: PartFamilyFindFormComponent) {
     this.domain.partFamilyFindForm.componentSetter(element);
+}
+@ViewChild(DataSegmentFindFormComponent) set dataSegmentFindFormInit(element: DataSegmentFindFormComponent) {
+    this.domain.dataSegmentFindForm.componentSetter(element);
 }
 
 @ViewChild(TipDownloadFileComponent) tipDownloadFileComponent: TipDownloadFileComponent;

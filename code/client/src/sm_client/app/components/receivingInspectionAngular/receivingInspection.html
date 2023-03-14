@@ -923,3 +923,7 @@
 <tip-customer-find-form [lang]="vari[0]" *ngIf="domain.customerFindForm.componentLoaded" (onOkClicked)="customerFindFormGridClickOK($event)"></tip-customer-find-form>
 <tip-manufacturer-find-form [lang]="vari[0]" *ngIf="domain.manufacturerFindForm.componentLoaded" (onOkClicked)="manufacturerFindFormGridClickOK($event)"></tip-manufacturer-find-form>
 <tip-part-family-find-form  [lang]="vari[0]" *ngIf="domain.partFamilyFindForm.componentLoaded" (onOkClicked)="partFamilyFindFormGridClickOK($event)"></tip-part-family-find-form>
+
+<!-- Data segment find form -->
+<tip-data-segment-find-form [lang]="vari[0]"  *ngIf="domain.dataSegmentFindForm.componentLoaded" (onOkClicked)="dataSegmentFindFormGridClickOK($event)">
+</tip-data-segment-find-form>

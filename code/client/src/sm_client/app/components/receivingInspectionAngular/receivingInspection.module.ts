@@ -25,6 +25,8 @@ import { ReceivingInspectionState } from "./receivingInspection.state";
 import { ReceivingInspection } from "./receivingInspection.component";
 import { FormsModule } from "@angular/forms";
 import { ReceivingInspectionListModule } from "./receivingInspectionList/receivingInspectionList.module";
+import { DataSegmentFindFormModule } from "../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.module";
+import { ReceivingInspectionIdentificationModule } from "./receivingInspectionIdentification/receivingInspectionIdentification.module";
 
 @NgModule({
   imports: [
@@ -49,12 +51,14 @@ import { ReceivingInspectionListModule } from "./receivingInspectionList/receivi
     WarehouseFindFormModule,
     SupplierFindFormModule,
     CustomerFindFormModule,
+    DataSegmentFindFormModule,
     UIRouterModule.forChild({
       states: [
         ReceivingInspectionState
       ]
   }),
   ReceivingInspectionListModule,
+  ReceivingInspectionIdentificationModule,
   ],
   entryComponents: [],
   declarations: [ReceivingInspection]

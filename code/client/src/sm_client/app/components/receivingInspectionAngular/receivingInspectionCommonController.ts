@@ -47,6 +47,7 @@ import { RiPoLineItem } from '../../common/dataservice/domain/riPoLineItem.model
     isFromRiUIConfig: boolean;
     criticalView: TipQaUiElement[] = [];
     RIDrawerView: TipQaUiElement[] = [];
+    revisionView: TipQaUiElement[] = [];
     performNextStep: any;
     isModifyKeyDataOkClicked: boolean;
     keyDataOriginalData: RiTransactDTO[];
@@ -207,12 +208,15 @@ import { RiPoLineItem } from '../../common/dataservice/domain/riPoLineItem.model
     }
 //todo
     /**Called when user click on Add Data segment from NC Type setup */
-    // addDataSegment() {
-    //     let findFormParams = {
-    //         "appliesTo": "RI"
-    //     };
-    //     openDataSegmentFindForm(this, false, findFormParams, this.timeout);
-    // }
+    addDataSegment() {
+        let findFormParams = {
+            "appliesTo": "RI"
+        };
+        this.domain.dataSegmentFindForm.loadComponent().then(element=>{
+            element.showFindForm(findFormParams);
+        })
+        // openDataSegmentFindForm(this, false, findFormParams, this.timeout);
+    }
 
     /**Called when user click on Ok button in data segment find form*/
     dataSegmentFindFormGridClickOK(selectedRow) {
@@ -232,7 +236,8 @@ import { RiPoLineItem } from '../../common/dataservice/domain/riPoLineItem.model
                     this.isCustomElementUpdated = true;
                     //todo
                     if (this.name == "receivingInspectionIdentification") {
-                        //this.updateRIIdentification(this);
+                        // this.updateRIIdentification(this);
+                        this.domain.dispatchEvent("ADD_RI_DATA_SEGMENT");
                     } else if (this.name == "nonTraceableResultRI") {
                        // this.updateRINonTraceResult(this);
                     } else if (this.name == "traceableResultRI") {
@@ -369,7 +374,7 @@ import { RiPoLineItem } from '../../common/dataservice/domain/riPoLineItem.model
         // this.customDataCaptureView = [];
         this.domain.customElementData = {};
         if (params.moduleFk && params.moduleRev && params.moduleRev != 0) {
-            return this.receivingInspectionService.getAllCustomElements(params).subscribe(data => {
+            return firstValueFrom(this.receivingInspectionService.getAllCustomElements(params)).then(data => {
                 let message = data.message;
                 if (message) {
                     this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
@@ -389,6 +394,7 @@ import { RiPoLineItem } from '../../common/dataservice/domain/riPoLineItem.model
                         }
                     }
                 }
+                return new Promise<any> ((resolve)=>{ resolve([])})
             });
         } else {
             //turn this.$q.resolve([]);
@@ -814,7 +820,7 @@ import { RiPoLineItem } from '../../common/dataservice/domain/riPoLineItem.model
             "lockSN":       lockSn,
             "moduleCode":   "RI"
         };
-        return this.receivingInspectionService.recordLockStatus(params).subscribe( result => {
+        return firstValueFrom(this.receivingInspectionService.recordLockStatus(params)).then( result => {
             if (result && result) {
                 if ( result.isLocked && result.lockedBy != this.userData.loginId) {
                     this.domain.recordLockStatusMessage = this.generateRecordLockInfoMessage(result);

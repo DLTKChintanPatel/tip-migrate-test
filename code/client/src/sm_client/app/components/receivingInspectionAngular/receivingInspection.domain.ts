@@ -16,9 +16,17 @@ import { PartNumberFindFormComponent } from '../common/findFormAngular/partNumbe
 import { SupplierFindFormComponent } from '../common/findFormAngular/supplierFindForm/supplierFindForm.component';
 import { WarehouseFindFormComponent } from '../common/findFormAngular/warehouseFindForm/warehouseFindForm.component';
 import { QueryBuilderQueryType } from '../tipBasicComponents/query-builder/query-builder.types';
+import { DataSegmentFindFormComponent } from '../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component';
 
-export type ReceivingInspectionDomainEventTypes = "CUSTOM_DATE_TIME_MODIFIED" | "RECEIVING_INSPECTION_RECORD_CHANGED" 
-| "SAVE_RECEIVING_INSPECTION_CHANGES" | "CANCEL_RECEIVING_INSPECTION_CHANGES" | "ADD_SI_RECORD" | "RELOAD_PREVIEW_CRITERIA_TAB" | "RECEIVING_INSPECTION_INITIALIZE_LAYOUT";
+export type ReceivingInspectionDomainEventTypes = 
+"CUSTOM_DATE_TIME_MODIFIED" 
+| "RECEIVING_INSPECTION_RECORD_CHANGED" 
+| "SAVE_RECEIVING_INSPECTION_CHANGES" 
+| "CANCEL_RECEIVING_INSPECTION_CHANGES" 
+| "ADD_SI_RECORD" 
+| "RELOAD_PREVIEW_CRITERIA_TAB" 
+| "RECEIVING_INSPECTION_INITIALIZE_LAYOUT"
+| "ADD_RI_DATA_SEGMENT";
 export interface keyDataType extends RiTransactDTO{
     fromHost?: boolean;
 }
@@ -120,6 +128,7 @@ export class ReceivingInspectionDomain extends EventQueueService<ReceivingInspec
     customerFindForm = new LazyLoadedChildHelper<CustomerFindFormComponent>();
     manufacturerFindForm = new LazyLoadedChildHelper<ManufacturerFindFormComponent>();
     partFamilyFindForm = new LazyLoadedChildHelper<PartFamilyFindFormComponent>();
+    dataSegmentFindForm = new LazyLoadedChildHelper<DataSegmentFindFormComponent>();
     constructor() {
         
         super();

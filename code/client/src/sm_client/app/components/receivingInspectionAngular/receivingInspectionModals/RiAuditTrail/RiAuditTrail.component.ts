@@ -7,7 +7,7 @@ import { RiAuditTrailService } from './RiAuditTrail.service';
 import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { ReceivingInspectionDomain } from '../../receivingInspection.domain';
-import { frmtDateDetailedToDate } from 'src/sm_client/app/utils/dateUtils';
+import { dateToFrmtDateDetailedWithoutAmPm } from 'src/sm_client/app/utils/dateUtils';
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../common/enums-angular';
 import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
 import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
@@ -76,7 +76,7 @@ export class RiAuditTrail  extends BaseComponentController implements OnInit, On
                     riAuditGridInstance.repaint();
                 }, 100);
                 for (let item of this.riIdentAuditGridData) {
-                    item.dateModified = item.dateModified ? frmtDateDetailedToDate(item.dateModified) : null;
+                    item.dateModified = item.dateModified ? dateToFrmtDateDetailedWithoutAmPm(item.dateModified) : null;
                 }
                 let params1 = {
                     "receiverNum":  this.modalParams.receiverNum,

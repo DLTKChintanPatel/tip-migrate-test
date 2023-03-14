@@ -132,7 +132,7 @@ export class ReceivingInspectionList extends ReceivingInspectionCommonController
         this.parentType = this;
 
         
-        this.subscribeToEventQueueService(this.domain, 'RI_MAINTENANCE_RECORD_CHANGED', () => {
+        this.subscribeToEventQueueService(this.domain, 'RECEIVING_INSPECTION_RECORD_CHANGED', () => {
             this.changeSelectedRow();
             this.initializeRiIdentificationFields();
         });
