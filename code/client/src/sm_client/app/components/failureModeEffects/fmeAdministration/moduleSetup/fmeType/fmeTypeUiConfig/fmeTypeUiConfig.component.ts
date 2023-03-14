@@ -1,0 +1,30 @@
+'use strict';
+import { FmeTypeDomain } from './../fmeType.domain';
+import { FmeTypeService } from './../fmeType.service';
+import { FmeTypeCommonController } from './../fmeTypeCommon.controller';
+import { Component, OnDestroy, OnInit } from '@angular/core';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+
+@Component({
+	selector: 'fme-type-ui-config',
+    templateUrl: './fmeTypeUiConfig.html'
+})
+
+export class FmeTypeUiConfigComponent extends FmeTypeCommonController implements OnInit, OnDestroy {
+    languageOptionClassName: string;
+    generalUiConfig: string;
+    autoAssign: string;
+
+    constructor(public domain: FmeTypeDomain, public tipSharedService: TipSharedService, public fmeTypeService: FmeTypeService) {
+        super("fmeTypeUiConfig", domain, tipSharedService, fmeTypeService);
+    }
+
+    ngOnInit(): void {
+        super.onInit();
+        this.languageOptionClassName = "pull-right form-inline";
+    }
+
+    ngOnDestroy(): void {
+        super.onDestroy();
+    }
+}

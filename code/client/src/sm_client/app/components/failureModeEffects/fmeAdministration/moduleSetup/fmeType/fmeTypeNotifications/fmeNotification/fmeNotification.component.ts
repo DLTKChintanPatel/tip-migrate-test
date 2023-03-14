@@ -8,7 +8,7 @@ import { NotificationTemplateFindFormComponent, NotificationTemplateFindFormEven
 import { LazyLoadedChildHelper } from './../../../../../../../sharedTools/LazyLoadedChildHelper';
 
 @Component({
-    selector: 'fme-notification-component',
+    selector: 'fme-notification',
     templateUrl: './fmeNotification.html' 
 })
 export class FmeNotificationComponent extends FmeTypeCommonController implements OnInit, OnDestroy {

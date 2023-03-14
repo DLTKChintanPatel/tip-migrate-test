@@ -3,7 +3,7 @@
 import $log from 'hlog';
 import lodash from 'lodash';
 import { openStandaloneSpcPastResultsDetails } from '../../statisticalProcessControl/spcProcess/spcPastResults/spcPastResultsDetails/spcPastResultsDetailsStandalone.controller';
-import { openUidForm } from '../../common/uidForm/uidForm.controller';
+;
 
 import { AfterViewInit, Component, ElementRef, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipGridConfig } from '../../tipBasicComponents/grid/grid.types';
@@ -53,6 +53,8 @@ import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoReq
 import { TipAuditTrailComponent } from '../../tipProcessComponents/tip-audit-trail/tip-audit-trail.component';
 import { TipDownloadFileComponent } from '../../tipBasicComponents/tip-download-file/tip-download-file.component';
 import { LinkedNcDTO } from 'src/sm_client/app/common/dataservice/dto/linkedNcDTO.model';
+import { TipUidFormComponent } from '../../common/uidFormAngular/tipUidForm.component';
+
 
 export interface ExtendedInspectionCriteriaDTO extends InspectionCriteriaDTO {
     consumed?: boolean,
@@ -284,6 +286,8 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
     @ViewChild(TipDownloadFileComponent) tipDownloadFileComponent: TipDownloadFileComponent;
     self: IpInspectResultComponent;
 
+    @ViewChild(TipUidFormComponent) tipUidFormComponent: TipUidFormComponent;
+
     constructor(public domain: IpInspectDomain, public ipTypeParamsDomain: IpTypeParamsDomain, public tipSharedService: TipSharedService,
         public ipInspectService: IpInspectService, public ipInspectResultService: ipInspectResultService,
         public notificationService: NotificationService, public tcDetailService: TcDetailService) {
@@ -293,6 +297,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.uiRouter = tipSharedService.uiRouter;
         this.stateInfoService = tipSharedService.stateInfoService;
+       
     }
     
     ngOnInit(): void {
@@ -4083,7 +4088,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
         }
         this.findFormLoaded.uidForm = true;
         setTimeout(() => {
-            openUidForm(this, selectedRows, true);
+            this.tipUidFormComponent.openUidForm(this, selectedRows, true);
         }, 0);
     }
 
