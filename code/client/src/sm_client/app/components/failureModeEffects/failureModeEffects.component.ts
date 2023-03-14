@@ -735,7 +735,7 @@ export class FailureModeEffectsComponent extends FailureModeEffectsCommonControl
                     this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     this.cancelReassignModal();
                 } else {
-                    let params: any = {
+                    let params: ReassignFmeRequestDTO = {
                         "fmesn":               fmeRecord.fmesn,
                         "businessUnit":        fmeRecord.businessUnit,
                         "newFmeWhoResp":       newWhoResp,

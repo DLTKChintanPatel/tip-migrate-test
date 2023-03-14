@@ -116,6 +116,9 @@ export class FmeActionHistoryComponent extends FailureModeEffectsCommonControlle
     getActionHistoryGridConfig(): TipGridConfig<FmeAging> {
         let gridConfig = GridComponent.getGridDefaultConfig(this.fmeActionHistoryGridContainer);
         gridConfig.columns = this.fmeActionHistoryService.getActionHistoryGridColumns(this.vari[0]);
+        gridConfig.scrolling = {
+            "mode": "standard"
+        };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
             superOnContentReady(e);
@@ -162,7 +165,7 @@ export class FmeActionHistoryComponent extends FailureModeEffectsCommonControlle
     setActionHistoryAttachmentSetting(attachmentGrp?: number): void {
         this.commentsAttachSettings = {
             "isViewOnly":          true,
-            "moduleType":          "CM",
+            "moduleType":          "FME",
             "canInsertAttachment": false,
             "maxAttachmentSize":   0,
             "allowProprietary":    false,
