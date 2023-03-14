@@ -282,6 +282,23 @@
 	</div>
 </div>
 
+<div *ngIf="element.elementType == 'mixedcasesearchableinputnouserentry'" [hidden]="!element.isVisible">
+	<div class="row">
+		<div class="col-sm-12 has-feedback tipui-has-feedback">
+			<tipqa-ui-label element="element" [lang]="lang" parent-selector=".col-sm-12" class="tipui-label"></tipqa-ui-label><span [hidden]="!element.isRequired" class="required">*</span>
+			<div style="float: right;" *ngIf="element.typeCodeSetup"></div>
+			<validation-setup [(element)]="element" [lang]="lang"></validation-setup>
+			<input id="{{element.id}}" type="text" readonly maxlength="{{element.maxlength}}" [(ngModel)]="element.dataSource[element.bindValue]" class="form-control {{element.cssClass}}" [ngClass]="[{'required-field': element.drawRedBorder || element.isRequired}, {'tip-red-background': element.isImportant}, {'input-white-bk': !element.isLookupReadOnly}]" (change)="element.ngChangeEvent()" (blur)="element.ngBlurEvent()" autocomplete="off" name="{{element.id}}" ng-focus="helpModalListener(element.displayLabelID, element.helpdoc_key, element.helpdoc_key)"/>
+			<span [hidden]="!element.isDrilldown" (click)="element.drilldownClickEvent()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 76px)" class="form-control-feedback">
+				<i class="glyphicon glyphicon-info-sign"></i>
+			</span>
+			<span (click)="!element.isLookupReadOnly && element.ngClickEvent()" *ngIf="element.showSearch === undefined || element.showSearch === null || element.showSearch" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback">
+				<i class="fa fa-ellipsis-v"></i>
+			</span>
+		</div>
+	</div>
+</div>
+
 <!-- input: Text input field with find form option and remove button
 	Extra button/icons:
 		ValidationSetup - UI Config

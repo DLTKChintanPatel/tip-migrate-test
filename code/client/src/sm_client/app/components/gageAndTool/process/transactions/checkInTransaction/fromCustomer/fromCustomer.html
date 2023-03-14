@@ -1,20 +1,21 @@
+<!-- --ignore-html-conversion -->
 <div class=" white-bk" style="padding:20px">
     
     <div class="row" style="margin-bottom: 5px">
         <fieldset class="scheduler-border">
-            <legend class="scheduler-border"> {{vm.vari[0].ITEM_SPECIFIC}} </legend>
+            <legend class="scheduler-border"> {{vari[0].ITEM_SPECIFIC}} </legend>
             <div class="col-md-4">
                 <div>
-                    <button class="btn" title="Beginning" ng-disabled="!vm.allowPrev()" ng-click="vm.firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
-                    <button class="btn" title="Back" ng-disabled="!vm.allowPrev()" ng-click="vm.prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
-                    <button class="btn" title="Forward" ng-disabled="!vm.allowNext()" ng-click="vm.nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
-                    <button class="btn" title="End" ng-disabled="!vm.allowNext()" ng-click="vm.lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
-                    <button class="btn" title="Delete" ng-disabled="!vm.canDeleteTransaction()" ng-click="vm.removeTransaction()"><i class="glyphicon glyphicon-minus noMargin"></i></button>            
-                    <button class="btn" title="Save" ng-disabled="!vm.allowSaveOrCancel()" ng-click="vm.saveChanges()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
-                    <button class="btn" title="Cancel" ng-disabled="!vm.allowSaveOrCancel()" ng-mousedown="vm.cancelChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
+                    <button class="btn" title="Beginning" [disabled]="!allowPrev()" (click)="firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
+                    <button class="btn" title="Back" [disabled]="!allowPrev()" (click)="prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
+                    <button class="btn" title="Forward" [disabled]="!allowNext()" (click)="nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
+                    <button class="btn" title="End" [disabled]="!allowNext()" (click)="lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
+                    <button class="btn" title="Delete" [disabled]="!canDeleteTransaction()" (click)="removeTransaction()"><i class="glyphicon glyphicon-minus noMargin"></i></button>            
+                    <button class="btn" title="Save" [disabled]="!allowSaveOrCancel()" (click)="saveChanges()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+                    <button class="btn" title="Cancel" [disabled]="!allowSaveOrCancel()" (mousedown)="cancelChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
                 </div>
                 <div style="margin-top: 5px">
-                    <button class="btn btn-primary" title="{{vm.vari[0].MAINTENANCE_DETAILS}}" ng-disabled="!vm.allowMaintenanceDetails()" ng-click="vm.maintenanceDetails()">{{vm.vari[0].MAINTENANCE_DETAILS}}</button>
+                    <button class="btn btn-primary" title="{{vari[0].MAINTENANCE_DETAILS}}" [disabled]="!allowMaintenanceDetails()" (click)="maintenanceDetails()">{{vari[0].MAINTENANCE_DETAILS}}</button>
                 </div>
             </div>
             <div class="col-md-8">
@@ -22,15 +23,15 @@
                     <div class="form-group col-xs-12 col-sm-6 col-md-4 col-lg-4">
                         <div class="row">
                             <div class="col-sm-12 has-feedback">
-                                <label>{{vm.vari[0].CUSTOMER}}</label>
+                                <label>{{vari[0].CUSTOMER}}</label>
                                 <span class="required">*</span>
-                                <input ng-change="vm.valueChanged()" class="form-control" type="text" capitalize="true" id="customerNumberFromCustomer"
-                                list="customerNumberMRUList" ng-model="vm.currentSelectedRecord.customerNumber" ng-disabled="vm.fieldReadOnly()" name="customerNumberFromCustomer" autocomplete="off"
-                                ng-focus="vm.helpModalListener(vm.vari[0].CUSTOMER, 'Customer', '70db2e4bdb5387a9d53ef9baa0db026875cbfcf3191b337e8d98ef5f9ccfc019:0')" />
+                                <input (ngModelChange)="valueChanged()" class="form-control" type="text" capitalize="true" id="customerNumberFromCustomer"
+                                list="customerNumberMRUList" [(ngModel)]="domain.currentSelectedRecord.customerNumber" [disabled]="fieldReadOnly()" name="customerNumberFromCustomer" autocomplete="off"
+                                (focus)="helpModalListener(vari[0].CUSTOMER, 'Customer', '70db2e4bdb5387a9d53ef9baa0db026875cbfcf3191b337e8d98ef5f9ccfc019:0')" />
                                 <datalist id="customerNumberMRUList">
-                                    <option ng-repeat="customerNumberMRUData in vm.customerNumberMRUValues" value="{{customerNumberMRUData}}"></option>
+                                    <option *ngFor="let customerNumberMRUData of customerNumberMRUValues" [value]="customerNumberMRUData">{{customerNumberMRUData}}</option>
                                 </datalist>
-                                <span ng-hide="vm.fieldReadOnly()" ng-click="vm.openCustomerFindForm()" style="pointer-events: auto;cursor:pointer; padding-right:20px;"
+                                <span [hidden]="fieldReadOnly()" (click)="openCustomerFindForm()" style="pointer-events: auto;cursor:pointer; padding-right:20px;"
                                     class="form-control-feedback">
                                     <i class="fa fa-ellipsis-v"></i>
                                 </span>
@@ -40,12 +41,12 @@
                     <div class="form-group col-xs-12 col-sm-6 col-md-4 col-lg-4">
                         <div class="row">
                             <div class="col-sm-12 has-feedback">
-                                <label>{{vm.vari[0].OWNING_CONTRACT}}</label>
-                                <span ng-show="vm.gtSetup.contractValidate == 'V'" class="required">*</span>
-                                <input ng-change="vm.valueChanged()" class="form-control" type="text" capitalize="true" id="owningContractFromCustomer" ng-model="vm.currentSelectedRecord.owningContract"
-                                    ng-disabled="vm.fieldReadOnly() || vm.gtSetup.editContract != 'T'" name="owningContractFromCustomer" autocomplete="off"
-                                    ng-focus="vm.helpModalListener(vm.vari[0].OWNING_CONTRACT, 'Owning_Contract', '70db2e4bdb5387a9d53ef9baa0db026875cbfcf3191b337e8d98ef5f9ccfc019:1')" />
-                                <span ng-hide="vm.fieldReadOnly()" ng-click="vm.openContractFindForm()" style="pointer-events: auto;cursor:pointer; padding-right:20px;"
+                                <label>{{vari[0].OWNING_CONTRACT}}</label>
+                                <span [hidden]="domain.gtSetup.contractValidate != 'V'" class="required">*</span>
+                                <input (ngModelChange)="valueChanged()" class="form-control" type="text" capitalize="true" id="owningContractFromCustomer" [(ngModel)]="domain.currentSelectedRecord.owningContract"
+                                    [disabled]="fieldReadOnly() || domain.gtSetup.editContract != 'T'" name="owningContractFromCustomer" autocomplete="off"
+                                    (focus)="helpModalListener(vari[0].OWNING_CONTRACT, 'Owning_Contract', '70db2e4bdb5387a9d53ef9baa0db026875cbfcf3191b337e8d98ef5f9ccfc019:1')" />
+                                <span [hidden]="fieldReadOnly()" (click)="openContractFindForm()" style="pointer-events: auto;cursor:pointer; padding-right:20px;"
                                     class="form-control-feedback">
                                     <i class="fa fa-ellipsis-v"></i>
                                 </span>
@@ -55,70 +56,97 @@
                     <div class="form-group col-xs-12 col-sm-6 col-md-4 col-lg-4">
                         <div class="row">
                             <div class="col-sm-12 has-feedback">
-                                <label>{{vm.vari[0].PROGRAM_CODE}}</label>
-                                <input ng-change="vm.valueChanged()" class="form-control" type="text" capitalize="true" id="programCodeFromCustomer"
-                                ng-model="vm.currentSelectedRecord.programCode" ng-disabled="vm.fieldReadOnly()" name="programCodeFromCustomer" autocomplete="off"
-                                ng-focus="vm.helpModalListener(vm.vari[0].PROGRAM_CODE, 'Program_Code', '70db2e4bdb5387a9d53ef9baa0db026875cbfcf3191b337e8d98ef5f9ccfc019:2')" />
+                                <label>{{vari[0].PROGRAM_CODE}}</label>
+                                <input (ngModelChange)="valueChanged()" class="form-control" type="text" capitalize="true" id="programCodeFromCustomer"
+                                    [(ngModel)]="domain.currentSelectedRecord.programCode" [disabled]="fieldReadOnly()" name="programCodeFromCustomer" autocomplete="off"
+                                    (focus)="helpModalListener(vari[0].PROGRAM_CODE, 'Program_Code', '70db2e4bdb5387a9d53ef9baa0db026875cbfcf3191b337e8d98ef5f9ccfc019:2')" />
                             </div>
                         </div>
                     </div>
                     <div class="form-group col-xs-12 col-sm-6 col-md-4 col-lg-4">
                         <div class="row">
                             <div class="col-sm-12 has-feedback">
-                                <label>{{vm.vari[0].RECEIVING_DOCUMENT}}</label>
-                                <input ng-change="vm.valueChanged()" class="form-control" type="text" capitalize="true" id="receivingDocumentFromCustomer"
-                                ng-model="vm.currentSelectedRecord.receivingDocument" ng-disabled="vm.fieldReadOnly()" name="receivingDocumentFromCustomer" autocomplete="off"
-                                ng-focus="vm.helpModalListener(vm.vari[0].RECEIVING_DOCUMENT, 'RECEIVING_DOCUMENT', '70db2e4bdb5387a9d53ef9baa0db026875cbfcf3191b337e8d98ef5f9ccfc019:3')"/>
+                                <label>{{vari[0].RECEIVING_DOCUMENT}}</label>
+                                <input (ngModelChange)="valueChanged()" class="form-control" type="text" capitalize="true" id="receivingDocumentFromCustomer"
+                                    [(ngModel)]="domain.currentSelectedRecord.receivingDocument" [disabled]="fieldReadOnly()" name="receivingDocumentFromCustomer" autocomplete="off"
+                                    (focus)="helpModalListener(vari[0].RECEIVING_DOCUMENT, 'RECEIVING_DOCUMENT', '70db2e4bdb5387a9d53ef9baa0db026875cbfcf3191b337e8d98ef5f9ccfc019:3')"/>
                             </div>
                         </div>
                     </div>
                     <div class="form-group col-xs-12 col-sm-6 col-md-4 col-lg-4">
                         <div class="row">
                             <div class="col-sm-12 has-feedback">
-                                <label>{{vm.vari[0].CONTRACT_AUTHORIZING_DOCUMENT}}</label>
-                                <input ng-change="vm.valueChanged()" class="form-control" type="text" capitalize="true" id="contractAuthDocFromCustomer"
-                                ng-model="vm.currentSelectedRecord.contractAuthDoc" ng-disabled="vm.fieldReadOnly()" name="contractAuthDocFromCustomer" autocomplete="off"
-                                ng-focus="vm.helpModalListener(vm.vari[0].CONTRACT_AUTHORIZING_DOCUMENT, 'CONTRACT_AUTHORIZING_DOCUMENT', '70db2e4bdb5387a9d53ef9baa0db026875cbfcf3191b337e8d98ef5f9ccfc019:4')"/>
+                                <label>{{vari[0].CONTRACT_AUTHORIZING_DOCUMENT}}</label>
+                                <input (ngModelChange)="valueChanged()" class="form-control" type="text" capitalize="true" id="contractAuthDocFromCustomer"
+                                    [(ngModel)]="domain.currentSelectedRecord.contractAuthDoc" [disabled]="fieldReadOnly()" name="contractAuthDocFromCustomer" autocomplete="off"
+                                    (focus)="helpModalListener(vari[0].CONTRACT_AUTHORIZING_DOCUMENT, 'CONTRACT_AUTHORIZING_DOCUMENT', '70db2e4bdb5387a9d53ef9baa0db026875cbfcf3191b337e8d98ef5f9ccfc019:4')"/>
                             </div>
                         </div>
                     </div>
                     <div class="form-group col-xs-12 col-sm-6 col-md-4 col-lg-4">
                         <div class="row">
                             <div class="col-sm-12 has-feedback">
-                                <label>{{vm.vari[0].STOCK_ROOM_LOCATION}}</label>
-                                <span ng-show="vm.gtSetup.locValidate == 'V'" class="required">*</span>
-                                <select id="locationFromCustomer" ng-model="vm.currentSelectedRecord.location"
-                                        class="form-control" ng-disabled="vm.fieldReadOnly()"
-                                        ng-class="{'required-field': vm.gtSetup.locValidate == 'V'}"
-                                        ng-focus="vm.helpModalListener(vm.vari[0].STOCK_ROOM_LOCATION, 'Stock_Room_Location', '04c58100e71c8d757e1b998dcc4e6e6bf5411470f3003e39d2e7ee56c3c2d280:1')"
-                                        ng-options="temp.location as (temp.location  + (temp.locationDesc ?  ' - '  + temp.locationDesc : '')) for temp in vm.currentSelectedRecord.gtLocationList"></select>
+                                <label>{{vari[0].STOCK_ROOM_LOCATION}}</label>
+                                <span ng-show="domain.gtSetup.locValidate == 'V'" class="required">*</span>
+                                <select id="locationFromCustomer" [(ngModel)]="domain.currentSelectedRecord.location"
+                                    class="form-control" [disabled]="fieldReadOnly()"
+                                    [ngClass]="{'required-field': domain.gtSetup.locValidate == 'V'}"
+                                    (focus)="helpModalListener(vari[0].STOCK_ROOM_LOCATION, 'Stock_Room_Location', '04c58100e71c8d757e1b998dcc4e6e6bf5411470f3003e39d2e7ee56c3c2d280:1')">
+                                    <option *ngFor="let temp of domain.currentSelectedRecord.gtLocationList" [value]="temp.location? temp.location : temp">
+                                        {{(temp.location  + (temp.locationDesc ?  ' - '  + temp.locationDesc : ''))}}
+                                    </option>
+                                </select>
                             </div>
                         </div>
                     </div>
                     <div class="form-group col-xs-12 col-sm-6 col-md-4 col-lg-4">
                         <div class="row">
                             <div class="col-sm-12 has-feedback">
-                                <label>{{vm.vari[0].DATE_OF_AUTHORIZING_DOCUMENT}}</label>
-                                <input ng-change="vm.valueChanged()" class="form-control" type="date" id="contractAuthDateFromCustomer" ng-model="vm.currentSelectedRecord.contractAuthDate"
-                                ng-disabled="vm.fieldReadOnly()" ng-focus="vm.helpModalListener(vm.vari[0].DATE_OF_AUTHORIZING_DOCUMENT, 'Date_of_Authorizing_Document', '70db2e4bdb5387a9d53ef9baa0db026875cbfcf3191b337e8d98ef5f9ccfc019:6')" />
+                                <label>{{vari[0].DATE_OF_AUTHORIZING_DOCUMENT}}</label>
+                                <tip-date-field
+                                    (onValueChanged)="valueChanged()"
+                                    className="form-control"
+                                    inputId="contractAuthDateFromCustomer"
+                                    [(value)]="domain.currentSelectedRecord.contractAuthDate"
+                                    [readOnly]="fieldReadOnly()"
+                                    max="2999-12-31"
+                                    min="1753-01-01"
+                                    (onFocusIn)="helpModalListener(vari[0].DATE_OF_AUTHORIZING_DOCUMENT, 'Date_of_Authorizing_Document', '70db2e4bdb5387a9d53ef9baa0db026875cbfcf3191b337e8d98ef5f9ccfc019:6')">
+                                </tip-date-field>
                             </div>
                         </div>
                     </div>
                     <div class="form-group col-xs-12 col-sm-6 col-md-4 col-lg-4">
                         <div class="row">
                             <div class="col-sm-12 has-feedback">
-                                <label>{{vm.vari[0].DATE_CONTRACT_POSTED}}</label>
-                                <input ng-change="vm.valueChanged()" class="form-control" type="date" id="contractPostDateFromCustomer" ng-model="vm.currentSelectedRecord.contractPostDate"
-                                ng-disabled="vm.fieldReadOnly()" ng-focus="vm.helpModalListener(vm.vari[0].DATE_CONTRACT_POSTED, 'Date_Contract_Posted', '70db2e4bdb5387a9d53ef9baa0db026875cbfcf3191b337e8d98ef5f9ccfc019:7')"/>
+                                <label>{{vari[0].DATE_CONTRACT_POSTED}}</label>
+                                <tip-date-field
+                                    (onValueChanged)="valueChanged()"
+                                    className="form-control"
+                                    inputId="contractPostDateFromCustomer"
+                                    [(value)]="domain.currentSelectedRecord.contractPostDate"
+                                    [readOnly]="fieldReadOnly()"
+                                    max="2999-12-31"
+                                    min="1753-01-01"
+                                    (onFocusIn)="helpModalListener(vari[0].DATE_CONTRACT_POSTED, 'Date_Contract_Posted', '70db2e4bdb5387a9d53ef9baa0db026875cbfcf3191b337e8d98ef5f9ccfc019:7')">
+                                </tip-date-field>
                             </div>
                         </div>
                     </div>
                     <div class="form-group col-xs-12 col-sm-6 col-md-4 col-lg-4">
                         <div class="row">
                             <div class="col-sm-12 has-feedback">
-                                <label>{{vm.vari[0].DATE_NEXT_CALIBRATION_DUE}}</label>
-                                <input ng-change="vm.valueChanged()" class="form-control" type="date" id="calDueDateFromCustomer" ng-model="vm.currentSelectedRecord.calDueDate"
-                                ng-disabled="true" ng-focus="vm.helpModalListener(vm.vari[0].DATE_NEXT_CALIBRATION_DUE, 'Date_Calibration_Due', '70db2e4bdb5387a9d53ef9baa0db026875cbfcf3191b337e8d98ef5f9ccfc019:8')" />
+                                <label>{{vari[0].DATE_NEXT_CALIBRATION_DUE}}</label>
+                                <tip-date-field
+                                    (onValueChanged)="valueChanged()"
+                                    className="form-control"
+                                    inputId="calDueDateFromCustomer"
+                                    [(value)]="domain.currentSelectedRecord.calDueDate"
+                                    [readOnly]=true
+                                    max="2999-12-31"
+                                    min="1753-01-01"
+                                    (onFocusIn)="helpModalListener(vari[0].DATE_NEXT_CALIBRATION_DUE, 'Date_Calibration_Due', '70db2e4bdb5387a9d53ef9baa0db026875cbfcf3191b337e8d98ef5f9ccfc019:8')">
+                                </tip-date-field>
                             </div>
                         </div>
                     </div>
@@ -130,15 +158,24 @@
     
     <div class="row">
         <div class="col-md-12 gt-transaction-in hide-options-checkbox-in-multiple-mode-tree-list ">
-            <tiptreelist 
-              treelistcontainer="vm.domain.treeListContainer"
-              treelistconfig="vm.treeListConfig"
-              results="vm.domain.originalTreeListData">
-            </tiptreelist>
+            <tip-tree-list
+                [treeListContainer]="domain.treeListContainer"
+                [treeListConfig]="domain.treeListConfig"
+                [results]="domain.originalTreeListData"
+                [lang]="vari[0]">
+            </tip-tree-list>
         </div>
     </div>
 </div>
 
-<tipcustomerfindform pagescope="vm" lang="vm.vari[0]"></tipcustomerfindform>
-<tipcontractfindform pagescope="vm" lang="vm.vari[0]"></tipcontractfindform>
-<tipstockroomlocfindform pagescope="vm" lang="vm.vari[0]"></tipstockroomlocfindform>
+<tip-customer-find-form
+    [lang]="vari[0]" *ngIf="customerFindFormComponent.componentLoaded"  (onOkClicked)="customerFindFormGridClickOK($event)">
+</tip-customer-find-form>
+
+<tip-contract-find-form
+    [lang]="vari[0]" *ngIf="contractFindFormComponent.componentLoaded"  (onOkClicked)="contractFindFormGridClickOK($event)">
+</tip-contract-find-form>
+
+<tip-stock-room-find-form
+    [lang]="vari[0]" *ngIf="stockRoomFindFormComponent.componentLoaded" (onOkClicked)="stockRoomLocFindFormGridClickOK($event)">
+</tip-stock-room-find-form>

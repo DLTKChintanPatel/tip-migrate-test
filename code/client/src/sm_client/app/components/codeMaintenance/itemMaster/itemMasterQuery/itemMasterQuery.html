@@ -28,7 +28,7 @@
         </tip-admin-ui-drawer>
 
 
-        <div class="row" ng-keyup="$event.keyCode == 13 && performQuery()">
+        <div class="row" (keyup)="$event.keyCode == 13 && performQuery()">
             <div class="col-md-4">
                 <tip-ui-sortable
                         connectWith="#ItemMasterQueryParentId .tipitem"
