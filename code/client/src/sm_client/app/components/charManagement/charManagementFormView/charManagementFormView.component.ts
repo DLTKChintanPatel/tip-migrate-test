@@ -258,9 +258,7 @@ export class CharManagementFormView extends CharManagementCommonController imple
         });
 
         this.subscribeToEventQueueService(this.domain,'RECORD_CHANGED', () => {
-            this.reset();
-            this.initUi();
-            this.loadScreenRelatedData();
+            this.resetAndLoadScreenRelatedData();
         });
 
         this.subscribeToEventQueueService(this.domain,'ESCAPE_PRESSED_MODAL_CLOSED', () => {
@@ -276,6 +274,13 @@ export class CharManagementFormView extends CharManagementCommonController imple
         this.subscribeToEventQueueService(this.domain,'EXPORT_BUBBLE_DRAW', () => {
             this.exportDrawing();
         });
+    }
+
+
+    resetAndLoadScreenRelatedData() {
+        this.reset();
+        this.initUi();
+        this.loadScreenRelatedData();
     }
 
     initializeVariables() {
@@ -1097,7 +1102,7 @@ export class CharManagementFormView extends CharManagementCommonController imple
 
     reset() {
         this.panStage.clear();
-        this.stage.clear();
+        this.stage.removeAllChildren();
         this.initBubbleCanvas();
         this.fileLoaded = false;
         let canvas : HTMLCanvasElement = document.getElementById("demoCanvas") as HTMLCanvasElement;
@@ -3324,7 +3329,7 @@ export class CharManagementFormView extends CharManagementCommonController imple
         this.criteriaModalOpened = false;
         this.loadSpecificCriterias()
         .then(() => {
-            showModal("#openCriteriaModal");
+            hideModal("#openCriteriaModal");
         });
     }
 
@@ -3453,31 +3458,29 @@ export class CharManagementFormView extends CharManagementCommonController imple
 
     initCriteriaModal(criteriaScope) {
         criteriaScope.setDatafromExternal(this, this.currentCritRecord);
-        criteriaScope.clearFlags();
-
         if (this.charManagementRecord.inspectionType == "RI") {
             this.prepareRiDomain(criteriaScope);
         } else {
             this.prepareIpDomain(criteriaScope);
         }
-
+        criteriaScope.clearFlags();
         criteriaScope.initializeCustomDataVariables();
         criteriaScope.emptyDescriptionFields();
         criteriaScope.loadDataOnScreen(true);
     }
 
     prepareRiDomain(criteriaScope) {
-        if (!criteriaScope.rispecificcriteriadomain) {
-            criteriaScope.rispecificcriteriadomain = {};
+        if (!criteriaScope.domain) {
+            criteriaScope.domain = {};
         }
-        criteriaScope.rispecificcriteriadomain.requiredToolsList = this.currentCritRecord.requiredToolsList ? this.currentCritRecord.requiredToolsList : [];
+        criteriaScope.domain.requiredToolsList = this.currentCritRecord.requiredToolsList ? this.currentCritRecord.requiredToolsList : [];
     }
 
     prepareIpDomain(criteriaScope) {
-        if (!criteriaScope.specificcriteriadomain) {
-            criteriaScope.specificcriteriadomain = {};
+        if (!criteriaScope.domain) {
+            criteriaScope.domain = {};
         }
-        criteriaScope.specificcriteriadomain.requiredToolsList = this.currentCritRecord.requiredToolsList ? this.currentCritRecord.requiredToolsList : [];
+        criteriaScope.domain.requiredToolsList = this.currentCritRecord.requiredToolsList ? this.currentCritRecord.requiredToolsList : [];
     }
 
     scopeApply() {

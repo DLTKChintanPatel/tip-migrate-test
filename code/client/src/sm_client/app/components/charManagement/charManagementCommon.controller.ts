@@ -248,7 +248,9 @@ export class CharManagementCommonController extends BaseComponentController {
             if (savePartNumberRelList && partNumberRelList && partNumberRelList.length > 0) {
                 this.updatePartRevBeforeSave(record.inspectionType, partNumberRelList);
             }
-            this.updateActivePartNumRelListBeforeSave(partNumberRelList, record);
+            if (partNumberRelList) {
+                this.updateActivePartNumRelListBeforeSave(partNumberRelList, record);
+            }
             record.dateExpires = dateToFrmtDate(record.dateExpires);
             let params = {
                 "charManagement":                     record,
