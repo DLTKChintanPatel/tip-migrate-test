@@ -1,3 +1,4 @@
+import { FmeActionHistoryModule } from './fmeActionHistory/fmeActionHistory.module';
 import { NgModule } from "@angular/core";
 import { CommonModule } from "@angular/common";
 import { FmeReportsModule } from "./fmeReports/fmeReports.module";
@@ -9,6 +10,17 @@ import { FormsModule } from "@angular/forms";
 import { DxHtmlEditorModule } from "devextreme-angular";
 import { GridModule } from "../tipBasicComponents/grid/grid.module";
 import { FailureModeEffectsComponent } from "./failureModeEffects.component";
+import { FmeListModule } from "./fmeList/fmeList.module";
+import { FmeIdentificationModule } from "./fmeIdentification/fmeIdentification.module";
+import { TipDownloadFileModule } from "../tipBasicComponents/tip-download-file/tip-download-file.module";
+import { ReassigneeFindFormModule } from "../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.module";
+import { TipAuditTrailModule } from "../tipProcessComponents/tip-audit-trail/tip-audit-trail.module";
+import { FmeSubscriptionModule } from "./fmeSubscription/fme-subscription.module";
+import { FmeClosureModule } from "./fmeClosure/fmeClosure.module";
+import { FmeApprovalsModule } from "./fmeApprovals/fmeApprovals.module";
+import { FmeProcessingModule } from "./fmeProcessing/fmeProcessing.module";
+import { FmeTaskPlanModule } from './fmeTaskPlan/fmeTaskPlan.module';
+import { TipAttachmentBarModule } from '../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module';
 
 @NgModule({
     imports: [
@@ -19,9 +31,21 @@ import { FailureModeEffectsComponent } from "./failureModeEffects.component";
             states: [failureModeEffectsState]
         }),
         TipInfoDrilldownModule,
+        TipAuditTrailModule,
+        ReassigneeFindFormModule,
         GridModule,
+        TipDownloadFileModule ,
         TipAttributeDirectivesModule,
         DxHtmlEditorModule,
+        FmeListModule,
+        FmeSubscriptionModule,
+        FmeIdentificationModule,
+        FmeClosureModule,
+        FmeApprovalsModule,
+        FmeProcessingModule,
+        FmeActionHistoryModule,
+        FmeTaskPlanModule,
+        TipAttachmentBarModule,
     ],
     declarations: [FailureModeEffectsComponent],
 })

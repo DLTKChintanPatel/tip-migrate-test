@@ -202,9 +202,13 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
     PREVENTION_CONTROL_LIST_GRID_CONTAINER = 'preventionControlListGridContainer',
     PREVENTION_CONTROL_LIST_GENERIC_NAME = 'preventionControlListGenericName',
 
-   //FME Action Grid
-   FME_ACTION_HISTORY_GRID_CONTAINER = "fmeActionHistoryGridContainer",
-   FME_ACTION_HISTORY_GENERIC_NAME = "fmeActionHistoryGenericName",
+    // FME Approvals
+    FME_APPROVALS_GRID_CONTAINER = "fmeApprovalsGridContainer",
+    FME_APPROVALS_GRID_GENERIC_NAME = "fmeApprovalsGridGenericName",
+
+    // FME History Grid
+    FME_ACTION_HISTORY_GRID_CONTAINER = "fmeActionHistoryGridContainer",
+    FME_ACTION_HISTORY_GENERIC_NAME = "fmeActionHistoryGenericName",
 
     // CH -> Environment List Grid
     ENVIRONMENT_GRID_CONTAINER = 'environmentGridContainer',
@@ -408,6 +412,10 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
     //FME Void Grid
     FME_VOID_LIST_GRID_CONTAINER = "fmeVoidListGridContainer",
     FME_VOID_LIST_GENERIC_NAME = "fmeVoidListGenericName",
+
+    //FME Subscription grid
+    FME_SUBSCRIPTION_GRID_CONTAINER = "fmeSubscriptionGridContainer",
+    FME_SUBSCRIPTION_GRID_GENERIC_NAME = "fmeSubscriptionGridGenericName",
 
     //DM > DM Escalation
     DM_ESCALATION_GRID_CONTAINER = "dmEscalationListGridContainer",
@@ -1346,6 +1354,12 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   TM_CLASS_SCHEDULING_LIST_GENERIC_NAME = "tmClassSchedulingListGenericName",
 
   UID_FORM_SERIAL_NUMBER_LIST_GRID_CONTAINER = 'uidFormSerialNumberListGridContainer',
+
+  // FME Task Plan Grids
+  FME_TASK_PLAN_GRID_CONTAINER = 'fmeTaskPlanGridContainer',
+  FME_TASK_PLAN_GRID_GENERIC_NAME = 'fmeTaskPlanGridGenericName',
+  FME_TASK_PLAN_RECORDS_FOR_CA_GRID_CONTAINER = 'fmeTaskPlanRecordsForCaGridContainer',
+  FME_TASK_PLAN_RECORDS_FOR_CA_GRID_GENERIC_NAME = 'fmeTaskPlanRecordsForCaGridGenericName',
 }
 
 export enum FIND_FORM_USE_CASES {
