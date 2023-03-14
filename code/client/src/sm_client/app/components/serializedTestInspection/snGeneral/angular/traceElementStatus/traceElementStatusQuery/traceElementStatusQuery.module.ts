@@ -17,6 +17,8 @@ import { WorkCenterFindFormModule } from "src/sm_client/app/components/common/fi
 import { ReassigneeFindFormModule } from "src/sm_client/app/components/common/findFormAngular/reassigneeFindForm/reassigneeFindForm.module";
 import { ProjectFindFormModule } from "src/sm_client/app/components/common/findFormAngular/projectFindForm/projectFindForm.module";
 import { RouteCodeFindFormModule } from "src/sm_client/app/components/common/findFormAngular/routeCodeFindForm/routeCodeFindForm.module";
+import { TipDateFieldModule } from "src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module";
+import { DxCheckBoxModule } from "devextreme-angular";
 
 @NgModule({
   imports: [
@@ -40,7 +42,8 @@ import { RouteCodeFindFormModule } from "src/sm_client/app/components/common/fin
     ProjectFindFormModule,
     RouteCodeFindFormModule,
     FormsModule,
-    TipAttributeDirectivesModule
+    TipDateFieldModule,
+    DxCheckBoxModule
   ],
   declarations: [TraceElementStatusQuery]
 })

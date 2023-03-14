@@ -15,7 +15,7 @@ import { MessageDialogBoxAngularService } from 'src/sm_client/app/components/mes
 import { PartNumberFindFormComponent, PartNumberFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { WorkOrderFindFormComponent, WorkOrderFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/workOrderFindForm/workOrderFindForm.component';
-import { OperationFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/operationFindForm/operationFindForm.component';
+import { OperationFindFormComponent, OperationFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/operationFindForm/operationFindForm.component';
 import { FactoryFindFormComponent, FactoryFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/factoryFindForm/factoryFindForm.component';
 import { LocationFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/locationFindForm/locationFindForm.component';
 import { GWorkCenter } from 'src/sm_client/app/common/dataservice/domain/gWorkCenter.model';
@@ -25,6 +25,7 @@ import { AssigneeRecordDataDTO } from 'src/sm_client/app/common/dataservice/dto/
 import { ProjectFindFormComponent, ProjectFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/projectFindForm/projectFindForm.component';
 import { PartCriticalityFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/partCriticalityFindForm/partCriticalityFindForm.component';
 import { RouteCodeFindFormComponent, RouteCodeFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/routeCodeFindForm/routeCodeFindForm.component';
+import { triStateCheckBoxToggled } from 'src/sm_client/app/utils/dxUtils/dxCheckboxUtils';
 
 @Component({
 	selector: 'trace-element-status-query',
@@ -268,14 +269,13 @@ export class TraceElementStatusQuery extends BaseComponentController implements 
         this.domain.queryData.dateCompSchedTo = null;
         this.domain.queryData.workOrderStatus = "";
         this.domain.queryData.priority = "";
-        //this.initializeWorkOrderStatuseLists();
+        this.initializeWorkOrderStatuseLists(); //TODO
     }
 
     clearScreen() {
         this.initializeVariables();
     }
     
-    //1
     openPartNumberFindFormModal() {
         this.partNumberFindForm.loadComponent().then(component => {
             component.showFindForm();
@@ -287,10 +287,10 @@ export class TraceElementStatusQuery extends BaseComponentController implements 
             this.domain.queryData.partNumber = selectedRows[0].partNumber;
         }
     }
-     //2
+    
     openWorkOrderFindFormModal() {
         this.workOrderFindFormComponent.loadComponent().then(element => {
-            element.showFindForm();
+            element.showFindForm(false, false, 'parent'); //TODO
         });
     }
 
@@ -299,7 +299,7 @@ export class TraceElementStatusQuery extends BaseComponentController implements 
             this.domain.queryData.workOrder = selectedListRow.workOrder;
         }
     }
- //3
+ 
     openOperationFindFormModal(fld: string) {
         this.fldType = fld;
         this.operationFindFormParams = {"appliesTo": []}
@@ -308,7 +308,7 @@ export class TraceElementStatusQuery extends BaseComponentController implements 
         });
     }
 
-    selectOperationFind(selectedListRows) {
+    selectOperationFind(selectedListRows: OperationFindFormEvent) {
         if (selectedListRows && selectedListRows.length > 0) {
             if (this.fldType == "LO") {
                 this.domain.queryData.lastOperation = selectedListRows[0].operationCode;
@@ -317,7 +317,7 @@ export class TraceElementStatusQuery extends BaseComponentController implements 
             }
         }
     }
- //4
+ 
     openFactoryFindFormModal() {
         this.factoryFindForm.loadComponent().then(component => {
             component.showFindForm()
@@ -329,7 +329,7 @@ export class TraceElementStatusQuery extends BaseComponentController implements 
             this.domain.queryData.factoryCode = selectedRows[0].factoryCode;
         }
     }
- //5
+ 
     openLocationFindFormModal() {
         this.locationFindForm.loadComponent()
         .then(element => {
@@ -342,7 +342,7 @@ export class TraceElementStatusQuery extends BaseComponentController implements 
             this.domain.queryData.locationCode = selectedRows[0].locateCode;
         }
     }
- //6
+ 
     openWorkCenterFindFormModal() {
         this.workCenterFindFormComponent
             .loadComponent()
@@ -356,7 +356,7 @@ export class TraceElementStatusQuery extends BaseComponentController implements 
             this.domain.queryData.workCenter = selectedListRow[0].workCenter;
         }
     }
- //7
+ 
     openPersonApprovalGroupModalScreen() {
         this.reassigneeFindForm.loadComponent().then((element) => {
             element.showPersonApprovalFindForm(false);
@@ -368,7 +368,7 @@ export class TraceElementStatusQuery extends BaseComponentController implements 
             this.domain.queryData.operator = fldData;
         }
     }
- //8
+ 
     openProjectFindFormModal() {
         this.projectFindForm.loadComponent().then((element) => {
             element.showFindForm();
@@ -382,7 +382,7 @@ export class TraceElementStatusQuery extends BaseComponentController implements 
             this.domain.queryData.priority = selectedRows[0].priorityRating;
         }
     }
- //9
+ 
     openRouteCodeFindFormModal() {
         this.routeCodeFindForm.loadComponent().then(component => {
             component.showFindForm();
@@ -394,5 +394,9 @@ export class TraceElementStatusQuery extends BaseComponentController implements 
             this.domain.queryData.routeTempUsed = selectedListRow[0].routeCode;
             this.domain.queryData.routeTempRev = selectedListRow[0].routeRev;
         }
+    }
+
+    checkBoxToggled(event: any): void { 
+        triStateCheckBoxToggled(event);
     }
 }

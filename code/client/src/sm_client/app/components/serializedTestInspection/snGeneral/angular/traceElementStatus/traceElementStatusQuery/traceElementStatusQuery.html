@@ -67,7 +67,7 @@
                             <label class="wrap-lablel" style="width:170px;float: right" attr.title="{{vari[0].STEP_ORDER}}" >{{vari[0].STEP_ORDER}}</label>
                         </div>
                         <div class="col-md-3 col-sm-6">
-                            <input type="text" validate-number class="form-control"  [(ngModel)]="domain.queryData.stepOrder" (focus)="helpModalListener(vari[0].STEP_ORDER, 'Step_Order_Sub_Step_Order', '191a647ccf02617d5c21fd001e7b895e72ed6d4a222da95143ebd79a73863bde:5')">
+                            <input type="text" validateNumber class="form-control"  [(ngModel)]="domain.queryData.stepOrder" (focus)="helpModalListener(vari[0].STEP_ORDER, 'Step_Order_Sub_Step_Order', '191a647ccf02617d5c21fd001e7b895e72ed6d4a222da95143ebd79a73863bde:5')">
                         </div>
                     </div>
                     <div class="row margin-btn-rows">
@@ -75,7 +75,7 @@
                             <label class="wrap-lablel" style="width:170px;float: right" attr.title="{{vari[0].SUB_STEP_ORDER}}" >{{vari[0].SUB_STEP_ORDER}}</label>
                         </div>
                         <div class="col-md-3 col-sm-6">
-                            <input type="text" validate-number class="form-control"  [(ngModel)]="domain.queryData.subStepOrder" (focus)="helpModalListener(vari[0].SUB_STEP_ORDER, 'Step_Order_Sub_Step_Order', '191a647ccf02617d5c21fd001e7b895e72ed6d4a222da95143ebd79a73863bde:6')">
+                            <input type="text" validateNumber class="form-control"  [(ngModel)]="domain.queryData.subStepOrder" (focus)="helpModalListener(vari[0].SUB_STEP_ORDER, 'Step_Order_Sub_Step_Order', '191a647ccf02617d5c21fd001e7b895e72ed6d4a222da95143ebd79a73863bde:6')">
                         </div>
                     </div>
                     <div class="row margin-btn-rows">
@@ -84,13 +84,34 @@
                                 <legend class="scheduler-border" attr.title="{{vari[0].OPERATION_CONTROL}}">{{vari[0].OPERATION_CONTROL}}</legend>
                                 <div class="row margin-btn-rows">
                                     <div class="col-md-4">
-                                        <label >{{vari[0].INSPECTION}} <div id="inspection" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'   [(ngModel)]="domain.queryData.insp" (focus)="helpModalListener(vari[0].INSPECTION, 'Operation_Control_GB', '191a647ccf02617d5c21fd001e7b895e72ed6d4a222da95143ebd79a73863bde:7')"></div> </label>
+                                        <label >{{vari[0].INSPECTION}} 
+                                            <dx-check-box 
+                                                id="inspection" 
+                                                [(value)]="domain.queryData.insp" 
+                                                (onValueChanged)="checkBoxToggled($event)" 
+                                                (focus)="helpModalListener(vari[0].INSPECTION, 'Operation_Control_GB', '191a647ccf02617d5c21fd001e7b895e72ed6d4a222da95143ebd79a73863bde:7')"
+                                            ></dx-check-box>
+                                        </label>
                                     </div>
                                     <div class="col-md-4">
-                                        <label >{{vari[0].MANUFACTURING}} <div id="manufacturing" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'   [(ngModel)]="domain.queryData.manuf" (focus)="helpModalListener(vari[0].MANUFACTURING, 'Operation_Control_GB', '191a647ccf02617d5c21fd001e7b895e72ed6d4a222da95143ebd79a73863bde:8')"></div> </label>
+                                        <label >{{vari[0].MANUFACTURING}}
+                                             <dx-check-box 
+                                                id="manufacturing" 
+                                                [(value)]="domain.queryData.manuf" 
+                                                (onValueChanged)="checkBoxToggled($event)" 
+                                                (focus)="helpModalListener(vari[0].MANUFACTURING, 'Operation_Control_GB', '191a647ccf02617d5c21fd001e7b895e72ed6d4a222da95143ebd79a73863bde:8')"
+                                            ></dx-check-box>
+                                        </label>
                                     </div>
                                     <div class="col-md-4">
-                                        <label >{{vari[0].OSP}} <div id="osp" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'   [(ngModel)]="domain.queryData.osp" (focus)="helpModalListener(vari[0].OSP, 'Operation_Control_GB', '191a647ccf02617d5c21fd001e7b895e72ed6d4a222da95143ebd79a73863bde:9')"></div> </label>
+                                        <label >{{vari[0].OSP}}                                     
+                                            <dx-check-box 
+                                                id="osp" 
+                                                [(value)]="domain.queryData.osp" 
+                                                (onValueChanged)="checkBoxToggled($event)"
+                                                (focus)="helpModalListener(vari[0].OSP, 'Operation_Control_GB', '191a647ccf02617d5c21fd001e7b895e72ed6d4a222da95143ebd79a73863bde:9')">
+                                            </dx-check-box>
+                                        </label>
                                     </div>
                                 </div>
                             </fieldset>
@@ -117,7 +138,7 @@
                             <label class="wrap-lablel" style="width:170px;float: right" attr.title="{{vari[0].NEXT_OPERATION_STEP_ORDER}}" >{{vari[0].NEXT_OPERATION_STEP_ORDER}}</label>
                         </div>
                         <div class="col-md-3 col-sm-6">
-                            <input type="text" validate-number class="form-control"  [(ngModel)]="domain.queryData.nextOpStepOrder" (focus)="helpModalListener(vari[0].NEXT_OPERATION_STEP_ORDER, 'Step_Order_Sub_Step_Order', '191a647ccf02617d5c21fd001e7b895e72ed6d4a222da95143ebd79a73863bde:12')">
+                            <input type="text" validateNumber class="form-control"  [(ngModel)]="domain.queryData.nextOpStepOrder" (focus)="helpModalListener(vari[0].NEXT_OPERATION_STEP_ORDER, 'Step_Order_Sub_Step_Order', '191a647ccf02617d5c21fd001e7b895e72ed6d4a222da95143ebd79a73863bde:12')">
                         </div>
                     </div>
                     <div class="row margin-btn-rows">
@@ -125,7 +146,7 @@
                             <label class="wrap-lablel" style="width:170px;float: right" attr.title="{{vari[0].NEXT_OPERATION_SUB_STEP_ORDER}}" >{{vari[0].NEXT_OPERATION_SUB_STEP_ORDER}}</label>
                         </div>
                         <div class="col-md-3 col-sm-6">
-                            <input type="text" validate-number class="form-control"  [(ngModel)]="domain.queryData.nextOpSubStepOrder" (focus)="helpModalListener(vari[0].NEXT_OPERATION_SUB_STEP_ORDER, 'Step_Order_Sub_Step_Order', '191a647ccf02617d5c21fd001e7b895e72ed6d4a222da95143ebd79a73863bde:13')">
+                            <input type="text" validateNumber class="form-control"  [(ngModel)]="domain.queryData.nextOpSubStepOrder" (focus)="helpModalListener(vari[0].NEXT_OPERATION_SUB_STEP_ORDER, 'Step_Order_Sub_Step_Order', '191a647ccf02617d5c21fd001e7b895e72ed6d4a222da95143ebd79a73863bde:13')">
                         </div>
                     </div>
                     <div class="row margin-btn-rows">
@@ -157,7 +178,15 @@
                             <label class="wrap-lablel" style="width:170px;float: right" attr.title="{{vari[0].DATE_OF_OPERATION_FROM}}" >{{vari[0].DATE_OF_OPERATION_FROM}}</label>
                         </div>
                         <div class="col-md-6 col-sm-6">
-                            <input type="date" class="form-control"  [(ngModel)]="domain.queryData.dateOfOperationFrom" (focus)="helpModalListener(vari[0].DATE_OF_OPERATION_FROM, 'Date_of_Operation', '191a647ccf02617d5c21fd001e7b895e72ed6d4a222da95143ebd79a73863bde:17')">
+                            <tip-date-field  
+                                className="form-control" 
+                                type="date" 
+                                min="1900-01-01"
+                                max="9999-12-31"
+                                [(value)]="domain.queryData.dateOfOperationFrom"
+                                (onFocusIn)="helpModalListener(vari[0].DATE_OF_OPERATION_FROM, 'Date_of_Operation', '191a647ccf02617d5c21fd001e7b895e72ed6d4a222da95143ebd79a73863bde:17')"
+                            >
+                            </tip-date-field>
                         </div>
                     </div>
                     <div class="row margin-btn-rows">
@@ -165,7 +194,15 @@
                             <label class="wrap-lablel" style="width:170px;float: right" attr.title="{{vari[0].DATE_OF_OPERATION_TO}}" >{{vari[0].DATE_OF_OPERATION_TO}}</label>
                         </div>
                         <div class="col-md-6 col-sm-6">
-                            <input type="date" class="form-control"  [(ngModel)]="domain.queryData.dateOfOperationTo" (focus)="helpModalListener(vari[0].DATE_OF_OPERATION_TO, 'Date_of_Operation', '191a647ccf02617d5c21fd001e7b895e72ed6d4a222da95143ebd79a73863bde:18')">
+                            <tip-date-field  
+                                className="form-control" 
+                                type="date" 
+                                min="1900-01-01"
+                                max="9999-12-31"
+                                [(value)]="domain.queryData.dateOfOperationTo"
+                                (onFocusIn)="helpModalListener(vari[0].DATE_OF_OPERATION_TO, 'Date_of_Operation', '191a647ccf02617d5c21fd001e7b895e72ed6d4a222da95143ebd79a73863bde:18')"
+                            >
+                            </tip-date-field>
                         </div>
                     </div>
                     <div class="row margin-btn-rows">
@@ -192,12 +229,7 @@
                             <fieldset class="scheduler-border">
                                 <legend class="scheduler-border" attr.title="{{vari[0].ITEM_TYPE}}">{{vari[0].ITEM_TYPE}}</legend>
                                 <div class="row margin-btn-rows">
-                                    <div class="col-md-4">
-                                        <!-- <input 
-                                        type="checkbox" 
-                                        [(ngModel)]="domain.queryData.engineering" 
-                                        ng-true-value="'T'" ng-false-value="'F'" 
-                                        (focus)="helpModalListener(vari[0].ENGINEERING, 'Item_Type_GB', '191a647ccf02617d5c21fd001e7b895e72ed6d4a222da95143ebd79a73863bde:21')">  -->
+                                    <div class="col-md-4">                                        
                                         <input 
                                             type="checkbox" 
                                             tipTrueFalseValue 
@@ -207,16 +239,9 @@
                                             [(ngModel)]="domain.queryData.engineering" 
                                             (focus)="helpModalListener(vari[0].ENGINEERING, 'Item_Type_GB', '191a647ccf02617d5c21fd001e7b895e72ed6d4a222da95143ebd79a73863bde:21')"
                                         />
-                                        <label >{{vari[0].ENGINEERING}} </label> 
-                                    
+                                        <label>{{vari[0].ENGINEERING}}</label>                                    
                                     </div>
-                                    <div class="col-md-4">
-                                        <!-- <input 
-                                        type="checkbox" 
-                                        [(ngModel)]="domain.queryData.manufacturing" 
-                                        ng-true-value="'T'" 
-                                        ng-false-value="'F'" 
-                                        (focus)="helpModalListener(vari[0].MANUFACTURING, 'Item_Type_GB', '191a647ccf02617d5c21fd001e7b895e72ed6d4a222da95143ebd79a73863bde:22')"><label >{{vari[0].MANUFACTURING}} </label>  -->
+                                    <div class="col-md-4">                                       
                                         <input 
                                             type="checkbox" 
                                             tipTrueFalseValue 
@@ -229,7 +254,6 @@
                                         <label >{{vari[0].MANUFACTURING}} </label>
                                     </div>
                                     <div class="col-md-4">
-                                        <!-- <input type="checkbox" [(ngModel)]="domain.queryData.phatom" ng-true-value="'T'" ng-false-value="'F'" (focus)="helpModalListener(vari[0].PHANTOM, 'Item_Type_GB', '191a647ccf02617d5c21fd001e7b895e72ed6d4a222da95143ebd79a73863bde:23')"> -->
                                         <input 
                                             type="checkbox" 
                                             tipTrueFalseValue 
@@ -239,7 +263,7 @@
                                             [(ngModel)]="domain.queryData.phatom" 
                                             (focus)="helpModalListener(vari[0].PHANTOM, 'Item_Type_GB', '191a647ccf02617d5c21fd001e7b895e72ed6d4a222da95143ebd79a73863bde:23')"
                                         />
-                                        <label >{{vari[0].PHANTOM}} </label> 
+                                        <label>{{vari[0].PHANTOM}}</label> 
                                     </div>
                                 </div>
                             </fieldset>
@@ -312,7 +336,7 @@
                                         <label class="wrap-lablel" style="width:170px;float: right" attr.title="{{vari[0].HEAT_CODE}}">{{vari[0].ROUTING_TEMPLATE_REVISION}}</label>
                                     </div>
                                     <div class="col-md-6 col-sm-6">
-                                        <input type="text" validate-number class="form-control"  [(ngModel)]="domain.queryData.routeTempRev" (focus)="helpModalListener(vari[0].ROUTING_TEMPLATE_REVISION, 'Routing_Template_Revision', '191a647ccf02617d5c21fd001e7b895e72ed6d4a222da95143ebd79a73863bde:30')">
+                                        <input type="text" validateNumber class="form-control"  [(ngModel)]="domain.queryData.routeTempRev" (focus)="helpModalListener(vari[0].ROUTING_TEMPLATE_REVISION, 'Routing_Template_Revision', '191a647ccf02617d5c21fd001e7b895e72ed6d4a222da95143ebd79a73863bde:30')">
                                     </div>
                                 </div>
                                 <div class="row margin-btn-rows">
@@ -327,8 +351,16 @@
                                     <div class="col-md-4 col-sm-6">
                                         <label class="wrap-lablel" style="width:170px;float: right" attr.title="{{vari[0].DATE_RELEASED_FROM}}" >{{vari[0].DATE_RELEASED_FROM}}</label>
                                     </div>
-                                    <div class="col-md-6 col-sm-6">
-                                        <input type="date" class="form-control"  [(ngModel)]="domain.queryData.dateReleasedFrom" (focus)="helpModalListener(vari[0].DATE_RELEASED_FROM, 'Date_Released', '191a647ccf02617d5c21fd001e7b895e72ed6d4a222da95143ebd79a73863bde:32')">
+                                    <div class="col-md-6 col-sm-6">                               
+                                        <tip-date-field  
+                                            className="form-control" 
+                                            type="date" 
+                                            min="1900-01-01"
+                                            max="9999-12-31"
+                                            [(value)]="domain.queryData.dateReleasedFrom"
+                                            (onFocusIn)="helpModalListener(vari[0].DATE_RELEASED_FROM, 'Date_Released', '191a647ccf02617d5c21fd001e7b895e72ed6d4a222da95143ebd79a73863bde:32')"
+                                        >
+                                        </tip-date-field>
                                     </div>
                                 </div>
                                 <div class="row margin-btn-rows">
@@ -336,7 +368,15 @@
                                         <label class="wrap-lablel" style="width:170px;float: right" attr.title="{{vari[0].DATE_RELEASED_TO}}" >{{vari[0].DATE_RELEASED_TO}}</label>
                                     </div>
                                     <div class="col-md-6 col-sm-6">
-                                        <input type="date" class="form-control"  [(ngModel)]="domain.queryData.dateReleasedTo" (focus)="helpModalListener(vari[0].DATE_RELEASED_TO, 'Date_Released', '191a647ccf02617d5c21fd001e7b895e72ed6d4a222da95143ebd79a73863bde:33')">
+                                        <tip-date-field  
+                                            className="form-control" 
+                                            type="date" 
+                                            min="1900-01-01"
+                                            max="9999-12-31"
+                                            [(value)]="domain.queryData.dateReleasedTo"
+                                            (onFocusIn)="helpModalListener(vari[0].DATE_RELEASED_TO, 'Date_Released', '191a647ccf02617d5c21fd001e7b895e72ed6d4a222da95143ebd79a73863bde:33')"
+                                        >
+                                        </tip-date-field>
                                     </div>
                                 </div>
                                 <div class="row margin-btn-rows">
@@ -344,7 +384,15 @@
                                         <label class="wrap-lablel" style="width:170px;float: right" attr.title="{{vari[0].DATE_COMP_SCHED_FROM}}" >{{vari[0].DATE_COMP_SCHED_FROM}}</label>
                                     </div>
                                     <div class="col-md-6 col-sm-6">
-                                        <input type="date" class="form-control"  [(ngModel)]="domain.queryData.dateCompSchedFrom" (focus)="helpModalListener(vari[0].DATE_COMP_SCHED_FROM, 'Date_Completion_Scheduled', '191a647ccf02617d5c21fd001e7b895e72ed6d4a222da95143ebd79a73863bde:34')">
+                                        <tip-date-field  
+                                            className="form-control" 
+                                            type="date" 
+                                            min="1900-01-01"
+                                            max="9999-12-31"
+                                            [(value)]="domain.queryData.dateCompSchedFrom"
+                                            (onFocusIn)="helpModalListener(vari[0].DATE_COMP_SCHED_FROM, 'Date_Completion_Scheduled', '191a647ccf02617d5c21fd001e7b895e72ed6d4a222da95143ebd79a73863bde:34')"
+                                        >
+                                        </tip-date-field>
                                     </div>
                                 </div>
                                 <div class="row margin-btn-rows">
@@ -352,7 +400,15 @@
                                         <label class="wrap-lablel" style="width:170px;float: right" attr.title="{{vari[0].DATE_COMP_SCHED_TO}}" >{{vari[0].DATE_COMP_SCHED_TO}}</label>
                                     </div>
                                     <div class="col-md-6 col-sm-6">
-                                        <input type="date" class="form-control"  [(ngModel)]="domain.queryData.dateCompSchedTo" (focus)="helpModalListener(vari[0].DATE_COMP_SCHED_TO, 'Date_Completion_Scheduled', '191a647ccf02617d5c21fd001e7b895e72ed6d4a222da95143ebd79a73863bde:35')">
+                                        <tip-date-field  
+                                            className="form-control" 
+                                            type="date" 
+                                            min="1900-01-01"
+                                            max="9999-12-31"
+                                            [(value)]="domain.queryData.dateCompSchedTo"
+                                            (onFocusIn)="helpModalListener(vari[0].DATE_COMP_SCHED_TO, 'Date_Completion_Scheduled', '191a647ccf02617d5c21fd001e7b895e72ed6d4a222da95143ebd79a73863bde:35')"
+                                        >
+                                        </tip-date-field>
                                     </div>
                                 </div>
                                 <div class="row margin-btn-rows">
@@ -361,8 +417,8 @@
                                     </div>
                                     <div class="col-md-6 col-sm-6">
                                         <select class="form-control" [(ngModel)]="domain.queryData.workOrderStatus" 
-                                            ng-options="status.key as status.display for status in workOrderStatusListWithEmptyString"
                                             (focus)="helpModalListener(vari[0].WORK_ORDER_STATUS, 'Work_Order_Status', '191a647ccf02617d5c21fd001e7b895e72ed6d4a222da95143ebd79a73863bde:36')">
+                                            <option *ngFor="let status of workOrderStatusListWithEmptyString" [value]="status.key">{{status.display}}</option>
                                         </select>
                                     </div>
                                 </div>
@@ -387,7 +443,7 @@
 </tip-code-maintenance-query>
 
 <tip-part-number-find-form [lang]="vari[0]" *ngIf="partNumberFindForm.componentLoaded" (onOkClicked)="partNumberFindFormGridClickOK($event)"></tip-part-number-find-form>
-<tip-work-order-find-form [lang]="vari[0]" *ngIf="workOrderFindFormComponent.componentLoaded" (onOkClicked)="selectWorkOrderFind($event)"></tip-work-order-find-form>
+<tip-work-order-find-form [lang]="vari[0]" *ngIf="workOrderFindFormComponent.componentLoaded" (onOkClicked)= "selectWorkOrderFind($event)"></tip-work-order-find-form>
 <tip-operation-find-form [lang]="vari[0]" *ngIf="operationFindFormComponent.componentLoaded" [lookupParams]="operationFindFormParams" (onOkClicked)="selectOperationFind($event)"></tip-operation-find-form>
 <tip-factory-find-form [lang]='vari[0]' *ngIf="factoryFindForm.componentLoaded" (onOkClicked)="factoryFindFormGridClickOK($event)"></tip-factory-find-form>
 <tip-location-find-form [lang]="vari[0]" (moduleType) = "fromModule" *ngIf="locationFindForm.componentLoaded" (onOkClicked)="locationFindFormGridClickOK($event)"></tip-location-find-form>
