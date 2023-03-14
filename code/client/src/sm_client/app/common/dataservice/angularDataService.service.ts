@@ -2380,6 +2380,8 @@ import { ItemMasterCustomDataGetResponseDTO } from "./dto/itemMasterCustomDataGe
 import { GetTcBomRecordsRequestDTO } from "./dto/getTcBomRecordsRequestDTO.model";
 import { LowerLevelListResponseDTO } from "./dto/lowerLevelListResponseDTO.model";
 import { UpdateTcBomRecordsRequestDTO } from "./dto/updateTcBomRecordsRequestDTO.model";
+import { GtCalCriteriaSpecificCalibrationRequestDTO } from './dto/gtCalCriteriaSpecificCalibrationRequestDTO.model';
+import { GtCalCriteriaSpecificCalibrationResponseDTO } from './dto/gtCalCriteriaSpecificCalibrationResponseDTO.model';
 
 
 const HTTP = new WeakMap();
@@ -10290,5 +10292,16 @@ export class AngularDataService {
         return this.doPut<BaseDTO>('tc/updateTcBomRecordsForItemMasterTcReqChange', params);
     }
 
+    getSpecificCalibrationList(params: GtCalCriteriaSpecificCalibrationRequestDTO) {
+        return this.doPut<GtCalCriteriaSpecificCalibrationResponseDTO>("cm/getSpecificCalibration", params);
+    }
+
+    SaveOrUpdateSpecificCalibration(params: GtCalCriteriaSpecificCalibrationRequestDTO) {
+        return this.doPut<GtCalCriteriaSpecificCalibrationResponseDTO>("cm/saveOrUpdateSpecificCalibration", params);
+    }
+
+    deleteSpecificCalibration(params: GtCalCriteriaSpecificCalibrationRequestDTO) {
+        return this.doPut<GtCalCriteriaSpecificCalibrationResponseDTO>("cm/deleteGtSpecificCrit", params);
+    }
 }
 
