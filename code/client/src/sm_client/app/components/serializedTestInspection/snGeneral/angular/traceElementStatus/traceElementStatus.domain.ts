@@ -43,7 +43,7 @@ export class TraceElementStatusDomain extends EventQueueService<TraceElementStat
         this.buIndependent = true;
         
         // Set your menu access param key here
-        this.menuAccessKey = 'ACfrmAcTempEmpty330';
+        this.menuAccessKey = 'SNfrmSnItemStatus214';
 
         // Returns tab list of 3 tabs - Query, List, Form View - Check method info
         // In case your tabs are different add to the default list or prepare your own list.
@@ -68,7 +68,8 @@ export class TraceElementStatusDomain extends EventQueueService<TraceElementStat
         this.newRecord = false;
         this.originalGridData = [];
         this.currentGridResults = [];
-        this.currentSelectedRecord = null;
+        this.currentSelectedRecord = {};
+        this.originalSelectedRecord = {};
     }
 
     getOriginalGridData() {
@@ -174,7 +175,6 @@ export class TraceElementStatusDomain extends EventQueueService<TraceElementStat
     }
 
     recordIsEdited(){
-        
+        this.recordEdited = true;
     }
-
 }

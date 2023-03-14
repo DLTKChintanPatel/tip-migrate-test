@@ -17,13 +17,10 @@ import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedC
 import { WorkOrderFindFormComponent, WorkOrderFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/workOrderFindForm/workOrderFindForm.component';
 import { OperationFindFormComponent, OperationFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/operationFindForm/operationFindForm.component';
 import { FactoryFindFormComponent, FactoryFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/factoryFindForm/factoryFindForm.component';
-import { LocationFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/locationFindForm/locationFindForm.component';
-import { GWorkCenter } from 'src/sm_client/app/common/dataservice/domain/gWorkCenter.model';
-import { WorkCenterFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/workCenterFindForm/workCenterFindForm.component';
+import { LocationFindFormComponent, LocationFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/locationFindForm/locationFindForm.component';
+import { WorkCenterFindFormComponent, WorkCenterFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/workCenterFindForm/workCenterFindForm.component';
 import { ReassigneeFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
-import { AssigneeRecordDataDTO } from 'src/sm_client/app/common/dataservice/dto/assigneeRecordDataDTO.model';
 import { ProjectFindFormComponent, ProjectFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/projectFindForm/projectFindForm.component';
-import { PartCriticalityFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/partCriticalityFindForm/partCriticalityFindForm.component';
 import { RouteCodeFindFormComponent, RouteCodeFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/routeCodeFindForm/routeCodeFindForm.component';
 import { triStateCheckBoxToggled } from 'src/sm_client/app/utils/dxUtils/dxCheckboxUtils';
 
@@ -318,7 +315,7 @@ export class TraceElementStatusQuery extends BaseComponentController implements 
         }
     }
  
-    openFactoryFindFormModal() {
+    openFactoryFindFormModal() {//
         this.factoryFindForm.loadComponent().then(component => {
             component.showFindForm()
         });
@@ -337,7 +334,7 @@ export class TraceElementStatusQuery extends BaseComponentController implements 
         });
     }
 
-    locationFindFormGridClickOK(selectedRows) {
+    locationFindFormGridClickOK(selectedRows: LocationFindFormEvent) {
         if (selectedRows && selectedRows.length > 0) {
             this.domain.queryData.locationCode = selectedRows[0].locateCode;
         }
@@ -351,7 +348,7 @@ export class TraceElementStatusQuery extends BaseComponentController implements 
             });
     }
 
-    workCenterFindFormGridClickOK(selectedListRow: GWorkCenter[]) {
+    workCenterFindFormGridClickOK(selectedListRow: WorkCenterFindFormEvent) {
         if (selectedListRow) {
             this.domain.queryData.workCenter = selectedListRow[0].workCenter;
         }

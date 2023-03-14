@@ -29,10 +29,6 @@ export class TraceElementStatus extends BaseComponentController implements OnIni
     messageDialogBoxAngularService: MessageDialogBoxAngularService;
     uiRouter: UIRouter;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
-    stateParams: StateParams;
-    partNumberMRUValues: string[];
-    workOrderMRUValues: string[];
-    workCenterMRUValues: string[];
     warningYesNoMessage: string;
     softWarningMessageClickYes : any;
 
@@ -54,69 +50,35 @@ export class TraceElementStatus extends BaseComponentController implements OnIni
     ngOnInit(): void {
         super.onInit();
         this.domain.onBusinessUnitUpdated(this.userData);
-
-        if (this.stateParams && this.stateParams.accessType) { 
-            this.domain.accessType = this.stateParams.accessType
-        }
+        this.domain.accessType = this.userData.menuAccessMap.SNfrmSnItemStatus214.accessType;
         this.userData = this.dataService.getUser().getUserData();
-        this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
-        this.workOrderMRUValues = this.dataService.getMRUList("workOrderMRU");
-        this.workCenterMRUValues = this.dataService.getMRUList("workCenterMRU");
 
         var self = this;
+        if ( !this.vari ) {
+            this.initLanguage();
+        }
 
-        // $scope.checkBoxToggled = function (e) { //TODO
-        //     $log.info(e);
-        //     if (e.value == undefined) {
-        //         /**
-        //          * Return - in this case, else we get into a loop
-        //          *  and go out of stack.
-        //          */
-        //         return;
-        //     }
-        //     if (e.previousValue) {
-        //         /** Handles the case when the previous value is true */
-        //         $("#" + e.element.context.id).dxCheckBox({
-        //             "value": false
-        //         });
-        //     } else {
-        //         if (e.previousValue === false) {
-        //             /** Handles the case when the previous value is defined and is false */
-        //             $("#" + e.element.context.id).dxCheckBox({
-        //                 "value": undefined
-        //             });
-        //         } else {
-        //             /** Handles the case when the previous value is undefined */
-        //             $("#" + e.element.context.id).dxCheckBox({
-        //                 "value": true
-        //             });
-        //         }
-        //     }
-        // };
+        this.validateUnAuthorizedAccess('SNfrmSnItemStatus214');
 
-        this.subscribeToEventQueueService(this.domain, 'tip:logout', () => {
-            $log.info("traceElementStatusQuery tip:logout");
-            self.removeOrAddListeners(false);
-            var doLogout = self.cleanup("tip:logout");
+        super.activate();
+
+        this.subscribeToEventQueueService(this.domain, 'UPDATE_LANG', function ( ) {
+            self.vari = self.dataService.returnLanguage();
+        });
+
+        this.subscribeToEventQueueService(this.domain, 'tip:logout', ( ) => {
+            $log.info("TraceElementStatusController tip:logout");
+            this.removeOrAddListeners(false);
+            var doLogout = this.cleanup("tip:logout");
             if ( lodash.isUndefined(doLogout) ) {
                 doLogout = true;
             }
             if (doLogout) {
-                self.logout(true);
+                this.logout(true);
             } else {
-                self.springlogout();
+                this.springlogout();
             }
         });
-
-        this.subscribeToEventQueueService(this.domain, 'LANGUAGE_READY', ()=> {
-            this.vari = this.dataService.returnLanguage();
-        });
-
-        if (!this.tipSharedService.rootScope.previousState.includes('traceelementstatus')) {
-            //this.initializeVariables(); //TODO
-        }
-
-        this.domain.setCurrentGridResults(this.domain.originalGridData);
 
         this.subscribeToEventQueueService(this.domain, DOMAIN_EVENT_TYPES.CREATE_RECORD, ()=> {
             this.createNewRecord();
@@ -136,10 +98,6 @@ export class TraceElementStatus extends BaseComponentController implements OnIni
     }
 
     createNewRecord() {
-        // this.domain.recordCreationInProcess = true;
-        // this.domain.saveDataDisable = this.domain.recordCreationInProcess ? false : true;
-        // this.domain.createNewDisable = true;
-        // this.domain.deleteDisable = true;
         this.domain.currentSelectedRecord = {};
         this.domain.currentSelectedRecord.snDevHistRptPk = 0;
         this.domain.currentSelectedRecord.isTextRevised = "F";
@@ -156,48 +114,16 @@ export class TraceElementStatus extends BaseComponentController implements OnIni
         this.domain.currentSelectedRecord.pageFooterMtsn = 0;
         this.domain.currentSelectedRecord.businessUnit = this.userData.businessUnit;
         this.uiRouter.stateService.go(  "app.traceelementstatus.traceelementstatusformview", {},  { "reload": 'app.traceelementstatus.traceelementstatusformview' } );
-        //this.domain.dataChanged = true;
     }
 
     cancelEdit() {
-        // this.domain.saveDataDisable = true;
-        // this.domain.createNewDisable = false;
-        // this.domain.deleteDisable = false;
-        // this.domain.dataChanged = false;
-        // this.domain.recordCreationInProcess = false;
         this.domain.currentSelectedRecord = lodash.cloneDeep(this.domain.originalSelectedRecord);
         this.domain.dispatchEvent( 'RECORD_CHANGED_OR_SAVED_OR_CANCELED' );
     }
 
-   
-
-
-    /** GENERATED */
-
-    reactivateSelectedRecord() {
-        let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
-        warningMessage = warningMessage.replace("%1%", this.vari[0].TRACE_ELEMENT_STATUS);
-        this.messageDialogBoxAngularService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO)
-            .then(response => {
-                if (response == MESSAGE_DIALOG_BOX.YES) {
-                    this.deleteOrReactivateSelectedRecord(true);
-                }
-            });
-    }
-
     deleteSelectedRecord() {
-        //this.deleteOrReactivateSelectedRecord(false);
         this.saveDataToDb(true);
-    }
-            
-
-    deleteOrReactivateSelectedRecord(isReactivating: boolean) {
-        // Add delete/reactivate logic here
-
-        // Use following methods to remove row from grid and navigation
-        this.headerButtonRowComponent.removeFromGrid();
-        this.headerButtonRowComponent.navToTab(CODE_MAINTENANCE_TABS.LIST);
-    }
+    }       
 
     saveDataToDb (isDeleting) {
         $log.info( "saveDataToDb" );
@@ -248,8 +174,8 @@ export class TraceElementStatus extends BaseComponentController implements OnIni
                                 // }
                                 // this.setRecord(this.domain.currentGridResults[this.currentRecordIndex], this, false);
                             } else {
-                                this.domain.currentSelectedRecord = null;
-                                this.domain.originalSelectedRecord = null;
+                                this.domain.currentSelectedRecord = {};
+                                this.domain.originalSelectedRecord = {};
                             }
                         }
                         if (!this.domain.originalGridData || this.domain.originalGridData.length == 0 ) {

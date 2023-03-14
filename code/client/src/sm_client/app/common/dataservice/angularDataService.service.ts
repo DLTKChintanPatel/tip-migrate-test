@@ -10186,5 +10186,9 @@ export class AngularDataService {
     updateDelTraceElementStatus(params: TraceElementStatusUpdateDeleteRequestDTO) {
         return this.doPut<TraceElementStatusUpdateDeleteRequestDTO>('sn/updateDelTraceElementStatus', params);
     }
+
+    getTraceElementStatusHistory(params: GetTraceStatusInternCustSnRelHistRequestDTO) {
+        return this.doPut<GetTraceStatusInternCustSnRelHistResponseDTO>('sn/getTraceElementStatusHistory', params);
+    }
 }
 
