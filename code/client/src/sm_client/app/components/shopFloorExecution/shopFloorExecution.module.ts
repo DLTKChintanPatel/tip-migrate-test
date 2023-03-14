@@ -6,7 +6,7 @@ import { ShopFloorExecutionComponent } from "./shopFloorExecution.component";
 import { TipDownloadFileModule } from "../tipBasicComponents/tip-download-file/tip-download-file.module";
 import { TipSfeClockModule } from "../common/tipSfeClockAngular/tipSfeClock.module";
 import { GridModule } from "../tipBasicComponents/grid/grid.module";
-import { DxHtmlEditorModule } from "devextreme-angular";
+import { DxHtmlEditorModule, DxCheckBoxModule } from "devextreme-angular";
 import { ReassigneeFindFormModule } from "../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.module";
 import { TipAttachmentBarModule } from "../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
 import { PartNumberFindFormModule } from "../common/findFormAngular/partNumberFindForm/partNumberFindForm.module";
@@ -23,6 +23,7 @@ import { MaterialExpirationWarningMessagesModule } from "../common/materialExpir
 import { AssetNumberFindFormModule } from "../common/findFormAngular/assetNumberFindForm/assetNumberFindForm.module";
 import { TipRiTraceSelectModule } from "../common/tipRiTraceSelect/tipRiTraceSelect.module";
 import { NcWorkFlowHoldStatusPromptModule } from "../tipCommonComponents/nc-work-flow-hold-status-prompt/nc-work-flow-hold-status-prompt.module";
+import { TipDateFieldModule } from "../tipBasicComponents/tip-date-field/tip-date-field.module";
 
 @NgModule({
     imports: [
@@ -46,6 +47,8 @@ import { NcWorkFlowHoldStatusPromptModule } from "../tipCommonComponents/nc-work
         AssetNumberFindFormModule,
         TipRiTraceSelectModule,
         NcWorkFlowHoldStatusPromptModule,
+        DxCheckBoxModule,
+        TipDateFieldModule,
         UIRouterModule.forChild({
             states: [
                 shopFloorExecutionState

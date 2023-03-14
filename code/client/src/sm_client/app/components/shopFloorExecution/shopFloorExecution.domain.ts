@@ -275,6 +275,7 @@ export class ShopFloorExecutionDomain extends EventQueueService<DmDomainEvents,a
     groupCreationStepsCandidateDetailInfo: OpCodeSpecificSerializedGroupCreateInfoDTO[];
     saveElementDataForGroupManagment: StepCustomElementSaveDataDTO[];
     customElementsInstDataFromDb: SnCustomData[];
+    timeLapseSerializedBatchSelectGenericName: GRID_CONTAINERS_GENERIC_NAMES;
     workOrderHasBatch: Map<string, boolean>;
     completeGroupListingData: OperationStepBatchDTO[];
     groupListingGridData: OperationStepBatchDTO[];

@@ -188,7 +188,6 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     timeLpaseCompletionGridGenericName: GRID_CONTAINERS_GENERIC_NAMES;
     sfeTransactMaterialGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
     sfeTransactMaterialGridGenericName: GRID_CONTAINERS_GENERIC_NAMES;
-    timeLapseSerializedBatchSelectGenericName: GRID_CONTAINERS_GENERIC_NAMES;
     sfeBatchPartialCompletionGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
     sfeBatchPartialCompletionGridGenericName: GRID_CONTAINERS_GENERIC_NAMES;
     witnessHistContainer: GRID_CONTAINERS_GENERIC_NAMES;
@@ -618,7 +617,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         this.domain.timeLapseNonSerializedBatchSelectGridContainer = GRID_CONTAINERS_GENERIC_NAMES.TIME_LAPSE_NON_SERIALIZED_BATCH_SELECT_GRID_CONTAINER;
         this.domain.timeLapseNonSerializedBatchSelectGenericName = GRID_CONTAINERS_GENERIC_NAMES.TIME_LAPSE_NON_SERIALIZED_BATCH_SELECT_GRID_GENERIC_NAME;
         this.domain.timeLapseSerializedBatchSelectGridContainer = GRID_CONTAINERS_GENERIC_NAMES.TIME_LAPSE_SERIALIZED_BATCH_SELECT_GRID_CONTAINER;
-        this.timeLapseSerializedBatchSelectGenericName = GRID_CONTAINERS_GENERIC_NAMES.TIME_LAPSE_SERIALIZED_BATCH_SELECT_GRID_GENERIC_NAME;
+        this.domain.timeLapseSerializedBatchSelectGenericName = GRID_CONTAINERS_GENERIC_NAMES.TIME_LAPSE_SERIALIZED_BATCH_SELECT_GRID_GENERIC_NAME;
         this.sfeBatchPartialCompletionGridContainer = GRID_CONTAINERS_GENERIC_NAMES.SFE_BATCH_PARTIAL_COMPLETION_GRID_CONTAINER;
         this.sfeBatchPartialCompletionGridGenericName = GRID_CONTAINERS_GENERIC_NAMES.SFE_BATCH_PARTIAL_COMPLETION_GRID_GENERIC_NAME;
         this.domain.sfeGroupListingGenericName = GRID_CONTAINERS_GENERIC_NAMES.SFE_GROUP_LISTING_GRID_GENERIC_NAME;
@@ -5575,7 +5574,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         }
     }
 
-    clickApplyChanges(fromTransactMaterial: boolean): void {
+    clickApplyChanges(fromTransactMaterial: boolean = false): void {
         this.prepareIssuedQuantityChanges().then(success => {
             if (!success) {
                 return;
@@ -7059,7 +7058,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         }
     }
 
-    selectInventoryItemNumberFind(data: InventoryItemNumberFindFormEvent): void {
+    selectInventoryItemNumberFind(data?: InventoryItemNumberFindFormEvent): void {
         $log.info("selectInventoryItemNumberFind data: ", data);
         if (this.itemRowIdx >= 0) {
             let datagrid = this.tcLowerLevelDataGrid.getGridInstance();
@@ -10965,7 +10964,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         return elements;
     }
 
-    firstSpec(instructionData: SFEInstructionDataResponseDTO): void {
+    firstSpec(instructionData?: SFEInstructionDataResponseDTO): void {
         if (instructionData.instructionData.length > 1) {
             this.domain.showSpecInstIdx = -1;
         } else {
@@ -10975,7 +10974,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         this.getSavedElementsInstData(null, this.domain.selectedGroupManagementWoTabListingRow);
     }
 
-    prevSpec(instructionData: SFEInstructionDataResponseDTO): void {
+    prevSpec(instructionData?: SFEInstructionDataResponseDTO): void {
         if (instructionData.instructionData.length > 1) {
             if (this.domain.showSpecInstIdx > -1) {
                 this.domain.showSpecInstIdx--;
@@ -10989,7 +10988,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         this.getSavedElementsInstData(null, this.domain.selectedGroupManagementWoTabListingRow);
     }
 
-    nextSpec(instructionData: SFEInstructionDataResponseDTO): void {
+    nextSpec(instructionData?: SFEInstructionDataResponseDTO): void {
         if (this.domain.showSpecInstIdx < instructionData.instructionData.length - 1) {
             this.domain.showSpecInstIdx++;
             this.setSpecificInstructions(instructionData, this.domain.selectedGroupManagementWoTabListingRow, false);
@@ -10997,13 +10996,13 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         }
     }
 
-    lastSpec(instructionData: SFEInstructionDataResponseDTO): void {
+    lastSpec(instructionData?: SFEInstructionDataResponseDTO): void {
         this.domain.showSpecInstIdx = instructionData.instructionData.length - 1;
         this.setSpecificInstructions(instructionData, this.domain.selectedGroupManagementWoTabListingRow, false);
         this.getSavedElementsInstData(null, this.domain.selectedGroupManagementWoTabListingRow);
     }
 
-    firstSpecDisable(instructionData: SFEInstructionDataResponseDTO): boolean {
+    firstSpecDisable(instructionData?: SFEInstructionDataResponseDTO): boolean {
         var ok = false;
         if (instructionData && instructionData.instructionData.length > 1) {
             if (this.domain.showSpecInstIdx == -1) {
@@ -11020,7 +11019,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         return ok;
     }
 
-    nextSpecDisable(instructionData: SFEInstructionDataResponseDTO): boolean {
+    nextSpecDisable(instructionData?: SFEInstructionDataResponseDTO): boolean {
         var ok = false;
         if (instructionData && this.domain.showSpecInstIdx == instructionData.instructionData.length - 1) {
             ok = true;
@@ -11873,7 +11872,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         }
     }
 
-    initiateDeleteSerializedGroupCreationGridRow(gridInfoObj: SfeGridInfo<OperationStepBatchDTO>, deleteDueToValidationFail: boolean): void {
+    initiateDeleteSerializedGroupCreationGridRow(gridInfoObj: SfeGridInfo<OperationStepBatchDTO>, deleteDueToValidationFail: boolean = false): void {
         let dataGrid = gridInfoObj.component.getGridInstance();
         let rowKeys = dataGrid.getSelectedRowKeys();
         if (rowKeys && rowKeys.length > 0) {
@@ -13903,9 +13902,9 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         }
     }
     
-    viewInfoDrilldown(value: string, caption: string, drilldownType: INFO_DRILLDOWN_TYPE): void {
+    viewInfoDrilldown(value: string, caption: string, drilldownType: string): void {
         let params: InfoDrilldownRequestDTO = {
-            drilldownType: drilldownType,
+            drilldownType: INFO_DRILLDOWN_TYPE[drilldownType],
             drilldownValue: value,
             businessUnit: this.userData.businessUnit
         }

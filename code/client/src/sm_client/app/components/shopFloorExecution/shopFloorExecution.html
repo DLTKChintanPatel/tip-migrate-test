@@ -50,7 +50,7 @@
                             </datalist>
                         </div>
                         <div class="col-xs-1 col-sm-1 col-lg-1 col-md-1" style="margin-left: -20px">
-                            <button *ngIf="allowQEFind" class="btn btn-md btn-default " attr.title="{{vari[0].QUERY}}" (click)="openQEFind()"> <span class=""><i class="fa fa-ellipsis-v"></span></button>
+                            <button *ngIf="allowQEFind" class="btn btn-md btn-default " attr.title="{{vari[0].QUERY}}" (click)="openQEFind()"> <span class=""><i class="fa fa-ellipsis-v"></i></span></button>
                         </div>
                         <div class="col-xs-1 col-sm-1 col-lg-1 col-md-1">
                             <button class="btn btn-md btn-default " attr.title="{{vari[0].CLEAR_SCREEN}}" (click)="clearQEValue()"> <span class="fa fa-eraser"></span></button>
@@ -301,8 +301,8 @@
                     [hidden]="userData.businessUnitObj.activateTimeCharging == 'F' || (userData.businessUnitObj.allowMultiTime != 'T' && userData.businessUnitObj.allowClockMultipleOp != 'T')"  
                     *ngIf="!domain.sfeViewOnly" 
                     attr.title="{{domain.sfeClockState && domain.sfeClockState.transactType == 'I' ? vari[0].CLOCK_OFF : vari[0].CLOCK_ON}}"
-                    (click)="initiateMultiClock()"> <span class="glyphicon glyphicon-time"></button>
-                <button id="clockOffButton" class="btn btn-md btn-sm btn-primary " [hidden]="userData.businessUnitObj.activateTimeCharging == 'F'|| userData.businessUnitObj.allowMultiTime == 'T' ||  userData.businessUnitObj.allowClockMultipleOp == 'T' || !domain.sfeClockState || domain.sfeClockState.transactType == 'O'" *ngIf="!domain.sfeViewOnly" attr.title="{{vari[0].CLOCK_OFF}}" (click)="initiateClockOff()" [disabled]="!domain.userHasSkill || preventNonHostStepLaborCharging() || domain.isMultipleOperationStepSelected"> <span class="glyphicon glyphicon-time"></button>
+                    (click)="initiateMultiClock()"> <span class="glyphicon glyphicon-time"></span></button>
+                <button id="clockOffButton" class="btn btn-md btn-sm btn-primary " [hidden]="userData.businessUnitObj.activateTimeCharging == 'F'|| userData.businessUnitObj.allowMultiTime == 'T' ||  userData.businessUnitObj.allowClockMultipleOp == 'T' || !domain.sfeClockState || domain.sfeClockState.transactType == 'O'" *ngIf="!domain.sfeViewOnly" attr.title="{{vari[0].CLOCK_OFF}}" (click)="initiateClockOff()" [disabled]="!domain.userHasSkill || preventNonHostStepLaborCharging() || domain.isMultipleOperationStepSelected"> <span class="glyphicon glyphicon-time"></span></button>
                 <button id="clockOnButton" class="btn btn-md btn-sm btn-default " [disabled]="domain.originalOperationGridData.length < 1 || domain.disableWOButtons || !domain.userHasSkill || domain.readonlyOpSteps || domain.readonlyGroupOpStep || preventNonHostStepLaborCharging() || domain.isMultipleOperationStepSelected" [hidden]="userData.businessUnitObj.activateTimeCharging == 'F'|| userData.businessUnitObj.allowMultiTime == 'T' ||  userData.businessUnitObj.allowClockMultipleOp == 'T' || (domain.sfeClockState && domain.sfeClockState.transactType != 'O')"  *ngIf="!domain.sfeViewOnly" attr.title="{{vari[0].CLOCK_ON}}" (click)="initiateClockOn()"> <span class="glyphicon glyphicon-time"></button>
                 <button id="viewTimeButton" class="btn btn-md btn-sm btn-primary" [hidden]="userData.businessUnitObj.activateTimeCharging == 'F'" [disabled]="domain.viewTimeDisabled || domain.isMultipleOperationStepSelected" (click)="getViewTimeData()"> {{ vari[0].VIEW_TIME }}</button>
                 <button class="btn btn-md btn-sm btn-default" attr.title="{{vari[0].LEGEND}}" (click)="openLegendModal()"> <span class="glyphicon glyphicon-list-alt"></span> </button>
@@ -412,7 +412,7 @@
                         </div>
                         <div class="col-sm-3">
                             <input type="text" id="loginIdInput" [(ngModel)]="supervisorLoginId" class="form-control" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].LOGIN_ID, 'Login_ID', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:6')">
-                            <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" (click)="viewInfoDrilldown(supervisorLoginId, vari[0].LOGIN_ID, INFO_DRILLDOWN_TYPE.ASSIGNTO)"><i class="glyphicon glyphicon-info-sign"></i></span>
+                            <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" (click)="viewInfoDrilldown(supervisorLoginId, vari[0].LOGIN_ID, 'ASSIGNTO')"><i class="glyphicon glyphicon-info-sign"></i></span>
                         </div>
                         <div class="col-sm-2">
                             <label >{{ vari[0].PASSWORD }}</label>
@@ -465,7 +465,7 @@
                         </div>
                         <div class="col-sm-3">
                             <input type="text" id="loginIdInput" [(ngModel)]="supervisorLoginId" class="form-control" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].LOGIN_ID, 'Login_ID', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:6')">
-                            <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" (click)="viewInfoDrilldown(supervisorLoginId, vari[0].LOGIN_ID, enums.INFO_DRILLDOWN_TYPE.ASSIGNTO)"><i class="glyphicon glyphicon-info-sign"></i></span>
+                            <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" (click)="viewInfoDrilldown(supervisorLoginId, vari[0].LOGIN_ID, 'ASSIGNTO')"><i class="glyphicon glyphicon-info-sign"></i></span>
                         </div>
                         <div class="col-sm-2">
                             <label >{{ vari[0].PASSWORD }}</label>
@@ -785,8 +785,8 @@
                         </div>
                         <label class="wrap-lablel" style="font-size: large;" attr.title="{{vari[0].OPERATION_LEVEL_DATA}}">{{vari[0].OPERATION_LEVEL_DATA}}</label>
                         <hr style="margin-top: 0px;"/>
-                        <div class="col-xs-12 col-sm-12 col-md-12">
-                            <div class="form-group {{element.width}}" [ngClass]="{'col-xs-12 col-sm-6 col-md-4': element.width == null && element.elementType != 'customDataCalculation', 'col-xs-12 col-sm-12 col-md-12' : element.elementType === 'customDataCalculation'}" *ngFor="element of customDataCaptureView" *ngIf="enableCustomDataCapture">
+                        <div class="col-xs-12 col-sm-12 col-md-12" *ngIf="enableCustomDataCapture">
+                            <div class="form-group {{element.width}}" [ngClass]="{'col-xs-12 col-sm-6 col-md-4': element.width == null && element.elementType != 'customDataCalculation', 'col-xs-12 col-sm-12 col-md-12' : element.elementType === 'customDataCalculation'}" *ngFor="element of customDataCaptureView">
                                 <!--Making data segments readonly based on selected batch-->
                                 <a [hidden] = "true">{{setElementReadOnly(element)}}</a>
                                 <div>
@@ -1210,7 +1210,7 @@
                                                 <div class="row">
                                                     <div class="col-md-12">
                                                         <input type="text" class="form-control input-sm" [(ngModel)]="selectedActionItem.author" readonly/>
-                                                        <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" (click)="viewInfoDrilldown(selectedActionItem.author, vari[0].AUTHOR, enums.INFO_DRILLDOWN_TYPE.ASSIGNTO)"><i class="glyphicon glyphicon-info-sign"></i></span>
+                                                        <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" (click)="viewInfoDrilldown(selectedActionItem.author, vari[0].AUTHOR, 'ASSIGNTO')"><i class="glyphicon glyphicon-info-sign"></i></span>
                                                     </div>
                                                 </div>
                                             </div>
@@ -1221,7 +1221,7 @@
                                                 <div class="row">
                                                     <div class="col-md-12">
                                                         <input type="text" class="form-control input-sm" [(ngModel)]="selectedActionItem.resolvedBy" readonly/>
-                                                        <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" (click)="viewInfoDrilldown(selectedActionItem.resolvedBy, vari[0].RESOLVED_BY, enums.INFO_DRILLDOWN_TYPE.ASSIGNTO)"><i class="glyphicon glyphicon-info-sign"></i></span>
+                                                        <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" (click)="viewInfoDrilldown(selectedActionItem.resolvedBy, vari[0].RESOLVED_BY, 'ASSIGNTO')"><i class="glyphicon glyphicon-info-sign"></i></span>
                                                     </div>
                                                 </div>
                                             </div>
@@ -1289,7 +1289,7 @@
                                                 <div class="row">
                                                     <div class="col-md-12">
                                                         <input type="text" class="form-control input-sm" [(ngModel)]="selectedActionItem.revisedBy" readonly/>
-                                                        <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" (click)="viewInfoDrilldown(selectedActionItem.revisedBy, vari[0].REVISED_BY, enums.INFO_DRILLDOWN_TYPE.ASSIGNTO)"><i class="glyphicon glyphicon-info-sign"></i></span>
+                                                        <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" (click)="viewInfoDrilldown(selectedActionItem.revisedBy, vari[0].REVISED_BY, 'ASSIGNTO')"><i class="glyphicon glyphicon-info-sign"></i></span>
                                                     </div>
                                                 </div>
                                             </div>
@@ -1941,7 +1941,7 @@
                     <span>{{ warningMessage  }}</span>
                 </div>
                 <div class="modal-footer">
-                    <button type="button" class="btn btn-sm btn-primary" data-dismiss="modal" (click)="clearWarningMessage()">{{vari[0].OK}}</button>
+                    <button type="button" class="btn btn-sm btn-primary" data-dismiss="modal">{{vari[0].OK}}</button>
                 </div>
             </div>
         </div>
@@ -2707,7 +2707,7 @@
                             <label id="shelfLifeExpiration">{{vari[0].SHELF_LIFE_EXPIRATION}}</label>
                         </div>
                         <div class="col-md-8">
-                            <input class="form-control" [disabled]="true" type="text" [(ngModel)]="dateToFrmtDate(tempInventoryItemData.shelfLifeExpirationDate)" id="shelfLifeExpirationDate">
+                            <input class="form-control" [disabled]="true" type="text" [value]="dateToFrmtDate(tempInventoryItemData.shelfLifeExpirationDate)" id="shelfLifeExpirationDate">
                         </div>
                     </div>
                     <div class="row" style="padding-top: 5px;">
@@ -2715,7 +2715,7 @@
                             <label id="shelfLifeWIPExpiration">{{vari[0].SHELF_LIFE_WIP_EXPIRATION}}</label>
                         </div>
                         <div class="col-md-8">
-                            <input class="form-control" [disabled]="true" type="text" [(ngModel)]="dateToFrmtDateDetailed(tempInventoryItemData.shelfLifeWipExpirationDate)" id="shelfLifeWIPExpirationDate">
+                            <input class="form-control" [disabled]="true" type="text" [value]="dateToFrmtDateDetailed(tempInventoryItemData.shelfLifeWipExpirationDate)" id="shelfLifeWIPExpirationDate">
                         </div>
                     </div>
                     <div class="row" style="padding-top: 5px;">
@@ -2725,9 +2725,8 @@
                         <div class="col-md-8">
                             <!--TODO: Migration: step property in tipDateField-->
                             <tip-date-field 
-                                inputId="{{element.id}}+'input1'"
                                 type="datetime"
-                                [attr.title]="dateToFrmtDateDetailedCorrectHours(element.dataSource[element.bindValue2])"
+                                [attr.title]="vari[0].DATE_CONTAINER_OPENED"
                                 max="2999-12-31 11:59 PM"
                                 min="1753-01-01 12:00 AM"
                                 [(value)]="tempInventoryItemData.dateContainerOpened"
@@ -2878,7 +2877,7 @@
                 </div> 
                 <div class="modal-footer">
                     <button type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal" (click)="timeLapseNonSerializedBatchSelectPromptClickOk()" [disabled]="!domain.currentSelectedTimeLapseBatchRecord">{{vari[0].OK}}</button>
-                    <button type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal" (click)="timeLapseNonSerializedBatchSelectPromptClickCancel()">{{vari[0].CANCEL}}</button>
+                    <button type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal">{{vari[0].CANCEL}}</button>
                 </div>
             </div>
         </div>
@@ -2978,7 +2977,7 @@
                 </div> 
                 <div class="modal-footer">
                     <button type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal" (click)="timeLapseNonSerializedBatchSelectPromptClickOk()" [disabled]="!domain.currentSelectedTimeLapseBatchRecord">{{vari[0].OK}}</button>
-                    <button type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal" (click)="timeLapseNonSerializedBatchSelectPromptClickCancel()">{{vari[0].CANCEL}}</button>
+                    <button type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal">{{vari[0].CANCEL}}</button>
                 </div>
             </div>
         </div>
@@ -3025,7 +3024,7 @@
                 </div>
                 <div class="modal-footer">
                     <button type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal" (click)="timeLapseSerializedBatchSelectPromptClickOk()" [disabled]="!domain.currentSelectedTimeLapseBatchRecords || domain.currentSelectedTimeLapseBatchRecords.length == 0">{{vari[0].OK}}</button>
-                    <button type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal" (click)="timeLapseSerializedBatchSelectPromptClickCancel()">{{vari[0].CANCEL}}</button>
+                    <button type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal">{{vari[0].CANCEL}}</button>
                 </div>
             </div>
         </div>
@@ -3258,12 +3257,12 @@
                                 [gridHelper]="tcLowerLevelGridHelper"
                                 [templates]="[
                                     {
-                                        templateName: 'assignToViewTemplate',
-                                        template: assignToViewTemplate
+                                        templateName: 'inventoryItemNumberViewTemplate',
+                                        template: inventoryItemNumberViewTemplate
                                     },
                                     {
-                                        templateName: 'assignToEditTemplate',
-                                        template: assignToEditTemplate
+                                        templateName: 'inventoryItemNumberEditTemplate',
+                                        template: inventoryItemNumberEditTemplate
                                     }]"
                                 [lang]="vari[0]">
                             </tip-grid-angular>
@@ -3329,7 +3328,7 @@
                 <div class="modal-footer">
                     <div class="row">
                         <div class="col-md-4">
-                            <button type="button" class="btn btn-sm btn-primary" [disabled]="!domain.allowGroupManagementOperation || disableCreateNewGroup()" (click)="openGroupCreationOptionPrompt()">{{vari[0].CREATE_NEW_GROUP}}</button>
+                            <button type="button" class="btn btn-sm btn-primary" [disabled]="!domain.allowGroupManagementOperation" (click)="openGroupCreationOptionPrompt()">{{vari[0].CREATE_NEW_GROUP}}</button>
                         </div>
                         <div class="col-md-4">
                             <button type="button" class="btn btn-sm btn-primary" (click)="viewExistingGroups()">{{vari[0].VIEW_EXISTING_GROUPS}}</button>
@@ -3445,7 +3444,7 @@
                         [disabled]="!domain.selectedGroupManagementWoTabListingRow.startLoginId || !disableSetWorkingQuantity() || domain.serializedGroup" 
                         [hidden]="userData.businessUnitObj.allowClockMultipleOp != 'T' || !inGroupManagementWoTab"
                         attr.title="{{vari[0].CLOCK_ON}}"
-                        (click)="initiateClockFromGroupManagement()"> <span class="glyphicon glyphicon-time"></button>
+                        (click)="initiateClockFromGroupManagement()"> <span class="glyphicon glyphicon-time"></span></button>
                         <button type="button" class="btn btn-default" attr.title="{{vari[0].CANCEL}}" data-dismiss="modal" (click)="groupManagementCancelClicked()">{{vari[0].CANCEL}}</button>
                         <button type="button" class="btn btn-default" attr.title="{{vari[0].OK}}" (click)="groupManagementOkClick()">{{vari[0].OK}}</button>
                         <button class="btn btn-md btn-sm btn-default" attr.title="{{vari[0].FULLSCREEN}}" (click)="toggleBetweenFullScreenAndModal()"> <span class="glyphicon glyphicon-fullscreen"></span></button>
@@ -3654,7 +3653,11 @@
                     <div class="row margin-btn-rows">
                         <div class="slimAttachmentBar col-md-12 col-sm-12">
                             <textarea  class="form-control" rows="15" [(ngModel)]="groupNoteText" (ngModelChange)="groupTextModified()" [disabled]="!domain.allowGroupManagementOperation"></textarea>
-                            <attachmentbar class="dropup" settings="groupNoteAttachSettings" save-parent="saveGroupNoteAttachment(attachmentGrp)"></attachmentbar>
+                            <tip-attachment-bar #groupNoteAttachment
+                                [vari]="vari"
+                                [(settings)]="groupNoteAttachSettings"
+                                (saveAttachmentGrp)="saveGroupNoteAttachment($event)"
+                            ></tip-attachment-bar>
                         </div>
                     </div>
                 </div>
