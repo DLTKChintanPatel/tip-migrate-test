@@ -1,13 +1,15 @@
+import $log from 'hlog';
 import lodash from 'lodash';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { FmeTypeDomain } from './fmeType.domain';
 import { FmeTypeService } from "./fmeType.service";
-import BaseComponentController from 'src/sm_client/app/components/baseComponent.controller';
+import BaseComponentController, { CleanUpEvents, StateTransitionInfo } from 'src/sm_client/app/components/baseComponent.controller';
 import { LocalizationServiceType } from 'src/sm_client/app/common/localizationServiceAngular/localizationService.type';
 import { LocalizationService } from 'src/sm_client/app/common/localizationServiceAngular/localizationService';
 import { FmeType } from 'src/sm_client/app/common/dataservice/domain/fmeType.model';
 import { GetNotificationTemplateRequestDTO } from './../../../../../common/dataservice/dto/getNotificationTemplateRequestDTO.model';
 import { GNotificationTemplate } from './../../../../../common/dataservice/domain/gNotificationTemplate.model';
+import { TipAttachmentBarComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 
 type modifiedType = "dateModified";
 export interface FmeTypeExtendedType extends Omit<FmeType, modifiedType> {    
@@ -17,6 +19,7 @@ export interface FmeTypeExtendedType extends Omit<FmeType, modifiedType> {
 export class FmeTypeCommonController extends BaseComponentController {
     templateList: GNotificationTemplate[];
     record: FmeTypeExtendedType;
+    hasSavedAttachmentBars: boolean;
 
     constructor(public name: string, public domain: FmeTypeDomain, 
         public tipSharedService: TipSharedService, public fmeTypeService: FmeTypeService) {
@@ -139,5 +142,54 @@ export class FmeTypeCommonController extends BaseComponentController {
                 }
             });
         }
+    }
+
+    checkShouldPreventStateChange(transitionInfo?: StateTransitionInfo) {
+        let shouldPreventStateChange = false;
+        let goingToState = transitionInfo.goingToState;
+        let relationTabList = [ 'fmeTypeRelApprovalGroup', 'fmeTypeRelProcessReport', 'fmeTypeRelTaskPlanTemplate' ];
+        let fmeTypeTabListWithoutListAndUiConfigTab = [ 'fmeTypeActivation', 'fmeTypeComments', 'fmeEscalation', 'fmeTypeVoidRevisionReassignment' ];
+        let allowedState = [ 'app.fmetype.fmetypeactivation', 'app.fmetype.fmetypenotifications.fmetypeescalation', 'app.fmetype.fmetypevoidrevisionreassignment', 'app.fmetype.fmetypecomments' ];
+        if (relationTabList.indexOf(this.name) != -1) {
+            shouldPreventStateChange = this.domain.relationDataEdited;
+        } else if (fmeTypeTabListWithoutListAndUiConfigTab.indexOf(this.name) != -1) {
+            shouldPreventStateChange = this.domain.recordEdited && !allowedState.includes(goingToState);
+        } else if (this.isLanguageEdited() && (!goingToState.startsWith('app.fmetype.fmetypeuiconfig') && !allowedState.includes(goingToState))) {
+            shouldPreventStateChange = true;
+        }
+        return shouldPreventStateChange;
+    }
+
+    cleanup (eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo) {
+        $log.info("cleanup eventType =" + eventType);
+        let doLogout = true;
+        switch (eventType) {
+            case "stateChange": 
+                super.cleanup();
+                $log.info("goingtostate=", transitionInfo.goingToState);
+                let shouldPreventStateChange = this.checkShouldPreventStateChange(transitionInfo);
+                if (shouldPreventStateChange) {
+                    if (!this.domain.saveDataWarningModalActive) {
+                        this.domain.saveDataWarningModalActive = true;
+                        this.tipSharedService.messageDialogBoxAngularService.show(this.getVariMessage("SAVE_DATA_WARNING"), this.enums.MESSAGE_DIALOG_BOX.OK)
+                            .then(() => this.domain.saveDataWarningModalActive = false);
+                    }
+                    doLogout = false; 
+                } else if (this.tipSharedService.stateInfoService.getCurrentState().includes('fmetypecomments')) {      
+                    if (!this.hasSavedAttachmentBars) {
+                        let goingToState = transitionInfo.goingToState;
+                        let goingToStateParams = transitionInfo.goingToStateParams;
+                        TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+                            this.hasSavedAttachmentBars = true;
+                            this.tipSharedService.uiRouter.stateService.go(goingToState, goingToStateParams);
+                        });
+                    }
+                }
+                if (!transitionInfo.goingToState.includes("app.fmetype")) {
+                    this.domain.fmeTypeGridData = [];
+                }
+                break;
+        }
+        return doLogout;
     }
 }
