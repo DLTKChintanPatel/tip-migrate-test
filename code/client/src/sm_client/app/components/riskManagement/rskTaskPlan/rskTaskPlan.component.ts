@@ -570,7 +570,7 @@ export class RskTaskPlanComponent extends RiskManagementCommonController impleme
             "businessUnit": row.businessUnit,
             "memoText":     text
         };
-        return firstValueFrom(this.angularDataService.fmeSaveMemo(params)).then(data => {
+        return firstValueFrom(this.rskTaskPlanService.fmeSaveMemo(params)).then(data => {
             return {
                 "taskSequence":         row.taskSequence,
                 "nclineMtsn":           data.mtsn,

@@ -16,6 +16,8 @@ import { MemoResponseDTO } from 'src/sm_client/app/common/dataservice/dto/memoRe
 import { RskTaskPlanSaveRequestDTO } from 'src/sm_client/app/common/dataservice/dto/rskTaskPlanSaveRequestDTO.model';
 import { TipGridColumn } from '../../tipBasicComponents/grid/grid.types';
 import { RskTaskPlanComponent } from './rskTaskPlan.component';
+import { FmeSaveMemoResponseDTO } from 'src/sm_client/app/common/dataservice/dto/fmeSaveMemoResponseDTO.model';
+import { FmeSaveMemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/fmeSaveMemoRequestDTO.model';
 
 @Injectable({
     providedIn: 'root',
@@ -41,6 +43,10 @@ export class RskTaskPlanService {
 
     saveRskTaskPlans(params: RskTaskPlanSaveRequestDTO): Observable<RskTaskPlanListResponseDTO> {
         return this.angularDataService.saveRskTaskPlans(params).pipe(map(response => response.body));
+    }
+
+    fmeSaveMemo(params: FmeSaveMemoRequestDTO): Observable<FmeSaveMemoResponseDTO> {
+        return this.angularDataService.fmeSaveMemo(params).pipe(map(response => response.body));
     }
 
     getRskTaskPlanList(params: RskTaskPlanListRequestDTO): Observable<RskTaskPlanListResponseDTO> {
