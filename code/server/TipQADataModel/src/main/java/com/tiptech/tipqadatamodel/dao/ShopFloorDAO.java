@@ -1530,27 +1530,30 @@ public class ShopFloorDAO extends BaseDAO {
         sql.append(" AND SIEXT.SPEC_INST_REV = SREL.SPEC_INST_REV \n");
         sql.append(" AND SIEXT.BUSINESS_UNIT = SREL.ORG_BUSINESS_UNIT) \n");
         sql.append(" WHERE SREL.SNSN = :snSn AND SREL.REVISION = :rev AND SREL.BUSINESS_UNIT = :businessUnit \n");
-        
-        if (isNull(planNumber)) {
-            sql.append(" AND SIEXT.PLAN_NUMBER = 0 \n" );
-        }
-        else {
+
+        /*If plan number and plan revision comes as null on the parameter, we should then skip adding the plan number condition
+        rather than imposing an equal zero condition */
+//        if (isNull(planNumber)) {
+//            sql.append(" AND SIEXT.PLAN_NUMBER = 0 \n" );
+//        }
+        if(!isNull(planNumber)) {
             sql.append(" AND SIEXT.PLAN_NUMBER = :planNumber \n");
         }
-        if (isNull(planRevision)) {
-            sql.append(" AND SIEXT.PLAN_REVISION = 0 \n" );
-        }
-        else {
+
+//        if (isNull(planRevision)) {
+//            sql.append(" AND SIEXT.PLAN_REVISION = 0 \n" );
+//        }
+        if(!isNull(planRevision)) {
             sql.append(" AND SIEXT.PLAN_REVISION = :planRevision \n" );
         }
         sql.append(" ORDER BY SI.SPEC_INST_ORDER \n" );
-        
+
         NativeQuery query = session.createNativeQuery( sql.toString() );
         logger.error("TWJ-8760: SQLquery " + sql);
         query.setParameter( "snSn", req.getSnsn() );
         query.setParameter( "businessUnit", businessUnit );
         query.setParameter( "rev", req.getRevision() );
-        if (!isNull(planNumber)) { 
+        if (!isNull(planNumber)) {
             query.setParameter("planNumber", planNumber);
         }
         if (!isNull(planRevision)) {
