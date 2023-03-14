@@ -186,6 +186,7 @@ export type SfeInstructionData = SFEInstructionDataResponseDTO & {
 export type SfeCustomElementsInfo = {
     elements?: CustomElementDTO[];
     customRecordDetail?: GUiCustomRecords;
+    message?: string;
 }
 
 export type ValidationFailObj = {
@@ -227,6 +228,7 @@ export type SfeTcLowerLevel = LowerLevelResponseDTO & {
     llcustText?: string;
     llcustTextLoaded?: boolean;
     isLowerLevelTextRevised?: boolean;
+    availableQuantity?: number;
 }
 
 export type SetWorkingQuantityParam = {

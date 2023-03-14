@@ -4,7 +4,7 @@ import { ShopFloorExecutionDomain, ShopFloorInternalOpenTabId } from "./shopFloo
 import { ShopFloorExecutionService } from "./shopFloorExecution.service";
 import { AngularDataService } from "../../common/dataservice/angularDataService.service";
 import $log from 'hlog';
-import { DataCaptureLevel, FailedValidation, GroupManagementCompletionStatus, OpCritRequiredToolsExtended, SfeTcLowerLevel, SfeTimeLapseOperationDataRowDTO, SfeTipQaUiElement, ShopFloorWorkOrderItem, ShopFloorWorkOrderStep, TimeLapseGridFetchInfo, TransactMaterialGridData } from "./shopFloorExecution.types";
+import { DataCaptureLevel, FailedValidation, GroupManagementCompletionStatus, OpCritRequiredToolsExtended, SfeCustomElementsInfo, SfeTcLowerLevel, SfeTimeLapseOperationDataRowDTO, SfeTipQaUiElement, ShopFloorWorkOrderItem, ShopFloorWorkOrderStep, TimeLapseGridFetchInfo, TransactMaterialGridData } from "./shopFloorExecution.types";
 import { isNullOrEmpty, isNullOrEmptyZeroAsNotNull, isNullOrUndefined, objectIsEmpty } from "../../utils/objectUtils";
 import lodash from "lodash";
 import { AttachmentResponseDTO } from "../../common/dataservice/dto/attachmentResponseDTO.model";
@@ -106,7 +106,6 @@ export const TRANSPARENT_IMAGE = "R0lGODlhAQABAPAAAP///wAAACH5BAEAAAAALAAAAAABAA
 export class ShopFloorExecutionCommonController extends BaseComponentController {
     messageDialogBoxService: MessageDialogBoxAngularService;
     angularDataService: AngularDataService;
-    disableTraceabilityAndShopData: boolean;
     completeOperationStartTime: Date;
     isStepAlreadyReversedFromComplete: boolean;
     ignoreActionItemValidationWhenCompleting: boolean;
@@ -336,11 +335,11 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
         }
 
         this.domain.sfeViewOnly = this.hasViewOnlyAccess();
-        this.domain.parentScope.disableTraceabilityAndShopData = (rowData && rowData.planApprovalStatus != null && rowData.planApprovalStatus != 'APPROVED' && isNullOrEmpty(rowData.holdStepOrder) && isNullOrEmpty(rowData.holdStepOrderSub)) ||
+        this.domain.disableTraceabilityAndShopData = (rowData && rowData.planApprovalStatus != null && rowData.planApprovalStatus != 'APPROVED' && isNullOrEmpty(rowData.holdStepOrder) && isNullOrEmpty(rowData.holdStepOrderSub)) ||
                 (this.domain.selectedWorkOrderData && this.domain.selectedWorkOrderData.planApprovalStatus != null && this.domain.selectedWorkOrderData.planApprovalStatus != 'APPROVED' && isNullOrEmpty(this.domain.selectedWorkOrderData.holdStepOrder) && isNullOrEmpty(this.domain.selectedWorkOrderData.holdStepOrderSub)) ||
                 (rowData && rowData.launchExternalType && rowData.launchExternalType == "P") ||
                 (this.domain.selectedWorkOrderData && (this.checkWorkOrderNotOpen(this.domain.selectedWorkOrderData) || this.woIsViewOnly()));
-        this.domain.disableWOButtons = (this.hasViewOnlyAccess() || this.disableTraceabilityAndShopData);
+        this.domain.disableWOButtons = (this.hasViewOnlyAccess() || this.domain.disableTraceabilityAndShopData);
         if (rowData) {
             let promise1 = this.doCheckItemMasterControl(showItemHoldWarning);
             let promise2 = this.loadWoOperationsList(this.domain.selectedWorkOrderData, fromNotification);
@@ -377,7 +376,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
             });
         } else {
             this.domain.disableWOButtons = true;
-            this.disableTraceabilityAndShopData = true;
+            this.domain.disableTraceabilityAndShopData = true;
             return Promise.resolve();
         }
     }
@@ -1588,7 +1587,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
     loadInstCustomElementsForOpCompletion(groupManagementInfo?: OperationStepBatchDTO): Promise<void> {
         if (!objectIsEmpty(groupManagementInfo) && lodash.size(this.domain.instructionDataList) > 0) {
             // TODO Migration, not sure how to solve this
-            let stepSpecificInstructionDetail = this.domain.instructionDataList.find(instDetail => instDetail.stepSn == groupManagementInfo.stepSn);
+            let stepSpecificInstructionDetail;//  = this.domain.instructionDataList.find(instDetail => instDetail.stepSn == groupManagementInfo.stepSn);
             if (!objectIsEmpty(stepSpecificInstructionDetail)) {
                 this.retrieveCustomDataElementsFromInstructionData(stepSpecificInstructionDetail);
                 return Promise.resolve();
@@ -1856,7 +1855,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
         }
     }
 
-    loadCustomElements(groupManagementInfo?: OperationStepBatchDTO, customElementList?: SfeCustomElementsInfo[]): Promise<void> {
+    loadCustomElements(groupManagementInfo?: OperationStepBatchDTO, customElementList?: SfeCustomElementsInfo): Promise<void> {
         this.customDataCalculationElements = [];
         this.elementIdtoCustomElement = new Map();
         this.editedCustomDataCalcId = null;
@@ -1888,7 +1887,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
             this.setHasCustomElementData(params.moduleFk, params.moduleRev, params.moduleName);
             if (params.moduleFk && params.moduleFk != 0 && params.moduleRev && params.moduleRev != 0) {
                 return firstValueFrom(this.shopFloorExecutionService.getAllCustomElements(params)).then(data => {
-                    this.assignCustomElements(data);
+                    this.assignCustomElements(data as SfeCustomElementsInfo);
                 });
             }
         }
@@ -1903,7 +1902,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
         };
     }
 
-    assignCustomElements(data: SfeCustomElementsInfo[], groupManagementInfo?: OperationStepBatchDTO): void {
+    assignCustomElements(data: SfeCustomElementsInfo, groupManagementInfo?: OperationStepBatchDTO): void {
         let message = data.message;
         let isStepAlreadyReversedFromComplete = this.getIsStepAlreadyReversedFromComplete(groupManagementInfo);
         if (message) {
@@ -3876,7 +3875,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
         }
     }
 
-    actuallyViewSpcPastResults(spcCritSnForSpcPastResults: number): void {
+    actuallyViewSpcPastResults(spcCritSnForSpcPastResults?: number): void {
         this.domain.spcModalLoaded = true;
         let params = {
             "partNumber":    this.domain.selectedWorkOrderData.partNumber,
@@ -4039,7 +4038,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                         this.materialExpirSupOverrides.push(params);
                         if (!this.expirationWarningFromMaterialAllocationLoad) {
                             let lData = JSON.parse(this.currentElementRecord.attributes);
-                            if (lData.requireInventoryItems === 'T' && this.tempInventoryGridData.preReleaseState === 'T') {
+                            if (lData.requireInventoryItems === 'T' && (this.tempInventoryGridData as MaterialAllocationDTO).preReleaseState === 'T') {
                                 let warningMessage = this.vari[0].THE_MATERIAL_ALLOCATED_IS_IN_PRERELEASE_STATE_DO_YOU_WISH_TO_CONTINUE;
                                 warningMessage = warningMessage.replace('%1%', '\n\nInventory Item Number: ' + this.tempInventoryGridData.inventoryItemNumber + '\n' +
                                                                         'Part Number: ' + this.tempInventoryGridData.partNumber + '\n' +
@@ -4083,7 +4082,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
         this.savedInventoryItemData = {};
         if (this.overrideInv) {
             this.clearCurrentOverrideHistory();
-            this.savedInventoryItemData = this.tempInventoryGridData;
+            this.savedInventoryItemData = this.tempInventoryGridData as unknown as TcmInventory;
             this.actualOpenTransactMaterialModal(this.savedInventoryItemData.lotCode);
             this.overrideInv = false;
             this.expirationWarningFromMaterialAllocationLoad = false;

@@ -243,7 +243,7 @@ export class ShopFloorExecutionDomain extends EventQueueService<DmDomainEvents,a
     hasCustomElement: {moduleFk: number, moduleRev: number, moduleName: string};
     recordAssetGroupsGridData: GUiAssetSpecData[];
     sfeInstEnableCustomDataCapture: boolean;
-    customElementsAssociatedToTheGroupOp: SfeCustomElementsInfo[];
+    customElementsAssociatedToTheGroupOp: SfeCustomElementsInfo;
     instructionDataList: SFEInstructionDataResponseDTO[];
     showSpecInstIdx: number;
     scrapQty: number;
@@ -267,6 +267,7 @@ export class ShopFloorExecutionDomain extends EventQueueService<DmDomainEvents,a
     tempCompleteWitnessSerials: string[];
     offClockOffWarn: boolean;
     stepOrderChangeNotification: boolean;
+    tabSaved: boolean;
     isStepInfoListForGroupCreationWoSpecific: boolean;
     timeLapseSerializedBatchPromptFirstLoad: boolean;
     allShopToolsGridData: SFEToolUsageDTO[];
@@ -323,6 +324,7 @@ export class ShopFloorExecutionDomain extends EventQueueService<DmDomainEvents,a
     copyOfSelectedTimeLapseBatchRec: SfeTimeLapseBatchSelectListRecordDTO;
     sfeGroupListingGridConfig: TipGridConfig<OperationStepBatchDTO>;
     multipleOperationClockOnWarningGridData: SfeClockSubDTO[];
+    disableTraceabilityAndShopData: boolean;
     timeLapseWarningResolveFunc: () => void;
     groupManagementCompleteBatchDeferred: (groupManagementCompletionStatus: GroupManagementCompletionStatus) => void;
     timeLapsePromptCheckDeferred: (currentSetWorkingQuantityParams?: SetWorkingQuantityParam) => void;

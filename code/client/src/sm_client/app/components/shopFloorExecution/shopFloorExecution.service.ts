@@ -1352,7 +1352,10 @@ export class ShopFloorExecutionService {
                 "alignment":    'center',
                 "dataField":    'inventoryItemNumber',
                 "allowEditing": userCanEdit && !sendWoMaterialTransactToOracle,
-                "caption":      lang["INVENTORY_ITEM_NUMBER"]
+                "caption":      lang["INVENTORY_ITEM_NUMBER"],
+                "cellTemplate": "inventoryItemNumberViewTemplate",
+                "editCellTemplate": "inventoryItemNumberEditTemplate"
+
             },
             {
                 "alignment":    'center',
@@ -1638,7 +1641,7 @@ export class ShopFloorExecutionService {
         return columns;
     }
 
-    getMaterialExpirViewOverrideGridColumns(lang: Map<string, string>) {
+    getMaterialExpirViewOverrideGridColumns(lang: Map<string, string>): TipGridColumn[] {
         let columns: TipGridColumn[] = [
             {
                 "alignment": 'center',
@@ -1659,10 +1662,111 @@ export class ShopFloorExecutionService {
         ];
         return columns;
     }
+
+    getCustomDataCalcGridColumns(lang: Map<string, string>, retrievalMethods: {Method: string}[]): TipGridColumn[] {
+        let columns: TipGridColumn[] = [
+            {
+                "alignment":    'center',
+                "dataField":    'identifier',
+                "cssClass":     'readonly',
+                "allowEditing": false,
+                "caption":      lang["IDENTIFIER"]
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'testName',
+                "cssClass":     'readonly',
+                "allowEditing": false,
+                "caption":      lang["TEST_NAME"]
+            },
+            {
+                "alignment":          'center',
+                "dataField":          'finalChekbox',
+                "dataType":           "boolean",
+                "cssClass":           'readonly',
+                "allowEditing":       false,
+                "caption":            lang["FINAL"],
+                "calculateCellValue": function (data) {
+                    let cellvalue = data.finalChekbox == 'T' ? true : false;
+                    return cellvalue;
+                },
+                "setCellValue": function (rowData, value) {
+                    var newValue = (value == true ? 'T' : 'F');
+                    this.defaultSetCellValue(rowData, newValue);
+                },
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'valueDesc',
+                "cssClass":     'readonly',
+                "allowEditing": false,
+                "caption":      lang["VALUE_DESCRIPTION"]
+            },
+            {
+                "alignment":    "center",
+                "dataField":    'measure',
+                "caption":      lang["VARIABLE_ACTUAL"],
+                "cellTemplate": function (container, options) {
+                    container[0].innerText = Number(options.data.measure).toFixed(4);
+                    if (options.data.retrievalMethod == 'Formula') {
+                        container.addClass('readonly');
+                    }
+                    if (options.data.toleranceMin && options.data.toleranceMax) {
+                        if (options.data.measure) {
+                            let measureVar = options.data.measure ? Number(options.data.measure) : 0;
+                            let minVar = Number(options.data.toleranceMin);
+                            let maxVar = Number(options.data.toleranceMax);
+                            if (measureVar >= minVar
+                                && measureVar <= maxVar) {
+                                container.addClass('tip-green-background');
+                            } else {
+                                container.addClass('tip-red-background');
+                            }
+                        }
+                    }
+                }
+            },
+            {
+                "alignment":    'center',
+                "dataField":    "retrievalMethod",
+                "cssClass":     'readonly',
+                "allowEditing": false,
+                "caption":      lang["RETRIEVAL_METHOD"],
+                "lookup":       {
+                    "dataSource":  retrievalMethods,
+                    "valueExpr":   "Method",
+                    "displayExpr": "Method"
+                },
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'toleranceMin',
+                "cssClass":     'readonly',
+                "allowEditing": false,
+                "caption":      lang["TOLERANCE_MIN"]
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'toleranceMax',
+                "cssClass":     'readonly',
+                "allowEditing": false,
+                "caption":      lang["TOLERANCE_MAX"]
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'formula',
+                "cssClass":     'readonly',
+                "allowEditing": false,
+                "caption":      lang["FORMULA"],
+                "minWidth":     300
+            }
+        ];
+        return columns;
+    }
     
 
-    getTimeLapseInfoGridColumns(lang: Map<string, string>) {
-        var columns = [
+    getTimeLapseInfoGridColumns(lang: Map<string, string>): TipGridColumn[] {
+        var columns: TipGridColumn[] = [
             {
                 "alignment": 'center',
                 "dataField": 'operationCode',
