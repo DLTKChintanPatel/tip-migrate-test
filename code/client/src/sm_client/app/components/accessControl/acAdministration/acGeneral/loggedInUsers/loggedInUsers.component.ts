@@ -24,7 +24,6 @@ export class LoggedInUsers extends BaseComponentController implements OnInit, On
     domain: LoggedInUsersDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
-    rootScope: any;
     @ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
     constructor(loggedInUsersService: LoggedInUsersService,
@@ -58,4 +57,5 @@ export class LoggedInUsers extends BaseComponentController implements OnInit, On
     refresh() {
         this.rootScope.$broadcast('LOGGED_IN_USERS_REFRESH');
     }
+    
 }
