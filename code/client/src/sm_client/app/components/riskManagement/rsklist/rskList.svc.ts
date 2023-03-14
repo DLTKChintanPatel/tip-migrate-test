@@ -1,5 +1,7 @@
 import { Injectable } from "@angular/core";
+import { map } from "rxjs/operators";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
+import { QueryRequestDTO } from "src/sm_client/app/common/dataservice/dto/queryRequestDTO.model";
 import { TipGridColumn } from "../../tipBasicComponents/grid/grid.types";
 import { RskListComponent } from "./rskList.component";
 
@@ -500,5 +502,9 @@ export class RskListService {
         let columns = this.getSummaryPartListGridColumns(lang);
         let detailedColumns = this.getDetailedPartListGridColumns(lang, self);
         return columns.concat(detailedColumns);
+    }
+
+    queryRskList(params: QueryRequestDTO) {
+        return this.angularDataService.queryRskList(params).pipe(map(response => response.body));
     }
 }

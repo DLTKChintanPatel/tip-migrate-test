@@ -37,7 +37,7 @@ import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoReq
 export interface LinkedCaCreationRskRecordType extends ExtendedRskRecord {
     maxRiskImpact?: string;
     rskTaskPlanGridData?: RskTaskPlanDTO[];
-    rskTaskPlanRecordsForCaList?: RskTaskPlanDTO[];
+    rskTaskPlanForCaList?: RskTaskPlanDTO[];
 }
 
 @Component({
@@ -51,11 +51,11 @@ export class RskTaskPlanComponent extends RiskManagementCommonController impleme
     rskTaskPlanGridHelper: GridHelper;
     rskTaskPlanGridData: RskTaskPlanDTO[];
     originalRskTaskPlanGridData: RskTaskPlanDTO[];
-    rskTaskPlanRecordsForCaGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
-    rskTaskPlanRecordsForCaGridGenericName: GRID_CONTAINERS_GENERIC_NAMES;
-    rskTaskPlanRecordsForCaGridConfig: TipGridConfig<RskTaskPlanDTO>;
-    rskTaskPlanRecordsForCaGridHelper: GridHelper;
-    rskTaskPlanRecordsForCaList: RskTaskPlanDTO[];
+    rskTaskPlanForCaGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
+    rskTaskPlanForCaGridGenericName: GRID_CONTAINERS_GENERIC_NAMES;
+    rskTaskPlanForCaGridConfig: TipGridConfig<RskTaskPlanDTO>;
+    rskTaskPlanForCaGridHelper: GridHelper;
+    rskTaskPlanForCaList: RskTaskPlanDTO[];
     rskRecord: ExtendedRskRecord;
     gridCanEdit: boolean;
     isScreenViewOnly: boolean;
@@ -83,7 +83,7 @@ export class RskTaskPlanComponent extends RiskManagementCommonController impleme
     }
     @ViewChild(TipZoomMemoFormComponent) zoomMemoForm: TipZoomMemoFormComponent;
     @ViewChild('rskTaskPlanGrid') rskTaskPlanGrid: GridComponent;
-    @ViewChild('rskTaskPlanRecordsForCaGrid') rskTaskPlanRecordsForCaGrid: GridComponent;
+    @ViewChild('rskTaskPlanForCaGrid') rskTaskPlanForCaGrid: GridComponent;
     @ViewChild('taskDescHtmlEditor') taskDescHtmlEditor: DxHtmlEditorComponent;
 
     constructor(public rskTaskPlanService: RskTaskPlanService, domain: RiskManagementDomain, riskManagementService: RiskManagementService, 
@@ -95,8 +95,8 @@ export class RskTaskPlanComponent extends RiskManagementCommonController impleme
         super.onInit();
         this.rskTaskPlanGridContainer = GRID_CONTAINERS_GENERIC_NAMES.RSK_TASK_PLAN_GRID_CONTAINER;
         this.rskTaskPlanGridGenericName = GRID_CONTAINERS_GENERIC_NAMES.RSK_TASK_PLAN_GRID_GENERIC_NAME;
-        this.rskTaskPlanRecordsForCaGridContainer = GRID_CONTAINERS_GENERIC_NAMES.RSK_TASK_PLAN_RECORDS_FOR_CA_GRID_CONTAINER;
-        this.rskTaskPlanRecordsForCaGridGenericName = GRID_CONTAINERS_GENERIC_NAMES.RSK_TASK_PLAN_RECORDS_FOR_CA_GRID_GENERIC_NAME;
+        this.rskTaskPlanForCaGridContainer = GRID_CONTAINERS_GENERIC_NAMES.RSK_TASK_PLAN_RECORDS_FOR_CA_GRID_CONTAINER;
+        this.rskTaskPlanForCaGridGenericName = GRID_CONTAINERS_GENERIC_NAMES.RSK_TASK_PLAN_RECORDS_FOR_CA_GRID_GENERIC_NAME;
         this.forceLoadRskTaskRelatedMemo = false;
 
         this.subscribeToEventQueueService(this.domain, this.BROADCAST_MESSAGES.RSK_RECORD_CHANGED, () => {
@@ -121,14 +121,14 @@ export class RskTaskPlanComponent extends RiskManagementCommonController impleme
 
     ngAfterViewInit(): void {
         this.rskTaskPlanGridHelper = new GridHelper(this.dataService, this.rskTaskPlanGridContainer, this.rskTaskPlanGridGenericName, this.rskTaskPlanGrid.getGridInstance());
-        this.rskTaskPlanRecordsForCaGridHelper = new GridHelper(this.dataService, this.rskTaskPlanRecordsForCaGridContainer, this.rskTaskPlanRecordsForCaGridGenericName, this.rskTaskPlanRecordsForCaGrid.getGridInstance());
+        this.rskTaskPlanForCaGridHelper = new GridHelper(this.dataService, this.rskTaskPlanForCaGridContainer, this.rskTaskPlanForCaGridGenericName, this.rskTaskPlanForCaGrid.getGridInstance());
         this.activate();
         this.setEditorConfigTaskDescription();
     }
     
     activate(): void {
         this.rskRecord = this.domain.getRskRecord();
-        this.rskTaskPlanRecordsForCaList = [];
+        this.rskTaskPlanForCaList = [];
         this.rskTaskPlanGridData = [];
         this.originalRskTaskPlanGridData = [];
         this.gridCanEdit = !this.isScreenReadOnly() && this.rskRecord.rskStatus === "WP";
@@ -155,15 +155,13 @@ export class RskTaskPlanComponent extends RiskManagementCommonController impleme
         };
 
         this.selectedRskTaskPlanRowIndex = -1;
-
-        this.loadRskTaskPlanGrid().then(() => {
-            if (!this.rskTaskPlanGridConfig) {
-                this.rskTaskPlanGridConfig = this.getRskTaskPlanGridConfig();
-            }
-            if (!this.rskTaskPlanRecordsForCaGridConfig) {
-                this.rskTaskPlanRecordsForCaGridConfig = this.getRskTaskPlanRecordsForCaGridConfig();
-            }
-        });
+        if (!this.rskTaskPlanGridConfig) {
+            this.rskTaskPlanGridConfig = this.getRskTaskPlanGridConfig();
+        }
+        if (!this.rskTaskPlanForCaGridConfig) {
+            this.rskTaskPlanForCaGridConfig = this.getRskTaskPlanRecordsForCaGridConfig();
+        }
+        this.loadRskTaskPlanGrid();
     }
 
     getRskTaskPlanGridConfig(): TipGridConfig<RskTaskPlanDTO> {
@@ -348,7 +346,7 @@ export class RskTaskPlanComponent extends RiskManagementCommonController impleme
     }
 
     getRskTaskPlanRecordsForCaGridConfig(): TipGridConfig<RskTaskPlanDTO> {
-        let gridConfig: TipGridConfig<RskTaskPlanDTO> = GridComponent.getGridDefaultConfig(this.rskTaskPlanRecordsForCaGridContainer); //Load default config from Grid Component
+        let gridConfig: TipGridConfig<RskTaskPlanDTO> = GridComponent.getGridDefaultConfig(this.rskTaskPlanForCaGridContainer); //Load default config from Grid Component
         gridConfig.columns = this.rskTaskPlanService.getTaskPlanRecordsForCaColumns(this.vari[0], this);
         gridConfig.editing = {
             "mode":          'cell',
@@ -368,8 +366,8 @@ export class RskTaskPlanComponent extends RiskManagementCommonController impleme
             this.enableRskTaskPlanRecordsForCaOk = e.selectedRowsData.length > 0;
         };
         
-        gridConfig.stateStoring = this.rskTaskPlanRecordsForCaGridHelper.initGridStateStoring()
-        gridConfig.toolbar = this.rskTaskPlanRecordsForCaGridHelper.getToolBarConfig(gridConfig.columns);
+        gridConfig.stateStoring = this.rskTaskPlanForCaGridHelper.initGridStateStoring()
+        gridConfig.toolbar = this.rskTaskPlanForCaGridHelper.getToolBarConfig(gridConfig.columns);
         return gridConfig;
     }
 
@@ -481,13 +479,13 @@ export class RskTaskPlanComponent extends RiskManagementCommonController impleme
         let dataGrid: dxDataGrid = this.rskTaskPlanGrid.getGridInstance();
         dataGrid.saveEditData().then(() => {
             this.saveTaskPlans().then(() => {
-                this.rskTaskPlanRecordsForCaList = this.rskTaskPlanGridData.filter(record => !record.dateCompleted && record.caRequired == 'T' && !record.caNumber);
-                if (this.rskTaskPlanRecordsForCaList.length > 1) {
+                this.rskTaskPlanForCaList = this.rskTaskPlanGridData.filter(record => !record.dateCompleted && record.caRequired == 'T' && !record.caNumber);
+                if (this.rskTaskPlanForCaList.length > 1) {
                     this.enableRskTaskPlanRecordsForCaOk = true;
-                    showModal('#rskTaskPlanRecordsForCa');
-                   this.rskTaskPlanRecordsForCaGrid.getGridInstance().selectRows(this.rskTaskPlanRecordsForCaList, false);
-                } else if (this.rskTaskPlanRecordsForCaList.length) {
-                    this.createCa(this.rskTaskPlanRecordsForCaList);
+                    showModal('#rskTaskPlanForCa');
+                   this.rskTaskPlanForCaGrid.getGridInstance().selectRows(this.rskTaskPlanForCaList, false);
+                } else if (this.rskTaskPlanForCaList.length) {
+                    this.createCa(this.rskTaskPlanForCaList);
                 } else {
                     this.showMessageBox('THERE_ARE_NO_TASK_PLAN_RECORDS_WHERE_CA_REQUIRED_IS_CHECKED_BUT_NO_CA_IS_REFERENCED', MESSAGE_DIALOG_BOX.OK);
                 }
@@ -496,7 +494,7 @@ export class RskTaskPlanComponent extends RiskManagementCommonController impleme
     }
 
     selectTaskPlanRecordsForCa(): void {
-        this.createCa(this.rskTaskPlanRecordsForCaGrid.getGridInstance().getSelectedRowsData());
+        this.createCa(this.rskTaskPlanForCaGrid.getGridInstance().getSelectedRowsData());
     }
 
     // TODO: Check why recieved "rows" are not used in createCa() method
@@ -514,11 +512,11 @@ export class RskTaskPlanComponent extends RiskManagementCommonController impleme
             ["caSupPn", "rskSupPn"],
             ["mfgPartNumber", "mfgPartNumber",]
         ]);
-        let list: Promise<any>[] = this.rskTaskPlanRecordsForCaList.map(row => this.convertRowIntoLetter(row));
+        let list: Promise<any>[] = this.rskTaskPlanForCaList.map(row => this.convertRowIntoLetter(row));
         let copiedRecord: LinkedCaCreationRskRecordType = lodash.cloneDeep(this.rskRecord);
-        copiedRecord.maxRiskImpact = this.mapRiskRatiosToRiskImpact(this.rskTaskPlanRecordsForCaList);
+        copiedRecord.maxRiskImpact = this.mapRiskRatiosToRiskImpact(this.rskTaskPlanForCaList);
         copiedRecord.rskTaskPlanGridData = this.rskTaskPlanGridData;
-        copiedRecord.rskTaskPlanRecordsForCaList = this.rskTaskPlanRecordsForCaList;
+        copiedRecord.rskTaskPlanForCaList = this.rskTaskPlanForCaList;
         Promise.all(list).then(lines => {
             let params: LinkedCaCreationParams = {
                 "parentRecord":        copiedRecord,    //Object from where you want to copy data to CA identification
@@ -966,7 +964,7 @@ export class RskTaskPlanComponent extends RiskManagementCommonController impleme
         this.uiRouter.stateService.go('app.riskmanagement.rskprocessing');
     }
 
-    loadRskTaskPlanGrid(): Promise<void> {
+    loadRskTaskPlanGrid(): Promise<any> {
         let params: RskTaskPlanListRequestDTO = {
             "businessUnit": this.userData.businessUnit,
             "rsksn":        this.rskRecord.rsksn

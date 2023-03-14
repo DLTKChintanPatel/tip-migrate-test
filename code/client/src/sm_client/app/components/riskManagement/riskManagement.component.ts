@@ -4,11 +4,11 @@ import $log from 'hlog';
 import { RskType } from "../../common/dataservice/domain/rskType.model";
 import { NotificationService } from "../../common/notification/notification.svc";
 import { TipSharedService } from "../../sharedTools/tipSharedService.service";
-import { GRID_CONTAINERS_GENERIC_NAMES, INFO_DRILLDOWN_TYPE, MESSAGE_DIALOG_BOX } from "../common/enums-angular";
+import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from "../common/enums-angular";
 import { TipInfoDrilldownComponent } from "../common/tipInfoDrilldown/tipInfoDrilldown.component";
 import { GridComponent } from "../tipBasicComponents/grid/grid.component";
 import { TipGridConfig } from "../tipBasicComponents/grid/grid.types";
-import { ExtendedRskRecord, RiskManagementDomain, RskData, RskDomainEvents } from "./riskManagement.domian";
+import { ExtendedRskRecord, RiskManagementDomain, RskData } from "./riskManagement.domian";
 import { RiskManagementService } from "./riskManagement.svc";
 import { RiskManagementCommonController } from "./riskManagementCommon.controller";
 import { GridHelper } from "../tipBasicComponents/grid/gridHelper.util";
@@ -483,8 +483,7 @@ export class RiskManagementComponent extends RiskManagementCommonController impl
     selectRskGridRow ( index: number ): void {
         if ( index > -1 ) {
             if (this.domain.getRskRecord()?.rsksn > 0) {
-                // todo
-                // this.unlockRsk( this.domain.getRskRecord().rsksn );
+               this.unlockRsk( this.domain.getRskRecord().rsksn );
             }
 
             this.domain.currentRskRecordIndex = index;
@@ -712,6 +711,7 @@ export class RiskManagementComponent extends RiskManagementCommonController impl
         this.unlockRsk(this.domain.rskData.rskRecord.rsksn);
     }
 
+    // remove async
 
     async getRskReportTypeByBU() {
         if (this.rskProcessReportTypeList == null || this.rskProcessReportTypeList.length < 1) {

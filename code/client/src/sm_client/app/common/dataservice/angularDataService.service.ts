@@ -2389,6 +2389,7 @@ import { RskSubscriptionListResponseDTO } from './dto/rskSubscriptionListRespons
 import { RskSubscriptionSaveUpdateRequestDTO } from './dto/rskSubscriptionSaveUpdateRequestDTO.model';
 import { RskSubscriptionSaveUpdateResponseDTO } from './dto/rskSubscriptionSaveUpdateResponseDTO.model';
 import { RskSubscriptionDeleteRequestDTO } from './dto/rskSubscriptionDeleteRequestDTO.model';
+import { RskListResponseDTO } from './dto/rskListResponseDTO.model';
 
 
 const HTTP = new WeakMap();
@@ -8349,6 +8350,10 @@ export class AngularDataService {
 
     getRskData(params: RiskManagementRequestDTO) {
         return this.doPut<RiskManagementResponseDTO>('rsk/getRiskManagementData', params);
+    }
+
+    queryRskList(params: QueryRequestDTO) {
+        return this.doPut<RskListResponseDTO>('rsk/queryRskList', params);
     }
 
     getRskAuxiliaryData(params: BaseRequestDTO) {

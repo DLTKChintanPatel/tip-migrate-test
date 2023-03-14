@@ -26,7 +26,7 @@ import { SupplierFindFormComponent, SupplierFindFormEvent } from "../../common/f
 import { TipInfoDrilldownComponent } from "../../common/tipInfoDrilldown/tipInfoDrilldown.component";
 import { TipAdminUiDrawerComponent } from "../../tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.component";
 import { TipQaUiComponent } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.component";
-import { TipQaDropDownSelectOptions, TipQaUiElement } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
+import { TipQaDropDownSelectOptions, TipQaUiElement, TipQaUiElementId } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
 import { TipUiSortableOptions } from "../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component";
 import { ExtendedRskRecord, RiskManagementDomain } from "../riskManagement.domian";
 import { RiskManagementService } from "../riskManagement.svc";
@@ -35,6 +35,7 @@ import {  RskIdentificationService1 } from "./rskIdentification.svc";
 import $log from 'hlog';
 import { RskTypeDomain } from "../rskAdministration/rskModuleSetup/rskType/rskType.domain";
 import { RskRecord } from "src/sm_client/app/common/dataservice/domain/rskRecord.model";
+import { ItemMasterRequestDTO } from "src/sm_client/app/common/dataservice/dto/itemMasterRequestDTO.model";
 
 type RskTypeValidationField = { lockField: string; validationField: string; requiredField: string; forceRequiredField: string; }
 interface RskIdentificationRskRecord extends ExtendedRskRecord {
@@ -256,7 +257,7 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
         return Boolean(value);
     }
 
-    setElementState(element: string|number, readOnlyValue, validateValue: string, isRequired, forceRequired) {
+    setElementState(element: TipQaUiElementId, readOnlyValue: string, validateValue: string, isRequired: string, forceRequired: string, editWoRevValue?: string): void {
         let uiElement = this.lookUpUIElementById.get(element);
         if (!uiElement) {
             return;
@@ -358,7 +359,7 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
 
     processUILayoutString(uiLayoutObj): void {
         let allSavedElements = uiLayoutUtils.createAndLoadLookUpMap([ uiLayoutObj.adminDrawerView, uiLayoutObj.partView, uiLayoutObj.criticalView, uiLayoutObj.standardView ]);
-        let allDefaultElements = uiLayoutUtils.createAndLoadLookUpMap([ this.adminDrawerView, this.partView, this.criticalView, this.standardView ]);
+        let allDefaultElements = uiLayoutUtils.createAndLoadLookUpMap(this.getCombinedArrayOfAllSection());
         let viewList = [ 'adminDrawerView', 'partView', 'criticalView', 'standardView' ];
         viewList.forEach(item => {
             this.mergeUiLayout(item, uiLayoutObj, allSavedElements, allDefaultElements);
@@ -474,6 +475,7 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
         } 
         else {
             this.getRskRecordForIdentification();
+            this.getPotentialAreasOfImpactList();
             if (this.domain.isRskCreating) {
                 this.setDefaultValues();
             }
@@ -487,9 +489,8 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
 
     setDefaultValues(): void {
         if (this.domain.isRskCreating) {
-            this.dataService.getCurrentDBTime()
-                .then(result => result.data)
-                .then(data => {
+            this.angularDataService.getCurrentDBTime()
+                .subscribe(data => {
                     if (data.currentDate) {
                         this.rskRecord.rskDateCreat = frmtDateToDate(data.currentDate);
                     }
@@ -643,12 +644,12 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
             })
     }
 
-    poNumberFindFormGridClickOK(selectedRow: PoNumberFindFormEvent): void {
-        if (this.rskRecord) {
-            this.rskRecord.rskPo = selectedRow[0].poNumber;
-            this.rskRecord.rskLn = selectedRow[0].poLine;
-            this.rskRecord.releaseNum = selectedRow[0].releaseNum;
-            this.rskRecord.rskPn = selectedRow[0].partNumber;
+    poNumberFindFormGridClickOK(selectedRows: PoNumberFindFormEvent): void {
+        if (this.rskRecord && lodash.size(selectedRows) > 0) {
+            this.rskRecord.rskPo = selectedRows[0].poNumber;
+            this.rskRecord.rskLn = selectedRows[0].poLine;
+            this.rskRecord.releaseNum = selectedRows[0].releaseNum;
+            this.rskRecord.rskPn = selectedRows[0].partNumber;
             this.loadPartNumberDetails(this.rskRecord.rskPn);
             this.dataModified();
             this.focusId = "rskPo";
@@ -674,7 +675,7 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
 
     alternatePartGridClickOK(selectedRows: AlternatePartFindFormEvent): void {
         const selectedRow = selectedRows[0];
-        if (this.rskRecord) {
+        if (this.rskRecord && selectedRow) {
             if (this.focusId == 'rskSupPn') {
                 this.rskRecord.rskSupPn = selectedRow.supplierPartNumber;
                 this.dataModified();
@@ -706,7 +707,7 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
     }
 
     partInfoFromItemMaster(rec): void {
-        if (this.rskRecord) {
+        if (this.rskRecord && rec) {
             this.rskRecord.rskPn = rec.partNumber;
             this.rskRecord.partDescription = rec.partDesc;
             this.rskRecord.rskPnRev = rec.partRevision;
@@ -730,9 +731,9 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
             })
     }
 
-    productGroupFindFormGridClickOK(selectedRow: ProductGroupFindFormEvent): void {
-        if (this.rskRecord) {
-            this.rskRecord.productGroup = selectedRow[0].productGroup;
+    productGroupFindFormGridClickOK(selectedRows: ProductGroupFindFormEvent): void {
+        if (this.rskRecord && lodash.size(selectedRows) > 0) {
+            this.rskRecord.productGroup = selectedRows[0].productGroup;
             this.dataModified();
             this.focusId = "productGroup";
             this.doFocus();
@@ -746,9 +747,9 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
             })
     }
 
-    productSubGroupFindFormGridClickOK(selectedRow: ProductSubGroupFindFormEvent): void {
-        if (this.rskRecord) {
-            this.rskRecord.productSubgroup = selectedRow[0].productSubgroup;
+    productSubGroupFindFormGridClickOK(selectedRows: ProductSubGroupFindFormEvent): void {
+        if (this.rskRecord && lodash.size(selectedRows) > 0) {
+            this.rskRecord.productSubgroup = selectedRows[0].productSubgroup;
             this.dataModified();
             this.focusId = "productSubgroup";
             this.doFocus();
@@ -762,11 +763,11 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
             })
     }
 
-    contractFindFormGridClickOK(selectedRow: ContractFindFormEvent): void {
-        if (this.rskRecord) {
-            this.rskRecord.rskContract = selectedRow[0].contract;
-            if (selectedRow[0].project) {
-                this.rskRecord.rskProject = selectedRow[0].project;
+    contractFindFormGridClickOK(selectedRows: ContractFindFormEvent): void {
+        if (this.rskRecord && lodash.size(selectedRows) > 0) {
+            this.rskRecord.rskContract = selectedRows[0].contract;
+            if (selectedRows[0].project) {
+                this.rskRecord.rskProject = selectedRows[0].project;
             }
             this.dataModified();
             this.focusId = "rskContract";
@@ -782,7 +783,7 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
     }
 
     projectFindFormGridClickOK(projectRowData: ProjectFindFormEvent): void {
-        if (this.rskRecord) {
+        if (this.rskRecord && lodash.size(projectRowData) > 0) {
             this.rskRecord.rskProject = projectRowData[0].project;
             this.rskRecord.rskProjectDesc = projectRowData[0].projectDesc;
             this.rskRecord.rskPriority = projectRowData[0].priorityRating;
@@ -836,7 +837,7 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
     }
 
     programFindFormGridClickOK(programRowData: ProgramFindFormEvent): void {
-        if (this.rskRecord) {
+        if (this.rskRecord && lodash.size(programRowData) > 0) {
             this.rskRecord.rskProgramcode = programRowData[0].programCode;
             this.dataModified();
             this.focusId = "rskProgramcode";
@@ -852,7 +853,7 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
     }
 
     customerFindFormGridClickOK(selectedRow: CustomerFindFormEvent): void {
-        if (this.rskRecord) {
+        if (this.rskRecord && lodash.size(selectedRow) > 0) {
             this.rskRecord.customerNumber = selectedRow[0].customer;
             this.dataModified();
             this.focusId = "customerNumber";
@@ -868,6 +869,9 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
     }
 
     loginIdFindFormGridClickOK(rows: LoginIdFindFormEvent): void {
+        if(lodash.size(rows) < 1 ) {
+            return;
+        }
         this.rskRecord.owner = rows[0].loginId;
         this.isOwnerValid = true;
         this.dataModified();
@@ -875,7 +879,7 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
 
     loadPartNumberDetails(partNumber: string) {
         if (partNumber) {
-            let params = {
+            let params: ItemMasterRequestDTO = {
                 "partNumber":   partNumber,
                 "businessUnit": this.userData.businessUnit
             };
@@ -897,7 +901,7 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
 
     supplierFindFormGridClickOK(supplierRowsData: SupplierFindFormEvent): void {
         const supplierRowData = supplierRowsData[0];
-        if (this.rskRecord) {
+        if (this.rskRecord && lodash.size(supplierRowData) > 0) {
             this.rskRecord.rskSupplier = supplierRowData.supplierNumber;
             this.rskRecord.siteCode = supplierRowData.siteCode;
             this.updateSiteCode(false);

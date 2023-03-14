@@ -12,11 +12,12 @@ import { QueryBuilderConfig, QueryBuilderField, QueryParamsType } from "../../ti
 import { TipPivotGridHelper } from "../../tipBasicComponents/tip-pivot-grid/tip-pivot-grid-helper";
 import { TipPivotGridComponent } from "../../tipBasicComponents/tip-pivot-grid/tip-pivot-grid.component";
 import { TipPivotGridConfig } from "../../tipBasicComponents/tip-pivot-grid/tip-pivot-grid.types";
-import { RiskManagementDomain } from "../riskManagement.domian";
+import {  RiskManagementDomain } from "../riskManagement.domian";
 import { RiskManagementService } from "../riskManagement.svc";
 import { RiskManagementCommonController } from "../riskManagementCommon.controller";
 import $log from 'hlog';
 import { RskListService } from "./rskList.svc";
+import { RskListResultDTO } from "src/sm_client/app/common/dataservice/dto/rskListResultDTO.model";
 
 
 export interface RskProcessQueryParams extends QueryRequestDTO {
@@ -32,7 +33,7 @@ export class RskListComponent extends RiskManagementCommonController implements 
     addCol: {[key: string]: QueryBuilderField;};
     rskListGridContainer: string;
     rskListGenericName: string;
-    rskListGridConfig: TipGridConfig<any>;
+    rskListGridConfig: TipGridConfig<RskListResultDTO>;
     rskListGridHelper: GridHelper;
     firstLoad: boolean;
     @ViewChild('rskListGrid') rskListGrid: GridComponent;
@@ -123,7 +124,7 @@ export class RskListComponent extends RiskManagementCommonController implements 
         this.loadRskList(queryParams.params);
     }
 
-    getListGridConfig( vari ) {
+    getListGridConfig( vari ): TipGridConfig<RskListResultDTO> {
         let self: RskListComponent = this;
         let gridConfig = GridComponent.getGridDefaultConfig(this.rskListGridContainer, true);
         gridConfig.columns = this.rskListService.getListGridColumns(vari[0], this);
@@ -253,7 +254,7 @@ export class RskListComponent extends RiskManagementCommonController implements 
         }
     }
 
-    clearSortAndFilter() {
+    clearSortAndFilter(): void {
         let dataGrid = this.rskListGrid.getGridInstance();
         if (dataGrid) {
             dataGrid.clearSorting();
@@ -261,7 +262,7 @@ export class RskListComponent extends RiskManagementCommonController implements 
         }
     }
 
-    getDataAndGo(source) {
+    getDataAndGo(source): void {
         this.getRskData( source ).subscribe( data => {
             $log.info( 'Received Selected Row Data: ', data );
             if ( data.message ) {
@@ -275,18 +276,18 @@ export class RskListComponent extends RiskManagementCommonController implements 
         } );
     }
 
-    loadRskList (params) {
+    loadRskList (params: RskProcessQueryParams): void {
         this.domain.currentRskRecordIndex = 0;
         this.domain.query = params;
         params.supplierSiteCodeMap = this.userData.supplierSiteCodeMap;
-        this.dataService.queryRskList( params )
-            .then( data => {
+        this.rskListService.queryRskList( params )
+            .subscribe( data => {
                 $log.info( 'loadRskList Received: ', data );
-                if (data.data.message && !this.isMessageTypeInfo(data.data.message, data.data.messageType)) {
-                    this.showWarningMessage(data.data.message);
+                if (data.message && !this.isMessageTypeInfo(data.message, data.messageType)) {
+                    this.showWarningMessage(data.message);
                 } else {
-                    $log.info( "loadRskList.messageType: " + data.data.messageType );
-                    this.rskListGridData = data.data.rskResultDTOList ? data.data.rskResultDTOList : [];
+                    $log.info( "loadRskList.messageType: " + data.messageType );
+                    this.rskListGridData = data.rskResultDTOList ? data.rskResultDTOList : [];
                     this.buildAdditionalGridColumns(this);
                     this.firstLoad = true;
                     this.domain.originalRskGridData = this.rskListGridData;
@@ -396,7 +397,7 @@ export class RskListComponent extends RiskManagementCommonController implements 
         dataGrid.endUpdate();
     }
 
-    getRiskRatioColor(row, rpn) {
+    getRiskRatioColor(row: any, rpn: number): string {
         if (row && row.riskPriorityExtrThres && row.riskPriorityHighThres
                 && row.riskPriorityMedThres
                 && row.riskPriorityExtrColor && row.riskPriorityHighColor

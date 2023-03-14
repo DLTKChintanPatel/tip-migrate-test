@@ -4,5 +4,8 @@ import { RskListComponent } from "./rskList.component";
 export const rskListState: Ng2StateDeclaration = {
   name: "app.riskmanagement.rsklist",
   url: "/rsklist",
-  component: RskListComponent
+  component: RskListComponent,
+  params: {
+    "data": null
+  }
 };

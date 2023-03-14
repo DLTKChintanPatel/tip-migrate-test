@@ -52,7 +52,5 @@ import { rskIdentificationState } from "./rskIdentification.state";
     declarations: [
         RskIdentificationComponent
     ],
-    exports: [
-    ]
 })
 export class RskIdentificationModule {}
