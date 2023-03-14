@@ -3,50 +3,100 @@ import { EventQueueService } from "../../appEvent/event.queue.service";
 import { SupplierRestrictionObj } from "../../types/tipBasicTypes";
 import { TipInfoDrilldownComponent } from "../common/tipInfoDrilldown/tipInfoDrilldown.component";
 import { LazyLoadedChildHelper } from "../../sharedTools/LazyLoadedChildHelper";
+import { LoadLayoutResponseDTO } from "../../common/dataservice/dto/loadLayoutResponseDTO.model";
+import { FmeListResultDTO } from "../../common/dataservice/dto/fmeListResultDTO.model";
+import { QueryRequestDTO } from "../../common/dataservice/dto/queryRequestDTO.model";
+import { FmePwadmin } from "../../common/dataservice/domain/fmePwadmin.model";
+import { FailureModeEffectsResponseDTO } from "../../common/dataservice/dto/failureModeEffectsResponseDTO.model";
+import { dateToFrmtDateDetailedWithoutAmPm } from "../../utils/dateUtils";
+import { GCategory } from "../../common/dataservice/domain/GCategory.model";
+import { SupplierContactDTO } from "../../common/dataservice/dto/supplierContactDTO.model";
+import { FmeTypeRptTypeRel } from "../../common/dataservice/domain/fmeTypeRptTypeRel.model";
+import { TipAttachmentBarComponent, TipAttachmentSettings } from "../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
+import { FmeProcessReport } from "../../common/dataservice/domain/fmeProcessReport.model";
+import { FmeTypeExtendedType } from "./fmeAdministration/moduleSetup/fmeType/fmeTypeCommon.controller";
+import { FmeTypeHist } from "../../common/dataservice/domain/fmeTypeHist.model";
+import { FmeAdditionalInfoDTO } from "../../common/dataservice/dto/fmeAdditionalInfoDTO.model";
+import { FmeRecord } from "../../common/dataservice/domain/fmeRecord.model";
 
+export type FmeHeaderProcessInfo = {
+    fmenumber?: string,
+    fmeStatus?: string,
+    fmeWhoResp?: string,
+    fmesn?: number,
+    fmeRev?: string,
+    revision?: number,
+    whoModified?: string,
+    dateModified?: string,
+    fmeSupplier?: string,
+    siteCode?: string,
+    businessUnit?: string
+}
 
 export type FailureModeEffectsDomainEventType = "FME_RECORD_CREATE" |"FME_RECORD_SAVE" | "FME_RECORD_CHANGED" |
     "MAKE_SCREEN_VIEW_ONLY" | "HANDLE_PROCESS_VALIDATION_ERRORS" | "PROCESS_TO_NEXT_STATUS" |
     "VALIDATE_REQUIRED_CUSTOM_FIELDS" | "CUSTOM_FIELDS_VALIDATION_SUCCESS" | "FME_RECORD_CHANGED";
 
+export interface FmeData extends Omit<FailureModeEffectsResponseDTO, "fmeRecord"> {
+    fmeRecord?: ExtendedFmeRecord,
+    isViewOnly?: boolean
+}
+
+export type FmeDateTypeKeys = 'fmeDateCreat'|'dateModified'|'dueDate'|'fmeExtension'|'dateRiskCompleted'|'processDateWp'|'processDateAppr'|'processDateWcl'|'processDateCls'|'nextEscDate'
+
+export interface ExtendedFmeRecord extends Omit<FmeRecord, FmeDateTypeKeys>, FmeAdditionalInfoDTO {
+    'fmeDateCreat'?: Date | string;
+    'dateModified'?: Date | string;
+    'dueDate'?: Date | string;
+    'fmeExtension'?: Date | string;
+    'dateRiskCompleted'?: Date | string;
+    'processDateWp'?: Date | string;
+    'processDateAppr'?: Date | string;
+    'processDateWcl'?: Date | string;
+    'processDateCls'?: Date | string;
+    'nextEscDate'?: Date | string;
+}
+
 @Injectable({
     providedIn: 'root'
 })
 export class FailureModeEffectsDomain extends EventQueueService<FailureModeEffectsDomainEventType, any> implements DomainInterface {
-    businessUnit: any;
-    isBuIndependent: boolean;
-    currentGridResults: any[];
-    originalFmeGridData: any[];
-    selectedFmeListRow: any;
-    allSelectedFmeListRows: any[];
+    userData: any;
+    currentGridResults: FmeListResultDTO[];
+    originalFmeGridData: FmeListResultDTO[];
+    selectedFmeListRow: FmeListResultDTO;
+    allSelectedFmeListRows: FmeListResultDTO[];
     currentFmeRecordIndex: number;
-    query: any;
+    query: QueryRequestDTO;
     isFmeCreating: boolean;
     isFmeUpdating: boolean;
-    headerInfo: any;
-    originalCurrentSelectedRow: any;
-    fmePwadmin: any;
+    headerInfo: FmeHeaderProcessInfo;
+    originalCurrentSelectedRow: FmeListResultDTO;
+    fmePwadmin: FmePwadmin;
     lockedSnInCurrentSession: number;
     currentRecordLockedByOther: boolean;
     recordLockStatusMessage: string;
-    fmeData: any;
-    categoryList: any[];
-    riskAssessmentLevelList: any[];
-    defaultContacts: any[];
+    fmeData: FmeData;
+    categoryList: GCategory[];
+    defaultContacts: SupplierContactDTO[];
     currentTab: string;
     processEnabled: boolean;
     userHasEditAccess: boolean;
-    subscribedRecords: any[];
-    allAttachmentBarSettings: any[];
+    subscribedRecords: number[];
+    allAttachmentBarSettings: TipAttachmentSettings[];
+    allAttachmentBarComponents: TipAttachmentBarComponent[] = [];
     editAfterNavigation: boolean;
-    lockedByOther: any;
+    lockedByOther: boolean;
     supplierRestrictionObj: SupplierRestrictionObj;
-    fmeProcessReportTypeList: any[];
-    fmeTypeToFmeProcessReportList: any;
+    fmeProcessReportTypeList: FmeProcessReport[];
+    fmeTypeToFmeProcessReportList: FmeTypeRptTypeRel[];
+    showDetailed: boolean;
     infoDrillDown = new LazyLoadedChildHelper<TipInfoDrilldownComponent>();
+    uiLayout: LoadLayoutResponseDTO;
 
     constructor() {
         super();
+        this.userData = {};
         this.currentGridResults = [];
         this.originalFmeGridData = [];
         this.selectedFmeListRow = null;
@@ -63,18 +113,21 @@ export class FailureModeEffectsDomain extends EventQueueService<FailureModeEffec
         this.recordLockStatusMessage = "";
         this.fmeData = {};
         this.categoryList = [];
-        this.riskAssessmentLevelList = [];
         this.defaultContacts = [];
         this.currentTab = "";
         this.clear ();
     }
 
     onBusinessUnitUpdated(userData: any) {
-        this.businessUnit = userData.businessUnit;
+        this.setUserData(userData)
     }
 
+    setUserData(userData: any) {
+        this.userData = userData;
+    }
+        
     shouldClear(userData: any): boolean {
-        return !this.isBuIndependent && (!userData || !this.businessUnit || this.businessUnit !== userData.businessUnit);
+        return (userData && this.userData && this.userData.businessUnit !== userData.businessUnit)
     }
 
     clear() {
@@ -91,11 +144,11 @@ export class FailureModeEffectsDomain extends EventQueueService<FailureModeEffec
         return this.processEnabled && !this.lockedByOther;
     }
 
-    setProcessEnabled ( processEnabled ) {
+    setProcessEnabled ( processEnabled: boolean ) {
         this.processEnabled = processEnabled;
     }
 
-    setFmeRecord ( fmeRecord ) {
+    setFmeRecord ( fmeRecord: ExtendedFmeRecord ) {
         this.fmeData.fmeRecord = fmeRecord;
     }
 
@@ -103,7 +156,7 @@ export class FailureModeEffectsDomain extends EventQueueService<FailureModeEffec
         return this.fmeData.fmeRecord;
     }
 
-    setFmeData ( result ) {
+    setFmeData ( result: FmeData ) {
         this.fmeData = result;
     }
 
@@ -111,23 +164,23 @@ export class FailureModeEffectsDomain extends EventQueueService<FailureModeEffec
         return this.fmeData;
     }
 
-    setFmeType ( fmeType ) {
-        this.fmeData.fmeType = fmeType;
+    setFmeType ( fmeType: FmeTypeExtendedType ) {
+        this.fmeData.fmeType = fmeType as FmeTypeHist;
     }
 
     getFmeType () {
         return this.fmeData.fmeType;
     }
 
-    setIsFmeRecordViewOnly ( isViewOnly ) {
-        this.fmeData.isViewOnly = isViewOnly;
+    setIsFmeRecordViewOnly ( isViewOnly: boolean ) {
+        this.fmeData.isFmeViewOnly = isViewOnly;
     }
 
     isFmeRecordViewOnly () {
-        return this.fmeData.isViewOnly;
+        return this.fmeData.isFmeViewOnly;
     }
 
-    setFmeRecordAdditionalInfo ( additionalInfo ) {
+    setFmeRecordAdditionalInfo ( additionalInfo: FmeAdditionalInfoDTO ) {
         this.fmeData.additionalInfo = additionalInfo;
     }
 
@@ -135,15 +188,15 @@ export class FailureModeEffectsDomain extends EventQueueService<FailureModeEffec
         return this.fmeData.additionalInfo;
     }
 
-    setIsFmeCreating(value) {
+    setIsFmeCreating(value: boolean) {
         this.isFmeCreating = value;
     }
 
-    setIsFmeUpdating(value) {
+    setIsFmeUpdating(value: boolean) {
         this.isFmeUpdating = value;
     }
 
-    setSelectedListRow(fmeRecord) {
+    setSelectedListRow(fmeRecord: FmeListResultDTO) {
         this.selectedFmeListRow = fmeRecord;
     }
 
@@ -151,7 +204,8 @@ export class FailureModeEffectsDomain extends EventQueueService<FailureModeEffec
         return this.selectedFmeListRow;
     }
 
-    setHeaderInfo(rowData) {
+    // setHeaderInfo(rowData: FmeListResultDTO) {
+    setHeaderInfo(rowData: ExtendedFmeRecord | FmeHeaderProcessInfo) {
         if ( rowData ) {
             this.headerInfo.fmenumber = rowData.fmenumber;
             this.headerInfo.fmeStatus = rowData.fmeStatus;
@@ -160,7 +214,7 @@ export class FailureModeEffectsDomain extends EventQueueService<FailureModeEffec
             this.headerInfo.fmeRev = rowData.fmeRev;
             this.headerInfo.revision = rowData.revision;
             this.headerInfo.whoModified = rowData.whoModified;
-            this.headerInfo.dateModified = rowData.dateModified;
+            this.headerInfo.dateModified = dateToFrmtDateDetailedWithoutAmPm(rowData.dateModified);
             this.headerInfo.fmeSupplier = rowData.fmeSupplier;
             this.headerInfo.siteCode = rowData.siteCode;
             this.headerInfo.businessUnit = rowData.businessUnit;
@@ -183,15 +237,11 @@ export class FailureModeEffectsDomain extends EventQueueService<FailureModeEffec
         this.headerInfo.businessUnit = null;
     }
 
-    setOriginalCurrentSelectedRow(record) {
+    setOriginalCurrentSelectedRow(record: FmeListResultDTO) {
         this.originalCurrentSelectedRow = record;
     }
 
     getCategoryList() {
         return this.categoryList;
-    }
-
-    getRiskAssessmentLevelList() {
-        return this.riskAssessmentLevelList;
     }
 }
