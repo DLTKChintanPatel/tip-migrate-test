@@ -204,7 +204,7 @@ public class AccessController {
 //        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
         try {
             /**
-             * TODO meeting w/chintan - Access control string present for most uses, some have no access control string
+             * TODO TWJ-9437 - Access control string present for most uses, some have no access control string
              */
 //            if(StringHelper.doesUserHaveAccess(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS,
 //                    (menuAccessMap != null && menuAccessMap.containsKey("")) ? menuAccessMap.get("").getAccessType() : null)) {
@@ -588,7 +588,7 @@ public class AccessController {
         Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
         try {
             /**
-             * TODO Meeting w/chintan - no access control string in iframe controller.
+             * TODO TWJ-9437 - no access control string in iframe controller.
              */
 //            if(StringHelper.doesUserHaveAccess(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS,
 //                    (menuAccessMap != null && menuAccessMap.containsKey("")) ? menuAccessMap.get("").getAccessType() : null)) { }
@@ -630,7 +630,7 @@ public class AccessController {
         Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
         try {
             /**
-             * TODO meeting w/chintan - ACtsAcBumInterface487 exists for one use, other through loginId.controller am unsure of which to use.
+             * TODO TWJ-9437 - ACtsAcBumInterface487 exists for one use, other through loginId.controller am unsure of which to use.
              */
             if (request != null && request.validate()) {
                 response = accessService.getPwadmin(request);
@@ -651,7 +651,7 @@ public class AccessController {
         Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
         try {
             /**
-             * TODO meeting w/chintan - exists in app controller w/o access control string. Using GTfrmGtMaintBase231 for now.
+             * TODO TWJ-9437 - exists in app controller w/o access control string. Using GTfrmGtMaintBase231 for now.
              */
             if(StringHelper.doesUserHaveAccess(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS,
                     (menuAccessMap != null && menuAccessMap.containsKey("GTfrmGtMaintBase231")) ? menuAccessMap.get("GTfrmGtMaintBase231").getAccessType() : null)) {
@@ -675,7 +675,7 @@ public class AccessController {
         Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
         try {
             /**
-             * TODO meeting w/chintan - access control string hidden by $$stateParams
+             * TODO TWJ-9437 - access control string hidden by $$stateParams
              */
 //            if(StringHelper.doesUserHaveAccess(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS,
 //                    (menuAccessMap != null && menuAccessMap.containsKey("")) ? menuAccessMap.get("").getAccessType() : null)) { }
@@ -697,6 +697,11 @@ public class AccessController {
 
         Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
         try {
+            /**
+             * TODO TWJ-9437 - no access control string present
+             */
+//            if(StringHelper.doesUserHaveAccess(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS,
+//                    (menuAccessMap != null && menuAccessMap.containsKey("")) ? menuAccessMap.get("").getAccessType() : null)) { }
             if (request != null && request.validate()) {
                 response = accessControlService.updateMassDocsReassignment(request);
             }
@@ -715,9 +720,12 @@ public class AccessController {
 
         Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
         try {
-            if (request != null && request.validate()) {
-                response = accessControlService.getMotdQueryResult(request);
-}
+            if(StringHelper.doesUserHaveAccess(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS,
+                    (menuAccessMap != null && menuAccessMap.containsKey("ACfrmGMotd326")) ? menuAccessMap.get("ACfrmGMotd326").getAccessType() : null)) {
+                if (request != null && request.validate()) {
+                    response = accessControlService.getMotdQueryResult(request);
+                }
+            }
         } catch (Exception e) {
             response = new MotdQueryResponseDTO();
             logger.error(e.getMessage(), e);
@@ -732,7 +740,10 @@ public class AccessController {
 
         Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
         try {
-            response = accessControlService.saveOrUpdateMotd(request, false);
+            if(StringHelper.doesUserHaveAccess(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS,
+                    (menuAccessMap != null && menuAccessMap.containsKey("ACfrmGMotd326")) ? menuAccessMap.get("ACfrmGMotd326").getAccessType() : null)) {
+                response = accessControlService.saveOrUpdateMotd(request, false);
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new SaveMotdDTO();
@@ -749,7 +760,10 @@ public class AccessController {
 
         Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
         try {
-            response = accessControlService.saveOrUpdateMotd(request, true);
+            if(StringHelper.doesUserHaveAccess(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS,
+                    (menuAccessMap != null && menuAccessMap.containsKey("ACfrmGMotd326")) ? menuAccessMap.get("ACfrmGMotd326").getAccessType() : null)) {
+                response = accessControlService.saveOrUpdateMotd(request, true);
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new SaveMotdDTO();
@@ -767,6 +781,9 @@ public class AccessController {
 
         Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
         try {
+            /**
+             * TODO TWJ-9437 - Handle not currently being called from iframe, no access control string.
+             */
             if (request != null && request.validate()) {
                 response = accessControlService.getMotdLastRead(request);
             }
@@ -784,6 +801,9 @@ public class AccessController {
 
         Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
         try {
+            /**
+             * TODO TWJ-9437 - Handle not currently being called from iframe, no access control string.
+             */
             response = accessControlService.saveOrUpdateMotdLastRead(request);
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -801,8 +821,11 @@ public class AccessController {
 
         Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
         try {
-            if ( request != null && request.validate() ) {
-                response = accessControlService.copyMenuItemAccess(request);
+            if(StringHelper.doesUserHaveAccess(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS,
+                    (menuAccessMap != null && menuAccessMap.containsKey("ACfrmAcAccessSetup318")) ? menuAccessMap.get("ACfrmAcAccessSetup318").getAccessType() : null)) {
+                if ( request != null && request.validate() ) {
+                    response = accessControlService.copyMenuItemAccess(request);
+                }
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -820,7 +843,10 @@ public class AccessController {
 
         Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
         try {
-            response = accessService.getGageAndToolModuleData(request);
+            if(StringHelper.doesUserHaveAccess(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS,
+                    (menuAccessMap != null && menuAccessMap.containsKey("ACfrmGMotd326")) ? menuAccessMap.get("ACfrmGMotd326").getAccessType() : null)) {
+                response = accessService.getGageAndToolModuleData(request);
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new GtAllPwadminRespDTO();
@@ -836,7 +862,10 @@ public class AccessController {
 
         Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
         try {
-            response = accessService.saveOrUpdateAdvProductQualityModule(request);
+            if(StringHelper.doesUserHaveAccess(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS,
+                    (menuAccessMap != null && menuAccessMap.containsKey("ACfrmAcAccessSetup318")) ? menuAccessMap.get("ACfrmAcAccessSetup318").getAccessType() : null)) {
+                response = accessService.saveOrUpdateAdvProductQualityModule(request);
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new ApqPwAdminResponseDTO();
@@ -852,8 +881,11 @@ public class AccessController {
 
         Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
         try {
-            if(request != null && request.validate()) {
-                response = accessService.saveOrUpdateChangeManagementModule(request);
+            if(StringHelper.doesUserHaveAccess(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS,
+                    (menuAccessMap != null && menuAccessMap.containsKey("ACfrmAcAccessSetup318")) ? menuAccessMap.get("ACfrmAcAccessSetup318").getAccessType() : null)) {
+                if(request != null && request.validate()) {
+                    response = accessService.saveOrUpdateChangeManagementModule(request);
+                }
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -870,7 +902,10 @@ public class AccessController {
 
         Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
         try {
-            response = accessService.saveOrUpdateFailureModeEffectsModule(request);
+            if(StringHelper.doesUserHaveAccess(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS,
+                    (menuAccessMap != null && menuAccessMap.containsKey("ACfrmAcAccessSetup318")) ? menuAccessMap.get("ACfrmAcAccessSetup318").getAccessType() : null)) {
+                response = accessService.saveOrUpdateFailureModeEffectsModule(request);
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new FmePwAdminResponseDTO();
@@ -886,7 +921,10 @@ public class AccessController {
 
         Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
         try {
-            response = accessService.saveOrUpdateRiskManagementModule(request);
+            if(StringHelper.doesUserHaveAccess(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS,
+                    (menuAccessMap != null && menuAccessMap.containsKey("ACfrmAcAccessSetup318")) ? menuAccessMap.get("ACfrmAcAccessSetup318").getAccessType() : null)) {
+                response = accessService.saveOrUpdateRiskManagementModule(request);
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new RskPwAdminResponseDTO();
@@ -902,17 +940,20 @@ public class AccessController {
 
         Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
         try {
-            ReportResponseDTO attachment = accessService.generateMenuItemAccessReport(request);
-            byte[] contents = attachment.getAttachment();
+            if(StringHelper.doesUserHaveAccess(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS,
+                    (menuAccessMap != null && menuAccessMap.containsKey("ACfrmAcAccessSetup318")) ? menuAccessMap.get("ACfrmAcAccessSetup318").getAccessType() : null)) {
+                ReportResponseDTO attachment = accessService.generateMenuItemAccessReport(request);
+                byte[] contents = attachment.getAttachment();
 
-            HttpHeaders headers = new HttpHeaders();
-            headers.setContentType(MediaType.APPLICATION_PDF);
-            String filename = attachment.getFilename();
-            ContentDisposition contentDisposition = ContentDisposition.builder("inline").filename(filename).build();
-            headers.setContentDisposition(contentDisposition);
-            headers.add("Access-Control-Expose-Headers", "Content-Disposition");
-            headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
-            response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
+                HttpHeaders headers = new HttpHeaders();
+                headers.setContentType(MediaType.APPLICATION_PDF);
+                String filename = attachment.getFilename();
+                ContentDisposition contentDisposition = ContentDisposition.builder("inline").filename(filename).build();
+                headers.setContentDisposition(contentDisposition);
+                headers.add("Access-Control-Expose-Headers", "Content-Disposition");
+                headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
+                response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             HttpHeaders headers = new HttpHeaders();
@@ -929,8 +970,11 @@ public class AccessController {
 
         Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
         try {
-            if (request != null && request.validate()) {
-                response = userService.getMenuItemAccessMap(request);
+            if(StringHelper.doesUserHaveAccess(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS,
+                    (menuAccessMap != null && menuAccessMap.containsKey("RIfrmRiPoLineItem2")) ? menuAccessMap.get("RIfrmRiPoLineItem2").getAccessType() : null)) {
+                if (request != null && request.validate()) {
+                    response = userService.getMenuItemAccessMap(request);
+                }
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -947,6 +991,7 @@ public class AccessController {
 
         Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
         try {
+            // TODO TWJ-9437 - AMfrmAMAudit384, CMfrmCmProcess1130, CAfrmCaType416, FMEfrmFmeProcess, NCfrmNcProcess65, RSKfrmRskProcess1114. Multiple without
             response.setValid(accessControlService.validateDocumentReassignmentUser(request));
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
