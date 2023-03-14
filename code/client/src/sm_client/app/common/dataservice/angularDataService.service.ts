@@ -2383,6 +2383,7 @@ import { ItemMasterCustomDataGetResponseDTO } from "./dto/itemMasterCustomDataGe
 import { GetTcBomRecordsRequestDTO } from "./dto/getTcBomRecordsRequestDTO.model";
 import { LowerLevelListResponseDTO } from "./dto/lowerLevelListResponseDTO.model";
 import { UpdateTcBomRecordsRequestDTO } from "./dto/updateTcBomRecordsRequestDTO.model";
+import { TestInspectListResponseDTO } from './dto/testInspectListResponseDTO.model';
 
 
 const HTTP = new WeakMap();
@@ -10295,6 +10296,10 @@ export class AngularDataService {
 
     updateTcBomRecordsForItemMasterTcReqChange(params: UpdateTcBomRecordsRequestDTO) {
         return this.doPut<BaseDTO>('tc/updateTcBomRecordsForItemMasterTcReqChange', params);
+    }
+
+    getTestInspectList(qryParms: TestInspectListRequestDTO) {
+        return this.doPut<TestInspectListResponseDTO>('testinspect/gettestinspectlist', qryParms);
     }
 
 }
