@@ -4,7 +4,7 @@ import { ShopFloorExecutionDomain, ShopFloorInternalOpenTabId } from "./shopFloo
 import { ShopFloorExecutionService } from "./shopFloorExecution.service";
 import { AngularDataService } from "../../common/dataservice/angularDataService.service";
 import $log from 'hlog';
-import { DataCaptureLevel, FailedValidation, GroupManagementCompletionStatus, OpCritRequiredToolsExtended, SfeTimeLapseOperationDataRowDTO, SfeTipQaUiElement, ShopFloorWorkOrderItem, ShopFloorWorkOrderStep, TimeLapseGridFetchInfo, TransactMaterialGridData } from "./shopFloorExecution.types";
+import { DataCaptureLevel, FailedValidation, GroupManagementCompletionStatus, OpCritRequiredToolsExtended, SfeCustomElementsInfo, SfeTcLowerLevel, SfeTimeLapseOperationDataRowDTO, SfeTipQaUiElement, ShopFloorWorkOrderItem, ShopFloorWorkOrderStep, TimeLapseGridFetchInfo, TransactMaterialGridData } from "./shopFloorExecution.types";
 import { isNullOrEmpty, isNullOrEmptyZeroAsNotNull, isNullOrUndefined, objectIsEmpty } from "../../utils/objectUtils";
 import lodash from "lodash";
 import { AttachmentResponseDTO } from "../../common/dataservice/dto/attachmentResponseDTO.model";
@@ -98,12 +98,14 @@ import { WorkOrderOperationStepBatchDTO } from "../../common/dataservice/dto/wor
 import { QueryRequestDTO } from "../../common/dataservice/dto/queryRequestDTO.model";
 import { QueryConditionType } from "../tipBasicComponents/query-builder/query-builder.types";
 import { UserSettingsRequestDTO } from "../../common/dataservice/dto/userSettingsRequestDTO.model";
+import { TcmInventory } from "../../common/dataservice/domain/tcmInventory.model";
+import { TCMInventoryListFindFormRecordDTO } from "../../common/dataservice/dto/tcmInventoryListFindFormRecordDTO.model";
+import { CustomElementGetRequestDTO } from "../../common/dataservice/dto/customElementGetRequestDTO.model";
 
 export const TRANSPARENT_IMAGE = "R0lGODlhAQABAPAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw==";
 export class ShopFloorExecutionCommonController extends BaseComponentController {
     messageDialogBoxService: MessageDialogBoxAngularService;
     angularDataService: AngularDataService;
-    disableTraceabilityAndShopData: boolean;
     completeOperationStartTime: Date;
     isStepAlreadyReversedFromComplete: boolean;
     ignoreActionItemValidationWhenCompleting: boolean;
@@ -157,8 +159,8 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
     machineVariableActual: any;
     expirationWarningFromMaterialAllocationLoad: boolean = false;
     spcSetup: SpcSetupDTO;
-    tempInventoryGridData: MaterialAllocationDTO = {};
-    savedInventoryItemData: MaterialAllocationDTO = {};
+    tempInventoryGridData: TCMInventoryListFindFormRecordDTO | MaterialAllocationDTO = {};
+    savedInventoryItemData: TcmInventory = {};
     promptInvItemNumberGridData: MaterialAllocationDTO[];
     overrideComments: string;
     overrideInv: boolean = false;
@@ -169,7 +171,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
     drawRedBorder: boolean;
     materialExpirSupOverrideFlag: boolean;
     hideAvailableQuantity: boolean;
-    currentLowerRecord: any;
+    currentLowerRecord: SfeTcLowerLevel;
     llQuantity: number;
     lowerLevelTransactMaterialGridConfig: TipGridConfig<any>;
     appliedThroughInventoryItemNumber: boolean;
@@ -258,7 +260,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
         } else if (this.warningMessage && (this.warningMessage.indexOf("cannot be greater than the remaining Work Order") !== -1)) {
             this.showPartialCompleteModal();
         } else if (this.warningMessage == this.vari[0].NO_ROUTING_EXISTS_FOR_WORK_ORDER && this.getQuickQueryEntry() && (this.domain.current.gridData.length == 1)) {
-            angular.element('#qeInput').focus(); //! TODO
+            this.doFocus('#qeInput');
             this.setQuickQueryEntry(false);
         }
     }
@@ -333,11 +335,11 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
         }
 
         this.domain.sfeViewOnly = this.hasViewOnlyAccess();
-        this.domain.parentScope.disableTraceabilityAndShopData = (rowData && rowData.planApprovalStatus != null && rowData.planApprovalStatus != 'APPROVED' && isNullOrEmpty(rowData.holdStepOrder) && isNullOrEmpty(rowData.holdStepOrderSub)) ||
+        this.domain.disableTraceabilityAndShopData = (rowData && rowData.planApprovalStatus != null && rowData.planApprovalStatus != 'APPROVED' && isNullOrEmpty(rowData.holdStepOrder) && isNullOrEmpty(rowData.holdStepOrderSub)) ||
                 (this.domain.selectedWorkOrderData && this.domain.selectedWorkOrderData.planApprovalStatus != null && this.domain.selectedWorkOrderData.planApprovalStatus != 'APPROVED' && isNullOrEmpty(this.domain.selectedWorkOrderData.holdStepOrder) && isNullOrEmpty(this.domain.selectedWorkOrderData.holdStepOrderSub)) ||
                 (rowData && rowData.launchExternalType && rowData.launchExternalType == "P") ||
                 (this.domain.selectedWorkOrderData && (this.checkWorkOrderNotOpen(this.domain.selectedWorkOrderData) || this.woIsViewOnly()));
-        this.domain.disableWOButtons = (this.hasViewOnlyAccess() || this.disableTraceabilityAndShopData);
+        this.domain.disableWOButtons = (this.hasViewOnlyAccess() || this.domain.disableTraceabilityAndShopData);
         if (rowData) {
             let promise1 = this.doCheckItemMasterControl(showItemHoldWarning);
             let promise2 = this.loadWoOperationsList(this.domain.selectedWorkOrderData, fromNotification);
@@ -374,7 +376,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
             });
         } else {
             this.domain.disableWOButtons = true;
-            this.disableTraceabilityAndShopData = true;
+            this.domain.disableTraceabilityAndShopData = true;
             return Promise.resolve();
         }
     }
@@ -922,11 +924,11 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
 
     refreshSfeOperationQuickGrid(): void {
         // TODO Migration, need to use grid instance once all instances are done
-        let dataGrid = getGridInstance(this.domain.sfeOperationQuickGridContainer);
+        let dataGrid = this.domain.sfeOperationQuickDataGrid.getGridInstance();
         if (dataGrid) {
             dataGrid.refresh();
         }
-        dataGrid = getGridInstance(this.domain.opGridController);
+        dataGrid = this.domain.sfeOperationsDataGrid.getGridInstance();
         if (dataGrid) {
             dataGrid.refresh();
         }
@@ -1542,7 +1544,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
     }
 
     populateAndUpdateViewsWithSavedData(customElementsData: SnCustomData[], assetCustomData: SnAssetCustomData[], 
-                groupManagementInfo?: OperationStepBatchDTO, snTransHistSn: number, fromCompletion: boolean = false): void {
+                groupManagementInfo?: OperationStepBatchDTO, snTransHistSn?: number, fromCompletion: boolean = false): void {
         if (customElementsData) {
             this.customElementsDataFromDb = customElementsData;
             if (assetCustomData && assetCustomData.length > 0) {
@@ -1585,7 +1587,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
     loadInstCustomElementsForOpCompletion(groupManagementInfo?: OperationStepBatchDTO): Promise<void> {
         if (!objectIsEmpty(groupManagementInfo) && lodash.size(this.domain.instructionDataList) > 0) {
             // TODO Migration, not sure how to solve this
-            let stepSpecificInstructionDetail = this.domain.instructionDataList.find(instDetail => instDetail.stepSn == groupManagementInfo.stepSn);
+            let stepSpecificInstructionDetail;//  = this.domain.instructionDataList.find(instDetail => instDetail.stepSn == groupManagementInfo.stepSn);
             if (!objectIsEmpty(stepSpecificInstructionDetail)) {
                 this.retrieveCustomDataElementsFromInstructionData(stepSpecificInstructionDetail);
                 return Promise.resolve();
@@ -1853,7 +1855,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
         }
     }
 
-    loadCustomElements(groupManagementInfo?: OperationStepBatchDTO, customElementList?: CustomElementGetResponseDTO): Promise<void> {
+    loadCustomElements(groupManagementInfo?: OperationStepBatchDTO, customElementList?: SfeCustomElementsInfo): Promise<void> {
         this.customDataCalculationElements = [];
         this.elementIdtoCustomElement = new Map();
         this.editedCustomDataCalcId = null;
@@ -1876,7 +1878,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                 this.assignCustomElements(customElementList, groupManagementInfo);
             }
         } else {
-            let params = {
+            let params: CustomElementGetRequestDTO = {
                 "moduleFk":   this.domain.currentOperationInfo.operation.goperationPk,
                 "moduleRev":  this.domain.currentOperationInfo.woOperationStepRecord.opcodeRevision,
                 "moduleName": "SN",
@@ -1885,8 +1887,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
             this.setHasCustomElementData(params.moduleFk, params.moduleRev, params.moduleName);
             if (params.moduleFk && params.moduleFk != 0 && params.moduleRev && params.moduleRev != 0) {
                 return firstValueFrom(this.shopFloorExecutionService.getAllCustomElements(params)).then(data => {
-                    this.assignCustomElements(data);
-                    this.domain.allAttachmentBarComponents = uiLayoutUtils.getAllAttachmentBarComponents(this.domain.parentScope.elementComponentList);
+                    this.assignCustomElements(data as SfeCustomElementsInfo);
                 });
             }
         }
@@ -1901,7 +1902,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
         };
     }
 
-    assignCustomElements(data: CustomElementGetResponseDTO, groupManagementInfo?: OperationStepBatchDTO): void {
+    assignCustomElements(data: SfeCustomElementsInfo, groupManagementInfo?: OperationStepBatchDTO): void {
         let message = data.message;
         let isStepAlreadyReversedFromComplete = this.getIsStepAlreadyReversedFromComplete(groupManagementInfo);
         if (message) {
@@ -2277,14 +2278,14 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
         if (failedOpCodeList && failedOpCodeList.length > 0) {
             this.domain.warningMessage = this.vari[0].WARN_COMPLETE_PRIOR_OPERATION_SIMPLE;
             // TODO Migration need to incorporate TipSfeIncompleteOperationComponent
-            this.getOpCodeFailiedDataGridConfig("incompOpGridContainer");
-            $("#incompOpGridContainer").dxDataGrid({
-                "dataSource": {
-                    "store": {
-                        "data": failedOpCodeList
-                    }
-                }
-            });
+            // this.getOpCodeFailiedDataGridConfig("incompOpGridContainer");
+            // $("#incompOpGridContainer").dxDataGrid({
+            //     "dataSource": {
+            //         "store": {
+            //             "data": failedOpCodeList
+            //         }
+            //     }
+            // });
             if (!objectIsEmpty(groupManagementInfo)) {
                 this.checkForGroupCompletionDeferResolve(groupManagementInfo, GROUP_MANAGEMENT_VALIDATION.FAILED, this.warningMessage, true);
             } else {
@@ -2731,6 +2732,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                     }
                 });
             }
+            this.domain.allAttachmentBarComponents = uiLayoutUtils.getAllAttachmentBarComponents(this.domain.parentScope.elementComponentList);
         });
     }
 
@@ -3044,7 +3046,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
         });
     }
 
-    updateView(dataFromDb: SnCustomData[], snTransHistSn: number, batchRecord: SfeBatchRecords, frmValidation: boolean, groupManagementInfo: OperationStepBatchDTO): void {
+    updateView(dataFromDb: SnCustomData[], snTransHistSn: number, batchRecord: SfeBatchRecords, frmValidation: boolean, groupManagementInfo?: OperationStepBatchDTO): void {
         let batchNumber = null;
         if (!objectIsEmpty(batchRecord)) {
             batchNumber = batchRecord.batchNumber;
@@ -3512,7 +3514,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                             }
                         }
                         if (this.domain.customInstViewNBatchInfoDeferredForSingleQtyWo) {
-                            this.domain.customInstViewNBatchInfoDeferredForSingleQtyWo.resolve(this.customDataCaptureInstView);
+                            this.domain.customInstViewNBatchInfoDeferredForSingleQtyWo(this.customDataCaptureInstView);
                         }
                     }
                     let index = this.waitingBatchInfo.findIndex(({"groupManagementInfo": item, "promise": promise2}) => item == groupManagementInfo);
@@ -3785,19 +3787,19 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
             }
         } else {
             // TODO Migration Need to have a method to get customdatacalc grid component
-            let dataGrid = getGridInstance( this.customDataCalcGridContainer + element.id);
-            if (dataGrid) {
-                let selectedRow = dataGrid.getSelectedRowsData();
-                if (selectedRow && selectedRow.length > 0) {
-                    return selectedRow[0].retrievalMethod == 'Formula'
-                        || selectedRow[0].retrievalMethod == 'Entry'
-                        || element.isReadOnly;
-                } else {
-                    return true;
-                }
-            } else {
-                return true;
-            }
+            // let dataGrid = getGridInstance( this.customDataCalcGridContainer + element.id);
+            // if (dataGrid) {
+            //     let selectedRow = dataGrid.getSelectedRowsData();
+            //     if (selectedRow && selectedRow.length > 0) {
+            //         return selectedRow[0].retrievalMethod == 'Formula'
+            //             || selectedRow[0].retrievalMethod == 'Entry'
+            //             || element.isReadOnly;
+            //     } else {
+            //         return true;
+            //     }
+            // } else {
+            //     return true;
+            // }
         }
     }
 
@@ -3816,17 +3818,17 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
             }
         } else {
             // TODO Migration Need to have a method to get customdatacalc grid component
-            let dataGrid = getGridInstance(this.customDataCalcGridContainer + element.id);
-            let selectedRow = dataGrid.getSelectedRowsData()[0];
-            let rows = dataGrid.getVisibleRows();
-            element.selectedRowIndex = rows.findIndex(row => row.data.identifier == selectedRow.identifier);
-            this.machineDataRetrievalMethod = '';
-            this.deviceId = selectedRow.deviceId ? selectedRow.deviceId : (element.machineDataDeviceId ? element.machineDataDeviceId : "");
-            this.testName = selectedRow.testName ? selectedRow.testName : (element.machineDataTestName ? element.machineDataTestName : "");
+            // let dataGrid = getGridInstance(this.customDataCalcGridContainer + element.id);
+            // let selectedRow = dataGrid.getSelectedRowsData()[0];
+            // let rows = dataGrid.getVisibleRows();
+            // element.selectedRowIndex = rows.findIndex(row => row.data.identifier == selectedRow.identifier);
+            // this.machineDataRetrievalMethod = '';
+            // this.deviceId = selectedRow.deviceId ? selectedRow.deviceId : (element.machineDataDeviceId ? element.machineDataDeviceId : "");
+            // this.testName = selectedRow.testName ? selectedRow.testName : (element.machineDataTestName ? element.machineDataTestName : "");
 
             
-            this.machineDataRetrievalMethod = MachineRetrievalMethods[selectedRow.retrievalMethod] ?? "";
-            this.machineVariableActual = null;
+            // this.machineDataRetrievalMethod = MachineRetrievalMethods[selectedRow.retrievalMethod] ?? "";
+            // this.machineVariableActual = null;
         }
     }
 
@@ -3873,7 +3875,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
         }
     }
 
-    actuallyViewSpcPastResults(spcCritSnForSpcPastResults: number): void {
+    actuallyViewSpcPastResults(spcCritSnForSpcPastResults?: number): void {
         this.domain.spcModalLoaded = true;
         let params = {
             "partNumber":    this.domain.selectedWorkOrderData.partNumber,
@@ -3885,9 +3887,9 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
 
         };
         // TODO Migration after spc past result
-        this.timeout(() => {
-            openStandaloneSpcPastResultsDetails(params);
-        }, 100);
+        // this.timeout(() => {
+        //     openStandaloneSpcPastResultsDetails(params);
+        // }, 100);
     }
 
     startSessionEvent(e: Event, element: SfeTipQaUiElement): void {
@@ -4036,7 +4038,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                         this.materialExpirSupOverrides.push(params);
                         if (!this.expirationWarningFromMaterialAllocationLoad) {
                             let lData = JSON.parse(this.currentElementRecord.attributes);
-                            if (lData.requireInventoryItems === 'T' && this.tempInventoryGridData.preReleaseState === 'T') {
+                            if (lData.requireInventoryItems === 'T' && (this.tempInventoryGridData as MaterialAllocationDTO).preReleaseState === 'T') {
                                 let warningMessage = this.vari[0].THE_MATERIAL_ALLOCATED_IS_IN_PRERELEASE_STATE_DO_YOU_WISH_TO_CONTINUE;
                                 warningMessage = warningMessage.replace('%1%', '\n\nInventory Item Number: ' + this.tempInventoryGridData.inventoryItemNumber + '\n' +
                                                                         'Part Number: ' + this.tempInventoryGridData.partNumber + '\n' +
@@ -4080,7 +4082,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
         this.savedInventoryItemData = {};
         if (this.overrideInv) {
             this.clearCurrentOverrideHistory();
-            this.savedInventoryItemData = this.tempInventoryGridData;
+            this.savedInventoryItemData = this.tempInventoryGridData as unknown as TcmInventory;
             this.actualOpenTransactMaterialModal(this.savedInventoryItemData.lotCode);
             this.overrideInv = false;
             this.expirationWarningFromMaterialAllocationLoad = false;
@@ -4100,7 +4102,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
         this.materialExpirSupOverrideFlag = false;
     }
 
-    actualOpenTransactMaterialModal(inventoryItemLotCode: string): void {
+    actualOpenTransactMaterialModal(inventoryItemLotCode?: string): void {
         this.hideAvailableQuantity = false;
         if (this.currentLowerRecord) {
             this.llQuantity = this.currentLowerRecord.llQuantity ? this.currentLowerRecord.llQuantity : 1;
@@ -4685,7 +4687,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
         }).catch(() => this.resolveSingleStepCompletionPromise(false));
     }
 
-    validateNcWorkFlowHoldStatus(groupManagementInfo?: OperationStepBatchDTO, serialNumberList: string[]): Promise<void> {
+    validateNcWorkFlowHoldStatus(groupManagementInfo?: OperationStepBatchDTO, serialNumberList?: string[]): Promise<void> {
         if (!serialNumberList || serialNumberList.length == 0) {
             return Promise.resolve();
         } else {
@@ -4720,14 +4722,14 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
             if (preventIfPriorIncomplete == "T" && clockOnValidationResponseData.failedOpList.length > 0) {
                 this.domain.warningMessage = this.vari[0].WARN_PREVENT_PRIOR_SERIALIZED_SIMPLE;
                 // TODO Migration need to get back to this and check how this grid works
-                this.getOpCodeFailiedDataGridConfig("incompOpGridContainer");
-                $("#incompOpGridContainer").dxDataGrid({
-                    "dataSource": {
-                        "store": {
-                            "data": clockOnValidationResponseData.failedOpList
-                        }
-                    }
-                });
+                // this.getOpCodeFailiedDataGridConfig("incompOpGridContainer");
+                // $("#incompOpGridContainer").dxDataGrid({
+                //     "dataSource": {
+                //         "store": {
+                //             "data": clockOnValidationResponseData.failedOpList
+                //         }
+                //     }
+                // });
                 if (!objectIsEmpty(groupManagementInfo)) {
                     this.checkForGroupCompletionDeferResolve(groupManagementInfo, GROUP_MANAGEMENT_VALIDATION.FAILED, this.domain.warningMessage, true);
                 } else {
@@ -5589,7 +5591,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
         } );
     }
 
-    clockOff(fromGroupManagement: boolean, groupManagementInfo?: OperationStepBatchDTO): Promise<void> {
+    clockOff(fromGroupManagement: boolean = false, groupManagementInfo?: OperationStepBatchDTO): Promise<void> {
         return runClockOff(this.userData.loginId, this.domain, this, fromGroupManagement, groupManagementInfo).then(result => {
             $log.info("clockOff: ", result);
             if (result.clockedOff) {
@@ -5694,15 +5696,14 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
     changeSelectedOpRow(selectedRow: ShopFloorWorkOrderStep): void {
         $log.info("changeSelectedOpRow enter");
         if (this.domain.originalOperationGridData) {
-            // TODO Migration: use grid instance from sfe operation
-            let dataGrid = this.domain.opGridController;
+            let dataGrid = this.domain.sfeOperationsDataGrid.getGridInstance();
             if (dataGrid) {
                 var keys = dataGrid.getSelectedRowKeys();
                 //Select only if currently not selected
                 if ( keys && keys[0] && selectedRow.stepSn == keys[0]) {
                     //Do nothing
                 } else {
-                    dataGrid.selectRows(selectedRow.stepSn, false);
+                    dataGrid.selectRows([selectedRow.stepSn], false);
                 }
             }
         }
@@ -6213,7 +6214,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
     }
 
     validateTolerance(customElement: SfeTipQaUiElement, snTransHistSn: number, groupManagementInfo?: OperationStepBatchDTO, 
-            batchRecord: SfeBatchRecords, customElementDataFromDb: SnCustomData[], promiseList: Promise<void>[]) {
+            batchRecord?: SfeBatchRecords, customElementDataFromDb?: SnCustomData[], promiseList?: Promise<void>[]) {
         let validated = true;
         let promise = null;
         switch (customElement.elementType) {
@@ -6285,7 +6286,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
     }
 
     customDataToleranceValidation(customElement: SfeTipQaUiElement, snTransHistSn: number, groupManagementInfo?: OperationStepBatchDTO, 
-            batchRecord: SfeBatchRecords): Promise<void> {
+            batchRecord?: SfeBatchRecords): Promise<void> {
         let params: GetCustomDataCalcRunTimeDataForSnRequestDTO = {
             "snsn":            this.elementIdSn,
             "businessUnit":    this.userData.businessUnit,
@@ -7013,8 +7014,8 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                 }
                 if (element.elementType === 'attachmentbarWithTextarea') {
                     element.attachmentSettings = this.getAttachmentSettings(false, groupManagementInfo);
-                    // TODO need to get attachment bar components from elements
-                    this.instCustomElementAttachmentBarSettings.push(element.attachmentSettings);
+                    // TODO migration need to get attachment bar components from elements
+                    // this.instCustomElementAttachmentBarSettings.push(element.attachmentSettings);
                     element.attachmentSaveEvent = () => {
                         this.customeElementDataInstUpdated();
                         if (!this.customElementData[element.id]) {
@@ -7201,22 +7202,22 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
             });
 
             // TODO Migration need to do alternate of html compile
-            if (!fromCompletion) {
-                let self = this;
-                var fillElements = document.getElementsByClassName("customElement");
-                for (var n = 0; n < fillElements.length; n++) {
-                    if (fillElements[n].id != 0) {
-                        let html = angular.element(`<span ng-repeat="element in vm.customDataCaptureInstView | filter:{elementId:${fillElements[n].id}}"><tipqaui element="element" lang="vm.vari[0]"></tipqaui>${this.extraElementArguments()}</span>`);
-                        if (isNaN(fillElements[n].id)) {
-                            html = angular.element(`<span ng-repeat="element in vm.customDataCaptureInstView | filter:{id:'${fillElements[n].id}'}:true"><tipqaui element="element" lang="vm.vari[0]"></tipqaui>${this.extraElementArguments()}</span>`);
-                        }
-                        let element = document.getElementById(fillElements[n].id);
-                        element = angular.element(element);
-                        element.append(html);
-                        html = self.$compile(html)(self.scope);
-                    }
-                }
-            }
+            // if (!fromCompletion) {
+            //     let self = this;
+            //     var fillElements = document.getElementsByClassName("customElement");
+            //     for (var n = 0; n < fillElements.length; n++) {
+            //         if (fillElements[n].id != 0) {
+            //             let html = angular.element(`<span ng-repeat="element in vm.customDataCaptureInstView | filter:{elementId:${fillElements[n].id}}"><tipqaui element="element" lang="vm.vari[0]"></tipqaui>${this.extraElementArguments()}</span>`);
+            //             if (isNaN(fillElements[n].id)) {
+            //                 html = angular.element(`<span ng-repeat="element in vm.customDataCaptureInstView | filter:{id:'${fillElements[n].id}'}:true"><tipqaui element="element" lang="vm.vari[0]"></tipqaui>${this.extraElementArguments()}</span>`);
+            //             }
+            //             let element = document.getElementById(fillElements[n].id);
+            //             element = angular.element(element);
+            //             element.append(html);
+            //             html = self.$compile(html)(self.scope);
+            //         }
+            //     }
+            // }
             //this.domain.customElementsUpdated = false;
             uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(this.customDataCaptureInstView);
 
@@ -7238,10 +7239,6 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
     showSaveCancelChangesWarningMessage(): void {
         let warningMessage = this.vari[0].PLEASE_SAVE_OR_CANCEL_YOUR_CHANGES_BEFORE_CONTINUING;
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-    }
-
-    setQuickQueryEntry(val: boolean): void {
-        this.domain.quickQueryEntry = val;
     }
 
     getQEValueForQuery(fromDashboard: boolean = false, dashboardParams: any = {}) {

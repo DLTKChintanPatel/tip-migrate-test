@@ -1,28 +1,17 @@
 <!-- --ignore-html-conversion -->
-<!-- <div class="page-bar">
-    <ul class="page-breadcrumb">
-        <li>
-            <a uiSref="app.dashboard">{{vari[0].HOME}}</a>
-            <i class="fa fa-circle"></i>
-        </li>
-        <li>
-            <a uiSref="app.shopfloorexecution.sfelist">{{vari[0].SHOP_FLOOR_EXECUTION}}</a>
-        </li>
-    </ul>
-</div> -->
 
 <div id="shopFloorUi" style="margin: 0px; transition: 0.5s;">
     <div id="shopFloorUiTop" [hidden]="!domain.showSfeHeader">
     <div class="header-contents row white-bk" style="margin: 0px;">
         <div class="col-sm-12">
             <div class="row">
-                <div *ngIf="!woIsActive">
+                <div *ngIf="!domain.woIsActive">
                     <div class="col-sm-2" style="background-color:red">
                         <label (focus)="helpModalListener(vari[0].WORK_ORDER, 'Work_Order', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:0')" >{{vari[0].WORK_ORDER}} :</label>
                         <span>{{woNumber}}</span>
                     </div>
                 </div>
-                <div *ngIf="woIsActive">
+                <div *ngIf="domain.woIsActive">
                     <div class="col-sm-2">
                         <label (focus)="helpModalListener(vari[0].WORK_ORDER, 'Work_Order', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:1')" >{{vari[0].WORK_ORDER}} :</label>
                         <span [ngClass]="domain.selectedWorkOrderData.planApprovalStatus == 'NEW' ? 'sfe-change-event-wo' : ''">{{woNumber}}</span>
@@ -46,7 +35,7 @@
                 <div class="col-sm-4">
                     <div class="row">
                         <div class="col-xs-4 col-sm-4 col-lg-4 col-md-4" style="margin-left: 0;margin-right: -18px">
-                            <select id="{{element.id}}" [(ngModel)]="domain.QEChoice" class="form-control" 
+                            <select [(ngModel)]="domain.QEChoice" class="form-control" 
                                 (ngModelChange)="changeQEChoice()">
                                     <option *ngFor="let temp of domain.QEChoices" [value]="temp.id">
                                         {{temp.name}}
@@ -61,7 +50,7 @@
                             </datalist>
                         </div>
                         <div class="col-xs-1 col-sm-1 col-lg-1 col-md-1" style="margin-left: -20px">
-                            <button *ngIf="allowQEFind" class="btn btn-md btn-default " attr.title="{{vari[0].QUERY}}" (click)="openQEFind()"> <span class=""><i class="fa fa-ellipsis-v"></span></button>
+                            <button *ngIf="allowQEFind" class="btn btn-md btn-default " attr.title="{{vari[0].QUERY}}" (click)="openQEFind()"> <span class=""><i class="fa fa-ellipsis-v"></i></span></button>
                         </div>
                         <div class="col-xs-1 col-sm-1 col-lg-1 col-md-1">
                             <button class="btn btn-md btn-default " attr.title="{{vari[0].CLEAR_SCREEN}}" (click)="clearQEValue()"> <span class="fa fa-eraser"></span></button>
@@ -72,7 +61,7 @@
                     </div>
                 </div>
                 <div class="col-sm-2 pull-right">
-                    <button class="btn btn-md bg-primary" type="button" (click)="printTraveler()" [disabled]="!isRecordSelected() || isPrintDisabled || isCurrentSelectedWorkOrderInProcessOfChangeEvent()">
+                    <button class="btn btn-md bg-primary" type="button" (click)="printTraveler()" [disabled]="!isRecordSelected() || isCurrentSelectedWorkOrderInProcessOfChangeEvent()">
                         <i class="glyphicon glyphicon-download-alt noMargin"></i>
                     </button>
                     <button class="btn" title="Beginning" [disabled]="!allowPrev()" (click)="firstRecord()">
@@ -136,7 +125,7 @@
         <div class="col-sm-1" *ngIf="domain.selectedWorkOrderData.shopFloorHeaderEnable === 'T'">
             <div id="sfHeaderImageDiv" style='height: 72px; width: 100%;'>
                 <div style='display:inline-block;width:100%; height:inherit' > 
-                    <img [src]="data:image/*;base64,{{sfHeaderAttachImage}}" id="sfHeaderAttachImageId" style="height:inherit;display: block; margin-left: auto;margin-right: auto;" />
+                    <img src="data:image/*;base64,{{sfHeaderAttachImage}}" id="sfHeaderAttachImageId" style="height:inherit;display: block; margin-left: auto;margin-right: auto;" />
                 </div>
             </div>
         </div>
@@ -294,12 +283,12 @@
             <button class="btn btn-md btn-sm btn-default" [hidden]="tipSharedService.stateInfoService.getCurrentState() == 'app.shopfloorexecution.sfelist'" [disabled]="!allowPrevOp() || domain.customElementsUpdated || domain.isMultipleOperationStepSelected || domain.preventOpStepSelectionChangeDueToLinkedNCInProgress" title="Previous" (click)="movePrevOperation()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
             <button class="btn btn-md btn-sm btn-default" [hidden]="tipSharedService.stateInfoService.getCurrentState() == 'app.shopfloorexecution.sfelist'" [disabled]="!allowNextOp() || domain.customElementsUpdated || domain.isMultipleOperationStepSelected || domain.preventOpStepSelectionChangeDueToLinkedNCInProgress" title="Next" (click)="moveNextOperation()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
             <button class="btn btn-md btn-sm btn-default" [hidden]="tipSharedService.stateInfoService.getCurrentState() == 'app.shopfloorexecution.sfelist'" [disabled]="!allowNextOp() || domain.customElementsUpdated || domain.isMultipleOperationStepSelected || domain.preventOpStepSelectionChangeDueToLinkedNCInProgress" title="Last" (click)="moveToLastOperation()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
-            <button id="completeAllButton" class="btn btn-md btn-sm btn-primary" [disabled]="domain.disableWOButtons || domain.readonlyOpSteps || domain.readonlyGroupOpStep || completionDisabled || domain.customElementsUpdated" (click)="completeAllClicked()" [hidden]="!completionsVisible || domain.sfeViewOnly"> {{ vari[0].COMPLETE_ALL }}</button>
-            <button id="completeParialButton" class="btn btn-md btn-sm btn-primary" [disabled]="domain.disableWOButtons || domain.readonlyOpSteps || domain.readonlyGroupOpStep || completionDisabled || domain.customElementsUpdated || domain.isMultipleOperationStepSelected" (click)="completions(false)" [hidden]="!completionsVisible || domain.sfeViewOnly"> {{ vari[0].COMPLETE_PARTIAL }}</button>
-            <button id="shopDataButton" class="btn btn-md btn-sm btn-primary" [disabled]="(domain.disableTraceabilityAndShopData && domain.selectedWorkOrderData.workOrderStatus != 'CMP') || domain.selectedWorkOrderData.workOrderStatus == 'CLS' || domain.readonlyOpSteps || domain.readonlyGroupOpStep || shopDataDisabled || domain.isMultipleOperationStepSelected" (click)="shopData()"> {{ vari[0].SHOP_DATA }}</button>
-            <button id="assetUsageButton" class="btn btn-md btn-sm btn-primary" [disabled]="domain.disableWOButtons || domain.readonlyOpSteps || domain.readonlyGroupOpStep || shopDataDisabled || domain.currentOperationInfo.operation.launchExternalType !== 'N' || domain.isMultipleOperationStepSelected" (click)="assetUsage()"> {{getVariMessage('ASSET_USAGE')}}</button>
-            <button id="traceabilityButton" class="btn btn-md btn-sm btn-primary" [disabled]="domain.disableTraceabilityAndShopData || domain.readonlyOpSteps || domain.readonlyGroupOpStep || shopDataDisabled || domain.isMultipleOperationStepSelected" (click)="checkTraceability()"> {{getVariMessage('TRACEABILITY')}}</button>
-            <button id="serialNumberButton" class="btn btn-md btn-sm btn-primary" [disabled]="serialNumbersDisabled || domain.readonlyOpSteps || domain.readonlyGroupOpStep || domain.isMultipleOperationStepSelected" (click)="openSerialNumbersModal()"> {{ vari[0].SERIAL_NUMBERS }}</button>
+            <button id="completeAllButton" class="btn btn-md btn-sm btn-primary" [disabled]="domain.disableWOButtons || domain.readonlyOpSteps || domain.readonlyGroupOpStep || domain.completionDisabled || domain.customElementsUpdated" (click)="completeAllClicked()" [hidden]="!completionsVisible || domain.sfeViewOnly"> {{ vari[0].COMPLETE_ALL }}</button>
+            <button id="completeParialButton" class="btn btn-md btn-sm btn-primary" [disabled]="domain.disableWOButtons || domain.readonlyOpSteps || domain.readonlyGroupOpStep || domain.completionDisabled || domain.customElementsUpdated || domain.isMultipleOperationStepSelected" (click)="completions(false)" [hidden]="!completionsVisible || domain.sfeViewOnly"> {{ vari[0].COMPLETE_PARTIAL }}</button>
+            <button id="shopDataButton" class="btn btn-md btn-sm btn-primary" [disabled]="(domain.disableTraceabilityAndShopData && domain.selectedWorkOrderData.workOrderStatus != 'CMP') || domain.selectedWorkOrderData.workOrderStatus == 'CLS' || domain.readonlyOpSteps || domain.readonlyGroupOpStep || domain.shopDataDisabled || domain.isMultipleOperationStepSelected" (click)="shopData()"> {{ vari[0].SHOP_DATA }}</button>
+            <button id="assetUsageButton" class="btn btn-md btn-sm btn-primary" [disabled]="domain.disableWOButtons || domain.readonlyOpSteps || domain.readonlyGroupOpStep || domain.shopDataDisabled || domain.currentOperationInfo.operation.launchExternalType !== 'N' || domain.isMultipleOperationStepSelected" (click)="assetUsage()"> {{getVariMessage('ASSET_USAGE')}}</button>
+            <button id="traceabilityButton" class="btn btn-md btn-sm btn-primary" [disabled]="domain.disableTraceabilityAndShopData || domain.readonlyOpSteps || domain.readonlyGroupOpStep || domain.shopDataDisabled || domain.isMultipleOperationStepSelected" (click)="checkTraceability()"> {{getVariMessage('TRACEABILITY')}}</button>
+            <button id="serialNumberButton" class="btn btn-md btn-sm btn-primary" [disabled]="domain.serialNumbersDisabled || domain.readonlyOpSteps || domain.readonlyGroupOpStep || domain.isMultipleOperationStepSelected" (click)="openSerialNumbersModal()"> {{ vari[0].SERIAL_NUMBERS }}</button>
             <!-- for witness, remove operationStatus== 'S' if not needed-->
             <button id="witnessButton" class="btn btn-md btn-sm btn-primary" [disabled]="!domain.selectedWorkOrderData || domain.readonlyOpSteps || domain.readonlyGroupOpStep || !domain.selectedWorkOrderData.workOrder || domain.currentOperationInfo.woOperationStepRecord.reqSfeWitness =='N' || domain.currentOperationInfo.woOperationStepRecord.reqSfeWitness == 'null' || domain.isMultipleOperationStepSelected" [hidden]="userData.businessUnitObj.activateOpWitness != 'T'" (click)="addWitness()"> {{ vari[0].WITNESS }}</button>
             <button id="batchManagementButton" class="btn btn-md btn-sm btn-primary" [disabled]="disableGroupManagement() || domain.readonlyOpSteps || domain.isMultipleOperationStepSelected"  (click)="groupManagementClicked()" [hidden]="userData.businessUnitObj.activateWoGroupProcessing != 'T'"> {{ vari[0].GROUP_MANAGEMENT }}</button>
@@ -312,10 +301,10 @@
                     [hidden]="userData.businessUnitObj.activateTimeCharging == 'F' || (userData.businessUnitObj.allowMultiTime != 'T' && userData.businessUnitObj.allowClockMultipleOp != 'T')"  
                     *ngIf="!domain.sfeViewOnly" 
                     attr.title="{{domain.sfeClockState && domain.sfeClockState.transactType == 'I' ? vari[0].CLOCK_OFF : vari[0].CLOCK_ON}}"
-                    (click)="initiateMultiClock()"> <span class="glyphicon glyphicon-time"></button>
-                <button id="clockOffButton" class="btn btn-md btn-sm btn-primary " [hidden]="userData.businessUnitObj.activateTimeCharging == 'F'|| userData.businessUnitObj.allowMultiTime == 'T' ||  userData.businessUnitObj.allowClockMultipleOp == 'T' || !domain.sfeClockState || domain.sfeClockState.transactType == 'O'" *ngIf="!domain.sfeViewOnly" attr.title="{{vari[0].CLOCK_OFF}}" (click)="initiateClockOff()" [disabled]="!domain.userHasSkill || preventNonHostStepLaborCharging() || domain.isMultipleOperationStepSelected"> <span class="glyphicon glyphicon-time"></button>
+                    (click)="initiateMultiClock()"> <span class="glyphicon glyphicon-time"></span></button>
+                <button id="clockOffButton" class="btn btn-md btn-sm btn-primary " [hidden]="userData.businessUnitObj.activateTimeCharging == 'F'|| userData.businessUnitObj.allowMultiTime == 'T' ||  userData.businessUnitObj.allowClockMultipleOp == 'T' || !domain.sfeClockState || domain.sfeClockState.transactType == 'O'" *ngIf="!domain.sfeViewOnly" attr.title="{{vari[0].CLOCK_OFF}}" (click)="initiateClockOff()" [disabled]="!domain.userHasSkill || preventNonHostStepLaborCharging() || domain.isMultipleOperationStepSelected"> <span class="glyphicon glyphicon-time"></span></button>
                 <button id="clockOnButton" class="btn btn-md btn-sm btn-default " [disabled]="domain.originalOperationGridData.length < 1 || domain.disableWOButtons || !domain.userHasSkill || domain.readonlyOpSteps || domain.readonlyGroupOpStep || preventNonHostStepLaborCharging() || domain.isMultipleOperationStepSelected" [hidden]="userData.businessUnitObj.activateTimeCharging == 'F'|| userData.businessUnitObj.allowMultiTime == 'T' ||  userData.businessUnitObj.allowClockMultipleOp == 'T' || (domain.sfeClockState && domain.sfeClockState.transactType != 'O')"  *ngIf="!domain.sfeViewOnly" attr.title="{{vari[0].CLOCK_ON}}" (click)="initiateClockOn()"> <span class="glyphicon glyphicon-time"></button>
-                <button id="viewTimeButton" class="btn btn-md btn-sm btn-primary" [hidden]="userData.businessUnitObj.activateTimeCharging == 'F'" [disabled]="viewTimeDisabled || domain.isMultipleOperationStepSelected" (click)="getViewTimeData()"> {{ vari[0].VIEW_TIME }}</button>
+                <button id="viewTimeButton" class="btn btn-md btn-sm btn-primary" [hidden]="userData.businessUnitObj.activateTimeCharging == 'F'" [disabled]="domain.viewTimeDisabled || domain.isMultipleOperationStepSelected" (click)="getViewTimeData()"> {{ vari[0].VIEW_TIME }}</button>
                 <button class="btn btn-md btn-sm btn-default" attr.title="{{vari[0].LEGEND}}" (click)="openLegendModal()"> <span class="glyphicon glyphicon-list-alt"></span> </button>
                 <button class="btn btn-md btn-sm btn-default" attr.title="{{vari[0].FULLSCREEN}}" (click)="fullScreenModal()"> <span class="glyphicon glyphicon-fullscreen"></span></button>
                 <input id="barCodeInput" type="text" size="1" (keydown)="barCodeInputChanged($event)" [(ngModel)]="barCodeInput" autofocus />
@@ -332,8 +321,8 @@
         </div> -->
     </div>
     <!--TODO: Migration: Add splitter related code-->
-    <tip-splitter orientation="horizontal" pagescope="vm" id="ShopFloorSplitter" after-drag="afterSplitterDrag()">
-        <tip-pane min-size="10">
+    <!-- <tip-splitter orientation="horizontal" pagescope="vm" id="ShopFloorSplitter" after-drag="afterSplitterDrag()">
+        <tip-pane min-size="10"> -->
             <div id="operationQuickView" style="height:100%;z-index: 1;overflow-x: hidden;transition: 0.5s;">
                 <div class="col-sm-12" style="padding-right: 0px; padding-left: 0px">
                     <tip-grid-angular #sfeOperationQuickGrid
@@ -346,11 +335,11 @@
                     </tip-grid-angular>
                 </div>
             </div>
-        </tip-pane>
+        <!-- </tip-pane>
         <tip-pane min-size="10">
             <ui-view></ui-view>
         </tip-pane>
-    </tip-splitter>
+    </tip-splitter> -->
     
     <!-- Warning Modal -->
     <div class="modal3" id="warningModalParent" tabindex="-1" role="dialog" data-backdrop="static">
@@ -373,20 +362,6 @@
                 </div>
                 <div class="modal-footer">
                     <button type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK }}"><div class="fixed-length" style="width: 30px;">{{vari[0].OK }}</div></button>
-                </div>
-            </div>
-        </div>
-    </div>
-    <!-- Warning Open NC Modal -->
-    <div class="modal" id="openNcWarningModal" tabindex="-1" role="dialog" data-backdrop="static">
-        <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
-            <div class="modal-content">
-                <div class="modal-body">
-                    <span>{{ warningMessage  }}</span>
-                </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-sm btn-primary" (click)="openNcWarningModalClickNo()">{{vari[0].NO}}</button>
-                    <button type="button" class="btn btn-sm btn-primary" (click)="openNcWarningModalClickYes()">{{vari[0].YES}}</button>
                 </div>
             </div>
         </div>
@@ -437,7 +412,7 @@
                         </div>
                         <div class="col-sm-3">
                             <input type="text" id="loginIdInput" [(ngModel)]="supervisorLoginId" class="form-control" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].LOGIN_ID, 'Login_ID', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:6')">
-                            <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" (click)="viewInfoDrilldown(supervisorLoginId, vari[0].LOGIN_ID, enums.INFO_DRILLDOWN_TYPE.ASSIGNTO)"><i class="glyphicon glyphicon-info-sign"></i></span>
+                            <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" (click)="viewInfoDrilldown(supervisorLoginId, vari[0].LOGIN_ID, 'ASSIGNTO')"><i class="glyphicon glyphicon-info-sign"></i></span>
                         </div>
                         <div class="col-sm-2">
                             <label >{{ vari[0].PASSWORD }}</label>
@@ -448,13 +423,13 @@
                     </div>
                     <div class="row margin-btn-rows">
                         <div class=" col-sm-offset-9 col-sm-2">
-                            <button type="button" id="authenticateSupervisor" class="btn btn-sm btn-primary" (click)="validateSupervisor(vm, true)">{{vari[0].AUTHENTICATE }}</button>
+                            <button type="button" id="authenticateSupervisor" class="btn btn-sm btn-primary" (click)="validateSupervisor(true)">{{vari[0].AUTHENTICATE }}</button>
                         </div>
                     </div>
                     <div class="row margin-btn-rows">
                         <div class="slimAttachmentBar col-md-12 col-sm-12" id="overrideCommentsArea" >
                             <label class="wrap-lablel" style="width:80px;" attr.title="{{vari[0].OVERRIDE_COMMENTS}}">{{vari[0].OVERRIDE_COMMENTS}}</label><span class="required">*</span>
-                            <textarea  class="form-control" rows="6" [(ngModel)]="overrideComments" [disabled]="!supervisorAuthenticateSuccess" (ngModelChange)="updateResultText()" [ngClass]="{'required-field': drawRedBorder}"></textarea>
+                            <textarea  class="form-control" rows="6" [(ngModel)]="overrideComments" [disabled]="!supervisorAuthenticateSuccess" [ngClass]="{'required-field': drawRedBorder}"></textarea>
                             <tip-attachment-bar #skillLevelResultAttachment
                                 class="dropdown"
                                 [vari]="vari"
@@ -490,7 +465,7 @@
                         </div>
                         <div class="col-sm-3">
                             <input type="text" id="loginIdInput" [(ngModel)]="supervisorLoginId" class="form-control" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].LOGIN_ID, 'Login_ID', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:6')">
-                            <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" (click)="viewInfoDrilldown(supervisorLoginId, vari[0].LOGIN_ID, enums.INFO_DRILLDOWN_TYPE.ASSIGNTO)"><i class="glyphicon glyphicon-info-sign"></i></span>
+                            <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" (click)="viewInfoDrilldown(supervisorLoginId, vari[0].LOGIN_ID, 'ASSIGNTO')"><i class="glyphicon glyphicon-info-sign"></i></span>
                         </div>
                         <div class="col-sm-2">
                             <label >{{ vari[0].PASSWORD }}</label>
@@ -501,7 +476,7 @@
                     </div>
                     <div class="row margin-btn-rows">
                         <div class=" col-sm-offset-9 col-sm-2">
-                            <button type="button" id="authenticateSupervisor" class="btn btn-sm btn-primary" (click)="validateSupervisor(vm, true)">{{vari[0].AUTHENTICATE }}</button>
+                            <button type="button" id="authenticateSupervisor" class="btn btn-sm btn-primary" (click)="validateSupervisor(true)">{{vari[0].AUTHENTICATE }}</button>
                         </div>
                     </div>
                     <div class="row margin-btn-rows">
@@ -810,8 +785,8 @@
                         </div>
                         <label class="wrap-lablel" style="font-size: large;" attr.title="{{vari[0].OPERATION_LEVEL_DATA}}">{{vari[0].OPERATION_LEVEL_DATA}}</label>
                         <hr style="margin-top: 0px;"/>
-                        <div class="col-xs-12 col-sm-12 col-md-12">
-                            <div class="form-group {{element.width}}" [ngClass]="{'col-xs-12 col-sm-6 col-md-4': element.width == null && element.elementType != 'customDataCalculation', 'col-xs-12 col-sm-12 col-md-12' : element.elementType === 'customDataCalculation'}" *ngFor="element of customDataCaptureView" *ngIf="enableCustomDataCapture">
+                        <div class="col-xs-12 col-sm-12 col-md-12" *ngIf="enableCustomDataCapture">
+                            <div class="form-group {{element.width}}" [ngClass]="{'col-xs-12 col-sm-6 col-md-4': element.width == null && element.elementType != 'customDataCalculation', 'col-xs-12 col-sm-12 col-md-12' : element.elementType === 'customDataCalculation'}" *ngFor="element of customDataCaptureView">
                                 <!--Making data segments readonly based on selected batch-->
                                 <a [hidden] = "true">{{setElementReadOnly(element)}}</a>
                                 <div>
@@ -1074,7 +1049,7 @@
                         <div class="col-xs-12 col-sm-12 col-md-12">
                             <div class="row">
                                 <div class="col-sm-12" id="resultInstructionsContainer">
-                                    <textarea [readOnly]="isOperationNotesReadOnly()" id="instructionsMemo" style="height: 400px" [(ngModel)]="domain.operationNotes.text" (ngModelChange) = "operationNotesUpdated()" class="form-control textarea-smaller" (blur)="tabSaved = false" rows="3"></textarea>
+                                    <textarea [readOnly]="isOperationNotesReadOnly()" id="instructionsMemo" style="height: 400px" [(ngModel)]="domain.operationNotes.text" (ngModelChange) = "operationNotesUpdated()" class="form-control textarea-smaller" (blur)="domain.tabSaved = false" rows="3"></textarea>
                                 </div>
                             </div>
                             <div class="row">
@@ -1100,13 +1075,13 @@
                             </div>
                             <div class="col-md-4 col-sm-4" style="padding-top: 30px;">
                                 <div class="hidden-xs" style="display: inline-block;" attr.title="{{vari[0].ACTION_ITEM_NUMBER}}">{{vari[0].ACTION_ITEM_NUMBER}} : &nbsp;</div>
-                                <div class="blue-text" style="max-width: 8em; display: inline-block;" attr.title="{{actionItemNumber}}">{{selectedActionItem.actionItemNumber}}</div>
+                                <div class="blue-text" style="max-width: 8em; display: inline-block;" attr.title="actionItemNumber">{{selectedActionItem.actionItemNumber}}</div>
                                 <div class="hidden-xs" style="display: inline-block;">&ensp;|&ensp;</div>
                                 <div class="hidden-xs" style="display: inline-block;" attr.title="{{vari[0].STATUS}}">{{vari[0].STATUS}} : &nbsp;</div>
-                                <div class="blue-text" style="max-width: 1em; display: inline-block;" attr.title="{{vari[0][status]}}">{{selectedActionItem.status}}</div>
+                                <div class="blue-text" style="max-width: 1em; display: inline-block;" attr.title="{{vari[0]['status']}}">{{selectedActionItem.status}}</div>
                                 <div class="hidden-xs" style="display: inline-block;">&ensp;|&ensp;</div>
                                 <div class="hidden-xs" style="display: inline-block;" attr.title="{{vari[0].ASSIGNED_TO}}">{{vari[0].ASSIGNED_TO}} : &nbsp;</div>
-                                <div class="blue-text" style="max-width: 8em; display: inline-block;" attr.title="{{assignedTo}}">{{selectedActionItem.assignedTo}}</div>
+                                <div class="blue-text" style="max-width: 8em; display: inline-block;" attr.title="assignedTo">{{selectedActionItem.assignedTo}}</div>
                             </div>
                             <div class="col-md-4 col-sm-4" style="margin-top: 20px;">
                                 <div class="pull-right">
@@ -1165,7 +1140,7 @@
                                     </tip-grid-angular>
                                 </div>
                             </div>
-                            <div id="actionItemFormView" class="actionItemTabContent tabcontent white-bk" style="display: none;" (keyup)="">
+                            <div id="actionItemFormView" class="actionItemTabContent tabcontent white-bk" style="display: none;">
                                 <div class=" white-bk" style="padding:20px">
                                     <div class="row">
                                         <div class="col-md-8">
@@ -1235,7 +1210,7 @@
                                                 <div class="row">
                                                     <div class="col-md-12">
                                                         <input type="text" class="form-control input-sm" [(ngModel)]="selectedActionItem.author" readonly/>
-                                                        <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" (click)="viewInfoDrilldown(selectedActionItem.author, vari[0].AUTHOR, enums.INFO_DRILLDOWN_TYPE.ASSIGNTO)"><i class="glyphicon glyphicon-info-sign"></i></span>
+                                                        <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" (click)="viewInfoDrilldown(selectedActionItem.author, vari[0].AUTHOR, 'ASSIGNTO')"><i class="glyphicon glyphicon-info-sign"></i></span>
                                                     </div>
                                                 </div>
                                             </div>
@@ -1246,7 +1221,7 @@
                                                 <div class="row">
                                                     <div class="col-md-12">
                                                         <input type="text" class="form-control input-sm" [(ngModel)]="selectedActionItem.resolvedBy" readonly/>
-                                                        <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" (click)="viewInfoDrilldown(selectedActionItem.resolvedBy, vari[0].RESOLVED_BY, enums.INFO_DRILLDOWN_TYPE.ASSIGNTO)"><i class="glyphicon glyphicon-info-sign"></i></span>
+                                                        <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" (click)="viewInfoDrilldown(selectedActionItem.resolvedBy, vari[0].RESOLVED_BY, 'ASSIGNTO')"><i class="glyphicon glyphicon-info-sign"></i></span>
                                                     </div>
                                                 </div>
                                             </div>
@@ -1277,7 +1252,6 @@
                                                 [vari]="vari"
                                                 [(settings)]="actionItemAttachSettings"
                                                 (saveAttachmentGrp)="actionItemAttachmentSaveEvent($event, 'actionItemAttachmentGrp' )"
-                                                [disabled]="!canEditActionItem()"
                                             ></tip-attachment-bar>
                                         </div>
                                     </div>
@@ -1299,7 +1273,6 @@
                                                 [vari]="vari"
                                                 [(settings)]="resolutionAttachSettings"
                                                 (saveAttachmentGrp)="actionItemAttachmentSaveEvent($event, 'resolutionAttachmentGrp' )"
-                                                [disabled]="!canEditActionItem()"
                                             ></tip-attachment-bar>
                                         </div>
                                     </div>
@@ -1316,7 +1289,7 @@
                                                 <div class="row">
                                                     <div class="col-md-12">
                                                         <input type="text" class="form-control input-sm" [(ngModel)]="selectedActionItem.revisedBy" readonly/>
-                                                        <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" (click)="viewInfoDrilldown(selectedActionItem.revisedBy, vari[0].REVISED_BY, enums.INFO_DRILLDOWN_TYPE.ASSIGNTO)"><i class="glyphicon glyphicon-info-sign"></i></span>
+                                                        <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" (click)="viewInfoDrilldown(selectedActionItem.revisedBy, vari[0].REVISED_BY, 'ASSIGNTO')"><i class="glyphicon glyphicon-info-sign"></i></span>
                                                     </div>
                                                 </div>
                                             </div>
@@ -1356,7 +1329,7 @@
                                 [gridContainer]="actionItemHistoryListGridContainer" 
                                 [gridConfig]="actionItemHistoryListGridConfig"
                                 [results]="actionItemHistoryList" 
-                                [stateGenericName]="actionItemHistoryListGenericName" 
+                                [stateGenericName]="actionItemHistoryListGridGenericName" 
                                 [gridHelper]="actionItemHistoryListGridHelper"
                                 [lang]="vari[0]">
                             </tip-grid-angular>
@@ -1501,7 +1474,7 @@
                 </div>
                 <div class="modal-footer">
                     <button type="button" class="btn btn-sm btn-default" data-dismiss="modal" (click)="serialNumberCompletionModalClickCancel()">{{vari[0].CANCEL}}</button>
-                    <button type="button" [disabled]="assignedSerialNumbers.length < 1" class="btn btn-sm btn-primary" data-dismiss="modal" (click)="callAllocateSerialNumbers()">{{vari[0].OK}}</button>
+                    <button type="button" [disabled]="domain.assignedSerialNumbers.length < 1" class="btn btn-sm btn-primary" data-dismiss="modal" (click)="callAllocateSerialNumbers()">{{vari[0].OK}}</button>
                 </div>
             </div>
         </div>
@@ -1788,7 +1761,7 @@
                                     </div>
                                 </div>
                             </div>
-                            <div *ngIf="hasWitnessIframe" [hidden]="witnessAuthenticated">
+                            <div [hidden]="witnessAuthenticated">
                                 <iframe><p>remove this line for the real iframe</p>
                                     <!-- THIS IS AN IFRAME PLACEHOLDER..-->
                                     <p>Your browser does not support iframes.</p>
@@ -1809,14 +1782,13 @@
                             <div class="slimAttachmentBar col-md-12 col-sm-12" id="witnessCommentsArea" >
                                 <span>
                                 <label class="wrap-lablel" style="width:80px;" attr.title="{{vari[0].WITNESS_COMMENTS}}" >{{vari[0].WITNESS_COMMENTS}}</label>
-                                    <label [disabled]="!witnessAuthenticated" (click)="openZoomMemoFindForm(witnessCommentsTextElement)" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);line-height: 20px" class="form-control-feedback glyphicon glyphicon-fullscreen"></label>
+                                    <label [hidden]="!witnessAuthenticated" (click)="openZoomMemoFindForm(witnessCommentsTextElement)" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);line-height: 20px" class="form-control-feedback glyphicon glyphicon-fullscreen"></label>
                                 </span><span class="required">*</span>
                                 <textarea class="form-control form-control-static" rows="3" [(ngModel)]="witnessComments" [disabled]="!witnessAuthenticated"></textarea>
                                 <tip-attachment-bar #witnessCommentAttachment
                                     class="dropup"
                                     [vari]="vari"
                                     [(settings)]="witnessCommentAttachSettings"
-                                    (saveAttachmentGrp)="saveWitnessCommentAttachments($event)"
                                 ></tip-attachment-bar>
                             </div>
                         </div>
@@ -1856,7 +1828,7 @@
                             <div class="slimAttachmentBar col-md-12 col-sm-12" id="witnessHistCommentsArea" >
                                 <span>
                                 <label class="wrap-lablel" style="width:80px;" attr.title="{{vari[0].WITNESS_COMMENTS}}" >{{vari[0].WITNESS_COMMENTS}}</label>
-                                    <label [disabled]="true" (click)="openZoomMemoFindForm(witnessHistCommentsTextElement)" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);line-height: 20px" class="form-control-feedback glyphicon glyphicon-fullscreen"></label>
+                                    <label [hidden]="true" (click)="openZoomMemoFindForm(witnessHistCommentsTextElement)" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);line-height: 20px" class="form-control-feedback glyphicon glyphicon-fullscreen"></label>
                                 </span><span class="required">*</span>
                                 <textarea class="form-control form-control-static" rows="3" [(ngModel)]="witnessHistComments" [disabled]="true"></textarea>
                                 <tip-attachment-bar #witnessHistAttachment
@@ -1923,7 +1895,7 @@
                         <div class="col-sm-5">
                             <label>{{vari[0].UNASSIGNED}}</label>
                             <select style="width:100%" id="witnessUnassignedSerial" size="15" multiple >
-                                <option *ngFor="options of nonWitnessSerialNumbers" [value]="{{options}}">{{options}}</option>
+                                <option *ngFor="options of nonWitnessSerialNumbers" [value]="options">{{options}}</option>
                             </select>
                         </div>
                         <div class="col-sm-2 text-center" style="margin-top: 100px">
@@ -1943,7 +1915,7 @@
                         <div class="col-sm-5">
                             <label >{{vari[0].ASSIGNED}}</label>
                             <select style="width:100%" id="witnessAssignedSerial" size="15" multiple>
-                                <option *ngFor="let options of witnessSerialNumbers" [value]="{{options}}">{{options}}</option>
+                                <option *ngFor="let options of witnessSerialNumbers" [value]="options">{{options}}</option>
                             </select>
     
                         </div>
@@ -1969,7 +1941,7 @@
                     <span>{{ warningMessage  }}</span>
                 </div>
                 <div class="modal-footer">
-                    <button type="button" class="btn btn-sm btn-primary" data-dismiss="modal" (click)="clearWarningMessage()">{{vari[0].OK}}</button>
+                    <button type="button" class="btn btn-sm btn-primary" data-dismiss="modal">{{vari[0].OK}}</button>
                 </div>
             </div>
         </div>
@@ -2735,7 +2707,7 @@
                             <label id="shelfLifeExpiration">{{vari[0].SHELF_LIFE_EXPIRATION}}</label>
                         </div>
                         <div class="col-md-8">
-                            <input class="form-control" [disabled]="true" type="text" [(ngModel)]="dateToFrmtDate(tempInventoryItemData.shelfLifeExpirationDate)" id="shelfLifeExpirationDate">
+                            <input class="form-control" [disabled]="true" type="text" [value]="dateToFrmtDate(tempInventoryItemData.shelfLifeExpirationDate)" id="shelfLifeExpirationDate">
                         </div>
                     </div>
                     <div class="row" style="padding-top: 5px;">
@@ -2743,7 +2715,7 @@
                             <label id="shelfLifeWIPExpiration">{{vari[0].SHELF_LIFE_WIP_EXPIRATION}}</label>
                         </div>
                         <div class="col-md-8">
-                            <input class="form-control" [disabled]="true" type="text" [(ngModel)]="dateToFrmtDateDetailed(tempInventoryItemData.shelfLifeWipExpirationDate)" id="shelfLifeWIPExpirationDate">
+                            <input class="form-control" [disabled]="true" type="text" [value]="dateToFrmtDateDetailed(tempInventoryItemData.shelfLifeWipExpirationDate)" id="shelfLifeWIPExpirationDate">
                         </div>
                     </div>
                     <div class="row" style="padding-top: 5px;">
@@ -2753,9 +2725,8 @@
                         <div class="col-md-8">
                             <!--TODO: Migration: step property in tipDateField-->
                             <tip-date-field 
-                                inputId="{{element.id}}+'input1'"
                                 type="datetime"
-                                [attr.title]="dateToFrmtDateDetailedCorrectHours(element.dataSource[element.bindValue2])"
+                                [attr.title]="vari[0].DATE_CONTAINER_OPENED"
                                 max="2999-12-31 11:59 PM"
                                 min="1753-01-01 12:00 AM"
                                 [(value)]="tempInventoryItemData.dateContainerOpened"
@@ -2906,7 +2877,7 @@
                 </div> 
                 <div class="modal-footer">
                     <button type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal" (click)="timeLapseNonSerializedBatchSelectPromptClickOk()" [disabled]="!domain.currentSelectedTimeLapseBatchRecord">{{vari[0].OK}}</button>
-                    <button type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal" (click)="timeLapseNonSerializedBatchSelectPromptClickCancel()">{{vari[0].CANCEL}}</button>
+                    <button type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal">{{vari[0].CANCEL}}</button>
                 </div>
             </div>
         </div>
@@ -3006,7 +2977,7 @@
                 </div> 
                 <div class="modal-footer">
                     <button type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal" (click)="timeLapseNonSerializedBatchSelectPromptClickOk()" [disabled]="!domain.currentSelectedTimeLapseBatchRecord">{{vari[0].OK}}</button>
-                    <button type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal" (click)="timeLapseNonSerializedBatchSelectPromptClickCancel()">{{vari[0].CANCEL}}</button>
+                    <button type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal">{{vari[0].CANCEL}}</button>
                 </div>
             </div>
         </div>
@@ -3053,7 +3024,7 @@
                 </div>
                 <div class="modal-footer">
                     <button type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal" (click)="timeLapseSerializedBatchSelectPromptClickOk()" [disabled]="!domain.currentSelectedTimeLapseBatchRecords || domain.currentSelectedTimeLapseBatchRecords.length == 0">{{vari[0].OK}}</button>
-                    <button type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal" (click)="timeLapseSerializedBatchSelectPromptClickCancel()">{{vari[0].CANCEL}}</button>
+                    <button type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal">{{vari[0].CANCEL}}</button>
                 </div>
             </div>
         </div>
@@ -3284,6 +3255,15 @@
                                 [results]="tcLowerLevelList" 
                                 [stateGenericName]="tcLowerLevelConfigGenericName" 
                                 [gridHelper]="tcLowerLevelGridHelper"
+                                [templates]="[
+                                    {
+                                        templateName: 'inventoryItemNumberViewTemplate',
+                                        template: inventoryItemNumberViewTemplate
+                                    },
+                                    {
+                                        templateName: 'inventoryItemNumberEditTemplate',
+                                        template: inventoryItemNumberEditTemplate
+                                    }]"
                                 [lang]="vari[0]">
                             </tip-grid-angular>
                         </div>
@@ -3348,7 +3328,7 @@
                 <div class="modal-footer">
                     <div class="row">
                         <div class="col-md-4">
-                            <button type="button" class="btn btn-sm btn-primary" [disabled]="!domain.allowGroupManagementOperation || disableCreateNewGroup()" (click)="openGroupCreationOptionPrompt()">{{vari[0].CREATE_NEW_GROUP}}</button>
+                            <button type="button" class="btn btn-sm btn-primary" [disabled]="!domain.allowGroupManagementOperation" (click)="openGroupCreationOptionPrompt()">{{vari[0].CREATE_NEW_GROUP}}</button>
                         </div>
                         <div class="col-md-4">
                             <button type="button" class="btn btn-sm btn-primary" (click)="viewExistingGroups()">{{vari[0].VIEW_EXISTING_GROUPS}}</button>
@@ -3464,7 +3444,7 @@
                         [disabled]="!domain.selectedGroupManagementWoTabListingRow.startLoginId || !disableSetWorkingQuantity() || domain.serializedGroup" 
                         [hidden]="userData.businessUnitObj.allowClockMultipleOp != 'T' || !inGroupManagementWoTab"
                         attr.title="{{vari[0].CLOCK_ON}}"
-                        (click)="initiateClockFromGroupManagement()"> <span class="glyphicon glyphicon-time"></button>
+                        (click)="initiateClockFromGroupManagement()"> <span class="glyphicon glyphicon-time"></span></button>
                         <button type="button" class="btn btn-default" attr.title="{{vari[0].CANCEL}}" data-dismiss="modal" (click)="groupManagementCancelClicked()">{{vari[0].CANCEL}}</button>
                         <button type="button" class="btn btn-default" attr.title="{{vari[0].OK}}" (click)="groupManagementOkClick()">{{vari[0].OK}}</button>
                         <button class="btn btn-md btn-sm btn-default" attr.title="{{vari[0].FULLSCREEN}}" (click)="toggleBetweenFullScreenAndModal()"> <span class="glyphicon glyphicon-fullscreen"></span></button>
@@ -3673,7 +3653,11 @@
                     <div class="row margin-btn-rows">
                         <div class="slimAttachmentBar col-md-12 col-sm-12">
                             <textarea  class="form-control" rows="15" [(ngModel)]="groupNoteText" (ngModelChange)="groupTextModified()" [disabled]="!domain.allowGroupManagementOperation"></textarea>
-                            <attachmentbar class="dropup" settings="groupNoteAttachSettings" save-parent="saveGroupNoteAttachment(attachmentGrp)"></attachmentbar>
+                            <tip-attachment-bar #groupNoteAttachment
+                                [vari]="vari"
+                                [(settings)]="groupNoteAttachSettings"
+                                (saveAttachmentGrp)="saveGroupNoteAttachment($event)"
+                            ></tip-attachment-bar>
                         </div>
                     </div>
                 </div>
@@ -3831,4 +3815,25 @@
     [showCCLoginFld]="domain.reassignFindFormSettings.showCCLoginFld"
     (onReassign)="domain.reassignNc($event)"
     [parentScope]="domain.reassignFindFormSettings.thisContext"></tip-reassignee-find-form>
+
+    <ng-template #inventoryItemNumberViewTemplate let-options="options">
+        <div class="cell-findform-editbox" [ngClass]="{'tip-required-traceability-blue-background': options.data.traceByInventoryItemNumber == 'T'}">
+            {{options.value}}
+            <i *ngIf="options.data.businessUnit == userData.businessUnit && !sendWoMaterialTransactToOracle" class="fa fa-ellipsis-v absolute-icon-middle-right"
+                (click)="openItemNumberFindForm(options.rowIndex)"></i>
+        </div>
+    </ng-template>
+    
+    <ng-template #inventoryItemNumberEditTemplate let-options="options" class="cell-findform-editbox">
+        <div class="cell-findform-editbox">
+            <dx-text-box [value]="options.data.inventoryItemNumber"
+                [inputAttr]="{'style': 'text-transform: uppercase'}" (onValueChanged)="inventoryItemNumberChanged($event)">
+            </dx-text-box>
+            <i *ngIf="options.data.businessUnit == userData.businessUnit && !sendWoMaterialTransactToOracle" class="fa fa-ellipsis-v absolute-icon-middle-right"
+                (click)="openItemNumberFindForm(options.rowIndex)"></i>
+        </div>
+    </ng-template>
+
+    <tip-info-drill-down [lang]="vari[0]"></tip-info-drill-down>
+    <tip-download-file [vari]="vari"></tip-download-file>
     

@@ -41,7 +41,7 @@ export class GridComponent implements OnInit{
     }
   }
 
-  static getGridDefaultConfig<T> (gridContainer: string, showRecordNum?: boolean) {
+  static getGridDefaultConfig<T> (gridContainer?: string, showRecordNum?: boolean) {
     const config: TipGridConfig<T> = {
         "columns": [],
         "allowColumnReordering": true,

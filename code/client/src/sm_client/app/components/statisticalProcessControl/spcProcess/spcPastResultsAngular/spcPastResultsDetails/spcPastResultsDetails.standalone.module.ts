@@ -1,0 +1,29 @@
+// // // LINT_TAG 77D7F45513638F9DE99691799C97D7CDF9D4B57C1BE8BC47601B572E386D7B2E
+
+// import { CommonModule } from "@angular/common";
+// import { NgModule } from "@angular/core";
+// import { FormsModule } from "@angular/forms";
+// import { UIRouterModule } from "@uirouter/angular";
+
+// import { GridModule } from "../../../../tipBasicComponents/grid/grid.module";
+// import { SpcPastResultsDetailsStandaloneComponent } from "./spcPastResultsDetailsStandalone.component";
+
+// @NgModule({
+//     imports: [
+//       CommonModule,
+//       FormsModule,
+//       GridModule,
+//       UIRouterModule.forChild({
+//         states: [
+//             //spcPastResultsDetailsState
+//         ]
+//       }),
+//     ],
+//     declarations: [SpcPastResultsDetailsStandaloneComponent]
+//   })
+
+// class SpcPastResultsStandaloneModule { }
+
+// export { SpcPastResultsStandaloneModule };
+
+
