@@ -2411,6 +2411,22 @@ import { FmeActionHistoryListResponseDTO } from './dto/fmeActionHistoryListRespo
 import { FmeTaskPlanSaveRequestDTO } from './dto/fmeTaskPlanSaveRequestDTO.model';
 import { FmeSaveMemoRequestDTO } from './dto/fmeSaveMemoRequestDTO.model';
 import { FmeSaveMemoResponseDTO } from './dto/fmeSaveMemoResponseDTO.model';
+import { RskApprovalCommentsAttachRequestDTO } from './dto/rskApprovalCommentsAttachRequestDTO.model';
+import { RskApprovalCommentsAttachResponseDTO } from './dto/rskApprovalCommentsAttachResponseDTO.model';
+import { RskApprovalsCreateOrUpdateRequestDTO } from './dto/rskApprovalsCreateOrUpdateRequestDTO.model';
+import { RskApprovalsCreateOrUpdateResponseDTO } from './dto/rskApprovalsCreateOrUpdateResponseDTO.model';
+import { RskApprovalsListRequestDTO } from './dto/rskApprovalsListRequestDTO.model';
+import { RskApprovalsListResponseDTO } from './dto/rskApprovalsListResponseDTO.model';
+import { RskTaskPlanSaveRequestDTO } from './dto/rskTaskPlanSaveRequestDTO.model';
+import { RskApprovalListSaveRequestDTO } from './dto/rskApprovalListSaveRequestDTO.model';
+import { RskActionHistoryListRequestDTO } from './dto/rskActionHistoryListRequestDTO.model';
+import { RskActionHistoryListResponseDTO } from './dto/rskActionHistoryListResponseDTO.model';
+import { RskSubscriptionListRequestDTO } from './dto/rskSubscriptionListRequestDTO.model';
+import { RskSubscriptionListResponseDTO } from './dto/rskSubscriptionListResponseDTO.model';
+import { RskSubscriptionSaveUpdateRequestDTO } from './dto/rskSubscriptionSaveUpdateRequestDTO.model';
+import { RskSubscriptionSaveUpdateResponseDTO } from './dto/rskSubscriptionSaveUpdateResponseDTO.model';
+import { RskSubscriptionDeleteRequestDTO } from './dto/rskSubscriptionDeleteRequestDTO.model';
+import { RskListResponseDTO } from './dto/rskListResponseDTO.model';
 
 
 const HTTP = new WeakMap();
@@ -8381,6 +8397,10 @@ export class AngularDataService {
         return this.doPut<RiskManagementResponseDTO>('rsk/getRiskManagementData', params);
     }
 
+    queryRskList(params: QueryRequestDTO) {
+        return this.doPut<RskListResponseDTO>('rsk/queryRskList', params);
+    }
+
     getRskAuxiliaryData(params: BaseRequestDTO) {
         return this.doPut<RskAuxiliaryDataResponseDTO>('rsk/getRskAuxiliaryData', params);
     }
@@ -10147,6 +10167,42 @@ export class AngularDataService {
 
     updateSecGrpToNcTypeRel(params: SecGrpToNcTypeRelSaveRequestDTO) {
         return this.doPut<SecGrpToNcTypeRelResponseDTO>("securityGroup/ncTypeRel/update", params);
+    }
+
+     saveRskTaskPlans(params: RskTaskPlanSaveRequestDTO) {
+        return this.doPut<RskTaskPlanListResponseDTO>('rsk/saveRskTaskPlans', params);
+    }
+
+    getRskApprovalsList(params: RskApprovalsListRequestDTO) {
+        return this.doPut<RskApprovalsListResponseDTO>('rsk/getRskApprovalsList', params);
+    }
+
+    createOrUpdateRskApproval(params: RskApprovalsCreateOrUpdateRequestDTO) {
+        return this.doPut<RskApprovalsCreateOrUpdateResponseDTO>('rsk/createOrUpdateRskApproval', params);
+    }
+
+    updateRskApprovalCommentsAndAttach(params: RskApprovalCommentsAttachRequestDTO) {
+        return this.doPut<RskApprovalCommentsAttachResponseDTO>('rsk/updateRskApprovalCommentsAndAttach', params);
+    }
+
+    saveRskApprovalList(params: RskApprovalListSaveRequestDTO) {
+        return this.doPut<RskApprovalsListResponseDTO>('rsk/saveRskApprovalList', params);
+    }
+
+    getRskActionHistoryList(params: RskActionHistoryListRequestDTO) {
+        return this.doPut<RskActionHistoryListResponseDTO>('rsk/getRskActionHistoryList', params);
+    }
+
+    getRskSubscriptionList(params: RskSubscriptionListRequestDTO) {
+        return this.doPut<RskSubscriptionListResponseDTO>("subscription/getRskSubscriptionList", params);
+    }
+
+    updateSaveRskSubscriptionRelation(params: RskSubscriptionSaveUpdateRequestDTO) {
+        return this.doPut<RskSubscriptionSaveUpdateResponseDTO>("subscription/updateSaveRskSubscriptionRelation", params);
+    }
+
+    deleteRskSubscriptionRelation(params: RskSubscriptionDeleteRequestDTO) {
+        return this.doPut<BaseDTO>("subscription/deleteRskSubscriptionRelation", params);
     }
 
     getSecGrpToGtTypeRelList(params: SecGrpRelListRequestDTO) {

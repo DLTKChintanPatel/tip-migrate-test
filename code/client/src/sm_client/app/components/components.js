@@ -142,7 +142,6 @@ import temperatureControlledMaterial from './temperatureControlledMaterial/tempe
 import apqEscalation from './advProductQuality/apqAdministration/apqGeneral/apqEscalation/apqEscalation';
 // import ipSkipLot from './ipInspectAdministration/ipSkipLot/ipSkipLot';
 import './sfeDashboard/sfeDashboard';
-import rskType from './riskManagement/rskAdministration/rskModuleSetup/rskType/rskType';
 //import rskReports from './riskManagement/rskReports/rskReports';
 // import failureModeEffects from './failureModeEffects/failureModeEffects';
 // import fmeType from './failureModeEffects/fmeAdministration/moduleSetup/fmeType/fmeType';
@@ -308,7 +307,6 @@ export default angular.module('app.components', [
     //aqpReports.name,
     // apqEscalation.name,
     // ipSkipLot.name,
-    rskType.name,
     //rskReports.name,
     // ipSkipLot.name,
     // "app.datasegmentexport",

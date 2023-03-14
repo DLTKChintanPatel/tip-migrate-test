@@ -1,4 +1,4 @@
-// LINT_TAG 85794C45228F3DAD17441D3DA8C44822877810940DEF3E359C5BDC31F659755
+// LINT_TAG 85794C45228F3DAD17441D3DA8C44822877810940DEF3E3RSK59C5BDC31F659755
 'use strict';
 
 import { BasicDropdownElement } from "../../types/tipBasicTypes";
@@ -1291,8 +1291,17 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
     RI_COMMON_CRIT_LIST_GENERIC_NAME = "riCommonCriteriaListGenericName",
     RI_COMMON_CRITERIA_HISTORY_LIST_GRID_CONTAINER = "riCommonCriteriaHistListGridContainer",
     RI_COMMON_CRITERIA_HISTORY_LIST_GENERIC_NAME = "riCommonCriteriaHistListGenericName",
+    
 
-    // RSK Type List
+  // RSK Process
+  RISK_MANAGEMENT_LIST_GRID_CONTAINER = "rskListGridContainer",
+  RISK_MANAGEMENT_LIST_GRID_GENERIC_NAME = "rskListGridGenericName",
+  RISK_MANAGEMENT_PIVOT_CONTAINER = "riskManagementPivotContainer",
+  RISK_MANAGEMENT_PIVOT_GENERIC_NAME = "riskManagementPivotGenName",
+  //RSK Subscription Grid
+  RSK_SUBSCRIPTION_GRID_CONTAINER = "rskSubscriptionGridContainer",
+  RSK_SUBSCRIPTION_GRID_GENERIC_NAME = "rskSubscriptionGridGenericName",
+  // RSK Type List
   RSK_TYPE_LIST_GRID_CONTAINER = "rskTypeListGridContainer",
   RSK_TYPE_LIST_GRID_GENERIC_NAME = "rskTypeListGridGenericName",
 
@@ -1344,6 +1353,22 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   //Security Group Maintenance
   AC_SECURITY_GROUP_GRID_CONTAINER = "acSecurityGroupGridContainer",
   AC_SECURITY_GROUP_GRID_GENERIC_NAME = "acSecurityGroupList",
+
+  //RSK Task Plan Grid
+  RSK_TASK_PLAN_GRID_CONTAINER = "rskTaskPlanGridContainer",
+  RSK_TASK_PLAN_GRID_GENERIC_NAME = "rskTaskPlanGridGenericName",
+
+  //RSK Task Plan Records for CA Grid
+  RSK_TASK_PLAN_RECORDS_FOR_CA_GRID_CONTAINER = "rskTaskPlanForCaGridContainer",
+  RSK_TASK_PLAN_RECORDS_FOR_CA_GRID_GENERIC_NAME = "rskTaskPlanForCaGridGenericName",
+
+  // RSK Approvals
+  RSK_APPROVALS_GRID_CONTAINER = "rskApprovalsGridContainer",
+  RSK_APPROVALS_GRID_GENERIC_NAME = "rskApprovalsGridGenericName",
+  
+  // RSK Action History
+  RSK_ACTION_HISTORY_GRID_CONTAINER = "rskActionHistoryGridContainer",
+  RSK_ACTION_HISTORY_GENERIC_NAME = "rskActionHistoryGenericName",
 
   //TM > Class Scheduling
   TM_TRAINING_CLASS_LIST_GRID_CONTAINER = "tmTrainingClassListGridContainer",

@@ -1,7 +1,6 @@
-import { BaseInterface } from "./baseInterface.model";
-
-export interface RskRecord extends BaseInterface {
-    rsksn?: number
+import { DomainBase } from '../domain/domainBase.model';
+export interface RskRecord extends DomainBase {
+    rsksn?: number;
     rsknumber?: string;
     rskStatus?: string;
     rskWhoResp?: string;
