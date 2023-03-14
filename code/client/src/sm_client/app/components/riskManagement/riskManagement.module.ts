@@ -8,15 +8,39 @@ import { riskManagementState } from "./riskManagement.state";
 import { UIRouterModule } from "@uirouter/angular";
 import { RiskManagementComponent } from "./riskManagement.component";
 import { GridModule } from "../tipBasicComponents/grid/grid.module";
+import { RskListModule } from "./rsklist/rskList.module";
+import { DxHtmlEditorModule } from "devextreme-angular";
+import { TipAuditTrailModule } from "../tipProcessComponents/tip-audit-trail/tip-audit-trail.module";
+import { RskProcessingModule } from "./rskProcessing/rskProcessing.module";
+import { RskTaskPlanModule } from "./rskTaskPlan/rskTaskPlan.module";
+import { RskApprovalsModule } from "./rskApprovals/rskApprovals.module";
+import { RskClosureModule } from "./rskClosure/rskClosure.module";
+import { RskActionHistoryModule } from "./rskActionHistory/rskActionHistory.module";
+import { RskIdentificationModule } from "./rskIdentification/rskIdentification.module";
+import { ReassigneeFindFormModule } from "../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.module";
+import { FormsModule } from "@angular/forms";
+import { RskSubscriptionModule } from "./rskSubscription/rsk-subscription.module";
 
 @NgModule({
     imports: [
         CommonModule,
+        FormsModule,
         RskReportsModule,
         GridModule,
         TipInfoDrilldownModule,
         TipDownloadFileModule,
+        TipAuditTrailModule,
         DataSegmentFindFormModule,
+        ReassigneeFindFormModule,
+        DxHtmlEditorModule,
+        RskListModule,
+        RskIdentificationModule,
+        RskProcessingModule,
+        RskTaskPlanModule,
+        RskApprovalsModule,
+        RskClosureModule,
+        RskActionHistoryModule,
+        RskSubscriptionModule,
         UIRouterModule.forChild({
             states: [
               riskManagementState

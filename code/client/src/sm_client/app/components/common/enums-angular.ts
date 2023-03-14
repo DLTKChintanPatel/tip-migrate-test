@@ -1,4 +1,4 @@
-// LINT_TAG 85794C45228F3DAD17441D3DA8C44822877810940DEF3E359C5BDC31F659755
+// LINT_TAG 85794C45228F3DAD17441D3DA8C44822877810940DEF3E3RSK59C5BDC31F659755
 'use strict';
 
 import { BasicDropdownElement } from "../../types/tipBasicTypes";
@@ -30,7 +30,7 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
 
   // CH > Letter Type
   CH_LETTER_TYPE_LIST_GRID_CONTAINER = "chLetterTypeGridContainer",
-  CH_LETTER_TYPE_LIST_GRID_GENERIC_NAME = "chLetterTypeGridGenericName", 
+  CH_LETTER_TYPE_LIST_GRID_GENERIC_NAME = "chLetterTypeGridGenericName",
 
     // AC > Mass Doc Reassignment
     MASS_DOC_REASSIGNMENT_GRID_CONTAINER = "massDocReassignmentGridContainer",
@@ -75,7 +75,7 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
  //MD > Product Group
   PRODUCT_GROUP_LIST_GRID_CONTAINER = "productGroupGridContainer",
   PRODUCT_GROUP_LIST_GRID_GENERIC_NAME = "productGroupListGenericName",
-  
+
  // MD > Factory Code
   FACTORY_CODE_GRID_CONTAINER = 'factoryCodeGridContainer',
   FACTORY_CODE_GRID_GENERIC_NAME = 'factoryCodeGridGenericName',
@@ -140,7 +140,7 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   // AC > Export Classification
   EXPORT_CLASSIFICATION_LIST_GRID_CONTAINER = "CodeMaintenanceExportClassificationGridContainer",
   EXPORT_CLASSIFICATION_LIST_GENERIC_NAME = "CodeMaintenanceExportClassification",
-  
+
   // MD > Cause Code
   MD_CAUSE_CODE_LIST_GRID_CONTAINER = "mdCauseCodeGridContainer",
   MD_CAUSE_CODE_LIST_GENERIC_NAME = "mdCauseCodeGridGenericName",
@@ -153,7 +153,7 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
     TM_PERSONNEL_CLASS_LIST_GRID_CONTAINER = "tmPersonnelClassListGridContainer",
     TM_PERSONNEL_CLASS_LIST_GRID_GENERIC_NAME = "tmPersonnelClassListGridGenericName",
 
-  
+
   //AC > TM Personnel Type
   TM_PERSONNEL_TYPE_LIST_GRID_CONTAINER = 'tmPersonnelTypeListGridContainer',
   TM_PERSONNEL_TYPE_LIST_GRID_GENERIC_NAME = 'tmPersonnelTypeListGridContainerName',
@@ -186,7 +186,7 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
     AUDIT_OBJECTIVE_COMMENTS_GRID_CONTAINER = 'aocListGridContainer',
     AUDIT_OBJECTIVE_COMMENTS_GRID_GENERIC_NAME = 'aocListGridGenericName',
 
-  // FME > Detection Control 
+  // FME > Detection Control
   DETECTION_CONTROL_LIST_GRID_CONTAINER = "detectionControlListGridContainer",
   DETECTION_CONTROL_LIST_GENERIC_NAME = "detectionControlListGenericName",
 
@@ -202,9 +202,13 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
     PREVENTION_CONTROL_LIST_GRID_CONTAINER = 'preventionControlListGridContainer',
     PREVENTION_CONTROL_LIST_GENERIC_NAME = 'preventionControlListGenericName',
 
-   //FME Action Grid
-   FME_ACTION_HISTORY_GRID_CONTAINER = "fmeActionHistoryGridContainer",
-   FME_ACTION_HISTORY_GENERIC_NAME = "fmeActionHistoryGenericName",
+    // FME Approvals
+    FME_APPROVALS_GRID_CONTAINER = "fmeApprovalsGridContainer",
+    FME_APPROVALS_GRID_GENERIC_NAME = "fmeApprovalsGridGenericName",
+
+    // FME History Grid
+    FME_ACTION_HISTORY_GRID_CONTAINER = "fmeActionHistoryGridContainer",
+    FME_ACTION_HISTORY_GENERIC_NAME = "fmeActionHistoryGenericName",
 
     // CH -> Environment List Grid
     ENVIRONMENT_GRID_CONTAINER = 'environmentGridContainer',
@@ -274,7 +278,7 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
  //CM > Change Disposition grid
   CM_CHANGE_DISPOSITION_LIST_GRID_CONTAINER = 'cmChangeDispositionListGridContainer',
   CM_CHANGE_DISPOSITION_LIST_GENERIC_NAME = 'cmChangeDispositionListGenericName',
-  
+
   // GT > Asset Category
   ASSET_CATEGORY_LIST_GENERIC_NAME = "assetCategoryListGenericName",
   ASSET_CATEGORY_LIST_GRID_CONTAINER = "assetCategoryGridContainer",
@@ -340,7 +344,7 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
     // GT Consumable Item
     CONSUMABLE_ITEM_GRID_CONTAINER = 'consumableItemListGridContainer',
     CONSUMABLE_ITEM_GRID_GENERIC_NAME = 'consumableItemListGridGenericName',
-    
+
     //GT Asset Repair
     ASSET_REPAIR_LIST_GRID_CONTAINER = 'assetRepairGridContainer',
     ASSET_REPAIR_LIST_GENERIC_NAME = 'assetRepairListGenericName',
@@ -351,7 +355,7 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   // NC > Standard Closure
   STANDARD_CLOSURE_LIST_GRID_CONTAINER = "standardClosureListGridContainer",
   STANDARD_CLOSURE_LIST_GENERIC_NAME = "standardClosureList",
-  
+
   // GT > Industrial Security Classification list grid
   INDUSTRIAL_SECURITY_CLASSIFICATION_LIST_GENERIC_NAME = "industrialSecurityClassificationListGenericName",
   INDUSTRIAL_SECURITY_CLASSIFICATION_LIST_GRID_CONTAINER = "industrialSecurityClassificationListGridContainer",
@@ -372,7 +376,7 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
     VIEW_CONSUMABLE_TRANSACTIONS_GRID_CONTAINER = 'viewConsumableTransactionsListGridContainer',
     VIEW_CONSUMABLE_TRANSACTIONS_GRID_GENERIC_NAME = 'viewConsumableTransactionsListGenericName',
 
-  // ncVoid 
+  // ncVoid
   NC_VOID_GRID_CONTAINER = 'ncVoidListGridContainer',
   NC_VOID_GRID_GENERIC_NAME = 'ncVoidListGridGenericName',
 
@@ -390,7 +394,7 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   // RSK > Escalation
   RSK_ESCALATION_GRID_CONTAINER = 'rskEscalationListGridContainer',
   RSK_ESCALATION_GRID_GENERIC_NAME = 'rskEscalationListGridGenericName',
-  
+
   // RI > By Part Number
   RI_PRIORITY_BY_PART_NUMBER_GRID_CONTAINER = "riPriorityByPartNumberGridContainer",
   RI_PRIORITY_BY_PART_NUMBER_GRID_GENERIC_NAME = "riPriorityByPartNumberGridGenericName",
@@ -409,11 +413,15 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
     FME_VOID_LIST_GRID_CONTAINER = "fmeVoidListGridContainer",
     FME_VOID_LIST_GENERIC_NAME = "fmeVoidListGenericName",
 
+    //FME Subscription grid
+    FME_SUBSCRIPTION_GRID_CONTAINER = "fmeSubscriptionGridContainer",
+    FME_SUBSCRIPTION_GRID_GENERIC_NAME = "fmeSubscriptionGridGenericName",
+
     //DM > DM Escalation
     DM_ESCALATION_GRID_CONTAINER = "dmEscalationListGridContainer",
     DM_ESCALATION_GRID_GENERIC_NAME = "dmEscalationListGenericName",
 
-  // MD > Contract To Relation 
+  // MD > Contract To Relation
   CONTRACT_TO_LOCATION_GRID_CONTAINER = "contractToLocationGridContainer",
   CONTRACT_TO_LOCATION_GRID_GENERIC_NAME = "contractToLocationGridGenericName",
   CONTRACT_TO_LOCATION_CODE_RELATION_GRID_CONTAINER = "contractToLocationCodeRelationGridContainer",
@@ -470,7 +478,7 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
     RSK_VOID_LIST_GRID_CONTAINER = 'rskVoidGridContainer',
     RSK_VOID_LIST_GENERIC_NAME = "rskVoidListGenericName",
 
-  //FME > Escalation 
+  //FME > Escalation
   FME_ESCALATION_GRID_CONTAINER =  "fmeEscalationListContainer",
   FME_ESCALATION_GRID_GENERIC_NAME =  "fmeEscalationListGenericName",
 
@@ -478,7 +486,7 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
     AM_ESCALATION_GRID_CONTAINER = "amEscalationListContainer",
     AM_ESCALATION_GRID_GENERIC_NAME = "amEscalationListGenericName",
 
-    
+
    //APQ Escalation Grid
     APQ_ESCALATION_GRID_CONTAINER =  "apqEscalationListGenericName",
     APQ_ESCALATION_GRID_GENERIC_NAME =  "apqEscalationListContainer",
@@ -494,7 +502,7 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   // CH Void Complaint
   CH_VOID_COMPLAINT_GRID_CONTAINER = 'chVoidComplaintListGridContainer',
   CH_VOID_COMPLAINT_GRID_GENERIC_NAME = 'chVoidComplaintListGridGenericName',
-  
+
   // CM Void Grid
   CM_VOID_LIST_GRID_CONTAINER = 'cmVoidGridContainer',
   CM_VOID_LIST_GENERIC_NAME =  "cmVoidListGenericName",
@@ -517,9 +525,9 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
     PROJECT_TO_PROGRAM_RELATION_GRID_CONTAINER = 'projectToProgramListGridContainer',
     PROJECT_TO_PROGRAM_RELATION_GRID_GENERIC_NAME = 'projectToProgramListGridGenericName',
 
-  // MD > Defect Location To Defect Grid 
+  // MD > Defect Location To Defect Grid
   DEFECT_LOCATION_TO_DEFECT_RELATION_GRID_CONTAINER = "defectLocationToDefectRelationGridContainer",
-  DEFECT_LOCATION_TO_DEFECT_RELATION_GRID_GENERIC_NAME = "defectLocationToDefectRelationGridGenericName",  
+  DEFECT_LOCATION_TO_DEFECT_RELATION_GRID_GENERIC_NAME = "defectLocationToDefectRelationGridGenericName",
   DEFECT_LOC_TO_DEFECT_CODE_REL_GRID_CONTAINER = "defectLocToDefectCodeRelGridContainer",
   DEFECT_LOC_TO_DEFECT_CODE_REL_GRID_GENERIC_NAME = "defectLocToDefectCodeRelGenericName",
 
@@ -527,7 +535,7 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
     DEFECT_TO_FACTORY_REL_LIST_GRID_CONTAINER = "defectToFactoryRelListGridContainer",
     DEFECT_TO_FACTORY_REL_LIST_GRID_GENERIC_NAME = "defectToFactoryRelListGridGenericName",
 
-  // MD > Factory To Defect Code 
+  // MD > Factory To Defect Code
   FACTORY_TO_DEFECT_CODE_GRID_CONTAINER = "factoryToDefectCodeGridContainer",
   FACTORY_TO_DEFECT_CODE_GRID_GENERIC_NAME = "factoryToDefectCodeGridGenericName",
   FACTORY_TO_DEFECT_CODE_CODE_RELATION_GRID_CONTAINER = "factoryToDefectCodeCodeRelationGridContainer",
@@ -536,7 +544,7 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   PROJECT_TO_PROGRAM_CODE_RELATION_GRID_CONTAINER = 'projectToProgramRelGridContainer',
   PROJECT_TO_PROGRAM_CODE_RELATION_GRID_GENERIC_NAME = 'projectToProgramRelGridGenericName',
 
-  // MD > Prcess To Defect Grid      
+  // MD > Prcess To Defect Grid
   MD_PROCESS_TO_DEFECT_RELATION_LIST_GRID_CONTAINER = "mdProcessToDefectRelationGridContainer",
   MD_PROCESS_TO_DEFECT_RELATION_LIST_GRID_GENERIC_NAME = "mdProcessToDefectRelationGridGenericName",
   MD_PROCESS_TO_DEFECT_CODE_REL_GRID_CONTAINER = "mdProcessToDefectCodeRelGridContainer",
@@ -590,7 +598,7 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   AM_AUDIT_TYPE_LIST_GRID_CONTAINER = 'amAuditTypeListGridContainer',
   AM_AUDIT_TYPE_LIST_GRID_GENERIC_NAME = 'amAuditTypeListGridGenericName',
   AM_AUDIT_TYPE_TO_COMMON_CRIT_GRID_CONTAINER = 'amAuditTypeToCommonCriTGridContainer',
-  AM_AUDIT_TYPE_TO_COMMON_CRIT_GRID_GENERIC_NAME = 'amAuditTypeToCommonCritGridGenericName', 
+  AM_AUDIT_TYPE_TO_COMMON_CRIT_GRID_GENERIC_NAME = 'amAuditTypeToCommonCritGridGenericName',
 
     // DM Category grid
     DM_CATEGORY_GRID_CONTAINER = "dmCategoryGridContainer",
@@ -614,7 +622,7 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   // AM > Common Criteria
   AM_COMMON_CRITERIA_GRID_CONTAINER = "amCommonCriteriaListGridContainer",
   AM_COMMON_CRITERIA_GRID_GENERIC_NAME = "amCommonCriteriaList",
-  
+
  // MD > Location Code
   MD_LOCATION_CODE_GRID_CONTAINER = "mdLocationCodeGridContainer",
   MD_LOCATION_CODE_GRID_GENERIC_NAME = "mdLocationCodeGridGenericName",
@@ -801,7 +809,7 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
     // RI > Default Criteria
     RI_DEFAULT_CRITERIA_LIST_GRID_GENERIC_NAME = "riDefaultCriteriaListGridGenericName",
     RI_DEFAULT_CRITERIA_LIST_GRID_CONTAINER = "riDefaultCriteriaListGridContainer",
-  // NC > Factory To Disposition Code 
+  // NC > Factory To Disposition Code
   FACTORY_TO_DISPOSITION_GRID_CONTAINER = "factoryToDispositionGridContainer",
   FACTORY_TO_DISPOSITION_GRID_GENERIC_NAME = "factoryToDispositionGridGenericName",
   FACTORY_TO_DISPOSITIO_RELATION_GRID_CONTAINER = "factoryToDispositionRelationGridContainer",
@@ -823,7 +831,7 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
     IP_PART_GROUP_TO_COMMON_CRIT_GRID_GENERIC_NAME = 'partGroupToCommonCriteria',
     IP_PART_GROUP_TO_COMMON_LIST_GRID_CONTAINER = "partGroupToCommonListGridContainer",
     IP_PART_GROUP_TO_COMMON_LIST_GENERIC_NAME = "partGroupToCommonList",
-  
+
   // MD -> Sample Method To Sample Size
   SAMPLE_METHOD_FOR_SAMPLE_SIZE_RELATION_LIST_GRID_CONTAINER = "sampleMethodForSampleSizeRelationListGridContainer",
   SAMPLE_METHOD_FOR_SAMPLE_SIZE_RELATION_LIST_GENERIC_NAME = "sampleMethodForSampleSizeRelationListGenericName",
@@ -869,7 +877,7 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
     //Spc Parameters Revision History
     SPC_PARAMETERS_REVISION_HISTORY_GRID_CONTAINER = "spcParametersRevisionHistoryGridContainer",
     SPC_PARAMETERS_REVISION_HISTORY_GRID_GENERIC_NAME = "spcParametersRevisionHistoryGridGenericName",
-    
+
     // Change Management.
     CHANGE_MANAGEMENT_LIST_GRID_CONTAINER = "cmListGridContainer",
     CHANGE_MANAGEMENT_LIST_GRID_GENERIC_NAME = "cmListGridGenericName",
@@ -953,7 +961,7 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   APPROVAL_GROUP_DM_TYPE_LIST_GRID_CONTAINER = "approvalGroupDMTypeListGridContainer",
   APPROVAL_GROUP_DM_TYPE_LIST_GRID_GENERIC_NAME = "approvalGroupDMTypeListGeneraicName",
 
-  
+
   CATEGORY_DM_TYPE_LIST_GRID_CONTAINER = "dmcategoryTypeListGridContainer",
   CATEGORY_DM_TYPE_TYPE_LIST_GRID_GENERIC_NAME = "dmcategoryTypeListGridGenericName",
 
@@ -1068,7 +1076,7 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   // CM Type Process Report Type grid
   CM_TYPE_REL_PROCESS_REPORT_LIST_GRID_CONTAINER = "cmTypeRelProcessReportListGridContainer",
   CM_TYPE_REL_PROCESS_REPORT_LIST_GENERIC_NAME = "cmTypeRelProcessReportListGenericName",
-  
+
   // Cm Type CA Type Relation grid
   CM_TYPE_REL_CA_TYPE_GRID_CONTAINER = "cmTypeRelCaTypeGridContainer",
   CM_TYPE_REL_CA_TYPE_GRID_GENERIC_NAME = "cmTypeRelCaTypeGridGenericName",
@@ -1087,7 +1095,7 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   // CM Approvals
   CM_APPROVALS_GRID_CONTAINER = "cmApprovalsGridContainer",
   CM_APPROVALS_GRID_GENERIC_NAME = "cmApprovalsGridGenericName",
-  
+
   //Approval Group Maintenance
    APPROVAL_GROUP_LIST_GRID_CONTAINER = "approvalGroupListGridContainer",
    APPROVAL_GROUP_LIST_GENERIC_NAME = "approvalGroupList",
@@ -1153,7 +1161,7 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
 // RSK Process
   SELECT_RSK_TYPE_LIST_GRID_CONTAINER = 'rskTypeGridContainer',
   SELECT_RSK_TYPE_LIST_GRID_GENERIC_NAME = 'rskTypeGridGenericName',
-  
+
   MFG_PLAN_REPORT_OP_STEP_GRID_CONTAINER = "mfgPlanReportOpStepGridContainer",
   MFG_PLAN_REPORT_OP_STEP_GRID_GENERIC_NAME = "mfgPlanReportOpStepGridGenericName",
 
@@ -1189,7 +1197,7 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
     SFE_LIST_GENERIC_NAME_WO = "shopfloorexecutionlistwo",
     SFE_LIST_GENERIC_NAME_TI = "shopfloorexecutionlistti",
     SFE_LIST_GENERIC_NAME_WO_ROUTE = "shopfloorexecutionlistworoute",
-    
+
     SFE_OPERATIONS_LIST_GENERIC_NAME = "shopfloorexecutionoperationslist",
 
     SNASSIGN_GENERIC_NAME = "serialassignlist",
@@ -1225,11 +1233,11 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
     // SFE Time Lapse Non Serialized Batch Select Grid
     TIME_LAPSE_NON_SERIALIZED_BATCH_SELECT_GRID_CONTAINER = "timeLapseNonSerializedBatchSelectGridContainer",
     TIME_LAPSE_NON_SERIALIZED_BATCH_SELECT_GRID_GENERIC_NAME = "timeLapseNonSerializedBatchSelectGenericName",
-    
+
     // SFE Time Lapse Serialized Batch Select Grid
     TIME_LAPSE_SERIALIZED_BATCH_SELECT_GRID_CONTAINER = "timeLapseSerializedBatchSelectGridContainer",
     TIME_LAPSE_SERIALIZED_BATCH_SELECT_GRID_GENERIC_NAME = "timeLapseSerializedBatchSelectGenericName",
-    
+
     //SFE_BATCH_PARTIAL_COMPLETE
     SFE_BATCH_PARTIAL_COMPLETION_GRID_CONTAINER = "sfeBatchPartialCompletionGridContainer",
     SFE_BATCH_PARTIAL_COMPLETION_GRID_GENERIC_NAME = "sfeBatchPartialCompletionGridGenericName",
@@ -1247,7 +1255,7 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
     DUPLICATE_INVENTORY_FOR_TC_LOWER_GRID_CONTAINER = "duplicateInventoryForTcLowerGridContainer",
     DUPLICATE_INVENTORY_FOR_TC_LOWER_GRID_GENERIC_NAME = "duplicateInventoryForTcLowerGridGenericName",
 
-    
+
 
 
 
@@ -1284,7 +1292,16 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
     RI_COMMON_CRITERIA_HISTORY_LIST_GRID_CONTAINER = "riCommonCriteriaHistListGridContainer",
     RI_COMMON_CRITERIA_HISTORY_LIST_GENERIC_NAME = "riCommonCriteriaHistListGenericName",
     
-    // RSK Type List
+
+  // RSK Process
+  RISK_MANAGEMENT_LIST_GRID_CONTAINER = "rskListGridContainer",
+  RISK_MANAGEMENT_LIST_GRID_GENERIC_NAME = "rskListGridGenericName",
+  RISK_MANAGEMENT_PIVOT_CONTAINER = "riskManagementPivotContainer",
+  RISK_MANAGEMENT_PIVOT_GENERIC_NAME = "riskManagementPivotGenName",
+  //RSK Subscription Grid
+  RSK_SUBSCRIPTION_GRID_CONTAINER = "rskSubscriptionGridContainer",
+  RSK_SUBSCRIPTION_GRID_GENERIC_NAME = "rskSubscriptionGridGenericName",
+  // RSK Type List
   RSK_TYPE_LIST_GRID_CONTAINER = "rskTypeListGridContainer",
   RSK_TYPE_LIST_GRID_GENERIC_NAME = "rskTypeListGridGenericName",
 
@@ -1337,6 +1354,22 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   AC_SECURITY_GROUP_GRID_CONTAINER = "acSecurityGroupGridContainer",
   AC_SECURITY_GROUP_GRID_GENERIC_NAME = "acSecurityGroupList",
 
+  //RSK Task Plan Grid
+  RSK_TASK_PLAN_GRID_CONTAINER = "rskTaskPlanGridContainer",
+  RSK_TASK_PLAN_GRID_GENERIC_NAME = "rskTaskPlanGridGenericName",
+
+  //RSK Task Plan Records for CA Grid
+  RSK_TASK_PLAN_RECORDS_FOR_CA_GRID_CONTAINER = "rskTaskPlanForCaGridContainer",
+  RSK_TASK_PLAN_RECORDS_FOR_CA_GRID_GENERIC_NAME = "rskTaskPlanForCaGridGenericName",
+
+  // RSK Approvals
+  RSK_APPROVALS_GRID_CONTAINER = "rskApprovalsGridContainer",
+  RSK_APPROVALS_GRID_GENERIC_NAME = "rskApprovalsGridGenericName",
+  
+  // RSK Action History
+  RSK_ACTION_HISTORY_GRID_CONTAINER = "rskActionHistoryGridContainer",
+  RSK_ACTION_HISTORY_GENERIC_NAME = "rskActionHistoryGenericName",
+
   //TM > Class Scheduling
   TM_TRAINING_CLASS_LIST_GRID_CONTAINER = "tmTrainingClassListGridContainer",
   TM_TRAINING_CLASS_LIST_GENERIC_NAME = "tmTrainingClassListGenericName",
@@ -1344,6 +1377,14 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   TM_TRAINING_CLASS_AUDIT_GENERIC_NAME = "tmTrainingClassAuditGenericName",
   TM_CLASS_SCHEDULING_LIST_GRID_CONTAINER = "tmClassSchedulingListGridContainer",
   TM_CLASS_SCHEDULING_LIST_GENERIC_NAME = "tmClassSchedulingListGenericName",
+
+  UID_FORM_SERIAL_NUMBER_LIST_GRID_CONTAINER = 'uidFormSerialNumberListGridContainer',
+
+  // FME Task Plan Grids
+  FME_TASK_PLAN_GRID_CONTAINER = 'fmeTaskPlanGridContainer',
+  FME_TASK_PLAN_GRID_GENERIC_NAME = 'fmeTaskPlanGridGenericName',
+  FME_TASK_PLAN_RECORDS_FOR_CA_GRID_CONTAINER = 'fmeTaskPlanRecordsForCaGridContainer',
+  FME_TASK_PLAN_RECORDS_FOR_CA_GRID_GENERIC_NAME = 'fmeTaskPlanRecordsForCaGridGenericName',
 }
 
 export enum FIND_FORM_USE_CASES {
