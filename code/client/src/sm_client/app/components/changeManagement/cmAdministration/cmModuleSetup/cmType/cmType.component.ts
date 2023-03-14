@@ -12,7 +12,7 @@ import { MESSAGE_DIALOG_BOX } from "src/sm_client/app/components/common/enums-an
 import { TipAttachmentBarComponent } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { dateToFrmtDateDetailed } from "src/sm_client/app/utils/dateUtils";
-import { copyProperties, isNullOrEmpty } from "src/sm_client/app/utils/objectUtils";
+import { copyProperties, isNullOrEmpty, isObjectNullOrEmpty } from "src/sm_client/app/utils/objectUtils";
 import { CmTypeDomain } from "./cmType.domain";
 import { CmTypeService } from "./cmType.svc";
 import { CmTypeCommonController } from "./cmTypeCommon.controller";
@@ -35,10 +35,6 @@ export class CmTypeComponent extends CmTypeCommonController implements OnInit, O
         this.activate();
         this.setAccess();
         this.useHistory = null;
-        
-        // this.subscribeToEventQueueService(this.domain, "CM_TYPE_RECORD_CHANGED", () => {
-        //     this.setAccess();
-        // });
     }
 
     ngOnDestroy(): void {
@@ -114,6 +110,7 @@ export class CmTypeComponent extends CmTypeCommonController implements OnInit, O
     createNewCmType(): void {
         this.domain.newRecord = true;
         this.domain.currentSelectedRecord = this.domain.getNewRecord(this.userData);
+        this.setAccess();
         this.navigateToActivationTab();
         this.dataModified();
     }
@@ -194,17 +191,19 @@ export class CmTypeComponent extends CmTypeCommonController implements OnInit, O
         let index = this.domain.cmTypeGridData.findIndex(row => row.type == this.domain.currentSelectedRecord.type && row.businessUnit == this.domain.currentSelectedRecord.businessUnit);
         if (index != -1) {
             this.domain.cmTypeGridData.splice(index, 1);
-        }
-        if (this.domain.cmTypeGridResults.length > 0) {
-            this.domain.cmTypeGridResults.splice(this.domain.currentRecordIndex, 1);
-            if (this.domain.currentRecordIndex > 0) {
-                this.domain.currentRecordIndex--;
+            index = this.domain.cmTypeGridResults.findIndex(item => item.type === this.domain.currentSelectedRecord.type);
+            this.domain.cmTypeGridResults.splice(index, 1);
+            if (this.domain.cmTypeGridResults.length > 0) {
+                if (this.domain.cmTypeGridResults.length == index) {
+                    index--;
+                }
+                this.domain.currentRecordIndex = index;
+                this.domain.currentSelectedRecord = this.domain.cmTypeGridResults[this.domain.currentRecordIndex];
+                this.domain.dispatchEvent('CM_TYPE_RECORD_DELETED');
+            } else {
+                this.domain.currentRecordIndex = -1;
+                this.domain.currentSelectedRecord = {};
             }
-            this.domain.currentSelectedRecord = lodash.cloneDeep(this.domain.cmTypeGridResults[this.domain.currentRecordIndex]);
-            this.domain.currentSelectedRecordOriginalData = lodash.cloneDeep(this.domain.currentSelectedRecord);
-
-            this.domain.clearFlags();
-            this.domain.dispatchEvent('CM_TYPE_RECORD_DELETED');
         }
     }
 
@@ -286,7 +285,7 @@ export class CmTypeComponent extends CmTypeCommonController implements OnInit, O
 
     toggleHistory(): void {
         if (!this.domain.showHistory) {
-            if (this.domain.currentSelectedRecord) {
+            if (!isObjectNullOrEmpty(this.domain.currentSelectedRecord)) {
                 let params: CmTypeRequestDTO = {
                     "type":         this.domain.currentSelectedRecord.type,
                     "businessUnit": this.domain.currentSelectedRecord.businessUnit
