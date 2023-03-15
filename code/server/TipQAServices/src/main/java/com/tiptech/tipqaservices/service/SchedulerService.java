@@ -124,12 +124,14 @@ public class SchedulerService {
     //Run evey hour
     @Scheduled(cron = "0 0 * * * *")
     public synchronized void recordHourlyCount() throws UnknownHostException {
+        LOGGER.debug("Recording hourly user count Start");
         if(lastAuditRecordTime == null) {
             lastAuditRecordTime = 0L;
         }
         Long currentTime = System.currentTimeMillis();
         //Due to some reason this function is getting called twice by spring hence it needs special handling to run only once
         if((lastAuditRecordTime + 3500000) > currentTime) {
+            LOGGER.debug("Recording hourly user count: lastAuditRecordTime > currentTime");
             return;
         }
         lastAuditRecordTime = currentTime;
@@ -137,7 +139,7 @@ public class SchedulerService {
             Date currentDate = dateUtils.getCurrentUTCDate();
             currentDate.setSeconds(currentDate.getSeconds() + 5); //This is to avoid any delay of time between database and server (when it's 3 PM on server it's possible that database will have 2.59.59 PM)
             Date timeNow = dateUtils.truncateSeconds(currentDate);
-            LOGGER.info("Recording hourly user count.");
+            LOGGER.debug("Recording hourly user count Add Record");
             boolean recorded = licenseDao.recordHourlyCount(timeNow);
             if (!recorded) {
                 LOGGER.error("Error in saving hourly user count.");
@@ -145,7 +147,9 @@ public class SchedulerService {
         }
     }
     public boolean allowRecordHourlyCountScheduler() {
+        LOGGER.debug("allowRecordHourlyCountScheduler: Start");
         List<String> businessUnitList = licenseDao.getBusinessUnitListForHourlyCount();
+        LOGGER.debug("allowRecordHourlyCountScheduler: BU List: " + businessUnitList.toString());
         return utilService.canRunScheduler(businessUnitList);
     }
 
