@@ -20,7 +20,6 @@
                         <datalist id="partNumberMRUList">
                             <option *ngFor="let partNumberMRUData of partNumberMRUValues" value="{{partNumberMRUData}}"></option>
                         </datalist>
-                        <!-- !isTraceElementStatusViewOnly() && !domain.currentSelectedRecord.snTransCurrPk > 0 &&  TODO -->
                         <span (click)="!isTraceElementStatusViewOnly() && !(domain.currentSelectedRecord.snTransCurrPk > 0) && openPartNumberFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                     </div>
                 </div>

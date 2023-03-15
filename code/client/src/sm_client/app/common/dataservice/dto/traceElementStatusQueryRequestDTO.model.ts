@@ -1,5 +1,6 @@
+import { BaseInterface } from '../domain/baseInterface.model';
 import { BaseRequestDTO } from '../dto/baseRequestDTO.model';
-export interface TraceElementStatusQueryRequestDTO extends BaseRequestDTO {
+export interface TraceElementStatusQueryRequestDTO extends BaseRequestDTO, BaseInterface {
     serialNumber?: string;
     heatCode?: string;
     dateCode?: string;

@@ -1,9 +1,9 @@
 // LINT_TAG 1B6D4FABD525FDD847D2564C228297CB21D298A2B0D16345F977231F75F1989A
 'use strict';
-import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import $log from 'hlog'
-import {StateParams, UIRouter} from '@uirouter/angular';
+import {UIRouter} from '@uirouter/angular';
 import {TraceElementStatusService} from './traceElementStatus.service';
 import {TraceElementStatusDomain} from './traceElementStatus.domain';
 import BaseComponentController from 'src/sm_client/app/components/baseComponent.controller';
@@ -12,10 +12,9 @@ import { GenericCodeMaintenanceHeaderButtonRowComponent } from 'src/sm_client/ap
 import { CODE_MAINTENANCE_TABS, DOMAIN_EVENT_TYPES, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
 import lodash from 'lodash';
 import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
-import { showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { GenericCodeMaintenanceQueryComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
 import { MessageDialogBoxAngularService } from 'src/sm_client/app/components/messageDialogBoxAngular/messageDialogBoxAngular.service';
-import { isObjectNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { TraceElementStatusUpdateDeleteRequestDTO } from 'src/sm_client/app/common/dataservice/dto/traceElementStatusUpdateDeleteRequestDTO.model';
 
 @Component({
 	selector: 'trace-element-status',
@@ -50,7 +49,7 @@ export class TraceElementStatus extends BaseComponentController implements OnIni
     ngOnInit(): void {
         super.onInit();
         this.domain.onBusinessUnitUpdated(this.userData);
-        this.domain.accessType = this.userData.menuAccessMap.SNfrmSnItemStatus214.accessType;
+        this.domain.accessType = this.userData.menuAccessMap.SNfrmSnItemStatus214.accessType; //TODO
         this.userData = this.dataService.getUser().getUserData();
 
         var self = this;
@@ -127,7 +126,7 @@ export class TraceElementStatus extends BaseComponentController implements OnIni
 
     saveDataToDb (isDeleting) {
         $log.info( "saveDataToDb" );
-        if (this.domain.currentSelectedRecord) {
+        if (this.domain.currentSelectedRecord) { //TODO
             this.domain.currentSelectedRecord.opdatetime = dateToFrmtDate(this.domain.currentSelectedRecord.opdatetime);
             if (this.domain.currentSelectedRecord.workOrder && (!isDeleting || this.domain.currentSelectedRecord.snTransCurrPk == 0)) {
                 this.dataService.addMRUEntry('workOrderMRU', this.domain.currentSelectedRecord.workOrder);
@@ -138,7 +137,7 @@ export class TraceElementStatus extends BaseComponentController implements OnIni
             if (this.domain.currentSelectedRecord.workCenter && (!isDeleting || this.domain.currentSelectedRecord.snTransCurrPk == 0)) {
                 this.dataService.addMRUEntry('workCenterMRU', this.domain.currentSelectedRecord.workCenter);
             }
-            let params = {
+            let params: TraceElementStatusUpdateDeleteRequestDTO = {
                 "snTransCurr":  this.domain.currentSelectedRecord,
                 "businessUnit": this.domain.currentSelectedRecord.businessUnit,
                 "isUpdating":   !isDeleting && this.domain.currentSelectedRecord.snTransCurrPk > 0 ? true : false,
@@ -167,12 +166,13 @@ export class TraceElementStatus extends BaseComponentController implements OnIni
                             }
                         }
                         if ( this.domain.currentGridResults && this.domain.currentGridResults.length > 0 ) {
-                            //this.domain.currentGridResults.splice( currentRecordIndex, 1 ); //TODO
+                            let rowIndex = this.domain.originalGridData.findIndex( row => row.snTransCurrPk == this.domain.currentSelectedRecord.snTransCurrPk );
+                            this.domain.currentGridResults.splice( this.domain.currentRecordIndex, 1 ); //TODO
                             if (this.domain.currentGridResults.length > 0) {
-                                // if (rowIndex > 0) {
-                                //     this.domain.currentRecordIndex--;
-                                // }
-                                // this.setRecord(this.domain.currentGridResults[this.currentRecordIndex], this, false);
+                                if (rowIndex > 0) {
+                                    this.domain.currentRecordIndex--;
+                                }
+                                this.setRecord(this.domain.currentGridResults[this.domain.currentRecordIndex]);
                             } else {
                                 this.domain.currentSelectedRecord = {};
                                 this.domain.originalSelectedRecord = {};

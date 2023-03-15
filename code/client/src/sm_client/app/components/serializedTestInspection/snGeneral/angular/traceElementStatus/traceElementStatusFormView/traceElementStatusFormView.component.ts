@@ -25,6 +25,7 @@ import { showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { MessageDialogBoxAngularService } from 'src/sm_client/app/components/messageDialogBoxAngular/messageDialogBoxAngular.service';
 import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { SnTransCurrAudit } from 'src/sm_client/app/common/dataservice/domain/snTransCurrAudit.model';
+import { GetTraceStatusInternCustSnRelHistRequestDTO } from 'src/sm_client/app/common/dataservice/dto/getTraceStatusInternCustSnRelHistRequestDTO.model';
 
 @Component({
     selector: 'trace-element-status-form-view',
@@ -36,7 +37,6 @@ export class TraceElementStatusFormView extends BaseComponentController implemen
     domain: TraceElementStatusDomain;
     messageDialogBoxAngularService: MessageDialogBoxAngularService;
     uiRouter: UIRouter;
-    newTraceElementStatusRecord: any;
     vari: any[];
     readOnly: boolean;
     historyListGridContainer: string;
@@ -49,9 +49,7 @@ export class TraceElementStatusFormView extends BaseComponentController implemen
     operationFindFormParams: any;
     gridHelper: GridHelper;
     traceElementStatusHistoryListGridConfig: TipGridConfig<SnTransCurrAudit>;
-
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
-
     @ViewChild(GridComponent) dataGrid: GridComponent;
 
     partNumberFindForm = new LazyLoadedChildHelper<PartNumberFindFormComponent>();
@@ -171,7 +169,7 @@ export class TraceElementStatusFormView extends BaseComponentController implemen
 
     loadDates() {
         if (this.domain.currentSelectedRecord) { //TODO
-            //this.domain.currentSelectedRecord.opdatetime = this.domain.currentSelectedRecord ? frmtDateToDate(this.domain.currentSelectedRecord.opdatetime) : null;
+            this.domain.currentSelectedRecord.opdatetime = this.domain.currentSelectedRecord ? frmtDateToDate(this.domain.currentSelectedRecord.opdatetime) : null;
             this.domain.currentSelectedRecord.dateModifiedString = this.domain.currentSelectedRecord ? dateToFrmtDateDetailed(this.domain.currentSelectedRecord.dateModified) : "";
             this.domain.currentSelectedRecord.dateUidConfirmedString = this.domain.currentSelectedRecord ? dateToFrmtDateDetailed(this.domain.currentSelectedRecord.dateUidConfirmed) : "";
         }
@@ -264,7 +262,7 @@ export class TraceElementStatusFormView extends BaseComponentController implemen
 
     openAuditTrail() {
         if (this.domain.currentSelectedRecord) {
-            let params = {
+            let params: GetTraceStatusInternCustSnRelHistRequestDTO = {
                 "snsn":         this.domain.currentSelectedRecord.snsn,
                 "businessUnit": this.domain.currentSelectedRecord.businessUnit
             };
@@ -283,7 +281,7 @@ export class TraceElementStatusFormView extends BaseComponentController implemen
     }
 
     getHistoryListGridConfig (  ) {
-        let gridConfig = GridComponent.getGridDefaultConfig(this.historyListGridContainer); //Load default config from Grid Component
+        let gridConfig = GridComponent.getGridDefaultConfig(this.historyListGridContainer);
         gridConfig.columns = this.traceElementStatusFormViewService.getHistoryListGridColumns( this.vari[0] );
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;

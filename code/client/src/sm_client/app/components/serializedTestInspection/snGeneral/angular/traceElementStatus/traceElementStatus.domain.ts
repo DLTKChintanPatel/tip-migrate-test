@@ -32,16 +32,10 @@ export class TraceElementStatusDomain extends EventQueueService<TraceElementStat
     viewOnly: boolean;
     accessType: string;
 
-    // saveDataDisable: boolean;
-    // createNewDisable: boolean;
-    // deleteDisable: boolean;
-    // recordCreationInProcess: boolean;
-
     constructor () {
         super();
         // Country code is bu Independent, if your module is not bu independent set false here;
         this.buIndependent = true;
-        
         // Set your menu access param key here
         this.menuAccessKey = 'SNfrmSnItemStatus214';
 
@@ -49,6 +43,7 @@ export class TraceElementStatusDomain extends EventQueueService<TraceElementStat
         // In case your tabs are different add to the default list or prepare your own list.
         this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("app.traceelementstatus");
         this.clear();
+        this.clearQueryData();
     }
 
     onBusinessUnitUpdated(userData: any) {
@@ -60,10 +55,6 @@ export class TraceElementStatusDomain extends EventQueueService<TraceElementStat
     }
 
     clear () {
-        this.queryData = {
-            active: true,
-            usingChildren: false
-        };
         this.recordEdited = false;
         this.newRecord = false;
         this.originalGridData = [];
@@ -169,8 +160,44 @@ export class TraceElementStatusDomain extends EventQueueService<TraceElementStat
 
     clearQueryData(){
         this.queryData = {
-            active: true,
-            usingChildren : false
+            serialNumber: "",
+            partNumber: "",
+            workOrder: "",
+            partRevision: null,
+            lastOperation: null,
+            stepOrder: null,
+            subStepOrder: null,
+            insp: undefined,
+            manuf: undefined,
+            osp: undefined,
+            passOrFail: "",
+            nextOperation: "",
+            nextOpStepOrder: "",
+            nextOpSubStepOrder: "",
+            factoryCode: "",
+            locationCode: "",
+            operator: "",
+            dateOfOperationFrom: null,
+            dateOfOperationTo: null,
+            ncSeqNumber: "",
+            workCenter: "",
+            engineering: "F",
+            manufacturing: "F",
+            phatom: "F",
+            dateCode: "",
+            lotCode: "",
+            heatCode: "",
+            traceCode: "",
+            project: "",
+            routeTempUsed: "",
+            routeTempRev: null,
+            planner: "",
+            dateReleasedFrom: null,
+            dateReleasedTo: null,
+            dateCompSchedFrom: null,
+            dateCompSchedTo: null,
+            workOrderStatus: "",
+            priority: "",
         };
     }
 

@@ -23,6 +23,7 @@ import { ReassigneeFindFormComponent } from 'src/sm_client/app/components/common
 import { ProjectFindFormComponent, ProjectFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/projectFindForm/projectFindForm.component';
 import { RouteCodeFindFormComponent, RouteCodeFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/routeCodeFindForm/routeCodeFindForm.component';
 import { triStateCheckBoxToggled } from 'src/sm_client/app/utils/dxUtils/dxCheckboxUtils';
+import { TraceElementStatusQueryRequestDTO } from 'src/sm_client/app/common/dataservice/dto/traceElementStatusQueryRequestDTO.model';
 
 @Component({
 	selector: 'trace-element-status-query',
@@ -39,7 +40,6 @@ export class TraceElementStatusQuery extends BaseComponentController implements 
     workOrderMRUValues: string[];
     workCenterMRUValues: string[];
     stateParams: StateParams;
-
     fldType : string;
     operationFindFormParams: any;
 
@@ -93,7 +93,7 @@ export class TraceElementStatusQuery extends BaseComponentController implements 
     constructor(traceElementStatusQueryService: TraceElementStatusQueryService, 
             traceElementStatusDomain: TraceElementStatusDomain, tipSharedService: TipSharedService) {
         super("traceElementStatusQuery", tipSharedService.dataService, tipSharedService.uiRouter, traceElementStatusDomain, tipSharedService);
-        
+
         this.traceElementStatusQueryService = traceElementStatusQueryService;
         this.dataService = tipSharedService.dataService;
         this.domain = traceElementStatusDomain;
@@ -105,7 +105,7 @@ export class TraceElementStatusQuery extends BaseComponentController implements 
     ngOnInit(): void {
         super.onInit();
 
-        if (this.stateParams && this.stateParams.accessType) {
+        if (this.stateParams && this.stateParams.accessType) { //TODO
             this.domain.accessType = this.stateParams.accessType;
         }
         this.userData = this.dataService.getUser().getUserData();
@@ -169,7 +169,7 @@ export class TraceElementStatusQuery extends BaseComponentController implements 
         if (this.domain.queryData.workCenter) {
             this.dataService.addMRUEntry('workCenterMRU', this.domain.queryData.workCenter);
         }
-        let params = {
+        let params: TraceElementStatusQueryRequestDTO = {
             "businessUnit":        this.userData.businessUnit,
             "partNumber":          this.domain.queryData.partNumber,
             "serialNumber":        this.domain.queryData.serialNumber,
@@ -221,51 +221,10 @@ export class TraceElementStatusQuery extends BaseComponentController implements 
                 this.queryComponent.navToTab(CODE_MAINTENANCE_TABS.LIST);
             }
         });
-        // Add your query logic here
-
-        // Use following method to navigate to list tab
-        
     }
 
     initializeVariables() {
-        this.domain.queryData.serialNumber = "";
-        this.domain.queryData.partNumber = "";
-        this.domain.queryData.workOrder = "";
-        this.domain.queryData.partRevision = null;
-        this.domain.queryData.lastOperation = null;
-        this.domain.queryData.stepOrder = null;
-        this.domain.queryData.subStepOrder = null;
-        this.domain.queryData.insp = undefined;
-        this.domain.queryData.manuf = undefined;
-        this.domain.queryData.osp = undefined;
-        this.domain.queryData.passOrFail = "";
-        this.domain.queryData.nextOperation = "";
-        this.domain.queryData.nextOpStepOrder = "";
-        this.domain.queryData.nextOpSubStepOrder = "";
-        this.domain.queryData.factoryCode = "";
-        this.domain.queryData.locationCode = "";
-        this.domain.queryData.operator = "";
-        this.domain.queryData.dateOfOperationFrom = null;
-        this.domain.queryData.dateOfOperationTo = null;
-        this.domain.queryData.ncSeqNumber = "";
-        this.domain.queryData.workCenter = "";
-        this.domain.queryData.engineering = "F";
-        this.domain.queryData.manufacturing = "F";
-        this.domain.queryData.phatom = "F";
-        this.domain.queryData.dateCode = "";
-        this.domain.queryData.lotCode = "";
-        this.domain.queryData.heatCode = "";
-        this.domain.queryData.traceCode = "";
-        this.domain.queryData.project = "";
-        this.domain.queryData.routeTempUsed = "";
-        this.domain.queryData.routeTempRev = null;
-        this.domain.queryData.planner = "";
-        this.domain.queryData.dateReleasedFrom = null;
-        this.domain.queryData.dateReleasedTo = null;
-        this.domain.queryData.dateCompSchedFrom = null;
-        this.domain.queryData.dateCompSchedTo = null;
-        this.domain.queryData.workOrderStatus = "";
-        this.domain.queryData.priority = "";
+        this.domain.clearQueryData();
         this.initializeWorkOrderStatuseLists(); //TODO
     }
 
@@ -315,7 +274,7 @@ export class TraceElementStatusQuery extends BaseComponentController implements 
         }
     }
  
-    openFactoryFindFormModal() {//
+    openFactoryFindFormModal() {
         this.factoryFindForm.loadComponent().then(component => {
             component.showFindForm()
         });

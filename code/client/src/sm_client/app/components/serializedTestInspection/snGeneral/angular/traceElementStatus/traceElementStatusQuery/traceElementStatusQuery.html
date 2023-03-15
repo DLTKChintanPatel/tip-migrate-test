@@ -1,17 +1,11 @@
 <!-- --ignore-html-conversion -->
 <tip-code-maintenance-query [domain]="domain">
 
-    <tip-code-maintenance-query-button-row queryButtonRow [lang]="vari[0]" [domain]="domain" (onQuery)="queryData()">
+    <tip-code-maintenance-query-button-row queryButtonRow [lang]="vari[0]" [domain]="domain" [showActiveCheckBox]="false" (onQuery)="queryData()">
     </tip-code-maintenance-query-button-row>
 
     <div queryFields class="row">
         <div id="queryScreen" class="white-bk" style="padding:20px">
-            <!-- <div class="row">   
-                <div class="col-md-offset-9 col-md-3 col-sm-12">
-                    <button class="btn btn-md btn-default" (click)="clearScreen()">{{ vari[0].CLEAR }}</button>
-                    <button class="btn btn-md btn-primary" (click)="performQuery()">{{ vari[0].QUERY }}</button>
-                </div>
-            </div> -->
             <div class="row">   
                 <div class="col-md-5 col-sm-12">
                     <div class="row margin-btn-rows">
@@ -328,7 +322,6 @@
                                     </div>
                                     <div class="col-md-6 col-sm-6 has-feedback">
                                         <input type="text" class="form-control"  [(ngModel)]="domain.queryData.routeTempUsed" capitalize="true" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].ROUTING_TEMPLATE_USED, 'Routing_Template_Used', '191a647ccf02617d5c21fd001e7b895e72ed6d4a222da95143ebd79a73863bde:29')"><span (click)="openRouteCodeFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback" ><i class="fa fa-ellipsis-v"></i></span>
-        
                                     </div>
                                 </div>
                                 <div class="row margin-btn-rows">
@@ -439,7 +432,6 @@
             </div>
         </div>
     </div>
-    
 </tip-code-maintenance-query>
 
 <tip-part-number-find-form [lang]="vari[0]" *ngIf="partNumberFindForm.componentLoaded" (onOkClicked)="partNumberFindFormGridClickOK($event)"></tip-part-number-find-form>
@@ -448,13 +440,7 @@
 <tip-factory-find-form [lang]='vari[0]' *ngIf="factoryFindForm.componentLoaded" (onOkClicked)="factoryFindFormGridClickOK($event)"></tip-factory-find-form>
 <tip-location-find-form [lang]="vari[0]" *ngIf="locationFindForm.componentLoaded" (onOkClicked)="locationFindFormGridClickOK($event)"></tip-location-find-form>
 <tip-work-center-find-form *ngIf="workCenterFindFormComponent.componentLoaded" [lang]="vari[0]"  (onOkClicked)="workCenterFindFormGridClickOK($event)"></tip-work-center-find-form>
-<tip-reassignee-find-form
-    [lang]="vari[0]" *ngIf="reassigneeFindForm.componentLoaded" (onOkClicked)="approvalGroupClickOk($event)" 
-    [fromModuleScreen]="LOGIN_ID" 
-    [parentScope]="this" >
-</tip-reassignee-find-form>
-<tip-project-find-form [lang]="vari[0]" *ngIf="projectFindForm.componentLoaded" (onOkClicked) = "projectFindFormGridClickOK($event)"
-></tip-project-find-form>
-<tip-route-code-find-form
-[lang]="vari[0]" *ngIf="routeCodeFindForm.componentLoaded" (onOkClicked)="routeCodeFindFormGridClickOK($event)">
-</tip-route-code-find-form>
+<tip-reassignee-find-form [lang]="vari[0]" *ngIf="reassigneeFindForm.componentLoaded" (onOkClicked)="approvalGroupClickOk($event)" 
+    [fromModuleScreen]="LOGIN_ID" [parentScope]="this"></tip-reassignee-find-form>
+<tip-project-find-form [lang]="vari[0]" *ngIf="projectFindForm.componentLoaded" (onOkClicked) = "projectFindFormGridClickOK($event)"></tip-project-find-form>
+<tip-route-code-find-form [lang]="vari[0]" *ngIf="routeCodeFindForm.componentLoaded" (onOkClicked)="routeCodeFindFormGridClickOK($event)"></tip-route-code-find-form>
