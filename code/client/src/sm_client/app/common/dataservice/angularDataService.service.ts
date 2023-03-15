@@ -2427,6 +2427,10 @@ import { RskSubscriptionSaveUpdateRequestDTO } from './dto/rskSubscriptionSaveUp
 import { RskSubscriptionSaveUpdateResponseDTO } from './dto/rskSubscriptionSaveUpdateResponseDTO.model';
 import { RskSubscriptionDeleteRequestDTO } from './dto/rskSubscriptionDeleteRequestDTO.model';
 import { RskListResponseDTO } from './dto/rskListResponseDTO.model';
+import { TraceElemTransactionsQueryRequestDTO } from './dto/traceElemTransactionsQueryRequestDTO.model';
+import { TraceElemTransactionsQueryResponseDTO } from './dto/traceElemTransactionsQueryResponseDTO.model';
+import { SnTransactionsResponseDTO } from './dto/snTransactionsResponseDTO.model';
+import { SnTransactionsRequestDTO } from './dto/snTransactionsRequestDTO.model';
 
 
 const HTTP = new WeakMap();
@@ -10461,5 +10465,12 @@ export class AngularDataService {
         return this.doPut<FmeSaveMemoResponseDTO>('fme/saveMemo', params);
     }
 
+    getTraceElemTransactionsQueryResult(params: TraceElemTransactionsQueryRequestDTO) {
+        return this.doPut<TraceElemTransactionsQueryResponseDTO>('sn/getTraceElemTransactionsQueryResult', params);
+    }
+
+    getTransactionsHistory(params: SnTransactionsRequestDTO) {
+        return this.doPut<SnTransactionsResponseDTO>('sf/getTransactionsHistory', params);
+    }
 }
 

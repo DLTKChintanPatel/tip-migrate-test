@@ -25,7 +25,7 @@ export interface SnTransactionsDTO extends BaseInterface {
     essSetPosition?: number;
     essOccuranceNum?: number;
     essSessionSn?: number;
-    essTestdate?: string;
+    essTestdate?: Date;
     dpmCounted?: string;
     attachmentGrp?: number;
     defectPopupSn?: number;
@@ -58,7 +58,7 @@ export interface SnTransactionsDTO extends BaseInterface {
     fromHost?: string;
     hostMrpType?: string;
     hostOrganization?: string;
-    hostLastImportDate?: string;
+    hostLastImportDate?: Date;
     traceCode?: string;
     nextOperationStepOrder?: number;
     locateCode?: string;
