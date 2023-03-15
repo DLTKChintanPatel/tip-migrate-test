@@ -1,7 +1,7 @@
 // LINT_TAG DD134A28ECB366C3550B187EDFDE7E1926A1F0ED03D4C48FD22186C0BC818F1D
 'use strict';
 
-import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
+import { Component, OnInit, OnDestroy, ViewChild} from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import {UIRouter} from '@uirouter/angular';
 import { CharManagementQueryService } from './charManagementQuery.service';
@@ -11,16 +11,8 @@ import { CharManagementQueryRequestDTO } from 'src/sm_client/app/common/dataserv
 import DataService from 'src/sm_client/app/common/dataservice/dataService';
 import { GenericCodeMaintenanceQueryComponent } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
 import { CODE_MAINTENANCE_TABS } from '../../common/enums-angular';
-import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { CharManagementService } from '../charManagement.service';
-import { CustomerFindFormComponent, CustomerFindFormEvent } from '../../common/findFormAngular/customerFindForm/customerFindForm.component';
-import { ManufacturerFindFormComponent, ManufacturerFindFormEvent } from '../../common/findFormAngular/manufacturerFindForm/manufacturerFindForm.component';
-import { OperationFindFormComponent, OperationFindFormEvent } from '../../common/findFormAngular/operationFindForm/operationFindForm.component';
-import { PartNumberFindFormComponent, PartNumberFindFormEvent } from '../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
-import { ProcessFindFormComponent, ProcessFindFormEvent } from '../../common/findFormAngular/processFindForm/processFindForm.component';
-import { SupplierFindFormComponent, SupplierFindFormEvent } from '../../common/findFormAngular/supplierFindForm/supplierFindForm.component';
-import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
-import { PoNumberFindFormComponent } from '../../common/findFormAngular/poNumberFindForm/poNumberFindForm.component';
+import { MessageDialogBoxAngularService } from '../../messageDialogBoxAngular/messageDialogBoxAngular.service';
 
 
 
@@ -33,41 +25,11 @@ export class CharManagementQuery extends CharManagementCommonController implemen
     dataService: DataService;
     vari: any[];
     domain: CharManagementDomain;
-    messageDialogBoxService: MessageDialogBoxService;
+    messageDialogBoxService: MessageDialogBoxAngularService;
     uiRouter: UIRouter;
-    
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
-    queryDropDown: any;
-    operationFindForm = new LazyLoadedChildHelper<OperationFindFormComponent>();
-    @ViewChild(OperationFindFormComponent) set operationFindFormInit(element: OperationFindFormComponent) {
-        this.operationFindForm.componentSetter(element);
-    }
-    processFindForm = new LazyLoadedChildHelper<ProcessFindFormComponent>();
-    @ViewChild(ProcessFindFormComponent) set processFindFormInit(element: ProcessFindFormComponent) {
-        this.processFindForm.componentSetter(element);
-    }
-    manufacturerFindForm = new LazyLoadedChildHelper<ManufacturerFindFormComponent>();
-    @ViewChild(ManufacturerFindFormComponent) set manufacturerFindFormInit(element: ManufacturerFindFormComponent) {
-        this.manufacturerFindForm.componentSetter(element);
-    }
-    partNumberFindFormComponent = new LazyLoadedChildHelper<PartNumberFindFormComponent>();
-    @ViewChild(PartNumberFindFormComponent) set partNumberFindFormInit(element: PartNumberFindFormComponent) {
-        this.partNumberFindFormComponent.componentSetter(element);
-    }
-    poNumberFindFormComponent = new LazyLoadedChildHelper<PoNumberFindFormComponent>();
-    @ViewChild(PoNumberFindFormComponent) set poNumberFindFormInit(element: PoNumberFindFormComponent) {
-        this.poNumberFindFormComponent.componentSetter(element);
-    }
-
-    supplierFindFormComponent = new LazyLoadedChildHelper<SupplierFindFormComponent>();
-    @ViewChild(SupplierFindFormComponent) set supplierFindFormInit(element: SupplierFindFormComponent) {
-        this.supplierFindFormComponent.componentSetter(element);
-    }
-    customerFindForm = new LazyLoadedChildHelper<CustomerFindFormComponent>();
-    @ViewChild(CustomerFindFormComponent) set customerFindFormInit(element: CustomerFindFormComponent) {
-        this.customerFindForm.componentSetter(element);
-    }
+    queryDropDown: QueryDropDownType;
 
     constructor(charManagementQueryService: CharManagementQueryService, charManagementService: CharManagementService,
             charManagementDomain: CharManagementDomain, tipSharedService: TipSharedService) {
@@ -76,7 +38,7 @@ export class CharManagementQuery extends CharManagementCommonController implemen
         this.charManagementQueryService = charManagementQueryService;
         this.dataService = tipSharedService.dataService;
         this.domain = charManagementDomain;
-        this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
+        this.messageDialogBoxService = tipSharedService.messageDialogBoxAngularService;;
         this.uiRouter = tipSharedService.uiRouter;
         this.vari = this.dataService.languageObject;
     }
@@ -160,4 +122,16 @@ export class CharManagementQuery extends CharManagementCommonController implemen
                 "name": "CMP"
             } ];
     }
+}
+
+type QueryDropDownType = {
+    uomTypeList?: {
+        id ?: string,
+        name?: string
+    }[],
+    siteCodeList?: string[],
+    statusList?: {
+        id ?: string,
+        name?: string
+    }[],
 }

@@ -483,7 +483,7 @@
                                 <div class="row margin-btn-rows">
                                     <div class="col-md-6 col-sm-6 col-xs-12">
                                         <label>{{ vari[0].CLASSIFICATION_CODE }}</label>
-                                        <select  [(ngModel)]="charManagementRecord.classification" [disabled]="isScreenReadOnly" (ngModelChange)="classCodeChanged()" class="form-control">
+                                        <select  [(ngModel)]="charManagementRecord.classification" [disabled]="isScreenReadOnly" class="form-control">
                                         <option *ngFor="let temp of classCodeElementArrayList" [value]="temp.value">{{temp.label}}</option>
                                     </select>
                                     </div>
@@ -501,7 +501,7 @@
                                         <label>{{ vari[0].INSPECTION_LEVEL }}</label>
                                         <div class="row no-gutters">
                                             <div class="col-xs-12 col-sm-12 col-lg-12 col-md-12">
-                                                <select (ngModelChange)="inspectLevelChanged()" name="charManagementRecord.inspectionLevel" [(ngModel)]="charManagementRecord.inspectionLevel" class="form-control" 
+                                                <select name="charManagementRecord.inspectionLevel" [(ngModel)]="charManagementRecord.inspectionLevel" class="form-control" 
                                                 
                                                 [disabled]="isScreenReadOnly ||  !charManagementRecord.planCode || charManagementRecord.planCode == '%' || charManagementRecord.planCode == 'F'" >
                                                 <option *ngFor="let temp of levelElementArrayList" [value]="temp.value">{{temp.label}}</option>
@@ -524,25 +524,25 @@
                                             <div class="row margin-btn-rows">
                                                 <div class="col-sm-6">
                                                     <label attr.title="{{vari[0].NONE }}">
-                                                        <input type="radio" (ngModelChange)="enableDisableFrequencyFields()" [disabled]="isScreenReadOnly" [(ngModel)]="charManagementRecord.periodType" value="N">
+                                                        <input type="radio" [disabled]="isScreenReadOnly" [(ngModel)]="charManagementRecord.periodType" value="N">
                                                         {{ vari[0].NONE }}
                                                     </label> 
                                                 </div>
                                                 <div class="col-sm-6">   
                                                     <label attr.title="{{vari[0].TIME }}">
-                                                        <input type="radio" (ngModelChange)="enableDisableFrequencyFields()"  [disabled]="isScreenReadOnly" [(ngModel)]="charManagementRecord.periodType" value="S">
+                                                        <input type="radio"  [disabled]="isScreenReadOnly" [(ngModel)]="charManagementRecord.periodType" value="S">
                                                         {{ vari[0].TIME }}
                                                     </label>  
                                                 </div>
                                                 <div class="col-sm-6"> 
                                                     <label attr.title="{{vari[0].QUANTITY }}">
-                                                        <input type="radio" (ngModelChange)="enableDisableFrequencyFields()" [disabled]="isScreenReadOnly" [(ngModel)]="charManagementRecord.periodType" value="Q">
+                                                        <input type="radio" [disabled]="isScreenReadOnly" [(ngModel)]="charManagementRecord.periodType" value="Q">
                                                         {{ vari[0].QUANTITY }}
                                                     </label>                     
                                                 </div>
                                                 <div class="col-sm-6">
                                                     <label attr.title="{{vari[0].EXPIRES }}">
-                                                        <input type="radio" (ngModelChange)="enableDisableFrequencyFields()" [disabled]="isScreenReadOnly" [(ngModel)]="charManagementRecord.periodType" value="E"
+                                                        <input type="radio" [disabled]="isScreenReadOnly" [(ngModel)]="charManagementRecord.periodType" value="E"
                                                         (focus)="helpModalListener(vari[0].EXPIRES, 'Schedule_Type', '77e4837be3b36659f9cd4de875f317ca13adb78f0f1f04f3bccc03a02918b842:66')" >
                                                         {{ vari[0].EXPIRES }}
                                                     </label> 

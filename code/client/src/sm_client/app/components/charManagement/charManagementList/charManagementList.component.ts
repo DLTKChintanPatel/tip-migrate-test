@@ -33,7 +33,7 @@ export class CharManagementList extends CharManagementCommonController implement
     gridInfo: CodeMaintenanceGridInfo<GCharMangMentQueryDTO> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
     gridListGenericName: GRID_CONTAINERS_GENERIC_NAMES;
-    gridListConfig: TipGridConfig<any>;
+    gridListConfig: TipGridConfig<GCharMangMentQueryDTO>;
     firstLoad: boolean;
     sortOptions: any;
     filter: any;
@@ -94,21 +94,12 @@ export class CharManagementList extends CharManagementCommonController implement
         this.filter = null;
     }
 
-    scrollToSelectedListRow(dataGrid, rowIndex) {
-        if (rowIndex >= 0) {
-            dataGrid.beginUpdate();
-            let pgSize = dataGrid.pageSize();
-            let pageIndex = Math.floor(rowIndex / pgSize);
-            dataGrid.pageIndex(pageIndex);
-            dataGrid.endUpdate();
-        }
-    }
-
     updateGridRow() {
         let dataGrid = this.dataGrid.getGridInstance();
         dataGrid.selectRows([this.domain.currentSelectedRecord], false ).then(() => {
             setTimeout(()=> {
-                this.scrollToSelectedListRow(dataGrid, this.domain.currentRecordIndex);
+                GridHelper.scrollToSelectedListRowAndPage(dataGrid, this.domain.currentRecordIndex,
+                    this.domain.currentSelectedRecord);
             }, 300);
         });
     }

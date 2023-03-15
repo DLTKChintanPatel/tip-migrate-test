@@ -15,10 +15,11 @@ import { SupplierFindFormComponent } from '../common/findFormAngular/supplierFin
 import DataService from '../../common/dataservice/dataService';
 import { GenericCodeMaintenanceHeaderButtonRowComponent } from '../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
 import { MESSAGE_DIALOG_BOX } from '../common/enums-angular';
-import MessageDialogBoxService from '../messageDialogBox/messageDialogBox.service';
+
 import { CharManagementCommonController } from './charManagementCommon.controller';
 import * as Tesseract from 'tesseract.js'
 import { isNullOrEmptyString } from '../../utils/objectUtils';
+import { MessageDialogBoxAngularService } from '../messageDialogBoxAngular/messageDialogBoxAngular.service';
 
 @Component({
 	selector: 'char-management',
@@ -30,7 +31,7 @@ export class CharManagement extends CharManagementCommonController implements On
     dataService: DataService;
     vari: any[];
     domain: CharManagementDomain;
-    messageDialogBoxService: MessageDialogBoxService;
+    messageDialogBoxService: MessageDialogBoxAngularService;
     uiRouter: UIRouter;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
     fromModule: string;
@@ -70,7 +71,7 @@ export class CharManagement extends CharManagementCommonController implements On
 
         this.domain = charManagementDomain;
         this.dataService = tipSharedService.dataService;
-        this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
+        this.messageDialogBoxService = tipSharedService.messageDialogBoxAngularService;
         this.userData = this.dataService.getUser().getUserData();
         this.charManagementService = charManagementService;
         this.vari = this.dataService.returnLanguage();

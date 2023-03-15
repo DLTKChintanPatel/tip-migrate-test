@@ -1,40 +1,49 @@
 // LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
-import { Component, Inject, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from '@angular/core';
+import { Component, OnDestroy, OnInit, ViewChild} from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { UIRouter } from '@uirouter/angular';
 import { CharManagementFormViewService } from './charManagementFormView.service';
 import { CharManagementDomain } from '../charManagement.domain';
 import $log from 'hlog';
-import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import DataService from 'src/sm_client/app/common/dataservice/dataService';
 import lodash from 'lodash';
-import { GenericCodeMaintenanceFormViewComponent } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
 import { CharManagementCommonController } from '../charManagementCommon.controller';
 import { frmtDateToDateWithoutTime } from 'src/sm_client/app/utils/dateUtils';
 import { Marvin, MarvinImage } from "marvinj-angular/marvinj";
 import createPanZoom from "panzoom";
 import { uiLayoutUtils } from 'src/sm_client/app/utils/uiLayoutUtils';
 import * as createjs from 'createjs-module';
-import { isNullOrEmptyString } from 'src/sm_client/app/utils/objectUtils';
+import { isNullOrEmptyString, isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 import { GridComponent, gridGetSelectedRowsDataAll } from '../../tipBasicComponents/grid/grid.component';
-import { Html2CanvasOptions, jsPDF } from "jspdf";
+import {  jsPDF } from "jspdf";
 import Enums from '../../common/enums';
 import { GridHelper } from '../../tipBasicComponents/grid/gridHelper.util';
 import { TipGridConfig } from '../../tipBasicComponents/grid/grid.types';
-import { TipQaUiElement, TipQaUiEvent } from '../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
+import { TipQaUiElement, TipQaUiElementId, TipQaUiEvent } from '../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
 import { TipZoomMemoFormComponent } from '../../common/tipZoomMemoForm/tipZoomMemoForm.component';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
-
 import { OperationFindFormComponent } from '../../common/findFormAngular/operationFindForm/operationFindForm.component';
-
-import { GRID_CONTAINERS_GENERIC_NAMES } from '../../common/enums-angular';
+import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
 import { TipAdminUiDrawerComponent } from '../../tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.component';
 import { CharManagementService } from '../charManagement.service';
 import { RiSpecificCriteriaFormView } from '../../riAdministration/riSpecificCriteria/riSpecificCriteriaFormView/riSpecificCriteriaFormView.component';
 import { SpecificCriteriaFormView } from '../../codeMaintenance/specificCriteria/specificCriteriaFormView/specificCriteriaFormView.component';
-import { DisplayObject } from 'createjs-module';
+import { MessageDialogBoxAngularService } from '../../messageDialogBoxAngular/messageDialogBoxAngular.service';
+import { GCharMngmntBubbles } from 'src/sm_client/app/common/dataservice/domain/gCharMngmntBubbles.model';
+import { CleanUpEvents, StateTransitionInfo } from '../../baseComponent.controller';
+import { CharManagementDataRequestDTO } from 'src/sm_client/app/common/dataservice/dto/charManagementDataRequestDTO.model';
+import { SupplierNameRequestDTO } from 'src/sm_client/app/common/dataservice/dto/supplierNameRequestDTO.model';
+import { GetAQLListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/getAQLListRequestDTO.model';
+import { DefaultListsForCriteriaRequestDTO } from 'src/sm_client/app/common/dataservice/dto/defaultListsForCriteriaRequestDTO.model';
+import { GCharMangMentQueryDTO } from 'src/sm_client/app/common/dataservice/dto/gCharMangMentQueryDTO.model';
+import { IpCriteria } from 'src/sm_client/app/common/dataservice/domain/ipCriteria.model';
+import { RiCriteria } from 'src/sm_client/app/common/dataservice/domain/riCriteria.model';
+import { GClassCode } from 'src/sm_client/app/common/dataservice/domain/gClassCode.model';
+import { GSampleLevels } from 'src/sm_client/app/common/dataservice/domain/GSampleLevels.model';
+import { GAqlSample } from 'src/sm_client/app/common/dataservice/domain/GAqlSample.model';
+
 
 
 @Component({
@@ -45,17 +54,11 @@ export class CharManagementFormView extends CharManagementCommonController imple
     charManagementFormViewService: CharManagementFormViewService;
     dataService: DataService;
     domain: CharManagementDomain;
-    messageDialogBoxService: MessageDialogBoxService;
+    messageDialogBoxService: MessageDialogBoxAngularService;
     uiRouter: UIRouter;
-    newCharManagementRecord: any;
-    record: any;
     vari: any[];
     readOnly: boolean;
-    
-    @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
-    scope: any;
-    charManagementDomain: any;
-    timeout: any;
+    charManagementDomain: CharManagementDomain;
     toggledOverlay: boolean;
     pageChanging: boolean;
     partNumberHeaderGridContainer: string;
@@ -63,7 +66,7 @@ export class CharManagementFormView extends CharManagementCommonController imple
     partNumberHeaderToMapGridContainer: string;
     partNumberHeaderToMapGridConfig: TipGridConfig<any>;
     negativeIndex: number;
-    currentBubbleRecord: any;
+    currentBubbleRecord: GCharMngmntBubbles;
     charMangementCritListContainer: string;
     charMangementCritListGenericName: string;
     partNumPartRevGridContainer: string;
@@ -73,7 +76,7 @@ export class CharManagementFormView extends CharManagementCommonController imple
     gridcanedit: boolean;
     pdfWidth: number;
     pdfHeight: number;
-    charDimensionPaneVisible: any;
+    charDimensionPaneVisible: boolean;
     partNumberHeaderInfo: any;
     selectionMode: any;
     stage: any;
@@ -137,16 +140,24 @@ export class CharManagementFormView extends CharManagementCommonController imple
     autoScanOngoing: boolean;
     manualScanLabel: string;
     autoScanLabel: string;
-    mappedHeaderList: any[];
+    mappedHeaderList: {
+        "headerField":      string,
+        "headerValue":      any,
+        "bubbleNo":         number,
+        "mappedFieldRelPk": number,
+    }[];
     charManageDrawerView: TipQaUiElement[] = [];
-    lookUpUIElementById: any;
+    lookUpUIElementById: Map<string | number, TipQaUiElement>;
     sortableOptionsHeaderDrawer: { disabled: boolean; };
     methodElementArrayList: { id: string; name: string; }[] = [];
     frequencyTypeList: string[] = [];
     qtyTypeList: string[] = [];
     toleranceTypeList: { id: string; name: string; }[] = [];
     charDropDownList: { name: string; symbol: string; fontSymbol: string; }[] = [];
-    headerFields: any[];
+    headerFields: {
+        "id":   TipQaUiElementId
+        "name": string
+    }[];
     accountabilityValues: { label: string; value: string; }[] = [];
     sensitivityLevelList: { id: string; name: string; }[] = [];
     charManagementStatus: string;
@@ -156,53 +167,70 @@ export class CharManagementFormView extends CharManagementCommonController imple
     };
     nameplateDetectionParams: { whiteSpaceParam: number; maxFontLineWidthParam: number; minTextWidthParam: number; greyScaleParam: number; };
     drawingSegmentsDetectionParams: { whiteSpaceParam: number; maxFontLineWidthParam: number; minTextWidthParam: number; greyScaleParam: number; };
-    partNumPartRevModalOpen: any;
-    detectingHighestSegments: any;
-    currentPage: any;
+    partNumPartRevModalOpen: boolean;
+    detectingHighestSegments: boolean;
+    currentPage: number;
     totalPage: number;
     pdf: any;
     xAxisSegCnt: number;
     yAxisSegCnt: number;
-    aqlArrayList: any[] = [];
-    levelList: any;
-    levelElementArrayList: any[] = [];
-    classCodeElementArrayList: any[] = [];
-    classCodeList: any[];
+    aqlArrayList: {
+        "aql":   GAqlSample,
+        "order": number
+    }[] = [];
+    levelList: GSampleLevels[];
+    levelElementArrayList: {
+        "value"?: string,
+        "label"?: string
+    }[] = [];
+    classCodeElementArrayList: {
+        "value"?: string,
+        "label"?: string
+    }[] = [];
+    classCodeList: GClassCode[];
     charDimEdited: boolean;
     charDimEnabled: boolean;
     acceptEditLabel: string;
     headerToMap: string;
-    criteriaList: any;
+    criteriaList: RiCriteria[] | IpCriteria[];
     isScreenReadOnly: boolean;
     critRecordList: any;
-    segX: any[];
-    segY: any[];
+    segX: {
+        "val":   any,
+        "coord": any
+    }[];
+    segY: {
+        "val":   any,
+        "coord": any
+    }[];
     minTop: number;
     minLeft: number;
     cropped: boolean;
     critRecordEdited: boolean;
     currentCritRecord: any;
-    currentBubbleRowIndex: any;
-    currentCriteriaModalScope: any;
+    currentBubbleRowIndex: number;
+    currentCriteriaModalScope: SpecificCriteriaFormView | RiSpecificCriteriaFormView;
     criteriaModalOpened: boolean;
-    drawingSegmentModified: any;
-    ipCriteriaModalScope: any;
-    riCriteriaModalScope: any;
+    drawingSegmentModified: boolean;
+    ipCriteriaModalScope: SpecificCriteriaFormView;
+    riCriteriaModalScope: RiSpecificCriteriaFormView;
     pageLabel: string;
     inspectionTypeRi: boolean;
     inspectionTypeIp: boolean;
     fromModule: string;
     critInstructionElement: { id: string; isReadOnly: boolean; dataSource: any; bindValue: string; };
     mapHeaderLabel: string;
-    jspdf: any;
-    pageBeforeExporting: any;
+    jspdf: jsPDF;
+    pageBeforeExporting: number;
     charManagementRecord: any;
     @ViewChild(TipAdminUiDrawerComponent) adminUiDrawer: TipAdminUiDrawerComponent;
     @ViewChild("charMangementCritListGrid") charMangementCritListDataGrid: GridComponent;
     charMangementCritListGridHelper: GridHelper;
-    operationFindForm = new LazyLoadedChildHelper<OperationFindFormComponent>();
-    alreadyLoadedCharMngmntRecord: any = {};
-    renderContext: any;
+
+    renderContext: {
+        canvasContext: CanvasRenderingContext2D;
+        viewport: any;
+    };
 
 
     riSpecificCriteria = new LazyLoadedChildHelper<RiSpecificCriteriaFormView>();
@@ -222,8 +250,7 @@ export class CharManagementFormView extends CharManagementCommonController imple
         this.charManagementFormViewService = charManagementFormViewService;
         this.domain = charManagementDomain;
         this.dataService = tipSharedService.dataService;
-        this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
-        this.record = {};
+        this.messageDialogBoxService = tipSharedService.messageDialogBoxAngularService;;
         $log.info("CharManagementFormViewController");
         this.charManagementFormViewService = charManagementFormViewService;
         this.charManagementDomain = charManagementDomain;
@@ -323,36 +350,31 @@ export class CharManagementFormView extends CharManagementCommonController imple
         super.onDestroy();
     }
 
-    // cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean  {
-    //     $log.info("cleanup eventType =" + eventType);
-    //     switch (eventType) {
-    //         case "stateChange":
-    //             super.cleanup()
-    //             $log.info("goingtostate=", transitionInfo.goingToState);
-    //             if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
-    //                 let warningMessage = this.vari[0].SAVE_DATA_WARNING;
-    //                 this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
-    //                 return false;
-    //             }
-    //             break;
-    //         case "unloadHandler":
-    //         case "tip:logout":
-    //             super.cleanup(eventType);
-    //             break;
-    //     }
-    //     return true;
-    // }
-
-    recordChanged(record: any) {
-        this.record = record;
-        this.readOnly = this.domain.isViewOnly() || (this.objectIsNullOrEmpty(record) && !this.domain.isNewRecord());
+    cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean  {
+        $log.info("cleanup eventType =" + eventType);
+        switch (eventType) {
+            case "stateChange":
+                super.cleanup()
+                $log.info("goingtostate=", transitionInfo.goingToState);
+                if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
+                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
+                    return false;
+                }
+                break;
+            case "unloadHandler":
+            case "tip:logout":
+                super.cleanup(eventType);
+                break;
+        }
+        return true;
     }
 
 
 
     loadPartNumbersOfHeader() {
         if (!this.objectIsEmpty(this.charManagementRecord) && this.charManagementRecord.gCharManagementPk) {
-            let params = {
+            let params : CharManagementDataRequestDTO = {
                 "charManagementPk": this.charManagementRecord.gCharManagementPk,
                 "businessUnit":     this.charManagementRecord.businessUnit,
             };
@@ -405,7 +427,6 @@ export class CharManagementFormView extends CharManagementCommonController imple
     }
 
     initEventListeners() {
-        let self = this;
         this.listElement = document.getElementById("rightClickMenu");
         this.listElement.style.display = "none";
 
@@ -1707,7 +1728,7 @@ export class CharManagementFormView extends CharManagementCommonController imple
                                     - this.charManagementRecord.yAxisSegmentEnd.charCodeAt(0)) + 1;
             }
 
-            let params = {
+            let params : CharManagementDataRequestDTO = {
                 "charManagementPk": this.charManagementRecord.gCharManagementPk,
                 "businessUnit":     this.charManagementRecord.businessUnit
             };
@@ -1717,14 +1738,9 @@ export class CharManagementFormView extends CharManagementCommonController imple
                     if (message) {
                         self.showWarningMessage(message);
                     } else {
-                        let contentDispositionHeader = response.headers.get('Content-Disposition');
-                        let fileName = contentDispositionHeader.split(';')[1].trim().split('=')[1].slice(1, -1);
                         let file = response.body;
                         if (file) {
-                            
                             const buffer = await new Response(file).arrayBuffer();
-                            //const typedarray = [...new Uint8Array(buffer)];
-                            
                             if (this.charManagementRecord.fileName.endsWith("pdf")) {
                                 self.renderPdf(buffer);
                             } else {
@@ -1741,7 +1757,7 @@ export class CharManagementFormView extends CharManagementCommonController imple
         let self = this;
         if (!this.objectIsEmpty(this.charManagementRecord)
             && this.charManagementRecord.gCharManagementPk && !this.pageChanging && !this.toggledOverlay) {
-            let params = {
+            let params : CharManagementDataRequestDTO = {
                 "charManagementPk": this.charManagementRecord.gCharManagementPk,
                 "businessUnit":     this.charManagementRecord.businessUnit
             };
@@ -1791,7 +1807,7 @@ export class CharManagementFormView extends CharManagementCommonController imple
     validateSupplierAndGetSiteCodes() {
         let self = this;
         if (this.charManagementRecord && this.charManagementRecord.supplier) {
-            let params = {
+            let params : SupplierNameRequestDTO = {
                 "businessUnit": this.userData.businessUnit,
                 "supplier":     this.charManagementRecord.supplier
             };
@@ -1805,7 +1821,7 @@ export class CharManagementFormView extends CharManagementCommonController imple
     getAqlSampleListByPlanCode() {
         let self = this;
         if (this.charManagementRecord && this.charManagementRecord.planCode && this.charManagementRecord.businessUnit) {
-            let params = {
+            let params : GetAQLListRequestDTO = {
                 "businessUnit": this.charManagementRecord.businessUnit,
                 "planCode":     this.charManagementRecord.planCode
             };
@@ -1849,7 +1865,7 @@ export class CharManagementFormView extends CharManagementCommonController imple
         this.classCodeElementArrayList = [];
         this.classCodeList = [];
         this.levelList = [];
-        let params = {
+        let params : DefaultListsForCriteriaRequestDTO = {
             "appliesToModule": ((this.charManagementRecord && this.charManagementRecord.inspectionType) ? this.charManagementRecord.inspectionType : "IR")
         };
         this.charManagementFormViewService.getDescriptionListsData(params).subscribe(data =>{
@@ -2064,19 +2080,6 @@ export class CharManagementFormView extends CharManagementCommonController imple
             this.removeAllBubbles();
         }
     }
-
-    // getEditorConfigForStandardDisp() {
-    //     let self = this;
-    //     let editorConfig = this.getDefaultHtmlEditorConfig();
-    //     editorConfig.height = 250;
-    //     editorConfig.readOnly = 'false';
-    //     editorConfig.bindingOptions = {
-    //         "value":    'vm.standardDispoModalValue',
-    //         "readOnly": 'false',
-    //         "disabled": 'false'
-    //     };
-    //     return editorConfig;
-    // }
 
     initCharDimProperties(text, bubble, bubbleId) {
         let textRows = text.split('\n');
@@ -2380,7 +2383,6 @@ export class CharManagementFormView extends CharManagementCommonController imple
 
     bubbleAcceptEdit() {
         let bubble = this.getBubbleElement(this.currentBubbleId);
-
         if (this.charDimEnabled) {
             this.charDimEdited = true;
             this.updateCharDimProperties(this);
@@ -2509,7 +2511,7 @@ export class CharManagementFormView extends CharManagementCommonController imple
             if (this.headerToMap.includes("Tol")) {
                 showModal('#globalTolerancesModal');
             } else {
-                self.timeout(() => {
+                setTimeout(() => {
                     $("#openCloseAdminPaneAnchor").trigger("click");
                 }, 10);
             }
@@ -2652,7 +2654,6 @@ export class CharManagementFormView extends CharManagementCommonController imple
     }
 
     getCharManagementCritListGridConfigs() {
-        let self = this;
         let gridConfig = GridComponent.getGridDefaultConfig(this.charMangementCritListContainer);
         gridConfig.columns = this.charManagementFormViewService.getCritListGridColumns(this.vari[0]);
         gridConfig.columnAutoWidth = true;
@@ -2785,7 +2786,7 @@ export class CharManagementFormView extends CharManagementCommonController imple
                     "reuseAttachGrp": false,
                     "isDmTemplate":   false
                 };
-                return self.dataService.updateAttachmentWithMultipart(attachParams.attachmentFile, attachParams, true)
+                return self.tipSharedService.angularDataService.updateAttachmentWithMultipart(attachParams.attachmentFile, attachParams, true)
                     .then(response => {
                         if ( response.data.attachmentGrp != null && response.data.attachmentGrp > 0 ) {
                             resolve(response.data.attachmentGrp);
@@ -2829,26 +2830,6 @@ export class CharManagementFormView extends CharManagementCommonController imple
         let index = this.domain.bubbleList.findIndex(b => b.bubbleState == "N" && b.bubbleType != "H");
         return index == -1;
     }
-    
-    cleanup(eventType, transitionInfo?) {
-        $log.info("cleanup eventType =" + eventType);
-        switch (eventType) {
-            case "stateChange":
-                super.cleanup()
-                $log.info("goingtostate=", transitionInfo.goingToState);
-                if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
-                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
-                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                    return false;
-                }
-                break;
-            case "unloadHandler":
-            case "tip:logout":
-                super.cleanup(eventType);
-                break;
-        }
-        return true;
-    }
 
     loadPage(pageNumber) {
         let self = this;
@@ -2868,17 +2849,12 @@ export class CharManagementFormView extends CharManagementCommonController imple
             self.originalCanvas.height = viewport.height;
             self.originalCanvas.width = viewport.width;
 
-            // Render PDF page into canvas context
+            
             let renderContext = {
                 "canvasContext": context,
                 "viewport":      viewport
             };
-            // if (lodash.isEqual(renderContext,this.domain.renderContext)) {
-            //     this.hideLoadPanel();
-            //     return;
-            // } else {
-            //     this.domain.renderContext = lodash.cloneDeep(renderContext);
-            // }
+
             let renderTask = page.render(renderContext);
 
             renderTask.promise.then(() => {
@@ -3623,7 +3599,7 @@ export class CharManagementFormView extends CharManagementCommonController imple
         y = Math.max(y - this.bubbleRadius, this.bubbleRadius);
         let circle = new createjs.Shape();
         this.colorCircle(circle, bubbleState == 'N' ? this.activeBubbleColor : this.acceptedBubbleColor);
-        circle.alpha = .2;
+        circle.alpha = .8;
         circle.x = x;
         circle.y = y;
         element.circle = circle;
@@ -3838,7 +3814,7 @@ export class CharManagementFormView extends CharManagementCommonController imple
     }
 
     updateBubbleAdditionalProperties(goingToBubbleState) {
-        if (this.isNullOrUndefined(this.currentBubbleRecord.bubbleAdditionalProperties)) {
+        if (isNullOrUndefined(this.currentBubbleRecord.bubbleAdditionalProperties)) {
             this.currentBubbleRecord.bubbleAdditionalProperties = this.getDefaultBubbleAdditionalProperties();
         } else {
             if (goingToBubbleState === "A") {
@@ -3930,6 +3906,7 @@ export class CharManagementFormView extends CharManagementCommonController imple
         showModal("#partNumPartRevGridModal");
         this.partNumPartRevModalOpen = true;
     }
+
     headerPartNumberRelationGridUpdated() {
         this.partNumberHeaderInfo.savePartNumberRelList = true;
         this.dataModified();
@@ -4394,17 +4371,5 @@ export class CharManagementFormView extends CharManagementCommonController imple
         this.removeIfPreviousHeaderExist("partRevision", true, partToDelete.gCharMngmntPartNumRelPk, true);
         this.removePartNumberFromDeselectListOfBubbles(partToDelete, this, this.partNumberHeaderInfo.partNumberList);
         this.headerPartNumberRelationGridUpdated();
-    }
-
-    enableDisableFrequencyFields() {
-        
-    }
-
-    inspectLevelChanged() {
-
-    }
-
-    classCodeChanged() {
-
     }
 }

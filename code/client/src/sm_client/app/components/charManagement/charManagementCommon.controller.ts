@@ -6,7 +6,6 @@ import {UIRouter} from '@uirouter/angular';
 import { StateParams } from "@uirouter/core";
 import { CharManagementDomain } from './charManagement.domain';
 import BaseComponentController from '../baseComponent.controller';
-import MessageDialogBoxService from '../messageDialogBox/messageDialogBox.service';
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../common/enums-angular';
 import lodash from 'lodash';
 import { dateToFrmtDate } from '../../utils/dateUtils';
@@ -21,13 +20,12 @@ import { SupplierFindFormEvent } from '../common/findFormAngular/supplierFindFor
 import { map } from 'rxjs/operators';
 import { CharManagementService } from './charManagement.service';
 import { firstValueFrom } from '../../utils/observableUtils';
-
-
-
-
+import { MessageDialogBoxAngularService } from '../messageDialogBoxAngular/messageDialogBoxAngular.service';
+import { IpSetup } from '../../common/dataservice/domain/ipSetup.model';
+import { RiSetup } from '../../common/dataservice/domain/riSetup.model';
 
 export class CharManagementCommonController extends BaseComponentController {
-    messageDialogBoxService: MessageDialogBoxService;
+    messageDialogBoxService: MessageDialogBoxAngularService;
     charManagementService: CharManagementService;
     domain: CharManagementDomain;
     gridListContainer: string;
@@ -41,7 +39,7 @@ export class CharManagementCommonController extends BaseComponentController {
     constructor(name: string,charManagementService: CharManagementService, uiRouter : UIRouter, charManagementDomain: CharManagementDomain, tipSharedService: TipSharedService) {
         super(name, tipSharedService.dataService, uiRouter, null, tipSharedService);
         this.charManagementService = charManagementService;
-        this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
+        this.messageDialogBoxService = tipSharedService.messageDialogBoxAngularService;
         this.domain = charManagementDomain;
     }
 

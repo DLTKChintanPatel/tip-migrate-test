@@ -45,7 +45,7 @@ export class CharManagementDomain extends EventQueueService<CharManagementDomain
     menuAccessKey: string;
     tabInfoList: TabInfo[];
     viewOnly: boolean;
-    mapSource: DataSource<any, any>;
+    mapSource: DataSource<GCharMangMentQueryDTO, GCharMangMentQueryDTO>;
     fileRef: File;
     charManagementRecord: GCharMangMentQueryDTO;
     originalSelectedRecord: GCharMangMentQueryDTO;
@@ -55,7 +55,7 @@ export class CharManagementDomain extends EventQueueService<CharManagementDomain
     userHasEditAccess: boolean;
     bubbleList: GCharMngmntBubbles[];
     updatedBubbleList: GCharMngmntBubbles[];
-    tesseractWorker: any;
+    tesseractWorker: Tesseract.Worker;
     ipSetup: IpSetup;
     riSetup: RiSetup;
     exporting: boolean;
@@ -73,19 +73,16 @@ export class CharManagementDomain extends EventQueueService<CharManagementDomain
     manufacturerFindForm = new LazyLoadedChildHelper<ManufacturerFindFormComponent>();
     charManagementListGridData: any;
     formViewScope: CharManagementFormView;
-    renderContext: any;
-    alreadyLoadedCharMngmntRecord: GCharMangMentQueryDTO;
+
 
     constructor () {
         super();
-        // Country code is bu Independent, if your module is not bu independent set false here;
+        
         this.buIndependent = false;
         
-        // Set your menu access param key here
+        
         this.menuAccessKey = 'IPfrmIpCharacteristicManagement4';
 
-        // Returns tab list of 3 tabs - Query, List, Form View - Check method info
-        // In case your tabs are different add to the default list or prepare your own list.
         this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("app.charmanagement", "CHARECTERISTICS");
         this.queryData = {};
         

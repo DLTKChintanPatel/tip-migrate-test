@@ -17,7 +17,6 @@ import { ProcessFindFormModule } from "../common/findFormAngular/processFindForm
 import { PoNumberFindFormModule } from "../common/findFormAngular/poNumberFindForm/poNumberFindForm.module";
 import { SupplierFindFormModule } from "../common/findFormAngular/supplierFindForm/supplierFindForm.module";
 import { ManufacturerFindFormModule } from "../common/findFormAngular/manufacturerFindForm/manufacturerFindForm.module";
-import { DxLoadIndicatorModule } from "devextreme-angular";
 
 @NgModule({
   imports: [
