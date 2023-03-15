@@ -2,29 +2,24 @@
     <div class="white-bk">
         <div class="row">
             <div class="col-sm-12">
-                <tipgrid
-                        gridcontainer= "vm.specificCalibrationListGridContainer"
-                        gridconfig= "vm.specificCalibrationListGridConfig"
-                        results= "vm.specificCalibrationList"
-                        gridcanedit= "vm.gridCanEdit"
-                        stategenericname= "vm.specificCalibrationListGenericName"
-                        selectedgridlayoutconfig= "vm.selectedGridLayoutConfig[vm.specificCalibrationListGridContainer]"
-                        lang= "vm.vari[0]"
-                        securitygroups= "vm.securityGroups"
-                        savestate= "vm.saveGridConfigOkClick"
-                        deletestate= "vm.onGridConfigDeleteClick"
-                        pagescope= "vm">
-                    </tipgrid>
+                <tip-grid-angular
+                    [gridContainer]= "specificCalibrationListGridContainer"
+                    [gridConfig]= "specificCalibrationListGridConfig"
+                    [results]= "domain.currentGridResults"
+                    [stateGenericName]= "specificCalibrationListGenericName"
+                    [gridHelper]="gridHelper"
+                    [lang]= "vari[0]">
+                </tip-grid-angular>
             </div>
         </div>
     </div>
 </div>
 
-<!-- Pivot Grid Modal -->
-<tippivotgrid
-    pivotgridcontainer="vm.pivotGridContainer"
-    pivotgridconfig="vm.pivotGridConfig.gridConfig"
-    pivotchartconfig="vm.pivotGridConfig.chartConfig"
-    lang= "vm.vari[0]"
+<!-- Pivot Grid Modal --> <!-- TODO: found no use -->
+<!-- <tippivotgrid
+    pivotgridcontainer="pivotGridContainer"
+    pivotgridconfig="pivotGridConfig.gridConfig"
+    pivotchartconfig="pivotGridConfig.chartConfig"
+    lang= "vari[0]"
     pagescope= "vm">
-</tippivotgrid>
+</tippivotgrid> -->

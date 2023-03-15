@@ -35,6 +35,7 @@ export type GridDataType =
     {
         isReviewTextRevised?: string,
         isInstTextRevised?: string,
+        critStatus?: string;
     }
 ;
 
@@ -52,8 +53,10 @@ export class SpecificCalibrationDomain extends EventQueueService<SpecificCalibra
     criteriaGridData: GridDataType[]; // TODO: type check
     originalSelectedListRow: GridDataType; // TODO: type same as criteriaGridData
     selectedListRow: GridDataType;
+    selectedRowIndex: number;
     currentCritRecordIndex: number;
     currentRecordIndex: number;
+    originalGridData: GridDataType[];
     currentGridResults: GridDataType[]; // TODO: type same as criteriaGridData
     headerData: HeaderDataType; // TODO: type check again
     modifiedCritRecord: ModifiedCritRecordType; // TODO: type same as criteriaGridData
@@ -75,6 +78,7 @@ export class SpecificCalibrationDomain extends EventQueueService<SpecificCalibra
     focusId: string;
     ipDto: any;/* TODO: type check */
     screenIsViewOnly: boolean;
+    gridState: any;
 
     constructor () {
         super();
@@ -131,6 +135,7 @@ export class SpecificCalibrationDomain extends EventQueueService<SpecificCalibra
         this.selectedListRow = null;
         this.currentCritRecordIndex = 0;
         this.currentRecordIndex = 0;
+        this.selectedRowIndex = -1;
         this.currentGridResults = [];
     }
 
@@ -176,12 +181,32 @@ export class SpecificCalibrationDomain extends EventQueueService<SpecificCalibra
         this.selectedListRow = selectedListRow;
     }
 
+    getOriginalGridData(): GridDataType[] {
+        return this.criteriaGridData;
+    }
+
     getCurrentGridResults () {
         return this.currentGridResults;
     }
 
     setCurrentGridResults ( data ) {
         this.currentGridResults = data;
+    }
+
+    getSelectedRowIndex(): number {
+        return this.currentCritRecordIndex;
+    }
+
+    setSelectedRowIndex(index: number): void {
+        this.currentCritRecordIndex = index;
+    }
+
+    setGridState(state: any): void {
+        this.gridState = state;
+    }
+
+    getGridState(): any {
+        return this.gridState;
     }
 
     dumpToLog () {

@@ -6,6 +6,7 @@ import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttrib
 import { AssetNumberFindFormModule } from "../../common/findFormAngular/assetNumberFindForm/assetNumberFindForm.module";
 import { SpecificCalibrationComponent } from "./specificCalibration.component";
 import { specificCalibrationState } from "./specificCalibration.state";
+import { SpecificCalibrationListModule } from "./specificCalibrationList/specificCalibrationList.module";
 import { SpecificCalibrationQueryModule } from "./specificCalibrationQuery/specificCalibrationQuery.module";
 
 @NgModule({
@@ -19,6 +20,7 @@ import { SpecificCalibrationQueryModule } from "./specificCalibrationQuery/speci
             ],
         }),
         SpecificCalibrationQueryModule,
+        SpecificCalibrationListModule,
         AssetNumberFindFormModule,
 
     ],

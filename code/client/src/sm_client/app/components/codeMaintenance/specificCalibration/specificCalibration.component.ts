@@ -115,12 +115,6 @@ export class SpecificCalibrationComponent extends SpecificCalibrationCommonContr
         return memoText;
     }
 
-    updateHeaderInfo ( critRecord?: any/* TODO: type check */ ): void {
-        this.domain.headerData.critCode = critRecord ? critRecord.critCode : "";
-        this.domain.headerData.critStatus /* TODO: update header type. find model class with this property */ = critRecord ? critRecord.critStatus : "";
-        this.domain.headerData.businessUnit = critRecord ? critRecord.businessUnit : "";
-    }
-
     checkIfUnsavedDataAvailable (): boolean {
         // this.critCodeScope.$broadcast( 'UPDATE_DOMAIN_OBJ' );
         this.domain.dispatchEvent('UPDATE_DOMAIN_OBJ');

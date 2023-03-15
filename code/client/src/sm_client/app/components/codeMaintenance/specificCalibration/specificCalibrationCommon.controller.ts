@@ -1,6 +1,6 @@
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import BaseComponentController from "../../baseComponent.controller";
-import { SpecificCalibrationDomain } from "./specificCalibration.domain";
+import { GridDataType, SpecificCalibrationDomain } from "./specificCalibration.domain";
 import { SpecificCalibrationService } from "./specificCalibration.service";
 
 export class SpecificCalibrationCommonController extends BaseComponentController {
@@ -17,5 +17,11 @@ export class SpecificCalibrationCommonController extends BaseComponentController
         $( '#deleteRecordButton' ).prop( 'disabled', this.domain.deleteDisable );
         $( '#saveRecordButton' ).prop( 'disabled', this.domain.saveDataDisable );
         $( '#cancelRecordChangesButton' ).prop( 'disabled', this.domain.saveDataDisable );
+    }
+
+    updateHeaderInfo ( critRecord?: GridDataType ): void {
+        this.domain.headerData.critCode = critRecord ? critRecord.critCode : "";
+        this.domain.headerData.critStatus = critRecord ? critRecord.critStatus : "";
+        this.domain.headerData.businessUnit = critRecord ? critRecord.businessUnit : "";
     }
 }
