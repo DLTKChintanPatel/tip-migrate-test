@@ -55,7 +55,8 @@ export class LoggedInUsers extends BaseComponentController implements OnInit, On
 
     
     refresh() {
-        this.rootScope.$broadcast('LOGGED_IN_USERS_REFRESH');
+        //this.rootScope.$broadcast('LOGGED_IN_USERS_REFRESH');
+        this.domain.dispatchEvent('LOGGED_IN_USERS_REFRESH');
     }
     
 }

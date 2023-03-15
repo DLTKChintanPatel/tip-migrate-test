@@ -10,7 +10,8 @@ import { CODE_MAINTENANCE_TABS } from "src/sm_client/app/components/common/enums
 import { GridComponent } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
 import { CodeMaintenanceDomainInterface } from "src/sm_client/app/interfaces/codeMaintenanceDomain.interface";
 
-export type LoggedInUsersDomainEventTypes = DomainEventTypes;
+
+export type LoggedInUsersDomainEventTypes = DomainEventTypes | "LOGGED_IN_USERS_REFRESH";
 
 @Injectable({
     providedIn : 'root',

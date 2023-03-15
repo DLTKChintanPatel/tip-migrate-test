@@ -59,6 +59,9 @@ export class LoggedInUsersChart extends BaseComponentController implements OnIni
 
     ngOnInit(): void {
         super.onInit();
+        this.subscribeToEventQueueService(this.domain, "LOGGED_IN_USERS_REFRESH", () => {
+            this.loadData();
+        });
     }
 
     ngOnDestroy(): void {
