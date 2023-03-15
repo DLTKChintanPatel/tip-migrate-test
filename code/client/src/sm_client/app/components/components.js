@@ -49,7 +49,7 @@ import './masterData/masterData';
 //import './partGroupToCommonRelation/partGroupToCommonRelation';
 // import './ipCommodityToCommonRelation1/ipCommodityToCommonRelation';
 //import './processToCommonRelation/processToCommonRelation';
-import serialAssign from './serialAssign/serialAssign';
+// import serialAssign from './serialAssign/serialAssign';
 import './codeMaintenance/dataSegment/dataSegment';
 // import './codeMaintenance/approvalGroup/approvalGroup';
 import './workInstruction/workInstruction';
@@ -195,7 +195,7 @@ export default angular.module('app.components', [
     'app.sfedashboard',
     stepOrderFindFormModule.name, // added to ignore stepOrderFindFormModule not found in ipInspect
     'app.fai',
-    serialAssign.name,
+   // serialAssign.name,
     'app.documentviewer',
     // 'app.ipcommoncriteria',
     'app.masterdata',

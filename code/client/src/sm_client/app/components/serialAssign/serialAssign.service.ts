@@ -1,112 +1,119 @@
 // LINT_TAG 175E74D81C4B8585739BAEE83D187F27F8F7CBF3F47CCE86BD464C34F321ACF6
 'use strict';
+import { Injectable } from '@angular/core';
 import $log from 'hlog';
+import { map } from 'rxjs/operators';
+import { AngularDataService } from '../../common/dataservice/angularDataService.service';
+import { TipGridColumn } from '../tipBasicComponents/grid/grid.types';
 
-class serialAssignService {
-    constructor ( dataService ) {
-        this.dataService = dataService;
-        $log.info( "serialAssignService" );
+@Injectable({
+    providedIn: 'root',
+})
+export class SerialAssignService {
+    angularDataService: AngularDataService;
+
+    constructor(angularDataService: AngularDataService) {
+        this.angularDataService = angularDataService;
     }
 
     //
     getCustomerData ( params ) {
-        return this.dataService.getCustomerData( params ).then ( data => data.data );
+        return this.angularDataService.getCustomerData( params ).pipe(map(response => response.body ));
     }
 
     getWorkOrderData ( params ) {
-        return this.dataService.getWorkOrder( params ).then ( data => data.data );
+        return this.angularDataService.getWorkOrder( params ).pipe(map(response => response.body ));
     }
 
     getPartData ( params ) {
-        return this.dataService.getItemMaster( params ).then ( data => data.data );
+        return this.angularDataService.getItemMaster( params ).pipe(map(response => response.body ));
     }
 
     getCustomerPartRel ( params ) {
-        return this.dataService.getCustomerPartRel( params ).then ( data => data.data );
+        return this.angularDataService.getCustomerPartRel( params ).pipe(map(response => response.body ));
     }
 
     createTc ( params ) {
-        return this.dataService.createTc( params ).then ( data => data.data );
+        return this.angularDataService.createTc( params ).pipe(map(response => response.body ));
     }
 
     getSerialAssign ( params ) {
-        return this.dataService.getAssignedSerialNumbersForWorkOrder( params ).then ( data => data.data );
+        return this.angularDataService.getAssignedSerialNumbersForWorkOrder( params ).pipe(map(response => response.body ));
     }
 
     assignSerialNumbersToWO ( params ) {
-        return this.dataService.assignSerialNumbersToWO( params ).then ( data => data.data );
+        return this.angularDataService.assignSerialNumbersToWO( params ).pipe(map(response => response.body ));
     }
 
     autoGenerateSerialNumbers ( params ) {
-        return this.dataService.autoGenerateSerialNumbers( params ).then ( data => data.data );
+        return this.angularDataService.autoGenerateSerialNumbers( params ).pipe(map(response => response.body ));
     }
 
     autoAssignCustSerialNumbers( params) {
-        return this.dataService.autoAssignCustSerialNumbers(params).then(data => data.data);
+        return this.angularDataService.autoAssignCustSerialNumbers(params).pipe(map(response => response.body ));
     }
 
     reassignSerialNumbersToWO ( params ) {
-        return this.dataService.reassignSerialNumbersToWO( params ).then ( data => data.data );
+        return this.angularDataService.reassignSerialNumbersToWO( params ).pipe(map(response => response.body ));
     }
 
     unassignSerialNumbersFromWO ( params ) {
-        return this.dataService.unassignSerialNumbersFromWO( params ).then ( data => data.data );
+        return this.angularDataService.unassignSerialNumbersFromWO( params ).pipe(map(response => response.body ));
     }
 
     getTraceableBOMUpper ( params ) {
-        return this.dataService.getTraceableBOMUpper( params ).then ( data => data.data );
+        return this.angularDataService.getTraceableBOMUpper( params ).pipe(map(response => response.body ));
     }
 
     getTraceableBOMLower ( params ) {
-        return this.dataService.getTraceableBOMLower( params ).then ( data => data.data );
+        return this.angularDataService.getTraceableBOMLower( params ).pipe(map(response => response.body ));
     }
 
     getConfigurationPartRev ( params ) {
-        return this.dataService.getConfigurationPartRev( params ).then ( data => data.data );
+        return this.angularDataService.getConfigurationPartRev( params ).pipe(map(response => response.body ));
     }
 
-    getReassignListColumns ( lang ) {
+    getReassignListColumns ( lang: Map<string, string> ) : Array<TipGridColumn> {
         return [
             {
                 "alignment":       "center",
                 "dataField":       "serialNumber",
-                "caption":         lang.SERIAL_NUMBER,
+                "caption":         lang["SERIAL_NUMBER"],
                 "allowEditing":    true,
                 "validationRules": [ { "type": "required" } ]
             },
             {
                 "alignment":       "center",
                 "dataField":       "partNumber",
-                "caption":         lang.PART_NUMBER,
+                "caption":         lang["PART_NUMBER"],
                 "allowEditing":    true,
                 "validationRules": [ { "type": "required" } ]
             },
             {
                 "alignment":    "center",
                 "dataField":    'prevWorkOrder',
-                "caption":      lang.PREV_WO,
-                "readOnly":     true,
+                "caption":      lang["PREV_WO"],
                 "allowEditing": false
             }
         ];
     }
 
-    getSerialColumn ( lang ) {
+    getSerialColumn ( lang: Map<string, string> ) : Array<TipGridColumn> {
         return [
             {
                 "alignment": "center",
                 "dataField": 'serialNumber',
-                "caption":   lang.SERIAL_NUMBER
+                "caption":   lang["SERIAL_NUMBER"]
             }
         ];
     }
 
-    getAssignListColumns ( lang ) {
+    getAssignListColumns ( lang: Map<string, string> ) : Array<TipGridColumn> {
         return [
             {
                 "alignment":          "center",
                 "dataField":          'configCreated',
-                "caption":            lang.CONFIGURATION_CREATED,
+                "caption":            lang["CONFIGURATION_CREATED"],
                 "dataType":           'boolean',
                 "calculateCellValue": function ( data ) {
                     let cellvalue = ( data.configCreated == 'T' || data.configCreated == true ) ? true : false;
@@ -120,22 +127,22 @@ class serialAssignService {
             {
                 "alignment": "center",
                 "dataField": 'serialNum',
-                "caption":   lang.ASSIGN_SERIALNUM
+                "caption":   lang["ASSIGN_SERIALNUM"]
             },
             {
                 "alignment": "center",
                 "dataField": 'partNumber',
-                "caption":   lang.PART_NUMBER
+                "caption":   lang["PART_NUMBER"]
             },
             {
                 "alignment": "center",
                 "dataField": 'itemType',
-                "caption":   lang.ITEM_TYPE
+                "caption":   lang["ITEM_TYPE"]
             },
             {
                 "alignment":          "center",
                 "dataField":          'labelPrinted',
-                "caption":            lang.LABEL_PRINTED,
+                "caption":            lang["LABEL_PRINTED"],
                 "dataType":           'boolean',
                 "calculateCellValue": function ( data ) {
                     let cellvalue = ( data.labelPrinted == 'T' || data.labelPrinted == true ) ? true : false;
@@ -149,126 +156,119 @@ class serialAssignService {
             {
                 "alignment": "center",
                 "dataField": 'custSerialNumber',
-                "caption":   lang.CUSTOMER_SERIAL_NUMBER
+                "caption":   lang["CUSTOMER_SERIAL_NUMBER"]
             },
             {
                 "alignment": "center",
                 "dataField": 'assetId',
-                "caption":   lang.ASSET_ID
+                "caption":   lang["ASSET_ID"]
             },
             {
                 "alignment": "center",
                 "dataField": 'locateCode',
-                "caption":   lang.LOCATION_CODE
+                "caption":   lang["LOCATION_CODE"]
             },
             {
                 "alignment": "center",
                 "dataField": 'contract',
-                "caption":   lang.CONTRACT
+                "caption":   lang["CONTRACT"]
             },
             {
                 "alignment": "center",
                 "dataField": 'contractLine',
-                "caption":   lang.CONTRACT_LINE
+                "caption":   lang["CONTRACT_LINE"]
             },
             {
                 "alignment": "center",
                 "dataField": 'customerNumber',
-                "caption":   lang.CUSTOMER
+                "caption":   lang["CUSTOMER"]
             },
             {
                 "alignment": "center",
                 "dataField": 'concatenatedUid',
-                "caption":   lang.CONCAT_UID
+                "caption":   lang["CONCAT_UID"]
             },
             {
                 "alignment": "center",
                 "dataField": 'storedUid',
-                "caption":   lang.STORED_UID
+                "caption":   lang["STORED_UID"]
             }
         ];
     }
 
-    getIntCustListColumns ( lang, custSnValidate ) {
+    getIntCustListColumns ( lang: Map<string, string>, custSnValidate ) : Array<TipGridColumn> {
         return [
             {
                 "alignment":    "center",
                 "dataField":    'serialNumber',
-                "caption":      lang.ASSIGN_SERIALNUM,
-                "readOnly":     true,
+                "caption":      lang["ASSIGN_SERIALNUM"],
                 "allowEditing": false
             },
             {
                 "alignment":          "center",
                 "dataField":          'custSerialNumber',
-                "caption":            lang.CUSTOMER_SERIAL_NUMBER,
+                "caption":            lang["CUSTOMER_SERIAL_NUMBER"],
                 "allowEditing":       true,
                 "headerCellTemplate": (columnHeader, headerInfo) => {
                     if (custSnValidate === 'N' || custSnValidate === 'O') {
-                        columnHeader.append(lang.CUSTOMER_SERIAL_NUMBER);
+                        columnHeader.append(lang["CUSTOMER_SERIAL_NUMBER"]);
                     } else {
-                        columnHeader.append(`${lang.CUSTOMER_SERIAL_NUMBER}<span class="red-color">*</div>`);
+                        columnHeader.append(`${lang["CUSTOMER_SERIAL_NUMBER"]}<span class="red-color">*</div>`);
                     }
                 }
             },
             {
                 "alignment":    "center",
                 "dataField":    'locateCode',
-                "caption":      lang.LOCATION_CODE,
+                "caption":      lang["LOCATION_CODE"],
                 "allowEditing": true
             },
             {
                 "alignment":    "center",
                 "dataField":    'customerNumber',
-                "caption":      lang.CUSTOMER,
+                "caption":      lang["CUSTOMER"],
                 "allowEditing": true
             },
             {
                 "alignment":    "center",
                 "dataField":    'contract',
-                "caption":      lang.CONTRACT,
+                "caption":      lang["CONTRACT"],
                 "allowEditing": true
             },
             {
                 "alignment":    "center",
                 "dataField":    'contractLine',
-                "caption":      lang.CONTRACT_LINE,
+                "caption":      lang["CONTRACT_LINE"],
                 "allowEditing": true
             },
             {
                 "alignment": "center",
                 "dataField": 'assetId',
-                "caption":   lang.ASSET_ID
+                "caption":   lang["ASSET_ID"]
             },
         ];
     }
 
-    getBomPartRevListColumns ( lang ) {
+    getBomPartRevListColumns ( lang: Map<string, string> ) :  Array<TipGridColumn> {
         return [
             {
                 "alignment": "center",
                 "dataField": 'ulPartNumber',
-                "caption":   lang.PART_NUMBER
+                "caption":   lang["PART_NUMBER"]
             },
             {
                 "alignment": "center",
                 "dataField": 'ulPartRev',
-                "caption":   lang.PART_REVISION
+                "caption":   lang["PART_REVISION"]
             },
             {
                 "alignment": "center",
                 "dataField": 'workOrder',
-                "caption":   lang.WORK_ORDER
+                "caption":   lang["WORK_ORDER"]
             }
 
         ];
     }
 
-    static factory ( dataService ) {
-        return new serialAssignService( dataService );
-    }
 }
 
-serialAssignService.factory.$inject = [ 'dataService' ];
-
-export default serialAssignService;

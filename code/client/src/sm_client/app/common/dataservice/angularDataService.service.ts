@@ -2380,6 +2380,13 @@ import { ItemMasterCustomDataGetResponseDTO } from "./dto/itemMasterCustomDataGe
 import { GetTcBomRecordsRequestDTO } from "./dto/getTcBomRecordsRequestDTO.model";
 import { LowerLevelListResponseDTO } from "./dto/lowerLevelListResponseDTO.model";
 import { UpdateTcBomRecordsRequestDTO } from "./dto/updateTcBomRecordsRequestDTO.model";
+import { GCustomerPartRequestDTO } from './dto/gCustomerPartRequestDTO.model';
+import { GCustomerPartResponseDTO } from './dto/gCustomerPartResponseDTO.model';
+import { SerialAssignRequestDTO } from './dto/serialAssignRequestDTO.model';
+import { SerialAssignResponseDTO } from './dto/serialAssignResponseDTO.model';
+import { TcBOMLowerRequestDTO } from './dto/tcBOMLowerRequestDTO.model';
+import { SerialAssignGetRequestDTO } from './dto/serialAssignGetRequestDTO.model';
+import { SerialAssignGetResponseDTO } from './dto/serialAssignGetResponseDTO.model';
 
 
 const HTTP = new WeakMap();
@@ -10288,6 +10295,38 @@ export class AngularDataService {
 
     updateTcBomRecordsForItemMasterTcReqChange(params: UpdateTcBomRecordsRequestDTO) {
         return this.doPut<BaseDTO>('tc/updateTcBomRecordsForItemMasterTcReqChange', params);
+    }
+
+    getCustomerPartRel(params: GCustomerPartRequestDTO) {
+        return this.doPut<GCustomerPartResponseDTO>("customer/getCustomerPartRel", params);
+    }
+
+    assignSerialNumbersToWO(params: SerialAssignRequestDTO) {
+        return this.doPut<AssignedSerialNumberForWorkOrderResponseDTO>('sf/assignSerialNumbersToWO', params);
+    }
+
+    autoGenerateSerialNumbers(params: SerialAssignRequestDTO) {
+        return this.doPut<SerialAssignResponseDTO>('sf/autoGenerateSerialNumbers', params);
+    }
+
+    autoAssignCustSerialNumbers(params: SerialAssignRequestDTO) {
+        return this.doPut<AssignedSerialNumberForWorkOrderResponseDTO>('sf/autoAssignCustSerialNumbers', params);
+    }
+
+    reassignSerialNumbersToWO(params: SerialAssignRequestDTO) {
+        return this.doPut<AssignedSerialNumberForWorkOrderResponseDTO>('sf/reassignSerialNumbersToWO', params);
+    }
+
+    unassignSerialNumbersFromWO(params: SerialAssignRequestDTO) {
+        return this.doPut<AssignedSerialNumberForWorkOrderResponseDTO>('sf/unassignSerialNumbersFromWO', params);
+    }
+
+    getTraceableBOMLower(params: TcBOMLowerRequestDTO) {
+        return this.doPut<TcBOMLowerResponseDTO>('tc/getTraceableBOMLower', params);
+    }
+
+    getGSerialAssignRecord(params: SerialAssignGetRequestDTO) {
+        return this.doPut<SerialAssignGetResponseDTO>('sf/getGSerialAssignRecord', params); // returns single record based off SN, PN & BU
     }
 
 }

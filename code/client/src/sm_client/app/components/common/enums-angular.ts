@@ -1346,6 +1346,8 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   TM_CLASS_SCHEDULING_LIST_GENERIC_NAME = "tmClassSchedulingListGenericName",
 
   UID_FORM_SERIAL_NUMBER_LIST_GRID_CONTAINER = 'uidFormSerialNumberListGridContainer',
+
+  SELECT_BOM_PART_REVISION_CONTAINER = 'selectBomPartRevisionContainer',
 }
 
 export enum FIND_FORM_USE_CASES {
