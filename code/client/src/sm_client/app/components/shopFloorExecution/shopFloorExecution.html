@@ -35,19 +35,18 @@
                 <div class="col-sm-4">
                     <div class="row">
                         <div class="col-xs-4 col-sm-4 col-lg-4 col-md-4" style="margin-left: 0;margin-right: -18px">
-                            <select [(ngModel)]="domain.QEChoice" class="form-control" 
+                            <select name="QEChoice" [(ngModel)]="domain.QEChoice" class="form-control" 
                                 (ngModelChange)="changeQEChoice()">
                                     <option *ngFor="let temp of domain.QEChoices" [value]="temp.id">
                                         {{temp.name}}
                                     </option>
                             </select>
-                            <!-- <select [(ngModel)]="domain.QEChoice" class="form-control" (ngModelChange)="changeQEChoice()" ng-options="temp.id as temp.name for temp in domain.QEChoices" style="margin:0 -10pm"></select> -->
                         </div>
                         <div class="col-xs-5 col-sm-5 col-lg-5 col-md-5" style="margin-left: 0;margin-right: -10px">
-                            <input id="qeInput" type="text" [(ngModel)]="QEValue" class="form-control" list="mruList" style="text-transform:uppercase" (keydown)="($event.keyCode == 13 || $event.keyCode == 9) && qeQueryBegin()" autofocus name="qeInput" name="qeInput" autocomplete="off"/>
+                            <input id="qeInput" type="text" [(ngModel)]="QEValue" class="form-control" list="mruList" style="text-transform:uppercase" (keydown.enter)="qeQueryBegin()" (keydown.tab)="qeQueryBegin()" autofocus name="qeInput" name="qeInput" autocomplete="off"/>
                             <datalist id="mruList">
                                 <option *ngFor="let mruData of mruValues" value="{{mruData}}"></option>
-                            </datalist>
+                            </datalist> 
                         </div>
                         <div class="col-xs-1 col-sm-1 col-lg-1 col-md-1" style="margin-left: -20px">
                             <button *ngIf="allowQEFind" class="btn btn-md btn-default " attr.title="{{vari[0].QUERY}}" (click)="openQEFind()"> <span class=""><i class="fa fa-ellipsis-v"></i></span></button>
@@ -78,48 +77,6 @@
                     </button>
                 </div>
             </div>
-            <!-- <div class="row"> -->
-                <!-- <div class="col-sm-3" [ngClass]="{'tip-red-background': partIsOnHold}">
-                    <label>{{vari[0].PART_NUMBER}} :</label>
-                    <span *ngIf="partIsOnHold">{{partNumber}} : {{vari[0].PART_ON_HOLD}}</span>
-                    <span *ngIf="!partIsOnHold">{{partNumber}}</span>
-                </div> -->
-                <!-- <div class="col-sm-2">
-                    <label>{{vari[0].WO_STATUS }} :</label>
-                    <span>{{woStatus}}</span>
-                </div> -->
-                <!-- <div class="col-sm-1">
-                    <button class="btn" title="Hold" [hidden]="!partIsOnHold" (click)="viewItemMasterControl()">
-                        <i class="fa fa-ellipsis-v noMargin"></i>
-                    </button> -->
-    <!--            <button class="btn" title="Hold" [hidden]="!partIsOnHold" (click)="checkItemMasterControl()">
-                        <i class="fa fa-ellipsis-v noMargin"></i>
-                    </button> -->
-                <!-- </div> -->
-    
-                <!-- <div class="col-sm-6">
-                    <div class="row">
-                        <div class="col-xs-4 col-sm-4 col-lg-4 col-md-4" style="margin-left: 0;margin-right: -18px">
-                            <select [(ngModel)]="domain.QEChoice" class="form-control" (ngModelChange)="changeQEChoice()" ng-options="temp.id as temp.name for temp in domain.QEChoices" style="margin:0 -10pm"></select>
-                        </div>
-                        <div class="col-xs-5 col-sm-5 col-lg-5 col-md-5" style="margin-left: 0;margin-right: -10px">
-                            <input id="qeInput" type="text" [(ngModel)]="QEValue" class="form-control" list="mruList" style="text-transform:uppercase" (keydown)="($event.keyCode == 13 || $event.keyCode == 9) && qeQueryBegin()" autofocus name="qeInput" name="qeInput" autocomplete="off"/>
-                            <datalist id="mruList">
-                                    <option ng-repeat="mruData in mruValues" value="{{mruData}}"></option>
-                            </datalist>
-                        </div>
-                        <div class="col-xs-1 col-sm-1 col-lg-1 col-md-1" style="margin-left: -20px;margin-right: -10px">
-                            <button *ngIf="allowQEFind" class="btn btn-md btn-default " attr.title="{{vari[0].QUERY}}" (click)="openQEFind()"> <span class=""><i class="fa fa-ellipsis-v"/></span></button>
-                        </div>
-                        <div class="col-xs-1 col-sm-1 col-lg-1 col-md-1" style="margin-left: -10dx-html-editorpx">
-                            <button class="btn btn-md btn-default " attr.title="{{vari[0].CLEAR_SCREEN}}" (click)="clearQEValue()"> <span class="fa fa-eraser"></span></button>
-                        </div>
-                        <div class="col-xs-1 col-sm-1 col-lg-1 col-md-1" style="margin-left: -10px">
-                            <button class="btn btn-md btn-default " attr.title="{{vari[0].REFRESH_SCREEN}}" (click)="qeQueryBegin()"> <span class="fa fa-refresh"></span></button>
-                        </div>
-                    </div>
-                </div> -->
-            <!-- </div> -->
         </div>
     
         <div class="col-sm-1" *ngIf="domain.selectedWorkOrderData.shopFloorHeaderEnable === 'T'">
@@ -139,9 +96,9 @@
     </div>
     
     <div class="header-menu detail-wrapper collapse">
-        <p *ngIf="sfePwadmin.allowViewWorkOrderNotes == 'T'">
+        <p *ngIf="sfePwadmin?.allowViewWorkOrderNotes == 'T'">
             <label >{{vari[0].WO_NOTES}}:</label>
-            <textarea class="form-control form-control-static" resize="none" rows="4" readonly [(ngModel)]="woNotes" (focus)="helpModalListener(vari[0].WO_NOTES, 'Notes', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:4')"></textarea>
+            <textarea class="form-control form-control-static" resize="none" rows="4" readonly [value]="woNotes" (focus)="helpModalListener(vari[0].WO_NOTES, 'Notes', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:4')"></textarea>
             <!--TODO: Test :  focus-->
             <tip-attachment-bar #workOrderAttachment
                 class="dropdown"
@@ -230,19 +187,19 @@
                         {{vari[0].SFE_OPERATION_NOTES}}
                     </a>
             </li> -->
-            <li id="sfeTestInspect" role="presentation" uiSrefActive="{'active': 'app.shopfloorexecution.sfetestinspect.**'}" style="max-width:19em" *ngIf="domain.currentOperationInfo.woOperationStepRecord.launchExternalType === 'S' && sfeTestAccess">
+            <li id="sfeTestInspect" role="presentation" uiSrefActive="{'active': 'app.shopfloorexecution.sfetestinspect.**'}" style="max-width:19em" *ngIf="domain.currentOperationInfo?.woOperationStepRecord?.launchExternalType === 'S' && sfeTestAccess">
                 <a id="testInspect" attr.title="{{vari[0].SFE_TEST_INSPECTION}}" class="inner_tab wrap-lablel" uiSref="app.shopfloorexecution.sfetestinspect.sfetestinspectlist"
                     aria-controls="tab_disposition" role="tab">
                         {{vari[0].SFE_TEST_INSPECTION}}
                     </a>
             </li>
-            <li id="sfeIPInspect" role="presentation" uiSrefActive="{'active': 'app.shopfloorexecution.sfeipinspect.**'}" style="max-width:19em" *ngIf="domain.currentOperationInfo.woOperationStepRecord.launchExternalType === 'I' && sfeIPAccess">
+            <li id="sfeIPInspect" role="presentation" uiSrefActive="{'active': 'app.shopfloorexecution.sfeipinspect.**'}" style="max-width:19em" *ngIf="domain.currentOperationInfo?.woOperationStepRecord?.launchExternalType === 'I' && sfeIPAccess">
                 <a id="ipInspect" attr.title="{{vari[0].SFE_IP_INSPECTION}}" class="inner_tab wrap-lablel" uiSref="app.shopfloorexecution.sfeipinspect.sfeipinspectlist"
                     aria-controls="tab_disposition" role="tab">
                         {{vari[0].SFE_IP_INSPECTION}}
                     </a>
             </li>
-            <li id="sfeNonconformance" role="presentation" uiSrefActive="{'active': 'app.shopfloorexecution.sfenonconformance.**'}" style="max-width:19em"  *ngIf="sfeNCAccess && sfePwadmin.allowViewNonconformTab === 'T'">
+            <li id="sfeNonconformance" role="presentation" uiSrefActive="{'active': 'app.shopfloorexecution.sfenonconformance.**'}" style="max-width:19em"  *ngIf="sfeNCAccess && sfePwadmin?.allowViewNonconformTab === 'T'">
                 <a id="sfe_nonconformance" attr.title="{{vari[0].NONCONFORMANCE}}" class="inner_tab wrap-lablel" uiSref="app.shopfloorexecution.sfenonconformance.sfenclist"
                     aria-controls="tab_disposition" role="tab">
                         {{vari[0].NONCONFORMANCE}}
@@ -254,13 +211,13 @@
                         {{vari[0].TRANSACTIONS}}
                     </a>
             </li>
-            <li id="sfeOrderStatus" role="presentation" uiSrefActive="active" style="max-width:12em" *ngIf="domain.currentOperationInfo.woOperationStepRecord != undefined && domain.currentOperationInfo.woOperationStepRecord.workOrder != undefined">
+            <li id="sfeOrderStatus" role="presentation" uiSrefActive="active" style="max-width:12em" *ngIf="domain.currentOperationInfo?.woOperationStepRecord != undefined && domain.currentOperationInfo?.woOperationStepRecord?.workOrder != undefined">
                 <a id="orderStatus" attr.title="{{vari[0].ORDER_STATUS}}" class="inner_tab wrap-lablel" uiSref="app.shopfloorexecution.sfeorderstatus"
                     aria-controls="tab_disposition" role="tab">
                         {{vari[0].ORDER_STATUS}}
                     </a>
             </li>
-            <li id="sfeTraceableConfig" role="presentation" uiSrefActive="active" style="max-width:12em" *ngIf="domain.currentOperationInfo.woOperationStepRecord != undefined && domain.currentOperationInfo.woOperationStepRecord.workOrder != undefined && snTcAccess">
+            <li id="sfeTraceableConfig" role="presentation" uiSrefActive="active" style="max-width:12em" *ngIf="domain.currentOperationInfo?.woOperationStepRecord != undefined && domain.currentOperationInfo?.woOperationStepRecord?.workOrder != undefined && snTcAccess">
                 <a id="traceableConfig" attr.title="{{vari[0].CONFIGURATION}}" class="inner_tab wrap-lablel" uiSref="app.shopfloorexecution.sfetraceableconfiguration.sfetclist({accessType: domain.sfeViewOnly ? 'V' : 'E'})"
                     aria-controls="tab_disposition" role="tab">
                         {{vari[0].CONFIGURATION}}
@@ -286,11 +243,11 @@
             <button id="completeAllButton" class="btn btn-md btn-sm btn-primary" [disabled]="domain.disableWOButtons || domain.readonlyOpSteps || domain.readonlyGroupOpStep || domain.completionDisabled || domain.customElementsUpdated" (click)="completeAllClicked()" [hidden]="!completionsVisible || domain.sfeViewOnly"> {{ vari[0].COMPLETE_ALL }}</button>
             <button id="completeParialButton" class="btn btn-md btn-sm btn-primary" [disabled]="domain.disableWOButtons || domain.readonlyOpSteps || domain.readonlyGroupOpStep || domain.completionDisabled || domain.customElementsUpdated || domain.isMultipleOperationStepSelected" (click)="completions(false)" [hidden]="!completionsVisible || domain.sfeViewOnly"> {{ vari[0].COMPLETE_PARTIAL }}</button>
             <button id="shopDataButton" class="btn btn-md btn-sm btn-primary" [disabled]="(domain.disableTraceabilityAndShopData && domain.selectedWorkOrderData.workOrderStatus != 'CMP') || domain.selectedWorkOrderData.workOrderStatus == 'CLS' || domain.readonlyOpSteps || domain.readonlyGroupOpStep || domain.shopDataDisabled || domain.isMultipleOperationStepSelected" (click)="shopData()"> {{ vari[0].SHOP_DATA }}</button>
-            <button id="assetUsageButton" class="btn btn-md btn-sm btn-primary" [disabled]="domain.disableWOButtons || domain.readonlyOpSteps || domain.readonlyGroupOpStep || domain.shopDataDisabled || domain.currentOperationInfo.operation.launchExternalType !== 'N' || domain.isMultipleOperationStepSelected" (click)="assetUsage()"> {{getVariMessage('ASSET_USAGE')}}</button>
+            <button id="assetUsageButton" class="btn btn-md btn-sm btn-primary" [disabled]="domain.disableWOButtons || domain.readonlyOpSteps || domain.readonlyGroupOpStep || domain.shopDataDisabled || domain.currentOperationInfo?.operation?.launchExternalType !== 'N' || domain.isMultipleOperationStepSelected" (click)="assetUsage()"> {{getVariMessage('ASSET_USAGE')}}</button>
             <button id="traceabilityButton" class="btn btn-md btn-sm btn-primary" [disabled]="domain.disableTraceabilityAndShopData || domain.readonlyOpSteps || domain.readonlyGroupOpStep || domain.shopDataDisabled || domain.isMultipleOperationStepSelected" (click)="checkTraceability()"> {{getVariMessage('TRACEABILITY')}}</button>
             <button id="serialNumberButton" class="btn btn-md btn-sm btn-primary" [disabled]="domain.serialNumbersDisabled || domain.readonlyOpSteps || domain.readonlyGroupOpStep || domain.isMultipleOperationStepSelected" (click)="openSerialNumbersModal()"> {{ vari[0].SERIAL_NUMBERS }}</button>
             <!-- for witness, remove operationStatus== 'S' if not needed-->
-            <button id="witnessButton" class="btn btn-md btn-sm btn-primary" [disabled]="!domain.selectedWorkOrderData || domain.readonlyOpSteps || domain.readonlyGroupOpStep || !domain.selectedWorkOrderData.workOrder || domain.currentOperationInfo.woOperationStepRecord.reqSfeWitness =='N' || domain.currentOperationInfo.woOperationStepRecord.reqSfeWitness == 'null' || domain.isMultipleOperationStepSelected" [hidden]="userData.businessUnitObj.activateOpWitness != 'T'" (click)="addWitness()"> {{ vari[0].WITNESS }}</button>
+            <button id="witnessButton" class="btn btn-md btn-sm btn-primary" [disabled]="!domain.selectedWorkOrderData || domain.readonlyOpSteps || domain.readonlyGroupOpStep || !domain.selectedWorkOrderData.workOrder || domain.currentOperationInfo?.woOperationStepRecord?.reqSfeWitness =='N' || domain.currentOperationInfo?.woOperationStepRecord?.reqSfeWitness == 'null' || domain.isMultipleOperationStepSelected" [hidden]="userData.businessUnitObj.activateOpWitness != 'T'" (click)="addWitness()"> {{ vari[0].WITNESS }}</button>
             <button id="batchManagementButton" class="btn btn-md btn-sm btn-primary" [disabled]="disableGroupManagement() || domain.readonlyOpSteps || domain.isMultipleOperationStepSelected"  (click)="groupManagementClicked()" [hidden]="userData.businessUnitObj.activateWoGroupProcessing != 'T'"> {{ vari[0].GROUP_MANAGEMENT }}</button>
             <button id="reverseButton" class="btn btn-md btn-sm btn-primary" [disabled]="disableReverseFunction() || domain.isMultipleOperationStepSelected "  (click)="performReverse()"> {{ vari[0].REVERSE }}</button>
             <div class="pull-right" style="display: -webkit-inline-box">
@@ -303,11 +260,11 @@
                     attr.title="{{domain.sfeClockState && domain.sfeClockState.transactType == 'I' ? vari[0].CLOCK_OFF : vari[0].CLOCK_ON}}"
                     (click)="initiateMultiClock()"> <span class="glyphicon glyphicon-time"></span></button>
                 <button id="clockOffButton" class="btn btn-md btn-sm btn-primary " [hidden]="userData.businessUnitObj.activateTimeCharging == 'F'|| userData.businessUnitObj.allowMultiTime == 'T' ||  userData.businessUnitObj.allowClockMultipleOp == 'T' || !domain.sfeClockState || domain.sfeClockState.transactType == 'O'" *ngIf="!domain.sfeViewOnly" attr.title="{{vari[0].CLOCK_OFF}}" (click)="initiateClockOff()" [disabled]="!domain.userHasSkill || preventNonHostStepLaborCharging() || domain.isMultipleOperationStepSelected"> <span class="glyphicon glyphicon-time"></span></button>
-                <button id="clockOnButton" class="btn btn-md btn-sm btn-default " [disabled]="domain.originalOperationGridData.length < 1 || domain.disableWOButtons || !domain.userHasSkill || domain.readonlyOpSteps || domain.readonlyGroupOpStep || preventNonHostStepLaborCharging() || domain.isMultipleOperationStepSelected" [hidden]="userData.businessUnitObj.activateTimeCharging == 'F'|| userData.businessUnitObj.allowMultiTime == 'T' ||  userData.businessUnitObj.allowClockMultipleOp == 'T' || (domain.sfeClockState && domain.sfeClockState.transactType != 'O')"  *ngIf="!domain.sfeViewOnly" attr.title="{{vari[0].CLOCK_ON}}" (click)="initiateClockOn()"> <span class="glyphicon glyphicon-time"></button>
+                <button id="clockOnButton" class="btn btn-md btn-sm btn-default " [disabled]="domain.originalOperationGridData.length < 1 || domain.disableWOButtons || !domain.userHasSkill || domain.readonlyOpSteps || domain.readonlyGroupOpStep || preventNonHostStepLaborCharging() || domain.isMultipleOperationStepSelected" [hidden]="userData.businessUnitObj.activateTimeCharging == 'F'|| userData.businessUnitObj.allowMultiTime == 'T' ||  userData.businessUnitObj.allowClockMultipleOp == 'T' || (domain.sfeClockState && domain.sfeClockState.transactType != 'O')"  *ngIf="!domain.sfeViewOnly" attr.title="{{vari[0].CLOCK_ON}}" (click)="initiateClockOn()"> <span class="glyphicon glyphicon-time"></span></button>
                 <button id="viewTimeButton" class="btn btn-md btn-sm btn-primary" [hidden]="userData.businessUnitObj.activateTimeCharging == 'F'" [disabled]="domain.viewTimeDisabled || domain.isMultipleOperationStepSelected" (click)="getViewTimeData()"> {{ vari[0].VIEW_TIME }}</button>
                 <button class="btn btn-md btn-sm btn-default" attr.title="{{vari[0].LEGEND}}" (click)="openLegendModal()"> <span class="glyphicon glyphicon-list-alt"></span> </button>
                 <button class="btn btn-md btn-sm btn-default" attr.title="{{vari[0].FULLSCREEN}}" (click)="fullScreenModal()"> <span class="glyphicon glyphicon-fullscreen"></span></button>
-                <input id="barCodeInput" type="text" size="1" (keydown)="barCodeInputChanged($event)" [(ngModel)]="barCodeInput" autofocus />
+                <input id="barCodeInput" type="text" size="1" (keydown)="barCodeInputChanged($event)" name="barCodeInput" [(ngModel)]="barCodeInput" autofocus />
             </div>            
         </div>
     </div>
@@ -322,7 +279,7 @@
     </div>
     <!--TODO: Migration: Add splitter related code-->
     <!-- <tip-splitter orientation="horizontal" pagescope="vm" id="ShopFloorSplitter" after-drag="afterSplitterDrag()">
-        <tip-pane min-size="10"> -->
+        <tip-pane min-size="10">
             <div id="operationQuickView" style="height:100%;z-index: 1;overflow-x: hidden;transition: 0.5s;">
                 <div class="col-sm-12" style="padding-right: 0px; padding-left: 0px">
                     <tip-grid-angular #sfeOperationQuickGrid
@@ -335,10 +292,10 @@
                     </tip-grid-angular>
                 </div>
             </div>
-        <!-- </tip-pane>
-        <tip-pane min-size="10">
-            <ui-view></ui-view>
         </tip-pane>
+        <tip-pane min-size="10"> -->
+            <ui-view></ui-view>
+        <!-- </tip-pane>
     </tip-splitter> -->
     
     <!-- Warning Modal -->
@@ -418,7 +375,7 @@
                             <label >{{ vari[0].PASSWORD }}</label>
                         </div>
                         <div class="col-sm-3">
-                            <input type="password" id="passwordInput" [(ngModel)]="supervisorPassword" class="form-control" (focus)="helpModalListener(vari[0].PASSWORD, 'Password', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:7')">
+                            <input type="password" id="passwordInput" name="none" [(ngModel)]="supervisorPassword" class="form-control" (focus)="helpModalListener(vari[0].PASSWORD, 'Password', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:7')">
                         </div>
                     </div>
                     <div class="row margin-btn-rows">
@@ -429,7 +386,7 @@
                     <div class="row margin-btn-rows">
                         <div class="slimAttachmentBar col-md-12 col-sm-12" id="overrideCommentsArea" >
                             <label class="wrap-lablel" style="width:80px;" attr.title="{{vari[0].OVERRIDE_COMMENTS}}">{{vari[0].OVERRIDE_COMMENTS}}</label><span class="required">*</span>
-                            <textarea  class="form-control" rows="6" [(ngModel)]="overrideComments" [disabled]="!supervisorAuthenticateSuccess" [ngClass]="{'required-field': drawRedBorder}"></textarea>
+                            <textarea  class="form-control" rows="6" name="none" [(ngModel)]="overrideComments" [disabled]="!supervisorAuthenticateSuccess" [ngClass]="{'required-field': drawRedBorder}"></textarea>
                             <tip-attachment-bar #skillLevelResultAttachment
                                 class="dropdown"
                                 [vari]="vari"
@@ -471,7 +428,7 @@
                             <label >{{ vari[0].PASSWORD }}</label>
                         </div>
                         <div class="col-sm-3">
-                            <input type="password" id="passwordInput" [(ngModel)]="supervisorPassword" class="form-control" (focus)="helpModalListener(vari[0].PASSWORD, 'Password', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:7')">
+                            <input type="password" id="passwordInput" name="none" [(ngModel)]="supervisorPassword" class="form-control" (focus)="helpModalListener(vari[0].PASSWORD, 'Password', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:7')">
                         </div>
                     </div>
                     <div class="row margin-btn-rows">
@@ -482,7 +439,7 @@
                     <div class="row margin-btn-rows">
                         <div class="slimAttachmentBar col-md-12 col-sm-12" id="overrideCommentsArea" >
                             <label class="wrap-lablel" style="width:80px;" attr.title="{{vari[0].OVERRIDE_COMMENTS}}">{{vari[0].OVERRIDE_COMMENTS}}</label><span class="required">*</span>
-                            <textarea  class="form-control" rows="6" [(ngModel)]="overrideComments" [disabled]="!supervisorAuthenticateSuccess"  [ngClass]="{'required-field': drawRedBorder}"></textarea>
+                            <textarea  class="form-control" rows="6" name="none" [(ngModel)]="overrideComments" [disabled]="!supervisorAuthenticateSuccess"  [ngClass]="{'required-field': drawRedBorder}"></textarea>
                             <tip-attachment-bar #dataSegmentResultAttachment
                                 class="dropdown"
                                 [vari]="vari"
@@ -508,7 +465,7 @@
                 <div class="modal-header">
                     <h5 class="modal-title">{{vari[0].WORK_ORDER_ASSIGNED_TRACEABILITY}}</h5>
                     <div class="pull-right">
-                        <input id="barCodeInputSerialModal" type="text" size="1" (keydown)="barCodeInputChanged($event, 'serialNumbersModal')" [(ngModel)]="barCodeInput" autofocus />
+                        <input id="barCodeInputSerialModal" type="text" size="1" (keydown)="barCodeInputChanged($event, 'serialNumbersModal')" name="none" [(ngModel)]="barCodeInput" autofocus />
                     </div> 
                 </div>
                 <div class="modal-body">
@@ -551,12 +508,12 @@
                                 <h5 class="modal-title">{{vari[0].BARCODE_LABEL_OPTION}}</h5>
                             </div>
                             <div class="row">
-                                <input type="radio"  [(ngModel)]="productIdentReport.barcodeLabelOption" 
+                                <input type="radio"  name="barcodeLabelOption" [(ngModel)]="productIdentReport.barcodeLabelOption" 
                                     value="C">
                                 <label>{{vari[0].CODE_39}}</label>
                             </div>
                             <div class="row">
-                                <input type="radio" [(ngModel)]="productIdentReport.barcodeLabelOption"
+                                <input type="radio" name="barcodeLabelOption" [(ngModel)]="productIdentReport.barcodeLabelOption"
                                     value="D">
                                 <label>{{vari[0].DATA_MATRIX}}</label>
                             </div>
@@ -566,12 +523,12 @@
                                 <h5 class="modal-title">{{vari[0].LABEL_OPTION}}</h5>
                             </div>
                             <div class="row">
-                                <input type="radio"  [(ngModel)]="productIdentReport.labelOption" 
+                                <input type="radio" name="labelOption" [(ngModel)]="productIdentReport.labelOption" 
                                     value="S" [disabled]="productIdentReport.optionDisabled"/>
                                 <label>{{vari[0].SERIAL_NUMBER}}</label>
                             </div>
                             <div class="row">
-                                <input type="radio"  [(ngModel)]="productIdentReport.labelOption"
+                                <input type="radio" name="labelOption" [(ngModel)]="productIdentReport.labelOption"
                                     value="Q" [disabled]="productIdentReport.optionDisabled"/>
                                 <label>{{vari[0].QUANTITY}}</label>
                             </div>
@@ -581,12 +538,12 @@
                                 <h5 class="modal-title">{{vari[0].PRINT_OPTION}}</h5>
                             </div>
                             <div class="row">
-                                <input type="radio"  [(ngModel)]="productIdentReport.pdfType" 
+                                <input type="radio" name="pdfType" [(ngModel)]="productIdentReport.pdfType" 
                                     value="S" [disabled]="productIdentReport.optionDisabled || productIdentReport.labelOption == 'Q'">
                                 <label>{{vari[0].SINGLE_PAGE}}</label>
                             </div>
                             <div class="row">
-                                <input type="radio" [(ngModel)]="productIdentReport.pdfType"
+                                <input type="radio" name="pdfType" [(ngModel)]="productIdentReport.pdfType"
                                     value="M" [disabled]="productIdentReport.optionDisabled || productIdentReport.labelOption == 'Q'">
                                 <label>{{vari[0].MULTIPLE_PAGE}}</label>
                             </div>
@@ -609,7 +566,7 @@
                     <h5 class="modal-title " attr.title="{{vari[0].VIEW_CLOCKED_TIME}}">
                         <div class="fixed-length" style="width: 270px;"><label>{{vari[0].VIEW_CLOCKED_TIME}}</label></div>
                         <div class="pull-right">
-                            <input id="barCodeInputViewTimeModal" type="text" size="1" (keydown)="barCodeInputChanged($event, 'viewClockedTime')" [(ngModel)]="barCodeInput" autofocus />
+                            <input id="barCodeInputViewTimeModal" type="text" size="1" (keydown)="barCodeInputChanged($event, 'viewClockedTime')" name="none" [(ngModel)]="barCodeInput" autofocus />
                         </div> 
                     </h5>
                     <div class="pull-right">
@@ -673,16 +630,15 @@
     <!-- Shop Data Modal -->
     <div class="modal" id="shopDataModal" tabindex="-1" role="dialog" data-backdrop="static" style="overflow: auto;z-index: 1048;">
         <div class="modal-dialog" role="document" style="margin-top: 50px !important; margin-bottom: 5px; width:70%;">
-            <div class="modal-content">
+            <div class="modal-content" *ngIf="domain.shopDataInfo">
                 <div class="modal-header">
                     <h5 class="modal-title">{{vari[0].SHOP_DATA_COLLECTION}}</h5>
                     <div class="pull-right">
-                        <input id="barCodeInputShopDataModal" type="text" size="1" (keydown)="barCodeInputChanged($event, 'shopDataModal')" [(ngModel)]="barCodeInput" autofocus />
+                        <input id="barCodeInputShopDataModal" type="text" size="1" (keydown)="barCodeInputChanged($event, 'shopDataModal')" name="none" [(ngModel)]="barCodeInput" autofocus />
                     </div> 
                 </div>
                 <div class="modal-body">
                     <ul class="nav nav-tabs" role="tablist">
-                        <!-- <li id="customElementsTab" *ngIf="domain.currentOperationInfo.operation.launchExternalType != 'S' && enableCustomDataCapture"  role="presentation" class="tablinks" onclick="openTab(event, 'customElements')"> -->
                         <li id="customElementsTab" *ngIf="enableCustomDataCapture"  role="presentation" class="shopDataTabLink tablinks" (click)="dataCollectionClicked()" [ngClass]="{'disabled': isOperationNotesEdited}" onclick="openTab(event, 'customElements', 'shopDataTabContent', 'shopDataTabLink')">
                             <a id="mtffresult" attr.title="{{vari[0].DATA_COLLECTION}}" class="inner_tab wrap-lablel " aria-controls="">
                                 {{vari[0].DATA_COLLECTION}}
@@ -726,7 +682,7 @@
                         <div class = "row" [hidden]="!domain.shopDataOpenedFromGroupManagement">
                             <div class="col-md-2">
                                 <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].GROUP_NUMBER}}" >{{vari[0].GROUP_NUMBER}}</label>
-                                <input type="text" class="form-control" [(ngModel)]="domain.shopDataInfo.groupNumber" readonly />
+                                <input type="text" class="form-control" [value]="domain.shopDataInfo.groupNumber" readonly />
                             </div>
                         </div>
                         <div class = "row" [hidden]="domain.shopDataOpenedFromGroupManagement">
@@ -735,21 +691,21 @@
                             </div>
                             <div class="col-md-2">
                                 <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].WO_QUANTITY}}" >{{vari[0].WO_QUANTITY}}</label>
-                                <input type="text" id="woQty" class="form-control" [(ngModel)]="orderQty" readonly (focus)="helpModalListener(vari[0].WO_QUANTITY, 'Work_Order_Qty', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:12')"/>
+                                <input type="text" id="woQty" class="form-control" [value]="orderQty" readonly (focus)="helpModalListener(vari[0].WO_QUANTITY, 'Work_Order_Qty', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:12')"/>
                             </div>
                             <div class="col-md-2">
                                 <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].WORKING_QUANTITY}}">{{vari[0].WORKING_QUANTITY}}</label>
-                                <input type="text" validateNumber min="1" onkeydown="return event.keyCode !== 190 && event.keyCode !== 110" id="workingQty" class="form-control" [(ngModel)]="domain.currentSelectedBatch.quantity " [disabled]="disableBatchWorkingQuantity()" (ngModelChange)="batchRecordChanged()" />
+                                <input type="text" validateNumber min="1" onkeydown="return event.keyCode !== 190 && event.keyCode !== 110" id="workingQty" class="form-control" name="none" [(ngModel)]="domain.currentSelectedBatch.quantity " [disabled]="disableBatchWorkingQuantity()" (ngModelChange)="batchRecordChanged()" />
                             </div>
                             <div class="col-md-2">
                                 <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].BATCH_NUMBER}}">{{vari[0].BATCH_NUMBER}}</label>
-                                <input type="text" id="batchNumber" class="form-control" [(ngModel)]="domain.currentSelectedBatch.batchNumber" readonly/>
+                                <input type="text" id="batchNumber" class="form-control"[value]="domain.currentSelectedBatch.batchNumber" readonly/>
                             </div>
                             <div class="col-md-3">
                                 <div class = "row">
                                     <div class="col-sm-11" style="margin-left: 0;margin-right: -18px">
                                         <label class="ng-binding wrap-lablel"> <strong>{{vari[0].VIEW_SERIAL_NUMBER}} </strong> </label>
-                                        <input type="text" [(ngModel)]="viewSerialValue" [disabled]="!domain.workOrderSerializable || domain.sfeViewOnly"
+                                        <input type="text" name="none" [(ngModel)]="viewSerialValue" [disabled]="!domain.workOrderSerializable || domain.sfeViewOnly"
                                             class="form-control"
                                             capitalize = "true">
                                     </div>
@@ -764,21 +720,21 @@
                             </div>
                             <div class="col-md-2">
                                 <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].WO_QUANTITY}}" >{{vari[0].STEP_ORDER}}</label>
-                                <input type="text" id="woQty" class="form-control" [(ngModel)]="domain.shopDataInfo.stepOrder" readonly (focus)="helpModalListener(vari[0].WO_QUANTITY, 'Work_Order_Qty', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:12')"/>
+                                <input type="text" id="woQty" class="form-control" [value]="domain.shopDataInfo.stepOrder" readonly (focus)="helpModalListener(vari[0].WO_QUANTITY, 'Work_Order_Qty', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:12')"/>
                             </div>
                             <div class="col-md-3">
                                 <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].WORKING_QUANTITY}}">{{vari[0].STEP_ORDER_DESCRIPTION}}</label>
-                                <input type="text" validateNumber id="workingQty" class="form-control" [(ngModel)]="domain.shopDataInfo.stepOrderDesc" [disabled]="disableBatchWorkingQuantity()" (ngModelChange)="batchRecordChanged()" />
+                                <input type="text" validateNumber id="workingQty" class="form-control" name="none" [(ngModel)]="domain.shopDataInfo.stepOrderDesc" [disabled]="disableBatchWorkingQuantity()" (ngModelChange)="batchRecordChanged()" />
                             </div>
                             <div class="col-md-2">
                                 <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].SUB_STEP_ORDER}}">{{vari[0].SUB_STEP_ORDER}}</label>
-                                <input type="text" id="batchNumber" class="form-control" [(ngModel)]="domain.shopDataInfo.stepOrderSub" readonly/>
+                                <input type="text" id="batchNumber" class="form-control" [value]="domain.shopDataInfo.stepOrderSub" readonly/>
                             </div>
                             <div class="col-md-3">
                                 <div class = "row">
                                     <div class="col-sm-11" style="margin-left: 0;margin-right: -18px">
                                         <label class="ng-binding wrap-lablel"> <strong>{{vari[0].OPERATION_CODE}} </strong> </label>
-                                        <input type="text" [(ngModel)]="domain.shopDataInfo.operationCode" class="form-control" capitalize = "true" readonly>
+                                        <input type="text" [value]="domain.shopDataInfo.operationCode" class="form-control" capitalize = "true" readonly>
                                     </div>
                                 </div>
                             </div>
@@ -799,7 +755,7 @@
                                                 <label >{{vari[0].CHARACTERISTIC_DESCRIPTION}}</label>
                                                 <div class="row">
                                                     <div class="col-sm-12">
-                                                        <input type="text" class="form-control" readonly [(ngModel)]="element.label"  name="none" autocomplete="off" (focus)="helpModalListener(vari[0].CHARACTERISTIC_DESCRIPTION, 'Description', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:13')" 
+                                                        <input type="text" class="form-control" readonly [value]="element.label" autocomplete="off" (focus)="helpModalListener(vari[0].CHARACTERISTIC_DESCRIPTION, 'Description', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:13')" 
                                                         id="{{'shopData_' + element.id}}" (ngInit)="customElementInit(element.id)"/>
                                                     </div>
                                                 </div>
@@ -842,7 +798,7 @@
                                         <tipqaui element="element" lang="vari[0]"></tipqaui>
                                         <div class="row" style="margin-bottom: 10px;" *ngIf="element.elementType === 'timeControlled'">
                                             <div class="col-sm-6" style="padding-left: 0px">
-                                                <input type="text" [(ngModel)]="customElementData[element.id+'oven']"
+                                                <input type="text" name="none" [(ngModel)]="customElementData[element.id+'oven']"
                                                     class="form-control col-md-6"
                                                     (ngModelChange)="customeElementDataUpdated()"
                                                     [disabled]="element.ovenAutoclaveNeeded != 'T'"  name="none" autocomplete="off" (click)="element.ngClickEvent()"/>
@@ -855,7 +811,7 @@
                                             <label style="padding-left: 15px;">{{vari[0].SCAN_BARCODE_OR_ENTER_INVENTORY_ITEM_NUMBER}}</label> 
                                             <div class='col-xs-12 text-right'>
                                                 <div class="col-md-5 text-left" style="padding-left: 0px">
-                                                    <input type="text" id="invItemNumberMaterialAllocation" [(ngModel)]="submitData.invItemNumber"
+                                                    <input type="text" id="invItemNumberMaterialAllocation" name="none" [(ngModel)]="submitData.invItemNumber"
                                                         capitalize = "true"
                                                         class="form-control"
                                                         (keydown)="keypressOnInvItemNumber($event, element)" name="invItemNumberMaterialAllocation" autocomplete="off" (click)="element.ngClickEvent()">
@@ -913,7 +869,7 @@
                                                         <label>{{vari[0].BATCH_NUMBER}}</label>
                                                     </div>
                                                     <div class="row">
-                                                        <input class="col-sm-12" type="text" readonly [(ngModel)]="element.dateTimeRow.opCollectionBatchNumber" />
+                                                        <input class="col-sm-12" type="text" readonly name="none" [(ngModel)]="element.dateTimeRow.opCollectionBatchNumber" />
                                                     </div>
                                                 </div>
                                             </div>
@@ -939,18 +895,18 @@
                                             <div class="row">
                                                 <div class="col-sm-3">
                                                     <!--TODO: Replace date field to TipDateField-->
-                                                    <input class="col-sm-12" type="text" readonly [(ngModel)]="element.dateTimeRow.operationCode" (focus)="helpModalListener(vari[0].OPERATION_CODE, 'Operation_Code', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:14')"/>
+                                                    <input class="col-sm-12" type="text" readonly [value]="element.dateTimeRow.operationCode" (focus)="helpModalListener(vari[0].OPERATION_CODE, 'Operation_Code', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:14')"/>
                                                 </div>
                                                 <div class="col-sm-3" style="padding: 0px">
                                                     <div class="col-sm-6">
-                                                        <input class="col-sm-12" type="text" readonly [(ngModel)]="element.dateTimeRow.stepOrder" (focus)="helpModalListener(vari[0].STEP_ORDER, 'Step_Order_Sub_Step_Order', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:15')"/>
+                                                        <input class="col-sm-12" type="text" readonly [value]="element.dateTimeRow.stepOrder" (focus)="helpModalListener(vari[0].STEP_ORDER, 'Step_Order_Sub_Step_Order', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:15')"/>
                                                     </div>
                                                     <div class="col-sm-6">
-                                                        <input class="col-sm-12" type="text" readonly [(ngModel)]="element.dateTimeRow.subStepOrder" />
+                                                        <input class="col-sm-12" type="text" readonly [value]="element.dateTimeRow.subStepOrder" />
                                                     </div>
                                                 </div>
                                                 <div class="col-sm-3">
-                                                    <input class="col-sm-12" type="text" readonly [(ngModel)]="element.dateTimeRow.segmentName" />
+                                                    <input class="col-sm-12" type="text" readonly [value]="element.dateTimeRow.segmentName" />
                                                 </div>
                                                 <div class="col-sm-3">
                                                     <tip-date-field 
@@ -1017,14 +973,14 @@
                             <label class="wrap-lablel" style="font-size: large;" attr.title="{{vari[0].PIECE_LEVEL_DATA}}">{{vari[0].PIECE_LEVEL_DATA}}</label>
                             <hr style="margin-top: 0px;"/>
                             <div  style="display:inline-block; margin-left:10px">
-                                <input type="checkbox" [disabled]="showPieceDataHistory || isCustomElementEdited || domain.isBatchRecordEdited" (ngModelChange)="getSavedPieceLevelData()" [(ngModel)]="showActiveCustomElementValue" />
+                                <input type="checkbox" [disabled]="showPieceDataHistory || isCustomElementEdited || domain.isBatchRecordEdited" name="none" [(ngModel)]="showActiveCustomElementValue"  (ngModelChange)="getSavedPieceLevelData()"/>
                                 <label>{{vari[0].ACTIVE}}</label>
                                 <button class="btn btn-md btn-sm btn-primary" [hidden]="showPieceDataHistory" [disabled]="!showActiveCustomElementValue || isCustomElementEdited || domain.isBatchRecordEdited"  (click)="showPieceLevelDataHistory()">{{ vari[0].SHOW_HISTORY }}</button>
                                 <button class="btn btn-md btn-sm btn-primary" [hidden]="!showPieceDataHistory" (click)="showCurrentPieceLevelData()">{{ vari[0].SHOW_CURRENT }}</button>
                             </div>
                             <div class="pull-right" style="display:inline-block; margin-left:10px">
-                                <button class="btn" title="New" *ngIf="domain.currentOperationInfo.operation.allowEditPieceLevelData == 'T' && pieceLevelElementsGridCanEdit"  [disabled]="domain.sfeViewOnly || domain.readonlyOpSteps || domain.readonlyGroupOpStep  || showPieceDataHistory || !showActiveCustomElementValue || pieceLevelElementsGridData.length == 0" (click)="addNewPieceData()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
-                                <button class="btn" title= "delete" *ngIf="domain.currentOperationInfo.operation.allowEditPieceLevelData == 'T' && pieceLevelElementsGridCanEdit"  [disabled]="isCustomElementEdited || domain.isBatchRecordEdited || domain.sfeViewOnly || domain.readonlyOpSteps || domain.readonlyGroupOpStep || showPieceDataHistory || !showActiveCustomElementValue || disableDeletePieceRow" (click)="openDeletePieceDataModal()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
+                                <button class="btn" title="New" *ngIf="domain.currentOperationInfo?.operation?.allowEditPieceLevelData == 'T' && pieceLevelElementsGridCanEdit"  [disabled]="domain.sfeViewOnly || domain.readonlyOpSteps || domain.readonlyGroupOpStep  || showPieceDataHistory || !showActiveCustomElementValue || pieceLevelElementsGridData.length == 0" (click)="addNewPieceData()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
+                                <button class="btn" title= "delete" *ngIf="domain.currentOperationInfo?.operation?.allowEditPieceLevelData == 'T' && pieceLevelElementsGridCanEdit"  [disabled]="isCustomElementEdited || domain.isBatchRecordEdited || domain.sfeViewOnly || domain.readonlyOpSteps || domain.readonlyGroupOpStep || showPieceDataHistory || !showActiveCustomElementValue || disableDeletePieceRow" (click)="openDeletePieceDataModal()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
                             </div>
                             <div class="col-xs-12 col-sm-12 col-md-12">
                                 <tip-grid-angular #pieceLevelDataCaptureGrid
@@ -1049,7 +1005,7 @@
                         <div class="col-xs-12 col-sm-12 col-md-12">
                             <div class="row">
                                 <div class="col-sm-12" id="resultInstructionsContainer">
-                                    <textarea [readOnly]="isOperationNotesReadOnly()" id="instructionsMemo" style="height: 400px" [(ngModel)]="domain.operationNotes.text" (ngModelChange) = "operationNotesUpdated()" class="form-control textarea-smaller" (blur)="domain.tabSaved = false" rows="3"></textarea>
+                                    <textarea [readOnly]="isOperationNotesReadOnly()" id="instructionsMemo" style="height: 400px" name="none" [(ngModel)]="domain.operationNotes.text" (ngModelChange) = "operationNotesUpdated()" class="form-control textarea-smaller" (blur)="domain.tabSaved = false" rows="3"></textarea>
                                 </div>
                             </div>
                             <div class="row">
@@ -1146,7 +1102,7 @@
                                         <div class="col-md-8">
                                             <div class="equal-margin">
                                                 <label>{{vari[0].SUMMARY}}</label>
-                                                <input type="text" class="form-control input-sm" [(ngModel)]="selectedActionItem.summaryText" [disabled]="!canEditActionItem()" (ngModelChange)="actionItemEdited()" autocomplete="off" />
+                                                <input type="text" class="form-control input-sm" name="none" [(ngModel)]="selectedActionItem.summaryText" [disabled]="!canEditActionItem()" (ngModelChange)="actionItemEdited()" autocomplete="off" />
                                             </div>
                                         </div>
                                         <div class="col-md-4">
@@ -1167,19 +1123,19 @@
                                         <div class="col-md-4">
                                             <div class="equal-margin">
                                                 <label>{{vari[0].WORK_ORDER}}</label>
-                                                <input type="text" class="form-control input-sm" [(ngModel)]="selectedActionItem.workOrder" readonly/>
+                                                <input type="text" class="form-control input-sm" [value]="selectedActionItem.workOrder" readonly/>
                                             </div>
                                         </div>
                                         <div class="col-md-4">
                                             <div class="equal-margin">
                                                 <label>{{vari[0].PROJECT}}</label>
-                                                <input type="text" class="form-control input-sm" [(ngModel)]="selectedActionItem.project" readonly/>
+                                                <input type="text" class="form-control input-sm" [value]="selectedActionItem.project" readonly/>
                                             </div>
                                         </div>
                                         <div class="col-md-4">
                                             <div class="equal-margin">
                                                 <label>{{vari[0].CONTRACT}}</label>
-                                                <input type="text" class="form-control input-sm" [(ngModel)]="selectedActionItem.contract" readonly/>
+                                                <input type="text" class="form-control input-sm" [value]="selectedActionItem.contract" readonly/>
                                             </div>
                                         </div>
                                     </div>
@@ -1187,19 +1143,19 @@
                                         <div class="col-md-4">
                                             <div class="equal-margin">
                                                 <label>{{vari[0].OPERATION_CODE}}</label>
-                                                <input type="text" class="form-control input-sm" [(ngModel)]="selectedActionItem.operationCode" readonly/>
+                                                <input type="text" class="form-control input-sm" [value]="selectedActionItem.operationCode" readonly/>
                                             </div>
                                         </div>
                                         <div class="col-md-4">
                                             <div class="equal-margin">
                                                 <label>{{vari[0].STEP_SUB_STEP_ORDER}}</label>
-                                                <input type="text" class="form-control input-sm" [(ngModel)]="stepAndSubStep" readonly/>
+                                                <input type="text" class="form-control input-sm" [value]="stepAndSubStep" readonly/>
                                             </div>
                                         </div>
                                         <div class="col-md-4">
                                             <div class="equal-margin">
                                                 <label>{{vari[0].DATE_CREATED}}</label>
-                                                <input type="text" class="form-control input-sm" [(ngModel)]="selectedActionItem.dateCreated" readonly/>
+                                                <input type="text" class="form-control input-sm" [value]="selectedActionItem.dateCreated" readonly/>
                                             </div>
                                         </div>
                                     </div>
@@ -1209,7 +1165,7 @@
                                                 <label>{{vari[0].AUTHOR}}</label>
                                                 <div class="row">
                                                     <div class="col-md-12">
-                                                        <input type="text" class="form-control input-sm" [(ngModel)]="selectedActionItem.author" readonly/>
+                                                        <input type="text" class="form-control input-sm" [value]="selectedActionItem.author" readonly/>
                                                         <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" (click)="viewInfoDrilldown(selectedActionItem.author, vari[0].AUTHOR, 'ASSIGNTO')"><i class="glyphicon glyphicon-info-sign"></i></span>
                                                     </div>
                                                 </div>
@@ -1220,7 +1176,7 @@
                                                 <label>{{vari[0].RESOLVED_BY}}</label>
                                                 <div class="row">
                                                     <div class="col-md-12">
-                                                        <input type="text" class="form-control input-sm" [(ngModel)]="selectedActionItem.resolvedBy" readonly/>
+                                                        <input type="text" class="form-control input-sm" [value]="selectedActionItem.resolvedBy" readonly/>
                                                         <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" (click)="viewInfoDrilldown(selectedActionItem.resolvedBy, vari[0].RESOLVED_BY, 'ASSIGNTO')"><i class="glyphicon glyphicon-info-sign"></i></span>
                                                     </div>
                                                 </div>
@@ -1229,7 +1185,7 @@
                                         <div class="col-md-4">
                                             <div class="equal-margin">
                                                 <label>{{vari[0].DATE_RESOLVED}}</label>
-                                                <input type="text" class="form-control input-sm" [(ngModel)]="selectedActionItem.dateResolved" readonly/>
+                                                <input type="text" class="form-control input-sm" [value]="selectedActionItem.dateResolved" readonly/>
                                             </div>
                                         </div>
                                     </div>
@@ -1280,7 +1236,7 @@
                                         <div class="col-md-4">
                                             <div class="equal-margin">
                                                 <label>{{vari[0].DATE_REVISED}}</label>
-                                                <input type="text" class="form-control input-sm" [(ngModel)]="selectedActionItem.dateRevised" readonly/>
+                                                <input type="text" class="form-control input-sm" [value]="selectedActionItem.dateRevised" readonly/>
                                             </div>
                                         </div>
                                         <div class="col-md-4">
@@ -1288,7 +1244,7 @@
                                                 <label>{{vari[0].REVISED_BY}}</label>
                                                 <div class="row">
                                                     <div class="col-md-12">
-                                                        <input type="text" class="form-control input-sm" [(ngModel)]="selectedActionItem.revisedBy" readonly/>
+                                                        <input type="text" class="form-control input-sm" [value]="selectedActionItem.revisedBy" readonly/>
                                                         <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" (click)="viewInfoDrilldown(selectedActionItem.revisedBy, vari[0].REVISED_BY, 'ASSIGNTO')"><i class="glyphicon glyphicon-info-sign"></i></span>
                                                     </div>
                                                 </div>
@@ -1297,7 +1253,7 @@
                                         <div class="col-md-4">
                                             <div class="equal-margin">
                                                 <label>{{vari[0].REVISION}}</label>
-                                                <input type="text" class="form-control input-sm" [(ngModel)]="selectedActionItem.revision" readonly/>
+                                                <input type="text" class="form-control input-sm" [value]="selectedActionItem.revision" readonly/>
                                             </div>
                                         </div>
                                     </div>
@@ -1423,11 +1379,11 @@
                     <div class="row">
                         <div class="col-sm-6">
                             <label for="serialPartNumber" >{{vari[0].PART_NUMBER}}</label>
-                            <input type="text" class="form-control " style="width: 250px" id="serialPartNumber" [(ngModel)]="partNumber" readonly capitalize="true" name="serialPartNumber" autocomplete="off" (focus)="helpModalListener(vari[0].PART_NUMBER, 'Part_Number', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:17')">
+                            <input type="text" class="form-control " style="width: 250px" id="serialPartNumber" [value]="partNumber" readonly capitalize="true" name="serialPartNumber" autocomplete="off" (focus)="helpModalListener(vari[0].PART_NUMBER, 'Part_Number', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:17')">
                         </div>
                         <div class="col-xs-6">
                             <label for="serialWorkOrder" >{{vari[0].WORK_ORDER}}</label>
-                            <input type="text" class="form-control " style="width: 250px" id="serialWorkOrder" [(ngModel)]="woNumber" readonly capitalize="true" name="serialWorkOrder" autocomplete="off" (focus)="helpModalListener(vari[0].WORK_ORDER, 'Work_Order', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:18')">
+                            <input type="text" class="form-control " style="width: 250px" id="serialWorkOrder" [value]="woNumber" readonly capitalize="true" name="serialWorkOrder" autocomplete="off" (focus)="helpModalListener(vari[0].WORK_ORDER, 'Work_Order', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:18')">
                         </div>
                     </div>
                     <div class="row" style="padding-top:10px">
@@ -1474,7 +1430,7 @@
                 </div>
                 <div class="modal-footer">
                     <button type="button" class="btn btn-sm btn-default" data-dismiss="modal" (click)="serialNumberCompletionModalClickCancel()">{{vari[0].CANCEL}}</button>
-                    <button type="button" [disabled]="domain.assignedSerialNumbers.length < 1" class="btn btn-sm btn-primary" data-dismiss="modal" (click)="callAllocateSerialNumbers()">{{vari[0].OK}}</button>
+                    <button type="button" [disabled]="!domain.assignedSerialNumbers || domain.assignedSerialNumbers.length < 1" class="btn btn-sm btn-primary" data-dismiss="modal" (click)="callAllocateSerialNumbers()">{{vari[0].OK}}</button>
                 </div>
             </div>
         </div>
@@ -1545,7 +1501,7 @@
         <div class="modal-dialog" style="width:50%;" role="document">
             <div class="modal-content">
                 <div class="modal-body" style="white-space:pre-line;">
-                    {{customeDatawarningMessage}}
+                    {{customeDataWarningMessage}}
                 </div>
                 <div class="modal-footer">
                     <button type="button" class="btn btn-primary" (click)="customedataModalContinue()">{{vari[0].YES}}</button>
@@ -1584,7 +1540,7 @@
                             <label >{{vari[0].QUANTITY}}</label>
                         </div>
                         <div class="col-sm-3">
-                            <input type="text" validateNumber class="form-control" [(ngModel)]="completionQty" (focus)="helpModalListener(vari[0].QUANTITY, 'Quantity', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:19')">
+                            <input type="text" validateNumber class="form-control" name="none" [(ngModel)]="completionQty" (focus)="helpModalListener(vari[0].QUANTITY, 'Quantity', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:19')">
                         </div>
                     </div>
                 </div>
@@ -1598,7 +1554,7 @@
     
     <div class="modal" id="partialCompletionModal" tabindex="-1" role="dialog" data-backdrop="static">
         <div class="modal-dialog" role="document" style="width: 80em">
-            <div class="modal-content">
+            <div class="modal-content" *ngIf="domain.currentOperationInfo && domain.currentOperationInfo.woOperationStepRecord">
                 <div class="modal-header">
                     <h5 class="modal-title">{{vari[0].PARTIAL_COMPLETION_UPDATE}}</h5>
                 </div>
@@ -1607,25 +1563,25 @@
                         <div class="col-md-3 col-sm-6">
                             <div>
                                 <label >{{vari[0].ORDER_OPERATION_QTY}}</label>
-                                <input type="text" readonly class="form-control" [(ngModel)]="orderOperationQty">
+                                <input type="text" readonly class="form-control" name="none" [(ngModel)]="orderOperationQty">
                             </div>
                         </div>
                         <div class="col-md-3 col-sm-6">
                             <div>
                                 <label >{{vari[0].CURRENT_COMPLETION_QTY}}</label>
-                                <input type="text" readonly class="form-control" [(ngModel)]="currentCmpltQty">
+                                <input type="text" readonly class="form-control" name="none" [(ngModel)]="currentCmpltQty">
                             </div>
                         </div>
                         <div class="col-md-3 col-sm-6">
                             <div>
                                 <label >{{vari[0].OPEN_QUANTITY}}</label>
-                                <input type="text" readonly class="form-control" [(ngModel)]="openQty">
+                                <input type="text" readonly class="form-control" name="none" [(ngModel)]="openQty">
                             </div>
                         </div>
                         <div class="col-md-3 col-sm-6">
                             <div *ngIf="!domain.workOrderSerializable">
                                 <label >{{vari[0].ENTER_QUANTITY_TO_COMPLETE}}</label>
-                                <input type="text" validateNumber class="form-control" [(ngModel)]="completionQty">
+                                <input type="text" validateNumber class="form-control" name="none" [(ngModel)]="completionQty">
                             </div>
                             <div *ngIf="domain.workOrderSerializable">
                                 <label >{{vari[0].SELECT_SERIAL_NUMBERS_TO_COMPLETE}}</label>
@@ -1640,7 +1596,7 @@
                             <div>
                                 <label >{{vari[0].CURRENT_PERCENT_COMPLETE}}</label>
                                 <input type="text" readonly class="form-control" 
-                                [(ngModel)]="domain.currentOperationInfo.woOperationStepRecord.mfgPercentageCmplt">
+                                [value]="domain.currentOperationInfo.woOperationStepRecord.mfgPercentageCmplt">
                             </div>
                         </div>
                         <div class="col-md-3 col-sm-6">
@@ -1648,7 +1604,7 @@
                                 <label >{{vari[0].UPDATE_PERCENT_COMPLETE}}</label>
                                 <input type="text" validateNumber min="0" max="100"  
                                 (keypress)="limitKeyPress($event)" class="form-control" 
-                                (blur)="checkUpdatePctCompleteChng()" [(ngModel)]="updatePctCmplt">
+                                (blur)="checkUpdatePctCompleteChng()" name="none" [(ngModel)]="updatePctCmplt">
                             </div>
                         </div>
                     </div>
@@ -1723,11 +1679,11 @@
     <!--witness Modal-->
     <div class="modal" id="witnessModal" tabindex="-1" role="dialog" data-backdrop="static" data-keyboard="false">
         <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
-            <div class="modal-content">
+            <div class="modal-content" *ngIf="domain.currentOperationInfo && domain.currentOperationInfo.operation">
                 <div class="modal-header">
                     <h5 class="modal-title">{{vari[0].OPERATION_WITNESS}}</h5>
                     <div class="pull-right">
-                        <input id="barCodeInputWitnessModal" type="text" size="1" (keydown)="barCodeInputChanged($event, 'witnessModal')" [(ngModel)]="barCodeInput" autofocus />
+                        <input id="barCodeInputWitnessModal" type="text" size="1" (keydown)="barCodeInputChanged($event, 'witnessModal')" name="none" [(ngModel)]="barCodeInput" autofocus />
                     </div> 
                 </div>
                 <div class="modal-body">
@@ -1757,7 +1713,7 @@
                                         <label >{{ vari[0].PASSWORD }}</label>
                                     </div>
                                     <div class="col-sm-4">
-                                        <input type="password" id="witnessPassword" [(ngModel)]="witnessPassword" class="form-control">
+                                        <input type="password" id="witnessPassword" name="none" [(ngModel)]="witnessPassword" class="form-control">
                                     </div>
                                 </div>
                             </div>
@@ -1772,7 +1728,7 @@
                         <div class="row margin-btn-rows">
                             <div class="col-sm-6">
                                 <label>{{vari[0].AUTHORIZED_APPROVAL_GROUP}}</label>
-                                <input type="text" tabindex="-1" id="approvalGrp" class="form-control" readonly [(ngModel)]="domain.currentOperationInfo.operation.approvalGroup"  name="approvalGrp" autocomplete="off">
+                                <input type="text" tabindex="-1" id="approvalGrp" class="form-control" readonly [value]="domain.currentOperationInfo.operation.approvalGroup"  name="approvalGrp" autocomplete="off">
                             </div>
                             <div class="col-sm-offset-3 col-sm-2" style="padding-top:25px">
                                 <button type="button" id="witnessAuthenticate" class="btn btn-sm btn-primary" (click)="authWitnessLogin()">{{vari[0].AUTHENTICATE }}</button>
@@ -1784,7 +1740,7 @@
                                 <label class="wrap-lablel" style="width:80px;" attr.title="{{vari[0].WITNESS_COMMENTS}}" >{{vari[0].WITNESS_COMMENTS}}</label>
                                     <label [hidden]="!witnessAuthenticated" (click)="openZoomMemoFindForm(witnessCommentsTextElement)" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);line-height: 20px" class="form-control-feedback glyphicon glyphicon-fullscreen"></label>
                                 </span><span class="required">*</span>
-                                <textarea class="form-control form-control-static" rows="3" [(ngModel)]="witnessComments" [disabled]="!witnessAuthenticated"></textarea>
+                                <textarea class="form-control form-control-static" rows="3" name="none" [(ngModel)]="witnessComments" [disabled]="!witnessAuthenticated"></textarea>
                                 <tip-attachment-bar #witnessCommentAttachment
                                     class="dropup"
                                     [vari]="vari"
@@ -1795,7 +1751,7 @@
                         <div class="row margin-btn-rows">
                             <div class="col-sm-4">
                                 <label class="ng-binding">{{vari[0].WITNESS_QUANTITY}}</label>
-                                <input type="text" validateNumber id="witnessQuantity" [readOnly]="domain.selectedWorkOrderData.woSerialCount != 0 || !witnessAuthenticated" class="form-control ng-pristine ng-untouched ng-valid ng-empty" [(ngModel)]="witnessQuantity" (ngModelChange)="checkWitnessQuantity()">
+                                <input type="text" validateNumber id="witnessQuantity" [readOnly]="domain.selectedWorkOrderData.woSerialCount != 0 || !witnessAuthenticated" class="form-control ng-pristine ng-untouched ng-valid ng-empty" name="none" [(ngModel)]="witnessQuantity" (ngModelChange)="checkWitnessQuantity()">
                             </div>
                             <div class="col-sm-4" style="padding-top:25px">
                                 <button type="button" class="btn btn-sm btn-primary" [disabled] = "domain.selectedWorkOrderData.woSerialCount == 0 || !witnessAuthenticated" (click)="loadWitnessSNForm()">{{vari[0].SERIAL_NUMBERS}}</button>
@@ -1830,7 +1786,7 @@
                                 <label class="wrap-lablel" style="width:80px;" attr.title="{{vari[0].WITNESS_COMMENTS}}" >{{vari[0].WITNESS_COMMENTS}}</label>
                                     <label [hidden]="true" (click)="openZoomMemoFindForm(witnessHistCommentsTextElement)" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);line-height: 20px" class="form-control-feedback glyphicon glyphicon-fullscreen"></label>
                                 </span><span class="required">*</span>
-                                <textarea class="form-control form-control-static" rows="3" [(ngModel)]="witnessHistComments" [disabled]="true"></textarea>
+                                <textarea class="form-control form-control-static" rows="3" [value]="witnessHistComments" [disabled]="true"></textarea>
                                 <tip-attachment-bar #witnessHistAttachment
                                     class="dropup"
                                     [vari]="vari"
@@ -1884,11 +1840,11 @@
                     <div class="row">
                         <div class="col-sm-6">
                             <label for="serialPartNumber" >{{vari[0].PART_NUMBER}}</label>
-                            <input type="text" class="form-control " style="width: 250px" id="witnessSerialPartNumber" [(ngModel)]="partNumber" readonly capitalize="true" name="witnessSerialPartNumber" autocomplete="off" (focus)="helpModalListener(vari[0].PART_NUMBER, 'Part_Number', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:24')">
+                            <input type="text" class="form-control " style="width: 250px" id="witnessSerialPartNumber" [value]="partNumber" readonly capitalize="true" name="witnessSerialPartNumber" autocomplete="off" (focus)="helpModalListener(vari[0].PART_NUMBER, 'Part_Number', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:24')">
                         </div>
                         <div class="col-xs-6">
                             <label for="serialWorkOrder" >{{vari[0].WORK_ORDER}}</label>
-                            <input type="text" class="form-control " style="width: 250px" id="witnessSerialWorkOrder" [(ngModel)]="woNumber" readonly capitalize="true" name="witnessSerialWorkOrder" autocomplete="off" (focus)="helpModalListener(vari[0].WORK_ORDER, 'Work_Order', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:25')">
+                            <input type="text" class="form-control " style="width: 250px" id="witnessSerialWorkOrder" [value]="woNumber" readonly capitalize="true" name="witnessSerialWorkOrder" autocomplete="off" (focus)="helpModalListener(vari[0].WORK_ORDER, 'Work_Order', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:25')">
                         </div>
                     </div>
                     <div class="row" style="padding-top:10px">
@@ -2060,19 +2016,19 @@
                     <h5 class="col-md-2">{{vari[0].TRAVELER_REPORT}}</h5>
                     <div class="col-md-4">
                         <label style="margin-right: 8px;" class="switch">
-                            <input id="includeBatchData" type="checkbox" (ngModelChange)="updateLocalStorage()" [(ngModel)]="includeBatchData" attr.title="{{vari[0].INCLUDE_COMPLETED_BATCH_DATA}}" />
+                            <input id="includeBatchData" type="checkbox" (ngModelChange)="updateLocalStorage()" name="none" [(ngModel)]="includeBatchData" attr.title="{{vari[0].INCLUDE_COMPLETED_BATCH_DATA}}" />
                             <span class="slider round"></span>
                         </label>
                         <label attr.title="{{vari[0].INCLUDE_COMPLETED_BATCH_DATA}}">{{vari[0].INCLUDE_COMPLETED_BATCH_DATA}}</label>
                         <br/>
                         <label style="margin-right: 8px;" class="switch">
-                            <input id="includeInstructions" type="checkbox" (ngModelChange)="updateLocalStorage()" [(ngModel)]="includeInstructions" attr.title="{{vari[0].INCLUDE_INSTRUCTIONS}}" />
+                            <input id="includeInstructions" type="checkbox" (ngModelChange)="updateLocalStorage()" name="none" [(ngModel)]="includeInstructions" attr.title="{{vari[0].INCLUDE_INSTRUCTIONS}}" />
                             <span class="slider round"></span>
                         </label>
                         <label attr.title="{{vari[0].INCLUDE_INSTRUCTIONS}}">{{vari[0].INCLUDE_INSTRUCTIONS}}</label>
                         <br/>
                         <label style="margin-right: 8px;" class="switch" *ngIf="userData.businessUnitObj.activateTimeCharging == 'T'">
-                            <input id="includeTimeCharges" type="checkbox" (ngModelChange)="updateLocalStorage()" [(ngModel)]="includeTimeCharges" attr.title="{{vari[0].INCLUDE_TIME_CHARGES}}" />
+                            <input id="includeTimeCharges" type="checkbox" (ngModelChange)="updateLocalStorage()" name="none" [(ngModel)]="includeTimeCharges" attr.title="{{vari[0].INCLUDE_TIME_CHARGES}}" />
                             <span class="slider round"></span>
                         </label>
                         <label attr.title="{{vari[0].INCLUDE_TIME_CHARGES}}" *ngIf="userData.businessUnitObj.activateTimeCharging == 'T'">{{vari[0].INCLUDE_TIME_CHARGES}}</label>
@@ -2093,7 +2049,7 @@
                                 <div class="col-md-12 col-sm-12">
                                     <div class="equal-margin has-feedback">
                                         <label >{{vari[0].SERIAL_NUMBER}}</label>
-                                        <input type="text" maxlength="20" class="form-control input-sm" [(ngModel)]="domain.selectedWorkOrderData.serialNumber" readonly (focus)="helpModalListener(vari[0].SERIAL_NUMBER, 'Serial_Number_Global', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:26')"/>
+                                        <input type="text" maxlength="20" class="form-control input-sm" [value]="domain.selectedWorkOrderData.serialNumber" readonly (focus)="helpModalListener(vari[0].SERIAL_NUMBER, 'Serial_Number_Global', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:26')"/>
                                     </div>
                                 </div>
                             </div>
@@ -2101,7 +2057,7 @@
                                 <div class="col-md-12 col-sm-12">
                                     <div class="equal-margin has-feedback">
                                         <label >{{vari[0].PART_NUMBER}}</label>
-                                        <input type="text" maxlength="20" class="form-control input-sm" [(ngModel)]="domain.selectedWorkOrderData.partNumber" readonly (focus)="helpModalListener(vari[0].PART_NUMBER, 'Part_Number', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:27')"/>
+                                        <input type="text" maxlength="20" class="form-control input-sm" [value]="domain.selectedWorkOrderData.partNumber" readonly (focus)="helpModalListener(vari[0].PART_NUMBER, 'Part_Number', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:27')"/>
                                     </div>
                                 </div>
                             </div>
@@ -2109,7 +2065,7 @@
                                 <div class="col-md-12 col-sm-12">
                                     <div class="equal-margin has-feedback">
                                         <label >{{vari[0].PART_REVISION}}</label>
-                                        <input type="text" maxlength="20" class="form-control input-sm" [(ngModel)]="domain.selectedWorkOrderData.partRevision" readonly (focus)="helpModalListener(vari[0].PART_REVISION, 'Part_Revision', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:28')"/>
+                                        <input type="text" maxlength="20" class="form-control input-sm" [value]="domain.selectedWorkOrderData.partRevision" readonly (focus)="helpModalListener(vari[0].PART_REVISION, 'Part_Revision', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:28')"/>
                                     </div>
                                 </div>
                             </div>
@@ -2117,7 +2073,7 @@
                                 <div class="col-md-12 col-sm-12">
                                     <div class="equal-margin has-feedback">
                                         <label >{{vari[0].WORK_ORDER}}</label>
-                                        <input type="text" maxlength="20" class="form-control input-sm" [(ngModel)]="domain.selectedWorkOrderData.workOrder" readonly (focus)="helpModalListener(vari[0].WORK_ORDER, 'Work_Order', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:29')"/>
+                                        <input type="text" maxlength="20" class="form-control input-sm" [value]="domain.selectedWorkOrderData.workOrder" readonly (focus)="helpModalListener(vari[0].WORK_ORDER, 'Work_Order', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:29')"/>
                                     </div>
                                 </div>
                             </div>
@@ -2125,7 +2081,7 @@
                                 <div class="col-md-12 col-sm-12">
                                     <div class="equal-margin has-feedback">
                                         <label >{{vari[0].WORK_CENTER}}</label>
-                                        <input type="text" maxlength="20" class="form-control input-sm" [(ngModel)]="domain.selectedWorkOrderData.workCenter" readonly (focus)="helpModalListener(vari[0].WORK_CENTER, 'Work_Center', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:30')"/>
+                                        <input type="text" maxlength="20" class="form-control input-sm" [value]="domain.selectedWorkOrderData.workCenter" readonly (focus)="helpModalListener(vari[0].WORK_CENTER, 'Work_Center', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:30')"/>
                                     </div>
                                 </div>
                             </div>
@@ -2133,7 +2089,7 @@
                                 <div class="col-md-12 col-sm-12">
                                     <div class="equal-margin has-feedback">
                                         <label >{{vari[0].PROJECT}}</label>
-                                        <input type="text" maxlength="20" class="form-control input-sm" [(ngModel)]="domain.selectedWorkOrderData.project" readonly (focus)="helpModalListener(vari[0].PROJECT, 'Project_Number', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:31')"/>
+                                        <input type="text" maxlength="20" class="form-control input-sm" [value]="domain.selectedWorkOrderData.project" readonly (focus)="helpModalListener(vari[0].PROJECT, 'Project_Number', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:31')"/>
                                     </div>
                                 </div>
                             </div>
@@ -2141,7 +2097,7 @@
                                 <div class="col-md-12 col-sm-12">
                                     <div class="equal-margin has-feedback">
                                         <label>{{vari[0].ROUTING_TEMPLATE_USED}}</label>
-                                        <input type="text" maxlength="20" class="form-control input-sm" [(ngModel)]="domain.selectedWorkOrderData.woRoutingTemplate" readonly/>
+                                        <input type="text" maxlength="20" class="form-control input-sm" [value]="domain.selectedWorkOrderData.woRoutingTemplate" readonly/>
                                     </div>
                                 </div>
                             </div>
@@ -2175,7 +2131,7 @@
                             <label>{{vari[0].OVEN_AUTOCLAVE}}</label>
                         </div>
                         <div class="col-md-6" style="padding-left: 0px">
-                            <input type="text" [(ngModel)]="ovenAutoclaveModalInput" class="form-control col-md-6"
+                            <input type="text" name="none" [(ngModel)]="ovenAutoclaveModalInput" class="form-control col-md-6"
                              name="none" autocomplete="off" />
                         </div>
                     </div>
@@ -2231,7 +2187,7 @@
                 <div class="modal-body">
                     <div class="row">
                     <div class="col-sm-12">
-                        <div class="tipitem margin-betn-divs" [(ngModel)]="tccTopView">
+                        <div class="tipitem margin-betn-divs" name="none" [(ngModel)]="tccTopView">
                             <div class="form-group col-xs-12 col-sm-6" *ngFor="let element of tccTopView">
                                 <tipqaui element="element" lang="vari[0]"></tipqaui>
                             </div>
@@ -2240,7 +2196,7 @@
                     </div>
                     <div class="col-sm-12">{{vari[0].NONSER_TRACE_MSG1}}</div>
                     <div class="col-sm-12">
-                        <div class="tipitem margin-betn-divs" [(ngModel)]="tccMiddleView">
+                        <div class="tipitem margin-betn-divs" name="none" [(ngModel)]="tccMiddleView">
                             <div class="form-group col-xs-12 col-sm-6" *ngFor="let element of tccMiddleView">
                                 <tipqaui element="element" lang="vari[0]"></tipqaui>
                             </div>
@@ -2248,7 +2204,7 @@
                         </div>
                     </div>
                     <div class="col-sm-12">
-                        <div class="tipitem margin-betn-divs" [(ngModel)]="tccBottomView">
+                        <div class="tipitem margin-betn-divs" name="none" [(ngModel)]="tccBottomView">
                             <div class="form-group col-xs-12" *ngFor="let element of tccBottomView">
                                 <tipqaui element="element" lang="vari[0]"></tipqaui>
                             </div>
@@ -2399,7 +2355,7 @@
     <!-- Time Lapse Warning Prompt -->
     <div class="modal" id="timeLapseWarningModal" tabindex="-1" role="dialog" data-backdrop="static">
         <div class="modal-dialog" role="document" style="margin-top: 50px !important; margin-bottom: 5px; width:70%;">
-            <div class="modal-content">
+            <div class="modal-content" *ngIf="timeLapseWarningData">
                 <div class="modal-header">
                     <h4 class="modal-title">{{vari[0].WORK_ORDER_IN_TIME_MANAGED_PROCESS}}</h4>
                 </div>
@@ -2421,7 +2377,8 @@
                         </div>
                         <div class="col-sm-2 pull-right">
                             <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].BATCH_NUMBER}}">{{vari[0].BATCH_NUMBER}}</label>
-                            <input type="text" id="label" class="form-control" [(ngModel)]="timeLapseCommencementGridData[0].batchNumber" readonly>
+                            <input type="text" id="label" class="form-control" 
+                                [value]="(timeLapseCommencementGridData && timeLapseCommencementGridData.length > 0) ? timeLapseCommencementGridData[0].batchNumber : ''" readonly>
                         </div>
                     </div>
                     <div class="row">
@@ -2459,18 +2416,18 @@
                             </div>
                         </div>
                     </div>
-                    <div class="row">
+                    <div class="row" *ngIf="domain.currentOperationInfo && domain.currentOperationInfo.woOperationStepRecord">
                         <div class="col-sm-9" style="padding: 0px">
                             <div class="col-sm-3">
-                                <input class="col-sm-12" type="text" readonly [(ngModel)]="domain.currentOperationInfo.operation.operationCode" />
+                                <input class="col-sm-12" type="text" readonly [value]="domain.currentOperationInfo.operation.operationCode" />
                             </div>
                             <div class="col-sm-2">
                                 <input class="col-sm-12" type="text" readonly
-                                    [(ngModel)]="domain.currentOperationInfo.woOperationStepRecord.stepOrder" />
+                                    [value]="domain.currentOperationInfo.woOperationStepRecord.stepOrder" />
                             </div>
                             <div class="col-sm-2">
                                 <input class="col-sm-12" type="text" readonly
-                                    [(ngModel)]="domain.currentOperationInfo.woOperationStepRecord.stepOrderSub" />
+                                    [value]="domain.currentOperationInfo.woOperationStepRecord.stepOrderSub" />
                             </div>
                             <div class="col-sm-5">
                                 <tip-date-field 
@@ -2558,7 +2515,7 @@
                                     <label (focus)="helpModalListener(vari[0].PART_NUMBER, 'Part_Number', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:34')" >{{vari[0].PART_NUMBER}}</label>
                                 </div>
                                 <div class="col-sm-8">
-                                    {{currentLowerRecord.llPartNumber}}
+                                    {{currentLowerRecord?.llPartNumber}}
                                 </div>
                             </div>
                             <div class="row" style="margin-top:5px;">
@@ -2566,7 +2523,7 @@
                                     <label>{{vari[0].PART_DESCRIPTION}}</label>
                                 </div>
                                 <div class="col-sm-8">
-                                    {{currentLowerRecord.partDesc}}
+                                    {{currentLowerRecord?.partDesc}}
                                 </div>
                             </div>
                             <div class="row" style="margin-top:5px;">
@@ -2603,7 +2560,7 @@
                                     <label>{{vari[0].UNIT_OF_MEASURE}}</label>
                                 </div>
                                 <div class="col-sm-8">
-                                    {{lowerItemMaster.unitOfMeasure}}
+                                    {{lowerItemMaster?.unitOfMeasure}}
                                 </div>
                             </div>
                         </div>
@@ -2613,7 +2570,7 @@
                                     <label>{{vari[0].TOTAL_WO_QTY_REQUIRED}}</label>
                                 </div>
                                 <div class="col-sm-4">
-                                    <input type="text" validateNumber class="form-control no-spin" step="any" [(ngModel)]="totalQtyRequired" readonly/>
+                                    <input type="text" validateNumber class="form-control no-spin" step="any" name="none" [(ngModel)]="totalQtyRequired" readonly/>
                                 </div>
                             </div>
                             <div class="row" style="margin-top:5px;">
@@ -2621,7 +2578,7 @@
                                     <label>{{vari[0].WORKING_QUANTITY}}</label>
                                 </div>
                                 <div class="col-sm-4">
-                                    <input id="workingQty" type="text" validateNumber min="0" step="any" class="form-control no-spin" [disabled]="isSerialized" (blur)="validateWorkingQty()" [(ngModel)]="workingQty" />
+                                    <input id="workingQty" type="text" validateNumber min="0" step="any" class="form-control no-spin" [disabled]="isSerialized" (blur)="validateWorkingQty()" name="none" [(ngModel)]="workingQty" />
                                 </div>
                             </div>
                             <div class="row" style="margin-top:5px;">
@@ -2629,7 +2586,7 @@
                                     <label [hidden]="hideAvailableQuantity">{{vari[0].TOTAL_QTY_AVAILABLE}}</label>
                                 </div>
                                 <div class="col-sm-4">
-                                    <input type="text" validateNumber class="form-control no-spin" step="any" [hidden]="hideAvailableQuantity" [(ngModel)]="currentLowerRecord.availableQuantity" readonly/>
+                                    <input type="text" validateNumber class="form-control no-spin" step="any" [hidden]="hideAvailableQuantity" [value]="currentLowerRecord?.availableQuantity" readonly/>
                                 </div>
                             </div>
                         </div>
@@ -2639,7 +2596,7 @@
                                     <label>{{vari[0].QTY_PER_ASSEMBLY}}</label>
                                 </div>
                                 <div class="col-sm-4">
-                                    <input type="text" validateNumber class="form-control no-spin" step="any" [(ngModel)]="llQuantity" readonly/>
+                                    <input type="text" validateNumber class="form-control no-spin" step="any" [value]="llQuantity" readonly/>
                                 </div>
                             </div>
                             <div class="row">
@@ -2647,7 +2604,7 @@
                                     <label>{{vari[0].TOTAL_QUANTITY_ISSUED}}</label>
                                 </div>
                                 <div class="col-sm-4">
-                                    <input type="text" validateNumber class="form-control no-spin" step="any" [(ngModel)]="totalQuantityIssued" readonly/>
+                                    <input type="text" validateNumber class="form-control no-spin" step="any" [value]="totalQuantityIssued" readonly/>
                                 </div>
                             </div>
                             <div class="row" style="margin-top:5px;">
@@ -2655,7 +2612,7 @@
                                     <label>{{vari[0].TOTAL_QTY_TO_ALLOCATE}}</label>
                                 </div>
                                 <div class="col-sm-4">
-                                    <input id="transactMaterialModalTransactionQuantity" type="text" [disabled]="disableToalQtyToAllocate" validateNumber class="form-control no-spin" step="any" [(ngModel)]="transactMaterialModalTransactionQuantity" autocomplete="off" oninput="makeValidFloatingPointData(this, 10, 4)"/>
+                                    <input id="transactMaterialModalTransactionQuantity" type="text" [disabled]="disableToalQtyToAllocate" validateNumber class="form-control no-spin" step="any" name="none" [(ngModel)]="transactMaterialModalTransactionQuantity" autocomplete="off" oninput="makeValidFloatingPointData(this, 10, 4)"/>
                                 </div>
                             </div>
                         </div>
@@ -2690,14 +2647,14 @@
                 <div class="modal-header">
                     {{vari[0].SELECTED_PN_TO_BE_UPDATED_IS_TRACEABLE_BY_IIN}}
                 </div>
-                <div class="modal-body">
+                <div class="modal-body" *ngIf="tempInventoryItemData">
                     <div class="row">
                         <div class="col-md-4" style="padding-top: 5px; text-align: right;">
                             <label>{{vari[0].INVENTORY_ITEM_NUMBER}}</label>
                         </div>
                         <div class="col-md-8">
                             <input id="selectedInventoryItemNumber" type="text" class="form-control" maxlength="60" 
-                            [(ngModel)]="selectedInventoryItemNumber" (blur)="checkAndPrepInventoryItemDataOnBlur()" 
+                            name="none" [(ngModel)]="selectedInventoryItemNumber" (blur)="checkAndPrepInventoryItemDataOnBlur()" 
                             (keydown)="inventoryItemNumberBarcodEvent($event)" capitalize="true" autocomplete="off" 
                             [ngClass]="{'required-field': userData.businessUnitObj.materialTransaction == 'T' && userData.businessUnitObj.gBusinessUnitExt.hostMatConsumption == 'P'}">
                         </div>
@@ -2707,7 +2664,7 @@
                             <label id="shelfLifeExpiration">{{vari[0].SHELF_LIFE_EXPIRATION}}</label>
                         </div>
                         <div class="col-md-8">
-                            <input class="form-control" [disabled]="true" type="text" [value]="dateToFrmtDate(tempInventoryItemData.shelfLifeExpirationDate)" id="shelfLifeExpirationDate">
+                            <input class="form-control" [disabled]="true" type="text" [value]="getDateToFrmtDate(tempInventoryItemData.shelfLifeExpirationDate)" id="shelfLifeExpirationDate">
                         </div>
                     </div>
                     <div class="row" style="padding-top: 5px;">
@@ -2715,7 +2672,7 @@
                             <label id="shelfLifeWIPExpiration">{{vari[0].SHELF_LIFE_WIP_EXPIRATION}}</label>
                         </div>
                         <div class="col-md-8">
-                            <input class="form-control" [disabled]="true" type="text" [value]="dateToFrmtDateDetailed(tempInventoryItemData.shelfLifeWipExpirationDate)" id="shelfLifeWIPExpirationDate">
+                            <input class="form-control" [disabled]="true" type="text" [value]="getDateToFrmtDateDetailed(tempInventoryItemData.shelfLifeWipExpirationDate)" id="shelfLifeWIPExpirationDate">
                         </div>
                     </div>
                     <div class="row" style="padding-top: 5px;">
@@ -2742,7 +2699,7 @@
                             <label>{{vari[0].CONTAINER_OPENED}}</label>
                         </div>
                         <div class="col-md-8">
-                            <input type="checkbox" [(ngModel)]="tempInventoryItemData.containerOpened" [disabled]="true" tipTrueFalseValue trueValue="T" falseValue="F">
+                            <input type="checkbox" name="none" [(ngModel)]="tempInventoryItemData.containerOpened" [disabled]="true" tipTrueFalseValue trueValue="T" falseValue="F">
                         </div>
                     </div>
                 </div>
@@ -2774,7 +2731,7 @@
     
                     <div class="row">
                         <div class="col-md-12">
-                            <input id="selectedTransactMaterialLotCode" type="text" class="form-control" maxlength="50" [(ngModel)]="selectedLotCode" capitalize="true" autocomplete="off" [ngClass]="{'required-field': userData.businessUnitObj.materialTransaction == 'T' && userData.businessUnitObj.gBusinessUnitExt.hostMatConsumption == 'P'}">
+                            <input id="selectedTransactMaterialLotCode" type="text" class="form-control" maxlength="50" name="none" [(ngModel)]="selectedLotCode" capitalize="true" autocomplete="off" [ngClass]="{'required-field': userData.businessUnitObj.materialTransaction == 'T' && userData.businessUnitObj.gBusinessUnitExt.hostMatConsumption == 'P'}">
                         </div>
                     </div>
                 </div>
@@ -2806,7 +2763,7 @@
     
                     <div class="row">
                         <div class="col-md-12">
-                            <input id="selectedTransactMaterialSerialNumber" type="text" class="form-control" maxlength="50" (ngModelChange)="selectedSerialNumberChanged()" [(ngModel)]="selectedSerialNumber" capitalize="true" autocomplete="off" [ngClass]="{'required-field': userData.businessUnitObj.materialTransaction == 'T' && userData.businessUnitObj.gBusinessUnitExt.hostMatConsumption == 'P'}">
+                            <input id="selectedTransactMaterialSerialNumber" type="text" class="form-control" maxlength="50" (ngModelChange)="selectedSerialNumberChanged()" name="none" [(ngModel)]="selectedSerialNumber" capitalize="true" autocomplete="off" [ngClass]="{'required-field': userData.businessUnitObj.materialTransaction == 'T' && userData.businessUnitObj.gBusinessUnitExt.hostMatConsumption == 'P'}">
                         </div>
                     </div>
                 </div>
@@ -2819,7 +2776,7 @@
     
                     <div class="row">
                         <div class="col-md-12">
-                            <input id="selectedTransactMaterialSerialLotCode" type="text" class="form-control" maxlength="50" [(ngModel)]="selectedLotCode" [disabled]="selectedLotCodeDisabled" capitalize="true" readonly autocomplete="off">
+                            <input id="selectedTransactMaterialSerialLotCode" type="text" class="form-control" maxlength="50" name="none" [(ngModel)]="selectedLotCode" [disabled]="selectedLotCodeDisabled" capitalize="true" readonly autocomplete="off">
                         </div>
                     </div>
                 </div>
@@ -2850,7 +2807,7 @@
                                 <div class="row">
                                     <div class="form-group">
                                         <label >{{vari[0].WO_QUANTITY}} </label>
-                                        <input type="text" validateNumber class="form-control" style="width: 80px; margin-left: 10px;" [(ngModel)]="orderQty" readonly (focus)="helpModalListener(vari[0].WO_QUANTITY, 'Work_Order_Qty', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:37')">
+                                        <input type="text" validateNumber class="form-control" style="width: 80px; margin-left: 10px;" name="none" [(ngModel)]="orderQty" readonly (focus)="helpModalListener(vari[0].WO_QUANTITY, 'Work_Order_Qty', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:37')">
                                     </div>
                                 </div>
                             </form>
@@ -2886,23 +2843,23 @@
     <!-- Complete Partial Batch Selection Prompt -->
     <div class="modal3" id="sfeCompletePartialBatchSelctionPrompt" tabindex="-1" role="dialog" data-backdrop="static">
             <div class="modal-dialog" role="document" style="margin-top: 50px !important; margin-bottom: 5px; width:60%;">
-                <div class="modal-content">
+                <div class="modal-content" *ngIf="domain.currentOperationInfo && domain.currentOperationInfo.woOperationStepRecord">
                     <div class = "modal-header">
                         <h5 class = "modal-title text-center">{{vari[0].SHOP_DATA_BATCH_RECORDS}}</h5>
                         <div class = "row">
                             <div class = "col-md-6">
                                 <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].WO_QUANTITY}}" >{{vari[0].WO_QUANTITY}}</label>
-                                <input type="text" id="label" class="form-control" [(ngModel)]="orderQty" readonly (focus)="helpModalListener(vari[0].WO_QUANTITY, 'Work_Order_Qty', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:38')"/>
+                                <input type="text" id="label" class="form-control" name="none" [(ngModel)]="orderQty" readonly (focus)="helpModalListener(vari[0].WO_QUANTITY, 'Work_Order_Qty', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:38')"/>
                             </div>
                             <div class="col-md-6 pull-right">
                                 <div class="col-md-6">
                                     <label >{{vari[0].CURRENT_PERCENT_COMPLETE}}</label>
                                     <input type="text" readonly class="form-control" 
-                                    [(ngModel)]="domain.currentOperationInfo.woOperationStepRecord.mfgPercentageCmplt">
+                                    [value]="domain.currentOperationInfo.woOperationStepRecord.mfgPercentageCmplt">
                                 </div>
                                 <div class="col-md-6">
                                     <label >{{vari[0].UPDATE_PERCENT_COMPLETE}}</label>
-                                    <input type="text" validateNumber min="0" max="100" class="form-control" [(ngModel)]="updatePctCmplt"
+                                    <input type="text" validateNumber min="0" max="100" class="form-control" name="none" [(ngModel)]="updatePctCmplt"
                                     (keypress)="limitKeyPress($event)">
                                 </div>
                             </div>
@@ -2950,7 +2907,7 @@
                                 <div class="row">
                                     <div class="form-group">
                                         <label >{{vari[0].WO_QUANTITY}} </label>
-                                        <input type="text" validateNumber class="form-control" style="width: 80px; margin-left: 10px;" [(ngModel)]="orderQty" readonly (focus)="helpModalListener(vari[0].WO_QUANTITY, 'Work_Order_Qty', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:39')">
+                                        <input type="text" validateNumber class="form-control" style="width: 80px; margin-left: 10px;" [value]="orderQty" readonly (focus)="helpModalListener(vari[0].WO_QUANTITY, 'Work_Order_Qty', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:39')">
                                     </div>
                                 </div>
                             </form>
@@ -2997,7 +2954,7 @@
                                 <div class="row">
                                     <div class="form-group">
                                         <label >{{vari[0].WO_QUANTITY}} </label>
-                                        <input type="text" validateNumber class="form-control" style="width: 80px; margin-left: 10px;" [(ngModel)]="orderQty" readonly (focus)="helpModalListener(vari[0].WO_QUANTITY, 'Work_Order_Qty', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:40')">
+                                        <input type="text" validateNumber class="form-control" style="width: 80px; margin-left: 10px;" [value]="orderQty" readonly (focus)="helpModalListener(vari[0].WO_QUANTITY, 'Work_Order_Qty', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:40')">
                                     </div>
                                 </div>
                             </form>
@@ -3043,30 +3000,30 @@
                 <div class="modal-body">
                     <div>
                         <label class="wrap-lablel">{{ vari[0].TEST_NAME }}</label>
-                        <input type="text" [(ngModel)]="testName" class="form-control"/>
+                        <input type="text" name="none" [(ngModel)]="testName" class="form-control"/>
                     </div>
                     <label>{{ vari[0].RETRIEVAL_METHOD }}</label>
                     <div class="tipitem margin-betn-divs">
                         <div class="col-sm-4" >
                             <label class="fixed-length">
-                                <input type="radio" [disabled]="true" [(ngModel)]="machineDataRetrievalMethod" value="S" > {{ vari[0].STATIC }}
+                                <input type="radio" [disabled]="true" [value]="machineDataRetrievalMethod" value="S" > {{ vari[0].STATIC }}
                             </label>                
                         </div>
                         <div class="col-sm-4" >
                             <label class="fixed-length">
-                                <input type="radio" [disabled]="true" [(ngModel)]="machineDataRetrievalMethod" value="P"> {{ vari[0].POLLING }}
+                                <input type="radio" [disabled]="true" [value]="machineDataRetrievalMethod" value="P"> {{ vari[0].POLLING }}
                             </label>                
                         </div>
                     </div>
                     <div>
                         <label class="wrap-lablel">{{ vari[0].DEVICE_ID }}</label>
-                        <input id ="deviceId" type="text" [(ngModel)]="deviceId" [disabled]="" class="form-control"/>
+                        <input id ="deviceId" type="text" name="none" [(ngModel)]="deviceId" [disabled]="" class="form-control"/>
                     </div>
-                    <div *ngIf="currentMachineElement.elementType == 'customDataCalculation'">
+                    <div *ngIf="currentMachineElement?.elementType == 'customDataCalculation'">
                         <label class="wrap-lablel">{{ vari[0].VARIABLE_ACTUAL }}</label>
-                        <input id ="machineVariableActual" type="number" [(ngModel)]="machineVariableActual" class="form-control" readonly/>
+                        <input id ="machineVariableActual" type="number" [value]="machineVariableActual" class="form-control" readonly/>
                     </div>
-                    <div *ngIf="currentMachineElement.elementType == 'customDataCalculation'">
+                    <div *ngIf="currentMachineElement?.elementType == 'customDataCalculation'">
                         <div class="col-md-4">
                         </div>
                         <div class="col-md-4 text-center" style="margin-top: 10px;">
@@ -3104,21 +3061,21 @@
                 <div class="modal-header">
                     <h5 class="modal-title">{{vari[0].TOOL_USAGE_ENTRY}}</h5>
                     <div class="pull-right">
-                        <input id="barCodeInputAssetUsageModal" type="text" size="1" (keydown)="barCodeInputChanged($event, 'assetUsageModal')" [(ngModel)]="barCodeInput" autofocus />
+                        <input id="barCodeInputAssetUsageModal" type="text" size="1" (keydown)="barCodeInputChanged($event, 'assetUsageModal')" name="none" [(ngModel)]="barCodeInput" autofocus />
                     </div> 
                 </div>
                 <div class="modal-body">
                     <div class="row">
                         <div class="col-sm-5 form-group has-feedback">
                             <label for="txtToolNumber" >{{vari[0].TOOL_NUMBER}}</label>
-                            <input type="text" id="txtToolNumber" [(ngModel)]="toolNumEntry.toolNum" class="form-control" [readOnly]="toolNumEntry.toolBeingValidated || recordIsViewOnly" capitalize="true" name="txtToolNumber" autocomplete="off" (focus)="helpModalListener(vari[0].TOOL_NUMBER, 'Tool_Number', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:41')"/>
+                            <input type="text" id="txtToolNumber" name="none" [(ngModel)]="toolNumEntry.toolNum" class="form-control" [readOnly]="toolNumEntry.toolBeingValidated || recordIsViewOnly" capitalize="true" name="txtToolNumber" autocomplete="off" (focus)="helpModalListener(vari[0].TOOL_NUMBER, 'Tool_Number', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:41')"/>
                             <span (click)="!recordIsViewOnly && openAssetNumberFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                         </div>
                         <div class="col-sm-2" style="margin-top:24px;"> 
                             <button type="button" class="btn btn-primary" (click)="addTool()" [disabled]="recordIsViewOnly || domain.sfeViewOnly">Add</button>
                         </div>
                         <div class="col-sm-5" style="margin-top: 30px;">
-                            <label>{{vari[0].MINIMUM_NUMBER_OF_TOOL_REQUIRED}}: </label> {{domain.currentOperationInfo.operation.reqToolUsage == 'F' ? '0' : domain.currentOperationInfo.operation.minToolsRequired}}
+                            <label>{{vari[0].MINIMUM_NUMBER_OF_TOOL_REQUIRED}}: </label> {{domain.currentOperationInfo?.operation?.reqToolUsage == 'F' ? '0' : domain.currentOperationInfo?.operation?.minToolsRequired}}
                         </div>
                     </div>
                     <div class="row">
@@ -3160,7 +3117,7 @@
                 <div class="modal-header">
                     <h5 class="modal-title" style="display: inline-block;" *ngIf="userData.businessUnitObj.materialTransaction != 'T'">{{vari[0].RECORD_TRACEABILITY}}</h5>
                     <div style="display: inline-block; padding-left: 10px;" *ngIf="userData.businessUnitObj.materialTransaction != 'T'">
-                        <input id="barCodeInputTraceabilityModal" type="text" size="1" (keydown)="barCodeInputChanged($event, 'recordTraceabilityModal')" [(ngModel)]="barCodeInput" autofocus />
+                        <input id="barCodeInputTraceabilityModal" type="text" size="1" (keydown)="barCodeInputChanged($event, 'recordTraceabilityModal')" name="none" [(ngModel)]="barCodeInput" autofocus />
                     </div> 
                     <button type="button" class="btn btn-sm btn-primary pull-right ng-binding" (click)="okRecordTraceability()">Ok</button>
                 </div>
@@ -3175,7 +3132,7 @@
                             <div class="row">
                                 <div class="col-md-6" *ngIf="userData.businessUnitObj.materialTransaction != 'T'">
                                     <label> {{vari[0].TRACEABLE_ITEM}}
-                                        <select [(ngModel)]="traceableItemSelected" class="form-control"  [disabled]="domain.sfeViewOnly" [hidden]="hideTraceableItemAndValue()">
+                                        <select name="none" [(ngModel)]="traceableItemSelected" class="form-control"  [disabled]="domain.sfeViewOnly" [hidden]="hideTraceableItemAndValue()">
                                                 <option *ngFor="let option of traceableItemOptions" [value]="option.value">
                                                     {{ option.label }}
                                                 </option>
@@ -3187,7 +3144,7 @@
                                         <input type="text" class="form-control" 
                                             [hidden]="hideTraceableItemAndValue()"
                                             [disabled]="domain.sfeViewOnly || !traceableItemSelected" 
-                                            [(ngModel)]="valueSelected" capitalize="true"/>
+                                            name="none" [(ngModel)]="valueSelected" capitalize="true"/>
                                     </label>
                                 </div>
                             </div>
@@ -3195,7 +3152,7 @@
                         <div class="col-md-5 text-center"> 
                             <label attr.title="{{vari[0].TRACEABLE_NON_BULK_ITEMS_ONLY}}">{{vari[0].TRACEABLE_NON_BULK_ITEMS_ONLY}}</label>
                             <label style="margin-right: 8px;" class="switch">
-                                <input id="showCurrentOp" id="tiOnly" type="checkbox" (ngModelChange)="filterChange()" [(ngModel)]="tiOnly" attr.title="{{vari[0].TRACEABLE_NON_BULK_ITEMS_ONLY}}" (focus)="helpModalListener(vari[0].TRACEABLE_NON_BULK_ITEMS_ONLY, 'Traceable_Items_Only', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:42')"/>
+                                <input id="showCurrentOp" id="tiOnly" type="checkbox" (ngModelChange)="filterChange()" name="none" [(ngModel)]="tiOnly" attr.title="{{vari[0].TRACEABLE_NON_BULK_ITEMS_ONLY}}" (focus)="helpModalListener(vari[0].TRACEABLE_NON_BULK_ITEMS_ONLY, 'Traceable_Items_Only', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:42')"/>
                                 <span class="slider round"></span>
                             </label>
                             <label>{{vari[0].TCM_ITEMS_ONLY}}</label>
@@ -3273,9 +3230,9 @@
                             <div attr.title="{{vari[0].LOWER_LEVEL_COMMENTS}}">
                                 <span>
                                     <label class="wrap-lablel" style="width:95px" >{{vari[0].LOWER_LEVEL_COMMENTS}}</label>
-                                    <label (click)="openZoomMemoFindForm(lowerLevelTextArea)" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);line-height: 20px" class="form-control-feedback glyphicon glyphicon-fullscreen"></label>
+                                    <label (click)="openZoomMemoFindForm(lowerLevelCommentsTextElement)" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);line-height: 20px" class="form-control-feedback glyphicon glyphicon-fullscreen"></label>
                                 </span>
-                                <textarea id="lowerLevelComments" class="form-control" rows="4" [(ngModel)]="lowerLevelComments" (ngModelChange)="updateLowerLevelCommentsText()" [readOnly]="configurationComplete || recordIsViewOnly" (focus)="helpModalListener(vari[0].LOWER_LEVEL_COMMENTS, 'Comments_Global', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:43')"></textarea>
+                                <textarea id="lowerLevelComments" class="form-control" rows="4" name="none" [(ngModel)]="lowerLevelComments" (ngModelChange)="updateLowerLevelCommentsText()" [readOnly]="configurationComplete || recordIsViewOnly" (focus)="helpModalListener(vari[0].LOWER_LEVEL_COMMENTS, 'Comments_Global', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:43')"></textarea>
                                 <tip-attachment-bar #lowerLevelAttachment
                                     class="dropdown"
                                     [vari]="vari"
@@ -3386,7 +3343,7 @@
                                 <label class="wrap-lablel" attr.title="{{vari[0].OPERATION_CODE}}">
                                     {{vari[0].OPERATION_CODE}}
                                 </label>
-                                <input type="text" id="createGroupBySerialOpCode" class="form-control uppercase" [disabled]="disableOpCodeSerializedGroupCreateRow()" [(ngModel)]="domain.opCodeForGroup" maxlength="15" capitalize="true" name="none" autocomplete="off" (blur)="validateOpCodeAndFetchStepsListForGroupCreation(domain.opCodeForGroup)" (keydown)="serializedGroupCreateOpCodeBarCodeEvent($event)" (ngModelChange)="opCodeForGroupCreationChange()">
+                                <input type="text" id="createGroupBySerialOpCode" class="form-control uppercase" [disabled]="disableOpCodeSerializedGroupCreateRow()" name="none" [(ngModel)]="domain.opCodeForGroup" maxlength="15" capitalize="true" name="none" autocomplete="off" (blur)="validateOpCodeAndFetchStepsListForGroupCreation(domain.opCodeForGroup)" (keydown)="serializedGroupCreateOpCodeBarCodeEvent($event)" (ngModelChange)="opCodeForGroupCreationChange()">
                                 <span (click)="openOperationFind(true)" [hidden]="disableOpCodeSerializedGroupCreateRow()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                             </div>
                         </div>
@@ -3441,7 +3398,7 @@
                     <h5 class="modal-title text-left pull-left">{{vari[0].WORK_ORDER_GROUP_MANAGEMENT}}</h5>
                     <div class="pull-right">
                         <button id="multiTimeClockOnButton" class="btn btn-md btn-sm" 
-                        [disabled]="!domain.selectedGroupManagementWoTabListingRow.startLoginId || !disableSetWorkingQuantity() || domain.serializedGroup" 
+                        [disabled]="!domain.selectedGroupManagementWoTabListingRow?.startLoginId || !disableSetWorkingQuantity() || domain.serializedGroup" 
                         [hidden]="userData.businessUnitObj.allowClockMultipleOp != 'T' || !inGroupManagementWoTab"
                         attr.title="{{vari[0].CLOCK_ON}}"
                         (click)="initiateClockFromGroupManagement()"> <span class="glyphicon glyphicon-time"></span></button>
@@ -3564,15 +3521,15 @@
                                         </div>
                                         <div class="col-md-3">
                                             <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].WO_QUANTITY}}" >{{vari[0].WO_QUANTITY}}</label>
-                                            <input type="text" id="woQty" class="form-control" [(ngModel)]="domain.selectedGroupManagementWoTabListingRow.workOrderQty" readonly (focus)="helpModalListener(vari[0].WO_QUANTITY, 'Work_Order_Qty', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:45')"/>
+                                            <input type="text" id="woQty" class="form-control" name="workOrderQty" [value]="domain.selectedGroupManagementWoTabListingRow.workOrderQty" readonly (focus)="helpModalListener(vari[0].WO_QUANTITY, 'Work_Order_Qty', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:45')"/>
                                         </div>
                                         <div class="col-md-3">
                                             <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].WORKING_QUANTITY}}">{{vari[0].WORKING_QUANTITY}}</label>
-                                            <input type="number" id="workingQty" class="form-control" [(ngModel)]="domain.currentSelectedBatch.quantity" [disabled]="!domain.allowGroupManagementOperation || disableBatchWorkingQuantity(domain.selectedGroupManagementWoTabListingRow)" (ngModelChange)="batchRecordChanged()" />
+                                            <input type="number" id="workingQty" class="form-control" name="quantity" [(ngModel)]="domain.currentSelectedBatch.quantity" [disabled]="!domain.allowGroupManagementOperation || disableBatchWorkingQuantity(domain.selectedGroupManagementWoTabListingRow)" (ngModelChange)="batchRecordChanged()" />
                                         </div>
                                         <div class="col-md-2">
                                             <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].BATCH_NUMBER}}">{{vari[0].BATCH_NUMBER}}</label>
-                                            <input type="text" id="batchNumber" class="form-control" [(ngModel)]="domain.currentSelectedBatch.batchNumber" readonly/>  
+                                            <input type="text" id="batchNumber" class="form-control" name="batchNumber" [value]="domain.currentSelectedBatch.batchNumber" readonly/>  
                                         </div>
                                     </div> 
                                 </div>
@@ -3652,7 +3609,7 @@
                 <div class="modal-body">
                     <div class="row margin-btn-rows">
                         <div class="slimAttachmentBar col-md-12 col-sm-12">
-                            <textarea  class="form-control" rows="15" [(ngModel)]="groupNoteText" (ngModelChange)="groupTextModified()" [disabled]="!domain.allowGroupManagementOperation"></textarea>
+                            <textarea  class="form-control" rows="15" name="groupNoteText" [(ngModel)]="groupNoteText" (ngModelChange)="groupTextModified()" [disabled]="!domain.allowGroupManagementOperation"></textarea>
                             <tip-attachment-bar #groupNoteAttachment
                                 [vari]="vari"
                                 [(settings)]="groupNoteAttachSettings"
@@ -3733,7 +3690,7 @@
                             <label >{{vari[0].WORKING_QUANTITY}}</label>
                         </div>
                         <div class="col-sm-3">
-                            <input type="text" validateNumber min="1" onkeydown="return event.keyCode !== 190 && event.keyCode !== 110" class="form-control" [(ngModel)]="domain.nonSerializedWorkingQty">
+                            <input type="text" validateNumber min="1" onkeydown="return event.keyCode !== 190 && event.keyCode !== 110" class="form-control" name="name" [(ngModel)]="domain.nonSerializedWorkingQty">
                         </div>
                     </div>
                 </div>

@@ -125,9 +125,11 @@ export type SfeTipQaUiElement = Omit<TipQaUiElement, "subElements"> & {
     machineDataTestName?: string;
     machineCapable?: TipBooleanType;
     selectedRowIndex?: number;
+    samplesLeft?: number;
     disableStartTime?: boolean;
     snSpecInstructionsPk?: number;
     toleranceValidation?: string;
+    ovenAutoclave?: string;
     subElements?: SfeTipQaUiElement[];
 }
 
@@ -169,6 +171,7 @@ export type SfeSnCustomElementDataDTO = SnCustomElementDataDTO & {
     numMaxValue?: number;
     numMinValue?: number;
     screenName?: string;
+    ovenAutoclave?: string;
 }
 
 export type SfeGridInfo<T> = {

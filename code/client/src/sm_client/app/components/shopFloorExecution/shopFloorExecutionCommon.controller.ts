@@ -146,7 +146,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
     numOfCustomRows: Map<number, number>;
     recordAssetSavedData: SnAssetCustomData[];
     elementIdSn: number;
-    deletedMaterialAllocation: any[][];
+    deletedMaterialAllocation: Map<number, any[]>;
     customDataCalcIndex: number;
     notificationService: NotificationService;
     preventReload: boolean;
@@ -585,7 +585,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
         this.domain.canInitiateOp = true;
         self.canCompleteOp = true;
         let promise = this.domain.itemMasterControlFindFormComponent.loadComponent().then(element => {
-            return element.showFindForm(self.partNumber, self.partHoldChecks, showItemHoldWarning);
+            return element.getItemMasterHold(self.partNumber, self.partHoldChecks, showItemHoldWarning);
         });
 
         return promise.then((result) => {
@@ -1869,7 +1869,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
         this.pieceLevelElementsGridData = [];
         this.customElementData = {};
         this.customElementMaterialAllocation = new Map();
-        this.deletedMaterialAllocation = [];
+        this.deletedMaterialAllocation = new Map();
         this.loadPromptInventoryGridData(false, groupManagementInfo);
         this.enableCustomDataCapture = false;
         this.expirationWarningFromMaterialAllocationLoad = false;
@@ -3203,8 +3203,8 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                 } else {
                     let materialAllocationList = data.materialAllocationList;
                     this.customElementMaterialAllocation[elementId] = materialAllocationList ? materialAllocationList : [];
-                    if (this.deletedMaterialAllocation && this.deletedMaterialAllocation.length > elementId) {
-                        this.deletedMaterialAllocation[elementId] = [];
+                    if (this.deletedMaterialAllocation && this.deletedMaterialAllocation.size > elementId) {
+                        this.deletedMaterialAllocation.set(elementId, []);
                     }
                 }
             });
@@ -6151,7 +6151,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
         }
     }
 
-    openSkillLevelModal(data: ValidateUserSkillsResponseDTO, validFor: string, fromSfeList: boolean): void {
+    openSkillLevelModal(data: ValidateUserSkillsResponseDTO, validFor: string, fromSfeList: boolean = false): void {
         this.domain.parentScope.skillLevelWarning = this.vari[0].USER_DOESNOT_HAVE_SKILL_LEVEL_FOR_OPERATION;
         this.domain.parentScope.skillLevelWarning = this.domain.parentScope.skillLevelWarning.replace("%1%", data.operationRecord.operationCode);
         if (fromSfeList) {
@@ -7439,6 +7439,18 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                 this.showWarningMessageOk(result.message);
             }
         });
+    }
+
+    hideSideBar(): void {
+        // hideFirstPane('ShopFloorSplitter');
+        // document.getElementById("operationQuickView").style.width = "0px";
+        // document.getElementById("shopFloorUi").style.marginLeft = "0px";
+        // saveSplitterPosition('ShopFloorSplitter');
+    }
+
+    
+    noRoutingModal(): void {
+        this.showWarningMessageOk('NO_ROUTING_EXISTS_FOR_WORK_ORDER');
     }
 
 }

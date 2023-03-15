@@ -28,6 +28,7 @@ import { SFEWitnessTransRequestDTO } from "../../common/dataservice/dto/sFEWitne
 import { SFEWitnessTransSaveRequestDTO } from "../../common/dataservice/dto/sFEWitnessTransSaveRequestDTO.model";
 import { SpcCriteriaListRequestDTO } from "../../common/dataservice/dto/spcCriteriaListRequestDTO.model";
 import { SpcNumResultsRegisterRequestDTO } from "../../common/dataservice/dto/spcNumResultsRegisterRequestDTO.model";
+import { SpcNumResultRegisterRequestDTO } from "../../common/dataservice/dto/spcNumResultRegisterRequestDTO.model";
 import { SpcSessionUpdateRequestDTO } from "../../common/dataservice/dto/spcSessionUpdateRequestDTO.model";
 import { SpcSetupListRequestDTO } from "../../common/dataservice/dto/spcSetupListRequestDTO.model";
 import { TcListRequestDTO } from "../../common/dataservice/dto/tcListRequestDTO.model";
@@ -103,6 +104,10 @@ export class ShopFloorExecutionService {
 
     registerSpcNumResults(request: SpcNumResultsRegisterRequestDTO) {
         return this.angularDataService.registerSpcNumResults(request).pipe(map(response => response.body));
+    }
+
+    registerSpcNumResult(request: SpcNumResultRegisterRequestDTO) {
+        return this.angularDataService.registerSpcNumResult(request).pipe(map(response => response.body));
     }
 
     getSpcSetup(request: SpcSetupListRequestDTO) {

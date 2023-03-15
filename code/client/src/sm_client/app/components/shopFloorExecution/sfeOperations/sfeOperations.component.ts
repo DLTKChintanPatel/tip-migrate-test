@@ -7,7 +7,7 @@ import { GridHelper } from "../../tipBasicComponents/grid/gridHelper.util";
 import { ShopFloorExecutionDomain } from "../shopFloorExecution.domain";
 import { ShopFloorExecutionService } from "../shopFloorExecution.service";
 import { ShopFloorExecutionCommonController } from "../shopFloorExecutionCommon.controller";
-import sfeOperationsService from "./sfeOperations.svc";
+import { SfeOperationsService } from "./sfeOperations.service";
 
 @Component({
     selector: "sfe-operations",
@@ -18,7 +18,7 @@ export class SfeOperationsComponent extends ShopFloorExecutionCommonController i
     fromState: string;
     @ViewChild("sfeOperationGrid") sfeOperationsDataGrid: GridComponent;
 
-    constructor(public sfeOperationsService: sfeOperationsService, public domain: ShopFloorExecutionDomain, public tipSharedService: TipSharedService, 
+    constructor(public sfeOperationsService: SfeOperationsService, public domain: ShopFloorExecutionDomain, public tipSharedService: TipSharedService, 
         public shopFloorExecutionService: ShopFloorExecutionService) {
         super("sfeOperations", domain, tipSharedService, shopFloorExecutionService);
     }

@@ -3,6 +3,7 @@ import LocalizationService from "src/sm_client/app/common/localizationService/lo
 import { TipGridConfig } from "../grid/grid.types";
 import { TipAttachmentSettings } from "../tip-attachment-bar/tip-attachment-bar.component";
 import { GridComponent } from "../grid/grid.component";
+import { TipAttachmentBarComponent } from '../tip-attachment-bar/tip-attachment-bar.component';
 
 export type TipQaUiEvent = (event?: Event, element?: TipQaUiElement) => void;
 export type TipQaUiDateChangeEvent = (event?: Event, element?: TipQaUiElement, fromCalenderTool?: boolean) => void;
@@ -189,6 +190,7 @@ export type TipQaUiElement = {
     dataGrid?: GridComponent;
     isGridCanEdit?: boolean;
     displayLabelID_2?: string;
+    attachmentBarComponent?: TipAttachmentBarComponent;
 }
 
 export type TipQaDropDownSelectOptions = {

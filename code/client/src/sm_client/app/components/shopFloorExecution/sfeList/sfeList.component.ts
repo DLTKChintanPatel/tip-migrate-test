@@ -89,8 +89,8 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
         this.clickTimer = null;
         this.domain.tab = 'LST';
         this.domain.listQuery = {
-            "loadFunction":    this.executeQuery,
-            "refreshFunction": this.refreshData,
+            "loadFunction":    this.executeQuery.bind(this),
+            "refreshFunction": this.refreshData.bind(this),
             "context":         this
         };
         this.domain.fullScreenDisable = true;
@@ -142,7 +142,7 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
 
         super.activate();
 
-        this.getCurrentDate();
+        this.getListCurrentDate();
 
         if (this.stateParams.data) {
             let params = this.stateParams.data.params;
@@ -188,19 +188,16 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
     }
 
     initializeGridHelper(): void {
-        if(this.domain.getQueryType() == "SFE_WO") {
-            this.domain.infoWO.gridHelper = new GridHelper(this.tipSharedService.dataService, this.domain.infoWO.gridContainer, this.domain.infoWO.genericName, 
+        this.domain.infoWO.gridHelper = new GridHelper(this.tipSharedService.dataService, this.domain.infoWO.gridContainer, this.domain.infoWO.genericName, 
                 this.infoWoDataGrid.getGridInstance());
-        } else if(this.domain.getQueryType() == "SFE_TI") {
-            this.domain.infoWO.gridHelper = new GridHelper(this.tipSharedService.dataService, this.domain.infoTI.gridContainer, this.domain.infoTI.genericName, 
+        this.domain.infoTI.gridHelper = new GridHelper(this.tipSharedService.dataService, this.domain.infoTI.gridContainer, this.domain.infoTI.genericName, 
                 this.infoTiDataGrid.getGridInstance());
-        } else if(this.domain.getQueryType() == "SFE_WO_ROUTE") {
-            this.domain.infoWO.gridHelper = new GridHelper(this.tipSharedService.dataService, this.domain.infoWORoute.gridContainer, this.domain.infoWORoute.genericName, 
+        this.domain.infoWORoute.gridHelper = new GridHelper(this.tipSharedService.dataService, this.domain.infoWORoute.gridContainer, this.domain.infoWORoute.genericName, 
                 this.infoWoRouteGrid.getGridInstance());
-        }
+        
     }
 
-    getCurrentDate(): void {
+    getListCurrentDate(): void {
         this.angularDataService.getCurrentDBTime().subscribe(data => {
             if (data.message) {
                 this.currentDate = new Date();
@@ -347,18 +344,17 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
             superOnContentReady(e);
             $log.info("gridContainer: " + gridContainer);
 
-            var dataGrid = this.getDataGridBasedOnQueryType(queryType);
             let lastSelectedRow: number;
             if (lodash.size(this.domain.current.gridData) > 0) {
                 // super.enableSerialNumbers(this.parentScope);
                 // super.enableViewTime(this.parentScope);
 
-                let filter: any = dataGrid.getCombinedFilter();
+                let filter: any = e.component.getCombinedFilter();
                 $log.info('filter', filter);
-                let sortOptions: any = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
+                let sortOptions: any = e.component.getDataSource() ? e.component.getDataSource().sort() : null;
 
                 lastSelectedRow = this.domain.current.recordIndex;
-                let keys: ShopFloorWorkOrderItem[] = dataGrid.getSelectedRowKeys();
+                let keys: ShopFloorWorkOrderItem[] = e.component.getSelectedRowKeys();
                 if (keys.length == 0 && lastSelectedRow == null) {
                     e.component.selectRowsByIndexes([0]);
                     this.sfeRowData = e.component.getSelectedRowsData()[0];
@@ -402,16 +398,16 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
                     //headers field should be cleared
                     this.sfeRowData = null;
                     super.setSelectedWorkOrderData(this.sfeRowData, false, 0, false);
-                    let columnCount = dataGrid.columnCount();
+                    let columnCount = e.component.columnCount();
                     let hiddenColumns = [];
                     let i;
-                    dataGrid.beginUpdate();
+                    e.component.beginUpdate();
                     for (i = 0; i < columnCount; i++) {
-                        dataGrid.columnOption(i, 'selectedFilterOperation', undefined);
-                        dataGrid.columnOption(i, 'sortOrder', undefined);
-                        dataGrid.columnOption(i, 'filterValue', undefined);
+                        e.component.columnOption(i, 'selectedFilterOperation', undefined);
+                        e.component.columnOption(i, 'sortOrder', undefined);
+                        e.component.columnOption(i, 'filterValue', undefined);
                     }
-                    dataGrid.endUpdate();
+                    e.component.endUpdate();
                 }
             }
             // if there is only 1 work order, and that work order does not have any operations
@@ -574,11 +570,11 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
 
     getGridHelperBasedOnQueryType(queryType: string): GridHelper {
         if(queryType == "SFE_WO") {
-            return this.infoWoDataGrid.gridHelper;
+            return this.domain.infoWO.gridHelper;
         } else if(queryType == "SFE_TI") {
-            return this.infoTiDataGrid.gridHelper;
+            return this.domain.infoTI.gridHelper;
         } else if(queryType == "SFE_WO_ROUTE") {
-            return this.infoWoRouteGrid.gridHelper;
+            return this.domain.infoWORoute.gridHelper;
         }
     }
 
