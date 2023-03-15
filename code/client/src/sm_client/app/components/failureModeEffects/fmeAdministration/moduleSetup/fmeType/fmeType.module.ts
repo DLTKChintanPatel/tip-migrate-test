@@ -10,6 +10,8 @@ import { FmeTypeIntegrationModule } from "./fmeTypeIntegration/fmeTypeIntegratio
 import { FmeTypeValidationModule } from "./fmeTypeValidation/fmeTypeValidation.module";
 import { FmeTypeVoidRevisionReassignmentModule } from "./fmeTypeVoidRevisionReassignment/fmeTypeVoidRevisionReassignment.module";
 import { FmeTypeNotificationsModule } from "./fmeTypeNotifications/fmeTypeNotifications.module";
+import { FmeTypeRelationsModule } from "./fmeTypeRelations/fmeTypeRelations.module";
+import { FmeTypeUiConfigModule } from "./fmeTypeUiConfig/fmeTypeUiConfig.module";
 
 @NgModule({
     imports: [ 
@@ -25,7 +27,9 @@ import { FmeTypeNotificationsModule } from "./fmeTypeNotifications/fmeTypeNotifi
         FmeTypeIntegrationModule,
         FmeTypeValidationModule,
         FmeTypeVoidRevisionReassignmentModule,
-        FmeTypeNotificationsModule
+        FmeTypeNotificationsModule,
+        FmeTypeRelationsModule,
+        FmeTypeUiConfigModule
     ],
     declarations: [FmeTypeComponent]
 })

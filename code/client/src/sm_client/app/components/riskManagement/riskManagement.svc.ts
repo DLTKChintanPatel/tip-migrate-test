@@ -6,6 +6,7 @@ import { BaseRequestDTO } from "../../common/dataservice/dto/baseRequestDTO.mode
 import { CustomElementGetRequestDTO } from "../../common/dataservice/dto/customElementGetRequestDTO.model";
 import { EnableCustomDataCaptureRequestDTO } from "../../common/dataservice/dto/enableCustomDataCaptureRequestDTO.model";
 import { MemoRequestDTO } from "../../common/dataservice/dto/memoRequestDTO.model";
+import { PortalRequestDTO } from "../../common/dataservice/dto/portalRequestDTO.model";
 import { ReassignRskRequestDTO } from "../../common/dataservice/dto/reassignRskRequestDTO.model";
 import { RiskManagementRequestDTO } from "../../common/dataservice/dto/riskManagementRequestDTO.model";
 import { RskCreateOrUpdateRequestDTO } from "../../common/dataservice/dto/rskCreateOrUpdateRequestDTO.model";
@@ -86,11 +87,7 @@ export class RiskManagementService {
         ];
         return columns;
     }
-
-    // getRskTypeHist(params) {
-    //     return this.dataService.getRskTypeHist(params).then(result => result.data);
-    // }
-
+    
     saveOrUpdateRskRecord(params: RskCreateOrUpdateRequestDTO) {
         return this.angularDataService.saveOrUpdateRskRecord(params).pipe(map(result => result.body));
     }
@@ -107,10 +104,6 @@ export class RiskManagementService {
         return this.angularDataService.getRskTypeToRptTypeRelList(params).pipe(map(result => result.body));
     }
 
-    downloadProcessReport( params ) {
-        /// TO-DO: Complete return this.dataService.downloadRskProcessReport(params);
-    }
-
     reassignRskRecord(params: ReassignRskRequestDTO) {
         return this.angularDataService.reassignRskRecord(params).pipe(map(result => result.body));
     }
@@ -125,5 +118,9 @@ export class RiskManagementService {
     
     getSupplierDefaultContacts(request: SupplierDefaultContactRequestDTO) {
         return this.angularDataService.getSupplierDefaultContacts(request).pipe(map(result => result.body));
+    }
+
+    validateDocumentReassignmentUser(request: PortalRequestDTO) {
+        return this.angularDataService.validateDocumentReassignmentUser(request);
     }
 }

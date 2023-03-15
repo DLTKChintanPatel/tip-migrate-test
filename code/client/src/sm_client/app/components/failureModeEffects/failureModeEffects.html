@@ -42,7 +42,7 @@
             <button class="btn" title="Delete" [disabled]="!canDeleteFmeRecord()" (click)="deleteFmeRecord()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
             <button class="btn" title="Save" [disabled]="!saveOrCancelEnabled()" (click)="saveChanges()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
             <button class="btn" title="Cancel" [disabled]="!saveOrCancelEnabled()" (click)="cancelChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
-            <button class="btn" attr.title="{{vari[0].AUDIT_TRAIL}}" (click)="showAuditTrail('FME', domain.fmeData.fmeRecord.fmesn)"><i class="fa fa-history"></i></button>
+            <button class="btn" attr.title="{{vari[0].AUDIT_TRAIL}}" (click)="showAuditTrail()"><i class="fa fa-history"></i></button>
             <button class="btn" title="Report" [disabled]="!allowPrintReport()" (click)="openReportModal()"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>
         </div>
     </h4>
@@ -159,10 +159,8 @@
                     <hr>
                     <div class="row">{{vari[0].COMMENTS_ON_WHY_THIS_DOCUMENT_IS_BEING_REVERSED}}<span class="red-color">*</span></div>
                     <div class="row">
-                        <!-- TODO: -->
-                        <!-- <div id="documentReversalCommentsContainer" dx-html-editor="getEditorConfigDocRev()"></div> -->
                         <dx-html-editor #documentReversalCommentsEditor
-                            [value]="documentReversalComment"
+                            [(value)]="documentReversalComment"
                             [readOnly]="false">
                         </dx-html-editor>
                     </div>
@@ -177,54 +175,6 @@
     </div>
 </div>
 
-<!-- Audit Trail modal -->
-<!-- <div class="modal" id="auditTrailGrid" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
-    <div class="modal-dialog" role="document" style="margin-top: 160px; width:70%;">
-        <div class="modal-content">
-            <div class="modal-header">
-                <button type="button" class="close" data-dismiss="modal">&times;</button>
-                <h4 class="modal-title">{{vari[0].AUDIT_TRAIL}}</h4>
-            </div>
-            <div class="modal-body">
-                {{auditTrailWarningMessage}}
-                <div class="row">
-                    <div class="col-md-12" ng-repeat="item in allAuditTrails">
-                        <div class="panel panel-default panel-border" id="panel1{{$index}}">
-                            <div class="panel-heading">
-                                <h4 class="panel-title">
-                                    <a data-toggle="collapse" data-target="#auditTrailCollapse{{$index}}" class="collapsed">{{vari[0][auditTrailGridHeaders[$index]]}}</a>
-                                </h4>
-                            </div>
-                            <div id="auditTrailCollapse{{$index}}" class="panel-collapse collapse">
-                                <div class="panel-body">
-                                    <tipgrid
-                                        gridcontainer="auditTrailGridContainers[$index]"
-                                        gridconfig="auditTrailGridConfigs[$index]"
-                                        results="auditTrailGridData[$index]"
-                                        gridcanedit="false">
-                                    </tipgrid>
-                                    <div class="col-md-12" ng-repeat="memo in auditTrailMemoAttach[$index]">
-                                        <div class="slimAttachmentBar">
-                                            <div class="row">
-                                                <div class="col-sm-12">
-                                                    <label>{{vari[0][memo.caption]}}</label>
-                                                    <div id="{{memo.fieldName}}" name="{{memo.fieldName}}" [(ngModel)]="memo.memoText" class="form-control" style="height:83px; overflow: auto;" contenteditable="false"></div>
-                                                    <attachmentbar class="dropup" settings="memo.attachmentSettings"></attachmentbar>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    </br>
-                </div>
-            </div>
-        </div>
-    </div>
-</div> -->
-
 <!-- FME Process Print -->
 <div class="modal" id="processReport" tabindex="-1" role="dialog" data-backdrop="static">
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px; width: 1000px">
@@ -235,7 +185,7 @@
                 <div class="modal-title text-right">
                     <button type="button" class="btn-sm" data-dismiss="modal">{{vari[0].CANCEL}}</button>
                     <button type="button" class="btn-sm btn-primary" [disabled]="(!reportTypeList || reportTypeList.length == 0 || !processReport.reportType) && processReport.reportOption != 'listOfAllFme'"
-                    (click)="downloadReport('Report')"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>
+                    (click)="downloadReport()"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>
                 </div>
             </div>
             <div class="modal-body">
@@ -329,7 +279,16 @@
     </div>
 </div>
 
-<!-- <tipfmesubscription lang='vari[0]' pagescope='' *ngIf="findFormLoaded.subscriptionPrompt"></tipfmesubscription>
-<tipreassigneefindform lang="vari[0]" pagescope="" ></tipreassigneefindform> -->
+<tip-reassignee-find-form *ngIf="reassignFindForm.componentLoaded" [lang]="vari[0]"
+    [fromModuleScreen]="reassignFindFormSettings.fromModule"
+    [supplierRestObj]="reassignFindFormSettings.supplierRestObj"
+    [parentType]="reassignFindFormSettings.parentType"
+    [showCCLoginFld]="reassignFindFormSettings.showCCLoginFld"
+    (onReassign)="reassignFme($event)"
+    [parentScope]="thisContext">
+</tip-reassignee-find-form>
+<tip-audit-trail [vari]="vari"></tip-audit-trail>
 
 <tip-info-drill-down *ngIf="domain.infoDrillDown.componentLoaded" [lang]="vari[0]"></tip-info-drill-down>
+<tip-download-file [vari]="vari"></tip-download-file>
+<tip-fme-subscription [vari]="vari" *ngIf="fmeSubscriptionComponent.componentLoaded"></tip-fme-subscription>

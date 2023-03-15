@@ -36,6 +36,8 @@ import { ColumnEditCellTemplateData } from "devextreme/ui/data_grid";
 import { ValueChangedEvent } from "devextreme/ui/text_box";
 import { FindFormLoginIdRequestDTO } from "../../common/dataservice/dto/findFormLoginIdRequestDTO.model";
 import { isNullOrEmpty } from "../../utils/objectUtils";
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from "../../utils/dxUtils/dxHtmlUtils";
+import { DxHtmlEditorComponent } from "devextreme-angular";
 
 type ProcessReportOption = {
 	reportType?: any;
@@ -114,6 +116,7 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
     @ViewChild(ReassigneeFindFormComponent) set reassignFindFormInit(element: ReassigneeFindFormComponent) {
         this.reassignFindForm.componentSetter(element);
     }
+    @ViewChild('documentReversalCommentsContainer') documentReversalCommentsContainer: DxHtmlEditorComponent;
     reassignFindFormSettings: {
         fromModule?: string,
         approvalOnly?:boolean,
@@ -162,6 +165,7 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
         this.caSubscriptionListGridHelper = new GridHelper(this.dataService, this.caSubscriptionGridContainer, this.caSubscriptionGridGenericName, this.caSubscriptionGrid.getGridInstance())
         this.caTypeListGridHelper = new GridHelper(this.dataService, this.caTypeListGridContainer, this.caTypeListConfigGenericName, this.caTypeGrid.getGridInstance())
         this.caSubscriptionListGridConfig = this.getCaSubscriptionGridConfig();
+        this.setEditorConfigDocRev();
     }
 
 	getPwadmin () {
@@ -392,7 +396,7 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
                     let params1 = {
                         "loginId":      this.userData.loginId,
                         "businessUnit": this.userData.businessUnit,
-                        "casn":         this.casn
+                        "casn":         this.domain.headerInfo.casn
                     };
                     this.correctiveActionService.getCaRecord(params1).subscribe(data1 => {
                         if (data1?.message) {
@@ -1338,6 +1342,22 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
                 this.getFocusOnEditedLoginId();
             });
         }
+    }
+
+    setEditorConfigDocRev(): void {
+        let editorConfig = getDefaultHtmlEditorConfig();
+        editorConfig.height = 450;
+        editorConfig.readOnly = false;
+        editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            quillInstane.on('text-change', (delta, oldDelta, source) => {
+                if (source == 'user') {
+                    this.domain.setIsCaUpdating(true)
+                }
+            });
+        };
+        setHtmlConfigToComponent(this.documentReversalCommentsContainer, editorConfig);
     }
 
     getFocusOnEditedLoginId() {
