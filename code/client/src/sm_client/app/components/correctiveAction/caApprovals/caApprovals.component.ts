@@ -253,7 +253,7 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
 
 		this.setupAttachBars(this.commentsAttachSettings);
 		this.setupAttachBars(this.updateCommentsAttachSettings);
-		this.domain.allAttachmentBarComponents = [this.updateCommentsAttachment];
+		this.domain.allAttachmentBarSettings = [this.updateCommentsAttachment];
 	}
 
 	applyMenuItemAccess() {
@@ -1041,7 +1041,7 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
     }
 
 	saveComments(): void {
-        TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
+        TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
 			let coRecordParams = lodash.clone( this.caRecord );
             super.formatDatesDB ( coRecordParams );
             // coRecordParams.caDateReq = coRecordParams.caDateReq ? this.dateToFrmtDate( coRecordParams.caDateReq ) : null;

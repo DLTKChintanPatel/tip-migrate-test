@@ -14,7 +14,7 @@ import { TipAuditTrailModule } from "../../tipProcessComponents/tip-audit-trail/
 import { TipSfeClockModule } from "../../common/tipSfeClockAngular/tipSfeClock.module";
 import { TipQaUiModule } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.module";
 import { TipDownloadFileModule } from "../../tipBasicComponents/tip-download-file/tip-download-file.module";
-
+import { TipUidFormModule } from "../../common/uidFormAngular/tipUidForm.module";
 
 
 @NgModule({
@@ -35,7 +35,8 @@ import { TipDownloadFileModule } from "../../tipBasicComponents/tip-download-fil
         TipAuditTrailModule,
         TipSfeClockModule,
         TipQaUiModule,
-        TipDownloadFileModule
+        TipDownloadFileModule,
+        TipUidFormModule
     ],
     declarations: [IpInspectResultComponent]
 })

@@ -206,7 +206,7 @@ export class TmPersonnelMasterListComponent extends TmPersonnelMasterCommonContr
                     this.domain.originalGridData.forEach(record => this.convertDate(record));
                 } else {
                     this.domain.currentRecordIndex = -1;
-                    this.domain.currentSelectedRecord ={};
+                    this.domain.currentSelectedRecord = {};
                     this.domain.originalGridData = [];
                 }
                 this.tmPersonnelMasterListGridData = this.domain.originalGridData;

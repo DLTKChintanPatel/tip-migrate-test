@@ -73,6 +73,7 @@ export type CaLineItem = CalineD & CalineCaCo & CalineCls & {
     clsAttachmentGrp?: number;
     caShowCaDesc?: string;
     correctCodeDescription?: string;
+    effectVerifiedBy?: string;
 };
 
 
@@ -1561,6 +1562,19 @@ export class CorrectiveActionCommonController extends BaseComponentController {
             return true;
         }
         return false;
+    }
+
+    returnToParent() {
+        let destination = this.domain.getCaReturnState();
+        if (destination) {
+            this.dataService.setCaReturning(true);
+            if (destination == "app.correctiveaction.caidentification") {
+                this.tipSharedService.uiRouter.stateService.go(destination, { "casn": this.domain.caReturnStateCasn }, { "reload": destination });
+            } else {
+                this.tipSharedService.uiRouter.stateService.go(destination);
+            }
+            this.domain.setCaReturnState(null);
+        }
     }
 
     // cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo) {

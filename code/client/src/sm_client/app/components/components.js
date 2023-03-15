@@ -65,7 +65,6 @@ import './riAdministration/riFai/riFai.js';
 // import './codeMaintenance/approvalGroup1/approvalGroup';
 // import './codeMaintenance/dmType/dmType';
 import './trainingManagement/trainingManagement';
-import './trainingManagement/tmProcess/tmClassScheduling/tmClassScheduling';
 // import './trainingManagement/tmProcess/tmSkillLevel/tmSkillLevel';
 import './trainingManagement/tmProcess/tmPersonnelToSkillRelation/tmPersonnelToSkillRelation';
 import './auditAdministration/amCommonCriteria/amCommonCriteria';
@@ -110,7 +109,7 @@ import './codeMaintenance/gtMaster/gtMaster';
 import './codeMaintenance/gtTransaction/gtTransaction';
 import './codeMaintenance/gtInTransaction/gtInTransaction';
 // import checkInTransaction from './gageAndTool/process/transactions/checkInTransaction/checkInTransaction';
-import checkOutTransaction from './gageAndTool/process/transactions/checkOutTransaction/checkOutTransaction';
+// import checkOutTransaction from './gageAndTool/process/transactions/checkOutTransaction/checkOutTransaction';
 //import './codeMaintenance/assetTransaction/assetTransaction';
 //import './codeMaintenance/issuetoUpdate/issuetoUpdate';
 // import './complaintHandling/chAdministration/chModuleSetup/chLetterType/chLetterType';
@@ -143,7 +142,6 @@ import temperatureControlledMaterial from './temperatureControlledMaterial/tempe
 import apqEscalation from './advProductQuality/apqAdministration/apqGeneral/apqEscalation/apqEscalation';
 // import ipSkipLot from './ipInspectAdministration/ipSkipLot/ipSkipLot';
 import './sfeDashboard/sfeDashboard';
-import rskType from './riskManagement/rskAdministration/rskModuleSetup/rskType/rskType';
 //import rskReports from './riskManagement/rskReports/rskReports';
 // import failureModeEffects from './failureModeEffects/failureModeEffects';
 // import fmeType from './failureModeEffects/fmeAdministration/moduleSetup/fmeType/fmeType';
@@ -264,13 +262,12 @@ export default angular.module('app.components', [
     'app.gttransaction',
     'app.gtintransaction',
     // checkInTransaction.name,
-    checkOutTransaction.name,
+    // checkOutTransaction.name,
     //'app.assettransaction',
     //'app.issuetoupdate',
     // 'app.rimaintenance',
     // 'app.chlettertype',
     // 'app.chreports',
-    'app.tmclassscheduling',
     // 'app.tmskilllevel',
     'app.tmpersonneltoskillrelation',
     // chEscalation.name,
@@ -310,7 +307,6 @@ export default angular.module('app.components', [
     //aqpReports.name,
     // apqEscalation.name,
     // ipSkipLot.name,
-    rskType.name,
     //rskReports.name,
     // ipSkipLot.name,
     // "app.datasegmentexport",
