@@ -189,14 +189,14 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
     }
 
     checkSkillValidation(params) {
-        if ((!this.validatingSkillLevel || params.value != this.validatingSkillLevelValue || params.valueSn != this.validatingSkillLevelValueSn) && !this.hasValidationPassed(this.validationData.critCode, this.validationData.riResultPk)) {
+        if (!this.validatingSkillLevel || params.value != this.validatingSkillLevelValue || params.valueSn != this.validatingSkillLevelValueSn) {
             this.validatingSkillLevel = true;
             this.validatingSkillLevelValue = params.value;
             this.validatingSkillLevelValueSn = params.valueSn;
-            this.findFormLoaded.tipskillvalidation = true;
-            this.timeout(() => {
-                checkSkillValidation(this, params);
-            }, 0);
+            this.findFormLoaded.skillValidation = true;
+            this.skillValidationFindForm.loadComponent().then((element) => {
+                element.checkSkillValidation(params);
+            });
         }
     }
 
@@ -514,7 +514,7 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
         };*/
         gridConfig.grouping = {
             "autoExpandAll": true,
-            "expandMode":    "rowClick"
+            "expandMode":    "rowClick" 
         },
         gridConfig.groupPanel = {
             "visible": true

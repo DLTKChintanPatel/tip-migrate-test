@@ -2445,6 +2445,12 @@ import { RiNcHistoryRequestDTO } from './dto/riNcHistoryRequestDTO.model';
 import { RiNcHistoryResponseDTO } from './dto/riNcHistoryResponseDTO.model';
 import { SelectSiRecordResponseDTO } from './dto/selectSiRecordResponseDTO.model';
 import { SelectSiRecordRequestDTO } from './dto/selectSiRecordRequestDTO.model';
+import { RICriteriaAuxResponseDTO } from './dto/rICriteriaAuxResponseDTO.model';
+import { RICriteriaInsertRequestDTO } from './dto/rICriteriaInsertRequestDTO.model';
+import { RIBlankCritInsertRequestDTO } from './dto/rIBlankCritInsertRequestDTO.model';
+import { RIBlankCritModRequestDTO } from './dto/rIBlankCritModRequestDTO.model';
+import { RIDeleteCriteriaRequestDTO } from './dto/rIDeleteCriteriaRequestDTO.model';
+import { SaveRiNumCustomDataCalcHistRequestDTO } from './dto/saveRiNumCustomDataCalcHistRequestDTO.model';
 
 
 const HTTP = new WeakMap();
@@ -10537,6 +10543,54 @@ export class AngularDataService {
 
     getSiRecordsByPOWithRemainingQty(params: SelectSiRecordRequestDTO) {
         return this.doPut<SelectSiRecordResponseDTO>('ri/getSiRecordsByPOWithRemainingQty', params);
+    }
+
+    getRiInspectAuxData(params: RICriteriaAuxRequestDTO) {
+        return this.doPut<RICriteriaAuxResponseDTO>("ri/getRiInspectAuxData", params);
+    }
+
+    getCommonCriteriaListForRiProcess(params: BusinessUnitOnlyRequestDTO) {
+        return this.doPut<RiCommonCritListResponseDTO>("ri/commonCriteriaList", params);
+    }
+
+    riAddCritToInspection(params: RICriteriaInsertRequestDTO) {
+        return this.doPut<RICriteriaListResponseDTO>("ri/addCritToInspection", params);
+    }
+
+    riAddBlankCriteria(params: RIBlankCritInsertRequestDTO) {
+        return this.doPut<RICriteriaListResponseDTO>("ri/addBlankCritToInspect", params);
+    }
+
+    modifyBlankCriteria(params: RIBlankCritModRequestDTO) {
+        return this.doPut<RICriteriaListResponseDTO>("ri/modifyBlankCrit", params);
+    }
+
+    riDeleteCriteria(params: RIDeleteCriteriaRequestDTO) {
+        return this.doPut<SuccessDTO>("ri/deleteCriteria", params);
+    }
+
+    uploadRiCriteriaResults(params: QIFUploadDTO) {
+        return this.doPut<RICriteriaListResponseDTO>("ri/uploadRiCriteriaResults", params);
+    }
+
+    getRiCustomDataCalcRunTimeData(params: GetCustomDataCalcRunTimeDataRequestDTO) {
+        return this.doPut<GetCustomDataCalcRunTimeDataResponseDTO>('ri/getRiCustomDataCalcRunTimeData', params);
+    }
+
+    saveRiNumCustomDataCalcHist(params: SaveRiNumCustomDataCalcHistRequestDTO) {
+        return this.doPut<SaveRiNumCustomDataCalcHistRequestDTO>('ri/saveRiNumCustomDataCalcHist', params);
+    }
+
+    riDeleteCriteriaRow(params: RIInspectSaveRequestDTO) {
+        return this.doPut<SuccessDTO>('ri/deleteCriteriaRow', params);
+    }
+
+    riAddRemainingCriteriaRows(params: RIInspectSaveRequestDTO) {
+        return this.doPut<RICriteriaListResponseDTO>('ri/addRemainingCriteriaRows', params);
+    }
+
+    riAddCriteriaRow(params: RIInspectSaveRequestDTO) {
+        return this.doPut<RICriteriaListResponseDTO>('ri/addCriteriaRow', params);
     }
 
 }

@@ -27,6 +27,7 @@ import { TipInfoDrilldownModule } from "../../common/tipInfoDrilldown/tipInfoDri
 import { LoginIdFindFormModule } from "../../common/findFormAngular/loginIdFindForm/loginIdFindForm.module";
 import { TipModelNumberInfoFormModule } from "../../common/tipModelNumberInfoForm/tipModelNumberInfoForm.module";
 import { RiAuditTrailModule } from "../receivingInspectionModals/RiAuditTrail/RiAuditTrail.module";
+import { ReceivingInspectionCriteriaModule } from "../receivingInspectionCriteria/receivingInspectionCriteria.module";
 
 
 @NgModule({
@@ -56,7 +57,8 @@ import { RiAuditTrailModule } from "../receivingInspectionModals/RiAuditTrail/Ri
     TipInfoDrilldownModule, 
     LoginIdFindFormModule, 
     TipModelNumberInfoFormModule,
-    RiAuditTrailModule
+    RiAuditTrailModule,
+    ReceivingInspectionCriteriaModule,
   ],
   entryComponents: [],
   declarations: [ReceivingInspectionIdentification]

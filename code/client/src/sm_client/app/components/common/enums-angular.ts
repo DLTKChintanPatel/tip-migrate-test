@@ -1377,6 +1377,16 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   //Associated Sub-Tier Suppliers
   ASSOCIATED_SUB_TIER_SUPPLIERS_GRID_CONTAINER = 'associatedSubTierSuppliersGridContainer',
   ASSOCIATED_SUB_TIER_SUPPLIERS_GRID_GENERIC_NAME = 'associaterSubTierSuppliersGridGenericName',
+
+  // Receiving Inspection Criteria grids
+  RECEIVING_INSPECTION_CRITERIA_GRID_CONTAINER = "receivingInspectionCriteriaGridContainer",
+  RECEIVING_INSPECTION_CRITERIA_GRID_GENERIC_NAME = "receivingInspectionCriteriaGridGenericName",
+  RI_FAI_DETAIL_GRID_CONTAINER = "riFaiDetailGridContainer",
+  RI_FAI_DETAIL_GRID_GENERIC_NAME = "riFaiDetailGridGenericName",
+  RI_TOOL_USAGE_GRID_CONTAINER = "riToolUsageGridContainer",
+  RI_TOOL_USAGE_GRID_GENERIC_NAME = "riToolUsageGridGenericName",
+  RI_INSPECT_CUSTOM_DATA_CALC_GRID_CONTAINER = "riInspectCustomDataCalcGridContainer",
+
 }
 
 export enum FIND_FORM_USE_CASES {

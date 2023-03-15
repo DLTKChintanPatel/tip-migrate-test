@@ -345,7 +345,7 @@ export class ReceivingInspectionIdentification extends ReceivingInspectionCommon
                 this.formatDate(data.riRecord);
                 this.domain.riIdentRec = data;
                 if (this.domain.riIdentRec.calculatedShelfLifeExpirationDate) {
-                    this.domain.riIdentRec.calculatedShelfLifeExpirationDate = new Date(this.domain.riIdentRec.calculatedShelfLifeExpirationDate);
+                    // this.domain.riIdentRec.calculatedShelfLifeExpirationDate = new Date(this.domain.riIdentRec.calculatedShelfLifeExpirationDate);
                 }
                 this.domain.modifiedRiIdentRec = lodash.cloneDeep(this.domain.riIdentRec);
                 this.deliveryDateDetailGrid.getGridInstance().refresh();
@@ -755,7 +755,7 @@ export class ReceivingInspectionIdentification extends ReceivingInspectionCommon
                 "isReadOnly":              true,
                 "isRequired":              false,
                 "drawRedBorder":           false,
-                "dataSource":              this.domain.modifiedRiIdentRec,
+                "dataSource":              this.domain.modifiedRiIdentRec.riRecord,
                 "bindValue":               "wdsProjectDesc",
                 "maxlength":               60,
                 "isLockIconVisible":       false,
@@ -2170,7 +2170,7 @@ export class ReceivingInspectionIdentification extends ReceivingInspectionCommon
     }
     projectFindFormGridClickOK(rowData: ProjectFindFormEvent) {
         this.domain.modifiedRiIdentRec.riRecord.wdsProject = rowData[0].project;
-        this.domain.modifiedRiIdentRec.wdsProjectDesc = rowData[0].projectDesc;
+        this.domain.modifiedRiIdentRec.riRecord.wdsProjectDesc = rowData[0].projectDesc;
         this.domain.modifiedRiIdentRec.riRecord.contract = rowData[0].contract;
         this.domain.modifiedRiIdentRec.riRecord.priority = rowData[0].priorityRating;
         this.valueChanged();
@@ -2192,10 +2192,10 @@ export class ReceivingInspectionIdentification extends ReceivingInspectionCommon
                             this.domain.modifiedRiIdentRec.riRecord.contract = projectList[0].contract;
                         }
                         this.domain.modifiedRiIdentRec.riRecord.priority = projectList[0].priorityRating;
-                        this.domain.modifiedRiIdentRec.wdsProjectDesc = projectList[0].projectDesc;
+                        this.domain.modifiedRiIdentRec.riRecord.wdsProjectDesc = projectList[0].projectDesc;
                     } else {
                         this.domain.modifiedRiIdentRec.riRecord.priority = '';
-                        this.domain.modifiedRiIdentRec.wdsProjectDesc = '';
+                        this.domain.modifiedRiIdentRec.riRecord.wdsProjectDesc = '';
                         this.domain.modifiedRiIdentRec.riRecord.contract = '';
                     }
                 }

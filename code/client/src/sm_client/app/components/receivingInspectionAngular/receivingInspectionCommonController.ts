@@ -23,6 +23,7 @@ import { RiTransactDTO } from '../../common/dataservice/dto/riTransactDTO.model'
 import { PartStatusResponseDTO } from '../../common/dataservice/dto/partStatusResponseDTO.model';
 import { RiClauseDTO } from '../../common/dataservice/dto/riClauseDTO.model';
 import { RiPoLineItem } from '../../common/dataservice/domain/riPoLineItem.model';
+import { RecordLockingRequestDTO } from '../../common/dataservice/dto/recordLockingRequestDTO.model';
 
  export class ReceivingInspectionCommonController extends BaseComponentController{
     loading: boolean;
@@ -814,7 +815,7 @@ import { RiPoLineItem } from '../../common/dataservice/domain/riPoLineItem.model
     checkRecordLockStatus(lockSn) {
         this.domain.lockedByOther = false;
         this.domain.recordLockStatusMessage = "";
-        let params = {
+        let params: RecordLockingRequestDTO = {
             "businessUnit": this.userData.businessUnit,
             "loginId":      this.userData.loginId,
             "lockSN":       lockSn,
@@ -1156,16 +1157,16 @@ import { RiPoLineItem } from '../../common/dataservice/domain/riPoLineItem.model
     isTraceControlled() {
         let isTracebleRI = false;
         if (this.domain.modifiedRiIdentRec) {
-            isTracebleRI = (this.domain.modifiedRiIdentRec.isSerialized == 'T' ||
-                            (this.domain.modifiedRiIdentRec.riRecord && this.domain.modifiedRiIdentRec.riRecord.isSerialized == 'T') ||
-                            this.domain.modifiedRiIdentRec.isLotControlled == 'T' ||
-                            (this.domain.modifiedRiIdentRec.riRecord && this.domain.modifiedRiIdentRec.riRecord.isLotControlled == 'T') ||
+            isTracebleRI = (this.domain.modifiedRiIdentRec.riRecord?.isSerialized == 'T' ||
+                            (this.domain.modifiedRiIdentRec.riRecord && this.domain.modifiedRiIdentRec.riRecord?.isSerialized == 'T') ||
+                            this.domain.modifiedRiIdentRec.riRecord?.isLotControlled == 'T' ||
+                            (this.domain.modifiedRiIdentRec.riRecord && this.domain.modifiedRiIdentRec.riRecord?.isLotControlled == 'T') ||
                             (this.domain.modifiedRiIdentRec.transactList && this.domain.modifiedRiIdentRec.transactList.length > 0));
         }
         if (!isTracebleRI && this.domain.currentSelectedRI) {
             isTracebleRI = (this.domain.currentSelectedRI.isSerialized == 'T' ||
                             this.domain.currentSelectedRI.isLotControlled == 'T' ||
-                            (this.domain.currentSelectedRI.transactList && this.domain.currentSelectedRI.transactList.length > 0));
+                            (this.domain.modifiedRiIdentRec.transactList && this.domain.modifiedRiIdentRec.transactList.length > 0));
         }
         return isTracebleRI;
     }
@@ -1279,7 +1280,7 @@ import { RiPoLineItem } from '../../common/dataservice/domain/riPoLineItem.model
         return this.tipSharedService.messageDialogBoxAngularService.show(this.getVariMessage(msg), decision);
     }
 
-    getInstructionMemoText(mtsn, critCode, critRev, critType, critSN, critBU) {
+    getInstructionMemoText(mtsn, critCode, critRev, critType, critSN, critBU): Promise<string> {
         if (!mtsn || mtsn == 0) {
             return new Promise((resolve, reject) => {
                 resolve('');
@@ -1449,23 +1450,23 @@ import { RiPoLineItem } from '../../common/dataservice/domain/riPoLineItem.model
     }
 
     getUniqueTraceableElementList() {
-        let list = this.domain.modifiedRiIdentRec.transactList ? lodash.cloneDeep(this.domain.modifiedRiIdentRec.transactList) : [];
+        let list: RiTransactDTO[] = this.domain.modifiedRiIdentRec.transactList ? lodash.cloneDeep(this.domain.modifiedRiIdentRec.transactList) : [];
         let traceableElementMap = new Map();
+        let serialsAdded: string[] = [];
         list.forEach(item => {
             if (item.lotCode || item.heatCode || item.dateCode) {
                 let key = this.getUniqueKeyOfTraceableElement(item);
                 if (!traceableElementMap.has(key)) {
-                    item.serialsAdded = [];
                     if (item.beginningSn) {
-                        item.serialsAdded.push(item.beginningSn);
+                        serialsAdded.push(item.beginningSn);
                     }
                     traceableElementMap.set(key, item);
                 } else {
                     let mapItem = traceableElementMap.get(key);
                     item.qtySn += mapItem.qtySn;
-                    item.serialsAdded = mapItem.serialsAdded;
+                    serialsAdded = mapItem.serialsAdded;
                     if (item.beginningSn) {
-                        item.serialsAdded.push(item.beginningSn);
+                        serialsAdded.push(item.beginningSn);
                     }
                     traceableElementMap.set(key, item);
                 }

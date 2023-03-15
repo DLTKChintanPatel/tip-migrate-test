@@ -17,6 +17,12 @@ import { SupplierFindFormComponent } from '../common/findFormAngular/supplierFin
 import { WarehouseFindFormComponent } from '../common/findFormAngular/warehouseFindForm/warehouseFindForm.component';
 import { QueryBuilderQueryType } from '../tipBasicComponents/query-builder/query-builder.types';
 import { DataSegmentFindFormComponent } from '../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component';
+import { RiFirstArticle } from '../../common/dataservice/domain/riFirstArticle.model';
+import { RiFirstArticleTransact } from '../../common/dataservice/domain/riFirstArticleTransact.model';
+import { RICriteriaRecordDTO } from '../../common/dataservice/dto/rICriteriaRecordDTO.model';
+import { RIIdentificationRecordDTO } from '../../common/dataservice/dto/rIIdentificationRecordDTO.model';
+import { RiSetup } from '../../common/dataservice/domain/riSetup.model';
+import { ReceivingInspectionRecordDTO } from '../../common/dataservice/dto/receivingInspectionRecordDTO.model';
 
 export type ReceivingInspectionDomainEventTypes = 
 "CUSTOM_DATE_TIME_MODIFIED" 
@@ -26,7 +32,8 @@ export type ReceivingInspectionDomainEventTypes =
 | "ADD_SI_RECORD" 
 | "RELOAD_PREVIEW_CRITERIA_TAB" 
 | "RECEIVING_INSPECTION_INITIALIZE_LAYOUT"
-| "ADD_RI_DATA_SEGMENT";
+| "ADD_RI_DATA_SEGMENT"
+| "RELOAD_CRITERIA_TAB";
 export interface keyDataType extends RiTransactDTO{
     fromHost?: boolean;
 }
@@ -35,7 +42,7 @@ export interface keyDataType extends RiTransactDTO{
   })
 export class ReceivingInspectionDomain extends EventQueueService<ReceivingInspectionDomainEventTypes, any> implements DomainInterface{
     isScreenReadOnly: boolean;
-    riSetup: any;
+    riSetup: RiSetup;
     riPwAdmin:any;
     allowViewEditInspections: boolean;
     lockedSn:number;
@@ -44,14 +51,12 @@ export class ReceivingInspectionDomain extends EventQueueService<ReceivingInspec
     queryCheckBoxData:any;
     validationMap:any;
     recordIsEdited:boolean;
-    receivingInspectionListData: any[];
-    currentReceivingInspectionGridResults: any[];
+    receivingInspectionListData: ReceivingInspectionRecordDTO[];
+    currentReceivingInspectionGridResults: ReceivingInspectionRecordDTO[];
     currentRIIndex:number;
     firstRILoad: boolean;
-    currentSelectedRI:any;
+    currentSelectedRI: ReceivingInspectionRecordDTO;
     RIIdentDeliveryDateDetailListData:any[];
-    riIdentRec:any;
-    modifiedRiIdentRec: any;
     isIdentificationTabEdited: boolean;
     isResultsTabEdited: boolean;
     drawRedBorderRiIdent: any;
@@ -76,15 +81,6 @@ export class ReceivingInspectionDomain extends EventQueueService<ReceivingInspec
     userData: any;
   
     allSelectedListRows: any[];
-    // Criteria Tab
-    RICriteriaListData: any[];
-    actualCriteriaGridData: any[];
-    currentSelectedRICriteria: any;
-    currentRICriteriaGridResults: any;
-    firstRICriteriaLoad: boolean;
-    currentRICriteriaIndex: number;
-    previewCriteria: boolean;
-    initiationCriteria: boolean;
 
 
      // non-traceable Result
@@ -129,6 +125,19 @@ export class ReceivingInspectionDomain extends EventQueueService<ReceivingInspec
     manufacturerFindForm = new LazyLoadedChildHelper<ManufacturerFindFormComponent>();
     partFamilyFindForm = new LazyLoadedChildHelper<PartFamilyFindFormComponent>();
     dataSegmentFindForm = new LazyLoadedChildHelper<DataSegmentFindFormComponent>();
+
+    // Criteria tab data
+    riFirstArticle: RiFirstArticle;
+    riFirstArticleTransact: RiFirstArticleTransact[];
+    originalCriteriaGridData: RICriteriaRecordDTO[];
+    selectedCriteriaIndex: number;
+    RICriteriaListData: RICriteriaRecordDTO[];
+    selectedCriteria: RICriteriaRecordDTO;
+    riIdentRec: RIIdentificationRecordDTO;
+    modifiedRiIdentRec: RIIdentificationRecordDTO;
+    initiationCriteria: boolean;
+    previewCriteria: boolean;
+
     constructor() {
         
         super();
@@ -205,16 +214,6 @@ export class ReceivingInspectionDomain extends EventQueueService<ReceivingInspec
             "typeRev": 0 // Default for new configuration
         };
 
-        // Criteria Tab
-        this.actualCriteriaGridData = [];
-        this.RICriteriaListData = [];
-        this.currentSelectedRICriteria = {};
-        this.currentRICriteriaGridResults = [];
-        this.firstRICriteriaLoad = false;
-        this.currentRICriteriaIndex = 0;
-        this.previewCriteria = false;
-        this.initiationCriteria = false;
-
         // non-traceable Result
         this.RINonTraceableResultData = [];
         this.currentRINonTraceableResultRecord = {};
@@ -259,7 +258,7 @@ export class ReceivingInspectionDomain extends EventQueueService<ReceivingInspec
     }
 
     clearCriteriaTab() {
-        this.RICriteriaListData = lodash.cloneDeep(this.actualCriteriaGridData);
+        this.RICriteriaListData = lodash.cloneDeep(this.originalCriteriaGridData);
     }
 
     clearResultsTab () {
@@ -323,10 +322,37 @@ export class ReceivingInspectionDomain extends EventQueueService<ReceivingInspec
         this. currentSelectedKeyDataIndex= index;
     }
 
-  
-   
+    getOriginalRiCriteriaGridDataList() {
+        return this.originalCriteriaGridData;
+    }
 
-   
+    getCurrentRiCriteriaGridDataList() {
+        return this.RICriteriaListData;
+    }
+
+    getSelectedCriteriaRecord() {
+        return this.selectedCriteria;
+    }
+
+    getselectedCriteriaIndex() {
+        return this.selectedCriteriaIndex;
+    }
+  
+    setCurrentRiCriteriaGridDataList(currentCriteriaGridData: RICriteriaRecordDTO[]) {
+        this.RICriteriaListData = currentCriteriaGridData;
+    }
+
+    setSelectedCriteriaRecord(selectedCriteria: RICriteriaRecordDTO) {
+        this.selectedCriteria = selectedCriteria;
+    }
+
+    setSelectedCriteriaIndex(index: number) {
+        this.selectedCriteriaIndex = index;
+    }
+
+    
+
+    
 }
 
 
