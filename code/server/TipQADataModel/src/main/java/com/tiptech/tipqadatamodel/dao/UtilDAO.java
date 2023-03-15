@@ -312,6 +312,7 @@ public class UtilDAO extends BaseDAO {
         if(isNullorEmpty(serverOfTopBusinessUnit)) {
             logger.debug("CRON Default Agent Server not set in BU List: " + buList.toString());
         }
+        logger.debug("canRunSchedulerServices, serverOfTopBusinessUnit" + serverOfTopBusinessUnit);
         return (serverName.equals(serverOfTopBusinessUnit));
     }
     
