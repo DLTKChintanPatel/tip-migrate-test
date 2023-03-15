@@ -27,7 +27,6 @@ import { isNullOrEmpty } from "src/sm_client/app/utils/objectUtils";
 import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
 import { BusinessUnitSetupDomain } from "../../businessUnitSetup.domain";
 import { BusinessUnitSetupService } from "../../businessUnitSetup.service";
-import { BusinessUnitSetupCommonController } from "../../businessUnitSetupCommon.controller";
 import { BusinessUnitInterfaceCommonController } from "../businessUnitInterfaceCommon.controller";
 import { BusinessUnitGeneralInterfaceService } from "./businessUnitGeneralInterface.service";
 
@@ -39,7 +38,7 @@ import { BusinessUnitGeneralInterfaceService } from "./businessUnitGeneralInterf
 })
 export class BusinessUnitGeneralInterfaceComponent extends  BusinessUnitInterfaceCommonController implements OnInit, OnDestroy {
     
-    interfaceProfiles: InterfaceProfileToBuDTOExt[];
+    interfaceProfiles: any[];
     mrpTypes: string[];
     allowProfileAdd: boolean;
     acPwadmin: AcPwadmin;
@@ -113,10 +112,6 @@ export class BusinessUnitGeneralInterfaceComponent extends  BusinessUnitInterfac
         this.subscribeToEventQueueService(this.domain, 'RECORD_CHANGED', () => {
             this.activate();
         });
-
-        // this.subscribeToEventQueueService('$stateChangeStart', function (event, toState, toParams, fromState, fromParams) {
-        //     self.changeState(event);
-        // }); // to do
 
 
         this.loadAllTimeZoneList();
@@ -433,7 +428,7 @@ export class BusinessUnitGeneralInterfaceComponent extends  BusinessUnitInterfac
         return this.tipSharedService.messageDialogBoxAngularService.show(this.getVariMessage(message), this.enums.MESSAGE_DIALOG_BOX.YESNO);
     }
 
-    editProfile(query: any) {
+    editProfile(query: InterfaceProfileToBuDTOExt) {
         this.queryData = query;
         this.isProfileEditable = false;
         this.changeInterfaceConfigurationLabel(query.mrpType);
@@ -944,7 +939,7 @@ export class BusinessUnitGeneralInterfaceComponent extends  BusinessUnitInterfac
     getFilterAgentAdministrationInfoList(type: string ) {
 
         return this.agentAdministrationInfoList.filter(item => {
-            return item.interfaceType === type;
+            return item.interfaceType.includes(type);
         })
     }
 
@@ -954,9 +949,15 @@ export class BusinessUnitGeneralInterfaceComponent extends  BusinessUnitInterfac
 
 
 export interface InterfaceProfileToBuDTOExt extends Omit<InterfaceProfileToBuDTO , "erpProperties"> {
-    erpProperties?: any
+    erpProperties?:  ErpType 
     deleteProfile?: boolean
     isCreating?: boolean
     timeZoneInfo?: TimeZoneInfo;
 
+}
+
+type ErpType = {
+    sapClientId?: string,
+    sapNamespace?: string,
+    samlProvider?: string
 }

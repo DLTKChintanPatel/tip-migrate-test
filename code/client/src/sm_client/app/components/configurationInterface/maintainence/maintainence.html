@@ -9,53 +9,55 @@
 <div class="white-bk">
     <div class = "row"> 
         <div class="col-md-2">
-            <button class="btn btn-default" ng-disabled="vm.screenIsViewOnly || vm.domain.disableAgent" ng-click="vm.refreshGrids()">{{vm.vari[0].REFRESH}}</button>
+            <button class="btn btn-default" [disabled]="screenIsViewOnly || domain.disableAgent" (click)="refreshGrids()">{{vari[0].REFRESH}}</button>
         </div>
         <div class="col-md-2">
-            <button class="btn btn-default" ng-disabled="vm.disableResendSelected() || vm.screenIsViewOnly || vm.domain.disableAgent" ng-click="vm.saveAgentGridMaintenanceData(true,false)">{{vm.vari[0].RESEND_SELECTED}}</button>
+            <button class="btn btn-default" [disabled]="disableResendSelected() || screenIsViewOnly || domain.disableAgent" (click)="saveAgentGridMaintenanceData(true,false)">{{vari[0].RESEND_SELECTED}}</button>
         </div>
         <div class="col-md-2">
-            <button class="btn btn-default" ng-disabled="vm.disablePurgeSelected() || vm.screenIsViewOnly || vm.domain.disableAgent" ng-click="vm.saveAgentGridMaintenanceData(false,true)">{{vm.vari[0].PURGE_SELECTED}}</button>
-        </div>
-        <div class="col-md-2">
-            <label class="switch">
-                <input id="pending" type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-click="vm.toggleShowPendingRecords()" ng-checked="vm.showPendingRecords" />
-                <span class="slider round"></span>
-            </label>
-            <label>{{vm.vari[0].PENDING}}</label>
+            <button class="btn btn-default" [disabled]="disablePurgeSelected() || screenIsViewOnly || domain.disableAgent" (click)="saveAgentGridMaintenanceData(false,true)">{{vari[0].PURGE_SELECTED}}</button>
         </div>
         <div class="col-md-2">
             <label class="switch">
-                <input id="sent" type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-click="vm.toggleShowSentRecords()"
-                 ng-checked="vm.showSentRecords" />
+                <input id="pending" type="checkbox" [disabled]="screenIsViewOnly" (click)="toggleShowPendingRecords()" [checked]="showPendingRecords" />
                 <span class="slider round"></span>
             </label>
-            <label>{{vm.vari[0].SENT}}</label>
+            <label>{{vari[0].PENDING}}</label>
         </div>
         <div class="col-md-2">
             <label class="switch">
-                <input id="errors" type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-click="vm.toggleShowErrorRecords()" ng-checked="vm.showErrorRecords" />
+                <input id="sent" type="checkbox" [disabled]="screenIsViewOnly" (click)="toggleShowSentRecords()"
+                 [checked]="showSentRecords" />
                 <span class="slider round"></span>
             </label>
-            <label>{{vm.vari[0].ERRORS}}</label>
+            <label>{{vari[0].SENT}}</label>
+        </div>
+        <div class="col-md-2">
+            <label class="switch">
+                <input id="errors" type="checkbox" [disabled]="screenIsViewOnly" (click)="toggleShowErrorRecords()" [checked]="showErrorRecords" />
+                <span class="slider round"></span>
+            </label>
+            <label>{{vari[0].ERRORS}}</label>
         </div>
     </div>
     <div class="row">
         <!-- ng-class="{'col-xs-12 col-sm-12 col-md-12': element.width == null}" -->
 
-        <div class="col-xs-12" ng-repeat="agent in vm.agentGrids">  
-            <label style="margin-top: 10px;">{{vm.gridLabel[agent.grid]}}</label>
+        <div class="col-xs-12" *ngFor="let agent of agentGrids">  
+            <label style="margin-top: 10px;">{{gridLabel[agent.grid]}}</label>
             <div>
-                <tipgrid
-                    gridcontainer="vm.gridAgentMaintenanceContainer[agent.grid]"
-                    gridconfig="vm.gridAgentMaintenanceConfig[agent.grid]"
-                    results="vm.agentMaintenanceGrid[agent.grid]"
-                    selectedgridlayoutconfig="vm.selectedGridLayoutConfig[vm.gridAgentMaintenanceContainer]"
-                    lang="vm.vari[0]"
-                    pagescope="vm">
-                </tipgrid>
+                <tip-grid-angular
+                   #maintainenceGrid
+                    [gridContainer]="gridAgentMaintenanceContainer[agent.grid]"
+                    [gridConfig]="gridAgentMaintenanceConfig[agent.grid]"
+                    [results]="paginatedGridDataSource[agent.grid]"
+                    [lang]="vari[0]"
+                   >
+                </tip-grid-angular>
             </div>
         </div>
     </div>
 </div>
-<tiploginidfindform lang="vm.vari[0]" pagescope="vm"></tiploginidfindform>
+
+<tip-login-id-find-form [lang]="vari[0]" *ngIf="loginIdFindForm.componentLoaded"
+(onOkClicked)="loginIdFindFormGridClickOK($event)"></tip-login-id-find-form>

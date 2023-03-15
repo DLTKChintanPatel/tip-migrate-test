@@ -2377,6 +2377,11 @@ import { AgentsAdministrationSaveRequestDTO } from './dto/agentsAdministrationSa
 import { ResendErroredEmailRequest } from './dto/resendErroredEmailRequest.model';
 import { EmailMsgResponseDTO } from './dto/emailMsgResponseDTO.model';
 import { EmailMsgRequestDTO } from './dto/emailMsgRequestDTO.model';
+import { ActiveDirectoryConnectionTestReqDTO } from './dto/activeDirectoryConnectionTestReqDTO.model';
+import { ActiveDirectoryStgTableMapRespDTO } from './dto/activeDirectoryStgTableMapRespDTO.model';
+import { ActiveDirectoryStgTableMapReqDTO } from './dto/activeDirectoryStgTableMapReqDTO.model';
+import { GetAgentOverwriteSettingsResponseDTO } from './dto/getAgentOverwriteSettingsResponseDTO.model';
+import { GetAgentOverwriteSettingsRequestDTO } from './dto/getAgentOverwriteSettingsRequestDTO.model';
 
 
 const HTTP = new WeakMap();
@@ -10289,6 +10294,30 @@ export class AngularDataService {
 
     getEmailMsg(params: EmailMsgRequestDTO) {
         return this.doPut<EmailMsgResponseDTO>("interface/getEmailMsg", params);
+    }
+
+    getActiveDirectoryAttributesList(params: ActiveDirectoryConnectionTestReqDTO) {
+        return this.doPut<ActiveDirectoryStgTableMapRespDTO>('interface/getActiveDirectoryAttributesList', params);
+    }
+
+    getStgTableColumnsAndActiveDirMapping(params: ActiveDirectoryStgTableMapReqDTO) {
+        return this.doPut<ActiveDirectoryStgTableMapRespDTO>('interface/getStgTableMappingWithActiveDir', params);
+    }
+
+    testActiveDirectoryConnection(params: ActiveDirectoryConnectionTestReqDTO) {
+        return this.doPut<BaseDTO>('interface/testActiveDirectoryConnection', params);
+    }
+
+    saveAgentOverwriteSettings(params: GetAgentOverwriteSettingsResponseDTO) {
+        return this.doPut<GetAgentOverwriteSettingsResponseDTO>("interface/saveAgentOverwriteSettings", params);
+    }
+
+    getAgentOverwriteSettings(params: GetAgentOverwriteSettingsRequestDTO) {
+        return this.doPut<GetAgentOverwriteSettingsResponseDTO>("interface/getAgentOverwriteSettings", params);
+    }
+
+    forStopBackgroundProcessdAgent(params: AgentProcessRequestDTO) {
+        return this.doPut<BaseDTO>("interface/forceStopAgent", params, true);
     }
 
 }

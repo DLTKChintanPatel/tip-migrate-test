@@ -1357,6 +1357,18 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   EVENT_VIEWER_EMAIL_RECORD_GRID_CONTAINER = 'eventViewerEmailRecordGridContainer',
   EVENT_VIEWER_EMAIL_RECORD_GENERIC_NAME = 'eventViewerEmailRecordGenericName',
 
+  GRID_AGENT_WIP_OPERATION_CONTAINER = 'gridAgentWipOperationContainer',
+  GRID_AGENT_OVERWRITE_SETTINGS_CONTAINER = 'gridAgentOverwriteSettingsContainer',
+  GRID_AGENT_SAP_VENDOR_CONTAINER = 'gridAgentSAPVendorContainer',
+
+  // Personnel Agent Active directory and Database Mapping grid
+  ACTIVE_DIR_AND_AGENT_DB_FIELD_MAP_GRID_CONTAITER = 'activeDirectoryAgentDBMappingGridContainer',
+  ACTIVE_DIR_AND_AGENT_DB_FIELD_MAP_GRID_GENERIC_NAME = 'activeDirectoryAgentDBMappingGridGenName',
+
+  GRID_AGENT_ORGANIZATION_ID_CONTAINER = 'gridAgentOrganizationIdContainer',
+  GRID_AGENT_WAREHOUSE_ID_CONTAINER = 'gridAgentwarehouseIdContainer',
+
+
 }
 
 export enum FIND_FORM_USE_CASES {

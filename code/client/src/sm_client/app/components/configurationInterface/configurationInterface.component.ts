@@ -1,0 +1,40 @@
+import { Component, OnDestroy, OnInit } from "@angular/core";
+import { TipSharedService } from "../../sharedTools/tipSharedService.service";
+import { objectIsEmpty } from "../../utils/objectUtils";
+import { ConfigurationInterfaceDomain } from "./configurationInterface.domain";
+import { ConfigurationInterfaceService } from "./configurationInterface.service";
+import { ConfigurationInterfaceCommonController } from "./configurationInterfaceCommon.controller";
+
+
+
+
+@Component({
+    selector: 'configuration-interface',
+    templateUrl: '/configurationInterface.html'
+})
+export class ConfigurationInterfaceComponent extends ConfigurationInterfaceCommonController implements OnInit, OnDestroy {
+
+    constructor(configurationInterfaceService: ConfigurationInterfaceService,public domain: ConfigurationInterfaceDomain,
+        tipSharedService: TipSharedService) {
+        super("configurationInterface",configurationInterfaceService,  domain, tipSharedService);
+    }
+    ngOnInit(): void {
+        super.onInit();
+        super.activate();
+    }
+    ngOnDestroy(): void {
+        super.onDestroy();
+    }
+
+    isRunOnceButtonDisabled() {
+        return this.domain.disableAgent || this.screenIsViewOnly || objectIsEmpty(this.domain.currentSelectedAgent) || this.domain.currentSelectedAgent.agentStatus != 'Stopped';
+    }
+
+    filterOriginalGridData(interfaceType: string) {
+        return this.domain.originalGridData.filter(item => {
+            return item.interfaceType.includes(interfaceType)
+        });
+    }
+    
+}
+

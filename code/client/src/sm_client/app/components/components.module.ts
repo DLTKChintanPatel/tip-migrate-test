@@ -128,6 +128,7 @@ import { GtTypeModule } from "./codeMaintenance/gtType/gtType.module";
 import { RiMaintenanceModule } from "./riMaintenance/riMaintenance.module";
 
 import { CheckOutTransactionModule } from "./gageAndTool/process/transactions/checkOutTransaction/checkOutTransaction.module";
+import { ConfigurationInterfaceModule } from "./configurationInterface/configurationInterface.module";
 
 @NgModule({
   imports: [
@@ -261,6 +262,7 @@ CharManagementModule,
     GtTypeModule,
     RiMaintenanceModule,
     CheckOutTransactionModule,
+    ConfigurationInterfaceModule,
   ],
   entryComponents: []
 })
