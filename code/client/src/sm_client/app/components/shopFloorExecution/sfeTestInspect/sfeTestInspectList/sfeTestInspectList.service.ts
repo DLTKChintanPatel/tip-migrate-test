@@ -1,6 +1,7 @@
 import { Injectable } from "@angular/core";
 import { map } from "rxjs/operators";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
+import { SaveDataClockOnClockOffRequestDTO } from "src/sm_client/app/common/dataservice/dto/saveDataClockOnClockOffRequestDTO.model";
 import { TestInspectListRequestDTO } from "src/sm_client/app/common/dataservice/dto/testInspectListRequestDTO.model";
 import { TipGridColumn } from "../../../tipBasicComponents/grid/grid.types";
 
@@ -12,6 +13,14 @@ export class SfeTestInspectListService {
 
     getTestInspectionListing(parms: TestInspectListRequestDTO) {
         return this.angularDataService.getTestInspectList(parms).pipe(map(response => response.body));
+    }
+
+    saveClockOnClockOffData(parms: SaveDataClockOnClockOffRequestDTO) {
+        return this.angularDataService.saveClockOnClockOffData(parms);
+    }
+
+    getSfeClockState() {
+        return this.angularDataService.getSfeClockState();
     }
 
     getTestInspectListColumns(lang: Map<string,string>): TipGridColumn[] {
@@ -62,7 +71,8 @@ export class SfeTestInspectListService {
             }, {
                 "alignment": "center",
                 "dataField": 'operator',
-                "caption":   lang['COMPLETED_BY']
+                "caption":   lang['COMPLETED_BY'],
+                "cellTemplate": "operatorViewTemplate"
             }
         ];
 

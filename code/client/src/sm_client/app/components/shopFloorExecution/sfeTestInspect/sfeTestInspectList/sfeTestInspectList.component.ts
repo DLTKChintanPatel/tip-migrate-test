@@ -8,7 +8,7 @@ import { checkItemMasterControl } from '../../../common/itemMasterControlForm/it
 import WorkOrderFindForm from '../../../common/workOrderFindForm/workOrderFindForm';
 import PartNumberFindForm from '../../../common/partNumberFindForm/partNumberFindForm';
 import lodash from 'lodash';
-import { OnInit, OnDestroy, AfterViewInit } from '@angular/core';
+import { OnInit, OnDestroy, AfterViewInit, ViewChild, Component } from '@angular/core';
 import angular from 'angular';
 import { ShopFloorExecutionCommonController } from '../../shopFloorExecutionCommon.controller';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -20,8 +20,23 @@ import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
 import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
 import { TestInspectListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/testInspectListRequestDTO.model';
 import { MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
+import { TestInspectListResponseDTO } from 'src/sm_client/app/common/dataservice/dto/testInspectListResponseDTO.model';
+import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
+import { SaveDataClockOnClockOffRequestDTO } from 'src/sm_client/app/common/dataservice/dto/saveDataClockOnClockOffRequestDTO.model';
+import { SfeClock } from 'src/sm_client/app/common/dataservice/domain/sfeClock.model';
+import { UpdateWorkOrderOperationStepsRequestDTO } from 'src/sm_client/app/common/dataservice/dto/updateWorkOrderOperationStepsRequestDTO.model';
+import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
+import { TestInspectDTO } from 'src/sm_client/app/common/dataservice/dto/testInspectDTO.model';
+import { InfoDrillDownType } from 'src/sm_client/app/common/dataservice/dto/infoDrilldownRequestDTO.model';
+import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
+import { TipInfoDrilldownComponent } from '../../../common/tipInfoDrilldown/tipInfoDrilldown.component';
+import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 
-class SfeTestInspectListComponent extends ShopFloorExecutionCommonController implements OnInit, OnDestroy, AfterViewInit {
+@Component({
+    selector: 'sfe-test-inspect-list',
+    templateUrl: './sfeTestInspectList.html'
+})
+export class SfeTestInspectListComponent extends ShopFloorExecutionCommonController implements OnInit, OnDestroy, AfterViewInit {
 	sfeTestInspectionGridContainer: string;
 	sfeListgridCanEdit: boolean;
 	partOnHold: boolean;
@@ -31,12 +46,21 @@ class SfeTestInspectListComponent extends ShopFloorExecutionCommonController imp
 	selectedPartOnHold: boolean;
 	results: any;
 	disabledMessage: any;
-	sfeTestInspectionGridConfig: TipGanttConfig<any>;
+	sfeTestInspectionGridConfig: TipGridConfig<any>;
 	disableCreatetest: boolean;
-	sfeTestInspectionGridData: import("c:/TipGit/iframe/src/sm_client/app/common/dataservice/dto/testInspectDTO.model").TestInspectDTO[];
+	sfeTestInspectionGridData: TestInspectDTO[];
 	selectedOperationCode: string;
 	selectedStepOrder: number;
 	selectedStepOrderSub: number;
+    skipCreatingTestInspect: any;
+    laborType: string;
+    isNcNumberDisabled: boolean;
+    laborTypeDisable: boolean;
+    ncNumber: any;
+    infoDrillDown: LazyLoadedChildHelper<TipInfoDrilldownComponent> = new LazyLoadedChildHelper();
+    @ViewChild(TipInfoDrilldownComponent) set infoDrillDownInit(element: TipInfoDrilldownComponent) {
+        this.infoDrillDown.componentSetter(element);
+    }
 
     constructor(shopFloorExecutiondomain: ShopFloorExecutionDomain, shopFloorExecutionService: ShopFloorExecutionService, 
 		tipSharedService: TipSharedService, private sfeTestInspectListService: SfeTestInspectListService ) {
@@ -115,7 +139,8 @@ class SfeTestInspectListComponent extends ShopFloorExecutionCommonController imp
         gridConfig['columns'] = this.sfeTestInspectListService.getTestInspectListColumns(this.vari[0]);
         gridConfig['columnAutoWidth'] = true;
         gridConfig['editing'] =  {
-            "mode": 'row'
+            "mode": 'row',
+            "allowUpdating": this.sfeListgridCanEdit,
         };
         gridConfig['paging'] = {
             "pageSize": 10
@@ -189,9 +214,9 @@ class SfeTestInspectListComponent extends ShopFloorExecutionCommonController imp
 						this.showWarningMessageOk(this.warningMessage);
                     } else if (this.selectedPartOnHold) {
                         this.warningMessage = this.vari[0].PART_ON_HOLD_ITEM_MASTER;
-                        angular.element('#warningMessYesNo').modal('show');
 						this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.YESNO).then(res => {
 							if(res == MESSAGE_DIALOG_BOX.YES) {
+                                // Allow user to click & view current Part Hold details
 								checkItemMasterControl(this, this.selectedPartNumber, null, true); //! TODO Migrate Latter
 							}
 						})
@@ -201,19 +226,15 @@ class SfeTestInspectListComponent extends ShopFloorExecutionCommonController imp
                         this.navToTestInspectDetail(data, false);
                     }
 
-                    return (this.hasMoreThanOneRow(data.testInspectList)); //! TODO Migrate Latter
+                    return (data.testInspectList.length > 1);
                 });
         } else {
             this.uiRouter.stateService.go('app.shopfloorexecution.sfeinstructions');
             return Promise.resolve();
         }
     }
-    modalContinue(): void {
-        // Allow user to click & view current Part Hold details
-        checkItemMasterControl(this, this.selectedPartNumber, null, true);
-    }
 
-    navToTestInspectDetail(data, autoNavigated) {
+    navToTestInspectDetail(data: TestInspectListResponseDTO, autoNavigated: boolean): void {
         if (this.userData.businessUnitObj.gBusinessUnitExt.sfeClockOnAutoPrompt === "T" && this.userHasSkillLevel && !this.preventNonHostStepLaborCharging()) {
             if (this.domain.clockState) {
                 //this.checkClockOn();this.checkClockOn();
@@ -229,35 +250,30 @@ class SfeTestInspectListComponent extends ShopFloorExecutionCommonController imp
         }
     }
 
-    createTestInspect() {
+    createTestInspect(): void {
         let parms = {};
         $log.info('navToTestInspectDetail');
-        this.$state.go('app.shopfloorexecution.sfetestinspect.sfetestinspectcreate', { "data": parms });
+        this.uiRouter.stateService.go('app.shopfloorexecution.sfetestinspect.sfetestinspectcreate', { "data": parms });
     }
 
-    checkClockOn () {
+    checkClockOn(): void {
         this.skipCreatingTestInspect = false;
         if (!this.validateLessSerialNumerOnWorkOrder()) {
             this.skipCreatingTestInspect = true;
             return;
         }
         this.warningMessage = this.vari[0].BEGIN_CHARGING_FOR_OPERATION;
-        angular.element( "#tiClockMessYesNo" ).modal( "show" );
+        this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.YESNO).then(res => {
+            if(res == MESSAGE_DIALOG_BOX.YES) {
+                this.initiateMultiClock();
+                this.createTestInspect();
+            } else {
+                this.createTestInspect();
+            }
+        });
     }
 
-    tiClockOnWarningMessYes () {
-        angular.element( "#tiClockMessYesNo" ).modal( "hide" );
-        // this.openClockOnModal();
-        this.initiateMultiClock();
-        this.createTestInspect();
-    }
-
-    tiClockOnWarningMessNo () {
-        angular.element( "#tiClockMessYesNo" ).modal( "hide" );
-        this.createTestInspect();
-    }
-
-    checkMatchStep() {
+    checkMatchStep(): boolean {
         // Are we already clocked into this?
         return (this.domain.clockState.workOrder == this.domain.selectedWorkOrderData.workOrder
             && this.domain.clockState.operationCode == this.domain.currentOperationInfo.woOperationStepRecord.operationCode
@@ -265,7 +281,7 @@ class SfeTestInspectListComponent extends ShopFloorExecutionCommonController imp
             && this.domain.clockState.stepOrderSub == this.domain.currentOperationInfo.woOperationStepRecord.stepOrderSub);
     }
 
-    performClockOn () {
+    performClockOn(): void {
         if (!this.validateLessSerialNumerOnWorkOrder()) {
             return;
         }
@@ -275,7 +291,13 @@ class SfeTestInspectListComponent extends ShopFloorExecutionCommonController imp
             this.warningMessage = warningMessage.replace( "%1%", this.domain.clockState.operationCode );
             this.warningMessage = this.warningMessage.replace( "%2%", this.domain.clockState.stepOrder );
             this.warningMessage = this.warningMessage.replace( "%3%", this.domain.clockState.stepOrderSub );
-            angular.element( "#tiAlreadyClockedOnModal" ).modal( "show" );
+            this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.YESNO).then(res => {
+                if(res == MESSAGE_DIALOG_BOX.YES) {
+                    this.clockOnOrClockOff( false, true );
+                } else {
+                    this.createTestInspect();
+                }
+            });
         } else if ( this.domain.clockState && this.domain.clockState.transactType == "I" && this.checkMatchStep() ) {
             //Already clokcked on to current operation
             this.createTestInspect();
@@ -285,17 +307,7 @@ class SfeTestInspectListComponent extends ShopFloorExecutionCommonController imp
         }
     }
 
-    tiAlreadyClockedOnYes () {
-        angular.element( "#tiAlreadyClockedOnModal" ).modal( "hide" );
-        this.clockOnOrClockOff( false, true );
-    }
-
-    tiAlreadyClockedOnNo () {
-        angular.element( "#tiAlreadyClockedOnModal" ).modal( "hide" );
-        this.createTestInspect();
-    }
-
-    openClockOnModal () {
+    openClockOnModal(): void {
         this.laborType = "REG";
         this.isNcNumberDisabled = true;
         this.laborTypeDisable = false;
@@ -303,15 +315,15 @@ class SfeTestInspectListComponent extends ShopFloorExecutionCommonController imp
             this.laborType = "REW";
             this.laborTypeDisable = true;
         }
-        angular.element( "#tiClockOnModal" ).modal( "show" );
+        showModal("#tiClockOnModal");
     }
 
-    tiClockOnClickCancel () {
+    tiClockOnClickCancel(): void {
         this.createTestInspect();
     }
 
-    tiClockOnClickOk () {
-        angular.element( "#tiClockOnModal" ).modal( "hide" );
+    tiClockOnClickOk(): void {
+        hideModal("#tiClockOnModal");
 
         let currentOp = this.domain.sfeOperation;
         /*
@@ -330,16 +342,17 @@ class SfeTestInspectListComponent extends ShopFloorExecutionCommonController imp
         this.clockOnOrClockOff( true );
     }
 
-    clockOnOrClockOff ( clockOn, clockOffPreviousBeforeClockOnCurrent ) {
-        let workOrder = clockOn ? this.domain.woInfo.workOrder : this.domain.clockState.workOrder;
-        let stepOrder = clockOn ? (this.domain.step ? this.domain.step.stepOrder : 0) : this.domain.clockState.stepOrder;
-        let stepOrderSub = clockOn ? (this.domain.step ? this.domain.step.stepOrderSub : 0) : this.domain.clockState.stepOrderSub;
-        let workCenter = clockOn ? (this.domain.step ? this.domain.step.workCenter : 0) : this.domain.clockState.workCenter;
-        let deptNum = clockOn ? (this.domain.step ? this.domain.step.deptCode : null) : this.domain.clockState.deptNum;
-        let operationCode = clockOn ? (this.domain.step ? this.domain.step.operationCode : null) : this.domain.clockState.operationCode;
-        let operationStatus = clockOn ? (this.domain.step ? this.domain.step.operationStatus : null) : this.domain.clockState.operationStatus;
+    clockOnOrClockOff( clockOn: boolean, clockOffPreviousBeforeClockOnCurrent?: boolean ): void {
+        let workOrder: string = clockOn ? this.domain.woInfo.workOrder : this.domain.clockState.workOrder;
+        let stepOrder: number = clockOn ? (this.domain.step ? this.domain.step.stepOrder : 0) : this.domain.clockState.stepOrder;
+        let stepOrderSub: number = clockOn ? (this.domain.step ? this.domain.step.stepOrderSub : 0) : this.domain.clockState.stepOrderSub;
+        let workCenter: string = clockOn ? (this.domain.step ? this.domain.step.workCenter : '0') : this.domain.clockState.workCenter;
+        let deptNum: string = clockOn ? (this.domain.step ? this.domain.step.deptCode : null) : this.domain.clockState.deptNum;
+        let operationCode: string = clockOn ? (this.domain.step ? this.domain.step.operationCode : null) : this.domain.clockState.operationCode;
+        // let operationStatus: string = clockOn ? (this.domain.step ? this.domain.step.operationStatus : null) : this.domain.clockState.operationStatus; //! No operationStatus in clockState
+        let operationStatus: string = clockOn ? (this.domain.step ? this.domain.step.operationStatus : null) : null;
         if ( this.domain.woInfo && workOrder && this.domain.step && operationCode ) {
-            let sfeClock = {
+            let sfeClock: SfeClock = {
                 "clockSn":        0,
                 "loginid":        this.userData.loginId,
                 "workOrder":      workOrder,
@@ -354,7 +367,7 @@ class SfeTestInspectListComponent extends ShopFloorExecutionCommonController imp
                 "rejectDocument": this.ncNumber,
                 "deptNum":        deptNum
             };
-            let gWorkOrderStep = {
+            let gWorkOrderStep: UpdateWorkOrderOperationStepsRequestDTO = {
                 "workOrder":       workOrder,
                 "operationStatus": operationStatus,
                 "whoModifiedStep": this.userData.loginId,
@@ -366,19 +379,19 @@ class SfeTestInspectListComponent extends ShopFloorExecutionCommonController imp
                 "partNumber":      this.domain.woInfo.partNumber,
                 "operationCode":   operationCode
             };
-            let params = {
+            let params: SaveDataClockOnClockOffRequestDTO = {
                 "sfeClock":       sfeClock,
                 "gWorkOrderStep": gWorkOrderStep
             };
 
-            this.dataService.saveClockOnClockOffData( params ).then( data => {
-                if ( data.data.message ) {
-                    this.warningMessage = data.data.message;
+            this.sfeTestInspectListService.saveClockOnClockOffData( params ).subscribe( data => {
+                if ( data.message ) {
+                    this.warningMessage = data.message;
                     if ( clockOn ) {
-                        angular.element( "#tiClockOnModal" ).modal( "hide" );
+                        hideModal("#tiClockOnModal");
                     }
                     // else
-                    angular.element( "#warningMess" ).modal( "show" );
+                    this.showWarningMessageOk(this.warningMessage);
                 } else {
                     if ( clockOn ) {
                         $log.info( "clocked on" );
@@ -387,16 +400,16 @@ class SfeTestInspectListComponent extends ShopFloorExecutionCommonController imp
                         $log.info( "clocked off" );
                         this.clockOnActive = false;
                     }
-                    angular.element( "#tiClockOnModal" ).modal( "hide" );
-                    this.getClockState();
-                    this.updateSfeClockStateForCurrentSelectedOperationStep(this.domain.step, this);
+                    hideModal("#tiClockOnModal");
+                    this.getSfeClockState();
+                    this.updateSfeClockStateForCurrentSelectedOperationStep(this.domain.step);
                     if (clockOffPreviousBeforeClockOnCurrent) {
                         this.clockOnOrClockOff(true);
                     } else {
                         this.createTestInspect();
                     }
-                    if (data.data.clockedOnOperationStatusChanged && data.data.clockedOnOperationStatus && ( data.data.clockedOnOperation == this.domain.currentOperationInfo.woOperationStepRecord.operationCode )) {
-                        this.domain.currentOperationInfo.woOperationStepRecord.operationStatus = data.data.clockedOnOperationStatus;
+                    if (data.clockedOnOperationStatusChanged && data.clockedOnOperationStatus && ( data.clockedOnOperation == this.domain.currentOperationInfo.woOperationStepRecord.operationCode )) {
+                        this.domain.currentOperationInfo.woOperationStepRecord.operationStatus = data.clockedOnOperationStatus;
                     }
                     // this.scope.$broadcast('LOAD_OPERATIONS');
                 }
@@ -404,28 +417,29 @@ class SfeTestInspectListComponent extends ShopFloorExecutionCommonController imp
         }
     }
 
-    getClockState () {
-        let self = this;
-        this.domain.clockStatePromise = this.dataService.getSfeClockState().then( data => {
+    getSfeClockState(): void {
+        this.domain.clockStatePromise = firstValueFrom(this.shopFloorExecutionService.getSfeClockState()).then(data => {
             $log.info( 'getClockState: ', data );
-            if ( data.data.message ) {
-                self.warningMessage = data.data.message;
-                angular.element( '#warningMess' ).modal( 'show' );
+            if ( data.message ) {
+                this.warningMessage = data.message;
+                this.showWarningMessageOk(this.warningMessage);
             } else {
-                self.domain.clockState = data.data.clock;
+                this.domain.clockState = data.clock;
             }
         } );
     }
 
-    drilldownCompletedBy(index) {
-        let datagrid = getGridInstance(this.sfeTestInspectionGridContainer);
-        let key = datagrid.getKeyByRowIndex(index);
-        if (key) {
-            datagrid.byKey(key).then(data => {
-                setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
-                    this.viewInfoDrilldown(data.operator, this.vari[0].COMPLETED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
-                }, 0);
-            });
+    viewInfoDrillDown(drilldownValue: any, caption: string, drilldownType: InfoDrillDownType) : void{
+        if (!isNullOrEmpty(drilldownValue) && drilldownType != null) {
+            let params = {
+                "drilldownValue": drilldownValue,
+                "businessUnit":   this.userData.businessUnit,
+                "drilldownType":  drilldownType
+            };
+            this.infoDrillDown.loadComponent().then(element => {
+                element.showInfoDrilldown(caption, params);
+            })
         }
     }
+
 }

@@ -2384,6 +2384,22 @@ import { GetTcBomRecordsRequestDTO } from "./dto/getTcBomRecordsRequestDTO.model
 import { LowerLevelListResponseDTO } from "./dto/lowerLevelListResponseDTO.model";
 import { UpdateTcBomRecordsRequestDTO } from "./dto/updateTcBomRecordsRequestDTO.model";
 import { TestInspectListResponseDTO } from './dto/testInspectListResponseDTO.model';
+import { TestInspectCreateSetupRequestDTO } from './dto/testInspectCreateSetupRequestDTO.model';
+import { TestInspectCreateSetupResponseDTO } from './dto/testInspectCreateSetupResponseDTO.model';
+import { SerialReworkRequestDTO } from './dto/serialReworkRequestDTO.model';
+import { SerialReworkResponseDTO } from './dto/serialReworkResponseDTO.model';
+import { SupplierFromReceiverRequestDTO } from './dto/supplierFromReceiverRequestDTO.model';
+import { SupplierFromReceiverResponseDTO } from './dto/supplierFromReceiverResponseDTO.model';
+import { ComponentRefDesFromBOMRequestDTO } from './dto/componentRefDesFromBOMRequestDTO.model';
+import { ComponentRefDesFromBOMResponseDTO } from './dto/componentRefDesFromBOMResponseDTO.model';
+import { ComponentPartFromBOMRequestDTO } from './dto/componentPartFromBOMRequestDTO.model';
+import { ComponentPartFromBOMResponseDTO } from './dto/componentPartFromBOMResponseDTO.model';
+import { OpenNcSnListRequestDTO } from './dto/openNcSnListRequestDTO.model';
+import { OpenNcSnListResponseDTO } from './dto/openNcSnListResponseDTO.model';
+import { TestInspectValidationRequestDTO } from './dto/testInspectValidationRequestDTO.model';
+import { TestInspectValidationResponseDTO } from './dto/testInspectValidationResponseDTO.model';
+import { TestInspectSaveRequestDTO } from './dto/testInspectSaveRequestDTO.model';
+import { TestInspectSaveResponseDTO } from './dto/testInspectSaveResponseDTO.model';
 
 
 const HTTP = new WeakMap();
@@ -10300,6 +10316,46 @@ export class AngularDataService {
 
     getTestInspectList(qryParms: TestInspectListRequestDTO) {
         return this.doPut<TestInspectListResponseDTO>('testinspect/gettestinspectlist', qryParms);
+    }
+
+    getTestInspectCreateSetup(parms: TestInspectCreateSetupRequestDTO) {
+        return this.doPut<TestInspectCreateSetupResponseDTO>('testInspect/getSetup', parms).pipe(map(response => response.body));
+    }
+
+    getSerialReworkOrScrap(params: SerialReworkRequestDTO) {
+        return this.doPut<SerialReworkResponseDTO>('testInspect/serialRework', params, false);
+    }
+
+    getSupplierFromReceiver(params: SupplierFromReceiverRequestDTO) {
+        return this.doPut<SupplierFromReceiverResponseDTO>('testInspect/getSupplierFromReceiver', params, false);
+    }
+
+    getSerialRework(params: SerialReworkRequestDTO) {
+        return this.doPut<SerialReworkResponseDTO>('testInspect/serialRework', params, false);
+    }
+
+    getSerialScrap(params: SerialReworkRequestDTO) {
+        return this.getSerialRework(params);
+    }
+
+    getComponentRefDesFromBOM(params: ComponentRefDesFromBOMRequestDTO) {
+        return this.doPut<ComponentRefDesFromBOMResponseDTO>('testInspect/getComponentRefDesFromBOM', params, false);
+    }
+
+    getComponentPartFromBOM(params: ComponentPartFromBOMRequestDTO) {
+        return this.doPut<ComponentPartFromBOMResponseDTO>('testInspect/getComponentPartFromBOM', params, false);
+    }
+
+    getOpenNcSnList(params: OpenNcSnListRequestDTO) {
+        return this.doPut<OpenNcSnListResponseDTO>('testInspect/getOpenNcSnList', params);
+    }
+
+    validateTestInspect(params: TestInspectValidationRequestDTO) {
+        return this.doPut<TestInspectValidationResponseDTO>('testInspectValidate/validateTestInspect', params, false);
+    }
+
+    saveTestInspect(params: TestInspectSaveRequestDTO) {
+        return this.doPut<TestInspectSaveResponseDTO>('testInspect/saveTestInspect', params, false);
     }
 
 }

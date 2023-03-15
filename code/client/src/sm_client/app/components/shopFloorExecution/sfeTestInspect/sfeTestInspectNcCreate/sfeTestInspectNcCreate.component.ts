@@ -1,8 +1,7 @@
 // LINT_TAG 3ED2A8165B3FD7AF019D30006686193DEF50EDAFA2B24C8564A92126F7E498DA
 /* global critCode */
 'use strict';
-import { OnInit, OnDestroy, AfterViewInit } from '@angular/core';
-import angular from 'angular';
+import { OnInit, OnDestroy, AfterViewInit, ViewChild, Component } from '@angular/core';
 import $log from 'hlog';
 import lodash from 'lodash';
 import { Ncline } from 'src/sm_client/app/common/dataservice/domain/ncline.model';
@@ -16,17 +15,19 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import { dateToFrmtDateDetailed } from 'src/sm_client/app/utils/dateUtils';
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
-import GridController from '../../../grid/grid.controller';
-import { gridGetSelectedRowKeys, getGridInstance, gridDoubleClick } from '../../../grid/grid.controller';
+import { gridGetSelectedRowKeys, gridDoubleClick } from '../../../grid/grid.controller';
 import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
 import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
 import { ShopFloorExecutionDomain } from '../../shopFloorExecution.domain';
 import { ShopFloorExecutionService } from '../../shopFloorExecution.service';
 import { ShopFloorExecutionCommonController } from '../../shopFloorExecutionCommon.controller';
-import { SfeTestInspectComponent } from '../sfeTestInspect.component';
 import { SfeTestInspectNcCreateService } from './sfeTestInspectNcCreate.service';
 
-export class SourceNcCriteriaSelectComponent extends ShopFloorExecutionCommonController implements OnInit, OnDestroy, AfterViewInit {
+@Component({
+    selector: 'sfe-test-inspect-nc-create',
+    templateUrl: './sfeTestInspectNcCreate.html'
+})
+export class SfeTestInspectNcCreateComponent extends ShopFloorExecutionCommonController implements OnInit, OnDestroy, AfterViewInit {
 	siRecordData: any;
 	serialNums: any;
 	sourceNcGridContainer: string;
@@ -36,7 +37,7 @@ export class SourceNcCriteriaSelectComponent extends ShopFloorExecutionCommonCon
 	isSerialized: any;
 	sourceNCGenericName: string;
 	gridConfiguration: TipGridConfig<any>;
-	ncTypeListGridConfig: TipGridConfig<any>;
+	ncTypeListGridConfig: TipGridConfig<NcTypeExtDTO>;
 	isNcCreating: boolean;
 	ncRecord: Nonconform;
 	ncLineItem: Ncline;
@@ -49,6 +50,8 @@ export class SourceNcCriteriaSelectComponent extends ShopFloorExecutionCommonCon
 	validData: boolean;
 	warningYesNoMessage: any;
 	ncdefects: { ncsn: any; defectCode: any; modLinkFrom: string; modLinkSn: number; };
+    @ViewChild('ncTypeListGrid') ncTypeListDataGrid: GridComponent;
+    @ViewChild('sourceNcListGrid') sourceNcListDataGrid: GridComponent;
 
 	constructor(shopFloorExecutiondomain: ShopFloorExecutionDomain, shopFloorExecutionService: ShopFloorExecutionService, 
 		tipSharedService: TipSharedService, private sfeTestInspectNcCreateService: SfeTestInspectNcCreateService ) {
@@ -134,7 +137,8 @@ export class SourceNcCriteriaSelectComponent extends ShopFloorExecutionCommonCon
         let gridConfig = GridComponent.getGridDefaultConfig(this.sourceNcGridContainer);   //Load default config from Grid Component
         gridConfig['columns'] = this.sfeTestInspectNcCreateService.getListGridColumns(this.vari[0]);
         gridConfig['editing'] = {
-            "mode": 'row'
+            "mode": 'row',
+            "allowUpdating": this.sourceNcgridCanEdit,
         };
         gridConfig['columnAutoWidth'] = true;
         gridConfig['wordWrapEnabled'] = true;
@@ -205,8 +209,8 @@ export class SourceNcCriteriaSelectComponent extends ShopFloorExecutionCommonCon
             });
     }
 
-    getNcTypeListGridConfigs(): TipGridConfig<any> {
-		let gridConfig = GridComponent.getGridDefaultConfig(this.sourceNcGridContainer);   //Load default config from Grid Component
+    getNcTypeListGridConfigs(): TipGridConfig<NcTypeExtDTO> {
+		let gridConfig = GridComponent.getGridDefaultConfig(this.ncTypeListGridContainer);   //Load default config from Grid Component
         gridConfig['columns'] = this.sfeTestInspectNcCreateService.getNcTypeListGridColumns(this.vari[0]);
         gridConfig['columnAutoWidth'] = true;
         gridConfig['wordWrapEnabled'] = true;
@@ -217,7 +221,7 @@ export class SourceNcCriteriaSelectComponent extends ShopFloorExecutionCommonCon
         gridConfig['onContentReady'] = (e) => {
             $log.info('onContentReady', e);
             superOnContentReady(e);
-            let dataGrid = getGridInstance(this.ncTypeListGridContainer); //! TODO Migrate latter
+            let dataGrid = this.ncTypeListDataGrid.getGridInstance();
             let keys = dataGrid.getSelectedRowKeys();
             if (keys.length == 0) {
                 e.component.selectRowsByIndexes([0]);
@@ -249,8 +253,8 @@ export class SourceNcCriteriaSelectComponent extends ShopFloorExecutionCommonCon
 
     ncTypeSelectOkClick(): void {
         $log.info('Submit NC type');
-        let dataGrid = getGridInstance(this.ncTypeListGridContainer);//! TODO Migrate latter
-        let selectedRows = dataGrid.getSelectedRowsData(0);
+        let dataGrid = this.ncTypeListDataGrid.getGridInstance();
+        let selectedRows = dataGrid.getSelectedRowsData();
 
         if (selectedRows.length > 0) {
             let ncType = selectedRows[0];
@@ -288,7 +292,7 @@ export class SourceNcCriteriaSelectComponent extends ShopFloorExecutionCommonCon
         if (this.ncRecord.ncDateCreat) {
             this.ncRecord.ncDateCreat = dateToFrmtDateDetailed(this.ncRecord.ncDateCreat);
         } else {
-            this.ncRecord.ncDateCreat = $('#ncDateCreat').val() ? $('#ncDateCreat').val() : null;
+            this.ncRecord.ncDateCreat = $('#ncDateCreat').val() ? $('#ncDateCreat').val().toString() : null;
         }
         this.ncRecordParams.ncLineList = [];
         //this.ncLineCritQtyCalc();
