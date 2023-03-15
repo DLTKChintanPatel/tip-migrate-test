@@ -1,6 +1,7 @@
 import { Component, OnDestroy, OnInit } from "@angular/core";
 import lodash from "lodash";
 import { GAgentOverwriteSettings } from "src/sm_client/app/common/dataservice/domain/gAgentOverwriteSettings.model";
+import { AgentInfoDTO } from "src/sm_client/app/common/dataservice/dto/agentInfoDTO.model";
 import { GetAgentOverwriteSettingsRequestDTO } from "src/sm_client/app/common/dataservice/dto/getAgentOverwriteSettingsRequestDTO.model";
 import { GetAgentOverwriteSettingsResponseDTO } from "src/sm_client/app/common/dataservice/dto/getAgentOverwriteSettingsResponseDTO.model";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
@@ -24,7 +25,7 @@ export class OverwriteSettingsComponent extends ConfigurationInterfaceCommonCont
     overwriteSettings: GAgentOverwriteSettings[];
     clonedOverwriteSettings: GAgentOverwriteSettings[];
     gridAgentOverwriteSettingsConfig: TipGridConfig<GAgentOverwriteSettings>;
-    queryData: any;
+    queryData: AgentInfoDTO;
 
     constructor(private overwriteSettingsService: overwriteSettingsService ,public domain: ConfigurationInterfaceDomain,
         tipSharedService: TipSharedService, configurationInterfaceService: ConfigurationInterfaceService) {

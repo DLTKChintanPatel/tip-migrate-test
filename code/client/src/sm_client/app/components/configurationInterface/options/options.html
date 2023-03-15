@@ -1,0 +1,1411 @@
+<div class="white-bk">
+    <div class="row" *ngIf="queryData.mrpType == 'ORACLE'">
+        <div class="col-sm-8 col-md-8">
+            <!-- <div class="col-md-3" style="text-align:right">
+                     <label class="wrap-lablel" attr.title="{{vari[0].ORGANIZATION_CODE}}">{{vari[0].ORGANIZATION_CODE}}</label>
+                </div>
+                <div class="col-md-3">
+                    <input type="text" class="form-control" [(ngModel)]="interfaceAgentOptionsData.OrganizationID" name="none" autocomplete="off">
+                </div> -->
+            <div *ngIf="queryData.agentType == 'BOM'">
+                <div class="row margin-btn-rows">
+                    <div class="col-md-5" style="text-align:right">
+                        <label class="wrap-lablel" attr.title="{{vari[0].EXPLODE_REF_DESIGNATOR}}">
+                            {{vari[0].EXPLODE_REF_DESIGNATOR}}
+                            <input type="checkbox" (ngModelChange)="valueChanged()" [disabled]="screenIsViewOnly || domain.disableAgent" [(ngModel)]="interfaceAgentOptionsData.ExplodeBOM">
+                        </label>
+                    </div>
+                </div>
+            </div>
+            <div *ngIf="queryData.agentType == 'Commodity'">
+                <div class="row margin-btn-rows">
+                    <div class="col-md-3" style="text-align:right; padding-top:8px">
+                        <label class="wrap-lablel" attr.title="{{vari[0].COMMODITY_CATEGORY_SET}}">{{vari[0].COMMODITY_CATEGORY_SET}}</label>
+                    </div>
+                    <div class="col-md-3">
+                        <input type="text" [disabled]="screenIsViewOnly || domain.disableAgent" class="form-control" (ngModelChange)="valueChanged()" [(ngModel)]="interfaceAgentOptionsData.CommCode" name="none" autocomplete="off">
+                    </div>
+                </div>
+            </div>
+            <div *ngIf="queryData.agentType == 'Contract'">
+                <div class="row margin-btn-rows">
+                    <!-- <div class="col-md-3" style="text-align:right; padding-top:8px">
+                        <label class="wrap-lablel" attr.title="{{vari[0].PROJECT_CATEGORY_SET}}">{{vari[0].PROJECT_CATEGORY_SET}}</label>
+                    </div>
+                    <div class="col-md-3">
+                        <input type="text" class="form-control" (ngModelChange)="valueChanged()" [(ngModel)]="interfaceAgentOptionsData.Project" name="none" autocomplete="off">
+                    </div> -->
+                </div>
+            </div>
+            <div *ngIf="queryData.agentType == 'RepairOrder'">
+                <div class="row margin-btn-rows">
+                    <div class="col-md-3" style="text-align:right; padding-top:8px">
+                        <label class="wrap-lablel" attr.title="{{vari[0].REPAIR_TYPES}}">{{vari[0].REPAIR_TYPES}}</label>
+                    </div>
+                    <div class="col-md-3">
+                        <input type="text" [disabled]="screenIsViewOnly || domain.disableAgent" class="form-control" (ngModelChange)="valueChanged()" [(ngModel)]="interfaceAgentOptionsData.RepairTypes" name="none" autocomplete="off">
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-3" style="text-align:right">
+                        <label class="wrap-lablel" attr.title="{{vari[0].REPAIR_ORDER_START_DATE}}">{{vari[0].REPAIR_ORDER_START_DATE}}</label>
+                    </div>
+                    <div class="col-md-3">
+                        <input type="text" [disabled]="screenIsViewOnly || domain.disableAgent" class="form-control" [(ngModel)]="interfaceAgentOptionsData.RepairOrderStartDate" name="none" autocomplete="off">
+                    </div>
+                </div>
+            </div>
+            <div *ngIf="queryData.agentType == 'Receiver'">
+                <div class="row margin-btn-rows">
+                    <div class="col-md-3" style="text-align:right">
+                        <label class="wrap-lablel"
+                            attr.title="{{vari[0].RECEIPT_START_DATE}}">{{vari[0].RECEIPT_START_DATE}}</label>
+                    </div>
+                    <div class="col-md-3">
+                        <input type="date"
+                               (ngModelChange)="valueChanged()"
+                               [disabled]="screenIsViewOnly || domain.disableAgent"
+                               class="form-control"
+                               [(ngModel)]="StartDateForOra"
+                               name="none"
+                               autocomplete="off"
+                               (keydown)="keypressOnReceiptDate($event)"
+                        >
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-6" style="text-align:right; padding-top:8px">
+                        <label class="wrap-lablel" attr.title="{{vari[0].SUBSTITUTE_VALUE_FOR_ITEM_NUMBER}}">{{vari[0].SUBSTITUTE_VALUE_FOR_ITEM_NUMBER}}</label>
+                    </div>
+                    <div class="col-md-3">
+                        <input type="text" [disabled]="screenIsViewOnly || domain.disableAgent" class="form-control" (ngModelChange)="valueChanged()" [(ngModel)]="interfaceAgentOptionsData.SubstitutePartNumber" name="none" autocomplete="off">
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-4" style="text-align:right">
+                        <label class="wrap-lablel" attr.title="{{vari[0].PREFIX_RECEIVER_NUM_WITH_ORG_CODE}}">
+                            {{vari[0].PREFIX_RECEIVER_NUM_WITH_ORG_CODE}}
+                            <input type="checkbox" (ngModelChange)="valueChanged()" [disabled]="screenIsViewOnly || domain.disableAgent" [(ngModel)]="interfaceAgentOptionsData.PrefixReceiver">
+                        </label>
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-4" style="text-align:right">
+                        <label class="wrap-lablel" attr.title="{{vari[0].COMBINE_RECEIVERS}}">
+                            {{vari[0].COMBINE_RECEIVERS}}
+                            <input type="checkbox" (ngModelChange)="valueChanged()" [disabled]="screenIsViewOnly || domain.disableAgent" [(ngModel)]="interfaceAgentOptionsData.CombineReceivers">
+                        </label>
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-12">
+                        <fieldset class="scheduler-border">
+                            <legend class="scheduler-border" attr.title="{{vari[0].RECEIVER_SUB_AGENTS}}">{{vari[0].RECEIVER_SUB_AGENTS}}</legend>
+                            <div class="col-md-3" style="text-align:right">
+                                <label class="wrap-lablel" attr.title="{{vari[0].PO_DISTRIBUTIONS}}">
+                                    {{vari[0].PO_DISTRIBUTIONS}}
+                                    <input type="checkbox" (ngModelChange)="valueChanged()" [disabled]="screenIsViewOnly || domain.disableAgent" [(ngModel)]="interfaceAgentOptionsData.ActivateReceiverDistributions">
+                                </label>
+                            </div>
+                            <div class="col-md-3" style="text-align:right">
+                                <label class="wrap-lablel" attr.title="{{vari[0].PROCESS_RI_TRACEABILITY}}">
+                                    {{vari[0].PROCESS_RI_TRACEABILITY}}
+                                    <input type="checkbox" (ngModelChange)="valueChanged()" [disabled]="screenIsViewOnly || domain.disableAgent" [(ngModel)]="interfaceAgentOptionsData.ActivateRISerials">
+                                </label>
+                            </div>
+                            <div class="col-md-3" style="text-align:right">
+                                <label class="wrap-lablel" attr.title="{{vari[0].INTERNAL_SALES_ORDER}}">
+                                    {{vari[0].INTERNAL_SALES_ORDER}}
+                                    <input type="checkbox" (ngModelChange)="valueChanged()" [disabled]="screenIsViewOnly || domain.disableAgent" [(ngModel)]="interfaceAgentOptionsData.ActivateReceiverInternal">
+                                </label>
+                            </div>
+                        </fieldset>
+                    </div>
+                </div>
+            </div>
+            <div *ngIf="queryData.agentType == 'WorkOrder'">
+                <div class="row margin-btn-rows">
+                    <div class="col-md-5" style="text-align:right">
+                        <label class="wrap-lablel" attr.title="{{vari[0].EXPLODE_REF_DESIGNATOR}}">
+                            {{vari[0].EXPLODE_REF_DESIGNATOR}}
+                            <input type="checkbox" (ngModelChange)="valueChanged()" [disabled]="screenIsViewOnly || domain.disableAgent" [(ngModel)]="interfaceAgentOptionsData.ExplodeBOM">
+                        </label>
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-12">
+                        <fieldset class="scheduler-border">
+                            <legend class="scheduler-border" attr.title="{{vari[0].WORK_ORDER_SUB_AGENTS}}">{{vari[0].WORK_ORDER_SUB_AGENTS}}</legend>
+                            <div class="col-md-3" style="text-align:right">
+                                <label class="wrap-lablel" attr.title="{{vari[0].WO_PICK_LIST}}">
+                                    {{vari[0].WO_PICK_LIST}}
+                                    <input type="checkbox" (ngModelChange)="valueChanged()" [disabled]="screenIsViewOnly || domain.disableAgent" [(ngModel)]="interfaceAgentOptionsData.ActivateWorkOrderPickList">
+                                </label>
+                            </div>
+                            <div class="col-md-3" style="text-align:right">
+                                <label class="wrap-lablel" attr.title="{{vari[0].WO_BOM}}">
+                                    {{vari[0].WO_BOM}}
+                                    <input type="checkbox" (ngModelChange)="valueChanged()" [disabled]="screenIsViewOnly || domain.disableAgent" [(ngModel)]="interfaceAgentOptionsData.ActivateWOBOM">
+                                </label>
+                            </div>
+                            <div class="col-md-3" style="text-align:right">
+                                <label class="wrap-lablel" attr.title="{{vari[0].WO_ROUTING}}">
+                                    {{vari[0].WO_ROUTING}}
+                                    <input type="checkbox" (ngModelChange)="valueChanged()" [disabled]="screenIsViewOnly || domain.disableAgent" [(ngModel)]="interfaceAgentOptionsData.ActivateWORouting">
+                                </label>
+                            </div>
+                            <div class="col-md-3" style="text-align:right">
+                                <label class="wrap-lablel" attr.title="{{vari[0].WO_CUSTOMER}}">
+                                    {{vari[0].WO_CUSTOMER}}
+                                    <input type="checkbox" (ngModelChange)="valueChanged()" [disabled]="screenIsViewOnly || domain.disableAgent" [(ngModel)]="interfaceAgentOptionsData.ActivateWOCustomer">
+                                </label>
+                            </div>
+                        </fieldset>
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-5">
+                        <fieldset class="scheduler-border">
+                            <legend class="scheduler-border" attr.title="{{vari[0].USE_SN_ASSIGNMENTS_FROM}}">{{vari[0].USE_SN_ASSIGNMENTS_FROM}}</legend>
+                            <div class="row">
+                                <div class="col-md-5">
+                                    <label class="wrap-lablel" attr.title="{{vari[0].WIP_OPERATIONS}}">
+                                        <input type="radio" (ngModelChange)="valueChanged()" attr.title="{{vari[0].DISCRETE_JOBS}}" [(ngModel)]="interfaceAgentOptionsData.SNAssignFrom" data-ng-value="0" [disabled]="screenIsViewOnly || domain.disableAgent" (ngModelChange)="dataModified()">
+                                        {{vari[0].DISCRETE_JOBS}}
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-5">
+                                    <label class="wrap-lablel" attr.title="{{vari[0].WIP_OPERATIONS}}">
+                                        <input type="radio" (ngModelChange)="valueChanged()" attr.title="{{vari[0].WIP_OPERATIONS}}" [(ngModel)]="interfaceAgentOptionsData.SNAssignFrom" data-ng-value="1" [disabled]="screenIsViewOnly || domain.disableAgent" (ngModelChange)="dataModified()">
+                                        {{vari[0].WIP_OPERATIONS}}
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-5">
+                                    <label class="wrap-lablel" attr.title="{{vari[0].NONE}}">
+                                        <input type="radio" (ngModelChange)="valueChanged()" attr.title="{{vari[0].NONE}}" [(ngModel)]="interfaceAgentOptionsData.SNAssignFrom" data-ng-value="2" [disabled]="screenIsViewOnly || domain.disableAgent" (ngModelChange)="dataModified()">
+                                        {{vari[0].NONE}}
+                                    </label>
+                                </div>
+                            </div>
+                        </fieldset>
+                    </div>
+                    <div class="col-md-7 col-sm-7 col-xs-7 ">
+                        <fieldset class="scheduler-border">
+                            <legend class="scheduler-border">{{vari[0].EMAIL}}</legend>
+                            <div class="row">
+                                <div class="col-md-11 col-sm-11 col-xs-11">
+                                    <label style="float:right">{{vari[0].ENABLED_EMAIL_NOTIFICATION_FOR_MANUFACTURING_PLAN_WHEN_ROUTING_IS_SUPPRESSED}}</label>
+                                </div>
+                                <div class="col-md-1 col-sm-1 col-xs-1">
+                                    <input style="margin-left: -10px;" type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F"  (ngModelChange)="valueChanged()" [disabled]="screenIsViewOnly || domain.disableAgent" [(ngModel)]="interfaceAgentOptionsData.ActivateWoRouteEmail"/>
+                                </div>
+                            </div>
+                            <div class="row" >
+                                <div class="col-sm-6">
+                                    <label style="float:right">{{vari[0].EMAIL_TEMPLATE}}</label>
+                                </div>
+                                <div class="col-sm-6">
+                                    <input type="text" class="form-control"  (ngModelChange)="valueChanged()" [(ngModel)]="interfaceAgentOptionsData.EmailTemplateWoRoute" [disabled]="screenIsViewOnly || domain.disableAgent"/>
+                                    <span (click)="openNotificationTemplateFind()"
+                                        style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
+                                        class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                                </div>
+                            </div>
+                        </fieldset>
+                    </div>
+                    <div class="col-md-12">
+                        <fieldset class="scheduler-border">
+                            <legend class="scheduler-border">{{vari[0].WIP_OPERATIONS}}</legend>
+                            <tip-grid-angular
+                                [gridContainer]="gridAgentWipOperationContainer"
+                                [gridConfig]="gridAgentWipOperationConfig"
+                                [results]="interfaceAgentOptionsData.SNAssignTransTypeList"
+                                [lang]="vari[0]"
+                                [templates]="[
+                                    {templateName: 'SNAssignOperationViewTemplate', template: SNAssignOperationViewTemplate},
+                                    {templateName: 'SNAssignOperationEditTemplate', template: SNAssignOperationEditTemplate},
+                                    ]"
+                             >
+                            </tip-grid-angular>
+                        </fieldset>
+                    </div>
+                </div>
+            </div>
+            <div *ngIf="queryData.agentType == 'Customer'">
+                <div class="row margin-btn-rows">
+                    <div class="col-md-8">
+                        <fieldset class="scheduler-border">
+                            <legend class="scheduler-border" attr.title="{{vari[0].INTERFACE_CUSTOMER_MASTER}}">{{vari[0].CUSTOMER_MASTER}}</legend>
+                            <div class="row margin-btn-rows">
+                                <div class="col-md-6" style="text-align:right; padding-top:8px">
+                                    <label class="wrap-lablel" attr.title="{{vari[0].CUSTOMER_SITE_PHONE_TYPE}}">{{vari[0].CUSTOMER_SITE_PHONE_TYPE}}</label>
+                                </div>
+                                <div class="col-md-6">
+                                    <input type="text" [disabled]="screenIsViewOnly || domain.disableAgent" (ngModelChange)="valueChanged()" class="form-control" [(ngModel)]="interfaceAgentOptionsData.CustSitePhoneType" name="none" autocomplete="off">
+                                </div>
+                            </div>
+                            <div class="row margin-btn-rows">
+                                <div class="col-md-6" style="text-align:right; padding-top:8px">
+                                    <label class="wrap-lablel" attr.title="{{vari[0].CUSTOMER_SITE_FAX_TYPE}}">{{vari[0].CUSTOMER_SITE_FAX_TYPE}}</label>
+                                </div>
+                                <div class="col-md-6">
+                                    <input type="text" [disabled]="screenIsViewOnly || domain.disableAgent" (ngModelChange)="valueChanged()" class="form-control" [(ngModel)]="interfaceAgentOptionsData.CustSiteFaxType" name="none" autocomplete="off">
+                                </div>
+                            </div>
+                            <div class="row margin-btn-rows">
+                                <div class="col-md-6" style="text-align:right; padding-top:8px">
+                                    <label class="wrap-lablel" attr.title="{{vari[0].CUSTOMER_SITE_CONTACT_PHONE_TYPE}}">{{vari[0].CUSTOMER_SITE_CONTACT_PHONE_TYPE}}</label>
+                                </div>
+                                <div class="col-md-6">
+                                    <input type="text" [disabled]="screenIsViewOnly || domain.disableAgent" (ngModelChange)="valueChanged()" class="form-control" [(ngModel)]="interfaceAgentOptionsData.CustSiteContactPhoneType" name="none" autocomplete="off">
+                                </div>
+                            </div>
+                            <div class="row margin-btn-rows">
+                                <div class="col-md-6" style="text-align:right; padding-top:8px">
+                                    <label class="wrap-lablel" attr.title="{{vari[0].CUSTOMER_SITE_CONTACT_FAX_TYPE}}">{{vari[0].CUSTOMER_SITE_CONTACT_FAX_TYPE}}</label>
+                                </div>
+                                <div class="col-md-6">
+                                    <input type="text" [disabled]="screenIsViewOnly || domain.disableAgent" (ngModelChange)="valueChanged()" class="form-control" [(ngModel)]="interfaceAgentOptionsData.CustSiteContactFaxType" name="none" autocomplete="off">
+                                </div>
+                            </div>
+                        </fieldset>
+                    </div>
+                </div>
+            </div>
+            <div *ngIf="queryData.agentType == 'POLine' || queryData.agentType == 'POClause'">
+                <div class="row margin-btn-rows">
+                    <div class="col-md-12">
+                        <fieldset class="scheduler-border">
+                            <legend class="scheduler-border" attr.title="{{vari[0].ORACLE_APP_ATTACHMENT}}">
+                                {{vari[0].ORACLE_APP_ATTACHMENT}}</legend>
+                            <div class="row margin-btn-rows">
+                                <div class="col-md-12">
+                                    <label>
+                                        {{vari[0].ACTIVATE_QUALITY_CLAUSE_ATTACHMENTS}}
+                                        <input type="checkbox" (ngModelChange)="valueChanged()"
+                                         [(ngModel)]="interfaceAgentOptionsData.ActivateAttachments" [disabled]="screenIsViewOnly || domain.disableAgent"/>
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="row margin-btn-rows">
+                                <div class="col-md-6">
+                                    <label attr.title="{{vari[0].CATEGORIES}}">{{vari[0].CATEGORIES}}</label>
+                                    <input type="text" (ngModelChange)="valueChanged()" class="form-control"
+                                        [(ngModel)]="interfaceAgentOptionsData.AttachmentCategories" [disabled]="screenIsViewOnly || domain.disableAgent" name="none" autocomplete="off">
+                                </div>
+                                <div class="col-md-6">
+                                    <label attr.title="{{vari[0].USAGE_TYPE_SEPARATE_WITH_SEMICOLON_STO}}">{{vari[0].USAGE_TYPE_SEPARATE_WITH_SEMICOLON_STO}}</label>
+                                    <input type="text" (ngModelChange)="valueChanged()" class="form-control"
+                                        [(ngModel)]="interfaceAgentOptionsData.AttachmentUsageType" [disabled]="screenIsViewOnly || domain.disableAgent" name="none" autocomplete="off">
+                                </div>
+                            </div>
+                            <div class="row margin-btn-rows">
+                                <div class="col-md-6">
+                                    <label attr.title="{{vari[0].TITLE_FILTER}}">{{vari[0].TITLE_FILTER}}</label>
+                                    <input type="text" (ngModelChange)="valueChanged()" class="form-control"
+                                        [(ngModel)]="interfaceAgentOptionsData.AttachmentTitleFilter" [disabled]="screenIsViewOnly || domain.disableAgent" name="none" autocomplete="off">
+                                    <span class="help-block">{{vari[0].EG_QUALITY}}</span>
+                                </div>
+                                <div class="col-md-6">
+                                    <label attr.title="{{vari[0].ATTACHMENT_ORGANIZATION_SEPARATE_WITH_SEMICOLON_V5V7}}">{{vari[0].ATTACHMENT_ORGANIZATION_SEPARATE_WITH_SEMICOLON_V5V7}}</label>
+                                    <input type="text" (ngModelChange)="valueChanged()" class="form-control"
+                                        [(ngModel)]="interfaceAgentOptionsData.AttachmentOrganization" [disabled]="screenIsViewOnly || domain.disableAgent" name="none" autocomplete="off">
+                                </div>
+                            </div>
+                        </fieldset>
+                    </div>
+                </div>
+            </div>
+            <div *ngIf="queryData.agentType == 'Vendor'">
+                <!-- <div class="row margin-btn-rows">
+                    <div class="col-md-12">
+                        <label>
+                            {{vari[0].LIMIT_SUPPLIERS_TO_VENDOR_TYPE_SUPPLIERS_ONLY}}
+                            <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F"
+                                [(ngModel)]="currentBuRecord.oraVendorSupplierOnly"
+                                (ngModelChange)="valueChanged()"
+                                [disabled]="screenIsViewOnly || domain.disableAgent" />
+                        </label>
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-12">
+                        <label>
+                            {{vari[0].LIMIT_SUPPLIER_SITES_TO_PURCHASE_SITES_ONLY}}
+                            <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F"
+                                [(ngModel)]="currentBuRecord.oraPurchaseSupplierOnly"
+                                (ngModelChange)="valueChanged()"
+                                [disabled]="screenIsViewOnly || domain.disableAgent" />
+                        </label>
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-12">
+                        <label>
+                            {{vari[0].DELETE_A_SUPPLIER_IN_TIPQA_WHEN_THE_DATE_TO_INACTIVATE_A_SUPPLIER_IN_ORACLE_IS_REACHED}}
+                            <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F"
+                                [(ngModel)]="currentBuRecord.oraDeleteSupplier"
+                                (ngModelChange)="valueChanged()"
+                                [disabled]="screenIsViewOnly || domain.disableAgent" />
+                        </label>
+                    </div>
+                </div> -->
+            </div>
+            <div *ngIf="queryData.agentType == 'ReceiverOut'">
+                <div class="row margin-btn-rows">
+                    <div class="col-md-12">
+                        <fieldset class="scheduler-border">
+                            <legend class="scheduler-border" attr.title="{{vari[0].TRANSACTION_OPTION}}">
+                                {{vari[0].TRANSACTION_OPTION}}</legend>
+                            <div class="row">
+                                <div class="col-md-5">
+                                    <label class="wrap-lablel" attr.title="{{vari[0].NONE}}">
+                                        <input type="radio" (ngModelChange)="valueChanged()"
+                                            attr.title="{{vari[0].NONE}}"
+                                            [(ngModel)]="outboundAgentOptionsData.TransactionOption" data-ng-value="0"
+                                            [disabled]="screenIsViewOnly || domain.disableAgent">
+                                        {{vari[0].NONE}}
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-5">
+                                    <label class="wrap-lablel" attr.title="{{vari[0].PASS_MRB_QTY_AS_REJECT_QTY}}">
+                                        <input type="radio" (ngModelChange)="valueChanged()"
+                                            attr.title="{{vari[0].PASS_MRB_QTY_AS_REJECT_QTY}}"
+                                            [(ngModel)]="outboundAgentOptionsData.TransactionOption" data-ng-value="1"
+                                            [disabled]="screenIsViewOnly || domain.disableAgent">
+                                        {{vari[0].PASS_MRB_QTY_AS_REJECT_QTY}}
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-5">
+                                    <label class="wrap-lablel" attr.title="{{vari[0].SEND_DELIVER_TRANSACTIONS_TO_SUBINVENTORY_LOCATIONS}}">
+                                        <input type="radio" (ngModelChange)="valueChanged()"
+                                            attr.title="{{vari[0].SEND_DELIVER_TRANSACTIONS_TO_SUBINVENTORY_LOCATIONS}}"
+                                            [(ngModel)]="outboundAgentOptionsData.TransactionOption" data-ng-value="2"
+                                            [disabled]="screenIsViewOnly || domain.disableAgent"
+                                            (click) = "showReceiverOutDeliverWarning()">
+                                        {{vari[0].SEND_DELIVER_TRANSACTIONS_TO_SUBINVENTORY_LOCATIONS}}
+                                    </label>
+                                </div>
+                            </div>
+                        </fieldset>
+                    </div>
+                </div>
+            </div>
+            <div *ngIf="queryData.agentType == 'Inventory'">
+                <div class="row margin-btn-rows">
+                    <div class="col-md-9" style="text-align:right; padding-top:8px">
+                        <label class="wrap-lablel" attr.title="{{vari[0].AVAILABLE_SUBINVENTORIES}}">{{vari[0].AVAILABLE_SUBINVENTORIES}}</label>
+                    </div>
+                    <div class="col-md-3">
+                        <input type="text" [disabled]="screenIsViewOnly || domain.disableAgent" class="form-control" (ngModelChange)="valueChanged()" [(ngModel)]="interfaceAgentOptionsData.SubInventories" name="none" autocomplete="off">
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-6" style="text-align:right; padding-top:8px">
+                        <label class="wrap-lablel" attr.title="{{vari[0].COMMON_STOCK_PLANNING_GROUP}}">{{vari[0].COMMON_STOCK_PLANNING_GROUP}}</label>
+                    </div>
+                    <div class="col-md-6">
+                        <input type="text" [disabled]="screenIsViewOnly || domain.disableAgent" class="form-control" (ngModelChange)="valueChanged()" [(ngModel)]="interfaceAgentOptionsData.CommonStockPlanningGrp" name="none" autocomplete="off">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row" *ngIf="queryData.mrpType == 'DELTEK'">
+        <div class="col-md-12">
+            <div *ngIf="queryData.agentType == 'Vendor'">
+                <div class="row margin-btn-rows">
+                    <div class="col-md-12">
+                        <label>{{vari[0].DELTEK_SUPPLIER_SITE_CODE_FOR_TIPQA_REPORTING}}</label>
+                        <input
+                            class="form-control"
+                            type="text"
+                            attr.title="{{vari[0].DELTEK_SUPPLIER_SITE_CODE_FOR_TIPQA_REPORTING}}"
+                            [(ngModel)]="interfaceAgentOptionsData.SiteCodeUFR"
+                            [disabled]="screenIsViewOnly || domain.disableAgent"
+                            (ngModelChange)="valueChanged()"
+                        />
+                    </div>
+                </div>
+            </div>
+            <div *ngIf="queryData.agentType == 'ItemMaster'">
+                <div class="row margin-btn-rows">
+                    <div class="col-md-12">
+                        <label
+                            attr.title="{{vari[0].DELTEK_REVISION_CONTROL_IN_USE}}">
+                            {{vari[0].DELTEK_REVISION_CONTROL_IN_USE}}
+                            <input
+                                type="checkbox"
+                                attr.title="{{vari[0].DELTEK_REVISION_CONTROL_IN_USE}}"
+                                [(ngModel)]="interfaceAgentOptionsData.RevisionControl"
+                                [disabled]="screenIsViewOnly || domain.disableAgent"
+                                (ngModelChange)="valueChanged()"
+                            />
+                        </label>
+                    </div>
+                </div>
+            </div>
+            <div *ngIf="queryData.agentType == 'POLine'">
+                <div class="row margin-btn-rows">
+                    <div class="col-md-12">
+                        <label
+                        attr.title="{{vari[0].PO_LINE_TYPES_TO_BE_IMPORTED_BY_THE_INTERFACE_SEPARATE_WITH_SEMICOLON_IE_GPSM}}">
+                        {{vari[0].PO_LINE_TYPES_TO_BE_IMPORTED_BY_THE_INTERFACE_SEPARATE_WITH_SEMICOLON_IE_GPSM}}
+                        </label>
+                        <input
+                            class="form-control"
+                            type="text"
+                            attr.title="{{vari[0].PO_LINE_TYPES_TO_BE_IMPORTED_BY_THE_INTERFACE_SEPARATE_WITH_SEMICOLON_IE_GPSM}}"
+                            [(ngModel)]="interfaceAgentOptionsData.POLineTypes"
+                            [disabled]="screenIsViewOnly || domain.disableAgent"
+                            (ngModelChange)="valueChanged()"
+                        />
+                    </div>
+                </div>
+            </div>
+            <div *ngIf="queryData.agentType == 'WorkOrder'">
+                <fieldset class="scheduler-border">
+                    <legend class="scheduler-border">{{vari[0].WORK_ORDER_RELATED}}</legend>
+                    <div class="row margin-btn-rows">
+                        <div class="col-md-3">
+                            <label
+                                attr.title="{{vari[0].ACTIVATE_WORK_ORDER_PICK_LIST}}">
+                                {{vari[0].ACTIVATE_WORK_ORDER_PICK_LIST}}
+                                <input
+                                    type="checkbox"
+                                    attr.title="{{vari[0].ACTIVATE_WORK_ORDER_PICK_LIST}}"
+                                    [(ngModel)]="interfaceAgentOptionsData.ActivateWorkOrderPickList"
+                                    [disabled]="screenIsViewOnly || domain.disableAgent"
+                                    (ngModelChange)="valueChanged()"
+                                />
+                            </label>
+                        </div>
+                        <div class="col-md-3">
+                            <label
+                                attr.title="{{vari[0].WO_BOM}}">
+                                {{vari[0].WO_BOM}}
+                                <input
+                                    type="checkbox"
+                                    attr.title="{{vari[0].WO_BOM}}"
+                                    [(ngModel)]="interfaceAgentOptionsData.ActivateWOBOM"
+                                    [disabled]="screenIsViewOnly || domain.disableAgent"
+                                    (ngModelChange)="valueChanged()"
+                                />
+                            </label>
+                        </div>
+                        <div class="col-md-3">
+                            <label
+                                attr.title="{{vari[0].WO_ROUTING}}">
+                                {{vari[0].WO_ROUTING}}
+                                <input
+                                    type="checkbox"
+                                    attr.title="{{vari[0].WO_ROUTING}}"
+                                    [(ngModel)]="interfaceAgentOptionsData.ActivateWORouting"
+                                    [disabled]="screenIsViewOnly || domain.disableAgent"
+                                    (ngModelChange)="valueChanged()"
+                                />
+                            </label>
+                        </div>
+                        <div class="col-md-3">
+                            <label
+                                attr.title="{{vari[0].WO_CUSTOMER}}">
+                                {{vari[0].WO_CUSTOMER}}
+                                <input
+                                    type="checkbox"
+                                    attr.title="{{vari[0].WO_CUSTOMER}}"
+                                    [(ngModel)]="interfaceAgentOptionsData.ActivateWOCustomer"
+                                    [disabled]="screenIsViewOnly || domain.disableAgent"
+                                    (ngModelChange)="valueChanged()"
+                                />
+                            </label>
+                        </div>
+                        <div class="col-md-3">
+                            <label
+                                attr.title="{{vari[0].WORK_ORDER_SN_ASSIGN}}">
+                                {{vari[0].WORK_ORDER_SN_ASSIGN}}
+                                <input
+                                    type="checkbox"
+                                    attr.title="{{vari[0].WORK_ORDER_SN_ASSIGN}}"
+                                    [(ngModel)]="interfaceAgentOptionsData.ActivateWorkOrderSNAssign"
+                                    [disabled]="screenIsViewOnly || domain.disableAgent"
+                                    (ngModelChange)="valueChanged()"
+                                />
+                            </label>
+                        </div>
+                    </div>
+                </fieldset>
+            </div>
+            <div *ngIf="queryData.agentType == 'WorkCenter'">
+                <fieldset class="scheduler-border">
+                    <legend class="scheduler-border">{{vari[0].WORK_CENTER_RELATED}}</legend>
+                    <div class="row margin-btn-rows">
+                        <div class="col-md-12">
+                            <label
+                                attr.title="{{vari[0].ALLOW_ORGANIOZATION_FILTERING}}">
+                                {{vari[0].ALLOW_ORGANIOZATION_FILTERING}}
+                                <input
+                                    type="checkbox"
+                                    attr.title="{{vari[0].ALLOW_ORGANIOZATION_FILTERING}}"
+                                    [(ngModel)]="interfaceAgentOptionsData.AllowOrgIdFilteringWorkCenter"
+                                    [disabled]="screenIsViewOnly || domain.disableAgent"
+                                    (ngModelChange)="valueChanged()"
+                                />
+                            </label>
+                        </div>
+                    </div>
+                </fieldset>
+            </div>
+            <div *ngIf="queryData.agentType == 'Receiver'">
+                <fieldset class="scheduler-border">
+                    <legend class="scheduler-border">{{vari[0].ITEM_RELATED_SETTINGS}}</legend>
+                    <div class="row margin-btn-rows">
+                        <div class="col-md-12">
+                            <label
+                                attr.title="{{vari[0].SUBSTITUTE_VALUE_WHEN_ITEM_NUMBER_IS_NOT_PROVIDED_ON_A_RECEIVER}}">
+                                {{vari[0].SUBSTITUTE_VALUE_WHEN_ITEM_NUMBER_IS_NOT_PROVIDED_ON_A_RECEIVER}}
+                            </label>
+                            <input
+                                class="form-control"
+                                type="text"
+                                attr.title="{{vari[0].SUBSTITUTE_VALUE_WHEN_ITEM_NUMBER_IS_NOT_PROVIDED_ON_A_RECEIVER}}"
+                                [(ngModel)]="interfaceAgentOptionsData.SubstitutePartNumber"
+                                [disabled]="screenIsViewOnly || domain.disableAgent"
+                                (ngModelChange)="valueChanged()"
+                            />
+                        </div>
+                    </div>
+                </fieldset>
+                <fieldset class="scheduler-border">
+                    <legend class="scheduler-border">{{vari[0].RECEIPT_PO_RELATED}}</legend>
+                    <div class="row margin-btn-rows">
+                        <div class="col-md-12">
+                            <label
+                                attr.title="{{vari[0].DELTEK_RECEIPT_START_DATE}}">
+                                {{vari[0].DELTEK_RECEIPT_START_DATE}}
+                            </label>
+                            <input
+                                class="form-control"
+                                type="date"
+                                attr.title="{{vari[0].DELTEK_RECEIPT_START_DATE}}"
+                                [(ngModel)]="StartDateForDeltek"
+                                [disabled]="screenIsViewOnly || domain.disableAgent"
+                                (ngModelChange)="valueChanged()"
+                                (keydown)="keypressOnReceiptDate($event)"
+                            />
+                        </div>
+                    </div>
+                    <div class="row margin-btn-rows">
+                        <div class="col-md-12">
+                            <label
+                                attr.title="{{vari[0].USE_UNIT_OF_MEASURE_CONVERSION_IN_RECEIVERS}}">
+                                {{vari[0].USE_UNIT_OF_MEASURE_CONVERSION_IN_RECEIVERS}}
+                                <input
+                                    type="checkbox"
+                                    attr.title="{{vari[0].USE_UNIT_OF_MEASURE_CONVERSION_IN_RECEIVERS}}"
+                                    [(ngModel)]="interfaceAgentOptionsData.UnitOfMeasureControl"
+                                    [disabled]="screenIsViewOnly || domain.disableAgent"
+                                    (ngModelChange)="valueChanged()"
+                                />
+                            </label>
+                        </div>
+                    </div>
+                </fieldset>
+                <fieldset class="scheduler-border">
+                    <legend class="scheduler-border">{{vari[0].PO_LINE_TYPE}}</legend>
+                    <div class="row margin-btn-rows">
+                        <div class="col-md-12">
+                            <label
+                            attr.title="{{vari[0].PO_LINE_TYPES_TO_BE_IMPORTED_BY_THE_INTERFACE_SEPARATE_WITH_SEMICOLON_IE_GPSM}}">
+                            {{vari[0].PO_LINE_TYPES_TO_BE_IMPORTED_BY_THE_INTERFACE_SEPARATE_WITH_SEMICOLON_IE_GPSM}}
+                            </label>
+                            <input
+                                class="form-control"
+                                type="text"
+                                attr.title="{{vari[0].PO_LINE_TYPES_TO_BE_IMPORTED_BY_THE_INTERFACE_SEPARATE_WITH_SEMICOLON_IE_GPSM}}"
+                                [(ngModel)]="interfaceAgentOptionsData.POLineTypes"
+                                [disabled]="screenIsViewOnly || domain.disableAgent"
+                                (ngModelChange)="valueChanged()"
+                            />
+                        </div>
+                    </div>
+                </fieldset>
+            </div>
+            <!-- <div *ngIf="queryData.agentType == 'Manufacturing'">
+                <fieldset class="scheduler-border">
+                    <legend class="scheduler-border">{{vari[0].PROCESS}}</legend>
+                    <div class="row margin-btn-rows">
+                        <div class="col-md-12">
+                            <label attr.title="{{vari[0].MANUFACTURING_OPERATION_COMPLETION}}">
+                                {{vari[0].MANUFACTURING_OPERATION_COMPLETION}}
+                                <input type="checkbox" attr.title="{{vari[0].MANUFACTURING_OPERATION_COMPLETION}}"
+                                    [(ngModel)]="outboundAgentOptionsData.MfgOperationCompletion"
+                                    [disabled]="screenIsViewOnly || domain.disableAgent" (ngModelChange)="valueChanged()" />
+                            </label>
+                        </div>
+                    </div>
+                    <div class="row margin-btn-rows">
+                        <div class="col-md-12">
+                            <label attr.title="{{vari[0].QC_OPERATION_COMPLETION}}">
+                                {{vari[0].QC_OPERATION_COMPLETION}}
+                                <input type="checkbox" attr.title="{{vari[0].QC_OPERATION_COMPLETION}}"
+                                    [(ngModel)]="outboundAgentOptionsData.QCOperationCompletion"
+                                    [disabled]="screenIsViewOnly || domain.disableAgent" (ngModelChange)="valueChanged()" />
+                            </label>
+                        </div>
+                    </div>
+                    <div class="row margin-btn-rows">
+                        <div class="col-md-12">
+                            <label attr.title="{{vari[0].WORK_ORDER_SERIAL_NUMBER_ASSIGNMENTS}}">
+                                {{vari[0].WORK_ORDER_SERIAL_NUMBER_ASSIGNMENTS}}
+                                <input type="checkbox" attr.title="{{vari[0].WORK_ORDER_SERIAL_NUMBER_ASSIGNMENTS}}"
+                                    [(ngModel)]="outboundAgentOptionsData.WorkOrderSNAssign"
+                                    [disabled]="screenIsViewOnly || domain.disableAgent" (ngModelChange)="valueChanged()" />
+                            </label>
+                        </div>
+                    </div>
+                </fieldset>
+            </div> -->
+            <div *ngIf="queryData.agentType == 'Contract'">
+                <fieldset class="scheduler-border">
+                    <legend class="scheduler-border">{{vari[0].PROJECT_RELATED}}</legend>
+                    <div class="row margin-btn-rows">
+                        <div class="col-md-12">
+                            <label
+                                attr.title="{{vari[0].ALLOW_ORGANIOZATION_FILTERING}}">
+                                {{vari[0].ALLOW_ORGANIOZATION_FILTERING}}
+                                <input
+                                    type="checkbox"
+                                    attr.title="{{vari[0].ALLOW_ORGANIOZATION_FILTERING}}"
+                                    [(ngModel)]="interfaceAgentOptionsData.AllowOrgIdFilteringProject"
+                                    [disabled]="screenIsViewOnly || domain.disableAgent"
+                                    (ngModelChange)="valueChanged()"
+                                />
+                            </label>
+                        </div>
+                    </div>
+                </fieldset>
+            </div>
+        </div>
+    </div>
+    <div class="row" *ngIf="queryData.mrpType == 'TIPQA'">
+        <div class="col-md-12">
+            <div *ngIf="queryData.agentType == 'WorkOrder'">
+                <div class="row margin-btn-rows">
+                    <div class="col-md-12">
+                        <fieldset class="scheduler-border">
+                            <legend class="scheduler-border" attr.title="{{vari[0].WORK_ORDER_SUB_AGENTS}}">{{vari[0].WORK_ORDER_SUB_AGENTS}}</legend>
+                            <div class="col-md-3" style="text-align:right">
+                                <label class="wrap-lablel" attr.title="{{vari[0].WO_PICK_LIST}}">
+                                    {{vari[0].WORK_ORDER_PICK_LIST}}
+                                    <input type="checkbox" (ngModelChange)="valueChanged()" [disabled]="screenIsViewOnly || domain.disableAgent" [(ngModel)]="interfaceAgentOptionsData.ActivateWOPickList">
+                                </label>
+                            </div>
+                            <div class="col-md-3" style="text-align:right">
+                                <label class="wrap-lablel" attr.title="{{vari[0].WO_BOM}}">
+                                    {{vari[0].WORK_ORDER_BOM}}
+                                    <input type="checkbox" (ngModelChange)="valueChanged()" [disabled]="screenIsViewOnly || domain.disableAgent" [(ngModel)]="interfaceAgentOptionsData.ActivateWOBOM">
+                                </label>
+                            </div>
+                            <div class="col-md-3" style="text-align:right">
+                                <label class="wrap-lablel" attr.title="{{vari[0].WO_ROUTING}}">
+                                    {{vari[0].WORK_ORDER_ROUTING}}
+                                    <input type="checkbox" (ngModelChange)="valueChanged()" [disabled]="screenIsViewOnly || domain.disableAgent" [(ngModel)]="interfaceAgentOptionsData.ActivateWORouting">
+                                </label>
+                            </div>
+                            <div class="col-md-3" style="text-align:right">
+                                <label class="wrap-lablel" attr.title="{{vari[0].WORK_ORDER_SN_ASSIGN}}">
+                                    {{vari[0].WORK_ORDER_SN_ASSIGN}}
+                                    <input type="checkbox" (ngModelChange)="valueChanged()" [disabled]="screenIsViewOnly || domain.disableAgent" [(ngModel)]="interfaceAgentOptionsData.ActivateWorkOrderSNAssign">
+                                </label>
+                            </div>
+                        </fieldset>
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-6 col-sm-6 col-xs-6 ">
+                        <fieldset class="scheduler-border">
+                            <legend class="scheduler-border">{{vari[0].EMAIL}}</legend>
+                            <div class="row">
+                                <div class="col-md-11 col-sm-11 col-xs-11">
+                                    <label style="float:right">{{vari[0].ENABLED_EMAIL_NOTIFICATION_FOR_MANUFACTURING_PLAN_WHEN_ROUTING_IS_SUPPRESSED}}</label>
+                                </div>
+                                <div class="col-md-1 col-sm-1 col-xs-1">
+                                    <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F"  (ngModelChange)="valueChanged()" [disabled]="screenIsViewOnly || domain.disableAgent" [(ngModel)]="interfaceAgentOptionsData.ActivateWoRouteEmail"/>
+                                </div>
+                            </div>
+                            <div class="row" >
+                                <div class="col-sm-6">
+                                    <label style="float:right">{{vari[0].EMAIL_TEMPLATE}}</label>
+                                </div>
+                                <div class="col-sm-6">
+                                    <input type="text" class="form-control"  (ngModelChange)="valueChanged()" [(ngModel)]="interfaceAgentOptionsData.EmailTemplateWoRoute" [disabled]="screenIsViewOnly || domain.disableAgent"/>
+                                    <span (click)="openNotificationTemplateFind()"
+                                        style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
+                                        class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                                </div>
+                            </div>
+                        </fieldset>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-12">
+            <div *ngIf="queryData.agentType == 'Personnel'">
+                <div class="row margin-btn-rows">
+                    <div class="col">
+                        <label style="float:left">{{vari[0].INTEGRATE_WITH_ACTIVE_DIRECTORY}}</label>
+                    </div>
+                    <div class="col">
+                        <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F"  (ngModelChange)="valueChanged()" [disabled]="screenIsViewOnly || domain.disableAgent" [(ngModel)]="interfaceAgentOptionsData.IntWithActiveDirectory"/>
+                    </div>
+                </div>
+                <div class = "row">
+                    <fieldset class="scheduler-border">
+                    <legend class="scheduler-border" attr.title="{{vari[0].ACTIVE_DIRECTORY_CONFIGURATION}}">{{vari[0].ACTIVE_DIRECTORY_CONFIGURATION}}</legend>
+                    <div class="row">                        
+                        <div class="row margin-btn-rows">
+                            <div class="col-md-3 col-sm-5 col-xs-3">
+                                <label style="float:right" attr.title="{{vari[0].HOST_URL}}">{{vari[0].HOST_URL}}</label>
+                            </div>
+                            <div class="col-md-5 col-sm-6">
+                                <input type="input" class="form-control" maxlength="100" (ngModelChange)="valueChanged()" [disabled]="screenIsViewOnly || domain.disableAgent" [(ngModel)]="interfaceAgentOptionsData.ActiveDirectoryConfigurationObj.ActiveDirectoryHostUrl"/>
+                            </div>
+                        </div>
+        
+                        <div class="row margin-btn-rows">
+                            <div class="col-md-3 col-sm-5 col-xs-3">
+                                <label style="float:right" attr.title="{{vari[0].USER_CONTEXT}}">{{vari[0].USER_CONTEXT}}</label>
+                            </div>
+                            <div class="col-md-8 col-sm-6">
+                                <input type="input" (ngModelChange)="valueChanged()" [disabled]="screenIsViewOnly || domain.disableAgent" class="form-control" [(ngModel)]="interfaceAgentOptionsData.ActiveDirectoryConfigurationObj.ActiveDirectoryUserContext"/>
+                            </div>
+                        </div>
+                        <div class="row margin-btn-rows">
+                            <div class="col-md-3 col-sm-5 col-xs-3">
+                                <label style="float:right" attr.title="{{vari[0].USER_DN}}">{{vari[0].USER_DN}}</label>
+                            </div>
+                            <div class="col-md-5 col-sm-6">
+                                <input type="text" (ngModelChange)="valueChanged()" class="form-control" [disabled]="screenIsViewOnly || domain.disableAgent" [(ngModel)]="interfaceAgentOptionsData.ActiveDirectoryConfigurationObj.ActiveDirectoryUserDn" name="none" autocomplete="off"/>
+                            </div>
+                        </div>
+                        <div class="row margin-btn-rows">
+                            <div class="col-md-3 col-sm-5 col-xs-3">
+                                <label for="schPassword" style="float:right" [disabled]="screenIsViewOnly || domain.disableAgent" attr.title="{{vari[0].Password}}">{{vari[0].PASSWORD}}</label>
+                            </div>
+                            <div class="col-md-5 col-sm-6">
+                                <input type="password" (ngModelChange)="valueChanged()" [disabled]="screenIsViewOnly || domain.disableAgent" class="form-control" id="schPassword" [(ngModel)]="interfaceAgentOptionsData.ActiveDirectoryConfigurationObj.ActiveDirectoryUserPassword">
+                            </div>
+                            <div class="col-md-3" style="padding-left: 0">
+                                <button type="button" class="btn btn-primary" [disabled]="screenIsViewOnly || domain.disableAgent" (click)="testActiveDirectoryConnection()" attr.title="{{vari[0].TEST_CONNECTION}}">
+                                    {{vari[0].TEST_CONNECTION}}
+                                </button>
+                            </div>
+                        </div>
+                        <div class="row margin-btn-rows">
+                            <div class="col-md-3 col-sm-5 col-xs-3">
+                                <label style="float:right" attr.title="{{vari[0].USER_SCHEMA_DN}}">{{vari[0].USER_SCHEMA_DN}}</label>
+                            </div>
+                            <div class="col-md-5 col-sm-6">
+                                <input type="input" class="form-control" (ngModelChange)="valueChanged()" maxlength="100" [disabled]="screenIsViewOnly || domain.disableAgent" [(ngModel)]="interfaceAgentOptionsData.ActiveDirectoryConfigurationObj.ActiveDirectoryUserSchemaDn"/>
+                            </div>
+                        </div>
+                    </div>
+                    </fieldset>
+                </div>
+                <div class = "row">
+                    <fieldset class="scheduler-border">
+                        <legend class="scheduler-border" attr.title="{{vari[0].ACTIVE_DIRECTORY_AGENT_MAPPING}}">{{vari[0].ACTIVE_DIRECTORY_AGENT_MAPPING}}</legend>
+                        <div class="row">
+                            <div class = "col-sm-12">
+                                <tip-grid-angular
+                                    [gridContainer]="activeDirectoryAgentDBMappingGridContainer"
+                                    [gridConfig]="activeDirectoryAgentDBMappingGridConfig"
+                                    [results]="interfaceAgentOptionsData.ActiveDirDatabaseFieldMapForPersonnel"
+                                    [lang]="vari[0]"
+                                  >
+                                </tip-grid-angular>
+                            </div>
+                        </div>
+                    </fieldset>    
+                </div>
+            </div>
+        </div>
+        <div class="col-sm-8 col-md-8">
+            <div *ngIf="queryData.agentType == 'Inventory'">
+                <div class="row margin-btn-rows">
+                    <div class="col-md-9" style="text-align:right; padding-top:8px">
+                        <label class="wrap-lablel" attr.title="{{vari[0].AVAILABLE_SUBINVENTORIES}}">{{vari[0].AVAILABLE_SUBINVENTORIES}}</label>
+                    </div>
+                    <div class="col-md-3">
+                        <input type="text" [disabled]="screenIsViewOnly || domain.disableAgent" class="form-control" (ngModelChange)="valueChanged()" [(ngModel)]="interfaceAgentOptionsData.SubInventories" name="none" autocomplete="off">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row" *ngIf="queryData.mrpType == 'SAP'">
+        <div *ngIf="queryData.agentType == 'Vendor'">
+            <div class="row margin-btn-rows">
+                <div class="col-md-8">
+                    <fieldset class="scheduler-border">
+                        <legend class="scheduler-border" attr.title="{{vari[0].VENDOR}}">{{vari[0].VENDOR}}</legend>
+                        <div>
+                            <div class="row margin-btn-rows">
+                                <div class="col-md-6" style="text-align:left;">
+                                    <label class="wrap-lablel" attr.title="{{vari[0].AGENT_SERVICE_NAME}}">{{vari[0].AGENT_SERVICE_NAME}}</label>
+                                    <input type="text" style="text-align:left;" [disabled]="screenIsViewOnly || domain.disableAgent" (ngModelChange)="valueChanged()" class="form-control" [(ngModel)]="interfaceAgentOptionsData.sapAgentServiceNames.vendor" name="none" autocomplete="off">
+                                </div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="row margin-btn-rows">
+                                <div class="col-md-6" style="text-align:left;">
+                                    <label class="wrap-lablel" attr.title="{{vari[0].SAP_ALLOWABLE_COMPANY_CODES}}">{{vari[0].SAP_ALLOWABLE_COMPANY_CODES}}</label>
+                                    <input type="text" style="text-align:left;" [disabled]="screenIsViewOnly || domain.disableAgent" (ngModelChange)="valueChanged()" class="form-control" [(ngModel)]="interfaceAgentOptionsData.vendorAllowableCompanyCodes" name="none" autocomplete="off">
+                                </div>
+                            </div>
+                            <span class="help-block">{{vari[0].SEPARATE_WITH_SEMICOLON_IE_M1P1}}</span>
+                        </div>
+                        <div>
+                            <div class="row margin-btn-rows">
+                                <div class="col-md-6" style="text-align:left;">
+                                    <label class="wrap-lablel" attr.title="{{vari[0].SAP_ALLOWABLE_PURCHASING_ORGANIZATION}}">{{vari[0].SAP_ALLOWABLE_PURCHASING_ORGANIZATION}}</label>
+                                    <input type="text" style="text-align:left;" [disabled]="screenIsViewOnly || domain.disableAgent" (ngModelChange)="valueChanged()" class="form-control" [(ngModel)]="interfaceAgentOptionsData.vendorPurchasingOrganization" name="none" autocomplete="off">
+                                </div>
+                            </div>
+                            <span class="help-block">{{vari[0].SEPARATE_WITH_SEMICOLON_IE_M1P1}}</span>
+                        </div>
+                    </fieldset>
+                </div>
+            </div>
+        </div>
+        <div *ngIf="queryData.agentType == 'Customer'">
+            <div class="row margin-btn-rows">
+                <div class="col-md-8">
+                    <fieldset class="scheduler-border">
+                        <legend class="scheduler-border" attr.title="{{vari[0].INTERFACE_CUSTOMER_MASTER}}">{{vari[0].CUSTOMER_MASTER}}</legend>
+                        <div>
+                            <div class="row margin-btn-rows">
+                                <div class="col-md-6" style="text-align:left;">
+                                    <label class="wrap-lablel" attr.title="{{vari[0].AGENT_SERVICE_NAME}}">{{vari[0].AGENT_SERVICE_NAME}}</label>
+                                    <input type="text" style="text-align:left;" [disabled]="screenIsViewOnly || domain.disableAgent" (ngModelChange)="valueChanged()" class="form-control" [(ngModel)]="interfaceAgentOptionsData.sapAgentServiceNames.customer" name="none" autocomplete="off">
+                                </div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="row margin-btn-rows">
+                                <div class="col-md-6" style="text-align:left;">
+                                    <label class="wrap-lablel" attr.title="{{vari[0].SAP_ALLOWABLE_COMPANY_CODES}}">{{vari[0].SAP_ALLOWABLE_COMPANY_CODES}}</label>
+                                    <input type="text" style="text-align:left;" [disabled]="screenIsViewOnly || domain.disableAgent" (ngModelChange)="valueChanged()" class="form-control" [(ngModel)]="interfaceAgentOptionsData.customerAllowableCompanyCodes" name="none" autocomplete="off">
+                                </div>
+                            </div>
+                            <span class="help-block">{{vari[0].SEPARATE_WITH_SEMICOLON_IE_M1P1}}</span>
+                        </div>
+                    </fieldset>
+                </div>
+            </div>
+        </div>
+        <div *ngIf="queryData.agentType == 'ItemMaster'">
+            <div class="row margin-btn-rows">
+                <div class="col-md-8">
+                    <fieldset class="scheduler-border">
+                        <legend class="scheduler-border" attr.title="{{vari[0].ITEM_MASTER}}">{{vari[0].ITEM_MASTER}}</legend>
+                        <div>
+                            <div class="row margin-btn-rows">
+                                <div class="col-md-6" style="text-align:left;">
+                                    <label class="wrap-lablel" attr.title="{{vari[0].AGENT_SERVICE_NAME}}">{{vari[0].AGENT_SERVICE_NAME}}</label>
+                                    <input type="text" style="text-align:left;" [disabled]="screenIsViewOnly || domain.disableAgent" (ngModelChange)="valueChanged()" class="form-control" [(ngModel)]="interfaceAgentOptionsData.sapAgentServiceNames.itemMaster" name="none" autocomplete="off">
+                                </div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="row margin-btn-rows">
+                                <div class="col-md-6" style="text-align:left;">
+                                    <label class="wrap-lablel" attr.title="{{vari[0].LANGUAGE}}">{{vari[0].LANGUAGE}}</label>
+                                    <input type="text" style="text-align:left;" [disabled]="screenIsViewOnly || domain.disableAgent" (ngModelChange)="valueChanged()" class="form-control" [(ngModel)]="interfaceAgentOptionsData.itemMasterLanguage" name="none" autocomplete="off">
+                                </div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="row margin-btn-rows">
+                                <div class="col-md-6" style="text-align:left;">
+                                    <label class="wrap-lablel" attr.title="{{vari[0].SAP_ALLOWABLE_PlANTS}}">{{vari[0].SAP_ALLOWABLE_PlANTS}}</label>
+                                    <input type="text" style="text-align:left;" [disabled]="screenIsViewOnly || domain.disableAgent" (ngModelChange)="valueChanged()" class="form-control" [(ngModel)]="interfaceAgentOptionsData.itemMasterAllowablePlants" name="none" autocomplete="off">
+                                </div>
+                            </div>
+                            <span class="help-block">{{vari[0].SEPARATE_WITH_SEMICOLON_IE_M1P1}}</span>
+                        </div>
+                    </fieldset>
+                </div>
+            </div>
+        </div>
+        <div *ngIf="queryData.agentType == 'POLine'">
+            <div class="row margin-btn-rows">
+                <div class="col-md-8">
+                    <fieldset class="scheduler-border">
+                        <legend class="scheduler-border" attr.title="{{vari[0].PO_LINE}}">{{vari[0].PO_LINE}}</legend>
+                        <div>
+                            <div class="row margin-btn-rows">
+                                <div class="col-md-6" style="text-align:left;">
+                                    <label class="wrap-lablel" attr.title="{{vari[0].AGENT_SERVICE_NAME}}">{{vari[0].AGENT_SERVICE_NAME}}</label>
+                                    <input type="text" style="text-align:left;" [disabled]="screenIsViewOnly || domain.disableAgent" (ngModelChange)="valueChanged()" class="form-control" [(ngModel)]="interfaceAgentOptionsData.sapAgentServiceNames.POLine" name="none" autocomplete="off">
+                                </div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="row margin-btn-rows">
+                                <div class="col-md-6" style="text-align:left;">
+                                    <label class="wrap-lablel" attr.title="{{vari[0].SAP_ALLOWABLE_PlANTS}}">{{vari[0].SAP_ALLOWABLE_PlANTS}}</label>
+                                    <input type="text" style="text-align:left;" [disabled]="screenIsViewOnly || domain.disableAgent" (ngModelChange)="valueChanged()" class="form-control" [(ngModel)]="interfaceAgentOptionsData.poLineAllowablePlants" name="none" autocomplete="off">
+                                </div>
+                            </div>
+                            <span class="help-block">{{vari[0].SEPARATE_WITH_SEMICOLON_IE_M1P1}}</span>
+                        </div>
+                        <div>
+                            <div class="row margin-btn-rows">
+                                <div class="col-md-6" style="text-align:left;">
+                                    <label class="wrap-lablel" attr.title="{{vari[0].PURCHASE_TYPE}}">{{vari[0].PURCHASE_TYPE}}</label>
+                                    <input type="text" style="text-align:left;" [disabled]="screenIsViewOnly || domain.disableAgent" (ngModelChange)="valueChanged()" class="form-control" [(ngModel)]="interfaceAgentOptionsData.purchaseType" name="none" autocomplete="off">
+                                </div>
+                            </div>
+                            <span class="help-block">{{vari[0].SEPARATE_WITH_SEMICOLON_IE_M1P1}}</span>
+                        </div>
+                        <div>
+                            <div class="row margin-btn-rows">
+                                <div class="col-md-6" style="text-align:left;">
+                                    <label class="wrap-lablel" attr.title="{{vari[0].SAP_ALLOWABLE_COMPANY_CODES}}">{{vari[0].SAP_ALLOWABLE_COMPANY_CODES}}</label>
+                                    <input type="text" style="text-align:left;" [disabled]="screenIsViewOnly || domain.disableAgent" (ngModelChange)="valueChanged()" class="form-control" [(ngModel)]="interfaceAgentOptionsData.poLineAllowableCompanyCodes" name="none" autocomplete="off">
+                                </div>
+                            </div>
+                            <span class="help-block">{{vari[0].SEPARATE_WITH_SEMICOLON_IE_M1P1}}</span>
+                        </div>
+                    </fieldset>
+                </div>
+            </div>
+        </div>
+        <div *ngIf="queryData.agentType == 'BOM'">
+            <div class="row margin-btn-rows">
+                <div class="col-md-8">
+                    <div>
+                        <div class="row margin-btn-rows">
+                            <div class="col-md-6" style="text-align:left;">
+                                <label class="wrap-lablel" attr.title="{{vari[0].AGENT_SERVICE_NAME}}">{{vari[0].AGENT_SERVICE_NAME}}</label>
+                                <input type="text" style="text-align:left;" [disabled]="screenIsViewOnly || domain.disableAgent" (ngModelChange)="valueChanged()" class="form-control" [(ngModel)]="interfaceAgentOptionsData.sapAgentServiceNames.bom" name="none" autocomplete="off">
+                            </div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="row margin-btn-rows">
+                            <div class="col-md-6" style="text-align:left;">
+                                <label class="wrap-lablel" attr.title="{{vari[0].SAP_ALLOWABLE_PlANTS}}">{{vari[0].SAP_ALLOWABLE_PlANTS}}</label>
+                                <input type="text" style="text-align:left;" [disabled]="screenIsViewOnly || domain.disableAgent" (ngModelChange)="valueChanged()" class="form-control" [(ngModel)]="interfaceAgentOptionsData.bomAllowablePlants" name="none" autocomplete="off">
+                            </div>
+                        </div>
+                        <span class="help-block">{{vari[0].SEPARATE_WITH_SEMICOLON_IE_M1P1}}</span>
+                    </div>
+                    <div>
+                        <div class="row margin-btn-rows">
+                            <div class="col-md-6" style="text-align:left;">
+                                <label class="wrap-lablel" attr.title="{{vari[0].ALLOWABLE_BOM_CATEGORY_TYPES}}">{{vari[0].ALLOWABLE_BOM_CATEGORY_TYPES}}</label>
+                                <input type="text" style="text-align:left;" [disabled]="screenIsViewOnly || domain.disableAgent" (ngModelChange)="valueChanged()" class="form-control" [(ngModel)]="interfaceAgentOptionsData.bomCategoryTypes" name="none" autocomplete="off">
+                            </div>
+                        </div>
+                        <span class="help-block">{{vari[0].SEPARATE_WITH_SEMICOLON_IE_M1P1}}</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div *ngIf="queryData.agentType == 'WorkCenter'">
+            <div class="row margin-btn-rows">
+                <div class="col-md-8">
+                    <fieldset class="scheduler-border">
+                        <legend class="scheduler-border" attr.title="{{vari[0].WORK_CENTER}}">{{vari[0].WORK_CENTER}}</legend>
+                        <div>
+                            <div class="row margin-btn-rows">
+                                <div class="col-md-6" style="text-align:left;">
+                                    <label class="wrap-lablel" attr.title="{{vari[0].AGENT_SERVICE_NAME}}">{{vari[0].AGENT_SERVICE_NAME}}</label>
+                                    <input type="text" style="text-align:left;" [disabled]="screenIsViewOnly || domain.disableAgent" (ngModelChange)="valueChanged()" class="form-control" [(ngModel)]="interfaceAgentOptionsData.sapAgentServiceNames.workCenter" name="none" autocomplete="off">
+                                </div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="row margin-btn-rows">
+                                <div class="col-md-6" style="text-align:left;">
+                                    <label class="wrap-lablel" attr.title="{{vari[0].SAP_ALLOWABLE_PlANTS}}">{{vari[0].SAP_ALLOWABLE_PlANTS}}</label>
+                                    <input type="text" style="text-align:left;" [disabled]="screenIsViewOnly || domain.disableAgent" (ngModelChange)="valueChanged()" class="form-control" [(ngModel)]="interfaceAgentOptionsData.workCenterAllowablePlants" name="none" autocomplete="off">
+                                </div>
+                            </div>
+                            <span class="help-block">{{vari[0].SEPARATE_WITH_SEMICOLON_IE_M1P1}}</span>
+                        </div>
+                    </fieldset>
+                </div>
+            </div>
+        </div>
+        <div *ngIf="queryData.agentType == 'Contract'">
+            <div class="row margin-btn-rows">
+                <div class="col-md-8">
+                    <fieldset class="scheduler-border">
+                        <legend class="scheduler-border" attr.title="{{vari[0].PROJECT}}">{{vari[0].PROJECT}}</legend>
+                        <div>
+                            <div class="row margin-btn-rows">
+                                <div class="col-md-6" style="text-align:left;">
+                                    <label class="wrap-lablel" attr.title="{{vari[0].AGENT_SERVICE_NAME}}">{{vari[0].AGENT_SERVICE_NAME}}</label>
+                                    <input type="text" style="text-align:left;" [disabled]="screenIsViewOnly || domain.disableAgent" (ngModelChange)="valueChanged()" class="form-control" [(ngModel)]="interfaceAgentOptionsData.sapAgentServiceNames.project" name="none" autocomplete="off">
+                                </div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="row margin-btn-rows">
+                                <div class="col-md-6" style="text-align:left;">
+                                    <label class="wrap-lablel" attr.title="{{vari[0].SAP_ALLOWABLE_PlANTS}}">{{vari[0].SAP_ALLOWABLE_PlANTS}}</label>
+                                    <input type="text" style="text-align:left;" [disabled]="screenIsViewOnly || domain.disableAgent" (ngModelChange)="valueChanged()" class="form-control" [(ngModel)]="interfaceAgentOptionsData.projectAllowablePlants" name="none" autocomplete="off">
+                                </div>
+                            </div>
+                            <span class="help-block">{{vari[0].SEPARATE_WITH_SEMICOLON_IE_M1P1}}</span>
+                        </div>
+                    </fieldset>
+                </div>
+            </div>
+        </div>
+        <div *ngIf="queryData.agentType == 'Receiver'">
+            <div class="row margin-btn-rows">
+                <div class="col-md-8">
+                    <fieldset class="scheduler-border">
+                        <legend class="scheduler-border" attr.title="{{vari[0].RECEIVER}}">{{vari[0].RECEIVER}}</legend>
+                        <div>
+                            <div class="row margin-btn-rows">
+                                <div class="col-md-6" style="text-align:left;">
+                                    <label class="wrap-lablel" attr.title="{{vari[0].AGENT_SERVICE_NAME}}">{{vari[0].AGENT_SERVICE_NAME}}</label>
+                                    <input type="text" style="text-align:left;" [disabled]="screenIsViewOnly || domain.disableAgent" (ngModelChange)="valueChanged()" class="form-control" [(ngModel)]="interfaceAgentOptionsData.sapAgentServiceNames.receiver" name="none" autocomplete="off">
+                                </div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="row margin-btn-rows">
+                                <div class="col-md-6" style="text-align:left;">
+                                    <label class="wrap-lablel" attr.title="{{vari[0].SAP_ALLOWABLE_PlANTS}}">{{vari[0].SAP_ALLOWABLE_PlANTS}}</label>
+                                    <input type="text" style="text-align:left;" [disabled]="screenIsViewOnly || domain.disableAgent" (ngModelChange)="valueChanged()" class="form-control" [(ngModel)]="interfaceAgentOptionsData.receiverAllowablePlants" name="none" autocomplete="off">
+                                </div>
+                            </div>
+                            <span class="help-block">{{vari[0].SEPARATE_WITH_SEMICOLON_IE_M1P1}}</span>
+                        </div>
+                        <div>
+                            <div class="row margin-btn-rows">
+                                <div class="col-md-6" style="text-align:left;">
+                                    <label class="wrap-lablel" attr.title="{{vari[0].SAP_MOVEMENT_TYPE}}">{{vari[0].SAP_MOVEMENT_TYPE}}</label>
+                                    <input type="text" style="text-align:left;" [disabled]="screenIsViewOnly || domain.disableAgent" (ngModelChange)="valueChanged()" class="form-control" [(ngModel)]="interfaceAgentOptionsData.receiverAllowableMovementTypes" name="none" autocomplete="off">
+                                </div>
+                            </div>
+                            <span class="help-block">{{vari[0].SAP_MOVEMENT_TYPE_HINT}}</span>
+                        </div>
+                    </fieldset>
+                </div>
+            </div>
+        </div>
+        <div *ngIf="queryData.agentType == 'Inventory'">
+            <div class="row margin-btn-rows">
+                <div class="col-md-8">
+                    <fieldset class="scheduler-border">
+                        <legend class="scheduler-border" attr.title="{{vari[0].INVENTORY}}">{{vari[0].INVENTORY}}</legend>
+                        <div>
+                            <div class="row margin-btn-rows">
+                                <div class="col-md-6" style="text-align:left;">
+                                    <label class="wrap-lablel" attr.title="{{vari[0].AGENT_SERVICE_NAME}}">{{vari[0].AGENT_SERVICE_NAME}}</label>
+                                    <input type="text" style="text-align:left;" [disabled]="screenIsViewOnly || domain.disableAgent" (ngModelChange)="valueChanged()" class="form-control" [(ngModel)]="interfaceAgentOptionsData.sapAgentServiceNames.inventory" name="none" autocomplete="off">
+                                </div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="row margin-btn-rows">
+                                <div class="col-md-6" style="text-align:left;">
+                                    <label class="wrap-lablel" attr.title="{{vari[0].SAP_ALLOWABLE_PlANTS}}">{{vari[0].SAP_ALLOWABLE_PlANTS}}</label>
+                                    <input type="text" style="text-align:left;" [disabled]="screenIsViewOnly || domain.disableAgent" (ngModelChange)="valueChanged()" class="form-control" [(ngModel)]="interfaceAgentOptionsData.inventoryAllowablePlants" name="none" autocomplete="off">
+                                </div>
+                            </div>
+                            <span class="help-block">{{vari[0].SEPARATE_WITH_SEMICOLON_IE_M1P1}}</span>
+                        </div>
+                    </fieldset>
+                </div>
+            </div>
+        </div>
+        <div *ngIf="queryData.agentType == 'Routing'">
+            <div class="row margin-btn-rows">
+                <div class="col-md-8">
+                    <fieldset class="scheduler-border">
+                        <legend class="scheduler-border" attr.title="{{vari[0].ROUTING}}">{{vari[0].ROUTING}}</legend>
+                        <div>
+                            <div class="row margin-btn-rows">
+                                <div class="col-md-6" style="text-align:left;">
+                                    <label class="wrap-lablel" attr.title="{{vari[0].AGENT_SERVICE_NAME}}">{{vari[0].AGENT_SERVICE_NAME}}</label>
+                                    <input type="text" style="text-align:left;" [disabled]="screenIsViewOnly || domain.disableAgent" (ngModelChange)="valueChanged()" class="form-control" [(ngModel)]="interfaceAgentOptionsData.sapAgentServiceNames.routing" name="none" autocomplete="off">
+                                </div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="row margin-btn-rows">
+                                <div class="col-md-6" style="text-align:left;">
+                                    <label class="wrap-lablel" attr.title="{{vari[0].SAP_ALLOWABLE_PlANTS}}">{{vari[0].SAP_ALLOWABLE_PlANTS}}</label>
+                                    <input type="text" style="text-align:left;" [disabled]="screenIsViewOnly || domain.disableAgent" (ngModelChange)="valueChanged()" class="form-control" [(ngModel)]="interfaceAgentOptionsData.routingAllowablePlants" name="none" autocomplete="off">
+                                </div>
+                            </div>
+                            <span class="help-block">{{vari[0].SEPARATE_WITH_SEMICOLON_IE_M1P1}}</span>
+                        </div>
+                    </fieldset>
+                </div>
+            </div>
+        </div>
+        <div *ngIf="queryData.agentType == 'WorkOrder'">
+            <div class="row margin-btn-rows">
+                <div class="col-md-8">
+                    <fieldset class="scheduler-border">
+                        <legend class="scheduler-border" attr.title="{{vari[0].WORK_ORDER}}">{{vari[0].WORK_ORDER}}</legend>
+                        <div>
+                            <div class="row margin-btn-rows">
+                                <div class="col-md-6" style="text-align:left;">
+                                    <label class="wrap-lablel" attr.title="{{vari[0].AGENT_SERVICE_NAME}}">{{vari[0].AGENT_SERVICE_NAME}}</label>
+                                    <input type="text" style="text-align:left;" [disabled]="screenIsViewOnly || domain.disableAgent" (ngModelChange)="valueChanged()" class="form-control" [(ngModel)]="interfaceAgentOptionsData.sapAgentServiceNames.workOrder" name="none" autocomplete="off">
+                                </div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="row margin-btn-rows">
+                                <div class="col-md-6" style="text-align:left;">
+                                    <label class="wrap-lablel" attr.title="{{vari[0].SAP_ALLOWABLE_PlANTS}}">{{vari[0].SAP_ALLOWABLE_PlANTS}}</label>
+                                    <input type="text" style="text-align:left;" [disabled]="screenIsViewOnly || domain.disableAgent" (ngModelChange)="valueChanged()" class="form-control" [(ngModel)]="interfaceAgentOptionsData.workOrderAllowablePlants" name="none" autocomplete="off">
+                                </div>
+                            </div>
+                            <span class="help-block">{{vari[0].SEPARATE_WITH_SEMICOLON_IE_M1P1}}</span>
+                        </div>
+                        <div>
+                            <div class="row margin-btn-rows">
+                                <div class="col-md-6" style="text-align:left;">
+                                    <label class="wrap-lablel" attr.title="{{vari[0].SAP_ALLOWABLE_ORDER_TYPES}}">{{vari[0].SAP_ALLOWABLE_ORDER_TYPES}}</label>
+                                    <input type="text" style="text-align:left;" [disabled]="screenIsViewOnly || domain.disableAgent" (ngModelChange)="valueChanged()" class="form-control" [(ngModel)]="interfaceAgentOptionsData.workOrderOrderTypes" name="none" autocomplete="off">
+                                </div>
+                            </div>
+                            <span class="help-block">{{vari[0].SEPARATE_WITH_SEMICOLON_IE_M1P1}}</span>
+                        </div>
+                    </fieldset>
+                </div>
+            </div>
+            <div class="row margin-btn-rows">
+                <div class="col-md-12">
+                    <fieldset class="scheduler-border">
+                        <legend class="scheduler-border" attr.title="{{vari[0].WORK_ORDER_SUB_AGENTS}}">{{vari[0].WORK_ORDER_SUB_AGENTS}}</legend>
+                        <div class="col-md-3" style="text-align:right">
+                            <label class="wrap-lablel" attr.title="{{vari[0].WO_PICK_LIST}}">
+                                {{vari[0].WO_PICK_LIST}}
+                                <input type="checkbox" (ngModelChange)="valueChanged()" [disabled]="screenIsViewOnly || domain.disableAgent" [(ngModel)]="interfaceAgentOptionsData.ActivateWorkOrderPickList">
+                            </label>
+                        </div>
+                        <div class="col-md-3" style="text-align:right">
+                            <label class="wrap-lablel" attr.title="{{vari[0].WO_BOM}}">
+                                {{vari[0].WO_BOM}}
+                                <input type="checkbox" (ngModelChange)="valueChanged()" [disabled]="screenIsViewOnly || domain.disableAgent" [(ngModel)]="interfaceAgentOptionsData.ActivateWOBOM">
+                            </label>
+                        </div>
+                        <div class="col-md-3" style="text-align:right">
+                            <label class="wrap-lablel" attr.title="{{vari[0].WO_ROUTING}}">
+                                {{vari[0].WO_ROUTING}}
+                                <input type="checkbox" (ngModelChange)="valueChanged()" [disabled]="screenIsViewOnly || domain.disableAgent" [(ngModel)]="interfaceAgentOptionsData.ActivateWORouting">
+                            </label>
+                        </div>
+                        <div class="col-md-3" style="text-align:right">
+                            <label class="wrap-lablel" attr.title="{{vari[0].WO_CUSTOMER}}">
+                                {{vari[0].WO_CUSTOMER}}
+                                <input type="checkbox" (ngModelChange)="valueChanged()" [disabled]="screenIsViewOnly || domain.disableAgent" [(ngModel)]="interfaceAgentOptionsData.ActivateWOCustomer">
+                            </label>
+                        </div>
+                    </fieldset>
+                </div>
+            </div>
+        </div>
+        <div *ngIf="queryData.agentType == 'Commodity'">
+            <div class="row margin-btn-rows">
+                <div class="col-md-8">
+                    <fieldset class="scheduler-border">
+                        <legend class="scheduler-border" attr.title="{{vari[0].COMMODITY}}">{{vari[0].COMMODITY}}</legend>
+                        <div>
+                            <div class="row margin-btn-rows">
+                                <div class="col-md-6" style="text-align:left;">
+                                    <label class="wrap-lablel" attr.title="{{vari[0].AGENT_SERVICE_NAME}}">{{vari[0].AGENT_SERVICE_NAME}}</label>
+                                    <input type="text" style="text-align:left;" [disabled]="screenIsViewOnly || domain.disableAgent" (ngModelChange)="valueChanged()" class="form-control" [(ngModel)]="interfaceAgentOptionsData.sapAgentServiceNames.commodity" name="none" autocomplete="off">
+                                </div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="row margin-btn-rows">
+                                <div class="col-md-6" style="text-align:left;">
+                                    <label class="wrap-lablel" attr.title="{{vari[0].LANGUAGE}}">{{vari[0].LANGUAGE}}</label>
+                                    <input type="text" style="text-align:left;" [disabled]="screenIsViewOnly || domain.disableAgent" (ngModelChange)="valueChanged()" class="form-control" [(ngModel)]="interfaceAgentOptionsData.commodityLanguage" name="none" autocomplete="off">
+                                </div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="row margin-btn-rows">
+                                <div class="col-md-6" style="text-align:left;">
+                                    <label class="wrap-lablel" attr.title="{{vari[0].SAP_ALLOWABLE_MATERIAL}}">{{vari[0].SAP_ALLOWABLE_MATERIAL}}</label>
+                                    <input type="text" style="text-align:left;" [disabled]="screenIsViewOnly || domain.disableAgent" (ngModelChange)="valueChanged()" class="form-control" [(ngModel)]="interfaceAgentOptionsData.commodityAllowableMaterials" name="none" autocomplete="off">
+                                </div>
+                            </div>
+                            <span class="help-block">{{vari[0].SEPARATE_WITH_SEMICOLON_IE_M1P1}}</span>
+                        </div>
+                    </fieldset>
+                </div>
+            </div>
+        </div>
+        <div *ngIf="queryData.agentType == 'Personnel'">
+            <div class="row margin-btn-rows">
+                <div class="col-md-8">
+                    <fieldset class="scheduler-border">
+                        <legend class="scheduler-border" attr.title="{{vari[0].PERSONNEL}}">{{vari[0].Personnel}}</legend>
+                        <div>
+                            <div class="row margin-btn-rows">
+                                <div class="col-md-6" style="text-align:left;">
+                                    <label class="wrap-lablel" attr.title="{{vari[0].AGENT_SERVICE_NAME}}">{{vari[0].AGENT_SERVICE_NAME}}</label>
+                                    <input type="text" style="text-align:left;" [disabled]="screenIsViewOnly || domain.disableAgent" (ngModelChange)="valueChanged()" class="form-control" [(ngModel)]="interfaceAgentOptionsData.sapAgentServiceNames.personnel" name="none" autocomplete="off">
+                                </div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="row margin-btn-rows">
+                                <div class="col-md-6" style="text-align:left;">
+                                    <label class="wrap-lablel" attr.title="{{vari[0].SAP_ALLOWABLE_PERSONNEL_TYPE}}">{{vari[0].SAP_ALLOWABLE_PERSONNEL_TYPE}}</label>
+                                    <input type="text" style="text-align:left;" [disabled]="screenIsViewOnly || domain.disableAgent" (ngModelChange)="valueChanged()" class="form-control" [(ngModel)]="interfaceAgentOptionsData.allowablePersonnelType" name="none" autocomplete="off">
+                                </div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="row margin-btn-rows">
+                                <div class="col-md-6" style="text-align:left;">
+                                    <label class="wrap-lablel" attr.title="{{vari[0].SAP_ALLOWABLE_PERSONNEL_NUMBER}}">{{vari[0].SAP_ALLOWABLE_PERSONNEL_NUMBER}}</label>
+                                    <input type="text" style="text-align:left;" [disabled]="screenIsViewOnly || domain.disableAgent" (ngModelChange)="valueChanged()" class="form-control" [(ngModel)]="interfaceAgentOptionsData.allowAblePersonnelNumber" name="none" autocomplete="off">
+                                </div>
+                            </div>
+                            <span class="help-block">{{vari[0].SEPARATE_WITH_SEMICOLON_IE_M1P1}}</span>
+                        </div>
+                    </fieldset>
+                </div>
+            </div>
+        </div>
+        <div *ngIf="queryData.agentType == 'RepairOrder'">
+            <div class="row margin-btn-rows">
+                <div class="col-md-8">
+                    <fieldset class="scheduler-border">
+                        <legend class="scheduler-border" attr.title="{{vari[0].WORK_ORDER}}">{{vari[0].WORK_ORDER}}</legend>
+                        <div>
+                            <div class="row margin-btn-rows">
+                                <div class="col-md-6" style="text-align:left;">
+                                    <label class="wrap-lablel" attr.title="{{vari[0].AGENT_SERVICE_NAME}}">{{vari[0].AGENT_SERVICE_NAME}}</label>
+                                    <input type="text" style="text-align:left;" [disabled]="screenIsViewOnly || domain.disableAgent" (ngModelChange)="valueChanged()" class="form-control" [(ngModel)]="interfaceAgentOptionsData.sapAgentServiceNames.repairOrder" name="none" autocomplete="off">
+                                </div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="row margin-btn-rows">
+                                <div class="col-md-6" style="text-align:left;">
+                                    <label class="wrap-lablel" attr.title="{{vari[0].SAP_ALLOWABLE_PlANTS}}">{{vari[0].SAP_ALLOWABLE_PlANTS}}</label>
+                                    <input type="text" style="text-align:left;" [disabled]="screenIsViewOnly || domain.disableAgent" (ngModelChange)="valueChanged()" class="form-control" [(ngModel)]="interfaceAgentOptionsData.repairOrderAllowablePlants" name="none" autocomplete="off">
+                                </div>
+                            </div>
+                            <span class="help-block">{{vari[0].SEPARATE_WITH_SEMICOLON_IE_M1P1}}</span>
+                        </div>
+                        <div>
+                            <div class="row margin-btn-rows">
+                                <div class="col-md-6" style="text-align:left;">
+                                    <label class="wrap-lablel" attr.title="{{vari[0].SAP_ALLOWABLE_ORDER_TYPES}}">{{vari[0].SAP_ALLOWABLE_ORDER_TYPES}}</label>
+                                    <input type="text" style="text-align:left;" [disabled]="screenIsViewOnly || domain.disableAgent" (ngModelChange)="valueChanged()" class="form-control" [(ngModel)]="interfaceAgentOptionsData.repairOrderOrderTypes" name="none" autocomplete="off">
+                                </div>
+                            </div>
+                            <span class="help-block">{{vari[0].SEPARATE_WITH_SEMICOLON_IE_M1P1}}</span>
+                        </div>
+                    </fieldset>
+                </div>
+            </div>
+        </div>
+        <div *ngIf="queryData.agentType == 'ReceiverOut'">
+            <div class="row margin-btn-rows">
+                <div class="col-md-8">
+                    <fieldset class="scheduler-border">
+                        <legend class="scheduler-border" attr.title="{{vari[0].RECEIVER_OUT}}">{{vari[0].RECEIVER_OUT}}</legend>
+                        <div>
+                            <div class="row margin-btn-rows">
+                                <div class="col-md-6" style="text-align:left;">
+                                    <label class="wrap-lablel" attr.title="{{vari[0].AGENT_SERVICE_NAME}}">{{vari[0].AGENT_SERVICE_NAME}}</label>
+                                    <input type="text" style="text-align:left;" [disabled]="screenIsViewOnly || domain.disableAgent" (ngModelChange)="valueChanged()" class="form-control" [(ngModel)]="interfaceAgentOptionsData.sapAgentServiceNames.receiverOut" name="none" autocomplete="off">
+                                </div>
+                            </div>
+                        </div>
+                    </fieldset>
+                </div>
+            </div>
+        </div>
+        <div *ngIf="queryData.agentType == 'MaterialTransactions'">
+            <div class="row margin-btn-rows">
+                <div class="col-md-8">
+                    <fieldset class="scheduler-border">
+                        <legend class="scheduler-border" attr.title="{{vari[0].MATERIAL_TRANSACTION}}">{{vari[0].MATERIAL_TRANSACTION}}</legend>
+                        <div>
+                            <div class="row margin-btn-rows">
+                                <div class="col-md-6" style="text-align:left;">
+                                    <label class="wrap-lablel" attr.title="{{vari[0].AGENT_SERVICE_NAME}}">{{vari[0].AGENT_SERVICE_NAME}}</label>
+                                    <input type="text" style="text-align:left;" [disabled]="screenIsViewOnly || domain.disableAgent" (ngModelChange)="valueChanged()" class="form-control" [(ngModel)]="interfaceAgentOptionsData.sapAgentServiceNames.materialTransaction" name="none" autocomplete="off">
+                                </div>
+                            </div>
+                        </div>
+                    </fieldset>
+                </div>
+            </div>
+        </div>
+        <div *ngIf="queryData.agentType == 'Operation'">
+            <div class="row margin-btn-rows">
+                <div class="col-md-8">
+                    <fieldset class="scheduler-border">
+                        <legend class="scheduler-border" attr.title="{{vari[0].OPERATION}}">{{vari[0].OPERATION}}</legend>
+                        <div>
+                            <div class="row margin-btn-rows">
+                                <div class="col-md-6" style="text-align:left;">
+                                    <label class="wrap-lablel" attr.title="{{vari[0].AGENT_SERVICE_NAME}}">{{vari[0].AGENT_SERVICE_NAME}}</label>
+                                    <input type="text" style="text-align:left;" [disabled]="screenIsViewOnly || domain.disableAgent" (ngModelChange)="valueChanged()" class="form-control" [(ngModel)]="interfaceAgentOptionsData.sapAgentServiceNames.operationOut" name="none" autocomplete="off">
+                                </div>
+                            </div>
+                        </div>
+                    </fieldset>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<tip-notification-template-find-form [lang]="vari[0]" [moduleType]="'INT_WO_ROUTE'" (onOkClicked)="notificationTemplateGridClickOK($event)"></tip-notification-template-find-form> 
+
+
+<ng-template #SNAssignOperationViewTemplate let-options="options">
+    <div>
+        <dx-radio-group [items]="radioItems" [value]="options.data.SNAssignOperation == 'A' ? 'A' : 'U'"
+         [readOnly]="false" valueExpr="id" displayExpr="text"  layout="horizontal"></dx-radio-group>
+    </div>
+</ng-template>
+
+<ng-template #SNAssignOperationEditemplate let-options="options">
+    <div>
+        <dx-radio-group [items]="radioItems" (onValueChanged)="radioGroupValueChanged($event, options)" [value]="options.data.SNAssignOperation == 'A' ? 'A' : 'U'"
+         [readOnly]="false" valueExpr="id" displayExpr="text" layout="horizontal"></dx-radio-group>
+    </div>
+</ng-template>
+
+
+<!-- <ng-template #testNameViewTemplate let-options="options">
+    <div class="cell-findform-editbox">
+        {{options.value}}
+    </div>
+</ng-template> -->

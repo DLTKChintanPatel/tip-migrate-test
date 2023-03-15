@@ -37,6 +37,7 @@
     (onCellPrepared)="gridConfig.onCellPrepared && gridConfig.onCellPrepared($event)"
     (onRowValidating)="gridConfig.onRowValidating && gridConfig.onRowValidating($event)"
     (onDisposing)="gridConfig.onDisposing && gridConfig.onDisposing($event)"
+    (onEditCanceled)="gridConfig.onEditCanceled && gridConfig.onEditCanceled($event)"
     >
 
     <dxo-column-chooser *ngIf="gridConfig.columnChooser" [enabled]="gridConfig.columnChooser.enabled"
@@ -44,7 +45,8 @@
         [mode]="gridConfig.columnChooser.mode" [emptyPanelText]="gridConfig.columnChooser.emptyPanelText">
     </dxo-column-chooser>
 
-    <dxo-editing *ngIf="gridConfig.editing" [mode]="gridConfig.editing.mode" [allowUpdating]="gridConfig.editing.allowUpdating">
+    <dxo-editing *ngIf="gridConfig.editing" [mode]="gridConfig.editing.mode" [allowUpdating]="gridConfig.editing.allowUpdating" 
+    [allowDeleting]="gridConfig.editing.allowDeleting" [allowAdding]="gridConfig.editing.allowAdding">
     </dxo-editing>
 
     <dxo-export *ngIf="gridConfig.columnChooser" [enabled]="gridConfig.export.enabled"

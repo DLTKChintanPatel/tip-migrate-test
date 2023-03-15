@@ -1,16 +1,19 @@
 import { Component, OnInit, OnDestroy, ViewChild } from "@angular/core";
 import lodash from "lodash";
+import { AppEvent } from "src/sm_client/app/appEvent/event.class";
+import { ActiveDirectoryAndDatabaseFieldMap } from "src/sm_client/app/common/dataservice/domain/activeDirectoryAndDatabaseFieldMap.model";
 import { ActiveDirectoryConnectionTestReqDTO } from "src/sm_client/app/common/dataservice/dto/activeDirectoryConnectionTestReqDTO.model";
 import { ActiveDirectoryStgTableMapReqDTO } from "src/sm_client/app/common/dataservice/dto/activeDirectoryStgTableMapReqDTO.model";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import { dateToFrmtDate } from "src/sm_client/app/utils/dateUtils";
+import { dateToFrmtDate, dateToFrmtDateYyyyMmDd } from "src/sm_client/app/utils/dateUtils";
 import { isNullOrEmptyString, objectIsEmpty } from "src/sm_client/app/utils/objectUtils";
+import { BusinessUnitDTOExt } from "../../accessControl/businessUnitSetup/businessUnitSetup.domain";
 import { GRID_CONTAINERS_GENERIC_NAMES } from "../../common/enums-angular";
 import { NotificationTemplateFindFormComponent } from "../../common/findFormAngular/notificationTemplateFindForm/notificationTemplateFindForm.component";
 import { GridComponent } from "../../tipBasicComponents/grid/grid.component";
 import { TipGridConfig } from "../../tipBasicComponents/grid/grid.types";
-import { ConfigurationInterfaceDomain } from "../configurationInterface.domain";
+import { ConfigurationInterfaceDomain, ExtAgentInfoDTO } from "../configurationInterface.domain";
 import { ConfigurationInterfaceService } from "../configurationInterface.service";
 import { ConfigurationInterfaceCommonController } from "../configurationInterfaceCommon.controller";
 import { OptionsService } from "./options.service";
@@ -26,10 +29,10 @@ export class OptionsComponent extends ConfigurationInterfaceCommonController imp
     queryData: any;
     interfaceAgentOptionsData: any;
     outboundAgentOptionsData: any;
-    currentBuRecord: any;
-    mutateCurrentBuRecord: any;
-    inboundOptionsDataKey: any;
-    outboundOptionsDataKey: any;
+    currentBuRecord: BusinessUnitDTOExt;
+    mutateCurrentBuRecord: BusinessUnitDTOExt;
+    inboundOptionsDataKey: string;
+    outboundOptionsDataKey: string;
     gridAgentWipOperationContainer: string;
     sapVendorGridContainer: string;
     activeDirectoryAgentDBMappingGridGenName: string;
@@ -37,17 +40,18 @@ export class OptionsComponent extends ConfigurationInterfaceCommonController imp
     updateSendComplete: boolean;
     gridAgentWipOperationConfig: TipGridConfig<any>;
     sapVendorGridConfig: TipGridConfig<any>;
-    activeDirectoryAgentDBMappingGridConfig: TipGridConfig<any>;
-    isOra: any;
-    StartDateForOra: Date;
-    isDeltek: any;
+    activeDirectoryAgentDBMappingGridConfig: TipGridConfig<ActiveDirectoryAndDatabaseFieldMap>;
+    isOra: boolean;
+    StartDateForOra:  Date;
+    isDeltek: boolean;
     StartDateForDeltek: Date;
     origReceverOutTransactionOption: any;
     sapVendorOptionAdd: boolean;
     interfaceServer: string[];
     sapVendorOptionEdit: boolean;
-    sapVendorOptionEditIndex: any;
+    sapVendorOptionEditIndex: number;
     activeDirectoryAttributesList: string[];
+    radioItems: {id: string, text: string}[];
 
     @ViewChild(GridComponent) gridAgentWipOperation: GridComponent;
     @ViewChild(GridComponent) sapVendorGrid: GridComponent;
@@ -67,7 +71,7 @@ export class OptionsComponent extends ConfigurationInterfaceCommonController imp
         super.onInit();
         this.onConstructor();
         this.subscribeToEventQueueService(this.domain, 'OPTIONS', (data) => {
-            this.queryData = data;
+            this.queryData = data as ExtAgentInfoDTO;
         });
         this.subscribeToEventQueueService(this.domain, 'CANCEL_CONFIGURATION_INTERFACE_CHANGES', () => {
             this.interfaceAgentOptionsData = lodash.cloneDeep(this.queryData.interfaceOptions[this.inboundOptionsDataKey]);
@@ -88,14 +92,23 @@ export class OptionsComponent extends ConfigurationInterfaceCommonController imp
       
         this.userData = this.dataService.getUser().getUserData();
         this.queryData = {};
-        this.interfaceAgentOptionsData = {};
+        this.interfaceAgentOptionsData = {
+            ActiveDirectoryConfigurationObj: {}
+        };
         this.outboundAgentOptionsData = {};
         this.gridAgentWipOperationContainer = GRID_CONTAINERS_GENERIC_NAMES.GRID_AGENT_WIP_OPERATION_CONTAINER;
         this.sapVendorGridContainer = GRID_CONTAINERS_GENERIC_NAMES.GRID_AGENT_SAP_VENDOR_CONTAINER;
         this.activeDirectoryAgentDBMappingGridGenName = GRID_CONTAINERS_GENERIC_NAMES.ACTIVE_DIR_AND_AGENT_DB_FIELD_MAP_GRID_GENERIC_NAME;
         this.activeDirectoryAgentDBMappingGridContainer = GRID_CONTAINERS_GENERIC_NAMES.ACTIVE_DIR_AND_AGENT_DB_FIELD_MAP_GRID_CONTAITER;
         this.updateSendComplete = false;
-        //this.getActiveRecords();
+        this.radioItems = [ {
+                            "text": this.vari[0].ASSIGN,
+                            "id":   'A'
+                        }, {
+                            "text": this.vari[0].UNASSIGN,
+                            "id":   'U'
+                        } ],
+        this.getActiveRecords();
         let stateParams = this.tipSharedService.uiRouter.globals.params;
         if (stateParams) { 
             this.queryData = lodash.get(stateParams, "agentData", {});
@@ -105,6 +118,7 @@ export class OptionsComponent extends ConfigurationInterfaceCommonController imp
             this.outboundOptionsDataKey = 'TQAToOracleOptions.Data';
             this.isOra = false;
             this.isDeltek = false;
+            console.log(this.queryData);
             if (!objectIsEmpty(this.queryData)) {
                 switch (this.queryData.mrpType) {
                     case 'ORACLE':
@@ -150,7 +164,9 @@ export class OptionsComponent extends ConfigurationInterfaceCommonController imp
                 }
 
             }
-           
+           if(!this.interfaceAgentOptionsData.ActiveDirectoryConfigurationObj) {
+            this.interfaceAgentOptionsData.ActiveDirectoryConfigurationObj = {};
+           }
 
             this.formatPropertiesForUI();
         }
@@ -427,9 +443,9 @@ export class OptionsComponent extends ConfigurationInterfaceCommonController imp
             this.domain.recordEdited = true;
             this.clearSAPVendorOptionFlags();
         };
-        // gridConfig.onEditCanceled = (e) => {
-        //     this.clearSAPVendorOptionFlags();
-        // }; to do
+        gridConfig.onEditCanceled = (e) => {
+            this.clearSAPVendorOptionFlags();
+        }
         gridConfig.onInitNewRow = (e) => {
             this.sapVendorOptionAdd = true;
         };
@@ -552,4 +568,11 @@ export class OptionsComponent extends ConfigurationInterfaceCommonController imp
     keypressOnReceiptDate(e) {
         e.preventDefault();
     }
+
+    radioGroupValueChanged(e, options) {
+        options.setValue(e.value);
+    }
+
+  
+
 }

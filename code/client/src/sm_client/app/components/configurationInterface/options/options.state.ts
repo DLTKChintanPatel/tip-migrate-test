@@ -5,10 +5,6 @@ export const optionsState : Ng2StateDeclaration = {
     name: 'app.configurationinterface.options',
     url: '/options',
     component: OptionsComponent,
-    params:   {
-        "listData":        null,
-        "agentData":       null,
-        "currentBuRecord": null
-    },
+   
 }
 

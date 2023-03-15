@@ -1,6 +1,7 @@
 import { Injectable } from "@angular/core";
 import { EventQueueService } from "../../appEvent/event.queue.service";
 import { AgentInfoDTO } from "../../common/dataservice/dto/agentInfoDTO.model";
+import { InterfaceProfileToBuDTO } from "../../common/dataservice/dto/interfaceProfileToBuDTO.model";
 
 
 @Injectable({
@@ -9,14 +10,12 @@ import { AgentInfoDTO } from "../../common/dataservice/dto/agentInfoDTO.model";
 export class ConfigurationInterfaceDomain extends EventQueueService<any,any> implements DomainInterface {
 
     active: boolean;
-    queryData: any;
-    securityGroupList: any;
     recordEdited: boolean;
     newRecord: boolean;
     saveDataDisable: boolean;
-    originalGridData: any[];
-    originalGridDataFromInterface: any;
-    currentSelectedAgent: any;
+    originalGridData: ExtAgentInfoDTO[];
+    originalGridDataFromInterface: InterfaceProfileToBuDTO;
+    currentSelectedAgent: ExtAgentInfoDTO;
     currentSelectedRecord: any;
     currentScreenName: string;
     runOnceEnabled: boolean;
@@ -41,8 +40,6 @@ export class ConfigurationInterfaceDomain extends EventQueueService<any,any> imp
 
     clear() {
         this.active = true;
-        this.queryData = {};
-        this.securityGroupList = [];
         this.recordEdited = false;
         this.newRecord = false;
         this.saveDataDisable = true;
@@ -56,3 +53,8 @@ export class ConfigurationInterfaceDomain extends EventQueueService<any,any> imp
         this.disableAgent = false;
     }
 } 
+
+
+export interface ExtAgentInfoDTO extends AgentInfoDTO {
+    agentStatusValue?: string
+}

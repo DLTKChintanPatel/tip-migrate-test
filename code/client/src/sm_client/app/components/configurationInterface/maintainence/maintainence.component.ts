@@ -1,8 +1,6 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from "@angular/core";
-import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { MaintainenceService } from "../../accessControl/businessUnitSetup/businessUnitCronSchedular/businessUnitLaborDataSync/maintainence/maintainence.service";
-import { LoginIdFindFormComponent, LoginIdFindFormEvent } from "../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component";
 import { GridComponent } from "../../tipBasicComponents/grid/grid.component";
 import { ConfigurationInterfaceDomain } from "../configurationInterface.domain";
 import { ConfigurationInterfaceService } from "../configurationInterface.service";
@@ -17,6 +15,9 @@ import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
 import { GetAgentMaintenanceGridDataRequestDTO } from "src/sm_client/app/common/dataservice/dto/getAgentMaintenanceGridDataRequestDTO.model";
 import { SaveAgentGridMaintenanceDataRequestDTO } from "src/sm_client/app/common/dataservice/dto/saveAgentGridMaintenanceDataRequestDTO.model";
 import { TipGridConfig } from "../../tipBasicComponents/grid/grid.types";
+import { AgentInfoDTO } from "src/sm_client/app/common/dataservice/dto/agentInfoDTO.model";
+import dxDataGrid from "devextreme/ui/data_grid";
+import { GetAgentMaintenanceGridGenericDataDTO } from "src/sm_client/app/common/dataservice/dto/getAgentMaintenanceGridGenericDataDTO.model";
 
 @Component({
     selector: 'maintainence',
@@ -24,7 +25,7 @@ import { TipGridConfig } from "../../tipBasicComponents/grid/grid.types";
 })
 export class MaintainenceComponent extends ConfigurationInterfaceCommonController implements OnInit, AfterViewInit, OnDestroy {
     
-    queryData: any;
+    queryData: AgentInfoDTO;
     interfaceServer: string[];
     maintainencedTypes: string[];
     daysList: string[];
@@ -51,12 +52,7 @@ export class MaintainenceComponent extends ConfigurationInterfaceCommonControlle
 
     @ViewChildren("maintainenceGrid") gridComponents: QueryList<GridComponent>;
 
-    loginIdFindForm = new LazyLoadedChildHelper<LoginIdFindFormComponent>();
-    @ViewChild(LoginIdFindFormComponent) set loginIdFindFormInit(element: LoginIdFindFormComponent) {
-        this.loginIdFindForm.componentSetter(element);
-    }
     
-
       
     constructor(private maintainenceService: MaintainenceService, public domain: ConfigurationInterfaceDomain,
         tipSharedService: TipSharedService, configurationInterfaceService: ConfigurationInterfaceService) {
@@ -69,7 +65,7 @@ export class MaintainenceComponent extends ConfigurationInterfaceCommonControlle
         this.onConstructor();
 
         this.subscribeToEventQueueService(this.domain, 'maintainence', (data) => {
-            this.queryData = data;
+            this.queryData = data as AgentInfoDTO;
         });
 
         this.subscribeToEventQueueService(this.domain, 'SAVE_CONFIGURATION_INTERFACE_CHANGES', () => {
@@ -137,20 +133,9 @@ export class MaintainenceComponent extends ConfigurationInterfaceCommonControlle
     getActiveRecords() {
         this.getServerInfo();
     }
-    lookupAssignedTo() {
-      
-        this.loginIdFindForm.loadComponent().then(element => {
-            element.showFindForm();
-        })
-    }
-    loginIdFindFormGridClickOK(rows: LoginIdFindFormEvent) {
-     
-        this.queryData.loginId = rows[0].loginId;
-    }
 
-    maintainencedTypesShowhide(value) {
-        console.log(this.queryData.maintainencedType);
-    }
+
+  
 
     getServerInfo() {
         this.maintainenceService.getAgentServers().subscribe(data => {
@@ -204,7 +189,7 @@ export class MaintainenceComponent extends ConfigurationInterfaceCommonControlle
                                 }
                                 columnJson.headerFilter = {
                                     "dataSource": {
-                                        "load": function () {
+                                        "load": () => {
                                             let uniquePriorities = [ ...new Set(this.agentMaintenanceGrid[this.agentGrids[i].grid].map(row => row[column.columnName])) ];
                                             let result = [];
                                             uniquePriorities.forEach((uniquePriority: any) => {
@@ -231,7 +216,7 @@ export class MaintainenceComponent extends ConfigurationInterfaceCommonControlle
         });
     }
 
-    getGridMaintenanceConfig(columns, agent) {
+    getGridMaintenanceConfig(columns: any, agent: string) {
 
         let gridConfig = GridComponent.getGridDefaultConfig(agent);
         gridConfig.columns = columns;
@@ -270,22 +255,25 @@ export class MaintainenceComponent extends ConfigurationInterfaceCommonControlle
         };
 
         gridConfig.onCellClick = ( e ) => {
-            if (this.editedGridRows[agent] != null) {
-                // e.cancel = true; to do
-                if (this.editedGridRows[agent] !== e.rowIndex) {
+            if (this.editedGridRows.get(agent) != null) {
+                
+                if (this.editedGridRows.get(agent) !== e.rowIndex) {
                     e.component.selectRowsByIndexes( this.editedGridRows[agent] );
                     let message = this.vari[0].PLEASE_SAVE_OR_CANCEL_ROW_CHANGES_FOR_HOST_RECORD;
                     this.tipSharedService.messageDialogBoxAngularService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 }
+            } else {
+                e.component.selectRowsByIndexes([e.rowIndex]);
             }
         };
 
         gridConfig.onEditingStart = ( e ) => {
             $log.info( 'onEditingStart', e );
             let index = this.agentMaintenanceGrid[agent].indexOf(e.data);
-            if (this.editedGridRows[agent] != null && this.editedGridRows[agent] != index) {
+            let editedIndex = this.editedGridRows.get(agent);
+            if (editedIndex != null && editedIndex != index) {
                 e.cancel = true;
-                e.component.selectRowsByIndexes( this.editedGridRows[agent] );
+                e.component.selectRowsByIndexes( [editedIndex] );
             }
         };
 
@@ -298,9 +286,9 @@ export class MaintainenceComponent extends ConfigurationInterfaceCommonControlle
                 if (!columnChooserView._popupContainer) {
                     columnChooserView._initializePopupContainer();
                     columnChooserView.render();
-                    columnChooserView._popupContainer.on("shown", function (f) {
+                    columnChooserView._popupContainer.on("shown",  (f) => {
                         console.info('colum chooser open event');
-                        this.initDragging(e.component, this);
+                        this.initDragging(e.component);
                     });
                 } else {
                     this.initDragging(e.component);
@@ -870,7 +858,7 @@ export class MaintainenceComponent extends ConfigurationInterfaceCommonControlle
         }
     }
 
-    saveAgentGridMaintenanceData(fromResend, fromPurge) {
+    saveAgentGridMaintenanceData(fromResend: boolean, fromPurge: boolean) {
         let toBeSavedOrUpdatedRows = [];
         let saveRequest: any = {};
         if (fromResend || fromPurge) {
@@ -1079,7 +1067,7 @@ export class MaintainenceComponent extends ConfigurationInterfaceCommonControlle
     cancelAgentGridMaintenanceEdits() {
         this.refreshGrids();
         this.domain.recordEdited = false;
-        this.editedGridRows = new Map();
+        this.editedGridRows.clear();
     }
 
     disableResendSelected() {
@@ -1146,7 +1134,7 @@ export class MaintainenceComponent extends ConfigurationInterfaceCommonControlle
         this.refreshGrids();
     }
 
-    getUpdatedRowsValidationResult(row) {
+    getUpdatedRowsValidationResult(row: any) {
         let validRStatus = [ 'A', 'E', 'C' ];
         let validTranStat = [ 'R', 'E', 'C' ];
         if (row.length <= 0) {
@@ -1174,7 +1162,7 @@ export class MaintainenceComponent extends ConfigurationInterfaceCommonControlle
         return null;
     }
 
-    initDragging(gridInstance) {
+    initDragging(gridInstance: dxDataGrid) {
         ($(".dx-treeview-node-container").find('.dx-treeview-node') as any).draggable({
             "cursor": "move",
             "helper": 'clone',
@@ -1197,7 +1185,7 @@ export class MaintainenceComponent extends ConfigurationInterfaceCommonControlle
             "hoverClass": 'column-chooser-drop-hover',
             "drop":    (event, ui) => {
                 gridInstance.beginUpdate();
-                let columnChooserView = gridInstance.getView("columnChooserView");
+                let columnChooserView = (gridInstance as any).getView("columnChooserView");
                 let visibleColumns = columnChooserView._columnsController._columns;
                 let draggingRowKey = this.getColumnIndex(visibleColumns, ui.draggable.data("itemId"));
                 let targetRowKey = this.getColumnIndex(visibleColumns, $(event.target).data("itemId"));
@@ -1220,7 +1208,7 @@ export class MaintainenceComponent extends ConfigurationInterfaceCommonControlle
                 visibleColumns[targetIndex].visibleIndex = visibleColumns[targetIndex].visibleIndex + draggingDirection;
                 visibleColumns[draggingIndex].visibleIndex = moveTo.visibleIndex;
                 let allOptions = gridInstance.option();
-                allOptions.customizeColumns(visibleColumns, true);
+                allOptions.customizeColumns(visibleColumns);
                 columnChooserView._updateList(true);
                 gridInstance.option("columns", visibleColumns);
 
@@ -1231,7 +1219,7 @@ export class MaintainenceComponent extends ConfigurationInterfaceCommonControlle
         });
     }
 
-    getColumnIndex(columns, dataIndex) {
+    getColumnIndex(columns: any, dataIndex: any) {
         for (let i = 0; i < columns.length; i++) {
             if (columns[i].index == dataIndex) {
                 return i;
@@ -1239,7 +1227,7 @@ export class MaintainenceComponent extends ConfigurationInterfaceCommonControlle
         }
     }
 
-    processGridData(data) {
+    processGridData(data: GetAgentMaintenanceGridGenericDataDTO) {
         let allStageTableNames = Object.keys(data);
         let stgTablesForCurrentAgent = [];
         allStageTableNames.forEach(element => {
@@ -1334,7 +1322,7 @@ export class MaintainenceComponent extends ConfigurationInterfaceCommonControlle
                     let dataGrid = gridComponentList[i].getGridInstance();
                     this.agentMaintenanceGrid[this.agentParentGrids[i].grid] = dataGrid.getDataSource().items();
                     let editedIndex = dataGrid.getRowIndexByKey(key);
-                    this.editedGridRows[this.agentParentGrids[i].grid] = editedIndex;
+                    this.editedGridRows.set(this.agentParentGrids[i].grid, editedIndex)
                     this.agentMaintenanceGrid[this.agentParentGrids[i].grid][editedIndex] = { ...this.agentMaintenanceGrid[this.agentParentGrids[i].grid][editedIndex],
                         ...values };
                     return Promise.resolve([]);
@@ -1343,7 +1331,7 @@ export class MaintainenceComponent extends ConfigurationInterfaceCommonControlle
         }
     }
 
-    getPaginatedAgentMaintenanceGridData(paginateParams) {
+    getPaginatedAgentMaintenanceGridData(paginateParams: GetAgentMaintenanceGridDataRequestDTO) {
         let filteredStatuses = [];
         if (this.showPendingRecords) {
             if (this.boundType == "in") {
@@ -1402,7 +1390,7 @@ export class MaintainenceComponent extends ConfigurationInterfaceCommonControlle
         });
     }
 
-    distributePaginatedAgentGridData(agentGridData, parentGrid) {
+    distributePaginatedAgentGridData(agentGridData: any, parentGrid: string) {
         let agentType = this.queryData.agentType;
         let boundType = this.getBoundType();
         switch (agentType) {
@@ -1588,7 +1576,7 @@ export class MaintainenceComponent extends ConfigurationInterfaceCommonControlle
         return [];
     }
 
-    prepareFilterOptionsList(gridFilters, filterOptionsList, agentGrid, dataGrid) {
+    prepareFilterOptionsList(gridFilters: any, filterOptionsList: any, agentGrid: string, dataGrid: dxDataGrid) {
         if (gridFilters[0] === "!") {
             if (gridFilters[1][1] === "or") {
                 for (let i = 0; i < gridFilters[1].length; i = i + 2) {
@@ -1634,7 +1622,7 @@ export class MaintainenceComponent extends ConfigurationInterfaceCommonControlle
         }
     }
 
-    addFilterValue(filterOption, value) {
+    addFilterValue(filterOption: any, value: any) {
         switch (filterOption.filterDataType) {
             case "string":
                 filterOption.stringValues = filterOption.stringValues ? filterOption.stringValues : [];
@@ -1658,7 +1646,7 @@ export class MaintainenceComponent extends ConfigurationInterfaceCommonControlle
         }
     }
 
-    applyFilters(dataSource, filterOptions) {
+    applyFilters(dataSource: any, filterOptions: any) {
         filterOptions.forEach(option => {
             if (dataSource.length > 0) {
                 switch (option.filterType) {
@@ -1692,3 +1680,4 @@ export class MaintainenceComponent extends ConfigurationInterfaceCommonControlle
 
     
 }
+

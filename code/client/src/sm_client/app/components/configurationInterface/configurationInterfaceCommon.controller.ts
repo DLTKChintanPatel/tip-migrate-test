@@ -1,11 +1,12 @@
 import { TipSharedService } from "../../sharedTools/tipSharedService.service";
 import BaseComponentController from "../baseComponent.controller";
-import { ConfigurationInterfaceDomain } from "./configurationInterface.domain";
+import { ConfigurationInterfaceDomain, ExtAgentInfoDTO } from "./configurationInterface.domain";
 import { ConfigurationInterfaceService } from "./configurationInterface.service";
 import $log from 'hlog';
 import { isNullOrEmpty, objectIsEmpty } from "../../utils/objectUtils";
 import { AgentsInfoRequestDTO } from "../../common/dataservice/dto/agentsInfoRequestDTO.model";
 import lodash from "lodash";
+import { ChangeAgentStatusRequestDTO } from "../../common/dataservice/dto/changeAgentStatusRequestDTO.model";
 
 
 
@@ -19,7 +20,7 @@ export class ConfigurationInterfaceCommonController extends BaseComponentControl
         super(name, tipSharedService.dataService, tipSharedService.uiRouter, domain, tipSharedService)
 
 
-        if (!this.tipSharedService.stateInfoService.getPreviousState().includes("app.configurationinterface") && this.name == 'configurationInterfaceController') {
+        if (!this.tipSharedService.stateInfoService.getPreviousState().includes("app.configurationinterface") && this.name == 'configurationInterface') {
             this.domain.clear();
         } 
         this.domain.currentScreenName = this.name;
@@ -90,11 +91,11 @@ export class ConfigurationInterfaceCommonController extends BaseComponentControl
         this.domain.dispatchEvent('CANCEL_CONFIGURATION_INTERFACE_CHANGES');
     }
 
-    showWarningMessage(message) {
+    showWarningMessage(message: string) {
         return this.tipSharedService.messageDialogBoxAngularService.show(this.getVariMessage(message), this.enums.MESSAGE_DIALOG_BOX.OK);
     }
 
-    clickAgent(agent) {
+    clickAgent(agent: ExtAgentInfoDTO) {
         if (!this.domain.recordEdited) {
             let params = agent;
             this.domain.currentSelectedAgent = this.domain.originalGridData.filter(row => row.agentType == agent.agentType && row.interfaceType == agent.interfaceType)[0];
@@ -111,7 +112,7 @@ export class ConfigurationInterfaceCommonController extends BaseComponentControl
             this.tipSharedService.uiRouter.stateService.go(url, {
                 'listData':  this.domain.originalGridDataFromInterface,
                 'agentData': params
-            }, {reload: true});
+            });
 
     
         } else {
@@ -149,7 +150,7 @@ export class ConfigurationInterfaceCommonController extends BaseComponentControl
     }
 
     changeAgentStatus(agent) {
-        let params = {
+        let params: ChangeAgentStatusRequestDTO = {
             "agentStatusPk":    agent.agentStatusPk,
             "status":           agent.agentStatusValue,
             "scheduleInterval": agent.agentOptions.interfaceAgentOptionsData.ScheduleInterval,

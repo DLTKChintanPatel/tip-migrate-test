@@ -29,7 +29,7 @@ export class ScheduleComponent extends ConfigurationInterfaceCommonController im
     queryData: AgentInfoDTO = {};
     agentServer: string;
     interfaceAgentOptionsData: InterfaceAgentOptions;
-    clonedInterfaceAgentOptionsData: any;
+    clonedInterfaceAgentOptionsData: InterfaceAgentOptions;
     ScheduleIntervalNumber: number;
     ScheduleTime: Date;
     ScheduleDate: number;

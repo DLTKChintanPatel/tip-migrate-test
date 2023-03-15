@@ -47,6 +47,8 @@ export class OptionsService {
                 "alignment":    'center',
                 "dataField":    'SNAssignOperation',
                 "caption":      lang.SN_ASSIGN_OPERATIONS,
+                "cellTemplate":  'SNAssignOperationViewTemplate',
+                "editCellTemplate": 'SNAssignOperationEditTemplate'
                 // "cellTemplate": (cellElement, cellInfo) => {
                 //     $('<div>')
                 //         .appendTo(cellElement)

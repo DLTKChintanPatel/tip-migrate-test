@@ -5,10 +5,6 @@ export const scheduleState : Ng2StateDeclaration = {
     name: 'app.configurationinterface.schedule',
     url: '/schedule',
     component: ScheduleComponent,
-    params:   {
-        "listData":        null,
-        "agentData":       null,
-        "currentBuRecord": null
-    },
+   
 }
 

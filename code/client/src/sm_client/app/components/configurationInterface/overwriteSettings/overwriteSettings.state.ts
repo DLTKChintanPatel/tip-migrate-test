@@ -5,10 +5,6 @@ export const overwriteSettingsState : Ng2StateDeclaration = {
     name: 'app.configurationinterface.overwritesettings',
     url: '/overwritesettings ',
     component: OverwriteSettingsComponent,
-    params:   {
-        "listData":        null,
-        "agentData":       null,
-        "currentBuRecord": null
-    },
+  
 }
 

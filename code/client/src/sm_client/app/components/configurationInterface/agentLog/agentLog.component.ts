@@ -7,7 +7,7 @@ import { objectIsEmpty } from "src/sm_client/app/utils/objectUtils";
 import { getGridInstance, GridComponent } from "../../tipBasicComponents/grid/grid.component";
 import { TipGridConfig } from "../../tipBasicComponents/grid/grid.types";
 import { GridHelper } from "../../tipBasicComponents/grid/gridHelper.util";
-import { ConfigurationInterfaceDomain } from "../configurationInterface.domain";
+import { ConfigurationInterfaceDomain, ExtAgentInfoDTO } from "../configurationInterface.domain";
 import { ConfigurationInterfaceService } from "../configurationInterface.service";
 import { ConfigurationInterfaceCommonController } from "../configurationInterfaceCommon.controller";
 import { AgentLogService } from "./agentLog.service";
@@ -27,7 +27,7 @@ import { LoadOptions } from "devextreme/data";
 export class AgentLogComponent extends ConfigurationInterfaceCommonController implements OnInit, OnDestroy {
 
     agentLogList: AgentLogDTO[];
-    queryData: any;
+    queryData: ExtAgentInfoDTO;
     gridAgentLogContainer: string;
     gridAgentLogGenericName: string;
     customStore: CustomStore;
@@ -64,6 +64,8 @@ export class AgentLogComponent extends ConfigurationInterfaceCommonController im
 
         if (this.tipSharedService.uiRouter.globals.params.agentData) {
             this.queryData = this.tipSharedService.uiRouter.globals.params.agentData;
+        } else if(this.domain.currentSelectedAgent) {
+            this.queryData = lodash.cloneDeep(this.domain.currentSelectedAgent);
         }
 
         this.customStore = new CustomStore({

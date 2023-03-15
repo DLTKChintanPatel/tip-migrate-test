@@ -5,10 +5,10 @@ export const agentLogState : Ng2StateDeclaration = {
     name: 'app.configurationinterface.agentlog',
     url: '/agentlog',
     component: AgentLogComponent,
-    params:   {
-        "listData":        null,
-        "agentData":       null,
-        "currentBuRecord": null
-    },
+    // params:   {
+    //     "listData":        null,
+    //     "agentData":       null,
+    //     "currentBuRecord": null
+    // },
 }
 

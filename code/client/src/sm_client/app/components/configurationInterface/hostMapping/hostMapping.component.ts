@@ -1,5 +1,6 @@
 import { Component, OnInit, OnDestroy } from "@angular/core";
 import { cloneDeep } from "lodash";
+import { AgentInfoDTO } from "src/sm_client/app/common/dataservice/dto/agentInfoDTO.model";
 import { UpdateHostOrganizationRequestDTO } from "src/sm_client/app/common/dataservice/dto/updateHostOrganizationRequestDTO.model";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { GRID_CONTAINERS_GENERIC_NAMES } from "../../common/enums-angular";
@@ -17,20 +18,19 @@ import { HostMappingService } from "./hostMapping.service";
 })
 export class HostMappingComponent extends ConfigurationInterfaceCommonController implements OnInit, OnDestroy {
 
-    interfaceServer: any;
+   
     hostOrganization: string;
-  
     inboundOptionsDataKey: string;
     outboundOptionsDataKey: string;
     gridAgentOrganizationIdContainer: string;
     gridAgentWarehouseIdContainer: string;
     mrpType: string;
     transactionOwner: string;
-    plantCodes: any;
-    NLCharsForOrgFilter: any;
+    plantCodes: string;
+    NLCharsForOrgFilter: number;
     outboundTransactionHelpMsg: string;
-    WarehouseID: any;
-    CompanyID: any;
+    WarehouseID: string;
+    CompanyID: string;
     organizations: any;
     warehouses: any;
     masterOrganizationCode: any;
@@ -62,8 +62,7 @@ export class HostMappingComponent extends ConfigurationInterfaceCommonController
     }
 
     onConstructor() {
-       
-        this.interfaceServer = [];
+  
         this.hostOrganization = '';
       
         this.inboundOptionsDataKey = 'TOracleToQAOptions.Data';
@@ -102,7 +101,7 @@ export class HostMappingComponent extends ConfigurationInterfaceCommonController
         const agent = this.domain.originalGridData[0];
         let outboundAgents = this.domain.originalGridData.filter(agentItem => agentItem.interfaceType.includes('QATO'));
         const outboundAgent = outboundAgents[0];
-        let options: any = this.getInterfaceOptions(agent, false);
+        let options: any  = this.getInterfaceOptions(agent, false);
         let outboundOptions: any = this.getInterfaceOptions(outboundAgent, true);
 
         this.hostOrganization = options.OrganizationID;
@@ -142,7 +141,7 @@ export class HostMappingComponent extends ConfigurationInterfaceCommonController
     setDataFromGridForDeltek() {
     }
 
-    setDataForOracle(agent) {
+    setDataForOracle(agent: AgentInfoDTO) {
         let agentOptionsString = agent.interfaceOptionsString;
         let agentOptionsJson = JSON.parse(agentOptionsString);
         if (agent.interfaceType.includes('TOQA')) {
@@ -159,7 +158,7 @@ export class HostMappingComponent extends ConfigurationInterfaceCommonController
         };
     }
 
-    setDataForDeltek(agent) {
+    setDataForDeltek(agent: AgentInfoDTO) {
         this.setDataFromGridForDeltek();
         let agentOptionsString = agent.interfaceOptionsString;
         let agentOptionsJson = JSON.parse(agentOptionsString);
@@ -192,7 +191,7 @@ export class HostMappingComponent extends ConfigurationInterfaceCommonController
         };
     }
 
-    setDataForSAP(agent) {
+    setDataForSAP(agent: AgentInfoDTO) {
         let agentOptionsString = agent.interfaceOptionsString;
         let agentOptionsJson = JSON.parse(agentOptionsString);
         agentOptionsJson["TSAPOptions.Data"].plantCodes = this.plantCodes;

@@ -5,10 +5,6 @@ export const maintainenceState : Ng2StateDeclaration = {
     name: 'app.configurationinterface.maintainence',
     url: '/maintainence',
     component: MaintainenceComponent,
-    params:   {
-        "listData":        null,
-        "agentData":       null,
-        "currentBuRecord": null
-    },
+ 
 }
 
