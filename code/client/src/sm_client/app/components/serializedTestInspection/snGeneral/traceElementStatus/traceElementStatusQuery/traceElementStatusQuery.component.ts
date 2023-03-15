@@ -151,7 +151,8 @@ export class TraceElementStatusQuery extends BaseComponentController implements 
         if (!this.tipSharedService.rootScope.previousState.includes('traceelementstatus')) {
             this.initializeVariables();
         }
-
+        this.initializeWorkOrderStatuseLists(); //TODO
+        
         this.domain.setCurrentGridResults(this.domain.originalGridData);
     }
 
@@ -225,7 +226,6 @@ export class TraceElementStatusQuery extends BaseComponentController implements 
 
     initializeVariables() {
         this.domain.clearQueryData();
-        this.initializeWorkOrderStatuseLists(); //TODO
     }
 
     clearScreen() {

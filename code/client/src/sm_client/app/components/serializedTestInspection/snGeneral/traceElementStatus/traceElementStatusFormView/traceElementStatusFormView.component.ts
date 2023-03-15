@@ -124,6 +124,10 @@ export class TraceElementStatusFormView extends BaseComponentController implemen
         });
 
         this.loadDates();
+
+        if(!this.domain.currentSelectedRecord) { //TODO
+            this.domain.currentSelectedRecord = {};
+        }
     }
 
     ngAfterViewInit(): void {
