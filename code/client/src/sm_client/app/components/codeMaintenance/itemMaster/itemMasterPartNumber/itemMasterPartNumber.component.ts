@@ -78,6 +78,9 @@ import {ValidatePartNumberRequestDTO} from "../../../../common/dataservice/dto/v
 import {TipGridDataSource} from "../../../tipBasicComponents/grid/gridDataSource.util";
 import {LoadLayoutRequestDTO} from "../../../../common/dataservice/dto/loadLayoutRequestDTO.model";
 import {GItemMasterIntControl} from "../../../../common/dataservice/domain/gItemMasterIntControl.model";
+import { ItemMasterUiConfigDomain } from '../../../accessControl/acAdministration/acGeneral/acSecurityGroup/itemMasterUiConfig/itemMasterUiConfig.domain';
+import { AcSecurityGroupDomain } from '../../../accessControl/acAdministration/acGeneral/acSecurityGroup/acSecurityGroup.domain';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 
 
 type keyValueType = {
@@ -155,10 +158,12 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
     validData: boolean;
     intervalControlGridSetting: any;
 
-    itemmasteruiconfigdomain: any; /// this need to update after migrate AC > Security Group
-    acsecuritygroupdomain: any; /// this need to update after migrate AC > Security Group
+    itemmasteruiconfigdomain: ItemMasterUiConfigDomain; /// this need to update after migrate AC > Security Group
+    acsecuritygroupdomain: AcSecurityGroupDomain; /// this need to update after migrate AC > Security Group
 
     infoDrillDown = new LazyLoadedChildHelper<TipInfoDrilldownComponent>();
+    vari: any[];
+    
 
     @ViewChild(TipInfoDrilldownComponent) set infoDrillDownInit(e: TipInfoDrilldownComponent) {
         this.infoDrillDown.componentSetter(e);
@@ -216,18 +221,22 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
 
     @ViewChild(TipAdminUiDrawerComponent) adminUiDrawer: TipAdminUiDrawerComponent;
 
-    constructor(itemMasterPartNumberService: ItemMasterPartNumberService, itemMasterDomain: ItemMasterDomain, tipSharedService: TipSharedService) {
+    constructor(itemMasterPartNumberService: ItemMasterPartNumberService, itemMasterDomain: ItemMasterDomain, tipSharedService: TipSharedService, itemmasteruiconfigdomain: ItemMasterUiConfigDomain, acsecuritygroupdomain: AcSecurityGroupDomain, angularDataService: AngularDataService) {
         super("itemMasterPartNumber", itemMasterDomain, tipSharedService);
         this.itemMasterPartNumberService = itemMasterPartNumberService;
         this.domain = itemMasterDomain;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxAngularService;
         this.stateInfoService = tipSharedService.stateInfoService;
+        this.itemmasteruiconfigdomain = itemmasteruiconfigdomain;
+        this.acsecuritygroupdomain = acsecuritygroupdomain;
+        
     }
 
     ngOnInit(): void {
         super.onInit();
 
         this.isFromUIConfig = false;
+        
         this.domain.intervalControlListGridContainer = GRID_CONTAINERS_GENERIC_NAMES.ALTERNATE_PARTS_LIST_GRID_CONTAINER;
         this.domain.intervalControlListGridGenericName = GRID_CONTAINERS_GENERIC_NAMES.ALTERNATE_PARTS_LIST_GENERIC_NAME;
         this.domain.intervalControlListGridData = [];
@@ -293,8 +302,7 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
         if (this.isFromUIConfig) {
             this.domain.clear();
             /// this need to update after migrate AC > Security Group
-            //this.itemmasteruiconfigdomain = itemmasteruiconfigdomain;
-            //this.acsecuritygroupdomain = acsecuritygroupdomain;
+            
             this.updateUiConfigFromUiConfig();
             this.setLanguageFromUiConfiguration();
             this.adminUiDrawer.handleAdminUIPaneOpenClose("ItemMasterPartNumberParentId", false);
@@ -2595,7 +2603,7 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
             ]
                 .forEach(element => {
                     if (element) {/// this is need to check after migrate of AC > Security Group TWJ-8949
-                        element.localizationService = "acsecuritygroupdomain.localizationService";
+                        element.localizationService = this.acsecuritygroupdomain.localizationService;
                         element.labelEditEnabled = this.userData.isWebAdmin;
                     }
                 });
