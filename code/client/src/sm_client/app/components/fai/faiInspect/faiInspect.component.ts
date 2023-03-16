@@ -28,7 +28,7 @@ import { CleanUpEvents, StateTransitionInfo } from './../../baseComponent.contro
 import { MemoRequestDTO } from "src/sm_client/app/common/dataservice/dto/memoRequestDTO.model";
 
 @Component({
-    selector: 'fai-list',
+    selector: 'fai-inspect',
 	templateUrl: './faiInspect.html'
 })
 

@@ -1,4 +1,3 @@
-import { FaiDTO } from './../../../common/dataservice/dto/faiDTO.model';
 'use strict';
 import $log from 'hlog';
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
@@ -16,11 +15,11 @@ import { LoginIdFindFormComponent, LoginIdFindFormEvent } from '../../common/fin
 import { WorkOrderFindFormComponent, WorkOrderFindFormEvent } from '../../common/findFormAngular/workOrderFindForm/workOrderFindForm.component';
 import { OperationFindFormComponent, OperationFindFormEvent } from '../../common/findFormAngular/operationFindForm/operationFindForm.component';
 import { FactoryFindFormComponent, FactoryFindFormEvent } from '../../common/findFormAngular/factoryFindForm/factoryFindForm.component';
+import { FaiDTO } from './../../../common/dataservice/dto/faiDTO.model';
 import { uiLayoutUtils } from 'src/sm_client/app/utils/uiLayoutUtils';
-import { TipQaUiElement } from '../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
 
 @Component({
-    selector: 'fai-list',
+    selector: 'fai-query',
 	templateUrl: './faiQuery.html'
 })
 
