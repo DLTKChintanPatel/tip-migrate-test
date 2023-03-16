@@ -7,7 +7,8 @@ import { BusinessUnitSetupDomain } from "../../../businessUnitSetup.domain";
 import { BusinessUnitEmailIntegrationDomain } from "../businessUnitEmailIntegration.domain";
 import { BusinessUnitEmailIntegrationCommonController } from "../businessUnitEmailIntegrationCommon.controller";
 import { EmailIntegrationEscalationService } from "./emailIntegrationEscalation.service";
-
+import  $log from 'hlog';
+import { CleanUpEvents, StateTransitionInfo } from "src/sm_client/app/components/baseComponent.controller";
 
 
 
@@ -23,6 +24,7 @@ export class EmailIntegrationEscalationCommonController extends BusinessUnitEmai
     ScheduleDate: number;
     ScheduleIntervalNumber: number;
     screenIsViewOnly: boolean;
+    recordEdited: boolean;
 
     constructor(name: string, public emailIntegrationEscalationService: EmailIntegrationEscalationService, 
         public domain: BusinessUnitEmailIntegrationDomain, public businessSetupDomain: BusinessUnitSetupDomain,
@@ -150,33 +152,30 @@ export class EmailIntegrationEscalationCommonController extends BusinessUnitEmai
     
     }
 
-    showWarningMessage(message) {
+    showWarningMessage(message: string) {
         return this.tipSharedService.messageDialogBoxAngularService.show(this.getVariMessage(message), this.enums.MESSAGE_DIALOG_BOX.OK);
     }
 
-    // cleanup(eventType, event) {
-    //     $log.info("cleanup eventType =" + eventType);
-    //     var doLogout = true;
-    //     switch (eventType) {
-    //         case "stateChange":
-    //             super.cleanup();
-    //             $log.info("goingtostate=", super.getGoingToState());
-    //             if (this.recordEdited) {
-    //                 if (this.name != 'emailIntegrationEscalationController') {
-    //                     this.showWarningMessage('SAVE_DATA_WARNING');
-    //                 }
-    //                 event.preventDefault();
-    //             }
-    //             doLogout = false;
+   
 
-    //             break;
-    //         case "unloadHandler": {
-    //             super.cleanup("unloadHandler");
-    //             break;
-    //         }
-    //         default:
-    //             break;
-    //     }
-    //     return doLogout;
-    // }
+    cleanup(eventType: CleanUpEvents, transitionInfo?: StateTransitionInfo) {
+        $log.info("cleanup eventType =" + eventType);
+        switch (eventType) {
+            case "stateChange":
+                super.cleanup()
+                $log.info("goingtostate=", transitionInfo.goingToState);
+                if (this.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
+                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    this.tipSharedService.messageDialogBoxAngularService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    return false;
+                }
+                break;
+            case "unloadHandler":
+            case "tip:logout":
+                super.cleanup(eventType);
+                break;
+        }
+        return true;
+    }
+
  }

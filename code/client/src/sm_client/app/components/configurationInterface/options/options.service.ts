@@ -56,44 +56,7 @@ export class OptionsService {
                 "caption":      lang.SN_ASSIGN_OPERATIONS,
                 "cellTemplate":  'SNAssignOperationViewTemplate',
                 "editCellTemplate": 'SNAssignOperationEditTemplate'
-                // "cellTemplate": (cellElement, cellInfo) => {
-                //     $('<div>')
-                //         .appendTo(cellElement)
-                //         .dxRadioGroup({
-                //             "items": [ {
-                //                 "text": lang.ASSIGN,
-                //                 "id":   'A'
-                //             }, {
-                //                 "text": lang.UNASSIGN,
-                //                 "id":   'U'
-                //             } ],
-                //             "valueExpr": 'id',
-                //             "value":     cellInfo.data.SNAssignOperation == 'A' ? 'A' : 'U',
-                //             "layout":    'horizontal',
-                //             "readOnly":  true
-                //         });
-                // },
-                // "editCellTemplate": (cellElement, cellInfo) => {
-                //     $('<div>')
-                //         .appendTo(cellElement)
-                //         .dxRadioGroup({
-                //             "items": [ {
-                //                 "text": lang.ASSIGN,
-                //                 "id":   'A'
-                //             }, {
-                //                 "text": lang.UNASSIGN,
-                //                 "id":   'U'
-                //             } ],
-                //             "valueExpr":      'id',
-                //             "value":          cellInfo.data.SNAssignOperation == 'A' ? 'A' : 'U',
-                //             "layout":         'horizontal',
-                //             "readOnly":       false,
-                //             "onValueChanged": (e) => {
-                //                 cellInfo.setValue(e.value);
-                //                 // context.domain.recordEdited = true;
-                //             }
-                //         });
-                // }
+                
             },
         ];
         return columns;
@@ -140,22 +103,8 @@ export class OptionsService {
                 "dataField":        'ActiveDirectoryField',
                 "caption":          lang.ACTIVE_DIRECTORY_FIELD,
                 "allowEditing":     allowEdit,
-                // "cellTemplate":     'ActiveDirectoryFieldViewTemplate',
                 "editCellTemplate": 'ActiveDirectoryFieldEditTemplate',
-                // "editCellTemplate": (cellElement, cellInfo) => {
-                //     $('<div>')
-                //         .appendTo(cellElement)
-                //         .dxSelectBox({
-                //             "dataSource":        self.activeDirectoryAttributesList,
-                //             "readOnly":          cellInfo.data.DatabaseField == 'TM_SUPERVISOR' || cellInfo.data.DatabaseField == 'AC_SUPERVISOR',
-                //             "value":             cellInfo.data.ActiveDirectoryField,
-                //             "searchEnabled":     true,
-                //             "acceptCustomValue": true,
-                //             "onValueChanged":    (e) => {
-                //                 cellInfo.setValue(e.value);
-                //             }
-                //         });
-                // } // to do
+                
             },
         ];
         return columns;

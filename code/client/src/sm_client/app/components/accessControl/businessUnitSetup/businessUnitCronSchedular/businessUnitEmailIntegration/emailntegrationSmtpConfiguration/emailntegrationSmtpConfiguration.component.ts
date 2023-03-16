@@ -6,7 +6,8 @@ import { AgentsInfoRequestDTO } from "src/sm_client/app/common/dataservice/dto/a
 import { NcBaseDTO } from "src/sm_client/app/common/dataservice/dto/ncBaseDTO.model";
 import { SmtpConnectionTestRequestDTO } from "src/sm_client/app/common/dataservice/dto/smtpConnectionTestRequestDTO.model";
 import { UpdateAgentStatusViewRequestDTO } from "src/sm_client/app/common/dataservice/dto/updateAgentStatusViewRequestDTO.model";
-import { LoginIdFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.component";
+import { CleanUpEvents, StateTransitionInfo } from "src/sm_client/app/components/baseComponent.controller";
+import { LoginIdFindFormComponent, LoginIdFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.component";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
@@ -14,7 +15,7 @@ import { BusinessUnitSetupDomain } from "../../../businessUnitSetup.domain";
 import { BusinessUnitEmailIntegrationDomain } from "../businessUnitEmailIntegration.domain";
 import { BusinessUnitEmailIntegrationCommonController } from "../businessUnitEmailIntegrationCommon.controller";
 import { EmailIntegrationSmtpConfigurationService } from "./emailntegrationSmtpConfiguration.service";
-
+import $log from 'hlog';
 
 @Component({
     selector: 'email-integration-smtp-configuration',
@@ -27,7 +28,7 @@ export class EmailIntegrationSmtpConfigurationComponent extends BusinessUnitEmai
     TEmailOptions: TEmailOptions;
     queryData: AgentInfoDTO;
     agentInfoListEmail: AgentInfoDTO;
-    OriginalTEmailOptions: any;
+    OriginalTEmailOptions: TEmailOptions;
     agentServerList: string[];
     adminLoginId: string;
     agentServer: string;
@@ -75,7 +76,7 @@ export class EmailIntegrationSmtpConfigurationComponent extends BusinessUnitEmai
         this.recordEdited = true;
     }
 
-    showWarningMessage(msg) {
+    showWarningMessage(msg: string) {
         return this.tipSharedService.messageDialogBoxAngularService.show(this.getVariMessage(msg), this.enums.MESSAGE_DIALOG_BOX.OK);
     }
 
@@ -158,7 +159,7 @@ export class EmailIntegrationSmtpConfigurationComponent extends BusinessUnitEmai
         })
     }
 
-    loginIdFindFormGridClickOK(rows) {
+    loginIdFindFormGridClickOK(rows: LoginIdFindFormEvent) {
         this.adminLoginId = rows[0].loginId;
         this.TEmailOptions.AdminLoginId = rows[0].loginId;
         this.valueChanged();
@@ -197,6 +198,26 @@ export class EmailIntegrationSmtpConfigurationComponent extends BusinessUnitEmai
             .subscribe(data => {
                 this.showWarningMessage(data.message);
             });
+    }
+
+    cleanup(eventType: CleanUpEvents, transitionInfo?: StateTransitionInfo) {
+        $log.info("cleanup eventType =" + eventType);
+        switch (eventType) {
+            case "stateChange":
+                super.cleanup()
+                $log.info("goingtostate=", transitionInfo.goingToState);
+                if (this.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
+                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    this.tipSharedService.messageDialogBoxAngularService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    return false;
+                }
+                break;
+            case "unloadHandler":
+            case "tip:logout":
+                super.cleanup(eventType);
+                break;
+        }
+        return true;
     }
 
 }

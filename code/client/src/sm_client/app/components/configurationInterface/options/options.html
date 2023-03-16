@@ -1412,23 +1412,6 @@
 </ng-template>
 
 
-<!-- <ng-template #testNameViewTemplate let-options="options">
-    <div class="cell-findform-editbox">
-        {{options.value}}
-    </div>
-</ng-template> -->
-
-
-<ng-template #ActiveDirectoryFieldViewTemplate let-options="options" >
-    <div>
-     <dx-select-box [dataSource]="activeDirectoryAttributesList"
-     [readOnly]="options.data.DatabaseField == 'TM_SUPERVISOR' || options.data.DatabaseField == 'AC_SUPERVISOR'"
-     [value]="options.data.ActiveDirectoryField"
-     [acceptCustomValue]="true"
-     ></dx-select-box>
-    </div>
- </ng-template>
-
  
 <ng-template #ActiveDirectoryFieldEditTemplate let-options="options" >
    <div>

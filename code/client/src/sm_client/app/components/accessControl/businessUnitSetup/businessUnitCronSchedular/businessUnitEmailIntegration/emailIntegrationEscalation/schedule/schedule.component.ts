@@ -16,20 +16,13 @@ import { ScheduleService } from "./schedule.service";
     templateUrl: './schedule.html',
 })
 export class ScheduleComponent extends EmailIntegrationEscalationCommonController implements  OnInit, OnDestroy {
-    
-    interfaceAgentOptionsData: any;
-    ScheduleDay: any;
-    daysList: any;
-    ScheduleTime: any;
-    ScheduleDate: any;
-    ScheduleIntervalNumber: any;
-    interfaceServer: any;
+
     scheduledTypes: string[];
     monthList: number[];
     loggingLevel: string[];
-    agentServerList: any;
-    recordEdited: boolean;
+    agentServerList: string[];
     adminLoginId: string;
+    daysList: string[];
 
     loginIdFindForm = new LazyLoadedChildHelper<LoginIdFindFormComponent>();
     @ViewChild(LoginIdFindFormComponent)  set loginIdFindInit(element:   LoginIdFindFormComponent) {
@@ -39,8 +32,6 @@ export class ScheduleComponent extends EmailIntegrationEscalationCommonControlle
     constructor(private scheduleService: ScheduleService, emailIntegrationEscalationService: EmailIntegrationEscalationService,
         public domain: BusinessUnitEmailIntegrationDomain, public businessSetupDomain: BusinessUnitSetupDomain, tipSharedService: TipSharedService) {
             super("agentLog", emailIntegrationEscalationService, domain, businessSetupDomain, tipSharedService);
-
-
         }
 
     ngOnInit(): void {
@@ -59,12 +50,11 @@ export class ScheduleComponent extends EmailIntegrationEscalationCommonControlle
     onConstructor(): void {  
         this.userData = this.dataService.getUser().getUserData();
         this.agentServerList = [];
+        this.daysList = [ "", "Mon", "Tue", "Wed", "Thur", "Fri", "Sat", "Sun" ];
         this.scheduledTypes = [ "", "Minutes", "Hours", "Daily", "Weekly", "Monthly" ];
         this.monthList = [ 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28 ];
         this.loggingLevel = [ "Errors", "Warnings", "Detailed", "Debugging" ];
         this.getAgentServerList();
-
-       
     }
 
 
@@ -172,7 +162,7 @@ export class ScheduleComponent extends EmailIntegrationEscalationCommonControlle
             } else if (this.TEscalationOptions.ScheduleType == 'Monthly') {
                 this.ScheduleDay = '';
                 if (!this.ScheduleDate) {
-                    this.ScheduleDay = 1;
+                    this.ScheduleDay = "1";
                 }
                 if (!this.ScheduleTime) {
                     let timeList = [ "01", "00", "00AM" ];
