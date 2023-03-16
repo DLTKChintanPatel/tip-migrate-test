@@ -2,21 +2,10 @@
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
-import ReceivingInspectionController from '../receivingInspection.controller';
-import GridController from '../../grid/grid.controller';
-import {
-    getGridInstance,
-    getToolBarConfig,
-    initGridStateStoring,
-    activatePivotGrid,
-    updatePivotGridConfig
-} from '../../grid/grid.controller';
-import { openRiNcHistoryModal } from "../receivingInspectionModals/RiNcHistory/RiNcHistory.controller";
-import { openStandaloneSpcPastResultsDetails } from '../../statisticalProcessControl/spcProcess/spcPastResults/spcPastResultsDetails/spcPastResultsDetailsStandalone.controller';
-import { openLinkedNcCreationPrompt } from '../../common/linkedNcCreationPrompt/linkedNcCreationPrompt.controller';
-import { openMemoTextFindForm } from '../../common/memoTextFindForm/memoTextFindForm.controller';
+// import { openRiNcHistoryModal } from "../receivingInspectionModals/RiNcHistory/RiNcHistory.controller";
+// import { openStandaloneSpcPastResultsDetails } from '../../statisticalProcessControl/spcProcess/spcPastResults/spcPastResultsDetails/spcPastResultsDetailsStandalone.controller';
+// import { openLinkedNcCreationPrompt } from '../../common/linkedNcCreationPrompt/linkedNcCreationPrompt.controller';
 import moment from 'moment';
-import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.controller';
 import { ReceivingInspectionCommonController } from '../receivingInspectionCommonController';
 import { MessageDialogBoxAngularService } from '../../messageDialogBoxAngular/messageDialogBoxAngular.service';
 import { TipGridColumn, TipGridConfig } from '../../tipBasicComponents/grid/grid.types';
@@ -41,13 +30,15 @@ import { DxHtmlEditorComponent } from 'devextreme-angular';
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { AssociatedInventoryRecordDTO } from 'src/sm_client/app/common/dataservice/dto/associatedInventoryRecordDTO.model';
 import { RiResultSaveRequestDTO } from 'src/sm_client/app/common/dataservice/dto/riResultSaveRequestDTO.model';
-import { RIInspectSaveRequestDTO } from 'src/sm_client/app/common/dataservice/dto/rIInspectSaveRequestDTO.model';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
 import { GridHelper } from '../../tipBasicComponents/grid/gridHelper.util';
 import { AttachmentCopyRequestDTO } from 'src/sm_client/app/common/dataservice/dto/attachmentCopyRequestDTO.model';
 import { MemoTextFindFormComponent } from '../../common/findFormAngular/memoTextFindForm/memoTextFindForm.component';
 import { TipZoomMemoFormComponent, ZoomElementDataType } from '../../common/tipZoomMemoForm/tipZoomMemoForm.component';
+import { LinkedNcCreationParams, TipLinkedNcCreationPromptComponent } from '../../tipProcessComponents/linkedNcCreationPrompt/linkedNcCreationPrompt.component';
+import { openStandaloneSpcPastResultsDetails } from '../../statisticalProcessControl/spcProcess/spcPastResultsAngular/spcPastResultsDetails/spcPastResultsDetailsStandalone.component';
+import { RiNcHistory } from '../receivingInspectionModals/RiNcHistory/RiNcHistory.component';
 
 // For handling the common functionality
 export class RIResultController extends ReceivingInspectionCommonController {
@@ -104,6 +95,7 @@ export class RIResultController extends ReceivingInspectionCommonController {
     actualScopeMemoText: string;
     faiSave: boolean;
     failedCriteriaListGridHelper: GridHelper;
+    failedCriteriaListGrid: GridComponent;
     failedCriteriaQtyInsp: number;
     failedCriteriaQtyMrb: number;
     memoTextFindForm: MemoTextFindFormComponent;
@@ -111,7 +103,8 @@ export class RIResultController extends ReceivingInspectionCommonController {
     zoomMemo: TipZoomMemoFormComponent;
     inspectorRemarkElement: ZoomElementDataType;
     zoomElement: ZoomElementDataType;
-
+    linkedNcCreationPrompt: TipLinkedNcCreationPromptComponent;
+    riNcHistory: RiNcHistory;
 
     constructor(name: string, public receivingInspectionService: ReceivingInspectionService, 
         public receivingInspectionDomain: ReceivingInspectionDomain, public riParametersDomain: RiParametersDomain,
@@ -1125,7 +1118,7 @@ export class RIResultController extends ReceivingInspectionCommonController {
     }
 
     getInventoryGridConfig() {
-        let gridConfig = new GridController().getGridDefaultConfig();
+        let gridConfig = GridComponent.getGridDefaultConfig(this.inventoryGridContainer);
         gridConfig.height = 300;
         gridConfig.columns = this.receivingInspectionService.getRiInventoryGridColumns(this.vari[0]);
         return gridConfig;
@@ -1133,9 +1126,10 @@ export class RIResultController extends ReceivingInspectionCommonController {
 
     openRiNcHistoryModal() {
         this.findFormLoaded.rinchistorymodal = true;
-        setTimeout(() => {
-            openRiNcHistoryModal();
-        }, 0);
+        // setTimeout(() => {
+        //     openRiNcHistoryModal();
+        // }, 0);
+        this.riNcHistory.openRiNcHistoryModal();
     }
 
     showWarningMessages(message) {
@@ -1431,8 +1425,8 @@ export class RIResultController extends ReceivingInspectionCommonController {
             }
             Promise.all(promiseList).then(() => {
                 if (this.failedCriteriaListGridData.length > 1) {
-                    getGridInstance(this.failedCriteriaListGridContainer).selectRows(this.failedCriteriaListGridData, false);
-                    getGridInstance(this.failedCriteriaListGridContainer).refresh();
+                    this.failedCriteriaListGrid.getGridInstance().selectRows(this.failedCriteriaListGridData, false);
+                    this.failedCriteriaListGrid.getGridInstance().refresh();
                     // angular.element('#failedCriteriaModal').modal('show');
                     showModal(this.failedCriteriaModal.nativeElement);
                 } else if (this.failedCriteriaListGridData.length == 1) {
@@ -1514,7 +1508,7 @@ export class RIResultController extends ReceivingInspectionCommonController {
     }
 
     generateSelectedNc() {
-        this.selectedFailedCriteria = getGridInstance(this.failedCriteriaListGridContainer).getSelectedRowsData();
+        this.selectedFailedCriteria = this.failedCriteriaListGrid.getGridInstance().getSelectedRowsData();
         this.askAboutQtysForNcGenerate();
     }
 
@@ -1648,7 +1642,8 @@ export class RIResultController extends ReceivingInspectionCommonController {
         let riRecord = Object.assign({}, this.domain.riIdentRec.riRecord);
         riRecord.qtyInsp = qtyInsp;
         riRecord.qtyMrb = qtyMrb;
-        let propertyMap = {
+        let propertyMap: Map<string, string>; 
+        let objMap = {
             "ncRecNum":             "receiverNum",
             "ncPn":                 "partNumber",
             "ncPnRev":              "partRevision",
@@ -1681,8 +1676,13 @@ export class RIResultController extends ReceivingInspectionCommonController {
             "ncPriority":           "inspPriority",
             "ncBuyer":              "partBuyer"
         };
+        propertyMap = new Map();
+        for (const [key, value] of Object.entries(objMap)) {
+            propertyMap.set(key, value);
+          }
+          
         // CH Sequence, Work Order Number, Part Number, Contract, Project, and Program Code
-        let params = {
+        let params: LinkedNcCreationParams = {
             "parentRecord":      riRecord,     //Object from where you want to copy data to NC identification
             "parentLines":       evaluations,       //Object(s) from where you want to copy data to NC Discrepancy
             "propertyMap":       propertyMap,      //Map which map properties of two module
@@ -1706,9 +1706,10 @@ export class RIResultController extends ReceivingInspectionCommonController {
             "screenNameforCustomData":     "receivingInspectionIdentification"
         };
         this.findFormLoaded.tiplinkednccreationprompt = true;
-        setTimeout(() => {
-            openLinkedNcCreationPrompt(this, params);
-        }, 100);
+        // setTimeout(() => {
+        //     openLinkedNcCreationPrompt(this, params);
+        // }, 100);
+        this.linkedNcCreationPrompt.openLinkedNcCreationPrompt(params);
 
         function getUniqueCriterias(criteriaList) {
             criteriaList.sort( ( a, b ) =>{
@@ -1879,16 +1880,14 @@ export class RIResultController extends ReceivingInspectionCommonController {
                     this.domain.riIdentRec.calculatedShelfLifeExpirationDate = dateToFrmtDate(this.domain.riIdentRec.calculatedShelfLifeExpirationDate);
                 }
                 this.domain.modifiedRiIdentRec = lodash.cloneDeep(this.domain.riIdentRec);
-                this.domain.currentSelectedRI = (({ dateRec, shelfLifeExpire, ...object }) => object)(this.domain.riIdentRec.riRecord);
-                this.domain.currentSelectedRI.dateRec = new Date(this.domain.riIdentRec.riRecord.dateRec);
-                this.domain.currentSelectedRI.shelfLifeExpire = new Date(this.domain.riIdentRec.riRecord.shelfLifeExpire);
+                this.domain.currentSelectedRI = this.domain.riIdentRec.riRecord;
             }
         });
     }
 
     formatDate(riRecord) {
-        riRecord.dateInsp = riRecord.dateInsp ? new Date(riRecord.dateInsp) : null;
-        riRecord.dateCreated = riRecord.dateCreated ? new Date(riRecord.dateCreated) : null;
+        riRecord.dateInsp = dateToFrmtDate(riRecord.dateInsp);
+        riRecord.dateCreated = dateToFrmtDate(riRecord.dateCreated);
     }
 
     openZoomMemo( ) {
