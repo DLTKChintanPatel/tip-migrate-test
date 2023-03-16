@@ -6,6 +6,7 @@
  */
 package com.tiptech.tipqadatamodel.util;
 
+import com.tiptech.tipqadatamodel.dto.MenuItemDTO;
 import org.apache.commons.lang.StringUtils;
 
 import java.sql.Clob;
@@ -556,17 +557,18 @@ public final class StringHelper {
     /**
      * This utility method will indicate if the menu access map values provided supports the access Type requested by the caller. Used in instances where
      * more than one Access Control String is to be provided to provide more readable code.
-     * @param accessTypeRequested
-     * @param menuAccessMapValues
+     * @param accessTypeRequested - Access Type Requested by User
+     * @param menuAccessMapValues - List of Access Control Strings sent from respective Controller
+     * @param menuAccessMap - Menu Access Map used to determine access type per menuAccessMapValues value
      * @return false if all of the menuAccessMapValues do not allow for the requested access.
      *         true if one of the menuAccessMapValues allows for the requested access.
      */
-    public static boolean doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE accessTypeRequested, String[] menuAccessMapValues) {
+    public static boolean doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE accessTypeRequested, String[] menuAccessMapValues, Map<String, MenuItemDTO> menuAccessMap) {
         boolean userHasRequestedAccess = false;
 
         if (menuAccessMapValues != null && menuAccessMapValues.length > 0) {
             for (String menuAccessMapValue : menuAccessMapValues) {
-                userHasRequestedAccess = doesUserHaveAccess(accessTypeRequested, menuAccessMapValue);
+                userHasRequestedAccess = doesUserHaveAccess(accessTypeRequested, (menuAccessMap != null && menuAccessMap.containsKey(menuAccessMapValue)) ? menuAccessMap.get(menuAccessMapValue).getAccessType() : null);
                 if (userHasRequestedAccess) break;
             }
         }

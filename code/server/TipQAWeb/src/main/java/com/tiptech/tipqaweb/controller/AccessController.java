@@ -638,10 +638,11 @@ public class AccessController {
 
         Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
         try {
-            if (StringHelper.doesUserHaveAccess(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS,
-                    (menuAccessMap != null && menuAccessMap.containsKey("ACtsAcBumInterface487")) ? menuAccessMap.get("ACtsAcBumInterface487").getAccessType() : null) ||
-                StringHelper.doesUserHaveAccess(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS,
-                        (menuAccessMap != null && menuAccessMap.containsKey("ACfrmLoginIdSetup318")) ? menuAccessMap.get("ACfrmLoginIdSetup318").getAccessType() : null)) {
+            /**
+             * TWJ-9437 USE CASE
+             */
+            String[] menuAccessMapValues = { "ACtsAcBumInterface487", "ACfrmLoginIdSetup318" };
+            if (StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
                 if (request != null && request.validate()) {
                     response = accessService.getPwadmin(request);
                 }
