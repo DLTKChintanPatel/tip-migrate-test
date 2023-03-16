@@ -2427,6 +2427,11 @@ import { RskSubscriptionSaveUpdateRequestDTO } from './dto/rskSubscriptionSaveUp
 import { RskSubscriptionSaveUpdateResponseDTO } from './dto/rskSubscriptionSaveUpdateResponseDTO.model';
 import { RskSubscriptionDeleteRequestDTO } from './dto/rskSubscriptionDeleteRequestDTO.model';
 import { RskListResponseDTO } from './dto/rskListResponseDTO.model';
+import { CopyWizardGtmasterRecordsSaveRequestDTO } from './dto/copyWizardGtmasterRecordsSaveRequestDTO.model';
+import { CopyWizardGtmasterRecordsSaveResponseDTO } from './dto/copyWizardGtmasterRecordsSaveResponseDTO.model';
+import { GtCustomDataGetRequestDTO } from './dto/gtCustomDataGetRequestDTO.model';
+import { GtCustomDataGetResponseDTO } from './dto/gtCustomDataGetResponseDTO.model';
+import { GtCustomDataSaveRequestDTO } from './dto/gtCustomDataSaveRequestDTO.model';
 
 
 const HTTP = new WeakMap();
@@ -10461,5 +10466,35 @@ export class AngularDataService {
         return this.doPut<FmeSaveMemoResponseDTO>('fme/saveMemo', params);
     }
 
-}
+    saveCopyWizardGtMasterRecords(params: CopyWizardGtmasterRecordsSaveRequestDTO) {
+        return this.doPut<CopyWizardGtmasterRecordsSaveResponseDTO>('gt/saveOrUpdateCopyWizardGtmasterRecords', params);
+    }
 
+    saveUpdateGTMaster(params: GtMasterRequestDTO) {
+        return this.doPut<GtMasterResponseDTO>('gt/saveOrUpdateGtmaster', params);
+    }
+
+    lockGtMaster(params: RecordLockingRequestDTO) {
+        return this.doPut<RecordLockingResponseDTO>('gt/lockGtMaster', params, true);
+    }
+
+    unlockGtMaster(params: RecordLockingRequestDTO) {
+        return this.doPut<RecordLockingResponseDTO>('gt/unlockGtMaster', params);
+    }
+
+    validateGtMaster(params: GtMasterRequestDTO) {
+        return this.doPut<GtMasterResponseDTO>('gt/validateGtMaster', params);
+    }
+
+    getSavedCustomElementDataForGt(params: GtCustomDataGetRequestDTO) {
+        return this.doPut<GtCustomDataGetResponseDTO>('gt/dataCapture/getSavedData', params);
+    }
+
+    saveCustomElementDataForGt(params: GtCustomDataSaveRequestDTO) {
+        return this.doPut<CustomElementSaveResponseDTO>('gt/dataCapture/saveData', params);
+    }
+
+    recordLockStatusWithValue(params: RecordLockingRequestDTO) {
+        return this.doPut<RecordLockStatusDTO>('recordLockStatusWithValue', params);
+    }
+}

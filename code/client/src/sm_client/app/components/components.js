@@ -256,7 +256,7 @@ export default angular.module('app.components', [
     'app.defaultcalibration',
     // 'app.gttype',
     // 'app.documentmanagement',
-    'app.gtmaster',
+    // 'app.gtmaster',
     //'app.assetrepair',
     //'app.assetinventory',
     'app.gttransaction',
