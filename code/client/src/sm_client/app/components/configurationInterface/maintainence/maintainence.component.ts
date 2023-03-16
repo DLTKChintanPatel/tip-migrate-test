@@ -256,17 +256,17 @@ export class MaintainenceComponent extends ConfigurationInterfaceCommonControlle
 
         gridConfig.onCellClick = ( e ) => {
             if (this.editedGridRows.get(agent) != null) {
-                
                 if (this.editedGridRows.get(agent) !== e.rowIndex) {
-                    e.component.selectRowsByIndexes( this.editedGridRows[agent] );
                     let message = this.vari[0].PLEASE_SAVE_OR_CANCEL_ROW_CHANGES_FOR_HOST_RECORD;
                     this.tipSharedService.messageDialogBoxAngularService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    e.component.deselectRows([e.data]);
+                    return;
                 }
-            } else {
-                e.component.selectRowsByIndexes([e.rowIndex]);
-            }
+            } 
+          
         };
 
+    
         gridConfig.onEditingStart = ( e ) => {
             $log.info( 'onEditingStart', e );
             let index = this.agentMaintenanceGrid[agent].indexOf(e.data);

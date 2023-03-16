@@ -1,3 +1,4 @@
+<!-- --ignore-html-conversion -->
 <div class="white-bk">
     <div class="row">
         <div class="col-sm-7 col-md-7">
@@ -51,7 +52,7 @@
                     <div class="col-md-2"  style="padding-left: 0;">   
                         <select [disabled]="screenIsViewOnly" class="form-control" [(ngModel)]="ScheduleDate" (ngModelChange)="valueChanged()"
                         (focus)="helpModalListener(vari[0].SCHEDULE_INTERVAL, 'Schedule_Interval', 'f4cdc44f3a8ff92e6969fe982ab271eb818094ee39cd421495e0e4db3419f451:5')">
-                            <option *ngFor="let select of monthList" ng-value="{{select}}">{{select}}</option>
+                            <option *ngFor="let select of monthList" value="{{select}}">{{select}}</option>
                         </select>
                     </div>
                 </div>    

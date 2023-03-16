@@ -3,6 +3,7 @@ import { map } from "rxjs/operators";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { ActiveDirectoryConnectionTestReqDTO } from "src/sm_client/app/common/dataservice/dto/activeDirectoryConnectionTestReqDTO.model";
 import { ActiveDirectoryStgTableMapReqDTO } from "src/sm_client/app/common/dataservice/dto/activeDirectoryStgTableMapReqDTO.model";
+import { UpdateAgentStatusViewRequestDTO } from "src/sm_client/app/common/dataservice/dto/updateAgentStatusViewRequestDTO.model";
 import { TipGridColumn } from "../../tipBasicComponents/grid/grid.types";
 
 
@@ -11,6 +12,12 @@ import { TipGridColumn } from "../../tipBasicComponents/grid/grid.types";
 })
 export class OptionsService {
     constructor(private angularDataService: AngularDataService) {};
+
+    saveAgentsInfo(params: UpdateAgentStatusViewRequestDTO) {
+        return this.angularDataService.saveAgentsInfo(params).pipe(
+            map(response => response.body)
+        )
+    }
 
     getGridAgentWipOperationColumns(lang, context) {
         let columns: TipGridColumn[] = [
@@ -133,6 +140,8 @@ export class OptionsService {
                 "dataField":        'ActiveDirectoryField',
                 "caption":          lang.ACTIVE_DIRECTORY_FIELD,
                 "allowEditing":     allowEdit,
+                // "cellTemplate":     'ActiveDirectoryFieldViewTemplate',
+                "editCellTemplate": 'ActiveDirectoryFieldEditTemplate',
                 // "editCellTemplate": (cellElement, cellInfo) => {
                 //     $('<div>')
                 //         .appendTo(cellElement)

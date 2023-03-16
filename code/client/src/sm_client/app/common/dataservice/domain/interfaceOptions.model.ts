@@ -5,10 +5,10 @@ import { QAToDeltekOptions } from '../domain/qAToDeltekOptions.model';
 import { QAToOracleOptions } from './qAToOracleOptions.model';
 export interface InterfaceOptions {
   
-    tSAPOptionsData?: SAPOptions;
-    tHostToQAOptionsData?: HostToQAOptions;
-    tDeltekToQAOptionsData?: DeltekToQAOptions;
-    tQAToDeltekOptionsData?: QAToDeltekOptions;
-    tOracleToQAOptionsData?; OracleToQAOptions;
-    tQAToOracleOptionsData?: QAToOracleOptions;
+    sapOptions?: SAPOptions;
+    hostToQAOptions?: HostToQAOptions;
+    deltekToQAOptions?: DeltekToQAOptions;
+    qAToDeltekOptions?: QAToDeltekOptions;
+    oracleToQAOptionsData?; OracleToQAOptions;
+    qAToOracleOptions?: QAToOracleOptions;
 }

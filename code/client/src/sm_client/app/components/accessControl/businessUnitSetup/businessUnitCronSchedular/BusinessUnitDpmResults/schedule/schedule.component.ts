@@ -24,7 +24,7 @@ export class ScheduleComponent extends BusinessUnitDpmResultsCommonController im
     interfaceAgentOptionsData: TDpmResultsOptions;
     ScheduleDay: string;
     daysList: string[];
-    ScheduleTime: Date;
+    ScheduleTime: string;
     ScheduleDate: number;
     ScheduleIntervalNumber: number;
     queryData: AgentInfoDTO;
@@ -141,8 +141,9 @@ export class ScheduleComponent extends BusinessUnitDpmResultsCommonController im
             }
         }
         i++;
-        this.ScheduleTime = new Date();
-        this.ScheduleTime.setHours(hh, mm, ss, 0);
+        this.ScheduleTime = (hh < 10 ? '0' : '') + hh.toString() + ":" + (mm <10 ? '0' : '') + mm.toString() + ":" + 
+        (ss < 10 ? '0' : '') + ss.toString();
+    
     }
 
     convertScheduleTimeToString(): string {
@@ -160,10 +161,13 @@ export class ScheduleComponent extends BusinessUnitDpmResultsCommonController im
     }
 
     convertTimeToString(): string {
-        const hours = (this.ScheduleTime.getHours() % 12) ? this.ScheduleTime.getHours() % 12 : 12;
-        const minutes = this.ScheduleTime.getMinutes();
-        const seconds = this.ScheduleTime.getSeconds();
-        const suffix = (this.ScheduleTime.getHours() > 11) ? 'PM' : 'AM';
+        let time: any = this.ScheduleTime;
+        time = time.split(":");
+        let hours = parseInt(time[0]);
+        let minutes = parseInt(time[1]);
+        let seconds = parseInt(time[2]);
+        const suffix = (hours > 11) ? 'PM' : 'AM';
+        hours = (hours % 12) ? hours % 12 : 12;
         return '' +
             (hours < 10 ? '0' : '') +
             hours +

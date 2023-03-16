@@ -1,3 +1,4 @@
+<!-- --ignore-html-conversion -->
 <div role="tabpanel" class="tab-pane active white-bk">
     <div class="row">
         <div class="col-md-12 col-sm-12">
@@ -224,8 +225,8 @@
                 <div class="row margin-btn-rows">
                     <div class="col-sm-12">
                         <label>
-                            <input type="checkbox" [disabled]="screenIsViewOnly" (ngModelChange)="dataModified()"
-                                   [(ngModel)]="domain.currentBuRecord.materialTransaction" tipTrueFalseValue trueValue="T"
+                            <input type="checkbox" [disabled]="screenIsViewOnly"  [(ngModel)]="domain.currentBuRecord.materialTransaction"
+                            (ngModelChange)="dataModified()"  tipTrueFalseValue trueValue="T"
                                    falseValue="F"/>
                             {{vari[0].SEND_WORK_ORDER_MATERIAL_TRANSACTIONS_TO_HOST}}
                         </label>

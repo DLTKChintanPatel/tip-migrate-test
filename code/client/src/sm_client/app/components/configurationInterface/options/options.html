@@ -64,10 +64,11 @@
                     </div>
                     <div class="col-md-3">
                         <input type="date"
-                               (ngModelChange)="valueChanged()"
                                [disabled]="screenIsViewOnly || domain.disableAgent"
                                class="form-control"
-                               [(ngModel)]="StartDateForOra"
+                               [ngModel]="StartDateForOra | date: 'yyyy-MM-dd'"
+                               (ngModelChange)="StartDateForOra=$event"
+                               (change)="valueChanged()"
                                name="none"
                                autocomplete="off"
                                (keydown)="keypressOnReceiptDate($event)"
@@ -171,7 +172,7 @@
                             <div class="row">
                                 <div class="col-md-5">
                                     <label class="wrap-lablel" attr.title="{{vari[0].WIP_OPERATIONS}}">
-                                        <input type="radio" (ngModelChange)="valueChanged()" attr.title="{{vari[0].DISCRETE_JOBS}}" [(ngModel)]="interfaceAgentOptionsData.SNAssignFrom" data-ng-value="0" [disabled]="screenIsViewOnly || domain.disableAgent" (ngModelChange)="dataModified()">
+                                        <input type="radio" (ngModelChange)="valueChanged()" attr.title="{{vari[0].DISCRETE_JOBS}}" [(ngModel)]="interfaceAgentOptionsData.SNAssignFrom" [value]="0" [disabled]="screenIsViewOnly || domain.disableAgent" (ngModelChange)="dataModified()">
                                         {{vari[0].DISCRETE_JOBS}}
                                     </label>
                                 </div>
@@ -179,7 +180,7 @@
                             <div class="row">
                                 <div class="col-md-5">
                                     <label class="wrap-lablel" attr.title="{{vari[0].WIP_OPERATIONS}}">
-                                        <input type="radio" (ngModelChange)="valueChanged()" attr.title="{{vari[0].WIP_OPERATIONS}}" [(ngModel)]="interfaceAgentOptionsData.SNAssignFrom" data-ng-value="1" [disabled]="screenIsViewOnly || domain.disableAgent" (ngModelChange)="dataModified()">
+                                        <input type="radio" (ngModelChange)="valueChanged()" attr.title="{{vari[0].WIP_OPERATIONS}}" [(ngModel)]="interfaceAgentOptionsData.SNAssignFrom" [value]="1" [disabled]="screenIsViewOnly || domain.disableAgent" (ngModelChange)="dataModified()">
                                         {{vari[0].WIP_OPERATIONS}}
                                     </label>
                                 </div>
@@ -187,7 +188,7 @@
                             <div class="row">
                                 <div class="col-md-5">
                                     <label class="wrap-lablel" attr.title="{{vari[0].NONE}}">
-                                        <input type="radio" (ngModelChange)="valueChanged()" attr.title="{{vari[0].NONE}}" [(ngModel)]="interfaceAgentOptionsData.SNAssignFrom" data-ng-value="2" [disabled]="screenIsViewOnly || domain.disableAgent" (ngModelChange)="dataModified()">
+                                        <input type="radio" (ngModelChange)="valueChanged()" attr.title="{{vari[0].NONE}}" [(ngModel)]="interfaceAgentOptionsData.SNAssignFrom" [value]="2" [disabled]="screenIsViewOnly || domain.disableAgent" (ngModelChange)="dataModified()">
                                         {{vari[0].NONE}}
                                     </label>
                                 </div>
@@ -222,14 +223,16 @@
                         <fieldset class="scheduler-border">
                             <legend class="scheduler-border">{{vari[0].WIP_OPERATIONS}}</legend>
                             <tip-grid-angular
+
                                 [gridContainer]="gridAgentWipOperationContainer"
                                 [gridConfig]="gridAgentWipOperationConfig"
                                 [results]="interfaceAgentOptionsData.SNAssignTransTypeList"
                                 [lang]="vari[0]"
                                 [templates]="[
                                     {templateName: 'SNAssignOperationViewTemplate', template: SNAssignOperationViewTemplate},
-                                    {templateName: 'SNAssignOperationEditTemplate', template: SNAssignOperationEditTemplate},
+                                    {templateName: 'SNAssignOperationEditTemplate', template: SNAssignOperationEditTemplate}
                                     ]"
+                                    
                              >
                             </tip-grid-angular>
                         </fieldset>
@@ -367,7 +370,7 @@
                                     <label class="wrap-lablel" attr.title="{{vari[0].NONE}}">
                                         <input type="radio" (ngModelChange)="valueChanged()"
                                             attr.title="{{vari[0].NONE}}"
-                                            [(ngModel)]="outboundAgentOptionsData.TransactionOption" data-ng-value="0"
+                                            [(ngModel)]="outboundAgentOptionsData.TransactionOption" [value]="0"
                                             [disabled]="screenIsViewOnly || domain.disableAgent">
                                         {{vari[0].NONE}}
                                     </label>
@@ -378,7 +381,7 @@
                                     <label class="wrap-lablel" attr.title="{{vari[0].PASS_MRB_QTY_AS_REJECT_QTY}}">
                                         <input type="radio" (ngModelChange)="valueChanged()"
                                             attr.title="{{vari[0].PASS_MRB_QTY_AS_REJECT_QTY}}"
-                                            [(ngModel)]="outboundAgentOptionsData.TransactionOption" data-ng-value="1"
+                                            [(ngModel)]="outboundAgentOptionsData.TransactionOption" [value]="1"
                                             [disabled]="screenIsViewOnly || domain.disableAgent">
                                         {{vari[0].PASS_MRB_QTY_AS_REJECT_QTY}}
                                     </label>
@@ -389,7 +392,7 @@
                                     <label class="wrap-lablel" attr.title="{{vari[0].SEND_DELIVER_TRANSACTIONS_TO_SUBINVENTORY_LOCATIONS}}">
                                         <input type="radio" (ngModelChange)="valueChanged()"
                                             attr.title="{{vari[0].SEND_DELIVER_TRANSACTIONS_TO_SUBINVENTORY_LOCATIONS}}"
-                                            [(ngModel)]="outboundAgentOptionsData.TransactionOption" data-ng-value="2"
+                                            [(ngModel)]="outboundAgentOptionsData.TransactionOption" [value]="2"
                                             [disabled]="screenIsViewOnly || domain.disableAgent"
                                             (click) = "showReceiverOutDeliverWarning()">
                                         {{vari[0].SEND_DELIVER_TRANSACTIONS_TO_SUBINVENTORY_LOCATIONS}}
@@ -596,9 +599,10 @@
                                 class="form-control"
                                 type="date"
                                 attr.title="{{vari[0].DELTEK_RECEIPT_START_DATE}}"
-                                [(ngModel)]="StartDateForDeltek"
                                 [disabled]="screenIsViewOnly || domain.disableAgent"
-                                (ngModelChange)="valueChanged()"
+                                [ngModel]="StartDateForDeltek | date: 'yyyy-MM-dd'"
+                                (ngModelChange)="StartDateForDeltek=$event"
+                                (change)="valueChanged()"
                                 (keydown)="keypressOnReceiptDate($event)"
                             />
                         </div>
@@ -831,6 +835,9 @@
                                     [gridConfig]="activeDirectoryAgentDBMappingGridConfig"
                                     [results]="interfaceAgentOptionsData.ActiveDirDatabaseFieldMapForPersonnel"
                                     [lang]="vari[0]"
+                                    [templates]="[
+                                    {templateName: 'ActiveDirectoryFieldEditTemplate', template: ActiveDirectoryFieldEditTemplate}
+                                    ]"
                                   >
                                 </tip-grid-angular>
                             </div>
@@ -1387,17 +1394,17 @@
 </div>
 
 
-<tip-notification-template-find-form [lang]="vari[0]" [moduleType]="'INT_WO_ROUTE'" (onOkClicked)="notificationTemplateGridClickOK($event)"></tip-notification-template-find-form> 
+<tip-notification-template-find-form [lang]="vari[0]" [moduleType]="'INT_WO_ROUTE'" *ngIf="notificationFindForm.componentLoaded" (onOkClicked)="notificationTemplateGridClickOK($event)"></tip-notification-template-find-form> 
 
 
 <ng-template #SNAssignOperationViewTemplate let-options="options">
     <div>
         <dx-radio-group [items]="radioItems" [value]="options.data.SNAssignOperation == 'A' ? 'A' : 'U'"
-         [readOnly]="false" valueExpr="id" displayExpr="text"  layout="horizontal"></dx-radio-group>
+         [readOnly]="true" valueExpr="id" displayExpr="text"  layout="horizontal"></dx-radio-group>
     </div>
 </ng-template>
 
-<ng-template #SNAssignOperationEditemplate let-options="options">
+<ng-template #SNAssignOperationEditTemplate let-options="options">
     <div>
         <dx-radio-group [items]="radioItems" (onValueChanged)="radioGroupValueChanged($event, options)" [value]="options.data.SNAssignOperation == 'A' ? 'A' : 'U'"
          [readOnly]="false" valueExpr="id" displayExpr="text" layout="horizontal"></dx-radio-group>
@@ -1410,3 +1417,27 @@
         {{options.value}}
     </div>
 </ng-template> -->
+
+
+<ng-template #ActiveDirectoryFieldViewTemplate let-options="options" >
+    <div>
+     <dx-select-box [dataSource]="activeDirectoryAttributesList"
+     [readOnly]="options.data.DatabaseField == 'TM_SUPERVISOR' || options.data.DatabaseField == 'AC_SUPERVISOR'"
+     [value]="options.data.ActiveDirectoryField"
+     [acceptCustomValue]="true"
+     ></dx-select-box>
+    </div>
+ </ng-template>
+
+ 
+<ng-template #ActiveDirectoryFieldEditTemplate let-options="options" >
+   <div>
+    <dx-select-box [items]="activeDirectoryAttributesList"
+    [readOnly]="options.data.DatabaseField == 'TM_SUPERVISOR' || options.data.DatabaseField == 'AC_SUPERVISOR'"
+    [value]="options.data.ActiveDirectoryField"
+    [searchEnabled]="true"
+    [acceptCustomValue]="true"
+    (onValueChanged)="activeDirValueChanged($event,options)"
+    ></dx-select-box>
+   </div>
+</ng-template>

@@ -4,6 +4,7 @@ import { AppEvent } from "src/sm_client/app/appEvent/event.class";
 import { ActiveDirectoryAndDatabaseFieldMap } from "src/sm_client/app/common/dataservice/domain/activeDirectoryAndDatabaseFieldMap.model";
 import { ActiveDirectoryConnectionTestReqDTO } from "src/sm_client/app/common/dataservice/dto/activeDirectoryConnectionTestReqDTO.model";
 import { ActiveDirectoryStgTableMapReqDTO } from "src/sm_client/app/common/dataservice/dto/activeDirectoryStgTableMapReqDTO.model";
+import { UpdateAgentStatusViewRequestDTO } from "src/sm_client/app/common/dataservice/dto/updateAgentStatusViewRequestDTO.model";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { dateToFrmtDate, dateToFrmtDateYyyyMmDd } from "src/sm_client/app/utils/dateUtils";
@@ -88,13 +89,8 @@ export class OptionsComponent extends ConfigurationInterfaceCommonController imp
     }
 
     onConstructor() {
-
-      
         this.userData = this.dataService.getUser().getUserData();
         this.queryData = {};
-        this.interfaceAgentOptionsData = {
-            ActiveDirectoryConfigurationObj: {}
-        };
         this.outboundAgentOptionsData = {};
         this.gridAgentWipOperationContainer = GRID_CONTAINERS_GENERIC_NAMES.GRID_AGENT_WIP_OPERATION_CONTAINER;
         this.sapVendorGridContainer = GRID_CONTAINERS_GENERIC_NAMES.GRID_AGENT_SAP_VENDOR_CONTAINER;
@@ -118,7 +114,7 @@ export class OptionsComponent extends ConfigurationInterfaceCommonController imp
             this.outboundOptionsDataKey = 'TQAToOracleOptions.Data';
             this.isOra = false;
             this.isDeltek = false;
-            console.log(this.queryData);
+       
             if (!objectIsEmpty(this.queryData)) {
                 switch (this.queryData.mrpType) {
                     case 'ORACLE':
@@ -159,14 +155,15 @@ export class OptionsComponent extends ConfigurationInterfaceCommonController imp
                 }
                 
                 if (this.queryData.mrpType == 'TIPQA' && this.queryData.agentType == 'Personnel') {
+                    if(!this.interfaceAgentOptionsData.ActiveDirectoryConfigurationObj) {
+                        this.interfaceAgentOptionsData.ActiveDirectoryConfigurationObj = {};
+                    }
                     this.populateActiveDirectoryDatabaseMapping();
                     this.getActiveDirectoryAttributesList();
                 }
 
             }
-           if(!this.interfaceAgentOptionsData.ActiveDirectoryConfigurationObj) {
-            this.interfaceAgentOptionsData.ActiveDirectoryConfigurationObj = {};
-           }
+         
 
             this.formatPropertiesForUI();
         }
@@ -179,13 +176,15 @@ export class OptionsComponent extends ConfigurationInterfaceCommonController imp
     formatPropertiesForUI() {
         if (this.isOra) {
             if (this.interfaceAgentOptionsData.StartDate) {
-                this.StartDateForOra =  new Date(this.interfaceAgentOptionsData.StartDate);
+                // this.StartDateForOra =  new Date(this.interfaceAgentOptionsData.StartDate);
+                this.StartDateForOra =  (this.interfaceAgentOptionsData.StartDate);
             } else {
                 this.StartDateForOra = null;
             }
         }
         if (this.isDeltek) {
             if (this.interfaceAgentOptionsData.StartDate) {
+                // this.StartDateForDeltek =  new Date(this.interfaceAgentOptionsData.StartDate);
                 this.StartDateForDeltek =  new Date(this.interfaceAgentOptionsData.StartDate);
             } else {
                 this.StartDateForDeltek = null;
@@ -243,10 +242,7 @@ export class OptionsComponent extends ConfigurationInterfaceCommonController imp
         if (this.queryData.agentType == 'Vendor' && this.queryData.mrpType == 'ORACLE') {
             return this.saveVendor();
         }
-        // if (this.interfaceAgentOptionsData && this.interfaceAgentOptionsData.ActivateWoRouteEmail && this.interfaceAgentOptionsData.ActivateWoRouteEmail == "T" &&
-        //  (this.interfaceAgentOptionsData.EmailTemplateWoRoute == null || this.interfaceAgentOptionsData.EmailTemplateWoRoute == undefined) ) {
-        //     return this.messageDialogBoxService.show(this.vari[0].PLEASE_ENTER_EMAIL_TEMPLATE_OR_DEACTIVATE_EMAIL_NOTIFICATION, this.enums.MESSAGE_DIALOG_BOX.OK);
-        // }
+   
         let agentOptionsString = this.queryData.interfaceOptionsString;
         let agentOptionsJson = {};
         if (agentOptionsString != null && agentOptionsString != undefined && agentOptionsString != "") {
@@ -274,16 +270,15 @@ export class OptionsComponent extends ConfigurationInterfaceCommonController imp
             agentOptionsJson[this.outboundOptionsDataKey] = this.outboundAgentOptionsData;
         }
         agentOptionsString = JSON.stringify(agentOptionsJson);
-        let params = {
+        let params: UpdateAgentStatusViewRequestDTO = {
             "agentStatusPk":    this.queryData.agentStatusPk,
             "businessUnit":     this.domain.originalGridDataFromInterface.businessUnit,
             "interfaceOptions": agentOptionsString,
             "updateSchedule":   false,
             "updateOptions":    true
         };
-        this.dataService.saveAgentsInfo(params)
-            .then(result => result.data)
-            .then(data => {
+        this.optionsService.saveAgentsInfo(params)
+            .subscribe(data => {
                 if (data.message) {
                     this.showWarningMessage(data.message);
                 } else {
@@ -340,7 +335,7 @@ export class OptionsComponent extends ConfigurationInterfaceCommonController imp
     }
 
     saveVendor() {
-        let params = {
+        let params: UpdateAgentStatusViewRequestDTO = {
             "updateVendorOptions":     true,
             "oraVendorSupplierOnly":   this.currentBuRecord.oraVendorSupplierOnly,
             "oraPurchaseSupplierOnly": this.currentBuRecord.oraPurchaseSupplierOnly,
@@ -348,9 +343,8 @@ export class OptionsComponent extends ConfigurationInterfaceCommonController imp
             "currentBusinessUnit":     this.currentBuRecord.businessUnit,
             "businessUnit":            this.domain.originalGridDataFromInterface.businessUnit
         };
-        return this.dataService.saveAgentsInfo(params)
-            .then(result => result.data)
-            .then(data => {
+        return this.optionsService.saveAgentsInfo(params)
+            .subscribe(data => {
                 if (data.message) {
                     this.showWarningMessage(data.message);
                 } else {
@@ -498,7 +492,7 @@ export class OptionsComponent extends ConfigurationInterfaceCommonController imp
         this.sapVendorOptionEdit = false;
     }
 
-    getActiveDirectoryPersonnelDataBaseMapGridConfig(this) {
+    getActiveDirectoryPersonnelDataBaseMapGridConfig() {
         let gridConfig = GridComponent.getGridDefaultConfig(this.activeDirectoryAgentDBMappingGridContainer);
         gridConfig.columns = this.optionsService.getActiveDirectoryPersonnelDBMapGridColumns(this.vari[0], this, !this.screenIsViewOnly);
         gridConfig.height = 500;
@@ -570,6 +564,10 @@ export class OptionsComponent extends ConfigurationInterfaceCommonController imp
     }
 
     radioGroupValueChanged(e, options) {
+        options.setValue(e.value);
+    }
+
+    activeDirValueChanged(e, options) {
         options.setValue(e.value);
     }
 

@@ -31,7 +31,7 @@ export class ScheduleComponent extends ConfigurationInterfaceCommonController im
     interfaceAgentOptionsData: InterfaceAgentOptions;
     clonedInterfaceAgentOptionsData: InterfaceAgentOptions;
     ScheduleIntervalNumber: number;
-    ScheduleTime: Date;
+    ScheduleTime: string;
     ScheduleDate: number;
     ScheduleDay: string;
     defaultIntervalTime: number;
@@ -50,8 +50,8 @@ export class ScheduleComponent extends ConfigurationInterfaceCommonController im
         super.onInit();
         this.onConstructor();
 
-       this.subscribeToEventQueueService(this.domain, 'SCHEDULE', (data: any) => {
-            this.queryData = data;
+       this.subscribeToEventQueueService(this.domain, 'SCHEDULE', (data) => {
+            this.queryData = data as AgentInfoDTO;
         });
        this.subscribeToEventQueueService(this.domain, 'CANCEL_CONFIGURATION_INTERFACE_CHANGES', () => {
             this.queryData.agentServer = lodash.cloneDeep(this.agentServer);
@@ -150,6 +150,7 @@ export class ScheduleComponent extends ConfigurationInterfaceCommonController im
                     timeList = [ "01", "00", "00AM" ];
                     this.convertStringToTime(timeList.slice(0));
                 }
+               
             } else if (this.interfaceAgentOptionsData.ScheduleType == 'Weekly') {
                 let i = 0;
                 this.ScheduleDay = this.daysList[Number.parseInt(timeList[i]) ? Number.parseInt(timeList[i]) : 1];
@@ -260,8 +261,10 @@ export class ScheduleComponent extends ConfigurationInterfaceCommonController im
             }
         }
         i++;
-        this.ScheduleTime = new Date();
-        this.ScheduleTime.setHours(hh, mm, ss, 0);
+      
+        this.ScheduleTime = (hh < 10 ? '0' : '') + hh.toString() + ":" + (mm <10 ? '0' : '') + mm.toString() + ":" + 
+        (ss < 10 ? '0' : '') + ss.toString();
+    
     }
 
     convertScheduleTimeToString() {
@@ -279,10 +282,13 @@ export class ScheduleComponent extends ConfigurationInterfaceCommonController im
     }
 
     convertTimeToString() {
-        const hours = (this.ScheduleTime.getHours() % 12) ? this.ScheduleTime.getHours() % 12 : 12;
-        const minutes = this.ScheduleTime.getMinutes();
-        const seconds = this.ScheduleTime.getSeconds();
-        const suffix = (this.ScheduleTime.getHours() > 11) ? 'PM' : 'AM';
+        let time: any = this.ScheduleTime;
+        time = time.split(":");
+        let hours = parseInt(time[0]);
+        let minutes = parseInt(time[1]);
+        let seconds = parseInt(time[2]);
+        const suffix = (hours > 11) ? 'PM' : 'AM';
+        hours = (hours % 12) ? hours % 12 : 12;
         return '' +
             (hours < 10 ? '0' : '') +
             hours +
