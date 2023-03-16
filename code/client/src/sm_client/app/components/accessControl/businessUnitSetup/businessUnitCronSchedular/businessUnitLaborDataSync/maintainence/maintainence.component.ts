@@ -84,14 +84,7 @@ export class MaintainenceComponent extends BusinessUnitLaborDataSyncCommonContro
     
     }
     ngAfterViewInit(): void {
-        // this.gridHelper = new GridHelper(this.tipSharedService.dataService, "eventViewerEmailRecordGridContainerexternalClockData", 
-        // "eventViewerEmailRecordGenericNameexternalClockData", this.gridComponent.getGridInstance());
-
-        // for(let i =0; i <this.agentGrids.length;i++) {
-        //   let helper =   new GridHelper(this.tipSharedService.dataService, this.gridAgentMaintenanceContainer[this.agentGrids[i].grid], 
-        //   "eventViewerEmailRecordGenericNameexternalClockData", this.gridComponents[i].getGridInstance());
-        //   this.gridHelperList.push(helper);
-        // }
+        
         this.initializeGridPaginatedDataSource();
         this.getAgentMaintenanceGridColumns(this.vari[0]);
 
@@ -237,7 +230,7 @@ export class MaintainenceComponent extends BusinessUnitLaborDataSyncCommonContro
         gridConfig.onContentReady = (e) => {
             $log.info('onContentReady');
             if (agent === this.agentGrids[0].grid) {
-                let columnChooserView = (e.component as any).getView("columnChooserView"); // to do
+                let columnChooserView = (e.component as any).getView("columnChooserView"); 
                 if (!columnChooserView._popupContainer) {
                     columnChooserView._initializePopupContainer();
                     columnChooserView.render();
@@ -334,7 +327,7 @@ export class MaintainenceComponent extends BusinessUnitLaborDataSyncCommonContro
         let disableFlag = true;
         for (let i = 0; i < this.agentGrids.length; i++) {
             let container = this.gridAgentMaintenanceContainer[this.agentGrids[i].grid];
-            // let dataGrid = getGridInstance(this.gridAgentMaintenanceContainer[this.agentGrids[i].grid]); to do
+            
             let dataGrid = this.gridComponents.toArray()[i].getGridInstance();
            
             let rows = dataGrid ? dataGrid.getSelectedRowsData() : [];
@@ -358,7 +351,7 @@ export class MaintainenceComponent extends BusinessUnitLaborDataSyncCommonContro
         if(!this.gridComponents) return ;
         let disableFlag = true;
         for (let i = 0; i < this.agentGrids.length; i++) {
-            // let dataGrid = getGridInstance(this.gridAgentMaintenanceContainer[this.agentGrids[i].grid]); to do
+            
             let dataGrid = this.gridComponents.toArray()[i].getGridInstance();
             let rows = dataGrid ? dataGrid.getSelectedRowsData() : [];
             if (rows && rows.length > 0) {
@@ -544,7 +537,6 @@ export class MaintainenceComponent extends BusinessUnitLaborDataSyncCommonContro
                         return this.getPaginatedAgentMaintenanceGridData(params);
                     } else {
                         if ("select" in loadOptions) {
-                            // let dataGrid = getGridInstance(this.gridAgentMaintenanceContainer[this.agentParentGrids[i].grid]); to do
                             let dataGrid = this.gridComponents.toArray()[i].getGridInstance();
 
                             if (this.allSelected) {

@@ -25,7 +25,7 @@ export class BusinessUnitListComponent extends BusinessUnitSetupCommonController
     @ViewChild(TipTreeListComponent) treeListComponent: TipTreeListComponent;
 
 
-    constructor(private businessUnitListService: BusinessUnitListService, domain: BusinessUnitSetupDomain, tipSharedService: TipSharedService, businessunitSetupService: BusinessUnitSetupService) {
+    constructor(private businessUnitListService: BusinessUnitListService,public domain: BusinessUnitSetupDomain, tipSharedService: TipSharedService, businessunitSetupService: BusinessUnitSetupService) {
         super("businessUnitList", domain, tipSharedService, businessunitSetupService);
     }
     
@@ -51,11 +51,10 @@ export class BusinessUnitListComponent extends BusinessUnitSetupCommonController
 
     onConstructor(): void {
         this.buListTreeViewContainer = this.enums.BUSINESS_UNIT_LIST_GRID_CONTAINER;
-        // if ($stateParams && $stateParams.accessType && this.domain) {
-        //     this.domain.accessType = $stateParams.accessType;
-        // } to do
-
-        this.domain.accessType = this.userData && this.userData.menuAccessMap.ACfrmAcBum332 ? this.userData.menuAccessMap.ACfrmAcBum332.accessType : "N";
+        let stateParams = this.tipSharedService.uiRouter.globals.params;
+        if (stateParams && stateParams.accessType && this.domain) {
+            this.domain.accessType = stateParams.accessType;
+        } 
         this.businessUnitListTreeView = [];
         this.lastRowCLickedId = null;
         
@@ -100,12 +99,9 @@ export class BusinessUnitListComponent extends BusinessUnitSetupCommonController
             "enabled":  false,
             "pageSize": 16
         };
-        gridConfig['columns'] = this.businessUnitListService.getBusinessUnitListColumns(this.vari[0]); // to do
+        gridConfig['columns'] = this.businessUnitListService.getBusinessUnitListColumns(this.vari[0]);
         gridConfig['height'] = 550;
         gridConfig['allowColumnReordering'] = true;
-        gridConfig['bindingOptions'] =  {
-            "dataSource": 'vm.results',
-        };
         gridConfig['columnAutoWidth'] = true;
         gridConfig['wordWrapEnabled'] = true;
         if (this.domain.showBuHistory) {

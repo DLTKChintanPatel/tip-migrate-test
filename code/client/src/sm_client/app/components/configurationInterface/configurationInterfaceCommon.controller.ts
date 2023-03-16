@@ -175,32 +175,7 @@ export class ConfigurationInterfaceCommonController extends BaseComponentControl
             });
     }
 
-    // cleanup(eventType, event) {
-    //     $log.info("cleanup eventType =" + eventType);
-    //     var doLogout = true;
-    //     switch (eventType) {
-    //         case "stateChange":
-    //             super.cleanup();
-    //             // $log.info("goingtostate=", super.getGoingToState());
-    //             if (this.domain.recordEdited) {
-    //                 if (this.name != 'configurationInterfaceController') {
-    //                     this.showWarningMessage('SAVE_DATA_WARNING');
-    //                 }
-    //                 event.preventDefault();
-    //             }
-    //             doLogout = false;
-
-    //             break;
-    //         case "unloadHandler": {
-    //             super.cleanup("unloadHandler");
-    //             break;
-    //         }
-    //         default:
-    //             break;
-    //     }
-    //     return doLogout;
-    // }
-
+  
     setActiveAgentSliders() {
         if (!isNullOrEmpty(this.domain.originalGridData)) {
             for (let i = 0; i < this.domain.originalGridData.length; ++i) {
