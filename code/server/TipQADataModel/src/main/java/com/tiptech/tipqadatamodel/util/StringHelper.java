@@ -553,4 +553,25 @@ public final class StringHelper {
         return userHasRequestedAccess;
     }
 
+    /**
+     * This utility method will indicate if the menu access map values provided supports the access Type requested by the caller. Used in instances where
+     * more than one Access Control String is to be provided to provide more readable code.
+     * @param accessTypeRequested
+     * @param menuAccessMapValues
+     * @return false if all of the menuAccessMapValues do not allow for the requested access.
+     *         true if one of the menuAccessMapValues allows for the requested access.
+     */
+    public static boolean doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE accessTypeRequested, String[] menuAccessMapValues) {
+        boolean userHasRequestedAccess = false;
+
+        if (menuAccessMapValues != null && menuAccessMapValues.length > 0) {
+            for (String menuAccessMapValue : menuAccessMapValues) {
+                userHasRequestedAccess = doesUserHaveAccess(accessTypeRequested, menuAccessMapValue);
+                if (userHasRequestedAccess) break;
+            }
+        }
+
+        return userHasRequestedAccess;
+    }
+
 }
