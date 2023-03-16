@@ -1,5 +1,6 @@
+import { BaseInterface } from '../domain/baseInterface.model';
 import { SnTransHist } from '../domain/snTransHist.model';
-export interface TraceElemTransactionsQueryResponseObj extends SnTransHist {
+export interface TraceElemTransactionsQueryResponseObj extends SnTransHist, BaseInterface {
     project?: string;
     tempCodeUsed?: string;
     tempCodeRev?: number;

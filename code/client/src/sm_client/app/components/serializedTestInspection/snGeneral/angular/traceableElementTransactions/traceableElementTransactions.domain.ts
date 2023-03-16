@@ -3,13 +3,15 @@
 
 import { Injectable } from '@angular/core';
 import { EventQueueService } from 'src/sm_client/app/appEvent/event.queue.service';
+import { NcPwadmin } from 'src/sm_client/app/common/dataservice/domain/ncPwadmin.model';
+import { SnSetupDTO } from 'src/sm_client/app/common/dataservice/dto/snSetupDTO.model';
 import { TraceElemTransactionsQueryResponseObj } from 'src/sm_client/app/common/dataservice/dto/traceElemTransactionsQueryResponseObj.model';
 import { DomainEventTypes, TabInfo } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
 import { GenericCodeMaintenanceUtils } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils';
 import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { CodeMaintenanceDomainInterface } from 'src/sm_client/app/interfaces/codeMaintenanceDomain.interface';
 
-export type TraceableElementTransactionsDomainEventTypes = DomainEventTypes | 'OPERATION_CHANGED';
+export type TraceableElementTransactionsDomainEventTypes = DomainEventTypes | 'OPERATION_CHANGED' | 'DELETE_RECORD';
 
 @Injectable({
   providedIn: 'root',
@@ -19,6 +21,7 @@ export class TraceableElementTransactionsDomain extends EventQueueService<Tracea
     currentGridResults: (TraceElemTransactionsQueryResponseObj) [];
     recordEdited: boolean;
     currentSelectedRecord: TraceElemTransactionsQueryResponseObj;
+    originalRecord: TraceElemTransactionsQueryResponseObj;
     originalGridData: (TraceElemTransactionsQueryResponseObj) [];
     newRecord: boolean;
     queryData: any; //Add properties, or create a separate type for queryData
@@ -31,9 +34,9 @@ export class TraceableElementTransactionsDomain extends EventQueueService<Tracea
     viewOnly: boolean;
 
     isShopFloorTransaction : boolean;
-    allAttachmentBarSettings: any;
-    snSetupObj : any;
-    ncPwAdmin: any;
+    allAttachmentBarSettings: any[];
+    snSetupObj: SnSetupDTO;
+    ncPwAdmin: NcPwadmin;
 
     constructor () {
         super();
@@ -47,6 +50,7 @@ export class TraceableElementTransactionsDomain extends EventQueueService<Tracea
         // In case your tabs are different add to the default list or prepare your own list.
         this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("app.traceableelementtransactions", "TRACEABLE_ELEMENT_TRANSACTIONS");
         this.clear();
+        this.clearQueryData();
     }
 
     onBusinessUnitUpdated(userData: any) {
@@ -58,15 +62,15 @@ export class TraceableElementTransactionsDomain extends EventQueueService<Tracea
     }
 
     clear () {
-        this.queryData = {
-            active: true,
-            usingChildren: false
-        };
+        // this.queryData = {
+        //     active: true,
+        //     usingChildren: false
+        // };
         this.recordEdited = false;
         this.newRecord = false;
         this.originalGridData = [];
         this.currentGridResults = [];
-        this.currentSelectedRecord = null;
+        this.currentSelectedRecord = {};
     }
 
     getOriginalGridData() {

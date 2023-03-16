@@ -10,6 +10,7 @@ import { traceableElementTransactionsState } from './traceableElementTransaction
 import { GenericCodeMaintenanceModule } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.module";
 import { GenericCodeMaintenanceHeaderButtonRowModule } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.module";
 import { GenericCodeMaintenanceTabsModule } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.module";
+import { FormsModule } from "@angular/forms";
 
 @NgModule({
   imports: [
@@ -24,7 +25,8 @@ import { GenericCodeMaintenanceTabsModule } from "src/sm_client/app/components/c
     TraceableElementTransactionsFormViewModule,
     GenericCodeMaintenanceModule,
     GenericCodeMaintenanceHeaderButtonRowModule,
-    GenericCodeMaintenanceTabsModule
+    GenericCodeMaintenanceTabsModule,
+    FormsModule
   ],
   declarations: [ TraceableElementTransactions ],
   entryComponents: []
