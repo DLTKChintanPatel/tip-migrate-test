@@ -128,6 +128,7 @@ import { GtTypeModule } from "./codeMaintenance/gtType/gtType.module";
 import { RiMaintenanceModule } from "./riMaintenance/riMaintenance.module";
 
 import { CheckOutTransactionModule } from "./gageAndTool/process/transactions/checkOutTransaction/checkOutTransaction.module";
+import { FaiModule } from "./fai/fai.module";
 
 @NgModule({
   imports: [
@@ -252,6 +253,7 @@ import { CheckOutTransactionModule } from "./gageAndTool/process/transactions/ch
     CommonCalibrationModule,
     IpInspectModule,
 CharManagementModule,
+    FaiModule,
     FailureModeEffectsModule,
     ItemMasterModule,
     RiCommonCriteriaModule,

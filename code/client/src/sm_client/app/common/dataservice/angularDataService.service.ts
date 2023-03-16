@@ -2372,6 +2372,8 @@ import { TmClassListResponseDTO } from './dto/tmClassListResponseDTO.model';
 import { UpdatePersonnelToSkillRecordsRequestDTO } from './dto/updatePersonnelToSkillRecordsRequestDTO.model';
 import { UpdatePersonnelToSkillRecordsResponseDTO } from './dto/updatePersonnelToSkillRecordsResponseDTO.model';
 import { CalineClsListDTO } from './dto/calineClsListDTO.model';
+import { FaiDTO } from './dto/faiDTO.model';
+import { FaiListDTO } from './dto/faiListDTO.model';
 
 
 const HTTP = new WeakMap();
@@ -10256,6 +10258,18 @@ export class AngularDataService {
 
     getToolForLabelPrinting(params: GetToolsForLabelRequestDTO) {
         return this.doPut<GetToolsForLabelResponseDTO>('gt/getToolForLabelPrinting', params);
+    }
+
+    deleteFirstReceipt(params: FaiDTO) {
+        return this.doPut<FaiDTO>('fai/deleteFirstReceipt', params);
+    }
+    
+    queryFai(params: FaiDTO) {
+        return this.doPut<FaiListDTO>('fai/queryFai', params);
+    }
+
+    saveFirstReceipt(params: FaiDTO) {
+        return this.doPut<FaiDTO>('fai/saveFirstReceipt', params);
     }
 }
 
