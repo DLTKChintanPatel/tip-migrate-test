@@ -104,6 +104,7 @@ import { DataSegmentSupOverride } from "../../common/dataservice/domain/dataSegm
 import { MaterialExpirSupOverride } from "../../common/dataservice/domain/materialExpirSupOverride.model";
 import DataSource from "devextreme/data/data_source";
 import { WorkOrderCompleteRequest } from "../../common/dataservice/dto/workOrderCompleteRequest.model";
+import { GridHelper } from "../tipBasicComponents/grid/gridHelper.util";
 
 export const TRANSPARENT_IMAGE = "R0lGODlhAQABAPAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw==";
 export class ShopFloorExecutionCommonController extends BaseComponentController {
@@ -243,6 +244,15 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
     viewOverrideAttachSettings: TipAttachmentSettings;
     currentSelectedViewOverrideRecord: DataSegmentSupOverride | MaterialExpirSupOverride;
     materialExpirViewOverrideGridConfig: TipGridConfig<any>;
+    customDataCalcGridHelper: Map<number, GridHelper>;
+    invItemNumberGridHelper: Map<number, GridHelper>;
+    sfeTimeLapseInfoGridHelper: Map<number, GridHelper>;
+    sfeTimeLapseInfoGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
+    sfeTimeLapseInfoGridGenericName: GRID_CONTAINERS_GENERIC_NAMES;
+    invItemNumberGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
+    invItemNumberGridGenericName: GRID_CONTAINERS_GENERIC_NAMES;
+    customDataCalcGridContainer: string;
+    customDataCalcGridGenericName: string;
     
     constructor(public name: string, public domain: ShopFloorExecutionDomain, public tipSharedService: TipSharedService, 
         public shopFloorExecutionService: ShopFloorExecutionService) {
@@ -3871,20 +3881,19 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                 return true;
             }
         } else {
-            // TODO Migration Need to have a method to get customdatacalc grid component
-            // let dataGrid = getGridInstance( this.customDataCalcGridContainer + element.id);
-            // if (dataGrid) {
-            //     let selectedRow = dataGrid.getSelectedRowsData();
-            //     if (selectedRow && selectedRow.length > 0) {
-            //         return selectedRow[0].retrievalMethod == 'Formula'
-            //             || selectedRow[0].retrievalMethod == 'Entry'
-            //             || element.isReadOnly;
-            //     } else {
-            //         return true;
-            //     }
-            // } else {
-            //     return true;
-            // }
+            let dataGrid = this.domain.customElementGridComponents.get(element.id).getGridInstance();
+            if (dataGrid) {
+                let selectedRow = dataGrid.getSelectedRowsData();
+                if (selectedRow && selectedRow.length > 0) {
+                    return selectedRow[0].retrievalMethod == 'Formula'
+                        || selectedRow[0].retrievalMethod == 'Entry'
+                        || element.isReadOnly;
+                } else {
+                    return true;
+                }
+            } else {
+                return true;
+            }
         }
     }
 
@@ -3902,18 +3911,17 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                 element.selectedRowIndex = rows.findIndex(row => row.data.piece == selectedRow.piece);
             }
         } else {
-            // TODO Migration Need to have a method to get customdatacalc grid component
-            // let dataGrid = getGridInstance(this.customDataCalcGridContainer + element.id);
-            // let selectedRow = dataGrid.getSelectedRowsData()[0];
-            // let rows = dataGrid.getVisibleRows();
-            // element.selectedRowIndex = rows.findIndex(row => row.data.identifier == selectedRow.identifier);
-            // this.machineDataRetrievalMethod = '';
-            // this.deviceId = selectedRow.deviceId ? selectedRow.deviceId : (element.machineDataDeviceId ? element.machineDataDeviceId : "");
-            // this.testName = selectedRow.testName ? selectedRow.testName : (element.machineDataTestName ? element.machineDataTestName : "");
+            let dataGrid = this.domain.customElementGridComponents.get(element.id).getGridInstance();
+            let selectedRow = dataGrid.getSelectedRowsData()[0];
+            let rows = dataGrid.getVisibleRows();
+            element.selectedRowIndex = rows.findIndex(row => row.data.identifier == selectedRow.identifier);
+            this.machineDataRetrievalMethod = '';
+            this.deviceId = selectedRow.deviceId ? selectedRow.deviceId : (element.machineDataDeviceId ? element.machineDataDeviceId : "");
+            this.testName = selectedRow.testName ? selectedRow.testName : (element.machineDataTestName ? element.machineDataTestName : "");
 
             
-            // this.machineDataRetrievalMethod = MachineRetrievalMethods[selectedRow.retrievalMethod] ?? "";
-            // this.machineVariableActual = null;
+            this.machineDataRetrievalMethod = MachineRetrievalMethods[selectedRow.retrievalMethod] ?? "";
+            this.machineVariableActual = null;
         }
     }
 
@@ -7066,6 +7074,11 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                 if (element.elementType == 'timeControlled') {
                     element.startDateFieldChangeEvent = this.startStampClickEvent.bind(this);
                     element.stopDateFieldChangeEvent = this.stopStampClickEvent.bind(this);
+                    if (element.dataGrid) {
+                        this.invItemNumberGridHelper.set(element.elementId, new GridHelper(this.tipSharedService.dataService, 
+                            this.invItemNumberGridContainer + element.elementId.toString(), this.invItemNumberGridGenericName, 
+                            element.dataGrid.getGridInstance()));
+                    }
                 }
                 if (element.elementType === 'datetime') {
                     element.showStampUnStampButton = true;
@@ -7099,8 +7112,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                 }
                 if (element.elementType === 'attachmentbarWithTextarea') {
                     element.attachmentSettings = this.getAttachmentSettings(false, groupManagementInfo);
-                    // TODO migration need to get attachment bar components from elements
-                    // this.instCustomElementAttachmentBarSettings.push(element.attachmentSettings);
+                    this.instCustomElementAttachmentBarComponents.push(element.attachmentBarComponent);
                     element.attachmentSaveEvent = () => {
                         this.customeElementDataInstUpdated();
                         if (!this.customElementData[element.id]) {
@@ -7160,9 +7172,14 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                                     this.domain.timeLapseBatchSelectGridData = data.timeLapseBatchSelectList;
                                     this.setStatusTimeLapseBatchSelectList(data.timeLapseOperationDataList, data.timeLapseBatchSelectList);
                                     this.updateTimeLapseView(this.customDataCaptureInstView, this.customInstElementsDataFromDb, this.customElementData, groupManagementInfo);
+                                    if (element.dataGrid) {
+                                        this.sfeTimeLapseInfoGridHelper.set(element.elementId, new GridHelper(this.tipSharedService.dataService, 
+                                            this.sfeTimeLapseInfoGridContainer + element.elementId.toString(), this.sfeTimeLapseInfoGridGenericName, 
+                                            element.dataGrid.getGridInstance()));
+                                    }
                                 }
                             }
-
+                            
                             customElementCounter += 1;
                             if (customElementCounter == this.customDataCaptureInstView.length) {
                                 resolveFunc();
@@ -7195,6 +7212,12 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                     this.numOfCustomRows.set(element.id, this.currentCustomGrid.get(element.id).length);
                     this.customDataCalculationElements.push(element);
                     this.elementIdtoCustomElement.set(element.id, this.customDataCalculationElements.length - 1);
+                    if (element.dataGrid) {
+                        this.customDataCalcGridHelper.set(element.elementId, new GridHelper(this.tipSharedService.dataService, 
+                            this.customDataCalcGridContainer + element.elementId.toString(), this.customDataCalcGridGenericName + element.elementId.toString(), 
+                            element.dataGrid.getGridInstance()));
+                        this.domain.customElementGridComponents.set(element.elementId, element.dataGrid);
+                    }
                 }
 
                 if (element.elementType == 'recordAsset' && element.assetInputType == 'undefined') {

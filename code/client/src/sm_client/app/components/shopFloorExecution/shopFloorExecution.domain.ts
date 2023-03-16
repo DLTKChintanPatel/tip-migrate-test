@@ -5,7 +5,7 @@ import { TipGridConfig } from "../tipBasicComponents/grid/grid.types";
 import lodash from "lodash";
 import $log from 'hlog';
 import { SfeClock } from "../../common/dataservice/domain/sfeClock.model";
-import { TipQaUiElement } from "../tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
+import { TipQaUiElement, TipQaUiElementId } from "../tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
 import { SfeListInfo, ListQueryType, ShopFloorWorkOrderStep, ShopFloorOperationInfo, ShopFloorWorkOrderItem, GroupManagementCompletionStatus, TimeLapseGridFetchInfo, OpCritRequiredToolsExtended , ShopDataInfoType, SfeCustomElementsInfo, SfeTipQaUiElement, SetWorkingQuantityParam, SfeTimeLapseBatchSelectListRecordDTO} from "./shopFloorExecution.types";
 import { BasicDropdownElement } from "../../types/tipBasicTypes";
 import { TipGridDataSource } from "../tipBasicComponents/grid/gridDataSource.util";
@@ -48,7 +48,7 @@ import { GWorkOrderOperationSteps } from "../../common/dataservice/domain/gWorkO
 import { SnBomLower } from "../../common/dataservice/domain/snBomLower.model";
 import DataSource from "devextreme/data/data_source";
 import { SfeClockSubDTO } from "../../common/dataservice/domain/SfeClockSubDTO.model";
-import { TipSfeQueryBuilderModuleType } from "../tipBasicComponents/sfe-query-builder/sfe-query-builder.types";
+import { TipSfeClockComponent } from "../common/tipSfeClockAngular/tipSfeClock.component";
 
 
 export type DmDomainEvents = "PROCESS_DM" | "BATCH_LOCKED" | "OP_STEP_READONLY_LOGIC_CHANGED" | "LOAD_OPERATIONS" | "GROUP_MANAGEMENT_MODAL_CLOSED" | "FOCUS_ON_INSTRUCTION_DATA_SEGMENT"
@@ -327,8 +327,9 @@ export class ShopFloorExecutionDomain extends EventQueueService<DmDomainEvents,a
     sfeGroupListingGridConfig: TipGridConfig<OperationStepBatchDTO>;
     multipleOperationClockOnWarningGridData: SfeClockSubDTO[];
     disableTraceabilityAndShopData: boolean;
-    secondPaneVisible: boolean;
     firstPaneVisible: boolean;
+    secondPaneVisible: boolean;
+    tipSfeClockComponent: TipSfeClockComponent;
     timeLapseWarningResolveFunc: () => void;
     groupManagementCompleteBatchDeferred: (groupManagementCompletionStatus: GroupManagementCompletionStatus) => void;
     timeLapsePromptCheckDeferred: (currentSetWorkingQuantityParams?: SetWorkingQuantityParam) => void;
@@ -347,7 +348,7 @@ export class ShopFloorExecutionDomain extends EventQueueService<DmDomainEvents,a
     sfeOperationsGridHelper: GridHelper;
     sfeOperationQuickDataGrid: GridComponent;
     sfeOperationsDataGrid: GridComponent;
-    customElementGridComponents: Map<number, GridComponent>;
+    customElementGridComponents: Map<TipQaUiElementId, GridComponent>;
 
     itemMasterControlFindFormComponent = new LazyLoadedChildHelper<ItemMasterControlFindFormComponent>();
     workOrderFindFormComponent = new LazyLoadedChildHelper<WorkOrderFindFormComponent>();
@@ -367,13 +368,6 @@ export class ShopFloorExecutionDomain extends EventQueueService<DmDomainEvents,a
     opMapSource: DataSource;
     preventOpStepSelectionChangeDueToLinkedNCInProgress: boolean;
     serialNumbersClickOK: Function;
-    focusId: string
-    savedDataWarningMsgs: any[]
-    userAcceptedWarnings: any[]
-	step: ShopFloorWorkOrderStep;
-	woInfo: ShopFloorWorkOrderItem;
-	sfeOperation: ShopFloorOperationInfo;
-    clockState: SfeClock;
 
     constructor() {
         super();
@@ -552,11 +546,11 @@ export class ShopFloorExecutionDomain extends EventQueueService<DmDomainEvents,a
         this.current.selectedListRow = selectedListRow;
     }
 
-    getQueryType(): TipSfeQueryBuilderModuleType {
+    getQueryType(): string {
         return this.current.queryType;
     }
 
-    setQueryType(qt: TipSfeQueryBuilderModuleType) {
+    setQueryType(qt: string) {
         if (qt == "SFE_WO" && this.current != this.infoWO) {
             this.current = this.infoWO;
         }

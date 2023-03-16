@@ -172,13 +172,9 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     serialGroupStepSelectGridContainer: string;
     sfeRequiredToolListingGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
     sfeRequiredToolListingGridGenericName: GRID_CONTAINERS_GENERIC_NAMES;
-    invItemNumberGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
-    invItemNumberGridGenericName: GRID_CONTAINERS_GENERIC_NAMES;
     promptInvItemNumberGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
     promptInvItemNumberGridGenericName: GRID_CONTAINERS_GENERIC_NAMES;
     materialExpirViewOverrideGridGenericName: GRID_CONTAINERS_GENERIC_NAMES;
-    sfeTimeLapseInfoGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
-    sfeTimeLapseInfoGridGenericName: GRID_CONTAINERS_GENERIC_NAMES;
     sfeTimeLapseCommencementGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
     sfeTimeLapseCommencementGridGenericName: GRID_CONTAINERS_GENERIC_NAMES;
     sfeTimeLapseCompletionGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
@@ -291,8 +287,6 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     dateCompletionScheduled: string;
     routeRevision: number;
     isSerialized: boolean;
-    customDataCalcGridContainer: string;
-    customDataCalcGridGenericName: string;
     skillLevelInfoGridHelper: GridHelper;
     serialNumberGridHelper: GridHelper;
     viewTimeGridHelper: GridHelper;
@@ -312,9 +306,6 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     tcLowerLevelGridHelper: GridHelper;
     serialGroupStepSelectGridHelper: GridHelper;
     duplicateInventoryTcLowerGridHelper: GridHelper;
-    customDataCalcGridHelper: Map<number, GridHelper>;
-    invItemNumberGridHelper: Map<number, GridHelper>;
-    sfeTimeLapseInfoGridHelper: Map<number, GridHelper>;
     incompleteSerialNumbers: string[];
     authenticateWarningMessage: string;
     resumeIssuedQuantity: Function;
@@ -8309,7 +8300,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     machineFunction(element: SfeTipQaUiElement, url: string, params: any, index: number): void {
         this.shopFloorExecutionService.getInspectMachineFuncResponse(url, params).then(data=>{
             if (data.message) {
-                this.messageDialogBoxService.show(message, MESSAGE_DIALOG_BOX.OK);
+                this.messageDialogBoxService.show(data.message, MESSAGE_DIALOG_BOX.OK);
             } else {
                 if (data.value || (params.testName && data[params.testName])) {
                     if (element.isInPollingMode || params.machineDataRetrievalMethod == 'S') {
