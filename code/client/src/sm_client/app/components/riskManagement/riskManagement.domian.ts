@@ -3,63 +3,83 @@ import { EventQueueService } from "../../appEvent/event.queue.service";
 import { GCategory } from "../../common/dataservice/domain/GCategory.model";
 import { RskPotAreaOfImpact } from "../../common/dataservice/domain/rskPotAreaOfImpact.model";
 import { RskPwadmin } from "../../common/dataservice/domain/rskPwadmin.model";
-import { LazyLoadedChildHelper } from "../../sharedTools/LazyLoadedChildHelper";
+import { RskRecord } from "../../common/dataservice/domain/rskRecord.model";
+import { RskTaskPlan } from "../../common/dataservice/domain/rskTaskPlan.model";
+import { RskTypeHist } from "../../common/dataservice/domain/rskTypeHist.model";
+import { RiskManagementResponseDTO } from "../../common/dataservice/dto/riskManagementResponseDTO.model";
+import { RskAdditionalInfoDTO } from "../../common/dataservice/dto/rskAdditionalInfoDTO.model";
+import { RskListResultDTO } from "../../common/dataservice/dto/rskListResultDTO.model";
 import { dateToFrmtDateDetailedWithoutAmPm } from "../../utils/dateUtils";
-import { TipInfoDrilldownComponent } from "../common/tipInfoDrilldown/tipInfoDrilldown.component";
-import { TipAttachmentBarComponent, TipAttachmentSettings } from "../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
+import { TipAttachmentBarComponent } from "../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import { RskProcessQueryParams } from "./rskList/rskList.component";
 
-export type RskDomainEvents = "CREATE_RSK" | "SAVE_RSK" | "RSK_RECORD_CHANGED" | "MAKE_SCREEN_VIEW_ONLY"| "PROCESS_TO_NEXT_STATUS";
+export type RskDomainEvents = "CREATE_RSK" | "SAVE_RSK" | "RSK_RECORD_CHANGED" | "MAKE_SCREEN_VIEW_ONLY" | "PROCESS_TO_NEXT_STATUS";
 
 export type RskDateTypeKeys = 'rskDateCreat'|'dateModified'|'dueDate'|'rskExtension'|'dateRiskCompleted'|'processDateWp'|'processDateAppr'|'processDateWcl'|'processDateCls'|'nextEscDate'
 
-// export interface ExtendedRskRecord extends Omit<RskRecord, RskDateTypeKeys>, RskAdditionalInfoDTO {
-//     'rskDateCreat'?: Date | string;
-//     'dateModified'?: Date | string;
-//     'dueDate'?: Date | string;
-//     'rskExtension'?: Date | string;
-//     'dateRiskCompleted'?: Date | string;
-//     'processDateWp'?: Date | string;
-//     'processDateAppr'?: Date | string;
-//     'processDateWcl'?: Date | string;
-//     'processDateCls'?: Date | string;
-//     'nextEscDate'?: Date | string;
-// }
+export interface ExtendedRskRecord extends Omit<RskRecord, RskDateTypeKeys>, RskAdditionalInfoDTO {
+    'rskDateCreat'?: Date | string;
+    'dateModified'?: Date | string;
+    'dueDate'?: Date | string;
+    'rskExtension'?: Date | string;
+    'dateRiskCompleted'?: Date | string;
+    'processDateWp'?: Date | string;
+    'processDateAppr'?: Date | string;
+    'processDateWcl'?: Date | string;
+    'processDateCls'?: Date | string;
+    'nextEscDate'?: Date | string;
+}
 
-// export interface RskData extends Omit<ChangeManagementResponseDTO, "rskRecord"> {
-//     rskRecord?: ExtendedRskRecord,
-// }
+export interface RskData extends Omit<RiskManagementResponseDTO, "rskRecord"> {
+    rskRecord?: ExtendedRskRecord,
+}
+
+export type RskProcessHeaderInfo = {
+    rsknumber?: string,
+    rskStatus?: string,
+    rskWhoResp?: string,
+    rsksn?: number,
+    rskRev?: string,
+    revision?: number,
+    whoModified?: string,
+    dateModified?: string,
+    rskSupplier?: string,
+    siteCode?: string,
+    businessUnit?: string,
+    rskPn?: string,
+    partDescription?: string,
+    dueDate?: string,
+    rskExtension?: string,
+    hasTaskPlan?: boolean,
+    taskPlanData?: RskTaskPlan[]
+}
 
 @Injectable ({
         providedIn: "root"
     })
 export class RiskManagementDomain extends EventQueueService<RskDomainEvents,any> implements DomainInterface {
     userData: any;
-    currentGridResults: any[];
-    originalRskGridData: any[];
-    selectedRskListRow: any;
-    allSelectedRskListRows: any[];
+    currentGridResults: RskListResultDTO[];
+    originalRskGridData: RskListResultDTO[];
+    selectedRskListRow: RskListResultDTO;
+    allSelectedRskListRows: RskListResultDTO[];
     currentRskRecordIndex: number;
     query: RskProcessQueryParams;
     isRskCreating: boolean;
     isRskUpdating: boolean;
-    headerInfo: any;
-    originalCurrentSelectedRow: any;
+    headerInfo: RskProcessHeaderInfo;
+    originalCurrentSelectedRow: RskListResultDTO;
     lockedSnInCurrentSession: number;
     currentRecordLockedByOther: boolean;
     recordLockStatusMessage: string;
-    rskData: any;
+    rskData: RskData;
     categoryList: GCategory[];
-    changeDispositionList: any[];
-    changeClassificationList: any[];
-    changePriorityList: any[];
     riskAssessmentLevelList: string[];
     currentTab: string;
     processEnabled: boolean;
     userHasEditAccess: boolean;
     subscribedRecords: number[];
     showDetail: boolean;
-    allAttachmentBarSettings: TipAttachmentSettings[];
     allAttachmentBarComponents: TipAttachmentBarComponent[] = [];
     lockedByOther: boolean;
     supplierRestrictionObj: any;
@@ -67,9 +87,9 @@ export class RiskManagementDomain extends EventQueueService<RskDomainEvents,any>
     processingGridDataEdited: boolean;
     rskPwadmin: RskPwadmin;
     CHANAGE_MANAGEMENT_ENUMS: any;
-    rskTaskPlanGridData: any[];
+    rskTaskPlanGridData: RskTaskPlan[];
     potentialAreasOfImpactList: RskPotAreaOfImpact[];
-    infoDrillDown = new LazyLoadedChildHelper<TipInfoDrilldownComponent>();
+    showDetailed: boolean;
     constructor () {
         super();
         this.userData = {};
@@ -94,93 +114,96 @@ export class RiskManagementDomain extends EventQueueService<RskDomainEvents,any>
         this.rskTaskPlanGridData = [];
         this.clear ();
     }
-    onBusinessUnitUpdated(userData: any) {
+
+    onBusinessUnitUpdated(userData: any): void {
         this.setUserData(userData)
     }
-    setUserData(userData: any) {
+
+    setUserData(userData: any): void {
         this.userData = userData;
-    }    
+    }
+
     shouldClear(userData: any): boolean {
         return (userData && this.userData && this.userData.businessUnit !== userData.businessUnit)
     }
 
-    clear () {
+    clear (): void {
         this.rskPwadmin = {};
         this.rskData = {};
         this.processEnabled = false;
         this.userHasEditAccess = false;
         this.subscribedRecords = [];
         this.showDetail = false;
-        this.allAttachmentBarSettings = [];
         this.processingGridDataEdited = false;
+        this.showDetailed = false;
     }
 
-    getProcessEnabled () {
+    getProcessEnabled (): boolean {
         return this.processEnabled && !this.lockedByOther;
     }
 
-    setProcessEnabled ( processEnabled: boolean ) {
+    setProcessEnabled (processEnabled: boolean) {
         this.processEnabled = processEnabled;
     }
 
-    setRskRecord ( rskRecord: any ) {
+    setRskRecord(rskRecord: ExtendedRskRecord): void {
         this.rskData.rskRecord = rskRecord;
     }
 
-    getRskRecord (): any {
+    getRskRecord(): ExtendedRskRecord {
         return this.rskData.rskRecord;
     }
 
-    setRskData ( result: any ) {
+    setRskData(result: RskData): void {
         this.rskData = result;
     }
 
-    getRskData () {
+    getRskData(): RskData {
         return this.rskData;
     }
 
-    setRskType ( rskType: any ) {
+    setRskType(rskType: RskTypeHist): void {
         this.rskData.rskType = rskType;
     }
 
-    getRskType (): any {
+    getRskType(): RskTypeHist {
         return this.rskData.rskType;
     }
 
-    setIsRskRecordViewOnly ( isViewOnly: boolean ) {
+    setIsRskRecordViewOnly (isViewOnly: boolean): void {
         this.rskData.isRskViewOnly = isViewOnly;
     }
 
-    isRskRecordViewOnly () {
+    isRskRecordViewOnly (): boolean {
         return this.rskData.isRskViewOnly;
     }
 
-    setRskRecordAdditionalInfo ( additionalInfo: any ) {
+    setRskRecordAdditionalInfo (additionalInfo: RskAdditionalInfoDTO) {
         this.rskData.additionalInfo = additionalInfo;
     }
 
-    getRskRecordAdditionalInfo () {
+    getRskRecordAdditionalInfo (): RskAdditionalInfoDTO {
         return this.rskData.additionalInfo;
     }
 
-    setIsRskCreating(value: boolean) {
+    setIsRskCreating(value: boolean): void {
         this.isRskCreating = value;
     }
 
-    setIsRskUpdating(value: boolean) {
+    setIsRskUpdating(value: boolean): void {
         this.isRskUpdating = value;
     }
 
-    setSelectedListRow(rskRecord: any) {
+    setSelectedListRow(rskRecord: any): void {
         this.selectedRskListRow = rskRecord;
     }
 
-    getSelectedListRow() {
+    getSelectedListRow(): RskListResultDTO {
         return this.selectedRskListRow;
     }
 
-    setHeaderInfo(rowData: any | any) { //To-Do change type
-        if ( rowData ) {
+    setHeaderInfo(rowData: ExtendedRskRecord): void {
+        if (rowData) {
             this.headerInfo.rsknumber = rowData.rsknumber;
             this.headerInfo.rskStatus = rowData.rskStatus;
             this.headerInfo.rskWhoResp = rowData.rskWhoResp;
@@ -201,7 +224,7 @@ export class RiskManagementDomain extends EventQueueService<RskDomainEvents,any>
         }
     }
 
-    clearHeaderInfo() {
+    clearHeaderInfo(): void {
         this.headerInfo.rsknumber = null;
         this.headerInfo.rskStatus = null;
         this.headerInfo.rskWhoResp = null;
@@ -213,18 +236,17 @@ export class RiskManagementDomain extends EventQueueService<RskDomainEvents,any>
         this.headerInfo.rskSupplier = null;
         this.headerInfo.siteCode = null;
         this.headerInfo.businessUnit = null;
-        //this.headerInfo.hasTaskPlan = false; What is for rskTask?
     }
 
-    setOriginalCurrentSelectedRow(record: any) {
+    setOriginalCurrentSelectedRow(record: any): void {
         this.originalCurrentSelectedRow = record;
     }
 
-    getCategoryList() {
+    getCategoryList(): GCategory[] {
         return this.categoryList;
     }
 
-    getRiskAssessmentLevelList() {
+    getRiskAssessmentLevelList(): string[] {
         return this.riskAssessmentLevelList;
     }
 }

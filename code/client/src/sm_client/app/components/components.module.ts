@@ -99,9 +99,7 @@ import { DataSegmentExportModule } from "./dataSegmentExportAngular/dataSegmentE
 import { AssetInventoryModule } from "./codeMaintenance/assetInventory/assetInventory.module";
 import { LoginIdModule } from "./accessControl/loginId/loginId.module";
 import { IssuedToUpdateModule } from "./gageAndTool/process/transactions/issuedToUpdate/issuedToUpdate.module"
-
 import { DmTypeModule } from "./codeMaintenance/dmType/dmType.module";
-
 import { GageRRModule } from "./gageAndTool/process/gageRR/gageRR.module";
 import { OperationCodeModule } from "./codeMaintenance/operationCode/operationCode.module";
 import { RecordToolUsageModule } from "./gageAndTool/process/transactions/recordToolUsage/recordToolUsage.module"
@@ -121,13 +119,15 @@ import { CharManagementModule } from "./charManagement/charManagement.module";
 import {ItemMasterModule} from "./codeMaintenance/itemMaster/itemMaster.module";
 import { RiCommonCriteriaModule } from "./riAdministration/riCommonCriteria/riCommonCriteria.module";
 import { ConsumableTransactionModule } from "./gageAndTool/process/transactions/consumableTransaction/consumableTransaction.module";
-
 import { CheckInTransactionModule } from "./gageAndTool/process/transactions/checkInTransaction/checkInTransaction.module";
 import { AssetTransactionModule } from "./codeMaintenance/assetTransaction/assetTransaction.module";
 import { GtTypeModule } from "./codeMaintenance/gtType/gtType.module";
 import { RiMaintenanceModule } from "./riMaintenance/riMaintenance.module";
 import { SupplierCategoryModule } from "./supplierCategoryAngular/supplierCategory.module";
 
+import { CheckOutTransactionModule } from "./gageAndTool/process/transactions/checkOutTransaction/checkOutTransaction.module";
+import { RskTypeModule } from "./riskManagement/rskAdministration/rskModuleSetup/rskType/rskType.module";
+import { SerialAssignModule } from "./serialAssign/serialAssign.module";
 
 @NgModule({
   imports: [
@@ -258,8 +258,11 @@ CharManagementModule,
     CheckInTransactionModule,
     ConsumableTransactionModule,
     AssetTransactionModule,
+    RskTypeModule,
     GtTypeModule,
     RiMaintenanceModule,
+    CheckOutTransactionModule,
+    SerialAssignModule,
     SupplierCategoryModule,
   ],
   entryComponents: []

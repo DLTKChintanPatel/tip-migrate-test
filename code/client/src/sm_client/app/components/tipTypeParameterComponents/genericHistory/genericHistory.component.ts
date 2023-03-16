@@ -179,7 +179,7 @@ export class GenericHistory implements AfterViewInit {
                     .then(element => {
                         element.showInfoDrilldown(this.vari[0].TRANSACTED_BY, {
                             drilldownType: new Enums().INFO_DRILLDOWN_TYPE.ASSIGNTO,
-                            drilldownValue: data.approvedby,
+                            drilldownValue: data.actionBy,
                             businessUnit: data.businessUnit
                         });
                     })

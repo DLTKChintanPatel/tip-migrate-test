@@ -13,7 +13,7 @@ import tcDetailService from './../../traceableConfiguration/tcDetail/tcDetail.sv
 import infoDrilldownForm from '../../common/infoDrilldownForm/infoDrilldownForm';
 import MemoTextFindForm from '../../common/memoTextFindForm/memoTextFindForm';
 import uidForm from '../../common/uidForm/uidForm';
-import spcPastResultDetailsStandalone from '../../statisticalProcessControl/spcProcess/spcPastResults/spcPastResultsDetails/spcPastResultsDetails.standalone';
+import spcPastResultDetailsStandalone from '../../statisticalProcessControl/spcProcess/spcPastResults/spcPastResultsDetails/spcPastResultsDetails.standalone.module';
 // import SFEQueryPopup from '../../../common/sfeQueryPopup/sfeQueryPopup';  , 'sfequerypopup'
 // import WorkOrderFindForm from '../../../common/workOrderFindForm/workOrderFindForm';
 // import PartNumberFindForm from '../../../common/partNumberFindForm/partNumberFindForm';

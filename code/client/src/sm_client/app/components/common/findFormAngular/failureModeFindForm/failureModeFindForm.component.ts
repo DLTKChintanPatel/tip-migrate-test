@@ -8,6 +8,7 @@ import { FindFormGridInfo } from '../findForm/findForm.types';
 import { FindFormComponent } from '../findForm/findForm.component';
 import { FindFormGridComponent } from '../findForm/findFormGrid/findFormGrid.component';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { FmeFailureMode } from 'src/sm_client/app/common/dataservice/domain/fmeFailureMode.model';
 
 @Component({
   selector: 'tip-failure-mode-find-form',
@@ -16,7 +17,7 @@ import { AngularDataService } from '../../../../common/dataservice/angularDataSe
 
 export class FailureModeFindFormComponent implements OnInit {
 	@Input() lang: any;
-    @Output() onOkClicked= new EventEmitter<any[]>();
+    @Output() onOkClicked= new EventEmitter<FailureModeFindFormEvent>();
     multiSelect: boolean = false;
     findForm: FailureModeFindFormDataType;
     dataService: DataService;
@@ -116,3 +117,5 @@ export class FailureModeFindFormComponent implements OnInit {
 type FailureModeFindFormDataType = {
     failureMode?: string;
 }
+
+export type FailureModeFindFormEvent = FmeFailureMode[];

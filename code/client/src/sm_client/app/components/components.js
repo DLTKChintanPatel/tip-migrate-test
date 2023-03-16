@@ -49,7 +49,7 @@ import './masterData/masterData';
 //import './partGroupToCommonRelation/partGroupToCommonRelation';
 // import './ipCommodityToCommonRelation1/ipCommodityToCommonRelation';
 //import './processToCommonRelation/processToCommonRelation';
-import serialAssign from './serialAssign/serialAssign';
+// import serialAssign from './serialAssign/serialAssign';
 import './codeMaintenance/dataSegment/dataSegment';
 // import './codeMaintenance/approvalGroup/approvalGroup';
 import './workInstruction/workInstruction';
@@ -109,7 +109,7 @@ import './codeMaintenance/gtMaster/gtMaster';
 import './codeMaintenance/gtTransaction/gtTransaction';
 import './codeMaintenance/gtInTransaction/gtInTransaction';
 // import checkInTransaction from './gageAndTool/process/transactions/checkInTransaction/checkInTransaction';
-import checkOutTransaction from './gageAndTool/process/transactions/checkOutTransaction/checkOutTransaction';
+// import checkOutTransaction from './gageAndTool/process/transactions/checkOutTransaction/checkOutTransaction';
 //import './codeMaintenance/assetTransaction/assetTransaction';
 //import './codeMaintenance/issuetoUpdate/issuetoUpdate';
 // import './complaintHandling/chAdministration/chModuleSetup/chLetterType/chLetterType';
@@ -142,7 +142,6 @@ import temperatureControlledMaterial from './temperatureControlledMaterial/tempe
 import apqEscalation from './advProductQuality/apqAdministration/apqGeneral/apqEscalation/apqEscalation';
 // import ipSkipLot from './ipInspectAdministration/ipSkipLot/ipSkipLot';
 import './sfeDashboard/sfeDashboard';
-import rskType from './riskManagement/rskAdministration/rskModuleSetup/rskType/rskType';
 //import rskReports from './riskManagement/rskReports/rskReports';
 // import failureModeEffects from './failureModeEffects/failureModeEffects';
 // import fmeType from './failureModeEffects/fmeAdministration/moduleSetup/fmeType/fmeType';
@@ -194,7 +193,7 @@ export default angular.module('app.components', [
     'app.sfedashboard',
     stepOrderFindFormModule.name, // added to ignore stepOrderFindFormModule not found in ipInspect
     'app.fai',
-    serialAssign.name,
+   // serialAssign.name,
     'app.documentviewer',
     // 'app.ipcommoncriteria',
     'app.masterdata',
@@ -262,7 +261,7 @@ export default angular.module('app.components', [
     'app.gttransaction',
     'app.gtintransaction',
     // checkInTransaction.name,
-    checkOutTransaction.name,
+    // checkOutTransaction.name,
     //'app.assettransaction',
     //'app.issuetoupdate',
     // 'app.rimaintenance',
@@ -307,7 +306,6 @@ export default angular.module('app.components', [
     //aqpReports.name,
     // apqEscalation.name,
     // ipSkipLot.name,
-    rskType.name,
     //rskReports.name,
     // ipSkipLot.name,
     // "app.datasegmentexport",
