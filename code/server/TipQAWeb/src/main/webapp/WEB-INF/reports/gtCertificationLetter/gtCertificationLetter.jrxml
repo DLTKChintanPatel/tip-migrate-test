@@ -404,7 +404,7 @@
 	<title>
 		<band height="104" splitType="Stretch">
 			<textField>
-				<reportElement positionType="Float" mode="Transparent" x="180" y="64" width="200" height="40" uuid="f424cc77-2f84-4874-af3e-22818b7d88ce"/>
+				<reportElement positionType="Float" mode="Transparent" x="110" y="64" width="340" height="40" uuid="f424cc77-2f84-4874-af3e-22818b7d88ce"/>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font size="18" isBold="true"/>
 				</textElement>
