@@ -256,13 +256,18 @@ export class MaintainenceComponent extends ConfigurationInterfaceCommonControlle
 
         gridConfig.onCellClick = ( e ) => {
             if (this.editedGridRows.get(agent) != null) {
-                if (this.editedGridRows.get(agent) !== e.rowIndex) {
+                let index = this.editedGridRows.get(agent)
+                if (index !== e.rowIndex) {
+                    e.component.selectRowsByIndexes([index]);
                     let message = this.vari[0].PLEASE_SAVE_OR_CANCEL_ROW_CHANGES_FOR_HOST_RECORD;
                     this.tipSharedService.messageDialogBoxAngularService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
-                    e.component.deselectRows([e.data]);
                     return;
                 }
-            } 
+            } else {
+              if(e.column.dataField) {
+                e.component.selectRowsByIndexes([e.rowIndex]);
+              }   
+            }
           
         };
 
@@ -274,6 +279,8 @@ export class MaintainenceComponent extends ConfigurationInterfaceCommonControlle
             if (editedIndex != null && editedIndex != index) {
                 e.cancel = true;
                 e.component.selectRowsByIndexes( [editedIndex] );
+            } else if(editedIndex == null) {
+                e.component.selectRows([e.data], false);
             }
         };
 
