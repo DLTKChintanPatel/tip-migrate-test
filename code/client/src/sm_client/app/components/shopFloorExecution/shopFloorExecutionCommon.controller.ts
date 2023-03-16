@@ -20,7 +20,6 @@ import { GRID_CONTAINERS_GENERIC_NAMES, ITEM_MASTER_HOLD, MESSAGE_DIALOG_BOX } f
 import { ActionItem } from "../../common/dataservice/domain/actionItem.model";
 import { OperationStepBatchDTO } from "../../common/dataservice/dto/operationStepBatchDTO.model";
 import { SFEToolUsageDTO } from "../../common/dataservice/dto/sFEToolUsageDTO.model";
-import { CustomElementGetResponseDTO } from "../../common/dataservice/dto/customElementGetResponseDTO.model";
 import { CustomElementDTO } from "../../common/dataservice/dto/customElementDTO.model";
 import { buildfailedOpCode, getToFixedOrIntegerValue } from "../../utils/tipUtils";
 import { TipAttachmentBarComponent, TipAttachmentSettings } from "../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
@@ -84,7 +83,6 @@ import { UserSkillLevelAccessInfo } from "../../common/dataservice/domain/userSk
 import { TestInspectListRequestDTO } from "../../common/dataservice/dto/testInspectListRequestDTO.model";
 import { SFEInstructionDataRequestDTO } from "../../common/dataservice/dto/sFEInstructionDataRequestDTO.model";
 import { SFEClockRequestDTO } from "../../common/dataservice/dto/sfeClockRequestDTO.model";
-import { runClockOff, runClockOn, runMultiClock } from "../common/sfeClock/sfeClock.controller";
 import { GetWorkOrderOperationStepsForMassUpdateRequestDTO } from "../../common/dataservice/dto/getWorkOrderOperationStepsForMassUpdateRequestDTO.model";
 import { SFEClockOnValidationsRequestDTO } from "../../common/dataservice/dto/sfeClockOnValidationsRequestDTO.model";
 import { SFEClockOnValidationsResponseDTO } from "../../common/dataservice/dto/sfeClockOnValidationsResponseDTO.model";
@@ -999,7 +997,6 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
     }
 
     refreshSfeOperationQuickGrid(): void {
-        // TODO Migration, need to use grid instance once all instances are done
         let dataGrid = this.domain.sfeOperationQuickDataGrid.getGridInstance();
         if (dataGrid) {
             dataGrid.refresh();
@@ -5680,7 +5677,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
     }
 
     clockOff(fromGroupManagement: boolean = false, groupManagementInfo?: OperationStepBatchDTO): Promise<void> {
-        return runClockOff(this.userData.loginId, this.domain, this, fromGroupManagement, groupManagementInfo).then(result => {
+        return this.domain.tipSfeClockComponent.runClockOff(this.userData.loginId, this.domain, this, fromGroupManagement, groupManagementInfo).then(result => {
             $log.info("clockOff: ", result);
             if (result.clockedOff) {
                 if (result.userId == this.userData.loginId) {
@@ -7617,14 +7614,14 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
 
     performMultiClock(): void {
         $log.info("performMultiClock");
-        return runMultiClock(this);
+        this.domain.tipSfeClockComponent.runMultiClock(this.userData, this.domain);
     }
 
     performClockOn(): void {
         this.doExtendChecks = true;
         this.selectCurrentOperation();
         this.checkForTimeLapseWarning().then(() => {
-            runClockOn(this.userData.loginId, this.domain, this).then(result => {
+            this.domain.tipSfeClockComponent.runClockOn(this.userData.loginId, this.domain, this.userData).then(result => {
                 if (result.lessSerialValidationFailed) {
                     return;
                 }

@@ -40,13 +40,9 @@ import { ReassigneeFindFormComponent } from '../common/findFormAngular/reassigne
 import { TipQaUiComponent } from '../tipBasicComponents/tip-qa-ui/tip-qa-ui.component';
 import { UserSkillLevelAccessInfo } from '../../common/dataservice/dto/userSkillLevelAccessInfo.model';
 import angular from 'angular';
-import { message } from 'gulp-typescript/release/utils';
 import { SupervisorAuthenticateRequestDTO } from '../../common/dataservice/dto/supervisorAuthenticateRequestDTO.model';
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from '../../utils/dxUtils/dxHtmlUtils';
 import { uiLayoutUtils } from '../../utils/uiLayoutUtils';
-import { openMaterialExpirationWarningMessages } from '../common/materialExpirationWarningMessages/materialExpirationWarningMessages.controller';
-import { openPersonApprovalGroupModal } from '../common/reassigneeFindForm/reassigneeFindForm.controller';
-import { runMultiClock, runClockOn, runClockOff } from '../common/sfeClock/sfeClock.controller';
 import { SkillLevelOverrideDTO } from '../../common/dataservice/dto/skillLevelOverrideDTO.model';
 import { MaterialExpirSupOverrideDTO } from '../../common/dataservice/dto/materialExpirSupOverrideDTO.model';
 import { WorkOrderRequestDTO } from '../../common/dataservice/dto/workOrderRequestDTO.model';
@@ -151,6 +147,7 @@ import { TcCreateResponseDTO } from '../../common/dataservice/dto/tcCreateRespon
 import { SFEInstructionDataResponseDTO } from '../../common/dataservice/dto/sFEInstructionDataResponseDTO.model';
 import { TipZoomMemoFormComponent } from '../common/tipZoomMemoForm/tipZoomMemoForm.component';
 import { MemoRequestDTO } from '../../common/dataservice/dto/memoRequestDTO.model';
+import { TipSfeClockComponent } from '../common/tipSfeClockAngular/tipSfeClock.component';
 
 
 @Component({
@@ -540,6 +537,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     @ViewChild(TipZoomMemoFormComponent) tipZoomMemoForm: TipZoomMemoFormComponent;
     @ViewChild(TipInfoDrilldownComponent) tipInfoDrilldownComponent: TipInfoDrilldownComponent;
     @ViewChild(TipRiTraceSelectComponent) tipRiTraceSelectComponent: TipRiTraceSelectComponent;
+    @ViewChild(TipSfeClockComponent) tipSfeClockComponent: TipSfeClockComponent;
     
     @ViewChildren('customDataCalcGridOnShopData') customDatCalcDataGridsOnShopData!: QueryList<GridComponent>;
     @ViewChildren('invItemNumberGridOnShopData') invItemNumberDataGridsOnShopData!: QueryList<GridComponent>;
@@ -869,6 +867,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         this.domain.sfeOperationQuickGridHelper = new GridHelper(this.tipSharedService.dataService,this.domain.sfeOperationQuickGridContainer,
             this.domain.sfeOperationQuickListGenericName, this.sfeOperationQuickDataGrid.getGridInstance());
         this.domain.sfeOperationQuickGridConfig = this.OperationQuickGetGridConfig();
+        this.domain.tipSfeClockComponent = this.tipSfeClockComponent;
     }
 
     activate(): void {
@@ -1986,7 +1985,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             return;
         }
         if (this.userData.businessUnitObj.gBusinessUnitExt.sfeClockOnAutoPrompt === "T" && this.doesUserHaveSkill()) {
-            runClockOn(this.userData.loginId, this.domain, this,  !this.objectIsEmpty(groupManagementInfo)).then(result => {
+            this.tipSfeClockComponent.runClockOn(this.userData.loginId, this.domain, this.userData,  !this.objectIsEmpty(groupManagementInfo)).then(result => {
                 $log.info("ipCreateSfeClockOnCheck", result.clockedOn);
                 if (result.lessSerialValidationFailed) {
                     return;
@@ -3660,7 +3659,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     clockOffWitness(): void {
         if (this.userData.businessUnitObj.gBusinessUnitExt.sfeClockOnAutoPrompt === "T"
                 && this.witnessClockState && this.witnessClockState.transactType == 'I' && this.isWitnessClockStateCurrentOp()) {
-            runClockOff(this.witnessLoginId, this.domain, this).then(result => {
+            this.tipSfeClockComponent.runClockOff(this.witnessLoginId, this.domain, this).then(result => {
                 if (result.loggedOff) {
                     this.getClockState(this.witnessLoginId);
                 }
@@ -4497,7 +4496,9 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                                 this.tempInventoryGridData = row;
                                 if (this.userData.samlUser != true) {
                                     setTimeout(() => {
-                                        openMaterialExpirationWarningMessages(this, warningMessage, [row]);
+                                        this.domain.materialExpirationWarningMessageComponent.loadComponent().then(element => {
+                                            element.openMaterialExpirationWarningMessages(warningMessage, [row]);
+                                        });
                                     }, 0);
                                 } else {
                                     this.openMaterialExpirationWarningMessageForSAMLUser(warningMessage, row);
@@ -8624,7 +8625,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
 
     createBatchClicked(groupManagementInfo?: OperationStepBatchDTO, isFromSfeInstruction: boolean = false): void {
         if (this.userData.businessUnitObj.gBusinessUnitExt.sfeClockOnAutoPrompt === "T" && !this.isSfeViewOnlyConsideringGroupManagement(groupManagementInfo)) {
-            runClockOn(this.userData.loginId, this.domain, this).then(result => {
+            this.tipSfeClockComponent.runClockOn(this.userData.loginId, this.domain, this.userData).then(result => {
                 $log.info("checkTraceabilityClockOnCheck", result.clockedOn);
                 if (result.lessSerialValidationFailed) {
                     return;
@@ -8886,7 +8887,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
 
     checkTraceability(): void {
         if (this.userData.businessUnitObj.gBusinessUnitExt.sfeClockOnAutoPrompt === "T" && this.doesUserHaveSkill()) {
-            runClockOn(this.userData.loginId, this.domain, this).then(result => {
+            this.tipSfeClockComponent.runClockOn(this.userData.loginId, this.domain, this.userData).then(result => {
                 $log.info("checkTraceabilityClockOnCheck", result.clockedOn);
                 if (result.lessSerialValidationFailed) {
                     return;
@@ -13440,9 +13441,15 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         this.setupAttachBars(this.resolutionHistAttachSettings);
     }
 
-    // TODO Migration need to open properly
     openPersonApprovalGroupModal(): void {
-        openPersonApprovalGroupModal(this, "SINGLE_LOGIN_OR_APPROVAL_GROUP", false, false);
+        this.domain.reassignFindFormSettings = {
+            fromModule: "SINGLE_LOGIN_OR_APPROVAL_GROUP",
+            approvalOnly: false,
+            selectionModeMultiple: false
+        }
+        this.domain.reassignFindFormComponent.loadComponent().then(element => {
+            element.showPersonApprovalFindForm(false);
+        });
     }
 
     approvalGroupFindFormGridClickOK(approvalOrLoginId: string): void {
