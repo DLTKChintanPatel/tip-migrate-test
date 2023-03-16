@@ -1876,8 +1876,10 @@ import {NonconformanceListResponseDTO} from "./dto/nonconformanceListResponseDTO
 import {SpcSetupListRequestDTO} from "./dto/spcSetupListRequestDTO.model";
 import {SpcSetupListResponseDTO} from "./dto/spcSetupListResponseDTO.model";
 import {SpcNumResultsRegisterResponseDTO} from "./dto/spcNumResultsRegisterResponseDTO.model";
+import {SpcNumResultRegisterResponseDTO} from "./dto/spcNumResultRegisterResponseDTO.model";
 import {IPInspectionTraceHistListResponseDTO} from "./dto/iPInspectionTraceHistListResponseDTO.model";
 import {SpcNumResultsRegisterRequestDTO} from "./dto/spcNumResultsRegisterRequestDTO.model";
+import {SpcNumResultRegisterRequestDTO} from "./dto/spcNumResultRegisterRequestDTO.model";
 import {IPInspectionTraceHistRequestDTO} from "./dto/iPInspectionTraceHistRequestDTO.model";
 import {SpcSessionUpdateResponseDTO} from "./dto/spcSessionUpdateResponseDTO.model";
 import {TcCreateResponseDTO} from "./dto/tcCreateResponseDTO.model";
@@ -2415,7 +2417,7 @@ export class AngularDataService {
     startMs: number;
     chData: ComplaintHandlingDTO = {};
     mruMapLoaded: boolean = false;
-    mruMap: Map<string, string[]>;
+    mruMap: Map<string, string[]> = new Map();
     //TODO: migration: Check the type
     selectedWorkOrderData: ShopFloorWorkOrderItem;
     currentOperationInfo: any;
@@ -9473,6 +9475,10 @@ export class AngularDataService {
 
     registerSpcNumResults(params: SpcNumResultsRegisterRequestDTO) {
         return this.doPut<SpcNumResultsRegisterResponseDTO>('spc/registerNumResults', params);
+    }
+
+    registerSpcNumResult(params: SpcNumResultRegisterRequestDTO) {
+        return this.doPut<SpcNumResultRegisterResponseDTO>('spc/registerNumResult', params);
     }
 
     getSpcSetup(params: SpcSetupListRequestDTO) {

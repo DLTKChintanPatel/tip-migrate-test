@@ -1349,7 +1349,7 @@ class SfeListController extends ShopFloorExecutionController {
         } else {
             if (!this.domain.operationListModifiedNotApproved || this.domain.operationListModifiedNotApproved.length == 0) {
                 $log.info('noRoutingExistsMesssage', params);
-                super.noRoutingModal(this.parentScope);
+                super.noRoutingModal();
             }
         }
     }

@@ -1052,16 +1052,6 @@ export class SfeListService {
             },
             {
                 "alignment": 'center',
-                "dataField": 'opcodeRevision',
-                "caption":   lang["OPERATION_CODE_REVISION"],
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'altOperation',
-                "caption":   lang["OPERATION_METHOD"],
-            },
-            {
-                "alignment": 'center',
                 "dataField": 'stepOrderSub',
                 "caption":   lang["SUB_STEP_ORDER"],
             },

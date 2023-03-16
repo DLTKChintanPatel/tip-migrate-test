@@ -24,6 +24,8 @@ import { AssetNumberFindFormModule } from "../common/findFormAngular/assetNumber
 import { TipRiTraceSelectModule } from "../common/tipRiTraceSelect/tipRiTraceSelect.module";
 import { NcWorkFlowHoldStatusPromptModule } from "../tipCommonComponents/nc-work-flow-hold-status-prompt/nc-work-flow-hold-status-prompt.module";
 import { TipDateFieldModule } from "../tipBasicComponents/tip-date-field/tip-date-field.module";
+import { SfeListModule } from "./sfeList/sfeList.module";
+import { SfeOperationsModule } from "./sfeOperations/sfeOperations.module";
 
 @NgModule({
     imports: [
@@ -49,13 +51,15 @@ import { TipDateFieldModule } from "../tipBasicComponents/tip-date-field/tip-dat
         NcWorkFlowHoldStatusPromptModule,
         DxCheckBoxModule,
         TipDateFieldModule,
+        SfeListModule,
+        SfeOperationsModule,
         UIRouterModule.forChild({
             states: [
                 shopFloorExecutionState
             ]
           }),
     ],
-    declarations: [ShopFloorExecutionComponent],
+    declarations: [ShopFloorExecutionComponent]
 })
 
-export class ShopFloorExecutionModuleModule {};
+export class ShopFloorExecutionModule {}
