@@ -3,6 +3,7 @@ import lodash from "lodash";
 import { AcPwadmin } from "src/sm_client/app/common/dataservice/domain/acPwadmin.model";
 import { IpType } from "src/sm_client/app/common/dataservice/domain/ipType.model";
 import { AgentAdministrationDTO } from "src/sm_client/app/common/dataservice/dto/agentAdministrationDTO.model";
+import { AgentInfoDTO } from "src/sm_client/app/common/dataservice/dto/agentInfoDTO.model";
 import { AgentsAdministrationRequestDTO } from "src/sm_client/app/common/dataservice/dto/agentsAdministrationRequestDTO.model";
 import { AgentsAdministrationSaveRequestDTO } from "src/sm_client/app/common/dataservice/dto/agentsAdministrationSaveRequestDTO.model";
 import { AgentsInfoRequestDTO } from "src/sm_client/app/common/dataservice/dto/agentsInfoRequestDTO.model";
@@ -38,7 +39,7 @@ import { BusinessUnitGeneralInterfaceService } from "./businessUnitGeneralInterf
 })
 export class BusinessUnitGeneralInterfaceComponent extends  BusinessUnitInterfaceCommonController implements OnInit, OnDestroy {
     
-    interfaceProfiles: any[];
+    interfaceProfiles: InterfaceProfileToBuDTOExt[];
     mrpTypes: string[];
     allowProfileAdd: boolean;
     acPwadmin: AcPwadmin;
@@ -51,8 +52,8 @@ export class BusinessUnitGeneralInterfaceComponent extends  BusinessUnitInterfac
     ipTypeCodeResults: IpType[];
     exportDefaultDclDml: string;
     exportOptionalDeletionTracking: string;
-    deltekWebServiceConfigObject: any = {};
-    deltekWebServiceMethodObject: any = {};
+    deltekWebServiceConfigObject: DeltekWebServiceConfigObject = {};
+    deltekWebServiceMethodObject: DeltekWebServiceMethodObject = {};
     usernameLabel: string;
     passwordLable: string;
     connectionLabel: string;
@@ -65,7 +66,7 @@ export class BusinessUnitGeneralInterfaceComponent extends  BusinessUnitInterfac
     screenIsViewOnly: boolean;
     authTypes: {bearerSamlToken: string, basicAuth: string};
     samlProviders: {okta: string, azure: string, other: string};
-    element: any = {};
+   
 
     securityGroupFindForm = new LazyLoadedChildHelper<SecurityGroupFindFormComponent>();
     @ViewChild(SecurityGroupFindFormComponent) set SecurityGroupFindFormInit(element: SecurityGroupFindFormComponent) {
@@ -198,7 +199,7 @@ export class BusinessUnitGeneralInterfaceComponent extends  BusinessUnitInterfac
                  this.tipSharedService.messageDialogBoxAngularService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
 
             } else {
-                this.interfaceProfiles = data.interfaceProfileToBuDTO;
+                this.interfaceProfiles = data.interfaceProfileToBuDTO as InterfaceProfileToBuDTOExt[];
                 if (this.domain.currentBuRecord.businessUnit == this.userData.businessUnit) {
                     this.userData.interfaceProfileListForCurrentBU = lodash.cloneDeep(this.interfaceProfiles);
                 }
@@ -267,7 +268,7 @@ export class BusinessUnitGeneralInterfaceComponent extends  BusinessUnitInterfac
 
     addInterfaceProfile() {
         this.queryData = {};
-        this.queryData.erpProperties = {}; // to do
+        this.queryData.erpProperties = {};
         this.isProfileEditable = true;
         this.queryData.timeZoneId = this.domain.currentBuRecord.gBusinessUnitExt.timeZoneId;
         this.updateTimeZone(this.queryData);
@@ -520,7 +521,7 @@ export class BusinessUnitGeneralInterfaceComponent extends  BusinessUnitInterfac
 
     redirectTo(to, query) {
         let params = query;
-        let buRecord = this.domain.currentBuRecord; // to do
+        let buRecord = this.domain.currentBuRecord;
         this.tipSharedService.uiRouter.stateService.go("app.configurationinterface.agentlog", {
             "listData":        params,
             "agentData":       null,
@@ -960,4 +961,36 @@ type ErpType = {
     sapClientId?: string,
     sapNamespace?: string,
     samlProvider?: string
+}
+
+
+
+type DeltekWebServiceConfigObject = {
+    WebServiceURL?:              string;
+    WSTokenUsername?:            string,
+    WSTokenPassword?:            string,
+    WSTokenType?:                string,
+    DeltekSystem?:               string,
+    CompanyID?:                  string,
+    DefaultPIDForAutoRI?:        string,
+    outboundAgents?:             AgentInfoDTO[],
+    optionKey?:                  string,
+    configEdited?:               boolean,
+    handleConfigurationChanged?: Function;
+    cancelChanges?: Function;
+}
+
+
+type DeltekWebServiceMethodObject = {
+    WebServiceURL?: string;
+    WSTokenUsername?:           string,
+    WSTokenPassword?:            string,
+    WSTokenType?:                string,
+    DeltekSystem?:               string,
+    CompanyID?:                  string,
+    method?:                      string,
+    soapMethodXml?:               string,
+    soapMethodRequest?:           string,
+    soapMethodResponse?:          string
+
 }

@@ -38,17 +38,13 @@ export class BusinessUnitOutboundInterfaceComponent extends BusinessUnitSetupCom
            self.loadData();
        } );
 
-    //   this.subscribeToEventQueueService(this.domain,'$stateChangeStart', function (event, toState, toParams, fromState, fromParams) {
-    //        self.changeState(event);
-    //    }); to do
-       
        
     }
     ngOnDestroy(): void {
         super.onDestroy();
     }
 
-    loadData() {
+    loadData(): void {
         this.screenIsViewOnly = false;
         if (this.domain.currentBuRecord) {
             this.setScreenAcess();
@@ -58,7 +54,7 @@ export class BusinessUnitOutboundInterfaceComponent extends BusinessUnitSetupCom
         this.getSendCompleteInspectionEnabled();
     }
 
-    getSendCompleteInspectionEnabled() {
+    getSendCompleteInspectionEnabled(): void {
         let params: BaseRequestDTO = {};
         this.sendCompleteInspectionEnabled = 'F';
         params.businessUnit = this.domain.currentBuRecord.businessUnit;
@@ -77,11 +73,11 @@ export class BusinessUnitOutboundInterfaceComponent extends BusinessUnitSetupCom
         });
     }
 
-    showWarningMessage(message) {
+    showWarningMessage(message: string): Promise<string> {
         return this.tipSharedService.messageDialogBoxAngularService.show(this.getVariMessage(message), this.enums.MESSAGE_DIALOG_BOX.OK);
     }
 
-    setScreenAcess() {
+    setScreenAcess(): void {
         if (this.domain.accessType != "E" || this.domain.showBuHistory) {
             this.screenIsViewOnly = true;
         } else {

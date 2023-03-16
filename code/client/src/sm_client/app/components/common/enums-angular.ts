@@ -1368,6 +1368,9 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   GRID_AGENT_ORGANIZATION_ID_CONTAINER = 'gridAgentOrganizationIdContainer',
   GRID_AGENT_WAREHOUSE_ID_CONTAINER = 'gridAgentwarehouseIdContainer',
 
+ // AC Business Unit Setup
+  BUSINESS_UNIT_LIST_GRID_CONTAINER = "businessUnitSetupListGridContainer",
+  BUSINESS_UNIT_LIST_GENERIC_NAME = "businessUnitSetupGenericName",
 
 }
 

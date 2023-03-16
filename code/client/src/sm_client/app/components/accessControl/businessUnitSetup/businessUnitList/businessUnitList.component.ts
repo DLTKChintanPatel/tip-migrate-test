@@ -8,6 +8,7 @@ import { BusinessUnitSetupService } from "../businessUnitSetup.service";
 import { TipTreeListComponent } from "../../../tipBasicComponents/tip-tree-list/tip-tree-list.component";
 import { TipTreeListConfig } from "../../../tipBasicComponents/tip-tree-list/tip-tree-list.types";
 import { BusinessUnitDTO } from "src/sm_client/app/common/dataservice/dto/businessUnitDTO.model";
+import { GRID_CONTAINERS_GENERIC_NAMES } from "../../../common/enums-angular";
 
 
 
@@ -50,7 +51,7 @@ export class BusinessUnitListComponent extends BusinessUnitSetupCommonController
 
 
     onConstructor(): void {
-        this.buListTreeViewContainer = this.enums.BUSINESS_UNIT_LIST_GRID_CONTAINER;
+        this.buListTreeViewContainer = GRID_CONTAINERS_GENERIC_NAMES.BUSINESS_UNIT_LIST_GRID_CONTAINER;
         let stateParams = this.tipSharedService.uiRouter.globals.params;
         if (stateParams && stateParams.accessType && this.domain) {
             this.domain.accessType = stateParams.accessType;
@@ -95,24 +96,24 @@ export class BusinessUnitListComponent extends BusinessUnitSetupCommonController
 
     getTreeListGridConfig() {
         let gridConfig = TipTreeListComponent.getTreeListDefaultConfig();
-        gridConfig['paging'] = {
+        gridConfig.paging = {
             "enabled":  false,
             "pageSize": 16
         };
-        gridConfig['columns'] = this.businessUnitListService.getBusinessUnitListColumns(this.vari[0]);
-        gridConfig['height'] = 550;
-        gridConfig['allowColumnReordering'] = true;
-        gridConfig['columnAutoWidth'] = true;
+        gridConfig.columns = this.businessUnitListService.getBusinessUnitListColumns(this.vari[0]);
+        gridConfig.height = 550;
+        gridConfig.allowColumnReordering = true;
+        gridConfig.columnAutoWidth = true;
         gridConfig['wordWrapEnabled'] = true;
         if (this.domain.showBuHistory) {
-            gridConfig['keyExpr'] = "businessUnitRev";
+            gridConfig.keyExpr = "businessUnitRev";
         } else {
-            gridConfig['keyExpr'] = "businessUnit";
+            gridConfig.keyExpr = "businessUnit";
         }
 
-        gridConfig['parentIdExpr'] = "parentId";
-        gridConfig['showRowLines'] = true;
-        gridConfig['onSelectionChanged'] = (e) => {
+        gridConfig.parentIdExpr = "parentId";
+        gridConfig.showRowLines = true;
+        gridConfig.onSelectionChanged = (e) => {
             $log.info('onSelectionChanged', e);
             this.domain.setCurrentRecord(e.selectedRowsData[0]);
             this.domain.currentRecordIndex = this.getRowIndex(e.currentSelectedRowKeys[0]);
@@ -133,7 +134,7 @@ export class BusinessUnitListComponent extends BusinessUnitSetupCommonController
         };
 
         let superGridConfig = gridConfig.onContentReady;
-        gridConfig['onContentReady'] = (e) => {
+        gridConfig.onContentReady = (e) => {
             $log.info('onContentReady', e, this);
             superGridConfig(e);
             if (this.domain.showBuHistory) {
@@ -151,7 +152,7 @@ export class BusinessUnitListComponent extends BusinessUnitSetupCommonController
             }
         };
 
-        gridConfig['onRowClick'] = (e) => {
+        gridConfig.onRowClick = (e) => {
             $log.info( 'onRowClick', e );
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (this.lastRowCLickedId == e.rowIndex) {
@@ -165,7 +166,7 @@ export class BusinessUnitListComponent extends BusinessUnitSetupCommonController
         return gridConfig;
     }
 
-    getRowIndex(key: string): number {
+    getRowIndex(key: any): number {
         for (let i = 0;i < this.domain.businessUnitList.length;i++) {
             if (this.compareBuRecord(this.domain.businessUnitList[i], key)) {
                 return i;
@@ -174,7 +175,7 @@ export class BusinessUnitListComponent extends BusinessUnitSetupCommonController
         return 0;
     }
 
-    compareBuRecord(this, recordFromList, keyOfSelectedRecord): boolean {
+    compareBuRecord(recordFromList: BusinessUnitDTO, keyOfSelectedRecord: any): boolean {
         return this.domain.showBuHistory ?
             (recordFromList.businessUnitRev == keyOfSelectedRecord) :
             (recordFromList.businessUnit == keyOfSelectedRecord);
