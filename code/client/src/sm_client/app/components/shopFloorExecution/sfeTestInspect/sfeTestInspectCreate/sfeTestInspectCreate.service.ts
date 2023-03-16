@@ -1,11 +1,28 @@
 import { Injectable } from '@angular/core';
+import { StateParams } from '@uirouter/core';
 import angular from 'angular';
 import $log from 'hlog';
 import { map } from 'rxjs/operators';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { ComponentRefDesFromBOMRequestDTO } from 'src/sm_client/app/common/dataservice/dto/componentRefDesFromBOMRequestDTO.model';
+import { ComponentPartFromBOMRequestDTO } from 'src/sm_client/app/common/dataservice/dto/componentPartFromBOMRequestDTO.model';
+import { CustomElementGetRequestDTO } from 'src/sm_client/app/common/dataservice/dto/customElementGetRequestDTO.model';
+import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
+import { SerialReworkRequestDTO } from 'src/sm_client/app/common/dataservice/dto/serialReworkRequestDTO.model';
+import { SerialReworkRequestDTO } from 'src/sm_client/app/common/dataservice/dto/serialReworkRequestDTO.model';
+import { SerialReworkRequestDTO } from 'src/sm_client/app/common/dataservice/dto/serialReworkRequestDTO.model';
+import { OpenNcSnListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/openNcSnListRequestDTO.model';
 import { SupplierFromReceiverRequestDTO } from 'src/sm_client/app/common/dataservice/dto/supplierFromReceiverRequestDTO.model';
 import { SupplierSiteCodesRequestDTO } from 'src/sm_client/app/common/dataservice/dto/supplierSiteCodesRequestDTO.model';
+import { TestInspectCreateSetupRequestDTO } from 'src/sm_client/app/common/dataservice/dto/testInspectCreateSetupRequestDTO.model';
+import { WorkOrderSnOperationsListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/workOrderSnOperationsListRequestDTO.model';
+import { TestInspectValidationRequestDTO } from 'src/sm_client/app/common/dataservice/dto/testInspectValidationRequestDTO.model';
+import { TestInspectSaveRequestDTO } from 'src/sm_client/app/common/dataservice/dto/testInspectSaveRequestDTO.model';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
+import { TipGridColumn } from '../../../tipBasicComponents/grid/grid.types';
+import { ShopFloorExecutionDomain } from '../../shopFloorExecution.domain';
+import { SfeTestInspCreateSetup, ShopFloorWorkOrderStep } from '../../shopFloorExecution.types';
+import lodash from 'lodash';
 
 
 @Injectable({
@@ -14,7 +31,7 @@ import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 export class SfeTestInspectCreateService {
     constructor(private angularDataService: AngularDataService) {}
 
-    getTestInspectCreateSetup(domain, entryStateParams, parms) {
+    getTestInspectCreateSetup(domain: ShopFloorExecutionDomain, entryStateParams: StateParams, parms: TestInspectCreateSetupRequestDTO) {
         return new Promise(resolve => {
             let data = domain.getData();
             if (data && data.gWorkOrders) {
@@ -22,35 +39,36 @@ export class SfeTestInspectCreateService {
                 resolve(data);
             } else {
                 firstValueFrom(this.angularDataService.getTestInspectCreateSetup(parms)).then(result => {
-                    result.selectedSerials = this.angularDataService.getUser().getUserData().serials;  //initial all serial numbers as selected
-                    result.isSerialized = this.angularDataService.getUser().getIsSerialized();
-                    result.orderNum = this.angularDataService.getUser().getUserData().orderNum;
-                    result.partNumber = result.gWorkOrders.partNumber;
-                    result.isPass = true;
-                    result.isSingleOrMultipleDefect = 'single';
-                    result.resultAttachmentGrp = 0;
-                    result.resultRemarks = '';
-                    result.component = [];
-                    result.componentDetails = null;
-                    result.failureSn = 0;
-                    result.failureGrouping = 0;
-                    result.failureParent = 0;
-                    result.isFailChain = false;
-                    result.isMultipleDefectFC = false;
-                    result.multipleDefectFailureParentSN = 0;
-                    result.multipleDefectFCList = null;
-                    result.defectFCChildNum = 0;
-                    result.inspPartRevision = null;
-                    result.toolUsageData = [];
+                    let tempResponseData: SfeTestInspCreateSetup = lodash.cloneDeep(result);
+                    tempResponseData.selectedSerials = this.angularDataService.getUser().getUserData().serials;  //initial all serial numbers as selected
+                    tempResponseData.isSerialized = this.angularDataService.getUser().getIsSerialized();
+                    tempResponseData.orderNum = this.angularDataService.getUser().getUserData().orderNum;
+                    tempResponseData.partNumber = tempResponseData.gWorkOrders.partNumber;
+                    tempResponseData.isPass = true;
+                    tempResponseData.isSingleOrMultipleDefect = 'single';
+                    tempResponseData.resultAttachmentGrp = 0;
+                    tempResponseData.resultRemarks = '';
+                    tempResponseData.component = [];
+                    tempResponseData.componentDetails = null;
+                    tempResponseData.failureSn = 0;
+                    tempResponseData.failureGrouping = 0;
+                    tempResponseData.failureParent = 0;
+                    tempResponseData.isFailChain = false;
+                    tempResponseData.isMultipleDefectFC = false;
+                    tempResponseData.multipleDefectFailureParentSN = 0;
+                    tempResponseData.multipleDefectFCList = null;
+                    tempResponseData.defectFCChildNum = 0;
+                    tempResponseData.inspPartRevision = null;
+                    tempResponseData.toolUsageData = [];
                     let blankItem = { "defectCode": null, "defLongDesc": null };
                     let defaultItem = { "defectCode": '0', "defLongDesc": 'No Defect' };
-                    result.defectCodeList.unshift(defaultItem);
-                    result.defectCodeList.unshift(blankItem);
+                    tempResponseData.defectCodeList.unshift(defaultItem);
+                    tempResponseData.defectCodeList.unshift(blankItem);
 
-                    result.selectedDefectCode = JSON.stringify(defaultItem);
-                    result.defectQty = null;
-                    result.defectCodeDesc = 'No Defect';
-                    result.tIPopup = {
+                    tempResponseData.selectedDefectCode = JSON.stringify(defaultItem);
+                    tempResponseData.defectQty = null;
+                    tempResponseData.defectCodeDesc = 'No Defect';
+                    tempResponseData.tIPopup = {
                         "chamber": null,
                         "station": null,
                         "temp":    null,
@@ -64,18 +82,18 @@ export class SfeTestInspectCreateService {
                     };
 
                     // Adding a value field to hold the input values for the custom popup screen.
-                    if (result.operationCustomPopup && result.operationCustomPopup.numericFields) {
-                        result.operationCustomPopup.numericFields.forEach( item => {
+                    if (tempResponseData.operationCustomPopup && tempResponseData.operationCustomPopup.numericFields) {
+                        tempResponseData.operationCustomPopup.numericFields.forEach( item => {
                             item.value = '';
                         });
                     }
-                    if (result.operationCustomPopup && result.operationCustomPopup.textFields) {
-                        result.operationCustomPopup.textFields.forEach(item => {
+                    if (tempResponseData.operationCustomPopup && tempResponseData.operationCustomPopup.textFields) {
+                        tempResponseData.operationCustomPopup.textFields.forEach(item => {
                             item.value = '';
                         });
                     }
 
-                    domain.addData(result.data);
+                    domain.addData(tempResponseData);
                     // It seems to create a different object so need to retrieve the new object and pass that back.
                     resolve(domain.getData());
                 });
@@ -84,8 +102,8 @@ export class SfeTestInspectCreateService {
     }
 
   
-    getStandardRemarkMemo(qryParms) {
-        let parms = {
+    getStandardRemarkMemo(qryParms: { standardTextMtsn: any; businessUnit: any; }) {
+        let parms: MemoRequestDTO = {
             "rStatus":      'A',
             "mtsn":         qryParms.standardTextMtsn,
             "moduleType":   'G',
@@ -93,10 +111,10 @@ export class SfeTestInspectCreateService {
         };
         return this.angularDataService.getStandardRemarkMemo(parms);
     }
-    validateToolNumber(toolNum, toolUsage, skillsToEmpList, gageValidate) {
+    validateToolNumber(toolNum: string, toolUsage: any[], skillsToEmpList: any, gageValidate: string) {
        return new Promise( resolve => {
            let validation = {} as any;
-           const dupExits = toolUsage.some(row => {
+           const dupExits = toolUsage.some((row: { toolNum: any; }) => {
                return (row.toolNum === toolNum);
            });
    
@@ -109,17 +127,17 @@ export class SfeTestInspectCreateService {
            } else {
                this.angularDataService.validateToolNumber(toolNum, gageValidate).pipe(map(response => response.body)).subscribe(result => {
                    resolve({
-                       "validated":     result.validated,
-                       "message":       result.message,
-                       "askToContinue": result.askToContinue,
-                       "toolNumDesc":   result.toolNumDesc
+                       "validated":     tempResponseData.validated,
+                       "message":       tempResponseData.message,
+                       "askToContinue": tempResponseData.askToContinue,
+                       "toolNumDesc":   tempResponseData.toolNumDesc
                    });
                });
            }
        })
     }
 
-    appendStandardRemarkModalValue(standardRemarkAttachSettings, resultAttachSettings, resultAttachmentGrp) {
+    appendStandardRemarkModalValue(standardRemarkAttachSettings: { moduleType: any; businessUnit: any; attachmentGrp: any; }, resultAttachSettings: { moduleType: any; businessUnit: any; attachmentGrp: number; }, resultAttachmentGrp: number) {
         let copyAttachmentsDTO = {
             "copyFromAttachmentDTO": {},
             "copyToAttachmentDTO":   {}
@@ -142,7 +160,7 @@ export class SfeTestInspectCreateService {
             });
     }
 
-    getSerialReworkOrScrap(qryParms) {
+    getSerialReworkOrScrap(qryParms: SerialReworkRequestDTO) {
         return new Promise(resolve => {
             this.angularDataService.getSerialReworkOrScrap(qryParms).pipe(map(response => response.body)).subscribe(result => {
                 resolve({ "ComponentParts": result });
@@ -157,65 +175,43 @@ export class SfeTestInspectCreateService {
         return this.angularDataService.getSupplierSiteCodes(params).pipe(map(response => response.body));
     }
 
-    getSerialRework(qryParams) {
+    getSerialRework(qryParams: SerialReworkRequestDTO) {
         return this.angularDataService.getSerialRework(qryParams).pipe(map(response => response.body));
     }
-    getSerialScrap(qryParams) {
+    getSerialScrap(qryParams: SerialReworkRequestDTO) {
         return this.angularDataService.getSerialScrap(qryParams).pipe(map(response => response.body));
     }
 
-    getComponentRefDesFromBOM(qryParams) {
+    getComponentRefDesFromBOM(qryParams: ComponentRefDesFromBOMRequestDTO) {
         return this.angularDataService.getComponentRefDesFromBOM(qryParams).pipe(map(response => response.body));
     }
 
-    getComponentPartFromBOM(qryParams) {
+    getComponentPartFromBOM(qryParams: ComponentPartFromBOMRequestDTO) {
         return this.angularDataService.getComponentPartFromBOM(qryParams).pipe(map(response => response.body));
     }
 
-    getOpenNcSnList(params) {
+    getOpenNcSnList(params: OpenNcSnListRequestDTO) {
         return this.angularDataService.getOpenNcSnList(params).pipe(map(response => response.body));
     }
-    getNotCompleteSnOperations(params) {
+    getNotCompleteSnOperations(params: WorkOrderSnOperationsListRequestDTO) {
         return this.angularDataService.getNotCompleteSnOperations(params).pipe(map(response => response.body));
     }
-    validateTestInspect(params) {
+    validateTestInspect(params: TestInspectValidationRequestDTO) {
         return this.angularDataService.validateTestInspect(params).pipe(map(response => response.body));
     }
 
-    getAllCustomElements(params) {
+    getAllCustomElements(params: CustomElementGetRequestDTO) {
         return this.angularDataService.getAllCustomElements(params).pipe(map(response => response.body));
     }
     
-    saveTestInspect(params) {
+    saveTestInspect(params: TestInspectSaveRequestDTO) {
         return this.angularDataService.saveTestInspect(params).pipe(map(response => response.body));
     }
     
-    createNCDefectRecord(params) {
-        return {
-            "critCode":        null,
-            "critSN":          null,
-            "critType":        null,
-            "defectCode":      params.defectCode,
-            "failQty":         params.defectQty,
-            "instructions":    params.snSpecialInstructionText,
-            "defectLocation":  "",
-            "remarks":         params.resultRemarks,
-            "measurementText": "",
-            "loginId":         params.loginId,
-            "modLinkFrom":     "SN",
-            "modLinkSn":       0,
-            "serials":         params.serials,
-            "componentPart":   params.partNumber,
-            "componentSerial": params.serialNumber,
-            "refDesignator":   params.refDesignator,
-            "supplier":        params.supplier,
-            "siteCode":        params.siteCode
-        };
-    }
 
     //******************************************************************************************************
     // misc functions from controller
-    defectToCase(item) {
+    defectToCase(item: { refDesignator: string; partNumber: string; serialNumber: string; lotCode: string; heatCode: string; dateCode: string; supplier: string; traceCode: string; siteCode: string; operatorResponsible: string; }) {
         if (item.refDesignator) {
             item.refDesignator = item.refDesignator.toUpperCase();
         }
@@ -247,7 +243,7 @@ export class SfeTestInspectCreateService {
             item.operatorResponsible = item.operatorResponsible.toLowerCase();
         }
     }
-    setRetestReinspect(serials, setRetstReinspct, dataObj, currentOperationInfo) {
+    setRetestReinspect(serials: any, setRetstReinspct: string, dataObj: { partNumber?: any; }, currentOperationInfo: ShopFloorWorkOrderStep) {
         let deferred = this.$q.defer();
         let userData = this.angularDataService.getUser().getUserData();
         if (setRetstReinspct === 'T') {
@@ -260,8 +256,8 @@ export class SfeTestInspectCreateService {
                 "stepOrderSub": currentOperationInfo.stepOrderSub
             };
             userData = '';
-            this.getSerialRework(parms).then(result => {
-                deferred.resolve(result.rework);
+            this.getSerialRework(parms).then((result: { rework: any; }) => {
+                deferred.resolve(tempResponseData.rework);
             });
         } else {
             deferred.resolve(false);
@@ -308,102 +304,29 @@ export class SfeTestInspectCreateService {
             }
         };
     }
-    getValidationOjbect() {
-        return {
-            "inspPartRev": {
-                "required": true,
-                "invalid":  false,
-                "tooltip":  ""
-            },
-            "comPartNumber": {
-                "required": true,
-                "invalid":  false,
-                "tooltip":  ""
-            },
-            "comSupplier": {
-                "required": false,
-                "invalid":  false,
-                "tooltip":  ""
-            },
-            "comSiteCode": {
-                "required": false,
-                "invalid":  false,
-                "tooltip":  ""
-            },
-            "comRefDes": {
-                "required": true,
-                "invalid":  false,
-                "tooltip":  ""
-            },
-            "defCode": {
-                "required": false,
-                "invalid":  false,
-                "tooltip":  ""
-            },
-            "reqTool": {
-                "required": false,
-                "invalid":  false,
-                "tooltip":  ""
-            }
-        };
-    }
-    getMiscObjects() {
-        // for the single Defect
-        return {
-            "componentDetails": {
-                "partNumber":          null,
-                "serialNumber":        null,
-                "refDesignator":       null,
-                "dateCode":            null,
-                "heatCode":            null,
-                "lotCode":             null,
-                "traceCode":           null,
-                "supplier":            null,
-                "siteCode":            null,
-                "operatorResponsible": null
-            },
-            // for multiple defect table
-            "componentItem": {
-                "defectCode":        0,
-                "defectQty":         null,
-                "refDesignator":     null,
-                "partNumber":        null,
-                "ncRequired":        null,
-                "failChainRequired": null,
-                "serialNumber":      null,
-                "lotCode":           null,
-                "heatCode":          null,
-                "dateCode":          null
-            },
-            "toolNumEntry": {
-                "toolNumDesc":        "",
-                "toolNum":            "",
-                "toolBeingValidated": false
-            }
-        };
-    }
+
     
     // End controller init functions
     //******************************************************************************************
 
       //******************************************************************************************
     // grid configurations
-    getStandardRemarkColumns(lang) {
+    getStandardRemarkColumns(lang: Map<string, string>): TipGridColumn[] {
         return [
             {
                 "alignment":    "center",
                 "allowEditing": false,
-                "caption":      lang.DESCRIPTION,
+                "caption":      lang['DESCRIPTION'],
                 "dataField":    'shortDesc'
             }, {
                 "alignment":    "center",
                 "allowEditing": false,
-                "caption":      lang.BUSINESS_UNIT,
+                "caption":      lang['BUSINESS_UNIT'],
                 "dataField":    'businessUnit'
             }
         ];
     }
-    getMultDefectColumns(lang, dataObject) {
+    getMultDefectColumns(lang: any, dataObject: { defectCodeList?: any; snSetup?: any; }): TipGridColumn[] {
         let data = dataObject.defectCodeList;
         return [
             {
@@ -509,7 +432,7 @@ export class SfeTestInspectCreateService {
             }
         ];
     }
-    renderTIRecordToolsGrid(user) {
+    renderTIRecordToolsGrid(user: any) {
         let gridConfig = {
             "bindingOptions": {
                 "dataSource": 'vm.dataObject.toolUsageData'
@@ -529,60 +452,7 @@ export class SfeTestInspectCreateService {
         };
         return gridConfig;
     }
-    gettiBOMRefDesGridConfiguration(me) {
-        $log.info('gettiBOMRefDesGridConfiguration');
-        let gridConfiguration = {
-            "bindingOptions": {
-                "datasource": 'vm.BOMRefDesList'
-            },
-            "allowColumnReordering": true,
-            "allowColumnResizing":   true,
-            "selection":             { "mode": 'single' },
-            "rowAlternationEnabled": true,
-            "columns":               [
-                {
-                    "alignment":    "center",
-                    "allowEditing": false,
-                    "caption":      'Reference Designator',
-                    "dataField":    'llRefDesignator'
-                } ],
-            "onSelectionChanged": (e) => {
-                me.tiRefDesRowSelected = angular.isObject(e) && angular.isObject(e.selectedRowsData[0]);
-            },
-            "wordWrapEnabled": false
-        };
-        return gridConfiguration;
-    }
-    gettiBOMPartRevGridConfiguration(me) {
-        $log.info('gettiBOMPartRevGridConfiguration');
-        let gridConfiguration = {
-            "bindingOptions": {
-                "datasource": 'vm.BOMPartRevList'
-            },
-            "allowColumnReordering": true,
-            "allowColumnResizing":   true,
-            "selection":             { "mode": 'single' },
-            "rowAlternationEnabled": true,
-            "columnAutoWidth":       false,
-            "columns":               [
-                {
-                    "alignment":    'center',
-                    "caption":      'Part Rev',
-                    "allowEditing": false,
-                    "dataField":    'partRev'
-                }, {
-                    "alignment":    'center',
-                    "caption":      'Part Number',
-                    "allowEditing": false,
-                    "dataField":    'partNumber'
-                } ],
-            "onSelectionChanged": (e) => {
-                me.tiPartRevSelected = angular.isObject(e) && angular.isObject(e.selectedRowsData[0]);
-            },
-            "wordWrapEnabled": false
-        };
-        return gridConfiguration;
-    }
+
     // end grid configurations
     //********************************************************************************************
 }
