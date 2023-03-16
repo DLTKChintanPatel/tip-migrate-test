@@ -103,7 +103,7 @@ export class ReceivingInspectionList extends ReceivingInspectionCommonController
 
     constructor(public domain: ReceivingInspectionDomain, public receivingInspectionListService: ReceivingInspectionListService, 
         public receivingInspectionService: ReceivingInspectionService, public notificationService: NotificationService, public tipSharedService: TipSharedService) {
-		super('receivingInspectionList', receivingInspectionService, domain, notificationService, tipSharedService);
+		super('receivingInspectionList', receivingInspectionService, domain, notificationService, tipSharedService, true);
 
         this.angularDataService = tipSharedService.angularDataService;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxAngularService;

@@ -33,7 +33,12 @@ export type ReceivingInspectionDomainEventTypes =
 | "RELOAD_PREVIEW_CRITERIA_TAB" 
 | "RECEIVING_INSPECTION_INITIALIZE_LAYOUT"
 | "ADD_RI_DATA_SEGMENT"
-| "RELOAD_CRITERIA_TAB";
+| "RELOAD_CRITERIA_TAB"
+| "RELOAD_RI_RESULT";
+export interface ExtendedRIIdentificationRecordDTO extends RIIdentificationRecordDTO {
+    isSerialized?: string;
+    isLotControlled?: string;
+}
 export interface keyDataType extends RiTransactDTO{
     fromHost?: boolean;
 }
@@ -132,9 +137,10 @@ export class ReceivingInspectionDomain extends EventQueueService<ReceivingInspec
     originalCriteriaGridData: RICriteriaRecordDTO[];
     selectedCriteriaIndex: number;
     RICriteriaListData: RICriteriaRecordDTO[];
+    actualCriteriaGridData: RICriteriaRecordDTO[];
     selectedCriteria: RICriteriaRecordDTO;
     riIdentRec: RIIdentificationRecordDTO;
-    modifiedRiIdentRec: RIIdentificationRecordDTO;
+    modifiedRiIdentRec: ExtendedRIIdentificationRecordDTO;
     initiationCriteria: boolean;
     previewCriteria: boolean;
 

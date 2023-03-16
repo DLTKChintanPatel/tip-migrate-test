@@ -182,7 +182,7 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
                     data.riRecord.dateInsp = data.riRecord.dateInsp ? new Date(data.riRecord.dateInsp) : null;
                     this.domain.riIdentRec = data;
                     if (this.domain.riIdentRec.calculatedShelfLifeExpirationDate) {
-                        // this.domain.riIdentRec.calculatedShelfLifeExpirationDate = new Date(this.domain.riIdentRec.calculatedShelfLifeExpirationDate);
+                        this.domain.riIdentRec.calculatedShelfLifeExpirationDate = dateToFrmtDate(this.domain.riIdentRec.calculatedShelfLifeExpirationDate);
                     }
                     this.domain.modifiedRiIdentRec = angular.copy(this.domain.riIdentRec);
                     this.initializeUILayout(true);

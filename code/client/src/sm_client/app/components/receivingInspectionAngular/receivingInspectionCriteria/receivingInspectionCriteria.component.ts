@@ -192,7 +192,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
 
     constructor ( public receivingInspectionCriteriaService: ReceivingInspectionCriteriaService, public receivingInspectionService: ReceivingInspectionService,
                   public domain: ReceivingInspectionDomain, public notificationService: NotificationService, public tipSharedService: TipSharedService ) {
-        super( 'receivingInspectionCriteria', receivingInspectionService, domain, notificationService, tipSharedService );
+        super( 'receivingInspectionCriteria', receivingInspectionService, domain, notificationService, tipSharedService, true);
     }
 
     ngOnInit(): void {

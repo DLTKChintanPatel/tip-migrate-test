@@ -221,7 +221,8 @@ export class ReceivingInspectionIdentification extends ReceivingInspectionCommon
     constructor(public domain: ReceivingInspectionDomain, public receivingInspectionIdentificationService: ReceivingInspectionIdentificationService, 
         public receivingInspectionService: ReceivingInspectionService, public notificationService: NotificationService, public tipSharedService: TipSharedService,
         public riParametersDomain: RiParametersDomain) {
-		super('receivingInspectionIdentification', receivingInspectionService, domain, notificationService, tipSharedService);
+		super('receivingInspectionIdentification', receivingInspectionService, domain, notificationService, 
+        tipSharedService, !tipSharedService.stateInfoService.getCurrentState().includes('uiconfiguration'));
 
         this.angularDataService = tipSharedService.angularDataService;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxAngularService;

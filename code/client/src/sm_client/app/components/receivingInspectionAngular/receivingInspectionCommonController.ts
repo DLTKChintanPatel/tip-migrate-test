@@ -66,7 +66,8 @@ import { RecordLockingRequestDTO } from '../../common/dataservice/dto/recordLock
     poLineText: any;
     poLineHeaderText: any;
 
-    constructor( name: string, public receivingInspectionService: ReceivingInspectionService,  public domain: ReceivingInspectionDomain, public notificationService: NotificationService, public tipSharedService: TipSharedService) {
+    constructor( name: string, public receivingInspectionService: ReceivingInspectionService,  public domain: ReceivingInspectionDomain, 
+        public notificationService: NotificationService, public tipSharedService: TipSharedService, public loadRiSetupData?: boolean) {
         super(name,  tipSharedService.dataService, tipSharedService.uiRouter, domain, tipSharedService);
        
         if (!this.domain.startMs) {
@@ -109,9 +110,9 @@ import { RecordLockingRequestDTO } from '../../common/dataservice/dto/recordLock
 
         if (this.objectIsEmpty(this.domain.riSetup)) {
             //todo
-            //if (loadRiSetupData) {
-               // this.riSetupData();
-           // }
+            if (this.loadRiSetupData) {
+               this.riSetupData();
+           }
         } else {
             this.canCreateSiSetup = this.domain.riSetup.activateSrcInsp == 'T';
         }
@@ -707,8 +708,8 @@ import { RecordLockingRequestDTO } from '../../common/dataservice/dto/recordLock
             "businessUnit": this.userData.businessUnit
         };
 
-        return this.receivingInspectionService.getSiPwAdmin(params)
-            .subscribe(data => {
+        return firstValueFrom(this.receivingInspectionService.getSiPwAdmin(params))
+            .then(data => {
                 $log.info('get pwadmin: ', data);
                 if (data.message) {
                     this.tipSharedService.uiRouter.stateService.go('error', {
@@ -927,10 +928,11 @@ import { RecordLockingRequestDTO } from '../../common/dataservice/dto/recordLock
         return doLogout;
     }
 
-    doFocus() {
+    doFocus(focusId?: string) {
+        this.domain.focusId = focusId? focusId: this.domain.focusId;
         if (this.domain.focusId) { //set focus for validation.
             let self = this;
-            setTimeout(function () {
+            setTimeout(() => {
                 $('#' + self.domain.focusId ).focus();
                 self.domain.focusId = "";
             }, 300);
