@@ -33,6 +33,8 @@ import { LowerLevelResponseDTO } from "../../common/dataservice/dto/lowerLevelRe
 import { TimeLapseBatchSelectListRecordDTO } from "../../common/dataservice/dto/timeLapseBatchSelectListRecordDTO.model";
 import { TipSfeQueryBuilderModuleType } from "../tipBasicComponents/sfe-query-builder/sfe-query-builder.types"
 import { TCMAllocationStatusDTO } from "../../common/dataservice/dto/tcmAllocationStatusDTO.model";
+import { type } from "os";
+import { TestInspectCreateSetupResponseDTO } from "../../common/dataservice/dto/testInspectCreateSetupResponseDTO.model";
 
 export type SfeListInfo<T> = {
     "queryType"?: TipSfeQueryBuilderModuleType,
@@ -252,4 +254,38 @@ export type IssuedQuantityMapEntry = {
     reached?: boolean,
     issuedQuantityChange?: number,
     lowerLevelTransactionType?: TCMAllocationStatusDTO,
+}
+
+export type SfeTestInspCreateSetup = TestInspectCreateSetupResponseDTO & {
+    selectedSerials?: any;
+    isSerialized?: any;
+    orderNum?: any,
+    partNumber?: string;
+    isPass?: boolean;
+    isSingleOrMultipleDefect?: string;
+    resultAttachmentGrp?: number;
+    resultRemarks?: string;
+    component?: any[];
+    componentDetails?: any;
+    failureSn?: number;
+    failureGrouping?: number;
+    failureParent?: number;
+    isFailChain?: boolean;
+    isMultipleDefectFC?: boolean;
+    isTraceBySerialNumber?: boolean;
+    multipleDefectFailureParentSN?: number;
+    multipleDefectFCList?: any;
+    dloginIdefectFCChildNum?: number;
+    inspPartRevision?: any;
+    toolUsageData?: any[];
+    selectedDefectCode?: any;
+    defectQty?: number;
+    inspQty?: number;
+    defectCodeDesc?: string;
+    tIPopup?: any;
+    loginId?: string;
+    password?: string;
+    ncsn?: number;
+    serialNumberList?: any[];
+    defectFCChildNum?: number;
 }
