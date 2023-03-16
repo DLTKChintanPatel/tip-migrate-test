@@ -33,7 +33,6 @@ import './auditAdministration/auditAdministration';
 // import './correctiveAction/correctiveAction';
 import './sourceInspection/sourceInspection';
 //import './processMonthlyResults/processMonthlyResults';
-import './supplierMaster/supplierMaster';
 import './shopFloorExecution/shopFloorExecution';
 import './supplierManagement/supplierManagement';
 import './dashboard/dataManager/dataManager';
@@ -185,7 +184,6 @@ export default angular.module('app.components', [
     // 'app.correctiveaction',
     'app.sourceinspection',
     //'app.processmonthlyresults',
-    'app.suppliermaster',
     'app.suppliermanagement',
     'ui.bootstrap',
     'dataManager',

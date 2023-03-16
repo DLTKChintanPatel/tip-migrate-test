@@ -1,0 +1,686 @@
+import lodash from "lodash";
+import { NotificationService } from "../../common/notification/notification.svc";
+import { TipSharedService } from "../../sharedTools/tipSharedService.service";
+import BaseComponentController from "../baseComponent.controller";
+import { MessageDialogBoxAngularService } from "../messageDialogBoxAngular/messageDialogBoxAngular.service";
+import { SupplierMasterService } from "./supplierMaster.svc";
+import { SupplierMasterDomainNew } from "./supplierMasterNew.domain";
+import $log from 'hlog';
+import { MESSAGE_DIALOG_BOX } from "../common/enums-angular";
+import { CustomElementDataDTO } from "../../common/dataservice/dto/customElementDataDTO.model";
+import { isNullOrEmpty } from "../../utils/objectUtils";
+import { SrCategoryDTO } from "../../common/dataservice/dto/srCategoryDTO.model";
+
+export interface SrCategoryList extends SrCategoryDTO {
+    'displayName'?: string;
+}
+
+export class SupplierMasterCommonController extends BaseComponentController {
+    messageDialogBoxService: MessageDialogBoxAngularService;
+    currentSupplier: any;
+    activateBySiteCode: boolean;
+    siteCodes: string[];
+    currentSiteCode: string;
+    customElementData: any;
+    focusId: string;
+    srCategoryList: SrCategoryList[];
+    viewOnly: boolean;
+    constructor(public name: string, public domain: SupplierMasterDomainNew, public tipSharedService: TipSharedService,
+        public notificationService: NotificationService, public supplierMasterService: SupplierMasterService) {
+        super(name, tipSharedService.dataService, tipSharedService.uiRouter, domain, tipSharedService);
+        this.dataService = tipSharedService.dataService;
+        this.uiRouter = tipSharedService.uiRouter;
+        this.messageDialogBoxService = tipSharedService.messageDialogBoxAngularService;
+        this.tipSharedService = tipSharedService;
+        this.domain.userHasEditAccess = lodash.get(this, 'userData.menuAccessMap.CMfrmCmProcess1130.accessType') == 'E';
+    }
+
+    buildAccessMap(): void {
+        if ( !this.domain.accessMap ) {
+            this.domain.accessMap = {};
+            this.domain.accessMap.tsGeneralInfo7 = this.checkUserPermission("tsGeneralInfo7");
+            this.domain.accessMap.tsAddress7 = this.checkUserPermission("tsAddress7");
+            this.domain.accessMap.tsRatingHistory7 = this.checkUserPermission("tsRatingHistory7");
+            this.domain.accessMap.tsSurveyResults7 = this.checkUserPermission("tsSurveyResults7");
+            this.domain.accessMap.tsSupplierRecovery7 = this.checkUserPermission("tsSupplierRecovery7");
+            this.domain.accessMap.tsProcessCapability7 = this.checkUserPermission("tsProcessCapability7");
+            this.domain.accessMap.tsCurrentRatings7 = this.checkUserPermission("tsCurrentRatings7");
+            this.domain.accessMap.tsStatusUpdates7 = this.checkUserPermission("tsStatusUpdates7");
+            this.domain.accessMap.tsReportSetup7 = this.checkUserPermission("tsReportSetup7");
+            this.domain.accessMap.tsPartStatus7 = this.checkUserPermission("tsPartStatus7");
+            this.domain.accessMap.tsCommCodeStatus7 = this.checkUserPermission("tsCommCodeStatus7");
+            this.domain.accessMap.tsPnCertifications7 = this.checkUserPermission("tsPnCertifications7");
+            this.domain.accessMap.tsAssocDox7 = this.checkUserPermission("tsAssocDox7");
+            this.domain.accessMap.tsSubtierlist7 = this.checkUserPermission("tsSubtierlist7");
+            if ( this.userData.menuAccessMap.SRfrmSupplier3.accessType == "V" ) {
+                this.domain.accessMap.qic = "V";
+            } else {
+                this.domain.accessMap.qic = "E";
+            }
+        }
+    }
+
+    goDone(): void {
+        let sn = this.domain.fromSn;
+        let to = this.domain.doneReturn;
+        this.clearDone();
+        this.uiRouter.stateService.go(to, { "sn": sn });
+    }
+
+    clearDone(): void {
+        this.domain.fromSn = null;
+        this.domain.doneReturn = null;
+    }
+
+    selectSupplierByIndex(index: number): void {
+        this.domain.currentRecordIndex = index;
+        let newSup = this.domain.currentGridResults[index];
+        this.setupDomainValues(newSup);
+        this.setHeaderInfo(newSup);
+        this.getSrSetupRecord(newSup).then(data => {
+            this.domain.setSrSetup(data);
+            this.domain.dispatchEvent('SM_RECORD_CHANGED');
+        });
+    }
+
+    getSrSetupRecord(categoryInfo): Promise<any> {
+        let request = {
+            "supplierCategory": categoryInfo.srCategory,
+            "businessUnit":     categoryInfo.businessUnit
+        };
+        return this.dataService.getSrSetup(request).then(result => result.data.supplierCategory);
+    }
+
+    setupDomainValues(newSup): void {
+        this.domain.setSmRecord(newSup);
+        this.domain.setCurrentSupplier(newSup);
+        this.domain.setSupplierSelected(true);
+        this.domain.setCurrentSiteCode(newSup.siteCode ? newSup.siteCode : (this.userData.businessUnitObj.activateSupplierBySiteCode !== 'T' ? this.userData.businessUnitObj.defaultSiteCode : ""));
+        this.domain.setCurrentSupplierNumber(newSup.supplier);
+        this.domain.setSupplierBusinessUnit(newSup.businessUnit);
+        this.domain.setSupplierReadOnly((newSup.businessUnit == this.userData.businessUnit && newSup.rstatus == 'A') ? false : true);
+    }
+
+    deepCopy (arr: any): any[] {
+        var out = [];
+        for (var i = 0, len = arr.length; i < len; i++) {
+            var item = arr[i];
+            var obj = {};
+            for (var k in item) {
+                obj[k] = item[k];
+            }
+            out.push(obj);
+        }
+        return out;
+    }
+
+    getSuppliers(): void {
+        if (this.domain.smRecords) {
+            let selectedRows = this.domain.getSmRecord();
+            if (selectedRows && !this.domain.suppliers) {
+                /* let params = {
+                    supplierNumber: selectedRows.supplier,
+                    businessUnit: this.userData.businessUnit,
+                    loginId: this.userData.loginId,
+                }
+                this.dataService.getSuppliers(params)
+                    .then(data => {
+                        $log.info('Received: ', data);
+                        this.domain.setSupplierList(data.data.supplierList);
+                        if(data.data.supplierList.length > 0){
+                            this.domain.setCurrentSupplier(data.data.supplierList[0]);
+                        }
+                    }); */
+            }
+        }
+    }
+
+    //Set the header information using jQuery.
+    setHeaderInfo(smRecord: any): void {
+        var supplierText = '';
+
+        // if (smRecord.supplier != null) {
+        //     supplierText = smRecord.supplier + ' - ' + smRecord.supplierName;
+        // }
+
+        $("#headerMrpStatus").text(smRecord.mrp_Status);
+        $("#headerSuppStatus").text(smRecord.supplierStatus);
+        $("#headerBusinessUnit").text(smRecord.businessUnit);
+        // $("#headerSupplierMaster").text(supplierText);
+        // $("#headerSupplierCode").text(smRecord.siteCode);
+        $("#SM_LAST_RECEIPT").text(smRecord.lastReceipt);
+    }
+
+    navigateToFirstAvailable(params): void {
+        if ( this.domain.accessMap.tsGeneralInfo7 ) {
+            this.uiRouter.stateService.go('app.suppliermaster.smgeneral', params);
+        } else if ( this.domain.accessMap.tsAddress7  ) {
+            this.uiRouter.stateService.go('app.suppliermaster.smaddress', params);
+        } else if ( this.domain.accessMap.tsRatingHistory7  ) {
+            this.uiRouter.stateService.go('app.suppliermaster.smratinghistory', params);
+        } else if ( this.domain.accessMap.tsSurveyResults7  ) {
+            this.uiRouter.stateService.go('app.suppliermaster.smsurveyresults', params);
+        } else {
+            this.uiRouter.stateService.go('app.suppliermaster.smqualitativeanalysis', params);
+        }
+        // if a perm is added for qualitative analysis, this will have to be built out for the following
+        // tabs as well
+    }
+
+    processSm(params) {
+        // TODO:! The processSm Does not exist. Need to find the usecase or delete the method.return this.dataService.processSm(params).then(result => result.data);
+    }
+
+    getCurrentIndex(): number {
+        this.currentSiteCode = this.domain.getCurrentSiteCode() ? this.domain.getCurrentSiteCode() :  (!this.activateBySiteCode ? this.userData.businessUnitObj.defaultSiteCode : "");
+        this.siteCodes = this.domain.getSiteCodeList();
+        if (this.siteCodes && this.siteCodes.length > 0) {
+            return this.siteCodes.indexOf(this.currentSiteCode);
+        }
+        return 0;
+    }
+
+
+    checkUserPermission(module: string): string {
+        let permName = "SR" + module;
+        if ( !this.userData.menuAccessMap[permName] ) {
+            return "";
+        } else if ( this.userData.menuAccessMap[permName].accessType == "V" ) {
+            return "V";
+        } else {
+            return "E";
+        }
+    }
+
+    getSupplierCurrentIndex(): number {
+        this.currentSupplier = this.domain.getCurrentSupplier();
+        if ( this.currentSupplier === undefined) {
+            return 0;
+        }
+        // this.suppliers = this.domain.getSupplierList();
+        return this.domain.currentGridResults.indexOf(this.currentSupplier);
+    }
+
+     
+    selectSiteCodeByIndex(index: number) {
+        this.domain.setCurrentSiteCode(this.domain.siteCodes[index] ? this.domain.siteCodes[index] : (!this.activateBySiteCode ? this.userData.businessUnitObj.defaultSiteCode : "") );
+        this.domain.dispatchEvent('SITE_CODE_CHANGED');
+    }
+
+    //TODO remove supplier site retrieval
+    getSupplierSites() {
+        if (this.domain.smRecords) {
+            let selectedRows = this.domain.getSmRecord();
+            if (selectedRows && !this.domain.siteCodes) { //If site code is already exist in domain, then don't call server to get sitecode every time we go to different tab in supplier master
+                // if(selectedRows){
+                let params = {
+                    "supplierNumber": selectedRows.supplier,
+                    "businessUnit":   selectedRows.businessUnit,
+                    "loginId":        this.userData.loginId,
+                };
+                this.dataService.getSupplierSites(params)
+                    .then(data => {
+                        $log.info('Received: ', data);
+                        this.domain.setSiteCodeList(data.data.siteCodeList ? data.data.siteCodeList : []);
+                        this.domain.setCurrentSiteCode(selectedRows.siteCode);
+                        this.domain.currentSiteCode = this.domain.getCurrentSiteCode() ? this.domain.getCurrentSiteCode() :  (!this.activateBySiteCode ? this.userData.businessUnitObj.defaultSiteCode : "N/A") ;
+                    });
+            }
+        }
+    }
+
+     saveChanges() {
+        //saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+            this.domain.dispatchEvent('SR_RECORD_SAVE');
+        //});
+    }
+
+    cancelChanges() {
+        //cancelAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+            this.domain.dataEdited = false;
+            this.domain.isCreating = false;
+            this.domain.setSrSetup(this.domain.getOriginalSrSetup());
+            if (this.domain.supplierSelected) {
+                this.domain.dispatchEvent('SR_RECORD_CANCEL');
+            } else {
+                this.uiRouter.stateService.go("app.suppliermaster.supplierquery");
+            }
+        //});
+    }
+
+    /**Load custom element in screen */
+    loadCustomElements() {
+        // let moduleFk = this.domain.getRskType()?.rskTypePk;
+        // let moduleRev = this.domain.getRskType()?.typeRev;
+        // let moduleSn = 0;
+        // let params : CustomElementGetRequestDTO = {
+        //     "moduleFk":     moduleFk,
+        //     "moduleRev":    moduleRev,
+        //     "moduleSn":     moduleSn,
+        //     "businessUnit": this.userData.businessUnit,
+        //     "moduleName":   "RSK",
+        //     "screenName":   this.name
+        // };
+        // this.customElementData = {};
+        // if (params.moduleFk && params.moduleFk != 0 && params.moduleRev && params.moduleRev != 0) {
+        //     return firstValueFrom(this.riskManagementService.getAllCustomElements(params)).then(data => {
+        //         let message = data.message;
+        //         if (message) {
+        //             this.showWarningMessage(message);
+        //         } else {
+        //             if (data.elements && data.elements.length > 0) {
+        //                 this.hasCustomElement = true;
+        //                 this.isCustomElementUpdated = false;
+        //                 for (let i = 0; i < data.elements.length; i++) {
+        //                     data.elements[i].isCustomElement = true;
+        //                     this.prepareElementToDisplay(data.elements[i], false);
+        //                     this.adminDrawerView.push(data.elements[i]);
+        //                 }
+        //             }
+        //         }
+        //     });
+        // } else {
+        //     return Promise.resolve([]);
+        // }
+    }
+
+    /**Get custom element data from DB */
+
+    loadCustomElementsData(rskRecord) {
+        // let elementIdList: number[] = [];
+        // if (this.lookUpUIElementById) {
+        //     for (let value of this.lookUpUIElementById.values()) {
+        //         if (value && value.isCustomElement) {
+        //             elementIdList.push(value.elementId as number);
+        //         }
+        //     }
+        // }
+
+        // if (rskRecord && rskRecord.rsksn && elementIdList.length > 0) {
+        //     let params : RskCustomDataGetRequestDTO = {
+        //         "elementIdList": elementIdList,
+        //         "rsksn":         rskRecord.rsksn,
+        //         "screenName":    this.name,
+        //         "businessUnit":  rskRecord.businessUnit
+        //     };
+        //     return firstValueFrom(this.riskManagementService.getSavedCustomElementDataForRsk( params )).then( data => {
+        //         let message = data.message;
+        //         if ( message ) {
+        //             this.showWarningMessage(message);
+        //         } else {
+        //             if ( data.customElementsData ) {
+        //                 this.assignCustomDataToElement( data.customElementsData );
+        //             }
+        //         }
+        //     } );
+        // }
+    }
+
+    /**Assign database data to element to display on screen */
+    assignCustomDataToElement ( dataFromDb: any[] ) {
+        // if ( dataFromDb && dataFromDb.length > 0 ) {
+        //     for ( let i = 0; i < dataFromDb.length; i++ ) {
+        //         for ( let value of this.lookUpUIElementById.values() ) {
+        //             if ( dataFromDb[i].elementId == value.elementId ) {
+        //                 switch ( value.elementType ) {
+        //                     case 'input':
+        //                     case 'checkbox':
+        //                     case 'dropdown':
+        //                     case 'radiogroup':
+        //                         this.customElementData[ dataFromDb[i].elementId ] = dataFromDb[i].textValue;
+        //                         break;
+        //                     case 'textarea':
+        //                     case 'attachmentbarWithTextarea':
+        //                         if ( dataFromDb[i].textMtsn ) {
+        //                             this.getMemoTextByMtsn( dataFromDb[i].textMtsn ).then( data => {
+        //                                 this.customElementData[ dataFromDb[i].elementId ] = data.text;
+        //                                 value.memoTextOriginal = lodash.cloneDeep(this.customElementData[ dataFromDb[i].elementId ]);
+        //                             });
+        //                         } else {
+        //                             this.customElementData[ dataFromDb[i].elementId ] = "";
+        //                         }
+        //                         if ( dataFromDb[i].attachmentGrp ) {
+        //                             value.attachmentSettings.attachmentGrp = dataFromDb[i].attachmentGrp;
+        //                         }
+        //                         break;
+        //                     case 'number':
+        //                         this.customElementData[ dataFromDb[i].elementId ] = dataFromDb[i].numberValue;
+        //                         break;
+        //                     case 'date':
+        //                     case 'datetime':
+        //                         this.customElementData[ dataFromDb[i].elementId ] = frmtDateToDate( dataFromDb[i].dateValue );
+        //                         break;
+        //                     case 'timeControlled':
+        //                         this.customElementData[ dataFromDb[i].elementId] = dataFromDb[i].elapsedTime;
+        //                         this.customElementData[ dataFromDb[i].elementId + 'ev2'] = frmtDateToDate( dataFromDb[i].startTime, true );
+        //                         this.customElementData[ dataFromDb[i].elementId + 'ev3'] = frmtDateToDate( dataFromDb[i].endTime, true );
+        //                         break;
+        //                     default:
+        //                         break;
+        //                 }
+        //             }
+        //         }
+        //     }
+        // }
+    }
+
+    getMemoTextByMtsn(mtsn: number){ //:Promise<any> {
+        // let params: MemoRequestDTO = {
+        //     "businessUnit": this.userData.businessUnit,
+        //     "moduleType":   'RSK',
+        //     "rStatus":      'A',
+        //     "mtsn":         mtsn
+        // };
+        // return firstValueFrom(this.riskManagementService.getMemoText(params)).then(data => {
+        //     if (data) {
+        //         return data;
+        //     }
+        // });
+    }
+
+     /**Save custom element data in DB*/
+     saveCustomElementsData(smRecord: any): Promise<[]> {
+        // let dataToSave: CustomElementDataDTO[] = this.createCustomElementDataDto();
+        // if (rskRecord && rskRecord.rsksn) {
+        //     let params: RskCustomDataSaveRequestDTO = {
+        //         "customElementsData": dataToSave,
+        //         "loginId":            this.userData.loginId,
+        //         "businessUnit":       this.userData.businessUnit,
+        //         "rsksn":              rskRecord.rsksn,
+        //         "screenName":         this.name
+        //     };
+        //     firstValueFrom(this.riskManagementService.saveCustomElementDataForRsk(params)).then(data => {
+        //         if (data.message) {
+        //             this.showWarningMessage(data.message);
+        //         }
+        //         return [];
+        //     });
+        // }
+        return Promise.resolve([]);
+    }
+
+    /**Creat custom element data dto for save request*/
+    createCustomElementDataDto(): CustomElementDataDTO[] {
+        let customElementDataDTO: CustomElementDataDTO[] = [];
+        // if (this.customElementData) {
+        //     for (let key in this.customElementData) {
+        //         if (key.includes('ev2') && !this.customElementData[key.replace('ev2', '')]) {
+        //             let newKey = key.replace('ev2', '');
+        //             this.customElementData[newKey] = "";
+        //         }
+        //         if (key.includes('ev3') && !this.customElementData[key.replace('ev3', '')]) {
+        //             let newKey = key.replace('ev3', '');
+        //             this.customElementData[newKey] = "";
+        //         }
+        //     }
+        //     for (let key in this.customElementData) {
+        //         if (!key.includes('ev2') && !key.includes('ev3')) {
+        //             let data: CustomElementDataDTO = {};
+        //             data.elementId =  parseInt(key);
+        //             const element = this.lookUpUIElementById.get(data.elementId);
+        //             data.guiElementsFk = element.guiElementsPk;
+        //             switch (element.elementType) {
+        //                 case 'input':
+        //                 case 'checkbox':
+        //                 case 'dropdown':
+        //                 case 'radiogroup':
+        //                     data.textValue = this.customElementData[key];
+        //                     break;
+        //                 case 'textarea':
+        //                 case 'attachmentbarWithTextarea':
+        //                     data.memoText = this.customElementData[key];
+        //                     if (data.memoText != element.memoTextOriginal) {
+        //                         data.isMemoTextChanged = true;
+        //                     }
+        //                     if (element.attachmentSettings && element.attachmentSettings.attachmentGrp) {
+        //                         data.attachmentGrp = element.attachmentSettings.attachmentGrp;
+        //                     }
+        //                     break;
+        //                 case 'number':
+        //                     data.numberValue = Number(this.customElementData[key]);
+        //                     break;
+        //                 case 'date':
+        //                 case 'datetime':
+        //                     data.dateValue = this.customElementData[key] ? dateToFrmtDateDetailedWithoutAmPm(this.customElementData[key], true) : null;
+        //                     break;
+        //                 case 'timeControlled':
+        //                     break;
+        //                 default:
+        //                     break;
+        //             }
+        //             customElementDataDTO.push(data);
+        //         }
+        //     }
+        // }
+        return customElementDataDTO;
+    }
+
+    updateRecordsToElementsRelation(): void {
+        // let elementSpecData: ElementSpecificDataDTO[] = [];
+        // for (let element of this.lookUpUIElementById.keys()) {
+        //     if (this.lookUpUIElementById.get(element).isCustomElement) {
+        //         let spec: ElementSpecificDataDTO = {};
+        //         spec.elementId = Number.parseInt(this.lookUpUIElementById.get(element).elementId + "");
+        //         spec.isRequired = this.lookUpUIElementById.get(element).isRequired ? "T" : "F";
+        //         elementSpecData.push(spec);
+        //     }
+        // }
+        // let moduleFk = this.domain.getRskType()?.rskTypePk;
+        // let moduleRev = this.domain.getRskType()?.typeRev;
+        // if (this.hasCustomElement && this.isCustomElementUpdated) {
+        //     let params: EnableCustomDataCaptureRequestDTO = {
+        //         "enableDataCapture": true,
+        //         "moduleFk":          moduleFk,
+        //         "moduleRev":         moduleRev,
+        //         "moduleName":        "RSK",
+        //         "loginId":           this.userData.loginId,
+        //         "elementSpecData":   elementSpecData,
+        //         "screenName":        this.name,
+        //         "businessUnit":      this.userData.businessUnit
+        //     };
+        //     this.riskManagementService.updateRecordsToElementsRelation(params).subscribe(data => {
+        //         let message = data.message;
+        //         if (message) {
+        //             this.showWarningMessage(message);
+        //         } else {
+        //             this.isCustomElementUpdated = false;
+        //         }
+        //     });
+        // }
+    }
+
+    getAttachmentSettings(isReadOnly: boolean) {
+        let attachmentSetting = {
+            "isViewOnly":          this.customElementDataReadOnly(isReadOnly),
+            "moduleType":          "SR",
+            "canInsertAttachment": this.customElementDataReadOnly(isReadOnly),
+            "maxAttachmentSize":   0,
+            "allowProprietary":    false,
+            "canShowProprietary":  false,
+            "businessUnit":        "",
+            "attachmentGrp":       0,
+            "viewingDoc":          false
+        };
+        this.setupAttachBars(attachmentSetting);
+        return attachmentSetting;
+    }
+
+    customElementDataReadOnly(isReadOnly: boolean): boolean {
+        let accessMap = '';
+        switch (this.name) {
+            case 'smGeneral':
+                accessMap = this.domain.accessMap.tsGeneralInfo7;
+                break;
+            case 'smAddress':
+                accessMap = this.domain.accessMap.tsAddress7;
+                break;
+            case 'smReportSetup':
+                accessMap = this.domain.accessMap.tsReportSetup7;
+                break;
+            case 'smSurveyResults':
+                accessMap = this.domain.accessMap.tsSurveyResults7;
+                break;
+            case 'smCurrentRating':
+                accessMap = this.domain.accessMap.tsCurrentRatings7;
+                break;
+        }
+        return (accessMap != 'E' || isReadOnly);
+    }
+
+    showWarningMessage(msgKey: string) {
+        return this.showMessageBox(msgKey, MESSAGE_DIALOG_BOX.OK);
+    }
+    
+    /**Called when user click on Add Data segment from Sr Category setup */
+    addDataSegment() {
+        let findFormParams = {
+            "appliesTo": "SR"
+        };
+        //TODO:! openDataSegmentFindForm(this, false, findFormParams, this.timeout);
+    }
+
+    /**Called when user click on Ok button in data segment find form*/
+    dataSegmentFindFormGridClickOK(selectedRow) {
+        let selectedElements = selectedRow.length > 0 ? selectedRow : null;
+        // if (selectedElements) {
+        //     for (let i = 0; i < selectedElements.length; i++) {
+        //         let duplicateElement = this.lookUpUIElementById[selectedElements[i].elementId];
+        //         if (duplicateElement) {
+        //             this.messageDialogBoxService.show(this.vari[0].DUPLICATE_DATA_SEGMENT_IN_TAB, this.enums.MESSAGE_DIALOG_BOX.OK);
+        //         } else {
+        //             let newElementToAdd = angular.copy(selectedElements[i]);
+        //             this.prepareElementToDisplay(newElementToAdd, true);
+        //             this.adminDrawerView.push(newElementToAdd);
+        //             this.lookUpUIElementById[newElementToAdd.id] = newElementToAdd;
+        //             this.hasCustomElement = true;
+        //             this.isCustomElementUpdated = true;
+        //             switch (this.name) {
+        //                 case "smGeneral":
+        //                     this.updateSMGeneral(this);
+        //                     break;
+        //                 case "smAddress":
+        //                     this.updateSMAddress(this);
+        //                     break;
+        //                 case "smReportSetup":
+        //                     this.updateSMReportSetup(this);
+        //                     break;
+        //                 case "smSurveyResults":
+        //                     this.updateSMSurveyResults(this);
+        //                     break;
+        //                 case "smCurrentRating":
+        //                     this.updateSMCurrentRating(this);
+        //                     break;
+        //                 default:
+        //                     break;
+        //             }
+        //         }
+        //     }
+        // }
+    }
+
+    
+    handleValidationErrors(message: string) {
+        let notFoundFields: string[] = [];
+        let invalidFields: string[] = [];
+        let errors = JSON.parse(message);
+
+        Object.keys(errors).forEach(key => {
+            if (errors[key] == 'V' || errors[key] == 'N') {
+                invalidFields.push(key);
+            } else {
+                notFoundFields.push(key);
+            }
+        });
+        return this.getPreventOrWarningMessages(invalidFields, notFoundFields);
+    }
+
+    getPreventOrWarningMessages(invalidFields: string[], notFoundFields: string[]) {
+        let errorAndWarningMessageObj = {};
+        if (invalidFields && invalidFields.length > 0) {
+            errorAndWarningMessageObj["errorMessage"] = this.prepareErrorMessage(invalidFields);
+        } else if (notFoundFields && notFoundFields.length > 0) {
+            errorAndWarningMessageObj["warningMessage"] = this.prepareWarningMessage(notFoundFields);
+        }
+        return errorAndWarningMessageObj;
+    }
+
+    prepareErrorMessage(invalidFields: string[]): string {
+        let errorMessage = '';
+        this.focusId = invalidFields[0];
+        invalidFields.forEach(key => {
+            let str = this.getVariMessage("ENTER_VALID_VARIABLE");
+            errorMessage += str.replace("%1%", this.getVariMessage(this.getDisplayLabel(key))) + '\n';
+        });
+        return errorMessage;
+    }
+
+    prepareWarningMessage(notFoundFields: string[]): string {
+        let warningMessage = '';
+        this.focusId = notFoundFields[0];
+        notFoundFields.forEach(key => {
+            let str = this.getVariMessage("YES_NO_VARIABLE");
+            warningMessage += str.replace("%1%", this.getVariMessage(this.getDisplayLabel(key))) + '\n';
+        });
+        return warningMessage;
+    }
+
+    getDisplayLabel(key) {
+        let displayLabelOfAllValidationRequiredField = this.getAllValidationRequiredFieldWithDisplayLabel();
+        return displayLabelOfAllValidationRequiredField[key];
+    }
+
+    getAllValidationRequiredFieldWithDisplayLabel() {
+        return {
+            'supplierType':     'SM_SUPPLIER_TYPE',
+            'parentSupplierID': 'SM_PARENT_SUPPLIER_ID'
+        };
+    }
+
+    isUserAcceptedWarning(errorMessage: string, warningMessage: string) {
+        if (!isNullOrEmpty(errorMessage)) {
+            this.showErrorMessageForInvalidFields(errorMessage);
+            return Promise.resolve(false);
+        } else if (!isNullOrEmpty(warningMessage)) {
+            return this.showMessageBox(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(res => {
+                if (res == this.enums.MESSAGE_DIALOG_BOX.NO) {
+                    setTimeout(() => {
+                        this.doFocus();
+                    }, 0);
+                }
+                return res == this.enums.MESSAGE_DIALOG_BOX.YES;
+            });
+        }
+    }
+
+    showErrorMessageForInvalidFields(errorMessage: string) {
+        this.showMessageBox(errorMessage, this.enums.MESSAGE_DIALOG_BOX.OK)
+            .then(() => this.doFocus());
+    }
+
+    showMessageBox(message: string, option: any) {
+        return this.messageDialogBoxService.show(this.getVariMessage(message), option);
+    }
+
+    doFocus(): void {
+        super.doFocus(this.focusId);
+    }
+
+    getSRCategoryList(): Promise<any> {
+        let userData = this.dataService.getUser().getUserData();
+        let request = {
+            "businessUnit": userData.businessUnit,
+            "loginId":      this.userData.loginId
+        };
+        return this.dataService.getSupplierList(request).then(result => result.data);
+    }
+
+    populateSrCategoryListForCreatingSmRecord(): Promise<any> {
+        return this.getSRCategoryList().then(data => {
+            this.srCategoryList = data.srCategoryList;
+            this.srCategoryList.forEach(item => {
+                item.displayName = item.srCategory + (item.srCategoryDesc ? ' - ' + item.srCategoryDesc : '');
+            });
+            this.srCategoryList = lodash.sortBy(this.srCategoryList, [ 'srCategory' ]);
+        });
+    }
+}

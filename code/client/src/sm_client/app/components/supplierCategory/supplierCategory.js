@@ -17,13 +17,13 @@ import { openZoomMemoForm } from '../common/zoomMemoForm/zoomMemoForm';
 import infoDrilldownForm from '../common/infoDrilldownForm/infoDrilldownForm';
 import messageDialogBoxService from '../../components/messageDialogBox/messageDialogBox';
 import 'angular-ui-sortable';
-import supplierCategoryUiConfig from "./supplierCategoryUiConfig/supplierCategoryUiConfig";
+// import supplierCategoryUiConfig from "./supplierCategoryUiConfig/supplierCategoryUiConfig";
 import dataSegmentFindForm from '../common/dataSegmentFindForm/dataSegmentFindForm';
 
 let supplierCategory = angular.module('app.suppliercategory', [
     'ui.router', 'ui.bootstrap', 'app.common', 'grid', 'dx', 'ui.bootstrap', 'ui.sortable', TipAdminUIDrawer.name,
     'tipqauicomponent', 'zoommemoform', 'infodrilldownform', messageDialogBoxService.name,
-    supplierCategoryUiConfig.name,
+    // supplierCategoryUiConfig.name,
     dataSegmentFindForm.name
 ])
     .config(($stateProvider, $urlRouterProvider) => {

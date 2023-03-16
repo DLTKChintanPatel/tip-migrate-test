@@ -126,6 +126,7 @@ import { RiMaintenanceModule } from "./riMaintenance/riMaintenance.module";
 
 import { CheckOutTransactionModule } from "./gageAndTool/process/transactions/checkOutTransaction/checkOutTransaction.module";
 import { RskTypeModule } from "./riskManagement/rskAdministration/rskModuleSetup/rskType/rskType.module";
+import { SupplierMasterModule } from "./supplierMaster/supplierMaster.module";
 
 @NgModule({
   imports: [
@@ -260,6 +261,7 @@ CharManagementModule,
     GtTypeModule,
     RiMaintenanceModule,
     CheckOutTransactionModule,
+    SupplierMasterModule
   ],
   entryComponents: []
 })

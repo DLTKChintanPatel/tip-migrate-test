@@ -3,11 +3,15 @@
 import { Injectable } from '@angular/core';
 import $log from 'hlog';
 import lodash from 'lodash';
+import { EventQueueService } from '../../appEvent/event.queue.service';
 const AP = new WeakMap();
+export type SmDomainEvents = "DELETE_DATA" | "SET_WARNING_MESS" | "SR_RECORD_CANCEL" | "SR_RECORD_CREATE" | "CREATE_SM" | "SR_RECORD_SAVE" | "SM_RECORD_CHANGED" | "MAKE_SCREEN_VIEW_ONLY"| "PROCESS_TO_NEXT_STATUS" | 'SITE_CODE_CHANGED';
+
 @Injectable({
     providedIn: 'root',
 })
-export class SupplierMasterDomainNew {
+export class SupplierMasterDomainNew extends EventQueueService<SmDomainEvents,any> implements DomainInterface {
+
     smResults: any;
     smRecords: any;
     smPwadmin: any;
@@ -30,8 +34,16 @@ export class SupplierMasterDomainNew {
     currentSupplier: any;
     currentSupplierNumber: any;
     supplierBusinessUnit: any;
-
+    accessMap: any;
+    userData: any;
+    userHasEditAccess: boolean;
+    fromSn: string;
+    doneReturn: string;
+    currentRecordIndex: number;
+    suppliers: any[];
+    viewOnly: boolean;
     constructor() {
+        super();
         AP.set(this, {});
         this.smResults = {};
         this.smRecords = {};
@@ -52,6 +64,18 @@ export class SupplierMasterDomainNew {
         this.allAttachmentBarSettings = [];
         this.originalSrSetup = {};
         this.selectedSrCategoryForNewSmRecord = null;
+    }
+
+    onBusinessUnitUpdated(userData: any) {
+        this.setUserData(userData)
+    }
+    
+    setUserData(userData: any) {
+        this.userData = userData;
+    }    
+    
+    shouldClear(userData: any): boolean {
+        return (userData && this.userData && this.userData.businessUnit !== userData.businessUnit)
     }
 
     setSupplierList(supplierList) {

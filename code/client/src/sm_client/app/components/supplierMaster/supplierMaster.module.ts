@@ -1,0 +1,35 @@
+import { CommonModule } from "@angular/common";
+import { NgModule } from "@angular/core";
+import { FormsModule } from "@angular/forms";
+import { UIRouterModule } from "@uirouter/angular";
+import { DxHtmlEditorModule } from "devextreme-angular";
+import { DataSegmentFindFormModule } from "../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.module";
+import { ReassigneeFindFormModule } from "../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.module";
+import { TipInfoDrilldownModule } from "../common/tipInfoDrilldown/tipInfoDrilldown.module";
+import { GridModule } from "../tipBasicComponents/grid/grid.module";
+import { TipDownloadFileModule } from "../tipBasicComponents/tip-download-file/tip-download-file.module";
+import { TipAuditTrailModule } from "../tipProcessComponents/tip-audit-trail/tip-audit-trail.module";
+import { supplierMasterState } from "./supplierMasster.state";
+import { SupplierMasterComponent } from "./supplierMaster.component";
+
+@NgModule({
+    imports: [
+        CommonModule,
+        FormsModule,
+        GridModule,
+        TipInfoDrilldownModule,
+        TipDownloadFileModule,
+        TipAuditTrailModule,
+        DataSegmentFindFormModule,
+        ReassigneeFindFormModule,
+        DxHtmlEditorModule,
+        UIRouterModule.forChild({
+            states: [
+              supplierMasterState
+            ]
+          }),
+    ],
+    declarations: [SupplierMasterComponent],
+})
+
+export class SupplierMasterModule {};
