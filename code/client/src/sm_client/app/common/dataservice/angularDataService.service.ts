@@ -2427,6 +2427,7 @@ import { RskSubscriptionSaveUpdateRequestDTO } from './dto/rskSubscriptionSaveUp
 import { RskSubscriptionSaveUpdateResponseDTO } from './dto/rskSubscriptionSaveUpdateResponseDTO.model';
 import { RskSubscriptionDeleteRequestDTO } from './dto/rskSubscriptionDeleteRequestDTO.model';
 import { RskListResponseDTO } from './dto/rskListResponseDTO.model';
+import { SupplierListResponseDTO } from './dto/supplierListResponseDTO.model';
 
 
 const HTTP = new WeakMap();
@@ -10459,6 +10460,10 @@ export class AngularDataService {
 
     fmeSaveMemo(params: FmeSaveMemoRequestDTO) {
         return this.doPut<FmeSaveMemoResponseDTO>('fme/saveMemo', params);
+    }
+
+    getSupplierListData(params) {
+        return this.doPut<SupplierListResponseDTO>('supplierMaster/getSupplierList', params);
     }
 
 }

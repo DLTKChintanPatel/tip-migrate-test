@@ -4,6 +4,7 @@ import { Injectable } from '@angular/core';
 import $log from 'hlog';
 import lodash from 'lodash';
 import { EventQueueService } from '../../appEvent/event.queue.service';
+import { QueryBuilderQueryType } from '../tipBasicComponents/query-builder/query-builder.types';
 const AP = new WeakMap();
 export type SmDomainEvents = "DELETE_DATA" | "SET_WARNING_MESS" | "SR_RECORD_CANCEL" | "SR_RECORD_CREATE" | "CREATE_SM" | "SR_RECORD_SAVE" | "SM_RECORD_CHANGED" | "MAKE_SCREEN_VIEW_ONLY"| "PROCESS_TO_NEXT_STATUS" | 'SITE_CODE_CHANGED';
 
@@ -42,6 +43,8 @@ export class SupplierMasterDomainNew extends EventQueueService<SmDomainEvents,an
     currentRecordIndex: number;
     suppliers: any[];
     viewOnly: boolean;
+    qfQuery: QueryBuilderQueryType;
+
     constructor() {
         super();
         AP.set(this, {});
@@ -64,6 +67,8 @@ export class SupplierMasterDomainNew extends EventQueueService<SmDomainEvents,an
         this.allAttachmentBarSettings = [];
         this.originalSrSetup = {};
         this.selectedSrCategoryForNewSmRecord = null;
+        this.currentSupplier = {};
+        this.accessMap = {};
     }
 
     onBusinessUnitUpdated(userData: any) {

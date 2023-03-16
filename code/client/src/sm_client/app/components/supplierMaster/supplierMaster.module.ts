@@ -11,6 +11,7 @@ import { TipDownloadFileModule } from "../tipBasicComponents/tip-download-file/t
 import { TipAuditTrailModule } from "../tipProcessComponents/tip-audit-trail/tip-audit-trail.module";
 import { supplierMasterState } from "./supplierMasster.state";
 import { SupplierMasterComponent } from "./supplierMaster.component";
+import { SupplierQueryModule } from "./supplierQuery/supplierQuery.module";
 
 @NgModule({
     imports: [
@@ -23,6 +24,7 @@ import { SupplierMasterComponent } from "./supplierMaster.component";
         DataSegmentFindFormModule,
         ReassigneeFindFormModule,
         DxHtmlEditorModule,
+        SupplierQueryModule,
         UIRouterModule.forChild({
             states: [
               supplierMasterState

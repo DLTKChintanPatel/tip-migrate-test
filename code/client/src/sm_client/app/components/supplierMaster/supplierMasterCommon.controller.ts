@@ -10,6 +10,7 @@ import { MESSAGE_DIALOG_BOX } from "../common/enums-angular";
 import { CustomElementDataDTO } from "../../common/dataservice/dto/customElementDataDTO.model";
 import { isNullOrEmpty } from "../../utils/objectUtils";
 import { SrCategoryDTO } from "../../common/dataservice/dto/srCategoryDTO.model";
+import { TipQaUiElement } from "../tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
 
 export interface SrCategoryList extends SrCategoryDTO {
     'displayName'?: string;
@@ -24,7 +25,7 @@ export class SupplierMasterCommonController extends BaseComponentController {
     customElementData: any;
     focusId: string;
     srCategoryList: SrCategoryList[];
-    viewOnly: boolean;
+    adminDrawerView: TipQaUiElement[];
     constructor(public name: string, public domain: SupplierMasterDomainNew, public tipSharedService: TipSharedService,
         public notificationService: NotificationService, public supplierMasterService: SupplierMasterService) {
         super(name, tipSharedService.dataService, tipSharedService.uiRouter, domain, tipSharedService);
