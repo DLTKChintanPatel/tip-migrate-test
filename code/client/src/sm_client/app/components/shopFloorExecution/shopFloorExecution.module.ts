@@ -26,6 +26,8 @@ import { NcWorkFlowHoldStatusPromptModule } from "../tipCommonComponents/nc-work
 import { TipDateFieldModule } from "../tipBasicComponents/tip-date-field/tip-date-field.module";
 import { SfeListModule } from "./sfeList/sfeList.module";
 import { SfeOperationsModule } from "./sfeOperations/sfeOperations.module";
+import { AngularSplitModule } from "angular-split";
+import { SfeNonconformanceModule } from "./sfeNonconformance/sfeNonconformance.module";
 
 @NgModule({
     imports: [
@@ -53,6 +55,8 @@ import { SfeOperationsModule } from "./sfeOperations/sfeOperations.module";
         TipDateFieldModule,
         SfeListModule,
         SfeOperationsModule,
+        AngularSplitModule,
+        SfeNonconformanceModule,
         UIRouterModule.forChild({
             states: [
                 shopFloorExecutionState

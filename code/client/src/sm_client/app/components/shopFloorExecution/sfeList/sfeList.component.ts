@@ -81,6 +81,7 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
         // angular.element(document).ready(function () {
         //     hideFirstPane('ShopFloorSplitter');
         // });
+        this.hideFirstPane();
         super.disableSubMenu();
 
         this.sfeListgridCanEdit = false;
@@ -172,7 +173,7 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
             this.domain.infoWORoute.gridConfig = this.listGetGridConfig("SFE_WO_ROUTE");
             this.domain.setQueryType(origQueryType);
         } else {
-            this.tipSharedService.rootScope.$on('LANGUAGE_READY', function () {
+            this.tipSharedService.rootScope.$on('LANGUAGE_READY', () => {
                 this.vari = this.dataService.returnLanguage();
                 let origQueryType = this.domain.getQueryType();
                 this.domain.setQueryType("SFE_WO");
@@ -485,7 +486,7 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
                         });
                     }
                 } else {
-                    this.clickTimer = setTimeout(function () {
+                    this.clickTimer = setTimeout(() => {
                         console.log('single');
                         if (e.key && e.rowType != 'group' && e.rowType != 'groupFooter') {
                             let rowData = e.key;
@@ -529,6 +530,24 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
                     e.rowElement.style.backgroundColor = "red";
                 } else {
                     this.formatRows(e);
+                }
+            }
+        };
+        gridConfig.onCellPrepared = (e) => {
+            $log.info('onRowPrepared', e);
+            if (e.rowType == "data" && e.column.dataField == "operationStatus") {
+                if ((e.data.openNcCount == 0) && (e.data.closedNcCount > 0)) {
+                    e.cellElement.classList.add('tip-purple-background');
+                } else if ((e.data.openNcCount + e.data.closedNcCount) > 0) {
+                    e.cellElement.classList.add('tip-red-background');
+                } else if (e.data.operationStatus == "W" && ((e.data.openNcCount + e.data.closedNcCount) == 0)) {
+                    e.cellElement.classList.add('tip-light-blue-background');
+                } else if (e.data.operationStatus == "C" && ((e.data.openNcCount + e.data.closedNcCount) == 0)) {
+                    e.cellElement.classList.add('tip-green-background');
+                } else if (e.data.operationStatus == "S" && ((e.data.openNcCount + e.data.closedNcCount) == 0)) {
+                    e.cellElement.classList.add('tip-yellow-background');
+                } else if (e.data.operationStatus == "S" && (e.data.openFailchainNcCount > 0)) {
+                    e.cellElement.classList.add('tip-orange-background');
                 }
             }
         };
@@ -772,7 +791,7 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
         switch (crit.columnValue) {
             case "segmentType":
                 if (data.customDataSegments) {
-                    let obj = arr.find(function (o) {
+                    let obj = arr.find((o) => {
                         for (let t in data.customDataSegments) {
                             let s = data.customDataSegments[t];
                             return o == s.elementType;
@@ -1381,8 +1400,8 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
         let runDefault: TipBooleanType = 'F';
         //TODO
         if (this.domain.current.gridData.length > 0) {
-            this.domain.sfSessionVarsPromise.then(function () {
-                this.domain.clockStatePromise.then(function () {
+            this.domain.sfSessionVarsPromise.then(() => {
+                this.domain.clockStatePromise.then(() => {
                     this.domain.setQueryType("SFE_WO");
                     let queryParams: SfeDefaultQueryType = {
                         queryType: "SFE_WO",
@@ -1392,8 +1411,8 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
                 });
             });
         } else {
-            this.domain.sfSessionVarsPromise.then(function () {
-                this.domain.clockStatePromise.then(function () {
+            this.domain.sfSessionVarsPromise.then(() => {
+                this.domain.clockStatePromise.then(() => {
                     $log.info("QUERYPOP_READY: inside thens");
                     let clock = this.domain.sfeClockState;
                     if (clock && clock.transactType === "O") {

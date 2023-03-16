@@ -31,11 +31,13 @@ import { WOIPRecordsDTO } from "../../common/dataservice/dto/wOIPRecordsDTO.mode
 import { WOTIRecordsDTO } from "../../common/dataservice/dto/wOTIRecordsDTO.model";
 import { LowerLevelResponseDTO } from "../../common/dataservice/dto/lowerLevelResponseDTO.model";
 import { TimeLapseBatchSelectListRecordDTO } from "../../common/dataservice/dto/timeLapseBatchSelectListRecordDTO.model";
+import { TipSfeQueryBuilderModuleType } from "../tipBasicComponents/sfe-query-builder/sfe-query-builder.types"
+import { TCMAllocationStatusDTO } from "../../common/dataservice/dto/tcmAllocationStatusDTO.model";
 import { type } from "os";
 import { TestInspectCreateSetupResponseDTO } from "../../common/dataservice/dto/testInspectCreateSetupResponseDTO.model";
 
 export type SfeListInfo<T> = {
-    "queryType"?: string,
+    "queryType"?: TipSfeQueryBuilderModuleType,
     "query"?: string,
     "recordIndex"?: number
     "gridController"?: GRID_CONTAINERS_GENERIC_NAMES | string,
@@ -244,6 +246,14 @@ export type SetWorkingQuantityParam = {
 
 export type SfeTimeLapseBatchSelectListRecordDTO = TimeLapseBatchSelectListRecordDTO & {
     isAssigned?: boolean;
+}
+
+export type IssuedQuantityMapEntry = {
+    oldIssuedQuantity?: number, 
+    lowerRecord?: SfeTcLowerLevel, 
+    reached?: boolean,
+    issuedQuantityChange?: number,
+    lowerLevelTransactionType?: TCMAllocationStatusDTO,
 }
 
 export type SfeTestInspCreateSetup = TestInspectCreateSetupResponseDTO & {
