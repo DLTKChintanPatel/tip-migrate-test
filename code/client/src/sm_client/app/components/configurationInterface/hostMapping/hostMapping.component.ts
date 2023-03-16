@@ -78,7 +78,7 @@ export class HostMappingComponent extends ConfigurationInterfaceCommonController
         this.getOrganizationId();
     }
 
-    getMappingKeyForOptions(agent) {
+    getMappingKeyForOptions(agent: AgentInfoDTO) {
         this.mrpType = agent.mrpType;
         switch (agent.mrpType) {
             case 'ORACLE':
@@ -118,7 +118,7 @@ export class HostMappingComponent extends ConfigurationInterfaceCommonController
         }
     }
 
-    getInterfaceOptions(agent, isOutboundOnly) {
+    getInterfaceOptions(agent: AgentInfoDTO, isOutboundOnly: boolean) {
         let options = {};
         if(!agent) return options;
         if (agent.interfaceOptions[this.inboundOptionsDataKey] && !isOutboundOnly) {

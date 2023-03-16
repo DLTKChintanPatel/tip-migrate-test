@@ -1,4 +1,5 @@
 import { Component, OnInit, OnDestroy, ViewChild } from "@angular/core";
+import { ValueChangedEvent } from "devextreme/ui/text_box";
 import lodash from "lodash";
 import { AppEvent } from "src/sm_client/app/appEvent/event.class";
 import { ActiveDirectoryAndDatabaseFieldMap } from "src/sm_client/app/common/dataservice/domain/activeDirectoryAndDatabaseFieldMap.model";
@@ -7,7 +8,7 @@ import { ActiveDirectoryStgTableMapReqDTO } from "src/sm_client/app/common/datas
 import { UpdateAgentStatusViewRequestDTO } from "src/sm_client/app/common/dataservice/dto/updateAgentStatusViewRequestDTO.model";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import { dateToFrmtDate, dateToFrmtDateYyyyMmDd } from "src/sm_client/app/utils/dateUtils";
+import { dateToFrmtDate } from "src/sm_client/app/utils/dateUtils";
 import { isNullOrEmptyString, objectIsEmpty } from "src/sm_client/app/utils/objectUtils";
 import { BusinessUnitDTOExt } from "../../accessControl/businessUnitSetup/businessUnitSetup.domain";
 import { GRID_CONTAINERS_GENERIC_NAMES } from "../../common/enums-angular";
@@ -487,7 +488,7 @@ export class OptionsComponent extends ConfigurationInterfaceCommonController imp
         return true;
     }
 
-    clearSAPVendorOptionFlags(this) {
+    clearSAPVendorOptionFlags() {
         this.sapVendorOptionAdd = false;
         this.sapVendorOptionEdit = false;
     }
@@ -510,12 +511,12 @@ export class OptionsComponent extends ConfigurationInterfaceCommonController imp
         return gridConfig;
     }
 
-    changeSelectedRow(currentSelectedRecord) {
+    changeSelectedRow(currentSelectedRecord: ActiveDirectoryAndDatabaseFieldMap) {
         if (!currentSelectedRecord) {
             return;
         }
         let dataGrid = this.activeDirectoryAgentDBMappingGrid.getGridInstance();
-        dataGrid.selectRows(currentSelectedRecord, false);
+        dataGrid.selectRows([currentSelectedRecord], false);
     }
 
     populateActiveDirectoryDatabaseMapping() {
@@ -563,11 +564,11 @@ export class OptionsComponent extends ConfigurationInterfaceCommonController imp
         e.preventDefault();
     }
 
-    radioGroupValueChanged(e, options) {
+    radioGroupValueChanged(e: ValueChangedEvent, options: any) {
         options.setValue(e.value);
     }
 
-    activeDirValueChanged(e, options) {
+    activeDirValueChanged(e: ValueChangedEvent, options: any) {
         options.setValue(e.value);
     }
 

@@ -4,7 +4,7 @@ import lodash from "lodash";
 import { AgentLogDTO } from "src/sm_client/app/common/dataservice/dto/agentLogDTO.model";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { objectIsEmpty } from "src/sm_client/app/utils/objectUtils";
-import { getGridInstance, GridComponent } from "../../tipBasicComponents/grid/grid.component";
+import { GridComponent } from "../../tipBasicComponents/grid/grid.component";
 import { TipGridConfig } from "../../tipBasicComponents/grid/grid.types";
 import { GridHelper } from "../../tipBasicComponents/grid/gridHelper.util";
 import { ConfigurationInterfaceDomain, ExtAgentInfoDTO } from "../configurationInterface.domain";

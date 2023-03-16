@@ -11,7 +11,7 @@ import { TLaborDataSyncOptions } from '../domain/tLaborDataSyncOptions.model';
 import { InterfaceAgentOptions } from './interfaceAgentOptions.model';
 export interface AgentOptions {
 
-    InterfaceAgentOptions?: InterfaceAgentOptions;
+    interfaceAgentOptionsData?: InterfaceAgentOptions;
     tEmailOption?: TEmailOptions;
     tEscalationOptions?: TEscalationOptions;
     tRIWarningOptions?: TRIWarningOptions;

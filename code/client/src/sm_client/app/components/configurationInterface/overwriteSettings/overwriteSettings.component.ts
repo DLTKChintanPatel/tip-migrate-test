@@ -102,11 +102,7 @@ export class OverwriteSettingsComponent extends ConfigurationInterfaceCommonCont
     }
 
     saveOverwriteSettings() {
-        // let pkToSettingMap = {};
-        // this.clonedOverwriteSettings.forEach(row => {
-        //     pkToSettingMap[row.gagentOverwriteSettingsPk] = row.overwriteSetting;
-        // });
-        // let paramList = this.overwriteSettings.filter(row => pkToSettingMap[row.gagentOverwriteSettingsPk] != row.overwriteSetting);
+       
         let params: GetAgentOverwriteSettingsResponseDTO = {
             "overwriteSettings": this.overwriteSettings,
             "interfaceType":     this.queryData.interfaceType,

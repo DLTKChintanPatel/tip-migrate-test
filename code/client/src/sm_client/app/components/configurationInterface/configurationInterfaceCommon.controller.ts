@@ -72,7 +72,7 @@ export class ConfigurationInterfaceCommonController extends BaseComponentControl
         this.domain.recordEdited = true;
     }
 
-    saveChanges(agentStatus) {
+    saveChanges(agentStatus: string) {
         if (agentStatus == 'Active' || agentStatus == 'Running') {
             this.showWarningMessage('CHANGES_APPLIED_ON_NEXT_CYCLE').then(res => {
                 this.domain.dispatchEvent('SAVE_CONFIGURATION_INTERFACE_CHANGES');
@@ -120,16 +120,6 @@ export class ConfigurationInterfaceCommonController extends BaseComponentControl
         }
     }
 
-    redirectToSchedule(agent) {
-        let params = agent;
-        this.domain.currentSelectedAgent = this.domain.originalGridData
-            .filter(row => row.agentType == agent.agentType && row.interfaceType == agent.interfaceType)[0];
-        //    let base_url = location.href;
-        //     console.log(base_url);
-        //     console.log(typeof base_url);
-        this.domain.dispatchEvent('SCHEDULE', params);
-        this.tipSharedService.uiRouter.stateService.go('app.configurationinterface.schedule', { 'listData': this.domain.originalGridDataFromInterface, 'agentData': params });
-    }
 
     goBackToBusinessScreen() {
         if (!this.domain.recordEdited) {
@@ -149,7 +139,7 @@ export class ConfigurationInterfaceCommonController extends BaseComponentControl
         }
     }
 
-    changeAgentStatus(agent) {
+    changeAgentStatus(agent: ExtAgentInfoDTO) {
         let params: ChangeAgentStatusRequestDTO = {
             "agentStatusPk":    agent.agentStatusPk,
             "status":           agent.agentStatusValue,

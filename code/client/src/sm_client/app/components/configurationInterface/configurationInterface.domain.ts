@@ -3,11 +3,12 @@ import { EventQueueService } from "../../appEvent/event.queue.service";
 import { AgentInfoDTO } from "../../common/dataservice/dto/agentInfoDTO.model";
 import { InterfaceProfileToBuDTO } from "../../common/dataservice/dto/interfaceProfileToBuDTO.model";
 
-
+type ConfigurationEventType = "SAVE_CONFIGURATION_INTERFACE_CHANGES" | "RUN_ONCE_CONFIGURATION_INTERFACE" |
+"CANCEL_CONFIGURATION_INTERFACE_CHANGES" | "AGENT_STATUS_CHANGED";
 @Injectable({
     providedIn: 'root'
 })
-export class ConfigurationInterfaceDomain extends EventQueueService<any,any> implements DomainInterface {
+export class ConfigurationInterfaceDomain extends EventQueueService<ConfigurationEventType,any> implements DomainInterface {
 
     active: boolean;
     recordEdited: boolean;
