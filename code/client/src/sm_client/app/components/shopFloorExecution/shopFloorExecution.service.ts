@@ -926,40 +926,23 @@ export class ShopFloorExecutionService {
                 "alignment":    'center',
                 "dataField":    'operationStatus',
                 "caption":      lang["OPERATION_STATUS"],
-                //TODO: Migration: Move cell template to ng template
-                "cellTemplate": function (container, options) {
-                    if (options.data.ncFlagCount > 0) {
-                        container.addClass('tip-red-background');
-                    } else if (options.data.ncClosedFlagCount > 0) {
-                        container.addClass('tip-purple-background');
-                    } else if (options.data.operationStatus == "W") {
-                        if (options.data.launchExternalType == "P") {
-                            container.addClass('tip-light-gray-background');
+                "setCellValue": function ( rowData, value ) {
+                    let newValue;
+                    if (rowData.operationStatus  && rowData.operationStatus == "W") {
+                        if (rowData.launchExternalType == "P") {
+                            newValue = lang["PARENT_OPERATION"];
                         } else {
-                            container.addClass('tip-light-blue-background');
+                            newValue = lang["WAITING"];
                         }
-                    } else if (options.data.operationStatus == "C") {
-                        container.addClass('tip-green-background');
-                    } else if (options.data.operationStatus == "S" && (options.data.openFailchainNcCount > 0)) {
-                        container.addClass('tip-orange-background');
-                    } else if (options.data.operationStatus == "S") {
-                        container.addClass('tip-yellow-background');
+                    } else if (rowData.operationStatus  && rowData.operationStatus == "S") {
+                        newValue = lang["STARTED"];
+                    } else if (rowData.operationStatus  && rowData.operationStatus == "C") {
+                        newValue = lang["COMPLETED"];
+                    } else if (rowData.operationStatus  && rowData.operationStatus == "A") {
+                        newValue = lang["ALTERNATE"];
                     }
-                    //container[0].innerText = options.data.operationStatus ? options.data.operationStatus : "";
-                    if (options.data.operationStatus  && options.data.operationStatus == "W") {
-                        if (options.data.launchExternalType == "P") {
-                            container[0].innerText = lang["PARENT_OPERATION"];
-                        } else {
-                            container[0].innerText = lang["WAITING"];
-                        }
-                    } else if (options.data.operationStatus  && options.data.operationStatus == "S") {
-                        container[0].innerText = lang["STARTED"];
-                    } else if (options.data.operationStatus  && options.data.operationStatus == "C") {
-                        container[0].innerText = lang["COMPLETED"];
-                    } else if (options.data.operationStatus  && options.data.operationStatus == "A") {
-                        container[0].innerText = lang["ALTERNATE"];
-                    }
-                },
+                    this.defaultSetCellValue( rowData, newValue );
+                }
             },
             {
                 "alignment": 'center',
@@ -1577,9 +1560,9 @@ export class ShopFloorExecutionService {
                 "allowEditing": true,
                 "visible":      true,
                 "caption":      lang["VARIABLE"],
-                "cellTemplate": (container, options) => {
-                    container.addClass(this.getSpcDataEntryCellClass(options.data.variable, element.minimum, element.maximum));
-                    container[0].innerText = options.data.variable || "";
+                "setCellValue": function (rowData, value) {
+                    var newValue = (value ? value : '');
+                    this.defaultSetCellValue(rowData, newValue);
                 }
             },
             {
@@ -1711,25 +1694,10 @@ export class ShopFloorExecutionService {
                 "alignment":    "center",
                 "dataField":    'measure',
                 "caption":      lang["VARIABLE_ACTUAL"],
-                "cellTemplate": function (container, options) {
-                    container[0].innerText = Number(options.data.measure).toFixed(4);
-                    if (options.data.retrievalMethod == 'Formula') {
-                        container.addClass('readonly');
-                    }
-                    if (options.data.toleranceMin && options.data.toleranceMax) {
-                        if (options.data.measure) {
-                            let measureVar = options.data.measure ? Number(options.data.measure) : 0;
-                            let minVar = Number(options.data.toleranceMin);
-                            let maxVar = Number(options.data.toleranceMax);
-                            if (measureVar >= minVar
-                                && measureVar <= maxVar) {
-                                container.addClass('tip-green-background');
-                            } else {
-                                container.addClass('tip-red-background');
-                            }
-                        }
-                    }
-                }
+                "setCellValue": function (rowData, value) {
+                    let newValue = Number(value).toFixed(4);
+                    this.defaultSetCellValue(rowData, newValue);
+                },
             },
             {
                 "alignment":    'center',
@@ -1799,10 +1767,9 @@ export class ShopFloorExecutionService {
                 "dataField":    'duration',
                 "dataType":     'number',
                 "caption":      lang["DURATION_IN_MINUTES"],
-                "cellTemplate": (container, options) => {
-                    container.addClass(this.getTimeLapseCellBackgroundColor(options.data.duration,
-                        options.data.minDuration, options.data.maxDuration, options.data.warnMinutes));
-                    container[0].innerText = options.data.duration || "";
+                "setCellValue": function (rowData, value) {
+                    let newValue = value || "";
+                    this.defaultSetCellValue(rowData, newValue);
                 }
             },
             {
@@ -1895,10 +1862,9 @@ export class ShopFloorExecutionService {
                 "dataField":    'elapsedTime',
                 "dataType":     'number',
                 "caption":      lang["ELAPSED_TIME"],
-                "cellTemplate": (container, options) => {
-                    container.addClass(this.getTimeLapseCellBackgroundColor(options.data.elapsedTime,
-                        options.data.minDuration, options.data.maxDuration, options.data.warnMinutes));
-                    container[0].innerText = options.data.elapsedTime || "";
+                "setCellValue": function (rowData, value) {
+                    let newValue = value || "";
+                    this.defaultSetCellValue(rowData, newValue);
                 }
             },
             {
@@ -2323,13 +2289,10 @@ export class ShopFloorExecutionService {
                 "alignment":    'center',
                 "dataField":    'serialNum',
                 "caption":      lang['ASSIGNED_SERIAL_NUMBERS'],
-                "cellTemplate": function (container, options) {
-                    if (options.data.isScrapped) {
-                        container.addClass('tip-red-background');
-                        this.hasDestroyedSerial = true;
-                    }
-                    container[0].innerText = options.data.serialNum ? options.data.serialNum : "";
-                }
+                "setCellValue": function (rowData, value) {
+                    let newValue = value || "";
+                    this.defaultSetCellValue(rowData, newValue);
+                },
             },
             {
                 "alignment": 'center',
@@ -2497,39 +2460,23 @@ export class ShopFloorExecutionService {
                 "alignment":    'center',
                 "dataField":    'operationStatus',
                 "caption":      lang['OPERATION_STATUS'],
-                "cellTemplate": function (container, options) {
-                    if (options.data.ncFlagCount > 0) {
-                        container.addClass('tip-red-background');
-                    } else if (options.data.ncClosedFlagCount > 0) {
-                        container.addClass('tip-purple-background');
-                    } else if (options.data.operationStatus == "W") {
-                        if (options.data.launchExternalType == "P") {
-                            container.addClass('tip-light-gray-background');
+                "setCellValue": function ( rowData, value ) {
+                    let newValue;
+                    if (rowData.operationStatus  && rowData.operationStatus == "W") {
+                        if (rowData.launchExternalType == "P") {
+                            newValue = lang["PARENT_OPERATION"];
                         } else {
-                            container.addClass('tip-light-blue-background');
+                            newValue = lang["WAITING"];
                         }
-                    } else if (options.data.operationStatus == "C") {
-                        container.addClass('tip-green-background');
-                    } else if (options.data.operationStatus == "S" && (options.data.openFailchainNcCount > 0)) {
-                        container.addClass('tip-orange-background');
-                    } else if (options.data.operationStatus == "S") {
-                        container.addClass('tip-yellow-background');
+                    } else if (rowData.operationStatus  && rowData.operationStatus == "S") {
+                        newValue = lang["STARTED"];
+                    } else if (rowData.operationStatus  && rowData.operationStatus == "C") {
+                        newValue = lang["COMPLETED"];
+                    } else if (rowData.operationStatus  && rowData.operationStatus == "A") {
+                        newValue = lang["ALTERNATE"];
                     }
-                    //container[0].innerText = options.data.operationStatus ? options.data.operationStatus : "";
-                    if (options.data.operationStatus  && options.data.operationStatus == "W") {
-                        if (options.data.launchExternalType == "P") {
-                            container[0].innerText = lang['PARENT_OPERATION'];
-                        } else {
-                            container[0].innerText = lang['WAITING'];
-                        }
-                    } else if (options.data.operationStatus  && options.data.operationStatus == "S") {
-                        container[0].innerText = lang['STARTED'];
-                    } else if (options.data.operationStatus  && options.data.operationStatus == "C") {
-                        container[0].innerText = lang['COMPLETED'];
-                    } else if (options.data.operationStatus  && options.data.operationStatus == "A") {
-                        container[0].innerText = lang['ALTERNATE'];
-                    }
-                },
+                    this.defaultSetCellValue( rowData, newValue );
+                }
             },
             {
                 "alignment": 'center',
@@ -2780,39 +2727,23 @@ export class ShopFloorExecutionService {
                 "alignment":    'center',
                 "dataField":    'operationStatus',
                 "caption":      lang["OPERATION_STATUS"],
-                "cellTemplate": function (container, options) {
-                    if ((options.data.openNcCount == 0) && (options.data.closedNcCount > 0)) {
-                        container.addClass('tip-purple-background');
-                    } else if ((options.data.openNcCount + options.data.closedNcCount) > 0 ) {
-                        container.addClass('tip-red-background');
-                    } else if (options.data.operationStatus == "W" && ((options.data.openNcCount + options.data.closedNcCount) == 0 )) {
-                        if (options.data.launchExternalType == "P") {
-                            container.addClass('tip-light-gray-background');
+                "setCellValue": function ( rowData, value ) {
+                    let newValue;
+                    if (rowData.operationStatus  && rowData.operationStatus == "W") {
+                        if (rowData.launchExternalType == "P") {
+                            newValue = lang["PARENT_OPERATION"];
                         } else {
-                            container.addClass('tip-light-blue-background');
+                            newValue = lang["WAITING"];
                         }
-                    } else if (options.data.operationStatus == "C" && ((options.data.openNcCount + options.data.closedNcCount) == 0 )) {
-                        container.addClass('tip-green-background');
-                    } else if (options.data.operationStatus == "S" && ((options.data.openNcCount + options.data.closedNcCount) == 0 )) {
-                        container.addClass('tip-yellow-background');
-                    } else if (options.data.operationStatus == "S" && (options.data.openFailchainNcCount > 0 )) {
-                        container.addClass('tip-orange-background');
+                    } else if (rowData.operationStatus  && rowData.operationStatus == "S") {
+                        newValue = lang["STARTED"];
+                    } else if (rowData.operationStatus  && rowData.operationStatus == "C") {
+                        newValue = lang["COMPLETED"];
+                    } else if (rowData.operationStatus  && rowData.operationStatus == "A") {
+                        newValue = lang["ALTERNATE"];
                     }
-                    //container[0].innerText = options.data.operationStatus ? options.data.operationStatus : "";
-                    if (options.data.operationStatus  && options.data.operationStatus == "W") {
-                        if (options.data.launchExternalType == "P") {
-                            container[0].innerText = lang["PARENT_OPERATION"];
-                        } else {
-                            container[0].innerText = lang["WAITING"];
-                        }
-                    } else if (options.data.operationStatus  && options.data.operationStatus == "S") {
-                        container[0].innerText = lang["STARTED"];
-                    } else if (options.data.operationStatus  && options.data.operationStatus == "C") {
-                        container[0].innerText = lang["COMPLETED"];
-                    } else if (options.data.operationStatus  && options.data.operationStatus == "A") {
-                        container[0].innerText = lang["ALTERNATE"];
-                    }
-                },
+                    this.defaultSetCellValue( rowData, newValue );
+                }
             },
             {
                 "alignment": 'center',
@@ -2843,7 +2774,24 @@ export class ShopFloorExecutionService {
             {
                 "alignment":    'center',
                 "dataField":    'operationStatus',
-                "caption":      lang["OPERATION_STATUS"]
+                "caption":      lang["OPERATION_STATUS"],
+                "setCellValue": function ( rowData, value ) {
+                    let newValue;
+                    if (rowData.operationStatus  && rowData.operationStatus == "W") {
+                        if (rowData.launchExternalType == "P") {
+                            newValue = lang["PARENT_OPERATION"];
+                        } else {
+                            newValue = lang["WAITING"];
+                        }
+                    } else if (rowData.operationStatus  && rowData.operationStatus == "S") {
+                        newValue = lang["STARTED"];
+                    } else if (rowData.operationStatus  && rowData.operationStatus == "C") {
+                        newValue = lang["COMPLETED"];
+                    } else if (rowData.operationStatus  && rowData.operationStatus == "A") {
+                        newValue = lang["ALTERNATE"];
+                    }
+                    this.defaultSetCellValue( rowData, newValue );
+                }
             },
             {
                 "alignment": 'center',
