@@ -346,7 +346,7 @@ export class RiAssociatedSubTierSuppliersListing  extends  ReceivingInspectionCo
         }
     }
 
-    openRIAssociatedSubTierSuppliersListingModal(screenName) {
+    openRIAssociatedSubTierSuppliersListingModal(screenName?: string) {
         ($(this.selectassociatedsubtiersupplier.nativeElement) as any).modal('show');
         this.isFirstTime = true;
         this.screenName = screenName;

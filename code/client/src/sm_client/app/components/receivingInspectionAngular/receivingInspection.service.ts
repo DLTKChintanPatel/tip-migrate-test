@@ -206,6 +206,10 @@ export class ReceivingInspectionService {
         return this.angularDataService.skipRiInspect(params).pipe(map(response => response.body));
     }
 
+    getSnSetup() {
+        return this.angularDataService.getSnSetup().pipe(map(response => response.body));
+    }
+
 
 
 

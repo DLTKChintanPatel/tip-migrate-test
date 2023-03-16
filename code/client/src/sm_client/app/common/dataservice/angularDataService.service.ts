@@ -10627,11 +10627,6 @@ export class AngularDataService {
         return this.doPut<SubtierSupplierListResponseDTO>('supplierMaster/getSubtierSuppliersList', request);
     }
 
-    downloadRiLabel(params: RiResultSerialLabelGenerateRequestDTO) {
-        //TODO
-       // return this.doPut<ResponseEntity<byte[]>>("ri/downloadLabel", params, undefined, { "responseType": "arraybuffer" });
-    }
-
     riGetRiNcHistory(params: RiNcHistoryRequestDTO) {
         return this.doPut<RiNcHistoryResponseDTO>('ri/getRiNcHistory', params);
     }
@@ -10686,6 +10681,10 @@ export class AngularDataService {
 
     riAddCriteriaRow(params: RIInspectSaveRequestDTO) {
         return this.doPut<RICriteriaListResponseDTO>('ri/addCriteriaRow', params);
+    }
+
+    getConfigurationForNonTraceableRI(params: TcGetLowerRequestDTO) {
+        return this.doPut<TcGetResponseDTO>('tc/getConfigurationForNonTraceableRI', params);
     }
 }
 

@@ -10,7 +10,7 @@ import { ReceivingInspectionService } from './receivingInspection.service';
 import { ReceivingInspectionDomain } from './receivingInspection.domain';
 import { TipSharedService } from '../../sharedTools/tipSharedService.service';
 import lodash from 'lodash';
-import { isNullOrEmpty } from '../../utils/objectUtils';
+import { isNullOrEmpty, isNullOrUndefined } from '../../utils/objectUtils';
 import { dateToFrmtDate, dateToFrmtDateDetailedWithoutAmPm, frmtDateDetailedToDate, frmtDateToDate } from '../../utils/dateUtils';
 import BaseComponentController, { CleanUpEvents, StateTransitionInfo } from '../baseComponent.controller';
 import { OnDestroy, OnInit } from '@angular/core';
@@ -1170,6 +1170,7 @@ import { RecordLockingRequestDTO } from '../../common/dataservice/dto/recordLock
                             this.domain.currentSelectedRI.isLotControlled == 'T' ||
                             (this.domain.modifiedRiIdentRec.transactList && this.domain.modifiedRiIdentRec.transactList.length > 0));
         }
+        isTracebleRI = isNullOrUndefined(isTracebleRI)? false: isTracebleRI;
         return isTracebleRI;
     }
 

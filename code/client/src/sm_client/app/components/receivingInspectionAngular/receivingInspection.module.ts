@@ -27,6 +27,7 @@ import { FormsModule } from "@angular/forms";
 import { ReceivingInspectionListModule } from "./receivingInspectionList/receivingInspectionList.module";
 import { DataSegmentFindFormModule } from "../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.module";
 import { ReceivingInspectionIdentificationModule } from "./receivingInspectionIdentification/receivingInspectionIdentification.module";
+import { NonTraceableResultModule } from "./receivingInspectionResult/nonTraceableResult/nonTraceableResult.module";
 
 @NgModule({
   imports: [
@@ -59,6 +60,7 @@ import { ReceivingInspectionIdentificationModule } from "./receivingInspectionId
   }),
   ReceivingInspectionListModule,
   ReceivingInspectionIdentificationModule,
+  NonTraceableResultModule,
   ],
   entryComponents: [],
   declarations: [ReceivingInspection]

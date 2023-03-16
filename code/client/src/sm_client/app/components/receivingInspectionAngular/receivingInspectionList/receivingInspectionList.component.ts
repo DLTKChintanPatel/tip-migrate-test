@@ -52,12 +52,7 @@ import { TipPivotGridComponent } from '../../tipBasicComponents/tip-pivot-grid/t
     selector: 'receiving-inspection-list'
 })
 export class ReceivingInspectionList extends ReceivingInspectionCommonController implements OnInit, OnDestroy, AfterViewInit {
-    // riMaintenanceGridContainer: string;
-    // riMaintenanceGenericName: string;
-    // riMaintenanceGridConfig: TipGridConfig<ReceivingInspectionRecordDTO>;
-    // riMaintenanceListGridHelper: GridHelper;
-    // doubleClickDelay: boolean;
-    
+
     //
     @ViewChild("receivingInspectionGrid") dataGrid: GridComponent;
     @ViewChild("riAssigneeGrid") riAssigneeGrid: GridComponent;

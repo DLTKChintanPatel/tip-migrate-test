@@ -87,7 +87,7 @@ export class RIResultController extends ReceivingInspectionCommonController {
     inspectorsRemarksSettings: TipAttachmentSettings;
     faiScopeSettings: TipAttachmentSettings;
     infoDrillDown = new LazyLoadedChildHelper<TipInfoDrilldownComponent>();
-    riFirstArticle: RiFirstArticle;
+    riFirstArticle: RiFirstArticle = {};
     riFaTrans: RiFirstArticleTransact[];
     spcSetup: SpcSetupDTO;
     siteCodeList: string[];
@@ -117,7 +117,7 @@ export class RIResultController extends ReceivingInspectionCommonController {
         this.resultAcceptedWarnings = [];
         this.failedCriteriaListGridContainer = this.enums.FAILED_CRITERIA_LIST_GRID_CONTAINER;
         this.failedCriteriaGenericName = this.enums.FAILED_CRITERIA_GENERIC_NAME;
-        this.failedCriteriaListGridConfig = this.getFailedCriteriaListGridConfigs();
+        // this.failedCriteriaListGridConfig = this.getFailedCriteriaListGridConfigs();
         this.failedCriteriaListGridData = [];
         this.riCritRequiredToolsList = [];
         this.riCriteriaRecordList = [];
@@ -167,7 +167,22 @@ export class RIResultController extends ReceivingInspectionCommonController {
         });
 
         this.setAccess();
-        this.getRIResultAttachmentSettings();
+
+        this.inspectorRemarksTextEdit = () => {
+            this.valueChanged();
+        };
+    }
+
+    setAccess() {
+        this.editAccessBasedOnModuleSetup = this.domain.allowViewEditInspections || (!this.objectIsEmpty(this.domain.currentSelectedRI)  && this.domain.currentSelectedRI.startedBy == this.userData.loginId);
+        this.fieldReadOnly = this.domain.isScreenReadOnly || this.objectIsEmpty(this.domain.currentSelectedRI) || !this.editAccessBasedOnModuleSetup
+                                || this.isFromRiUIConfig || this.domain.readOnlyRiRecord || (this.domain.currentSelectedRI.inspStatus == "C" && this.domain.riPwAdmin.editClosedInsp == 'F');
+    }
+
+    // Being called from child ngAfterInit function
+    RiResultControllerFunctionalities() {
+        // TODO: Appears to be redundant call - verify
+        // this.getRIResultAttachmentSettings();
 
         if (!this.objectIsEmpty(this.domain.currentSelectedRI) && (this.objectIsEmpty(this.domain.modifiedRiIdentRec) || this.domain.modifiedRiIdentRec.riRecord.risn != this.domain.currentSelectedRI.risn)) {
             if (this.objectIsEmpty(this.domain.riPwAdmin)) {
@@ -185,16 +200,6 @@ export class RIResultController extends ReceivingInspectionCommonController {
             }, 300);
         }
         this.loadRiCritRequiredToolsValidationData();
-
-        this.inspectorRemarksTextEdit = () => {
-            this.valueChanged();
-        };
-    }
-
-    setAccess() {
-        this.editAccessBasedOnModuleSetup = this.domain.allowViewEditInspections || (!this.objectIsEmpty(this.domain.currentSelectedRI)  && this.domain.currentSelectedRI.startedBy == this.userData.loginId);
-        this.fieldReadOnly = this.domain.isScreenReadOnly || this.objectIsEmpty(this.domain.currentSelectedRI) || !this.editAccessBasedOnModuleSetup
-                                || this.isFromRiUIConfig || this.domain.readOnlyRiRecord || (this.domain.currentSelectedRI.inspStatus == "C" && this.domain.riPwAdmin.editClosedInsp == 'F');
     }
 
     loadData() {
@@ -497,7 +502,7 @@ export class RIResultController extends ReceivingInspectionCommonController {
         return this.dataService.getTcmInventoryListForRiTransacts(params).then( result => result.data);
     }
 
-    inspectionComplete(ignoreRequiredToolValidation) {
+    inspectionComplete(ignoreRequiredToolValidation?) {
         if (this.domain.modifiedRiIdentRec.riRecord.qtyOpen > 0) {
             let message = this.getVariMessage('INSPECTION_CANNNOT_BE_COMPLETED_AT_THIS_TIME').replace('%1%', this.getVariMessage('INSPECTION_OPEN_QTY_GREATER_THEN_ZERO'));
             this.showWarningMessages(message);

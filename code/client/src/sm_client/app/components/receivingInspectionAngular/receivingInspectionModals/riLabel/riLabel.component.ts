@@ -54,7 +54,7 @@ export class RiLabel extends  ReceivingInspectionCommonController implements OnI
         this.gridHelper = new GridHelper(this.dataService, this.riPrintSerialLabelGridContainer, this.riPrintSerialLabelGenericName, this.dataGrid.getGridInstance());
     }
 
-    createRiLabels(serialList) {
+    createRiLabels(serialList?) {
         this.isTraceableRecord = serialList ? true : false;
         if (this.isTraceableRecord) {
             this.riPrintSerialLabelData = serialList;
@@ -301,7 +301,7 @@ export class RiLabel extends  ReceivingInspectionCommonController implements OnI
         dataGrid.selectRows(record, false);
     }
 
-    openRiLabelModal(serialList) {
+    openRiLabelModal(serialList?) {
         this.createRiLabels(serialList);
     }
 }
