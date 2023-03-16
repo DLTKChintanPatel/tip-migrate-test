@@ -3,7 +3,9 @@
 import { Injectable } from '@angular/core';
 import { map } from 'rxjs/operators';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { SupplierNameRequestDTO } from 'src/sm_client/app/common/dataservice/dto/supplierNameRequestDTO.model';
 import { TraceElemTransactionsQueryRequestDTO } from 'src/sm_client/app/common/dataservice/dto/traceElemTransactionsQueryRequestDTO.model';
+import { WorkOrderRequestDTO } from 'src/sm_client/app/common/dataservice/dto/workOrderRequestDTO.model';
 
 @Injectable({
   providedIn: 'root',
@@ -18,6 +20,18 @@ export class TraceableElementTransactionsQueryService {
 
   getTraceElemTransactionsQueryResult(params: TraceElemTransactionsQueryRequestDTO) {
     return  this.angularDataService.getTraceElemTransactionsQueryResult(params).pipe(
+        map(response => response.body)
+    )
+  }
+
+  getWorkOrder(params: WorkOrderRequestDTO) {
+    return  this.angularDataService.getWorkOrder(params).pipe(
+        map(response => response.body)
+    )
+  }
+
+  validateSupplier(params: SupplierNameRequestDTO) {
+    return  this.angularDataService.getSupplierName(params).pipe(
         map(response => response.body)
     )
   }

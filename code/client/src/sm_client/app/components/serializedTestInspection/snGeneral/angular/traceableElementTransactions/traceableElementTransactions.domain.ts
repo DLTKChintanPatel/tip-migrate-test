@@ -37,6 +37,8 @@ export class TraceableElementTransactionsDomain extends EventQueueService<Tracea
     allAttachmentBarSettings: any[];
     snSetupObj: SnSetupDTO;
     ncPwAdmin: NcPwadmin;
+    accessType: string;
+    siteCodeList: string[];
 
     constructor () {
         super();
@@ -44,7 +46,7 @@ export class TraceableElementTransactionsDomain extends EventQueueService<Tracea
         this.buIndependent = true;
         
         // Set your menu access param key here
-        this.menuAccessKey = 'ACfrmAcTempEmpty330';
+        this.menuAccessKey = 'SNfrmSnTransHist214';
 
         // Returns tab list of 3 tabs - Query, List, Form View - Check method info
         // In case your tabs are different add to the default list or prepare your own list.
@@ -171,7 +173,59 @@ export class TraceableElementTransactionsDomain extends EventQueueService<Tracea
     clearQueryData(){
         this.queryData = {
             active: true,
-            usingChildren : false
+            usingChildren : false,
+            rstatus: "T",
+            serialNumber: "",
+            dateCode: "",
+            lotCode: "",
+            heatCode: "",
+            traceCode: "",
+            partNumber: "",
+            workOrder: "",
+            prevWorkOrder: "",
+            workCenter: "",
+            factoryCode: "",
+            locationCode: "",
+            toolNumber: "",
+            sequenceNumber: null,
+            operator: "",
+            queueHours: null,
+            partRevision: "",
+            inspectionPartRevision: "",
+            operationCode: "",
+            stepOrder: null,
+            subStepOrder: null,
+            inspection: undefined,
+            manuf: undefined,
+            osp: undefined,
+            nextOperationCode: "",
+            nextOperationStepOrder: null,
+            nextOperationSubStepOrder: null,
+            dateOfOperationFrom: null,
+            dateOfOperationTo: null,
+            ncNumber: "",
+            operatorResponsible: "",
+            defectCode: "",
+            referenceDesignator: "",
+            defectQuantity: null,
+            component: "",
+            supplier: "",
+            siteCode: "",
+            project: "",
+            routingTempUsed: "",
+            routingTempRev: null,
+            planner: "",
+            dateReleasedFrom: null,
+            dateReleasedTo: null,
+            dateCompletionScheduledFrom: null,
+            dateCompletionScheduledTo: null,
+            workOrderStatus: "",
+            priority: "",
+            workShift: "",
+            groupNumber: "",
+            engineering: undefined,
+            phantom: undefined,
+            manufacturing: undefined
         };
     }
 
