@@ -586,7 +586,7 @@
                                         <label >{{vari[0].WORK_ORDER}}</label>
                                         <input readonly type="text" class="form-control" list="workOrderMRUList" [(ngModel)]="ctWoNumber" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].WORK_ORDER, 'Work_Order', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:8')"/>
                                         <datalist id="workOrderMRUList">
-                                            <option *ngFor="mruData of workOrderMRUValues" value="{{mruData}}"></option>
+                                            <option *ngFor="let mruData of workOrderMRUValues" value="{{mruData}}"></option>
                                         </datalist>
                                     </div>
                                     <div class="form-group" style="margin-top:5px;">
@@ -742,7 +742,7 @@
                         <label class="wrap-lablel" style="font-size: large;" attr.title="{{vari[0].OPERATION_LEVEL_DATA}}">{{vari[0].OPERATION_LEVEL_DATA}}</label>
                         <hr style="margin-top: 0px;"/>
                         <div class="col-xs-12 col-sm-12 col-md-12" *ngIf="enableCustomDataCapture">
-                            <div class="form-group {{element.width}}" [ngClass]="{'col-xs-12 col-sm-6 col-md-4': element.width == null && element.elementType != 'customDataCalculation', 'col-xs-12 col-sm-12 col-md-12' : element.elementType === 'customDataCalculation'}" *ngFor="element of customDataCaptureView">
+                            <div class="form-group {{element.width}}" [ngClass]="{'col-xs-12 col-sm-6 col-md-4': element.width == null && element.elementType != 'customDataCalculation', 'col-xs-12 col-sm-12 col-md-12' : element.elementType === 'customDataCalculation'}" *ngFor="let element of customDataCaptureView">
                                 <!--Making data segments readonly based on selected batch-->
                                 <a [hidden] = "true">{{setElementReadOnly(element)}}</a>
                                 <div>
@@ -1851,7 +1851,7 @@
                         <div class="col-sm-5">
                             <label>{{vari[0].UNASSIGNED}}</label>
                             <select style="width:100%" id="witnessUnassignedSerial" size="15" multiple >
-                                <option *ngFor="options of nonWitnessSerialNumbers" [value]="options">{{options}}</option>
+                                <option *ngFor="let options of nonWitnessSerialNumbers" [value]="options">{{options}}</option>
                             </select>
                         </div>
                         <div class="col-sm-2 text-center" style="margin-top: 100px">
