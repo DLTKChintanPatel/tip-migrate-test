@@ -35,8 +35,10 @@ let tcmanageindenturelogevents = angular.module( 'tcmanageindenturelogevents', [
                 "template": '<tcmanageindenturelogevents></tcmanageindenturelogevents>'
             } );
     } )
-    .directive( 'tcmanageindenturelogevents', logEventsLogEventComponent )
-    .factory( 'logeventsdomain', logEventsDomain.factory )
+    //TODO migration: need to add migrated logEvents domain
+    //.directive( 'tcmanageindenturelogevents', logEventsLogEventComponent )
+    //.factory( 'logeventsdomain', logEventsDomain.factory )
     .factory( 'eventsdomain', eventsDomain.factory )
-    .factory( 'logEventsLogEventService', logEventsLogEventService.factory );
+    //.factory( 'logEventsLogEventService', logEventsLogEventService.factory );
+    
 export default tcmanageindenturelogevents;

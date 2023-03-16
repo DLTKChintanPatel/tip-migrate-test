@@ -35,8 +35,9 @@ let tcManageIndentureViewEvent = angular.module( 'tcmanageindentureviewevent', [
             } );
     } )
     .directive( 'tcmanageindentureviewevent', tcManageIndentureViewEventComponent )
-    .factory( 'logeventsdomain', logEventsDomain.factory )
+    //.factory( 'logeventsdomain', logEventsDomain.factory )
     .factory( 'eventsdomain', eventsDomain.factory )
-    .factory( 'logEventsViewEventService', logEventsViewEventService.factory );
+    //.factory( 'logEventsViewEventService', logEventsViewEventService.factory );
+    //TODO migration: need to add migrated logEvents domain
 
 export default tcManageIndentureViewEvent;

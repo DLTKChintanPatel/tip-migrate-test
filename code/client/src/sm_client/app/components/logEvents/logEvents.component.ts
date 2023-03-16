@@ -1,11 +1,50 @@
 // LINT_TAG 1803BB73AA89171248F738F248089D251924917662FFB4172319F1311E3561C
 'use strict';
-import $log from 'hlog';
-import ComponentsController from '../components.controller';
-import GridController from '../grid/grid.controller';
-import { getGridInstance, getToolBarConfig, initGridStateStoring, gridDoubleClick, getAllSortOptions } from '../grid/grid.controller';
 
-class LogEventsController extends ComponentsController {
+import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
+import { UIRouter } from "@uirouter/core";
+import DataService from "../../common/dataservice/dataService";
+import { TipSharedService } from "../../sharedTools/tipSharedService.service";
+import BaseComponentController from "../baseComponent.controller";
+import { GenericCodeMaintenanceHeaderButtonRowComponent } from "../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component";
+import MessageDialogBoxService from "../messageDialogBox/messageDialogBox.service";
+import { LogEventsDomain } from "./logEvents.domain";
+import { LogEventsService } from "./logEvents.service";
+
+@Component({
+    selector: 'log-events',
+    templateUrl: './logEvents.html'
+})
+
+export class LogEvents extends BaseComponentController implements OnInit, OnDestroy {
+
+    logEventsService: LogEventsService;
+    dataService: DataService;
+    vari: any[];
+    domain: LogEventsDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    uiRouter: UIRouter;
+
+    @ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
+
+    constructor(logEventsService: LogEventsService,
+        dataService: DataService,
+        logEventDoamin: LogEventsDomain,
+        messageDialogBoxService: MessageDialogBoxService,
+        uiRouter: UIRouter, tipSharedService: TipSharedService
+    ) {
+        super("logEvents", dataService, uiRouter, logEventDoamin, tipSharedService);
+    }
+
+    ngOnInit(): void {
+        super.onInit();
+    }
+
+    ngOnDestroy(): void {
+        super.onDestroy();
+    }
+
+    /*
     constructor(logEventsService, dataService, $state, logeventsdomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService, $compile, eventsdomain) {
         super('logEvents', dataService, $state, $q, $scope, logeventsdomain);
         this.domain = logeventsdomain;
@@ -95,17 +134,20 @@ class LogEventsController extends ComponentsController {
         });
     }
 
-    loadLogEventSummaries () {
+    */
+
+    /*
+    loadLogEventSummaries() {
         let snLogEventSummaryPk = this.domain.currentSelectedRecord ? this.domain.currentSelectedRecord.snLogEventSummaryPk : null;
         let params = {
-            "partNumber":    this.domain.queryData.partNumber,
-            "serialNumber":  this.domain.queryData.serialNumber,
-            "workOrder":     this.domain.queryData.workOrder,
-            "eventType":     this.domain.queryData.eventType,
-            "segment":       this.domain.queryData.segment,
+            "partNumber": this.domain.queryData.partNumber,
+            "serialNumber": this.domain.queryData.serialNumber,
+            "workOrder": this.domain.queryData.workOrder,
+            "eventType": this.domain.queryData.eventType,
+            "segment": this.domain.queryData.segment,
             "segmentResult": this.domain.queryData.segmentResult,
-            "rStatus":       this.domain.active == true ? "A" : "I",
-            "businessUnit":  this.userData.businessUnit
+            "rStatus": this.domain.active == true ? "A" : "I",
+            "businessUnit": this.userData.businessUnit
         };
         return this.dataService.getLogEventSummaryList(params).then(result => result.data).then(data => {
             if (data.message) {
@@ -124,7 +166,7 @@ class LogEventsController extends ComponentsController {
         return this.domain.accessType != 'E';
     }
 
-    manageAccess (record) {
+    manageAccess(record) {
         if (record) {
             this.recordViewOnly = this.domain.viewOnly || record.RStatus == 'I' || record.businessUnit != this.userData.businessUnit;
         } else {
@@ -138,16 +180,16 @@ class LogEventsController extends ComponentsController {
 
     saveData(record) {
         let params = {
-            "isNew":        this.domain.newRecord,
-            "event":        record,
+            "isNew": this.domain.newRecord,
+            "event": record,
             "businessUnit": this.userData.businessUnit
         };
 
-        this.dataService.saveUpdateEvent( params )
-            .then( data => {
-                $log.info( 'logEvents: ', data );
-                if ( data.data.message ) {
-                    if ( data.data.message == "DUPLICATE" ) {
+        this.dataService.saveUpdateEvent(params)
+            .then(data => {
+                $log.info('logEvents: ', data);
+                if (data.data.message) {
+                    if (data.data.message == "DUPLICATE") {
                         this.messageDialogBoxService.show(this.getVariMessage('DUPLICATE'), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                             this.timeout(() => {
                                 $('#logEvents').focus();
@@ -174,7 +216,7 @@ class LogEventsController extends ComponentsController {
                     this.domain.saveCancel();
                     this.segmentScope.$broadcast('RECORD_CHANGED');
                 }
-            } );
+            });
     }
 
     cancelData() {
@@ -208,15 +250,15 @@ class LogEventsController extends ComponentsController {
 
     deleteSegment(reactivate = false) {
         let params = {
-            "isNew":        false,
-            "event":        this.domain.currentSelectedRecord,
+            "isNew": false,
+            "event": this.domain.currentSelectedRecord,
             "businessUnit": this.userData.businessUnit
         };
         params.event.RStatus = reactivate ? "A" : "I";
 
-        this.dataService.saveUpdateEvent( params )
-            .then( data => {
-                if ( data.data.message ) {
+        this.dataService.saveUpdateEvent(params)
+            .then(data => {
+                if (data.data.message) {
                     this.messageDialogBoxService.show(this.getVariMessage(data.data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     let index = this.domain.originalGridData.indexOf(this.domain.currentSelectedRecord);
@@ -240,7 +282,7 @@ class LogEventsController extends ComponentsController {
                         this.navToQueryTab();
                     }
                 }
-            } );
+            });
     }
 
     reactivateSegment() {
@@ -253,14 +295,14 @@ class LogEventsController extends ComponentsController {
         });
     }
 
-    addLogEvent () {
+    addLogEvent() {
         let params = {
-            "eventType":    null,
-            "description":  null,
-            "rStatus":      'A',
+            "eventType": null,
+            "description": null,
+            "rStatus": 'A',
             "businessUnit": this.userData.businessUnit
         };
-        this.dataService.getEventList(params).then( data => {
+        this.dataService.getEventList(params).then(data => {
             if (data.data.message) {
                 this.messageDialogBoxService.show(this.getVariMessage(data.data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
@@ -274,7 +316,7 @@ class LogEventsController extends ComponentsController {
         });
     }
 
-    selectEventType () {
+    selectEventType() {
         let rows = getGridInstance(this.eventTypeListGridContainer).getSelectedRowKeys();
         if (rows && rows.length > 0) {
             this.segmentScope.$broadcast('OPEN_NEW_LOG_EVENT', {
@@ -317,68 +359,68 @@ class LogEventsController extends ComponentsController {
         this.updateHeader();
     }
 
-    updateHeader () {
+    updateHeader() {
         this.loadIntervalControl();
     }
 
-    updateIntervalControlMapSource () {
+    updateIntervalControlMapSource() {
         this.intervalControlMapSource = new DevExpress.data.DataSource({
-            "store":    this.intervalControlListGridData.slice(),
+            "store": this.intervalControlListGridData.slice(),
             "paginate": false
         });
     }
 
-    updateEventTypeMapSource () {
+    updateEventTypeMapSource() {
         this.eventTypeMapSource = new DevExpress.data.DataSource({
-            "store":    this.eventTypeListGridData.slice(),
+            "store": this.eventTypeListGridData.slice(),
             "paginate": false
         });
     }
 
-    getIntervalControlListGridColumns (lang) {
+    getIntervalControlListGridColumns(lang) {
         let columns = [
             {
                 "alignment": 'center',
                 "dataField": 'controlType',
-                "dataType":  'string',
-                "caption":   lang.CONTROL_TYPE,
+                "dataType": 'string',
+                "caption": lang.CONTROL_TYPE,
             },
             {
                 "alignment": 'center',
                 "dataField": 'interval',
-                "dataType":  'number',
-                "caption":   lang.INTERVAL
+                "dataType": 'number',
+                "caption": lang.INTERVAL
             },
             {
                 "alignment": 'center',
                 "dataField": 'warnAt',
-                "dataType":  'number',
-                "caption":   lang.WARN_AT
+                "dataType": 'number',
+                "caption": lang.WARN_AT
             },
             {
-                "alignment":          'center',
-                "dataField":          'lifeLimited',
-                "dataType":           'boolean',
-                "caption":            lang.LIFE_LIMITED,
-                "calculateCellValue": function(data) {
+                "alignment": 'center',
+                "dataField": 'lifeLimited',
+                "dataType": 'boolean',
+                "caption": lang.LIFE_LIMITED,
+                "calculateCellValue": function (data) {
                     let cellvalue = (data.lifeLimited == 'T' || data.lifeLimited == true) ? true : false;
                     return cellvalue;
                 },
             },
             {
-                "alignment":    'center',
-                "dataField":    'lifeLimit',
-                "dataType":     'number',
-                "caption":      lang.LIFE_LIMIT,
+                "alignment": 'center',
+                "dataField": 'lifeLimit',
+                "dataType": 'number',
+                "caption": lang.LIFE_LIMIT,
                 "cellTemplate": (container, options) => {
                     container.append(`${options.data.lifeLimit || options.data.lifeLimit == 0 ? options.data.lifeLimit : ''}`);
                 }
             },
             {
-                "alignment":    'center',
-                "dataField":    'lifeLimitWarnAt',
-                "dataType":     'number',
-                "caption":      lang.LIFE_LIMIT_WARN_AT,
+                "alignment": 'center',
+                "dataField": 'lifeLimitWarnAt',
+                "dataType": 'number',
+                "caption": lang.LIFE_LIMIT_WARN_AT,
                 "cellTemplate": (container, options) => {
                     container.append(`${options.data.lifeLimitWarnAt || options.data.lifeLimitWarnAt == 0 ? options.data.lifeLimitWarnAt : ''}`);
                 }
@@ -387,25 +429,25 @@ class LogEventsController extends ComponentsController {
         return columns;
     }
 
-    getEventTypeListGridColumns (lang) {
+    getEventTypeListGridColumns(lang) {
         let columns = [
             {
                 "alignment": 'center',
                 "dataField": 'eventType',
-                "dataType":  'string',
-                "caption":   lang.EVENT_TYPE
+                "dataType": 'string',
+                "caption": lang.EVENT_TYPE
             },
             {
                 "alignment": 'center',
                 "dataField": 'description',
-                "dataType":  'string',
-                "caption":   lang.DESCRIPTION
+                "dataType": 'string',
+                "caption": lang.DESCRIPTION
             },
         ];
         return columns;
     }
 
-    getIntervalControlListGridConfig () {
+    getIntervalControlListGridConfig() {
         let self = this;
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
         gridConfig.columns = this.getIntervalControlListGridColumns(this.vari[0]);
@@ -415,8 +457,8 @@ class LogEventsController extends ComponentsController {
         if (gridConfig.columnChooser) {
             gridConfig.columnChooser.enabled = false;
         }
-        gridConfig.onContentReady = ( e ) => {
-            $log.info( 'onContentReady', e );
+        gridConfig.onContentReady = (e) => {
+            $log.info('onContentReady', e);
             if (self.intervalControlListGridData.length > 0) {
                 if (self.intervalControlFirstLoad) {
                     self.intervalControlFirstLoad = false;
@@ -447,15 +489,15 @@ class LogEventsController extends ComponentsController {
         return gridConfig;
     }
 
-    getEventTypeListGridConfig () {
+    getEventTypeListGridConfig() {
         let self = this;
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
         gridConfig.columns = this.getEventTypeListGridColumns(this.vari[0]);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         let superOnContentReady = gridConfig.onContentReady;
-        gridConfig.onContentReady = ( e ) => {
-            $log.info( 'onContentReady', e );
+        gridConfig.onContentReady = (e) => {
+            $log.info('onContentReady', e);
             superOnContentReady(e);
             if (self.eventTypeListGridData.length > 0) {
                 if (self.eventTypeFirstLoad) {
@@ -490,11 +532,11 @@ class LogEventsController extends ComponentsController {
         return gridConfig;
     }
 
-    loadIntervalControl () {
+    loadIntervalControl() {
         if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.partNumber && this.domain.currentSelectedRecord.businessUnit) {
             let params = {
                 "businessUnit": this.domain.currentSelectedRecord.businessUnit,
-                "partNumber":   this.domain.currentSelectedRecord.partNumber
+                "partNumber": this.domain.currentSelectedRecord.partNumber
             };
             this.dataService.getIntervalControl(params).then(result => result.data).then(data => {
                 if (data.message) {
@@ -515,16 +557,16 @@ class LogEventsController extends ComponentsController {
         }
     }
 
-    allowAddLogEvent () {
+    allowAddLogEvent() {
         return !this.domain.viewOnly;
     }
 
-    allowPrev () {
-        return ( this.domain.currentGridResults && this.domain.currentRecordIndex > 0 ) ? true : false;
+    allowPrev() {
+        return (this.domain.currentGridResults && this.domain.currentRecordIndex > 0) ? true : false;
     }
 
-    allowNext () {
-        return ( this.domain.currentGridResults && this.domain.currentRecordIndex < ( this.domain.currentGridResults.length - 1 ) ) ? true : false;
+    allowNext() {
+        return (this.domain.currentGridResults && this.domain.currentRecordIndex < (this.domain.currentGridResults.length - 1)) ? true : false;
     }
 
     navToListTab() {
@@ -539,10 +581,10 @@ class LogEventsController extends ComponentsController {
         this.$state.go('app.logevents.logeventsformview');
     }
 
-    openViewLogEvent (logEvent) {
+    openViewLogEvent(logEvent) {
         let params = {
-            "eventType":    logEvent.eventType,
-            "revision":     logEvent.eventRevision,
+            "eventType": logEvent.eventType,
+            "revision": logEvent.eventRevision,
             "businessUnit": logEvent.eventBusinessUnit
         };
         this.dataService.getEventAuditAtRevision(params).then(result => result.data).then(data => {
@@ -551,11 +593,12 @@ class LogEventsController extends ComponentsController {
             } else if (data.eventAudit) {
                 this.segmentScope.$broadcast('OPEN_VIEW_LOG_EVENT', {
                     "logEvent": logEvent,
-                    "event":    data.eventAudit
+                    "event": data.eventAudit
                 });
             }
         });
     }
+    */
 }
 
-export default LogEventsController;
+

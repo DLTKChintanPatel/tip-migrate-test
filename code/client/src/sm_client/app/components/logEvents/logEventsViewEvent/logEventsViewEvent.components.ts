@@ -1,16 +1,19 @@
 // LINT_TAG E97E07D7DC3853843E7ED05C2B65112759FE82AEFF87BED7004BCE082590DD9C
 'use strict';
-import $log from 'hlog';
-import LogEventsController from '../logEvents.controller';
-import { openDataSegmentFindForm, focusBackModalWhenDataSegmentFindFormHide } from '../../common/dataSegmentFindForm/dataSegmentFindForm.controller';
-import { openPartNumberFindForm, focusBackModalWhenPartNumberFindFormHide } from '../../common/partNumberFindForm/partNumberFindForm.controller';
-import { openWorkOrderFindForm, focusBackModalWhenWorkOrderFindFormHide } from '../../common/workOrderFindForm/workOrderFindForm.controller';
-import { openSerialAssignFindForm, focusBackModalWhenSerialAssignFindFormHide } from '../../common/serialAssignFindForm/serialAssignFindForm.controller';
-import { saveAttachmentBars, cancelAttachmentBars } from '../../attachmentBar/attachmentBar';
 
-var controller = null;
+import { Component, OnDestroy, OnInit } from "@angular/core";
+import BaseComponentController from "../../baseComponent.controller";
 
-class LogEventsViewEventController extends LogEventsController {
+@Component({
+    selector : 'log-events-view-even',
+    templateUrl: './logEventsViewEvent.html'
+})
+
+export class LogEventsViewEvent extends BaseComponentController implements OnInit, OnDestroy {
+    
+    
+
+    
     constructor(logEventsViewEventService, dataService, $state, logeventsdomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService, $compile, eventsdomain) {
         super(logEventsViewEventService, dataService, $state, logeventsdomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService, $compile, eventsdomain);
         this.scope = $scope;
@@ -98,6 +101,14 @@ class LogEventsViewEventController extends LogEventsController {
                 $(document).off('focusin.modal');
             });
         }, 0);
+    }
+
+    ngOnInit(): void {
+        super.onInit();
+    }
+
+    ngOnDestroy(): void {
+        super.onDestroy();
     }
 
     refreshUiConfig () {
@@ -418,6 +429,7 @@ class LogEventsViewEventController extends LogEventsController {
     // }
 
     /**Creat custom element data dto for save request*/
+    
     createCustomElementDataDto () {
         let customElementDataDTO = [];
         if ( this.customElementData ) {
@@ -486,6 +498,7 @@ class LogEventsViewEventController extends LogEventsController {
     }
 
     /** Save UI layout configuration into the database */
+    /*
     saveConfiguration() {
         if (!this.uiconfigdomain.currentSelectedRecord.eventType) {
             return;
@@ -1244,6 +1257,6 @@ class LogEventsViewEventController extends LogEventsController {
         }
         return doLogout;
     }
+    */
 }
 
-export default LogEventsViewEventController;
