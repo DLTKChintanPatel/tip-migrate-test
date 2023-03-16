@@ -2411,6 +2411,29 @@ import { FmeActionHistoryListResponseDTO } from './dto/fmeActionHistoryListRespo
 import { FmeTaskPlanSaveRequestDTO } from './dto/fmeTaskPlanSaveRequestDTO.model';
 import { FmeSaveMemoRequestDTO } from './dto/fmeSaveMemoRequestDTO.model';
 import { FmeSaveMemoResponseDTO } from './dto/fmeSaveMemoResponseDTO.model';
+import { RskApprovalCommentsAttachRequestDTO } from './dto/rskApprovalCommentsAttachRequestDTO.model';
+import { RskApprovalCommentsAttachResponseDTO } from './dto/rskApprovalCommentsAttachResponseDTO.model';
+import { RskApprovalsCreateOrUpdateRequestDTO } from './dto/rskApprovalsCreateOrUpdateRequestDTO.model';
+import { RskApprovalsCreateOrUpdateResponseDTO } from './dto/rskApprovalsCreateOrUpdateResponseDTO.model';
+import { RskApprovalsListRequestDTO } from './dto/rskApprovalsListRequestDTO.model';
+import { RskApprovalsListResponseDTO } from './dto/rskApprovalsListResponseDTO.model';
+import { RskTaskPlanSaveRequestDTO } from './dto/rskTaskPlanSaveRequestDTO.model';
+import { RskApprovalListSaveRequestDTO } from './dto/rskApprovalListSaveRequestDTO.model';
+import { RskActionHistoryListRequestDTO } from './dto/rskActionHistoryListRequestDTO.model';
+import { RskActionHistoryListResponseDTO } from './dto/rskActionHistoryListResponseDTO.model';
+import { RskSubscriptionListRequestDTO } from './dto/rskSubscriptionListRequestDTO.model';
+import { RskSubscriptionListResponseDTO } from './dto/rskSubscriptionListResponseDTO.model';
+import { RskSubscriptionSaveUpdateRequestDTO } from './dto/rskSubscriptionSaveUpdateRequestDTO.model';
+import { RskSubscriptionSaveUpdateResponseDTO } from './dto/rskSubscriptionSaveUpdateResponseDTO.model';
+import { RskSubscriptionDeleteRequestDTO } from './dto/rskSubscriptionDeleteRequestDTO.model';
+import { RskListResponseDTO } from './dto/rskListResponseDTO.model';
+import { GCustomerPartRequestDTO } from './dto/gCustomerPartRequestDTO.model';
+import { GCustomerPartResponseDTO } from './dto/gCustomerPartResponseDTO.model';
+import { SerialAssignRequestDTO } from './dto/serialAssignRequestDTO.model';
+import { SerialAssignResponseDTO } from './dto/serialAssignResponseDTO.model';
+import { TcBOMLowerRequestDTO } from './dto/tcBOMLowerRequestDTO.model';
+import { SerialAssignGetRequestDTO } from './dto/serialAssignGetRequestDTO.model';
+import { SerialAssignGetResponseDTO } from './dto/serialAssignGetResponseDTO.model';
 import { RiCustomDataSaveRequestDTO } from './dto/riCustomDataSaveRequestDTO.model';
 import { RiMasterSaveRequestDTO } from './dto/riMasterSaveRequestDTO.model';
 import { AssociatedInventoryResponseDTO } from './dto/associatedInventoryResponseDTO.model';
@@ -8421,6 +8444,10 @@ export class AngularDataService {
         return this.doPut<RiskManagementResponseDTO>('rsk/getRiskManagementData', params);
     }
 
+    queryRskList(params: QueryRequestDTO) {
+        return this.doPut<RskListResponseDTO>('rsk/queryRskList', params);
+    }
+
     getRskAuxiliaryData(params: BaseRequestDTO) {
         return this.doPut<RskAuxiliaryDataResponseDTO>('rsk/getRskAuxiliaryData', params);
     }
@@ -10189,6 +10216,42 @@ export class AngularDataService {
         return this.doPut<SecGrpToNcTypeRelResponseDTO>("securityGroup/ncTypeRel/update", params);
     }
 
+     saveRskTaskPlans(params: RskTaskPlanSaveRequestDTO) {
+        return this.doPut<RskTaskPlanListResponseDTO>('rsk/saveRskTaskPlans', params);
+    }
+
+    getRskApprovalsList(params: RskApprovalsListRequestDTO) {
+        return this.doPut<RskApprovalsListResponseDTO>('rsk/getRskApprovalsList', params);
+    }
+
+    createOrUpdateRskApproval(params: RskApprovalsCreateOrUpdateRequestDTO) {
+        return this.doPut<RskApprovalsCreateOrUpdateResponseDTO>('rsk/createOrUpdateRskApproval', params);
+    }
+
+    updateRskApprovalCommentsAndAttach(params: RskApprovalCommentsAttachRequestDTO) {
+        return this.doPut<RskApprovalCommentsAttachResponseDTO>('rsk/updateRskApprovalCommentsAndAttach', params);
+    }
+
+    saveRskApprovalList(params: RskApprovalListSaveRequestDTO) {
+        return this.doPut<RskApprovalsListResponseDTO>('rsk/saveRskApprovalList', params);
+    }
+
+    getRskActionHistoryList(params: RskActionHistoryListRequestDTO) {
+        return this.doPut<RskActionHistoryListResponseDTO>('rsk/getRskActionHistoryList', params);
+    }
+
+    getRskSubscriptionList(params: RskSubscriptionListRequestDTO) {
+        return this.doPut<RskSubscriptionListResponseDTO>("subscription/getRskSubscriptionList", params);
+    }
+
+    updateSaveRskSubscriptionRelation(params: RskSubscriptionSaveUpdateRequestDTO) {
+        return this.doPut<RskSubscriptionSaveUpdateResponseDTO>("subscription/updateSaveRskSubscriptionRelation", params);
+    }
+
+    deleteRskSubscriptionRelation(params: RskSubscriptionDeleteRequestDTO) {
+        return this.doPut<BaseDTO>("subscription/deleteRskSubscriptionRelation", params);
+    }
+
     getSecGrpToGtTypeRelList(params: SecGrpRelListRequestDTO) {
         return this.doPut<SecGrpToGtTypeRelResponseDTO>("securityGroup/gtTypeRel/list", params);
     }
@@ -10445,6 +10508,38 @@ export class AngularDataService {
         return this.doPut<FmeSaveMemoResponseDTO>('fme/saveMemo', params);
     }
 
+    getCustomerPartRel(params: GCustomerPartRequestDTO) {
+        return this.doPut<GCustomerPartResponseDTO>("customer/getCustomerPartRel", params);
+    }
+
+    assignSerialNumbersToWO(params: SerialAssignRequestDTO) {
+        return this.doPut<AssignedSerialNumberForWorkOrderResponseDTO>('sf/assignSerialNumbersToWO', params);
+    }
+
+    autoGenerateSerialNumbers(params: SerialAssignRequestDTO) {
+        return this.doPut<SerialAssignResponseDTO>('sf/autoGenerateSerialNumbers', params);
+    }
+
+    autoAssignCustSerialNumbers(params: SerialAssignRequestDTO) {
+        return this.doPut<AssignedSerialNumberForWorkOrderResponseDTO>('sf/autoAssignCustSerialNumbers', params);
+    }
+
+    reassignSerialNumbersToWO(params: SerialAssignRequestDTO) {
+        return this.doPut<AssignedSerialNumberForWorkOrderResponseDTO>('sf/reassignSerialNumbersToWO', params);
+    }
+
+    unassignSerialNumbersFromWO(params: SerialAssignRequestDTO) {
+        return this.doPut<AssignedSerialNumberForWorkOrderResponseDTO>('sf/unassignSerialNumbersFromWO', params);
+    }
+
+    getTraceableBOMLower(params: TcBOMLowerRequestDTO) {
+        return this.doPut<TcBOMLowerResponseDTO>('tc/getTraceableBOMLower', params);
+    }
+
+    getGSerialAssignRecord(params: SerialAssignGetRequestDTO) {
+        return this.doPut<SerialAssignGetResponseDTO>('sf/getGSerialAssignRecord', params); // returns single record based off SN, PN & BU
+    }
+
     getRiInstructionMemoText(params: InspectionMemoRequestDTO) {
         return this.doPut<MemoResponseDTO>('RIInspection/memotext', params);
     }
@@ -10592,6 +10687,5 @@ export class AngularDataService {
     riAddCriteriaRow(params: RIInspectSaveRequestDTO) {
         return this.doPut<RICriteriaListResponseDTO>('ri/addCriteriaRow', params);
     }
-
 }
 
