@@ -364,6 +364,13 @@ export class ShopFloorExecutionDomain extends EventQueueService<DmDomainEvents,a
     opMapSource: DataSource;
     preventOpStepSelectionChangeDueToLinkedNCInProgress: boolean;
     serialNumbersClickOK: Function;
+    focusId: string
+    savedDataWarningMsgs: any[]
+    userAcceptedWarnings: any[]
+	step: ShopFloorWorkOrderStep;
+	woInfo: ShopFloorWorkOrderItem;
+	sfeOperation: ShopFloorOperationInfo;
+    clockState: SfeClock;
 
     constructor() {
         super();

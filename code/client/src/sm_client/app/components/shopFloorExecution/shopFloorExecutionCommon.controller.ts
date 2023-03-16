@@ -84,7 +84,7 @@ import { UserSkillLevelAccessInfo } from "../../common/dataservice/domain/userSk
 import { TestInspectListRequestDTO } from "../../common/dataservice/dto/testInspectListRequestDTO.model";
 import { SFEInstructionDataRequestDTO } from "../../common/dataservice/dto/sFEInstructionDataRequestDTO.model";
 import { SFEClockRequestDTO } from "../../common/dataservice/dto/sfeClockRequestDTO.model";
-import { runClockOff } from "../common/sfeClock/sfeClock.controller";
+import { runClockOff, runClockOn, runMultiClock } from "../common/sfeClock/sfeClock.controller";
 import { GetWorkOrderOperationStepsForMassUpdateRequestDTO } from "../../common/dataservice/dto/getWorkOrderOperationStepsForMassUpdateRequestDTO.model";
 import { SFEClockOnValidationsRequestDTO } from "../../common/dataservice/dto/sfeClockOnValidationsRequestDTO.model";
 import { SFEClockOnValidationsResponseDTO } from "../../common/dataservice/dto/sfeClockOnValidationsResponseDTO.model";
@@ -101,6 +101,7 @@ import { UserSettingsRequestDTO } from "../../common/dataservice/dto/userSetting
 import { TcmInventory } from "../../common/dataservice/domain/tcmInventory.model";
 import { TCMInventoryListFindFormRecordDTO } from "../../common/dataservice/dto/tcmInventoryListFindFormRecordDTO.model";
 import { CustomElementGetRequestDTO } from "../../common/dataservice/dto/customElementGetRequestDTO.model";
+import { openMultiOpClockWarningModal } from "../common/sfeMultiOpClock/sfeMultiOpClock.controller";
 
 export const TRANSPARENT_IMAGE = "R0lGODlhAQABAPAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw==";
 export class ShopFloorExecutionCommonController extends BaseComponentController {
@@ -233,6 +234,9 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
     currentTimeLapseWarneBatchIndex: number;
     isValidationNeededOnStepSelectionChanged: boolean = true;
     savedCustomDataCalcElementId: number;
+    doExtendChecks: boolean;
+    clockOnFromGroupManagement: boolean;
+    clockOnActive: boolean;
     
     constructor(public name: string, public domain: ShopFloorExecutionDomain, public tipSharedService: TipSharedService, 
         public shopFloorExecutionService: ShopFloorExecutionService) {
@@ -7439,6 +7443,147 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                 this.showWarningMessageOk(result.message);
             }
         });
+    }
+
+    validateLessSerialNumerOnWorkOrder(numberOfAssignedSerials = lodash.size(this.domain.workOrderSerialNumbers),
+    workOrderQty = lodash.get(this, "domain.selectedWorkOrderData.orderQty", 0)): boolean {
+        if (this.domain.selectedWoHasLessSerialThanOrderQty) {
+            this.messageDialogBoxService.show(this.domain.getPreventionMessageForLessSerialOnAWorkOrder(numberOfAssignedSerials, workOrderQty),
+                MESSAGE_DIALOG_BOX.OK);
+            return false;
+        }
+        return true;
+    }
+
+    preventNonHostStepLaborCharging(): boolean {
+        return (this.userData.businessUnitObj.gBusinessUnitExt.prvntNonHostStepLaborChrg == 'T'
+        && (this.domain.currentOperationInfo && this.domain.currentOperationInfo.woOperationStepRecord && this.domain.currentOperationInfo.woOperationStepRecord.fromHost != 'T'));
+    }
+
+    initiateMultiClock(fromGroupManagement: boolean = false): void {
+        this.clockOnFromGroupManagement = fromGroupManagement;
+        this.domain.clockMode = "multiOn";
+        this.takeActionOnClockSelection();
+    }
+
+    takeActionOnClockSelection(fromStateChange: boolean = false): Promise<void> {
+        this.domain.multipleOperationClockOnWarningGridData = [];
+        return this.fetchMultipleOperationClockOnWarningData().then(() => {
+            if ((this.domain.multipleOperationClockOnWarningGridData.length > 0 && fromStateChange)
+                || this.domain.multipleOperationClockOnWarningGridData.length > 1
+                || (this.domain.multipleOperationClockOnWarningGridData.length == 1
+                    && (this.clockOnFromGroupManagement || !this.checkIfClockedOntoSelectedOpStep(this.domain.multipleOperationClockOnWarningGridData[0])))) {
+                openMultiOpClockWarningModal(this, this.domain.multipleOperationClockOnWarningGridData, this.domain);
+            } else {
+                this.sfeClockMultiOpCheckOverMethod(fromStateChange);
+            }
+        });
+    }
+
+    fetchMultipleOperationClockOnWarningData(): Promise<void> {
+        let warningDataFetchParam: SFEClockRequestDTO = {
+            "loginId":      this.userData.loginId,
+            "businessUnit": this.userData.businessUnit,
+            "transactType": "I"
+        };
+        return firstValueFrom(this.shopFloorExecutionService.getSfeMultipleOperationClockOnWarningData(warningDataFetchParam)).then(data => {
+            if (data.message) {
+                this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
+            } else if (data.sfeClockData && data.sfeClockData.length > 0) {
+                this.domain.multipleOperationClockOnWarningGridData = data.sfeClockData;
+            }
+        });
+    }
+
+    checkIfClockedOntoSelectedOpStep(clockOnRecord): boolean {
+        return clockOnRecord && this.domain.currentOperationInfo && this.domain.currentOperationInfo.woOperationStepRecord
+            && this.domain.currentOperationInfo.woOperationStepRecord.workOrder == clockOnRecord.workOrder && this.domain.currentOperationInfo.woOperationStepRecord.stepOrder == clockOnRecord.stepOrder && this.domain.currentOperationInfo.woOperationStepRecord.stepOrderSub == clockOnRecord.stepOrderSub;
+    }
+
+    sfeClockMultiOpCheckOverMethod(fromMutliOpClocModal: boolean = false, clockedOffRecords?: any): void {
+        if (isNullOrEmpty(this.domain.clockMode) && fromMutliOpClocModal) {
+            this.uiRouter.stateService.go(this.domain.stateChangeGoingState, this.domain.stateChangeParam);
+        } else if (this.domain.clockMode == "multiOn") {
+            if (fromMutliOpClocModal) {
+                this.performMultiClockAfterMultiOpClockModal(clockedOffRecords);
+            } else {
+                this.performMultiClock();
+            }
+        } else if (this.domain.clockMode == "on") {
+            this.performClockOn();
+        } else if (this.domain.clockMode == "off" && !fromMutliOpClocModal) {
+            this.clockOff();
+        }
+    }
+
+    performMultiClockAfterMultiOpClockModal(clockedOffRecords: any): void {
+        let alreadyClockedOffDomainRow = null;
+        let selectedDomainRow = lodash.get(this, "domain.currentOperationInfo.woOperationStepRecord", null);
+        if (!this.clockOnFromGroupManagement && selectedDomainRow != null && clockedOffRecords != null && clockedOffRecords.length != 0) {
+            alreadyClockedOffDomainRow = clockedOffRecords.find(row => row.workOrder == selectedDomainRow.workOrder
+                && row.stepOrder == selectedDomainRow.stepOrder && row.stepOrderSub == selectedDomainRow.stepOrderSub);
+        }
+        if (alreadyClockedOffDomainRow == null) {
+            //The selected sfe domain operation step row has not already been processed, therefore proceed with clock on prompt
+            this.performMultiClock();
+        } else {
+            this.refreshMultiClockState();
+        }
+    }
+
+    performMultiClock(): void {
+        $log.info("performMultiClock");
+        return runMultiClock(this);
+    }
+
+    performClockOn(): void {
+        this.doExtendChecks = true;
+        this.selectCurrentOperation();
+        this.checkForTimeLapseWarning().then(() => {
+            runClockOn(this.userData.loginId, this.domain, this).then(result => {
+                if (result.lessSerialValidationFailed) {
+                    return;
+                }
+                $log.info("performClockOn: ", result);
+                let hasOpenNcList = lodash.has(this.domain.currentOperationInfo, 'openNcList');
+                if (result.clockedOn) {
+                    if (result.userId == this.userData.loginId) {
+                        this.getClockState();
+                    } else {
+                        this.getClockState(result.userId);
+                    }
+                    this.setWorkOrderToWIPIfStatusIsREL();
+                    if (hasOpenNcList) {
+                        this.domain.currentOperationInfo.isOperationEditable = true;
+                        this.domain.currentOperationInfo.isOperationReadOnly = false;
+                        this.domain.currentOperationInfo.isOperationNotesReadOnly = false;
+                    }
+                } else {
+                    if (hasOpenNcList) {
+                        this.domain.currentOperationInfo.isOperationEditable = false;
+                        this.domain.currentOperationInfo.isOperationReadOnly = false;
+                        this.domain.currentOperationInfo.isOperationNotesReadOnly = false;
+                    }
+                }
+            });
+        });
+    }
+
+    refreshMultiClockState() {
+        if (this.domain.currentOperationInfo.woOperationStepRecord) {
+            this.updateSfeClockStateForCurrentSelectedOperationStep(this.domain.currentOperationInfo.woOperationStepRecord);
+        }
+    }
+    
+    selectCurrentOperation(): void {
+        let selectedOperationStepsn = (this.domain.currentOperationInfo && this.domain.currentOperationInfo.woOperationStepRecord && this.domain.currentOperationInfo.woOperationStepRecord.stepSn) ? this.domain.currentOperationInfo.woOperationStepRecord.stepSn : null;
+        if (selectedOperationStepsn) {
+            let alreadySelectedOperation = this.domain.originalOperationGridData.find(x => (x.stepSn == selectedOperationStepsn && x.operationStatus != 'C'));
+            if (alreadySelectedOperation) {
+                this.domain.opResIndex = this.domain.opGridResults.indexOf(this.domain.currentOperationInfo.woOperationStepRecord);
+                this.setCurrentOperation(alreadySelectedOperation);
+            }
+        }
     }
 
     hideSideBar(): void {

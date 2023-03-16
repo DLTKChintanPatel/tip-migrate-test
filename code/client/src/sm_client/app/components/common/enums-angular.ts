@@ -1360,6 +1360,9 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
     ACTION_ITEMS_GRID_CONTAINER = "actionItemsGridContainer",
     ACTION_ITEMS_GRID_GENERIC_NAME = "actionItemsGridGenericName",
 
+    // SFE Test Inspect
+    SOURCE_NC_GENERIC_NAME = 'sourcenccriteriaselect',
+
   //TM > Class Scheduling
   TM_TRAINING_CLASS_LIST_GRID_CONTAINER = "tmTrainingClassListGridContainer",
   TM_TRAINING_CLASS_LIST_GENERIC_NAME = "tmTrainingClassListGenericName",

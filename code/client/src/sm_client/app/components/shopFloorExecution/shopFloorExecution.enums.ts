@@ -58,3 +58,4 @@ export enum GROUP_MANAGEMENT_VALIDATION {
     FAILED = "failed",
     DATA_SEGMENT_VALIDATION_FAILED = "failedWithDataSegment"
   }
+

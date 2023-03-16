@@ -159,7 +159,6 @@ import { TipZoomMemoFormComponent } from '../common/tipZoomMemoForm/tipZoomMemoF
 })
 export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonController implements OnInit, OnDestroy, AfterViewInit {
     domain: ShopFloorExecutionDomain;
-    clockOnActive: boolean;
     customDataLoadStatus: Map<string, boolean> = new Map();
     pieceLevelDataCaptureGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
     sendWoMaterialTransactToOracle: boolean;
@@ -328,7 +327,6 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     issuedQuantityValidation: boolean;
     serialNumbersGridConfig: TipGridConfig<AssignedSerialNumberForWorkOrderDTO>;
     viewTimeGridConfig: TipGridConfig<SfeClock>;
-    clockOnFromGroupManagement: boolean;
     doExtendChecks: boolean;
     ctWoNumber: string;
     ctStepOrder: number;
@@ -1532,12 +1530,6 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         }
     }
     
-    refreshMultiClockState() {
-        if (this.domain.currentOperationInfo.woOperationStepRecord) {
-            this.updateSfeClockStateForCurrentSelectedOperationStep(this.domain.currentOperationInfo.woOperationStepRecord);
-        }
-    }
-    
     //Put in place to check skill level when user navigates to instruction tab or operation tab instead of warning them when they are still on the list tab.
     checkNavigationSkillLevel() {
         if (this.domain.currentOperationInfo && this.domain.currentOperationInfo.woOperationStepRecord && this.domain.userHasSkill != null && !this.domain.userHasSkill) {
@@ -1965,58 +1957,9 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         this.initiateMultiClock(true);
     }
 
-    initiateMultiClock(fromGroupManagement): void {
-        this.clockOnFromGroupManagement = fromGroupManagement;
-        this.domain.clockMode = "multiOn";
-        this.takeActionOnClockSelection();
-    }
-    
-    performMultiClock(): void {
-        $log.info("performMultiClock");
-        return runMultiClock(this);
-    }
-
     initiateClockOn(): void {
         this.domain.clockMode = "on";
         this.takeActionOnClockSelection();
-    }
-
-    performClockOn(): void {
-        this.doExtendChecks = true;
-        this.selectCurrentOperation();
-        this.checkForTimeLapseWarning().then(() => {
-            runClockOn(this.userData.loginId, this.domain, this).then(result => {
-                if (result.lessSerialValidationFailed) {
-                    return;
-                }
-                $log.info("performClockOn: ", result);
-                let hasOpenNcList = lodash.has(this.domain.currentOperationInfo, 'openNcList');
-                if (result.clockedOn) {
-                    if (result.userId == this.userData.loginId) {
-                        this.getClockState();
-                    } else {
-                        this.getClockState(result.userId);
-                    }
-                    this.setWorkOrderToWIPIfStatusIsREL();
-                    if (hasOpenNcList) {
-                        this.domain.currentOperationInfo.isOperationEditable = true;
-                        this.domain.currentOperationInfo.isOperationReadOnly = false;
-                        this.domain.currentOperationInfo.isOperationNotesReadOnly = false;
-                    }
-                } else {
-                    if (hasOpenNcList) {
-                        this.domain.currentOperationInfo.isOperationEditable = false;
-                        this.domain.currentOperationInfo.isOperationReadOnly = false;
-                        this.domain.currentOperationInfo.isOperationNotesReadOnly = false;
-                    }
-                }
-            });
-        });
-    }
-
-    checkIfClockedOntoSelectedOpStep(clockOnRecord): boolean {
-        return clockOnRecord && this.domain.currentOperationInfo && this.domain.currentOperationInfo.woOperationStepRecord
-            && this.domain.currentOperationInfo.woOperationStepRecord.workOrder == clockOnRecord.workOrder && this.domain.currentOperationInfo.woOperationStepRecord.stepOrder == clockOnRecord.stepOrder && this.domain.currentOperationInfo.woOperationStepRecord.stepOrderSub == clockOnRecord.stepOrderSub;
     }
 
     initiateClockOff(): void {
@@ -12718,17 +12661,6 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         }
     }
 
-    selectCurrentOperation(): void {
-        let selectedOperationStepsn = (this.domain.currentOperationInfo && this.domain.currentOperationInfo.woOperationStepRecord && this.domain.currentOperationInfo.woOperationStepRecord.stepSn) ? this.domain.currentOperationInfo.woOperationStepRecord.stepSn : null;
-        if (selectedOperationStepsn) {
-            let alreadySelectedOperation = this.domain.originalOperationGridData.find(x => (x.stepSn == selectedOperationStepsn && x.operationStatus != 'C'));
-            if (alreadySelectedOperation) {
-                this.domain.opResIndex = this.domain.opGridResults.indexOf(this.domain.currentOperationInfo.woOperationStepRecord);
-                this.setCurrentOperation(alreadySelectedOperation);
-            }
-        }
-    }
-
     performReverse(): void {
         let message = "";
         if (this.domain.currentOperationInfo.woOperationStepRecord.operationStatus === "S") {
@@ -12745,20 +12677,6 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         }
     }
 
-    fetchMultipleOperationClockOnWarningData(): Promise<void> {
-        let warningDataFetchParam: SFEClockRequestDTO = {
-            "loginId":      this.userData.loginId,
-            "businessUnit": this.userData.businessUnit,
-            "transactType": "I"
-        };
-        return firstValueFrom(this.shopFloorExecutionService.getSfeMultipleOperationClockOnWarningData(warningDataFetchParam)).then(data => {
-            if (data.message) {
-                this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
-            } else if (data.sfeClockData && data.sfeClockData.length > 0) {
-                this.domain.multipleOperationClockOnWarningGridData = data.sfeClockData;
-            }
-        });
-    }
 
     getCachedCurrentStepOrderOnlySelectedValue(): boolean {
         let dataKey = 'viewTimeIsCurrentStepOrderOnly_' + this.userData.loginId;
@@ -12805,51 +12723,6 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         }
     }
 
-    takeActionOnClockSelection(fromStateChange: boolean = false): Promise<void> {
-        this.domain.multipleOperationClockOnWarningGridData = [];
-        return this.fetchMultipleOperationClockOnWarningData().then(() => {
-            if ((this.domain.multipleOperationClockOnWarningGridData.length > 0 && fromStateChange)
-                || this.domain.multipleOperationClockOnWarningGridData.length > 1
-                || (this.domain.multipleOperationClockOnWarningGridData.length == 1
-                    && (this.clockOnFromGroupManagement || !this.checkIfClockedOntoSelectedOpStep(this.domain.multipleOperationClockOnWarningGridData[0])))) {
-                // TODO Migration 
-                        // openMultiOpClockWarningModal(this, this.domain.multipleOperationClockOnWarningGridData, this.domain);
-            } else {
-                this.sfeClockMultiOpCheckOverMethod(fromStateChange);
-            }
-        });
-    }
-
-    sfeClockMultiOpCheckOverMethod(fromMutliOpClocModal: boolean = false, clockedOffRecords?: any): void {
-        if (isNullOrEmpty(this.domain.clockMode) && fromMutliOpClocModal) {
-            this.uiRouter.stateService.go(this.domain.stateChangeGoingState, this.domain.stateChangeParam);
-        } else if (this.domain.clockMode == "multiOn") {
-            if (fromMutliOpClocModal) {
-                this.performMultiClockAfterMultiOpClockModal(clockedOffRecords);
-            } else {
-                this.performMultiClock();
-            }
-        } else if (this.domain.clockMode == "on") {
-            this.performClockOn();
-        } else if (this.domain.clockMode == "off" && !fromMutliOpClocModal) {
-            this.clockOff();
-        }
-    }
-
-    performMultiClockAfterMultiOpClockModal(clockedOffRecords: any): void {
-        let alreadyClockedOffDomainRow = null;
-        let selectedDomainRow = lodash.get(this, "domain.currentOperationInfo.woOperationStepRecord", null);
-        if (!this.clockOnFromGroupManagement && selectedDomainRow != null && clockedOffRecords != null && clockedOffRecords.length != 0) {
-            alreadyClockedOffDomainRow = clockedOffRecords.find(row => row.workOrder == selectedDomainRow.workOrder
-                && row.stepOrder == selectedDomainRow.stepOrder && row.stepOrderSub == selectedDomainRow.stepOrderSub);
-        }
-        if (alreadyClockedOffDomainRow == null) {
-            //The selected sfe domain operation step row has not already been processed, therefore proceed with clock on prompt
-            this.performMultiClock();
-        } else {
-            this.refreshMultiClockState();
-        }
-    }
 
     getUILayoutForLowerLevel(): Promise<void> {
         let params: LoadLayoutRequestDTO = {
@@ -13758,16 +13631,6 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         return null;
     }
 
-    validateLessSerialNumerOnWorkOrder(numberOfAssignedSerials = lodash.size(this.domain.workOrderSerialNumbers),
-        workOrderQty = lodash.get(this, "domain.selectedWorkOrderData.orderQty", 0)): boolean {
-        if (this.domain.selectedWoHasLessSerialThanOrderQty) {
-            this.messageDialogBoxService.show(this.domain.getPreventionMessageForLessSerialOnAWorkOrder(numberOfAssignedSerials, workOrderQty),
-                MESSAGE_DIALOG_BOX.OK);
-            return false;
-        }
-        return true;
-    }
-
     shopDataBatchCreateDisabled(): boolean {
         let isStepAlreadyReversedFromComplete = this.getIsStepAlreadyReversedFromComplete(null);
         return this.orderQty == 1 || this.priorStepIncomplete() || this.isCustomElementEdited || this.domain.isBatchRecordEdited
@@ -13830,11 +13693,6 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             this.domain.validStepsCandidateForGroupCreate = this.domain.groupCreationStepsCandidateDetailInfo.map(record => record.workOrderOperationStep);
             //this.domain.serialNumToSerialPkForGroupCreation = {};
         }
-    }
-
-    preventNonHostStepLaborCharging(): boolean {
-        return (this.userData.businessUnitObj.gBusinessUnitExt.prvntNonHostStepLaborChrg == 'T'
-        && (this.domain.currentOperationInfo && this.domain.currentOperationInfo.woOperationStepRecord && this.domain.currentOperationInfo.woOperationStepRecord.fromHost != 'T'));
     }
 
     getTcmSetup(): void {
