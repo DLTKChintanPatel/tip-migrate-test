@@ -8,6 +8,7 @@ import com.tiptech.tipqadatamodel.dto.LoginIdQueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.LoginIdQueryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.LoginIdRequestDTO;
 import com.tiptech.tipqadatamodel.dto.LoginIdResponseDTO;
+import com.tiptech.tipqadatamodel.dto.MenuItemDTO;
 import com.tiptech.tipqadatamodel.dto.SaveLoginIdSecurityGroupListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SaveLoginIdSecurityGroupRequest;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
@@ -57,10 +58,16 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.RestController;
 
+import javax.servlet.http.HttpSession;
+import java.util.Map;
+
 @RestController(value = "AccountController")
 public class AccountController {
 
     final static Logger logger = LogManager.getLogger(AccountController.class);
+
+    @Autowired
+    private HttpSession httpSession;
 
     @Autowired
     AccessControlService accessControlService;
@@ -68,6 +75,8 @@ public class AccountController {
     @RequestMapping(value = "/getloginidqueryresult", method = RequestMethod.PUT)
     public LoginIdQueryResponseDTO getLoginIdQueryResult(@RequestBody LoginIdQueryRequestDTO request) {
         LoginIdQueryResponseDTO response = null;
+
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
         try {
             response = accessControlService.getLoginIdQueryResult(request);
         } catch (Exception e) {
@@ -83,6 +92,8 @@ public class AccountController {
     @RequestMapping(value = "/getLoginIdSupplierAccess", method = RequestMethod.PUT)
     public LoginIdSupplierAccessResponseDTO getLoginIdSupplierAccess(@RequestBody BaseLoginIdRequestDTO request) {
         LoginIdSupplierAccessResponseDTO response = null;
+
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
         try {
             response = accessControlService.getLoginIdSupplierAccess(request);
         } catch (Exception e) {
@@ -98,6 +109,8 @@ public class AccountController {
     @RequestMapping(value = "/saveOrUpdateLoginIdSupplierAccess", method = RequestMethod.PUT)
     public SaveOrUpdateLoginIdSupplierAccessResponseDTO saveOrUpdateLoginIdSupplierAccess(@RequestBody SaveOrUpdateLoginIdSupplierAccessRequestDTO request) {
         SaveOrUpdateLoginIdSupplierAccessResponseDTO response = null;
+
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
         try {
             response = accessControlService.saveOrUpdateLoginIdSupplierAccess(request);
         } catch (Exception e) {
@@ -114,6 +127,8 @@ public class AccountController {
     public DeleteLoginIdSupplierAccessResponseDTO deleteLoginIdSupplierAccess
             (@RequestBody DeleteLoginIdSupplierAccessRequestDTO request) {
         DeleteLoginIdSupplierAccessResponseDTO response = null;
+
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
         try {
             accessControlService.deleteLoginIdSupplierAccess(request);
         } catch (Exception e) {
@@ -129,6 +144,8 @@ public class AccountController {
     public LoginIdSupplierAccessHistoryResponseDTO getLoginIdSupplierAccessAuditTrail
             (@RequestBody LoginIdSupplierAccessHistoryRequestDTO request) {
         LoginIdSupplierAccessHistoryResponseDTO response = null;
+
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
         try {
             response = accessControlService.getLoginIdSupplierAccessHistory(request);
         } catch (Exception e) {
@@ -145,6 +162,8 @@ public class AccountController {
     public LoginIdSupplierAccessAllBusinessUnitsResponseDTO getLoginIdSupplierAccessAllBusinessUnits
             (@RequestBody LoginIdSupplierAccessAllBusinessUnitsRequestDTO request) {
         LoginIdSupplierAccessAllBusinessUnitsResponseDTO response = null;
+
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
         try {
             response = accessControlService.getLoginIdSupplierAccessAllBusinessUnits(request);
         } catch (Exception e) {
@@ -161,6 +180,8 @@ public class AccountController {
     public BaseDTO setDefaultLoginIdSupplierAccess
             (@RequestBody SetDefaultLoginIdSupplierAccessRequestDTO request) {
         BaseDTO response = null;
+
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
         try {
             accessControlService.setDefaultLoginIdSupplierAccess(request);
         } catch (Exception e) {
@@ -176,6 +197,8 @@ public class AccountController {
     @RequestMapping(value = "/massUpdateAcIdBum", method = RequestMethod.PUT)
     public BaseDTO massUpdateAcIdsBum(@RequestBody LoginIdMassUpdateRequestDTO request) {
         BaseDTO response = null;
+
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
         try {
             accessControlService.massUpdateAcIdsBum(request);
         } catch (Exception e) {
@@ -191,6 +214,8 @@ public class AccountController {
     @RequestMapping(value = "/getLoginIdSecurityGroupListAllBusinessUnitsData", method = RequestMethod.PUT)
     public SecurityGroupAllBusinessUnitResponseDTO getLoginIdSecurityGroupListAllBusinessUnitsData(@RequestBody SecurityGroupAllBusinessUnitsRequestDTO request) {
         SecurityGroupAllBusinessUnitResponseDTO response = null;
+
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
         try {
             response = accessControlService.getLoginIdSecurityGroupListAllBusinessUnitsData(request);
         } catch (Exception e) {
@@ -206,6 +231,8 @@ public class AccountController {
     @RequestMapping(value = "/getLoginIdSecurityGroupListAuditTrailData", method = RequestMethod.PUT)
     public SecurityGroupAuditTrailResponseDTO getLoginIdSecurityGroupListAuditTrailData(@RequestBody LoginIdSecurityGroupListRequestDTO request) {
         SecurityGroupAuditTrailResponseDTO response = null;
+
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
         try {
             response = accessControlService.getLoginIdSecurityGroupListAuditTrailData(request);
         } catch (Exception e) {
@@ -221,6 +248,8 @@ public class AccountController {
     @RequestMapping(value = "/getLoginIdSecurityGroupListData", method = RequestMethod.PUT)
     public LoginIdSecurityGroupListResponseDTO getLoginIdSecurityGroupListData(@RequestBody LoginIdSecurityGroupListRequestDTO request) {
         LoginIdSecurityGroupListResponseDTO response = null;
+
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
         try {
             response = accessControlService.getLoginIdSecurityGroupListData(request);
         } catch (Exception e) {
@@ -236,6 +265,8 @@ public class AccountController {
     @RequestMapping(value = "/saveLoginIdSecurityGroupListData", method = RequestMethod.PUT)
     public SaveLoginIdSecurityGroupListResponseDTO saveLoginIdSecurityGroupListData(@RequestBody SaveLoginIdSecurityGroupRequest request) {
         SaveLoginIdSecurityGroupListResponseDTO response = null;
+
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
         try {
             response = accessControlService.saveLoginIdSecurityGroupListData(request);
         } catch (Exception e) {
@@ -251,6 +282,8 @@ public class AccountController {
     @RequestMapping(value = "getLoginIdExportLicenseList", method = RequestMethod.PUT)
     public LoginIdExportLicenseResponseDTO getLoginIdExportLicenseList(@RequestBody BaseLoginIdRequestDTO request) {
         LoginIdExportLicenseResponseDTO response = null;
+
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
         try {
             response = accessControlService.getLoginIdExportLicenseList(request);
         } catch (Exception e) {
@@ -265,6 +298,8 @@ public class AccountController {
     @RequestMapping(value = "/getloginiddata", method = RequestMethod.PUT)
     public LoginIdResponseDTO getLoginIdData(@RequestBody LoginIdRequestDTO request) {
         LoginIdResponseDTO response = null;
+
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
         try {
             response = accessControlService.getLoginIdData(request);
         } catch(Exception e) {
@@ -279,6 +314,8 @@ public class AccountController {
     @RequestMapping(value = "/saveorupdateloginid", method = RequestMethod.PUT)
     public SaveLoginIdResponseDTO saveOrUpdateLoginId(@RequestBody SaveLoginIdRequestDTO request) {
         SaveLoginIdResponseDTO response = null;
+
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
         try {
             response = accessControlService.saveOrUpdateLoginId(request);
         } catch(Exception e) {
@@ -293,6 +330,8 @@ public class AccountController {
     @RequestMapping(value = "/activateOrDeleteLoginId", method = RequestMethod.PUT)
     public LoginIdResponseDTO activateOrDeleteLoginId(@RequestBody DeleteLoginIdRequestDTO request) {
         LoginIdResponseDTO response = null;
+
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
         try {
             response = accessControlService.activateOrDeleteLoginId(request);
         } catch(Exception e) {
@@ -307,6 +346,8 @@ public class AccountController {
     @RequestMapping(value = "/clearfailedlogincount", method = RequestMethod.PUT)
     public SuccessDTO clearFailedLoginCount(@RequestBody LoginIdRequestDTO request) {
         SuccessDTO response = null;
+
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
         try {
             response = accessControlService.clearFailedLoginCount(request);
         } catch(Exception e) {
@@ -322,6 +363,8 @@ public class AccountController {
     @RequestMapping(value = "/getloginidcountrycodeaudittrail", method = RequestMethod.PUT)
     public AcIdCountryCodeRelAuditResponseDTO getLoginIdCountryCodeAuditTrail(@RequestBody LoginIdRequestDTO request) {
         AcIdCountryCodeRelAuditResponseDTO response = null;
+
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
         try {
             response = accessControlService.getLoginIdCountryCodeAuditTrail(request);
         } catch(Exception e) {
@@ -336,6 +379,8 @@ public class AccountController {
     @RequestMapping(value = "/getloginidaudittrail", method = RequestMethod.PUT)
     public AcIdsAuditResponseDTO getLoginIdAuditTrail(@RequestBody LoginIdRequestDTO request) {
         AcIdsAuditResponseDTO response = null;
+
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
         try {
             response = accessControlService.getLoginIdAuditTrail(request);
         } catch(Exception e) {
@@ -350,6 +395,8 @@ public class AccountController {
     @RequestMapping(value = "/getcurrentbusinessunitaudittrail", method = RequestMethod.PUT)
     public AcIdsBumAuditResponseDTO getCurrentBusinessUnitAuditTrail(@RequestBody LoginIdRequestDTO request) {
         AcIdsBumAuditResponseDTO response = null;
+
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
         try {
             response = accessControlService.getCurrentBusinessUnitAuditTrail(request);
         } catch(Exception e) {
@@ -364,6 +411,8 @@ public class AccountController {
     @RequestMapping(value = "/getLoginIdProjectAccess", method = RequestMethod.PUT)
     public LoginIdProjectAccessResponseDTO getLoginIdProjectAccess(@RequestBody BaseLoginIdRequestDTO request) {
         LoginIdProjectAccessResponseDTO response = null;
+
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
         try {
             response = accessControlService.getLoginIdProjectAccess(request);
         } catch (Exception e) {
@@ -382,6 +431,8 @@ public class AccountController {
     public LoginIdProjectAccessHistoryResponseDTO getLoginIdProjectAccessAuditTrail
             (@RequestBody BaseLoginIdRequestDTO request) {
         LoginIdProjectAccessHistoryResponseDTO response = null;
+
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
         try {
             response = accessControlService.getLoginIdProjectAccessHistory(request);
         } catch (Exception e) {
@@ -398,6 +449,8 @@ public class AccountController {
     public LoginIdProjectAccessAllBusinessUnitsResponseDTO getLoginIdProjectAccessAllBusinessUnits
             (@RequestBody BaseLoginIdRequestDTO request) {
         LoginIdProjectAccessAllBusinessUnitsResponseDTO response = null;
+
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
         try {
             response = accessControlService.getLoginIdProjectAccessAllBusinessUnits(request);
         } catch (Exception e) {
@@ -414,6 +467,8 @@ public class AccountController {
     public BaseDTO deleteLoginIdProjectAccess
             (@RequestBody DeleteLoginIdProjectAccessRequestDTO request) {
         DeleteLoginIdSupplierAccessResponseDTO response = null;
+
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
         try {
             accessControlService.deleteLoginIdProjectAccess(request);
         } catch (Exception e) {
@@ -428,6 +483,8 @@ public class AccountController {
     @RequestMapping(value = "/saveOrUpdateLoginIdProjectAccess", method = RequestMethod.PUT)
     public BaseDTO saveOrUpdateLoginIdProjectAccess(@RequestBody LoginIdProjectAccessSaveRequestDTO request) {
         SaveOrUpdateLoginIdSupplierAccessResponseDTO response = null;
+
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
         try {
             accessControlService.saveLoginIdProjectAccess(request);
         } catch (Exception e) {
@@ -439,25 +496,11 @@ public class AccountController {
 
         return response;
     }
-
-//    @RequestMapping(value = "/allowOrDenyProjects", method = RequestMethod.PUT)
-//    BaseDTO allowOrDenyProjects(@RequestBody LoginIdProjectAllowOrDenyRequestDTO request) {
-//        SaveOrUpdateLoginIdSupplierAccessResponseDTO response = null;
-//        try {
-//            accessControlService.allowOrDenyProjects(request);
-//        } catch (Exception e) {
-//            logger.error(e.getMessage(), e);
-//            response = new SaveOrUpdateLoginIdSupplierAccessResponseDTO();
-//            response.setMessage(e.getMessage());
-//            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-//        }
-//
-//        return response;
-//    }
-    
     @RequestMapping(value = "/getAllBusinessUnits", method = RequestMethod.PUT)
     public AllBusinessUnitResponseDTO getAllBusinessUnits(@RequestBody LoginIdRequestDTO request) {
         AllBusinessUnitResponseDTO response = null;
+
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
         try {
             response = accessControlService.getAllBusinessUnits(request);
         } catch (Exception e) {
@@ -473,6 +516,8 @@ public class AccountController {
     @RequestMapping(value = "/getloginidassociationaudittrail", method = RequestMethod.PUT)
     public AcIdAssociationAuditResponseDTO getLoginIdAssociationAuditTrail(@RequestBody LoginIdRequestDTO request) {
         AcIdAssociationAuditResponseDTO response = null;
+
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
         try {
             response = accessControlService.getLoginIdAssociationAuditTrail(request);
         } catch(Exception e) {
@@ -486,6 +531,8 @@ public class AccountController {
     @RequestMapping(value = "/saveOrUpdateLoginIdProgramCodeAccess", method = RequestMethod.PUT)
     public BaseDTO saveOrUpdateLoginIdProgramCodeAccess(@RequestBody LoginIdProgramCodeAccessSaveRequestDTO request) {
         BaseDTO response = null;
+
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
         try {
             if (request != null && request.validate()) {
                 accessControlService.saveLoginIdProgramCodeAccess(request);
@@ -504,6 +551,8 @@ public class AccountController {
     public LoginIdProgramCodeAccessAllBusinessUnitsResponseDTO getLoginIdProgramCodeAccessAllBusinessUnits
             (@RequestBody BaseLoginIdRequestDTO request) {
         LoginIdProgramCodeAccessAllBusinessUnitsResponseDTO response = null;
+
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
         try {
             if (request != null && request.validate()) {
                 response = accessControlService.getLoginIdProgramCodeAccessAllBusinessUnits(request);
@@ -521,6 +570,8 @@ public class AccountController {
     public LoginIdProgramCodeAccessHistoryResponseDTO getLoginIdProgramCodeAccessAuditTrail
             (@RequestBody BaseLoginIdRequestDTO request) {
         LoginIdProgramCodeAccessHistoryResponseDTO response = null;
+
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
         try {
             if (request != null && request.validate()) {
                 response = accessControlService.getLoginIdProgramCodeAccessHistory(request);
@@ -537,6 +588,8 @@ public class AccountController {
     @RequestMapping(value = "/getLoginIdProgramCodeAccess", method = RequestMethod.PUT)
     public LoginIdProgramCodeAccessResponseDTO getLoginIdProgramCodeAccess(@RequestBody BaseLoginIdRequestDTO request) {
         LoginIdProgramCodeAccessResponseDTO response = null;
+
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
         try {
             if (request != null && request.validate()) {
                 response = accessControlService.getLoginIdProgramCodeAccess(request);
@@ -554,6 +607,8 @@ public class AccountController {
     @RequestMapping(value = "/getSupervisedLoginIdList", method = RequestMethod.PUT)
     public SupervisedLoginIdResponseDTO getSupervisedLoginIdList(@RequestBody SupervisedLoginIdRequestDTO request) {
         SupervisedLoginIdResponseDTO response = null;
+
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
         try {
             if (request != null && request.validate()) {
                 response = accessControlService.getSupervisedLoginIdList(request);
