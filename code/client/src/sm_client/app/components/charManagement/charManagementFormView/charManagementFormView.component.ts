@@ -13,7 +13,7 @@ import { Marvin, MarvinImage } from "marvinj-angular/marvinj";
 import createPanZoom from "panzoom";
 import { uiLayoutUtils } from 'src/sm_client/app/utils/uiLayoutUtils';
 import * as createjs from 'createjs-module';
-import { isNullOrEmptyString, isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
+import { isNullOrEmpty, isNullOrEmptyString, isNullOrUndefined, isObjectNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 import { GridComponent, gridGetSelectedRowsDataAll } from '../../tipBasicComponents/grid/grid.component';
@@ -265,7 +265,7 @@ export class CharManagementFormView extends CharManagementCommonController imple
         this.initializeVariables();
 
         this.subscribeToEventQueueService(this.domain,'CREATE_NEW', () => {
-            this.reset();
+            
             this.initUi();
             this.loadFile(this);
         });
@@ -305,7 +305,6 @@ export class CharManagementFormView extends CharManagementCommonController imple
 
 
     resetAndLoadScreenRelatedData() {
-        this.reset();
         this.initUi();
         this.loadScreenRelatedData();
     }
@@ -461,7 +460,7 @@ export class CharManagementFormView extends CharManagementCommonController imple
         this.cornerScale = .06;
         this.panRectangleCommand = null;
         this.charDimensionsList = [];
-        this.currentBubbleRecord = null;
+        this.currentBubbleRecord = {};
         this.currentBubbleRow = {};
         this.stage = null;
         this.panStage = null;
@@ -523,11 +522,12 @@ export class CharManagementFormView extends CharManagementCommonController imple
             "zoomDoubleClickSpeed": 1,
             "zoomSpeed":            0.050,
             "beforeMouseDown":      (e) => {
+                let evt : any = e;
                 if (this.listElement.style.display != "none") {
                     this.listElement.style.display = "none";
                 }
-                this.clickedX = e.x;
-                this.clickedY = e.y;
+                this.clickedX = evt.layerX;
+                this.clickedY = evt.layerY;
                 let ignore = this.manualMode || this.combineMode || this.bubbleClicked || this.selectionMode;
                 return ignore;
             }
@@ -2178,7 +2178,6 @@ export class CharManagementFormView extends CharManagementCommonController imple
         html.style.left = '20px';
         html.style.border = "none";
         html.style.resize = "none";
-        
         //html.readonly = !this.charDimEnabled;
         html.oninput = function() {
             if (self.charDimEnabled) {
@@ -2189,11 +2188,13 @@ export class CharManagementFormView extends CharManagementCommonController imple
                 self.scopeApply();
             }
         };
+
         html.onkeydown = function() {
             if (!self.charDimEnabled) {
                 return false;
             }
         };
+
         html.onclick = function() {
             if (self.currentBubbleRowIndex != index - 1) {
                 self.updateCharDimProperties(self);
@@ -2206,7 +2207,7 @@ export class CharManagementFormView extends CharManagementCommonController imple
         };
         $('#charBody').append(html);
         // ********************* check it works or not*************************
-        $('#' + html.id).children().prop('readonly', !this.charDimEnabled);
+        //$('#' + html.id).children().prop('readonly', !this.charDimEnabled);
     }
 
     replaceSpanTags(text) {
@@ -2347,7 +2348,7 @@ export class CharManagementFormView extends CharManagementCommonController imple
     parseFromUpdatedText(self, text) {
         self.currentBubbleRow.rowText = text;
         text = text.replaceAll(/\s/g, '');
-        self.currentBubbleRow.characteristic = self.parseCharecteristics(text);
+        self.currentBubbleRow.characteristic = self.parseCharacteristics(text);
         self.currentBubbleRow.multi = self.parseMulti(text);
         self.currentBubbleRow.critInstruction = self.parseNotes(text);
         self.currentBubbleRow.target = self.parseTarget(text);
@@ -2432,7 +2433,7 @@ export class CharManagementFormView extends CharManagementCommonController imple
 
     hideCharDimensionPanel() {
         this.currentBubbleId = -1;
-        this.currentBubbleRecord = null;
+        this.currentBubbleRecord = {};
         this.charDimensionsList = [];
         this.currentBubbleRow = {};
         this.charDimensionPaneVisible = false;
@@ -2886,14 +2887,13 @@ export class CharManagementFormView extends CharManagementCommonController imple
 
     prevPage() {
         this.pageChanging = true;
-        this.reset();
         this.initUi();
         this.loadPage(this.currentPage - 1);
     }
 
     nextPage() {
         this.pageChanging = true;
-        this.reset();
+        
         this.initUi();
         this.loadPage(this.currentPage + 1);
     }
@@ -3697,7 +3697,7 @@ export class CharManagementFormView extends CharManagementCommonController imple
     activateCharDimensionPanel(bubbleElement) {
         this.currentBubbleId = bubbleElement.id;
         this.currentBubbleRecord = this.getBubble(bubbleElement.id, this.domain.bubbleList);
-        if (this.currentBubbleRecord) {
+        if (!isObjectNullOrEmpty(this.currentBubbleRecord)) {
             this.charDimensionsList = JSON.parse(this.currentBubbleRecord.charDimProperties);
             this.currentBubbleRow = (this.charDimensionsList && this.charDimensionsList.length > 0) ?
                 this.charDimensionsList[0] : {};
@@ -4109,7 +4109,7 @@ export class CharManagementFormView extends CharManagementCommonController imple
             }
         });
         this.currentBubbleId = -1;
-        this.currentBubbleRecord = null;
+        this.currentBubbleRecord = {};
         this.dataModified();
         this.stage.update();
     }
