@@ -21,16 +21,13 @@ export class GtMasterComponent extends GtMasterCommonController implements OnIni
     Scope: any;
     segmentScope: any;
     focusId: string;
-    messageDialogBoxService: MessageDialogBoxAngularService;
     gtTypeDomain: any;
     creationDisabled: boolean;
-    gtType: any;
     isFromGtMasterUIConfig: any;
     validData: boolean;
     savedDataWarningMsgs: any[];
     userAcceptedAllWarnings: boolean;
     lookUpUIElementById: any;
-    recalStatusList: any[];
     scope: any;
     processReport: { reportOption: string; showSqlQueryOnReport: boolean; };
     customElementData: any;
@@ -102,38 +99,6 @@ export class GtMasterComponent extends GtMasterCommonController implements OnIni
     ngAfterViewInit(): void {
     }
 
-    sortGtMasterDescription() {
-        this.domain.gtDescriptionList.sort((a, b) => (a.toUpperCase() > b.toUpperCase()) ? 1 : -1);
-        this.assignDescriptionListToGtMaster();
-    }
-
-    assignDescriptionListToGtMaster() {
-        if (!this.domain.gtDescriptionList || this.domain.gtDescriptionList.length == 0) {
-            this.domain.gtMaster.gtDescriptionList = [];
-            this.domain.gtMaster.gtDescriptionList.push(" ");
-        } else {
-            this.domain.gtMaster.gtDescriptionList = lodash.cloneDeep(this.domain.gtDescriptionList);
-        }
-    }
-
-    addToGtMasterDescription(description) {
-        if (description == null || description == "") {
-            return;
-        }
-        let gtMsterDescriptionExistIntheList = (this.domain.gtDescriptionList && this.domain.gtDescriptionList.indexOf(description) != -1) ? true : false;
-        if (!gtMsterDescriptionExistIntheList) {
-            this.domain.gtDescriptionList.push(description);
-        }
-    }
-
-    populateGtMasterDescList() {
-        this.domain.gtDescriptionList = [];
-        this.domain.originalGridData.map((data) => {
-            this.addToGtMasterDescription(data.toolNumDesc);
-        });
-        this.sortGtMasterDescription();
-    }
-
     // watchGtData() {
     //     this.segmentScope.$watch(() => {
     //         return this.userData.gtData.gtype + '#' + this.userData.gtData.stockRoom;
@@ -196,25 +161,6 @@ export class GtMasterComponent extends GtMasterCommonController implements OnIni
     triggerDelete() {
         this.warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
         showModal('#cmWarningDelete');
-    }
-
-    getGtType() {
-        let params = {
-            "gtType":       this.userData.gtData.gtype,
-            "businessUnit": this.userData.businessUnit
-        };
-        return firstValueFrom(this.gtMasterService.getGtType(params))
-            .then(data => {
-                $log.info("getGtType result: ", data);
-                if (data.message) {
-                    let warningMessage = this.getVariMessage(data.message);
-                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                } else {
-                    this.userData.gtData.gtTypeObj = data.gtType;
-                    this.gtType = this.userData.gtData.gtTypeObj;
-                    this.domain.gtType = this.gtType;
-                }
-            });
     }
 
     getAssetClassificationList() {
@@ -965,22 +911,6 @@ export class GtMasterComponent extends GtMasterCommonController implements OnIni
     generateListStatusWithRecalDueDate() {
         this.recalStatusList = [];
         this.recalStatusList = this.domain.assetStatusList.filter(row => row.recalcCalDueChkOutEmp == 'T' || row.recalcCalDueChkOutSup == 'T' || row.recalcCalDueTransOut == 'T').map(ele => ele.gtStatusCode);
-    }
-
-    checkIfSelectedGtMasterHasReadOnlyToolStatus() {
-        let readOnly = false;
-        if (this.recalStatusList && this.recalStatusList.length > 0 && this.userData.gtData && this.domain.currentSelectedRecord && this.userData.gtData.gtPwadmin && this.userData.gtData.gtPwadmin.allowMaintainRecalcStatus == 'F') {
-            if (this.recalStatusList.indexOf(this.domain.currentSelectedRecord.gtStatusCode) > -1) {
-                readOnly = true;
-                if (this.scope) {
-                    // this.scope.$parent.$parent.vm.warningMessage = this.vari[0].YOU_ARE_NOT_ALLOWED_TO_EDIT_WITH_A_RECALCULATE_STATUS;
-                    this.messageDialogBoxService.show(this.getVariMessage("YOU_ARE_NOT_ALLOWED_TO_EDIT_WITH_A_RECALCULATE_STATUS"), this.enums.MESSAGE_DIALOG_BOX.OK);
-                } else {
-                    this.messageDialogBoxService.show(this.getVariMessage("YOU_ARE_NOT_ALLOWED_TO_EDIT_WITH_A_RECALCULATE_STATUS"), this.enums.MESSAGE_DIALOG_BOX.OK);
-                }
-            }
-        }
-        this.domain.isGtMasterRecReadOnly = readOnly;
     }
 
     triggerCopy() {

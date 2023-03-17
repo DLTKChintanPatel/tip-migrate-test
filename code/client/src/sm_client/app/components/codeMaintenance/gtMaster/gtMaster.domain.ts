@@ -1,6 +1,7 @@
 import { Injectable } from "@angular/core";
 import { EventQueueService } from "src/sm_client/app/appEvent/event.queue.service";
-import { QueryBuilderConfig } from "../../tipBasicComponents/query-builder/query-builder.types";
+import { QueryBuilderConfig, QueryBuilderQueryType } from "../../tipBasicComponents/query-builder/query-builder.types";
+import DataSource from "devextreme/data/data_source";
 
 export type GtMasterDomainEventType = "SAVE_DATA" | "CANCEL_DATA" | "CANCEL_DATA" | "DELETE_DATA" | "DELETE_DATA" | "RECORD_CHANGED" | "RECORD_CHANGED" | "GT_MASTER_PRINT_LABELS";
 
@@ -10,7 +11,7 @@ export type GtMasterDomainEventType = "SAVE_DATA" | "CANCEL_DATA" | "CANCEL_DATA
 })
 export class GtMasterDomain extends EventQueueService<GtMasterDomainEventType, any> implements DomainInterface {
     userData: any;
-    mapSource: any[];
+    mapSource: DataSource;
     active: boolean;
     queryData: any[];
     recordEdited: boolean;
@@ -49,6 +50,9 @@ export class GtMasterDomain extends EventQueueService<GtMasterDomainEventType, a
     recordLockStatusMessage: any;
     gtLocations: any;
     queryArg: QueryBuilderConfig;
+    lastQuery: QueryBuilderQueryType;
+    qfQuery: any;
+    viewTransactionListGridData: any;
 
     constructor() {
         super();   
@@ -67,12 +71,10 @@ export class GtMasterDomain extends EventQueueService<GtMasterDomainEventType, a
         return (userData && this.userData && this.userData.businessUnit !== userData.businessUnit)
     }
 
-    clear() {
-        throw new Error("Method not implemented.");
-    }
+    clear() {}
 
     initialize() {
-        this.mapSource = [];
+        this.mapSource = null; //TODO:
         this.active = true;
         this.queryData = [];
         this.recordEdited = false;

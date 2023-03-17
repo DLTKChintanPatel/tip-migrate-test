@@ -2432,6 +2432,9 @@ import { CopyWizardGtmasterRecordsSaveResponseDTO } from './dto/copyWizardGtmast
 import { GtCustomDataGetRequestDTO } from './dto/gtCustomDataGetRequestDTO.model';
 import { GtCustomDataGetResponseDTO } from './dto/gtCustomDataGetResponseDTO.model';
 import { GtCustomDataSaveRequestDTO } from './dto/gtCustomDataSaveRequestDTO.model';
+import { GtMasterHistRequestDTO } from './dto/gtMasterHistRequestDTO.model';
+import { GtMasterHistResponseListDTO } from './dto/gtMasterHistResponseListDTO.model';
+import { GTMasterMassUpdateRequestDTO } from './dto/gTMasterMassUpdateRequestDTO.model';
 
 
 const HTTP = new WeakMap();
@@ -10496,5 +10499,17 @@ export class AngularDataService {
 
     recordLockStatusWithValue(params: RecordLockingRequestDTO) {
         return this.doPut<RecordLockStatusDTO>('recordLockStatusWithValue', params);
+    }
+
+    queryGtMaster(params: QueryRequestDTO) {
+        return this.doPut<GtMasterResponseListDTO>("gt/queryGtMaster", params);
+    }
+    
+    getgtMasterRevisiomHistory(params: GtMasterHistRequestDTO) {
+        return this.doPut<GtMasterHistResponseListDTO>("gt/getGtMasterHist", params);
+    }
+
+    massUpdateGtMaster(params: GTMasterMassUpdateRequestDTO) {
+        return this.doPut<BaseDTO>("massUpdateGtMaster", params);
     }
 }

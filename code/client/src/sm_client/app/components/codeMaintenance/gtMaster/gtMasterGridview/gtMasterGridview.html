@@ -1,33 +1,31 @@
+<!-- ignore-html-conversion -->
 <div class="white-bk">
     <div>
-        <!-- <div class="row">
-            <div class="pull-right">
-                <div dx-check-box='{value: true}' ng-model="vm.domain.activeRecords" ></div><label> {{vm.vari[0].ACTIVE}}</label>
-            </div>
-        </div> -->
         <div id="QueryParentId">
-            <tipquery lang='vm.vari[0]' pagescope='vm'></tipquery>
+            <tip-query-builder 
+                [queryBuilderConfig]="domain.queryArg" 
+                [lang]="vari[0]" 
+                (query)="queryData($event)">
+            </tip-query-builder>
         </div>
         <div style="clear: both;"></div>
     </div>
     <div class="row equal-margin">
         <div class="col-sm-12 col-md-12">
-            <button class="btn btn-md  btn-primary pull-right" ng-attr-title="{{vm.vari[0].MASS_UPDATE}}" ng-disabled="vm.domain.isScreenReadOnly || vm.domain.viewOnly" ng-hide="vm.domain.currentSelectedRecord.rstatus == 'I'" ng-click="vm.openGtMassUpdateModal()">{{ vm.vari[0].MASS_UPDATE }}</button>
+            <button class="btn btn-md  btn-primary pull-right" attr.title="{{vari[0].MASS_UPDATE}}" [disabled]="domain.viewOnly" 
+                [hidden]="domain.currentSelectedRecord.rstatus == 'I'" (click)="openGtMassUpdateModal()">{{ vari[0].MASS_UPDATE }}</button>
         </div>
     </div>
     <div class="row">
         <div class='col-xs-12'>
-            <tipgrid 
-            gridcontainer="vm.gridListContainer" 
-            gridconfig="vm.gridListConfig" 
-            results="vm.domain.originalGridData"
-            lang= "vm.vari[0]"            
-            stategenericname="vm.gridListGenericName"
-            selectedgridlayoutconfig="vm.selectedGridLayoutConfig[vm.gridListContainer]"
-            securitygroups= "vm.securityGroups"
-            savestate="vm.saveGridConfigOkClick"
-            deletestate="vm.onGridConfigDeleteClick"
-            pagescope="vm"></tipgrid>     
+            <tip-grid-angular
+                [gridContainer]="gridListContainer" 
+                [gridConfig]="gridListConfig" 
+                [results]="domain.originalGridData"
+                [stateGenericName]="gridListGenericName"
+                [gridHelper]="gtMasterListGridHelper"
+                [lang]="vari[0]">
+            </tip-grid-angular>
         </div>
     </div>
 
@@ -36,144 +34,145 @@
         <div class="modal-dialog" role="document" style="margin-top: 160px;">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h5 class="modal-title text-center">{{vm.vari[0].MASS_UPDATE_SCREEN}}</h5>
+                    <h5 class="modal-title text-center">{{vari[0].MASS_UPDATE_SCREEN}}</h5>
                 </div>
                 <div class="modal-body">
                     <div class="row">
                         <div class="col-md-8">
                             <div class="col-md-4 col-sm-4">
-                                <label class="pull-right">{{ vm.vari[0].OWINING_CONTRACT }}</label>
+                                <label class="pull-right">{{ vari[0].OWINING_CONTRACT }}</label>
                             </div>
                             <div class="col-md-8 col-sm-8 has-feedback">
-                                <input type="text" class="form-control" maxlength="130"  ng-disabled="vm.owningContractClean == true" ng-model="vm.massUpdateOwningContract" name="none"
-                                autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].OWINING_CONTRACT, 'Owning_Contract', 'ce807e7ebc466908bbff92ece7de2533acfe8a7513d9adafbe0f2e93f1a153d4:0')">
-                                <span ng-click="vm.openContractFind()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback">
+                                <input type="text" class="form-control" maxlength="130"  [disabled]="owningContractClean == true" [(ngModel)]="massUpdateOwningContract" name="none"
+                                    autocomplete="off" (focus)="helpModalListener(vari[0].OWINING_CONTRACT, 'Owning_Contract', 'ce807e7ebc466908bbff92ece7de2533acfe8a7513d9adafbe0f2e93f1a153d4:0')">
+                                <span (click)="openContractFind()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback">
                                     <i class="fa fa-ellipsis-v"></i>
                                 </span>
                             </div>
                         </div>
                         <div class="col-md-4">
-                            <div dx-check-box="{value: false}" ng-disabled="vm.domain.gtType.contractValidate == 'V'" ng-model="vm.owningContractClean"
-                            ng-focus="vm.helpModalListener(vm.vari[0].CLEAR_EXISTING, 'Clear_Existing', 'ce807e7ebc466908bbff92ece7de2533acfe8a7513d9adafbe0f2e93f1a153d4:1')"></div>
-                            <label>{{vm.vari[0].CLEAR_EXISTING}}</label>
+                            <dx-check-box [disabled]="domain.gtType.contractValidate == 'V'" [(ngModel)]="owningContractClean"
+                                (focus)="helpModalListener(vari[0].CLEAR_EXISTING, 'Clear_Existing', 'ce807e7ebc466908bbff92ece7de2533acfe8a7513d9adafbe0f2e93f1a153d4:1')"></dx-check-box>
+                            <label>{{vari[0].CLEAR_EXISTING}}</label>
                         </div>
                     </div>
                     <div class="row">
                         <div class="col-md-8">
                             <div class="col-md-4 col-sm-4">
-                                <label class="pull-right">{{ vm.vari[0].CONTRACT_AUTH_DOCUMENT }}</label>
+                                <label class="pull-right">{{ vari[0].CONTRACT_AUTH_DOCUMENT }}</label>
                             </div>
                             <div class="col-md-8 col-sm-8">
-                                <input type="text" class="form-control" ng-disabled="vm.contractAuthDocClean == true" maxlength="64" ng-model="vm.massUpdateContractAuthDoc" name="none"
-                                autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].CONTRACT_AUTH_DOCUMENT, 'CONTRACT_AUTH_DOCUMENT', 'ce807e7ebc466908bbff92ece7de2533acfe8a7513d9adafbe0f2e93f1a153d4:2')" >
+                                <input type="text" class="form-control" [disabled]="contractAuthDocClean == true" maxlength="64" [(ngModel)]="massUpdateContractAuthDoc" name="none"
+                                    autocomplete="off" (focus)="helpModalListener(vari[0].CONTRACT_AUTH_DOCUMENT, 'CONTRACT_AUTH_DOCUMENT', 'ce807e7ebc466908bbff92ece7de2533acfe8a7513d9adafbe0f2e93f1a153d4:2')" >
                             </div>
                         </div>
                         <div class="col-md-4">
-                            <div dx-check-box="{value: false}" ng-model="vm.contractAuthDocClean"
-                            ng-focus="vm.helpModalListener(vm.vari[0].CLEAR_EXISTING, 'Clear_Existing', 'ce807e7ebc466908bbff92ece7de2533acfe8a7513d9adafbe0f2e93f1a153d4:3')" ></div>
-                            <label>{{vm.vari[0].CLEAR_EXISTING}}</label>
+                            <dx-check-box [(ngModel)]="contractAuthDocClean"
+                                (focus)="helpModalListener(vari[0].CLEAR_EXISTING, 'Clear_Existing', 'ce807e7ebc466908bbff92ece7de2533acfe8a7513d9adafbe0f2e93f1a153d4:3')" ></dx-check-box>
+                            <label>{{vari[0].CLEAR_EXISTING}}</label>
                         </div>
                     </div>
                     <div class="row">
                         <div class="col-md-8">
                             <div class="col-md-4 col-sm-4">
-                                <label class="pull-right">{{ vm.vari[0].DATE_OF_AUTHORIZING_DOCUMENT }}</label>
+                                <label class="pull-right">{{ vari[0].DATE_OF_AUTHORIZING_DOCUMENT }}</label>
                             </div>
                             <div class="col-md-8 col-sm-8">
-                                <input type="date" class="form-control"  ng-disabled="vm.dateAuthDocClean == true" ng-model="vm.massUpdateContractAuthDate"
-                                ng-focus="vm.helpModalListener(vm.vari[0].DATE_OF_AUTHORIZING_DOCUMENT, 'Date_of_Authorizing_Document', 'ce807e7ebc466908bbff92ece7de2533acfe8a7513d9adafbe0f2e93f1a153d4:4')" >
+                                <input type="date" class="form-control"  [disabled]="dateAuthDocClean == true" [(ngModel)]="massUpdateContractAuthDate"
+                                    (focus)="helpModalListener(vari[0].DATE_OF_AUTHORIZING_DOCUMENT, 'Date_of_Authorizing_Document', 'ce807e7ebc466908bbff92ece7de2533acfe8a7513d9adafbe0f2e93f1a153d4:4')" >
                             </div>
                         </div>
                         <div class="col-md-4">
-                            <div dx-check-box="{value: false}" ng-model="vm.dateAuthDocClean"
-                            ng-focus="vm.helpModalListener(vm.vari[0].CLEAR_EXISTING, 'Clear_Existing', 'ce807e7ebc466908bbff92ece7de2533acfe8a7513d9adafbe0f2e93f1a153d4:5')" ></div>
-                            <label>{{vm.vari[0].CLEAR_EXISTING}}</label>
+                            <dx-check-box [(ngModel)]="dateAuthDocClean"
+                                (focus)="helpModalListener(vari[0].CLEAR_EXISTING, 'Clear_Existing', 'ce807e7ebc466908bbff92ece7de2533acfe8a7513d9adafbe0f2e93f1a153d4:5')" ></dx-check-box>
+                            <label>{{vari[0].CLEAR_EXISTING}}</label>
                         </div>
                     </div>
                     <div class="row">
                         <div class="col-md-8">
                             <div class="col-md-4 col-sm-4">
-                                <label class="pull-right">{{ vm.vari[0].CUSTOMER }}</label>
+                                <label class="pull-right">{{ vari[0].CUSTOMER }}</label>
                             </div>
                             <div class="col-md-8 col-sm-8 has-feedback">
-                                <input type="text" class="form-control" maxlength="76" ng-disabled="vm.customerClean == true" ng-model="vm.massUpdateOwningOrganization" name="none"
-                                autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].CUSTOMER, 'Customer', 'ce807e7ebc466908bbff92ece7de2533acfe8a7513d9adafbe0f2e93f1a153d4:6')" >
-                                <span ng-click="vm.openCustomerFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback">
+                                <input type="text" class="form-control" maxlength="76" [disabled]="customerClean == true" [(ngModel)]="massUpdateOwningOrganization" name="none"
+                                    autocomplete="off" (focus)="helpModalListener(vari[0].CUSTOMER, 'Customer', 'ce807e7ebc466908bbff92ece7de2533acfe8a7513d9adafbe0f2e93f1a153d4:6')" >
+                                <span (click)="openCustomerFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback">
                                     <i class="fa fa-ellipsis-v"></i>
                                 </span>
                             </div>
                         </div>
                         <div class="col-md-4">
-                            <div dx-check-box="{value: false}" ng-model="vm.customerClean"
-                            ng-focus="vm.helpModalListener(vm.vari[0].CLEAR_EXISTING, 'Clear_Existing', 'ce807e7ebc466908bbff92ece7de2533acfe8a7513d9adafbe0f2e93f1a153d4:7')" ></div>
-                            <label>{{vm.vari[0].CLEAR_EXISTING}}</label>
+                            <!-- <div dx-check-box="{value: false}" [(ngModel)]="customerClean"></div> -->
+                            <dx-check-box (onValueChanged)="checkBoxToggled($event)" id="readEveryLogin" [(ngModel)]="customerClean"
+                                (focus)="helpModalListener(vari[0].CLEAR_EXISTING, 'Clear_Existing', 'ce807e7ebc466908bbff92ece7de2533acfe8a7513d9adafbe0f2e93f1a153d4:7')" ></dx-check-box>
+                            <label>{{vari[0].CLEAR_EXISTING}}</label>
                         </div>
                     </div>
                     <div class="row">
                         <div class="col-md-8">
                             <div class="col-md-4 col-sm-4">
-                                <label class="pull-right">{{ vm.vari[0].STOCK_ROOM_LOCATION }}</label>
+                                <label class="pull-right">{{ vari[0].STOCK_ROOM_LOCATION }}</label>
                             </div>
                             <div class="col-md-8 col-sm-8 has-feedback">
-                                <input type="text" class="form-control" ng-disabled="vm.stockRoomLocationClean == true" maxlength="8" ng-model="vm.massUpdateLocation" name="none"
-                                autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].STOCK_ROOM_LOCATION, 'Stock_Room_Location', 'ce807e7ebc466908bbff92ece7de2533acfe8a7513d9adafbe0f2e93f1a153d4:8')" >
+                                <input type="text" class="form-control" [disabled]="stockRoomLocationClean == true" maxlength="8" [(ngModel)]="massUpdateLocation" name="none"
+                                    autocomplete="off" (focus)="helpModalListener(vari[0].STOCK_ROOM_LOCATION, 'Stock_Room_Location', 'ce807e7ebc466908bbff92ece7de2533acfe8a7513d9adafbe0f2e93f1a153d4:8')" >
                             </div>
                         </div>
                         <div class="col-md-4">
-                            <div dx-check-box="{value: false}" ng-disabled="vm.domain.gtType.locValidate == 'V'" ng-model="vm.stockRoomLocationClean"
-                            ng-focus="vm.helpModalListener(vm.vari[0].CLEAR_EXISTING, 'Clear_Existing', 'ce807e7ebc466908bbff92ece7de2533acfe8a7513d9adafbe0f2e93f1a153d4:9')" ></div>
-                            <label>{{vm.vari[0].CLEAR_EXISTING}}</label>
+                            <dx-check-box [disabled]="domain.gtType.locValidate == 'V'" [(ngModel)]="stockRoomLocationClean"
+                                (focus)="helpModalListener(vari[0].CLEAR_EXISTING, 'Clear_Existing', 'ce807e7ebc466908bbff92ece7de2533acfe8a7513d9adafbe0f2e93f1a153d4:9')" ></dx-check-box>
+                            <label>{{vari[0].CLEAR_EXISTING}}</label>
                         </div>
                     </div>
                     <div class="row">
                         <div class="col-md-8">
                             <div class="col-md-4 col-sm-4">
-                                <label class="pull-right">{{ vm.vari[0].PART_NUMBER }}</label>
+                                <label class="pull-right">{{ vari[0].PART_NUMBER }}</label>
                             </div>
                             <div class="col-md-8 col-sm-8 has-feedback">
-                                <input type="text" class="form-control" id="partNumberInput" list="partNumberMRUList" maxlength="42" ng-disabled="vm.partNumClean == true" ng-model="vm.massUpdatePartNumber" name="none"
-                                autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].PART_NUMBER, 'Part_Number', 'ce807e7ebc466908bbff92ece7de2533acfe8a7513d9adafbe0f2e93f1a153d4:10')" >
-                                <datalist id="partNumberMRUList" ng-disabled="vm.partNumClean == true">
-                                    <option ng-repeat="partNumberMRUData in vm.partNumberMRUValues" value="{{partNumberMRUData}}"></option>
+                                <input type="text" class="form-control" id="partNumberInput" list="partNumberMRUList" maxlength="42" [disabled]="partNumClean == true" [(ngModel)]="massUpdatePartNumber" name="none"
+                                    autocomplete="off" (focus)="helpModalListener(vari[0].PART_NUMBER, 'Part_Number', 'ce807e7ebc466908bbff92ece7de2533acfe8a7513d9adafbe0f2e93f1a153d4:10')" >
+                                <datalist id="partNumberMRUList">
+                                    <option *ngFor="let partNumberMRUData of partNumberMRUValues" [value]="partNumberMRUData">{{partNumberMRUData}}</option>
                                 </datalist>
                                 <span
-                                    ng-click="vm.openPartNumberFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
+                                    (click)="openPartNumberFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
                                     class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                             </div>
                         </div>
                         <div class="col-md-4">
-                            <div dx-check-box="{value: false}" ng-disabled="vm.domain.gtType.pnValidate" ng-model="vm.partNumClean"
-                            ng-focus="vm.helpModalListener(vm.vari[0].CLEAR_EXISTING, 'Clear_Existing', 'ce807e7ebc466908bbff92ece7de2533acfe8a7513d9adafbe0f2e93f1a153d4:11')" ></div>
-                            <label>{{vm.vari[0].CLEAR_EXISTING}}</label>
+                            <dx-check-box [disabled]="domain.gtType.pnValidate" [(ngModel)]="partNumClean"
+                                (focus)="helpModalListener(vari[0].CLEAR_EXISTING, 'Clear_Existing', 'ce807e7ebc466908bbff92ece7de2533acfe8a7513d9adafbe0f2e93f1a153d4:11')" ></dx-check-box>
+                            <label>{{vari[0].CLEAR_EXISTING}}</label>
                         </div>
                     </div>
                     <div class="row">
                         <div class="col-md-8">
                             <div class="col-md-4 col-sm-4">
-                                <label class="pull-right">{{ vm.vari[0].ASSET_FAMILY }}</label>
+                                <label class="pull-right">{{ vari[0].ASSET_FAMILY }}</label>
                             </div>
                             <div class="col-md-8 col-sm-8 has-feedback">
-                                <input type="text" class="form-control" maxlength="42" ng-disabled="vm.assetFamilyClean == true" ng-model="vm.massUpdateAssetFamily" name="none"
-                                autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].ASSET_FAMILY, 'ASSET_FAMILY', 'ce807e7ebc466908bbff92ece7de2533acfe8a7513d9adafbe0f2e93f1a153d4:12')" >
-                                <span ng-click="vm.openAssetFamilyFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback">
+                                <input type="text" class="form-control" maxlength="42" [disabled]="assetFamilyClean == true" [(ngModel)]="massUpdateAssetFamily" name="none"
+                                    autocomplete="off" (focus)="helpModalListener(vari[0].ASSET_FAMILY, 'ASSET_FAMILY', 'ce807e7ebc466908bbff92ece7de2533acfe8a7513d9adafbe0f2e93f1a153d4:12')" >
+                                <span (click)="openAssetFamilyFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback">
                                     <i class="fa fa-ellipsis-v"></i>
                                 </span>
                             </div>
                         </div>
                         <div class="col-md-4">
-                            <div dx-check-box="{value: false}" ng-disabled="vm.domain.gtType.toolFamilyValidate" ng-model="vm.assetFamilyClean"
-                            ng-focus="vm.helpModalListener(vm.vari[0].CLEAR_EXISTING, 'Clear_Existing', 'ce807e7ebc466908bbff92ece7de2533acfe8a7513d9adafbe0f2e93f1a153d4:13')" ></div>
-                            <label>{{vm.vari[0].CLEAR_EXISTING}}</label>
+                            <dx-check-box [disabled]="domain.gtType.toolFamilyValidate" [(ngModel)]="assetFamilyClean"
+                                (focus)="helpModalListener(vari[0].CLEAR_EXISTING, 'Clear_Existing', 'ce807e7ebc466908bbff92ece7de2533acfe8a7513d9adafbe0f2e93f1a153d4:13')" ></dx-check-box>
+                            <label>{{vari[0].CLEAR_EXISTING}}</label>
                         </div>
                     </div>
                 </div>
                 <div class="modal-footer">
-                    <button type="button" class="btn btn-default" data-dismiss="modal" ng-attr-title="{{vm.vari[0].CANCEL}}">
-                        <div class="fixed-length" style="width: 60px;">{{vm.vari[0].CANCEL}}</div>
+                    <button type="button" class="btn btn-default" data-dismiss="modal" attr.title="{{vari[0].CANCEL}}">
+                        <div class="fixed-length" style="width: 60px;">{{vari[0].CANCEL}}</div>
                     </button>
-                    <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK}}"
-                        ng-click="vm.massUpdateClickOk()">
-                        <div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK}}</div>
+                    <button type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK}}"
+                        (click)="massUpdateClickOk()">
+                        <div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div>
                     </button>
                 </div>
             </div>
@@ -183,25 +182,36 @@
 </div>
 
 <!-- Pivot Grid Modal -->
-<tippivotgrid
-    pivotgridcontainer="vm.pivotGridConfig.pivotgridcontainer"
-    stategenericname="vm.pivotGridConfig.stategenericname"
-    pivotgridconfig="vm.pivotGridConfig.gridConfig"
-    pivotchartconfig="vm.pivotGridConfig.chartConfig"
-    pivotgridfieldchooser="vm.pivotGridConfig.fieldChooserOptions"
-    securitygroups= "vm.securityGroups"
-    savestate="vm.saveGridConfigOkClick"
-    savepivotconfig="vm.pivotGridConfig.savePivConfig"
-    deletestate="vm.onGridConfigDeleteClick"
-    deletepivotconfig="vm.pivotGridConfig.deletePivConfig"
-    selectedgridlayoutconfig="vm.selectedGridLayoutConfig[vm.pivotGridConfig.pivotgridcontainer]"
-    gridlayoutselect="vm.pivotGridConfig.gridLayoutSelectConfig"
-    lang= "vm.vari[0]"
+<!-- <tippivotgrid
+    pivotgridcontainer="pivotGridConfig.pivotgridcontainer"
+    stategenericname="pivotGridConfig.stategenericname"
+    pivotgridconfig="pivotGridConfig.gridConfig"
+    pivotchartconfig="pivotGridConfig.chartConfig"
+    pivotgridfieldchooser="pivotGridConfig.fieldChooserOptions"
+    securitygroups= "securityGroups"
+    savestate="saveGridConfigOkClick"
+    savepivotconfig="pivotGridConfig.savePivConfig"
+    deletestate="onGridConfigDeleteClick"
+    deletepivotconfig="pivotGridConfig.deletePivConfig"
+    selectedgridlayoutconfig="selectedGridLayoutConfig[pivotGridConfig.pivotgridcontainer]"
+    gridlayoutselect="pivotGridConfig.gridLayoutSelectConfig"
+    lang= "vari[0]"
     pagescope= "vm"
-    ng-if= "vm.findFormLoaded.pivotGrid && vm.loadPivotGrid">
-</tippivotgrid>
+    ng-if= "findFormLoaded.pivotGrid && loadPivotGrid">
+</tippivotgrid> -->
 
-<tipcontractfindform lang="vm.vari[0]" ng-if="vm.findFormLoaded.contractFindForm" pagescope="vm"></tipcontractfindform>
-<tipcustomerfindform lang="vm.vari[0]" ng-if="vm.findFormLoaded.customerFindForm" pagescope="vm" style="z-index: 1070;"></tipcustomerfindform>
-<tippartnumberfindform lang="vm.vari[0]" ng-if="vm.findFormLoaded.partNumberFindForm" pagescope="vm" ></tippartnumberfindform>
-<tipassetfamilyfindform lang="vm.vari[0]" ng-if="vm.findFormLoaded.assetFamilyFindForm" pagescope="vm" style="z-index: 1070;"></tipassetfamilyfindform>
+
+<!-- Pivot Grid Modal -->
+<tip-pivot-grid
+    [pivotGridContainer]="pivotGridContainer"
+    [stateGenericName]="pivotGridGenericName"
+    [pivotGridConfig]="pivotGridConfig"
+    [results]="pivotDataSource"
+    [pivotGridHelper]="pivotGridHelper"
+    [lang]="vari[0]">
+</tip-pivot-grid>
+
+<tip-contract-find-form [lang]="vari[0]" *ngIf="contractFindForm.componentLoaded"></tip-contract-find-form>
+<tip-customer-find-form [lang]="vari[0]" *ngIf="customerFindForm.componentLoaded"></tip-customer-find-form>
+<tip-part-number-find-form [lang]="vari[0]" *ngIf="partNumberFindForm.componentLoaded"  ></tip-part-number-find-form>
+<tip-asset-family-find-form [lang]="vari[0]" *ngIf="assetFamilyFindForm.componentLoaded"></tip-asset-family-find-form>

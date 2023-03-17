@@ -1385,6 +1385,13 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   FME_TASK_PLAN_GRID_GENERIC_NAME = 'fmeTaskPlanGridGenericName',
   FME_TASK_PLAN_RECORDS_FOR_CA_GRID_CONTAINER = 'fmeTaskPlanRecordsForCaGridContainer',
   FME_TASK_PLAN_RECORDS_FOR_CA_GRID_GENERIC_NAME = 'fmeTaskPlanRecordsForCaGridGenericName',
+
+  // GT grids
+  GT_MASTER_LIST_GRID_CONTAINER = 'gtMasterListGridContainer',
+  GT_MASTER_LIST_GENERIC_NAME = 'gtMasterList',
+
+  GT_MASTER_LIST_PIVOT_CONTAINER = 'gtMasterListPivotContainer',
+  GT_MASTER_LIST_PIVOT_GENERIC_NAME = 'gtMasterListPivotGenericName',
 }
 
 export enum FIND_FORM_USE_CASES {
