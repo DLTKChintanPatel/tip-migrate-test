@@ -2436,6 +2436,8 @@ import { SerialAssignGetRequestDTO } from './dto/serialAssignGetRequestDTO.model
 import { SerialAssignGetResponseDTO } from './dto/serialAssignGetResponseDTO.model';
 import { CharManagementCompleteResponseDTO } from './dto/charManagementCompleteResponseDTO.model';
 import { CharManagementDrawingUploadRequestDTO } from './dto/charManagementDrawingUploadRequestDTO.model';
+import { FaiDTO } from './dto/faiDTO.model';
+import { FaiListDTO } from './dto/faiListDTO.model';
 
 
 const HTTP = new WeakMap();
@@ -10527,5 +10529,16 @@ export class AngularDataService {
         return this.uploadFileMultipart<BaseDTO>('uploadCharManagementDrawing', file, additionalAttributes);
     }
 
+    deleteFirstReceipt(params: FaiDTO) {
+        return this.doPut<FaiDTO>('fai/deleteFirstReceipt', params);
+    }
+    
+    queryFai(params: FaiDTO) {
+        return this.doPut<FaiListDTO>('fai/queryFai', params);
+    }
+
+    saveFirstReceipt(params: FaiDTO) {
+        return this.doPut<FaiDTO>('fai/saveFirstReceipt', params);
+    }
 }
 

@@ -127,6 +127,7 @@ import { RiMaintenanceModule } from "./riMaintenance/riMaintenance.module";
 import { CheckOutTransactionModule } from "./gageAndTool/process/transactions/checkOutTransaction/checkOutTransaction.module";
 import { RskTypeModule } from "./riskManagement/rskAdministration/rskModuleSetup/rskType/rskType.module";
 import { SerialAssignModule } from "./serialAssign/serialAssign.module";
+import { FaiModule } from "./fai/fai.module";
 
 @NgModule({
   imports: [
@@ -251,6 +252,7 @@ import { SerialAssignModule } from "./serialAssign/serialAssign.module";
     CommonCalibrationModule,
     IpInspectModule,
 CharManagementModule,
+    FaiModule,
     FailureModeEffectsModule,
     ItemMasterModule,
     RiCommonCriteriaModule,
