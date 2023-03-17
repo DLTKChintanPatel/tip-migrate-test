@@ -2206,8 +2206,6 @@ export class CharManagementFormView extends CharManagementCommonController imple
             }
         };
         $('#charBody').append(html);
-        // ********************* check it works or not*************************
-        //$('#' + html.id).children().prop('readonly', !this.charDimEnabled);
     }
 
     replaceSpanTags(text) {
@@ -3247,7 +3245,6 @@ export class CharManagementFormView extends CharManagementCommonController imple
     }
 
     saveVisibleAttachment(bubbleLocation, moduleType) {
-        return Promise.resolve();
         let x = Math.max((bubbleLocation.x + bubbleLocation.width / 2) - 0.5 * this.attachmentSize * this.scale, 0);
         let y = Math.max((bubbleLocation.y + bubbleLocation.height / 2) - 0.5 * this.attachmentSize * this.scale, 0);
         let bufferCanvas = this.cropInBufferCanvas(x, y, this.attachmentSize * this.scale, this.attachmentSize * this.scale, this.originalCanvas);
@@ -3991,7 +3988,7 @@ export class CharManagementFormView extends CharManagementCommonController imple
                 e.component.selectRows([this.partNumberHeaderInfo.partNumberList[0]],false);
             }
         };
-        // *****************************************check double click works or not****************************
+        
         gridConfig.onCellClick = (e) => {
             if (e.rowType === "data") {
                 this.mapToSelectedHeaderPartNumber();

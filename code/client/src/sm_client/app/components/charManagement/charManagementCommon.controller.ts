@@ -294,16 +294,14 @@ export class CharManagementCommonController extends BaseComponentController {
                                     "fileName":         data.charManagement.fileName,
                                     "businessUnit":     self.userData.businessUnit
                                 };
-                                // self.charManagementService.updateCharManagementDrawing(self.domain.fileRef, uploadParams) // using dataService to enable the loading screen
-                                //     .subscribe(response => {
-                                //         if (response.message) {
-                                //             self.showWarningMessage(response.message);
-                                //         }
-                                //         self.saveDataCompleted(data.charManagement, data.partNumberRelList);
-                                //         self.domain.fileRef = null;
-                                //     });
-                                self.saveDataCompleted(data.charManagement, data.partNumberRelList);
-                                self.domain.fileRef = null;
+                                self.charManagementService.updateCharManagementDrawing(self.domain.fileRef, uploadParams) // using dataService to enable the loading screen
+                                    .subscribe(response => {
+                                        if (response.message) {
+                                            self.showWarningMessage(response.message);
+                                        }
+                                        self.saveDataCompleted(data.charManagement, data.partNumberRelList);
+                                        self.domain.fileRef = null;
+                                    });
                             } else {
                                 self.saveDataCompleted(data.charManagement, data.partNumberRelList);
                             }
