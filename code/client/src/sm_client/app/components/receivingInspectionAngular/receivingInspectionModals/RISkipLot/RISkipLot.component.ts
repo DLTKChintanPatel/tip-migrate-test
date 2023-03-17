@@ -1,17 +1,12 @@
 // LINT_TAG 3A1CF03D6BFB0835D97028CEA562B2628ED63BA02A75467439B89668400ADA
 'use strict';
 import $log from 'hlog';
-import ReceivingInspectionController from '../../receivingInspection.controller';
-import { openRITraceabilityModal } from '../RITraceability/RITraceability.controller';
-//
-import BaseComponentController from '../../../baseComponent.controller';
-import { AfterViewInit, Component, ElementRef, EventEmitter, Input, OnDestroy, OnInit, Output, ViewChild } from '@angular/core';
+import { AfterViewInit, Component, ElementRef, Input, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { ReceivingInspectionCommonController } from '../../receivingInspectionCommonController';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { ReceivingInspectionDomain } from '../../receivingInspection.domain';
 import { ReceivingInspectionService } from '../../receivingInspection.service';
 import { NotificationService } from 'src/sm_client/app/common/notification/notification.svc';
-import { MessageDialogBoxAngular } from '../../../messageDialogBoxAngular/messageDialogBoxAngular.component';
 import { MessageDialogBoxAngularService } from '../../../messageDialogBoxAngular/messageDialogBoxAngular.service';
 import { TipAttachmentSettings } from '../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
@@ -24,10 +19,8 @@ import lodash from 'lodash';
 import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { TipInfoDrilldownComponent } from '../../../common/tipInfoDrilldown/tipInfoDrilldown.component';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
-import { RiTransactDTO } from 'src/sm_client/app/common/dataservice/dto/riTransactDTO.model';
 import { RITransactListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/rITransactListRequestDTO.model';
 import { RITraceability } from '../RITraceability/RITraceability.component';
-
 
 @Component({
     selector: 'ri-skip-lot-modal',
@@ -57,9 +50,8 @@ export class RISkipLot extends ReceivingInspectionCommonController implements On
 
     constructor(public domain: ReceivingInspectionDomain,  
         public receivingInspectionService: ReceivingInspectionService, public notificationService: NotificationService, public tipSharedService: TipSharedService) {
-		super('RISkipLot', receivingInspectionService, domain, notificationService, tipSharedService, true);
-
-        this.receivingInspectionService = receivingInspectionService;
+		super('RISkipLot', receivingInspectionService, domain, notificationService, tipSharedService, false);
+        
         this.messageDialogBoxService = tipSharedService.messageDialogBoxAngularService;
     }
 
@@ -78,7 +70,7 @@ export class RISkipLot extends ReceivingInspectionCommonController implements On
 
         this.misc = {};
         this.misc.labelPrint = false;
-        
+
         this.subscribeToEventQueueService(this.domain, 'RECEIVING_INSPECTION_SKIPLOT_LAYOUT', () => {
             this.getDefaultUIConfig();
             this.assignUILayoutDataSources(this.criticalView);

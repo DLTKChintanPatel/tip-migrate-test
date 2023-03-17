@@ -1,7 +1,6 @@
 import { CommonModule } from "@angular/common";
 import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
-import { GridModule } from "../../../tipBasicComponents/grid/grid.module";
 import { RISkipLot } from "./RISkipLot.component";
 import { TipQaUiModule } from "../../../tipBasicComponents/tip-qa-ui/tip-qa-ui.module";
 import { TipUiSortableModule } from "../../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.module";
@@ -12,7 +11,6 @@ import { RITraceabilityModule } from "../RITraceability/RITraceability.module";
   imports: [
     CommonModule,
     FormsModule,
-    GridModule,
     TipQaUiModule,
     TipUiSortableModule,
     TipAttachmentBarModule,
