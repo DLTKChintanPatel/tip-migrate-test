@@ -1255,9 +1255,25 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
     DUPLICATE_INVENTORY_FOR_TC_LOWER_GRID_CONTAINER = "duplicateInventoryForTcLowerGridContainer",
     DUPLICATE_INVENTORY_FOR_TC_LOWER_GRID_GENERIC_NAME = "duplicateInventoryForTcLowerGridGenericName",
 
+  // Events List grid
+  EVENTS_LIST_GRID_CONTAINER = "eventsListGridContainer",
+  EVENTS_LIST_GENERIC_NAME = "eventsListGenericName",
 
+  // Events Audit List grid
+  EVENTS_AUDIT_LIST_GRID_CONTAINER = "eventsAuditListGridContainer",
+  EVENTS_AUDIT_LIST_GENERIC_NAME = "eventsAuditListGenericName",
 
+  // Event Part Number Relation List grid
+  EVENT_PART_NUMBER_REL_LIST_GRID_CONTAINER = "eventPartNumberRelListGridContainer",
+  EVENT_PART_NUMBER_REL_LIST_GENERIC_NAME = "eventPartNumberRelListGenericName",
 
+  // Event Segment Relation List grid
+  EVENT_SEGMENT_REL_LIST_GRID_CONTAINER = "eventSegmentRelListGridContainer",
+  EVENT_SEGMENT_REL_LIST_GENERIC_NAME = "eventSegmentRelListGenericName",
+
+  // Event Segment Relation Related Part Number List grid
+  EVENT_SEGMENT_REL_PARTS_LIST_GRID_CONTAINER = "eventSegmentRelPartsListGridContainer",
+  EVENT_SEGMENT_REL_PARTS_LIST_GENERIC_NAME = "eventSegmentRelPartsListGenericName",
 
   // FME Grid List
   FME_TYPE_LIST_GRID_CONTAINER = "fmeTypeListGridContainer",
@@ -1340,7 +1356,7 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   GT_TYPE_LIST_GRID_GENERIC_NAME = "gtTypeListGridGenericName",
   GT_TYPE_HISTORY_LIST_GRID_CONTAINER = "gtTypeHistoryListGridContainer",
   GT_TYPE_HISTORY_LIST_GRID_GENERIC_NAME = "gtTypeHistoryListGridGenericName",
-  
+
    // GT -> Transaction In (Tree List)
   GT_IN_FROM_CUSTOMER_TREE_LIST_CONTAINER = "gtInFromCustomerTreeListContainer",
   GT_IN_FROM_SUPPLIER_TREE_LIST_CONTAINER = "gtInFromSupplierTreeListContainer",

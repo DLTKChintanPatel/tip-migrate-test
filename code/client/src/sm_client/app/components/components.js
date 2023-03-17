@@ -152,7 +152,7 @@ import fmeEscalation from './failureModeEffects/fmeAdministration/fmeGeneral/fme
 // import failureMode from './codeMaintenance/failureMode/failureMode';
 //import changeManagement from './changeManagement/changeManagement';
 //import cmReports from './changeManagement/cmReports/cmReports';
-import events from './codeMaintenance/events/events';
+//import events from './codeMaintenance/events/events.module';
 import logEvents from './logEvents/logEvents';
 //import consumableTransaction from './gageAndTool/process/transactions/consumableTransaction/consumableTransaction';
 //import reorderPoint from './codeMaintenance/reorderPoint/reorderPoint';
@@ -319,7 +319,7 @@ export default angular.module('app.components', [
     // preventionControl.name,
     // failureMode.name,
     //changeManagement.name,
-    events.name,
+    //events.name,
     dmViewer.name,
     logEvents.name,
     //cmReports.name,

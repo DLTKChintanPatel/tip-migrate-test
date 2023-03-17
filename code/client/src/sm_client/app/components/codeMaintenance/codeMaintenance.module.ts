@@ -125,6 +125,7 @@ import { AssetRepairModule } from './assetRepair/assetRepair.module';
 import { CustomerMasterModule } from "./customerMaster/customerMaster.module";
 import { PartGroupModule } from "./partGroup/partGroup.module";
 import { SpecificInstructionModule } from "./specificInstruction/specificInstruction.module";
+import {EventsModule} from "./events/events.module";
 
 @NgModule({
   imports: [
@@ -250,6 +251,7 @@ import { SpecificInstructionModule } from "./specificInstruction/specificInstruc
     SampleMethodToSampleSizeModule,
     ProgramToNotificationRelationModule,
     AssetRepairModule,
+    EventsModule,
     CustomerMasterModule,
     PartGroupModule,
     SpecificInstructionModule
