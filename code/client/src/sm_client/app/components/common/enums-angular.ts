@@ -1395,6 +1395,10 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
 
     // char management part num/part rev grid
     PART_NUM_PART_REV_CONTAINER = "charMangCritPartNumPartRevGridContainer",
+
+    // Program To Ncr Approval Relation
+    PROGRAM_TO_NCR_APPROVAL_RELATION_GRID_CONTAINER = "programToNcrApprovalRelationListGridContainer",
+    PROGRAM_TO_NCR_APPROVAL_RELATION_GRID_GENERIC_NAME = "programToNcrApprovalRelationListGridGenericName",
 }
 
 export enum FIND_FORM_USE_CASES {

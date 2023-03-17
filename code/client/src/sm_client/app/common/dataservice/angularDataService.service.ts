@@ -2436,6 +2436,7 @@ import { SerialAssignGetRequestDTO } from './dto/serialAssignGetRequestDTO.model
 import { SerialAssignGetResponseDTO } from './dto/serialAssignGetResponseDTO.model';
 import { CharManagementCompleteResponseDTO } from './dto/charManagementCompleteResponseDTO.model';
 import { CharManagementDrawingUploadRequestDTO } from './dto/charManagementDrawingUploadRequestDTO.model';
+import { ProgramNcrApprovalDataResponseDTO } from './dto/programNcrApprovalDataResponseDTO.model';
 
 
 const HTTP = new WeakMap();
@@ -4991,7 +4992,8 @@ export class AngularDataService {
     deleteProcessToDefectCode(params: ProcessDefectRelDeleteRequestDTO) {
         return this.doPut<ProcessDefectDataResponseDTO>('ncGeneral/deleteProcessToDefectCode', params);
     }
-  getNCProgramList(params: ProgramListRequestDTO) {
+
+    getNCProgramList(params: ProgramListRequestDTO) {
         return this.doPut<ProgramListResponseDTO>('ncGeneral/getProgramList', params);
     }
 
@@ -10527,5 +10529,8 @@ export class AngularDataService {
         return this.uploadFileMultipart<BaseDTO>('uploadCharManagementDrawing', file, additionalAttributes);
     }
 
+    getProgramNcrApprovalData(params: ProgramListRequestDTO) {
+        return this.doPut<ProgramNcrApprovalDataResponseDTO>('ncGeneral/getProgramNcrApprovalData', params);
+    }
 }
 

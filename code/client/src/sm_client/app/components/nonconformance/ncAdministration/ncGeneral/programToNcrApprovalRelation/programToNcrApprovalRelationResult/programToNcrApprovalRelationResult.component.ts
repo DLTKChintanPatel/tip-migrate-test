@@ -1,49 +1,66 @@
-// LINT_TAG C3DDFA0A9FC0B6AF98552FFCECEFA32A7140DC25AC7474CC9522E99EF7B269ED
-'use strict';
+// LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
+import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { UIRouter } from '@uirouter/angular';
+import { ProgramToNcrApprovalRelationResultService } from './programToNcrApprovalRelationResult.service';
+import { ProgramToNcrApprovalRelationDomain } from '../programToNcrApprovalRelation.domain';
 import $log from 'hlog';
-import programToNcrApprovalRelationController from '../programToNcrApprovalRelation.controller';
-import { openLoginIdFindForm } from '../../../../../common/loginIdFindForm/loginIdFindForm.controller';
-import GridController from '../../../../../grid/grid.controller';
-import { gridGetSelectedRowKeys, getGridInstance, gridDoubleClick, getQueryConfig, getToolBarConfig, initGridStateStoring } from '../../../../../grid/grid.controller';
+import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
+import DataService from 'src/sm_client/app/common/dataservice/dataService';
+import BaseComponentController, { CleanUpEvents, StateTransitionInfo } from 'src/sm_client/app/components/baseComponent.controller';
+import { GenericCodeMaintenanceFormViewComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
+import { MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
+import { LoginIdFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
+import { MessageDialogBoxAngularService } from 'src/sm_client/app/components/messageDialogBoxAngular/messageDialogBoxAngular.service';
+import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 
-class programToNcrApprovalRelationResultController extends programToNcrApprovalRelationController {
-    constructor(programToNcrApprovalRelationResultService, dataService, $state, programtoncrapprovalrelationdomain, $stateParams, $q, $scope, $compile, $timeout, messageDialogBoxService) {
-        super('programToNcrApprovalRelationResult', dataService, programtoncrapprovalrelationdomain, programToNcrApprovalRelationResultService, $state, $stateParams, $q, $scope, $timeout);
-        // super.activate();
-        this.dataService = dataService;
-        this.scope = $scope;
-        this.$compile = $compile;
-        this.timeout = $timeout;
-        this.domain = programtoncrapprovalrelationdomain;
+
+@Component({
+    selector: 'program-to-ncr-approval-relation-form-view',
+    templateUrl: './programToNcrApprovalRelationResult.html'
+})
+export class ProgramToNcrApprovalRelationResult extends BaseComponentController implements OnInit, OnDestroy {
+    programToNcrApprovalRelationResultService: ProgramToNcrApprovalRelationResultService;
+    dataService: DataService;
+    domain: ProgramToNcrApprovalRelationDomain;
+    messageDialogBoxService: MessageDialogBoxAngularService;
+    uiRouter: UIRouter;
+    newProgramToNcrApprovalRelationRecord: any;
+    record: any;
+    vari: any[];
+    readOnly: boolean;
+    loginIdFindFormComponent = new LazyLoadedChildHelper<LoginIdFindFormComponent>();
+    programToNcrApprovalRelationGridData: any;
+    selectedRelationIndex: number;
+    selectedRelation: any;
+    relationDataEdited: boolean;
+    relationNewRecord: boolean;
+    disableDeleteButton: boolean;
+    multiSelectLoginIdFindForm: boolean;
+    newRec: number;
+    continueModel: any[];
+    gridDataCopyBeforeInserting: any[];
+    oldRecord: {};
+    selectedRelationCopy: any;
+    LocationGridkey: any;
+    @ViewChild(LoginIdFindFormComponent) set loginIdFindFormInit(element: LoginIdFindFormComponent) {
+        this.loginIdFindFormComponent.componentSetter(element);
+    }
+    @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
+
+    constructor(programToNcrApprovalRelationResultService: ProgramToNcrApprovalRelationResultService,
+            programToNcrApprovalRelationDomain: ProgramToNcrApprovalRelationDomain, tipSharedService: TipSharedService) {
+        super("programToNcrApprovalRelationResult", tipSharedService.dataService, tipSharedService.uiRouter, programToNcrApprovalRelationDomain, tipSharedService);
+
         this.programToNcrApprovalRelationResultService = programToNcrApprovalRelationResultService;
-        this.messageDialogBoxService = messageDialogBoxService;
-        this.userData = this.dataService.getUser().getUserData();
+        this.domain = programToNcrApprovalRelationDomain;
+        this.dataService = tipSharedService.dataService;
+        this.messageDialogBoxService = tipSharedService.messageDialogBoxAngularService;
+        this.record = {};
+    }
 
-        this.programToNcrApprovalRelationGridData = [];
-        this.gridDataCopyBeforeInserting = [];
-        this.oldRecord = {};
-        this.gridListContainer = 'gridListContainer';
-        this.gridListConfig = this.getListGridConfigs();
-
-        // TWJ- 360
-        // if (this.domain.programCodeNcrApprovalData && this.domain.programCodeNcrApprovalData.length > 0) {
-        //     this.programToNcrApprovalRelationGridData = this.domain.programCodeNcrApprovalData;
-        // }
-        if ( this.domain.selectedProgram ) {
-            this.loadProgramToNcrApprovalData();
-        }
-
-        this.relationDataEdited = false;
-        this.relationNewRecord = false;
-        this.disableDeleteButton = false;
-        this.multiSelectLoginIdFindForm = false;
-        this.newRec = 0;
-        this.continueModel = [];
-
-        if (!this.vari) {
-            this.initLanguage($timeout);
-        }
-
+    ngOnInit(): void {
+        super.onInit();
         var self = this;
         $scope.$on('PROGRAM_CODE_CHANGED', function (event, arg) {
             self.programToNcrApprovalRelationGridData = self.domain.programCodeNcrApprovalData;
@@ -56,27 +73,31 @@ class programToNcrApprovalRelationResultController extends programToNcrApprovalR
             self.relationDataEdited = false;
         });
 
-        $scope.$on('$stateChangeStart', function (event, toState, toParams, fromState, fromParams) {
-            if (self.relationDataEdited) {
-                event.preventDefault();
-                self.warningMessage = self.vari[0].SAVE_DATA_WARNING;
-                angular.element('#programToNcrApprovalRelWarningModal').modal('show');
-            }
-        });
+        if ( this.domain.selectedProgram ) {
+            this.loadProgramToNcrApprovalData();
+        }
 
-        $scope.$on('tip:logout', () => {
-            $log.info("programToNcrApprovalRelationResult tip:logout");
-            self.removeOrAddListeners(false);
-            var doLogout = self.cleanup("tip:logout");
-            if (angular.isUndefined(doLogout)) {
-                doLogout = true;
-            }
-            if (doLogout) {
-                self.logout(true);
-            } else {
-                self.springlogout();
-            }
-        });
+        this.relationDataEdited = false;
+        this.relationNewRecord = false;
+        this.disableDeleteButton = false;
+        this.multiSelectLoginIdFindForm = false;
+        this.newRec = 0;
+        this.continueModel = [];
+        this.programToNcrApprovalRelationGridData = [];
+        this.gridDataCopyBeforeInserting = [];
+        this.oldRecord = {};
+    }
+    gridListContainer(gridListContainer: any) {
+        throw new Error('Method not implemented.');
+    }
+
+    ngOnDestroy(): void {
+        super.onDestroy();
+    }
+
+    validationCheck(): boolean {
+        // Add your validations here
+        return false;
     }
 
     loadProgramToNcrApprovalData() {
@@ -336,6 +357,12 @@ class programToNcrApprovalRelationResultController extends programToNcrApprovalR
 
         return gridConfig;
     }
+    $compile(arg0: string) {
+        throw new Error('Method not implemented.');
+    }
+    scope(scope: any): any {
+        throw new Error('Method not implemented.');
+    }
 
     //Find Form Start
     openGridloginIdFindForm(index) {
@@ -461,12 +488,55 @@ class programToNcrApprovalRelationResultController extends programToNcrApprovalR
             });
         }
     }
+    timeout(selectedRelationIndex: any, gridListContainer: any, arg2: string, timeout: any) {
+        throw new Error('Method not implemented.');
+    }
 
     getCurrentDate() {
         let currentDate = new Date();
         currentDate = this.dateToFrmtDate(currentDate);
         return currentDate;
     }
-}
+    dateToFrmtDate(currentDate: Date): Date {
+        throw new Error('Method not implemented.');
+    }
 
-export default programToNcrApprovalRelationResultController;
+
+    cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean  {
+        $log.info("cleanup eventType =" + eventType);
+        switch (eventType) {
+            case "stateChange":
+                super.cleanup()
+                $log.info("goingtostate=", transitionInfo.goingToState);
+                if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
+                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
+                    return false;
+                }
+                break;
+            case "unloadHandler":
+            case "tip:logout":
+                super.cleanup(eventType);
+                break;
+        }
+        return true;
+    }
+
+    recordChanged(record: any) {
+        this.record = record;
+        this.readOnly = this.domain.isViewOnly() || (objectIsEmpty(record) && !this.domain.isNewRecord());
+    }
+
+    openLoginIdForm() {
+        this.loginIdFindFormComponent.loadComponent()
+        .then(component => {
+            component.showFindForm();
+        });
+    }
+
+    loginIdFindFormGridClickOK(selectedRowsData) {
+        if (selectedRowsData && selectedRowsData.length > 0) {
+            this.record.whoModified = selectedRowsData[0].loginId;
+        }
+    }
+}
