@@ -1,5 +1,4 @@
 import { AfterViewInit, OnInit, OnDestroy, Component, ViewChild, ViewChildren, QueryList } from "@angular/core";
-import angular from "angular";
 import { GridComponent } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { dateToFrmtDate } from "src/sm_client/app/utils/dateUtils";
@@ -206,22 +205,32 @@ export class MaintainenceComponent extends BusinessUnitLaborDataSyncCommonContro
         };
 
         gridConfig.onCellClick = ( e ) => {
-            if (this.editedGridRows[agent] != null) {
-                
-                if (this.editedGridRows[agent] !== e.rowIndex) {
-                    e.component.selectRowsByIndexes( this.editedGridRows[agent] );
+            if (this.editedGridRows.get(agent) != null) {
+                let index = this.editedGridRows.get(agent)
+                if (index !== e.rowIndex) {
+                    e.component.selectRowsByIndexes([index]);
                     let message = this.vari[0].PLEASE_SAVE_OR_CANCEL_ROW_CHANGES_FOR_HOST_RECORD;
                     this.tipSharedService.messageDialogBoxAngularService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    return;
                 }
+            } else {
+              if(e.column.dataField) {
+                e.component.selectRowsByIndexes([e.rowIndex]);
+              }   
             }
+          
         };
 
+    
         gridConfig.onEditingStart = ( e ) => {
             $log.info( 'onEditingStart', e );
             let index = this.agentMaintenanceGrid[agent].indexOf(e.data);
-            if (this.editedGridRows[agent] != null && this.editedGridRows[agent] != index) {
+            let editedIndex = this.editedGridRows.get(agent);
+            if (editedIndex != null && editedIndex != index) {
                 e.cancel = true;
-                e.component.selectRowsByIndexes( this.editedGridRows[agent] );
+                e.component.selectRowsByIndexes( [editedIndex] );
+            } else if(editedIndex == null) {
+                e.component.selectRows([e.data], false);
             }
         };
 
@@ -445,7 +454,7 @@ export class MaintainenceComponent extends BusinessUnitLaborDataSyncCommonContro
                 draggingIndex = draggingRowKey;
                 targetIndex = targetRowKey;
                 var draggingDirection = (targetColumn.visibleIndex < dragginColumn.visibleIndex) ? 1 : -1;
-                var moveTo = angular.copy(visibleColumns[targetColumn.visibleIndex]);
+                var moveTo = lodash.cloneDeep(visibleColumns[targetColumn.visibleIndex]);
                 for (var dataIndex = 0; dataIndex < visibleColumns.length; dataIndex++) {
                     if ((visibleColumns[dataIndex].visibleIndex > Math.min(targetColumn.visibleIndex, dragginColumn.visibleIndex)) && (visibleColumns[dataIndex].visibleIndex < Math.max(targetColumn.visibleIndex, dragginColumn.visibleIndex))) {
                         let updatedIndex = visibleColumns[dataIndex].visibleIndex + draggingDirection;
@@ -466,7 +475,7 @@ export class MaintainenceComponent extends BusinessUnitLaborDataSyncCommonContro
         });
     }
 
-    getColumnIndex(columns, dataIndex) {
+    getColumnIndex(columns: any, dataIndex: any) {
         for (let i = 0; i < columns.length; i++) {
             if (columns[i].index == dataIndex) {
                 return i;
@@ -523,7 +532,7 @@ export class MaintainenceComponent extends BusinessUnitLaborDataSyncCommonContro
                                 params.sortOptions.push(option);
                             }
                         });
-                    } // to do
+                    } 
 
                  
                     if (loadOptions.filter && loadOptions.filter.length > 0) {
@@ -553,11 +562,10 @@ export class MaintainenceComponent extends BusinessUnitLaborDataSyncCommonContro
                 "update":  (key, values) => {
                     key.isEdited = true;
                     this.editedNow = true;
-                    // let dataGrid = getGridInstance(this.gridAgentMaintenanceContainer[this.agentParentGrids[i].grid]); to do
                     let dataGrid = this.gridComponents.toArray()[i].getGridInstance();
                     this.agentMaintenanceGrid[this.agentParentGrids[i].grid] = dataGrid.getDataSource().items;
                     let editedIndex = dataGrid.getRowIndexByKey(key);
-                    this.editedGridRows[this.agentParentGrids[i].grid] = editedIndex;
+                    this.editedGridRows.set(this.agentParentGrids[i].grid, editedIndex);
                     this.agentMaintenanceGrid[this.agentParentGrids[i].grid][editedIndex] = { ...this.agentMaintenanceGrid[this.agentParentGrids[i].grid][editedIndex],
                         ...values };
                     return Promise.resolve();
@@ -686,12 +694,11 @@ export class MaintainenceComponent extends BusinessUnitLaborDataSyncCommonContro
 
     refreshGrids() {
         for (let i = 0; i < this.agentParentGrids.length; i++) {
-            // $("#" + this.gridAgentMaintenanceContainer[this.agentParentGrids[i].grid]).dxDataGrid('instance').refresh(); // to do
             this.gridComponents.toArray()[i].getGridInstance().refresh();
         }
     }
 
-    applyFilters(dataSource, filterOptions) {
+    applyFilters(dataSource: any, filterOptions: any) {
         filterOptions.forEach(option => {
             if (dataSource.length > 0) {
                 switch (option.filterType) {

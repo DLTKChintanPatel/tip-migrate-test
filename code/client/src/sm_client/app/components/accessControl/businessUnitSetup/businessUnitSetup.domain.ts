@@ -41,7 +41,7 @@ export class BusinessUnitSetupDomain extends EventQueueService<businessUnitSetup
    originalNcType: BusinessUnitDTOExt;
    currentServerTimeZone: string;
    recordEdited: boolean;
-   buHeaderImage: any; // to do
+   buHeaderImage: any; 
    hasDeltekInterfaceProfile: number;
    hasOracleInterfaceProfile: number;
    currentSelectedRecordOriginal: GSetupDTO;
@@ -89,7 +89,7 @@ export class BusinessUnitSetupDomain extends EventQueueService<businessUnitSetup
         this.agentServers = [];
     }
 
-    setCurrentRecord(record) {
+    setCurrentRecord(record: BusinessUnitDTOExt) {
         this.currentBuRecord = record;
         this.originalRecord = lodash.cloneDeep(this.currentBuRecord);
         this.edited = false;
@@ -98,11 +98,11 @@ export class BusinessUnitSetupDomain extends EventQueueService<businessUnitSetup
         this.createNewDisable = false;
     }
 
-    setCurrentIndex(idx) {
+    setCurrentIndex(idx: number) {
         this.currentRecordIndex = idx;
     }
 
-    createNewRecord (record) {
+    createNewRecord (record: BusinessUnitDTOExt) {
         //set old record to go back to if cancel instead of create
         this.originalRecord = lodash.cloneDeep(this.currentBuRecord);
 
@@ -134,7 +134,7 @@ export class BusinessUnitSetupDomain extends EventQueueService<businessUnitSetup
             "inclNullProjects":            "T",
             "webHelpRootDir":              null,
             "businessHelpFile":            null,
-            "rstatus":                     'A', // to do
+            "rstatus":                     'A', 
             "secInterfaceType":            null,
             "forceFromHost":               'F',
             "useSkillLevelReq":            'F',
@@ -322,7 +322,7 @@ export class BusinessUnitSetupDomain extends EventQueueService<businessUnitSetup
         return rootBuList.length > 0;
     }
 
-    updateNavigateListRecord(data) {
+    updateNavigateListRecord(data: BusinessUnitDTOExt) {
         for (let i = 0; i < this.navigateList.length; i++) {
             if (this.navigateList[i].businessUnit === data.businessUnit) {
                 this.navigateList[i] = data;
@@ -332,24 +332,24 @@ export class BusinessUnitSetupDomain extends EventQueueService<businessUnitSetup
         }
     }
 
-    createNavigateList(self, businessUnitList) {
+    createNavigateList(businessUnitList: BusinessUnitDTO[]) {
         let rootNodeList = businessUnitList.filter(bu => !bu.parentId);
         rootNodeList.forEach(root => {
             this.navigateList = this.navigateList.concat(this.getAllChildRecord(root));
         });
     }
 
-    getParentRecord(data) {
+    getParentRecord(data: BusinessUnitDTOExt) {
         let rootBuList = this.navigateList.filter(bu => bu.businessUnit === data.parentBu);
         return rootBuList.length > 0 ? rootBuList[0] : null;
     }
 
-    existsInList(data, dataList) {
+    existsInList(data: BusinessUnitDTO, dataList: BusinessUnitDTO[]) {
         let listItem = dataList.filter(bu => bu.businessUnit === data.parentId);
         return listItem.length > 0;
     }
 
-    getAllChildRecord(data) {
+    getAllChildRecord(data: BusinessUnitDTO) {
         let childList = [];
         let notProcessedYet = [];
         let nextChild = data;

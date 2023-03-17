@@ -78,7 +78,7 @@ export class BusinessUnitListComponent extends BusinessUnitSetupCommonController
                             }
                         }
                         this.businessUnitListTreeView =  data.businessUnitList;
-                        this.domain.createNavigateList(this, data.businessUnitList);
+                        this.domain.createNavigateList(data.businessUnitList);
                     } else {
                         this.domain.businessUnitList = [];
                         this.businessUnitListTreeView = [];
@@ -88,7 +88,7 @@ export class BusinessUnitListComponent extends BusinessUnitSetupCommonController
             });
         } else {
             this.businessUnitListTreeView =  this.domain.businessUnitList;
-            this.domain.createNavigateList(this, this.domain.businessUnitList);
+            this.domain.createNavigateList(this.domain.businessUnitList);
             this.domain.updateNavigateListRecord(this.domain.currentBuRecord);
         }
         this.buListTreeOptions = this.getTreeListGridConfig();
@@ -104,7 +104,7 @@ export class BusinessUnitListComponent extends BusinessUnitSetupCommonController
         gridConfig.height = 550;
         gridConfig.allowColumnReordering = true;
         gridConfig.columnAutoWidth = true;
-        gridConfig['wordWrapEnabled'] = true;
+        gridConfig.wordWrapEnabled = true;
         if (this.domain.showBuHistory) {
             gridConfig.keyExpr = "businessUnitRev";
         } else {
