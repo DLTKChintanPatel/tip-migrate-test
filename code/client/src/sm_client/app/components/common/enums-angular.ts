@@ -1414,6 +1414,18 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   RI_TOOL_USAGE_GRID_GENERIC_NAME = "riToolUsageGridGenericName",
   RI_INSPECT_CUSTOM_DATA_CALC_GRID_CONTAINER = "riInspectCustomDataCalcGridContainer",
 
+  // Receiving Inspection Traceable Results grids
+  RI_TRACEABLE_RESULT_LIST_GRID_CONTAINER = "riTraceableResultListGridContainer",
+  RI_TRACEABLE_RESULT_LIST_GENERIC_NAME = "riTraceableResultListGenericName",
+  RI_FAI_COMPLETE_SERIAL_GRID_CONTAINER = "riFaiCompleteSerialGridContainer",
+  RI_FAI_COMPLETE_SERIAL_GRID_GENERIC_NAME = "riFaiCompleteSerialGridGenericName",
+  RI_FAI_COMP_TRACE_GRID_CONTAINER = "riFaiCompTraceGridContainer",
+  RI_FAI_COMP_TRACE_GRID_GENERIC_NAME = "riFaiCompTraceGridGenericName",
+  RI_FAI_COMP_ASSIGNED__GRID_CONTAINER = "riFaiCompAssignedGridContainer",
+  RI_FAI_COMP_ASSIGNED__GRID_GENERIC_NAME = "riFaiCompAssignedGridGenericName",
+
+  SELECT_BOM_PART_REVISION = "selectBomPartRevision",
+  
 }
 
 export enum FIND_FORM_USE_CASES {

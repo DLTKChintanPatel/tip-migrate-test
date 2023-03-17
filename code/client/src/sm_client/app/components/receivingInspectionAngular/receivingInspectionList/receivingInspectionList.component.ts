@@ -237,7 +237,7 @@ export class ReceivingInspectionList extends ReceivingInspectionCommonController
             "store":    this.domain.receivingInspectionListData,
             "paginate": false
         });
-        this.domain.currentSelectedRI = item;
+        this.domain.currentSelectedRI = item ?? {};
         this.dataGrid.getGridInstance().refresh();
         setTimeout(() => {
             this.domain.currentRIIndex = this.domain.currentReceivingInspectionGridResults.indexOf(this.domain.currentSelectedRI);
@@ -324,7 +324,7 @@ export class ReceivingInspectionList extends ReceivingInspectionCommonController
                 self.clearGridSelection();
                 if ( self.domain.receivingInspectionListData && self.domain.receivingInspectionListData.length > 0 ) {
                     self.buildAdditionalGridColumns();
-                    self.domain.currentSelectedRI = self.domain.receivingInspectionListData[0];
+                    self.domain.currentSelectedRI = self.domain.receivingInspectionListData[0] ?? {};
                     self.domain.currentRIIndex = 0;
                     self.changeSelectedRow();
                     self.initializeRiIdentificationFields();
@@ -489,14 +489,14 @@ export class ReceivingInspectionList extends ReceivingInspectionCommonController
                     self.domain.currentReceivingInspectionGridResults = self.mapSource.store()._array.slice();
 
                     if (self.tipSharedService.stateInfoService.getPreviousState().includes("app.dashboard") && self.domain.receivingInspectionListData.length == 1) {
-                        self.domain.currentSelectedRI = self.domain.receivingInspectionListData[0];
+                        self.domain.currentSelectedRI = self.domain.receivingInspectionListData[0] ?? {};
                         self.domain.modifiedRiIdentRec = {};
                         self.uiRouter.stateService.go('app.receivinginspection.receivinginspectionidentification');
                     }
 
                     let keys = e.component.getSelectedRowKeys();
                     if (keys.length == 0 && (self.domain.currentSelectedRI == null || Object.keys(self.domain.currentSelectedRI).length === 0)) {
-                        self.domain.currentSelectedRI = self.domain.currentReceivingInspectionGridResults[0];
+                        self.domain.currentSelectedRI = self.domain.currentReceivingInspectionGridResults[0] ?? {};
                     }
                     self.domain.currentRIIndex = self.domain.currentReceivingInspectionGridResults.indexOf(self.domain.currentSelectedRI);
                     if (self.domain.currentRIIndex >= 0) {
@@ -547,7 +547,7 @@ export class ReceivingInspectionList extends ReceivingInspectionCommonController
                     self.domain.modifiedRiIdentRec = {};
                     self.$state.go('app.receivinginspection.receivinginspectionidentification');
                 } else {
-                    self.domain.currentSelectedRI = e.data;
+                    self.domain.currentSelectedRI = e.data ?? {};
                     self.domain.currentRIIndex = self.domain.currentReceivingInspectionGridResults.indexOf(self.domain.currentSelectedRI);
                     self.changeSelectedRow();
                     setTimeout(() => {
@@ -562,7 +562,7 @@ export class ReceivingInspectionList extends ReceivingInspectionCommonController
         gridConfig.onSelectionChanged = (e) => {
             if (e.selectedRowsData.length > 0) {
                 self.domain.allSelectedListRows = e.selectedRowsData;
-                self.domain.currentSelectedRI = e.selectedRowsData[0];
+                self.domain.currentSelectedRI = e.selectedRowsData[0] ?? {};
                 self.domain.currentRIIndex = self.domain.currentReceivingInspectionGridResults.indexOf(e.selectedRowsData[0]);
                 self.domain.readOnlyRiRecord = this.isReadOnlyInspectionRecord();
             } else {
@@ -807,7 +807,7 @@ export class ReceivingInspectionList extends ReceivingInspectionCommonController
 
     clearGridSelection() {
         this.domain.currentRIIndex = -1;
-        this.domain.currentSelectedRI = null;
+        this.domain.currentSelectedRI = {};
         this.domain.allSelectedListRows = [];
         let dataGrid = this.dataGrid.getGridInstance();
         if (dataGrid) {
@@ -821,7 +821,7 @@ export class ReceivingInspectionList extends ReceivingInspectionCommonController
         if (this.domain.currentRIIndex == -1) {
             if (this.domain.currentReceivingInspectionGridResults.length > 0) {
                 this.domain.currentRIIndex = 0;
-                this.domain.currentSelectedRI = this.domain.currentReceivingInspectionGridResults[0];
+                this.domain.currentSelectedRI = this.domain.currentReceivingInspectionGridResults[0] ?? {};
             } else {
                 this.clearGridSelection();
             }

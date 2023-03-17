@@ -2474,6 +2474,7 @@ import { RIBlankCritInsertRequestDTO } from './dto/rIBlankCritInsertRequestDTO.m
 import { RIBlankCritModRequestDTO } from './dto/rIBlankCritModRequestDTO.model';
 import { RIDeleteCriteriaRequestDTO } from './dto/rIDeleteCriteriaRequestDTO.model';
 import { SaveRiNumCustomDataCalcHistRequestDTO } from './dto/saveRiNumCustomDataCalcHistRequestDTO.model';
+import { RITransactSplitRequestDTO } from './dto/rITransactSplitRequestDTO.model';
 
 
 const HTTP = new WeakMap();
@@ -10686,5 +10687,10 @@ export class AngularDataService {
     getConfigurationForNonTraceableRI(params: TcGetLowerRequestDTO) {
         return this.doPut<TcGetResponseDTO>('tc/getConfigurationForNonTraceableRI', params);
     }
+
+    splitRiTransact(params: RITransactSplitRequestDTO) {
+        return this.doPut<RITransactListResponseDTO>("ri/splitRiTransact", params);
+    }
+
 }
 

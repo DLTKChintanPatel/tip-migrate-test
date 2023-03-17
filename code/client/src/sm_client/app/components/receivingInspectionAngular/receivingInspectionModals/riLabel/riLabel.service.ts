@@ -5,11 +5,12 @@ import { map } from "rxjs/operators";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { SaveLabelDataRequestDTO } from "src/sm_client/app/common/dataservice/dto/saveLabelDataRequestDTO.model";
 import { TipGridColumn } from "../../../tipBasicComponents/grid/grid.types";
+import { Injectable } from "@angular/core";
 
+@Injectable()
 export class RiLabelService {
     
     constructor(public angularDataService: AngularDataService) {}
-   
 
     downloadRiLabel( params ) {
         //return this.dataService.downloadRiLabel(params);

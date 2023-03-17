@@ -1,0 +1,51 @@
+import { NgModule } from "@angular/core";
+import { UIRouterModule } from "@uirouter/angular";
+import { FormsModule } from "@angular/forms";
+import { CommonModule } from '@angular/common';
+import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
+import { TraceableResultState } from "./traceableResult.state";
+import { TraceableResultService } from "./traceableResult.service";
+import { TraceableResult } from "./traceableResult.component";
+import { TipQaUiLabelModule } from "../../../tipBasicComponents/tip-qa-ui/tip-qa-ui-label/tip-qa-ui-label.module";
+import { DxHtmlEditorModule } from "devextreme-angular";
+import { TipAttachmentBarModule } from "../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
+import { TipQaUiModule } from "../../../tipBasicComponents/tip-qa-ui/tip-qa-ui.module";
+import { TipUiSortableModule } from "../../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.module";
+import { TipAdminUiDrawerModule } from "../../../tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.module";
+import { GridModule } from "../../../tipBasicComponents/grid/grid.module";
+import { RITraceabilityModule } from "../../receivingInspectionModals/RITraceability/RITraceability.module";
+import { RiAuditTrailModule } from "../../receivingInspectionModals/RiAuditTrail/RiAuditTrail.module";
+import { OperationFindFormModule } from "../../../common/findFormAngular/operationFindForm/operationFindForm.module";
+import { RiLabelModule } from "../../receivingInspectionModals/riLabel/riLabel.module";
+import { LocationFindFormModule } from "../../../common/findFormAngular/locationFindForm/locationFindForm.module";
+
+
+@NgModule({
+    imports: [
+        CommonModule,
+        FormsModule,
+        GridModule,
+        TipAttributeDirectivesModule,
+        TipQaUiLabelModule,
+        TipQaUiModule,
+        TipUiSortableModule,
+        TipAdminUiDrawerModule,
+        TipAttachmentBarModule,
+        DxHtmlEditorModule,
+        RITraceabilityModule,
+        RiAuditTrailModule,
+        OperationFindFormModule,
+        RiLabelModule,
+        LocationFindFormModule,
+        UIRouterModule.forChild({
+            states: [
+                TraceableResultState
+            ]
+        }),
+    ],
+    providers: [TraceableResultService],
+    declarations: [TraceableResult]
+})
+class TraceableResultModule { }
+
+export { TraceableResultModule };

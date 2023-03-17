@@ -79,7 +79,6 @@ autoFillWithSelectedSI: boolean;
 skipUsingSourceInspection: boolean;
 skipUsingCertifiedSupPart: boolean;
 sourceInspectionUsed: string;
-performNextStepParams: any;
 keyDataGridDataSource: TipGridDataSource<RiTransactDTO>;
 purchaseDetailsGridDataSource: TipGridDataSource<any>;
 keyDataGridData: RiTransactDTO[];
@@ -165,7 +164,7 @@ super.onInit();
     this.riSelectSIModalHasClosed = false;
     this.isModifyKeyDataOkClicked = false;
     this.validMatchingSiWithReceiver = true;
-    this.state = this.tipShardService.stateInfoService.stateInfo.currentState;
+    this.state = this.tipShardService.stateInfoService.getCurrentState();
     this.activate();
 
 }
@@ -245,7 +244,7 @@ lastRecord() {
 }
 
 setRecord(record) {
-    this.domain.currentSelectedRI = record;
+    this.domain.currentSelectedRI = record ?? {};
     this.domain.readOnlyRiRecord = this.isReadOnlyInspectionRecord();
     this.domain.dispatchEvent('RECEIVING_INSPECTION_RECORD_CHANGED');
 }
@@ -289,64 +288,6 @@ cancelChanges() {
             this.unlockRecord(this.domain.currentSelectedRI.risn);
         }
         this.domain.dispatchEvent('CANCEL_RECEIVING_INSPECTION_CHANGES');
-    });
-}
-
-saveChanges() {
-    let self = this;
-    //todo 
-    let promise = new Promise<string>((resolve)=>{});
-    if (!self.tipSharedService.stateInfoService.stateInfo.currentState.includes('receivinginspectioncriteria')) {
-        promise = saveAttachmentBars(self.domain.allAttachmentBarSettings);
-    }
-    promise.then(() => {
-        let Promises = [];
-        let preventCancelChanges = false;
-        if (self.domain.isIdentificationTabEdited || self.domain.isResultsTabEdited) {
-            let params = lodash.cloneDeep(self.domain.modifiedRiIdentRec);
-            self.domain.suffixFocusId = '';
-            self.saveFunction = self.saveChanges;
-            params.riRecord.dateInsp = dateToFrmtDateDetailed(new Date(params.riRecord.dateInsp));
-            params.riRecord.dateCreated = dateToFrmtDateDetailed(new Date(params.riRecord.dateCreated));
-            params.calculatedShelfLifeExpirationDate = dateToFrmtDate(params.calculatedShelfLifeExpirationDate);
-            _.forEach(params.transactList, item => {
-                item.shelfLifeExpire = dateToFrmtDate(item.shelfLifeExpire);
-            });
-            let promise = new Promise((resolve, reject) => {
-                self.receivingInspectionService.updateRiIdentificationRecord(params).subscribe(data => {
-                    if (data.message) {
-                        self.performNextStep = self.saveChanges;
-                        self.handleValidationErrors(data.message, true);
-                        preventCancelChanges = true;
-                        resolve([]);
-                    } else {
-                        self.saveCustomElementsData().then(() => {
-                            let oldMemo = self.domain.riIdentRec.riRecord.resultText;
-                            self.domain.riIdentRec = lodash.cloneDeep(self.domain.modifiedRiIdentRec);
-                            self.domain.recordIsEdited = false;
-                            if (self.domain.currentSelectedRI && self.domain.currentSelectedRI.risn > 0) {
-                                self.unlockRecord(self.domain.currentSelectedRI.risn);
-                            }
-                            self.domain.clearIdentificationTab();
-                            self.domain.clearResultsTab();
-                            self.domain.riIdentRec.riRecord.resultText = oldMemo;
-                            resolve([]);
-                        });
-                    }
-                });
-            });
-            Promises.push(promise);
-        }
-        Promise.all(Promises).then(results => {
-            if (self.domain.checkEditStatusForAllTab() && !preventCancelChanges) {
-                setTimeout(()=>{
-                    self.domain.cancelChanges();
-                }, 0);
-            }
-            if (!preventCancelChanges) {
-                self.domain.dispatchEvent('SAVE_RECEIVING_INSPECTION_CHANGES');
-            }
-        });
     });
 }
 
@@ -817,7 +758,7 @@ actuallyDoInitiation (checkForAutomation) {
                 });
             } else {
                 this.performNextStep = this.actuallyDoInitiation;
-                this.performNextStepParams = [ checkForAutomation ];
+                this.domain.performNextStepParams = [ checkForAutomation ];
                 this.handleValidationErrors(data.message);
             }
         } else {
@@ -978,120 +919,6 @@ doSkipLot(params, useCashedParam = true) {
     });
 }
 
-// Validation part
-
-handleValidationErrors(message, isFromRiIdentificationSave?: any) {
-    let errors;
-    let isJson = true;
-    let self = this;
-    try {
-        errors = JSON.parse(message);
-    } catch (e) {
-        isJson = false;
-    }
-    if (message.indexOf("exception") >= 0 || !isJson) {
-        if (this.vari[0][message]) {
-            this.warningMessage = this.vari[0][message];
-        } else {
-            this.warningMessage = message;
-        }
-        this.domain.modifiedRiIdentRec.userAcceptedWarnings = [];
-        //angular.element('#riinspwarningmodal').modal('show');
-        this.tipShardService.messageDialogBoxAngularService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then((res:any)=>{
-            if(res.OK){
-                this.warningClickOk();
-            }
-        });
-    } else {
-        this.domain.focusId = "";
-        this.validData = true;
-        this.domain.savedDataConfirmMsgs = [];
-        this.domain.modifiedRiIdentRec.userAcceptedWarnings = [];
-
-        let str = "";
-        let errorMsg = "";
-        let ekey = "";
-        let dkey = "";
-
-        Object.keys(errors).forEach(key => {
-            let valType = errors[key][0];
-            if (valType == 'V' || valType == 'N') {
-                self.validData = false;
-                self.domain.drawRedBorderRiIdent[key] = true;
-                ekey = errors[key][1];
-                str = self.vari[0][ekey];
-                dkey = self.domain.displayLabelID[key] ? self.domain.displayLabelID[key] : key;
-                if (str) {
-                    if (self.vari[0][dkey]) {
-                        errorMsg += (str.replace("%1%", self.vari[0][dkey]) + '\n');
-                    } else {
-                        errorMsg += (str.replace("%1%", dkey.split(', ').map(part => self.vari[0][part]).join(', ')) + '\n');
-                    }
-                } else {
-                    errorMsg += `${ekey}\n`.replace("%1%", self.vari[0][dkey]);
-                }
-                if (self.domain.focusId == "") {
-                    self.domain.focusId = key;
-                }
-            } else {
-                ekey = errors[key][1];
-                let pair = [ key, ekey ];
-                self.domain.savedDataConfirmMsgs.push(pair);
-            }
-        });
-
-        if (!this.validData) {
-            // If there are Errors, user cannot continue.
-            this.domain.savedDataConfirmMsgs = [];
-            this.warningMessage = errorMsg;
-        // angular.element('#riinspwarningmodal').modal('show');
-        this.tipShardService.messageDialogBoxAngularService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then((res:any)=>{
-            if(res.OK){
-                this.warningClickOk();
-            }
-        });
-            this.unlockRecord(this.domain.currentSelectedRI.risn);
-        } else {
-            // If there are Warnings, user must accept them to continue
-            if (this.domain.savedDataConfirmMsgs && this.domain.savedDataConfirmMsgs.length > 0) {
-                //ngular.element('#riconfirmmodal').modal('show');
-
-                this.showNextWarningMessage();
-            }
-        }
-        if (!isFromRiIdentificationSave) {
-            this.domain.dispatchEvent('RECEIVING_INSPECTION_INITIALIZE_LAYOUT');
-        }
-    }
-}
-
-showNextWarningMessage() {
-    if (this.domain.savedDataConfirmMsgs.length) {
-        let key = this.domain.savedDataConfirmMsgs[0][0];
-        let ekey = this.domain.savedDataConfirmMsgs[0][1];
-        let dkey = this.domain.displayLabelID[key] ? this.domain.displayLabelID[key] : key;
-        let messageToReplace = this.generateMessageUsingMultipleKeys(dkey);
-        this.domain.focusId = key;
-        let createWarningMessage;
-        if (this.vari[0][ekey]) {
-            createWarningMessage = this.vari[0][ekey];
-        } else {
-            createWarningMessage = ekey ? ekey : 'undefined';
-        }
-        createWarningMessage = createWarningMessage.replace("%1%", messageToReplace);
-        this.confirmMessage = createWarningMessage;
-    } else {
-    //angular.element('#riconfirmmodal').modal('hide');
-        this.domain.focusId = "";
-        if (this.performNextStep) {
-            if (this.objectIsEmpty(this.performNextStepParams)) {
-                this.performNextStepParams = [];
-            }
-            this.performNextStep(...this.performNextStepParams);
-        }
-    }
-}
-
 confirmModalClickYes() {
     var self = this;
     let index = this.domain.savedDataConfirmMsgs.findIndex(function (element) {
@@ -1109,10 +936,6 @@ confirmModalClickYes() {
 
 confirmModalClickNo() {
 //angular.element('#riconfirmmodal').modal('hide');
-    this.doFocus();
-}
-
-warningClickOk() {
     this.doFocus();
 }
 

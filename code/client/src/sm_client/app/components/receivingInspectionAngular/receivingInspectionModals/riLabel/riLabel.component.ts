@@ -29,7 +29,7 @@ export class RiLabel extends  ReceivingInspectionCommonController implements OnI
     riPrintSerialLabelData: any[];
     selectedSerialList: any[];
     riPrintSerialLabelGridConfig: TipGridConfig<any>;
-    form: any;
+    form: any = {};
     completeLabelCount: number;
     riPrintSerialLabelGridContainer: string;
     riPrintSerialLabelGenericName: string;
@@ -250,9 +250,9 @@ export class RiLabel extends  ReceivingInspectionCommonController implements OnI
             "projectDesc":     this.domain.riIdentRec.projectDesc,
             "dateCompleted":   dateToFrmtDateDetailed(this.domain.modifiedRiIdentRec.riRecord.dateCompleted),
             "uom":             this.domain.modifiedRiIdentRec.riRecord.inventoryUom,
-            "serialList":      this.domain.RITraceableResultData.map( entry => {
+            "serialList":      this.domain.originalRiTraceableResultList.map( entry => {
                 return {
-                    "serialNumber": entry.serialNum,
+                    "serialNumber": '',
                     "lotCode":      entry.lotCode
                 };
             } )

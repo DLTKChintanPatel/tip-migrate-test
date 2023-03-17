@@ -33,7 +33,7 @@
         <button class="btn btn-primary" type="button" (click)="openPurchasingDetail()" attr.title="{{vari[0].PURCHASING_DETAIL}}" [disabled]="!canViewPurchasingDetails()">{{vari[0].PURCHASING_DETAIL}}</button>
     </div>
     <div id="modifyKeyData">
-        <button class="btn btn-primary" type="button" (click)="showModifyKeyData()" [disabled]="domain.isScreenReadOnly || domain.recordIsEdited || !domain.currentSelectedRI.risn || domain.riPwAdmin.allowEditKeyData != 'T' || domain.lockedByOther || domain.readOnlyRiRecord" attr.title="{{vari[0].MODIFY_KEY_DATA}}">{{vari[0].MODIFY_KEY_DATA}}</button>
+        <button class="btn btn-primary" type="button" (click)="showModifyKeyData()" [disabled]="domain.isScreenReadOnly || domain.recordIsEdited || !domain.currentSelectedRI?.risn || domain.riPwAdmin.allowEditKeyData != 'T' || domain.lockedByOther || domain.readOnlyRiRecord" attr.title="{{vari[0].MODIFY_KEY_DATA}}">{{vari[0].MODIFY_KEY_DATA}}</button>
     </div>
     <div id="reverseButton">
         <button class="btn btn-primary" type="button" (click)="clickReverseButton()" attr.title="{{vari[0].REVERSE}}" [disabled]="!canReverse() || domain.lockedByOther">{{vari[0].REVERSE}}</button>

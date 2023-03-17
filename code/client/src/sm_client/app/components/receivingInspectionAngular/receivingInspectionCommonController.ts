@@ -11,7 +11,7 @@ import { ReceivingInspectionDomain } from './receivingInspection.domain';
 import { TipSharedService } from '../../sharedTools/tipSharedService.service';
 import lodash from 'lodash';
 import { isNullOrEmpty, isNullOrUndefined } from '../../utils/objectUtils';
-import { dateToFrmtDate, dateToFrmtDateDetailedWithoutAmPm, frmtDateDetailedToDate, frmtDateToDate } from '../../utils/dateUtils';
+import { dateToFrmtDate, dateToFrmtDateDetailedWithoutAmPm, dateToFrmtDateDetailedWithoutAmPm, frmtDateDetailedToDate, frmtDateToDate } from '../../utils/dateUtils';
 import BaseComponentController, { CleanUpEvents, StateTransitionInfo } from '../baseComponent.controller';
 import { OnDestroy, OnInit } from '@angular/core';
 import { TipQaUiElement } from '../tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
@@ -24,6 +24,7 @@ import { PartStatusResponseDTO } from '../../common/dataservice/dto/partStatusRe
 import { RiClauseDTO } from '../../common/dataservice/dto/riClauseDTO.model';
 import { RiPoLineItem } from '../../common/dataservice/domain/riPoLineItem.model';
 import { RecordLockingRequestDTO } from '../../common/dataservice/dto/recordLockingRequestDTO.model';
+import { saveAttachmentBars } from '../attachmentBar/attachmentBar';
 
  export class ReceivingInspectionCommonController extends BaseComponentController{
     loading: boolean;
@@ -89,10 +90,10 @@ import { RecordLockingRequestDTO } from '../../common/dataservice/dto/recordLock
         
         let self = this;
         // $scope.$on('UPDATE_LANG', function (event, arg) {
-        //     self.vari = self.dataService.returnLanguage();
+        //     this.vari = this.dataService.returnLanguage();
         // });
         this.subscribeToEventQueueService(this.domain, "UPDATE_LANG", (event) => {
-            self.vari = self.dataService.returnLanguage();
+            this.vari = this.dataService.returnLanguage();
         });
 
         if (!this.tipSharedService.stateInfoService.getPreviousState().includes('receivinginspection')) {
@@ -251,17 +252,17 @@ import { RecordLockingRequestDTO } from '../../common/dataservice/dto/recordLock
     }
 
     updateCustomElementValidations(self) {
-        if (self.domain.lookUpUIElementById) {
-            for (var key in self.domain.lookUpUIElementById) {
-                if (self.domain.lookUpUIElementById[key].isCustomElement) {
-                    if ( self.name == "receivingInspectionIdentification") {
-                        if (self.domain.lookUpUIElementById[key].orignalCanFlowOver != self.domain.lookUpUIElementById[key].canFlowOver) {
-                            self.domain.lookUpUIElementById[key].orignalCanFlowOver = self.domain.lookUpUIElementById[key].canFlowOver;
-                            self.isCustomElementUpdated = true;
+        if (this.domain.lookUpUIElementById) {
+            for (var key in this.domain.lookUpUIElementById) {
+                if (this.domain.lookUpUIElementById[key].isCustomElement) {
+                    if ( this.name == "receivingInspectionIdentification") {
+                        if (this.domain.lookUpUIElementById[key].orignalCanFlowOver != this.domain.lookUpUIElementById[key].canFlowOver) {
+                            this.domain.lookUpUIElementById[key].orignalCanFlowOver = this.domain.lookUpUIElementById[key].canFlowOver;
+                            this.isCustomElementUpdated = true;
                         }
-                        if (self.domain.lookUpUIElementById[key].originalIsLocked != self.domain.lookUpUIElementById[key].isLocked) {
-                            self.domain.lookUpUIElementById[key].originalIsLocked = self.domain.lookUpUIElementById[key].isLocked;
-                            self.isCustomElementUpdated = true;
+                        if (this.domain.lookUpUIElementById[key].originalIsLocked != this.domain.lookUpUIElementById[key].isLocked) {
+                            this.domain.lookUpUIElementById[key].originalIsLocked = this.domain.lookUpUIElementById[key].isLocked;
+                            this.isCustomElementUpdated = true;
                         }
                     }
                 }
@@ -933,8 +934,8 @@ import { RecordLockingRequestDTO } from '../../common/dataservice/dto/recordLock
         if (this.domain.focusId) { //set focus for validation.
             let self = this;
             setTimeout(() => {
-                $('#' + self.domain.focusId ).focus();
-                self.domain.focusId = "";
+                $('#' + this.domain.focusId ).focus();
+                this.domain.focusId = "";
             }, 300);
         }
     }
@@ -1070,19 +1071,19 @@ import { RecordLockingRequestDTO } from '../../common/dataservice/dto/recordLock
                 Object.keys(errors).forEach(key => {
                     let valType = errors[key][0];
                     if (valType == 'V' || valType == 'N') {
-                        self.validData = false;
+                        this.validData = false;
                         ekey = errors[key][1];
-                        str = self.vari[0][ekey];
+                        str = this.vari[0][ekey];
                         dkey = key;
-                        if (self.vari[0][dkey]) {
-                            errorMsg += (str.replace("%1%", self.vari[0][dkey]) + '\n');
+                        if (this.vari[0][dkey]) {
+                            errorMsg += (str.replace("%1%", this.vari[0][dkey]) + '\n');
                         } else {
-                            errorMsg += (str.replace("%1%", dkey.split(', ').map(part => self.vari[0][part]).join(', ')) + '\n');
+                            errorMsg += (str.replace("%1%", dkey.split(', ').map(part => this.vari[0][part]).join(', ')) + '\n');
                         }
                     } else {
                         ekey = errors[key][1];
                         let pair = [ key, ekey ];
-                        self.domain.savedDataConfirmMsgs.push(pair);
+                        this.domain.savedDataConfirmMsgs.push(pair);
                     }
                 });
 
@@ -1498,6 +1499,180 @@ import { RecordLockingRequestDTO } from '../../common/dataservice/dto/recordLock
         } else {
             this.domain.modifiedRiIdentRec.riRecord.isLotControlled = (transactList.length) ? 'T' : 'F';
         }
+    }
+
+    
+    saveChanges() {
+        //todo 
+        let promise = new Promise<string>((resolve)=>{});
+        if (!this.tipSharedService.stateInfoService.stateInfo.currentState.includes('receivinginspectioncriteria')) {
+            promise = saveAttachmentBars(this.domain.allAttachmentBarSettings);
+        }
+        promise.then(() => {
+            let Promises = [];
+            let preventCancelChanges = false;
+            if (this.domain.isIdentificationTabEdited || this.domain.isResultsTabEdited) {
+                let params = lodash.cloneDeep(this.domain.modifiedRiIdentRec);
+                this.domain.suffixFocusId = '';
+                this.saveFunction = this.saveChanges;
+                params.riRecord.dateInsp = dateToFrmtDateDetailed(new Date(params.riRecord.dateInsp));
+                params.riRecord.dateCreated = dateToFrmtDateDetailed(new Date(params.riRecord.dateCreated));
+                params.calculatedShelfLifeExpirationDate = dateToFrmtDate(params.calculatedShelfLifeExpirationDate);
+                lodash.forEach(params.transactList, item => {
+                    item.shelfLifeExpire = dateToFrmtDate(item.shelfLifeExpire);
+                });
+                let promise = new Promise((resolve, reject) => {
+                    this.receivingInspectionService.updateRiIdentificationRecord(params).subscribe(data => {
+                        if (data.message) {
+                            this.performNextStep = this.saveChanges;
+                            this.handleValidationErrors(data.message, true);
+                            preventCancelChanges = true;
+                            resolve([]);
+                        } else {
+                            this.saveCustomElementsData().then(() => {
+                                let oldMemo = this.domain.riIdentRec.riRecord.resultText;
+                                this.domain.riIdentRec = lodash.cloneDeep(this.domain.modifiedRiIdentRec);
+                                this.domain.recordIsEdited = false;
+                                if (this.domain.currentSelectedRI && this.domain.currentSelectedRI.risn > 0) {
+                                    this.unlockRecord(this.domain.currentSelectedRI.risn);
+                                }
+                                this.domain.clearIdentificationTab();
+                                this.domain.clearResultsTab();
+                                this.domain.riIdentRec.riRecord.resultText = oldMemo;
+                                resolve([]);
+                            });
+                        }
+                    });
+                });
+                Promises.push(promise);
+            }
+            Promise.all(Promises).then(results => {
+                if (this.domain.checkEditStatusForAllTab() && !preventCancelChanges) {
+                    setTimeout(()=>{
+                        this.domain.cancelChanges();
+                    }, 0);
+                }
+                if (!preventCancelChanges) {
+                    this.domain.dispatchEvent('SAVE_RECEIVING_INSPECTION_CHANGES');
+                }
+            });
+        });
+    }
+        // Validation part
+
+    handleValidationErrors(message, isFromRiIdentificationSave?: any) {
+        let errors;
+        let isJson = true;
+        try {
+            errors = JSON.parse(message);
+        } catch (e) {
+            isJson = false;
+        }
+        if (message.indexOf("exception") >= 0 || !isJson) {
+            if (this.vari[0][message]) {
+                this.warningMessage = this.vari[0][message];
+            } else {
+                this.warningMessage = message;
+            }
+            this.domain.modifiedRiIdentRec.userAcceptedWarnings = [];
+            //angular.element('#riinspwarningmodal').modal('show');
+            this.tipSharedService.messageDialogBoxAngularService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then((res:any)=>{
+                if(res.OK){
+                    this.warningClickOk();
+                }
+            });
+        } else {
+            this.domain.focusId = "";
+            this.validData = true;
+            this.domain.savedDataConfirmMsgs = [];
+            this.domain.modifiedRiIdentRec.userAcceptedWarnings = [];
+
+            let str = "";
+            let errorMsg = "";
+            let ekey = "";
+            let dkey = "";
+
+            Object.keys(errors).forEach(key => {
+                let valType = errors[key][0];
+                if (valType == 'V' || valType == 'N') {
+                    this.validData = false;
+                    this.domain.drawRedBorderRiIdent[key] = true;
+                    ekey = errors[key][1];
+                    str = this.vari[0][ekey];
+                    dkey = this.domain.displayLabelID[key] ? this.domain.displayLabelID[key] : key;
+                    if (str) {
+                        if (this.vari[0][dkey]) {
+                            errorMsg += (str.replace("%1%", this.vari[0][dkey]) + '\n');
+                        } else {
+                            errorMsg += (str.replace("%1%", dkey.split(', ').map(part => this.vari[0][part]).join(', ')) + '\n');
+                        }
+                    } else {
+                        errorMsg += `${ekey}\n`.replace("%1%", this.vari[0][dkey]);
+                    }
+                    if (this.domain.focusId == "") {
+                        this.domain.focusId = key;
+                    }
+                } else {
+                    ekey = errors[key][1];
+                    let pair = [ key, ekey ];
+                    this.domain.savedDataConfirmMsgs.push(pair);
+                }
+            });
+
+            if (!this.validData) {
+                // If there are Errors, user cannot continue.
+                this.domain.savedDataConfirmMsgs = [];
+                this.warningMessage = errorMsg;
+            // angular.element('#riinspwarningmodal').modal('show');
+            this.tipSharedService.messageDialogBoxAngularService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then((res:any)=>{
+                if(res.OK){
+                    this.warningClickOk();
+                }
+            });
+                this.unlockRecord(this.domain.currentSelectedRI.risn);
+            } else {
+                // If there are Warnings, user must accept them to continue
+                if (this.domain.savedDataConfirmMsgs && this.domain.savedDataConfirmMsgs.length > 0) {
+                    //ngular.element('#riconfirmmodal').modal('show');
+
+                    this.showNextWarningMessage();
+                }
+            }
+            if (!isFromRiIdentificationSave) {
+                this.domain.dispatchEvent('RECEIVING_INSPECTION_INITIALIZE_LAYOUT');
+            }
+        }
+    }
+
+    showNextWarningMessage() {
+        if (this.domain.savedDataConfirmMsgs.length) {
+            let key = this.domain.savedDataConfirmMsgs[0][0];
+            let ekey = this.domain.savedDataConfirmMsgs[0][1];
+            let dkey = this.domain.displayLabelID[key] ? this.domain.displayLabelID[key] : key;
+            let messageToReplace = this.generateMessageUsingMultipleKeys(dkey);
+            this.domain.focusId = key;
+            let createWarningMessage;
+            if (this.vari[0][ekey]) {
+                createWarningMessage = this.vari[0][ekey];
+            } else {
+                createWarningMessage = ekey ? ekey : 'undefined';
+            }
+            createWarningMessage = createWarningMessage.replace("%1%", messageToReplace);
+            this.confirmMessage = createWarningMessage;
+        } else {
+        //angular.element('#riconfirmmodal').modal('hide');
+            this.domain.focusId = "";
+            if (this.performNextStep) {
+                if (this.objectIsEmpty(this.domain.performNextStepParams)) {
+                    this.domain.performNextStepParams = [];
+                }
+                this.performNextStep(...this.domain.performNextStepParams);
+            }
+        }
+    }
+
+    warningClickOk() {
+        this.doFocus();
     }
 }
 

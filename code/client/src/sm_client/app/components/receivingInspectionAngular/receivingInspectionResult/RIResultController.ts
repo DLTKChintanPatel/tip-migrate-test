@@ -25,7 +25,7 @@ import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedC
 import { RiFirstArticle } from 'src/sm_client/app/common/dataservice/domain/riFirstArticle.model';
 import { RiFirstArticleTransact } from 'src/sm_client/app/common/dataservice/domain/riFirstArticleTransact.model';
 import { SpcSetupDTO } from 'src/sm_client/app/common/dataservice/dto/spcSetupDTO.model';
-import { ElementRef } from '@angular/core';
+import { Component, ElementRef, OnDestroy, OnInit, inject } from '@angular/core';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { AssociatedInventoryRecordDTO } from 'src/sm_client/app/common/dataservice/dto/associatedInventoryRecordDTO.model';
@@ -41,7 +41,11 @@ import { openStandaloneSpcPastResultsDetails } from '../../statisticalProcessCon
 import { RiNcHistory } from '../receivingInspectionModals/RiNcHistory/RiNcHistory.component';
 
 // For handling the common functionality
-export class RIResultController extends ReceivingInspectionCommonController {
+@Component({
+    selector: 'ri-result-controller',
+    template: ''
+})
+export class RIResultController extends ReceivingInspectionCommonController implements OnInit, OnDestroy {
     messageDialogBoxService: MessageDialogBoxAngularService;
     isInspectionComplete: boolean;
     findFormLoaded: any;
@@ -63,7 +67,6 @@ export class RIResultController extends ReceivingInspectionCommonController {
     clearQuantities: Function;
     updateGrid: Function;
     loadGridData: Function;
-    cancelChanges: Function;
     defaultUiFields: Function;
     getUILayoutView: Function;
     initUISortingOptions: Function;
@@ -106,18 +109,22 @@ export class RIResultController extends ReceivingInspectionCommonController {
     linkedNcCreationPrompt: TipLinkedNcCreationPromptComponent;
     riNcHistory: RiNcHistory;
 
-    constructor(name: string, public receivingInspectionService: ReceivingInspectionService, 
+    constructor(public receivingInspectionService: ReceivingInspectionService, 
         public receivingInspectionDomain: ReceivingInspectionDomain, public riParametersDomain: RiParametersDomain,
         notificationService: NotificationService, public tipSharedService: TipSharedService) {
-        super(name, receivingInspectionService, receivingInspectionDomain, notificationService, tipSharedService, true);
+        super('resultRi', receivingInspectionService, receivingInspectionDomain, notificationService, tipSharedService, true);
         this.receivingInspectionService = receivingInspectionService;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxAngularService;
+        this.riFirstArticle = {};
+    }
+    ngOnInit(): void {
         this.isInspectionComplete = true;
         this.findFormLoaded = {};
         this.resultAcceptedWarnings = [];
         this.failedCriteriaListGridContainer = this.enums.FAILED_CRITERIA_LIST_GRID_CONTAINER;
         this.failedCriteriaGenericName = this.enums.FAILED_CRITERIA_GENERIC_NAME;
-        // this.failedCriteriaListGridConfig = this.getFailedCriteriaListGridConfigs();
+        this.failedCriteriaListGridConfig = this.getFailedCriteriaListGridConfigs();
+        this.failedCriteriaListGridHelper = new GridHelper(this.dataService, this.failedCriteriaListGridContainer, this.failedCriteriaGenericName, null);
         this.failedCriteriaListGridData = [];
         this.riCritRequiredToolsList = [];
         this.riCriteriaRecordList = [];
@@ -155,7 +162,10 @@ export class RIResultController extends ReceivingInspectionCommonController {
             this.saveRiResult();
         });
         this.subscribeToEventQueueService(this.domain, 'CANCEL_RECEIVING_INSPECTION_CHANGES', () => {
-            this.domain.modifiedRiIdentRec = lodash.cloneDeep(this.domain.riIdentRec);
+            this.domain.modifiedRiIdentRec = lodash.cloneDeep(this.domain.riIdentRec) ?? {};
+            if (!this.domain.modifiedRiIdentRec.riRecord) {
+                this.domain.modifiedRiIdentRec.riRecord = {};
+            }
             // Verify if assigning funtions in child and calling from parent works.
             this.cancelChanges();
             this.loadRIResultUILayout();
@@ -200,6 +210,24 @@ export class RIResultController extends ReceivingInspectionCommonController {
             }, 300);
         }
         this.loadRiCritRequiredToolsValidationData();
+
+        this.inspectorRemarksTextEdit = () => {
+            this.valueChanged();
+        };
+    }
+
+    ngOnDestroy(): void {
+        super.onDestroy();
+    }
+
+    cancelChanges() {
+        // Nothing till now
+    }
+
+    setAccess() {
+        this.editAccessBasedOnModuleSetup = this.domain.allowViewEditInspections || (!this.objectIsEmpty(this.domain.currentSelectedRI)  && this.domain.currentSelectedRI.startedBy == this.userData.loginId);
+        this.fieldReadOnly = this.domain.isScreenReadOnly || this.objectIsEmpty(this.domain.currentSelectedRI) || !this.editAccessBasedOnModuleSetup
+                                || this.isFromRiUIConfig || this.domain.readOnlyRiRecord || (this.domain.currentSelectedRI.inspStatus == "C" && this.domain.riPwAdmin.editClosedInsp == 'F');
     }
 
     loadData() {
@@ -215,7 +243,10 @@ export class RIResultController extends ReceivingInspectionCommonController {
                 if (this.domain.riIdentRec.calculatedShelfLifeExpirationDate) {
                     this.domain.riIdentRec.calculatedShelfLifeExpirationDate = dateToFrmtDate(this.domain.riIdentRec.calculatedShelfLifeExpirationDate);
                 }
-                this.domain.modifiedRiIdentRec = lodash.cloneDeep(data);
+                this.domain.modifiedRiIdentRec = lodash.cloneDeep(data) ?? {};
+                if (!this.domain.modifiedRiIdentRec.riRecord) {
+                    this.domain.modifiedRiIdentRec.riRecord = {};
+                }
                 if ((this.domain.modifiedRiIdentRec.isSerialized == 'T' ||
                         (this.domain.modifiedRiIdentRec.riRecord && this.domain.modifiedRiIdentRec.riRecord.isSerialized == 'T') ||
                         this.domain.modifiedRiIdentRec.isLotControlled == 'T' ||
@@ -502,7 +533,7 @@ export class RIResultController extends ReceivingInspectionCommonController {
         return this.dataService.getTcmInventoryListForRiTransacts(params).then( result => result.data);
     }
 
-    inspectionComplete(ignoreRequiredToolValidation?) {
+    inspectionComplete(ignoreRequiredToolValidation?: boolean) {
         if (this.domain.modifiedRiIdentRec.riRecord.qtyOpen > 0) {
             let message = this.getVariMessage('INSPECTION_CANNNOT_BE_COMPLETED_AT_THIS_TIME').replace('%1%', this.getVariMessage('INSPECTION_OPEN_QTY_GREATER_THEN_ZERO'));
             this.showWarningMessages(message);
@@ -1478,8 +1509,8 @@ export class RIResultController extends ReceivingInspectionCommonController {
         // gridConfig.onToolbarPreparing = (e) => {
         //     getToolBarConfig(e, self, self.failedCriteriaListGridContainer, self.failedCriteriaGenericName, self.gridConfigList, self.vari[0]);
         // };
-        gridConfig.stateStoring = this.failedCriteriaListGridHelper.initGridStateStoring();
-        gridConfig.toolbar = this.failedCriteriaListGridHelper.getToolBarConfig(gridConfig.columns);
+        gridConfig.stateStoring = this.failedCriteriaListGridHelper?.initGridStateStoring();
+        gridConfig.toolbar = this.failedCriteriaListGridHelper?.getToolBarConfig(gridConfig.columns);
         
 
 
@@ -1884,8 +1915,11 @@ export class RIResultController extends ReceivingInspectionCommonController {
                 if (this.domain.riIdentRec.calculatedShelfLifeExpirationDate) {
                     this.domain.riIdentRec.calculatedShelfLifeExpirationDate = dateToFrmtDate(this.domain.riIdentRec.calculatedShelfLifeExpirationDate);
                 }
-                this.domain.modifiedRiIdentRec = lodash.cloneDeep(this.domain.riIdentRec);
-                this.domain.currentSelectedRI = this.domain.riIdentRec.riRecord;
+                this.domain.modifiedRiIdentRec = lodash.cloneDeep(this.domain.riIdentRec) ?? {};
+                if (!this.domain.modifiedRiIdentRec.riRecord) {
+                    this.domain.modifiedRiIdentRec.riRecord = {};
+                }
+                this.domain.currentSelectedRI = this.domain.riIdentRec.riRecord ?? {};
             }
         });
     }

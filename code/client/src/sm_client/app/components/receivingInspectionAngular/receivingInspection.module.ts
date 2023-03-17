@@ -28,6 +28,7 @@ import { ReceivingInspectionListModule } from "./receivingInspectionList/receivi
 import { DataSegmentFindFormModule } from "../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.module";
 import { ReceivingInspectionIdentificationModule } from "./receivingInspectionIdentification/receivingInspectionIdentification.module";
 import { NonTraceableResultModule } from "./receivingInspectionResult/nonTraceableResult/nonTraceableResult.module";
+import { TraceableResultModule } from "./receivingInspectionResult/traceableResult/traceableResult.module";
 
 @NgModule({
   imports: [
@@ -53,6 +54,7 @@ import { NonTraceableResultModule } from "./receivingInspectionResult/nonTraceab
     SupplierFindFormModule,
     CustomerFindFormModule,
     DataSegmentFindFormModule,
+    TraceableResultModule,
     UIRouterModule.forChild({
       states: [
         ReceivingInspectionState

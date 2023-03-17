@@ -34,7 +34,11 @@ export type ReceivingInspectionDomainEventTypes =
 | "RECEIVING_INSPECTION_INITIALIZE_LAYOUT"
 | "ADD_RI_DATA_SEGMENT"
 | "RELOAD_CRITERIA_TAB"
-| "RELOAD_RI_RESULT";
+| "RELOAD_RI_RESULT"
+| "RI_SETUP_LOADED"
+| "CANCEL_RI_PARAMETERS_CHANGES"
+| "CREATE_RI_PARAMETER_REVISION"
+| "UI_CONFIG_LANGUAGE_CHANGED";
 export interface ExtendedRIIdentificationRecordDTO extends RIIdentificationRecordDTO {
     isSerialized?: string;
     isLotControlled?: string;
@@ -97,12 +101,11 @@ export class ReceivingInspectionDomain extends EventQueueService<ReceivingInspec
 
 
          // Traceable Result
-         RITraceableResultData : any [];
-         currentRITraceableResultRecord : any;
-         currentRITraceableResultResult: any[];
-         firstRITraceableResultLoad: boolean
+         originalRiTraceableResultList : RiTransactDTO [];
+         currentRITraceableResultList: RiTransactDTO[];
+         currentRiTraceableResultRecord : RiTransactDTO;
          currentRITraceableResultIndex : number;
-         currentRITraceableResultResults:any[];
+         firstRITraceableResultLoad: boolean
 
             // Initiation Modal
         initiationData : any;
@@ -143,6 +146,7 @@ export class ReceivingInspectionDomain extends EventQueueService<ReceivingInspec
     modifiedRiIdentRec: ExtendedRIIdentificationRecordDTO;
     initiationCriteria: boolean;
     previewCriteria: boolean;
+    performNextStepParams: any[];
 
     constructor() {
         
@@ -228,9 +232,9 @@ export class ReceivingInspectionDomain extends EventQueueService<ReceivingInspec
         this.currentRINonTraceableResultIndex = 0;
 
         // Traceable Result
-        this.RITraceableResultData = [];
-        this.currentRITraceableResultRecord = {};
-        this.currentRITraceableResultResults = [];
+        this.originalRiTraceableResultList = [];
+        this.currentRiTraceableResultRecord = {};
+        this.currentRITraceableResultList = [];
         this.firstRITraceableResultLoad = false;
         this.currentRITraceableResultIndex = 0;
 
@@ -356,7 +360,37 @@ export class ReceivingInspectionDomain extends EventQueueService<ReceivingInspec
         this.selectedCriteriaIndex = index;
     }
 
+    getOriginalRiTraceableResultList() {
+        return this.originalRiTraceableResultList;
+    }
+
+    setOriginalRiTraceableResultList(originalRiTraceableResultList: RiTransactDTO[]) {
+        this.originalRiTraceableResultList = originalRiTraceableResultList;
+    }
+
+    getCurrentRiTraceableResultList() {
+        return this.currentRITraceableResultList;
+    }
+
+    setCurrentRiTraceableResultList(currentRiTraceableResultList: RiTransactDTO[]) {
+        this.currentRITraceableResultList = currentRiTraceableResultList;
+    }
     
+    getcurrentRiTraceableResultRecord() {
+        return this.currentRiTraceableResultRecord;
+    }
+
+    setcurrentRiTraceableResultRecord(currentRiTraceableResultRecord: RiTransactDTO) {
+        this.currentRiTraceableResultRecord = currentRiTraceableResultRecord;
+    }
+
+    getCurrentRiTraceableResultIndex() {
+        return this.currentRITraceableResultIndex;
+    }
+
+    setCurrentRiTraceableResultIndex(currentRiTraceableResultIndex: number) {
+        this.currentRITraceableResultIndex = currentRiTraceableResultIndex;
+    }
 
     
 }

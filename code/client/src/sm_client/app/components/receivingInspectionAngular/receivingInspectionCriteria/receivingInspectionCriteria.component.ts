@@ -769,98 +769,27 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
             this.tmpSelectedCriteria = e.component.getSelectedRowsData()[0] ?? {};
             this.handleSelection(e.component.getSelectedRowsData());
         };
+        gridConfig.onCellClick = ( e ) => {
+            $log.info( 'onCellClick', e );
+            e.component.selectRowsByIndexes( [e.rowIndex ]);
+        };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
         };
-        // gridConfig.customizeColumns = (columns, refreshColumnOnly) => {
-        //     if (refreshColumnOnly) {
-        //         return;
-        //     }
-        //     $.each(columns, (index, col) => {
-        //         if (col.dataField === 'defectCode') {
-        //             let defectCodes = lodash.cloneDeep(this.inspectionData.defectCodes) ?? [];
-        //             defectCodes.push({ "defectCode": '' });
-        //             col.lookup = {
-        //                 "dataSource": (options) => {
-        //                     return {
-        //                         "store": defectCodes
-        //                     };
-        //                 },
-        //                 "valueExpr":   'defectCode',
-        //                 "displayExpr": (item) => {
-        //                     if (item) {
-        //                         return item.defectCode + (item.defLongDesc ? " - " + item.defLongDesc : "");
-        //                     }
-        //                 }
-        //             };
-        //         }
-        //         if (col.dataField === 'serialNum') {
-        //             let transactList = lodash.cloneDeep(this.inspectionData.transactList) ?? [];
-        //             transactList.push({ "beginningSn": '' });
-        //             col.lookup = {
-        //                 "dataSource":  transactList,
-        //                 "valueExpr":   'beginningSn',
-        //                 "displayExpr": 'beginningSn'
-        //             };
-        //         }
-        //         if (col.dataField === 'attribute') {
-        //             col.lookup = {
-        //                 "dataSource": [ {
-        //                     "key":   'PASS',
-        //                     "value": 'PASS'
-        //                 },
-        //                 {
-        //                     "key":   'FAIL',
-        //                     "value": 'FAIL'
-        //                 },
-        //                 {
-        //                     "key":   '',
-        //                     "value": ''
-        //                 }
-        //                 ],
-        //                 "valueExpr":   'key',
-        //                 "displayExpr": 'value'
-        //             };
-        //         }
-        //         if (col.dataField === 'operationStatus') {
-        //             let operationStati = lodash.cloneDeep(this.inspectionData.operationStati) ?? [];
-        //             operationStati.push({ "statusCode": '' });
-        //             col.lookup = {
-        //                 "dataSource": (options) => {
-        //                     return {
-        //                         "store": operationStati
-        //                     };
-        //                 },
-        //                 "valueExpr":   'statusCode',
-        //                 "displayExpr": 'statusCode'
-        //             };
-        //         }
-        //         if (col.dataField === 'actionCode') {
-        //             col.lookup = {
-        //                 "dataSource": (options) => {
-        //                     let dataSourceConfiguration = {
-        //                         "store": this.actionList ? this.actionList : []
-        //                     };
-        //                     return dataSourceConfiguration;
-        //                 },
-        //                 "valueExpr":   'actionCode',
-        //                 "displayExpr": 'actionCode'
-        //             };
-        //         }
-        //         if (col.dataField === 'findingCode') {
-        //             col.lookup = {
-        //                 "dataSource": (options) => {
-        //                     let dataSourceConfiguration = {
-        //                         "store": this.findingList ? this.findingList : []
-        //                     };
-        //                     return dataSourceConfiguration;
-        //                 },
-        //                 "valueExpr":   'findingCode',
-        //                 "displayExpr": 'findingCode'
-        //             };
-        //         }
-        //     });
-        // }
+        gridConfig.onRowUpdating = (e) => {
+            $log.info( 'onRowUpdated', e );
+        };
+        gridConfig.onRowUpdated = ( e ) => {
+            $log.info( 'onRowUpdated', e );
+            this.dataModified();
+        };
+        gridConfig.onRowRemoved = (e) => {
+            for (let row of this.domain.RICriteriaListData) {
+                this.calculatePassFailQty(row);
+            }
+            e.component.refresh();
+            e.component.repaint();
+        };
         gridConfig.onEditorPreparing = ( e ) => {
             if (e.parentType == 'dataRow') {
                 $log.info('onEditorPreparing', e);
@@ -1110,24 +1039,6 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
             }
         };
 
-        gridConfig.onCellClick = ( e ) => {
-            $log.info( 'onCellClick', e );
-            e.component.selectRowsByIndexes( [e.rowIndex ]);
-        };
-        gridConfig.onRowUpdating = (e) => {
-            $log.info( 'onRowUpdated', e );
-        };
-        gridConfig.onRowUpdated = ( e ) => {
-            $log.info( 'onRowUpdated', e );
-            this.dataModified();
-        };
-        gridConfig.onRowRemoved = (e) => {
-            for (let row of this.domain.RICriteriaListData) {
-                this.calculatePassFailQty(row);
-            }
-            e.component.refresh();
-            e.component.repaint();
-        };
         gridConfig.stateStoring = this.receivingInspectionCriteriaGridHelper.initGridStateStoring();
         gridConfig.toolbar = this.receivingInspectionCriteriaGridHelper.getToolBarConfig(gridConfig.columns);
         return gridConfig;
