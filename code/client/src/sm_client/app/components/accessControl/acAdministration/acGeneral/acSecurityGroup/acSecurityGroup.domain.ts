@@ -4,8 +4,10 @@ import { Injectable } from "@angular/core";
 import { EventQueueService } from "../../../../../appEvent/event.queue.service";
 import $log from 'hlog';
 import { LocalizationService } from "../../../../../common/localizationServiceAngular/localizationService";
+import { TipSharedService } from "../../../../../sharedTools/tipSharedService.service";
 
-export type AcSecurityGroupEventTypes = 'UPDATE_LANG' | 'RECORD_CHANGED' | 'SAVE_DATA' | 'CREATE_DATA' ;
+
+export type AcSecurityGroupEventTypes = 'UPDATE_LANG' | 'RECORD_CHANGED' | 'SAVE_DATA' | 'CREATE_DATA' | 'UI_CONFIG_LANGUAGE_CHANGED';
 const AP = new WeakMap();
 @Injectable({
     providedIn: 'root',
@@ -18,7 +20,7 @@ export class AcSecurityGroupDomain extends EventQueueService<AcSecurityGroupEven
     newRecord: boolean;
     saveDataDisable: boolean;
     originalGridData: any[];
-    localizationService: any;
+    localizationService: LocalizationService;
     saveDataWarningModalActive: boolean;
     currentSelectedRecord: any;
     userData: any;
@@ -40,7 +42,6 @@ export class AcSecurityGroupDomain extends EventQueueService<AcSecurityGroupEven
         this.saveDataDisable = true;
         this.originalGridData = [];
         this.saveDataWarningModalActive = false;
-        this.localizationService = {};
         this.currentSelectedRecord = {}
     }
 
@@ -73,7 +74,7 @@ export class AcSecurityGroupDomain extends EventQueueService<AcSecurityGroupEven
     }
 
     isLanguageEdited() {
-        return this.localizationService.edited;
+        return this.localizationService?.edited;
     }
 
     dumpToLog () {

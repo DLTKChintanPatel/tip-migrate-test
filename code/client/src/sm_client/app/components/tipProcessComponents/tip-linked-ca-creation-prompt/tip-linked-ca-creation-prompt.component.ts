@@ -39,6 +39,8 @@ import { ExtendedChRecordType } from '../../complaintHandling/complaintHandlingC
 import { ChEvaluationDTO } from 'src/sm_client/app/common/dataservice/dto/chEvaluationDTO.model';
 import { CmRecord } from 'src/sm_client/app/common/dataservice/domain/cmRecord.model';
 import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { LinkedCaCreationRskRecordType } from '../../riskManagement/rskTaskPlan/rskTaskPlan.component';
+import { ExtendedFmeRecord } from '../../failureModeEffects/failureModeEffects.domain';
 
 export type LinkedCaCreationParams = {
 	parentLines?: LinkedCaCreationLineLetterType[];
@@ -70,7 +72,7 @@ export type LinkedCaCreationLineLetterType = (NcLineItem | ChEvaluationDTO) & {
 	moduleType?: string
 }  & {[key: string]: any};
 
-export type LinkedCaCreationParentRecordType = (Nonconform | ExtendedChRecordType | CmRecord) & {[key: string]: any}; // TODO Migration: add other record types when they are migrated (RSK, FME, CA)
+export type LinkedCaCreationParentRecordType = (Nonconform | ExtendedChRecordType | CmRecord | LinkedCaCreationRskRecordType | ExtendedFmeRecord) & {[key: string]: any}; // TODO Migration: add other record types when they are migrated (FME, CA)
 
 export interface caTypeRelations extends BaseDTO {
     caRelation?: (CaRelationDTO & RskCaRelationDTO)[];

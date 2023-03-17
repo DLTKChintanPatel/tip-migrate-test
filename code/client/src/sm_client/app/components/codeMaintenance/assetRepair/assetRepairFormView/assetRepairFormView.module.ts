@@ -14,6 +14,7 @@ import { PoNumberFindFormModule } from "../../../common/findFormAngular/poNumber
 import { CategoryCodeFindFormModule } from '../../../common/findFormAngular/categoryCodeFindForm/categoryCodeFindForm.module';
 import { DxHtmlEditorModule } from 'devextreme-angular';
 import { TipAttachmentBarModule } from '../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module';
+import { LinkedNcCreationPromptModule } from "../../../tipProcessComponents/linkedNcCreationPrompt/linkedNcCreationPrompt.module";
 
 
 @NgModule({
@@ -30,6 +31,7 @@ import { TipAttachmentBarModule } from '../../../tipBasicComponents/tip-attachme
     DxCheckBoxModule,
     TipAttributeDirectivesModule,
     GenericCodeMaintenanceFormViewModule,
+    LinkedNcCreationPromptModule,
     UIRouterModule.forChild({
       states: [
         assetRepairFormViewState
