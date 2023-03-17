@@ -1004,7 +1004,7 @@ import { RecordLockingRequestDTO } from '../../common/dataservice/dto/recordLock
         return null;
     }
 
-    saveRITransactList(serialOnly = false, deleteMissing, doValidation?:any) {
+    saveRITransactList(serialOnly = false, deleteMissing?, doValidation?:any) {
         deleteMissing == null ? deleteMissing = false : deleteMissing;
         this.saveFunction = this.saveRITransactList;
         return new Promise((resolve, reject) => {

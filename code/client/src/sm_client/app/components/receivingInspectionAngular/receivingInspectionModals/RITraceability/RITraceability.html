@@ -82,8 +82,8 @@
                     </div>
                     <div class="col-sm-5">
                         <div class="pull-right">
-                            <button class="btn btn-md btn-sm btn-primary" (click)="clickOK()">{{vari[0].SAVE}}</button>
-                            <button class="btn btn-md btn-sm btn-primary" (click)="clickCancel()">{{vari[0].CANCEL}}</button>
+                            <button class="btn btn-md btn-sm btn-primary" data-dismiss="modal" (click)="clickOK()">{{vari[0].SAVE}}</button>
+                            <button class="btn btn-md btn-sm btn-primary" data-dismiss="modal" (click)="clickCancel()">{{vari[0].CANCEL}}</button>
                             <button class="btn" [disabled]="isViewOnly" attr.title="{{vari[0].NEW}}" (click)="addTraceRow()" *ngIf="true || !isSerialized()"> <!-- TODO: -->
                                 <i class="glyphicon glyphicon-plus noMargin"></i>
                             </button>

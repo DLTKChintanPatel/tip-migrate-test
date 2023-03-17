@@ -746,7 +746,7 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
     }
 
     supplierDrillDownOpen() {
-        this.showInfoDrilldownFrom(this.inspectionParams.supplier, this.vari[0].SUPPLIER, this.enums.INFO_DRILLDOWN_TYPE.UNKNOWN);
+        this.showInfoDrilldownFrom(this.inspectionParams.supplier, this.vari[0].SUPPLIER, this.enums.INFO_DRILLDOWN_TYPE.SUPPLIER);
     }
 
     showInfoDrilldownFrom(fieldData, caption, type) {
