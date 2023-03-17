@@ -1,3 +1,4 @@
+import { InterfaceOptions } from '../domain/interfaceOptions.model';
 import { AgentOptions } from '../domain/agentOptions.model';
 export interface AgentInfoDTO {
     agentStatusPk?: number;
@@ -12,14 +13,15 @@ export interface AgentInfoDTO {
     nextStartTime?: string;
     lastRunTime?: string;
     interfaceOptionsPk?: number;
-    // interfaceOptions?: InterfaceOptions;
+    interfaceOptions?: InterfaceOptions;
     agentOprionsPk?: number;
     agentOptions?: AgentOptions;
     revisedBy?: string;
-    dateRevised?: Date | string;
+    dateRevised?: string;
     mrpVersion?: string;
     mrpDateRevised?: Date;
     interfaceOptionsString?: string;
     agentOptionsString?: string;
     lastImportDate?: string;
+    enableAgent?: string;
 }

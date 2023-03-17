@@ -5,4 +5,5 @@ export const businessUnitCronSchedularState : Ng2StateDeclaration = {
     name: 'app.accesscontrol.businessunitsetup.businessunitcronscheduler',
     url: '/businessunitcronscheduler',
     component: BusinessUnitCronSchedularComponent,
+
 }

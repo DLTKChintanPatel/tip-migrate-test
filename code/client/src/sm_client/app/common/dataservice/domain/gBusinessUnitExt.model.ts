@@ -13,4 +13,8 @@ export class GBusinessUnitExt implements BaseInterface{
     hostMatConsumption? : string;
     sfeActionItemEmailTemplate? : string;
     activateAcByProgCode? : string;
+    enableExternalLink?: string;
+    agentServer?: string;
+    prvntNonHostStepLaborChrg?: string;
+    sfeClockOnAutoPrompt?: string;
 }

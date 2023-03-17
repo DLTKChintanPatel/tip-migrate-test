@@ -697,6 +697,7 @@ export class RiskManagementComponent extends RiskManagementCommonController impl
                             this.domain.setSelectedListRow(data.rskData.rskRecord);
                             this.domain.currentGridResults[this.domain.currentRskRecordIndex] = data.rskData.rskRecord;
                             this.domain.setHeaderInfo(data.rskData.rskRecord);
+                            this.domain.dispatchEvent(this.BROADCAST_MESSAGES.RSK_RECORD_CHANGED);
                         }
                         this.cancelReassignModal();
                     });
