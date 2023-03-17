@@ -1387,6 +1387,14 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   FME_TASK_PLAN_RECORDS_FOR_CA_GRID_GENERIC_NAME = 'fmeTaskPlanRecordsForCaGridGenericName',
 
   SELECT_BOM_PART_REVISION_CONTAINER = 'selectBomPartRevisionContainer',
+    //IP/RI Charecteristic Management Criteria List
+    CHAR_MANAGEMENT_CRIT_LIST_CONTAINER = "charManagementCritListContainer",
+    CHAR_MANAGEMENT_CRIT_LIST_GENERIC_NAME = "charManagementCritListGenericName",
+    CHAR_MNG_PART_NUMBER_HEADER_GRID_CONTAINER = "charMngPartNumberHeaderGridContainer",
+    CHAR_MNG_PART_NUMBER_HEADER_TO_MAP_GRID_CONTAINER = "charMngPartNumberHeaderToMapGridContainer",
+
+    // char management part num/part rev grid
+    PART_NUM_PART_REV_CONTAINER = "charMangCritPartNumPartRevGridContainer",
 }
 
 export enum FIND_FORM_USE_CASES {

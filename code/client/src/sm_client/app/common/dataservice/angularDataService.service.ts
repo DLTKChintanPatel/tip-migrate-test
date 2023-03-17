@@ -2434,6 +2434,8 @@ import { SerialAssignResponseDTO } from './dto/serialAssignResponseDTO.model';
 import { TcBOMLowerRequestDTO } from './dto/tcBOMLowerRequestDTO.model';
 import { SerialAssignGetRequestDTO } from './dto/serialAssignGetRequestDTO.model';
 import { SerialAssignGetResponseDTO } from './dto/serialAssignGetResponseDTO.model';
+import { CharManagementCompleteResponseDTO } from './dto/charManagementCompleteResponseDTO.model';
+import { CharManagementDrawingUploadRequestDTO } from './dto/charManagementDrawingUploadRequestDTO.model';
 
 
 const HTTP = new WeakMap();
@@ -2443,6 +2445,7 @@ const Q = new WeakMap();
 })
 
 export class AngularDataService {
+    serverIpAddress: string;
     dataService: DataService;
     gridLayoutConfigCache: any = {};
     xhr: number;
@@ -10498,6 +10501,30 @@ export class AngularDataService {
 
     getGSerialAssignRecord(params: SerialAssignGetRequestDTO) {
         return this.doPut<SerialAssignGetResponseDTO>('sf/getGSerialAssignRecord', params); // returns single record based off SN, PN & BU
+    }
+
+    getCharManagementBubbles(params: CharManagementDataRequestDTO) {
+        return this.doPut<CharManagementBubblesDTO>('getCharManagementBubbles', params);
+    }
+
+    
+    completeCharManagement(params: CharManagementSaveRequestDTO) {
+        return this.doPut<CharManagementCompleteResponseDTO>('completeCharManagement', params);
+    }
+
+    setServerIpAddress(address: string) {
+        this.serverIpAddress = address;
+    }
+    getServerIpAddress() {
+        return this.serverIpAddress;
+    }
+
+    getCharManagementDrawingFile(params: CharManagementDataRequestDTO) {
+        return this.doPutBlob('getCharManagementDrawingFile', params);
+    }
+
+    updateCharManagementDrawing(file, additionalAttributes: CharManagementDrawingUploadRequestDTO) {
+        return this.uploadFileMultipart<BaseDTO>('uploadCharManagementDrawing', file, additionalAttributes);
     }
 
 }
