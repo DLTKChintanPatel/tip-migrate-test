@@ -80,7 +80,7 @@ export class SupplierMasterCommonController extends BaseComponentController {
         this.setHeaderInfo(newSup);
         this.getSrSetupRecord(newSup).then(data => {
             this.domain.setSrSetup(data);
-            this.domain.dispatchEvent('SM_RECORD_CHANGED');
+            this.domain.dispatchEvent('SUPPLIER_CHANGED');
         });
     }
 

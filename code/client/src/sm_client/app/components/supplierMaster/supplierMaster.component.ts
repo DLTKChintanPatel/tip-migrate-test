@@ -20,7 +20,25 @@ export class SupplierMasterComponent extends SupplierMasterCommonController impl
 
 
     ngOnInit(): void {
+        this.vari = this.dataService.returnLanguage();
+        if (!this.vari) {
+            this.initLanguage();
+        }
+        this.domain.allAttachmentBarSettings = [];
+        this.userData = this.dataService.getUser().getUserData();
+        this.activateBySiteCode = this.userData.businessUnitObj.activateSupplierBySiteCode == 'T' ? true : false;
+        this.buildAccessMap();
+        super.activate();
 
+        let self = this;
+
+        this.tipSharedService.rootScope.$on('UPDATE_LANG', () => {
+            this.vari = this.dataService.returnLanguage();
+        });
+
+        this.getSuppliers();
+
+        this.getPwadmin();
     }
 
     ngAfterViewInit(): void {
@@ -51,7 +69,7 @@ export class SupplierMasterComponent extends SupplierMasterCommonController impl
                     this.uiRouter.stateService.go('error', { "data": this.warningMessage });
                 } else {
                     this.domain.getCurrentSupplier().rstatus = 'A';
-                    this.domain.dispatchEvent('SM_RECORD_CHANGED');
+                    this.domain.dispatchEvent('SUPPLIER_CHANGED');
                 }
             });
         } else {
