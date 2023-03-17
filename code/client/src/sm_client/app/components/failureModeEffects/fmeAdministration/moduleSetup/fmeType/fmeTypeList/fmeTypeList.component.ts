@@ -36,7 +36,6 @@ export class FmeTypeListComponent extends FmeTypeCommonController implements OnI
         this.fmeTypeListGridContainer = this.enums.FME_TYPE_LIST_GRID_CONTAINER;
         this.fmeTypeListGenericName = this.enums.FME_TYPE_LIST_GRID_GENERIC_NAME;
         
-        // this.gridListConfig = this.getFmeTypeListCurrentGridConfig();
         this.isFilteredOrSorted = false;
         this.loadData();
     }
@@ -61,7 +60,7 @@ export class FmeTypeListComponent extends FmeTypeCommonController implements OnI
         this.gridListConfig = this.getFmeTypeListCurrentGridConfig();
     }
 
-    compareNumericIgnoringNull(value1: number, value2: number) {    // TODO: verify
+    compareNumericIgnoringNull(value1: number, value2: number) {   
         if (value1 === null) {
             return 1;
         }

@@ -8,7 +8,7 @@ import { NotificationTemplateFindFormComponent, NotificationTemplateFindFormEven
 import { LazyLoadedChildHelper } from './../../../../../../../sharedTools/LazyLoadedChildHelper';
 
 @Component({
-    selector: 'fme-escalation-component',
+    selector: 'fme-escalation',
     templateUrl: './fmeEscalation.html' 
 })
 export class FmeEscalationComponent extends FmeTypeCommonController implements OnInit, OnDestroy {
