@@ -7574,8 +7574,9 @@
     [supplierRestObj]="domain.reassignFindFormSettings.supplierRestObj"
     [parentType]="domain.reassignFindFormSettings.parentType"
     [showCCLoginFld]="domain.reassignFindFormSettings.showCCLoginFld"
-    (onReassign)="domain.reassignNc($event)"
     [parentScope]="domain.reassignFindFormSettings.thisContext"></tip-reassignee-find-form>
+
+    <tip-sfe-clock [lang]="vari[0]" (refreshMultiClockState)="refreshMultiClockState()" (startOperationIfNotStarted)="startOperationIfNotStarted()"></tip-sfe-clock>
 
     <ng-template #inventoryItemNumberViewTemplate let-options="options">
         <div class="cell-findform-editbox" [ngClass]="{'tip-required-traceability-blue-background': options.data.traceByInventoryItemNumber == 'T'}">

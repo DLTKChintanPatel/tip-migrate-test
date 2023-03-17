@@ -20,7 +20,6 @@ import { GRID_CONTAINERS_GENERIC_NAMES, ITEM_MASTER_HOLD, MESSAGE_DIALOG_BOX } f
 import { ActionItem } from "../../common/dataservice/domain/actionItem.model";
 import { OperationStepBatchDTO } from "../../common/dataservice/dto/operationStepBatchDTO.model";
 import { SFEToolUsageDTO } from "../../common/dataservice/dto/sFEToolUsageDTO.model";
-import { CustomElementGetResponseDTO } from "../../common/dataservice/dto/customElementGetResponseDTO.model";
 import { CustomElementDTO } from "../../common/dataservice/dto/customElementDTO.model";
 import { buildfailedOpCode, getToFixedOrIntegerValue } from "../../utils/tipUtils";
 import { TipAttachmentBarComponent, TipAttachmentSettings } from "../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
@@ -84,7 +83,6 @@ import { UserSkillLevelAccessInfo } from "../../common/dataservice/domain/userSk
 import { TestInspectListRequestDTO } from "../../common/dataservice/dto/testInspectListRequestDTO.model";
 import { SFEInstructionDataRequestDTO } from "../../common/dataservice/dto/sFEInstructionDataRequestDTO.model";
 import { SFEClockRequestDTO } from "../../common/dataservice/dto/sfeClockRequestDTO.model";
-import { runClockOff, runClockOn, runMultiClock } from "../common/sfeClock/sfeClock.controller";
 import { GetWorkOrderOperationStepsForMassUpdateRequestDTO } from "../../common/dataservice/dto/getWorkOrderOperationStepsForMassUpdateRequestDTO.model";
 import { SFEClockOnValidationsRequestDTO } from "../../common/dataservice/dto/sfeClockOnValidationsRequestDTO.model";
 import { SFEClockOnValidationsResponseDTO } from "../../common/dataservice/dto/sfeClockOnValidationsResponseDTO.model";
@@ -106,6 +104,7 @@ import { DataSegmentSupOverride } from "../../common/dataservice/domain/dataSegm
 import { MaterialExpirSupOverride } from "../../common/dataservice/domain/materialExpirSupOverride.model";
 import DataSource from "devextreme/data/data_source";
 import { WorkOrderCompleteRequest } from "../../common/dataservice/dto/workOrderCompleteRequest.model";
+import { GridHelper } from "../tipBasicComponents/grid/gridHelper.util";
 
 export const TRANSPARENT_IMAGE = "R0lGODlhAQABAPAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw==";
 export class ShopFloorExecutionCommonController extends BaseComponentController {
@@ -245,6 +244,15 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
     viewOverrideAttachSettings: TipAttachmentSettings;
     currentSelectedViewOverrideRecord: DataSegmentSupOverride | MaterialExpirSupOverride;
     materialExpirViewOverrideGridConfig: TipGridConfig<any>;
+    customDataCalcGridHelper: Map<number, GridHelper>;
+    invItemNumberGridHelper: Map<number, GridHelper>;
+    sfeTimeLapseInfoGridHelper: Map<number, GridHelper>;
+    sfeTimeLapseInfoGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
+    sfeTimeLapseInfoGridGenericName: GRID_CONTAINERS_GENERIC_NAMES;
+    invItemNumberGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
+    invItemNumberGridGenericName: GRID_CONTAINERS_GENERIC_NAMES;
+    customDataCalcGridContainer: string;
+    customDataCalcGridGenericName: string;
     
     constructor(public name: string, public domain: ShopFloorExecutionDomain, public tipSharedService: TipSharedService, 
         public shopFloorExecutionService: ShopFloorExecutionService) {
@@ -999,7 +1007,6 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
     }
 
     refreshSfeOperationQuickGrid(): void {
-        // TODO Migration, need to use grid instance once all instances are done
         let dataGrid = this.domain.sfeOperationQuickDataGrid.getGridInstance();
         if (dataGrid) {
             dataGrid.refresh();
@@ -3874,20 +3881,19 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                 return true;
             }
         } else {
-            // TODO Migration Need to have a method to get customdatacalc grid component
-            // let dataGrid = getGridInstance( this.customDataCalcGridContainer + element.id);
-            // if (dataGrid) {
-            //     let selectedRow = dataGrid.getSelectedRowsData();
-            //     if (selectedRow && selectedRow.length > 0) {
-            //         return selectedRow[0].retrievalMethod == 'Formula'
-            //             || selectedRow[0].retrievalMethod == 'Entry'
-            //             || element.isReadOnly;
-            //     } else {
-            //         return true;
-            //     }
-            // } else {
-            //     return true;
-            // }
+            let dataGrid = this.domain.customElementGridComponents.get(element.id).getGridInstance();
+            if (dataGrid) {
+                let selectedRow = dataGrid.getSelectedRowsData();
+                if (selectedRow && selectedRow.length > 0) {
+                    return selectedRow[0].retrievalMethod == 'Formula'
+                        || selectedRow[0].retrievalMethod == 'Entry'
+                        || element.isReadOnly;
+                } else {
+                    return true;
+                }
+            } else {
+                return true;
+            }
         }
     }
 
@@ -3905,18 +3911,17 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                 element.selectedRowIndex = rows.findIndex(row => row.data.piece == selectedRow.piece);
             }
         } else {
-            // TODO Migration Need to have a method to get customdatacalc grid component
-            // let dataGrid = getGridInstance(this.customDataCalcGridContainer + element.id);
-            // let selectedRow = dataGrid.getSelectedRowsData()[0];
-            // let rows = dataGrid.getVisibleRows();
-            // element.selectedRowIndex = rows.findIndex(row => row.data.identifier == selectedRow.identifier);
-            // this.machineDataRetrievalMethod = '';
-            // this.deviceId = selectedRow.deviceId ? selectedRow.deviceId : (element.machineDataDeviceId ? element.machineDataDeviceId : "");
-            // this.testName = selectedRow.testName ? selectedRow.testName : (element.machineDataTestName ? element.machineDataTestName : "");
+            let dataGrid = this.domain.customElementGridComponents.get(element.id).getGridInstance();
+            let selectedRow = dataGrid.getSelectedRowsData()[0];
+            let rows = dataGrid.getVisibleRows();
+            element.selectedRowIndex = rows.findIndex(row => row.data.identifier == selectedRow.identifier);
+            this.machineDataRetrievalMethod = '';
+            this.deviceId = selectedRow.deviceId ? selectedRow.deviceId : (element.machineDataDeviceId ? element.machineDataDeviceId : "");
+            this.testName = selectedRow.testName ? selectedRow.testName : (element.machineDataTestName ? element.machineDataTestName : "");
 
             
-            // this.machineDataRetrievalMethod = MachineRetrievalMethods[selectedRow.retrievalMethod] ?? "";
-            // this.machineVariableActual = null;
+            this.machineDataRetrievalMethod = MachineRetrievalMethods[selectedRow.retrievalMethod] ?? "";
+            this.machineVariableActual = null;
         }
     }
 
@@ -5680,7 +5685,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
     }
 
     clockOff(fromGroupManagement: boolean = false, groupManagementInfo?: OperationStepBatchDTO): Promise<void> {
-        return runClockOff(this.userData.loginId, this.domain, this, fromGroupManagement, groupManagementInfo).then(result => {
+        return this.domain.tipSfeClockComponent.runClockOff(this.userData.loginId, this.domain, this, fromGroupManagement, groupManagementInfo).then(result => {
             $log.info("clockOff: ", result);
             if (result.clockedOff) {
                 if (result.userId == this.userData.loginId) {
@@ -7069,6 +7074,11 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                 if (element.elementType == 'timeControlled') {
                     element.startDateFieldChangeEvent = this.startStampClickEvent.bind(this);
                     element.stopDateFieldChangeEvent = this.stopStampClickEvent.bind(this);
+                    if (element.dataGrid) {
+                        this.invItemNumberGridHelper.set(element.elementId, new GridHelper(this.tipSharedService.dataService, 
+                            this.invItemNumberGridContainer + element.elementId.toString(), this.invItemNumberGridGenericName, 
+                            element.dataGrid.getGridInstance()));
+                    }
                 }
                 if (element.elementType === 'datetime') {
                     element.showStampUnStampButton = true;
@@ -7102,8 +7112,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                 }
                 if (element.elementType === 'attachmentbarWithTextarea') {
                     element.attachmentSettings = this.getAttachmentSettings(false, groupManagementInfo);
-                    // TODO migration need to get attachment bar components from elements
-                    // this.instCustomElementAttachmentBarSettings.push(element.attachmentSettings);
+                    this.instCustomElementAttachmentBarComponents.push(element.attachmentBarComponent);
                     element.attachmentSaveEvent = () => {
                         this.customeElementDataInstUpdated();
                         if (!this.customElementData[element.id]) {
@@ -7163,9 +7172,14 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                                     this.domain.timeLapseBatchSelectGridData = data.timeLapseBatchSelectList;
                                     this.setStatusTimeLapseBatchSelectList(data.timeLapseOperationDataList, data.timeLapseBatchSelectList);
                                     this.updateTimeLapseView(this.customDataCaptureInstView, this.customInstElementsDataFromDb, this.customElementData, groupManagementInfo);
+                                    if (element.dataGrid) {
+                                        this.sfeTimeLapseInfoGridHelper.set(element.elementId, new GridHelper(this.tipSharedService.dataService, 
+                                            this.sfeTimeLapseInfoGridContainer + element.elementId.toString(), this.sfeTimeLapseInfoGridGenericName, 
+                                            element.dataGrid.getGridInstance()));
+                                    }
                                 }
                             }
-
+                            
                             customElementCounter += 1;
                             if (customElementCounter == this.customDataCaptureInstView.length) {
                                 resolveFunc();
@@ -7198,6 +7212,12 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                     this.numOfCustomRows.set(element.id, this.currentCustomGrid.get(element.id).length);
                     this.customDataCalculationElements.push(element);
                     this.elementIdtoCustomElement.set(element.id, this.customDataCalculationElements.length - 1);
+                    if (element.dataGrid) {
+                        this.customDataCalcGridHelper.set(element.elementId, new GridHelper(this.tipSharedService.dataService, 
+                            this.customDataCalcGridContainer + element.elementId.toString(), this.customDataCalcGridGenericName + element.elementId.toString(), 
+                            element.dataGrid.getGridInstance()));
+                        this.domain.customElementGridComponents.set(element.elementId, element.dataGrid);
+                    }
                 }
 
                 if (element.elementType == 'recordAsset' && element.assetInputType == 'undefined') {
@@ -7617,14 +7637,14 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
 
     performMultiClock(): void {
         $log.info("performMultiClock");
-        return runMultiClock(this);
+        this.domain.tipSfeClockComponent.runMultiClock(this.userData, this.domain);
     }
 
     performClockOn(): void {
         this.doExtendChecks = true;
         this.selectCurrentOperation();
         this.checkForTimeLapseWarning().then(() => {
-            runClockOn(this.userData.loginId, this.domain, this).then(result => {
+            this.domain.tipSfeClockComponent.runClockOn(this.userData.loginId, this.domain, this.userData).then(result => {
                 if (result.lessSerialValidationFailed) {
                     return;
                 }
