@@ -1,3 +1,4 @@
+<!-- --ignore-html-conversion -->
 <div role="tabpanel" class="tab-pane active white-bk">
     <!-- General Fieldset -->
     <div class="row margin-btn-rows">
@@ -104,7 +105,7 @@
                                     <label>{{vari[0].ESCALATION_LEVEL_LIMIT}}</label>
                                 </div>
                                 <div class="col-md-4 col-sm-6">
-                                    <input type="text" validate-number min="0" class="form-control" [disabled]="screenIsViewOnly" (blur)="escLevelLimitBlurred()" [(ngModel)]="domain.currentBuRecord.escLevelLimit" (focus)="helpModalListener(vari[0].ESCALATION_LEVEL_LIMIT, 'Escalation_Level_Limit', '11acf17cc65ebbeccb90a9da5bb7ba43a728eb462801a47035e7917cb84bded2:7')"/>
+                                    <input type="text" validateNumber min="0" class="form-control" [disabled]="screenIsViewOnly" (blur)="escLevelLimitBlurred()" [(ngModel)]="domain.currentBuRecord.escLevelLimit" (focus)="helpModalListener(vari[0].ESCALATION_LEVEL_LIMIT, 'Escalation_Level_Limit', '11acf17cc65ebbeccb90a9da5bb7ba43a728eb462801a47035e7917cb84bded2:7')"/>
                                 </div>
                             </div>
                         </div>
@@ -657,7 +658,7 @@
 
 
 <tip-reassignee-find-form [lang]="vari[0]" *ngIf="reassigneeFindForm.componentLoaded" 
- (onOkClicked)="approvalGroupClickOk($event)" [fromModuleScreen]="fromModuleScreen" [parentScope]="thisContext"></tip-reassignee-find-form>
+ (onOkClicked)="approvalGroupClickOk($event)" [approvalOnly]="approvalOnly" [fromModuleScreen]="modalType" [parentScope]="thisContext"></tip-reassignee-find-form>
 
 <tip-notification-template-find-form [lang]="vari[0]" *ngIf="notificationTemplateFindForm.componentLoaded
 "  (onOkClicked)="notificationTemplateGridClickOK($event)"  [moduleType]="'SFE'" [templateDescriptionFromParent]="enums.SFE_ACTION_ITEM_EMAIL_TEMPLATE"  ></tip-notification-template-find-form>

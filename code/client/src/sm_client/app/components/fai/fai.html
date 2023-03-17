@@ -1,11 +1,12 @@
+<!-- --ignore-html-conversion -->
 <div class="page-bar">
     <ul class="page-breadcrumb">
         <li>
-            <a ui-sref="app.dashboard">{{vm.vari[0].HOME}}</a>
+            <a uiSref="app.dashboard">{{vari[0].HOME}}</a>
             <i class="fa fa-circle"></i>
         </li>
         <li>
-            <a ui-sref="app.fai.faiquery">{{vm.vari[0].FAI_INSPECT}}</a>
+            <a uiSref="app.fai.faiquery">{{vari[0].FAI_INSPECT}}</a>
         </li>
     </ul>
 </div>
@@ -15,40 +16,36 @@
         <div class="hidden-xs" style="display: inline-block;">
             <span><i class="glyphicon glyphicon-remove-circle"></i></span>
         </div>
-        <div class="hidden-xs" style="display: inline-block;" ng-attr-title="{{vm.vari[0].FAI_INSPECT}}">{{vm.vari[0].FAI_INSPECT}}</div>
+        <div class="hidden-xs" style="display: inline-block;" attr.title="{{vari[0].FAI_INSPECT}}">{{vari[0].FAI_INSPECT}}</div>
 
         <div class="pull-right">
-            <button class="btn" ng-attr-title="{{vm.vari[0].BEGINNING}}" ng-disabled="!vm.allowPrevFai()" ng-click="vm.firstFai()">
+            <button class="btn" attr.title="{{vari[0].BEGINNING}}" [disabled]="!allowPrevFai()" (click)="firstFai()">
                 <i class="glyphicon glyphicon-step-backward noMargin"></i>
             </button>
-            <button class="btn" ng-attr-title="{{vm.vari[0].BACK}}" ng-disabled="!vm.allowPrevFai()" ng-click="vm.prevFai()">
+            <button class="btn" attr.title="{{vari[0].BACK}}" [disabled]="!allowPrevFai()" (click)="prevFai()">
                 <i class="glyphicon glyphicon-backward noMargin"></i>
             </button>
-            <button class="btn" ng-attr-title="{{vm.vari[0].FORWARD}}" ng-disabled="!vm.allowNextFai()" ng-click="vm.nextFai()">
+            <button class="btn" attr.title="{{vari[0].FORWARD}}" [disabled]="!allowNextFai()" (click)="nextFai()">
                 <i class="glyphicon glyphicon-forward noMargin"></i>
             </button>
-            <button class="btn" ng-attr-title="{{vm.vari[0].END}}" ng-disabled="!vm.allowNextFai()" ng-click="vm.lastFai()">
+            <button class="btn" attr.title="{{vari[0].END}}" [disabled]="!allowNextFai()" (click)="lastFai()">
                 <i class="glyphicon glyphicon-step-forward noMargin"></i>
             </button>
-            <button class="btn" ng-attr-title="{{vm.vari[0].NEW}}" ng-disabled="!vm.canCreateFai() || this.domain.userViewOnly" ng-click="vm.createFaiButton()">
+            <button class="btn" attr.title="{{vari[0].NEW}}" [disabled]="!canCreateFai() || this.domain.userViewOnly" (click)="createFaiButton()">
                 <i class="glyphicon glyphicon-plus noMargin"></i>
             </button>
-            <button class="btn" ng-attr-title="{{vm.vari[0].DELETE}}" ng-disabled="!vm.canDeleteFai() || this.domain.userViewOnly" ng-click="vm.deleteFaiButton()">
+            <button class="btn" attr.title="{{vari[0].DELETE}}" [disabled]="!canDeleteFai() || this.domain.userViewOnly" (click)="deleteFaiButton()">
                 <i class="glyphicon glyphicon-minus noMargin"></i>
             </button>
-            <button class="btn" ng-attr-title="{{vm.vari[0].SAVE}}" ng-disabled="!vm.canSaveFai() || this.domain.userViewOnly" ng-click="vm.saveFaiChanges()">
+            <button class="btn" attr.title="{{vari[0].SAVE}}" [disabled]="!canSaveFai() || this.domain.userViewOnly" (click)="saveFaiChanges()">
                 <i class="glyphicon glyphicon-ok noMargin"></i>
             </button>
-            <button class="btn" ng-attr-title="{{vm.vari[0].CANCEL}}" ng-disabled="!vm.canCancelFai() || this.domain.userViewOnly" ng-mousedown="vm.cancelFaiChanges()">
+            <button class="btn" attr.title="{{vari[0].CANCEL}}" [disabled]="!canCancelFai() || this.domain.userViewOnly" (mousedown)="cancelFaiChanges()">
                 <i class="glyphicon glyphicon-remove noMargin"></i>
             </button>
-            <button class="btn" ng-attr-title="{{vm.vari[0].AUDIT_TRAIL}}" ng-disabled="!vm.canViewAudits()" ng-click="vm.showAuditTrail('FAI', vm.domain.selectedRow.ipFirstRecptId, vm.domain.selectedRow.businessUnit)" ng-hide="vm.userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'">
+            <button class="btn" attr.title="{{vari[0].AUDIT_TRAIL}}" [disabled]="!canViewAudits()" (click)="showAuditTrail()" [hidden]="userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'">
                 <i class="fa fa-history"></i>
             </button>
-            <!-- <button class="btn" ng-attr-title="{{vm.vari[0].DOWNLOAD_REPORT}}" ng-disabled="!vm.canDownload()" ng-click="vm.downloadReport()">
-                <i class="glyphicon glyphicon-download-alt noMargin"></i>
-            </button> -->
-
         </div>
     </h4>
 </div>
@@ -56,22 +53,22 @@
 <div>
     <div class="Header-drawable-wrapper">
         <ul class="nav nav-tabs" role="tablist">
-            <li id="faiQueryTab" role="presentation" ui-sref-active="active">
-                <a id="faiquery" ng-attr-title="{{vm.vari[0].QUERY}}" class="inner_tab wrap-lablel" ui-sref="app.fai.faiquery"
+            <li id="faiQueryTab" role="presentation" uiSrefActive="active">
+                <a id="faiquery" attr.title="{{vari[0].QUERY}}" class="inner_tab wrap-lablel" uiSref="app.fai.faiquery"
                     aria-controls="tab_disposition" role="tab">
-                        {{vm.vari[0].QUERY}}
+                        {{vari[0].QUERY}}
                     </a>
             </li>
-            <li id="faiListing" role="presentation" ui-sref-active="active">
-                <a id="failist" ng-attr-title="{{vm.vari[0].LIST}}" class="inner_tab wrap-lablel" ui-sref="app.fai.failist"
+            <li id="faiListing" role="presentation" uiSrefActive="active">
+                <a id="failist" attr.title="{{vari[0].LIST}}" class="inner_tab wrap-lablel" uiSref="app.fai.failist"
                     aria-controls="tab_disposition" role="tab">
-                        {{vm.vari[0].LIST}}
+                        {{vari[0].LIST}}
                     </a>
             </li>
-            <li id="faiInspection" role="presentation" ui-sref-active="active">
-                <a id="faiinspect" ng-attr-title="{{vm.vari[0].FAI_INSPECT}}" class="inner_tab wrap-lablel" ui-sref="app.fai.faiinspect"
+            <li id="faiInspection" role="presentation" uiSrefActive="active">
+                <a id="faiinspect" attr.title="{{vari[0].FAI_INSPECT}}" class="inner_tab wrap-lablel" uiSref="app.fai.faiinspect"
                     aria-controls="tab_disposition" role="tab">
-                        {{vm.vari[0].FAI_INSPECT}}
+                        {{vari[0].FAI_INSPECT}}
                     </a>
             </li>
         </ul>
@@ -79,34 +76,4 @@
     <ui-view></ui-view>
 </div>
 
-<!-- General warning model -->
-<div class="modal" id="warningFaiMess" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
-        <div class="modal-dialog" role="document" style="margin-top: 160px;">
-            <div class="modal-content">
-                <div class="modal-body" style="white-space:pre-line;">
-                    {{vm.faiWarningMessage}}
-                </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK }}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK }}</div></button>
-                </div>
-            </div>
-        </div>
-    </div>
-
-<!-- Yes/No Warning Modal -->
-<div class="modal" id="warningMessFaiYesNo" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
-    <div class="modal-dialog" role="document" style="margin-top: 160px;">
-        <div class="modal-content">
-            <div class="modal-body" style="white-space:pre-line;">
-                {{vm.faiWarningMessage}}
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-default"  ng-attr-title="{{vm.vari[0].YES}}" ng-click="vm.clickFaiWarningYes()"><div class="fixed-length" style="width: 55px;">{{ vm.vari[0].YES}}</div></button>
-                <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].NO}}" ng-click="vm.clickFaiWarningNo()"><div class="fixed-length" style="width: 30px;" >{{vm.vari[0].NO}}</div></button>
-            </div>
-        </div>
-    </div>
-</div>
-
-<!-- audit trail -->
-<div ng-include ="'./app/common/html/global/auditTrail.html'"></div>
+<tip-audit-trail [vari]="vari" *ngIf="auditTrailComponent.componentLoaded"></tip-audit-trail>

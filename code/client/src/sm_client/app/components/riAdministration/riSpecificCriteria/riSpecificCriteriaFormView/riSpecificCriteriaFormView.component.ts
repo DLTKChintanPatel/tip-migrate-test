@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { AfterViewInit, Component, EventEmitter, OnDestroy, OnInit, Output, ViewChild } from '@angular/core';
 import DataService from '../../../../common/dataservice/dataService';
 import { UIRouter } from '@uirouter/angular';
 import { RiSpecificCriteriaFormViewService } from './riSpecificCriteriaFormView.service';
@@ -40,9 +40,10 @@ import { RiCriteria } from 'src/sm_client/app/common/dataservice/domain/riCriter
 import { StateTransitionInfo } from '../../../baseComponent.controller';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { RiSpecificCriteriaHistoryRequestDTO } from 'src/sm_client/app/common/dataservice/dto/riSpecificCriteriaHistoryRequestDTO.model';
+import { CharManagementFormView } from '../../../charManagement/charManagementFormView/charManagementFormView.component';
 
 @Component({
-    selector: 'specific-criteria-form-view',
+    selector: 'ri-specific-criteria-form-view',
     templateUrl: './riSpecificCriteriaFormView.html'
 })
 export class RiSpecificCriteriaFormView extends RiSpecificCriteriaCommonController implements OnInit, OnDestroy, AfterViewInit {
@@ -56,6 +57,12 @@ export class RiSpecificCriteriaFormView extends RiSpecificCriteriaCommonControll
     assetNumberFindForm = new LazyLoadedChildHelper<AssetNumberFindFormComponent>();
     assetFamilyFindForm = new LazyLoadedChildHelper<AssetFamilyFindFormComponent>();
     partNumberFindForm = new LazyLoadedChildHelper<PartNumberFindFormComponent>();
+    critRecord: any;
+    numOfCurrentCustomRows: number;
+    methodDesc: string;
+    classificationCodeDesc: string;
+    skillLevelDesc: string;
+    inspectionLevelDesc: string;
     // okExecute: string;
 	@ViewChild(AssetNumberFindFormComponent) set assetNumberFindFormInit(e: AssetNumberFindFormComponent) {
         this.assetNumberFindForm.componentSetter(e);
@@ -140,10 +147,10 @@ export class RiSpecificCriteriaFormView extends RiSpecificCriteriaCommonControll
     stepVal: number;
     reToolsEditRowIndex: number;
     requiredToolsEdit: boolean;
-    externalScope: boolean;
+    externalScope: CharManagementFormView;
     expanded: boolean;
     isRequired: boolean;
-
+    @Output() onContentReady = new EventEmitter();
     constructor(riSpecificCriteriaFormViewService: RiSpecificCriteriaFormViewService, riSpecificCriteriaDomain: RiSpecificCriteriaDomain, tipSharedService: TipSharedService) {
         super("riSpecificCriteriaFormView", riSpecificCriteriaDomain, tipSharedService, riSpecificCriteriaFormViewService)
         this.riSpecificCriteriaFormViewService = riSpecificCriteriaFormViewService;
@@ -223,6 +230,9 @@ export class RiSpecificCriteriaFormView extends RiSpecificCriteriaCommonControll
         this.setAuditEditorConfig();
         this.setEditorConfig();
         this.refreshDataOnFormView();
+        if (this.onContentReady) {
+            this.onContentReady.emit({ "childScope": this });
+        }
     }
 
     refreshDataOnFormView() {
@@ -262,7 +272,7 @@ export class RiSpecificCriteriaFormView extends RiSpecificCriteriaCommonControll
 
     instTextEdited() {
         this.domain.record.isInstTextRevised = 'T';
-        this.codeMaintenanceFormViewComponent.valueChanged();
+        this.dataChanged();
     }
 
     setMemoAndAttachment() : void {
@@ -412,11 +422,16 @@ export class RiSpecificCriteriaFormView extends RiSpecificCriteriaCommonControll
             if (!fromExternal) {
                 this.getRequiredToolsGridList(this.domain.record);
             }
+            if (fromExternal) {
+                if (!this.domain.isNewRecord() && this.externalScope && this.externalScope.charDimEnabled) {
+                    this.readOnly = false;
+                }
+            }
         }
     }
 
     scheduleTypeToggle() {
-        this.codeMaintenanceFormViewComponent.valueChanged();
+        this.dataChanged();
         this.enableDisableFrequencyFields();
     }
 
@@ -469,7 +484,7 @@ export class RiSpecificCriteriaFormView extends RiSpecificCriteriaCommonControll
     }
 
     measurementReqToggle() {
-        this.codeMaintenanceFormViewComponent.valueChanged();
+        this.dataChanged();
         this.enableDisableMeasurmentReq();
     }
 
@@ -480,7 +495,7 @@ export class RiSpecificCriteriaFormView extends RiSpecificCriteriaCommonControll
     }
 
     measurementRequiredToggle() {
-        this.codeMaintenanceFormViewComponent.valueChanged();
+        this.dataChanged();
         this.changeMeasurementReq();
     }
 
@@ -542,7 +557,7 @@ export class RiSpecificCriteriaFormView extends RiSpecificCriteriaCommonControll
     }
 
     classificationCodeToggle() {
-        this.codeMaintenanceFormViewComponent.valueChanged();
+        this.dataChanged();
         this.classCodeChanged();
     }
 
@@ -562,7 +577,7 @@ export class RiSpecificCriteriaFormView extends RiSpecificCriteriaCommonControll
     }
 
     methodToggle() {
-        this.codeMaintenanceFormViewComponent.valueChanged();
+        this.dataChanged();
         this.methodChanged();
     }
 
@@ -685,7 +700,7 @@ export class RiSpecificCriteriaFormView extends RiSpecificCriteriaCommonControll
     }
 
     requiredAssetToggle() {
-        this.codeMaintenanceFormViewComponent.valueChanged();
+        this.dataChanged();
         this.handleRequiredToolChanged();
     }
 
@@ -805,17 +820,17 @@ export class RiSpecificCriteriaFormView extends RiSpecificCriteriaCommonControll
 
     visibleAttachmentSaveEvent(event: number) {
         this.domain.record.attachmentGrpViewable = event;
-        this.codeMaintenanceFormViewComponent.valueChanged();
+        this.dataChanged();
     }
 
     dmTemplateAttachmentSaveEvent (event: number) {
         this.domain.record.attachmentGrpTemplate = event;
-        this.codeMaintenanceFormViewComponent.valueChanged();
+        this.dataChanged();
     }
 
     instAttachmentSaveEvent (event: number) {
         this.domain.record.attachmentGrp = event;
-        this.codeMaintenanceFormViewComponent.valueChanged();
+        this.dataChanged();
     }
 
     updateDomainCritObjectOnTabChange () {
@@ -837,11 +852,11 @@ export class RiSpecificCriteriaFormView extends RiSpecificCriteriaCommonControll
         } else if (this.domain.record && this.domain.record.machineCapable != "T") {
             this.resetMachineData(this.domain.record);
         }
-        this.codeMaintenanceFormViewComponent.valueChanged();
+        this.dataChanged();
     }
 
     toleranceTypeToggle() {
-        this.codeMaintenanceFormViewComponent.valueChanged();
+        this.dataChanged();
         this.handleTolearenceTypeSelection();
     }
 
@@ -954,7 +969,7 @@ export class RiSpecificCriteriaFormView extends RiSpecificCriteriaCommonControll
                 default:
                     break;
             }
-            this.codeMaintenanceFormViewComponent.valueChanged();
+            this.dataChanged();
         }
     }
 
@@ -991,7 +1006,7 @@ export class RiSpecificCriteriaFormView extends RiSpecificCriteriaCommonControll
         } else {
             this.stepVal = 1;
         }
-        this.codeMaintenanceFormViewComponent.valueChanged();
+        this.dataChanged();
     }
 
     isPlanCodeSpecial () {
@@ -1086,7 +1101,7 @@ export class RiSpecificCriteriaFormView extends RiSpecificCriteriaCommonControll
 
     createSpcCriteria() {
         this.domain.record.spcCritSn = -1;
-        this.codeMaintenanceFormViewComponent.valueChanged();
+        this.dataChanged();
     }
 
     showInfoDrilldownFrom (spcCritSn: string) {
@@ -1128,7 +1143,7 @@ export class RiSpecificCriteriaFormView extends RiSpecificCriteriaCommonControll
         // let datagrid = this.requiredToolDataGrid.getGridInstance();
         // datagrid.addRow();
         this.domain.requiredToolsList.push(this.selectedRequiredTool);
-        this.codeMaintenanceFormViewComponent.valueChanged();
+        this.dataChanged();
     }
 
     deleteRequiredTool() {
@@ -1138,7 +1153,7 @@ export class RiSpecificCriteriaFormView extends RiSpecificCriteriaCommonControll
         if (this.domain.record.minimumNumberToolsRequired > 0) {
             this.domain.record.minimumNumberToolsRequired = this.domain.record.minimumNumberToolsRequired - 1;
         }
-        this.codeMaintenanceFormViewComponent.valueChanged();
+        this.dataChanged();
     }
 
     saveRequiredToolRecord() {
@@ -1155,7 +1170,7 @@ export class RiSpecificCriteriaFormView extends RiSpecificCriteriaCommonControll
             this.domain.requiredToolsList[this.reToolsEditRowIndex].assetType = this.assetRecordType;
         }
         this.cancelEdit(true);
-        this.codeMaintenanceFormViewComponent.valueChanged();
+        this.dataChanged();
     }
 
     cancelEdit(fromSave?: boolean) {
@@ -1180,7 +1195,7 @@ export class RiSpecificCriteriaFormView extends RiSpecificCriteriaCommonControll
     partNumberFindFormGridClickOK (rowData: PartNumberFindFormEvent) {
         if (rowData && rowData.length > 0 && rowData[0] && rowData[0].partNumber) {
             this.domain.record.componentPartNumber = rowData[0].partNumber;
-            this.codeMaintenanceFormViewComponent.valueChanged();
+            this.dataChanged();
         }
     }
 
@@ -1411,7 +1426,7 @@ export class RiSpecificCriteriaFormView extends RiSpecificCriteriaCommonControll
             this.currentCustomGrid = lodash.cloneDeep(this.customDataCalcGridData);
             this.editCustomDataRow = false;
             this.domain.customDataEdited = true;
-            this.codeMaintenanceFormViewComponent.valueChanged();
+            this.dataChanged();
         });
     }
 
@@ -1461,7 +1476,7 @@ export class RiSpecificCriteriaFormView extends RiSpecificCriteriaCommonControll
 
     charDimPropertiesChanged() {
         this.domain.charDimPropertiesChanged = true;
-        this.codeMaintenanceFormViewComponent.valueChanged();
+        this.dataChanged();
     }
 
     recordChanged(record: RiCriteria) {
@@ -1489,5 +1504,61 @@ export class RiSpecificCriteriaFormView extends RiSpecificCriteriaCommonControll
                 break;
         }
         return true;
+    }
+
+    setDatafromExternal(scope, critRecord) {
+        this.externalScope = scope;
+        this.domain.record = critRecord;
+    }
+
+    initializeCustomDataVariables() {
+        this.retrievalMethods = [
+            {
+                "method": "Entry"
+            },
+            {
+                "method": "Formula"
+            },
+            {
+                "method": "Polling"
+            },
+            {
+                "method": "Static"
+            },
+            {
+                "method": "Text"
+            }
+        ];
+        this.customDataCalcGridData = [];
+        this.customDataCalcGridContainer = this.customDataCalcGridContainer;
+        this.editCustomDataRow = false;
+        this.customDataCalcGridConfig = this.getCustomDataCalcGridConfig();
+        this.numOfCurrentCustomRows = this.customDataCalcGridData.length;
+        this.currentCustomGrid = null;
+        this.domain.segmentRecord = {};
+        this.domain.customDataEdited = false;
+    }
+
+    emptyDescriptionFields() {
+        this.methodDesc = "";
+        this.classificationCodeDesc = "";
+        this.skillLevelDesc = "";
+        this.inspectionLevelDesc = "";
+    }
+
+    clearFlags() {
+        this.domain.recordEdited = false;
+        this.domain.requiredToolChanged = false;
+        this.domain.customDataEdited = false;
+        // self.rispecificcriteriadomain.requiredToolsListNeedsLoading = true;
+        this.initializeCustomDataVariables();
+        this.emptyDescriptionFields();
+    }
+
+    dataChanged() {
+        this.codeMaintenanceFormViewComponent.valueChanged();
+        if (this.externalScope) {
+            this.externalScope.critRecordEdited = true;
+        }
     }
 }

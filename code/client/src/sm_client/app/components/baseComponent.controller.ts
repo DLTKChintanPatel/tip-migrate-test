@@ -1708,6 +1708,21 @@ class BaseComponentController {
         return obj;
     }
 
+    getServerIpAddress() {
+        if (this.tipSharedService.angularDataService.getServerIpAddress() != "") {
+            return Promise.resolve(this.tipSharedService.angularDataService.getServerIpAddress());
+        } else {
+            return firstValueFrom( this.tipSharedService.angularDataService.getServerIpInfo().pipe(
+                map(response => response.body)
+              )).then(data => {
+                let protocol = window.location.href.startsWith("https://") ? "https://" : "http://";
+                let address = protocol + data.ipAddress + ":" + data.port;
+                this.tipSharedService.angularDataService.setServerIpAddress(address);
+                return address;
+            });
+        }
+    }
+
 }
 
 export default BaseComponentController;
