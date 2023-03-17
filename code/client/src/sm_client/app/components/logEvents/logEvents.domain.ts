@@ -27,11 +27,47 @@ export class LogEventsDomain extends EventQueueService<LogEventsDomainEventTypes
     currentSelectedRecord: TempEmptyModel;
     originalGridData: (TempEmptyModel) [];
     newRecord: boolean;
-    queryData: queryDataType; 
+    queryData: {active: boolean; partNumber:number; serialNumber:number; workOrder:any; eventType:any; 
+        segment:any;
+        segmentResult:any;
+    }; 
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
     viewOnly: boolean;
+
+    active: boolean = true;
+    mapSource = [];
+    activeQuery = true;
+    saveDataDisable = true;
+    recordCreationInProcess = false;
+
+    /*
+    constructor () {
+        AP.set( this, {} );
+        this.mapSource = [];
+        this.queryData = {};
+        this.active = true;
+        this.activeQuery = true;
+        this.recordEdited = false;
+        this.newRecord = false;
+        this.saveDataDisable = true;
+        this.originalGridData = [];
+        this.currentGridResults = [];
+        this.currentRecordIndex = 0;
+        this.currentSelectedRecord = null;
+        this.originalLogEventGridData = [];
+        this.currentLogEventGridResults = [];
+        this.currentLogEventIndex = 0;
+        this.currentSelectedLogEvent = null;
+        this.recordMapSource = null;
+        this.logEventMapSource = null;
+
+        this.allAttachmentBarSettings = [];
+        this.findFormLoaded = {};
+    }
+
+    */
 
     constructor(){
         super();
@@ -50,15 +86,27 @@ export class LogEventsDomain extends EventQueueService<LogEventsDomainEventTypes
     }
 
     clear () {
-        this.queryData = {
-            active: true,
-            usingChildren: false
-        };
+
+        /* todo: clear query data 
+        
+        */ 
         //this.dispatchEvent("CLEAR_BUTTON_CLICKED");
+
         this.recordEdited = false;
         this.newRecord = false;
         this.originalGridData = [];
         this.currentGridResults = [];
+        this.currentSelectedRecord = null;
+
+        this.mapSource = [];
+        this.active = true;
+        this.activeQuery = true;
+        this.recordEdited = false;
+        this.newRecord = false;
+        this.saveDataDisable = true;
+        this.originalGridData = [];
+        this.currentGridResults = [];
+        this.currentRecordIndex = 0;
         this.currentSelectedRecord = null;
     }
 
@@ -158,38 +206,12 @@ export class LogEventsDomain extends EventQueueService<LogEventsDomainEventTypes
     }
 
     clearQueryData(){
-        this.queryData = {
-            active: true,
-            usingChildren : false
-        };
+        // todo: clear qeury data in this method 
 
         //this.dispatchEvent("CLEAR_BUTTON_CLICKED");
     }
 
-    /*
-    constructor () {
-        AP.set( this, {} );
-        this.mapSource = [];
-        this.queryData = {};
-        this.active = true;
-        this.activeQuery = true;
-        this.recordEdited = false;
-        this.newRecord = false;
-        this.saveDataDisable = true;
-        this.originalGridData = [];
-        this.currentGridResults = [];
-        this.currentRecordIndex = 0;
-        this.currentSelectedRecord = null;
-        this.originalLogEventGridData = [];
-        this.currentLogEventGridResults = [];
-        this.currentLogEventIndex = 0;
-        this.currentSelectedLogEvent = null;
-        this.recordMapSource = null;
-        this.logEventMapSource = null;
-
-        this.allAttachmentBarSettings = [];
-        this.findFormLoaded = {};
-    }
+    
 
     createRecord() {
         this.recordCreationInProcess = true;
@@ -209,21 +231,9 @@ export class LogEventsDomain extends EventQueueService<LogEventsDomainEventTypes
         this.saveDataDisable = true;
     }
 
-    clear () {
-        AP.set( this, {} );
-        this.mapSource = [];
-        this.queryData = {};
-        this.active = true;
-        this.activeQuery = true;
-        this.recordEdited = false;
-        this.newRecord = false;
-        this.saveDataDisable = true;
-        this.originalGridData = [];
-        this.currentGridResults = [];
-        this.currentRecordIndex = 0;
-        this.currentSelectedRecord = null;
-    }
+    
 
+    /*
     dumpToLog () {
         $log.info( 'logEventsDomain ', AP.get( this ) );
     }
@@ -239,13 +249,11 @@ export class LogEventsDomain extends EventQueueService<LogEventsDomainEventTypes
     static factory () {
         return new LogEventsDomain();
     }
+
     */
+    
 
 }
 
-type queryDataType = {
-    active: boolean;
-    usingChildren: boolean;
-    [key: string]: any;
-}
+
 

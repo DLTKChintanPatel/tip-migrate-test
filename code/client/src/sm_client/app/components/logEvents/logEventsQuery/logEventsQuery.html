@@ -1,83 +1,105 @@
-<div class=" white-bk" style="padding:20px" ng-keyup="$event.key == 13 && vm.queryData()">
-    <div class="row">
-        <div class="col-md-12">
-            <div class="pull-right">
-                <div dx-check-box='{value: true}' ng-model="vm.domain.active"
-                ng-focus="vm.helpModalListener(vm.vari[0].ACTIVE, 'Active_Status')" ></div>
-                <label> {{vm.vari[0].ACTIVE}}</label>
-                <button class="btn btn-md btn-primary" ng-click="vm.clearQuery()">{{vm.vari[0].CLEAR}}</button>
-                <button class="btn btn-md btn-primary" ng-click="vm.queryData()">{{vm.vari[0].FIND}}</button>
-            </div>
-        </div>
-    </div>
-    <div class="row">
-        <div class="col-md-6 col-sm-12">
-            <div class="equal-margin has-feedback">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PART_NUMBER}}">{{vm.vari[0].PART_NUMBER}}</label>
-                <input type="text" maxlength="50" class="form-control uppercase" ng-model="vm.domain.queryData.partNumber" capitalize="true" name="none" autocomplete="off" list="partNumberMRUList">
-                <span ng-click="vm.openPartNumberFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 36px);" class="form-control-feedback">
-                    <i class="fa fa-ellipsis-v"></i>
-                </span>
-                <datalist id="partNumberMRUList">
-                    <option ng-repeat="partNumberMRUData in vm.partNumberMRUValues" value="{{partNumberMRUData}}"></option>
-                </datalist>
-            </div>
-        </div>
-    </div>
-    <div class="row">
-        <div class="col-md-4 col-sm-8">
-            <div class="equal-margin has-feedback">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SERIAL_NUMBER}}">{{vm.vari[0].SERIAL_NUMBER}}</label>
-                <input type="text" maxlength="40" class="form-control uppercase" ng-model="vm.domain.queryData.serialNumber" capitalize="true" name="none" autocomplete="off" >
-            </div>
-        </div>
-    </div>
-    <div class="row">
-        <div class="col-md-4 col-sm-8">
-            <div class="equal-margin has-feedback">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].WORK_ORDER}}">{{vm.vari[0].WORK_ORDER}}</label>
-                <input type="text" maxlength="50" class="form-control uppercase" ng-model="vm.domain.queryData.workOrder" capitalize="true" name="none" autocomplete="off" list="workOrderMRUList">
-                <span ng-click="vm.openWorkOrderFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 36px);" class="form-control-feedback">
-                    <i class="fa fa-ellipsis-v"></i>
-                </span>
-                <datalist id="workOrderMRUList">
-                    <option ng-repeat="workOrderMRUData in vm.workOrderMRUValues" value="{{workOrderMRUData}}"></option>
-                </datalist>
-            </div>
-        </div>
-    </div>
-    <div class="row">
-        <div class="col-md-4 col-sm-8">
-            <div class="equal-margin has-feedback">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].EVENT_TYPE}}">{{vm.vari[0].EVENT_TYPE}}</label>
-                <select ng-model="vm.domain.queryData.eventType" class="form-control" ng-options="x for x in vm.eventTypeList"></select>
-            </div>
-        </div>
-    </div>
-    <div class="row">
-        <div class="col-md-4 col-sm-8">
-            <div class="equal-margin has-feedback">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SEGMENT}}">{{vm.vari[0].SEGMENT}}</label>
-                <input type="text" maxlength="40" class="form-control" ng-model="vm.domain.queryData.segment" name="none" autocomplete="off" list="segmentMRUList">
-                <span ng-click="vm.openDataSegmentFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 36px);" class="form-control-feedback">
-                    <i class="fa fa-ellipsis-v"></i>
-                </span>
-                <datalist id="segmentMRUList">
-                    <option ng-repeat="segmentMRUData in vm.segmentMRUValues" value="{{segmentMRUData}}"></option>
-                </datalist>
-            </div>
-        </div>
-    </div>
-    <div class="row">
-        <div class="col-md-6 col-sm-12">
-            <div class="equal-margin has-feedback">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SEGMENT_RESULT}}">{{vm.vari[0].SEGMENT_RESULT}}</label>
-                <input type="text" maxlength="50" class="form-control" ng-model="vm.domain.queryData.segmentResult" name="none" autocomplete="off" >
-            </div>
-        </div>
-    </div>
-</div>
+<!-- --ignore-html-conversion -->
+<tip-code-maintenance-query [domain]="domain">
+    <tip-code-maintenance-query-button-row queryButtonRow [lang]="vari[0]" [domain]="domain" (onQuery)="queryData()">
+    </tip-code-maintenance-query-button-row>
 
+    <div queryFields>
+        <!--
+        <div class="row">
+            <div class="col-md-12">
+                <div class="pull-right">
+                    <div dx-check-box='{value: true}' [(ngModel)]="domain.active"
+                    (focus)="helpModalListener(vm.vari[0].ACTIVE, 'Active_Status')" ></div>
+                    <label> {{vm.vari[0].ACTIVE}}</label>
+                    <button class="btn btn-md btn-primary" (click)="clearQuery()">{{vari[0].CLEAR}}</button>
+                    <button class="btn btn-md btn-primary" (click)="queryData()">{{vari[0].FIND}}</button>
+                </div>
+            </div>
+        </div>
+        -->
+
+        <div class="row">
+            <div class="col-md-6 col-sm-12">
+                <div class="equal-margin has-feedback">
+                    <label class="wrap-lablel" ng-attr-title="{{vari[0].PART_NUMBER}}">{{vari[0].PART_NUMBER}}</label>
+                    <input type="text" maxlength="50" class="form-control uppercase" [(ngModel)]="vm.domain.queryData.partNumber" capitalize="true" name="none" autocomplete="off" list="partNumberMRUList">
+                    <span [(ngModel)]="vm.openPartNumberFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 36px);" class="form-control-feedback">
+                        <i class="fa fa-ellipsis-v"></i>
+                    </span>
+                    <datalist id="partNumberMRUList">
+                        <option *ngFor="partNumberMRUData in partNumberMRUValues" value="{{partNumberMRUData}}"></option>
+                    </datalist>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-4 col-sm-8">
+                <div class="equal-margin has-feedback">
+                    <label class="wrap-lablel" title="{{vari[0].SERIAL_NUMBER}}">{{vari[0].SERIAL_NUMBER}}</label>
+                    <input type="text" maxlength="40" class="form-control uppercase"  [(ngModel)]="domain.queryData.serialNumber" capitalize="true" name="none" autocomplete="off" >
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-4 col-sm-8">
+                <div class="equal-margin has-feedback">
+                    <label class="wrap-lablel" title="{{vari[0].WORK_ORDER}}">{{vari[0].WORK_ORDER}}</label>
+                    <input type="text" maxlength="50" class="form-control uppercase" [(ngModel)]="domain.queryData.workOrder" capitalize="true" name="none" autocomplete="off" list="workOrderMRUList">
+                    <span (click)="openWorkOrderFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 36px);" class="form-control-feedback">
+                        <i class="fa fa-ellipsis-v"></i>
+                    </span>
+                    <datalist id="workOrderMRUList">
+                        <option *ngFor="workOrderMRUData in workOrderMRUValues" value="{{workOrderMRUData}}"></option>
+                    </datalist>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-4 col-sm-8">
+                <div class="equal-margin has-feedback">
+                    <label class="wrap-lablel" title="{{vari[0].EVENT_TYPE}}">{{vari[0].EVENT_TYPE}}</label>
+                    <select [(ngModel)]="domain.queryData.eventType" class="form-control">
+                        <option *ngFor = "let x in eventTypeList" [value]="{{x}}">
+                            {{x}}
+                        </option>
+                    </select>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-4 col-sm-8">
+                <div class="equal-margin has-feedback">
+                    <label class="wrap-lablel" title="{{vari[0].SEGMENT}}">{{vari[0].SEGMENT}}</label>
+                    <input type="text" maxlength="40" class="form-control" [(ngModel)]="domain.queryData.segment" name="none" autocomplete="off" list="segmentMRUList">
+                    <span (click)="openDataSegmentFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 36px);" class="form-control-feedback">
+                        <i class="fa fa-ellipsis-v"></i>
+                    </span>
+                    <datalist id="segmentMRUList">
+                        <option *ngFor = "segmentMRUData in vm.segmentMRUValues"   value="{{segmentMRUData}}"></option>
+                    </datalist>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-6 col-sm-12">
+                <div class="equal-margin has-feedback">
+                    <label class="wrap-lablel" title="{{vari[0].SEGMENT_RESULT}}">{{vari[0].SEGMENT_RESULT}}</label>
+                    <input type="text" maxlength="50" class="form-control" [(ngModel)]="domain.queryData.segmentResult" name="none" autocomplete="off" >
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+</tip-code-maintenance-query>
+
+
+<!--
 <tippartnumberfindform lang='vm.vari[0]' ng-if="vm.findFormLoaded.partNumberFindForm" pagescope='vm'></tippartnumberfindform>
 <tipworkorderfindform lang='vm.vari[0]' ng-if="vm.findFormLoaded.workOrderFindForm" pagescope='vm'></tipworkorderfindform>
 <tipdatasegmentfindform lang='vm.vari[0]' ng-if="vm.findFormLoaded.dataSegmentFindForm" pagescope='vm'></tipdatasegmentfindform>
+-->
+
+<tip-part-number-find-form [lang]="vari[0]"  *ngIf="partNumberFindForm.componentLoaded" (onOkClicked)="partNumberFindFormGridClickOK($event)"></tip-part-number-find-form>
+<tip-work-order-find-form [lang]="vari[0]"  *ngIf="workOrderFindForm.componentLoaded" (onOkClicked)="selectWorkOrderFind($event)"></tip-work-order-find-form>
+<tip-data-segment-find-form [lang]="vari[0]" *ngIf="dataSegmentFindForm.componentLoaded" (onOkClicked)="dataSegmentFindFormGridClickOK($event)" ></tip-data-segment-find-form>

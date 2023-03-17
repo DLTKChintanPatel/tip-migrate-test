@@ -2,7 +2,13 @@
 'use strict';
 
 import { Component, OnDestroy, OnInit } from "@angular/core";
+import { UIRouter } from "@uirouter/core";
+import angular from "angular";
+import DataService from "src/sm_client/app/common/dataservice/dataService";
+import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import BaseComponentController from "../../baseComponent.controller";
+import { LogEventsDomain } from "../logEvents.domain";
+import { LogEventsViewEventService } from "./logEventsViewEvent.service";
 
 @Component({
     selector : 'log-events-view-even',
@@ -11,7 +17,31 @@ import BaseComponentController from "../../baseComponent.controller";
 
 export class LogEventsViewEvent extends BaseComponentController implements OnInit, OnDestroy {
     
-    
+    logEventsViewEventService : LogEventsViewEventService;
+    dataService : DataService;
+    vari: any[];
+    domain: LogEventsDomain;
+    uiRouter: UIRouter;
+    isFromUIConfig: boolean;
+    uiconfigdomain: any;
+    dataLoading: boolean;
+    eventRecord: any;
+    customElementData: any;
+
+    constructor(
+        logEventsViewEventService : LogEventsViewEventService,
+        dataService : DataService,
+        logEventsDomain: LogEventsDomain,
+        uiRouter: UIRouter,
+        tipSharedService: TipSharedService
+    ){
+        super("logEventsViewEvent", dataService, uiRouter, logEventsDomain, tipSharedService );
+        this.logEventsViewEventService = logEventsViewEventService;
+        this.domain = logEventsDomain;
+        this.dataService = dataService;
+        this.vari = this.dataService.returnLanguage();
+        this.uiRouter = uiRouter;
+    }
 
     
     constructor(logEventsViewEventService, dataService, $state, logeventsdomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService, $compile, eventsdomain) {
@@ -102,6 +132,7 @@ export class LogEventsViewEvent extends BaseComponentController implements OnIni
             });
         }, 0);
     }
+    
 
     ngOnInit(): void {
         super.onInit();
@@ -319,6 +350,9 @@ export class LogEventsViewEvent extends BaseComponentController implements OnIni
         this.timeout(() => {
             this.dataLoading = false;
         }, 300);
+    }
+    record(record: any) {
+        throw new Error("Method not implemented.");
     }
 
     cancelLogEvent () {
@@ -1257,6 +1291,6 @@ export class LogEventsViewEvent extends BaseComponentController implements OnIni
         }
         return doLogout;
     }
-    */
+    
 }
 

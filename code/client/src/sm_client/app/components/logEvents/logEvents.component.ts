@@ -29,11 +29,13 @@ export class LogEvents extends BaseComponentController implements OnInit, OnDest
 
     constructor(logEventsService: LogEventsService,
         dataService: DataService,
-        logEventDoamin: LogEventsDomain,
+        logEventsDoamin: LogEventsDomain,
         messageDialogBoxService: MessageDialogBoxService,
         uiRouter: UIRouter, tipSharedService: TipSharedService
     ) {
-        super("logEvents", dataService, uiRouter, logEventDoamin, tipSharedService);
+        super("logEvents", dataService, uiRouter, logEventsDoamin, tipSharedService);
+        this.logEventsService = logEventsService;
+        
     }
 
     ngOnInit(): void {

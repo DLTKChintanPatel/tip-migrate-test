@@ -9,10 +9,9 @@ import { AngularDataService } from "src/sm_client/app/common/dataservice/angular
 })
 
 export class LogEventsQueryService {
+    
     angularDataService: AngularDataService;
     constructor(angularDataService: AngularDataService){
         this.angularDataService = angularDataService;
-    }
-
-    
+    } 
 }
