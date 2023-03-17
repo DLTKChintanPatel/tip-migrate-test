@@ -128,7 +128,7 @@ export class NonTraceableResult extends RIResultController implements OnInit, On
     constructor(public nonTraceableResultService: NonTraceableResultService, public domain: ReceivingInspectionDomain, 
         public receivingInspectionService: ReceivingInspectionService, public riParametersDomain: RiParametersDomain, 
         public notificationService: NotificationService, public tipSharedService: TipSharedService) {
-        super("nonTraceableResultRI", receivingInspectionService, domain, riParametersDomain, notificationService, tipSharedService);
+        super(receivingInspectionService, domain, riParametersDomain, notificationService, tipSharedService);
         this.messageDialogBoxService = tipSharedService.messageDialogBoxAngularService;
         this.uiRouter = tipSharedService.uiRouter;
     }
@@ -1410,9 +1410,9 @@ export class NonTraceableResult extends RIResultController implements OnInit, On
             } else {
                 // angular.element( '#sfeSnCreateConfigModal' ).modal( 'hide' );
                 for (let responseRows in data.receiverSerialNumberList) {
-                    for (let rows in self.domain.RITraceableResultData) {
-                        if (self.domain.RITraceableResultData[rows].beginningSn === data.receiverSerialNumberList[responseRows].beginningSn) {
-                            self.domain.RITraceableResultData[rows].configCreated = data.receiverSerialNumberList[responseRows].configCreated;
+                    for (let rows in self.domain.RINonTraceableResultData) {
+                        if (self.domain.RINonTraceableResultData[rows].beginningSn === data.receiverSerialNumberList[responseRows].beginningSn) {
+                            self.domain.RINonTraceableResultData[rows].configCreated = data.receiverSerialNumberList[responseRows].configCreated;
                         }
                     }
                 }
