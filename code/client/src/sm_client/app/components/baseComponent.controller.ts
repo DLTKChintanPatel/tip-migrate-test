@@ -71,6 +71,7 @@ class BaseComponentController {
     rootScope: any;
     private eventQueueServiceSubscriptions: Subscription[];
     supplierRestrictionObj: SupplierRestrictionObj;
+    lookUpMap: any;
 
     constructor(public name: string, public dataService: DataService, public uiRouter: UIRouter, 
         domain: DomainInterface|null, public tipSharedService: TipSharedService) {
@@ -1483,6 +1484,245 @@ class BaseComponentController {
         }
         return memoText;
     }
+
+    createAndLoadLookUpMap(allSections) {
+        this.lookUpMap = {};
+        this.tempLayoutArray = allSections;
+        for (let j = 0; j < this.tempLayoutArray.length; j++) {
+            if (this.tempLayoutArray[j]) {
+                for (let i = 0, temp = this.tempLayoutArray[j], len = temp.length; i < len; i++) {
+                    if (temp[i]) {
+                        this.lookUpMap[temp[i].id] = temp[i];
+                    }
+                }
+            }
+        }
+        return this.lookUpMap;
+    }
+
+    assignUILayoutDataSources(view) {
+        if (view && lodash.isArray(view)) {
+            view.forEach(element => {
+                if (element.dataSourceName) {
+                    this.assignUILayoutDataBindSource(element);
+                }
+                if (element.attachmentSettingsName) {
+                    this.assignUILayoutAttachmentBarSettings(element);
+                }
+                if (element.attachmentSaveEventName) {
+                    element.attachmentSaveEvent = (attachmentGrp) => {
+                        this[element.attachmentSaveEventName](attachmentGrp);
+                    };
+                }
+                // if (element.elementType != 'tristatecheckbox') {
+                if (element.ngChangeEventName) {
+                    element.ngChangeEvent = (bindValue, id) => {
+                        this[element.ngChangeEventName](bindValue, id);
+                    };
+                }
+                // } else {
+                //     if (element.ngChangeEventName) {
+                //         element.ngChangeEvent = (e) => {
+                //             this.triStateCheckBoxToggled(e);
+                //             this[element.ngChangeEventName](element.bindValue, element.id);
+                //         };
+                //     } else {
+                //         element.ngChangeEvent = this.triStateCheckBoxToggled;
+                //     }
+                // }
+                if (element.ngDownloadEventName) {
+                    element.ngDownloadEvent = (bindValue, id) => {
+                        this[element.ngDownloadEventName](bindValue, id);
+                    };
+                }
+                if (element.ngBlurEventName) {
+                    element.ngBlurEvent = (id) => {
+                        this[element.ngBlurEventName](id);
+                    };
+                }
+                if (element.ngClickEventName) {
+                    element.ngClickEvent = (id) => {
+                        this[element.ngClickEventName](id);
+                    };
+                }
+                if (element.externalLinkEventName) {
+                    element.externalLinkEvent = (id) => {
+                        this[element.externalLinkEventName](id);
+                    };
+                }
+                if (element.ngClickEvent2Name) {
+                    element.ngClickEvent2 = (id) => {
+                        this[element.ngClickEvent2Name](id);
+                    };
+                }
+                if (element.addClickEventName) {
+                    element.addClickEvent = (id) => {
+                        this[element.addClickEventName](id);
+                    };
+                }
+                if (element.deleteClickEventName) {
+                    element.deleteClickEvent = (id) => {
+                        this[element.deleteClickEventName](id);
+                    };
+                }
+                if (element.startStampClickEventName) {
+                    element.startStampClickEvent = (id) => {
+                        this[element.startStampClickEventName](id);
+                    };
+                }
+                if (element.stopStampClickEventName) {
+                    element.stopStampClickEvent = (id) => {
+                        this[element.stopStampClickEventName](id);
+                    };
+                }
+                if (element.zoomMemoEventName) {
+                    element.zoomMemoEvent = (id) => {
+                        this[element.zoomMemoEventName](id);
+                    };
+                }
+                if (element.drilldownClickEventName) {
+                    element.drilldownClickEvent = (id) => {
+                        this[element.drilldownClickEventName](id);
+                    };
+                }
+                if (element.searchClickEventName) {
+                    element.searchClickEvent = (id) => {
+                        this[element.searchClickEventName](id);
+                    };
+                }
+                if (element.ngEnterEventName) {
+                    element.ngEnterEvent = (id) => {
+                        this[element.ngEnterEventName](id);
+                    };
+                }
+                if (element.removeEventName) {
+                    element.removeEvent = (id) => {
+                        this[element.removeEventName](id);
+                    };
+                }
+                if (element.startSessionEventName) {
+                    element.startSessionEvent = (id) => {
+                        this[element.startSessionEventName](id);
+                    };
+                }
+                if (element.viewPastResultsEventName) {
+                    element.viewPastResultsEvent = (id) => {
+                        this[element.viewPastResultsEventName](id);
+                    };
+                }
+                if (element.allOpenEventName) {
+                    element.allOpenEvent = (id) => {
+                        this[element.allOpenEventName](id);
+                    };
+                }
+                if (element.clearEventName) {
+                    element.clearEvent = (id) => {
+                        this[element.clearEventName](id);
+                    };
+                }
+                if (element.machineEventName) {
+                    element.machineEvent = (id) => {
+                        this[element.machineEventName](id);
+                    };
+                }
+                if (element.acceptPolingValueEventName) {
+                    element.acceptPolingValueEvent = (id) => {
+                        this[element.acceptPolingValueEventName](id);
+                    };
+                }
+                if (element.ngfocusEventName) {
+                    element.ngFocusEvent = (id) => {
+                        this[element.ngfocusEventName](id);
+                    };
+                }
+                if (element.startDateFieldChangeEventName) {
+                    element.startDateFieldChangeEvent = (id, fromCalenderTool) => {
+                        this[element.startDateFieldChangeEventName](id, null, fromCalenderTool);
+                    };
+                }
+                if (element.stopDateFieldChangeEventName) {
+                    element.stopDateFieldChangeEvent = (id, fromCalenderTool) => {
+                        this[element.stopDateFieldChangeEventName](id, fromCalenderTool);
+                    };
+                }
+                if (element.localizationServiceName) {
+                    element.localizationService = lodash.get(this, element.localizationServiceName);
+                }
+                if (element.helpName) {
+                    /*element.labelMouseEnterEvent = (id) => {
+                        this.openHelpInfo(element.helpName, this);
+                    };
+                    element.labelMouseLeaveEvent = (id) => {
+                        this.cleanHelpTimer(this.timer);
+                    };*/
+                    element.labelMouseEnterEvent = (id) => {};
+                    element.labelMouseLeaveEvent = (id) => {};
+                } else {
+                    element.labelMouseEnterEvent = (id) => {};
+                    element.labelMouseLeaveEvent = (id) => {};
+                }
+            });
+        }
+    }
+
+    assignUILayoutDataBindSource(element) {
+        let dataSource = this.getMultiPartObjectFromThis(element.dataSourceName);
+        if (dataSource) {
+            element.dataSource = dataSource;
+            if (element.defaultValue) {
+                element.dataSource[element.bindValue] = element.defaultValue;
+            }
+        } else if (element.elementType === 'QBinput') {
+            if (element.defaultValue) {
+                if (!element.dataSource) {
+                    element.dataSource = {};
+                }
+                if (!element.dataSource[element.bindValue]) {
+                    element.dataSource[element.bindValue] = element.defaultValue;
+                }
+            }
+        } else {
+            $log.info('assignUILayoutDataBindSource has missing dataSource. ', element);
+        }
+    }
+
+    assignUILayoutAttachmentBarSettings(element) {
+        let attachmentSettings = this.getMultiPartObjectFromThis(element.attachmentSettingsName);
+        if (attachmentSettings) {
+            element.attachmentSettings = attachmentSettings;
+        } else {
+            $log.info('assignUILayoutAttachmentBarSettings has missing attachmentSettings. ', element);
+        }
+    }
+
+    getMultiPartObjectFromThis(referenceString) {
+        let obj = this;
+        if (referenceString) {
+            let names = referenceString.split(".");
+            names.forEach(name => {
+                obj = obj[name];
+            });
+        } else {
+            $log.warn('getMultiPartObjectFromThis: referenceString is not valid. value is "' + referenceString + '"');
+        }
+        return obj;
+    }
+
+    getServerIpAddress() {
+        if (this.tipSharedService.angularDataService.getServerIpAddress() != "") {
+            return Promise.resolve(this.tipSharedService.angularDataService.getServerIpAddress());
+        } else {
+            return firstValueFrom( this.tipSharedService.angularDataService.getServerIpInfo().pipe(
+                map(response => response.body)
+              )).then(data => {
+                let protocol = window.location.href.startsWith("https://") ? "https://" : "http://";
+                let address = protocol + data.ipAddress + ":" + data.port;
+                this.tipSharedService.angularDataService.setServerIpAddress(address);
+                return address;
+            });
+        }
+    }
+
 }
 
 export default BaseComponentController;

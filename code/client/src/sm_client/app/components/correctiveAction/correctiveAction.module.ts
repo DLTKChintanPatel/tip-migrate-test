@@ -21,6 +21,7 @@ import { CaCauseCorrectiveActionModule } from "./caCauseCorrectiveAction/caCause
 import { CaApprovalsModule } from "./caApprovals/caApprovals.module";
 import { CaFollowUpModule } from "./caFollowUp/caFollowUp.module";
 import { CaClosureModule } from "./caClosure/caClosure.module";
+import { CaActionHistoryModule } from "./caActionHistory/caActionHistory.module";
 
 @NgModule({
     imports: [
@@ -44,6 +45,7 @@ import { CaClosureModule } from "./caClosure/caClosure.module";
         CaApprovalsModule,
         CaFollowUpModule,
         CaClosureModule,
+        CaActionHistoryModule,
         UIRouterModule.forChild({
             states: [
                 correctiveActionState

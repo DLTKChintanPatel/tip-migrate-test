@@ -23,7 +23,11 @@ import {GItemMasterHoldAudit} from "../../../../common/dataservice/domain/gItemM
 import {getDefaultHtmlEditorConfig, setHtmlConfigToComponent} from "../../../../utils/dxUtils/dxHtmlUtils";
 import {DxHtmlEditorComponent} from "devextreme-angular";
 import {showModal} from "../../../../utils/htmlComponentUtils";
-import {GetItemMasterQueryResponseObject} from "../../../../common/dataservice/dto/getItemMasterQueryResponseObject.model";
+import {
+    GetItemMasterQueryResponseObject
+} from "../../../../common/dataservice/dto/getItemMasterQueryResponseObject.model";
+import {TipInfoDrilldownComponent} from "../../../common/tipInfoDrilldown/tipInfoDrilldown.component";
+import {isNullOrEmpty, isObjectNullOrEmpty} from "../../../../utils/objectUtils";
 
 @Component({
     selector: 'item-master-control',
@@ -62,9 +66,11 @@ export class ItemMasterControl extends ItemMasterCommonController implements OnI
     itemMasterControlList: GItemMasterHold[];
     itemMasterControlAuditList: GItemMasterHoldAudit[];
     customerFindForm = new LazyLoadedChildHelper<CustomerFindFormComponent>();
+    auditTrailGridSetting: any;
+    itemMasterControlGridSetting: any;
 
 
-    @ViewChild('itemMasterControlAuditModal', { static: false }) itemMasterControlAuditModal: ElementRef;
+    @ViewChild('itemMasterControlAuditModal', {static: false}) itemMasterControlAuditModal: ElementRef;
     @ViewChild("itemHoldAttachment") itemHoldAttachment: TipAttachmentBarComponent;
     @ViewChild("itemHoldAuditAttachment") itemHoldAuditAttachment: TipAttachmentBarComponent;
 
@@ -73,6 +79,11 @@ export class ItemMasterControl extends ItemMasterCommonController implements OnI
 
     @ViewChild("itemMasterControlGrid") itemMasterControlDataGrid: GridComponent;
     @ViewChild("auditTrailGrid") auditTrailDataGrid: GridComponent;
+    auditTrailInfoDrillDown = new LazyLoadedChildHelper<TipInfoDrilldownComponent>();
+
+    @ViewChild(TipInfoDrilldownComponent) set infoDrillDownInit(e: TipInfoDrilldownComponent) {
+        this.auditTrailInfoDrillDown.componentSetter(e);
+    }
 
     constructor(itemMasterControlService: ItemMasterControlService, itemMasterDomain: ItemMasterDomain, tipSharedService: TipSharedService) {
         super("itemMasterControl", itemMasterDomain, tipSharedService);
@@ -86,11 +97,12 @@ export class ItemMasterControl extends ItemMasterCommonController implements OnI
         this.itemMasterControlListGridContainer = GRID_CONTAINERS_GENERIC_NAMES.ITEM_MASTER_CONTROL_LIST_GRID_CONTAINER;
         this.itemMasterControlListGenericName = GRID_CONTAINERS_GENERIC_NAMES.ITEM_MASTER_CONTROL_LIST_GENERIC_NAME;
         this.itemMasterControlList = [];
+        this.currentAuditRecord = {};
 
         this.itemMasterControlAuditListGridContainer = GRID_CONTAINERS_GENERIC_NAMES.ITEM_MASTER_CONTROL_AUDIT_LIST_GRID_CONTAINER;
         this.itemMasterControlAuditListGenericName = GRID_CONTAINERS_GENERIC_NAMES.ITEM_MASTER_CONTROL_AUDIT_LIST_GENERIC_NAME;
         this.itemMasterControlAuditList = [];
-        
+
 
         this.subscribeToEventQueueService(this.domain, "RECORD_CHANGED_OR_SAVED_OR_CANCELED", () => {
             this.currentRecord = {};
@@ -110,13 +122,13 @@ export class ItemMasterControl extends ItemMasterCommonController implements OnI
         super.onDestroy();
     }
 
-    ngAfterViewInit() : void {
+    ngAfterViewInit(): void {
         this.setupGrid();
         this.setEditorConfigForReasonAudit();
         this.setEditorConfigForReason();
     }
 
-    setupGrid() : void {
+    setupGrid(): void {
         this.gridHelper = new GridHelper(this.dataService, this.itemMasterControlListGridContainer, this.itemMasterControlListGenericName, this.itemMasterControlDataGrid.getGridInstance());
         this.auditTrailGridHelper = new GridHelper(this.dataService, this.itemMasterControlAuditListGridContainer, this.itemMasterControlAuditListGenericName, this.auditTrailDataGrid.getGridInstance());
         this.loadGridConfigs();
@@ -126,30 +138,30 @@ export class ItemMasterControl extends ItemMasterCommonController implements OnI
         this.getAttachmentSettings();
     }
 
-    loadGridConfigs() : void {
+    loadGridConfigs(): void {
         this.itemMasterControlListGridConfig = this.listGetGridConfig();
         this.itemMasterControlAuditListGridConfig = this.listGetAuditGridConfig();
     }
-    
-    loadDataOnScreen () : void {
+
+    loadDataOnScreen(): void {
         let self = this;
         this.dataLoading = true;
-        this.itemMasterRecord = this.domain.modifiedItemMasterRecord ? lodash.cloneDeep( this.domain.modifiedItemMasterRecord ) : lodash.cloneDeep( this.domain.currentSelectedRecord );
-        if (this.itemMasterRecord) {
+        this.itemMasterRecord = this.domain.modifiedItemMasterRecord ? lodash.cloneDeep(this.domain.modifiedItemMasterRecord) : lodash.cloneDeep(this.domain.currentSelectedRecord);
+        if (!isObjectNullOrEmpty(this.itemMasterRecord)) {
             this.itemMasterHoldListData();
         }
         this.manageScreenAccess();
-        setTimeout( function () {
+        setTimeout(function () {
             self.dataLoading = false;
-        }, 300 );
+        }, 300);
     }
 
-    itemMasterHoldListData() : void {
-        let params : ItemMasterHoldRequestDTO = {
+    itemMasterHoldListData(): void {
+        let params: ItemMasterHoldRequestDTO = {
             "businessUnit": this.userData.businessUnit,
-            "partNumber":   this.itemMasterRecord.partNumber
+            "partNumber": this.itemMasterRecord.partNumber
         };
-        this.itemMasterControlService.getItemMasterHoldList(params).subscribe( data =>{
+        this.itemMasterControlService.getItemMasterHoldList(params).subscribe(data => {
             if (data.message) {
                 this.showWarningMessage(data.message);
             } else {
@@ -158,10 +170,10 @@ export class ItemMasterControl extends ItemMasterCommonController implements OnI
         });
     }
 
-    manageScreenAccess () : void {
+    manageScreenAccess(): void {
         this.isScreenReadOnly = false;
         this.domain.saveDataDisable = !this.domain.modifiedItemMasterRecord;
-        if ( this.domain.accessType != "E" || (this.itemMasterRecord && (this.itemMasterRecord.businessUnit != this.userData.businessUnit || this.itemMasterRecord.RStatus != "A"))) {
+        if (this.domain.accessType != "E" || (this.itemMasterRecord && (this.itemMasterRecord.businessUnit != this.userData.businessUnit || this.itemMasterRecord.RStatus != "A"))) {
             this.isScreenReadOnly = true;
             this.domain.deleteDisable = true;
             if (this.domain.accessType != "E") {
@@ -174,38 +186,38 @@ export class ItemMasterControl extends ItemMasterCommonController implements OnI
         }
     }
 
-    getAttachmentSettings () : void {
+    getAttachmentSettings(): void {
         this.itemHoldAuditAttachSettings = {
-            "isViewOnly":          true,
-            "moduleType":          "G",
+            "isViewOnly": true,
+            "moduleType": "G",
             "canInsertAttachment": true,
-            "maxAttachmentSize":   0,
-            "allowProprietary":    false,
-            "canShowProprietary":  false,
-            "businessUnit":        "",
-            "attachmentGrp":       0,
-            "viewingDoc":          false
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": false,
+            "businessUnit": "",
+            "attachmentGrp": 0,
+            "viewingDoc": false
         };
 
         this.itemHoldAttachSettings = {
-            "isViewOnly":          true,
-            "moduleType":          "G",
+            "isViewOnly": true,
+            "moduleType": "G",
             "canInsertAttachment": false,
-            "maxAttachmentSize":   0,
-            "allowProprietary":    false,
-            "canShowProprietary":  false,
-            "businessUnit":        "",
-            "attachmentGrp":       0,
-            "viewingDoc":          false
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": false,
+            "businessUnit": "",
+            "attachmentGrp": 0,
+            "viewingDoc": false
         };
 
-        this.setupAttachBars( this.itemHoldAuditAttachSettings );
-        this.setupAttachBars( this.itemHoldAttachSettings );
+        this.setupAttachBars(this.itemHoldAuditAttachSettings);
+        this.setupAttachBars(this.itemHoldAttachSettings);
     }
 
-    listGetGridConfig ( ) : TipGridConfig<GItemMasterHold> {
+    listGetGridConfig(): TipGridConfig<GItemMasterHold> {
         let gridConfig = GridComponent.getGridDefaultConfig(this.itemMasterControlListGridContainer);
-        gridConfig.columns = this.getItemMasterControlListGridColumns( this.vari[0], false );
+        gridConfig.columns = this.getItemMasterControlListGridColumns(this.vari[0], false);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.export = {
@@ -220,59 +232,63 @@ export class ItemMasterControl extends ItemMasterCommonController implements OnI
         };
         gridConfig.height = 500;
         let superOnContentReady = gridConfig.onContentReady;
-        gridConfig.onContentReady = ( e ) => {
-            $log.info( 'onContentReady', e );
+        gridConfig.onContentReady = (e) => {
+            $log.info('onContentReady', e);
             superOnContentReady(e);
             let dataGrid = this.itemMasterControlDataGrid.getGridInstance();
             let keys = dataGrid.getSelectedRowKeys();
-            if ( keys.length == 0) {
-                e.component.selectRowsByIndexes( [0] );
+            if (keys.length == 0) {
+                e.component.selectRowsByIndexes([0]);
             } else {
                 if (this.itemMasterControlAuditList.length && this.itemMasterControlAuditList.length && this.itemMasterControlAuditList) {
                     let index = this.itemMasterControlAuditList.indexOf(this.currentRecord);
                     if (index == -1) {
-                        e.component.selectRowsByIndexes( [0] );
+                        e.component.selectRowsByIndexes([0]);
                     }
                 }
             }
         };
-        gridConfig.onSelectionChanged = ( e ) => {
-            $log.info( 'onSelectionChanged', e );
+        gridConfig.onSelectionChanged = (e) => {
+            $log.info('onSelectionChanged', e);
             this.loadMemoText(e.currentSelectedRowKeys);
             if (e.currentSelectedRowKeys && e.currentSelectedRowKeys[0]) {
                 this.currentRecord = e.currentSelectedRowKeys[0];
                 this.itemHoldAttachSettings.attachmentGrp = this.currentRecord.attachGrpReason;
             }
         };
-        gridConfig.onRowClick = ( e ) => {
+        gridConfig.onRowClick = (e) => {
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter' && gridDoubleClick(e) && this.userData.businessUnit == this.itemMasterRecord.businessUnit) {
                 this.openCurrentRecordModal(e.data, this.isScreenReadOnly);
             }
         };
-        gridConfig.onRowRemoved = ( e ) => {
-            $log.info( 'onRowRemoving', e );
+        gridConfig.onRowRemoved = (e) => {
+            $log.info('onRowRemoving', e);
         };
-        gridConfig.onInitNewRow = ( e ) => {
-            $log.info( 'onInitNewRow', e );
+        gridConfig.onInitNewRow = (e) => {
+            $log.info('onInitNewRow', e);
         };
-        gridConfig.stateStoring = this.gridHelper.initGridStateStoring(this.domain.getGridSetting());
+        gridConfig.stateStoring = this.gridHelper.initGridStateStoring(this.getItemMasterControlGridSetting());
         gridConfig.toolbar = this.gridHelper.getToolBarConfig(gridConfig.columns);
         return gridConfig;
     }
 
-    loadMemoText (currentSelectedRowKeys) : void {
+    getItemMasterControlGridSetting() {
+        return this.itemMasterControlGridSetting;
+    }
+
+    loadMemoText(currentSelectedRowKeys): void {
         if (currentSelectedRowKeys && currentSelectedRowKeys[0]) {
-            let memoRequestDto : MemoRequestDTO = {
-                "moduleType":   "G",
-                "rStatus":      "A",
-                "mtsn":         currentSelectedRowKeys[0].reasonForHoldMtsn,
+            let memoRequestDto: MemoRequestDTO = {
+                "moduleType": "G",
+                "rStatus": "A",
+                "mtsn": currentSelectedRowKeys[0].reasonForHoldMtsn,
                 "businessUnit": currentSelectedRowKeys[0].businessUnit
             };
-            if ( memoRequestDto.mtsn != null && memoRequestDto.mtsn != 0 ) {
-                this.itemMasterControlService.getMemoText( memoRequestDto )
-                    .subscribe( data => {
+            if (memoRequestDto.mtsn != null && memoRequestDto.mtsn != 0) {
+                this.itemMasterControlService.getMemoText(memoRequestDto)
+                    .subscribe(data => {
                         this.reasonForHold = data.memoHtml;
-                    } );
+                    });
             } else {
                 this.reasonForHold = "";
             }
@@ -281,9 +297,9 @@ export class ItemMasterControl extends ItemMasterCommonController implements OnI
         }
     }
 
-    listGetAuditGridConfig () : TipGridConfig<GItemMasterHoldAudit>{
+    listGetAuditGridConfig(): TipGridConfig<GItemMasterHoldAudit> {
         let gridConfig = GridComponent.getGridDefaultConfig(this.itemMasterControlAuditListGridContainer);
-        gridConfig.columns = this.getItemMasterControlListGridColumns( this.vari[0], true );
+        gridConfig.columns = this.getItemMasterControlListGridColumns(this.vari[0], true);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.export = {
@@ -298,17 +314,17 @@ export class ItemMasterControl extends ItemMasterCommonController implements OnI
         };
         gridConfig.height = 200;
         let superOnContentReady = gridConfig.onContentReady;
-        gridConfig.onContentReady = ( e ) => {
-            $log.info( 'onContentReady', e );
+        gridConfig.onContentReady = (e) => {
+            $log.info('onContentReady', e);
             superOnContentReady(e);
             let dataGrid = this.auditTrailDataGrid.getGridInstance();
             let keys = dataGrid.getSelectedRowKeys();
-            if ( keys.length == 0) {
-                e.component.selectRowsByIndexes( [0] );
+            if (keys.length == 0) {
+                e.component.selectRowsByIndexes([0]);
             }
         };
-        gridConfig.onSelectionChanged = ( e ) => {
-            $log.info( 'onSelectionChanged', e );
+        gridConfig.onSelectionChanged = (e) => {
+            $log.info('onSelectionChanged', e);
             this.loadAuditMemoText(e.currentSelectedRowKeys);
             this.currentAuditRecord = {};
             if (e.currentSelectedRowKeys && e.currentSelectedRowKeys[0]) {
@@ -317,24 +333,28 @@ export class ItemMasterControl extends ItemMasterCommonController implements OnI
             }
             this.formatDates(this.currentAuditRecord);
         };
-        gridConfig.stateStoring = this.auditTrailGridHelper.initGridStateStoring(this.domain.getGridSetting());
+        gridConfig.stateStoring = this.auditTrailGridHelper.initGridStateStoring(this.getAuditTrailGridSetting());
         gridConfig.toolbar = this.auditTrailGridHelper.getToolBarConfig(gridConfig.columns);
         return gridConfig;
     }
 
-    loadAuditMemoText (currentSelectedRowKeys) {
+    getAuditTrailGridSetting() {
+        return this.auditTrailGridSetting;
+    }
+
+    loadAuditMemoText(currentSelectedRowKeys) : void {
         if (currentSelectedRowKeys && currentSelectedRowKeys[0]) {
-            let memoRequestDto : MemoRequestDTO = {
-                "moduleType":   "G",
-                "rStatus":      "A",
-                "mtsn":         currentSelectedRowKeys[0].reasonForHoldMtsn,
+            let memoRequestDto: MemoRequestDTO = {
+                "moduleType": "G",
+                "rStatus": "A",
+                "mtsn": currentSelectedRowKeys[0].reasonForHoldMtsn,
                 "businessUnit": currentSelectedRowKeys[0].businessUnit
             };
-            if ( memoRequestDto.mtsn != null && memoRequestDto.mtsn != 0 ) {
-                this.itemMasterControlService.getMemoText( memoRequestDto )
-                    .subscribe( data => {
+            if (memoRequestDto.mtsn != null && memoRequestDto.mtsn != 0) {
+                this.itemMasterControlService.getMemoText(memoRequestDto)
+                    .subscribe(data => {
                         this.reasonForHoldAudit = data.memoHtml;
-                    } );
+                    });
             } else {
                 this.reasonForHoldAudit = "";
             }
@@ -343,13 +363,13 @@ export class ItemMasterControl extends ItemMasterCommonController implements OnI
         }
     }
 
-    openAuditTrail() : void {
+    openAuditTrail(): void {
         this.itemMasterControlAuditList = [];
 
         if (this.currentRecord && this.currentRecord.holdsn > 0) {
             this.currentAuditRecord = {};
-            let params : ItemMasterHoldRequestDTO = {
-                "holdsn":       this.currentRecord.holdsn,
+            let params: ItemMasterHoldRequestDTO = {
+                "holdsn": this.currentRecord.holdsn,
                 "businessUnit": this.currentRecord.businessUnit,
             };
             this.itemMasterControlService.getItemMasterAuditTrail(params).subscribe(data => {
@@ -364,42 +384,42 @@ export class ItemMasterControl extends ItemMasterCommonController implements OnI
         }
     }
 
-    formatDates(record) : void {
-        this.dateModified = (record && record.dateModified)  ? dateToFrmtDateDetailed(record.dateModified) : null;
-        this.dateHeld = (record && record.dateHeld)  ? dateToFrmtDateDetailed(record.dateHeld) : null;
-        this.dateReleased = (record && record.dateReleased)  ?  dateToFrmtDateDetailed(record.dateReleased) : null;
+    formatDates(record): void {
+        this.dateModified = (record && record.dateModified) ? dateToFrmtDateDetailed(record.dateModified) : null;
+        this.dateHeld = (record && record.dateHeld) ? dateToFrmtDateDetailed(record.dateHeld) : null;
+        this.dateReleased = (record && record.dateReleased) ? dateToFrmtDateDetailed(record.dateReleased) : null;
     }
 
-    setEditorConfigForReason() : void {
+    setEditorConfigForReason(): void {
         let editorConfig = getDefaultHtmlEditorConfig();
         editorConfig.height = 250;
         setHtmlConfigToComponent(this.itemMasterControlHtmlEditorComponent, editorConfig);
     }
 
-    setEditorConfigForReasonAudit() : void {
+    setEditorConfigForReasonAudit(): void {
         let editorConfig = getDefaultHtmlEditorConfig();
         editorConfig.height = 250;
         setHtmlConfigToComponent(this.itemMasterControlAuditHtmlEditorComponent, editorConfig);
     }
 
     getItemMasterControlListGridColumns(lang: Map<string, string>, isFromAudit: boolean) {
-        let columns : Array<TipGridColumn> = [
+        let columns: Array<TipGridColumn> = [
             {
                 "alignment": 'center',
                 "dataField": 'holdsn',
-                "caption":   lang['SEQUENCE_NUMBER']
+                "caption": lang['SEQUENCE_NUMBER']
             },
             {
                 "alignment": 'center',
                 "dataField": 'revision',
-                "caption":   lang['REVISION'],
+                "caption": lang['REVISION'],
             },
             {
-                "alignment":          'center',
-                "dataField":          'partIsOnHold',
-                "caption":            lang['PART_IS_ON_HOLD'],
-                "dataType":           'boolean',
-                "calculateCellValue": function ( data ) {
+                "alignment": 'center',
+                "dataField": 'partIsOnHold',
+                "caption": lang['PART_IS_ON_HOLD'],
+                "dataType": 'boolean',
+                "calculateCellValue": function (data) {
                     return (data.partIsOnHold == 'T' || data.partIsOnHold == true);
                 },
                 "visible": !isFromAudit
@@ -407,41 +427,66 @@ export class ItemMasterControl extends ItemMasterCommonController implements OnI
             {
                 "alignment": 'center',
                 "dataField": 'whoModified',
-                "caption":   lang['REVISED_BY']
+                "caption": lang['REVISED_BY']
             },
             {
                 "alignment": 'center',
                 "dataField": 'dateModified',
-                "caption":   lang['DATE_REVISED'],
-                "dataType":  "date"
+                "caption": lang['DATE_REVISED'],
+                "dataType": "date"
             },
             {
                 "alignment": 'center',
                 "dataField": 'whoHeld',
-                "caption":   lang['HELD_BY']
+                "caption": lang['HELD_BY']
             },
             {
                 "alignment": 'center',
                 "dataField": 'dateHeld',
-                "caption":   lang['DATE_HELD'],
-                "dataType":  "date"
+                "caption": lang['DATE_HELD'],
+                "dataType": "date"
             },
             {
                 "alignment": 'center',
                 "dataField": 'whoReleased',
-                "caption":   lang['RELEASED_BY'],
+                "caption": lang['RELEASED_BY'],
             },
             {
                 "alignment": 'center',
                 "dataField": 'dateReleased',
-                "caption":   lang['DATE_RELEASED'],
-                "dataType":  "date"
+                "caption": lang['DATE_RELEASED'],
+                "dataType": "date"
             },
         ];
         return columns;
     }
 
-    cleanup(eventType, transitionInfo?) : boolean {
+    drilldownRevisedBy() : void {
+        this.showInfoDrilldownFrom(this.currentAuditRecord.whoModified, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+    }
+
+    drilldownHeldBy() : void {
+        this.showInfoDrilldownFrom(this.currentAuditRecord.whoHeld, this.vari[0].HELD_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+    }
+
+    drilldownReleasedBy() : void {
+        this.showInfoDrilldownFrom(this.currentAuditRecord.whoReleased, this.vari[0].RELEASED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+    }
+
+    showInfoDrilldownFrom(fieldData, caption, type): void {
+        if (!isNullOrEmpty(fieldData) && type != null) {
+            let params = {
+                "drilldownValue": fieldData,
+                "businessUnit": this.itemMasterRecord.businessUnit,
+                "drilldownType": type
+            };
+            this.auditTrailInfoDrillDown.loadComponent().then(component => {
+                component.showInfoDrilldown(caption, params);
+            });
+        }
+    }
+
+    cleanup(eventType, transitionInfo?): boolean {
         $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":

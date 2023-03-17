@@ -2,7 +2,12 @@
 'use strict';
 
 import { Injectable } from '@angular/core';
+import DataSource from 'devextreme/data/data_source';
 import { EventQueueService } from '../../appEvent/event.queue.service';
+import { GCharMngmntBubbles } from '../../common/dataservice/domain/gCharMngmntBubbles.model';
+import { GCharMngmntPartNumRel } from '../../common/dataservice/domain/gCharMngmntPartNumRel.model';
+import { IpSetup } from '../../common/dataservice/domain/ipSetup.model';
+import { RiSetup } from '../../common/dataservice/domain/riSetup.model';
 import { CharManagementQueryRequestDTO } from '../../common/dataservice/dto/charManagementQueryRequestDTO.model';
 import { GCharMangMentQueryDTO } from '../../common/dataservice/dto/gCharMangMentQueryDTO.model';
 import { CodeMaintenanceDomainInterface } from '../../interfaces/codeMaintenanceDomain.interface';
@@ -17,6 +22,7 @@ import { PoNumberFindFormComponent } from '../common/findFormAngular/poNumberFin
 import { ProcessFindFormComponent } from '../common/findFormAngular/processFindForm/processFindForm.component';
 import { SupplierFindFormComponent } from '../common/findFormAngular/supplierFindForm/supplierFindForm.component';
 import { GridComponent } from '../tipBasicComponents/grid/grid.component';
+import { CharManagementFormView } from './charManagementFormView/charManagementFormView.component';
 
 
 export type CharManagementDomainEventTypes = DomainEventTypes | 'SAVE_RECORD' | 'RECORD_CHANGED';
@@ -39,24 +45,24 @@ export class CharManagementDomain extends EventQueueService<CharManagementDomain
     menuAccessKey: string;
     tabInfoList: TabInfo[];
     viewOnly: boolean;
-    mapSource: any[];
-    fileRef: any;
-    charManagementRecord: any;
-    originalSelectedRecord: any;
+    mapSource: DataSource<GCharMangMentQueryDTO, GCharMangMentQueryDTO>;
+    fileRef: File;
+    charManagementRecord: GCharMangMentQueryDTO;
+    originalSelectedRecord: GCharMangMentQueryDTO;
     findFormLoaded: {};
     isDeletingOrReactivating: boolean;
     isReactivating: boolean;
     userHasEditAccess: boolean;
-    bubbleList: any[];
-    updatedBubbleList: any[];
-    tesseractWorker: any;
-    ipSetup: any;
-    riSetup: any;
+    bubbleList: GCharMngmntBubbles[];
+    updatedBubbleList: GCharMngmntBubbles[];
+    tesseractWorker: Tesseract.Worker;
+    ipSetup: IpSetup;
+    riSetup: RiSetup;
     exporting: boolean;
     loadCounter: number;
     segmentsDetected: boolean;
-    activePartNumRelList: any[];
-    charMngmntAllBubbles: any[];
+    activePartNumRelList: GCharMngmntPartNumRel[];
+    charMngmntAllBubbles: GCharMngmntBubbles[];
     
     operationFindForm = new LazyLoadedChildHelper<OperationFindFormComponent>();
     processFindForm = new LazyLoadedChildHelper<ProcessFindFormComponent>();
@@ -66,22 +72,21 @@ export class CharManagementDomain extends EventQueueService<CharManagementDomain
     supplierFindForm = new LazyLoadedChildHelper<SupplierFindFormComponent>();
     manufacturerFindForm = new LazyLoadedChildHelper<ManufacturerFindFormComponent>();
     charManagementListGridData: any;
-    formViewScope: any;
+    formViewScope: CharManagementFormView;
+
 
     constructor () {
         super();
-        // Country code is bu Independent, if your module is not bu independent set false here;
+        
         this.buIndependent = false;
         
-        // Set your menu access param key here
+        
         this.menuAccessKey = 'IPfrmIpCharacteristicManagement4';
 
-        // Returns tab list of 3 tabs - Query, List, Form View - Check method info
-        // In case your tabs are different add to the default list or prepare your own list.
         this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("app.charmanagement", "CHARECTERISTICS");
-        this.clear();
-        this.mapSource = [];
         this.queryData = {};
+        
+        
         this.originalGridData = [];
         this.gridSettings = {};
         this.currentGridResults = [];
@@ -106,6 +111,7 @@ export class CharManagementDomain extends EventQueueService<CharManagementDomain
         this.segmentsDetected = true;
         this.activePartNumRelList = [];
         this.charMngmntAllBubbles = [];
+        this.clear();
     }
 
     getIpRiSetup(inspectionType) {
