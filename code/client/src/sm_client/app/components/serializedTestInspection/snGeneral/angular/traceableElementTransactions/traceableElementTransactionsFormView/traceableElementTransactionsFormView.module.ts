@@ -5,6 +5,20 @@ import { traceableElementTransactionsFormViewState } from './traceableElementTra
 import { TraceableElementTransactionsFormView } from './traceableElementTransactionsFormView.component';
 import { GenericCodeMaintenanceFormViewModule } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.module';
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { PartNumberFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.module';
+import { WorkOrderFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/workOrderFindForm/workOrderFindForm.module';
+import { OperationFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/operationFindForm/operationFindForm.module';
+import { LocationFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/locationFindForm/locationFindForm.module';
+import { WorkShiftFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/workShiftFindForm/workShiftFindForm.module';
+import { ProjectFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/projectFindForm/projectFindForm.module';
+import { WorkCenterFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/workCenterFindForm/workCenterFindForm.module';
+import { FactoryFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/factoryFindForm/factoryFindForm.module';
+import { RouteCodeFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/routeCodeFindForm/routeCodeFindForm.module';
+import { SupplierFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/supplierFindForm/supplierFindForm.module';
+import { ReassigneeFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/reassigneeFindForm/reassigneeFindForm.module';
+import { DefectCodeFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/defectCodeFindForm/defectCodeFindForm.module';
+import { AssetNumberFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/assetNumberFindForm/assetNumberFindForm.module';
+import { NonconformanceFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/nonconformanceFindForm/nonconformanceFindForm.module';
 
 @NgModule({
   imports: [
@@ -16,6 +30,20 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         traceableElementTransactionsFormViewState
       ]
     }),
+    PartNumberFindFormModule,
+    WorkOrderFindFormModule,
+    OperationFindFormModule,
+    LocationFindFormModule,
+    WorkShiftFindFormModule,
+    ProjectFindFormModule,
+    WorkCenterFindFormModule,
+    FactoryFindFormModule,
+    RouteCodeFindFormModule,
+    SupplierFindFormModule,
+    ReassigneeFindFormModule,
+    DefectCodeFindFormModule,
+    AssetNumberFindFormModule,
+    NonconformanceFindFormModule,
   ],
   declarations: [TraceableElementTransactionsFormView]
 })

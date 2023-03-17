@@ -17,7 +17,7 @@ import { TraceElemTransactionsQueryRequestDTO } from 'src/sm_client/app/common/d
 import lodash from 'lodash';
 import { PartNumberFindFormComponent, PartNumberFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
-import { WorkOrderFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/workOrderFindForm/workOrderFindForm.component';
+import { WorkOrderFindFormComponent, WorkOrderFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/workOrderFindForm/workOrderFindForm.component';
 import { WorkOrderRequestDTO } from 'src/sm_client/app/common/dataservice/dto/workOrderRequestDTO.model';
 import { OperationFindFormComponent, OperationFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/operationFindForm/operationFindForm.component';
 import { LocationFindFormComponent, LocationFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/locationFindForm/locationFindForm.component';
@@ -33,6 +33,7 @@ import { DefectCodeFindFormComponent, DefectCodeFindFormEvent } from 'src/sm_cli
 import { AssetNumberFindFormComponent, AssetNumberFindFormResponseType } from 'src/sm_client/app/components/common/findFormAngular/assetNumberFindForm/assetNumberFindForm.component';
 import { NonconformanceFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/nonconformanceFindForm/nonconformanceFindForm.component';
 import { triStateCheckBoxToggled } from 'src/sm_client/app/utils/dxUtils/dxCheckboxUtils';
+import { SupplierNameRequestDTO } from 'src/sm_client/app/common/dataservice/dto/supplierNameRequestDTO.model';
 
 @Component({
 	selector: 'traceable-element-transactions-query',
@@ -321,7 +322,7 @@ export class TraceableElementTransactionsQuery extends BaseComponentController i
         this.initializeVariables();
     }
 
-    openPartNumberFindFormModal(fldName) {
+    openPartNumberFindFormModal(fldName: string) {
         this.fldName = fldName;
         this.partNumberFindForm.loadComponent().then(component => {
             component.showFindForm();
@@ -340,15 +341,14 @@ export class TraceableElementTransactionsQuery extends BaseComponentController i
         }
     }
 
-    openWorkOrderFindFormModal(fldName) {
+    openWorkOrderFindFormModal(fldName: string) {
         this.fldName = fldName;
         this.workOrderFindForm.loadComponent().then(element => {
             element.showFindForm(false, false, 'parent'); //TODO
         });
-
     }
 
-    selectWorkOrderFind(selectedListRow) {
+    selectWorkOrderFind(selectedListRow: WorkOrderFindFormEvent) {
         if (selectedListRow) {
             if (this.fldName == "WO") {
                 this.domain.queryData.workOrder = selectedListRow.workOrder;
@@ -533,7 +533,7 @@ export class TraceableElementTransactionsQuery extends BaseComponentController i
 
     validateSupplierAndGetSiteCodes() {
         if (this.domain.queryData && this.domain.queryData.supplier) {
-            let params = {
+            let params: SupplierNameRequestDTO = {
                 "businessUnit": this.userData.businessUnit,
                 "supplier":     this.domain.queryData.supplier
             };

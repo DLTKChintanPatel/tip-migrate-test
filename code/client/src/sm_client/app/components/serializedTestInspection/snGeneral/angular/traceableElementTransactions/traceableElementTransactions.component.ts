@@ -110,7 +110,7 @@ export class TraceableElementTransactions extends BaseComponentController implem
         this.domain.currentSelectedRecord.operation = "";
         this.domain.currentSelectedRecord.opcodeRevision = 1;
         this.domain.currentSelectedRecord.prevWorkOrder = "";
-        this.domain.currentSelectedRecord.opdatetime = "";
+        this.domain.currentSelectedRecord.opdatetime = null;
         this.domain.currentSelectedRecord.stepOrder = null;
         this.domain.currentSelectedRecord.stepOrderSub = null;
         this.domain.currentSelectedRecord.workShift = "";
@@ -223,7 +223,7 @@ export class TraceableElementTransactions extends BaseComponentController implem
     saveDataToDb (isDeleting, isReactivating) {
         $log.info( "saveDataToDb" );
         TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
-            if (this.domain.currentSelectedRecord) {
+            if (this.domain.currentSelectedRecord) {//TODO
                 this.domain.currentSelectedRecord.opdatetime = dateToFrmtDate(this.domain.currentSelectedRecord.opdatetime);
                 this.domain.currentSelectedRecord.commentText = this.removeHeadAndBodyTagsFromHTML(this.domain.currentSelectedRecord.commentText);
                 if (this.domain.currentSelectedRecord.workOrder && (!isDeleting || this.domain.currentSelectedRecord.snTransHistPk == 0)) {

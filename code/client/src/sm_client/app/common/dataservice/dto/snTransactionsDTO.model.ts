@@ -5,7 +5,7 @@ export interface SnTransactionsDTO extends BaseInterface {
     serialnum?: string;
     partNumber?: string;
     operation?: string;
-    opdatetime?: string;
+    opdatetime?: Date;
     operator?: string;
     defectnum?: string;
     component?: string;

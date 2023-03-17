@@ -229,4 +229,8 @@ export class TraceableElementTransactionsDomain extends EventQueueService<Tracea
         };
     }
 
+    recordIsEdited() {
+
+    }
+
 }
